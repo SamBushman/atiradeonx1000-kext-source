@@ -1297,8 +1297,8 @@ void FUN_000087a8()
   return;
 }
 
-/* FUN_000087ac @ 0x87ac (4 bytes) */
-void FUN_000087ac()
+/* fprSaveMillicodeFromF18 @ 0x87ac (4 bytes) */
+void fprSaveMillicodeFromF18()
 {
   return;
 }
@@ -1315,8 +1315,8 @@ void FUN_000087b8()
   return;
 }
 
-/* FUN_000087c0 @ 0x87c0 (4 bytes) */
-void FUN_000087c0()
+/* fprSaveMillicodeFromF23 @ 0x87c0 (4 bytes) */
+void fprSaveMillicodeFromF23()
 {
   return;
 }
@@ -1333,8 +1333,8 @@ void FUN_000087c8()
   return;
 }
 
-/* FUN_000087cc @ 0x87cc (4 bytes) */
-void FUN_000087cc()
+/* fprSaveMillicodeFromF26 @ 0x87cc (4 bytes) */
+void fprSaveMillicodeFromF26()
 {
   return;
 }
@@ -1399,8 +1399,8 @@ void restFP()
   return;
 }
 
-/* FUN_00008b68 @ 0x8b68 (28 bytes) */
-void FUN_00008b68()
+/* fprRestoreMillicodeFromF28 @ 0x8b68 (28 bytes) */
+void fprRestoreMillicodeFromF28()
 {
   return;
 }
