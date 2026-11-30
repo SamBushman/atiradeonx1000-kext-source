@@ -6148,8 +6148,7 @@ void _gleSetFunctionIDFromArray(glContext, arrayState, funcDesc)
   uint streamSlotThenElementTypeCode;
   int glContextPtr4674;
   int slotRecord;
-  int iVar7;
-  int glContextWord48dc;
+  int glContextWord48dcThenElementStride;
   ushort componentCount;
   ushort *dstCursor;
   uint enabledSlotsHigh;
@@ -6157,12 +6156,12 @@ void _gleSetFunctionIDFromArray(glContext, arrayState, funcDesc)
   uint elementType;
   longlong slotBit;
   
-  glContextWord48dc = *(int *)(glContext + 0x48dc);
+  glContextWord48dcThenElementStride = *(int *)(glContext + 0x48dc);
   glContextPtr4674 = *(int *)(glContext + 0x4674);
-  typeCodeThenStreamCount = glContextWord48dc - 0x1400;
+  typeCodeThenStreamCount = glContextWord48dcThenElementStride - 0x1400;
   enabledSlotsHigh = *(uint *)(arrayState + 0x300);
   enabledSlotsLow = *(uint *)(arrayState + 0x304);
-  if (((6 < typeCodeThenStreamCount) && (typeCodeThenStreamCount = 7, glContextWord48dc != 0x140a)) && (typeCodeThenStreamCount = glContextWord48dc - 0x93f8, 5 < glContextWord48dc - 0x9400U)
+  if (((6 < typeCodeThenStreamCount) && (typeCodeThenStreamCount = 7, glContextWord48dcThenElementStride != 0x140a)) && (typeCodeThenStreamCount = glContextWord48dcThenElementStride - 0x93f8, 5 < glContextWord48dcThenElementStride - 0x9400U)
      ) {
     typeCodeThenStreamCount = 0xe;
   }
@@ -6183,14 +6182,14 @@ void _gleSetFunctionIDFromArray(glContext, arrayState, funcDesc)
         if ((enabledSlotsHigh & (uint)((ulonglong)slotBit >> 0x20)) == 0 && (enabledSlotsLow & (uint)slotBit) == 0) {
           if ((enabledSlotsLow & 0x10000) == 0) {
             if ((enabledSlotsHigh & 1) == 0) goto LAB_0004de9c;
-            iVar7 = *(int *)(arrayState + 0x184);
+            glContextWord48dcThenElementStride = *(int *)(arrayState + 0x184);
             componentCount = *(ushort *)(arrayState + 0x18a);
             streamWord = streamWord & 0x3ff | 0x4000;
             elementTypeShort = *(ushort *)(arrayState + 0x188);
           }
           else {
             streamWord = streamWord & 0x3ff;
-            iVar7 = *(int *)(arrayState + 4);
+            glContextWord48dcThenElementStride = *(int *)(arrayState + 4);
             componentCount = *(ushort *)(arrayState + 10);
             elementTypeShort = *(ushort *)(arrayState + 8);
           }
@@ -6201,7 +6200,7 @@ void _gleSetFunctionIDFromArray(glContext, arrayState, funcDesc)
 LAB_0004de6c:
           slotRecord = streamSlotThenElementTypeCode * 0x18 + arrayState;
           elementType = (uint)*(ushort *)(slotRecord + 8);
-          iVar7 = *(int *)(slotRecord + 4);
+          glContextWord48dcThenElementStride = *(int *)(slotRecord + 4);
           componentCount = *(ushort *)(slotRecord + 10);
         }
       }
@@ -6210,15 +6209,15 @@ LAB_0004de6c:
         if ((enabledSlotsHigh & (uint)((ulonglong)slotBit >> 0x20)) != 0 || (enabledSlotsLow & (uint)slotBit) != 0)
         goto LAB_0004de6c;
         componentCount = (ushort)*(byte *)(glContextPtr4674 + 0x400 + streamSlotThenElementTypeCode);
-        iVar7 = 0;
+        glContextWord48dcThenElementStride = 0;
       }
       else if (streamSlotThenElementTypeCode - 0x20 < 8) {
 LAB_0004de9c:
-        iVar7 = 0;
+        glContextWord48dcThenElementStride = 0;
         componentCount = 0;
       }
       else {
-        iVar7 = 0;
+        glContextWord48dcThenElementStride = 0;
         componentCount = 1;
       }
       streamSlotThenElementTypeCode = elementType - 0x1400;
@@ -6226,12 +6225,12 @@ LAB_0004de9c:
          (streamSlotThenElementTypeCode = elementType - 0x93f8, 5 < elementType - 0x9400)) {
         streamSlotThenElementTypeCode = 0xe;
       }
-      if (0x3ff < iVar7) {
-        iVar7 = 0x3ff;
+      if (0x3ff < glContextWord48dcThenElementStride) {
+        glContextWord48dcThenElementStride = 0x3ff;
       }
       typeCodeThenStreamCount = typeCodeThenStreamCount - 1;
       funcDesc = (uint *)((int)funcDesc + 2);
-      *dstCursor = (componentCount - 1) * 0x4000 | (ushort)(streamSlotThenElementTypeCode << 10) | (ushort)iVar7;
+      *dstCursor = (componentCount - 1) * 0x4000 | (ushort)(streamSlotThenElementTypeCode << 10) | (ushort)glContextWord48dcThenElementStride;
       dstCursor = dstCursor + 1;
     } while (typeCodeThenStreamCount != 0);
   }

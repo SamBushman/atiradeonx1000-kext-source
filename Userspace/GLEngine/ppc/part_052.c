@@ -4081,18 +4081,16 @@ void _gleRenderFlatQuadStripFunc_body(glContext)
   int glContext;
 {
   bool lightingEnabled;
-  bool bVar2;
-  bool texturingEnabled;
+  bool texturingEnabledThenFacingChanged;
   char faceTestNeeded;
   ushort facePolygonMode;
   bool twoSidedLighting;
   uint runStart;
-  int iVar7;
+  int texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset;
   uint lastQuadStart;
   uint batchClipCodes;
   int litVertex;
-  int iVar10;
-  int polygonVertexCount;
+  int runBackFacingThenPolygonVertexCount;
   uint *nextSpareList;
   uint *spareList;
   char lightingPending;
@@ -4123,8 +4121,8 @@ void _gleRenderFlatQuadStripFunc_body(glContext)
   int backFacing;
   int clippedVertexCount [5];
   
-  iVar10 = -1;
-  iVar7 = _gleTexEnableBits(glContext);
+  runBackFacingThenPolygonVertexCount = -1;
+  texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = _gleTexEnableBits(glContext);
   lightingPending = *(char *)(glContext + 0x30aa);
   twoSidedLighting = false;
   lightingEnabled = lightingPending != '\0';
@@ -4136,15 +4134,15 @@ void _gleRenderFlatQuadStripFunc_body(glContext)
   vertexCount = (int)(*(int *)(glContext + 0x4858) - vertexCursor) >> 8;
   if ((3 < vertexCount) &&
      (batchClipCodes = (**(code **)(glContext + 0x5060))(glContext,vertexCursor,vertexCount), (batchClipCodes & 0xff00) == 0)) {
-    texturingEnabled = iVar7 != 0;
+    texturingEnabledThenFacingChanged = texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset != 0;
     lastCalleeF1 = f1AfterCall;
-    if ((texturingEnabled) && (*(char *)(glContext + 0x53e4) != '\0')) {
+    if ((texturingEnabledThenFacingChanged) && (*(char *)(glContext + 0x53e4) != '\0')) {
       lastCalleeF1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53dc))(glContext, vertexCursor, vertexCount);
     }
     if (*(char *)(glContext + 0x50b4) != '\0') {
       lastCalleeF1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5064))(glContext, vertexCursor, vertexCount);
     }
-    if (texturingEnabled) {
+    if (texturingEnabledThenFacingChanged) {
       if (*(char *)(glContext + 0x53e6) != '\0') {
         lightingPending = '\0';
         lastCalleeF1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
@@ -4154,7 +4152,7 @@ void _gleRenderFlatQuadStripFunc_body(glContext)
       }
     }
     if (((batchClipCodes & 0xff) != 0) || (*(char *)(glContext + 0x4e18) != '\0')) {
-      if (texturingEnabled) {
+      if (texturingEnabledThenFacingChanged) {
         lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, vertexCursor, vertexCount, 0);
       }
       runStartThenNextQuadStart = vertexCursor;
@@ -4175,33 +4173,33 @@ joined_r0x000f1240:
         *(undefined4 *)(glContext + 0x4858) = *(undefined4 *)(glContext + 0x485c);
         nextSpareList = spareList;
         nextPolygonList = polygonList;
-        polygonVertexCount = 4;
+        runBackFacingThenPolygonVertexCount = 4;
       } while ((*(char *)(glContext + 0x4e18) != '\0') &&
               (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,
                                                   incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
                                                   incomingStackWord_ffffff78,incomingStackWord_ffffff80),
-              nextSpareList = polygonList, nextPolygonList = spareList, polygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] == 0));
+              nextSpareList = polygonList, nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] == 0));
       spareList = nextSpareList;
       polygonList = nextPolygonList;
       if ((batchClipCodes & 0xff) != 0) goto code_r0x000f12b4;
       goto LAB_000f12f4;
     }
-    if (texturingEnabled) {
+    if (texturingEnabledThenFacingChanged) {
       lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
     }
     if (faceTestNeeded == '\0') {
       if (lightingEnabled) {
-        iVar10 = 0;
+        runBackFacingThenPolygonVertexCount = 0;
         if (-1 < vertexCount + -4) {
-          iVar7 = vertexCursor + 0x300;
+          texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = vertexCursor + 0x300;
           do {
             if (lightingPending != '\0') {
-              (**(code **)(glContext + 0x5068))(glContext,iVar7,1);
+              (**(code **)(glContext + 0x5068))(glContext,texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset,1);
             }
-            iVar10 = iVar10 + 2;
-            (**(code **)(glContext + 0x4de8))(glContext,iVar7,1);
-            iVar7 = iVar7 + 0x200;
-          } while (iVar10 <= vertexCount + -4);
+            runBackFacingThenPolygonVertexCount = runBackFacingThenPolygonVertexCount + 2;
+            (**(code **)(glContext + 0x4de8))(glContext,texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset,1);
+            texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 0x200;
+          } while (runBackFacingThenPolygonVertexCount <= vertexCount + -4);
         }
       }
       (**(code **)(glContext + 0x46d4))
@@ -4211,8 +4209,8 @@ joined_r0x000f1240:
     else {
       lastQuadStart = (vertexCursor + vertexCount * 0x100) - 0x400;
       do {
-        iVar7 = 0;
-        bVar2 = false;
+        texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = 0;
+        texturingEnabledThenFacingChanged = false;
         cullPathNextQuadStart = vertexCursor;
         do {
           while( true ) {
@@ -4224,26 +4222,26 @@ joined_r0x000f1240:
                                   ,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
             lastCalleeF1 = f1AfterCall1;
             if (cullResult != 0) break;
-            if (iVar10 != backFacing) {
-              bVar2 = true;
+            if (runBackFacingThenPolygonVertexCount != backFacing) {
+              texturingEnabledThenFacingChanged = true;
             }
-            if ((bVar2) && (0 < iVar7)) goto LAB_000f1138;
-            iVar7 = iVar7 + 2;
-            iVar10 = backFacing;
+            if ((texturingEnabledThenFacingChanged) && (0 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset)) goto LAB_000f1138;
+            texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 2;
+            runBackFacingThenPolygonVertexCount = backFacing;
             vertexCursor = cullPathNextQuadStart;
             cullPathNextQuadStart = runStart;
           }
           vertexCursor = cullPathNextQuadStart;
-        } while (iVar7 < 1);
+        } while (texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset < 1);
 LAB_000f1138:
-        if (3 < iVar7 + 2) {
+        if (3 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 2) {
           if (lightingEnabled) {
-            lightFaceIndex = iVar10;
+            lightFaceIndex = runBackFacingThenPolygonVertexCount;
             if (!twoSidedLighting) {
               lightFaceIndex = 0;
             }
             litVertexIndex = 0;
-            if (-1 < iVar7 + -2) {
+            if (-1 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + -2) {
               litVertex = runStart + 0x300;
               do {
                 if (lightingPending != '\0') {
@@ -4252,43 +4250,43 @@ LAB_000f1138:
                 litVertexIndex = litVertexIndex + 2;
                 (**(code **)(lightFaceIndex * 4 + glContext + 0x4de8))(glContext,litVertex,1);
                 litVertex = litVertex + 0x200;
-              } while (litVertexIndex <= iVar7 + -2);
+              } while (litVertexIndex <= texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + -2);
             }
           }
-          if (iVar10 == 0) {
+          if (runBackFacingThenPolygonVertexCount == 0) {
             facePolygonMode = *(ushort *)(glContext + 0x34d0);
           }
           else {
             facePolygonMode = *(ushort *)(glContext + 0x34d2);
           }
           lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46d4))
-                                     (*(undefined4 *)(glContext + 0x4688), runStart, iVar7 + 2, facePolygonMode - 0x1b00);
+                                     (*(undefined4 *)(glContext + 0x4688), runStart, texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 2, facePolygonMode - 0x1b00);
         }
       } while (vertexCursor <= lastQuadStart);
     }
   }
   return;
 code_r0x000f12b4:
-  lastCalleeF1 = (double)_gleClipPoly(glContext,nextPolygonList,polygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1);
+  lastCalleeF1 = (double)_gleClipPoly(glContext,nextPolygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1);
   if (clippedVertexCount[0] != 0) {
     if (0 < clippedVertexCount[0]) {
       spareList = nextPolygonList;
       polygonList = nextSpareList;
-      polygonVertexCount = clippedVertexCount[0];
+      runBackFacingThenPolygonVertexCount = clippedVertexCount[0];
     }
 LAB_000f12f4:
     if ((faceTestNeeded == '\0') ||
-       (iVar7 = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,polygonVertexCount,&backFacing), lastCalleeF1 = f1AfterCall2,
-       iVar7 == 0)) {
+       (texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,runBackFacingThenPolygonVertexCount,&backFacing), lastCalleeF1 = f1AfterCall2,
+       texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset == 0)) {
       if (lightingPending != '\0') {
         (**(code **)(glContext + 0x5068))(glContext,quadLastVertexPtr,1);
       }
       if (lightingEnabled) {
-        iVar7 = 0x4de0;
+        texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = 0x4de0;
         if (twoSidedLighting) {
-          iVar7 = backFacing * 4 + 0x4de0;
+          texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = backFacing * 4 + 0x4de0;
         }
-        (**(code **)(glContext + iVar7 + 8))(glContext,quadLastVertexPtr,1);
+        (**(code **)(glContext + texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 8))(glContext,quadLastVertexPtr,1);
       }
       *(undefined8 *)(*polygonList + 0x30) = *(undefined8 *)(runStart + 0x330);
       *(undefined8 *)(*polygonList + 0x38) = *(undefined8 *)(runStart + 0x338);
@@ -4299,7 +4297,7 @@ LAB_000f12f4:
         facePolygonMode = *(ushort *)(glContext + 0x34d2);
       }
       lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
-                                 (*(undefined4 *)(glContext + 0x4688), polygonList, polygonVertexCount, facePolygonMode - 0x1b00);
+                                 (*(undefined4 *)(glContext + 0x4688), polygonList, runBackFacingThenPolygonVertexCount, facePolygonMode - 0x1b00);
     }
   }
   goto joined_r0x000f1240;
@@ -4812,16 +4810,15 @@ void _gleSelectTriangleFanFunc_body(glContext)
   uint batchClipCodes;
   int cullTriangleResult;
   int remainingFlipCount;
-  int iVar9;
-  int polygonVertexCount;
+  int runBackFacingThenPolygonVertexCount;
   int *spareList;
-  int *piVar11;
+  int *swapTargetListThenFlipCursor;
   uint runStart;
   uint nextFanVertex;
   int vertexCursor;
   int *polygonList;
   uint vertexCountThenSecondLastVertexAddr;
-  int iVar16;
+  int runVertexCountThenCullResultThenBackFacing;
   uint nextFanVertexThenRunStart;
   uint secondFanVertex;
   double f1AfterCall;
@@ -4840,7 +4837,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
   int backFacing;
   int clippedVertexCount [5];
   
-  iVar9 = -1;
+  runBackFacingThenPolygonVertexCount = -1;
   noVertexProgram = false;
   if ((*(char *)(glContext + 0x4664) != '\0') || (*(int *)(glContext + 0x5434) != 0)) {
     noVertexProgram = true;
@@ -4874,7 +4871,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
         vertexCountThenSecondLastVertexAddr = (vertexCursor + vertexCountThenSecondLastVertexAddr * 0x100) - 0x200;
         do {
           facingChanged = false;
-          iVar16 = 0;
+          runVertexCountThenCullResultThenBackFacing = 0;
           nextFanVertexThenRunStart = fanVertexCursor;
           do {
             while( true ) {
@@ -4886,24 +4883,24 @@ void _gleSelectTriangleFanFunc_body(glContext)
                                        incomingStackWord_ffffff80);
               lastCalleeF1 = f1AfterCall1;
               if (cullTriangleResult != 0) break;
-              if (iVar9 != backFacing) {
+              if (runBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < iVar16)) goto LAB_000f1f60;
-              iVar16 = iVar16 + 1;
-              iVar9 = backFacing;
+              if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto LAB_000f1f60;
+              runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 1;
+              runBackFacingThenPolygonVertexCount = backFacing;
               fanVertexCursor = nextFanVertexThenRunStart;
               nextFanVertexThenRunStart = runStart;
             }
             fanVertexCursor = nextFanVertexThenRunStart;
-          } while (iVar16 < 1);
+          } while (runVertexCountThenCullResultThenBackFacing < 1);
 LAB_000f1f60:
-          iVar16 = iVar16 + 1;
-          if (1 < iVar16) {
+          runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 1;
+          if (1 < runVertexCountThenCullResultThenBackFacing) {
             if ((!noVertexProgram) && (vertexProgramTwoSide)) {
-              _gleVPFlipColors(glContext,runStart,iVar16,iVar9);
+              _gleVPFlipColors(glContext,runStart,runVertexCountThenCullResultThenBackFacing,runBackFacingThenPolygonVertexCount);
             }
-            lastCalleeF1 = (double)_gleSelectTriangleFan(glContext,vertexCursor,runStart,iVar16);
+            lastCalleeF1 = (double)_gleSelectTriangleFan(glContext,vertexCursor,runStart,runVertexCountThenCullResultThenBackFacing);
           }
         } while (fanVertexCursor <= vertexCountThenSecondLastVertexAddr);
       }
@@ -4926,37 +4923,37 @@ LAB_000f1f60:
             batchEndReset = *(undefined4 *)(glContext + 0x4854);
           }
           *(undefined4 *)(glContext + 0x4858) = batchEndReset;
-          piVar11 = spareList;
+          swapTargetListThenFlipCursor = spareList;
           nextPolygonList = polygonList;
-          polygonVertexCount = 3;
+          runBackFacingThenPolygonVertexCount = 3;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
                                                  incomingStackWord_ffffff78,incomingStackWord_ffffff80),
-             piVar11 = polygonList, nextPolygonList = spareList, polygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
+             swapTargetListThenFlipCursor = polygonList, nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
             polygonList = nextPolygonList;
-            spareList = piVar11;
+            spareList = swapTargetListThenFlipCursor;
             if ((batchClipCodes & 0xff) != 0) {
-              lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,polygonVertexCount,batchClipCodes & 0xff,piVar11,clippedVertexCount,1);
+              lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,swapTargetListThenFlipCursor,clippedVertexCount,1);
               if (clippedVertexCount[0] == 0) goto LAB_000f20f4;
               if (0 < clippedVertexCount[0]) {
                 spareList = polygonList;
-                polygonList = piVar11;
-                polygonVertexCount = clippedVertexCount[0];
+                polygonList = swapTargetListThenFlipCursor;
+                runBackFacingThenPolygonVertexCount = clippedVertexCount[0];
               }
             }
             if ((cullFaceEnabled == '\0') ||
-               (iVar16 = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,polygonVertexCount,&backFacing),
-               lastCalleeF1 = f1AfterCall2, iVar16 == 0)) {
-              iVar16 = backFacing;
-              if ((!noVertexProgram) && ((vertexProgramTwoSide && (piVar11 = polygonList, remainingFlipCount = polygonVertexCount, 0 < polygonVertexCount)))) {
+               (runVertexCountThenCullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,runBackFacingThenPolygonVertexCount,&backFacing),
+               lastCalleeF1 = f1AfterCall2, runVertexCountThenCullResultThenBackFacing == 0)) {
+              runVertexCountThenCullResultThenBackFacing = backFacing;
+              if ((!noVertexProgram) && ((vertexProgramTwoSide && (swapTargetListThenFlipCursor = polygonList, remainingFlipCount = runBackFacingThenPolygonVertexCount, 0 < runBackFacingThenPolygonVertexCount)))) {
                 do {
-                  _gleVPFlipColors(glContext,*piVar11,1,iVar16);
+                  _gleVPFlipColors(glContext,*swapTargetListThenFlipCursor,1,runVertexCountThenCullResultThenBackFacing);
                   remainingFlipCount = remainingFlipCount + -1;
-                  piVar11 = piVar11 + 1;
+                  swapTargetListThenFlipCursor = swapTargetListThenFlipCursor + 1;
                 } while (remainingFlipCount != 0);
               }
-              lastCalleeF1 = (double)_gleSelectPolygonPtr(glContext,polygonList,polygonVertexCount);
+              lastCalleeF1 = (double)_gleSelectPolygonPtr(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
           }
 LAB_000f20f4:
@@ -5149,8 +5146,7 @@ void _gleSelectQuadStripFunc_body(glContext)
   uint nextQuadStartThenRunStart;
   uint batchClipCodes;
   int cullResultThenFlipCount;
-  int iVar9;
-  int polygonVertexCount;
+  int runBackFacingThenPolygonVertexCount;
   uint *spareList;
   uint *oldPolygonListThenVertexPtrCursor;
   uint runStartThenNextQuadStart;
@@ -5175,7 +5171,7 @@ void _gleSelectQuadStripFunc_body(glContext)
   int backFacing;
   int clipCount [6];
   
-  iVar9 = -1;
+  runBackFacingThenPolygonVertexCount = -1;
   vertexProgramThenFixedFunctionPath = false;
   if ((*(char *)(glContext + 0x4664) != '\0') || (*(int *)(glContext + 0x5434) != 0)) {
     vertexProgramThenFixedFunctionPath = true;
@@ -5220,12 +5216,12 @@ void _gleSelectQuadStripFunc_body(glContext)
                                    incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
               forwardedFloatArg1 = f1AfterCall1;
               if (cullResultThenFlipCount != 0) break;
-              if (iVar9 != backFacing) {
+              if (runBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
               if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto LAB_000f2614;
               runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 2;
-              iVar9 = backFacing;
+              runBackFacingThenPolygonVertexCount = backFacing;
               vertexCursor = nextQuadStartThenRunStart;
               nextQuadStartThenRunStart = runStartThenNextQuadStart;
             }
@@ -5235,7 +5231,7 @@ LAB_000f2614:
           runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 2;
           if (3 < runVertexCountThenCullResultThenBackFacing) {
             if ((!vertexProgramThenFixedFunctionPath) && (flipColorsNeeded)) {
-              _gleVPFlipColors(glContext,runStartThenNextQuadStart,runVertexCountThenCullResultThenBackFacing,iVar9);
+              _gleVPFlipColors(glContext,runStartThenNextQuadStart,runVertexCountThenCullResultThenBackFacing,runBackFacingThenPolygonVertexCount);
             }
             forwardedFloatArg1 = (double)_gleSelectQuadStrip(glContext,runStartThenNextQuadStart,runVertexCountThenCullResultThenBackFacing);
           }
@@ -5261,36 +5257,36 @@ LAB_000f2614:
           }
           *(undefined4 *)(glContext + 0x4858) = bufferEnd;
           oldPolygonListThenVertexPtrCursor = spareList;
-          polygonVertexCount = 4;
+          runBackFacingThenPolygonVertexCount = 4;
           newPolygonList = polygonList;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
                                                  incomingStackWord_ffffff78,incomingStackWord_ffffff80),
-             oldPolygonListThenVertexPtrCursor = polygonList, polygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
+             oldPolygonListThenVertexPtrCursor = polygonList, runBackFacingThenPolygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
             polygonList = newPolygonList;
             spareList = oldPolygonListThenVertexPtrCursor;
             if ((batchClipCodes & 0xff) != 0) {
-              forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,polygonVertexCount,batchClipCodes & 0xff,oldPolygonListThenVertexPtrCursor,clipCount,1);
+              forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,oldPolygonListThenVertexPtrCursor,clipCount,1);
               if (clipCount[0] == 0) goto LAB_000f27ac;
               if (0 < clipCount[0]) {
                 spareList = polygonList;
-                polygonVertexCount = clipCount[0];
+                runBackFacingThenPolygonVertexCount = clipCount[0];
                 polygonList = oldPolygonListThenVertexPtrCursor;
               }
             }
             if ((cullFaceEnabled == '\0') ||
-               (runVertexCountThenCullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,polygonVertexCount,&backFacing),
+               (runVertexCountThenCullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,runBackFacingThenPolygonVertexCount,&backFacing),
                forwardedFloatArg1 = f1AfterCall2, runVertexCountThenCullResultThenBackFacing == 0)) {
               runVertexCountThenCullResultThenBackFacing = backFacing;
-              if ((!vertexProgramThenFixedFunctionPath) && ((flipColorsNeeded && (oldPolygonListThenVertexPtrCursor = polygonList, cullResultThenFlipCount = polygonVertexCount, 0 < polygonVertexCount)))) {
+              if ((!vertexProgramThenFixedFunctionPath) && ((flipColorsNeeded && (oldPolygonListThenVertexPtrCursor = polygonList, cullResultThenFlipCount = runBackFacingThenPolygonVertexCount, 0 < runBackFacingThenPolygonVertexCount)))) {
                 do {
                   _gleVPFlipColors(glContext,*oldPolygonListThenVertexPtrCursor,1,runVertexCountThenCullResultThenBackFacing);
                   cullResultThenFlipCount = cullResultThenFlipCount + -1;
                   oldPolygonListThenVertexPtrCursor = oldPolygonListThenVertexPtrCursor + 1;
                 } while (cullResultThenFlipCount != 0);
               }
-              forwardedFloatArg1 = (double)_gleSelectPolygonPtr(glContext,polygonList,polygonVertexCount);
+              forwardedFloatArg1 = (double)_gleSelectPolygonPtr(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
           }
 LAB_000f27ac:

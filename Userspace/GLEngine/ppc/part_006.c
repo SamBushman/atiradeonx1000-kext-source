@@ -5724,7 +5724,7 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   int loopIndex2;
   int remaining;
   int loopIndex;
-  undefined4 glErrorCode;
+  undefined4 drawCountThenGlErrorCode;
   bool rendererInfoByte79Clear;
   bool rendererInfoByte79Clear2;
   bool noStateChangePending;
@@ -5747,7 +5747,6 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   uint dispatchFlags;
   uint changeWord3;
   uint loopIndex3;
-  undefined4 uVar11;
   int *modeWord;
   uint *recordedArgsBase;
   int drawRecord;
@@ -5770,14 +5769,14 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   recordedArgsBase = *(uint **)((int)recordedArgs - *recordedArgs);
   drawRecord = (int)recordedArgsBase + recordedArgs[1];
   modeWord = *(int **)((int)recordedArgsBase + recordedArgs[1]);
-  uVar11 = *(undefined4 *)(drawRecord + 4);
+  drawCountThenGlErrorCode = *(undefined4 *)(drawRecord + 4);
   if ((-1 < *(short *)(glContext + 0x4a10)) ||
      (((*(char *)(glContext + 0x4664) != '\0' && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0))
       || (*(char *)(glContext + 0x759c) == '\0')))) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return 8;
     }
-    glErrorCode = 0x502;
+    drawCountThenGlErrorCode = 0x502;
     goto LAB_00045858;
   }
   forwardedFloatArg1ThenCalleeResult = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,drawRecord);
@@ -5870,9 +5869,9 @@ LAB_00045848:
     if (*(int *)(glContext + 0x7574) != 0) {
       return 8;
     }
-    glErrorCode = 0x506;
+    drawCountThenGlErrorCode = 0x506;
 LAB_00045858:
-    *(undefined4 *)(glContext + 0x7574) = glErrorCode;
+    *(undefined4 *)(glContext + 0x7574) = drawCountThenGlErrorCode;
     return 8;
   }
 LAB_0004561c:
@@ -5880,8 +5879,8 @@ LAB_0004561c:
     incomingR6 = 0;
     incomingR8 = 0x14ff;
     incomingR5 = modeWord;
-    incomingR7 = uVar11;
-    rangeExecResult = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,modeWord,0,uVar11,0x14ff,0);
+    incomingR7 = drawCountThenGlErrorCode;
+    rangeExecResult = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,modeWord,0,drawCountThenGlErrorCode,0x14ff,0);
     forwardedFloatArg1ThenCalleeResult = f1AfterCall3;
     if (rangeExecResult != 0) {
       recordedFlagsWord = *recordedArgsBase;
@@ -5994,7 +5993,7 @@ LAB_0004575c:
   *(int *)(glContext + 0x48f0) = drawRecord + 0x2c;
   vertexArrayFunc = _gleGetVertexArrayFunc(glContext);
   _gleDrawArraysOrElements_Core
-            (glContext,modeWord,0,uVar11,arrayTypeFlags,-(uint)*(byte *)(drawRecord + 0xe) >> 0x1f,0,vertexArrayFunc);
+            (glContext,modeWord,0,drawCountThenGlErrorCode,arrayTypeFlags,-(uint)*(byte *)(drawRecord + 0xe) >> 0x1f,0,vertexArrayFunc);
   *(undefined4 *)(glContext + 0x48ec) = 0;
   recordedFlagsWord = *recordedArgsBase;
 LAB_00045934:
