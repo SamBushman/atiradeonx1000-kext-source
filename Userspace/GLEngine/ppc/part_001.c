@@ -1303,8 +1303,8 @@ void FUN_000087ac()
   return;
 }
 
-/* FUN_000087b0 @ 0x87b0 (8 bytes) */
-void FUN_000087b0()
+/* fprSaveLadderFrom_f19 @ 0x87b0 (8 bytes) */
+void fprSaveLadderFrom_f19()
 {
   return;
 }
@@ -1321,8 +1321,8 @@ void FUN_000087c0()
   return;
 }
 
-/* FUN_000087c4 @ 0x87c4 (4 bytes) */
-void FUN_000087c4()
+/* fprSaveLadderFrom_f24 @ 0x87c4 (4 bytes) */
+void fprSaveLadderFrom_f24()
 {
   return;
 }
@@ -1339,8 +1339,8 @@ void FUN_000087cc()
   return;
 }
 
-/* FUN_000087d0 @ 0x87d0 (4 bytes) */
-void FUN_000087d0()
+/* fprSaveLadderFrom_f27 @ 0x87d0 (4 bytes) */
+void fprSaveLadderFrom_f27()
 {
   return;
 }
