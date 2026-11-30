@@ -1146,41 +1146,42 @@ int _glTexImage3D_Comp(glContext, target, level, internalformat, width, height, 
   uint type;
   int pixels;
 {
-  bool bVar1;
-  uint uVar2;
-  int iVar3;
+  bool formatTestResult;
+  uint listPayloadBytes;
+  int imageEndOffset;
   int iVar4;
   int imageSize;
-  undefined4 uVar5;
+  undefined4 texImage3DExecResult;
+  undefined4 fillImageResult;
   undefined4 glErrorCode;
   int *listRecord;
-  int iVar7;
-  int iVar8;
-  double dVar9;
+  int unpackBufferSize;
+  int pixelUnpackBuffer;
+  double bytesPerElement;
   
-  iVar8 = *(int *)(glContext + 0x4a6c);
+  pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   iVar4 = glContext;
-  if (iVar8 == 0) {
+  if (pixelUnpackBuffer == 0) {
 LAB_0009f7b0:
     if (target == 0x8070) {
-      uVar5 = _glTexImage3D_Exec(glContext,0x8070,level,internalformat,width,height,depth,border,
+      texImage3DExecResult = _glTexImage3D_Exec(glContext,0x8070,level,internalformat,width,height,depth,border,
                                  format,type,pixels);
-      return uVar5;
+      return texImage3DExecResult;
     }
     if (type < 0x8037) {
       if (0x8032 < type) {
 LAB_0009f8a0:
         if (format == 0x1908) goto LAB_0009f8ec;
-        bVar1 = format == 0x80e1;
+        formatTestResult = format == 0x80e1;
 LAB_0009f8b4:
-        if (bVar1) {
+        if (formatTestResult) {
 LAB_0009f8ec:
           imageSize = _gleImageSize(format,type,width,height);
           if (imageSize * depth < 1) {
             return imageSize;
           }
-          uVar2 = imageSize * depth + 3U & 0xfffffffc;
-          listRecord = (int *)_gleAddListItem(glContext,PTR__glTexImage3D_ListExec_001103f4,uVar2 + 0x28);
+          listPayloadBytes = imageSize * depth + 3U & 0xfffffffc;
+          listRecord = (int *)_gleAddListItem(glContext,PTR__glTexImage3D_ListExec_001103f4,listPayloadBytes + 0x28);
           if (listRecord == (int *)0x0) {
             return 0;
           }
@@ -1193,16 +1194,16 @@ LAB_0009f8ec:
           listRecord[5] = depth;
           listRecord[7] = format;
           listRecord[8] = type;
-          listRecord[9] = uVar2;
-          if ((int)uVar2 < 1) {
+          listRecord[9] = listPayloadBytes;
+          if ((int)listPayloadBytes < 1) {
             return (int)listRecord;
           }
           if (pixels == 0) {
             return (int)listRecord;
           }
-          uVar5 = _gleFillImage(glContext,width,height,depth,format,type,pixels,
+          fillImageResult = _gleFillImage(glContext,width,height,depth,format,type,pixels,
                                 listRecord + 10);
-          return uVar5;
+          return fillImageResult;
         }
         goto LAB_0009f8b8;
       }
@@ -1217,7 +1218,7 @@ LAB_0009f8ec:
             goto LAB_0009f8b8;
           }
           if (0x1902 < format) goto LAB_0009f8ec;
-          bVar1 = format == 0x1900;
+          formatTestResult = format == 0x1900;
           goto LAB_0009f8b4;
         }
       }
@@ -1226,7 +1227,7 @@ LAB_0009f8ec:
     else if (0x8361 < type) {
       if (type < 0x8365) {
 LAB_0009f898:
-        bVar1 = format == 0x1907;
+        formatTestResult = format == 0x1907;
         goto LAB_0009f8b4;
       }
       if (type < 0x8369) goto LAB_0009f8a0;
@@ -1237,20 +1238,20 @@ LAB_0009f898:
     glErrorCode = 0x500;
   }
   else {
-    iVar3 = _gleOffsetLimitImage3D
+    imageEndOffset = _gleOffsetLimitImage3D
                       (glContext + 0x31cc,width,height,depth,format,type,pixels);
-    iVar7 = *(int *)(iVar8 + 0x38);
-    dVar9 = (double)((double (*)())_gleBytesPerElement)(type);
-    iVar4 = (int)dVar9;
-    if (iVar3 <= iVar7) {
+    unpackBufferSize = *(int *)(pixelUnpackBuffer + 0x38);
+    bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
+    iVar4 = (int)bytesPerElement;
+    if (imageEndOffset <= unpackBufferSize) {
       if (iVar4 == 0) {
         iVar4 = _glePixelBytes(format,type);
       }
       if (pixels == (pixels / iVar4) * iVar4) {
-        if (*(int *)(iVar8 + 0x40) != 0) {
-          _gleSynchronizePluginBuffer(glContext,iVar8 + 0x10);
+        if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
+          _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
-        pixels = pixels + *(int *)(iVar8 + 0x30);
+        pixels = pixels + *(int *)(pixelUnpackBuffer + 0x30);
         goto LAB_0009f7b0;
       }
     }
