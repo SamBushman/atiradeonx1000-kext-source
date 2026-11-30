@@ -5181,9 +5181,9 @@ double _gleCreateDrawArraysOrElementsVertexObject(glContext, param_2)
 }
 
 /* _gleFlushPluginVertexArray @ 0x44964 (212 bytes) */
-void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4)
+void _gleFlushPluginVertexArray(glContext, pluginVertexArrayThenHandleCursor, forwardedArg3, forwardedArg4)
   int glContext;
-  undefined4 *param_2;
+  undefined4 *pluginVertexArrayThenHandleCursor;
   undefined4 forwardedArg3;
   undefined4 forwardedArg4;
 {
@@ -5191,7 +5191,7 @@ void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4
   undefined4 *rendererContext;
   int callbackResult;
   undefined4 rendererVertexArrayHandle;
-  undefined4 uVar5;
+  undefined4 noPriorRendererReturnedOne;
   int rendererBase;
   uint loopIndex;
   uint pendingDirtyWord0;
@@ -5199,27 +5199,27 @@ void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4
   undefined4 *cursor;
   
   rendererBase = glContext + 0x10000;
-  pendingDirtyWord0 = param_2[0xd0];
-  pendingDirtyWord1 = param_2[0xd1];
-  param_2[0xd0] = 0;
-  param_2[0xd1] = 0;
-  uVar5 = 1;
+  pendingDirtyWord0 = pluginVertexArrayThenHandleCursor[0xd0];
+  pendingDirtyWord1 = pluginVertexArrayThenHandleCursor[0xd1];
+  pluginVertexArrayThenHandleCursor[0xd0] = 0;
+  pluginVertexArrayThenHandleCursor[0xd1] = 0;
+  noPriorRendererReturnedOne = 1;
   loopIndex = 0;
-  cursor = param_2 + 0x114;
+  cursor = pluginVertexArrayThenHandleCursor + 0x114;
   while( true ) {
     cursor[1] = cursor[1] | pendingDirtyWord0;
     cursor[2] = cursor[2] | pendingDirtyWord1;
     cursor = cursor + 0x23;
     rendererFuncs = (int *)(rendererBase + -0x777c);
     loopIndex = loopIndex + 1;
-    rendererVertexArrayHandle = *param_2;
-    param_2 = param_2 + 1;
+    rendererVertexArrayHandle = *pluginVertexArrayThenHandleCursor;
+    pluginVertexArrayThenHandleCursor = pluginVertexArrayThenHandleCursor + 1;
     rendererContext = (undefined4 *)(rendererBase + -0x7a54);
     rendererBase = rendererBase + 0x2e0;
-    callbackResult = (**(code **)(*rendererFuncs + 0x1ac))(*rendererContext,rendererVertexArrayHandle,forwardedArg3,forwardedArg4,uVar5);
+    callbackResult = (**(code **)(*rendererFuncs + 0x1ac))(*rendererContext,rendererVertexArrayHandle,forwardedArg3,forwardedArg4,noPriorRendererReturnedOne);
     if (loopIndex == *(byte *)(glContext + 0x85a4)) break;
     if (callbackResult == 1) {
-      uVar5 = 0;
+      noPriorRendererReturnedOne = 0;
     }
   }
   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x100000;

@@ -1427,8 +1427,7 @@ void _glVertexAttribPointerARB_Exec(glContext, index, size, type, normalized, st
   int loopIndex;
   undefined4 *dstCursor;
   undefined4 *srcCursor;
-  int iVar9;
-  int clientState;
+  int clientStateThenTypeByteSize;
   undefined4 *dstCursor2;
   uint packedFormat;
   uint selectMask;
@@ -1436,9 +1435,9 @@ void _glVertexAttribPointerARB_Exec(glContext, index, size, type, normalized, st
   int newBufferObject;
   int attribArrayBase;
   
-  clientState = *(int *)(glContext + 0x4a60);
+  clientStateThenTypeByteSize = *(int *)(glContext + 0x4a60);
   packedFormat = stride << 7 | type & 0xf | (size & 3) << 4 | (normalized & 1) << 6;
-  attribArrayBase = clientState + 0x10;
+  attribArrayBase = clientStateThenTypeByteSize + 0x10;
   if (-1 < *(short *)(glContext + 0x4a10)) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
@@ -1457,8 +1456,8 @@ LAB_000a49a4:
     goto LAB_000a49a4;
   }
   attribBit = 1 << (index & 0x3f);
-  *(uint *)(clientState + 0x350) = *(uint *)(clientState + 0x350) | attribBit;
-  *(undefined4 *)(clientState + 0x354) = *(undefined4 *)(clientState + 0x354);
+  *(uint *)(clientStateThenTypeByteSize + 0x350) = *(uint *)(clientStateThenTypeByteSize + 0x350) | attribBit;
+  *(undefined4 *)(clientStateThenTypeByteSize + 0x354) = *(undefined4 *)(clientStateThenTypeByteSize + 0x354);
   attribRecord = attribArrayBase + slot * 0x18;
   if (*(int *)(attribRecord + 0x20) != pointer) {
     *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x100000;
@@ -1466,15 +1465,15 @@ LAB_000a49a4:
   slotByteOffset = slot * 4;
   *(int *)(attribRecord + 0x20) = pointer;
   oldBufferObject = *(int *)(slotByteOffset + attribArrayBase + 0x350);
-  newBufferObject = *(int *)(clientState + 0x358);
+  newBufferObject = *(int *)(clientStateThenTypeByteSize + 0x358);
   if (newBufferObject != oldBufferObject) {
     if ((oldBufferObject != 0) && (newRefCount = *(int *)(oldBufferObject + 8) + -1, *(int *)(oldBufferObject + 8) = newRefCount, newRefCount == 0))
     {
       _gleFreeBufferObject(glContext,oldBufferObject);
     }
     if (newBufferObject == 0) {
-      *(uint *)(clientState + 0x338) = *(uint *)(clientState + 0x338) & ~attribBit;
-      *(undefined4 *)(clientState + 0x33c) = *(undefined4 *)(clientState + 0x33c);
+      *(uint *)(clientStateThenTypeByteSize + 0x338) = *(uint *)(clientStateThenTypeByteSize + 0x338) & ~attribBit;
+      *(undefined4 *)(clientStateThenTypeByteSize + 0x33c) = *(undefined4 *)(clientStateThenTypeByteSize + 0x33c);
       loopIndex = 0;
       if (*(char *)(glContext + 0x85a4) != '\0') {
         dstCursor = (undefined4 *)(slot * 4 + attribArrayBase + 0x3d0);
@@ -1487,8 +1486,8 @@ LAB_000a49a4:
     }
     else {
       *(int *)(newBufferObject + 8) = *(int *)(newBufferObject + 8) + 1;
-      *(uint *)(clientState + 0x338) = *(uint *)(clientState + 0x338) | attribBit;
-      *(undefined4 *)(clientState + 0x33c) = *(undefined4 *)(clientState + 0x33c);
+      *(uint *)(clientStateThenTypeByteSize + 0x338) = *(uint *)(clientStateThenTypeByteSize + 0x338) | attribBit;
+      *(undefined4 *)(clientStateThenTypeByteSize + 0x33c) = *(undefined4 *)(clientStateThenTypeByteSize + 0x33c);
       loopIndex = 0;
       if (*(char *)(glContext + 0x85a4) != '\0') {
         srcCursor = (undefined4 *)(newBufferObject + 0x10);
@@ -1502,11 +1501,11 @@ LAB_000a49a4:
         } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
       }
     }
-    savedWord350 = *(undefined4 *)(clientState + 0x350);
-    savedWord354 = *(uint *)(clientState + 0x354);
+    savedWord350 = *(undefined4 *)(clientStateThenTypeByteSize + 0x350);
+    savedWord354 = *(uint *)(clientStateThenTypeByteSize + 0x354);
     *(int *)(slotByteOffset + attribArrayBase + 0x350) = newBufferObject;
-    *(undefined4 *)(clientState + 0x350) = savedWord350;
-    *(uint *)(clientState + 0x354) = savedWord354 | 0x10;
+    *(undefined4 *)(clientStateThenTypeByteSize + 0x350) = savedWord350;
+    *(uint *)(clientStateThenTypeByteSize + 0x354) = savedWord354 | 0x10;
   }
   if (newBufferObject != 0) {
     pointer = pointer + *(int *)(newBufferObject + 0x30);
@@ -1518,18 +1517,18 @@ LAB_000a49a4:
   switch(type) {
   case 0x1400:
   case 0x1401:
-    iVar9 = 1;
+    clientStateThenTypeByteSize = 1;
     break;
   case 0x1402:
   case 0x1403:
-    iVar9 = 2;
+    clientStateThenTypeByteSize = 2;
     break;
   case 0x1404:
   case 0x1405:
-    iVar9 = 4;
+    clientStateThenTypeByteSize = 4;
     break;
   case 0x1406:
-    iVar9 = 4;
+    clientStateThenTypeByteSize = 4;
     goto LAB_000a4974;
   default:
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1538,11 +1537,11 @@ LAB_000a49a4:
     glErrorCode = 0x500;
     goto LAB_000a49a4;
   case 0x140a:
-    iVar9 = 8;
+    clientStateThenTypeByteSize = 8;
 LAB_000a4974:
     normalized = 0;
   }
-  *(char *)(attribRecord + 0x2c) = (char)iVar9;
+  *(char *)(attribRecord + 0x2c) = (char)clientStateThenTypeByteSize;
   typeFlags = (ushort)type;
   if (normalized != 0) {
     typeFlags = typeFlags | 0x8000;
@@ -1550,7 +1549,7 @@ LAB_000a4974:
   *(ushort *)(attribRecord + 0x28) = typeFlags;
   *(short *)(attribRecord + 0x2a) = (short)size;
   if (stride < 1) {
-    stride = size * iVar9;
+    stride = size * clientStateThenTypeByteSize;
   }
   *(uint *)(attribRecord + 0x34) = packedFormat;
   *(int *)(attribRecord + 0x24) = stride;
@@ -2831,10 +2830,10 @@ void _gleForcePushMaterial(glContext, materialIndex)
   int glContext;
   int materialIndex;
 {
-  undefined4 uVar1;
+  undefined4 copiedShininessWord;
   undefined8 *newMaterial;
   undefined8 *currentMaterial;
-  undefined8 uVar4;
+  undefined8 copiedQword38;
   
   newMaterial = *(undefined8 **)(glContext + 0x4dd8);
   currentMaterial = *(undefined8 **)(materialIndex * 4 + glContext + 0x4dd0);
@@ -2852,13 +2851,13 @@ void _gleForcePushMaterial(glContext, materialIndex)
   newMaterial[4] = currentMaterial[4];
   newMaterial[5] = currentMaterial[5];
   newMaterial[6] = currentMaterial[6];
-  uVar4 = currentMaterial[7];
+  copiedQword38 = currentMaterial[7];
   *(undefined4 *)(newMaterial + 0x47) = 0;
-  newMaterial[7] = uVar4;
-  uVar1 = *(undefined4 *)(currentMaterial + 8);
+  newMaterial[7] = copiedQword38;
+  copiedShininessWord = *(undefined4 *)(currentMaterial + 8);
   *(undefined4 *)(newMaterial + 0x3c) = 0;
   *(undefined8 **)(currentMaterial + 0x47) = newMaterial;
-  *(undefined4 *)(newMaterial + 8) = uVar1;
+  *(undefined4 *)(newMaterial + 8) = copiedShininessWord;
   *(undefined8 **)((int)newMaterial + 0x23c) = currentMaterial;
   *(undefined8 **)(materialIndex * 4 + glContext + 0x4dd0) = newMaterial;
   *(undefined4 *)((int)newMaterial + 0x234) = 0x1f000000;

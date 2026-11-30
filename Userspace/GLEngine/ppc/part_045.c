@@ -227,7 +227,7 @@ int _gleClipLinesPlane(int glContext,int *lineVertexList,int vertexPointerCount,
   float zeroDistance;
   int keptVertex;
   int clippedVertex;
-  int iVar10;
+  int returnCountThenPlaneRecordThenLineEnd;
   int planeCount;
   int planeLoopIndex;
   int *planeIndexCursor;
@@ -237,32 +237,32 @@ int _gleClipLinesPlane(int glContext,int *lineVertexList,int vertexPointerCount,
   
   planeCount = *(int *)(glContext + 0x4dfc);
   planeLoopIndex = 0;
-  iVar10 = vertexPointerCount;
+  returnCountThenPlaneRecordThenLineEnd = vertexPointerCount;
   if (0 < planeCount) {
     planeIndexCursor = (int *)(glContext + 0x4e00);
     do {
       zeroDistance = FLOAT_00108e50;
-      iVar10 = *planeIndexCursor;
+      returnCountThenPlaneRecordThenLineEnd = *planeIndexCursor;
       planeIndexCursor = planeIndexCursor + 1;
-      iVar10 = glContext + iVar10 * 0x10;
-      planeX = *(float *)(iVar10 + 0x418c);
-      planeW = *(float *)(iVar10 + 0x4198);
-      planeY = *(float *)(iVar10 + 0x4190);
-      planeZ = *(float *)(iVar10 + 0x4194);
+      returnCountThenPlaneRecordThenLineEnd = glContext + returnCountThenPlaneRecordThenLineEnd * 0x10;
+      planeX = *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x418c);
+      planeW = *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x4198);
+      planeY = *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x4190);
+      planeZ = *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x4194);
       outCursor = lineVertexList;
       for (inCursor = lineVertexList; inCursor < lineVertexList + vertexPointerCount + -1; inCursor = inCursor + 2) {
         startVertex = *inCursor;
-        iVar10 = inCursor[1];
+        returnCountThenPlaneRecordThenLineEnd = inCursor[1];
         startDistance = *(float *)(startVertex + 0x2c) * planeW +
                 (*(float *)(startVertex + 0x28) * planeZ +
                 (*(float *)(startVertex + 0x20) * planeX + *(float *)(startVertex + 0x24) * planeY));
-        endDistanceThenClipParameter = *(float *)(iVar10 + 0x2c) * planeW +
-                (*(float *)(iVar10 + 0x28) * planeZ +
-                (*(float *)(iVar10 + 0x20) * planeX + *(float *)(iVar10 + 0x24) * planeY));
+        endDistanceThenClipParameter = *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x2c) * planeW +
+                (*(float *)(returnCountThenPlaneRecordThenLineEnd + 0x28) * planeZ +
+                (*(float *)(returnCountThenPlaneRecordThenLineEnd + 0x20) * planeX + *(float *)(returnCountThenPlaneRecordThenLineEnd + 0x24) * planeY));
         if (startDistance < zeroDistance) {
           if (zeroDistance <= endDistanceThenClipParameter) {
             endDistanceThenClipParameter = startDistance / (startDistance - endDistanceThenClipParameter);
-            keptVertex = iVar10;
+            keptVertex = returnCountThenPlaneRecordThenLineEnd;
             clippedVertex = startVertex;
 LAB_000d7dc4:
             (**(int ( **)(int,int,int,int,double))(glContext + 0x49c8))(glContext, clippedVertex, keptVertex, clippedVertex, (double)endDistanceThenClipParameter);
@@ -273,20 +273,20 @@ LAB_000d7dc4:
           if (endDistanceThenClipParameter < zeroDistance) {
             endDistanceThenClipParameter = endDistanceThenClipParameter / (endDistanceThenClipParameter - startDistance);
             keptVertex = startVertex;
-            clippedVertex = iVar10;
+            clippedVertex = returnCountThenPlaneRecordThenLineEnd;
             goto LAB_000d7dc4;
           }
 LAB_000d7dd0:
           *outCursor = startVertex;
-          outCursor[1] = iVar10;
+          outCursor[1] = returnCountThenPlaneRecordThenLineEnd;
           outCursor = outCursor + 2;
         }
       }
       vertexPointerCount = (int)outCursor - (int)lineVertexList >> 2;
-      iVar10 = 0;
-    } while ((1 < vertexPointerCount) && (planeLoopIndex = planeLoopIndex + 1, iVar10 = vertexPointerCount, planeLoopIndex < planeCount));
+      returnCountThenPlaneRecordThenLineEnd = 0;
+    } while ((1 < vertexPointerCount) && (planeLoopIndex = planeLoopIndex + 1, returnCountThenPlaneRecordThenLineEnd = vertexPointerCount, planeLoopIndex < planeCount));
   }
-  return iVar10;
+  return returnCountThenPlaneRecordThenLineEnd;
 }
 
 /* _gleFeedbackLinesFunc_body @ 0xd7e1c (776 bytes) */

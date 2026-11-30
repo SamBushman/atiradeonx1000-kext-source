@@ -1236,12 +1236,12 @@ void _glGetRenderbufferParameterivEXT_Exec(glContext, target, pname, params)
 {
   byte glContextByte85a8;
   undefined4 glErrorCode;
-  int iVar3;
-  int iVar4;
+  int textureSizeQueryPname;
+  int renderbufferObjectThenRendererSlot;
   uint parameterValue;
   int queriedFormat [5];
   
-  iVar4 = *(int *)(glContext + 0x7448);
+  renderbufferObjectThenRendererSlot = *(int *)(glContext + 0x7448);
   if (-1 < *(short *)(glContext + 0x4a10)) {
 LAB_000664c4:
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1260,19 +1260,19 @@ switchD_00066504_caseD_8d45:
     glErrorCode = 0x500;
     goto LAB_000666bc;
   }
-  if (iVar4 == 0) goto LAB_000664c4;
+  if (renderbufferObjectThenRendererSlot == 0) goto LAB_000664c4;
   switch(pname) {
   case 0x8d42:
-    parameterValue = (uint)*(ushort *)(iVar4 + 0xd8);
+    parameterValue = (uint)*(ushort *)(renderbufferObjectThenRendererSlot + 0xd8);
     break;
   case 0x8d43:
-    parameterValue = (uint)*(ushort *)(iVar4 + 0xda);
+    parameterValue = (uint)*(ushort *)(renderbufferObjectThenRendererSlot + 0xda);
     break;
   case 0x8d44:
-    iVar4 = (uint)*(byte *)(glContext + 0x85a8) * 4 + iVar4;
+    renderbufferObjectThenRendererSlot = (uint)*(byte *)(glContext + 0x85a8) * 4 + renderbufferObjectThenRendererSlot;
     (**(code **)(glContext + 0x479c))
-              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(iVar4 + 0x10),0,0,((unsigned char *)0x00001003U),
-               &parameterValue,iVar4);
+              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(renderbufferObjectThenRendererSlot + 0x10),0,0,((unsigned char *)0x00001003U),
+               &parameterValue,renderbufferObjectThenRendererSlot);
     if (parameterValue == 0) {
       parameterValue = 0x1908;
     }
@@ -1283,22 +1283,22 @@ switchD_00066504_caseD_8d45:
   case 0x8d51:
   case 0x8d52:
   case 0x8d53:
-    iVar3 = pname + -0xcf4;
+    textureSizeQueryPname = pname + -0xcf4;
     glContextByte85a8 = *(byte *)(glContext + 0x85a8);
     goto LAB_000665d0;
   case 0x8d54:
     glContextByte85a8 = *(byte *)(glContext + 0x85a8);
-    iVar3 = 0x884a;
+    textureSizeQueryPname = 0x884a;
 LAB_000665d0:
     (**(code **)(glContext + 0x479c))
-              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)((uint)glContextByte85a8 * 4 + iVar4 + 0x10),0,0
-               ,iVar3,params);
+              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)((uint)glContextByte85a8 * 4 + renderbufferObjectThenRendererSlot + 0x10),0,0
+               ,textureSizeQueryPname,params);
     return;
   case 0x8d55:
-    iVar4 = (uint)*(byte *)(glContext + 0x85a8) * 4 + iVar4;
+    renderbufferObjectThenRendererSlot = (uint)*(byte *)(glContext + 0x85a8) * 4 + renderbufferObjectThenRendererSlot;
     (**(code **)(glContext + 0x479c))
-              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(iVar4 + 0x10),0,0,((unsigned char *)0x00001003U),
-               queriedFormat,iVar4);
+              (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(renderbufferObjectThenRendererSlot + 0x10),0,0,((unsigned char *)0x00001003U),
+               queriedFormat,renderbufferObjectThenRendererSlot);
     if (queriedFormat[0] == 0x8d47) {
       parameterValue = 4;
     }

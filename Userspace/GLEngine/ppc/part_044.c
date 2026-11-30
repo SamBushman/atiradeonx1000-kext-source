@@ -682,26 +682,26 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
   int image;
   undefined4 filterData;
 {
-  undefined1 *puVar1;
-  undefined1 *puVar2;
-  undefined4 uVar3;
+  undefined1 *dstConvertDescPtrA;
+  undefined1 *dstConvertDescPtrB;
+  undefined4 forwardedHeight;
   int unpackStore;
   undefined1 *pixelBytesOutPtr;
   int *startOffsetOutPtr;
-  int local_c0;
-  undefined4 local_bc;
-  undefined1 auStack_b8 [4];
-  undefined1 auStack_b4 [4];
-  undefined4 local_b0;
-  int local_ac;
-  undefined1 auStack_a8 [4];
-  undefined1 auStack_a4 [4];
-  undefined4 local_a0;
-  uint local_9c;
-  undefined4 local_98;
-  int local_94;
-  undefined4 local_90;
-  undefined1 local_54;
+  int srcImagePtr;
+  undefined4 srcRowBytes;
+  undefined1 srcConvertDescA [4];
+  undefined1 srcConvertDescB [4];
+  undefined4 dstImagePtr;
+  int dstRowBytes;
+  undefined1 dstConvertDescA [4];
+  undefined1 dstConvertDescB [4];
+  undefined4 unitCount;
+  uint copyFlags;
+  undefined4 dstPixelOpFlags;
+  int imageWidth;
+  undefined4 imageHeight;
+  undefined1 processReserved;
   undefined4 rowBytes;
   undefined1 rowPadding [4];
   undefined1 imageBytes [4];
@@ -712,32 +712,32 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
   unpackStore = glContext + 0x31cc;
   pixelBytesOutPtr = pixelBytes;
   startOffsetOutPtr = startOffset;
-  uVar3 = height;
+  forwardedHeight = height;
   _glePixelPackSettings
             (glContext,internalformat,type,width,height,unpackStore,pixelBytesOutPtr,startOffsetOutPtr,&rowBytes,rowPadding,
              imageBytes,imagePadding);
-  _glgConvertType(format,sourceType,auStack_b8,auStack_b4,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
-  puVar1 = auStack_a8;
-  puVar2 = auStack_a4;
-  _glgConvertType(internalformat,type,puVar1,puVar2,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
-  local_c0 = image + startOffset[0];
-  local_98 = 5;
-  local_bc = rowBytes;
-  local_a0 = 2;
-  local_b0 = filterData;
-  local_9c = 0;
-  local_94 = width;
-  local_90 = height;
-  local_ac = _glePixelBytes(internalformat,type);
-  local_ac = width * local_ac;
-  local_54 = 0;
+  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  dstConvertDescPtrA = dstConvertDescA;
+  dstConvertDescPtrB = dstConvertDescB;
+  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  srcImagePtr = image + startOffset[0];
+  dstPixelOpFlags = 5;
+  srcRowBytes = rowBytes;
+  unitCount = 2;
+  dstImagePtr = filterData;
+  copyFlags = 0;
+  imageWidth = width;
+  imageHeight = height;
+  dstRowBytes = _glePixelBytes(internalformat,type);
+  dstRowBytes = width * dstRowBytes;
+  processReserved = 0;
   if (*(char *)(glContext + 0x31e4) != '\0') {
-    local_9c = local_9c | 1;
+    copyFlags = copyFlags | 1;
   }
   if (*(char *)(glContext + 0x31e5) != '\0') {
-    local_9c = local_9c | 4;
+    copyFlags = copyFlags | 4;
   }
-  _glgProcessPixels(glContext + 0x31a8,&local_c0,puVar1,puVar2,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  _glgProcessPixels(glContext + 0x31a8,&srcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
   return;
 }
 
@@ -1781,15 +1781,15 @@ void _gleAddVertexMaterialNoop()
 }
 
 /* _gleAddVertexMaterial @ 0xd4260 (132 bytes) */
-void _gleAddVertexMaterial(glContext, param_2)
+void _gleAddVertexMaterial(glContext, vertex)
   int glContext;
-  int param_2;
+  int vertex;
 {
   int nextLinkThenCurrentNextLink;
   int material;
   int prevLinkThenCurrentMaterial;
   
-  material = *(int *)(param_2 + 0x74);
+  material = *(int *)(vertex + 0x74);
   *(undefined4 *)(material + 0x1e0) = 1;
   if (material == glContext + 0x2c20) {
     return;

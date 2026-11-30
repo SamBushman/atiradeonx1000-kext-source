@@ -137,16 +137,21 @@ LAB_00045bc4:
 }
 
 /* _glReadPixels_Exec @ 0x45bcc (1436 bytes) */
-void _glReadPixels_Exec(int glContext,undefined4 x,undefined4 y,uint width,int height,uint format,uint type,int pixels,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glReadPixels_Exec(int glContext,undefined4 x,undefined4 y,uint width,int height,uint format,uint type,int pixels,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   int loopIndex3;
   int loopIndex2;
   int loopIndex;
   undefined4 glErrorCode;
-  bool bVar1;
+  bool formatOutsideRange;
+  bool rendererInfoByte79Zero;
+  bool formatMatchesPackedType;
   bool noStateChangePending;
   char rendererInfoByte79;
-  int iVar3;
+  int forwardedHeight;
+  int pluginReadResult;
+  int elementBytes;
+  int dirtyBitArrayWord;
   undefined4 forwardedY;
   int *srcCursor;
   int pixelPackBufferThenFlagCursor;
@@ -159,7 +164,7 @@ void _glReadPixels_Exec(int glContext,undefined4 x,undefined4 y,uint width,int h
   uint changeWord3;
   int *changeWordCursor;
   int bufferSize;
-  double extraout_f1;
+  double updateMatrixCalleeF1;
   double bytesPerElement;
   
   if (type < 0x8037) {
@@ -182,18 +187,18 @@ LAB_00045d00:
 LAB_00045c78:
       if (format != 0x8000) {
         if (format < 0x8001) {
-          bVar1 = 10 < format - 0x1900;
+          formatOutsideRange = 10 < format - 0x1900;
         }
         else {
-          bVar1 = 1 < format - 0x80e0;
+          formatOutsideRange = 1 < format - 0x80e0;
         }
-        if (bVar1) goto LAB_00046040;
+        if (formatOutsideRange) goto LAB_00046040;
       }
     }
     else {
 LAB_00045cb8:
       if (format != 0x1908) {
-        bVar1 = format == 0x80e1;
+        formatMatchesPackedType = format == 0x80e1;
         goto LAB_00045ccc;
       }
     }
@@ -203,18 +208,18 @@ LAB_00045d24:
       matrixChangeBits = *(int *)(glContext + 0x50ac);
       forwardedY = y;
       forwardedWidth = width;
-      iVar3 = height;
+      forwardedHeight = height;
       forwardedFormat = format;
       if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
         framebufferObject = *(int *)(glContext + 0x744c);
-        fparam_1 = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
       }
       if (*(char *)(glContext + 0x4691) != '\0') {
         changeWordCursor = (int *)(glContext + 0x310);
         rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
         if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,forwardedWidth,iVar3,forwardedFormat,matrixChangeBits,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,forwardedWidth,forwardedHeight,forwardedFormat,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                      forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
@@ -226,9 +231,9 @@ LAB_00045e20:
           loopIndex2 = 0;
           srcCursor = (int *)(glContext + 0x324);
           do {
-            iVar3 = *srcCursor;
+            dirtyBitArrayWord = *srcCursor;
             srcCursor = srcCursor + 1;
-            if (iVar3 != 0) {
+            if (dirtyBitArrayWord != 0) {
               *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
               break;
             }
@@ -245,14 +250,14 @@ LAB_00045e20:
             goto LAB_00045e20;
           }
         }
-        bVar1 = rendererInfoByte79 == '\0';
-        if (bVar1) {
+        rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+        if (rendererInfoByte79Zero) {
           changeWord3 = changeWord3 & 0x17000000;
         }
         else {
           changeWord3 = changeWord3 & 0x17ffffff;
         }
-        if (bVar1) {
+        if (rendererInfoByte79Zero) {
           noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
                   *(int *)(glContext + 800) == 0;
         }
@@ -318,17 +323,17 @@ LAB_0004611c:
       imageEndOffset = _gleOffsetLimitImage(glContext + 0x31b0,width,height,format,type,pixels);
       bufferSize = *(int *)(pixelPackBufferThenFlagCursor + 0x38);
       bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
-      iVar3 = (int)bytesPerElement;
+      elementBytes = (int)bytesPerElement;
       if (imageEndOffset <= bufferSize) {
-        if (iVar3 == 0) {
-          iVar3 = _glePixelBytes(format,type);
+        if (elementBytes == 0) {
+          elementBytes = _glePixelBytes(format,type);
         }
-        if (pixels == (pixels / iVar3) * iVar3) {
+        if (pixels == (pixels / elementBytes) * elementBytes) {
           pixels = pixels + *(int *)(pixelPackBufferThenFlagCursor + 0x30);
-          iVar3 = (**(code **)(glContext + 0x46a0))
+          pluginReadResult = (**(code **)(glContext + 0x46a0))
                             (*(undefined4 *)(glContext + 0x4688),x,y,width,height,
                              format,type,pixels);
-          if (iVar3 != 0) {
+          if (pluginReadResult != 0) {
             *(undefined4 *)(pixelPackBufferThenFlagCursor + 0x40) =
                  *(undefined4 *)
                   ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -354,9 +359,9 @@ LAB_0004611c:
     if (0x8364 < type) goto LAB_00045cb8;
     if (type < 0x8362) goto LAB_00045d00;
 LAB_00045cb0:
-    bVar1 = format == 0x1907;
+    formatMatchesPackedType = format == 0x1907;
 LAB_00045ccc:
-    if (bVar1) goto LAB_00045d24;
+    if (formatMatchesPackedType) goto LAB_00045d24;
   }
   else {
     if (1 < type - 0x85ba) goto LAB_00045d00;
@@ -397,27 +402,27 @@ void _glGetTexLevelParameteriv_Exec_body(glContext, target, level, pname, params
 {
   int remaining;
   int loopIndex;
-  bool bVar1;
+  bool rendererInfoByte79Zero;
   bool noStateChangePending;
   char rendererInfoByte79;
   undefined4 glErrorCode;
-  uint uVar4;
-  int iVar5;
+  uint faceIndex;
+  int levelRecord;
   int matrixChangeBits;
   int *srcCursor;
   int textureObject;
-  int iVar8;
+  int dirtyBitArrayWord;
   int framebufferObject;
-  undefined *puVar9;
-  uint *puVar10;
+  undefined *forwardedPname;
+  uint *forwardedParams;
   undefined4 incomingR8;
-  uint uVar11;
+  uint forwardedLevel;
   uint dispatchFlags;
   uint changeWord3;
   int *changeWordCursor;
-  double extraout_f1;
-  double extraout_f1_00;
-  double fparam_1;
+  double f1AfterCall;
+  double updateMatrixCalleeF1;
+  double forwardedFloatArg1ThenCalleeResult;
   double incomingFpr2;
   double incomingFpr3;
   double incomingFpr4;
@@ -425,12 +430,12 @@ void _glGetTexLevelParameteriv_Exec_body(glContext, target, level, pname, params
   double incomingFpr6;
   double incomingFpr7;
   double incomingFpr8;
-  uint local_40 [7];
+  uint queriedValues [7];
   
-  local_40[0] = 0xffffffff;
-  uVar11 = level;
-  puVar9 = pname;
-  puVar10 = params;
+  queriedValues[0] = 0xffffffff;
+  forwardedLevel = level;
+  forwardedPname = pname;
+  forwardedParams = params;
   textureObject = ((int (*)())_gleLookUpTexture)(glContext,target);
   if (-1 < *(short *)(glContext + 0x4a10)) {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -447,20 +452,20 @@ void _glGetTexLevelParameteriv_Exec_body(glContext, target, level, pname, params
     glErrorCode = 0x501;
     goto LAB_00046300;
   }
-  uVar4 = target - 0x8515;
-  if (5 < uVar4) {
-    uVar4 = 0;
+  faceIndex = target - 0x8515;
+  if (5 < faceIndex) {
+    faceIndex = 0;
   }
-  iVar5 = textureObject + uVar4 * 0x168 + level * 0x18;
+  levelRecord = textureObject + faceIndex * 0x168 + level * 0x18;
   if ((undefined *)0x8061 < pname) {
     if (pname < (undefined *)0x86a2) {
       if ((undefined *)0x869f < pname) {
 LAB_000462e8:
-        local_40[0] = 0xffffffff;
+        queriedValues[0] = 0xffffffff;
         goto LAB_00046318;
       }
       if (pname == (undefined *)0x8071) {
-        local_40[0] = (uint)*(ushort *)(iVar5 + 0xcc);
+        queriedValues[0] = (uint)*(ushort *)(levelRecord + 0xcc);
         goto LAB_00046318;
       }
     }
@@ -479,31 +484,31 @@ LAB_00046300:
     if (((unsigned char *)0x00001001) < pname) {
       if (pname == ((unsigned char *)0x00001003)) goto LAB_000462e8;
       if (pname == ((unsigned char *)0x00001005)) {
-        local_40[0] = (uint)*(byte *)(iVar5 + 0xce);
+        queriedValues[0] = (uint)*(byte *)(levelRecord + 0xce);
         goto LAB_00046318;
       }
     }
     else if (pname == (undefined *)0x1000) {
-      local_40[0] = (uint)*(ushort *)(iVar5 + 200);
+      queriedValues[0] = (uint)*(ushort *)(levelRecord + 200);
       goto LAB_00046318;
     }
     goto LAB_000462f0;
   }
-  local_40[0] = (uint)*(ushort *)(iVar5 + 0xca);
+  queriedValues[0] = (uint)*(ushort *)(levelRecord + 0xca);
 LAB_00046318:
   if ((*(ushort *)(textureObject + 0x24) & 0x100) == 0) goto LAB_00046520;
   matrixChangeBits = *(int *)(glContext + 0x50ac);
-  fparam_1 = extraout_f1;
+  forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1_00;
+    forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00046520;
   framebufferObject = *(int *)(glContext + 0x744c);
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,uVar11,puVar9,puVar10,incomingR8,matrixChangeBits,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedLevel,forwardedPname,forwardedParams,incomingR8,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,incomingFpr2,incomingFpr3,incomingFpr4,
                incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
@@ -515,9 +520,9 @@ LAB_00046418:
     loopIndex = 0;
     srcCursor = (int *)(glContext + 0x324);
     do {
-      iVar8 = *srcCursor;
+      dirtyBitArrayWord = *srcCursor;
       srcCursor = srcCursor + 1;
-      if (iVar8 != 0) {
+      if (dirtyBitArrayWord != 0) {
         *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
         break;
       }
@@ -534,14 +539,14 @@ LAB_00046418:
       goto LAB_00046418;
     }
   }
-  bVar1 = rendererInfoByte79 == '\0';
-  if (bVar1) {
+  rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+  if (rendererInfoByte79Zero) {
     changeWord3 = changeWord3 & 0x17000000;
   }
   else {
     changeWord3 = changeWord3 & 0x17ffffff;
   }
-  if (bVar1) {
+  if (rendererInfoByte79Zero) {
     noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
             *(int *)(glContext + 800) == 0;
   }
@@ -575,16 +580,16 @@ LAB_00046418:
     remaining = remaining + -1;
   } while (remaining != 0);
 LAB_00046520:
-  if ((local_40[0] == 0xffffffff) || ((*(ushort *)(textureObject + 0x24) & 0x100) != 0)) {
+  if ((queriedValues[0] == 0xffffffff) || ((*(ushort *)(textureObject + 0x24) & 0x100) != 0)) {
     (**(code **)(glContext + 0x479c))
               (*(undefined4 *)(glContext + 0x4688),
-               *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),uVar4,level,pname,
-               local_40);
+               *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),faceIndex,level,pname,
+               queriedValues);
   }
-  if ((pname == ((unsigned char *)0x00001003)) && (local_40[0] == 0)) {
-    local_40[0] = 1;
+  if ((pname == ((unsigned char *)0x00001003)) && (queriedValues[0] == 0)) {
+    queriedValues[0] = 1;
   }
-  *params = local_40[0];
+  *params = queriedValues[0];
   return;
 }
 
@@ -6815,17 +6820,17 @@ switchD_0004e8f4_default:
 }
 
 /* _gleArrayIncAndStoreVertexLoop @ 0x4eb5c (224 bytes) */
-int _gleArrayIncAndStoreVertexLoop(emitCursor, loopStartAddress, increment, param_4)
+int _gleArrayIncAndStoreVertexLoop(emitCursor, loopStartAddress, increment, indexSourceCode)
   uint *emitCursor;
   int loopStartAddress;
   uint increment;
-  undefined4 param_4;
+  undefined4 indexSourceCode;
 {
   uint *cursor;
   
   *emitCursor = increment & 0xffff | 0x38a50000;
   cursor = emitCursor + 1;
-  switch(param_4) {
+  switch(indexSourceCode) {
   default:
     (*(volatile unsigned int *)0x0) = 0;
     goto LAB_0004ec20;

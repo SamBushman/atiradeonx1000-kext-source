@@ -1105,13 +1105,14 @@ int _gliDestroyPixelFormat(pixelFormatNode)
 {
   bool reachedListEnd;
   uint scanNodeFlags;
-  int iVar3;
+  int returnedErrorCode;
+  int pixelFormatPlugin;
   uint nodeFlags;
   int pluginDestroyResult;
   int firstError;
   int *nextGroupNode;
   
-  iVar3 = 0x271e;
+  returnedErrorCode = 0x271e;
   firstError = 0;
   if (pixelFormatNode != (int *)0x0) {
     do {
@@ -1130,20 +1131,20 @@ int _gliDestroyPixelFormat(pixelFormatNode)
           scanNodeFlags = nextGroupNode[1];
         }
       }
-      iVar3 = ((int (*)())_glepGetPlugin)(nodeFlags & 0xff00);
+      pixelFormatPlugin = ((int (*)())_glepGetPlugin)(nodeFlags & 0xff00);
       pluginDestroyResult = 0x271f;
-      if (iVar3 != 0) {
-        pluginDestroyResult = (**(code **)(iVar3 + 0x11c))(pixelFormatNode);
+      if (pixelFormatPlugin != 0) {
+        pluginDestroyResult = (**(code **)(pixelFormatPlugin + 0x11c))(pixelFormatNode);
       }
-      iVar3 = firstError;
+      returnedErrorCode = firstError;
       if ((pluginDestroyResult != 0) && (firstError == 0)) {
-        iVar3 = pluginDestroyResult;
+        returnedErrorCode = pluginDestroyResult;
       }
-      firstError = iVar3;
+      firstError = returnedErrorCode;
       pixelFormatNode = nextGroupNode;
     } while (!reachedListEnd);
   }
-  return iVar3;
+  return returnedErrorCode;
 }
 
 /* _glepGetPlugin @ 0x2cd0 (72 bytes) */

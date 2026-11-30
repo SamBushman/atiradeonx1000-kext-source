@@ -923,35 +923,36 @@ void _gleShaderParse(glContext, shaderObject)
   int glContext;
   int shaderObject;
 {
-  int iVar1;
+  int compilerHandle;
+  int infoLogBuffer;
   undefined1 compileSucceeded;
-  undefined4 uVar2;
+  undefined4 infoLogPointerThenLength;
   char *infoLog;
   undefined4 sourceStrings [4];
   
   if (*(char *)(shaderObject + 0x24) != '\0') {
-    iVar1 = *(int *)(shaderObject + 0x30);
+    compilerHandle = *(int *)(shaderObject + 0x30);
     sourceStrings[0] = *(undefined4 *)(shaderObject + 0x2c);
     *(undefined1 *)(shaderObject + 0x25) = 0;
-    if (iVar1 == 0) {
-      iVar1 = _ShConstructCompiler(*(int *)(shaderObject + 0x20) != 0x8b31,0);
-      *(int *)(shaderObject + 0x30) = iVar1;
+    if (compilerHandle == 0) {
+      compilerHandle = _ShConstructCompiler(*(int *)(shaderObject + 0x20) != 0x8b31,0);
+      *(int *)(shaderObject + 0x30) = compilerHandle;
     }
-    compileSucceeded = _ShCompile(iVar1,sourceStrings,1,*(undefined4 *)(glContext + 0x7594),
+    compileSucceeded = _ShCompile(compilerHandle,sourceStrings,1,*(undefined4 *)(glContext + 0x7594),
                        *(undefined4 *)(glContext + 0x7598));
     *(undefined1 *)(shaderObject + 0x24) = 0;
     *(undefined1 *)(shaderObject + 0x25) = compileSucceeded;
-    uVar2 = _ShGetInfoLog(*(undefined4 *)(shaderObject + 0x30));
-    uVar2 = _strlen(uVar2);
-    *(undefined4 *)(shaderObject + 0x1c) = uVar2;
+    infoLogPointerThenLength = _ShGetInfoLog(*(undefined4 *)(shaderObject + 0x30));
+    infoLogPointerThenLength = _strlen(infoLogPointerThenLength);
+    *(undefined4 *)(shaderObject + 0x1c) = infoLogPointerThenLength;
     if (*(int *)(shaderObject + 0x18) != 0) {
       _free(*(int *)(shaderObject + 0x18));
     }
     *(undefined4 *)(shaderObject + 0x18) = 0;
     if (*(int *)(shaderObject + 0x1c) != 0) {
-      iVar1 = _malloc(*(int *)(shaderObject + 0x1c) + 1);
-      *(int *)(shaderObject + 0x18) = iVar1;
-      if (iVar1 != 0) {
+      infoLogBuffer = _malloc(*(int *)(shaderObject + 0x1c) + 1);
+      *(int *)(shaderObject + 0x18) = infoLogBuffer;
+      if (infoLogBuffer != 0) {
         infoLog = (char *)_ShGetInfoLog(*(undefined4 *)(shaderObject + 0x30));
         _strncpy(*(char **)(shaderObject + 0x18),infoLog,*(size_t *)(shaderObject + 0x1c));
       }

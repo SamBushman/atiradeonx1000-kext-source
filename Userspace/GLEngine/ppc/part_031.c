@@ -1,9 +1,9 @@
 #include "decls.h"
 
 /* _glCopyTexSubImage1D_Exec @ 0x97d38 (1428 bytes) */
-void _glCopyTexSubImage1D_Exec(int glContext,undefined4 target,uint level,undefined4 xoffset,undefined4 x,undefined4 y,int width,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glCopyTexSubImage1D_Exec(int glContext,undefined4 target,uint level,undefined4 xoffset,undefined4 x,undefined4 y,int width,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
-  bool bVar1;
+  bool rendererInfoByte79Zero;
   bool stateClean;
   char rendererInfoByte79;
   undefined4 forwardedXoffset;
@@ -24,7 +24,7 @@ void _glCopyTexSubImage1D_Exec(int glContext,undefined4 target,uint level,undefi
   byte levelFlags;
   int textureLevel;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double updateMatrixCalleeF1;
   
   if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
     matrixFuncDirty = *(int *)(glContext + 0x50ac);
@@ -34,14 +34,14 @@ void _glCopyTexSubImage1D_Exec(int glContext,undefined4 target,uint level,undefi
     forwardedY = y;
     if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
       _gleUpdateMatrixFunc(glContext);
-      fparam_1 = extraout_f1;
+      forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
     }
     if (*(char *)(glContext + 0x4691) != '\0') {
       framebufferObject = *(int *)(glContext + 0x744c);
       dirtyFlagWords = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,levelCopyThenNextLevel,forwardedXoffset,forwardedX,forwardedY,matrixFuncDirty,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,levelCopyThenNextLevel,forwardedXoffset,forwardedX,forwardedY,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                    forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
@@ -72,14 +72,14 @@ LAB_00097e7c:
           goto LAB_00097e7c;
         }
       }
-      bVar1 = rendererInfoByte79 == '\0';
-      if (bVar1) {
+      rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+      if (rendererInfoByte79Zero) {
         dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17000000;
       }
       else {
         dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17ffffff;
       }
-      if (bVar1) {
+      if (rendererInfoByte79Zero) {
         stateClean = ((*dirtyFlagWords == 0 && *(int *)(glContext + 0x314) == 0) && dirtyWord3ThenMasked == 0) &&
                 *(int *)(glContext + 800) == 0;
       }

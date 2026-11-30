@@ -1354,36 +1354,39 @@ LAB_00063c10:
 }
 
 /* _glDrawPixels_Exec @ 0x63d8c (1520 bytes) */
-void _glDrawPixels_Exec(int glContext,uint width,int height,uint format,uint type,int pixels,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glDrawPixels_Exec(int glContext,uint width,int height,uint format,uint type,int pixels,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   int remaining;
   int loopIndex;
-  bool bVar1;
+  bool formatOutsideRange;
+  bool rendererInfoByte79Zero;
   bool noStateChangePending;
   char rendererInfoByte79;
   undefined4 glErrorCode;
   uint glContextWord4e1c;
-  int iVar5;
-  int iVar6;
+  int forwardedPixels;
+  int dirtyBitArrayWord;
+  int vertexBufferBaseThenDrawResult;
   int *srcCursor;
   int imageEndOffset;
   int framebufferObject;
   int elementBytes;
   int matrixChangeBits;
-  uint uVar10;
-  int iVar11;
-  uint uVar12;
+  uint forwardedType;
+  int forwardedHeight;
+  uint alternateRequiredFormat;
+  uint forwardedFormat;
   uint dispatchFlags;
   uint changeWord3;
   int pixelUnpackBuffer;
   float *rasterPositionVertex;
   int bufferSize;
   int *changeWordCursor;
-  double extraout_f1;
-  double extraout_f1_00;
+  double f1AfterPixelBytes;
+  double updateMatrixCalleeF1;
   
-  iVar6 = *(int *)(glContext + 0x4854);
-  rasterPositionVertex = (float *)(iVar6 + -0x200);
+  vertexBufferBaseThenDrawResult = *(int *)(glContext + 0x4854);
+  rasterPositionVertex = (float *)(vertexBufferBaseThenDrawResult + -0x200);
   if (-1 < *(short *)(glContext + 0x4a10)) goto LAB_00063f78;
   if (((int)width < 0) || (height < 0)) {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1396,7 +1399,7 @@ void _glDrawPixels_Exec(int glContext,uint width,int height,uint format,uint typ
     if (0x8032 < type) {
 LAB_00063ec4:
       if (format != 0x1908) {
-        uVar12 = 0x80e1;
+        alternateRequiredFormat = 0x80e1;
         goto LAB_00063ed4;
       }
       goto LAB_00063f08;
@@ -1405,12 +1408,12 @@ LAB_00063ec4:
 LAB_00063e78:
       if (format != 0x8000) {
         if (format < 0x8001) {
-          bVar1 = 10 < format - 0x1900;
+          formatOutsideRange = 10 < format - 0x1900;
         }
         else {
-          bVar1 = 1 < format - 0x80e0;
+          formatOutsideRange = 1 < format - 0x80e0;
         }
-        if (bVar1) goto LAB_00063f78;
+        if (formatOutsideRange) goto LAB_00063f78;
       }
       goto LAB_00063f08;
     }
@@ -1428,9 +1431,9 @@ LAB_00063e78:
     if (type < 0x8362) goto LAB_0006434c;
 LAB_00063eb0:
     if (format == 0x1907) goto LAB_00063f08;
-    uVar12 = 0x80e0;
+    alternateRequiredFormat = 0x80e0;
 LAB_00063ed4:
-    if (format != uVar12) goto LAB_00063f78;
+    if (format != alternateRequiredFormat) goto LAB_00063f78;
   }
   else {
     if (1 < type - 0x85ba) goto LAB_0006434c;
@@ -1438,19 +1441,19 @@ LAB_00063ed4:
   }
 LAB_00063f08:
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
-  iVar11 = height;
-  uVar12 = format;
-  uVar10 = type;
-  iVar5 = pixels;
+  forwardedHeight = height;
+  forwardedFormat = format;
+  forwardedType = type;
+  forwardedPixels = pixels;
   if (pixelUnpackBuffer != 0) {
     imageEndOffset = _gleOffsetLimitImage(glContext + 0x31cc,width,height,format,type,pixels);
     bufferSize = *(int *)(pixelUnpackBuffer + 0x38);
-    fparam_1 = (double)((double (*)())_gleBytesPerElement)(type);
-    elementBytes = (int)fparam_1;
+    forwardedFloatArg1ThenCalleeResult = (double)((double (*)())_gleBytesPerElement)(type);
+    elementBytes = (int)forwardedFloatArg1ThenCalleeResult;
     if (imageEndOffset <= bufferSize) {
       if (elementBytes == 0) {
         elementBytes = _glePixelBytes(format,type);
-        fparam_1 = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterPixelBytes;
       }
       if (pixels == (pixels / elementBytes) * elementBytes) {
         pixels = pixels + *(int *)(pixelUnpackBuffer + 0x30);
@@ -1471,8 +1474,8 @@ LAB_00063f94:
   glContextWord4e1c = *(uint *)(glContext + 0x4e1c);
   if (glContextWord4e1c == 0x1c01) {
     *rasterPositionVertex = *(float *)(glContext + 0x2e0);
-    *(undefined4 *)(iVar6 + -0x1fc) = *(undefined4 *)(glContext + 0x2e4);
-    *(undefined4 *)(iVar6 + -0x1f8) = *(undefined4 *)(glContext + 0x2e8);
+    *(undefined4 *)(vertexBufferBaseThenDrawResult + -0x1fc) = *(undefined4 *)(glContext + 0x2e4);
+    *(undefined4 *)(vertexBufferBaseThenDrawResult + -0x1f8) = *(undefined4 *)(glContext + 0x2e8);
     _gleFeedbackDrawPixels(glContext,rasterPositionVertex);
     return;
   }
@@ -1493,14 +1496,14 @@ LAB_00063f94:
       matrixChangeBits = *(int *)(glContext + 0x50ac);
       if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
-        fparam_1 = extraout_f1_00;
+        forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
       }
       if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00064218;
       framebufferObject = *(int *)(glContext + 0x744c);
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,iVar11,uVar12,uVar10,iVar5,matrixChangeBits,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedHeight,forwardedFormat,forwardedType,forwardedPixels,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                    forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
@@ -1512,9 +1515,9 @@ LAB_000640f4:
         loopIndex = 0;
         srcCursor = (int *)(glContext + 0x324);
         do {
-          iVar5 = *srcCursor;
+          dirtyBitArrayWord = *srcCursor;
           srcCursor = srcCursor + 1;
-          if (iVar5 != 0) {
+          if (dirtyBitArrayWord != 0) {
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
             break;
           }
@@ -1531,14 +1534,14 @@ LAB_000640f4:
           goto LAB_000640f4;
         }
       }
-      bVar1 = rendererInfoByte79 == '\0';
-      if (bVar1) {
+      rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+      if (rendererInfoByte79Zero) {
         changeWord3 = changeWord3 & 0x17000000;
       }
       else {
         changeWord3 = changeWord3 & 0x17ffffff;
       }
-      if (bVar1) {
+      if (rendererInfoByte79Zero) {
         noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
                 *(int *)(glContext + 800) == 0;
       }
@@ -1581,15 +1584,15 @@ LAB_000640f4:
 LAB_00064218:
       *rasterPositionVertex = *(float *)(glContext + 0x4a44) * *(float *)(glContext + 0x2e0) +
                  *(float *)(glContext + 0x4a48);
-      *(float *)(iVar6 + -0x1fc) =
+      *(float *)(vertexBufferBaseThenDrawResult + -0x1fc) =
            *(float *)(glContext + 0x4a4c) * *(float *)(glContext + 0x2e4) + *(float *)(glContext + 0x4a50)
       ;
-      *(float *)(iVar6 + -0x1f8) = *(float *)(glContext + 0x4a54) * *(float *)(glContext + 0x2e8);
+      *(float *)(vertexBufferBaseThenDrawResult + -0x1f8) = *(float *)(glContext + 0x4a54) * *(float *)(glContext + 0x2e8);
       if (pixelUnpackBuffer != 0) {
-        iVar6 = (**(code **)(glContext + 0x46a4))
+        vertexBufferBaseThenDrawResult = (**(code **)(glContext + 0x46a4))
                           (*(undefined4 *)(glContext + 0x4688),rasterPositionVertex,width,height,format,type
                            ,pixels,0);
-        if (iVar6 != 0) {
+        if (vertexBufferBaseThenDrawResult != 0) {
           return;
         }
         if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
@@ -1597,7 +1600,7 @@ LAB_00064218:
         }
       }
       if ((*(char *)(*(int *)(glContext + 0x468c) + 0x7b) != '\0') &&
-         (iVar6 = _gleDrawPixelsFast(glContext,width,height,format,type,pixels), iVar6 != 0))
+         (vertexBufferBaseThenDrawResult = _gleDrawPixelsFast(glContext,width,height,format,type,pixels), vertexBufferBaseThenDrawResult != 0))
       {
         return;
       }
@@ -1993,13 +1996,13 @@ float * _glEvalCoord2d_Comp(undefined4 glContext,double u,double v)
 }
 
 /* _glEvalCoord2d_CompExec @ 0x64b1c (92 bytes) */
-void _glEvalCoord2d_CompExec(undefined4 glContext,double u,double v,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double fparam_9,double forwardedFloatArg10,double forwardedFloatArg11,double forwardedFloatArg12)
+void _glEvalCoord2d_CompExec(undefined4 glContext,double u,double v,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double forwardedFloatArg9,double forwardedFloatArg10,double forwardedFloatArg11,double forwardedFloatArg12)
 {
   undefined4 in_LR;
   
   ((float * (*)())_glEvalCoord2d_Comp)(glContext,u,v);
   ((void (*)())_gleEvalMap2)(glContext,(double)(float)u,(double)(float)v,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,
-               forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,(double)CONCAT44(in_LR,(*(unsigned int *)((unsigned char *)&(fparam_9) + 4))),forwardedFloatArg10,forwardedFloatArg11
+               forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,(double)CONCAT44(in_LR,(*(unsigned int *)((unsigned char *)&(forwardedFloatArg9) + 4))),forwardedFloatArg10,forwardedFloatArg11
                ,forwardedFloatArg12);
   return;
 }

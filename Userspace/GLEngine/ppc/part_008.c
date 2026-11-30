@@ -3673,16 +3673,16 @@ int _gleCheckCopyTexImage2DArgs(glContext, target, level, internalformat, width,
   int readOffsetXThenResultObject;
   int glContextPtr468c;
   int textureObject;
-  undefined4 uVar4;
+  undefined4 depthFormatAllowed;
   uint maxTextureDimension;
   int readOffsetYThenCheckResult;
-  undefined4 uVar7;
+  undefined4 colorIndexFormatAllowed;
   uint innerHeight;
   uint innerWidth;
   
   textureObject = _gleLookUpNonProxyTexture2D(glContext,target);
-  uVar4 = 1;
-  uVar7 = 1;
+  depthFormatAllowed = 1;
+  colorIndexFormatAllowed = 1;
   if (textureObject == 0) {
     if (*(int *)(glContext + 0x7574) == 0) {
       glErrorCode = 0x500;
@@ -3711,7 +3711,7 @@ LAB_000541e0:
     innerWidth = width + border * -2;
     textureTargetKind = *(ushort *)(textureObject + 0x24) & 0xf;
     if (textureTargetKind == 2) {
-      uVar7 = 0;
+      colorIndexFormatAllowed = 0;
       if ((((int)innerWidth < 0) ||
           (maxTextureDimension = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xc0), (int)maxTextureDimension < (int)innerWidth))
          || ((int)innerHeight < 0)) goto LAB_000542d0;
@@ -3727,7 +3727,7 @@ LAB_000542d0:
     }
     else if (textureTargetKind < 3) {
       if ((*(ushort *)(textureObject + 0x24) & 0xf) == 0) {
-        uVar4 = 0;
+        depthFormatAllowed = 0;
         if ((innerWidth != innerHeight) ||
            ((int)(uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xc2) < (int)innerHeight))
         goto LAB_000542d0;
@@ -3749,7 +3749,7 @@ LAB_00054244:
       }
     }
     else if (textureTargetKind == 3) goto LAB_00054244;
-    readOffsetYThenCheckResult = ((int (*)())_gleCheckCopyTexImageArgs)(glContext,level,internalformat,border,uVar4,uVar7);
+    readOffsetYThenCheckResult = ((int (*)())_gleCheckCopyTexImageArgs)(glContext,level,internalformat,border,depthFormatAllowed,colorIndexFormatAllowed);
     readOffsetXThenResultObject = 0;
     if (readOffsetYThenCheckResult != 0) {
       readOffsetXThenResultObject = textureObject;
