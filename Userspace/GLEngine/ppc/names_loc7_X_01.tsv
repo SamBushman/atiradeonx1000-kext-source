@@ -1,0 +1,21 @@
+local	_glFinish_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glRasterPos2fv_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glRasterPos3f_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glRasterPos4fv_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glCopyTexSubImage3D_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glArrayElement_NoopExec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glArrayElement_NoopExec	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)
+local	_glArrayElement_NoopExec	extraout_f1_01	dispatchCallbackF1	CONFIRMED	f1 value after the ctx+0x4788 dispatch callback, assigned to the forwarded first float argument in the flag test (same role as dispatchCallbackF1 in _glMultiDrawElements_NoopExec)
+local	_glCopyTexSubImage3D_NoopExec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glCopyTexSubImage3D_NoopExec	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)
+local	_glCopyTexSubImage3D_NoopExec	extraout_f1_01	dispatchCallbackF1	CONFIRMED	f1 value after the ctx+0x4788 dispatch callback, assigned to the forwarded first float argument in the flag test (same role as dispatchCallbackF1 in _glMultiDrawElements_NoopExec)
+local	_glDrawRangeElements_NoopExec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument
+local	_glDrawRangeElements_NoopExec	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)
+local	_glDrawRangeElements_NoopExec	extraout_f1_01	dispatchCallbackF1	CONFIRMED	f1 value after the ctx+0x4788 dispatch callback, assigned to the forwarded first float argument in the flag test (same role as dispatchCallbackF1 in _glMultiDrawElements_NoopExec)
+local	_glCopyTexSubImage3D_NoopExec	fparam_1	forwardedFloatArg1ThenCalleeResult	CONFIRMED	incoming f1 (first float argument, unused by this function), forwarded unchanged to the callees as a stale float argument and overwritten after calls by the callee's f1 result (same role as in _glMultiDrawElements_NoopExec)
+local	_glDrawRangeElements_NoopExec	fparam_1	forwardedFloatArg1ThenCalleeResult	CONFIRMED	incoming f1 (first float argument, unused by this function), forwarded unchanged to the callees as a stale float argument and overwritten after calls by the callee's f1 result (same role as in _glMultiDrawElements_NoopExec)
+local	_glBeginQuery_Exec	extraout_f1	f1AfterLookupHashObject	CONFIRMED	f1 left behind by the _gleLookupHashObject call (Ghidra extraout), assigned to f1AfterCall
+local	_glBeginQuery_Exec	extraout_f1_00	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the f1AfterCall
+local	_glCopyTexSubImage2D_NoopExec	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)
+local	_glMultiDrawElements_NoopExec	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)
+local	_gleRenderFlatQuadsFunc_body	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)

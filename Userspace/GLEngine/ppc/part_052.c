@@ -3648,7 +3648,7 @@ void _gleRenderFlatQuadsFunc_body(glContext)
   uint quadLastVertexPtr;
   double f1AfterCall;
   double lastCalleeF1;
-  double extraout_f1_00;
+  double f1AfterCallUnreferenced;
   double f1AfterCall2;
   double incomingFpr2;
   double incomingFpr3;

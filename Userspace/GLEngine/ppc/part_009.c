@@ -22,13 +22,13 @@ void _glFinish_Exec(int glContext,double forwardedFloatArg1ThenCalleeResult,doub
   uint dispatchFlags;
   uint changeWord3;
   int *changeWordCursor;
-  double extraout_f1;
+  double updateMatrixCalleeF1;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     matrixChangeBits = *(int *)(glContext + 0x50ac);
     if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
       _gleUpdateMatrixFunc(glContext);
-      forwardedFloatArg1ThenCalleeResult = extraout_f1;
+      forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
     }
     if (*(char *)(glContext + 0x4691) != '\0') {
       framebufferObject = *(int *)(glContext + 0x744c);
