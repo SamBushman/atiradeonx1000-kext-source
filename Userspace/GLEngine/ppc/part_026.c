@@ -778,7 +778,7 @@ int _glUniformMatrix4fvARB_Comp(glContext, location, count, transpose, value)
   undefined4 *listRecordThenWriteCursor;
   
   listRecordThenWriteCursor = (undefined4 *)
-           _gleAddListItem(glContext,PTR__glUniformMatrix4fvARB_ListExec_001102b8,count * 0x30 + 8);
+           _gleAddListItem(glContext,PTR__glUniformMatrix4fvARB_ListExec_001102b8,count * 0x40 + 8);
   if (listRecordThenWriteCursor != (undefined4 *)0x0) {
     listRecordThenWriteCursor[1] = count;
     *listRecordThenWriteCursor = location;
@@ -803,8 +803,8 @@ int _glUniformMatrix4fvARB_Comp(glContext, location, count, transpose, value)
         listRecordThenWriteCursor[0xe] = value[0xe];
         listRecordThenWriteCursor[0xf] = value[0xf];
         if (loopIndex == count + -1) break;
-        listRecordThenWriteCursor = listRecordThenWriteCursor + 0xc;
-        value = value + 0xc;
+        listRecordThenWriteCursor = listRecordThenWriteCursor + 0x10;
+        value = value + 0x10;
         loopIndex = loopIndex + 1;
       }
     }
@@ -827,8 +827,8 @@ int _glUniformMatrix4fvARB_Comp(glContext, location, count, transpose, value)
         listRecordThenWriteCursor[0xb] = value[0xe];
         listRecordThenWriteCursor[0xf] = value[0xf];
         if (loopIndex == count + -1) break;
-        listRecordThenWriteCursor = listRecordThenWriteCursor + 0xc;
-        value = value + 0xc;
+        listRecordThenWriteCursor = listRecordThenWriteCursor + 0x10;
+        value = value + 0x10;
         loopIndex = loopIndex + 1;
       }
     }

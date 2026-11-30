@@ -99,3 +99,9 @@ Gate R7ALL on merged main: 3557 functions, instruction sequences differ in 0, da
 Names that start save*/rest*FP are dropped by link_corpus.py TOOLCHAIN_RE, hence the fpr* prefix.
 Many variables carry JOINED names (one name for all webs of a Ghidra variable): splitting webs changed register allocation. Proposed follow-up: split per role in source, gate each (notes_unsplittable_hybrids_{V7,W7,X7}.md).
 Suspected defects (W, class #282, unverified): _gleBuildModelviewTransformFuncNO elementRegisters[15] indexed 16; _gleBuildNormalTransformFuncNO_body local_50[13] walked 11; _gleExecuteClippedVertexArray frame arrays as scalars.
+
+## Source fixes Nov 30 (gate FIX1, after round 7)
+- #310 (stock bug fixed in rebuilt): _glUniformMatrix4fvARB_Comp allocation count*0x40+8, dst/src advance 0x10 words per matrix (stock 0x30/0xc overflowed the list record and overlapped matrices). Intended behaviour change.
+- Fragility fixes (no behaviour change intended): _gleBuildModelviewTransformFuncNO elementRegisters[16] (was [15] + adjacent scalar local_34); _gleExecuteClippedVertexArray clipVertexIndices[4] and clipPolygonIndices[8] (were 4+3+[5] adjacent scalars passed as &first). 27 obsolete naming rows removed, 81 row anchors migrated; apply_names --check 0 errors.
+- Gate FIX1 (G5): 3557 functions, instruction sequence differs in 3 = the Mat4 function (intended) + the two array rewrites (register reallocation only: Modelview r26->r25; ClippedVertexArray array at r1+0x68 instead of 0x38, registers shifted). Data section differs only through shifted function addresses. nm = the 11 FUN_ renames. Evidence ~/g5logs/fnf_237/vn/agent_FIX1/fdiff.txt.
+- OPEN CHECK: fnfuzz (stock vs rebuilt) of these 3 functions must pass in the final G5+G4 pass (ctx/graph rows for _gleBuildModelviewTransformFuncNO, _gleExecuteClippedVertexArray; Mat4 expected to DIFFER from stock by design).

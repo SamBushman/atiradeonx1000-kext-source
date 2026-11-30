@@ -9,7 +9,6 @@ local	_gleBuildModelviewTransformFuncNO	uVar10	storeOffsetThenRegisterFieldThenC
 local	_gleBuildModelviewTransformFuncNO	piVar13	funcCacheElemThenElementRegisterCursor	CONFIRMED	cursor over the function cache list while looking for a cached function with the same key, then the cursor over elementRegisters[16]
 local	_gleBuildModelviewTransformFuncNO	puVar15	branchPatchWordPtr	CONFIRMED	address of the last word of the end-loop chunk (codeWritePtr-1) whose branch offset is patched by _gleRTCBuildABranch_c44ac
 local	_gleBuildModelviewTransformFuncNO	iVar18	elementLoopRemaining	CONFIRMED	remaining count of the 16-element register assignment loop (starts at 0x10)
-local	_gleBuildModelviewTransformFuncNO	local_34	elementRegister15	CONFIRMED	the 16th word (index 15) of the element register array: elementRegisters[15] is declared with 15 words but the loops run over 16 entries
 local	_gleBuildNormalTransformFuncNO_body	bVar1	normalizeDisabled	CONFIRMED	ctx+0x280d (normalize enable byte) == 0; selects the plain normal transform without the _gleNormalize* chunks
 local	_gleBuildNormalTransformFuncNO_body	bVar2	needsMatrixLoadChunk	CONFIRMED	set when an element register was assigned; then the _gleLoadMatrixPtrRTC chunk is emitted
 local	_gleBuildNormalTransformFuncNO_body	uVar3	instructionWordThenStoreOffset	INFERRED	emitted instruction word (register field | 0xc0030020 / 0xfc000090 forms), later the store offset (0x48 down by 4) in the component loops

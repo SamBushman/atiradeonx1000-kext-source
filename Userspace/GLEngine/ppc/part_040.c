@@ -8898,8 +8898,7 @@ int _gleBuildModelviewTransformFuncNO(glContext, transformFlags)
   uint *codeWritePtr;
   uint *codeCursor;
   int elementLoopRemaining;
-  int elementRegisters [15];
-  int elementRegister15;
+  int elementRegisters [16];
   
   if (*(char *)(glContext + 0x4661) != '\0') {
     return (int *)PTR__gleTransformModelviewBlend_001109f8;
@@ -9039,7 +9038,7 @@ LAB_000c4ee8:
     else {
       rowIndexThenStateThenStoreOffset = 0;
       if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030300) {
-        *codeCursor = elementRegister15 << 0xb | 0xfce00090;
+        *codeCursor = elementRegisters[15] << 0xb | 0xfce00090;
         codeCursor = codeCursor + 1;
         goto LAB_000c4ee8;
       }
