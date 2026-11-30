@@ -77,7 +77,7 @@ use	_gleUpdateLightRGBASums	dVar24	powConstResult	INFERRED	pow(DOUBLE_00108de0, 
 use	_gleUpdateLightRGBASums	dVar24	powTableX	INFERRED	sample position of the 11-entry pow table: starts at material[0x7e], advanced by (1 - start)/10 each iteration	^\s*dVar24\ =\ \(double\)fVar4;$	+1
 use	_gleUpdateLightRGBASums	dVar24	powTableX	INFERRED	sample position of the 11-entry pow table: starts at material[0x7e], advanced by (1 - start)/10 each iteration	^\s*dVar23\ =\ _pow\(dVar24,\(double\)dVar26\);$	+1
 use	_gleUpdateLightRGBASums	dVar24	powTableX	INFERRED	sample position of the 11-entry pow table: starts at material[0x7e], advanced by (1 - start)/10 each iteration	^\s*dVar24\ =\ \(double\)\(float\)\(dVar24\ \+\ \(double\)\(\(dVar27\ \-\ fVar4\)\ /\ fVar9\)\);$	+1
-use	_gleUpdateLightRGBASums	dVar23	powSample	CONFIRMED	pow(powTableX, shininess) stored to the table entry	^\s*dVar23\ =\ _pow\(dVar24,\(double\)dVar26\);$	+2
+use	_gleUpdateLightRGBASums	dVar23	powTableLowValueThenPowSample	CONFIRMED	pow(powTableX, shininess) stored to the table entry	^\s*dVar23\ =\ _pow\(dVar24,\(double\)dVar26\);$	+2
 use	_gleUpdateLightRGBASums	fVar4	powTableStartLoaded	INFERRED	material[0x7e] reloaded as the table's first sample position	^\s*fVar4\ =\ param_2\[0x7e\];$	+1
 use	_gleUpdateLightRGBASums	fVar4	powTableStartLoaded	INFERRED	material[0x7e] reloaded as the table's first sample position	^\s*dVar24\ =\ \(double\)fVar4;$	+1
 use	_gleUpdateLightRGBASums	fVar4	powTableStartLoaded	INFERRED	material[0x7e] reloaded as the table's first sample position	^\s*dVar24\ =\ \(double\)\(float\)\(dVar24\ \+\ \(double\)\(\(dVar27\ \-\ fVar4\)\ /\ fVar9\)\);$	+1

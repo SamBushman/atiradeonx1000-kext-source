@@ -682,26 +682,26 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
   int image;
   undefined4 filterData;
 {
-  undefined1 *puVar1;
-  undefined1 *puVar2;
-  undefined4 uVar3;
+  undefined1 *dstConvertDescPtrA;
+  undefined1 *dstConvertDescPtrB;
+  undefined4 forwardedHeight;
   int unpackStore;
   undefined1 *pixelBytesOutPtr;
   int *startOffsetOutPtr;
-  int local_c0;
-  undefined4 local_bc;
-  undefined1 auStack_b8 [4];
-  undefined1 auStack_b4 [4];
-  undefined4 local_b0;
-  int local_ac;
-  undefined1 auStack_a8 [4];
-  undefined1 auStack_a4 [4];
-  undefined4 local_a0;
-  uint local_9c;
-  undefined4 local_98;
-  int local_94;
-  undefined4 local_90;
-  undefined1 local_54;
+  int srcImagePtr;
+  undefined4 srcRowBytes;
+  undefined1 srcConvertDescA [4];
+  undefined1 srcConvertDescB [4];
+  undefined4 dstImagePtr;
+  int dstRowBytes;
+  undefined1 dstConvertDescA [4];
+  undefined1 dstConvertDescB [4];
+  undefined4 unitCount;
+  uint copyFlags;
+  undefined4 dstPixelOpFlags;
+  int imageWidth;
+  undefined4 imageHeight;
+  undefined1 processReserved;
   undefined4 rowBytes;
   undefined1 rowPadding [4];
   undefined1 imageBytes [4];
@@ -712,32 +712,32 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
   unpackStore = glContext + 0x31cc;
   pixelBytesOutPtr = pixelBytes;
   startOffsetOutPtr = startOffset;
-  uVar3 = height;
+  forwardedHeight = height;
   _glePixelPackSettings
             (glContext,internalformat,type,width,height,unpackStore,pixelBytesOutPtr,startOffsetOutPtr,&rowBytes,rowPadding,
              imageBytes,imagePadding);
-  _glgConvertType(format,sourceType,auStack_b8,auStack_b4,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
-  puVar1 = auStack_a8;
-  puVar2 = auStack_a4;
-  _glgConvertType(internalformat,type,puVar1,puVar2,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
-  local_c0 = image + startOffset[0];
-  local_98 = 5;
-  local_bc = rowBytes;
-  local_a0 = 2;
-  local_b0 = filterData;
-  local_9c = 0;
-  local_94 = width;
-  local_90 = height;
-  local_ac = _glePixelBytes(internalformat,type);
-  local_ac = width * local_ac;
-  local_54 = 0;
+  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  dstConvertDescPtrA = dstConvertDescA;
+  dstConvertDescPtrB = dstConvertDescB;
+  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  srcImagePtr = image + startOffset[0];
+  dstPixelOpFlags = 5;
+  srcRowBytes = rowBytes;
+  unitCount = 2;
+  dstImagePtr = filterData;
+  copyFlags = 0;
+  imageWidth = width;
+  imageHeight = height;
+  dstRowBytes = _glePixelBytes(internalformat,type);
+  dstRowBytes = width * dstRowBytes;
+  processReserved = 0;
   if (*(char *)(glContext + 0x31e4) != '\0') {
-    local_9c = local_9c | 1;
+    copyFlags = copyFlags | 1;
   }
   if (*(char *)(glContext + 0x31e5) != '\0') {
-    local_9c = local_9c | 4;
+    copyFlags = copyFlags | 4;
   }
-  _glgProcessPixels(glContext + 0x31a8,&local_c0,puVar1,puVar2,uVar3,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  _glgProcessPixels(glContext + 0x31a8,&srcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
   return;
 }
 
@@ -1781,15 +1781,15 @@ void _gleAddVertexMaterialNoop()
 }
 
 /* _gleAddVertexMaterial @ 0xd4260 (132 bytes) */
-void _gleAddVertexMaterial(glContext, param_2)
+void _gleAddVertexMaterial(glContext, vertex)
   int glContext;
-  int param_2;
+  int vertex;
 {
   int nextLinkThenCurrentNextLink;
   int material;
   int prevLinkThenCurrentMaterial;
   
-  material = *(int *)(param_2 + 0x74);
+  material = *(int *)(vertex + 0x74);
   *(undefined4 *)(material + 0x1e0) = 1;
   if (material == glContext + 0x2c20) {
     return;
@@ -2229,14 +2229,14 @@ LAB_000d4a6c:
 }
 
 /* _gleVtxLightRGBABack_body @ 0xd4a8c (1188 bytes) */
-void _gleVtxLightRGBABack_body(int glContext,int vertex,int vertexCount,double fparam_1,double fparam_2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double fparam_7,double fparam_8,double unusedFloatArg9)
+void _gleVtxLightRGBABack_body(int glContext,int vertex,int vertexCount,double spotDotThenHalfLengthThenNegatedDotThenSpecularFactor,double materialShininess,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double normalZDoubleThenFloatZero,double floatZeroThenNormalZDouble,double unusedFloatArg9)
 {
-  float fVar1;
+  float inverseLightDistance;
   float inverseW;
   undefined4 colorAlpha;
   undefined *vectorNormalize;
-  int iVar4;
-  int extraout_r3;
+  int glContextForCalls;
+  int r3AfterCall;
   int r3AfterCall1;
   uint enabledLightMask;
   int vertexIndex;
@@ -2247,11 +2247,11 @@ void _gleVtxLightRGBABack_body(int glContext,int vertex,int vertexCount,double f
   int lightParams2;
   int lightProducts;
   int lightRecord;
-  double extraout_f1;
+  double f1AfterCall;
   double f1AfterCall1;
-  double dVar14;
+  double lightExponentPowThenNormalDotLightThenSpecularPow;
   double f1AfterCall2;
-  float dVar15;
+  float normalDotLight;
   float lightAttenuation;
   float floatOne;
   float lightContributionG;
@@ -2275,12 +2275,12 @@ void _gleVtxLightRGBABack_body(int glContext,int vertex,int vertexCount,double f
   float halfY;
   float halfZ;
   uint localViewer;
-  float *local_ac;
+  float *distanceThresholdPtr;
   
   vertexIndex = 0;
   localViewer = (uint)*(byte *)(glContext + 0x30ad);
   enabledLightMask = *(uint *)(glContext + 0x30a0);
-  iVar4 = glContext;
+  glContextForCalls = glContext;
   if (vertexCount < 1) {
     return;
   }
@@ -2305,7 +2305,7 @@ LAB_000d4acc:
     lightIndex = 0;
     colorB = (double)*(float *)(material + 0x1d8);
     colorAlpha = *(undefined4 *)(material + 0x1dc);
-    local_ac = &FLOAT_00108e80;
+    distanceThresholdPtr = &FLOAT_00108e80;
     floatOne = (double)FLOAT_00108e54;
     lightParams = glContext;
     lightParams2 = glContext;
@@ -2321,13 +2321,13 @@ LAB_000d4acc:
           toLightY = *(float *)(lightRecord + 0x4a74) - eyePosition[1];
           toLightZ = *(float *)(lightRecord + 0x4a78) - eyePosition[2];
           f1AfterCall1 = ((double (*)())(*(code **)vectorNormalize))(glContext,&toLightX,&toLightX);
-          if ((*(char *)(lightRecord + 0x4adb) != '\0') || (f1AfterCall1 < (double)*local_ac)) {
+          if ((*(char *)(lightRecord + 0x4adb) != '\0') || (f1AfterCall1 < (double)*distanceThresholdPtr)) {
             lightAttenuation = (double)*(float *)(lightRecord + 0x4ad4);
           }
           else {
-            fVar1 = (float)((double)floatOne / f1AfterCall1);
-            lightAttenuation = (double)(floatOne / (*(float *)(lightParams2 + 0x2878) * fVar1 * fVar1 +
-                                                      (*(float *)(lightParams2 + 0x2874) * fVar1 +
+            inverseLightDistance = (float)((double)floatOne / f1AfterCall1);
+            lightAttenuation = (double)(floatOne / (*(float *)(lightParams2 + 0x2878) * inverseLightDistance * inverseLightDistance +
+                                                      (*(float *)(lightParams2 + 0x2874) * inverseLightDistance +
                                                       *(float *)(lightParams2 + 0x2870))));
           }
         }
@@ -2338,14 +2338,14 @@ LAB_000d4acc:
           toLightZ = *(float *)(lightRecord + 0x4a84);
         }
         if (*(char *)(lightRecord + 0x4ada) != '\0') {
-          fparam_1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
+          spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (fparam_1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d4eec;
-          dVar14 = ((double (*)())_gleLightExponentPow)(iVar4,lightRecord + 0x4a70,fparam_1,fparam_2,floatArg3,floatArg4,floatArg5,
-                              floatArg6,fparam_7,fparam_8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
+          if (spotDotThenHalfLengthThenNegatedDotThenSpecularFactor < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d4eec;
+          lightExponentPowThenNormalDotLightThenSpecularPow = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,spotDotThenHalfLengthThenNegatedDotThenSpecularFactor,materialShininess,floatArg3,floatArg4,floatArg5,
+                              floatArg6,normalZDoubleThenFloatZero,floatZeroThenNormalZDouble,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
                               incomingStackWord_fffffef8,incomingStackWord_ffffff00,incomingStackWord_ffffff08);
-          lightAttenuation = (double)(float)((double)lightAttenuation * dVar14);
+          lightAttenuation = (double)(float)((double)lightAttenuation * lightExponentPowThenNormalDotLightThenSpecularPow);
         }
         if (localViewer == 0) {
           halfZ = (toLightZ + floatOne);
@@ -2362,32 +2362,32 @@ LAB_000d4acc:
           halfZ = halfZ + toLightZ;
         }
         f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&halfX,&halfX);
-        fparam_8 = (double)FLOAT_00108e50;
-        fparam_1 = f1AfterCall2;
-        if ((double)lightAttenuation != fparam_8) {
-          fparam_7 = (double)*(float *)(vertex + 0x48);
+        floatZeroThenNormalZDouble = (double)FLOAT_00108e50;
+        spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = f1AfterCall2;
+        if ((double)lightAttenuation != floatZeroThenNormalZDouble) {
+          normalZDoubleThenFloatZero = (double)*(float *)(vertex + 0x48);
           lightContributionR = (double)*(float *)(lightProducts + 0x50);
           lightContributionG = (double)*(float *)(lightProducts + 0x54);
           lightContributionB = (double)*(float *)(lightProducts + 0x58);
-          dVar14 = (double)(float)(fparam_7 * (double)toLightZ +
+          lightExponentPowThenNormalDotLightThenSpecularPow = (double)(float)(normalZDoubleThenFloatZero * (double)toLightZ +
                                   (double)(*(float *)(vertex + 0x40) * toLightX +
                                           *(float *)(vertex + 0x44) * toLightY));
-          fparam_1 = -dVar14;
-          if (fparam_8 < fparam_1) {
-            lightContributionR = -(double)(float)(dVar14 * (double)*(float *)(lightProducts + 0x60) - (double)lightContributionR);
-            lightContributionB = -(double)(float)(dVar14 * (double)*(float *)(lightProducts + 0x68) - (double)lightContributionB);
-            fparam_1 = -(double)(float)(fparam_7 * (double)halfZ +
+          spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -lightExponentPowThenNormalDotLightThenSpecularPow;
+          if (floatZeroThenNormalZDouble < spotDotThenHalfLengthThenNegatedDotThenSpecularFactor) {
+            lightContributionR = -(double)(float)(lightExponentPowThenNormalDotLightThenSpecularPow * (double)*(float *)(lightProducts + 0x60) - (double)lightContributionR);
+            lightContributionB = -(double)(float)(lightExponentPowThenNormalDotLightThenSpecularPow * (double)*(float *)(lightProducts + 0x68) - (double)lightContributionB);
+            spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -(double)(float)(normalZDoubleThenFloatZero * (double)halfZ +
                                        (double)(*(float *)(vertex + 0x40) * halfX +
                                                *(float *)(vertex + 0x44) * halfY));
-            lightContributionG = -(double)(float)(dVar14 * (double)*(float *)(lightProducts + 100) - (double)lightContributionG);
-            if (fparam_8 < fparam_1) {
-              fparam_2 = (double)*(float *)(material + 0x40);
-              dVar14 = _pow(fparam_1,fparam_2);
-              fparam_1 = (double)(float)dVar14;
-              lightContributionB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x78) + (double)lightContributionB);
-              lightContributionR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x70) + (double)lightContributionR);
-              lightContributionG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x74) + (double)lightContributionG);
-              iVar4 = r3AfterCall1;
+            lightContributionG = -(double)(float)(lightExponentPowThenNormalDotLightThenSpecularPow * (double)*(float *)(lightProducts + 100) - (double)lightContributionG);
+            if (floatZeroThenNormalZDouble < spotDotThenHalfLengthThenNegatedDotThenSpecularFactor) {
+              materialShininess = (double)*(float *)(material + 0x40);
+              lightExponentPowThenNormalDotLightThenSpecularPow = _pow(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor,materialShininess);
+              spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = (double)(float)lightExponentPowThenNormalDotLightThenSpecularPow;
+              lightContributionB = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x78) + (double)lightContributionB);
+              lightContributionR = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x70) + (double)lightContributionR);
+              lightContributionG = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x74) + (double)lightContributionG);
+              glContextForCalls = r3AfterCall1;
             }
           }
           if ((double)lightAttenuation == (double)floatOne) {
@@ -2403,32 +2403,32 @@ LAB_000d4acc:
         }
       }
       else {
-        fparam_8 = (double)*(float *)(vertex + 0x48);
-        fparam_7 = (double)FLOAT_00108e50;
-        dVar15 = (double)(float)(fparam_8 * (double)*(float *)(lightRecord + 0x4a84) +
+        floatZeroThenNormalZDouble = (double)*(float *)(vertex + 0x48);
+        normalZDoubleThenFloatZero = (double)FLOAT_00108e50;
+        normalDotLight = (double)(float)(floatZeroThenNormalZDouble * (double)*(float *)(lightRecord + 0x4a84) +
                                 (double)(*(float *)(vertex + 0x40) * *(float *)(lightRecord + 0x4a7c) +
                                         *(float *)(vertex + 0x44) * *(float *)(lightRecord + 0x4a80)));
         colorR = (double)(colorR + *(float *)(lightProducts + 0x50));
         colorG = (double)(colorG + *(float *)(lightProducts + 0x54));
-        fparam_1 = -(double)dVar15;
+        spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -(double)normalDotLight;
         colorB = (double)(colorB + *(float *)(lightProducts + 0x58));
-        if (fparam_7 < fparam_1) {
-          colorR = -(double)(dVar15 * *(float *)(lightProducts + 0x60) - colorR);
-          colorG = -(double)(dVar15 * *(float *)(lightProducts + 100) - colorG);
-          fparam_1 = -(double)(float)(fparam_8 * (double)*(float *)(lightParams + 0x2888) +
+        if (normalZDoubleThenFloatZero < spotDotThenHalfLengthThenNegatedDotThenSpecularFactor) {
+          colorR = -(double)(normalDotLight * *(float *)(lightProducts + 0x60) - colorR);
+          colorG = -(double)(normalDotLight * *(float *)(lightProducts + 100) - colorG);
+          spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -(double)(float)(floatZeroThenNormalZDouble * (double)*(float *)(lightParams + 0x2888) +
                                      (double)(*(float *)(vertex + 0x40) *
                                               *(float *)(lightParams + 0x2880) +
                                              *(float *)(vertex + 0x44) * *(float *)(lightParams + 0x2884)
                                              ));
-          colorB = -(double)(dVar15 * *(float *)(lightProducts + 0x68) - colorB);
-          if (fparam_7 < fparam_1) {
-            fparam_1 = ((double (*)())_gleMaterialShinePow)(iVar4,material + 0x1e8,fparam_1,fparam_2,floatArg3,floatArg4,floatArg5,
-                                  floatArg6,fparam_7,fparam_8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
+          colorB = -(double)(normalDotLight * *(float *)(lightProducts + 0x68) - colorB);
+          if (normalZDoubleThenFloatZero < spotDotThenHalfLengthThenNegatedDotThenSpecularFactor) {
+            spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = ((double (*)())_gleMaterialShinePow)(glContextForCalls,material + 0x1e8,spotDotThenHalfLengthThenNegatedDotThenSpecularFactor,materialShininess,floatArg3,floatArg4,floatArg5,
+                                  floatArg6,normalZDoubleThenFloatZero,floatZeroThenNormalZDouble,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
                                   incomingStackWord_fffffef8,incomingStackWord_ffffff00,incomingStackWord_ffffff08);
-            colorB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x78) + (double)colorB);
-            colorR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x70) + (double)colorR);
-            colorG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x74) + (double)colorG);
-            iVar4 = iVar4;
+            colorB = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x78) + (double)colorB);
+            colorR = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x70) + (double)colorR);
+            colorG = (double)(float)(spotDotThenHalfLengthThenNegatedDotThenSpecularFactor * (double)*(float *)(lightProducts + 0x74) + (double)colorG);
+            glContextForCalls = glContextForCalls;
           }
         }
       }
@@ -2456,17 +2456,16 @@ LAB_000d4f14:
 }
 
 /* _gleVtxLightSpecRGBAFront @ 0xd4f30 (1632 bytes) */
-void _gleVtxLightSpecRGBAFront(int glContext,int vertex,int vertexCount,double fparam_1,double fparam_2,double fparam_3,double fparam_4,double fparam_5,double fparam_6,double fparam_7,double fparam_8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11)
+void _gleVtxLightSpecRGBAFront(int glContext,int vertex,int vertexCount,double lengthThenSpotDotThenLightDotThenSpecularG,double toLightZDoubleThenShininess,double toLightXDouble,double normalYDouble,double normalXDouble,double normalZDouble,double normalCrossLightZDoubleThenDirectionalLightY,double normalCrossLightYDoubleThenNormalX,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11)
 {
-  float fVar1;
-  float inverseW;
-  float fVar2;
-  float fVar3;
+  float inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor;
+  float doubleCrossZ;
+  float doubleCrossX;
   undefined4 colorAlpha;
   undefined *vectorNormalize;
-  int iVar6;
-  int extraout_r3;
-  int extraout_r3_00;
+  int glContextForCalls;
+  int r3AfterCall;
+  int r3AfterCall1;
   int r3AfterCall2;
   uint enabledLightMask;
   int vertexIndex;
@@ -2477,23 +2476,23 @@ void _gleVtxLightSpecRGBAFront(int glContext,int vertex,int vertexCount,double f
   int material;
   int lightProducts;
   int lightRecord;
-  double extraout_f1;
+  double f1AfterCall;
   double f1AfterCall1;
   double f1AfterCall2;
   double f1AfterCall3;
-  double dVar16;
-  float dVar17;
-  float lightContributionB;
-  double dVar18;
-  double lightAttenuation;
+  double normalDotLightThenCrossXThenSpecularRThenNormalY;
+  float lightContributionBThenNormalZ;
+  float lightContributionBThenNormalZ;
+  double lightAttenuationThenDirectionalLightZThenSpecularDot;
+  double lightAttenuationThenDirectionalLightZThenSpecularDot;
   float floatOne;
-  float dVar20;
-  float dVar21;
+  float specularSumB;
+  float specularSumG;
   float floatZero;
-  float dVar23;
+  float specularSumR;
   float lightContributionG;
   float lightContributionR;
-  float dVar26;
+  float toLightYDoubleThenSpecularB;
   float colorB;
   float colorG;
   float colorR;
@@ -2509,23 +2508,23 @@ void _gleVtxLightSpecRGBAFront(int glContext,int vertex,int vertexCount,double f
   float halfX;
   float halfY;
   float halfZ;
-  float local_100;
-  float local_fc;
+  float toLightXThenDirectionalCrossX;
+  float directionalCrossY;
   float toLightY;
-  float local_f8;
+  float directionalLightDirZ;
   float toLightZ;
-  float local_f0;
-  float local_ec;
-  float local_e8;
-  float local_e0;
-  float local_dc;
-  float local_d8;
+  float normalCrossLightX;
+  float normalCrossLightY;
+  float normalCrossLightZ;
+  float crossAdjustedLightX;
+  float crossAdjustedLightY;
+  float crossAdjustedLightZ;
   uint localViewer;
   
   vertexIndex = 0;
   localViewer = (uint)*(byte *)(glContext + 0x30ad);
   enabledLightMask = *(uint *)(glContext + 0x30a0);
-  iVar6 = glContext;
+  glContextForCalls = glContext;
   iStack00000020 = vertexCount;
   if (vertexCount < 1) {
     return;
@@ -2539,11 +2538,11 @@ LAB_000d4f74:
           }
     eyePosition = (float *)(vertex + 0x20);
     if (*(float *)(vertex + 0x2c) != FLOAT_00108e54) {
-      inverseW = FLOAT_00108e54 / *(float *)(vertex + 0x2c);
+      inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = FLOAT_00108e54 / *(float *)(vertex + 0x2c);
       eyePosition = &eyeX;
-      eyeZ = *(float *)(vertex + 0x28) * inverseW;
-      eyeX = *(float *)(vertex + 0x20) * inverseW;
-      eyeY = *(float *)(vertex + 0x24) * inverseW;
+      eyeZ = *(float *)(vertex + 0x28) * inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor;
+      eyeX = *(float *)(vertex + 0x20) * inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor;
+      eyeY = *(float *)(vertex + 0x24) * inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor;
     }
     if (*(char *)(glContext + 0x30ae) != '\0') {
       if ((localViewer == 0) || (*(int *)(glContext + 0x4ddc) == 0)) {
@@ -2556,7 +2555,7 @@ LAB_000d4f74:
         halfY = -eyePosition[1];
         halfZ = -eyePosition[2];
         f1AfterCall1 = ((double (*)())(*(code **)PTR__gleVectorNormalize_00112064))(glContext,&halfX,&halfX);
-        fparam_1 = f1AfterCall1;
+        lengthThenSpotDotThenLightDotThenSpecularG = f1AfterCall1;
       }
     }
     vectorNormalize = PTR__gleVectorNormalize_00112064;
@@ -2571,54 +2570,54 @@ LAB_000d4f74:
     lightParams2 = glContext;
     lightProducts = material;
     lightRecord = glContext;
-    dVar20 = (double)floatZero;
-    dVar21 = (double)floatZero;
-    dVar23 = (double)floatZero;
+    specularSumB = (double)floatZero;
+    specularSumG = (double)floatZero;
+    specularSumR = (double)floatZero;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
         if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d5530;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
-          local_100 = *(float *)(lightRecord + 0x4a70) - *eyePosition;
+          toLightXThenDirectionalCrossX = *(float *)(lightRecord + 0x4a70) - *eyePosition;
           toLightY = *(float *)(lightRecord + 0x4a74) - eyePosition[1];
           toLightZ = *(float *)(lightRecord + 0x4a78) - eyePosition[2];
-          f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&local_100,&local_100);
+          f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&toLightXThenDirectionalCrossX,&toLightXThenDirectionalCrossX);
           if ((*(char *)(lightRecord + 0x4adb) != '\0') || (f1AfterCall2 < (double)FLOAT_00108e80)) {
-            lightAttenuation = (double)*(float *)(lightRecord + 0x4ad4);
-            fparam_1 = f1AfterCall2;
+            lightAttenuationThenDirectionalLightZThenSpecularDot = (double)*(float *)(lightRecord + 0x4ad4);
+            lengthThenSpotDotThenLightDotThenSpecularG = f1AfterCall2;
           }
           else {
-            fparam_1 = (double)(float)((double)floatOne / f1AfterCall2);
-            lightAttenuation = (double)(floatOne / (float)((double)(float)((double)*(float *)(
-                                                  lightParams2 + 0x2878) * fparam_1) * fparam_1 +
+            lengthThenSpotDotThenLightDotThenSpecularG = (double)(float)((double)floatOne / f1AfterCall2);
+            lightAttenuationThenDirectionalLightZThenSpecularDot = (double)(floatOne / (float)((double)(float)((double)*(float *)(
+                                                  lightParams2 + 0x2878) * lengthThenSpotDotThenLightDotThenSpecularG) * lengthThenSpotDotThenLightDotThenSpecularG +
                                                   (double)(float)((double)*(float *)(lightParams2 + 0x2874
-                                                                                    ) * fparam_1 +
+                                                                                    ) * lengthThenSpotDotThenLightDotThenSpecularG +
                                                                  (double)*(float *)(lightParams2 + 0x2870)
                                                                  )));
           }
         }
         else {
-          lightAttenuation = (double)FLOAT_00108e54;
-          local_100 = *(float *)(lightRecord + 0x4a7c);
+          lightAttenuationThenDirectionalLightZThenSpecularDot = (double)FLOAT_00108e54;
+          toLightXThenDirectionalCrossX = *(float *)(lightRecord + 0x4a7c);
           toLightY = *(float *)(lightRecord + 0x4a80);
           toLightZ = *(float *)(lightRecord + 0x4a84);
         }
         if (*(char *)(lightRecord + 0x4ada) != '\0') {
-          fparam_1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
-                              (local_100 * *(float *)(lightRecord + 0x4a88) +
+          lengthThenSpotDotThenLightDotThenSpecularG = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
+                              (toLightXThenDirectionalCrossX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (fparam_1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d5518;
-          fparam_1 = ((double (*)())_gleLightExponentPow)(iVar6,lightRecord + 0x4a70,fparam_1,fparam_2,fparam_3,fparam_4,fparam_5,
-                                fparam_6,fparam_7,fparam_8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
+          if (lengthThenSpotDotThenLightDotThenSpecularG < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d5518;
+          lengthThenSpotDotThenLightDotThenSpecularG = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,lengthThenSpotDotThenLightDotThenSpecularG,toLightZDoubleThenShininess,toLightXDouble,normalYDouble,normalXDouble,
+                                normalZDouble,normalCrossLightZDoubleThenDirectionalLightY,normalCrossLightYDoubleThenNormalX,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                 incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
-          lightAttenuation = (double)(float)(lightAttenuation * fparam_1);
-          iVar6 = iVar6;
+          lightAttenuationThenDirectionalLightZThenSpecularDot = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * lengthThenSpotDotThenLightDotThenSpecularG);
+          glContextForCalls = glContextForCalls;
         }
         if (*(char *)(glContext + 0x30ae) == '\0') {
           if (localViewer == 0) {
             halfZ = (toLightZ + floatOne);
-            halfX = local_100;
+            halfX = toLightXThenDirectionalCrossX;
             halfY = toLightY;
           }
           else {
@@ -2626,121 +2625,121 @@ LAB_000d4f74:
             halfY = -eyePosition[1];
             halfZ = -eyePosition[2];
             (**(code **)vectorNormalize)(glContext,&halfX,&halfX);
-            halfX = halfX + local_100;
+            halfX = halfX + toLightXThenDirectionalCrossX;
             halfY = halfY + toLightY;
             halfZ = halfZ + toLightZ;
           }
           f1AfterCall3 = ((double (*)())(*(code **)vectorNormalize))(glContext,&halfX,&halfX);
-          fparam_1 = f1AfterCall3;
+          lengthThenSpotDotThenLightDotThenSpecularG = f1AfterCall3;
         }
-        if (lightAttenuation != (double)FLOAT_00108e50) {
-          fparam_4 = (double)*(float *)(vertex + 0x44);
-          dVar26 = (double)toLightY;
-          fparam_5 = (double)*(float *)(vertex + 0x40);
-          fparam_3 = (double)local_100;
-          fparam_6 = (double)*(float *)(vertex + 0x48);
-          fparam_2 = (double)toLightZ;
+        if (lightAttenuationThenDirectionalLightZThenSpecularDot != (double)FLOAT_00108e50) {
+          normalYDouble = (double)*(float *)(vertex + 0x44);
+          toLightYDoubleThenSpecularB = (double)toLightY;
+          normalXDouble = (double)*(float *)(vertex + 0x40);
+          toLightXDouble = (double)toLightXThenDirectionalCrossX;
+          normalZDouble = (double)*(float *)(vertex + 0x48);
+          toLightZDoubleThenShininess = (double)toLightZ;
           lightContributionR = (double)*(float *)(lightProducts + 0x50);
           lightContributionG = (double)*(float *)(lightProducts + 0x54);
-          lightContributionB = (double)*(float *)(lightProducts + 0x58);
-          dVar16 = (double)(float)(fparam_6 * fparam_2 +
-                                  (double)(float)(fparam_5 * fparam_3 +
-                                                 (double)(float)(fparam_4 * (double)dVar26)));
-          if ((double)FLOAT_00108e50 < dVar16) {
-            lightContributionR = (double)(float)(dVar16 * (double)*(float *)(lightProducts + 0x60) + (double)lightContributionR);
-            lightContributionG = (double)(float)(dVar16 * (double)*(float *)(lightProducts + 100) + (double)lightContributionG);
-            lightContributionB = (double)(float)(dVar16 * (double)*(float *)(lightProducts + 0x68) + (double)lightContributionB);
+          lightContributionBThenNormalZ = (double)*(float *)(lightProducts + 0x58);
+          normalDotLightThenCrossXThenSpecularRThenNormalY = (double)(float)(normalZDouble * toLightZDoubleThenShininess +
+                                  (double)(float)(normalXDouble * toLightXDouble +
+                                                 (double)(float)(normalYDouble * (double)toLightYDoubleThenSpecularB)));
+          if ((double)FLOAT_00108e50 < normalDotLightThenCrossXThenSpecularRThenNormalY) {
+            lightContributionR = (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * (double)*(float *)(lightProducts + 0x60) + (double)lightContributionR);
+            lightContributionG = (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * (double)*(float *)(lightProducts + 100) + (double)lightContributionG);
+            lightContributionBThenNormalZ = (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * (double)*(float *)(lightProducts + 0x68) + (double)lightContributionBThenNormalZ);
             if (*(char *)(glContext + 0x30ae) == '\0') {
-              fVar1 = (float)(fparam_6 * (double)halfZ +
-                             (double)(float)(fparam_5 * (double)halfX +
-                                            (double)(float)(fparam_4 * (double)halfY)));
+              inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = (float)(normalZDouble * (double)halfZ +
+                             (double)(float)(normalXDouble * (double)halfX +
+                                            (double)(float)(normalYDouble * (double)halfY)));
             }
             else {
-              local_e8 = (float)(fparam_5 * (double)dVar26 - (double)(float)(fparam_4 * fparam_3));
-              fparam_7 = (double)local_e8;
-              local_f0 = (float)(fparam_4 * fparam_2 - (double)(float)(fparam_6 * (double)dVar26));
-              dVar16 = (double)local_f0;
-              local_ec = (float)(fparam_6 * fparam_3 - (double)(float)(fparam_5 * fparam_2));
-              fparam_8 = (double)local_ec;
-              fVar1 = (float)(fparam_6 * dVar16 - (double)(float)(fparam_5 * fparam_7));
-              fVar2 = (float)(fparam_5 * fparam_8 - (double)(float)(fparam_4 * dVar16));
-              fVar3 = (float)(fparam_4 * fparam_7 - (double)(float)(fparam_6 * fparam_8));
-              local_dc = ((fVar1 + fVar1) + dVar26);
-              local_d8 = (float)((double)(fVar2 + fVar2) + fparam_2);
-              local_e0 = (float)((double)(fVar3 + fVar3) + fparam_3);
-              fVar1 = local_d8 * halfZ + (local_e0 * halfX + local_dc * halfY);
+              normalCrossLightZ = (float)(normalXDouble * (double)toLightYDoubleThenSpecularB - (double)(float)(normalYDouble * toLightXDouble));
+              normalCrossLightZDoubleThenDirectionalLightY = (double)normalCrossLightZ;
+              normalCrossLightX = (float)(normalYDouble * toLightZDoubleThenShininess - (double)(float)(normalZDouble * (double)toLightYDoubleThenSpecularB));
+              normalDotLightThenCrossXThenSpecularRThenNormalY = (double)normalCrossLightX;
+              normalCrossLightY = (float)(normalZDouble * toLightXDouble - (double)(float)(normalXDouble * toLightZDoubleThenShininess));
+              normalCrossLightYDoubleThenNormalX = (double)normalCrossLightY;
+              inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = (float)(normalZDouble * normalDotLightThenCrossXThenSpecularRThenNormalY - (double)(float)(normalXDouble * normalCrossLightZDoubleThenDirectionalLightY));
+              doubleCrossZ = (float)(normalXDouble * normalCrossLightYDoubleThenNormalX - (double)(float)(normalYDouble * normalDotLightThenCrossXThenSpecularRThenNormalY));
+              doubleCrossX = (float)(normalYDouble * normalCrossLightZDoubleThenDirectionalLightY - (double)(float)(normalZDouble * normalCrossLightYDoubleThenNormalX));
+              crossAdjustedLightY = ((inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor + inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor) + toLightYDoubleThenSpecularB);
+              crossAdjustedLightZ = (float)((double)(doubleCrossZ + doubleCrossZ) + toLightZDoubleThenShininess);
+              crossAdjustedLightX = (float)((double)(doubleCrossX + doubleCrossX) + toLightXDouble);
+              inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = crossAdjustedLightZ * halfZ + (crossAdjustedLightX * halfX + crossAdjustedLightY * halfY);
             }
-            if (!((double)floatZero < (double)fVar1)) goto LAB_000d54cc;
-            fparam_2 = (double)*(float *)(material + 0x40);
-            dVar16 = _pow((double)fVar1,fparam_2);
-            fVar1 = (float)dVar16;
-            dVar26 = (double)(fVar1 * *(float *)(lightProducts + 0x78));
-            iVar6 = r3AfterCall2;
-            fparam_1 = (double)(fVar1 * *(float *)(lightProducts + 0x74));
-            dVar16 = (double)(fVar1 * *(float *)(lightProducts + 0x70));
+            if (!((double)floatZero < (double)inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor)) goto LAB_000d54cc;
+            toLightZDoubleThenShininess = (double)*(float *)(material + 0x40);
+            normalDotLightThenCrossXThenSpecularRThenNormalY = _pow((double)inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor,toLightZDoubleThenShininess);
+            inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = (float)normalDotLightThenCrossXThenSpecularRThenNormalY;
+            toLightYDoubleThenSpecularB = (double)(inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor * *(float *)(lightProducts + 0x78));
+            glContextForCalls = r3AfterCall2;
+            lengthThenSpotDotThenLightDotThenSpecularG = (double)(inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor * *(float *)(lightProducts + 0x74));
+            normalDotLightThenCrossXThenSpecularRThenNormalY = (double)(inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor * *(float *)(lightProducts + 0x70));
           }
           else {
 LAB_000d54cc:
-            dVar26 = (double)FLOAT_00108e50;
-            fparam_1 = (double)dVar26;
-            dVar16 = (double)dVar26;
+            toLightYDoubleThenSpecularB = (double)FLOAT_00108e50;
+            lengthThenSpotDotThenLightDotThenSpecularG = (double)toLightYDoubleThenSpecularB;
+            normalDotLightThenCrossXThenSpecularRThenNormalY = (double)toLightYDoubleThenSpecularB;
           }
-          if (lightAttenuation == (double)floatOne) {
+          if (lightAttenuationThenDirectionalLightZThenSpecularDot == (double)floatOne) {
             colorR = (double)(colorR + lightContributionR);
             colorG = (double)(colorG + lightContributionG);
-            colorB = (double)(colorB + lightContributionB);
-            dVar23 = (double)(float)((double)dVar23 + dVar16);
-            dVar21 = (double)(float)((double)dVar21 + fparam_1);
-            dVar20 = (double)(dVar20 + dVar26);
+            colorB = (double)(colorB + lightContributionBThenNormalZ);
+            specularSumR = (double)(float)((double)specularSumR + normalDotLightThenCrossXThenSpecularRThenNormalY);
+            specularSumG = (double)(float)((double)specularSumG + lengthThenSpotDotThenLightDotThenSpecularG);
+            specularSumB = (double)(specularSumB + toLightYDoubleThenSpecularB);
           }
           else {
-            dVar20 = (double)(float)(lightAttenuation * (double)dVar26 + (double)dVar20);
-            colorR = (double)(float)(lightAttenuation * (double)lightContributionR + (double)colorR);
-            colorG = (double)(float)(lightAttenuation * (double)lightContributionG + (double)colorG);
-            colorB = (double)(float)(lightAttenuation * (double)lightContributionB + (double)colorB);
-            dVar23 = (double)(float)(lightAttenuation * dVar16 + (double)dVar23);
-            dVar21 = (double)(float)(lightAttenuation * fparam_1 + (double)dVar21);
+            specularSumB = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * (double)toLightYDoubleThenSpecularB + (double)specularSumB);
+            colorR = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * (double)lightContributionR + (double)colorR);
+            colorG = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * (double)lightContributionG + (double)colorG);
+            colorB = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * (double)lightContributionBThenNormalZ + (double)colorB);
+            specularSumR = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * normalDotLightThenCrossXThenSpecularRThenNormalY + (double)specularSumR);
+            specularSumG = (double)(float)(lightAttenuationThenDirectionalLightZThenSpecularDot * lengthThenSpotDotThenLightDotThenSpecularG + (double)specularSumG);
           }
         }
       }
       else {
-        dVar16 = (double)*(float *)(vertex + 0x44);
-        fparam_7 = (double)*(float *)(lightRecord + 0x4a80);
-        fparam_8 = (double)*(float *)(vertex + 0x40);
-        dVar17 = (double)*(float *)(vertex + 0x48);
-        dVar18 = (double)*(float *)(lightRecord + 0x4a84);
+        normalDotLightThenCrossXThenSpecularRThenNormalY = (double)*(float *)(vertex + 0x44);
+        normalCrossLightZDoubleThenDirectionalLightY = (double)*(float *)(lightRecord + 0x4a80);
+        normalCrossLightYDoubleThenNormalX = (double)*(float *)(vertex + 0x40);
+        lightContributionBThenNormalZ = (double)*(float *)(vertex + 0x48);
+        lightAttenuationThenDirectionalLightZThenSpecularDot = (double)*(float *)(lightRecord + 0x4a84);
         colorR = (double)(colorR + *(float *)(lightProducts + 0x50));
-        fparam_1 = (double)(float)((double)dVar17 * dVar18 +
-                                  (double)(float)(fparam_8 * (double)*(float *)(lightRecord + 0x4a7c) +
-                                                 (double)(float)(dVar16 * fparam_7)));
+        lengthThenSpotDotThenLightDotThenSpecularG = (double)(float)((double)lightContributionBThenNormalZ * lightAttenuationThenDirectionalLightZThenSpecularDot +
+                                  (double)(float)(normalCrossLightYDoubleThenNormalX * (double)*(float *)(lightRecord + 0x4a7c) +
+                                                 (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * normalCrossLightZDoubleThenDirectionalLightY)));
         colorG = (double)(colorG + *(float *)(lightProducts + 0x54));
         colorB = (double)(colorB + *(float *)(lightProducts + 0x58));
-        if ((double)floatZero < fparam_1) {
-          colorR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x60) + (double)colorR);
-          colorG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 100) + (double)colorG);
-          colorB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x68) + (double)colorB);
+        if ((double)floatZero < lengthThenSpotDotThenLightDotThenSpecularG) {
+          colorR = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 0x60) + (double)colorR);
+          colorG = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 100) + (double)colorG);
+          colorB = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 0x68) + (double)colorB);
           if (*(char *)(glContext + 0x30ae) == '\0') {
-            dVar18 = (double)dVar17 * (double)*(float *)(lightParams + 0x2888) +
-                     (double)(float)(fparam_8 * (double)*(float *)(lightParams + 0x2880) +
-                                    (double)(float)(dVar16 * (double)*(float *)(lightParams + 0x2884)));
+            lightAttenuationThenDirectionalLightZThenSpecularDot = (double)lightContributionBThenNormalZ * (double)*(float *)(lightParams + 0x2888) +
+                     (double)(float)(normalCrossLightYDoubleThenNormalX * (double)*(float *)(lightParams + 0x2880) +
+                                    (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * (double)*(float *)(lightParams + 0x2884)));
           }
           else {
-            local_f8 = *(float *)(lightRecord + 0x4a84);
-            local_100 = (float)(dVar16 * dVar18 - (double)(float)((double)dVar17 * fparam_7));
-            local_fc = (dVar17 * *(float *)(lightRecord + 0x4a7c) - (float)(fparam_8 * dVar18));
-            fVar1 = (float)(fparam_8 * (double)local_fc -
-                           (double)(float)(dVar16 * (double)local_100));
-            dVar18 = (double)(fVar1 + fVar1) + dVar18;
+            directionalLightDirZ = *(float *)(lightRecord + 0x4a84);
+            toLightXThenDirectionalCrossX = (float)(normalDotLightThenCrossXThenSpecularRThenNormalY * lightAttenuationThenDirectionalLightZThenSpecularDot - (double)(float)((double)lightContributionBThenNormalZ * normalCrossLightZDoubleThenDirectionalLightY));
+            directionalCrossY = (lightContributionBThenNormalZ * *(float *)(lightRecord + 0x4a7c) - (float)(normalCrossLightYDoubleThenNormalX * lightAttenuationThenDirectionalLightZThenSpecularDot));
+            inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = (float)(normalCrossLightYDoubleThenNormalX * (double)directionalCrossY -
+                           (double)(float)(normalDotLightThenCrossXThenSpecularRThenNormalY * (double)toLightXThenDirectionalCrossX));
+            lightAttenuationThenDirectionalLightZThenSpecularDot = (double)(inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor + inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor) + lightAttenuationThenDirectionalLightZThenSpecularDot;
           }
-          fparam_1 = (double)(float)dVar18;
-          if ((double)floatZero < fparam_1) {
-            fparam_1 = ((double (*)())_gleMaterialShinePow)(iVar6,material + 0x1e8,fparam_1,fparam_2,fparam_3,fparam_4,fparam_5,
-                                  fparam_6,fparam_7,fparam_8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
+          lengthThenSpotDotThenLightDotThenSpecularG = (double)(float)lightAttenuationThenDirectionalLightZThenSpecularDot;
+          if ((double)floatZero < lengthThenSpotDotThenLightDotThenSpecularG) {
+            lengthThenSpotDotThenLightDotThenSpecularG = ((double (*)())_gleMaterialShinePow)(glContextForCalls,material + 0x1e8,lengthThenSpotDotThenLightDotThenSpecularG,toLightZDoubleThenShininess,toLightXDouble,normalYDouble,normalXDouble,
+                                  normalZDouble,normalCrossLightZDoubleThenDirectionalLightY,normalCrossLightYDoubleThenNormalX,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                   incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
-            dVar20 = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x78) + (double)dVar20);
-            dVar23 = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x70) + (double)dVar23);
-            dVar21 = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x74) + (double)dVar21);
-            iVar6 = iVar6;
+            specularSumB = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 0x78) + (double)specularSumB);
+            specularSumR = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 0x70) + (double)specularSumR);
+            specularSumG = (double)(float)(lengthThenSpotDotThenLightDotThenSpecularG * (double)*(float *)(lightProducts + 0x74) + (double)specularSumG);
+            glContextForCalls = glContextForCalls;
           }
         }
       }
@@ -2755,14 +2754,14 @@ LAB_000d5518:
   goto LAB_000d5570;
 LAB_000d5530:
   if (*(short *)(glContext + 0x30a8) == -0x7e06) {
-    *(float *)(vertex + 0x50) = (float)(double)dVar23;
-    *(float *)(vertex + 0x54) = (float)(double)dVar21;
-    *(float *)(vertex + 0x58) = (float)(double)dVar20;
+    *(float *)(vertex + 0x50) = (float)(double)specularSumR;
+    *(float *)(vertex + 0x54) = (float)(double)specularSumG;
+    *(float *)(vertex + 0x58) = (float)(double)specularSumB;
   }
   else {
-    colorR = (double)(colorR + dVar23);
-    colorG = (double)(colorG + dVar21);
-    colorB = (double)(colorB + dVar20);
+    colorR = (double)(colorR + specularSumR);
+    colorG = (double)(colorG + specularSumG);
+    colorB = (double)(colorB + specularSumB);
   }
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
@@ -3786,8 +3785,8 @@ void _gleVtxLightSpecRGBAFrontPtr(int glContext,int vertexArray,int vertexCount,
   undefined4 colorAlpha;
   undefined *vectorNormalize;
   int glContextForCalls;
-  int extraout_r3;
-  int extraout_r3_00;
+  int r3AfterCall;
+  int r3AfterCall1;
   int r3AfterCall2;
   uint enabledLightMask;
   int vertexIndex;
@@ -3799,7 +3798,7 @@ void _gleVtxLightSpecRGBAFrontPtr(int glContext,int vertexArray,int vertexCount,
   int lightProducts;
   int lightRecord;
   int vertex;
-  double extraout_f1;
+  double f1AfterCall;
   double f1AfterCall1;
   double f1AfterCall2;
   double f1AfterCall3;
@@ -3807,7 +3806,7 @@ void _gleVtxLightSpecRGBAFrontPtr(int glContext,int vertexArray,int vertexCount,
   double specularR;
   double specularPow;
   double normalCrossLightYCopy;
-  double dVar16;
+  double directionalLightZThenSpecularDot;
   double lightAttenuation;
   float normalZ;
   float specularB;
@@ -3836,10 +3835,10 @@ void _gleVtxLightSpecRGBAFrontPtr(int glContext,int vertexArray,int vertexCount,
   float halfX;
   float halfY;
   float halfZ;
-  float local_100;
+  float toLightXThenDirectionalCrossX;
   float directionalCrossY;
   float toLightY;
-  float local_f8;
+  float directionalLightDirZ;
   float toLightZ;
   float normalCrossLightX;
   float normalCrossLightY;
@@ -3910,10 +3909,10 @@ LAB_000d6880:
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
-          local_100 = *(float *)(lightRecord + 0x4a70) - *eyePosition;
+          toLightXThenDirectionalCrossX = *(float *)(lightRecord + 0x4a70) - *eyePosition;
           toLightY = *(float *)(lightRecord + 0x4a74) - eyePosition[1];
           toLightZ = *(float *)(lightRecord + 0x4a78) - eyePosition[2];
-          f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&local_100,&local_100);
+          f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&toLightXThenDirectionalCrossX,&toLightXThenDirectionalCrossX);
           if ((*(char *)(lightRecord + 0x4adb) != '\0') || (f1AfterCall2 < (double)*distanceThresholdPtr)) {
             lightAttenuation = (double)*(float *)(lightRecord + 0x4ad4);
             floatArg1 = f1AfterCall2;
@@ -3930,13 +3929,13 @@ LAB_000d6880:
         }
         else {
           lightAttenuation = (double)FLOAT_00108e54;
-          local_100 = *(float *)(lightRecord + 0x4a7c);
+          toLightXThenDirectionalCrossX = *(float *)(lightRecord + 0x4a7c);
           toLightY = *(float *)(lightRecord + 0x4a80);
           toLightZ = *(float *)(lightRecord + 0x4a84);
         }
         if (*(char *)(lightRecord + 0x4ada) != '\0') {
           floatArg1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
-                              (local_100 * *(float *)(lightRecord + 0x4a88) +
+                              (toLightXThenDirectionalCrossX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
           if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d6e5c;
           floatArg1 = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
@@ -3948,7 +3947,7 @@ LAB_000d6880:
         if (*(char *)(glContext + 0x30ae) == '\0') {
           if (localViewer == 0) {
             halfZ = (toLightZ + floatOne);
-            halfX = local_100;
+            halfX = toLightXThenDirectionalCrossX;
             halfY = toLightY;
           }
           else {
@@ -3956,7 +3955,7 @@ LAB_000d6880:
             halfY = -eyePosition[1];
             halfZ = -eyePosition[2];
             (**(code **)vectorNormalize)(glContext,&halfX,&halfX);
-            halfX = halfX + local_100;
+            halfX = halfX + toLightXThenDirectionalCrossX;
             halfY = halfY + toLightY;
             halfZ = halfZ + toLightZ;
           }
@@ -3966,7 +3965,7 @@ LAB_000d6880:
         if (lightAttenuation != (double)FLOAT_00108e50) {
           normalY = (double)*(float *)(vertex + 0x44);
           floatArg6 = (double)toLightY;
-          floatArg7 = (double)local_100;
+          floatArg7 = (double)toLightXThenDirectionalCrossX;
           normalZ = (double)*(float *)(vertex + 0x48);
           floatArg5 = (double)toLightZ;
           lightContributionR = (double)*(float *)(lightProducts + 0x50);
@@ -4037,9 +4036,9 @@ LAB_000d6e10:
       else {
         floatArg8 = (double)*(float *)(vertex + 0x44);
         floatArg7 = (double)*(float *)(lightRecord + 0x4a80);
-        dVar16 = (double)*(float *)(lightRecord + 0x4a84);
+        directionalLightZThenSpecularDot = (double)*(float *)(lightRecord + 0x4a84);
         colorR = (double)(colorR + *(float *)(lightProducts + 0x50));
-        floatArg1 = (double)(float)((double)*(float *)(vertex + 0x48) * dVar16 +
+        floatArg1 = (double)(float)((double)*(float *)(vertex + 0x48) * directionalLightZThenSpecularDot +
                                   (double)(*(float *)(vertex + 0x40) * *(float *)(lightRecord + 0x4a7c) +
                                           (float)(floatArg8 * floatArg7)));
         colorG = (double)(colorG + *(float *)(lightProducts + 0x54));
@@ -4049,19 +4048,19 @@ LAB_000d6e10:
           colorG = (double)(float)(floatArg1 * (double)*(float *)(lightProducts + 100) + (double)colorG);
           colorB = (double)(float)(floatArg1 * (double)*(float *)(lightProducts + 0x68) + (double)colorB);
           if (*(char *)(glContext + 0x30ae) == '\0') {
-            dVar16 = (double)*(float *)(vertex + 0x48) * (double)*(float *)(lightParams + 0x2888) +
+            directionalLightZThenSpecularDot = (double)*(float *)(vertex + 0x48) * (double)*(float *)(lightParams + 0x2888) +
                      (double)(*(float *)(vertex + 0x40) * *(float *)(lightParams + 0x2880) +
                              (float)(floatArg8 * (double)*(float *)(lightParams + 0x2884)));
           }
           else {
-            local_f8 = *(float *)(lightRecord + 0x4a84);
-            local_100 = (float)(floatArg8 * dVar16 -
+            directionalLightDirZ = *(float *)(lightRecord + 0x4a84);
+            toLightXThenDirectionalCrossX = (float)(floatArg8 * directionalLightZThenSpecularDot -
                                (double)(float)((double)*(float *)(vertex + 0x48) * floatArg7));
-            directionalCrossY = (*(float *)(vertex + 0x48) * *(float *)(lightRecord + 0x4a7c) - (float)((double)*(float *)(vertex + 0x40) * dVar16));
-            doubleCrossZ = (*(float *)(vertex + 0x40) * directionalCrossY - (*(float *)(vertex + 0x44) * local_100));
-            dVar16 = (double)(doubleCrossZ + doubleCrossZ) + dVar16;
+            directionalCrossY = (*(float *)(vertex + 0x48) * *(float *)(lightRecord + 0x4a7c) - (float)((double)*(float *)(vertex + 0x40) * directionalLightZThenSpecularDot));
+            doubleCrossZ = (*(float *)(vertex + 0x40) * directionalCrossY - (*(float *)(vertex + 0x44) * toLightXThenDirectionalCrossX));
+            directionalLightZThenSpecularDot = (double)(doubleCrossZ + doubleCrossZ) + directionalLightZThenSpecularDot;
           }
-          floatArg1 = (double)(float)dVar16;
+          floatArg1 = (double)(float)directionalLightZThenSpecularDot;
           if ((double)floatZero < floatArg1) {
             floatArg1 = ((double (*)())_gleMaterialShinePow)(glContextForCalls,material + 0x1e8,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
                                   floatArg6,floatArg7,floatArg8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
@@ -4447,27 +4446,27 @@ LAB_000d7548:
 void _gleVtxLightFastRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexCount,double unusedFloatArg1)
 {
   undefined4 colorAlpha;
-  int iVar2;
-  int extraout_r3;
+  int glContextForCalls;
+  int r3AfterCall;
   int vertexIndex;
   uint enabledLightMask;
   uint lightIndex;
   int lightParams;
-  int iVar7;
-  int iVar8;
+  int vertex;
+  int lightProducts;
   int material;
-  int iVar10;
-  double dVar11;
+  int lightPositionRecord;
+  double normalDotLightThenSpecularDotThenShinePow;
   double incomingFpr2;
   double incomingFpr3;
   double incomingFpr4;
   double incomingFpr5;
   double incomingFpr6;
   double floatZero;
-  double fparam_8;
-  float dVar12;
-  float dVar13;
-  float dVar14;
+  double normalZDouble;
+  float colorB;
+  float colorG;
+  float colorR;
   double incomingStackWord_ffffff68;
   double incomingStackWord_ffffff70;
   double incomingStackWord_ffffff78;
@@ -4476,68 +4475,68 @@ void _gleVtxLightFastRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexC
   
   vertexIndex = 0;
   enabledLightMask = *(uint *)(glContext + 0x30a0);
-  iVar2 = glContext;
+  glContextForCalls = glContext;
   if (vertexCount < 1) {
 LAB_000d76d0:
     return;
   }
 LAB_000d7598:
-  iVar7 = *vertexPtrCursor;
+  vertex = *vertexPtrCursor;
   vertexPtrCursor = vertexPtrCursor + 1;
-  if ((*(byte *)(iVar7 + 0x7e) & 2) != 0) {
-    material = *(int *)(iVar7 + 0x74);
-    *(byte *)(iVar7 + 0x7e) = *(byte *)(iVar7 + 0x7e) & 0xfd;
+  if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
+    material = *(int *)(vertex + 0x74);
+    *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfd;
     if (*(char *)(material + 0x234) != '\0') {
       _gleUpdateLightRGBASums(glContext,material,0);
     }
-    dVar14 = (double)*(float *)(material + 0x1e8);
-    iVar8 = material + 0x50;
-    dVar13 = (double)*(float *)(material + 0x1ec);
-    dVar12 = (double)*(float *)(material + 0x1f0);
+    colorR = (double)*(float *)(material + 0x1e8);
+    lightProducts = material + 0x50;
+    colorG = (double)*(float *)(material + 0x1ec);
+    colorB = (double)*(float *)(material + 0x1f0);
     lightIndex = 0;
     colorAlpha = *(undefined4 *)(material + 0x1dc);
     lightParams = glContext + 0x2820;
-    iVar10 = glContext + 0x4a70;
+    lightPositionRecord = glContext + 0x4a70;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
         if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d76b4;
       }
       else {
-        fparam_8 = (double)*(float *)(iVar7 + 0x48);
+        normalZDouble = (double)*(float *)(vertex + 0x48);
         floatZero = (double)FLOAT_00108e50;
-        dVar11 = (double)(float)(fparam_8 * (double)*(float *)(iVar10 + 0x14) +
-                                (double)(*(float *)(iVar7 + 0x40) * *(float *)(iVar10 + 0xc) +
-                                        *(float *)(iVar7 + 0x44) * *(float *)(iVar10 + 0x10)));
-        if (floatZero < dVar11) {
-          dVar13 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x14) + (double)dVar13);
-          dVar12 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x18) + (double)dVar12);
-          dVar14 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x10) + (double)dVar14);
-          dVar11 = (double)(float)(fparam_8 * (double)*(float *)(lightParams + 0x68) +
-                                  (double)(*(float *)(iVar7 + 0x40) * *(float *)(lightParams + 0x60) +
-                                          *(float *)(iVar7 + 0x44) * *(float *)(lightParams + 100)));
-          if (floatZero < dVar11) {
-            dVar11 = ((double (*)())_gleMaterialShinePow)(iVar2,material + 0x1e8,dVar11,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,floatZero,
-                                fparam_8,incomingStackWord_ffffff68,incomingStackWord_ffffff70,incomingStackWord_ffffff78,
+        normalDotLightThenSpecularDotThenShinePow = (double)(float)(normalZDouble * (double)*(float *)(lightPositionRecord + 0x14) +
+                                (double)(*(float *)(vertex + 0x40) * *(float *)(lightPositionRecord + 0xc) +
+                                        *(float *)(vertex + 0x44) * *(float *)(lightPositionRecord + 0x10)));
+        if (floatZero < normalDotLightThenSpecularDotThenShinePow) {
+          colorG = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x14) + (double)colorG);
+          colorB = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x18) + (double)colorB);
+          colorR = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x10) + (double)colorR);
+          normalDotLightThenSpecularDotThenShinePow = (double)(float)(normalZDouble * (double)*(float *)(lightParams + 0x68) +
+                                  (double)(*(float *)(vertex + 0x40) * *(float *)(lightParams + 0x60) +
+                                          *(float *)(vertex + 0x44) * *(float *)(lightParams + 100)));
+          if (floatZero < normalDotLightThenSpecularDotThenShinePow) {
+            normalDotLightThenSpecularDotThenShinePow = ((double (*)())_gleMaterialShinePow)(glContextForCalls,material + 0x1e8,normalDotLightThenSpecularDotThenShinePow,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,floatZero,
+                                normalZDouble,incomingStackWord_ffffff68,incomingStackWord_ffffff70,incomingStackWord_ffffff78,
                                 incomingStackWord_ffffff80,incomingStackWord_ffffff88);
-            dVar14 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x20) + (double)dVar14);
-            dVar13 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x24) + (double)dVar13);
-            dVar12 = (double)(float)(dVar11 * (double)*(float *)(iVar8 + 0x28) + (double)dVar12);
-            iVar2 = iVar2;
+            colorR = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x20) + (double)colorR);
+            colorG = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x24) + (double)colorG);
+            colorB = (double)(float)(normalDotLightThenSpecularDotThenShinePow * (double)*(float *)(lightProducts + 0x28) + (double)colorB);
+            glContextForCalls = glContextForCalls;
           }
         }
       }
       lightIndex = lightIndex + 1;
-      iVar10 = iVar10 + 0x6c;
-      iVar8 = iVar8 + 0x30;
+      lightPositionRecord = lightPositionRecord + 0x6c;
+      lightProducts = lightProducts + 0x30;
       lightParams = lightParams + 0x80;
     } while( true );
   }
   goto LAB_000d76c4;
 LAB_000d76b4:
-  *(undefined4 *)(iVar7 + 0x3c) = colorAlpha;
-  *(float *)(iVar7 + 0x30) = (float)(double)dVar14;
-  *(float *)(iVar7 + 0x34) = (float)(double)dVar13;
-  *(float *)(iVar7 + 0x38) = (float)(double)dVar12;
+  *(undefined4 *)(vertex + 0x3c) = colorAlpha;
+  *(float *)(vertex + 0x30) = (float)(double)colorR;
+  *(float *)(vertex + 0x34) = (float)(double)colorG;
+  *(float *)(vertex + 0x38) = (float)(double)colorB;
 LAB_000d76c4:
   vertexIndex = vertexIndex + 1;
   if (vertexCount <= vertexIndex) goto LAB_000d76d0;

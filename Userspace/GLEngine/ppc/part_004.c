@@ -32,9 +32,8 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
   uint loopIndex3;
   float *cursor3;
   float *cursor2;
-  int remaining2;
-  int remaining;
-  int loopIndex;
+  int glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord;
+  int sceneDirtyWord324AddressThenLoopIndex;
   byte dirtyBitIndex;
   byte dirtyMask;
   float linkedMaterial;
@@ -47,10 +46,8 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
   float powTableStartLoaded;
   float linkedSceneGreen;
   float *srcCursor;
-  int iVar6;
-  int linkedLightProducts;
-  int glContextWord5424;
-  undefined4 uVar7;
+  int linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address;
+  undefined4 linkedProductCopyWordA;
   uint loopIndex2;
   float sceneColorGreen;
   float lightSpecularB;
@@ -70,30 +67,25 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
   float materialAmbientB;
   float linkedShininessCache4;
   float *cursor;
-  undefined4 uVar13;
+  undefined4 linkedProductCopyWordB;
   float linkedAmbientSumRed;
   float materialSpecularA;
   float materialDiffuseA;
   float materialAmbientA;
-  int iVar15;
-  int glContextWord54242;
+  int glContextWord54242ThenDirtyBitWordAddress;
   float linkedSceneAlpha;
-  undefined4 uVar17;
-  int iVar18;
+  undefined4 linkedProductCopyWordC;
+  int dirtyWord324Address;
   uint copyFromLinkedMask;
   uint glContextWord30a0;
-  int iVar21;
-  int iVar22;
-  int userLightRecord;
-  int glContextWord54243;
-  double dVar23;
-  double powSample;
+  double powTableLowValueThenPowSample;
+  double powTableLowValueThenPowSample;
   double powTableStartDouble;
   double powTableX;
   double powConstResult;
   float powTableStart;
   float shininess;
-  float dVar27;
+  float powTableEndX;
   
   linkedMaterial = material[0x8f];
   dirtyMask = *(byte *)((int)material + 0x235) | *(byte *)(material + 0x8d);
@@ -140,12 +132,12 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
       else {
         dirtyBitIndex = *(byte *)(faceIndex * 6 + *(int *)(*(int *)(glContext + 0x5430) + 0x20) + 0x2f9);
       }
-      iVar21 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-      glContextWord54243 = *(int *)(glContext + 0x5424);
-      *(uint *)(iVar21 + 0x324) = *(uint *)(iVar21 + 0x324) | 1 << (dirtyBitIndex & 0x1f);
-      dirtyBitIndex = *(byte *)(faceIndex * 6 + glContextWord54243 + 0x2c5);
-      iVar22 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-      *(uint *)(iVar22 + 0x348) = *(uint *)(iVar22 + 0x348) | 1 << (dirtyBitIndex & 0x1f);
+      sceneDirtyWord324AddressThenLoopIndex = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+      glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = *(int *)(glContext + 0x5424);
+      *(uint *)(sceneDirtyWord324AddressThenLoopIndex + 0x324) = *(uint *)(sceneDirtyWord324AddressThenLoopIndex + 0x324) | 1 << (dirtyBitIndex & 0x1f);
+      dirtyBitIndex = *(byte *)(faceIndex * 6 + glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2c5);
+      glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+      *(uint *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x348) = *(uint *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x348) | 1 << (dirtyBitIndex & 0x1f);
     }
   }
   shininess = (double)material[0x10];
@@ -153,33 +145,33 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
     if ((copyFromLinkedMask & 1) == 0) {
       material[0x7d] = material[0x10];
       if ((double)FLOAT_00108e80 < (double)shininess) {
-        dVar27 = (double)FLOAT_00108e54;
+        powTableEndX = (double)FLOAT_00108e54;
         loopIndex2 = 0;
         powTableStartDouble = _log(DOUBLE_00108dd8);
         float10 = FLOAT_00108f44;
         cursor2 = material + 0x82;
         powTableStartDouble = _exp(powTableStartDouble / (double)shininess);
         powTableStart = (double)(float)powTableStartDouble;
-        dVar23 = (double)FLOAT_00108f40;
+        powTableLowValueThenPowSample = (double)FLOAT_00108f40;
         material[0x7e] = (float)powTableStartDouble;
         powConstResult = DOUBLE_00108de0;
-        material[0x80] = (float)(dVar23 / (double)powTableStart);
-        material[0x7f] = float10 / (dVar27 - powTableStart);
+        material[0x80] = (float)(powTableLowValueThenPowSample / (double)powTableStart);
+        material[0x7f] = float10 / (powTableEndX - powTableStart);
         powConstResult = _pow(powConstResult,(double)shininess);
         powTableStartLoaded = material[0x7e];
         material[0x81] = (float)(powConstResult - DOUBLE_00108d68);
         powTableX = (double)powTableStartLoaded;
         do {
           loopIndex2 = loopIndex2 + 1;
-          powSample = _pow(powTableX,(double)shininess);
-          *cursor2 = (float)powSample;
+          powTableLowValueThenPowSample = _pow(powTableX,(double)shininess);
+          *cursor2 = (float)powTableLowValueThenPowSample;
           cursor2 = cursor2 + 1;
-          powTableX = (double)(float)(powTableX + (double)((dVar27 - powTableStartLoaded) / float10));
+          powTableX = (double)(float)(powTableX + (double)((powTableEndX - powTableStartLoaded) / float10));
         } while (loopIndex2 < 10);
         material[0x8c] = 1.0;
       }
       else {
-        remaining = 0xb;
+        glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = 0xb;
         material[0x81] = 1.0;
         material[0x7e] = 1.0;
         cursor3 = material + 0x82;
@@ -188,13 +180,13 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
         do {
           *cursor3 = 1.0;
           cursor3 = cursor3 + 1;
-          remaining = remaining + -1;
-        } while (remaining != 0);
+          glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + -1;
+        } while (glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord != 0);
       }
     }
     else {
       linkedShininessCache1 = *(float *)((int)GH_F2U(linkedMaterial) + 0x1f8);
-      remaining2 = 0xb;
+      glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = 0xb;
       linkedShininessCache2 = *(float *)((int)GH_F2U(linkedMaterial) + 0x1fc);
       cursor = material + 0x82;
       linkedShininessCache3 = *(float *)((int)GH_F2U(linkedMaterial) + 0x200);
@@ -210,14 +202,14 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
         srcCursor = srcCursor + 1;
         *cursor = copiedTableEntry;
         cursor = cursor + 1;
-        remaining2 = remaining2 + -1;
-      } while (remaining2 != 0);
+        glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + -1;
+      } while (glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord != 0);
     }
   }
   glContextWord30a0 = *(uint *)(glContext + 0x30a0);
   loopIndex3 = 0;
-  loopIndex = 0;
-  userLightRecord = glContext;
+  sceneDirtyWord324AddressThenLoopIndex = 0;
+  glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = glContext;
   do {
     if ((glContextWord30a0 & 1 << (loopIndex3 & 0x3f)) == 0) {
       if (glContextWord30a0 >> (loopIndex3 & 0x3f) == 0) {
@@ -226,27 +218,27 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
       }
     }
     else {
-      linkedLightProducts = (int)GH_F2U(linkedMaterial) + loopIndex;
+      linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address = (int)GH_F2U(linkedMaterial) + sceneDirtyWord324AddressThenLoopIndex;
       if ((dirtyMask >> 2 & 1) != 0) {
         if ((copyFromLinkedMask & 4) == 0) {
           materialAmbientG = material[1];
-          lightAmbientG = *(float *)(userLightRecord + 0x2824);
-          lightAmbientB = *(float *)(userLightRecord + 0x2828);
+          lightAmbientG = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2824);
+          lightAmbientB = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2828);
           materialAmbientB = material[2];
           materialAmbientA = material[3];
-          *(float *)((int)material + loopIndex + 0x50) = *(float *)(userLightRecord + 0x2820) * *material;
-          *(float *)((int)material + loopIndex + 0x54) = lightAmbientG * materialAmbientG;
-          *(float *)((int)material + loopIndex + 0x5c) = materialAmbientA;
-          *(float *)((int)material + loopIndex + 0x58) = lightAmbientB * materialAmbientB;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x50) = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2820) * *material;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x54) = lightAmbientG * materialAmbientG;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x5c) = materialAmbientA;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x58) = lightAmbientB * materialAmbientB;
         }
         else {
-          uVar13 = *(undefined4 *)(linkedLightProducts + 0x58);
-          uVar7 = *(undefined4 *)(linkedLightProducts + 0x54);
-          uVar17 = *(undefined4 *)(linkedLightProducts + 0x5c);
-          *(undefined4 *)((int)material + loopIndex + 0x50) = *(undefined4 *)(linkedLightProducts + 0x50);
-          *(undefined4 *)((int)material + loopIndex + 0x54) = uVar7;
-          *(undefined4 *)((int)material + loopIndex + 0x58) = uVar13;
-          *(undefined4 *)((int)material + loopIndex + 0x5c) = uVar17;
+          linkedProductCopyWordB = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x58);
+          linkedProductCopyWordA = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x54);
+          linkedProductCopyWordC = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x5c);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x50) = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x50);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x54) = linkedProductCopyWordA;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x58) = linkedProductCopyWordB;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x5c) = linkedProductCopyWordC;
         }
         if (*(int *)(glContext + 0x5434) == 0) {
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(glContext + 0x5420) + 0x290);
@@ -255,38 +247,38 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(*(int *)(glContext + 0x5430) + 0x20) +
                            0x2c4);
         }
-        iVar18 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        glContextWord54242 = *(int *)(glContext + 0x5424);
-        *(uint *)(iVar18 + 0x324) = *(uint *)(iVar18 + 0x324) | 1 << (dirtyBitIndex & 0x1f);
-        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + glContextWord54242 + 0x290);
-        iVar15 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        *(uint *)(iVar15 + 0x348) = *(uint *)(iVar15 + 0x348) | 1 << (dirtyBitIndex & 0x1f);
+        dirtyWord324Address = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        glContextWord54242ThenDirtyBitWordAddress = *(int *)(glContext + 0x5424);
+        *(uint *)(dirtyWord324Address + 0x324) = *(uint *)(dirtyWord324Address + 0x324) | 1 << (dirtyBitIndex & 0x1f);
+        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + glContextWord54242ThenDirtyBitWordAddress + 0x290);
+        glContextWord54242ThenDirtyBitWordAddress = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x348) = *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x348) | 1 << (dirtyBitIndex & 0x1f);
       }
       if (((dirtyMask & 0xe) != 0) && ((copyFromLinkedMask & 0xe) != 0xe)) {
-        material[0x7a] = material[0x7a] + *(float *)((int)material + loopIndex + 0x50);
-        material[0x7b] = material[0x7b] + *(float *)((int)material + loopIndex + 0x54);
-        material[0x7c] = material[0x7c] + *(float *)((int)material + loopIndex + 0x58);
+        material[0x7a] = material[0x7a] + *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x50);
+        material[0x7b] = material[0x7b] + *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x54);
+        material[0x7c] = material[0x7c] + *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x58);
       }
       if ((dirtyMask >> 3 & 1) != 0) {
         if ((copyFromLinkedMask & 8) == 0) {
           materialDiffuseG = material[5];
-          lightDiffuseG = *(float *)(userLightRecord + 0x2834);
-          lightDiffuseB = *(float *)(userLightRecord + 0x2838);
+          lightDiffuseG = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2834);
+          lightDiffuseB = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2838);
           materialDiffuseB = material[6];
           materialDiffuseA = material[7];
-          *(float *)((int)material + loopIndex + 0x60) = *(float *)(userLightRecord + 0x2830) * material[4];
-          *(float *)((int)material + loopIndex + 100) = lightDiffuseG * materialDiffuseG;
-          *(float *)((int)material + loopIndex + 0x6c) = materialDiffuseA;
-          *(float *)((int)material + loopIndex + 0x68) = lightDiffuseB * materialDiffuseB;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x60) = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2830) * material[4];
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 100) = lightDiffuseG * materialDiffuseG;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x6c) = materialDiffuseA;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x68) = lightDiffuseB * materialDiffuseB;
         }
         else {
-          uVar7 = *(undefined4 *)(linkedLightProducts + 100);
-          uVar13 = *(undefined4 *)(linkedLightProducts + 0x68);
-          uVar17 = *(undefined4 *)(linkedLightProducts + 0x6c);
-          *(undefined4 *)((int)material + loopIndex + 0x60) = *(undefined4 *)(linkedLightProducts + 0x60);
-          *(undefined4 *)((int)material + loopIndex + 100) = uVar7;
-          *(undefined4 *)((int)material + loopIndex + 0x68) = uVar13;
-          *(undefined4 *)((int)material + loopIndex + 0x6c) = uVar17;
+          linkedProductCopyWordA = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 100);
+          linkedProductCopyWordB = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x68);
+          linkedProductCopyWordC = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x6c);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x60) = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x60);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 100) = linkedProductCopyWordA;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x68) = linkedProductCopyWordB;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x6c) = linkedProductCopyWordC;
         }
         if (*(int *)(glContext + 0x5434) == 0) {
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(glContext + 0x5420) + 0x291);
@@ -295,33 +287,33 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(*(int *)(glContext + 0x5430) + 0x20) +
                            0x2c5);
         }
-        iVar18 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        glContextWord54242 = *(int *)(glContext + 0x5424);
-        *(uint *)(iVar18 + 0x324) = *(uint *)(iVar18 + 0x324) | 1 << (dirtyBitIndex & 0x1f);
-        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + glContextWord54242 + 0x291);
-        iVar15 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        *(uint *)(iVar15 + 0x348) = *(uint *)(iVar15 + 0x348) | 1 << (dirtyBitIndex & 0x1f);
+        dirtyWord324Address = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        glContextWord54242ThenDirtyBitWordAddress = *(int *)(glContext + 0x5424);
+        *(uint *)(dirtyWord324Address + 0x324) = *(uint *)(dirtyWord324Address + 0x324) | 1 << (dirtyBitIndex & 0x1f);
+        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + glContextWord54242ThenDirtyBitWordAddress + 0x291);
+        glContextWord54242ThenDirtyBitWordAddress = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x348) = *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x348) | 1 << (dirtyBitIndex & 0x1f);
       }
       if ((dirtyMask & 0x10) != 0) {
         if ((copyFromLinkedMask >> 4 & 1) == 0) {
           materialSpecularG = material[9];
-          lightSpecularB = *(float *)(userLightRecord + 0x2848);
-          lightSpecularG = *(float *)(userLightRecord + 0x2844);
+          lightSpecularB = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2848);
+          lightSpecularG = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2844);
           materialSpecularB = material[10];
           materialSpecularA = material[0xb];
-          *(float *)((int)material + loopIndex + 0x70) = *(float *)(userLightRecord + 0x2840) * material[8];
-          *(float *)((int)material + loopIndex + 0x7c) = materialSpecularA;
-          *(float *)((int)material + loopIndex + 0x74) = lightSpecularG * materialSpecularG;
-          *(float *)((int)material + loopIndex + 0x78) = lightSpecularB * materialSpecularB;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x70) = *(float *)(glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x2840) * material[8];
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x7c) = materialSpecularA;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x74) = lightSpecularG * materialSpecularG;
+          *(float *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x78) = lightSpecularB * materialSpecularB;
         }
         else {
-          uVar7 = *(undefined4 *)(linkedLightProducts + 0x70);
-          uVar13 = *(undefined4 *)(linkedLightProducts + 0x74);
-          uVar17 = *(undefined4 *)(linkedLightProducts + 0x78);
-          *(undefined4 *)((int)material + loopIndex + 0x7c) = *(undefined4 *)(linkedLightProducts + 0x7c);
-          *(undefined4 *)((int)material + loopIndex + 0x70) = uVar7;
-          *(undefined4 *)((int)material + loopIndex + 0x74) = uVar13;
-          *(undefined4 *)((int)material + loopIndex + 0x78) = uVar17;
+          linkedProductCopyWordA = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x70);
+          linkedProductCopyWordB = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x74);
+          linkedProductCopyWordC = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x78);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x7c) = *(undefined4 *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x7c);
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x70) = linkedProductCopyWordA;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x74) = linkedProductCopyWordB;
+          *(undefined4 *)((int)material + sceneDirtyWord324AddressThenLoopIndex + 0x78) = linkedProductCopyWordC;
         }
         if (*(int *)(glContext + 0x5434) == 0) {
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(glContext + 0x5420) + 0x292);
@@ -330,17 +322,17 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
           dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + *(int *)(*(int *)(glContext + 0x5430) + 0x20) +
                            0x2c6);
         }
-        iVar15 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        glContextWord5424 = *(int *)(glContext + 0x5424);
-        *(uint *)(iVar15 + 0x324) = *(uint *)(iVar15 + 0x324) | 1 << (dirtyBitIndex & 0x1f);
-        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + glContextWord5424 + 0x292);
-        iVar6 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-        *(uint *)(iVar6 + 0x348) = *(uint *)(iVar6 + 0x348) | 1 << (dirtyBitIndex & 0x1f);
+        glContextWord54242ThenDirtyBitWordAddress = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address = *(int *)(glContext + 0x5424);
+        *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x324) = *(uint *)(glContextWord54242ThenDirtyBitWordAddress + 0x324) | 1 << (dirtyBitIndex & 0x1f);
+        dirtyBitIndex = *(byte *)(loopIndex3 * 6 + faceIndex * 3 + linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x292);
+        linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+        *(uint *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x348) = *(uint *)(linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address + 0x348) | 1 << (dirtyBitIndex & 0x1f);
       }
     }
     loopIndex3 = loopIndex3 + 1;
-    userLightRecord = userLightRecord + 0x80;
-    loopIndex = loopIndex + 0x30;
+    glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord + 0x80;
+    sceneDirtyWord324AddressThenLoopIndex = sceneDirtyWord324AddressThenLoopIndex + 0x30;
   } while( true );
 }
 

@@ -651,27 +651,32 @@ LAB_00087ce4:
 }
 
 /* _setImageUnit @ 0x87f00 (576 bytes) */
-double _setImageUnit(int glContext,int program,uint newUnit,uint oldUnit,char *uniformStageUse,uint uniformType,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+double _setImageUnit(int glContext,int program,uint newUnit,uint oldUnit,char *uniformStageUse,uint uniformType,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   char stageUsedFlag;
-  int iVar2;
-  int iVar3;
+  int previousUseCount;
+  int imageUnitsEvaluated;
+  int newUnitByteOffset;
   undefined4 samplerTypeIndex;
-  int iVar5;
-  int iVar6;
+  int stageUnitLimit;
+  int oldUnitCounterRecord;
+  int newUnitTypeByteOffset;
+  int oldUnitUseCount;
   int loopIndex;
   int *stageStates;
   uint unitTypeBitsHigh;
   uint unitTypeBitsLow;
   int stageState;
   double fparam_1_00;
-  double extraout_f1;
-  longlong lVar12;
+  double f1AfterSamplerTypeIndex;
+  longlong oldUnitTypeMask;
+  longlong newUnitTypeBits;
+  longlong newUnitTypeMask;
   
   stageStates = (int *)(program + 0x20);
   if (*(char *)(program + 0x3e) == '\0') {
-    iVar3 = ((int (*)())_evaluateImageUnits)(glContext,program);
-    if (iVar3 != 0) {
+    imageUnitsEvaluated = ((int (*)())_evaluateImageUnits)(glContext,program);
+    if (imageUnitsEvaluated != 0) {
       ((void (*)())_updateShaderState)(glContext,stageStates,(uint)*(byte *)(glContext + 0x759c),
                          (uint)**(byte **)(program + 0x20),(uint)**(byte **)(program + 0x24),
                          fparam_1_00,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8)
@@ -681,61 +686,61 @@ double _setImageUnit(int glContext,int program,uint newUnit,uint oldUnit,char *u
   }
   else {
     loopIndex = 0;
-    iVar3 = newUnit * 4;
+    newUnitByteOffset = newUnit * 4;
     do {
       stageUsedFlag = *uniformStageUse;
       uniformStageUse = uniformStageUse + 1;
       if (stageUsedFlag != '\0') {
         if (loopIndex == 0) {
           stageState = *stageStates;
-          iVar5 = 0;
+          stageUnitLimit = 0;
         }
         else {
           stageState = *(int *)(program + 0x24);
-          iVar5 = 0x10;
+          stageUnitLimit = 0x10;
         }
-        if ((iVar5 <= (int)newUnit) || ((int)newUnit < 0)) {
+        if ((stageUnitLimit <= (int)newUnit) || ((int)newUnit < 0)) {
 LAB_000880f8:
           *(undefined1 *)(program + 0x3e) = 0;
           ((void (*)())_updateShaderState)(glContext,stageStates,(uint)*(byte *)(glContext + 0x759c),(uint)*(byte *)*stageStates
-                             ,(uint)**(byte **)(program + 0x24),fparam_1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
+                             ,(uint)**(byte **)(program + 0x24),forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                              forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
           return;
         }
-        if (*(int *)(iVar3 + stageState + 0x2c) < 1) {
-          iVar6 = newUnit << 1;
+        if (*(int *)(newUnitByteOffset + stageState + 0x2c) < 1) {
+          newUnitTypeByteOffset = newUnit << 1;
         }
         else {
-          iVar6 = newUnit * 2;
-          if (*(ushort *)(iVar6 + stageState + 0x6c) != uniformType) goto LAB_000880f8;
+          newUnitTypeByteOffset = newUnit * 2;
+          if (*(ushort *)(newUnitTypeByteOffset + stageState + 0x6c) != uniformType) goto LAB_000880f8;
         }
-        iVar2 = *(int *)(iVar3 + stageState + 0x2c);
-        *(short *)(iVar6 + stageState + 0x6c) = (short)uniformType;
-        *(int *)(iVar3 + stageState + 0x2c) = iVar2 + 1;
-        if ((int)oldUnit < iVar5) {
+        previousUseCount = *(int *)(newUnitByteOffset + stageState + 0x2c);
+        *(short *)(newUnitTypeByteOffset + stageState + 0x6c) = (short)uniformType;
+        *(int *)(newUnitByteOffset + stageState + 0x2c) = previousUseCount + 1;
+        if ((int)oldUnit < stageUnitLimit) {
           if (*(int *)(glContext + 0x5430) == program) {
             *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (oldUnit & 0x3f);
           }
-          iVar5 = oldUnit * 4 + stageState;
-          iVar6 = *(int *)(iVar5 + 0x2c) + -1;
-          *(int *)(iVar5 + 0x2c) = iVar6;
-          if (iVar6 == 0) {
-            lVar12 = ___ashldi3(0,0xf,oldUnit * 4);
+          oldUnitCounterRecord = oldUnit * 4 + stageState;
+          oldUnitUseCount = *(int *)(oldUnitCounterRecord + 0x2c) + -1;
+          *(int *)(oldUnitCounterRecord + 0x2c) = oldUnitUseCount;
+          if (oldUnitUseCount == 0) {
+            oldUnitTypeMask = ___ashldi3(0,0xf,oldUnit * 4);
             *(uint *)(stageState + 0x50c) =
-                 *(uint *)(stageState + 0x50c) | (uint)((ulonglong)lVar12 >> 0x20);
-            *(uint *)(stageState + 0x510) = *(uint *)(stageState + 0x510) | (uint)lVar12;
+                 *(uint *)(stageState + 0x50c) | (uint)((ulonglong)oldUnitTypeMask >> 0x20);
+            *(uint *)(stageState + 0x510) = *(uint *)(stageState + 0x510) | (uint)oldUnitTypeMask;
           }
         }
-        lVar12 = ___ashldi3(0,0xf,iVar3);
-        unitTypeBitsLow = *(uint *)(stageState + 0x510) & ~(uint)lVar12;
-        unitTypeBitsHigh = *(uint *)(stageState + 0x50c) & ~(uint)((ulonglong)lVar12 >> 0x20);
+        newUnitTypeMask = ___ashldi3(0,0xf,newUnitByteOffset);
+        unitTypeBitsLow = *(uint *)(stageState + 0x510) & ~(uint)newUnitTypeMask;
+        unitTypeBitsHigh = *(uint *)(stageState + 0x50c) & ~(uint)((ulonglong)newUnitTypeMask >> 0x20);
         *(uint *)(stageState + 0x50c) = unitTypeBitsHigh;
         *(uint *)(stageState + 0x510) = unitTypeBitsLow;
         samplerTypeIndex = _getIndexForGLSLSamplerType(uniformType);
-        lVar12 = ___ashldi3(0,samplerTypeIndex,iVar3);
-        *(uint *)(stageState + 0x50c) = unitTypeBitsHigh | (uint)((ulonglong)lVar12 >> 0x20);
-        *(uint *)(stageState + 0x510) = unitTypeBitsLow | (uint)lVar12;
-        fparam_1 = extraout_f1;
+        newUnitTypeBits = ___ashldi3(0,samplerTypeIndex,newUnitByteOffset);
+        *(uint *)(stageState + 0x50c) = unitTypeBitsHigh | (uint)((ulonglong)newUnitTypeBits >> 0x20);
+        *(uint *)(stageState + 0x510) = unitTypeBitsLow | (uint)newUnitTypeBits;
+        forwardedFloatArg1ThenCalleeResult = f1AfterSamplerTypeIndex;
         if (*(int *)(glContext + 0x5430) == program) {
           *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (newUnit & 0x3f);
         }

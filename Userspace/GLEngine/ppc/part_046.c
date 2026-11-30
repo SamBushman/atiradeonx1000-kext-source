@@ -732,8 +732,8 @@ void _gleEvalMap1(int glContext,float floatArg1)
   int nextOut;
   int out;
   undefined4 *slotMapTable;
-  undefined4 *puVar13;
-  undefined4 *puVar14;
+  undefined4 *slotPointsFor2Components;
+  undefined4 *slotPointsFor1Component;
   uint flagsUpdated;
   uint slotMask;
   byte *sizeCursor;
@@ -832,8 +832,8 @@ LAB_000df2d0:
     slotMapTable = mapDataThenPoints + 0xb2e;
     sizeCursor = (byte *)(glContext + 0x7524);
     controlPoints = slotMapTable;
-    puVar13 = slotMapTable;
-    puVar14 = slotMapTable;
+    slotPointsFor2Components = slotMapTable;
+    slotPointsFor1Component = slotMapTable;
     slotMapCursor = mapDataThenPoints;
     do {
       slotByteSize = *sizeCursor;
@@ -844,7 +844,7 @@ LAB_000df2d0:
         order = slotMapCursor[0xb2a];
         components = 2;
         nextOut = out + 8;
-        selectedPoints = puVar13;
+        selectedPoints = slotPointsFor2Components;
 LAB_000df3c0:
         ((void (*)())_gleEvalDomain1Coord)(glContext,selectedPoints,order,incomingR6,components,out,(double)(offsetFromStart * domainScale),incomingFpr2,incomingFpr3,incomingFpr4
                    ,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,
@@ -878,7 +878,7 @@ LAB_000df3c0:
           order = slotMapCursor[0xb2a];
           components = 1;
           nextOut = out + 4;
-          selectedPoints = puVar14;
+          selectedPoints = slotPointsFor1Component;
           goto LAB_000df3c0;
         }
       }
@@ -886,9 +886,9 @@ LAB_000df3c8:
       slotMask = slotMask >> 1;
       controlPoints = controlPoints + 0x2c;
       slotMapTable = slotMapTable + 0x2c;
-      puVar13 = puVar13 + 0x2c;
+      slotPointsFor2Components = slotPointsFor2Components + 0x2c;
       slotMapCursor = slotMapCursor + 0x2c;
-      puVar14 = puVar14 + 0x2c;
+      slotPointsFor1Component = slotPointsFor1Component + 0x2c;
     } while (slotMask != 0);
   }
   if (*(char *)(glContext + 0x7514) == '\f') {

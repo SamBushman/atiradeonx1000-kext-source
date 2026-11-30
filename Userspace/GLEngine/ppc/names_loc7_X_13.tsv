@@ -1,0 +1,4 @@
+local	_glePPPruneParams	param_1	programCompileState	INFERRED	+0x1c holds the stream record with the param/paramArray/instruction chunk lists, +0x464 is the parameter count limit checked at the end
+local	_glePPPruneParams	iVar1	streamRecordThenParamArrayNodeThenParamNode	CONFIRMED	stream record from param_1+0x1c, then the paramArray list node used to mark covered params, then the param node currently being checked for use and duplicates
+local	_glePPPruneParams	iVar2	bindingEqualThenNextNode	CONFIRMED	_PPStreamParamBindingIsEqual result, then the next list node saved before the duplicate is removed
+local	_glePPPruneParams	iVar8	listNodeCursor	CONFIRMED	cursor over nodes (next pointer at +8) of the param list, then of the instruction list, and the saved next param node

@@ -836,9 +836,9 @@ void _glBeginQuery_Exec(glContext, target, id)
   uint dirtyWord3ThenMasked;
   uint dispatchFlags;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterLookupHashObject;
   double f1AfterCall;
-  double extraout_f1_00;
+  double updateMatrixCalleeF1;
   double incomingFpr2;
   double incomingFpr3;
   double incomingFpr4;
@@ -864,7 +864,7 @@ void _glBeginQuery_Exec(glContext, target, id)
   }
   idThenQueryObject = id;
   queryObject = _gleLookupHashObject(glContext + 0x6440,id);
-  f1AfterCall = extraout_f1;
+  f1AfterCall = f1AfterLookupHashObject;
   if (queryObject == 0) {
     queryObject = _gleCreateQueryObject(glContext,id);
     idThenQueryObject = queryObject;
@@ -873,7 +873,7 @@ void _glBeginQuery_Exec(glContext, target, id)
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    f1AfterCall = extraout_f1_00;
+    f1AfterCall = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00078cf8;
   framebufferObject = *(int *)(glContext + 0x744c);

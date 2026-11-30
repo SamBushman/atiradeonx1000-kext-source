@@ -596,9 +596,9 @@ double _gleFeedbackQuadStrip(glContext, vertexCursor, vertexCount, polygonModeIn
 }
 
 /* _gleTestFence @ 0xcd33c (212 bytes) */
-int _gleTestFence(glContext, param_2, fence)
+int _gleTestFence(glContext, fenceByNameSelector, fence)
   int glContext;
-  int param_2;
+  int fenceByNameSelector;
   undefined4 fence;
 {
   bool previousRenderersComplete;
@@ -611,7 +611,7 @@ int _gleTestFence(glContext, param_2, fence)
   
   initialOneThenRendererTestResult = 1;
   allRenderersComplete = 0;
-  if (param_2 == 0) {
+  if (fenceByNameSelector == 0) {
     fenceObject = _gleLookupHashObject(glContext + 0x543c,fence);
     allRenderersComplete = initialOneThenRendererTestResult;
     if (fenceObject == 0) {

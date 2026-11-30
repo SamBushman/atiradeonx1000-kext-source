@@ -701,64 +701,68 @@ void _gleReclaimVertexArrayResources(glContext)
 {
   int *rendererFuncs;
   undefined4 *rendererContext;
-  int iVar3;
+  int vertexArrayObjectTable;
+  int currentVertexArrayObjectThenRendererRecord;
   undefined4 rendererHandle;
   int *nextBucket;
-  int iVar6;
-  int iVar7;
-  int *piVar8;
+  int rendererLoopIndex;
+  int currentRendererBase;
+  int rendererRecordCursor;
+  int currentRendererLoopIndex;
+  int *bucketSlotThenObject;
+  int *currentRendererFuncs;
   undefined4 *handleCursor;
   int rendererBase;
   
-  iVar3 = *(int *)(glContext + 0x5148);
-  piVar8 = (int *)(iVar3 + 0x5014);
+  vertexArrayObjectTable = *(int *)(glContext + 0x5148);
+  bucketSlotThenObject = (int *)(vertexArrayObjectTable + 0x5014);
   do {
-    nextBucket = piVar8 + 1;
-    for (piVar8 = (int *)*piVar8; piVar8 != (int *)0x0; piVar8 = (int *)*piVar8) {
-      if (piVar8[2] == 1) {
-        iVar6 = 0;
+    nextBucket = bucketSlotThenObject + 1;
+    for (bucketSlotThenObject = (int *)*bucketSlotThenObject; bucketSlotThenObject != (int *)0x0; bucketSlotThenObject = (int *)*bucketSlotThenObject) {
+      if (bucketSlotThenObject[2] == 1) {
+        rendererLoopIndex = 0;
         if (*(char *)(glContext + 0x85a4) != '\0') {
-          iVar7 = (int)(piVar8 + 0x118);
-          handleCursor = piVar8 + 4;
+          rendererRecordCursor = (int)(bucketSlotThenObject + 0x118);
+          handleCursor = bucketSlotThenObject + 4;
           rendererBase = glContext + 0x10000;
           do {
             rendererFuncs = (int *)(rendererBase + -0x777c);
-            iVar6 = iVar6 + 1;
+            rendererLoopIndex = rendererLoopIndex + 1;
             rendererContext = (undefined4 *)(rendererBase + -0x7a54);
             rendererBase = rendererBase + 0x2e0;
             rendererHandle = *handleCursor;
             handleCursor = handleCursor + 1;
             (**(code **)(*rendererFuncs + 0x1b4))(*rendererContext,rendererHandle);
-            *(undefined4 *)(iVar7 + 4) = *(undefined4 *)(iVar7 + 4);
-            *(uint *)(iVar7 + 8) = *(uint *)(iVar7 + 8) | 1;
-            iVar7 = iVar7 + 0x8c;
-          } while (iVar6 < (int)(uint)*(byte *)(glContext + 0x85a4));
+            *(undefined4 *)(rendererRecordCursor + 4) = *(undefined4 *)(rendererRecordCursor + 4);
+            *(uint *)(rendererRecordCursor + 8) = *(uint *)(rendererRecordCursor + 8) | 1;
+            rendererRecordCursor = rendererRecordCursor + 0x8c;
+          } while (rendererLoopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
         }
-        piVar8[0xd4] = piVar8[0xd4];
-        piVar8[0xd5] = piVar8[0xd5] | 1;
+        bucketSlotThenObject[0xd4] = bucketSlotThenObject[0xd4];
+        bucketSlotThenObject[0xd5] = bucketSlotThenObject[0xd5] | 1;
       }
     }
-    piVar8 = nextBucket;
-  } while ((int)nextBucket <= iVar3 + 0x6010);
-  iVar3 = *(int *)(glContext + 0x4a64);
-  if (*(int *)(iVar3 + 8) == 1) {
-    iVar6 = glContext + 0x10000;
-    iVar7 = 0;
+    bucketSlotThenObject = nextBucket;
+  } while ((int)nextBucket <= vertexArrayObjectTable + 0x6010);
+  currentVertexArrayObjectThenRendererRecord = *(int *)(glContext + 0x4a64);
+  if (*(int *)(currentVertexArrayObjectThenRendererRecord + 8) == 1) {
+    currentRendererBase = glContext + 0x10000;
+    currentRendererLoopIndex = 0;
     if (*(char *)(glContext + 0x85a4) != '\0') {
-      handleCursor = (undefined4 *)(iVar3 + 0x10);
-      iVar3 = iVar3 + 0x460;
+      handleCursor = (undefined4 *)(currentVertexArrayObjectThenRendererRecord + 0x10);
+      currentVertexArrayObjectThenRendererRecord = currentVertexArrayObjectThenRendererRecord + 0x460;
       do {
-        piVar8 = (int *)(iVar6 + -0x777c);
-        iVar7 = iVar7 + 1;
-        rendererContext = (undefined4 *)(iVar6 + -0x7a54);
-        iVar6 = iVar6 + 0x2e0;
+        currentRendererFuncs = (int *)(currentRendererBase + -0x777c);
+        currentRendererLoopIndex = currentRendererLoopIndex + 1;
+        rendererContext = (undefined4 *)(currentRendererBase + -0x7a54);
+        currentRendererBase = currentRendererBase + 0x2e0;
         rendererHandle = *handleCursor;
         handleCursor = handleCursor + 1;
-        (**(code **)(*piVar8 + 0x1b4))(*rendererContext,rendererHandle);
-        *(undefined4 *)(iVar3 + 4) = *(undefined4 *)(iVar3 + 4);
-        *(uint *)(iVar3 + 8) = *(uint *)(iVar3 + 8) | 1;
-        iVar3 = iVar3 + 0x8c;
-      } while (iVar7 < (int)(uint)*(byte *)(glContext + 0x85a4));
+        (**(code **)(*currentRendererFuncs + 0x1b4))(*rendererContext,rendererHandle);
+        *(undefined4 *)(currentVertexArrayObjectThenRendererRecord + 4) = *(undefined4 *)(currentVertexArrayObjectThenRendererRecord + 4);
+        *(uint *)(currentVertexArrayObjectThenRendererRecord + 8) = *(uint *)(currentVertexArrayObjectThenRendererRecord + 8) | 1;
+        currentVertexArrayObjectThenRendererRecord = currentVertexArrayObjectThenRendererRecord + 0x8c;
+      } while (currentRendererLoopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
     }
   }
   return;
@@ -1505,25 +1509,22 @@ void _gleVPRenderTriangleFan_body(glContext)
   char faceTestNeeded;
   ushort facePolygonMode;
   bool facingChanged;
-  int *piVar5;
-  int iVar6;
-  int runTriangleCount;
-  uint uVar7;
-  uint batchClipCodes;
+  int *nextPolygonList;
+  int texEnableBitsThenRunTriangleCount;
+  uint batchClipCodesThenFanCursorVertex;
   int cullResult;
   int remaining;
   int *spareList;
-  int *piVar10;
+  int *nextSpareList;
   int *flipCursor;
-  int iVar11;
-  int polygonVertexCount;
-  uint uVar12;
+  int lastBackFacingThenPolygonVertexCount;
+  uint runStartVertexCopyThenTriangleThirdVertex;
   int fanCenter;
   int *polygonList;
   uint vertexCountThenLastVertex;
-  uint uVar16;
+  uint runStartVertexThenTriangleSecondVertex;
   double f1AfterCall;
-  double dVar17;
+  double lastCalleeF1;
   double f1AfterCall1;
   double f1AfterCall2;
   double incomingFpr2;
@@ -1538,19 +1539,19 @@ void _gleVPRenderTriangleFan_body(glContext)
   int backFacing;
   int clippedCount [6];
   
-  iVar11 = -1;
-  iVar6 = ((int (*)())_gleTexEnableBits)(glContext);
+  lastBackFacingThenPolygonVertexCount = -1;
+  texEnableBitsThenRunTriangleCount = ((int (*)())_gleTexEnableBits)(glContext);
   vertexProgramTwoSide = *(byte *)(glContext + 0x4666);
   faceTestNeeded = *(char *)(glContext + 0x34de);
   if ((((int)*(short *)(glContext + 0x487c) != 0) &&
       (vertexCountThenLastVertex = (uint)(*(int *)(glContext + 0x4858) - *(int *)(glContext + 0x4854)) /
                 (uint)(int)*(short *)(glContext + 0x487c), 2 < (int)vertexCountThenLastVertex)) &&
-     (batchClipCodes = _gleVPEmulate(glContext,vertexCountThenLastVertex), (batchClipCodes & 0xff00) == 0)) {
+     (batchClipCodesThenFanCursorVertex = _gleVPEmulate(glContext,vertexCountThenLastVertex), (batchClipCodesThenFanCursorVertex & 0xff00) == 0)) {
     fanCenter = *(int *)(glContext + 0x4864);
-    if (((batchClipCodes & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
-      dVar17 = f1AfterCall;
-      if (iVar6 != 0) {
-        dVar17 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, fanCenter, vertexCountThenLastVertex, 0);
+    if (((batchClipCodesThenFanCursorVertex & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
+      lastCalleeF1 = f1AfterCall;
+      if (texEnableBitsThenRunTriangleCount != 0) {
+        lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, fanCenter, vertexCountThenLastVertex, 0);
       }
       if (faceTestNeeded == '\0') {
         (**(code **)(glContext + 0x46c8))
@@ -1558,110 +1559,110 @@ void _gleVPRenderTriangleFan_body(glContext)
                    *(ushort *)(glContext + 0x34d0) - 0x1b00);
       }
       else {
-        uVar7 = fanCenter + 0x100;
+        batchClipCodesThenFanCursorVertex = fanCenter + 0x100;
         vertexCountThenLastVertex = (fanCenter + vertexCountThenLastVertex * 0x100) - 0x200;
         do {
           facingChanged = false;
-          runTriangleCount = 0;
-          uVar16 = uVar7;
+          texEnableBitsThenRunTriangleCount = 0;
+          runStartVertexThenTriangleSecondVertex = batchClipCodesThenFanCursorVertex;
           do {
             while( true ) {
-              uVar12 = uVar16;
-              if (vertexCountThenLastVertex < uVar7) goto LAB_00105508;
-              uVar16 = uVar7 + 0x100;
-              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,fanCenter,uVar7,uVar16,0,&backFacing,dVar17,incomingFpr2,incomingFpr3,
+              runStartVertexCopyThenTriangleThirdVertex = runStartVertexThenTriangleSecondVertex;
+              if (vertexCountThenLastVertex < batchClipCodesThenFanCursorVertex) goto LAB_00105508;
+              runStartVertexThenTriangleSecondVertex = batchClipCodesThenFanCursorVertex + 0x100;
+              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,fanCenter,batchClipCodesThenFanCursorVertex,runStartVertexThenTriangleSecondVertex,0,&backFacing,lastCalleeF1,incomingFpr2,incomingFpr3,
                                        incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
                                        incomingStackWord_ffffff80);
-              dVar17 = f1AfterCall1;
+              lastCalleeF1 = f1AfterCall1;
               if (cullResult != 0) break;
-              if (iVar11 != backFacing) {
+              if (lastBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runTriangleCount)) goto LAB_00105508;
-              runTriangleCount = runTriangleCount + 1;
-              iVar11 = backFacing;
-              uVar7 = uVar16;
-              uVar16 = uVar12;
+              if ((facingChanged) && (0 < texEnableBitsThenRunTriangleCount)) goto LAB_00105508;
+              texEnableBitsThenRunTriangleCount = texEnableBitsThenRunTriangleCount + 1;
+              lastBackFacingThenPolygonVertexCount = backFacing;
+              batchClipCodesThenFanCursorVertex = runStartVertexThenTriangleSecondVertex;
+              runStartVertexThenTriangleSecondVertex = runStartVertexCopyThenTriangleThirdVertex;
             }
-            uVar7 = uVar16;
-          } while (runTriangleCount < 1);
+            batchClipCodesThenFanCursorVertex = runStartVertexThenTriangleSecondVertex;
+          } while (texEnableBitsThenRunTriangleCount < 1);
 LAB_00105508:
-          runTriangleCount = runTriangleCount + 1;
-          if (1 < runTriangleCount) {
+          texEnableBitsThenRunTriangleCount = texEnableBitsThenRunTriangleCount + 1;
+          if (1 < texEnableBitsThenRunTriangleCount) {
             if ((int)-(uint)vertexProgramTwoSide < 0) {
-              ((double (*)())_gleVPFlipColors)(glContext,uVar12,runTriangleCount,iVar11);
+              ((double (*)())_gleVPFlipColors)(glContext,runStartVertexCopyThenTriangleThirdVertex,texEnableBitsThenRunTriangleCount,lastBackFacingThenPolygonVertexCount);
             }
-            if (iVar11 == 0) {
+            if (lastBackFacingThenPolygonVertexCount == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
             }
             else {
               facePolygonMode = *(ushort *)(glContext + 0x34d2);
             }
-            dVar17 = (double)(**(double ( **)(int,int,int,int,int))(glContext + 0x46c8))
-                                       (*(undefined4 *)(glContext + 0x4688), fanCenter, uVar12, runTriangleCount, facePolygonMode - 0x1b00);
+            lastCalleeF1 = (double)(**(double ( **)(int,int,int,int,int))(glContext + 0x46c8))
+                                       (*(undefined4 *)(glContext + 0x4688), fanCenter, runStartVertexCopyThenTriangleThirdVertex, texEnableBitsThenRunTriangleCount, facePolygonMode - 0x1b00);
           }
-        } while (uVar7 <= vertexCountThenLastVertex);
+        } while (batchClipCodesThenFanCursorVertex <= vertexCountThenLastVertex);
       }
     }
     else {
-      dVar17 = f1AfterCall;
-      if (iVar6 != 0) {
-        dVar17 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, fanCenter, vertexCountThenLastVertex, 0);
+      lastCalleeF1 = f1AfterCall;
+      if (texEnableBitsThenRunTriangleCount != 0) {
+        lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, fanCenter, vertexCountThenLastVertex, 0);
       }
       polygonList = *(int **)(glContext + 0x4870);
       vertexCountThenLastVertex = (fanCenter + vertexCountThenLastVertex * 0x100) - 0x200;
       spareList = *(int **)(glContext + 0x4874);
       if (fanCenter + 0x100U <= vertexCountThenLastVertex) {
-        uVar16 = fanCenter + 0x100U;
+        runStartVertexThenTriangleSecondVertex = fanCenter + 0x100U;
         do {
-          uVar12 = uVar16 + 0x100;
+          runStartVertexCopyThenTriangleThirdVertex = runStartVertexThenTriangleSecondVertex + 0x100;
           *polygonList = fanCenter;
-          polygonList[1] = uVar16;
-          polygonList[2] = uVar12;
+          polygonList[1] = runStartVertexThenTriangleSecondVertex;
+          polygonList[2] = runStartVertexCopyThenTriangleThirdVertex;
           *(undefined4 *)(glContext + 0x4858) = *(undefined4 *)(glContext + 0x4854);
-          piVar10 = spareList;
-          piVar5 = polygonList;
-          polygonVertexCount = 3;
+          nextSpareList = spareList;
+          nextPolygonList = polygonList;
+          lastBackFacingThenPolygonVertexCount = 3;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
-             (dVar17 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedCount,dVar17,incomingFpr2,
+             (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedCount,lastCalleeF1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
                                                  incomingStackWord_ffffff78,incomingStackWord_ffffff80),
-             piVar10 = polygonList, piVar5 = spareList, polygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
-            polygonList = piVar5;
-            spareList = piVar10;
-            if ((batchClipCodes & 0xff) != 0) {
-              dVar17 = (double)_gleClipPoly(glContext,polygonList,polygonVertexCount,batchClipCodes & 0xff,piVar10,clippedCount,1);
+             nextSpareList = polygonList, nextPolygonList = spareList, lastBackFacingThenPolygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
+            polygonList = nextPolygonList;
+            spareList = nextSpareList;
+            if ((batchClipCodesThenFanCursorVertex & 0xff) != 0) {
+              lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,lastBackFacingThenPolygonVertexCount,batchClipCodesThenFanCursorVertex & 0xff,nextSpareList,clippedCount,1);
               if (clippedCount[0] == 0) goto LAB_001056e4;
               if (0 < clippedCount[0]) {
                 spareList = polygonList;
-                polygonList = piVar10;
-                polygonVertexCount = clippedCount[0];
+                polygonList = nextSpareList;
+                lastBackFacingThenPolygonVertexCount = clippedCount[0];
               }
             }
             if ((faceTestNeeded == '\0') ||
-               (iVar6 = _gleCullPolygonPtrStack(glContext,polygonList,polygonVertexCount,&backFacing),
-               dVar17 = f1AfterCall2, iVar6 == 0)) {
-              iVar6 = backFacing;
-              if (((int)-(uint)vertexProgramTwoSide < 0) && (flipCursor = polygonList, remaining = polygonVertexCount, 0 < polygonVertexCount)) {
+               (texEnableBitsThenRunTriangleCount = _gleCullPolygonPtrStack(glContext,polygonList,lastBackFacingThenPolygonVertexCount,&backFacing),
+               lastCalleeF1 = f1AfterCall2, texEnableBitsThenRunTriangleCount == 0)) {
+              texEnableBitsThenRunTriangleCount = backFacing;
+              if (((int)-(uint)vertexProgramTwoSide < 0) && (flipCursor = polygonList, remaining = lastBackFacingThenPolygonVertexCount, 0 < lastBackFacingThenPolygonVertexCount)) {
                 do {
-                  ((double (*)())_gleVPFlipColors)(glContext,*flipCursor,1,iVar6);
+                  ((double (*)())_gleVPFlipColors)(glContext,*flipCursor,1,texEnableBitsThenRunTriangleCount);
                   remaining = remaining + -1;
                   flipCursor = flipCursor + 1;
                 } while (remaining != 0);
               }
-              if (iVar6 == 0) {
+              if (texEnableBitsThenRunTriangleCount == 0) {
                 facePolygonMode = *(ushort *)(glContext + 0x34d0);
               }
               else {
                 facePolygonMode = *(ushort *)(glContext + 0x34d2);
               }
-              dVar17 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
-                                         (*(undefined4 *)(glContext + 0x4688), polygonList, polygonVertexCount, facePolygonMode - 0x1b00);
+              lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
+                                         (*(undefined4 *)(glContext + 0x4688), polygonList, lastBackFacingThenPolygonVertexCount, facePolygonMode - 0x1b00);
             }
           }
 LAB_001056e4:
-          uVar16 = uVar12;
-        } while (uVar12 <= vertexCountThenLastVertex);
+          runStartVertexThenTriangleSecondVertex = runStartVertexCopyThenTriangleThirdVertex;
+        } while (runStartVertexCopyThenTriangleThirdVertex <= vertexCountThenLastVertex);
       }
     }
   }
@@ -2174,39 +2175,43 @@ void _gleVPFlushAtomicTCLRDirty(int glContext,double floatArg1,double floatArg2,
 void _gleVPFlushLineLoop(glContext)
   int glContext;
 {
-  int iVar1;
+  int shiftByteOffset;
+  int saveIndex;
   int vertexWriteCursor;
-  int iVar3;
+  int shiftIndex;
+  int restoreIndex;
+  int saveRemaining;
   int vertexQwordCountThenRemaining;
   int vertexBufferBase;
-  int iVar6;
+  int shiftRemaining;
+  int lastVertexBytes;
   undefined8 lastVertexCopy [33];
   
   vertexBufferBase = *(int *)(glContext + 0x4854);
   vertexQwordCountThenRemaining = (int)*(short *)(glContext + 0x487c) >> 3;
   if (*(char *)(glContext + 0x4a18) == '\0') {
-    iVar3 = 0;
-    for (iVar6 = vertexQwordCountThenRemaining; iVar6 != 0; iVar6 = iVar6 + -1) {
-      iVar1 = iVar3 * 8;
-      iVar3 = iVar3 + 1;
-      *(undefined8 *)(vertexBufferBase + -0x100 + iVar1) = *(undefined8 *)(vertexBufferBase + iVar1);
+    shiftIndex = 0;
+    for (shiftRemaining = vertexQwordCountThenRemaining; shiftRemaining != 0; shiftRemaining = shiftRemaining + -1) {
+      shiftByteOffset = shiftIndex * 8;
+      shiftIndex = shiftIndex + 1;
+      *(undefined8 *)(vertexBufferBase + -0x100 + shiftByteOffset) = *(undefined8 *)(vertexBufferBase + shiftByteOffset);
     }
   }
   vertexWriteCursor = *(int *)(glContext + 0x4858);
-  iVar6 = vertexQwordCountThenRemaining * 8;
-  iVar1 = 0;
-  for (iVar3 = vertexQwordCountThenRemaining; iVar3 != 0; iVar3 = iVar3 + -1) {
-    lastVertexCopy[iVar1] = *(undefined8 *)(vertexWriteCursor + vertexQwordCountThenRemaining * -8 + iVar1 * 8);
-    iVar1 = iVar1 + 1;
+  lastVertexBytes = vertexQwordCountThenRemaining * 8;
+  saveIndex = 0;
+  for (saveRemaining = vertexQwordCountThenRemaining; saveRemaining != 0; saveRemaining = saveRemaining + -1) {
+    lastVertexCopy[saveIndex] = *(undefined8 *)(vertexWriteCursor + vertexQwordCountThenRemaining * -8 + saveIndex * 8);
+    saveIndex = saveIndex + 1;
   }
   (**(code **)(glContext + 0x4a08))(glContext);
   *(undefined1 *)(glContext + 0x4a18) = 1;
-  iVar3 = 0;
+  restoreIndex = 0;
   for (; vertexQwordCountThenRemaining != 0; vertexQwordCountThenRemaining = vertexQwordCountThenRemaining + -1) {
-    *(undefined8 *)(vertexBufferBase + iVar3 * 8) = lastVertexCopy[iVar3];
-    iVar3 = iVar3 + 1;
+    *(undefined8 *)(vertexBufferBase + restoreIndex * 8) = lastVertexCopy[restoreIndex];
+    restoreIndex = restoreIndex + 1;
   }
-  *(int *)(glContext + 0x4858) = vertexBufferBase + iVar6;
+  *(int *)(glContext + 0x4858) = vertexBufferBase + lastVertexBytes;
   return;
 }
 

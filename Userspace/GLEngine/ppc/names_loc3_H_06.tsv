@@ -81,9 +81,9 @@ use	_gleUpdateViewScissorData	fVar2	clipWidthFloat2	CONFIRMED	(float)clipWidth, 
 use	_gleUpdateViewScissorData	fVar3	clipHeightFloat2	CONFIRMED	(float)clipHeight, reloaded for the 1/clip scale terms	^\s*fVar3\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar8\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
 use	_gleUpdateViewScissorData	fVar3	clipHeightFloat2	CONFIRMED	(float)clipHeight, reloaded for the 1/clip scale terms	^\s*\(float\)\(\(double\)CONCAT44\(0x43300000,uVar22\ \^\ 0x80000000\)\ \-\ dVar26\)\ /\ fVar3;$	+1
 use	_gleUpdateViewScissorData	fVar3	clipHeightFloat2	CONFIRMED	(float)clipHeight, reloaded for the 1/clip scale terms	^\s*\(float\)\(\(double\)CONCAT44\(0x43300000,\(uVar25\ \-\ uVar15\)\ \*\ 2\ \+\ uVar22\ \^\ 0x80000000\)\ \-\ dVar26$	+2
-use	_gleUpdateViewScissorData	fVar6	viewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*fVar6\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar16\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
-use	_gleUpdateViewScissorData	fVar6	viewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x100\)\ =\ fVar6;$	+1
-use	_gleUpdateViewScissorData	fVar6	viewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x118\)\ =\ fVar6;$	+1
+use	_gleUpdateViewScissorData	fVar6	clipScaleThenScaledClipWidthThenViewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*fVar6\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar16\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
+use	_gleUpdateViewScissorData	fVar6	clipScaleThenScaledClipWidthThenViewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x100\)\ =\ fVar6;$	+1
+use	_gleUpdateViewScissorData	fVar6	clipScaleThenScaledClipWidthThenViewportRightFloat	CONFIRMED	(float)viewportRight on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x118\)\ =\ fVar6;$	+1
 use	_gleUpdateViewScissorData	fVar3	viewportTopFloat	CONFIRMED	(float)viewportTop on the no-scissor path	^\s*fVar3\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar12\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
 use	_gleUpdateViewScissorData	fVar3	viewportTopFloat	CONFIRMED	(float)viewportTop on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x104\)\ =\ fVar3;$	+1
 use	_gleUpdateViewScissorData	fVar3	viewportTopFloat	CONFIRMED	(float)viewportTop on the no-scissor path	^\s*\*\(float\ \*\)\(param_1\ \+\ 0x11c\)\ =\ fVar3;$	+1

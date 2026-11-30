@@ -1661,14 +1661,16 @@ int _glTexImage2D_Exec(glContext, target, level, internalformat, width, height, 
   uint faceIndex;
   int levelWidth;
   int imageEndOffset;
-  int iVar6;
+  int glContextCopyElementBytesTextureObjectMipmapResult;
   int levelHeight;
   int pixelUnpackBuffer;
-  int iVar8;
+  int unpackBufferSize;
+  int levelImageResult;
+  int levelRecordBase;
   int textureLevel;
   double bytesPerElement;
   
-  iVar6 = glContext;
+  glContextCopyElementBytesTextureObjectMipmapResult = glContext;
   if (-1 < *(short *)(glContext + 0x4a10)) goto LAB_00018a8c;
   if ((pixels == 0) && (*(char *)(glContext + 0x31e6) != '\0')) {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1680,14 +1682,14 @@ int _glTexImage2D_Exec(glContext, target, level, internalformat, width, height, 
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   if (pixelUnpackBuffer != 0) {
     imageEndOffset = _gleOffsetLimitImage(glContext + 0x31cc,width,height,format,type,pixels);
-    iVar8 = *(int *)(pixelUnpackBuffer + 0x38);
+    unpackBufferSize = *(int *)(pixelUnpackBuffer + 0x38);
     bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
-    iVar6 = (int)bytesPerElement;
-    if (imageEndOffset <= iVar8) {
-      if (iVar6 == 0) {
-        iVar6 = ((int (*)())_glePixelBytes)(format,type);
+    glContextCopyElementBytesTextureObjectMipmapResult = (int)bytesPerElement;
+    if (imageEndOffset <= unpackBufferSize) {
+      if (glContextCopyElementBytesTextureObjectMipmapResult == 0) {
+        glContextCopyElementBytesTextureObjectMipmapResult = ((int (*)())_glePixelBytes)(format,type);
       }
-      if (pixels == (pixels / iVar6) * iVar6) {
+      if (pixels == (pixels / glContextCopyElementBytesTextureObjectMipmapResult) * glContextCopyElementBytesTextureObjectMipmapResult) {
         if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
@@ -1697,22 +1699,22 @@ int _glTexImage2D_Exec(glContext, target, level, internalformat, width, height, 
     }
 LAB_00018a8c:
     if (*(int *)(glContext + 0x7574) != 0) {
-      return iVar6;
+      return glContextCopyElementBytesTextureObjectMipmapResult;
     }
     glErrorCode = 0x502;
 LAB_00018a9c:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-    return iVar6;
+    return glContextCopyElementBytesTextureObjectMipmapResult;
   }
 LAB_00018a2c:
-  iVar6 = ((int (*)())_gleCheckTexImage2DArgs)(glContext,target,level,internalformat,width,height,border,format,type);
-  if (iVar6 == 0) {
+  glContextCopyElementBytesTextureObjectMipmapResult = ((int (*)())_gleCheckTexImage2DArgs)(glContext,target,level,internalformat,width,height,border,format,type);
+  if (glContextCopyElementBytesTextureObjectMipmapResult == 0) {
     return 0;
   }
-  textureTargetBits = *(ushort *)(iVar6 + 0x24);
+  textureTargetBits = *(ushort *)(glContextCopyElementBytesTextureObjectMipmapResult + 0x24);
   if ((textureTargetBits & 0x3c00) != 0x1000) {
     if ((textureTargetBits & 0x3c00) == 0) {
-      *(ushort *)(iVar6 + 0x24) = textureTargetBits | 0x1000;
+      *(ushort *)(glContextCopyElementBytesTextureObjectMipmapResult + 0x24) = textureTargetBits | 0x1000;
     }
     else if ((textureTargetBits & 0xc00) != 0) goto LAB_00018a8c;
   }
@@ -1736,38 +1738,38 @@ LAB_00018b08:
   if (5 < faceIndex) {
     faceIndex = 0;
   }
-  iVar8 = iVar6 + faceIndex * 0x168 + level * 0x18;
-  textureLevel = iVar8 + 0xc4;
-  if ((*(byte *)(iVar8 + 0xcf) & 0x20) != 0) {
-    _gleDeletePluginTextureLevel(glContext,iVar6,textureLevel,faceIndex,level);
-    if (*(int *)(iVar8 + 0xd8) != 0) {
-      levelFlags = *(byte *)(iVar8 + 0xcf);
+  levelRecordBase = glContextCopyElementBytesTextureObjectMipmapResult + faceIndex * 0x168 + level * 0x18;
+  textureLevel = levelRecordBase + 0xc4;
+  if ((*(byte *)(levelRecordBase + 0xcf) & 0x20) != 0) {
+    _gleDeletePluginTextureLevel(glContext,glContextCopyElementBytesTextureObjectMipmapResult,textureLevel,faceIndex,level);
+    if (*(int *)(levelRecordBase + 0xd8) != 0) {
+      levelFlags = *(byte *)(levelRecordBase + 0xcf);
       if ((levelFlags & 1) == 0) {
-        _gleFreeTextureLevel(glContext,iVar6,textureLevel);
-        levelFlags = *(byte *)(iVar8 + 0xcf);
+        _gleFreeTextureLevel(glContext,glContextCopyElementBytesTextureObjectMipmapResult,textureLevel);
+        levelFlags = *(byte *)(levelRecordBase + 0xcf);
       }
       else {
-        *(undefined4 *)(iVar8 + 0xd8) = 0;
+        *(undefined4 *)(levelRecordBase + 0xd8) = 0;
       }
-      *(byte *)(iVar8 + 0xcf) = levelFlags & 0xef;
+      *(byte *)(levelRecordBase + 0xcf) = levelFlags & 0xef;
     }
-    *(byte *)(iVar8 + 0xcf) = *(byte *)(iVar8 + 0xcf) & 0xdf;
+    *(byte *)(levelRecordBase + 0xcf) = *(byte *)(levelRecordBase + 0xcf) & 0xdf;
   }
-  iVar8 = ((int (*)())_gleCreateTextureLevel)(glContext,iVar6,textureLevel,internalformat,levelWidth,levelHeight,1,border,format,type,1,pixels);
-  if ((iVar8 != 0) && (pixels != 0)) {
-    iVar8 = ((int (*)())_gleTextureImagePut)(glContext,textureLevel,0,0,0,width,height,1,format,type,1,
+  levelImageResult = ((int (*)())_gleCreateTextureLevel)(glContext,glContextCopyElementBytesTextureObjectMipmapResult,textureLevel,internalformat,levelWidth,levelHeight,1,border,format,type,1,pixels);
+  if ((levelImageResult != 0) && (pixels != 0)) {
+    levelImageResult = ((int (*)())_gleTextureImagePut)(glContext,textureLevel,0,0,0,width,height,1,format,type,1,
                                 glContext + 0x31cc,pixels);
   }
   if ((((levelWidth != 0) && (levelHeight != 0)) &&
-      (iVar8 = ((int (*)())_gleCreatePluginTextureLevel)(glContext,iVar6,textureLevel,faceIndex,level,internalformat),
-      (*(uint *)(iVar6 + 0x6c) & 0x8000) != 0)) &&
-     ((*(short *)(iVar6 + 0x60) == level &&
-      (iVar6 = _gleGenMipmapsToLevel(glContext,iVar6,faceIndex,level,0xf,1), iVar8 = 0, iVar6 != 0)))) {
-    return iVar6;
+      (levelImageResult = ((int (*)())_gleCreatePluginTextureLevel)(glContext,glContextCopyElementBytesTextureObjectMipmapResult,textureLevel,faceIndex,level,internalformat),
+      (*(uint *)(glContextCopyElementBytesTextureObjectMipmapResult + 0x6c) & 0x8000) != 0)) &&
+     ((*(short *)(glContextCopyElementBytesTextureObjectMipmapResult + 0x60) == level &&
+      (glContextCopyElementBytesTextureObjectMipmapResult = _gleGenMipmapsToLevel(glContext,glContextCopyElementBytesTextureObjectMipmapResult,faceIndex,level,0xf,1), levelImageResult = 0, glContextCopyElementBytesTextureObjectMipmapResult != 0)))) {
+    return glContextCopyElementBytesTextureObjectMipmapResult;
   }
   *(uint *)(glContext + 0x314) =
        *(uint *)(glContext + 0x314) | 1 << (*(uint *)(glContext + 0x53d4) & 0x3f);
-  return iVar8;
+  return levelImageResult;
 }
 
 /* _gleCheckTexImage2DArgs @ 0x18cbc (504 bytes) */

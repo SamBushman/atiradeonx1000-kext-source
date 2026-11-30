@@ -1,0 +1,6 @@
+local	_gleVtxLightSpecRGBAFrontPtr	extraout_r3	r3AfterCall	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightSpecRGBAFrontPtr	extraout_r3_00	r3AfterCall1	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightSpecRGBAFrontPtr	extraout_f1	f1AfterCall	CONFIRMED	Ghidra pseudo-register: f1 as left by a preceding call (declared only)
+local	_gleVtxLightSpecRGBAFrontPtr	dVar16	directionalLightZThenSpecularDot	CONFIRMED	z component (ctx+0x4a84) of the directional light direction (double), then the specular dot product of the normal and the light/half vector
+local	_gleVtxLightSpecRGBAFrontPtr	local_100	toLightXThenDirectionalCrossX	CONFIRMED	x of the vertex-to-light vector (frame slot of the toLightY/toLightZ vector), reused in the directional specular branch as the x of normal cross light
+local	_gleVtxLightSpecRGBAFrontPtr	local_f8	directionalLightDirZ	CONFIRMED	directional light direction z (ctx+0x4a84) stored in the toLightZ frame slot in the directional specular path (the stored value is not read again)

@@ -1,0 +1,10 @@
+local	_gleVtxLightFastRGBAFrontPtr	iVar2	glContextForCalls	CONFIRMED	glContext copy passed to _gleMaterialShinePow
+local	_gleVtxLightFastRGBAFrontPtr	extraout_r3	r3AfterCall	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightFastRGBAFrontPtr	iVar7	vertex	CONFIRMED	vertex record read through the pointer array (+0x40..0x48 normal, +0x30..0x3c colour, +0x74 material, flag byte at +0x7e)
+local	_gleVtxLightFastRGBAFrontPtr	iVar8	lightProducts	CONFIRMED	material+0x50 light product block advanced by 0x30 per light (diffuse at +0x10/+0x14/+0x18 from the block start, specular at +0x20/+0x24/+0x28 beyond it)
+local	_gleVtxLightFastRGBAFrontPtr	iVar10	lightPositionRecord	CONFIRMED	glContext+0x4a70 per-light position/direction record advanced by 0x6c per light; +0xc..+0x14 is the light direction used for the normal dot product
+local	_gleVtxLightFastRGBAFrontPtr	dVar11	normalDotLightThenSpecularDotThenShinePow	CONFIRMED	normal dot light direction, then normal dot half vector (lightParams+0x60..0x68), then the _gleMaterialShinePow result
+local	_gleVtxLightFastRGBAFrontPtr	dVar12	colorB	CONFIRMED	accumulated blue, starting at material+0x1f0 (ambient sum blue), written to vertex+0x38
+local	_gleVtxLightFastRGBAFrontPtr	dVar13	colorG	CONFIRMED	accumulated green, starting at material+0x1ec, written to vertex+0x34
+local	_gleVtxLightFastRGBAFrontPtr	dVar14	colorR	CONFIRMED	accumulated red, starting at material+0x1e8, written to vertex+0x30
+local	_gleVtxLightFastRGBAFrontPtr	fparam_8	normalZDouble	CONFIRMED	vertex normal z (vertex+0x48) as double, also forwarded as a stale float argument of _gleMaterialShinePow

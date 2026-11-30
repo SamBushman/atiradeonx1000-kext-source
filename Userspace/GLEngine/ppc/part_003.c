@@ -3759,106 +3759,106 @@ LAB_00024684:
 }
 
 /* _glePPPruneParams @ 0x246e4 (648 bytes) */
-int _glePPPruneParams(param_1)
-  int param_1;
+int _glePPPruneParams(programCompileState)
+  int programCompileState;
 {
   uint loopIndex;
-  int iVar1;
-  int iVar2;
+  int streamRecordThenParamArrayNodeThenParamNode;
+  int bindingEqualThenNextNode;
   undefined4 statusCode;
   uint instructionHeader;
   int *paramArrayList;
   int *instructionList;
   int *paramList;
-  int iVar8;
+  int listNodeCursor;
   
-  iVar1 = *(int *)(param_1 + 0x1c);
-  paramList = *(int **)(iVar1 + 0x10);
-  paramArrayList = *(int **)(iVar1 + 0x14);
-  iVar8 = *paramList;
-  instructionList = *(int **)(iVar1 + 0x20);
-  iVar1 = 0;
-  if (iVar8 != 0) {
+  streamRecordThenParamArrayNodeThenParamNode = *(int *)(programCompileState + 0x1c);
+  paramList = *(int **)(streamRecordThenParamArrayNodeThenParamNode + 0x10);
+  paramArrayList = *(int **)(streamRecordThenParamArrayNodeThenParamNode + 0x14);
+  listNodeCursor = *paramList;
+  instructionList = *(int **)(streamRecordThenParamArrayNodeThenParamNode + 0x20);
+  streamRecordThenParamArrayNodeThenParamNode = 0;
+  if (listNodeCursor != 0) {
     do {
-      iVar1 = *paramArrayList;
-      if (iVar1 == 0) break;
+      streamRecordThenParamArrayNodeThenParamNode = *paramArrayList;
+      if (streamRecordThenParamArrayNodeThenParamNode == 0) break;
       do {
-        if ((*(ushort *)(iVar1 + 0xe) <= *(ushort *)(iVar8 + 0x12)) &&
-           (*(ushort *)(iVar8 + 0x12) <= *(ushort *)(iVar1 + 0x12))) {
-          *(undefined4 *)(iVar8 + 0x14) = 1;
+        if ((*(ushort *)(streamRecordThenParamArrayNodeThenParamNode + 0xe) <= *(ushort *)(listNodeCursor + 0x12)) &&
+           (*(ushort *)(listNodeCursor + 0x12) <= *(ushort *)(streamRecordThenParamArrayNodeThenParamNode + 0x12))) {
+          *(undefined4 *)(listNodeCursor + 0x14) = 1;
           break;
         }
-        iVar1 = *(int *)(iVar1 + 8);
-      } while (iVar1 != 0);
-      iVar8 = *(int *)(iVar8 + 8);
-    } while (iVar8 != 0);
-    iVar1 = *paramList;
+        streamRecordThenParamArrayNodeThenParamNode = *(int *)(streamRecordThenParamArrayNodeThenParamNode + 8);
+      } while (streamRecordThenParamArrayNodeThenParamNode != 0);
+      listNodeCursor = *(int *)(listNodeCursor + 8);
+    } while (listNodeCursor != 0);
+    streamRecordThenParamArrayNodeThenParamNode = *paramList;
   }
-  iVar8 = 0;
-  if (iVar1 != 0) {
+  listNodeCursor = 0;
+  if (streamRecordThenParamArrayNodeThenParamNode != 0) {
 LAB_0002477c:
-    if (*(int *)(iVar1 + 0x14) != 0) {
+    if (*(int *)(streamRecordThenParamArrayNodeThenParamNode + 0x14) != 0) {
 LAB_00024868:
-      iVar8 = *paramList;
+      listNodeCursor = *paramList;
 joined_r0x00024874:
       do {
-        if (iVar8 == 0) goto LAB_000248e8;
-        if ((iVar1 + 0xc != iVar8 + 0xc) &&
-           (iVar2 = _PPStreamParamBindingIsEqual(iVar1 + 0xc,iVar8 + 0xc), iVar2 != 0)) {
-          if (*(int *)(iVar8 + 0x14) == 0) {
-            _glePPRelocateParam((uint)*(ushort *)(iVar8 + 0x12),(uint)*(ushort *)(iVar1 + 0x12),
+        if (listNodeCursor == 0) goto LAB_000248e8;
+        if ((streamRecordThenParamArrayNodeThenParamNode + 0xc != listNodeCursor + 0xc) &&
+           (bindingEqualThenNextNode = _PPStreamParamBindingIsEqual(streamRecordThenParamArrayNodeThenParamNode + 0xc,listNodeCursor + 0xc), bindingEqualThenNextNode != 0)) {
+          if (*(int *)(listNodeCursor + 0x14) == 0) {
+            _glePPRelocateParam((uint)*(ushort *)(listNodeCursor + 0x12),(uint)*(ushort *)(streamRecordThenParamArrayNodeThenParamNode + 0x12),
                                 instructionList,0);
-            iVar2 = *(int *)(iVar8 + 8);
-            _PPStreamChunkListRemoveChunk(paramList,iVar8);
-            iVar8 = iVar2;
+            bindingEqualThenNextNode = *(int *)(listNodeCursor + 8);
+            _PPStreamChunkListRemoveChunk(paramList,listNodeCursor);
+            listNodeCursor = bindingEqualThenNextNode;
             goto joined_r0x00024874;
           }
-          if (*(int *)(iVar1 + 0x14) != 0) {
+          if (*(int *)(streamRecordThenParamArrayNodeThenParamNode + 0x14) != 0) {
             return 0x29;
           }
         }
-        iVar8 = *(int *)(iVar8 + 8);
+        listNodeCursor = *(int *)(listNodeCursor + 8);
       } while( true );
     }
-    for (iVar8 = *instructionList; iVar8 != 0; iVar8 = *(int *)(iVar8 + 8)) {
-      if ((((((*(uint *)(iVar8 + 0xc) >> 0x1d != 0) &&
-             ((*(uint *)(iVar8 + 0xc) >> 0x12 & 0xff) != 0x4a)) &&
-            ((*(uint *)(iVar8 + 0x1c) >> 0x17 & 7) == 2)) &&
-           (*(short *)(iVar8 + 0x22) == *(short *)(iVar1 + 0x12))) ||
-          (((instructionHeader = *(uint *)(iVar8 + 0xc), 1 < instructionHeader >> 0x1d &&
+    for (listNodeCursor = *instructionList; listNodeCursor != 0; listNodeCursor = *(int *)(listNodeCursor + 8)) {
+      if ((((((*(uint *)(listNodeCursor + 0xc) >> 0x1d != 0) &&
+             ((*(uint *)(listNodeCursor + 0xc) >> 0x12 & 0xff) != 0x4a)) &&
+            ((*(uint *)(listNodeCursor + 0x1c) >> 0x17 & 7) == 2)) &&
+           (*(short *)(listNodeCursor + 0x22) == *(short *)(streamRecordThenParamArrayNodeThenParamNode + 0x12))) ||
+          (((instructionHeader = *(uint *)(listNodeCursor + 0xc), 1 < instructionHeader >> 0x1d &&
             (3 < (instructionHeader >> 0x12 & 0xff) - 0x41)) &&
-           (((*(uint *)(iVar8 + 0x24) >> 0x17 & 7) == 2 &&
-            (*(short *)(iVar8 + 0x2a) == *(short *)(iVar1 + 0x12))))))) ||
-         (((2 < instructionHeader >> 0x1d && ((*(uint *)(iVar8 + 0x2c) >> 0x17 & 7) == 2)) &&
-          (*(short *)(iVar8 + 0x32) == *(short *)(iVar1 + 0x12))))) goto LAB_00024868;
+           (((*(uint *)(listNodeCursor + 0x24) >> 0x17 & 7) == 2 &&
+            (*(short *)(listNodeCursor + 0x2a) == *(short *)(streamRecordThenParamArrayNodeThenParamNode + 0x12))))))) ||
+         (((2 < instructionHeader >> 0x1d && ((*(uint *)(listNodeCursor + 0x2c) >> 0x17 & 7) == 2)) &&
+          (*(short *)(listNodeCursor + 0x32) == *(short *)(streamRecordThenParamArrayNodeThenParamNode + 0x12))))) goto LAB_00024868;
     }
-    iVar8 = *(int *)(iVar1 + 8);
-    _PPStreamChunkListRemoveChunk(paramList,iVar1);
+    listNodeCursor = *(int *)(streamRecordThenParamArrayNodeThenParamNode + 8);
+    _PPStreamChunkListRemoveChunk(paramList,streamRecordThenParamArrayNodeThenParamNode);
     goto LAB_000248ec;
   }
 LAB_000248f8:
   loopIndex = 0;
-  for (; iVar8 != 0; iVar8 = *(int *)(iVar8 + 8)) {
-    *(undefined4 *)(iVar8 + 0x14) = 0;
-    if (loopIndex != *(ushort *)(iVar8 + 0x12)) {
-      _glePPRelocateParam((uint)*(ushort *)(iVar8 + 0x12),loopIndex,instructionList,paramArrayList);
-      *(short *)(iVar8 + 0x12) = (short)loopIndex;
+  for (; listNodeCursor != 0; listNodeCursor = *(int *)(listNodeCursor + 8)) {
+    *(undefined4 *)(listNodeCursor + 0x14) = 0;
+    if (loopIndex != *(ushort *)(listNodeCursor + 0x12)) {
+      _glePPRelocateParam((uint)*(ushort *)(listNodeCursor + 0x12),loopIndex,instructionList,paramArrayList);
+      *(short *)(listNodeCursor + 0x12) = (short)loopIndex;
     }
     loopIndex = loopIndex + 1;
   }
   statusCode = 0x34;
-  if ((uint)paramList[2] <= *(uint *)(param_1 + 0x464)) {
+  if ((uint)paramList[2] <= *(uint *)(programCompileState + 0x464)) {
     statusCode = 0;
   }
   return statusCode;
 LAB_000248e8:
-  iVar8 = *(int *)(iVar1 + 8);
+  listNodeCursor = *(int *)(streamRecordThenParamArrayNodeThenParamNode + 8);
 LAB_000248ec:
-  iVar1 = iVar8;
-  if (iVar8 == 0) goto code_r0x000248f4;
+  streamRecordThenParamArrayNodeThenParamNode = listNodeCursor;
+  if (listNodeCursor == 0) goto code_r0x000248f4;
   goto LAB_0002477c;
 code_r0x000248f4:
-  iVar8 = *paramList;
+  listNodeCursor = *paramList;
   goto LAB_000248f8;
 }
 
@@ -5462,7 +5462,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
 {
   int srcPixel;
   uint componentUint;
-  int columnsLeft2;
+  int forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
   uint rowsLeft;
   uint allocatedBlock;
   float floatOne3;
@@ -5484,7 +5484,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
   double uint32MaxAsDouble;
   float float65535;
   float floatMinusOne;
-  float fVar9;
+  float componentScaleFloat;
   float float127;
   float float255;
   ushort compareFormat;
@@ -5492,26 +5492,29 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
   uint componentUint3;
   uint componentUint4;
   undefined2 componentShort;
-  int iVar17;
-  int componentCount;
-  int imageSize;
+  int forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+  int forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+  int forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
   uint componentUint2;
   uint loopIndex;
   code *extractPixelFunc;
   code *modifyPixelFunc;
-  int iVar21;
+  int widthOrTypeForwardedArg;
   int colorTable;
   int rowBytes;
   int pixelBytes;
-  uint uVar22;
-  uint uVar23;
-  int iVar24;
-  int *piVar25;
+  uint heightOrPixelsForwardedArg;
+  uint depthOrAllocatedBlockForwardedArg;
+  uint levelWidth;
+  uint pixelTransferBits;
+  int blockXOffsetThenDstRowOffsetThenSrcImageBytes;
+  int *srcOffsetPtr;
   uint *dstSlice;
   int dstSliceBytes;
   uint *dstRow;
   int columnsLeft;
-  undefined1 *puVar30;
+  undefined1 *procDstConvertBPtr;
+  undefined1 *lastComponentBytePtr;
   uint *dstPixel;
   double scaledComponent;
   undefined1 pixelRecord [4];
@@ -5575,14 +5578,14 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
   
   if (type != 0x1a00) {
     freeTempImage = false;
-    iVar17 = zoffset;
-    iVar21 = width;
-    uVar22 = height;
-    uVar23 = depth;
+    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = zoffset;
+    widthOrTypeForwardedArg = width;
+    heightOrPixelsForwardedArg = height;
+    depthOrAllocatedBlockForwardedArg = depth;
   }
   else {
-    imageSize = _gleImageSize(format,0x1a00,width,height);
-    allocatedBlock = _malloc(imageSize * depth);
+    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = _gleImageSize(format,0x1a00,width,height);
+    allocatedBlock = _malloc(forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 * depth);
     if (allocatedBlock == 0) {
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
@@ -5590,52 +5593,52 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
       *(undefined4 *)(glContext + 0x7574) = 0x505;
       return;
     }
-    iVar21 = 0x1a00;
-    iVar17 = format;
-    uVar23 = allocatedBlock;
+    widthOrTypeForwardedArg = 0x1a00;
+    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = format;
+    depthOrAllocatedBlockForwardedArg = allocatedBlock;
     _gleFillImage(glContext,width,height,depth,format,0x1a00,pixels,allocatedBlock);
     freeTempImage = true;
-    uVar22 = pixels;
+    heightOrPixelsForwardedArg = pixels;
     pixels = allocatedBlock;
   }
   if (((((pixelStoreState != 0) && (*(char *)(pixelStoreState + 0x18) != '\0')) ||
        (((char)applyPixelTransfer != '\0' &&
         ((((*(uint *)(glContext + 0x3410) & 0x1ff) != 0 ||
-          (uVar22 = *(uint *)(glContext + 0x3414) & 0xff0000, uVar22 != 0)) && (format != 0x1900)))))
+          (heightOrPixelsForwardedArg = *(uint *)(glContext + 0x3414) & 0xff0000, heightOrPixelsForwardedArg != 0)) && (format != 0x1900)))))
        ) || ((type == 0x140b || (type == 0x1406)))) ||
      ((dstTypeCompare = *(short *)(textureLevel + 0x12), dstTypeCompare == 0x140b ||
       (((dstTypeCompare == 0x1406 || (dstTypeCompare == 0)) || ((dstTypeCompare == 0x1403 || (type == 0x1a00)))))))) {
-    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,iVar17,iVar21,uVar22,uVar23);
-    piVar25 = &srcOffset;
+    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,widthOrTypeForwardedArg,heightOrPixelsForwardedArg,depthOrAllocatedBlockForwardedArg);
+    srcOffsetPtr = &srcOffset;
     rowsLeft = height;
-    iVar17 = pixelStoreState;
+    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = pixelStoreState;
     _glePixelPackSettings
-              (glContext,format,type,width,height,pixelStoreState,&srcPixelStride,piVar25,&srcRowBytes,
+              (glContext,format,type,width,height,pixelStoreState,&srcPixelStride,srcOffsetPtr,&srcRowBytes,
                &srcRowPad,&srcImageBytes,&srcImagePad);
-    uVar23 = 0;
+    pixelTransferBits = 0;
     procFlags = 0;
     procMask = 0x7efff;
     procZero138 = 0;
     procZero13c = 0;
     if ((char)applyPixelTransfer != '\0') {
-      uVar23 = *(uint *)(glContext + 0x3410);
-      if ((uVar23 & 0x20) != 0) {
+      pixelTransferBits = *(uint *)(glContext + 0x3410);
+      if ((pixelTransferBits & 0x20) != 0) {
         colorTable = _gleLookUpNonProxyColorTable(glContext,0x80d0);
-        uVar23 = *(uint *)(glContext + 0x3410);
+        pixelTransferBits = *(uint *)(glContext + 0x3410);
         colorTableData = *(undefined4 *)(colorTable + 0xc0);
         colorTableFormat = (uint)*(ushort *)(colorTable + 0xbc);
         colorTableType = (uint)*(ushort *)(colorTable + 0xbe);
         colorTableWidth = (uint)*(ushort *)(colorTable + 0xb0);
       }
-      if ((uVar23 & 0x80) != 0) {
+      if ((pixelTransferBits & 0x80) != 0) {
         colorTable = _gleLookUpNonProxyColorTable(glContext,0x80d2);
-        uVar23 = *(uint *)(glContext + 0x3410);
+        pixelTransferBits = *(uint *)(glContext + 0x3410);
         postColorMatrixTableData = *(undefined4 *)(colorTable + 0xc0);
         postColorMatrixTableFormat = (uint)*(ushort *)(colorTable + 0xbc);
         postColorMatrixTableType = (uint)*(ushort *)(colorTable + 0xbe);
         postColorMatrixTableWidth = (uint)*(ushort *)(colorTable + 0xb0);
       }
-      if ((uVar23 & 0x40) != 0) {
+      if ((pixelTransferBits & 0x40) != 0) {
         colorTable = _gleLookUpNonProxyColorTable(glContext,0x80d1);
         postConvolutionTableData = *(undefined4 *)(colorTable + 0xc0);
         postConvolutionTableFormat = (uint)*(ushort *)(colorTable + 0xbc);
@@ -5656,48 +5659,48 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
         procFlags = procFlags | 1;
       }
     }
-    puVar30 = procDstConvertB;
+    procDstConvertBPtr = procDstConvertB;
     procMode = 2;
     procEnd = 0;
     procWidth = width;
     procHeight = height;
     _glgConvertType((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),procDstConvertA,
-                    puVar30,rowsLeft,iVar17,uVar23,piVar25);
+                    procDstConvertBPtr,rowsLeft,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,pixelTransferBits,srcOffsetPtr);
     pixelBytes = _glePixelBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12));
-    uVar23 = (uint)*(ushort *)(textureLevel + 0xc);
+    levelWidth = (uint)*(ushort *)(textureLevel + 0xc);
     procDstRowBytes = _gleRowBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),
-                             uVar23);
+                             levelWidth);
     dstSliceBytes = procDstRowBytes * (uint)*(ushort *)(textureLevel + 6);
     procSrcAddress = pixels + srcOffset;
     procSrcRowBytes = srcRowBytes;
     if ((*(short *)(textureLevel + 0x12) == 0) && (((xoffset != 0 || (yoffset != 0)) || (zoffset != 0))))
     {
       dstFormat = *(ushort *)(textureLevel + 0x10);
-      if (((0x83f3 < dstFormat) || (0x83f1 < dstFormat)) || (uVar23 = 8, dstFormat < 0x83f0)) {
-        uVar23 = 0x10;
+      if (((0x83f3 < dstFormat) || (0x83f1 < dstFormat)) || (levelWidth = 8, dstFormat < 0x83f0)) {
+        levelWidth = 0x10;
       }
-      iVar24 = ((int)xoffset >> 2) + (uint)((int)xoffset < 0 && (xoffset & 3) != 0);
+      blockXOffsetThenDstRowOffsetThenSrcImageBytes = ((int)xoffset >> 2) + (uint)((int)xoffset < 0 && (xoffset & 3) != 0);
       procDstAddress = *(int *)(textureLevel + 0x14) +
                   ((uint)(*(ushort *)(textureLevel + 4) >> 2) *
-                   (((int)yoffset >> 2) + (uint)((int)yoffset < 0 && (yoffset & 3) != 0)) + iVar24)
-                  * uVar23;
+                   (((int)yoffset >> 2) + (uint)((int)yoffset < 0 && (yoffset & 3) != 0)) + blockXOffsetThenDstRowOffsetThenSrcImageBytes)
+                  * levelWidth;
     }
     else {
-      iVar24 = procDstRowBytes * yoffset;
-      procDstAddress = dstSliceBytes * zoffset + iVar24 + *(int *)(textureLevel + 0x14) + pixelBytes * xoffset;
+      blockXOffsetThenDstRowOffsetThenSrcImageBytes = procDstRowBytes * yoffset;
+      procDstAddress = dstSliceBytes * zoffset + blockXOffsetThenDstRowOffsetThenSrcImageBytes + *(int *)(textureLevel + 0x14) + pixelBytes * xoffset;
     }
     loopIndex = 0;
     while( true ) {
       loopIndex = loopIndex + 1;
-      _glgProcessPixels(glContext + 0x31a8,&procSrcAddress,uVar23,puVar30,rowsLeft,iVar17,iVar24,piVar25);
+      _glgProcessPixels(glContext + 0x31a8,&procSrcAddress,levelWidth,procDstConvertBPtr,rowsLeft,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,blockXOffsetThenDstRowOffsetThenSrcImageBytes,srcOffsetPtr);
       if (loopIndex == depth) break;
       procDstAddress = procDstAddress + dstSliceBytes;
       procSrcAddress = procSrcAddress + srcImageBytes;
-      iVar24 = srcImageBytes;
+      blockXOffsetThenDstRowOffsetThenSrcImageBytes = srcImageBytes;
     }
     goto LAB_0002e240;
   }
-  componentCount = _gleComponents((uint)*(ushort *)(textureLevel + 0x10));
+  forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = _gleComponents((uint)*(ushort *)(textureLevel + 0x10));
   pixelBytes = _glePixelBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12));
   dstSlice = (uint *)(*(int *)(textureLevel + 0x14) +
                     pixelBytes * ((uint)*(ushort *)(textureLevel + 4) *
@@ -5767,7 +5770,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 1) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -5826,7 +5829,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)((int)dstPixel + 1) = componentByte;
                   srcPixel = srcPixel + srcPixelStride;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                 } while (columnsLeft != 0);
               }
               rowsLeft = rowsLeft - 1;
@@ -5852,13 +5855,13 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
               if (0 < (int)height) {
                 do {
                   float255B = FLOAT_00108f70;
-                  columnsLeft2 = width;
+                  forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                   dstPixel = dstRow;
                   if (0 < width) {
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
                       (*modifyPixelFunc)(glContext,pixelRecord);
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       fctiwzSlotC8 = (longlong)(int)(pixelBlue * float255B);
                       fctiwzSlotD0 = (longlong)(int)(pixelGreen * float255B);
                       fctiwzSlotD8 = (longlong)(int)(pixelRed * float255B);
@@ -5868,7 +5871,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                            (byte)((uint)(int)(pixelRed * float255B) >> 5) & 7;
                       srcPixel = srcPixel + srcPixelStride;
                       dstPixel = (uint *)((int)dstPixel + 1);
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -5938,7 +5941,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         *(undefined1 *)((int)dstPixel + 2) = componentByte;
                         *(undefined1 *)((int)dstPixel + 3) = 0;
                         srcPixel = srcPixel + srcPixelStride;
-                        dstPixel = (uint *)((int)dstPixel + componentCount);
+                        dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                       } while (columnsLeft != 0);
                     }
                     rowsLeft = rowsLeft - 1;
@@ -5961,13 +5964,13 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 if (0 < (int)height) {
                   do {
                     float255B = FLOAT_00108f70;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     dstPixel = dstRow;
                     if (0 < width) {
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
                         (*modifyPixelFunc)(glContext,pixelRecord);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelRed * float255B);
                         fctiwzSlotD0 = (longlong)(int)(pixelGreen * float255B);
                         fctiwzSlotD8 = (longlong)(int)(pixelBlue * float255B);
@@ -5977,7 +5980,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (byte)((uint)(int)(pixelBlue * float255B) >> 6) & 3;
                         srcPixel = srcPixel + srcPixelStride;
                         dstPixel = (uint *)((int)dstPixel + 1);
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -6002,12 +6005,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
                         (*modifyPixelFunc)(glContext,pixelRecord);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelRed * float65535);
                         fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                         fctiwzSlotD8 = (longlong)(int)(pixelBlue * float65535);
@@ -6017,7 +6020,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelBlue * float65535) >> 0xb) & 0x1f;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -6040,12 +6043,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
                         (*modifyPixelFunc)(glContext,pixelRecord);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelBlue * float65535);
                         fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                         fctiwzSlotD8 = (longlong)(int)(pixelRed * float65535);
@@ -6055,7 +6058,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelRed * float65535) >> 0xb) & 0x1f;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -6126,7 +6129,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 2) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -6173,7 +6176,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         columnsLeft = columnsLeft + -1;
                         *(undefined1 *)dstPixel = componentByte;
                         srcPixel = srcPixel + srcPixelStride;
-                        dstPixel = (uint *)((int)dstPixel + componentCount);
+                        dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                       } while (columnsLeft != 0);
                     }
                     rowsLeft = rowsLeft - 1;
@@ -6217,7 +6220,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)dstPixel = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -6245,7 +6248,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     twoPow31 = DOUBLE_00108d80;
                     dstPixel = dstRow;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     if (0 < width) {
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -6287,12 +6290,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                           componentUint4 = (uint)(int)scaledComponent;
                           fctiwzSlotF8 = (longlong)(int)componentUint4;
                         }
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         *dstPixel = componentUint & 0xffc00000 | componentUint2 >> 10 & 0x3ff000 |
                                    componentUint3 >> 0x14 & 0xffc | componentUint4 >> 0x1e;
                         srcPixel = srcPixel + srcPixelStride;
                         dstPixel = dstPixel + 1;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -6317,11 +6320,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       if (0 < width) {
                         scaleSpill = float65535;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
                           (*modifyPixelFunc)(glContext,pixelRecord);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotC8 = (longlong)(int)(pixelRed * float65535);
                           fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                           fctiwzSlotD8 = (longlong)(int)(pixelBlue * float65535);
@@ -6333,7 +6336,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xc) & 0xf;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -6414,7 +6417,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             columnsLeft = columnsLeft + -1;
                             *(undefined1 *)((int)dstPixel + 3) = componentByte;
                             srcPixel = srcPixel + srcPixelStride;
-                            dstPixel = (uint *)((int)dstPixel + componentCount);
+                            dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                           } while (columnsLeft != 0);
                         }
                         rowsLeft = rowsLeft - 1;
@@ -6441,11 +6444,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         if (0 < width) {
                           scaleSpill = float65535;
                           dstPixel = dstRow;
-                          columnsLeft2 = width;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
                             (*modifyPixelFunc)(glContext,pixelRecord);
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             fctiwzSlotC8 = (longlong)(int)(pixelRed * float65535);
                             fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                             fctiwzSlotD8 = (longlong)(int)(pixelBlue * float65535);
@@ -6457,7 +6460,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                  (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xf) & 1;
                             dstPixel = (uint *)((int)dstPixel + 2);
                             srcPixel = srcPixel + srcPixelStride;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -6480,7 +6483,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -6522,12 +6525,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                        componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -6554,11 +6557,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       if (0 < width) {
                         scaleSpill = float65535;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
                           (*modifyPixelFunc)(glContext,pixelRecord);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                           fctiwzSlotD0 = (longlong)(int)(pixelBlue * float65535);
                           fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -6570,7 +6573,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelRed * float65535) >> 0xb) & 0x1f;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -6595,11 +6598,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         if (0 < width) {
                           scaleSpill = float65535;
                           dstPixel = dstRow;
-                          columnsLeft2 = width;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
                             (*modifyPixelFunc)(glContext,pixelRecord);
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                             fctiwzSlotD0 = (longlong)(int)(pixelBlue * float65535);
                             fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -6611,7 +6614,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                  (ushort)((uint)(int)(pixelRed * float65535) >> 0xc) & 0xf;
                             dstPixel = (uint *)((int)dstPixel + 2);
                             srcPixel = srcPixel + srcPixelStride;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -6636,7 +6639,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -6678,12 +6681,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                        componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -6706,7 +6709,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -6748,12 +6751,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xc0000000 | componentUint2 >> 2 & 0x3ff00000 |
                                        componentUint3 >> 0xc & 0xffc00 | componentUint4 >> 0x16;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -6838,7 +6841,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)((int)dstPixel + 3) = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -6884,7 +6887,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         columnsLeft = columnsLeft + -1;
                         *(undefined1 *)dstPixel = componentByte;
                         srcPixel = srcPixel + srcPixelStride;
-                        dstPixel = (uint *)((int)dstPixel + componentCount);
+                        dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                       } while (columnsLeft != 0);
                     }
                     rowsLeft = rowsLeft - 1;
@@ -6928,7 +6931,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)dstPixel = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -6950,15 +6953,15 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
         dstType = *(ushort *)(textureLevel + 0x12);
         if (dstType == 6) {
           if (0 < (int)depth) {
-            dstPixelStrideSpill = componentCount << 1;
+            dstPixelStrideSpill = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 << 1;
             do {
-              iVar17 = dstPixelStrideSpill;
+              forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = dstPixelStrideSpill;
               if (0 < (int)height) {
                 float32767Spill = FLOAT_00108f74;
                 rowsLeft = height;
                 dstRow = dstSlice;
                 do {
-                  fVar9 = float32767Spill;
+                  componentScaleFloat = float32767Spill;
                   floatMinusOne = FLOAT_00108e58;
                   floatOne = FLOAT_00108e54;
                   columnsLeft = width;
@@ -6973,7 +6976,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       else {
                         componentShort = 0x8001;
                         if (!(pixelHi < floatMinusOne)) {
-                          scaledInt = (int)(pixelHi * fVar9);
+                          scaledInt = (int)(pixelHi * componentScaleFloat);
                           (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6)) = (undefined2)scaledInt;
                           componentShort = (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6));
                           fctiwzSlotC8 = (longlong)scaledInt;
@@ -6986,7 +6989,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       else {
                         componentShort = 0x8001;
                         if (!(pixelLo < floatMinusOne)) {
-                          scaledInt = (int)(pixelLo * fVar9);
+                          scaledInt = (int)(pixelLo * componentScaleFloat);
                           (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6)) = (undefined2)scaledInt;
                           componentShort = (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6));
                           fctiwzSlotC8 = (longlong)scaledInt;
@@ -6995,7 +6998,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined2 *)((int)dstPixel + 2) = componentShort;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + iVar17);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -7011,15 +7014,15 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
         }
         else if (dstType < 7) {
           if ((dstType == 5) && (0 < (int)depth)) {
-            dstPixelStrideSpillB = componentCount << 1;
+            dstPixelStrideSpillB = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 << 1;
             do {
-              iVar17 = dstPixelStrideSpillB;
+              forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = dstPixelStrideSpillB;
               if (0 < (int)height) {
                 float65535Spill = FLOAT_00108ea0;
                 rowsLeft = height;
                 dstRow = dstSlice;
                 do {
-                  fVar9 = float65535Spill;
+                  componentScaleFloat = float65535Spill;
                   floatOne2 = FLOAT_00108e54;
                   floatZero = FLOAT_00108e50;
                   columnsLeft = width;
@@ -7034,7 +7037,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       else {
                         componentShort = 0;
                         if (!(pixelHi < floatZero)) {
-                          scaledInt = (int)(pixelHi * fVar9);
+                          scaledInt = (int)(pixelHi * componentScaleFloat);
                           (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6)) = (undefined2)scaledInt;
                           componentShort = (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6));
                           fctiwzSlotC8 = (longlong)scaledInt;
@@ -7047,7 +7050,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       else {
                         componentShort = 0;
                         if (!(pixelLo < floatZero)) {
-                          scaledInt = (int)(pixelLo * fVar9);
+                          scaledInt = (int)(pixelLo * componentScaleFloat);
                           (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6)) = (undefined2)scaledInt;
                           componentShort = (*(unsigned short *)((unsigned char *)&(fctiwzSlotC8) + 6));
                           fctiwzSlotC8 = (longlong)scaledInt;
@@ -7056,7 +7059,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined2 *)((int)dstPixel + 2) = componentShort;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + iVar17);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -7114,7 +7117,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)((int)dstPixel + 1) = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -7171,7 +7174,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 1) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -7198,7 +7201,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     twoPow31 = DOUBLE_00108d80;
                     dstPixel = dstRow;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     if (0 < width) {
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -7240,12 +7243,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                           componentUint4 = (uint)(int)scaledComponent;
                           fctiwzSlotF8 = (longlong)(int)componentUint4;
                         }
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         *dstPixel = componentUint & 0xffc00000 | componentUint2 >> 10 & 0x3ff000 |
                                    componentUint3 >> 0x14 & 0xffc | componentUint4 >> 0x1e;
                         srcPixel = srcPixel + srcPixelStride;
                         dstPixel = dstPixel + 1;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -7270,11 +7273,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       if (0 < width) {
                         scaleSpill = float65535;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
                           (*modifyPixelFunc)(glContext,pixelRecord);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotC8 = (longlong)(int)(pixelBlue * float65535);
                           fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                           fctiwzSlotD8 = (longlong)(int)(pixelRed * float65535);
@@ -7286,7 +7289,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xc) & 0xf;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -7314,7 +7317,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         floatOne2 = FLOAT_00108e54;
                         floatZero = FLOAT_00108e50;
                         if (0 < width) {
-                          puVar30 = (undefined1 *)((int)dstRow + 3);
+                          lastComponentBytePtr = (undefined1 *)((int)dstRow + 3);
                           dstPixel = dstRow;
                           columnsLeft = width;
                           do {
@@ -7343,7 +7346,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                 fctiwzSlotC8 = (longlong)(int)(pixelRed * float127);
                               }
                             }
-                            puVar30[-2] = componentByte;
+                            lastComponentBytePtr[-2] = componentByte;
                             if (floatOne2 < pixelGreen) {
                               componentByte = 0x7f;
                             }
@@ -7355,7 +7358,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                 fctiwzSlotC8 = (longlong)(int)(pixelGreen * float127);
                               }
                             }
-                            puVar30[-1] = componentByte;
+                            lastComponentBytePtr[-1] = componentByte;
                             if (floatOne2 < pixelBlue) {
                               componentByte = 0x7f;
                             }
@@ -7368,9 +7371,9 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               }
                             }
                             columnsLeft = columnsLeft + -1;
-                            *puVar30 = componentByte;
-                            puVar30 = puVar30 + componentCount;
-                            dstPixel = (uint *)((int)dstPixel + componentCount);
+                            *lastComponentBytePtr = componentByte;
+                            lastComponentBytePtr = lastComponentBytePtr + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+                            dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                             srcPixel = srcPixel + srcPixelStride;
                           } while (columnsLeft != 0);
                         }
@@ -7398,11 +7401,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         if (0 < width) {
                           scaleSpill = float65535;
                           dstPixel = dstRow;
-                          columnsLeft2 = width;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
                             (*modifyPixelFunc)(glContext,pixelRecord);
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             fctiwzSlotC8 = (longlong)(int)(pixelBlue * float65535);
                             fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                             fctiwzSlotD8 = (longlong)(int)(pixelRed * float65535);
@@ -7414,7 +7417,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                  (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xf) & 1;
                             dstPixel = (uint *)((int)dstPixel + 2);
                             srcPixel = srcPixel + srcPixelStride;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -7437,7 +7440,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -7479,12 +7482,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                        componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -7511,11 +7514,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       if (0 < width) {
                         scaleSpill = float65535;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
                           (*modifyPixelFunc)(glContext,pixelRecord);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                           fctiwzSlotD0 = (longlong)(int)(pixelRed * float65535);
                           fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -7527,7 +7530,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelBlue * float65535) >> 0xb) & 0x1f;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -7552,11 +7555,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         if (0 < width) {
                           scaleSpill = float65535;
                           dstPixel = dstRow;
-                          columnsLeft2 = width;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
                             (*modifyPixelFunc)(glContext,pixelRecord);
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                             fctiwzSlotD0 = (longlong)(int)(pixelRed * float65535);
                             fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -7568,7 +7571,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                  (ushort)((uint)(int)(pixelBlue * float65535) >> 0xc) & 0xf;
                             dstPixel = (uint *)((int)dstPixel + 2);
                             srcPixel = srcPixel + srcPixelStride;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -7593,7 +7596,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -7635,12 +7638,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                        componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -7663,7 +7666,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       do {
                         twoPow31 = DOUBLE_00108d80;
                         dstPixel = dstRow;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         if (0 < width) {
                           do {
                             (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -7705,12 +7708,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               componentUint4 = (uint)(int)scaledComponent;
                               fctiwzSlotF8 = (longlong)(int)componentUint4;
                             }
-                            columnsLeft2 = columnsLeft2 + -1;
+                            forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                             *dstPixel = componentUint & 0xc0000000 | componentUint2 >> 2 & 0x3ff00000 |
                                        componentUint3 >> 0xc & 0xffc00 | componentUint4 >> 0x16;
                             srcPixel = srcPixel + srcPixelStride;
                             dstPixel = dstPixel + 1;
-                          } while (columnsLeft2 != 0);
+                          } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                         }
                         rowsLeft = rowsLeft - 1;
                         srcPixel = srcPixel + srcRowPad;
@@ -7795,7 +7798,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)((int)dstPixel + 3) = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -7857,7 +7860,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)((int)dstPixel + 1) = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -7887,7 +7890,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 floatOne2 = FLOAT_00108e54;
                 floatZero = FLOAT_00108e50;
                 if (0 < width) {
-                  puVar30 = (undefined1 *)((int)dstRow + 3);
+                  lastComponentBytePtr = (undefined1 *)((int)dstRow + 3);
                   columnsLeft = width;
                   dstPixel = dstRow;
                   do {
@@ -7931,7 +7934,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         fctiwzSlotC8 = (longlong)scaledInt;
                       }
                     }
-                    puVar30[-1] = componentByte;
+                    lastComponentBytePtr[-1] = componentByte;
                     if (floatOne2 < pixelDs) {
                       componentByte = 0x7f;
                     }
@@ -7945,9 +7948,9 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       }
                     }
                     columnsLeft = columnsLeft + -1;
-                    *puVar30 = componentByte;
-                    puVar30 = puVar30 + componentCount;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    *lastComponentBytePtr = componentByte;
+                    lastComponentBytePtr = lastComponentBytePtr + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     srcPixel = srcPixel + srcPixelStride;
                   } while (columnsLeft != 0);
                 }
@@ -7994,7 +7997,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)dstPixel = componentByte;
                   srcPixel = srcPixel + srcPixelStride;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                 } while (columnsLeft != 0);
               }
               rowsLeft = rowsLeft - 1;
@@ -8038,7 +8041,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 columnsLeft = columnsLeft + -1;
                 *(undefined1 *)dstPixel = componentByte;
                 srcPixel = srcPixel + srcPixelStride;
-                dstPixel = (uint *)((int)dstPixel + componentCount);
+                dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
               } while (columnsLeft != 0);
             }
             rowsLeft = rowsLeft - 1;
@@ -8098,7 +8101,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)((int)dstPixel + 1) = componentByte;
                   srcPixel = srcPixel + srcPixelStride;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                 } while (columnsLeft != 0);
               }
               rowsLeft = rowsLeft - 1;
@@ -8154,7 +8157,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 columnsLeft = columnsLeft + -1;
                 *(undefined1 *)((int)dstPixel + 1) = componentByte;
                 srcPixel = srcPixel + srcPixelStride;
-                dstPixel = (uint *)((int)dstPixel + componentCount);
+                dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
               } while (columnsLeft != 0);
             }
             rowsLeft = rowsLeft - 1;
@@ -8180,12 +8183,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
             if (0 < (int)height) {
               do {
                 float255B = FLOAT_00108f70;
-                columnsLeft2 = width;
+                forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                 dstPixel = dstRow;
                 if (0 < width) {
                   do {
                     (*extractPixelFunc)(pixelRecord,srcPixel);
-                    columnsLeft2 = columnsLeft2 + -1;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                     fctiwzSlotF0 = (longlong)(int)(pixelBlue * float255B);
                     fctiwzSlotF8 = (longlong)(int)(pixelGreen * float255B);
                     fctiwzSlot100 = (longlong)(int)(pixelRed * float255B);
@@ -8195,7 +8198,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                          (byte)((uint)(int)(pixelRed * float255B) >> 5) & 7;
                     srcPixel = srcPixel + srcPixelStride;
                     dstPixel = (uint *)((int)dstPixel + 1);
-                  } while (columnsLeft2 != 0);
+                  } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                 }
                 rowsLeft = rowsLeft - 1;
                 srcPixel = srcPixel + srcRowPad;
@@ -8264,7 +8267,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)((int)dstPixel + 3) = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -8287,12 +8290,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
               if (0 < (int)height) {
                 do {
                   float255B = FLOAT_00108f70;
-                  columnsLeft2 = width;
+                  forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                   dstPixel = dstRow;
                   if (0 < width) {
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       fctiwzSlot100 = (longlong)(int)(pixelRed * float255B);
                       fctiwzSlotF8 = (longlong)(int)(pixelGreen * float255B);
                       fctiwzSlotF0 = (longlong)(int)(pixelBlue * float255B);
@@ -8302,7 +8305,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                            (byte)((uint)(int)(pixelBlue * float255B) >> 6) & 3;
                       srcPixel = srcPixel + srcPixelStride;
                       dstPixel = (uint *)((int)dstPixel + 1);
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -8328,10 +8331,10 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   if (0 < width) {
                     scaleSpill = float65535;
                     dstPixel = dstRow;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       fctiwzSlotF0 = (longlong)(int)(pixelRed * float65535);
                       fctiwzSlotF8 = (longlong)(int)(pixelGreen * float65535);
                       fctiwzSlot100 = (longlong)(int)(pixelBlue * float65535);
@@ -8341,7 +8344,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                            (ushort)((uint)(int)(pixelBlue * float65535) >> 0xb) & 0x1f;
                       dstPixel = (uint *)((int)dstPixel + 2);
                       srcPixel = srcPixel + srcPixelStride;
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -8365,10 +8368,10 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   if (0 < width) {
                     scaleSpill = float65535;
                     dstPixel = dstRow;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       fctiwzSlotF0 = (longlong)(int)(pixelBlue * float65535);
                       fctiwzSlotF8 = (longlong)(int)(pixelGreen * float65535);
                       fctiwzSlot100 = (longlong)(int)(pixelRed * float65535);
@@ -8378,7 +8381,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                            (ushort)((uint)(int)(pixelRed * float65535) >> 0xb) & 0x1f;
                       dstPixel = (uint *)((int)dstPixel + 2);
                       srcPixel = srcPixel + srcPixelStride;
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -8445,7 +8448,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)((int)dstPixel + 2) = componentByte;
                   srcPixel = srcPixel + srcPixelStride;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                 } while (columnsLeft != 0);
               }
               rowsLeft = rowsLeft - 1;
@@ -8488,7 +8491,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *dstPixel = componentUint;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = dstPixel + componentCount;
+                      dstPixel = dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -8519,7 +8522,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     scaledInt = (int)(pixelDepth * float65535);
                     fctiwzSlotC8 = (longlong)scaledInt;
                     *(short *)dstPixel = (short)scaledInt;
-                    dstPixel = (uint *)((int)dstPixel + componentCount * 2);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 * 2);
                     srcPixel = srcPixel + srcPixelStride;
                   } while (columnsLeft != 0);
                 }
@@ -8565,7 +8568,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)dstPixel = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -8607,7 +8610,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)dstPixel = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -8635,7 +8638,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 do {
                   twoPow31 = DOUBLE_00108d80;
                   dstPixel = dstRow;
-                  columnsLeft2 = width;
+                  forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                   if (0 < width) {
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -8676,12 +8679,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         componentUint4 = (uint)(int)scaledComponent;
                         fctiwzSlotD0 = (longlong)(int)componentUint4;
                       }
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                  componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                       srcPixel = srcPixel + srcPixelStride;
                       dstPixel = dstPixel + 1;
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -8761,7 +8764,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         columnsLeft = columnsLeft + -1;
                         *(undefined1 *)((int)dstPixel + 3) = componentByte;
                         srcPixel = srcPixel + srcPixelStride;
-                        dstPixel = (uint *)((int)dstPixel + componentCount);
+                        dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                       } while (columnsLeft != 0);
                     }
                     rowsLeft = rowsLeft - 1;
@@ -8790,7 +8793,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       floatOne2 = FLOAT_00108e54;
                       floatZero = FLOAT_00108e50;
                       if (0 < width) {
-                        puVar30 = (undefined1 *)((int)dstRow + 3);
+                        lastComponentBytePtr = (undefined1 *)((int)dstRow + 3);
                         dstPixel = dstRow;
                         columnsLeft = width;
                         do {
@@ -8818,7 +8821,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               fctiwzSlotC8 = (longlong)(int)(pixelRed * float127);
                             }
                           }
-                          puVar30[-2] = componentByte;
+                          lastComponentBytePtr[-2] = componentByte;
                           if (floatOne2 < pixelGreen) {
                             componentByte = 0x7f;
                           }
@@ -8830,7 +8833,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                               fctiwzSlotC8 = (longlong)(int)(pixelGreen * float127);
                             }
                           }
-                          puVar30[-1] = componentByte;
+                          lastComponentBytePtr[-1] = componentByte;
                           if (floatOne2 < pixelBlue) {
                             componentByte = 0x7f;
                           }
@@ -8843,9 +8846,9 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             }
                           }
                           columnsLeft = columnsLeft + -1;
-                          *puVar30 = componentByte;
-                          puVar30 = puVar30 + componentCount;
-                          dstPixel = (uint *)((int)dstPixel + componentCount);
+                          *lastComponentBytePtr = componentByte;
+                          lastComponentBytePtr = lastComponentBytePtr + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+                          dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                           srcPixel = srcPixel + srcPixelStride;
                         } while (columnsLeft != 0);
                       }
@@ -8872,11 +8875,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       if (0 < width) {
                         scaleSpill = float65535;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         dstPixel = dstRow;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotF0 = (longlong)(int)(pixelRed * float65535);
                           fctiwzSlotF8 = (longlong)(int)(pixelGreen * float65535);
                           fctiwzSlot100 = (longlong)(int)(pixelBlue * float65535);
@@ -8888,7 +8891,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xc) & 0xf;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -8911,11 +8914,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       if (0 < width) {
                         scaleSpill = float65535;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         dstPixel = dstRow;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotE8 = (longlong)(int)(pixelRed * float65535);
                           fctiwzSlotF0 = (longlong)(int)(pixelGreen * float65535);
                           fctiwzSlotF8 = (longlong)(int)(pixelBlue * float65535);
@@ -8927,7 +8930,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xf) & 1;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -8953,11 +8956,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotE8 = (longlong)(int)(pixelAlpha * float65535);
                         fctiwzSlotF0 = (longlong)(int)(pixelBlue * float65535);
                         fctiwzSlotF8 = (longlong)(int)(pixelGreen * float65535);
@@ -8969,7 +8972,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelRed * float65535) >> 0xb) & 0x1f;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -8993,7 +8996,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       twoPow31 = DOUBLE_00108d80;
                       dstPixel = dstRow;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       if (0 < width) {
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9034,12 +9037,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             componentUint4 = (uint)(int)scaledComponent;
                             fctiwzSlotF8 = (longlong)(int)componentUint4;
                           }
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           *dstPixel = componentUint & 0xffc00000 | componentUint2 >> 10 & 0x3ff000 |
                                      componentUint3 >> 0x14 & 0xffc | componentUint4 >> 0x1e;
                           srcPixel = srcPixel + srcPixelStride;
                           dstPixel = dstPixel + 1;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -9062,11 +9065,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       if (0 < width) {
                         scaleSpill = float65535;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         dstPixel = dstRow;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotE8 = (longlong)(int)(pixelAlpha * float65535);
                           fctiwzSlotF0 = (longlong)(int)(pixelBlue * float65535);
                           fctiwzSlotF8 = (longlong)(int)(pixelGreen * float65535);
@@ -9078,7 +9081,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelRed * float65535) >> 0xc) & 0xf;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -9103,7 +9106,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       twoPow31 = DOUBLE_00108d80;
                       dstPixel = dstRow;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       if (0 < width) {
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9144,12 +9147,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             componentUint4 = (uint)(int)scaledComponent;
                             fctiwzSlotF8 = (longlong)(int)componentUint4;
                           }
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                      componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                           srcPixel = srcPixel + srcPixelStride;
                           dstPixel = dstPixel + 1;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -9172,7 +9175,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       twoPow31 = DOUBLE_00108d80;
                       dstPixel = dstRow;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       if (0 < width) {
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9213,12 +9216,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             componentUint4 = (uint)(int)scaledComponent;
                             fctiwzSlotF8 = (longlong)(int)componentUint4;
                           }
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           *dstPixel = componentUint & 0xc0000000 | componentUint2 >> 2 & 0x3ff00000 |
                                      componentUint3 >> 0xc & 0xffc00 | componentUint4 >> 0x16;
                           srcPixel = srcPixel + srcPixelStride;
                           dstPixel = dstPixel + 1;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -9298,7 +9301,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 3) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -9343,7 +9346,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       columnsLeft = columnsLeft + -1;
                       *(undefined1 *)dstPixel = componentByte;
                       srcPixel = srcPixel + srcPixelStride;
-                      dstPixel = (uint *)((int)dstPixel + componentCount);
+                      dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                     } while (columnsLeft != 0);
                   }
                   rowsLeft = rowsLeft - 1;
@@ -9385,7 +9388,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)dstPixel = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -9446,7 +9449,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     }
                     columnsLeft = columnsLeft + -1;
                     *(undefined2 *)((int)dstPixel + 2) = componentShort;
-                    dstPixel = (uint *)((int)dstPixel + componentCount * 2);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 * 2);
                     srcPixel = srcPixel + srcPixelStride;
                   } while (columnsLeft != 0);
                 }
@@ -9502,7 +9505,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     }
                     columnsLeft = columnsLeft + -1;
                     *(undefined2 *)((int)dstPixel + 2) = componentShort;
-                    dstPixel = (uint *)((int)dstPixel + componentCount * 2);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 * 2);
                     srcPixel = srcPixel + srcPixelStride;
                   } while (columnsLeft != 0);
                 }
@@ -9560,7 +9563,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 1) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -9616,7 +9619,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)((int)dstPixel + 1) = componentByte;
                   srcPixel = srcPixel + srcPixelStride;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                 } while (columnsLeft != 0);
               }
               rowsLeft = rowsLeft - 1;
@@ -9643,7 +9646,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 do {
                   twoPow31 = DOUBLE_00108d80;
                   dstPixel = dstRow;
-                  columnsLeft2 = width;
+                  forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                   if (0 < width) {
                     do {
                       (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9684,12 +9687,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                         componentUint4 = (uint)(int)scaledComponent;
                         fctiwzSlotF8 = (longlong)(int)componentUint4;
                       }
-                      columnsLeft2 = columnsLeft2 + -1;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                       *dstPixel = componentUint & 0xffc00000 | componentUint2 >> 10 & 0x3ff000 |
                                  componentUint3 >> 0x14 & 0xffc | componentUint4 >> 0x1e;
                       srcPixel = srcPixel + srcPixelStride;
                       dstPixel = dstPixel + 1;
-                    } while (columnsLeft2 != 0);
+                    } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                   }
                   rowsLeft = rowsLeft - 1;
                   srcPixel = srcPixel + srcRowPad;
@@ -9713,11 +9716,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelBlue * float65535);
                         fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                         fctiwzSlotD8 = (longlong)(int)(pixelRed * float65535);
@@ -9729,7 +9732,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xf) & 1;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -9752,7 +9755,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     twoPow31 = DOUBLE_00108d80;
                     dstPixel = dstRow;
-                    columnsLeft2 = width;
+                    forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                     if (0 < width) {
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9793,12 +9796,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                           componentUint4 = (uint)(int)scaledComponent;
                           fctiwzSlotF8 = (longlong)(int)componentUint4;
                         }
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                    componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                         srcPixel = srcPixel + srcPixelStride;
                         dstPixel = dstPixel + 1;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -9821,11 +9824,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelBlue * float65535);
                         fctiwzSlotD0 = (longlong)(int)(pixelGreen * float65535);
                         fctiwzSlotD8 = (longlong)(int)(pixelRed * float65535);
@@ -9837,7 +9840,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelAlpha * float65535) >> 0xc) & 0xf;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -9862,11 +9865,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   do {
                     if (0 < width) {
                       scaleSpill = float65535;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       dstPixel = dstRow;
                       do {
                         (*extractPixelFunc)(pixelRecord,srcPixel);
-                        columnsLeft2 = columnsLeft2 + -1;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                         fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                         fctiwzSlotD0 = (longlong)(int)(pixelRed * float65535);
                         fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -9878,7 +9881,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                              (ushort)((uint)(int)(pixelBlue * float65535) >> 0xb) & 0x1f;
                         dstPixel = (uint *)((int)dstPixel + 2);
                         srcPixel = srcPixel + srcPixelStride;
-                      } while (columnsLeft2 != 0);
+                      } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                     }
                     rowsLeft = rowsLeft - 1;
                     srcPixel = srcPixel + srcRowPad;
@@ -9902,11 +9905,11 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       if (0 < width) {
                         scaleSpill = float65535;
-                        columnsLeft2 = width;
+                        forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                         dstPixel = dstRow;
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           fctiwzSlotC8 = (longlong)(int)(pixelAlpha * float65535);
                           fctiwzSlotD0 = (longlong)(int)(pixelRed * float65535);
                           fctiwzSlotD8 = (longlong)(int)(pixelGreen * float65535);
@@ -9918,7 +9921,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                                (ushort)((uint)(int)(pixelBlue * float65535) >> 0xc) & 0xf;
                           dstPixel = (uint *)((int)dstPixel + 2);
                           srcPixel = srcPixel + srcPixelStride;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -9943,7 +9946,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       twoPow31 = DOUBLE_00108d80;
                       dstPixel = dstRow;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       if (0 < width) {
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -9984,12 +9987,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             componentUint4 = (uint)(int)scaledComponent;
                             fctiwzSlotF8 = (longlong)(int)componentUint4;
                           }
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           *dstPixel = componentUint & 0xff000000 | componentUint2 >> 8 & 0xff0000 |
                                      componentUint3 >> 0x10 & 0xff00 | componentUint4 >> 0x18;
                           srcPixel = srcPixel + srcPixelStride;
                           dstPixel = dstPixel + 1;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -10012,7 +10015,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     do {
                       twoPow31 = DOUBLE_00108d80;
                       dstPixel = dstRow;
-                      columnsLeft2 = width;
+                      forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = width;
                       if (0 < width) {
                         do {
                           (*extractPixelFunc)(pixelRecord,srcPixel);
@@ -10053,12 +10056,12 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                             componentUint4 = (uint)(int)scaledComponent;
                             fctiwzSlotF8 = (longlong)(int)componentUint4;
                           }
-                          columnsLeft2 = columnsLeft2 + -1;
+                          forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 + -1;
                           *dstPixel = componentUint & 0xc0000000 | componentUint2 >> 2 & 0x3ff00000 |
                                      componentUint3 >> 0xc & 0xffc00 | componentUint4 >> 0x16;
                           srcPixel = srcPixel + srcPixelStride;
                           dstPixel = dstPixel + 1;
-                        } while (columnsLeft2 != 0);
+                        } while (forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 != 0);
                       }
                       rowsLeft = rowsLeft - 1;
                       srcPixel = srcPixel + srcRowPad;
@@ -10138,7 +10141,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)((int)dstPixel + 3) = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -10199,7 +10202,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                     columnsLeft = columnsLeft + -1;
                     *(undefined1 *)dstPixel = componentByte;
                     srcPixel = srcPixel + srcPixelStride;
-                    dstPixel = (uint *)((int)dstPixel + componentCount);
+                    dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   } while (columnsLeft != 0);
                 }
                 rowsLeft = rowsLeft - 1;
@@ -10229,7 +10232,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
               floatOne2 = FLOAT_00108e54;
               floatZero = FLOAT_00108e50;
               if (0 < width) {
-                puVar30 = (undefined1 *)((int)dstRow + 2);
+                lastComponentBytePtr = (undefined1 *)((int)dstRow + 2);
                 dstPixel = dstRow;
                 columnsLeft = width;
                 do {
@@ -10246,7 +10249,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       fctiwzSlotC8 = (longlong)scaledInt;
                     }
                   }
-                  puVar30[1] = componentByte;
+                  lastComponentBytePtr[1] = componentByte;
                   if (floatOne2 < pixelDt) {
                     componentByte = 0x7f;
                   }
@@ -10259,7 +10262,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                       fctiwzSlotC8 = (longlong)scaledInt;
                     }
                   }
-                  *puVar30 = componentByte;
+                  *lastComponentBytePtr = componentByte;
                   if (floatOne2 < pixelMagnitude) {
                     componentByte = 0xff;
                   }
@@ -10287,8 +10290,8 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                   }
                   columnsLeft = columnsLeft + -1;
                   *(undefined1 *)dstPixel = componentByte;
-                  puVar30 = puVar30 + componentCount;
-                  dstPixel = (uint *)((int)dstPixel + componentCount);
+                  lastComponentBytePtr = lastComponentBytePtr + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2;
+                  dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
                   srcPixel = srcPixel + srcPixelStride;
                 } while (columnsLeft != 0);
               }
@@ -10334,7 +10337,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
                 columnsLeft = columnsLeft + -1;
                 *(undefined1 *)dstPixel = componentByte;
                 srcPixel = srcPixel + srcPixelStride;
-                dstPixel = (uint *)((int)dstPixel + componentCount);
+                dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
               } while (columnsLeft != 0);
             }
             rowsLeft = rowsLeft - 1;
@@ -10376,7 +10379,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
               columnsLeft = columnsLeft + -1;
               *(undefined1 *)dstPixel = componentByte;
               srcPixel = srcPixel + srcPixelStride;
-              dstPixel = (uint *)((int)dstPixel + componentCount);
+              dstPixel = (uint *)((int)dstPixel + forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2);
             } while (columnsLeft != 0);
           }
           rowsLeft = rowsLeft - 1;

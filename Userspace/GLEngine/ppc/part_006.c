@@ -322,7 +322,7 @@ void _gleOptimizeDisplayList(glContext, list)
   undefined4 list;
 {
   undefined4 *cursor;
-  int remaining;
+  int hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
   bool isTriangles;
   bool isVariableLengthCommand;
   bool attribIndexIsZero;
@@ -332,13 +332,11 @@ void _gleOptimizeDisplayList(glContext, list)
   int *chainEntryPtr;
   uint *scanEntry;
   uint *varRecordStart;
-  float fVar6;
-  uint uVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  int iVar11;
-  int attribOffset;
+  float convertedAttribYOrSingleX;
+  uint vertexCountRemainderThenBatchVertexCount;
+  float convertedAttribXOrW;
+  float convertedAttribZOrShortY;
+  float convertedAttribWOrZ;
   int isHashName;
   int varRecordOffset;
   int removedObject;
@@ -347,12 +345,7 @@ void _gleOptimizeDisplayList(glContext, list)
   uint payloadBytes;
   uint vmBlockSize;
   uint vertexCount;
-  int iVar14;
-  int texCoordCommandType;
-  int recordHeaderBytes;
-  int copyIndexNext;
-  int arrayDataBytes;
-  int listRecord;
+  int attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
   int *commandEntryPtr;
   int *varListRecord;
   int *srcCursor2;
@@ -362,13 +355,13 @@ void _gleOptimizeDisplayList(glContext, list)
   undefined4 *formatCompareCursor;
   undefined4 *dstCursor;
   byte *srcCursor;
-  uint uVar20;
+  uint rawOperandWordB;
   uint primitiveMode;
   uint *varWriteCursor;
   uint commandCount;
   int commandSizeTable;
   int displayListHashTable;
-  uint uVar25;
+  uint rawOperandWordA;
   uint nextVertexIndex;
   uint loopIndex;
   int commandEntry;
@@ -376,20 +369,24 @@ void _gleOptimizeDisplayList(glContext, list)
   int glContextPtr53e8;
   int vertexDataBytes;
   uint *commandCursor;
-  uint uVar30;
+  uint rawOperandWordC;
+  uint nextVertexIndexForCompare;
   uint vmAllocSize;
   uint positionSize;
   uint attribIndex;
-  uint uVar31;
+  uint nextCommandIndex;
+  uint operandCopyCount;
+  uint rawOperandWordD;
   uint vertexIndex;
   byte in_xer_so = 0;
-  byte in_cr1;
-  byte bVar32;
-  byte unaff_cr3;
-  byte unaff_cr4;
-  byte in_cr5;
-  byte in_cr6;
-  byte bVar33;
+  byte incomingCr1;
+  byte crField2PrimitiveModeCompare;
+  byte incomingCr3;
+  byte incomingCr4;
+  byte incomingCr5;
+  byte incomingCr6;
+  byte attribSizeByte;
+  byte crField7VarBytesCompare;
   undefined4 vertexFormatWord0;
   undefined4 vertexFormatWord1;
   undefined4 vertexFormatWord2;
@@ -541,10 +538,10 @@ void _gleOptimizeDisplayList(glContext, list)
         do {
           commandFunc = (undefined *)*commandCursor;
           commandEntry = 0;
-          iVar11 = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
-          while ((iVar11 != 0 && (commandEntry = iVar11, commandFunc != *(undefined **)(iVar11 + 4)))) {
-            commandEntry = *(int *)(iVar11 + 0xc);
-            iVar11 = commandEntry;
+          hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
+          while ((hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining != 0 && (commandEntry = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining, commandFunc != *(undefined **)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4)))) {
+            commandEntry = *(int *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc);
+            hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = commandEntry;
           }
           varWriteCursor = varRecordStart;
           if (commandFunc == PTR__glBegin_ListExec_00112150) {
@@ -563,11 +560,11 @@ void _gleOptimizeDisplayList(glContext, list)
             vertexCount = ((int (*)())_EstablishVertexFormat)(&vertexFormatWord0,commandCursor,commandCount,loopIndex,commandSizeTable,&endCommandIndex,&scanCommandPtr);
             if (((int)vertexCount < 0x1a) || (9 < primitiveMode)) {
               payloadBytes = *(int *)(loopIndex * 4 + commandSizeTable) - 4;
-              listRecord = _gleAddListItem(glContext,*commandCursor,payloadBytes);
-              iVar11 = 0;
+              attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = _gleAddListItem(glContext,*commandCursor,payloadBytes);
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0;
               for (payloadBytes = payloadBytes >> 2; payloadBytes != 0; payloadBytes = payloadBytes - 1) {
-                *(uint *)(listRecord + iVar11 * 4) = commandCursor[iVar11 + 1];
-                iVar11 = iVar11 + 1;
+                *(uint *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1];
+                hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
               }
 LAB_0003d534:
               if (commandEntry != 0) {
@@ -580,12 +577,12 @@ LAB_0003d5c4:
               goto LAB_0003d5cc;
             }
             isTriangles = primitiveMode == 4;
-            bVar32 = ((int)primitiveMode < 4) << 3 | (4 < (int)primitiveMode) << 2 | isTriangles << 1 | in_xer_so & 1;
+            crField2PrimitiveModeCompare = ((int)primitiveMode < 4) << 3 | (4 < (int)primitiveMode) << 2 | isTriangles << 1 | in_xer_so & 1;
             vertexRecord = 0;
             carryVertexCopy = 0;
             if ((((isTriangles) || (primitiveMode == 1)) || (primitiveMode == 0)) || (primitiveMode == 7)) {
               vertexCountNotMultiple = false;
-              uVar31 = loopIndex + endCommandIndex + 1;
+              nextCommandIndex = loopIndex + endCommandIndex + 1;
               if (isTriangles) {
                 if (vertexCount == ((int)vertexCount / 3) * 3) goto LAB_0003b1c4;
 LAB_0003b1c0:
@@ -593,18 +590,18 @@ LAB_0003b1c0:
               }
               else if (primitiveMode < 5) {
                 if (primitiveMode == 1) {
-                  uVar7 = vertexCount & 1;
+                  vertexCountRemainderThenBatchVertexCount = vertexCount & 1;
 LAB_0003b1bc:
-                  if (uVar7 != 0) goto LAB_0003b1c0;
+                  if (vertexCountRemainderThenBatchVertexCount != 0) goto LAB_0003b1c0;
                 }
               }
               else if (primitiveMode == 7) {
-                uVar7 = vertexCount & 3;
+                vertexCountRemainderThenBatchVertexCount = vertexCount & 3;
                 goto LAB_0003b1bc;
               }
 LAB_0003b1c4:
-              unaff_cr4 = vertexCountNotMultiple << 2 | !vertexCountNotMultiple << 1 | in_xer_so & 1;
-              if ((!vertexCountNotMultiple) && (uVar31 < commandCount)) {
+              incomingCr4 = vertexCountNotMultiple << 2 | !vertexCountNotMultiple << 1 | in_xer_so & 1;
+              if ((!vertexCountNotMultiple) && (nextCommandIndex < commandCount)) {
                 do {
                   if (PTR__glEnd_ListExec_00110a3c == PTR__glWeightARB_ListExec_0011214c) {
                     scanCommandPtr = scanCommandPtr + scanCommandPtr[1] + 2;
@@ -615,93 +612,93 @@ LAB_0003b1c4:
                   scanEntry = *(uint **)((*scanCommandPtr & 0x7c) + _gleDisplayListFunctionHash);
                   if (scanEntry == (uint *)0x0) {
 LAB_0003b2e8:
-                    unaff_cr4 = in_xer_so & 1 | 4;
+                    incomingCr4 = in_xer_so & 1 | 4;
                   }
                   else {
                     do {
                       if (*scanCommandPtr == scanEntry[1]) break;
                       scanEntry = (uint *)scanEntry[3];
                     } while (scanEntry != (uint *)0x0);
-                    if (((scanEntry == (uint *)0x0) || (uVar7 = *scanEntry, uVar7 != 0)) ||
+                    if (((scanEntry == (uint *)0x0) || (vertexCountRemainderThenBatchVertexCount = *scanEntry, vertexCountRemainderThenBatchVertexCount != 0)) ||
                        ((primitiveMode != scanCommandPtr[1] ||
-                        (nextFormatWord0ThenTexCoordS = uVar7, nextFormatWord1ThenTexCoordT = uVar7, nextFormatWord2ThenTexCoordR = uVar7, nextFormatWord3ThenTexCoordQ = uVar7,
-                        nextFormatWord4ThenMultiTexCoordS = uVar7, nextFormatWord5ThenMultiTexCoordT = uVar7, nextFormatWord6ThenMultiTexCoordR = uVar7, nextFormatWord7ThenMultiTexCoordQ = uVar7,
-                        nextFormatWord8 = uVar7, nextFormatWord9 = uVar7, nextFormatWord10 = uVar7,
-                        uVar7 = ((int (*)())_EstablishVertexFormat)(&nextFormatWord0ThenTexCoordS,scanCommandPtr,commandCount,loopIndex + endCommandIndex + 1,commandSizeTable,
-                                           &endCommandIndex,&scanCommandPtr), uVar7 == 0)))) goto LAB_0003b2e8;
+                        (nextFormatWord0ThenTexCoordS = vertexCountRemainderThenBatchVertexCount, nextFormatWord1ThenTexCoordT = vertexCountRemainderThenBatchVertexCount, nextFormatWord2ThenTexCoordR = vertexCountRemainderThenBatchVertexCount, nextFormatWord3ThenTexCoordQ = vertexCountRemainderThenBatchVertexCount,
+                        nextFormatWord4ThenMultiTexCoordS = vertexCountRemainderThenBatchVertexCount, nextFormatWord5ThenMultiTexCoordT = vertexCountRemainderThenBatchVertexCount, nextFormatWord6ThenMultiTexCoordR = vertexCountRemainderThenBatchVertexCount, nextFormatWord7ThenMultiTexCoordQ = vertexCountRemainderThenBatchVertexCount,
+                        nextFormatWord8 = vertexCountRemainderThenBatchVertexCount, nextFormatWord9 = vertexCountRemainderThenBatchVertexCount, nextFormatWord10 = vertexCountRemainderThenBatchVertexCount,
+                        vertexCountRemainderThenBatchVertexCount = ((int (*)())_EstablishVertexFormat)(&nextFormatWord0ThenTexCoordS,scanCommandPtr,commandCount,loopIndex + endCommandIndex + 1,commandSizeTable,
+                                           &endCommandIndex,&scanCommandPtr), vertexCountRemainderThenBatchVertexCount == 0)))) goto LAB_0003b2e8;
                     if (isTriangles) {
-                      if (uVar7 != (uVar7 / 3) * 3) {
+                      if (vertexCountRemainderThenBatchVertexCount != (vertexCountRemainderThenBatchVertexCount / 3) * 3) {
 LAB_0003b350:
-                        unaff_cr4 = in_xer_so & 1 | 4;
+                        incomingCr4 = in_xer_so & 1 | 4;
                       }
                     }
                     else if (primitiveMode < 5) {
-                      if ((primitiveMode == 1) && ((uVar7 & 1) != 0)) {
-                        unaff_cr4 = in_xer_so & 1 | 4;
+                      if ((primitiveMode == 1) && ((vertexCountRemainderThenBatchVertexCount & 1) != 0)) {
+                        incomingCr4 = in_xer_so & 1 | 4;
                       }
                     }
-                    else if ((primitiveMode == 7) && ((uVar7 & 3) != 0)) goto LAB_0003b350;
-                    if (!(bool)(unaff_cr4 >> 1 & 1)) break;
+                    else if ((primitiveMode == 7) && ((vertexCountRemainderThenBatchVertexCount & 3) != 0)) goto LAB_0003b350;
+                    if (!(bool)(incomingCr4 >> 1 & 1)) break;
                     formatCompareCursor = &vertexFormatWord0;
                     while( true ) {
                       if (*(char *)(formatCompareCursor + 3) != *(char *)(formatCompareCursor + 0x2f)) {
-                        unaff_cr4 = in_xer_so & 1 | 4;
+                        incomingCr4 = in_xer_so & 1 | 4;
                       }
                       formatCompareCursor = (undefined4 *)((int)formatCompareCursor + 1);
                       if (attribSizes + 3 < formatCompareCursor) break;
-                      if (!(bool)(unaff_cr4 >> 1 & 1)) goto LAB_0003b3b0;
+                      if (!(bool)(incomingCr4 >> 1 & 1)) goto LAB_0003b3b0;
                     }
-                    if (!(bool)(unaff_cr4 >> 1 & 1)) break;
-                    vertexCount = vertexCount + uVar7;
-                    uVar31 = uVar31 + endCommandIndex + 1;
+                    if (!(bool)(incomingCr4 >> 1 & 1)) break;
+                    vertexCount = vertexCount + vertexCountRemainderThenBatchVertexCount;
+                    nextCommandIndex = nextCommandIndex + endCommandIndex + 1;
                   }
-                  if ((!(bool)(unaff_cr4 >> 1 & 1)) || (commandCount <= uVar31)) break;
+                  if ((!(bool)(incomingCr4 >> 1 & 1)) || (commandCount <= nextCommandIndex)) break;
                 } while( true );
               }
             }
 LAB_0003b3b0:
             _memset(&positionOffset,0,0x80);
-            remaining = 0x1e;
+            hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x1e;
             cursor = &vertexFormatWord1;
             srcCursor = (byte *)((int)&positionNormalColorFogSizes + 1);
             do {
-              bVar33 = *srcCursor;
+              attribSizeByte = *srcCursor;
               srcCursor = srcCursor + 1;
-              cursor[0xd] = cursor[0xc] + (uint)bVar33;
+              cursor[0xd] = cursor[0xc] + (uint)attribSizeByte;
               cursor = cursor + 1;
-              remaining = remaining + -1;
-            } while (remaining != 0);
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + -1;
+            } while (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining != 0);
             noVerticesLeft = vertexCount == 0;
             savedConditionBits = (uint)(byte)((carryVertexCopy < 0) << 3 | (0 < carryVertexCopy) << 2 | (carryVertexCopy == 0) << 1
-                                   | in_xer_so & 1) << 0x1c | (uint)(in_cr1 & 0xf) << 0x18 |
-                       (uint)bVar32 << 0x14 | (uint)(unaff_cr3 & 0xf) << 0x10 |
-                       (uint)(unaff_cr4 & 0xf) << 0xc | (uint)(in_cr5 & 0xf) << 8 |
-                       (uint)(in_cr6 & 0xf) << 4 |
+                                   | in_xer_so & 1) << 0x1c | (uint)(incomingCr1 & 0xf) << 0x18 |
+                       (uint)crField2PrimitiveModeCompare << 0x14 | (uint)(incomingCr3 & 0xf) << 0x10 |
+                       (uint)(incomingCr4 & 0xf) << 0xc | (uint)(incomingCr5 & 0xf) << 8 |
+                       (uint)(incomingCr6 & 0xf) << 4 |
                        (uint)(byte)(((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | noVerticesLeft << 1 |
                                    in_xer_so & 1);
             positionOffset = attrib15Offset + (attribSizes12to15 & 0xff);
             while (!noVerticesLeft) {
               vertexIndex = 0;
-              uVar7 = vertexCount;
+              vertexCountRemainderThenBatchVertexCount = vertexCount;
               if (0xffff < vertexCount) {
                 if (primitiveMode == 1) {
-                  uVar7 = 0xfffe;
+                  vertexCountRemainderThenBatchVertexCount = 0xfffe;
                 }
                 else if ((primitiveMode == 0) || (isTriangles)) {
-                  uVar7 = 0xffff;
+                  vertexCountRemainderThenBatchVertexCount = 0xffff;
                 }
                 else if (primitiveMode == 7) {
-                  uVar7 = 0xfffc;
+                  vertexCountRemainderThenBatchVertexCount = 0xfffc;
                 }
               }
-              vertexCount = vertexCount - uVar7;
-              recordHeaderBytes = 0x2c;
-              vertexDataBytes = uVar7 * (positionOffset + (positionNormalColorFogSizes >> 0x18));
-              iVar11 = vertexDataBytes + 0x2c;
-              bVar33 = (iVar11 < varBytesRemaining) << 3 | (varBytesRemaining < iVar11) << 2 |
-                       (iVar11 == varBytesRemaining) << 1 | in_xer_so & 1;
-              if (varBytesRemaining < iVar11) {
-                recordHeaderBytes = 0x40;
+              vertexCount = vertexCount - vertexCountRemainderThenBatchVertexCount;
+              attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = 0x2c;
+              vertexDataBytes = vertexCountRemainderThenBatchVertexCount * (positionOffset + (positionNormalColorFogSizes >> 0x18));
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexDataBytes + 0x2c;
+              crField7VarBytesCompare = (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining < varBytesRemaining) << 3 | (varBytesRemaining < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) << 2 |
+                       (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == varBytesRemaining) << 1 | in_xer_so & 1;
+              if (varBytesRemaining < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
+                attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = 0x40;
                 if (varBlockBase != (uint *)0x0) {
                   ((void (*)())_CloseCurrentVAR)(glContext,varRecordOffset,varWriteCursor,&varBlockBase,&varBytesRemaining);
                 }
@@ -709,7 +706,7 @@ LAB_0003b3b0:
                                             PTR__gleSetupAndDrawArraysOrElementsOutOfLine_ListExec_00112140
                                             ,0x10,PTR__gleOptimizedListFreeFunc_00110ccc,4);
                 varBytesRemaining = vertexDataBytes + 0x40;
-                bVar33 = (varBytesRemaining < 0x100000) << 3 | (0x100000 < varBytesRemaining) << 2 |
+                crField7VarBytesCompare = (varBytesRemaining < 0x100000) << 3 | (0x100000 < varBytesRemaining) << 2 |
                          (varBytesRemaining == 0x100000) << 1 | in_xer_so & 1;
                 varRecordOffset = (int)varListRecord - *(int *)(glContext + 0x53e8);
                 if (0x100000 < varBytesRemaining) {
@@ -736,34 +733,34 @@ LAB_0003b3b0:
                 varRecordStart = varWriteCursor;
               }
               if ((bool)((byte)(savedConditionBits >> 0x1d) & 1)) {
-                unaff_cr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
+                incomingCr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
                             in_xer_so & 1;
                 if (vertexCount != 0) {
                   carryVertexCopy = _malloc(positionOffset + (positionNormalColorFogSizes >> 0x18));
                   savedConditionBits = (uint)(byte)((carryVertexCopy < 0) << 3 | (0 < carryVertexCopy) << 2 |
                                           (carryVertexCopy == 0) << 1 | in_xer_so & 1) << 0x1c |
-                             (uint)(in_cr1 & 0xf) << 0x18 | (uint)bVar32 << 0x14 |
-                             (uint)unaff_cr3 << 0x10 | (uint)(unaff_cr4 & 0xf) << 0xc |
-                             (uint)(in_cr5 & 0xf) << 8 | (uint)(in_cr6 & 0xf) << 4 |
-                             (uint)(bVar33 & 0xf);
+                             (uint)(incomingCr1 & 0xf) << 0x18 | (uint)crField2PrimitiveModeCompare << 0x14 |
+                             (uint)incomingCr3 << 0x10 | (uint)(incomingCr4 & 0xf) << 0xc |
+                             (uint)(incomingCr5 & 0xf) << 8 | (uint)(incomingCr6 & 0xf) << 4 |
+                             (uint)(crField7VarBytesCompare & 0xf);
                 }
               }
               else {
-                vertexRecord = (int)varWriteCursor + recordHeaderBytes;
-                unaff_cr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
+                vertexRecord = (int)varWriteCursor + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
+                incomingCr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
                             in_xer_so & 1;
                 _memcpy(vertexRecord,carryVertexCopy,positionOffset);
               }
-              varBytesRemaining = varBytesRemaining - (vertexDataBytes + recordHeaderBytes);
-              varWriteCursor = (uint *)((int)varWriteCursor + vertexDataBytes + recordHeaderBytes);
-              unaff_cr4 = (0 < (int)uVar7) << 3 | ((int)uVar7 < 0) << 2 | (uVar7 == 0) << 1 |
+              varBytesRemaining = varBytesRemaining - (vertexDataBytes + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes);
+              varWriteCursor = (uint *)((int)varWriteCursor + vertexDataBytes + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes);
+              incomingCr4 = (0 < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < 0) << 2 | (vertexCountRemainderThenBatchVertexCount == 0) << 1 |
                           in_xer_so & 1;
               _memcpy(varRecordStart,&vertexFormatWord0,0x2c);
               *varRecordStart = primitiveMode;
-              varRecordStart[1] = uVar7;
+              varRecordStart[1] = vertexCountRemainderThenBatchVertexCount;
               positionSize = positionNormalColorFogSizes >> 0x18;
               varRecordStart[2] = positionOffset + positionSize;
-              if (0 < (int)uVar7) {
+              if (0 < (int)vertexCountRemainderThenBatchVertexCount) {
                 do {
                   commandEntryPtr = (int *)0x0;
                   chainEntryPtr = *(int **)((*commandCursor & 0x7c) + _gleDisplayListFunctionHash);
@@ -772,19 +769,19 @@ LAB_0003b3b0:
                     chainEntryPtr = commandEntryPtr;
                   }
                   operands = commandCursor + 1;
-                  iVar11 = *commandEntryPtr;
+                  hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                   vertexRecord = (int)varRecordStart + vertexIndex * (positionOffset + positionSize) + 0x2c;
                   nextVertexIndex = vertexIndex;
-                  switch(iVar11) {
+                  switch(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
                   default:
                     goto switchD_0003b6b4_caseD_0;
                   case 2:
                   case 3:
                   case 4:
-                    if (iVar11 == 2) {
-                      uVar30 = *operands;
+                    if (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == 2) {
+                      rawOperandWordC = *operands;
                       *(uint *)(vertexRecord + positionOffset + 4) = commandCursor[2];
-                      *(uint *)(vertexRecord + positionOffset) = uVar30;
+                      *(uint *)(vertexRecord + positionOffset) = rawOperandWordC;
                       if (0xb < (*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0))) {
                         *(undefined4 *)(vertexRecord + positionOffset + 8) = 0;
                       }
@@ -794,48 +791,48 @@ LAB_0003b7c0:
                       }
                     }
                     else {
-                      if (iVar11 == 3) {
-                        uVar30 = commandCursor[3];
-                        uVar25 = commandCursor[2];
+                      if (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == 3) {
+                        rawOperandWordC = commandCursor[3];
+                        rawOperandWordA = commandCursor[2];
                         *(uint *)(vertexRecord + positionOffset) = *operands;
-                        *(uint *)(vertexRecord + positionOffset + 4) = uVar25;
-                        *(uint *)(vertexRecord + positionOffset + 8) = uVar30;
+                        *(uint *)(vertexRecord + positionOffset + 4) = rawOperandWordA;
+                        *(uint *)(vertexRecord + positionOffset + 8) = rawOperandWordC;
                         goto LAB_0003b7c0;
                       }
-                      uVar30 = commandCursor[4];
-                      uVar25 = commandCursor[2];
-                      uVar20 = commandCursor[3];
+                      rawOperandWordC = commandCursor[4];
+                      rawOperandWordA = commandCursor[2];
+                      rawOperandWordB = commandCursor[3];
                       *(uint *)(vertexRecord + positionOffset) = *operands;
-                      *(uint *)(vertexRecord + positionOffset + 0xc) = uVar30;
-                      *(uint *)(vertexRecord + positionOffset + 4) = uVar25;
-                      *(uint *)(vertexRecord + positionOffset + 8) = uVar20;
+                      *(uint *)(vertexRecord + positionOffset + 0xc) = rawOperandWordC;
+                      *(uint *)(vertexRecord + positionOffset + 4) = rawOperandWordA;
+                      *(uint *)(vertexRecord + positionOffset + 8) = rawOperandWordB;
                     }
                     nextVertexIndex = vertexIndex + 1;
-                    unaff_cr4 = ((int)nextVertexIndex < (int)uVar7) << 3 | ((int)uVar7 < (int)nextVertexIndex) << 2 |
-                                (nextVertexIndex == uVar7) << 1 | in_xer_so & 1;
-                    if ((int)nextVertexIndex >= (int)uVar7) goto switchD_0003b6b4_caseD_0;
+                    incomingCr4 = ((int)nextVertexIndex < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndex) << 2 |
+                                (nextVertexIndex == vertexCountRemainderThenBatchVertexCount) << 1 | in_xer_so & 1;
+                    if ((int)nextVertexIndex >= (int)vertexCountRemainderThenBatchVertexCount) goto switchD_0003b6b4_caseD_0;
                     goto LAB_0003d09c;
                   case 5:
-                    uVar31 = commandCursor[3];
-                    uVar30 = commandCursor[2];
+                    rawOperandWordD = commandCursor[3];
+                    rawOperandWordC = commandCursor[2];
                     *(uint *)(vertexRecord + fixedAttribOffsets[1]) = *operands;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = uVar31;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = uVar30;
+                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = rawOperandWordD;
+                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = rawOperandWordC;
                     if ((*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 2)) == '\x10') {
                       commandCursor[4] = 0x3f800000;
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 6:
-                    uVar31 = commandCursor[4];
-                    uVar20 = commandCursor[2];
-                    uVar30 = commandCursor[3];
+                    rawOperandWordD = commandCursor[4];
+                    rawOperandWordB = commandCursor[2];
+                    rawOperandWordC = commandCursor[3];
                     *(uint *)(vertexRecord + fixedAttribOffsets[1]) = *operands;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 0xc) = uVar31;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = uVar20;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = uVar30;
+                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 0xc) = rawOperandWordD;
+                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = rawOperandWordB;
+                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = rawOperandWordC;
                     goto switchD_0003b6b4_caseD_0;
                   case 7:
-                    iVar11 = fixedAttribOffsets[0];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[0];
                     goto LAB_0003d134;
                   case 8:
                   case 9:
@@ -845,16 +842,16 @@ LAB_0003b7c0:
                     nextFormatWord3ThenTexCoordQ = 0x3f800000;
                     nextFormatWord1ThenTexCoordT = 0;
                     nextFormatWord0ThenTexCoordS = *operands;
-                    iVar11 = *commandEntryPtr;
-                    if (8 < iVar11) {
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
+                    if (8 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
                       nextFormatWord1ThenTexCoordT = commandCursor[2];
-                      iVar11 = *commandEntryPtr;
+                      hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                     }
-                    if (9 < iVar11) {
+                    if (9 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
                       nextFormatWord2ThenTexCoordR = commandCursor[3];
-                      iVar11 = *commandEntryPtr;
+                      hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                     }
-                    if (10 < iVar11) {
+                    if (10 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
                       nextFormatWord3ThenTexCoordQ = commandCursor[4];
                     }
                     if ((*(unsigned char *)((unsigned char *)&(texCoordSizes0to3) + 0)) == '\x04') {
@@ -883,30 +880,30 @@ LAB_0003b7c0:
                     nextFormatWord7ThenMultiTexCoordQ = 0x3f800000;
                     nextFormatWord4ThenMultiTexCoordS = commandCursor[2];
                     nextFormatWord5ThenMultiTexCoordT = commandCursor[3];
-                    texCoordCommandType = *commandEntryPtr;
-                    iVar11 = texCoordOffsets[*operands];
-                    if (0xc < texCoordCommandType) {
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = *commandEntryPtr;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = texCoordOffsets[*operands];
+                    if (0xc < attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) {
                       nextFormatWord6ThenMultiTexCoordR = commandCursor[4];
-                      texCoordCommandType = *commandEntryPtr;
+                      attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = *commandEntryPtr;
                     }
-                    if (0xd < texCoordCommandType) {
+                    if (0xd < attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) {
                       nextFormatWord7ThenMultiTexCoordQ = commandCursor[5];
                     }
                     attribBytes = *(char *)((int)&texCoordSizes0to3 + *operands);
                     if (attribBytes == '\b') {
-                      *(uint *)(vertexRecord + iVar11) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + iVar11 + 4) = nextFormatWord5ThenMultiTexCoordT;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
                     }
                     else if (attribBytes == '\f') {
-                      *(uint *)(vertexRecord + iVar11) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + iVar11 + 8) = nextFormatWord6ThenMultiTexCoordR;
-                      *(uint *)(vertexRecord + iVar11 + 4) = nextFormatWord5ThenMultiTexCoordT;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = nextFormatWord6ThenMultiTexCoordR;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
                     }
                     else if (attribBytes == '\x10') {
-                      *(uint *)(vertexRecord + iVar11) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + iVar11 + 0xc) = nextFormatWord7ThenMultiTexCoordQ;
-                      *(uint *)(vertexRecord + iVar11 + 4) = nextFormatWord5ThenMultiTexCoordT;
-                      *(uint *)(vertexRecord + iVar11 + 8) = nextFormatWord6ThenMultiTexCoordR;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = nextFormatWord7ThenMultiTexCoordQ;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = nextFormatWord6ThenMultiTexCoordR;
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 0xf:
@@ -917,26 +914,26 @@ LAB_0003b7c0:
                     attribIndex = *operands;
                     attrib1fvX = commandCursor[2];
                     attribBytes = attribSizes[attribIndex];
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     if (attribBytes == '\x04') {
-                      *(uint *)(vertexRecord + attribOffset) = attrib1fvX;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1fvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(uint *)(vertexRecord + attribOffset) = attrib1fvX;
+                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1fvX;
                       }
                       else {
                         if (attribBytes == '\f') {
-                          *(uint *)(vertexRecord + attribOffset) = attrib1fvX;
+                          *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1fvX;
                         }
                         else {
                           if (attribBytes != '\x10') break;
-                          *(uint *)(vertexRecord + attribOffset) = attrib1fvX;
-                          *(undefined4 *)(vertexRecord + attribOffset + 0xc) = 0x3f800000;
+                          *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1fvX;
+                          *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = 0x3f800000;
                         }
-                        *(undefined4 *)(vertexRecord + attribOffset + 8) = 0;
+                        *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                       }
-                      *(undefined4 *)(vertexRecord + attribOffset + 4) = 0;
+                      *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = 0;
                     }
                     break;
                   case 0x10:
@@ -945,34 +942,34 @@ LAB_0003b7c0:
                     attrib1svY = 0;
                     attrib1svZ = 0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleLow = (int)*(short *)(commandCursor + 2) ^ 0x80000000U;
                     intToDoubleHigh = 0x43300000;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000U) -
                                    DOUBLE_00108d58);
-                    attrib1svX = fVar6;
+                    attrib1svX = convertedAttribYOrSingleX;
                     if (attribBytes == '\x04') {
 LAB_0003ccbc:
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + attribOffset) = fVar6;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                       }
                       else {
                         if (attribBytes == '\f') {
-                          *(float *)(vertexRecord + attribOffset) = fVar6;
+                          *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                         }
                         else {
                           if (attribBytes != '\x10') break;
-                          *(float *)(vertexRecord + attribOffset) = fVar6;
-                          *(undefined4 *)(vertexRecord + attribOffset + 0xc) = 0x3f800000;
+                          *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
+                          *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = 0x3f800000;
                         }
-                        *(undefined4 *)(vertexRecord + attribOffset + 8) = 0;
+                        *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                       }
-                      *(undefined4 *)(vertexRecord + attribOffset + 4) = 0;
+                      *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = 0;
                     }
                     break;
                   case 0x11:
@@ -983,26 +980,26 @@ LAB_0003ccbc:
                     attribIndex = *operands;
                     attribBytes = attribSizes[attribIndex];
                     attrib1dvX = (float)*(double *)(commandCursor + 2);
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + attribOffset) = attrib1dvX;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + attribOffset) = attrib1dvX;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                       }
                       else {
                         if (attribBytes == '\f') {
-                          *(float *)(vertexRecord + attribOffset) = attrib1dvX;
+                          *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                         }
                         else {
                           if (attribBytes != '\x10') goto LAB_0003cf8c;
-                          *(float *)(vertexRecord + attribOffset) = attrib1dvX;
-                          *(undefined4 *)(vertexRecord + attribOffset + 0xc) = 0x3f800000;
+                          *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
+                          *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = 0x3f800000;
                         }
-                        *(undefined4 *)(vertexRecord + attribOffset + 8) = 0;
+                        *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                       }
-                      *(undefined4 *)(vertexRecord + attribOffset + 4) = 0;
+                      *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = 0;
                     }
                     goto LAB_0003cf8c;
                   case 0x12:
@@ -1013,32 +1010,32 @@ LAB_0003ccbc:
                     attribIndex = *operands;
                     attrib2fvX = commandCursor[2];
                     attribBytes = attribSizes[attribIndex];
-                    attribOffset = attribOffsets[attribIndex];
-                    fVar6 = GH_U2F((unsigned int)(commandCursor[3]));
-                    iVar14 = vertexRecord + attribOffset;
-                    attrib2fvY = fVar6;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    convertedAttribYOrSingleX = GH_U2F((unsigned int)(commandCursor[3]));
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
+                    attrib2fvY = convertedAttribYOrSingleX;
                     if (attribBytes == '\x04') {
-                      *(uint *)(vertexRecord + attribOffset) = attrib2fvX;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2fvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(uint *)(vertexRecord + attribOffset) = attrib2fvX;
+                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2fvX;
                       }
                       else {
                         if (attribBytes != '\f') {
                           if (attribBytes == '\x10') {
-                            *(uint *)(vertexRecord + attribOffset) = attrib2fvX;
-                            *(undefined4 *)(iVar14 + 0xc) = 0x3f800000;
-                            *(float *)(iVar14 + 4) = fVar6;
-                            *(undefined4 *)(iVar14 + 8) = 0;
+                            *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2fvX;
+                            *(undefined4 *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = 0x3f800000;
+                            *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
+                            *(undefined4 *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                           }
                           goto LAB_0003ce40;
                         }
-                        *(uint *)(vertexRecord + attribOffset) = attrib2fvX;
-                        *(undefined4 *)(iVar14 + 8) = 0;
+                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2fvX;
+                        *(undefined4 *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                       }
 LAB_0003bcd0:
-                      *(float *)(iVar14 + 4) = fVar6;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                     }
                     goto LAB_0003ce40;
                   case 0x13:
@@ -1047,38 +1044,38 @@ LAB_0003bcd0:
                     attrib2svW = 0x3f800000;
                     attrib2svZ = 0;
                     attribIndex = *operands;
-                    iVar14 = attribOffsets[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib2svX = fVar8;
+                    attrib2svX = convertedAttribXOrW;
                     intToDoubleLow = (int)*(short *)((int)commandCursor + 10) ^ 0x80000000;
                     attrib2svY = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
                     if (attribBytes == '\x04') {
 LAB_0003c004:
                       intToDoubleHigh = 0x43300000;
-                      *(float *)(vertexRecord + iVar14) = fVar8;
+                      *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + iVar14) = fVar8;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                       }
                       else {
                         if (attribBytes != '\f') {
                           if (attribBytes == '\x10') {
-                            *(float *)(vertexRecord + iVar14) = fVar8;
-                            *(undefined4 *)(vertexRecord + iVar14 + 0xc) = 0x3f800000;
-                            *(float *)(vertexRecord + iVar14 + 4) = attrib2svY;
-                            *(undefined4 *)(vertexRecord + iVar14 + 8) = 0;
+                            *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
+                            *(undefined4 *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = 0x3f800000;
+                            *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib2svY;
+                            *(undefined4 *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                           }
                           goto LAB_0003cf8c;
                         }
-                        *(float *)(vertexRecord + iVar14) = fVar8;
-                        *(undefined4 *)(vertexRecord + iVar14 + 8) = 0;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
+                        *(undefined4 *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                       }
-                      *(float *)(vertexRecord + iVar14 + 4) = attrib2svY;
+                      *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib2svY;
                     }
                     goto LAB_0003cf8c;
                   case 0x14:
@@ -1089,29 +1086,29 @@ LAB_0003c004:
                     attribIndex = *operands;
                     attrib2dvX = (float)*(double *)(commandCursor + 2);
                     attribBytes = attribSizes[attribIndex];
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attrib2dvY = (float)*(double *)(commandCursor + 4);
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + attribOffset) = attrib2dvX;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + attribOffset) = attrib2dvX;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
                       }
                       else {
                         if (attribBytes != '\f') {
                           if (attribBytes == '\x10') {
-                            *(float *)(vertexRecord + attribOffset) = attrib2dvX;
-                            *(undefined4 *)(vertexRecord + attribOffset + 0xc) = 0x3f800000;
-                            *(float *)(vertexRecord + attribOffset + 4) = attrib2dvY;
-                            *(undefined4 *)(vertexRecord + attribOffset + 8) = 0;
+                            *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
+                            *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = 0x3f800000;
+                            *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = attrib2dvY;
+                            *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                           }
                           goto LAB_0003cf8c;
                         }
-                        *(float *)(vertexRecord + attribOffset) = attrib2dvX;
-                        *(undefined4 *)(vertexRecord + attribOffset + 8) = 0;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
+                        *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                       }
-                      *(float *)(vertexRecord + attribOffset + 4) = attrib2dvY;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = attrib2dvY;
                     }
                     goto LAB_0003cf8c;
                   case 0x15:
@@ -1119,34 +1116,34 @@ LAB_0003c004:
                     attrib3fvY = 0.0;
                     attrib3fvW = 0x3f800000;
                     attribIndex = *operands;
-                    fVar8 = GH_U2F((unsigned int)(commandCursor[2]));
-                    attrib3fvX = fVar8;
+                    convertedAttribXOrW = GH_U2F((unsigned int)(commandCursor[2]));
+                    attrib3fvX = convertedAttribXOrW;
                     attribBytes = attribSizes[attribIndex];
-                    fVar6 = GH_U2F((unsigned int)(commandCursor[3]));
-                    iVar14 = attribOffsets[attribIndex];
-                    attrib3fvY = fVar6;
-                    fVar9 = GH_U2F((unsigned int)(commandCursor[4]));
-                    iVar11 = vertexRecord + iVar14;
-                    attrib3fvZ = fVar9;
+                    convertedAttribYOrSingleX = GH_U2F((unsigned int)(commandCursor[3]));
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
+                    attrib3fvY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = GH_U2F((unsigned int)(commandCursor[4]));
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
+                    attrib3fvZ = convertedAttribZOrShortY;
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + iVar14) = fVar8;
+                      *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                     }
                     else if (attribBytes == '\b') {
 LAB_0003c01c:
-                      *(float *)(vertexRecord + iVar14) = fVar8;
+                      *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
 LAB_0003cf38:
-                      *(float *)(iVar11 + 4) = fVar6;
+                      *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
                     }
                     else {
                       if (attribBytes == '\f') goto LAB_0003c038;
 joined_r0x0003c044:
                       if (attribBytes == '\x10') {
-                        fVar10 = 1.0;
-                        *(float *)(vertexRecord + iVar14) = fVar8;
+                        convertedAttribWOrZ = 1.0;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
 LAB_0003cf80:
-                        *(float *)(iVar11 + 0xc) = fVar10;
-                        *(float *)(iVar11 + 4) = fVar6;
-                        *(float *)(iVar11 + 8) = fVar9;
+                        *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = convertedAttribWOrZ;
+                        *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
+                        *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = convertedAttribZOrShortY;
                       }
                     }
                     goto LAB_0003cf8c;
@@ -1156,31 +1153,31 @@ LAB_0003cf80:
                     attrib3svY = 0.0;
                     attrib3svW = 0x3f800000;
                     attribIndex = *operands;
-                    iVar14 = attribOffsets[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    iVar11 = vertexRecord + iVar14;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib3svX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,
+                    attrib3svX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)((int)commandCursor + 10) ^ 0x80000000
                                                     ) - DOUBLE_00108d58);
-                    attrib3svY = fVar6;
+                    attrib3svY = convertedAttribYOrSingleX;
                     intToDoubleLow = (int)*(short *)(commandCursor + 3) ^ 0x80000000U;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 3) ^ 0x80000000U) -
                                    DOUBLE_00108d58);
-                    attrib3svZ = fVar9;
+                    attrib3svZ = convertedAttribZOrShortY;
                     if (attribBytes == '\x04') goto LAB_0003c004;
                     if (attribBytes == '\b') goto LAB_0003c01c;
                     if (attribBytes != '\f') goto joined_r0x0003c044;
 LAB_0003c038:
-                    *(float *)(vertexRecord + iVar14) = fVar8;
+                    *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
 LAB_0003cf58:
-                    *(float *)(iVar11 + 8) = fVar9;
-                    *(float *)(iVar11 + 4) = fVar6;
+                    *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = convertedAttribZOrShortY;
+                    *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
                     goto LAB_0003cf8c;
                   case 0x17:
                     attrib3dvZ = 0.0;
@@ -1188,35 +1185,35 @@ LAB_0003cf58:
                     attrib3dvY = 0.0;
                     attrib3dvW = 0x3f800000;
                     attribIndex = *operands;
-                    fVar6 = (float)*(double *)(commandCursor + 2);
+                    convertedAttribYOrSingleX = (float)*(double *)(commandCursor + 2);
                     attribBytes = attribSizes[attribIndex];
-                    attrib3dvX = fVar6;
-                    attribOffset = attribOffsets[attribIndex];
-                    fVar9 = (float)*(double *)(commandCursor + 4);
-                    iVar14 = vertexRecord + attribOffset;
-                    attrib3dvY = fVar9;
-                    fVar10 = (float)*(double *)(commandCursor + 6);
-                    attrib3dvZ = fVar10;
+                    attrib3dvX = convertedAttribYOrSingleX;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    convertedAttribZOrShortY = (float)*(double *)(commandCursor + 4);
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
+                    attrib3dvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = (float)*(double *)(commandCursor + 6);
+                    attrib3dvZ = convertedAttribWOrZ;
                     if (attribBytes == '\x04') {
 LAB_0003d00c:
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     }
                     else if (attribBytes == '\b') {
 LAB_0003d024:
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
 LAB_0003d028:
-                      *(float *)(iVar14 + 4) = fVar9;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     }
                     else {
                       if (attribBytes == '\f') goto LAB_0003d044;
                       if (attribBytes == '\x10') {
-                        fVar8 = 1.0;
+                        convertedAttribXOrW = 1.0;
 LAB_0003d06c:
-                        *(float *)(vertexRecord + attribOffset) = fVar6;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
 LAB_0003d070:
-                        *(float *)(iVar14 + 0xc) = fVar8;
-                        *(float *)(iVar14 + 4) = fVar9;
-                        *(float *)(iVar14 + 8) = fVar10;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = convertedAttribXOrW;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
                       }
                     }
                     break;
@@ -1226,36 +1223,36 @@ LAB_0003d070:
                     attrib4ubvX = 0.0;
                     attrib4ubvY = 0.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
-                    iVar14 = vertexRecord + attribOffset;
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
-                    fVar6 = GH_U2F((unsigned int)((*(byte *)(commandCursor + 2) | 0x4b000000))) - 8388608.0;
-                    attrib4ubvX = fVar6;
-                    fVar9 = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 9) | 0x4b000000))) - 8388608.0;
-                    attrib4ubvY = fVar9;
-                    fVar10 = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0;
-                    attrib4ubvZ = fVar10;
+                    convertedAttribYOrSingleX = GH_U2F((unsigned int)((*(byte *)(commandCursor + 2) | 0x4b000000))) - 8388608.0;
+                    attrib4ubvX = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 9) | 0x4b000000))) - 8388608.0;
+                    attrib4ubvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0;
+                    attrib4ubvZ = convertedAttribWOrZ;
                     uintToFloatScratch = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 0xb) | 0x4b000000)));
-                    fVar8 = uintToFloatScratch - 8388608.0;
-                    attrib4ubvW = fVar8;
+                    convertedAttribXOrW = uintToFloatScratch - 8388608.0;
+                    attrib4ubvW = convertedAttribXOrW;
                     if (attribBytes == '\x04') goto LAB_0003c8b8;
                     if (attribBytes == '\b') {
 LAB_0003c9f0:
                       uintToFloatMagicB = 0x4b000000;
                       uintToFloatMagicA = 0x4b000000;
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
-                      *(float *)(iVar14 + 4) = fVar9;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     }
                     else {
                       if (attribBytes != '\f') goto joined_r0x0003ca24;
 LAB_0003ca10:
                       uintToFloatMagicB = 0x4b000000;
                       uintToFloatMagicA = 0x4b000000;
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
-                      *(float *)(iVar14 + 8) = fVar10;
-                      *(float *)(iVar14 + 4) = fVar9;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     }
                     break;
                   case 0x19:
@@ -1264,25 +1261,25 @@ LAB_0003ca10:
                     attrib4NubvX = 0.0;
                     attrib4NubvY = 0.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
-                    fVar6 = (GH_U2F((unsigned int)((*(byte *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
+                    convertedAttribYOrSingleX = (GH_U2F((unsigned int)((*(byte *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
                             FLOAT_00108e78;
-                    attrib4NubvX = fVar6;
-                    fVar9 = (GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 9) | 0x4b000000))) - 8388608.0) *
+                    attrib4NubvX = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 9) | 0x4b000000))) - 8388608.0) *
                             FLOAT_00108e78;
-                    attrib4NubvY = fVar9;
-                    fVar10 = (GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0) *
+                    attrib4NubvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = (GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0) *
                              FLOAT_00108e78;
-                    attrib4NubvZ = fVar10;
+                    attrib4NubvZ = convertedAttribWOrZ;
                     uintToFloatScratch = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 0xb) | 0x4b000000)));
-                    fVar8 = (uintToFloatScratch - 8388608.0) * FLOAT_00108e78;
-                    attrib4NubvW = fVar8;
+                    convertedAttribXOrW = (uintToFloatScratch - 8388608.0) * FLOAT_00108e78;
+                    attrib4NubvW = convertedAttribXOrW;
                     if (attribBytes == '\x04') goto LAB_0003c9d8;
 joined_r0x0003c9e4:
-                    iVar14 = vertexRecord + attribOffset;
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     if (attribBytes == '\b') goto LAB_0003c9f0;
                     if (attribBytes == '\f') goto LAB_0003ca10;
 joined_r0x0003ca24:
@@ -1291,10 +1288,10 @@ joined_r0x0003ca24:
                     if (attribBytes == '\x10') {
                       uintToFloatMagicB = 0x4b000000;
                       uintToFloatMagicA = 0x4b000000;
-                      *(float *)(vertexRecord + attribOffset) = fVar6;
-                      *(float *)(iVar14 + 0xc) = fVar8;
-                      *(float *)(iVar14 + 4) = fVar9;
-                      *(float *)(iVar14 + 8) = fVar10;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = convertedAttribXOrW;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
+                      *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
                     }
                     break;
                   case 0x1a:
@@ -1303,23 +1300,23 @@ joined_r0x0003ca24:
                     attrib4ivY = 0.0;
                     attrib4ivW = 1.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    iVar14 = vertexRecord + attribOffset;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,commandCursor[2] ^ 0x80000000) -
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2] ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4ivX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,commandCursor[3] ^ 0x80000000) -
+                    attrib4ivX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,commandCursor[3] ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4ivY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,commandCursor[4] ^ 0x80000000) -
+                    attrib4ivY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,commandCursor[4] ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4ivZ = fVar9;
+                    attrib4ivZ = convertedAttribZOrShortY;
                     intToDoubleLow = commandCursor[5] ^ 0x80000000;
-                    fVar10 = (float)((double)CONCAT44(0x43300000,commandCursor[5] ^ 0x80000000) -
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,commandCursor[5] ^ 0x80000000) -
                                     DOUBLE_00108d58);
-                    attrib4ivW = fVar10;
+                    attrib4ivW = convertedAttribWOrZ;
                     if (attribBytes == '\x04') goto LAB_0003cdd0;
                     if (attribBytes == '\b') goto LAB_0003cde8;
                     if (attribBytes == '\f') goto LAB_0003ce08;
@@ -1330,10 +1327,10 @@ joined_r0x0003ca24:
                     attrib4NivY = 0.0;
                     attrib4NivW = 1.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    iVar14 = vertexRecord + attribOffset;
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4NivX = (float)((double)CONCAT44(0x43300000,commandCursor[2] ^ 0x80000000) -
                                        DOUBLE_00108d58) * FLOAT_00108e68 + FLOAT_00108e6c;
                     attrib4NivY = (float)((double)CONCAT44(0x43300000,commandCursor[3] ^ 0x80000000) -
@@ -1344,24 +1341,24 @@ joined_r0x0003ca24:
                     attrib4NivW = (float)((double)CONCAT44(0x43300000,commandCursor[5] ^ 0x80000000) -
                                        DOUBLE_00108d58) * FLOAT_00108e68 + FLOAT_00108e6c;
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + attribOffset) = attrib4NivX;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NivX;
-                        fVar6 = attrib4NivY;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
+                        convertedAttribYOrSingleX = attrib4NivY;
                         goto LAB_0003bcd0;
                       }
                       if (attribBytes == '\f') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NivX;
-                        *(float *)(iVar14 + 8) = attrib4NivZ;
-                        *(float *)(iVar14 + 4) = attrib4NivY;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = attrib4NivZ;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib4NivY;
                       }
                       else if (attribBytes == '\x10') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NivX;
-                        *(float *)(iVar14 + 0xc) = attrib4NivW;
-                        *(float *)(iVar14 + 4) = attrib4NivY;
-                        *(float *)(iVar14 + 8) = attrib4NivZ;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = attrib4NivW;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib4NivY;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = attrib4NivZ;
                       }
                     }
                     goto LAB_0003ce40;
@@ -1371,24 +1368,24 @@ joined_r0x0003ca24:
                     attrib4bvY = 0.0;
                     attrib4bvW = 1.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(char *)(commandCursor + 2) ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4bvX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,
+                    attrib4bvX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(char *)((int)commandCursor + 9) ^ 0x80000000)
                                    - DOUBLE_00108d58);
-                    attrib4bvY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,
+                    attrib4bvY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(char *)((int)commandCursor + 10) ^ 0x80000000)
                                    - DOUBLE_00108d58);
-                    attrib4bvZ = fVar9;
+                    attrib4bvZ = convertedAttribZOrShortY;
                     intToDoubleLow = (int)*(char *)((int)commandCursor + 0xb) ^ 0x80000000;
-                    fVar10 = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
-                    attrib4bvW = fVar10;
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
+                    attrib4bvW = convertedAttribWOrZ;
                     if (attribBytes == '\x04') goto LAB_0003cdd0;
                     goto joined_r0x0003cddc;
                   case 0x1d:
@@ -1397,40 +1394,40 @@ joined_r0x0003ca24:
                     attrib4NbvY = 0.0;
                     attrib4NbvW = 1.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    iVar14 = vertexRecord + attribOffset;
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4NbvX = (float)((double)CONCAT44(0x43300000,
                                                          (int)*(char *)(commandCursor + 2) ^ 0x80000000) -
                                        DOUBLE_00108d58) * FLOAT_00108e60 + FLOAT_00108e64;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(char *)((int)commandCursor + 9) ^ 0x80000000)
                                    - DOUBLE_00108d58) * FLOAT_00108e60 + FLOAT_00108e64;
-                    attrib4NbvY = fVar9;
-                    fVar10 = (float)((double)CONCAT44(0x43300000,
+                    attrib4NbvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,
                                                       (int)*(char *)((int)commandCursor + 10) ^ 0x80000000
                                                      ) - DOUBLE_00108d58) * FLOAT_00108e60 +
                              FLOAT_00108e64;
-                    attrib4NbvZ = fVar10;
+                    attrib4NbvZ = convertedAttribWOrZ;
                     intToDoubleLow = (int)*(char *)((int)commandCursor + 0xb) ^ 0x80000000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) *
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) *
                             FLOAT_00108e60 + FLOAT_00108e64;
-                    attrib4NbvW = fVar8;
+                    attrib4NbvW = convertedAttribXOrW;
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + attribOffset) = attrib4NbvX;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NbvX;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
                         goto LAB_0003d028;
                       }
                       if (attribBytes == '\f') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NbvX;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
                         goto LAB_0003d048;
                       }
                       if (attribBytes == '\x10') {
-                        *(float *)(vertexRecord + attribOffset) = attrib4NbvX;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
                         goto LAB_0003d070;
                       }
                     }
@@ -1441,24 +1438,24 @@ joined_r0x0003ca24:
                     attrib4usvX = 0.0;
                     attrib4usvY = 0.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
-                    fVar6 = GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0;
-                    attrib4usvX = fVar6;
-                    fVar9 = GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0;
-                    attrib4usvY = fVar9;
-                    fVar10 = GH_U2F((unsigned int)((*(ushort *)(commandCursor + 3) | 0x4b000000))) - 8388608.0;
-                    attrib4usvZ = fVar10;
+                    convertedAttribYOrSingleX = GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0;
+                    attrib4usvX = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0;
+                    attrib4usvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = GH_U2F((unsigned int)((*(ushort *)(commandCursor + 3) | 0x4b000000))) - 8388608.0;
+                    attrib4usvZ = convertedAttribWOrZ;
                     uintToFloatScratch = GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 0xe) | 0x4b000000)));
-                    fVar8 = uintToFloatScratch - 8388608.0;
-                    attrib4usvW = fVar8;
+                    convertedAttribXOrW = uintToFloatScratch - 8388608.0;
+                    attrib4usvW = convertedAttribXOrW;
                     if (attribBytes != '\x04') goto joined_r0x0003c9e4;
 LAB_0003c8b8:
                     uintToFloatMagicB = 0x4b000000;
                     uintToFloatMagicA = 0x4b000000;
-                    *(float *)(vertexRecord + attribOffset) = fVar6;
+                    *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     break;
                   case 0x1f:
                     attrib4NusvZ = 0.0;
@@ -1466,27 +1463,27 @@ LAB_0003c8b8:
                     attrib4NusvX = 0.0;
                     attrib4NusvY = 0.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
-                    fVar6 = (GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
+                    convertedAttribYOrSingleX = (GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
                             FLOAT_00108e74;
-                    attrib4NusvX = fVar6;
-                    fVar9 = (GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0) *
+                    attrib4NusvX = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 10) | 0x4b000000))) - 8388608.0) *
                             FLOAT_00108e74;
-                    attrib4NusvY = fVar9;
-                    fVar10 = (GH_U2F((unsigned int)((*(ushort *)(commandCursor + 3) | 0x4b000000))) - 8388608.0) *
+                    attrib4NusvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = (GH_U2F((unsigned int)((*(ushort *)(commandCursor + 3) | 0x4b000000))) - 8388608.0) *
                              FLOAT_00108e74;
-                    attrib4NusvZ = fVar10;
+                    attrib4NusvZ = convertedAttribWOrZ;
                     uintToFloatScratch = GH_U2F((unsigned int)((*(ushort *)((int)commandCursor + 0xe) | 0x4b000000)));
                     attrib4NusvW = (uintToFloatScratch - 8388608.0) * FLOAT_00108e74;
-                    fVar8 = attrib4NusvW;
+                    convertedAttribXOrW = attrib4NusvW;
                     if (attribBytes != '\x04') goto joined_r0x0003c9e4;
 LAB_0003c9d8:
                     uintToFloatMagicB = 0x4b000000;
                     uintToFloatMagicA = 0x4b000000;
-                    *(float *)(vertexRecord + attribOffset) = fVar6;
+                    *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     break;
                   case 0x20:
                     attrib4uivZ = 0.0;
@@ -1495,17 +1492,17 @@ LAB_0003c9d8:
                     attrib4uivW = 1.0;
                     attribIndex = *operands;
                     attribBytes = attribSizes[attribIndex];
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70);
-                    attrib4uivX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70);
-                    attrib4uivY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70);
-                    attrib4uivZ = fVar9;
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70);
+                    attrib4uivX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70);
+                    attrib4uivY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70);
+                    attrib4uivZ = convertedAttribZOrShortY;
                     intToDoubleLow = commandCursor[5];
-                    fVar10 = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70);
-                    attrib4uivW = fVar10;
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70);
+                    attrib4uivW = convertedAttribWOrZ;
                     goto joined_r0x0003cdcc;
                   case 0x21:
                     attrib4NuivZ = 0.0;
@@ -1514,40 +1511,40 @@ LAB_0003c9d8:
                     attrib4NuivW = 1.0;
                     attribIndex = *operands;
                     attribBytes = attribSizes[attribIndex];
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70) *
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70) *
                             FLOAT_00108e6c;
-                    attrib4NuivX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70) *
+                    attrib4NuivX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70) *
                             FLOAT_00108e6c;
-                    attrib4NuivY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70) *
+                    attrib4NuivY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70) *
                             FLOAT_00108e6c;
-                    attrib4NuivZ = fVar9;
+                    attrib4NuivZ = convertedAttribZOrShortY;
                     intToDoubleLow = commandCursor[5];
-                    fVar10 = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70) *
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70) *
                              FLOAT_00108e6c;
-                    attrib4NuivW = fVar10;
+                    attrib4NuivW = convertedAttribWOrZ;
                     if (attribBytes != '\x04') goto joined_r0x0003cddc;
-                    *(float *)(vertexRecord + attribOffset) = fVar8;
+                    *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
                     goto LAB_0003ce40;
                   case 0x22:
                     attrib4fvZ = 0.0;
                     attrib4fvW = 1.0;
                     attrib4fvY = 0.0;
-                    fVar6 = GH_U2F((unsigned int)(commandCursor[2]));
+                    convertedAttribYOrSingleX = GH_U2F((unsigned int)(commandCursor[2]));
                     attribIndex = *operands;
-                    attrib4fvX = fVar6;
-                    fVar9 = GH_U2F((unsigned int)(commandCursor[3]));
+                    attrib4fvX = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = GH_U2F((unsigned int)(commandCursor[3]));
                     attribBytes = attribSizes[attribIndex];
-                    attrib4fvY = fVar9;
-                    fVar10 = GH_U2F((unsigned int)(commandCursor[4]));
-                    attribOffset = attribOffsets[attribIndex];
-                    attrib4fvZ = fVar10;
-                    fVar8 = GH_U2F((unsigned int)(commandCursor[5]));
-                    iVar14 = vertexRecord + attribOffset;
-                    attrib4fvW = fVar8;
+                    attrib4fvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = GH_U2F((unsigned int)(commandCursor[4]));
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attrib4fvZ = convertedAttribWOrZ;
+                    convertedAttribXOrW = GH_U2F((unsigned int)(commandCursor[5]));
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
+                    attrib4fvW = convertedAttribXOrW;
                     if (attribBytes == '\x04') goto LAB_0003ccbc;
                     if (attribBytes == '\b') goto LAB_0003d024;
                     if (attribBytes == '\f') goto LAB_0003d044;
@@ -1560,55 +1557,55 @@ joined_r0x0003d058:
                     attrib4svY = 0.0;
                     attrib4svW = 1.0;
                     attribIndex = *operands;
-                    attribOffset = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    fVar8 = (float)((double)CONCAT44(0x43300000,
+                    convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4svX = fVar8;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,
+                    attrib4svX = convertedAttribXOrW;
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)((int)commandCursor + 10) ^ 0x80000000
                                                     ) - DOUBLE_00108d58);
-                    attrib4svY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,
+                    attrib4svY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 3) ^ 0x80000000) -
                                    DOUBLE_00108d58);
-                    attrib4svZ = fVar9;
+                    attrib4svZ = convertedAttribZOrShortY;
                     intToDoubleLow = (int)*(short *)((int)commandCursor + 0xe) ^ 0x80000000;
-                    fVar10 = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
-                    attrib4svW = fVar10;
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
+                    attrib4svW = convertedAttribWOrZ;
 joined_r0x0003cdcc:
                     if (attribBytes == '\x04') {
 LAB_0003cdd0:
                       intToDoubleHigh = 0x43300000;
-                      *(float *)(vertexRecord + attribOffset) = fVar8;
+                      *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
                     }
                     else {
 joined_r0x0003cddc:
-                      iVar14 = vertexRecord + attribOffset;
+                      attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                       if (attribBytes == '\b') {
 LAB_0003cde8:
                         intToDoubleHigh = 0x43300000;
-                        *(float *)(vertexRecord + attribOffset) = fVar8;
-                        *(float *)(iVar14 + 4) = fVar6;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                       }
                       else if (attribBytes == '\f') {
 LAB_0003ce08:
                         intToDoubleHigh = 0x43300000;
-                        *(float *)(vertexRecord + attribOffset) = fVar8;
-                        *(float *)(iVar14 + 8) = fVar9;
-                        *(float *)(iVar14 + 4) = fVar6;
+                        *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribZOrShortY;
+                        *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                       }
                       else {
 joined_r0x0003ce1c:
                         intToDoubleHigh = 0x43300000;
                         if (attribBytes == '\x10') {
                           intToDoubleHigh = 0x43300000;
-                          *(float *)(vertexRecord + attribOffset) = fVar8;
-                          *(float *)(iVar14 + 0xc) = fVar10;
-                          *(float *)(iVar14 + 4) = fVar6;
-                          *(float *)(iVar14 + 8) = fVar9;
+                          *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
+                          *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = convertedAttribWOrZ;
+                          *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
+                          *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribZOrShortY;
                         }
                       }
                     }
@@ -1621,36 +1618,36 @@ LAB_0003ce40:
                     attrib4NsvY = 0.0;
                     attrib4NsvW = 1.0;
                     attribIndex = *operands;
-                    iVar14 = attribOffsets[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
                     attribBytes = attribSizes[attribIndex];
                     intToDoubleHigh = 0x43300000;
-                    iVar11 = vertexRecord + iVar14;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
                     attrib4NsvX = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70) *
                                FLOAT_00108e70 + FLOAT_00108e74;
-                    fVar6 = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70) *
+                    convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,commandCursor[3]) - DOUBLE_00108d70) *
                             FLOAT_00108e70 + FLOAT_00108e74;
-                    attrib4NsvY = fVar6;
-                    fVar9 = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70) *
+                    attrib4NsvY = convertedAttribYOrSingleX;
+                    convertedAttribZOrShortY = (float)((double)CONCAT44(0x43300000,commandCursor[4]) - DOUBLE_00108d70) *
                             FLOAT_00108e70 + FLOAT_00108e74;
-                    attrib4NsvZ = fVar9;
+                    attrib4NsvZ = convertedAttribZOrShortY;
                     intToDoubleLow = commandCursor[5];
-                    fVar10 = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70) *
+                    convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,commandCursor[5]) - DOUBLE_00108d70) *
                              FLOAT_00108e70 + FLOAT_00108e74;
-                    attrib4NsvW = fVar10;
+                    attrib4NsvW = convertedAttribWOrZ;
                     if (attribBytes == '\x04') {
-                      *(float *)(vertexRecord + iVar14) = attrib4NsvX;
+                      *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
                     }
                     else {
                       if (attribBytes == '\b') {
-                        *(float *)(vertexRecord + iVar14) = attrib4NsvX;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
                         goto LAB_0003cf38;
                       }
                       if (attribBytes == '\f') {
-                        *(float *)(vertexRecord + iVar14) = attrib4NsvX;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
                         goto LAB_0003cf58;
                       }
                       if (attribBytes == '\x10') {
-                        *(float *)(vertexRecord + iVar14) = attrib4NsvX;
+                        *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
                         goto LAB_0003cf80;
                       }
                     }
@@ -1663,65 +1660,65 @@ LAB_0003cf8c:
                     attrib4dvX = 0.0;
                     attrib4dvY = 0.0;
                     attribIndex = *operands;
-                    fVar6 = (float)*(double *)(commandCursor + 2);
+                    convertedAttribYOrSingleX = (float)*(double *)(commandCursor + 2);
                     attribBytes = attribSizes[attribIndex];
-                    attrib4dvX = fVar6;
-                    attribOffset = attribOffsets[attribIndex];
-                    fVar9 = (float)*(double *)(commandCursor + 4);
-                    iVar14 = vertexRecord + attribOffset;
-                    attrib4dvY = fVar9;
-                    fVar10 = (float)*(double *)(commandCursor + 6);
-                    attrib4dvZ = fVar10;
-                    fVar8 = (float)*(double *)(commandCursor + 8);
-                    attrib4dvW = fVar8;
+                    attrib4dvX = convertedAttribYOrSingleX;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    convertedAttribZOrShortY = (float)*(double *)(commandCursor + 4);
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
+                    attrib4dvY = convertedAttribZOrShortY;
+                    convertedAttribWOrZ = (float)*(double *)(commandCursor + 6);
+                    attrib4dvZ = convertedAttribWOrZ;
+                    convertedAttribXOrW = (float)*(double *)(commandCursor + 8);
+                    attrib4dvW = convertedAttribXOrW;
                     if (attribBytes == '\x04') goto LAB_0003d00c;
                     if (attribBytes == '\b') goto LAB_0003d024;
                     if (attribBytes != '\f') goto joined_r0x0003d058;
 LAB_0003d044:
-                    *(float *)(vertexRecord + attribOffset) = fVar6;
+                    *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
 LAB_0003d048:
-                    *(float *)(iVar14 + 8) = fVar10;
-                    *(float *)(iVar14 + 4) = fVar9;
+                    *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
+                    *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     break;
                   case 0x26:
-                    uVar31 = *operands;
-                    iVar11 = 0;
-                    if (0 < (int)uVar31) {
+                    operandCopyCount = *operands;
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0;
+                    if (0 < (int)operandCopyCount) {
                       do {
-                        copyIndexNext = iVar11 + 1;
-                        *(uint *)(vertexRecord + iVar11 * 4 + fixedAttribOffsets[4]) = commandCursor[iVar11 + 2];
-                        uVar31 = *operands;
-                        iVar11 = copyIndexNext;
-                      } while (copyIndexNext < (int)uVar31);
+                        attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
+                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4 + fixedAttribOffsets[4]) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 2];
+                        operandCopyCount = *operands;
+                        hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
+                      } while (attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes < (int)operandCopyCount);
                     }
-                    if ((int)uVar31 < (int)(uint)(attribSizes[0] >> 2)) {
-                      dstCursor = (undefined4 *)(vertexRecord + uVar31 * 4 + fixedAttribOffsets[4]);
+                    if ((int)operandCopyCount < (int)(uint)(attribSizes[0] >> 2)) {
+                      dstCursor = (undefined4 *)(vertexRecord + operandCopyCount * 4 + fixedAttribOffsets[4]);
                       do {
                         *dstCursor = 0;
-                        uVar31 = uVar31 + 1;
+                        operandCopyCount = operandCopyCount + 1;
                         dstCursor = dstCursor + 1;
-                      } while ((int)uVar31 < (int)(uint)(attribSizes[0] >> 2));
+                      } while ((int)operandCopyCount < (int)(uint)(attribSizes[0] >> 2));
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 0x27:
                     *(uint *)(vertexRecord + fixedAttribOffsets[2]) = *operands;
                     goto switchD_0003b6b4_caseD_0;
                   case 0x28:
-                    iVar11 = fixedAttribOffsets[3];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[3];
 LAB_0003d134:
-                    uVar31 = commandCursor[3];
-                    uVar30 = commandCursor[2];
-                    *(uint *)(vertexRecord + iVar11) = *operands;
-                    *(uint *)(vertexRecord + iVar11 + 8) = uVar31;
-                    *(uint *)(vertexRecord + iVar11 + 4) = uVar30;
+                    rawOperandWordD = commandCursor[3];
+                    rawOperandWordC = commandCursor[2];
+                    *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = *operands;
+                    *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = rawOperandWordD;
+                    *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = rawOperandWordC;
                     goto switchD_0003b6b4_caseD_0;
                   }
                   attribIndexIsZero = attribIndex == 0;
 LAB_0003d080:
                   if (attribIndexIsZero) {
-                    uVar30 = vertexIndex + 1;
-                    unaff_cr4 = ((int)uVar30 < (int)uVar7) << 3 | ((int)uVar7 < (int)uVar30) << 2 |
-                                (uVar30 == uVar7) << 1 | in_xer_so & 1;
+                    nextVertexIndexForCompare = vertexIndex + 1;
+                    incomingCr4 = ((int)nextVertexIndexForCompare < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndexForCompare) << 2 |
+                                (nextVertexIndexForCompare == vertexCountRemainderThenBatchVertexCount) << 1 | in_xer_so & 1;
 LAB_0003d09c:
                     _memcpy(vertexRecord + positionOffset + (uint)(*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0)),vertexRecord,positionOffset);
                     nextVertexIndex = vertexIndex + 1;
@@ -1734,7 +1731,7 @@ switchD_0003b6b4_caseD_0:
                     commandCursor = (uint *)((int)commandCursor + *(int *)(commandSizeTable + loopIndex * 4));
                   }
                   loopIndex = loopIndex + 1;
-                  if (!(bool)(unaff_cr4 >> 3)) break;
+                  if (!(bool)(incomingCr4 >> 3)) break;
                   positionSize = positionNormalColorFogSizes >> 0x18;
                   vertexIndex = nextVertexIndex;
                 } while( true );
@@ -1742,14 +1739,14 @@ switchD_0003b6b4_caseD_0:
               if (!(bool)((byte)(savedConditionBits >> 0x1d) & 1)) {
                 _memcpy(carryVertexCopy,vertexRecord,positionOffset);
               }
-              noVerticesLeft = (bool)((unaff_cr3 & 2) >> 1);
+              noVerticesLeft = (bool)((incomingCr3 & 2) >> 1);
             }
             commandFunc = (undefined *)*commandCursor;
             commandEntry = 0;
-            iVar11 = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
-            while ((iVar11 != 0 && (commandEntry = iVar11, commandFunc != *(undefined **)(iVar11 + 4)))) {
-              commandEntry = *(int *)(iVar11 + 0xc);
-              iVar11 = commandEntry;
+            hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
+            while ((hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining != 0 && (commandEntry = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining, commandFunc != *(undefined **)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4)))) {
+              commandEntry = *(int *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc);
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = commandEntry;
             }
             if ((commandFunc != PTR__glEnd_ListExec_0011212c) && (loopIndex < commandCount)) {
               srcCursor2 = (int *)(loopIndex * 4 + commandSizeTable);
@@ -1763,10 +1760,10 @@ switchD_0003b6b4_caseD_0:
                 }
                 commandFunc = (undefined *)*commandCursor;
                 commandEntry = 0;
-                iVar11 = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
-                while ((iVar11 != 0 && (commandEntry = iVar11, commandFunc != *(undefined **)(iVar11 + 4)))) {
-                  commandEntry = *(int *)(iVar11 + 0xc);
-                  iVar11 = commandEntry;
+                hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *(int *)(((uint)commandFunc & 0x7c) + _gleDisplayListFunctionHash);
+                while ((hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining != 0 && (commandEntry = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining, commandFunc != *(undefined **)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4)))) {
+                  commandEntry = *(int *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc);
+                  hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = commandEntry;
                 }
                 loopIndex = loopIndex + 1;
                 srcCursor2 = srcCursor2 + 1;
@@ -1796,20 +1793,20 @@ switchD_0003b6b4_caseD_0:
                   commandFunc = (undefined *)*commandCursor;
                 }
                 payloadBytes = *(int *)(loopIndex * 4 + commandSizeTable) - 4;
-                listRecord = _gleAddListItem(glContext,commandFunc,payloadBytes);
-                iVar11 = 0;
+                attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = _gleAddListItem(glContext,commandFunc,payloadBytes);
+                hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0;
                 for (payloadBytes = payloadBytes >> 2; payloadBytes != 0; payloadBytes = payloadBytes - 1) {
-                  *(uint *)(listRecord + iVar11 * 4) = commandCursor[iVar11 + 1];
-                  iVar11 = iVar11 + 1;
+                  *(uint *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1];
+                  hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
                 }
                 goto LAB_0003d534;
               }
               payloadBytes = *(int *)(loopIndex * 4 + commandSizeTable) - 4;
-              listRecord = _gleAddListItem(glContext,commandFunc,payloadBytes);
-              iVar11 = 0;
+              attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = _gleAddListItem(glContext,commandFunc,payloadBytes);
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0;
               for (payloadBytes = payloadBytes >> 2; payloadBytes != 0; payloadBytes = payloadBytes - 1) {
-                *(uint *)(listRecord + iVar11 * 4) = commandCursor[iVar11 + 1];
-                iVar11 = iVar11 + 1;
+                *(uint *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1];
+                hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
               }
               if (commandEntry != 0) {
                 isVariableLengthCommand = *(undefined **)(commandEntry + 4) == PTR__glWeightARB_ListExec_0011214c;
@@ -1817,24 +1814,24 @@ switchD_0003b6b4_caseD_0:
               }
               goto LAB_0003d5c4;
             }
-            iVar11 = 0x2c;
-            arrayDataBytes = commandCursor[7] * commandCursor[8];
-            if (varBytesRemaining < arrayDataBytes + 0x2c) {
-              iVar11 = 0x40;
+            hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x2c;
+            attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = commandCursor[7] * commandCursor[8];
+            if (varBytesRemaining < attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0x2c) {
+              hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x40;
               if (varBlockBase != (uint *)0x0) {
                 ((void (*)())_CloseCurrentVAR)(glContext,varRecordOffset,varRecordStart,&varBlockBase,&varBytesRemaining);
               }
               varListRecord = (int *)((int (*)())_gleAddListItemWithFree)(glContext,
                                           PTR__gleSetupAndDrawArraysOrElementsOutOfLine_ListExec_00112140
                                           ,0x10,PTR__gleOptimizedListFreeFunc_00110ccc,4);
-              varBytesRemaining = arrayDataBytes + 0x40;
+              varBytesRemaining = attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0x40;
               varRecordOffset = (int)varListRecord - *(int *)(glContext + 0x53e8);
               if (varBytesRemaining < 0x100001) {
                 varBytesRemaining = 0x100000;
                 vmBlockSize = 0x100000;
               }
               else {
-                vmBlockSize = (uint)(((unsigned char *)0x0000103f) + arrayDataBytes) & 0xfffff000;
+                vmBlockSize = (uint)(((unsigned char *)0x0000103f) + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) & 0xfffff000;
               }
               _vm_allocate(*(vm_map_t *)PTR_00112034,(vm_address_t *)&varBlockBase,vmBlockSize,1);
               *varListRecord = (int)varBlockBase;
@@ -1851,9 +1848,9 @@ switchD_0003b6b4_caseD_0:
               *listRecord2 = (int)listRecord2 + (-varRecordOffset - *(int *)(glContext + 0x53e8));
               listRecord2[1] = (int)varRecordStart - (int)varBlockBase;
             }
-            varBytesRemaining = varBytesRemaining - (arrayDataBytes + iVar11);
-            varWriteCursor = (uint *)((int)varWriteCursor + arrayDataBytes + iVar11);
-            _memcpy(varRecordStart,commandCursor + 6,arrayDataBytes + 0x2c);
+            varBytesRemaining = varBytesRemaining - (attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining);
+            varWriteCursor = (uint *)((int)varWriteCursor + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining);
+            _memcpy(varRecordStart,commandCursor + 6,attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0x2c);
             if ((commandEntry == 0) || (*(undefined **)(commandEntry + 4) != PTR__glWeightARB_ListExec_0011214c)
                ) {
               commandCursor = (uint *)((int)commandCursor + *(int *)(commandSizeTable + loopIndex * 4));
@@ -1885,7 +1882,7 @@ LAB_0003d5cc:
       else {
         removedObject = _gleRemoveHashObject(displayListHashTable,*(undefined4 *)(glContextPtr53e8 + 4));
         if ((removedObject != 0) &&
-           (iVar11 = *(int *)(removedObject + 8) + -1, *(int *)(removedObject + 8) = iVar11, iVar11 == 0)) {
+           (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *(int *)(removedObject + 8) + -1, *(int *)(removedObject + 8) = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining, hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == 0)) {
           if (*(int *)(removedObject + 0x14) != 0) {
             _free(*(int *)(removedObject + 0x14));
           }
@@ -4834,38 +4831,39 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   int remaining;
   int loopIndex;
   undefined4 glErrorCode;
-  bool bVar1;
+  bool rendererInfoByte79Zero;
   bool noStateChangePending;
   char rendererInfoByte79;
-  uint uVar3;
+  uint enabledArrayBitsShifted;
   int *srcCursor;
-  uint *puVar5;
-  undefined4 uVar6;
-  int iVar7;
+  uint *arrayTypeBytePtr;
+  undefined4 savedClientEnableState;
+  undefined4 vertexArrayFunc;
+  int dirtyWordValue;
   int framebufferObject;
   int *dstCursor;
   int *srcCursor2;
-  undefined4 in_r6;
-  uint in_r7;
-  undefined4 in_r8;
-  int iVar9;
+  undefined4 incomingR6;
+  uint incomingR7;
+  undefined4 incomingR8;
+  int vertexArrayRangeResult;
   int matrixChangeBits;
-  uint uVar10;
+  uint changeWord3ThenDispatchFlagsThenArrayTypeFlags;
   uint dispatchFlags;
   uint changeWord3;
   uint loopIndex3;
-  uint uVar12;
-  int *piVar13;
-  uint *puVar14;
-  uint *puVar15;
+  uint countThenRecordFlags;
+  int *drawMode;
+  uint *drawArrayState;
+  uint *drawRecord;
   int *changeWordCursor;
   int *pendingChangeWords;
-  double fparam_1;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
-  double extraout_f1_02;
-  double extraout_f1_03;
+  double forwardedFloatArg1ThenF1AfterCall;
+  double f1AfterCall;
+  double f1AfterCallUnreferenced;
+  double f1AfterCall2;
+  double f1AfterCall3;
+  double f1AfterCall4;
   double incomingFpr2;
   double incomingFpr3;
   double incomingFpr4;
@@ -4874,17 +4872,17 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   double incomingFpr7;
   double incomingFpr8;
   
-  puVar15 = (uint *)*recordedArgs;
-  puVar14 = puVar15 + 5;
-  piVar13 = (int *)puVar15[5];
-  uVar12 = puVar15[6];
-  if ((*puVar15 & 3) == 2) {
-    ((double (*)())_gleCreateDrawArraysOrElementsVertexObject)(glContext,puVar15);
+  drawRecord = (uint *)*recordedArgs;
+  drawArrayState = drawRecord + 5;
+  drawMode = (int *)drawRecord[5];
+  countThenRecordFlags = drawRecord[6];
+  if ((*drawRecord & 3) == 2) {
+    ((double (*)())_gleCreateDrawArraysOrElementsVertexObject)(glContext,drawRecord);
   }
   *(undefined4 *)(glContext + 0x5414) = *(undefined4 *)(glContext + 0x4a60);
-  uVar6 = _gleGetEnabled(glContext,0x851d);
-  *(char *)(glContext + 0x5411) = (char)uVar6;
-  ((int (*)())_gleSetCurrentVertexObject)(glContext,puVar15[1]);
+  savedClientEnableState = _gleGetEnabled(glContext,0x851d);
+  *(char *)(glContext + 0x5411) = (char)savedClientEnableState;
+  ((int (*)())_gleSetCurrentVertexObject)(glContext,drawRecord[1]);
   dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
   ((double (*)())_gleSetClientEnableFlag)(glContext,0x851d,1);
   if ((-1 < *(short *)(glContext + 0x4a10)) ||
@@ -4896,21 +4894,21 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
     glErrorCode = 0x502;
     goto LAB_0004472c;
   }
-  fparam_1 = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,puVar14);
+  forwardedFloatArg1ThenF1AfterCall = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,drawArrayState);
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1;
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) != '\0') {
     framebufferObject = *(int *)(glContext + 0x744c);
     pendingChangeWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,in_r6,in_r7,in_r8,matrixChangeBits,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
                  incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
-      fparam_1 = fparam_1;
+      forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
 LAB_000443dc:
@@ -4920,9 +4918,9 @@ LAB_000443dc:
       loopIndex = 0;
       srcCursor = (int *)(glContext + 0x324);
       do {
-        iVar7 = *srcCursor;
+        dirtyWordValue = *srcCursor;
         srcCursor = srcCursor + 1;
-        if (iVar7 != 0) {
+        if (dirtyWordValue != 0) {
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
           break;
         }
@@ -4932,23 +4930,23 @@ LAB_000443dc:
       if ((changeWord3 & 0x15555) != 0) {
         if (*(char *)(glContext + 0x2e54) != '\0') {
           dstCursor = (int *)0x0;
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
+          forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
         }
         if (*(char *)(glContext + 0x3094) != '\0') {
           dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
+          forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
         goto LAB_000443dc;
       }
     }
-    bVar1 = rendererInfoByte79 == '\0';
-    if (bVar1) {
+    rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+    if (rendererInfoByte79Zero) {
       changeWord3 = changeWord3 & 0x17000000;
     }
     else {
       changeWord3 = changeWord3 & 0x17ffffff;
     }
-    if (bVar1) {
+    if (rendererInfoByte79Zero) {
       noStateChangePending = ((*pendingChangeWords == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
@@ -4959,7 +4957,7 @@ LAB_000443dc:
     }
     if (noStateChangePending) goto LAB_000444f0;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
-      fparam_1 = (double)_gleSwitchToNonRevertRenderer(glContext);
+      forwardedFloatArg1ThenF1AfterCall = (double)_gleSwitchToNonRevertRenderer(glContext);
 LAB_000444d4:
       remaining = 0x13;
       dstCursor = pendingChangeWords;
@@ -4974,13 +4972,13 @@ LAB_000444d4:
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
-       (fparam_1 = extraout_f1_01, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
+       (forwardedFloatArg1ThenF1AfterCall = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
     goto LAB_000444d4;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
-    fparam_1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
+    forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
     if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000444d4;
 LAB_0004471c:
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -4993,28 +4991,28 @@ LAB_0004472c:
   }
 LAB_000444f0:
   if (*(char *)(glContext + 0x7580) != '\0') {
-    in_r6 = 0;
-    in_r8 = 0x14ff;
-    dstCursor = piVar13;
-    in_r7 = uVar12;
-    iVar9 = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,piVar13,0,uVar12,0x14ff,0);
-    fparam_1 = extraout_f1_02;
-    if (iVar9 != 0) {
-      uVar12 = *puVar15;
+    incomingR6 = 0;
+    incomingR8 = 0x14ff;
+    dstCursor = drawMode;
+    incomingR7 = countThenRecordFlags;
+    vertexArrayRangeResult = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,drawMode,0,countThenRecordFlags,0x14ff,0);
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall3;
+    if (vertexArrayRangeResult != 0) {
+      countThenRecordFlags = *drawRecord;
       goto LAB_00044808;
     }
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1_03;
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall4;
   }
   if (*(char *)(glContext + 0x4691) != '\0') {
     framebufferObject = *(int *)(glContext + 0x744c);
     changeWordCursor = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,in_r6,in_r7,in_r8,matrixChangeBits,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
                  incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
@@ -5026,9 +5024,9 @@ LAB_00044630:
       loopIndex2 = 0;
       srcCursor2 = (int *)(glContext + 0x324);
       do {
-        iVar7 = *srcCursor2;
+        dirtyWordValue = *srcCursor2;
         srcCursor2 = srcCursor2 + 1;
-        if (iVar7 != 0) {
+        if (dirtyWordValue != 0) {
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
           break;
         }
@@ -5045,14 +5043,14 @@ LAB_00044630:
         goto LAB_00044630;
       }
     }
-    bVar1 = rendererInfoByte79 == '\0';
-    if (bVar1) {
+    rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+    if (rendererInfoByte79Zero) {
       changeWord3 = changeWord3 & 0x17000000;
     }
     else {
       changeWord3 = changeWord3 & 0x17ffffff;
     }
-    if (bVar1) {
+    if (rendererInfoByte79Zero) {
       noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
@@ -5087,37 +5085,37 @@ LAB_00044630:
       } while (remaining2 != 0);
     }
   }
-  uVar10 = 0;
+  changeWord3ThenDispatchFlagsThenArrayTypeFlags = 0;
   if (*(char *)(glContext + 0x7580) == '\0') {
     loopIndex3 = 0;
-    puVar5 = puVar15 + 10;
+    arrayTypeBytePtr = drawRecord + 10;
     do {
-      uVar3 = *(uint *)(glContext + 0x514c) >> (loopIndex3 & 0x3f);
-      if ((uVar3 & 1) == 0) {
-        if (uVar3 == 0) break;
+      enabledArrayBitsShifted = *(uint *)(glContext + 0x514c) >> (loopIndex3 & 0x3f);
+      if ((enabledArrayBitsShifted & 1) == 0) {
+        if (enabledArrayBitsShifted == 0) break;
       }
-      else if (*(char *)puVar5 == '\x10') {
-        uVar10 = 3;
+      else if (*(char *)arrayTypeBytePtr == '\x10') {
+        changeWord3ThenDispatchFlagsThenArrayTypeFlags = 3;
       }
-      else if (*(char *)puVar5 == '\f') {
-        uVar10 = uVar10 | 1;
+      else if (*(char *)arrayTypeBytePtr == '\f') {
+        changeWord3ThenDispatchFlagsThenArrayTypeFlags = changeWord3ThenDispatchFlagsThenArrayTypeFlags | 1;
       }
       loopIndex3 = loopIndex3 + 1;
-      puVar5 = (uint *)((int)puVar5 + 1);
+      arrayTypeBytePtr = (uint *)((int)arrayTypeBytePtr + 1);
     } while( true );
   }
-  *(uint **)(glContext + 0x48ec) = puVar14;
-  *(uint **)(glContext + 0x48f0) = puVar15 + 0x10;
-  uVar6 = _gleGetVertexArrayFunc(glContext);
+  *(uint **)(glContext + 0x48ec) = drawArrayState;
+  *(uint **)(glContext + 0x48f0) = drawRecord + 0x10;
+  vertexArrayFunc = _gleGetVertexArrayFunc(glContext);
   _gleDrawArraysOrElements_Core
-            (glContext,piVar13,0,uVar12,uVar10,-(uint)*(byte *)((int)puVar15 + 0x22) >> 0x1f,0,uVar6);
+            (glContext,drawMode,0,countThenRecordFlags,changeWord3ThenDispatchFlagsThenArrayTypeFlags,-(uint)*(byte *)((int)drawRecord + 0x22) >> 0x1f,0,vertexArrayFunc);
   *(undefined4 *)(glContext + 0x48ec) = 0;
-  uVar12 = *puVar15;
+  countThenRecordFlags = *drawRecord;
 LAB_00044808:
-  if ((uVar12 & 4) == 0) {
+  if ((countThenRecordFlags & 4) == 0) {
     return 0x10;
   }
-  ((void (*)())_gleDrawArraysSyncState)(glContext,puVar14);
+  ((void (*)())_gleDrawArraysSyncState)(glContext,drawArrayState);
   return 0x10;
 }
 
@@ -5181,9 +5179,9 @@ double _gleCreateDrawArraysOrElementsVertexObject(glContext, drawVertexDescripto
 }
 
 /* _gleFlushPluginVertexArray @ 0x44964 (212 bytes) */
-void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4)
+void _gleFlushPluginVertexArray(glContext, pluginVertexArrayThenHandleCursor, forwardedArg3, forwardedArg4)
   int glContext;
-  undefined4 *param_2;
+  undefined4 *pluginVertexArrayThenHandleCursor;
   undefined4 forwardedArg3;
   undefined4 forwardedArg4;
 {
@@ -5191,7 +5189,7 @@ void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4
   undefined4 *rendererContext;
   int callbackResult;
   undefined4 rendererVertexArrayHandle;
-  undefined4 uVar5;
+  undefined4 noPriorRendererReturnedOne;
   int rendererBase;
   uint loopIndex;
   uint pendingDirtyWord0;
@@ -5199,27 +5197,27 @@ void _gleFlushPluginVertexArray(glContext, param_2, forwardedArg3, forwardedArg4
   undefined4 *cursor;
   
   rendererBase = glContext + 0x10000;
-  pendingDirtyWord0 = param_2[0xd0];
-  pendingDirtyWord1 = param_2[0xd1];
-  param_2[0xd0] = 0;
-  param_2[0xd1] = 0;
-  uVar5 = 1;
+  pendingDirtyWord0 = pluginVertexArrayThenHandleCursor[0xd0];
+  pendingDirtyWord1 = pluginVertexArrayThenHandleCursor[0xd1];
+  pluginVertexArrayThenHandleCursor[0xd0] = 0;
+  pluginVertexArrayThenHandleCursor[0xd1] = 0;
+  noPriorRendererReturnedOne = 1;
   loopIndex = 0;
-  cursor = param_2 + 0x114;
+  cursor = pluginVertexArrayThenHandleCursor + 0x114;
   while( true ) {
     cursor[1] = cursor[1] | pendingDirtyWord0;
     cursor[2] = cursor[2] | pendingDirtyWord1;
     cursor = cursor + 0x23;
     rendererFuncs = (int *)(rendererBase + -0x777c);
     loopIndex = loopIndex + 1;
-    rendererVertexArrayHandle = *param_2;
-    param_2 = param_2 + 1;
+    rendererVertexArrayHandle = *pluginVertexArrayThenHandleCursor;
+    pluginVertexArrayThenHandleCursor = pluginVertexArrayThenHandleCursor + 1;
     rendererContext = (undefined4 *)(rendererBase + -0x7a54);
     rendererBase = rendererBase + 0x2e0;
-    callbackResult = (**(code **)(*rendererFuncs + 0x1ac))(*rendererContext,rendererVertexArrayHandle,forwardedArg3,forwardedArg4,uVar5);
+    callbackResult = (**(code **)(*rendererFuncs + 0x1ac))(*rendererContext,rendererVertexArrayHandle,forwardedArg3,forwardedArg4,noPriorRendererReturnedOne);
     if (loopIndex == *(byte *)(glContext + 0x85a4)) break;
     if (callbackResult == 1) {
-      uVar5 = 0;
+      noPriorRendererReturnedOne = 0;
     }
   }
   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x100000;

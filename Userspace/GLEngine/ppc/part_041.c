@@ -144,113 +144,111 @@ void _gleTransformNormalBlend(int glContext,uint vertexArrayThenCursor,int verte
 int _gleBuildNormalTransformFuncAV_body(glContext)
   int glContext;
 {
-  uint uVar1;
-  int iVar2;
+  uint matrixIdentifier;
+  int funcCacheElem;
   int chunkWordCount2;
   int chunkWordCount3;
-  undefined *puVar5;
-  undefined *codeChunk;
-  undefined4 uVar6;
-  undefined4 *puVar7;
-  uint uVar8;
-  undefined4 *puVar9;
-  int iVar10;
-  int chunkWordCount;
-  undefined4 *puVar11;
-  int *piVar12;
-  int *piVar13;
+  undefined *pushInstructionsFuncSlotThenCodeChunk;
+  undefined4 loopBackBranchInstruction;
+  undefined4 *codeCursorAfterMatrixLoad;
+  uint normalizeEnabled;
+  undefined4 *codeWriteCursor;
+  int matrixClassKeyThenChunkWordCountThenInstructionCount;
+  undefined4 *loopBackBranchSlot;
+  int *funcCacheListHead;
+  int *funcCacheCursorThenResultFunc;
   
-  piVar13 = (int *)PTR__gleTransformNormalBlend_00110a04;
+  funcCacheCursorThenResultFunc = (int *)PTR__gleTransformNormalBlend_00110a04;
   if (*(char *)(glContext + 0x4661) == '\0') {
-    uVar1 = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x22c0);
-    *(uint *)(glContext + 0x509c) = uVar1;
-    uVar8 = (uint)*(byte *)(glContext + 0x280d);
-    if ((uVar1 & 0x3cccf000) == 0x3cccf000) {
-      iVar10 = 0x3fcff3ff;
-      if ((uVar1 & 0xfcfcfc00) == 0xbcecf800) {
-        iVar10 = -0x40100401;
+    matrixIdentifier = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x22c0);
+    *(uint *)(glContext + 0x509c) = matrixIdentifier;
+    normalizeEnabled = (uint)*(byte *)(glContext + 0x280d);
+    if ((matrixIdentifier & 0x3cccf000) == 0x3cccf000) {
+      matrixClassKeyThenChunkWordCountThenInstructionCount = 0x3fcff3ff;
+      if ((matrixIdentifier & 0xfcfcfc00) == 0xbcecf800) {
+        matrixClassKeyThenChunkWordCountThenInstructionCount = -0x40100401;
       }
     }
     else {
-      iVar10 = 0x30303ff;
+      matrixClassKeyThenChunkWordCountThenInstructionCount = 0x30303ff;
     }
-    piVar12 = *(int **)(glContext + 0x50a0);
-    piVar13 = piVar12;
+    funcCacheListHead = *(int **)(glContext + 0x50a0);
+    funcCacheCursorThenResultFunc = funcCacheListHead;
     do {
-      if (iVar10 == piVar13[2] && uVar8 == piVar13[3]) {
-        if (piVar13 != piVar12) {
-          _gleMoveFuncCacheElem(piVar12,piVar13);
-          *(int **)(glContext + 0x50a0) = piVar13;
+      if (matrixClassKeyThenChunkWordCountThenInstructionCount == funcCacheCursorThenResultFunc[2] && normalizeEnabled == funcCacheCursorThenResultFunc[3]) {
+        if (funcCacheCursorThenResultFunc != funcCacheListHead) {
+          _gleMoveFuncCacheElem(funcCacheListHead,funcCacheCursorThenResultFunc);
+          *(int **)(glContext + 0x50a0) = funcCacheCursorThenResultFunc;
         }
-        return piVar13 + 8;
+        return funcCacheCursorThenResultFunc + 8;
       }
-      piVar13 = (int *)*piVar13;
-    } while (piVar13 != piVar12);
-    iVar2 = _gleCreateFuncCacheElem(piVar13,0x78);
-    piVar13 = (int *)PTR__gleRTCNoop_00112058;
-    if (iVar2 != 0) {
-      *(int *)(iVar2 + 8) = iVar10;
-      *(uint *)(iVar2 + 0xc) = uVar8;
+      funcCacheCursorThenResultFunc = (int *)*funcCacheCursorThenResultFunc;
+    } while (funcCacheCursorThenResultFunc != funcCacheListHead);
+    funcCacheElem = _gleCreateFuncCacheElem(funcCacheCursorThenResultFunc,0x78);
+    funcCacheCursorThenResultFunc = (int *)PTR__gleRTCNoop_00112058;
+    if (funcCacheElem != 0) {
+      *(int *)(funcCacheElem + 8) = matrixClassKeyThenChunkWordCountThenInstructionCount;
+      *(uint *)(funcCacheElem + 0xc) = normalizeEnabled;
       if (*(short *)(glContext + 0x50a6) == *(short *)(glContext + 0x50a4)) {
-        _gleDeleteFuncCacheElem(*(undefined4 *)(iVar2 + 4));
+        _gleDeleteFuncCacheElem(*(undefined4 *)(funcCacheElem + 4));
       }
       else {
         *(short *)(glContext + 0x50a6) = *(short *)(glContext + 0x50a6) + 1;
       }
-      puVar9 = (undefined4 *)(iVar2 + 0x20);
-      if ((uVar8 != 0) || (iVar10 != -0x40100401)) {
-        chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c5280)(&_glePrologAVRTC_10f4e8,puVar9);
-        puVar7 = puVar9 + chunkWordCount2;
-        if (iVar10 != -0x40100401) {
-          chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixPtrRTC_10f4cc,puVar7);
-          chunkWordCount3 = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixVectorsRTC_10f540,puVar7 + chunkWordCount2);
-          puVar7 = puVar7 + chunkWordCount2 + chunkWordCount3;
+      codeWriteCursor = (undefined4 *)(funcCacheElem + 0x20);
+      if ((normalizeEnabled != 0) || (matrixClassKeyThenChunkWordCountThenInstructionCount != -0x40100401)) {
+        chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c5280)(&_glePrologAVRTC_10f4e8,codeWriteCursor);
+        codeCursorAfterMatrixLoad = codeWriteCursor + chunkWordCount2;
+        if (matrixClassKeyThenChunkWordCountThenInstructionCount != -0x40100401) {
+          chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixPtrRTC_10f4cc,codeCursorAfterMatrixLoad);
+          chunkWordCount3 = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixVectorsRTC_10f540,codeCursorAfterMatrixLoad + chunkWordCount2);
+          codeCursorAfterMatrixLoad = codeCursorAfterMatrixLoad + chunkWordCount2 + chunkWordCount3;
         }
-        if (iVar10 == 0x30303ff) {
-          chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,puVar7);
-          puVar9 = puVar7 + chunkWordCount;
-          codeChunk = &_gleFullMatrixMultRTC_10f564;
+        if (matrixClassKeyThenChunkWordCountThenInstructionCount == 0x30303ff) {
+          matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,codeCursorAfterMatrixLoad);
+          codeWriteCursor = codeCursorAfterMatrixLoad + matrixClassKeyThenChunkWordCountThenInstructionCount;
+          pushInstructionsFuncSlotThenCodeChunk = &_gleFullMatrixMultRTC_10f564;
         }
-        else if (iVar10 == 0x3fcff3ff) {
-          chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleDiagMatrixSetupRTC_10f598,puVar7);
-          puVar7 = puVar7 + chunkWordCount;
-          chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,puVar7);
-          puVar9 = puVar7 + chunkWordCount;
-          codeChunk = &_gleDiagMatrixMultRTC_10f5ac;
+        else if (matrixClassKeyThenChunkWordCountThenInstructionCount == 0x3fcff3ff) {
+          matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleDiagMatrixSetupRTC_10f598,codeCursorAfterMatrixLoad);
+          codeCursorAfterMatrixLoad = codeCursorAfterMatrixLoad + matrixClassKeyThenChunkWordCountThenInstructionCount;
+          matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,codeCursorAfterMatrixLoad);
+          codeWriteCursor = codeCursorAfterMatrixLoad + matrixClassKeyThenChunkWordCountThenInstructionCount;
+          pushInstructionsFuncSlotThenCodeChunk = &_gleDiagMatrixMultRTC_10f5ac;
         }
         else {
-          chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,puVar7);
-          puVar9 = puVar7 + chunkWordCount;
-          codeChunk = &_gleIdentityMatrixMultRTC_10f5b8;
+          matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadVectorsRTC_10f5c4,codeCursorAfterMatrixLoad);
+          codeWriteCursor = codeCursorAfterMatrixLoad + matrixClassKeyThenChunkWordCountThenInstructionCount;
+          pushInstructionsFuncSlotThenCodeChunk = &_gleIdentityMatrixMultRTC_10f5b8;
         }
-        chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(codeChunk,puVar9);
-        puVar9 = puVar9 + chunkWordCount;
-        if (uVar8 != 0) {
-          chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleNormalizeAVRTC,puVar9);
-          puVar9 = puVar9 + chunkWordCount;
+        matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(pushInstructionsFuncSlotThenCodeChunk,codeWriteCursor);
+        codeWriteCursor = codeWriteCursor + matrixClassKeyThenChunkWordCountThenInstructionCount;
+        if (normalizeEnabled != 0) {
+          matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleNormalizeAVRTC,codeWriteCursor);
+          codeWriteCursor = codeWriteCursor + matrixClassKeyThenChunkWordCountThenInstructionCount;
         }
-        chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleStoreVectorsRTC_10f5d0,puVar9);
-        puVar9 = puVar9 + chunkWordCount;
-        chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleEpilogAVRTC_10f534,puVar9);
-        puVar11 = puVar9 + -1;
-        puVar9 = puVar9 + chunkWordCount;
-        uVar6 = ((int (*)())_gleRTCBuildABranch_c5274)(*puVar11,(int)puVar7 - (int)puVar11 >> 2);
-        *puVar11 = uVar6;
+        matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleStoreVectorsRTC_10f5d0,codeWriteCursor);
+        codeWriteCursor = codeWriteCursor + matrixClassKeyThenChunkWordCountThenInstructionCount;
+        matrixClassKeyThenChunkWordCountThenInstructionCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleEpilogAVRTC_10f534,codeWriteCursor);
+        loopBackBranchSlot = codeWriteCursor + -1;
+        codeWriteCursor = codeWriteCursor + matrixClassKeyThenChunkWordCountThenInstructionCount;
+        loopBackBranchInstruction = ((int (*)())_gleRTCBuildABranch_c5274)(*loopBackBranchSlot,(int)codeCursorAfterMatrixLoad - (int)loopBackBranchSlot >> 2);
+        *loopBackBranchSlot = loopBackBranchInstruction;
       }
-      iVar10 = (int)puVar9 + (-0x1c - iVar2) >> 2;
-      *puVar9 = 0x4e800020;
-      if (0x78 < iVar10) {
+      matrixClassKeyThenChunkWordCountThenInstructionCount = (int)codeWriteCursor + (-0x1c - funcCacheElem) >> 2;
+      *codeWriteCursor = 0x4e800020;
+      if (0x78 < matrixClassKeyThenChunkWordCountThenInstructionCount) {
                     
         _exit(1);
       }
-      iVar2 = _gleShrinkFuncCacheElem(iVar2,iVar10);
-      puVar5 = PTR__glePushInstructions_00112054;
-      *(int *)(glContext + 0x50a0) = iVar2;
-      (**(code **)puVar5)(iVar10,(int *)(iVar2 + 0x20));
-      piVar13 = (int *)(iVar2 + 0x20);
+      funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,matrixClassKeyThenChunkWordCountThenInstructionCount);
+      pushInstructionsFuncSlotThenCodeChunk = PTR__glePushInstructions_00112054;
+      *(int *)(glContext + 0x50a0) = funcCacheElem;
+      (**(code **)pushInstructionsFuncSlotThenCodeChunk)(matrixClassKeyThenChunkWordCountThenInstructionCount,(int *)(funcCacheElem + 0x20));
+      funcCacheCursorThenResultFunc = (int *)(funcCacheElem + 0x20);
     }
   }
-  return piVar13;
+  return funcCacheCursorThenResultFunc;
 }
 
 /* _gleBuildNormalTransformFuncNO_body @ 0xc5840 (1424 bytes) */
@@ -3612,7 +3610,7 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   int typeThenTextureType;
   int pixels;
 {
-  bool bVar1;
+  bool rendererInfoByte79ZeroThenStateClean;
   float zoomXSignF;
   float nextTileXOffsetF;
   float zoomYSignF;
@@ -3621,7 +3619,7 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   float quadX1;
   float nextTileDestY;
   float quadY1;
-  char cVar8;
+  char rendererInfoByte79;
   float rasterPosY;
   int slotOffset;
   int glContextPlus10000Copy2;
@@ -3630,35 +3628,35 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   int *dirtyFlagWords3;
   uint texUnitCount;
   uint imageHeight;
-  int iVar15;
+  int texUnitStateThenFormatThenFilterWidthThenPixelBytes;
   int tileQuadHeightInt;
   int tileHeightInt;
-  int *piVar16;
+  int *texUnitFuncTablePtr;
   int *textureLevel;
   int *texUnitStateCursor;
   int *dirtyFlagWordsCursor;
   int textureType;
-  undefined4 a1;
-  undefined4 a1_00;
-  undefined4 a1_01;
-  undefined4 a1_02;
+  undefined4 staleR4ForQuadVertex1;
+  undefined4 staleR4ForQuadVertex2;
+  undefined4 staleR4ForQuadVertex3;
+  undefined4 staleR4ForQuadVertex4;
   undefined4 textureInternalFormat;
-  int iVar20;
+  int typeThenFilterHeightThenZero;
   int drawTexture;
-  int iVar21;
+  int pixelsThenVertexEndPtr;
   int slotOffset3;
   int remaining;
   int loopIndex;
   int matrixFuncDirty;
   undefined2 levelHeight;
-  undefined4 *puVar22;
+  undefined4 *texUnitArgPtrThenStateCopyCursor;
   int transferState;
   uint tileXCounter;
   int sourceFormat;
   uint tileYCounter;
   uint *drawPixelsShare;
-  int iVar29;
-  int glContextPlus10000Copy3;
+  int framebufferObjectThenGlContextPlus10000Copy3;
+  int framebufferObjectThenGlContextPlus10000Copy3;
   int dirtyWordValue;
   uint imageWidth;
   uint loopIndex2;
@@ -3671,20 +3669,20 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   uint dispatchFlags;
   float zoomXSign;
   float doubleZero;
-  double dVar33;
+  double forwardedFloatArg4;
   double tileRowBytesD;
   double forwardedFpr1;
   double f1AfterCall;
-  double extraout_f1_00;
+  double f1AfterCallUnreferenced;
   double f1AfterCall2;
-  double dVar34;
+  double minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3;
   double incomingFpr5;
   double incomingFpr6;
   double incomingFpr7;
   double incomingFpr8;
   float tileXOffsetF;
   float tileHeight;
-  float dVar36;
+  float scaledTileHeight;
   float tileYOffsetF;
   double absZoomX;
   double rasterPosYDouble;
@@ -3771,9 +3769,9 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   if (texUnitCount != 0) {
     texUnitStateCursor = (int *)(glContext + 0x3534);
     do {
-      iVar15 = *texUnitStateCursor;
+      texUnitStateThenFormatThenFilterWidthThenPixelBytes = *texUnitStateCursor;
       texUnitStateCursor = texUnitStateCursor + 0x1f;
-      if (iVar15 != 0) {
+      if (texUnitStateThenFormatThenFilterWidthThenPixelBytes != 0) {
         return 0;
       }
       loopIndex2 = loopIndex2 + 1;
@@ -3782,9 +3780,9 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   if (format - 0x1901U < 2) {
     return 0;
   }
-  iVar15 = format;
-  iVar20 = typeThenTextureType;
-  iVar21 = pixels;
+  texUnitStateThenFormatThenFilterWidthThenPixelBytes = format;
+  typeThenFilterHeightThenZero = typeThenTextureType;
+  pixelsThenVertexEndPtr = pixels;
   sourcePixels = pixels;
   textureType = ((int (*)())_gleDrawPixelsFastPickTextureType)(typeThenTextureType);
   imageWidth = width;
@@ -3794,31 +3792,31 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   goto LAB_000ca704;
   if (((*(uint *)(glContext + 0x3410) & 2) == 0) || (*(short *)(glContext + 0x3308) != -0x7fea)) {
     if (((*(uint *)(glContext + 0x3410) & 4) != 0) && (*(short *)(glContext + 0x3348) == -0x7fea)) {
-      iVar20 = *(int *)(glContext + 0x3354);
-      iVar15 = *(int *)(glContext + 0x3350);
+      typeThenFilterHeightThenZero = *(int *)(glContext + 0x3354);
+      texUnitStateThenFormatThenFilterWidthThenPixelBytes = *(int *)(glContext + 0x3350);
       goto LAB_000ca634;
     }
   }
   else {
-    iVar20 = *(int *)(glContext + 0x3314);
-    iVar15 = *(int *)(glContext + 0x3310);
+    typeThenFilterHeightThenZero = *(int *)(glContext + 0x3314);
+    texUnitStateThenFormatThenFilterWidthThenPixelBytes = *(int *)(glContext + 0x3310);
 LAB_000ca634:
-    imageHeight = (height - iVar20) + 1;
-    imageWidth = (width - iVar15) + 1;
+    imageHeight = (height - typeThenFilterHeightThenZero) + 1;
+    imageWidth = (width - texUnitStateThenFormatThenFilterWidthThenPixelBytes) + 1;
   }
-  iVar15 = _glePixelBytes(0x80e1,textureType);
-  convertedPixels = _gleVecAlloc(iVar15 * imageWidth * imageHeight);
-  iVar15 = _glePixelBytes(0x80e1,textureType);
+  texUnitStateThenFormatThenFilterWidthThenPixelBytes = _glePixelBytes(0x80e1,textureType);
+  convertedPixels = _gleVecAlloc(texUnitStateThenFormatThenFilterWidthThenPixelBytes * imageWidth * imageHeight);
+  texUnitStateThenFormatThenFilterWidthThenPixelBytes = _glePixelBytes(0x80e1,textureType);
   sourceFormat = 0x80e1;
   transferState = 0;
-  ((void (*)())_CopySourceSubImageToTexture)(glContext,width,height,format,typeThenTextureType,pixels,width,height,imageWidth * iVar15,0x80e1,
+  ((void (*)())_CopySourceSubImageToTexture)(glContext,width,height,format,typeThenTextureType,pixels,width,height,imageWidth * texUnitStateThenFormatThenFilterWidthThenPixelBytes,0x80e1,
              textureType,convertedPixels,0,0,incomingStackWord_fffffd90,incomingStackWord_fffffd94,incomingStackWord_fffffd98,
              incomingStackWord_fffffd9c,glContext + 0x31cc,1,(double)FLOAT_00108e50,(double)FLOAT_00108e50,
              (double)zoomXSign,zoomYSign);
   sourcePixels = convertedPixels;
-  iVar15 = format;
-  iVar20 = typeThenTextureType;
-  iVar21 = pixels;
+  texUnitStateThenFormatThenFilterWidthThenPixelBytes = format;
+  typeThenFilterHeightThenZero = typeThenTextureType;
+  pixelsThenVertexEndPtr = pixels;
   typeThenTextureType = textureType;
 LAB_000ca704:
   drawPixelsShare = (uint *)(glContext + 0x7488);
@@ -3906,8 +3904,8 @@ LAB_000ca704:
             tileHeight = (double)(float)((double)CONCAT44(0x43300000,intToDoubleLow1) - intToDoubleBias2);
             nextTileYOffsetF = (tileYOffsetF + tileHeight);
           }
-          dVar36 = (double)(float)((double)tileHeight * absZoomY);
-          nextTileDestY = (float)((double)dVar36 * zoomYSign + (double)tileDestY);
+          scaledTileHeight = (double)(float)((double)tileHeight * absZoomY);
+          nextTileDestY = (float)((double)scaledTileHeight * zoomYSign + (double)tileDestY);
           intToDoubleLow3 = ((int (*)())_pixelCenters)((double)tileDestY,(double)nextTileDestY,zoomY);
           glContextPlus10000Copy2 = glContextPlus10000Copy;
           intToDoubleHigh3 = 0x43300000;
@@ -3916,25 +3914,25 @@ LAB_000ca704:
           quadY1 = (float)((double)(float)((double)CONCAT44(0x43300000,intToDoubleLow3) - intToDoubleBias2) *
                           zoomYSign + (double)quadY0);
           if (!((double)tileWidth < (double)FLOAT_00108e54)) {
-            dVar34 = (double)dVar36;
-            if ((double)tileHeight < (double)dVar36) {
-              dVar34 = (double)tileHeight;
+            minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)scaledTileHeight;
+            if ((double)tileHeight < (double)scaledTileHeight) {
+              minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)tileHeight;
             }
-            if (!(dVar34 < (double)FLOAT_00108e54)) {
+            if (!(minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 < (double)FLOAT_00108e54)) {
               loopIndex3 = 0;
               if (*(char *)(glContextPlus10000Copy + -0x7a5c) != '\0') {
-                glContextPlus10000Copy3 = glContext + 0x10000;
+                framebufferObjectThenGlContextPlus10000Copy3 = glContext + 0x10000;
                 do {
                   slotOffset2 = loopIndex3 * 4;
-                  piVar16 = (int *)(glContextPlus10000Copy3 + -0x777c);
+                  texUnitFuncTablePtr = (int *)(framebufferObjectThenGlContextPlus10000Copy3 + -0x777c);
                   loopIndex3 = loopIndex3 + 1;
-                  puVar22 = (undefined4 *)(glContextPlus10000Copy3 + -0x7a54);
-                  glContextPlus10000Copy3 = glContextPlus10000Copy3 + 0x2e0;
-                  (**(code **)(*piVar16 + 0x1c4))
-                            (*puVar22,1,
+                  texUnitArgPtrThenStateCopyCursor = (undefined4 *)(framebufferObjectThenGlContextPlus10000Copy3 + -0x7a54);
+                  framebufferObjectThenGlContextPlus10000Copy3 = framebufferObjectThenGlContextPlus10000Copy3 + 0x2e0;
+                  (**(code **)(*texUnitFuncTablePtr + 0x1c4))
+                            (*texUnitArgPtrThenStateCopyCursor,1,
                              *(undefined4 *)
-                              (*(int *)(*drawPixelsShare * 4 + *(int *)(glContext + 0x74a0)) + slotOffset2),iVar15,
-                             iVar20,iVar21,*(int *)(glContext + 0x74a0));
+                              (*(int *)(*drawPixelsShare * 4 + *(int *)(glContext + 0x74a0)) + slotOffset2),texUnitStateThenFormatThenFilterWidthThenPixelBytes,
+                             typeThenFilterHeightThenZero,pixelsThenVertexEndPtr,*(int *)(glContext + 0x74a0));
                 } while (loopIndex3 < *(byte *)(glContextPlus10000Copy2 + -0x7a5c));
               }
               intToDoubleHigh3 = 0x43300000;
@@ -3945,21 +3943,21 @@ LAB_000ca704:
               intToDoubleLow3 = _glePixelBytes(0x80e1,textureType);
               intToDoubleLow3 = intToDoubleLow3 ^ 0x80000000;
               intToDoubleHigh3 = 0x43300000;
-              dVar34 = (double)tileWidth * (double)(float)((double)CONCAT44(0x43300000,intToDoubleLow3) - intToDoubleBias2);
-              tileRowBytesD = (double)(float)dVar34;
+              minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)tileWidth * (double)(float)((double)CONCAT44(0x43300000,intToDoubleLow3) - intToDoubleBias2);
+              tileRowBytesD = (double)(float)minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3;
               if (DOUBLE_00108d80 <= tileRowBytesD) {
                 tileRowBytes = (uint)(int)(tileRowBytesD - DOUBLE_00108d80);
                 doubleToIntScratch2 = (longlong)(int)tileRowBytes;
                 tileRowBytes = tileRowBytes ^ 0x80000000;
               }
               else {
-                tileRowBytes = (uint)(int)dVar34;
+                tileRowBytes = (uint)(int)minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3;
                 doubleToIntScratch1 = (longlong)(int)tileRowBytes;
               }
               tileHeightInt = (int)(double)tileHeight;
               doubleToIntScratch3 = (longlong)tileHeightInt;
-              dVar34 = (double)zoomXSign;
-              dVar33 = zoomYSign;
+              minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)zoomXSign;
+              forwardedFloatArg4 = zoomYSign;
               ((void (*)())_CopySourceSubImageToTexture)(glContext,imageWidth,imageHeight,sourceFormat,typeThenTextureType,sourcePixels,(int)(double)tileWidth,tileHeightInt,tileRowBytes,
                          0x80e1,textureType,
                          *(int *)(0x74a4 + glContext) +
@@ -3972,7 +3970,7 @@ LAB_000ca704:
               textureLevel = (int *)(drawTexture + 0xc4);
               _gleDeletePluginTextureLevel(glContext,drawTexture,textureLevel,0,0);
               *(short *)(drawTexture + 0xd0) = (short)(int)(double)tileWidth;
-              if ((double)tileHeight < (double)dVar36) {
+              if ((double)tileHeight < (double)scaledTileHeight) {
                 levelHeight = (short)tileHeightInt;
               }
               else {
@@ -3988,21 +3986,21 @@ LAB_000ca704:
               if (textureType != 0x8367) {
                 textureInternalFormat = 0x8057;
               }
-              iVar15 = 0;
-              iVar20 = 0;
+              texUnitStateThenFormatThenFilterWidthThenPixelBytes = 0;
+              typeThenFilterHeightThenZero = 0;
               forwardedFpr1 = (double)_gleCreatePluginTextureLevel
                                            (glContext,*(undefined4 *)
                                                      (*drawPixelsShare * 4 + *(int *)(glContext + 0x74a0)),
                                             textureLevel,0,0,textureInternalFormat);
               loopIndex3 = 0;
               if (*(char *)(glContextPlus10000Copy2 + -0x7a5c) != '\0') {
-                puVar22 = (undefined4 *)(glContext + 0x86e8);
+                texUnitArgPtrThenStateCopyCursor = (undefined4 *)(glContext + 0x86e8);
                 do {
                   slotOffset3 = loopIndex3 * 4;
                   loopIndex3 = loopIndex3 + 1;
-                  *puVar22 = *(undefined4 *)
+                  *texUnitArgPtrThenStateCopyCursor = *(undefined4 *)
                               (*(int *)(*drawPixelsShare * 4 + *(int *)(glContext + 0x74a0)) + slotOffset3);
-                  puVar22 = puVar22 + 0xb8;
+                  texUnitArgPtrThenStateCopyCursor = texUnitArgPtrThenStateCopyCursor + 0xb8;
                 } while (loopIndex3 < *(byte *)(glContextPlus10000Copy2 + -0x7a5c));
               }
               matrixFuncDirty = *(int *)(glContext + 0x50ac);
@@ -4013,11 +4011,11 @@ LAB_000ca704:
               }
               dirtyFlagWords3 = dirtyFlagWords2;
               if (*(char *)(glContext + 0x4691) != '\0') {
-                iVar29 = *(int *)(glContext + 0x744c);
-                cVar8 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
-                if ((iVar29 != 0) && (*(int *)(iVar29 + 0xec) != 0)) {
-                  ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,iVar29 + 0x10,textureLevel,iVar15,iVar20,textureInternalFormat,matrixFuncDirty,forwardedFpr1,
-                             destYFraction,dVar34,dVar33,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+                framebufferObjectThenGlContextPlus10000Copy3 = *(int *)(glContext + 0x744c);
+                rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
+                if ((framebufferObjectThenGlContextPlus10000Copy3 != 0) && (*(int *)(framebufferObjectThenGlContextPlus10000Copy3 + 0xec) != 0)) {
+                  ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObjectThenGlContextPlus10000Copy3 + 0x10,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,textureInternalFormat,matrixFuncDirty,forwardedFpr1,
+                             destYFraction,minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3,forwardedFloatArg4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
                   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
                   forwardedFpr1 = forwardedFpr1;
                 }
@@ -4050,21 +4048,21 @@ LAB_000cae0c:
                     goto LAB_000cae0c;
                   }
                 }
-                bVar1 = cVar8 == '\0';
-                if (bVar1) {
+                rendererInfoByte79ZeroThenStateClean = rendererInfoByte79 == '\0';
+                if (rendererInfoByte79ZeroThenStateClean) {
                   dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17000000;
                 }
                 else {
                   dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17ffffff;
                 }
-                if (bVar1) {
-                  bVar1 = ((*dirtyFlagWords3 == 0 && dirtyFlagWords3[1] == 0) && dirtyWord3ThenMasked == 0) && dirtyFlagWords3[4] == 0;
+                if (rendererInfoByte79ZeroThenStateClean) {
+                  rendererInfoByte79ZeroThenStateClean = ((*dirtyFlagWords3 == 0 && dirtyFlagWords3[1] == 0) && dirtyWord3ThenMasked == 0) && dirtyFlagWords3[4] == 0;
                 }
                 else {
-                  bVar1 = (((*dirtyFlagWords3 == 0 && dirtyFlagWords3[1] == 0) && (dirtyFlagWords3[2] & 0xfffffffdU) == 0)
+                  rendererInfoByte79ZeroThenStateClean = (((*dirtyFlagWords3 == 0 && dirtyFlagWords3[1] == 0) && (dirtyFlagWords3[2] & 0xfffffffdU) == 0)
                           && dirtyWord3ThenMasked == 0) && dirtyFlagWords3[4] == 0;
                 }
-                if (!bVar1) {
+                if (!rendererInfoByte79ZeroThenStateClean) {
                   if (*(char *)(glContextPlus10000Copy2 + -0x7a58) == *(char *)(glContextPlus10000Copy2 + -0x7a5a)) {
                     dispatchFlags = (**(code **)(glContext + 0x4788))
                                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords3);
@@ -4098,42 +4096,42 @@ LAB_000cae0c:
                   } while (remaining != 0);
                 }
               }
-              ((void (*)())_glBegin_Exec)(glContext,7,forwardedFpr1,destYFraction,dVar34,dVar33,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+              ((void (*)())_glBegin_Exec)(glContext,7,forwardedFpr1,destYFraction,minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3,forwardedFloatArg4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
               *(undefined4 *)(glContext + 0x128) = *(undefined4 *)(glContext + 0x20);
               *(float *)(glContext + 300) = *(float *)(glContext + 0x24);
               *(undefined4 *)(glContext + 0x120) = 0;
               *(undefined4 *)(glContext + 0x124) = 0;
               (**(code **)(glContext + 0x4884))
-                        (glContext,a1,textureLevel,iVar15,iVar20,*(undefined4 *)(glContext + 0x4858),
+                        (glContext,staleR4ForQuadVertex1,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,*(undefined4 *)(glContext + 0x4858),
                          (double)quadX0,(double)quadY0,f2,(double)*(float *)(glContext + 0x24));
               *(float *)(glContext + 0x120) = (float)(double)tileWidth;
               *(undefined4 *)(glContext + 0x128) = *(undefined4 *)(glContext + 0x20);
               *(undefined4 *)(glContext + 0x124) = 0;
               *(undefined4 *)(glContext + 300) = *(undefined4 *)(glContext + 0x24);
               (**(code **)(glContext + 0x4884))
-                        (glContext,a1_00,textureLevel,iVar15,iVar20,*(undefined4 *)(glContext + 0x4858),
+                        (glContext,staleR4ForQuadVertex2,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,*(undefined4 *)(glContext + 0x4858),
                          (double)quadX1,(double)quadY0,f2);
               *(float *)(glContext + 0x120) = (float)(double)tileWidth;
-              dVar34 = (double)dVar36;
-              if ((double)tileHeight < (double)dVar36) {
-                dVar34 = (double)tileHeight;
+              minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)scaledTileHeight;
+              if ((double)tileHeight < (double)scaledTileHeight) {
+                minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)tileHeight;
               }
-              *(float *)(glContext + 0x124) = (float)dVar34;
+              *(float *)(glContext + 0x124) = (float)minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3;
               *(undefined4 *)(glContext + 0x128) = *(undefined4 *)(glContext + 0x20);
               *(undefined4 *)(glContext + 300) = *(undefined4 *)(glContext + 0x24);
               (**(code **)(glContext + 0x4884))
-                        (glContext,a1_01,textureLevel,iVar15,iVar20,*(undefined4 *)(glContext + 0x4858),
+                        (glContext,staleR4ForQuadVertex3,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,*(undefined4 *)(glContext + 0x4858),
                          (double)quadX1,(double)quadY1,f2);
               *(undefined4 *)(glContext + 0x120) = 0;
-              if ((double)tileHeight < (double)dVar36) {
-                dVar36 = (double)tileHeight;
+              if ((double)tileHeight < (double)scaledTileHeight) {
+                scaledTileHeight = (double)tileHeight;
               }
-              *(float *)(glContext + 0x124) = (float)(double)dVar36;
+              *(float *)(glContext + 0x124) = (float)(double)scaledTileHeight;
               *(undefined4 *)(glContext + 0x128) = *(undefined4 *)(glContext + 0x20);
               *(float *)(glContext + 300) = *(float *)(glContext + 0x24);
-              iVar21 = *(int *)(glContext + 0x4858);
+              pixelsThenVertexEndPtr = *(int *)(glContext + 0x4858);
               (**(code **)(glContext + 0x4884))
-                        (glContext,a1_02,textureLevel,iVar15,iVar20,iVar21,(double)quadX0,(double)quadY1,
+                        (glContext,staleR4ForQuadVertex4,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,pixelsThenVertexEndPtr,(double)quadX0,(double)quadY1,
                          f2,(double)*(float *)(glContext + 0x24));
               _glEnd_Exec(glContext);
               slotIndex = *drawPixelsShare;

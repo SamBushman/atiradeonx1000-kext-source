@@ -533,7 +533,8 @@ int _glColorTable_Comp(glContext, target, internalformat, width, format, type, t
   int table;
 {
   undefined4 glErrorCode;
-  bool bVar1;
+  bool formatMatchesPackedType;
+  bool formatNotInBasicFormatRange;
   uint expectedTargetOrPaddedDataBytes;
   undefined4 calleeResult;
   int imageEndOffset;
@@ -577,9 +578,9 @@ LAB_0005fa48:
         if (0x8032 < type) {
 LAB_0005faf4:
           if (format == 0x1908) goto LAB_0005fb38;
-          bVar1 = format == 0x80e1;
+          formatMatchesPackedType = format == 0x80e1;
 LAB_0005fb08:
-          if (bVar1) {
+          if (formatMatchesPackedType) {
 LAB_0005fb38:
             pixelBytes = _glePixelBytes(format,type);
             if ((int)(pixelBytes * width) < 1) {
@@ -612,12 +613,12 @@ LAB_0005fb38:
           if (type < 0x1407) {
             if (format == 0x8000) goto LAB_0005fb38;
             if (format < 0x8001) {
-              bVar1 = 7 < format - 0x1903;
+              formatNotInBasicFormatRange = 7 < format - 0x1903;
             }
             else {
-              bVar1 = 1 < format - 0x80e0;
+              formatNotInBasicFormatRange = 1 < format - 0x80e0;
             }
-            if (!bVar1) goto LAB_0005fb38;
+            if (!formatNotInBasicFormatRange) goto LAB_0005fb38;
             goto LAB_0005fb0c;
           }
           if (type == 0x8032) goto LAB_0005faec;
@@ -626,7 +627,7 @@ LAB_0005fb38:
       else if (0x8361 < type) {
         if (type < 0x8365) {
 LAB_0005faec:
-          bVar1 = format == 0x1907;
+          formatMatchesPackedType = format == 0x1907;
           goto LAB_0005fb08;
         }
         if (type < 0x8369) goto LAB_0005faf4;
