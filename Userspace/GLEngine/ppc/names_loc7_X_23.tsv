@@ -1,0 +1,11 @@
+local	_gleVtxLightRGBABack_body	fparam_1	spotDotThenHalfLengthThenNegatedDotThenSpecularFactor	CONFIRMED	negated spot direction dot, f1 after normalizing the half vector, the negated normal dot light / half vector dots, then the pow specular factor and the _gleMaterialShinePow result
+local	_gleVtxLightRGBABack_body	fparam_2	materialShininess	CONFIRMED	material shininess (material+0x40) passed to _pow, also forwarded as stale float argument 2
+local	_gleVtxLightRGBABack_body	fparam_7	normalZDoubleThenFloatZero	CONFIRMED	vertex normal z (vertex+0x48) as double in the point path, 0.0 in the directional path
+local	_gleVtxLightRGBABack_body	fparam_8	floatZeroThenNormalZDouble	CONFIRMED	0.0 compare constant in the point path, the vertex normal z as double in the directional path
+local	_gleVtxLightRGBABack_body	fVar1	inverseLightDistance	CONFIRMED	1 / light distance used for the quadratic attenuation (constant, linear, quadratic terms)
+local	_gleVtxLightRGBABack_body	iVar4	glContextForCalls	CONFIRMED	glContext copy passed to _gleLightExponentPow and _gleMaterialShinePow
+local	_gleVtxLightRGBABack_body	extraout_r3	r3AfterCall	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightRGBABack_body	extraout_f1	f1AfterCall	CONFIRMED	Ghidra pseudo-register: f1 as left by a preceding call (declared only)
+local	_gleVtxLightRGBABack_body	dVar14	lightExponentPowThenNormalDotLightThenSpecularPow	CONFIRMED	_gleLightExponentPow result (spot factor), then the normal dot to-light, then the _pow specular result
+local	_gleVtxLightRGBABack_body	dVar15	normalDotLight	CONFIRMED	normal dot light direction in the directional-light path
+local	_gleVtxLightRGBABack_body	local_ac	distanceThresholdPtr	CONFIRMED	pointer to the minimum-distance constant FLOAT_00108e80 below which the stored attenuation is used (same role as in _gleVtxLightSpecRGBAFrontPtr)

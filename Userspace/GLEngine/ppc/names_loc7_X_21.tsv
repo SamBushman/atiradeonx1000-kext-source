@@ -1,0 +1,31 @@
+local	_gleVtxLightSpecRGBAFront	fparam_1	lengthThenSpotDotThenLightDotThenSpecularG	CONFIRMED	f1 after _gleVectorNormalize (vector length), 1/length, the negated spot light dot, _gleLightExponentPow/_gleMaterialShinePow results, the directional normal dot light, and the specular G term
+local	_gleVtxLightSpecRGBAFront	fparam_2	toLightZDoubleThenShininess	CONFIRMED	vertex-to-light z as double for the diffuse/specular dot products, then material shininess (material+0x40) passed to _pow
+local	_gleVtxLightSpecRGBAFront	fparam_3	toLightXDouble	CONFIRMED	vertex-to-light x as double
+local	_gleVtxLightSpecRGBAFront	fparam_4	normalYDouble	CONFIRMED	vertex normal y (vertex+0x44) as double
+local	_gleVtxLightSpecRGBAFront	fparam_5	normalXDouble	CONFIRMED	vertex normal x (vertex+0x40) as double
+local	_gleVtxLightSpecRGBAFront	fparam_6	normalZDouble	CONFIRMED	vertex normal z (vertex+0x48) as double
+local	_gleVtxLightSpecRGBAFront	fparam_7	normalCrossLightZDoubleThenDirectionalLightY	CONFIRMED	z of normal cross light as double, in the directional path the light direction y (ctx+0x4a80)
+local	_gleVtxLightSpecRGBAFront	fparam_8	normalCrossLightYDoubleThenNormalX	CONFIRMED	y of normal cross light as double, in the directional path the vertex normal x
+local	_gleVtxLightSpecRGBAFront	fVar1	inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor	CONFIRMED	1/w of the eye position, then the y term of normal x (normal x light) doubled, then the specular dot product, then the pow specular factor
+local	_gleVtxLightSpecRGBAFront	fVar2	doubleCrossZ	CONFIRMED	z term of normal x (normal x light)
+local	_gleVtxLightSpecRGBAFront	fVar3	doubleCrossX	CONFIRMED	x term of normal x (normal x light)
+local	_gleVtxLightSpecRGBAFront	iVar6	glContextForCalls	CONFIRMED	glContext copy passed to the _gleLightExponentPow/_gleMaterialShinePow helpers
+local	_gleVtxLightSpecRGBAFront	dVar16	normalDotLightThenCrossXThenSpecularRThenNormalY	CONFIRMED	normal dot to-light (point/spot), then normal cross light x as double, the pow specular R term, in the directional path the normal y
+local	_gleVtxLightSpecRGBAFront	dVar17	lightContributionBThenNormalZ	CONFIRMED	light product B contribution in the point path, the vertex normal z in the directional path
+local	_gleVtxLightSpecRGBAFront	dVar18	lightAttenuationThenDirectionalLightZThenSpecularDot	CONFIRMED	light attenuation in the point path, in the directional path the light direction z then the specular dot product
+local	_gleVtxLightSpecRGBAFront	dVar20	specularSumB	CONFIRMED	accumulated specular blue over the enabled lights
+local	_gleVtxLightSpecRGBAFront	dVar21	specularSumG	CONFIRMED	accumulated specular green over the enabled lights
+local	_gleVtxLightSpecRGBAFront	dVar23	specularSumR	CONFIRMED	accumulated specular red over the enabled lights
+local	_gleVtxLightSpecRGBAFront	dVar26	toLightYDoubleThenSpecularB	CONFIRMED	vertex-to-light y as double, then the specular blue term
+local	_gleVtxLightSpecRGBAFront	local_100	toLightXThenDirectionalCrossX	CONFIRMED	x of the vertex-to-light vector (frame slot of the toLightY/toLightZ vector), reused in the directional specular branch as the x of normal cross light
+local	_gleVtxLightSpecRGBAFront	local_fc	directionalCrossY	CONFIRMED	y of the normal cross directional light vector (the same frame slot holds toLightY in the point path)
+local	_gleVtxLightSpecRGBAFront	local_f8	directionalLightDirZ	CONFIRMED	directional light direction z (ctx+0x4a84) stored in the toLightZ frame slot in the directional specular path (the stored value is not read again)
+local	_gleVtxLightSpecRGBAFront	local_f0	normalCrossLightX	CONFIRMED	x of normal cross light
+local	_gleVtxLightSpecRGBAFront	local_ec	normalCrossLightY	CONFIRMED	y of normal cross light
+local	_gleVtxLightSpecRGBAFront	local_e8	normalCrossLightZ	CONFIRMED	z of normal cross light
+local	_gleVtxLightSpecRGBAFront	local_e0	crossAdjustedLightX	CONFIRMED	light x plus twice the x term of normal x (normal x light)
+local	_gleVtxLightSpecRGBAFront	local_dc	crossAdjustedLightY	CONFIRMED	light y plus twice the y term
+local	_gleVtxLightSpecRGBAFront	local_d8	crossAdjustedLightZ	CONFIRMED	light z plus twice the z term
+local	_gleVtxLightSpecRGBAFront	extraout_r3	r3AfterCall	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightSpecRGBAFront	extraout_r3_00	r3AfterCall1	CONFIRMED	Ghidra pseudo-register: r3 as left by a preceding call (declared only)
+local	_gleVtxLightSpecRGBAFront	extraout_f1	f1AfterCall	CONFIRMED	Ghidra pseudo-register: f1 as left by a preceding call (declared only)
