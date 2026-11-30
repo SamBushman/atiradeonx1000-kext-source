@@ -1,0 +1,16 @@
+local	_gleDrawPixelsFast	bVar1	rendererInfoByte79ZeroThenStateClean	CONFIRMED	rendererInfoByte79 == 0, then the combined 'no pending state change' result that skips the dispatch update
+local	_gleDrawPixelsFast	cVar8	rendererInfoByte79	CONFIRMED	byte at (ctx+0x468c)->+0x79, tested to pick the state-change mask
+local	_gleDrawPixelsFast	iVar15	texUnitStateThenFormatThenFilterWidthThenPixelBytes	CONFIRMED	texture unit state word in the unit scan, then the format forwarded as stale 4th argument, then the convolution filter width (ctx+0x3310/0x3350), then _glePixelBytes
+local	_gleDrawPixelsFast	iVar20	typeThenFilterHeightThenZero	CONFIRMED	typeThenTextureType forwarded as stale 5th argument, then the filter height (ctx+0x3314/0x3354), then 0
+local	_gleDrawPixelsFast	iVar21	pixelsThenVertexEndPtr	CONFIRMED	pixels forwarded as stale 6th argument, then the ctx+0x4858 vertex end pointer passed to the vertex callback
+local	_gleDrawPixelsFast	piVar16	texUnitFuncTablePtr	CONFIRMED	pointer to the function-table holder at glContext+0x10000-0x777c whose +0x1c4 entry is called per texture unit
+local	_gleDrawPixelsFast	puVar22	texUnitArgPtrThenStateCopyCursor	CONFIRMED	pointer to the per texture unit argument (ctx+0x85ac stride 0x2e0), then the cursor over the saved state words at ctx+0x86e8
+local	_gleDrawPixelsFast	iVar29	framebufferObjectThenGlContextPlus10000Copy3	CONFIRMED	ctx+0x744c framebuffer object checked for completeness
+local	_gleDrawPixelsFast	dVar33	forwardedFloatArg4	CONFIRMED	fparam_4 (zoomYSign) kept as a stale float argument of the _gleUpdateFramebufferCompleteness and _glBegin_Exec calls
+local	_gleDrawPixelsFast	dVar34	minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3	CONFIRMED	min(tile height, scaled height), then tileWidth*pixel count as a double, then zoomXSign forwarded as a stale float argument
+local	_gleDrawPixelsFast	dVar36	scaledTileHeight	CONFIRMED	tileHeight * absZoomY, then clamped to tileHeight and written to the vertex t coordinate at ctx+0x124
+local	_gleDrawPixelsFast	a1	staleR4ForQuadVertex1	CONFIRMED	r4 left over from earlier code and passed as the (unused) second argument of the ctx+0x4884 vertex callback for the first quad vertex
+local	_gleDrawPixelsFast	a1_00	staleR4ForQuadVertex2	CONFIRMED	stale r4 passed as second argument of the ctx+0x4884 vertex callback for the second quad vertex
+local	_gleDrawPixelsFast	a1_01	staleR4ForQuadVertex3	CONFIRMED	stale r4 passed as second argument of the ctx+0x4884 vertex callback for the third quad vertex
+local	_gleDrawPixelsFast	a1_02	staleR4ForQuadVertex4	CONFIRMED	stale r4 passed as second argument of the ctx+0x4884 vertex callback for the fourth quad vertex
+local	_gleDrawPixelsFast	extraout_f1_00	f1AfterCallUnreferenced	INFERRED	Ghidra pseudo-register declared but never referenced in the function body (no source-level role)

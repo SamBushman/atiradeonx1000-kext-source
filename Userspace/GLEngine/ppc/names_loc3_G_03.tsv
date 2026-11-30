@@ -156,6 +156,6 @@ use	_gleDrawPixelsFast	iVar10	glContextPlus10000Copy2	INFERRED	copy of glContext
 use	_gleDrawPixelsFast	iVar10	glContextPlus10000Copy2	INFERRED	copy of glContextPlus10000Copy (local_e4)	^\s*if\ \(\*\(char\ \*\)\(iVar10\ \+\ \-0x7a5c\)\ !=\ '\\0'\)\ \{$	+1
 use	_gleDrawPixelsFast	iVar10	glContextPlus10000Copy2	INFERRED	copy of glContextPlus10000Copy (local_e4)	^\s*\}\ while\ \(uVar31\ <\ \*\(byte\ \*\)\(iVar10\ \+\ \-0x7a5c\)\);$@2	+1
 use	_gleDrawPixelsFast	iVar10	glContextPlus10000Copy2	INFERRED	copy of glContextPlus10000Copy (local_e4)	^\s*if\ \(\*\(char\ \*\)\(iVar10\ \+\ \-0x7a58\)\ ==\ \*\(char\ \*\)\(iVar10\ \+\ \-0x7a5a\)\)\ \{$	+1
-use	_gleDrawPixelsFast	iVar29	glContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*iVar29\ =\ param_1\ \+\ 0x10000;$	+1
-use	_gleDrawPixelsFast	iVar29	glContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*piVar16\ =\ \(int\ \*\)\(iVar29\ \+\ \-0x777c\);$	+1
-use	_gleDrawPixelsFast	iVar29	glContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*puVar22\ =\ \(undefined4\ \*\)\(iVar29\ \+\ \-0x7a54\);$	+2
+use	_gleDrawPixelsFast	iVar29	framebufferObjectThenGlContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*iVar29\ =\ param_1\ \+\ 0x10000;$	+1
+use	_gleDrawPixelsFast	iVar29	framebufferObjectThenGlContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*piVar16\ =\ \(int\ \*\)\(iVar29\ \+\ \-0x777c\);$	+1
+use	_gleDrawPixelsFast	iVar29	framebufferObjectThenGlContextPlus10000Copy3	INFERRED	glContext + 0x10000: base for the per-texture-unit records walked by the loop	^\s*puVar22\ =\ \(undefined4\ \*\)\(iVar29\ \+\ \-0x7a54\);$	+2

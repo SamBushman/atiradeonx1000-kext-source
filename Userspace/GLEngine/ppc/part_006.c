@@ -4834,38 +4834,39 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   int remaining;
   int loopIndex;
   undefined4 glErrorCode;
-  bool bVar1;
+  bool rendererInfoByte79Zero;
   bool noStateChangePending;
   char rendererInfoByte79;
-  uint uVar3;
+  uint enabledArrayBitsShifted;
   int *srcCursor;
-  uint *puVar5;
-  undefined4 uVar6;
-  int iVar7;
+  uint *arrayTypeBytePtr;
+  undefined4 savedClientEnableState;
+  undefined4 vertexArrayFunc;
+  int dirtyWordValue;
   int framebufferObject;
   int *dstCursor;
   int *srcCursor2;
-  undefined4 in_r6;
-  uint in_r7;
-  undefined4 in_r8;
-  int iVar9;
+  undefined4 incomingR6;
+  uint incomingR7;
+  undefined4 incomingR8;
+  int vertexArrayRangeResult;
   int matrixChangeBits;
-  uint uVar10;
+  uint changeWord3ThenDispatchFlagsThenArrayTypeFlags;
   uint dispatchFlags;
   uint changeWord3;
   uint loopIndex3;
-  uint uVar12;
-  int *piVar13;
-  uint *puVar14;
-  uint *puVar15;
+  uint countThenRecordFlags;
+  int *drawMode;
+  uint *drawArrayState;
+  uint *drawRecord;
   int *changeWordCursor;
   int *pendingChangeWords;
-  double fparam_1;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
-  double extraout_f1_02;
-  double extraout_f1_03;
+  double forwardedFloatArg1ThenF1AfterCall;
+  double f1AfterCall;
+  double f1AfterCallUnreferenced;
+  double f1AfterCall2;
+  double f1AfterCall3;
+  double f1AfterCall4;
   double incomingFpr2;
   double incomingFpr3;
   double incomingFpr4;
@@ -4874,17 +4875,17 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
   double incomingFpr7;
   double incomingFpr8;
   
-  puVar15 = (uint *)*recordedArgs;
-  puVar14 = puVar15 + 5;
-  piVar13 = (int *)puVar15[5];
-  uVar12 = puVar15[6];
-  if ((*puVar15 & 3) == 2) {
-    ((double (*)())_gleCreateDrawArraysOrElementsVertexObject)(glContext,puVar15);
+  drawRecord = (uint *)*recordedArgs;
+  drawArrayState = drawRecord + 5;
+  drawMode = (int *)drawRecord[5];
+  countThenRecordFlags = drawRecord[6];
+  if ((*drawRecord & 3) == 2) {
+    ((double (*)())_gleCreateDrawArraysOrElementsVertexObject)(glContext,drawRecord);
   }
   *(undefined4 *)(glContext + 0x5414) = *(undefined4 *)(glContext + 0x4a60);
-  uVar6 = _gleGetEnabled(glContext,0x851d);
-  *(char *)(glContext + 0x5411) = (char)uVar6;
-  ((int (*)())_gleSetCurrentVertexObject)(glContext,puVar15[1]);
+  savedClientEnableState = _gleGetEnabled(glContext,0x851d);
+  *(char *)(glContext + 0x5411) = (char)savedClientEnableState;
+  ((int (*)())_gleSetCurrentVertexObject)(glContext,drawRecord[1]);
   dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
   ((double (*)())_gleSetClientEnableFlag)(glContext,0x851d,1);
   if ((-1 < *(short *)(glContext + 0x4a10)) ||
@@ -4896,21 +4897,21 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
     glErrorCode = 0x502;
     goto LAB_0004472c;
   }
-  fparam_1 = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,puVar14);
+  forwardedFloatArg1ThenF1AfterCall = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,drawArrayState);
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1;
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) != '\0') {
     framebufferObject = *(int *)(glContext + 0x744c);
     pendingChangeWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,in_r6,in_r7,in_r8,matrixChangeBits,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
                  incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
-      fparam_1 = fparam_1;
+      forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
 LAB_000443dc:
@@ -4920,9 +4921,9 @@ LAB_000443dc:
       loopIndex = 0;
       srcCursor = (int *)(glContext + 0x324);
       do {
-        iVar7 = *srcCursor;
+        dirtyWordValue = *srcCursor;
         srcCursor = srcCursor + 1;
-        if (iVar7 != 0) {
+        if (dirtyWordValue != 0) {
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
           break;
         }
@@ -4932,23 +4933,23 @@ LAB_000443dc:
       if ((changeWord3 & 0x15555) != 0) {
         if (*(char *)(glContext + 0x2e54) != '\0') {
           dstCursor = (int *)0x0;
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
+          forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
         }
         if (*(char *)(glContext + 0x3094) != '\0') {
           dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
+          forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
         goto LAB_000443dc;
       }
     }
-    bVar1 = rendererInfoByte79 == '\0';
-    if (bVar1) {
+    rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+    if (rendererInfoByte79Zero) {
       changeWord3 = changeWord3 & 0x17000000;
     }
     else {
       changeWord3 = changeWord3 & 0x17ffffff;
     }
-    if (bVar1) {
+    if (rendererInfoByte79Zero) {
       noStateChangePending = ((*pendingChangeWords == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
@@ -4959,7 +4960,7 @@ LAB_000443dc:
     }
     if (noStateChangePending) goto LAB_000444f0;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
-      fparam_1 = (double)_gleSwitchToNonRevertRenderer(glContext);
+      forwardedFloatArg1ThenF1AfterCall = (double)_gleSwitchToNonRevertRenderer(glContext);
 LAB_000444d4:
       remaining = 0x13;
       dstCursor = pendingChangeWords;
@@ -4974,13 +4975,13 @@ LAB_000444d4:
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
-       (fparam_1 = extraout_f1_01, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
+       (forwardedFloatArg1ThenF1AfterCall = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
     goto LAB_000444d4;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
-    fparam_1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
+    forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
     if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000444d4;
 LAB_0004471c:
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -4993,28 +4994,28 @@ LAB_0004472c:
   }
 LAB_000444f0:
   if (*(char *)(glContext + 0x7580) != '\0') {
-    in_r6 = 0;
-    in_r8 = 0x14ff;
-    dstCursor = piVar13;
-    in_r7 = uVar12;
-    iVar9 = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,piVar13,0,uVar12,0x14ff,0);
-    fparam_1 = extraout_f1_02;
-    if (iVar9 != 0) {
-      uVar12 = *puVar15;
+    incomingR6 = 0;
+    incomingR8 = 0x14ff;
+    dstCursor = drawMode;
+    incomingR7 = countThenRecordFlags;
+    vertexArrayRangeResult = ((int (*)())_gleExecuteVertexArrayRange)(glContext,0,drawMode,0,countThenRecordFlags,0x14ff,0);
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall3;
+    if (vertexArrayRangeResult != 0) {
+      countThenRecordFlags = *drawRecord;
       goto LAB_00044808;
     }
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1_03;
+    forwardedFloatArg1ThenF1AfterCall = f1AfterCall4;
   }
   if (*(char *)(glContext + 0x4691) != '\0') {
     framebufferObject = *(int *)(glContext + 0x744c);
     changeWordCursor = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,in_r6,in_r7,in_r8,matrixChangeBits,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
                  incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
@@ -5026,9 +5027,9 @@ LAB_00044630:
       loopIndex2 = 0;
       srcCursor2 = (int *)(glContext + 0x324);
       do {
-        iVar7 = *srcCursor2;
+        dirtyWordValue = *srcCursor2;
         srcCursor2 = srcCursor2 + 1;
-        if (iVar7 != 0) {
+        if (dirtyWordValue != 0) {
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
           break;
         }
@@ -5045,14 +5046,14 @@ LAB_00044630:
         goto LAB_00044630;
       }
     }
-    bVar1 = rendererInfoByte79 == '\0';
-    if (bVar1) {
+    rendererInfoByte79Zero = rendererInfoByte79 == '\0';
+    if (rendererInfoByte79Zero) {
       changeWord3 = changeWord3 & 0x17000000;
     }
     else {
       changeWord3 = changeWord3 & 0x17ffffff;
     }
-    if (bVar1) {
+    if (rendererInfoByte79Zero) {
       noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
@@ -5087,37 +5088,37 @@ LAB_00044630:
       } while (remaining2 != 0);
     }
   }
-  uVar10 = 0;
+  changeWord3ThenDispatchFlagsThenArrayTypeFlags = 0;
   if (*(char *)(glContext + 0x7580) == '\0') {
     loopIndex3 = 0;
-    puVar5 = puVar15 + 10;
+    arrayTypeBytePtr = drawRecord + 10;
     do {
-      uVar3 = *(uint *)(glContext + 0x514c) >> (loopIndex3 & 0x3f);
-      if ((uVar3 & 1) == 0) {
-        if (uVar3 == 0) break;
+      enabledArrayBitsShifted = *(uint *)(glContext + 0x514c) >> (loopIndex3 & 0x3f);
+      if ((enabledArrayBitsShifted & 1) == 0) {
+        if (enabledArrayBitsShifted == 0) break;
       }
-      else if (*(char *)puVar5 == '\x10') {
-        uVar10 = 3;
+      else if (*(char *)arrayTypeBytePtr == '\x10') {
+        changeWord3ThenDispatchFlagsThenArrayTypeFlags = 3;
       }
-      else if (*(char *)puVar5 == '\f') {
-        uVar10 = uVar10 | 1;
+      else if (*(char *)arrayTypeBytePtr == '\f') {
+        changeWord3ThenDispatchFlagsThenArrayTypeFlags = changeWord3ThenDispatchFlagsThenArrayTypeFlags | 1;
       }
       loopIndex3 = loopIndex3 + 1;
-      puVar5 = (uint *)((int)puVar5 + 1);
+      arrayTypeBytePtr = (uint *)((int)arrayTypeBytePtr + 1);
     } while( true );
   }
-  *(uint **)(glContext + 0x48ec) = puVar14;
-  *(uint **)(glContext + 0x48f0) = puVar15 + 0x10;
-  uVar6 = _gleGetVertexArrayFunc(glContext);
+  *(uint **)(glContext + 0x48ec) = drawArrayState;
+  *(uint **)(glContext + 0x48f0) = drawRecord + 0x10;
+  vertexArrayFunc = _gleGetVertexArrayFunc(glContext);
   _gleDrawArraysOrElements_Core
-            (glContext,piVar13,0,uVar12,uVar10,-(uint)*(byte *)((int)puVar15 + 0x22) >> 0x1f,0,uVar6);
+            (glContext,drawMode,0,countThenRecordFlags,changeWord3ThenDispatchFlagsThenArrayTypeFlags,-(uint)*(byte *)((int)drawRecord + 0x22) >> 0x1f,0,vertexArrayFunc);
   *(undefined4 *)(glContext + 0x48ec) = 0;
-  uVar12 = *puVar15;
+  countThenRecordFlags = *drawRecord;
 LAB_00044808:
-  if ((uVar12 & 4) == 0) {
+  if ((countThenRecordFlags & 4) == 0) {
     return 0x10;
   }
-  ((void (*)())_gleDrawArraysSyncState)(glContext,puVar14);
+  ((void (*)())_gleDrawArraysSyncState)(glContext,drawArrayState);
   return 0x10;
 }
 

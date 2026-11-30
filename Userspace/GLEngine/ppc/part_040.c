@@ -8363,213 +8363,212 @@ LAB_000c3f50:
 }
 
 /* _gleEmitTransformInstructions @ 0xc4060 (1100 bytes) */
-int _gleEmitTransformInstructions(codeCursor, param_2, param_3, param_4, param_5, param_6)
+int _gleEmitTransformInstructions(codeCursor, entryClassBits, matrixRegisterMap, srcVectorBaseReg, dstVectorBaseReg, sourceWIsOne)
   uint *codeCursor;
-  uint param_2;
-  int param_3;
-  int param_4;
-  int param_5;
-  int param_6;
+  uint entryClassBits;
+  int matrixRegisterMap;
+  int srcVectorBaseReg;
+  int dstVectorBaseReg;
+  int sourceWIsOne;
 {
-  uint uVar1;
-  uint uVar2;
+  uint entryBitShiftThenMaskThenInstructionWord;
+  uint maskedEntryThenSrcRegisterField;
   int *srcCursor;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  uint uVar9;
+  uint destRegisterFieldThenEntryBitShift;
+  uint entryStateThenDestRegisterFields;
+  uint entryMaskThenSrcRegisterField;
+  uint fieldShiftThenInstructionWord;
+  uint candidateEntryState;
+  uint candidateFieldShift;
   int remaining;
   int *srcCursor2;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int remaining2;
-  int iVar15;
+  int matrixMapRowCursorThenPassIndex;
+  int destRegisterThenMatrixMapCursor;
+  int operandRegisterThenRemaining2;
+  int destRowThenDestRegister;
   
-  uVar4 = param_5 * 0x200000 + 0x600000;
-  iVar15 = 3;
-  srcCursor2 = (int *)(param_3 + 0x3c);
-  iVar13 = param_5 + 3;
-  iVar12 = param_3 + 0xc;
+  destRegisterFieldThenEntryBitShift = dstVectorBaseReg * 0x200000 + 0x600000;
+  destRowThenDestRegister = 3;
+  srcCursor2 = (int *)(matrixRegisterMap + 0x3c);
+  destRegisterThenMatrixMapCursor = dstVectorBaseReg + 3;
+  matrixMapRowCursorThenPassIndex = matrixRegisterMap + 0xc;
   do {
-    uVar1 = iVar15 << 1;
-    iVar14 = -1;
-    uVar6 = 0xc0;
+    entryBitShiftThenMaskThenInstructionWord = destRowThenDestRegister << 1;
+    operandRegisterThenRemaining2 = -1;
+    entryMaskThenSrcRegisterField = 0xc0;
     remaining = 3;
-    uVar7 = 6;
+    fieldShiftThenInstructionWord = 6;
     do {
-      uVar2 = param_2 << (uVar1 & 0x3e) & uVar6;
-      uVar5 = uVar2 >> (uVar7 & 0x3f);
-      if (uVar5 - 1 < 2) {
-        iVar14 = param_4 + remaining;
-        param_2 = param_2 | uVar6 >> (uVar1 & 0x3e);
+      maskedEntryThenSrcRegisterField = entryClassBits << (entryBitShiftThenMaskThenInstructionWord & 0x3e) & entryMaskThenSrcRegisterField;
+      entryStateThenDestRegisterFields = maskedEntryThenSrcRegisterField >> (fieldShiftThenInstructionWord & 0x3f);
+      if (entryStateThenDestRegisterFields - 1 < 2) {
+        operandRegisterThenRemaining2 = srcVectorBaseReg + remaining;
+        entryClassBits = entryClassBits | entryMaskThenSrcRegisterField >> (entryBitShiftThenMaskThenInstructionWord & 0x3e);
         break;
       }
-      if (((remaining == 3) && (param_6 != 0)) && (uVar2 == 0)) {
-        uVar5 = 2;
-        param_2 = param_2 | uVar6 >> (uVar1 & 0x3e);
-        iVar14 = *srcCursor2;
+      if (((remaining == 3) && (sourceWIsOne != 0)) && (maskedEntryThenSrcRegisterField == 0)) {
+        entryStateThenDestRegisterFields = 2;
+        entryClassBits = entryClassBits | entryMaskThenSrcRegisterField >> (entryBitShiftThenMaskThenInstructionWord & 0x3e);
+        operandRegisterThenRemaining2 = *srcCursor2;
         break;
       }
       remaining = remaining + -1;
-      uVar6 = uVar6 << 8;
-      uVar7 = uVar7 + 8;
+      entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField << 8;
+      fieldShiftThenInstructionWord = fieldShiftThenInstructionWord + 8;
     } while (-1 < remaining);
     if (remaining == -1) {
-      uVar6 = 0xc0;
+      entryMaskThenSrcRegisterField = 0xc0;
       remaining = 3;
       do {
-        if ((param_2 << (uVar1 & 0x3e) & uVar6) == 0) {
-          param_2 = param_2 | uVar6 >> (uVar1 & 0x3e);
-          *codeCursor = uVar4 | (param_4 + remaining) * 0x10000 |
-                     *(int *)((remaining * 4 + iVar15) * 4 + param_3) << 6 | 0xec000032;
+        if ((entryClassBits << (entryBitShiftThenMaskThenInstructionWord & 0x3e) & entryMaskThenSrcRegisterField) == 0) {
+          entryClassBits = entryClassBits | entryMaskThenSrcRegisterField >> (entryBitShiftThenMaskThenInstructionWord & 0x3e);
+          *codeCursor = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 |
+                     *(int *)((remaining * 4 + destRowThenDestRegister) * 4 + matrixRegisterMap) << 6 | 0xec000032;
           codeCursor = codeCursor + 1;
           break;
         }
         remaining = remaining + -1;
-        uVar6 = uVar6 << 8;
+        entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField << 8;
       } while (-1 < remaining);
     }
-    if (-1 < iVar14) {
-      uVar6 = 0xc0;
+    if (-1 < operandRegisterThenRemaining2) {
+      entryMaskThenSrcRegisterField = 0xc0;
       remaining = 3;
-      uVar2 = param_4 * 0x10000 + 0x30000;
-      uVar7 = param_4 * 0x800 + 0x1800;
-      uVar9 = 6;
+      maskedEntryThenSrcRegisterField = srcVectorBaseReg * 0x10000 + 0x30000;
+      fieldShiftThenInstructionWord = srcVectorBaseReg * 0x800 + 0x1800;
+      candidateFieldShift = 6;
       do {
-        uVar8 = (param_2 << (uVar1 & 0x3e) & uVar6) >> (uVar9 & 0x3f);
-        if (uVar8 - 1 < 2) {
-          param_2 = param_2 | uVar6 >> (uVar1 & 0x3e);
-          if (uVar5 == 2) {
-            uVar7 = uVar4 | iVar14 << 0x10 | uVar7;
-            if (uVar8 == 2) {
-              uVar7 = uVar4 | (param_4 + remaining) * 0x10000 | iVar14 << 0xb | 0xec00002a;
+        candidateEntryState = (entryClassBits << (entryBitShiftThenMaskThenInstructionWord & 0x3e) & entryMaskThenSrcRegisterField) >> (candidateFieldShift & 0x3f);
+        if (candidateEntryState - 1 < 2) {
+          entryClassBits = entryClassBits | entryMaskThenSrcRegisterField >> (entryBitShiftThenMaskThenInstructionWord & 0x3e);
+          if (entryStateThenDestRegisterFields == 2) {
+            fieldShiftThenInstructionWord = destRegisterFieldThenEntryBitShift | operandRegisterThenRemaining2 << 0x10 | fieldShiftThenInstructionWord;
+            if (candidateEntryState == 2) {
+              fieldShiftThenInstructionWord = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 | operandRegisterThenRemaining2 << 0xb | 0xec00002a;
             }
             else {
 LAB_000c42a8:
-              uVar7 = uVar7 | 0xec000028;
+              fieldShiftThenInstructionWord = fieldShiftThenInstructionWord | 0xec000028;
             }
-            *codeCursor = uVar7;
+            *codeCursor = fieldShiftThenInstructionWord;
           }
           else {
-            if (uVar8 == 2) {
-              uVar7 = uVar4 | (param_4 + remaining) * 0x10000 | iVar14 << 0xb;
+            if (candidateEntryState == 2) {
+              fieldShiftThenInstructionWord = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 | operandRegisterThenRemaining2 << 0xb;
               goto LAB_000c42a8;
             }
-            *codeCursor = uVar4 | uVar2 | iVar14 << 0xb | 0xec00002a;
+            *codeCursor = destRegisterFieldThenEntryBitShift | maskedEntryThenSrcRegisterField | operandRegisterThenRemaining2 << 0xb | 0xec00002a;
             codeCursor = codeCursor + 1;
-            *codeCursor = uVar4 | iVar13 << 0xb | 0xfc000050;
+            *codeCursor = destRegisterFieldThenEntryBitShift | destRegisterThenMatrixMapCursor << 0xb | 0xfc000050;
           }
           codeCursor = codeCursor + 1;
           break;
         }
         remaining = remaining + -1;
-        uVar6 = uVar6 << 8;
-        uVar9 = uVar9 + 8;
-        uVar7 = uVar7 - 0x800;
-        uVar2 = uVar2 - 0x10000;
+        entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField << 8;
+        candidateFieldShift = candidateFieldShift + 8;
+        fieldShiftThenInstructionWord = fieldShiftThenInstructionWord - 0x800;
+        maskedEntryThenSrcRegisterField = maskedEntryThenSrcRegisterField - 0x10000;
       } while (-1 < remaining);
       if (remaining == -1) {
-        uVar6 = 0xc0;
+        entryMaskThenSrcRegisterField = 0xc0;
         remaining = 3;
-        srcCursor = (int *)(iVar12 + 0x30);
-        uVar7 = param_4 * 0x10000 + 0x30000;
+        srcCursor = (int *)(matrixMapRowCursorThenPassIndex + 0x30);
+        fieldShiftThenInstructionWord = srcVectorBaseReg * 0x10000 + 0x30000;
         do {
-          if ((param_2 << (uVar1 & 0x3e) & uVar6) == 0) {
-            param_2 = param_2 | uVar6 >> (uVar1 & 0x3e);
-            if (uVar5 == 2) {
-              uVar1 = uVar4 | (param_4 + remaining) * 0x10000 | iVar14 << 0xb |
-                      *(int *)((remaining * 4 + iVar15) * 4 + param_3) << 6 | 0xec00003a;
+          if ((entryClassBits << (entryBitShiftThenMaskThenInstructionWord & 0x3e) & entryMaskThenSrcRegisterField) == 0) {
+            entryClassBits = entryClassBits | entryMaskThenSrcRegisterField >> (entryBitShiftThenMaskThenInstructionWord & 0x3e);
+            if (entryStateThenDestRegisterFields == 2) {
+              entryBitShiftThenMaskThenInstructionWord = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 | operandRegisterThenRemaining2 << 0xb |
+                      *(int *)((remaining * 4 + destRowThenDestRegister) * 4 + matrixRegisterMap) << 6 | 0xec00003a;
             }
             else {
-              uVar1 = uVar4 | uVar7 | iVar14 << 0xb | *srcCursor << 6 | 0xec000038;
+              entryBitShiftThenMaskThenInstructionWord = destRegisterFieldThenEntryBitShift | fieldShiftThenInstructionWord | operandRegisterThenRemaining2 << 0xb | *srcCursor << 6 | 0xec000038;
             }
-            *codeCursor = uVar1;
+            *codeCursor = entryBitShiftThenMaskThenInstructionWord;
             codeCursor = codeCursor + 1;
             break;
           }
           remaining = remaining + -1;
-          uVar6 = uVar6 << 8;
-          uVar7 = uVar7 - 0x10000;
+          entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField << 8;
+          fieldShiftThenInstructionWord = fieldShiftThenInstructionWord - 0x10000;
           srcCursor = srcCursor + -4;
         } while (-1 < remaining);
         if (remaining == -1) {
-          if (uVar5 == 2) {
-            uVar1 = uVar4 | iVar14 << 0xb | 0xfc000090;
+          if (entryStateThenDestRegisterFields == 2) {
+            entryBitShiftThenMaskThenInstructionWord = destRegisterFieldThenEntryBitShift | operandRegisterThenRemaining2 << 0xb | 0xfc000090;
           }
           else {
-            uVar1 = uVar4 | iVar14 << 0xb | 0xfc000050;
+            entryBitShiftThenMaskThenInstructionWord = destRegisterFieldThenEntryBitShift | operandRegisterThenRemaining2 << 0xb | 0xfc000050;
           }
-          *codeCursor = uVar1;
+          *codeCursor = entryBitShiftThenMaskThenInstructionWord;
           codeCursor = codeCursor + 1;
         }
       }
     }
-    iVar15 = iVar15 + -1;
-    iVar12 = iVar12 + -4;
-    iVar13 = iVar13 + -1;
-    uVar4 = uVar4 - 0x200000;
+    destRowThenDestRegister = destRowThenDestRegister + -1;
+    matrixMapRowCursorThenPassIndex = matrixMapRowCursorThenPassIndex + -4;
+    destRegisterThenMatrixMapCursor = destRegisterThenMatrixMapCursor + -1;
+    destRegisterFieldThenEntryBitShift = destRegisterFieldThenEntryBitShift - 0x200000;
     srcCursor2 = srcCursor2 + -1;
-    if (iVar15 < 0) {
-      iVar12 = 0;
+    if (destRowThenDestRegister < 0) {
+      matrixMapRowCursorThenPassIndex = 0;
       do {
         remaining = 3;
-        iVar15 = param_5 + 3;
-        iVar13 = param_3 + 0xc;
+        destRowThenDestRegister = dstVectorBaseReg + 3;
+        destRegisterThenMatrixMapCursor = matrixRegisterMap + 0xc;
         do {
-          uVar2 = param_4 * 0x800 + 0x1800;
-          uVar5 = iVar15 << 0x15 | iVar15 << 0x10;
-          uVar1 = 0xc0;
-          remaining2 = 3;
-          uVar4 = remaining << 1;
-          uVar7 = 6;
-          uVar6 = uVar2;
+          maskedEntryThenSrcRegisterField = srcVectorBaseReg * 0x800 + 0x1800;
+          entryStateThenDestRegisterFields = destRowThenDestRegister << 0x15 | destRowThenDestRegister << 0x10;
+          entryBitShiftThenMaskThenInstructionWord = 0xc0;
+          operandRegisterThenRemaining2 = 3;
+          destRegisterFieldThenEntryBitShift = remaining << 1;
+          fieldShiftThenInstructionWord = 6;
+          entryMaskThenSrcRegisterField = maskedEntryThenSrcRegisterField;
           do {
-            uVar9 = (param_2 << (uVar4 & 0x3e) & uVar1) >> (uVar7 & 0x3f);
-            if (uVar9 - 1 < 2) {
-              param_2 = param_2 | uVar1 >> (uVar4 & 0x3e);
-              if (uVar9 == 2) {
-                uVar1 = uVar5 | uVar6 | 0xec00002a;
+            candidateFieldShift = (entryClassBits << (destRegisterFieldThenEntryBitShift & 0x3e) & entryBitShiftThenMaskThenInstructionWord) >> (fieldShiftThenInstructionWord & 0x3f);
+            if (candidateFieldShift - 1 < 2) {
+              entryClassBits = entryClassBits | entryBitShiftThenMaskThenInstructionWord >> (destRegisterFieldThenEntryBitShift & 0x3e);
+              if (candidateFieldShift == 2) {
+                entryBitShiftThenMaskThenInstructionWord = entryStateThenDestRegisterFields | entryMaskThenSrcRegisterField | 0xec00002a;
               }
               else {
-                uVar1 = uVar5 | uVar2 | 0xec000028;
+                entryBitShiftThenMaskThenInstructionWord = entryStateThenDestRegisterFields | maskedEntryThenSrcRegisterField | 0xec000028;
               }
-              *codeCursor = uVar1;
+              *codeCursor = entryBitShiftThenMaskThenInstructionWord;
               codeCursor = codeCursor + 1;
               break;
             }
-            remaining2 = remaining2 + -1;
-            uVar1 = uVar1 << 8;
-            uVar7 = uVar7 + 8;
-            uVar6 = uVar6 - 0x800;
-            uVar2 = uVar2 - 0x800;
-          } while (-1 < remaining2);
-          if (remaining2 == -1) {
-            uVar1 = 0xc0;
-            remaining2 = 3;
-            srcCursor2 = (int *)(iVar13 + 0x30);
-            uVar6 = param_4 * 0x10000 + 0x30000;
+            operandRegisterThenRemaining2 = operandRegisterThenRemaining2 + -1;
+            entryBitShiftThenMaskThenInstructionWord = entryBitShiftThenMaskThenInstructionWord << 8;
+            fieldShiftThenInstructionWord = fieldShiftThenInstructionWord + 8;
+            entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField - 0x800;
+            maskedEntryThenSrcRegisterField = maskedEntryThenSrcRegisterField - 0x800;
+          } while (-1 < operandRegisterThenRemaining2);
+          if (operandRegisterThenRemaining2 == -1) {
+            entryBitShiftThenMaskThenInstructionWord = 0xc0;
+            operandRegisterThenRemaining2 = 3;
+            srcCursor2 = (int *)(destRegisterThenMatrixMapCursor + 0x30);
+            entryMaskThenSrcRegisterField = srcVectorBaseReg * 0x10000 + 0x30000;
             do {
-              if ((param_2 << (uVar4 & 0x3e) & uVar1) == 0) {
-                param_2 = param_2 | uVar1 >> (uVar4 & 0x3e);
-                *codeCursor = iVar15 << 0x15 | uVar6 | iVar15 << 0xb | *srcCursor2 << 6 | 0xec00003a;
+              if ((entryClassBits << (destRegisterFieldThenEntryBitShift & 0x3e) & entryBitShiftThenMaskThenInstructionWord) == 0) {
+                entryClassBits = entryClassBits | entryBitShiftThenMaskThenInstructionWord >> (destRegisterFieldThenEntryBitShift & 0x3e);
+                *codeCursor = destRowThenDestRegister << 0x15 | entryMaskThenSrcRegisterField | destRowThenDestRegister << 0xb | *srcCursor2 << 6 | 0xec00003a;
                 codeCursor = codeCursor + 1;
                 break;
               }
-              remaining2 = remaining2 + -1;
-              uVar1 = uVar1 << 8;
-              uVar6 = uVar6 - 0x10000;
+              operandRegisterThenRemaining2 = operandRegisterThenRemaining2 + -1;
+              entryBitShiftThenMaskThenInstructionWord = entryBitShiftThenMaskThenInstructionWord << 8;
+              entryMaskThenSrcRegisterField = entryMaskThenSrcRegisterField - 0x10000;
               srcCursor2 = srcCursor2 + -4;
-            } while (-1 < remaining2);
+            } while (-1 < operandRegisterThenRemaining2);
           }
           remaining = remaining + -1;
-          iVar13 = iVar13 + -4;
-          iVar15 = iVar15 + -1;
+          destRegisterThenMatrixMapCursor = destRegisterThenMatrixMapCursor + -4;
+          destRowThenDestRegister = destRowThenDestRegister + -1;
         } while (-1 < remaining);
-        iVar12 = iVar12 + 1;
-        if (2 < iVar12) {
+        matrixMapRowCursorThenPassIndex = matrixMapRowCursorThenPassIndex + 1;
+        if (2 < matrixMapRowCursorThenPassIndex) {
           return codeCursor;
         }
       } while( true );

@@ -1435,11 +1435,11 @@ use	_gleSetFunctionIDToList	iVar12	loopIndex2	INFERRED	counter: starts at a cons
 use	_gleSetFunctionIDToList	iVar12	loopIndex2	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*iVar12\ =\ iVar12\ \+\ 1;$	+2
 local	_gleSetFunctionIDToList	puVar9	dstCursor	INFERRED	pointer advanced by a constant stride each iteration and only written through
 local	_gleEmitTransformInstructions	iVar10	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ 3;$	+1
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ iVar14\ \+\ \-1;$	+1
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(\-1\ <\ iVar14\);$	+2
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ 3;$@2	+1
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ iVar14\ \+\ \-1;$@2	+1
-use	_gleEmitTransformInstructions	iVar14	remaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(\-1\ <\ iVar14\);$@2	+1
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ 3;$	+1
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ iVar14\ \+\ \-1;$	+1
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(\-1\ <\ iVar14\);$	+2
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ 3;$@2	+1
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar14\ =\ iVar14\ \+\ \-1;$@2	+1
+use	_gleEmitTransformInstructions	iVar14	operandRegisterThenRemaining2	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(\-1\ <\ iVar14\);$@2	+1
 local	_gleEmitTransformInstructions	piVar3	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_gleEmitTransformInstructions	piVar11	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through
