@@ -6976,151 +6976,151 @@ int _gleRTCAddAChunk_c20b0(srcCursor, dstCursor)
 }
 
 /* _gleBuildInterpFunc @ 0xc20e0 (876 bytes) */
-int _gleBuildInterpFunc(glContext, param_2)
+int _gleBuildInterpFunc(glContext, interpFeatureBits)
   int glContext;
-  uint param_2;
+  uint interpFeatureBits;
 {
-  bool bVar1;
-  uint uVar2;
-  int iVar3;
-  undefined *puVar4;
+  bool noByteSwap;
+  uint vertexArrayFlags;
+  int cacheElem;
+  undefined *pushInstructionsFunc;
   undefined *codeChunk;
-  int iVar5;
+  int emitCursorThenFunctionWordCount;
   int chunkWordCount;
-  char cVar7;
+  char flushDataMode;
   
-  uVar2 = *(uint *)(glContext + 0x498c);
-  cVar7 = (*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1;
+  vertexArrayFlags = *(uint *)(glContext + 0x498c);
+  flushDataMode = (*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1;
   if (0x20 < *(ushort *)(glContext + 0x4990)) {
-    cVar7 = cVar7 << 1;
+    flushDataMode = flushDataMode << 1;
   }
-  iVar3 = _gleCreateFuncCacheElem(*(undefined4 *)(glContext + 0x49b8),0x130);
-  if (iVar3 == 0) {
+  cacheElem = _gleCreateFuncCacheElem(*(undefined4 *)(glContext + 0x49b8),0x130);
+  if (cacheElem == 0) {
     return PTR__gleRTCNoop_00112058;
   }
-  *(uint *)(iVar3 + 8) = param_2;
+  *(uint *)(cacheElem + 8) = interpFeatureBits;
   if (*(short *)(glContext + 0x49c2) == *(short *)(glContext + 0x49c0)) {
-    ((void (*)())_gleDeleteFuncCacheElem)(*(undefined4 *)(iVar3 + 4));
+    ((void (*)())_gleDeleteFuncCacheElem)(*(undefined4 *)(cacheElem + 4));
   }
   else {
     *(short *)(glContext + 0x49c2) = *(short *)(glContext + 0x49c2) + 1;
   }
-  bVar1 = (uVar2 >> 0xf & 1) == 0;
-  if (bVar1) {
+  noByteSwap = (vertexArrayFlags >> 0xf & 1) == 0;
+  if (noByteSwap) {
     codeChunk = &_gleVAPrologRTC_10b2d0;
   }
   else {
     codeChunk = &_gleVASwapPrologRTC;
   }
-  iVar5 = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar3 + 0x20);
-  iVar5 = iVar3 + 0x20 + iVar5 * 4;
-  if ((param_2 & 0x10) == 0) {
-    if ((param_2 & 8) == 0) {
-      if ((param_2 & 4) == 0) {
+  emitCursorThenFunctionWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,cacheElem + 0x20);
+  emitCursorThenFunctionWordCount = cacheElem + 0x20 + emitCursorThenFunctionWordCount * 4;
+  if ((interpFeatureBits & 0x10) == 0) {
+    if ((interpFeatureBits & 8) == 0) {
+      if ((interpFeatureBits & 4) == 0) {
         codeChunk = &_gleVASetOffsetsGr;
       }
       else {
         codeChunk = &_gleVASetOffsetsFogGr;
       }
     }
-    else if ((param_2 & 4) == 0) {
+    else if ((interpFeatureBits & 4) == 0) {
       codeChunk = &_gleVASetOffsetsTex;
     }
     else {
       codeChunk = &_gleVASetOffsetsFogTex;
     }
   }
-  else if ((param_2 & 4) == 0) {
+  else if ((interpFeatureBits & 4) == 0) {
     codeChunk = &_gleVASetOffsetsTex2;
   }
   else {
     codeChunk = &_gleVASetOffsetsFogTex2;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
-  if (bVar1) {
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
+  if (noByteSwap) {
     codeChunk = &_gleVALoadVertices;
   }
   else {
     codeChunk = &_gleVASwapLoadVertices;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
   if ((*(uint *)PTR__gle_processor_0011204c & 0x10) == 0) {
     codeChunk = &_gleVAInterpVertex;
   }
   else {
     codeChunk = &_gleVAInterpVertexAV;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
-  if (bVar1) {
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
+  if (noByteSwap) {
     codeChunk = &_gleVAStoreVertex;
   }
   else {
     codeChunk = &_gleVASwapStoreVertex;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
-  if ((param_2 & 2) != 0) {
-    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(&_gleVAInterpColor,iVar5);
-    iVar5 = iVar5 + chunkWordCount * 4;
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
+  if ((interpFeatureBits & 2) != 0) {
+    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(&_gleVAInterpColor,emitCursorThenFunctionWordCount);
+    emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
   }
-  if ((param_2 & 4) == 0) {
+  if ((interpFeatureBits & 4) == 0) {
     codeChunk = &_gleVANoFog;
   }
-  else if (bVar1) {
+  else if (noByteSwap) {
     codeChunk = &_gleVAInterpFog;
   }
   else {
     codeChunk = &_gleVASwapInterpFog;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
-  if ((param_2 & 8) != 0) {
-    if (bVar1) {
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
+  if ((interpFeatureBits & 8) != 0) {
+    if (noByteSwap) {
       codeChunk = &_gleVAInterpTexCoord0;
     }
     else {
       codeChunk = &_gleVASwapInterpTexCoord0;
     }
-    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-    iVar5 = iVar5 + chunkWordCount * 4;
+    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+    emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
   }
-  if ((param_2 & 0x10) != 0) {
-    if (bVar1) {
+  if ((interpFeatureBits & 0x10) != 0) {
+    if (noByteSwap) {
       codeChunk = &_gleVAInterpTexCoord1;
     }
     else {
       codeChunk = &_gleVASwapInterpTexCoord1;
     }
-    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-    iVar5 = iVar5 + chunkWordCount * 4;
+    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+    emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
   }
-  if (cVar7 == '\x01') {
+  if (flushDataMode == '\x01') {
     codeChunk = &_gleVASingleFlushDataRTC_10b2f0;
   }
   else {
-    if (cVar7 != '\x02') goto LAB_000c23b8;
+    if (flushDataMode != '\x02') goto LAB_000c23b8;
     codeChunk = &_gleVADoubleFlushDataRTC_10b318;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = iVar5 + chunkWordCount * 4;
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
 LAB_000c23b8:
-  if (bVar1) {
+  if (noByteSwap) {
     codeChunk = &_gleVAEpilogRTC_10b348;
   }
   else {
     codeChunk = &_gleVASwapEpilogRTC;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,iVar5);
-  iVar5 = ((iVar5 + chunkWordCount * 4) - iVar3) + -0x20 >> 2;
-  if (iVar5 < 0x131) {
-    iVar3 = _gleShrinkFuncCacheElem(iVar3,iVar5);
-    puVar4 = PTR__glePushInstructions_00112054;
-    *(int *)(glContext + 0x49b8) = iVar3;
-    (**(code **)puVar4)(iVar5,(undefined *)(iVar3 + 0x20));
-    return (undefined *)(iVar3 + 0x20);
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
+  emitCursorThenFunctionWordCount = ((emitCursorThenFunctionWordCount + chunkWordCount * 4) - cacheElem) + -0x20 >> 2;
+  if (emitCursorThenFunctionWordCount < 0x131) {
+    cacheElem = _gleShrinkFuncCacheElem(cacheElem,emitCursorThenFunctionWordCount);
+    pushInstructionsFunc = PTR__glePushInstructions_00112054;
+    *(int *)(glContext + 0x49b8) = cacheElem;
+    (**(code **)pushInstructionsFunc)(emitCursorThenFunctionWordCount,(undefined *)(cacheElem + 0x20));
+    return (undefined *)(cacheElem + 0x20);
   }
                     
   _exit(1);
@@ -7155,64 +7155,67 @@ int _gleRTCAddAChunk_c2458(srcCursor, dstCursor)
 }
 
 /* _gleBuildCompileFuncTCLNO @ 0xc2488 (1528 bytes) */
-int _gleBuildCompileFuncTCLNO(glContext, param_2)
+int _gleBuildCompileFuncTCLNO(glContext, compileKey)
   int glContext;
-  uint param_2;
+  uint compileKey;
 {
-  bool bVar1;
-  bool bVar2;
-  uint uVar3;
-  bool bVar4;
-  bool bVar5;
-  int iVar6;
+  bool singleFlush;
+  bool usesCopyFuncs;
+  uint flushUnitCount;
+  bool noWComponent;
+  bool noByteSwap;
+  int negatedWFieldBits;
   int chunkWordCount2;
-  int iVar7;
+  int cacheElem;
   int chunkWordCountThenCodeCursor;
   int chunkWordCount3;
   int chunkWordCountThenCodeCursor2;
   int chunkWordCount;
-  undefined *puVar11;
+  undefined *pushInstructionsFunc;
   undefined *codeChunk;
-  undefined4 uVar12;
-  uint uVar13;
-  undefined4 *puVar14;
+  undefined4 loopBranchWord;
+  uint byteSwapFlag;
+  uint tex1FieldBits;
+  uint tex0FieldBits;
+  uint colorFieldBits;
+  undefined4 *loopEndSlot;
   
-  bVar2 = false;
-  iVar6 = -(param_2 >> 0x12 & 0x21);
-  uVar13 = *(uint *)(glContext + 0x498c) >> 0xf & 1;
-  uVar3 = (uint)((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1) *
+  usesCopyFuncs = false;
+  negatedWFieldBits = -(compileKey >> 0x12 & 0x21);
+  byteSwapFlag = *(uint *)(glContext + 0x498c) >> 0xf & 1;
+  flushUnitCount = (uint)((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1) *
           ((int)(*(ushort *)(glContext + 0x4990) + 0x1f) >> 5) & 0xff;
-  iVar7 = _gleCreateFuncCacheElem(*(undefined4 *)(glContext + 0x49b4),0x180);
-  if (iVar7 == 0) {
+  cacheElem = _gleCreateFuncCacheElem(*(undefined4 *)(glContext + 0x49b4),0x180);
+  if (cacheElem == 0) {
     return PTR__gleRTCNoop_00112058;
   }
-  *(uint *)(iVar7 + 8) = param_2;
+  *(uint *)(cacheElem + 8) = compileKey;
   if (*(short *)(glContext + 0x49be) == *(short *)(glContext + 0x49bc)) {
-    ((void (*)())_gleDeleteFuncCacheElem)(*(undefined4 *)(iVar7 + 4));
+    ((void (*)())_gleDeleteFuncCacheElem)(*(undefined4 *)(cacheElem + 4));
   }
   else {
     *(short *)(glContext + 0x49be) = *(short *)(glContext + 0x49be) + 1;
   }
-  bVar1 = uVar3 == 1;
-  chunkWordCountThenCodeCursor = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAPrologNoTransRTC,iVar7 + 0x20);
-  chunkWordCountThenCodeCursor = iVar7 + 0x20 + chunkWordCountThenCodeCursor * 4;
-  if (bVar1) {
+  singleFlush = flushUnitCount == 1;
+  chunkWordCountThenCodeCursor = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAPrologNoTransRTC,cacheElem + 0x20);
+  chunkWordCountThenCodeCursor = cacheElem + 0x20 + chunkWordCountThenCodeCursor * 4;
+  if (singleFlush) {
     codeChunk = &_gleVASingleFlushSetupRTC;
 LAB_000c2584:
     chunkWordCount3 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount3 * 4;
   }
-  else if (uVar3 == 2) {
+  else if (flushUnitCount == 2) {
     codeChunk = &_gleVADoubleFlushSetupRTC;
     goto LAB_000c2584;
   }
-  if ((param_2 >> 0x10 & 0x21) == 0x21) {
-    chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_vertex_load_array)[param_2 >> 0xc & 0xf],chunkWordCountThenCodeCursor);
+  if ((compileKey >> 0x10 & 0x21) == 0x21) {
+    chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_vertex_load_array)[compileKey >> 0xc & 0xf],chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor + chunkWordCountThenCodeCursor2 * 4;
-    if (iVar6 < 0) {
+    if (negatedWFieldBits < 0) {
       chunkWordCount = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreVertXYZWRTC,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
-      if (uVar13 != 0) {
+      if (byteSwapFlag != 0) {
         codeChunk = &_gleVASwapStoreVertXYZWRTC;
         goto LAB_000c2674;
       }
@@ -7220,24 +7223,24 @@ LAB_000c2584:
     else {
       chunkWordCount = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreVertXYZRTC,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
-      if (uVar13 != 0) {
+      if (byteSwapFlag != 0) {
         codeChunk = &_gleVASwapStoreVertXYZRTC;
         goto LAB_000c2674;
       }
     }
   }
   else {
-    bVar2 = true;
+    usesCopyFuncs = true;
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor;
-    if (iVar6 < 0) {
-      if (uVar13 == 0) {
+    if (negatedWFieldBits < 0) {
+      if (byteSwapFlag == 0) {
         codeChunk = &_gleVACopyVertXYZWRTC;
       }
       else {
         codeChunk = &_gleVASwapCopyVertXYZWRTC;
       }
     }
-    else if (uVar13 == 0) {
+    else if (byteSwapFlag == 0) {
       codeChunk = &_gleVACopyVertXYZRTC;
     }
     else {
@@ -7247,12 +7250,12 @@ LAB_000c2674:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
   }
-  bVar5 = uVar13 == 0;
-  bVar4 = -1 < iVar6;
-  uVar13 = param_2 >> 0x11 & 0x21;
-  if (uVar13 == 0x20) {
-    bVar2 = true;
-    if (bVar4) {
+  noByteSwap = byteSwapFlag == 0;
+  noWComponent = -1 < negatedWFieldBits;
+  colorFieldBits = compileKey >> 0x11 & 0x21;
+  if (colorFieldBits == 0x20) {
+    usesCopyFuncs = true;
+    if (noWComponent) {
       codeChunk = &_gleVAColorFuncCopy12;
     }
     else {
@@ -7262,21 +7265,21 @@ LAB_000c2734:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar13 < 0x21) {
-    if (uVar13 == 1) {
+  else if (colorFieldBits < 0x21) {
+    if (colorFieldBits == 1) {
       codeChunk = &_gleVAColorFuncCurrent;
 LAB_000c26ec:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (bVar4) {
-        if (bVar5) {
+      if (noWComponent) {
+        if (noByteSwap) {
           codeChunk = &_gleVAStoreColor12;
         }
         else {
           codeChunk = &_gleVASwapColor12;
         }
       }
-      else if (bVar5) {
+      else if (noByteSwap) {
         codeChunk = &_gleVAStoreColor16;
       }
       else {
@@ -7285,14 +7288,14 @@ LAB_000c26ec:
       goto LAB_000c2734;
     }
   }
-  else if (uVar13 == 0x21) {
-    codeChunk = *(undefined **)((int)&_color_func_array + (param_2 >> 6 & 0x3c));
+  else if (colorFieldBits == 0x21) {
+    codeChunk = *(undefined **)((int)&_color_func_array + (compileKey >> 6 & 0x3c));
     goto LAB_000c26ec;
   }
-  uVar13 = param_2 >> 0x13 & 0x21;
-  if (uVar13 == 0x20) {
-    bVar2 = true;
-    if (bVar4) {
+  tex0FieldBits = compileKey >> 0x13 & 0x21;
+  if (tex0FieldBits == 0x20) {
+    usesCopyFuncs = true;
+    if (noWComponent) {
       codeChunk = &_gleVATex0FuncCopyST16;
     }
     else {
@@ -7300,16 +7303,16 @@ LAB_000c26ec:
     }
     goto LAB_000c280c;
   }
-  if (uVar13 < 0x21) {
-    if (uVar13 == 1) {
+  if (tex0FieldBits < 0x21) {
+    if (tex0FieldBits == 1) {
       codeChunk = &_gleVATex0LoadCurrent;
 LAB_000c27ac:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (bVar4) {
+      if (noWComponent) {
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex0ST16,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-        if (!bVar5) {
+        if (!noByteSwap) {
           codeChunk = &_gleVASwapTex0ST16;
           goto LAB_000c280c;
         }
@@ -7317,7 +7320,7 @@ LAB_000c27ac:
       else {
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex0STQ20,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-        if (!bVar5) {
+        if (!noByteSwap) {
           codeChunk = &_gleVASwapTex0STQ20;
 LAB_000c280c:
           chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
@@ -7326,14 +7329,14 @@ LAB_000c280c:
       }
     }
   }
-  else if (uVar13 == 0x21) {
-    codeChunk = *(undefined **)((int)&_tex0_func_array + (param_2 >> 2 & 0x3c));
+  else if (tex0FieldBits == 0x21) {
+    codeChunk = *(undefined **)((int)&_tex0_func_array + (compileKey >> 2 & 0x3c));
     goto LAB_000c27ac;
   }
-  uVar13 = param_2 >> 0x14 & 0x21;
-  if (uVar13 == 0x20) {
-    bVar2 = true;
-    if (bVar4) {
+  tex1FieldBits = compileKey >> 0x14 & 0x21;
+  if (tex1FieldBits == 0x20) {
+    usesCopyFuncs = true;
+    if (noWComponent) {
       codeChunk = &_gleVATex1FuncCopyST24;
     }
     else {
@@ -7343,56 +7346,56 @@ LAB_000c291c:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar13 < 0x21) {
-    if (uVar13 == 1) {
+  else if (tex1FieldBits < 0x21) {
+    if (tex1FieldBits == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATex1LoadCurrent,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (!bVar4) goto LAB_000c28d0;
+      if (!noWComponent) goto LAB_000c28d0;
 LAB_000c28f8:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex1ST24,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (!bVar5) {
+      if (!noByteSwap) {
         codeChunk = &_gleVASwapTex1ST24;
         goto LAB_000c291c;
       }
     }
   }
-  else if (uVar13 == 0x21) {
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex1_func_array)[param_2 & 0xf],chunkWordCountThenCodeCursor2);
+  else if (tex1FieldBits == 0x21) {
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex1_func_array)[compileKey & 0xf],chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    if (bVar4) goto LAB_000c28f8;
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_tex1_tcl_array + (param_2 & 0xc)),chunkWordCountThenCodeCursor2);
+    if (noWComponent) goto LAB_000c28f8;
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_tex1_tcl_array + (compileKey & 0xc)),chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
 LAB_000c28d0:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex1STQ32,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    if (!bVar5) {
+    if (!noByteSwap) {
       codeChunk = &_gleVASwapTex1STQ32;
       goto LAB_000c291c;
     }
   }
-  if (bVar1) {
+  if (singleFlush) {
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
 LAB_000c2950:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar3 == 2) {
+  else if (flushUnitCount == 2) {
     codeChunk = &_gleVADoubleFlushDataRTC_10c070;
     goto LAB_000c2950;
   }
-  if (bVar2) {
+  if (usesCopyFuncs) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAIncOldDataRTC,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAEndLoopRTC,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-  puVar14 = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
-  if (bVar1) {
+  loopEndSlot = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
+  if (singleFlush) {
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
   }
   else {
-    if (uVar3 != 2) goto LAB_000c29e8;
+    if (flushUnitCount != 2) goto LAB_000c29e8;
     codeChunk = &_gleVADoubleCompleteDataRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
@@ -7400,16 +7403,16 @@ LAB_000c2950:
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVACompleteFlushDataRTC_10c098,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
 LAB_000c29e8:
-  iVar6 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAEpilogNoTransRTC,chunkWordCountThenCodeCursor2);
-  uVar12 = ((int (*)())_gleRTCBuildABranch_c244c)(*puVar14,chunkWordCountThenCodeCursor - (int)puVar14 >> 2);
-  *puVar14 = uVar12;
-  iVar6 = ((chunkWordCountThenCodeCursor2 + iVar6 * 4) - iVar7) + -0x20 >> 2;
-  if (iVar6 < 0x181) {
-    iVar7 = _gleShrinkFuncCacheElem(iVar7,iVar6);
-    puVar11 = PTR__glePushInstructions_00112054;
-    *(int *)(glContext + 0x49b4) = iVar7;
-    (**(code **)puVar11)(iVar6,(undefined *)(iVar7 + 0x20));
-    return (undefined *)(iVar7 + 0x20);
+  chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAEpilogNoTransRTC,chunkWordCountThenCodeCursor2);
+  loopBranchWord = ((int (*)())_gleRTCBuildABranch_c244c)(*loopEndSlot,chunkWordCountThenCodeCursor - (int)loopEndSlot >> 2);
+  *loopEndSlot = loopBranchWord;
+  chunkWordCount2 = ((chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4) - cacheElem) + -0x20 >> 2;
+  if (chunkWordCount2 < 0x181) {
+    cacheElem = _gleShrinkFuncCacheElem(cacheElem,chunkWordCount2);
+    pushInstructionsFunc = PTR__glePushInstructions_00112054;
+    *(int *)(glContext + 0x49b4) = cacheElem;
+    (**(code **)pushInstructionsFunc)(chunkWordCount2,(undefined *)(cacheElem + 0x20));
+    return (undefined *)(cacheElem + 0x20);
   }
                     
   _exit(1);
@@ -7421,11 +7424,11 @@ int _gleBuildCompileFuncNO(glContext, funcKey)
   uint funcKey;
 {
   bool singleFlushSetup;
-  uint uVar2;
-  bool bVar3;
+  uint vertexFieldBits;
+  bool usesCopyFuncs;
   bool noByteSwap;
   int funcCacheElem;
-  undefined *puVar6;
+  undefined *pushInstructionsFunc;
   undefined *codeChunk;
   int chunkWordCountThenCodeCursor;
   int emittedWordCount;
@@ -7434,11 +7437,15 @@ int _gleBuildCompileFuncNO(glContext, funcKey)
   int chunkWordCount2;
   undefined4 loopBranchInstruction;
   char flushSetupKind;
-  uint uVar12;
+  uint byteSwapFlag;
+  uint tex1FieldBits;
+  uint tex0FuncIndex;
+  uint tex0FieldBits;
+  uint colorFieldBits;
   undefined4 *loopBranchWord;
   
-  bVar3 = false;
-  uVar12 = *(uint *)(glContext + 0x498c) >> 0xf & 1;
+  usesCopyFuncs = false;
+  byteSwapFlag = *(uint *)(glContext + 0x498c) >> 0xf & 1;
   flushSetupKind = (*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1;
   if (0x20 < *(ushort *)(glContext + 0x4990)) {
     flushSetupKind = flushSetupKind << 1;
@@ -7454,8 +7461,8 @@ int _gleBuildCompileFuncNO(glContext, funcKey)
   else {
     *(short *)(glContext + 0x49be) = *(short *)(glContext + 0x49be) + 1;
   }
-  uVar2 = funcKey >> 0x10;
-  if ((uVar2 & 0x21) == 0x21) {
+  vertexFieldBits = funcKey >> 0x10;
+  if ((vertexFieldBits & 0x21) == 0x21) {
     codeChunk = &_gleVAPrologRTC_10bb18;
   }
   else {
@@ -7474,7 +7481,7 @@ LAB_000c2b8c:
     codeChunk = &_gleVADoubleFlushSetupRTC;
     goto LAB_000c2b8c;
   }
-  if ((uVar2 & 0x21) == 0x21) {
+  if ((vertexFieldBits & 0x21) == 0x21) {
     chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_vertex_func_array + (funcKey >> 10 & 0x3c)),chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor + chunkWordCountThenCodeCursor2 * 4;
     if ((funcKey & 0x10000000) == 0) {
@@ -7485,15 +7492,15 @@ LAB_000c2b8c:
     }
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    if (uVar12 != 0) {
+    if (byteSwapFlag != 0) {
       codeChunk = &_gleVASwapStoreVertXYZWRTC;
       goto LAB_000c2c2c;
     }
   }
   else {
-    bVar3 = true;
+    usesCopyFuncs = true;
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor;
-    if (uVar12 == 0) {
+    if (byteSwapFlag == 0) {
       codeChunk = &_gleVACopyVertXYZWRTC;
     }
     else {
@@ -7503,17 +7510,17 @@ LAB_000c2c2c:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  noByteSwap = uVar12 == 0;
-  uVar12 = funcKey >> 0x11 & 0x21;
-  if (uVar12 == 0x20) {
+  noByteSwap = byteSwapFlag == 0;
+  colorFieldBits = funcKey >> 0x11 & 0x21;
+  if (colorFieldBits == 0x20) {
     codeChunk = &_gleVAColorFuncCopy16;
-    bVar3 = true;
+    usesCopyFuncs = true;
 LAB_000c2cc4:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar12 < 0x21) {
-    if (uVar12 == 1) {
+  else if (colorFieldBits < 0x21) {
+    if (colorFieldBits == 1) {
       codeChunk = &_gleVAColorFuncCurrent;
 LAB_000c2c98:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
@@ -7527,20 +7534,20 @@ LAB_000c2c98:
       goto LAB_000c2cc4;
     }
   }
-  else if (uVar12 == 0x21) {
+  else if (colorFieldBits == 0x21) {
     codeChunk = *(undefined **)((int)&_color_func_array + (funcKey >> 6 & 0x3c));
     goto LAB_000c2c98;
   }
-  uVar12 = funcKey >> 0x13 & 0x21;
-  if (uVar12 == 0x20) {
+  tex0FieldBits = funcKey >> 0x13 & 0x21;
+  if (tex0FieldBits == 0x20) {
     codeChunk = &_gleVATex0FuncCopyST;
-    bVar3 = true;
+    usesCopyFuncs = true;
 LAB_000c2e14:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar12 < 0x21) {
-    if (uVar12 == 1) {
+  else if (tex0FieldBits < 0x21) {
+    if (tex0FieldBits == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATex0LoadCurrent,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATexWDivideSTQ,chunkWordCountThenCodeCursor2);
@@ -7556,13 +7563,13 @@ LAB_000c2e08:
       }
     }
   }
-  else if (uVar12 == 0x21) {
-    uVar12 = funcKey >> 4 & 0xf;
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex0_func_array)[uVar12],chunkWordCountThenCodeCursor2);
+  else if (tex0FieldBits == 0x21) {
+    tex0FuncIndex = funcKey >> 4 & 0xf;
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex0_func_array)[tex0FuncIndex],chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_tex0_divide_array + (funcKey >> 4 & 0xc)),chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    if (uVar12 < 0xc) {
+    if (tex0FuncIndex < 0xc) {
       codeChunk = &_gleVAStoreTex0ST;
     }
     else {
@@ -7573,19 +7580,19 @@ LAB_000c2e08:
     if (!noByteSwap) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVASwapTex0ST,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (uVar12 >= 0xc) goto LAB_000c2e08;
+      if (tex0FuncIndex >= 0xc) goto LAB_000c2e08;
     }
   }
-  uVar12 = funcKey >> 0x14 & 0x21;
-  if (uVar12 == 0x20) {
+  tex1FieldBits = funcKey >> 0x14 & 0x21;
+  if (tex1FieldBits == 0x20) {
     codeChunk = &_gleVATex1FuncCopySTQ;
-    bVar3 = true;
+    usesCopyFuncs = true;
 LAB_000c2ef0:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar12 < 0x21) {
-    if (uVar12 == 1) {
+  else if (tex1FieldBits < 0x21) {
+    if (tex1FieldBits == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATex1LoadCurrent,chunkWordCountThenCodeCursor2);
       codeChunk = &_gleVATexWDivideSTQ;
 LAB_000c2eb8:
@@ -7600,7 +7607,7 @@ LAB_000c2eb8:
       }
     }
   }
-  else if (uVar12 == 0x21) {
+  else if (tex1FieldBits == 0x21) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex1_func_array)[funcKey & 0xf],chunkWordCountThenCodeCursor2);
     codeChunk = *(undefined **)((int)&_tex1_divide_array + (funcKey & 0xc));
     goto LAB_000c2eb8;
@@ -7615,7 +7622,7 @@ LAB_000c2f20:
     codeChunk = &_gleVADoubleFlushDataRTC_10c070;
     goto LAB_000c2f20;
   }
-  if (bVar3) {
+  if (usesCopyFuncs) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAIncOldDataRTC,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -7634,7 +7641,7 @@ LAB_000c2f20:
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVACompleteFlushDataRTC_10c098,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
 LAB_000c2fb8:
-  if ((uVar2 & 0x21) == 0x21) {
+  if ((vertexFieldBits & 0x21) == 0x21) {
     codeChunk = &_gleVAEpilogRTC_10bd34;
   }
   else {
@@ -7646,9 +7653,9 @@ LAB_000c2fb8:
   emittedWordCount = ((chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4) - funcCacheElem) + -0x20 >> 2;
   if (emittedWordCount < 0x181) {
     funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,emittedWordCount);
-    puVar6 = PTR__glePushInstructions_00112054;
+    pushInstructionsFunc = PTR__glePushInstructions_00112054;
     *(int *)(glContext + 0x49b4) = funcCacheElem;
-    (**(code **)puVar6)(emittedWordCount,(undefined *)(funcCacheElem + 0x20));
+    (**(code **)pushInstructionsFunc)(emittedWordCount,(undefined *)(funcCacheElem + 0x20));
     return (undefined *)(funcCacheElem + 0x20);
   }
                     

@@ -1,0 +1,33 @@
+local	_gleBuildCompileFuncTCLNO	param_2	compileKey	CONFIRMED	feature key of the compiled function (stored in the cache element at +8): bits 12-15 vertex load array index, bits 16.. vertex field (0x21 mask), 0x11 colour field, 0x12 W field, 0x13 texcoord 0 field, 0x14 texcoord 1 field
+local	_gleBuildCompileFuncTCLNO	bVar2	usesCopyFuncs	INFERRED	set true on the paths that select the *Copy* chunks instead of the XYZ store chunks
+local	_gleBuildCompileFuncTCLNO	uVar3	flushUnitCount	INFERRED	0 unless (renderer info +0x94 & 3) == 1, then (ctx+0x4990 + 0x1f) >> 5 &0xff: 1 selects the single flush setup/data chunks, 2 the double ones
+local	_gleBuildCompileFuncTCLNO	bVar1	singleFlush	CONFIRMED	flushUnitCount == 1
+local	_gleBuildCompileFuncTCLNO	bVar4	noWComponent	CONFIRMED	-1 < negatedWFieldBits: the XYZ (no W) store/copy chunk variants
+local	_gleBuildCompileFuncTCLNO	bVar5	noByteSwap	CONFIRMED	byteSwapFlag == 0 (ctx+0x498c bit 15 clear): the plain store/colour chunks instead of the *Swap* variants
+use	_gleBuildCompileFuncTCLNO	iVar6	negatedWFieldBits	CONFIRMED	-(compileKey >> 0x12 & 0x21): negative when the W field is nonzero (XYZW chunk variants), tested with < 0	^\s*iVar6\ =\ \-\(param_2\ >>\ 0x12\ \&\ 0x21\);$	+1
+use	_gleBuildCompileFuncTCLNO	iVar6	negatedWFieldBits	CONFIRMED	-(compileKey >> 0x12 & 0x21): negative when the W field is nonzero (XYZW chunk variants), tested with < 0	^\s*if\ \(iVar6\ <\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncTCLNO	iVar6	negatedWFieldBits	CONFIRMED	-(compileKey >> 0x12 & 0x21): negative when the W field is nonzero (XYZW chunk variants), tested with < 0	^\s*if\ \(iVar6\ <\ 0\)\ \{$@2	+1
+use	_gleBuildCompileFuncTCLNO	iVar6	negatedWFieldBits	CONFIRMED	-(compileKey >> 0x12 & 0x21): negative when the W field is nonzero (XYZW chunk variants), tested with < 0	^\s*bVar4\ =\ \-1\ <\ iVar6;$	+1
+use	_gleBuildCompileFuncTCLNO	iVar6	chunkWordCount2	CONFIRMED	return of _gleRTCAddAChunk for the epilog chunk (words appended)	^\s*iVar6\ =\ \(\(int\ \(\*\)\(\)\)_gleRTCAddAChunk_c2458\)\(\&_gleVAEpilogNoTransRTC,iVar9\);$	+1
+use	_gleBuildCompileFuncTCLNO	iVar6	chunkWordCount2	CONFIRMED	return of _gleRTCAddAChunk for the epilog chunk (words appended)	^\s*iVar6\ =\ \(\(iVar9\ \+\ iVar6\ \*\ 4\)\ \-\ iVar7\)\ \+\ \-0x20\ >>\ 2;$	+3
+use	_gleBuildCompileFuncTCLNO	iVar6	chunkWordCount2	CONFIRMED	return of _gleRTCAddAChunk for the epilog chunk (words appended)	^\s*\(\*\*\(code\ \*\*\)puVar11\)\(iVar6,\(undefined\ \*\)\(iVar7\ \+\ 0x20\)\);$	+1
+local	_gleBuildCompileFuncTCLNO	iVar7	cacheElem	CONFIRMED	_gleCreateFuncCacheElem(ctx+0x49b4, 0x180): the function cache element; generated code starts at +0x20
+use	_gleBuildCompileFuncTCLNO	puVar11	pushInstructionsFunc	CONFIRMED	PTR__glePushInstructions: called with (word count, code start) when the function is complete	^\s*puVar11\ =\ PTR__glePushInstructions_00112054;$	+1
+use	_gleBuildCompileFuncTCLNO	puVar11	pushInstructionsFunc	CONFIRMED	PTR__glePushInstructions: called with (word count, code start) when the function is complete	^\s*\(\*\*\(code\ \*\*\)puVar11\)\(iVar6,\(undefined\ \*\)\(iVar7\ \+\ 0x20\)\);$	+1
+local	_gleBuildCompileFuncTCLNO	uVar12	loopBranchWord	CONFIRMED	_gleRTCBuildABranch(*loopEndSlot, ...): the branch instruction patched into the last word of the loop-end chunk
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*uVar13\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x498c\)\ >>\ 0xf\ \&\ 1;$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*if\ \(uVar13\ !=\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*if\ \(uVar13\ !=\ 0\)\ \{$@2	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*if\ \(uVar13\ ==\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*else\ if\ \(uVar13\ ==\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*bVar5\ =\ uVar13\ ==\ 0;$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	colorFieldBits	CONFIRMED	compileKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, others)	^\s*uVar13\ =\ param_2\ >>\ 0x11\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	colorFieldBits	CONFIRMED	compileKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, others)	^\s*else\ if\ \(uVar13\ <\ 0x21\)\ \{$	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	colorFieldBits	CONFIRMED	compileKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, others)	^\s*else\ if\ \(uVar13\ ==\ 0x21\)\ \{$	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	tex0FieldBits	CONFIRMED	compileKey >> 0x13 & 0x21: texcoord 0 source	^\s*uVar13\ =\ param_2\ >>\ 0x13\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	tex0FieldBits	CONFIRMED	compileKey >> 0x13 & 0x21: texcoord 0 source	^\s*if\ \(uVar13\ <\ 0x21\)\ \{$	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	tex0FieldBits	CONFIRMED	compileKey >> 0x13 & 0x21: texcoord 0 source	^\s*else\ if\ \(uVar13\ ==\ 0x21\)\ \{$@2	+1
+use	_gleBuildCompileFuncTCLNO	uVar13	tex1FieldBits	CONFIRMED	compileKey >> 0x14 & 0x21: texcoord 1 source	^\s*uVar13\ =\ param_2\ >>\ 0x14\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	tex1FieldBits	CONFIRMED	compileKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar13\ <\ 0x21\)\ \{$@2	+2
+use	_gleBuildCompileFuncTCLNO	uVar13	tex1FieldBits	CONFIRMED	compileKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar13\ ==\ 0x21\)\ \{$@3	+1
+local	_gleBuildCompileFuncTCLNO	puVar14	loopEndSlot	CONFIRMED	end of the loop-end chunk - 4: the last word, patched with the loop branch

@@ -1814,198 +1814,198 @@ void _gleFlushIndexStack(glContext)
 int _gleCompileTCLVertexArray(glContext)
   int glContext;
 {
-  bool bVar1;
-  ushort uVar2;
-  int iVar3;
-  int *piVar4;
-  code *pcVar5;
-  int iVar6;
-  uint uVar7;
-  undefined4 *puVar8;
-  uint uVar9;
-  int *piVar10;
-  int iVar11;
-  uint uVar12;
-  int *piVar13;
-  undefined4 uVar14;
-  int iVar15;
-  int iVar16;
-  uint uVar17;
-  uint uVar18;
-  int local_40 [6];
+  bool texCoordFieldTooLargeThenSkipBufferUnlock;
+  ushort previousVertexStride;
+  int remainingBufferVertices;
+  int *cacheElemCursor;
+  code *compiledFunc;
+  int firstVertexIndexThenLockedBufferThenWritePointer;
+  uint vertexKeyBits;
+  undefined4 *cacheListTailElem;
+  uint currentFlagsLow16ThenArrayStateBits;
+  int *cacheListHead;
+  int indexArrayBase;
+  uint rendererFormatWordThenEnabledArrayMask;
+  int *cachePrevElem;
+  undefined4 vertexWritePointerThenCompiledFuncResult;
+  int lockedBufferHandle;
+  int indexCount;
+  uint previousStrideThenFlagBit4ThenVertexStride;
+  uint vertexFormatFlags;
+  int requestedThenGrantedVertexCount [6];
   
-  iVar15 = 0;
+  lockedBufferHandle = 0;
   if (*(int *)(glContext + 0x49ac) == 0) {
     return glContext;
   }
-  iVar16 = *(int *)(glContext + 0x4988);
-  uVar14 = *(undefined4 *)(glContext + 0x49a4);
-  uVar2 = *(ushort *)(glContext + 0x4990);
-  uVar18 = *(uint *)(glContext + 0x4980);
+  indexCount = *(int *)(glContext + 0x4988);
+  vertexWritePointerThenCompiledFuncResult = *(undefined4 *)(glContext + 0x49a4);
+  previousVertexStride = *(ushort *)(glContext + 0x4990);
+  vertexFormatFlags = *(uint *)(glContext + 0x4980);
   if (*(short *)(glContext + 0x4992) == 0) {
-    uVar18 = uVar18 & 0xffff;
+    vertexFormatFlags = vertexFormatFlags & 0xffff;
     *(undefined2 *)(glContext + 0x4992) = 1;
   }
-  iVar11 = *(int *)(glContext + 0x49a0);
-  uVar7 = *(uint *)(glContext + 0x49b0);
-  iVar6 = *(int *)(glContext + 0x4994) + (*(int *)(glContext + 0x499c) - iVar11 >> 2);
-  if ((uVar18 & 0x10) == 0) {
-    if ((uVar18 & 8) == 0) {
-      bVar1 = 7 < (uVar7 >> 0xc & 0xf);
+  indexArrayBase = *(int *)(glContext + 0x49a0);
+  vertexKeyBits = *(uint *)(glContext + 0x49b0);
+  firstVertexIndexThenLockedBufferThenWritePointer = *(int *)(glContext + 0x4994) + (*(int *)(glContext + 0x499c) - indexArrayBase >> 2);
+  if ((vertexFormatFlags & 0x10) == 0) {
+    if ((vertexFormatFlags & 8) == 0) {
+      texCoordFieldTooLargeThenSkipBufferUnlock = 7 < (vertexKeyBits >> 0xc & 0xf);
     }
     else {
-      if (7 < (uVar7 >> 0xc & 0xf)) goto LAB_000da56c;
-      bVar1 = 0xb < (uVar7 >> 4 & 0xf);
+      if (7 < (vertexKeyBits >> 0xc & 0xf)) goto LAB_000da56c;
+      texCoordFieldTooLargeThenSkipBufferUnlock = 0xb < (vertexKeyBits >> 4 & 0xf);
     }
-    if (bVar1) goto LAB_000da56c;
+    if (texCoordFieldTooLargeThenSkipBufferUnlock) goto LAB_000da56c;
 LAB_000da574:
-    uVar18 = uVar18 & 0xfffffffb;
+    vertexFormatFlags = vertexFormatFlags & 0xfffffffb;
   }
   else {
-    if ((((uVar7 >> 0xc & 0xf) < 8) && ((uVar7 >> 4 & 0xf) < 0xc)) && ((uVar7 & 0xf) < 0xc))
+    if ((((vertexKeyBits >> 0xc & 0xf) < 8) && ((vertexKeyBits >> 4 & 0xf) < 0xc)) && ((vertexKeyBits & 0xf) < 0xc))
     goto LAB_000da574;
 LAB_000da56c:
-    uVar18 = uVar18 | 4;
+    vertexFormatFlags = vertexFormatFlags | 4;
   }
-  uVar9 = uVar18 & 0xffff;
-  if (uVar9 == uVar18 >> 0x10) {
-    iVar3 = *(int *)(glContext + 0x4998) - iVar6;
-    uVar17 = (uint)uVar2;
+  currentFlagsLow16ThenArrayStateBits = vertexFormatFlags & 0xffff;
+  if (currentFlagsLow16ThenArrayStateBits == vertexFormatFlags >> 0x10) {
+    remainingBufferVertices = *(int *)(glContext + 0x4998) - firstVertexIndexThenLockedBufferThenWritePointer;
+    previousStrideThenFlagBit4ThenVertexStride = (uint)previousVertexStride;
     goto LAB_000da680;
   }
-  uVar17 = uVar18 & 4;
-  if (uVar17 != (uVar18 >> 0x10 & 4)) {
-    *(uint *)(glContext + 0x497c) = *(uint *)(glContext + 0x497c) | uVar18 & 0x1f;
+  previousStrideThenFlagBit4ThenVertexStride = vertexFormatFlags & 4;
+  if (previousStrideThenFlagBit4ThenVertexStride != (vertexFormatFlags >> 0x10 & 4)) {
+    *(uint *)(glContext + 0x497c) = *(uint *)(glContext + 0x497c) | vertexFormatFlags & 0x1f;
   }
-  if ((uVar18 & 0x10) == 0) {
-    if ((uVar18 & 8) == 0) {
-      if (uVar17 == 0) {
-        uVar17 = 0x10;
-        uVar12 = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x7c);
+  if ((vertexFormatFlags & 0x10) == 0) {
+    if ((vertexFormatFlags & 8) == 0) {
+      if (previousStrideThenFlagBit4ThenVertexStride == 0) {
+        previousStrideThenFlagBit4ThenVertexStride = 0x10;
+        rendererFormatWordThenEnabledArrayMask = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x7c);
       }
       else {
-        uVar17 = 0x14;
-        uVar12 = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x82);
+        previousStrideThenFlagBit4ThenVertexStride = 0x14;
+        rendererFormatWordThenEnabledArrayMask = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x82);
       }
     }
     else {
-      if (uVar17 != 0) {
-        uVar17 = 0x24;
+      if (previousStrideThenFlagBit4ThenVertexStride != 0) {
+        previousStrideThenFlagBit4ThenVertexStride = 0x24;
         *(uint *)(glContext + 0x498c) = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x84);
         if ((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 8) == 0) {
-          uVar17 = 0x20;
+          previousStrideThenFlagBit4ThenVertexStride = 0x20;
         }
         goto LAB_000da61c;
       }
-      uVar17 = 0x18;
-      uVar12 = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x7e);
+      previousStrideThenFlagBit4ThenVertexStride = 0x18;
+      rendererFormatWordThenEnabledArrayMask = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x7e);
     }
 LAB_000da658:
-    *(short *)(glContext + 0x4990) = (short)uVar17;
-    *(uint *)(glContext + 0x498c) = uVar12;
+    *(short *)(glContext + 0x4990) = (short)previousStrideThenFlagBit4ThenVertexStride;
+    *(uint *)(glContext + 0x498c) = rendererFormatWordThenEnabledArrayMask;
   }
   else {
-    if (uVar17 == 0) {
-      uVar17 = 0x20;
-      uVar12 = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x80);
+    if (previousStrideThenFlagBit4ThenVertexStride == 0) {
+      previousStrideThenFlagBit4ThenVertexStride = 0x20;
+      rendererFormatWordThenEnabledArrayMask = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x80);
       goto LAB_000da658;
     }
-    uVar17 = 0x34;
+    previousStrideThenFlagBit4ThenVertexStride = 0x34;
     *(uint *)(glContext + 0x498c) = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0x86);
     if ((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 8) == 0) {
-      uVar17 = 0x2c;
+      previousStrideThenFlagBit4ThenVertexStride = 0x2c;
     }
 LAB_000da61c:
-    *(short *)(glContext + 0x4990) = (short)uVar17;
+    *(short *)(glContext + 0x4990) = (short)previousStrideThenFlagBit4ThenVertexStride;
   }
-  iVar3 = 0;
-  *(uint *)(glContext + 0x4980) = uVar9 | uVar18 << 0x10;
+  remainingBufferVertices = 0;
+  *(uint *)(glContext + 0x4980) = currentFlagsLow16ThenArrayStateBits | vertexFormatFlags << 0x10;
 LAB_000da680:
-  local_40[0] = iVar16 + 8;
-  if (iVar3 < local_40[0]) {
-    iVar15 = *(int *)(glContext + 0x49a8);
-    bVar1 = iVar15 == 0;
-    if (!bVar1) {
-      (**(code **)(glContext + 0x47c8))(*(undefined4 *)(glContext + 0x4688),iVar15);
+  requestedThenGrantedVertexCount[0] = indexCount + 8;
+  if (remainingBufferVertices < requestedThenGrantedVertexCount[0]) {
+    lockedBufferHandle = *(int *)(glContext + 0x49a8);
+    texCoordFieldTooLargeThenSkipBufferUnlock = lockedBufferHandle == 0;
+    if (!texCoordFieldTooLargeThenSkipBufferUnlock) {
+      (**(code **)(glContext + 0x47c8))(*(undefined4 *)(glContext + 0x4688),lockedBufferHandle);
     }
-    iVar6 = (**(code **)(glContext + 0x47c4))
-                      (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(glContext + 0x498c),local_40)
+    firstVertexIndexThenLockedBufferThenWritePointer = (**(code **)(glContext + 0x47c4))
+                      (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)(glContext + 0x498c),requestedThenGrantedVertexCount)
     ;
-    if (iVar6 == 0) {
-      *(uint *)(glContext + 0x4980) = uVar9;
+    if (firstVertexIndexThenLockedBufferThenWritePointer == 0) {
+      *(uint *)(glContext + 0x4980) = currentFlagsLow16ThenArrayStateBits;
       *(undefined4 *)(glContext + 0x4998) = 0;
       *(undefined4 *)(glContext + 0x4994) = 0;
       *(undefined4 *)(glContext + 0x49a4) = 0;
-      if (bVar1) {
+      if (texCoordFieldTooLargeThenSkipBufferUnlock) {
         return 0;
       }
-      uVar14 = (**(code **)(glContext + 0x47cc))(*(undefined4 *)(glContext + 0x4688),iVar15);
+      vertexWritePointerThenCompiledFuncResult = (**(code **)(glContext + 0x47cc))(*(undefined4 *)(glContext + 0x4688),lockedBufferHandle);
       *(undefined4 *)(glContext + 0x49a8) = 0;
-      return uVar14;
+      return vertexWritePointerThenCompiledFuncResult;
     }
     *(undefined4 *)(glContext + 0x4994) = 0;
-    *(int *)(glContext + 0x4998) = local_40[0];
-    *(int *)(glContext + 0x49a8) = iVar6;
-    *(int *)(glContext + 0x49a4) = iVar6;
-    iVar11 = *(int *)(glContext + 0x49a0);
-    uVar7 = *(uint *)(glContext + 0x49b0);
+    *(int *)(glContext + 0x4998) = requestedThenGrantedVertexCount[0];
+    *(int *)(glContext + 0x49a8) = firstVertexIndexThenLockedBufferThenWritePointer;
+    *(int *)(glContext + 0x49a4) = firstVertexIndexThenLockedBufferThenWritePointer;
+    indexArrayBase = *(int *)(glContext + 0x49a0);
+    vertexKeyBits = *(uint *)(glContext + 0x49b0);
   }
   else {
-    bVar1 = true;
-    *(int *)(glContext + 0x4994) = iVar6;
-    iVar6 = *(int *)(glContext + 0x49a8) + iVar6 * uVar17;
-    *(int *)(glContext + 0x49a4) = iVar6;
+    texCoordFieldTooLargeThenSkipBufferUnlock = true;
+    *(int *)(glContext + 0x4994) = firstVertexIndexThenLockedBufferThenWritePointer;
+    firstVertexIndexThenLockedBufferThenWritePointer = *(int *)(glContext + 0x49a8) + firstVertexIndexThenLockedBufferThenWritePointer * previousStrideThenFlagBit4ThenVertexStride;
+    *(int *)(glContext + 0x49a4) = firstVertexIndexThenLockedBufferThenWritePointer;
   }
-  *(int *)(glContext + 0x499c) = iVar11 + iVar16 * 4;
-  uVar12 = 0;
-  uVar9 = *(uint *)(*(int *)(glContext + 0x4a60) + 0x334);
-  if ((uVar9 & 0x10000) != 0) {
-    uVar12 = 5;
+  *(int *)(glContext + 0x499c) = indexArrayBase + indexCount * 4;
+  rendererFormatWordThenEnabledArrayMask = 0;
+  currentFlagsLow16ThenArrayStateBits = *(uint *)(*(int *)(glContext + 0x4a60) + 0x334);
+  if ((currentFlagsLow16ThenArrayStateBits & 0x10000) != 0) {
+    rendererFormatWordThenEnabledArrayMask = 5;
   }
-  if ((uVar9 & 0x40000) != 0) {
-    uVar12 = uVar12 | 2;
+  if ((currentFlagsLow16ThenArrayStateBits & 0x40000) != 0) {
+    rendererFormatWordThenEnabledArrayMask = rendererFormatWordThenEnabledArrayMask | 2;
   }
-  if ((uVar9 & 0x1000000) != 0) {
-    uVar12 = uVar12 | 8;
+  if ((currentFlagsLow16ThenArrayStateBits & 0x1000000) != 0) {
+    rendererFormatWordThenEnabledArrayMask = rendererFormatWordThenEnabledArrayMask | 8;
   }
-  if ((uVar9 & 0x2000000) != 0) {
-    uVar12 = uVar12 | 0x10;
+  if ((currentFlagsLow16ThenArrayStateBits & 0x2000000) != 0) {
+    rendererFormatWordThenEnabledArrayMask = rendererFormatWordThenEnabledArrayMask | 0x10;
   }
-  piVar10 = *(int **)(glContext + 0x49b4);
-  uVar18 = (uVar18 & uVar12) << 0x15 |
-           (uVar18 & (*(uint *)(glContext + 0x497c) | ~uVar12) & 0x1f) << 0x10 | uVar7 | 0x30000000;
-  piVar4 = piVar10;
+  cacheListHead = *(int **)(glContext + 0x49b4);
+  vertexFormatFlags = (vertexFormatFlags & rendererFormatWordThenEnabledArrayMask) << 0x15 |
+           (vertexFormatFlags & (*(uint *)(glContext + 0x497c) | ~rendererFormatWordThenEnabledArrayMask) & 0x1f) << 0x10 | vertexKeyBits | 0x30000000;
+  cacheElemCursor = cacheListHead;
   do {
-    if (uVar18 == piVar4[2]) {
-      if (piVar4 != piVar10) {
-        piVar13 = (int *)piVar4[1];
-        *piVar13 = *piVar4;
-        *(int **)(*piVar4 + 4) = piVar13;
-        puVar8 = (undefined4 *)piVar10[1];
-        *puVar8 = piVar4;
-        piVar4[1] = (int)puVar8;
-        *piVar4 = (int)piVar10;
-        piVar10[1] = (int)piVar4;
-        *(int **)(glContext + 0x49b4) = piVar4;
+    if (vertexFormatFlags == cacheElemCursor[2]) {
+      if (cacheElemCursor != cacheListHead) {
+        cachePrevElem = (int *)cacheElemCursor[1];
+        *cachePrevElem = *cacheElemCursor;
+        *(int **)(*cacheElemCursor + 4) = cachePrevElem;
+        cacheListTailElem = (undefined4 *)cacheListHead[1];
+        *cacheListTailElem = cacheElemCursor;
+        cacheElemCursor[1] = (int)cacheListTailElem;
+        *cacheElemCursor = (int)cacheListHead;
+        cacheListHead[1] = (int)cacheElemCursor;
+        *(int **)(glContext + 0x49b4) = cacheElemCursor;
       }
-      pcVar5 = (code *)(piVar4 + 8);
+      compiledFunc = (code *)(cacheElemCursor + 8);
       goto LAB_000da850;
     }
-    piVar4 = (int *)*piVar4;
-  } while (piVar4 != piVar10);
+    cacheElemCursor = (int *)*cacheElemCursor;
+  } while (cacheElemCursor != cacheListHead);
   if ((*(uint *)PTR__gle_processor_0011204c & 0x10) == 0) {
-    pcVar5 = (code *)_gleBuildCompileFuncTCLNO(glContext,uVar18);
+    compiledFunc = (code *)_gleBuildCompileFuncTCLNO(glContext,vertexFormatFlags);
   }
   else {
-    pcVar5 = (code *)_gleBuildCompileFuncTCLAV(glContext,uVar18);
+    compiledFunc = (code *)_gleBuildCompileFuncTCLAV(glContext,vertexFormatFlags);
   }
 LAB_000da850:
-  uVar14 = (*pcVar5)(glContext,iVar6,uVar14,uVar17,(uint)uVar2);
+  vertexWritePointerThenCompiledFuncResult = (*compiledFunc)(glContext,firstVertexIndexThenLockedBufferThenWritePointer,vertexWritePointerThenCompiledFuncResult,previousStrideThenFlagBit4ThenVertexStride,(uint)previousVertexStride);
   *(uint *)(glContext + 0x497c) = ~*(uint *)(glContext + 0x4980) & 0x1f;
-  if (!bVar1) {
-    uVar14 = (**(code **)(glContext + 0x47cc))(*(undefined4 *)(glContext + 0x4688),iVar15);
+  if (!texCoordFieldTooLargeThenSkipBufferUnlock) {
+    vertexWritePointerThenCompiledFuncResult = (**(code **)(glContext + 0x47cc))(*(undefined4 *)(glContext + 0x4688),lockedBufferHandle);
   }
-  return uVar14;
+  return vertexWritePointerThenCompiledFuncResult;
 }
 
 /* _gleCompileClippedVertexArray @ 0xda8b4 (1136 bytes) */

@@ -1289,19 +1289,23 @@ void _updateShaderState(int glContext,int *stageRecordSlots,uint previousByte759
 }
 
 /* _glUseProgramObjectARB_Exec @ 0x8683c (1324 bytes) */
-void _glUseProgramObjectARB_Exec(int glContext,int programObj,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glUseProgramObjectARB_Exec(int glContext,int programObj,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
-  bool bVar1;
+  bool samplerTypeMatchesUnit;
   bool noPreviousProgram;
   undefined2 samplerTypeValue;
   undefined4 samplerUsedValue;
   undefined4 glErrorCode;
   uint unitTargetBits;
-  int iVar6;
-  int iVar7;
+  int newStageRecord;
+  int oldSamplerUsedFlag;
+  int textureUnitStateCursor;
+  int programObjectThenRefCountMinusOne;
   int loopIndex;
-  int iVar9;
-  uint uVar10;
+  int oldStageRecord;
+  int newSamplerUsedFlag;
+  uint unitTargetMask;
+  uint unitIndex;
   undefined4 *dstCursor;
   short *srcCursor4;
   undefined2 *dstCursor2;
@@ -1312,8 +1316,8 @@ void _glUseProgramObjectARB_Exec(int glContext,int programObj,double fparam_1,do
   undefined2 *dstCursor3;
   int *srcCursor2;
   uint *srcCursor8;
-  uint uVar20;
-  uint uVar21;
+  uint oldProgramFlag3e;
+  uint oldFragmentStageFlag;
   int currentProgram;
   int *newStageRecordSlots;
   int *oldStageRecordSlots;
@@ -1324,34 +1328,34 @@ void _glUseProgramObjectARB_Exec(int glContext,int programObj,double fparam_1,do
   
   oldStageRecordSlots = (int *)0x0;
   newStageRecordSlots = (int *)0x0;
-  uVar21 = 0;
-  uVar20 = 1;
+  oldFragmentStageFlag = 0;
+  oldProgramFlag3e = 1;
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
-      fparam_1 = f1AfterCall;
+      forwardedFloatArg1ThenCalleeResult = f1AfterCall;
     }
     currentProgram = *(int *)(glContext + 0x5430);
     noPreviousProgram = currentProgram == 0;
     if (!noPreviousProgram) {
       oldStageRecordSlots = (int *)(currentProgram + 0x20);
-      uVar20 = (uint)*(byte *)(currentProgram + 0x3e);
-      uVar21 = (uint)**(byte **)(currentProgram + 0x24);
+      oldProgramFlag3e = (uint)*(byte *)(currentProgram + 0x3e);
+      oldFragmentStageFlag = (uint)**(byte **)(currentProgram + 0x24);
     }
     if (programObj == 0) {
       *(undefined4 *)(glContext + 0x5430) = 0;
 LAB_00086cd4:
-      ((void (*)())_updateShaderState)(glContext,newStageRecordSlots,uVar20,uVar21,0,fparam_1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
+      ((void (*)())_updateShaderState)(glContext,newStageRecordSlots,oldProgramFlag3e,oldFragmentStageFlag,0,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                          forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
-      if ((!noPreviousProgram) && (iVar7 = *(int *)(currentProgram + 8) + -1, *(int *)(currentProgram + 8) = iVar7, iVar7 == 1))
+      if ((!noPreviousProgram) && (programObjectThenRefCountMinusOne = *(int *)(currentProgram + 8) + -1, *(int *)(currentProgram + 8) = programObjectThenRefCountMinusOne, programObjectThenRefCountMinusOne == 1))
       {
         _gleDeleteHashNameAndObject
                   (glContext,*(int *)(glContext + 0x5148) + 0x6018,*(undefined4 *)(currentProgram + 4));
       }
     }
     else {
-      iVar7 = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x6018,programObj);
-      if (iVar7 == 0) {
+      programObjectThenRefCountMinusOne = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x6018,programObj);
+      if (programObjectThenRefCountMinusOne == 0) {
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
           _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
         }
@@ -1361,43 +1365,43 @@ LAB_00086cd4:
         glErrorCode = 0x501;
         goto LAB_0008694c;
       }
-      if ((*(int *)(iVar7 + 0x10) != 0x8b40) || (*(char *)(iVar7 + 0x3c) != '\x01')) {
+      if ((*(int *)(programObjectThenRefCountMinusOne + 0x10) != 0x8b40) || (*(char *)(programObjectThenRefCountMinusOne + 0x3c) != '\x01')) {
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
           _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
         }
         goto LAB_0008693c;
       }
-      if (iVar7 != *(int *)(glContext + 0x5430)) {
-        *(int *)(glContext + 0x5430) = iVar7;
-        newStageRecordSlots = (int *)(iVar7 + 0x20);
-        if ((**(char **)(iVar7 + 0x20) != '\0') || (**(char **)(iVar7 + 0x24) != '\0')) {
+      if (programObjectThenRefCountMinusOne != *(int *)(glContext + 0x5430)) {
+        *(int *)(glContext + 0x5430) = programObjectThenRefCountMinusOne;
+        newStageRecordSlots = (int *)(programObjectThenRefCountMinusOne + 0x20);
+        if ((**(char **)(programObjectThenRefCountMinusOne + 0x20) != '\0') || (**(char **)(programObjectThenRefCountMinusOne + 0x24) != '\0')) {
           if (noPreviousProgram) {
             loopIndex = 0;
-            if (*(char *)(iVar7 + 0x3e) == '\0') {
+            if (*(char *)(programObjectThenRefCountMinusOne + 0x3e) == '\0') {
               do {
                 if (loopIndex == 0) {
-                  iVar6 = *newStageRecordSlots;
+                  newStageRecord = *newStageRecordSlots;
                   remaining = 0;
                 }
                 else {
-                  iVar6 = *(int *)(iVar7 + 0x24);
+                  newStageRecord = *(int *)(programObjectThenRefCountMinusOne + 0x24);
                   remaining = 0x10;
                 }
                 if (remaining != 0) {
-                  dstCursor = (undefined4 *)(iVar6 + 0x2c);
-                  dstCursor2 = (undefined2 *)(iVar6 + 0x6c);
-                  iVar6 = glContext + 0x3530;
+                  dstCursor = (undefined4 *)(newStageRecord + 0x2c);
+                  dstCursor2 = (undefined2 *)(newStageRecord + 0x6c);
+                  textureUnitStateCursor = glContext + 0x3530;
                   do {
-                    uVar10 = 0;
-                    if (*(int *)(iVar6 + 4) != 0) {
+                    unitTargetMask = 0;
+                    if (*(int *)(textureUnitStateCursor + 4) != 0) {
                       *dstCursor = 1;
-                      uVar10 = *(uint *)(iVar6 + 4);
+                      unitTargetMask = *(uint *)(textureUnitStateCursor + 4);
                     }
-                    if ((uVar10 & 1) == 0) {
-                      if ((uVar10 & 2) == 0) {
-                        if ((uVar10 & 4) == 0) {
-                          if ((uVar10 & 8) == 0) {
-                            if ((uVar10 & 0x10) == 0) {
+                    if ((unitTargetMask & 1) == 0) {
+                      if ((unitTargetMask & 2) == 0) {
+                        if ((unitTargetMask & 4) == 0) {
+                          if ((unitTargetMask & 8) == 0) {
+                            if ((unitTargetMask & 0x10) == 0) {
                               *dstCursor2 = 0;
                             }
                             else {
@@ -1419,7 +1423,7 @@ LAB_00086cd4:
                     else {
                       *dstCursor2 = 0x8b60;
                     }
-                    iVar6 = iVar6 + 0x7c;
+                    textureUnitStateCursor = textureUnitStateCursor + 0x7c;
                     dstCursor = dstCursor + 1;
                     dstCursor2 = dstCursor2 + 1;
                     remaining = remaining + -1;
@@ -1431,23 +1435,23 @@ LAB_00086cd4:
             else {
               do {
                 if (loopIndex == 0) {
-                  iVar6 = *newStageRecordSlots;
+                  newStageRecord = *newStageRecordSlots;
                   remaining = 0;
                 }
                 else {
-                  iVar6 = *(int *)(iVar7 + 0x24);
+                  newStageRecord = *(int *)(programObjectThenRefCountMinusOne + 0x24);
                   remaining = 0x10;
                 }
-                uVar10 = 0;
+                unitIndex = 0;
                 if (remaining != 0) {
-                  srcCursor3 = (int *)(iVar6 + 0x2c);
-                  srcCursor4 = (short *)(iVar6 + 0x6c);
+                  srcCursor3 = (int *)(newStageRecord + 0x2c);
+                  srcCursor4 = (short *)(newStageRecord + 0x6c);
                   srcCursor8 = (uint *)(glContext + 0x3534);
                   do {
                     if (*srcCursor8 == 0) {
                       if (*srcCursor3 == 0) goto LAB_00086c28;
 LAB_00086c90:
-                      *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (uVar10 & 0x3f)
+                      *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (unitIndex & 0x3f)
                       ;
                     }
                     else {
@@ -1456,29 +1460,29 @@ LAB_00086c28:
                       unitTargetBits = *srcCursor8;
                       if ((unitTargetBits & 1) == 0) {
                         if ((unitTargetBits & 2) != 0) {
-                          bVar1 = *srcCursor4 == -0x74a1;
+                          samplerTypeMatchesUnit = *srcCursor4 == -0x74a1;
                           goto LAB_00086c8c;
                         }
                         if ((unitTargetBits & 4) != 0) {
-                          bVar1 = *srcCursor4 == -0x749d;
+                          samplerTypeMatchesUnit = *srcCursor4 == -0x749d;
                           goto LAB_00086c8c;
                         }
                         if ((unitTargetBits & 8) != 0) {
-                          bVar1 = *srcCursor4 == -0x74a2;
+                          samplerTypeMatchesUnit = *srcCursor4 == -0x74a2;
                           goto LAB_00086c8c;
                         }
                         if ((unitTargetBits & 0x10) != 0) {
-                          bVar1 = *srcCursor4 == -0x74a3;
+                          samplerTypeMatchesUnit = *srcCursor4 == -0x74a3;
                           goto LAB_00086c8c;
                         }
                       }
                       else {
-                        bVar1 = *srcCursor4 == -0x74a0;
+                        samplerTypeMatchesUnit = *srcCursor4 == -0x74a0;
 LAB_00086c8c:
-                        if (!bVar1) goto LAB_00086c90;
+                        if (!samplerTypeMatchesUnit) goto LAB_00086c90;
                       }
                     }
-                    uVar10 = uVar10 + 1;
+                    unitIndex = unitIndex + 1;
                     srcCursor3 = srcCursor3 + 1;
                     srcCursor8 = srcCursor8 + 0x1f;
                     srcCursor4 = srcCursor4 + 1;
@@ -1491,23 +1495,23 @@ LAB_00086c8c:
           }
           else {
             loopIndex = 0;
-            if (*(char *)(iVar7 + 0x3e) == '\0') {
+            if (*(char *)(programObjectThenRefCountMinusOne + 0x3e) == '\0') {
               do {
                 if (loopIndex == 0) {
-                  iVar9 = *oldStageRecordSlots;
-                  iVar6 = *newStageRecordSlots;
+                  oldStageRecord = *oldStageRecordSlots;
+                  newStageRecord = *newStageRecordSlots;
                   remaining = 0;
                 }
                 else {
-                  iVar9 = oldStageRecordSlots[1];
+                  oldStageRecord = oldStageRecordSlots[1];
                   remaining = 0x10;
-                  iVar6 = *(int *)(iVar7 + 0x24);
+                  newStageRecord = *(int *)(programObjectThenRefCountMinusOne + 0x24);
                 }
                 if (remaining != 0) {
-                  dstCursor = (undefined4 *)(iVar6 + 0x2c);
-                  srcCursor7 = (undefined4 *)(iVar9 + 0x2c);
-                  dstCursor3 = (undefined2 *)(iVar6 + 0x6c);
-                  srcCursor6 = (undefined2 *)(iVar9 + 0x6c);
+                  dstCursor = (undefined4 *)(newStageRecord + 0x2c);
+                  srcCursor7 = (undefined4 *)(oldStageRecord + 0x2c);
+                  dstCursor3 = (undefined2 *)(newStageRecord + 0x6c);
+                  srcCursor6 = (undefined2 *)(oldStageRecord + 0x6c);
                   do {
                     samplerUsedValue = *srcCursor7;
                     srcCursor7 = srcCursor7 + 1;
@@ -1526,31 +1530,31 @@ LAB_00086c8c:
             else {
               do {
                 if (loopIndex == 0) {
-                  iVar9 = *oldStageRecordSlots;
-                  iVar6 = *newStageRecordSlots;
+                  oldStageRecord = *oldStageRecordSlots;
+                  newStageRecord = *newStageRecordSlots;
                   remaining = 0;
                 }
                 else {
-                  iVar9 = oldStageRecordSlots[1];
+                  oldStageRecord = oldStageRecordSlots[1];
                   remaining = 0x10;
-                  iVar6 = *(int *)(iVar7 + 0x24);
+                  newStageRecord = *(int *)(programObjectThenRefCountMinusOne + 0x24);
                 }
-                uVar10 = 0;
+                unitIndex = 0;
                 if (remaining != 0) {
-                  srcCursor2 = (int *)(iVar9 + 0x2c);
-                  srcCursor = (int *)(iVar6 + 0x2c);
-                  srcCursor4 = (short *)(iVar9 + 0x6c);
-                  srcCursor5 = (short *)(iVar6 + 0x6c);
+                  srcCursor2 = (int *)(oldStageRecord + 0x2c);
+                  srcCursor = (int *)(newStageRecord + 0x2c);
+                  srcCursor4 = (short *)(oldStageRecord + 0x6c);
+                  srcCursor5 = (short *)(newStageRecord + 0x6c);
                   do {
-                    iVar9 = *srcCursor;
+                    newSamplerUsedFlag = *srcCursor;
                     srcCursor = srcCursor + 1;
-                    iVar6 = *srcCursor2;
+                    oldSamplerUsedFlag = *srcCursor2;
                     srcCursor2 = srcCursor2 + 1;
-                    if ((iVar9 != iVar6) || ((iVar9 != 0 && (*srcCursor5 != *srcCursor4)))) {
-                      *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (uVar10 & 0x3f)
+                    if ((newSamplerUsedFlag != oldSamplerUsedFlag) || ((newSamplerUsedFlag != 0 && (*srcCursor5 != *srcCursor4)))) {
+                      *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (unitIndex & 0x3f)
                       ;
                     }
-                    uVar10 = uVar10 + 1;
+                    unitIndex = unitIndex + 1;
                     srcCursor5 = srcCursor5 + 1;
                     srcCursor4 = srcCursor4 + 1;
                     remaining = remaining + -1;
@@ -1561,8 +1565,8 @@ LAB_00086c8c:
             }
           }
         }
-        *(int *)(iVar7 + 8) = *(int *)(iVar7 + 8) + 1;
-        fparam_1 = f1AfterCall1;
+        *(int *)(programObjectThenRefCountMinusOne + 8) = *(int *)(programObjectThenRefCountMinusOne + 8) + 1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall1;
         goto LAB_00086cd4;
       }
     }

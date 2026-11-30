@@ -568,26 +568,22 @@ void _glCombinerParameterfvNV_Exec(glContext, pname, params)
   uint pname;
   float *params;
 {
-  float fVar1;
-  float floatZero;
-  float fVar2;
-  float fVar3;
-  float floatZero2;
-  float fVar4;
-  float floatZero3;
-  float fVar5;
-  float floatZero4;
+  float redOrCombinerCountThenClampedGreen;
+  float alphaInput;
+  float greenThenClampedBlue;
+  float blueThenClampedAlpha;
+  float clampedRed;
   undefined4 glErrorCode;
-  int iVar7;
+  int constantColorRecord;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (pname == 0x854e) {
-      fVar1 = *params;
-      if ((!(fVar1 < 1.0)) &&
+      redOrCombinerCountThenClampedGreen = *params;
+      if ((!(redOrCombinerCountThenClampedGreen < 1.0)) &&
          (!((float)((double)CONCAT44(0x43300000,
                                      *(uint *)(*(int *)(glContext + 0x468c) + 0x98) ^ 0x80000000) -
-                   DOUBLE_00108d58) < fVar1))) {
-        *(int *)(glContext + 0x41fc) = (int)fVar1;
+                   DOUBLE_00108d58) < redOrCombinerCountThenClampedGreen))) {
+        *(int *)(glContext + 0x41fc) = (int)redOrCombinerCountThenClampedGreen;
         goto LAB_000b2eb0;
       }
       if (*(int *)(glContext + 0x7574) != 0) {
@@ -598,31 +594,31 @@ void _glCombinerParameterfvNV_Exec(glContext, pname, params)
     else {
       if (pname < 0x854f) {
         if (pname - 0x852a < 2) {
-          fVar1 = *params;
-          fVar2 = params[3];
-          fVar3 = params[1];
-          fVar4 = params[2];
-          floatZero4 = FLOAT_00108e50;
-          if ((!(fVar1 < 0.0)) && (fVar5 = fVar1, 1.0 < fVar1)) {
-            fVar5 = FLOAT_00108e54;
+          redOrCombinerCountThenClampedGreen = *params;
+          alphaInput = params[3];
+          greenThenClampedBlue = params[1];
+          blueThenClampedAlpha = params[2];
+          clampedRed = FLOAT_00108e50;
+          if ((!(redOrCombinerCountThenClampedGreen < 0.0)) && (clampedRed = redOrCombinerCountThenClampedGreen, 1.0 < redOrCombinerCountThenClampedGreen)) {
+            clampedRed = FLOAT_00108e54;
           }
-          floatZero = FLOAT_00108e50;
-          if ((!(fVar3 < 0.0)) && (fVar1 = fVar3, 1.0 < fVar3)) {
-            fVar1 = FLOAT_00108e54;
+          redOrCombinerCountThenClampedGreen = FLOAT_00108e50;
+          if ((!(greenThenClampedBlue < 0.0)) && (redOrCombinerCountThenClampedGreen = greenThenClampedBlue, 1.0 < greenThenClampedBlue)) {
+            redOrCombinerCountThenClampedGreen = FLOAT_00108e54;
           }
-          floatZero2 = FLOAT_00108e50;
-          if ((!(fVar4 < 0.0)) && (fVar3 = fVar4, 1.0 < fVar4)) {
-            fVar3 = FLOAT_00108e54;
+          greenThenClampedBlue = FLOAT_00108e50;
+          if ((!(blueThenClampedAlpha < 0.0)) && (greenThenClampedBlue = blueThenClampedAlpha, 1.0 < blueThenClampedAlpha)) {
+            greenThenClampedBlue = FLOAT_00108e54;
           }
-          floatZero3 = FLOAT_00108e50;
-          if ((!(fVar2 < 0.0)) && (fVar4 = fVar2, 1.0 < fVar2)) {
-            fVar4 = FLOAT_00108e54;
+          blueThenClampedAlpha = FLOAT_00108e50;
+          if ((!(alphaInput < 0.0)) && (blueThenClampedAlpha = alphaInput, 1.0 < alphaInput)) {
+            blueThenClampedAlpha = FLOAT_00108e54;
           }
-          iVar7 = (pname - 0x852a) * 0x10 + glContext;
-          *(float *)(iVar7 + 0x420c) = fVar4;
-          *(float *)(iVar7 + 0x4200) = fVar5;
-          *(float *)(iVar7 + 0x4204) = fVar1;
-          *(float *)(iVar7 + 0x4208) = fVar3;
+          constantColorRecord = (pname - 0x852a) * 0x10 + glContext;
+          *(float *)(constantColorRecord + 0x420c) = blueThenClampedAlpha;
+          *(float *)(constantColorRecord + 0x4200) = clampedRed;
+          *(float *)(constantColorRecord + 0x4204) = redOrCombinerCountThenClampedGreen;
+          *(float *)(constantColorRecord + 0x4208) = greenThenClampedBlue;
 LAB_000b2eb0:
           *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
           return;

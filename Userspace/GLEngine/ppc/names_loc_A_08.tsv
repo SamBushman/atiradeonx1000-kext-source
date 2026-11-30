@@ -80,11 +80,11 @@ use	_glProgramStringARB_Exec	iVar6	allocatedBlockThenProgramBodyThenCopyOffsetTh
 use	_glProgramStringARB_Exec	iVar6	allocatedBlockThenProgramBodyThenCopyOffsetThenDirtyWordCursor	INFERRED	every definition of the web is the result of malloc(...)	^\s*\*\(undefined1\ \*\)\(iVar6\ \+\ iVar8\)\ =\ 0;$	+1
 use	_glProgramStringARB_Exec	iVar6	allocatedBlockThenProgramBodyThenCopyOffsetThenDirtyWordCursor	INFERRED	every definition of the web is the result of malloc(...)	^\s*\*\(int\ \*\)\(iVar7\ \+\ 0x14\)\ =\ iVar6;$	+1
 use	_glProgramStringARB_Exec	iVar6	allocatedBlockThenProgramBodyThenCopyOffsetThenDirtyWordCursor	INFERRED	every definition of the web is the result of malloc(...)	^\s*_free\(iVar6\);$	+1
-use	_glePPParse	iVar5	allocatedBlock	INFERRED	every definition of the web is the result of calloc(...)	^\s*iVar5\ =\ _calloc\(local_60,8\);$	+1
-use	_glePPParse	iVar5	allocatedBlock	INFERRED	every definition of the web is the result of calloc(...)	^\s*_PPStreamChunkListGetStream\(piVar20,iVar5,\&local_60,iVar22\);$	+1
-use	_glePPParse	iVar5	allocatedBlock	INFERRED	every definition of the web is the result of calloc(...)	^\s*\(\(void\ \(\*\)\(\)\)_glePPLogParameters\)\(param_1,param_2,local_60,iVar5,local_5c,iVar6\);$	+1
-use	_glePPParse	iVar5	allocatedBlock	INFERRED	every definition of the web is the result of calloc(...)	^\s*puVar13\ =\ \(undefined4\ \*\)\(iVar5\ \+\ 4\);$	+1
-use	_glePPParse	iVar5	allocatedBlock	INFERRED	every definition of the web is the result of calloc(...)	^\s*if\ \(iVar5\ !=\ 0\)\ \{$	+2
+use	_glePPParse	iVar5	parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram	INFERRED	every definition of the web is the result of calloc(...)	^\s*iVar5\ =\ _calloc\(local_60,8\);$	+1
+use	_glePPParse	iVar5	parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram	INFERRED	every definition of the web is the result of calloc(...)	^\s*_PPStreamChunkListGetStream\(piVar20,iVar5,\&local_60,iVar22\);$	+1
+use	_glePPParse	iVar5	parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram	INFERRED	every definition of the web is the result of calloc(...)	^\s*\(\(void\ \(\*\)\(\)\)_glePPLogParameters\)\(param_1,param_2,local_60,iVar5,local_5c,iVar6\);$	+1
+use	_glePPParse	iVar5	parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram	INFERRED	every definition of the web is the result of calloc(...)	^\s*puVar13\ =\ \(undefined4\ \*\)\(iVar5\ \+\ 4\);$	+1
+use	_glePPParse	iVar5	parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram	INFERRED	every definition of the web is the result of calloc(...)	^\s*if\ \(iVar5\ !=\ 0\)\ \{$	+2
 use	_glePPParse	iVar6	allocatedBlock2	INFERRED	every definition of the web is the result of calloc(...)	^\s*iVar6\ =\ _calloc\(local_5c,8\);$	+1
 use	_glePPParse	iVar6	allocatedBlock2	INFERRED	every definition of the web is the result of calloc(...)	^\s*_PPStreamChunkListGetStream\(uVar24,iVar6,\&local_5c,iVar22\);$	+1
 use	_glePPParse	iVar6	allocatedBlock2	INFERRED	every definition of the web is the result of calloc(...)	^\s*\(\(void\ \(\*\)\(\)\)_glePPLogParameters\)\(param_1,param_2,local_60,iVar5,local_5c,iVar6\);$	+1

@@ -697,11 +697,13 @@ int _glColorTable_Exec(glContext, target, internalformat, width, format, type, t
   byte levelFlags;
   ushort textureTargetBits;
   undefined4 glErrorCode;
-  uint uVar5;
-  int iVar6;
+  uint colorTableTargetEnum;
+  int colorTableState;
+  int createTextureLevelResult;
   int imageEndOffset;
   int textureLevel;
-  int iVar8;
+  int createColorTableLevelResult;
+  int bufferSize;
   int colorTable;
   int pixelUnpackBuffer;
   double bytesPerElement;
@@ -741,24 +743,24 @@ LAB_0005fd34:
           }
           *(byte *)(colorTable + 0xb7) = *(byte *)(colorTable + 0xb7) & 0xdf;
         }
-        iVar6 = glContext + 0x33d0;
+        colorTableState = glContext + 0x33d0;
         if (target != 0x80d1) {
           if (target < 0x80d2) {
-            iVar6 = glContext + 0x33b0;
-            uVar5 = 0x80d0;
+            colorTableState = glContext + 0x33b0;
+            colorTableTargetEnum = 0x80d0;
           }
           else {
-            iVar6 = glContext + 0x33f0;
-            uVar5 = 0x80d2;
+            colorTableState = glContext + 0x33f0;
+            colorTableTargetEnum = 0x80d2;
           }
-          if (target != uVar5) {
-            iVar6 = 0;
+          if (target != colorTableTargetEnum) {
+            colorTableState = 0;
           }
         }
-        if (iVar6 == 0) {
-          iVar6 = _gleCreateTextureLevel
+        if (colorTableState == 0) {
+          createTextureLevelResult = _gleCreateTextureLevel
                             (glContext,colorTable,textureLevel,internalformat,width,1,1,0,format,type,1,table);
-          if ((iVar6 != 0) && (tablePresent)) {
+          if ((createTextureLevelResult != 0) && (tablePresent)) {
             _gleTextureImagePut(glContext,textureLevel,0,0,0,width,1,1,format,type,0,glContext + 0x31cc,
                                 table);
           }
@@ -766,10 +768,10 @@ LAB_0005fd34:
                *(uint *)(glContext + 0x314) | 1 << (*(uint *)(glContext + 0x53d4) & 0x3f);
         }
         else {
-          iVar8 = _gleCreateColorTableLevel
+          createColorTableLevelResult = _gleCreateColorTableLevel
                             (glContext,colorTable,textureLevel,internalformat,width,format,type,table);
-          if ((iVar8 != 0) && (tablePresent)) {
-            _gleColorTable(glContext,iVar6,textureLevel,width,format,type,table);
+          if ((createColorTableLevelResult != 0) && (tablePresent)) {
+            _gleColorTable(glContext,colorTableState,textureLevel,width,format,type,table);
           }
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x40000000;
         }
@@ -788,10 +790,10 @@ LAB_0005fd34:
   }
   else {
     imageEndOffset = _gleOffsetLimitImage(glContext + 0x31cc,width,1,format,type,table);
-    iVar8 = *(int *)(pixelUnpackBuffer + 0x38);
+    bufferSize = *(int *)(pixelUnpackBuffer + 0x38);
     bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
     textureLevel = (int)bytesPerElement;
-    if (imageEndOffset <= iVar8) {
+    if (imageEndOffset <= bufferSize) {
       if (textureLevel == 0) {
         textureLevel = _glePixelBytes(format,type);
       }

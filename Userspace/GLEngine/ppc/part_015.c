@@ -252,7 +252,7 @@ int _glEvalMesh2_Comp(glContext, mode, i1, i2, j1, j2)
 }
 
 /* _glEvalMesh2_Exec @ 0x65048 (1248 bytes) */
-void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,double fparam_1,double fparam_2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2ThenVCoord,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   double intToDoubleMagic4;
   double intToDoubleMagic3;
@@ -271,7 +271,7 @@ void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,dou
   double nextVCoord;
   double uCoord;
   double lineUCoord;
-  double fparam_1_00;
+  double stripUCoord;
   double incomingStackWord_ffffff48;
   double incomingStackWord_ffffff50;
   double incomingStackWord_ffffff58;
@@ -297,7 +297,7 @@ void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,dou
           vCoord = (double)((float)((double)CONCAT44(0x43300000,vIndex ^ 0x80000000) - intToDoubleMagic2) * glContextPtr74d4
                           + *(float *)(glContext + 0x74cc));
         }
-        ((void (*)())_glBegin_Exec)(glContext,3,fparam_1,fparam_2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+        ((void (*)())_glBegin_Exec)(glContext,3,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2ThenVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                       forwardedFloatArg8);
         intToDoubleMagic4 = DOUBLE_00108d58;
         for (lineUIndex = i1; (int)lineUIndex <= i2; lineUIndex = lineUIndex + 1) {
@@ -311,12 +311,12 @@ void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,dou
             uCoord = (double)((float)((double)CONCAT44(0x43300000,lineUIndex ^ 0x80000000) - intToDoubleMagic4) *
                               glContextPtr74c4 + *(float *)(glContext + 0x74bc));
           }
-          fparam_2 = vCoord;
+          forwardedFloatArg2ThenVCoord = vCoord;
           ((void (*)())_gleEvalMap2)(glContext,uCoord,vCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,
                        incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60);
         }
         vIndex = vIndex + 1;
-        fparam_1 = (double)_glEnd_Exec(glContext);
+        forwardedFloatArg1ThenCalleeResult = (double)_glEnd_Exec(glContext);
         vIndexInRange = (int)vIndex <= j2;
         intToDoubleMagic3 = DOUBLE_00108d58;
       }
@@ -331,34 +331,34 @@ void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,dou
           lineUCoord = (double)((float)((double)CONCAT44(0x43300000,i1 ^ 0x80000000) - intToDoubleMagic3) *
                             glContextPtr74c4 + *(float *)(glContext + 0x74bc));
         }
-        ((void (*)())_glBegin_Exec)(glContext,3,fparam_1,fparam_2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+        ((void (*)())_glBegin_Exec)(glContext,3,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2ThenVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                       forwardedFloatArg8);
         intToDoubleMagic4 = DOUBLE_00108d58;
         vIndexInRange = (int)j1 <= j2;
         vIndex = j1;
         while (vIndexInRange) {
           if (vIndex == 0) {
-            fparam_2 = (double)*(float *)(glContext + 0x74cc);
+            forwardedFloatArg2ThenVCoord = (double)*(float *)(glContext + 0x74cc);
           }
           else if (vIndex == *(uint *)(glContext + 0x74c8)) {
-            fparam_2 = (double)*(float *)(glContext + 0x74d0);
+            forwardedFloatArg2ThenVCoord = (double)*(float *)(glContext + 0x74d0);
           }
           else {
-            fparam_2 = (double)((float)((double)CONCAT44(0x43300000,vIndex ^ 0x80000000) - intToDoubleMagic4) *
+            forwardedFloatArg2ThenVCoord = (double)((float)((double)CONCAT44(0x43300000,vIndex ^ 0x80000000) - intToDoubleMagic4) *
                                 glContextPtr74d4 + *(float *)(glContext + 0x74cc));
           }
           vIndex = vIndex + 1;
-          ((void (*)())_gleEvalMap2)(glContext,lineUCoord,fparam_2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8
+          ((void (*)())_gleEvalMap2)(glContext,lineUCoord,forwardedFloatArg2ThenVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8
                        ,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60);
           vIndexInRange = (int)vIndex <= j2;
         }
-        fparam_1 = (double)_glEnd_Exec(glContext);
+        forwardedFloatArg1ThenCalleeResult = (double)_glEnd_Exec(glContext);
       }
       return;
     }
     if (mode < 0x1b02) {
       if (mode == 0x1b00) {
-        ((void (*)())_glBegin_Exec)(glContext,0,fparam_1,fparam_2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+        ((void (*)())_glBegin_Exec)(glContext,0,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2ThenVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                       forwardedFloatArg8);
         intToDoubleMagic3 = DOUBLE_00108d58;
         intToDoubleMagic2 = DOUBLE_00108d58;
@@ -420,29 +420,29 @@ void _glEvalMesh2_Exec(int glContext,uint mode,uint i1,int i2,uint j1,int j2,dou
                              glContextPtr74d4 + *(float *)(glContext + 0x74cc));
           }
         }
-        ((void (*)())_glBegin_Exec)(glContext,5,fparam_1,fparam_2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+        ((void (*)())_glBegin_Exec)(glContext,5,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2ThenVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                       forwardedFloatArg8);
         intToDoubleMagic = DOUBLE_00108d58;
         for (uIndex = i1; (int)uIndex <= i2; uIndex = uIndex + 1) {
           if (uIndex == 0) {
-            fparam_1_00 = (double)*(float *)(glContext + 0x74bc);
+            stripUCoord = (double)*(float *)(glContext + 0x74bc);
           }
           else if (uIndex == *gridDivisionsUPtr) {
-            fparam_1_00 = (double)*(float *)(glContext + 0x74c0);
+            stripUCoord = (double)*(float *)(glContext + 0x74c0);
           }
           else {
-            fparam_1_00 = (double)((float)((double)CONCAT44(0x43300000,uIndex ^ 0x80000000) - intToDoubleMagic)
+            stripUCoord = (double)((float)((double)CONCAT44(0x43300000,uIndex ^ 0x80000000) - intToDoubleMagic)
                                    * glContextPtr74c4 + *(float *)(glContext + 0x74bc));
           }
-          ((void (*)())_gleEvalMap2)(glContext,fparam_1_00,vCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+          ((void (*)())_gleEvalMap2)(glContext,stripUCoord,vCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                        forwardedFloatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,
                        incomingStackWord_ffffff60);
-          fparam_2 = nextVCoord;
-          ((void (*)())_gleEvalMap2)(glContext,fparam_1_00,nextVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
+          forwardedFloatArg2ThenVCoord = nextVCoord;
+          ((void (*)())_gleEvalMap2)(glContext,stripUCoord,nextVCoord,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                        forwardedFloatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,
                        incomingStackWord_ffffff60);
         }
-        fparam_1 = (double)_glEnd_Exec(glContext);
+        forwardedFloatArg1ThenCalleeResult = (double)_glEnd_Exec(glContext);
       }
       return;
     }

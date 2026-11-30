@@ -391,7 +391,7 @@ void _glColor3us_CompExec(glContext, red, green, blue)
   undefined4 blue;
 {
   unsigned int ghidra_home[8] = { glContext, red, green, blue, 0, 0, 0, 0 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
-  undefined4 in_LR;
+  undefined4 incomingLR;
   double incomingFpr1;
   double incomingFpr2;
   double incomingFpr3;
@@ -403,7 +403,7 @@ void _glColor3us_CompExec(glContext, red, green, blue)
   
   ((int (*)())_glColor3us_Comp)(glContext,red,green,blue);
   ((double (*)())_glColor3us_Exec)(glContext,red,green,blue,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
-                   incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
+                   incomingFpr8,(double)CONCAT44(incomingLR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
                    (*(double *)((unsigned char *)ghidra_home + 0)),(*(double *)((unsigned char *)ghidra_home + 8)),(*(double *)((unsigned char *)ghidra_home + 16)));
   return;
 }

@@ -1,0 +1,20 @@
+local	_gleBuildCompileFuncNO	uVar2	vertexFieldBits	CONFIRMED	funcKey >> 0x10: vertex source field, & 0x21 == 0x21 selects the load-array/clip-vertex chunks (tested twice)
+local	_gleBuildCompileFuncNO	bVar3	usesCopyFuncs	INFERRED	set true on the paths that select the *Copy* chunks (vertex, colour, texcoord copies) instead of plain loads; tested before the loop-end chunks
+use	_gleBuildCompileFuncNO	puVar6	pushInstructionsFunc	CONFIRMED	PTR__glePushInstructions: called with (word count, code start) when the function is complete	^\s*puVar6\ =\ PTR__glePushInstructions_00112054;$	+1
+use	_gleBuildCompileFuncNO	puVar6	pushInstructionsFunc	CONFIRMED	PTR__glePushInstructions: called with (word count, code start) when the function is complete	^\s*\(\*\*\(code\ \*\*\)puVar6\)\(iVar7,\(undefined\ \*\)\(iVar5\ \+\ 0x20\)\);$	+1
+use	_gleBuildCompileFuncNO	uVar12	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*uVar12\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x498c\)\ >>\ 0xf\ \&\ 1;$	+1
+use	_gleBuildCompileFuncNO	uVar12	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*if\ \(uVar12\ !=\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncNO	uVar12	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*if\ \(uVar12\ ==\ 0\)\ \{$	+1
+use	_gleBuildCompileFuncNO	uVar12	byteSwapFlag	CONFIRMED	ctx+0x498c >> 15 & 1: selects the Swap chunk variants	^\s*bVar4\ =\ uVar12\ ==\ 0;$	+1
+use	_gleBuildCompileFuncNO	uVar12	colorFieldBits	CONFIRMED	funcKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, 0x21 array)	^\s*uVar12\ =\ param_2\ >>\ 0x11\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncNO	uVar12	colorFieldBits	CONFIRMED	funcKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, 0x21 array)	^\s*else\ if\ \(uVar12\ <\ 0x21\)\ \{$	+2
+use	_gleBuildCompileFuncNO	uVar12	colorFieldBits	CONFIRMED	funcKey >> 0x11 & 0x21: colour source (1 current, 0x20 copy, 0x21 array)	^\s*else\ if\ \(uVar12\ ==\ 0x21\)\ \{$	+1
+use	_gleBuildCompileFuncNO	uVar12	tex0FieldBits	CONFIRMED	funcKey >> 0x13 & 0x21: texcoord 0 source	^\s*uVar12\ =\ param_2\ >>\ 0x13\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncNO	uVar12	tex0FieldBits	CONFIRMED	funcKey >> 0x13 & 0x21: texcoord 0 source	^\s*else\ if\ \(uVar12\ <\ 0x21\)\ \{$@2	+2
+use	_gleBuildCompileFuncNO	uVar12	tex0FieldBits	CONFIRMED	funcKey >> 0x13 & 0x21: texcoord 0 source	^\s*else\ if\ \(uVar12\ ==\ 0x21\)\ \{$@2	+1
+use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*uVar12\ =\ param_2\ >>\ 4\ \&\ 0xf;$	+2
+use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*if\ \(uVar12\ <\ 0xc\)\ \{$	+1
+use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*if\ \(uVar12\ >=\ 0xc\)\ goto\ LAB_000c2e08;$	+1
+use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*uVar12\ =\ param_2\ >>\ 0x14\ \&\ 0x21;$	+2
+use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar12\ <\ 0x21\)\ \{$@3	+2
+use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar12\ ==\ 0x21\)\ \{$@3	+1

@@ -3203,26 +3203,29 @@ int _glCopyTexImage1D_Comp(glContext, target, level, internalformat, x, y, width
 }
 
 /* _glCopyTexImage1D_Exec @ 0x9ceac (1592 bytes) */
-void _glCopyTexImage1D_Exec(int glContext,undefined4 target,uint level,undefined4 internalformat,undefined4 x,undefined4 y,undefined4 width,undefined4 border,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glCopyTexImage1D_Exec(int glContext,undefined4 target,uint level,undefined4 internalformat,undefined4 x,undefined4 y,undefined4 width,undefined4 border,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
-  bool bVar1;
+  bool rendererInfoByte79Clear;
   bool stateClean;
   char rendererInfoByte79;
   ushort textureTargetBits;
-  undefined4 uVar4;
+  undefined4 internalformatCopy;
   undefined4 glErrorCode;
   int *srcCursor;
   byte levelFlags;
-  int iVar7;
-  int iVar8;
+  int createLevelThenCopyCallbackResult;
+  int dirtyBitArrayWord;
+  int levelRecordCursor;
+  int levelRecordBase;
   int framebufferObject;
-  undefined4 uVar9;
-  undefined4 uVar10;
+  undefined4 xCopy;
+  undefined4 yCopy;
   int textureObject;
   int matrixFuncDirty;
   int remaining;
   int loopIndex;
-  uint uVar12;
+  uint levelCopy;
+  uint nextLevel;
   uint dispatchFlags;
   uint dirtyWord3ThenMasked;
   int *dirtyFlagWords;
@@ -3231,20 +3234,20 @@ void _glCopyTexImage1D_Exec(int glContext,undefined4 target,uint level,undefined
   
   if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
     matrixFuncDirty = *(int *)(glContext + 0x50ac);
-    uVar12 = level;
-    uVar4 = internalformat;
-    uVar9 = x;
-    uVar10 = y;
+    levelCopy = level;
+    internalformatCopy = internalformat;
+    xCopy = x;
+    yCopy = y;
     if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
       _gleUpdateMatrixFunc(glContext);
-      fparam_1 = f1AfterCall;
+      forwardedFloatArg1ThenCalleeResult = f1AfterCall;
     }
     if (*(char *)(glContext + 0x4691) != '\0') {
       framebufferObject = *(int *)(glContext + 0x744c);
       dirtyFlagWords = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,uVar12,uVar4,uVar9,uVar10,matrixFuncDirty,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,levelCopy,internalformatCopy,xCopy,yCopy,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                    forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
@@ -3256,9 +3259,9 @@ LAB_0009cff4:
         loopIndex = 0;
         srcCursor = (int *)(glContext + 0x324);
         do {
-          iVar8 = *srcCursor;
+          dirtyBitArrayWord = *srcCursor;
           srcCursor = srcCursor + 1;
-          if (iVar8 != 0) {
+          if (dirtyBitArrayWord != 0) {
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
             break;
           }
@@ -3275,14 +3278,14 @@ LAB_0009cff4:
           goto LAB_0009cff4;
         }
       }
-      bVar1 = rendererInfoByte79 == '\0';
-      if (bVar1) {
+      rendererInfoByte79Clear = rendererInfoByte79 == '\0';
+      if (rendererInfoByte79Clear) {
         dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17000000;
       }
       else {
         dirtyWord3ThenMasked = dirtyWord3ThenMasked & 0x17ffffff;
       }
-      if (bVar1) {
+      if (rendererInfoByte79Clear) {
         stateClean = ((*dirtyFlagWords == 0 && *(int *)(glContext + 0x314) == 0) && dirtyWord3ThenMasked == 0) &&
                 *(int *)(glContext + 800) == 0;
       }
@@ -3332,72 +3335,72 @@ LAB_0009cff4:
     textureTargetBits = *(ushort *)(textureObject + 0x24);
     if ((textureTargetBits & 0x3c00) == 0x1000) {
 LAB_0009d190:
-      iVar8 = textureObject + level * 0x18;
-      textureLevel = iVar8 + 0xc4;
-      if ((*(byte *)(iVar8 + 0xcf) & 0x20) != 0) {
+      levelRecordBase = textureObject + level * 0x18;
+      textureLevel = levelRecordBase + 0xc4;
+      if ((*(byte *)(levelRecordBase + 0xcf) & 0x20) != 0) {
         _gleDeletePluginTextureLevel(glContext,textureObject,textureLevel,0,level);
-        if (*(int *)(iVar8 + 0xd8) != 0) {
-          levelFlags = *(byte *)(iVar8 + 0xcf);
+        if (*(int *)(levelRecordBase + 0xd8) != 0) {
+          levelFlags = *(byte *)(levelRecordBase + 0xcf);
           if ((levelFlags & 1) == 0) {
             _gleFreeTextureLevel(glContext,textureObject,textureLevel);
-            levelFlags = *(byte *)(iVar8 + 0xcf);
+            levelFlags = *(byte *)(levelRecordBase + 0xcf);
           }
           else {
-            *(undefined4 *)(iVar8 + 0xd8) = 0;
+            *(undefined4 *)(levelRecordBase + 0xd8) = 0;
           }
-          *(byte *)(iVar8 + 0xcf) = levelFlags & 0xef;
+          *(byte *)(levelRecordBase + 0xcf) = levelFlags & 0xef;
         }
-        *(byte *)(iVar8 + 0xcf) = *(byte *)(iVar8 + 0xcf) & 0xdf;
+        *(byte *)(levelRecordBase + 0xcf) = *(byte *)(levelRecordBase + 0xcf) & 0xdf;
       }
-      iVar7 = _gleCreateTextureLevel
+      createLevelThenCopyCallbackResult = _gleCreateTextureLevel
                         (glContext,textureObject,textureLevel,internalformat,width,1,1,border,0x1908,0x1401,0,0);
-      if (iVar7 != 0) {
+      if (createLevelThenCopyCallbackResult != 0) {
         _gleCreatePluginTextureLevel(glContext,textureObject,textureLevel,0,level,internalformat);
         if ((((int)(uint)*(byte *)(textureObject + 0x8d) <= (int)level) &&
             ((int)level <= (int)(uint)*(byte *)(textureObject + 0x8f))) &&
            (((*(ushort *)(textureObject + 0x94) >> (level & 0x3f) & 1) != 0 &&
-            (iVar7 = (**(code **)(glContext + 0x470c))
+            (createLevelThenCopyCallbackResult = (**(code **)(glContext + 0x470c))
                                (*(undefined4 *)(glContext + 0x4688),
                                 *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                                level,0,0,0,x), iVar7 != 0)))) {
+                                level,0,0,0,x), createLevelThenCopyCallbackResult != 0)))) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)
                 ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
-          *(byte *)(iVar8 + 0xcf) = *(byte *)(iVar8 + 0xcf) | 0x40;
+          *(byte *)(levelRecordBase + 0xcf) = *(byte *)(levelRecordBase + 0xcf) | 0x40;
           if ((*(uint *)(textureObject + 0x6c) & 0x8000) == 0) {
             return;
           }
           if ((int)*(short *)(textureObject + 0x60) != level) {
             return;
           }
-          uVar12 = level + 1;
-          if ((int)(uint)*(byte *)(textureObject + 0x83) < (int)uVar12) {
+          nextLevel = level + 1;
+          if ((int)(uint)*(byte *)(textureObject + 0x83) < (int)nextLevel) {
             return;
           }
-          iVar8 = uVar12 * 0x18 + textureObject + 0xc4;
+          levelRecordCursor = nextLevel * 0x18 + textureObject + 0xc4;
           do {
-            if (*(int *)(iVar8 + 0x14) != 0) {
-              if (((*(byte *)(iVar8 + 0xb) & 1) == 0) && (*(short *)(textureObject + 0x3e) == -0x7a43)) {
-                _gleFreeTextureLevel(glContext,textureObject,iVar8);
+            if (*(int *)(levelRecordCursor + 0x14) != 0) {
+              if (((*(byte *)(levelRecordCursor + 0xb) & 1) == 0) && (*(short *)(textureObject + 0x3e) == -0x7a43)) {
+                _gleFreeTextureLevel(glContext,textureObject,levelRecordCursor);
               }
-              *(byte *)(iVar8 + 0xb) = *(byte *)(iVar8 + 0xb) & 0xef;
+              *(byte *)(levelRecordCursor + 0xb) = *(byte *)(levelRecordCursor + 0xb) & 0xef;
               *(ushort *)(textureObject + 0xa0) =
-                   *(ushort *)(textureObject + 0xa0) & ~(ushort)(1 << (uVar12 & 0x3f));
+                   *(ushort *)(textureObject + 0xa0) & ~(ushort)(1 << (nextLevel & 0x3f));
             }
-            uVar12 = uVar12 + 1;
-            *(byte *)(iVar8 + 0xb) = *(byte *)(iVar8 + 0xb) | 0x40;
-            iVar8 = iVar8 + 0x18;
-          } while ((int)uVar12 <= (int)(uint)*(byte *)(textureObject + 0x83));
+            nextLevel = nextLevel + 1;
+            *(byte *)(levelRecordCursor + 0xb) = *(byte *)(levelRecordCursor + 0xb) | 0x40;
+            levelRecordCursor = levelRecordCursor + 0x18;
+          } while ((int)nextLevel <= (int)(uint)*(byte *)(textureObject + 0x83));
           return;
         }
-        levelFlags = *(byte *)(iVar8 + 0xcf);
+        levelFlags = *(byte *)(levelRecordBase + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {
-            if (*(int *)(iVar8 + 0xd8) == 0) {
+            if (*(int *)(levelRecordBase + 0xd8) == 0) {
               _gleAllocateTextureLevel(glContext,textureObject,textureLevel);
-              levelFlags = *(byte *)(iVar8 + 0xcf);
+              levelFlags = *(byte *)(levelRecordBase + 0xcf);
             }
-            *(byte *)(iVar8 + 0xcf) = levelFlags | 0x10;
+            *(byte *)(levelRecordBase + 0xcf) = levelFlags | 0x10;
           }
           else {
             _gleUploadPluginTextureLevel

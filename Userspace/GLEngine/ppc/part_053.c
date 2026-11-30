@@ -15,10 +15,10 @@ void _gleBeginRSLNoop(glContext)
 /* _gleFlushPrimitiveTCLRDirtyFunc @ 0xf3500 (856 bytes) */
 void _gleFlushPrimitiveTCLRDirtyFunc(int glContext,double floatArg1,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
 {
-  int iVar1;
-  int iVar2;
+  int previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex;
+  int restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer;
   int vertexWriteCursor;
-  int iVar4;
+  int copyIndexThenVertexWriteEndThenLastVertexStart;
   int vertexSizeThenSavedByteCount;
   uint remainingQwords;
   undefined8 savedVertexBytes [64];
@@ -35,108 +35,108 @@ void _gleFlushPrimitiveTCLRDirtyFunc(int glContext,double floatArg1,double float
   switch(*(undefined2 *)(glContext + 0x4a10)) {
   case 2:
     if (*(char *)(glContext + 0x4a18) == '\0') {
-      iVar4 = 0;
-      iVar2 = *(int *)(glContext + 0x4854);
-      iVar1 = *(int *)(glContext + 0x4868);
+      copyIndexThenVertexWriteEndThenLastVertexStart = 0;
+      restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = *(int *)(glContext + 0x4854);
+      previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = *(int *)(glContext + 0x4868);
       if (0 < vertexSizeThenSavedByteCount) {
         remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
         do {
-          *(undefined8 *)(iVar2 + -0x100 + iVar4) = *(undefined8 *)(iVar1 + iVar4);
-          iVar4 = iVar4 + 8;
+          *(undefined8 *)(restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + -0x100 + copyIndexThenVertexWriteEndThenLastVertexStart) = *(undefined8 *)(previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + copyIndexThenVertexWriteEndThenLastVertexStart);
+          copyIndexThenVertexWriteEndThenLastVertexStart = copyIndexThenVertexWriteEndThenLastVertexStart + 8;
           remainingQwords = remainingQwords - 1;
         } while (remainingQwords != 0);
       }
     }
   case 3:
-    iVar2 = 0;
-    iVar1 = *(int *)(glContext + 0x4858);
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = 0;
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = *(int *)(glContext + 0x4858);
     *(undefined1 *)(glContext + 0x4a18) = 1;
     if (0 < vertexSizeThenSavedByteCount) {
       remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar2) = *(undefined8 *)((iVar1 - vertexSizeThenSavedByteCount) + iVar2);
-        iVar2 = iVar2 + 8;
+        *(undefined8 *)((int)savedVertexBytes + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer) = *(undefined8 *)((previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex - vertexSizeThenSavedByteCount) + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer);
+        restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
     break;
   case 5:
   case 8:
-    iVar2 = vertexSizeThenSavedByteCount * 2;
-    iVar4 = 0;
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = vertexSizeThenSavedByteCount * 2;
+    copyIndexThenVertexWriteEndThenLastVertexStart = 0;
     vertexWriteCursor = *(int *)(glContext + 0x4858);
-    iVar1 = vertexSizeThenSavedByteCount * -2;
-    vertexSizeThenSavedByteCount = iVar2;
-    if (0 < iVar2) {
-      remainingQwords = iVar2 + 7U >> 3;
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = vertexSizeThenSavedByteCount * -2;
+    vertexSizeThenSavedByteCount = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer;
+    if (0 < restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer) {
+      remainingQwords = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 7U >> 3;
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar4) = *(undefined8 *)(vertexWriteCursor + iVar1 + iVar4);
-        iVar4 = iVar4 + 8;
+        *(undefined8 *)((int)savedVertexBytes + copyIndexThenVertexWriteEndThenLastVertexStart) = *(undefined8 *)(vertexWriteCursor + previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + copyIndexThenVertexWriteEndThenLastVertexStart);
+        copyIndexThenVertexWriteEndThenLastVertexStart = copyIndexThenVertexWriteEndThenLastVertexStart + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
     break;
   case 6:
-    iVar2 = 0;
-    iVar4 = *(int *)(glContext + 0x4858);
-    iVar1 = *(int *)(glContext + 0x4868);
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = 0;
+    copyIndexThenVertexWriteEndThenLastVertexStart = *(int *)(glContext + 0x4858);
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = *(int *)(glContext + 0x4868);
     if (0 < vertexSizeThenSavedByteCount) {
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar2) = *(undefined8 *)(iVar1 + iVar2);
-        iVar2 = iVar2 + 8;
-      } while (iVar2 < vertexSizeThenSavedByteCount);
+        *(undefined8 *)((int)savedVertexBytes + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer) = *(undefined8 *)(previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer);
+        restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 8;
+      } while (restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer < vertexSizeThenSavedByteCount);
     }
-    iVar2 = 0;
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = 0;
     if (0 < vertexSizeThenSavedByteCount) {
       remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar2 + vertexSizeThenSavedByteCount) = *(undefined8 *)((iVar4 - vertexSizeThenSavedByteCount) + iVar2);
-        iVar2 = iVar2 + 8;
+        *(undefined8 *)((int)savedVertexBytes + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + vertexSizeThenSavedByteCount) = *(undefined8 *)((copyIndexThenVertexWriteEndThenLastVertexStart - vertexSizeThenSavedByteCount) + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer);
+        restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
     break;
   case 9:
-    iVar2 = 0;
-    iVar4 = *(int *)(glContext + 0x4858);
-    iVar1 = *(int *)(glContext + 0x4868);
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = 0;
+    copyIndexThenVertexWriteEndThenLastVertexStart = *(int *)(glContext + 0x4858);
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = *(int *)(glContext + 0x4868);
     if (0 < vertexSizeThenSavedByteCount) {
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar2) = *(undefined8 *)(iVar1 + iVar2);
-        iVar2 = iVar2 + 8;
-      } while (iVar2 < vertexSizeThenSavedByteCount);
+        *(undefined8 *)((int)savedVertexBytes + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer) = *(undefined8 *)(previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer);
+        restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 8;
+      } while (restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer < vertexSizeThenSavedByteCount);
     }
-    iVar2 = 0;
-    iVar4 = iVar4 - vertexSizeThenSavedByteCount;
+    restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = 0;
+    copyIndexThenVertexWriteEndThenLastVertexStart = copyIndexThenVertexWriteEndThenLastVertexStart - vertexSizeThenSavedByteCount;
     if (0 < vertexSizeThenSavedByteCount) {
       remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)savedVertexBytes + iVar2 + vertexSizeThenSavedByteCount) = *(undefined8 *)(iVar4 + iVar2);
-        iVar2 = iVar2 + 8;
+        *(undefined8 *)((int)savedVertexBytes + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + vertexSizeThenSavedByteCount) = *(undefined8 *)(copyIndexThenVertexWriteEndThenLastVertexStart + restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer);
+        restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
     if ((*(short *)(glContext + 0x34d2) == 0x1b01) || (*(short *)(glContext + 0x34d0) == 0x1b01)) {
-      *(undefined1 *)(iVar4 + *(short *)(glContext + 0x487e)) = 0;
+      *(undefined1 *)(copyIndexThenVertexWriteEndThenLastVertexStart + *(short *)(glContext + 0x487e)) = 0;
     }
   }
   (**(code **)(glContext + 0x4a08))(glContext);
   bufferVertexCapacity[0] = *(int *)(glContext + 0x4a14);
-  iVar2 = (**(code **)(glContext + 0x46e8))
+  restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = (**(code **)(glContext + 0x46e8))
                     (*(undefined4 *)(glContext + 0x4688),(int)*(short *)(glContext + 0x4a10),bufferVertexCapacity);
-  *(int *)(glContext + 0x4868) = iVar2;
-  *(int *)(glContext + 0x485c) = iVar2 + *(short *)(glContext + 0x487c) * bufferVertexCapacity[0];
+  *(int *)(glContext + 0x4868) = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer;
+  *(int *)(glContext + 0x485c) = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + *(short *)(glContext + 0x487c) * bufferVertexCapacity[0];
   switch(*(undefined2 *)(glContext + 0x4a10)) {
   default:
     goto switchD_000f37d0_caseD_0;
   case 2:
   case 3:
-    iVar1 = 0;
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = 0;
     if (0 < vertexSizeThenSavedByteCount) {
       remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
       do {
-        *(undefined8 *)(iVar2 + iVar1) = *(undefined8 *)((int)savedVertexBytes + iVar1);
-        iVar1 = iVar1 + 8;
+        *(undefined8 *)(restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex) = *(undefined8 *)((int)savedVertexBytes + previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex);
+        previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
@@ -149,19 +149,19 @@ void _gleFlushPrimitiveTCLRDirtyFunc(int glContext,double floatArg1,double float
     vertexSizeThenSavedByteCount = vertexSizeThenSavedByteCount << 1;
   case 5:
   case 8:
-    iVar1 = 0;
+    previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = 0;
     if (0 < vertexSizeThenSavedByteCount) {
       remainingQwords = vertexSizeThenSavedByteCount + 7U >> 3;
       do {
-        *(undefined8 *)(iVar2 + iVar1) = *(undefined8 *)((int)savedVertexBytes + iVar1);
-        iVar1 = iVar1 + 8;
+        *(undefined8 *)(restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex) = *(undefined8 *)((int)savedVertexBytes + previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex);
+        previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex = previousVerticesSourceThenWriteEndThenBackwardByteOffsetThenCopyIndex + 8;
         remainingQwords = remainingQwords - 1;
       } while (remainingQwords != 0);
     }
   }
-  iVar2 = iVar2 + vertexSizeThenSavedByteCount;
+  restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer + vertexSizeThenSavedByteCount;
 switchD_000f37d0_caseD_0:
-  *(int *)(glContext + 0x4858) = iVar2;
+  *(int *)(glContext + 0x4858) = restartBufferThenCopyIndexThenDoubledVertexSizeThenNewVertexBuffer;
   *(undefined4 *)(glContext + 0x486c) = 0;
   return;
 }
@@ -2835,8 +2835,8 @@ void _gleMultiVtxTextureCoordGenEyeSlow(int glContext,uint vertexStartThenCursor
 }
 
 /* _gleMultiVtxTextureCoordGenEyeST @ 0xf7040 (156 bytes) */
-void _gleMultiVtxTextureCoordGenEyeST(param_1, vertexCursor, vertexCount, texUnit)
-  int param_1;
+void _gleMultiVtxTextureCoordGenEyeST(glContext, vertexCursor, vertexCount, texUnit)
+  int glContext;
   uint vertexCursor;
   int vertexCount;
   int texUnit;
@@ -2849,39 +2849,39 @@ void _gleMultiVtxTextureCoordGenEyeST(param_1, vertexCursor, vertexCount, texUni
   float eyePlaneSA;
   float eyePlaneTB;
   float eyePlaneTC;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  uint uVar13;
-  int iVar14;
+  float eyeY;
+  float eyeX;
+  float eyeZ;
+  float eyeW;
+  uint vertexEndThenRemaining;
+  int texGenUnitRecord;
   int texCoordSlot;
   
-  uVar13 = vertexCursor + vertexCount * 0x100;
-  iVar14 = param_1 + texUnit * 0x94;
-  eyePlaneTA = *(float *)(iVar14 + 0x3d10);
-  eyePlaneSD = *(float *)(iVar14 + 0x3cf8);
-  eyePlaneSB = *(float *)(iVar14 + 0x3cf0);
-  eyePlaneSC = *(float *)(iVar14 + 0x3cf4);
-  eyePlaneTD = *(float *)(iVar14 + 0x3d1c);
-  eyePlaneSA = *(float *)(iVar14 + 0x3cec);
-  eyePlaneTB = *(float *)(iVar14 + 0x3d14);
-  eyePlaneTC = *(float *)(iVar14 + 0x3d18);
-  if (uVar13 <= vertexCursor) {
+  vertexEndThenRemaining = vertexCursor + vertexCount * 0x100;
+  texGenUnitRecord = glContext + texUnit * 0x94;
+  eyePlaneTA = *(float *)(texGenUnitRecord + 0x3d10);
+  eyePlaneSD = *(float *)(texGenUnitRecord + 0x3cf8);
+  eyePlaneSB = *(float *)(texGenUnitRecord + 0x3cf0);
+  eyePlaneSC = *(float *)(texGenUnitRecord + 0x3cf4);
+  eyePlaneTD = *(float *)(texGenUnitRecord + 0x3d1c);
+  eyePlaneSA = *(float *)(texGenUnitRecord + 0x3cec);
+  eyePlaneTB = *(float *)(texGenUnitRecord + 0x3d14);
+  eyePlaneTC = *(float *)(texGenUnitRecord + 0x3d18);
+  if (vertexEndThenRemaining <= vertexCursor) {
     return;
   }
-  uVar13 = (uVar13 - vertexCursor) + 0xff >> 8;
+  vertexEndThenRemaining = (vertexEndThenRemaining - vertexCursor) + 0xff >> 8;
   do {
-    fVar9 = *(float *)(vertexCursor + 0x24);
+    eyeY = *(float *)(vertexCursor + 0x24);
     texCoordSlot = texUnit * 0x10 + vertexCursor;
-    fVar10 = *(float *)(vertexCursor + 0x20);
-    fVar11 = *(float *)(vertexCursor + 0x28);
-    fVar12 = *(float *)(vertexCursor + 0x2c);
+    eyeX = *(float *)(vertexCursor + 0x20);
+    eyeZ = *(float *)(vertexCursor + 0x28);
+    eyeW = *(float *)(vertexCursor + 0x2c);
     vertexCursor = vertexCursor + 0x100;
-    *(float *)(texCoordSlot + 0x84) = eyePlaneTD * fVar12 + (eyePlaneTC * fVar11 + (eyePlaneTA * fVar10 + eyePlaneTB * fVar9));
-    *(float *)(texCoordSlot + 0x80) = eyePlaneSD * fVar12 + (eyePlaneSC * fVar11 + (eyePlaneSA * fVar10 + eyePlaneSB * fVar9));
-    uVar13 = uVar13 - 1;
-  } while (uVar13 != 0);
+    *(float *)(texCoordSlot + 0x84) = eyePlaneTD * eyeW + (eyePlaneTC * eyeZ + (eyePlaneTA * eyeX + eyePlaneTB * eyeY));
+    *(float *)(texCoordSlot + 0x80) = eyePlaneSD * eyeW + (eyePlaneSC * eyeZ + (eyePlaneSA * eyeX + eyePlaneSB * eyeY));
+    vertexEndThenRemaining = vertexEndThenRemaining - 1;
+  } while (vertexEndThenRemaining != 0);
   return;
 }
 

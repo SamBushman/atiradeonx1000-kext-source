@@ -151,27 +151,27 @@ local	_gleResetLevels	puVar11	srcCursor2	INFERRED	pointer advanced by a constant
 use	_glBegin_Exec	iVar5	framebufferObject	INFERRED	ctx+0x744c is handed to _gleUpdateFramebufferCompleteness(ctx, object+0x10, ...) before a draw: the bound framebuffer object	^\s*iVar5\ =\ \*\(int\ \*\)\(param_1\ \+\ 0x744c\);$	+1
 use	_glBegin_Exec	iVar5	framebufferObject	INFERRED	ctx+0x744c is handed to _gleUpdateFramebufferCompleteness(ctx, object+0x10, ...) before a draw: the bound framebuffer object	^\s*if\ \(\(iVar5\ !=\ 0\)\ \&\&\ \(\*\(int\ \*\)\(iVar5\ \+\ 0xec\)\ !=\ 0\)\)\ \{$	+3
 local	_glBegin_Exec	piVar4	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
-use	_gleBuildVertexFuncNO	iVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*iVar23\ =\ 0;$@2	+1
-use	_gleBuildVertexFuncNO	iVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*iVar23\ =\ iVar23\ \+\ 1;$@2	+2
-use	_gleBuildVertexFuncNO	iVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*if\ \(iVar23\ ==\ iVar26\)\ \{$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ \(\(int\)\(\*pbVar16\ \+\ 1\)\ >>\ 1\)\ \+\ 1;$	+2
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ iVar26\ \+\ \-1;$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(iVar26\ !=\ 0\);$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ uVar25\ \+\ 1;$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(\(iVar26\ !=\ 0\)\ \&\&\ \(uStack_d0\ ==\ piVar22\[3\]\)\)\ \{$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar26\ <=\ iVar23\)\ break;$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar23\ ==\ iVar26\)\ \{$	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar26\ !=\ 0\)\ \{$@2	+1
-use	_gleBuildVertexFuncNO	iVar26	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ iVar26\ \+\ \-1;$@2	+2
-use	_gleBuildVertexFuncNO	puVar8	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar8\ =\ \&uStack_d0;$	+1
-use	_gleBuildVertexFuncNO	puVar8	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar8\ =\ puVar8\ \+\ 1;$	+1
-use	_gleBuildVertexFuncNO	puVar8	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*\}\ while\ \(\*puVar8\ ==\ \*puVar15\);$	+1
-use	_gleBuildVertexFuncNO	puVar8	dstCursor	INFERRED	pointer advanced by a constant stride each iteration and only written through	^\s*puVar8\ =\ \(uint\ \*\)\(iVar23\ \+\ 0xc\);$	+1
-use	_gleBuildVertexFuncNO	puVar8	dstCursor	INFERRED	pointer advanced by a constant stride each iteration and only written through	^\s*\*puVar8\ =\ uVar6;$	+2
-use	_gleBuildVertexFuncNO	puVar15	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ \(uint\ \*\)\(piVar22\ \+\ 3\);$	+1
-use	_gleBuildVertexFuncNO	puVar15	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ puVar15\ \+\ 1;$	+2
-use	_gleBuildVertexFuncNO	puVar15	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ \&uStack_d0;$	+1
-use	_gleBuildVertexFuncNO	puVar15	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*uVar6\ =\ \*puVar15;$	+2
+use	_gleBuildVertexFuncNO	iVar23	copyIndexThenLoopIndexThenCacheElem	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*iVar23\ =\ 0;$@2	+1
+use	_gleBuildVertexFuncNO	iVar23	copyIndexThenLoopIndexThenCacheElem	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*iVar23\ =\ iVar23\ \+\ 1;$@2	+2
+use	_gleBuildVertexFuncNO	iVar23	copyIndexThenLoopIndexThenCacheElem	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*if\ \(iVar23\ ==\ iVar26\)\ \{$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ \(\(int\)\(\*pbVar16\ \+\ 1\)\ >>\ 1\)\ \+\ 1;$	+2
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ iVar26\ \+\ \-1;$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*\}\ while\ \(iVar26\ !=\ 0\);$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ uVar25\ \+\ 1;$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(\(iVar26\ !=\ 0\)\ \&\&\ \(uStack_d0\ ==\ piVar22\[3\]\)\)\ \{$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar26\ <=\ iVar23\)\ break;$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar23\ ==\ iVar26\)\ \{$	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*if\ \(iVar26\ !=\ 0\)\ \{$@2	+1
+use	_gleBuildVertexFuncNO	iVar26	glContextWord5434ThenRemainingThenCodeOffsetThenChunkWordCountThenComponentCountThenEmittedWordCount	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero	^\s*iVar26\ =\ iVar26\ \+\ \-1;$@2	+2
+use	_gleBuildVertexFuncNO	puVar8	srcCursorThenDstCursorThenBodyStart	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar8\ =\ \&uStack_d0;$	+1
+use	_gleBuildVertexFuncNO	puVar8	srcCursorThenDstCursorThenBodyStart	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar8\ =\ puVar8\ \+\ 1;$	+1
+use	_gleBuildVertexFuncNO	puVar8	srcCursorThenDstCursorThenBodyStart	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*\}\ while\ \(\*puVar8\ ==\ \*puVar15\);$	+1
+use	_gleBuildVertexFuncNO	puVar8	srcCursorThenDstCursorThenBodyStart	INFERRED	pointer advanced by a constant stride each iteration and only written through	^\s*puVar8\ =\ \(uint\ \*\)\(iVar23\ \+\ 0xc\);$	+1
+use	_gleBuildVertexFuncNO	puVar8	srcCursorThenDstCursorThenBodyStart	INFERRED	pointer advanced by a constant stride each iteration and only written through	^\s*\*puVar8\ =\ uVar6;$	+2
+use	_gleBuildVertexFuncNO	puVar15	srcCursor2ThenPreviousEmitCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ \(uint\ \*\)\(piVar22\ \+\ 3\);$	+1
+use	_gleBuildVertexFuncNO	puVar15	srcCursor2ThenPreviousEmitCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ puVar15\ \+\ 1;$	+2
+use	_gleBuildVertexFuncNO	puVar15	srcCursor2ThenPreviousEmitCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*puVar15\ =\ \&uStack_d0;$	+1
+use	_gleBuildVertexFuncNO	puVar15	srcCursor2ThenPreviousEmitCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*uVar6\ =\ \*puVar15;$	+2
 local	_gleBuildVertexFuncNO	puVar19	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_gleSetFunctionIDFromCurrent	puVar4	dstCursor	INFERRED	pointer advanced by a constant stride each iteration and only written through
 local	_gleCalculateOptions	iVar12	remaining	INFERRED	down-counter: loaded with a count, decremented by 1 per iteration and tested against zero
@@ -196,15 +196,15 @@ local	_gleBindPipelineProgram	iVar5	sharedState	INFERRED	ctx+0x5148 is the share
 local	_gleBindPipelineProgram	puVar8	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_gleBindPipelineProgram	puVar11	dstCursor	INFERRED	pointer advanced by a constant stride each iteration and only written through
 local	_glProgramStringARB_Exec	puVar5	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ uVar23\ \+\ 1;$	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ local_60\);$	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$@3	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*local_f0\ =\ \(uVar23\ \&\ 3\)\ <<\ 0xc\ \|\ uVar15\ \&\ 0xffffc8ff;$	+2
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ 4\);$	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$@4	+1
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*local_70\ =\ \(uVar23\ \&\ 3\)\ <<\ 0xc\ \|\ uVar15\ \&\ 0xffffc8ff\ \|\ 0x300;$	+2
-use	_glePPParse	uVar23	loopIndex	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ 4\);$@2	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ uVar23\ \+\ 1;$	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ local_60\);$	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$@3	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*local_f0\ =\ \(uVar23\ \&\ 3\)\ <<\ 0xc\ \|\ uVar15\ \&\ 0xffffc8ff;$	+2
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ 4\);$	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*uVar23\ =\ 0;$@4	+1
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*local_70\ =\ \(uVar23\ \&\ 3\)\ <<\ 0xc\ \|\ uVar15\ \&\ 0xffffc8ff\ \|\ 0x300;$	+2
+use	_glePPParse	uVar23	loopIndexThenNextOrdinalThenRendererWord11aBit0	INFERRED	counter: starts at a constant, only incremented by 1 and compared against a bound	^\s*\}\ while\ \(uVar23\ <\ 4\);$@2	+1
 local	_glePPParse	puVar13	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_glePPLogParameters	iVar8	sharedState	INFERRED	ctx+0x5148 is the shared state SS (+0x8028 mutex, +0x6018 machine-object hash table, +0x1000 free-name list heads) that the object wrappers and the Gen*/Delete* entry points reach every shared object through
 local	_glePPLogParameters	puVar6	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through

@@ -819,11 +819,11 @@ void _gleImagingScaleAndBias(unusedArg1, scaleBias, pixels, format, startPixel, 
   int pixelCount;
   int clamp;
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
+  float scaledAlphaThenScaledRedThenScaledLuminance;
+  float clampBoundThenScaledGreenThenScaledAlpha;
+  float scaledBlueThenScaledGreenThenClampBound;
+  float clampBound;
+  float clampBoundThenScaledBlue;
   int componentCount;
   int pixelIndex;
   float *pixelPtr;
@@ -840,91 +840,91 @@ void _gleImagingScaleAndBias(unusedArg1, scaleBias, pixels, format, startPixel, 
       do {
         switch(format) {
         case 0x1906:
-          fVar1 = *pixelPtr * scaleBias[6] + scaleBias[7];
+          scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * scaleBias[6] + scaleBias[7];
           if ((clamp != 0) &&
-             ((fVar2 = FLOAT_00108e50, !(FLOAT_00108e50 < fVar1) ||
-              (fVar2 = FLOAT_00108e54, FLOAT_00108e54 < fVar1)))) {
-            fVar1 = fVar2;
+             ((clampBoundThenScaledGreenThenScaledAlpha = FLOAT_00108e50, !(FLOAT_00108e50 < scaledAlphaThenScaledRedThenScaledLuminance) ||
+              (clampBoundThenScaledGreenThenScaledAlpha = FLOAT_00108e54, FLOAT_00108e54 < scaledAlphaThenScaledRedThenScaledLuminance)))) {
+            scaledAlphaThenScaledRedThenScaledLuminance = clampBoundThenScaledGreenThenScaledAlpha;
           }
-          *pixelPtr = fVar1;
+          *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
           break;
         case 0x1907:
-          fVar1 = *pixelPtr * *scaleBias + scaleBias[1];
-          fVar2 = pixelPtr[1] * scaleBias[2] + scaleBias[3];
-          fVar3 = pixelPtr[2] * scaleBias[4] + scaleBias[5];
+          scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * *scaleBias + scaleBias[1];
+          clampBoundThenScaledGreenThenScaledAlpha = pixelPtr[1] * scaleBias[2] + scaleBias[3];
+          scaledBlueThenScaledGreenThenClampBound = pixelPtr[2] * scaleBias[4] + scaleBias[5];
           if (clamp != 0) {
-            fVar5 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar1)) || (fVar5 = FLOAT_00108e54, FLOAT_00108e54 < fVar1)) {
-              fVar1 = fVar5;
+            clampBoundThenScaledBlue = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < scaledAlphaThenScaledRedThenScaledLuminance)) || (clampBoundThenScaledBlue = FLOAT_00108e54, FLOAT_00108e54 < scaledAlphaThenScaledRedThenScaledLuminance)) {
+              scaledAlphaThenScaledRedThenScaledLuminance = clampBoundThenScaledBlue;
             }
-            fVar5 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar2)) || (fVar5 = FLOAT_00108e54, FLOAT_00108e54 < fVar2)) {
-              fVar2 = fVar5;
+            clampBoundThenScaledBlue = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < clampBoundThenScaledGreenThenScaledAlpha)) || (clampBoundThenScaledBlue = FLOAT_00108e54, FLOAT_00108e54 < clampBoundThenScaledGreenThenScaledAlpha)) {
+              clampBoundThenScaledGreenThenScaledAlpha = clampBoundThenScaledBlue;
             }
-            fVar5 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar3)) || (fVar5 = FLOAT_00108e54, FLOAT_00108e54 < fVar3)) {
-              fVar3 = fVar5;
+            clampBoundThenScaledBlue = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < scaledBlueThenScaledGreenThenClampBound)) || (clampBoundThenScaledBlue = FLOAT_00108e54, FLOAT_00108e54 < scaledBlueThenScaledGreenThenClampBound)) {
+              scaledBlueThenScaledGreenThenClampBound = clampBoundThenScaledBlue;
             }
           }
-          *pixelPtr = fVar1;
-          pixelPtr[1] = fVar2;
+          *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
+          pixelPtr[1] = clampBoundThenScaledGreenThenScaledAlpha;
           pixelPtr = pixelPtr + 2;
-          *pixelPtr = fVar3;
+          *pixelPtr = scaledBlueThenScaledGreenThenClampBound;
           break;
         case 0x1908:
-          fVar1 = *pixelPtr * *scaleBias + scaleBias[1];
-          fVar3 = pixelPtr[1] * scaleBias[2] + scaleBias[3];
-          fVar5 = pixelPtr[2] * scaleBias[4] + scaleBias[5];
-          fVar2 = pixelPtr[3] * scaleBias[6] + scaleBias[7];
+          scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * *scaleBias + scaleBias[1];
+          scaledBlueThenScaledGreenThenClampBound = pixelPtr[1] * scaleBias[2] + scaleBias[3];
+          clampBoundThenScaledBlue = pixelPtr[2] * scaleBias[4] + scaleBias[5];
+          clampBoundThenScaledGreenThenScaledAlpha = pixelPtr[3] * scaleBias[6] + scaleBias[7];
           if (clamp != 0) {
-            fVar4 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar1)) || (fVar4 = FLOAT_00108e54, FLOAT_00108e54 < fVar1)) {
-              fVar1 = fVar4;
+            clampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < scaledAlphaThenScaledRedThenScaledLuminance)) || (clampBound = FLOAT_00108e54, FLOAT_00108e54 < scaledAlphaThenScaledRedThenScaledLuminance)) {
+              scaledAlphaThenScaledRedThenScaledLuminance = clampBound;
             }
-            fVar4 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar3)) || (fVar4 = FLOAT_00108e54, FLOAT_00108e54 < fVar3)) {
-              fVar3 = fVar4;
+            clampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < scaledBlueThenScaledGreenThenClampBound)) || (clampBound = FLOAT_00108e54, FLOAT_00108e54 < scaledBlueThenScaledGreenThenClampBound)) {
+              scaledBlueThenScaledGreenThenClampBound = clampBound;
             }
-            fVar4 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar5)) || (fVar4 = FLOAT_00108e54, FLOAT_00108e54 < fVar5)) {
-              fVar5 = fVar4;
+            clampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < clampBoundThenScaledBlue)) || (clampBound = FLOAT_00108e54, FLOAT_00108e54 < clampBoundThenScaledBlue)) {
+              clampBoundThenScaledBlue = clampBound;
             }
-            fVar4 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar2)) || (fVar4 = FLOAT_00108e54, FLOAT_00108e54 < fVar2)) {
-              fVar2 = fVar4;
+            clampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < clampBoundThenScaledGreenThenScaledAlpha)) || (clampBound = FLOAT_00108e54, FLOAT_00108e54 < clampBoundThenScaledGreenThenScaledAlpha)) {
+              clampBoundThenScaledGreenThenScaledAlpha = clampBound;
             }
           }
-          *pixelPtr = fVar1;
-          pixelPtr[1] = fVar3;
+          *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
+          pixelPtr[1] = scaledBlueThenScaledGreenThenClampBound;
           pixelPtr = pixelPtr + 2;
-          *pixelPtr = fVar5;
+          *pixelPtr = clampBoundThenScaledBlue;
           goto LAB_000d2d2c;
         case 0x1909:
-          fVar1 = *pixelPtr * *scaleBias + scaleBias[1];
+          scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * *scaleBias + scaleBias[1];
           if ((clamp != 0) &&
-             ((fVar2 = FLOAT_00108e50, !(FLOAT_00108e50 < fVar1) ||
-              (fVar2 = FLOAT_00108e54, FLOAT_00108e54 < fVar1)))) {
-            fVar1 = fVar2;
+             ((clampBoundThenScaledGreenThenScaledAlpha = FLOAT_00108e50, !(FLOAT_00108e50 < scaledAlphaThenScaledRedThenScaledLuminance) ||
+              (clampBoundThenScaledGreenThenScaledAlpha = FLOAT_00108e54, FLOAT_00108e54 < scaledAlphaThenScaledRedThenScaledLuminance)))) {
+            scaledAlphaThenScaledRedThenScaledLuminance = clampBoundThenScaledGreenThenScaledAlpha;
           }
-          *pixelPtr = fVar1;
+          *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
           break;
         case 0x190a:
-          fVar1 = *pixelPtr * *scaleBias + scaleBias[1];
-          fVar2 = pixelPtr[1] * scaleBias[6] + scaleBias[7];
+          scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * *scaleBias + scaleBias[1];
+          clampBoundThenScaledGreenThenScaledAlpha = pixelPtr[1] * scaleBias[6] + scaleBias[7];
           if (clamp != 0) {
-            fVar3 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar1)) || (fVar3 = FLOAT_00108e54, FLOAT_00108e54 < fVar1)) {
-              fVar1 = fVar3;
+            scaledBlueThenScaledGreenThenClampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < scaledAlphaThenScaledRedThenScaledLuminance)) || (scaledBlueThenScaledGreenThenClampBound = FLOAT_00108e54, FLOAT_00108e54 < scaledAlphaThenScaledRedThenScaledLuminance)) {
+              scaledAlphaThenScaledRedThenScaledLuminance = scaledBlueThenScaledGreenThenClampBound;
             }
-            fVar3 = FLOAT_00108e50;
-            if ((!(FLOAT_00108e50 < fVar2)) || (fVar3 = FLOAT_00108e54, FLOAT_00108e54 < fVar2)) {
-              fVar2 = fVar3;
+            scaledBlueThenScaledGreenThenClampBound = FLOAT_00108e50;
+            if ((!(FLOAT_00108e50 < clampBoundThenScaledGreenThenScaledAlpha)) || (scaledBlueThenScaledGreenThenClampBound = FLOAT_00108e54, FLOAT_00108e54 < clampBoundThenScaledGreenThenScaledAlpha)) {
+              clampBoundThenScaledGreenThenScaledAlpha = scaledBlueThenScaledGreenThenClampBound;
             }
           }
-          *pixelPtr = fVar1;
+          *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
 LAB_000d2d2c:
           pixelPtr = pixelPtr + 1;
-          *pixelPtr = fVar2;
+          *pixelPtr = clampBoundThenScaledGreenThenScaledAlpha;
           break;
         default:
           goto switchD_000d2a7c_default;
@@ -3307,7 +3307,7 @@ LAB_000d5ec8:
 }
 
 /* _gleVtxLightRGBAFrontPtr @ 0xd5ee4 (1192 bytes) */
-void _gleVtxLightRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexCount,double fparam_1)
+void _gleVtxLightRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexCount,double unusedFloatArg1ThenLightingTerms)
 {
   float inverseWThenInverseDistance;
   undefined4 colorAlpha;
@@ -3427,11 +3427,11 @@ LAB_000d5f28:
           toLightZ = *(float *)(lightRecord + 0x4a84);
         }
         if (*(char *)(lightRecord + 0x4ada) != '\0') {
-          fparam_1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
+          unusedFloatArg1ThenLightingTerms = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (fparam_1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d6348;
-          spotFactorThenSpecularPower = ((double (*)())_gleLightExponentPow)(forwardedGlContext,lightRecord + 0x4a70,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
+          if (unusedFloatArg1ThenLightingTerms < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d6348;
+          spotFactorThenSpecularPower = ((double (*)())_gleLightExponentPow)(forwardedGlContext,lightRecord + 0x4a70,unusedFloatArg1ThenLightingTerms,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
                               incomingFpr8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,incomingStackWord_fffffef8,
                               incomingStackWord_ffffff00,incomingStackWord_ffffff08);
           lightAttenuation = (double)(float)((double)lightAttenuation * spotFactorThenSpecularPower);
@@ -3452,31 +3452,31 @@ LAB_000d5f28:
         }
         f1AfterCall2 = ((double (*)())(*(code **)vectorNormalize))(glContext,&halfX,&halfX);
         floatZero = (double)FLOAT_00108e50;
-        fparam_1 = f1AfterCall2;
+        unusedFloatArg1ThenLightingTerms = f1AfterCall2;
         if ((double)lightAttenuation != floatZero) {
           incomingFpr8 = (double)*(float *)(vertex + 0x40);
           incomingFpr7 = (double)*(float *)(vertex + 0x48);
           lightContributionR = (double)*(float *)(lightProducts + 0x50);
           lightContributionG = (double)*(float *)(lightProducts + 0x54);
           lightContributionB = (double)*(float *)(lightProducts + 0x58);
-          fparam_1 = (double)(float)(incomingFpr7 * (double)toLightZ +
+          unusedFloatArg1ThenLightingTerms = (double)(float)(incomingFpr7 * (double)toLightZ +
                                     (double)(float)(incomingFpr8 * (double)toLightX +
                                                    (double)(*(float *)(vertex + 0x44) * toLightY)));
-          if (floatZero < fparam_1) {
-            lightContributionB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x68) + (double)lightContributionB);
-            lightContributionR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x60) + (double)lightContributionR);
-            lightContributionG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 100) + (double)lightContributionG);
-            fparam_1 = (double)(float)(incomingFpr7 * (double)halfZ +
+          if (floatZero < unusedFloatArg1ThenLightingTerms) {
+            lightContributionB = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x68) + (double)lightContributionB);
+            lightContributionR = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x60) + (double)lightContributionR);
+            lightContributionG = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 100) + (double)lightContributionG);
+            unusedFloatArg1ThenLightingTerms = (double)(float)(incomingFpr7 * (double)halfZ +
                                       (double)(float)(incomingFpr8 * (double)halfX +
                                                      (double)(*(float *)(vertex + 0x44) * halfY))
                                       );
-            if (floatZero < fparam_1) {
+            if (floatZero < unusedFloatArg1ThenLightingTerms) {
               incomingFpr2 = (double)*(float *)(material + 0x40);
-              spotFactorThenSpecularPower = _pow(fparam_1,incomingFpr2);
-              fparam_1 = (double)(float)spotFactorThenSpecularPower;
-              lightContributionB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x78) + (double)lightContributionB);
-              lightContributionR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x70) + (double)lightContributionR);
-              lightContributionG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x74) + (double)lightContributionG);
+              spotFactorThenSpecularPower = _pow(unusedFloatArg1ThenLightingTerms,incomingFpr2);
+              unusedFloatArg1ThenLightingTerms = (double)(float)spotFactorThenSpecularPower;
+              lightContributionB = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x78) + (double)lightContributionB);
+              lightContributionR = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x70) + (double)lightContributionR);
+              lightContributionG = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x74) + (double)lightContributionG);
               forwardedGlContext = r3AfterCall1;
             }
           }
@@ -3495,27 +3495,27 @@ LAB_000d5f28:
       else {
         incomingFpr8 = (double)*(float *)(vertex + 0x48);
         incomingFpr7 = (double)FLOAT_00108e50;
-        fparam_1 = (double)(float)(incomingFpr8 * (double)*(float *)(lightRecord + 0x4a84) +
+        unusedFloatArg1ThenLightingTerms = (double)(float)(incomingFpr8 * (double)*(float *)(lightRecord + 0x4a84) +
                                   (double)(*(float *)(vertex + 0x40) * *(float *)(lightRecord + 0x4a7c) +
                                           *(float *)(vertex + 0x44) * *(float *)(lightRecord + 0x4a80)));
         colorR = (double)(colorR + *(float *)(lightProducts + 0x50));
         colorG = (double)(colorG + *(float *)(lightProducts + 0x54));
         colorB = (double)(colorB + *(float *)(lightProducts + 0x58));
-        if (incomingFpr7 < fparam_1) {
-          colorR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x60) + (double)colorR);
-          colorG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 100) + (double)colorG);
-          colorB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x68) + (double)colorB);
-          fparam_1 = (double)(float)(incomingFpr8 * (double)*(float *)(lightParams + 0x2888) +
+        if (incomingFpr7 < unusedFloatArg1ThenLightingTerms) {
+          colorR = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x60) + (double)colorR);
+          colorG = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 100) + (double)colorG);
+          colorB = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x68) + (double)colorB);
+          unusedFloatArg1ThenLightingTerms = (double)(float)(incomingFpr8 * (double)*(float *)(lightParams + 0x2888) +
                                     (double)(*(float *)(vertex + 0x40) * *(float *)(lightParams + 0x2880)
                                             + *(float *)(vertex + 0x44) * *(float *)(lightParams + 0x2884)
                                             ));
-          if (incomingFpr7 < fparam_1) {
-            fparam_1 = ((double (*)())_gleMaterialShinePow)(forwardedGlContext,material + 0x1e8,fparam_1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
+          if (incomingFpr7 < unusedFloatArg1ThenLightingTerms) {
+            unusedFloatArg1ThenLightingTerms = ((double (*)())_gleMaterialShinePow)(forwardedGlContext,material + 0x1e8,unusedFloatArg1ThenLightingTerms,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
                                   incomingFpr8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,incomingStackWord_fffffef8,
                                   incomingStackWord_ffffff00,incomingStackWord_ffffff08);
-            colorB = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x78) + (double)colorB);
-            colorR = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x70) + (double)colorR);
-            colorG = (double)(float)(fparam_1 * (double)*(float *)(lightProducts + 0x74) + (double)colorG);
+            colorB = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x78) + (double)colorB);
+            colorR = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x70) + (double)colorR);
+            colorG = (double)(float)(unusedFloatArg1ThenLightingTerms * (double)*(float *)(lightProducts + 0x74) + (double)colorG);
             forwardedGlContext = forwardedGlContext;
           }
         }

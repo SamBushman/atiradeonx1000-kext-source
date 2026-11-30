@@ -1,0 +1,19 @@
+local	_gleCompileTCLVertexArray	bVar1	texCoordFieldTooLargeThenSkipBufferUnlock	INFERRED	joined: first a temporary test of the key's texcoord count nibbles (7 < bits 12-15 / 0xb < bits 4-7) deciding bit 4 of the flags; later iVar15 == 0 (no buffer was locked before) which skips the unlock call (ctx+0x47cc) at the end
+local	_gleCompileTCLVertexArray	uVar2	previousVertexStride	INFERRED	ctx+0x4990 ushort read at entry: byte stride of the vertices of the previous compile; passed to the compiled function as the 5th argument
+local	_gleCompileTCLVertexArray	iVar3	remainingBufferVertices	INFERRED	ctx+0x4998 (buffer capacity in vertices) minus the first vertex index, or 0 after the format changed; compared with indexCount+8 to decide whether a new buffer is needed
+local	_gleCompileTCLVertexArray	piVar4	cacheElemCursor	INFERRED	walks the circular function cache list (head ctx+0x49b4) comparing key +8
+local	_gleCompileTCLVertexArray	pcVar5	compiledFunc	INFERRED	cached element+0x20 or the result of _gleBuildCompileFuncTCLNO/TCLAV: the generated function called with (glContext, firstVertexIndex..., stride)
+local	_gleCompileTCLVertexArray	iVar6	firstVertexIndexThenLockedBufferThenWritePointer	INFERRED	joined, in order: ctx+0x4994 + (cursor-base)>>2 first vertex index; the buffer returned by the ctx+0x47c4 allocate callback; then buffer+firstVertex*stride, the vertex write pointer stored at ctx+0x49a4 and passed to the compiled function
+local	_gleCompileTCLVertexArray	uVar7	vertexKeyBits	INFERRED	ctx+0x49b0: texcoord layout key bits (nibbles at bits 0,4,12) combined into the function cache key
+local	_gleCompileTCLVertexArray	puVar8	cacheListTailElem	INFERRED	piVar10[1]: the element before the head, used to splice the hit element to the front
+local	_gleCompileTCLVertexArray	uVar9	currentFlagsLow16ThenArrayStateBits	INFERRED	joined: uVar18 & 0xffff (the current half of ctx+0x4980); then *(client array state+0x334) bits 0x10000/0x40000/0x1000000/0x2000000 selecting the enabled arrays
+local	_gleCompileTCLVertexArray	piVar10	cacheListHead	INFERRED	ctx+0x49b4: head of the circular function cache list
+local	_gleCompileTCLVertexArray	iVar11	indexArrayBase	INFERRED	ctx+0x49a0: base of the index array; cursor ctx+0x499c is advanced to base + indexCount*4
+local	_gleCompileTCLVertexArray	uVar12	rendererFormatWordThenEnabledArrayMask	INFERRED	joined: ushort format word of the renderer info (+0x7c..+0x86) stored at ctx+0x498c; then the mask 0/5/2/8/0x10 of enabled client arrays from the array state bits
+local	_gleCompileTCLVertexArray	piVar13	cachePrevElem	INFERRED	piVar4[1]: previous element of the hit element, unlinked before the splice
+local	_gleCompileTCLVertexArray	uVar14	vertexWritePointerThenCompiledFuncResult	INFERRED	joined: ctx+0x49a4 at entry (old write pointer, passed to the compiled function) then the compiled function's / unlock callback's return value
+local	_gleCompileTCLVertexArray	iVar15	lockedBufferHandle	INFERRED	ctx+0x49a8 buffer handle: passed to ctx+0x47c8 (lock) before reallocating and to ctx+0x47cc (unlock) at the end
+local	_gleCompileTCLVertexArray	iVar16	indexCount	INFERRED	ctx+0x4988: number of indices of the batch; ctx+0x499c advances by indexCount*4 and local_40[0] = indexCount + 8 vertices requested
+local	_gleCompileTCLVertexArray	uVar17	previousStrideThenFlagBit4ThenVertexStride	INFERRED	joined: previous stride copy; flags & 4 (second texcoord set bit); then the new per-vertex stride 0x10/0x14/0x18/0x20/0x24/0x2c/0x34 stored at ctx+0x4990
+local	_gleCompileTCLVertexArray	uVar18	vertexFormatFlags	INFERRED	ctx+0x4980: low 16 bits current format flags, high 16 bits the previous ones; bit 4/8 texcoord kinds, bit 4 (0x4) fog/second set, 0x1f dirty bits
+local	_gleCompileTCLVertexArray	local_40	requestedThenGrantedVertexCount	INFERRED	int[6] passed to the ctx+0x47c4 allocate callback: element 0 is indexCount + 8 in, the granted count out, stored at ctx+0x4998

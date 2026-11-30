@@ -1,0 +1,7 @@
+local	_gleBuildInterpFunc	param_2	interpFeatureBits	CONFIRMED	feature key of the interpolation function: bit 2 colour (_gleVAInterpColor), bit 4 fog, bit 8 texcoord 0, bit 0x10 texcoord 1 chunks; stored in the cache element at +8
+local	_gleBuildInterpFunc	uVar2	vertexArrayFlags	INFERRED	ctx+0x498c word; bit 15 clear selects the plain RTC chunks, set selects the *Swap* (byte-swapping) chunks
+local	_gleBuildInterpFunc	bVar1	noByteSwap	CONFIRMED	(vertexArrayFlags >> 15 & 1) == 0: true picks _gleVAPrologRTC/_gleVALoadVertices/_gleVAStoreVertex/..., false the _gleVASwap* variants
+local	_gleBuildInterpFunc	iVar3	cacheElem	CONFIRMED	_gleCreateFuncCacheElem(ctx+0x49b8, 0x130): the function cache element; generated code starts at +0x20
+local	_gleBuildInterpFunc	iVar5	emitCursorThenFunctionWordCount	CONFIRMED	joined: write address of the next chunk (cacheElem+0x20, advanced by 4*chunkWordCount); finally the generated function's size in words ((end - cacheElem - 0x20) >> 2), checked < 0x131 and passed to _gleShrinkFuncCacheElem
+local	_gleBuildInterpFunc	puVar4	pushInstructionsFunc	CONFIRMED	PTR__glePushInstructions: called with (word count, code start) once the function is complete
+local	_gleBuildInterpFunc	cVar7	flushDataMode	INFERRED	1 when (renderer info word +0x94 & 3) == 1, doubled to 2 when ctx+0x4990 > 0x20; 1 selects _gleVASingleFlushDataRTC, 2 _gleVADoubleFlushDataRTC, 0 none

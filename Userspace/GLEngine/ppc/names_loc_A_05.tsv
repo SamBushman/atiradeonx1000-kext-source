@@ -520,10 +520,10 @@ use	_glePPPruneLocals	uVar1	loopIndex	INFERRED	only ever set to a start value an
 use	_glePPPruneParams	uVar4	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar4\ =\ 0;$	+1
 use	_glePPPruneParams	uVar4	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*if\ \(uVar4\ !=\ \*\(ushort\ \*\)\(iVar8\ \+\ 0x12\)\)\ \{$	+3
 use	_glePPPruneParams	uVar4	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar4\ =\ uVar4\ \+\ 1;$	+1
-use	_glePPLogParameters	iVar2	remaining	INFERRED	only ever set to a start value and stepped (remaining)	^\s*iVar2\ =\ 9;$	+1
-use	_glePPLogParameters	iVar2	remaining	INFERRED	only ever set to a start value and stepped (remaining)	^\s*iVar2\ =\ iVar2\ \+\ \-1;$	+2
-use	_glePPLogParameters	iVar2	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar2\ =\ 0;$	+1
-use	_glePPLogParameters	iVar2	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar5\ =\ iVar2\ \*\ 8;$	+2
+use	_glePPLogParameters	iVar2	bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset	INFERRED	only ever set to a start value and stepped (remaining)	^\s*iVar2\ =\ 9;$	+1
+use	_glePPLogParameters	iVar2	bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset	INFERRED	only ever set to a start value and stepped (remaining)	^\s*iVar2\ =\ iVar2\ \+\ \-1;$	+2
+use	_glePPLogParameters	iVar2	bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar2\ =\ 0;$	+1
+use	_glePPLogParameters	iVar2	bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar5\ =\ iVar2\ \*\ 8;$	+2
 use	_glePPLogParameters	puVar3	cursor	INFERRED	only ever set to a start value and stepped (cursor)	^\s*puVar3\ =\ local_a0;$	+1
 use	_glePPLogParameters	puVar3	cursor	INFERRED	only ever set to a start value and stepped (cursor)	^\s*\*puVar3\ =\ 0;$	+2
 use	_glePPLogParameters	uVar11	loopIndex2	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar11\ =\ 0;$	+1

@@ -1780,66 +1780,69 @@ void _gleUpdatePolyMode(glContext)
   int glContext;
 {
   char glContextByte34da;
-  undefined1 uVar2;
-  bool bVar3;
+  undefined1 polyModeOrCullActive;
+  undefined1 cullFaceState;
+  undefined1 polyModeFallbackFlag;
+  bool modeMismatchOrFlagged;
+  bool frontFaceCcw;
   
   glContextByte34da = *(char *)(glContext + 0x34da);
   *(bool *)(glContext + 0x4fe2) = *(int *)(glContext + 0x34d0) == 0x1b021b02;
   if (*(char *)(glContext + 0x4664) == '\0') {
-    bVar3 = false;
+    modeMismatchOrFlagged = false;
     if ((*(short *)(glContext + 0x34d0) != *(short *)(glContext + 0x34d2)) ||
        ((*(char *)(glContext + 0x30aa) != '\0' && (*(char *)(glContext + 0x30ac) != '\0')))) {
-      bVar3 = true;
+      modeMismatchOrFlagged = true;
     }
-    uVar2 = 0;
-    if ((bVar3) || (glContextByte34da != '\0')) {
-      uVar2 = 1;
+    polyModeOrCullActive = 0;
+    if ((modeMismatchOrFlagged) || (glContextByte34da != '\0')) {
+      polyModeOrCullActive = 1;
     }
-    *(undefined1 *)(glContext + 0x4fe0) = uVar2;
-    uVar2 = 0;
-    if (!bVar3) {
+    *(undefined1 *)(glContext + 0x4fe0) = polyModeOrCullActive;
+    polyModeFallbackFlag = 0;
+    if (!modeMismatchOrFlagged) {
       if (glContextByte34da == '\0') goto LAB_0000951c;
       if ((*(char *)(glContext + 0x4fe2) != '\0') && (*(char *)(glContext + 0x30aa) == '\0'))
       goto LAB_00009508;
     }
   }
   else {
-    bVar3 = false;
+    modeMismatchOrFlagged = false;
     if ((*(short *)(glContext + 0x34d0) != *(short *)(glContext + 0x34d2)) ||
        (*(char *)(glContext + 0x4666) != '\0')) {
-      bVar3 = true;
+      modeMismatchOrFlagged = true;
     }
-    uVar2 = 0;
-    if ((bVar3) || (glContextByte34da != '\0')) {
-      uVar2 = 1;
+    polyModeOrCullActive = 0;
+    if ((modeMismatchOrFlagged) || (glContextByte34da != '\0')) {
+      polyModeOrCullActive = 1;
     }
-    *(undefined1 *)(glContext + 0x4fe0) = uVar2;
-    uVar2 = 0;
-    if (!bVar3) {
+    *(undefined1 *)(glContext + 0x4fe0) = polyModeOrCullActive;
+    polyModeFallbackFlag = 0;
+    if (!modeMismatchOrFlagged) {
       if (glContextByte34da == '\0') goto LAB_0000951c;
       if (*(char *)(glContext + 0x4fe2) != '\0') {
 LAB_00009508:
-        uVar2 = 0;
+        polyModeFallbackFlag = 0;
         if (*(char *)(*(int *)(glContext + 0x468c) + 0x78) != '\0') goto LAB_0000951c;
       }
     }
   }
-  uVar2 = 1;
+  polyModeFallbackFlag = 1;
 LAB_0000951c:
-  *(undefined1 *)(glContext + 0x34de) = uVar2;
+  *(undefined1 *)(glContext + 0x34de) = polyModeFallbackFlag;
   if ((*(int *)(glContext + 0x4e1c) == 0x1c00) &&
      ((**(uint **)(glContext + 0x468c) >> 1 & 1) != (**(uint **)(glContext + 0x468c) & 1))) {
-    bVar3 = SUB41(-(uint)(*(ushort *)(glContext + 0x34d4) ^ 0x901) >> 0x1f,0);
+    frontFaceCcw = SUB41(-(uint)(*(ushort *)(glContext + 0x34d4) ^ 0x901) >> 0x1f,0);
   }
   else {
-    bVar3 = *(short *)(glContext + 0x34d4) == 0x901;
+    frontFaceCcw = *(short *)(glContext + 0x34d4) == 0x901;
   }
-  *(bool *)(glContext + 0x4fe1) = bVar3;
-  uVar2 = 2;
+  *(bool *)(glContext + 0x4fe1) = frontFaceCcw;
+  cullFaceState = 2;
   if (glContextByte34da != '\0') {
-    uVar2 = *(short *)(glContext + 0x34d6) == 0x404;
+    cullFaceState = *(short *)(glContext + 0x34d6) == 0x404;
   }
-  *(undefined1 *)(glContext + 0x4fe3) = uVar2;
+  *(undefined1 *)(glContext + 0x4fe3) = cullFaceState;
   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x800000;
   return;
 }

@@ -2689,7 +2689,7 @@ int _LFSParserParseSourceModifier(parser, sourceVar)
   int sourceVar;
 {
   uint modifierFlags;
-  int iVar2;
+  int getPartThenMemcmpResult;
   uint modifierCount;
   char tokenBuffer [256];
   undefined4 savedCursorWord0;
@@ -2697,27 +2697,27 @@ int _LFSParserParseSourceModifier(parser, sourceVar)
   
   modifierCount = 0;
   do {
-    iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-    if (iVar2 == 0) {
+    getPartThenMemcmpResult = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+    if (getPartThenMemcmpResult == 0) {
       return 8;
     }
-    iVar2 = _memcmp(tokenBuffer,"neg",4);
-    if (iVar2 == 0) {
+    getPartThenMemcmpResult = _memcmp(tokenBuffer,"neg",4);
+    if (getPartThenMemcmpResult == 0) {
       modifierFlags = *(uint *)(sourceVar + 0xc) | 0x100;
     }
     else {
-      iVar2 = _memcmp(tokenBuffer,"2x",3);
-      if (iVar2 == 0) {
+      getPartThenMemcmpResult = _memcmp(tokenBuffer,"2x",3);
+      if (getPartThenMemcmpResult == 0) {
         modifierFlags = *(uint *)(sourceVar + 0xc) | 0x200;
       }
       else {
-        iVar2 = _memcmp(tokenBuffer,"bias",5);
-        if (iVar2 == 0) {
+        getPartThenMemcmpResult = _memcmp(tokenBuffer,"bias",5);
+        if (getPartThenMemcmpResult == 0) {
           modifierFlags = *(uint *)(sourceVar + 0xc) | 0x400;
         }
         else {
-          iVar2 = _memcmp(tokenBuffer,"comp",5);
-          if (iVar2 != 0) {
+          getPartThenMemcmpResult = _memcmp(tokenBuffer,"comp",5);
+          if (getPartThenMemcmpResult != 0) {
             return 0xb;
           }
           modifierFlags = *(uint *)(sourceVar + 0xc) | 0x800;
@@ -2727,8 +2727,8 @@ int _LFSParserParseSourceModifier(parser, sourceVar)
     *(uint *)(sourceVar + 0xc) = modifierFlags;
     savedCursorWord0 = *(undefined4 *)(parser + 0xc);
     savedCursorWord1 = *(undefined4 *)(parser + 0x10);
-    iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-    if (iVar2 == 0) {
+    getPartThenMemcmpResult = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+    if (getPartThenMemcmpResult == 0) {
       return 8;
     }
     if (tokenBuffer[0] != '.') {
@@ -3017,8 +3017,8 @@ int _LFSParserParseRegisterInit(parser)
   int parser;
 {
   char passKind;
-  int iVar2;
-  int iVar3;
+  int getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode;
+  int parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat;
   uint listIndex;
   int *registerListHead;
   char tokenBuffer [256];
@@ -3035,58 +3035,58 @@ int _LFSParserParseRegisterInit(parser)
   sourceRegisterIndex = 0;
   destRegisterIndex = 0;
   coordFormat = 0;
-  iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-  iVar3 = 8;
-  if (iVar2 != 0) {
-    iVar2 = _memcmp(tokenBuffer,"PassTexCoord",0xd);
-    if (iVar2 == 0) {
+  getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+  parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
+  if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
+    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"PassTexCoord",0xd);
+    if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode == 0) {
       initOperation = 0;
     }
     else {
-      iVar2 = _memcmp(tokenBuffer,"SampleMap",10);
-      if (iVar2 != 0) {
+      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"SampleMap",10);
+      if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
         return 3;
       }
       initOperation = 0x10;
     }
-    iVar3 = ((int (*)())_LFSParserParseRegister)(parser,destRegisterKind,&destRegisterIndex);
-    if ((iVar3 == 0) && (iVar3 = 5, destRegisterKind[0] == 1)) {
-      iVar3 = 0x17;
-      iVar2 = (uint)*(byte *)(parser + 0x19) * 0x10 + parser + destRegisterIndex;
-      if (*(char *)(iVar2 + 0x24) == '\0') {
-        *(undefined1 *)(iVar2 + 0x24) = 1;
-        iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-        iVar3 = 8;
-        if (((((iVar2 != 0) && (iVar3 = 10, tokenBuffer[0] == ',')) &&
-             (iVar3 = ((int (*)())_LFSParserParseRegister)(parser,&sourceRegisterKind,&sourceRegisterIndex), iVar3 == 0)) &&
-            ((sourceRegisterKind == 1 || (iVar3 = 5, sourceRegisterKind == 5)))) &&
-           ((*(char *)(parser + 0x19) != '\x02' || (iVar3 = 0x18, sourceRegisterKind != 1)))) {
-          iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-          iVar3 = 8;
-          if ((iVar2 != 0) && (iVar3 = 0xe, tokenBuffer[0] == '.')) {
-            iVar2 = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
-            iVar3 = 8;
-            if (iVar2 != 0) {
-              iVar2 = _memcmp(tokenBuffer,"str",4);
-              if (iVar2 == 0) {
-                iVar2 = 0;
+    parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,destRegisterKind,&destRegisterIndex);
+    if ((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, destRegisterKind[0] == 1)) {
+      parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x17;
+      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = (uint)*(byte *)(parser + 0x19) * 0x10 + parser + destRegisterIndex;
+      if (*(char *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x24) == '\0') {
+        *(undefined1 *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x24) = 1;
+        getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+        parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
+        if (((((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 10, tokenBuffer[0] == ',')) &&
+             (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,&sourceRegisterKind,&sourceRegisterIndex), parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0)) &&
+            ((sourceRegisterKind == 1 || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, sourceRegisterKind == 5)))) &&
+           ((*(char *)(parser + 0x19) != '\x02' || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x18, sourceRegisterKind != 1)))) {
+          getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+          parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
+          if ((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0xe, tokenBuffer[0] == '.')) {
+            getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+            parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
+            if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
+              getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"str",4);
+              if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode == 0) {
+                getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0;
               }
               else {
-                iVar3 = _memcmp(tokenBuffer,"stq",4);
-                iVar2 = 0x100;
-                if (iVar3 != 0) {
-                  iVar3 = _memcmp(tokenBuffer,"str_dr",7);
-                  iVar2 = 0x200;
-                  if (iVar3 != 0) {
-                    iVar2 = _memcmp(tokenBuffer,"stq_dq",7);
-                    if (iVar2 != 0) {
+                parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(tokenBuffer,"stq",4);
+                getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0x100;
+                if (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0) {
+                  parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(tokenBuffer,"str_dr",7);
+                  getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0x200;
+                  if (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0) {
+                    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"stq_dq",7);
+                    if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
                       return 0xe;
                     }
-                    iVar2 = 0x300;
+                    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0x300;
                   }
                 }
               }
-              coordFormat = iVar2;
+              coordFormat = getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode;
               if (sourceRegisterKind == 5) {
                 listIndex = 0;
                 do {
@@ -3096,24 +3096,24 @@ int _LFSParserParseRegisterInit(parser)
                   else if (listIndex == 1) {
                     registerListHead = *(int **)(*(int *)(parser + 0x14) + 0xc);
                   }
-                  for (iVar2 = *registerListHead; iVar2 != 0; iVar2 = *(int *)(iVar2 + 0x4c)) {
-                    if ((*(int *)(iVar2 + 8) == 5) && (*(int *)(iVar2 + 0xc) == sourceRegisterIndex)) {
+                  for (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = *registerListHead; getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0; getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x4c)) {
+                    if ((*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 8) == 5) && (*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0xc) == sourceRegisterIndex)) {
                       if (coordFormat == 0) {
-                        iVar3 = *(int *)(iVar2 + 0x14);
-                        if ((iVar3 != 0x200) && (iVar3 != 0)) {
+                        parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x14);
+                        if ((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x200) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0)) {
                           return 0x19;
                         }
                       }
                       else {
-                        iVar3 = *(int *)(iVar2 + 0x14);
+                        parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x14);
                       }
-                      if (((coordFormat == 0x100) && (iVar3 != 0x300)) && (iVar3 != 0x100)) {
+                      if (((coordFormat == 0x100) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x300)) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x100)) {
                         return 0x19;
                       }
-                      if (((iVar3 == 0) && (coordFormat != 0x200)) && (coordFormat != 0)) {
+                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (coordFormat != 0x200)) && (coordFormat != 0)) {
                         return 0x19;
                       }
-                      if (((iVar3 == 0x100) && (coordFormat != 0x300)) && (coordFormat != 0x100)) {
+                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0x100) && (coordFormat != 0x300)) && (coordFormat != 0x100)) {
                         return 0x19;
                       }
                     }
@@ -3124,7 +3124,7 @@ int _LFSParserParseRegisterInit(parser)
               passKind = *(char *)(parser + 0x19);
               if (((passKind == '\x03') && (sourceRegisterKind == 1)) &&
                  ((coordFormat == 0x100 || (coordFormat == 0x300)))) {
-                iVar3 = 0x1a;
+                parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x1a;
               }
               else {
                 if (passKind == '\x02') {
@@ -3137,7 +3137,7 @@ int _LFSParserParseRegisterInit(parser)
                   }
                   _LFSStreamAddOutputPassRegisterInit(*(undefined4 *)(parser + 0x14),&initOperation);
                 }
-                iVar3 = 0;
+                parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0;
               }
             }
           }
@@ -3145,7 +3145,7 @@ int _LFSParserParseRegisterInit(parser)
       }
     }
   }
-  return iVar3;
+  return parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat;
 }
 
 /* _LFSParserParseConstantBinding @ 0xd0a68 (748 bytes) */

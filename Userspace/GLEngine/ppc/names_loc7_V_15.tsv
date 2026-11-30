@@ -1,0 +1,7 @@
+local	_gleSwitchToRenderer	uVar1	rendererHandle	CONFIRMED	renderer record +0x85ac handle, stored to ctx+0x4688 (current renderer handle passed to every renderer callback)
+local	_gleSwitchToRenderer	uVar2	framebufferFlagThenEmptySlotMaskThenDispatchMask	CONFIRMED	joined (one register variable): ((dispatchFlags ^ 8) >> 3) & 1 stored to byte ctx+0x759d; -(slot == 0) select masks of the dispatch idiom (mask ctx+0x4680 / slot ctx+0x4684); ctx+0x4680 itself reused for the final glFinish slot store
+local	_gleSwitchToRenderer	puVar4	finishFunc	CONFIRMED	_glFinish_RevertExec or _glFinish_Exec entry chosen with the swap/flush entries
+local	_gleSwitchToRenderer	uVar6	dispatchSlotWord	CONFIRMED	ctx+0x4684: second operand of the dispatch select idiom, reused for the final glFinish slot store
+local	_gleSwitchToRenderer	a2	dirtyFlagWords	CONFIRMED	ctx+0x310 cursor: the pointer passed to the ctx+0x4788 validate callback, then walked to zero the 0x13 dirty words
+local	_gleSwitchToRenderer	param_2	rendererIndex	CONFIRMED	index of the renderer: *0x2e0 + glContext selects its record; compared with the byte ctx+0x85a5
+local	_glePPLogParameters	iVar5	bankRecordThenEntryByteOffsetThenEntryAddr	CONFIRMED	joined (one register variable): bankIndex*0xa30 + sharedState (bank record: +0x8a98 counter, +0x8a9c slot count, +0x8aa0 slot table); then paramIndex*8 / loopIndex*8, the byte offset of a parameter entry; then paramEntries + offset, the entry address

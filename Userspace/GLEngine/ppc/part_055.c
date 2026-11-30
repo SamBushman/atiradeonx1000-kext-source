@@ -1303,20 +1303,15 @@ void _gleVPRenderTriangleStrip_body(glContext)
   bool facingChanged;
   bool windingFlip;
   uint runStart;
-  uint *puVar6;
-  int iVar7;
-  int runTriangleCount;
-  uint uVar8;
-  uint batchClipCodes;
-  int iVar9;
-  int cullResult;
-  uint uVar10;
-  int iVar11;
-  int polygonVertexCount;
-  uint uVar12;
+  uint *polygonListAfterClip;
+  int texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing;
+  uint batchClipCodesThenWindingParityCarry;
+  int cullResultThenRunVertexCountThenColorFlipCountdown;
+  uint windingParity;
+  int lastBackFacingThenPolygonVertexCount;
+  uint runStartParityThenLastTriangleStartVertex;
   uint *spareList;
-  uint *puVar14;
-  uint *flipCursor;
+  uint *spareListAfterClipThenFlipCursor;
   int *triangleVertexList;
   uint newRunStart;
   uint *polygonVertexList;
@@ -1324,7 +1319,7 @@ void _gleVPRenderTriangleStrip_body(glContext)
   uint nextVertex;
   uint vertexCursor;
   double f1AfterCall;
-  double dVar21;
+  double calleeF1Result;
   double f1AfterCall1;
   double f1AfterCall2;
   double incomingFpr2;
@@ -1339,20 +1334,20 @@ void _gleVPRenderTriangleStrip_body(glContext)
   int backFacing;
   int clippedCount [4];
   
-  iVar11 = -1;
-  iVar7 = ((int (*)())_gleTexEnableBits)(glContext);
+  lastBackFacingThenPolygonVertexCount = -1;
+  texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing = ((int (*)())_gleTexEnableBits)(glContext);
   vertexProgramTwoSide = *(byte *)(glContext + 0x4666);
   faceTestNeeded = *(char *)(glContext + 0x34de);
-  uVar12 = 0;
+  runStartParityThenLastTriangleStartVertex = 0;
   if ((((int)*(short *)(glContext + 0x487c) != 0) &&
       (vertexCountThenLastTriangle = (uint)(*(int *)(glContext + 0x4858) - *(int *)(glContext + 0x4854)) /
                 (uint)(int)*(short *)(glContext + 0x487c), 2 < (int)vertexCountThenLastTriangle)) &&
-     (batchClipCodes = _gleVPEmulate(glContext,vertexCountThenLastTriangle), (batchClipCodes & 0xff00) == 0)) {
+     (batchClipCodesThenWindingParityCarry = _gleVPEmulate(glContext,vertexCountThenLastTriangle), (batchClipCodesThenWindingParityCarry & 0xff00) == 0)) {
     vertexCursor = *(uint *)(glContext + 0x4864);
-    if (((batchClipCodes & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
-      dVar21 = f1AfterCall;
-      if (iVar7 != 0) {
-        dVar21 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCountThenLastTriangle, 0);
+    if (((batchClipCodesThenWindingParityCarry & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
+      calleeF1Result = f1AfterCall;
+      if (texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing != 0) {
+        calleeF1Result = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCountThenLastTriangle, 0);
       }
       if (faceTestNeeded == '\0') {
         (**(code **)(glContext + 0x46cc))
@@ -1361,85 +1356,85 @@ void _gleVPRenderTriangleStrip_body(glContext)
       }
       else {
         triangleVertexList = *(int **)(glContext + 0x4870);
-        uVar8 = 0;
+        batchClipCodesThenWindingParityCarry = 0;
         vertexCountThenLastTriangle = (vertexCursor + vertexCountThenLastTriangle * 0x100) - 0x300;
         do {
           facingChanged = false;
-          runTriangleCount = 0;
-          uVar10 = uVar8;
+          texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing = 0;
+          windingParity = batchClipCodesThenWindingParityCarry;
           runStart = vertexCursor;
-          while (uVar8 = uVar10, vertexCursor <= vertexCountThenLastTriangle) {
+          while (batchClipCodesThenWindingParityCarry = windingParity, vertexCursor <= vertexCountThenLastTriangle) {
             nextVertex = vertexCursor + 0x100;
-            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,uVar10,&backFacing,dVar21,
+            cullResultThenRunVertexCountThenColorFlipCountdown = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,windingParity,&backFacing,calleeF1Result,
                                      incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
                                      incomingStackWord_ffffff80);
-            dVar21 = f1AfterCall1;
-            if (cullResult == 0) {
-              if (iVar11 != backFacing) {
+            calleeF1Result = f1AfterCall1;
+            if (cullResultThenRunVertexCountThenColorFlipCountdown == 0) {
+              if (lastBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runTriangleCount)) break;
-              if (runTriangleCount == 0) {
-                uVar12 = uVar10;
+              if ((facingChanged) && (0 < texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing)) break;
+              if (texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing == 0) {
+                runStartParityThenLastTriangleStartVertex = windingParity;
               }
-              runTriangleCount = runTriangleCount + 1;
-              iVar11 = backFacing;
+              texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing = texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing + 1;
+              lastBackFacingThenPolygonVertexCount = backFacing;
               newRunStart = runStart;
             }
             else {
               newRunStart = nextVertex;
-              uVar8 = uVar10 ^ 1;
+              batchClipCodesThenWindingParityCarry = windingParity ^ 1;
               vertexCursor = nextVertex;
-              if (0 < runTriangleCount) break;
+              if (0 < texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing) break;
             }
-            uVar10 = uVar10 ^ 1;
+            windingParity = windingParity ^ 1;
             vertexCursor = nextVertex;
             runStart = newRunStart;
           }
-          iVar9 = runTriangleCount + 2;
-          if (2 < iVar9) {
+          cullResultThenRunVertexCountThenColorFlipCountdown = texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing + 2;
+          if (2 < cullResultThenRunVertexCountThenColorFlipCountdown) {
             if ((int)-(uint)vertexProgramTwoSide < 0) {
-              ((double (*)())_gleVPFlipColors)(glContext,runStart,iVar9,iVar11);
+              ((double (*)())_gleVPFlipColors)(glContext,runStart,cullResultThenRunVertexCountThenColorFlipCountdown,lastBackFacingThenPolygonVertexCount);
             }
-            uVar10 = runStart;
-            if (uVar12 != 0) {
-              uVar10 = runStart + 0x100;
+            windingParity = runStart;
+            if (runStartParityThenLastTriangleStartVertex != 0) {
+              windingParity = runStart + 0x100;
               *triangleVertexList = runStart + 0x200;
               triangleVertexList[2] = runStart;
-              triangleVertexList[1] = uVar10;
-              if (iVar11 != 0) {
+              triangleVertexList[1] = windingParity;
+              if (lastBackFacingThenPolygonVertexCount != 0) {
                 facePolygonMode = *(ushort *)(glContext + 0x34d2);
               }
               else {
                 facePolygonMode = *(ushort *)(glContext + 0x34d0);
               }
-              iVar9 = runTriangleCount + 1;
-              dVar21 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
+              cullResultThenRunVertexCountThenColorFlipCountdown = texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing + 1;
+              calleeF1Result = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
                                          (*(undefined4 *)(glContext + 0x4688), triangleVertexList, 3, facePolygonMode - 0x1b00);
-              if (iVar9 < 3) goto LAB_001051b4;
+              if (cullResultThenRunVertexCountThenColorFlipCountdown < 3) goto LAB_001051b4;
             }
-            if (iVar11 != 0) {
+            if (lastBackFacingThenPolygonVertexCount != 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d2);
             }
             else {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
             }
-            dVar21 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46cc))
-                                       (*(undefined4 *)(glContext + 0x4688), uVar10, iVar9, facePolygonMode - 0x1b00);
+            calleeF1Result = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46cc))
+                                       (*(undefined4 *)(glContext + 0x4688), windingParity, cullResultThenRunVertexCountThenColorFlipCountdown, facePolygonMode - 0x1b00);
           }
 LAB_001051b4: ;
         } while (vertexCursor <= vertexCountThenLastTriangle);
       }
     }
     else {
-      dVar21 = f1AfterCall;
-      if (iVar7 != 0) {
-        dVar21 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, vertexCursor, vertexCountThenLastTriangle, 0);
+      calleeF1Result = f1AfterCall;
+      if (texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing != 0) {
+        calleeF1Result = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, vertexCursor, vertexCountThenLastTriangle, 0);
       }
       polygonVertexList = *(uint **)(glContext + 0x4870);
-      uVar12 = (vertexCursor + vertexCountThenLastTriangle * 0x100) - 0x300;
+      runStartParityThenLastTriangleStartVertex = (vertexCursor + vertexCountThenLastTriangle * 0x100) - 0x300;
       spareList = *(uint **)(glContext + 0x4874);
-      if (vertexCursor <= uVar12) {
+      if (vertexCursor <= runStartParityThenLastTriangleStartVertex) {
         windingFlip = false;
         do {
           windingFlip = !windingFlip;
@@ -1454,48 +1449,48 @@ LAB_001051b4: ;
           vertexCursor = vertexCursor + 0x100;
           polygonVertexList[1] = vertexCursor;
           *(undefined4 *)(glContext + 0x4858) = *(undefined4 *)(glContext + 0x4854);
-          puVar14 = spareList;
-          puVar6 = polygonVertexList;
-          polygonVertexCount = 3;
+          spareListAfterClipThenFlipCursor = spareList;
+          polygonListAfterClip = polygonVertexList;
+          lastBackFacingThenPolygonVertexCount = 3;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
-             (dVar21 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonVertexList,3,spareList,clippedCount,dVar21,incomingFpr2,
+             (calleeF1Result = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonVertexList,3,spareList,clippedCount,calleeF1Result,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
                                                  incomingStackWord_ffffff78,incomingStackWord_ffffff80),
-             puVar14 = polygonVertexList, puVar6 = spareList, polygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
-            polygonVertexList = puVar6;
-            spareList = puVar14;
-            if ((batchClipCodes & 0xff) != 0) {
-              dVar21 = (double)_gleClipPoly(glContext,polygonVertexList,polygonVertexCount,batchClipCodes & 0xff,puVar14,clippedCount,1);
+             spareListAfterClipThenFlipCursor = polygonVertexList, polygonListAfterClip = spareList, lastBackFacingThenPolygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
+            polygonVertexList = polygonListAfterClip;
+            spareList = spareListAfterClipThenFlipCursor;
+            if ((batchClipCodesThenWindingParityCarry & 0xff) != 0) {
+              calleeF1Result = (double)_gleClipPoly(glContext,polygonVertexList,lastBackFacingThenPolygonVertexCount,batchClipCodesThenWindingParityCarry & 0xff,spareListAfterClipThenFlipCursor,clippedCount,1);
               if (clippedCount[0] == 0) goto LAB_00105368;
               if (0 < clippedCount[0]) {
                 spareList = polygonVertexList;
-                polygonVertexList = puVar14;
-                polygonVertexCount = clippedCount[0];
+                polygonVertexList = spareListAfterClipThenFlipCursor;
+                lastBackFacingThenPolygonVertexCount = clippedCount[0];
               }
             }
             if ((faceTestNeeded == '\0') ||
-               (iVar7 = _gleCullPolygonPtrStack(glContext,polygonVertexList,polygonVertexCount,&backFacing),
-               dVar21 = f1AfterCall2, iVar7 == 0)) {
-              iVar7 = backFacing;
-              if (((int)-(uint)vertexProgramTwoSide < 0) && (flipCursor = polygonVertexList, iVar9 = polygonVertexCount, 0 < polygonVertexCount)) {
+               (texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing = _gleCullPolygonPtrStack(glContext,polygonVertexList,lastBackFacingThenPolygonVertexCount,&backFacing),
+               calleeF1Result = f1AfterCall2, texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing == 0)) {
+              texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing = backFacing;
+              if (((int)-(uint)vertexProgramTwoSide < 0) && (spareListAfterClipThenFlipCursor = polygonVertexList, cullResultThenRunVertexCountThenColorFlipCountdown = lastBackFacingThenPolygonVertexCount, 0 < lastBackFacingThenPolygonVertexCount)) {
                 do {
-                  ((double (*)())_gleVPFlipColors)(glContext,*flipCursor,1,iVar7);
-                  iVar9 = iVar9 + -1;
-                  flipCursor = flipCursor + 1;
-                } while (iVar9 != 0);
+                  ((double (*)())_gleVPFlipColors)(glContext,*spareListAfterClipThenFlipCursor,1,texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing);
+                  cullResultThenRunVertexCountThenColorFlipCountdown = cullResultThenRunVertexCountThenColorFlipCountdown + -1;
+                  spareListAfterClipThenFlipCursor = spareListAfterClipThenFlipCursor + 1;
+                } while (cullResultThenRunVertexCountThenColorFlipCountdown != 0);
               }
-              if (iVar7 == 0) {
+              if (texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing == 0) {
                 facePolygonMode = *(ushort *)(glContext + 0x34d0);
               }
               else {
                 facePolygonMode = *(ushort *)(glContext + 0x34d2);
               }
-              dVar21 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
-                                         (*(undefined4 *)(glContext + 0x4688), polygonVertexList, polygonVertexCount, facePolygonMode - 0x1b00);
+              calleeF1Result = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
+                                         (*(undefined4 *)(glContext + 0x4688), polygonVertexList, lastBackFacingThenPolygonVertexCount, facePolygonMode - 0x1b00);
             }
           }
 LAB_00105368: ;
-        } while (vertexCursor <= uVar12);
+        } while (vertexCursor <= runStartParityThenLastTriangleStartVertex);
       }
     }
   }

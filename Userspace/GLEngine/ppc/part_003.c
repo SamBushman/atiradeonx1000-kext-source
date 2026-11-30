@@ -180,10 +180,9 @@ int _glTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, width, hei
   uint face;
   int levelBase;
   int imageEndOffset;
-  int iVar3;
+  int glContextThenBytesPerElementThenTextureObjectThenMipmapResult;
   int callbackResult;
-  undefined4 uVar5;
-  undefined4 glContextWord4688;
+  undefined4 glContextWord4688ThenTextureImagePutResultThenZero;
   undefined4 pluginTextureHandle;
   byte levelFlagByte;
   uint mipLevel;
@@ -194,106 +193,106 @@ int _glTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, width, hei
   int fastPathResultThenFaceOffset;
   double bytesPerElement;
   
-  iVar3 = glContext;
+  glContextThenBytesPerElementThenTextureObjectThenMipmapResult = glContext;
   if (-1 < *(short *)(glContext + 0x4a10)) goto LAB_0001f180;
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   if (pixelUnpackBuffer != 0) {
     imageEndOffset = _gleOffsetLimitImage(glContext + 0x31cc,width,height,format,type,pixels);
     bufferSize = *(int *)(pixelUnpackBuffer + 0x38);
     bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
-    iVar3 = (int)bytesPerElement;
+    glContextThenBytesPerElementThenTextureObjectThenMipmapResult = (int)bytesPerElement;
     if (bufferSize < imageEndOffset) {
 LAB_0001f180:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x502;
       }
-      return iVar3;
+      return glContextThenBytesPerElementThenTextureObjectThenMipmapResult;
     }
-    if (iVar3 == 0) {
-      iVar3 = _glePixelBytes(format,type);
+    if (glContextThenBytesPerElementThenTextureObjectThenMipmapResult == 0) {
+      glContextThenBytesPerElementThenTextureObjectThenMipmapResult = _glePixelBytes(format,type);
     }
-    if (pixels != (pixels / iVar3) * iVar3) goto LAB_0001f180;
+    if (pixels != (pixels / glContextThenBytesPerElementThenTextureObjectThenMipmapResult) * glContextThenBytesPerElementThenTextureObjectThenMipmapResult) goto LAB_0001f180;
     pixels = pixels + *(int *)(pixelUnpackBuffer + 0x30);
   }
   if (width == 0) {
-    return iVar3;
+    return glContextThenBytesPerElementThenTextureObjectThenMipmapResult;
   }
   if (height == 0) {
-    return iVar3;
+    return glContextThenBytesPerElementThenTextureObjectThenMipmapResult;
   }
-  iVar3 = ((int (*)())_gleCheckTexSubImage2DArgs)(glContext,target,level,xoffset,yoffset,width,height,format,type);
-  if (iVar3 == 0) {
+  glContextThenBytesPerElementThenTextureObjectThenMipmapResult = ((int (*)())_gleCheckTexSubImage2DArgs)(glContext,target,level,xoffset,yoffset,width,height,format,type);
+  if (glContextThenBytesPerElementThenTextureObjectThenMipmapResult == 0) {
     return 0;
   }
   face = target - 0x8515;
   if (5 < face) {
     face = 0;
   }
-  levelBase = iVar3 + face * 0x168 + level * 0x18;
+  levelBase = glContextThenBytesPerElementThenTextureObjectThenMipmapResult + face * 0x168 + level * 0x18;
   textureLevel = levelBase + 0xc4;
   fastPathResultThenFaceOffset = ((int (*)())_checkFastPath)(glContext,textureLevel,xoffset,yoffset,0,width,height,format,type,pixels)
   ;
-  if ((((fastPathResultThenFaceOffset != 0) && ((int)(uint)*(byte *)(iVar3 + 0x8d) <= (int)level)) &&
-      ((int)level <= (int)(uint)*(byte *)(iVar3 + 0x8f))) &&
-     (fastPathResultThenFaceOffset = face * 2, (*(ushort *)(fastPathResultThenFaceOffset + iVar3 + 0x94) >> (level & 0x3f) & 1) != 0)) {
+  if ((((fastPathResultThenFaceOffset != 0) && ((int)(uint)*(byte *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x8d) <= (int)level)) &&
+      ((int)level <= (int)(uint)*(byte *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x8f))) &&
+     (fastPathResultThenFaceOffset = face * 2, (*(ushort *)(fastPathResultThenFaceOffset + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x94) >> (level & 0x3f) & 1) != 0)) {
     if (pixelUnpackBuffer == 0) {
-      glContextWord4688 = *(undefined4 *)(glContext + 0x4688);
-      pluginTextureHandle = *(undefined4 *)(iVar3 + (uint)*(byte *)(glContext + 0x85a8) * 4);
+      glContextWord4688ThenTextureImagePutResultThenZero = *(undefined4 *)(glContext + 0x4688);
+      pluginTextureHandle = *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4);
     }
     else {
       callbackResult = (**(code **)(glContext + 0x4710))
                         (*(undefined4 *)(glContext + 0x4688),
-                         *(undefined4 *)(iVar3 + (uint)*(byte *)(glContext + 0x85a8) * 4),face,
+                         *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4),face,
                          level,xoffset,yoffset,0,width);
       if (callbackResult != 0) goto LAB_0001f388;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
-      glContextWord4688 = *(undefined4 *)(glContext + 0x4688);
-      pluginTextureHandle = *(undefined4 *)(iVar3 + (uint)*(byte *)(glContext + 0x85a8) * 4);
+      glContextWord4688ThenTextureImagePutResultThenZero = *(undefined4 *)(glContext + 0x4688);
+      pluginTextureHandle = *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4);
     }
-    callbackResult = (**(code **)(glContext + 0x4710))(glContextWord4688,pluginTextureHandle,face,level,xoffset,yoffset,0,width);
+    callbackResult = (**(code **)(glContext + 0x4710))(glContextWord4688ThenTextureImagePutResultThenZero,pluginTextureHandle,face,level,xoffset,yoffset,0,width);
     if (callbackResult != 0) {
 LAB_0001f388:
-      *(undefined4 *)(iVar3 + 0x20) =
+      *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x20) =
            *(undefined4 *)
             ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
       if (*(int *)(levelBase + 0xd8) != 0) {
         levelFlagByte = *(byte *)(levelBase + 0xcf);
-        if (((levelFlagByte & 1) == 0) && (*(short *)(iVar3 + 0x3e) == -0x7a43)) {
-          callbackResult = _gleFreeTextureLevel(glContext,iVar3,textureLevel);
+        if (((levelFlagByte & 1) == 0) && (*(short *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x3e) == -0x7a43)) {
+          callbackResult = _gleFreeTextureLevel(glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,textureLevel);
           levelFlagByte = *(byte *)(levelBase + 0xcf);
         }
         *(byte *)(levelBase + 0xcf) = levelFlagByte & 0xef;
-        *(ushort *)(fastPathResultThenFaceOffset + iVar3 + 0xa0) =
-             *(ushort *)(fastPathResultThenFaceOffset + iVar3 + 0xa0) &
+        *(ushort *)(fastPathResultThenFaceOffset + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0xa0) =
+             *(ushort *)(fastPathResultThenFaceOffset + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0xa0) &
              ((ushort)(-2 << (level & 0x1f)) | (ushort)(0xfffffffe >> 0x20 - (level & 0x1f)));
       }
       *(byte *)(levelBase + 0xcf) = *(byte *)(levelBase + 0xcf) | 0x40;
-      if ((*(uint *)(iVar3 + 0x6c) & 0x8000) == 0) {
+      if ((*(uint *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x6c) & 0x8000) == 0) {
         return callbackResult;
       }
-      if ((int)*(short *)(iVar3 + 0x60) != level) {
+      if ((int)*(short *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x60) != level) {
         return callbackResult;
       }
       mipLevel = level + 1;
-      if ((int)(uint)*(byte *)(iVar3 + 0x83) < (int)mipLevel) {
+      if ((int)(uint)*(byte *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x83) < (int)mipLevel) {
         return callbackResult;
       }
-      mipLevelRecord = mipLevel * 0x18 + face * 0x168 + iVar3 + 0xc4;
+      mipLevelRecord = mipLevel * 0x18 + face * 0x168 + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0xc4;
       do {
         if (*(int *)(mipLevelRecord + 0x14) != 0) {
-          if (((*(byte *)(mipLevelRecord + 0xb) & 1) == 0) && (*(short *)(iVar3 + 0x3e) == -0x7a43)) {
-            callbackResult = _gleFreeTextureLevel(glContext,iVar3,mipLevelRecord);
+          if (((*(byte *)(mipLevelRecord + 0xb) & 1) == 0) && (*(short *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x3e) == -0x7a43)) {
+            callbackResult = _gleFreeTextureLevel(glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,mipLevelRecord);
           }
           *(byte *)(mipLevelRecord + 0xb) = *(byte *)(mipLevelRecord + 0xb) & 0xef;
-          *(ushort *)(fastPathResultThenFaceOffset + iVar3 + 0xa0) =
-               *(ushort *)(fastPathResultThenFaceOffset + iVar3 + 0xa0) & ~(ushort)(1 << (mipLevel & 0x3f));
+          *(ushort *)(fastPathResultThenFaceOffset + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0xa0) =
+               *(ushort *)(fastPathResultThenFaceOffset + glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0xa0) & ~(ushort)(1 << (mipLevel & 0x3f));
         }
         mipLevel = mipLevel + 1;
         *(byte *)(mipLevelRecord + 0xb) = *(byte *)(mipLevelRecord + 0xb) | 0x40;
         mipLevelRecord = mipLevelRecord + 0x18;
-      } while ((int)mipLevel <= (int)(uint)*(byte *)(iVar3 + 0x83));
+      } while ((int)mipLevel <= (int)(uint)*(byte *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x83));
       return callbackResult;
     }
   }
@@ -301,27 +300,27 @@ LAB_0001f388:
   if ((levelFlagByte & 0x10) == 0) {
     if ((levelFlagByte & 0x40) == 0) {
       if (*(int *)(levelBase + 0xd8) == 0) {
-        _gleAllocateTextureLevel(glContext,iVar3,textureLevel);
+        _gleAllocateTextureLevel(glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,textureLevel);
         levelFlagByte = *(byte *)(levelBase + 0xcf);
       }
       *(byte *)(levelBase + 0xcf) = levelFlagByte | 0x10;
     }
     else {
       _gleUploadPluginTextureLevel
-                (glContext,iVar3,textureLevel,face,level,(uint)*(byte *)(glContext + 0x85a8));
+                (glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,textureLevel,face,level,(uint)*(byte *)(glContext + 0x85a8));
     }
   }
-  ((int (*)())_gleModifyPluginTextureLevel)(glContext,iVar3,textureLevel,face,level,xoffset,yoffset,0,width,height,1);
-  uVar5 = _gleTextureImagePut(glContext,textureLevel,xoffset + (uint)*(byte *)(levelBase + 0xce),
+  ((int (*)())_gleModifyPluginTextureLevel)(glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,textureLevel,face,level,xoffset,yoffset,0,width,height,1);
+  glContextWord4688ThenTextureImagePutResultThenZero = _gleTextureImagePut(glContext,textureLevel,xoffset + (uint)*(byte *)(levelBase + 0xce),
                               yoffset + (uint)*(byte *)(levelBase + 0xce),0,width,height,1,format,
                               type,1,glContext + 0x31cc,pixels);
-  if ((((*(uint *)(iVar3 + 0x6c) & 0x8000) != 0) && ((int)*(short *)(iVar3 + 0x60) == level)) &&
-     (iVar3 = _gleGenMipmapsToLevel(glContext,iVar3,face,level,0xf,1), uVar5 = 0, iVar3 != 0)) {
-    return iVar3;
+  if ((((*(uint *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x6c) & 0x8000) != 0) && ((int)*(short *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x60) == level)) &&
+     (glContextThenBytesPerElementThenTextureObjectThenMipmapResult = _gleGenMipmapsToLevel(glContext,glContextThenBytesPerElementThenTextureObjectThenMipmapResult,face,level,0xf,1), glContextWord4688ThenTextureImagePutResultThenZero = 0, glContextThenBytesPerElementThenTextureObjectThenMipmapResult != 0)) {
+    return glContextThenBytesPerElementThenTextureObjectThenMipmapResult;
   }
   *(uint *)(glContext + 0x314) =
        *(uint *)(glContext + 0x314) | 1 << (*(uint *)(glContext + 0x53d4) & 0x3f);
-  return uVar5;
+  return glContextWord4688ThenTextureImagePutResultThenZero;
 }
 
 /* _gleCheckTexSubImage2DArgs @ 0x1f618 (484 bytes) */
@@ -498,11 +497,11 @@ int _checkFastPath(glContext, textureLevel, xoffset, yoffset, zoffset, width, he
 }
 
 /* _gleModifyPluginTextureLevel @ 0x1f9dc (376 bytes) */
-int _gleModifyPluginTextureLevel(glContext, param_2, param_3, param_4, level, forwardedArg6, yoffset, forwardedArg8, forwardedArg9, height, unusedArg11)
+int _gleModifyPluginTextureLevel(glContext, textureObjectThenHandleCursor, textureLevel, faceIndex, level, forwardedArg6, yoffset, forwardedArg8, forwardedArg9, height, unusedArg11)
   int glContext;
-  undefined4 *param_2;
-  int *param_3;
-  int param_4;
+  undefined4 *textureObjectThenHandleCursor;
+  int *textureLevel;
+  int faceIndex;
   uint level;
   undefined4 forwardedArg6;
   undefined4 yoffset;
@@ -512,51 +511,53 @@ int _gleModifyPluginTextureLevel(glContext, param_2, param_3, param_4, level, fo
   undefined4 unusedArg11;
 {
   int loopIndex2;
-  int *piVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  undefined4 uVar4;
-  ushort uVar5;
+  int *rendererCallbacks;
+  undefined4 *rendererHandlePtr;
+  int faceModifiedBitsPtr;
+  int framebufferRendererState;
+  int rendererRecordCursor;
+  undefined4 rendererTextureHandle;
+  ushort levelModifiedBits;
   int loopIndex;
   
-  if ((*(byte *)((int)param_3 + 0xb) & 0x10) == 0) {
-    iVar3 = param_4 * 2 + (int)param_2;
-    uVar5 = *(ushort *)(iVar3 + 0xa0) &
+  if ((*(byte *)((int)textureLevel + 0xb) & 0x10) == 0) {
+    faceModifiedBitsPtr = faceIndex * 2 + (int)textureObjectThenHandleCursor;
+    levelModifiedBits = *(ushort *)(faceModifiedBitsPtr + 0xa0) &
             ((ushort)(-2 << (level & 0x1f)) | (ushort)(0xfffffffe >> 0x20 - (level & 0x1f)));
   }
   else {
-    iVar3 = param_4 * 2 + (int)param_2;
-    uVar5 = *(ushort *)(iVar3 + 0xa0) | *(ushort *)(iVar3 + 0x94) & (ushort)(1 << (level & 0x3f));
+    faceModifiedBitsPtr = faceIndex * 2 + (int)textureObjectThenHandleCursor;
+    levelModifiedBits = *(ushort *)(faceModifiedBitsPtr + 0xa0) | *(ushort *)(faceModifiedBitsPtr + 0x94) & (ushort)(1 << (level & 0x3f));
   }
-  *(ushort *)(iVar3 + 0xa0) = uVar5;
-  iVar3 = glContext + 0x10000;
+  *(ushort *)(faceModifiedBitsPtr + 0xa0) = levelModifiedBits;
+  rendererRecordCursor = glContext + 0x10000;
   loopIndex = 0;
   if (*(char *)(glContext + 0x85a4) != '\0') {
     do {
-      piVar1 = (int *)(iVar3 + -0x777c);
-      puVar2 = (undefined4 *)(iVar3 + -0x7a54);
-      uVar4 = *param_2;
-      iVar3 = iVar3 + 0x2e0;
+      rendererCallbacks = (int *)(rendererRecordCursor + -0x777c);
+      rendererHandlePtr = (undefined4 *)(rendererRecordCursor + -0x7a54);
+      rendererTextureHandle = *textureObjectThenHandleCursor;
+      rendererRecordCursor = rendererRecordCursor + 0x2e0;
       loopIndex = loopIndex + 1;
-      param_2 = param_2 + 1;
-      (**(code **)(*piVar1 + 0x158))(*puVar2,uVar4,param_4,level,forwardedArg6,yoffset,forwardedArg8,forwardedArg9);
+      textureObjectThenHandleCursor = textureObjectThenHandleCursor + 1;
+      (**(code **)(*rendererCallbacks + 0x158))(*rendererHandlePtr,rendererTextureHandle,faceIndex,level,forwardedArg6,yoffset,forwardedArg8,forwardedArg9);
     } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
   }
-  if ((*(byte *)((int)param_3 + 0xb) & 0x80) != 0) {
+  if ((*(byte *)((int)textureLevel + 0xb) & 0x80) != 0) {
     loopIndex2 = 0;
-    iVar3 = *(int *)(glContext + 0x744c) + 0x10;
+    framebufferRendererState = *(int *)(glContext + 0x744c) + 0x10;
     *(undefined4 *)(*(int *)(glContext + 0x744c) + 0xec) = 1;
     if (*(char *)(glContext + 0x85a4) != '\0') {
       do {
-        *(undefined4 *)(iVar3 + 0xf8) = 1;
+        *(undefined4 *)(framebufferRendererState + 0xf8) = 1;
         loopIndex2 = loopIndex2 + 1;
-        *(undefined4 *)(iVar3 + 0xfc) = 0;
-        iVar3 = iVar3 + 0x20;
+        *(undefined4 *)(framebufferRendererState + 0xfc) = 0;
+        framebufferRendererState = framebufferRendererState + 0x20;
       } while (loopIndex2 < (int)(uint)*(byte *)(glContext + 0x85a4));
     }
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
-  *param_3 = *param_3 + 1;
+  *textureLevel = *textureLevel + 1;
   return;
 }
 
@@ -2965,32 +2966,30 @@ void _glePPParse(glContext, programRecord, programKind)
   int *programRecord;
   int programKind;
 {
-  int allocatedBlock;
+  int parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram;
   bool isFragmentProgram;
   bool pruneSucceeded;
   short oldFirstOrdinal;
   ushort rendererWord11a;
-  int iVar5;
   int allocatedBlock2;
   int *opListCopy;
   int *paramArrayListCopy;
   undefined1 *fillerChunk;
   undefined4 chunkCopy;
   undefined2 texOperationCount;
-  short sVar12;
+  short newOrdinalThenMaxChunkIndex;
   undefined4 *srcCursor;
-  int iVar14;
-  uint uVar15;
-  int iVar16;
+  int opCopyChunkThenParamArrayCopyChunk;
+  uint opWord0ThenParamBindingTypeBits;
+  int opChunkThenParamArrayChunk;
   int oldStreamThenParser;
   int *paramArrayList;
   int *opList;
   int *paramBindingList;
-  int iVar21;
+  int paramBindingChunkThenSortedParamBindingChunk;
   int sourceTextThenStream;
-  uint uVar23;
-  uint loopIndex;
-  undefined4 uVar24;
+  uint loopIndexThenNextOrdinalThenRendererWord11aBit0;
+  undefined4 paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList;
   uint limitsWord0ThenAttribBindingWord0;
   uint limitsWord1ThenAttribBindingWord1;
   undefined4 limitsWord2;
@@ -3076,312 +3075,312 @@ void _glePPParse(glContext, programRecord, programKind)
   _PPParserAttachString(oldStreamThenParser,sourceTextThenStream,1);
   sourceTextThenStream = _PPStreamCreate();
   _PPParserAttachStream(oldStreamThenParser,sourceTextThenStream);
-  iVar5 = _PPParserParse(oldStreamThenParser);
-  if (iVar5 == 0) {
+  parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = _PPParserParse(oldStreamThenParser);
+  if (parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0) {
     *(undefined8 *)(programRecord + 0x130) = *(undefined8 *)(oldStreamThenParser + 0x34);
-    iVar5 = ((int (*)())_glePPPruneParamArrays)(oldStreamThenParser);
-    pruneSucceeded = iVar5 == 0;
+    parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = ((int (*)())_glePPPruneParamArrays)(oldStreamThenParser);
+    pruneSucceeded = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0;
     if (pruneSucceeded) {
-      iVar5 = ((int (*)())_glePPPruneAttribs)(oldStreamThenParser);
-      pruneSucceeded = iVar5 == 0;
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = ((int (*)())_glePPPruneAttribs)(oldStreamThenParser);
+      pruneSucceeded = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0;
       if (!pruneSucceeded) goto LAB_00022f84;
-      iVar5 = ((int (*)())_glePPPruneOutputs)(oldStreamThenParser);
-      pruneSucceeded = iVar5 == 0;
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = ((int (*)())_glePPPruneOutputs)(oldStreamThenParser);
+      pruneSucceeded = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0;
       if (!pruneSucceeded) goto LAB_00022f84;
-      iVar5 = ((int (*)())_glePPPruneLocals)(oldStreamThenParser);
-      pruneSucceeded = iVar5 == 0;
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = ((int (*)())_glePPPruneLocals)(oldStreamThenParser);
+      pruneSucceeded = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0;
       if (!pruneSucceeded) goto LAB_00022f84;
-      iVar5 = ((int (*)())_glePPPruneParams)(oldStreamThenParser);
-      pruneSucceeded = iVar5 == 0;
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = ((int (*)())_glePPPruneParams)(oldStreamThenParser);
+      pruneSucceeded = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram == 0;
       if (!pruneSucceeded) goto LAB_00022f84;
       paramBindingList = *(int **)(sourceTextThenStream + 0x10);
-      uVar24 = *(undefined4 *)(sourceTextThenStream + 0x14);
+      paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x14);
       _PPStreamChunkListGetStream(paramBindingList,0,&paramBindingCount,sourceTextThenStream);
-      _PPStreamChunkListGetStream(uVar24,0,&paramArrayCount,sourceTextThenStream);
-      allocatedBlock = _calloc(paramBindingCount,8);
+      _PPStreamChunkListGetStream(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList,0,&paramArrayCount,sourceTextThenStream);
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = _calloc(paramBindingCount,8);
       allocatedBlock2 = _calloc(paramArrayCount,8);
-      _PPStreamChunkListGetStream(paramBindingList,allocatedBlock,&paramBindingCount,sourceTextThenStream);
-      _PPStreamChunkListGetStream(uVar24,allocatedBlock2,&paramArrayCount,sourceTextThenStream);
+      _PPStreamChunkListGetStream(paramBindingList,parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,&paramBindingCount,sourceTextThenStream);
+      _PPStreamChunkListGetStream(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList,allocatedBlock2,&paramArrayCount,sourceTextThenStream);
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
       }
-      ((void (*)())_glePPLogParameters)(glContext,programRecord,paramBindingCount,allocatedBlock,paramArrayCount,allocatedBlock2);
+      ((void (*)())_glePPLogParameters)(glContext,programRecord,paramBindingCount,parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,paramArrayCount,allocatedBlock2);
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
       }
       opList = *(int **)(sourceTextThenStream + 0x20);
-      loopIndex = 0;
+      loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
       paramArrayList = *(int **)(sourceTextThenStream + 0x14);
       opListCopy = (int *)_PPStreamChunkListCreateFromChunkList(opList);
       paramArrayListCopy = (int *)_PPStreamChunkListCreateFromChunkList(paramArrayList);
-      iVar21 = *paramBindingList;
+      paramBindingChunkThenSortedParamBindingChunk = *paramBindingList;
       if (paramBindingCount != 0) {
-        srcCursor = (undefined4 *)(allocatedBlock + 4);
+        srcCursor = (undefined4 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 4);
         do {
-          uVar24 = *srcCursor;
+          paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *srcCursor;
           srcCursor = srcCursor + 2;
-          iVar14 = *opListCopy;
-          sVar12 = (short)uVar24;
-          for (iVar16 = *opList; iVar16 != 0; iVar16 = *(int *)(iVar16 + 8)) {
-            if ((((*(uint *)(iVar16 + 0xc) >> 0x1d != 0) &&
-                 ((*(uint *)(iVar16 + 0xc) >> 0x12 & 0xff) != 0x4a)) &&
-                ((*(uint *)(iVar16 + 0x1c) >> 0x17 & 7) == 2)) &&
-               (*(short *)(iVar16 + 0x22) == *(short *)(iVar21 + 0x12))) {
-              *(short *)(iVar14 + 0x22) = sVar12;
+          opCopyChunkThenParamArrayCopyChunk = *opListCopy;
+          newOrdinalThenMaxChunkIndex = (short)paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList;
+          for (opChunkThenParamArrayChunk = *opList; opChunkThenParamArrayChunk != 0; opChunkThenParamArrayChunk = *(int *)(opChunkThenParamArrayChunk + 8)) {
+            if ((((*(uint *)(opChunkThenParamArrayChunk + 0xc) >> 0x1d != 0) &&
+                 ((*(uint *)(opChunkThenParamArrayChunk + 0xc) >> 0x12 & 0xff) != 0x4a)) &&
+                ((*(uint *)(opChunkThenParamArrayChunk + 0x1c) >> 0x17 & 7) == 2)) &&
+               (*(short *)(opChunkThenParamArrayChunk + 0x22) == *(short *)(paramBindingChunkThenSortedParamBindingChunk + 0x12))) {
+              *(short *)(opCopyChunkThenParamArrayCopyChunk + 0x22) = newOrdinalThenMaxChunkIndex;
             }
-            uVar15 = *(uint *)(iVar16 + 0xc);
-            if (((1 < uVar15 >> 0x1d) && (3 < (uVar15 >> 0x12 & 0xff) - 0x41)) &&
-               (((*(uint *)(iVar16 + 0x24) >> 0x17 & 7) == 2 &&
-                (*(short *)(iVar16 + 0x2a) == *(short *)(iVar21 + 0x12))))) {
-              *(short *)(iVar14 + 0x2a) = sVar12;
-              uVar15 = *(uint *)(iVar16 + 0xc);
+            opWord0ThenParamBindingTypeBits = *(uint *)(opChunkThenParamArrayChunk + 0xc);
+            if (((1 < opWord0ThenParamBindingTypeBits >> 0x1d) && (3 < (opWord0ThenParamBindingTypeBits >> 0x12 & 0xff) - 0x41)) &&
+               (((*(uint *)(opChunkThenParamArrayChunk + 0x24) >> 0x17 & 7) == 2 &&
+                (*(short *)(opChunkThenParamArrayChunk + 0x2a) == *(short *)(paramBindingChunkThenSortedParamBindingChunk + 0x12))))) {
+              *(short *)(opCopyChunkThenParamArrayCopyChunk + 0x2a) = newOrdinalThenMaxChunkIndex;
+              opWord0ThenParamBindingTypeBits = *(uint *)(opChunkThenParamArrayChunk + 0xc);
             }
-            if (((2 < uVar15 >> 0x1d) && ((*(uint *)(iVar16 + 0x2c) >> 0x17 & 7) == 2)) &&
-               (*(short *)(iVar16 + 0x32) == *(short *)(iVar21 + 0x12))) {
-              *(short *)(iVar14 + 0x32) = sVar12;
+            if (((2 < opWord0ThenParamBindingTypeBits >> 0x1d) && ((*(uint *)(opChunkThenParamArrayChunk + 0x2c) >> 0x17 & 7) == 2)) &&
+               (*(short *)(opChunkThenParamArrayChunk + 0x32) == *(short *)(paramBindingChunkThenSortedParamBindingChunk + 0x12))) {
+              *(short *)(opCopyChunkThenParamArrayCopyChunk + 0x32) = newOrdinalThenMaxChunkIndex;
             }
-            iVar14 = *(int *)(iVar14 + 8);
+            opCopyChunkThenParamArrayCopyChunk = *(int *)(opCopyChunkThenParamArrayCopyChunk + 8);
           }
-          iVar14 = *paramArrayListCopy;
-          for (iVar16 = *paramArrayList; iVar16 != 0; iVar16 = *(int *)(iVar16 + 8)) {
-            if (*(short *)(iVar16 + 0xe) == *(short *)(iVar21 + 0x12)) {
-              oldFirstOrdinal = *(short *)(iVar14 + 0xe);
-              *(short *)(iVar14 + 0xe) = sVar12;
-              *(short *)(iVar14 + 0x12) = (*(short *)(iVar14 + 0x12) + sVar12) - oldFirstOrdinal;
+          opCopyChunkThenParamArrayCopyChunk = *paramArrayListCopy;
+          for (opChunkThenParamArrayChunk = *paramArrayList; opChunkThenParamArrayChunk != 0; opChunkThenParamArrayChunk = *(int *)(opChunkThenParamArrayChunk + 8)) {
+            if (*(short *)(opChunkThenParamArrayChunk + 0xe) == *(short *)(paramBindingChunkThenSortedParamBindingChunk + 0x12)) {
+              oldFirstOrdinal = *(short *)(opCopyChunkThenParamArrayCopyChunk + 0xe);
+              *(short *)(opCopyChunkThenParamArrayCopyChunk + 0xe) = newOrdinalThenMaxChunkIndex;
+              *(short *)(opCopyChunkThenParamArrayCopyChunk + 0x12) = (*(short *)(opCopyChunkThenParamArrayCopyChunk + 0x12) + newOrdinalThenMaxChunkIndex) - oldFirstOrdinal;
             }
-            iVar14 = *(int *)(iVar14 + 8);
+            opCopyChunkThenParamArrayCopyChunk = *(int *)(opCopyChunkThenParamArrayCopyChunk + 8);
           }
-          *(short *)(iVar21 + 0x12) = sVar12;
-          loopIndex = loopIndex + 1;
-          iVar21 = *(int *)(iVar21 + 8);
-        } while (loopIndex < paramBindingCount);
+          *(short *)(paramBindingChunkThenSortedParamBindingChunk + 0x12) = newOrdinalThenMaxChunkIndex;
+          loopIndexThenNextOrdinalThenRendererWord11aBit0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 + 1;
+          paramBindingChunkThenSortedParamBindingChunk = *(int *)(paramBindingChunkThenSortedParamBindingChunk + 8);
+        } while (loopIndexThenNextOrdinalThenRendererWord11aBit0 < paramBindingCount);
       }
-      uVar23 = 0;
+      loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
       _PPStreamChunkListSort(paramBindingList);
-      iVar21 = *paramBindingList;
-      uVar24 = _PPStreamChunkListCreate();
-      for (; iVar21 != 0; iVar21 = *(int *)(iVar21 + 8)) {
-        if ((*(ushort *)(iVar21 + 0x12) != 0) && (uVar23 < *(ushort *)(iVar21 + 0x12))) {
+      paramBindingChunkThenSortedParamBindingChunk = *paramBindingList;
+      paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = _PPStreamChunkListCreate();
+      for (; paramBindingChunkThenSortedParamBindingChunk != 0; paramBindingChunkThenSortedParamBindingChunk = *(int *)(paramBindingChunkThenSortedParamBindingChunk + 8)) {
+        if ((*(ushort *)(paramBindingChunkThenSortedParamBindingChunk + 0x12) != 0) && (loopIndexThenNextOrdinalThenRendererWord11aBit0 < *(ushort *)(paramBindingChunkThenSortedParamBindingChunk + 0x12))) {
           do {
             fillerChunk = (undefined1 *)_calloc(0x1c,1);
             *(uint *)(fillerChunk + 0xc) = *(uint *)(fillerChunk + 0xc) & 0xffe0ffff;
-            *(short *)(fillerChunk + 0x12) = (short)uVar23;
-            uVar23 = uVar23 + 1;
+            *(short *)(fillerChunk + 0x12) = (short)loopIndexThenNextOrdinalThenRendererWord11aBit0;
+            loopIndexThenNextOrdinalThenRendererWord11aBit0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 + 1;
             *fillerChunk = 3;
-            _PPStreamChunkListAddChunk(uVar24,fillerChunk);
-          } while (uVar23 < *(ushort *)(iVar21 + 0x12));
+            _PPStreamChunkListAddChunk(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList,fillerChunk);
+          } while (loopIndexThenNextOrdinalThenRendererWord11aBit0 < *(ushort *)(paramBindingChunkThenSortedParamBindingChunk + 0x12));
         }
-        chunkCopy = _PPStreamChunkCreateFromChunk(iVar21);
-        _PPStreamChunkListAddChunk(uVar24,chunkCopy);
-        uVar23 = *(ushort *)(iVar21 + 0x12) + 1;
+        chunkCopy = _PPStreamChunkCreateFromChunk(paramBindingChunkThenSortedParamBindingChunk);
+        _PPStreamChunkListAddChunk(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList,chunkCopy);
+        loopIndexThenNextOrdinalThenRendererWord11aBit0 = *(ushort *)(paramBindingChunkThenSortedParamBindingChunk + 0x12) + 1;
       }
-      if (allocatedBlock != 0) {
-        _free(allocatedBlock);
+      if (parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram != 0) {
+        _free(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram);
       }
       if (allocatedBlock2 != 0) {
         _free(allocatedBlock2);
       }
       _PPStreamAttachOperationsChunkList(sourceTextThenStream,opListCopy);
-      _PPStreamAttachParamBindingsChunkList(sourceTextThenStream,uVar24);
+      _PPStreamAttachParamBindingsChunkList(sourceTextThenStream,paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
       _PPStreamAttachParamBindingArraysChunkList(sourceTextThenStream,paramArrayListCopy);
       _PPStreamGetStream(sourceTextThenStream,0,packedEntryCount);
-      iVar5 = _gleVecAlloc(packedEntryCount[0] << 3);
-      _PPStreamGetStream(sourceTextThenStream,iVar5,packedEntryCount);
-      *(undefined2 *)((int)programRecord + 0x46) = *(undefined2 *)(iVar5 + 0x12);
-      *(undefined2 *)((int)programRecord + 0x3e) = *(undefined2 *)(iVar5 + 0x1a);
-      *(undefined2 *)((int)programRecord + 0x42) = *(undefined2 *)(iVar5 + 0x22);
-      *(undefined2 *)(programRecord + 0x11) = *(undefined2 *)(iVar5 + 0x2a);
-      *(undefined2 *)(programRecord + 0x10) = *(undefined2 *)(iVar5 + 0x52);
+      parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = _gleVecAlloc(packedEntryCount[0] << 3);
+      _PPStreamGetStream(sourceTextThenStream,parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,packedEntryCount);
+      *(undefined2 *)((int)programRecord + 0x46) = *(undefined2 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x12);
+      *(undefined2 *)((int)programRecord + 0x3e) = *(undefined2 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x1a);
+      *(undefined2 *)((int)programRecord + 0x42) = *(undefined2 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x22);
+      *(undefined2 *)(programRecord + 0x11) = *(undefined2 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x2a);
+      *(undefined2 *)(programRecord + 0x10) = *(undefined2 *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x52);
       if (isFragmentProgram) {
         texOperationCount = _PPStreamGetTexOperationCount(sourceTextThenStream);
         *(undefined2 *)((int)programRecord + 0x4de) = texOperationCount;
         *(undefined2 *)(programRecord + 0x138) = 1;
         *(short *)(programRecord + 0x137) = *(short *)(programRecord + 0x10) - *(short *)((int)programRecord + 0x4de);
       }
-      programRecord[0x12f] = iVar5;
+      programRecord[0x12f] = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram;
       *programRecord = sourceTextThenStream;
       if (((*(byte *)(oldStreamThenParser + 0x442) & 1) != 0) &&
          ((*(ushort *)(*(int *)(glContext + 0x468c) + 0x11a) & 2) == 0)) {
-        for (iVar5 = **(int **)(sourceTextThenStream + 0x18); iVar5 != 0; iVar5 = *(int *)(iVar5 + 8)) {
-          limitsWord0ThenAttribBindingWord0 = *(uint *)(iVar5 + 0xc);
-          limitsWord1ThenAttribBindingWord1 = *(uint *)(iVar5 + 0x10);
+        for (parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = **(int **)(sourceTextThenStream + 0x18); parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram != 0; parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = *(int *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 8)) {
+          limitsWord0ThenAttribBindingWord0 = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0xc);
+          limitsWord1ThenAttribBindingWord1 = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x10);
           if ((limitsWord0ThenAttribBindingWord0 >> 0x10 & 0xf) == 1) break;
         }
-        uVar24 = *(undefined4 *)(sourceTextThenStream + 0x1c);
+        paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x1c);
         limitsWord4ThenOutputBindingWord0 = 0;
-        loopIndex = 0;
+        loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
         limitsWord5ThenOutputBindingWord1 = 0;
-        sVar12 = _PPStreamChunkListGetMaxIndex(uVar24);
+        newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
         limitsWord4ThenOutputBindingWord0 = limitsWord4ThenOutputBindingWord0 & 0xfff0ffff | 0x10000;
-        limitsWord5ThenOutputBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord5ThenOutputBindingWord1) + 0)),sVar12 + 1);
+        limitsWord5ThenOutputBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord5ThenOutputBindingWord1) + 0)),newOrdinalThenMaxChunkIndex + 1);
         _PPStreamAddOutputBinding(sourceTextThenStream,&limitsWord4ThenOutputBindingWord0);
         outputBinding2Word1 = 0;
         outputBinding2Word0 = 0;
-        sVar12 = _PPStreamChunkListGetMaxIndex(uVar24);
+        newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
         outputBinding2Word0 = outputBinding2Word0 & 0xfff0ffff | 0x80000;
-        outputBinding2Word1 = CONCAT22((*(unsigned short *)((unsigned char *)&(outputBinding2Word1) + 0)),sVar12 + 1);
+        outputBinding2Word1 = CONCAT22((*(unsigned short *)((unsigned char *)&(outputBinding2Word1) + 0)),newOrdinalThenMaxChunkIndex + 1);
         _PPStreamAddOutputBinding(sourceTextThenStream,&outputBinding2Word0);
-        uVar24 = *(undefined4 *)(sourceTextThenStream + 0x10);
+        paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x10);
         do {
           limitsWord8ThenParamBindingWord0 = 0;
           limitsWord9ThenParamBindingWord1 = 0;
           limitsWord10ThenParamBindingWord2 = 0;
           limitsWord11ThenParamBindingWord3 = 0;
-          sVar12 = _PPStreamChunkListGetMaxIndex(uVar24);
-          limitsWord9ThenParamBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord9ThenParamBindingWord1) + 0)),sVar12 + 1);
+          newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
+          limitsWord9ThenParamBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord9ThenParamBindingWord1) + 0)),newOrdinalThenMaxChunkIndex + 1);
           if ((*(ushort *)(*(int *)(glContext + 0x468c) + 0x11a) & 1) == 0) {
-            uVar15 = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x104000;
+            opWord0ThenParamBindingTypeBits = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x104000;
           }
           else {
-            uVar15 = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x100000;
+            opWord0ThenParamBindingTypeBits = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x100000;
           }
-          limitsWord8ThenParamBindingWord0 = (loopIndex & 3) << 0xc | uVar15 & 0xffffc8ff;
-          loopIndex = loopIndex + 1;
+          limitsWord8ThenParamBindingWord0 = (loopIndexThenNextOrdinalThenRendererWord11aBit0 & 3) << 0xc | opWord0ThenParamBindingTypeBits & 0xffffc8ff;
+          loopIndexThenNextOrdinalThenRendererWord11aBit0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 + 1;
           _PPStreamAddParamBinding(sourceTextThenStream,&limitsWord8ThenParamBindingWord0);
-        } while (loopIndex < 4);
-        uVar24 = *(undefined4 *)(sourceTextThenStream + 0x10);
-        loopIndex = 0;
+        } while (loopIndexThenNextOrdinalThenRendererWord11aBit0 < 4);
+        paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x10);
+        loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
         do {
           paramBinding2Word0 = 0;
           paramBinding2Word1 = 0;
           paramBinding2Word2 = 0;
           paramBinding2Word3 = 0;
-          sVar12 = _PPStreamChunkListGetMaxIndex(uVar24);
-          paramBinding2Word1 = CONCAT22((*(unsigned short *)((unsigned char *)&(paramBinding2Word1) + 0)),sVar12 + 1);
+          newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
+          paramBinding2Word1 = CONCAT22((*(unsigned short *)((unsigned char *)&(paramBinding2Word1) + 0)),newOrdinalThenMaxChunkIndex + 1);
           if ((*(ushort *)(*(int *)(glContext + 0x468c) + 0x11a) & 1) == 0) {
-            uVar15 = paramBinding2Word0 & 0xffe03fff | 0x104000;
+            opWord0ThenParamBindingTypeBits = paramBinding2Word0 & 0xffe03fff | 0x104000;
           }
           else {
-            uVar15 = paramBinding2Word0 & 0xffe03fff | 0x100000;
+            opWord0ThenParamBindingTypeBits = paramBinding2Word0 & 0xffe03fff | 0x100000;
           }
-          paramBinding2Word0 = (loopIndex & 3) << 0xc | uVar15 & 0xffffc8ff | 0x300;
-          loopIndex = loopIndex + 1;
+          paramBinding2Word0 = (loopIndexThenNextOrdinalThenRendererWord11aBit0 & 3) << 0xc | opWord0ThenParamBindingTypeBits & 0xffffc8ff | 0x300;
+          loopIndexThenNextOrdinalThenRendererWord11aBit0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 + 1;
           _PPStreamAddParamBinding(sourceTextThenStream,&paramBinding2Word0);
-        } while (loopIndex < 4);
+        } while (loopIndexThenNextOrdinalThenRendererWord11aBit0 < 4);
         rendererWord11a = *(ushort *)(*(int *)(glContext + 0x468c) + 0x11a);
-        uVar23 = rendererWord11a & 1;
+        loopIndexThenNextOrdinalThenRendererWord11aBit0 = rendererWord11a & 1;
         if ((rendererWord11a & 1) == 0) {
-          tempUsageWord0 = uVar23;
-          tempUsageWord1 = uVar23;
-          tempUsageWord2 = uVar23;
-          tempUsageWord3 = uVar23;
-          sVar12 = _PPStreamChunkListGetMaxIndex(uVar24);
-          tempUsageWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(tempUsageWord1) + 0)),sVar12 + 1);
+          tempUsageWord0 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          tempUsageWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          tempUsageWord2 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          tempUsageWord3 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
+          tempUsageWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(tempUsageWord1) + 0)),newOrdinalThenMaxChunkIndex + 1);
           _PPStreamAddTempUsage(sourceTextThenStream,&tempUsageWord0);
-          operationWord0 = uVar23 << 0x1a | 0x40880000;
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord6 = uVar23 << 0xf |
-                     uVar23 << 0x11 | uVar23 << 0x13 | uVar23 << 0x15 | uVar23 << 0x17;
+          operationWord0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x1a | 0x40880000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0xf |
+                     loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x11 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x13 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17;
           operationWord2 = 0x3e000;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 3);
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord8 = uVar23;
-          operationWord9 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord9 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
-          operationWord6 = uVar23 << 0x17 | 0x2a8000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x2a8000;
           operationWord2 = 0x3e000;
           operationWord0 = 0x68fc0000;
           operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 2);
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord6 = uVar23 << 0x17 | 0x550000;
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x550000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
           operationWord0 = 0x6cfc0000;
           operationWord2 = 0x3e000;
           operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 1);
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
-          operationWord6 = uVar23 << 0x17 | 0x7f8000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x7f8000;
           operationWord2 = 0x7e000;
           operationWord0 = 0x6cfc0000;
           operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
           operationWord5 = limitsWord9ThenParamBindingWord1 & 0xffff;
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord6 = uVar23 << 0xf |
-                     uVar23 << 0x11 | uVar23 << 0x13 | uVar23 << 0x15 | uVar23 << 0x17;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0xf |
+                     loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x11 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x13 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17;
           operationWord0 = 0x4c880000;
           operationWord2 = 0x3e000;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord5 = (uint)(ushort)((*(unsigned short *)((unsigned char *)&(paramBinding2Word1) + 2)) - 3);
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord8 = uVar23;
-          operationWord9 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord9 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
-          operationWord6 = uVar23 << 0x17 | 0x2a8000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x2a8000;
           operationWord2 = 0x3e000;
           operationWord0 = 0x68fc0000;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 2);
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord6 = uVar23 << 0x17 | 0x550000;
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x550000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
           operationWord0 = 0x6cfc0000;
           operationWord2 = 0x3e000;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 1);
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
           operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
-          operationWord1 = uVar23;
-          operationWord10 = uVar23;
-          operationWord11 = uVar23;
-          operationWord12 = uVar23;
-          operationWord13 = uVar23;
+          operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord12 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
-          operationWord4 = uVar23 << 0x15 | 0x10d8000;
-          operationWord6 = uVar23 << 0x17 | 0x7f8000;
-          operationWord8 = uVar23 << 0x15 | 0x8d8000;
+          operationWord4 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x10d8000;
+          operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x7f8000;
+          operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
           operationWord0 = 0x6cfc0000;
           operationWord2 = 0x7e000;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord13 = uVar23;
+          operationWord13 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
         }
         else {
           operationWord0 = 0x40a40000;
@@ -3507,20 +3506,20 @@ void _glePPParse(glContext, programRecord, programKind)
         _PPStreamAddOperation(sourceTextThenStream,&operationWord0,0,0);
       }
       if (programKind == 0) {
-        iVar5 = _PPEmulatorProgramCreate();
-        ((void (*)())_PPEmulatorProgramSetupHandlesFromPPStream)(iVar5,glContext,sourceTextThenStream);
-        _PPEmulatorProgramConvertFromPPStream(iVar5,sourceTextThenStream);
+        parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = _PPEmulatorProgramCreate();
+        ((void (*)())_PPEmulatorProgramSetupHandlesFromPPStream)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,glContext,sourceTextThenStream);
+        _PPEmulatorProgramConvertFromPPStream(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,sourceTextThenStream);
         if (programRecord[0x135] != 0) {
           _PPEmulatorProgramFree(programRecord[0x135]);
         }
-        programRecord[0x135] = iVar5;
+        programRecord[0x135] = parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram;
       }
       **(undefined1 **)(glContext + 0x5418) = 0;
       *(undefined4 *)(glContext + 0x541c) = 0xffffffff;
     }
     else {
 LAB_00022f84:
-      _PPParserBuildErrorString(oldStreamThenParser,iVar5,0);
+      _PPParserBuildErrorString(oldStreamThenParser,parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram,0);
     }
     if (pruneSucceeded) goto LAB_000240b0;
   }
@@ -3875,13 +3874,11 @@ void _glePPLogParameters(glContext, program, paramCount, paramEntries, paramArra
   uint loopIndex5;
   uint loopIndex4;
   uint loopIndex3;
-  int loopIndex;
-  int remaining;
+  int bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset;
   uint lastSlot;
-  int iVar2;
   undefined4 *cursor;
   undefined2 slotResult;
-  int iVar5;
+  int bankRecordThenEntryByteOffsetThenEntryAddr;
   uint *srcCursor;
   uint bankIndex;
   int sharedState;
@@ -3899,38 +3896,38 @@ void _glePPLogParameters(glContext, program, paramCount, paramEntries, paramArra
   loopIndex2 = 0;
   bankIndex = (uint)*(ushort *)(program + 0x4ba);
   sharedState = *(int *)(glContext + 0x5148);
-  iVar5 = bankIndex * 0xa30 + sharedState;
-  iVar2 = *(int *)(iVar5 + 0x8a98) + 1;
-  *(int *)(iVar5 + 0x8a98) = iVar2;
-  *(int *)(program + 0x14) = iVar2;
+  bankRecordThenEntryByteOffsetThenEntryAddr = bankIndex * 0xa30 + sharedState;
+  bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = *(int *)(bankRecordThenEntryByteOffsetThenEntryAddr + 0x8a98) + 1;
+  *(int *)(bankRecordThenEntryByteOffsetThenEntryAddr + 0x8a98) = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset;
+  *(int *)(program + 0x14) = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset;
   lastSlot = 0;
-  if (*(uint *)(iVar5 + 0x8a9c) != 0) {
-    srcCursor = *(uint **)(iVar5 + 0x8aa0);
+  if (*(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + 0x8a9c) != 0) {
+    srcCursor = *(uint **)(bankRecordThenEntryByteOffsetThenEntryAddr + 0x8aa0);
     do {
       lastSlot = *srcCursor;
       srcCursor = srcCursor + 1;
       if (paramCount <= lastSlot) break;
       loopIndex2 = loopIndex2 + 1;
       lastSlot = 0;
-    } while (loopIndex2 < *(uint *)(iVar5 + 0x8a9c));
+    } while (loopIndex2 < *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + 0x8a9c));
   }
   loopIndex3 = 0;
   do {
     cursor = blockedSlotBits;
-    remaining = 9;
+    bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = 9;
     do {
       *cursor = 0;
       cursor = cursor + 1;
-      remaining = remaining + -1;
-    } while (remaining != 0);
-    loopIndex = 0;
+      bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + -1;
+    } while (bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset != 0);
+    bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = 0;
     for (remainingParams = paramCount; remainingParams != 0; remainingParams = remainingParams - 1) {
-      iVar5 = loopIndex * 8;
-      loopIndex = loopIndex + 1;
-      *(uint *)(iVar5 + paramEntries) = *(uint *)(iVar5 + paramEntries) & 0xff1fffff;
+      bankRecordThenEntryByteOffsetThenEntryAddr = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset * 8;
+      bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + 1;
+      *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) = *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) & 0xff1fffff;
     }
     loopIndex5 = 0;
-    iVar2 = -1;
+    bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = -1;
     if (paramArrayCount != 0) {
       do {
         arrayStartWord = *(uint *)(paramArrays + loopIndex5 * 8);
@@ -3938,29 +3935,29 @@ void _glePPLogParameters(glContext, program, paramCount, paramEntries, paramArra
         paramIndex = arrayStartWord & 0xffff;
         rangeEnd = (arrayEndWord & 0xffff) + 1;
         if (loopIndex3 <= loopIndex5) {
-          iVar5 = paramIndex * 8;
-          paramEntryPtr = iVar5 + paramEntries;
-          paramWord = *(undefined4 *)(iVar5 + paramEntries);
+          bankRecordThenEntryByteOffsetThenEntryAddr = paramIndex * 8;
+          paramEntryPtr = bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries;
+          paramWord = *(undefined4 *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries);
           paramWord2 = *(uint *)(paramEntryPtr + 4) & 0xffff0000;
-          iVar2 = ((int (*)())_glePPLogParam)(glContext,sharedState,bankIndex,paramWord,paramWord2,rangeEnd - paramIndex,0xffffffff,
+          bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = ((int (*)())_glePPLogParam)(glContext,sharedState,bankIndex,paramWord,paramWord2,rangeEnd - paramIndex,0xffffffff,
                                  blockedSlotBits,lastSlot);
-          if (iVar2 < 0) break;
+          if (bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset < 0) break;
           paramIndex = paramIndex + 1;
-          *(uint *)(iVar5 + paramEntries) = paramWord;
+          *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) = paramWord;
           *(uint *)(paramEntryPtr + 4) = paramWord2;
-          *(short *)(paramEntryPtr + 6) = (short)iVar2;
-          *(uint *)(iVar5 + paramEntries) = *(uint *)(iVar5 + paramEntries) & 0xff1fffff | 0x200000;
+          *(short *)(paramEntryPtr + 6) = (short)bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset;
+          *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) = *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) & 0xff1fffff | 0x200000;
         }
         for (; paramIndex < rangeEnd; paramIndex = paramIndex + 1) {
-          iVar5 = paramIndex * 8;
-          paramEntryPtr = iVar5 + paramEntries;
-          paramWord = *(undefined4 *)(iVar5 + paramEntries);
+          bankRecordThenEntryByteOffsetThenEntryAddr = paramIndex * 8;
+          paramEntryPtr = bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries;
+          paramWord = *(undefined4 *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries);
           paramWord2 = *(uint *)(paramEntryPtr + 4) & 0xffff0000;
-          iVar2 = ((int (*)())_glePPLogParam)(glContext,sharedState,bankIndex,paramWord,paramWord2,1,iVar2 + 1,blockedSlotBits,lastSlot);
-          *(uint *)(iVar5 + paramEntries) = paramWord;
+          bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = ((int (*)())_glePPLogParam)(glContext,sharedState,bankIndex,paramWord,paramWord2,1,bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + 1,blockedSlotBits,lastSlot);
+          *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) = paramWord;
           *(uint *)(paramEntryPtr + 4) = paramWord2;
-          *(short *)(paramEntryPtr + 6) = (short)iVar2;
-          *(uint *)(iVar5 + paramEntries) = *(uint *)(iVar5 + paramEntries) & 0xff1fffff | 0x200000;
+          *(short *)(paramEntryPtr + 6) = (short)bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset;
+          *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) = *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + paramEntries) & 0xff1fffff | 0x200000;
         }
         loopIndex5 = loopIndex5 + 1;
       } while (loopIndex5 < paramArrayCount);
@@ -3969,17 +3966,17 @@ void _glePPLogParameters(glContext, program, paramCount, paramEntries, paramArra
       loopIndex4 = 0;
       if (paramCount != 0) {
         do {
-          iVar2 = loopIndex4 * 8;
-          paramWord = *(uint *)(iVar2 + paramEntries);
-          iVar5 = iVar2 + paramEntries;
+          bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset = loopIndex4 * 8;
+          paramWord = *(uint *)(bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + paramEntries);
+          bankRecordThenEntryByteOffsetThenEntryAddr = bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + paramEntries;
           if ((paramWord >> 0x15 & 7) == 0) {
-            paramWord2 = *(uint *)(iVar5 + 4) & 0xffff0000;
+            paramWord2 = *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + 4) & 0xffff0000;
             slotResult = ((int (*)())_glePPLogParam)(glContext,sharedState,bankIndex,paramWord,paramWord2,1,0xffffffff,blockedSlotBits,lastSlot
                                   );
-            *(uint *)(iVar2 + paramEntries) = paramWord;
-            *(uint *)(iVar5 + 4) = paramWord2;
-            *(undefined2 *)(iVar5 + 6) = slotResult;
-            *(uint *)(iVar2 + paramEntries) = *(uint *)(iVar2 + paramEntries) & 0xff1fffff | 0x200000;
+            *(uint *)(bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + paramEntries) = paramWord;
+            *(uint *)(bankRecordThenEntryByteOffsetThenEntryAddr + 4) = paramWord2;
+            *(undefined2 *)(bankRecordThenEntryByteOffsetThenEntryAddr + 6) = slotResult;
+            *(uint *)(bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + paramEntries) = *(uint *)(bankSerialThenRemainingThenLoopIndexThenLoggedSlotThenParamByteOffset + paramEntries) & 0xff1fffff | 0x200000;
           }
           loopIndex4 = loopIndex4 + 1;
         } while (loopIndex4 < paramCount);

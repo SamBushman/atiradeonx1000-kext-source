@@ -501,30 +501,30 @@ void _gleUploadPluginTextureLevel(glContext, textureObject, textureLevel, forwar
   undefined4 level;
   int rendererIndex;
 {
-  ushort uVar1;
+  ushort levelHeight;
   int rendererSlot;
   undefined4 glContextWord31b0;
   undefined4 glContextWord31c8;
   undefined4 glContextWord31c4;
   undefined4 glContextWord31c0;
   undefined4 glContextWord31bc;
-  undefined4 a5;
-  int iVar8;
-  undefined4 a7;
+  undefined4 glContextWord31b8;
+  int levelDataOrRendererSlot;
+  undefined4 glContextWord31b4;
   
   if ((*(byte *)(textureLevel + 0xb) & 1) == 0) {
-    iVar8 = *(int *)(textureLevel + 0x14);
-    if (iVar8 == 0) {
-      iVar8 = _gleAllocateTextureLevel(glContext,textureObject,textureLevel);
-      if (iVar8 == 0) {
+    levelDataOrRendererSlot = *(int *)(textureLevel + 0x14);
+    if (levelDataOrRendererSlot == 0) {
+      levelDataOrRendererSlot = _gleAllocateTextureLevel(glContext,textureObject,textureLevel);
+      if (levelDataOrRendererSlot == 0) {
         return;
       }
-      iVar8 = *(int *)(textureLevel + 0x14);
+      levelDataOrRendererSlot = *(int *)(textureLevel + 0x14);
     }
     rendererSlot = rendererIndex * 0x2e0 + glContext;
     (**(code **)(*(int *)(rendererSlot + 0x8884) + 0x160))
               (*(undefined4 *)(rendererSlot + 0x85ac),*(undefined4 *)(textureObject + rendererIndex * 4),forwardedArg4,
-               level,iVar8);
+               level,levelDataOrRendererSlot);
     if ((*(byte *)(textureLevel + 0xb) & 0x80) == 0) {
       *(byte *)(textureLevel + 0xb) = *(byte *)(textureLevel + 0xb) | 0x10;
       *(byte *)(textureLevel + 0xb) = *(byte *)(textureLevel + 0xb) & 0xbf;
@@ -533,30 +533,30 @@ void _gleUploadPluginTextureLevel(glContext, textureObject, textureLevel, forwar
   else {
     glContextWord31b0 = *(undefined4 *)(glContext + 0x31b0);
     *(uint *)(glContext + 0x31b0) = (uint)*(ushort *)(textureLevel + 0xc);
-    uVar1 = *(ushort *)(textureLevel + 0xe);
-    iVar8 = rendererIndex * 0x2e0 + glContext;
+    levelHeight = *(ushort *)(textureLevel + 0xe);
+    levelDataOrRendererSlot = rendererIndex * 0x2e0 + glContext;
     glContextWord31bc = *(undefined4 *)(glContext + 0x31bc);
     glContextWord31c0 = *(undefined4 *)(glContext + 0x31c0);
     glContextWord31c4 = *(undefined4 *)(glContext + 0x31c4);
-    a7 = *(undefined4 *)(0x31b4 + glContext);
-    a5 = *(undefined4 *)(glContext + 0x31b8);
+    glContextWord31b4 = *(undefined4 *)(0x31b4 + glContext);
+    glContextWord31b8 = *(undefined4 *)(glContext + 0x31b8);
     glContextWord31c8 = *(undefined4 *)(glContext + 0x31c8);
     *(undefined4 *)(glContext + 0x31c4) = 1;
-    *(uint *)(0x31b4 + glContext) = (uint)uVar1;
+    *(uint *)(0x31b4 + glContext) = (uint)levelHeight;
     *(undefined4 *)(glContext + 0x31c0) = 0;
     *(undefined4 *)(glContext + 0x31b8) = 0;
     *(undefined4 *)(glContext + 0x31bc) = 0;
-    (**(code **)(*(int *)(iVar8 + 0x8884) + 0x160))
-              (*(undefined4 *)(iVar8 + 0x85ac),*(undefined4 *)(textureObject + rendererIndex * 4),forwardedArg4,
-               level,*(undefined4 *)(textureLevel + 0x14),a5,iVar8 + 0x10000,a7);
+    (**(code **)(*(int *)(levelDataOrRendererSlot + 0x8884) + 0x160))
+              (*(undefined4 *)(levelDataOrRendererSlot + 0x85ac),*(undefined4 *)(textureObject + rendererIndex * 4),forwardedArg4,
+               level,*(undefined4 *)(textureLevel + 0x14),glContextWord31b8,levelDataOrRendererSlot + 0x10000,glContextWord31b4);
     if ((*(byte *)(textureLevel + 0xb) & 0x80) == 0) {
       *(byte *)(textureLevel + 0xb) = *(byte *)(textureLevel + 0xb) | 0x10;
       *(byte *)(textureLevel + 0xb) = *(byte *)(textureLevel + 0xb) & 0xbf;
     }
     *(undefined4 *)(glContext + 0x31c8) = glContextWord31c8;
     *(undefined4 *)(glContext + 0x31b0) = glContextWord31b0;
-    *(undefined4 *)(0x31b4 + glContext) = a7;
-    *(undefined4 *)(glContext + 0x31b8) = a5;
+    *(undefined4 *)(0x31b4 + glContext) = glContextWord31b4;
+    *(undefined4 *)(glContext + 0x31b8) = glContextWord31b8;
     *(undefined4 *)(glContext + 0x31bc) = glContextWord31bc;
     *(undefined4 *)(glContext + 0x31c0) = glContextWord31c0;
     *(undefined4 *)(glContext + 0x31c4) = glContextWord31c4;

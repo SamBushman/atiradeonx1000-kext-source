@@ -612,13 +612,15 @@ void _glProgramLocalParameter4dvARB_Exec(glContext, target, index, params)
   byte dirtyBitIndex;
   uint expectedTargetThenNewDirtyFlags31c;
   undefined4 glErrorCode;
-  int iVar4;
-  int iVar5;
+  int otherProgramSlotRecord;
+  int programKindIndex;
+  int localParamArrayThenEntry;
+  int dirtyBitWordPtr;
   int programKindSlot;
   int dirtyBitWordBase;
   
   if (target == 0x8620) {
-    iVar5 = 0;
+    programKindIndex = 0;
     if (index < 0x100) {
       expectedTargetThenNewDirtyFlags31c = *(uint *)(glContext + 0x31c) | 0x400000;
 LAB_0007a1e8:
@@ -630,18 +632,18 @@ LAB_0007a1e8:
         dirtyBitIndex = *(byte *)(index + *(int *)(*(int *)(glContext + 0x5430) + 0x20) + 0x8c);
       }
       dirtyBitWordBase = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-      iVar4 = *(int *)(glContext + 0x5424);
-      programKindSlot = iVar5 * 4 + glContext;
+      otherProgramSlotRecord = *(int *)(glContext + 0x5424);
+      programKindSlot = programKindIndex * 4 + glContext;
       *(uint *)(dirtyBitWordBase + 0x324) = *(uint *)(dirtyBitWordBase + 0x324) | 1 << (dirtyBitIndex & 0x1f);
-      dirtyBitIndex = *(byte *)(index + iVar4 + 0x58);
-      iVar5 = (dirtyBitIndex >> 3 & 0x1c) + glContext;
-      *(uint *)(iVar5 + 0x348) = *(uint *)(iVar5 + 0x348) | 1 << (dirtyBitIndex & 0x1f);
-      iVar5 = *(int *)(*(int *)(programKindSlot + 0x5420) + 0x4e0);
-      *(float *)(iVar5 + index * 0x10) = (float)*params;
-      iVar5 = iVar5 + index * 0x10;
-      *(float *)(iVar5 + 4) = (float)params[1];
-      *(float *)(iVar5 + 8) = (float)params[2];
-      *(float *)(iVar5 + 0xc) = (float)params[3];
+      dirtyBitIndex = *(byte *)(index + otherProgramSlotRecord + 0x58);
+      dirtyBitWordPtr = (dirtyBitIndex >> 3 & 0x1c) + glContext;
+      *(uint *)(dirtyBitWordPtr + 0x348) = *(uint *)(dirtyBitWordPtr + 0x348) | 1 << (dirtyBitIndex & 0x1f);
+      localParamArrayThenEntry = *(int *)(*(int *)(programKindSlot + 0x5420) + 0x4e0);
+      *(float *)(localParamArrayThenEntry + index * 0x10) = (float)*params;
+      localParamArrayThenEntry = localParamArrayThenEntry + index * 0x10;
+      *(float *)(localParamArrayThenEntry + 4) = (float)params[1];
+      *(float *)(localParamArrayThenEntry + 8) = (float)params[2];
+      *(float *)(localParamArrayThenEntry + 0xc) = (float)params[3];
       _gleModifyPluginPipelineProgram(glContext,*(int *)(programKindSlot + 0x5420) + 0x10,2);
       return;
     }
@@ -660,7 +662,7 @@ LAB_0007a1e8:
       glErrorCode = 0x500;
       goto LAB_0007a1e0;
     }
-    iVar5 = 1;
+    programKindIndex = 1;
     if (index < 0x80) {
       expectedTargetThenNewDirtyFlags31c = *(uint *)(glContext + 0x31c) | 0x1000000;
       goto LAB_0007a1e8;
@@ -2501,47 +2503,45 @@ void _glGetPixelMapuiv_Exec(glContext, map, values)
 {
   double twoPow31;
   double uint32MaxAsDouble;
-  int iVar3;
-  int byteOffset;
+  int mapSizeThenByteOffset;
   undefined4 glErrorCode;
   uint uintValue;
-  int iVar6;
-  int loopIndex;
+  int pixelPackBufferThenLoopIndex;
   double scaledValue;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
-    iVar6 = *(int *)(glContext + 0x4a68);
-    if (iVar6 != 0) {
+    pixelPackBufferThenLoopIndex = *(int *)(glContext + 0x4a68);
+    if (pixelPackBufferThenLoopIndex != 0) {
       switch(map) {
       case 0xc70:
-        iVar3 = *(int *)(glContext + 0x3270);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3270);
         break;
       case 0xc71:
-        iVar3 = *(int *)(glContext + 0x3274);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3274);
         break;
       case 0xc72:
-        iVar3 = *(int *)(glContext + 0x3278);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3278);
         break;
       case 0xc73:
-        iVar3 = *(int *)(glContext + 0x327c);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x327c);
         break;
       case 0xc74:
-        iVar3 = *(int *)(glContext + 0x3280);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3280);
         break;
       case 0xc75:
-        iVar3 = *(int *)(glContext + 0x3284);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3284);
         break;
       case 0xc76:
-        iVar3 = *(int *)(glContext + 0x3288);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3288);
         break;
       case 0xc77:
-        iVar3 = *(int *)(glContext + 0x328c);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x328c);
         break;
       case 0xc78:
-        iVar3 = *(int *)(glContext + 0x3290);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3290);
         break;
       case 0xc79:
-        iVar3 = *(int *)(glContext + 0x3294);
+        mapSizeThenByteOffset = *(int *)(glContext + 0x3294);
         break;
       default:
         if (*(int *)(glContext + 0x7574) != 0) {
@@ -2550,178 +2550,178 @@ void _glGetPixelMapuiv_Exec(glContext, map, values)
         glErrorCode = 0x500;
         goto LAB_0007c974;
       }
-      if ((*(int *)(iVar6 + 0x38) < (int)(iVar3 * 4 + values)) || ((values & 3) != 0))
+      if ((*(int *)(pixelPackBufferThenLoopIndex + 0x38) < (int)(mapSizeThenByteOffset * 4 + values)) || ((values & 3) != 0))
       goto LAB_0007c964;
-      if (*(int *)(iVar6 + 0x40) != 0) {
-        _gleSynchronizePluginBuffer(glContext,iVar6 + 0x10);
+      if (*(int *)(pixelPackBufferThenLoopIndex + 0x40) != 0) {
+        _gleSynchronizePluginBuffer(glContext,pixelPackBufferThenLoopIndex + 0x10);
       }
-      values = values + *(int *)(iVar6 + 0x30);
+      values = values + *(int *)(pixelPackBufferThenLoopIndex + 0x30);
     }
     uint32MaxAsDouble = DOUBLE_00108da8;
     twoPow31 = DOUBLE_00108d80;
     switch(map) {
     case 0xc70:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3270)) {
         do {
-          iVar3 = loopIndex * 4;
-          loopIndex = loopIndex + 1;
-          *(undefined4 *)(iVar3 + values) = *(undefined4 *)(iVar3 + *(int *)(glContext + 0x3248));
-        } while (loopIndex < *(int *)(glContext + 0x3270));
+          mapSizeThenByteOffset = pixelPackBufferThenLoopIndex * 4;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          *(undefined4 *)(mapSizeThenByteOffset + values) = *(undefined4 *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3248));
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3270));
       }
       break;
     case 0xc71:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3274)) {
         do {
-          iVar3 = loopIndex * 4;
-          loopIndex = loopIndex + 1;
-          *(undefined4 *)(iVar3 + values) = *(undefined4 *)(iVar3 + *(int *)(glContext + 0x326c));
-        } while (loopIndex < *(int *)(glContext + 0x3274));
+          mapSizeThenByteOffset = pixelPackBufferThenLoopIndex * 4;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          *(undefined4 *)(mapSizeThenByteOffset + values) = *(undefined4 *)(mapSizeThenByteOffset + *(int *)(glContext + 0x326c));
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3274));
       }
       break;
     case 0xc72:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3278)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x324c)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x324c)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3278));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3278));
       }
       break;
     case 0xc73:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x327c)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3250)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3250)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x327c));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x327c));
       }
       break;
     case 0xc74:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3280)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3254)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3254)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3280));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3280));
       }
       break;
     case 0xc75:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3284)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3258)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3258)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3284));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3284));
       }
       break;
     case 0xc76:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3288)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x325c)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x325c)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3288));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3288));
       }
       break;
     case 0xc77:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x328c)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3260)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3260)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x328c));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x328c));
       }
       break;
     case 0xc78:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3290)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3264)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3264)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3290));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3290));
       }
       break;
     case 0xc79:
-      loopIndex = 0;
+      pixelPackBufferThenLoopIndex = 0;
       if (0 < *(int *)(glContext + 0x3294)) {
-        byteOffset = 0;
+        mapSizeThenByteOffset = 0;
         do {
-          scaledValue = (double)*(float *)(byteOffset + *(int *)(glContext + 0x3268)) * uint32MaxAsDouble;
+          scaledValue = (double)*(float *)(mapSizeThenByteOffset + *(int *)(glContext + 0x3268)) * uint32MaxAsDouble;
           if (twoPow31 <= scaledValue) {
             uintValue = (int)(scaledValue - twoPow31) ^ 0x80000000;
           }
           else {
             uintValue = (uint)(int)scaledValue;
           }
-          *(uint *)(byteOffset + values) = uintValue;
-          loopIndex = loopIndex + 1;
-          byteOffset = byteOffset + 4;
-        } while (loopIndex < *(int *)(glContext + 0x3294));
+          *(uint *)(mapSizeThenByteOffset + values) = uintValue;
+          pixelPackBufferThenLoopIndex = pixelPackBufferThenLoopIndex + 1;
+          mapSizeThenByteOffset = mapSizeThenByteOffset + 4;
+        } while (pixelPackBufferThenLoopIndex < *(int *)(glContext + 0x3294));
       }
     }
   }

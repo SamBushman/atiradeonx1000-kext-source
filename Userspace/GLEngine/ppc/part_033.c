@@ -3165,7 +3165,7 @@ int _gleDrawArraysOrElements_Comp(glContext, mode, first, count)
   uint clientMaskLowMasked;
   uint clientMaskHigh;
   code *sizeByteCursorThenVertexToListFunc;
-  code *pcVar5;
+  code *clientMaskLowThenListRecordThenCursor;
   int clientState;
   code *dstCursor;
   int vertexDataBytesThenEndIndex;
@@ -3176,14 +3176,14 @@ int _gleDrawArraysOrElements_Comp(glContext, mode, first, count)
   code *listDataCursor;
   longlong shiftedBit64;
   undefined4 arrayByteSizes;
-  undefined1 auStack_44 [12];
+  undefined1 arrayByteSizesTail [12];
   
   clientState = *(int *)(glContext + 0x4a60);
   clientMaskHigh = *(uint *)(clientState + 0x330);
-  pcVar5 = *(code **)(clientState + 0x334);
-  clientMaskLowMasked = (uint)pcVar5 & 0xff7fffff;
+  clientMaskLowThenListRecordThenCursor = *(code **)(clientState + 0x334);
+  clientMaskLowMasked = (uint)clientMaskLowThenListRecordThenCursor & 0xff7fffff;
   if ((0 < count) &&
-     (pcVar5 = (code *)((uint)pcVar5 & 0x10000), (clientMaskHigh & 1) != 0 || pcVar5 != (code *)0x0)) {
+     (clientMaskLowThenListRecordThenCursor = (code *)((uint)clientMaskLowThenListRecordThenCursor & 0x10000), (clientMaskHigh & 1) != 0 || clientMaskLowThenListRecordThenCursor != (code *)0x0)) {
     dstCursor2 = &arrayByteSizes;
     srcCursor = (short *)(clientState + 0x3a);
     vertexDataBytesThenEndIndex = 0;
@@ -3200,20 +3200,20 @@ int _gleDrawArraysOrElements_Comp(glContext, mode, first, count)
       dstCursor2 = dstCursor2 + 1;
       bitIndex = bitIndex + 1;
       srcCursor = srcCursor + 0xc;
-    } while ((int)dstCursor2 <= (int)auStack_44);
-    pcVar5 = (code *)_gleAddListItem(glContext,PTR__glDrawArraysOrElements_ListExec_0011044c,
+    } while ((int)dstCursor2 <= (int)arrayByteSizesTail);
+    clientMaskLowThenListRecordThenCursor = (code *)_gleAddListItem(glContext,PTR__glDrawArraysOrElements_ListExec_0011044c,
                                      count * vertexDataBytesThenEndIndex + 0x40);
-    if (pcVar5 != (code *)0x0) {
-      *(undefined4 *)(pcVar5 + 0x14) = mode;
-      *(undefined4 *)(pcVar5 + 4) = 0;
-      dstCursor = pcVar5 + 0x20;
-      *(undefined4 *)pcVar5 = 0;
+    if (clientMaskLowThenListRecordThenCursor != (code *)0x0) {
+      *(undefined4 *)(clientMaskLowThenListRecordThenCursor + 0x14) = mode;
+      *(undefined4 *)(clientMaskLowThenListRecordThenCursor + 4) = 0;
+      dstCursor = clientMaskLowThenListRecordThenCursor + 0x20;
+      *(undefined4 *)clientMaskLowThenListRecordThenCursor = 0;
       remaining = 0x20;
-      *(int *)(pcVar5 + 0x1c) = vertexDataBytesThenEndIndex;
-      *(int *)(pcVar5 + 8) = count * vertexDataBytesThenEndIndex;
+      *(int *)(clientMaskLowThenListRecordThenCursor + 0x1c) = vertexDataBytesThenEndIndex;
+      *(int *)(clientMaskLowThenListRecordThenCursor + 8) = count * vertexDataBytesThenEndIndex;
       sizeByteCursorThenVertexToListFunc = (code *)((int)&arrayByteSizes + 3);
-      *(int *)(pcVar5 + 0x18) = count;
-      listDataCursor = pcVar5 + 0x40;
+      *(int *)(clientMaskLowThenListRecordThenCursor + 0x18) = count;
+      listDataCursor = clientMaskLowThenListRecordThenCursor + 0x40;
       do {
         copiedByte = *(char *)sizeByteCursorThenVertexToListFunc;
         sizeByteCursorThenVertexToListFunc = sizeByteCursorThenVertexToListFunc + 4;
@@ -3223,18 +3223,18 @@ int _gleDrawArraysOrElements_Comp(glContext, mode, first, count)
       } while (remaining != 0);
       sizeByteCursorThenVertexToListFunc = *(code **)(glContext + 0x488c);
       if (*(code **)(glContext + 0x488c) == (code *)0x0) {
-        pcVar5 = (code *)_gleGetVertexToListFunc(glContext);
-        *(code **)(glContext + 0x488c) = pcVar5;
-        sizeByteCursorThenVertexToListFunc = pcVar5;
+        clientMaskLowThenListRecordThenCursor = (code *)_gleGetVertexToListFunc(glContext);
+        *(code **)(glContext + 0x488c) = clientMaskLowThenListRecordThenCursor;
+        sizeByteCursorThenVertexToListFunc = clientMaskLowThenListRecordThenCursor;
       }
       vertexDataBytesThenEndIndex = count + first;
       for (; first < vertexDataBytesThenEndIndex; first = first + 1) {
         listDataCursor = (code *)(*sizeByteCursorThenVertexToListFunc)(glContext,clientState + 0x30,listDataCursor,first);
-        pcVar5 = listDataCursor;
+        clientMaskLowThenListRecordThenCursor = listDataCursor;
       }
     }
   }
-  return pcVar5;
+  return clientMaskLowThenListRecordThenCursor;
 }
 
 /* _gleDrawArraysOrElements_Exec @ 0xa6f48 (2712 bytes) */

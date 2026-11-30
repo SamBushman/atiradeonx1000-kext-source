@@ -347,25 +347,26 @@ void _glFinishRender_Exec(glContext)
 }
 
 /* _gleDrawArraysOrElements_VAR_Exec @ 0x4f798 (972 bytes) */
-void _gleDrawArraysOrElements_VAR_Exec(int glContext,uint mode,undefined4 first,int count,undefined4 param_5,int param_6,undefined4 unusedArg7,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _gleDrawArraysOrElements_VAR_Exec(int glContext,uint mode,undefined4 first,int count,undefined4 forwardedArg5,int arrayStateRecord,undefined4 unusedArg7,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   int loopIndex;
   undefined4 glErrorCode;
-  bool bVar1;
+  bool rendererInfoByte79Clear;
   bool noStateChangePending;
   char rendererInfoByte79;
-  undefined4 uVar3;
+  undefined4 firstCopy;
   int *srcCursor;
   int framebufferObject;
-  undefined4 uVar6;
-  int iVar7;
-  int iVar8;
+  undefined4 forwardedArg5Copy;
+  int arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult;
+  int rendererArrayStateCursor;
   int matrixChangeBits;
-  int iVar9;
-  uint uVar10;
+  int countCopy;
+  int dirtyBitArrayWord;
+  uint pendingChangeWord0;
   uint dispatchFlags;
   uint changeWord3;
-  uint uVar11;
+  uint pendingChangeWord1;
   int *changeWordCursor;
   double f1AfterCall;
   double f1AfterCall1;
@@ -396,84 +397,84 @@ LAB_0004f820:
   }
   if ((*(char *)(glContext + 0x4664) != '\0') && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0))
   goto LAB_0004f820;
-  if ((*(uint *)(param_6 + 800) & 1) == 0 && (*(uint *)(param_6 + 0x324) & 0x10000) == 0) {
+  if ((*(uint *)(arrayStateRecord + 800) & 1) == 0 && (*(uint *)(arrayStateRecord + 0x324) & 0x10000) == 0) {
     return;
   }
   if (count == 0) {
     return;
   }
-  iVar7 = param_6;
-  if (*(int *)(param_6 + 0x340) != 0 || *(int *)(param_6 + 0x344) != 0) {
-    uVar10 = *(uint *)(param_6 + 0x340);
-    uVar11 = *(uint *)(param_6 + 0x344);
-    iVar7 = glContext + 0x10000;
-    *(undefined4 *)(param_6 + 0x340) = 0;
-    *(undefined4 *)(param_6 + 0x344) = 0;
+  arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = arrayStateRecord;
+  if (*(int *)(arrayStateRecord + 0x340) != 0 || *(int *)(arrayStateRecord + 0x344) != 0) {
+    pendingChangeWord0 = *(uint *)(arrayStateRecord + 0x340);
+    pendingChangeWord1 = *(uint *)(arrayStateRecord + 0x344);
+    arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = glContext + 0x10000;
+    *(undefined4 *)(arrayStateRecord + 0x340) = 0;
+    *(undefined4 *)(arrayStateRecord + 0x344) = 0;
     loopIndex = 0;
     if (*(char *)(glContext + 0x85a4) != '\0') {
-      iVar8 = param_6 + 0x450;
+      rendererArrayStateCursor = arrayStateRecord + 0x450;
       do {
         loopIndex = loopIndex + 1;
-        *(uint *)(iVar8 + 4) = *(uint *)(iVar8 + 4) | uVar10;
-        *(uint *)(iVar8 + 8) = *(uint *)(iVar8 + 8) | uVar11;
-        iVar8 = iVar8 + 0x8c;
+        *(uint *)(rendererArrayStateCursor + 4) = *(uint *)(rendererArrayStateCursor + 4) | pendingChangeWord0;
+        *(uint *)(rendererArrayStateCursor + 8) = *(uint *)(rendererArrayStateCursor + 8) | pendingChangeWord1;
+        rendererArrayStateCursor = rendererArrayStateCursor + 0x8c;
       } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
     }
     *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x100000;
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
-  uVar3 = first;
-  iVar9 = count;
-  uVar6 = param_5;
+  firstCopy = first;
+  countCopy = count;
+  forwardedArg5Copy = forwardedArg5;
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = f1AfterCall;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_0004faf0;
   framebufferObject = *(int *)(glContext + 0x744c);
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,uVar3,iVar9,uVar6,iVar7,matrixChangeBits,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,firstCopy,countCopy,forwardedArg5Copy,arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
-    fparam_1 = fparam_1;
+    forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
 LAB_0004f9c8:
     changeWord3 = *(uint *)(glContext + 0x31c);
   }
   else {
-    iVar7 = 0;
+    arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = 0;
     srcCursor = (int *)(glContext + 0x324);
     do {
-      iVar9 = *srcCursor;
+      dirtyBitArrayWord = *srcCursor;
       srcCursor = srcCursor + 1;
-      if (iVar9 != 0) {
+      if (dirtyBitArrayWord != 0) {
         *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x800000;
         break;
       }
-      iVar7 = iVar7 + 1;
-    } while (iVar7 < 9);
+      arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult + 1;
+    } while (arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult < 9);
     changeWord3 = *(uint *)(glContext + 0x31c);
     if ((changeWord3 & 0x15555) != 0) {
       if (*(char *)(glContext + 0x2e54) != '\0') {
-        fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
+        forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
       }
       if (*(char *)(glContext + 0x3094) != '\0') {
-        fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
+        forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
       goto LAB_0004f9c8;
     }
   }
-  bVar1 = rendererInfoByte79 == '\0';
-  if (bVar1) {
+  rendererInfoByte79Clear = rendererInfoByte79 == '\0';
+  if (rendererInfoByte79Clear) {
     changeWord3 = changeWord3 & 0x17000000;
   }
   else {
     changeWord3 = changeWord3 & 0x17ffffff;
   }
-  if (bVar1) {
+  if (rendererInfoByte79Clear) {
     noStateChangePending = ((*changeWordCursor == 0 && *(int *)(glContext + 0x314) == 0) && changeWord3 == 0) &&
             *(int *)(glContext + 800) == 0;
   }
@@ -488,12 +489,12 @@ LAB_0004f9c8:
                          (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,changeWordCursor);
       if ((((dispatchFlags & 3) != (uint)*(byte *)(glContext + 0x7580)) ||
           ((dispatchFlags & 4) != (uint)*(byte *)(glContext + 0x7581))) ||
-         (fparam_1 = f1AfterCall2, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0'))) {
+         (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0'))) {
         if ((dispatchFlags & 4) == 0) {
           dispatchFlags = dispatchFlags & 0xfffffffe;
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
         }
-        fparam_1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
+        forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
         if (*(char *)(glContext + 0x759d) == '\0') {
           if (*(int *)(glContext + 0x7574) != 0) {
             return;
@@ -506,24 +507,24 @@ LAB_0004fac4:
       }
     }
     else {
-      fparam_1 = (double)_gleSwitchToNonRevertRenderer(glContext);
+      forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
     }
-    iVar7 = 0x13;
+    arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = 0x13;
     do {
       *changeWordCursor = 0;
       changeWordCursor = changeWordCursor + 1;
-      iVar7 = iVar7 + -1;
-    } while (iVar7 != 0);
+      arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult + -1;
+    } while (arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult != 0);
   }
 LAB_0004faf0:
   if ((*(char *)(glContext + 0x7580) != '\0') &&
-     (iVar7 = _gleExecuteVertexArrayRange
-                        (glContext,param_5,mode,first,count,*(undefined4 *)(glContext + 0x48dc),
-                         *(undefined4 *)(glContext + 0x48d8)), fparam_1 = f1AfterCall3, iVar7 != 0))
+     (arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult = _gleExecuteVertexArrayRange
+                        (glContext,forwardedArg5,mode,first,count,*(undefined4 *)(glContext + 0x48dc),
+                         *(undefined4 *)(glContext + 0x48d8)), forwardedFloatArg1ThenCalleeResult = f1AfterCall3, arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult != 0))
   {
     return;
   }
-  ((void (*)())_gleDrawArraysOrElements_IMM_Exec)(glContext,mode,first,count,param_5,param_6,fparam_1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
+  ((void (*)())_gleDrawArraysOrElements_IMM_Exec)(glContext,mode,first,count,forwardedArg5,arrayStateRecord,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
              forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
   return;
 }
@@ -1470,11 +1471,11 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
   undefined4 *clipCode2ToClipEndWord;
   undefined4 *clipCode1ToLoopStartWord;
   int *cacheListHead;
-  int *piVar14;
+  int *projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc;
   undefined4 *clipCode2ToLoopStartWord;
-  undefined4 *puVar16;
+  undefined4 *clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot;
   
-  piVar14 = (int *)PTR__gleTransformProjectionBlend_00110a10;
+  projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc = (int *)PTR__gleTransformProjectionBlend_00110a10;
   if (*(char *)(glContext + 0x4661) == '\0') {
     matrixIdentifierThenClass = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x27c0);
     *(uint *)(glContext + 0x5084) = matrixIdentifierThenClass;
@@ -1489,19 +1490,19 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
       optionBits = optionBits | 8;
     }
     cacheListHead = *(int **)(glContext + 0x5088);
-    piVar14 = cacheListHead;
+    projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc = cacheListHead;
     do {
-      if (matrixIdentifierThenClass == piVar14[2] && optionBits == piVar14[3]) {
-        if (piVar14 != cacheListHead) {
-          _gleMoveFuncCacheElem(cacheListHead,piVar14);
-          *(int **)(glContext + 0x5088) = piVar14;
+      if (matrixIdentifierThenClass == projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc[2] && optionBits == projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc[3]) {
+        if (projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc != cacheListHead) {
+          _gleMoveFuncCacheElem(cacheListHead,projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc);
+          *(int **)(glContext + 0x5088) = projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc;
         }
-        return piVar14 + 8;
+        return projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc + 8;
       }
-      piVar14 = (int *)*piVar14;
-    } while (piVar14 != cacheListHead);
-    cacheElem = _gleCreateFuncCacheElem(piVar14,0xb8);
-    piVar14 = (int *)PTR__gleRTCNoop_00112058;
+      projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc = (int *)*projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc;
+    } while (projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc != cacheListHead);
+    cacheElem = _gleCreateFuncCacheElem(projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc,0xb8);
+    projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc = (int *)PTR__gleRTCNoop_00112058;
     if (cacheElem != 0) {
       *(uint *)(cacheElem + 8) = matrixIdentifierThenClass;
       *(uint *)(cacheElem + 0xc) = optionBits;
@@ -1569,7 +1570,7 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
           codeChunk = &_gleCalcClipCode2W1AVRTC;
         }
         clipCode0ToLoopStartWord = (undefined4 *)(chunkWordCountThenCodeCursor2 + -8);
-        puVar16 = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
+        clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
         clipCode1ToLoopStartWord = (undefined4 *)(chunkWordCountThenCodeCursor3 + -8);
         chunkWordCount2 = _gleRTCAddAChunk_c5ddc(codeChunk,chunkWordCountThenCodeCursor3);
         clipCode1ToClipEndWord = (undefined4 *)(chunkWordCountThenCodeCursor3 + -4);
@@ -1584,8 +1585,8 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
         *clipCode1ToLoopStartWord = branchInstruction;
         branchInstruction = _gleRTCBuildABranch_c5dd0(*clipCode2ToLoopStartWord,chunkWordCountThenCodeCursor - (int)clipCode2ToLoopStartWord >> 2);
         *clipCode2ToLoopStartWord = branchInstruction;
-        branchInstruction = _gleRTCBuildABranch_c5dd0(*puVar16,chunkWordCountThenCodeCursor2 - (int)puVar16 >> 2);
-        *puVar16 = branchInstruction;
+        branchInstruction = _gleRTCBuildABranch_c5dd0(*clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot,chunkWordCountThenCodeCursor2 - (int)clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot >> 2);
+        *clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = branchInstruction;
         branchInstruction = _gleRTCBuildABranch_c5dd0(*clipCode1ToClipEndWord,chunkWordCountThenCodeCursor2 - (int)clipCode1ToClipEndWord >> 2);
         *clipCode1ToClipEndWord = branchInstruction;
         branchInstruction = _gleRTCBuildABranch_c5dd0(*clipCode2ToClipEndWord,chunkWordCountThenCodeCursor2 - (int)clipCode2ToClipEndWord >> 2);
@@ -1601,15 +1602,15 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
         chunkWordCount3 = _gleRTCAddAChunk_c5ddc(codeChunk,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount3 * 4;
       }
-      puVar16 = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
-      branchInstruction = _gleRTCBuildABranch_c5dd0(*puVar16,chunkWordCountThenCodeCursor - (int)puVar16 >> 2);
-      *puVar16 = branchInstruction;
+      clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
+      branchInstruction = _gleRTCBuildABranch_c5dd0(*clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot,chunkWordCountThenCodeCursor - (int)clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot >> 2);
+      *clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = branchInstruction;
       chunkWordCount = _gleRTCAddAChunk_c5ddc(&_gleCombineClipSumsAVRTC,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
       chunkWordCount = _gleRTCAddAChunk_c5ddc(&_gleEpilogAVRTC_10f9c4,chunkWordCountThenCodeCursor2);
-      puVar16 = (undefined4 *)(chunkWordCountThenCodeCursor2 + chunkWordCount * 4);
-      *puVar16 = 0x4e800020;
-      emittedWordCount = (int)puVar16 + (-0x1c - cacheElem) >> 2;
+      clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = (undefined4 *)(chunkWordCountThenCodeCursor2 + chunkWordCount * 4);
+      *clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot = 0x4e800020;
+      emittedWordCount = (int)clipCode0ToClipEndWordThenLoopBranchWordThenReturnInstructionSlot + (-0x1c - cacheElem) >> 2;
       if (0xb8 < emittedWordCount) {
                     
         _exit(1);
@@ -1618,10 +1619,10 @@ int _gleBuildProjectionTransformFuncAV(glContext, optionBits)
       pushInstructionsFunc = PTR__glePushInstructions_00112054;
       *(int *)(glContext + 0x5088) = cacheElem;
       (**(code **)pushInstructionsFunc)(emittedWordCount,(int *)(cacheElem + 0x20));
-      piVar14 = (int *)(cacheElem + 0x20);
+      projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc = (int *)(cacheElem + 0x20);
     }
   }
-  return piVar14;
+  return projectionBlendFuncThenCacheWalkCursorThenNoopFuncThenGeneratedFunc;
 }
 
 /* _gleRTCAddAChunk_51324 @ 0x51324 (48 bytes) */

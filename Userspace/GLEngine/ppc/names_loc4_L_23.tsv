@@ -1,9 +1,9 @@
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar7\ =\ 0;$	+1
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*if\ \(\(bVar4\)\ \&\&\ \(0\ <\ iVar7\)\)\ break;$	+2
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar7\ =\ iVar7\ \+\ 1;$	+1
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*if\ \(0\ <\ iVar7\)\ break;$	+1
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar9\ =\ iVar7\ \+\ 2;$	+1
-use	_gleVPRenderTriangleStrip_body	iVar7	runTriangleCount	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar9\ =\ iVar7\ \+\ 1;$	+1
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar7\ =\ 0;$	+1
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*if\ \(\(bVar4\)\ \&\&\ \(0\ <\ iVar7\)\)\ break;$	+2
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar7\ =\ iVar7\ \+\ 1;$	+1
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*if\ \(0\ <\ iVar7\)\ break;$	+1
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar9\ =\ iVar7\ \+\ 2;$	+1
+use	_gleVPRenderTriangleStrip_body	iVar7	texEnableBitsThenRunTriangleCountThenPolygonCullResultThenBackFacing	CONFIRMED	triangles in the current run; run vertex count = count + 2	^\s*iVar9\ =\ iVar7\ \+\ 1;$	+1
 use	_gleVPRenderTriangleFan_body	iVar6	runTriangleCount	CONFIRMED	triangles in the current run; the drawn fan has count+1 rim vertices	^\s*iVar6\ =\ 0;$	+1
 use	_gleVPRenderTriangleFan_body	iVar6	runTriangleCount	CONFIRMED	triangles in the current run; the drawn fan has count+1 rim vertices	^\s*if\ \(\(bVar4\)\ \&\&\ \(0\ <\ iVar6\)\)\ goto\ LAB_00105508;$	+2
 use	_gleVPRenderTriangleFan_body	iVar6	runTriangleCount	CONFIRMED	triangles in the current run; the drawn fan has count+1 rim vertices	^\s*\}\ while\ \(iVar6\ <\ 1\);$	+1

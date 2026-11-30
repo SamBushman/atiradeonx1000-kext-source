@@ -135,7 +135,7 @@ void _glepLoadRenderers()
   uint loopIndex2;
   int *pluginIter;
   int dirEntryName;
-  undefined1 auStack_147 [7];
+  undefined1 pluginPathBackedUp7 [7];
   char pluginPath [256];
   int nameList [4];
   
@@ -227,7 +227,7 @@ LAB_000017c4:
             _strcat(pluginPath,"/");
             _strncat(pluginPath,(char *)(*(int *)(entryOffset + nameList[0]) + 8),0x100);
             pathLength = _strlen(pluginPath);
-            auStack_147[pathLength] = 0;
+            pluginPathBackedUp7[pathLength] = 0;
             _strncpy((char *)(scannedPlugin + 4),pluginPath,0x100);
             *(uint *)(scannedPlugin + 0x110) = allRendererBits;
             dirEntries = nameList[0];
