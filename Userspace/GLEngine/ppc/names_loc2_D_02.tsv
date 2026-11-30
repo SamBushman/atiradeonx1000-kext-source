@@ -212,7 +212,7 @@ use	_gleVPChanged	iVar3	currentProgram	INFERRED	ctx+0x5430 is the current progra
 use	_gleVPChanged	iVar3	currentProgram	INFERRED	ctx+0x5430 is the current program object of the shader entry points (uniform count at +0x30, ShHandle +0x40, uniform storage +0x4c)	^\s*iVar1\ =\ iVar4\ \+\ \*\(int\ \*\)\(iVar3\ \+\ 0x20\);$	+1
 local	_gleVPChanged	puVar6	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_gleModifyPluginPipelineProgram	puVar6	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
-use	_gleTextureImagePut_Slow	iVar17	imageSize	INFERRED	result of _gleImageSize: byte size of the image	^\s*iVar17\ =\ _gleImageSize\(param_9,0x1a00,param_6,param_7\);$	+2
+use	_gleTextureImagePut_Slow	iVar17	forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2	INFERRED	result of _gleImageSize: byte size of the image	^\s*iVar17\ =\ _gleImageSize\(param_9,0x1a00,param_6,param_7\);$	+2
 use	_gleTextureImagePut_Slow	iVar21	pixelBytes	INFERRED	result of _glePixelBytes: bytes per pixel of the format/type pair	^\s*iVar21\ =\ _glePixelBytes\(\(uint\)\*\(ushort\ \*\)\(param_2\ \+\ 0x10\),\(uint\)\*\(ushort\ \*\)\(param_2\ \+\ 0x12\)\);$	+1
 use	_gleTextureImagePut_Slow	iVar21	pixelBytes	INFERRED	result of _glePixelBytes: bytes per pixel of the format/type pair	^\s*local_160\ =\ iVar27\ \*\ param_5\ \+\ iVar24\ \+\ \*\(int\ \*\)\(param_2\ \+\ 0x14\)\ \+\ iVar21\ \*\ param_3;$	+1
 use	_gleTextureImagePut_Slow	iVar21	pixelBytes	INFERRED	result of _glePixelBytes: bytes per pixel of the format/type pair	^\s*iVar21\ =\ _glePixelBytes\(\(uint\)\*\(ushort\ \*\)\(param_2\ \+\ 0x10\),\(uint\)\*\(ushort\ \*\)\(param_2\ \+\ 0x12\)\);$@2	+4

@@ -1,0 +1,12 @@
+local	_gleUpdateViewScissorData	uVar8	scissorRightRawThenClampedScissorMaxYThenClipHeight	CONFIRMED	scissor x + width (ctx+0x34e8), then the scissor top edge clamped to the surface height, then the clip height (clipMaxY - clipMinY)
+local	_gleUpdateViewScissorData	uVar14	glContextWord34e0ThenClampedScissorMaxXThenWindowOffsetXThenWindowMaxX	CONFIRMED	scissor x (ctx+0x34e0), then the right edge clamped to the surface width, then the window x offset (ctx+0x4724), then the window right edge
+local	_gleUpdateViewScissorData	uVar15	clampedScissorMinXThenClipMinY	CONFIRMED	scissor x clamped to [0,surfaceWidth], then the clip rectangle min Y (scissor/viewport intersection)
+local	_gleUpdateViewScissorData	uVar16	viewportRightThenClipMaxY	CONFIRMED	viewportX + viewportWidth, then the clip rectangle max Y
+local	_gleUpdateViewScissorData	uVar17	glContextWord34e4ThenClipWidth	CONFIRMED	scissor y (ctx+0x34e4), then the clip width (clipMaxX - clipMinX)
+local	_gleUpdateViewScissorData	uVar18	clampedScissorMinYThenClipMaxX	CONFIRMED	scissor y clamped to [0,surfaceHeight], then the clip rectangle max X
+local	_gleUpdateViewScissorData	fVar6	clipScaleThenScaledClipWidthThenViewportRightFloat	CONFIRMED	0.5-or-factor scale chosen by rendererInfoFlags bit 3, then clipWidthFloat times it, then the float viewport right edge on the unclipped path
+local	_gleUpdateViewScissorData	fVar7	scaledClipHeight	CONFIRMED	clipHeightFloat times the same scale factor
+local	_gleUpdateViewScissorData	dVar26	intToDoubleMagicThenWindowEdgeAsDouble	CONFIRMED	the 2^52 int-to-double bias constant (DOUBLE_00108d58), then window edge integers converted to double by the bias trick
+local	_gleUpdateViewScissorData	dVar28	intToDoubleMagic2ThenWindowEdgeAsDouble	CONFIRMED	the int-to-double bias constant, then window min/max edge integers converted to double
+local	_gleUpdateViewScissorData	dVar27	windowMaxXAsDouble	CONFIRMED	window right edge converted to double, stored at ctx+0x118
+local	_gleUpdateViewScissorData	dVar29	windowMinYAsDouble	CONFIRMED	window min Y converted to double, stored at ctx+0x114

@@ -18,10 +18,10 @@ use	_gleUpdateViewScissorData	uVar22	viewportHeight	CONFIRMED	ctx+0x1bac is the 
 use	_gleUpdateViewScissorData	uVar22	viewportHeight	CONFIRMED	ctx+0x1bac is the height that _glViewport_Exec stores (clamped to the maximum viewport dimension)	^\s*fVar4\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar22\ \^\ 0x80000000\)\ \-\ DOUBLE_00108d58\)\ \*$	+1
 use	_gleUpdateViewScissorData	uVar22	viewportHeight	CONFIRMED	ctx+0x1bac is the height that _glViewport_Exec stores (clamped to the maximum viewport dimension)	^\s*\(float\)\(\(double\)CONCAT44\(0x43300000,uVar22\ \^\ 0x80000000\)\ \-\ dVar26\)\ /\ fVar3;$	+1
 use	_gleUpdateViewScissorData	uVar22	viewportHeight	CONFIRMED	ctx+0x1bac is the height that _glViewport_Exec stores (clamped to the maximum viewport dimension)	^\s*\(float\)\(\(double\)CONCAT44\(0x43300000,\(uVar25\ \-\ uVar15\)\ \*\ 2\ \+\ uVar22\ \^\ 0x80000000\)\ \-\ dVar26$	+2
-use	_gleUpdateViewScissorData	uVar16	viewportRight	INFERRED	viewportX + viewportWidth	^\s*uVar16\ =\ uVar24\ \+\ uVar21;$	+1
-use	_gleUpdateViewScissorData	uVar16	viewportRight	INFERRED	viewportX + viewportWidth	^\s*if\ \(\(\(int\)uVar24\ <=\ \(int\)uVar15\)\ \&\&\ \(uVar10\ =\ uVar15,\ \(int\)uVar16\ <\ \(int\)uVar15\)\)\ \{$	+2
-use	_gleUpdateViewScissorData	uVar16	viewportRight	INFERRED	viewportX + viewportWidth	^\s*if\ \(\(\(int\)uVar10\ <=\ \(int\)uVar14\)\ \&\&\ \(uVar18\ =\ uVar14,\ \(int\)uVar16\ <\ \(int\)uVar14\)\)\ \{$	+2
-use	_gleUpdateViewScissorData	uVar16	viewportRight	INFERRED	viewportX + viewportWidth	^\s*fVar6\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar16\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
+use	_gleUpdateViewScissorData	uVar16	viewportRightThenClipMaxY	INFERRED	viewportX + viewportWidth	^\s*uVar16\ =\ uVar24\ \+\ uVar21;$	+1
+use	_gleUpdateViewScissorData	uVar16	viewportRightThenClipMaxY	INFERRED	viewportX + viewportWidth	^\s*if\ \(\(\(int\)uVar24\ <=\ \(int\)uVar15\)\ \&\&\ \(uVar10\ =\ uVar15,\ \(int\)uVar16\ <\ \(int\)uVar15\)\)\ \{$	+2
+use	_gleUpdateViewScissorData	uVar16	viewportRightThenClipMaxY	INFERRED	viewportX + viewportWidth	^\s*if\ \(\(\(int\)uVar10\ <=\ \(int\)uVar14\)\ \&\&\ \(uVar18\ =\ uVar14,\ \(int\)uVar16\ <\ \(int\)uVar14\)\)\ \{$	+2
+use	_gleUpdateViewScissorData	uVar16	viewportRightThenClipMaxY	INFERRED	viewportX + viewportWidth	^\s*fVar6\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar16\ \^\ 0x80000000\)\ \-\ dVar26\);$	+1
 use	_gleUpdateViewScissorData	uVar12	viewportTop	INFERRED	viewportY + viewportHeight	^\s*uVar12\ =\ uVar25\ \+\ uVar22;$	+1
 use	_gleUpdateViewScissorData	uVar12	viewportTop	INFERRED	viewportY + viewportHeight	^\s*if\ \(\(\(int\)uVar25\ <=\ \(int\)uVar18\)\ \&\&\ \(uVar15\ =\ uVar18,\ \(int\)uVar12\ <\ \(int\)uVar18\)\)\ \{$	+2
 use	_gleUpdateViewScissorData	uVar12	viewportTop	INFERRED	viewportY + viewportHeight	^\s*if\ \(\(\(int\)uVar15\ <=\ \(int\)uVar8\)\ \&\&\ \(uVar16\ =\ uVar8,\ \(int\)uVar12\ <\ \(int\)uVar8\)\)\ \{$	+2
