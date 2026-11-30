@@ -3360,19 +3360,19 @@ void _gleLightMaterialRGBAChange_FB_E(glContext, color)
   undefined8 *color;
 {
   byte dirtyBitId;
-  int iVar2;
+  int faceMaterialRecordThenIdTableThenDirtyWordPtr;
   int faceTableOffset;
   int dirtyWordPointer;
   int faceIndex;
-  undefined8 uVar6;
+  undefined8 colorBlueAlphaPair;
   
   faceIndex = 0;
   do {
-    iVar2 = _glePushMaterial(glContext,faceIndex);
-    *(undefined8 *)(iVar2 + 0x30) = *color;
-    uVar6 = color[1];
-    *(ushort *)(iVar2 + 0x234) = *(ushort *)(iVar2 + 0x234) | 0x202;
-    *(undefined8 *)(iVar2 + 0x38) = uVar6;
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = _glePushMaterial(glContext,faceIndex);
+    *(undefined8 *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x30) = *color;
+    colorBlueAlphaPair = color[1];
+    *(ushort *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x234) = *(ushort *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x234) | 0x202;
+    *(undefined8 *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x38) = colorBlueAlphaPair;
     if (*(int *)(glContext + 0x5434) == 0) {
       dirtyBitId = *(byte *)(faceIndex * 6 + *(int *)(glContext + 0x5420) + 0x2c3);
     }
@@ -3382,11 +3382,11 @@ void _gleLightMaterialRGBAChange_FB_E(glContext, color)
     faceTableOffset = faceIndex * 6;
     dirtyWordPointer = (dirtyBitId >> 3 & 0x1c) + glContext;
     faceIndex = faceIndex + 1;
-    iVar2 = *(int *)(glContext + 0x5424);
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = *(int *)(glContext + 0x5424);
     *(uint *)(dirtyWordPointer + 0x324) = *(uint *)(dirtyWordPointer + 0x324) | 1 << (dirtyBitId & 0x1f);
-    dirtyBitId = *(byte *)(faceTableOffset + iVar2 + 0x2c3);
-    iVar2 = (dirtyBitId >> 3 & 0x1c) + glContext;
-    *(uint *)(iVar2 + 0x348) = *(uint *)(iVar2 + 0x348) | 1 << (dirtyBitId & 0x1f);
+    dirtyBitId = *(byte *)(faceTableOffset + faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x2c3);
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = (dirtyBitId >> 3 & 0x1c) + glContext;
+    *(uint *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x348) = *(uint *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x348) | 1 << (dirtyBitId & 0x1f);
   } while (faceIndex < 2);
   return;
 }

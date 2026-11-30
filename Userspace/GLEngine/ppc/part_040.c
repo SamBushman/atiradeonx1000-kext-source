@@ -563,34 +563,34 @@ uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
-  float fVar4;
+  float endClipWThenOutClipWThenInverseW;
   float startWord12;
   float clipYThenNdcY;
   float windowScaleZ;
   float clipZThenNdcZ;
-  float fVar7;
+  float startClipWThenOutClipXThenNdcX;
   float endClipX;
-  float fVar9;
-  float fVar10;
-  float fVar11;
+  float endClipYThenIntersectionT;
+  float endClipZThenIntersectionT;
+  float startClipXThenIntersectionTThenNegW;
   float startWord1e;
   float windowBiasZ;
   uint clipOutcode;
   
-  fVar4 = *(float *)(endVertex + 0x1c);
-  fVar11 = startVertex[4];
+  endClipWThenOutClipWThenInverseW = *(float *)(endVertex + 0x1c);
+  startClipXThenIntersectionTThenNegW = startVertex[4];
   clipYThenNdcY = startVertex[5];
   clipZThenNdcZ = startVertex[6];
-  fVar7 = startVertex[7];
+  startClipWThenOutClipXThenNdcX = startVertex[7];
   endClipX = *(float *)(endVertex + 0x10);
-  fVar9 = *(float *)(endVertex + 0x14);
-  fVar10 = *(float *)(endVertex + 0x18);
+  endClipYThenIntersectionT = *(float *)(endVertex + 0x14);
+  endClipZThenIntersectionT = *(float *)(endVertex + 0x18);
   if (clipPlane < 3) {
     if (clipPlane == 1) {
-      fVar10 = (fVar7 + clipZThenNdcZ) / ((fVar7 + clipZThenNdcZ) - (fVar4 + fVar10));
-      fVar4 = fVar10 * (fVar4 - fVar7) + fVar7;
-      clipZThenNdcZ = -fVar4;
-      if (fVar4 < FLOAT_00108e50) {
+      endClipZThenIntersectionT = (startClipWThenOutClipXThenNdcX + clipZThenNdcZ) / ((startClipWThenOutClipXThenNdcX + clipZThenNdcZ) - (endClipWThenOutClipWThenInverseW + endClipZThenIntersectionT));
+      endClipWThenOutClipWThenInverseW = endClipZThenIntersectionT * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+      clipZThenNdcZ = -endClipWThenOutClipWThenInverseW;
+      if (endClipWThenOutClipWThenInverseW < FLOAT_00108e50) {
         clipOutcode = 2;
       }
       else {
@@ -599,65 +599,65 @@ uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float
     }
     else {
       clipOutcode = 0;
-      fVar10 = (fVar7 - clipZThenNdcZ) / ((fVar7 - clipZThenNdcZ) - (fVar4 - fVar10));
-      fVar4 = fVar10 * (fVar4 - fVar7) + fVar7;
-      clipZThenNdcZ = fVar4;
+      endClipZThenIntersectionT = (startClipWThenOutClipXThenNdcX - clipZThenNdcZ) / ((startClipWThenOutClipXThenNdcX - clipZThenNdcZ) - (endClipWThenOutClipWThenInverseW - endClipZThenIntersectionT));
+      endClipWThenOutClipWThenInverseW = endClipZThenIntersectionT * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+      clipZThenNdcZ = endClipWThenOutClipWThenInverseW;
     }
     insideFrustum = clipOutcode == 0;
-    fVar7 = fVar10 * (endClipX - fVar11) + fVar11;
-    clipYThenNdcY = fVar10 * (fVar9 - clipYThenNdcY) + clipYThenNdcY;
+    startClipWThenOutClipXThenNdcX = endClipZThenIntersectionT * (endClipX - startClipXThenIntersectionTThenNegW) + startClipXThenIntersectionTThenNegW;
+    clipYThenNdcY = endClipZThenIntersectionT * (endClipYThenIntersectionT - clipYThenNdcY) + clipYThenNdcY;
     if (!insideFrustum) goto LAB_000ba7a0;
-    fVar11 = -fVar4;
-    if (clipYThenNdcY < fVar11) {
+    startClipXThenIntersectionTThenNegW = -endClipWThenOutClipWThenInverseW;
+    if (clipYThenNdcY < startClipXThenIntersectionTThenNegW) {
       clipOutcode = 4;
     }
     else {
-      if (!(fVar4 <= clipYThenNdcY)) goto LAB_000ba700;
+      if (!(endClipWThenOutClipWThenInverseW <= clipYThenNdcY)) goto LAB_000ba700;
       clipOutcode = 8;
     }
   }
   else {
     if (8 < clipPlane) {
       if (clipPlane == 0x10) {
-        fVar11 = (fVar7 + fVar11) / ((fVar7 + fVar11) - (fVar4 + endClipX));
-        fVar4 = fVar11 * (fVar4 - fVar7) + fVar7;
-        fVar7 = -fVar4;
-        clipOutcode = (uint)(fVar4 <= FLOAT_00108e50) << 5;
+        startClipXThenIntersectionTThenNegW = (startClipWThenOutClipXThenNdcX + startClipXThenIntersectionTThenNegW) / ((startClipWThenOutClipXThenNdcX + startClipXThenIntersectionTThenNegW) - (endClipWThenOutClipWThenInverseW + endClipX));
+        endClipWThenOutClipWThenInverseW = startClipXThenIntersectionTThenNegW * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+        startClipWThenOutClipXThenNdcX = -endClipWThenOutClipWThenInverseW;
+        clipOutcode = (uint)(endClipWThenOutClipWThenInverseW <= FLOAT_00108e50) << 5;
       }
       else {
         clipOutcode = 0;
-        fVar11 = (fVar7 - fVar11) / ((fVar7 - fVar11) - (fVar4 - endClipX));
-        fVar7 = fVar11 * (fVar4 - fVar7) + fVar7;
-        fVar4 = fVar7;
+        startClipXThenIntersectionTThenNegW = (startClipWThenOutClipXThenNdcX - startClipXThenIntersectionTThenNegW) / ((startClipWThenOutClipXThenNdcX - startClipXThenIntersectionTThenNegW) - (endClipWThenOutClipWThenInverseW - endClipX));
+        startClipWThenOutClipXThenNdcX = startClipXThenIntersectionTThenNegW * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+        endClipWThenOutClipWThenInverseW = startClipWThenOutClipXThenNdcX;
       }
       insideFrustum = clipOutcode == 0;
-      clipYThenNdcY = fVar11 * (fVar9 - clipYThenNdcY) + clipYThenNdcY;
-      clipZThenNdcZ = fVar11 * (fVar10 - clipZThenNdcZ) + clipZThenNdcZ;
+      clipYThenNdcY = startClipXThenIntersectionTThenNegW * (endClipYThenIntersectionT - clipYThenNdcY) + clipYThenNdcY;
+      clipZThenNdcZ = startClipXThenIntersectionTThenNegW * (endClipZThenIntersectionT - clipZThenNdcZ) + clipZThenNdcZ;
       goto LAB_000ba7a0;
     }
     if (clipPlane == 4) {
-      fVar9 = (fVar7 + clipYThenNdcY) / ((fVar7 + clipYThenNdcY) - (fVar4 + fVar9));
-      fVar4 = fVar9 * (fVar4 - fVar7) + fVar7;
-      clipYThenNdcY = -fVar4;
-      clipOutcode = (uint)(fVar4 <= FLOAT_00108e50) << 3;
+      endClipYThenIntersectionT = (startClipWThenOutClipXThenNdcX + clipYThenNdcY) / ((startClipWThenOutClipXThenNdcX + clipYThenNdcY) - (endClipWThenOutClipWThenInverseW + endClipYThenIntersectionT));
+      endClipWThenOutClipWThenInverseW = endClipYThenIntersectionT * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+      clipYThenNdcY = -endClipWThenOutClipWThenInverseW;
+      clipOutcode = (uint)(endClipWThenOutClipWThenInverseW <= FLOAT_00108e50) << 3;
     }
     else {
       clipOutcode = 0;
-      fVar9 = (fVar7 - clipYThenNdcY) / ((fVar7 - clipYThenNdcY) - (fVar4 - fVar9));
-      clipYThenNdcY = fVar9 * (fVar4 - fVar7) + fVar7;
-      fVar4 = clipYThenNdcY;
+      endClipYThenIntersectionT = (startClipWThenOutClipXThenNdcX - clipYThenNdcY) / ((startClipWThenOutClipXThenNdcX - clipYThenNdcY) - (endClipWThenOutClipWThenInverseW - endClipYThenIntersectionT));
+      clipYThenNdcY = endClipYThenIntersectionT * (endClipWThenOutClipWThenInverseW - startClipWThenOutClipXThenNdcX) + startClipWThenOutClipXThenNdcX;
+      endClipWThenOutClipWThenInverseW = clipYThenNdcY;
     }
     insideFrustum = clipOutcode == 0;
-    fVar7 = fVar9 * (endClipX - fVar11) + fVar11;
-    clipZThenNdcZ = fVar9 * (fVar10 - clipZThenNdcZ) + clipZThenNdcZ;
+    startClipWThenOutClipXThenNdcX = endClipYThenIntersectionT * (endClipX - startClipXThenIntersectionTThenNegW) + startClipXThenIntersectionTThenNegW;
+    clipZThenNdcZ = endClipYThenIntersectionT * (endClipZThenIntersectionT - clipZThenNdcZ) + clipZThenNdcZ;
     if (!insideFrustum) goto LAB_000ba7a0;
-    fVar11 = -fVar4;
+    startClipXThenIntersectionTThenNegW = -endClipWThenOutClipWThenInverseW;
 LAB_000ba700:
-    if (fVar7 < fVar11) {
+    if (startClipWThenOutClipXThenNdcX < startClipXThenIntersectionTThenNegW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(fVar4 <= fVar7)) goto LAB_000ba7a0;
+      if (!(endClipWThenOutClipWThenInverseW <= startClipWThenOutClipXThenNdcX)) goto LAB_000ba7a0;
       clipOutcode = 0x20;
     }
   }
@@ -665,23 +665,23 @@ LAB_000ba700:
 LAB_000ba7a0:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
-  outVertex[4] = fVar7;
+  outVertex[4] = startClipWThenOutClipXThenNdcX;
   outVertex[5] = clipYThenNdcY;
   outVertex[6] = clipZThenNdcZ;
-  outVertex[7] = fVar4;
+  outVertex[7] = endClipWThenOutClipWThenInverseW;
   outVertex[0x1f] = GH_U2F((unsigned int)(((uint)startFlagByte7c << 0x18 | (uint)startFlagByte7e << 8 | clipOutcode | 0x10000)));
   if (insideFrustum) {
-    if (fVar4 != FLOAT_00108e54) {
-      fVar4 = FLOAT_00108e54 / fVar4;
-      fVar7 = fVar7 * fVar4;
-      clipYThenNdcY = clipYThenNdcY * fVar4;
-      clipZThenNdcZ = clipZThenNdcZ * fVar4;
+    if (endClipWThenOutClipWThenInverseW != FLOAT_00108e54) {
+      endClipWThenOutClipWThenInverseW = FLOAT_00108e54 / endClipWThenOutClipWThenInverseW;
+      startClipWThenOutClipXThenNdcX = startClipWThenOutClipXThenNdcX * endClipWThenOutClipWThenInverseW;
+      clipYThenNdcY = clipYThenNdcY * endClipWThenOutClipWThenInverseW;
+      clipZThenNdcZ = clipZThenNdcZ * endClipWThenOutClipWThenInverseW;
     }
-    *outVertex = *(float *)(glContext + 0x1b70) * fVar7 + *(float *)(glContext + 0x1b80);
+    *outVertex = *(float *)(glContext + 0x1b70) * startClipWThenOutClipXThenNdcX + *(float *)(glContext + 0x1b80);
     outVertex[1] = *(float *)(glContext + 0x1b74) * clipYThenNdcY + *(float *)(glContext + 0x1b84);
     windowBiasZ = *(float *)(glContext + 0x1b88);
     windowScaleZ = *(float *)(glContext + 0x1b78);
-    outVertex[3] = fVar4;
+    outVertex[3] = endClipWThenOutClipWThenInverseW;
     outVertex[2] = windowScaleZ * clipZThenNdcZ + windowBiasZ;
   }
   if (startVertex != outVertex) {
@@ -8031,29 +8031,29 @@ int _gleBuildCompileFuncAV(glContext, funcKey)
   uint funcKey;
 {
   bool noByteSwap;
-  uint uVar2;
-  uint uVar3;
-  bool bVar4;
-  uint uVar5;
-  uint uVar6;
-  int iVar7;
+  uint funcKeyBits16;
+  uint funcKeyBits18;
+  bool sawAttribState20;
+  uint contextFlagsThenKeyFieldSelector;
+  uint keyStateThenFogMode;
+  int vertexSizeSelectorThenCodeWordCount;
   int chunkWordCount3;
   undefined **colorStoreTable;
   int funcCacheElem;
-  undefined *puVar10;
+  undefined *storeChunkThenPushInstructionsFunc;
   undefined *codeChunk;
   int chunkWordCountThenCodeCursor;
   int chunkWordCount;
   int chunkWordCountThenCodeCursor2;
-  int iVar13;
+  int addedChunkWordCount;
   int chunkWordCount2;
   undefined4 loopBranchInstruction;
   undefined4 *loopBranchWord;
   
-  bVar4 = false;
-  iVar7 = (uint)((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1) *
+  sawAttribState20 = false;
+  vertexSizeSelectorThenCodeWordCount = (uint)((*(uint *)(*(int *)(glContext + 0x468c) + 0x94) & 3) == 1) *
           ((uint)*(ushort *)(glContext + 0x4990) * 2 + 0x1f >> 5 & 0xff);
-  uVar5 = *(uint *)(glContext + 0x498c);
+  contextFlagsThenKeyFieldSelector = *(uint *)(glContext + 0x498c);
   funcCacheElem = _gleCreateFuncCacheElem(*(undefined4 *)(glContext + 0x49b4),0x310);
   if (funcCacheElem == 0) {
     return PTR__gleRTCNoop_00112058;
@@ -8065,74 +8065,74 @@ int _gleBuildCompileFuncAV(glContext, funcKey)
   else {
     *(short *)(glContext + 0x49be) = *(short *)(glContext + 0x49be) + 1;
   }
-  uVar2 = funcKey >> 0x10;
-  if ((uVar2 & 0x21) == 0x21) {
+  funcKeyBits16 = funcKey >> 0x10;
+  if ((funcKeyBits16 & 0x21) == 0x21) {
     codeChunk = &_gleVAPrologAVRTC;
   }
   else {
     codeChunk = &_gleVAPrologNoTransAVRTC;
   }
-  uVar3 = funcKey >> 0x12;
+  funcKeyBits18 = funcKey >> 0x12;
   chunkWordCountThenCodeCursor = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,funcCacheElem + 0x20);
-  uVar6 = uVar3 & 0x21;
+  keyStateThenFogMode = funcKeyBits18 & 0x21;
   chunkWordCountThenCodeCursor = funcCacheElem + 0x20 + chunkWordCountThenCodeCursor * 4;
-  if (((uVar6 != 0x20) && (0x20 < uVar6)) && (uVar6 == 0x21)) {
-    uVar6 = funcKey >> 0x18 & 0xc;
-    if (uVar6 == 8) {
+  if (((keyStateThenFogMode != 0x20) && (0x20 < keyStateThenFogMode)) && (keyStateThenFogMode == 0x21)) {
+    keyStateThenFogMode = funcKey >> 0x18 & 0xc;
+    if (keyStateThenFogMode == 8) {
       codeChunk = &_gleVAFogExpInitAVRTC;
 LAB_000c39bc:
       chunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
     }
-    else if (uVar6 < 9) {
-      if (uVar6 == 4) {
+    else if (keyStateThenFogMode < 9) {
+      if (keyStateThenFogMode == 4) {
         codeChunk = &_gleVAFogLinearInitAVRTC;
         goto LAB_000c39bc;
       }
     }
-    else if (uVar6 == 0xc) {
+    else if (keyStateThenFogMode == 0xc) {
       codeChunk = &_gleVAFogExp2InitAVRTC;
       goto LAB_000c39bc;
     }
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAFogAllInitAVRTC,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
   }
-  noByteSwap = (uVar5 >> 0xf & 1) == 0;
+  noByteSwap = (contextFlagsThenKeyFieldSelector >> 0xf & 1) == 0;
   if (!noByteSwap) {
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVALoadSwapVectAVRTC,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
   }
   chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAStartLoopAVRTC,chunkWordCountThenCodeCursor);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor + chunkWordCountThenCodeCursor2 * 4;
-  if (((uVar2 & 0x21) == 0x21) || ((uVar3 & 0x21) == 0x21)) {
-    iVar13 = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_load_array_av + (funcKey >> 10 & 0x3c)),chunkWordCountThenCodeCursor2
+  if (((funcKeyBits16 & 0x21) == 0x21) || ((funcKeyBits18 & 0x21) == 0x21)) {
+    addedChunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_load_array_av + (funcKey >> 10 & 0x3c)),chunkWordCountThenCodeCursor2
                        );
-    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + iVar13 * 4;
+    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + addedChunkWordCount * 4;
   }
-  if ((uVar3 & 0x21) == 0x20) {
+  if ((funcKeyBits18 & 0x21) == 0x20) {
     codeChunk = &_gleVAFogFuncCopyAV;
 LAB_000c3b0c:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if ((uVar3 & 0x21) == 0x21) {
-    iVar13 = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_fill_array_av + (funcKey >> 0xc & 0xc)),chunkWordCountThenCodeCursor2
+  else if ((funcKeyBits18 & 0x21) == 0x21) {
+    addedChunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_fill_array_av + (funcKey >> 0xc & 0xc)),chunkWordCountThenCodeCursor2
                        );
-    uVar5 = funcKey >> 0x18 & 0xc;
-    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + iVar13 * 4;
-    if (uVar5 == 8) {
+    contextFlagsThenKeyFieldSelector = funcKey >> 0x18 & 0xc;
+    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + addedChunkWordCount * 4;
+    if (contextFlagsThenKeyFieldSelector == 8) {
       codeChunk = &_gleVAFogExpCalcAVRTC;
 LAB_000c3ad8:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     }
-    else if (uVar5 < 9) {
-      if (uVar5 == 4) {
+    else if (contextFlagsThenKeyFieldSelector < 9) {
+      if (contextFlagsThenKeyFieldSelector == 4) {
         codeChunk = &_gleVAFogLinearCalcAVRTC;
         goto LAB_000c3ad8;
       }
     }
-    else if (uVar5 == 0xc) {
+    else if (contextFlagsThenKeyFieldSelector == 0xc) {
       codeChunk = &_gleVAFogExp2CalcAVRTC;
       goto LAB_000c3ad8;
     }
@@ -8144,10 +8144,10 @@ LAB_000c3ad8:
     }
     goto LAB_000c3b0c;
   }
-  if ((uVar2 & 0x21) == 0x21) {
-    iVar13 = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_func_array_av + (funcKey >> 0xc & 0xc)),chunkWordCountThenCodeCursor2
+  if ((funcKeyBits16 & 0x21) == 0x21) {
+    addedChunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_func_array_av + (funcKey >> 0xc & 0xc)),chunkWordCountThenCodeCursor2
                        );
-    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + iVar13 * 4;
+    chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + addedChunkWordCount * 4;
     if ((funcKey & 0x10000000) == 0) {
       codeChunk = &_gleVALoadClipVertAVRTC;
     }
@@ -8162,7 +8162,7 @@ LAB_000c3ad8:
     }
   }
   else {
-    bVar4 = true;
+    sawAttribState20 = true;
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVALoadOldVertAVRTC,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if (noByteSwap) {
@@ -8176,33 +8176,33 @@ LAB_000c3bb8:
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAStoreVertXYZWAVRTC,chunkWordCountThenCodeCursor2);
-  uVar5 = funcKey >> 0x11 & 0x21;
+  contextFlagsThenKeyFieldSelector = funcKey >> 0x11 & 0x21;
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-  if (uVar5 == 0x20) {
-    bVar4 = true;
+  if (contextFlagsThenKeyFieldSelector == 0x20) {
+    sawAttribState20 = true;
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAColorLoadCopyInt16AV,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    puVar10 = &_gleVAStoreColorInt16AV;
+    storeChunkThenPushInstructionsFunc = &_gleVAStoreColorInt16AV;
 LAB_000c3cac:
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(puVar10,chunkWordCountThenCodeCursor2);
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(storeChunkThenPushInstructionsFunc,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar5 < 0x21) {
-    if (uVar5 == 1) {
+  else if (contextFlagsThenKeyFieldSelector < 0x21) {
+    if (contextFlagsThenKeyFieldSelector == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAColorLoadCurrentAV,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (noByteSwap) {
-        puVar10 = &_gleVAStoreColor16AV;
+        storeChunkThenPushInstructionsFunc = &_gleVAStoreColor16AV;
       }
       else {
-        puVar10 = &_gleVASwapStoreColor16AV;
+        storeChunkThenPushInstructionsFunc = &_gleVASwapStoreColor16AV;
       }
       goto LAB_000c3cac;
     }
   }
-  else if (uVar5 == 0x21) {
-    uVar5 = funcKey >> 6 & 0x3c;
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_color_func_array_av + uVar5),chunkWordCountThenCodeCursor2);
+  else if (contextFlagsThenKeyFieldSelector == 0x21) {
+    contextFlagsThenKeyFieldSelector = funcKey >> 6 & 0x3c;
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_color_func_array_av + contextFlagsThenKeyFieldSelector),chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if (noByteSwap) {
       colorStoreTable = &_color_func_store_16av;
@@ -8210,13 +8210,13 @@ LAB_000c3cac:
     else {
       colorStoreTable = &_color_func_swap_store_16av;
     }
-    puVar10 = *(undefined **)(uVar5 + (int)colorStoreTable);
+    storeChunkThenPushInstructionsFunc = *(undefined **)(contextFlagsThenKeyFieldSelector + (int)colorStoreTable);
     goto LAB_000c3cac;
   }
-  uVar5 = funcKey >> 0x13 & 0x21;
-  if (uVar5 == 0x20) {
-    bVar4 = true;
-    if ((uVar3 & 0x21) == 0) {
+  contextFlagsThenKeyFieldSelector = funcKey >> 0x13 & 0x21;
+  if (contextFlagsThenKeyFieldSelector == 0x20) {
+    sawAttribState20 = true;
+    if ((funcKeyBits18 & 0x21) == 0) {
       codeChunk = &_gleVATex0FuncCopyST20AV;
     }
     else {
@@ -8226,8 +8226,8 @@ LAB_000c3df0:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar5 < 0x21) {
-    if (uVar5 == 1) {
+  else if (contextFlagsThenKeyFieldSelector < 0x21) {
+    if (contextFlagsThenKeyFieldSelector == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVATex0LoadCurrentAV,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVATexWDivideAV,chunkWordCountThenCodeCursor2);
@@ -8237,7 +8237,7 @@ LAB_000c3df0:
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       }
 LAB_000c3dd4:
-      if ((uVar3 & 0x21) == 0) {
+      if ((funcKeyBits18 & 0x21) == 0) {
         codeChunk = &_gleVAStoreTex0AndQW20AV;
       }
       else {
@@ -8246,9 +8246,9 @@ LAB_000c3dd4:
       goto LAB_000c3df0;
     }
   }
-  else if (uVar5 == 0x21) {
-    uVar5 = funcKey >> 4 & 0xf;
-    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)((&_tex0_func_array_av)[uVar5],chunkWordCountThenCodeCursor2);
+  else if (contextFlagsThenKeyFieldSelector == 0x21) {
+    contextFlagsThenKeyFieldSelector = funcKey >> 4 & 0xf;
+    chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)((&_tex0_func_array_av)[contextFlagsThenKeyFieldSelector],chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVATexWDivideAV,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
@@ -8256,8 +8256,8 @@ LAB_000c3dd4:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     }
-    if (0xb < uVar5) goto LAB_000c3dd4;
-    if ((uVar3 & 0x21) == 0) {
+    if (0xb < contextFlagsThenKeyFieldSelector) goto LAB_000c3dd4;
+    if ((funcKeyBits18 & 0x21) == 0) {
       codeChunk = &_gleVAStoreTex0ST20AV;
     }
     else {
@@ -8265,10 +8265,10 @@ LAB_000c3dd4:
     }
     goto LAB_000c3df0;
   }
-  uVar5 = funcKey >> 0x14 & 0x21;
-  if (uVar5 == 0x20) {
-    bVar4 = true;
-    if ((uVar3 & 0x21) == 0) {
+  contextFlagsThenKeyFieldSelector = funcKey >> 0x14 & 0x21;
+  if (contextFlagsThenKeyFieldSelector == 0x20) {
+    sawAttribState20 = true;
+    if ((funcKeyBits18 & 0x21) == 0) {
       codeChunk = &_gleVATex1FuncCopySTQ28AV;
     }
     else {
@@ -8278,8 +8278,8 @@ LAB_000c3ef0:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
-  else if (uVar5 < 0x21) {
-    if (uVar5 == 1) {
+  else if (contextFlagsThenKeyFieldSelector < 0x21) {
+    if (contextFlagsThenKeyFieldSelector == 1) {
       codeChunk = &_gleVATex1FuncCurrentAV;
 LAB_000c3e90:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
@@ -8291,7 +8291,7 @@ LAB_000c3ea0:
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       }
-      if ((uVar3 & 0x21) == 0) {
+      if ((funcKeyBits18 & 0x21) == 0) {
         codeChunk = &_gleVAStoreTex1STQ28AV;
       }
       else {
@@ -8300,7 +8300,7 @@ LAB_000c3ea0:
       goto LAB_000c3ef0;
     }
   }
-  else if (uVar5 == 0x21) {
+  else if (contextFlagsThenKeyFieldSelector == 0x21) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)((&_tex1_func_array_av)[funcKey & 0xf],chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if ((funcKey & 0xf) < 0xc) {
@@ -8311,42 +8311,42 @@ LAB_000c3ea0:
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncDataAVRTC,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-  if (iVar7 == 2) {
+  if (vertexSizeSelectorThenCodeWordCount == 2) {
     codeChunk = &_gleVADoubleFlushDataAVRTC;
   }
   else {
-    if (iVar7 != 3) goto LAB_000c3f50;
+    if (vertexSizeSelectorThenCodeWordCount != 3) goto LAB_000c3f50;
     codeChunk = &_gleVATripleFlushDataAVRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
 LAB_000c3f50:
-  if (bVar4) {
+  if (sawAttribState20) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncOldDataAVRTC,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAEndLoopAVRTC,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   loopBranchWord = (undefined4 *)(chunkWordCountThenCodeCursor2 + -4);
-  if (iVar7 - 2U < 2) {
+  if (vertexSizeSelectorThenCodeWordCount - 2U < 2) {
     chunkWordCount3 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVACompleteFlushDataRTC_10d8a4,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount3 * 4;
   }
-  if ((uVar2 & 0x21) == 0x21) {
+  if ((funcKeyBits16 & 0x21) == 0x21) {
     codeChunk = &_gleVAEpilogAVRTC;
   }
   else {
     codeChunk = &_gleVAEpilogNoTransAVRTC;
   }
-  iVar7 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
+  vertexSizeSelectorThenCodeWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
   loopBranchInstruction = ((int (*)())_gleRTCBuildABranch_c3068)(*loopBranchWord,chunkWordCountThenCodeCursor - (int)loopBranchWord >> 2);
   *loopBranchWord = loopBranchInstruction;
-  iVar7 = ((chunkWordCountThenCodeCursor2 + iVar7 * 4) - funcCacheElem) + -0x20 >> 2;
-  if (iVar7 < 0x311) {
-    funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,iVar7);
-    puVar10 = PTR__glePushInstructions_00112054;
+  vertexSizeSelectorThenCodeWordCount = ((chunkWordCountThenCodeCursor2 + vertexSizeSelectorThenCodeWordCount * 4) - funcCacheElem) + -0x20 >> 2;
+  if (vertexSizeSelectorThenCodeWordCount < 0x311) {
+    funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,vertexSizeSelectorThenCodeWordCount);
+    storeChunkThenPushInstructionsFunc = PTR__glePushInstructions_00112054;
     *(int *)(glContext + 0x49b4) = funcCacheElem;
-    (**(code **)puVar10)(iVar7,(undefined *)(funcCacheElem + 0x20));
+    (**(code **)storeChunkThenPushInstructionsFunc)(vertexSizeSelectorThenCodeWordCount,(undefined *)(funcCacheElem + 0x20));
     return (undefined *)(funcCacheElem + 0x20);
   }
                     
@@ -8859,32 +8859,32 @@ LAB_000c4ac0:
 }
 
 /* _gleBuildModelviewTransformFuncNO @ 0xc4b38 (1852 bytes) */
-int _gleBuildModelviewTransformFuncNO(glContext, param_2)
+int _gleBuildModelviewTransformFuncNO(glContext, transformFlags)
   int glContext;
-  uint param_2;
+  uint transformFlags;
 {
   bool needsMatrixLoadChunk;
-  uint uVar2;
+  uint instructionWordThenMaskShiftCounter;
   uint matrixIdThenFlagsThenLoopIndex;
   int funcCacheElem;
-  undefined *puVar5;
+  undefined *pushInstructionsFunc;
   undefined *codeChunk;
-  uint uVar6;
-  uint uVar7;
-  int iVar8;
+  uint loopIndexThenFirstRowThenKeyCopyThenStoreOffset;
+  uint rowIndexThenStateThenStoreOffset;
+  int elementRegisterThenLoopCounterThenCodeWordCount;
   int chunkWordCount;
-  uint uVar9;
-  uint uVar10;
+  uint componentKeyMask;
+  uint storeOffsetThenRegisterFieldThenComponentIndex;
   uint fogModeThenStoreOffset;
   int *funcCacheHead;
-  int *piVar13;
+  int *funcCacheElemThenElementRegisterCursor;
   uint matrixKey;
-  uint *puVar15;
+  uint *branchPatchWordPtr;
   uint *codeWritePtr;
   uint *codeCursor;
-  int iVar18;
+  int elementLoopRemaining;
   int elementRegisters [15];
-  int local_34;
+  int elementRegister15;
   
   if (*(char *)(glContext + 0x4661) != '\0') {
     return (int *)PTR__gleTransformModelviewBlend_001109f8;
@@ -8892,10 +8892,10 @@ int _gleBuildModelviewTransformFuncNO(glContext, param_2)
   matrixIdThenFlagsThenLoopIndex = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x1cc0);
   *(uint *)(glContext + 0x5090) = matrixIdThenFlagsThenLoopIndex;
   matrixKey = matrixIdThenFlagsThenLoopIndex;
-  if (((param_2 & 2) != 0) && (matrixKey = matrixIdThenFlagsThenLoopIndex | 0xff00, (matrixIdThenFlagsThenLoopIndex & 0xc0c000c) == 0xc0c000c)) {
+  if (((transformFlags & 2) != 0) && (matrixKey = matrixIdThenFlagsThenLoopIndex | 0xff00, (matrixIdThenFlagsThenLoopIndex & 0xc0c000c) == 0xc0c000c)) {
     matrixKey = matrixIdThenFlagsThenLoopIndex & 0xffff00ff | 0xfb00;
   }
-  matrixIdThenFlagsThenLoopIndex = param_2 | *(ushort *)(glContext + 0x4fe8);
+  matrixIdThenFlagsThenLoopIndex = transformFlags | *(ushort *)(glContext + 0x4fe8);
   if (*(short *)(0x3170 + glContext + 4) == 0x1102) {
     matrixIdThenFlagsThenLoopIndex = matrixIdThenFlagsThenLoopIndex | 0x20;
   }
@@ -8908,18 +8908,18 @@ int _gleBuildModelviewTransformFuncNO(glContext, param_2)
     }
   }
   funcCacheHead = *(int **)(glContext + 0x5094);
-  piVar13 = funcCacheHead;
+  funcCacheElemThenElementRegisterCursor = funcCacheHead;
   do {
-    if (matrixKey == piVar13[2] && matrixIdThenFlagsThenLoopIndex == piVar13[3]) {
-      if (piVar13 != funcCacheHead) {
-        _gleMoveFuncCacheElem(funcCacheHead,piVar13);
-        *(int **)(glContext + 0x5094) = piVar13;
+    if (matrixKey == funcCacheElemThenElementRegisterCursor[2] && matrixIdThenFlagsThenLoopIndex == funcCacheElemThenElementRegisterCursor[3]) {
+      if (funcCacheElemThenElementRegisterCursor != funcCacheHead) {
+        _gleMoveFuncCacheElem(funcCacheHead,funcCacheElemThenElementRegisterCursor);
+        *(int **)(glContext + 0x5094) = funcCacheElemThenElementRegisterCursor;
       }
-      return piVar13 + 8;
+      return funcCacheElemThenElementRegisterCursor + 8;
     }
-    piVar13 = (int *)*piVar13;
-  } while (piVar13 != funcCacheHead);
-  funcCacheElem = _gleCreateFuncCacheElem(piVar13,0x60);
+    funcCacheElemThenElementRegisterCursor = (int *)*funcCacheElemThenElementRegisterCursor;
+  } while (funcCacheElemThenElementRegisterCursor != funcCacheHead);
+  funcCacheElem = _gleCreateFuncCacheElem(funcCacheElemThenElementRegisterCursor,0x60);
   if (funcCacheElem == 0) {
     return (int *)PTR__gleRTCNoop_00112058;
   }
@@ -8934,112 +8934,112 @@ int _gleBuildModelviewTransformFuncNO(glContext, param_2)
   codeWritePtr = (uint *)(funcCacheElem + 0x20);
   if ((matrixKey == 0xbfeffbfe) && ((matrixIdThenFlagsThenLoopIndex & 0xc) == 0)) goto LAB_000c5204;
   fogModeThenStoreOffset = matrixIdThenFlagsThenLoopIndex & 0xc;
-  iVar8 = 8;
+  elementRegisterThenLoopCounterThenCodeWordCount = 8;
   if (fogModeThenStoreOffset == 8) {
 LAB_000c4cfc:
-    iVar8 = 0xe;
+    elementRegisterThenLoopCounterThenCodeWordCount = 0xe;
   }
   else if (fogModeThenStoreOffset < 9) {
     if (fogModeThenStoreOffset == 4) {
-      iVar8 = 0xc;
+      elementRegisterThenLoopCounterThenCodeWordCount = 0xc;
     }
   }
   else if (fogModeThenStoreOffset == 0xc) goto LAB_000c4cfc;
-  uVar10 = 0;
-  iVar18 = 0x10;
+  storeOffsetThenRegisterFieldThenComponentIndex = 0;
+  elementLoopRemaining = 0x10;
   needsMatrixLoadChunk = false;
-  uVar6 = 0;
-  piVar13 = elementRegisters;
+  loopIndexThenFirstRowThenKeyCopyThenStoreOffset = 0;
+  funcCacheElemThenElementRegisterCursor = elementRegisters;
   do {
-    if ((matrixKey << ((uVar6 & 0x1f) << 1) & 0xc0000000) == 0) {
-      *piVar13 = iVar8;
+    if ((matrixKey << ((loopIndexThenFirstRowThenKeyCopyThenStoreOffset & 0x1f) << 1) & 0xc0000000) == 0) {
+      *funcCacheElemThenElementRegisterCursor = elementRegisterThenLoopCounterThenCodeWordCount;
       needsMatrixLoadChunk = true;
-      if (0xd < iVar8) {
-        uVar10 = uVar10 - 8;
-        *codeWritePtr = iVar8 << 0x15 | uVar10 & 0xffff | 0xd8010000;
+      if (0xd < elementRegisterThenLoopCounterThenCodeWordCount) {
+        storeOffsetThenRegisterFieldThenComponentIndex = storeOffsetThenRegisterFieldThenComponentIndex - 8;
+        *codeWritePtr = elementRegisterThenLoopCounterThenCodeWordCount << 0x15 | storeOffsetThenRegisterFieldThenComponentIndex & 0xffff | 0xd8010000;
         codeWritePtr = codeWritePtr + 1;
       }
-      iVar8 = iVar8 + 1;
+      elementRegisterThenLoopCounterThenCodeWordCount = elementRegisterThenLoopCounterThenCodeWordCount + 1;
     }
-    uVar6 = uVar6 + 1;
-    piVar13 = piVar13 + 1;
-    iVar18 = iVar18 + -1;
-  } while (iVar18 != 0);
+    loopIndexThenFirstRowThenKeyCopyThenStoreOffset = loopIndexThenFirstRowThenKeyCopyThenStoreOffset + 1;
+    funcCacheElemThenElementRegisterCursor = funcCacheElemThenElementRegisterCursor + 1;
+    elementLoopRemaining = elementLoopRemaining + -1;
+  } while (elementLoopRemaining != 0);
   if (needsMatrixLoadChunk) {
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleLoadMatrixPtrRTC_10f0a4,codeWritePtr);
     codeWritePtr = codeWritePtr + chunkWordCount;
   }
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleLoadCounterRTC_10f0ac,codeWritePtr);
   codeCursor = codeWritePtr + chunkWordCount;
-  uVar10 = 0;
-  uVar6 = 0;
-  iVar8 = 0x10;
+  storeOffsetThenRegisterFieldThenComponentIndex = 0;
+  loopIndexThenFirstRowThenKeyCopyThenStoreOffset = 0;
+  elementRegisterThenLoopCounterThenCodeWordCount = 0x10;
   do {
-    if ((matrixKey << (uVar6 & 0x3f) & 0xc0000000) == 0) {
-      *codeCursor = *(int *)((int)elementRegisters + uVar10) << 0x15 | uVar10 & 0xffff | 0xc0060000;
+    if ((matrixKey << (loopIndexThenFirstRowThenKeyCopyThenStoreOffset & 0x3f) & 0xc0000000) == 0) {
+      *codeCursor = *(int *)((int)elementRegisters + storeOffsetThenRegisterFieldThenComponentIndex) << 0x15 | storeOffsetThenRegisterFieldThenComponentIndex & 0xffff | 0xc0060000;
       codeCursor = codeCursor + 1;
     }
-    uVar6 = uVar6 + 2;
-    uVar10 = uVar10 + 4;
-    iVar8 = iVar8 + -1;
-  } while (iVar8 != 0);
-  iVar8 = 4;
-  uVar6 = 0;
-  uVar7 = 3;
-  uVar10 = 0xe00000;
+    loopIndexThenFirstRowThenKeyCopyThenStoreOffset = loopIndexThenFirstRowThenKeyCopyThenStoreOffset + 2;
+    storeOffsetThenRegisterFieldThenComponentIndex = storeOffsetThenRegisterFieldThenComponentIndex + 4;
+    elementRegisterThenLoopCounterThenCodeWordCount = elementRegisterThenLoopCounterThenCodeWordCount + -1;
+  } while (elementRegisterThenLoopCounterThenCodeWordCount != 0);
+  elementRegisterThenLoopCounterThenCodeWordCount = 4;
+  loopIndexThenFirstRowThenKeyCopyThenStoreOffset = 0;
+  rowIndexThenStateThenStoreOffset = 3;
+  storeOffsetThenRegisterFieldThenComponentIndex = 0xe00000;
   do {
-    if ((matrixKey << ((uVar7 & 0x1f) << 1) & 0xc0c0c0c0) == 0xc0c0c0c0) {
-      if (uVar6 == 0) {
-        uVar2 = uVar10 | 0xc0030020;
-        uVar6 = uVar7;
+    if ((matrixKey << ((rowIndexThenStateThenStoreOffset & 0x1f) << 1) & 0xc0c0c0c0) == 0xc0c0c0c0) {
+      if (loopIndexThenFirstRowThenKeyCopyThenStoreOffset == 0) {
+        instructionWordThenMaskShiftCounter = storeOffsetThenRegisterFieldThenComponentIndex | 0xc0030020;
+        loopIndexThenFirstRowThenKeyCopyThenStoreOffset = rowIndexThenStateThenStoreOffset;
       }
       else {
-        uVar2 = uVar10 | (uVar6 + 4) * 0x800 | 0xfc000090;
+        instructionWordThenMaskShiftCounter = storeOffsetThenRegisterFieldThenComponentIndex | (loopIndexThenFirstRowThenKeyCopyThenStoreOffset + 4) * 0x800 | 0xfc000090;
       }
-      *codeCursor = uVar2;
+      *codeCursor = instructionWordThenMaskShiftCounter;
       codeCursor = codeCursor + 1;
     }
-    uVar7 = uVar7 - 1;
-    uVar10 = uVar10 - 0x200000;
-    iVar8 = iVar8 + -1;
-  } while (iVar8 != 0);
-  uVar6 = matrixKey;
+    rowIndexThenStateThenStoreOffset = rowIndexThenStateThenStoreOffset - 1;
+    storeOffsetThenRegisterFieldThenComponentIndex = storeOffsetThenRegisterFieldThenComponentIndex - 0x200000;
+    elementRegisterThenLoopCounterThenCodeWordCount = elementRegisterThenLoopCounterThenCodeWordCount + -1;
+  } while (elementRegisterThenLoopCounterThenCodeWordCount != 0);
+  loopIndexThenFirstRowThenKeyCopyThenStoreOffset = matrixKey;
   if ((matrixIdThenFlagsThenLoopIndex & 1) == 0) {
-    uVar10 = 3;
+    storeOffsetThenRegisterFieldThenComponentIndex = 3;
   }
   else {
-    uVar10 = matrixKey & 0x3030303;
-    if (uVar10 == 0x3030302) {
+    storeOffsetThenRegisterFieldThenComponentIndex = matrixKey & 0x3030303;
+    if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030302) {
 LAB_000c4ee8:
-      uVar7 = 1;
-      uVar6 = matrixKey | 0x3030303;
+      rowIndexThenStateThenStoreOffset = 1;
+      loopIndexThenFirstRowThenKeyCopyThenStoreOffset = matrixKey | 0x3030303;
     }
-    else if (uVar10 == 0x3030301) {
+    else if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030301) {
       *codeCursor = 0xc064002c;
       codeCursor[1] = 0xfce01850;
-      uVar7 = 4;
+      rowIndexThenStateThenStoreOffset = 4;
       codeCursor = codeCursor + 2;
-      uVar6 = matrixKey | 0x3030303;
+      loopIndexThenFirstRowThenKeyCopyThenStoreOffset = matrixKey | 0x3030303;
     }
     else {
-      uVar7 = 0;
-      if (uVar10 == 0x3030300) {
-        *codeCursor = local_34 << 0xb | 0xfce00090;
+      rowIndexThenStateThenStoreOffset = 0;
+      if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030300) {
+        *codeCursor = elementRegister15 << 0xb | 0xfce00090;
         codeCursor = codeCursor + 1;
         goto LAB_000c4ee8;
       }
     }
-    if (uVar7 < 4) {
+    if (rowIndexThenStateThenStoreOffset < 4) {
       do {
-        if ((uVar6 >> ((uVar7 & 0x1f) << 1) & 3) - 1 < 2) {
+        if ((loopIndexThenFirstRowThenKeyCopyThenStoreOffset >> ((rowIndexThenStateThenStoreOffset & 0x1f) << 1) & 3) - 1 < 2) {
           *codeCursor = 0xc064002c;
           codeCursor = codeCursor + 1;
           break;
         }
-        uVar7 = uVar7 + 1;
-      } while ((int)uVar7 < 4);
+        rowIndexThenStateThenStoreOffset = rowIndexThenStateThenStoreOffset + 1;
+      } while ((int)rowIndexThenStateThenStoreOffset < 4);
     }
-    uVar10 = 2;
+    storeOffsetThenRegisterFieldThenComponentIndex = 2;
   }
   if (fogModeThenStoreOffset == 8) {
 LAB_000c4f70:
@@ -9055,42 +9055,42 @@ LAB_000c4f78:
     }
   }
   else if (fogModeThenStoreOffset == 0xc) goto LAB_000c4f70;
-  uVar2 = uVar10 * 10;
-  uVar7 = uVar10 * 4 + 0x20;
+  instructionWordThenMaskShiftCounter = storeOffsetThenRegisterFieldThenComponentIndex * 10;
+  rowIndexThenStateThenStoreOffset = storeOffsetThenRegisterFieldThenComponentIndex * 4 + 0x20;
   codeWritePtr = codeCursor;
   do {
-    uVar9 = 0xc0c0c0c0 >> ((uVar10 & 0x1f) << 1);
-    if (((uVar6 & uVar9) == (uVar9 & ~(0x40000000 >> (uVar2 & 0x3f)))) &&
-       (((uVar10 != 2 || (fogModeThenStoreOffset == 0)) || ((matrixIdThenFlagsThenLoopIndex & 0x10) != 0)))) {
-      uVar6 = uVar6 | uVar9;
+    componentKeyMask = 0xc0c0c0c0 >> ((storeOffsetThenRegisterFieldThenComponentIndex & 0x1f) << 1);
+    if (((loopIndexThenFirstRowThenKeyCopyThenStoreOffset & componentKeyMask) == (componentKeyMask & ~(0x40000000 >> (instructionWordThenMaskShiftCounter & 0x3f)))) &&
+       (((storeOffsetThenRegisterFieldThenComponentIndex != 2 || (fogModeThenStoreOffset == 0)) || ((matrixIdThenFlagsThenLoopIndex & 0x10) != 0)))) {
+      loopIndexThenFirstRowThenKeyCopyThenStoreOffset = loopIndexThenFirstRowThenKeyCopyThenStoreOffset | componentKeyMask;
     }
-    uVar9 = 0xff000000 >> ((uVar10 & 7) << 3);
-    if ((uVar6 & uVar9) != uVar9) {
-      *codeWritePtr = uVar10 << 0x15 | uVar7 & 0xffff | 0xc0040000;
+    componentKeyMask = 0xff000000 >> ((storeOffsetThenRegisterFieldThenComponentIndex & 7) << 3);
+    if ((loopIndexThenFirstRowThenKeyCopyThenStoreOffset & componentKeyMask) != componentKeyMask) {
+      *codeWritePtr = storeOffsetThenRegisterFieldThenComponentIndex << 0x15 | rowIndexThenStateThenStoreOffset & 0xffff | 0xc0040000;
       codeWritePtr = codeWritePtr + 1;
     }
-    uVar10 = uVar10 - 1;
-    uVar2 = uVar2 - 10;
-    uVar7 = uVar7 - 4;
-  } while (-1 < (int)uVar10);
-  codeWritePtr = (uint *)((int (*)())_gleEmitTransformInstructions)(codeWritePtr,uVar6,elementRegisters,0,4,matrixIdThenFlagsThenLoopIndex & 1);
-  iVar8 = 4;
-  uVar7 = 3;
-  uVar6 = 0x2c;
-  uVar10 = 0xe00000;
-  uVar2 = 0x1e;
+    storeOffsetThenRegisterFieldThenComponentIndex = storeOffsetThenRegisterFieldThenComponentIndex - 1;
+    instructionWordThenMaskShiftCounter = instructionWordThenMaskShiftCounter - 10;
+    rowIndexThenStateThenStoreOffset = rowIndexThenStateThenStoreOffset - 4;
+  } while (-1 < (int)storeOffsetThenRegisterFieldThenComponentIndex);
+  codeWritePtr = (uint *)((int (*)())_gleEmitTransformInstructions)(codeWritePtr,loopIndexThenFirstRowThenKeyCopyThenStoreOffset,elementRegisters,0,4,matrixIdThenFlagsThenLoopIndex & 1);
+  elementRegisterThenLoopCounterThenCodeWordCount = 4;
+  rowIndexThenStateThenStoreOffset = 3;
+  loopIndexThenFirstRowThenKeyCopyThenStoreOffset = 0x2c;
+  storeOffsetThenRegisterFieldThenComponentIndex = 0xe00000;
+  instructionWordThenMaskShiftCounter = 0x1e;
   do {
-    uVar9 = 0xc0c0c0c0 >> ((uVar7 & 0x1f) << 1);
-    if ((matrixKey & uVar9) != (uVar9 & ~(0x40000000 >> (uVar2 & 0x3f)))) {
-      *codeWritePtr = uVar10 | uVar6 & 0xffff | 0xd0040000;
+    componentKeyMask = 0xc0c0c0c0 >> ((rowIndexThenStateThenStoreOffset & 0x1f) << 1);
+    if ((matrixKey & componentKeyMask) != (componentKeyMask & ~(0x40000000 >> (instructionWordThenMaskShiftCounter & 0x3f)))) {
+      *codeWritePtr = storeOffsetThenRegisterFieldThenComponentIndex | loopIndexThenFirstRowThenKeyCopyThenStoreOffset & 0xffff | 0xd0040000;
       codeWritePtr = codeWritePtr + 1;
     }
-    uVar7 = uVar7 - 1;
-    uVar2 = uVar2 - 10;
-    uVar10 = uVar10 - 0x200000;
-    uVar6 = uVar6 - 4;
-    iVar8 = iVar8 + -1;
-  } while (iVar8 != 0);
+    rowIndexThenStateThenStoreOffset = rowIndexThenStateThenStoreOffset - 1;
+    instructionWordThenMaskShiftCounter = instructionWordThenMaskShiftCounter - 10;
+    storeOffsetThenRegisterFieldThenComponentIndex = storeOffsetThenRegisterFieldThenComponentIndex - 0x200000;
+    loopIndexThenFirstRowThenKeyCopyThenStoreOffset = loopIndexThenFirstRowThenKeyCopyThenStoreOffset - 4;
+    elementRegisterThenLoopCounterThenCodeWordCount = elementRegisterThenLoopCounterThenCodeWordCount + -1;
+  } while (elementRegisterThenLoopCounterThenCodeWordCount != 0);
   if ((matrixIdThenFlagsThenLoopIndex & 0x10) == 0) {
     if ((matrixIdThenFlagsThenLoopIndex & 0x20) != 0) {
       codeChunk = &_gleFogStoreCoordRTC;
@@ -9133,29 +9133,29 @@ LAB_000c516c:
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleEndLoopRTC_10f0b4,codeWritePtr);
   matrixIdThenFlagsThenLoopIndex = 0;
   codeWritePtr = codeWritePtr + chunkWordCount;
-  piVar13 = elementRegisters;
-  puVar15 = codeWritePtr + -1;
-  iVar8 = 0x10;
+  funcCacheElemThenElementRegisterCursor = elementRegisters;
+  branchPatchWordPtr = codeWritePtr + -1;
+  elementRegisterThenLoopCounterThenCodeWordCount = 0x10;
   do {
-    if (((matrixKey << ((matrixIdThenFlagsThenLoopIndex & 0x1f) << 1) & 0xc0000000) == 0) && (0xd < *piVar13)) {
+    if (((matrixKey << ((matrixIdThenFlagsThenLoopIndex & 0x1f) << 1) & 0xc0000000) == 0) && (0xd < *funcCacheElemThenElementRegisterCursor)) {
       fogModeThenStoreOffset = fogModeThenStoreOffset - 8;
-      *codeWritePtr = *piVar13 << 0x15 | fogModeThenStoreOffset & 0xffff | 0xc8010000;
+      *codeWritePtr = *funcCacheElemThenElementRegisterCursor << 0x15 | fogModeThenStoreOffset & 0xffff | 0xc8010000;
       codeWritePtr = codeWritePtr + 1;
     }
     matrixIdThenFlagsThenLoopIndex = matrixIdThenFlagsThenLoopIndex + 1;
-    piVar13 = piVar13 + 1;
-    iVar8 = iVar8 + -1;
-  } while (iVar8 != 0);
-  matrixKey = ((int (*)())_gleRTCBuildABranch_c44ac)(*puVar15,(int)codeCursor - (int)puVar15 >> 2);
-  *puVar15 = matrixKey;
+    funcCacheElemThenElementRegisterCursor = funcCacheElemThenElementRegisterCursor + 1;
+    elementRegisterThenLoopCounterThenCodeWordCount = elementRegisterThenLoopCounterThenCodeWordCount + -1;
+  } while (elementRegisterThenLoopCounterThenCodeWordCount != 0);
+  matrixKey = ((int (*)())_gleRTCBuildABranch_c44ac)(*branchPatchWordPtr,(int)codeCursor - (int)branchPatchWordPtr >> 2);
+  *branchPatchWordPtr = matrixKey;
 LAB_000c5204:
-  iVar8 = (int)codeWritePtr + (-0x1c - funcCacheElem) >> 2;
+  elementRegisterThenLoopCounterThenCodeWordCount = (int)codeWritePtr + (-0x1c - funcCacheElem) >> 2;
   *codeWritePtr = 0x4e800020;
-  if (iVar8 < 0x61) {
-    funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,iVar8);
-    puVar5 = PTR__glePushInstructions_00112054;
+  if (elementRegisterThenLoopCounterThenCodeWordCount < 0x61) {
+    funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,elementRegisterThenLoopCounterThenCodeWordCount);
+    pushInstructionsFunc = PTR__glePushInstructions_00112054;
     *(int *)(glContext + 0x5094) = funcCacheElem;
-    (**(code **)puVar5)(iVar8,(int *)(funcCacheElem + 0x20));
+    (**(code **)pushInstructionsFunc)(elementRegisterThenLoopCounterThenCodeWordCount,(int *)(funcCacheElem + 0x20));
     return (int *)(funcCacheElem + 0x20);
   }
                     

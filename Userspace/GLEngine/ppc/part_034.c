@@ -462,9 +462,9 @@ void _glDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 
   uint dirtyWord3ThenMasked;
   uint dispatchFlags;
   int *dirtyFlagWords;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
+  double f1AfterCall;
+  double f1AfterCall1;
+  double f1AfterCall2;
   
   if (*(char *)(glContext + 0x759c) == '\0') {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -479,7 +479,7 @@ void _glDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 
   indicesCopy = indices;
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    forwardedFloatArg1ThenCalleeResult = extraout_f1;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
 LAB_000a8f70:
@@ -558,7 +558,7 @@ LAB_000a8f54:
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
-       (forwardedFloatArg1ThenCalleeResult = extraout_f1_01, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
+       (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
     goto LAB_000a8f54;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
@@ -1076,7 +1076,7 @@ void _glDrawRangeElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedAr
   uint dispatchFlags;
   int *dirtyFlagWords;
   double updateMatrixCalleeF1;
-  double extraout_f1_00;
+  double f1AfterCall1;
   double dispatchCallbackF1;
   
   if (*(char *)(glContext + 0x759c) == '\0') {

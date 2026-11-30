@@ -1936,7 +1936,7 @@ int _gleCheckTexImageArgs(glContext, level, format, type, internalformat, border
   int allowDepthFormat;
   int allowColorIndex;
 {
-  bool bVar1;
+  bool internalformatTestResult;
   bool colorIndexInternalFormat;
   undefined4 glErrorCode;
   uint internalformatOffset;
@@ -1955,12 +1955,12 @@ int _gleCheckTexImageArgs(glContext, level, format, type, internalformat, border
         if (internalformat < 0x803b) {
           if (internalformat == 0x1902) goto LAB_0001917c;
           if (internalformat < 0x1903) {
-            bVar1 = 3 < internalformat - 1U;
+            internalformatTestResult = 3 < internalformat - 1U;
             goto LAB_0001916c;
           }
           if (internalformat < 0x1906) goto LAB_000191c8;
           if (0x190a < internalformat) {
-            bVar1 = internalformat == 0x2a10;
+            internalformatTestResult = internalformat == 0x2a10;
             goto LAB_00019104;
           }
         }
@@ -2004,15 +2004,15 @@ LAB_00019188:
     if (internalformat < 0x8700) {
       if (internalformat < 0x86fe) {
         if (0x86f6 < internalformat) {
-          bVar1 = 4 < internalformat - 0x86f8U;
+          internalformatTestResult = 4 < internalformat - 0x86f8U;
           goto LAB_0001916c;
         }
         if (internalformat < 0x86f4) {
           if (internalformat < 0x84e9) goto LAB_000191c8;
           if (0x84ee < internalformat) {
-            bVar1 = internalformat == 0x86dc;
+            internalformatTestResult = internalformat == 0x86dc;
 LAB_00019104:
-            if (!bVar1) goto LAB_000191c8;
+            if (!internalformatTestResult) goto LAB_000191c8;
           }
         }
       }
@@ -2021,7 +2021,7 @@ LAB_00019104:
     if (0x881f < internalformat) {
       if (internalformat != 0x8837) {
         if (internalformat < 0x8837) goto LAB_000191c8;
-        bVar1 = 1 < internalformat - 0x885eU;
+        internalformatTestResult = 1 < internalformat - 0x885eU;
         goto LAB_0001916c;
       }
       goto LAB_00019188;
@@ -2029,9 +2029,9 @@ LAB_00019104:
     if (0x8813 < internalformat) goto LAB_00019188;
     internalformatOffset = internalformat - 0x8701;
 LAB_00019144:
-    bVar1 = 0xc < internalformatOffset;
+    internalformatTestResult = 0xc < internalformatOffset;
 LAB_0001916c:
-    if (!bVar1) goto LAB_00019188;
+    if (!internalformatTestResult) goto LAB_00019188;
 LAB_000191c8:
     if (*(int *)(glContext + 0x7574) != 0) {
       return 0;

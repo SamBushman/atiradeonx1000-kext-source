@@ -929,7 +929,7 @@ void _glRasterPos2d_Exec(int glContext,double x,double y,double forwardedFloatAr
   uint dirtyWord3ThenMasked;
   uint dispatchFlags;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterCall;
   double fparam_1_00;
   double fparam_2_00;
   
@@ -946,7 +946,7 @@ void _glRasterPos2d_Exec(int glContext,double x,double y,double forwardedFloatAr
   fparam_2_00 = y;
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1_00 = extraout_f1;
+    fparam_1_00 = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_0007f6f0;
   framebufferObject = *(int *)(glContext + 0x744c);

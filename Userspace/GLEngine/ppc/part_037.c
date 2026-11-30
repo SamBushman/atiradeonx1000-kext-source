@@ -1113,11 +1113,11 @@ void _glGetVertexAttribfvARB_Exec(glContext, index, pname, params)
   uint pname;
   float *params;
 {
-  unsigned char cVar1;
+  unsigned char attribStateByte;
   undefined4 glErrorCode;
-  float fVar3;
+  float flagValueFloat;
   uint loopIndex;
-  int iVar5;
+  int mapRecordForIndex;
   int remaining;
   int copyIndex;
   int byteOffset;
@@ -1126,8 +1126,8 @@ void _glGetVertexAttribfvARB_Exec(glContext, index, pname, params)
   int byteOffset2;
   int remaining3;
   int remaining2;
-  double dVar8;
-  double dVar9;
+  double intToDoubleValueOrMagic;
+  double intToDoubleMagic;
   longlong arrayEnableBit;
   uint intToDoubleLowWord;
   
@@ -1140,31 +1140,31 @@ void _glGetVertexAttribfvARB_Exec(glContext, index, pname, params)
   }
   if (pname == 0x8a02) {
     mapData = _gleGetMapData(glContext);
-    cVar1 = ((unsigned char *)0x9da8)[index + mapData];
+    attribStateByte = ((unsigned char *)0x9da8)[index + mapData];
 LAB_000b1220:
-    *params = GH_U2F((unsigned int)(((byte)cVar1 | 0x4b000000))) - 8388608.0;
+    *params = GH_U2F((unsigned int)(((byte)attribStateByte | 0x4b000000))) - 8388608.0;
   }
   else {
     if (pname < 0x8a03) {
-      dVar9 = DOUBLE_00108d58;
+      intToDoubleMagic = DOUBLE_00108d58;
       if (pname != 0x8624) {
         if (pname < 0x8625) {
           if (pname == 0x8622) {
             clientState = *(int *)(glContext + 0x4a60);
             arrayEnableBit = ___ashldi3(1,0,index);
-            fVar3 = 1.0;
+            flagValueFloat = 1.0;
             if ((*(uint *)(clientState + 0x330) & (uint)((ulonglong)arrayEnableBit >> 0x20)) == 0 &&
                 (*(uint *)(clientState + 0x334) & (uint)arrayEnableBit) == 0) {
-              fVar3 = 0.0;
+              flagValueFloat = 0.0;
             }
-            *params = fVar3;
+            *params = flagValueFloat;
             return;
           }
           if (pname == 0x8623) {
             intToDoubleLowWord = (uint)*(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1ba);
 LAB_000b110c:
             intToDoubleLowWord = intToDoubleLowWord ^ 0x80000000;
-            dVar8 = (double)CONCAT44(0x43300000,intToDoubleLowWord);
+            intToDoubleValueOrMagic = (double)CONCAT44(0x43300000,intToDoubleLowWord);
             goto LAB_000b11cc;
           }
         }
@@ -1193,11 +1193,11 @@ LAB_000b110c:
             goto LAB_000b110c;
           }
           if (pname == 0x886a) {
-            fVar3 = 1.0;
+            flagValueFloat = 1.0;
             if (-1 < *(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b8)) {
-              fVar3 = 0.0;
+              flagValueFloat = 0.0;
             }
-            *params = fVar3;
+            *params = flagValueFloat;
             return;
           }
         }
@@ -1210,20 +1210,20 @@ LAB_000b1334:
         *(undefined4 *)(glContext + 0x7574) = glErrorCode;
         return;
       }
-      dVar8 = (double)CONCAT44(0x43300000,
+      intToDoubleValueOrMagic = (double)CONCAT44(0x43300000,
                                *(uint *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b4) ^
                                0x80000000);
     }
     else {
       if (pname == 0x8a06) {
         mapData = _gleGetMapData(glContext);
-        cVar1 = *(code *)(index + mapData + 0x9db8);
+        attribStateByte = *(code *)(index + mapData + 0x9db8);
         goto LAB_000b1220;
       }
       if (0x8a06 < pname) {
         if (pname == 0x8a08) {
           mapData = _gleGetMapData(glContext);
-          dVar8 = DOUBLE_00108d58;
+          intToDoubleValueOrMagic = DOUBLE_00108d58;
           loopIndex = 0;
           byteOffset2 = 0;
           do {
@@ -1231,19 +1231,19 @@ LAB_000b1334:
             *(float *)(byteOffset2 + (int)params) =
                  (float)((double)CONCAT44(0x43300000,
                                           *(uint *)(byteOffset2 + mapData + index * 0x660 + 0x37a8) ^
-                                          0x80000000) - dVar8);
+                                          0x80000000) - intToDoubleValueOrMagic);
             byteOffset2 = byteOffset2 + 4;
           } while (loopIndex < 2);
           return;
         }
         if (pname < 0x8a08) {
           mapData = _gleGetMapData(glContext);
-          iVar5 = index * 0x660 + mapData;
-          remaining3 = *(int *)(iVar5 + 0x37a8) * *(int *)(iVar5 + 0x37ac) *
+          mapRecordForIndex = index * 0x660 + mapData;
+          remaining3 = *(int *)(mapRecordForIndex + 0x37a8) * *(int *)(mapRecordForIndex + 0x37ac) *
                   (uint)*(byte *)(index + mapData + 0x9db8);
           copyIndex = 0;
           for (; remaining3 != 0; remaining3 = remaining3 + -1) {
-            params[copyIndex] = *(float *)(iVar5 + 0x37c8 + copyIndex * 4);
+            params[copyIndex] = *(float *)(mapRecordForIndex + 0x37c8 + copyIndex * 4);
             copyIndex = copyIndex + 1;
           }
           return;
@@ -1265,12 +1265,12 @@ LAB_000b1334:
       if (pname != 0x8a04) {
         if (pname < 0x8a05) {
           mapData = _gleGetMapData(glContext);
-          iVar5 = index * 0xb0 + mapData;
-          remaining3 = *(int *)(iVar5 + 0x2ca8) *
+          mapRecordForIndex = index * 0xb0 + mapData;
+          remaining3 = *(int *)(mapRecordForIndex + 0x2ca8) *
                   (uint)(byte)((unsigned char *)0x9da8)[index + mapData];
           copyIndex = 0;
           for (; remaining3 != 0; remaining3 = remaining3 + -1) {
-            params[copyIndex] = *(float *)(iVar5 + 0x2cb8 + copyIndex * 4);
+            params[copyIndex] = *(float *)(mapRecordForIndex + 0x2cb8 + copyIndex * 4);
             copyIndex = copyIndex + 1;
           }
           return;
@@ -1287,11 +1287,11 @@ LAB_000b1334:
         return;
       }
       mapData = _gleGetMapData(glContext);
-      dVar8 = (double)CONCAT44(0x43300000,*(undefined4 *)(index * 0xb0 + mapData + 0x2ca8));
-      dVar9 = DOUBLE_00108d70;
+      intToDoubleValueOrMagic = (double)CONCAT44(0x43300000,*(undefined4 *)(index * 0xb0 + mapData + 0x2ca8));
+      intToDoubleMagic = DOUBLE_00108d70;
     }
 LAB_000b11cc:
-    *params = (float)(dVar8 - dVar9);
+    *params = (float)(intToDoubleValueOrMagic - intToDoubleMagic);
   }
   return;
 }

@@ -4352,10 +4352,10 @@ void _gleVPGetParameterPtr(glContext, operandDescriptor, unusedArg3, outOffset, 
   int *outOffset;
   undefined4 *outComponentStride;
 {
-  uint uVar1;
+  uint descriptorIndexField;
   int contextOffset;
-  uint uVar3;
-  uint uVar4;
+  uint descriptorKindField;
+  uint descriptorBit8;
   
   *outComponentStride = 4;
   switch(operandDescriptor >> 0x10 & 0x1f) {
@@ -4368,76 +4368,76 @@ void _gleVPGetParameterPtr(glContext, operandDescriptor, unusedArg3, outOffset, 
     contextOffset = (operandDescriptor & 0xffff) * 0x10 + 0x10;
     break;
   case 3:
-    uVar1 = operandDescriptor & 0xff;
+    descriptorIndexField = operandDescriptor & 0xff;
     switch(operandDescriptor >> 8 & 0xf) {
     case 0:
-      contextOffset = uVar1 * 0x80 + 0x24c0;
+      contextOffset = descriptorIndexField * 0x80 + 0x24c0;
       break;
     case 1:
-      contextOffset = uVar1 * 0x80 + 0x24d0;
+      contextOffset = descriptorIndexField * 0x80 + 0x24d0;
       break;
     case 2:
-      contextOffset = uVar1 * 0x80 + 0x24e0;
+      contextOffset = descriptorIndexField * 0x80 + 0x24e0;
       break;
     case 3:
-      contextOffset = uVar1 * 0x80 + 0x24f0;
+      contextOffset = descriptorIndexField * 0x80 + 0x24f0;
       break;
     case 4:
-      contextOffset = uVar1 * 0x80 + 0x2500;
+      contextOffset = descriptorIndexField * 0x80 + 0x2500;
       break;
     case 5:
-      contextOffset = uVar1 * 0x80 + 0x2510;
+      contextOffset = descriptorIndexField * 0x80 + 0x2510;
       break;
     case 6:
-      contextOffset = uVar1 * 0x80 + 0x2520;
+      contextOffset = descriptorIndexField * 0x80 + 0x2520;
       break;
     case 7:
-      contextOffset = uVar1 * 0x80 + 0x2530;
+      contextOffset = descriptorIndexField * 0x80 + 0x2530;
       break;
     default:
       return;
     }
     break;
   case 4:
-    uVar3 = operandDescriptor >> 9 & 3;
-    uVar1 = operandDescriptor & 0xff;
-    uVar4 = operandDescriptor >> 8 & 1;
-    if (uVar3 == 1) {
-      contextOffset = uVar4 * 0x240 + uVar1 * 0x30 + 0x2920;
+    descriptorKindField = operandDescriptor >> 9 & 3;
+    descriptorIndexField = operandDescriptor & 0xff;
+    descriptorBit8 = operandDescriptor >> 8 & 1;
+    if (descriptorKindField == 1) {
+      contextOffset = descriptorBit8 * 0x240 + descriptorIndexField * 0x30 + 0x2920;
     }
-    else if (uVar3 < 2) {
-      if (uVar3 != 0) {
+    else if (descriptorKindField < 2) {
+      if (descriptorKindField != 0) {
         return;
       }
-      contextOffset = uVar4 * 0x240 + uVar1 * 0x30 + 0x2910;
+      contextOffset = descriptorBit8 * 0x240 + descriptorIndexField * 0x30 + 0x2910;
     }
     else {
-      if (uVar3 != 2) {
+      if (descriptorKindField != 2) {
         return;
       }
-      contextOffset = uVar4 * 0x240 + uVar1 * 0x30 + 0x2930;
+      contextOffset = descriptorBit8 * 0x240 + descriptorIndexField * 0x30 + 0x2930;
     }
     break;
   case 5:
-    uVar1 = operandDescriptor & 1;
+    descriptorIndexField = operandDescriptor & 1;
     switch(operandDescriptor >> 1 & 7) {
     case 0:
-      contextOffset = uVar1 * 0x240 + 0x28c0;
+      contextOffset = descriptorIndexField * 0x240 + 0x28c0;
       break;
     case 1:
-      contextOffset = uVar1 * 0x240 + 0x28d0;
+      contextOffset = descriptorIndexField * 0x240 + 0x28d0;
       break;
     case 2:
-      contextOffset = uVar1 * 0x240 + 0x28e0;
+      contextOffset = descriptorIndexField * 0x240 + 0x28e0;
       break;
     case 3:
-      contextOffset = uVar1 * 0x240 + 0x28f0;
+      contextOffset = descriptorIndexField * 0x240 + 0x28f0;
       break;
     case 4:
-      contextOffset = uVar1 * 0x240 + 0x2900;
+      contextOffset = descriptorIndexField * 0x240 + 0x2900;
       break;
     case 5:
-      contextOffset = uVar1 * 0x240 + 0x2a90;
+      contextOffset = descriptorIndexField * 0x240 + 0x2a90;
       break;
     default:
       return;
@@ -4447,47 +4447,47 @@ void _gleVPGetParameterPtr(glContext, operandDescriptor, unusedArg3, outOffset, 
     contextOffset = 0x24b0;
     goto LAB_00025998;
   case 7:
-    uVar3 = operandDescriptor >> 5 & 7;
-    uVar1 = operandDescriptor & 0x1f;
-    if (uVar3 == 1) {
-      contextOffset = uVar1 * 0x94 + 0x39b0;
+    descriptorKindField = operandDescriptor >> 5 & 7;
+    descriptorIndexField = operandDescriptor & 0x1f;
+    if (descriptorKindField == 1) {
+      contextOffset = descriptorIndexField * 0x94 + 0x39b0;
     }
-    else if (uVar3 < 2) {
-      if (uVar3 != 0) {
+    else if (descriptorKindField < 2) {
+      if (descriptorKindField != 0) {
         return;
       }
-      contextOffset = uVar1 * 0x94 + 0x398c;
+      contextOffset = descriptorIndexField * 0x94 + 0x398c;
     }
-    else if (uVar3 == 2) {
-      contextOffset = uVar1 * 0x94 + 0x39d4;
+    else if (descriptorKindField == 2) {
+      contextOffset = descriptorIndexField * 0x94 + 0x39d4;
     }
     else {
-      if (uVar3 != 3) {
+      if (descriptorKindField != 3) {
         return;
       }
-      contextOffset = uVar1 * 0x94 + 0x39f8;
+      contextOffset = descriptorIndexField * 0x94 + 0x39f8;
     }
     break;
   case 8:
-    uVar3 = operandDescriptor >> 5 & 7;
-    uVar1 = operandDescriptor & 0x1f;
-    if (uVar3 == 1) {
-      contextOffset = uVar1 * 0x94 + 0x39c0;
+    descriptorKindField = operandDescriptor >> 5 & 7;
+    descriptorIndexField = operandDescriptor & 0x1f;
+    if (descriptorKindField == 1) {
+      contextOffset = descriptorIndexField * 0x94 + 0x39c0;
     }
-    else if (uVar3 < 2) {
-      if (uVar3 != 0) {
+    else if (descriptorKindField < 2) {
+      if (descriptorKindField != 0) {
         return;
       }
-      contextOffset = uVar1 * 0x94 + 0x399c;
+      contextOffset = descriptorIndexField * 0x94 + 0x399c;
     }
-    else if (uVar3 == 2) {
-      contextOffset = uVar1 * 0x94 + 0x39e4;
+    else if (descriptorKindField == 2) {
+      contextOffset = descriptorIndexField * 0x94 + 0x39e4;
     }
     else {
-      if (uVar3 != 3) {
+      if (descriptorKindField != 3) {
         return;
       }
-      contextOffset = uVar1 * 0x94 + 0x3a08;
+      contextOffset = descriptorIndexField * 0x94 + 0x3a08;
     }
     break;
   case 10:
@@ -4511,45 +4511,45 @@ LAB_00025998:
     *outOffset = contextOffset;
     return;
   case 0x10:
-    uVar1 = operandDescriptor & 0xff;
+    descriptorIndexField = operandDescriptor & 0xff;
     switch(operandDescriptor >> 8 & 7) {
     case 0:
-      uVar1 = 0;
+      descriptorIndexField = 0;
       break;
     case 1:
-      uVar1 = 3;
+      descriptorIndexField = 3;
       break;
     case 2:
-      uVar1 = 2;
+      descriptorIndexField = 2;
       break;
     case 3:
-      uVar1 = uVar1 + 4;
+      descriptorIndexField = descriptorIndexField + 4;
       break;
     case 4:
-      uVar1 = uVar1 + 0x10;
+      descriptorIndexField = descriptorIndexField + 0x10;
       break;
     case 5:
-      uVar1 = uVar1 + 8;
+      descriptorIndexField = descriptorIndexField + 8;
     }
     if ((operandDescriptor >> 0xe & 3) < 2) {
-      contextOffset = uVar1 * 0x40 + 0x1860;
+      contextOffset = descriptorIndexField * 0x40 + 0x1860;
     }
     else {
-      contextOffset = uVar1 * 0x40 + 0x1e60;
+      contextOffset = descriptorIndexField * 0x40 + 0x1e60;
     }
-    uVar1 = operandDescriptor >> 0xe & 3;
+    descriptorIndexField = operandDescriptor >> 0xe & 3;
     *outOffset = contextOffset;
-    uVar3 = operandDescriptor >> 0xc & 3;
-    if (uVar1 < 3) {
-      if (uVar1 != 0) {
-        contextOffset = *outOffset + uVar3 * 0x10;
+    descriptorKindField = operandDescriptor >> 0xc & 3;
+    if (descriptorIndexField < 3) {
+      if (descriptorIndexField != 0) {
+        contextOffset = *outOffset + descriptorKindField * 0x10;
         goto LAB_00025998;
       }
     }
-    else if (uVar1 != 3) {
+    else if (descriptorIndexField != 3) {
       return;
     }
-    *outOffset = *outOffset + uVar3 * 4;
+    *outOffset = *outOffset + descriptorKindField * 4;
     *outComponentStride = 0x10;
     return;
   case 0x12:
@@ -4567,16 +4567,16 @@ void _glePPUpdateProgram(glContext, programRecord)
   undefined4 glContext;
   int programRecord;
 {
-  uint uVar1;
+  uint descriptorKindField;
   int compiledStream;
   int descriptorTableWordOffset;
   undefined4 fillValue;
   int descriptorCount;
-  uint uVar6;
+  uint descriptorWordThenBit8;
   int usedBitsWord;
   uint loopIndex;
   undefined1 descriptorIndexByte;
-  uint uVar10;
+  uint descriptorIndexFieldThenRemappedSlot;
   
   fillValue = 0x100;
   if (*(short *)(programRecord + 0x4ba) != 0) {
@@ -4594,91 +4594,91 @@ void _glePPUpdateProgram(glContext, programRecord)
     return;
   }
   do {
-    uVar6 = *(uint *)(loopIndex * 8 + compiledStream + descriptorTableWordOffset * 8);
+    descriptorWordThenBit8 = *(uint *)(loopIndex * 8 + compiledStream + descriptorTableWordOffset * 8);
     descriptorIndexByte = (undefined1)loopIndex;
-    switch(uVar6 >> 0x10 & 0x1f) {
+    switch(descriptorWordThenBit8 >> 0x10 & 0x1f) {
     default:
       goto switchD_00025bb0_caseD_0;
     case 1:
-      *(undefined1 *)((uVar6 & 0xffff) + programRecord + 0x48) = descriptorIndexByte;
+      *(undefined1 *)((descriptorWordThenBit8 & 0xffff) + programRecord + 0x48) = descriptorIndexByte;
       break;
     case 2:
-      *(undefined1 *)((uVar6 & 0xffff) + programRecord + 0x148) = descriptorIndexByte;
+      *(undefined1 *)((descriptorWordThenBit8 & 0xffff) + programRecord + 0x148) = descriptorIndexByte;
       break;
     case 3:
-      uVar10 = uVar6 & 0xff;
-      switch(uVar6 >> 8 & 0xf) {
+      descriptorIndexFieldThenRemappedSlot = descriptorWordThenBit8 & 0xff;
+      switch(descriptorWordThenBit8 >> 8 & 0xf) {
       case 0:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x248) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x248) = descriptorIndexByte;
         break;
       case 1:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x249) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x249) = descriptorIndexByte;
         break;
       case 2:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x24a) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x24a) = descriptorIndexByte;
         break;
       case 3:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x24b) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x24b) = descriptorIndexByte;
         break;
       case 4:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x24c) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x24c) = descriptorIndexByte;
         break;
       case 5:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x24d) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x24d) = descriptorIndexByte;
         break;
       case 6:
-        *(undefined1 *)(uVar10 * 7 + programRecord + 0x24e) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 7 + programRecord + 0x24e) = descriptorIndexByte;
       }
       break;
     case 4:
-      uVar1 = uVar6 >> 9 & 3;
-      uVar10 = uVar6 & 0xff;
-      uVar6 = uVar6 >> 8 & 1;
-      if (uVar1 == 1) {
-        *(undefined1 *)(uVar10 * 6 + uVar6 * 3 + programRecord + 0x281) = descriptorIndexByte;
+      descriptorKindField = descriptorWordThenBit8 >> 9 & 3;
+      descriptorIndexFieldThenRemappedSlot = descriptorWordThenBit8 & 0xff;
+      descriptorWordThenBit8 = descriptorWordThenBit8 >> 8 & 1;
+      if (descriptorKindField == 1) {
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + descriptorWordThenBit8 * 3 + programRecord + 0x281) = descriptorIndexByte;
       }
-      else if (uVar1 < 2) {
-        if (uVar1 == 0) {
-          *(undefined1 *)(uVar10 * 6 + uVar6 * 3 + programRecord + 0x280) = descriptorIndexByte;
+      else if (descriptorKindField < 2) {
+        if (descriptorKindField == 0) {
+          *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + descriptorWordThenBit8 * 3 + programRecord + 0x280) = descriptorIndexByte;
         }
       }
-      else if (uVar1 == 2) {
-        *(undefined1 *)(uVar10 * 6 + uVar6 * 3 + programRecord + 0x282) = descriptorIndexByte;
+      else if (descriptorKindField == 2) {
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + descriptorWordThenBit8 * 3 + programRecord + 0x282) = descriptorIndexByte;
       }
       break;
     case 5:
-      uVar10 = uVar6 & 1;
-      switch(uVar6 >> 1 & 7) {
+      descriptorIndexFieldThenRemappedSlot = descriptorWordThenBit8 & 1;
+      switch(descriptorWordThenBit8 >> 1 & 7) {
       case 0:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b0) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b0) = descriptorIndexByte;
         break;
       case 1:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b1) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b1) = descriptorIndexByte;
         break;
       case 2:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b2) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b2) = descriptorIndexByte;
         break;
       case 3:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b3) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b3) = descriptorIndexByte;
         break;
       case 4:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b4) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b4) = descriptorIndexByte;
         break;
       case 5:
-        *(undefined1 *)(uVar10 * 6 + programRecord + 0x2b5) = descriptorIndexByte;
+        *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 6 + programRecord + 0x2b5) = descriptorIndexByte;
       }
       break;
     case 6:
       *(undefined1 *)(programRecord + 0x314) = descriptorIndexByte;
       break;
     case 7:
-      *(undefined1 *)((uVar6 & 0x1f) * 4 + programRecord + (uVar6 >> 5 & 7) + 700) = descriptorIndexByte;
+      *(undefined1 *)((descriptorWordThenBit8 & 0x1f) * 4 + programRecord + (descriptorWordThenBit8 >> 5 & 7) + 700) = descriptorIndexByte;
       break;
     case 8:
-      *(undefined1 *)((uVar6 & 0x1f) * 4 + programRecord + (uVar6 >> 5 & 7) + 0x2dc) = descriptorIndexByte;
+      *(undefined1 *)((descriptorWordThenBit8 & 0x1f) * 4 + programRecord + (descriptorWordThenBit8 >> 5 & 7) + 0x2dc) = descriptorIndexByte;
       break;
     case 10:
-      *(undefined1 *)((uVar6 & 0xff) + programRecord + 0x30c) = descriptorIndexByte;
+      *(undefined1 *)((descriptorWordThenBit8 & 0xff) + programRecord + 0x30c) = descriptorIndexByte;
       break;
     case 0xb:
       *(undefined1 *)(programRecord + 0x312) = descriptorIndexByte;
@@ -4693,52 +4693,52 @@ void _glePPUpdateProgram(glContext, programRecord)
       *(undefined1 *)(programRecord + 0x316) = descriptorIndexByte;
       break;
     case 0x10:
-      uVar10 = uVar6 & 0xff;
-      switch(uVar6 >> 8 & 7) {
+      descriptorIndexFieldThenRemappedSlot = descriptorWordThenBit8 & 0xff;
+      switch(descriptorWordThenBit8 >> 8 & 7) {
       case 0:
-        uVar10 = 0;
+        descriptorIndexFieldThenRemappedSlot = 0;
         goto LAB_00025eec;
       case 1:
-        uVar10 = 3;
+        descriptorIndexFieldThenRemappedSlot = 3;
         goto LAB_00025eec;
       case 2:
-        uVar10 = 2;
+        descriptorIndexFieldThenRemappedSlot = 2;
         goto LAB_00025eec;
       case 3:
-        uVar10 = uVar10 + 4;
+        descriptorIndexFieldThenRemappedSlot = descriptorIndexFieldThenRemappedSlot + 4;
         break;
       case 4:
-        uVar10 = uVar10 + 0x10;
+        descriptorIndexFieldThenRemappedSlot = descriptorIndexFieldThenRemappedSlot + 0x10;
         break;
       case 5:
-        uVar10 = uVar10 + 8;
+        descriptorIndexFieldThenRemappedSlot = descriptorIndexFieldThenRemappedSlot + 8;
         break;
       default:
-        uVar10 = 0xffffffff;
+        descriptorIndexFieldThenRemappedSlot = 0xffffffff;
       }
-      if (uVar10 != 0xffffffff) {
+      if (descriptorIndexFieldThenRemappedSlot != 0xffffffff) {
 LAB_00025eec:
-        uVar1 = uVar6 >> 0xe & 3;
-        uVar6 = uVar6 >> 0xc & 3;
-        if (uVar1 == 1) {
-          *(undefined1 *)(uVar10 * 4 + programRecord + uVar6 + 0x3d8) = descriptorIndexByte;
+        descriptorKindField = descriptorWordThenBit8 >> 0xe & 3;
+        descriptorWordThenBit8 = descriptorWordThenBit8 >> 0xc & 3;
+        if (descriptorKindField == 1) {
+          *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 4 + programRecord + descriptorWordThenBit8 + 0x3d8) = descriptorIndexByte;
         }
-        else if (uVar1 < 2) {
-          if (uVar1 == 0) {
-            *(undefined1 *)(uVar10 * 4 + programRecord + uVar6 + 0x318) = descriptorIndexByte;
+        else if (descriptorKindField < 2) {
+          if (descriptorKindField == 0) {
+            *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 4 + programRecord + descriptorWordThenBit8 + 0x318) = descriptorIndexByte;
           }
         }
         else {
-          if (uVar1 == 2) {
-            uVar1 = *(uint *)(programRecord + 0x10) | 1 << (uVar10 & 0x3f);
-            *(undefined1 *)(uVar10 * 4 + programRecord + uVar6 + 0x378) = descriptorIndexByte;
+          if (descriptorKindField == 2) {
+            descriptorKindField = *(uint *)(programRecord + 0x10) | 1 << (descriptorIndexFieldThenRemappedSlot & 0x3f);
+            *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 4 + programRecord + descriptorWordThenBit8 + 0x378) = descriptorIndexByte;
           }
           else {
-            if (uVar1 != 3) break;
-            uVar1 = *(uint *)(programRecord + 0x10) | 1 << (uVar10 & 0x3f);
-            *(undefined1 *)(uVar10 * 4 + programRecord + uVar6 + 0x438) = descriptorIndexByte;
+            if (descriptorKindField != 3) break;
+            descriptorKindField = *(uint *)(programRecord + 0x10) | 1 << (descriptorIndexFieldThenRemappedSlot & 0x3f);
+            *(undefined1 *)(descriptorIndexFieldThenRemappedSlot * 4 + programRecord + descriptorWordThenBit8 + 0x438) = descriptorIndexByte;
           }
-          *(uint *)(programRecord + 0x10) = uVar1;
+          *(uint *)(programRecord + 0x10) = descriptorKindField;
         }
       }
     }

@@ -3431,7 +3431,7 @@ void _gleRenderSmoothQuadsFunc_body(glContext)
   uint resumeCursorThenLastQuadStart;
   double f1AfterCall;
   double forwardedFpr1;
-  double extraout_f1_00;
+  double f1AfterCall1;
   double f1AfterCall2;
   double incomingFpr2;
   double incomingFpr3;
@@ -5778,50 +5778,50 @@ void _gleFlushPolygonFunc(glContext)
   int glContext;
 {
   short vertexSize;
-  int iVar2;
+  int vertexQwordCountThenRemaining;
   undefined8 *vertexSrcCursor;
   undefined8 *vertexDstCursor;
-  int iVar5;
-  int iVar6;
+  int vertexBufferStartThenWriteCursor;
+  int copyIndex;
   undefined8 copiedQword;
   undefined8 firstVertexCopy [15];
-  undefined1 local_194;
+  undefined1 firstVertexCopyTailByte;
   undefined8 lastVertexCopy [32];
   
   vertexSize = *(short *)(glContext + 0x487c);
-  iVar2 = (int)vertexSize >> 3;
-  if (0 < iVar2) {
-    iVar5 = *(int *)(glContext + 0x4854);
-    iVar6 = 0;
+  vertexQwordCountThenRemaining = (int)vertexSize >> 3;
+  if (0 < vertexQwordCountThenRemaining) {
+    vertexBufferStartThenWriteCursor = *(int *)(glContext + 0x4854);
+    copyIndex = 0;
     do {
-      firstVertexCopy[iVar6] = *(undefined8 *)(iVar6 * 8 + iVar5);
-      iVar2 = iVar2 + -1;
-      iVar6 = iVar6 + 1;
-    } while (iVar2 != 0);
+      firstVertexCopy[copyIndex] = *(undefined8 *)(copyIndex * 8 + vertexBufferStartThenWriteCursor);
+      vertexQwordCountThenRemaining = vertexQwordCountThenRemaining + -1;
+      copyIndex = copyIndex + 1;
+    } while (vertexQwordCountThenRemaining != 0);
   }
-  iVar6 = 0;
-  iVar2 = (int)vertexSize >> 3;
-  if (iVar2 < 1) {
-    iVar5 = *(int *)(glContext + 0x4858);
+  copyIndex = 0;
+  vertexQwordCountThenRemaining = (int)vertexSize >> 3;
+  if (vertexQwordCountThenRemaining < 1) {
+    vertexBufferStartThenWriteCursor = *(int *)(glContext + 0x4858);
   }
   else {
-    iVar5 = *(int *)(glContext + 0x4858);
+    vertexBufferStartThenWriteCursor = *(int *)(glContext + 0x4858);
     vertexDstCursor = lastVertexCopy;
-    vertexSrcCursor = (undefined8 *)(iVar5 + -0x100);
+    vertexSrcCursor = (undefined8 *)(vertexBufferStartThenWriteCursor + -0x100);
     do {
-      iVar6 = iVar6 + 1;
+      copyIndex = copyIndex + 1;
       copiedQword = *vertexSrcCursor;
       vertexSrcCursor = vertexSrcCursor + 1;
       *vertexDstCursor = copiedQword;
       vertexDstCursor = vertexDstCursor + 1;
-    } while (iVar6 < iVar2);
+    } while (copyIndex < vertexQwordCountThenRemaining);
   }
-  *(undefined1 *)(iVar5 + -0x84) = 0;
+  *(undefined1 *)(vertexBufferStartThenWriteCursor + -0x84) = 0;
   (**(code **)(glContext + 0x4a08))(glContext);
   *(undefined1 *)(glContext + 0x4a18) = 1;
   *(undefined4 *)(glContext + 0x4858) = *(undefined4 *)(glContext + 0x4854);
   _glePopMaterials(glContext);
-  local_194 = 0;
+  firstVertexCopyTailByte = 0;
   _gleSubmitVertexCopy(glContext,firstVertexCopy);
   _gleSubmitVertexCopy(glContext,lastVertexCopy);
   return;

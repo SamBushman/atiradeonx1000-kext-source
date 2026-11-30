@@ -2258,10 +2258,10 @@ void _gleVPFlushLineLoopTCLRDirty(int glContext,double floatArg1,double floatArg
   int copyByteOffset;
   int vertexWriteCursor;
   int vertexQwordCountThenRemaining;
-  int iVar4;
-  int iVar5;
+  int copyIndexThenNegativeByteCount;
+  int byteOffsetThenCopyIndex;
   int vertexBufferBase;
-  int iVar7;
+  int remainingQwordsThenByteCount;
   
   if ((((*(char *)(glContext + 0x7580) != '\0') && ((*(uint *)(glContext + 0x486c) & 1) != 0)) &&
       (*(char *)(*(int *)(glContext + 0x468c) + 0x7a) == '\0')) &&
@@ -2272,24 +2272,24 @@ void _gleVPFlushLineLoopTCLRDirty(int glContext,double floatArg1,double floatArg
   vertexBufferBase = *(int *)(glContext + 0x4854);
   vertexQwordCountThenRemaining = (int)*(short *)(glContext + 0x487c) >> 3;
   if (*(char *)(glContext + 0x4a18) == '\0') {
-    iVar4 = 0;
-    for (iVar7 = vertexQwordCountThenRemaining; iVar7 != 0; iVar7 = iVar7 + -1) {
-      iVar5 = iVar4 * 8;
-      iVar4 = iVar4 + 1;
-      *(undefined8 *)(vertexBufferBase + -0x100 + iVar5) = *(undefined8 *)(vertexBufferBase + iVar5);
+    copyIndexThenNegativeByteCount = 0;
+    for (remainingQwordsThenByteCount = vertexQwordCountThenRemaining; remainingQwordsThenByteCount != 0; remainingQwordsThenByteCount = remainingQwordsThenByteCount + -1) {
+      byteOffsetThenCopyIndex = copyIndexThenNegativeByteCount * 8;
+      copyIndexThenNegativeByteCount = copyIndexThenNegativeByteCount + 1;
+      *(undefined8 *)(vertexBufferBase + -0x100 + byteOffsetThenCopyIndex) = *(undefined8 *)(vertexBufferBase + byteOffsetThenCopyIndex);
     }
     *(undefined1 *)(glContext + 0x4a18) = 1;
   }
-  iVar5 = 0;
+  byteOffsetThenCopyIndex = 0;
   vertexWriteCursor = *(int *)(glContext + 0x4858);
-  iVar7 = vertexQwordCountThenRemaining * 8;
-  iVar4 = vertexQwordCountThenRemaining * -8;
+  remainingQwordsThenByteCount = vertexQwordCountThenRemaining * 8;
+  copyIndexThenNegativeByteCount = vertexQwordCountThenRemaining * -8;
   for (; vertexQwordCountThenRemaining != 0; vertexQwordCountThenRemaining = vertexQwordCountThenRemaining + -1) {
-    copyByteOffset = iVar5 * 8;
-    iVar5 = iVar5 + 1;
-    *(undefined8 *)(vertexBufferBase + copyByteOffset) = *(undefined8 *)(vertexWriteCursor + iVar4 + copyByteOffset);
+    copyByteOffset = byteOffsetThenCopyIndex * 8;
+    byteOffsetThenCopyIndex = byteOffsetThenCopyIndex + 1;
+    *(undefined8 *)(vertexBufferBase + copyByteOffset) = *(undefined8 *)(vertexWriteCursor + copyIndexThenNegativeByteCount + copyByteOffset);
   }
-  *(int *)(glContext + 0x4858) = vertexBufferBase + iVar7;
+  *(int *)(glContext + 0x4858) = vertexBufferBase + remainingQwordsThenByteCount;
   return;
 }
 

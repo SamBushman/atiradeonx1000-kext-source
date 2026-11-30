@@ -2213,7 +2213,7 @@ undefined4 _glCopyPixels_ListExec(int glContext,undefined4 *recordedArgs,double 
   int matrixChangeBits;
   int *changeWordCursor;
   float *rasterPosRecord;
-  double extraout_f1;
+  double f1AfterCall;
   
   glContextPtr4854 = *(int *)(glContext + 0x4854);
   rasterPosRecord = (float *)(glContextPtr4854 + -0x200);
@@ -2245,7 +2245,7 @@ undefined4 _glCopyPixels_ListExec(int glContext,undefined4 *recordedArgs,double 
       matrixChangeBits = *(int *)(glContext + 0x50ac);
       if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
-        forwardedFloatArg1ThenCalleeResult = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall;
       }
       if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00062098;
       framebufferObject = *(int *)(glContext + 0x744c);

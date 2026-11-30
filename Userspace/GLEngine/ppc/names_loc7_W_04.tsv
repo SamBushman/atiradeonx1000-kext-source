@@ -1,0 +1,13 @@
+local	_gleCreateDrawArraysOrElementsVertexObject	param_2	drawVertexDescriptor	INFERRED	record read by this function: word 0 gets |=1, word 1 receives the created vertex array object, word 2 is copied to object+0x348, word 7 is the per-attribute stride, byte sizes of attributes 1..31 at +0x21.., attribute data from +0x40
+local	_gleCreateDrawArraysOrElementsVertexObject	uVar5	descriptorWord7ThenWord2	CONFIRMED	param_2[7] (stored as the attribute stride at attribRecord+0x24), then param_2[2] (stored to vertexArrayObject+0x348 and passed to _gleFlushPluginVertexArray)
+local	_gleFlushPolygonFunc	iVar2	vertexQwordCountThenRemaining	CONFIRMED	vertex size in qwords ((short)ctx+0x487c >> 3), counted down in the first copy loop and recomputed for the second
+local	_gleFlushPolygonFunc	iVar5	vertexBufferStartThenWriteCursor	CONFIRMED	ctx+0x4854 vertex buffer start (first vertex copy source), then ctx+0x4858 write cursor (last vertex = cursor-0x100)
+local	_gleFlushPolygonFunc	iVar6	copyIndex	CONFIRMED	index of the qword copy loops (first vertex copy, then last vertex copy)
+local	_gleFlushPolygonFunc	local_194	firstVertexCopyTailByte	INFERRED	stack byte just past firstVertexCopy[15] (an out-of-array part of the first-vertex copy buffer), cleared to 0 before _gleSubmitVertexCopy(firstVertexCopy); the matching write for the last vertex is *(cursor-0x84)=0
+local	_gleGenerateMipmap	piVar1	rendererFuncs	CONFIRMED	renderer function table (cursor-0x777c): slot +0x154 is called with the renderer context, the texture handle and 0x80
+local	_gleGenerateMipmap	puVar2	rendererContext	CONFIRMED	renderer context pointer (cursor-0x7a54), first argument of the renderer call
+local	_gleGenerateMipmap	puVar3	textureObjectThenRendererHandleCursor	CONFIRMED	texture object from _gleLookUpNonProxyTexture (read at +0x24 type flags, +0x60 base level), then advanced over its first words, the per-renderer texture handles
+local	_gleGenerateMipmap	uVar4	rendererTextureHandle	CONFIRMED	the per-renderer handle word read from the texture object, passed to the renderer call
+local	_gleGenerateMipmap	iVar5	faceCountThenRendererRecordCursor	CONFIRMED	6 for a cube map (type & 0xf == 0), else 1 (number of faces); then glContext+0x10000 advanced by 0x2e0 per renderer
+local	_gleGenerateMipmap	iVar6	faceIndexThenRendererIndex	CONFIRMED	face loop index passed to _gleGenMipmapsToLevel, then the renderer loop index
+local	_gleGenerateMipmap	iVar7	nextFaceIndex	CONFIRMED	faceIndex + 1, the loop continuation value

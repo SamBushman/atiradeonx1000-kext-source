@@ -257,131 +257,131 @@ int _gleBuildNormalTransformFuncAV_body(glContext)
 int _gleBuildNormalTransformFuncNO_body(glContext)
   int glContext;
 {
-  bool bVar1;
-  bool bVar2;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  undefined *puVar6;
+  bool normalizeDisabled;
+  bool needsMatrixLoadChunk;
+  uint instructionWordThenStoreOffset;
+  uint matrixIdThenSpillOffsetThenKeyCopyThenBranchWord;
+  int funcCacheElem;
+  undefined *pushInstructionsFunc;
   undefined *codeChunk;
-  uint uVar7;
-  uint uVar8;
-  uint uVar9;
-  int iVar10;
+  uint maskShiftCounterThenKeyMask;
+  uint componentIndexThenRegisterField;
+  uint componentIndex;
+  int elementRegisterThenCodeWordCount;
   int remaining;
   int chunkWordCount;
-  uint uVar11;
-  int *piVar12;
-  int *piVar13;
-  uint uVar14;
-  uint *puVar15;
-  uint uVar16;
-  uint *puVar17;
+  uint componentKeyMask;
+  int *funcCacheHead;
+  int *funcCacheElemThenElementRegisterCursor;
+  uint matrixKey;
+  uint *branchPatchWordPtr;
+  uint normalizeFlagThenLoopIndexThenOffsetThenRegisterField;
+  uint *codeWritePtr;
   uint *codeCursor;
   int remaining2;
-  int local_50 [13];
+  int elementRegisters [13];
   
   if (*(char *)(glContext + 0x4661) != '\0') {
     return (int *)PTR__gleTransformNormalBlend_00110a04;
   }
-  uVar4 = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x22c0);
-  piVar12 = *(int **)(glContext + 0x50a0);
-  uVar16 = (uint)*(byte *)(glContext + 0x280d);
-  *(uint *)(glContext + 0x509c) = uVar4;
-  uVar14 = uVar4 | 0x30303ff;
-  piVar13 = piVar12;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = (**(code **)PTR__gleGenerateMatrixIdentifier_00112060)(glContext,glContext + 0x22c0);
+  funcCacheHead = *(int **)(glContext + 0x50a0);
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = (uint)*(byte *)(glContext + 0x280d);
+  *(uint *)(glContext + 0x509c) = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord;
+  matrixKey = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord | 0x30303ff;
+  funcCacheElemThenElementRegisterCursor = funcCacheHead;
   do {
-    if (uVar14 == piVar13[2] && uVar16 == piVar13[3]) {
-      if (piVar13 != piVar12) {
-        _gleMoveFuncCacheElem(piVar12,piVar13);
-        *(int **)(glContext + 0x50a0) = piVar13;
+    if (matrixKey == funcCacheElemThenElementRegisterCursor[2] && normalizeFlagThenLoopIndexThenOffsetThenRegisterField == funcCacheElemThenElementRegisterCursor[3]) {
+      if (funcCacheElemThenElementRegisterCursor != funcCacheHead) {
+        _gleMoveFuncCacheElem(funcCacheHead,funcCacheElemThenElementRegisterCursor);
+        *(int **)(glContext + 0x50a0) = funcCacheElemThenElementRegisterCursor;
       }
-      return piVar13 + 8;
+      return funcCacheElemThenElementRegisterCursor + 8;
     }
-    piVar13 = (int *)*piVar13;
-  } while (piVar13 != piVar12);
-  iVar5 = _gleCreateFuncCacheElem(piVar13,0x50);
-  if (iVar5 == 0) {
+    funcCacheElemThenElementRegisterCursor = (int *)*funcCacheElemThenElementRegisterCursor;
+  } while (funcCacheElemThenElementRegisterCursor != funcCacheHead);
+  funcCacheElem = _gleCreateFuncCacheElem(funcCacheElemThenElementRegisterCursor,0x50);
+  if (funcCacheElem == 0) {
     return (int *)PTR__gleRTCNoop_00112058;
   }
-  *(uint *)(iVar5 + 8) = uVar14;
-  *(uint *)(iVar5 + 0xc) = uVar16;
+  *(uint *)(funcCacheElem + 8) = matrixKey;
+  *(uint *)(funcCacheElem + 0xc) = normalizeFlagThenLoopIndexThenOffsetThenRegisterField;
   if (*(short *)(glContext + 0x50a6) == *(short *)(glContext + 0x50a4)) {
-    _gleDeleteFuncCacheElem(*(undefined4 *)(iVar5 + 4));
+    _gleDeleteFuncCacheElem(*(undefined4 *)(funcCacheElem + 4));
   }
   else {
     *(short *)(glContext + 0x50a6) = *(short *)(glContext + 0x50a6) + 1;
   }
-  bVar1 = uVar16 == 0;
-  puVar17 = (uint *)(iVar5 + 0x20);
-  if (bVar1) {
-    if ((uVar4 & 0xfcfcfc00) == 0xbcecf800) goto LAB_000c5d58;
-    iVar10 = 6;
+  normalizeDisabled = normalizeFlagThenLoopIndexThenOffsetThenRegisterField == 0;
+  codeWritePtr = (uint *)(funcCacheElem + 0x20);
+  if (normalizeDisabled) {
+    if ((matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0xfcfcfc00) == 0xbcecf800) goto LAB_000c5d58;
+    elementRegisterThenCodeWordCount = 6;
   }
   else {
-    iVar10 = 10;
+    elementRegisterThenCodeWordCount = 10;
   }
-  if ((bVar1) || (uVar4 = 0xfffffff8, (*(uint *)PTR__gle_processor_0011204c & 1) != 0)) {
-    uVar4 = 0;
+  if ((normalizeDisabled) || (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0xfffffff8, (*(uint *)PTR__gle_processor_0011204c & 1) != 0)) {
+    matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0;
   }
-  bVar2 = false;
+  needsMatrixLoadChunk = false;
   remaining2 = 0xb;
-  uVar16 = 0;
-  piVar13 = local_50;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0;
+  funcCacheElemThenElementRegisterCursor = elementRegisters;
   do {
-    if ((uVar14 << ((uVar16 & 0x1f) << 1) & 0xc0000000) == 0) {
-      *piVar13 = iVar10;
-      bVar2 = true;
-      if (0xd < iVar10) {
-        uVar4 = uVar4 - 8;
-        *puVar17 = iVar10 << 0x15 | uVar4 & 0xffff | 0xd8010000;
-        puVar17 = puVar17 + 1;
+    if ((matrixKey << ((normalizeFlagThenLoopIndexThenOffsetThenRegisterField & 0x1f) << 1) & 0xc0000000) == 0) {
+      *funcCacheElemThenElementRegisterCursor = elementRegisterThenCodeWordCount;
+      needsMatrixLoadChunk = true;
+      if (0xd < elementRegisterThenCodeWordCount) {
+        matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord - 8;
+        *codeWritePtr = elementRegisterThenCodeWordCount << 0x15 | matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0xffff | 0xd8010000;
+        codeWritePtr = codeWritePtr + 1;
       }
-      iVar10 = iVar10 + 1;
+      elementRegisterThenCodeWordCount = elementRegisterThenCodeWordCount + 1;
     }
-    uVar16 = uVar16 + 1;
-    piVar13 = piVar13 + 1;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField + 1;
+    funcCacheElemThenElementRegisterCursor = funcCacheElemThenElementRegisterCursor + 1;
     remaining2 = remaining2 + -1;
   } while (remaining2 != 0);
-  if (bVar2) {
-    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixPtrRTC_10f4cc,puVar17);
-    puVar17 = puVar17 + chunkWordCount;
+  if (needsMatrixLoadChunk) {
+    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadMatrixPtrRTC_10f4cc,codeWritePtr);
+    codeWritePtr = codeWritePtr + chunkWordCount;
   }
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadCounterRTC_10f4e0,puVar17);
-  codeCursor = puVar17 + chunkWordCount;
-  uVar16 = 0;
-  uVar4 = 0;
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleLoadCounterRTC_10f4e0,codeWritePtr);
+  codeCursor = codeWritePtr + chunkWordCount;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0;
   remaining = 0xb;
   do {
-    if ((uVar14 << (uVar4 & 0x3f) & 0xc0000000) == 0) {
-      *codeCursor = *(int *)((int)local_50 + uVar16) << 0x15 | uVar16 & 0xffff | 0xc0060000;
+    if ((matrixKey << (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0x3f) & 0xc0000000) == 0) {
+      *codeCursor = *(int *)((int)elementRegisters + normalizeFlagThenLoopIndexThenOffsetThenRegisterField) << 0x15 | normalizeFlagThenLoopIndexThenOffsetThenRegisterField & 0xffff | 0xc0060000;
       codeCursor = codeCursor + 1;
     }
-    uVar4 = uVar4 + 2;
-    uVar16 = uVar16 + 4;
+    matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord + 2;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField + 4;
     remaining = remaining + -1;
   } while (remaining != 0);
   remaining = 3;
-  uVar4 = 0;
-  uVar8 = 2;
-  uVar16 = 0xa00000;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0;
+  componentIndexThenRegisterField = 2;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0xa00000;
   do {
-    if ((uVar14 << ((uVar8 & 0x1f) << 1) & 0xc0c0c0c0) == 0xc0c0c0c0) {
-      if (uVar4 == 0) {
-        uVar3 = uVar16 | 0xc0030020;
-        uVar4 = uVar8;
+    if ((matrixKey << ((componentIndexThenRegisterField & 0x1f) << 1) & 0xc0c0c0c0) == 0xc0c0c0c0) {
+      if (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord == 0) {
+        instructionWordThenStoreOffset = normalizeFlagThenLoopIndexThenOffsetThenRegisterField | 0xc0030020;
+        matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = componentIndexThenRegisterField;
       }
       else {
-        uVar3 = uVar16 | (uVar4 + 3) * 0x800 | 0xfc000090;
+        instructionWordThenStoreOffset = normalizeFlagThenLoopIndexThenOffsetThenRegisterField | (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord + 3) * 0x800 | 0xfc000090;
       }
-      *codeCursor = uVar3;
+      *codeCursor = instructionWordThenStoreOffset;
       codeCursor = codeCursor + 1;
     }
-    uVar8 = uVar8 - 1;
-    uVar16 = uVar16 - 0x200000;
+    componentIndexThenRegisterField = componentIndexThenRegisterField - 1;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField - 0x200000;
     remaining = remaining + -1;
   } while (remaining != 0);
-  if (!bVar1) {
+  if (!normalizeDisabled) {
     if ((*(uint *)PTR__gle_processor_0011204c & 1) == 0) {
       codeChunk = &_gleNormalizeInitNORTC;
     }
@@ -392,93 +392,93 @@ int _gleBuildNormalTransformFuncNO_body(glContext)
     codeCursor = codeCursor + chunkWordCount;
   }
   remaining = 3;
-  uVar9 = 2;
-  uVar3 = 0x48;
-  uVar16 = 0x48;
-  uVar8 = 0xa00000;
-  uVar7 = 0x14;
-  uVar4 = uVar14;
-  puVar17 = codeCursor;
+  componentIndex = 2;
+  instructionWordThenStoreOffset = 0x48;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0x48;
+  componentIndexThenRegisterField = 0xa00000;
+  maskShiftCounterThenKeyMask = 0x14;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixKey;
+  codeWritePtr = codeCursor;
   do {
-    uVar11 = 0xc0c0c0c0 >> ((uVar9 & 0x1f) << 1);
-    if (!bVar1) {
-      uVar11 = uVar11 | 0xff000000U >> ((uVar9 & 7) << 3);
+    componentKeyMask = 0xc0c0c0c0 >> ((componentIndex & 0x1f) << 1);
+    if (!normalizeDisabled) {
+      componentKeyMask = componentKeyMask | 0xff000000U >> ((componentIndex & 7) << 3);
     }
-    if (((uVar4 & uVar11) == (uVar11 & ~(0x40000000 >> (uVar7 & 0x3f)))) &&
-       (uVar4 = uVar4 | uVar11, !bVar1)) {
-      *puVar17 = uVar8 | uVar16 & 0xffff | 0xc0040000;
-      puVar17 = puVar17 + 1;
+    if (((matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & componentKeyMask) == (componentKeyMask & ~(0x40000000 >> (maskShiftCounterThenKeyMask & 0x3f)))) &&
+       (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord | componentKeyMask, !normalizeDisabled)) {
+      *codeWritePtr = componentIndexThenRegisterField | normalizeFlagThenLoopIndexThenOffsetThenRegisterField & 0xffff | 0xc0040000;
+      codeWritePtr = codeWritePtr + 1;
     }
-    uVar11 = 0xff000000 >> ((uVar9 & 7) << 3);
-    if ((uVar4 & uVar11) != uVar11) {
-      *puVar17 = uVar9 << 0x15 | uVar3 & 0xffff | 0xc0040000;
-      puVar17 = puVar17 + 1;
+    componentKeyMask = 0xff000000 >> ((componentIndex & 7) << 3);
+    if ((matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & componentKeyMask) != componentKeyMask) {
+      *codeWritePtr = componentIndex << 0x15 | instructionWordThenStoreOffset & 0xffff | 0xc0040000;
+      codeWritePtr = codeWritePtr + 1;
     }
-    uVar9 = uVar9 - 1;
-    uVar7 = uVar7 - 10;
-    uVar8 = uVar8 - 0x200000;
-    uVar16 = uVar16 - 4;
-    uVar3 = uVar3 - 4;
+    componentIndex = componentIndex - 1;
+    maskShiftCounterThenKeyMask = maskShiftCounterThenKeyMask - 10;
+    componentIndexThenRegisterField = componentIndexThenRegisterField - 0x200000;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField - 4;
+    instructionWordThenStoreOffset = instructionWordThenStoreOffset - 4;
     remaining = remaining + -1;
   } while (remaining != 0);
-  puVar17 = (uint *)_gleEmitTransformInstructions(puVar17,uVar4,local_50,0,3,0);
-  if (!bVar1) {
+  codeWritePtr = (uint *)_gleEmitTransformInstructions(codeWritePtr,matrixIdThenSpillOffsetThenKeyCopyThenBranchWord,elementRegisters,0,3,0);
+  if (!normalizeDisabled) {
     if ((*(uint *)PTR__gle_processor_0011204c & 1) == 0) {
       codeChunk = &_gleNormalizeNORTC;
     }
     else {
       codeChunk = &_gleNormalizeGRRTC;
     }
-    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(codeChunk,puVar17);
-    puVar17 = puVar17 + chunkWordCount;
+    chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(codeChunk,codeWritePtr);
+    codeWritePtr = codeWritePtr + chunkWordCount;
   }
   remaining = 3;
-  uVar8 = 2;
-  uVar16 = 0x48;
-  uVar3 = 0xa00000;
-  uVar4 = 0x14;
+  componentIndexThenRegisterField = 2;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0x48;
+  instructionWordThenStoreOffset = 0xa00000;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0x14;
   do {
-    uVar7 = 0xc0c0c0c0 >> ((uVar8 & 0x1f) << 1);
-    if ((!bVar1) || ((uVar14 & uVar7) != (uVar7 & ~(0x40000000 >> (uVar4 & 0x3f))))) {
-      *puVar17 = uVar3 | uVar16 & 0xffff | 0xd0040000;
-      puVar17 = puVar17 + 1;
+    maskShiftCounterThenKeyMask = 0xc0c0c0c0 >> ((componentIndexThenRegisterField & 0x1f) << 1);
+    if ((!normalizeDisabled) || ((matrixKey & maskShiftCounterThenKeyMask) != (maskShiftCounterThenKeyMask & ~(0x40000000 >> (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0x3f))))) {
+      *codeWritePtr = instructionWordThenStoreOffset | normalizeFlagThenLoopIndexThenOffsetThenRegisterField & 0xffff | 0xd0040000;
+      codeWritePtr = codeWritePtr + 1;
     }
-    uVar8 = uVar8 - 1;
-    uVar4 = uVar4 - 10;
-    uVar3 = uVar3 - 0x200000;
-    uVar16 = uVar16 - 4;
+    componentIndexThenRegisterField = componentIndexThenRegisterField - 1;
+    matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord - 10;
+    instructionWordThenStoreOffset = instructionWordThenStoreOffset - 0x200000;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField - 4;
     remaining = remaining + -1;
   } while (remaining != 0);
-  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleEndLoopRTC_10f4d4,puVar17);
-  puVar17 = puVar17 + chunkWordCount;
-  puVar15 = puVar17 + -1;
-  if ((bVar1) || (uVar4 = 0xfffffff8, (*(uint *)PTR__gle_processor_0011204c & 1) != 0)) {
-    uVar4 = 0;
+  chunkWordCount = ((int (*)())_gleRTCAddAChunk_c5280)(&_gleEndLoopRTC_10f4d4,codeWritePtr);
+  codeWritePtr = codeWritePtr + chunkWordCount;
+  branchPatchWordPtr = codeWritePtr + -1;
+  if ((normalizeDisabled) || (matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0xfffffff8, (*(uint *)PTR__gle_processor_0011204c & 1) != 0)) {
+    matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = 0;
   }
-  uVar16 = 0;
+  normalizeFlagThenLoopIndexThenOffsetThenRegisterField = 0;
   remaining = 0xb;
-  piVar13 = local_50;
+  funcCacheElemThenElementRegisterCursor = elementRegisters;
   do {
-    if (((uVar14 << ((uVar16 & 0x1f) << 1) & 0xc0000000) == 0) && (0xd < *piVar13)) {
-      uVar4 = uVar4 - 8;
-      *puVar17 = *piVar13 << 0x15 | uVar4 & 0xffff | 0xc8010000;
-      puVar17 = puVar17 + 1;
+    if (((matrixKey << ((normalizeFlagThenLoopIndexThenOffsetThenRegisterField & 0x1f) << 1) & 0xc0000000) == 0) && (0xd < *funcCacheElemThenElementRegisterCursor)) {
+      matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord - 8;
+      *codeWritePtr = *funcCacheElemThenElementRegisterCursor << 0x15 | matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0xffff | 0xc8010000;
+      codeWritePtr = codeWritePtr + 1;
     }
-    uVar16 = uVar16 + 1;
-    piVar13 = piVar13 + 1;
+    normalizeFlagThenLoopIndexThenOffsetThenRegisterField = normalizeFlagThenLoopIndexThenOffsetThenRegisterField + 1;
+    funcCacheElemThenElementRegisterCursor = funcCacheElemThenElementRegisterCursor + 1;
     remaining = remaining + -1;
   } while (remaining != 0);
-  uVar4 = ((int (*)())_gleRTCBuildABranch_c5274)(*puVar15,(int)codeCursor - (int)puVar15 >> 2);
-  *puVar15 = uVar4;
+  matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = ((int (*)())_gleRTCBuildABranch_c5274)(*branchPatchWordPtr,(int)codeCursor - (int)branchPatchWordPtr >> 2);
+  *branchPatchWordPtr = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord;
 LAB_000c5d58:
-  iVar10 = (int)puVar17 + (-0x1c - iVar5) >> 2;
-  *puVar17 = 0x4e800020;
-  if (iVar10 < 0x51) {
-    iVar5 = _gleShrinkFuncCacheElem(iVar5,iVar10);
-    puVar6 = PTR__glePushInstructions_00112054;
-    *(int *)(glContext + 0x50a0) = iVar5;
-    (**(code **)puVar6)(iVar10,(int *)(iVar5 + 0x20));
-    return (int *)(iVar5 + 0x20);
+  elementRegisterThenCodeWordCount = (int)codeWritePtr + (-0x1c - funcCacheElem) >> 2;
+  *codeWritePtr = 0x4e800020;
+  if (elementRegisterThenCodeWordCount < 0x51) {
+    funcCacheElem = _gleShrinkFuncCacheElem(funcCacheElem,elementRegisterThenCodeWordCount);
+    pushInstructionsFunc = PTR__glePushInstructions_00112054;
+    *(int *)(glContext + 0x50a0) = funcCacheElem;
+    (**(code **)pushInstructionsFunc)(elementRegisterThenCodeWordCount,(int *)(funcCacheElem + 0x20));
+    return (int *)(funcCacheElem + 0x20);
   }
                     
   _exit(1);
@@ -3065,102 +3065,102 @@ void _gleDrawPixelsFastLoadColorTables(glContext, pixelProcessRecord)
 }
 
 /* _CopySourceSubImageToTexture @ 0xc97a4 (568 bytes) */
-void _CopySourceSubImageToTexture(int glContext,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,int param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,undefined4 param_10,undefined4 param_11,undefined4 param_12,int param_13,int param_14,undefined4 unusedArg15,undefined4 unusedArg16,undefined4 unusedArg17,undefined4 unusedArg18,int param_19,undefined4 param_20,float floatArg1,float floatArg2,double unusedFloatArg3,float fparam_4)
+void _CopySourceSubImageToTexture(int glContext,undefined4 srcWidth,undefined4 srcHeight,undefined4 srcFormat,undefined4 srcType,int srcPixels,undefined4 copyWidth,undefined4 copyHeight,undefined4 dstRowBytes,undefined4 dstFormat,undefined4 dstType,undefined4 dstPixels,int srcXOffset,int srcYOffset,undefined4 unusedArg15,undefined4 unusedArg16,undefined4 unusedArg17,undefined4 unusedArg18,int pixelTransferState,undefined4 loadColorTablesFlag,float floatArg1,float floatArg2,double unusedFloatArg3,float zoomYSignThenScaledZoomY)
 {
-  undefined1 *puVar1;
-  undefined1 *puVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  undefined4 uVar6;
+  undefined1 *dstConvertDescPtrA;
+  undefined1 *dstConvertDescPtrB;
+  int pixelTransferStateCopy;
+  int srcYByteOffset;
+  int *packStartOffsetPtr;
+  undefined4 savedZoomX;
   float doubleZero;
-  float dVar8;
-  int local_e0;
-  int local_dc;
-  undefined1 auStack_d8 [4];
-  undefined1 auStack_d4 [4];
-  undefined4 local_d0;
-  undefined4 local_cc;
-  undefined1 auStack_c8 [4];
-  undefined1 auStack_c4 [4];
-  undefined4 local_c0;
-  uint local_bc;
-  uint local_b8;
-  undefined4 local_b4;
-  undefined4 local_b0;
-  float local_ac;
-  float local_a8;
-  undefined1 local_74;
-  int local_70;
-  undefined1 auStack_6c [4];
-  undefined1 auStack_68 [4];
-  undefined1 auStack_64 [4];
-  int local_60;
-  int local_5c [3];
-  undefined4 local_50;
+  float zoomY;
+  int srcImagePtr;
+  int srcRowBytes;
+  undefined1 srcConvertDescA [4];
+  undefined1 srcConvertDescB [4];
+  undefined4 dstImagePtr;
+  undefined4 descriptorDstRowBytes;
+  undefined1 dstConvertDescA [4];
+  undefined1 dstConvertDescB [4];
+  undefined4 unitCount;
+  uint copyFlags;
+  uint pixelOpFlags;
+  undefined4 imageWidth;
+  undefined4 imageHeight;
+  float descriptorFloatA;
+  float descriptorFloatB;
+  undefined1 descriptorByte6c;
+  int packRowBytes;
+  undefined1 packRowPadding [4];
+  undefined1 packImageBytes [4];
+  undefined1 packImagePadding [4];
+  int packPixelBytes;
+  int packStartOffsetWords [3];
+  undefined4 descriptorFloat90One;
   
-  piVar5 = local_5c;
-  iVar3 = param_19;
+  packStartOffsetPtr = packStartOffsetWords;
+  pixelTransferStateCopy = pixelTransferState;
   _glePixelPackSettings
-            (glContext,param_4,param_5,param_2,param_3,param_19,&local_60,piVar5,&local_70,auStack_6c,
-             auStack_68,auStack_64);
-  iVar4 = param_14 * local_70;
-  local_dc = local_70;
-  local_e0 = param_13 * local_60 + iVar4 + param_6 + local_5c[0];
-  _glgConvertType(param_4,param_5,auStack_d8,auStack_d4,param_3,iVar3,iVar4,piVar5);
-  puVar1 = auStack_c8;
-  puVar2 = auStack_c4;
-  local_d0 = param_12;
-  local_cc = param_9;
-  _glgConvertType(param_10,param_11,puVar1,puVar2,param_3,iVar3,iVar4,piVar5);
-  dVar8 = (double)*(float *)(glContext + 0x31ac);
-  local_c0 = 2;
-  local_bc = 0;
-  if ((DOUBLE_00108dc8 < (double)dVar8) && ((double)dVar8 < DOUBLE_00108d68)) {
-    local_b8 = 0x6ffff;
+            (glContext,srcFormat,srcType,srcWidth,srcHeight,pixelTransferState,&packPixelBytes,packStartOffsetPtr,&packRowBytes,packRowPadding,
+             packImageBytes,packImagePadding);
+  srcYByteOffset = srcYOffset * packRowBytes;
+  srcRowBytes = packRowBytes;
+  srcImagePtr = srcXOffset * packPixelBytes + srcYByteOffset + srcPixels + packStartOffsetWords[0];
+  _glgConvertType(srcFormat,srcType,srcConvertDescA,srcConvertDescB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
+  dstConvertDescPtrA = dstConvertDescA;
+  dstConvertDescPtrB = dstConvertDescB;
+  dstImagePtr = dstPixels;
+  descriptorDstRowBytes = dstRowBytes;
+  _glgConvertType(dstFormat,dstType,dstConvertDescPtrA,dstConvertDescPtrB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
+  zoomY = (double)*(float *)(glContext + 0x31ac);
+  unitCount = 2;
+  copyFlags = 0;
+  if ((DOUBLE_00108dc8 < (double)zoomY) && ((double)zoomY < DOUBLE_00108d68)) {
+    pixelOpFlags = 0x6ffff;
   }
   else {
-    local_b8 = 0x6efff;
+    pixelOpFlags = 0x6efff;
   }
-  if ((char)param_20 != '\0') {
-    local_b8 = local_b8 | 0x10000;
-    ((void (*)())_gleDrawPixelsFastLoadColorTables)(glContext,&local_e0);
-    dVar8 = (double)*(float *)(glContext + 0x31ac);
+  if ((char)loadColorTablesFlag != '\0') {
+    pixelOpFlags = pixelOpFlags | 0x10000;
+    ((void (*)())_gleDrawPixelsFastLoadColorTables)(glContext,&srcImagePtr);
+    zoomY = (double)*(float *)(glContext + 0x31ac);
   }
-  local_ac = (float)floatArg1;
-  local_74 = 1;
-  local_a8 = (float)floatArg2;
-  if (param_19 != 0) {
-    if (*(char *)(param_19 + 0x18) != '\0') {
-      local_bc = local_bc | 1;
+  descriptorFloatA = (float)floatArg1;
+  descriptorByte6c = 1;
+  descriptorFloatB = (float)floatArg2;
+  if (pixelTransferState != 0) {
+    if (*(char *)(pixelTransferState + 0x18) != '\0') {
+      copyFlags = copyFlags | 1;
     }
-    if (*(char *)(param_19 + 0x19) != '\0') {
-      local_bc = local_bc | 4;
+    if (*(char *)(pixelTransferState + 0x19) != '\0') {
+      copyFlags = copyFlags | 4;
     }
   }
   doubleZero = (double)FLOAT_00108e50;
-  uVar6 = *(undefined4 *)(glContext + 0x31a8);
+  savedZoomX = *(undefined4 *)(glContext + 0x31a8);
   *(undefined4 *)(glContext + 0x31a8) = 0x3f800000;
-  if ((double)dVar8 < (double)doubleZero) {
-    if ((double)dVar8 < (double)FLOAT_00108e58) goto LAB_000c99b8;
+  if ((double)zoomY < (double)doubleZero) {
+    if ((double)zoomY < (double)FLOAT_00108e58) goto LAB_000c99b8;
   }
   else {
-    local_50 = 0x3f800000;
-    if (1.0 < (double)dVar8) goto LAB_000c99b8;
+    descriptorFloat90One = 0x3f800000;
+    if (1.0 < (double)zoomY) goto LAB_000c99b8;
   }
-  if ((double)dVar8 < (double)FLOAT_00108e50) {
-    fparam_4 = (double)(fparam_4 * -dVar8);
+  if ((double)zoomY < (double)FLOAT_00108e50) {
+    zoomYSignThenScaledZoomY = (double)(zoomYSignThenScaledZoomY * -zoomY);
   }
   else {
-    fparam_4 = (double)(fparam_4 * dVar8);
+    zoomYSignThenScaledZoomY = (double)(zoomYSignThenScaledZoomY * zoomY);
   }
 LAB_000c99b8:
-  *(float *)(glContext + 0x31ac) = (float)fparam_4;
-  local_b4 = param_7;
-  local_b0 = param_8;
-  _glgProcessPixels(glContext + 0x31a8,&local_e0,puVar1,puVar2,param_3,iVar3,iVar4,piVar5);
-  *(float *)(glContext + 0x31ac) = (float)(double)dVar8;
-  *(undefined4 *)(glContext + 0x31a8) = uVar6;
+  *(float *)(glContext + 0x31ac) = (float)zoomYSignThenScaledZoomY;
+  imageWidth = copyWidth;
+  imageHeight = copyHeight;
+  _glgProcessPixels(glContext + 0x31a8,&srcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
+  *(float *)(glContext + 0x31ac) = (float)(double)zoomY;
+  *(undefined4 *)(glContext + 0x31a8) = savedZoomX;
   return;
 }
 

@@ -773,7 +773,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
   undefined4 maxUniformNameLength;
   undefined4 numActiveUniforms;
   undefined4 errorLogLength;
-  undefined4 *puVar5;
+  undefined4 *rendererContext;
   undefined4 *linkInfoRecord;
   undefined4 *zeroCursor;
   int attachedShader;
@@ -792,7 +792,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
   char *stageRecordForInfo;
   undefined1 linkSucceeded;
   undefined4 emulatorProgram;
-  int *piVar13;
+  int *rendererFuncs;
   int *attachedShaderCursor;
   int stageIndex;
   int unitIndex;
@@ -807,7 +807,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
   int *stageRecordSlots;
   char *shaderString;
   undefined1 *stageRecord;
-  int iVar18;
+  int streamManagerThenAttachedShaderIndex;
   int fragmentLocalParamCount;
   int unitRecord;
   int shaderStringLength;
@@ -820,19 +820,19 @@ void _glLinkProgramARB_Exec(glContext, programObj)
   int attachedShaderCount;
   int linkInfoOld;
   int clearCount;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
-  double extraout_f1_02;
-  double extraout_f1_03;
-  double fparam_1;
-  double in_f2;
-  double in_f3;
-  double in_f4;
-  double in_f5;
-  double in_f6;
-  double in_f7;
-  double in_f8;
+  double f1AfterCall;
+  double f1AfterCall1;
+  double f1AfterCall2;
+  double f1AfterCall3;
+  double f1AfterCall4;
+  double forwardedFloatArg1ThenCalleeResult;
+  double incomingFpr2;
+  double incomingFpr3;
+  double incomingFpr4;
+  double incomingFpr5;
+  double incomingFpr6;
+  double incomingFpr7;
+  double incomingFpr8;
   int streamLength [2];
   int stageShaders [2];
   undefined1 activeNameLength [4];
@@ -967,7 +967,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
           *(undefined4 *)(sharedStateThenProgramObj + 0x18) = 0;
         }
         ((int (*)())_evaluateImageUnits)(glContext,sharedStateThenProgramObj);
-        fparam_1 = extraout_f1_03;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall4;
       }
       else {
         loopIndex = 0;
@@ -1063,15 +1063,15 @@ void _glLinkProgramARB_Exec(glContext, programObj)
           else {
             stageRecord = (undefined1 *)*stageRecordSlots;
           }
-          iVar18 = _ShGetPPStreamManager(*(undefined4 *)(sharedStateThenProgramObj + 0x40),isFragmentStage);
-          if (iVar18 != 0) {
-            _PPStreamGetStream(iVar18,0,streamLength);
+          streamManagerThenAttachedShaderIndex = _ShGetPPStreamManager(*(undefined4 *)(sharedStateThenProgramObj + 0x40),isFragmentStage);
+          if (streamManagerThenAttachedShaderIndex != 0) {
+            _PPStreamGetStream(streamManagerThenAttachedShaderIndex,0,streamLength);
             if (streamLength[0] != 0) {
               streamBuffer = _gleVecAlloc(streamLength[0] << 3);
               *(undefined4 *)(stageRecord + 0x508) = streamBuffer;
-              _PPStreamGetStream(iVar18,streamBuffer,streamLength);
+              _PPStreamGetStream(streamManagerThenAttachedShaderIndex,streamBuffer,streamLength);
               if ((*(int *)(stageRecord + 0x508) != 0) && (*stageRecord = 1, !isFragmentStage)) {
-                streamCopy = _PPStreamDuplicate(iVar18);
+                streamCopy = _PPStreamDuplicate(streamManagerThenAttachedShaderIndex);
                 _glpPPShaderLinearizeStreamMgr(streamCopy,0xf9);
                 emulatorProgram = _PPEmulatorProgramCreate();
                 *(undefined4 *)(stageRecord + 0x4dc) = emulatorProgram;
@@ -1090,7 +1090,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
           stageShaders[1] = 0;
           attachedCountCopy = *(int *)(sharedStateThenProgramObj + 0x48);
           attachmentsValid = attachedCountCopy < 3;
-          iVar18 = 0;
+          streamManagerThenAttachedShaderIndex = 0;
           if (attachedCountCopy < 1) {
 LAB_0008879c:
             if (attachmentsValid) {
@@ -1184,14 +1184,14 @@ LAB_0008879c:
           else if (attachmentsValid) {
             attachmentsValid = true;
             do {
-              attachedShader = *(int *)(iVar18 * 4 + *(int *)(sharedStateThenProgramObj + 0x44));
+              attachedShader = *(int *)(streamManagerThenAttachedShaderIndex * 4 + *(int *)(sharedStateThenProgramObj + 0x44));
               if (attachedShader != 0) {
                 if ((stageShaders[0] == 0) && (*(int *)(attachedShader + 0x20) == 0x8b31)) {
                   stageShaders[0] = attachedShader;
                 }
                 else {
                   if ((stageShaders[1] != 0) ||
-                     (attachedShader = *(int *)(iVar18 * 4 + *(int *)(sharedStateThenProgramObj + 0x44)),
+                     (attachedShader = *(int *)(streamManagerThenAttachedShaderIndex * 4 + *(int *)(sharedStateThenProgramObj + 0x44)),
                      *(code **)(attachedShader + 0x20) != (code *)0x8b30)) {
                     attachmentsValid = false;
                     goto LAB_00088784;
@@ -1201,34 +1201,34 @@ LAB_0008879c:
                 attachedCountCopy = *(int *)(sharedStateThenProgramObj + 0x48);
               }
 LAB_00088784:
-              iVar18 = iVar18 + 1;
-              if (attachedCountCopy <= iVar18) goto LAB_0008879c;
+              streamManagerThenAttachedShaderIndex = streamManagerThenAttachedShaderIndex + 1;
+              if (attachedCountCopy <= streamManagerThenAttachedShaderIndex) goto LAB_0008879c;
             } while (attachmentsValid);
           }
         }
         infoLogThenLength = _ShGetInfoLog(*(undefined4 *)(sharedStateThenProgramObj + 0x40));
         infoLogThenLength = _strlen(infoLogThenLength);
         *(undefined4 *)(sharedStateThenProgramObj + 0x1c) = infoLogThenLength;
-        fparam_1 = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall;
         if (*(int *)(sharedStateThenProgramObj + 0x18) != 0) {
           _free(*(int *)(sharedStateThenProgramObj + 0x18));
-          fparam_1 = extraout_f1_00;
+          forwardedFloatArg1ThenCalleeResult = f1AfterCall1;
         }
         *(undefined4 *)(sharedStateThenProgramObj + 0x18) = 0;
         if (*(int *)(sharedStateThenProgramObj + 0x1c) != 0) {
           infoLogBuffer = _malloc(*(int *)(sharedStateThenProgramObj + 0x1c) + 1);
           *(int *)(sharedStateThenProgramObj + 0x18) = infoLogBuffer;
-          fparam_1 = extraout_f1_01;
+          forwardedFloatArg1ThenCalleeResult = f1AfterCall2;
           if (infoLogBuffer != 0) {
             infoLogText = (char *)_ShGetInfoLog(*(undefined4 *)(sharedStateThenProgramObj + 0x40));
             _strncpy(*(char **)(sharedStateThenProgramObj + 0x18),infoLogText,*(size_t *)(sharedStateThenProgramObj + 0x1c));
-            fparam_1 = extraout_f1_02;
+            forwardedFloatArg1ThenCalleeResult = f1AfterCall3;
           }
         }
       }
       if (*(int *)(glContext + 0x5430) == sharedStateThenProgramObj) {
         ((void (*)())_updateShaderState)(glContext,stageRecordSlots,(uint)*(byte *)(glContext + 0x759c),(uint)vertexStageHadProgramByte,(uint)fragmentStageHadProgramByte
-                           ,fparam_1,in_f2,in_f3,in_f4,in_f5,in_f6,in_f7,in_f8);
+                           ,forwardedFloatArg1ThenCalleeResult,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
       }
       unitIndex = 0;
       if (*(char *)(glContext + 0x85a4) != '\0') {
@@ -1238,11 +1238,11 @@ LAB_00088784:
           unitIndex = unitIndex + 1;
           (**(code **)(*(int *)(unitRecord + 0x2e4) + 0x194))
                     (*(undefined4 *)(unitRecord + 0xc),*(undefined4 *)(perUnitByteOffset + *stageRecordSlots + 0x4e4),1);
-          piVar13 = (int *)(unitRecord + 0x2e4);
-          puVar5 = (undefined4 *)(unitRecord + 0xc);
+          rendererFuncs = (int *)(unitRecord + 0x2e4);
+          rendererContext = (undefined4 *)(unitRecord + 0xc);
           unitRecord = unitRecord + 0x2e0;
-          (**(code **)(*piVar13 + 0x194))
-                    (*puVar5,*(undefined4 *)(perUnitByteOffset + *(int *)(sharedStateThenProgramObj + 0x24) + 0x4e4),1);
+          (**(code **)(*rendererFuncs + 0x194))
+                    (*rendererContext,*(undefined4 *)(perUnitByteOffset + *(int *)(sharedStateThenProgramObj + 0x24) + 0x4e4),1);
         } while (unitIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
       }
 LAB_00088b38:

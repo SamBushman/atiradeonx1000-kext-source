@@ -42,7 +42,7 @@ void _glReadBuffer_Exec(glContext, mode)
   int glContext;
   uint mode;
 {
-  bool bVar1;
+  bool readBufferTestResult;
   undefined4 glErrorCode;
   int readFramebuffer;
   
@@ -61,14 +61,14 @@ LAB_00045ae8:
     else {
       if (mode < 0x402) {
         if (mode != 0) {
-          bVar1 = mode == 0x400;
+          readBufferTestResult = mode == 0x400;
 LAB_00045aa4:
-          if (!bVar1) goto LAB_00045b44;
+          if (!readBufferTestResult) goto LAB_00045b44;
           goto LAB_00045abc;
         }
 LAB_00045b78:
         readFramebuffer = *(int *)(glContext + 0x744c);
-        bVar1 = readFramebuffer == 0;
+        readBufferTestResult = readFramebuffer == 0;
       }
       else {
         if (mode == 0x402) goto LAB_00045acc;
@@ -77,9 +77,9 @@ LAB_00045b78:
         goto LAB_00045bb4;
 LAB_00045b10:
         readFramebuffer = 0;
-        bVar1 = *(char *)(*(int *)(glContext + 0x468c) + 0x26) == '\0';
+        readBufferTestResult = *(char *)(*(int *)(glContext + 0x468c) + 0x26) == '\0';
       }
-      if (!bVar1) {
+      if (!readBufferTestResult) {
 LAB_00045b84:
         if (readFramebuffer == 0) {
           *(short *)(glContext + 0x3118) = (short)mode;
@@ -97,7 +97,7 @@ LAB_00045b84:
     if (mode == 0x407) goto LAB_00045ae8;
     if (mode < 0x408) {
       if (mode != 0x405) {
-        bVar1 = mode == 0x406;
+        readBufferTestResult = mode == 0x406;
         goto LAB_00045aa4;
       }
 LAB_00045acc:
@@ -5207,7 +5207,7 @@ void _glGetDoublev_Exec(glContext, pname, params)
   int remaining;
   int loopIndex;
   undefined8 copiedValue;
-  undefined1 auStack_b0 [16];
+  undefined1 stateFlagBytes [16];
   uint stateValues [32];
   undefined4 intToDoubleHigh;
   uint intToDoubleLow;
@@ -5215,7 +5215,7 @@ void _glGetDoublev_Exec(glContext, pname, params)
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     cursor = stateValues;
-    remaining = _gleGetState(glContext,pname,cursor,valueType,auStack_b0);
+    remaining = _gleGetState(glContext,pname,cursor,valueType,stateFlagBytes);
     intToDoubleMagic = DOUBLE_00108d58;
     if (remaining == 0) {
       if (*(int *)(glContext + 0x7574) != 0) {
@@ -6853,74 +6853,74 @@ LAB_0004ec20:
 }
 
 /* _gleDrawArraysOrElements_Core @ 0x4ec78 (532 bytes) */
-void _gleDrawArraysOrElements_Core(glContext, mode, startIndex, count, param_5, param_6, forwardedArg7, vertexArrayFunc)
+void _gleDrawArraysOrElements_Core(glContext, mode, startIndex, count, primitiveFlagsWord, vertexArrayStateBit18, forwardedArg7, vertexArrayFunc)
   int glContext;
   int mode;
   int startIndex;
   int count;
-  undefined4 param_5;
-  int param_6;
+  undefined4 primitiveFlagsWord;
+  int vertexArrayStateBit18;
   undefined4 forwardedArg7;
   code *vertexArrayFunc;
 {
-  uint uVar1;
+  uint firstFaceThenEmitResult;
   uint emitEnd;
   short glContextShort487c;
-  code *pcVar4;
+  code *perModeSetupFunc;
   int endIndex;
   int elementIndex;
-  uint uVar7;
+  uint lastFaceThenDesiredEnd;
   uint desiredEnd;
   uint bufferLimit;
-  uint uVar10;
+  uint vertexWriteCursorThenFaceIndex;
   uint nextFace;
   
-  pcVar4 = *(code **)(mode * 4 + glContext + 0x49e0);
+  perModeSetupFunc = *(code **)(mode * 4 + glContext + 0x49e0);
   *(short *)(glContext + 0x4a10) = (short)mode;
   endIndex = count + startIndex;
-  (*pcVar4)(glContext,mode,startIndex,count,param_5,param_6,forwardedArg7,vertexArrayFunc);
-  *(undefined4 *)(glContext + 0x486c) = param_5;
-  if ((((*(char *)(glContext + 0x7580) == '\0') && (param_6 != 0)) &&
+  (*perModeSetupFunc)(glContext,mode,startIndex,count,primitiveFlagsWord,vertexArrayStateBit18,forwardedArg7,vertexArrayFunc);
+  *(undefined4 *)(glContext + 0x486c) = primitiveFlagsWord;
+  if ((((*(char *)(glContext + 0x7580) == '\0') && (vertexArrayStateBit18 != 0)) &&
       (*(char *)(glContext + 0x4664) == '\0')) &&
      ((*(char *)(glContext + 0x30aa) != '\0' && (*(char *)(glContext + 0x30ab) != '\0')))) {
     if (*(short *)(glContext + 0x30a4) == 0x404) {
-      uVar7 = 0;
-      uVar1 = 0;
+      lastFaceThenDesiredEnd = 0;
+      firstFaceThenEmitResult = 0;
     }
     else if (*(short *)(glContext + 0x30a4) == 0x405) {
-      uVar7 = 1;
-      uVar1 = 1;
+      lastFaceThenDesiredEnd = 1;
+      firstFaceThenEmitResult = 1;
     }
     else {
-      uVar1 = 0;
-      uVar7 = 1;
+      firstFaceThenEmitResult = 0;
+      lastFaceThenDesiredEnd = 1;
     }
     while( true ) {
       glContextShort487c = *(short *)(glContext + 0x487c);
-      uVar10 = *(uint *)(glContext + 0x4858);
-      desiredEnd = uVar10 + (endIndex - startIndex) * (int)glContextShort487c;
+      vertexWriteCursorThenFaceIndex = *(uint *)(glContext + 0x4858);
+      desiredEnd = vertexWriteCursorThenFaceIndex + (endIndex - startIndex) * (int)glContextShort487c;
       elementIndex = startIndex;
       bufferLimit = *(uint *)(glContext + 0x485c);
       if (desiredEnd < *(uint *)(glContext + 0x485c)) {
         bufferLimit = desiredEnd;
       }
       while( true ) {
-        *(uint *)(glContext + 0x48c8) = uVar10 + (int)glContextShort487c;
+        *(uint *)(glContext + 0x48c8) = vertexWriteCursorThenFaceIndex + (int)glContextShort487c;
         startIndex = elementIndex + 1;
-        emitEnd = (*vertexArrayFunc)(glContext,forwardedArg7,uVar10,elementIndex);
-        (**(code **)(glContext + 0x4de0))(glContext,uVar10 + 0x30);
+        emitEnd = (*vertexArrayFunc)(glContext,forwardedArg7,vertexWriteCursorThenFaceIndex,elementIndex);
+        (**(code **)(glContext + 0x4de0))(glContext,vertexWriteCursorThenFaceIndex + 0x30);
         if (emitEnd == bufferLimit) break;
-        uVar10 = uVar1;
-        if (uVar1 <= uVar7) {
+        vertexWriteCursorThenFaceIndex = firstFaceThenEmitResult;
+        if (firstFaceThenEmitResult <= lastFaceThenDesiredEnd) {
           do {
-            nextFace = uVar10 + 1;
-            _gleForcePushMaterial(glContext,uVar10);
-            uVar10 = nextFace;
-          } while ((int)nextFace <= (int)uVar7);
+            nextFace = vertexWriteCursorThenFaceIndex + 1;
+            _gleForcePushMaterial(glContext,vertexWriteCursorThenFaceIndex);
+            vertexWriteCursorThenFaceIndex = nextFace;
+          } while ((int)nextFace <= (int)lastFaceThenDesiredEnd);
         }
         glContextShort487c = *(short *)(glContext + 0x487c);
         elementIndex = startIndex;
-        uVar10 = emitEnd;
+        vertexWriteCursorThenFaceIndex = emitEnd;
       }
       if (emitEnd == desiredEnd) break;
       (**(code **)(glContext + 0x4a0c))(glContext);
@@ -6928,14 +6928,14 @@ void _gleDrawArraysOrElements_Core(glContext, mode, startIndex, count, param_5, 
   }
   else {
     while( true ) {
-      uVar7 = *(int *)(glContext + 0x4858) + (endIndex - startIndex) * (int)*(short *)(glContext + 0x487c);
-      uVar1 = *(uint *)(glContext + 0x485c);
-      if (uVar7 < *(uint *)(glContext + 0x485c)) {
-        uVar1 = uVar7;
+      lastFaceThenDesiredEnd = *(int *)(glContext + 0x4858) + (endIndex - startIndex) * (int)*(short *)(glContext + 0x487c);
+      firstFaceThenEmitResult = *(uint *)(glContext + 0x485c);
+      if (lastFaceThenDesiredEnd < *(uint *)(glContext + 0x485c)) {
+        firstFaceThenEmitResult = lastFaceThenDesiredEnd;
       }
-      *(uint *)(glContext + 0x48c8) = uVar1;
-      uVar1 = (*vertexArrayFunc)(glContext,forwardedArg7,*(int *)(glContext + 0x4858),startIndex);
-      if (uVar1 == uVar7) break;
+      *(uint *)(glContext + 0x48c8) = firstFaceThenEmitResult;
+      firstFaceThenEmitResult = (*vertexArrayFunc)(glContext,forwardedArg7,*(int *)(glContext + 0x4858),startIndex);
+      if (firstFaceThenEmitResult == lastFaceThenDesiredEnd) break;
       (**(code **)(glContext + 0x4a0c))(glContext);
       startIndex = *(int *)(glContext + 0x48cc);
     }

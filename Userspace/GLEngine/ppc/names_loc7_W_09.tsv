@@ -1,0 +1,46 @@
+local	_CopySourceSubImageToTexture	param_2	srcWidth	CONFIRMED	callers pass the source image width; passed to _glePixelPackSettings as width
+local	_CopySourceSubImageToTexture	param_3	srcHeight	CONFIRMED	callers pass the source image height; passed to _glePixelPackSettings and forwarded as stale 5th argument to _glgConvertType
+local	_CopySourceSubImageToTexture	param_4	srcFormat	CONFIRMED	first _glgConvertType/_glePixelPackSettings format argument (the caller passes the source format)
+local	_CopySourceSubImageToTexture	param_5	srcType	CONFIRMED	first _glgConvertType/_glePixelPackSettings type argument (the caller passes the source type)
+local	_CopySourceSubImageToTexture	param_6	srcPixels	CONFIRMED	base of the source pixels: added to the x/y offsets and pack start offset to form the descriptor source pointer local_e0
+local	_CopySourceSubImageToTexture	param_7	copyWidth	CONFIRMED	stored as the descriptor image width (local_b4); the caller passes the tile width
+local	_CopySourceSubImageToTexture	param_8	copyHeight	CONFIRMED	stored as the descriptor image height (local_b0); the caller passes the tile height
+local	_CopySourceSubImageToTexture	param_9	dstRowBytes	CONFIRMED	stored as the descriptor destination row bytes (local_cc); the caller passes the tile row bytes
+local	_CopySourceSubImageToTexture	param_10	dstFormat	CONFIRMED	second _glgConvertType format argument (the caller passes 0x80e1)
+local	_CopySourceSubImageToTexture	param_11	dstType	CONFIRMED	second _glgConvertType type argument (the caller passes the texture type)
+local	_CopySourceSubImageToTexture	param_12	dstPixels	CONFIRMED	stored as the descriptor destination pointer (local_d0)
+local	_CopySourceSubImageToTexture	param_13	srcXOffset	CONFIRMED	multiplied by the pixel size (local_60) in the source pointer: source column offset of the tile (caller passes tileXOffset)
+local	_CopySourceSubImageToTexture	param_14	srcYOffset	CONFIRMED	multiplied by the source row bytes (local_70) in the source pointer: source row offset of the tile (caller passes tileYOffset)
+local	_CopySourceSubImageToTexture	param_19	pixelTransferState	CONFIRMED	callers pass glContext+0x31cc (pixel transfer state); +0x18/+0x19 byte flags become copyFlags bits 1 and 4; passed to _glePixelPackSettings as packSettings
+local	_CopySourceSubImageToTexture	param_20	loadColorTablesFlag	CONFIRMED	low byte non-zero: adds 0x10000 to the descriptor pixel-op flags and calls _gleDrawPixelsFastLoadColorTables
+local	_CopySourceSubImageToTexture	fparam_4	zoomYSignThenScaledZoomY	CONFIRMED	caller passes the zoom Y sign; multiplied by +-zoomY (ctx+0x31ac) and stored back to ctx+0x31ac for the _glgProcessPixels call
+local	_CopySourceSubImageToTexture	puVar1	dstConvertDescPtrA	CONFIRMED	address of auStack_c8 (destination convert descriptor A), passed to _glgProcessPixels
+local	_CopySourceSubImageToTexture	puVar2	dstConvertDescPtrB	CONFIRMED	address of auStack_c4 (destination convert descriptor B), passed to _glgProcessPixels
+local	_CopySourceSubImageToTexture	iVar3	pixelTransferStateCopy	CONFIRMED	copy of param_19 held in a register and forwarded as stale 6th argument of _glgConvertType/_glgProcessPixels
+local	_CopySourceSubImageToTexture	iVar4	srcYByteOffset	CONFIRMED	srcYOffset * source row bytes: part of the source pointer, also forwarded as stale 7th argument of the callees
+local	_CopySourceSubImageToTexture	piVar5	packStartOffsetPtr	CONFIRMED	address of local_5c, the startOffsetOut argument of _glePixelPackSettings; forwarded as stale 8th argument of the callees
+local	_CopySourceSubImageToTexture	uVar6	savedZoomX	CONFIRMED	ctx+0x31a8 (pixel zoom X) saved here, replaced by 1.0 during the copy and restored afterwards
+local	_CopySourceSubImageToTexture	dVar8	zoomY	CONFIRMED	ctx+0x31ac (pixel zoom Y) read before the copy and restored after it
+local	_CopySourceSubImageToTexture	local_e0	srcImagePtr	INFERRED	_glgProcessPixels descriptor word (source pointer); same slot as srcImagePtr in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_dc	srcRowBytes	INFERRED	_glgProcessPixels descriptor word (source row bytes); same slot as srcRowBytes in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	auStack_d8	srcConvertDescA	INFERRED	_glgProcessPixels descriptor word (source convert descriptor A); same slot as srcConvertDescA in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	auStack_d4	srcConvertDescB	INFERRED	_glgProcessPixels descriptor word (source convert descriptor B); same slot as srcConvertDescB in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_d0	dstImagePtr	INFERRED	_glgProcessPixels descriptor word (destination pointer); same slot as dstImagePtr in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_cc	descriptorDstRowBytes	INFERRED	_glgProcessPixels descriptor word (destination row bytes); same slot as dstRowBytes in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	auStack_c8	dstConvertDescA	INFERRED	_glgProcessPixels descriptor word (destination convert descriptor A); same slot as dstConvertDescA in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	auStack_c4	dstConvertDescB	INFERRED	_glgProcessPixels descriptor word (destination convert descriptor B); same slot as dstConvertDescB in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_c0	unitCount	INFERRED	_glgProcessPixels descriptor word (the constant 2); same slot as unitCount in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_bc	copyFlags	INFERRED	_glgProcessPixels descriptor word (flag word (bit 1 / bit 4 from the transfer state bytes)); same slot as copyFlags in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_b8	pixelOpFlags	INFERRED	_glgProcessPixels descriptor word (pixel op flags 0x6ffff/0x6efff (|0x10000)); same slot as pixelOpFlags in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_b4	imageWidth	INFERRED	_glgProcessPixels descriptor word (copy width); same slot as imageWidth in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_b0	imageHeight	INFERRED	_glgProcessPixels descriptor word (copy height); same slot as imageHeight in _glGetCompressedTexImage_Exec and _glGetTexImage_Exec descriptors
+local	_CopySourceSubImageToTexture	local_ac	descriptorFloatA	INFERRED	descriptor float after imageHeight, set from floatArg1
+local	_CopySourceSubImageToTexture	local_a8	descriptorFloatB	INFERRED	descriptor float after descriptorFloatA, set from floatArg2
+local	_CopySourceSubImageToTexture	local_74	descriptorByte6c	INFERRED	byte at descriptor offset +0x6c (base local_e0), set to 1; same slot as the byte named descriptorByte6c in _gleGenerateMipmapData descriptors
+local	_CopySourceSubImageToTexture	local_70	packRowBytes	CONFIRMED	rowBytesOut of _glePixelPackSettings: source row bytes
+local	_CopySourceSubImageToTexture	auStack_6c	packRowPadding	CONFIRMED	rowPaddingOut of _glePixelPackSettings
+local	_CopySourceSubImageToTexture	auStack_68	packImageBytes	CONFIRMED	imageBytesOut of _glePixelPackSettings
+local	_CopySourceSubImageToTexture	auStack_64	packImagePadding	CONFIRMED	imagePaddingOut of _glePixelPackSettings
+local	_CopySourceSubImageToTexture	local_60	packPixelBytes	CONFIRMED	pixelBytesOut of _glePixelPackSettings (bytes per pixel)
+local	_CopySourceSubImageToTexture	local_5c	packStartOffsetWords	CONFIRMED	startOffsetOut of _glePixelPackSettings: word 0 is the start offset added to the source pointer
+local	_CopySourceSubImageToTexture	local_50	descriptorFloat90One	INFERRED	1.0f (0x3f800000) stored when zoom Y is not negative; the word 0x90 bytes above the descriptor base (past the declared words)

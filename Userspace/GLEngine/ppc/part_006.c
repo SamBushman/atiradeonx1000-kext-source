@@ -5122,15 +5122,15 @@ LAB_00044808:
 }
 
 /* _gleCreateDrawArraysOrElementsVertexObject @ 0x44830 (308 bytes) */
-double _gleCreateDrawArraysOrElementsVertexObject(glContext, param_2)
+double _gleCreateDrawArraysOrElementsVertexObject(glContext, drawVertexDescriptor)
   undefined4 glContext;
-  uint *param_2;
+  uint *drawVertexDescriptor;
 {
   int attribRecord;
   uint vertexArrayObject;
   uint attribBitHigh;
   uint *vertexDataStart;
-  uint uVar5;
+  uint descriptorWord7ThenWord2;
   uint *attribDataCursor;
   uint attribByteSize;
   int loopIndex;
@@ -5139,15 +5139,15 @@ double _gleCreateDrawArraysOrElementsVertexObject(glContext, param_2)
   
   vertexArrayObject = _gleCreateVertexArrayObject(glContext,0xffffffff);
   pluginVertexArray = vertexArrayObject + 0x10;
-  param_2[1] = vertexArrayObject;
+  drawVertexDescriptor[1] = vertexArrayObject;
   *(undefined2 *)(vertexArrayObject + 0x342) = 0x85be;
   _gleCreatePluginVertexArray(glContext,pluginVertexArray);
-  vertexDataStart = param_2 + 0x10;
-  uVar5 = param_2[7];
+  vertexDataStart = drawVertexDescriptor + 0x10;
+  descriptorWord7ThenWord2 = drawVertexDescriptor[7];
   loopIndex = 1;
   attribDataCursor = vertexDataStart;
   while( true ) {
-    attribByteSize = (uint)*(byte *)((int)param_2 + loopIndex + 0x20);
+    attribByteSize = (uint)*(byte *)((int)drawVertexDescriptor + loopIndex + 0x20);
     if (attribByteSize != 0) {
       attribBit = ___ashldi3(0,1,loopIndex + 0x10);
       attribBitHigh = (uint)((ulonglong)attribBit >> 0x20);
@@ -5156,7 +5156,7 @@ double _gleCreateDrawArraysOrElementsVertexObject(glContext, param_2)
       *(short *)(attribRecord + 0x2a) = (short)((int)attribByteSize >> 2);
       attribDataCursor = (uint *)((int)attribDataCursor + attribByteSize);
       *(undefined2 *)(attribRecord + 0x28) = 0x1406;
-      *(uint *)(attribRecord + 0x24) = uVar5;
+      *(uint *)(attribRecord + 0x24) = descriptorWord7ThenWord2;
       *(uint *)(vertexArrayObject + 0x330) = *(uint *)(vertexArrayObject + 0x330) | attribBitHigh;
       *(uint *)(vertexArrayObject + 0x334) = *(uint *)(vertexArrayObject + 0x334) | (uint)attribBit;
       *(uint *)(vertexArrayObject + 0x350) = *(uint *)(vertexArrayObject + 0x350) | attribBitHigh;
@@ -5170,13 +5170,13 @@ double _gleCreateDrawArraysOrElementsVertexObject(glContext, param_2)
       loopIndex = 0;
     }
   }
-  uVar5 = param_2[2];
-  *param_2 = *param_2 | 1;
-  *(uint *)(vertexArrayObject + 0x348) = uVar5;
+  descriptorWord7ThenWord2 = drawVertexDescriptor[2];
+  *drawVertexDescriptor = *drawVertexDescriptor | 1;
+  *(uint *)(vertexArrayObject + 0x348) = descriptorWord7ThenWord2;
   *(uint **)(vertexArrayObject + 0x344) = vertexDataStart;
   *(undefined4 *)(vertexArrayObject + 0x350) = *(undefined4 *)(vertexArrayObject + 0x350);
   *(uint *)(vertexArrayObject + 0x354) = *(uint *)(vertexArrayObject + 0x354) | 3;
-  ((void (*)())_gleFlushPluginVertexArray)(glContext,pluginVertexArray,uVar5,vertexDataStart);
+  ((void (*)())_gleFlushPluginVertexArray)(glContext,pluginVertexArray,descriptorWord7ThenWord2,vertexDataStart);
   return;
 }
 

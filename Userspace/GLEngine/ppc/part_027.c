@@ -1537,7 +1537,7 @@ void _glGetCompressedTexImage_Exec(glContext, target, lod, img)
   undefined4 dstConvertDescB;
   undefined4 unitCount;
   uint packSwapBytes;
-  undefined4 local_98;
+  undefined4 dstPixelOpFlags;
   uint imageWidth;
   uint imageHeight;
   undefined1 processReserved;
@@ -1614,7 +1614,7 @@ LAB_00092f24:
       dstRowBytes = packedRowBytes;
       dstConvertDescA = dstConvertDescAOut;
       dstConvertDescB = dstConvertDescBOut[0];
-      local_98 = 1;
+      dstPixelOpFlags = 1;
       unitCount = 2;
       imageWidth = (uint)*(ushort *)(levelRecord + 200);
       imageHeight = (uint)*(ushort *)(levelRecord + 0xca);

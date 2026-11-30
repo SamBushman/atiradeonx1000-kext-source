@@ -1404,16 +1404,16 @@ int _gleCreateSharedState(glContext)
   int loopIndex3;
   int remaining3;
   int remaining;
-  int iVar1;
+  int rendererFuncsOrResultOrUnitStateCursor;
   undefined4 *bucketCursor;
   int sharedState;
   undefined4 rendererHandle;
   int loopIndex;
   int loopIndex2;
-  undefined2 *puVar7;
-  int iVar8;
-  int iVar9;
-  undefined4 *puVar10;
+  undefined2 *unitShortTableCursor;
+  int unitStateBaseCursor;
+  int handleSlotThenRemainingThenUnitCursorThenLastRendererIndex;
+  undefined4 *tableClearCursor;
   int *rendererSlot;
   uint loopIndex4;
   int remaining2;
@@ -1424,29 +1424,29 @@ int _gleCreateSharedState(glContext)
   _pthread_mutex_init(sharedState + 0x8028,0);
   loopIndex4 = 0;
   if (*(char *)(glContext + 0x85a4) != '\0') {
-    iVar9 = sharedState + 0x8054;
+    handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = sharedState + 0x8054;
     rendererSlot = (int *)(glContext + 0x8884);
     do {
-      iVar1 = *rendererSlot;
+      rendererFuncsOrResultOrUnitStateCursor = *rendererSlot;
       rendererSlot = rendererSlot + 0xb8;
-      iVar1 = (**(code **)(iVar1 + 0x124))(iVar9);
-      if (iVar1 != 0) break;
+      rendererFuncsOrResultOrUnitStateCursor = (**(code **)(rendererFuncsOrResultOrUnitStateCursor + 0x124))(handleSlotThenRemainingThenUnitCursorThenLastRendererIndex);
+      if (rendererFuncsOrResultOrUnitStateCursor != 0) break;
       loopIndex4 = loopIndex4 + 1;
-      iVar9 = iVar9 + 4;
+      handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = handleSlotThenRemainingThenUnitCursorThenLastRendererIndex + 4;
     } while ((int)loopIndex4 < (int)(uint)*(byte *)(glContext + 0x85a4));
   }
   if (loopIndex4 == *(byte *)(glContext + 0x85a4)) {
     if ((int)loopIndex4 < 8) {
-      iVar9 = 8 - loopIndex4;
-      puVar10 = (undefined4 *)(loopIndex4 * 4 + sharedState + 0x8054);
+      handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = 8 - loopIndex4;
+      tableClearCursor = (undefined4 *)(loopIndex4 * 4 + sharedState + 0x8054);
       do {
-        *puVar10 = 0;
-        puVar10 = puVar10 + 1;
-        iVar9 = iVar9 + -1;
-      } while (iVar9 != 0);
+        *tableClearCursor = 0;
+        tableClearCursor = tableClearCursor + 1;
+        handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = handleSlotThenRemainingThenUnitCursorThenLastRendererIndex + -1;
+      } while (handleSlotThenRemainingThenUnitCursorThenLastRendererIndex != 0);
     }
     loopIndex3 = 0;
-    puVar10 = (undefined4 *)(sharedState + 0x1000);
+    tableClearCursor = (undefined4 *)(sharedState + 0x1000);
     do {
       bucketCursor = (undefined4 *)(loopIndex3 * 0x1004 + sharedState);
       remaining = 0x400;
@@ -1456,56 +1456,56 @@ int _gleCreateSharedState(glContext)
         remaining = remaining + -1;
       } while (remaining != 0);
       loopIndex3 = loopIndex3 + 1;
-      *puVar10 = 0;
-      puVar10 = puVar10 + 0x401;
+      *tableClearCursor = 0;
+      tableClearCursor = tableClearCursor + 0x401;
     } while (loopIndex3 < 8);
-    iVar8 = sharedState + 0x10000;
+    unitStateBaseCursor = sharedState + 0x10000;
     loopIndex2 = 0;
     loopIndex = 0;
-    iVar9 = iVar8;
-    iVar1 = iVar8;
+    handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = unitStateBaseCursor;
+    rendererFuncsOrResultOrUnitStateCursor = unitStateBaseCursor;
     do {
-      puVar7 = (undefined2 *)(iVar9 + -0x778c);
+      unitShortTableCursor = (undefined2 *)(handleSlotThenRemainingThenUnitCursorThenLastRendererIndex + -0x778c);
       remaining2 = 0x100;
-      puVar10 = (undefined4 *)(iVar8 + -0x7f8c);
+      tableClearCursor = (undefined4 *)(unitStateBaseCursor + -0x7f8c);
       do {
-        *puVar10 = 0;
-        puVar10[1] = 0;
-        puVar10 = puVar10 + 2;
-        *puVar7 = 0;
-        puVar7 = puVar7 + 1;
+        *tableClearCursor = 0;
+        tableClearCursor[1] = 0;
+        tableClearCursor = tableClearCursor + 2;
+        *unitShortTableCursor = 0;
+        unitShortTableCursor = unitShortTableCursor + 1;
         remaining2 = remaining2 + -1;
       } while (remaining2 != 0);
       remaining3 = 9;
-      puVar10 = (undefined4 *)(loopIndex * 4 + sharedState + 0x8a74);
+      tableClearCursor = (undefined4 *)(loopIndex * 4 + sharedState + 0x8a74);
       do {
-        *puVar10 = 0xffffffff;
-        puVar10 = puVar10 + 1;
+        *tableClearCursor = 0xffffffff;
+        tableClearCursor = tableClearCursor + 1;
         remaining3 = remaining3 + -1;
       } while (remaining3 != 0);
       loopIndex2 = loopIndex2 + 1;
-      *(undefined4 *)(iVar1 + -0x7568) = 0;
-      *(undefined4 *)(iVar1 + -0x7560) = 0;
-      *(undefined4 *)(iVar1 + -0x7564) = 0;
-      iVar8 = iVar8 + 0xa30;
-      iVar9 = iVar9 + 0xa30;
+      *(undefined4 *)(rendererFuncsOrResultOrUnitStateCursor + -0x7568) = 0;
+      *(undefined4 *)(rendererFuncsOrResultOrUnitStateCursor + -0x7560) = 0;
+      *(undefined4 *)(rendererFuncsOrResultOrUnitStateCursor + -0x7564) = 0;
+      unitStateBaseCursor = unitStateBaseCursor + 0xa30;
+      handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = handleSlotThenRemainingThenUnitCursorThenLastRendererIndex + 0xa30;
       loopIndex = loopIndex + 0x28c;
-      iVar1 = iVar1 + 0xa30;
+      rendererFuncsOrResultOrUnitStateCursor = rendererFuncsOrResultOrUnitStateCursor + 0xa30;
     } while (loopIndex2 < 2);
   }
   else {
-    iVar9 = loopIndex4 - 1;
-    if (-1 < iVar9) {
-      puVar10 = (undefined4 *)(iVar9 * 4 + sharedState + 0x8054);
-      rendererSlot = (int *)(iVar9 * 0x2e0 + glContext + 0x8884);
+    handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = loopIndex4 - 1;
+    if (-1 < handleSlotThenRemainingThenUnitCursorThenLastRendererIndex) {
+      tableClearCursor = (undefined4 *)(handleSlotThenRemainingThenUnitCursorThenLastRendererIndex * 4 + sharedState + 0x8054);
+      rendererSlot = (int *)(handleSlotThenRemainingThenUnitCursorThenLastRendererIndex * 0x2e0 + glContext + 0x8884);
       do {
-        iVar1 = *rendererSlot;
+        rendererFuncsOrResultOrUnitStateCursor = *rendererSlot;
         rendererSlot = rendererSlot + -0xb8;
-        rendererHandle = *puVar10;
-        puVar10 = puVar10 + -1;
-        (**(code **)(iVar1 + 0x128))(rendererHandle);
-        iVar9 = iVar9 + -1;
-      } while (-1 < iVar9);
+        rendererHandle = *tableClearCursor;
+        tableClearCursor = tableClearCursor + -1;
+        (**(code **)(rendererFuncsOrResultOrUnitStateCursor + 0x128))(rendererHandle);
+        handleSlotThenRemainingThenUnitCursorThenLastRendererIndex = handleSlotThenRemainingThenUnitCursorThenLastRendererIndex + -1;
+      } while (-1 < handleSlotThenRemainingThenUnitCursorThenLastRendererIndex);
     }
     _pthread_mutex_destroy(sharedState + 0x8028);
     _free(sharedState);
@@ -3026,7 +3026,7 @@ void _gleInitDerivedState(glContext)
   int remaining3;
   int remaining2;
   int remaining;
-  float fVar1;
+  float floatEpsilon;
   undefined *vertexEval2FuncThenEyeInterpFuncThenClipInterpFunc;
   undefined *vertexSubmitFunc;
   int lightRecordCursor;
@@ -3138,11 +3138,11 @@ void _gleInitDerivedState(glContext)
   *(undefined2 *)(glContext + 0x487e) = 0x7c;
   *(undefined **)(glContext + 0x49c8) = vertexEval2FuncThenEyeInterpFuncThenClipInterpFunc;
   vertexEval2FuncThenEyeInterpFuncThenClipInterpFunc = PTR__gleSetClipInterpFunc_00112038;
-  fVar1 = FLOAT_00108e80;
+  floatEpsilon = FLOAT_00108e80;
   *(undefined4 *)(glContext + 0x4884) = *(undefined4 *)(glContext + 0xd8);
   *(undefined2 *)(glContext + 0x487c) = 0x100;
   *(undefined **)(glContext + 0x49cc) = vertexEval2FuncThenEyeInterpFuncThenClipInterpFunc;
-  *(float *)(glContext + 0x10c) = fVar1;
+  *(float *)(glContext + 0x10c) = floatEpsilon;
   *(undefined4 *)(glContext + 0x488c) = 0;
   *(undefined4 *)(glContext + 0x4890) = 0;
   *(undefined4 *)(glContext + 0x4868) = 0;
@@ -3352,9 +3352,9 @@ void _gleInitializeGLTexture(textureTypeFlags, faceCount, textureObject, unusedA
   undefined4 unusedArg7;
 {
   int loopIndex2;
-  undefined1 uVar2;
+  undefined1 texObjByte91Value;
   undefined2 defaultMinFilter;
-  undefined1 uVar6;
+  undefined1 texObjByte90Value;
   undefined2 defaultWrapMode;
   undefined4 *cursor;
   int levelRecord;
@@ -3389,7 +3389,7 @@ void _gleInitializeGLTexture(textureTypeFlags, faceCount, textureObject, unusedA
   }
   switch((*(unsigned short *)((unsigned char *)&(textureTypeFlags) + 2)) & 0xf) {
   case 0:
-    uVar6 = 6;
+    texObjByte90Value = 6;
     goto LAB_00005bb8;
   case 1:
     *(undefined1 *)((int)textureObject + 0x91) = 0;
@@ -3398,20 +3398,20 @@ void _gleInitializeGLTexture(textureTypeFlags, faceCount, textureObject, unusedA
     *(undefined1 *)((int)textureObject + 0x92) = 2;
     break;
   case 2:
-    uVar2 = 1;
+    texObjByte91Value = 1;
     *(undefined1 *)(textureObject + 0x24) = 1;
     *(undefined1 *)((int)textureObject + 0x92) = 2;
     *(undefined1 *)((int)textureObject + 0x93) = 0;
     goto LAB_00005bc8;
   case 3:
-    uVar6 = 1;
+    texObjByte90Value = 1;
 LAB_00005bb8:
-    uVar2 = 0;
-    *(undefined1 *)(textureObject + 0x24) = uVar6;
+    texObjByte91Value = 0;
+    *(undefined1 *)(textureObject + 0x24) = texObjByte90Value;
     *(undefined1 *)((int)textureObject + 0x92) = 2;
     *(undefined1 *)((int)textureObject + 0x93) = 0;
 LAB_00005bc8:
-    *(undefined1 *)((int)textureObject + 0x91) = uVar2;
+    *(undefined1 *)((int)textureObject + 0x91) = texObjByte91Value;
     break;
   case 4:
     *(undefined1 *)(textureObject + 0x24) = 1;
