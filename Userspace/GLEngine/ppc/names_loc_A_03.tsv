@@ -179,9 +179,9 @@ use	_glDeleteLists_Exec	uVar1	glErrorCode	INFERRED	role read off the defining ex
 use	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec	uVar6	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar6\ =\ 0x502;$	+1
 use	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec	uVar6	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar6\ =\ 0x506;$	+1
 use	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec	uVar6	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*\*\(undefined4\ \*\)\(param_1\ \+\ 0x7574\)\ =\ uVar6;$	+1
-use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar11\ =\ 0x502;$	+1
-use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar11\ =\ 0x506;$	+1
-use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*\*\(undefined4\ \*\)\(param_1\ \+\ 0x7574\)\ =\ uVar11;$	+1
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar11\ =\ 0x502;$	+1
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar11\ =\ 0x506;$	+1
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	role read off the defining expressions of the web	^\s*\*\(undefined4\ \*\)\(param_1\ \+\ 0x7574\)\ =\ uVar11;$	+1
 use	_glReadBuffer_Exec	uVar2	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar2\ =\ 0x500;$	+1
 use	_glReadBuffer_Exec	uVar2	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*uVar2\ =\ 0x502;$	+1
 use	_glReadBuffer_Exec	uVar2	glErrorCode	INFERRED	role read off the defining expressions of the web	^\s*\*\(undefined4\ \*\)\(param_1\ \+\ 0x7574\)\ =\ uVar2;$	+1

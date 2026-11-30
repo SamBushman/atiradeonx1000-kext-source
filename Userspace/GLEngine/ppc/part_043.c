@@ -1385,7 +1385,7 @@ double _gleCheckFramebufferAttachmentCompleteness(unusedArg1, textureObject, att
 }
 
 /* _gleUpdateFramebufferCompleteness @ 0xce418 (588 bytes) */
-void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,undefined4 unusedArg6,undefined4 unusedArg7,double fparam_1,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
+void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,undefined4 unusedArg6,undefined4 unusedArg7,double forwardedFloatArg1ThenCalleeResult,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
 {
   ushort drawBufferEnum;
   undefined4 framebufferStatus;
@@ -1417,7 +1417,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
     if (attachmentObjectThenSeenImage != 0) {
       attachedImage = attachmentObjectThenSeenImage + 0x10 + *(int *)(attachmentRecordCursorThenDrawBufferIndex + 0x24) * 0x168 + *(int *)(attachmentRecordCursorThenDrawBufferIndex + 0x28) * 0x18;
       if (*(int *)(attachmentRecordCursorThenDrawBufferIndex + 0x30) != *(int *)(attachedImage + 0xc4)) {
-        fparam_1 = (double)((double (*)())_gleCheckFramebufferAttachmentCompleteness)(glContext,attachmentObjectThenSeenImage + 0x10,attachmentRecordCursorThenDrawBufferIndex + 0x20,attachmentIndex);
+        forwardedFloatArg1ThenCalleeResult = (double)((double (*)())_gleCheckFramebufferAttachmentCompleteness)(glContext,attachmentObjectThenSeenImage + 0x10,attachmentRecordCursorThenDrawBufferIndex + 0x20,attachmentIndex);
       }
       if (*(int *)(attachmentRecordCursorThenDrawBufferIndex + 0x34) != 0) {
         framebufferStatus = 0x8cd6;
@@ -1478,7 +1478,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
     } while (attachmentRecordCursorThenDrawBufferIndex < 4);
     if ((*(ushort *)(framebufferObject + 0xb8) == 0) ||
        (*(int *)((*(ushort *)(framebufferObject + 0xb8) - 0x8ce0) * 4 + framebufferObject + 0xc4) != 0)) {
-      ((void (*)())_gleUpdateViewScissorData)(glContext,fparam_1,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1ThenCalleeResult,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
       *(undefined4 *)(framebufferObject + 0xc0) = 0;
       *(undefined1 *)(glContext + 0x759d) = 1;
       return;
@@ -1775,42 +1775,42 @@ void _gleGenerateMipmap(glContext, target)
   int glContext;
   undefined4 target;
 {
-  int *piVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
+  int *rendererFuncs;
+  undefined4 *rendererContext;
+  undefined4 *textureObjectThenRendererHandleCursor;
+  undefined4 rendererTextureHandle;
+  int faceCountThenRendererRecordCursor;
+  int faceIndexThenRendererIndex;
+  int nextFaceIndex;
   
-  puVar3 = (undefined4 *)_gleLookUpNonProxyTexture(glContext,target);
-  if ((*(ushort *)(puVar3 + 9) & 0xf) != 2) {
-    iVar5 = 6;
-    if ((*(ushort *)(puVar3 + 9) & 0xf) != 0) {
-      iVar5 = 1;
+  textureObjectThenRendererHandleCursor = (undefined4 *)_gleLookUpNonProxyTexture(glContext,target);
+  if ((*(ushort *)(textureObjectThenRendererHandleCursor + 9) & 0xf) != 2) {
+    faceCountThenRendererRecordCursor = 6;
+    if ((*(ushort *)(textureObjectThenRendererHandleCursor + 9) & 0xf) != 0) {
+      faceCountThenRendererRecordCursor = 1;
     }
-    iVar6 = 0;
-    if (iVar5 != 0) {
+    faceIndexThenRendererIndex = 0;
+    if (faceCountThenRendererRecordCursor != 0) {
       do {
-        iVar7 = iVar6 + 1;
+        nextFaceIndex = faceIndexThenRendererIndex + 1;
         _gleGenMipmapsToLevel
-                  (glContext,puVar3,iVar6,(int)*(short *)(puVar3 + 0x18),
-                   (int)*(short *)((int)puVar3 + 0x62),0);
-        iVar6 = iVar7;
-      } while (iVar7 < iVar5);
+                  (glContext,textureObjectThenRendererHandleCursor,faceIndexThenRendererIndex,(int)*(short *)(textureObjectThenRendererHandleCursor + 0x18),
+                   (int)*(short *)((int)textureObjectThenRendererHandleCursor + 0x62),0);
+        faceIndexThenRendererIndex = nextFaceIndex;
+      } while (nextFaceIndex < faceCountThenRendererRecordCursor);
     }
-    iVar5 = glContext + 0x10000;
-    iVar6 = 0;
+    faceCountThenRendererRecordCursor = glContext + 0x10000;
+    faceIndexThenRendererIndex = 0;
     if (*(char *)(glContext + 0x85a4) != '\0') {
       do {
-        piVar1 = (int *)(iVar5 + -0x777c);
-        uVar4 = *puVar3;
-        iVar6 = iVar6 + 1;
-        puVar3 = puVar3 + 1;
-        puVar2 = (undefined4 *)(iVar5 + -0x7a54);
-        iVar5 = iVar5 + 0x2e0;
-        (**(code **)(*piVar1 + 0x154))(*puVar2,uVar4,0x80);
-      } while (iVar6 < (int)(uint)*(byte *)(glContext + 0x85a4));
+        rendererFuncs = (int *)(faceCountThenRendererRecordCursor + -0x777c);
+        rendererTextureHandle = *textureObjectThenRendererHandleCursor;
+        faceIndexThenRendererIndex = faceIndexThenRendererIndex + 1;
+        textureObjectThenRendererHandleCursor = textureObjectThenRendererHandleCursor + 1;
+        rendererContext = (undefined4 *)(faceCountThenRendererRecordCursor + -0x7a54);
+        faceCountThenRendererRecordCursor = faceCountThenRendererRecordCursor + 0x2e0;
+        (**(code **)(*rendererFuncs + 0x154))(*rendererContext,rendererTextureHandle,0x80);
+      } while (faceIndexThenRendererIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
     }
   }
   return;
@@ -2426,27 +2426,27 @@ int _LFSParserParseRegister(parser, registerKind, registerIndex)
   uint *registerIndex;
 {
   bool registerNumberTooLarge;
-  undefined4 uVar2;
+  undefined4 registerKindThenRangeErrorCode;
   uint registerNumber;
-  int iVar4;
+  int getPartResultThenMemcmpResult;
   char tokenBuffer;
   undefined1 tokenAfterPrefix [259];
   
-  iVar4 = ((int (*)())_LFSParserGetPart)(parser,&tokenBuffer);
-  if (iVar4 == 0) {
+  getPartResultThenMemcmpResult = ((int (*)())_LFSParserGetPart)(parser,&tokenBuffer);
+  if (getPartResultThenMemcmpResult == 0) {
     return 8;
   }
-  iVar4 = _memcmp(&tokenBuffer,"color0",7);
-  if (iVar4 == 0) {
+  getPartResultThenMemcmpResult = _memcmp(&tokenBuffer,"color0",7);
+  if (getPartResultThenMemcmpResult == 0) {
     *registerKind = 4;
     *registerIndex = 0;
     return 0;
   }
-  iVar4 = _memcmp(&tokenBuffer,"color1",7);
-  uVar2 = 4;
-  if (iVar4 == 0) {
+  getPartResultThenMemcmpResult = _memcmp(&tokenBuffer,"color1",7);
+  registerKindThenRangeErrorCode = 4;
+  if (getPartResultThenMemcmpResult == 0) {
 LAB_000cfa84:
-    *registerKind = uVar2;
+    *registerKind = registerKindThenRangeErrorCode;
     registerNumber = 1;
 LAB_000cfa8c:
     *registerIndex = registerNumber;
@@ -2457,7 +2457,7 @@ LAB_000cfa8c:
       registerNumber = _atoi(tokenAfterPrefix);
       registerNumberTooLarge = 8 < registerNumber;
       *registerIndex = registerNumber;
-      uVar2 = 5;
+      registerKindThenRangeErrorCode = 5;
     }
     else {
       if (tokenBuffer < 'd') {
@@ -2465,7 +2465,7 @@ LAB_000cfa8c:
           if (tokenBuffer != '1') {
             return 5;
           }
-          uVar2 = 3;
+          registerKindThenRangeErrorCode = 3;
           goto LAB_000cfa84;
         }
         registerNumber = 0;
@@ -2477,7 +2477,7 @@ LAB_000cfa8c:
         registerNumber = _atoi(tokenAfterPrefix);
         registerNumberTooLarge = 6 < registerNumber;
         *registerIndex = registerNumber;
-        uVar2 = 0x1d;
+        registerKindThenRangeErrorCode = 0x1d;
       }
       else {
         if (tokenBuffer != 't') {
@@ -2487,11 +2487,11 @@ LAB_000cfa8c:
         registerNumber = _atoi(tokenAfterPrefix);
         registerNumberTooLarge = 6 < registerNumber;
         *registerIndex = registerNumber;
-        uVar2 = 0x1e;
+        registerKindThenRangeErrorCode = 0x1e;
       }
     }
     if (registerNumberTooLarge) {
-      return uVar2;
+      return registerKindThenRangeErrorCode;
     }
   }
   return 0;
@@ -3551,10 +3551,10 @@ int _LFSStreamChunkGetStream(chunk, unusedArg2, chunkWordCount, subIndex)
   int subIndex;
 {
   byte chunkType;
-  undefined4 uVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
+  undefined4 chunkWordCountValue;
+  int operandFieldThenPrevSubIndex;
+  uint chunkField4ThenEncodedWord;
+  uint encodedType3Word;
   uint wordBuffer [8];
   
   *chunkWordCount = 1;
@@ -3570,21 +3570,21 @@ int _LFSStreamChunkGetStream(chunk, unusedArg2, chunkWordCount, subIndex)
         _memmove(wordBuffer,chunk + subIndex * 4 + 4,4);
         return wordBuffer[0];
       }
-      uVar4 = *(uint *)(chunk + 4);
-      uVar5 = *(int *)(chunk + 8) << 0x14 | uVar4 | 0x60000000;
-      if (uVar4 == 1) {
-        iVar3 = *(int *)(chunk + 0x10);
+      chunkField4ThenEncodedWord = *(uint *)(chunk + 4);
+      encodedType3Word = *(int *)(chunk + 8) << 0x14 | chunkField4ThenEncodedWord | 0x60000000;
+      if (chunkField4ThenEncodedWord == 1) {
+        operandFieldThenPrevSubIndex = *(int *)(chunk + 0x10);
       }
-      else if (uVar4 == 0) {
-        iVar3 = *(int *)(chunk + 0xc);
+      else if (chunkField4ThenEncodedWord == 0) {
+        operandFieldThenPrevSubIndex = *(int *)(chunk + 0xc);
       }
       else {
-        if (uVar4 != 2) {
-          return uVar5;
+        if (chunkField4ThenEncodedWord != 2) {
+          return encodedType3Word;
         }
-        iVar3 = *(int *)(chunk + 0x14);
+        operandFieldThenPrevSubIndex = *(int *)(chunk + 0x14);
       }
-      return uVar5 | iVar3 << 0xc;
+      return encodedType3Word | operandFieldThenPrevSubIndex << 0xc;
     }
     if (chunkType != 1) {
       return 0;
@@ -3592,25 +3592,25 @@ int _LFSStreamChunkGetStream(chunk, unusedArg2, chunkWordCount, subIndex)
     return *(int *)(chunk + 0xc) << 0x14 | *(int *)(chunk + 0x10) << 0xc |
            *(uint *)(chunk + 0x14) | *(uint *)(chunk + 4) | *(uint *)(chunk + 8) | 0x20000000;
   }
-  uVar4 = *(uint *)(chunk + 4);
-  uVar2 = 2;
-  if ((uVar4 != 0) && (uVar2 = 3, 0x500 < uVar4)) {
-    if (0xa00 < uVar4) goto LAB_000d1440;
-    uVar2 = 4;
+  chunkField4ThenEncodedWord = *(uint *)(chunk + 4);
+  chunkWordCountValue = 2;
+  if ((chunkField4ThenEncodedWord != 0) && (chunkWordCountValue = 3, 0x500 < chunkField4ThenEncodedWord)) {
+    if (0xa00 < chunkField4ThenEncodedWord) goto LAB_000d1440;
+    chunkWordCountValue = 4;
   }
-  *chunkWordCount = uVar2;
+  *chunkWordCount = chunkWordCountValue;
 LAB_000d1440:
   if (subIndex == 0) {
-    uVar4 = *(int *)(chunk + 0xc) << 0x14 | *(uint *)(chunk + 0x10) | *(uint *)(chunk + 0x14)
+    chunkField4ThenEncodedWord = *(int *)(chunk + 0xc) << 0x14 | *(uint *)(chunk + 0x10) | *(uint *)(chunk + 0x14)
             | *(uint *)(chunk + 4) | 0x30000000;
   }
   else {
-    iVar3 = subIndex + -1;
-    uVar4 = *(int *)(chunk + iVar3 * 0x10 + 0x1c) << 0x14 |
-            *(uint *)(chunk + iVar3 * 0x10 + 0x20) | *(uint *)(chunk + iVar3 * 0x10 + 0x24) |
-            *(uint *)(chunk + iVar3 * 0x10 + 0x18) | 0x40000000;
+    operandFieldThenPrevSubIndex = subIndex + -1;
+    chunkField4ThenEncodedWord = *(int *)(chunk + operandFieldThenPrevSubIndex * 0x10 + 0x1c) << 0x14 |
+            *(uint *)(chunk + operandFieldThenPrevSubIndex * 0x10 + 0x20) | *(uint *)(chunk + operandFieldThenPrevSubIndex * 0x10 + 0x24) |
+            *(uint *)(chunk + operandFieldThenPrevSubIndex * 0x10 + 0x18) | 0x40000000;
   }
-  return uVar4;
+  return chunkField4ThenEncodedWord;
 }
 
 /* _LFSStreamChunkCompare @ 0xd152c (124 bytes) */

@@ -2724,7 +2724,7 @@ int _gleCreateQueryObject(glContext, id)
   undefined4 *handleCursor;
   undefined4 *queryObject;
   int rendererIndex;
-  int iVar7;
+  int remainingHandlesThenRendererRecordCursor;
   
   queryObject = (undefined4 *)_malloc(0x30);
   freeQueryObject = PTR__gleFreeQueryObject_00110e8c;
@@ -2733,21 +2733,21 @@ int _gleCreateQueryObject(glContext, id)
   queryObject[1] = id;
   handleCursor = queryObject + 4;
   *queryObject = 0;
-  iVar7 = 8;
+  remainingHandlesThenRendererRecordCursor = 8;
   do {
     *handleCursor = 0;
     handleCursor = handleCursor + 1;
-    iVar7 = iVar7 + -1;
-  } while (iVar7 != 0);
-  iVar7 = glContext + 0x10000;
+    remainingHandlesThenRendererRecordCursor = remainingHandlesThenRendererRecordCursor + -1;
+  } while (remainingHandlesThenRendererRecordCursor != 0);
+  remainingHandlesThenRendererRecordCursor = glContext + 0x10000;
   rendererIndex = 0;
   if (*(char *)(glContext + 0x85a4) != '\0') {
     handleCursor = queryObject + 4;
     do {
-      rendererFuncs = (int *)(iVar7 + -0x777c);
-      rendererContext = (undefined4 *)(iVar7 + -0x7a54);
+      rendererFuncs = (int *)(remainingHandlesThenRendererRecordCursor + -0x777c);
+      rendererContext = (undefined4 *)(remainingHandlesThenRendererRecordCursor + -0x7a54);
       rendererIndex = rendererIndex + 1;
-      iVar7 = iVar7 + 0x2e0;
+      remainingHandlesThenRendererRecordCursor = remainingHandlesThenRendererRecordCursor + 0x2e0;
       (**(code **)(*rendererFuncs + 0x1c8))(*rendererContext,handleCursor);
       handleCursor = handleCursor + 1;
     } while (rendererIndex < (int)(uint)*(byte *)(glContext + 0x85a4));

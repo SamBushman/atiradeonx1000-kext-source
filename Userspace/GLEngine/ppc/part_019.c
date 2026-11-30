@@ -165,10 +165,10 @@ void _glMapVertexAttrib2fARB_CompExec(undefined4 glContext,undefined4 index,unde
 void _glMapVertexAttrib2dARB_Comp(int glContext,undefined4 index,uint size,undefined4 u1ShadowHi,undefined4 u1ShadowLo,undefined4 u2ShadowHi,undefined4 u2ShadowLo,undefined4 ustride,int uorder,undefined4 v1ShadowHi,undefined4 v1ShadowLo,undefined4 v2ShadowHi,undefined4 v2ShadowLo,undefined4 vstride,int vorder,undefined4 points,double u1,double u2,double v1,double v2)
 {
   undefined4 *listRecord;
-  undefined4 extraout_r4;
-  undefined4 extraout_r4_00;
-  undefined4 extraout_r4_01;
-  undefined4 extraout_r4_02;
+  undefined4 r4AfterCall;
+  undefined4 r4AfterCall1;
+  undefined4 r4AfterCall2;
+  undefined4 r4AfterCall3;
   int payloadBytes;
   undefined4 forwardedUstride;
   double incomingFpr5;
@@ -190,7 +190,7 @@ void _glMapVertexAttrib2dARB_Comp(int glContext,undefined4 index,uint size,undef
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib2ARB_ListExec_0011019c,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
-    ((void (*)())_gleMap2VertexAttrib2dLoad)(glContext,extraout_r4_00,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
+    ((void (*)())_gleMap2VertexAttrib2dLoad)(glContext,r4AfterCall1,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;
@@ -208,7 +208,7 @@ LAB_00071ffc:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib1ARB_ListExec_001101a0,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
-    ((void (*)())_gleMap2VertexAttrib1dLoad)(glContext,extraout_r4,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
+    ((void (*)())_gleMap2VertexAttrib1dLoad)(glContext,r4AfterCall,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;
@@ -219,7 +219,7 @@ LAB_00071ffc:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib3ARB_ListExec_00110198,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
-    ((void (*)())_gleMap2VertexAttrib3dLoad)(glContext,extraout_r4_01,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
+    ((void (*)())_gleMap2VertexAttrib3dLoad)(glContext,r4AfterCall2,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;
@@ -231,7 +231,7 @@ LAB_00071ffc:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib4ARB_ListExec_00110194,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
-    ((void (*)())_gleMap2VertexAttrib4dLoad)(glContext,extraout_r4_02,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
+    ((void (*)())_gleMap2VertexAttrib4dLoad)(glContext,r4AfterCall3,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;

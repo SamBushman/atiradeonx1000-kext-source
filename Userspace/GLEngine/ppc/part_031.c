@@ -1215,7 +1215,7 @@ int _CheckNVShaderOperation(glContext, shaderOperation)
   int glContext;
   uint shaderOperation;
 {
-  bool bVar1;
+  bool shaderOperationTestResult;
   uint activeTextureUnit;
   
   if (0x86e7 < shaderOperation) {
@@ -1239,7 +1239,7 @@ LAB_00099b64:
         return 0;
       }
       if (0x86ec < shaderOperation) goto LAB_00099b44;
-      bVar1 = 0x86ea < shaderOperation;
+      shaderOperationTestResult = 0x86ea < shaderOperation;
     }
     else {
       if (shaderOperation < 0x86f4) {
@@ -1252,9 +1252,9 @@ LAB_00099b64:
         }
         goto LAB_00099b80;
       }
-      bVar1 = 0xd < shaderOperation - 0x8850;
+      shaderOperationTestResult = 0xd < shaderOperation - 0x8850;
     }
-    if (bVar1) {
+    if (shaderOperationTestResult) {
       return 0x500;
     }
     goto LAB_00099b30;
@@ -1270,7 +1270,7 @@ LAB_00099b64:
       if (0xddf < shaderOperation) {
         return 0;
       }
-      bVar1 = shaderOperation == 0;
+      shaderOperationTestResult = shaderOperation == 0;
       goto LAB_00099a94;
     }
     if (shaderOperation == 0x806f) {
@@ -1299,9 +1299,9 @@ LAB_00099b30:
     if (0x864b < shaderOperation) goto LAB_00099b30;
     activeTextureUnit = 0x85b3;
   }
-  bVar1 = shaderOperation == activeTextureUnit;
+  shaderOperationTestResult = shaderOperation == activeTextureUnit;
 LAB_00099a94:
-  if (!bVar1) {
+  if (!shaderOperationTestResult) {
     return 0x500;
   }
   return 0;
@@ -3649,7 +3649,7 @@ void _glCopyTexImage2D_CompExec(glContext, target, level, internalformat, x, y, 
 }
 
 /* _glCopyTexImage2D_NoopExec @ 0x9d940 (696 bytes) */
-void _glCopyTexImage2D_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 level,undefined4 internalformat,undefined4 x,undefined4 y,undefined4 width,undefined4 forwardedArg8,undefined4 forwardedArg9,double fparam_1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glCopyTexImage2D_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 level,undefined4 internalformat,undefined4 x,undefined4 y,undefined4 width,undefined4 forwardedArg8,undefined4 forwardedArg9,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
   bool rendererInfoByte79IsZero;
   bool stateClean;
@@ -3667,9 +3667,9 @@ void _glCopyTexImage2D_NoopExec(int glContext,undefined4 forwardedArg2,undefined
   uint dirtyWord3ThenMasked;
   uint dispatchFlags;
   int *dirtyFlagWords;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
+  double f1AfterCall;
+  double f1AfterCall1;
+  double f1AfterCall2;
   
   forwardedLevel = level;
   forwardedInternalformat = internalformat;
@@ -3679,17 +3679,17 @@ void _glCopyTexImage2D_NoopExec(int glContext,undefined4 forwardedArg2,undefined
   if (*(int *)(glContext + 0x50ac) != 0 ||
       (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) != '\0') {
     framebufferObject = *(int *)(glContext + 0x744c);
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedLevel,forwardedInternalformat,forwardedX,forwardedY,forwardedWidth,fparam_1,forwardedFloatArg2,forwardedFloatArg3,
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedLevel,forwardedInternalformat,forwardedX,forwardedY,forwardedWidth,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                  forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
-      fparam_1 = fparam_1;
+      forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
 LAB_0009da74:
@@ -3710,10 +3710,10 @@ LAB_0009da74:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
       if ((dirtyWord3ThenMasked & 0x15555) != 0) {
         if (*(char *)(glContext + 0x2e54) != '\0') {
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
+          forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2c20,0);
         }
         if (*(char *)(glContext + 0x3094) != '\0') {
-          fparam_1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
+          forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
         goto LAB_0009da74;
       }
@@ -3740,18 +3740,18 @@ LAB_0009da74:
                            (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
         if ((((dispatchFlags & 3) != (uint)*(byte *)(glContext + 0x7580)) ||
             ((dispatchFlags & 4) != (uint)*(byte *)(glContext + 0x7581))) ||
-           (fparam_1 = extraout_f1_01, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0')))
+           (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0')))
         {
           if ((dispatchFlags & 4) == 0) {
             dispatchFlags = dispatchFlags & 0xfffffffe;
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
           }
-          fparam_1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
+          forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
           if (*(char *)(glContext + 0x759d) == '\0') goto LAB_0009db94;
         }
       }
       else {
-        fparam_1 = (double)_gleSwitchToNonRevertRenderer(glContext);
+        forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
       }
       remaining = 0x13;
       do {
@@ -3762,7 +3762,7 @@ LAB_0009da74:
     }
   }
   if (*(char *)(glContext + 0x759d) != '\0') {
-    ((void (*)())_glCopyTexImage2D_Exec)(glContext,forwardedArg2,level,internalformat,x,y,width,forwardedArg8,forwardedArg9,fparam_1,
+    ((void (*)())_glCopyTexImage2D_Exec)(glContext,forwardedArg2,level,internalformat,x,y,width,forwardedArg8,forwardedArg9,forwardedFloatArg1ThenCalleeResult,
                forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
     return;
   }

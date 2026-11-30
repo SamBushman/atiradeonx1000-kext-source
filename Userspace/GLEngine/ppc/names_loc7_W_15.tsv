@@ -1,0 +1,47 @@
+use	_gleSelectQuadStripFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ \-1;$	+1
+use	_gleSelectQuadStripFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar9\ !=\ local_50\)\ \{$	+1
+use	_gleSelectQuadStripFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ local_50;$	+1
+use	_gleSelectQuadStripFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*_gleVPFlipColors\(param_1,uVar12,iVar14,iVar9\);$	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ \*\(int\ \*\)\(param_2\ \+\ 0x184\);$	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ \*\(int\ \*\)\(param_2\ \+\ 4\);$	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ \*\(int\ \*\)\(iVar6\ \+\ 4\);$	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ 0;$	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ 0;$@2	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar7\ =\ 0;$@3	+1
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(0x3ff\ <\ iVar7\)\ \{$	+2
+use	_gleSetFunctionIDFromArray	iVar7	glContextWord48dcThenElementStride	INFERRED	source-level experiment name; role see evidence in notes	^\s*\*puVar9\ =\ \(uVar8\ \-\ 1\)\ \*\ 0x4000\ \|\ \(ushort\)\(uVar3\ <<\ 10\)\ \|\ \(ushort\)iVar7;$	+1
+use	_glGetConvolutionFilter_Exec	iVar3	typeFormatOkThenPixelPackBuffer	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar3\ =\ _CheckTypeFormat\(param_3,param_4\);$	+2
+local	_glGetConvolutionFilter_Exec	iVar2	filterRecordThenImageEndOffset	INFERRED	source-level experiment name; role see evidence in notes
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar4\ =\ param_1;$	+1
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*return\ iVar4;$@2	+1
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar4\ =\ \(int\)dVar9;$	+1
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar4\ ==\ 0\)\ \{$	+2
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(param_11\ ==\ \(param_11\ /\ iVar4\)\ \*\ iVar4\)\ \{$	+1
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*return\ iVar4;$@3	+1
+use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*return\ iVar4;$@4	+1
+use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*bVar2\ =\ false;$	+1
+use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*bVar2\ =\ true;$	+1
+use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(\(bVar2\)\ \&\&\ \(0\ <\ iVar7\)\)\ goto\ LAB_000f1138;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ \-1;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar10\ !=\ local_50\)\ \{$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ local_50;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar20\ =\ iVar10;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar10\ ==\ 0\)\ \{$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ 0;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ iVar10\ \+\ 2;$	+1
+use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*\}\ while\ \(iVar10\ <=\ iVar20\ \+\ \-4\);$	+1
+local	_gleRenderFlatQuadStripFunc_body	iVar7	texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset	INFERRED	source-level experiment name; role see evidence in notes
+use	_gleSelectTriangleFanFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ \-1;$	+1
+use	_gleSelectTriangleFanFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar9\ !=\ local_50\)\ \{$	+1
+use	_gleSelectTriangleFanFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ local_50;$	+1
+use	_gleSelectTriangleFanFunc_body	iVar9	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*_gleVPFlipColors\(param_1,uVar12,iVar16,iVar9\);$	+1
+local	_gleSelectTriangleFanFunc_body	piVar11	swapTargetListThenFlipCursor	INFERRED	source-level experiment name; role see evidence in notes
+local	_gleSelectTriangleFanFunc_body	iVar16	runVertexCountThenCullResultThenBackFacing	INFERRED	source-level experiment name; role see evidence in notes
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	source-level experiment name; role see evidence in notes	^\s*uVar11\ =\ \*\(undefined4\ \*\)\(iVar14\ \+\ 4\);$	+1
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	source-level experiment name; role see evidence in notes	^\s*in_r7\ =\ uVar11;$	+2
+use	_gleDrawArraysOrElementsOutOfLine_ListExec	uVar11	drawCountThenGlErrorCode	INFERRED	source-level experiment name; role see evidence in notes	^\s*\(param_1,piVar12,0,uVar11,uVar9,\-\(uint\)\*\(byte\ \*\)\(iVar14\ \+\ 0xe\)\ >>\ 0x1f,0,uVar6\);$	+1
+use	_gleExecuteClippedVertexArray	iVar9	indexSizeThenClipLineResultThenPrimitiveVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ \(\(int\ \(\*\)\(\)\)_gleVAClipLine\)\(param_1,local_64,iVar11,\&local_e0\);$	+1
+use	_gleExecuteClippedVertexArray	iVar9	indexSizeThenClipLineResultThenPrimitiveVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar9\ ==\ 0\)\ goto\ switchD_000db0a0_default;$	+1
+use	_gleExecuteClippedVertexArray	iVar9	indexSizeThenClipLineResultThenPrimitiveVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ 2;$@2	+1
+use	_gleExecuteClippedVertexArray	iVar9	indexSizeThenClipLineResultThenPrimitiveVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar9\ =\ iVar9\ \+\ 3;$	+1
+use	_gleExecuteClippedVertexArray	iVar9	indexSizeThenClipLineResultThenPrimitiveVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*\}\ while\ \(iVar9\ <\ iStack00000024\);$	+1

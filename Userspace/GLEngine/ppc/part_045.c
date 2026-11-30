@@ -2322,56 +2322,63 @@ int _gleExecuteClippedVertexArray(glContext, mode, firstThenNextSequentialIndex,
   dword *indices;
 {
   bool moreVertices;
-  uint uVar2;
-  byte bVar4;
+  uint glErrorCodeValue;
+  uint vertexDataBase;
+  uint vertexIndexA;
+  uint vertexStride;
+  byte clipFlagsCommon;
   byte clipFlags;
-  uint uVar3;
+  uint vertexIndexD;
   undefined4 r3AfterCall;
-  dword *pdVar5;
+  dword *indexBufferThenDrawHookResult;
   dword *r3AfterCall1;
-  uint uVar6;
-  uint uVar7;
-  dword *pdVar8;
+  uint drawHookVertexData;
+  uint drawHookRendererContext;
+  uint drawHookVertexData2;
+  dword *indexFillCursor;
   dword *drawIndices;
-  int iVar9;
-  int indexSize;
-  int iVar10;
+  int indexSizeThenClipLineResultThenPrimitiveVertexCount;
+  int indexFillRemaining;
+  int firstVertexOffset;
   int clipFlagTable;
-  uint uVar12;
-  byte bVar13;
+  uint vertexIndexB;
+  byte previousClipFlags;
   byte clipFlags2;
   byte clipFlags3;
   byte clipFlags4;
-  uint uVar16;
-  uint uVar17;
-  int iVar18;
+  uint vertexIndexC;
+  uint rendererContextForHook;
+  uint polygonVertexIndex;
+  uint rendererContextArg;
+  uint savedPrimitiveMode;
+  int elementsConsumed;
   int runElementsThenAdvanceBytes;
   int verticesRemaining;
   int runLength;
-  dword *pdVar20;
+  dword *returnValueOnError;
   dword *indexCursor;
-  uint *puVar21;
+  uint *clipIndexArrayPtr;
   uint *indexReadCursor;
   uint *indexReadCursor2;
-  int iVar23;
+  int runLengthPlusOne;
   int runElementsThenAdvanceBytes2;
   uint uStack0000001c;
   int iStack00000024;
   dword *pdStack0000002c;
-  uint local_e0;
-  uint local_dc;
-  uint local_d8;
-  uint local_d4;
-  uint local_90;
-  uint local_8c;
-  uint local_88;
-  uint local_84 [5];
+  uint clipVertexIndex0;
+  uint clipVertexIndex1;
+  uint clipVertexIndex2;
+  uint clipVertexIndex3;
+  uint clipPolygonIndex0;
+  uint clipPolygonIndex1;
+  uint clipPolygonIndex2;
+  uint clipPolygonIndexRest [5];
   uint indexMask;
   int ownsIndexArray;
   code *drawHook;
-  int local_64;
+  int vertexDataBias;
   uint flushThreshold;
-  int local_5c;
+  int indexSizeTimes2;
   
   drawHook = (code *)glContext[0x11b9];
   uStack0000001c = mode;
@@ -2387,10 +2394,10 @@ int _gleExecuteClippedVertexArray(glContext, mode, firstThenNextSequentialIndex,
   if (indexType == 0x1403) {
     indexMask = 0xffff;
     indexCursor = (dword *)((int)indices + firstThenNextSequentialIndex * 2 + -2);
-    indexSize = 2;
+    indexSizeThenClipLineResultThenPrimitiveVertexCount = 2;
 LAB_000daf8c:
     ownsIndexArray = 0;
-    pdVar5 = glContext;
+    indexBufferThenDrawHookResult = glContext;
     pdStack0000002c = indices;
   }
   else {
@@ -2400,55 +2407,55 @@ LAB_000db014:
         if (glContext[0x1d5d] != 0) {
           return glContext;
         }
-        uVar2 = 0x500;
-        pdVar20 = glContext;
+        glErrorCodeValue = 0x500;
+        returnValueOnError = glContext;
 LAB_000db024:
-        glContext[0x1d5d] = uVar2;
-        return pdVar20;
+        glContext[0x1d5d] = glErrorCodeValue;
+        return returnValueOnError;
       }
       indexMask = 0xff;
-      indexSize = 1;
+      indexSizeThenClipLineResultThenPrimitiveVertexCount = 1;
       indexCursor = (dword *)((int)indices + (firstThenNextSequentialIndex - 3));
       goto LAB_000daf8c;
     }
     if (indexType == 0x1405) {
-      indexSize = 4;
+      indexSizeThenClipLineResultThenPrimitiveVertexCount = 4;
       indexCursor = indices + firstThenNextSequentialIndex;
       indexMask = 0xffffffff;
       goto LAB_000daf8c;
     }
     if (indexType != 0x14ff) goto LAB_000db014;
     indexType = 0x1405;
-    pdVar5 = (dword *)_malloc(count << 2);
-    if (pdVar5 == (dword *)0x0) {
+    indexBufferThenDrawHookResult = (dword *)_malloc(count << 2);
+    if (indexBufferThenDrawHookResult == (dword *)0x0) {
       if (glContext[0x1d5d] != 0) {
         return (dword *)0;
       }
-      uVar2 = 0x505;
-      pdVar20 = (dword *)0x0;
+      glErrorCodeValue = 0x505;
+      returnValueOnError = (dword *)0x0;
       goto LAB_000db024;
     }
     indexMask = 0xffffffff;
-    indexSize = 4;
+    indexSizeThenClipLineResultThenPrimitiveVertexCount = 4;
     ownsIndexArray = 1;
-    indexCursor = pdVar5;
-    pdStack0000002c = pdVar5;
+    indexCursor = indexBufferThenDrawHookResult;
+    pdStack0000002c = indexBufferThenDrawHookResult;
     if ((int)firstThenNextSequentialIndex < (int)(firstThenNextSequentialIndex + iStack00000024)) {
-      iVar10 = (firstThenNextSequentialIndex + iStack00000024) - firstThenNextSequentialIndex;
-      pdVar8 = pdVar5;
+      indexFillRemaining = (firstThenNextSequentialIndex + iStack00000024) - firstThenNextSequentialIndex;
+      indexFillCursor = indexBufferThenDrawHookResult;
       do {
-        *pdVar8 = firstThenNextSequentialIndex;
+        *indexFillCursor = firstThenNextSequentialIndex;
         firstThenNextSequentialIndex = firstThenNextSequentialIndex + 1;
-        pdVar8 = pdVar8 + 1;
-        iVar10 = iVar10 + -1;
-      } while (iVar10 != 0);
+        indexFillCursor = indexFillCursor + 1;
+        indexFillRemaining = indexFillRemaining + -1;
+      } while (indexFillRemaining != 0);
     }
   }
-  uVar2 = glContext[0x1261];
-  clipFlagTable = glContext[0x126b] - uVar2;
-  local_64 = glContext[0x1269] - uVar2 * *(ushort *)(glContext + 0x1264);
+  vertexStride = glContext[0x1261];
+  clipFlagTable = glContext[0x126b] - vertexStride;
+  vertexDataBias = glContext[0x1269] - vertexStride * *(ushort *)(glContext + 0x1264);
   flushThreshold = (glContext[0x1268] + glContext[0x1266] * 4 + glContext[0x1265] * -4) - 0x48;
-  iVar10 = uVar2 - glContext[0x1265];
+  firstVertexOffset = vertexStride - glContext[0x1265];
   drawIndices = pdStack0000002c;
   switch(uStack0000001c) {
   case 0:
@@ -2456,222 +2463,222 @@ LAB_000db024:
     verticesRemaining = iStack00000024;
     if (iStack00000024 < 1) goto switchD_000db0a0_default;
     do {
-      uVar2 = *indexCursor;
-      indexCursor = (dword *)((int)indexCursor + indexSize);
-      if (*(char *)(clipFlagTable + (uVar2 & indexMask)) == '\0') {
+      vertexIndexA = *indexCursor;
+      indexCursor = (dword *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      if (*(char *)(clipFlagTable + (vertexIndexA & indexMask)) == '\0') {
         runLength = runLength + 1;
       }
       else if (runLength == 0) {
-        drawIndices = (dword *)((int)drawIndices + indexSize);
+        drawIndices = (dword *)((int)drawIndices + indexSizeThenClipLineResultThenPrimitiveVertexCount);
       }
       else {
-        pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runLength,
+        indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runLength,
                                       indexType,drawIndices);
-        iVar23 = runLength + 1;
+        runLengthPlusOne = runLength + 1;
         runLength = 0;
-        drawIndices = (dword *)((int)drawIndices + iVar23 * indexSize);
+        drawIndices = (dword *)((int)drawIndices + runLengthPlusOne * indexSizeThenClipLineResultThenPrimitiveVertexCount);
       }
       verticesRemaining = verticesRemaining + -1;
     } while (verticesRemaining != 0);
     break;
   case 1:
-    iVar18 = 1;
+    elementsConsumed = 1;
     runLength = 0;
     if (iStack00000024 < 2) goto switchD_000db0a0_default;
     do {
-      uVar12 = *indexCursor & indexMask;
-      uVar2 = *(uint *)((int)indexCursor + indexSize) & indexMask;
-      clipFlags4 = *(byte *)(clipFlagTable + uVar12);
-      clipFlags3 = *(byte *)(clipFlagTable + uVar2);
-      indexCursor = (dword *)((int)indexCursor + indexSize + indexSize);
+      vertexIndexB = *indexCursor & indexMask;
+      vertexIndexA = *(uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount) & indexMask;
+      clipFlags4 = *(byte *)(clipFlagTable + vertexIndexB);
+      clipFlags3 = *(byte *)(clipFlagTable + vertexIndexA);
+      indexCursor = (dword *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount + indexSizeThenClipLineResultThenPrimitiveVertexCount);
       if (((clipFlags4 | clipFlags3) & 0xc3) == 0) {
         runLength = runLength + 2;
       }
       else {
-        runElementsThenAdvanceBytes2 = indexSize << 1;
+        runElementsThenAdvanceBytes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount << 1;
         if (runLength != 0) {
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runLength
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runLength
                                         ,indexType,drawIndices);
           runElementsThenAdvanceBytes2 = runLength + 2;
           runLength = 0;
-          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
         }
         drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
         if ((clipFlags4 & clipFlags3 & 0x3f) == 0) {
-          local_e0 = uVar12;
-          local_dc = uVar2;
+          clipVertexIndex0 = vertexIndexB;
+          clipVertexIndex1 = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
             ((void (*)())_gleFlushIndexStack)(glContext);
           }
-          pdVar5 = (dword *)((int (*)())_gleVAClipLine)(glContext,local_64,clipFlagTable,&local_e0);
-          if (pdVar5 != (dword *)0x0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,2,
-                                          0x1405,&local_e0);
+          indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,&clipVertexIndex0);
+          if (indexBufferThenDrawHookResult != (dword *)0x0) {
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,2,
+                                          0x1405,&clipVertexIndex0);
           }
         }
       }
-      iVar18 = iVar18 + 2;
-    } while (iVar18 < iStack00000024);
+      elementsConsumed = elementsConsumed + 2;
+    } while (elementsConsumed < iStack00000024);
     break;
   case 2:
     runLength = 0;
-    uVar12 = *indexCursor & indexMask;
-    clipFlags4 = *(byte *)(clipFlagTable + uVar12);
-    uVar2 = uVar12;
+    vertexIndexB = *indexCursor & indexMask;
+    clipFlags4 = *(byte *)(clipFlagTable + vertexIndexB);
+    vertexIndexA = vertexIndexB;
     clipFlags3 = clipFlags4;
     if (1 < iStack00000024) {
       verticesRemaining = iStack00000024 + -1;
-      uVar16 = uVar12;
-      bVar13 = clipFlags4;
+      vertexIndexC = vertexIndexB;
+      previousClipFlags = clipFlags4;
       do {
-        indexCursor = (dword *)((int)indexCursor + indexSize);
-        uVar2 = *indexCursor & indexMask;
-        clipFlags3 = *(byte *)(clipFlagTable + uVar2);
-        if (((bVar13 | clipFlags3) & 0xc3) == 0) {
+        indexCursor = (dword *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+        vertexIndexA = *indexCursor & indexMask;
+        clipFlags3 = *(byte *)(clipFlagTable + vertexIndexA);
+        if (((previousClipFlags | clipFlags3) & 0xc3) == 0) {
           runLength = runLength + 1;
         }
         else {
-          runElementsThenAdvanceBytes2 = indexSize;
+          runElementsThenAdvanceBytes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount;
           if (runLength != 0) {
             runElementsThenAdvanceBytes2 = runLength + 1;
             runLength = 0;
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,iVar10,runElementsThenAdvanceBytes2,indexType,
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,firstVertexOffset,runElementsThenAdvanceBytes2,indexType,
                                           drawIndices);
-            runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+            runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
           }
           drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
-          if ((bVar13 & clipFlags3 & 0x3f) == 0) {
-            local_e0 = uVar16;
-            local_dc = uVar2;
+          if ((previousClipFlags & clipFlags3 & 0x3f) == 0) {
+            clipVertexIndex0 = vertexIndexC;
+            clipVertexIndex1 = vertexIndexA;
             if (flushThreshold <= glContext[0x1267]) {
               ((void (*)())_gleFlushIndexStack)(glContext);
             }
-            pdVar5 = (dword *)((int (*)())_gleVAClipLine)(glContext,local_64,clipFlagTable,&local_e0);
-            if (pdVar5 != (dword *)0x0) {
-              pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,iVar10,2,0x1405,
-                                            &local_e0);
+            indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,&clipVertexIndex0);
+            if (indexBufferThenDrawHookResult != (dword *)0x0) {
+              indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,firstVertexOffset,2,0x1405,
+                                            &clipVertexIndex0);
             }
           }
         }
         verticesRemaining = verticesRemaining + -1;
-        uVar16 = uVar2;
-        bVar13 = clipFlags3;
+        vertexIndexC = vertexIndexA;
+        previousClipFlags = clipFlags3;
       } while (verticesRemaining != 0);
     }
     if (runLength == iStack00000024 + -1) {
-      uVar2 = glContext[0x126a];
+      vertexDataBase = glContext[0x126a];
       runLength = iStack00000024;
       goto LAB_000dbe34;
     }
     if (runLength != 0) {
-      pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,iVar10,runLength + 1,indexType,
+      indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],3,firstVertexOffset,runLength + 1,indexType,
                                     drawIndices);
     }
-    local_e0 = uVar2;
-    local_dc = uVar12;
+    clipVertexIndex0 = vertexIndexA;
+    clipVertexIndex1 = vertexIndexB;
     if (((clipFlags4 | clipFlags3) & 0xc3) != 0) {
       if ((clipFlags4 & clipFlags3 & 0x3f) != 0) goto switchD_000db0a0_default;
-      iVar9 = ((int (*)())_gleVAClipLine)(glContext,local_64,clipFlagTable,&local_e0);
-      pdVar5 = (dword *)0x0;
-      if (iVar9 == 0) goto switchD_000db0a0_default;
+      indexSizeThenClipLineResultThenPrimitiveVertexCount = ((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,&clipVertexIndex0);
+      indexBufferThenDrawHookResult = (dword *)0x0;
+      if (indexSizeThenClipLineResultThenPrimitiveVertexCount == 0) goto switchD_000db0a0_default;
     }
-    uVar2 = glContext[0x126a];
-    uVar12 = 3;
-    uVar16 = glContext[0x11a2];
+    vertexDataBase = glContext[0x126a];
+    vertexIndexB = 3;
+    rendererContextForHook = glContext[0x11a2];
     runLength = 2;
     indexType = 0x1405;
-    drawIndices = &local_e0;
+    drawIndices = &clipVertexIndex0;
     goto LAB_000dbe44;
   case 3:
     runLength = 0;
     if (iStack00000024 < 2) goto switchD_000db0a0_default;
     verticesRemaining = iStack00000024 + -1;
-    uVar2 = *indexCursor & indexMask;
+    vertexIndexA = *indexCursor & indexMask;
     clipFlags4 = *(byte *)(clipFlagTable + (*indexCursor & indexMask));
     do {
-      indexCursor = (dword *)((int)indexCursor + indexSize);
-      uVar12 = *indexCursor & indexMask;
-      clipFlags3 = *(byte *)(clipFlagTable + uVar12);
+      indexCursor = (dword *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      vertexIndexB = *indexCursor & indexMask;
+      clipFlags3 = *(byte *)(clipFlagTable + vertexIndexB);
       if (((clipFlags4 | clipFlags3) & 0xc3) == 0) {
         runLength = runLength + 1;
       }
       else {
-        runElementsThenAdvanceBytes2 = indexSize;
+        runElementsThenAdvanceBytes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount;
         if (runLength != 0) {
           runElementsThenAdvanceBytes2 = runLength + 1;
           runLength = 0;
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runElementsThenAdvanceBytes2
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runElementsThenAdvanceBytes2
                                         ,indexType,drawIndices);
-          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
         }
         drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
         if ((clipFlags4 & clipFlags3 & 0x3f) == 0) {
-          local_e0 = uVar2;
-          local_dc = uVar12;
+          clipVertexIndex0 = vertexIndexA;
+          clipVertexIndex1 = vertexIndexB;
           if (flushThreshold <= glContext[0x1267]) {
             ((void (*)())_gleFlushIndexStack)(glContext);
           }
-          pdVar5 = (dword *)((int (*)())_gleVAClipLine)(glContext,local_64,clipFlagTable,&local_e0);
-          if (pdVar5 != (dword *)0x0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,2,
-                                          0x1405,&local_e0);
+          indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,&clipVertexIndex0);
+          if (indexBufferThenDrawHookResult != (dword *)0x0) {
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,2,
+                                          0x1405,&clipVertexIndex0);
           }
         }
       }
       verticesRemaining = verticesRemaining + -1;
-      uVar2 = uVar12;
+      vertexIndexA = vertexIndexB;
       clipFlags4 = clipFlags3;
     } while (verticesRemaining != 0);
     if (runLength == 0) goto switchD_000db0a0_default;
-    uVar2 = glContext[0x126a];
+    vertexDataBase = glContext[0x126a];
     runLength = runLength + 1;
     goto LAB_000dbe34;
   case 4:
     if ((indexType == 0x1403) || (indexType == 0x1401)) {
-      iVar18 = 2;
+      elementsConsumed = 2;
       runLength = 0;
       if (iStack00000024 < 3) goto switchD_000db0a0_default;
       do {
-        indexReadCursor2 = (uint *)((int)indexCursor + indexSize + indexSize);
-        uVar16 = *indexCursor & indexMask;
-        uVar12 = *(uint *)((int)indexCursor + indexSize) & indexMask;
-        uVar2 = *indexReadCursor2 & indexMask;
-        clipFlags4 = *(byte *)(clipFlagTable + uVar16);
-        clipFlags3 = *(byte *)(clipFlagTable + uVar12);
-        indexCursor = (dword *)((int)indexReadCursor2 + indexSize);
-        clipFlags2 = *(byte *)(clipFlagTable + uVar2);
+        indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+        vertexIndexC = *indexCursor & indexMask;
+        vertexIndexB = *(uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount) & indexMask;
+        vertexIndexA = *indexReadCursor2 & indexMask;
+        clipFlags4 = *(byte *)(clipFlagTable + vertexIndexC);
+        clipFlags3 = *(byte *)(clipFlagTable + vertexIndexB);
+        indexCursor = (dword *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+        clipFlags2 = *(byte *)(clipFlagTable + vertexIndexA);
         if (((clipFlags4 | clipFlags3 | clipFlags2) & 0xc3) == 0) {
           runLength = runLength + 3;
         }
         else {
-          runElementsThenAdvanceBytes2 = indexSize * 3;
+          runElementsThenAdvanceBytes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount * 3;
           if (runLength != 0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,
                                           runLength,indexType,drawIndices);
             runElementsThenAdvanceBytes2 = runLength + 3;
             runLength = 0;
-            runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+            runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
           }
           drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
           if ((clipFlags4 & clipFlags3 & clipFlags2 & 0x3f) == 0) {
-            local_e0 = uVar16;
-            local_dc = uVar12;
-            local_d8 = uVar2;
+            clipVertexIndex0 = vertexIndexC;
+            clipVertexIndex1 = vertexIndexB;
+            clipVertexIndex2 = vertexIndexA;
             if (flushThreshold <= glContext[0x1267]) {
               ((void (*)())_gleFlushIndexStack)(glContext);
             }
-            pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,3,&local_e0);
-            if (pdVar5 != (dword *)0x0) {
-              pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,iVar10,pdVar5,0x1405,
-                                            &local_e0);
+            indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,&clipVertexIndex0);
+            if (indexBufferThenDrawHookResult != (dword *)0x0) {
+              indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,
+                                            &clipVertexIndex0);
             }
           }
         }
-        iVar18 = iVar18 + 3;
-      } while (iVar18 < iStack00000024);
+        elementsConsumed = elementsConsumed + 3;
+      } while (elementsConsumed < iStack00000024);
     }
     else {
-      iVar9 = 2;
+      indexSizeThenClipLineResultThenPrimitiveVertexCount = 2;
       runLength = 0;
       if (iStack00000024 < 3) goto switchD_000db0a0_default;
       do {
@@ -2686,108 +2693,108 @@ LAB_000db024:
             drawIndices = drawIndices + 3;
           }
           else {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,
                                           runLength,indexType,drawIndices);
-            iVar18 = runLength + 3;
+            elementsConsumed = runLength + 3;
             runLength = 0;
-            drawIndices = drawIndices + iVar18;
+            drawIndices = drawIndices + elementsConsumed;
           }
           if ((clipFlags4 & clipFlags3 & clipFlags2 & 0x3f) == 0) {
-            local_e0 = *indexCursor;
-            local_dc = indexCursor[1];
-            local_d8 = indexCursor[2];
+            clipVertexIndex0 = *indexCursor;
+            clipVertexIndex1 = indexCursor[1];
+            clipVertexIndex2 = indexCursor[2];
             if (flushThreshold <= glContext[0x1267]) {
               ((void (*)())_gleFlushIndexStack)(glContext);
             }
-            pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,3,&local_e0);
-            if (pdVar5 != (dword *)0x0) {
-              pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,iVar10,pdVar5,0x1405,
-                                            &local_e0);
+            indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,&clipVertexIndex0);
+            if (indexBufferThenDrawHookResult != (dword *)0x0) {
+              indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,
+                                            &clipVertexIndex0);
             }
           }
         }
-        iVar9 = iVar9 + 3;
+        indexSizeThenClipLineResultThenPrimitiveVertexCount = indexSizeThenClipLineResultThenPrimitiveVertexCount + 3;
         indexCursor = indexCursor + 3;
-      } while (iVar9 < iStack00000024);
+      } while (indexSizeThenClipLineResultThenPrimitiveVertexCount < iStack00000024);
     }
     break;
   case 5:
-    uVar16 = 2;
+    vertexIndexC = 2;
     runLength = 0;
-    indexReadCursor2 = (uint *)((int)indexCursor + indexSize);
+    indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
     clipFlags4 = *(byte *)(clipFlagTable + (*indexCursor & indexMask));
-    uVar2 = *indexReadCursor2 & indexMask;
-    uVar12 = *indexCursor & indexMask;
+    vertexIndexA = *indexReadCursor2 & indexMask;
+    vertexIndexB = *indexCursor & indexMask;
     clipFlags3 = *(byte *)(clipFlagTable + (*indexReadCursor2 & indexMask));
     if (iStack00000024 < 3) goto switchD_000db0a0_default;
     do {
-      uVar3 = uVar2;
-      indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
-      uVar2 = *indexReadCursor2 & indexMask;
-      clipFlags2 = *(byte *)(clipFlagTable + uVar2);
+      vertexIndexD = vertexIndexA;
+      indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      vertexIndexA = *indexReadCursor2 & indexMask;
+      clipFlags2 = *(byte *)(clipFlagTable + vertexIndexA);
       if (((clipFlags4 | clipFlags3 | clipFlags2) & 0xc3) == 0) {
         runLength = runLength + 1;
         clipFlags4 = clipFlags3;
       }
       else {
-        runElementsThenAdvanceBytes = indexSize;
+        runElementsThenAdvanceBytes = indexSizeThenClipLineResultThenPrimitiveVertexCount;
         if (runLength != 0) {
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,
                                         runLength + 2,indexType,drawIndices);
           runElementsThenAdvanceBytes = runLength + 1;
           runLength = 0;
-          runElementsThenAdvanceBytes = runElementsThenAdvanceBytes * indexSize;
+          runElementsThenAdvanceBytes = runElementsThenAdvanceBytes * indexSizeThenClipLineResultThenPrimitiveVertexCount;
         }
         drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes);
-        if ((uVar16 & 1) == 0) {
+        if ((vertexIndexC & 1) == 0) {
           clipFlags3 = clipFlags3 | 0xc3;
         }
-        bVar4 = clipFlags4 & clipFlags3;
+        clipFlagsCommon = clipFlags4 & clipFlags3;
         clipFlags4 = clipFlags3;
-        if ((bVar4 & clipFlags2 & 0x3f) == 0) {
-          local_e0 = uVar12;
-          local_dc = uVar3;
-          local_d8 = uVar2;
+        if ((clipFlagsCommon & clipFlags2 & 0x3f) == 0) {
+          clipVertexIndex0 = vertexIndexB;
+          clipVertexIndex1 = vertexIndexD;
+          clipVertexIndex2 = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
             ((void (*)())_gleFlushIndexStack)(glContext);
           }
-          pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,3,&local_e0);
-          if (pdVar5 != (dword *)0x0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,iVar10,pdVar5,0x1405,
-                                          &local_e0);
+          indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,&clipVertexIndex0);
+          if (indexBufferThenDrawHookResult != (dword *)0x0) {
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,
+                                          &clipVertexIndex0);
           }
         }
       }
-      uVar16 = uVar16 + 1;
-      uVar12 = uVar3;
+      vertexIndexC = vertexIndexC + 1;
+      vertexIndexB = vertexIndexD;
       clipFlags3 = clipFlags2;
-    } while ((int)uVar16 < iStack00000024);
+    } while ((int)vertexIndexC < iStack00000024);
     goto LAB_000dbe1c;
   case 6:
-    uVar12 = *indexCursor & indexMask;
-    uVar2 = *(uint *)((int)indexCursor + indexSize) & indexMask;
-    clipFlags4 = *(byte *)(clipFlagTable + uVar12);
-    clipFlags3 = *(byte *)(clipFlagTable + uVar2);
-    indexReadCursor2 = (uint *)((int)indexCursor + indexSize + indexSize);
+    vertexIndexB = *indexCursor & indexMask;
+    vertexIndexA = *(uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount) & indexMask;
+    clipFlags4 = *(byte *)(clipFlagTable + vertexIndexB);
+    clipFlags3 = *(byte *)(clipFlagTable + vertexIndexA);
+    indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount + indexSizeThenClipLineResultThenPrimitiveVertexCount);
     if (((clipFlags4 | clipFlags3) & 0xc3) == 0) {
       runLength = 2;
-      bVar13 = 0;
-      uVar16 = 0;
+      previousClipFlags = 0;
+      vertexIndexC = 0;
       moreVertices = 2 < iStack00000024;
       if (moreVertices) {
         do {
-          bVar13 = clipFlags3;
-          uVar16 = uVar2;
-          uVar2 = *indexReadCursor2;
-          clipFlags3 = *(byte *)(clipFlagTable + (uVar2 & indexMask));
+          previousClipFlags = clipFlags3;
+          vertexIndexC = vertexIndexA;
+          vertexIndexA = *indexReadCursor2;
+          clipFlags3 = *(byte *)(clipFlagTable + (vertexIndexA & indexMask));
           if ((clipFlags3 & 0xc3) != 0) break;
           runLength = runLength + 1;
-          indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
+          indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
           moreVertices = runLength < iStack00000024;
-          uVar2 = uVar2 & indexMask;
+          vertexIndexA = vertexIndexA & indexMask;
         } while (moreVertices);
         if (2 < runLength) {
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runLength
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runLength
                                         ,indexType,pdStack0000002c);
         }
       }
@@ -2795,201 +2802,201 @@ LAB_000db024:
     else {
       runLength = 2;
       moreVertices = 2 < iStack00000024;
-      uVar16 = uVar2;
-      bVar13 = clipFlags3;
+      vertexIndexC = vertexIndexA;
+      previousClipFlags = clipFlags3;
     }
     if (moreVertices) {
       do {
-        uVar3 = *indexReadCursor2;
+        vertexIndexD = *indexReadCursor2;
         runLength = runLength + 1;
-        indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
-        uVar3 = uVar3 & indexMask;
-        clipFlags3 = *(byte *)(clipFlagTable + uVar3);
-        uVar2 = uVar3;
-        if (((clipFlags4 | bVar13 | clipFlags3) & 0xc3) == 0) {
-          pdVar5 = (dword *)((int)((unsigned char *)0x0) + 3);
+        indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+        vertexIndexD = vertexIndexD & indexMask;
+        clipFlags3 = *(byte *)(clipFlagTable + vertexIndexD);
+        vertexIndexA = vertexIndexD;
+        if (((clipFlags4 | previousClipFlags | clipFlags3) & 0xc3) == 0) {
+          indexBufferThenDrawHookResult = (dword *)((int)((unsigned char *)0x0) + 3);
           moreVertices = runLength < iStack00000024;
           if (moreVertices) {
-            puVar21 = local_84;
+            clipIndexArrayPtr = clipPolygonIndexRest;
             while( true ) {
-              uVar17 = *indexReadCursor2 & indexMask;
-              clipFlags2 = *(byte *)(clipFlagTable + uVar17);
+              polygonVertexIndex = *indexReadCursor2 & indexMask;
+              clipFlags2 = *(byte *)(clipFlagTable + polygonVertexIndex);
               if ((clipFlags2 & 0xc3) != 0) break;
               runLength = runLength + 1;
-              *puVar21 = uVar17;
-              indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
+              *clipIndexArrayPtr = polygonVertexIndex;
+              indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
               moreVertices = runLength < iStack00000024;
-              puVar21 = puVar21 + 1;
-              pdVar5 = (dword *)((int)pdVar5 + 1);
-              uVar2 = uVar17;
+              clipIndexArrayPtr = clipIndexArrayPtr + 1;
+              indexBufferThenDrawHookResult = (dword *)((int)indexBufferThenDrawHookResult + 1);
+              vertexIndexA = polygonVertexIndex;
               clipFlags3 = clipFlags2;
-              if ((!moreVertices) || (7 < (int)pdVar5)) break;
+              if ((!moreVertices) || (7 < (int)indexBufferThenDrawHookResult)) break;
             }
           }
-          uVar7 = glContext[0x11a2];
-          uVar6 = glContext[0x126a];
-          puVar21 = &local_90;
-          uVar17 = uStack0000001c;
-          local_90 = uVar12;
-          local_8c = uVar16;
-          local_88 = uVar3;
+          drawHookRendererContext = glContext[0x11a2];
+          drawHookVertexData = glContext[0x126a];
+          clipIndexArrayPtr = &clipPolygonIndex0;
+          savedPrimitiveMode = uStack0000001c;
+          clipPolygonIndex0 = vertexIndexB;
+          clipPolygonIndex1 = vertexIndexC;
+          clipPolygonIndex2 = vertexIndexD;
 LAB_000dbb38:
-          pdVar5 = (dword *)(*drawHook)(uVar7,uVar6,uVar17,iVar10,pdVar5,0x1405,puVar21);
-          uVar3 = uVar2;
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(drawHookRendererContext,drawHookVertexData,savedPrimitiveMode,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,clipIndexArrayPtr);
+          vertexIndexD = vertexIndexA;
         }
         else {
           moreVertices = runLength < iStack00000024;
-          if ((clipFlags4 & bVar13 & clipFlags3 & 0x3f) == 0) {
-            local_e0 = uVar12;
-            local_dc = uVar16;
-            local_d8 = uVar3;
+          if ((clipFlags4 & previousClipFlags & clipFlags3 & 0x3f) == 0) {
+            clipVertexIndex0 = vertexIndexB;
+            clipVertexIndex1 = vertexIndexC;
+            clipVertexIndex2 = vertexIndexD;
             if (flushThreshold <= glContext[0x1267]) {
               ((void (*)())_gleFlushIndexStack)(glContext);
             }
-            pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,3,&local_e0);
+            indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,&clipVertexIndex0);
             moreVertices = runLength < iStack00000024;
-            if (pdVar5 != (dword *)0x0) {
-              uVar6 = glContext[0x126a];
-              uVar7 = glContext[0x11a2];
-              uVar17 = 9;
-              puVar21 = &local_e0;
+            if (indexBufferThenDrawHookResult != (dword *)0x0) {
+              drawHookVertexData = glContext[0x126a];
+              drawHookRendererContext = glContext[0x11a2];
+              savedPrimitiveMode = 9;
+              clipIndexArrayPtr = &clipVertexIndex0;
               goto LAB_000dbb38;
             }
           }
         }
-        uVar16 = uVar3;
-        bVar13 = clipFlags3;
+        vertexIndexC = vertexIndexD;
+        previousClipFlags = clipFlags3;
       } while (moreVertices);
     }
     goto switchD_000db0a0_default;
   case 7:
-    iVar18 = 3;
+    elementsConsumed = 3;
     runLength = 0;
     if (iStack00000024 < 4) goto switchD_000db0a0_default;
     do {
-      uVar3 = *indexCursor & indexMask;
-      indexReadCursor2 = (uint *)((int)indexCursor + indexSize + indexSize);
-      uVar16 = *(uint *)((int)indexCursor + indexSize) & indexMask;
-      clipFlags4 = *(byte *)(clipFlagTable + uVar3);
-      indexReadCursor = (uint *)((int)indexReadCursor2 + indexSize);
-      uVar12 = *indexReadCursor2 & indexMask;
-      clipFlags3 = *(byte *)(clipFlagTable + uVar16);
-      uVar2 = *indexReadCursor & indexMask;
-      clipFlags2 = *(byte *)(clipFlagTable + uVar12);
-      clipFlags = *(byte *)(clipFlagTable + uVar2);
-      indexCursor = (dword *)((int)indexReadCursor + indexSize);
+      vertexIndexD = *indexCursor & indexMask;
+      indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      vertexIndexC = *(uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount) & indexMask;
+      clipFlags4 = *(byte *)(clipFlagTable + vertexIndexD);
+      indexReadCursor = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      vertexIndexB = *indexReadCursor2 & indexMask;
+      clipFlags3 = *(byte *)(clipFlagTable + vertexIndexC);
+      vertexIndexA = *indexReadCursor & indexMask;
+      clipFlags2 = *(byte *)(clipFlagTable + vertexIndexB);
+      clipFlags = *(byte *)(clipFlagTable + vertexIndexA);
+      indexCursor = (dword *)((int)indexReadCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
       if (((clipFlags4 | clipFlags3 | clipFlags2 | clipFlags) & 0xc3) == 0) {
         runLength = runLength + 4;
       }
       else {
-        runElementsThenAdvanceBytes2 = indexSize << 2;
+        runElementsThenAdvanceBytes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount << 2;
         if (runLength != 0) {
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runLength
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runLength
                                         ,indexType,drawIndices);
           runElementsThenAdvanceBytes2 = runLength + 4;
           runLength = 0;
-          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
         }
         drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
         if ((clipFlags4 & clipFlags3 & clipFlags2 & clipFlags & 0x3f) == 0) {
-          local_e0 = uVar3;
-          local_dc = uVar16;
-          local_d8 = uVar12;
-          local_d4 = uVar2;
+          clipVertexIndex0 = vertexIndexD;
+          clipVertexIndex1 = vertexIndexC;
+          clipVertexIndex2 = vertexIndexB;
+          clipVertexIndex3 = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
             ((void (*)())_gleFlushIndexStack)(glContext);
           }
-          pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,4,&local_e0);
-          if (pdVar5 != (dword *)0x0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,iVar10,pdVar5,0x1405,
-                                          &local_e0);
+          indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,4,&clipVertexIndex0);
+          if (indexBufferThenDrawHookResult != (dword *)0x0) {
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,
+                                          &clipVertexIndex0);
           }
         }
       }
-      iVar18 = iVar18 + 4;
-    } while (iVar18 < iStack00000024);
+      elementsConsumed = elementsConsumed + 4;
+    } while (elementsConsumed < iStack00000024);
     break;
   case 8:
-    iVar18 = 3;
+    elementsConsumed = 3;
     runLength = 0;
-    indexReadCursor2 = (uint *)((int)indexCursor + indexSize);
+    indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
     if (iStack00000024 < 4) goto switchD_000db0a0_default;
-    local_5c = indexSize << 1;
-    uVar2 = *indexReadCursor2 & indexMask;
-    uVar12 = *indexCursor & indexMask;
+    indexSizeTimes2 = indexSizeThenClipLineResultThenPrimitiveVertexCount << 1;
+    vertexIndexA = *indexReadCursor2 & indexMask;
+    vertexIndexB = *indexCursor & indexMask;
     clipFlags4 = *(byte *)(clipFlagTable + (*indexCursor & indexMask));
     clipFlags3 = *(byte *)(clipFlagTable + (*indexReadCursor2 & indexMask));
     do {
-      indexReadCursor = (uint *)((int)indexReadCursor2 + indexSize);
-      indexReadCursor2 = (uint *)((int)indexReadCursor + indexSize);
-      uVar3 = *indexReadCursor & indexMask;
-      clipFlags2 = *(byte *)(clipFlagTable + uVar3);
-      uVar16 = *indexReadCursor2 & indexMask;
-      clipFlags = *(byte *)(clipFlagTable + uVar16);
+      indexReadCursor = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      indexReadCursor2 = (uint *)((int)indexReadCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+      vertexIndexD = *indexReadCursor & indexMask;
+      clipFlags2 = *(byte *)(clipFlagTable + vertexIndexD);
+      vertexIndexC = *indexReadCursor2 & indexMask;
+      clipFlags = *(byte *)(clipFlagTable + vertexIndexC);
       if (((clipFlags4 | clipFlags3 | clipFlags2 | clipFlags) & 0xc3) == 0) {
         runLength = runLength + 2;
       }
       else {
-        runElementsThenAdvanceBytes2 = local_5c;
+        runElementsThenAdvanceBytes2 = indexSizeTimes2;
         if (runLength != 0) {
           runElementsThenAdvanceBytes2 = runLength + 2;
           runLength = 0;
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runElementsThenAdvanceBytes2
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runElementsThenAdvanceBytes2
                                         ,indexType,drawIndices);
-          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSize;
+          runElementsThenAdvanceBytes2 = runElementsThenAdvanceBytes2 * indexSizeThenClipLineResultThenPrimitiveVertexCount;
         }
         drawIndices = (dword *)((int)drawIndices + runElementsThenAdvanceBytes2);
         if ((clipFlags4 & clipFlags3 & clipFlags2 & clipFlags & 0x3f) == 0) {
-          local_e0 = uVar12;
-          local_dc = uVar2;
-          local_d8 = uVar16;
-          local_d4 = uVar3;
+          clipVertexIndex0 = vertexIndexB;
+          clipVertexIndex1 = vertexIndexA;
+          clipVertexIndex2 = vertexIndexC;
+          clipVertexIndex3 = vertexIndexD;
           if (flushThreshold <= glContext[0x1267]) {
             ((void (*)())_gleFlushIndexStack)(glContext);
           }
-          pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,4,&local_e0);
-          if (pdVar5 != (dword *)0x0) {
-            pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,iVar10,pdVar5,0x1405,
-                                          &local_e0);
+          indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,4,&clipVertexIndex0);
+          if (indexBufferThenDrawHookResult != (dword *)0x0) {
+            indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],9,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,
+                                          &clipVertexIndex0);
           }
         }
       }
-      iVar18 = iVar18 + 2;
-      uVar2 = uVar16;
-      uVar12 = uVar3;
+      elementsConsumed = elementsConsumed + 2;
+      vertexIndexA = vertexIndexC;
+      vertexIndexB = vertexIndexD;
       clipFlags4 = clipFlags2;
       clipFlags3 = clipFlags;
-    } while (iVar18 < iStack00000024);
+    } while (elementsConsumed < iStack00000024);
 LAB_000dbe1c:
     if (runLength == 0) goto switchD_000db0a0_default;
-    uVar2 = glContext[0x126a];
+    vertexDataBase = glContext[0x126a];
     runLength = runLength + 2;
     goto LAB_000dbe34;
   case 9:
-    uVar12 = *indexCursor & indexMask;
-    uVar2 = *(uint *)((int)indexCursor + indexSize) & indexMask;
-    clipFlags4 = *(byte *)(clipFlagTable + uVar12);
-    clipFlags3 = *(byte *)(clipFlagTable + uVar2);
-    indexReadCursor2 = (uint *)((int)indexCursor + indexSize + indexSize);
+    vertexIndexB = *indexCursor & indexMask;
+    vertexIndexA = *(uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount) & indexMask;
+    clipFlags4 = *(byte *)(clipFlagTable + vertexIndexB);
+    clipFlags3 = *(byte *)(clipFlagTable + vertexIndexA);
+    indexReadCursor2 = (uint *)((int)indexCursor + indexSizeThenClipLineResultThenPrimitiveVertexCount + indexSizeThenClipLineResultThenPrimitiveVertexCount);
     if (((clipFlags4 | clipFlags3) & 0xc3) == 0) {
       runLength = 2;
-      bVar13 = 0;
-      uVar16 = 0;
+      previousClipFlags = 0;
+      vertexIndexC = 0;
       moreVertices = 2 < iStack00000024;
       if (moreVertices) {
         do {
-          bVar13 = clipFlags3;
-          uVar16 = uVar2;
-          uVar2 = *indexReadCursor2;
-          clipFlags3 = *(byte *)(clipFlagTable + (uVar2 & indexMask));
+          previousClipFlags = clipFlags3;
+          vertexIndexC = vertexIndexA;
+          vertexIndexA = *indexReadCursor2;
+          clipFlags3 = *(byte *)(clipFlagTable + (vertexIndexA & indexMask));
           if ((clipFlags3 & 0xc3) != 0) break;
           runLength = runLength + 1;
-          indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
+          indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
           moreVertices = runLength < iStack00000024;
-          uVar2 = uVar2 & indexMask;
+          vertexIndexA = vertexIndexA & indexMask;
         } while (moreVertices);
         if (2 < runLength) {
-          pdVar5 = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,iVar10,runLength
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(glContext[0x11a2],glContext[0x126a],uStack0000001c,firstVertexOffset,runLength
                                         ,indexType,pdStack0000002c);
         }
       }
@@ -2997,87 +3004,87 @@ LAB_000dbe1c:
     else {
       runLength = 2;
       moreVertices = 2 < iStack00000024;
-      uVar16 = uVar2;
-      bVar13 = clipFlags3;
+      vertexIndexC = vertexIndexA;
+      previousClipFlags = clipFlags3;
     }
     if (moreVertices) {
       do {
-        uVar3 = *indexReadCursor2;
+        vertexIndexD = *indexReadCursor2;
         runLength = runLength + 1;
-        indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
-        uVar3 = uVar3 & indexMask;
-        clipFlags3 = *(byte *)(clipFlagTable + uVar3);
-        uVar2 = uVar3;
-        if (((clipFlags4 | bVar13 | clipFlags3) & 0xc3) == 0) {
-          pdVar5 = (dword *)((int)((unsigned char *)0x0) + 3);
+        indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
+        vertexIndexD = vertexIndexD & indexMask;
+        clipFlags3 = *(byte *)(clipFlagTable + vertexIndexD);
+        vertexIndexA = vertexIndexD;
+        if (((clipFlags4 | previousClipFlags | clipFlags3) & 0xc3) == 0) {
+          indexBufferThenDrawHookResult = (dword *)((int)((unsigned char *)0x0) + 3);
           moreVertices = runLength < iStack00000024;
           if (moreVertices) {
-            puVar21 = local_84;
+            clipIndexArrayPtr = clipPolygonIndexRest;
             while( true ) {
-              uVar17 = *indexReadCursor2 & indexMask;
-              clipFlags2 = *(byte *)(clipFlagTable + uVar17);
+              polygonVertexIndex = *indexReadCursor2 & indexMask;
+              clipFlags2 = *(byte *)(clipFlagTable + polygonVertexIndex);
               if ((clipFlags2 & 0xc3) != 0) break;
               runLength = runLength + 1;
-              *puVar21 = uVar17;
-              indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSize);
+              *clipIndexArrayPtr = polygonVertexIndex;
+              indexReadCursor2 = (uint *)((int)indexReadCursor2 + indexSizeThenClipLineResultThenPrimitiveVertexCount);
               moreVertices = runLength < iStack00000024;
-              puVar21 = puVar21 + 1;
-              pdVar5 = (dword *)((int)pdVar5 + 1);
-              uVar2 = uVar17;
+              clipIndexArrayPtr = clipIndexArrayPtr + 1;
+              indexBufferThenDrawHookResult = (dword *)((int)indexBufferThenDrawHookResult + 1);
+              vertexIndexA = polygonVertexIndex;
               clipFlags3 = clipFlags2;
-              if ((!moreVertices) || (7 < (int)pdVar5)) break;
+              if ((!moreVertices) || (7 < (int)indexBufferThenDrawHookResult)) break;
             }
           }
-          uVar17 = glContext[0x11a2];
-          uVar7 = glContext[0x126a];
-          puVar21 = &local_90;
-          local_90 = uVar12;
-          local_8c = uVar16;
-          local_88 = uVar3;
+          rendererContextArg = glContext[0x11a2];
+          drawHookVertexData2 = glContext[0x126a];
+          clipIndexArrayPtr = &clipPolygonIndex0;
+          clipPolygonIndex0 = vertexIndexB;
+          clipPolygonIndex1 = vertexIndexC;
+          clipPolygonIndex2 = vertexIndexD;
 LAB_000dc04c:
-          pdVar5 = (dword *)(*drawHook)(uVar17,uVar7,uStack0000001c,iVar10,pdVar5,0x1405,puVar21);
-          uVar3 = uVar2;
+          indexBufferThenDrawHookResult = (dword *)(*drawHook)(rendererContextArg,drawHookVertexData2,uStack0000001c,firstVertexOffset,indexBufferThenDrawHookResult,0x1405,clipIndexArrayPtr);
+          vertexIndexD = vertexIndexA;
         }
         else {
           moreVertices = runLength < iStack00000024;
-          if ((clipFlags4 & bVar13 & clipFlags3 & 0x3f) == 0) {
-            local_e0 = uVar12;
-            local_dc = uVar16;
-            local_d8 = uVar3;
+          if ((clipFlags4 & previousClipFlags & clipFlags3 & 0x3f) == 0) {
+            clipVertexIndex0 = vertexIndexB;
+            clipVertexIndex1 = vertexIndexC;
+            clipVertexIndex2 = vertexIndexD;
             if (flushThreshold <= glContext[0x1267]) {
               ((void (*)())_gleFlushIndexStack)(glContext);
             }
-            pdVar5 = (dword *)((int (*)())_gleVAClipPoly)(glContext,local_64,clipFlagTable,3,&local_e0);
+            indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,&clipVertexIndex0);
             moreVertices = runLength < iStack00000024;
-            if (pdVar5 != (dword *)0x0) {
-              uVar7 = glContext[0x126a];
-              uVar17 = glContext[0x11a2];
-              puVar21 = &local_e0;
+            if (indexBufferThenDrawHookResult != (dword *)0x0) {
+              drawHookVertexData2 = glContext[0x126a];
+              rendererContextArg = glContext[0x11a2];
+              clipIndexArrayPtr = &clipVertexIndex0;
               goto LAB_000dc04c;
             }
           }
         }
-        uVar16 = uVar3;
-        bVar13 = clipFlags3;
+        vertexIndexC = vertexIndexD;
+        previousClipFlags = clipFlags3;
       } while (moreVertices);
     }
   default:
     goto switchD_000db0a0_default;
   }
   if (runLength != 0) {
-    uVar2 = glContext[0x126a];
+    vertexDataBase = glContext[0x126a];
 LAB_000dbe34:
-    uVar16 = glContext[0x11a2];
-    uVar12 = uStack0000001c;
+    rendererContextForHook = glContext[0x11a2];
+    vertexIndexB = uStack0000001c;
 LAB_000dbe44:
-    pdVar5 = (dword *)(*drawHook)(uVar16,uVar2,uVar12,iVar10,runLength,indexType,drawIndices);
+    indexBufferThenDrawHookResult = (dword *)(*drawHook)(rendererContextForHook,vertexDataBase,vertexIndexB,firstVertexOffset,runLength,indexType,drawIndices);
   }
 switchD_000db0a0_default:
   if (ownsIndexArray != 0) {
     _free(pdStack0000002c);
-    pdVar5 = r3AfterCall1;
+    indexBufferThenDrawHookResult = r3AfterCall1;
   }
-  return pdVar5;
+  return indexBufferThenDrawHookResult;
 }
 
 /* _gleExecuteVertexArray @ 0xdc08c (20 bytes) */
@@ -3360,19 +3367,19 @@ void _gleLightMaterialRGBAChange_FB_E(glContext, color)
   undefined8 *color;
 {
   byte dirtyBitId;
-  int iVar2;
+  int faceMaterialRecordThenIdTableThenDirtyWordPtr;
   int faceTableOffset;
   int dirtyWordPointer;
   int faceIndex;
-  undefined8 uVar6;
+  undefined8 colorBlueAlphaPair;
   
   faceIndex = 0;
   do {
-    iVar2 = _glePushMaterial(glContext,faceIndex);
-    *(undefined8 *)(iVar2 + 0x30) = *color;
-    uVar6 = color[1];
-    *(ushort *)(iVar2 + 0x234) = *(ushort *)(iVar2 + 0x234) | 0x202;
-    *(undefined8 *)(iVar2 + 0x38) = uVar6;
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = _glePushMaterial(glContext,faceIndex);
+    *(undefined8 *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x30) = *color;
+    colorBlueAlphaPair = color[1];
+    *(ushort *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x234) = *(ushort *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x234) | 0x202;
+    *(undefined8 *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x38) = colorBlueAlphaPair;
     if (*(int *)(glContext + 0x5434) == 0) {
       dirtyBitId = *(byte *)(faceIndex * 6 + *(int *)(glContext + 0x5420) + 0x2c3);
     }
@@ -3382,11 +3389,11 @@ void _gleLightMaterialRGBAChange_FB_E(glContext, color)
     faceTableOffset = faceIndex * 6;
     dirtyWordPointer = (dirtyBitId >> 3 & 0x1c) + glContext;
     faceIndex = faceIndex + 1;
-    iVar2 = *(int *)(glContext + 0x5424);
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = *(int *)(glContext + 0x5424);
     *(uint *)(dirtyWordPointer + 0x324) = *(uint *)(dirtyWordPointer + 0x324) | 1 << (dirtyBitId & 0x1f);
-    dirtyBitId = *(byte *)(faceTableOffset + iVar2 + 0x2c3);
-    iVar2 = (dirtyBitId >> 3 & 0x1c) + glContext;
-    *(uint *)(iVar2 + 0x348) = *(uint *)(iVar2 + 0x348) | 1 << (dirtyBitId & 0x1f);
+    dirtyBitId = *(byte *)(faceTableOffset + faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x2c3);
+    faceMaterialRecordThenIdTableThenDirtyWordPtr = (dirtyBitId >> 3 & 0x1c) + glContext;
+    *(uint *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x348) = *(uint *)(faceMaterialRecordThenIdTableThenDirtyWordPtr + 0x348) | 1 << (dirtyBitId & 0x1f);
   } while (faceIndex < 2);
   return;
 }

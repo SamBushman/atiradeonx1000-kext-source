@@ -580,25 +580,25 @@ void _gleFlushPrimitiveTCLFunc(glContext)
   int carryOffset;
   int glContextWord4858;
   int glContextPtr4868;
-  int iVar2;
+  int doubledStrideThenNewBufferWriteCursor;
   int glContextPtr4854;
   int glContextPtr4858;
-  int iVar4;
+  int writeCursorThenLastVertexPtr;
   int glContextWord48582;
-  int iVar5;
+  int vertexStrideThenCarryByteCount;
   uint qwordsLeft;
   undefined8 carriedVertices [64];
   int bufferVertexCount [5];
   
-  iVar5 = (int)*(short *)(glContext + 0x487c);
+  vertexStrideThenCarryByteCount = (int)*(short *)(glContext + 0x487c);
   switch(*(undefined2 *)(glContext + 0x4a10)) {
   case 2:
     if (*(char *)(glContext + 0x4a18) == '\0') {
       loopIndex8 = 0;
       glContextPtr4854 = *(int *)(glContext + 0x4854);
       glContextPtr4868 = *(int *)(glContext + 0x4868);
-      if (0 < iVar5) {
-        qwordsLeft = iVar5 + 7U >> 3;
+      if (0 < vertexStrideThenCarryByteCount) {
+        qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
         do {
           *(undefined8 *)(glContextPtr4854 + -0x100 + loopIndex8) = *(undefined8 *)(glContextPtr4868 + loopIndex8);
           loopIndex8 = loopIndex8 + 8;
@@ -610,10 +610,10 @@ void _gleFlushPrimitiveTCLFunc(glContext)
     loopIndex3 = 0;
     glContextWord4858 = *(int *)(glContext + 0x4858);
     *(undefined1 *)(glContext + 0x4a18) = 1;
-    if (0 < iVar5) {
-      qwordsLeft = iVar5 + 7U >> 3;
+    if (0 < vertexStrideThenCarryByteCount) {
+      qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)carriedVertices + loopIndex3) = *(undefined8 *)((glContextWord4858 - iVar5) + loopIndex3);
+        *(undefined8 *)((int)carriedVertices + loopIndex3) = *(undefined8 *)((glContextWord4858 - vertexStrideThenCarryByteCount) + loopIndex3);
         loopIndex3 = loopIndex3 + 8;
         qwordsLeft = qwordsLeft - 1;
       } while (qwordsLeft != 0);
@@ -621,13 +621,13 @@ void _gleFlushPrimitiveTCLFunc(glContext)
     break;
   case 5:
   case 8:
-    iVar2 = iVar5 * 2;
+    doubledStrideThenNewBufferWriteCursor = vertexStrideThenCarryByteCount * 2;
     loopIndex9 = 0;
     glContextPtr4858 = *(int *)(glContext + 0x4858);
-    carryOffset = iVar5 * -2;
-    iVar5 = iVar2;
-    if (0 < iVar2) {
-      qwordsLeft = iVar2 + 7U >> 3;
+    carryOffset = vertexStrideThenCarryByteCount * -2;
+    vertexStrideThenCarryByteCount = doubledStrideThenNewBufferWriteCursor;
+    if (0 < doubledStrideThenNewBufferWriteCursor) {
+      qwordsLeft = doubledStrideThenNewBufferWriteCursor + 7U >> 3;
       do {
         *(undefined8 *)((int)carriedVertices + loopIndex9) = *(undefined8 *)(glContextPtr4858 + carryOffset + loopIndex9);
         loopIndex9 = loopIndex9 + 8;
@@ -639,17 +639,17 @@ void _gleFlushPrimitiveTCLFunc(glContext)
     loopIndex4 = 0;
     glContextWord48582 = *(int *)(glContext + 0x4858);
     glContextPtr4868 = *(int *)(glContext + 0x4868);
-    if (0 < iVar5) {
+    if (0 < vertexStrideThenCarryByteCount) {
       do {
         *(undefined8 *)((int)carriedVertices + loopIndex4) = *(undefined8 *)(glContextPtr4868 + loopIndex4);
         loopIndex4 = loopIndex4 + 8;
-      } while (loopIndex4 < iVar5);
+      } while (loopIndex4 < vertexStrideThenCarryByteCount);
     }
     loopIndex5 = 0;
-    if (0 < iVar5) {
-      qwordsLeft = iVar5 + 7U >> 3;
+    if (0 < vertexStrideThenCarryByteCount) {
+      qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)carriedVertices + loopIndex5 + iVar5) = *(undefined8 *)((glContextWord48582 - iVar5) + loopIndex5);
+        *(undefined8 *)((int)carriedVertices + loopIndex5 + vertexStrideThenCarryByteCount) = *(undefined8 *)((glContextWord48582 - vertexStrideThenCarryByteCount) + loopIndex5);
         loopIndex5 = loopIndex5 + 8;
         qwordsLeft = qwordsLeft - 1;
       } while (qwordsLeft != 0);
@@ -657,44 +657,44 @@ void _gleFlushPrimitiveTCLFunc(glContext)
     break;
   case 9:
     loopIndex6 = 0;
-    iVar4 = *(int *)(glContext + 0x4858);
+    writeCursorThenLastVertexPtr = *(int *)(glContext + 0x4858);
     glContextPtr4868 = *(int *)(glContext + 0x4868);
-    if (0 < iVar5) {
+    if (0 < vertexStrideThenCarryByteCount) {
       do {
         *(undefined8 *)((int)carriedVertices + loopIndex6) = *(undefined8 *)(glContextPtr4868 + loopIndex6);
         loopIndex6 = loopIndex6 + 8;
-      } while (loopIndex6 < iVar5);
+      } while (loopIndex6 < vertexStrideThenCarryByteCount);
     }
     loopIndex7 = 0;
-    iVar4 = iVar4 - iVar5;
-    if (0 < iVar5) {
-      qwordsLeft = iVar5 + 7U >> 3;
+    writeCursorThenLastVertexPtr = writeCursorThenLastVertexPtr - vertexStrideThenCarryByteCount;
+    if (0 < vertexStrideThenCarryByteCount) {
+      qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
       do {
-        *(undefined8 *)((int)carriedVertices + loopIndex7 + iVar5) = *(undefined8 *)(iVar4 + loopIndex7);
+        *(undefined8 *)((int)carriedVertices + loopIndex7 + vertexStrideThenCarryByteCount) = *(undefined8 *)(writeCursorThenLastVertexPtr + loopIndex7);
         loopIndex7 = loopIndex7 + 8;
         qwordsLeft = qwordsLeft - 1;
       } while (qwordsLeft != 0);
     }
     if ((*(short *)(glContext + 0x34d2) == 0x1b01) || (*(short *)(glContext + 0x34d0) == 0x1b01)) {
-      *(undefined1 *)(iVar4 + *(short *)(glContext + 0x487e)) = 0;
+      *(undefined1 *)(writeCursorThenLastVertexPtr + *(short *)(glContext + 0x487e)) = 0;
     }
   }
   (**(code **)(glContext + 0x4a08))(glContext);
   bufferVertexCount[0] = *(int *)(glContext + 0x4a14);
-  iVar2 = (**(code **)(glContext + 0x46e8))
+  doubledStrideThenNewBufferWriteCursor = (**(code **)(glContext + 0x46e8))
                     (*(undefined4 *)(glContext + 0x4688),(int)*(short *)(glContext + 0x4a10),bufferVertexCount);
-  *(int *)(glContext + 0x4868) = iVar2;
-  *(int *)(glContext + 0x485c) = iVar2 + *(short *)(glContext + 0x487c) * bufferVertexCount[0];
+  *(int *)(glContext + 0x4868) = doubledStrideThenNewBufferWriteCursor;
+  *(int *)(glContext + 0x485c) = doubledStrideThenNewBufferWriteCursor + *(short *)(glContext + 0x487c) * bufferVertexCount[0];
   switch(*(undefined2 *)(glContext + 0x4a10)) {
   default:
     goto switchD_00056410_caseD_0;
   case 2:
   case 3:
     loopIndex = 0;
-    if (0 < iVar5) {
-      qwordsLeft = iVar5 + 7U >> 3;
+    if (0 < vertexStrideThenCarryByteCount) {
+      qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
       do {
-        *(undefined8 *)(iVar2 + loopIndex) = *(undefined8 *)((int)carriedVertices + loopIndex);
+        *(undefined8 *)(doubledStrideThenNewBufferWriteCursor + loopIndex) = *(undefined8 *)((int)carriedVertices + loopIndex);
         loopIndex = loopIndex + 8;
         qwordsLeft = qwordsLeft - 1;
       } while (qwordsLeft != 0);
@@ -705,22 +705,22 @@ void _gleFlushPrimitiveTCLFunc(glContext)
       *(undefined1 *)((int)carriedVertices + (int)*(short *)(glContext + 0x487e)) = 0;
     }
   case 6:
-    iVar5 = iVar5 << 1;
+    vertexStrideThenCarryByteCount = vertexStrideThenCarryByteCount << 1;
   case 5:
   case 8:
     loopIndex2 = 0;
-    if (0 < iVar5) {
-      qwordsLeft = iVar5 + 7U >> 3;
+    if (0 < vertexStrideThenCarryByteCount) {
+      qwordsLeft = vertexStrideThenCarryByteCount + 7U >> 3;
       do {
-        *(undefined8 *)(iVar2 + loopIndex2) = *(undefined8 *)((int)carriedVertices + loopIndex2);
+        *(undefined8 *)(doubledStrideThenNewBufferWriteCursor + loopIndex2) = *(undefined8 *)((int)carriedVertices + loopIndex2);
         loopIndex2 = loopIndex2 + 8;
         qwordsLeft = qwordsLeft - 1;
       } while (qwordsLeft != 0);
     }
   }
-  iVar2 = iVar2 + iVar5;
+  doubledStrideThenNewBufferWriteCursor = doubledStrideThenNewBufferWriteCursor + vertexStrideThenCarryByteCount;
 switchD_00056410_caseD_0:
-  *(int *)(glContext + 0x4858) = iVar2;
+  *(int *)(glContext + 0x4858) = doubledStrideThenNewBufferWriteCursor;
   return;
 }
 
@@ -1282,9 +1282,9 @@ void _glBegin_NoopExec(int glContext,undefined4 mode,double forwardedFloatArg1Th
   uint dispatchFlags;
   uint changeWord3;
   int *changeWordCursor;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
+  double f1AfterCall;
+  double f1AfterCall1;
+  double f1AfterCall2;
   
   if (*(char *)(glContext + 0x759c) == '\0') {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1296,7 +1296,7 @@ void _glBegin_NoopExec(int glContext,undefined4 mode,double forwardedFloatArg1Th
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    forwardedFloatArg1ThenCalleeResult = extraout_f1;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
 LAB_000574fc:
@@ -1375,7 +1375,7 @@ LAB_000574e0:
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,changeWordCursor);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
-       (forwardedFloatArg1ThenCalleeResult = extraout_f1_01, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
+       (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
     goto LAB_000574e0;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;

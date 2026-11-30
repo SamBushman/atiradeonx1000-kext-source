@@ -1,0 +1,16 @@
+local	_gleVtxLightRGBAFront_body	fVar1	inverseDistance	CONFIRMED	FLOAT 1.0 / length returned by the light-vector normalize, multiplying the attenuation terms (quadratic*inv*inv + linear*inv + constant)
+local	_gleVtxLightRGBAFront_body	iVar4	glContextForCalls	CONFIRMED	glContext copy held in r3 for the _gleLightExponentPow/_gleMaterialShinePow calls
+local	_gleVtxLightRGBAFront_body	dVar14	powResult	CONFIRMED	result of _gleLightExponentPow (spot exponent) and of _pow(specular dot, shininess)
+local	_gleVtxLightRGBAFront_body	local_ac	epsilonConstantPtr	CONFIRMED	address of the literal FLOAT_00108e80 (epsilon): dereferenced for the distance < epsilon test
+local	_gleVtxLightRGBAFront_body	fparam_1	f1ScratchSpotCosThenDiffuseDotThenSpecularDotThenPow	INFERRED	FPR f1 reused as scratch: incoming f1 (unused), the negated spot cosine -(L.spotDir), the callee f1 results, the diffuse dot product, the specular half-vector dot product and its _pow result
+local	_gleVtxLightSpecRGBABackPtr	dVar17	normalYThenSpecularDotThenPow	CONFIRMED	vertex+0x44 (normal Y) while the diffuse dot is computed, then the specular dot product (half vector or cross-adjusted light), then its _pow result
+local	_gleVtxLightSpecRGBABackPtr	local_100	toLightXThenDirectionalCrossX	CONFIRMED	X component of the to-light vector (first word of the vector whose address is passed to _gleVectorNormalize), and in the directional light branch the X component of the cross product scratch
+local	_gleVtxLightSpecRGBABackPtr	local_f8	directionalLightZCopy	CONFIRMED	copy of lightRecord+0x4a84 (directional light direction Z) stored in the directional light branch next to the cross product scratch
+local	_gleVtxLightFastRGBAFront	iVar2	glContextForCalls	CONFIRMED	glContext copy held in r3 for the _gleMaterialShinePow call
+local	_gleVtxLightFastRGBAFront	iVar7	lightProducts	CONFIRMED	per-light product block material+0x50 advanced by 0x30 per light (diffuse at +0x10..+0x18, specular at +0x20..+0x28)
+local	_gleVtxLightFastRGBAFront	iVar9	lightRecord	CONFIRMED	state block of light i (stride 0x6c from ctx+0x4a70: position/direction at +0xc..+0x14), advanced by 0x6c per light
+local	_gleVtxLightFastRGBAFront	dVar10	diffuseDotThenSpecularDotThenPow	CONFIRMED	N.L diffuse dot product of the light, then the N.H specular dot product, then the _gleMaterialShinePow result
+local	_gleVtxLightFastRGBAFront	dVar11	colorB	CONFIRMED	blue accumulator, initialised from material+0x1f0 and stored to vertex+0x38
+local	_gleVtxLightFastRGBAFront	dVar12	colorG	CONFIRMED	green accumulator, initialised from material+0x1ec and stored to vertex+0x34
+local	_gleVtxLightFastRGBAFront	dVar13	colorR	CONFIRMED	red accumulator, initialised from material+0x1e8 and stored to vertex+0x30
+local	_gleVtxLightFastRGBAFront	fparam_8	normalZ	CONFIRMED	vertex+0x48 (normal Z) loaded into the 8th FPR, used in the dot products and forwarded as stale 8th float argument of _gleMaterialShinePow

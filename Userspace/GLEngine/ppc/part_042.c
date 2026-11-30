@@ -955,12 +955,12 @@ void _gleFeedbackDrawPixels(glContext, rasterPositionVertex)
 }
 
 /* _gleFeedbackBitmap @ 0xcc0d0 (72 bytes) */
-void _gleFeedbackBitmap(glContext, param_2)
+void _gleFeedbackBitmap(glContext, vertex)
   undefined4 glContext;
-  undefined4 param_2;
+  undefined4 vertex;
 {
   ((void (*)())_gleFeedbackToken)(glContext,(double)FLOAT_00108f24);
-  _gleFeedbackHitRecord(glContext,param_2);
+  _gleFeedbackHitRecord(glContext,vertex);
   return;
 }
 

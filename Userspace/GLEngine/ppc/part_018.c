@@ -2559,15 +2559,15 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
 {
   undefined4 glErrorCode;
   int listRecord;
-  undefined4 extraout_r4;
-  undefined4 extraout_r4_00;
-  undefined4 extraout_r4_01;
-  undefined4 extraout_r4_02;
-  undefined4 extraout_r4_03;
-  undefined4 extraout_r4_04;
-  undefined4 extraout_r4_05;
-  undefined4 extraout_r4_06;
-  undefined4 extraout_r4_07;
+  undefined4 r4AfterCall;
+  undefined4 r4AfterCall1;
+  undefined4 r4AfterCall2;
+  undefined4 r4AfterCall3;
+  undefined4 r4AfterCall4;
+  undefined4 r4AfterCall5;
+  undefined4 r4AfterCall6;
+  undefined4 r4AfterCall7;
+  undefined4 r4AfterCall8;
   int recordSize;
   int forwardedUorder;
   double incomingFpr5;
@@ -2590,7 +2590,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Color_ListExec_001101bc,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2ColordLoad)(glContext,extraout_r4_01,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
+            ((void (*)())_gleMap2ColordLoad)(glContext,r4AfterCall2,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
                                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                                incomingFpr11,incomingFpr12,incomingFpr13);
@@ -2605,7 +2605,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Index_ListExec_001101b8,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2IndexdLoad)(glContext,extraout_r4_02,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
+            ((void (*)())_gleMap2IndexdLoad)(glContext,r4AfterCall3,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
                                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                                incomingFpr11,incomingFpr12,incomingFpr13);
@@ -2620,7 +2620,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Normal_ListExec_001101b4,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2NormaldLoad)(glContext,extraout_r4_03,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
+            ((void (*)())_gleMap2NormaldLoad)(glContext,r4AfterCall4,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                 v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
                                 u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                                 incomingFpr11,incomingFpr12,incomingFpr13);
@@ -2635,7 +2635,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture1_ListExec_001101b0,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Texture1dLoad)(glContext,extraout_r4_04,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Texture1dLoad)(glContext,r4AfterCall5,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
@@ -2649,7 +2649,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture2_ListExec_001101ac,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Texture2dLoad)(glContext,extraout_r4_05,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Texture2dLoad)(glContext,r4AfterCall6,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
@@ -2663,7 +2663,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture3_ListExec_001101a8,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Texture3dLoad)(glContext,extraout_r4_06,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Texture3dLoad)(glContext,r4AfterCall7,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
@@ -2677,7 +2677,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture4_ListExec_001101a4,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Texture4dLoad)(glContext,extraout_r4_07,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Texture4dLoad)(glContext,r4AfterCall8,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
@@ -2691,7 +2691,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Vertex3_ListExec_001101c4,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Vertex3dLoad)(glContext,extraout_r4,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Vertex3dLoad)(glContext,r4AfterCall,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
@@ -2705,7 +2705,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           forwardedUorder = uorder;
           listRecord = _gleAddListItem(glContext,PTR__glMap2Vertex4_ListExec_001101c0,recordSize);
           if (listRecord != 0) {
-            ((void (*)())_gleMap2Vertex4dLoad)(glContext,extraout_r4_00,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
+            ((void (*)())_gleMap2Vertex4dLoad)(glContext,r4AfterCall1,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;

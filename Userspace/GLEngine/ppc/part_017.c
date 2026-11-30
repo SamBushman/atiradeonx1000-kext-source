@@ -697,9 +697,8 @@ void _glGetConvolutionFilter_Exec(glContext, target, format, type, image)
   int image;
 {
   undefined4 glErrorCode;
-  int iVar2;
-  int iVar3;
-  int pixelPackBuffer;
+  int filterRecordThenImageEndOffset;
+  int typeFormatOkThenPixelPackBuffer;
   int elementSize;
   double bytesPerElement;
   
@@ -711,32 +710,32 @@ void _glGetConvolutionFilter_Exec(glContext, target, format, type, image)
       glErrorCode = 0x500;
       goto LAB_0006a0fc;
     }
-    iVar3 = _CheckTypeFormat(format,type);
-    if (iVar3 != 0) {
-      pixelPackBuffer = *(int *)(glContext + 0x4a68);
-      if (pixelPackBuffer == 0) {
+    typeFormatOkThenPixelPackBuffer = _CheckTypeFormat(format,type);
+    if (typeFormatOkThenPixelPackBuffer != 0) {
+      typeFormatOkThenPixelPackBuffer = *(int *)(glContext + 0x4a68);
+      if (typeFormatOkThenPixelPackBuffer == 0) {
 LAB_0006a124:
         _gleGetConvolutionFilter(glContext,target,format,type,image);
         return;
       }
       bytesPerElement = (double)((double (*)())_gleBytesPerElement)(type);
-      iVar2 = glContext + 0x3298;
+      filterRecordThenImageEndOffset = glContext + 0x3298;
       elementSize = (int)bytesPerElement;
       if (target != 0x8010) {
-        iVar2 = glContext + 0x32d8;
+        filterRecordThenImageEndOffset = glContext + 0x32d8;
       }
-      iVar2 = _gleOffsetLimitImage
-                        (glContext + 0x31b0,*(undefined4 *)(iVar2 + 0x38),
-                         *(undefined4 *)(iVar2 + 0x3c),format,type,image);
-      if (iVar2 <= *(int *)(pixelPackBuffer + 0x38)) {
+      filterRecordThenImageEndOffset = _gleOffsetLimitImage
+                        (glContext + 0x31b0,*(undefined4 *)(filterRecordThenImageEndOffset + 0x38),
+                         *(undefined4 *)(filterRecordThenImageEndOffset + 0x3c),format,type,image);
+      if (filterRecordThenImageEndOffset <= *(int *)(typeFormatOkThenPixelPackBuffer + 0x38)) {
         if (elementSize == 0) {
           elementSize = _glePixelBytes(format,type);
         }
         if (image == (image / elementSize) * elementSize) {
-          if (*(int *)(pixelPackBuffer + 0x40) != 0) {
-            _gleSynchronizePluginBuffer(glContext,pixelPackBuffer + 0x10);
+          if (*(int *)(typeFormatOkThenPixelPackBuffer + 0x40) != 0) {
+            _gleSynchronizePluginBuffer(glContext,typeFormatOkThenPixelPackBuffer + 0x10);
           }
-          image = image + *(int *)(pixelPackBuffer + 0x30);
+          image = image + *(int *)(typeFormatOkThenPixelPackBuffer + 0x30);
           goto LAB_0006a124;
         }
       }

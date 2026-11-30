@@ -1216,7 +1216,7 @@ void _gleGenerateMipmapData(glContext, texture, face, sourceLevel, lastLevelThen
   bool isOneDimensional;
   bool isTwoDimensional;
   ushort destWidth;
-  ushort uVar6;
+  ushort destHeight16;
   ushort format;
   ushort pixelType;
   ushort dimensionCode;
@@ -1230,10 +1230,10 @@ void _gleGenerateMipmapData(glContext, texture, face, sourceLevel, lastLevelThen
   undefined4 rgbaRowBytes;
   undefined4 compressedBuffer;
   undefined4 compressedRowBytes;
-  undefined1 *puVar13;
-  undefined1 *puVar14;
+  undefined1 *dstConvertDescPtrA;
+  undefined1 *dstConvertDescPtrB;
   int incomingR8;
-  undefined *puVar15;
+  undefined *convertTypeArg7;
   int incomingR10;
   int cursorOrColumnsOrSkipBytes;
   int srcCursor3;
@@ -1271,34 +1271,34 @@ void _gleGenerateMipmapData(glContext, texture, face, sourceLevel, lastLevelThen
   int iStack00000020;
   int iStack00000028;
   uint destHeight;
-  int local_1b0;
-  undefined4 local_1ac;
-  undefined1 auStack_1a8 [4];
-  undefined1 auStack_1a4 [4];
-  undefined4 local_1a0;
-  undefined4 local_19c;
-  undefined1 auStack_198 [4];
-  undefined1 auStack_194 [4];
-  undefined4 local_190;
-  uint local_18c;
-  uint local_188;
-  uint local_184;
-  uint local_180;
-  undefined1 local_144;
-  undefined4 local_140;
-  undefined4 local_13c;
-  undefined1 auStack_138 [4];
-  undefined1 auStack_134 [4];
-  undefined4 local_130;
-  undefined4 local_12c;
-  undefined1 auStack_128 [4];
-  undefined1 auStack_124 [4];
-  undefined4 local_120;
-  undefined4 local_11c;
-  undefined4 local_118;
-  uint local_114;
-  uint local_110;
-  undefined1 local_d4;
+  int decodeSrcImagePtr;
+  undefined4 decodeSrcRowBytes;
+  undefined1 decodeSrcConvertDescA [4];
+  undefined1 decodeSrcConvertDescB [4];
+  undefined4 decodeDstImagePtr;
+  undefined4 decodeDstRowBytes;
+  undefined1 decodeDstConvertDescA [4];
+  undefined1 decodeDstConvertDescB [4];
+  undefined4 decodeUnitCount;
+  uint decodeCopyFlags;
+  uint decodePixelOpFlags;
+  uint decodeImageWidth;
+  uint decodeImageHeight;
+  undefined1 decodeDescByte6c;
+  undefined4 encodeSrcImagePtr;
+  undefined4 encodeSrcRowBytes;
+  undefined1 encodeSrcConvertDescA [4];
+  undefined1 encodeSrcConvertDescB [4];
+  undefined4 encodeDstImagePtr;
+  undefined4 encodeDstRowBytes;
+  undefined1 encodeDstConvertDescA [4];
+  undefined1 encodeDstConvertDescB [4];
+  undefined4 encodeUnitCount;
+  undefined4 encodeCopyFlags;
+  undefined4 encodePixelOpFlags;
+  uint encodeImageWidth;
+  uint encodeImageHeight;
+  undefined1 encodeDescByte6c;
   int sourceImage;
   int nextLevel;
   int levelsToRecompress;
@@ -1397,7 +1397,7 @@ LAB_000faa98:
         if (5 >= typeBorderDepthOrRowCount) {
           if (typeBorderDepthOrRowCount == 0) {
             levelRecordThenComponentCount = 4;
-            puVar15 = &DAT_0010a634;
+            convertTypeArg7 = &DAT_0010a634;
             filter1D = (code *)PTR__gle8888Filter1_001115d8;
             originalCompressedData = *(int *)(sourceImage + 0x14);
             decodedData = _malloc((uint)*(ushort *)(sourceImage + 4) * 4 * (uint)*(ushort *)(sourceImage + 6) *
@@ -1410,22 +1410,22 @@ LAB_000faa98:
             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(sourceImage + 4));
             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(sourceImage + 0x10),0,
                                   (uint)*(ushort *)(sourceImage + 0xc));
-            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,auStack_1a8,auStack_1a4,lastLevelThenLevelArg,
-                            incomingR8,puVar15,incomingR10);
-            puVar13 = auStack_198;
-            puVar14 = auStack_194;
-            _glgConvertType(0x1908,0x8035,puVar13,puVar14,lastLevelThenLevelArg,incomingR8,puVar15,incomingR10);
-            local_190 = 2;
-            local_184 = (uint)*(ushort *)(sourceImage + 4);
-            local_180 = (uint)*(ushort *)(sourceImage + 6);
-            local_1b0 = originalCompressedData;
-            local_1a0 = *(undefined4 *)(sourceImage + 0x14);
-            local_144 = (undefined1)pixelType;
-            local_1ac = compressedRowBytes;
-            local_19c = rgbaRowBytes;
-            local_18c = typeBorderDepthOrRowCount;
-            local_188 = typeBorderDepthOrRowCount;
-            _glgProcessPixels(iStack00000018 + 0x31a8,&local_1b0,puVar13,puVar14,lastLevelThenLevelArg,incomingR8,
+            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,decodeSrcConvertDescA,decodeSrcConvertDescB,lastLevelThenLevelArg,
+                            incomingR8,convertTypeArg7,incomingR10);
+            dstConvertDescPtrA = decodeDstConvertDescA;
+            dstConvertDescPtrB = decodeDstConvertDescB;
+            _glgConvertType(0x1908,0x8035,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,convertTypeArg7,incomingR10);
+            decodeUnitCount = 2;
+            decodeImageWidth = (uint)*(ushort *)(sourceImage + 4);
+            decodeImageHeight = (uint)*(ushort *)(sourceImage + 6);
+            decodeSrcImagePtr = originalCompressedData;
+            decodeDstImagePtr = *(undefined4 *)(sourceImage + 0x14);
+            decodeDescByte6c = (undefined1)pixelType;
+            decodeSrcRowBytes = compressedRowBytes;
+            decodeDstRowBytes = rgbaRowBytes;
+            decodeCopyFlags = typeBorderDepthOrRowCount;
+            decodePixelOpFlags = typeBorderDepthOrRowCount;
+            _glgProcessPixels(iStack00000018 + 0x31a8,&decodeSrcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,
                               iStack00000018,incomingR10);
             bytesPerPixel = 4;
             goto LAB_000facc8;
@@ -1691,23 +1691,23 @@ LAB_000facc8:
             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 4));
             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 0xc)
                                  );
-            _glgConvertType(0x1908,0x8035,auStack_138,auStack_134,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
-            puVar13 = auStack_128;
-            puVar14 = auStack_124;
-            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,auStack_128,auStack_124,lastLevelThenLevelArg,incomingR8
+            _glgConvertType(0x1908,0x8035,encodeSrcConvertDescA,encodeSrcConvertDescB,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
+            dstConvertDescPtrA = encodeDstConvertDescA;
+            dstConvertDescPtrB = encodeDstConvertDescB;
+            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,encodeDstConvertDescA,encodeDstConvertDescB,lastLevelThenLevelArg,incomingR8
                             ,savedGlContext,incomingR10);
-            local_11c = 0;
-            local_120 = 2;
-            local_118 = 0;
-            local_114 = (uint)*(ushort *)(srcCursorLevelImageOrOffset + 4);
-            local_110 = (uint)*(ushort *)(srcCursorLevelImageOrOffset + 6);
-            local_140 = decodedLevelData;
-            local_130 = *(undefined4 *)(srcCursorLevelImageOrOffset + 0x14);
+            encodeCopyFlags = 0;
+            encodeUnitCount = 2;
+            encodePixelOpFlags = 0;
+            encodeImageWidth = (uint)*(ushort *)(srcCursorLevelImageOrOffset + 4);
+            encodeImageHeight = (uint)*(ushort *)(srcCursorLevelImageOrOffset + 6);
+            encodeSrcImagePtr = decodedLevelData;
+            encodeDstImagePtr = *(undefined4 *)(srcCursorLevelImageOrOffset + 0x14);
             srcCursorLevelImageOrOffset = srcCursorLevelImageOrOffset + 0x18;
-            local_d4 = 0;
-            local_13c = rgbaRowBytes;
-            local_12c = compressedRowBytes;
-            _glgProcessPixels(pixelTransferState,&local_140,puVar13,puVar14,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
+            encodeDescByte6c = 0;
+            encodeSrcRowBytes = rgbaRowBytes;
+            encodeDstRowBytes = compressedRowBytes;
+            _glgProcessPixels(pixelTransferState,&encodeSrcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
             _free(decodedLevelData);
             levelsToRecompress = levelsToRecompress + -1;
           } while (levelsToRecompress != 0);
@@ -1829,9 +1829,9 @@ LAB_000facc8:
       destWidth = *(ushort *)(destLevelRecord + 200);
       incomingR10 = 0;
       typeBorderDepthOrRowCount = 1;
-      uVar6 = *(ushort *)(destLevelRecord + 0xca);
+      destHeight16 = *(ushort *)(destLevelRecord + 0xca);
 LAB_000fb8d8:
-      destHeight = (uint)uVar6;
+      destHeight = (uint)destHeight16;
       incomingR8 = borderCopy;
       srcCursorLevelImageOrOffset = borderCopy;
 LAB_000fb8dc:
@@ -2074,7 +2074,7 @@ LAB_000fb8dc:
           (*filter3D)(rowPixelsStrideOrCursor,srcCursorLevelImageOrOffset - bytesPerPixel,levelRecordThenComponentCount,bytesPerPixel,rowBytes,sliceBytes);
         }
         destWidth = *(ushort *)(destLevelRecord + 200);
-        uVar6 = *(ushort *)(destLevelRecord + 0xca);
+        destHeight16 = *(ushort *)(destLevelRecord + 0xca);
         typeBorderDepthOrRowCount = (uint)*(ushort *)(destLevelRecord + 0xcc);
         incomingR10 = borderCopy;
         goto LAB_000fb8d8;
