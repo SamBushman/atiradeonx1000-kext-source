@@ -6,6 +6,13 @@ image (the `#anchor` row too: its rebuilt column is the address of the anchor fu
 and its row dropped."""
 import sys
 led, nmf = sys.argv[1:3]
+# optional 3rd argument: the corpus ledger (Userspace/<X>/ppc/ledger.tsv: `stockaddr<TAB>size<TAB>name<TAB>part<TAB>status`). A row whose name is not in the nm (the function was renamed since the
+# ledger was made, e.g. FUN_xxxx -> a real name) is resolved through its STOCK address (column 3) to the corpus's current name instead of being dropped.
+by_addr = {}
+if len(sys.argv) > 3:
+    for l in open(sys.argv[3]):
+        q = l.rstrip('\n').split('\t')
+        if len(q) >= 3 and q[0].startswith('0x'): by_addr[int(q[0], 16)] = q[2]
 nm = {}
 for l in open(nmf):
     p = l.split()
@@ -19,6 +26,10 @@ for l in open(led):
         n = p[1]
     else:
         print(l, end=''); continue
+    if n not in nm and len(p) >= 3 and by_addr:
+        try: n2 = by_addr.get(int(p[2], 16))
+        except ValueError: n2 = None
+        if n2 in nm: sys.stderr.write('retarget: %s -> %s (via stock address %s)\n' % (n, n2, p[2])); p[1] = n2; n = n2
     if n not in nm: sys.stderr.write('retarget: %s not in nm, row dropped\n' % n); miss += 1; continue
     p[3] = nm[n]; print('\t'.join(p))
 sys.stderr.write('retargeted %s (%d dropped)\n' % (led, miss))
