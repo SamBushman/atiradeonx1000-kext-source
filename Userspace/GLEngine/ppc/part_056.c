@@ -174,25 +174,25 @@ int _gleVPEmulate(glContext, vertexCountThenRemaining)
   int vertexCountThenRemaining;
 {
   uint bitInWord;
-  undefined4 uVar2;
+  undefined4 emulatedProgramWordB0;
   undefined2 batchClipCodes;
   int emulatedProgram;
-  undefined4 uVar5;
+  undefined4 localParamsOrConstantFile;
   byte *vertexFlagByteCursor;
   int vertexBaseThenCursorThenFlagBits;
   int emulatorThenRemainingThenWordIndex;
   uint vertexBitIndex;
-  double dVar10;
+  double vertexValueCallbackResult;
   
   emulatorThenRemainingThenWordIndex = *(int *)(glContext + 0x4a5c);
   vertexBaseThenCursorThenFlagBits = *(int *)(glContext + 0x4864);
   if (*(int *)(glContext + 0x5434) == 0) {
-    uVar5 = *(undefined4 *)(*(int *)(glContext + 0x5420) + 0x4e0);
+    localParamsOrConstantFile = *(undefined4 *)(*(int *)(glContext + 0x5420) + 0x4e0);
     emulatedProgram = *(int *)(*(int *)(glContext + 0x5420) + 0x4e4);
   }
   else {
     emulatedProgram = *(int *)(*(int *)(glContext + 0x5430) + 0x20);
-    uVar5 = *(undefined4 *)(emulatedProgram + 0x51c);
+    localParamsOrConstantFile = *(undefined4 *)(emulatedProgram + 0x51c);
     emulatedProgram = *(int *)(emulatedProgram + 0x4dc);
   }
   batchClipCodes = 0;
@@ -200,9 +200,9 @@ int _gleVPEmulate(glContext, vertexCountThenRemaining)
     *(undefined4 *)(emulatorThenRemainingThenWordIndex + 0xd8c) = *(undefined4 *)(glContext + 0x4854);
     *(int *)(emulatorThenRemainingThenWordIndex + 0xd9c) = glContext;
     *(int *)(emulatorThenRemainingThenWordIndex + 0xd88) = vertexBaseThenCursorThenFlagBits;
-    uVar2 = *(undefined4 *)(emulatedProgram + 0xb0);
-    *(undefined4 *)(emulatorThenRemainingThenWordIndex + 0xd98) = uVar5;
-    *(undefined4 *)(emulatorThenRemainingThenWordIndex + 0xd90) = uVar2;
+    emulatedProgramWordB0 = *(undefined4 *)(emulatedProgram + 0xb0);
+    *(undefined4 *)(emulatorThenRemainingThenWordIndex + 0xd98) = localParamsOrConstantFile;
+    *(undefined4 *)(emulatorThenRemainingThenWordIndex + 0xd90) = emulatedProgramWordB0;
     *(int *)(emulatorThenRemainingThenWordIndex + 0xd94) = glContext + 0x360;
     _PPEmulatorAttachProgram(emulatorThenRemainingThenWordIndex,emulatedProgram);
     *(undefined4 *)(emulatedProgram + 0xb8) = 0x100;
@@ -210,8 +210,8 @@ int _gleVPEmulate(glContext, vertexCountThenRemaining)
     emulatorThenRemainingThenWordIndex = vertexCountThenRemaining;
     if (*(char *)(glContext + 0x316a) != '\0') {
       for (; emulatorThenRemainingThenWordIndex != 0; emulatorThenRemainingThenWordIndex = emulatorThenRemainingThenWordIndex + -1) {
-        dVar10 = (double)(**(double ( **)(int,double))(glContext + 0x4fe4))(glContext, (double)*(float *)(vertexBaseThenCursorThenFlagBits + 0x5c));
-        *(float *)(vertexBaseThenCursorThenFlagBits + 0x4c) = (float)dVar10;
+        vertexValueCallbackResult = (double)(**(double ( **)(int,double))(glContext + 0x4fe4))(glContext, (double)*(float *)(vertexBaseThenCursorThenFlagBits + 0x5c));
+        *(float *)(vertexBaseThenCursorThenFlagBits + 0x4c) = (float)vertexValueCallbackResult;
         vertexBaseThenCursorThenFlagBits = vertexBaseThenCursorThenFlagBits + 0x100;
       }
     }

@@ -1319,8 +1319,8 @@ void _glUseProgramObjectARB_Exec(int glContext,int programObj,double fparam_1,do
   int *oldStageRecordSlots;
   int *srcCursor3;
   int remaining;
-  double extraout_f1;
-  double extraout_f1_00;
+  double f1AfterCall;
+  double f1AfterCall1;
   
   oldStageRecordSlots = (int *)0x0;
   newStageRecordSlots = (int *)0x0;
@@ -1329,7 +1329,7 @@ void _glUseProgramObjectARB_Exec(int glContext,int programObj,double fparam_1,do
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
-      fparam_1 = extraout_f1;
+      fparam_1 = f1AfterCall;
     }
     currentProgram = *(int *)(glContext + 0x5430);
     noPreviousProgram = currentProgram == 0;
@@ -1562,7 +1562,7 @@ LAB_00086c8c:
           }
         }
         *(int *)(iVar7 + 8) = *(int *)(iVar7 + 8) + 1;
-        fparam_1 = extraout_f1_00;
+        fparam_1 = f1AfterCall1;
         goto LAB_00086cd4;
       }
     }

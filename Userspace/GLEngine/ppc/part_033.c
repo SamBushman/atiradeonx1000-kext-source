@@ -2023,12 +2023,12 @@ int _glArrayElement_Comp(glContext, i)
   int glContext;
   undefined4 i;
 {
-  undefined1 uVar1;
+  undefined1 copiedSizeByte;
   uint enableWordHigh;
   undefined1 *srcCursor;
   uint enableWordLow;
   undefined1 *dstCursor2;
-  undefined4 uVar6;
+  undefined4 listItemAddResult;
   int clientState;
   code *vertexToListFunc;
   int listItemDataBytes;
@@ -2039,7 +2039,7 @@ int _glArrayElement_Comp(glContext, i)
   undefined1 *listItemData;
   longlong attributeBit;
   undefined4 attributeByteSizes;
-  undefined1 auStack_34 [4];
+  undefined1 attributeByteSizesEnd [4];
   
   clientState = *(int *)(glContext + 0x4a60);
   if (*(int *)(glContext + 0x48dc) != 0x14ff) {
@@ -2068,19 +2068,19 @@ int _glArrayElement_Comp(glContext, i)
     sizeSlotCursor = sizeSlotCursor + 1;
     attributeBitShift = attributeBitShift + 1;
     arrayComponentCountCursor = arrayComponentCountCursor + 0xc;
-  } while ((int)sizeSlotCursor <= (int)auStack_34);
+  } while ((int)sizeSlotCursor <= (int)attributeByteSizesEnd);
   dstCursor2 = (undefined1 *)_gleAddListItem(glContext,PTR__glArrayElement_ListExec_00110450,listItemDataBytes + 0x24)
   ;
-  uVar6 = 0;
+  listItemAddResult = 0;
   if (dstCursor2 != (undefined1 *)0x0) {
     *(int *)(dstCursor2 + 0x20) = listItemDataBytes;
     remaining = 0x20;
     srcCursor = (undefined1 *)((int)&attributeByteSizes + 3);
     listItemData = dstCursor2 + 0x24;
     do {
-      uVar1 = *srcCursor;
+      copiedSizeByte = *srcCursor;
       srcCursor = srcCursor + 4;
-      *dstCursor2 = uVar1;
+      *dstCursor2 = copiedSizeByte;
       dstCursor2 = dstCursor2 + 1;
       remaining = remaining + -1;
     } while (remaining != 0);
@@ -2089,9 +2089,9 @@ int _glArrayElement_Comp(glContext, i)
       vertexToListFunc = (code *)_gleGetVertexToListFunc(glContext);
       *(code **)(glContext + 0x488c) = vertexToListFunc;
     }
-    uVar6 = (*vertexToListFunc)(glContext,clientState + 0x30,listItemData,i);
+    listItemAddResult = (*vertexToListFunc)(glContext,clientState + 0x30,listItemData,i);
   }
-  return uVar6;
+  return listItemAddResult;
 }
 
 /* _glArrayElement_NoopExec @ 0xa5510 (668 bytes) */

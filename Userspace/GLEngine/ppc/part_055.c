@@ -1148,7 +1148,7 @@ void _gleVPRenderTriangles_body(glContext)
   uint vertexCursor;
   double f1AfterCall;
   double forwardedFpr1;
-  double extraout_f1_00;
+  double f1AfterCall1;
   double f1AfterCall2;
   double incomingFpr2;
   double incomingFpr3;

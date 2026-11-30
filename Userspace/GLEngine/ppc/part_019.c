@@ -4,10 +4,10 @@
 void _glMapVertexAttrib2fARB_Comp(int glContext,undefined4 index,uint size,undefined4 u1Shadow,undefined4 u2Shadow,undefined4 ustride,int uorder,undefined4 v1Shadow,undefined4 v2Shadow,undefined4 vstride,int vorder,undefined4 points,float u1,float u2,float v1,float v2)
 {
   undefined4 *listRecord;
-  undefined4 extraout_r4;
-  undefined4 extraout_r4_00;
-  undefined4 extraout_r4_01;
-  undefined4 extraout_r4_02;
+  undefined4 r4AfterCall;
+  undefined4 r4AfterCall1;
+  undefined4 r4AfterCall2;
+  undefined4 r4AfterCall3;
   int payloadBytes;
   undefined4 forwardedUstride;
   int forwardedUorder;
@@ -28,7 +28,7 @@ void _glMapVertexAttrib2fARB_Comp(int glContext,undefined4 index,uint size,undef
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib2ARB_ListExec_0011019c,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
-    ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,extraout_r4_00,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
+    ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,r4AfterCall1,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
@@ -46,7 +46,7 @@ LAB_00071b14:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib1ARB_ListExec_001101a0,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
-    ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,extraout_r4,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
+    ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,r4AfterCall,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
@@ -57,7 +57,7 @@ LAB_00071b14:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib3ARB_ListExec_00110198,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
-    ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,extraout_r4_01,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
+    ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,r4AfterCall2,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
@@ -69,7 +69,7 @@ LAB_00071b14:
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib4ARB_ListExec_00110194,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
-    ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,extraout_r4_02,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
+    ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,r4AfterCall3,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
@@ -3162,7 +3162,7 @@ int _glMaterialiv_Comp(glContext, face, pname, params)
   undefined *pname;
   undefined4 *params;
 {
-  undefined *puVar1;
+  undefined *ambientOrSpecularEnum;
   undefined4 *listRecord;
   
   listRecord = (undefined4 *)_gleAddListItem(glContext,PTR__glMaterialiv_ListExec_001101e4,0x18);
@@ -3173,12 +3173,12 @@ int _glMaterialiv_Comp(glContext, face, pname, params)
     if (pname < (undefined *)0x1601) {
       if (pname != ((unsigned char *)0x00001201)) {
         if (((unsigned char *)0x00001201) < pname) {
-          puVar1 = ((unsigned char *)0x00001202);
+          ambientOrSpecularEnum = ((unsigned char *)0x00001202);
         }
         else {
-          puVar1 = ((unsigned char *)0x00001200);
+          ambientOrSpecularEnum = ((unsigned char *)0x00001200);
         }
-        if (pname != puVar1) goto LAB_00076644;
+        if (pname != ambientOrSpecularEnum) goto LAB_00076644;
       }
     }
     else if (pname != (undefined *)0x1602) {

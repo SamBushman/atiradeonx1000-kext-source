@@ -987,7 +987,7 @@ void _glEndQuery_Exec(int glContext,int target,double forwardedFloatArg1ThenCall
   uint dirtyWord3ThenMasked;
   uint dispatchFlags;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterCall;
   
   if ((-1 < *(short *)(glContext + 0x4a10)) || (*(int *)(glContext + 0x7444) == 0)) {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1006,7 +1006,7 @@ void _glEndQuery_Exec(int glContext,int target,double forwardedFloatArg1ThenCall
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    forwardedFloatArg1ThenCalleeResult = extraout_f1;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00078fc8;
   framebufferObject = *(int *)(glContext + 0x744c);

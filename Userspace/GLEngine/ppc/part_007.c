@@ -670,7 +670,8 @@ void _gleTexLevelStorage(glContext, internalformat, format, type, storedFormat, 
   undefined2 *storedType;
   int border;
 {
-  uint uVar1;
+  uint alternateTypeEnum;
+  uint alternateInternalformatEnum;
   undefined2 chosenFormat;
   undefined2 chosenType;
   
@@ -735,9 +736,9 @@ LAB_00046c6c:
             return;
           }
           if (type != 0x8035) {
-            uVar1 = 0x8367;
+            alternateTypeEnum = 0x8367;
 LAB_00046d50:
-            if (type != uVar1) goto LAB_00046d64;
+            if (type != alternateTypeEnum) goto LAB_00046d64;
           }
         }
       }
@@ -878,7 +879,7 @@ LAB_00046d64:
             }
             else if (type < 0x8367) {
               if (type < 0x8363) {
-                uVar1 = 0x8362;
+                alternateTypeEnum = 0x8362;
                 goto LAB_00046d50;
               }
             }
@@ -1056,13 +1057,13 @@ LAB_00046f28:
             chosenFormat = 0x83f2;
             goto LAB_00046f28;
           }
-          uVar1 = 0x86dc;
+          alternateInternalformatEnum = 0x86dc;
         }
         else {
           if (internalformat == 0x86f5) goto LAB_00046f88;
-          uVar1 = 0x86f6;
+          alternateInternalformatEnum = 0x86f6;
         }
-        if (internalformat != uVar1) {
+        if (internalformat != alternateInternalformatEnum) {
           return;
         }
         goto LAB_00046f90;

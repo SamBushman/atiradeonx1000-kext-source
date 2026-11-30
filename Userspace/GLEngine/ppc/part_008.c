@@ -367,10 +367,10 @@ void _gleDrawArraysOrElements_VAR_Exec(int glContext,uint mode,undefined4 first,
   uint changeWord3;
   uint uVar11;
   int *changeWordCursor;
-  double extraout_f1;
-  double extraout_f1_00;
-  double extraout_f1_01;
-  double extraout_f1_02;
+  double f1AfterCall;
+  double f1AfterCall1;
+  double f1AfterCall2;
+  double f1AfterCall3;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
 LAB_0004f820:
@@ -427,7 +427,7 @@ LAB_0004f820:
   uVar6 = param_5;
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    fparam_1 = extraout_f1;
+    fparam_1 = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_0004faf0;
   framebufferObject = *(int *)(glContext + 0x744c);
@@ -488,7 +488,7 @@ LAB_0004f9c8:
                          (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,changeWordCursor);
       if ((((dispatchFlags & 3) != (uint)*(byte *)(glContext + 0x7580)) ||
           ((dispatchFlags & 4) != (uint)*(byte *)(glContext + 0x7581))) ||
-         (fparam_1 = extraout_f1_01, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0'))) {
+         (fparam_1 = f1AfterCall2, (dispatchFlags & 8) != (uint)(*(char *)(glContext + 0x759d) == '\0'))) {
         if ((dispatchFlags & 4) == 0) {
           dispatchFlags = dispatchFlags & 0xfffffffe;
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
@@ -519,7 +519,7 @@ LAB_0004faf0:
   if ((*(char *)(glContext + 0x7580) != '\0') &&
      (iVar7 = _gleExecuteVertexArrayRange
                         (glContext,param_5,mode,first,count,*(undefined4 *)(glContext + 0x48dc),
-                         *(undefined4 *)(glContext + 0x48d8)), fparam_1 = extraout_f1_02, iVar7 != 0))
+                         *(undefined4 *)(glContext + 0x48d8)), fparam_1 = f1AfterCall3, iVar7 != 0))
   {
     return;
   }
@@ -3759,13 +3759,13 @@ LAB_00054244:
 }
 
 /* _gleCheckCopyTexImageArgs @ 0x54328 (552 bytes) */
-int _gleCheckCopyTexImageArgs(glContext, level, internalformat, border, param_5, param_6)
+int _gleCheckCopyTexImageArgs(glContext, level, internalformat, border, depthFormatsAllowed, colorIndexFormatsAllowed)
   int glContext;
   uint level;
   int internalformat;
   uint border;
-  int param_5;
-  int param_6;
+  int depthFormatsAllowed;
+  int colorIndexFormatsAllowed;
 {
   bool levelInRange;
   bool formatIsSingleValue;
@@ -3803,7 +3803,7 @@ int _gleCheckCopyTexImageArgs(glContext, level, internalformat, border, param_5,
     if (32999 < internalformat) {
       if (2 < internalformat - 0x81a5U) goto LAB_000544e4;
 LAB_000544f8:
-      if (param_5 == 0) {
+      if (depthFormatsAllowed == 0) {
         if (*(int *)(glContext + 0x7574) != 0) {
           return 0;
         }
@@ -3816,7 +3816,7 @@ LAB_000544f8:
       formatOffset = internalformat - 0x804f;
       goto LAB_000544b8;
     }
-    if (param_6 != 0) goto LAB_00054528;
+    if (colorIndexFormatsAllowed != 0) goto LAB_00054528;
   }
   else {
     if (internalformat < 0x8700) {

@@ -2218,7 +2218,7 @@ void _gleRenderFlatTrianglesFunc_body(glContext)
   uint resumeCursorThenTriangleThirdVertex;
   double f1AfterCall;
   double forwardedFpr1;
-  double extraout_f1_00;
+  double f1AfterCall1;
   double f1AfterCall2;
   double incomingFpr2;
   double incomingFpr3;

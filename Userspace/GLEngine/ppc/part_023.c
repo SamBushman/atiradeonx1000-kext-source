@@ -799,7 +799,7 @@ void _glRasterPos3i_Exec(int glContext,uint x,uint y,uint z,double forwardedFloa
   uint dispatchFlags;
   uint dirtyWord3ThenMasked;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterCall;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
@@ -808,7 +808,7 @@ void _glRasterPos3i_Exec(int glContext,uint x,uint y,uint z,double forwardedFloa
       zCopy = z;
       if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
-        forwardedFloatArg1ThenCalleeResult = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall;
       }
       if (*(char *)(glContext + 0x4691) != '\0') {
         framebufferObject = *(int *)(glContext + 0x744c);
@@ -2073,7 +2073,7 @@ void _glRasterPos4i_Exec(int glContext,uint x,uint y,uint z,uint w,double forwar
   uint dispatchFlags;
   uint dirtyWord3ThenMasked;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterCall;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
@@ -2083,7 +2083,7 @@ void _glRasterPos4i_Exec(int glContext,uint x,uint y,uint z,uint w,double forwar
       wCopy = w;
       if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
-        forwardedFloatArg1ThenCalleeResult = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall;
       }
       if (*(char *)(glContext + 0x4691) != '\0') {
         framebufferObject = *(int *)(glContext + 0x744c);

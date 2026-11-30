@@ -177,13 +177,13 @@ undefined4 * _glPNTrianglesfATIX_Comp(undefined4 glContext,undefined4 pname,doub
 /* _glPNTrianglesfATIX_CompExec @ 0x7e3e4 (216 bytes) */
 void _glPNTrianglesfATIX_CompExec(int glContext,undefined4 pname,double param)
 {
-  int iVar1;
+  int paramAsInt;
   undefined4 glErrorCode;
   
   ((undefined4 * (*)())_glPNTrianglesfATIX_Comp)(glContext,pname,param);
   if (*(short *)(glContext + 0x4a10) < 0) {
-    iVar1 = (int)param;
-    if (((iVar1 == 0x6093) || (iVar1 < 0x6094)) || (iVar1 != 0x6094)) {
+    paramAsInt = (int)param;
+    if (((paramAsInt == 0x6093) || (paramAsInt < 0x6094)) || (paramAsInt != 0x6094)) {
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
@@ -1742,7 +1742,7 @@ void _glRasterPos2s_Exec(int glContext,uint x,uint y,double forwardedFloatArg1Th
   uint dispatchFlags;
   uint dirtyWord3ThenMasked;
   int *dirtyFlagWords;
-  double extraout_f1;
+  double f1AfterCall;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
@@ -1750,7 +1750,7 @@ void _glRasterPos2s_Exec(int glContext,uint x,uint y,double forwardedFloatArg1Th
       yCopy = y;
       if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
         _gleUpdateMatrixFunc(glContext);
-        forwardedFloatArg1ThenCalleeResult = extraout_f1;
+        forwardedFloatArg1ThenCalleeResult = f1AfterCall;
       }
       if (*(char *)(glContext + 0x4691) != '\0') {
         framebufferObject = *(int *)(glContext + 0x744c);

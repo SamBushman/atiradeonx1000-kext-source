@@ -1,0 +1,5 @@
+local	_gleUploadPluginTextureLevel	uVar1	levelHeight	CONFIRMED	ushort at textureLevel+0xe (height of the level; named levelHeight in _gleTextureImagePut-side code) copied to ctx+0x31b4
+local	_gleUploadPluginTextureLevel	a5	glContextWord31b8	CONFIRMED	saved copy of ctx+0x31b8, restored after the renderer upload call (same convention as glContextWord31b0)
+local	_gleUploadPluginTextureLevel	a7	glContextWord31b4	CONFIRMED	saved copy of ctx+0x31b4, restored after the renderer upload call
+local	_gleUploadPluginTextureLevel	iVar8	levelDataOrRendererSlot	INFERRED	first branch: textureLevel+0x14 (level pixel data, allocated by _gleAllocateTextureLevel when 0); second branch: rendererIndex*0x2e0+glContext (the renderer record whose +0x8884 callbacks and +0x85ac handle are used)
+local	_LFSParserParseSourceModifier	iVar2	getPartThenMemcmpResult	CONFIRMED	return of _LFSParserGetPart (0 -> error 8) and then of _memcmp of the token against neg/2x/bias/comp

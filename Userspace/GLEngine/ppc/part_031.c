@@ -3227,7 +3227,7 @@ void _glCopyTexImage1D_Exec(int glContext,undefined4 target,uint level,undefined
   uint dirtyWord3ThenMasked;
   int *dirtyFlagWords;
   int textureLevel;
-  double extraout_f1;
+  double f1AfterCall;
   
   if ((*(int *)(glContext + 0x744c) != 0) || (*(int *)(glContext + 0x310) < 0)) {
     matrixFuncDirty = *(int *)(glContext + 0x50ac);
@@ -3237,7 +3237,7 @@ void _glCopyTexImage1D_Exec(int glContext,undefined4 target,uint level,undefined
     uVar10 = y;
     if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
       _gleUpdateMatrixFunc(glContext);
-      fparam_1 = extraout_f1;
+      fparam_1 = f1AfterCall;
     }
     if (*(char *)(glContext + 0x4691) != '\0') {
       framebufferObject = *(int *)(glContext + 0x744c);
@@ -3477,7 +3477,7 @@ void _glCopyTexImage1D_NoopExec(int glContext,undefined4 forwardedArg2,undefined
   uint dispatchFlags;
   int *dirtyFlagWords;
   double updateMatrixCalleeF1;
-  double extraout_f1_00;
+  double f1AfterCall1;
   double dispatchCallbackF1;
   
   incomingR5 = level;

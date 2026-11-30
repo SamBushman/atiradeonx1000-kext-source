@@ -399,11 +399,11 @@ void _glColor3us_CompExec(glContext, red, green, blue)
   double incomingFpr5;
   double incomingFpr6;
   double incomingFpr7;
-  double in_f8;
+  double incomingFpr8;
   
   ((int (*)())_glColor3us_Comp)(glContext,red,green,blue);
   ((double (*)())_glColor3us_Exec)(glContext,red,green,blue,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
-                   in_f8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
+                   incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
                    (*(double *)((unsigned char *)ghidra_home + 0)),(*(double *)((unsigned char *)ghidra_home + 8)),(*(double *)((unsigned char *)ghidra_home + 16)));
   return;
 }

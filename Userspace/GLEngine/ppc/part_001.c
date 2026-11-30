@@ -1291,8 +1291,8 @@ void saveFP()
   return;
 }
 
-/* FUN_000087a8 @ 0x87a8 (4 bytes) */
-void FUN_000087a8()
+/* fprStoreLadder_from_f17 @ 0x87a8 (4 bytes) */
+void fprStoreLadder_from_f17()
 {
   return;
 }
@@ -1309,8 +1309,8 @@ void FUN_000087b0()
   return;
 }
 
-/* FUN_000087b8 @ 0x87b8 (8 bytes) */
-void FUN_000087b8()
+/* fprStoreLadder_from_f21 @ 0x87b8 (8 bytes) */
+void fprStoreLadder_from_f21()
 {
   return;
 }
@@ -1327,8 +1327,8 @@ void FUN_000087c4()
   return;
 }
 
-/* FUN_000087c8 @ 0x87c8 (4 bytes) */
-void FUN_000087c8()
+/* fprStoreLadder_from_f25 @ 0x87c8 (4 bytes) */
+void fprStoreLadder_from_f25()
 {
   return;
 }
@@ -1345,8 +1345,8 @@ void FUN_000087d0()
   return;
 }
 
-/* FUN_000087d4 @ 0x87d4 (24 bytes) */
-void FUN_000087d4()
+/* fprStoreLadder_from_f28 @ 0x87d4 (24 bytes) */
+void fprStoreLadder_from_f28()
 {
   return;
 }

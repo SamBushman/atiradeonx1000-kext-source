@@ -58,7 +58,7 @@ void _gleFeedbackLineLoop(glContext, vertices, vertexCount, lineResetMode)
   undefined4 firstSegmentToken;
   undefined4 nextSegmentToken;
   uint lastVertexAddr;
-  uint uVar5;
+  uint segmentEndVertex;
   uint segmentStartVertex;
   
   intToDoubleBias = DOUBLE_00108d70;
@@ -75,36 +75,36 @@ void _gleFeedbackLineLoop(glContext, vertices, vertexCount, lineResetMode)
       nextSegmentToken = 0x707;
       firstSegmentToken = 0x707;
     }
-    uVar5 = vertices + 0x100;
+    segmentEndVertex = vertices + 0x100;
     ((void (*)())_gleFeedbackToken)(glContext,(double)(float)((double)CONCAT44(0x43300000,firstSegmentToken) - DOUBLE_00108d70))
     ;
     _gleFeedbackHitRecord(glContext,vertices);
-    _gleFeedbackHitRecord(glContext,uVar5);
+    _gleFeedbackHitRecord(glContext,segmentEndVertex);
     lastVertexAddr = (vertices + vertexCount * 0x100) - 0x100;
-    if (uVar5 < lastVertexAddr) {
-      segmentStartVertex = uVar5;
+    if (segmentEndVertex < lastVertexAddr) {
+      segmentStartVertex = segmentEndVertex;
       do {
-        uVar5 = segmentStartVertex + 0x100;
+        segmentEndVertex = segmentStartVertex + 0x100;
         ((void (*)())_gleFeedbackToken)(glContext,(double)(float)((double)CONCAT44(0x43300000,nextSegmentToken) - intToDoubleBias));
         _gleFeedbackHitRecord(glContext,segmentStartVertex);
-        _gleFeedbackHitRecord(glContext,uVar5);
-        segmentStartVertex = uVar5;
-      } while (uVar5 < lastVertexAddr);
+        _gleFeedbackHitRecord(glContext,segmentEndVertex);
+        segmentStartVertex = segmentEndVertex;
+      } while (segmentEndVertex < lastVertexAddr);
     }
     ((void (*)())_gleFeedbackToken)(glContext,(double)(float)((double)CONCAT44(0x43300000,nextSegmentToken) - DOUBLE_00108d70))
     ;
-    _gleFeedbackHitRecord(glContext,uVar5);
+    _gleFeedbackHitRecord(glContext,segmentEndVertex);
     _gleFeedbackHitRecord(glContext,vertices);
   }
   return;
 }
 
 /* _gleFeedbackLinesPtr @ 0xcc4ec (276 bytes) */
-void _gleFeedbackLinesPtr(glContext, vertexList, vertexCount, param_4)
+void _gleFeedbackLinesPtr(glContext, vertexList, vertexCount, lineResetMode)
   undefined4 glContext;
   undefined4 *vertexList;
   int vertexCount;
-  int param_4;
+  int lineResetMode;
 {
   undefined4 *nextVertexPtr;
   double uintToDoubleBias;
@@ -114,11 +114,11 @@ void _gleFeedbackLinesPtr(glContext, vertexList, vertexCount, param_4)
   
   uintToDoubleBias = DOUBLE_00108d70;
   if (1 < vertexCount) {
-    if (param_4 == 0) {
+    if (lineResetMode == 0) {
       restToken = 0x702;
       firstToken = 0x702;
     }
-    else if (param_4 == 1) {
+    else if (lineResetMode == 1) {
       firstToken = 0x707;
       restToken = 0x702;
     }
@@ -643,9 +643,9 @@ int _gleTestFence(glContext, param_2, fence)
 }
 
 /* _gleFinishFence @ 0xcd410 (172 bytes) */
-void _gleFinishFence(glContext, param_2, fence)
+void _gleFinishFence(glContext, skipFenceFinish, fence)
   int glContext;
-  int param_2;
+  int skipFenceFinish;
   undefined4 fence;
 {
   int *rendererCallbacks;
@@ -656,7 +656,7 @@ void _gleFinishFence(glContext, param_2, fence)
   uint loopIndex;
   undefined4 *fenceHandleCursor;
   
-  if (param_2 == 0) {
+  if (skipFenceFinish == 0) {
     fenceObject = _gleLookupHashObject(glContext + 0x543c,fence);
     if (fenceObject == 0) {
       if (*(int *)(glContext + 0x7574) == 0) {

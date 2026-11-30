@@ -58,7 +58,7 @@ void _glFlush_Exec(int glContext,double forwardedFloatArg1ThenCalleeResult,doubl
   uint dispatchFlags;
   uint changeWord3;
   int *changeWordCursor;
-  double extraout_f1;
+  double f1AfterCall;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -70,7 +70,7 @@ void _glFlush_Exec(int glContext,double forwardedFloatArg1ThenCalleeResult,doubl
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
-    forwardedFloatArg1ThenCalleeResult = extraout_f1;
+    forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') goto LAB_0001f090;
   framebufferObject = *(int *)(glContext + 0x744c);
@@ -1654,7 +1654,8 @@ void _glGetProgramivARB_Exec(glContext, target, pname, params)
   int programLimitsOffset;
   uint result;
   undefined4 glErrorCode;
-  uint uVar4;
+  uint alternatePnameEnum;
+  uint alternateTargetEnum;
   uint programIndex;
   int programRecord;
   uint queryValue [5];
@@ -1752,7 +1753,7 @@ LAB_000217ec:
               }
               goto LAB_00021914;
             }
-            uVar4 = 0x88a2;
+            alternatePnameEnum = 0x88a2;
             goto LAB_00021354;
           }
           if (pname == 0x88a4) {
@@ -1795,9 +1796,9 @@ LAB_000217ec:
             }
             goto LAB_00021914;
           }
-          uVar4 = 0x88aa;
+          alternatePnameEnum = 0x88aa;
 LAB_00021354:
-          if (pname == uVar4) {
+          if (pname == alternatePnameEnum) {
 LAB_000216f4:
             (**(code **)(glContext + 0x47dc))
                       (*(undefined4 *)(glContext + 0x4688),
@@ -1955,12 +1956,12 @@ LAB_00021914:
   }
   else {
     if (target < 0x8621) {
-      uVar4 = 0x8200;
+      alternateTargetEnum = 0x8200;
     }
     else {
-      uVar4 = 0x8804;
+      alternateTargetEnum = 0x8804;
     }
-    if (target == uVar4) {
+    if (target == alternateTargetEnum) {
       programIndex = 1;
       goto LAB_00021188;
     }
