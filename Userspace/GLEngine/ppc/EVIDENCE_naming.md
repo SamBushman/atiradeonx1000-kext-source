@@ -92,3 +92,10 @@ Placeholder occurrences left (ph.py, whole corpus): 16,986 in 368 functions (fro
 
 ## State after round 6 (main, Nov 18 09:05)
 Placeholder occurrences left (ph.py, whole GLEngine corpus): 8,095 in 181 functions (from 205,663 in 3,345 at the start of the params/locals layer; 16,986 in 368 after round 5); 273 are extraout_/in_/FUN_ (out of scope), the rest 7,822 sit mostly in functions with 20-80 webs per variable, PPC JIT emitters and registers reused for unrelated roles. Per-function reasons: notes_unsplittable_hybrids_{D..O,S6,T6,U6}.md; list: ~/g5logs/fnf_237/vn/ph_all9.txt. All round-6 agents are finished; no workers are running.
+
+## Round 7 (Nov 30 2026) - agents V, W, X; user ruling: no unnamed code accepted
+Merged nm7-V (cf23da8a), nm7-W (1d6e7f64), nm7-X (319148ea) into main (merge d5dae11e). GLEngine placeholders 8,095 -> 0 (ph.py prints nothing); apply_names --check: 0 pending, 0 errors.
+Gate R7ALL on merged main: 3557 functions, instruction sequences differ in 0, data section IDENTICAL; nm differs only by the 11 FUN_ ladder entries renamed (FUN_000087a8..000087d4, FUN_00008b68 -> fprStoreLadder_from_f*/fprSaveMillicodeFromF*/fprSaveLadderFrom_f*/fprRestoreMillicodeFromF28). Evidence: ~/g5logs/fnf_237/vn/agent_R7ALL/{fdiff,g5cmp}.txt.
+Names that start save*/rest*FP are dropped by link_corpus.py TOOLCHAIN_RE, hence the fpr* prefix.
+Many variables carry JOINED names (one name for all webs of a Ghidra variable): splitting webs changed register allocation. Proposed follow-up: split per role in source, gate each (notes_unsplittable_hybrids_{V7,W7,X7}.md).
+Suspected defects (W, class #282, unverified): _gleBuildModelviewTransformFuncNO elementRegisters[15] indexed 16; _gleBuildNormalTransformFuncNO_body local_50[13] walked 11; _gleExecuteClippedVertexArray frame arrays as scalars.
