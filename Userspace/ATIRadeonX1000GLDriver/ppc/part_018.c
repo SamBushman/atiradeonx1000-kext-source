@@ -2600,8 +2600,8 @@ int ilRewriteForTextureState(ctx, compileOutput, compileRecord, ilSource, scHand
    * computation reads back as a "flag" (perOutputFlags[0]) to decide the command buffer's malloc size,
    * so leaving it unwritten undersizes that malloc by exactly the corruption this issue chases.
    * Given its own real size, without touching any other local's declaration. */
-  unsigned char local_c08c_buf [0x2400];
-#define ilUsageState (*(uint *******)(local_c08c_buf))
+  unsigned char ilUsageStateBuffer [0x2400];
+#define ilUsageState (*(uint *******)(ilUsageStateBuffer))
   undefined4 outputKindMask;
   uint outputKind11Mask;
   /* issue #64 live-repro: the command-stream interpreter's source-side copy loop further down
@@ -2617,17 +2617,17 @@ int ilRewriteForTextureState(ctx, compileOutput, compileRecord, ilSource, scHand
    * later reads a garbage opcode (>100) from the corrupted buffer and hits its own documented
    * out-of-range safety net (_exit(0), confirmed present in stock too). Merged into one 0x40-byte
    * buffer. */
-  unsigned char local_c080_buf [0x40];
-#define initRegsDst ((uint *)(local_c080_buf + 0x00))
-#define initRegsDstWord4 (*(undefined4 *)(local_c080_buf + 0x10))
-#define initRegsDstWord5 (*(undefined4 *)(local_c080_buf + 0x14))
-#define initRegsDstWord6 (*(undefined4 *)(local_c080_buf + 0x18))
-#define initRegsDstWord7 (*(undefined4 *)(local_c080_buf + 0x1c))
-#define initRegsDstB ((uint *)(local_c080_buf + 0x20))
-#define initRegsDstBWord4 (*(undefined4 *)(local_c080_buf + 0x30))
-#define initRegsDstBWord5 (*(undefined4 *)(local_c080_buf + 0x34))
-#define initRegsDstBWord6 (*(undefined4 *)(local_c080_buf + 0x38))
-#define initRegsDstBWord7 (*(undefined4 *)(local_c080_buf + 0x3c))
+  unsigned char initRegsDstBuffer [0x40];
+#define initRegsDst ((uint *)(initRegsDstBuffer + 0x00))
+#define initRegsDstWord4 (*(undefined4 *)(initRegsDstBuffer + 0x10))
+#define initRegsDstWord5 (*(undefined4 *)(initRegsDstBuffer + 0x14))
+#define initRegsDstWord6 (*(undefined4 *)(initRegsDstBuffer + 0x18))
+#define initRegsDstWord7 (*(undefined4 *)(initRegsDstBuffer + 0x1c))
+#define initRegsDstB ((uint *)(initRegsDstBuffer + 0x20))
+#define initRegsDstBWord4 (*(undefined4 *)(initRegsDstBuffer + 0x30))
+#define initRegsDstBWord5 (*(undefined4 *)(initRegsDstBuffer + 0x34))
+#define initRegsDstBWord6 (*(undefined4 *)(initRegsDstBuffer + 0x38))
+#define initRegsDstBWord7 (*(undefined4 *)(initRegsDstBuffer + 0x3c))
   int usesOutputKind16;
   uint ******usageStateCopy;
   int outputKind16OffsetA;

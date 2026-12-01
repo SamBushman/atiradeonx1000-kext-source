@@ -1510,10 +1510,10 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
    * was visible from local C code alone) - only sized correctly by checking the callee's real write range
    * against stock disassembly. Same defect class as the Scheduler__run/Scheduler__scheduleBlock/Scheduler__packDotProductCandidates/
    * Inst__distributeResultScale fixes already landed on this issue. */
-  undefined1 auStack_e36bc_combined [0x40];
-#define ifFlattenFlag (auStack_e36bc_combined + 0x0)
-#define encoderState (auStack_e36bc_combined + 0x4)
-#define sinkObject (*(int **)(auStack_e36bc_combined + 0x24))
+  undefined1 encoderStateBlock [0x40];
+#define ifFlattenFlag (encoderStateBlock + 0x0)
+#define encoderState (encoderStateBlock + 0x4)
+#define sinkObject (*(int **)(encoderStateBlock + 0x24))
   
   ((int (*)())EncoderState__init)(encoderState,writer,outSize);
   (**(code **)(*sinkObject + 0x18))(sinkObject,*writer);

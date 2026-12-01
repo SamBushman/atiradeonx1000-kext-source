@@ -1,0 +1,12 @@
+local	_gldChoosePixelFormat	local_194_buf	pixelFormatCandidateRows	INFERRED	0x10c-byte buffer holding the candidate pixel-format rows (row 0 = the pf* fields, 0x34 bytes each, further rows reached through candidateRow pointer arithmetic)
+local	ilRewriteForTextureState	local_c08c_buf	ilUsageStateBuffer	INFERRED	0x2400-byte buffer whose first word is the macro ilUsageState (the IL usage-state record the rewrite fills)
+local	ilRewriteForTextureState	local_c080_buf	initRegsDstBuffer	INFERRED	0x40-byte buffer: macros initRegsDst/initRegsDstB (two 16-byte register-init destinations plus their Word4-7 tails) are its two halves
+local	MachineCodeWriter__encodeProgram	auStack_e36bc_combined	encoderStateBlock	INFERRED	single 0x40-byte stack block holding the IfHeader flatten flag (word 0), the EncoderState object (from word 1) and the sink pointer (+0x24)
+local	pass_ssa_build	local_5c_buf	blockStackHeader	INFERRED	0xc-byte growable-vector header (capacity,count,data) of the block stack: macros blockStackCapacity/Count/Data
+local	RegAlloc__insertSpillCode	local_90_buf	pendingNodeVectorHeader	INFERRED	0x10-byte growable-vector header (capacity,count,data,arena) of the pending node vector (vecCapacity/Count/Data/Arena); its count is passed to InterferenceGraph__addNodes
+local	RegAlloc__insertSpillCode	local_80_buf	deferredNodeVectorHeader	INFERRED	0x10-byte growable-vector header of the deferred merge vector (vec2Capacity/Count/Data/Arena); entries are pushed after InterferenceGraph__mergeNodes succeeds and popped at the end
+local	Scheduler__buildCoScheduleGroups	local_68vec_16bd70	groupWalkStackHeader	INFERRED	3-word growable-vector header (capacity,count,data) of the node work stack used to flood the co-schedule group (push seed node, pop, push successors)
+local	Scheduler__buildCoScheduleGroups	local_68_vec	groupWalkStackCapacity	INFERRED	word 0 of the work-stack header: capacity (set to 2 at creation, compared with the count before push)
+local	Scheduler__buildCoScheduleGroups	local_64_vec	groupWalkStackCount	INFERRED	word 1 of the work-stack header: element count (0 at creation, tested !=0 in the pop loop)
+local	Scheduler__buildCoScheduleGroups	local_60_vec	groupWalkStackData	INFERRED	word 2 of the work-stack header: element array (Arena__alloc(arena,8) at creation, indexed count*4)
+local	R300SchedModel__legalizeInstruction	local_94_buf	walkStackHeader	INFERRED	0x10-byte growable-vector header (capacity,count,data,arena) of the walk stack: macros walkStackCapacity/Count/Data

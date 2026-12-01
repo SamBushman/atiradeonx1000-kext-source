@@ -1951,10 +1951,10 @@ int pass_ssa_build(program)
    * blockStackCapacity's - read/wrote whatever unrelated word followed blockStackCapacity on this build's stack instead,
    * a KERN_PROTECTION_FAILURE inside memcpy at a very small address. Merged into one 0xc-byte
    * buffer. */
-  unsigned char local_5c_buf [0xc];
-#define blockStackCapacity (*(uint *)(local_5c_buf + 0x00))
-#define blockStackCount (*(uint *)(local_5c_buf + 0x04))
-#define blockStackData (*(int *)(local_5c_buf + 0x08))
+  unsigned char blockStackHeader [0xc];
+#define blockStackCapacity (*(uint *)(blockStackHeader + 0x00))
+#define blockStackCount (*(uint *)(blockStackHeader + 0x04))
+#define blockStackData (*(int *)(blockStackHeader + 0x08))
   undefined4 blockStackArena;
   
   blockStackArena = *(undefined4 *)(*(int *)(program + PROG_compiler) + COMP_arenaB);

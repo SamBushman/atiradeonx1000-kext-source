@@ -11852,17 +11852,17 @@ int Scheduler__buildCoScheduleGroups(scheduler)
    * Ghidra split it into 3 separate scalar locals, which -O0 does NOT lay out contiguously (confirmed
    * live: real stack deltas were 0x44/0x4 bytes, not 4/4) - forced into one array so the compiler
    * can't reorder/pad between them. */
-  undefined4 local_68vec_16bd70[3];
-#define local_68_vec local_68vec_16bd70[0]
-#define local_64_vec local_68vec_16bd70[1]
-#define local_60_vec local_68vec_16bd70[2]
+  undefined4 groupWalkStackHeader[3];
+#define groupWalkStackCapacity groupWalkStackHeader[0]
+#define groupWalkStackCount groupWalkStackHeader[1]
+#define groupWalkStackData groupWalkStackHeader[2]
   undefined4 compilerArena;
   
   compilerArena = *(undefined4 *)(*scheduler + 0x378);
   nodeCount = *(uint *)(scheduler[6] + 4);
-  local_64_vec = 0;
-  local_68_vec = 2;
-  local_60_vec = Arena__alloc(compilerArena,8);
+  groupWalkStackCount = 0;
+  groupWalkStackCapacity = 2;
+  groupWalkStackData = Arena__alloc(compilerArena,8);
   if (0 < (int)nodeCount) {
     loopIndex = 0;
     groupRecord = (uint *)0x0;
@@ -11906,28 +11906,28 @@ int Scheduler__buildCoScheduleGroups(scheduler)
             nodeScratch = nodeScratch + -1;
           } while (nodeScratch != 0);
         }
-        stackCountBefore = local_64_vec;
+        stackCountBefore = groupWalkStackCount;
         *(uint **)(node + 0x60) = groupRecord;
         groupRecord[4] = 1;
         *groupRecord = *(uint *)(*(int *)(node + 0x38) + 0xc);
-        if (local_64_vec < local_68_vec) {
-          nodeScratch = local_64_vec * 4;
-          _memset(nodeScratch + local_60_vec,0,4);
-          local_64_vec = stackCountBefore + 1;
-          pushSlot = (int *)(nodeScratch + local_60_vec);
+        if (groupWalkStackCount < groupWalkStackCapacity) {
+          nodeScratch = groupWalkStackCount * 4;
+          _memset(nodeScratch + groupWalkStackData,0,4);
+          groupWalkStackCount = stackCountBefore + 1;
+          pushSlot = (int *)(nodeScratch + groupWalkStackData);
         }
         else {
-          pushSlot = (int *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+          pushSlot = (int *)Vector__elementRefGrow(&groupWalkStackCapacity,groupWalkStackCount);
         }
         *pushSlot = node;
-        while (groupSentinel = laneWord00000000_001b01a8, local_64_vec != 0) {
-          topIndex = local_64_vec - 1;
+        while (groupSentinel = laneWord00000000_001b01a8, groupWalkStackCount != 0) {
+          topIndex = groupWalkStackCount - 1;
           topSlot = (int *)0x0;
-          if (topIndex < local_64_vec) {
-            topSlot = (int *)(topIndex * 4 + local_60_vec);
+          if (topIndex < groupWalkStackCount) {
+            topSlot = (int *)(topIndex * 4 + groupWalkStackData);
           }
           nodeScratch = *topSlot;
-          Vector__removeAt(&local_68_vec,topIndex);
+          Vector__removeAt(&groupWalkStackCapacity,topIndex);
           succEdges = *(uint **)(nodeScratch + 0x40);
           loopIndex2 = 0;
           vectorCount = succEdges[1];
@@ -11963,7 +11963,7 @@ int Scheduler__buildCoScheduleGroups(scheduler)
                     else {
                       siblingEdgeSlot = (undefined4 *)Vector__elementRefGrow(consumerPredEdges,loopIndex3);
                     }
-                    stackCountBeforeSibling = local_64_vec;
+                    stackCountBeforeSibling = groupWalkStackCount;
                     siblingEdge = (int *)*siblingEdgeSlot;
                     if (((siblingEdge[2] == 0) && (siblingEdge[4] == *(int *)(succEdge + 0x10))) &&
                        ((siblingEdge[5] == *(int *)(succEdge + 0x14) && (*(int *)(*siblingEdge + 0x60) == 0))))
@@ -11972,14 +11972,14 @@ int Scheduler__buildCoScheduleGroups(scheduler)
                       groupRecord[4] = groupRecord[4] + 1;
                       *groupRecord = *groupRecord | *(uint *)(*(int *)(*siblingEdge + 0x38) + 0xc);
                       siblingNode = *siblingEdge;
-                      if (local_64_vec < local_68_vec) {
-                        pushByteOffset = local_64_vec * 4;
-                        _memset(pushByteOffset + local_60_vec,0,4);
-                        local_64_vec = stackCountBeforeSibling + 1;
-                        pushSlot = (int *)(pushByteOffset + local_60_vec);
+                      if (groupWalkStackCount < groupWalkStackCapacity) {
+                        pushByteOffset = groupWalkStackCount * 4;
+                        _memset(pushByteOffset + groupWalkStackData,0,4);
+                        groupWalkStackCount = stackCountBeforeSibling + 1;
+                        pushSlot = (int *)(pushByteOffset + groupWalkStackData);
                       }
                       else {
-                        pushSlot = (int *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+                        pushSlot = (int *)Vector__elementRefGrow(&groupWalkStackCapacity,groupWalkStackCount);
                       }
                       *pushSlot = siblingNode;
                     }
@@ -12010,7 +12010,7 @@ int Scheduler__buildCoScheduleGroups(scheduler)
       Arena__free(groupRecord[-1],groupRecord + -1);
     }
   }
-  return Arena__free(compilerArena,local_60_vec);
+  return Arena__free(compilerArena,groupWalkStackData);
 }
 
 /* Scheduler__assignTempRegisters @ 0x16c1fc (1092 bytes) */
