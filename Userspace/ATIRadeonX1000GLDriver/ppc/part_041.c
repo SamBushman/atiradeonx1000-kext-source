@@ -1196,17 +1196,17 @@ int RegAlloc__insertSpillCode(pass, copyState)
   undefined4 laneMask;
   int *laneDefOut;
   /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/uVar25) used with Vector__elementRefGrow - vecCapacity/vecCount/vecData/vecArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
-  unsigned char local_90_buf [0x10];
-  #define vecCapacity (*(uint *)(local_90_buf + 0x00))
-  #define vecCount (*(uint *)(local_90_buf + 0x04))
-  #define vecData (*(int *)(local_90_buf + 0x08))
-  #define vecArena (*(undefined4 *)(local_90_buf + 0x0c))
+  unsigned char pendingNodeVectorHeader [0x10];
+  #define vecCapacity (*(uint *)(pendingNodeVectorHeader + 0x00))
+  #define vecCount (*(uint *)(pendingNodeVectorHeader + 0x04))
+  #define vecData (*(int *)(pendingNodeVectorHeader + 0x08))
+  #define vecArena (*(undefined4 *)(pendingNodeVectorHeader + 0x0c))
   /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/uVar25) used with Vector__elementRefGrow - vec2Capacity/vec2Count/vec2Data/vec2Arena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
-  unsigned char local_80_buf [0x10];
-  #define vec2Capacity (*(uint *)(local_80_buf + 0x00))
-  #define vec2Count (*(uint *)(local_80_buf + 0x04))
-  #define vec2Data (*(int *)(local_80_buf + 0x08))
-  #define vec2Arena (*(undefined4 *)(local_80_buf + 0x0c))
+  unsigned char deferredNodeVectorHeader [0x10];
+  #define vec2Capacity (*(uint *)(deferredNodeVectorHeader + 0x00))
+  #define vec2Count (*(uint *)(deferredNodeVectorHeader + 0x04))
+  #define vec2Data (*(int *)(deferredNodeVectorHeader + 0x08))
+  #define vec2Arena (*(undefined4 *)(deferredNodeVectorHeader + 0x0c))
   undefined4 maskBuf;
   int swizzleWord;
   undefined4 newSwizzleWord;
