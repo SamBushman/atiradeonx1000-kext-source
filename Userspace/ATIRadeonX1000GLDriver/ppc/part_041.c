@@ -1195,13 +1195,13 @@ int RegAlloc__insertSpillCode(pass, copyState)
   int *inst;
   undefined4 laneMask;
   int *laneDefOut;
-  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/uVar25) used with Vector__elementRefGrow - vecCapacity/vecCount/vecData/vecArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
+  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - vecCapacity/vecCount/vecData/vecArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
   unsigned char pendingNodeVectorHeader [0x10];
   #define vecCapacity (*(uint *)(pendingNodeVectorHeader + 0x00))
   #define vecCount (*(uint *)(pendingNodeVectorHeader + 0x04))
   #define vecData (*(int *)(pendingNodeVectorHeader + 0x08))
   #define vecArena (*(undefined4 *)(pendingNodeVectorHeader + 0x0c))
-  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/uVar25) used with Vector__elementRefGrow - vec2Capacity/vec2Count/vec2Data/vec2Arena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
+  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - vec2Capacity/vec2Count/vec2Data/vec2Arena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
   unsigned char deferredNodeVectorHeader [0x10];
   #define vec2Capacity (*(uint *)(deferredNodeVectorHeader + 0x00))
   #define vec2Count (*(uint *)(deferredNodeVectorHeader + 0x04))
@@ -5169,10 +5169,10 @@ returnUsedLaneCount:
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_001322a8");
-asm(".set FUN_001322a8, _HwLimits__buildInterferenceGraph");
-asm(".globl FUN_00138694");
-asm(".set FUN_00138694, _HwLimits__computeBlockLiveness");
+asm(".globl HwLimits__buildInterferenceGraph");
+asm(".set HwLimits__buildInterferenceGraph, _HwLimits__buildInterferenceGraph");
+asm(".globl HwLimits__computeBlockLiveness");
+asm(".set HwLimits__computeBlockLiveness, _HwLimits__computeBlockLiveness");
 
 /* issue #75 (follow-up #3): Ghidra recognized this as a THUNK - a pure trampoline stub that
  * just branches straight to the real function below, no different behavior or arguments - but

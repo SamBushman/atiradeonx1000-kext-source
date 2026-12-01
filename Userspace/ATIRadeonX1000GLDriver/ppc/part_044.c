@@ -10980,7 +10980,7 @@ int Scheduler__buildDependencyGraph(scheduler, block)
    * as only 8 bytes, but DListNode__init(fetchNodeList) - a sentinel-node doubly-linked-list
    * initializer - writes through it as `undefined4*` up to index 5 (`scheduler[4] = scheduler;
    * scheduler[5] = 0;`), i.e. 24 bytes: the same undersized-local defect class already fixed for
-   * local_c08c/local_2c/local_98. The overrun silently landed on whatever gcc placed next on
+   * ilUsageStateBuffer/recordFieldPtr/the sibling stack records. The overrun silently landed on whatever gcc placed next on
    * this rebuild's stack instead of the intended sentinel-node fields, so the list's "head"
    * self-pointer (meant to make the sentinel point to itself when empty, per
    * DList__insertBefore/DList__pushBack's insert logic) never actually got set. Live-verified on real
@@ -11847,7 +11847,7 @@ int Scheduler__buildCoScheduleGroups(scheduler)
   uint *allNodes;
   undefined4 arena;
   uint loopIndex3;
-  /* NOTE (issue #64): local_68/local_64/local_60 are passed by address (&local_68) to Arena__alloc/
+  /* NOTE (issue #64): groupWalkStackCapacity/groupWalkStackCount/groupWalkStackData are passed by address (&groupWalkStackCapacity) to Arena__alloc/
    * Vector__removeAt/Vector__elementRefGrow as one contiguous 3-word vector struct (capacity, count, data-ptr).
    * Ghidra split it into 3 separate scalar locals, which -O0 does NOT lay out contiguously (confirmed
    * live: real stack deltas were 0x44/0x4 bytes, not 4/4) - forced into one array so the compiler

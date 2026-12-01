@@ -3178,8 +3178,8 @@ loopCheckBlock:
  * large PPC links) does not silently reconcile this the way stock ld did. */
 asm(".globl LoopHeader__getKindName");
 asm(".set LoopHeader__getKindName, _LoopHeader__getKindName");
-asm(".globl FUN_000e7cf0");
-asm(".set FUN_000e7cf0, _EntryBlock__insertInstruction");
+asm(".globl EntryBlock__insertInstruction");
+asm(".set EntryBlock__insertInstruction, _EntryBlock__insertInstruction");
 asm(".globl Block__verify");
 asm(".set Block__verify, _Block__verify");
 asm(".globl LoopHeader__verify");

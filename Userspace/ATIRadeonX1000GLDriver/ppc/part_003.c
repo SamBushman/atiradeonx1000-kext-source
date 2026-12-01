@@ -6359,7 +6359,7 @@ int gld_emitPrimitiveVertices(ctx, hwPrimType, extraVertexAttribs, vertexAttribs
 
 /* gld_emitImmediateVertexList: hidden-argument defect (found auditing #70): real callers
  * (gldPrimWrapperPolygon_24190/000246f0/0002 47f0, tail-calling in via 0x24190) pass a real 5th argument
- * in r7, previously read here as an undeclared, uninitialised in_r7. in_r8 stays as-is: no real caller
+ * in r7, previously read here as an undeclared, uninitialised passThroughArg5. staleArgR8 stays as-is: no real caller
  * supplies it (stock genuinely forwards whatever garbage is there). */
 /* gld_emitImmediateVertexList @ 0x24190 (344 bytes) */
 int gld_emitImmediateVertexList(ctx, primitiveType, vertexAttribs, vertexCount, passThroughArg5)

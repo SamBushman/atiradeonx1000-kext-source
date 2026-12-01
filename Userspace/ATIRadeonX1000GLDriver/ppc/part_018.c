@@ -382,7 +382,7 @@ int ilEmitShadowStateTokens(tokenCursor, ilState, scanTokenWord, unusedArgR6, un
    * verified on real hardware via a raw memory watchpoint: with *(ilState+0x22fc)==3 (this
    * function's own case), the returned returnedCursor was garbage, corrupting a since-freed heap block's
    * `free_list_t.previous` field the moment the caller wrote through it (ilRewriteForTextureState
-   * part_018.c:3651, `*puVar45 = ppppppuVar15;`) - confirmed via Apple's real scalable_malloc.c
+   * part_018.c:3651, `*freeListPreviousSlot = corruptedCursor;`) - confirmed via Apple's real scalable_malloc.c
    * checksum formula against the live-read corrupted bytes. returnedCursor is meant to track the current
    * write pointer (== tokenCursor) at this checkpoint regardless of which clause is true; made the
    * assignment unconditional so the case that skipped it can no longer leave it unset. */
@@ -1118,7 +1118,7 @@ int ilAssembleProgram(ctx, programHeader, programBody)
   undefined4 initRegsAWord5;
   undefined4 initRegsAWord6;
   undefined4 initRegsAWord7;
-  /* Same undersized-buffer defect as auStack_c148 below (issue #64), same function, a sibling call
+  /* Same undersized-buffer defect as scCallbackBlock below (issue #64), same function, a sibling call
    * site: declared 76 bytes but memset to 0xbc=188 (0x2b18-0xbc=0x2a5c, exactly this buffer's own
    * sibling declared right after it - confirming the real size). Enlarged to match. */
   undefined1 scCallbackTableA [0xbc];
@@ -1127,7 +1127,7 @@ int ilAssembleProgram(ctx, programHeader, programBody)
   undefined4 compileMaskLow [8];
   undefined4 compileMaskHigh [16];
   int scratchAllocationCopy;
-  /* Same undersized-buffer defect as auStack_9d1c below (issue #64), same function, a sibling call
+  /* Same undersized-buffer defect as tokenBuffer below (issue #64), same function, a sibling call
    * site: declared 72 bytes but memset to 0x674=1652. Enlarged to match. */
   undefined1 scCallbackTableB [0x674];
   undefined4 defRecordCapacity;
@@ -3497,7 +3497,7 @@ checkResultCode:
           extraOutputWords = arrayCursor[1];
           tokenWord = *compileRecord;
           shadowExtraWords = *arrayCursor;
-          /* issue #64 live-repro (crash #5, past the local_2c-cluster fix): this if-chain
+          /* issue #64 live-repro (crash #5, past the recordFieldPtr-cluster fix): this if-chain
            * checks extraOutputWords (arrayCursor[1]) against exactly {1,0,2,3}, each mapping to one of 4
            * consecutive byte offsets (0x24,0x23,0x25,0x26 respectively - i.e. really just
            * `0x23 + extraOutputWords` for extraOutputWords in that 2-bit range), but leaves recordFieldPtr NULL for

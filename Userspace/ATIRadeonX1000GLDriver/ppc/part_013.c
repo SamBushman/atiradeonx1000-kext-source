@@ -5338,7 +5338,7 @@ int ffvpEmitSphereMapCoord(programBuilder)
   undefined1 tempA [4];
   undefined4 tempAReg;
   undefined1 tempAMask [16];
-  /* #216: tempASelect is the swizzle half of the tempA operand that ffvpAllocTempRegister fills (stock: tempA + 24 = local_90..local_84); as a separate local array it never received the allocator's words */
+  /* #216: tempASelect is the swizzle half of the tempA operand that ffvpAllocTempRegister fills (stock: tempA + 24 = frame words 0x90..0x84); as a separate local array it never received the allocator's words */
   undefined1 tempB [4];
   undefined4 tempBReg;
   undefined1 tempBMask [16];

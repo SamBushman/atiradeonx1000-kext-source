@@ -3975,8 +3975,8 @@ int RegAlloc__initRegisterTables(allocator)
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_0012c134");
-asm(".set FUN_0012c134, _FudoPs__vslot69_shouldFlattenIf");
+asm(".globl FudoPs__vslot69_shouldFlattenIf");
+asm(".set FudoPs__vslot69_shouldFlattenIf, _FudoPs__vslot69_shouldFlattenIf");
 asm(".globl FudoPs__flattenIfs");
 asm(".set FudoPs__flattenIfs, _FudoPs__flattenIfs");
 

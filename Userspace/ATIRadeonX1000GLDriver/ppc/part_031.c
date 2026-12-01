@@ -2437,23 +2437,23 @@ int Program__classifyExportInsts(program)
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_0010da84");
-asm(".set FUN_0010da84, _HwLimits__vslot24_resetBindingTables");
-asm(".globl FUN_0010dcb8");
-asm(".set FUN_0010dcb8, _HwLimits__vslot77_getBindingLimitsDefault");
-asm(".globl FUN_0010dcc4");
-asm(".set FUN_0010dcc4, _HwLimits__vslot10_failNotSupported");
-asm(".globl FUN_0010dd08");
-asm(".set FUN_0010dd08, _HwLimits__vslot20_createInstWithOwner");
-asm(".globl FUN_0010ddec");
-asm(".set FUN_0010ddec, _KhanPs__vslot16_getConstant0xb5");
-asm(".globl FUN_0010ddfc");
-asm(".set FUN_0010ddfc, _HwLimits__vslot8_failNotSupported");
-asm(".globl FUN_0010de34");
-asm(".set FUN_0010de34, _HwLimits__vslot9_failNotSupported");
+asm(".globl HwLimits__vslot24_resetBindingTables");
+asm(".set HwLimits__vslot24_resetBindingTables, _HwLimits__vslot24_resetBindingTables");
+asm(".globl HwLimits__vslot77_getBindingLimitsDefault");
+asm(".set HwLimits__vslot77_getBindingLimitsDefault, _HwLimits__vslot77_getBindingLimitsDefault");
+asm(".globl HwLimits__vslot10_failNotSupported");
+asm(".set HwLimits__vslot10_failNotSupported, _HwLimits__vslot10_failNotSupported");
+asm(".globl HwLimits__vslot20_createInstWithOwner");
+asm(".set HwLimits__vslot20_createInstWithOwner, _HwLimits__vslot20_createInstWithOwner");
+asm(".globl KhanPs__vslot16_getConstant0xb5");
+asm(".set KhanPs__vslot16_getConstant0xb5, _KhanPs__vslot16_getConstant0xb5");
+asm(".globl HwLimits__vslot8_failNotSupported");
+asm(".set HwLimits__vslot8_failNotSupported, _HwLimits__vslot8_failNotSupported");
+asm(".globl HwLimits__vslot9_failNotSupported");
+asm(".set HwLimits__vslot9_failNotSupported, _HwLimits__vslot9_failNotSupported");
 asm(".globl Program__emitLoadVertexAttr");
 asm(".set Program__emitLoadVertexAttr, _Program__emitLoadVertexAttr");
-asm(".globl FUN_0010ed4c");
-asm(".set FUN_0010ed4c, _KhanPs__vslot87_assignInterpolatorBindings");
+asm(".globl KhanPs__vslot87_assignInterpolatorBindings");
+asm(".set KhanPs__vslot87_assignInterpolatorBindings, _KhanPs__vslot87_assignInterpolatorBindings");
 asm(".globl PsBackend__assignInterpolatorRegisters");
 asm(".set PsBackend__assignInterpolatorRegisters, _FUN_0010ef68");

@@ -1947,7 +1947,7 @@ int pass_ssa_build(program)
    * array header (capacity/count/data-pointer, program[0]/[1]/[2] there) - blockStackCapacity, blockStackCount and
    * blockStackData are exactly its three words by their own hex offsets (0x5c-0x58=4, 0x58-0x54=4). Left
    * as separate scalars, the rebuild does not place them contiguously, so Vector__removeAt's tail-called
-   * _memcpy(iVar2,iVar2+4,(iVar1-param_2)*4) - iVar2 derived from blockStackData's real value, iVar1 from
+   * _memcpy(dest,dest+4,(count-index)*4) - dest derived from blockStackData's real value, count from
    * blockStackCapacity's - read/wrote whatever unrelated word followed blockStackCapacity on this build's stack instead,
    * a KERN_PROTECTION_FAILURE inside memcpy at a very small address. Merged into one 0xc-byte
    * buffer. */
@@ -4738,17 +4738,17 @@ int LoopIndexedOutputSet__ctor_126080(this, ctorWord2, ctorWord1, ctorWord3, com
  * large PPC links) does not silently reconcile this the way stock ld did. */
 asm(".globl ExportValue__vslot10");
 asm(".set ExportValue__vslot10, _ExportValue__vslot10");
-asm(".globl FUN_001230e4");
-asm(".set FUN_001230e4, _ImmedConstBuffer__clone");
-asm(".globl FUN_00123288");
-asm(".set FUN_00123288, _VertexRegister__clone");
+asm(".globl ImmedConstBuffer__clone");
+asm(".set ImmedConstBuffer__clone, _ImmedConstBuffer__clone");
+asm(".globl VertexRegister__clone");
+asm(".set VertexRegister__clone, _VertexRegister__clone");
 asm(".globl Interpolator__vslot10");
 asm(".set Interpolator__vslot10, _Interpolator__vslot10");
-asm(".globl FUN_001240a8");
-asm(".set FUN_001240a8, _TempValue__clone");
-asm(".globl FUN_001241fc");
-asm(".set FUN_001241fc, _ExportSlot__clone");
-asm(".globl FUN_0012434c");
-asm(".set FUN_0012434c, _Resource__clone");
-asm(".globl FUN_0012447c");
-asm(".set FUN_0012447c, _FixedValue__clone");
+asm(".globl TempValue__clone");
+asm(".set TempValue__clone, _TempValue__clone");
+asm(".globl ExportSlot__clone");
+asm(".set ExportSlot__clone, _ExportSlot__clone");
+asm(".globl Resource__clone");
+asm(".set Resource__clone, _Resource__clone");
+asm(".globl FixedValue__clone");
+asm(".set FixedValue__clone, _FixedValue__clone");
