@@ -4320,9 +4320,9 @@ int Lane__isValid(selectByte)
  * large PPC links) does not silently reconcile this the way stock ld did. */
 asm(".globl ContinueBlock__clone");
 asm(".set ContinueBlock__clone, _ContinueBlock__clone");
-asm(".globl FUN_000eca10");
-asm(".set FUN_000eca10, _KhanVs__vslot17_isSimpleInst");
-asm(".globl FUN_000ecad0");
-asm(".set FUN_000ecad0, _KhanPs__vslot17_isSimpleInst");
-asm(".globl FUN_000ed29c");
-asm(".set FUN_000ed29c, _HwLimits__vslot43_prependDefaultMov");
+asm(".globl KhanVs__vslot17_isSimpleInst");
+asm(".set KhanVs__vslot17_isSimpleInst, _KhanVs__vslot17_isSimpleInst");
+asm(".globl KhanPs__vslot17_isSimpleInst");
+asm(".set KhanPs__vslot17_isSimpleInst, _KhanPs__vslot17_isSimpleInst");
+asm(".globl HwLimits__vslot43_prependDefaultMov");
+asm(".set HwLimits__vslot43_prependDefaultMov, _HwLimits__vslot43_prependDefaultMov");

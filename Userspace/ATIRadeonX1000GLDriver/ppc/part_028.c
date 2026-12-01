@@ -1658,26 +1658,26 @@ int IRInst__reinitAsUnary(this, opcode, compiler)
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_00105a44");
-asm(".set FUN_00105a44, _IRInst__removeFromList");
-asm(".globl FUN_00105b7c");
-asm(".set FUN_00105b7c, _IRInst__removeFromListEx");
+asm(".globl IRInst__removeFromList");
+asm(".set IRInst__removeFromList, _IRInst__removeFromList");
+asm(".globl IRInst__removeFromListEx");
+asm(".set IRInst__removeFromListEx, _IRInst__removeFromListEx");
 asm(".globl IRInst__appendOperandRef");
 asm(".set IRInst__appendOperandRef, _IRInst__appendOperandRef");
-asm(".globl FUN_0010647c");
-asm(".set FUN_0010647c, _IRInst__validate");
-asm(".globl FUN_001066e8");
-asm(".set FUN_001066e8, _IRProjection__validate");
-asm(".globl FUN_0010673c");
-asm(".set FUN_0010673c, _IRPresub2__validate");
-asm(".globl FUN_00106780");
-asm(".set FUN_00106780, _IRPhiNode__validate");
-asm(".globl FUN_001069e8");
-asm(".set FUN_001069e8, _IRInst__insertSourceBeforeLast");
-asm(".globl FUN_00106ba0");
-asm(".set FUN_00106ba0, _IRMix__validate");
-asm(".globl FUN_00106cb4");
-asm(".set FUN_00106cb4, _IRPresub1__validate");
+asm(".globl IRInst__validate");
+asm(".set IRInst__validate, _IRInst__validate");
+asm(".globl IRProjection__validate");
+asm(".set IRProjection__validate, _IRProjection__validate");
+asm(".globl IRPresub2__validate");
+asm(".set IRPresub2__validate, _IRPresub2__validate");
+asm(".globl IRPhiNode__validate");
+asm(".set IRPhiNode__validate, _IRPhiNode__validate");
+asm(".globl IRInst__insertSourceBeforeLast");
+asm(".set IRInst__insertSourceBeforeLast, _IRInst__insertSourceBeforeLast");
+asm(".globl IRMix__validate");
+asm(".set IRMix__validate, _IRMix__validate");
+asm(".globl IRPresub1__validate");
+asm(".set IRPresub1__validate, _IRPresub1__validate");
 asm(".globl IRLoadConst__vslot75");
 asm(".set IRLoadConst__vslot75, _IRLoadConst__vslot75");
 asm(".globl IRTextureFetch__new");

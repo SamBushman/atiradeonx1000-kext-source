@@ -2954,5 +2954,5 @@ int IrAllocColor__opcodeInfo_atexit_dtor_op149()
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_001128a0");
-asm(".set FUN_001128a0, _KhanVs__vslot88_assignOutputBindings");
+asm(".globl KhanVs__vslot88_assignOutputBindings");
+asm(".set KhanVs__vslot88_assignOutputBindings, _KhanVs__vslot88_assignOutputBindings");

@@ -9863,17 +9863,17 @@ int psnAnalyzeProgram(psnProgram)
   char *cursor;
   uint kind1Count;
   int remaining;
-  /* issue #64 live-repro (crash #8, past the ilRewriteForTextureState fixes): local_98/local_94/local_90/
-   * local_8c/local_88/local_84/local_80/fileCountSlot7c were 8 separately-declared 4-byte locals,
-   * each initialized to the same value below, that a later loop (`*(short*)((int)&local_98 +
+  /* issue #64 live-repro (crash #8, past the ilRewriteForTextureState fixes): the eight file-count slots of fileUseCounts[0..6]
+   * and fileCountSlot7c were 8 separately-declared 4-byte locals,
+   * each initialized to the same value below, that a later loop (`*(short*)((int)&fileUseCounts[0] +
    * unusedInt) = ...`, unusedInt running 0..30) treats as one contiguous 32-byte/16-ushort array -
    * the same Ghidra local-splitting defect class already fixed in Program__translateILStream,
-   * ffpsBuildProgram's fileCountSlot68 cluster, and this session's own ConstRecord__findInTable local_2c cluster.
-   * Only local_98's OWN 4 bytes are real storage; the walk past it (needed to reach what
-   * should be local_94/local_90/.../fileCountSlot7c) ran off local_98's real bounds into whatever
+   * ffpsBuildProgram's fileCountSlot68 cluster, and this session's own ConstRecord__findInTable constTableSlotCopies cluster.
+   * Only the first slot's OWN 4 bytes are real storage; the walk past it (needed to reach what
+   * should be the following slots up to fileCountSlot7c) ran off the first slot's real bounds into whatever
    * gcc actually placed next on the stack. Live-verified on real hardware via a hardware
    * watchpoint on the calling function's saved r30/r31 stack slot: this loop's clamping
-   * store (`*(undefined2*)((int)&local_98+unusedInt) = 0xff;`) was confirmed to be the exact
+   * store (`*(undefined2*)((int)&fileUseCounts[0]+unusedInt) = 0xff;`) was confirmed to be the exact
    * write corrupting that slot, which is what caused gld_compileILProgram's r30 to read back as
    * 0xff00ff and crash on its next stack-relative access. Fixed by giving the cluster real,
    * guaranteed-contiguous storage as an array (fileCountSlot7c is kept as its own separate variable
@@ -10685,27 +10685,27 @@ int scCreateForContext(ctx, useDeviceId)
    * byte offsets up to +0x4c (*(ctx+0x30)/+0x34/+0x38/+0x40/+0x44/+0x48/+0x4c), i.e. it expects
    * chipConfigKind through freadCallback (and optionsVersion/compilerHandleOut/allocCallback above them) to be ONE contiguous
    * 0x54-byte buffer - confirmed directly by this function's own "_memset(&chipConfigKind,0,0x54)" a few
-   * lines down, not a guess. Left as separate scalars (same defect class as auStack_c148 and
-   * local_194 in _gldChoosePixelFormat, both fixed earlier this session), the -O0 rebuild does not
+   * lines down, not a guess. Left as separate scalars (same defect class as the two stack records of
+   * _gldChoosePixelFormat, both fixed earlier this session), the -O0 rebuild does not
    * place them contiguously, so scCreate's offset reads miss into whatever real stack slot
    * happens to be there instead - confirmed live: corrupts far enough to zero this function's own
    * ctx, crashing on the *(ctx+0x186c)=compilerHandle store a few lines below. Merged into one
    * 0x54-byte buffer (offsets confirmed per each name's own hex value, e.g. 0x7c-0x30=0x4c). */
-  unsigned char local_7c_buf[0x54];
-#define optionsVersion (*(undefined4 *)(local_7c_buf + 0x28))
-#define compilerHandleOut (*(undefined4 **)(local_7c_buf + 0x2c))
-#define allocCallback (*(undefined **)(local_7c_buf + 0x30))
-#define freeCallback (*(code **)(local_7c_buf + 0x34))
-#define getFlagCallback (*(code **)(local_7c_buf + 0x38))
-#define appendFormattedCallback (*(code **)(local_7c_buf + 0x3c))
-#define fopenCallback (*(code **)(local_7c_buf + 0x40))
-#define fcloseCallback (*(code **)(local_7c_buf + 0x44))
-#define fwriteCallback (*(code **)(local_7c_buf + 0x48))
-#define freadCallback (*(code **)(local_7c_buf + 0x4c))
-#define chipConfigKind (*(undefined4 *)(local_7c_buf + 0x00))
-#define chipRevision (*(undefined4 *)(local_7c_buf + 0x04))
+  unsigned char scCreateOptionsRecord[0x54];
+#define optionsVersion (*(undefined4 *)(scCreateOptionsRecord + 0x28))
+#define compilerHandleOut (*(undefined4 **)(scCreateOptionsRecord + 0x2c))
+#define allocCallback (*(undefined **)(scCreateOptionsRecord + 0x30))
+#define freeCallback (*(code **)(scCreateOptionsRecord + 0x34))
+#define getFlagCallback (*(code **)(scCreateOptionsRecord + 0x38))
+#define appendFormattedCallback (*(code **)(scCreateOptionsRecord + 0x3c))
+#define fopenCallback (*(code **)(scCreateOptionsRecord + 0x40))
+#define fcloseCallback (*(code **)(scCreateOptionsRecord + 0x44))
+#define fwriteCallback (*(code **)(scCreateOptionsRecord + 0x48))
+#define freadCallback (*(code **)(scCreateOptionsRecord + 0x4c))
+#define chipConfigKind (*(undefined4 *)(scCreateOptionsRecord + 0x00))
+#define chipRevision (*(undefined4 *)(scCreateOptionsRecord + 0x04))
   
-  _memset(local_7c_buf,0,0x54);
+  _memset(scCreateOptionsRecord,0,0x54);
   chipRevision = *(undefined4 *)(ctx + 0x23d8);
   createInfoWord2 = 0;
   createInfoWord0 = 0;

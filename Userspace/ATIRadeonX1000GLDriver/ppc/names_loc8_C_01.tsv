@@ -1,0 +1,1 @@
+local	scDumpPixelProgramToStringStub	auStack_28	discardedSinkRecord	INFERRED	40-byte stack sink record (same size as the sinkFnField record cleared by psnClearSinkRecord2 in scDumpPixelProgram): zeroed by psnClearSinkRecord2 and never read again; the stub returns 0 without dumping, so the record is discarded

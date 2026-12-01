@@ -6191,7 +6191,7 @@ int gldEmitCurrentAttributeRegistersMasked(ctx, attributeMask, vertexAttribs, pa
 
 /* hidden-argument defect of gld_emitPrimitiveVertices (found auditing #70/#77): real callers (the
  * gldPrimWrapperTriangleFan_23a24-family wrappers tail-calling in via 0x23a20) pass a real 6th
- * argument in r8, previously read there as an undeclared, uninitialised in_r8. */
+ * argument in r8, previously read there as an undeclared, uninitialised input register. */
 /* gld_emitPrimitiveVertices @ 0x23a24 (1860 bytes) */
 int gld_emitPrimitiveVertices(ctx, hwPrimType, extraVertexAttribs, vertexAttribs, vertexCount, extraArg)
   int ctx;

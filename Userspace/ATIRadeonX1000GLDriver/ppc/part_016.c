@@ -8973,24 +8973,24 @@ int ffpsBuildProgram(glContext, cachedProgram)
   uint loopIndex4;
   undefined8 allocPair;
   /* ilTokens/ilTokenCount/ilReserved/ilFlags/ilClipPlaneMask/ilVersion/ilScHandle are one contiguous 7-word
-   * array - &ilTokens is passed to gld_compileILProgram, which internally indexes it param_4[0]..param_4[6],
-   * and that same pointer flows straight through into ilRewriteForTextureState as its own param_4, where
-   * param_4[0] is a buffer pointer and param_4[1] seeds a command-stream token-count loop bound
+   * array - &ilTokens is passed to gld_compileILProgram, which internally indexes it as record[0]..record[6],
+   * and that same pointer flows straight through into ilRewriteForTextureState as its own record argument, where
+   * record[0] is a buffer pointer and record[1] seeds a command-stream token-count loop bound
    * (confirmed live: ilRewriteForTextureState read ilTokenCount's slot as heap-garbage, not the value this function
    * just stored, because the two locals landed non-adjacent at -O0). This is the exact same defect,
-   * same call chain (X -> gld_compileILProgram -> ilRewriteForTextureState's param_4[0]/param_4[1]), already fixed once
-   * for arbfpCompileFragmentProgram's own local_48 (part_012.c, issue #64) - declared as 7 separate scalars, they
+   * same call chain (X -> gld_compileILProgram -> ilRewriteForTextureState's record[0]/record[1]), already fixed once
+   * for arbfpCompileFragmentProgram's own stack record (part_012.c, issue #64) - declared as 7 separate scalars, they
    * are not guaranteed contiguous by the compiler, only by the caller's own struct convention.
    * Merged into a real array, aliased back to the original names so the rest of this function's
    * logic is unchanged (issue #64). */
-  undefined4 local_68_arr[7];
-#define ilTokens local_68_arr[0]
-#define ilTokenCount local_68_arr[1]
-#define ilReserved local_68_arr[2]
-#define ilFlags local_68_arr[3]
-#define ilClipPlaneMask local_68_arr[4]
-#define ilVersion local_68_arr[5]
-#define ilScHandle local_68_arr[6]
+  undefined4 ilProgramRecord[7];
+#define ilTokens ilProgramRecord[0]
+#define ilTokenCount ilProgramRecord[1]
+#define ilReserved ilProgramRecord[2]
+#define ilFlags ilProgramRecord[3]
+#define ilClipPlaneMask ilProgramRecord[4]
+#define ilVersion ilProgramRecord[5]
+#define ilScHandle ilProgramRecord[6]
   
   noCachedProgram = cachedProgram == 0;
   engineCaps = *(int *)(*(int *)(glContext + 4) + 0x10);
