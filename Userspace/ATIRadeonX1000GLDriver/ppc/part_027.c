@@ -1328,7 +1328,7 @@ int IRInst__isProjectionOfOpcode2a(this)
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_0010437c");
-asm(".set FUN_0010437c, _IRInst__vslot28_hasFlag0x4000AndClass0x24");
-asm(".globl FUN_00104e20");
-asm(".set FUN_00104e20, _IRLoadConst__removeFromListEx");
+asm(".globl IRInst__vslot28_hasFlag0x4000AndClass0x24");
+asm(".set IRInst__vslot28_hasFlag0x4000AndClass0x24, _IRInst__vslot28_hasFlag0x4000AndClass0x24");
+asm(".globl IRLoadConst__removeFromListEx");
+asm(".set IRLoadConst__removeFromListEx, _IRLoadConst__removeFromListEx");

@@ -21,9 +21,9 @@ int scDumpPixelProgramPsn(sinkRecord, shaderState, optionsArg, argR6, argR7, arg
 /* scDumpPixelProgramToStringStub @ 0xd4e64 (40 bytes) */
 int scDumpPixelProgramToStringStub()
 {
-  undefined1 auStack_28 [40];
+  undefined1 discardedSinkRecord [40];
   
-  psnClearSinkRecord2(auStack_28);
+  psnClearSinkRecord2(discardedSinkRecord);
   return 0;
 }
 
