@@ -1496,12 +1496,12 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
   undefined4 staleArgR8;
   undefined4 staleArgR9;
   undefined4 staleArgR10;
-  /* NOTE (issue #64): auStack_78/auStack_74/sinkObject declared as 3 separate adjacent locals sharing one
-   * real stock stack region. "sinkObject" is NOT a separate buffer after auStack_74 - per stock disassembly
-   * (r1+0x3c=auStack_74, r1+0x5c=sinkObject, frame size 0xb0) it's simply the name for auStack_74's own
-   * word index 8 (0x74-0x54=0x20=8 words in). EncoderState__init(auStack_74,...) writes auStack_74[0] through
-   * auStack_74[0xd] (up to +0x34 bytes, i.e. through frame offset r1+0x70) - CONFIRMED by reading that
-   * callee's own body - so auStack_74's real required size is 0x38 bytes, not the 0x20 the auStack_74..
+  /* NOTE (issue #64): ifFlattenFlag/encoderState/sinkObject declared as 3 separate adjacent locals sharing one
+   * real stock stack region. "sinkObject" is NOT a separate buffer after encoderState - per stock disassembly
+   * (r1+0x3c=encoderState, r1+0x5c=sinkObject, frame size 0xb0) it's simply the name for encoderState's own
+   * word index 8 (0x74-0x54=0x20=8 words in). EncoderState__init(encoderState,...) writes encoderState[0] through
+   * encoderState[0xd] (up to +0x34 bytes, i.e. through frame offset r1+0x70) - CONFIRMED by reading that
+   * callee's own body - so encoderState's real required size is 0x38 bytes, not the 0x20 the encoderState..
    * sinkObject gap alone would suggest (an earlier version of this fix under-sized it at 0x28 total, which
    * still let EncoderState__init's tail writes (words 9-0xd, past sinkObject) overflow past this whole buffer -
    * confirmed live: that overflow was clobbering a saved register in the CALLER's (Compiler__compileStages's) frame,
@@ -1511,16 +1511,16 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
    * against stock disassembly. Same defect class as the Scheduler__run/Scheduler__scheduleBlock/Scheduler__packDotProductCandidates/
    * Inst__distributeResultScale fixes already landed on this issue. */
   undefined1 auStack_e36bc_combined [0x40];
-#define auStack_78 (auStack_e36bc_combined + 0x0)
-#define auStack_74 (auStack_e36bc_combined + 0x4)
+#define ifFlattenFlag (auStack_e36bc_combined + 0x0)
+#define encoderState (auStack_e36bc_combined + 0x4)
 #define sinkObject (*(int **)(auStack_e36bc_combined + 0x24))
   
-  ((int (*)())EncoderState__init)(auStack_74,writer,outSize);
+  ((int (*)())EncoderState__init)(encoderState,writer,outSize);
   (**(code **)(*sinkObject + 0x18))(sinkObject,*writer);
   block = (int *)writer[0xe1];
   for (nextBlock = (int *)((int *)writer[0xe1])[2]; nextBlock != (int *)0x0; nextBlock = (int *)nextBlock[2]) {
     blockIsIfHeader = (**(code **)(*block + 0x24))(block);
-    if ((blockIsIfHeader == 0) || (blockIsIfHeader = IfHeader__canFlatten(block,auStack_78), blockIsIfHeader == 0)) {
+    if ((blockIsIfHeader == 0) || (blockIsIfHeader = IfHeader__canFlatten(block,ifFlattenFlag), blockIsIfHeader == 0)) {
       predecessorCount = Block__predecessorCount(block);
       if (0 < predecessorCount) {
         predecessorVector = (int *)block[0x35];
@@ -1537,13 +1537,13 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
         firstPredecessor = (int *)*predecessorSlot;
         if (((firstPredecessor != (int *)0x0) && (predecessorQueryResult = (**(code **)(*firstPredecessor + 0x24))(firstPredecessor), predecessorQueryResult != 0))
            && (block == (int *)firstPredecessor[0x4e])) {
-          ((int (*)())EncoderState__emitInstruction)(auStack_74,firstPredecessor);
+          ((int (*)())EncoderState__emitInstruction)(encoderState,firstPredecessor);
         }
       }
-      ((int (*)())EncoderState__emitBlock)(auStack_74,(uint)block,*writer);
+      ((int (*)())EncoderState__emitBlock)(encoderState,(uint)block,*writer);
     }
     else {
-      ((int (*)())MachineCodeWriter__encodeBlockViaSink)(block,auStack_74,auStack_78);
+      ((int (*)())MachineCodeWriter__encodeBlockViaSink)(block,encoderState,ifFlattenFlag);
       nextBlock = *(int **)(block[0x4f] + 8);
     }
     block = nextBlock;
@@ -1551,8 +1551,8 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
   (**(code **)(*sinkObject + 0x10))(sinkObject);
   sizeBeforeCompression = (**(code **)(*sinkObject + 0x20))(sinkObject);
   writer[1] = sizeBeforeCompression;
-  ((int (*)())MachineCodeWriter__accumulateStats)(writer,auStack_74);
-  programTooLarge = ((int (*)())EncoderState__sinkIsOverflowed)(auStack_74);
+  ((int (*)())MachineCodeWriter__accumulateStats)(writer,encoderState);
+  programTooLarge = ((int (*)())EncoderState__sinkIsOverflowed)(encoderState);
   compressEnabled = Compiler__isOptionEnabled(writer[2],0x4d);
   if (compressEnabled == 0) {
     if (programTooLarge != 0) goto callCompiler_fail;
@@ -1563,7 +1563,7 @@ int MachineCodeWriter__encodeProgram(writer, outBuffer, outSize)
       sizeBeforeCompression = writer[1];
       (**(code **)(*sinkObject + 0xc))(sinkObject);
       ((int (*)())MachineCodeWriter__encodeProgram)(writer,outBuffer,outSize);
-      ((int (*)())EncoderState__sinkIsOverflowed)(auStack_74);
+      ((int (*)())EncoderState__sinkIsOverflowed)(encoderState);
       Compiler__logf(writer[2],"Compression : size reduced from %d to %d  (%%%d)\n",sizeBeforeCompression,
                    writer[1],(int)((sizeBeforeCompression - writer[1]) * 100) / (int)sizeBeforeCompression);
       goto returnEncoderState__destroy_e3308;
@@ -1573,10 +1573,10 @@ callCompiler_fail:
   }
   (**(code **)(*sinkObject + 0x24))(sinkObject,outBuffer,outSize);
 returnEncoderState__destroy_e3308:
-  return ((int (*)())EncoderState__destroy_e3308)(auStack_74);
+  return ((int (*)())EncoderState__destroy_e3308)(encoderState);
 }
-#undef auStack_78
-#undef auStack_74
+#undef ifFlattenFlag
+#undef encoderState
 #undef sinkObject
 
 /* IRInst__createMovForDest @ 0xe3968 (396 bytes) */
