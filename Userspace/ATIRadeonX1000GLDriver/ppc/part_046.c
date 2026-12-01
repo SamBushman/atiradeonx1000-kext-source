@@ -2725,9 +2725,9 @@ int ValueKey__valueNumbersRelated(key, valueNumberA, valueNumberB)
  * against the real compiled C symbols (gcc adds one underscore automatically).
  * Needed because ld64 (required for this PPC binary's size - stock ld breaks on
  * large PPC links) does not silently reconcile this the way stock ld did. */
-asm(".globl FUN_00176304");
-asm(".set FUN_00176304, _KhanPs__vslot56_scaleFloat");
-asm(".globl FUN_001765e4");
-asm(".set FUN_001765e4, _FudoPs__vslot12_lookupTable6x");
-asm(".globl FUN_00176610");
-asm(".set FUN_00176610, _FudoPs__vslot11_isNotType2Or5");
+asm(".globl KhanPs__vslot56_scaleFloat");
+asm(".set KhanPs__vslot56_scaleFloat, _KhanPs__vslot56_scaleFloat");
+asm(".globl FudoPs__vslot12_lookupTable6x");
+asm(".set FudoPs__vslot12_lookupTable6x, _FudoPs__vslot12_lookupTable6x");
+asm(".globl FudoPs__vslot11_isNotType2Or5");
+asm(".set FudoPs__vslot11_isNotType2Or5, _FudoPs__vslot11_isNotType2Or5");

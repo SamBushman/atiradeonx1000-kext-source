@@ -5910,7 +5910,7 @@ loopSetScratchUint7:
       }
       setCurrentFn = *(code **)(stream + 0x275c);
       *(undefined4 **)(0x00002748 + stream + 4) = statePacket + 0x39;
-      /* issue #64 live-repro (crash #10, the long-running "iVar5+0x1dc=1" hunt): this indirect
+      /* issue #64 live-repro (crash #10, the long-running "streamState+0x1dc=1" hunt): this indirect
        * dispatch through the per-instance table at 0x275c supplied only 1 of 2 real arguments -
        * a dropped-call-args bug matching the same class already fixed for arbEmitRecord2Src_op01's own
        * dispatch calls. The line right above sets up *(0x2748+stream+4) - the exact "current
@@ -6177,10 +6177,10 @@ int gld_submitRingIfNeeded(ctx)
 }
 
 /* gld_prepareDrawCount: hidden-argument + read-before-write defect (found auditing #70): real stock r9 at entry is
- * a genuine 7th argument (param_7) - the `if (param_4 < 4)` path never touches r9 at all, so it reaches
- * the shared code below still holding whatever the caller passed; the `else` path recomputes it (`param_3
+ * a genuine 7th argument (seventhArg) - the `if (fourthArg < 4)` path never touches r9 at all, so it reaches
+ * the shared code below still holding whatever the caller passed; the `else` path recomputes it (`thirdArg
  * & 1`) for its own use before falling into the same shared code. The corpus previously modelled both as
- * the same local `in_r9`, uninitialised on the first path - a real read-before-write. Of the 25 real call
+ * the same local `staleArgR9`, uninitialised on the first path - a real read-before-write. Of the 25 real call
  * sites, only gld_drawVertexArray supplies a genuine non-zero value here (a real field read); every other
  * caller (including this file's own dispatch-wrapper family) passes 0, matching what real stock callers
  * themselves forward. */

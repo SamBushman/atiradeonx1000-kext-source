@@ -1240,10 +1240,10 @@ asm(".globl ImmedConstBuffer__vslot79");
 asm(".set ImmedConstBuffer__vslot79, _ImmedConstBuffer__vslot79");
 asm(".globl ImmedConstBuffer__vslot39");
 asm(".set ImmedConstBuffer__vslot39, _ImmedConstBuffer__vslot39");
-asm(".globl FUN_00127e48");
-asm(".set FUN_00127e48, _KhanPs__vslot21_appendRegisterBinding");
-asm(".globl FUN_00127ecc");
-asm(".set FUN_00127ecc, _KhanPs__vslot78_getLimit_0x20Or0x40");
+asm(".globl KhanPs__vslot21_appendRegisterBinding");
+asm(".set KhanPs__vslot21_appendRegisterBinding, _KhanPs__vslot21_appendRegisterBinding");
+asm(".globl KhanPs__vslot78_getLimit_0x20Or0x40");
+asm(".set KhanPs__vslot78_getLimit_0x20Or0x40, _KhanPs__vslot78_getLimit_0x20Or0x40");
 
 /* issue #75 (follow-up #3): Ghidra recognized this as a THUNK - a pure trampoline stub that
  * just branches straight to the real function below, no different behavior or arguments - but

@@ -1604,24 +1604,24 @@ int ffvpEmitClipPosition(programBuilder, copyDisabled, clipCopyIndex)
       dstReg = clipTemp[clipTempRegB_IDX];
     }
     constFile = *(undefined4 *)(programBuilder[0xfb] + 8);
-    /* issue #64 live-repro (crash #9, past the local_98-cluster fix): this indirect dispatch
+    /* issue #64 live-repro (crash #9, past the clipTemp-cluster fix): this indirect dispatch
      * (through the per-instance function-pointer table at 0x12e4+glCtx) reaches arbEmitRecord2Src_op01
      * on real hardware, whose real signature takes 12 parameters - but every call at this
      * shared call shape only supplies 8, matching the project's known dropped-call-args
      * defect class (Tools/userspace/indirect_args.py, detect_dropped_args.py). Since the call
-     * is an untyped raw function-pointer invocation, the missing param_9-12 are simply never
+     * is an untyped raw function-pointer invocation, the missing src1File..src1Negate are simply never
      * pushed; arbEmitRecord2Src_op01 reads whatever stale stack memory happens to be there instead.
-     * Live-verified on real hardware: it crashed dereferencing param_11 as a null pointer.
-     * arbEmitRecord2Src_op01's own body applies the IDENTICAL bit-packing pattern to (param_5,param_6,
-     * param_7,param_8) as it does to (param_9,param_10,param_11,param_12) - one group at
-     * iVar15+4, the other at iVar15+8 - matching OpenGL's separate front/back stencil-state
+     * Live-verified on real hardware: it crashed dereferencing src1Select as a null pointer.
+     * arbEmitRecord2Src_op01's own body applies the IDENTICAL bit-packing pattern to (src0File,src0Index,
+     * src0Select,src0Negate) as it does to (src1File,src1Index,src1Select,src1Negate) - one group at
+     * instr+4, the other at instr+8 - matching OpenGL's separate front/back stencil-state
      * encoding; when front and back use the same function (the common, non-"Separate" case
      * exercised here), both groups are the same values. Fixed by supplying constFile/mvpConstReg+N/
-     * &swizzleWordsXYZW_001dbd14/&zeroWords4_001fa5e8 again as param_9-12 at every call site reaching this same
+     * &swizzleWordsXYZW_001dbd14/&zeroWords4_001fa5e8 again as src1File..src1Negate at every call site reaching this same
      * dispatch slot in this function.
      * CORRECTION (#81, from the stock's outgoing stack stores at 0x96220-0x96234 etc.): the real
-     * words are NOT copies of param_5-8 - param_9 is rec[1] (`*(programBuilder[0xfb] + 4)`), param_10 is
-     * *programBuilder, and param_11/12 are the PIC constants - so the calls now pass those. */
+     * words are NOT copies of src0File..src0Negate - src1File is rec[1] (`*(programBuilder[0xfb] + 4)`), src1Index is
+     * *programBuilder, and src1Select/12 are the PIC constants - so the calls now pass those. */
     emit4Src1File = *(int *)((int)*(int *)((int)programBuilder + 1004) + 4);
     emit4Src1Index = *(int *)((int)programBuilder + 0);
     (**(code **)(((unsigned char *)0x000012e4) + glCtx))

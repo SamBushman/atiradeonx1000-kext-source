@@ -4479,7 +4479,7 @@ int R300SchedModel__legalizeInstruction(this, inst)
   uint loopIndex7;
   double literalValue;
   int swizzleGroupCount;
-  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - walkStackCapacity/walkStackCount/walkStackData/local_88 are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
+  /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - walkStackCapacity/walkStackCount/walkStackData/walkStackArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
   unsigned char walkStackHeader [0x10];
   #define walkStackCapacity (*(uint *)(walkStackHeader + 0x00))
   #define walkStackCount (*(uint *)(walkStackHeader + 0x04))
