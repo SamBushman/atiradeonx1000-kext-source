@@ -20,7 +20,7 @@ local	_gleTextureImagePut_Slow	local_100	fctiwzSlot100	CONFIRMED	stack slot used
 local	_gleTextureImagePut_Slow	uVar18	componentUint2	CONFIRMED	second converted channel (channel * 4294967295.0 as unsigned, fctiwz 2^31 adjustment) of the packed word: second OR operand of every `*dstPixel = componentUint & m | uVar18 >> n & m | ...` (16 sites)
 local	_gleTextureImagePut_Slow	uVar12	componentUint3	CONFIRMED	third converted channel of the packed word: third OR operand of every packed `*dstPixel = ...` store (16 sites)
 local	_gleTextureImagePut_Slow	uVar13	componentUint4	CONFIRMED	fourth converted channel of the packed word: fourth OR operand of every packed `*dstPixel = ...` store (16 sites)
-local	_gleTextureImagePut_Slow	bVar4	freeTempImage	CONFIRMED	true only on the type==GL_BITMAP path, where pixels was replaced by a malloc()ed byte image from _gleFillImage; tested at the common exit (LAB_0002e240) to _free(pixels)
+local	_gleTextureImagePut_Slow	bVar4	freeTempImage	CONFIRMED	true only on the type==GL_BITMAP path, where pixels was replaced by a malloc()ed byte image from _gleFillImage; tested at the common exit (freeTempImageAndReturn) to _free(pixels)
 local	_gleTextureImagePut_Slow	sVar2	dstTypeCompare	CONFIRMED	destination level type (textureLevel+0x12, as short) compared against 0x140b/0x1406/0/0x1403 in the first condition; later re-read into dstType
 local	_gleTextureImagePut_Slow	local_a4	float32767Spill	INFERRED	stack spill of FLOAT_00108f74 (the 32767 scale also held in float32767 elsewhere): loop-invariant reloaded into fVar9 each row
 local	_gleTextureImagePut_Slow	local_a8	float65535Spill	INFERRED	stack spill of FLOAT_00108ea0 (the same constant held in float65535): loop-invariant reloaded into fVar9 each row

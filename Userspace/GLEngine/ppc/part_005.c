@@ -2535,16 +2535,16 @@ int _gleAddListItem(glContext, listExecFunc, payloadBytes)
     *(int *)(glContext + 0x53e8) = reallocatedBlock2;
     if (reallocatedBlock2 != 0) {
       *(uint *)(glContext + 0x53fc) = glContextWord5400 + growBytes;
-      goto LAB_00039364;
+      goto reserveListItemSlot;
     }
-LAB_000393a0:
+errorOutOfMemory:
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x505;
     }
     resultThenListBlockThenItemPayload = 0;
   }
   else {
-LAB_00039364:
+reserveListItemSlot:
     glContextPtr53e8 = *(int *)(glContext + 0x53e8);
     itemCountPtr = (int *)(glContextPtr53e8 + 0x10);
     resultThenListBlockThenItemPayload = glContextPtr53e8;
@@ -2552,7 +2552,7 @@ LAB_00039364:
       newOffsetCapacity = *(uint *)(glContextPtr53e8 + 0x18) * 2 + 2;
       reallocatedBlock = _realloc(*(undefined4 *)(glContextPtr53e8 + 0x14),newOffsetCapacity * 4);
       *(int *)(glContextPtr53e8 + 0x14) = reallocatedBlock;
-      if (reallocatedBlock == 0) goto LAB_000393a0;
+      if (reallocatedBlock == 0) goto errorOutOfMemory;
       *(int *)(glContextPtr53e8 + 0x18) = newOffsetCapacity;
       resultThenListBlockThenItemPayload = *(int *)(glContext + 0x53e8);
     }
@@ -2702,7 +2702,7 @@ int _glMaterialfv_Comp(glContext, face, pname, params)
         else {
           expectedPname = ((unsigned char *)0x00001200);
         }
-        if (pname != expectedPname) goto LAB_00039740;
+        if (pname != expectedPname) goto raiseInvalidEnumIfUnset;
       }
     }
     else if (pname != (undefined *)0x1602) {
@@ -2720,7 +2720,7 @@ int _glMaterialfv_Comp(glContext, face, pname, params)
         listRecord[4] = params[2];
         return listRecord;
       }
-LAB_00039740:
+raiseInvalidEnumIfUnset:
       if (*(int *)(glContext + 0x7574) != 0) {
         return listRecord;
       }
@@ -2988,7 +2988,7 @@ void _gleSetFuncOutputDesc(glContext, forceOutputFlag, outputDesc)
     do {
       remainingNeeds = neededOutputs >> (needBitIndex & 0x3f);
       if ((remainingNeeds & 1) == 0) {
-        if (remainingNeeds == 0) goto LAB_00039cc0;
+        if (remainingNeeds == 0) goto addFixedFunctionOutputs;
       }
       else {
         outputCount = outputCount + 1;
@@ -3010,7 +3010,7 @@ void _gleSetFuncOutputDesc(glContext, forceOutputFlag, outputDesc)
     outputMask = 0x10000;
     streamCount = 1;
   }
-LAB_00039e14:
+finishOutputDescriptor:
   hasLeadingOutput = (outputMask & 0x80) != 0;
   *outputDesc = *outputDesc | streamCount << 0x18;
   if (hasLeadingOutput) {
@@ -3080,7 +3080,7 @@ LAB_00039e14:
     *(undefined2 *)((int)outputDesc + streamWordCount * 2 + 4) = 0x185f;
   }
   return;
-LAB_00039cc0:
+addFixedFunctionOutputs:
   if ((*(short *)(glContext + 0x3166) == -0x7baf) || ((programNeeds & 0x400) != 0)) {
     outputBits = outputBits | 0x80000;
     outputCount = outputCount + 1;
@@ -3106,7 +3106,7 @@ LAB_00039cc0:
       streamCount = outputCount + 2;
     }
     if (((*(int *)(glContext + 0x514c) == 0) || (*(char *)(glContext + 0x53e6) == '\0')) &&
-       (*(char *)(glContext + 0x280c) == '\0')) goto LAB_00039e14;
+       (*(char *)(glContext + 0x280c) == '\0')) goto finishOutputDescriptor;
     outputMask = outputMask | 0x20000;
   }
   else {
@@ -3126,11 +3126,11 @@ LAB_00039cc0:
         streamCount = outputCountWithLighting + 2;
       }
     }
-    if ((programNeeds & 0x200) == 0) goto LAB_00039e14;
+    if ((programNeeds & 0x200) == 0) goto finishOutputDescriptor;
     outputMask = outputMask | 0x100000;
   }
   streamCount = streamCount + 1;
-  goto LAB_00039e14;
+  goto finishOutputDescriptor;
 }
 
 /* ___ashldi3 @ 0x3a050 (96 bytes) */
@@ -3448,17 +3448,17 @@ void _glStencilOp_Exec(glContext, fail, zfail, zpass)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_0003a658;
+    goto storeGlErrorReturn;
   }
   if (fail < 0x1e04) {
     if (((0x1dff < fail) || (fail == 0)) || (fail == 0x150a)) {
-LAB_0003a660:
+checkStencilZfailOp:
       if (zfail < 0x1e04) {
         if (((0x1dff < zfail) || (zfail == 0)) || (zfail == 0x150a)) {
-LAB_0003a694:
+checkStencilZpassOp:
           if (zpass < 0x1e04) {
             if (((0x1dff < zpass) || (zpass == 0)) || (zpass == 0x150a)) {
-LAB_0003a6c8:
+storeStencilOps:
               stencilFaceRecord = (uint)*(byte *)(glContext + 0x7583) * 0x10 + glContext;
               *(short *)(stencilFaceRecord + 0x3506) = (short)zpass;
               *(short *)(stencilFaceRecord + 0x3502) = (short)fail;
@@ -3470,18 +3470,18 @@ LAB_0003a6c8:
               return;
             }
           }
-          else if (zpass - 0x8507 < 2) goto LAB_0003a6c8;
+          else if (zpass - 0x8507 < 2) goto storeStencilOps;
         }
       }
-      else if (zfail - 0x8507 < 2) goto LAB_0003a694;
+      else if (zfail - 0x8507 < 2) goto checkStencilZpassOp;
     }
   }
-  else if (fail - 0x8507 < 2) goto LAB_0003a660;
+  else if (fail - 0x8507 < 2) goto checkStencilZfailOp;
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_0003a658:
+storeGlErrorReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }

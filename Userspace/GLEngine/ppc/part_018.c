@@ -76,7 +76,7 @@ void _glLightModelfv_Exec(glContext, pname, params)
         *(bool *)(glContext + 0x30ad) = *params != FLOAT_00108e50;
       }
       else {
-        if (pname != 0xb52) goto LAB_0006d214;
+        if (pname != 0xb52) goto errorInvalidEnum;
         *(bool *)(glContext + 0x30ac) = *params != FLOAT_00108e50;
         _gleUpdatePolyMode(glContext);
         _gleSelectVertexSubmitFunc(glContext);
@@ -92,7 +92,7 @@ void _glLightModelfv_Exec(glContext, pname, params)
       else {
         paramEnum = (uint)(int)paramValue;
       }
-      if (1 < paramEnum - 0x81f9) goto LAB_0006d214;
+      if (1 < paramEnum - 0x81f9) goto errorInvalidEnum;
       if (DOUBLE_00108d80 <= (double)paramValueAsDouble) {
         colorControl = (undefined2)(int)((double)paramValueAsDouble - DOUBLE_00108d80);
       }
@@ -107,12 +107,12 @@ void _glLightModelfv_Exec(glContext, pname, params)
     }
     else {
       if (pname != 0x85b0) {
-LAB_0006d214:
+errorInvalidEnum:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_0006d224;
+        goto storeGlErrorAndReturn;
       }
       *(bool *)(glContext + 0x30ae) = *params != FLOAT_00108e50;
     }
@@ -124,7 +124,7 @@ LAB_0006d214:
       return;
     }
     glErrorCode = 0x502;
-LAB_0006d224:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -264,7 +264,7 @@ void _glLightModeliv_Exec(glContext, pname, params)
         *(bool *)(glContext + 0x30ad) = *params != 0;
       }
       else {
-        if (pname != 0xb52) goto LAB_0006d690;
+        if (pname != 0xb52) goto errorInvalidEnum;
         *(bool *)(glContext + 0x30ac) = *params != 0;
         _gleUpdatePolyMode(glContext);
         _gleSelectVertexSubmitFunc(glContext);
@@ -272,7 +272,7 @@ void _glLightModeliv_Exec(glContext, pname, params)
       }
     }
     else if (pname == 0x81f8) {
-      if (1 < *params - 0x81f9) goto LAB_0006d690;
+      if (1 < *params - 0x81f9) goto errorInvalidEnum;
       *(short *)(glContext + 0x30a8) = (short)*params;
       if ((*(char *)(glContext + 0x30aa) != '\0') && (*(char *)(glContext + 0x4664) == '\0')) {
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x800;
@@ -281,12 +281,12 @@ void _glLightModeliv_Exec(glContext, pname, params)
     }
     else {
       if (pname != 0x85b0) {
-LAB_0006d690:
+errorInvalidEnum:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_0006d6a0;
+        goto storeGlErrorAndReturn;
       }
       *(bool *)(glContext + 0x30ae) = *params != 0;
     }
@@ -298,7 +298,7 @@ LAB_0006d690:
       return;
     }
     glErrorCode = 0x502;
-LAB_0006d6a0:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1107,7 +1107,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_0006e5b0;
+        goto storeGlErrorAndReturn;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1121,7 +1121,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
     }
     glErrorCode = 0x502;
   }
-LAB_0006e5b0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1226,7 +1226,7 @@ void _glMap1d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_0006e918;
+        goto storeGlErrorAndReturn;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1240,7 +1240,7 @@ void _glMap1d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
     }
     glErrorCode = 0x502;
   }
-LAB_0006e918:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1413,7 +1413,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
           return glContext;
         }
         glErrorCode = 0x500;
-        goto LAB_0006edc4;
+        goto storeGlErrorAndReturn;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1427,7 +1427,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
     }
     glErrorCode = 0x502;
   }
-LAB_0006edc4:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return glContext;
 }
@@ -1531,7 +1531,7 @@ void _glMap1f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_0006f10c;
+        goto storeGlErrorAndReturn;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1545,7 +1545,7 @@ void _glMap1f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
     }
     glErrorCode = 0x502;
   }
-LAB_0006f10c:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1592,7 +1592,7 @@ void _glMapVertexAttrib1fARB_Comp(int glContext,undefined4 index,uint size,undef
   }
   else if (size < 3) {
     if (size != 1) {
-LAB_0006f31c:
+errorInvalidValueBadSize:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
@@ -1621,7 +1621,7 @@ LAB_0006f31c:
                incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
   }
   else {
-    if (size != 4) goto LAB_0006f31c;
+    if (size != 4) goto errorInvalidValueBadSize;
     recordSize = (10 - order) * -0x10 + 0xb4;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap1VertexAttrib4ARB_ListExec_00110160,recordSize);
@@ -1665,7 +1665,7 @@ void _glMapVertexAttrib1fARB_Exec(int glContext,uint index,uint size,undefined4 
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
                      incomingStackWord_ffffffb8);
-          goto LAB_0006f4c8;
+          goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
@@ -1674,7 +1674,7 @@ void _glMapVertexAttrib1fARB_Exec(int glContext,uint index,uint size,undefined4 
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
                      incomingStackWord_ffffffb8);
-          goto LAB_0006f4c8;
+          goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
@@ -1683,14 +1683,14 @@ void _glMapVertexAttrib1fARB_Exec(int glContext,uint index,uint size,undefined4 
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
                      incomingStackWord_ffffffb8);
-          goto LAB_0006f4c8;
+          goto recordAttribMapSize;
         }
       }
       else if ((size == 4) && (3 < stride)) {
         ((void (*)())_gleMap1VertexAttrib4fLoad)(glContext,r4AfterCall,sizeCopy,stride,order,points,mapData + index * 0xb0 + 0x2ca8
                    ,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,
                    incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
-LAB_0006f4c8:
+recordAttribMapSize:
         ((unsigned char *)0x9da8)[index + mapData]= SUB41(size,0);
         return;
       }
@@ -1752,7 +1752,7 @@ void _glMapVertexAttrib1dARB_Comp(int glContext,undefined4 index,uint size,undef
   }
   else if (size < 3) {
     if (size != 1) {
-LAB_0006f710:
+errorInvalidValueBadSize:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
@@ -1781,7 +1781,7 @@ LAB_0006f710:
                incomingFpr13);
   }
   else {
-    if (size != 4) goto LAB_0006f710;
+    if (size != 4) goto errorInvalidValueBadSize;
     recordSize = (10 - order) * -0x10 + 0xb4;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap1VertexAttrib4ARB_ListExec_00110160,recordSize);
@@ -1824,7 +1824,7 @@ void _glMapVertexAttrib1dARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap1VertexAttrib2dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_0006f8cc;
+          goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
@@ -1832,7 +1832,7 @@ void _glMapVertexAttrib1dARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap1VertexAttrib1dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_0006f8cc;
+          goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
@@ -1840,14 +1840,14 @@ void _glMapVertexAttrib1dARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap1VertexAttrib3dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
                      mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
                      ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_0006f8cc;
+          goto recordAttribMapSize;
         }
       }
       else if ((size == 4) && (3 < stride)) {
         ((void (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
                    mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
                    incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-LAB_0006f8cc:
+recordAttribMapSize:
         ((unsigned char *)0x9da8)[index + mapData]= SUB41(size,0);
         return;
       }
@@ -2596,7 +2596,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                                incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb1:
@@ -2611,7 +2611,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                                incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb2:
@@ -2626,7 +2626,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                                 incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb3:
@@ -2640,7 +2640,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb4:
@@ -2654,7 +2654,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb5:
@@ -2668,7 +2668,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb6:
@@ -2682,7 +2682,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb7:
@@ -2696,7 +2696,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       case 0xdb8:
@@ -2710,25 +2710,25 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
                        ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_00070908;
+          goto returnFromMap2d;
         }
         break;
       default:
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070908;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
         glErrorCode = 0x500;
-        goto LAB_00070904;
+        goto storeGlErrorThenReturn;
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070908;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070908;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
     glErrorCode = 0x502;
   }
-LAB_00070904:
+storeGlErrorThenReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00070908:
+returnFromMap2d:
   return;
 }
 
@@ -2832,21 +2832,21 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         }
         break;
       default:
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070da0;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
         glErrorCode = 0x500;
-        goto LAB_00070d9c;
+        goto storeGlErrorThenReturn;
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070da0;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00070da0;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2d;
     glErrorCode = 0x502;
   }
-LAB_00070d9c:
+storeGlErrorThenReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00070da0:
+returnFromMap2d:
   return;
 }
 
@@ -2897,9 +2897,9 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
     if ((((u1 != u2) && (v1 != v2)) && (uorder - 1U < 10)) &&
        ((0 < vorder && (vorder < 0xb)))) {
       if (8 < target - 0xdb0U) {
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_000713ec;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
         glErrorCode = 0x500;
-        goto LAB_000713e8;
+        goto storeGlErrorThenReturn;
       }
       targetTableOffset = (target - 0xdb0U) * 4;
       switch(target) {
@@ -2914,7 +2914,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                                incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb1:
@@ -2928,7 +2928,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                                incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb2:
@@ -2942,7 +2942,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                                 incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb3:
@@ -2956,7 +2956,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb4:
@@ -2970,7 +2970,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb5:
@@ -2984,7 +2984,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb6:
@@ -2998,7 +2998,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb7:
@@ -3012,7 +3012,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
         break;
       case 0xdb8:
@@ -3026,20 +3026,20 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
                        incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
             return;
           }
-          goto LAB_000713ec;
+          goto returnFromMap2f;
         }
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_000713ec;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_000713ec;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
     glErrorCode = 0x502;
   }
-LAB_000713e8:
+storeGlErrorThenReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_000713ec:
+returnFromMap2f:
   return;
 }
 
@@ -3068,9 +3068,9 @@ void _glMap2f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
        ((0 < vorder && (vorder < 0xb)))) {
       mapTypeIndex = target - 0xdb0;
       if (8 < mapTypeIndex) {
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_00071884;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
         glErrorCode = 0x500;
-        goto LAB_00071880;
+        goto storeGlErrorThenReturn;
       }
       mapTypeIndexTimes4 = mapTypeIndex * 4;
       switch(mapTypeIndex) {
@@ -3147,16 +3147,16 @@ void _glMap2f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
         }
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00071884;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00071884;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMap2f;
     glErrorCode = 0x502;
   }
-LAB_00071880:
+storeGlErrorThenReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00071884:
+returnFromMap2f:
   return;
 }
 

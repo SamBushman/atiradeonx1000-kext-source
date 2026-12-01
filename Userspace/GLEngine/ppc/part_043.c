@@ -766,12 +766,12 @@ void _gleRenderbufferStorage(glContext, target, internalformat, width, height)
        ((internalformat != 0x8d47 && ((internalformat != 0x8d48 && (internalformat != 0x8d49)))))) {
       dataFormat = 0x80e1;
       dataType = 0x8367;
-      goto LAB_000cd6a0;
+      goto setupRenderbufferLevelImage;
     }
     dataFormat = 0x1901;
   }
   dataType = 0x1405;
-LAB_000cd6a0:
+setupRenderbufferLevelImage:
   levelImage = renderbuffer + 0xd4;
   if ((*(byte *)(renderbuffer + 0xdf) & 0x20) != 0) {
     _gleDeletePluginTextureLevel(glContext,renderbufferBody,levelImage,0,0);
@@ -1114,7 +1114,7 @@ void _gleBindFramebuffer(glContext, framebuffer)
         attachmentLevelThenMip = *(uint *)(slotRecord + 0x38);
         levelBase = textureBase + attachmentFace * 0x168 + attachmentLevelThenMip * 0x18;
         if (*(int *)(attachedTexture + 0x30) == 0) {
-LAB_000cdca4:
+reloadSharedObjects:
           sharedObjectsReloaded = *(int *)(glContext + 0x5148);
         }
         else {
@@ -1122,7 +1122,7 @@ LAB_000cdca4:
           if (*(int *)(attachedTexture + 0x30) !=
               *(int *)((uint)*(byte *)(glContext + 0x85a8) * 4 + sharedObjectsReloaded + 0x8054)) {
             _gleSynchronizePluginTextureLevels(glContext,textureBase);
-            goto LAB_000cdca4;
+            goto reloadSharedObjects;
           }
         }
         *(undefined4 *)(attachedTexture + 0x30) =
@@ -1421,7 +1421,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
       }
       if (*(int *)(attachmentRecordCursorThenDrawBufferIndex + 0x34) != 0) {
         framebufferStatus = 0x8cd6;
-        goto LAB_000ce630;
+        goto storeFramebufferStatus;
       }
       if (*(short *)(framebufferObject + 0xba) == 0) {
         *(undefined2 *)(framebufferObject + 0xba) = *(undefined2 *)(attachedImage + 200);
@@ -1438,7 +1438,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
         }
         else if (colorAttachmentFormat != *(short *)(attachmentObjectThenSeenImage + 0x88)) {
           framebufferStatus = 0x8cda;
-          goto LAB_000ce630;
+          goto storeFramebufferStatus;
         }
       }
       distinctCountThenScanIndex = 0;
@@ -1449,7 +1449,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
           seenImageCursor = seenImageCursor + 1;
           if (attachmentObjectThenSeenImage == attachedImage + 0xc4) {
             framebufferStatus = 0x8cd8;
-            goto LAB_000ce630;
+            goto storeFramebufferStatus;
           }
           distinctCountThenScanIndex = distinctCountThenScanIndex + 1;
         } while (distinctCountThenScanIndex < distinctImageCount);
@@ -1472,7 +1472,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
       drawBufferPtr = drawBufferPtr + 1;
       if ((drawBufferEnum != 0) && (*(int *)((drawBufferEnum - 0x8ce0) * 4 + framebufferObject + 0xc4) == 0)) {
         framebufferStatus = 0x8cdb;
-        goto LAB_000ce630;
+        goto storeFramebufferStatus;
       }
       attachmentRecordCursorThenDrawBufferIndex = attachmentRecordCursorThenDrawBufferIndex + 1;
     } while (attachmentRecordCursorThenDrawBufferIndex < 4);
@@ -1485,7 +1485,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
     }
     framebufferStatus = 0x8cdc;
   }
-LAB_000ce630:
+storeFramebufferStatus:
   *(undefined4 *)(framebufferObject + 0xc0) = framebufferStatus;
   return;
 }
@@ -1537,7 +1537,7 @@ int _gleCheckFramebufferStatus(int glContext,int framebufferRecord,int *forwarde
       forwardedFloatArg1 = forwardedFloatArg1;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000ce7a4:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -1560,7 +1560,7 @@ LAB_000ce7a4:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000ce7a4;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1606,13 +1606,13 @@ LAB_000ce7a4:
       forwardedArg3ThenClearCursor = forwardedArg3ThenClearCursor + 1;
     } while (clearIndex < 0x13);
   }
-  if (-1 < *(int *)((uint)*(byte *)(glContext + 0x85a8) * 0x20 + framebufferRecord + 0xfc)) goto LAB_000cead8;
+  if (-1 < *(int *)((uint)*(byte *)(glContext + 0x85a8) * 0x20 + framebufferRecord + 0xfc)) goto computeStatusFromDrawBuffer;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1 = f1AfterCall4;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000cead8;
+  if (*(char *)(glContext + 0x4691) == '\0') goto computeStatusFromDrawBuffer;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1622,7 +1622,7 @@ LAB_000ce7a4:
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000ce9d4:
+loadDirtyWord3Alt:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1645,7 +1645,7 @@ LAB_000ce9d4:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000ce9d4;
+      goto loadDirtyWord3Alt;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1688,7 +1688,7 @@ LAB_000ce9d4:
     dirtyFlagWords = dirtyFlagWords + 1;
     remaining = remaining + -1;
   } while (remaining != 0);
-LAB_000cead8:
+computeStatusFromDrawBuffer:
   statusCode = 0x8cdd;
   if ((*(uint *)((uint)*(byte *)(glContext + 0x85a8) * 0x20 + framebufferRecord + 0xfc) & 1) == 0) {
     statusCode = 0x8cd5;
@@ -1920,12 +1920,12 @@ switchD_000ceebc_default: ;
             newUsageFlags = *(uint *)(programObject + 0x4e8) | 0x100;
           }
           else {
-            if (*(int *)(slotCursor + 0x18) != 1) goto LAB_000cefac;
+            if (*(int *)(slotCursor + 0x18) != 1) goto nextSlot;
             newUsageFlags = *(uint *)(programObject + 0x4e8) | 0x200;
           }
           *(uint *)(programObject + 0x4e8) = newUsageFlags;
         }
-LAB_000cefac:
+nextSlot:
         slotCursor = slotCursor + 0x10;
         remaining = remaining + -1;
       } while (remaining != 0);
@@ -2051,7 +2051,7 @@ int _LFSParserPreprocessString(forwardedArg1, sourceString)
         if ((newlineFound != 0) || (*(char *)(sourceString + sourceIndex) == '\0')) {
           inComment = false;
         }
-LAB_000cf24c:
+countOutputChar:
         outputLengthThenNewlineResult = outputLengthThenNewlineResult + 1;
       }
       else {
@@ -2062,7 +2062,7 @@ LAB_000cf24c:
              ((currentChar == ';' || ((currentChar == '.' || (currentChar == ',')))))) {
             outputLengthThenNewlineResult = outputLengthThenNewlineResult + 2;
           }
-          goto LAB_000cf24c;
+          goto countOutputChar;
         }
         inComment = true;
       }
@@ -2086,7 +2086,7 @@ LAB_000cf24c:
         if (*(char *)(sourceString + sourceIndex) == '\0') {
           inComment = false;
           *outputCursor = 0;
-          goto LAB_000cf37c;
+          goto advanceOutputCursor;
         }
       }
       else {
@@ -2112,7 +2112,7 @@ LAB_000cf24c:
               *outputCursor = 10;
             }
           }
-LAB_000cf37c:
+advanceOutputCursor:
           outputCursor = outputCursor + 1;
         }
       }
@@ -2240,12 +2240,12 @@ int _LFSParserGetCharacter(parser, outChar, backward)
     if ((charValue - 9 < 2) || ((char)charValue == ' ')) {
       if (parser[3] == parser[1]) {
         *outChar = 0x20;
-        goto LAB_000cf5b0;
+        goto emitPendingWhitespace;
       }
       pendingWhitespace = true;
     }
     else {
-LAB_000cf5b0:
+emitPendingWhitespace:
       if (pendingWhitespace) {
         *outChar = 0x20;
         if (forward) {
@@ -2369,12 +2369,12 @@ int _LFSParserGetScalars(parser, outScalars, scalarCount)
       *outScalars = (float)scalarValue;
       if (strtodEnd[0] == numberText) {
         status = 9;
-        goto LAB_000cf86c;
+        goto restoreParserPosition;
       }
       parsedCount = parsedCount + 1;
       outScalars = outScalars + 1;
       status = 0;
-      if (parsedCount == *scalarCount) goto LAB_000cf878;
+      if (parsedCount == *scalarCount) goto storeScalarCount;
       savedParserWord0c = *(undefined4 *)(parser + 0xc);
       savedParserWord10 = *(undefined4 *)(parser + 0x10);
       partLength = ((int (*)())_LFSParserGetPart)(parser,numberText);
@@ -2383,10 +2383,10 @@ int _LFSParserGetScalars(parser, outScalars, scalarCount)
       }
     } while (numberText[0] == ',');
     status = 10;
-LAB_000cf86c:
+restoreParserPosition:
     *(undefined4 *)(parser + 0x10) = savedParserWord10;
     *(undefined4 *)(parser + 0xc) = savedParserWord0c;
-LAB_000cf878:
+storeScalarCount:
     *scalarCount = parsedCount;
   }
   return status;
@@ -2445,10 +2445,10 @@ int _LFSParserParseRegister(parser, registerKind, registerIndex)
   getPartResultThenMemcmpResult = _memcmp(&tokenBuffer,"color1",7);
   registerKindThenRangeErrorCode = 4;
   if (getPartResultThenMemcmpResult == 0) {
-LAB_000cfa84:
+setRegisterKindAndIndexOne:
     *registerKind = registerKindThenRangeErrorCode;
     registerNumber = 1;
-LAB_000cfa8c:
+storeRegisterIndex:
     *registerIndex = registerNumber;
   }
   else {
@@ -2466,11 +2466,11 @@ LAB_000cfa8c:
             return 5;
           }
           registerKindThenRangeErrorCode = 3;
-          goto LAB_000cfa84;
+          goto setRegisterKindAndIndexOne;
         }
         registerNumber = 0;
         *registerKind = 3;
-        goto LAB_000cfa8c;
+        goto storeRegisterIndex;
       }
       if (tokenBuffer == 'r') {
         *registerKind = 1;
@@ -2521,29 +2521,29 @@ int _LFSParserParseDestinationMask(parser, destination)
         if (maskChar == 'b') {
           if ((*(uint *)(destination + 8) & 0x40000) == 0) {
             maskBits = *(uint *)(destination + 8) | 0x40000;
-            goto LAB_000cfb70;
+            goto storeDestinationMask;
           }
-LAB_000cfb78:
+errorDuplicateMaskComponent:
           status = 6;
         }
         else {
           if (maskChar < 'c') {
             if ((maskChar == 'a') && ((*(uint *)(destination + 8) & 0x80000) == 0)) {
               maskBits = *(uint *)(destination + 8) | 0x80000;
-              goto LAB_000cfb70;
+              goto storeDestinationMask;
             }
-            goto LAB_000cfb78;
+            goto errorDuplicateMaskComponent;
           }
           if (maskChar != 'g') {
             if ((maskChar == 'r') && ((*(uint *)(destination + 8) & 0x10000) == 0)) {
               maskBits = *(uint *)(destination + 8) | 0x10000;
-              goto LAB_000cfb70;
+              goto storeDestinationMask;
             }
-            goto LAB_000cfb78;
+            goto errorDuplicateMaskComponent;
           }
-          if ((*(uint *)(destination + 8) & 0x20000) != 0) goto LAB_000cfb78;
+          if ((*(uint *)(destination + 8) & 0x20000) != 0) goto errorDuplicateMaskComponent;
           maskBits = *(uint *)(destination + 8) | 0x20000;
-LAB_000cfb70:
+storeDestinationMask:
           *(uint *)(destination + 8) = maskBits;
         }
         charIndex = charIndex + 1;
@@ -2664,7 +2664,7 @@ int _LFSParserParseDestination(parser, destination)
       if (status == 0) {
         return 8;
       }
-      if (tokenBuffer[0] != '.') goto LAB_000cfe58;
+      if (tokenBuffer[0] != '.') goto restoreParserPositionNoMask;
     }
     else {
       *(undefined4 *)(parser + 0x10) = savedLine;
@@ -2676,7 +2676,7 @@ int _LFSParserParseDestination(parser, destination)
     }
   }
   else {
-LAB_000cfe58:
+restoreParserPositionNoMask:
     *(undefined4 *)(parser + 0x10) = savedLine;
     *(undefined4 *)(parser + 0xc) = savedCursor;
   }
@@ -2776,7 +2776,7 @@ int _LFSParserParseSourceVar(parser, sourceVar)
   if (statusOrSwizzle == 0) {
     return 8;
   }
-  if (tokenBuffer[0] != '.') goto LAB_000d01ec;
+  if (tokenBuffer[0] != '.') goto restoreParserPositionNoSwizzle;
   savedCursor = *(undefined4 *)(parser + 0xc);
   savedLine = *(undefined4 *)(parser + 0x10);
   statusOrSwizzle = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
@@ -2786,20 +2786,20 @@ int _LFSParserParseSourceVar(parser, sourceVar)
   bindingOrCompareResult = _memcmp(tokenBuffer,"r",2);
   statusOrSwizzle = 0x1000;
   if (bindingOrCompareResult == 0) {
-LAB_000d0164:
+storeSourceSwizzle:
     sourceVar[2] = statusOrSwizzle;
   }
   else {
     bindingOrCompareResult = _memcmp(tokenBuffer,"g",2);
     statusOrSwizzle = 0x2000;
-    if (bindingOrCompareResult == 0) goto LAB_000d0164;
+    if (bindingOrCompareResult == 0) goto storeSourceSwizzle;
     bindingOrCompareResult = _memcmp(tokenBuffer,"b",2);
     statusOrSwizzle = 0x3000;
-    if (bindingOrCompareResult == 0) goto LAB_000d0164;
+    if (bindingOrCompareResult == 0) goto storeSourceSwizzle;
     statusOrSwizzle = _memcmp(tokenBuffer,"a",2);
     if (statusOrSwizzle == 0) {
       statusOrSwizzle = 0x4000;
-      goto LAB_000d0164;
+      goto storeSourceSwizzle;
     }
     *(undefined4 *)(parser + 0x10) = savedLine;
     *(undefined4 *)(parser + 0xc) = savedCursor;
@@ -2824,7 +2824,7 @@ LAB_000d0164:
     }
     return statusOrSwizzle;
   }
-LAB_000d01ec:
+restoreParserPositionNoSwizzle:
   *(undefined4 *)(parser + 0x10) = savedLine;
   *(undefined4 *)(parser + 0xc) = savedCursor;
   return 0;
@@ -2981,7 +2981,7 @@ int _LFSParserParseOperation(parser)
     *(int *)(statusOrCompareOrPart + 0x20) = *(int *)(statusOrCompareOrPart + 0x20) + 1;
     *(undefined4 *)((uint)*(byte *)(parser + 0x19) * 0x10 + parser + 0x1c) = 0;
     passIndex = (uint)*(byte *)(parser + 0x19);
-    if (alphaPairsWithRgb) goto LAB_000d064c;
+    if (alphaPairsWithRgb) goto checkOperationPassLimit;
   }
   if (((destWriteMask & 0x70000) == 0) || ((destWriteMask & 0x80000) != 0)) {
     statusOrCompareOrPart = passIndex * 0x10 + parser;
@@ -2995,7 +2995,7 @@ int _LFSParserParseOperation(parser)
     *(uint *)(statusOrCompareOrPart + 0x1c) = destWriteMask;
   }
   passIndex = (uint)*(byte *)(parser + 0x19);
-LAB_000d064c:
+checkOperationPassLimit:
   statusOrCompareOrPart = 0x16;
   if (*(uint *)(passIndex * 0x10 + parser + 0x20) < 9) {
     if (passIndex == 2) {
@@ -3289,7 +3289,7 @@ int _LFSParserParseInstruction(parser)
   if (memcmpResult == 0) {
     *(undefined1 *)(parser + 0x3a) = 1;
     *(undefined1 *)(parser + 0x19) = 1;
-    goto LAB_000d0f14;
+    goto readNextInstructionPart;
   }
   memcmpResult = _memcmp(partText,"EndConstants",0xd);
   if (memcmpResult != 0) {
@@ -3297,7 +3297,7 @@ int _LFSParserParseInstruction(parser)
     if (memcmpResult == 0) {
       *(undefined1 *)(parser + 0x19) = 2;
       *(undefined1 *)(parser + 0x4a) = 1;
-      goto LAB_000d0f14;
+      goto readNextInstructionPart;
     }
     memcmpResult = _memcmp(partText,"EndPass",8);
     if (memcmpResult != 0) {
@@ -3331,11 +3331,11 @@ int _LFSParserParseInstruction(parser)
           return parseResult;
         }
       }
-      goto LAB_000d0f14;
+      goto readNextInstructionPart;
     }
   }
   *(undefined1 *)(parser + 0x19) = 0;
-LAB_000d0f14:
+readNextInstructionPart:
   getPartResult = ((int (*)())_LFSParserGetPart)(parser,partText);
   if (getPartResult == 0) {
     return 8;
@@ -3595,11 +3595,11 @@ int _LFSStreamChunkGetStream(chunk, unusedArg2, chunkWordCount, subIndex)
   chunkField4ThenEncodedWord = *(uint *)(chunk + 4);
   chunkWordCountValue = 2;
   if ((chunkField4ThenEncodedWord != 0) && (chunkWordCountValue = 3, 0x500 < chunkField4ThenEncodedWord)) {
-    if (0xa00 < chunkField4ThenEncodedWord) goto LAB_000d1440;
+    if (0xa00 < chunkField4ThenEncodedWord) goto encodeStreamChunkWord;
     chunkWordCountValue = 4;
   }
   *chunkWordCount = chunkWordCountValue;
-LAB_000d1440:
+encodeStreamChunkWord:
   if (subIndex == 0) {
     chunkField4ThenEncodedWord = *(int *)(chunk + 0xc) << 0x14 | *(uint *)(chunk + 0x10) | *(uint *)(chunk + 0x14)
             | *(uint *)(chunk + 4) | 0x30000000;
@@ -3685,7 +3685,7 @@ void _LFSStreamChunkOutputDebugInfo(chunk)
   }
   else {
     if (chunkKind < 3) {
-      if (chunkKind != 1) goto LAB_000d1838;
+      if (chunkKind != 1) goto finishDebugOutput;
       _puts("      registerinit {");
       _printf("         type = 0x%lx;\n",*(undefined4 *)(chunk + 4));
       _puts("         source {");
@@ -3718,7 +3718,7 @@ void _LFSStreamChunkOutputDebugInfo(chunk)
                   (double)*(float *)(chunk + 0x10),constantXHighWord,constantXLowWord,constantYHighWord,constantYLowWord,constantZHighWord,constantZLowWord,
                   lastValue);
         }
-        goto LAB_000d1838;
+        goto finishDebugOutput;
       }
       _puts("      constantbinding {");
       _printf("         type = 0x%lx;\n",*(undefined4 *)(chunk + 4));
@@ -3731,7 +3731,7 @@ void _LFSStreamChunkOutputDebugInfo(chunk)
     _printf(lastFormat,lastValue);
   }
   _puts("      };");
-LAB_000d1838:
+finishDebugOutput:
   _puts("   };");
   return;
 }

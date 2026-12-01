@@ -1,6 +1,6 @@
 use	_glDrawPixels_ListExec	bVar1	formatInvalid	INFERRED	true when the format is not one of the formats accepted for this type; falls into GL_INVALID_OPERATION	^\s*bVar1\ =\ 10\ <\ uVar6\ \-\ 0x1900;$	+1
 use	_glDrawPixels_ListExec	bVar1	formatInvalid	INFERRED	true when the format is not one of the formats accepted for this type; falls into GL_INVALID_OPERATION	^\s*bVar1\ =\ 1\ <\ uVar6\ \-\ 0x80e0;$	+1
-use	_glDrawPixels_ListExec	bVar1	formatInvalid	INFERRED	true when the format is not one of the formats accepted for this type; falls into GL_INVALID_OPERATION	^\s*if\ \(bVar1\)\ goto\ LAB_00063798;$	+1
+use	_glDrawPixels_ListExec	bVar1	formatInvalid	INFERRED	true when the format is not one of the formats accepted for this type; falls into GL_INVALID_OPERATION	^\s*if\ \(bVar1\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_ListExec	bVar1	rendererByte79Clear	INFERRED	true when the renderer info byte at +0x79 is zero; selects the narrower dirty-state mask 0x17000000 and the shorter pending-change test	^\s*bVar1\ =\ cVar2\ ==\ '\\0';$	+2
 use	_glDrawPixels_ListExec	bVar1	rendererByte79Clear	INFERRED	true when the renderer info byte at +0x79 is zero; selects the narrower dirty-state mask 0x17000000 and the shorter pending-change test	^\s*if\ \(bVar1\)\ \{$@2	+1
 local	_glDrawPixels_ListExec	uVar4	requiredFormat	INFERRED	the one format (0x80e1 or 0x80e0) a packed type allows; compared with the recorded format
@@ -9,18 +9,18 @@ use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argumen
 use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*if\ \(uVar6\ ==\ 0x140b\)\ \{$	+1
 use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*if\ \(uVar6\ <\ 0x140c\)\ \{$	+2
 use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*else\ if\ \(uVar6\ ==\ 0x1a00\)\ \{$	+1
-use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*else\ if\ \(uVar6\ ==\ 0x8032\)\ goto\ LAB_00063730;$	+1
+use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*else\ if\ \(uVar6\ ==\ 0x8032\)\ goto\ checkRgbFormatForPackedType;$	+1
 use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*if\ \(uVar6\ <\ 0x8369\)\ \{$	+3
-use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*if\ \(1\ <\ uVar6\ \-\ 0x85ba\)\ goto\ LAB_00063b08;$	+1
+use	_glDrawPixels_ListExec	uVar6	type	INFERRED	recordedArgs[3]: the type argument of glDrawPixels	^\s*if\ \(1\ <\ uVar6\ \-\ 0x85ba\)\ goto\ errorInvalidEnumType;$	+1
 use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*uVar6\ =\ param_2\[2\];$	+2
 use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*uVar6\ =\ param_2\[2\];$@3	+2
-use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*if\ \(uVar6\ !=\ uVar4\)\ goto\ LAB_00063798;$	+1
+use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*if\ \(uVar6\ !=\ uVar4\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*uVar6\ =\ param_2\[2\];$@2	+4
 use	_glDrawPixels_ListExec	uVar6	format	INFERRED	recordedArgs[2]: the format argument of glDrawPixels	^\s*bVar1\ =\ 1\ <\ uVar6\ \-\ 0x80e0;$	+1
 use	_glDrawPixels_ListExec	iVar8	dirtyWord	INFERRED	word read from the dirty-bit array at ctx+0x324 inside the dirty scan loop	^\s*iVar8\ =\ \*piVar7;$	+1
 use	_glDrawPixels_ListExec	iVar8	dirtyWord	INFERRED	word read from the dirty-bit array at ctx+0x324 inside the dirty scan loop	^\s*if\ \(iVar8\ !=\ 0\)\ \{$	+1
 use	_glDrawPixels_ListExec	uVar9	width	INFERRED	recordedArgs[0]: the width argument of glDrawPixels	^\s*uVar9\ =\ \*param_2;$	+2
-use	_glDrawPixels_ListExec	uVar9	width	INFERRED	recordedArgs[0]: the width argument of glDrawPixels	^\s*if\ \(\(param_2\[2\]\ !=\ 0x85b9\)\ \|\|\ \(\(uVar9\ \&\ 1\)\ !=\ 0\)\)\ goto\ LAB_00063798;$	+1
+use	_glDrawPixels_ListExec	uVar9	width	INFERRED	recordedArgs[0]: the width argument of glDrawPixels	^\s*if\ \(\(param_2\[2\]\ !=\ 0x85b9\)\ \|\|\ \(\(uVar9\ \&\ 1\)\ !=\ 0\)\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_ListExec	uVar9	width	INFERRED	recordedArgs[0]: the width argument of glDrawPixels	^\s*if\ \(uVar9\ ==\ 0\)\ \{$	+1
 local	_glDrawPixels_ListExec	iVar12	recordSize	CONFIRMED	recordedArgs[4] + 0x14: byte size of this display-list record (pixel data size plus the 5-word header), returned to the list walker
 local	_glDrawPixels_ListExec	pfVar13	rasterPos	INFERRED	scratch vector at ctx+0x4854 - 0x200 receiving the raster position (x, y, z) in window coordinates

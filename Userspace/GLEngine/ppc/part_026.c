@@ -919,7 +919,7 @@ int _gleGetObjectParameter(unusedArg1, shaderObject, pname, result)
     if ((objectTypeThenZero != 0x8b40) && (objectTypeThenZero != 0x8b48)) {
       return 0x502;
     }
-    goto LAB_0008e178;
+    goto storeResultAndReturnSuccess;
   case 0x8b4f:
     if (*(int *)(shaderObject + 0x10) != 0x8b48) {
       return 0x502;
@@ -957,7 +957,7 @@ int _gleGetObjectParameter(unusedArg1, shaderObject, pname, result)
       return 0x502;
     }
     logLength = *(int *)(shaderObject + 0x1c);
-    goto LAB_0008e16c;
+    goto computeInfoLogSize;
   case 0x8b85:
     if (*(int *)(shaderObject + 0x10) != 0x8b40) {
       return 0x502;
@@ -981,11 +981,11 @@ int _gleGetObjectParameter(unusedArg1, shaderObject, pname, result)
       return 0x502;
     }
     logLength = *(int *)(shaderObject + 0x28);
-LAB_0008e16c:
+computeInfoLogSize:
     value = logLength + 1;
     objectTypeThenZero = 0;
     if (logLength == 0) {
-LAB_0008e178:
+storeResultAndReturnSuccess:
       *result = objectTypeThenZero;
       return 0;
     }
@@ -1116,7 +1116,7 @@ void _glGetShaderiv_Exec(glContext, shader, pname, params)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008e4c4;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenShaderObjectThenError + 0x10) == 0x8b48) {
       if (pname == 0x8b4e) {
@@ -1144,7 +1144,7 @@ void _glGetShaderiv_Exec(glContext, shader, pname, params)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008e4c4:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1175,7 +1175,7 @@ void _glGetProgramiv_Exec(glContext, program, pname, params)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008e620;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObjThenParamError + 0x10) == 0x8b40) {
       sharedStateThenProgramObjThenParamError = ((int (*)())_gleGetObjectParameter)(glContext,sharedStateThenProgramObjThenParamError,pname,paramValues);
@@ -1200,7 +1200,7 @@ void _glGetProgramiv_Exec(glContext, program, pname, params)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008e620:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1232,7 +1232,7 @@ void _glGetInfoLogARB_Exec(glContext, obj, maxLength, length, infoLog)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008e778;
+      goto storeGlErrorAndReturn;
     }
     if ((*(int *)(sharedStateThenHandleObject + 0x10) == 0x8b40) || (*(int *)(sharedStateThenHandleObject + 0x10) == 0x8b48)) {
       copyLength = *(uint *)(sharedStateThenHandleObject + 0x1c);
@@ -1258,7 +1258,7 @@ void _glGetInfoLogARB_Exec(glContext, obj, maxLength, length, infoLog)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008e778:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1290,7 +1290,7 @@ void _glGetShaderInfoLog_Exec(glContext, shader, bufSize, length, infoLog)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008e8cc;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenShaderObject + 0x10) == 0x8b48) {
       copyLength = *(uint *)(sharedStateThenShaderObject + 0x1c);
@@ -1316,7 +1316,7 @@ void _glGetShaderInfoLog_Exec(glContext, shader, bufSize, length, infoLog)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008e8cc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1348,7 +1348,7 @@ void _glGetProgramInfoLog_Exec(glContext, program, bufSize, length, infoLog)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008ea20;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObject + 0x10) == 0x8b40) {
       copyLength = *(uint *)(sharedStateThenProgramObject + 0x1c);
@@ -1374,7 +1374,7 @@ void _glGetProgramInfoLog_Exec(glContext, program, bufSize, length, infoLog)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008ea20:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1474,7 +1474,7 @@ void _glGetAttachedObjectsARB_Exec(glContext, containerObj, maxCount, count, obj
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008ed28;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenContainerObject + 0x10) == 0x8b40) {
       if ((0 < *(int *)(sharedStateThenContainerObject + 0x48)) && (0 < maxCount)) {
@@ -1503,7 +1503,7 @@ void _glGetAttachedObjectsARB_Exec(glContext, containerObj, maxCount, count, obj
     return;
   }
   glErrorCode = 0x502;
-LAB_0008ed28:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1533,7 +1533,7 @@ int _glGetUniformLocationARB_Exec(glContext, programObj, name)
         return 0xffffffff;
       }
       glErrorCode = 0x501;
-      goto LAB_0008ee94;
+      goto storeGlErrorAndReturnMinusOne;
     }
     if ((*(int *)(sharedStateThenProgramObj + 0x10) == 0x8b40) && (*(char *)(sharedStateThenProgramObj + 0x3c) == '\x01')) {
       location = _ShGetUniformLocation(*(undefined4 *)(sharedStateThenProgramObj + 0x40),name);
@@ -1551,7 +1551,7 @@ int _glGetUniformLocationARB_Exec(glContext, programObj, name)
     return 0xffffffff;
   }
   glErrorCode = 0x502;
-LAB_0008ee94:
+storeGlErrorAndReturnMinusOne:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return 0xffffffff;
 }
@@ -1578,7 +1578,7 @@ void _glGetActiveUniformARB_Exec(glContext, programObj, index, maxLength, length
     }
     sharedStateThenProgramObjectThenQueryResult = _gleLookupHashObject(sharedStateThenProgramObjectThenQueryResult + 0x6018,programObj);
     if (sharedStateThenProgramObjectThenQueryResult == 0) {
-LAB_0008ef74:
+unlockAndFinishInvalidProgram:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
       }
@@ -1586,10 +1586,10 @@ LAB_0008ef74:
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008eff8;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObjectThenQueryResult + 0x10) == 0x8b40) {
-      if (*(uint *)(sharedStateThenProgramObjectThenQueryResult + 0x28) <= index) goto LAB_0008ef74;
+      if (*(uint *)(sharedStateThenProgramObjectThenQueryResult + 0x28) <= index) goto unlockAndFinishInvalidProgram;
       sharedStateThenProgramObjectThenQueryResult = _ShGetActiveUniform(*(undefined4 *)(sharedStateThenProgramObjectThenQueryResult + 0x40),index,maxLength,length,size,
                                   type,name);
       if (sharedStateThenProgramObjectThenQueryResult != 0) {
@@ -1608,7 +1608,7 @@ LAB_0008ef74:
     return;
   }
   glErrorCode = 0x502;
-LAB_0008eff8:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1634,12 +1634,12 @@ void _glGetUniformfvARB_Exec(glContext, programObj, location, params)
   
   uniformStageUse[0] = 0;
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_0008f154:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-LAB_0008f164:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -1657,7 +1657,7 @@ LAB_0008f164:
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_0008f164;
+    goto storeGlErrorAndReturn;
   }
   if ((((*(int *)(sharedStateThenProgramObject + 0x10) != 0x8b40) || (*(char *)(sharedStateThenProgramObject + 0x3c) != '\x01')) ||
       (*(int *)(sharedStateThenProgramObject + 0x30) <= location)) ||
@@ -1668,13 +1668,13 @@ LAB_0008f164:
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
     }
-    goto LAB_0008f154;
+    goto errorInvalidOperation;
   }
   uniformValues = *(int *)(sharedStateThenProgramObject + 0x4c);
   locationValueOffset = location * 0x10;
   uniformValue = (uint *)(uniformValues + locationValueOffset);
   if (uniformType == 0x8b56) {
-LAB_0008f414:
+convertIntScalarToFloat:
     lastComponent = (float)((double)CONCAT44(0x43300000,*uniformValue ^ 0x80000000) - DOUBLE_00108d58);
   }
   else {
@@ -1684,27 +1684,27 @@ LAB_0008f414:
         params[1] = GH_U2F((unsigned int)(uniformValue[1]));
         params[2] = GH_U2F((unsigned int)(uniformValue[4]));
         lastComponent = GH_U2F((unsigned int)(uniformValue[5]));
-LAB_0008f460:
+storeFourthComponent:
         params[3] = lastComponent;
-        goto LAB_0008f534;
+        goto unlockAfterGetUniform;
       }
       if (uniformType < 0x8b5b) {
         if (uniformType != 0x8b58) {
           if (0x8b58 < uniformType) {
-LAB_0008f290:
+convertIntVec4ToFloat:
             *params = (float)((double)CONCAT44(0x43300000,*uniformValue ^ 0x80000000) - DOUBLE_00108d58);
             params[1] = (float)((double)CONCAT44(0x43300000,uniformValue[1] ^ 0x80000000) - intToDoubleBias);
             params[2] = (float)((double)CONCAT44(0x43300000,uniformValue[2] ^ 0x80000000) - intToDoubleBias);
             params[3] = (float)((double)CONCAT44(0x43300000,uniformValue[3] ^ 0x80000000) - intToDoubleBias);
-            goto LAB_0008f534;
+            goto unlockAfterGetUniform;
           }
-          goto LAB_0008f3bc;
+          goto convertIntVec2ToFloat;
         }
-LAB_0008f338:
+convertIntVec3ToFloat:
         *params = (float)((double)CONCAT44(0x43300000,*uniformValue ^ 0x80000000) - DOUBLE_00108d58);
         params[1] = (float)((double)CONCAT44(0x43300000,uniformValue[1] ^ 0x80000000) - intToDoubleBias);
         lastComponent = (float)((double)CONCAT44(0x43300000,uniformValue[2] ^ 0x80000000) - intToDoubleBias);
-        goto LAB_0008f3a0;
+        goto storeThirdComponent;
       }
       if (uniformType == 0x8b5c) {
         *params = *(float *)(uniformValues + locationValueOffset);
@@ -1723,7 +1723,7 @@ LAB_0008f338:
         params[0xd] = GH_U2F((unsigned int)(uniformValue[0xd]));
         params[0xe] = GH_U2F((unsigned int)(uniformValue[0xe]));
         params[0xf] = GH_U2F((unsigned int)(uniformValue[0xf]));
-        goto LAB_0008f534;
+        goto unlockAfterGetUniform;
       }
       if (uniformType < 0x8b5c) {
         *params = *(float *)(uniformValues + locationValueOffset);
@@ -1735,38 +1735,38 @@ LAB_0008f338:
         params[6] = GH_U2F((unsigned int)(uniformValue[8]));
         params[7] = GH_U2F((unsigned int)(uniformValue[9]));
         params[8] = GH_U2F((unsigned int)(uniformValue[10]));
-        goto LAB_0008f534;
+        goto unlockAfterGetUniform;
       }
-      if (0x8b64 < uniformType) goto LAB_0008f534;
-      goto LAB_0008f414;
+      if (0x8b64 < uniformType) goto unlockAfterGetUniform;
+      goto convertIntScalarToFloat;
     }
     if (uniformType == 0x8b51) {
       *params = *(float *)(uniformValues + locationValueOffset);
       params[1] = GH_U2F((unsigned int)(uniformValue[1]));
       lastComponent = GH_U2F((unsigned int)(uniformValue[2]));
-LAB_0008f3a0:
+storeThirdComponent:
       params[2] = lastComponent;
-      goto LAB_0008f534;
+      goto unlockAfterGetUniform;
     }
     if (0x8b51 < uniformType) {
       if (uniformType == 0x8b53) {
-LAB_0008f3bc:
+convertIntVec2ToFloat:
         *params = (float)((double)CONCAT44(0x43300000,*uniformValue ^ 0x80000000) - DOUBLE_00108d58);
         params[1] = (float)((double)CONCAT44(0x43300000,uniformValue[1] ^ 0x80000000) - intToDoubleBias);
-        goto LAB_0008f534;
+        goto unlockAfterGetUniform;
       }
       if (0x8b52 < uniformType) {
         if (uniformType != 0x8b54) {
-          if (uniformType != 0x8b55) goto LAB_0008f534;
-          goto LAB_0008f290;
+          if (uniformType != 0x8b55) goto unlockAfterGetUniform;
+          goto convertIntVec4ToFloat;
         }
-        goto LAB_0008f338;
+        goto convertIntVec3ToFloat;
       }
       *params = *(float *)(uniformValues + locationValueOffset);
       params[1] = GH_U2F((unsigned int)(uniformValue[1]));
       params[2] = GH_U2F((unsigned int)(uniformValue[2]));
       lastComponent = GH_U2F((unsigned int)(uniformValue[3]));
-      goto LAB_0008f460;
+      goto storeFourthComponent;
     }
     if (uniformType != 0x1406) {
       if (0x1406 < uniformType) {
@@ -1774,15 +1774,15 @@ LAB_0008f3bc:
           *params = *(float *)(uniformValues + locationValueOffset);
           params[1] = GH_U2F((unsigned int)(uniformValue[1]));
         }
-        goto LAB_0008f534;
+        goto unlockAfterGetUniform;
       }
-      if (uniformType != 0x1404) goto LAB_0008f534;
-      goto LAB_0008f414;
+      if (uniformType != 0x1404) goto unlockAfterGetUniform;
+      goto convertIntScalarToFloat;
     }
     lastComponent = *(float *)(uniformValues + locationValueOffset);
   }
   *params = lastComponent;
-LAB_0008f534:
+unlockAfterGetUniform:
   if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
     return;
   }
@@ -1812,12 +1812,12 @@ void _glGetUniformivARB_Exec(glContext, programObj, location, params)
   
   uniformStageUse[0] = 0;
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_0008f670:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-LAB_0008f680:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -1835,7 +1835,7 @@ LAB_0008f680:
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_0008f680;
+    goto storeGlErrorAndReturn;
   }
   if ((((*(int *)(programObject + 0x10) != 0x8b40) || (*(char *)(programObject + 0x3c) != '\x01')) ||
       (*(int *)(programObject + 0x30) <= location)) ||
@@ -1846,13 +1846,13 @@ LAB_0008f680:
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
     }
-    goto LAB_0008f670;
+    goto errorInvalidOperation;
   }
   uniformValues = *(int *)(programObject + 0x4c);
   locationValueOffset = location * 0x10;
   uniformValue = (int *)(uniformValues + locationValueOffset);
   if (uniformType == 0x8b56) {
-LAB_0008f8c4:
+loadIntScalar:
     intValue = *uniformValue;
   }
   else {
@@ -1865,28 +1865,28 @@ LAB_0008f8c4:
         roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[4])));
         params[2] = (int)roundedComponent;
         roundedComponent = GH_U2F((unsigned int)(uniformValue[5]));
-LAB_0008f91c:
+roundFourthComponent:
         roundedComponent = _roundf(roundedComponent);
         params[3] = (int)roundedComponent;
-        goto LAB_0008fb90;
+        goto unlockAfterGetUniform;
       }
       if (uniformType < 0x8b5b) {
         if (uniformType != 0x8b58) {
           if (0x8b58 < uniformType) {
-LAB_0008f7dc:
+copyIntVec4:
             *params = *uniformValue;
             params[1] = uniformValue[1];
             params[2] = uniformValue[2];
             params[3] = uniformValue[3];
-            goto LAB_0008fb90;
+            goto unlockAfterGetUniform;
           }
-          goto LAB_0008f898;
+          goto copyIntVec2;
         }
-LAB_0008f848:
+copyIntVec3:
         *params = *uniformValue;
         params[1] = uniformValue[1];
         intValue = uniformValue[2];
-        goto LAB_0008f85c;
+        goto storeThirdComponent;
       }
       if (uniformType == 0x8b5c) {
         roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
@@ -1921,7 +1921,7 @@ LAB_0008f848:
         params[0xe] = (int)roundedComponent;
         roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[0xf])));
         params[0xf] = (int)roundedComponent;
-        goto LAB_0008fb90;
+        goto unlockAfterGetUniform;
       }
       if (uniformType < 0x8b5c) {
         roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
@@ -1942,10 +1942,10 @@ LAB_0008f848:
         params[7] = (int)roundedComponent;
         roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[10])));
         params[8] = (int)roundedComponent;
-        goto LAB_0008fb90;
+        goto unlockAfterGetUniform;
       }
-      if (0x8b64 < uniformType) goto LAB_0008fb90;
-      goto LAB_0008f8c4;
+      if (0x8b64 < uniformType) goto unlockAfterGetUniform;
+      goto loadIntScalar;
     }
     if (uniformType == 0x8b51) {
       roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
@@ -1954,23 +1954,23 @@ LAB_0008f848:
       params[1] = (int)roundedComponent;
       roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
       intValue = (int)roundedComponent;
-LAB_0008f85c:
+storeThirdComponent:
       params[2] = intValue;
-      goto LAB_0008fb90;
+      goto unlockAfterGetUniform;
     }
     if (0x8b51 < uniformType) {
       if (uniformType == 0x8b53) {
-LAB_0008f898:
+copyIntVec2:
         *params = *uniformValue;
         params[1] = uniformValue[1];
-        goto LAB_0008fb90;
+        goto unlockAfterGetUniform;
       }
       if (0x8b52 < uniformType) {
         if (uniformType != 0x8b54) {
-          if (uniformType != 0x8b55) goto LAB_0008fb90;
-          goto LAB_0008f7dc;
+          if (uniformType != 0x8b55) goto unlockAfterGetUniform;
+          goto copyIntVec4;
         }
-        goto LAB_0008f848;
+        goto copyIntVec3;
       }
       roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
       *params = (int)roundedComponent;
@@ -1979,7 +1979,7 @@ LAB_0008f898:
       roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[2])));
       params[2] = (int)roundedComponent;
       roundedComponent = GH_U2F((unsigned int)(uniformValue[3]));
-      goto LAB_0008f91c;
+      goto roundFourthComponent;
     }
     if (uniformType != 0x1406) {
       if (0x1406 < uniformType) {
@@ -1989,16 +1989,16 @@ LAB_0008f898:
           roundedComponent = _roundf(GH_U2F((unsigned int)(uniformValue[1])));
           params[1] = (int)roundedComponent;
         }
-        goto LAB_0008fb90;
+        goto unlockAfterGetUniform;
       }
-      if (uniformType != 0x1404) goto LAB_0008fb90;
-      goto LAB_0008f8c4;
+      if (uniformType != 0x1404) goto unlockAfterGetUniform;
+      goto loadIntScalar;
     }
     roundedComponent = _roundf(*(float *)(uniformValues + locationValueOffset));
     intValue = (int)roundedComponent;
   }
   *params = intValue;
-LAB_0008fb90:
+unlockAfterGetUniform:
   if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
     return;
   }
@@ -2033,7 +2033,7 @@ void _glGetShaderSourceARB_Exec(glContext, obj, maxLength, length, source)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_0008fc94;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenShaderObject + 0x10) == 0x8b48) {
       copyLength = *(uint *)(sharedStateThenShaderObject + 0x28);
@@ -2059,7 +2059,7 @@ void _glGetShaderSourceARB_Exec(glContext, obj, maxLength, length, source)
     return;
   }
   glErrorCode = 0x502;
-LAB_0008fc94:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2088,7 +2088,7 @@ void _glBindAttribLocationARB_Exec(glContext, programObj, index, name)
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
           _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
         }
-        goto LAB_0008fddc;
+        goto errorInvalidOperation;
       }
       if (index < 0x10) {
         _ShAttributeBindingRequest(*(undefined4 *)(sharedStateThenProgramObj + 0x40),index,name);
@@ -2108,7 +2108,7 @@ void _glBindAttribLocationARB_Exec(glContext, programObj, index, name)
     glErrorCode = 0x501;
   }
   else {
-LAB_0008fddc:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -2143,7 +2143,7 @@ int _glGetAttribLocationARB_Exec(glContext, programObj, name)
         return 0xffffffff;
       }
       glErrorCode = 0x501;
-      goto LAB_0008ff54;
+      goto storeGlErrorAndReturnMinusOne;
     }
     if ((*(int *)(sharedStateThenProgramObj + 0x10) == 0x8b40) && (*(char *)(sharedStateThenProgramObj + 0x3c) == '\x01')) {
       location = _ShGetAttribLocation(*(undefined4 *)(sharedStateThenProgramObj + 0x40),name);
@@ -2161,7 +2161,7 @@ int _glGetAttribLocationARB_Exec(glContext, programObj, name)
     return 0xffffffff;
   }
   glErrorCode = 0x502;
-LAB_0008ff54:
+storeGlErrorAndReturnMinusOne:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return 0xffffffff;
 }
@@ -2188,7 +2188,7 @@ void _glGetActiveAttribARB_Exec(glContext, programObj, index, maxLength, length,
     }
     sharedStateThenProgramObjThenQueryResult = _gleLookupHashObject(sharedStateThenProgramObjThenQueryResult + 0x6018,programObj);
     if (sharedStateThenProgramObjThenQueryResult == 0) {
-LAB_00090034:
+unlockAndFinishInvalidProgram:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
       }
@@ -2196,10 +2196,10 @@ LAB_00090034:
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_000900b8;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObjThenQueryResult + 0x10) == 0x8b40) {
-      if (*(uint *)(sharedStateThenProgramObjThenQueryResult + 0x34) <= index) goto LAB_00090034;
+      if (*(uint *)(sharedStateThenProgramObjThenQueryResult + 0x34) <= index) goto unlockAndFinishInvalidProgram;
       sharedStateThenProgramObjThenQueryResult = _ShGetActiveAttrib(*(undefined4 *)(sharedStateThenProgramObjThenQueryResult + 0x40),index,maxLength,length,size,
                                  type,name);
       if (sharedStateThenProgramObjThenQueryResult != 0) {
@@ -2218,7 +2218,7 @@ LAB_00090034:
     return;
   }
   glErrorCode = 0x502;
-LAB_000900b8:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2237,12 +2237,12 @@ void _glGetPointerv_Exec(glContext, pname, params)
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (pname == 0x8092) {
       pointerValue = *(undefined4 *)(*(int *)(glContext + 0x53d8) * 0x18 + clientState + 0xf0);
-      goto LAB_00090210;
+      goto storePointerValue;
     }
     if (pname < 0x8093) {
       if (pname == 0x808e) {
         pointerValue = *(undefined4 *)(clientState + 0x30);
-LAB_00090210:
+storePointerValue:
         *params = pointerValue;
         return;
       }
@@ -2256,46 +2256,46 @@ LAB_00090210:
         else {
           pointerValue = *(undefined4 *)(glContext + 0x48e0);
         }
-        goto LAB_00090210;
+        goto storePointerValue;
       }
       if (pname == 0xdf0) {
         pointerValue = *(undefined4 *)(glContext + 0x4fcc);
-        goto LAB_00090210;
+        goto storePointerValue;
       }
       if (pname == 0xdf3) {
         pointerValue = *(undefined4 *)(glContext + 20000);
-        goto LAB_00090210;
+        goto storePointerValue;
       }
     }
     else {
       if (pname == 0x845d) {
         pointerValue = *(undefined4 *)(clientState + 0x90);
-        goto LAB_00090210;
+        goto storePointerValue;
       }
       if (pname < 0x845e) {
         if (pname == 0x8093) {
           pointerValue = *(undefined4 *)(clientState + 0xc0);
-          goto LAB_00090210;
+          goto storePointerValue;
         }
         if (pname == 0x8456) {
           pointerValue = *(undefined4 *)(clientState + 0x78);
-          goto LAB_00090210;
+          goto storePointerValue;
         }
       }
       else {
         if (pname == 0x86ac) {
           pointerValue = *(undefined4 *)(clientState + 0xa8);
-          goto LAB_00090210;
+          goto storePointerValue;
         }
         if (pname < 0x86ad) {
           if (pname == 0x8521) {
             pointerValue = *(undefined4 *)(clientState + 0x344);
-            goto LAB_00090210;
+            goto storePointerValue;
           }
         }
         else if (pname == 0x8a0e) {
           pointerValue = *(undefined4 *)(clientState + 0xd8);
-          goto LAB_00090210;
+          goto storePointerValue;
         }
       }
     }
@@ -2548,26 +2548,26 @@ void _glStencilOpSeparateATI_Exec(glContext, face, sfail, dpfail, dppass)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000906bc;
+    goto storeGlErrorAndReturn;
   }
   if (sfail < 0x1e04) {
     if (((0x1dff < sfail) || (sfail == 0)) || (sfail == 0x150a)) {
-LAB_000906c4:
+validateDepthFailOp:
       if (dpfail < 0x1e04) {
         if (((0x1dff < dpfail) || (dpfail == 0)) || (dpfail == 0x150a)) {
-LAB_000906f8:
+validateDepthPassOp:
           if (dppass < 0x1e04) {
             if (((0x1dff < dppass) || (dppass == 0)) || (dppass == 0x150a)) {
-LAB_0009072c:
+selectStencilFace:
               sfailShort = (undefined2)sfail;
               dpfailShort = (undefined2)dpfail;
               dppassShort = (undefined2)dppass;
               if (face == 0x405) {
-LAB_0009078c:
+storeBackStencilOps:
                 *(undefined2 *)(glContext + 0x351a) = sfailShort;
                 *(undefined2 *)(glContext + 0x351c) = dpfailShort;
                 *(undefined2 *)(glContext + 0x351e) = dppassShort;
-LAB_00090798:
+markStencilOpsDirty:
                 *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x10000000;
                 return;
               }
@@ -2577,7 +2577,7 @@ LAB_00090798:
                   *(undefined2 *)(stencilOpRecord + 0x3506) = dppassShort;
                   *(undefined2 *)(stencilOpRecord + 0x3502) = sfailShort;
                   *(undefined2 *)(stencilOpRecord + 0x3504) = dpfailShort;
-                  goto LAB_00090798;
+                  goto markStencilOpsDirty;
                 }
               }
               else if (face == 0x408) {
@@ -2585,22 +2585,22 @@ LAB_00090798:
                 *(undefined2 *)(stencilOpRecord + 0x3506) = dppassShort;
                 *(undefined2 *)(stencilOpRecord + 0x3502) = sfailShort;
                 *(undefined2 *)(stencilOpRecord + 0x3504) = dpfailShort;
-                goto LAB_0009078c;
+                goto storeBackStencilOps;
               }
             }
           }
-          else if (dppass - 0x8507 < 2) goto LAB_0009072c;
+          else if (dppass - 0x8507 < 2) goto selectStencilFace;
         }
       }
-      else if (dpfail - 0x8507 < 2) goto LAB_000906f8;
+      else if (dpfail - 0x8507 < 2) goto validateDepthPassOp;
     }
   }
-  else if (sfail - 0x8507 < 2) goto LAB_000906c4;
+  else if (sfail - 0x8507 < 2) goto validateDepthFailOp;
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_000906bc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }

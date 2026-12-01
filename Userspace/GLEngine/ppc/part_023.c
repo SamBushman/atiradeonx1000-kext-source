@@ -39,7 +39,7 @@ void _glRasterPos2sv_Exec(int glContext,short *v,double forwardedFloatArg1ThenCa
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00080b04:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -62,7 +62,7 @@ LAB_00080b04:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00080b04;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -98,7 +98,7 @@ LAB_00080b04:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00080c00;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -124,7 +124,7 @@ LAB_00080b04:
       return;
     }
     glErrorCode = 0x502;
-LAB_00080c00:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -187,9 +187,9 @@ void _glRasterPos3d_Exec(int glContext,double x,double y,double z,double forward
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00080f5c;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_00080f88;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   fparam_1_00 = x;
   fparam_2_00 = y;
@@ -198,7 +198,7 @@ void _glRasterPos3d_Exec(int glContext,double x,double y,double z,double forward
     _gleUpdateMatrixFunc(glContext);
     fparam_1_00 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00080f88;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -208,7 +208,7 @@ void _glRasterPos3d_Exec(int glContext,double x,double y,double z,double forward
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00080e60:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -231,7 +231,7 @@ LAB_00080e60:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00080e60;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -267,7 +267,7 @@ LAB_00080e60:
             return;
           }
           glErrorCode = 0x506;
-LAB_00080f5c:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -283,7 +283,7 @@ LAB_00080f5c:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_00080f88:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)(float)x,(double)(float)y,(double)(float)z,
                    (double)FLOAT_00108e54);
   return;
@@ -340,15 +340,15 @@ void _glRasterPos3dv_Exec(int glContext,double *v,double forwardedFloatArg1,doub
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000812c4;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_000812f0;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000812f0;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -358,7 +358,7 @@ void _glRasterPos3dv_Exec(int glContext,double *v,double forwardedFloatArg1,doub
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000811c8:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -381,7 +381,7 @@ LAB_000811c8:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000811c8;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -417,7 +417,7 @@ LAB_000811c8:
             return;
           }
           glErrorCode = 0x506;
-LAB_000812c4:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -433,7 +433,7 @@ LAB_000812c4:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_000812f0:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)(float)(*v),(double)(float)(v[1]),
                    (double)(float)(v[2]),(double)FLOAT_00108e54);
   return;
@@ -495,9 +495,9 @@ void _glRasterPos3f_Exec(int glContext,float x,float y,float z,double forwardedF
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000815f4;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_00081620;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   fparam_1_00 = x;
   fparam_2_00 = y;
@@ -506,7 +506,7 @@ void _glRasterPos3f_Exec(int glContext,float x,float y,float z,double forwardedF
     _gleUpdateMatrixFunc(glContext);
     fparam_1_00 = updateMatrixCalleeF1;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00081620;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -516,7 +516,7 @@ void _glRasterPos3f_Exec(int glContext,float x,float y,float z,double forwardedF
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000814f8:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -539,7 +539,7 @@ LAB_000814f8:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000814f8;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -575,7 +575,7 @@ LAB_000814f8:
             return;
           }
           glErrorCode = 0x506;
-LAB_000815f4:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -591,7 +591,7 @@ LAB_000815f4:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_00081620:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,x,y,z,(double)FLOAT_00108e54);
   return;
 }
@@ -646,15 +646,15 @@ void _glRasterPos3fv_Exec(int glContext,float *v,double forwardedF1,double forwa
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00081950;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_0008197c;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedF1 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_0008197c;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -664,7 +664,7 @@ void _glRasterPos3fv_Exec(int glContext,float *v,double forwardedF1,double forwa
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00081854:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -687,7 +687,7 @@ LAB_00081854:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00081854;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -723,7 +723,7 @@ LAB_00081854:
             return;
           }
           glErrorCode = 0x506;
-LAB_00081950:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -739,7 +739,7 @@ LAB_00081950:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_0008197c:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)*v,(double)v[1],(double)v[2],
                    (double)FLOAT_00108e54);
   return;
@@ -820,7 +820,7 @@ void _glRasterPos3i_Exec(int glContext,uint x,uint y,uint z,double forwardedFloa
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00081bd4:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -843,7 +843,7 @@ LAB_00081bd4:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00081bd4;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -879,7 +879,7 @@ LAB_00081bd4:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00081cd0;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -907,7 +907,7 @@ LAB_00081bd4:
       return;
     }
     glErrorCode = 0x502;
-LAB_00081cd0:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -987,7 +987,7 @@ void _glRasterPos3iv_Exec(int glContext,uint *v,double forwardedFloatArg1ThenCal
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00081f98:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -1010,7 +1010,7 @@ LAB_00081f98:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00081f98;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1046,7 +1046,7 @@ LAB_00081f98:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00082094;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -1074,7 +1074,7 @@ LAB_00081f98:
       return;
     }
     glErrorCode = 0x502;
-LAB_00082094:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1155,7 +1155,7 @@ void _glRasterPos3s_Exec(int glContext,uint x,uint y,uint z,double forwardedFloa
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00082354:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -1178,7 +1178,7 @@ LAB_00082354:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00082354;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -1214,7 +1214,7 @@ LAB_00082354:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00082450;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -1242,7 +1242,7 @@ LAB_00082354:
       return;
     }
     glErrorCode = 0x502;
-LAB_00082450:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1323,7 +1323,7 @@ void _glRasterPos3sv_Exec(int glContext,short *v,double forwardedFloatArg1,doubl
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00082718:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -1346,7 +1346,7 @@ LAB_00082718:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00082718;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -1382,7 +1382,7 @@ LAB_00082718:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00082814;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -1410,7 +1410,7 @@ LAB_00082718:
       return;
     }
     glErrorCode = 0x502;
-LAB_00082814:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1470,14 +1470,14 @@ void _glRasterPos4d_Exec(int glContext,double x,double y,double z,double w,doubl
   double fparam_4_00;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00082bc0;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromRasterPos4d;
     glErrorCode = 0x502;
-LAB_00082b5c:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00082bc0:
+returnFromRasterPos4d:
     return;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_00082b88;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   fparam_1_00 = x;
   fparam_2_00 = y;
@@ -1487,7 +1487,7 @@ LAB_00082bc0:
     _gleUpdateMatrixFunc(glContext);
     fparam_1_00 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00082b88;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1497,7 +1497,7 @@ LAB_00082bc0:
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00082a60:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1520,7 +1520,7 @@ LAB_00082a60:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00082a60;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -1539,7 +1539,7 @@ LAB_00082a60:
              (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
             *(int *)(glContext + 800) == 0;
   }
-  if (stateClean) goto LAB_00082b88;
+  if (stateClean) goto callSetRasterPos;
   if (*(char *)(glContext + 0x85a8) == *(char *)(glContext + 0x85a6)) {
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
@@ -1552,9 +1552,9 @@ LAB_00082a60:
       }
       _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
       if (*(char *)(glContext + 0x759d) == '\0') {
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_00082bc0;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromRasterPos4d;
         glErrorCode = 0x506;
-        goto LAB_00082b5c;
+        goto storeGlErrorAndReturn;
       }
     }
   }
@@ -1567,7 +1567,7 @@ LAB_00082a60:
     dirtyFlagWords = dirtyFlagWords + 1;
     remaining = remaining + -1;
   } while (remaining != 0);
-LAB_00082b88:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)(float)x,(double)(float)y,(double)(float)z,
                    (double)(float)w);
   return;
@@ -1623,15 +1623,15 @@ void _glRasterPos4dv_Exec(int glContext,double *v,double forwardedF1,double forw
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00082e98;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_00082ec4;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedF1 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00082ec4;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1641,7 +1641,7 @@ void _glRasterPos4dv_Exec(int glContext,double *v,double forwardedF1,double forw
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00082d9c:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1664,7 +1664,7 @@ LAB_00082d9c:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00082d9c;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -1700,7 +1700,7 @@ LAB_00082d9c:
             return;
           }
           glErrorCode = 0x506;
-LAB_00082e98:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -1716,7 +1716,7 @@ LAB_00082e98:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_00082ec4:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)(float)(*v),(double)(float)(v[1]),
                    (double)(float)(v[2]),(double)(float)(v[3]));
   return;
@@ -1768,14 +1768,14 @@ void _glRasterPos4f_Exec(int glContext,float x,float y,float z,float w,double fo
   double fparam_4_00;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00083204;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromRasterPos4f;
     glErrorCode = 0x502;
-LAB_000831a0:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00083204:
+returnFromRasterPos4f:
     return;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_000831cc;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   fparam_1_00 = x;
   fparam_2_00 = y;
@@ -1785,7 +1785,7 @@ LAB_00083204:
     _gleUpdateMatrixFunc(glContext);
     fparam_1_00 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000831cc;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1795,7 +1795,7 @@ LAB_00083204:
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000830a4:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1818,7 +1818,7 @@ LAB_000830a4:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000830a4;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -1837,7 +1837,7 @@ LAB_000830a4:
              (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
             *(int *)(glContext + 800) == 0;
   }
-  if (stateClean) goto LAB_000831cc;
+  if (stateClean) goto callSetRasterPos;
   if (*(char *)(glContext + 0x85a8) == *(char *)(glContext + 0x85a6)) {
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
@@ -1850,9 +1850,9 @@ LAB_000830a4:
       }
       _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
       if (*(char *)(glContext + 0x759d) == '\0') {
-        if (*(int *)(glContext + 0x7574) != 0) goto LAB_00083204;
+        if (*(int *)(glContext + 0x7574) != 0) goto returnFromRasterPos4f;
         glErrorCode = 0x506;
-        goto LAB_000831a0;
+        goto storeGlErrorAndReturn;
       }
     }
   }
@@ -1865,7 +1865,7 @@ LAB_000830a4:
     dirtyFlagWords = dirtyFlagWords + 1;
     remaining = remaining + -1;
   } while (remaining != 0);
-LAB_000831cc:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,x,y,z,w);
   return;
 }
@@ -1919,15 +1919,15 @@ void _glRasterPos4fv_Exec(int glContext,float *v,double forwardedFloatArg1ThenCa
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000834cc;
+    goto storeGlErrorAndReturn;
   }
-  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto LAB_000834f8;
+  if ((*(int *)(glContext + 0x744c) == 0) && (-1 < *(int *)(glContext + 0x310))) goto callSetRasterPos;
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000834f8;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callSetRasterPos;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1937,7 +1937,7 @@ void _glRasterPos4fv_Exec(int glContext,float *v,double forwardedFloatArg1ThenCa
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000833d0:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1960,7 +1960,7 @@ LAB_000833d0:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000833d0;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1996,7 +1996,7 @@ LAB_000833d0:
             return;
           }
           glErrorCode = 0x506;
-LAB_000834cc:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -2012,7 +2012,7 @@ LAB_000834cc:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_000834f8:
+callSetRasterPos:
   ((void (*)())_gleSetRasterPos)(glContext,(double)*v,(double)v[1],(double)v[2],(double)v[3]
                   );
   return;
@@ -2095,7 +2095,7 @@ void _glRasterPos4i_Exec(int glContext,uint x,uint y,uint z,uint w,double forwar
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_0008375c:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -2118,7 +2118,7 @@ LAB_0008375c:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_0008375c;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -2154,7 +2154,7 @@ LAB_0008375c:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00083858;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -2184,7 +2184,7 @@ LAB_0008375c:
       return;
     }
     glErrorCode = 0x502;
-LAB_00083858:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -2267,7 +2267,7 @@ void _glRasterPos4iv_Exec(int glContext,uint *v,double forwardedFloatArg1,double
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00083b44:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -2290,7 +2290,7 @@ LAB_00083b44:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00083b44;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -2326,7 +2326,7 @@ LAB_00083b44:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00083c40;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -2356,7 +2356,7 @@ LAB_00083b44:
       return;
     }
     glErrorCode = 0x502;
-LAB_00083c40:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -2439,7 +2439,7 @@ void _glRasterPos4s_Exec(int glContext,uint x,uint y,uint z,uint w,double forwar
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00083f20:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -2462,7 +2462,7 @@ LAB_00083f20:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00083f20;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -2498,7 +2498,7 @@ LAB_00083f20:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_0008401c;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -2528,7 +2528,7 @@ LAB_00083f20:
       return;
     }
     glErrorCode = 0x502;
-LAB_0008401c:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -2612,7 +2612,7 @@ void _glRasterPos4sv_Exec(int glContext,short *v,double forwardedF1,double forwa
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00084308:
+loadChangeWord3NoPending:
           dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
         }
         else {
@@ -2635,7 +2635,7 @@ LAB_00084308:
             if (*(char *)(glContext + 0x3094) != '\0') {
               _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
             }
-            goto LAB_00084308;
+            goto loadChangeWord3NoPending;
           }
         }
         rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -2671,7 +2671,7 @@ LAB_00084308:
                   return;
                 }
                 glErrorCode = 0x506;
-                goto LAB_00084404;
+                goto storeGlErrorAndReturn;
               }
             }
           }
@@ -2701,7 +2701,7 @@ LAB_00084308:
       return;
     }
     glErrorCode = 0x502;
-LAB_00084404:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;

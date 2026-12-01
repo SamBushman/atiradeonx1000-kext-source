@@ -313,7 +313,7 @@ int _gleBuildNormalTransformFuncNO_body(glContext)
   normalizeDisabled = normalizeFlagThenLoopIndexThenOffsetThenRegisterField == 0;
   codeWritePtr = (uint *)(funcCacheElem + 0x20);
   if (normalizeDisabled) {
-    if ((matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0xfcfcfc00) == 0xbcecf800) goto LAB_000c5d58;
+    if ((matrixIdThenSpillOffsetThenKeyCopyThenBranchWord & 0xfcfcfc00) == 0xbcecf800) goto finishCodeBlock;
     elementRegisterThenCodeWordCount = 6;
   }
   else {
@@ -468,7 +468,7 @@ int _gleBuildNormalTransformFuncNO_body(glContext)
   } while (remaining != 0);
   matrixIdThenSpillOffsetThenKeyCopyThenBranchWord = ((int (*)())_gleRTCBuildABranch_c5274)(*branchPatchWordPtr,(int)codeCursor - (int)branchPatchWordPtr >> 2);
   *branchPatchWordPtr = matrixIdThenSpillOffsetThenKeyCopyThenBranchWord;
-LAB_000c5d58:
+finishCodeBlock:
   elementRegisterThenCodeWordCount = (int)codeWritePtr + (-0x1c - funcCacheElem) >> 2;
   *codeWritePtr = 0x4e800020;
   if (elementRegisterThenCodeWordCount < 0x51) {
@@ -735,7 +735,7 @@ void _gleTransformProjectionBlend(int glContext,float *vertices,int vertexCount,
       if (*(short *)(glContext + 0x3164) == 0x800) {
         if (!(floatZero <= fogValueThenClipX)) {
           fogValueThenClipX = *(float *)(glContext + 0x3150) * fogValueThenClipX;
-          goto LAB_000c628c;
+          goto computeFogExpFactor;
         }
       }
       else if (*(short *)(glContext + 0x3164) == 0x2601) {
@@ -747,7 +747,7 @@ void _gleTransformProjectionBlend(int glContext,float *vertices,int vertexCount,
       else {
         fogValueThenClipX = *(float *)(glContext + 0x3150) * fogValueThenClipX;
         fogValueThenClipX = -fogValueThenClipX * fogValueThenClipX;
-LAB_000c628c:
+computeFogExpFactor:
         fogExpResult = _exp((double)fogValueThenClipX);
         fogFactorThenClipZ = (float)fogExpResult;
       }
@@ -930,7 +930,7 @@ int _gleBuildProjectionTransformFuncNO(glContext, optionBits)
   slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord = matrixIdentifierThenCacheKey;
   if ((optionBits & 1) == 0) {
     fprRsFieldThenColumnIndexThenKeyCornerBits = 3;
-    goto LAB_000c6778;
+    goto setupColumnLoopFromCount;
   }
   fprRsFieldThenColumnIndexThenKeyCornerBits = matrixIdentifierThenCacheKey & 0x3030303;
   if (fprRsFieldThenColumnIndexThenKeyCornerBits == 0x3030302) {
@@ -938,7 +938,7 @@ int _gleBuildProjectionTransformFuncNO(glContext, optionBits)
     emitCursor = emitCursor + 1;
     *emitCursor = 0xfd003850;
     fprSaveOffsetThenSlotBitShiftThenFirstTrivialColumnThenOptionBitsWork = optionBits | 4;
-LAB_000c6720:
+emitIdentityTransformRow:
     emitCursor = emitCursor + 1;
     columnLoadWordThenColumnScanIndexThenLoadImmediate = 1;
     slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord = matrixIdentifierThenCacheKey | 0x3030303;
@@ -946,14 +946,14 @@ LAB_000c6720:
   else {
     if (fprRsFieldThenColumnIndexThenKeyCornerBits == 0x3030301) {
       slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord = 0xfce04850;
-LAB_000c6718:
+storeColumnWordThenContinue:
       *emitCursor = slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord;
-      goto LAB_000c6720;
+      goto emitIdentityTransformRow;
     }
     columnLoadWordThenColumnScanIndexThenLoadImmediate = 0;
     if (fprRsFieldThenColumnIndexThenKeyCornerBits == 0x3030300) {
       slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord = fprBySlot15 << 0xb | 0xfce00090;
-      goto LAB_000c6718;
+      goto storeColumnWordThenContinue;
     }
   }
   if (columnLoadWordThenColumnScanIndexThenLoadImmediate < 4) {
@@ -967,7 +967,7 @@ LAB_000c6718:
     } while ((int)columnLoadWordThenColumnScanIndexThenLoadImmediate < 4);
   }
   fprRsFieldThenColumnIndexThenKeyCornerBits = 2;
-LAB_000c6778:
+setupColumnLoopFromCount:
   nextFprNumberThenChunkWordCountThenRemainingThenColumnCountdownThenEmitCursor = fprRsFieldThenColumnIndexThenKeyCornerBits + 1;
   baseDisplacement = fprRsFieldThenColumnIndexThenKeyCornerBits * 4 + 0x20;
   columnKeyBitShift = fprRsFieldThenColumnIndexThenKeyCornerBits * 10;
@@ -980,13 +980,13 @@ LAB_000c6778:
     if ((slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord & columnTestMaskThenColumnLoadInstruction) == (columnTestMaskThenColumnLoadInstruction & ~(0x40000000 >> (columnKeyBitShift & 0x3f)))) {
       slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord = slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord | columnTestMaskThenColumnLoadInstruction;
       columnTestMaskThenColumnLoadInstruction = destFprField | columnLoadWordThenColumnScanIndexThenLoadImmediate & 0xffff;
-LAB_000c6804:
+storeColumnLoadInstruction:
       *emitCursorThenBranchSlot = columnTestMaskThenColumnLoadInstruction | 0xc0040000;
       emitCursorThenBranchSlot = emitCursorThenBranchSlot + 1;
     }
     else if ((slotIndexThenSlotByteOffsetThenDestFprBitsThenKeyWorkThenTransformWord & rowByteMask) != rowByteMask) {
       columnTestMaskThenColumnLoadInstruction = fprRsFieldThenColumnIndexThenKeyCornerBits << 0x15 | baseDisplacement & 0xffff;
-      goto LAB_000c6804;
+      goto storeColumnLoadInstruction;
     }
     fprRsFieldThenColumnIndexThenKeyCornerBits = fprRsFieldThenColumnIndexThenKeyCornerBits - 1;
     columnKeyBitShift = columnKeyBitShift - 10;
@@ -1507,23 +1507,23 @@ void _gleBindBufferObject(glContext, target, bufferName)
         } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
       }
     }
-    goto LAB_000c7440;
+    goto syncPluginBufferIfBound;
   }
   if (0x8893 < target) {
     if (target == 0x88eb) {
       oldBufferObject = *(int *)(glContext + 0x4a68);
       *(int *)(glContext + 0x4a68) = bufferObject;
-      goto LAB_000c7440;
+      goto syncPluginBufferIfBound;
     }
     if (target == 0x88ec) {
       oldBufferObject = *(int *)(glContext + 0x4a6c);
       *(int *)(glContext + 0x4a6c) = bufferObject;
-      goto LAB_000c7440;
+      goto syncPluginBufferIfBound;
     }
   }
   oldBufferObject = *(int *)(clientState + 0x358);
   *(int *)(clientState + 0x358) = bufferObject;
-LAB_000c7440:
+syncPluginBufferIfBound:
   if ((!noBuffer) && (*(int *)(bufferObject + 0x40) != 0)) {
     ((double (*)())_gleSynchronizePluginBuffer)(glContext,bufferObject + 0x10);
   }
@@ -1665,13 +1665,13 @@ void _gleOrphanBufferData(glContext, bufferObject, size, usage)
   bucket = sizeBucketOffset + *(int *)(glContext + 0x7484);
   candidateNode = *(int **)(bucket + 0x14);
   while( true ) {
-    if (candidateNode == (int *)(bucket + 0x14)) goto LAB_000c7884;
+    if (candidateNode == (int *)(bucket + 0x14)) goto reuseOrAllocateBucketNode;
     if ((*(ushort *)(candidateNode + 6) == usage) && ((size + 0xfffU & 0xfffff000) == candidateNode[5]))
     break;
     candidateNode = (int *)*candidateNode;
   }
   loopIndex = 0;
-  if (*(char *)(glContext + 0x85a4) == '\0') goto LAB_000c7744;
+  if (*(char *)(glContext + 0x85a4) == '\0') goto unlinkCandidateNode;
   nameCursor2 = candidateNode + 7;
   rendererStateCursor = (undefined4 *)(glContext + 0x85ac);
   previousIdle = true;
@@ -1686,7 +1686,7 @@ void _gleOrphanBufferData(glContext, bufferObject, size, usage)
     previousIdle = allIdle;
   } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
   if (allIdle) {
-LAB_000c7744:
+unlinkCandidateNode:
     listPrev = candidateNode[3];
     prevNode = (undefined4 *)candidateNode[1];
     nodeNext = *candidateNode;
@@ -1737,7 +1737,7 @@ LAB_000c7744:
     }
   }
   else {
-LAB_000c7884:
+reuseOrAllocateBucketNode:
     if (candidateNode != (int *)0x0) {
       sizeBucketOffset = sizeBucketOffset + *(int *)(glContext + 0x7484);
       *(int *)(sizeBucketOffset + 0xc) = *(int *)(sizeBucketOffset + 0xc) + 1;
@@ -2930,9 +2930,9 @@ void _gleQuickOptimizeDisplayList(glContext, list, recordedList)
         varWriteCursor = varNextCursor;
         if ((entryHashNodeThenEntrySizeBytesThenNewListObject == 0) || (*(undefined **)(entryHashNodeThenEntrySizeBytesThenNewListObject + 4) != scanFuncThenWeightListExecFunc)) {
           entryHashNodeThenEntrySizeBytesThenNewListObject = *(int *)(scanHashChainNodeThenByteOffsetThenListHashTable + (int)entrySizes);
-          goto LAB_000c9558;
+          goto advanceEntryBySize;
         }
-LAB_000c9540:
+advanceEntryByCount:
         entryCursor = entryCursor + entryCursor[1] + 2;
       }
       else {
@@ -2960,9 +2960,9 @@ LAB_000c9540:
             entryHashEntryThenHeaderBytesThenCopyIndexThenRefCountMinusOne = entryHashEntryThenHeaderBytesThenCopyIndexThenRefCountMinusOne + 1;
           }
         }
-        if ((entryHashNodeThenEntrySizeBytesThenNewListObject != 0) && (*(undefined **)(entryHashNodeThenEntrySizeBytesThenNewListObject + 4) == scanFuncThenWeightListExecFunc)) goto LAB_000c9540;
+        if ((entryHashNodeThenEntrySizeBytesThenNewListObject != 0) && (*(undefined **)(entryHashNodeThenEntrySizeBytesThenNewListObject + 4) == scanFuncThenWeightListExecFunc)) goto advanceEntryByCount;
         entryHashNodeThenEntrySizeBytesThenNewListObject = *(int *)(scanHashChainNodeThenByteOffsetThenListHashTable + (int)entrySizes);
-LAB_000c9558:
+advanceEntryBySize:
         entryCursor = (undefined4 *)((int)entryCursor + entryHashNodeThenEntrySizeBytesThenNewListObject);
       }
       loopIndex = loopIndex + 1;
@@ -3132,11 +3132,11 @@ void _CopySourceSubImageToTexture(int glContext,undefined4 srcWidth,undefined4 s
   savedZoomX = *(undefined4 *)(glContext + 0x31a8);
   *(undefined4 *)(glContext + 0x31a8) = 0x3f800000;
   if ((double)zoomY < (double)doubleZero) {
-    if ((double)zoomY < (double)FLOAT_00108e58) goto LAB_000c99b8;
+    if ((double)zoomY < (double)FLOAT_00108e58) goto storeZoomYAndCopy;
   }
   else {
     descriptorFloat90One = 0x3f800000;
-    if (1.0 < (double)zoomY) goto LAB_000c99b8;
+    if (1.0 < (double)zoomY) goto storeZoomYAndCopy;
   }
   if ((double)zoomY < (double)FLOAT_00108e50) {
     zoomYSignThenScaledZoomY = (double)(zoomYSignThenScaledZoomY * -zoomY);
@@ -3144,7 +3144,7 @@ void _CopySourceSubImageToTexture(int glContext,undefined4 srcWidth,undefined4 s
   else {
     zoomYSignThenScaledZoomY = (double)(zoomYSignThenScaledZoomY * zoomY);
   }
-LAB_000c99b8:
+storeZoomYAndCopy:
   *(float *)(glContext + 0x31ac) = (float)zoomYSignThenScaledZoomY;
   imageWidth = copyWidth;
   imageHeight = copyHeight;
@@ -3236,7 +3236,7 @@ void _gleInitDrawPixelsShareObject(glContext, shareObject)
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1 = f1AfterCall1;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000c9cc0;
+  if (*(char *)(glContext + 0x4691) == '\0') goto initShareObjectEntries;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -3246,7 +3246,7 @@ void _gleInitDrawPixelsShareObject(glContext, shareObject)
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000c9bb8:
+loadDirtyWord3:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -3269,7 +3269,7 @@ LAB_000c9bb8:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000c9bb8;
+      goto loadDirtyWord3;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -3313,7 +3313,7 @@ LAB_000c9bb8:
     dirtyFlagWords = dirtyFlagWords + 1;
     remaining = remaining + -1;
   } while (remaining != 0);
-LAB_000c9cc0:
+initShareObjectEntries:
   loopIndex2 = 0;
   if (shareObject[2] != 0) {
     do {
@@ -3789,18 +3789,18 @@ int _gleDrawPixelsFast(glContext, width, height, format, typeThenTextureType, pi
   imageHeight = height;
   if (((*(uint *)(glContext + 0x3410) & 0x1ff) == 0) &&
      (transferState = glContext + 0x31cc, sourceFormat = format, (*(uint *)(glContext + 0x3414) & 0xff0000) == 0))
-  goto LAB_000ca704;
+  goto setupDrawPixelsShare;
   if (((*(uint *)(glContext + 0x3410) & 2) == 0) || (*(short *)(glContext + 0x3308) != -0x7fea)) {
     if (((*(uint *)(glContext + 0x3410) & 4) != 0) && (*(short *)(glContext + 0x3348) == -0x7fea)) {
       typeThenFilterHeightThenZero = *(int *)(glContext + 0x3354);
       texUnitStateThenFormatThenFilterWidthThenPixelBytes = *(int *)(glContext + 0x3350);
-      goto LAB_000ca634;
+      goto computeImageSizeFromFilter;
     }
   }
   else {
     typeThenFilterHeightThenZero = *(int *)(glContext + 0x3314);
     texUnitStateThenFormatThenFilterWidthThenPixelBytes = *(int *)(glContext + 0x3310);
-LAB_000ca634:
+computeImageSizeFromFilter:
     imageHeight = (height - typeThenFilterHeightThenZero) + 1;
     imageWidth = (width - texUnitStateThenFormatThenFilterWidthThenPixelBytes) + 1;
   }
@@ -3818,7 +3818,7 @@ LAB_000ca634:
   typeThenFilterHeightThenZero = typeThenTextureType;
   pixelsThenVertexEndPtr = pixels;
   typeThenTextureType = textureType;
-LAB_000ca704:
+setupDrawPixelsShare:
   drawPixelsShare = (uint *)(glContext + 0x7488);
   if (*(int *)(glContext + 0x74a0) == 0) {
     ((void (*)())_gleInitDrawPixelsShareObject)(glContext,drawPixelsShare);
@@ -4020,7 +4020,7 @@ LAB_000ca704:
                   forwardedFpr1 = forwardedFpr1;
                 }
                 if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000cae0c:
+loadDirtyWord3:
                   dirtyWord3ThenMasked = dirtyFlagWords3[3];
                 }
                 else {
@@ -4045,7 +4045,7 @@ LAB_000cae0c:
                       textureLevel = (int *)((int)((unsigned char *)0x0) + 1);
                       forwardedFpr1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
                     }
-                    goto LAB_000cae0c;
+                    goto loadDirtyWord3;
                   }
                 }
                 rendererInfoByte79ZeroThenStateClean = rendererInfoByte79 == '\0';

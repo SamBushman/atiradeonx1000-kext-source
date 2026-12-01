@@ -41,7 +41,7 @@ int _gliGetVersion(majorVersion, minorVersion, outValue3)
   if (hostInfoStatus != 0) {
     return 0;
   }
-  if (hostCpuType != 0x12) goto LAB_00001554;
+  if (hostCpuType != 0x12) goto afterProcessorDetect;
   sysctlMibAndVectorUnit[0] = 6;
   sysctlResultLength[0] = 4;
   sysctlMibAndVectorUnit[1] = 0xd;
@@ -53,21 +53,21 @@ int _gliGetVersion(majorVersion, minorVersion, outValue3)
     _gle_processor = _gle_processor | 0x40;
   }
   if (hostCpuSubtype < 9) {
-    if (2 < hostCpuSubtype) goto LAB_00001524;
-    if (hostCpuSubtype < 0) goto LAB_00001544;
+    if (2 < hostCpuSubtype) goto addBaseProcessorFlag;
+    if (hostCpuSubtype < 0) goto setGenericPpcProcessorFlags;
   }
   else {
     if ((0xb < hostCpuSubtype) && (hostCpuSubtype != 100)) {
-LAB_00001544:
+setGenericPpcProcessorFlags:
       _gle_processor = _gle_processor | 0xb;
-      goto LAB_00001554;
+      goto afterProcessorDetect;
     }
     _gle_processor = _gle_processor | 8;
-LAB_00001524:
+addBaseProcessorFlag:
     _gle_processor = _gle_processor | 1;
   }
   _gle_processor = _gle_processor | 2;
-LAB_00001554:
+afterProcessorDetect:
   ((void (*)())_glePreInitGlobals)(sysctlStatusThenPluginResult);
   ((int (*)())_glePreInitTOC)();
   ((void (*)())_glePreInitNormalize)();
@@ -174,14 +174,14 @@ void _glepLoadRenderers()
             compareResult = _strcmp(pluginPath,pluginIter + 1);
             if (compareResult == 0) {
               pluginRendererMask = pluginIter[0x44] | 1 << (loopIndex2 & 0x3f);
-              goto LAB_000017c4;
+              goto storePluginRendererMask;
             }
           }
           pluginIter = (int *)((int (*)())_glepAddPlugin)();
           if (pluginIter != (int *)0x0) {
             _strcpy((int)pluginIter + 4,pluginPath);
             pluginRendererMask = 1 << (loopIndex2 & 0x3f);
-LAB_000017c4:
+storePluginRendererMask:
             *(uint *)((int)pluginIter + 0x110) = pluginRendererMask;
           }
         }
@@ -307,17 +307,17 @@ int _glepPluginConnect(plugin)
         do {
           symbolThenAddress = _NSLookupSymbolInModule(*(undefined4 *)(plugin + 0x10c),cursor);
           if (symbolThenAddress == 0) {
-LAB_00001b38:
+disconnectOnSymbolFailure:
             _glepPluginDisconnect(plugin);
-            goto LAB_00001b40;
+            goto returnConnectFailed;
           }
           symbolThenAddress = _NSAddressOfSymbol(symbolThenAddress);
           *symbolSlot = symbolThenAddress;
           symbolSlot = symbolSlot + 1;
-          if (symbolThenAddress == 0) goto LAB_00001b38;
+          if (symbolThenAddress == 0) goto disconnectOnSymbolFailure;
           cursor = cursor + 0x20;
         } while ((int)symbolSlot < plugin + 0x208);
-        goto LAB_00001b30;
+        goto returnConnectOk;
       }
       *(undefined4 *)(plugin + 0x104) = 0xffff;
       _NSDestroyObjectFileImage(*(undefined4 *)(plugin + 0x108));
@@ -326,11 +326,11 @@ LAB_00001b38:
     else {
       *(undefined4 *)(plugin + 0x104) = 0xffff;
     }
-LAB_00001b40:
+returnConnectFailed:
     result = 0;
   }
   else {
-LAB_00001b30:
+returnConnectOk:
     result = 1;
   }
   return result;
@@ -363,26 +363,26 @@ int _glepValidatePlugin(plugin)
        (infoSymbol = (*symbolFunction)(&versionMajor,&versionMinor,&versionRevision,pluginId), infoSymbol != 0)) {
       if (*(int *)(plugin + 0x104) == 0) {
         pluginId[0] = pluginId[0] & 0xff00;
-        if (((versionMajor != 2) || (versionMinor != 4)) || (versionRevision != 0xb)) goto LAB_00001c9c;
+        if (((versionMajor != 2) || (versionMinor != 4)) || (versionRevision != 0xb)) goto rejectPluginDisconnect;
         listEmpty = _glep_plugin_head == (int *)0x0;
         if (!listEmpty) {
           otherPluginId = _glep_plugin_head[0x41];
           otherPlugin = _glep_plugin_head;
           while (pluginId[0] != otherPluginId) {
             otherPlugin = (int *)*otherPlugin;
-            if (otherPlugin == (int *)0x0) goto LAB_00001c90;
+            if (otherPlugin == (int *)0x0) goto acceptPluginStoreId;
             listEmpty = false;
             otherPluginId = otherPlugin[0x41];
           }
-          if (!listEmpty) goto LAB_00001c9c;
+          if (!listEmpty) goto rejectPluginDisconnect;
         }
-LAB_00001c90:
+acceptPluginStoreId:
         *(uint *)(plugin + 0x104) = pluginId[0];
       }
       return 1;
     }
   }
-LAB_00001c9c:
+rejectPluginDisconnect:
   _glepPluginDisconnect(plugin);
   *(undefined4 *)(plugin + 0x104) = 0xffff;
   return 0;
@@ -662,12 +662,12 @@ int _gliGetInteger(glContext, stateId, valuePtr)
   }
   if (stateId == 0x184) {
     stateValue = (uint)*(short *)(glContext + 0x48bc);
-    goto LAB_0000296c;
+    goto storeShiftedValueReturn;
   }
   if (stateId < 0x185) {
     if (stateId == 0x164) {
       stateValue = (uint)*(short *)(glContext + 0x509a);
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     if (0x164 < stateId) {
       if (stateId == 0x174) {
@@ -682,7 +682,7 @@ int _gliGetInteger(glContext, stateId, valuePtr)
             stateValue = (uint)*(short *)(glContext + 0x50a4);
           }
           else {
-            if (stateId != 0x168) goto LAB_00002978;
+            if (stateId != 0x168) goto forwardToDriverGetInteger;
             stateValue = (uint)*(short *)(glContext + 0x50a6);
           }
         }
@@ -690,7 +690,7 @@ int _gliGetInteger(glContext, stateId, valuePtr)
           stateValue = (uint)*(short *)(glContext + 0x48b6);
         }
         else {
-          if (stateId != 0x172) goto LAB_00002978;
+          if (stateId != 0x172) goto forwardToDriverGetInteger;
           stateValue = (uint)*(short *)(glContext + 0x49bc);
         }
       }
@@ -702,7 +702,7 @@ int _gliGetInteger(glContext, stateId, valuePtr)
           stateValue = (uint)*(short *)(glContext + 0x49c0);
         }
         else {
-          if (stateId != 0x178) goto LAB_00002978;
+          if (stateId != 0x178) goto forwardToDriverGetInteger;
           stateValue = (uint)*(short *)(glContext + 0x49c2);
         }
       }
@@ -711,7 +711,7 @@ int _gliGetInteger(glContext, stateId, valuePtr)
       }
       else if (stateId < 0x181) {
         if (stateId != 0x17e) {
-LAB_00002978:
+forwardToDriverGetInteger:
           driverResult = (**(code **)(glContext + 0x477c))(*(undefined4 *)(glContext + 0x4688),stateId,valuePtr)
           ;
           return driverResult;
@@ -719,14 +719,14 @@ LAB_00002978:
         stateValue = (uint)*(short *)(glContext + 0x48a6);
       }
       else {
-        if (stateId != 0x182) goto LAB_00002978;
+        if (stateId != 0x182) goto forwardToDriverGetInteger;
         stateValue = (uint)*(short *)(glContext + 0x48ae);
       }
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     if (stateId == 0x135) {
       stateValue = *(uint *)((uint)*(byte *)(glContext + 0x85a8) * 0x2e0 + glContext + 0x8888);
-LAB_00002638:
+storeValueReturnOk:
       *valuePtr = stateValue;
       return 0;
     }
@@ -735,11 +735,11 @@ LAB_00002638:
         if (stateId < 0xe6) {
           if (stateId == 0xdd) {
             stateValue = (uint)*(byte *)(glContext + 0x4690);
-            goto LAB_0000296c;
+            goto storeShiftedValueReturn;
           }
           if (stateId == 0xe4) {
             stateValue = *(uint *)(glContext + 0x7590);
-            goto LAB_00002638;
+            goto storeValueReturnOk;
           }
         }
         else if (stateId == 0x126) {
@@ -752,37 +752,37 @@ LAB_00002638:
         }
         else if (stateId == 0x133) {
           stateValue = (uint)*(byte *)(glContext + 0x5410);
-          goto LAB_00002638;
+          goto storeValueReturnOk;
         }
-        goto LAB_00002978;
+        goto forwardToDriverGetInteger;
       }
       stateValue = (uint)*(byte *)(glContext + 0x4693);
-      goto LAB_00002638;
+      goto storeValueReturnOk;
     }
     if (stateId == 0x15e) {
       stateValue = (uint)*(short *)(glContext + 0x508c);
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     if (0x15e < stateId) {
       if (stateId == 0x160) {
         stateValue = (uint)*(short *)(glContext + 0x508e);
       }
       else {
-        if (stateId != 0x162) goto LAB_00002978;
+        if (stateId != 0x162) goto forwardToDriverGetInteger;
         stateValue = (uint)*(short *)(glContext + 0x5098);
       }
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     if (stateId == 0x136) {
       stateValue = (uint)(*(char *)(glContext + 0x7580) == '\x01');
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
-    if (stateId != 0x137) goto LAB_00002978;
+    if (stateId != 0x137) goto forwardToDriverGetInteger;
     stateValue = *(uint *)(*(int *)((uint)*(byte *)(glContext + 0x85a6) * 0x2e0 + glContext + 0x8884) + 0x104
                      ) & 0xff00;
     if ((stateValue == 0x200) || (stateValue == 0x400)) {
       stateValue = 0;
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     stateValue = -(uint)*(byte *)(glContext + 0x7581);
   }
@@ -790,13 +790,13 @@ LAB_00002638:
     if (stateId == 0x643) {
       objectKind = 6;
       hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x6018);
-      goto LAB_0000272c;
+      goto getHashNameTargetPairs;
     }
     if (0x643 < stateId) {
       if (stateId == 0x649) {
         objectKind = 1;
         hashTable = ((unsigned char *)0x00001004) + *(int *)(glContext + 0x5148);
-LAB_0000272c:
+getHashNameTargetPairs:
         _gleGetHashMachineObjectNameTargetPairs(glContext,hashTable,objectKind,valuePtr);
         return 0;
       }
@@ -811,7 +811,7 @@ LAB_0000272c:
             hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x5014);
           }
           else {
-            if (stateId != 0x645) goto LAB_00002978;
+            if (stateId != 0x645) goto forwardToDriverGetInteger;
             objectKind = 7;
             hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x701c);
           }
@@ -821,11 +821,11 @@ LAB_0000272c:
           objectKind = 0xfffffff4;
         }
         else {
-          if (stateId != 0x648) goto LAB_00002978;
+          if (stateId != 0x648) goto forwardToDriverGetInteger;
           hashTable = *(undefined **)(glContext + 0x5148);
           objectKind = 0;
         }
-        goto LAB_0000272c;
+        goto getHashNameTargetPairs;
       }
       if (stateId == 0x6a6) {
         sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
@@ -834,12 +834,12 @@ LAB_0000272c:
           sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
         }
         sharedStateThenProgramOrShaderObject = _gleLookupHashObject(sharedStateThenProgramOrShaderObject + 0x6018,*valuePtr);
-        if (sharedStateThenProgramOrShaderObject == 0) goto LAB_000028f4;
+        if (sharedStateThenProgramOrShaderObject == 0) goto unlockSharedStateReturn;
         if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) == 0x8b40) {
           stateValue = _ShGetLinkerStats(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x40));
         }
         else {
-          if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto LAB_000028f4;
+          if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto unlockSharedStateReturn;
           stateValue = _ShGetCompilerStats(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x30));
         }
       }
@@ -851,29 +851,29 @@ LAB_0000272c:
             sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
           }
           sharedStateThenProgramOrShaderObject = _gleLookupHashObject(sharedStateThenProgramOrShaderObject + 0x6018,*valuePtr);
-          if (sharedStateThenProgramOrShaderObject == 0) goto LAB_000028f4;
+          if (sharedStateThenProgramOrShaderObject == 0) goto unlockSharedStateReturn;
           if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) == 0x8b40) {
             stateValue = _ShGetLinkerPPStream(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x40));
           }
           else {
-            if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto LAB_000028f4;
+            if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto unlockSharedStateReturn;
             stateValue = _ShGetCompilerPPStream(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x30));
           }
         }
         else {
-          if (stateId != 0x6a5) goto LAB_00002978;
+          if (stateId != 0x6a5) goto forwardToDriverGetInteger;
           sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
           if (*(char *)(sharedStateThenProgramOrShaderObject + 0x8024) != '\0') {
             _pthread_mutex_lock(sharedStateThenProgramOrShaderObject + 0x8028);
             sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
           }
           sharedStateThenProgramOrShaderObject = _gleLookupHashObject(sharedStateThenProgramOrShaderObject + 0x6018,*valuePtr);
-          if (sharedStateThenProgramOrShaderObject == 0) goto LAB_000028f4;
+          if (sharedStateThenProgramOrShaderObject == 0) goto unlockSharedStateReturn;
           if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) == 0x8b40) {
             stateValue = _ShGetLinkerBindingTable(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x40));
           }
           else {
-            if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto LAB_000028f4;
+            if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto unlockSharedStateReturn;
             stateValue = _ShGetCompilerSymbolTable(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x30));
           }
         }
@@ -881,30 +881,30 @@ LAB_0000272c:
       else {
         if (stateId == 0x6a8) {
           stateValue = *(uint *)(glContext + 0x7598);
-          goto LAB_00002638;
+          goto storeValueReturnOk;
         }
         if (stateId < 0x6a8) {
           stateValue = *(uint *)(glContext + 0x7594);
-          goto LAB_00002638;
+          goto storeValueReturnOk;
         }
-        if (stateId != 0x6a9) goto LAB_00002978;
+        if (stateId != 0x6a9) goto forwardToDriverGetInteger;
         sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
         if (*(char *)(sharedStateThenProgramOrShaderObject + 0x8024) != '\0') {
           _pthread_mutex_lock(sharedStateThenProgramOrShaderObject + 0x8028);
           sharedStateThenProgramOrShaderObject = *(int *)(glContext + 0x5148);
         }
         sharedStateThenProgramOrShaderObject = _gleLookupHashObject(sharedStateThenProgramOrShaderObject + 0x6018,*valuePtr);
-        if (sharedStateThenProgramOrShaderObject == 0) goto LAB_000028f4;
+        if (sharedStateThenProgramOrShaderObject == 0) goto unlockSharedStateReturn;
         if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) == 0x8b40) {
           stateValue = _ShGetLinkerShaderToProgramString(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x40));
         }
         else {
-          if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto LAB_000028f4;
+          if (*(int *)(sharedStateThenProgramOrShaderObject + 0x10) != 0x8b48) goto unlockSharedStateReturn;
           stateValue = _ShGetCompilerShaderToProgramString(*(undefined4 *)(sharedStateThenProgramOrShaderObject + 0x30));
         }
       }
       *valuePtr = stateValue;
-LAB_000028f4:
+unlockSharedStateReturn:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
         return 0;
       }
@@ -913,7 +913,7 @@ LAB_000028f4:
     }
     if (stateId == 0x3e2) {
       stateValue = (uint)*(byte *)(glContext + 0x7584);
-      goto LAB_00002638;
+      goto storeValueReturnOk;
     }
     if (stateId < 0x3e3) {
       if (stateId == 0x18a) {
@@ -925,25 +925,25 @@ LAB_000028f4:
             stateValue = (uint)*(byte *)(glContext + 0x7587);
           }
           else {
-            if (stateId != 0x3e1) goto LAB_00002978;
+            if (stateId != 0x3e1) goto forwardToDriverGetInteger;
             stateValue = (uint)*(byte *)(glContext + 0x7586);
           }
-          goto LAB_00002638;
+          goto storeValueReturnOk;
         }
         if (stateId == 0x186) {
           stateValue = (uint)*(short *)(glContext + 0x48be);
         }
         else {
-          if (stateId != 0x188) goto LAB_00002978;
+          if (stateId != 0x188) goto forwardToDriverGetInteger;
           stateValue = (uint)*(short *)(glContext + 0x48c4);
         }
       }
-      goto LAB_0000296c;
+      goto storeShiftedValueReturn;
     }
     if (stateId == 0x640) {
       objectKind = 2;
       hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x2008);
-      goto LAB_0000272c;
+      goto getHashNameTargetPairs;
     }
     if (0x640 < stateId) {
       if (stateId == 0x641) {
@@ -951,21 +951,21 @@ LAB_000028f4:
         hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x300c);
       }
       else {
-        if (stateId != 0x642) goto LAB_00002978;
+        if (stateId != 0x642) goto forwardToDriverGetInteger;
         objectKind = 4;
         hashTable = (undefined *)(*(int *)(glContext + 0x5148) + 0x4010);
       }
-      goto LAB_0000272c;
+      goto getHashNameTargetPairs;
     }
     if (stateId == 0x3e4) {
       stateValue = (uint)*(byte *)(glContext + 0x53e7);
-      goto LAB_00002638;
+      goto storeValueReturnOk;
     }
-    if (stateId != 0x4d3) goto LAB_00002978;
+    if (stateId != 0x4d3) goto forwardToDriverGetInteger;
     stateValue = ~(int)*(short *)(glContext + 0x4a10);
   }
   stateValue = stateValue >> 0x1f;
-LAB_0000296c:
+storeShiftedValueReturn:
   *valuePtr = stateValue;
   return 0;
 }
@@ -1075,12 +1075,12 @@ int _gliQueryRendererInfo(rendererInfoListOut, forwardedArg2)
     if ((loopIndex2 != 0) && (pluginStatus == 0)) {
       allocatedBlock[loopIndex2 * 0xe + -0xe] = 0;
       resultList = allocatedBlock;
-      goto LAB_00002bb0;
+      goto storeRendererInfoResult;
     }
   }
   resultList = (int *)0x0;
   _free(allocatedBlock);
-LAB_00002bb0:
+storeRendererInfoResult:
   *rendererInfoListOut = (int)resultList;
   return pluginStatus;
 }
@@ -1266,13 +1266,13 @@ int _gliCreateContext(contextOut, rendererList, shareContext, dispatchTable4680,
             if (pluginOrOffsetOrReleaseResult == 0) {
               pluginId = 0x500;
               defaultIndexOrPluginFlags = 0x500;
-              goto LAB_00002ef4;
+              goto lookupPluginById;
             }
           }
           else {
             pluginId = listEntryOrRendererDispatch[1] & 0xff00;
             defaultIndexOrPluginFlags = listEntryOrRendererDispatch[1] & 0xff00ffff;
-LAB_00002ef4:
+lookupPluginById:
             pluginOrOffsetOrReleaseResult = ((int (*)())_glepGetPlugin)(pluginId);
             if (pluginOrOffsetOrReleaseResult == 0) {
               flagOrAllPluginsLoaded = loopIndex3 == rendererCountOrPluginId;
@@ -1332,7 +1332,7 @@ LAB_00002ef4:
                   rendererCursorOrIndex = rendererCursorOrIndex + -1;
                 } while (-1 < rendererCursorOrIndex);
               }
-              goto LAB_00003108;
+              goto releaseSharedStateAndFreeContext;
             }
             rendererCursorOrIndex = rendererCursorOrIndex + 1;
             listEntryOrRendererDispatch = (int *)*listEntryOrRendererDispatch;
@@ -1369,7 +1369,7 @@ LAB_00002ef4:
             (**(code **)(*listEntryOrRendererDispatch + 0x130))(*rendererContextPtr);
           } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
         }
-LAB_00003108:
+releaseSharedStateAndFreeContext:
         if (pluginOrOffsetOrReleaseResult != 0) {
           _gleDestroySharedState(glContext);
         }
@@ -3386,12 +3386,12 @@ void _gleInitializeGLTexture(textureTypeFlags, faceCount, textureObject, unusedA
     *(undefined1 *)((int)textureObject + 0x91) = 0;
     *(undefined2 *)(textureObject + 0xd) = 0x812f;
     *(undefined2 *)((int)textureObject + 0x36) = 0x812f;
-    goto LAB_00005c28;
+    goto setDefaultTexFilterFields;
   }
   switch((*(unsigned short *)((unsigned char *)&(textureTypeFlags) + 2)) & 0xf) {
   case 0:
     texObjByte90Value = 6;
-    goto LAB_00005bb8;
+    goto setTexModeByte91Zero;
   case 1:
     *(undefined1 *)((int)textureObject + 0x91) = 0;
     *(undefined1 *)(textureObject + 0x24) = 1;
@@ -3403,15 +3403,15 @@ void _gleInitializeGLTexture(textureTypeFlags, faceCount, textureObject, unusedA
     *(undefined1 *)(textureObject + 0x24) = 1;
     *(undefined1 *)((int)textureObject + 0x92) = 2;
     *(undefined1 *)((int)textureObject + 0x93) = 0;
-    goto LAB_00005bc8;
+    goto storeTexByte91;
   case 3:
     texObjByte90Value = 1;
-LAB_00005bb8:
+setTexModeByte91Zero:
     texObjByte91Value = 0;
     *(undefined1 *)(textureObject + 0x24) = texObjByte90Value;
     *(undefined1 *)((int)textureObject + 0x92) = 2;
     *(undefined1 *)((int)textureObject + 0x93) = 0;
-LAB_00005bc8:
+storeTexByte91:
     *(undefined1 *)((int)textureObject + 0x91) = texObjByte91Value;
     break;
   case 4:
@@ -3438,7 +3438,7 @@ LAB_00005bc8:
   *(undefined2 *)((int)textureObject + 0x3a) = defaultMinFilter;
   *(undefined2 *)(textureObject + 0xd) = defaultWrapMode;
   *(undefined2 *)((int)textureObject + 0x36) = defaultWrapMode;
-LAB_00005c28:
+setDefaultTexFilterFields:
   *(undefined2 *)(textureObject + 0xf) = 0x2601;
   *(undefined2 *)((int)textureObject + 0x3e) = 0x85bd;
   *(undefined2 *)(textureObject + 0x1f) = 0;

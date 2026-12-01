@@ -146,7 +146,7 @@ void _glFogiv_Exec(glContext, pname, params)
       return;
     }
     glErrorCode = 0x502;
-LAB_00067b44:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -154,7 +154,7 @@ LAB_00067b44:
     glContextWord5434IsZero = *(int *)(glContext + 0x5434) == 0;
     *(float *)(glContext + 0x3158) =
          (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58);
-LAB_00067bec:
+markFogDirtyBit:
     if (glContextWord5434IsZero) {
       dirtyBitNumber = *(byte *)(*(int *)(glContext + 0x5420) + 0x323);
     }
@@ -174,7 +174,7 @@ LAB_00067bec:
             return;
           }
           glErrorCode = 0x501;
-          goto LAB_00067b44;
+          goto storeGlErrorAndReturn;
         }
         glContextWord5434IsZero = *(int *)(glContext + 0x5434) == 0;
         *(float *)(glContext + 0x3150) =
@@ -186,43 +186,43 @@ LAB_00067bec:
             *(float *)(glContext + 0x3160) =
                  (float)((double)CONCAT44(0x43300000,*params * 0x101 ^ 0x80000000) -
                         DOUBLE_00108d58);
-            goto LAB_00067c9c;
+            goto finishFogUpdate;
           }
-          goto LAB_00067c88;
+          goto errorInvalidEnumIfNone;
         }
         glContextWord5434IsZero = *(int *)(glContext + 0x5434) == 0;
         *(float *)(glContext + 0x3154) =
              (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58);
       }
-      goto LAB_00067bec;
+      goto markFogDirtyBit;
     }
     if (pname != 0xb66) {
       if (pname < 0xb66) {
         paramValue = *params;
         if ((0x7ff < (int)paramValue) && (((int)paramValue < 0x802 || (paramValue == 0x2601)))) {
           *(short *)(glContext + 0x3164) = (short)*params;
-          goto LAB_00067c9c;
+          goto finishFogUpdate;
         }
       }
       else if (pname == 0x8450) {
         if (*params - 0x8451 < 2) {
           *(short *)(glContext + 0x3166) = (short)*params;
           _gleSelectVertexSubmitFunc(glContext);
-          goto LAB_00067c9c;
+          goto finishFogUpdate;
         }
       }
       else if (pname == 0x855a) {
         paramValue = *params;
         if ((paramValue == 0x2502) || ((0x2501 < (int)paramValue && (paramValue - 0x855b < 2)))) {
           *(short *)(glContext + 0x3168) = (short)*params;
-          goto LAB_00067c9c;
+          goto finishFogUpdate;
         }
       }
-LAB_00067c88:
+errorInvalidEnumIfNone:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x500;
       }
-      goto LAB_00067c9c;
+      goto finishFogUpdate;
     }
     fogColorComponent = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
             FLOAT_00108e68 + FLOAT_00108e6c;
@@ -269,7 +269,7 @@ LAB_00067c88:
   }
   dirtyWordBase348 = (dirtyBitNumber >> 3 & 0x1c) + glContext;
   *(uint *)(dirtyWordBase348 + 0x348) = *(uint *)(dirtyWordBase348 + 0x348) | 1 << (dirtyBitNumber & 0x1f);
-LAB_00067c9c:
+finishFogUpdate:
   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x800;
   ((double (*)())_gleUpdateFogData)(glContext);
   return;
@@ -628,12 +628,12 @@ int _CheckTypeFormat(type, format)
   
   if (type < 0x8037) {
     if (0x8032 < type) {
-LAB_00068548:
+checkRgbaFormatForPackedType:
       if (format == 0x1908) {
         return 1;
       }
       formatAllowed = format == 0x80e1;
-      goto LAB_0006855c;
+      goto returnFormatAllowed;
     }
     if (type < 0x1400) {
       return 1;
@@ -665,11 +665,11 @@ LAB_00068548:
       if (0x8368 < type) {
         return 1;
       }
-      goto LAB_00068548;
+      goto checkRgbaFormatForPackedType;
     }
   }
   formatAllowed = format == 0x1907;
-LAB_0006855c:
+returnFormatAllowed:
   if (formatAllowed) {
     return 1;
   }
@@ -824,7 +824,7 @@ int _glConvolutionFilter1D_Comp(glContext, target, internalformat, width, format
   }
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   if (pixelUnpackBuffer == 0) {
-LAB_0006897c:
+addConvolutionFilter1DListItem:
     rowBytesThenRecordSize = (rowBytesThenRecordSize + 3U & 0xfffffffc) + 0x18;
     elementSizeThenListRecordThenFillResult = (undefined4 *)
              _gleAddListItem(glContext,PTR__glConvolutionFilter1D_ListExec_00110134,rowBytesThenRecordSize);
@@ -855,7 +855,7 @@ LAB_0006897c:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         image = image + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_0006897c;
+        goto addConvolutionFilter1DListItem;
       }
     }
     if (*(int *)(glContext + 0x7574) == 0) {
@@ -889,7 +889,7 @@ int _glConvolutionFilter2D_Comp(glContext, target, internalformat, width, height
   }
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   if (pixelUnpackBuffer == 0) {
-LAB_00068af8:
+addConvolutionFilter2DListItem:
     imageSizeThenRecordSize = (imageSizeThenRecordSize + 3U & 0xfffffffc) + 0x1c;
     elementSizeThenListRecordThenFillResult = (undefined4 *)
              _gleAddListItem(glContext,PTR__glConvolutionFilter2D_ListExec_00110130,imageSizeThenRecordSize);
@@ -921,7 +921,7 @@ LAB_00068af8:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         image = image + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_00068af8;
+        goto addConvolutionFilter2DListItem;
       }
     }
     if (*(int *)(glContext + 0x7574) == 0) {
@@ -965,7 +965,7 @@ int _glSeparableFilter2D_Comp(glContext, target, internalformat, width, height, 
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   paddedRowBytes = rowBytes + 3U & 0xfffffffc;
   if (pixelUnpackBuffer == 0) {
-LAB_00068cdc:
+addSeparableFilter2DListItem:
     recordSize = paddedRowBytes + (rowBytes2 + 3U & 0xfffffffc) + 0x1c;
     elementBytesThenListRecord = (undefined4 *)_gleAddListItem(glContext,PTR__glSeparableFilter2D_ListExec_0011012c,recordSize)
     ;
@@ -1002,7 +1002,7 @@ LAB_00068cdc:
         }
         column = column + *(int *)(pixelUnpackBuffer + 0x30);
         row = row + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_00068cdc;
+        goto addSeparableFilter2DListItem;
       }
     }
     if (*(int *)(glContext + 0x7574) == 0) {

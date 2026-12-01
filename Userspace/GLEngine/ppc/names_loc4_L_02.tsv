@@ -155,7 +155,7 @@ local	_glLightfv_Exec	fVar3	positionZ	CONFIRMED	params[2] of GL_POSITION
 local	_glLightfv_Exec	fVar4	positionW	CONFIRMED	params[3] of GL_POSITION
 use	_glLightfv_Exec	fVar5	spotExponentValue	CONFIRMED	params[0] of GL_SPOT_EXPONENT (0x1205), range-checked and stored to lightRecord+0x287c	^\s*fVar5\ =\ \*param_4;$@2	+6
 use	_glLightfv_Exec	fVar5	spotCutoffValue	CONFIRMED	params[0] of GL_SPOT_CUTOFF (0x1206): 0..90, or 180 for no cutoff; stored to lightRecord+0x2890	^\s*fVar5\ =\ \*param_4;$@3	+3
-use	_glLightfv_Exec	fVar5	spotCutoffValue	CONFIRMED	params[0] of GL_SPOT_CUTOFF (0x1206): 0..90, or 180 for no cutoff; stored to lightRecord+0x2890	^\s*if\ \(fVar5\ !=\ FLOAT_00108e8c\)\ goto\ LAB_00031bc8;$	+1
+use	_glLightfv_Exec	fVar5	spotCutoffValue	CONFIRMED	params[0] of GL_SPOT_CUTOFF (0x1206): 0..90, or 180 for no cutoff; stored to lightRecord+0x2890	^\s*if\ \(fVar5\ !=\ FLOAT_00108e8c\)\ goto\ raiseInvalidValueIfUnset;$	+1
 local	_PPEmulatorProgramSetupHandlesFromPPStream	param_1	emulatorProgram	CONFIRMED	caller _glLinkProgramARB_Exec passes the _PPEmulatorProgramCreate result; handle banks at +0x80/+0x8c/+0x98/+0xa4 are filled
 local	_PPEmulatorProgramSetupHandlesFromPPStream	param_3	ppStream	CONFIRMED	caller passes the _PPStreamDuplicate result; its chunk lists at +4/+0x10/+0x18/+0x1c are walked
 use	_PPEmulatorProgramSetupHandlesFromPPStream	iVar5	tempCountThenRemaining	INFERRED	chunk-list max index + 1 (from _PPStreamChunkListGetMaxIndex of the list at ppStream+4), then counted down in the identity-handle loop	^\s*iVar5\ =\ 0;$	+1

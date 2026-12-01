@@ -2,7 +2,7 @@ use	_glDrawPixels_Exec	iVar11	forwardedHeight	CONFIRMED	copy of the height argum
 use	_glDrawPixels_Exec	iVar11	forwardedHeight	CONFIRMED	copy of the height argument kept in r7 as the stale argument of the _gleUpdateFramebufferCompleteness call	^\s*\(\(void\ \(\*\)\(\)\)_gleUpdateFramebufferCompleteness\)\(param_1,iVar8\ \+\ 0x10,iVar11,uVar12,uVar10,iVar5,iVar9,fparam_1,fparam_2,fparam_3,$	+2
 use	_glDrawPixels_Exec	uVar12	alternateRequiredFormat	CONFIRMED	second format (0x80e1 GL_BGRA or 0x80e0 GL_BGR) accepted for the packed pixel types, compared with format	^\s*uVar12\ =\ 0x80e1;$	+1
 use	_glDrawPixels_Exec	uVar12	alternateRequiredFormat	CONFIRMED	second format (0x80e1 GL_BGRA or 0x80e0 GL_BGR) accepted for the packed pixel types, compared with format	^\s*uVar12\ =\ 0x80e0;$	+1
-use	_glDrawPixels_Exec	uVar12	alternateRequiredFormat	CONFIRMED	second format (0x80e1 GL_BGRA or 0x80e0 GL_BGR) accepted for the packed pixel types, compared with format	^\s*if\ \(param_4\ !=\ uVar12\)\ goto\ LAB_00063f78;$	+1
+use	_glDrawPixels_Exec	uVar12	alternateRequiredFormat	CONFIRMED	second format (0x80e1 GL_BGRA or 0x80e0 GL_BGR) accepted for the packed pixel types, compared with format	^\s*if\ \(param_4\ !=\ uVar12\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_Exec	uVar12	forwardedFormat	CONFIRMED	copy of the format argument kept as a stale argument of the _gleUpdateFramebufferCompleteness call	^\s*uVar12\ =\ param_4;$	+1
 use	_glDrawPixels_Exec	uVar12	forwardedFormat	CONFIRMED	copy of the format argument kept as a stale argument of the _gleUpdateFramebufferCompleteness call	^\s*\(\(void\ \(\*\)\(\)\)_gleUpdateFramebufferCompleteness\)\(param_1,iVar8\ \+\ 0x10,iVar11,uVar12,uVar10,iVar5,iVar9,fparam_1,fparam_2,fparam_3,$	+2
 local	_glDrawPixels_Exec	uVar10	forwardedType	CONFIRMED	copy of the type argument kept as a stale argument of the _gleUpdateFramebufferCompleteness call
@@ -13,7 +13,7 @@ use	_glDrawPixels_Exec	iVar5	dirtyBitArrayWord	CONFIRMED	word of the dirty bit a
 local	_glDrawPixels_Exec	iVar6	vertexBufferBaseThenDrawResult	CONFIRMED	glContext+0x4854 vertex buffer base (raster position vertex at -0x200), later the renderer draw callback / _gleDrawPixelsFast result
 use	_glDrawPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*bVar1\ =\ 10\ <\ param_4\ \-\ 0x1900;$	+1
 use	_glDrawPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*bVar1\ =\ 1\ <\ param_4\ \-\ 0x80e0;$	+1
-use	_glDrawPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*if\ \(bVar1\)\ goto\ LAB_00063f78;$	+1
+use	_glDrawPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*if\ \(bVar1\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_Exec	bVar1	rendererInfoByte79Zero	CONFIRMED	rendererInfo byte +0x79 is zero (same test and name as in the sibling Exec functions)	^\s*bVar1\ =\ cVar2\ ==\ '\\0';$	+2
 use	_glDrawPixels_Exec	bVar1	rendererInfoByte79Zero	CONFIRMED	rendererInfo byte +0x79 is zero (same test and name as in the sibling Exec functions)	^\s*if\ \(bVar1\)\ \{$@2	+1
 local	_glDrawPixels_Exec	extraout_f1	f1AfterPixelBytes	CONFIRMED	f1 left behind by the _glePixelBytes call (Ghidra extraout), assigned to the forwarded first float argument

@@ -380,11 +380,11 @@ int _gliDestroyContext(glContext)
     } while (*(int *)(contextNode + 0x85a0) != 0);
     if (previousContextNode != 0) {
       *(undefined4 *)(previousContextNode + 0x85a0) = *(undefined4 *)(glContext + 0x85a0);
-      goto LAB_0002fa38;
+      goto destroyHashIfNoContextsLeft;
     }
   }
   _gl_list = *(int *)(glContext + 0x85a0);
-LAB_0002fa38:
+destroyHashIfNoContextsLeft:
   if (_gl_list == 0) {
     ((void (*)())_gleDestroyEnableHashTable)();
   }
@@ -1373,7 +1373,7 @@ void _glGetBooleanv_Exec(glContext, pname, params)
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00030d30;
+      goto storeGlErrorReturn;
     }
     if (remaining != -1) {
       if (valueType[0] != 0x1404) {
@@ -1408,7 +1408,7 @@ void _glGetBooleanv_Exec(glContext, pname, params)
     return;
   }
   glErrorCode = 0x502;
-LAB_00030d30:
+storeGlErrorReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1793,11 +1793,11 @@ void _glClearDepth_Exec(int glContext,double depth)
     clampedDepthHighWord = 0;
   }
   else {
-    if (!(DOUBLE_00108d68 < depth)) goto LAB_000315d4;
+    if (!(DOUBLE_00108d68 < depth)) goto storeClearDepth;
     clampedDepthHighWord = 0x3ff00000;
   }
   depth = GH_U2D((unsigned long long)clampedDepthHighWord << 0x20);
-LAB_000315d4:
+storeClearDepth:
   *(double *)(glContext + 0x30e8) = depth;
   return;
 }
@@ -1862,7 +1862,7 @@ void _glLightfv_Exec(int glContext,int light,undefined4 pname,float *params,doub
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00031c00;
+    goto storeGlErrorReturn;
   }
   lightIndex = light - 0x4000;
   if (7 < lightIndex) {
@@ -1871,7 +1871,7 @@ switchD_000316d0_default:
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_00031c00;
+    goto storeGlErrorReturn;
   }
   lightRecord = glContext + lightIndex * 0x80;
   switch(pname) {
@@ -1961,20 +1961,20 @@ switchD_000316d0_default:
          (positionZ * *(float *)(glContext + 0x1cec) +
          (positionX * *(float *)(glContext + 0x1ccc) + positionY * *(float *)(glContext + 0x1cdc)));
     ((double (*)())_gleUpdateLightPosition)(glContext,lightIndex,forwardedFloatArg1);
-    goto LAB_00031c08;
+    goto markLightStateChanged;
   case 0x1204:
     *(float *)(lightRecord + 0x2860) = *params;
     *(float *)(lightRecord + 0x2864) = params[1];
     *(float *)(lightRecord + 0x2868) = params[2];
     ((void (*)())_gleTransformLightDirection)(glContext,lightIndex,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                forwardedFloatArg8,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0);
-    goto LAB_00031c08;
+    goto markLightStateChanged;
   case 0x1205:
     spotExponentValue = *params;
     if ((spotExponentValue < FLOAT_00108e50) ||
        ((float)((double)CONCAT44(0x43300000,
                                  *(uint *)(*(int *)(glContext + 0x468c) + 0xa4) ^ 0x80000000) -
-               DOUBLE_00108d58) < spotExponentValue)) goto LAB_00031bc8;
+               DOUBLE_00108d58) < spotExponentValue)) goto raiseInvalidValueIfUnset;
     *(float *)(lightRecord + 0x287c) = spotExponentValue;
     _gleUpdateLightExponents(glContext,lightIndex);
     if (*(int *)(glContext + 0x5434) == 0) {
@@ -1996,7 +1996,7 @@ switchD_000316d0_default:
       *(float *)(lightRecord + 0x286c) = (float)cosValue;
     }
     else {
-      if (spotCutoffValue != FLOAT_00108e8c) goto LAB_00031bc8;
+      if (spotCutoffValue != FLOAT_00108e8c) goto raiseInvalidValueIfUnset;
       *(undefined4 *)(lightRecord + 0x2890) = 0;
       *(undefined4 *)(lightRecord + 0x286c) = 0xbf800000;
     }
@@ -2015,28 +2015,28 @@ switchD_000316d0_default:
   case 0x1207:
     if (!(*params < FLOAT_00108e50)) {
       *(float *)(lightRecord + 0x2870) = *params;
-LAB_00031be0:
+updateLightAttenuation:
       _gleUpdateLightAttenuation(glContext,lightIndex);
-      goto LAB_00031c08;
+      goto markLightStateChanged;
     }
-    goto LAB_00031bc8;
+    goto raiseInvalidValueIfUnset;
   case 0x1208:
     if (!(*params < FLOAT_00108e50)) {
       *(float *)(lightRecord + 0x2874) = *params;
-      goto LAB_00031be0;
+      goto updateLightAttenuation;
     }
-    goto LAB_00031bc8;
+    goto raiseInvalidValueIfUnset;
   case 0x1209:
     if (!(*params < FLOAT_00108e50)) {
       *(float *)(lightRecord + 0x2878) = *params;
-      goto LAB_00031be0;
+      goto updateLightAttenuation;
     }
-LAB_00031bc8:
+raiseInvalidValueIfUnset:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x501;
-LAB_00031c00:
+storeGlErrorReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   default:
@@ -2044,7 +2044,7 @@ LAB_00031c00:
   }
   dirtyWord348Ptr = (dirtyBitIndex2 >> 3 & 0x1c) + glContext;
   *(uint *)(dirtyWord348Ptr + 0x348) = *(uint *)(dirtyWord348Ptr + 0x348) | 1 << (dirtyBitIndex2 & 0x1f);
-LAB_00031c08:
+markLightStateChanged:
   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 4 << (lightIndex * 2 & 0x3e);
   return;
 }
@@ -2149,14 +2149,14 @@ void _glClear_Exec(int glContext,uint mask,double forwardedF1,double forwardedFl
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00032028;
+    goto storeGlErrorReturn;
   }
   if ((mask & 0xffffb8ff) != 0) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_00032028;
+    goto storeGlErrorReturn;
   }
   if (*(int *)(glContext + 0x4e1c) != 0x1c00) {
     return;
@@ -2166,7 +2166,7 @@ void _glClear_Exec(int glContext,uint mask,double forwardedF1,double forwardedFl
     _gleUpdateMatrixFunc(glContext);
     forwardedF1 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00032054;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callDriverClear;
   framebufferObject = *(int *)(glContext + 0x744c);
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -2176,7 +2176,7 @@ void _glClear_Exec(int glContext,uint mask,double forwardedF1,double forwardedFl
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00031f2c:
+reloadChangeWord3:
     changeWord3 = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -2199,7 +2199,7 @@ LAB_00031f2c:
       if (*(char *)(glContext + 0x3094) != '\0') {
         ((double (*)())_gleUpdateLightRGBASums)(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00031f2c;
+      goto reloadChangeWord3;
     }
   }
   rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -2235,7 +2235,7 @@ LAB_00031f2c:
             return;
           }
           glErrorCode = 0x506;
-LAB_00032028:
+storeGlErrorReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -2251,7 +2251,7 @@ LAB_00032028:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_00032054:
+callDriverClear:
                     
                     
   (**(code **)(glContext + 0x469c))(*(undefined4 *)(glContext + 0x4688),mask);
@@ -2332,7 +2332,7 @@ void _glPolygonMode_Exec(glContext, face, mode)
       return;
     }
     glErrorCode = 0x502;
-LAB_000322a8:
+storeGlErrorReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -2341,28 +2341,28 @@ LAB_000322a8:
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000322a8;
+    goto storeGlErrorReturn;
   }
   modeHalfword = (undefined2)mode;
   if (face == 0x405) {
     *(undefined2 *)(glContext + 0x34d2) = modeHalfword;
-    goto LAB_000322fc;
+    goto updatePolyModeAndVertexSubmit;
   }
   if (face < 0x406) {
     if (face == 0x404) {
-LAB_000322d8:
+storeFrontPolyMode:
       *(undefined2 *)(glContext + 0x34d0) = modeHalfword;
-      goto LAB_000322fc;
+      goto updatePolyModeAndVertexSubmit;
     }
   }
   else if (face == 0x408) {
     *(undefined2 *)(glContext + 0x34d2) = modeHalfword;
-    goto LAB_000322d8;
+    goto storeFrontPolyMode;
   }
   if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x500;
   }
-LAB_000322fc:
+updatePolyModeAndVertexSubmit:
   _gleUpdatePolyMode(glContext);
   _gleSelectVertexSubmitFunc(glContext);
   return;
@@ -2575,7 +2575,7 @@ void _glScale_Exec(int glContext,float x,float y,float z)
   reciprocalLimit = FLOAT_00108eb4;
   if (*(char *)(glContext + 0x280e) == '\0') {
     glContextWord50b0 = *(uint *)(glContext + 0x50b0);
-    if ((matrixDirtyBits & ~glContextWord50b0 & *(uint *)(glContext + 0x505c) & 0xfffffc) == 0) goto LAB_00032a4c;
+    if ((matrixDirtyBits & ~glContextWord50b0 & *(uint *)(glContext + 0x505c) & 0xfffffc) == 0) goto storeMatrixDirtyBits;
     zeroValue = (double)FLOAT_00108e50;
     minScaleMagnitude = (double)FLOAT_00108e80;
     oneValue = (double)FLOAT_00108e54;
@@ -2633,7 +2633,7 @@ void _glScale_Exec(int glContext,float x,float y,float z)
     currentInverseMatrix[0xb] = currentInverseMatrix[0xb] * reciprocalLimit;
   }
   glContextWord50b0 = *(uint *)(glContext + 0x50b0);
-LAB_00032a4c:
+storeMatrixDirtyBits:
   *(uint *)(glContext + 0x50b0) = glContextWord50b0 | matrixDirtyBits;
   return;
 }
@@ -2668,17 +2668,17 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
     colorBlue = params[2];
     if (face == 0x405) {
       _gleLightMaterialRGBAChange_B_E(glContext,&colorRed);
-      goto LAB_00032eb8;
+      goto reapplyColorMaterialChange;
     }
     if (face < 0x406) {
       if (face == 0x404) {
         _gleLightMaterialRGBAChange_F_E(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
     }
     else if (face == 0x408) {
       _gleLightMaterialRGBAChange_FB_E(glContext,&colorRed);
-      goto LAB_00032eb8;
+      goto reapplyColorMaterialChange;
     }
   }
   else if (pname < (undefined *)0x1601) {
@@ -2689,17 +2689,17 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
       colorBlue = params[2];
       if (face == 0x405) {
         _gleLightMaterialRGBAChange_B_D(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
       if (face < 0x406) {
         if (face == 0x404) {
           _gleLightMaterialRGBAChange_F_D(glContext,&colorRed);
-          goto LAB_00032eb8;
+          goto reapplyColorMaterialChange;
         }
       }
       else if (face == 0x408) {
         _gleLightMaterialRGBAChange_FB_D(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
     }
     else if (((unsigned char *)0x00001201) < pname) {
@@ -2710,17 +2710,17 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
         colorBlue = params[2];
         if (face == 0x405) {
           _gleLightMaterialRGBAChange_B_S(glContext,&colorRed);
-          goto LAB_00032eb8;
+          goto reapplyColorMaterialChange;
         }
         if (face < 0x406) {
           if (face == 0x404) {
             _gleLightMaterialRGBAChange_F_S(glContext,&colorRed);
-            goto LAB_00032eb8;
+            goto reapplyColorMaterialChange;
           }
         }
         else if (face == 0x408) {
           _gleLightMaterialRGBAChange_FB_S(glContext,&colorRed);
-          goto LAB_00032eb8;
+          goto reapplyColorMaterialChange;
         }
       }
     }
@@ -2731,17 +2731,17 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
       colorBlue = params[2];
       if (face == 0x405) {
         _gleLightMaterialRGBAChange_B_A(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
       if (face < 0x406) {
         if (face == 0x404) {
           _gleLightMaterialRGBAChange_F_A(glContext,&colorRed);
-          goto LAB_00032eb8;
+          goto reapplyColorMaterialChange;
         }
       }
       else if (face == 0x408) {
         _gleLightMaterialRGBAChange_FB_A(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
     }
   }
@@ -2752,17 +2752,17 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
     colorBlue = params[2];
     if (face == 0x405) {
       _gleLightMaterialRGBAChange_B_AD(glContext,&colorRed);
-      goto LAB_00032eb8;
+      goto reapplyColorMaterialChange;
     }
     if (face < 0x406) {
       if (face == 0x404) {
         _gleLightMaterialRGBAChange_F_AD(glContext,&colorRed);
-        goto LAB_00032eb8;
+        goto reapplyColorMaterialChange;
       }
     }
     else if (face == 0x408) {
       _gleLightMaterialRGBAChange_FB_AD(glContext,&colorRed);
-      goto LAB_00032eb8;
+      goto reapplyColorMaterialChange;
     }
   }
   else {
@@ -2775,26 +2775,26 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
              shininess)) {
           if (face == 0x405) {
             ((void (*)())_gleLightMaterialShineChange_B)(glContext,shininess);
-            goto LAB_00032eb8;
+            goto reapplyColorMaterialChange;
           }
           if (face < 0x406) {
             if (face == 0x404) {
               ((void (*)())_gleLightMaterialShineChange_F)(glContext,shininess);
-              goto LAB_00032eb8;
+              goto reapplyColorMaterialChange;
             }
           }
           else if (face == 0x408) {
             ((void (*)())_gleLightMaterialShineChange_FB)(glContext,shininess);
-            goto LAB_00032eb8;
+            goto reapplyColorMaterialChange;
           }
-          goto LAB_00032ea0;
+          goto raiseInvalidEnumIfUnset;
         }
       }
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00032eb0;
+      goto storeGlErrorReturn;
     }
     if (pname == (undefined *)0x1603) {
       colorIndexSpecular = params[2] * FLOAT_00108e5c;
@@ -2803,7 +2803,7 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
       if (face == 0x405) {
         lastFaceSlot = 1;
         firstFaceSlot = 1;
-LAB_00032e68:
+storeColorIndexForFaceRange:
         if (firstFaceSlot <= lastFaceSlot) {
           remaining = (lastFaceSlot + 1) - firstFaceSlot;
           materialSlot = firstFaceSlot * 0x10 + glContext;
@@ -2815,7 +2815,7 @@ LAB_00032e68:
             remaining = remaining + -1;
           } while (remaining != 0);
         }
-LAB_00032eb8:
+reapplyColorMaterialChange:
         if (((*(char *)(glContext + 0x4df8) != '\0') && (pname != (undefined *)0x1601)) &&
            (pname != (undefined *)0x1603)) {
           (**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
@@ -2826,22 +2826,22 @@ LAB_00032eb8:
         if (face == 0x404) {
           lastFaceSlot = 0;
           firstFaceSlot = 0;
-          goto LAB_00032e68;
+          goto storeColorIndexForFaceRange;
         }
       }
       else if (face == 0x408) {
         firstFaceSlot = 0;
         lastFaceSlot = 1;
-        goto LAB_00032e68;
+        goto storeColorIndexForFaceRange;
       }
     }
   }
-LAB_00032ea0:
+raiseInvalidEnumIfUnset:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_00032eb0:
+storeGlErrorReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }

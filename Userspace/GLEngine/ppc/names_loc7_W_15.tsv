@@ -21,7 +21,7 @@ use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	sour
 use	_glTexImage3D_Comp	iVar4	glContextThenImageSizeThenElementSize	INFERRED	source-level experiment name; role see evidence in notes	^\s*return\ iVar4;$@4	+1
 use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*bVar2\ =\ false;$	+1
 use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*bVar2\ =\ true;$	+1
-use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(\(bVar2\)\ \&\&\ \(0\ <\ iVar7\)\)\ goto\ LAB_000f1138;$	+1
+use	_gleRenderFlatQuadStripFunc_body	bVar2	texturingEnabledThenFacingChanged	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(\(bVar2\)\ \&\&\ \(0\ <\ iVar7\)\)\ goto\ flushRunVertices;$	+1
 use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ \-1;$	+1
 use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*if\ \(iVar10\ !=\ local_50\)\ \{$	+1
 use	_gleRenderFlatQuadStripFunc_body	iVar10	runBackFacingThenPolygonVertexCount	INFERRED	source-level experiment name; role see evidence in notes	^\s*iVar10\ =\ local_50;$	+1

@@ -888,7 +888,7 @@ int _glIsVertexAttribEnabledARB_Exec(glContext, attribIndex, mapTarget)
             return false;
           }
           glErrorCode = 0x500;
-          goto LAB_000b0a94;
+          goto storeGlError;
         }
         enabledMask = *(uint *)(glContext + 0x74dc);
       }
@@ -905,7 +905,7 @@ int _glIsVertexAttribEnabledARB_Exec(glContext, attribIndex, mapTarget)
     }
     glErrorCode = 0x502;
   }
-LAB_000b0a94:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return false;
 }
@@ -942,12 +942,12 @@ void _glGetVertexAttribdvARB_Exec(glContext, index, pname, params)
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000b0ed8;
+    goto storeGlError;
   }
   if (pname == 0x8a02) {
     mapData = _gleGetMapData(glContext);
     mapSize = ((unsigned char *)0x9da8)[index + mapData];
-LAB_000b0dcc:
+widenByteAttribState:
     intConvertWord = (uint)(byte)mapSize;
   }
   else {
@@ -957,7 +957,7 @@ LAB_000b0dcc:
         convertedValue = (double)CONCAT44(0x43300000,
                                   *(uint *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b4) ^
                                   0x80000000);
-        goto LAB_000b0de4;
+        goto storeDoubleParam;
       }
       if (pname < 0x8625) {
         if (pname == 0x8622) {
@@ -974,10 +974,10 @@ LAB_000b0dcc:
         }
         if (pname == 0x8623) {
           intConvertWord = (uint)*(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1ba);
-LAB_000b0cc8:
+flipSignBitConvert:
           intConvertWord = intConvertWord ^ 0x80000000;
           convertedValue = (double)CONCAT44(0x43300000,intConvertWord);
-          goto LAB_000b0de4;
+          goto storeDoubleParam;
         }
       }
       else {
@@ -998,11 +998,11 @@ LAB_000b0cc8:
             return;
           }
           glErrorCode = 0x502;
-          goto LAB_000b0ed8;
+          goto storeGlError;
         }
         if (pname < 0x8626) {
           intConvertWord = *(ushort *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b8) & 0xffff7fff;
-          goto LAB_000b0cc8;
+          goto flipSignBitConvert;
         }
         if (pname == 0x886a) {
           trueOrFalseHighWord = 0x3ff00000;
@@ -1014,19 +1014,19 @@ LAB_000b0cc8:
           return;
         }
       }
-LAB_000b0ec8:
+returnIfErrorPending:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x500;
-LAB_000b0ed8:
+storeGlError:
       *(undefined4 *)(glContext + 0x7574) = glErrorCode;
       return;
     }
     if (pname == 0x8a06) {
       mapData = _gleGetMapData(glContext);
       mapSize = *(code *)(index + mapData + 0x9db8);
-      goto LAB_000b0dcc;
+      goto widenByteAttribState;
     }
     if (0x8a06 < pname) {
       if (pname == 0x8a08) {
@@ -1068,7 +1068,7 @@ LAB_000b0ed8:
         } while (remaining != 0);
         return;
       }
-      goto LAB_000b0ec8;
+      goto returnIfErrorPending;
     }
     if (pname != 0x8a04) {
       if (pname < 0x8a05) {
@@ -1101,7 +1101,7 @@ LAB_000b0ed8:
   }
   convertedValue = (double)CONCAT44(0x43300000,intConvertWord);
   signedOrUnsignedBias = DOUBLE_00108d70;
-LAB_000b0de4:
+storeDoubleParam:
   *params = convertedValue - signedOrUnsignedBias;
   return;
 }
@@ -1136,12 +1136,12 @@ void _glGetVertexAttribfvARB_Exec(glContext, index, pname, params)
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000b1334;
+    goto storeGlError;
   }
   if (pname == 0x8a02) {
     mapData = _gleGetMapData(glContext);
     attribStateByte = ((unsigned char *)0x9da8)[index + mapData];
-LAB_000b1220:
+storeUnsignedByteFloat:
     *params = GH_U2F((unsigned int)(((byte)attribStateByte | 0x4b000000))) - 8388608.0;
   }
   else {
@@ -1162,10 +1162,10 @@ LAB_000b1220:
           }
           if (pname == 0x8623) {
             intToDoubleLowWord = (uint)*(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1ba);
-LAB_000b110c:
+flipSignBitConvert:
             intToDoubleLowWord = intToDoubleLowWord ^ 0x80000000;
             intToDoubleValueOrMagic = (double)CONCAT44(0x43300000,intToDoubleLowWord);
-            goto LAB_000b11cc;
+            goto storeFloatParam;
           }
         }
         else {
@@ -1185,12 +1185,12 @@ LAB_000b110c:
               return;
             }
             glErrorCode = 0x502;
-            goto LAB_000b1334;
+            goto storeGlError;
           }
           if (pname < 0x8626) {
             intToDoubleLowWord = *(ushort *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b8) &
                         0xffff7fff;
-            goto LAB_000b110c;
+            goto flipSignBitConvert;
           }
           if (pname == 0x886a) {
             flagValueFloat = 1.0;
@@ -1201,12 +1201,12 @@ LAB_000b110c:
             return;
           }
         }
-LAB_000b1324:
+returnIfErrorPending:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-LAB_000b1334:
+storeGlError:
         *(undefined4 *)(glContext + 0x7574) = glErrorCode;
         return;
       }
@@ -1218,7 +1218,7 @@ LAB_000b1334:
       if (pname == 0x8a06) {
         mapData = _gleGetMapData(glContext);
         attribStateByte = *(code *)(index + mapData + 0x9db8);
-        goto LAB_000b1220;
+        goto storeUnsignedByteFloat;
       }
       if (0x8a06 < pname) {
         if (pname == 0x8a08) {
@@ -1260,7 +1260,7 @@ LAB_000b1334:
           } while (remaining != 0);
           return;
         }
-        goto LAB_000b1324;
+        goto returnIfErrorPending;
       }
       if (pname != 0x8a04) {
         if (pname < 0x8a05) {
@@ -1290,7 +1290,7 @@ LAB_000b1334:
       intToDoubleValueOrMagic = (double)CONCAT44(0x43300000,*(undefined4 *)(index * 0xb0 + mapData + 0x2ca8));
       intToDoubleMagic = DOUBLE_00108d70;
     }
-LAB_000b11cc:
+storeFloatParam:
     *params = (float)(intToDoubleValueOrMagic - intToDoubleMagic);
   }
   return;
@@ -1326,18 +1326,18 @@ void _glGetVertexAttribivARB_Exec(glContext, index, pname, params)
       if (pname < 0x8a03) {
         if (pname == 0x8625) {
           queryResult = *(ushort *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b8) & 0xffff7fff;
-          goto LAB_000b1560;
+          goto storeIntParam;
         }
         if (pname < 0x8626) {
           if (pname == 0x8623) {
             queryResult = (uint)*(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1ba);
-LAB_000b1560:
+storeIntParam:
             *params = queryResult;
             return;
           }
           if (0x8623 < pname) {
             queryResult = *(uint *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b4);
-            goto LAB_000b1560;
+            goto storeIntParam;
           }
           if (pname == 0x8622) {
             clientState = *(int *)(glContext + 0x4a60);
@@ -1347,14 +1347,14 @@ LAB_000b1560:
                 (*(uint *)(clientState + 0x334) & (uint)indexBit64) != 0) {
               queryResult = 1;
             }
-            goto LAB_000b165c;
+            goto storeIntParamDone;
           }
         }
         else {
           if (pname == 0x886a) {
             queryResult = (uint)(int)*(short *)(index * 0x18 + *(int *)(glContext + 0x4a60) + 0x1b8) >>
                     0x1f;
-            goto LAB_000b1560;
+            goto storeIntParam;
           }
           if (pname < 0x886b) {
             if (pname == 0x8626) {
@@ -1373,7 +1373,7 @@ LAB_000b1560:
                 return;
               }
               glErrorCode = 0x502;
-              goto LAB_000b1744;
+              goto storeGlError;
             }
           }
           else if (pname == 0x889f) {
@@ -1382,15 +1382,15 @@ LAB_000b1560:
             if (bufferObjectThenCopyIndex != 0) {
               queryResult = *(uint *)(bufferObjectThenCopyIndex + 4);
             }
-            goto LAB_000b165c;
+            goto storeIntParamDone;
           }
         }
-LAB_000b1734:
+returnIfErrorPending:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000b1744;
+        goto storeGlError;
       }
       if (pname == 0x8a06) {
         mapData = _gleGetMapData(glContext);
@@ -1434,7 +1434,7 @@ LAB_000b1734:
             } while (remaining != 0);
             return;
           }
-          goto LAB_000b1734;
+          goto returnIfErrorPending;
         }
         if (pname != 0x8a04) {
           if (pname < 0x8a05) {
@@ -1464,7 +1464,7 @@ LAB_000b1734:
         queryResult = *(uint *)(index * 0xb0 + mapData + 0x2ca8);
       }
     }
-LAB_000b165c:
+storeIntParamDone:
     *params = queryResult;
   }
   else {
@@ -1472,7 +1472,7 @@ LAB_000b165c:
       return;
     }
     glErrorCode = 0x501;
-LAB_000b1744:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;

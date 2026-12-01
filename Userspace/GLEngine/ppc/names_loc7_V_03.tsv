@@ -5,7 +5,7 @@ use	_glGetProgramivARB_Exec	uVar4	alternateTargetEnum	INFERRED	0x8200 or 0x8804 
 use	_glGetProgramivARB_Exec	uVar4	alternateTargetEnum	INFERRED	0x8200 or 0x8804 chosen from the target range (target < 0x8621 ? 0x8200 : 0x8804), compared with target to select program kind 1	^\s*uVar4\ =\ 0x8804;$	+1
 use	_glGetProgramivARB_Exec	uVar4	alternateTargetEnum	INFERRED	0x8200 or 0x8804 chosen from the target range (target < 0x8621 ? 0x8200 : 0x8804), compared with target to select program kind 1	^\s*if\ \(param_2\ ==\ uVar4\)\ \{$	+1
 use	_gleTexLevelStorage	uVar1	alternateTypeEnum	INFERRED	0x8367 / 0x8362 packed-type constants (GL_UNSIGNED_INT_8_8_8_8_REV / GL_UNSIGNED_BYTE_2_3_3_REV) that type is compared with	^\s*uVar1\ =\ 0x8367;$	+1
-use	_gleTexLevelStorage	uVar1	alternateTypeEnum	INFERRED	0x8367 / 0x8362 packed-type constants (GL_UNSIGNED_INT_8_8_8_8_REV / GL_UNSIGNED_BYTE_2_3_3_REV) that type is compared with	^\s*if\ \(param_4\ !=\ uVar1\)\ goto\ LAB_00046d64;$	+1
+use	_gleTexLevelStorage	uVar1	alternateTypeEnum	INFERRED	0x8367 / 0x8362 packed-type constants (GL_UNSIGNED_INT_8_8_8_8_REV / GL_UNSIGNED_BYTE_2_3_3_REV) that type is compared with	^\s*if\ \(param_4\ !=\ uVar1\)\ goto\ chooseRgbUbyteFormat;$	+1
 use	_gleTexLevelStorage	uVar1	alternateTypeEnum	INFERRED	0x8367 / 0x8362 packed-type constants (GL_UNSIGNED_INT_8_8_8_8_REV / GL_UNSIGNED_BYTE_2_3_3_REV) that type is compared with	^\s*uVar1\ =\ 0x8362;$	+1
 use	_gleTexLevelStorage	uVar1	alternateInternalformatEnum	INFERRED	0x86dc / 0x86f6 constants that internalformat is compared with	^\s*uVar1\ =\ 0x86dc;$	+1
 use	_gleTexLevelStorage	uVar1	alternateInternalformatEnum	INFERRED	0x86dc / 0x86f6 constants that internalformat is compared with	^\s*uVar1\ =\ 0x86f6;$	+1

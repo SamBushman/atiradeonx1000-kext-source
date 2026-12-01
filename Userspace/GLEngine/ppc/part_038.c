@@ -584,7 +584,7 @@ void _glCombinerParameterfvNV_Exec(glContext, pname, params)
                                      *(uint *)(*(int *)(glContext + 0x468c) + 0x98) ^ 0x80000000) -
                    DOUBLE_00108d58) < redOrCombinerCountThenClampedGreen))) {
         *(int *)(glContext + 0x41fc) = (int)redOrCombinerCountThenClampedGreen;
-        goto LAB_000b2eb0;
+        goto markCombinerStateDirty;
       }
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
@@ -619,14 +619,14 @@ void _glCombinerParameterfvNV_Exec(glContext, pname, params)
           *(float *)(constantColorRecord + 0x4200) = clampedRed;
           *(float *)(constantColorRecord + 0x4204) = redOrCombinerCountThenClampedGreen;
           *(float *)(constantColorRecord + 0x4208) = greenThenClampedBlue;
-LAB_000b2eb0:
+markCombinerStateDirty:
           *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
           return;
         }
       }
       else if (pname == 0x854f) {
         *(bool *)(glContext + 0x4620) = *params != 0.0;
-        goto LAB_000b2eb0;
+        goto markCombinerStateDirty;
       }
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
@@ -738,7 +738,7 @@ void _glCombinerParameterivNV_Exec(int glContext,uint pname,uint *params,double 
       generalCombinerCount = *params;
       if ((0 < (int)generalCombinerCount) && ((int)generalCombinerCount <= *(int *)(*(int *)(glContext + 0x468c) + 0x98))) {
         *(uint *)(glContext + 0x41fc) = generalCombinerCount;
-        goto LAB_000b32e4;
+        goto markCombinerStateDirty;
       }
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
@@ -773,14 +773,14 @@ void _glCombinerParameterivNV_Exec(int glContext,uint pname,uint *params,double 
           *(float *)(constantColorBase + 0x4200) = clampedRed;
           *(float *)(constantColorBase + 0x4204) = redFloatThenClampedGreen;
           *(float *)(constantColorBase + 0x4208) = greenFloatThenClampedBlue;
-LAB_000b32e4:
+markCombinerStateDirty:
           *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
           return;
         }
       }
       else if (pname == 0x854f) {
         *(char *)(glContext + 0x4620) = '\x01' - (*params == 0);
-        goto LAB_000b32e4;
+        goto markCombinerStateDirty;
       }
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
@@ -840,19 +840,19 @@ void _glCombinerInputNV_Exec(glContext, stage, portion, variable, input, mapping
       }
       else {
         portionIndex = 1;
-        if (portion != 0x1907) goto LAB_000b3378;
+        if (portion != 0x1907) goto returnIfErrorPendingInput;
       }
       if (variable - 0x8523U < 4) {
         if (((input < 0x84c0) ||
             (*(ushort *)(*(int *)(glContext + 0x468c) + 0xb4) + 0x84c0 <= input)) &&
            (input != 0xb60)) {
           if (input < 0xb61) {
-            if (input == 0) goto LAB_000b33fc;
+            if (input == 0) goto validateMappingAndUsage;
           }
-          else if (input - 0x852a < 6) goto LAB_000b33fc;
+          else if (input - 0x852a < 6) goto validateMappingAndUsage;
         }
         else {
-LAB_000b33fc:
+validateMappingAndUsage:
           if (mapping - 0x8536U < 8) {
             if (componentUsage == 0x1906) {
               combinerTestResult = input == 0xb60;
@@ -865,7 +865,7 @@ joined_r0x000b3430:
                 *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
                 return;
               }
-              goto LAB_000b3448;
+              goto returnIfErrorPendingElse;
             }
             if (componentUsage < 0x1907) {
               if (componentUsage == 0x1905) {
@@ -878,14 +878,14 @@ joined_r0x000b3430:
         }
       }
     }
-LAB_000b3378:
+returnIfErrorPendingInput:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_000b3448:
+returnIfErrorPendingElse:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -919,15 +919,15 @@ void _glCombinerOutputNV_Exec(glContext, stage, portion, abOutput, cdOutput, sum
     if ((-1 < stageIndexThenOutputRecord) && (rendererInfo = *(int *)(glContext + 0x468c), stageIndexThenOutputRecord < *(int *)(rendererInfo + 0x98))) {
       if (portion == 0x1906) {
         portionIndex = 0;
-        if (((char)abDotProduct != '\0') || ((char)cdDotProduct != '\0')) goto LAB_000b362c;
+        if (((char)abDotProduct != '\0') || ((char)cdDotProduct != '\0')) goto returnIfErrorPendingOutput;
       }
       else {
         portionIndex = 1;
-        if (portion != 0x1907) goto LAB_000b35d0;
+        if (portion != 0x1907) goto returnIfErrorPendingPortion;
       }
       if ((bias == 0) || (bias == 0x8541)) {
         if (scale == 0x853e) {
-LAB_000b354c:
+validateOutputRegisters:
           if (((((0x84bf < abOutput) && (abOutput < *(ushort *)(rendererInfo + 0xb4) + 0x84c0)) ||
                (abOutput - 0x852c < 5)) &&
               (((0x84bf < cdOutput && (cdOutput < *(ushort *)(rendererInfo + 0xb4) + 0x84c0)) ||
@@ -949,26 +949,26 @@ LAB_000b354c:
               *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
               return;
             }
-            goto LAB_000b362c;
+            goto returnIfErrorPendingOutput;
           }
         }
         else if (scale < 0x853f) {
-          if (scale == 0) goto LAB_000b354c;
+          if (scale == 0) goto validateOutputRegisters;
         }
         else if (scale < 0x8541) {
-          if (bias != 0) goto LAB_000b362c;
-          goto LAB_000b354c;
+          if (bias != 0) goto returnIfErrorPendingOutput;
+          goto validateOutputRegisters;
         }
       }
     }
-LAB_000b35d0:
+returnIfErrorPendingPortion:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_000b362c:
+returnIfErrorPendingOutput:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -991,28 +991,28 @@ void _glFinalCombinerInputNV_Exec(glContext, variable, input, mapping, component
   uint variableIndex;
   
   variableIndex = variable - 0x8523;
-  if (-1 < *(short *)(glContext + 0x4a10)) goto LAB_000b37a0;
-  if (6 < variableIndex) goto LAB_000b36a8;
+  if (-1 < *(short *)(glContext + 0x4a10)) goto returnIfErrorPendingFinal;
+  if (6 < variableIndex) goto returnIfErrorPendingVariable;
   if ((input < 0x84c0) || (*(ushort *)(*(int *)(glContext + 0x468c) + 0xb4) + 0x84c0 <= input)) {
     if (input < 0x8530) {
-      if (((0x8529 < input) || (input == 0)) || (input == 0xb60)) goto LAB_000b3714;
+      if (((0x8529 < input) || (input == 0)) || (input == 0xb60)) goto checkVariableInputPair;
     }
-    else if (input - 0x8531 < 2) goto LAB_000b3714;
+    else if (input - 0x8531 < 2) goto checkVariableInputPair;
   }
   else {
-LAB_000b3714:
+checkVariableInputPair:
     if (((3 < (int)variableIndex) && (input - 0x8531 < 2)) || ((variableIndex == 0 && (input == 0x8532)))) {
-LAB_000b37a0:
+returnIfErrorPendingFinal:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x502;
-      goto LAB_000b36b8;
+      goto storeGlError;
     }
     if (mapping - 0x8536U < 2) {
       if (componentUsage == 0x1906) {
         if (1 < input - 0x8531) {
-LAB_000b37b4:
+storeFinalCombinerInput:
           inputRecord = variableIndex * 8 + glContext;
           *(short *)(inputRecord + 0x4626) = (short)componentUsage;
           *(short *)(inputRecord + 0x4624) = (short)input;
@@ -1020,26 +1020,26 @@ LAB_000b37b4:
           *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 0x1000000;
           return;
         }
-        goto LAB_000b37a0;
+        goto returnIfErrorPendingFinal;
       }
       if (componentUsage < 0x1907) {
         if (componentUsage == 0x1905) {
-          if (variableIndex == 6) goto LAB_000b37b4;
-          goto LAB_000b37a0;
+          if (variableIndex == 6) goto storeFinalCombinerInput;
+          goto returnIfErrorPendingFinal;
         }
       }
       else if (componentUsage == 0x1907) {
-        if (variableIndex != 6) goto LAB_000b37b4;
-        goto LAB_000b37a0;
+        if (variableIndex != 6) goto storeFinalCombinerInput;
+        goto returnIfErrorPendingFinal;
       }
     }
   }
-LAB_000b36a8:
+returnIfErrorPendingVariable:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_000b36b8:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1088,28 +1088,28 @@ void _glGetCombinerInputParameterfvNV_Exec(int glContext,int stage,int portion,i
     }
     else {
       portionIndex = 1;
-      if (portion != 0x1907) goto LAB_000b3964;
+      if (portion != 0x1907) goto setInvalidEnumIfNoErrorPortion;
     }
     if (variableIndexThenFieldValue < 4) {
       if (pname == 0x8543) {
         variableIndexThenFieldValue = (uint)*(ushort *)((stageIndex * 0x10 + portionIndex * 6 + variableIndexThenFieldValue) * 8 + glContext + 0x4224);
-LAB_000b391c:
+storeFloatFieldParam:
         *params = GH_U2F((unsigned int)((variableIndexThenFieldValue | 0x4b000000))) - 8388608.0;
         return;
       }
       if (pname < 0x8544) {
         if (pname == 0x8542) {
           variableIndexThenFieldValue = (uint)*(ushort *)((stageIndex * 0x10 + portionIndex * 6 + variableIndexThenFieldValue) * 8 + glContext + 0x4220);
-          goto LAB_000b391c;
+          goto storeFloatFieldParam;
         }
       }
       else if (pname == 0x8544) {
         variableIndexThenFieldValue = (uint)*(ushort *)((stageIndex * 0x10 + portionIndex * 6 + variableIndexThenFieldValue) * 8 + glContext + 0x4222);
-        goto LAB_000b391c;
+        goto storeFloatFieldParam;
       }
     }
   }
-LAB_000b3964:
+setInvalidEnumIfNoErrorPortion:
   if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x500;
     return;
@@ -1138,28 +1138,28 @@ void _glGetCombinerInputParameterivNV_Exec(glContext, stage, portion, variable, 
     }
     else {
       portionIndex = 1;
-      if (portion != 0x1907) goto LAB_000b3a68;
+      if (portion != 0x1907) goto setInvalidEnumIfNoErrorPortion;
     }
     if (variableIndexThenQueryValue < 4) {
       if (pname == 0x8543) {
         variableIndexThenQueryValue = (uint)*(ushort *)((combinerIndex * 0x10 + portionIndex * 6 + variableIndexThenQueryValue) * 8 + glContext + 0x4224);
-LAB_000b3a40:
+storeIntFieldParam:
         *params = variableIndexThenQueryValue;
         return;
       }
       if (pname < 0x8544) {
         if (pname == 0x8542) {
           variableIndexThenQueryValue = (uint)*(ushort *)((combinerIndex * 0x10 + portionIndex * 6 + variableIndexThenQueryValue) * 8 + glContext + 0x4220);
-          goto LAB_000b3a40;
+          goto storeIntFieldParam;
         }
       }
       else if (pname == 0x8544) {
         variableIndexThenQueryValue = (uint)*(ushort *)((combinerIndex * 0x10 + portionIndex * 6 + variableIndexThenQueryValue) * 8 + glContext + 0x4222);
-        goto LAB_000b3a40;
+        goto storeIntFieldParam;
       }
     }
   }
-LAB_000b3a68:
+setInvalidEnumIfNoErrorPortion:
   if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x500;
     return;
@@ -1288,13 +1288,13 @@ void _glGetFinalCombinerInputParameterfvNV_Exec(int glContext,int variable,uint 
   uint variableIndexThenParamValue;
   
   variableIndexThenParamValue = variable - 0x8523;
-  if (6 < variableIndexThenParamValue) goto LAB_000b3e24;
+  if (6 < variableIndexThenParamValue) goto setInvalidEnumIfNoError;
   if (pname == 0x8543) {
     variableIndexThenParamValue = (uint)*(ushort *)(variableIndexThenParamValue * 8 + glContext + 0x4628);
   }
   else if (pname < 0x8544) {
     if (pname != 0x8542) {
-LAB_000b3e24:
+setInvalidEnumIfNoError:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x500;
         return;
@@ -1304,7 +1304,7 @@ LAB_000b3e24:
     variableIndexThenParamValue = (uint)*(ushort *)(variableIndexThenParamValue * 8 + glContext + 0x4624);
   }
   else {
-    if (pname != 0x8544) goto LAB_000b3e24;
+    if (pname != 0x8544) goto setInvalidEnumIfNoError;
     variableIndexThenParamValue = (uint)*(ushort *)(variableIndexThenParamValue * 8 + glContext + 0x4626);
   }
   *params = GH_U2F((unsigned int)((variableIndexThenParamValue | 0x4b000000))) - 8388608.0;
@@ -1321,13 +1321,13 @@ void _glGetFinalCombinerInputParameterivNV_Exec(glContext, variable, pname, para
   uint variableIndexThenValue;
   
   variableIndexThenValue = variable - 0x8523;
-  if (6 < variableIndexThenValue) goto LAB_000b3ec0;
+  if (6 < variableIndexThenValue) goto setInvalidEnumIfNoError;
   if (pname == 0x8543) {
     variableIndexThenValue = (uint)*(ushort *)(variableIndexThenValue * 8 + glContext + 0x4628);
   }
   else if (pname < 0x8544) {
     if (pname != 0x8542) {
-LAB_000b3ec0:
+setInvalidEnumIfNoError:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x500;
         return;
@@ -1337,7 +1337,7 @@ LAB_000b3ec0:
     variableIndexThenValue = (uint)*(ushort *)(variableIndexThenValue * 8 + glContext + 0x4624);
   }
   else {
-    if (pname != 0x8544) goto LAB_000b3ec0;
+    if (pname != 0x8544) goto setInvalidEnumIfNoError;
     variableIndexThenValue = (uint)*(ushort *)(variableIndexThenValue * 8 + glContext + 0x4626);
   }
   *params = variableIndexThenValue;

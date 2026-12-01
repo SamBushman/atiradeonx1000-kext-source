@@ -853,14 +853,14 @@ void _glBeginQuery_Exec(glContext, target, id)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00078cc8;
+    goto storeGlErrorAndReturn;
   }
   if (target != 0x8914) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_00078cc8;
+    goto storeGlErrorAndReturn;
   }
   idThenQueryObject = id;
   queryObject = _gleLookupHashObject(glContext + 0x6440,id);
@@ -875,7 +875,7 @@ void _glBeginQuery_Exec(glContext, target, id)
     _gleUpdateMatrixFunc(glContext);
     f1AfterCall = updateMatrixCalleeF1;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00078cf8;
+  if (*(char *)(glContext + 0x4691) == '\0') goto startQueryOnHardware;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -885,7 +885,7 @@ void _glBeginQuery_Exec(glContext, target, id)
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00078bc4:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -908,7 +908,7 @@ LAB_00078bc4:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00078bc4;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -944,7 +944,7 @@ LAB_00078bc4:
             return;
           }
           glErrorCode = 0x506;
-LAB_00078cc8:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -960,7 +960,7 @@ LAB_00078cc8:
       dirtyFlagWords = dirtyFlagWords + 1;
     } while (loopIndex < 0x13);
   }
-LAB_00078cf8:
+startQueryOnHardware:
   (**(code **)(glContext + 0x4700))
             (*(undefined4 *)(glContext + 0x4688),
              *(undefined4 *)((uint)*(byte *)(glContext + 0x85a8) * 4 + queryObject + 0x10));
@@ -994,21 +994,21 @@ void _glEndQuery_Exec(int glContext,int target,double forwardedFloatArg1ThenCall
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00078f98;
+    goto storeGlErrorAndReturn;
   }
   if (target != 0x8914) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_00078f98;
+    goto storeGlErrorAndReturn;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00078fc8;
+  if (*(char *)(glContext + 0x4691) == '\0') goto endQueryOnHardware;
   framebufferObject = *(int *)(glContext + 0x744c);
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -1018,7 +1018,7 @@ void _glEndQuery_Exec(int glContext,int target,double forwardedFloatArg1ThenCall
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00078e94:
+loadChangeWord3NoPending:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -1041,7 +1041,7 @@ LAB_00078e94:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_00078e94;
+      goto loadChangeWord3NoPending;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1077,7 +1077,7 @@ LAB_00078e94:
             return;
           }
           glErrorCode = 0x506;
-LAB_00078f98:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -1093,7 +1093,7 @@ LAB_00078f98:
       dirtyFlagWords = dirtyFlagWords + 1;
     } while (loopIndex < 0x13);
   }
-LAB_00078fc8:
+endQueryOnHardware:
   (**(code **)(glContext + 0x4704))
             (*(undefined4 *)(glContext + 0x4688),
              *(undefined4 *)
@@ -1212,7 +1212,7 @@ void _glGetQueryiv_Exec(glContext, target, pname, params)
     if (target == 0x8914) {
       if (pname == 0x8864) {
         queryValue = *(undefined4 *)(*(int *)(glContext + 0x468c) + 0xa8);
-LAB_00079248:
+storeQueryValue:
         *params = queryValue;
         return;
       }
@@ -1222,7 +1222,7 @@ LAB_00079248:
           return;
         }
         queryValue = *(undefined4 *)(*(int *)(glContext + 0x7444) + 4);
-        goto LAB_00079248;
+        goto storeQueryValue;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {

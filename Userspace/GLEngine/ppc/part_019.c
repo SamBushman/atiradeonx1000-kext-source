@@ -27,25 +27,25 @@ void _glMapVertexAttrib2fARB_Comp(int glContext,undefined4 index,uint size,undef
     forwardedUorder = uorder;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib2ARB_ListExec_0011019c,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,r4AfterCall1,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
   else if (size < 3) {
     if (size != 1) {
-LAB_00071b14:
+errorInvalidValueBadSize:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x501;
       }
-      goto LAB_00071b28;
+      goto returnFromMapVertexAttrib2fComp;
     }
     payloadBytes = (100 - uorder * vorder) * -4 + 0x1b4;
     forwardedUstride = ustride;
     forwardedUorder = uorder;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib1ARB_ListExec_001101a0,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,r4AfterCall,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
@@ -56,25 +56,25 @@ LAB_00071b14:
     forwardedUorder = uorder;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib3ARB_ListExec_00110198,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,r4AfterCall2,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
   else {
-    if (size != 4) goto LAB_00071b14;
+    if (size != 4) goto errorInvalidValueBadSize;
     payloadBytes = (100 - uorder * vorder) * -0x10 + 0x664;
     forwardedUstride = ustride;
     forwardedUorder = uorder;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib4ARB_ListExec_00110194,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00071b28;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,r4AfterCall3,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
                listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
                incomingFpr11,incomingFpr12,incomingFpr13);
   }
   *listRecord = index;
-LAB_00071b28:
+returnFromMapVertexAttrib2fComp:
   return;
 }
 
@@ -109,7 +109,7 @@ void _glMapVertexAttrib2fARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00071d40;
+          goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
@@ -117,7 +117,7 @@ void _glMapVertexAttrib2fARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00071d40;
+          goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
@@ -125,27 +125,27 @@ void _glMapVertexAttrib2fARB_Exec(int glContext,uint index,uint size,undefined4 
           ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00071d40;
+          goto recordAttribMapSize;
         }
       }
       else if (((size == 4) && (3 < ustride)) && (3 < vstride)) {
         ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,points,
                    mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
                    incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-LAB_00071d40:
+recordAttribMapSize:
         *(char *)(index + mapData + 0x9db8) = (char)size;
-        goto LAB_00071d64;
+        goto returnFromMapVertexAttrib2f;
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00071d64;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapVertexAttrib2f;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00071d64;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapVertexAttrib2f;
     glErrorCode = 0x502;
   }
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00071d64:
+returnFromMapVertexAttrib2f:
   return;
 }
 
@@ -189,7 +189,7 @@ void _glMapVertexAttrib2dARB_Comp(int glContext,undefined4 index,uint size,undef
     forwardedUstride = ustride;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib2ARB_ListExec_0011019c,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib2dLoad)(glContext,r4AfterCall1,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
@@ -197,17 +197,17 @@ void _glMapVertexAttrib2dARB_Comp(int glContext,undefined4 index,uint size,undef
   }
   else if (size < 3) {
     if (size != 1) {
-LAB_00071ffc:
+errorInvalidValueBadSize:
       if (*(int *)(glContext + 0x7574) == 0) {
         *(undefined4 *)(glContext + 0x7574) = 0x501;
       }
-      goto LAB_00072010;
+      goto returnFromMapVertexAttrib2dComp;
     }
     payloadBytes = (100 - uorder * vorder) * -4 + 0x1b4;
     forwardedUstride = ustride;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib1ARB_ListExec_001101a0,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib1dLoad)(glContext,r4AfterCall,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
@@ -218,26 +218,26 @@ LAB_00071ffc:
     forwardedUstride = ustride;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib3ARB_ListExec_00110198,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib3dLoad)(glContext,r4AfterCall2,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;
   }
   else {
-    if (size != 4) goto LAB_00071ffc;
+    if (size != 4) goto errorInvalidValueBadSize;
     payloadBytes = (100 - uorder * vorder) * -0x10 + 0x664;
     forwardedUstride = ustride;
     listRecord = (undefined4 *)
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib4ARB_ListExec_00110194,payloadBytes);
-    if (listRecord == (undefined4 *)0x0) goto LAB_00072010;
+    if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib4dLoad)(glContext,r4AfterCall3,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
     ;
   }
   *listRecord = index;
-LAB_00072010:
+returnFromMapVertexAttrib2dComp:
   return;
 }
 
@@ -274,7 +274,7 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00072228;
+          goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
@@ -283,7 +283,7 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00072228;
+          goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
@@ -292,7 +292,7 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
                      points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
                      incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-          goto LAB_00072228;
+          goto recordAttribMapSize;
         }
       }
       else if (((size == 4) && (3 < ustride)) && (3 < vstride)) {
@@ -300,20 +300,20 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
                    ,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,
                    mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
                    incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
-LAB_00072228:
+recordAttribMapSize:
         *(char *)(index + mapData + 0x9db8) = (char)size;
-        goto LAB_0007224c;
+        goto returnFromMapVertexAttrib2d;
       }
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_0007224c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapVertexAttrib2d;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_0007224c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapVertexAttrib2d;
     glErrorCode = 0x502;
   }
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_0007224c:
+returnFromMapVertexAttrib2d:
   return;
 }
 
@@ -366,7 +366,7 @@ void _glGetMapdv_Exec(glContext, target, query, v)
     case 0xd90:
       if (query == 0xa01) {
         order = mapData[0x70];
-LAB_00072910:
+storeMapOrderAsDouble:
         *v = (double)CONCAT44(0x43300000,order) - DOUBLE_00108d70;
         return;
       }
@@ -392,7 +392,7 @@ LAB_00072910:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0x71]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0x72]));
-LAB_00072928:
+storeDomainUEnd:
         v[1] = domainU2;
         return;
       }
@@ -400,7 +400,7 @@ LAB_00072928:
     case 0xd91:
       if (query == 0xa01) {
         order = mapData[0x9c];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -422,13 +422,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0x9d]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0x9e]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd92:
       if (query == 0xa01) {
         order = mapData[0x4e];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -451,13 +451,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0x4f]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0x50]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd93:
       if (query == 0xa01) {
         order = mapData[0xaa];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -479,13 +479,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0xab]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0xac]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd94:
       if (query == 0xa01) {
         order = mapData[0xb8];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -507,13 +507,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0xb9]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0xba]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd95:
       if (query == 0xa01) {
         order = mapData[0xd0];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -536,13 +536,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0xd1]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0xd2]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd96:
       if (query == 0xa01) {
         order = mapData[0xf2];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -566,13 +566,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0xf3]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0xf4]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd97:
       if (query == 0xa01) {
         order = *mapData;
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -595,13 +595,13 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[1]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[2]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd98:
       if (query == 0xa01) {
         order = mapData[0x22];
-        goto LAB_00072910;
+        goto storeMapOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -625,14 +625,14 @@ LAB_00072928:
       else if (query == 0xa02) {
         *v = (double)GH_U2F((unsigned int)(mapData[0x23]));
         domainU2 = (double)GH_U2F((unsigned int)(mapData[0x24]));
-        goto LAB_00072928;
+        goto storeDomainUEnd;
       }
       break;
     case 0xdb0:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x51e]) - DOUBLE_00108d70;
         vOrder = mapData[0x51f];
-LAB_000731d8:
+storeVOrderAsDouble:
         v[1] = (double)CONCAT44(0x43300000,vOrder) - intToDoubleBias;
         return;
       }
@@ -672,7 +672,7 @@ LAB_000731d8:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x521]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x522]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x523]));
-LAB_0007320c:
+storeDomainVEnd:
         v[3] = domainV2;
         return;
       }
@@ -681,7 +681,7 @@ LAB_0007320c:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x6b6]) - DOUBLE_00108d70;
         vOrder = mapData[0x6b7];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -716,14 +716,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x6b9]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x6ba]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x6bb]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb2:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x3ea]) - DOUBLE_00108d70;
         vOrder = mapData[0x3eb];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -760,14 +760,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x3ed]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x3ee]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x3ef]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb3:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x722]) - DOUBLE_00108d70;
         vOrder = mapData[0x723];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -802,14 +802,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x725]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x726]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x727]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb4:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x78e]) - DOUBLE_00108d70;
         vOrder = mapData[0x78f];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -845,14 +845,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x791]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x792]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x793]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb5:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x85e]) - DOUBLE_00108d70;
         vOrder = mapData[0x85f];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -889,14 +889,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x861]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x862]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x863]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb6:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x992]) - DOUBLE_00108d70;
         vOrder = mapData[0x993];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -934,14 +934,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x995]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x996]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x997]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb7:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x11e]) - DOUBLE_00108d70;
         vOrder = mapData[0x11f];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -978,14 +978,14 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x121]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x122]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[0x123]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb8:
       if (query == 0xa01) {
         *v = (double)CONCAT44(0x43300000,mapData[0x252]) - DOUBLE_00108d70;
         vOrder = mapData[0x253];
-        goto LAB_000731d8;
+        goto storeVOrderAsDouble;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1023,7 +1023,7 @@ LAB_0007320c:
         v[1] = (double)GH_U2F((unsigned int)(mapData[0x255]));
         v[2] = (double)GH_U2F((unsigned int)(mapData[0x256]));
         domainV2 = (double)GH_U2F((unsigned int)(mapData[599]));
-        goto LAB_0007320c;
+        goto storeDomainVEnd;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1073,7 +1073,7 @@ void _glGetMapfv_Exec(glContext, target, query, v)
     case 0xd90:
       if (query == 0xa01) {
         order = mapData[0x70];
-LAB_0007384c:
+storeMapOrderAsFloat:
         *v = (float)((double)CONCAT44(0x43300000,order) - DOUBLE_00108d70);
         return;
       }
@@ -1099,7 +1099,7 @@ LAB_0007384c:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0x71]));
         domainU2 = GH_U2F((unsigned int)(mapData[0x72]));
-LAB_00073868:
+storeDomainUEnd:
         v[1] = domainU2;
         return;
       }
@@ -1107,7 +1107,7 @@ LAB_00073868:
     case 0xd91:
       if (query == 0xa01) {
         order = mapData[0x9c];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1129,13 +1129,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0x9d]));
         domainU2 = GH_U2F((unsigned int)(mapData[0x9e]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd92:
       if (query == 0xa01) {
         order = mapData[0x4e];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1158,13 +1158,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0x4f]));
         domainU2 = GH_U2F((unsigned int)(mapData[0x50]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd93:
       if (query == 0xa01) {
         order = mapData[0xaa];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1186,13 +1186,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0xab]));
         domainU2 = GH_U2F((unsigned int)(mapData[0xac]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd94:
       if (query == 0xa01) {
         order = mapData[0xb8];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1214,13 +1214,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0xb9]));
         domainU2 = GH_U2F((unsigned int)(mapData[0xba]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd95:
       if (query == 0xa01) {
         order = mapData[0xd0];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1243,13 +1243,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0xd1]));
         domainU2 = GH_U2F((unsigned int)(mapData[0xd2]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd96:
       if (query == 0xa01) {
         order = mapData[0xf2];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1273,13 +1273,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0xf3]));
         domainU2 = GH_U2F((unsigned int)(mapData[0xf4]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd97:
       if (query == 0xa01) {
         order = *mapData;
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1302,13 +1302,13 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[1]));
         domainU2 = GH_U2F((unsigned int)(mapData[2]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xd98:
       if (query == 0xa01) {
         order = mapData[0x22];
-        goto LAB_0007384c;
+        goto storeMapOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1332,14 +1332,14 @@ LAB_00073868:
       else if (query == 0xa02) {
         *v = GH_U2F((unsigned int)(mapData[0x23]));
         domainU2 = GH_U2F((unsigned int)(mapData[0x24]));
-        goto LAB_00073868;
+        goto storeDomainUEnd;
       }
       break;
     case 0xdb0:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x51e]) - DOUBLE_00108d70);
         vOrder = mapData[0x51f];
-LAB_0007413c:
+storeVOrderAsFloat:
         v[1] = (float)((double)CONCAT44(0x43300000,vOrder) - intToDoubleBias);
         return;
       }
@@ -1379,7 +1379,7 @@ LAB_0007413c:
         v[1] = GH_U2F((unsigned int)(mapData[0x521]));
         v[2] = GH_U2F((unsigned int)(mapData[0x522]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x523]));
-LAB_00074174:
+storeDomainVEnd:
         v[3] = domainV2;
         return;
       }
@@ -1388,7 +1388,7 @@ LAB_00074174:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x6b6]) - DOUBLE_00108d70);
         vOrder = mapData[0x6b7];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1423,14 +1423,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x6b9]));
         v[2] = GH_U2F((unsigned int)(mapData[0x6ba]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x6bb]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb2:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x3ea]) - DOUBLE_00108d70);
         vOrder = mapData[0x3eb];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1467,14 +1467,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x3ed]));
         v[2] = GH_U2F((unsigned int)(mapData[0x3ee]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x3ef]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb3:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x722]) - DOUBLE_00108d70);
         vOrder = mapData[0x723];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1509,14 +1509,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x725]));
         v[2] = GH_U2F((unsigned int)(mapData[0x726]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x727]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb4:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x78e]) - DOUBLE_00108d70);
         vOrder = mapData[0x78f];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1552,14 +1552,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x791]));
         v[2] = GH_U2F((unsigned int)(mapData[0x792]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x793]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb5:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x85e]) - DOUBLE_00108d70);
         vOrder = mapData[0x85f];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1596,14 +1596,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x861]));
         v[2] = GH_U2F((unsigned int)(mapData[0x862]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x863]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb6:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x992]) - DOUBLE_00108d70);
         vOrder = mapData[0x993];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1641,14 +1641,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x995]));
         v[2] = GH_U2F((unsigned int)(mapData[0x996]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x997]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb7:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x11e]) - DOUBLE_00108d70);
         vOrder = mapData[0x11f];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1685,14 +1685,14 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x121]));
         v[2] = GH_U2F((unsigned int)(mapData[0x122]));
         domainV2 = GH_U2F((unsigned int)(mapData[0x123]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
       break;
     case 0xdb8:
       if (query == 0xa01) {
         *v = (float)((double)CONCAT44(0x43300000,mapData[0x252]) - DOUBLE_00108d70);
         vOrder = mapData[0x253];
-        goto LAB_0007413c;
+        goto storeVOrderAsFloat;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1730,7 +1730,7 @@ LAB_00074174:
         v[1] = GH_U2F((unsigned int)(mapData[0x255]));
         v[2] = GH_U2F((unsigned int)(mapData[0x256]));
         domainV2 = GH_U2F((unsigned int)(mapData[599]));
-        goto LAB_00074174;
+        goto storeDomainVEnd;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1780,7 +1780,7 @@ void _glGetMapiv_Exec(glContext, target, query, v)
     case 0xd90:
       if (query == 0xa01) {
         order = mapData[0x70];
-LAB_00074a1c:
+storeMapOrderInt:
         *v = order;
         return;
       }
@@ -1806,7 +1806,7 @@ LAB_00074a1c:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0x71])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0x72]));
-LAB_00074a48:
+storeDomainUEndInt:
         v[1] = (int)(domainU2 + floatHalf);
         return;
       }
@@ -1814,7 +1814,7 @@ LAB_00074a48:
     case 0xd91:
       if (query == 0xa01) {
         order = mapData[0x9c];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1836,13 +1836,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0x9d])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0x9e]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd92:
       if (query == 0xa01) {
         order = mapData[0x4e];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1865,13 +1865,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0x4f])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0x50]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd93:
       if (query == 0xa01) {
         order = mapData[0xaa];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1893,13 +1893,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0xab])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0xac]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd94:
       if (query == 0xa01) {
         order = mapData[0xb8];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1921,13 +1921,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0xb9])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0xba]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd95:
       if (query == 0xa01) {
         order = mapData[0xd0];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1950,13 +1950,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0xd1])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0xd2]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd96:
       if (query == 0xa01) {
         order = mapData[0xf2];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -1980,13 +1980,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0xf3])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0xf4]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd97:
       if (query == 0xa01) {
         order = *mapData;
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2009,13 +2009,13 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[1])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[2]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xd98:
       if (query == 0xa01) {
         order = mapData[0x22];
-        goto LAB_00074a1c;
+        goto storeMapOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2039,14 +2039,14 @@ LAB_00074a48:
       else if (query == 0xa02) {
         *v = (int)(GH_U2F((unsigned int)(mapData[0x23])) + FLOAT_00108e90);
         domainU2 = GH_U2F((unsigned int)(mapData[0x24]));
-        goto LAB_00074a48;
+        goto storeDomainUEndInt;
       }
       break;
     case 0xdb0:
       if (query == 0xa01) {
         *v = mapData[0x51e];
         vOrder = mapData[0x51f];
-LAB_000755a4:
+storeVOrderInt:
         v[1] = vOrder;
         return;
       }
@@ -2087,7 +2087,7 @@ LAB_000755a4:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x521])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x522])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x523]));
-LAB_00075600:
+storeDomainVEndInt:
         v[3] = (int)(domainV2 + floatHalf);
         return;
       }
@@ -2096,7 +2096,7 @@ LAB_00075600:
       if (query == 0xa01) {
         *v = mapData[0x6b6];
         vOrder = mapData[0x6b7];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2132,14 +2132,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x6b9])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x6ba])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x6bb]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb2:
       if (query == 0xa01) {
         *v = mapData[0x3ea];
         vOrder = mapData[0x3eb];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2177,14 +2177,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x3ed])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x3ee])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x3ef]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb3:
       if (query == 0xa01) {
         *v = mapData[0x722];
         vOrder = mapData[0x723];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2220,14 +2220,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x725])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x726])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x727]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb4:
       if (query == 0xa01) {
         *v = mapData[0x78e];
         vOrder = mapData[0x78f];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2264,14 +2264,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x791])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x792])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x793]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb5:
       if (query == 0xa01) {
         *v = mapData[0x85e];
         vOrder = mapData[0x85f];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2309,14 +2309,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x861])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x862])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x863]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb6:
       if (query == 0xa01) {
         *v = mapData[0x992];
         vOrder = mapData[0x993];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2355,14 +2355,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x995])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x996])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x997]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb7:
       if (query == 0xa01) {
         *v = mapData[0x11e];
         vOrder = mapData[0x11f];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2400,14 +2400,14 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x121])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x122])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[0x123]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
       break;
     case 0xdb8:
       if (query == 0xa01) {
         *v = mapData[0x252];
         vOrder = mapData[0x253];
-        goto LAB_000755a4;
+        goto storeVOrderInt;
       }
       if (query < 0xa02) {
         if (query == 0xa00) {
@@ -2446,7 +2446,7 @@ LAB_00075600:
         v[1] = (int)(GH_U2F((unsigned int)(mapData[0x255])) + floatHalf);
         v[2] = (int)(GH_U2F((unsigned int)(mapData[0x256])) + floatHalf);
         domainV2 = GH_U2F((unsigned int)(mapData[599]));
-        goto LAB_00075600;
+        goto storeDomainVEndInt;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -2691,17 +2691,17 @@ void _glMapGrid2f_Comp(int glContext,uint un,undefined4 u1Shadow,undefined4 u2Sh
         listRecord[7] = (uint)GH_F2U((float)((v2 - v1) /
                           (float)((double)CONCAT44(0x43300000,vn ^ 0x80000000) - intToDoubleBias)));
       }
-      goto LAB_00075b4c;
+      goto returnFromMapGrid2f;
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00075b4c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapGrid2f;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00075b4c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapGrid2f;
     glErrorCode = 0x502;
   }
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00075b4c:
+returnFromMapGrid2f:
   return;
 }
 
@@ -2780,17 +2780,17 @@ void _glMapGrid2d_Comp(int glContext,uint un,undefined4 u1ShadowHi,undefined4 u1
         listRecord[7] = (uint)GH_F2U((float)((v2 - v1) /
                                  ((double)CONCAT44(0x43300000,vn ^ 0x80000000) - intToDoubleBias)));
       }
-      goto LAB_00075d9c;
+      goto returnFromMapGrid2d;
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00075d9c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapGrid2d;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00075d9c;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnFromMapGrid2d;
     glErrorCode = 0x502;
   }
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00075d9c:
+returnFromMapGrid2d:
   return;
 }
 
@@ -2978,30 +2978,30 @@ void _glStencilMaskSeparate_Exec(glContext, face, mask)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000761a0;
+    goto storeGlErrorAndReturn;
   }
   if (face == 0x405) {
     *(undefined4 *)(glContext + 0x319c) = mask;
-    goto LAB_000761a8;
+    goto markStencilMaskDirty;
   }
   if (face < 0x406) {
     if (face == 0x404) {
-LAB_00076188:
+storeFrontStencilMask:
       *(undefined4 *)(glContext + 0x3198) = mask;
-LAB_000761a8:
+markStencilMaskDirty:
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x100000;
       return;
     }
   }
   else if (face == 0x408) {
     *(undefined4 *)(glContext + 0x319c) = mask;
-    goto LAB_00076188;
+    goto storeFrontStencilMask;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_000761a0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -3096,7 +3096,7 @@ void _glMateriali_Exec(int glContext,uint face,int pname,uint param,double forwa
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_000764bc;
+      goto storeGlErrorAndReturn;
     }
     if (face == 0x405) {
       ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,param ^ 0x80000000) -
@@ -3120,7 +3120,7 @@ void _glMateriali_Exec(int glContext,uint face,int pname,uint param,double forwa
     return;
   }
   glErrorCode = 0x500;
-LAB_000764bc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -3178,7 +3178,7 @@ int _glMaterialiv_Comp(glContext, face, pname, params)
         else {
           ambientOrSpecularEnum = ((unsigned char *)0x00001200);
         }
-        if (pname != ambientOrSpecularEnum) goto LAB_00076644;
+        if (pname != ambientOrSpecularEnum) goto errorInvalidEnumPname;
       }
     }
     else if (pname != (undefined *)0x1602) {
@@ -3196,7 +3196,7 @@ int _glMaterialiv_Comp(glContext, face, pname, params)
         listRecord[4] = params[2];
         return listRecord;
       }
-LAB_00076644:
+errorInvalidEnumPname:
       if (*(int *)(glContext + 0x7574) != 0) {
         return listRecord;
       }
@@ -3248,17 +3248,17 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
       _gleLightMaterialRGBAChange_B_E(glContext,&materialRed);
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
         _gleLightMaterialRGBAChange_F_E(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
       _gleLightMaterialRGBAChange_FB_E(glContext,&materialRed);
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1601) {
@@ -3275,17 +3275,17 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
         _gleLightMaterialRGBAChange_B_D(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
           _gleLightMaterialRGBAChange_F_D(glContext,&materialRed);
-          goto LAB_00076dd8;
+          goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
         _gleLightMaterialRGBAChange_FB_D(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
     }
     else if (((unsigned char *)0x00001201) < pname) {
@@ -3302,17 +3302,17 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
                    FLOAT_00108e68 + FLOAT_00108e6c;
         if (face == 0x405) {
           _gleLightMaterialRGBAChange_B_S(glContext,&materialRed);
-          goto LAB_00076dd8;
+          goto notifyMaterialChanged;
         }
         if (face < 0x406) {
           if (face == 0x404) {
             _gleLightMaterialRGBAChange_F_S(glContext,&materialRed);
-            goto LAB_00076dd8;
+            goto notifyMaterialChanged;
           }
         }
         else if (face == 0x408) {
           _gleLightMaterialRGBAChange_FB_S(glContext,&materialRed);
-          goto LAB_00076dd8;
+          goto notifyMaterialChanged;
         }
       }
     }
@@ -3329,17 +3329,17 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
         _gleLightMaterialRGBAChange_B_A(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
           _gleLightMaterialRGBAChange_F_A(glContext,&materialRed);
-          goto LAB_00076dd8;
+          goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
         _gleLightMaterialRGBAChange_FB_A(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
     }
   }
@@ -3356,17 +3356,17 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
       _gleLightMaterialRGBAChange_B_AD(glContext,&materialRed);
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
         _gleLightMaterialRGBAChange_F_AD(glContext,&materialRed);
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
       _gleLightMaterialRGBAChange_FB_AD(glContext,&materialRed);
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1602) {
@@ -3376,13 +3376,13 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00076dd0;
+      goto storeGlErrorAndReturn;
     }
     if (face == 0x405) {
       intToDoubleLow = intToDoubleLow ^ 0x80000000;
       intToDoubleHigh = 0x43300000;
       ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
@@ -3390,14 +3390,14 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
         intToDoubleHigh = 0x43300000;
         ((void (*)())_gleLightMaterialShineChange_F)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58)
                   );
-        goto LAB_00076dd8;
+        goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
       intToDoubleLow = intToDoubleLow ^ 0x80000000;
       intToDoubleHigh = 0x43300000;
       ((void (*)())_gleLightMaterialShineChange_FB)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
-      goto LAB_00076dd8;
+      goto notifyMaterialChanged;
     }
   }
   else if (pname == (undefined *)0x1603) {
@@ -3409,7 +3409,7 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
     if (face == 0x405) {
       lastFaceIndex = 1;
       firstFaceIndex = 1;
-LAB_00076d88:
+storeAmbientDiffuseIndexes:
       if (firstFaceIndex <= lastFaceIndex) {
         remaining = (lastFaceIndex + 1) - firstFaceIndex;
         faceMaterialEntry = firstFaceIndex * 0x10 + glContext;
@@ -3421,7 +3421,7 @@ LAB_00076d88:
           remaining = remaining + -1;
         } while (remaining != 0);
       }
-LAB_00076dd8:
+notifyMaterialChanged:
       if (((*(char *)(glContext + 0x4df8) != '\0') && (pname != (undefined *)0x1601)) &&
          (pname != (undefined *)0x1603)) {
         (**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
@@ -3432,20 +3432,20 @@ LAB_00076dd8:
       if (face == 0x404) {
         lastFaceIndex = 0;
         firstFaceIndex = 0;
-        goto LAB_00076d88;
+        goto storeAmbientDiffuseIndexes;
       }
     }
     else if (face == 0x408) {
       firstFaceIndex = 0;
       lastFaceIndex = 1;
-      goto LAB_00076d88;
+      goto storeAmbientDiffuseIndexes;
     }
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_00076dd0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -3489,7 +3489,7 @@ void _glGetMaterialfv_Exec(glContext, face, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00077094;
+    goto storeGlErrorAndReturn;
   }
   if ((*(char *)(glContext + 0x30ab) != '\0') && (*(char *)(glContext + 0x4df8) == '\0')) {
     (**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
@@ -3497,14 +3497,14 @@ void _glGetMaterialfv_Exec(glContext, face, pname, params)
   channelScale = DOUBLE_00108d98;
   if (face == 0x404) {
     faceIndexThenMaterialSlotBase = 0;
-LAB_00076ef4:
+queryMaterialByPname:
     if (pname == ((unsigned char *)0x00001202)) {
       faceIndexThenMaterialSlotBase = faceIndexThenMaterialSlotBase * 4 + glContext;
       *params = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x20);
       params[1] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x24);
       params[2] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x28);
       materialFourthComponent = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x2c);
-      goto LAB_0007701c;
+      goto storeFourthComponent;
     }
     if (((unsigned char *)0x00001202) < pname) {
       if (pname == (undefined *)0x1601) {
@@ -3518,7 +3518,7 @@ LAB_00076ef4:
           params[1] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x34);
           params[2] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x38);
           materialFourthComponent = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x3c);
-          goto LAB_0007701c;
+          goto storeFourthComponent;
         }
       }
       else if (pname == (undefined *)0x1603) {
@@ -3536,7 +3536,7 @@ LAB_00076ef4:
         params[1] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 4);
         params[2] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 8);
         materialFourthComponent = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0xc);
-LAB_0007701c:
+storeFourthComponent:
         params[3] = materialFourthComponent;
         return;
       }
@@ -3546,19 +3546,19 @@ LAB_0007701c:
         params[1] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x14);
         params[2] = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x18);
         materialFourthComponent = *(float *)(*(int *)(faceIndexThenMaterialSlotBase + 0x4dd0) + 0x1c);
-        goto LAB_0007701c;
+        goto storeFourthComponent;
       }
     }
   }
   else if (face == 0x405) {
     faceIndexThenMaterialSlotBase = 1;
-    goto LAB_00076ef4;
+    goto queryMaterialByPname;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_00077094:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -3585,11 +3585,11 @@ void _glGetMaterialiv_Exec(glContext, face, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00077110;
+    goto storeGlErrorAndReturn;
   }
   if (face == 0x404) {
     faceIndexThenMaterialTableBaseThenColorIndexRecord = 0;
-LAB_00077118:
+queryMaterialByPname:
     if (pname == ((unsigned char *)0x00001202)) {
       faceIndexThenMaterialTableBaseThenColorIndexRecord = faceIndexThenMaterialTableBaseThenColorIndexRecord * 4 + glContext;
       *params = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x20) * FLOAT_00108e94 - FLOAT_00108e90
@@ -3597,7 +3597,7 @@ LAB_00077118:
       params[1] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x24) * float2147483520 - floatHalf);
       params[2] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x28) * float2147483520 - floatHalf);
       materialAlpha = *(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x2c);
-      goto LAB_00077254;
+      goto storeAlphaAsInt;
     }
     if (((unsigned char *)0x00001202) < pname) {
       if (pname == (undefined *)0x1601) {
@@ -3613,7 +3613,7 @@ LAB_00077118:
           params[1] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x34) * float2147483520 - floatHalf);
           params[2] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x38) * float2147483520 - floatHalf);
           materialAlpha = *(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x3c);
-          goto LAB_00077254;
+          goto storeAlphaAsInt;
         }
       }
       else if (pname == (undefined *)0x1603) {
@@ -3631,7 +3631,7 @@ LAB_00077118:
         params[1] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 4) * float2147483520 - floatHalf);
         params[2] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 8) * float2147483520 - floatHalf);
         materialAlpha = *(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0xc);
-LAB_00077254:
+storeAlphaAsInt:
         params[3] = (int)(materialAlpha * float2147483520 - floatHalf);
         return;
       }
@@ -3642,19 +3642,19 @@ LAB_00077254:
         params[1] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x14) * float2147483520 - floatHalf);
         params[2] = (int)(*(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x18) * float2147483520 - floatHalf);
         materialAlpha = *(float *)(*(int *)(faceIndexThenMaterialTableBaseThenColorIndexRecord + 0x4dd0) + 0x1c);
-        goto LAB_00077254;
+        goto storeAlphaAsInt;
       }
     }
   }
   else if (face == 0x405) {
     faceIndexThenMaterialTableBaseThenColorIndexRecord = 1;
-    goto LAB_00077118;
+    goto queryMaterialByPname;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_00077110:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }

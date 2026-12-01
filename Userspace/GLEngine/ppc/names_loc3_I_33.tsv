@@ -33,7 +33,7 @@ use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed output
 use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed outputs, extended by 0x200 when a texture coordinate generator is active	^\s*uVar6\ =\ uVar13\ \&\ 0xff;$	+1
 use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed outputs, extended by 0x200 when a texture coordinate generator is active	^\s*if\ \(\(\*\(short\ \*\)\(param_1\ \+\ 0x3166\)\ ==\ \-0x7baf\)\ \|\|\ \(\(uVar13\ \&\ 0x400\)\ !=\ 0\)\)\ \{$	+1
 use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed outputs, extended by 0x200 when a texture coordinate generator is active	^\s*if\ \(\(\(uVar13\ \&\ 0x200\)\ !=\ 0\)\ \|\|\ \(\*\(char\ \*\)\(param_1\ \+\ 0x4fea\)\ !=\ '\\0'\)\)\ \{$	+1
-use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed outputs, extended by 0x200 when a texture coordinate generator is active	^\s*if\ \(\(uVar13\ \&\ 0x200\)\ ==\ 0\)\ goto\ LAB_00039e14;$	+1
+use	_gleSetFuncOutputDesc	uVar13	programNeeds	INFERRED	copy of the needed outputs, extended by 0x200 when a texture coordinate generator is active	^\s*if\ \(\(uVar13\ \&\ 0x200\)\ ==\ 0\)\ goto\ finishOutputDescriptor;$	+1
 use	_gleSetFuncOutputDesc	uVar12	needBitIndex	INFERRED	bit position in neededOutputs while counting the needed outputs	^\s*uVar12\ =\ 0;$	+1
 use	_gleSetFuncOutputDesc	uVar12	needBitIndex	INFERRED	bit position in neededOutputs while counting the needed outputs	^\s*uVar3\ =\ uVar6\ >>\ \(uVar12\ \&\ 0x3f\);$	+1
 use	_gleSetFuncOutputDesc	uVar12	needBitIndex	INFERRED	bit position in neededOutputs while counting the needed outputs	^\s*lVar15\ =\ \(\(longlong\ \(\*\)\(\)\)___ashldi3\)\(0,0x1000000,uVar12\);$	+1

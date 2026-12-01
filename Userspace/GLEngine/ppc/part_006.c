@@ -566,15 +566,15 @@ void _gleOptimizeDisplayList(glContext, list)
                 *(uint *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1];
                 hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
               }
-LAB_0003d534:
+checkCommandEntryVariableLength:
               if (commandEntry != 0) {
                 isVariableLengthCommand = *(undefined **)(commandEntry + 4) == PTR__glWeightARB_ListExec_0011214c;
-LAB_0003d5ac:
-                if (isVariableLengthCommand) goto LAB_0003d5b0;
+testVariableLengthCommand:
+                if (isVariableLengthCommand) goto advanceByVariableLength;
               }
-LAB_0003d5c4:
+advanceByFixedCommandSize:
               commandCursor = (uint *)((int)commandCursor + *(int *)(loopIndex * 4 + commandSizeTable));
-              goto LAB_0003d5cc;
+              goto nextCommandInList;
             }
             isTriangles = primitiveMode == 4;
             crField2PrimitiveModeCompare = ((int)primitiveMode < 4) << 3 | (4 < (int)primitiveMode) << 2 | isTriangles << 1 | in_xer_so & 1;
@@ -584,22 +584,22 @@ LAB_0003d5c4:
               vertexCountNotMultiple = false;
               nextCommandIndex = loopIndex + endCommandIndex + 1;
               if (isTriangles) {
-                if (vertexCount == ((int)vertexCount / 3) * 3) goto LAB_0003b1c4;
-LAB_0003b1c0:
+                if (vertexCount == ((int)vertexCount / 3) * 3) goto scanFollowingCommandsForBatch;
+markVertexCountNotMultiple:
                 vertexCountNotMultiple = true;
               }
               else if (primitiveMode < 5) {
                 if (primitiveMode == 1) {
                   vertexCountRemainderThenBatchVertexCount = vertexCount & 1;
-LAB_0003b1bc:
-                  if (vertexCountRemainderThenBatchVertexCount != 0) goto LAB_0003b1c0;
+testVertexCountRemainder:
+                  if (vertexCountRemainderThenBatchVertexCount != 0) goto markVertexCountNotMultiple;
                 }
               }
               else if (primitiveMode == 7) {
                 vertexCountRemainderThenBatchVertexCount = vertexCount & 3;
-                goto LAB_0003b1bc;
+                goto testVertexCountRemainder;
               }
-LAB_0003b1c4:
+scanFollowingCommandsForBatch:
               incomingCr4 = vertexCountNotMultiple << 2 | !vertexCountNotMultiple << 1 | in_xer_so & 1;
               if ((!vertexCountNotMultiple) && (nextCommandIndex < commandCount)) {
                 do {
@@ -611,7 +611,7 @@ LAB_0003b1c4:
                   }
                   scanEntry = *(uint **)((*scanCommandPtr & 0x7c) + _gleDisplayListFunctionHash);
                   if (scanEntry == (uint *)0x0) {
-LAB_0003b2e8:
+markBatchNotMergeable:
                     incomingCr4 = in_xer_so & 1 | 4;
                   }
                   else {
@@ -625,10 +625,10 @@ LAB_0003b2e8:
                         nextFormatWord4ThenMultiTexCoordS = vertexCountRemainderThenBatchVertexCount, nextFormatWord5ThenMultiTexCoordT = vertexCountRemainderThenBatchVertexCount, nextFormatWord6ThenMultiTexCoordR = vertexCountRemainderThenBatchVertexCount, nextFormatWord7ThenMultiTexCoordQ = vertexCountRemainderThenBatchVertexCount,
                         nextFormatWord8 = vertexCountRemainderThenBatchVertexCount, nextFormatWord9 = vertexCountRemainderThenBatchVertexCount, nextFormatWord10 = vertexCountRemainderThenBatchVertexCount,
                         vertexCountRemainderThenBatchVertexCount = ((int (*)())_EstablishVertexFormat)(&nextFormatWord0ThenTexCoordS,scanCommandPtr,commandCount,loopIndex + endCommandIndex + 1,commandSizeTable,
-                                           &endCommandIndex,&scanCommandPtr), vertexCountRemainderThenBatchVertexCount == 0)))) goto LAB_0003b2e8;
+                                           &endCommandIndex,&scanCommandPtr), vertexCountRemainderThenBatchVertexCount == 0)))) goto markBatchNotMergeable;
                     if (isTriangles) {
                       if (vertexCountRemainderThenBatchVertexCount != (vertexCountRemainderThenBatchVertexCount / 3) * 3) {
-LAB_0003b350:
+markBatchVertexCountInvalid:
                         incomingCr4 = in_xer_so & 1 | 4;
                       }
                     }
@@ -637,7 +637,7 @@ LAB_0003b350:
                         incomingCr4 = in_xer_so & 1 | 4;
                       }
                     }
-                    else if ((primitiveMode == 7) && ((vertexCountRemainderThenBatchVertexCount & 3) != 0)) goto LAB_0003b350;
+                    else if ((primitiveMode == 7) && ((vertexCountRemainderThenBatchVertexCount & 3) != 0)) goto markBatchVertexCountInvalid;
                     if (!(bool)(incomingCr4 >> 1 & 1)) break;
                     formatCompareCursor = &vertexFormatWord0;
                     while( true ) {
@@ -646,7 +646,7 @@ LAB_0003b350:
                       }
                       formatCompareCursor = (undefined4 *)((int)formatCompareCursor + 1);
                       if (attribSizes + 3 < formatCompareCursor) break;
-                      if (!(bool)(incomingCr4 >> 1 & 1)) goto LAB_0003b3b0;
+                      if (!(bool)(incomingCr4 >> 1 & 1)) goto initVertexFormatLayout;
                     }
                     if (!(bool)(incomingCr4 >> 1 & 1)) break;
                     vertexCount = vertexCount + vertexCountRemainderThenBatchVertexCount;
@@ -656,7 +656,7 @@ LAB_0003b350:
                 } while( true );
               }
             }
-LAB_0003b3b0:
+initVertexFormatLayout:
             _memset(&positionOffset,0,0x80);
             hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x1e;
             cursor = &vertexFormatWord1;
@@ -785,7 +785,7 @@ LAB_0003b3b0:
                       if (0xb < (*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0))) {
                         *(undefined4 *)(vertexRecord + positionOffset + 8) = 0;
                       }
-LAB_0003b7c0:
+fillDefaultWComponent:
                       if (0xf < (*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0))) {
                         *(undefined4 *)(vertexRecord + positionOffset + 0xc) = 0x3f800000;
                       }
@@ -797,7 +797,7 @@ LAB_0003b7c0:
                         *(uint *)(vertexRecord + positionOffset) = *operands;
                         *(uint *)(vertexRecord + positionOffset + 4) = rawOperandWordA;
                         *(uint *)(vertexRecord + positionOffset + 8) = rawOperandWordC;
-                        goto LAB_0003b7c0;
+                        goto fillDefaultWComponent;
                       }
                       rawOperandWordC = commandCursor[4];
                       rawOperandWordA = commandCursor[2];
@@ -811,7 +811,7 @@ LAB_0003b7c0:
                     incomingCr4 = ((int)nextVertexIndex < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndex) << 2 |
                                 (nextVertexIndex == vertexCountRemainderThenBatchVertexCount) << 1 | in_xer_so & 1;
                     if ((int)nextVertexIndex >= (int)vertexCountRemainderThenBatchVertexCount) goto switchD_0003b6b4_caseD_0;
-                    goto LAB_0003d09c;
+                    goto copyVertexRecordToOutput;
                   case 5:
                     rawOperandWordD = commandCursor[3];
                     rawOperandWordC = commandCursor[2];
@@ -833,7 +833,7 @@ LAB_0003b7c0:
                     goto switchD_0003b6b4_caseD_0;
                   case 7:
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[0];
-                    goto LAB_0003d134;
+                    goto copyFourRawOperandWords;
                   case 8:
                   case 9:
                   case 10:
@@ -951,7 +951,7 @@ LAB_0003b7c0:
                                    DOUBLE_00108d58);
                     attrib1svX = convertedAttribYOrSingleX;
                     if (attribBytes == '\x04') {
-LAB_0003ccbc:
+storeAttribSingleComponent:
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     }
                     else {
@@ -993,7 +993,7 @@ LAB_0003ccbc:
                           *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                         }
                         else {
-                          if (attribBytes != '\x10') goto LAB_0003cf8c;
+                          if (attribBytes != '\x10') goto testAttribIndexAfterFloatAttrib;
                           *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                           *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = 0x3f800000;
                         }
@@ -1001,7 +1001,7 @@ LAB_0003ccbc:
                       }
                       *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = 0;
                     }
-                    goto LAB_0003cf8c;
+                    goto testAttribIndexAfterFloatAttrib;
                   case 0x12:
                     attrib2fvW = 0x3f800000;
                     attrib2fvX = 0;
@@ -1029,15 +1029,15 @@ LAB_0003ccbc:
                             *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                             *(undefined4 *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                           }
-                          goto LAB_0003ce40;
+                          goto testAttribIndexAfterIntegerAttrib;
                         }
                         *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2fvX;
                         *(undefined4 *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                       }
-LAB_0003bcd0:
+storeAttribSecondComponent:
                       *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                     }
-                    goto LAB_0003ce40;
+                    goto testAttribIndexAfterIntegerAttrib;
                   case 0x13:
                     attrib2svX = 0.0;
                     attrib2svY = 0.0;
@@ -1054,7 +1054,7 @@ LAB_0003bcd0:
                     intToDoubleLow = (int)*(short *)((int)commandCursor + 10) ^ 0x80000000;
                     attrib2svY = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
                     if (attribBytes == '\x04') {
-LAB_0003c004:
+storeAttribXForFourBytes:
                       intToDoubleHigh = 0x43300000;
                       *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                     }
@@ -1070,14 +1070,14 @@ LAB_0003c004:
                             *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib2svY;
                             *(undefined4 *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                           }
-                          goto LAB_0003cf8c;
+                          goto testAttribIndexAfterFloatAttrib;
                         }
                         *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                         *(undefined4 *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = 0;
                       }
                       *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = attrib2svY;
                     }
-                    goto LAB_0003cf8c;
+                    goto testAttribIndexAfterFloatAttrib;
                   case 0x14:
                     attrib2dvW = 0x3f800000;
                     attrib2dvX = 0.0;
@@ -1103,14 +1103,14 @@ LAB_0003c004:
                             *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = attrib2dvY;
                             *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                           }
-                          goto LAB_0003cf8c;
+                          goto testAttribIndexAfterFloatAttrib;
                         }
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
                         *(undefined4 *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = 0;
                       }
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = attrib2dvY;
                     }
-                    goto LAB_0003cf8c;
+                    goto testAttribIndexAfterFloatAttrib;
                   case 0x15:
                     attrib3fvZ = 0.0;
                     attrib3fvY = 0.0;
@@ -1129,24 +1129,24 @@ LAB_0003c004:
                       *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
                     }
                     else if (attribBytes == '\b') {
-LAB_0003c01c:
+storeAttribXYForEightBytes:
                       *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
-LAB_0003cf38:
+storeAttribYAtOffset4:
                       *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
                     }
                     else {
-                      if (attribBytes == '\f') goto LAB_0003c038;
+                      if (attribBytes == '\f') goto storeAttribXYZForTwelveBytes;
 joined_r0x0003c044:
                       if (attribBytes == '\x10') {
                         convertedAttribWOrZ = 1.0;
                         *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
-LAB_0003cf80:
+storeAttribWZYForSixteenBytes:
                         *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = convertedAttribWOrZ;
                         *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
                         *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = convertedAttribZOrShortY;
                       }
                     }
-                    goto LAB_0003cf8c;
+                    goto testAttribIndexAfterFloatAttrib;
                   case 0x16:
                     attrib3svZ = 0.0;
                     attrib3svX = 0.0;
@@ -1170,15 +1170,15 @@ LAB_0003cf80:
                                                      (int)*(short *)(commandCursor + 3) ^ 0x80000000U) -
                                    DOUBLE_00108d58);
                     attrib3svZ = convertedAttribZOrShortY;
-                    if (attribBytes == '\x04') goto LAB_0003c004;
-                    if (attribBytes == '\b') goto LAB_0003c01c;
+                    if (attribBytes == '\x04') goto storeAttribXForFourBytes;
+                    if (attribBytes == '\b') goto storeAttribXYForEightBytes;
                     if (attribBytes != '\f') goto joined_r0x0003c044;
-LAB_0003c038:
+storeAttribXYZForTwelveBytes:
                     *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = convertedAttribXOrW;
-LAB_0003cf58:
+storeAttribZYAtOffsets:
                     *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = convertedAttribZOrShortY;
                     *(float *)(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = convertedAttribYOrSingleX;
-                    goto LAB_0003cf8c;
+                    goto testAttribIndexAfterFloatAttrib;
                   case 0x17:
                     attrib3dvZ = 0.0;
                     attrib3dvX = 0.0;
@@ -1195,22 +1195,22 @@ LAB_0003cf58:
                     convertedAttribWOrZ = (float)*(double *)(commandCursor + 6);
                     attrib3dvZ = convertedAttribWOrZ;
                     if (attribBytes == '\x04') {
-LAB_0003d00c:
+storeAttrib3XForFourBytes:
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
                     }
                     else if (attribBytes == '\b') {
-LAB_0003d024:
+storeAttrib3XYForEightBytes:
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
-LAB_0003d028:
+storeAttrib3SecondComponent:
                       *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     }
                     else {
-                      if (attribBytes == '\f') goto LAB_0003d044;
+                      if (attribBytes == '\f') goto storeAttrib3XYZForTwelveBytes;
                       if (attribBytes == '\x10') {
                         convertedAttribXOrW = 1.0;
-LAB_0003d06c:
+storeAttrib3ForSixteenBytes:
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
-LAB_0003d070:
+storeAttrib3RemainingComponents:
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 0xc) = convertedAttribXOrW;
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
@@ -1237,9 +1237,9 @@ LAB_0003d070:
                     uintToFloatScratch = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 0xb) | 0x4b000000)));
                     convertedAttribXOrW = uintToFloatScratch - 8388608.0;
                     attrib4ubvW = convertedAttribXOrW;
-                    if (attribBytes == '\x04') goto LAB_0003c8b8;
+                    if (attribBytes == '\x04') goto convertUshortAttribForFourBytes;
                     if (attribBytes == '\b') {
-LAB_0003c9f0:
+convertUintAttribForEightBytes:
                       uintToFloatMagicB = 0x4b000000;
                       uintToFloatMagicA = 0x4b000000;
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
@@ -1247,7 +1247,7 @@ LAB_0003c9f0:
                     }
                     else {
                       if (attribBytes != '\f') goto joined_r0x0003ca24;
-LAB_0003ca10:
+convertUintAttribForTwelveBytes:
                       uintToFloatMagicB = 0x4b000000;
                       uintToFloatMagicA = 0x4b000000;
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
@@ -1277,11 +1277,11 @@ LAB_0003ca10:
                     uintToFloatScratch = GH_U2F((unsigned int)((*(byte *)((int)commandCursor + 0xb) | 0x4b000000)));
                     convertedAttribXOrW = (uintToFloatScratch - 8388608.0) * FLOAT_00108e78;
                     attrib4NubvW = convertedAttribXOrW;
-                    if (attribBytes == '\x04') goto LAB_0003c9d8;
+                    if (attribBytes == '\x04') goto convertNormalizedUshortAttribForFourBytes;
 joined_r0x0003c9e4:
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
-                    if (attribBytes == '\b') goto LAB_0003c9f0;
-                    if (attribBytes == '\f') goto LAB_0003ca10;
+                    if (attribBytes == '\b') goto convertUintAttribForEightBytes;
+                    if (attribBytes == '\f') goto convertUintAttribForTwelveBytes;
 joined_r0x0003ca24:
                     uintToFloatMagicB = 0x4b000000;
                     uintToFloatMagicA = 0x4b000000;
@@ -1317,9 +1317,9 @@ joined_r0x0003ca24:
                     convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,commandCursor[5] ^ 0x80000000) -
                                     DOUBLE_00108d58);
                     attrib4ivW = convertedAttribWOrZ;
-                    if (attribBytes == '\x04') goto LAB_0003cdd0;
-                    if (attribBytes == '\b') goto LAB_0003cde8;
-                    if (attribBytes == '\f') goto LAB_0003ce08;
+                    if (attribBytes == '\x04') goto convertShortAttribForFourBytes;
+                    if (attribBytes == '\b') goto convertShortAttribForEightBytes;
+                    if (attribBytes == '\f') goto convertShortAttribForTwelveBytes;
                     goto joined_r0x0003ce1c;
                   case 0x1b:
                     attrib4NivZ = 0.0;
@@ -1347,7 +1347,7 @@ joined_r0x0003ca24:
                       if (attribBytes == '\b') {
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
                         convertedAttribYOrSingleX = attrib4NivY;
-                        goto LAB_0003bcd0;
+                        goto storeAttribSecondComponent;
                       }
                       if (attribBytes == '\f') {
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NivX;
@@ -1361,7 +1361,7 @@ joined_r0x0003ca24:
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = attrib4NivZ;
                       }
                     }
-                    goto LAB_0003ce40;
+                    goto testAttribIndexAfterIntegerAttrib;
                   case 0x1c:
                     attrib4bvZ = 0.0;
                     attrib4bvX = 0.0;
@@ -1386,7 +1386,7 @@ joined_r0x0003ca24:
                     intToDoubleLow = (int)*(char *)((int)commandCursor + 0xb) ^ 0x80000000;
                     convertedAttribWOrZ = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58);
                     attrib4bvW = convertedAttribWOrZ;
-                    if (attribBytes == '\x04') goto LAB_0003cdd0;
+                    if (attribBytes == '\x04') goto convertShortAttribForFourBytes;
                     goto joined_r0x0003cddc;
                   case 0x1d:
                     attrib4NbvZ = 0.0;
@@ -1420,15 +1420,15 @@ joined_r0x0003ca24:
                     else {
                       if (attribBytes == '\b') {
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
-                        goto LAB_0003d028;
+                        goto storeAttrib3SecondComponent;
                       }
                       if (attribBytes == '\f') {
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
-                        goto LAB_0003d048;
+                        goto storeAttrib3ZYAtOffsets;
                       }
                       if (attribBytes == '\x10') {
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib4NbvX;
-                        goto LAB_0003d070;
+                        goto storeAttrib3RemainingComponents;
                       }
                     }
                     break;
@@ -1452,7 +1452,7 @@ joined_r0x0003ca24:
                     convertedAttribXOrW = uintToFloatScratch - 8388608.0;
                     attrib4usvW = convertedAttribXOrW;
                     if (attribBytes != '\x04') goto joined_r0x0003c9e4;
-LAB_0003c8b8:
+convertUshortAttribForFourBytes:
                     uintToFloatMagicB = 0x4b000000;
                     uintToFloatMagicA = 0x4b000000;
                     *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
@@ -1480,7 +1480,7 @@ LAB_0003c8b8:
                     attrib4NusvW = (uintToFloatScratch - 8388608.0) * FLOAT_00108e74;
                     convertedAttribXOrW = attrib4NusvW;
                     if (attribBytes != '\x04') goto joined_r0x0003c9e4;
-LAB_0003c9d8:
+convertNormalizedUshortAttribForFourBytes:
                     uintToFloatMagicB = 0x4b000000;
                     uintToFloatMagicA = 0x4b000000;
                     *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
@@ -1528,7 +1528,7 @@ LAB_0003c9d8:
                     attrib4NuivW = convertedAttribWOrZ;
                     if (attribBytes != '\x04') goto joined_r0x0003cddc;
                     *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
-                    goto LAB_0003ce40;
+                    goto testAttribIndexAfterIntegerAttrib;
                   case 0x22:
                     attrib4fvZ = 0.0;
                     attrib4fvW = 1.0;
@@ -1545,11 +1545,11 @@ LAB_0003c9d8:
                     convertedAttribXOrW = GH_U2F((unsigned int)(commandCursor[5]));
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4fvW = convertedAttribXOrW;
-                    if (attribBytes == '\x04') goto LAB_0003ccbc;
-                    if (attribBytes == '\b') goto LAB_0003d024;
-                    if (attribBytes == '\f') goto LAB_0003d044;
+                    if (attribBytes == '\x04') goto storeAttribSingleComponent;
+                    if (attribBytes == '\b') goto storeAttrib3XYForEightBytes;
+                    if (attribBytes == '\f') goto storeAttrib3XYZForTwelveBytes;
 joined_r0x0003d058:
-                    if (attribBytes == '\x10') goto LAB_0003d06c;
+                    if (attribBytes == '\x10') goto storeAttrib3ForSixteenBytes;
                     break;
                   case 0x23:
                     attrib4svZ = 0.0;
@@ -1577,7 +1577,7 @@ joined_r0x0003d058:
                     attrib4svW = convertedAttribWOrZ;
 joined_r0x0003cdcc:
                     if (attribBytes == '\x04') {
-LAB_0003cdd0:
+convertShortAttribForFourBytes:
                       intToDoubleHigh = 0x43300000;
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
                     }
@@ -1585,13 +1585,13 @@ LAB_0003cdd0:
 joined_r0x0003cddc:
                       attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                       if (attribBytes == '\b') {
-LAB_0003cde8:
+convertShortAttribForEightBytes:
                         intToDoubleHigh = 0x43300000;
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribYOrSingleX;
                       }
                       else if (attribBytes == '\f') {
-LAB_0003ce08:
+convertShortAttribForTwelveBytes:
                         intToDoubleHigh = 0x43300000;
                         *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribXOrW;
                         *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribZOrShortY;
@@ -1609,9 +1609,9 @@ joined_r0x0003ce1c:
                         }
                       }
                     }
-LAB_0003ce40:
+testAttribIndexAfterIntegerAttrib:
                     attribIndexIsZero = attribIndex == 0;
-                    goto LAB_0003d080;
+                    goto copyPositionIfAttribIndexZero;
                   case 0x24:
                     attrib4NsvZ = 0.0;
                     attrib4NsvX = 0.0;
@@ -1640,20 +1640,20 @@ LAB_0003ce40:
                     else {
                       if (attribBytes == '\b') {
                         *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
-                        goto LAB_0003cf38;
+                        goto storeAttribYAtOffset4;
                       }
                       if (attribBytes == '\f') {
                         *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
-                        goto LAB_0003cf58;
+                        goto storeAttribZYAtOffsets;
                       }
                       if (attribBytes == '\x10') {
                         *(float *)(vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) = attrib4NsvX;
-                        goto LAB_0003cf80;
+                        goto storeAttribWZYForSixteenBytes;
                       }
                     }
-LAB_0003cf8c:
+testAttribIndexAfterFloatAttrib:
                     attribIndexIsZero = attribIndex == 0;
-                    goto LAB_0003d080;
+                    goto copyPositionIfAttribIndexZero;
                   case 0x25:
                     attrib4dvZ = 0.0;
                     attrib4dvW = 1.0;
@@ -1671,12 +1671,12 @@ LAB_0003cf8c:
                     attrib4dvZ = convertedAttribWOrZ;
                     convertedAttribXOrW = (float)*(double *)(commandCursor + 8);
                     attrib4dvW = convertedAttribXOrW;
-                    if (attribBytes == '\x04') goto LAB_0003d00c;
-                    if (attribBytes == '\b') goto LAB_0003d024;
+                    if (attribBytes == '\x04') goto storeAttrib3XForFourBytes;
+                    if (attribBytes == '\b') goto storeAttrib3XYForEightBytes;
                     if (attribBytes != '\f') goto joined_r0x0003d058;
-LAB_0003d044:
+storeAttrib3XYZForTwelveBytes:
                     *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = convertedAttribYOrSingleX;
-LAB_0003d048:
+storeAttrib3ZYAtOffsets:
                     *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 8) = convertedAttribWOrZ;
                     *(float *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + 4) = convertedAttribZOrShortY;
                     break;
@@ -1705,7 +1705,7 @@ LAB_0003d048:
                     goto switchD_0003b6b4_caseD_0;
                   case 0x28:
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[3];
-LAB_0003d134:
+copyFourRawOperandWords:
                     rawOperandWordD = commandCursor[3];
                     rawOperandWordC = commandCursor[2];
                     *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = *operands;
@@ -1714,12 +1714,12 @@ LAB_0003d134:
                     goto switchD_0003b6b4_caseD_0;
                   }
                   attribIndexIsZero = attribIndex == 0;
-LAB_0003d080:
+copyPositionIfAttribIndexZero:
                   if (attribIndexIsZero) {
                     nextVertexIndexForCompare = vertexIndex + 1;
                     incomingCr4 = ((int)nextVertexIndexForCompare < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndexForCompare) << 2 |
                                 (nextVertexIndexForCompare == vertexCountRemainderThenBatchVertexCount) << 1 | in_xer_so & 1;
-LAB_0003d09c:
+copyVertexRecordToOutput:
                     _memcpy(vertexRecord + positionOffset + (uint)(*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0)),vertexRecord,positionOffset);
                     nextVertexIndex = vertexIndex + 1;
                   }
@@ -1799,7 +1799,7 @@ switchD_0003b6b4_caseD_0:
                   *(uint *)(attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1];
                   hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
                 }
-                goto LAB_0003d534;
+                goto checkCommandEntryVariableLength;
               }
               payloadBytes = *(int *)(loopIndex * 4 + commandSizeTable) - 4;
               attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = _gleAddListItem(glContext,commandFunc,payloadBytes);
@@ -1810,9 +1810,9 @@ switchD_0003b6b4_caseD_0:
               }
               if (commandEntry != 0) {
                 isVariableLengthCommand = *(undefined **)(commandEntry + 4) == PTR__glWeightARB_ListExec_0011214c;
-                goto LAB_0003d5ac;
+                goto testVariableLengthCommand;
               }
-              goto LAB_0003d5c4;
+              goto advanceByFixedCommandSize;
             }
             hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x2c;
             attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = commandCursor[7] * commandCursor[8];
@@ -1856,10 +1856,10 @@ switchD_0003b6b4_caseD_0:
               commandCursor = (uint *)((int)commandCursor + *(int *)(commandSizeTable + loopIndex * 4));
             }
             else {
-LAB_0003d5b0:
+advanceByVariableLength:
               commandCursor = commandCursor + commandCursor[1] + 2;
             }
-LAB_0003d5cc:
+nextCommandInList:
             loopIndex = loopIndex + 1;
           }
           varRecordStart = varWriteCursor;
@@ -4001,7 +4001,7 @@ int _EstablishVertexFormat(vertexFormat, listCursor, commandLimit, sizeIndexBase
       if (*(byte *)(vertexFormat + 0xc) < componentCount) {
         *(undefined1 *)(vertexFormat + 0xc) = sizeByte;
       }
-      goto LAB_0004325c;
+      goto nextListCommand;
     case 5:
     case 6:
       if ((*(char *)(vertexFormat + 0xc) == '\0') && (*(char *)(vertexFormat + 0x1c) == '\0')) {
@@ -4064,11 +4064,11 @@ int _EstablishVertexFormat(vertexFormat, listCursor, commandLimit, sizeIndexBase
       attribFormat = operandIndex + vertexFormat;
       if (*(byte *)(attribFormat + 0x1c) < 4) {
         sizeByte = 4;
-LAB_0004324c:
+storeAttribSizeByte:
         *(undefined1 *)(attribFormat + 0x1c) = sizeByte;
         operandIndex = listCursor[1];
       }
-      goto LAB_00043254;
+      goto checkOperandIndexZero;
     case 0x12:
     case 0x13:
     case 0x14:
@@ -4080,9 +4080,9 @@ LAB_0004324c:
       attribFormat = operandIndex + vertexFormat;
       if (*(byte *)(attribFormat + 0x1c) < 8) {
         sizeByte = 8;
-        goto LAB_0004324c;
+        goto storeAttribSizeByte;
       }
-      goto LAB_00043254;
+      goto checkOperandIndexZero;
     case 0x15:
     case 0x16:
     case 0x17:
@@ -4094,9 +4094,9 @@ LAB_0004324c:
       attribFormat = operandIndex + vertexFormat;
       if (*(byte *)(attribFormat + 0x1c) < 0xc) {
         sizeByte = 0xc;
-        goto LAB_0004324c;
+        goto storeAttribSizeByte;
       }
-      goto LAB_00043254;
+      goto checkOperandIndexZero;
     case 0x18:
     case 0x19:
     case 0x1a:
@@ -4119,22 +4119,22 @@ LAB_0004324c:
       attribFormat = operandIndex + vertexFormat;
       if (*(byte *)(attribFormat + 0x1c) < 0x10) {
         sizeByte = 0x10;
-        goto LAB_0004324c;
+        goto storeAttribSizeByte;
       }
-LAB_00043254:
+checkOperandIndexZero:
       if (operandIndex == 0) {
-LAB_0004325c:
+nextListCommand:
         loopIndex = loopIndex + 1;
       }
       break;
     case 0x26:
       if (*(char *)(vertexFormat + 0xc) == '\0') {
         recordedAttribSize = (uint)*(byte *)(vertexFormat + 0x1c);
-        if (recordedAttribSize != 0) goto LAB_00043288;
+        if (recordedAttribSize != 0) goto requireNonZeroAttribSize;
       }
       else {
         recordedAttribSize = (uint)*(byte *)(vertexFormat + 0x1c);
-LAB_00043288:
+requireNonZeroAttribSize:
         if (recordedAttribSize == 0) {
           return 0;
         }
@@ -4199,14 +4199,14 @@ void _glSwap_Exec(int glContext,double forwardedFloatArg1,double forwardedFloatA
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00043588;
+    goto storeGlErrorReturn;
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
   if (matrixChangeBits != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1 = f1AfterCall;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000435b4;
+  if (*(char *)(glContext + 0x4691) == '\0') goto callDriverSwap;
   framebufferObject = *(int *)(glContext + 0x744c);
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -4216,7 +4216,7 @@ void _glSwap_Exec(int glContext,double forwardedFloatArg1,double forwardedFloatA
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_0004348c:
+reloadChangeWord3:
     changeWord3 = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -4239,7 +4239,7 @@ LAB_0004348c:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_0004348c;
+      goto reloadChangeWord3;
     }
   }
   rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -4275,7 +4275,7 @@ LAB_0004348c:
             return;
           }
           glErrorCode = 0x506;
-LAB_00043588:
+storeGlErrorReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
           return;
         }
@@ -4291,7 +4291,7 @@ LAB_00043588:
       remaining = remaining + -1;
     } while (remaining != 0);
   }
-LAB_000435b4:
+callDriverSwap:
                     
                     
   (**(code **)(glContext + 0x46f8))(*(undefined4 *)(glContext + 0x4688));
@@ -4892,7 +4892,7 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
       return 0x10;
     }
     glErrorCode = 0x502;
-    goto LAB_0004472c;
+    goto storeGlErrorReturn;
   }
   forwardedFloatArg1ThenF1AfterCall = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,drawArrayState);
   matrixChangeBits = *(int *)(glContext + 0x50ac);
@@ -4911,7 +4911,7 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
       forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000443dc:
+reloadChangeWord3:
       changeWord3 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -4936,7 +4936,7 @@ LAB_000443dc:
           dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
           forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000443dc;
+        goto reloadChangeWord3;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -4955,10 +4955,10 @@ LAB_000443dc:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (noStateChangePending) goto LAB_000444f0;
+    if (noStateChangePending) goto checkVertexArrayRange;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenF1AfterCall = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000444d4:
+clearPendingChangeWords:
       remaining = 0x13;
       dstCursor = pendingChangeWords;
       do {
@@ -4966,30 +4966,30 @@ LAB_000444d4:
         dstCursor = dstCursor + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000444f0;
+      goto checkVertexArrayRange;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenF1AfterCall = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000444d4;
+    goto clearPendingChangeWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000444d4;
-LAB_0004471c:
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearPendingChangeWords;
+errorFramebufferOperationIfUnset:
     if (*(int *)(glContext + 0x7574) != 0) {
       return 0x10;
     }
     glErrorCode = 0x506;
-LAB_0004472c:
+storeGlErrorReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return 0x10;
   }
-LAB_000444f0:
+checkVertexArrayRange:
   if (*(char *)(glContext + 0x7580) != '\0') {
     incomingR6 = 0;
     incomingR8 = 0x14ff;
@@ -4999,7 +4999,7 @@ LAB_000444f0:
     forwardedFloatArg1ThenF1AfterCall = f1AfterCall3;
     if (vertexArrayRangeResult != 0) {
       countThenRecordFlags = *drawRecord;
-      goto LAB_00044808;
+      goto syncDrawArraysState;
     }
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
@@ -5017,7 +5017,7 @@ LAB_000444f0:
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00044630:
+reloadChangeWord3AfterRange:
       changeWord3 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -5040,7 +5040,7 @@ LAB_00044630:
         if (*(char *)(glContext + 0x3094) != '\0') {
           _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_00044630;
+        goto reloadChangeWord3AfterRange;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -5071,7 +5071,7 @@ LAB_00044630:
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
           }
           _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-          if (*(char *)(glContext + 0x759d) == '\0') goto LAB_0004471c;
+          if (*(char *)(glContext + 0x759d) == '\0') goto errorFramebufferOperationIfUnset;
         }
       }
       else {
@@ -5111,7 +5111,7 @@ LAB_00044630:
             (glContext,drawMode,0,countThenRecordFlags,changeWord3ThenDispatchFlagsThenArrayTypeFlags,-(uint)*(byte *)((int)drawRecord + 0x22) >> 0x1f,0,vertexArrayFunc);
   *(undefined4 *)(glContext + 0x48ec) = 0;
   countThenRecordFlags = *drawRecord;
-LAB_00044808:
+syncDrawArraysState:
   if ((countThenRecordFlags & 4) == 0) {
     return 0x10;
   }
@@ -5308,7 +5308,7 @@ double _gleSetClientEnableFlag(glContext, array, enable)
     if (array == 0x8076) {
       enableBitsWord334 = 0x40000;
       arrayBits64 = 2;
-      goto LAB_00044cf0;
+      goto applyClientEnableBits;
     }
     if (0x8076 < array) {
       if (array == 0x8077) {
@@ -5316,7 +5316,7 @@ double _gleSetClientEnableFlag(glContext, array, enable)
         return;
       }
       if (array != 0x8078) {
-LAB_00044cd8:
+raiseInvalidEnumIfUnset:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
@@ -5325,14 +5325,14 @@ LAB_00044cd8:
       }
       arrayBits64 = ___ashldi3(0,0x1000000,*(undefined4 *)(glContext + 0x53d8));
       enableBitsWord334 = (uint)arrayBits64;
-      goto LAB_00044cf0;
+      goto applyClientEnableBits;
     }
     if (array == 0x8074) {
       enableBitsWord334 = 0x10000;
       arrayBits64 = 0x1d;
-      goto LAB_00044cf0;
+      goto applyClientEnableBits;
     }
-    if (array != 0x8075) goto LAB_00044cd8;
+    if (array != 0x8075) goto raiseInvalidEnumIfUnset;
     enableBitsWord334 = 0x20000;
   }
   else {
@@ -5350,7 +5350,7 @@ LAB_00044cd8:
         enableBitsWord334 = 0x80000;
       }
       else {
-        if (array != 0x845e) goto LAB_00044cd8;
+        if (array != 0x845e) goto raiseInvalidEnumIfUnset;
         enableBitsWord334 = 0x100000;
       }
     }
@@ -5358,12 +5358,12 @@ LAB_00044cd8:
       enableBitsWord334 = 0x200000;
     }
     else {
-      if (array != 0x8a0c) goto LAB_00044cd8;
+      if (array != 0x8a0c) goto raiseInvalidEnumIfUnset;
       enableBitsWord334 = 0x800000;
     }
   }
   arrayBits64 = 0;
-LAB_00044cf0:
+applyClientEnableBits:
   enableBitsWord330 = (uint)((ulonglong)arrayBits64 >> 0x20);
   if (enable == 0) {
     if ((*(uint *)(clientState + 0x330) == 0 && enableBitsWord330 == 0) &&
@@ -5775,7 +5775,7 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
       return 8;
     }
     drawCountThenGlErrorCode = 0x502;
-    goto LAB_00045858;
+    goto storeGlErrorReturn;
   }
   forwardedFloatArg1ThenCalleeResult = (double)((double (*)())_gleSetupOutOfLineDrawPointers)(glContext,drawRecord);
   matrixChangeBits = *(int *)(glContext + 0x50ac);
@@ -5794,7 +5794,7 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00045508:
+reloadChangeWord3:
       changeWord3 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -5819,7 +5819,7 @@ LAB_00045508:
           incomingR5 = (int *)((int)((unsigned char *)0x0) + 1);
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_00045508;
+        goto reloadChangeWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -5838,10 +5838,10 @@ LAB_00045508:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && changeWord3 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (noStateChangePending) goto LAB_0004561c;
+    if (noStateChangePending) goto checkVertexArrayRange;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_00045600:
+clearPendingChangeWords:
       remaining = 0x13;
       incomingR5 = pendingChangeWords;
       do {
@@ -5849,30 +5849,30 @@ LAB_00045600:
         incomingR5 = incomingR5 + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_0004561c;
+      goto checkVertexArrayRange;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_00045600;
+    goto clearPendingChangeWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_00045600;
-LAB_00045848:
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearPendingChangeWords;
+errorFramebufferOperationIfUnset:
     if (*(int *)(glContext + 0x7574) != 0) {
       return 8;
     }
     drawCountThenGlErrorCode = 0x506;
-LAB_00045858:
+storeGlErrorReturn:
     *(undefined4 *)(glContext + 0x7574) = drawCountThenGlErrorCode;
     return 8;
   }
-LAB_0004561c:
+checkVertexArrayRange:
   if (*(char *)(glContext + 0x7580) != '\0') {
     incomingR6 = 0;
     incomingR8 = 0x14ff;
@@ -5882,7 +5882,7 @@ LAB_0004561c:
     forwardedFloatArg1ThenCalleeResult = f1AfterCall3;
     if (rangeExecResult != 0) {
       recordedFlagsWord = *recordedArgsBase;
-      goto LAB_00045934;
+      goto syncDrawArraysState;
     }
   }
   matrixChangeBits = *(int *)(glContext + 0x50ac);
@@ -5900,7 +5900,7 @@ LAB_0004561c:
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_0004575c:
+reloadChangeWord3AfterRange:
       changeWord3 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -5923,7 +5923,7 @@ LAB_0004575c:
         if (*(char *)(glContext + 0x3094) != '\0') {
           _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_0004575c;
+        goto reloadChangeWord3AfterRange;
       }
     }
     rendererInfoByte79Clear2 = rendererInfoByte79 == '\0';
@@ -5954,7 +5954,7 @@ LAB_0004575c:
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
           }
           _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-          if (*(char *)(glContext + 0x759d) == '\0') goto LAB_00045848;
+          if (*(char *)(glContext + 0x759d) == '\0') goto errorFramebufferOperationIfUnset;
         }
       }
       else {
@@ -5994,7 +5994,7 @@ LAB_0004575c:
             (glContext,modeWord,0,drawCountThenGlErrorCode,arrayTypeFlags,-(uint)*(byte *)(drawRecord + 0xe) >> 0x1f,0,vertexArrayFunc);
   *(undefined4 *)(glContext + 0x48ec) = 0;
   recordedFlagsWord = *recordedArgsBase;
-LAB_00045934:
+syncDrawArraysState:
   if ((recordedFlagsWord & 4) == 0) {
     return 8;
   }

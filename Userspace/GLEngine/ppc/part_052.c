@@ -277,7 +277,7 @@ double _gleClipPolyPlane(int glContext,int *polygonList,int vertexCount,int *out
           if (floatZero <= distanceEnd) {
             forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,double))(glContext + 0x49c8))
                                          (glContext, *edgeStart, nextVertex, newVertexCursor, (double)(startWord09ThenDistance / (startWord09ThenDistance - distanceEnd)));
-LAB_000ebb68:
+storeClippedVertex:
             *outputCursor = newVertexCursor;
             newVertexCursor = newVertexCursor + 0x100;
             outputCursor = outputCursor + 1;
@@ -290,7 +290,7 @@ LAB_000ebb68:
             forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,double))(glContext + 0x49c8))
                                          (glContext, edgeStart[1], *edgeStart, newVertexCursor, (double)(distanceEnd / (distanceEnd - startWord09ThenDistance)));
             *(undefined1 *)(newVertexCursor + 0x7c) = 0;
-            goto LAB_000ebb68;
+            goto storeClippedVertex;
           }
         }
         startWord09ThenDistance = distanceEnd;
@@ -534,11 +534,11 @@ void _gleFeedbackPolygonFunc_body(glContext)
       lightingFunc = *(code **)(backFacing[0] * 4 + glContext + 0x4de8);
     }
     else {
-      if (!lightingActive) goto LAB_000ec290;
+      if (!lightingActive) goto selectFacePolygonModeUnclipped;
       lightingFunc = *(code **)(glContext + 0x4de8);
     }
     (*lightingFunc)(glContext,firstVertexThenCursorThenCullResultThenPolygonMode,vertexCountThenClippedCount);
-LAB_000ec290:
+selectFacePolygonModeUnclipped:
     if (backFacing[0] == 0) {
       facePolygonMode = *(ushort *)(glContext + 0x34d0);
     }
@@ -602,11 +602,11 @@ LAB_000ec290:
     lightingFunc = *(code **)(backFacing[0] * 4 + glContext + 0x4df0);
   }
   else {
-    if (!lightingActive) goto LAB_000ec180;
+    if (!lightingActive) goto selectFacePolygonModeClipped;
     lightingFunc = *(code **)(glContext + 0x4df0);
   }
   (*lightingFunc)(glContext,polygonList,vertexCountThenClippedCount);
-LAB_000ec180:
+selectFacePolygonModeClipped:
   if (backFacing[0] == 0) {
     facePolygonMode = *(ushort *)(glContext + 0x34d0);
   }
@@ -755,12 +755,12 @@ void _gleFeedbackTrianglesFunc_body(glContext)
               if (2 < runVertexCountThenPolygonVertexCount) {
                 if (twoSidedLighting) {
                   lightingFunc = *(code **)(previousBackFacingThenVertexArrayEnd * 4 + glContext + 0x4de8);
-LAB_000ec5d0:
+lightRunVertices:
                   forwardedFloatArg1 = (double)(*((double (*)(int,int,int))lightingFunc))(glContext, runStart, runVertexCountThenPolygonVertexCount);
                 }
                 else if (lightingActive) {
                   lightingFunc = *(code **)(glContext + 0x4de8);
-                  goto LAB_000ec5d0;
+                  goto lightRunVertices;
                 }
                 if ((!fixedFunctionPath) && (lightingActive)) {
                   forwardedFloatArg1 = (double)_gleVPFlipColors(glContext,runStart,runVertexCountThenPolygonVertexCount,previousBackFacingThenVertexArrayEnd);
@@ -806,7 +806,7 @@ LAB_000ec5d0:
             spareList = oldPolygonListThenVertexPtrCursor;
             if ((clipFlagsThenResumeCursor & 0xff) != 0) {
               forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,runVertexCountThenPolygonVertexCount,clipFlagsThenResumeCursor & 0xff,oldPolygonListThenVertexPtrCursor,clipCount,1);
-              if (clipCount[0] == 0) goto LAB_000ec7e4;
+              if (clipCount[0] == 0) goto nextTriangle;
               if (0 < clipCount[0]) {
                 spareList = polygonList;
                 runVertexCountThenPolygonVertexCount = clipCount[0];
@@ -819,12 +819,12 @@ LAB_000ec5d0:
               cullResultThenBackFacing = backFacing;
               if (twoSidedLighting) {
                 lightingFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
-LAB_000ec778:
+lightClippedPolygon:
                 (*lightingFunc)(glContext,polygonList,runVertexCountThenPolygonVertexCount);
               }
               else if (lightingActive) {
                 lightingFunc = *(code **)(glContext + 0x4df0);
-                goto LAB_000ec778;
+                goto lightClippedPolygon;
               }
               if (((!fixedFunctionPath) && (lightingActive)) && (oldPolygonListThenVertexPtrCursor = polygonList, remainingVertices = runVertexCountThenPolygonVertexCount, 0 < runVertexCountThenPolygonVertexCount)) {
                 do {
@@ -842,7 +842,7 @@ LAB_000ec778:
               forwardedFloatArg1 = (double)_gleFeedbackPolygonPtr(glContext,polygonList,runVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00);
             }
           }
-LAB_000ec7e4: ;
+nextTriangle: ;
         }
       }
     }
@@ -1002,12 +1002,12 @@ void _gleFeedbackTriangleStripFunc_body(glContext)
                   } while ((int)flipCursor <= (int)(runStart + 0x100));
                 }
                 lightFunc = *(code **)(previousFacing * 4 + glContext + 0x4de8);
-LAB_000ecb18:
+lightRunVertices:
                 (*lightFunc)(glContext,runStart,cullResultThenRunVertexCountThenPolygonVertexCount);
               }
               else if (lightingEnabled) {
                 lightFunc = *(code **)(glContext + 0x4de8);
-                goto LAB_000ecb18;
+                goto lightRunVertices;
               }
               if ((!noVertexProgram) && (lightingEnabled)) {
                 _gleVPFlipColors(glContext,runStart,cullResultThenRunVertexCountThenPolygonVertexCount,previousFacing);
@@ -1026,7 +1026,7 @@ LAB_000ecb18:
                 }
                 cullResultThenRunVertexCountThenPolygonVertexCount = runTriangleCountThenPolygonFacing + 1;
                 lastCalleeF1 = (double)_gleFeedbackPolygonPtr(glContext,triangleVertexList,3,facePolygonMode - 0x1b00);
-                if (cullResultThenRunVertexCountThenPolygonVertexCount < 3) goto LAB_000ecbb8;
+                if (cullResultThenRunVertexCountThenPolygonVertexCount < 3) goto nextStripTriangle;
               }
               if (previousFacing != 0) {
                 facePolygonMode = *(ushort *)(glContext + 0x34d2);
@@ -1036,7 +1036,7 @@ LAB_000ecb18:
               }
               lastCalleeF1 = (double)_gleFeedbackTriangleStrip(glContext,emitStart,cullResultThenRunVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00);
             }
-LAB_000ecbb8: ;
+nextStripTriangle: ;
           } while (vertexCursor <= lastTriangleStart);
         }
       }
@@ -1081,7 +1081,7 @@ LAB_000ecbb8: ;
               if ((batchClipCodes & 0xff) != 0) {
                 lastCalleeF1 = (double)_gleClipPoly(glContext,polygonVertexList,cullResultThenRunVertexCountThenPolygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedCount,
                                               1);
-                if (clippedCount[0] == 0) goto LAB_000ecdf0;
+                if (clippedCount[0] == 0) goto nextStripTriangleAfterClip;
                 if (0 < clippedCount[0]) {
                   spareList = polygonVertexList;
                   cullResultThenRunVertexCountThenPolygonVertexCount = clippedCount[0];
@@ -1109,12 +1109,12 @@ LAB_000ecbb8: ;
                     facingChanged = false;
                   }
                   lightFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
-LAB_000ecd84:
+lightClippedPolygon:
                   (*lightFunc)(glContext,polygonVertexList,cullResultThenRunVertexCountThenPolygonVertexCount);
                 }
                 else if (lightingEnabled) {
                   lightFunc = *(code **)(glContext + 0x4df0);
-                  goto LAB_000ecd84;
+                  goto lightClippedPolygon;
                 }
                 if (((!noVertexProgram) && (lightingEnabled)) && (flipColorsCursor = polygonVertexList, flipColorsVerticesLeft = cullResultThenRunVertexCountThenPolygonVertexCount, 0 < cullResultThenRunVertexCountThenPolygonVertexCount)) {
                   do {
@@ -1132,7 +1132,7 @@ LAB_000ecd84:
                 lastCalleeF1 = (double)_gleFeedbackPolygonPtr(glContext,polygonVertexList,cullResultThenRunVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00);
               }
             }
-LAB_000ecdf0:
+nextStripTriangleAfterClip:
             previousFacing = runTriangleCountThenPolygonFacing;
           } while (vertexCursor <= runStartStripParityThenLastTriangleStartVertex);
         }
@@ -1267,7 +1267,7 @@ joined_r0x000ed1dc:
         spareList = oldPolygonList;
         polygonList = newPolygonList;
         if ((clipFlags & 0xff) != 0) goto code_r0x000ed254;
-        goto LAB_000ed294;
+        goto cullTestPolygon;
       }
       forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
       if (cullEnabled == '\0') {
@@ -1287,7 +1287,7 @@ joined_r0x000ed1dc:
           do {
             while( true ) {
               runEndVertex = nextFanVertex;
-              if (lastTriangleLimit < fanCursor) goto LAB_000ed0b0;
+              if (lastTriangleLimit < fanCursor) goto flushRunVertices;
               nextFanVertex = fanCursor + 0x100;
               cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanCursor,nextFanVertex,0,&backFacing,forwardedFloatArg1,incomingFpr2,incomingFpr3,
                                        incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff68,
@@ -1297,7 +1297,7 @@ joined_r0x000ed1dc:
               if (previousBackFacing != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runTriangleCount)) goto LAB_000ed0b0;
+              if ((facingChanged) && (0 < runTriangleCount)) goto flushRunVertices;
               runTriangleCount = runTriangleCount + 1;
               previousBackFacing = backFacing;
               fanCursor = nextFanVertex;
@@ -1305,7 +1305,7 @@ joined_r0x000ed1dc:
             }
             fanCursor = nextFanVertex;
           } while (runTriangleCount < 1);
-LAB_000ed0b0:
+flushRunVertices:
           runTriangleCount = runTriangleCount + 1;
           if (1 < runTriangleCount) {
             if (twoSidedLighting) {
@@ -1316,13 +1316,13 @@ LAB_000ed0b0:
               facingTableSlot = previousBackFacing * 4 + glContext;
               (**(code **)(facingTableSlot + 0x4de8))(glContext,vertexCursor,1);
               lightingFunc = *(code **)(facingTableSlot + 0x4de8);
-LAB_000ed144:
+lightRunVertices:
               (*lightingFunc)(glContext,runEndVertex,runTriangleCount);
             }
             else if (lightingActive) {
               (**(code **)(glContext + 0x4de8))(glContext,vertexCursor,1);
               lightingFunc = *(code **)(glContext + 0x4de8);
-              goto LAB_000ed144;
+              goto lightRunVertices;
             }
             if ((!fixedFunctionPath) && (lightingActive)) {
               _gleVPFlipColors(glContext,runEndVertex,runTriangleCount,previousBackFacing);
@@ -1348,7 +1348,7 @@ code_r0x000ed254:
     polygonVertexCount = clipCount[0];
     polygonList = oldPolygonList;
   }
-LAB_000ed294:
+cullTestPolygon:
   if ((cullEnabled != '\0') &&
      (cullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,polygonVertexCount,&backFacing), forwardedFloatArg1 = f1AfterCall1,
      cullResultThenBackFacing != 0)) goto joined_r0x000ed1dc;
@@ -1372,11 +1372,11 @@ LAB_000ed294:
     lightingFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
   }
   else {
-    if (!lightingActive) goto LAB_000ed33c;
+    if (!lightingActive) goto flipVertexProgramColors;
     lightingFunc = *(code **)(glContext + 0x4df0);
   }
   (*lightingFunc)(glContext,polygonList,polygonVertexCount);
-LAB_000ed33c:
+flipVertexProgramColors:
   if (((!fixedFunctionPath) && (lightingActive)) && (remainingVertices = polygonVertexCount, vertexPtrCursor = polygonList, 0 < polygonVertexCount)) {
     do {
       _gleVPFlipColors(glContext,*vertexPtrCursor,1,cullResultThenBackFacing);
@@ -1514,7 +1514,7 @@ joined_r0x000ed748:
         spareList = oldPolygonListThenVertexPtrCursor;
         polygonList = newPolygonList;
         if ((clipFlagsThenRunStartOrNextQuadStart & 0xff) != 0) goto code_r0x000ed7cc;
-        goto LAB_000ed80c;
+        goto cullTestPolygon;
       }
       forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCountThenLastQuadStart, 0);
       if (cullEnabled == '\0') {
@@ -1532,7 +1532,7 @@ joined_r0x000ed748:
           do {
             while( true ) {
               quadStartThenRunStart = clipFlagsThenRunStartOrNextQuadStart;
-              if (vertexCountThenLastQuadStart < vertexCursor) goto LAB_000ed654;
+              if (vertexCountThenLastQuadStart < vertexCursor) goto flushRunVertices;
               clipFlagsThenRunStartOrNextQuadStart = vertexCursor + 0x200;
               cullResultThenBackFacing = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,clipFlagsThenRunStartOrNextQuadStart,&backFacing,
                                     forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
@@ -1542,7 +1542,7 @@ joined_r0x000ed748:
               if (previousBackFacingThenRemainingVertices != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runVertexCount)) goto LAB_000ed654;
+              if ((facingChanged) && (0 < runVertexCount)) goto flushRunVertices;
               runVertexCount = runVertexCount + 2;
               previousBackFacingThenRemainingVertices = backFacing;
               vertexCursor = clipFlagsThenRunStartOrNextQuadStart;
@@ -1550,7 +1550,7 @@ joined_r0x000ed748:
             }
             vertexCursor = clipFlagsThenRunStartOrNextQuadStart;
           } while (runVertexCount < 1);
-LAB_000ed654:
+flushRunVertices:
           runVertexCount = runVertexCount + 2;
           if (3 < runVertexCount) {
             if (twoSidedLighting) {
@@ -1562,12 +1562,12 @@ LAB_000ed654:
                 } while ((int)clipFlagsThenRunStartOrNextQuadStart <= (int)(quadStartThenRunStart + 0x100));
               }
               lightingHook = *(code **)(previousBackFacingThenRemainingVertices * 4 + glContext + 0x4de8);
-LAB_000ed6b4:
+lightRunVertices:
               (*lightingHook)(glContext,quadStartThenRunStart,runVertexCount);
             }
             else if (lightingActive) {
               lightingHook = *(code **)(glContext + 0x4de8);
-              goto LAB_000ed6b4;
+              goto lightRunVertices;
             }
             if ((!fixedFunctionPath) && (lightingActive)) {
               _gleVPFlipColors(glContext,quadStartThenRunStart,runVertexCount,previousBackFacingThenRemainingVertices);
@@ -1593,7 +1593,7 @@ code_r0x000ed7cc:
     polygonVertexCount = clipCount[0];
     polygonList = oldPolygonListThenVertexPtrCursor;
   }
-LAB_000ed80c:
+cullTestPolygon:
   if ((cullEnabled != '\0') &&
      (cullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,polygonVertexCount,&backFacing), forwardedFloatArg1 = f1AfterCall1,
      cullResultThenBackFacing != 0)) goto joined_r0x000ed748;
@@ -1617,11 +1617,11 @@ LAB_000ed80c:
     lightingHook = *(code **)(backFacing * 4 + glContext + 0x4df0);
   }
   else {
-    if (!lightingActive) goto LAB_000ed8b4;
+    if (!lightingActive) goto flipVertexProgramColors;
     lightingHook = *(code **)(glContext + 0x4df0);
   }
   (*lightingHook)(glContext,polygonList,polygonVertexCount);
-LAB_000ed8b4:
+flipVertexProgramColors:
   if (((!fixedFunctionPath) && (lightingActive)) && (oldPolygonListThenVertexPtrCursor = polygonList, previousBackFacingThenRemainingVertices = polygonVertexCount, 0 < polygonVertexCount)) {
     do {
       _gleVPFlipColors(glContext,*oldPolygonListThenVertexPtrCursor,1,cullResultThenBackFacing);
@@ -1702,16 +1702,16 @@ void _gleRenderSmoothPolygonFunc_body(glContext)
     f1AfterHookCall = (double)(**(double ( **)(int,int,int))(glContext + 0x5064))(glContext, polygonVertices, polygonVertexCount);
   }
   if (lightingEnabled) {
-LAB_000eda38:
+applyLightingTexturingHook:
     f1AfterHookCall = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, polygonVertices, polygonVertexCount);
-LAB_000eda50:
+applyTexturingHook:
     if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
       f1AfterHookCall = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, polygonVertices, polygonVertexCount);
     }
   }
   else if (texturingEnabled) {
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000eda38;
-    goto LAB_000eda50;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
+    goto applyTexturingHook;
   }
   if (((batchClipCodes & 0xff) != 0) || (*(char *)(glContext + 0x4e18) != '\0')) {
     if (texturingEnabled) {
@@ -1759,12 +1759,12 @@ LAB_000eda50:
     }
     if (twoSidedLighting) {
       faceLightFunc = *(code **)(backFacing[0] * 4 + glContext + 0x4df0);
-LAB_000edbbc:
+lightClippedPolygon:
       (*faceLightFunc)(glContext,polygonVertices,polygonVertexCount);
     }
     else if (lightingEnabled) {
       faceLightFunc = *(code **)(glContext + 0x4df0);
-      goto LAB_000edbbc;
+      goto lightClippedPolygon;
     }
     if (backFacing[0] == 0) {
       facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -1777,7 +1777,7 @@ LAB_000edbbc:
       polygonModeIndex = 3;
     }
     drawPolygonFunc = *(code **)(glContext + 0x46e0);
-    goto LAB_000edcd4;
+    goto drawPolygon;
   }
   if ((faceTestNeeded != '\0') &&
      (texEnableBitsThenCullResult = ((int (*)())_gleCullPolygonStack)(glContext,polygonVertices,polygonVertexCount,0,backFacing), texEnableBitsThenCullResult != 0)) {
@@ -1788,12 +1788,12 @@ LAB_000edbbc:
   }
   if (twoSidedLighting) {
     faceLightFunc = *(code **)(backFacing[0] * 4 + glContext + 0x4de8);
-LAB_000edc8c:
+lightRunVertices:
     (*faceLightFunc)(glContext,polygonVertices,polygonVertexCount);
   }
   else if (lightingEnabled) {
     faceLightFunc = *(code **)(glContext + 0x4de8);
-    goto LAB_000edc8c;
+    goto lightRunVertices;
   }
   if (backFacing[0] == 0) {
     facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -1806,7 +1806,7 @@ LAB_000edc8c:
     polygonModeIndex = 3;
   }
   drawPolygonFunc = *(code **)(glContext + 0x46c0);
-LAB_000edcd4:
+drawPolygon:
   (*drawPolygonFunc)(*(undefined4 *)(glContext + 0x4688),polygonVertices,polygonVertexCount,polygonModeIndex);
   return;
 }
@@ -2046,17 +2046,17 @@ void _gleRenderSmoothTrianglesFunc_body(glContext)
   }
   lightingActive = (int)-(uint)lightingEnabled < 0;
   if (lightingActive) {
-LAB_000ee1fc:
+applyLightingTexturingHook:
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
   }
   else {
-    if (!texturingEnabled) goto LAB_000ee23c;
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000ee1fc;
+    if (!texturingEnabled) goto chooseClippedOrUnclippedDraw;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
   }
   if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, vertexCursor, vertexCount);
   }
-LAB_000ee23c:
+chooseClippedOrUnclippedDraw:
   if (((batchClipCodes & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
     if (texturingEnabled) {
       forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -2102,12 +2102,12 @@ LAB_000ee23c:
           if (2 < texEnableBitsThenRunCountThenCullResultThenBackFacing) {
             if (twoSidedLighting) {
               lightingFunc = *(code **)(previousBackFacingThenPolygonVertexCount * 4 + glContext + 0x4de8);
-LAB_000ee37c:
+lightRunVertices:
               (*lightingFunc)(glContext,runStart,texEnableBitsThenRunCountThenCullResultThenBackFacing);
             }
             else if (lightingActive) {
               lightingFunc = *(code **)(glContext + 0x4de8);
-              goto LAB_000ee37c;
+              goto lightRunVertices;
             }
             if (previousBackFacingThenPolygonVertexCount == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -2148,7 +2148,7 @@ LAB_000ee37c:
           spareList = oldPolygonList;
           if ((batchClipCodes & 0xff) != 0) {
             forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,previousBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,oldPolygonList,clipCount,1);
-            if (clipCount[0] == 0) goto LAB_000ee550;
+            if (clipCount[0] == 0) goto nextTriangle;
             if (0 < clipCount[0]) {
               spareList = polygonList;
               polygonList = oldPolygonList;
@@ -2161,12 +2161,12 @@ LAB_000ee37c:
             texEnableBitsThenRunCountThenCullResultThenBackFacing = backFacing;
             if (twoSidedLighting) {
               lightingFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
-LAB_000ee514:
+lightClippedPolygon:
               (*lightingFunc)(glContext,polygonList,previousBackFacingThenPolygonVertexCount);
             }
             else if (lightingActive) {
               lightingFunc = *(code **)(glContext + 0x4df0);
-              goto LAB_000ee514;
+              goto lightClippedPolygon;
             }
             if (texEnableBitsThenRunCountThenCullResultThenBackFacing == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -2178,7 +2178,7 @@ LAB_000ee514:
                                        (*(undefined4 *)(glContext + 0x4688), polygonList, previousBackFacingThenPolygonVertexCount, facePolygonMode - 0x1b00);
           }
         }
-LAB_000ee550:
+nextTriangle:
         vertexCursor = vertexCursor + 0x300;
       } while (vertexCursor <= nextRunStartThenLastTriangleStart);
     }
@@ -2371,7 +2371,7 @@ void _gleRenderFlatTrianglesFunc_body(glContext)
           spareList = nextSpareList;
           if ((batchClipCodesThenLastTriangleStart & 0xff) != 0) {
             forwardedFpr1 = (double)_gleClipPoly(glContext,polygonList,texEnableBitsThenLightVertexThenRunVertexCountThenPolygonVertexCount,batchClipCodesThenLastTriangleStart & 0xff,nextSpareList,clippedCount,1);
-            if (clippedCount[0] == 0) goto LAB_000eea74;
+            if (clippedCount[0] == 0) goto nextTriangle;
             if (0 < clippedCount[0]) {
               spareList = polygonList;
               polygonList = nextSpareList;
@@ -2403,7 +2403,7 @@ void _gleRenderFlatTrianglesFunc_body(glContext)
                                        (*(undefined4 *)(glContext + 0x4688), polygonList, texEnableBitsThenLightVertexThenRunVertexCountThenPolygonVertexCount, facePolygonMode - 0x1b00);
           }
         }
-LAB_000eea74: ;
+nextTriangle: ;
       }
     }
   }
@@ -2486,17 +2486,17 @@ void _gleRenderSmoothTriangleStripFunc_body(glContext)
   }
   lightingActive = (int)-(uint)lightingEnabled < 0;
   if (lightingActive) {
-LAB_000eebc4:
+applyLightingTexturingHook:
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
   }
   else {
-    if (!texturingEnabled) goto LAB_000eec04;
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000eebc4;
+    if (!texturingEnabled) goto chooseClippedOrUnclippedDraw;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
   }
   if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, vertexCursor, vertexCount);
   }
-LAB_000eec04:
+chooseClippedOrUnclippedDraw:
   if (((batchClipCodes & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
     if (texturingEnabled) {
       forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -2557,12 +2557,12 @@ LAB_000eec04:
               } while ((int)stripParityOrRunCursor <= (int)(runStart + 0x100));
             }
             lightingFunc = *(code **)(previousBackFacingOrRemaining * 4 + glContext + 0x4de8);
-LAB_000eed90:
+lightRunVertices:
             (*lightingFunc)(glContext,runStart,cullResultOrVertexCount);
           }
           else if (lightingActive) {
             lightingFunc = *(code **)(glContext + 0x4de8);
-            goto LAB_000eed90;
+            goto lightRunVertices;
           }
           stripParityOrRunCursor = runStart;
           if (runStartParityOrLastLimit != 0) {
@@ -2579,7 +2579,7 @@ LAB_000eed90:
             cullResultOrVertexCount = texBitsOrRunCountOrBackFacing + 1;
             forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
                                        (*(undefined4 *)(glContext + 0x4688), polygonScratch, 3, facePolygonMode - 0x1b00);
-            if (cullResultOrVertexCount < 3) goto LAB_000eee24;
+            if (cullResultOrVertexCount < 3) goto nextStripTriangle;
           }
           if (previousBackFacingOrRemaining != 0) {
             facePolygonMode = *(ushort *)(glContext + 0x34d2);
@@ -2590,7 +2590,7 @@ LAB_000eed90:
           forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46cc))
                                      (*(undefined4 *)(glContext + 0x4688), stripParityOrRunCursor, cullResultOrVertexCount, facePolygonMode - 0x1b00);
         }
-LAB_000eee24: ;
+nextStripTriangle: ;
       } while (vertexCursor <= lastTriangleLimit);
     }
   }
@@ -2630,7 +2630,7 @@ LAB_000eee24: ;
           spareList = oldListOrVertexPtrCursor;
           if ((batchClipCodes & 0xff) != 0) {
             forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonVerts,cullResultOrVertexCount,batchClipCodes & 0xff,oldListOrVertexPtrCursor,clipCount,1);
-            if (clipCount[0] == 0) goto LAB_000ef024;
+            if (clipCount[0] == 0) goto nextStripTriangleAfterClip;
             if (0 < clipCount[0]) {
               spareList = polygonVerts;
               polygonVerts = oldListOrVertexPtrCursor;
@@ -2658,12 +2658,12 @@ LAB_000eee24: ;
                 facingChanged = false;
               }
               lightingFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
-LAB_000eefe8:
+lightClippedPolygon:
               (*lightingFunc)(glContext,polygonVerts,cullResultOrVertexCount);
             }
             else if (lightingActive) {
               lightingFunc = *(code **)(glContext + 0x4df0);
-              goto LAB_000eefe8;
+              goto lightClippedPolygon;
             }
             if (texBitsOrRunCountOrBackFacing == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -2675,7 +2675,7 @@ LAB_000eefe8:
                                        (*(undefined4 *)(glContext + 0x4688), polygonVerts, cullResultOrVertexCount, facePolygonMode - 0x1b00);
           }
         }
-LAB_000ef024:
+nextStripTriangleAfterClip:
         previousBackFacingOrRemaining = texBitsOrRunCountOrBackFacing;
       } while (vertexCursor <= runStartParityOrLastLimit);
     }
@@ -2860,7 +2860,7 @@ void _gleRenderFlatTriangleStripFunc_body(glContext)
               runVertexCount = runTriangleCount + 1;
               lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46e0))
                                          (*(undefined4 *)(glContext + 0x4688), firstTrianglePolygon, 3, facePolygonMode - 0x1b00);
-              if (runVertexCount < 3) goto LAB_000ef3cc;
+              if (runVertexCount < 3) goto nextStripTriangle;
             }
             if (previousFacingOrLitVertexCursor != 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d2);
@@ -2871,7 +2871,7 @@ void _gleRenderFlatTriangleStripFunc_body(glContext)
             lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x46cc))
                                        (*(undefined4 *)(glContext + 0x4688), drawStart, runVertexCount, facePolygonMode - 0x1b00);
           }
-LAB_000ef3cc: ;
+nextStripTriangle: ;
         } while (vertexCursor <= lastTriangleStart);
       }
     }
@@ -2911,7 +2911,7 @@ LAB_000ef3cc: ;
             if ((batchClipCodes & 0xff) != 0) {
               lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,polygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1)
               ;
-              if (clippedVertexCount[0] == 0) goto LAB_000ef59c;
+              if (clippedVertexCount[0] == 0) goto nextStripTriangleAfterClip;
               if (0 < clippedVertexCount[0]) {
                 spareList = polygonList;
                 polygonList = nextSpareList;
@@ -2940,7 +2940,7 @@ LAB_000ef3cc: ;
                                          (*(undefined4 *)(glContext + 0x4688), polygonList, polygonVertexCount, facePolygonMode - 0x1b00);
             }
           }
-LAB_000ef59c:
+nextStripTriangleAfterClip:
           vertexCursor = nextCursor;
         } while (nextCursor <= lastTriangleStartClip);
       }
@@ -3024,17 +3024,17 @@ void _gleRenderSmoothTriangleFanFunc_body(glContext)
   }
   lightingActive = (int)-(uint)lightingEnabled < 0;
   if (lightingActive) {
-LAB_000ef6ec:
+applyLightingTexturingHook:
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
   }
   else {
-    if (!texturingEnabled) goto LAB_000ef72c;
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000ef6ec;
+    if (!texturingEnabled) goto chooseClippedOrUnclippedDraw;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
   }
   if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, vertexCursor, vertexCount);
   }
-LAB_000ef72c:
+chooseClippedOrUnclippedDraw:
   if (((batchClipCodes & 0xff) != 0) || (*(char *)(glContext + 0x4e18) != '\0')) {
     if (texturingEnabled) {
       forwardedFpr1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, vertexCursor, vertexCount, 0);
@@ -3065,7 +3065,7 @@ joined_r0x000ef960:
     spareList = nextSpareList;
     polygonList = nextPolygonList;
     if ((batchClipCodes & 0xff) != 0) goto code_r0x000ef9c8;
-    goto LAB_000efa08;
+    goto cullTestPolygon;
   }
   if (texturingEnabled) {
     forwardedFpr1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -3088,7 +3088,7 @@ joined_r0x000ef960:
       do {
         while( true ) {
           runRimStart = nextRimVertex;
-          if (lastRimStart < rimCursor) goto LAB_000ef844;
+          if (lastRimStart < rimCursor) goto flushRunVertices;
           nextRimVertex = rimCursor + 0x100;
           cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,rimCursor,nextRimVertex,0,&backFacing,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4
                                     ,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,incomingStackWord_ffffff80);
@@ -3097,7 +3097,7 @@ joined_r0x000ef960:
           if (runBackFacing != backFacing) {
             orientationChanged = true;
           }
-          if ((orientationChanged) && (0 < texEnableBitsThenPolygonVertexCountThenRunVertexCount)) goto LAB_000ef844;
+          if ((orientationChanged) && (0 < texEnableBitsThenPolygonVertexCountThenRunVertexCount)) goto flushRunVertices;
           texEnableBitsThenPolygonVertexCountThenRunVertexCount = texEnableBitsThenPolygonVertexCountThenRunVertexCount + 1;
           runBackFacing = backFacing;
           rimCursor = nextRimVertex;
@@ -3105,7 +3105,7 @@ joined_r0x000ef960:
         }
         rimCursor = nextRimVertex;
       } while (texEnableBitsThenPolygonVertexCountThenRunVertexCount < 1);
-LAB_000ef844:
+flushRunVertices:
       texEnableBitsThenPolygonVertexCountThenRunVertexCount = texEnableBitsThenPolygonVertexCountThenRunVertexCount + 1;
       if (1 < texEnableBitsThenPolygonVertexCountThenRunVertexCount) {
         if (twoSidedLighting) {
@@ -3116,13 +3116,13 @@ LAB_000ef844:
           faceTableBase = runBackFacing * 4 + glContext;
           (**(code **)(faceTableBase + 0x4de8))(glContext,vertexCursor,1);
           faceLightFunc = *(code **)(faceTableBase + 0x4de8);
-LAB_000ef8d8:
+lightRunVertices:
           (*faceLightFunc)(glContext,runRimStart,texEnableBitsThenPolygonVertexCountThenRunVertexCount);
         }
         else if (lightingActive) {
           (**(code **)(glContext + 0x4de8))(glContext,vertexCursor,1);
           faceLightFunc = *(code **)(glContext + 0x4de8);
-          goto LAB_000ef8d8;
+          goto lightRunVertices;
         }
         if (runBackFacing == 0) {
           facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -3144,7 +3144,7 @@ code_r0x000ef9c8:
     polygonList = nextSpareList;
     texEnableBitsThenPolygonVertexCountThenRunVertexCount = clippedVertexCount[0];
   }
-LAB_000efa08:
+cullTestPolygon:
   if ((faceTestNeeded != '\0') &&
      (cullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,texEnableBitsThenPolygonVertexCountThenRunVertexCount,&backFacing), forwardedFpr1 = f1AfterCall2,
      cullResultThenBackFacing != 0)) goto joined_r0x000ef960;
@@ -3168,11 +3168,11 @@ LAB_000efa08:
     faceLightFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
   }
   else {
-    if (!lightingActive) goto LAB_000efab0;
+    if (!lightingActive) goto selectFacePolygonMode;
     faceLightFunc = *(code **)(glContext + 0x4df0);
   }
   (*faceLightFunc)(glContext,polygonList,texEnableBitsThenPolygonVertexCountThenRunVertexCount);
-LAB_000efab0:
+selectFacePolygonMode:
   if (cullResultThenBackFacing == 0) {
     facePolygonMode = *(ushort *)(glContext + 0x34d0);
   }
@@ -3288,7 +3288,7 @@ void _gleRenderFlatTriangleFanFunc_body(glContext)
           do {
             while( true ) {
               runStartRimVertexThenClipNextVertex = triangleThirdVertexThenLightCursorThenClipRimCursor;
-              if (lastRimStart < triangleSecondVertex) goto LAB_000efd88;
+              if (lastRimStart < triangleSecondVertex) goto flushRunVertices;
               triangleThirdVertexThenLightCursorThenClipRimCursor = triangleSecondVertex + 0x100;
               cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,triangleSecondVertex,triangleThirdVertexThenLightCursorThenClipRimCursor,0,&backFacing,forwardedFpr1,incomingFpr2,incomingFpr3,
                                         incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
@@ -3298,7 +3298,7 @@ void _gleRenderFlatTriangleFanFunc_body(glContext)
               if (runBackFacingThenLightLoopCountThenPolygonVertexCount != backFacing) {
                 orientationChanged = true;
               }
-              if ((orientationChanged) && (0 < texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset)) goto LAB_000efd88;
+              if ((orientationChanged) && (0 < texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset)) goto flushRunVertices;
               texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset = texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset + 1;
               runBackFacingThenLightLoopCountThenPolygonVertexCount = backFacing;
               triangleSecondVertex = triangleThirdVertexThenLightCursorThenClipRimCursor;
@@ -3306,7 +3306,7 @@ void _gleRenderFlatTriangleFanFunc_body(glContext)
             }
             triangleSecondVertex = triangleThirdVertexThenLightCursorThenClipRimCursor;
           } while (texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset < 1);
-LAB_000efd88:
+flushRunVertices:
           runVertexCount = texEnableBitsThenLightCursorThenRunCountThenCullResultThenLightOffset + 1;
           if (1 < runVertexCount) {
             if (lightingEnabled) {
@@ -3362,7 +3362,7 @@ LAB_000efd88:
             spareList = nextSpareList;
             if ((batchClipCodes & 0xff) != 0) {
               forwardedFpr1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenLightLoopCountThenPolygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1);
-              if (clippedVertexCount[0] == 0) goto LAB_000effc0;
+              if (clippedVertexCount[0] == 0) goto nextFanTriangle;
               if (0 < clippedVertexCount[0]) {
                 spareList = polygonList;
                 polygonList = nextSpareList;
@@ -3393,7 +3393,7 @@ LAB_000efd88:
                                          (*(undefined4 *)(glContext + 0x4688), polygonList, runBackFacingThenLightLoopCountThenPolygonVertexCount, facePolygonMode - 0x1b00);
             }
           }
-LAB_000effc0:
+nextFanTriangle:
           triangleThirdVertexThenLightCursorThenClipRimCursor = runStartRimVertexThenClipNextVertex;
         } while (runStartRimVertexThenClipNextVertex <= lastRimStart);
       }
@@ -3471,17 +3471,17 @@ void _gleRenderSmoothQuadsFunc_body(glContext)
   }
   lightingActive = (int)-(uint)lightingEnabled < 0;
   if (lightingActive) {
-LAB_000f00e4:
+applyLightingTexturingHook:
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
   }
   else {
-    if (!texturingEnabled) goto LAB_000f0124;
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000f00e4;
+    if (!texturingEnabled) goto chooseClippedOrUnclippedDraw;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
   }
   if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, vertexCursor, vertexCount);
   }
-LAB_000f0124:
+chooseClippedOrUnclippedDraw:
   if (((batchClipCodes & 0xff) == 0) && (*(char *)(glContext + 0x4e18) == '\0')) {
     if (texturingEnabled) {
       forwardedFpr1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -3527,12 +3527,12 @@ LAB_000f0124:
           if (3 < texEnableBitsThenRunVertexCountThenCullResultThenPolygonBackFacing) {
             if (twoSidedLighting) {
               faceLightFunc = *(code **)(runBackFacingThenPolygonVertexCount * 4 + glContext + 0x4de8);
-LAB_000f0264:
+lightRunVertices:
               (*faceLightFunc)(glContext,runStart,texEnableBitsThenRunVertexCountThenCullResultThenPolygonBackFacing);
             }
             else if (lightingActive) {
               faceLightFunc = *(code **)(glContext + 0x4de8);
-              goto LAB_000f0264;
+              goto lightRunVertices;
             }
             if (runBackFacingThenPolygonVertexCount == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -3574,7 +3574,7 @@ LAB_000f0264:
           spareList = nextSpareList;
           if ((batchClipCodes & 0xff) != 0) {
             forwardedFpr1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedCount,1);
-            if (clippedCount[0] == 0) goto LAB_000f0440;
+            if (clippedCount[0] == 0) goto nextQuad;
             if (0 < clippedCount[0]) {
               spareList = polygonList;
               polygonList = nextSpareList;
@@ -3587,12 +3587,12 @@ LAB_000f0264:
             texEnableBitsThenRunVertexCountThenCullResultThenPolygonBackFacing = backFacing;
             if (twoSidedLighting) {
               faceLightFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
-LAB_000f0404:
+lightClippedPolygon:
               (*faceLightFunc)(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
             else if (lightingActive) {
               faceLightFunc = *(code **)(glContext + 0x4df0);
-              goto LAB_000f0404;
+              goto lightClippedPolygon;
             }
             if (texEnableBitsThenRunVertexCountThenCullResultThenPolygonBackFacing == 0) {
               facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -3604,7 +3604,7 @@ LAB_000f0404:
                                        (*(undefined4 *)(glContext + 0x4688), polygonList, runBackFacingThenPolygonVertexCount, facePolygonMode - 0x1b00);
           }
         }
-LAB_000f0440:
+nextQuad:
         vertexCursor = vertexCursor + 0x400;
       } while (vertexCursor <= resumeCursorThenLastQuadStart);
     }
@@ -3803,7 +3803,7 @@ void _gleRenderFlatQuadsFunc_body(glContext)
           spareList = nextSpareList;
           if ((batchClipCodes & 0xff) != 0) {
             lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,polygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1);
-            if (clippedVertexCount[0] == 0) goto LAB_000f096c;
+            if (clippedVertexCount[0] == 0) goto nextQuad;
             if (0 < clippedVertexCount[0]) {
               spareList = polygonList;
               polygonList = nextSpareList;
@@ -3835,7 +3835,7 @@ void _gleRenderFlatQuadsFunc_body(glContext)
                                        (*(undefined4 *)(glContext + 0x4688), polygonList, polygonVertexCount, facePolygonMode - 0x1b00);
           }
         }
-LAB_000f096c: ;
+nextQuad: ;
       }
     }
   }
@@ -3912,17 +3912,17 @@ void _gleRenderSmoothQuadStripFunc_body(glContext)
   }
   lightingActive = (int)-(uint)lightingEnabled < 0;
   if (lightingActive) {
-LAB_000f0ab8:
+applyLightingTexturingHook:
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x5068))(glContext, vertexCursor, vertexCount);
   }
   else {
-    if (!texturingEnabled) goto LAB_000f0af8;
-    if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000f0ab8;
+    if (!texturingEnabled) goto chooseClippedOrUnclippedDraw;
+    if (*(char *)(glContext + 0x53e6) != '\0') goto applyLightingTexturingHook;
   }
   if ((texturingEnabled) && (*(char *)(glContext + 0x53e5) != '\0')) {
     forwardedFpr1 = (double)(**(double ( **)(int,int,int))(glContext + 0x53e0))(glContext, vertexCursor, vertexCount);
   }
-LAB_000f0af8:
+chooseClippedOrUnclippedDraw:
   if (((batchClipCodes & 0xff) != 0) || (*(char *)(glContext + 0x4e18) != '\0')) {
     if (texturingEnabled) {
       forwardedFpr1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x5074))(glContext, vertexCursor, vertexCount, 0);
@@ -3954,7 +3954,7 @@ joined_r0x000f0cf4:
     spareList = nextSpareListThenPolygonVertexCursor;
     polygonList = nextPolygonList;
     if ((batchClipCodes & 0xff) != 0) goto code_r0x000f0d68;
-    goto LAB_000f0da8;
+    goto cullTestPolygon;
   }
   if (texturingEnabled) {
     forwardedFpr1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -3976,7 +3976,7 @@ joined_r0x000f0cf4:
       do {
         while( true ) {
           nextQuadStartThenRunStart = quadCursorThenNextQuadStartThenFlipCursor;
-          if (lastQuadStart < vertexCursor) goto LAB_000f0c0c;
+          if (lastQuadStart < vertexCursor) goto flushRunVertices;
           quadCursorThenNextQuadStartThenFlipCursor = vertexCursor + 0x200;
           cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,quadCursorThenNextQuadStartThenFlipCursor,&backFacing,forwardedFpr1
                                 ,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
@@ -3986,7 +3986,7 @@ joined_r0x000f0cf4:
           if (runBackFacingThenFlipRemaining != backFacing) {
             facingChanged = true;
           }
-          if ((facingChanged) && (0 < texEnableBitsThenPolygonVertexCountThenRunVertexCount)) goto LAB_000f0c0c;
+          if ((facingChanged) && (0 < texEnableBitsThenPolygonVertexCountThenRunVertexCount)) goto flushRunVertices;
           texEnableBitsThenPolygonVertexCountThenRunVertexCount = texEnableBitsThenPolygonVertexCountThenRunVertexCount + 2;
           runBackFacingThenFlipRemaining = backFacing;
           vertexCursor = quadCursorThenNextQuadStartThenFlipCursor;
@@ -3994,7 +3994,7 @@ joined_r0x000f0cf4:
         }
         vertexCursor = quadCursorThenNextQuadStartThenFlipCursor;
       } while (texEnableBitsThenPolygonVertexCountThenRunVertexCount < 1);
-LAB_000f0c0c:
+flushRunVertices:
       texEnableBitsThenPolygonVertexCountThenRunVertexCount = texEnableBitsThenPolygonVertexCountThenRunVertexCount + 2;
       if (3 < texEnableBitsThenPolygonVertexCountThenRunVertexCount) {
         if (twoSidedLighting) {
@@ -4006,12 +4006,12 @@ LAB_000f0c0c:
             } while ((int)quadCursorThenNextQuadStartThenFlipCursor <= (int)(nextQuadStartThenRunStart + 0x100));
           }
           faceLightFunc = *(code **)(runBackFacingThenFlipRemaining * 4 + glContext + 0x4de8);
-LAB_000f0c6c:
+lightRunVertices:
           (*faceLightFunc)(glContext,nextQuadStartThenRunStart,texEnableBitsThenPolygonVertexCountThenRunVertexCount);
         }
         else if (lightingActive) {
           faceLightFunc = *(code **)(glContext + 0x4de8);
-          goto LAB_000f0c6c;
+          goto lightRunVertices;
         }
         if (runBackFacingThenFlipRemaining == 0) {
           facePolygonMode = *(ushort *)(glContext + 0x34d0);
@@ -4033,7 +4033,7 @@ code_r0x000f0d68:
     polygonList = nextSpareListThenPolygonVertexCursor;
     texEnableBitsThenPolygonVertexCountThenRunVertexCount = clippedCount[0];
   }
-LAB_000f0da8:
+cullTestPolygon:
   if ((faceTestNeeded != '\0') &&
      (cullResultThenBackFacing = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,texEnableBitsThenPolygonVertexCountThenRunVertexCount,&backFacing), forwardedFpr1 = f1AfterCall2,
      cullResultThenBackFacing != 0)) goto joined_r0x000f0cf4;
@@ -4057,11 +4057,11 @@ LAB_000f0da8:
     faceLightFunc = *(code **)(backFacing * 4 + glContext + 0x4df0);
   }
   else {
-    if (!lightingActive) goto LAB_000f0e50;
+    if (!lightingActive) goto selectFacePolygonMode;
     faceLightFunc = *(code **)(glContext + 0x4df0);
   }
   (*faceLightFunc)(glContext,polygonList,texEnableBitsThenPolygonVertexCountThenRunVertexCount);
-LAB_000f0e50:
+selectFacePolygonMode:
   if (cullResultThenBackFacing == 0) {
     facePolygonMode = *(ushort *)(glContext + 0x34d0);
   }
@@ -4180,7 +4180,7 @@ joined_r0x000f1240:
       spareList = nextSpareList;
       polygonList = nextPolygonList;
       if ((batchClipCodes & 0xff) != 0) goto code_r0x000f12b4;
-      goto LAB_000f12f4;
+      goto cullTestPolygon;
     }
     if (texturingEnabledThenFacingChanged) {
       lastCalleeF1 = (double)(**(double ( **)(int,int,int,int))(glContext + 0x506c))(glContext, vertexCursor, vertexCount, 0);
@@ -4213,7 +4213,7 @@ joined_r0x000f1240:
         do {
           while( true ) {
             runStart = cullPathNextQuadStart;
-            if (lastQuadStart < vertexCursor) goto LAB_000f1138;
+            if (lastQuadStart < vertexCursor) goto flushRunVertices;
             cullPathNextQuadStart = vertexCursor + 0x200;
             cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,cullPathNextQuadStart,&backFacing,
                                   lastCalleeF1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78
@@ -4223,7 +4223,7 @@ joined_r0x000f1240:
             if (runBackFacingThenPolygonVertexCount != backFacing) {
               texturingEnabledThenFacingChanged = true;
             }
-            if ((texturingEnabledThenFacingChanged) && (0 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset)) goto LAB_000f1138;
+            if ((texturingEnabledThenFacingChanged) && (0 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset)) goto flushRunVertices;
             texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 2;
             runBackFacingThenPolygonVertexCount = backFacing;
             vertexCursor = cullPathNextQuadStart;
@@ -4231,7 +4231,7 @@ joined_r0x000f1240:
           }
           vertexCursor = cullPathNextQuadStart;
         } while (texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset < 1);
-LAB_000f1138:
+flushRunVertices:
         if (3 < texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset + 2) {
           if (lightingEnabled) {
             lightFaceIndex = runBackFacingThenPolygonVertexCount;
@@ -4272,7 +4272,7 @@ code_r0x000f12b4:
       polygonList = nextSpareList;
       runBackFacingThenPolygonVertexCount = clippedVertexCount[0];
     }
-LAB_000f12f4:
+cullTestPolygon:
     if ((faceTestNeeded == '\0') ||
        (texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset = ((int (*)())_gleCullPolygonPtrStack)(glContext,polygonList,runBackFacingThenPolygonVertexCount,&backFacing), lastCalleeF1 = f1AfterCall2,
        texEnableBitsThenLitVertexThenRunVertexCountThenCullResultThenLightFuncOffset == 0)) {
@@ -4561,7 +4561,7 @@ void _gleSelectTrianglesFunc_body(glContext)
             spareList = nextSpareList;
             if ((batchClipCodes & 0xff) != 0) {
               f1AfterHookCall = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,nextSpareList,clippedVertexCount,1);
-              if (clippedVertexCount[0] == 0) goto LAB_000f19ac;
+              if (clippedVertexCount[0] == 0) goto nextTriangle;
               if (0 < clippedVertexCount[0]) {
                 spareList = polygonList;
                 polygonList = nextSpareList;
@@ -4582,7 +4582,7 @@ void _gleSelectTrianglesFunc_body(glContext)
               f1AfterHookCall = (double)_gleSelectPolygonPtr(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
           }
-LAB_000f19ac:
+nextTriangle:
           vertexCursor = vertexCursor + 0x300;
         } while (vertexCursor <= vertexCountThenLastTriangleStart);
       }
@@ -4716,11 +4716,11 @@ void _gleSelectTriangleStripFunc_body(glContext)
               *triangleVertexList = runStart + 0x200;
               triangleVertexList[1] = stripParityThenDrawStartVertex;
               lastCalleeF1 = (double)_gleSelectPolygonPtr(glContext,triangleVertexList,3);
-              if (runVertexCount < 3) goto LAB_000f1c00;
+              if (runVertexCount < 3) goto nextStripTriangle;
             }
             lastCalleeF1 = (double)_gleSelectTriangleStrip(glContext,stripParityThenDrawStartVertex,runVertexCount);
           }
-LAB_000f1c00: ;
+nextStripTriangle: ;
         } while (vertexCursor <= batchClipCodesThenLastTriangleStartVertex);
       }
     }
@@ -4761,7 +4761,7 @@ LAB_000f1c00: ;
             spareList = nextSpareList;
             if ((batchClipCodesThenLastTriangleStartVertex & 0xff) != 0) {
               lastCalleeF1 = (double)_gleClipPoly(glContext,polygonVertexList,lastBackFacingThenPolygonVertexCount,batchClipCodesThenLastTriangleStartVertex & 0xff,nextSpareList,clippedCount,1);
-              if (clippedCount[0] == 0) goto LAB_000f1d94;
+              if (clippedCount[0] == 0) goto nextStripTriangleAfterClip;
               if (0 < clippedCount[0]) {
                 spareList = polygonVertexList;
                 lastBackFacingThenPolygonVertexCount = clippedCount[0];
@@ -4782,7 +4782,7 @@ LAB_000f1c00: ;
               lastCalleeF1 = (double)_gleSelectPolygonPtr(glContext,polygonVertexList,lastBackFacingThenPolygonVertexCount);
             }
           }
-LAB_000f1d94: ;
+nextStripTriangleAfterClip: ;
         } while (vertexCursor <= runStartStripParityThenLastTriangleStartVertex);
       }
     }
@@ -4870,7 +4870,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
           do {
             while( true ) {
               runStart = nextFanVertexThenRunStart;
-              if (vertexCountThenSecondLastVertexAddr < fanVertexCursor) goto LAB_000f1f60;
+              if (vertexCountThenSecondLastVertexAddr < fanVertexCursor) goto flushRunVertices;
               nextFanVertexThenRunStart = fanVertexCursor + 0x100;
               cullTriangleResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanVertexCursor,nextFanVertexThenRunStart,0,&backFacing,lastCalleeF1,incomingFpr2,incomingFpr3,
                                        incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
@@ -4880,7 +4880,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
               if (runBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto LAB_000f1f60;
+              if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto flushRunVertices;
               runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 1;
               runBackFacingThenPolygonVertexCount = backFacing;
               fanVertexCursor = nextFanVertexThenRunStart;
@@ -4888,7 +4888,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
             }
             fanVertexCursor = nextFanVertexThenRunStart;
           } while (runVertexCountThenCullResultThenBackFacing < 1);
-LAB_000f1f60:
+flushRunVertices:
           runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 1;
           if (1 < runVertexCountThenCullResultThenBackFacing) {
             if ((!noVertexProgram) && (vertexProgramTwoSide)) {
@@ -4929,7 +4929,7 @@ LAB_000f1f60:
             spareList = swapTargetListThenFlipCursor;
             if ((batchClipCodes & 0xff) != 0) {
               lastCalleeF1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,swapTargetListThenFlipCursor,clippedVertexCount,1);
-              if (clippedVertexCount[0] == 0) goto LAB_000f20f4;
+              if (clippedVertexCount[0] == 0) goto nextFanTriangle;
               if (0 < clippedVertexCount[0]) {
                 spareList = polygonList;
                 polygonList = swapTargetListThenFlipCursor;
@@ -4950,7 +4950,7 @@ LAB_000f1f60:
               lastCalleeF1 = (double)_gleSelectPolygonPtr(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
           }
-LAB_000f20f4:
+nextFanTriangle:
           secondFanVertex = nextFanVertex;
         } while (nextFanVertex <= vertexCountThenSecondLastVertexAddr);
       }
@@ -5096,7 +5096,7 @@ void _gleSelectQuadsFunc_body(glContext)
             spareList = oldPolygonListThenVertexPtrCursor;
             if ((batchClipCodes & 0xff) != 0) {
               forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,lastBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,oldPolygonListThenVertexPtrCursor,clipCount,1);
-              if (clipCount[0] == 0) goto LAB_000f2450;
+              if (clipCount[0] == 0) goto nextQuad;
               if (0 < clipCount[0]) {
                 spareList = polygonList;
                 lastBackFacingThenPolygonVertexCount = clipCount[0];
@@ -5117,7 +5117,7 @@ void _gleSelectQuadsFunc_body(glContext)
               forwardedFloatArg1 = (double)_gleSelectPolygonPtr(glContext,polygonList,lastBackFacingThenPolygonVertexCount);
             }
           }
-LAB_000f2450:
+nextQuad:
           vertexCursor = vertexCursor + 0x400;
         } while (vertexCursor <= vertexCountThenLastQuadStart);
       }
@@ -5202,7 +5202,7 @@ void _gleSelectQuadStripFunc_body(glContext)
           do {
             while( true ) {
               runStartThenNextQuadStart = nextQuadStartThenRunStart;
-              if (vertexCountThenLastQuadStart < vertexCursor) goto LAB_000f2614;
+              if (vertexCountThenLastQuadStart < vertexCursor) goto flushRunVertices;
               nextQuadStartThenRunStart = vertexCursor + 0x200;
               cullResultThenFlipCount = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,nextQuadStartThenRunStart,&backFacing,
                                    forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
@@ -5212,7 +5212,7 @@ void _gleSelectQuadStripFunc_body(glContext)
               if (runBackFacingThenPolygonVertexCount != backFacing) {
                 facingChanged = true;
               }
-              if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto LAB_000f2614;
+              if ((facingChanged) && (0 < runVertexCountThenCullResultThenBackFacing)) goto flushRunVertices;
               runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 2;
               runBackFacingThenPolygonVertexCount = backFacing;
               vertexCursor = nextQuadStartThenRunStart;
@@ -5220,7 +5220,7 @@ void _gleSelectQuadStripFunc_body(glContext)
             }
             vertexCursor = nextQuadStartThenRunStart;
           } while (runVertexCountThenCullResultThenBackFacing < 1);
-LAB_000f2614:
+flushRunVertices:
           runVertexCountThenCullResultThenBackFacing = runVertexCountThenCullResultThenBackFacing + 2;
           if (3 < runVertexCountThenCullResultThenBackFacing) {
             if ((!vertexProgramThenFixedFunctionPath) && (flipColorsNeeded)) {
@@ -5261,7 +5261,7 @@ LAB_000f2614:
             spareList = oldPolygonListThenVertexPtrCursor;
             if ((batchClipCodes & 0xff) != 0) {
               forwardedFloatArg1 = (double)_gleClipPoly(glContext,polygonList,runBackFacingThenPolygonVertexCount,batchClipCodes & 0xff,oldPolygonListThenVertexPtrCursor,clipCount,1);
-              if (clipCount[0] == 0) goto LAB_000f27ac;
+              if (clipCount[0] == 0) goto nextQuadStripQuad;
               if (0 < clipCount[0]) {
                 spareList = polygonList;
                 runBackFacingThenPolygonVertexCount = clipCount[0];
@@ -5282,7 +5282,7 @@ LAB_000f2614:
               forwardedFloatArg1 = (double)_gleSelectPolygonPtr(glContext,polygonList,runBackFacingThenPolygonVertexCount);
             }
           }
-LAB_000f27ac:
+nextQuadStripQuad:
           vertexCursor = runStartThenNextQuadStart;
         } while (runStartThenNextQuadStart <= vertexCountThenLastQuadStart);
       }
@@ -5334,7 +5334,7 @@ void _gleFlushLineLoopFunc(glContext)
   if (*(char *)(glContext + 0x4a18) == '\0') {
     vertexSizeBytes = *(short *)(glContext + 0x487c);
     copyIndexThenRemaining = 0;
-    if ((int)vertexSizeBytes >> 3 < 1) goto LAB_000f291c;
+    if ((int)vertexSizeBytes >> 3 < 1) goto computeVertexCopyCount;
     do {
       byteOffset = copyIndexThenRemaining * 8;
       copyIndexThenRemaining = copyIndexThenRemaining + 1;
@@ -5343,7 +5343,7 @@ void _gleFlushLineLoopFunc(glContext)
     } while (copyIndexThenRemaining < (int)vertexSizeBytes >> 3);
   }
   vertexSizeBytes = *(short *)(glContext + 0x487c);
-LAB_000f291c:
+computeVertexCopyCount:
   copyIndexThenRemaining = (int)vertexSizeBytes >> 3;
   if (0 < copyIndexThenRemaining) {
     dstCursor = lastVertexCopy;

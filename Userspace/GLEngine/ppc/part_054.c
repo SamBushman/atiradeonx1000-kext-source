@@ -1349,11 +1349,11 @@ void _gleGenerateMipmapData(glContext, texture, face, sourceLevel, lastLevelThen
         return;
       }
       dimensions = 1;
-      goto LAB_000fa6b0;
+      goto computeSourceImageRecord;
     }
     dimensions = 2;
   }
-LAB_000fa6b0:
+computeSourceImageRecord:
   faceOffset = face * 0x168;
   levelRecordThenComponentCount = texture + faceOffset + sourceLevel * 0x18;
   sourceImage = levelRecordThenComponentCount + 0xc4;
@@ -1372,9 +1372,9 @@ LAB_000fa6b0:
     filter1D = (code *)PTR__gle332Filter1_0011156c;
     filter2D = (code *)PTR__gle332Filter2_00111568;
     filter3D = (code *)PTR__gle332Filter3_00111564;
-LAB_000faa98:
+useOneBytePerPixel:
     bytesPerPixel = 1;
-    goto LAB_000facc8;
+    goto finishFormatSelection;
   }
   if (0x8032 >= typeBorderDepthOrRowCount) {
     pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x1400) << 3 | (0x1400 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x1400) << 1 |
@@ -1384,7 +1384,7 @@ LAB_000faa98:
       filter1D = (code *)PTR__gleByteFilter1_001115c0;
       filter2D = (code *)PTR__gleByteFilter2_001115bc;
       filter3D = (code *)PTR__gleByteFilter3_001115b8;
-      goto LAB_000facc8;
+      goto finishFormatSelection;
     }
     if (0x1400 >= typeBorderDepthOrRowCount) {
       pixelTypeCompareCr = (typeBorderDepthOrRowCount < 5) << 3 | (5 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 5) << 1 | in_xer_so & 1;
@@ -1428,7 +1428,7 @@ LAB_000faa98:
             _glgProcessPixels(iStack00000018 + 0x31a8,&decodeSrcImagePtr,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,
                               iStack00000018,incomingR10);
             bytesPerPixel = 4;
-            goto LAB_000facc8;
+            goto finishFormatSelection;
           }
           pixelTypeCompareCr = (typeBorderDepthOrRowCount == 0) << 3 | (1 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 1) << 1 | in_xer_so & 1;
           if (typeBorderDepthOrRowCount != 1) {
@@ -1437,7 +1437,7 @@ LAB_000faa98:
           filter1D = (code *)PTR__gles8s8Filter1_001114e8;
           filter2D = (code *)PTR__gles8s8Filter2_001114e4;
           filter3D = (code *)PTR__gles8s8Filter3_001114e0;
-          goto LAB_000fac40;
+          goto useTwoBytesPerPixel;
         }
         pixelTypeCompareCr = (typeBorderDepthOrRowCount < 7) << 3 | (7 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 7) << 1 | in_xer_so & 1;
         if (typeBorderDepthOrRowCount == 7) {
@@ -1460,7 +1460,7 @@ LAB_000faa98:
           filter3D = (code *)PTR__gles8s8s8s8Filter3_001114b0;
         }
       }
-      goto LAB_000facc4;
+      goto useFourBytesPerPixel;
     }
     pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x1404) << 3 | (0x1404 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x1404) << 1 |
              in_xer_so & 1;
@@ -1483,15 +1483,15 @@ LAB_000faa98:
             filter1D = (code *)PTR__gleUbyteFilter1_001115cc;
             filter2D = (code *)PTR__gleUbyteFilter2_001115c8;
             filter3D = (code *)PTR__gleUbyteFilter3_001115c4;
-            goto LAB_000facc8;
+            goto finishFormatSelection;
           }
           filter1D = (code *)PTR__gleUshortFilter1_001115b4;
           filter2D = (code *)PTR__gleUshortFilter2_001115b0;
           filter3D = (code *)PTR__gleUshortFilter3_001115ac;
         }
-LAB_000faa54:
+useTwoBytesPerComponent:
         bytesPerPixel = levelRecordThenComponentCount << 1;
-        goto LAB_000facc8;
+        goto finishFormatSelection;
       }
       pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x1406) << 3 | (0x1406 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x1406) << 1 |
                in_xer_so & 1;
@@ -1510,7 +1510,7 @@ LAB_000faa54:
           filter1D = (code *)PTR__gleHalfFloatFilter1_00111578;
           filter2D = (code *)PTR__gleHalfFloatFilter2_00111574;
           filter3D = (code *)PTR__gleHalfFloatFilter3_00111570;
-          goto LAB_000faa54;
+          goto useTwoBytesPerComponent;
         }
         filter1D = (code *)PTR__gleUintFilter1_0011159c;
         filter2D = (code *)PTR__gleUintFilter2_00111598;
@@ -1518,16 +1518,16 @@ LAB_000faa54:
       }
     }
     bytesPerPixel = levelRecordThenComponentCount << 2;
-    goto LAB_000facc8;
+    goto finishFormatSelection;
   }
   pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x8365) << 3 | (0x8365 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x8365) << 1 | in_xer_so & 1
   ;
   if (typeBorderDepthOrRowCount == 0x8365) {
-LAB_000faac0:
+selectPacked4444Filters:
     filter1D = (code *)PTR__gle4444Filter1_00111548;
     filter2D = (code *)PTR__gle4444Filter2_00111544;
     filter3D = (code *)PTR__gle4444Filter3_00111540;
-LAB_000fac40:
+useTwoBytesPerPixel:
     bytesPerPixel = 2;
   }
   else {
@@ -1541,17 +1541,17 @@ LAB_000fac40:
             pixelPairShift = 1;
             filter1D = (code *)PTR__gle8888Filter1_001115d8;
             bytesPerPixel = 4;
-            goto LAB_000facc8;
+            goto finishFormatSelection;
           }
           filter1D = (code *)PTR__gle88Filter1_00111524;
           filter2D = (code *)PTR__gle88Filter2_00111520;
           filter3D = (code *)PTR__gle88Filter3_0011151c;
-          goto LAB_000fac40;
+          goto useTwoBytesPerPixel;
         }
         pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x8367) << 3 | (0x8367 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x8367) << 1 |
                  in_xer_so & 1;
         if (typeBorderDepthOrRowCount == 0x8367) {
-LAB_000fab84:
+selectPacked8888Filters:
           filter1D = (code *)PTR__gle8888Filter1_001115d8;
         }
         else {
@@ -1559,7 +1559,7 @@ LAB_000fab84:
             filter1D = (code *)PTR__gle1555RevFilter1_00111530;
             filter2D = (code *)PTR__gle1555RevFilter2_0011152c;
             filter3D = (code *)PTR__gle1555RevFilter3_00111528;
-            goto LAB_000fac40;
+            goto useTwoBytesPerPixel;
           }
           pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x8368) << 3 | (0x8368 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x8368) << 1 |
                    in_xer_so & 1;
@@ -1602,7 +1602,7 @@ LAB_000fab84:
             filter1D = (code *)PTR__gle233RevFilter1_00111560;
             filter2D = (code *)PTR__gle233RevFilter2_0011155c;
             filter3D = (code *)PTR__gle233RevFilter3_00111558;
-            goto LAB_000faa98;
+            goto useOneBytePerPixel;
           }
           if (typeBorderDepthOrRowCount < 0x8362) {
             return;
@@ -1615,23 +1615,23 @@ LAB_000fab84:
           pixelTypeCompareCr = (typeBorderDepthOrRowCount < 0x8034) << 3 | (0x8034 < typeBorderDepthOrRowCount) << 2 | (typeBorderDepthOrRowCount == 0x8034) << 1 |
                    in_xer_so & 1;
           if (typeBorderDepthOrRowCount != 0x8034) {
-            if (0x8034 < typeBorderDepthOrRowCount) goto LAB_000fab84;
-            goto LAB_000faac0;
+            if (0x8034 < typeBorderDepthOrRowCount) goto selectPacked8888Filters;
+            goto selectPacked4444Filters;
           }
           filter1D = (code *)PTR__gle5551Filter1_0011153c;
           filter2D = (code *)PTR__gle5551Filter2_00111538;
           filter3D = (code *)PTR__gle5551Filter3_00111534;
         }
-        goto LAB_000fac40;
+        goto useTwoBytesPerPixel;
       }
       filter1D = (code *)PTR__gle1010102Filter1_00111518;
       filter2D = (code *)PTR__gle1010102Filter2_00111514;
       filter3D = (code *)PTR__gle1010102Filter3_00111510;
     }
-LAB_000facc4:
+useFourBytesPerPixel:
     bytesPerPixel = 4;
   }
-LAB_000facc8:
+finishFormatSelection:
   typeBorderDepthOrRowCount = (uint)*(byte *)(sourceImage + 10);
   moreThanOneDimension = 1 < dimensions;
   isOneDimensional = dimensions == 1;
@@ -1830,11 +1830,11 @@ LAB_000facc8:
       incomingR10 = 0;
       typeBorderDepthOrRowCount = 1;
       destHeight16 = *(ushort *)(destLevelRecord + 0xca);
-LAB_000fb8d8:
+loadDestHeight:
       destHeight = (uint)destHeight16;
       incomingR8 = borderCopy;
       srcCursorLevelImageOrOffset = borderCopy;
-LAB_000fb8dc:
+modifyPluginTextureLevel:
       lastLevelThenLevelArg = nextLevel;
       _gleModifyPluginTextureLevel
                 (iStack00000018,iStack0000001c,destLevelRecord + 0xc4,iStack00000020,nextLevel,incomingR8,srcCursorLevelImageOrOffset,
@@ -2077,7 +2077,7 @@ LAB_000fb8dc:
         destHeight16 = *(ushort *)(destLevelRecord + 0xca);
         typeBorderDepthOrRowCount = (uint)*(ushort *)(destLevelRecord + 0xcc);
         incomingR10 = borderCopy;
-        goto LAB_000fb8d8;
+        goto loadDestHeight;
       }
     }
     else if (isOneDimensional) {
@@ -2111,7 +2111,7 @@ LAB_000fb8dc:
       destHeight = 1;
       incomingR8 = twiceBorder >> 1;
       srcCursorLevelImageOrOffset = 0;
-      goto LAB_000fb8dc;
+      goto modifyPluginTextureLevel;
     }
     nextLevel = nextLevel + 1;
     srcCursorLevelImageOrOffset = destLevelRecord + 0xc4;
@@ -2163,11 +2163,11 @@ int _gleGenerateEmptyMipmaps(glContext, textureObject, face, baseLevel, lastLeve
         return glContext;
       }
       dimensions = 1;
-      goto LAB_000fbb7c;
+      goto computeBaseLevelOffsets;
     }
     dimensions = 2;
   }
-LAB_000fbb7c:
+computeBaseLevelOffsets:
   faceBaseThenNextLevel = textureObject + face * 0x168;
   baseOffsetThenPreviousLevel = faceBaseThenNextLevel + baseLevel * 0x18;
   componentCount = _gleComponents((uint)*(ushort *)(baseOffsetThenPreviousLevel + 0xd4));
@@ -2454,7 +2454,7 @@ int _gleLookUpColorTable(glContext, target)
   activeUnitThenTargetObject = *(int *)(glContext + 0x53d4);
   if (target == 0x80d2) {
     activeUnitThenTargetObject = *(int *)(glContext + 0x52c4);
-    goto LAB_000fc364;
+    goto returnTableFromTargetObject;
   }
   if (target < 0x80d3) {
     if (target == 0x8064) {
@@ -2466,17 +2466,17 @@ int _gleLookUpColorTable(glContext, target)
           if (target < 0xde2) {
             if (target == 0xde0) {
               activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 0x14 + glContext + 0x5164);
-              goto LAB_000fc320;
+              goto returnTableFromUnitSlot;
             }
           }
           else if (target == 0x8063) {
             activeUnitThenTargetObject = *(int *)(glContext + 0x52b8);
-            goto LAB_000fc364;
+            goto returnTableFromTargetObject;
           }
           return 0;
         }
         activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 0x14 + glContext + 0x5160);
-        goto LAB_000fc320;
+        goto returnTableFromUnitSlot;
       }
       if (target == 0x8070) {
         activeUnitThenTargetObject = *(int *)(glContext + 0x52ac);
@@ -2487,7 +2487,7 @@ int _gleLookUpColorTable(glContext, target)
             return 0;
           }
           activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 0x14 + glContext + 0x5158);
-          goto LAB_000fc320;
+          goto returnTableFromUnitSlot;
         }
         if (target == 0x80d0) {
           activeUnitThenTargetObject = *(int *)(glContext + 0x52bc);
@@ -2500,7 +2500,7 @@ int _gleLookUpColorTable(glContext, target)
         }
       }
     }
-LAB_000fc364:
+returnTableFromTargetObject:
     return activeUnitThenTargetObject + 0x10;
   }
   if (target != 0x84f5) {
@@ -2517,33 +2517,33 @@ LAB_000fc364:
             return 0;
           }
           activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 4 + glContext + 0x52d4);
-          goto LAB_000fc320;
+          goto returnTableFromUnitSlot;
         }
         activeUnitThenTargetObject = *(int *)(glContext + 0x52d0);
       }
-      goto LAB_000fc364;
+      goto returnTableFromTargetObject;
     }
     if (target == 0x8513) {
       activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 0x14 + glContext + 0x5154);
-      goto LAB_000fc320;
+      goto returnTableFromUnitSlot;
     }
     if (target < 0x8514) {
       if (target != 0x84f7) {
         return 0;
       }
       activeUnitThenTargetObject = *(int *)(glContext + 0x52b0);
-      goto LAB_000fc364;
+      goto returnTableFromTargetObject;
     }
     if (target == 0x851b) {
       activeUnitThenTargetObject = *(int *)(glContext + 0x52a8);
-      goto LAB_000fc364;
+      goto returnTableFromTargetObject;
     }
     if (target != 0x85b3) {
       return 0;
     }
   }
   activeUnitThenTargetObject = *(int *)(activeUnitThenTargetObject * 0x14 + glContext + 0x515c);
-LAB_000fc320:
+returnTableFromUnitSlot:
   return activeUnitThenTargetObject + 0x10;
 }
 
@@ -2557,7 +2557,7 @@ int _gleLookUpNonProxyColorTable(glContext, target)
   textureUnitThenTableObject = *(int *)(glContext + 0x53d4);
   if (target == 0x80d1) {
     textureUnitThenTableObject = *(int *)(glContext + 0x52c0);
-LAB_000fc4f8:
+returnTableFromTargetObject:
     return textureUnitThenTableObject + 0x10;
   }
   if (target < 0x80d2) {
@@ -2576,34 +2576,34 @@ LAB_000fc4f8:
           return 0;
         }
         textureUnitThenTableObject = *(int *)(glContext + 0x52bc);
-        goto LAB_000fc4f8;
+        goto returnTableFromTargetObject;
       }
       textureUnitThenTableObject = *(int *)(textureUnitThenTableObject * 0x14 + glContext + 0x5158);
     }
-    goto LAB_000fc4a4;
+    goto returnTableFromUnitSlot;
   }
   if (target != 0x84f5) {
     if (target < 0x84f6) {
       if (target == 0x80d2) {
         textureUnitThenTableObject = *(int *)(glContext + 0x52c4);
-        goto LAB_000fc4f8;
+        goto returnTableFromTargetObject;
       }
       if (target != 0x81fb) {
         return 0;
       }
       textureUnitThenTableObject = *(int *)(textureUnitThenTableObject * 4 + glContext + 0x52d4);
-      goto LAB_000fc4a4;
+      goto returnTableFromUnitSlot;
     }
     if (target == 0x8513) {
       textureUnitThenTableObject = *(int *)(textureUnitThenTableObject * 0x14 + glContext + 0x5154);
-      goto LAB_000fc4a4;
+      goto returnTableFromUnitSlot;
     }
     if (target != 0x85b3) {
       return 0;
     }
   }
   textureUnitThenTableObject = *(int *)(textureUnitThenTableObject * 0x14 + glContext + 0x515c);
-LAB_000fc4a4:
+returnTableFromUnitSlot:
   return textureUnitThenTableObject + 0x10;
 }
 

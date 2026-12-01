@@ -435,10 +435,10 @@ void _gleVPSetFuncOutputDesc(outputRecords, outputCount, funcDesc, extraOutput)
         break;
       case 1:
         streamType = 0;
-LAB_000b4b78:
+advanceOutputRecord:
         leadingIndexNext = recordIndexThenLeadingIndex + 1;
         streamWordIndex = recordIndexThenLeadingIndex;
-        goto LAB_000b4c00;
+        goto writeOutputDescWord;
       case 2:
         streamType = 2;
         break;
@@ -459,7 +459,7 @@ LAB_000b4b78:
         break;
       case 9:
         streamType = (descHeaderThenOutputRecord & 0x1f) + 0x10;
-        if ((descHeaderThenOutputRecord & 0x1f) == 0) goto LAB_000b4b78;
+        if ((descHeaderThenOutputRecord & 0x1f) == 0) goto advanceOutputRecord;
         break;
       case 10:
         streamType = 0x2e;
@@ -484,7 +484,7 @@ LAB_000b4b78:
       streamWordIndex = trailingIndex;
       trailingIndex = trailingIndex + 1;
       leadingIndexNext = recordIndexThenLeadingIndex;
-LAB_000b4c00:
+writeOutputDescWord:
       recordIndexThenLeadingIndex = loopIndex << 4;
       loopIndex = loopIndex + 1;
       *(ushort *)((int)funcDesc + streamWordIndex * 2 + 4) =
@@ -584,7 +584,7 @@ void _gleSetFunctionIDFromList(glContext, streamSizes, funcDesc)
       componentCount = (uint)*(byte *)(streamSizes + streamSlot + 0xc);
       if (componentCount == 0) {
         if (*(byte *)(streamSizes + 0xc) == 0) {
-          if (*(byte *)(streamSizes + 0x1c) == 0) goto LAB_000b4e5c;
+          if (*(byte *)(streamSizes + 0x1c) == 0) goto loadDefaultComponentCount;
           componentCount = (int)(uint)*(byte *)(streamSizes + 0x1c) >> 2;
           streamSlot = 0x10;
           *(ushort *)(funcDesc + 1) = streamWord & 0x3ff | 0x4000;
@@ -599,21 +599,21 @@ void _gleSetFunctionIDFromList(glContext, streamSizes, funcDesc)
         componentCount = (int)componentCount >> 2;
       }
       streamType = 6;
-LAB_000b4e60:
+loadSlotOffset:
       slotOffset = (ushort)slotOffsets[streamSlot];
     }
     else {
       if (((streamSlot - 1 < 6) || (streamSlot - 8 < 8)) || (streamSlot - 0x11 < 0xf)) {
         componentCount = (uint)*(byte *)(streamSizes + streamSlot + 0xc);
         if (componentCount == 0) {
-LAB_000b4e5c:
+loadDefaultComponentCount:
           componentCount = (uint)*(byte *)(arrayDefaults + 0x400 + streamSlot);
         }
         else {
           componentCount = (int)componentCount >> 2;
           streamType = 5 - ((int)-(streamSlot ^ 6) >> 0x1f);
         }
-        goto LAB_000b4e60;
+        goto loadSlotOffset;
       }
       componentCount = (uint)(7 < streamSlot - 0x20);
       slotOffset = 0;

@@ -10,27 +10,27 @@ use	_gleGetHistogram	bVar2	formatIsBgr	CONFIRMED	format == 0x80e0 (GL_BGR)	^\s*i
 use	_gleGetHistogram	bVar2	formatIsBgr	CONFIRMED	format == 0x80e0 (GL_BGR)	^\s*if\ \(bVar2\)\ \{$@4	+1
 use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*bVar3\ =\ param_4\ ==\ 0x80e1;$	+1
 use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*if\ \(bVar3\)\ \{$	+1
-use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*if\ \(!bVar3\)\ goto\ LAB_000d3734;$	+1
+use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*if\ \(!bVar3\)\ goto\ nextHistogramBin;$	+1
 use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*if\ \(bVar3\)\ \{$@2	+1
 use	_gleGetHistogram	bVar3	formatIsBgra	CONFIRMED	format == 0x80e1 (GL_BGRA)	^\s*if\ \(bVar3\)\ \{$@3	+1
 use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*bVar4\ =\ param_4\ ==\ 0x1903;$	+1
 use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*else\ if\ \(bVar4\)\ \{$	+1
-use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(bVar4\)\ goto\ LAB_000d309c;$	+1
-use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(\(bVar4\)\ \|\|\ \(fVar21\ =\ GH_U2F\(local_7c\),\ !bVar5\)\)\ goto\ LAB_000d32bc;$	+1
-use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(\(bVar4\)\ \|\|\ \(uVar17\ =\ \(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_7c\)\ \+\ 2\)\),\ !bVar5\)\)\ goto\ LAB_000d30c0;$	+1
+use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(bVar4\)\ goto\ selectByteFirstComponent;$	+1
+use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(\(bVar4\)\ \|\|\ \(fVar21\ =\ GH_U2F\(local_7c\),\ !bVar5\)\)\ goto\ storeFloatSingleComponent;$	+1
+use	_gleGetHistogram	bVar4	formatIsRed	CONFIRMED	format == 0x1903 (GL_RED)	^\s*if\ \(\(bVar4\)\ \|\|\ \(uVar17\ =\ \(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_7c\)\ \+\ 2\)\),\ !bVar5\)\)\ goto\ storeSingleUshortComponent;$	+1
 use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*bVar5\ =\ param_4\ !=\ 0x1904;$	+1
-use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(bVar5\)\ goto\ LAB_000d3734;$	+1
-use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(bVar5\)\ goto\ LAB_000d3734;$@2	+1
-use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(\(bVar4\)\ \|\|\ \(fVar21\ =\ GH_U2F\(local_7c\),\ !bVar5\)\)\ goto\ LAB_000d32bc;$	+1
-use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(\(bVar4\)\ \|\|\ \(uVar17\ =\ \(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_7c\)\ \+\ 2\)\),\ !bVar5\)\)\ goto\ LAB_000d30c0;$	+1
+use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(bVar5\)\ goto\ nextHistogramBin;$	+1
+use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(bVar5\)\ goto\ nextHistogramBin;$@2	+1
+use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(\(bVar4\)\ \|\|\ \(fVar21\ =\ GH_U2F\(local_7c\),\ !bVar5\)\)\ goto\ storeFloatSingleComponent;$	+1
+use	_gleGetHistogram	bVar5	formatIsNotGreen	CONFIRMED	format != 0x1904 (GL_GREEN)	^\s*if\ \(\(bVar4\)\ \|\|\ \(uVar17\ =\ \(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_7c\)\ \+\ 2\)\),\ !bVar5\)\)\ goto\ storeSingleUshortComponent;$	+1
 use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*bVar6\ =\ param_4\ ==\ 0x1906;$	+1
 use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(bVar6\)\ \{$	+1
 use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(!bVar6\)\ \{$	+1
-use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(bVar6\)\ goto\ LAB_000d32bc;$	+1
-use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(bVar6\)\ goto\ LAB_000d30c0;$	+1
+use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(bVar6\)\ goto\ storeFloatSingleComponent;$	+1
+use	_gleGetHistogram	bVar6	formatIsAlpha	CONFIRMED	format == 0x1906 (GL_ALPHA)	^\s*if\ \(bVar6\)\ goto\ storeSingleUshortComponent;$	+1
 use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*bVar7\ =\ param_4\ ==\ 0x1907;$	+1
-use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(!bVar7\)\ goto\ LAB_000d3734;$	+1
-use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(!bVar7\)\ goto\ LAB_000d3734;$@2	+1
+use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(!bVar7\)\ goto\ nextHistogramBin;$	+1
+use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(!bVar7\)\ goto\ nextHistogramBin;$@2	+1
 use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(bVar7\)\ \{$	+1
 use	_gleGetHistogram	bVar7	formatIsRgb	CONFIRMED	format == 0x1907 (GL_RGB)	^\s*if\ \(bVar7\)\ \{$@2	+1
 use	_gleGetHistogram	bVar8	swapBytes	INFERRED	pixel-store swap-bytes flag (ctx+0x31c8): selects the byte-swapped copy of every value (the GH_F2U shift/or sequence swaps the 4 bytes)	^\s*bVar8\ =\ \*\(char\ \*\)\(param_1\ \+\ 0x31c8\)\ !=\ '\\0';$	+1
@@ -40,29 +40,29 @@ use	_gleGetHistogram	bVar8	swapBytes	INFERRED	pixel-store swap-bytes flag (ctx+0
 use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*bVar9\ =\ param_4\ ==\ 0x1908;$	+1
 use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ \{$	+1
 use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ \{$@2	+1
-use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ goto\ LAB_000d3048;$	+1
+use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ goto\ storeByteRgbaComponents;$	+1
 use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ \{$@3	+1
 use	_gleGetHistogram	bVar9	formatIsRgba	CONFIRMED	format == 0x1908 (GL_RGBA)	^\s*if\ \(bVar9\)\ \{$@4	+1
 use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*bVar10\ =\ param_4\ ==\ 0x1909;$	+1
-use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ LAB_000d3720;$	+1
+use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ storeFloatSingleLuminanceOrRed;$	+1
 use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ \{$	+1
-use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ LAB_000d32bc;$	+1
-use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ LAB_000d30c0;$	+1
+use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ storeFloatSingleComponent;$	+1
+use	_gleGetHistogram	bVar10	formatIsLuminance	CONFIRMED	format == 0x1909 (GL_LUMINANCE)	^\s*if\ \(bVar10\)\ goto\ storeSingleUshortComponent;$	+1
 use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*bVar11\ =\ param_4\ ==\ 0x1905;$	+1
 use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*else\ if\ \(bVar11\)\ \{$	+1
-use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(!bVar11\)\ goto\ LAB_000d2f78;$	+1
-use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(bVar11\)\ goto\ LAB_000d3020;$	+1
+use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(!bVar11\)\ goto\ checkByteFormatAboveBlue;$	+1
+use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(bVar11\)\ goto\ selectByteBlueComponent;$	+1
 use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(!bVar11\)\ \{$	+1
 use	_gleGetHistogram	bVar11	formatIsBlue	CONFIRMED	format == 0x1905 (GL_BLUE)	^\s*if\ \(bVar11\)\ \{$	+1
 use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*bVar12\ =\ param_4\ ==\ 0x190a;$	+1
 use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*if\ \(bVar12\)\ \{$	+1
-use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*if\ \(!bVar12\)\ goto\ LAB_000d3734;$	+1
+use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*if\ \(!bVar12\)\ goto\ nextHistogramBin;$	+1
 use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*if\ \(bVar12\)\ \{$@2	+1
 use	_gleGetHistogram	bVar12	formatIsLuminanceAlpha	CONFIRMED	format == 0x190a (GL_LUMINANCE_ALPHA)	^\s*if\ \(bVar12\)\ \{$@3	+1
 use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*bVar13\ =\ 0x1908\ <\ param_4;$	+1
 use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*if\ \(bVar13\)\ \{$	+1
 use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*if\ \(!bVar13\)\ \{$	+1
-use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*if\ \(bVar13\)\ goto\ LAB_000d2fc4;$	+1
+use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*if\ \(bVar13\)\ goto\ checkByteFormatAbgrBgr;$	+1
 use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*if\ \(!bVar13\)\ \{$@2	+1
 use	_gleGetHistogram	bVar13	formatAboveRgba	CONFIRMED	format > 0x1908 (GL_RGBA): range test that splits the format dispatch	^\s*else\ if\ \(bVar13\)\ \{$	+1
 use	_gleGetHistogram	bVar14	formatAboveBlue	CONFIRMED	format > 0x1905 (GL_BLUE): range test that splits the format dispatch	^\s*bVar14\ =\ 0x1905\ <\ param_4;$	+1

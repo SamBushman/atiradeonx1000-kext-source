@@ -548,40 +548,40 @@ int _glColorTable_Comp(glContext, target, internalformat, width, format, type, t
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   glContextCopyThenBytesPerElement = glContext;
   if (pixelUnpackBuffer == 0) {
-LAB_0005f94c:
+validateTargetAfterBufferOffset:
     if (target < 0x80d3) {
       if (target < 0x80d0) {
         if (target < 0x8065) {
-          if (0x8062 < target) goto LAB_0005fa24;
-          if (1 < target - 0xde0) goto LAB_0005fb20;
+          if (0x8062 < target) goto dispatchToColorTableExec;
+          if (1 < target - 0xde0) goto errorInvalidEnumTarget;
         }
         else if (target != 0x806f) {
           expectedTargetOrPaddedDataBytes = 0x8070;
-LAB_0005f9ec:
+compareTargetToExpected:
           if (target == expectedTargetOrPaddedDataBytes) {
-LAB_0005fa24:
+dispatchToColorTableExec:
             calleeResult = ((int (*)())_glColorTable_Exec)(glContext,target,internalformat,width,format,type,table);
             return calleeResult;
           }
-          goto LAB_0005fb20;
+          goto errorInvalidEnumTarget;
         }
       }
-LAB_0005fa48:
+checkNegativeWidth:
       if ((int)width < 0) {
         if (*(int *)(glContext + 0x7574) != 0) {
           return glContextCopyThenBytesPerElement;
         }
         glErrorCode = 0x501;
-        goto LAB_0005fb30;
+        goto storeGlErrorAndReturn;
       }
       if (type < 0x8037) {
         if (0x8032 < type) {
-LAB_0005faf4:
-          if (format == 0x1908) goto LAB_0005fb38;
+checkRgbaFormatForPackedType:
+          if (format == 0x1908) goto recordColorTableToList;
           formatMatchesPackedType = format == 0x80e1;
-LAB_0005fb08:
+testFormatMatchesPackedType:
           if (formatMatchesPackedType) {
-LAB_0005fb38:
+recordColorTableToList:
             pixelBytes = _glePixelBytes(format,type);
             if ((int)(pixelBytes * width) < 1) {
               return pixelBytes;
@@ -607,50 +607,50 @@ LAB_0005fb38:
             calleeResult = _gleFillImage(glContext,width,1,1,format,type,table,listRecord + 6);
             return calleeResult;
           }
-          goto LAB_0005fb0c;
+          goto errorInvalidOperationBadFormatType;
         }
         if (0x13ff < type) {
           if (type < 0x1407) {
-            if (format == 0x8000) goto LAB_0005fb38;
+            if (format == 0x8000) goto recordColorTableToList;
             if (format < 0x8001) {
               formatNotInBasicFormatRange = 7 < format - 0x1903;
             }
             else {
               formatNotInBasicFormatRange = 1 < format - 0x80e0;
             }
-            if (!formatNotInBasicFormatRange) goto LAB_0005fb38;
-            goto LAB_0005fb0c;
+            if (!formatNotInBasicFormatRange) goto recordColorTableToList;
+            goto errorInvalidOperationBadFormatType;
           }
-          if (type == 0x8032) goto LAB_0005faec;
+          if (type == 0x8032) goto checkRgbFormatForPackedType;
         }
       }
       else if (0x8361 < type) {
         if (type < 0x8365) {
-LAB_0005faec:
+checkRgbFormatForPackedType:
           formatMatchesPackedType = format == 0x1907;
-          goto LAB_0005fb08;
+          goto testFormatMatchesPackedType;
         }
-        if (type < 0x8369) goto LAB_0005faf4;
+        if (type < 0x8369) goto checkRgbaFormatForPackedType;
       }
     }
     else {
-      if (target == 0x84f5) goto LAB_0005fa48;
+      if (target == 0x84f5) goto checkNegativeWidth;
       if (0x84f5 < target) {
         if (target != 0x8513) {
           if (target < 0x8514) {
             expectedTargetOrPaddedDataBytes = 0x84f7;
-            goto LAB_0005f9ec;
+            goto compareTargetToExpected;
           }
-          if (target == 0x851b) goto LAB_0005fa24;
-          if (target != 0x85b3) goto LAB_0005fb20;
+          if (target == 0x851b) goto dispatchToColorTableExec;
+          if (target != 0x85b3) goto errorInvalidEnumTarget;
           target = 0x84f5;
         }
-        goto LAB_0005fa48;
+        goto checkNegativeWidth;
       }
-      if (target < 0x80d6) goto LAB_0005fa24;
-      if (target == 0x81fb) goto LAB_0005fa48;
+      if (target < 0x80d6) goto dispatchToColorTableExec;
+      if (target == 0x81fb) goto checkNegativeWidth;
     }
-LAB_0005fb20:
+errorInvalidEnumTarget:
     if (*(int *)(glContext + 0x7574) != 0) {
       return glContextCopyThenBytesPerElement;
     }
@@ -670,16 +670,16 @@ LAB_0005fb20:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         table = table + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_0005f94c;
+        goto validateTargetAfterBufferOffset;
       }
     }
-LAB_0005fb0c:
+errorInvalidOperationBadFormatType:
     if (*(int *)(glContext + 0x7574) != 0) {
       return glContextCopyThenBytesPerElement;
     }
     glErrorCode = 0x502;
   }
-LAB_0005fb30:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return glContextCopyThenBytesPerElement;
 }
@@ -711,7 +711,7 @@ int _glColorTable_Exec(glContext, target, internalformat, width, format, type, t
   
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   if (pixelUnpackBuffer == 0) {
-LAB_0005fc94:
+validateTableArgsAfterBufferOffset:
     if (*(short *)(glContext + 0x4a10) < 0) {
       tablePresent = table != 0;
       if ((!tablePresent) && (*(char *)(glContext + 0x31e6) != '\0')) {
@@ -719,7 +719,7 @@ LAB_0005fc94:
           return;
         }
         glErrorCode = 0x501;
-        goto LAB_0005fd2c;
+        goto storeGlErrorAndReturn;
       }
       colorTable = _gleCheckColorTableArgs(glContext,target,internalformat,width,format,type);
       if (colorTable == 0) {
@@ -727,7 +727,7 @@ LAB_0005fc94:
       }
       textureTargetBits = *(ushort *)(colorTable + 0x24);
       if ((textureTargetBits & 0x3c00) == 0x1000) {
-LAB_0005fd34:
+releaseColorTablePluginLevel:
         textureLevel = colorTable + 0xac;
         if ((*(byte *)(colorTable + 0xb7) & 0x20) != 0) {
           _gleDeletePluginTextureLevel(glContext,colorTable,textureLevel,0,0xffffffff);
@@ -784,9 +784,9 @@ LAB_0005fd34:
       }
       if ((textureTargetBits & 0x3c00) == 0) {
         *(ushort *)(colorTable + 0x24) = textureTargetBits | 0x1000;
-        goto LAB_0005fd34;
+        goto releaseColorTablePluginLevel;
       }
-      if ((textureTargetBits & 0xc00) == 0) goto LAB_0005fd34;
+      if ((textureTargetBits & 0xc00) == 0) goto releaseColorTablePluginLevel;
     }
   }
   else {
@@ -803,7 +803,7 @@ LAB_0005fd34:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         table = table + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_0005fc94;
+        goto validateTableArgsAfterBufferOffset;
       }
     }
   }
@@ -811,7 +811,7 @@ LAB_0005fd34:
     return;
   }
   glErrorCode = 0x502;
-LAB_0005fd2c:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -926,34 +926,34 @@ int _glColorSubTable_Comp(glContext, target, start, count, format, type, data)
   pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
   glContextCopyThenElementBytes = glContext;
   if (pixelUnpackBuffer == 0) {
-LAB_00060248:
+checkDataPointerAfterBufferOffset:
     if (data == 0) {
       return glContextCopyThenElementBytes;
     }
     if (target < 0x80d3) {
       if (target < 0x80d0) {
-        if (target < 0xde0) goto LAB_00060374;
+        if (target < 0xde0) goto errorInvalidEnumTarget;
         if (0xde1 < target) {
           candidateTarget = 0x806f;
-          goto LAB_00060294;
+          goto compareTargetToCandidate;
         }
       }
-LAB_0006029c:
+checkNegativeCount:
       if ((int)count < 0) {
         if (*(int *)(glContext + 0x7574) != 0) {
           return glContextCopyThenElementBytes;
         }
         glErrorCode = 0x501;
-        goto LAB_00060384;
+        goto storeGlErrorAndReturn;
       }
       if (type < 0x8037) {
         if (0x8032 < type) {
-LAB_00060348:
-          if (format == 0x1908) goto LAB_0006038c;
+checkRgbaFormatForPackedType:
+          if (format == 0x1908) goto recordColorSubTableToList;
           formatAccepted = format == 0x80e1;
-LAB_0006035c:
+testFormatAccepted:
           if (formatAccepted) {
-LAB_0006038c:
+recordColorSubTableToList:
             pixelBytes = _glePixelBytes(format,type);
             if ((int)(pixelBytes * count) < 1) {
               return pixelBytes;
@@ -973,39 +973,39 @@ LAB_0006038c:
             fillResult = _gleFillImage(glContext,count,1,1,format,type,data,listRecord + 6);
             return fillResult;
           }
-          goto LAB_00060360;
+          goto errorInvalidOperationBadFormatType;
         }
         if (0x13ff < type) {
           if (type < 0x1407) {
-            if (format == 0x8000) goto LAB_0006038c;
+            if (format == 0x8000) goto recordColorSubTableToList;
             if (format < 0x8001) {
               formatRejected = 7 < format - 0x1903;
             }
             else {
               formatRejected = 1 < format - 0x80e0;
             }
-            if (!formatRejected) goto LAB_0006038c;
-            goto LAB_00060360;
+            if (!formatRejected) goto recordColorSubTableToList;
+            goto errorInvalidOperationBadFormatType;
           }
-          if (type == 0x8032) goto LAB_00060340;
+          if (type == 0x8032) goto checkRgbFormatForPackedType;
         }
       }
       else if (0x8361 < type) {
         if (type < 0x8365) {
-LAB_00060340:
+checkRgbFormatForPackedType:
           formatAccepted = format == 0x1907;
-          goto LAB_0006035c;
+          goto testFormatAccepted;
         }
-        if (type < 0x8369) goto LAB_00060348;
+        if (type < 0x8369) goto checkRgbaFormatForPackedType;
       }
     }
     else {
-      if (target == 0x81fb) goto LAB_0006029c;
+      if (target == 0x81fb) goto checkNegativeCount;
       candidateTarget = 0x8513;
-LAB_00060294:
-      if (target == candidateTarget) goto LAB_0006029c;
+compareTargetToCandidate:
+      if (target == candidateTarget) goto checkNegativeCount;
     }
-LAB_00060374:
+errorInvalidEnumTarget:
     if (*(int *)(glContext + 0x7574) != 0) {
       return glContextCopyThenElementBytes;
     }
@@ -1025,16 +1025,16 @@ LAB_00060374:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         data = data + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_00060248;
+        goto checkDataPointerAfterBufferOffset;
       }
     }
-LAB_00060360:
+errorInvalidOperationBadFormatType:
     if (*(int *)(glContext + 0x7574) != 0) {
       return glContextCopyThenElementBytes;
     }
     glErrorCode = 0x502;
   }
-LAB_00060384:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return glContextCopyThenElementBytes;
 }
@@ -1062,7 +1062,7 @@ void _glColorSubTable_Exec(glContext, target, start, count, format, type, data)
   if (*(short *)(glContext + 0x4a10) < 0) {
     pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
     if (pixelUnpackBuffer == 0) {
-LAB_000604f4:
+checkCountAfterBufferOffset:
       if (count == 0) {
         return;
       }
@@ -1124,7 +1124,7 @@ LAB_000604f4:
           _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
         }
         data = data + *(int *)(pixelUnpackBuffer + 0x30);
-        goto LAB_000604f4;
+        goto checkCountAfterBufferOffset;
       }
     }
   }
@@ -1229,7 +1229,7 @@ void _glCopyColorTable_Exec(int glContext,uint target,undefined4 internalformat,
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000608e8:
+loadChangeWord3NoPending:
         changeWord3 = *(uint *)(glContext + 0x31c);
       }
       else {
@@ -1252,7 +1252,7 @@ LAB_000608e8:
           if (*(char *)(glContext + 0x3094) != '\0') {
             _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
           }
-          goto LAB_000608e8;
+          goto loadChangeWord3NoPending;
         }
       }
       rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -1288,7 +1288,7 @@ LAB_000608e8:
                 return;
               }
               glErrorCode = 0x506;
-              goto LAB_00060a74;
+              goto storeGlErrorAndReturn;
             }
           }
         }
@@ -1311,7 +1311,7 @@ LAB_000608e8:
     }
     textureTargetBits = *(ushort *)(textureObject + 0x24);
     if ((textureTargetBits & 0x3c00) == 0x1000) {
-LAB_00060a7c:
+releaseColorTablePluginLevel:
       textureLevel = textureObject + 0xac;
       if ((*(byte *)(textureObject + 0xb7) & 0x20) != 0) {
         _gleDeletePluginTextureLevel(glContext,textureObject,textureLevel,0,0xffffffff);
@@ -1367,15 +1367,15 @@ LAB_00060a7c:
     }
     if ((textureTargetBits & 0x3c00) == 0) {
       *(ushort *)(textureObject + 0x24) = textureTargetBits | 0x1000;
-      goto LAB_00060a7c;
+      goto releaseColorTablePluginLevel;
     }
-    if ((textureTargetBits & 0xc00) == 0) goto LAB_00060a7c;
+    if ((textureTargetBits & 0xc00) == 0) goto releaseColorTablePluginLevel;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00060a74:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1479,7 +1479,7 @@ void _glCopyColorSubTable_Exec(int glContext,uint target,undefined4 start,undefi
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00060eb8:
+loadChangeWord3NoPending:
         changeWord3 = *(uint *)(glContext + 0x31c);
       }
       else {
@@ -1502,7 +1502,7 @@ LAB_00060eb8:
           if (*(char *)(glContext + 0x3094) != '\0') {
             _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
           }
-          goto LAB_00060eb8;
+          goto loadChangeWord3NoPending;
         }
       }
       rendererByte79IsZero = rendererInfoByte79 == '\0';
@@ -1538,7 +1538,7 @@ LAB_00060eb8:
                 return;
               }
               glErrorCode = 0x506;
-              goto LAB_00060ff8;
+              goto storeGlErrorAndReturn;
             }
           }
         }
@@ -1608,7 +1608,7 @@ LAB_00060eb8:
     return;
   }
   glErrorCode = 0x502;
-LAB_00060ff8:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1691,16 +1691,16 @@ void _glGetColorTable_Exec(glContext, target, format, type, table)
     if (colorTable != 0) {
       if (type < 0x8037) {
         if (0x8032 < type) {
-LAB_000612b0:
+checkRgbaFormatForPackedType:
           if (format != 0x1908) {
             formatCheck = format == 0x80e1;
-LAB_000612c4:
-            if (!formatCheck) goto LAB_00061354;
+testFormatCheck:
+            if (!formatCheck) goto errorInvalidOperationBadFormatType;
           }
-LAB_000612e0:
+checkPixelPackBuffer:
           pixelPackBuffer = *(int *)(glContext + 0x4a68);
           if (pixelPackBuffer == 0) {
-LAB_0006138c:
+readTableFromColorTable:
             tableFlags = *(byte *)(colorTable + 0xb7);
             if ((tableFlags & 0x20) == 0) {
               return;
@@ -1771,10 +1771,10 @@ LAB_0006138c:
                 _gleSynchronizePluginBuffer(glContext,pixelPackBuffer + 0x10);
               }
               table = table + *(int *)(pixelPackBuffer + 0x30);
-              goto LAB_0006138c;
+              goto readTableFromColorTable;
             }
           }
-          goto LAB_00061354;
+          goto errorInvalidOperationBadFormatType;
         }
         if (0x13ff < type) {
           if (type < 0x1407) {
@@ -1785,20 +1785,20 @@ LAB_0006138c:
               else {
                 formatCheck = 1 < format - 0x80e0;
               }
-              if (formatCheck) goto LAB_00061354;
+              if (formatCheck) goto errorInvalidOperationBadFormatType;
             }
-            goto LAB_000612e0;
+            goto checkPixelPackBuffer;
           }
-          if (type == 0x8032) goto LAB_000612a8;
+          if (type == 0x8032) goto checkRgbFormatForPackedType;
         }
       }
       else if (0x8361 < type) {
         if (type < 0x8365) {
-LAB_000612a8:
+checkRgbFormatForPackedType:
           formatCheck = format == 0x1907;
-          goto LAB_000612c4;
+          goto testFormatCheck;
         }
-        if (type < 0x8369) goto LAB_000612b0;
+        if (type < 0x8369) goto checkRgbaFormatForPackedType;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {
@@ -1807,7 +1807,7 @@ LAB_000612a8:
     glErrorCode = 0x500;
   }
   else {
-LAB_00061354:
+errorInvalidOperationBadFormatType:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -1865,7 +1865,7 @@ void _glColorTableParameterfv_Exec(glContext, target, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00061690;
+    goto storeGlErrorAndReturn;
   }
   switch(target) {
   case 0x80d0:
@@ -1896,7 +1896,7 @@ switchD_0006164c_default:
         return;
       }
       glErrorCode = 0x500;
-LAB_00061690:
+storeGlErrorAndReturn:
       *(undefined4 *)(glContext + 0x7574) = glErrorCode;
       return;
     }
@@ -1971,7 +1971,7 @@ void _glColorTableParameteriv_Exec(glContext, target, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000618b0;
+    goto storeGlErrorAndReturn;
   }
   switch(target) {
   case 0x80d0:
@@ -2002,7 +2002,7 @@ switchD_0006186c_default:
         return;
       }
       glErrorCode = 0x500;
-LAB_000618b0:
+storeGlErrorAndReturn:
       *(undefined4 *)(glContext + 0x7574) = glErrorCode;
       return;
     }
@@ -2046,7 +2046,7 @@ void _glGetColorTableParameterfv_Exec(glContext, target, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00061be8;
+    goto storeGlErrorAndReturn;
   }
   if (colorTable == 0) {
 switchD_00061acc_default:
@@ -2054,7 +2054,7 @@ switchD_00061acc_default:
       return;
     }
     glErrorCode = 0x500;
-LAB_00061be8:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -2089,10 +2089,10 @@ LAB_00061be8:
     break;
   case 0x80d8:
     colorTableParameterValue = *(ushort *)(colorTable + 0xbc);
-    goto LAB_00061ba4;
+    goto storeParameterAsFloat;
   case 0x80d9:
     colorTableParameterValue = *(ushort *)(colorTable + 0xb0);
-LAB_00061ba4:
+storeParameterAsFloat:
     *params = GH_U2F((unsigned int)((colorTableParameterValue | 0x4b000000))) - 8388608.0;
     return;
   case 0x80da:
@@ -2129,7 +2129,7 @@ void _glGetColorTableParameteriv_Exec(glContext, target, pname, params)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_00061dc8;
+    goto storeGlErrorAndReturn;
   }
   if (colorTable == 0) {
 switchD_00061c7c_default:
@@ -2137,7 +2137,7 @@ switchD_00061c7c_default:
       return;
     }
     glErrorCode = 0x500;
-LAB_00061dc8:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -2163,13 +2163,13 @@ LAB_00061dc8:
     params[1] = (int)targetColorTable[2];
     params[2] = (int)targetColorTable[4];
     alphaComponent = targetColorTable[6];
-    goto LAB_00061d88;
+    goto storeAlphaComponent;
   case 0x80d7:
     *params = (int)targetColorTable[1];
     params[1] = (int)targetColorTable[3];
     params[2] = (int)targetColorTable[5];
     alphaComponent = targetColorTable[7];
-LAB_00061d88:
+storeAlphaComponent:
     params[3] = (int)alphaComponent;
     return;
   case 0x80d8:
@@ -2250,7 +2250,7 @@ undefined4 _glCopyPixels_ListExec(int glContext,undefined4 *recordedArgs,double 
         _gleUpdateMatrixFunc(glContext);
         forwardedFloatArg1ThenCalleeResult = f1AfterCall;
       }
-      if (*(char *)(glContext + 0x4691) == '\0') goto LAB_00062098;
+      if (*(char *)(glContext + 0x4691) == '\0') goto storeRasterPosition;
       framebufferObject = *(int *)(glContext + 0x744c);
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -2260,7 +2260,7 @@ undefined4 _glCopyPixels_ListExec(int glContext,undefined4 *recordedArgs,double 
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_00061f74:
+loadChangeWord3NoPending:
         changeWord3 = *(uint *)(glContext + 0x31c);
       }
       else {
@@ -2283,7 +2283,7 @@ LAB_00061f74:
           if (*(char *)(glContext + 0x3094) != '\0') {
             _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
           }
-          goto LAB_00061f74;
+          goto loadChangeWord3NoPending;
         }
       }
       rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -2319,7 +2319,7 @@ LAB_00061f74:
                 return 0x14;
               }
               glErrorCode = 0x506;
-              goto LAB_00062130;
+              goto storeGlErrorAndReturn;
             }
           }
         }
@@ -2333,7 +2333,7 @@ LAB_00061f74:
           remaining = remaining + -1;
         } while (remaining != 0);
       }
-LAB_00062098:
+storeRasterPosition:
       *rasterPosRecord = *(float *)(glContext + 0x4a44) * *(float *)(glContext + 0x2e0) +
                  *(float *)(glContext + 0x4a48);
       *(float *)(glContextPtr4854 + -0x1fc) =
@@ -2353,7 +2353,7 @@ LAB_00062098:
     return 0x14;
   }
   glErrorCode = 0x500;
-LAB_00062130:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return 0x14;
 }

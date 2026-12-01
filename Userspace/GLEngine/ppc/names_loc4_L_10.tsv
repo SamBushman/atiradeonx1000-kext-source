@@ -42,7 +42,7 @@ use	_glLinkProgramARB_Exec	iVar14	localParamOffset	CONFIRMED	loop counter*0x10 b
 use	_glLinkProgramARB_Exec	iVar14	attachedCountCopy	CONFIRMED	programObj+0x48 attached shader count	^\s*iVar14\ =\ \*\(int\ \*\)\(iVar9\ \+\ 0x48\);$	+2
 use	_glLinkProgramARB_Exec	iVar14	attachedCountCopy	CONFIRMED	programObj+0x48 attached shader count	^\s*if\ \(iVar14\ <\ 1\)\ \{$	+1
 use	_glLinkProgramARB_Exec	iVar14	attachedCountCopy	CONFIRMED	programObj+0x48 attached shader count	^\s*iVar14\ =\ \*\(int\ \*\)\(iVar9\ \+\ 0x48\);$@2	+1
-use	_glLinkProgramARB_Exec	iVar14	attachedCountCopy	CONFIRMED	programObj+0x48 attached shader count	^\s*if\ \(iVar14\ <=\ iVar18\)\ goto\ LAB_0008879c;$	+1
+use	_glLinkProgramARB_Exec	iVar14	attachedCountCopy	CONFIRMED	programObj+0x48 attached shader count	^\s*if\ \(iVar14\ <=\ iVar18\)\ goto\ checkAttachmentsValid;$	+1
 use	_glLinkProgramARB_Exec	iVar14	infoLogBuffer	CONFIRMED	malloc(infoLogLength+1) stored at programObj+0x18	^\s*iVar14\ =\ _malloc\(\*\(int\ \*\)\(iVar9\ \+\ 0x1c\)\ \+\ 1\);$	+2
 use	_glLinkProgramARB_Exec	iVar14	infoLogBuffer	CONFIRMED	malloc(infoLogLength+1) stored at programObj+0x18	^\s*if\ \(iVar14\ !=\ 0\)\ \{$	+1
 use	_glLinkProgramARB_Exec	iVar14	unitIndex	CONFIRMED	loop counter bounded by ctx+0x85a4 byte	^\s*iVar14\ =\ 0;$@5	+1

@@ -39,7 +39,7 @@ use	_gleOrphanBufferData	piVar6	newNode	INFERRED	spare or newly allocated orphan
 use	_gleOrphanBufferData	piVar6	newNode	INFERRED	spare or newly allocated orphan node that receives the buffer storage	^\s*\*\(int\ \*\*\)\(iVar4\ \+\ 0x18\)\ =\ piVar6;$	+2
 use	_gleOrphanBufferData	piVar6	newNode	INFERRED	spare or newly allocated orphan node that receives the buffer storage	^\s*\*\(int\ \*\)\(iVar8\ \+\ \*\(int\ \*\)\(param_1\ \+\ 0x7484\)\)\ \+\ piVar6\[5\];$	+1
 use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*piVar6\ =\ \*\(int\ \*\*\)\(iVar9\ \+\ 0x14\);$	+1
-use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*if\ \(piVar6\ ==\ \(int\ \*\)\(iVar9\ \+\ 0x14\)\)\ goto\ LAB_000c7884;$	+4
+use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*if\ \(piVar6\ ==\ \(int\ \*\)\(iVar9\ \+\ 0x14\)\)\ goto\ reuseOrAllocateBucketNode;$	+4
 use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*puVar13\ =\ piVar6\ \+\ 7;$	+1
 use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*iVar4\ =\ piVar6\[3\];$	+4
 use	_gleOrphanBufferData	piVar6	candidateNode	INFERRED	orphan node found in the size bucket (same size and usage) and recycled	^\s*iVar9\ =\ piVar6\[2\];$	+3
@@ -68,7 +68,7 @@ use	_gleOrphanBufferData	iVar9	newestOrphan	INFERRED	ctx+0x7474: newest node of 
 use	_gleOrphanBufferData	iVar9	cachedBytes	INFERRED	ctx+0x7454: total bytes held by the orphan cache	^\s*iVar9\ =\ \*\(int\ \*\)\(param_1\ \+\ 0x7454\);$	+1
 use	_gleOrphanBufferData	iVar9	cachedBytes	INFERRED	ctx+0x7454: total bytes held by the orphan cache	^\s*\*\(uint\ \*\)\(param_1\ \+\ 0x7454\)\ =\ iVar9\ \+\ uVar7;$	+1
 use	_gleOrphanBufferData	iVar9	bucket	INFERRED	orphan bucket (table + bucket offset) searched for a matching node	^\s*iVar9\ =\ iVar14\ \+\ \*\(int\ \*\)\(param_1\ \+\ 0x7484\);$	+2
-use	_gleOrphanBufferData	iVar9	bucket	INFERRED	orphan bucket (table + bucket offset) searched for a matching node	^\s*if\ \(piVar6\ ==\ \(int\ \*\)\(iVar9\ \+\ 0x14\)\)\ goto\ LAB_000c7884;$	+1
+use	_gleOrphanBufferData	iVar9	bucket	INFERRED	orphan bucket (table + bucket offset) searched for a matching node	^\s*if\ \(piVar6\ ==\ \(int\ \*\)\(iVar9\ \+\ 0x14\)\)\ goto\ reuseOrAllocateBucketNode;$	+1
 use	_gleOrphanBufferData	iVar9	listHead	INFERRED	node +8: list head the recycled node is unlinked from	^\s*iVar9\ =\ piVar6\[2\];$	+1
 use	_gleOrphanBufferData	iVar9	listHead	INFERRED	node +8: list head the recycled node is unlinked from	^\s*\*\(int\ \*\)\(iVar9\ \+\ 0xc\)\ =\ iVar4;$	+1
 use	_gleOrphanBufferData	iVar9	loopIndex2	INFERRED	counts up from 0 over the renderers	^\s*iVar9\ =\ 0;$@4	+1

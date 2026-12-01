@@ -27,7 +27,7 @@ void _glDeleteObjectARB_Exec(glContext, obj)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00087260;
+      goto storeGlErrorAndReturn;
     }
     if (*(char *)(sharedStateThenHandleObject + 0x14) == '\0') {
       remainingRefCount = *(int *)(sharedStateThenHandleObject + 8) + -1;
@@ -52,7 +52,7 @@ void _glDeleteObjectARB_Exec(glContext, obj)
     return;
   }
   glErrorCode = 0x502;
-LAB_00087260:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -81,7 +81,7 @@ void _glAttachObjectARB_Exec(glContext, containerObj, obj)
     }
     sharedStateThenContainerObject = _gleLookupHashObject(sharedStateThenContainerObject + 0x6018,containerObj);
     if (sharedStateThenContainerObject == 0) {
-LAB_00087368:
+unlockAndFinishInvalidObject:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
       }
@@ -89,11 +89,11 @@ LAB_00087368:
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_000873fc;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenContainerObject + 0x10) == 0x8b40) {
       hashObject = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x6018,obj);
-      if (hashObject == 0) goto LAB_00087368;
+      if (hashObject == 0) goto unlockAndFinishInvalidObject;
       if (*(int *)(hashObject + 0x10) == 0x8b48) {
         attachedCount = *(int *)(sharedStateThenContainerObject + 0x48);
         loopIndex = 0;
@@ -102,7 +102,7 @@ LAB_00087368:
           do {
             attachedObject = *srcCursor;
             srcCursor = srcCursor + 1;
-            if (attachedObject == hashObject) goto LAB_000873d0;
+            if (attachedObject == hashObject) goto unlockSharedStateMutex;
             loopIndex = loopIndex + 1;
           } while (loopIndex < attachedCount);
         }
@@ -129,7 +129,7 @@ LAB_00087368:
         return;
       }
     }
-LAB_000873d0:
+unlockSharedStateMutex:
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
     }
@@ -138,7 +138,7 @@ LAB_000873d0:
     return;
   }
   glErrorCode = 0x502;
-LAB_000873fc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -172,7 +172,7 @@ void _glDetachObjectARB_Exec(glContext, containerObj, attachedObj)
     }
     sharedStateThenContainerObject = _gleLookupHashObject(sharedStateThenContainerObject + 0x6018,containerObj);
     if (sharedStateThenContainerObject == 0) {
-LAB_00087554:
+unlockAndFinishInvalidObject:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
       }
@@ -180,11 +180,11 @@ LAB_00087554:
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_000875fc;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenContainerObject + 0x10) == 0x8b40) {
       hashObject = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x6018,attachedObj);
-      if (hashObject == 0) goto LAB_00087554;
+      if (hashObject == 0) goto unlockAndFinishInvalidObject;
       attachmentCount = *(int *)(sharedStateThenContainerObject + 0x48);
       attachmentScanIndexThenAttachmentCountForCopy = 0;
       if (0 < attachmentCount) {
@@ -195,9 +195,9 @@ LAB_00087554:
           }
           attachmentScanIndexThenAttachmentCountForCopy = attachmentScanIndexThenAttachmentCountForCopy + 1;
           srcCursor = srcCursor + 1;
-          if (attachmentCount <= attachmentScanIndexThenAttachmentCountForCopy) goto LAB_000875c8;
+          if (attachmentCount <= attachmentScanIndexThenAttachmentCountForCopy) goto checkAttachmentFound;
         } while (!attachmentFound);
-LAB_00087604:
+removeAttachment:
         newAttachments = (int *)0x0;
         attachmentScanIndexThenAttachmentCountForCopy = 1;
         if (attachmentCount != 1) {
@@ -238,8 +238,8 @@ LAB_00087604:
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
         return;
       }
-LAB_000875c8:
-      if (attachmentFound) goto LAB_00087604;
+checkAttachmentFound:
+      if (attachmentFound) goto removeAttachment;
     }
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
       _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
@@ -249,7 +249,7 @@ LAB_000875c8:
     return;
   }
   glErrorCode = 0x502;
-LAB_000875fc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -315,7 +315,7 @@ void _glShaderSourceARB_Exec_body(glContext, forwardedArg2, stringCount, strings
           if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
             _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
           }
-          goto LAB_000877f0;
+          goto errorInvalidOperation;
         }
         totalLength = 0;
         loopIndex = 0;
@@ -323,13 +323,13 @@ void _glShaderSourceARB_Exec_body(glContext, forwardedArg2, stringCount, strings
           do {
             if (lengths == 0) {
               stringOffset = loopIndex << 2;
-LAB_00087834:
+measureStringWithStrlen:
               stringLength = _strlen(*(undefined4 *)(strings + stringOffset));
             }
             else {
               stringOffset = loopIndex * 4;
               stringLength = *(int *)(lengths + stringOffset);
-              if (stringLength < 0) goto LAB_00087834;
+              if (stringLength < 0) goto measureStringWithStrlen;
             }
             totalLength = totalLength + stringLength;
             loopIndex = loopIndex + 1;
@@ -343,12 +343,12 @@ LAB_00087834:
           do {
             if (lengths == 0) {
               stringOffset = loopIndex << 2;
-LAB_00087894:
+copyStringWithStpcpy:
               writeCursorThenScanCursor = _stpcpy(writeCursorThenScanCursor,*(char **)(strings + stringOffset));
             }
             else {
               stringOffset = loopIndex * 4;
-              if ((int)*(size_t *)(stringOffset + lengths) < 0) goto LAB_00087894;
+              if ((int)*(size_t *)(stringOffset + lengths) < 0) goto copyStringWithStpcpy;
               _strncpy(writeCursorThenScanCursor,*(char **)(stringOffset + strings),*(size_t *)(stringOffset + lengths));
               writeCursorThenScanCursor = writeCursorThenScanCursor + *(int *)(stringOffset + lengths);
               if (writeCursorThenScanCursor[-1] == '\0') break;
@@ -402,7 +402,7 @@ LAB_00087894:
     glErrorCode = 0x501;
   }
   else {
-LAB_000877f0:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -434,19 +434,19 @@ void _glCompileShaderARB_Exec(glContext, shaderObj)
   }
   sharedStateThenShaderObject = _gleLookupHashObject(sharedStateThenShaderObject + 0x6018,shaderObj);
   if (sharedStateThenShaderObject == 0) {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00087ad8;
+    if (*(int *)(glContext + 0x7574) != 0) goto unlockAfterCompile;
     glErrorCode = 0x501;
   }
   else {
     if (*(int *)(sharedStateThenShaderObject + 0x10) == 0x8b48) {
       _gleShaderParse(glContext,sharedStateThenShaderObject);
-      goto LAB_00087ad8;
+      goto unlockAfterCompile;
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_00087ad8;
+    if (*(int *)(glContext + 0x7574) != 0) goto unlockAfterCompile;
     glErrorCode = 0x502;
   }
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_00087ad8:
+unlockAfterCompile:
   if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
     return;
   }
@@ -520,7 +520,7 @@ int _evaluateImageUnits(glContext, program)
   } while (loopIndex < 2);
   loopIndex = 0;
   if (*(int *)(program + 0x30) < 1) {
-LAB_00087d18:
+loadProgramValidFlag:
     stageUsedThenValidFlag = *(char *)(program + 0x3e);
   }
   else {
@@ -548,7 +548,7 @@ LAB_00087d18:
                 unitLimitThenTypeOffsetThenSavedIndex = 0x10;
               }
               if ((unitLimitThenTypeOffsetThenSavedIndex <= stageRecordThenImageUnit) || (stageRecordThenImageUnit < 0)) {
-LAB_00087ce4:
+invalidateProgramImageUnits:
                 *(undefined1 *)(program + 0x3e) = 0;
                 break;
               }
@@ -557,7 +557,7 @@ LAB_00087ce4:
               }
               else {
                 unitLimitThenTypeOffsetThenSavedIndex = stageRecordThenImageUnit * 2;
-                if (uniformType != *(ushort *)(unitLimitThenTypeOffsetThenSavedIndex + typeCursorThenStageRecordThenUseCount + 0x6c)) goto LAB_00087ce4;
+                if (uniformType != *(ushort *)(unitLimitThenTypeOffsetThenSavedIndex + typeCursorThenStageRecordThenUseCount + 0x6c)) goto invalidateProgramImageUnits;
               }
               stageRecordThenImageUnit = stageRecordThenImageUnit * 4 + typeCursorThenStageRecordThenUseCount;
               *(int *)(stageRecordThenImageUnit + 0x2c) = *(int *)(stageRecordThenImageUnit + 0x2c) + 1;
@@ -567,7 +567,7 @@ LAB_00087ce4:
           } while (loopIndex3 < 2);
         }
         loopIndex = loopIndex + 1;
-        if (*(int *)(program + 0x30) <= loopIndex) goto LAB_00087d18;
+        if (*(int *)(program + 0x30) <= loopIndex) goto loadProgramValidFlag;
         stageUsedThenValidFlag = *(char *)(program + 0x3e);
       } while (stageUsedThenValidFlag == '\x01');
     }
@@ -700,7 +700,7 @@ double _setImageUnit(int glContext,int program,uint newUnit,uint oldUnit,char *u
           stageUnitLimit = 0x10;
         }
         if ((stageUnitLimit <= (int)newUnit) || ((int)newUnit < 0)) {
-LAB_000880f8:
+invalidateProgramAndUpdateState:
           *(undefined1 *)(program + 0x3e) = 0;
           ((void (*)())_updateShaderState)(glContext,stageStates,(uint)*(byte *)(glContext + 0x759c),(uint)*(byte *)*stageStates
                              ,(uint)**(byte **)(program + 0x24),forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
@@ -712,7 +712,7 @@ LAB_000880f8:
         }
         else {
           newUnitTypeByteOffset = newUnit * 2;
-          if (*(ushort *)(newUnitTypeByteOffset + stageState + 0x6c) != uniformType) goto LAB_000880f8;
+          if (*(ushort *)(newUnitTypeByteOffset + stageState + 0x6c) != uniformType) goto invalidateProgramAndUpdateState;
         }
         previousUseCount = *(int *)(newUnitByteOffset + stageState + 0x2c);
         *(short *)(newUnitTypeByteOffset + stageState + 0x6c) = (short)uniformType;
@@ -859,7 +859,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00088210;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObj + 0x10) == 0x8b40) {
       stageRecordSlots = (int *)(sharedStateThenProgramObj + 0x20);
@@ -957,7 +957,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
                          *(size_t *)(sharedStateThenProgramObj + 0x1c));
               }
             }
-            goto LAB_00088b38;
+            goto unlockAfterLink;
           }
           attachIndex = attachIndex + 1;
         } while (attachIndex < attachedShaderCount);
@@ -1097,7 +1097,7 @@ void _glLinkProgramARB_Exec(glContext, programObj)
           attachmentsValid = attachedCountCopy < 3;
           streamManagerThenAttachedShaderIndex = 0;
           if (attachedCountCopy < 1) {
-LAB_0008879c:
+checkAttachmentsValid:
             if (attachmentsValid) {
               stageIndex = 0;
               do {
@@ -1199,15 +1199,15 @@ LAB_0008879c:
                      (attachedShader = *(int *)(streamManagerThenAttachedShaderIndex * 4 + *(int *)(sharedStateThenProgramObj + 0x44)),
                      *(code **)(attachedShader + 0x20) != (code *)0x8b30)) {
                     attachmentsValid = false;
-                    goto LAB_00088784;
+                    goto nextAttachedShader;
                   }
                   stageShaders[1] = attachedShader;
                 }
                 attachedCountCopy = *(int *)(sharedStateThenProgramObj + 0x48);
               }
-LAB_00088784:
+nextAttachedShader:
               streamManagerThenAttachedShaderIndex = streamManagerThenAttachedShaderIndex + 1;
-              if (attachedCountCopy <= streamManagerThenAttachedShaderIndex) goto LAB_0008879c;
+              if (attachedCountCopy <= streamManagerThenAttachedShaderIndex) goto checkAttachmentsValid;
             } while (attachmentsValid);
           }
         }
@@ -1250,7 +1250,7 @@ LAB_00088784:
                     (*rendererContext,*(undefined4 *)(perUnitByteOffset + *(int *)(sharedStateThenProgramObj + 0x24) + 0x4e4),1);
         } while (unitIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
       }
-LAB_00088b38:
+unlockAfterLink:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
         return;
       }
@@ -1265,7 +1265,7 @@ LAB_00088b38:
     return;
   }
   glErrorCode = 0x502;
-LAB_00088210:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1300,7 +1300,7 @@ void _glValidateProgramARB_Exec(glContext, programObj)
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00088c48;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(sharedStateThenProgramObject + 0x10) == 0x8b40) {
       *(undefined1 *)(sharedStateThenProgramObject + 0x3d) = 1;
@@ -1319,14 +1319,14 @@ void _glValidateProgramARB_Exec(glContext, programObj)
           _strcpy(newInfoLog + *(int *)(sharedStateThenProgramObject + 0x1c) + 1,
                   "Validation Failed: Program is not successfully linked.\n");
           validationMessage = "Validation Failed: Program is not successfully linked.\n";
-LAB_00088d48:
+appendValidationMessage:
           stringLength = _strlen(validationMessage);
           newInfoLog[*(int *)(sharedStateThenProgramObject + 0x1c) + stringLength + 1] = '\0';
           _free(*(undefined4 *)(sharedStateThenProgramObject + 0x18));
         }
       }
       else {
-        if (*(char *)(sharedStateThenProgramObject + 0x3e) != '\0') goto LAB_00088d8c;
+        if (*(char *)(sharedStateThenProgramObject + 0x3e) != '\0') goto unlockAfterValidate;
         *(undefined1 *)(sharedStateThenProgramObject + 0x3d) = 0;
         stringLength = _strlen(
                        "Validation Failed: Sampler error:\n  Samplers of different types use the same texture image unit.\n   - or -\n  A sampler\'s texture unit is out of range (greater than max allowed or negative).\n"
@@ -1338,7 +1338,7 @@ LAB_00088d48:
           _strcpy(newInfoLog + *(int *)(sharedStateThenProgramObject + 0x1c) + 1,
                   "Validation Failed: Sampler error:\n  Samplers of different types use the same texture image unit.\n   - or -\n  A sampler\'s texture unit is out of range (greater than max allowed or negative).\n"
                  );
-          goto LAB_00088d48;
+          goto appendValidationMessage;
         }
         _strcpy(newInfoLog,
                 "Validation Failed: Sampler error:\n  Samplers of different types use the same texture image unit.\n   - or -\n  A sampler\'s texture unit is out of range (greater than max allowed or negative).\n"
@@ -1351,7 +1351,7 @@ LAB_00088d48:
       *(char **)(sharedStateThenProgramObject + 0x18) = newInfoLog;
       stringLength2 = _strlen(newInfoLog);
       *(undefined4 *)(sharedStateThenProgramObject + 0x1c) = stringLength2;
-LAB_00088d8c:
+unlockAfterValidate:
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
         return;
       }
@@ -1366,7 +1366,7 @@ LAB_00088d8c:
     return;
   }
   glErrorCode = 0x502;
-LAB_00088c48:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2844,11 +2844,11 @@ void _glUniform2iARB_Exec(glContext, location, v0, v1)
     }
     if (v1 != 0) {
       *(undefined4 *)(uniformValues + locationValueOffset + 4) = 1;
-      goto LAB_0008ac38;
+      goto markUniformsDirtyIntPair;
     }
   }
   *(int *)(uniformValues + locationValueOffset + 4) = v1;
-LAB_0008ac38:
+markUniformsDirtyIntPair:
   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x4000000;
   stage0Record = *(int *)(currentProgram + 0x20);
   registerIndexThenOffset = *(int *)(location * 4 + *(int *)(stage0Record + 0x4e0));
@@ -2983,15 +2983,15 @@ void _glUniform1iARB_Exec(glContext, location, v0)
       uniformUpdateKind = 6;
       ((double (*)())_setImageUnit)(glContext,currentProgram,v0,previousValue,uniformStageUse,uniformType,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
                     incomingFpr6,incomingFpr7,incomingFpr8);
-      goto LAB_0008af2c;
+      goto markUniformsDirtyInt;
     }
     if (v0 != 0) {
       *(undefined4 *)(uniformValueBase + locationValueOffset) = 1;
-      goto LAB_0008af2c;
+      goto markUniformsDirtyInt;
     }
   }
   *(int *)(uniformValueBase + locationValueOffset) = v0;
-LAB_0008af2c:
+markUniformsDirtyInt:
   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x4000000;
   stage0Record = *(int *)(currentProgram + 0x20);
   registerIndexThenOffset = *(int *)(location * 4 + *(int *)(stage0Record + 0x4e0));
@@ -3648,7 +3648,7 @@ void _glUniform1ivARB_Exec(glContext, location, count, value)
               stage0Updated = true;
               elementCount = uniformSize;
               if (uniformType == 0x1404) {
-LAB_0008bc7c:
+storeIntUniformValue:
                 *dstCursor = newValue;
               }
               else if (uniformType - 0x8b5dU < 8) {
@@ -3659,7 +3659,7 @@ LAB_0008bc7c:
                 elementCount = uniformSize;
               }
               else {
-                if (newValue == 0) goto LAB_0008bc7c;
+                if (newValue == 0) goto storeIntUniformValue;
                 *dstCursor = 1;
               }
             }

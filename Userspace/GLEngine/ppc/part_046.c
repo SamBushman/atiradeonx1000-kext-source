@@ -787,7 +787,7 @@ void _gleEvalMap1(int glContext,float floatArg1)
     controlPoints = mapDataThenPoints + 0xbc;
     components = 2;
     nextOut = out + 8;
-LAB_000df2c8:
+evalDomain1CoordCall:
     ((void (*)())_gleEvalDomain1Coord)(glContext,controlPoints,order,incomingR6,components,out,
                (double)((floatArg1 - domainStart) * domainScale2),incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,
                incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
@@ -802,7 +802,7 @@ LAB_000df2c8:
       controlPoints = mapDataThenPoints + 0xae;
       components = 1;
       nextOut = out + 4;
-      goto LAB_000df2c8;
+      goto evalDomain1CoordCall;
     }
   }
   else {
@@ -815,7 +815,7 @@ LAB_000df2c8:
       flagsUpdated = *(uint *)(glContext + 0x486c) | 1;
     }
     else {
-      if (attribByteSize != 0x10) goto LAB_000df2d0;
+      if (attribByteSize != 0x10) goto evalMapSlotsLoop;
       nextOut = out + 0x10;
       ((void (*)())_gleEvalDomain1Coord)(glContext,mapDataThenPoints + 0xf6,mapDataThenPoints[0xf2],incomingR6,4,out,
                  (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0xf3]))) * GH_U2F((unsigned int)(mapDataThenPoints[0xf5]))),
@@ -826,7 +826,7 @@ LAB_000df2c8:
     *(uint *)(glContext + 0x486c) = flagsUpdated;
     out = nextOut;
   }
-LAB_000df2d0:
+evalMapSlotsLoop:
   slotMask = *(uint *)(glContext + 0x74d8);
   if (slotMask != 0) {
     slotMapTable = mapDataThenPoints + 0xb2e;
@@ -845,7 +845,7 @@ LAB_000df2d0:
         components = 2;
         nextOut = out + 8;
         selectedPoints = slotPointsFor2Components;
-LAB_000df3c0:
+evalSlotDomain1Coord:
         ((void (*)())_gleEvalDomain1Coord)(glContext,selectedPoints,order,incomingR6,components,out,(double)(offsetFromStart * domainScale),incomingFpr2,incomingFpr3,incomingFpr4
                    ,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,
                    incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
@@ -862,7 +862,7 @@ LAB_000df3c0:
             selectedPoints = slotMapTable;
           }
           else {
-            if (slotByteSize != 0x10) goto LAB_000df3c8;
+            if (slotByteSize != 0x10) goto nextMapSlot;
             domainScale = GH_U2F((unsigned int)(slotMapCursor[0xb2d]));
             offsetFromStart = (float)(floatArg1 - (double)GH_U2F((unsigned int)(slotMapCursor[0xb2b])));
             order = slotMapCursor[0xb2a];
@@ -870,7 +870,7 @@ LAB_000df3c0:
             nextOut = out + 0x10;
             selectedPoints = controlPoints;
           }
-          goto LAB_000df3c0;
+          goto evalSlotDomain1Coord;
         }
         if (slotByteSize == 4) {
           domainScale = GH_U2F((unsigned int)(slotMapCursor[0xb2d]));
@@ -879,10 +879,10 @@ LAB_000df3c0:
           components = 1;
           nextOut = out + 4;
           selectedPoints = slotPointsFor1Component;
-          goto LAB_000df3c0;
+          goto evalSlotDomain1Coord;
         }
       }
-LAB_000df3c8:
+nextMapSlot:
       slotMask = slotMask >> 1;
       controlPoints = controlPoints + 0x2c;
       slotMapTable = slotMapTable + 0x2c;
@@ -908,7 +908,7 @@ LAB_000df3c8:
           return;
         }
       }
-      goto LAB_000df478;
+      goto callEvalOutputHook;
     }
     domainStart = GH_U2F((unsigned int)(mapDataThenPoints[0x23]));
     domainScale2 = GH_U2F((unsigned int)(mapDataThenPoints[0x25]));
@@ -920,7 +920,7 @@ LAB_000df3c8:
              (double)((floatArg1 - domainStart) * domainScale2),incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
              ,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
              incomingStackWord_ffffffa8);
-LAB_000df478:
+callEvalOutputHook:
   *(int *)(glContext + 0x48ec) = glContext + 0x7508;
   hookResult = (**(code **)(glContext + 0x4898))(glContext,*(undefined4 *)(glContext + 0x4860),vertexWritePos);
   *(undefined4 *)(glContext + 0x48ec) = 0;
@@ -2499,7 +2499,7 @@ void _gleEvalMap2(int glContext,float floatArg1,float floatArg2,double floatArg3
     vNormalized = (floatArg2 - *(float *)(mapDataThenPoints + 0x1e48)) * *(float *)(mapDataThenPoints + 0x1e54);
     components = 2;
     nextOut = out + 2;
-LAB_000e105c:
+evalDomain2CoordCall:
     ((void (*)())_gleEvalDomain2Coord)(glContext,controlPointsThenSlotPointsFor4Components,uorder,vorder,incomingR7,incomingR8,components,out,(double)uNormalized,(double)vNormalized,
                floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,
                incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
@@ -2514,7 +2514,7 @@ LAB_000e105c:
       vNormalized = (floatArg2 - *(float *)(mapDataThenPoints + 0x1c98)) * *(float *)(mapDataThenPoints + 0x1ca4);
       components = 1;
       nextOut = out + 1;
-      goto LAB_000e105c;
+      goto evalDomain2CoordCall;
     }
   }
   else {
@@ -2531,7 +2531,7 @@ LAB_000e105c:
       flagsUpdated = *(uint *)(glContext + 0x486c) | 1;
     }
     else {
-      if (attribByteSize != 0x10) goto LAB_000e1060;
+      if (attribByteSize != 0x10) goto evalMap2SlotsLoop;
       nextOut = out + 4;
       ((void (*)())_gleEvalDomain2Coord)(glContext,mapDataThenPoints + 0x2668,*(undefined4 *)(mapDataThenPoints + 0x2648),
                  *(undefined4 *)(mapDataThenPoints + 0x264c),incomingR7,incomingR8,4,out,
@@ -2546,7 +2546,7 @@ LAB_000e105c:
     *(uint *)(glContext + 0x486c) = flagsUpdated;
     out = nextOut;
   }
-LAB_000e1060:
+evalMap2SlotsLoop:
   slotMask = *(uint *)(glContext + 0x74dc);
   if (slotMask != 0) {
     slotPointsFor3Components = mapDataThenPoints + 0x37c8;
@@ -2568,7 +2568,7 @@ LAB_000e1060:
         components = 2;
         nextOut = out + 2;
         selectedPoints = slotPointsFor2Components;
-LAB_000e11b0:
+evalSlotDomain2Coord:
         ((void (*)())_gleEvalDomain2Coord)(glContext,selectedPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)slotUNormalized,(double)slotVNormalized,floatArg3,
                    floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,
                    incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
@@ -2588,7 +2588,7 @@ LAB_000e11b0:
             selectedPoints = slotPointsFor3Components;
           }
           else {
-            if (slotByteSize != 0x10) goto LAB_000e11b4;
+            if (slotByteSize != 0x10) goto nextMap2Slot;
             uorder = *(undefined4 *)(slotMapCursor + 0x37a8);
             slotUNormalized = (double)((floatArg1 - *(float *)(slotMapCursor + 0x37b0)) *
                              *(float *)(slotMapCursor + 0x37c0));
@@ -2599,7 +2599,7 @@ LAB_000e11b0:
             nextOut = out + 4;
             selectedPoints = controlPointsThenSlotPointsFor4Components;
           }
-          goto LAB_000e11b0;
+          goto evalSlotDomain2Coord;
         }
         if (slotByteSize == 4) {
           uorder = *(undefined4 *)(slotMapCursor + 0x37a8);
@@ -2611,10 +2611,10 @@ LAB_000e11b0:
           components = 1;
           nextOut = out + 1;
           selectedPoints = slotPointsFor1Component;
-          goto LAB_000e11b0;
+          goto evalSlotDomain2Coord;
         }
       }
-LAB_000e11b4:
+nextMap2Slot:
       slotMask = slotMask >> 1;
       controlPointsThenSlotPointsFor4Components = controlPointsThenSlotPointsFor4Components + 0x660;
       slotPointsFor3Components = slotPointsFor3Components + 0x660;
@@ -2632,11 +2632,11 @@ LAB_000e11b4:
       uorder = *(undefined4 *)(mapDataThenPoints + 0x478);
       mapDataThenPoints = mapDataThenPoints + 0x498;
       components = 3;
-LAB_000e1350:
+evalMap2WithComponents:
       ((void (*)())_gleEvalDomain2Coord)(glContext,mapDataThenPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)lastUNormalized,(double)lastVNormalized,floatArg3,
                  floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,
                  incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
-      goto LAB_000e1388;
+      goto callEvalOutputHookMap2;
     }
     ((void (*)())_gleEvalDomainDeriv2Coord)(glContext,mapDataThenPoints + 0x498,*(undefined4 *)(mapDataThenPoints + 0x478),
                *(undefined4 *)(mapDataThenPoints + 0x47c),incomingR7,incomingR8,3,&deriv1X,&deriv2X,out,(double)lastUNormalized,
@@ -2653,7 +2653,7 @@ LAB_000e1350:
           return;
         }
       }
-      goto LAB_000e1388;
+      goto callEvalOutputHookMap2;
     }
     lastVOffset4 = (double)(floatArg2 - *(float *)(mapDataThenPoints + 0x958));
     lastUNormalized = (double)((floatArg1 - *(float *)(mapDataThenPoints + 0x950)) * *(float *)(mapDataThenPoints + 0x960));
@@ -2663,7 +2663,7 @@ LAB_000e1350:
       uorder = *(undefined4 *)(mapDataThenPoints + 0x948);
       mapDataThenPoints = mapDataThenPoints + 0x968;
       components = 4;
-      goto LAB_000e1350;
+      goto evalMap2WithComponents;
     }
     ((void (*)())_gleEvalDomainDeriv2Coord)(glContext,mapDataThenPoints + 0x968,*(undefined4 *)(mapDataThenPoints + 0x948),
                *(undefined4 *)(mapDataThenPoints + 0x94c),incomingR7,incomingR8,4,&deriv1X,&deriv2X,out,(double)lastUNormalized,
@@ -2676,7 +2676,7 @@ LAB_000e1350:
   outStart[1] = deriv1Z * deriv2X - deriv1X * deriv2Z;
   outStart[2] = deriv1X * deriv2Y - deriv1Y * deriv2X;
   (**(code **)vectorNormalize)(glContext,outStart,outStart);
-LAB_000e1388:
+callEvalOutputHookMap2:
   *(int *)(glContext + 0x48ec) = glContext + 0x7548;
   hookResult = (**(code **)(glContext + 0x489c))(glContext,*(undefined4 *)(glContext + 0x4860),outputEnd);
   *(undefined4 *)(glContext + 0x48ec) = 0;
@@ -2806,20 +2806,20 @@ double _gle_strtod(byte *textCursor,undefined4 *endPtrOut)
   negativeExponent = false;
   parsedDigits = false;
   if (*textCursor == 0x2b) {
-LAB_000e1614:
+skipSignChar:
     textCursor = textCursor + 1;
   }
   else if (*textCursor == 0x2d) {
     negative = true;
-    goto LAB_000e1614;
+    goto skipSignChar;
   }
   currentChar = *textCursor;
   atDecimalPoint = currentChar == 0x2e;
   pbStack00000018 = textCursor;
   value = DOUBLE_00108d60;
   if (currentChar == 0) {
-LAB_000e16f8:
-    if (atDecimalPoint) goto LAB_000e16fc;
+checkDecimalPoint:
+    if (atDecimalPoint) goto parseFractionDigits;
   }
   else {
     if (!atDecimalPoint) {
@@ -2848,9 +2848,9 @@ LAB_000e16f8:
         parsedDigits = true;
         atDecimalPoint = currentChar == 0x2e;
       }
-      goto LAB_000e16f8;
+      goto checkDecimalPoint;
     }
-LAB_000e16fc:
+parseFractionDigits:
     fractionStart = pbStack00000018 + 1;
     currentChar = pbStack00000018[1];
     fractionCursor = fractionStart;
@@ -2871,15 +2871,15 @@ LAB_000e16fc:
     currentChar = *pbStack00000018;
     value = fractionValue * DOUBLE_00108e08 + value;
   }
-  if ((!parsedDigits) || ((currentChar != 0x65 && (currentChar != 0x45)))) goto LAB_000e18b8;
+  if ((!parsedDigits) || ((currentChar != 0x65 && (currentChar != 0x45)))) goto applySign;
   exponentSignCursor = pbStack00000018 + 1;
   if (*exponentSignCursor == 0x2b) {
-LAB_000e17ec:
+skipExponentSign:
     exponentSignCursor = pbStack00000018 + 2;
   }
   else if (*exponentSignCursor == 0x2d) {
     negativeExponent = true;
-    goto LAB_000e17ec;
+    goto skipExponentSign;
   }
   currentChar = *exponentSignCursor;
   exponentCursor = exponentSignCursor;
@@ -2910,7 +2910,7 @@ LAB_000e17ec:
   }
   exponentThenScale = (double)((double (*)())_pow_10)((int)exponentThenScale);
   value = value * exponentThenScale;
-LAB_000e18b8:
+applySign:
   if (negative) {
     value = -value;
   }
@@ -2985,12 +2985,12 @@ char * _gle_dtostr(undefined4 unusedArg1,undefined4 unusedArg2,char *buffer,uint
       scaledTolerance = scaledTolerance * DOUBLE_00108e08;
     }
     if (3 < (int)(((int)exponent[0] >> 0x1f ^ exponent[0]) - ((int)exponent[0] >> 0x1f)))
-    goto LAB_000e1adc;
+    goto addRoundingTolerance;
   }
   exponent[0] = 0;
   scaledValue = value;
   tolerance = scaledTolerance;
-LAB_000e1adc:
+addRoundingTolerance:
   scaledValue = tolerance * DOUBLE_00108dc0 + scaledValue;
   integerPartRemaining = _floor(scaledValue);
   ten = DOUBLE_00108e10;

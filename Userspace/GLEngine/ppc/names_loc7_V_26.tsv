@@ -14,7 +14,7 @@ use	_gleBuildCompileFuncNO	uVar12	tex0FieldBits	CONFIRMED	funcKey >> 0x13 & 0x21
 use	_gleBuildCompileFuncNO	uVar12	tex0FieldBits	CONFIRMED	funcKey >> 0x13 & 0x21: texcoord 0 source	^\s*else\ if\ \(uVar12\ ==\ 0x21\)\ \{$@2	+1
 use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*uVar12\ =\ param_2\ >>\ 4\ \&\ 0xf;$	+2
 use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*if\ \(uVar12\ <\ 0xc\)\ \{$	+1
-use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*if\ \(uVar12\ >=\ 0xc\)\ goto\ LAB_000c2e08;$	+1
+use	_gleBuildCompileFuncNO	uVar12	tex0FuncIndex	CONFIRMED	funcKey >> 4 & 0xf: index into _tex0_func_array (< 0xc checked)	^\s*if\ \(uVar12\ >=\ 0xc\)\ goto\ selectTex0SwapQ;$	+1
 use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*uVar12\ =\ param_2\ >>\ 0x14\ \&\ 0x21;$	+2
 use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar12\ <\ 0x21\)\ \{$@3	+2
 use	_gleBuildCompileFuncNO	uVar12	tex1FieldBits	CONFIRMED	funcKey >> 0x14 & 0x21: texcoord 1 source	^\s*else\ if\ \(uVar12\ ==\ 0x21\)\ \{$@3	+1

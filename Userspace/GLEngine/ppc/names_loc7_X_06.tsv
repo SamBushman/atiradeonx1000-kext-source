@@ -9,10 +9,10 @@ use	_glReadPixels_Exec	iVar3	pluginReadResult	CONFIRMED	result of the renderer r
 use	_glReadPixels_Exec	iVar3	pluginReadResult	CONFIRMED	result of the renderer read-pixels callback (glContext+0x46a0): non-zero = pixel data delivered into the pack buffer	^\s*if\ \(iVar3\ !=\ 0\)\ \{$@2	+1
 use	_glReadPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*bVar1\ =\ 10\ <\ param_6\ \-\ 0x1900;$	+1
 use	_glReadPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*bVar1\ =\ 1\ <\ param_6\ \-\ 0x80e0;$	+1
-use	_glReadPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*if\ \(bVar1\)\ goto\ LAB_00046040;$	+1
+use	_glReadPixels_Exec	bVar1	formatOutsideRange	CONFIRMED	10 < format - 0x1900 or 1 < format - 0x80e0: true sends the function to the GL_INVALID_ENUM exit	^\s*if\ \(bVar1\)\ goto\ raiseInvalidOperationIfUnset;$	+1
 use	_glReadPixels_Exec	bVar1	formatMatchesPackedType	CONFIRMED	format == 0x80e1 (GL_BGRA) or 0x1907 (GL_RGB): the format the packed pixel type requires	^\s*bVar1\ =\ param_6\ ==\ 0x80e1;$	+1
 use	_glReadPixels_Exec	bVar1	formatMatchesPackedType	CONFIRMED	format == 0x80e1 (GL_BGRA) or 0x1907 (GL_RGB): the format the packed pixel type requires	^\s*bVar1\ =\ param_6\ ==\ 0x1907;$	+1
-use	_glReadPixels_Exec	bVar1	formatMatchesPackedType	CONFIRMED	format == 0x80e1 (GL_BGRA) or 0x1907 (GL_RGB): the format the packed pixel type requires	^\s*if\ \(bVar1\)\ goto\ LAB_00045d24;$	+1
+use	_glReadPixels_Exec	bVar1	formatMatchesPackedType	CONFIRMED	format == 0x80e1 (GL_BGRA) or 0x1907 (GL_RGB): the format the packed pixel type requires	^\s*if\ \(bVar1\)\ goto\ readPixelsFormatOk;$	+1
 use	_glReadPixels_Exec	bVar1	rendererInfoByte79Zero	CONFIRMED	rendererInfo byte +0x79 is zero (same test and name as in the sibling Exec functions)	^\s*bVar1\ =\ cVar2\ ==\ '\\0';$	+2
 use	_glReadPixels_Exec	bVar1	rendererInfoByte79Zero	CONFIRMED	rendererInfo byte +0x79 is zero (same test and name as in the sibling Exec functions)	^\s*if\ \(bVar1\)\ \{$@2	+1
 local	_glReadPixels_Exec	extraout_f1	updateMatrixCalleeF1	CONFIRMED	f1 left behind by the _gleUpdateMatrixFunc call (Ghidra extraout), assigned to the forwarded first float argument

@@ -51,7 +51,7 @@ void _glDrawArrays_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 fi
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a88d8;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   savedFirst = first;
@@ -61,7 +61,7 @@ void _glDrawArrays_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 fi
     forwardedF1 = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a88bc:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glDrawArrays_Exec)(glContext,forwardedArg2,first,count,forwardedF1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                          forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -79,7 +79,7 @@ LAB_000a88bc:
       forwardedF1 = forwardedF1;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a87a8:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -102,7 +102,7 @@ LAB_000a87a8:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedF1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a87a8;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -121,36 +121,36 @@ LAB_000a87a8:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a88bc;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedF1 = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a88a0:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a88bc;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedF1 = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a88a0;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedF1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a88a0;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a88d8:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -471,7 +471,7 @@ void _glDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a8f8c;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   countCopy = count;
@@ -482,7 +482,7 @@ void _glDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefined4 
     forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a8f70:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glDrawElements_Exec)(glContext,forwardedArg2,count,type,indices,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                  forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -500,7 +500,7 @@ LAB_000a8f70:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a8e5c:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -523,7 +523,7 @@ LAB_000a8e5c:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a8e5c;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -542,36 +542,36 @@ LAB_000a8e5c:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a8f70;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a8f54:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a8f70;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a8f54;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a8f54;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a8f8c:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -611,7 +611,7 @@ void _glDrawRangeElements_IMM_Exec(int glContext,undefined4 forwardedArg2,uint s
       return;
     }
     glErrorCode = 0x501;
-LAB_000a9058:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -627,7 +627,7 @@ LAB_000a9058:
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_000a9058;
+      goto storeGlError;
     }
   }
   if (type != *(uint *)(glContext + 0x48dc)) {
@@ -658,7 +658,7 @@ void _glDrawRangeElements_VBO_Exec(int glContext,undefined4 forwardedArg2,uint s
       return;
     }
     glErrorCode = 0x501;
-LAB_000a9100:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -674,7 +674,7 @@ LAB_000a9100:
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_000a9100;
+      goto storeGlError;
     }
   }
   if (type != *(uint *)(glContext + 0x48dc)) {
@@ -705,7 +705,7 @@ void _glDrawRangeElements_VAR_Exec(int glContext,undefined4 forwardedArg2,uint s
       return;
     }
     glErrorCode = 0x501;
-LAB_000a91a8:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -721,7 +721,7 @@ LAB_000a91a8:
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_000a91a8;
+      goto storeGlError;
     }
   }
   if (type != *(uint *)(glContext + 0x48dc)) {
@@ -752,7 +752,7 @@ void _glDrawRangeElements_CVA_Exec(int glContext,undefined4 forwardedArg2,uint s
       return;
     }
     glErrorCode = 0x501;
-LAB_000a9250:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -768,7 +768,7 @@ LAB_000a9250:
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_000a9250;
+      goto storeGlError;
     }
   }
   if (type != *(uint *)(glContext + 0x48dc)) {
@@ -799,7 +799,7 @@ void _glDrawRangeElements_Exec(int glContext,undefined4 mode,uint start,uint end
       return;
     }
     glErrorCode = 0x501;
-LAB_000a92f8:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -815,7 +815,7 @@ LAB_000a92f8:
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_000a92f8;
+      goto storeGlError;
     }
   }
   elementArrayBuffer = *(int *)(*(int *)(glContext + 0x4a60) + 0x35c);
@@ -888,7 +888,7 @@ void _glDrawRangeElements_NoopExec(int glContext,undefined4 forwardedArg2,undefi
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a9620;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   forwardedStart = start;
@@ -900,7 +900,7 @@ void _glDrawRangeElements_NoopExec(int glContext,undefined4 forwardedArg2,undefi
     forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a9604:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glDrawRangeElements_Exec)(glContext,forwardedArg2,start,end,count,type,forwardedArg7,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                  forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -918,7 +918,7 @@ LAB_000a9604:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a94f0:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -941,7 +941,7 @@ LAB_000a94f0:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a94f0;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -960,36 +960,36 @@ LAB_000a94f0:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a9604;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a95e8:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a9604;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = dispatchCallbackF1, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a95e8;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a95e8;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a9620:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1084,7 +1084,7 @@ void _glDrawRangeElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedAr
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a9990;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   incomingR5 = start;
@@ -1096,7 +1096,7 @@ void _glDrawRangeElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedAr
     forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a9974:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glDrawRangeElementArrayAPPLE_Exec)(glContext,forwardedArg2,start,end,first,count,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4
                  ,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -1114,7 +1114,7 @@ LAB_000a9974:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a9860:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -1137,7 +1137,7 @@ LAB_000a9860:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a9860;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1156,36 +1156,36 @@ LAB_000a9860:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a9974;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a9958:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a9974;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = dispatchCallbackF1, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a9958;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a9958;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a9990:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1282,7 +1282,7 @@ void _glMultiDrawRangeElementArrayAPPLE_NoopExec(int glContext,undefined4 forwar
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a9d10;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   forwardedStart = start;
@@ -1294,7 +1294,7 @@ void _glMultiDrawRangeElementArrayAPPLE_NoopExec(int glContext,undefined4 forwar
     forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a9cf4:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glMultiDrawRangeElementArrayAPPLE_Exec)(glContext,forwardedArg2,start,end,first,count,forwardedArg7,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
                  forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -1312,7 +1312,7 @@ LAB_000a9cf4:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a9be0:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -1335,7 +1335,7 @@ LAB_000a9be0:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a9be0;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -1354,36 +1354,36 @@ LAB_000a9be0:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a9cf4;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a9cd8:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a9cf4;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a9cd8;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a9cd8;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a9d10:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1488,7 +1488,7 @@ void _glDrawElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedArg2,un
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000aa0b8;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   firstCopy = first;
@@ -1498,7 +1498,7 @@ void _glDrawElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedArg2,un
     forwardedFloatArg1ThenCalleeResult = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000aa09c:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glDrawElementArrayAPPLE_Exec)(glContext,forwardedArg2,first,count,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,
                  forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -1516,7 +1516,7 @@ LAB_000aa09c:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a9f88:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -1539,7 +1539,7 @@ LAB_000a9f88:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a9f88;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -1558,36 +1558,36 @@ LAB_000a9f88:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000aa09c;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000aa080:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000aa09c;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000aa080;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000aa080;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000aa0b8:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1748,7 +1748,7 @@ void _glMultiDrawElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedAr
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000aa5a4;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   savedFirst = first;
@@ -1759,7 +1759,7 @@ void _glMultiDrawElementArrayAPPLE_NoopExec(int glContext,undefined4 forwardedAr
     forwardedF1 = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000aa588:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glMultiDrawElementArrayAPPLE_Exec)(glContext,forwardedArg2,first,count,primcount,forwardedF1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                  forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -1777,7 +1777,7 @@ LAB_000aa588:
       forwardedF1 = forwardedF1;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000aa474:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -1800,7 +1800,7 @@ LAB_000aa474:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedF1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000aa474;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79IsZero = rendererInfoByte79 == '\0';
@@ -1819,36 +1819,36 @@ LAB_000aa474:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000aa588;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedF1 = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000aa56c:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000aa588;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedF1 = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000aa56c;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedF1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000aa56c;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000aa5a4:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1963,7 +1963,7 @@ void _glMultiDrawArrays_NoopExec(int glContext,undefined4 forwardedArg2,undefine
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000aa9b0;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   forwardedFirst = first;
@@ -1974,7 +1974,7 @@ void _glMultiDrawArrays_NoopExec(int glContext,undefined4 forwardedArg2,undefine
     forwardedFloatArg1 = f1AfterCall;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000aa994:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glMultiDrawArrays_Exec)(glContext,forwardedArg2,first,count,primcount,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                  forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -1992,7 +1992,7 @@ LAB_000aa994:
       forwardedFloatArg1 = forwardedFloatArg1;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000aa880:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -2015,7 +2015,7 @@ LAB_000aa880:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000aa880;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -2034,36 +2034,36 @@ LAB_000aa880:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000aa994;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1 = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000aa978:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000aa994;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1 = f1AfterCall2, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000aa978;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000aa978;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000aa9b0:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2177,7 +2177,7 @@ void _glMultiDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefi
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000aadd4;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   incomingR5 = count;
@@ -2189,7 +2189,7 @@ void _glMultiDrawElements_NoopExec(int glContext,undefined4 forwardedArg2,undefi
     forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000aadb8:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glMultiDrawElements_Exec)(glContext,forwardedArg2,count,type,indices,primcount,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4
                  ,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
@@ -2207,7 +2207,7 @@ LAB_000aadb8:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000aaca4:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -2230,7 +2230,7 @@ LAB_000aaca4:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000aaca4;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -2249,36 +2249,36 @@ LAB_000aaca4:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000aadb8;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000aad9c:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000aadb8;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = dispatchCallbackF1, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000aad9c;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000aad9c;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000aadd4:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2306,14 +2306,14 @@ int _glWeightARB_ListExec(glContext, listRecord)
       remaining = remaining + -1;
     } while (remaining != 0);
     nextSlot = weightCount;
-    if (3 < weightCount) goto LAB_000aae74;
+    if (3 < weightCount) goto returnWeightListSize;
   }
   do {
     slotByteOffset = nextSlot * 4;
     nextSlot = nextSlot + 1;
     *(undefined4 *)(slotByteOffset + glContext + 0x2d0) = 0;
   } while (nextSlot < 4);
-LAB_000aae74:
+returnWeightListSize:
   return weightCount * 4 + 4;
 }
 

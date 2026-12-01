@@ -1344,7 +1344,7 @@ void _glUseProgramObjectARB_Exec(int glContext,int programObj,double forwardedFl
     }
     if (programObj == 0) {
       *(undefined4 *)(glContext + 0x5430) = 0;
-LAB_00086cd4:
+updateShaderStateAfterSwitch:
       ((void (*)())_updateShaderState)(glContext,newStageRecordSlots,oldProgramFlag3e,oldFragmentStageFlag,0,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
                          forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
       if ((!noPreviousProgram) && (programObjectThenRefCountMinusOne = *(int *)(currentProgram + 8) + -1, *(int *)(currentProgram + 8) = programObjectThenRefCountMinusOne, programObjectThenRefCountMinusOne == 1))
@@ -1363,13 +1363,13 @@ LAB_00086cd4:
           return;
         }
         glErrorCode = 0x501;
-        goto LAB_0008694c;
+        goto storeGlErrorAndReturn;
       }
       if ((*(int *)(programObjectThenRefCountMinusOne + 0x10) != 0x8b40) || (*(char *)(programObjectThenRefCountMinusOne + 0x3c) != '\x01')) {
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
           _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
         }
-        goto LAB_0008693c;
+        goto errorInvalidOperation;
       }
       if (programObjectThenRefCountMinusOne != *(int *)(glContext + 0x5430)) {
         *(int *)(glContext + 0x5430) = programObjectThenRefCountMinusOne;
@@ -1449,37 +1449,37 @@ LAB_00086cd4:
                   srcCursor8 = (uint *)(glContext + 0x3534);
                   do {
                     if (*srcCursor8 == 0) {
-                      if (*srcCursor3 == 0) goto LAB_00086c28;
-LAB_00086c90:
+                      if (*srcCursor3 == 0) goto checkTextureUnitTargetBits;
+flagSamplerUnitMismatch:
                       *(uint *)(glContext + 0x314) = *(uint *)(glContext + 0x314) | 1 << (unitIndex & 0x3f)
                       ;
                     }
                     else {
-                      if (*srcCursor3 == 0) goto LAB_00086c90;
-LAB_00086c28:
+                      if (*srcCursor3 == 0) goto flagSamplerUnitMismatch;
+checkTextureUnitTargetBits:
                       unitTargetBits = *srcCursor8;
                       if ((unitTargetBits & 1) == 0) {
                         if ((unitTargetBits & 2) != 0) {
                           samplerTypeMatchesUnit = *srcCursor4 == -0x74a1;
-                          goto LAB_00086c8c;
+                          goto testSamplerTypeMatch;
                         }
                         if ((unitTargetBits & 4) != 0) {
                           samplerTypeMatchesUnit = *srcCursor4 == -0x749d;
-                          goto LAB_00086c8c;
+                          goto testSamplerTypeMatch;
                         }
                         if ((unitTargetBits & 8) != 0) {
                           samplerTypeMatchesUnit = *srcCursor4 == -0x74a2;
-                          goto LAB_00086c8c;
+                          goto testSamplerTypeMatch;
                         }
                         if ((unitTargetBits & 0x10) != 0) {
                           samplerTypeMatchesUnit = *srcCursor4 == -0x74a3;
-                          goto LAB_00086c8c;
+                          goto testSamplerTypeMatch;
                         }
                       }
                       else {
                         samplerTypeMatchesUnit = *srcCursor4 == -0x74a0;
-LAB_00086c8c:
-                        if (!samplerTypeMatchesUnit) goto LAB_00086c90;
+testSamplerTypeMatch:
+                        if (!samplerTypeMatchesUnit) goto flagSamplerUnitMismatch;
                       }
                     }
                     unitIndex = unitIndex + 1;
@@ -1567,7 +1567,7 @@ LAB_00086c8c:
         }
         *(int *)(programObjectThenRefCountMinusOne + 8) = *(int *)(programObjectThenRefCountMinusOne + 8) + 1;
         forwardedFloatArg1ThenCalleeResult = f1AfterCall1;
-        goto LAB_00086cd4;
+        goto updateShaderStateAfterSwitch;
       }
     }
     if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
@@ -1576,12 +1576,12 @@ LAB_00086c8c:
     }
   }
   else {
-LAB_0008693c:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-LAB_0008694c:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1644,7 +1644,7 @@ int _glCreateShaderObjectARB_Exec(glContext, shaderType)
       return 0;
     }
     glErrorCode = 0x502;
-LAB_00086e94:
+storeGlErrorAndReturnNull:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return 0;
   }
@@ -1658,7 +1658,7 @@ LAB_00086e94:
         return 0;
       }
       glErrorCode = 0x500;
-      goto LAB_00086e94;
+      goto storeGlErrorAndReturnNull;
     }
   }
   shaderObject = (undefined4 *)_gleVecAlloc(objectSize + 0xfU & 0xfffffff0);
@@ -1683,14 +1683,14 @@ LAB_00086e94:
   }
   _ShInitialize();
   if (shaderType == (code *)0x8b30) {
-    if (shaderObject == (undefined4 *)0xffffffcc) goto LAB_00086f70;
+    if (shaderObject == (undefined4 *)0xffffffcc) goto registerShaderObject;
   }
   else {
-    if ((shaderType != (code *)0x8b31) || (shaderObject == (undefined4 *)0xffffffcc)) goto LAB_00086f70;
+    if ((shaderType != (code *)0x8b31) || (shaderObject == (undefined4 *)0xffffffcc)) goto registerShaderObject;
     shaderObject[0xe] = 0;
   }
   shaderObject[0xd] = 0;
-LAB_00086f70:
+registerShaderObject:
   _gleAddHashNameAndObject(glContext,*(int *)(glContext + 0x5148) + 0x6018,shaderObject);
   if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
     _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);

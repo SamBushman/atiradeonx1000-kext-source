@@ -1,4 +1,4 @@
-local	_gleGetState	uVar2	scalarResult	CONFIRMED	every definition is the single integer state value of one pname case; the only reads are the store *(uint *)values = uVar2 at the two common exits (LAB_00015f48/LAB_00015efc) and one min() clamp
+local	_gleGetState	uVar2	scalarResult	CONFIRMED	every definition is the single integer state value of one pname case; the only reads are the store *(uint *)values = uVar2 at the two common exits (storeScalarResultReturnOne/storeMatrixModeValueReturnOne) and one min() clamp
 use	_gleSetAttrib	iVar16	dstCursor4	INFERRED	dst-side pointer rooted at a parameter advanced in the loop	^\s*iVar16\ =\ param_1\ \+\ 0x34f0;$	+1
 use	_gleSetAttrib	iVar16	dstCursor4	INFERRED	dst-side pointer rooted at a parameter advanced in the loop	^\s*\*\(undefined2\ \*\)\(iVar16\ \+\ 0x10\)\ =\ \*\(undefined2\ \*\)\(\(int\)pfVar11\ \+\ 10\);$	+7
 use	_gleSetAttrib	iVar16	dstCursor4	INFERRED	dst-side pointer rooted at a parameter advanced in the loop	^\s*iVar16\ =\ param_1;$	+1

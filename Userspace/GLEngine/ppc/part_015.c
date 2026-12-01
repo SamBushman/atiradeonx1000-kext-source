@@ -164,7 +164,7 @@ void _glEvalMesh1_Exec(int glContext,int mode,uint i1,int i2,double forwardedFlo
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_00064ea8;
+        goto storeGlErrorAndReturn;
       }
       beginMode = 3;
     }
@@ -193,7 +193,7 @@ void _glEvalMesh1_Exec(int glContext,int mode,uint i1,int i2,double forwardedFlo
       return;
     }
     glErrorCode = 0x502;
-LAB_00064ea8:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -1137,7 +1137,7 @@ void _glRenderbufferStorageEXT_Exec(glContext, target, internalformat, width, he
   int sharedStateMutex;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
-    if (target != 0x8d41) goto LAB_00066334;
+    if (target != 0x8d41) goto errorInvalidEnum;
     if (*(int *)(glContext + 0x7448) != 0) {
       if (((((int)width < 0) || ((int)height < 0)) ||
           (*(uint *)(*(int *)(glContext + 0x468c) + 0xc) < width)) ||
@@ -1146,30 +1146,30 @@ void _glRenderbufferStorageEXT_Exec(glContext, target, internalformat, width, he
           return;
         }
         glErrorCode = 0x501;
-        goto LAB_00066344;
+        goto storeGlErrorAndReturn;
       }
       if (internalformat < 0x805c) {
-        if (0x804e < internalformat) goto LAB_0006634c;
+        if (0x804e < internalformat) goto storeRenderbufferStorage;
         if (internalformat < 0x1903) {
-          if (0x1900 < internalformat) goto LAB_0006634c;
+          if (0x1900 < internalformat) goto storeRenderbufferStorage;
           formatOutOfRange = 1 < internalformat - 3;
-          goto LAB_00066330;
+          goto testFormatOutOfRange;
         }
-        if ((0x1906 < internalformat) && ((internalformat < 0x1909 || (internalformat == 0x2a10)))) goto LAB_0006634c;
+        if ((0x1906 < internalformat) && ((internalformat < 0x1909 || (internalformat == 0x2a10)))) goto storeRenderbufferStorage;
       }
       else {
         if (internalformat < 0x8816) {
-          if (0x8813 < internalformat) goto LAB_0006634c;
+          if (0x8813 < internalformat) goto storeRenderbufferStorage;
           formatOutOfRange = 2 < internalformat - 0x81a5;
         }
         else {
-          if (internalformat < 0x881a) goto LAB_00066334;
-          if (internalformat < 0x881c) goto LAB_0006634c;
+          if (internalformat < 0x881a) goto errorInvalidEnum;
+          if (internalformat < 0x881c) goto storeRenderbufferStorage;
           formatOutOfRange = 3 < internalformat - 0x8d46;
         }
-LAB_00066330:
+testFormatOutOfRange:
         if (!formatOutOfRange) {
-LAB_0006634c:
+storeRenderbufferStorage:
           if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
             _gleRenderbufferStorage(glContext,0x8d41,internalformat,width,height);
             return;
@@ -1181,19 +1181,19 @@ LAB_0006634c:
           return;
         }
       }
-LAB_00066334:
+errorInvalidEnum:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00066344;
+      goto storeGlErrorAndReturn;
     }
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00066344:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1243,12 +1243,12 @@ void _glGetRenderbufferParameterivEXT_Exec(glContext, target, pname, params)
   
   renderbufferObjectThenRendererSlot = *(int *)(glContext + 0x7448);
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_000664c4:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-LAB_000666bc:
+storeGlErrorAndReturn:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -1258,9 +1258,9 @@ switchD_00066504_caseD_8d45:
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000666bc;
+    goto storeGlErrorAndReturn;
   }
-  if (renderbufferObjectThenRendererSlot == 0) goto LAB_000664c4;
+  if (renderbufferObjectThenRendererSlot == 0) goto errorInvalidOperation;
   switch(pname) {
   case 0x8d42:
     parameterValue = (uint)*(ushort *)(renderbufferObjectThenRendererSlot + 0xd8);
@@ -1285,11 +1285,11 @@ switchD_00066504_caseD_8d45:
   case 0x8d53:
     textureSizeQueryPname = pname + -0xcf4;
     glContextByte85a8 = *(byte *)(glContext + 0x85a8);
-    goto LAB_000665d0;
+    goto queryRendererTextureSize;
   case 0x8d54:
     glContextByte85a8 = *(byte *)(glContext + 0x85a8);
     textureSizeQueryPname = 0x884a;
-LAB_000665d0:
+queryRendererTextureSize:
     (**(code **)(glContext + 0x479c))
               (*(undefined4 *)(glContext + 0x4688),*(undefined4 *)((uint)glContextByte85a8 * 4 + renderbufferObjectThenRendererSlot + 0x10),0,0
                ,textureSizeQueryPname,params);
@@ -1486,22 +1486,22 @@ void _glFramebufferTexture1DEXT_Exec(glContext, target, attachment, textarget, t
   attachmentType = 0;
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target != 0x8d40) {
-LAB_00066a74:
+errorInvalidEnum:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00066af0;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(glContext + 0x744c) != 0) {
-      if (textarget != 0xde0) goto LAB_00066a74;
+      if (textarget != 0xde0) goto errorInvalidEnum;
       if (((int)level < 0) ||
          (0x1fU - LZCOUNT((uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xbc)) < level)) {
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x501;
-        goto LAB_00066af0;
+        goto storeGlErrorAndReturn;
       }
       if (attachment == 0x8d00) {
         attachmentIndex = 4;
@@ -1511,13 +1511,13 @@ LAB_00066a74:
       }
       else {
         attachmentIndex = attachment - 0x8ce0;
-        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto LAB_00066a74;
+        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto errorInvalidEnum;
       }
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
       }
       if (texture == 0) {
-LAB_00066afc:
+attachTextureToFramebuffer:
         _gleFramebufferTexture(glContext,attachmentIndex,attachmentType,textureObject,0,level,0);
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
           return;
@@ -1528,7 +1528,7 @@ LAB_00066afc:
       textureObject = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x2008,texture);
       if (textureObject != 0) {
         attachmentType = 4;
-        goto LAB_00066afc;
+        goto attachTextureToFramebuffer;
       }
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
@@ -1539,7 +1539,7 @@ LAB_00066afc:
     return;
   }
   glErrorCode = 0x502;
-LAB_00066af0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1562,7 +1562,7 @@ void _glFramebufferTexture2DEXT_Exec(glContext, target, attachment, textarget, t
   textureObject = 0;
   face = 0;
   if (*(short *)(glContext + 0x4a10) < 0) {
-    if (target != 0x8d40) goto LAB_00066c98;
+    if (target != 0x8d40) goto errorInvalidEnum;
     if (*(int *)(glContext + 0x744c) != 0) {
       if (-1 < (int)level) {
         if (attachment == 0x8d00) {
@@ -1573,12 +1573,12 @@ void _glFramebufferTexture2DEXT_Exec(glContext, target, attachment, textarget, t
         }
         else {
           attachmentIndex = attachment - 0x8ce0;
-          if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto LAB_00066c98;
+          if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto errorInvalidEnum;
         }
         if (textarget == 0x84f5) {
           if (level == 0) {
             attachmentKind = 2;
-LAB_00066cac:
+lockAndLookupTexture:
             if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
               _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
             }
@@ -1595,28 +1595,28 @@ LAB_00066cac:
             if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
               _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
             }
-            goto LAB_00066d04;
+            goto errorInvalidOperation;
           }
         }
         else if (textarget < 0x84f6) {
           if (textarget != 0xde1) {
-LAB_00066c98:
+errorInvalidEnum:
             if (*(int *)(glContext + 0x7574) != 0) {
               return;
             }
             glErrorCode = 0x500;
-            goto LAB_00066d14;
+            goto storeGlErrorAndReturn;
           }
           attachmentKind = 3;
           if (level <= 0x1fU - LZCOUNT((uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xbc)))
-          goto LAB_00066cac;
+          goto lockAndLookupTexture;
         }
         else {
-          if (5 < textarget - 0x8515) goto LAB_00066c98;
+          if (5 < textarget - 0x8515) goto errorInvalidEnum;
           if (level <= 0x1fU - LZCOUNT((uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xc2))) {
             face = textarget - 0x8515;
             attachmentKind = 0;
-            goto LAB_00066cac;
+            goto lockAndLookupTexture;
           }
         }
       }
@@ -1624,15 +1624,15 @@ LAB_00066c98:
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00066d14;
+      goto storeGlErrorAndReturn;
     }
   }
-LAB_00066d04:
+errorInvalidOperation:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00066d14:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1656,7 +1656,7 @@ void _glFramebufferTexture3DEXT_Exec(glContext, target, attachment, textarget, t
   hasTextureObject = 0;
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target == 0x8d40) {
-      if (*(int *)(glContext + 0x744c) == 0) goto LAB_00066ecc;
+      if (*(int *)(glContext + 0x744c) == 0) goto errorInvalidOperation;
       if (textarget == 0x806f) {
         if (-1 < (int)level) {
           maxTexture3DSizeThenAttachmentIndex = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xbe);
@@ -1669,13 +1669,13 @@ void _glFramebufferTexture3DEXT_Exec(glContext, target, attachment, textarget, t
             }
             else {
               maxTexture3DSizeThenAttachmentIndex = attachment - 0x8ce0;
-              if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= maxTexture3DSizeThenAttachmentIndex) goto LAB_00066e60;
+              if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= maxTexture3DSizeThenAttachmentIndex) goto errorInvalidEnum;
             }
             if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
               _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
             }
             if (texture == 0) {
-LAB_00066ee8:
+attachTextureToFramebuffer:
               _gleFramebufferTexture(glContext,maxTexture3DSizeThenAttachmentIndex,hasTextureObject,textureObject,0,level,zoffset);
               if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
                 return;
@@ -1686,35 +1686,35 @@ LAB_00066ee8:
             textureObject = _gleLookupHashObject(*(int *)(glContext + 0x5148) + 0x2008,texture);
             if (textureObject != 0) {
               hasTextureObject = 1;
-              goto LAB_00066ee8;
+              goto attachTextureToFramebuffer;
             }
             if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
               _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
             }
-            goto LAB_00066ecc;
+            goto errorInvalidOperation;
           }
         }
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x501;
-        goto LAB_00066edc;
+        goto storeGlErrorAndReturn;
       }
     }
-LAB_00066e60:
+errorInvalidEnum:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_00066ecc:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
   }
-LAB_00066edc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1736,12 +1736,12 @@ void _glFramebufferRenderbufferEXT_Exec_body(glContext, target, attachment, rend
   attachmentKind = 0;
   if (*(short *)(glContext + 0x4a10) < 0) {
     if ((target != 0x8d40) || ((renderbuffer != 0 && (renderbuffertarget != 0x8d41)))) {
-LAB_00066ffc:
+errorInvalidEnum:
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00067074;
+      goto storeGlErrorAndReturn;
     }
     if (*(int *)(glContext + 0x744c) != 0) {
       if (attachment == 0x8d00) {
@@ -1752,13 +1752,13 @@ LAB_00066ffc:
       }
       else {
         attachmentIndex = attachment - 0x8ce0;
-        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto LAB_00066ffc;
+        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto errorInvalidEnum;
       }
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
       }
       if (renderbuffer == 0) {
-LAB_00067080:
+attachRenderbufferToFramebuffer:
         _gleFramebufferTexture(glContext,attachmentIndex,attachmentKind,textureObject,0,0,0);
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) == '\0') {
           return;
@@ -1769,7 +1769,7 @@ LAB_00067080:
       textureObject = _gleLookupHashObject(((unsigned char *)0x00001004) + *(int *)(glContext + 0x5148),renderbuffer);
       if (textureObject != 0) {
         attachmentKind = 0x2000;
-        goto LAB_00067080;
+        goto attachRenderbufferToFramebuffer;
       }
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
@@ -1780,7 +1780,7 @@ LAB_00067080:
     return;
   }
   glErrorCode = 0x502;
-LAB_00067074:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1871,7 +1871,7 @@ void _glGetFramebufferAttachmentParameterivEXT_Exec(glContext, target, attachmen
   
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target == 0x8d40) {
-      if (*(int *)(glContext + 0x744c) == 0) goto LAB_00067294;
+      if (*(int *)(glContext + 0x744c) == 0) goto errorInvalidOperation;
       framebufferStateThenParamValue = *(int *)(glContext + 0x744c) + 0x10;
       if (attachment == 0x8d00) {
         attachmentIndex = 4;
@@ -1881,7 +1881,7 @@ void _glGetFramebufferAttachmentParameterivEXT_Exec(glContext, target, attachmen
       }
       else {
         attachmentIndex = attachment - 0x8ce0;
-        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto LAB_00067418;
+        if (*(uint *)(*(int *)(glContext + 0x468c) + 0x18) <= attachmentIndex) goto errorInvalidEnum;
       }
       attachedObject = *(int *)(attachmentIndex * 4 + framebufferStateThenParamValue + 0xc4);
       if (pname == 0x8cd0) {
@@ -1895,7 +1895,7 @@ void _glGetFramebufferAttachmentParameterivEXT_Exec(glContext, target, attachmen
         else {
           framebufferStateThenParamValue = 0x1702;
         }
-LAB_00067358:
+storeAttachmentParameter:
         *params = framebufferStateThenParamValue;
         return;
       }
@@ -1904,7 +1904,7 @@ LAB_00067358:
         if (attachedObject != 0) {
           framebufferStateThenParamValue = *(int *)(attachedObject + 4);
         }
-        goto LAB_00067358;
+        goto storeAttachmentParameter;
       }
       if ((attachedObject != 0) && ((*(ushort *)(attachedObject + 0x34) & 0x3c00) != 0x2000)) {
         if (pname == 0x8cd3) {
@@ -1913,28 +1913,28 @@ LAB_00067358:
             return;
           }
           framebufferStateThenParamValue = 0;
-          goto LAB_00067358;
+          goto storeAttachmentParameter;
         }
         if (pname < 0x8cd4) {
           if (pname == 0x8cd2) {
             framebufferStateThenParamValue = *(int *)(attachmentIndex * 0x18 + framebufferStateThenParamValue + 0x28);
-            goto LAB_00067358;
+            goto storeAttachmentParameter;
           }
         }
         else if (pname == 0x8cd4) {
           framebufferStateThenParamValue = *(int *)(attachmentIndex * 0x18 + framebufferStateThenParamValue + 0x2c);
-          goto LAB_00067358;
+          goto storeAttachmentParameter;
         }
       }
     }
-LAB_00067418:
+errorInvalidEnum:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_00067294:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -1960,17 +1960,17 @@ void _glGenerateMipmapEXT_Exec(glContext, target)
   if (target != 0x806f) {
     if (target < 0x8070) {
       if (1 < target - 0xde0) {
-LAB_000674d0:
+errorInvalidEnumTarget:
         if (*(int *)(glContext + 0x7574) == 0) {
           glErrorCode = 0x500;
-LAB_00067554:
+storeGlErrorAndReturn:
           *(undefined4 *)(glContext + 0x7574) = glErrorCode;
         }
         return;
       }
     }
     else {
-      if (target != 0x8513) goto LAB_000674d0;
+      if (target != 0x8513) goto errorInvalidEnumTarget;
       textureObject = _gleLookUpTexture2D(glContext,0x8513);
       baseLevelThenRequiredLevelBits = (int)*(short *)(textureObject + 0x60);
       if ((int)(uint)*(byte *)(textureObject + 0x87) < (int)*(short *)(textureObject + 0x60)) {
@@ -1987,7 +1987,7 @@ LAB_00067554:
             return;
           }
           glErrorCode = 0x502;
-          goto LAB_00067554;
+          goto storeGlErrorAndReturn;
         }
         loopIndex = loopIndex + 1;
       } while (loopIndex < 6);

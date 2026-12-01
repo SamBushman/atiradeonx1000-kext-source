@@ -898,7 +898,7 @@ void _gleImagingScaleAndBias(unusedArg1, scaleBias, pixels, format, startPixel, 
           pixelPtr[1] = scaledBlueThenScaledGreenThenClampBound;
           pixelPtr = pixelPtr + 2;
           *pixelPtr = clampBoundThenScaledBlue;
-          goto LAB_000d2d2c;
+          goto advancePixelStoreNextComponent;
         case 0x1909:
           scaledAlphaThenScaledRedThenScaledLuminance = *pixelPtr * *scaleBias + scaleBias[1];
           if ((clamp != 0) &&
@@ -922,7 +922,7 @@ void _gleImagingScaleAndBias(unusedArg1, scaleBias, pixels, format, startPixel, 
             }
           }
           *pixelPtr = scaledAlphaThenScaledRedThenScaledLuminance;
-LAB_000d2d2c:
+advancePixelStoreNextComponent:
           pixelPtr = pixelPtr + 1;
           *pixelPtr = clampBoundThenScaledGreenThenScaledAlpha;
           break;
@@ -1042,39 +1042,39 @@ void _gleGetHistogram(glContext, unusedArg2, reset, format, type, values)
           dstCursor[1] = componentTemp2;
           dstCursor = dstCursor + 2;
           *dstCursor = componentTemp3;
-          goto LAB_000d372c;
+          goto storeFloatTemp4AfterTemp1;
         }
         if (formatAboveRgba) {
           if (!formatIsAbgr) {
             if (formatAboveAbgr) {
               if (formatIsBgr) {
                 *dstCursor = componentTemp3;
-                goto LAB_000d3714;
+                goto storeFloatTemp2AndTemp1;
               }
               if (formatIsBgra) {
                 *dstCursor = componentTemp3;
                 dstCursor[1] = componentTemp2;
                 dstCursor = dstCursor + 2;
                 *dstCursor = componentTemp1;
-                goto LAB_000d372c;
+                goto storeFloatTemp4AfterTemp1;
               }
             }
             else {
-              if (formatIsLuminance) goto LAB_000d3720;
+              if (formatIsLuminance) goto storeFloatSingleLuminanceOrRed;
               if (formatIsLuminanceAlpha) {
                 *dstCursor = componentTemp1;
-LAB_000d372c:
+storeFloatTemp4AfterTemp1:
                 dstCursor = dstCursor + 1;
                 *dstCursor = componentTemp4;
-                goto LAB_000d3730;
+                goto advanceFloatDstAndFinishBin;
               }
             }
-            goto LAB_000d3734;
+            goto nextHistogramBin;
           }
           *dstCursor = componentTemp4;
           dstCursor = dstCursor + 1;
           *dstCursor = componentTemp3;
-LAB_000d3714:
+storeFloatTemp2AndTemp1:
           dstCursor[1] = componentTemp2;
           dstCursor = dstCursor + 2;
           *dstCursor = componentTemp1;
@@ -1087,7 +1087,7 @@ LAB_000d3714:
             *dstCursor = componentTemp4;
           }
           else {
-            if (!formatIsRgb) goto LAB_000d3734;
+            if (!formatIsRgb) goto nextHistogramBin;
             *dstCursor = componentTemp1;
             dstCursor[1] = componentTemp2;
             dstCursor = dstCursor + 2;
@@ -1095,65 +1095,65 @@ LAB_000d3714:
           }
         }
         else if (formatIsRed) {
-LAB_000d3720:
+storeFloatSingleLuminanceOrRed:
           *dstCursor = componentTemp1;
         }
         else {
-          if (formatIsNotGreen) goto LAB_000d3734;
+          if (formatIsNotGreen) goto nextHistogramBin;
           *dstCursor = componentTemp2;
         }
-LAB_000d3730:
+advanceFloatDstAndFinishBin:
         dstCursor = dstCursor + 1;
-        goto LAB_000d3734;
+        goto nextHistogramBin;
       }
-      if (0x1406 < type) goto LAB_000d3734;
+      if (0x1406 < type) goto nextHistogramBin;
       if (type != 0x1402) {
         if (type < 0x1403) {
           if (type == 0x1400) {
             if (formatIsRgba) {
-LAB_000d3048:
+storeByteRgbaComponents:
               *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 3);
               *(undefined1 *)((int)dstCursor + 1) = *(undefined1 *)((int)binCursor + 7);
               outByte = *(undefined1 *)((int)binCursor + 0xb);
-LAB_000d3074:
+storeByteComponent3:
               dstCursor = (float *)((int)dstCursor + 2);
               *(undefined1 *)dstCursor = outByte;
-LAB_000d30ac:
+loadByteAlphaFromBin:
               outByte = *(undefined1 *)((int)binCursor + 0xf);
             }
             else {
               if (!formatAboveRgba) {
-                if (!formatIsBlue) goto LAB_000d2f78;
-LAB_000d3020:
+                if (!formatIsBlue) goto checkByteFormatAboveBlue;
+selectByteBlueComponent:
                 outByte = *(undefined1 *)((int)binCursor + 0xb);
-                goto LAB_000d2f38;
+                goto storeSingleByteComponent;
               }
-LAB_000d2fc4:
+checkByteFormatAbgrBgr:
               if (!formatIsAbgr) {
                 if (formatAboveAbgr) {
                   if (formatIsBgr) {
                     *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 0xb);
                     *(undefined1 *)((int)dstCursor + 1) = *(undefined1 *)((int)binCursor + 7);
                     outByte = *(undefined1 *)((int)binCursor + 3);
-LAB_000d2f54:
+storeByteComponentAt2:
                     dstCursor = (float *)((int)dstCursor + 2);
                     *(undefined1 *)dstCursor = outByte;
-                    goto LAB_000d30b4;
+                    goto advanceByteDstAndFinishBin;
                   }
-                  if (!formatIsBgra) goto LAB_000d3734;
+                  if (!formatIsBgra) goto nextHistogramBin;
                   *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 0xb);
                   *(undefined1 *)((int)dstCursor + 1) = *(undefined1 *)((int)binCursor + 7);
                   outByte = *(undefined1 *)((int)binCursor + 3);
-                  goto LAB_000d3074;
+                  goto storeByteComponent3;
                 }
                 if (formatIsLuminance) {
-LAB_000d309c:
+selectByteFirstComponent:
                   outByte = *(undefined1 *)((int)binCursor + 3);
-                  goto LAB_000d2f38;
+                  goto storeSingleByteComponent;
                 }
-                if (!formatIsLuminanceAlpha) goto LAB_000d3734;
+                if (!formatIsLuminanceAlpha) goto nextHistogramBin;
                 *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 3);
-                goto LAB_000d30ac;
+                goto loadByteAlphaFromBin;
               }
               *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 0xf);
               *(undefined1 *)((int)dstCursor + 1) = *(undefined1 *)((int)binCursor + 0xb);
@@ -1165,32 +1165,32 @@ LAB_000d309c:
             *(undefined1 *)dstCursor = outByte;
           }
           else {
-            if (type != 0x1401) goto LAB_000d3734;
-            if (formatIsRgba) goto LAB_000d3048;
-            if (formatAboveRgba) goto LAB_000d2fc4;
-            if (formatIsBlue) goto LAB_000d3020;
-LAB_000d2f78:
+            if (type != 0x1401) goto nextHistogramBin;
+            if (formatIsRgba) goto storeByteRgbaComponents;
+            if (formatAboveRgba) goto checkByteFormatAbgrBgr;
+            if (formatIsBlue) goto selectByteBlueComponent;
+checkByteFormatAboveBlue:
             if (formatAboveBlue) {
               if (!formatIsAlpha) {
-                if (!formatIsRgb) goto LAB_000d3734;
+                if (!formatIsRgb) goto nextHistogramBin;
                 *(undefined1 *)dstCursor = *(undefined1 *)((int)binCursor + 3);
                 *(undefined1 *)((int)dstCursor + 1) = *(undefined1 *)((int)binCursor + 7);
                 outByte = *(undefined1 *)((int)binCursor + 0xb);
-                goto LAB_000d2f54;
+                goto storeByteComponentAt2;
               }
               outByte = *(undefined1 *)((int)binCursor + 0xf);
             }
             else {
-              if (formatIsRed) goto LAB_000d309c;
-              if (formatIsNotGreen) goto LAB_000d3734;
+              if (formatIsRed) goto selectByteFirstComponent;
+              if (formatIsNotGreen) goto nextHistogramBin;
               outByte = *(undefined1 *)((int)binCursor + 7);
             }
-LAB_000d2f38:
+storeSingleByteComponent:
             *(undefined1 *)dstCursor = outByte;
           }
-LAB_000d30b4:
+advanceByteDstAndFinishBin:
           dstCursor = (float *)((int)dstCursor + 1);
-          goto LAB_000d3734;
+          goto nextHistogramBin;
         }
         if ((type == 0x1404) || (0x1404 < type)) {
           binWord0 = GH_F2U(*binCursor);
@@ -1215,7 +1215,7 @@ LAB_000d30b4:
             *(unsigned int *)dstCursor = binWord0;
             ((unsigned int *)dstCursor)[1] = binWord1;
             binWord0 = binWord2;
-LAB_000d32f4:
+storeUintComponentPair:
             dstCursor = dstCursor + 2;
             *(unsigned int *)dstCursor = binWord0;
             binWord0 = binWord3;
@@ -1226,22 +1226,22 @@ LAB_000d32f4:
               if (!formatIsBlue) {
                 if (formatAboveBlue) {
                   componentTemp1 = GH_U2F(binWord3);
-                  if (formatIsAlpha) goto LAB_000d32bc;
+                  if (formatIsAlpha) goto storeFloatSingleComponent;
                   if (formatIsRgb) {
                     *(unsigned int *)dstCursor = binWord0;
                     ((unsigned int *)dstCursor)[1] = binWord1;
-                    goto LAB_000d32d8;
+                    goto storeUintWordAtOffset2;
                   }
                 }
                 else {
                   componentTemp1 = GH_U2F(binWord0);
-                  if ((formatIsRed) || (componentTemp1 = GH_U2F(binWord1), !formatIsNotGreen)) goto LAB_000d32bc;
+                  if ((formatIsRed) || (componentTemp1 = GH_U2F(binWord1), !formatIsNotGreen)) goto storeFloatSingleComponent;
                 }
-                goto LAB_000d3734;
+                goto nextHistogramBin;
               }
-LAB_000d32bc:
+storeFloatSingleComponent:
               *dstCursor = componentTemp1;
-              goto LAB_000d3730;
+              goto advanceFloatDstAndFinishBin;
             }
             if (!formatIsAbgr) {
               if (formatAboveAbgr) {
@@ -1249,37 +1249,37 @@ LAB_000d32bc:
                   *(unsigned int *)dstCursor = binWord2;
                   ((unsigned int *)dstCursor)[1] = binWord1;
                   binWord2 = binWord0;
-LAB_000d32d8:
+storeUintWordAtOffset2:
                   dstCursor = dstCursor + 2;
                   *(unsigned int *)dstCursor = binWord2;
-                  goto LAB_000d3730;
+                  goto advanceFloatDstAndFinishBin;
                 }
                 if (formatIsBgra) {
                   *(unsigned int *)dstCursor = binWord2;
                   ((unsigned int *)dstCursor)[1] = binWord1;
-                  goto LAB_000d32f4;
+                  goto storeUintComponentPair;
                 }
               }
               else {
                 componentTemp1 = GH_U2F(binWord0);
-                if (formatIsLuminance) goto LAB_000d32bc;
+                if (formatIsLuminance) goto storeFloatSingleComponent;
                 if (formatIsLuminanceAlpha) {
                   *(unsigned int *)dstCursor = binWord0;
                   binWord0 = binWord3;
-                  goto LAB_000d32fc;
+                  goto storeUintLastWord;
                 }
               }
-              goto LAB_000d3734;
+              goto nextHistogramBin;
             }
             *(unsigned int *)dstCursor = binWord3;
             ((unsigned int *)dstCursor)[1] = binWord2;
             dstCursor = dstCursor + 2;
             *(unsigned int *)dstCursor = binWord1;
           }
-LAB_000d32fc:
+storeUintLastWord:
           dstCursor = dstCursor + 1;
           *(unsigned int *)dstCursor = binWord0;
-          goto LAB_000d3730;
+          goto advanceFloatDstAndFinishBin;
         }
       }
       (*(unsigned short *)((unsigned char *)&(binWord0) + 2)) = SUB42(*binCursor,0);
@@ -1300,14 +1300,14 @@ LAB_000d32fc:
         *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
         *(ushort *)((int)dstCursor + 2) = (*(unsigned short *)((unsigned char *)&(binWord1) + 2));
         (*(unsigned short *)((unsigned char *)&(binWord0) + 2)) = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
-LAB_000d3270:
+storeUshortComponentPair:
         dstCursor = dstCursor + 1;
         *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
         (*(unsigned short *)((unsigned char *)&(binWord0) + 2)) = (*(unsigned short *)((unsigned char *)&(binWord3) + 2));
-LAB_000d32ac:
+storeUshortComponentAt2:
         dstCursor = (float *)((int)dstCursor + 2);
         *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
-LAB_000d32b0:
+advanceUshortDstAndFinishBin:
         dstCursor = (float *)((int)dstCursor + 2);
       }
       else if (formatAboveRgba) {
@@ -1316,56 +1316,56 @@ LAB_000d32b0:
           *(ushort *)((int)dstCursor + 2) = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
           dstCursor = dstCursor + 1;
           *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord1) + 2));
-          goto LAB_000d32ac;
+          goto storeUshortComponentAt2;
         }
         if (formatAboveAbgr) {
           if (formatIsBgr) {
             *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
             *(ushort *)((int)dstCursor + 2) = (*(unsigned short *)((unsigned char *)&(binWord1) + 2));
             (*(unsigned short *)((unsigned char *)&(binWord2) + 2)) = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
-LAB_000d30dc:
+storeUshortComponentAt1:
             dstCursor = dstCursor + 1;
             *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
-            goto LAB_000d32b0;
+            goto advanceUshortDstAndFinishBin;
           }
           if (formatIsBgra) {
             *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
             *(ushort *)((int)dstCursor + 2) = (*(unsigned short *)((unsigned char *)&(binWord1) + 2));
-            goto LAB_000d3270;
+            goto storeUshortComponentPair;
           }
         }
         else {
           outShort = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
-          if (formatIsLuminance) goto LAB_000d30c0;
+          if (formatIsLuminance) goto storeSingleUshortComponent;
           if (formatIsLuminanceAlpha) {
             *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
             (*(unsigned short *)((unsigned char *)&(binWord0) + 2)) = (*(unsigned short *)((unsigned char *)&(binWord3) + 2));
-            goto LAB_000d32ac;
+            goto storeUshortComponentAt2;
           }
         }
       }
       else {
         outShort = (*(unsigned short *)((unsigned char *)&(binWord2) + 2));
         if (formatIsBlue) {
-LAB_000d30c0:
+storeSingleUshortComponent:
           *(ushort *)dstCursor = outShort;
-          goto LAB_000d32b0;
+          goto advanceUshortDstAndFinishBin;
         }
         if (formatAboveBlue) {
           outShort = (*(unsigned short *)((unsigned char *)&(binWord3) + 2));
-          if (formatIsAlpha) goto LAB_000d30c0;
+          if (formatIsAlpha) goto storeSingleUshortComponent;
           if (formatIsRgb) {
             *(ushort *)dstCursor = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
             *(ushort *)((int)dstCursor + 2) = (*(unsigned short *)((unsigned char *)&(binWord1) + 2));
-            goto LAB_000d30dc;
+            goto storeUshortComponentAt1;
           }
         }
         else {
           outShort = (*(unsigned short *)((unsigned char *)&(binWord0) + 2));
-          if ((formatIsRed) || (outShort = (*(unsigned short *)((unsigned char *)&(binWord1) + 2)), !formatIsNotGreen)) goto LAB_000d30c0;
+          if ((formatIsRed) || (outShort = (*(unsigned short *)((unsigned char *)&(binWord1) + 2)), !formatIsNotGreen)) goto storeSingleUshortComponent;
         }
       }
-LAB_000d3734:
+nextHistogramBin:
       binCursor = binCursor + 4;
       binsRemaining = binsRemaining + -1;
     } while (binsRemaining != 0);
@@ -1373,10 +1373,10 @@ LAB_000d3734:
   if ((reset != 0) && (binIndex = 0, 0 < binCountThenRemaining)) {
     resetCursor = histogramTable;
     do {
-      if (format == 0x8032) goto LAB_000d3938;
+      if (format == 0x8032) goto resetBinAllComponents;
       if (format < 0x8033) {
         if (format == 0x1906) {
-LAB_000d3920:
+resetBinAlphaComponent:
           resetCursor[3] = 0.0;
         }
         else if (format < 0x1907) {
@@ -1385,7 +1385,7 @@ LAB_000d3920:
           }
           else if (format < 0x1905) {
             if (format == 0x1903) {
-LAB_000d3904:
+resetBinFirstComponent:
               *resetCursor = 0.0;
             }
           }
@@ -1394,39 +1394,39 @@ LAB_000d3904:
           }
         }
         else {
-          if (format == 0x1908) goto LAB_000d3928;
-          if (format < 0x1908) goto LAB_000d3938;
-          if (format == 0x1909) goto LAB_000d3904;
+          if (format == 0x1908) goto resetBinColorAndAlpha;
+          if (format < 0x1908) goto resetBinAllComponents;
+          if (format == 0x1909) goto resetBinFirstComponent;
           if (format == 0x190a) {
             *resetCursor = 0.0;
-            goto LAB_000d3920;
+            goto resetBinAlphaComponent;
           }
         }
       }
       else {
         if (format == 0x80e1) {
-LAB_000d3928:
+resetBinColorAndAlpha:
           binByteOffset = binIndex * 0x10;
           histogramTable[binIndex * 4 + 3] = 0.0;
         }
         else {
           if (0x80e1 < format) {
             if (0x8361 < format) {
-              if (format < 0x8365) goto LAB_000d3938;
-              if (format < 0x8369) goto LAB_000d3928;
+              if (format < 0x8365) goto resetBinAllComponents;
+              if (format < 0x8369) goto resetBinColorAndAlpha;
             }
-            goto LAB_000d394c;
+            goto nextResetBin;
           }
-          if (format < 0x8037) goto LAB_000d3928;
-          if (format != 0x80e0) goto LAB_000d394c;
-LAB_000d3938:
+          if (format < 0x8037) goto resetBinColorAndAlpha;
+          if (format != 0x80e0) goto nextResetBin;
+resetBinAllComponents:
           binByteOffset = binIndex << 4;
         }
         *(undefined4 *)((int)histogramTable + binByteOffset) = 0;
         *(undefined4 *)((int)histogramTable + binByteOffset + 8) = 0;
         *(undefined4 *)((int)histogramTable + binByteOffset + 4) = 0;
       }
-LAB_000d394c:
+nextResetBin:
       binIndex = binIndex + 1;
       resetCursor = resetCursor + 4;
       binCountThenRemaining = binCountThenRemaining + -1;
@@ -1471,7 +1471,7 @@ void _gleGetMinmax(glContext, unusedArg2, reset, format, type, values)
   if (reset == 0) {
     return;
   }
-  if (format == 0x8032) goto LAB_000d3b98;
+  if (format == 0x8032) goto initMinmaxMinsToOne;
   if (format < 0x8033) {
     if (format == 0x1906) {
       minmaxTable[3] = 0x3f800000;
@@ -1492,13 +1492,13 @@ void _gleGetMinmax(glContext, unusedArg2, reset, format, type, values)
       if (format != 0x1903) {
         return;
       }
-LAB_000d3af4:
+initMinmaxLuminance:
       *minmaxTable = 0x3f800000;
       minmaxTable[4] = (float)(4503601774854144.0 - DOUBLE_00108d58);
       return;
     }
     if (format != 0x1908) {
-      if (format < 0x1908) goto LAB_000d3b98;
+      if (format < 0x1908) goto initMinmaxMinsToOne;
       if (format != 0x1909) {
         if (format != 0x190a) {
           return;
@@ -1509,7 +1509,7 @@ LAB_000d3af4:
         minmaxTable[4] = 0;
         return;
       }
-      goto LAB_000d3af4;
+      goto initMinmaxLuminance;
     }
   }
   else if (format != 0x80e1) {
@@ -1518,14 +1518,14 @@ LAB_000d3af4:
         if (format != 0x80e0) {
           return;
         }
-        goto LAB_000d3b98;
+        goto initMinmaxMinsToOne;
       }
     }
     else {
       if (format < 0x8362) {
         return;
       }
-      if (format < 0x8365) goto LAB_000d3b98;
+      if (format < 0x8365) goto initMinmaxMinsToOne;
       if (0x8368 < format) {
         return;
       }
@@ -1533,7 +1533,7 @@ LAB_000d3af4:
   }
   minmaxTable[3] = 0x3f800000;
   minmaxTable[7] = (float)(4503601774854144.0 - DOUBLE_00108d58);
-LAB_000d3b98:
+initMinmaxMinsToOne:
   *minmaxTable = 0x3f800000;
   intToDoubleBias = DOUBLE_00108d58;
   minmaxTable[2] = 0x3f800000;
@@ -1882,18 +1882,18 @@ void _gleSetAddVertexMaterialFunc(glContext)
   materialFunc = PTR__gleAddVertexMaterialNoop_00110e40;
   if (*(int *)(glContext + 0x4e1c) == 0x1c00) {
     if ((*(char *)(glContext + 0x30aa) == '\0') || (*(char *)(glContext + 0x7580) != '\0'))
-    goto LAB_000d43fc;
+    goto storeMaterialFunc;
     useTwoSidedFlag = *(char *)(glContext + 0x30ac);
     materialFunc = PTR__gleAddVertexMaterial_00110e3c;
   }
   else {
-    if (*(int *)(glContext + 0x4e1c) != 0x1c01) goto LAB_000d43fc;
+    if (*(int *)(glContext + 0x4e1c) != 0x1c01) goto storeMaterialFunc;
     useTwoSidedFlag = *(char *)(glContext + 0x30aa);
   }
   if (useTwoSidedFlag != '\0') {
     materialFunc = PTR__gleAddVertexMaterial2Sided_00110e38;
   }
-LAB_000d43fc:
+storeMaterialFunc:
   *(undefined **)(glContext + 0x4de4) = materialFunc;
                     
                     
@@ -2056,7 +2056,7 @@ void _gleVtxLightRGBAFront_body(int glContext,int vertex,int vertexCount,double 
   if (vertexCount < 1) {
     return;
   }
-LAB_000d462c:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
     material = *(int *)(vertex + 0x74);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfd;
@@ -2085,7 +2085,7 @@ LAB_000d462c:
     lightRecord = glContext;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d4a5c;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -2113,7 +2113,7 @@ LAB_000d462c:
           f1ScratchSpotCosThenDiffuseDotThenSpecularDotThenPow = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (f1ScratchSpotCosThenDiffuseDotThenSpecularDotThenPow < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d4a44;
+          if (f1ScratchSpotCosThenDiffuseDotThenSpecularDotThenPow < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           powResult = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,f1ScratchSpotCosThenDiffuseDotThenSpecularDotThenPow,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
                               incomingFpr8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,incomingStackWord_fffffef8,
                               incomingStackWord_ffffff00,incomingStackWord_ffffff08);
@@ -2205,7 +2205,7 @@ LAB_000d462c:
           }
         }
       }
-LAB_000d4a44:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -2213,19 +2213,19 @@ LAB_000d4a44:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d4a6c;
-LAB_000d4a5c:
+  goto nextVertex;
+storeVertexColor:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d4a6c:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
   if (vertexCount <= vertexIndex) {
     return;
   }
-  goto LAB_000d462c;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightRGBABack_body @ 0xd4a8c (1188 bytes) */
@@ -2284,7 +2284,7 @@ void _gleVtxLightRGBABack_body(int glContext,int vertex,int vertexCount,double s
   if (vertexCount < 1) {
     return;
   }
-LAB_000d4acc:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
     material = *(int *)(vertex + 0x78);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfb;
@@ -2313,7 +2313,7 @@ LAB_000d4acc:
     lightRecord = glContext;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d4f04;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -2341,7 +2341,7 @@ LAB_000d4acc:
           spotDotThenHalfLengthThenNegatedDotThenSpecularFactor = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (spotDotThenHalfLengthThenNegatedDotThenSpecularFactor < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d4eec;
+          if (spotDotThenHalfLengthThenNegatedDotThenSpecularFactor < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           lightExponentPowThenNormalDotLightThenSpecularPow = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,spotDotThenHalfLengthThenNegatedDotThenSpecularFactor,materialShininess,floatArg3,floatArg4,floatArg5,
                               floatArg6,normalZDoubleThenFloatZero,floatZeroThenNormalZDouble,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
                               incomingStackWord_fffffef8,incomingStackWord_ffffff00,incomingStackWord_ffffff08);
@@ -2432,7 +2432,7 @@ LAB_000d4acc:
           }
         }
       }
-LAB_000d4eec:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -2440,19 +2440,19 @@ LAB_000d4eec:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d4f14;
-LAB_000d4f04:
+  goto nextVertex;
+storeVertexColor:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d4f14:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
   if (vertexCount <= vertexIndex) {
     return;
   }
-  goto LAB_000d4acc;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightSpecRGBAFront @ 0xd4f30 (1632 bytes) */
@@ -2529,7 +2529,7 @@ void _gleVtxLightSpecRGBAFront(int glContext,int vertex,int vertexCount,double l
   if (vertexCount < 1) {
     return;
   }
-LAB_000d4f74:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
     material = *(int *)(vertex + 0x74);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfd;
@@ -2575,7 +2575,7 @@ LAB_000d4f74:
     specularSumR = (double)floatZero;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d5530;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeSpecularSums;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -2607,7 +2607,7 @@ LAB_000d4f74:
           lengthThenSpotDotThenLightDotThenSpecularG = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightXThenDirectionalCrossX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (lengthThenSpotDotThenLightDotThenSpecularG < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d5518;
+          if (lengthThenSpotDotThenLightDotThenSpecularG < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           lengthThenSpotDotThenLightDotThenSpecularG = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,lengthThenSpotDotThenLightDotThenSpecularG,toLightZDoubleThenShininess,toLightXDouble,normalYDouble,normalXDouble,
                                 normalZDouble,normalCrossLightZDoubleThenDirectionalLightY,normalCrossLightYDoubleThenNormalX,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                 incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
@@ -2669,7 +2669,7 @@ LAB_000d4f74:
               crossAdjustedLightX = (float)((double)(doubleCrossX + doubleCrossX) + toLightXDouble);
               inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = crossAdjustedLightZ * halfZ + (crossAdjustedLightX * halfX + crossAdjustedLightY * halfY);
             }
-            if (!((double)floatZero < (double)inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor)) goto LAB_000d54cc;
+            if (!((double)floatZero < (double)inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor)) goto zeroSpecularTerm;
             toLightZDoubleThenShininess = (double)*(float *)(material + 0x40);
             normalDotLightThenCrossXThenSpecularRThenNormalY = _pow((double)inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor,toLightZDoubleThenShininess);
             inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor = (float)normalDotLightThenCrossXThenSpecularRThenNormalY;
@@ -2679,7 +2679,7 @@ LAB_000d4f74:
             normalDotLightThenCrossXThenSpecularRThenNormalY = (double)(inverseWThenDoubleCrossYThenSpecularDotThenSpecularFactor * *(float *)(lightProducts + 0x70));
           }
           else {
-LAB_000d54cc:
+zeroSpecularTerm:
             toLightYDoubleThenSpecularB = (double)FLOAT_00108e50;
             lengthThenSpotDotThenLightDotThenSpecularG = (double)toLightYDoubleThenSpecularB;
             normalDotLightThenCrossXThenSpecularRThenNormalY = (double)toLightYDoubleThenSpecularB;
@@ -2743,7 +2743,7 @@ LAB_000d54cc:
           }
         }
       }
-LAB_000d5518:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -2751,8 +2751,8 @@ LAB_000d5518:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d5570;
-LAB_000d5530:
+  goto nextVertex;
+storeSpecularSums:
   if (*(short *)(glContext + 0x30a8) == -0x7e06) {
     *(float *)(vertex + 0x50) = (float)(double)specularSumR;
     *(float *)(vertex + 0x54) = (float)(double)specularSumG;
@@ -2767,13 +2767,13 @@ LAB_000d5530:
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d5570:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
   if (iStack00000020 <= vertexIndex) {
     return;
   }
-  goto LAB_000d4f74;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightSpecRGBABack @ 0xd5590 (1640 bytes) */
@@ -2858,7 +2858,7 @@ void _gleVtxLightSpecRGBABack(int glContext,int vertex,int vertexCount,double fl
   if (vertexCount < 1) {
     return;
   }
-LAB_000d55d4:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
     material = *(int *)(vertex + 0x78);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfb;
@@ -2904,7 +2904,7 @@ LAB_000d55d4:
     specularSumR = (double)floatZero;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d5b98;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeSpecularSums;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -2936,7 +2936,7 @@ LAB_000d55d4:
           floatArg1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d5b80;
+          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           floatArg1 = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
                                 floatArg6,floatArg7,floatArg8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                 incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
@@ -2999,7 +2999,7 @@ LAB_000d55d4:
               crossAdjustedLightZ = (float)((double)(doubleCrossZ + doubleCrossZ) + floatArg2);
               specularDot = (double)(crossAdjustedLightZ * halfZ + (crossAdjustedLightX * halfX + crossAdjustedLightY * halfY));
             }
-            if (!((double)floatZero < specularDot)) goto LAB_000d5b34;
+            if (!((double)floatZero < specularDot)) goto zeroSpecularTerm;
             floatArg2 = (double)*(float *)(material + 0x40);
             specularDot = _pow(specularDot,floatArg2);
             specularFactor = (float)specularDot;
@@ -3009,7 +3009,7 @@ LAB_000d55d4:
             specularR = (double)(specularFactor * *(float *)(lightProducts + 0x70));
           }
           else {
-LAB_000d5b34:
+zeroSpecularTerm:
             specularB = (double)FLOAT_00108e50;
             floatArg1 = (double)specularB;
             specularR = (double)specularB;
@@ -3076,7 +3076,7 @@ LAB_000d5b34:
           }
         }
       }
-LAB_000d5b80:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -3084,8 +3084,8 @@ LAB_000d5b80:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d5bd8;
-LAB_000d5b98:
+  goto nextVertex;
+storeSpecularSums:
   if (*(short *)(glContext + 0x30a8) == -0x7e06) {
     *(float *)(vertex + 0x50) = (float)(double)specularSumR;
     *(float *)(vertex + 0x54) = (float)(double)specularSumG;
@@ -3100,13 +3100,13 @@ LAB_000d5b98:
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d5bd8:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
   if (iStack00000020 <= vertexIndex) {
     return;
   }
-  goto LAB_000d55d4;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightFastRGBAFront @ 0xd5bf8 (372 bytes) */
@@ -3143,10 +3143,10 @@ void _gleVtxLightFastRGBAFront(int glContext,int vertex,int vertexCount,double u
   enabledLightMask = *(uint *)(glContext + 0x30a0);
   glContextForCalls = glContext;
   if (vertexCount < 1) {
-LAB_000d5d60:
+returnNoVertices:
     return;
   }
-LAB_000d5c2c:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
     material = *(int *)(vertex + 0x74);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfd;
@@ -3163,7 +3163,7 @@ LAB_000d5c2c:
     lightRecord = glContext + 0x4a70;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d5d40;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else {
         normalZ = (double)*(float *)(vertex + 0x48);
@@ -3195,17 +3195,17 @@ LAB_000d5c2c:
       lightParams = lightParams + 0x80;
     } while( true );
   }
-  goto LAB_000d5d50;
-LAB_000d5d40:
+  goto nextVertex;
+storeVertexColor:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d5d50:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
-  if (vertexCount <= vertexIndex) goto LAB_000d5d60;
-  goto LAB_000d5c2c;
+  if (vertexCount <= vertexIndex) goto returnNoVertices;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightFastRGBABack @ 0xd5d6c (376 bytes) */
@@ -3238,10 +3238,10 @@ void _gleVtxLightFastRGBABack(int glContext,int vertex,int vertexCount,double un
   enabledLightMask = *(uint *)(glContext + 0x30a0);
   glContextCopy = glContext;
   if (vertexCount < 1) {
-LAB_000d5ed8:
+returnNoVertices:
     return;
   }
-LAB_000d5da0:
+beginVertexLighting:
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
     material = *(int *)(vertex + 0x78);
     *(byte *)(vertex + 0x7e) = *(byte *)(vertex + 0x7e) & 0xfb;
@@ -3258,7 +3258,7 @@ LAB_000d5da0:
     lightRecord = glContext + 0x4a70;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d5eb8;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else {
         fparam_8_00 = (double)*(float *)(vertex + 0x48);
@@ -3292,17 +3292,17 @@ LAB_000d5da0:
       lightParams = lightParams + 0x80;
     } while( true );
   }
-  goto LAB_000d5ec8;
-LAB_000d5eb8:
+  goto nextVertex;
+storeVertexColor:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
-LAB_000d5ec8:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   vertex = vertex + 0x100;
-  if (vertexCount <= vertexIndex) goto LAB_000d5ed8;
-  goto LAB_000d5da0;
+  if (vertexCount <= vertexIndex) goto returnNoVertices;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightRGBAFrontPtr @ 0xd5ee4 (1192 bytes) */
@@ -3370,7 +3370,7 @@ void _gleVtxLightRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexCount
   if (vertexCount < 1) {
     return;
   }
-LAB_000d5f28:
+beginVertexLighting:
   vertex = *vertexPtrCursor;
   vertexPtrCursor = vertexPtrCursor + 1;
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
@@ -3401,7 +3401,7 @@ LAB_000d5f28:
     lightRecord = glContext;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d6360;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -3429,7 +3429,7 @@ LAB_000d5f28:
           unusedFloatArg1ThenLightingTerms = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (unusedFloatArg1ThenLightingTerms < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d6348;
+          if (unusedFloatArg1ThenLightingTerms < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           spotFactorThenSpecularPower = ((double (*)())_gleLightExponentPow)(forwardedGlContext,lightRecord + 0x4a70,unusedFloatArg1ThenLightingTerms,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
                               incomingFpr8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,incomingStackWord_fffffef8,
                               incomingStackWord_ffffff00,incomingStackWord_ffffff08);
@@ -3519,7 +3519,7 @@ LAB_000d5f28:
           }
         }
       }
-LAB_000d6348:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -3527,18 +3527,18 @@ LAB_000d6348:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d6370;
-LAB_000d6360:
+  goto nextVertex;
+storeVertexColor:
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d6370:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   if (vertexCountCopy <= vertexIndex) {
     return;
   }
-  goto LAB_000d5f28;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightRGBABackPtr @ 0xd638c (1200 bytes) */
@@ -3602,7 +3602,7 @@ void _gleVtxLightRGBABackPtr(int glContext,int *vertexPtrCursor,int vertexCount,
   if (vertexCount < 1) {
     return;
   }
-LAB_000d63d0:
+beginVertexLighting:
   vertex = *vertexPtrCursor;
   vertexPtrCursor = vertexPtrCursor + 1;
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
@@ -3633,7 +3633,7 @@ LAB_000d63d0:
     lightRecord = glContext;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d6810;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -3661,7 +3661,7 @@ LAB_000d63d0:
           floatArg1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d67f8;
+          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           spotFactor = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
                               floatArg6,floatArg7,floatArg8,incomingStackWord_fffffee8,incomingStackWord_fffffef0,
                               incomingStackWord_fffffef8,incomingStackWord_ffffff00,incomingStackWord_ffffff08);
@@ -3751,7 +3751,7 @@ LAB_000d63d0:
           }
         }
       }
-LAB_000d67f8:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -3759,18 +3759,18 @@ LAB_000d67f8:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d6820;
-LAB_000d6810:
+  goto nextVertex;
+storeVertexColor:
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d6820:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   if (iStack00000020 <= vertexIndex) {
     return;
   }
-  goto LAB_000d63d0;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightSpecRGBAFrontPtr @ 0xd683c (1680 bytes) */
@@ -3857,7 +3857,7 @@ void _gleVtxLightSpecRGBAFrontPtr(int glContext,int vertexArray,int vertexCount,
   if (vertexCount < 1) {
     return;
   }
-LAB_000d6880:
+beginVertexLighting:
   vertex = *(int *)(iStack0000001c + vertexIndex * 4);
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
     material = *(int *)(vertex + 0x74);
@@ -3905,7 +3905,7 @@ LAB_000d6880:
     specularSumR = (double)floatZero;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d6e74;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeSpecularSums;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -3937,7 +3937,7 @@ LAB_000d6880:
           floatArg1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightXThenDirectionalCrossX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d6e5c;
+          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           floatArg1 = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
                                 floatArg6,floatArg7,floatArg8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                 incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
@@ -4000,7 +4000,7 @@ LAB_000d6880:
               crossAdjustedLightZ = (float)((double)(doubleCrossZ + doubleCrossZ) + floatArg5);
               specularDot = crossAdjustedLightZ * halfZ + (crossAdjustedLightX * halfX + crossAdjustedLightY * halfY);
             }
-            if (!((double)floatZero < (double)specularDot)) goto LAB_000d6e10;
+            if (!((double)floatZero < (double)specularDot)) goto zeroSpecularTerm;
             floatArg2 = (double)*(float *)(material + 0x40);
             specularPow = _pow((double)specularDot,floatArg2);
             specularFactor = (float)specularPow;
@@ -4010,7 +4010,7 @@ LAB_000d6880:
             specularR = (double)(specularFactor * *(float *)(lightProducts + 0x70));
           }
           else {
-LAB_000d6e10:
+zeroSpecularTerm:
             specularB = (double)FLOAT_00108e50;
             floatArg1 = (double)specularB;
             specularR = (double)specularB;
@@ -4072,7 +4072,7 @@ LAB_000d6e10:
           }
         }
       }
-LAB_000d6e5c:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -4080,8 +4080,8 @@ LAB_000d6e5c:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d6eb4;
-LAB_000d6e74:
+  goto nextVertex;
+storeSpecularSums:
   if (*(short *)(glContext + 0x30a8) == -0x7e06) {
     *(float *)(vertex + 0x50) = (float)(double)specularSumR;
     *(float *)(vertex + 0x54) = (float)(double)specularSumG;
@@ -4096,12 +4096,12 @@ LAB_000d6e74:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d6eb4:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   if (vertexCount <= vertexIndex) {
     return;
   }
-  goto LAB_000d6880;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightSpecRGBABackPtr @ 0xd6ecc (1688 bytes) */
@@ -4189,7 +4189,7 @@ void _gleVtxLightSpecRGBABackPtr(int glContext,int vertexArray,int vertexCount,d
   if (vertexCount < 1) {
     return;
   }
-LAB_000d6f10:
+beginVertexLighting:
   vertex = *(int *)(iStack0000001c + vertexIndex * 4);
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
     material = *(int *)(vertex + 0x78);
@@ -4236,7 +4236,7 @@ LAB_000d6f10:
     specularSumR = (double)floatZero;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d7508;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeSpecularSums;
       }
       else if (*(char *)(lightRecord + 0x4ad8) == '\0') {
         if (*(char *)(lightRecord + 0x4ad9) == '\0') {
@@ -4268,7 +4268,7 @@ LAB_000d6f10:
           floatArg1 = -(double)(toLightZ * *(float *)(lightRecord + 0x4a90) +
                               (toLightXThenDirectionalCrossX * *(float *)(lightRecord + 0x4a88) +
                               toLightY * *(float *)(lightRecord + 0x4a8c)));
-          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto LAB_000d74f0;
+          if (floatArg1 < (double)*(float *)(lightParams2 + 0x286c)) goto nextLight;
           floatArg1 = ((double (*)())_gleLightExponentPow)(glContextForCalls,lightRecord + 0x4a70,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,
                                 floatArg6,floatArg7,floatArg8,incomingStackWord_fffffea8,incomingStackWord_fffffeb0,
                                 incomingStackWord_fffffeb8,incomingStackWord_fffffec0,incomingStackWord_fffffec8);
@@ -4333,7 +4333,7 @@ LAB_000d6f10:
               crossAdjustedLightZ = (float)((double)(doubleCrossZ + doubleCrossZ) + floatArg6);
               normalYThenSpecularDotThenPow = (double)(crossAdjustedLightZ * halfZ + (crossAdjustedLightX * halfX + crossAdjustedLightY * halfY));
             }
-            if (!((double)floatZero < normalYThenSpecularDotThenPow)) goto LAB_000d74a4;
+            if (!((double)floatZero < normalYThenSpecularDotThenPow)) goto zeroSpecularTerm;
             floatArg2 = (double)*(float *)(material + 0x40);
             normalYThenSpecularDotThenPow = _pow(normalYThenSpecularDotThenPow,floatArg2);
             specularFactor = (float)normalYThenSpecularDotThenPow;
@@ -4343,7 +4343,7 @@ LAB_000d6f10:
             specularR = (double)(specularFactor * *(float *)(lightProducts + 0x70));
           }
           else {
-LAB_000d74a4:
+zeroSpecularTerm:
             specularB = (double)FLOAT_00108e50;
             floatArg1 = (double)specularB;
             specularR = (double)specularB;
@@ -4410,7 +4410,7 @@ LAB_000d74a4:
           }
         }
       }
-LAB_000d74f0:
+nextLight:
       lightIndex = lightIndex + 1;
       lightRecord = lightRecord + 0x6c;
       lightProducts = lightProducts + 0x30;
@@ -4418,8 +4418,8 @@ LAB_000d74f0:
       lightParams2 = lightParams2 + 0x80;
     } while( true );
   }
-  goto LAB_000d7548;
-LAB_000d7508:
+  goto nextVertex;
+storeSpecularSums:
   if (*(short *)(glContext + 0x30a8) == -0x7e06) {
     *(float *)(vertex + 0x50) = (float)(double)specularSumR;
     *(float *)(vertex + 0x54) = (float)(double)specularSumG;
@@ -4434,12 +4434,12 @@ LAB_000d7508:
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d7548:
+nextVertex:
   vertexIndex = vertexIndex + 1;
   if (iStack00000020 <= vertexIndex) {
     return;
   }
-  goto LAB_000d6f10;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightFastRGBAFrontPtr @ 0xd7564 (376 bytes) */
@@ -4477,10 +4477,10 @@ void _gleVtxLightFastRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexC
   enabledLightMask = *(uint *)(glContext + 0x30a0);
   glContextForCalls = glContext;
   if (vertexCount < 1) {
-LAB_000d76d0:
+returnNoVertices:
     return;
   }
-LAB_000d7598:
+beginVertexLighting:
   vertex = *vertexPtrCursor;
   vertexPtrCursor = vertexPtrCursor + 1;
   if ((*(byte *)(vertex + 0x7e) & 2) != 0) {
@@ -4499,7 +4499,7 @@ LAB_000d7598:
     lightPositionRecord = glContext + 0x4a70;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d76b4;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else {
         normalZDouble = (double)*(float *)(vertex + 0x48);
@@ -4531,16 +4531,16 @@ LAB_000d7598:
       lightParams = lightParams + 0x80;
     } while( true );
   }
-  goto LAB_000d76c4;
-LAB_000d76b4:
+  goto nextVertex;
+storeVertexColor:
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d76c4:
+nextVertex:
   vertexIndex = vertexIndex + 1;
-  if (vertexCount <= vertexIndex) goto LAB_000d76d0;
-  goto LAB_000d7598;
+  if (vertexCount <= vertexIndex) goto returnNoVertices;
+  goto beginVertexLighting;
 }
 
 /* _gleVtxLightFastRGBABackPtr @ 0xd76dc (380 bytes) */
@@ -4574,10 +4574,10 @@ void _gleVtxLightFastRGBABackPtr(int glContext,int *vertexPtrCursor,int vertexCo
   enabledLightMask = *(uint *)(glContext + 0x30a0);
   forwardedGlContext = glContext;
   if (vertexCount < 1) {
-LAB_000d784c:
+returnNoVertices:
     return;
   }
-LAB_000d7710:
+beginVertexLighting:
   vertex = *vertexPtrCursor;
   vertexPtrCursor = vertexPtrCursor + 1;
   if ((*(byte *)(vertex + 0x7e) & 4) != 0) {
@@ -4596,7 +4596,7 @@ LAB_000d7710:
     lightCache = glContext + 0x4a70;
     do {
       if ((enabledLightMask & 1 << (lightIndex & 0x3f)) == 0) {
-        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto LAB_000d7830;
+        if (enabledLightMask >> (lightIndex & 0x3f) == 0) goto storeVertexColor;
       }
       else {
         normalZ = (double)*(float *)(vertex + 0x48);
@@ -4629,16 +4629,16 @@ LAB_000d7710:
       lightParams = lightParams + 0x80;
     } while( true );
   }
-  goto LAB_000d7840;
-LAB_000d7830:
+  goto nextVertex;
+storeVertexColor:
   *(undefined4 *)(vertex + 0x3c) = colorAlpha;
   *(float *)(vertex + 0x30) = (float)(double)colorR;
   *(float *)(vertex + 0x34) = (float)(double)colorG;
   *(float *)(vertex + 0x38) = (float)(double)colorB;
-LAB_000d7840:
+nextVertex:
   vertexIndex = vertexIndex + 1;
-  if (vertexCount <= vertexIndex) goto LAB_000d784c;
-  goto LAB_000d7710;
+  if (vertexCount <= vertexIndex) goto returnNoVertices;
+  goto beginVertexLighting;
 }
 
 /* _gleBeginLinesRenderSmooth @ 0xd7858 (52 bytes) */

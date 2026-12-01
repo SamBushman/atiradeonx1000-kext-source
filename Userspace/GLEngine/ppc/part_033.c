@@ -729,7 +729,7 @@ void _glElementPointerAPPLE_Exec(glContext, type, pointer)
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000a38b8;
+        goto storeGlError;
       }
     }
     *(uint *)(clientState + 0xec) = type & 0xf;
@@ -745,7 +745,7 @@ void _glElementPointerAPPLE_Exec(glContext, type, pointer)
       return;
     }
     glErrorCode = 0x502;
-LAB_000a38b8:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;
@@ -838,7 +838,7 @@ void _glNormalPointer_Exec(glContext, type, stride, pointer)
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000a3b64;
+        goto storeGlError;
       case 0x1402:
         previousBufferThenElementSize = 2;
         type = (code *)0x9402;
@@ -882,7 +882,7 @@ void _glNormalPointer_Exec(glContext, type, stride, pointer)
     }
     glErrorCode = 0x502;
   }
-LAB_000a3b64:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -987,7 +987,7 @@ void _glSecondaryColorPointer_Exec(glContext, size, type, stride, pointer)
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000a3e5c;
+        goto storeGlError;
       case 0x140a:
         previousBufferObjectThenTypeByteSize = 8;
       }
@@ -1023,7 +1023,7 @@ void _glSecondaryColorPointer_Exec(glContext, size, type, stride, pointer)
     }
     glErrorCode = 0x502;
   }
-LAB_000a3e5c:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1116,7 +1116,7 @@ void _glFogCoordPointer_Exec(glContext, type, stride, pointer)
             return;
           }
           glErrorCode = 0x500;
-          goto LAB_000a40e8;
+          goto storeGlError;
         }
         elementSize = 8;
       }
@@ -1151,7 +1151,7 @@ void _glFogCoordPointer_Exec(glContext, type, stride, pointer)
     }
     glErrorCode = 0x502;
   }
-LAB_000a40e8:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1256,7 +1256,7 @@ void _glWeightPointerARB_Exec(glContext, size, type, stride, pointer)
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000a43e4;
+        goto storeGlError;
       case 0x140a:
         previousArrayBufferThenElementSize = 8;
       }
@@ -1292,7 +1292,7 @@ void _glWeightPointerARB_Exec(glContext, size, type, stride, pointer)
     }
     glErrorCode = 0x502;
   }
-LAB_000a43e4:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1443,7 +1443,7 @@ void _glVertexAttribPointerARB_Exec(glContext, index, size, type, normalized, st
       return;
     }
     glErrorCode = 0x502;
-LAB_000a49a4:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -1453,7 +1453,7 @@ LAB_000a49a4:
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000a49a4;
+    goto storeGlError;
   }
   attribBit = 1 << (index & 0x3f);
   *(uint *)(clientStateThenTypeByteSize + 0x350) = *(uint *)(clientStateThenTypeByteSize + 0x350) | attribBit;
@@ -1529,16 +1529,16 @@ LAB_000a49a4:
     break;
   case 0x1406:
     clientStateThenTypeByteSize = 4;
-    goto LAB_000a4974;
+    goto clearNormalizedFlag;
   default:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000a49a4;
+    goto storeGlError;
   case 0x140a:
     clientStateThenTypeByteSize = 8;
-LAB_000a4974:
+clearNormalizedFlag:
     normalized = 0;
   }
   *(char *)(attribRecord + 0x2c) = (char)clientStateThenTypeByteSize;
@@ -1593,7 +1593,7 @@ void _glIndexPointer_Exec(glContext, type, stride, pointer)
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_000a4b28;
+        goto storeGlError;
       case 0x1404:
       case 0x1406:
         elementBytes = 4;
@@ -1635,7 +1635,7 @@ void _glIndexPointer_Exec(glContext, type, stride, pointer)
     }
     glErrorCode = 0x502;
   }
-LAB_000a4b28:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1674,7 +1674,7 @@ void _glInterleavedArrays_Exec(glContext, format, stride, pointer)
       return;
     }
     glErrorCode = 0x502;
-LAB_000a4f70:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
@@ -1686,7 +1686,7 @@ LAB_000a4f70:
   case 0x2a21:
     vertexStride = _gleTypeSize(glContext,0x1406);
     vertexStride = vertexStride * 3;
-    goto LAB_000a4ef0;
+    goto setVertexSize3;
   case 0x2a22:
     hasColor = true;
     vertexOffset = _gleTypeSize(glContext,0x1401);
@@ -1700,39 +1700,39 @@ LAB_000a4f70:
     vertexOffset = _gleTypeSize(glContext,0x1401);
     vertexOffset = vertexOffset << 2;
     vertexStride = _gleTypeSize(glContext,0x1406);
-    goto LAB_000a4df4;
+    goto setByteColorStride4;
   case 0x2a24:
     vertexOffset = _gleTypeSize(glContext,0x1406);
     vertexOffset = vertexOffset * 3;
-    goto LAB_000a4e38;
+    goto setFloatColor3Stride;
   case 0x2a25:
     hasNormal = true;
     vertexOffset = _gleTypeSize(glContext,0x1406);
     vertexOffset = vertexOffset * 3;
     vertexStride = _gleTypeSize(glContext,0x1406);
-    goto LAB_000a4d80;
+    goto finishVertexStrideFromOffset;
   case 0x2a26:
     normalOffset = _gleTypeSize(glContext,0x1406);
     normalOffset = normalOffset * 4;
     vertexOffset = _gleTypeSize(glContext,0x1406);
     vertexOffset = normalOffset + vertexOffset * 3;
     vertexStride = _gleTypeSize(glContext,0x1406);
-    goto LAB_000a4ee0;
+    goto setFloatColor4Stride;
   case 0x2a27:
     hasTexCoord = true;
     vertexOffset = _gleTypeSize(glContext,0x1406);
     vertexOffset = vertexOffset << 1;
     vertexStride = _gleTypeSize(glContext,0x1406);
     texCoordSize = 2;
-LAB_000a4d80:
+finishVertexStrideFromOffset:
     vertexStride = vertexOffset + vertexStride * 3;
-    goto LAB_000a4ef0;
+    goto setVertexSize3;
   case 0x2a28:
     vertexOffset = _gleTypeSize(glContext,0x1406);
     vertexOffset = vertexOffset * 4;
     vertexStride = _gleTypeSize(glContext,0x1406);
     vertexStride = vertexOffset + vertexStride * 4;
-    goto LAB_000a4f58;
+    goto setFloatTexCoord4Vertex4;
   case 0x2a29:
     hasTexCoord = true;
     colorOffset = _gleTypeSize(glContext,0x1406);
@@ -1741,14 +1741,14 @@ LAB_000a4d80:
     vertexOffset = colorOffset + vertexOffset * 4;
     vertexStride = _gleTypeSize(glContext,0x1406);
     texCoordSize = 2;
-LAB_000a4df4:
+setByteColorStride4:
     hasColor = true;
     vertexStride = vertexOffset + vertexStride * 3;
     colorSize = 4;
     colorType = 0x1401;
-LAB_000a4ef0:
+setVertexSize3:
     vertexSize = 3;
-    goto LAB_000a4f78;
+    goto applyInterleavedPointers;
   case 0x2a2a:
     hasTexCoord = true;
     colorOffset = _gleTypeSize(glContext,0x1406);
@@ -1756,13 +1756,13 @@ LAB_000a4ef0:
     vertexOffset = _gleTypeSize(glContext,0x1406);
     texCoordSize = 2;
     vertexOffset = colorOffset + vertexOffset * 3;
-LAB_000a4e38:
+setFloatColor3Stride:
     hasColor = true;
     vertexStride = _gleTypeSize(glContext,0x1406);
     vertexStride = vertexOffset + vertexStride * 3;
     colorSize = 3;
     colorType = 0x1406;
-    goto LAB_000a4ef0;
+    goto setVertexSize3;
   case 0x2a2b:
     hasTexCoord = true;
     normalOffset = _gleTypeSize(glContext,0x1406);
@@ -1772,7 +1772,7 @@ LAB_000a4e38:
     vertexOffset = normalOffset + vertexOffset * 3;
     vertexStride = _gleTypeSize(glContext,0x1406);
     vertexStride = vertexOffset + vertexStride * 3;
-    goto LAB_000a4eec;
+    goto setFloatColorWithNormal;
   case 0x2a2c:
     hasTexCoord = true;
     colorOffset = _gleTypeSize(glContext,0x1406);
@@ -1783,14 +1783,14 @@ LAB_000a4e38:
     texCoordSize = 2;
     vertexOffset = normalOffset + vertexOffset * 3;
     vertexStride = _gleTypeSize(glContext,0x1406);
-LAB_000a4ee0:
+setFloatColor4Stride:
     hasColor = true;
     vertexStride = vertexOffset + vertexStride * 3;
     colorSize = 4;
-LAB_000a4eec:
+setFloatColorWithNormal:
     colorType = 0x1406;
     hasNormal = true;
-    goto LAB_000a4ef0;
+    goto setVertexSize3;
   case 0x2a2d:
     colorOffset = _gleTypeSize(glContext,0x1406);
     colorOffset = colorOffset * 4;
@@ -1803,21 +1803,21 @@ LAB_000a4eec:
     vertexStride = vertexOffset + vertexStride * 4;
     colorSize = 4;
     hasNormal = true;
-LAB_000a4f58:
+setFloatTexCoord4Vertex4:
     colorType = 0x1406;
     texCoordSize = 4;
     hasTexCoord = true;
     vertexSize = 4;
-    goto LAB_000a4f78;
+    goto applyInterleavedPointers;
   default:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000a4f70;
+    goto storeGlError;
   }
   vertexSize = 2;
-LAB_000a4f78:
+applyInterleavedPointers:
   if (stride == 0) {
     stride = vertexStride;
   }
@@ -1877,7 +1877,7 @@ int _glArrayElement_ListExec(glContext, listRecord)
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x502;
     }
-    goto LAB_000a53a0;
+    goto returnListRecordSize;
   }
   normalSize = listRecord[1];
   attribDataCursor = (float *)(listRecord + 0x24);
@@ -1920,21 +1920,21 @@ int _glArrayElement_ListExec(glContext, listRecord)
   if (weightSize != 0) {
     if (weightSize == 0x10) {
       copiedComponent = attribDataCursor[3];
-LAB_000a51f4:
+storeWeightComponents23:
       *(float *)(glContext + 0x2dc) = copiedComponent;
       *(float *)(glContext + 0x2d8) = attribDataCursor[2];
-LAB_000a5218:
+storeWeightComponent1:
       *(float *)(glContext + 0x2d4) = attribDataCursor[1];
     }
     else {
       if (weightSize == 0xc) {
         copiedComponent = *(float *)(glContext + 0x20);
-        goto LAB_000a51f4;
+        goto storeWeightComponents23;
       }
       if (weightSize == 8) {
         *(undefined4 *)(glContext + 0x2d8) = *(undefined4 *)(glContext + 0x20);
         *(undefined4 *)(glContext + 0x2dc) = *(undefined4 *)(glContext + 0x20);
-        goto LAB_000a5218;
+        goto storeWeightComponent1;
       }
       missingComponentFill = *(undefined4 *)(glContext + 0x20);
       *(undefined4 *)(glContext + 0x2d4) = missingComponentFill;
@@ -1960,11 +1960,11 @@ LAB_000a5218:
       if (texCoordSize == 0x10) {
         *(uint *)(glContext + 0x486c) = *(uint *)(glContext + 0x486c) | 3;
         copiedComponent = attribDataCursor[3];
-LAB_000a52c4:
+storeTexCoordComponents32:
         texCoordCurrent = texUnitIndex * 0x10 + glContext;
         *(float *)(texCoordCurrent + 300) = copiedComponent;
         copiedComponent = attribDataCursor[2];
-LAB_000a52cc:
+storeTexCoordComponent2:
         *(float *)(texCoordCurrent + 0x128) = copiedComponent;
         copiedComponent = attribDataCursor[1];
       }
@@ -1972,13 +1972,13 @@ LAB_000a52cc:
         if (texCoordSize == 0xc) {
           copiedComponent = *(float *)(glContext + 0x24);
           *(uint *)(glContext + 0x486c) = *(uint *)(glContext + 0x486c) | 1;
-          goto LAB_000a52c4;
+          goto storeTexCoordComponents32;
         }
         if (texCoordSize == 8) {
           texCoordCurrent = texUnitIndex * 0x10 + glContext;
           *(undefined4 *)(texCoordCurrent + 300) = *(undefined4 *)(glContext + 0x24);
           copiedComponent = *(float *)(glContext + 0x20);
-          goto LAB_000a52cc;
+          goto storeTexCoordComponent2;
         }
         texCoordCurrent = texUnitIndex * 0x10 + glContext;
         *(undefined4 *)(texCoordCurrent + 300) = *(undefined4 *)(glContext + 0x24);
@@ -1994,26 +1994,26 @@ LAB_000a52cc:
     remaining = remaining + -1;
   } while (remaining != 0);
   positionSize = *listRecord;
-  if (positionSize == '\0') goto LAB_000a53a0;
+  if (positionSize == '\0') goto returnListRecordSize;
   vertexFunc = *(code **)(glContext + 0x4884);
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
   }
   if (positionSize == '\x10') {
     positionW = attribDataCursor[3];
-LAB_000a537c:
+loadPositionZ:
     positionZ = attribDataCursor[2];
   }
   else {
     if (positionSize == '\f') {
       positionW = *(float *)(glContext + 0x24);
-      goto LAB_000a537c;
+      goto loadPositionZ;
     }
     positionW = *(float *)(glContext + 0x24);
     positionZ = *(float *)(glContext + 0x20);
   }
   (*((int (*)(int,double,double,double,double))vertexFunc))(glContext, (double)*attribDataCursor, (double)attribDataCursor[1], (double)positionZ, (double)positionW);
-LAB_000a53a0:
+returnListRecordSize:
   return *(int *)(listRecord + 0x20) + 0x24;
 }
 
@@ -2123,7 +2123,7 @@ void _glArrayElement_NoopExec(int glContext,undefined4 forwardedArg2,double forw
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a5774;
+    goto storeGlError;
   }
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
@@ -2131,7 +2131,7 @@ void _glArrayElement_NoopExec(int glContext,undefined4 forwardedArg2,double forw
     forwardedFloatArg1ThenCalleeResult = updateMatrixCalleeF1;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a5758:
+forwardToRealExec:
     if (*(char *)(glContext + 0x759d) != '\0') {
       ((void (*)())_glArrayElement_Exec)(glContext,forwardedArg2,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,
                  forwardedFloatArg8,(double)CONCAT44(in_LR,(*(unsigned int *)((unsigned char *)&(forwardedFloatArg9) + 4))),forwardedFloatArg10,forwardedFloatArg11,forwardedFloatArg12,
@@ -2150,7 +2150,7 @@ LAB_000a5758:
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a5644:
+loadDirtyWord3:
       dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -2173,7 +2173,7 @@ LAB_000a5644:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a5644;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -2192,36 +2192,36 @@ LAB_000a5644:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a5758;
+    if (stateClean) goto forwardToRealExec;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a573c:
+clearDirtyFlagWords:
       remaining = 0x13;
       do {
         *dirtyFlagWords = 0;
         dirtyFlagWords = dirtyFlagWords + 1;
         remaining = remaining + -1;
       } while (remaining != 0);
-      goto LAB_000a5758;
+      goto forwardToRealExec;
     }
     dispatchFlags = (**(code **)(glContext + 0x4788))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
     if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenCalleeResult = dispatchCallbackF1, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a573c;
+    goto clearDirtyFlagWords;
     if ((dispatchFlags & 4) == 0) {
       dispatchFlags = dispatchFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a573c;
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a5774:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -2313,7 +2313,7 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else if (texCoordType < 0x1405) {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x1402) goto LAB_000a5ab8;
+            if (texCoordType != 0x1402) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord2sv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType == 0x1406) {
@@ -2321,20 +2321,20 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x140a) goto LAB_000a5ab8;
+            if (texCoordType != 0x140a) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord2dv_Exec(glContext,texTarget,texCoordPtr);
           }
         }
         else if (texCoordSize < 3) {
           pendingMaskEmpty = pendingTexUnitMask == 0;
-          if (texCoordSize != 1) goto LAB_000a5ab8;
+          if (texCoordSize != 1) goto nextTexCoordArray;
           texCoordType = *(ushort *)(texCoordArray + 0xe8);
           if (texCoordType == 0x1404) {
             forwardedFloatArg1 = (double)_glMultiTexCoord1iv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType < 0x1405) {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x1402) goto LAB_000a5ab8;
+            if (texCoordType != 0x1402) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord1sv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType == 0x1406) {
@@ -2342,7 +2342,7 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x140a) goto LAB_000a5ab8;
+            if (texCoordType != 0x140a) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord1dv_Exec(glContext,texTarget,texCoordPtr);
           }
         }
@@ -2353,7 +2353,7 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else if (texCoordType < 0x1405) {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x1402) goto LAB_000a5ab8;
+            if (texCoordType != 0x1402) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord3sv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType == 0x1406) {
@@ -2361,20 +2361,20 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x140a) goto LAB_000a5ab8;
+            if (texCoordType != 0x140a) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord3dv_Exec(glContext,texTarget,texCoordPtr);
           }
         }
         else {
           pendingMaskEmpty = pendingTexUnitMask == 0;
-          if (texCoordSize != 4) goto LAB_000a5ab8;
+          if (texCoordSize != 4) goto nextTexCoordArray;
           texCoordType = *(ushort *)(texCoordArray + 0xe8);
           if (texCoordType == 0x1404) {
             forwardedFloatArg1 = (double)_glMultiTexCoord4iv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType < 0x1405) {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x1402) goto LAB_000a5ab8;
+            if (texCoordType != 0x1402) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord4sv_Exec(glContext,texTarget,texCoordPtr);
           }
           else if (texCoordType == 0x1406) {
@@ -2382,13 +2382,13 @@ void _glArrayElement_Exec(int glContext,int i,double forwardedFloatArg1,double f
           }
           else {
             pendingMaskEmpty = pendingTexUnitMask == 0;
-            if (texCoordType != 0x140a) goto LAB_000a5ab8;
+            if (texCoordType != 0x140a) goto nextTexCoordArray;
             forwardedFloatArg1 = (double)_glMultiTexCoord4dv_Exec(glContext,texTarget,texCoordPtr);
           }
         }
         pendingMaskEmpty = pendingTexUnitMask == 0;
       }
-LAB_000a5ab8:
+nextTexCoordArray:
       loopIndex = loopIndex + 1;
       texCoordArray = texCoordArray + 0x18;
     } while ((!pendingMaskEmpty) && ((int)loopIndex < 8));
@@ -2579,7 +2579,7 @@ LAB_000a5ab8:
       attribArray = clientState + 0x178;
       do {
         attribBit = 1 << (attribIndex & 0x3f);
-        if ((enabledAttribMask & attribBit) == 0) goto LAB_000a638c;
+        if ((enabledAttribMask & attribBit) == 0) goto nextVertexAttribArray;
         enabledAttribMask = enabledAttribMask & ~attribBit;
         attribSize = *(ushort *)(attribArray + 0x1aa);
         attribPtr = *(int *)(attribArray + 0x1a0) + i * *(int *)(attribArray + 0x1a4);
@@ -2587,44 +2587,44 @@ LAB_000a5ab8:
           attribType = *(ushort *)(attribArray + 0x1a8);
           if (attribType == 0x1406) {
             forwardedFloatArg1 = (double)_glVertexAttrib2fvARB_Exec(glContext,attribIndex,attribPtr);
-            goto LAB_000a6388;
+            goto afterVertexAttribCall;
           }
           if (attribType < 0x1407) {
             attribMaskEmpty = enabledAttribMask == 0;
             if (attribType == 0x1402) {
               forwardedFloatArg1 = (double)_glVertexAttrib2svARB_Exec(glContext,attribIndex,attribPtr);
-              goto LAB_000a6388;
+              goto afterVertexAttribCall;
             }
           }
           else {
             attribMaskEmpty = enabledAttribMask == 0;
             if (attribType == 0x140a) {
               forwardedFloatArg1 = (double)_glVertexAttrib2dvARB_Exec(glContext,attribIndex,attribPtr);
-              goto LAB_000a6388;
+              goto afterVertexAttribCall;
             }
           }
         }
         else {
           if (attribSize < 3) {
             attribMaskEmpty = enabledAttribMask == 0;
-            if (attribSize != 1) goto LAB_000a638c;
+            if (attribSize != 1) goto nextVertexAttribArray;
             attribType = *(ushort *)(attribArray + 0x1a8);
             if (attribType != 0x1406) {
               if (attribType < 0x1407) {
                 attribMaskEmpty = enabledAttribMask == 0;
                 if (attribType == 0x1402) {
                   forwardedFloatArg1 = (double)_glVertexAttrib1svARB_Exec(glContext,attribIndex,attribPtr);
-                  goto LAB_000a6388;
+                  goto afterVertexAttribCall;
                 }
               }
               else {
                 attribMaskEmpty = enabledAttribMask == 0;
                 if (attribType == 0x140a) {
                   forwardedFloatArg1 = (double)_glVertexAttrib1dvARB_Exec(glContext,attribIndex,attribPtr);
-                  goto LAB_000a6388;
+                  goto afterVertexAttribCall;
                 }
               }
-              goto LAB_000a638c;
+              goto nextVertexAttribArray;
             }
             forwardedFloatArg1 = (double)_glVertexAttrib1fvARB_Exec(glContext,attribIndex,attribPtr);
           }
@@ -2635,23 +2635,23 @@ LAB_000a5ab8:
                 attribMaskEmpty = enabledAttribMask == 0;
                 if (attribType == 0x1402) {
                   forwardedFloatArg1 = (double)_glVertexAttrib3svARB_Exec(glContext,attribIndex,attribPtr);
-                  goto LAB_000a6388;
+                  goto afterVertexAttribCall;
                 }
               }
               else {
                 attribMaskEmpty = enabledAttribMask == 0;
                 if (attribType == 0x140a) {
                   forwardedFloatArg1 = (double)_glVertexAttrib3dvARB_Exec(glContext,attribIndex,attribPtr);
-                  goto LAB_000a6388;
+                  goto afterVertexAttribCall;
                 }
               }
-              goto LAB_000a638c;
+              goto nextVertexAttribArray;
             }
             forwardedFloatArg1 = (double)_glVertexAttrib3fvARB_Exec(glContext,attribIndex,attribPtr);
           }
           else {
             attribMaskEmpty = enabledAttribMask == 0;
-            if (attribSize != 4) goto LAB_000a638c;
+            if (attribSize != 4) goto nextVertexAttribArray;
             attribType = *(ushort *)(attribArray + 0x1a8);
             if (attribType == 0x1406) {
               forwardedFloatArg1 = (double)_glVertexAttrib4fvARB_Exec(glContext,attribIndex,attribPtr);
@@ -2665,7 +2665,7 @@ LAB_000a5ab8:
                   forwardedFloatArg1 = (double)_glVertexAttrib4bvARB_Exec(glContext,attribIndex,attribPtr);
                 }
                 else {
-                  if (attribType != 0x1401) goto LAB_000a638c;
+                  if (attribType != 0x1401) goto nextVertexAttribArray;
                   forwardedFloatArg1 = (double)((double (*)())_glVertexAttrib4ubvARB_Exec)(glContext,attribIndex,attribPtr,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,
                                                 forwardedFloatArg4);
                 }
@@ -2690,7 +2690,7 @@ LAB_000a5ab8:
               }
               else if (attribType < 0x9401) {
                 attribMaskEmpty = enabledAttribMask == 0;
-                if (attribType != 0x140a) goto LAB_000a638c;
+                if (attribType != 0x140a) goto nextVertexAttribArray;
                 forwardedFloatArg1 = (double)_glVertexAttrib4dvARB_Exec(glContext,attribIndex,attribPtr);
               }
               else {
@@ -2707,14 +2707,14 @@ LAB_000a5ab8:
             }
             else {
               attribMaskEmpty = enabledAttribMask == 0;
-              if (attribType != 0x9405) goto LAB_000a638c;
+              if (attribType != 0x9405) goto nextVertexAttribArray;
               forwardedFloatArg1 = (double)_glVertexAttrib4NuivARB_Exec(glContext,attribIndex,attribPtr);
             }
           }
-LAB_000a6388:
+afterVertexAttribCall:
           attribMaskEmpty = enabledAttribMask == 0;
         }
-LAB_000a638c:
+nextVertexAttribArray:
         attribIndex = attribIndex - 1;
         attribArray = attribArray + -0x18;
       } while ((!attribMaskEmpty) && (-1 < (int)attribIndex));
@@ -2903,23 +2903,23 @@ int _glDrawArraysOrElements_ListExec(int glContext,uint *listRecord,undefined4 i
   count = listRecord[6];
   elementBytes = listRecord[7];
   if ((*(char *)(glContext + 0x759c) == '\0') || (-1 < *(short *)(glContext + 0x4a10))) {
-LAB_000a6788:
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_000a6da4;
+checkPendingGLError:
+    if (*(int *)(glContext + 0x7574) != 0) goto returnListSize;
     glErrorCode = 0x502;
   }
   else if (modeThenListFlags < 10) {
     if (-1 < (int)count) {
       if ((*(char *)(glContext + 0x4664) != '\0') &&
-         (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0)) goto LAB_000a6788;
+         (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0)) goto checkPendingGLError;
       if ((count == 0) || ((*(char *)(listRecord + 8) == '\0' && (*(char *)(listRecord + 0xc) == '\0'))))
-      goto LAB_000a6da4;
+      goto returnListSize;
       listModeFlagByteThenRendererInfoByte79 = *(char *)(glContext + 0x7580);
       if ((listModeFlagByteThenRendererInfoByte79 != '\0') && ((*listRecord & 3) == 2)) {
         forwardedFloatArg1ThenCalleeResult = (double)_gleCreateDrawArraysOrElementsVertexObject(glContext,listRecord);
         listModeFlagByteThenRendererInfoByte79 = *(char *)(glContext + 0x7580);
       }
       if ((listModeFlagByteThenRendererInfoByte79 == '\0') || ((*listRecord & 3) == 0)) {
-LAB_000a6acc:
+updateMatrixFuncIfDirty:
         matrixFuncDirty = *(int *)(glContext + 0x50ac);
         if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
           _gleUpdateMatrixFunc(glContext);
@@ -2935,7 +2935,7 @@ LAB_000a6acc:
             *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
           }
           if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a6bbc:
+loadDirtyWord3:
             dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
           }
           else {
@@ -2958,7 +2958,7 @@ LAB_000a6bbc:
               if (*(char *)(glContext + 0x3094) != '\0') {
                 _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
               }
-              goto LAB_000a6bbc;
+              goto loadDirtyWord3;
             }
           }
           rendererInfoByte79Clear = listModeFlagByteThenRendererInfoByte79 == '\0';
@@ -2989,7 +2989,7 @@ LAB_000a6bbc:
                   *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
                 }
                 _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-                if (*(char *)(glContext + 0x759d) == '\0') goto LAB_000a6ca8;
+                if (*(char *)(glContext + 0x759d) == '\0') goto checkErrorAfterDispatch;
               }
             }
             else {
@@ -3053,7 +3053,7 @@ LAB_000a6bbc:
             *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
           }
           if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a6938:
+loadDirtyWord3Alt:
             dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
           }
           else {
@@ -3076,7 +3076,7 @@ LAB_000a6938:
               if (*(char *)(glContext + 0x3094) != '\0') {
                 _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
               }
-              goto LAB_000a6938;
+              goto loadDirtyWord3Alt;
             }
           }
           rendererInfoByte79Clear = listModeFlagByteThenRendererInfoByte79 == '\0';
@@ -3095,35 +3095,35 @@ LAB_000a6938:
                      (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
                     *(int *)(glContext + 800) == 0;
           }
-          if (stateClean) goto LAB_000a6a4c;
+          if (stateClean) goto processClientArrayEnable;
           if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
             _gleSwitchToNonRevertRenderer(glContext);
-LAB_000a6a30:
+clearDirtyFlagWords:
             remaining = 0x13;
             do {
               *dirtyFlagWords = 0;
               dirtyFlagWords = dirtyFlagWords + 1;
               remaining = remaining + -1;
             } while (remaining != 0);
-            goto LAB_000a6a4c;
+            goto processClientArrayEnable;
           }
           dispatchFlags = (**(code **)(glContext + 0x4788))
                             (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
           if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
               ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
-             ((dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0'))) goto LAB_000a6a30;
+             ((dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0'))) goto clearDirtyFlagWords;
           if ((dispatchFlags & 4) == 0) {
             dispatchFlags = dispatchFlags & 0xfffffffe;
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
           }
           _gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-          if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a6a30;
-LAB_000a6ca8:
-          if (*(int *)(glContext + 0x7574) != 0) goto LAB_000a6da4;
+          if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
+checkErrorAfterDispatch:
+          if (*(int *)(glContext + 0x7574) != 0) goto returnListSize;
           glErrorCode = 0x506;
-          goto LAB_000a6748;
+          goto storeGlError;
         }
-LAB_000a6a4c:
+processClientArrayEnable:
         if (*(char *)(glContext + 0x7580) != '\0') {
           incomingR6 = 0;
           incomingR8 = 0x14ff;
@@ -3132,24 +3132,24 @@ LAB_000a6a4c:
         }
         _gleSetCurrentVertexObject(glContext,clientState);
         forwardedFloatArg1ThenCalleeResult = (double)_gleSetClientEnableFlag(glContext,0x851d,incomingR5);
-        if (rangeExecResultOrZero == 0) goto LAB_000a6acc;
+        if (rangeExecResultOrZero == 0) goto updateMatrixFuncIfDirty;
         modeThenListFlags = *listRecord;
       }
       if ((modeThenListFlags & 4) != 0) {
         _gleDrawArraysSyncState(glContext,listRecord + 5);
       }
-      goto LAB_000a6da4;
+      goto returnListSize;
     }
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_000a6da4;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnListSize;
     glErrorCode = 0x501;
   }
   else {
-    if (*(int *)(glContext + 0x7574) != 0) goto LAB_000a6da4;
+    if (*(int *)(glContext + 0x7574) != 0) goto returnListSize;
     glErrorCode = 0x500;
   }
-LAB_000a6748:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
-LAB_000a6da4:
+returnListSize:
   return count * elementBytes + 0x40;
 }
 
@@ -3275,29 +3275,29 @@ void _gleDrawArraysOrElements_Exec(int glContext,int *mode,int *first,int *count
   longlong attribBitMask;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_000a6fd8:
+returnIfErrorPending:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a78b8;
+    goto storeGlError;
   }
   if ((int *)((int)((unsigned char *)0x8) + 2) <= mode) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000a78b8;
+    goto storeGlError;
   }
   if ((int)count < 0) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000a78b8;
+    goto storeGlError;
   }
   arrayFlagsOrElementType = (uint)*(byte *)(glContext + 0x4664);
-  if ((arrayFlagsOrElementType != 0) && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0)) goto LAB_000a6fd8;
+  if ((arrayFlagsOrElementType != 0) && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0)) goto returnIfErrorPending;
   if ((*(uint *)(arrayState + 800) & 1) == 0 && (*(uint *)(arrayState + 0x324) & 0x10000) == 0) {
     return;
   }
@@ -3347,7 +3347,7 @@ LAB_000a6fd8:
         forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a7208:
+loadDirtyWord3:
         dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
       }
       else {
@@ -3372,7 +3372,7 @@ LAB_000a7208:
             firstOrModeCopyThenFlagThenWordCursor = (int *)((int)((unsigned char *)0x0) + 1);
             forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
           }
-          goto LAB_000a7208;
+          goto loadDirtyWord3;
         }
       }
       rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -3404,7 +3404,7 @@ LAB_000a7208:
               *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
             }
             forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-            if (*(char *)(glContext + 0x759d) == '\0') goto LAB_000a78a8;
+            if (*(char *)(glContext + 0x759d) == '\0') goto returnIfErrorAfterDispatch;
           }
         }
         else {
@@ -3432,13 +3432,13 @@ LAB_000a7208:
         return;
       }
     }
-LAB_000a76cc:
+updateMatrixFuncIfDirty:
     matrixFuncDirty = *(int *)(glContext + 0x50ac);
     if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
       _gleUpdateMatrixFunc(glContext);
       forwardedFloatArg1ThenCalleeResult = f1AfterCall7;
     }
-    if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000a78e4;
+    if (*(char *)(glContext + 0x4691) == '\0') goto clearArrayFlagsAndFinish;
     framebufferObject = *(int *)(glContext + 0x744c);
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -3448,7 +3448,7 @@ LAB_000a76cc:
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a77bc:
+loadDirtyWord3Alt:
       dirtyWord3ThenMasked2 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -3471,7 +3471,7 @@ LAB_000a77bc:
         if (*(char *)(glContext + 0x3094) != '\0') {
           _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a77bc;
+        goto loadDirtyWord3Alt;
       }
     }
     rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -3490,7 +3490,7 @@ LAB_000a77bc:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked2 == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a78e4;
+    if (stateClean) goto clearArrayFlagsAndFinish;
     if (*(char *)(glContext + 0x85a8) == *(char *)(glContext + 0x85a6)) {
       dispatchFlags2 = (**(code **)(glContext + 0x4788))
                         (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,dirtyFlagWords);
@@ -3502,7 +3502,7 @@ LAB_000a77bc:
           *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
         }
         _gleUpdateDispatchCodeChange(glContext,dispatchFlags2);
-        if (*(char *)(glContext + 0x759d) == '\0') goto LAB_000a78a8;
+        if (*(char *)(glContext + 0x759d) == '\0') goto returnIfErrorAfterDispatch;
       }
     }
     else {
@@ -3514,10 +3514,10 @@ LAB_000a77bc:
       dirtyFlagWords = dirtyFlagWords + 1;
       remaining = remaining + -1;
     } while (remaining != 0);
-LAB_000a78e4:
+clearArrayFlagsAndFinish:
     arrayFlagsOrElementType = 0;
     if (*(char *)(glContext + 0x7580) != '\0') {
-LAB_000a796c:
+getVertexArrayFuncAndDraw:
       rangeResultThenVertexArrayFunc = *(int *)(glContext + 0x4890);
       if (rangeResultThenVertexArrayFunc == 0) {
         rangeResultThenVertexArrayFunc = _gleGetVertexArrayFunc(glContext);
@@ -3536,7 +3536,7 @@ LAB_000a796c:
     do {
       enabledMaskShifted = pendingLowThenEnabledMaskThenMaskB >> (pendingHighThenBitIndexThenMaskA & 0x3f);
       if ((enabledMaskShifted & 1) == 0) {
-        if (enabledMaskShifted == 0) goto LAB_000a796c;
+        if (enabledMaskShifted == 0) goto getVertexArrayFuncAndDraw;
       }
       else {
         attribBitMask = ___ashldi3(0,0x1000000,pendingHighThenBitIndexThenMaskA);
@@ -3558,7 +3558,7 @@ LAB_000a796c:
       ((arrayFlagsOrElementType != 0 || ((*(int *)(glContext + 0x5434) != 0 || (*(char *)(glContext + 0x4661) != '\0')))))
       ) || ((*(char *)(glContext + 0x4fea) != '\0' ||
             ((*(int *)(glContext + 0x4e1c) != 0x1c00 ||
-             ((*(uint *)(glContext + 0x514c) & 0xfffffffc) != 0)))))) goto LAB_000a76cc;
+             ((*(uint *)(glContext + 0x514c) & 0xfffffffc) != 0)))))) goto updateMatrixFuncIfDirty;
   if (*(char *)(glContext + 0x7580) == '\0') {
     if (((((*(char *)(glContext + 0x4e18) == '\0') && (*(char *)(glContext + 0x4fe2) != '\0')) &&
          ((*(char *)(glContext + 0x316a) == '\0' ||
@@ -3567,25 +3567,25 @@ LAB_000a796c:
         ((*(char *)(glContext + 0x34da) == '\0' ||
          (*(char *)(*(int *)(glContext + 0x468c) + 0x78) != '\0')))) &&
        ((*(int *)(glContext + 0x34f4) == 0x1d01 && ((*(uint *)(glContext + 0x514c) & 0xfffffffe) == 0)))
-       ) goto LAB_000a7454;
-    goto LAB_000a76cc;
+       ) goto updateMatrixFuncForRangeExec;
+    goto updateMatrixFuncIfDirty;
   }
-  if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000a76cc;
-LAB_000a7454:
+  if (*(char *)(glContext + 0x53e6) != '\0') goto updateMatrixFuncIfDirty;
+updateMatrixFuncForRangeExec:
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1ThenCalleeResult = f1AfterCall4;
   }
   if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a7658:
+checkArrayStateMatch:
     if (*(ushort *)(glContext + 0x4992) == (ushort)*(byte *)(glContext + 0x7580)) {
       pendingHighThenBitIndexThenMaskA = *(uint *)(glContext + 0x497c);
       pendingLowThenEnabledMaskThenMaskB = *(uint *)(glContext + 0x4980);
-      if ((pendingHighThenBitIndexThenMaskA & pendingLowThenEnabledMaskThenMaskB) != 0) goto LAB_000a7678;
+      if ((pendingHighThenBitIndexThenMaskA & pendingLowThenEnabledMaskThenMaskB) != 0) goto compileVertexArray;
     }
     else {
-LAB_000a7678:
+compileVertexArray:
       forwardedFloatArg1ThenCalleeResult = (double)_gleCompileVertexArray(glContext);
       pendingHighThenBitIndexThenMaskA = *(uint *)(glContext + 0x497c);
       pendingLowThenEnabledMaskThenMaskB = *(uint *)(glContext + 0x4980);
@@ -3596,7 +3596,7 @@ LAB_000a7678:
                  *(undefined4 *)(glContext + 0x4978));
       return;
     }
-    goto LAB_000a76cc;
+    goto updateMatrixFuncIfDirty;
   }
   framebufferObject = *(int *)(glContext + 0x744c);
   pendingChangeWords = (int *)(glContext + 0x310);
@@ -3608,7 +3608,7 @@ LAB_000a7678:
     forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a7544:
+loadDirtyWord3Third:
     dirtyWord3ThenMasked = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -3633,7 +3633,7 @@ LAB_000a7544:
         firstOrModeCopyThenFlagThenWordCursor = (int *)((int)((unsigned char *)0x0) + 1);
         forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000a7544;
+      goto loadDirtyWord3Third;
     }
   }
   rendererInfoByte79Clear = rendererInfoByte79 == '\0';
@@ -3652,10 +3652,10 @@ LAB_000a7544:
              (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && dirtyWord3ThenMasked == 0) &&
             *(int *)(glContext + 800) == 0;
   }
-  if (stateClean) goto LAB_000a7658;
+  if (stateClean) goto checkArrayStateMatch;
   if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
     forwardedFloatArg1ThenCalleeResult = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a763c:
+clearDirtyFlagWords:
     remaining = 0x13;
     firstOrModeCopyThenFlagThenWordCursor = pendingChangeWords;
     do {
@@ -3663,26 +3663,26 @@ LAB_000a763c:
       firstOrModeCopyThenFlagThenWordCursor = firstOrModeCopyThenFlagThenWordCursor + 1;
       remaining = remaining + -1;
     } while (remaining != 0);
-    goto LAB_000a7658;
+    goto checkArrayStateMatch;
   }
   dispatchFlags = (**(code **)(glContext + 0x4788))
                      (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
   if ((((dispatchFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
       ((dispatchFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
      (forwardedFloatArg1ThenCalleeResult = f1AfterCall6, (dispatchFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-  goto LAB_000a763c;
+  goto clearDirtyFlagWords;
   if ((dispatchFlags & 4) == 0) {
     dispatchFlags = dispatchFlags & 0xfffffffe;
     *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
   }
   forwardedFloatArg1ThenCalleeResult = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-  if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a763c;
-LAB_000a78a8:
+  if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
+returnIfErrorAfterDispatch:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x506;
-LAB_000a78b8:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -3723,29 +3723,29 @@ void _gleDrawArraysOrElements_VBO_Exec(int glContext,int *mode,int *first,int *c
   longlong arrayDirtyBit;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_000a7a68:
+returnIfErrorPending:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a7f7c;
+    goto storeGlError;
   }
   if ((int *)((int)((unsigned char *)0x8) + 2) <= mode) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000a7f7c;
+    goto storeGlError;
   }
   if ((int)count < 0) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000a7f7c;
+    goto storeGlError;
   }
   if ((*(char *)(glContext + 0x4664) != '\0') && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0))
-  goto LAB_000a7a68;
+  goto returnIfErrorPending;
   if ((*(uint *)(arrayStateRecord + 800) & 1) == 0 && (*(uint *)(arrayStateRecord + 0x324) & 0x10000) == 0) {
     return;
   }
@@ -3781,7 +3781,7 @@ LAB_000a7a68:
       forwardedFloatArg1ThenF1AfterCall = f1AfterCall;
     }
     if (*(char *)(glContext + 0x4691) == '\0') {
-LAB_000a7d5c:
+processArrayEnableState:
       if (*(char *)(glContext + 0x7580) != '\0') {
         arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc = *(int *)(glContext + 0x48dc);
         dstCursor = mode;
@@ -3795,7 +3795,7 @@ LAB_000a7d5c:
           return;
         }
       }
-      goto LAB_000a7d90;
+      goto updateMatrixFuncIfDirty;
     }
     framebufferObject = *(int *)(glContext + 0x744c);
     pendingChangeWords = (int *)(glContext + 0x310);
@@ -3807,7 +3807,7 @@ LAB_000a7d5c:
       forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a7c38:
+loadDirtyWord3:
       consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -3832,7 +3832,7 @@ LAB_000a7c38:
           dstCursor = (int *)((int)((unsigned char *)0x0) + 1);
           forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a7c38;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -3851,10 +3851,10 @@ LAB_000a7c38:
                (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags == 0) &&
               *(int *)(glContext + 800) == 0;
     }
-    if (stateClean) goto LAB_000a7d5c;
+    if (stateClean) goto processArrayEnableState;
     if (*(char *)(glContext + 0x85a8) != *(char *)(glContext + 0x85a6)) {
       forwardedFloatArg1ThenF1AfterCall = (double)_gleSwitchToNonRevertRenderer(glContext);
-LAB_000a7d40:
+clearDirtyFlagWords:
       remaining2 = 0x13;
       dstCursor = pendingChangeWords;
       do {
@@ -3862,36 +3862,36 @@ LAB_000a7d40:
         dstCursor = dstCursor + 1;
         remaining2 = remaining2 + -1;
       } while (remaining2 != 0);
-      goto LAB_000a7d5c;
+      goto processArrayEnableState;
     }
     consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
     if ((((consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags & 3) == (uint)*(byte *)(glContext + 0x7580)) &&
         ((consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags & 4) == (uint)*(byte *)(glContext + 0x7581))) &&
        (forwardedFloatArg1ThenF1AfterCall = f1AfterCall2, (consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags & 8) == (uint)(*(char *)(glContext + 0x759d) == '\0')))
-    goto LAB_000a7d40;
+    goto clearDirtyFlagWords;
     if ((consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags & 4) == 0) {
       consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags & 0xfffffffe;
       *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
     }
     forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateDispatchCodeChange(glContext,consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags);
-    if (*(char *)(glContext + 0x759d) != '\0') goto LAB_000a7d40;
-LAB_000a7f6c:
+    if (*(char *)(glContext + 0x759d) != '\0') goto clearDirtyFlagWords;
+returnIfErrorAfterDispatch:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x506;
-LAB_000a7f7c:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
     return;
   }
-LAB_000a7d90:
+updateMatrixFuncIfDirty:
   matrixFuncDirty = *(int *)(glContext + 0x50ac);
   if (matrixFuncDirty != 0 || (*(uint *)(glContext + 0x505c) & *(uint *)(glContext + 0x50b0)) != 0) {
     _gleUpdateMatrixFunc(glContext);
     forwardedFloatArg1ThenF1AfterCall = f1AfterCall4;
   }
-  if (*(char *)(glContext + 0x4691) == '\0') goto LAB_000a7fa8;
+  if (*(char *)(glContext + 0x4691) == '\0') goto clearArrayFlagsAndFinish;
   framebufferObject = *(int *)(glContext + 0x744c);
   pendingChangeWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
@@ -3901,7 +3901,7 @@ LAB_000a7d90:
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a7e80:
+loadDirtyWord3Alt:
     consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = *(uint *)(glContext + 0x31c);
   }
   else {
@@ -3924,7 +3924,7 @@ LAB_000a7e80:
       if (*(char *)(glContext + 0x3094) != '\0') {
         _gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
       }
-      goto LAB_000a7e80;
+      goto loadDirtyWord3Alt;
     }
   }
   rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -3943,7 +3943,7 @@ LAB_000a7e80:
              (*(uint *)(glContext + 0x318) & 0xfffffffd) == 0) && consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags == 0) &&
             *(int *)(glContext + 800) == 0;
   }
-  if (stateClean) goto LAB_000a7fa8;
+  if (stateClean) goto clearArrayFlagsAndFinish;
   if (*(char *)(glContext + 0x85a8) == *(char *)(glContext + 0x85a6)) {
     consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = (**(code **)(glContext + 0x4788))
                        (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,pendingChangeWords);
@@ -3955,7 +3955,7 @@ LAB_000a7e80:
         *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
       }
       _gleUpdateDispatchCodeChange(glContext,consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags);
-      if (*(char *)(glContext + 0x759d) == '\0') goto LAB_000a7f6c;
+      if (*(char *)(glContext + 0x759d) == '\0') goto returnIfErrorAfterDispatch;
     }
   }
   else {
@@ -3967,10 +3967,10 @@ LAB_000a7e80:
     pendingChangeWords = pendingChangeWords + 1;
     arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc = arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc + -1;
   } while (arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc != 0);
-LAB_000a7fa8:
+clearArrayFlagsAndFinish:
   consumedDirtyLoThenDirtyWord3ThenMaskedThenDispatchFlagsThenArrayTypeFlags = 0;
   if (*(char *)(glContext + 0x7580) != '\0') {
-LAB_000a8030:
+getVertexArrayFuncAndDraw:
     arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc = *(int *)(glContext + 0x4890);
     if (arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc == 0) {
       arrayStateRecordCopyThenLoopIndexThenRemainingThenVertexArrayFunc = _gleGetVertexArrayFunc(glContext);
@@ -3993,7 +3993,7 @@ LAB_000a8030:
   do {
     remainingMask = enabledArrayMask >> (arrayIndex & 0x3f);
     if ((remainingMask & 1) == 0) {
-      if (remainingMask == 0) goto LAB_000a8030;
+      if (remainingMask == 0) goto getVertexArrayFuncAndDraw;
     }
     else {
       arrayDirtyBit = ___ashldi3(0,0x1000000,arrayIndex);
@@ -4036,29 +4036,29 @@ void _gleDrawArraysOrElements_CVA_Exec(int glContext,uint mode,undefined4 first,
   double f1AfterCall2;
   
   if (-1 < *(short *)(glContext + 0x4a10)) {
-LAB_000a815c:
+returnIfErrorPending:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000a8388;
+    goto storeGlError;
   }
   if (9 < mode) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
-    goto LAB_000a8388;
+    goto storeGlError;
   }
   if (count < 0) {
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x501;
-    goto LAB_000a8388;
+    goto storeGlError;
   }
   if ((*(char *)(glContext + 0x4664) != '\0') && (*(int *)(*(int *)(glContext + 0x5420) + 0x4cc) == 0))
-  goto LAB_000a815c;
+  goto returnIfErrorPending;
   if ((*(uint *)(arrayStateRecord + 800) & 1) == 0 && (*(uint *)(arrayStateRecord + 0x324) & 0x10000) == 0) {
     return;
   }
@@ -4085,7 +4085,7 @@ LAB_000a815c:
       forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000a828c:
+loadDirtyWord3:
       dirtyWord3ThenDispatchFlagsThenGlContextWord4980 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -4108,7 +4108,7 @@ LAB_000a828c:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1ThenF1AfterCall = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000a828c;
+        goto loadDirtyWord3;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -4145,7 +4145,7 @@ LAB_000a828c:
               return;
             }
             glErrorCode = 0x506;
-LAB_000a8388:
+storeGlError:
             *(undefined4 *)(glContext + 0x7574) = glErrorCode;
             return;
           }
@@ -4167,7 +4167,7 @@ LAB_000a8388:
         ((*(int *)(glContext + 0x5434) != 0 || (*(char *)(glContext + 0x4661) != '\0')))))) ||
       (*(char *)(glContext + 0x4fea) != '\0')) ||
      ((*(int *)(glContext + 0x4e1c) != 0x1c00 || ((*(uint *)(glContext + 0x514c) & 0xfffffffc) != 0))))
-  goto LAB_000a850c;
+  goto fallbackToImmediateDraw;
   if (*(byte *)(glContext + 0x7580) == 0) {
     if (((((*(char *)(glContext + 0x4e18) != '\0') || (*(char *)(glContext + 0x4fe2) == '\0')) ||
          ((*(char *)(glContext + 0x316a) != '\0' &&
@@ -4176,16 +4176,16 @@ LAB_000a8388:
         ((*(char *)(glContext + 0x34da) != '\0' &&
          (*(char *)(*(int *)(glContext + 0x468c) + 0x78) == '\0')))) ||
        ((*(int *)(glContext + 0x34f4) != 0x1d01 || ((*(uint *)(glContext + 0x514c) & 0xfffffffe) != 0)))
-       ) goto LAB_000a850c;
+       ) goto fallbackToImmediateDraw;
   }
-  else if (*(char *)(glContext + 0x53e6) != '\0') goto LAB_000a850c;
+  else if (*(char *)(glContext + 0x53e6) != '\0') goto fallbackToImmediateDraw;
   if (*(ushort *)(glContext + 0x4992) == (ushort)*(byte *)(glContext + 0x7580)) {
     glContextWord497c = *(uint *)(glContext + 0x497c);
     dirtyWord3ThenDispatchFlagsThenGlContextWord4980 = *(uint *)(glContext + 0x4980);
-    if ((glContextWord497c & dirtyWord3ThenDispatchFlagsThenGlContextWord4980) != 0) goto LAB_000a84c8;
+    if ((glContextWord497c & dirtyWord3ThenDispatchFlagsThenGlContextWord4980) != 0) goto compileVertexArray;
   }
   else {
-LAB_000a84c8:
+compileVertexArray:
     forwardedFloatArg1ThenF1AfterCall = (double)_gleCompileVertexArray(glContext);
     glContextWord497c = *(uint *)(glContext + 0x497c);
     dirtyWord3ThenDispatchFlagsThenGlContextWord4980 = *(uint *)(glContext + 0x4980);
@@ -4196,7 +4196,7 @@ LAB_000a84c8:
                *(undefined4 *)(glContext + 0x4978));
     return;
   }
-LAB_000a850c:
+fallbackToImmediateDraw:
   ((void (*)())_gleDrawArraysOrElements_IMM_Exec)(glContext,mode,first,count,forwardedArg5,arrayStateRecord,forwardedFloatArg1ThenF1AfterCall,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
              forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
   return;

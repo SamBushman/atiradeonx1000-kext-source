@@ -572,8 +572,8 @@ local	_glUseProgramObjectARB_Exec	iVar25	remaining	INFERRED	down-counter: loaded
 local	_glUseProgramObjectARB_Exec	piVar14	srcCursor	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_glUseProgramObjectARB_Exec	piVar18	srcCursor2	INFERRED	pointer advanced by a constant stride each iteration and only read through
 use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*piVar24\ =\ \(int\ \*\)\(iVar6\ \+\ 0x2c\);$	+1
-use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*if\ \(\*piVar24\ ==\ 0\)\ goto\ LAB_00086c28;$	+1
-use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*if\ \(\*piVar24\ ==\ 0\)\ goto\ LAB_00086c90;$	+1
+use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*if\ \(\*piVar24\ ==\ 0\)\ goto\ checkTextureUnitTargetBits;$	+1
+use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*if\ \(\*piVar24\ ==\ 0\)\ goto\ flagSamplerUnitMismatch;$	+1
 use	_glUseProgramObjectARB_Exec	piVar24	srcCursor3	INFERRED	pointer advanced by a constant stride each iteration and only read through	^\s*piVar24\ =\ piVar24\ \+\ 1;$	+1
 local	_glUseProgramObjectARB_Exec	psVar12	srcCursor4	INFERRED	pointer advanced by a constant stride each iteration and only read through
 local	_glUseProgramObjectARB_Exec	psVar16	srcCursor5	INFERRED	pointer advanced by a constant stride each iteration and only read through

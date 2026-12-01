@@ -270,7 +270,7 @@ void _gleSelectHitRecord(int glContext,double floatArg1)
         selectCursor = selectCursor + 3;
         if (nameStackCursor < *(uint **)(glContext + 0x4fbc)) {
           do {
-            if (selectCursor == selectBufferEnd) goto LAB_000f3a4c;
+            if (selectCursor == selectBufferEnd) goto markSelectBufferOverflow;
             copiedWord = *nameStackCursor;
             nameStackCursor = nameStackCursor + 1;
             *selectCursor = copiedWord;
@@ -282,7 +282,7 @@ void _gleSelectHitRecord(int glContext,double floatArg1)
       }
     }
   }
-LAB_000f3a4c:
+markSelectBufferOverflow:
   *(uint **)(glContext + 0x4e24) = selectBufferEnd;
   *(undefined1 *)(glContext + 0x4fc9) = 1;
   return;
@@ -858,13 +858,13 @@ void _gleShaderDataUpdateParams(shaderData)
       switch(parameterWord >> 8 & 7) {
       case 0:
         parameterSlot3 = 0;
-        goto LAB_000f4800;
+        goto decodeParameterElement;
       case 1:
         parameterSlot3 = 3;
-        goto LAB_000f4800;
+        goto decodeParameterElement;
       case 2:
         parameterSlot3 = 2;
-        goto LAB_000f4800;
+        goto decodeParameterElement;
       case 3:
         parameterSlot3 = parameterSlot3 + 4;
         break;
@@ -878,7 +878,7 @@ void _gleShaderDataUpdateParams(shaderData)
         parameterSlot3 = 0xffffffff;
       }
       if (parameterSlot3 != 0xffffffff) {
-LAB_000f4800:
+decodeParameterElement:
         elementKind = parameterWord >> 0xe & 3;
         elementPart = parameterWord >> 0xc & 3;
         if (elementKind == 1) {
@@ -899,14 +899,14 @@ LAB_000f4800:
             updatedMaskWord = *(uint *)(shaderData + 4) | 1 << (parameterSlot3 & 0x3f);
             *(undefined1 *)(parameterSlot3 * 4 + shaderData + elementPart + 0x47c) = parameterIndexByte;
           }
-LAB_000f48a0:
+storeUpdatedMaskWord:
           *(uint *)(shaderData + 4) = updatedMaskWord;
         }
       }
       break;
     case 0x12:
       updatedMaskWord = *(uint *)(shaderData + 4) | 0x10;
-      goto LAB_000f48a0;
+      goto storeUpdatedMaskWord;
     }
     parameterMaskBase = ((int)parameterIndex >> 5) * 4 + shaderData;
     *(uint *)(parameterMaskBase + 8) = *(uint *)(parameterMaskBase + 8) | 1 << (parameterIndex & 0x1f);
@@ -976,20 +976,20 @@ int _gleCheckCompressedTexImageArgs(glContext, unusedArg2, internalformat, borde
   int blockSizeShift;
   
   if (internalformat < 0x83f4) {
-    if (0x83f1 < internalformat) goto LAB_000f4a24;
-    if (internalformat < 0x83f0) goto LAB_000f4a2c;
+    if (0x83f1 < internalformat) goto setBlockSizeShift4;
+    if (internalformat < 0x83f0) goto returnIfErrorPending;
     blockSizeShift = 3;
   }
   else {
     if (internalformat != 0x8837) {
-LAB_000f4a2c:
+returnIfErrorPending:
       if (*(int *)(glContext + 0x7574) != 0) {
         return 0;
       }
       errorCode = 0x500;
-      goto LAB_000f4a94;
+      goto storeGlError;
     }
-LAB_000f4a24:
+setBlockSizeShift4:
     blockSizeShift = 4;
   }
   if (border == 0) {
@@ -1007,7 +1007,7 @@ LAB_000f4a24:
     }
     errorCode = 0x502;
   }
-LAB_000f4a94:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = errorCode;
   return 0;
 }
@@ -1035,7 +1035,7 @@ int _gleCheckTexImage1DArgs(glContext, target, level, internalformat, width, bor
       return 0;
     }
     errorCode = 0x500;
-    goto LAB_000f4b68;
+    goto storeGlError;
   }
   if (((*(uint *)(glContext + 0x3410) & 1) != 0) && (*(short *)(glContext + 13000) == -0x7fea)) {
     width = (width - *(int *)(glContext + 0x32d0)) + 1;
@@ -1047,7 +1047,7 @@ int _gleCheckTexImage1DArgs(glContext, target, level, internalformat, width, bor
     }
     else {
       rendererInfo = *(int *)(glContext + 0x468c);
-      if ((*(uint *)(rendererInfo + 0x124) & 0x80000) == 0) goto LAB_000f4b58;
+      if ((*(uint *)(rendererInfo + 0x124) & 0x80000) == 0) goto returnIfErrorPending;
     }
     if ((int)innerWidth <= (int)(uint)*(ushort *)(rendererInfo + 0xbc)) {
       imageCheckResult = _gleCheckTexImageArgs(glContext,level,format,type,internalformat,border,1,1);
@@ -1057,12 +1057,12 @@ int _gleCheckTexImage1DArgs(glContext, target, level, internalformat, width, bor
       return 0;
     }
   }
-LAB_000f4b58:
+returnIfErrorPending:
   if (*(int *)(glContext + 0x7574) != 0) {
     return 0;
   }
   errorCode = 0x501;
-LAB_000f4b68:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = errorCode;
   return 0;
 }
@@ -1087,7 +1087,7 @@ int _gleCheckCopyTexImage1DArgs(glContext, target, level, internalformat, width,
       return 0;
     }
     errorCode = 0x500;
-    goto LAB_000f4c7c;
+    goto storeGlError;
   }
   if (((*(uint *)(glContext + 0x3410) & 1) != 0) && (*(short *)(glContext + 13000) == -0x7fea)) {
     width = (width - *(int *)(glContext + 0x32d0)) + 1;
@@ -1099,7 +1099,7 @@ int _gleCheckCopyTexImage1DArgs(glContext, target, level, internalformat, width,
     }
     else {
       rendererInfoThenArgsCheckResult = *(int *)(glContext + 0x468c);
-      if ((*(uint *)(rendererInfoThenArgsCheckResult + 0x124) & 0x80000) == 0) goto LAB_000f4c6c;
+      if ((*(uint *)(rendererInfoThenArgsCheckResult + 0x124) & 0x80000) == 0) goto returnIfErrorPending;
     }
     if ((int)innerWidth <= (int)(uint)*(ushort *)(rendererInfoThenArgsCheckResult + 0xbc)) {
       rendererInfoThenArgsCheckResult = _gleCheckCopyTexImageArgs(glContext,level,internalformat,border,1,1);
@@ -1109,12 +1109,12 @@ int _gleCheckCopyTexImage1DArgs(glContext, target, level, internalformat, width,
       return 0;
     }
   }
-LAB_000f4c6c:
+returnIfErrorPending:
   if (*(int *)(glContext + 0x7574) != 0) {
     return 0;
   }
   errorCode = 0x501;
-LAB_000f4c7c:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = errorCode;
   return 0;
 }
@@ -1238,7 +1238,7 @@ int _gleCheckCompressedTexImage2DArgs(glContext, target, level, internalformat, 
       return 0;
     }
     errorCode = 0x500;
-    goto LAB_000f4f94;
+    goto storeGlError;
   }
   innerHeight = height + border * -2;
   innerWidth = width + border * -2;
@@ -1247,9 +1247,9 @@ int _gleCheckCompressedTexImage2DArgs(glContext, target, level, internalformat, 
     if (((-1 < (int)innerWidth) &&
         (maxTextureSize = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xc0), (int)innerWidth <= (int)maxTextureSize)) &&
        (-1 < (int)innerHeight)) {
-LAB_000f4f80:
+checkInnerHeightLimit:
       if ((int)innerHeight <= (int)maxTextureSize) {
-LAB_000f4fa0:
+validateCompressedArgs:
         argsValid = ((int (*)())_gleCheckCompressedTexImageArgs)(glContext,level,internalformat,border,innerWidth,innerHeight,1,imageSize);
         if (argsValid != 0) {
           return texture;
@@ -1260,23 +1260,23 @@ LAB_000f4fa0:
   }
   else {
     if (textureKind < 3) {
-      if ((*(ushort *)(texture + 0x24) & 0xf) != 0) goto LAB_000f4fa0;
+      if ((*(ushort *)(texture + 0x24) & 0xf) != 0) goto validateCompressedArgs;
       if ((innerWidth != innerHeight) ||
          ((int)(uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xc2) < (int)innerHeight))
-      goto LAB_000f4f84;
+      goto returnIfErrorPendingTexture;
     }
-    else if (textureKind != 3) goto LAB_000f4fa0;
+    else if (textureKind != 3) goto validateCompressedArgs;
     if (((-1 < (int)innerWidth) &&
         ((((innerWidth & innerWidth - 1) == 0 &&
           (maxTextureSize = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xbc), (int)innerWidth <= (int)maxTextureSize))
-         && (-1 < (int)innerHeight)))) && ((innerHeight & innerHeight - 1) == 0)) goto LAB_000f4f80;
+         && (-1 < (int)innerHeight)))) && ((innerHeight & innerHeight - 1) == 0)) goto checkInnerHeightLimit;
   }
-LAB_000f4f84:
+returnIfErrorPendingTexture:
   if (*(int *)(glContext + 0x7574) != 0) {
     return 0;
   }
   errorCode = 0x501;
-LAB_000f4f94:
+storeGlError:
   *(undefined4 *)(glContext + 0x7574) = errorCode;
   return 0;
 }
@@ -1479,7 +1479,7 @@ int _gleCheckCopyTexSubImage2DArgs(glContext, target, level, xoffset, yoffset, w
       return 0;
     }
     errorCode = 0x500;
-LAB_000f549c:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = errorCode;
     return 0;
   }
@@ -1506,22 +1506,22 @@ LAB_000f549c:
       return 0;
     }
     errorCode = 0x502;
-    goto LAB_000f549c;
+    goto storeGlError;
   }
   if ((*(uint *)(glContext + 0x3410) & 2) == 0) {
     if (((*(uint *)(glContext + 0x3410) & 4) == 0) || (*(short *)(glContext + 0x3348) != -0x7fea))
-    goto LAB_000f550c;
+    goto checkTexSubImageXRange;
     readBufferExtentY = *(int *)(glContext + 0x3354);
     readBufferExtentX = *(int *)(glContext + 0x3350);
   }
   else {
-    if (*(short *)(glContext + 0x3308) != -0x7fea) goto LAB_000f550c;
+    if (*(short *)(glContext + 0x3308) != -0x7fea) goto checkTexSubImageXRange;
     readBufferExtentY = *(int *)(glContext + 0x3314);
     readBufferExtentX = *(int *)(glContext + 0x3310);
   }
   width = (width - readBufferExtentX) + 1;
   height = (height - readBufferExtentY) + 1;
-LAB_000f550c:
+checkTexSubImageXRange:
   xRangeValid = _gleCheckTexSubImageRange(glContext,levelImageThenYRangeValid,xoffset,width,(uint)*(ushort *)(levelImageThenYRangeValid + 4));
   if (xRangeValid == 0) {
     return 0;

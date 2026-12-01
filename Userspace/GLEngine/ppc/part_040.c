@@ -606,13 +606,13 @@ uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     startClipWThenOutClipXThenNdcX = endClipZThenIntersectionT * (endClipX - startClipXThenIntersectionTThenNegW) + startClipXThenIntersectionTThenNegW;
     clipYThenNdcY = endClipZThenIntersectionT * (endClipYThenIntersectionT - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000ba7a0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     startClipXThenIntersectionTThenNegW = -endClipWThenOutClipWThenInverseW;
     if (clipYThenNdcY < startClipXThenIntersectionTThenNegW) {
       clipOutcode = 4;
     }
     else {
-      if (!(endClipWThenOutClipWThenInverseW <= clipYThenNdcY)) goto LAB_000ba700;
+      if (!(endClipWThenOutClipWThenInverseW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -633,7 +633,7 @@ uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = startClipXThenIntersectionTThenNegW * (endClipYThenIntersectionT - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = startClipXThenIntersectionTThenNegW * (endClipZThenIntersectionT - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000ba7a0;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       endClipYThenIntersectionT = (startClipWThenOutClipXThenNdcX + clipYThenNdcY) / ((startClipWThenOutClipXThenNdcX + clipYThenNdcY) - (endClipWThenOutClipWThenInverseW + endClipYThenIntersectionT));
@@ -650,19 +650,19 @@ uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     startClipWThenOutClipXThenNdcX = endClipYThenIntersectionT * (endClipX - startClipXThenIntersectionTThenNegW) + startClipXThenIntersectionTThenNegW;
     clipZThenNdcZ = endClipYThenIntersectionT * (endClipZThenIntersectionT - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000ba7a0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     startClipXThenIntersectionTThenNegW = -endClipWThenOutClipWThenInverseW;
-LAB_000ba700:
+testXBelowNegW:
     if (startClipWThenOutClipXThenNdcX < startClipXThenIntersectionTThenNegW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(endClipWThenOutClipWThenInverseW <= startClipWThenOutClipXThenNdcX)) goto LAB_000ba7a0;
+      if (!(endClipWThenOutClipWThenInverseW <= startClipWThenOutClipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000ba7a0:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = startClipWThenOutClipXThenNdcX;
@@ -750,13 +750,13 @@ uint _gleInterpolClipNO0010(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000baa7c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000ba9dc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -777,7 +777,7 @@ uint _gleInterpolClipNO0010(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000baa7c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -794,19 +794,19 @@ uint _gleInterpolClipNO0010(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000baa7c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000ba9dc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000baa7c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000baa7c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -903,13 +903,13 @@ uint _gleInterpolClipNO0100(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bad6c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000baccc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -930,7 +930,7 @@ uint _gleInterpolClipNO0100(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bad6c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -947,19 +947,19 @@ uint _gleInterpolClipNO0100(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bad6c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000baccc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bad6c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bad6c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1079,13 +1079,13 @@ uint _gleInterpolClipNO0100w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bb0d0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bb030;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1106,7 +1106,7 @@ uint _gleInterpolClipNO0100w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bb0d0;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -1123,19 +1123,19 @@ uint _gleInterpolClipNO0100w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bb0d0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bb030:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bb0d0;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bb0d0:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1242,13 +1242,13 @@ uint _gleInterpolClipNO0110(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bb3fc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bb35c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1269,7 +1269,7 @@ uint _gleInterpolClipNO0110(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bb3fc;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -1286,19 +1286,19 @@ uint _gleInterpolClipNO0110(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bb3fc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bb35c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bb3fc;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bb3fc:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1420,13 +1420,13 @@ uint _gleInterpolClipNO0110w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bb774;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bb6d4;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1447,7 +1447,7 @@ uint _gleInterpolClipNO0110w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bb774;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -1464,19 +1464,19 @@ uint _gleInterpolClipNO0110w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bb774;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bb6d4:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bb774;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bb774:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1587,13 +1587,13 @@ uint _gleInterpolClipNO0200(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bbab4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bba14;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1614,7 +1614,7 @@ uint _gleInterpolClipNO0200(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bbab4;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -1631,19 +1631,19 @@ uint _gleInterpolClipNO0200(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bbab4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bba14:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bbab4;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bbab4:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1780,13 +1780,13 @@ uint _gleInterpolClipNO0200w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bbe50;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bbdb0;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1807,7 +1807,7 @@ uint _gleInterpolClipNO0200w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bbe50;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -1824,19 +1824,19 @@ uint _gleInterpolClipNO0200w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bbe50;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bbdb0:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bbe50;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bbe50:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -1961,13 +1961,13 @@ uint _gleInterpolClipNO0210(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bc1b4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bc114;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -1988,7 +1988,7 @@ uint _gleInterpolClipNO0210(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bc1b4;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -2005,19 +2005,19 @@ uint _gleInterpolClipNO0210(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bc1b4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bc114:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bc1b4;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bc1b4:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2155,13 +2155,13 @@ uint _gleInterpolClipNO0210w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bc564;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bc4c4;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2182,7 +2182,7 @@ uint _gleInterpolClipNO0210w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bc564;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -2199,19 +2199,19 @@ uint _gleInterpolClipNO0210w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bc564;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bc4c4:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bc564;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bc564:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2329,13 +2329,13 @@ uint _gleInterpolClipNO1000(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bc8dc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bc83c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2356,7 +2356,7 @@ uint _gleInterpolClipNO1000(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bc8dc;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -2373,19 +2373,19 @@ uint _gleInterpolClipNO1000(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bc8dc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bc83c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bc8dc;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bc8dc:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2480,13 +2480,13 @@ uint _gleInterpolClipNO1001(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bcbc0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bcb20;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2507,7 +2507,7 @@ uint _gleInterpolClipNO1001(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bcbc0;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -2524,19 +2524,19 @@ uint _gleInterpolClipNO1001(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bcbc0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bcb20:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bcbc0;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bcbc0:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2639,13 +2639,13 @@ uint _gleInterpolClipNO1010(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bcef8;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bce58;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2666,7 +2666,7 @@ uint _gleInterpolClipNO1010(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bcef8;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -2683,19 +2683,19 @@ uint _gleInterpolClipNO1010(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bcef8;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bce58:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bcef8;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bcef8:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2796,13 +2796,13 @@ uint _gleInterpolClipNO1011(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bd1f0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bd150;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2823,7 +2823,7 @@ uint _gleInterpolClipNO1011(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bd1f0;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -2840,19 +2840,19 @@ uint _gleInterpolClipNO1011(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bd1f0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bd150:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bd1f0;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bd1f0:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -2965,13 +2965,13 @@ uint _gleInterpolClipNO1100(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bd53c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bd49c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -2992,7 +2992,7 @@ uint _gleInterpolClipNO1100(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bd53c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -3009,19 +3009,19 @@ uint _gleInterpolClipNO1100(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bd53c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bd49c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bd53c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bd53c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -3145,13 +3145,13 @@ uint _gleInterpolClipNO1100w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bd8a8;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bd808;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -3172,7 +3172,7 @@ uint _gleInterpolClipNO1100w(int glContext,int startVertex,int endVertex,float *
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bd8a8;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -3189,19 +3189,19 @@ uint _gleInterpolClipNO1100w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bd8a8;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bd808:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bd8a8;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bd8a8:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -3318,13 +3318,13 @@ uint _gleInterpolClipNO1101(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bdbdc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bdb3c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -3345,7 +3345,7 @@ uint _gleInterpolClipNO1101(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bdbdc;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -3362,19 +3362,19 @@ uint _gleInterpolClipNO1101(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bdbdc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bdb3c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bdbdc;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bdbdc:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -3511,13 +3511,13 @@ uint _gleInterpolClipNO1101w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bdf9c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bdefc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -3538,7 +3538,7 @@ uint _gleInterpolClipNO1101w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bdf9c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -3555,19 +3555,19 @@ uint _gleInterpolClipNO1101w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bdf9c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bdefc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bdf9c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bdf9c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -3689,13 +3689,13 @@ uint _gleInterpolClipNO1110(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000be324;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000be284;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -3716,7 +3716,7 @@ uint _gleInterpolClipNO1110(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000be324;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -3733,19 +3733,19 @@ uint _gleInterpolClipNO1110(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000be324;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000be284:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000be324;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000be324:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -3875,13 +3875,13 @@ uint _gleInterpolClipNO1110w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000be6a4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000be604;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -3902,7 +3902,7 @@ uint _gleInterpolClipNO1110w(int glContext,int startVertex,int endVertex,float *
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000be6a4;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -3919,19 +3919,19 @@ uint _gleInterpolClipNO1110w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000be6a4;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000be604:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000be6a4;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000be6a4:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -4053,13 +4053,13 @@ uint _gleInterpolClipNO1111(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000be9ec;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000be94c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -4080,7 +4080,7 @@ uint _gleInterpolClipNO1111(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000be9ec;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -4097,19 +4097,19 @@ uint _gleInterpolClipNO1111(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000be9ec;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000be94c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000be9ec;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000be9ec:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -4248,13 +4248,13 @@ uint _gleInterpolClipNO1111w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bedc0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bed20;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -4275,7 +4275,7 @@ uint _gleInterpolClipNO1111w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bedc0;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -4292,19 +4292,19 @@ uint _gleInterpolClipNO1111w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bedc0;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bed20:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bedc0;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bedc0:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -4429,13 +4429,13 @@ uint _gleInterpolClipNO1200(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bf15c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bf0bc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -4456,7 +4456,7 @@ uint _gleInterpolClipNO1200(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bf15c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -4473,19 +4473,19 @@ uint _gleInterpolClipNO1200(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bf15c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bf0bc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bf15c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bf15c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -4627,13 +4627,13 @@ uint _gleInterpolClipNO1200w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bf500;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bf460;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -4654,7 +4654,7 @@ uint _gleInterpolClipNO1200w(int glContext,int startVertex,int endVertex,float *
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bf500;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -4671,19 +4671,19 @@ uint _gleInterpolClipNO1200w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bf500;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bf460:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bf500;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bf500:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -4816,13 +4816,13 @@ uint _gleInterpolClipNO1201(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bf86c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bf7cc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -4843,7 +4843,7 @@ uint _gleInterpolClipNO1201(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bf86c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -4860,19 +4860,19 @@ uint _gleInterpolClipNO1201(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bf86c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bf7cc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bf86c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bf86c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -5026,13 +5026,13 @@ uint _gleInterpolClipNO1201w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000bfc64;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bfbc4;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -5053,7 +5053,7 @@ uint _gleInterpolClipNO1201w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000bfc64;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -5070,19 +5070,19 @@ uint _gleInterpolClipNO1201w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000bfc64;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bfbc4:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000bfc64;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000bfc64:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -5223,13 +5223,13 @@ uint _gleInterpolClipNO1210(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c0024;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000bff84;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -5250,7 +5250,7 @@ uint _gleInterpolClipNO1210(int glContext,int startVertex,int endVertex,float *o
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c0024;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -5267,19 +5267,19 @@ uint _gleInterpolClipNO1210(int glContext,int startVertex,int endVertex,float *o
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c0024;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000bff84:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c0024;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c0024:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -5427,13 +5427,13 @@ uint _gleInterpolClipNO1210w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c03dc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c033c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -5454,7 +5454,7 @@ uint _gleInterpolClipNO1210w(int glContext,int startVertex,int endVertex,float *
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c03dc;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -5471,19 +5471,19 @@ uint _gleInterpolClipNO1210w(int glContext,int startVertex,int endVertex,float *
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c03dc;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c033c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c03dc;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c03dc:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x7c);
   startFlagByte7e = *(byte *)(startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -5620,13 +5620,13 @@ uint _gleInterpolClipNO1211(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c075c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c06bc;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -5647,7 +5647,7 @@ uint _gleInterpolClipNO1211(int glContext,float *startVertex,int endVertex,float
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c075c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -5664,19 +5664,19 @@ uint _gleInterpolClipNO1211(int glContext,float *startVertex,int endVertex,float
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c075c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c06bc:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c075c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c075c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -5831,13 +5831,13 @@ uint _gleInterpolClipNO1211w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c0b68;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c0ac8;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -5858,7 +5858,7 @@ uint _gleInterpolClipNO1211w(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c0b68;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -5875,19 +5875,19 @@ uint _gleInterpolClipNO1211w(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c0b68;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c0ac8:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c0b68;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c0b68:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -6024,13 +6024,13 @@ uint _gleInterpolClipAllFlat(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c0f3c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c0e9c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -6051,7 +6051,7 @@ uint _gleInterpolClipAllFlat(int glContext,float *startVertex,int endVertex,floa
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c0f3c;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -6068,19 +6068,19 @@ uint _gleInterpolClipAllFlat(int glContext,float *startVertex,int endVertex,floa
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c0f3c;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c0e9c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c0f3c;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c0f3c:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -6225,13 +6225,13 @@ uint _gleInterpolClipAllFlatw(int glContext,float *startVertex,int endVertex,flo
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c1310;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c1270;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -6252,7 +6252,7 @@ uint _gleInterpolClipAllFlatw(int glContext,float *startVertex,int endVertex,flo
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c1310;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -6269,19 +6269,19 @@ uint _gleInterpolClipAllFlatw(int glContext,float *startVertex,int endVertex,flo
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c1310;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c1270:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c1310;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c1310:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -6436,13 +6436,13 @@ uint _gleInterpolClipAllSmooth(int glContext,float *startVertex,int endVertex,fl
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c16ac;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c160c;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -6463,7 +6463,7 @@ uint _gleInterpolClipAllSmooth(int glContext,float *startVertex,int endVertex,fl
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c16ac;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW2 + endClipY));
@@ -6480,19 +6480,19 @@ uint _gleInterpolClipAllSmooth(int glContext,float *startVertex,int endVertex,fl
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c16ac;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c160c:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c16ac;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c16ac:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -6687,13 +6687,13 @@ uint _gleInterpolClipAllSmoothw(int glContext,float *startVertex,int endVertex,f
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
-    if (!insideFrustum) goto LAB_000c1b58;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
     if (clipYThenNdcY < negClipW) {
       clipOutcode = 4;
     }
     else {
-      if (!(clipWThenInvW <= clipYThenNdcY)) goto LAB_000c1ab8;
+      if (!(clipWThenInvW <= clipYThenNdcY)) goto testXBelowNegW;
       clipOutcode = 8;
     }
   }
@@ -6714,7 +6714,7 @@ uint _gleInterpolClipAllSmoothw(int glContext,float *startVertex,int endVertex,f
       insideFrustum = clipOutcode == 0;
       clipYThenNdcY = edgeT * (endClipY - clipYThenNdcY) + clipYThenNdcY;
       clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-      goto LAB_000c1b58;
+      goto interpolateVertexAttributes;
     }
     if (clipPlane == 4) {
       edgeT = (clipWThenInvW + clipYThenNdcY) / ((clipWThenInvW + clipYThenNdcY) - (endClipW + endClipY));
@@ -6731,19 +6731,19 @@ uint _gleInterpolClipAllSmoothw(int glContext,float *startVertex,int endVertex,f
     insideFrustum = clipOutcode == 0;
     clipXThenNdcX = edgeT * (endClipX - clipXThenNdcX) + clipXThenNdcX;
     clipZThenNdcZ = edgeT * (endClipZ - clipZThenNdcZ) + clipZThenNdcZ;
-    if (!insideFrustum) goto LAB_000c1b58;
+    if (!insideFrustum) goto interpolateVertexAttributes;
     negClipW = -clipWThenInvW;
-LAB_000c1ab8:
+testXBelowNegW:
     if (clipXThenNdcX < negClipW) {
       clipOutcode = 0x10;
     }
     else {
-      if (!(clipWThenInvW <= clipXThenNdcX)) goto LAB_000c1b58;
+      if (!(clipWThenInvW <= clipXThenNdcX)) goto interpolateVertexAttributes;
       clipOutcode = 0x20;
     }
   }
   insideFrustum = clipOutcode == 0;
-LAB_000c1b58:
+interpolateVertexAttributes:
   startFlagByte7c = *(byte *)(startVertex + 0x1f);
   startFlagByte7e = *(byte *)((int)startVertex + 0x7e);
   outVertex[4] = clipXThenNdcX;
@@ -7101,12 +7101,12 @@ int _gleBuildInterpFunc(glContext, interpFeatureBits)
     codeChunk = &_gleVASingleFlushDataRTC_10b2f0;
   }
   else {
-    if (flushDataMode != '\x02') goto LAB_000c23b8;
+    if (flushDataMode != '\x02') goto emitEpilogChunk;
     codeChunk = &_gleVADoubleFlushDataRTC_10b318;
   }
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c20b0)(codeChunk,emitCursorThenFunctionWordCount);
   emitCursorThenFunctionWordCount = emitCursorThenFunctionWordCount + chunkWordCount * 4;
-LAB_000c23b8:
+emitEpilogChunk:
   if (noByteSwap) {
     codeChunk = &_gleVAEpilogRTC_10b348;
   }
@@ -7201,13 +7201,13 @@ int _gleBuildCompileFuncTCLNO(glContext, compileKey)
   chunkWordCountThenCodeCursor = cacheElem + 0x20 + chunkWordCountThenCodeCursor * 4;
   if (singleFlush) {
     codeChunk = &_gleVASingleFlushSetupRTC;
-LAB_000c2584:
+appendFlushSetupChunk:
     chunkWordCount3 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount3 * 4;
   }
   else if (flushUnitCount == 2) {
     codeChunk = &_gleVADoubleFlushSetupRTC;
-    goto LAB_000c2584;
+    goto appendFlushSetupChunk;
   }
   if ((compileKey >> 0x10 & 0x21) == 0x21) {
     chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_vertex_load_array)[compileKey >> 0xc & 0xf],chunkWordCountThenCodeCursor);
@@ -7217,7 +7217,7 @@ LAB_000c2584:
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
       if (byteSwapFlag != 0) {
         codeChunk = &_gleVASwapStoreVertXYZWRTC;
-        goto LAB_000c2674;
+        goto appendStoreVertexChunk;
       }
     }
     else {
@@ -7225,7 +7225,7 @@ LAB_000c2584:
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
       if (byteSwapFlag != 0) {
         codeChunk = &_gleVASwapStoreVertXYZRTC;
-        goto LAB_000c2674;
+        goto appendStoreVertexChunk;
       }
     }
   }
@@ -7246,7 +7246,7 @@ LAB_000c2584:
     else {
       codeChunk = &_gleVASwapCopyVertXYZRTC;
     }
-LAB_000c2674:
+appendStoreVertexChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount * 4;
   }
@@ -7261,14 +7261,14 @@ LAB_000c2674:
     else {
       codeChunk = &_gleVAColorFuncCopy16;
     }
-LAB_000c2734:
+appendColorLoadChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   else if (colorFieldBits < 0x21) {
     if (colorFieldBits == 1) {
       codeChunk = &_gleVAColorFuncCurrent;
-LAB_000c26ec:
+appendColorFuncChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (noWComponent) {
@@ -7285,12 +7285,12 @@ LAB_000c26ec:
       else {
         codeChunk = &_gleVASwapColor16;
       }
-      goto LAB_000c2734;
+      goto appendColorLoadChunk;
     }
   }
   else if (colorFieldBits == 0x21) {
     codeChunk = *(undefined **)((int)&_color_func_array + (compileKey >> 6 & 0x3c));
-    goto LAB_000c26ec;
+    goto appendColorFuncChunk;
   }
   tex0FieldBits = compileKey >> 0x13 & 0x21;
   if (tex0FieldBits == 0x20) {
@@ -7301,12 +7301,12 @@ LAB_000c26ec:
     else {
       codeChunk = &_gleVATex0FuncCopySTQ20;
     }
-    goto LAB_000c280c;
+    goto appendTex0StoreChunk;
   }
   if (tex0FieldBits < 0x21) {
     if (tex0FieldBits == 1) {
       codeChunk = &_gleVATex0LoadCurrent;
-LAB_000c27ac:
+appendTex0FuncChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (noWComponent) {
@@ -7314,7 +7314,7 @@ LAB_000c27ac:
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
         if (!noByteSwap) {
           codeChunk = &_gleVASwapTex0ST16;
-          goto LAB_000c280c;
+          goto appendTex0StoreChunk;
         }
       }
       else {
@@ -7322,7 +7322,7 @@ LAB_000c27ac:
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
         if (!noByteSwap) {
           codeChunk = &_gleVASwapTex0STQ20;
-LAB_000c280c:
+appendTex0StoreChunk:
           chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
           chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
         }
@@ -7331,7 +7331,7 @@ LAB_000c280c:
   }
   else if (tex0FieldBits == 0x21) {
     codeChunk = *(undefined **)((int)&_tex0_func_array + (compileKey >> 2 & 0x3c));
-    goto LAB_000c27ac;
+    goto appendTex0FuncChunk;
   }
   tex1FieldBits = compileKey >> 0x14 & 0x21;
   if (tex1FieldBits == 0x20) {
@@ -7342,7 +7342,7 @@ LAB_000c280c:
     else {
       codeChunk = &_gleVATex1FuncCopySTQ32;
     }
-LAB_000c291c:
+appendTex1StoreChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -7350,39 +7350,39 @@ LAB_000c291c:
     if (tex1FieldBits == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATex1LoadCurrent,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (!noWComponent) goto LAB_000c28d0;
-LAB_000c28f8:
+      if (!noWComponent) goto appendStoreTex1STQ;
+appendStoreTex1ST:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex1ST24,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (!noByteSwap) {
         codeChunk = &_gleVASwapTex1ST24;
-        goto LAB_000c291c;
+        goto appendTex1StoreChunk;
       }
     }
   }
   else if (tex1FieldBits == 0x21) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex1_func_array)[compileKey & 0xf],chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-    if (noWComponent) goto LAB_000c28f8;
+    if (noWComponent) goto appendStoreTex1ST;
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_tex1_tcl_array + (compileKey & 0xc)),chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c28d0:
+appendStoreTex1STQ:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAStoreTex1STQ32,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if (!noByteSwap) {
       codeChunk = &_gleVASwapTex1STQ32;
-      goto LAB_000c291c;
+      goto appendTex1StoreChunk;
     }
   }
   if (singleFlush) {
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
-LAB_000c2950:
+appendFlushDataChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   else if (flushUnitCount == 2) {
     codeChunk = &_gleVADoubleFlushDataRTC_10c070;
-    goto LAB_000c2950;
+    goto appendFlushDataChunk;
   }
   if (usesCopyFuncs) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAIncOldDataRTC,chunkWordCountThenCodeCursor2);
@@ -7395,14 +7395,14 @@ LAB_000c2950:
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
   }
   else {
-    if (flushUnitCount != 2) goto LAB_000c29e8;
+    if (flushUnitCount != 2) goto appendEpilogNoTrans;
     codeChunk = &_gleVADoubleCompleteDataRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVACompleteFlushDataRTC_10c098,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c29e8:
+appendEpilogNoTrans:
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAEpilogNoTransRTC,chunkWordCountThenCodeCursor2);
   loopBranchWord = ((int (*)())_gleRTCBuildABranch_c244c)(*loopEndSlot,chunkWordCountThenCodeCursor - (int)loopEndSlot >> 2);
   *loopEndSlot = loopBranchWord;
@@ -7473,13 +7473,13 @@ int _gleBuildCompileFuncNO(glContext, funcKey)
   chunkWordCountThenCodeCursor = funcCacheElem + 0x20 + chunkWordCountThenCodeCursor * 4;
   if (singleFlushSetup) {
     codeChunk = &_gleVASingleFlushSetupRTC;
-LAB_000c2b8c:
+appendFlushSetupChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
   }
   else if (flushSetupKind == '\x02') {
     codeChunk = &_gleVADoubleFlushSetupRTC;
-    goto LAB_000c2b8c;
+    goto appendFlushSetupChunk;
   }
   if ((vertexFieldBits & 0x21) == 0x21) {
     chunkWordCountThenCodeCursor2 = ((int (*)())_gleRTCAddAChunk_c2458)(*(undefined4 *)((int)&_vertex_func_array + (funcKey >> 10 & 0x3c)),chunkWordCountThenCodeCursor);
@@ -7494,7 +7494,7 @@ LAB_000c2b8c:
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if (byteSwapFlag != 0) {
       codeChunk = &_gleVASwapStoreVertXYZWRTC;
-      goto LAB_000c2c2c;
+      goto appendStoreVertexChunk;
     }
   }
   else {
@@ -7506,7 +7506,7 @@ LAB_000c2b8c:
     else {
       codeChunk = &_gleVASwapCopyVertXYZWRTC;
     }
-LAB_000c2c2c:
+appendStoreVertexChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -7515,14 +7515,14 @@ LAB_000c2c2c:
   if (colorFieldBits == 0x20) {
     codeChunk = &_gleVAColorFuncCopy16;
     usesCopyFuncs = true;
-LAB_000c2cc4:
+appendColorChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   else if (colorFieldBits < 0x21) {
     if (colorFieldBits == 1) {
       codeChunk = &_gleVAColorFuncCurrent;
-LAB_000c2c98:
+appendColorFuncChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (noByteSwap) {
@@ -7531,18 +7531,18 @@ LAB_000c2c98:
       else {
         codeChunk = &_gleVASwapColor16;
       }
-      goto LAB_000c2cc4;
+      goto appendColorChunk;
     }
   }
   else if (colorFieldBits == 0x21) {
     codeChunk = *(undefined **)((int)&_color_func_array + (funcKey >> 6 & 0x3c));
-    goto LAB_000c2c98;
+    goto appendColorFuncChunk;
   }
   tex0FieldBits = funcKey >> 0x13 & 0x21;
   if (tex0FieldBits == 0x20) {
     codeChunk = &_gleVATex0FuncCopyST;
     usesCopyFuncs = true;
-LAB_000c2e14:
+appendTex0Chunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -7557,9 +7557,9 @@ LAB_000c2e14:
       if (!noByteSwap) {
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVASwapTex0ST,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c2e08:
+selectTex0SwapQ:
         codeChunk = &_gleVASwapTex0Q;
-        goto LAB_000c2e14;
+        goto appendTex0Chunk;
       }
     }
   }
@@ -7580,14 +7580,14 @@ LAB_000c2e08:
     if (!noByteSwap) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVASwapTex0ST,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-      if (tex0FuncIndex >= 0xc) goto LAB_000c2e08;
+      if (tex0FuncIndex >= 0xc) goto selectTex0SwapQ;
     }
   }
   tex1FieldBits = funcKey >> 0x14 & 0x21;
   if (tex1FieldBits == 0x20) {
     codeChunk = &_gleVATex1FuncCopySTQ;
     usesCopyFuncs = true;
-LAB_000c2ef0:
+appendTex1Chunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -7595,7 +7595,7 @@ LAB_000c2ef0:
     if (tex1FieldBits == 1) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVATex1LoadCurrent,chunkWordCountThenCodeCursor2);
       codeChunk = &_gleVATexWDivideSTQ;
-LAB_000c2eb8:
+appendTexWDivideChunk:
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
@@ -7603,24 +7603,24 @@ LAB_000c2eb8:
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (!noByteSwap) {
         codeChunk = &_gleVASwapTex1STQ;
-        goto LAB_000c2ef0;
+        goto appendTex1Chunk;
       }
     }
   }
   else if (tex1FieldBits == 0x21) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)((&_tex1_func_array)[funcKey & 0xf],chunkWordCountThenCodeCursor2);
     codeChunk = *(undefined **)((int)&_tex1_divide_array + (funcKey & 0xc));
-    goto LAB_000c2eb8;
+    goto appendTexWDivideChunk;
   }
   if (singleFlushSetup) {
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
-LAB_000c2f20:
+appendFlushDataChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   else if (flushSetupKind == '\x02') {
     codeChunk = &_gleVADoubleFlushDataRTC_10c070;
-    goto LAB_000c2f20;
+    goto appendFlushDataChunk;
   }
   if (usesCopyFuncs) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVAIncOldDataRTC,chunkWordCountThenCodeCursor2);
@@ -7633,14 +7633,14 @@ LAB_000c2f20:
     codeChunk = &_gleVASingleFlushDataRTC_10c068;
   }
   else {
-    if (flushSetupKind != '\x02') goto LAB_000c2fb8;
+    if (flushSetupKind != '\x02') goto selectEpilogChunk;
     codeChunk = &_gleVADoubleCompleteDataRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(codeChunk,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c2458)(&_gleVACompleteFlushDataRTC_10c098,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c2fb8:
+selectEpilogChunk:
   if ((vertexFieldBits & 0x21) == 0x21) {
     codeChunk = &_gleVAEpilogRTC_10bd34;
   }
@@ -7770,12 +7770,12 @@ int _gleBuildCompileFuncTCLAV(glContext, compileFuncKey)
     if (positionIsXYZ) {
       if (positionArrayType < 4) {
         codeChunk = &_gleVAVertFillZAV;
-        goto LAB_000c3264;
+        goto appendVertFillChunk;
       }
     }
     else {
       codeChunk = *(undefined **)((int)&_vertex_fill_array_av + (compileFuncKey >> 0xc & 0xc));
-LAB_000c3264:
+appendVertFillChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     }
@@ -7789,13 +7789,13 @@ LAB_000c3264:
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     if (!vertexDataNotSwapped) {
       codeChunk = &_gleVASwapVertAVRTC;
-      goto LAB_000c32cc;
+      goto appendSwapVertChunk;
     }
   }
   else {
     codeChunk = &_gleVALoadOldVertAVRTC;
     needsOldDataIncrement = true;
-LAB_000c32cc:
+appendSwapVertChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
   }
@@ -7820,7 +7820,7 @@ LAB_000c32cc:
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
       colorStoreChunk = &_gleVAStoreColorInt16AV;
     }
-LAB_000c342c:
+appendColorStoreChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(colorStoreChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
   }
@@ -7842,7 +7842,7 @@ LAB_000c342c:
       else {
         colorStoreChunk = &_gleVASwapStoreColor16AV;
       }
-      goto LAB_000c342c;
+      goto appendColorStoreChunk;
     }
   }
   else if (colorSourceKind == 0x21) {
@@ -7864,7 +7864,7 @@ LAB_000c342c:
       colorStoreFuncTable = &_color_func_swap_store_16av;
     }
     colorStoreChunk = *(undefined **)(colorFuncOffset + (int)colorStoreFuncTable);
-    goto LAB_000c342c;
+    goto appendColorStoreChunk;
   }
   tex0SourceKind = compileFuncKey >> 0x13 & 0x21;
   if (tex0SourceKind == 0x20) {
@@ -7878,7 +7878,7 @@ LAB_000c342c:
     else {
       codeChunk = &_gleVATex0FuncCopySTQ20AV;
     }
-LAB_000c3584:
+appendTex0StoreChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
   }
@@ -7890,15 +7890,15 @@ LAB_000c3584:
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor);
         chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
       }
-      if (texCoordHasRQ) goto LAB_000c3560;
-LAB_000c356c:
+      if (texCoordHasRQ) goto selectTex0STRQ20;
+selectTex0StoreNoRQ:
       if (positionIsXYZ) {
         codeChunk = &_gleVAStoreTex0ST16AV;
       }
       else {
         codeChunk = &_gleVAStoreTex0STQ20AV;
       }
-      goto LAB_000c3584;
+      goto appendTex0StoreChunk;
     }
   }
   else if (tex0SourceKind == 0x21) {
@@ -7906,29 +7906,29 @@ LAB_000c356c:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)((&_tex0_func_array_av)[tex0ArrayType],chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     if (!texCoordHasRQ) {
-      if (!positionIsXYZ) goto LAB_000c34ac;
+      if (!positionIsXYZ) goto selectTex0QToOne;
     }
     else {
       if (tex0ArrayType < 8) {
         codeChunk = &_gleVATexSetRTo0AndQTo1AV;
       }
       else {
-LAB_000c34ac:
-        if (0xb < tex0ArrayType) goto LAB_000c34cc;
+selectTex0QToOne:
+        if (0xb < tex0ArrayType) goto appendTex0SwapIfNeeded;
         codeChunk = &_gleVATexSetQTo1AV;
       }
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     }
-LAB_000c34cc:
+appendTex0SwapIfNeeded:
     if (!vertexDataNotSwapped) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     }
-    if (!texCoordHasRQ) goto LAB_000c356c;
-LAB_000c3560:
+    if (!texCoordHasRQ) goto selectTex0StoreNoRQ;
+selectTex0STRQ20:
     codeChunk = &_gleVAStoreTex0STRQ20AV;
-    goto LAB_000c3584;
+    goto appendTex0StoreChunk;
   }
   tex1SourceKind = compileFuncKey >> 0x14 & 0x21;
   if (tex1SourceKind == 0x20) {
@@ -7942,7 +7942,7 @@ LAB_000c3560:
     else {
       codeChunk = &_gleVATex1FuncCopySTQ32AV;
     }
-LAB_000c36dc:
+appendTex1StoreChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
   }
@@ -7954,15 +7954,15 @@ LAB_000c36dc:
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor);
         chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
       }
-      if (texCoordHasRQ) goto LAB_000c36b8;
-LAB_000c36c4:
+      if (texCoordHasRQ) goto selectTex1STRQ36;
+selectTex1StoreNoRQ:
       if (positionIsXYZ) {
         codeChunk = &_gleVAStoreTex1ST24AV;
       }
       else {
         codeChunk = &_gleVAStoreTex1STQ32AV;
       }
-      goto LAB_000c36dc;
+      goto appendTex1StoreChunk;
     }
   }
   else if (tex1SourceKind == 0x21) {
@@ -7970,29 +7970,29 @@ LAB_000c36c4:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)((&_tex1_func_array_av)[tex1ArrayType],chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     if (!texCoordHasRQ) {
-      if (!positionIsXYZ) goto LAB_000c3604;
+      if (!positionIsXYZ) goto selectTex1QToOne;
     }
     else {
       if (tex1ArrayType < 8) {
         codeChunk = &_gleVATexSetRTo0AndQTo1AV;
       }
       else {
-LAB_000c3604:
-        if (0xb < tex1ArrayType) goto LAB_000c3624;
+selectTex1QToOne:
+        if (0xb < tex1ArrayType) goto appendTex1SwapIfNeeded;
         codeChunk = &_gleVATexSetQTo1AV;
       }
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     }
-LAB_000c3624:
+appendTex1SwapIfNeeded:
     if (!vertexDataNotSwapped) {
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
     }
-    if (!texCoordHasRQ) goto LAB_000c36c4;
-LAB_000c36b8:
+    if (!texCoordHasRQ) goto selectTex1StoreNoRQ;
+selectTex1STRQ36:
     codeChunk = &_gleVAStoreTex1STRQ36AV;
-    goto LAB_000c36dc;
+    goto appendTex1StoreChunk;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncDataAVRTC,chunkWordCountThenCodeCursor);
   chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
@@ -8000,7 +8000,7 @@ LAB_000c36b8:
     codeChunk = &_gleVADoubleFlushDataAVRTC;
   }
   else if (cacheLinesToFlush < 3) {
-    if (cacheLinesToFlush != 1) goto LAB_000c3774;
+    if (cacheLinesToFlush != 1) goto appendIncOldDataIfNeeded;
     if ((*(uint *)PTR__gle_processor_0011204c & 0x40) == 0) {
       codeChunk = &_gleVASingleFlushDataAVRTC;
     }
@@ -8009,12 +8009,12 @@ LAB_000c36b8:
     }
   }
   else {
-    if (cacheLinesToFlush != 3) goto LAB_000c3774;
+    if (cacheLinesToFlush != 3) goto appendIncOldDataIfNeeded;
     codeChunk = &_gleVATripleFlushDataAVRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
   chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
-LAB_000c3774:
+appendIncOldDataIfNeeded:
   if (needsOldDataIncrement) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncOldDataAVRTC,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount2 * 4;
@@ -8096,19 +8096,19 @@ int _gleBuildCompileFuncAV(glContext, funcKey)
     keyStateThenFogMode = funcKey >> 0x18 & 0xc;
     if (keyStateThenFogMode == 8) {
       codeChunk = &_gleVAFogExpInitAVRTC;
-LAB_000c39bc:
+appendFogInitChunk:
       chunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor);
       chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
     }
     else if (keyStateThenFogMode < 9) {
       if (keyStateThenFogMode == 4) {
         codeChunk = &_gleVAFogLinearInitAVRTC;
-        goto LAB_000c39bc;
+        goto appendFogInitChunk;
       }
     }
     else if (keyStateThenFogMode == 0xc) {
       codeChunk = &_gleVAFogExp2InitAVRTC;
-      goto LAB_000c39bc;
+      goto appendFogInitChunk;
     }
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAFogAllInitAVRTC,chunkWordCountThenCodeCursor);
     chunkWordCountThenCodeCursor = chunkWordCountThenCodeCursor + chunkWordCount * 4;
@@ -8127,7 +8127,7 @@ LAB_000c39bc:
   }
   if ((funcKeyBits18 & 0x21) == 0x20) {
     codeChunk = &_gleVAFogFuncCopyAV;
-LAB_000c3b0c:
+appendFogCopyChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -8138,19 +8138,19 @@ LAB_000c3b0c:
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + addedChunkWordCount * 4;
     if (contextFlagsThenKeyFieldSelector == 8) {
       codeChunk = &_gleVAFogExpCalcAVRTC;
-LAB_000c3ad8:
+appendFogCalcChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     }
     else if (contextFlagsThenKeyFieldSelector < 9) {
       if (contextFlagsThenKeyFieldSelector == 4) {
         codeChunk = &_gleVAFogLinearCalcAVRTC;
-        goto LAB_000c3ad8;
+        goto appendFogCalcChunk;
       }
     }
     else if (contextFlagsThenKeyFieldSelector == 0xc) {
       codeChunk = &_gleVAFogExp2CalcAVRTC;
-      goto LAB_000c3ad8;
+      goto appendFogCalcChunk;
     }
     if (noByteSwap) {
       codeChunk = &_gleVAFogStoreAV;
@@ -8158,7 +8158,7 @@ LAB_000c3ad8:
     else {
       codeChunk = &_gleVAFogSwapAV;
     }
-    goto LAB_000c3b0c;
+    goto appendFogCopyChunk;
   }
   if ((funcKeyBits16 & 0x21) == 0x21) {
     addedChunkWordCount = ((int (*)())_gleRTCAddAChunk_c3074)(*(undefined4 *)((int)&_vertex_func_array_av + (funcKey >> 0xc & 0xc)),chunkWordCountThenCodeCursor2
@@ -8174,7 +8174,7 @@ LAB_000c3ad8:
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if (!noByteSwap) {
       codeChunk = &_gleVASwapVertAVRTC;
-      goto LAB_000c3bb8;
+      goto appendSwapVertChunk;
     }
   }
   else {
@@ -8187,7 +8187,7 @@ LAB_000c3ad8:
     else {
       codeChunk = &_gleVASplatSwapOOWAVRTC;
     }
-LAB_000c3bb8:
+appendSwapVertChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -8199,7 +8199,7 @@ LAB_000c3bb8:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAColorLoadCopyInt16AV,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     storeChunkThenPushInstructionsFunc = &_gleVAStoreColorInt16AV;
-LAB_000c3cac:
+appendColorStoreChunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(storeChunkThenPushInstructionsFunc,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -8213,7 +8213,7 @@ LAB_000c3cac:
       else {
         storeChunkThenPushInstructionsFunc = &_gleVASwapStoreColor16AV;
       }
-      goto LAB_000c3cac;
+      goto appendColorStoreChunk;
     }
   }
   else if (contextFlagsThenKeyFieldSelector == 0x21) {
@@ -8227,7 +8227,7 @@ LAB_000c3cac:
       colorStoreTable = &_color_func_swap_store_16av;
     }
     storeChunkThenPushInstructionsFunc = *(undefined **)(contextFlagsThenKeyFieldSelector + (int)colorStoreTable);
-    goto LAB_000c3cac;
+    goto appendColorStoreChunk;
   }
   contextFlagsThenKeyFieldSelector = funcKey >> 0x13 & 0x21;
   if (contextFlagsThenKeyFieldSelector == 0x20) {
@@ -8238,7 +8238,7 @@ LAB_000c3cac:
     else {
       codeChunk = &_gleVATex0FuncCopyST24AV;
     }
-LAB_000c3df0:
+appendTex0Chunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
@@ -8252,14 +8252,14 @@ LAB_000c3df0:
         chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor2);
         chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       }
-LAB_000c3dd4:
+selectTex0QW20:
       if ((funcKeyBits18 & 0x21) == 0) {
         codeChunk = &_gleVAStoreTex0AndQW20AV;
       }
       else {
         codeChunk = &_gleVAStoreTex0AndQW24AV;
       }
-      goto LAB_000c3df0;
+      goto appendTex0Chunk;
     }
   }
   else if (contextFlagsThenKeyFieldSelector == 0x21) {
@@ -8272,14 +8272,14 @@ LAB_000c3dd4:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVASwapTexAV,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     }
-    if (0xb < contextFlagsThenKeyFieldSelector) goto LAB_000c3dd4;
+    if (0xb < contextFlagsThenKeyFieldSelector) goto selectTex0QW20;
     if ((funcKeyBits18 & 0x21) == 0) {
       codeChunk = &_gleVAStoreTex0ST20AV;
     }
     else {
       codeChunk = &_gleVAStoreTex0ST24AV;
     }
-    goto LAB_000c3df0;
+    goto appendTex0Chunk;
   }
   contextFlagsThenKeyFieldSelector = funcKey >> 0x14 & 0x21;
   if (contextFlagsThenKeyFieldSelector == 0x20) {
@@ -8290,17 +8290,17 @@ LAB_000c3dd4:
     else {
       codeChunk = &_gleVATex1FuncCopySTQ32AV;
     }
-LAB_000c3ef0:
+appendTex1Chunk:
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
   }
   else if (contextFlagsThenKeyFieldSelector < 0x21) {
     if (contextFlagsThenKeyFieldSelector == 1) {
       codeChunk = &_gleVATex1FuncCurrentAV;
-LAB_000c3e90:
+appendTex1FuncChunk:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c3ea0:
+appendTexWDivide:
       chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVATexWDivideAV,chunkWordCountThenCodeCursor2);
       chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
       if (!noByteSwap) {
@@ -8313,7 +8313,7 @@ LAB_000c3ea0:
       else {
         codeChunk = &_gleVAStoreTex1STQ32AV;
       }
-      goto LAB_000c3ef0;
+      goto appendTex1Chunk;
     }
   }
   else if (contextFlagsThenKeyFieldSelector == 0x21) {
@@ -8321,9 +8321,9 @@ LAB_000c3ea0:
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
     if ((funcKey & 0xf) < 0xc) {
       codeChunk = &_gleVATexSetQTo1AV;
-      goto LAB_000c3e90;
+      goto appendTex1FuncChunk;
     }
-    goto LAB_000c3ea0;
+    goto appendTexWDivide;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncDataAVRTC,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
@@ -8331,12 +8331,12 @@ LAB_000c3ea0:
     codeChunk = &_gleVADoubleFlushDataAVRTC;
   }
   else {
-    if (vertexSizeSelectorThenCodeWordCount != 3) goto LAB_000c3f50;
+    if (vertexSizeSelectorThenCodeWordCount != 3) goto appendIncOldDataIfNeeded;
     codeChunk = &_gleVATripleFlushDataAVRTC;
   }
   chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(codeChunk,chunkWordCountThenCodeCursor2);
   chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
-LAB_000c3f50:
+appendIncOldDataIfNeeded:
   if (sawAttribState20) {
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c3074)(&_gleVAIncOldDataAVRTC,chunkWordCountThenCodeCursor2);
     chunkWordCountThenCodeCursor2 = chunkWordCountThenCodeCursor2 + chunkWordCount2 * 4;
@@ -8454,7 +8454,7 @@ int _gleEmitTransformInstructions(codeCursor, entryClassBits, matrixRegisterMap,
               fieldShiftThenInstructionWord = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 | operandRegisterThenRemaining2 << 0xb | 0xec00002a;
             }
             else {
-LAB_000c42a8:
+finishInstructionWord:
               fieldShiftThenInstructionWord = fieldShiftThenInstructionWord | 0xec000028;
             }
             *codeCursor = fieldShiftThenInstructionWord;
@@ -8462,7 +8462,7 @@ LAB_000c42a8:
           else {
             if (candidateEntryState == 2) {
               fieldShiftThenInstructionWord = destRegisterFieldThenEntryBitShift | (srcVectorBaseReg + remaining) * 0x10000 | operandRegisterThenRemaining2 << 0xb;
-              goto LAB_000c42a8;
+              goto finishInstructionWord;
             }
             *codeCursor = destRegisterFieldThenEntryBitShift | maskedEntryThenSrcRegisterField | operandRegisterThenRemaining2 << 0xb | 0xec00002a;
             codeCursor = codeCursor + 1;
@@ -8757,7 +8757,7 @@ int _gleBuildModelviewTransformFuncAV_body(glContext, inputFlags)
     *(short *)(glContext + 0x509a) = *(short *)(glContext + 0x509a) + 1;
   }
   codeEnd = (undefined4 *)(funcCacheElem + 0x20);
-  if ((matrixClassKey == 0xbfeffbfe) && ((variantFlags & 0xc) == 0)) goto LAB_000c4ac0;
+  if ((matrixClassKey == 0xbfeffbfe) && ((variantFlags & 0xc) == 0)) goto finishCodeBlock;
   fogMode = variantFlags & 0xc;
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_glePrologAVRTC_10f1c8,codeEnd);
   loopStart = codeEnd + chunkWordCount;
@@ -8774,19 +8774,19 @@ int _gleBuildModelviewTransformFuncAV_body(glContext, inputFlags)
   }
   if (fogMode == 8) {
     codeChunk = &_gleFogExpInitAVRTC;
-LAB_000c48cc:
+appendFogInitChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,loopStart);
     loopStart = loopStart + chunkWordCount;
   }
   else if (fogMode < 9) {
     if (fogMode == 4) {
       codeChunk = &_gleFogLinearInitAVRTC;
-      goto LAB_000c48cc;
+      goto appendFogInitChunk;
     }
   }
   else if (fogMode == 0xc) {
     codeChunk = &_gleFogExp2InitAVRTC;
-    goto LAB_000c48cc;
+    goto appendFogInitChunk;
   }
   if (matrixClassKey == 0) {
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleLoadVectorsRTC_10f248,loopStart);
@@ -8805,7 +8805,7 @@ LAB_000c48cc:
     else {
       codeChunk = &_gleFullMatrixMultZ0W1RTC_10f320;
     }
-LAB_000c4998:
+appendMatrixMultChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,codeCursor);
     chunkWordCount2 = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleStoreVectorsRTC_10f260,codeCursor + chunkWordCount);
     bodyCursor = codeCursor + chunkWordCount + chunkWordCount2;
@@ -8818,7 +8818,7 @@ LAB_000c4998:
       chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleLoadVectorsRTC_10f248,loopStart);
       codeCursor = loopStart + chunkWordCount;
       codeChunk = &_gleDiagMatrixMultRTC_10f35c;
-      goto LAB_000c4998;
+      goto appendMatrixMultChunk;
     }
   }
   if (fogMode != 0) {
@@ -8827,7 +8827,7 @@ LAB_000c4998:
         chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleLoadVectorsToDstRTC,bodyCursor);
         bodyCursor = bodyCursor + chunkWordCount;
       }
-      if ((variantFlags & 0x20) == 0) goto LAB_000c4a24;
+      if ((variantFlags & 0x20) == 0) goto selectFogChunk;
       codeChunk = &_gleFogStoreCoordAVRTC;
     }
     else {
@@ -8836,22 +8836,22 @@ LAB_000c4998:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,bodyCursor);
     bodyCursor = bodyCursor + chunkWordCount;
   }
-LAB_000c4a24:
+selectFogChunk:
   if (fogMode == 8) {
     codeChunk = &_gleFogExpAVRTC;
-LAB_000c4a68:
+appendFogChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,bodyCursor);
     bodyCursor = bodyCursor + chunkWordCount;
   }
   else if (fogMode < 9) {
     if (fogMode == 4) {
       codeChunk = &_gleFogLinearAVRTC;
-      goto LAB_000c4a68;
+      goto appendFogChunk;
     }
   }
   else if (fogMode == 0xc) {
     codeChunk = &_gleFogExp2AVRTC;
-    goto LAB_000c4a68;
+    goto appendFogChunk;
   }
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleIncVertex2PtrRTC,bodyCursor);
   bodyCursor = bodyCursor + chunkWordCount;
@@ -8859,7 +8859,7 @@ LAB_000c4a68:
   codeEnd = bodyCursor + chunkWordCount;
   branchInstruction = ((int (*)())_gleRTCBuildABranch_c44ac)(*bodyCursor,(int)loopStart - (int)bodyCursor >> 2);
   *bodyCursor = branchInstruction;
-LAB_000c4ac0:
+finishCodeBlock:
   codeWordCount = (int)codeEnd + (-0x1c - funcCacheElem) >> 2;
   *codeEnd = 0x4e800020;
   if (codeWordCount < 0x71) {
@@ -8946,11 +8946,11 @@ int _gleBuildModelviewTransformFuncNO(glContext, transformFlags)
     *(short *)(glContext + 0x509a) = *(short *)(glContext + 0x509a) + 1;
   }
   codeWritePtr = (uint *)(funcCacheElem + 0x20);
-  if ((matrixKey == 0xbfeffbfe) && ((matrixIdThenFlagsThenLoopIndex & 0xc) == 0)) goto LAB_000c5204;
+  if ((matrixKey == 0xbfeffbfe) && ((matrixIdThenFlagsThenLoopIndex & 0xc) == 0)) goto finishCodeBlock;
   fogModeThenStoreOffset = matrixIdThenFlagsThenLoopIndex & 0xc;
   elementRegisterThenLoopCounterThenCodeWordCount = 8;
   if (fogModeThenStoreOffset == 8) {
-LAB_000c4cfc:
+setFogRegisterCount14:
     elementRegisterThenLoopCounterThenCodeWordCount = 0xe;
   }
   else if (fogModeThenStoreOffset < 9) {
@@ -8958,7 +8958,7 @@ LAB_000c4cfc:
       elementRegisterThenLoopCounterThenCodeWordCount = 0xc;
     }
   }
-  else if (fogModeThenStoreOffset == 0xc) goto LAB_000c4cfc;
+  else if (fogModeThenStoreOffset == 0xc) goto setFogRegisterCount14;
   storeOffsetThenRegisterFieldThenComponentIndex = 0;
   elementLoopRemaining = 0x10;
   needsMatrixLoadChunk = false;
@@ -9024,7 +9024,7 @@ LAB_000c4cfc:
   else {
     storeOffsetThenRegisterFieldThenComponentIndex = matrixKey & 0x3030303;
     if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030302) {
-LAB_000c4ee8:
+setUniformMatrixKey:
       rowIndexThenStateThenStoreOffset = 1;
       loopIndexThenFirstRowThenKeyCopyThenStoreOffset = matrixKey | 0x3030303;
     }
@@ -9040,7 +9040,7 @@ LAB_000c4ee8:
       if (storeOffsetThenRegisterFieldThenComponentIndex == 0x3030300) {
         *codeCursor = elementRegisters[15] << 0xb | 0xfce00090;
         codeCursor = codeCursor + 1;
-        goto LAB_000c4ee8;
+        goto setUniformMatrixKey;
       }
     }
     if (rowIndexThenStateThenStoreOffset < 4) {
@@ -9056,19 +9056,19 @@ LAB_000c4ee8:
     storeOffsetThenRegisterFieldThenComponentIndex = 2;
   }
   if (fogModeThenStoreOffset == 8) {
-LAB_000c4f70:
+selectFogExpInit:
     codeChunk = &_gleFogExpInitRTC;
-LAB_000c4f78:
+appendFogInitChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,codeCursor);
     codeCursor = codeCursor + chunkWordCount;
   }
   else if (fogModeThenStoreOffset < 9) {
     if (fogModeThenStoreOffset == 4) {
       codeChunk = &_gleFogLinearInitRTC;
-      goto LAB_000c4f78;
+      goto appendFogInitChunk;
     }
   }
-  else if (fogModeThenStoreOffset == 0xc) goto LAB_000c4f70;
+  else if (fogModeThenStoreOffset == 0xc) goto selectFogExpInit;
   instructionWordThenMaskShiftCounter = storeOffsetThenRegisterFieldThenComponentIndex * 10;
   rowIndexThenStateThenStoreOffset = storeOffsetThenRegisterFieldThenComponentIndex * 4 + 0x20;
   codeWritePtr = codeCursor;
@@ -9108,12 +9108,12 @@ LAB_000c4f78:
   if ((matrixIdThenFlagsThenLoopIndex & 0x10) == 0) {
     if ((matrixIdThenFlagsThenLoopIndex & 0x20) != 0) {
       codeChunk = &_gleFogStoreCoordRTC;
-      goto LAB_000c50d8;
+      goto appendFogCoordChunk;
     }
   }
   else {
     codeChunk = &_gleFogLoadCoordRTC;
-LAB_000c50d8:
+appendFogCoordChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,codeWritePtr);
     codeWritePtr = codeWritePtr + chunkWordCount;
   }
@@ -9124,14 +9124,14 @@ LAB_000c50d8:
     else {
       codeChunk = &_gleFogExpGRRTC;
     }
-LAB_000c516c:
+appendFogChunk:
     chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(codeChunk,codeWritePtr);
     codeWritePtr = codeWritePtr + chunkWordCount;
   }
   else if (fogModeThenStoreOffset < 9) {
     if (fogModeThenStoreOffset == 4) {
       codeChunk = &_gleFogLinearNORTC;
-      goto LAB_000c516c;
+      goto appendFogChunk;
     }
   }
   else if (fogModeThenStoreOffset == 0xc) {
@@ -9141,7 +9141,7 @@ LAB_000c516c:
     else {
       codeChunk = &_gleFogExp2GRRTC;
     }
-    goto LAB_000c516c;
+    goto appendFogChunk;
   }
   fogModeThenStoreOffset = 0;
   chunkWordCount = ((int (*)())_gleRTCAddAChunk_c44b8)(&_gleEndLoopRTC_10f0b4,codeWritePtr);
@@ -9162,7 +9162,7 @@ LAB_000c516c:
   } while (elementRegisterThenLoopCounterThenCodeWordCount != 0);
   matrixKey = ((int (*)())_gleRTCBuildABranch_c44ac)(*branchPatchWordPtr,(int)codeCursor - (int)branchPatchWordPtr >> 2);
   *branchPatchWordPtr = matrixKey;
-LAB_000c5204:
+finishCodeBlock:
   elementRegisterThenLoopCounterThenCodeWordCount = (int)codeWritePtr + (-0x1c - funcCacheElem) >> 2;
   *codeWritePtr = 0x4e800020;
   if (elementRegisterThenLoopCounterThenCodeWordCount < 0x61) {

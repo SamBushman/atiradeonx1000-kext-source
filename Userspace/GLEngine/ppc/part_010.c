@@ -257,8 +257,8 @@ void _glBufferData_Exec_body(glContext, target, bufferSize, data, usage)
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target == 0x8893) {
       bufferObjectThenDirtyWordCursor = *(int *)(*(int *)(glContext + 0x4a60) + 0x35c);
-LAB_00058acc:
-      if (bufferObjectThenDirtyWordCursor == 0) goto LAB_00058ad4;
+checkBoundBufferObject:
+      if (bufferObjectThenDirtyWordCursor == 0) goto errorNoBufferBound;
       switch(usage) {
       case 0x88e0:
       case 0x88e1:
@@ -343,7 +343,7 @@ code_r0x00058cb0:
           return;
         }
         glErrorCode = 0x505;
-        goto LAB_00058c84;
+        goto storeGlErrorAndReturn;
       }
     }
     else {
@@ -352,30 +352,30 @@ code_r0x00058cb0:
           bufferObjectThenDirtyWordCursor = *(int *)(glContext + 0x4a68);
         }
         else {
-          if (target != 0x88ec) goto LAB_00058b40;
+          if (target != 0x88ec) goto errorInvalidTarget;
           bufferObjectThenDirtyWordCursor = *(int *)(glContext + 0x4a6c);
         }
-        goto LAB_00058acc;
+        goto checkBoundBufferObject;
       }
       if (target == 0x8892) {
         bufferObjectThenDirtyWordCursor = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
-        goto LAB_00058acc;
+        goto checkBoundBufferObject;
       }
     }
-LAB_00058b40:
+errorInvalidTarget:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_00058ad4:
+errorNoBufferBound:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x502;
   }
-LAB_00058c84:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -407,12 +407,12 @@ void _glBufferSubData_Exec(glContext, target, offset, bufferSize, data)
     }
     else if (target < 0x8894) {
       if (target != 0x8892) {
-LAB_00058e24:
+errorInvalidTarget:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_00058eb4;
+        goto storeGlErrorAndReturn;
       }
       bufferObjectThenPluginFlagCursor = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
     }
@@ -420,7 +420,7 @@ LAB_00058e24:
       bufferObjectThenPluginFlagCursor = *(int *)(glContext + 0x4a68);
     }
     else {
-      if (target != 0x88ec) goto LAB_00058e24;
+      if (target != 0x88ec) goto errorInvalidTarget;
       bufferObjectThenPluginFlagCursor = *(int *)(glContext + 0x4a6c);
     }
     if ((bufferObjectThenPluginFlagCursor != 0) && (*(char *)(bufferObjectThenPluginFlagCursor + 0x44) == '\0')) {
@@ -500,14 +500,14 @@ LAB_00058e24:
         return;
       }
       glErrorCode = 0x505;
-      goto LAB_00058eb4;
+      goto storeGlErrorAndReturn;
     }
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00058eb4:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -529,12 +529,12 @@ void _glGetBufferSubData_Exec(glContext, target, offset, size, data)
     }
     else if (target < 0x8894) {
       if (target != 0x8892) {
-LAB_00059160:
+errorInvalidTarget:
         if (*(int *)(glContext + 0x7574) != 0) {
           return;
         }
         glErrorCode = 0x500;
-        goto LAB_00059198;
+        goto storeGlErrorAndReturn;
       }
       boundBufferObject = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
     }
@@ -542,7 +542,7 @@ LAB_00059160:
       boundBufferObject = *(int *)(glContext + 0x4a68);
     }
     else {
-      if (target != 0x88ec) goto LAB_00059160;
+      if (target != 0x88ec) goto errorInvalidTarget;
       boundBufferObject = *(int *)(glContext + 0x4a6c);
     }
     if ((boundBufferObject != 0) && (*(char *)(boundBufferObject + 0x44) == '\0')) {
@@ -560,7 +560,7 @@ LAB_00059160:
     return;
   }
   glErrorCode = 0x502;
-LAB_00059198:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -588,26 +588,26 @@ int _glMapBuffer_Exec(glContext, target, access)
           bufferObjectThenDirtyWordCursor = *(int *)(glContext + 0x4a68);
         }
         else {
-          if (target != 0x88ec) goto LAB_000592a8;
+          if (target != 0x88ec) goto errorInvalidEnumOrNoBuffer;
           bufferObjectThenDirtyWordCursor = *(int *)(glContext + 0x4a6c);
         }
-        goto LAB_00059290;
+        goto checkBufferAndAccess;
       }
       if (target == 0x8892) {
         bufferObjectThenDirtyWordCursor = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
-        goto LAB_00059290;
+        goto checkBufferAndAccess;
       }
-LAB_000592a8:
+errorInvalidEnumOrNoBuffer:
       if (*(int *)(glContext + 0x7574) != 0) {
         return 0;
       }
       glErrorCode = 0x500;
-      goto LAB_0005933c;
+      goto storeGlErrorAndReturnNull;
     }
     bufferObjectThenDirtyWordCursor = *(int *)(*(int *)(glContext + 0x4a60) + 0x35c);
-LAB_00059290:
+checkBufferAndAccess:
     if (bufferObjectThenDirtyWordCursor != 0) {
-      if (2 < access - 35000U) goto LAB_000592a8;
+      if (2 < access - 35000U) goto errorInvalidEnumOrNoBuffer;
       if (*(char *)(bufferObjectThenDirtyWordCursor + 0x44) == '\0') {
         mappedAddress[0] = *(vm_address_t *)(bufferObjectThenDirtyWordCursor + 0x30);
         *(undefined1 *)(bufferObjectThenDirtyWordCursor + 0x44) = 1;
@@ -655,7 +655,7 @@ LAB_00059290:
           return 0;
         }
         glErrorCode = 0x505;
-        goto LAB_0005933c;
+        goto storeGlErrorAndReturnNull;
       }
     }
   }
@@ -663,7 +663,7 @@ LAB_00059290:
     return 0;
   }
   glErrorCode = 0x502;
-LAB_0005933c:
+storeGlErrorAndReturnNull:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return 0;
 }
@@ -683,12 +683,12 @@ int _glUnmapBuffer_Exec(glContext, target)
     }
     else if (target < 0x8894) {
       if (target != 0x8892) {
-LAB_000594c4:
+errorInvalidTarget:
         if (*(int *)(glContext + 0x7574) != 0) {
           return 0;
         }
         glErrorCode = 0x500;
-        goto LAB_000594fc;
+        goto storeGlErrorAndReturnNull;
       }
       boundBuffer = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
     }
@@ -696,7 +696,7 @@ LAB_000594c4:
       boundBuffer = *(int *)(glContext + 0x4a68);
     }
     else {
-      if (target != 0x88ec) goto LAB_000594c4;
+      if (target != 0x88ec) goto errorInvalidTarget;
       boundBuffer = *(int *)(glContext + 0x4a6c);
     }
     if ((boundBuffer != 0) && (*(char *)(boundBuffer + 0x44) != '\0')) {
@@ -720,7 +720,7 @@ LAB_000594c4:
     return 0;
   }
   glErrorCode = 0x502;
-LAB_000594fc:
+storeGlErrorAndReturnNull:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return 0;
 }
@@ -739,28 +739,28 @@ void _glGetBufferParameteriv_Exec(glContext, target, pname, params)
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target == 0x8893) {
       bufferObject = *(int *)(*(int *)(glContext + 0x4a60) + 0x35c);
-LAB_0005964c:
-      if (bufferObject == 0) goto LAB_00059654;
+checkBoundBufferObject:
+      if (bufferObject == 0) goto errorNoBufferBound;
       if (pname == 0x8765) {
         parameterValue = (uint)*(ushort *)(bufferObject + 0x3c);
-        goto LAB_000596c4;
+        goto storeParameterValue;
       }
       if (pname < 0x8766) {
         if (pname == 0x8764) {
           parameterValue = *(uint *)(bufferObject + 0x38);
-          goto LAB_000596c4;
+          goto storeParameterValue;
         }
       }
       else {
         if (pname == 0x88bb) {
           parameterValue = (uint)*(ushort *)(bufferObject + 0x3e);
-LAB_000596c4:
+storeParameterValue:
           *params = parameterValue;
           return;
         }
         if (pname == 0x88bc) {
           parameterValue = (uint)*(byte *)(bufferObject + 0x44);
-          goto LAB_000596c4;
+          goto storeParameterValue;
         }
       }
     }
@@ -770,24 +770,24 @@ LAB_000596c4:
           bufferObject = *(int *)(glContext + 0x4a68);
         }
         else {
-          if (target != 0x88ec) goto LAB_00059634;
+          if (target != 0x88ec) goto errorInvalidTarget;
           bufferObject = *(int *)(glContext + 0x4a6c);
         }
-        goto LAB_0005964c;
+        goto checkBoundBufferObject;
       }
       if (target == 0x8892) {
         bufferObject = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
-        goto LAB_0005964c;
+        goto checkBoundBufferObject;
       }
     }
-LAB_00059634:
+errorInvalidTarget:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_00059654:
+errorNoBufferBound:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -811,8 +811,8 @@ void _glGetBufferPointerv_Exec(glContext, target, pname, params)
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (target == 0x8893) {
       boundBuffer = *(int *)(*(int *)(glContext + 0x4a60) + 0x35c);
-LAB_00059778:
-      if (boundBuffer == 0) goto LAB_00059780;
+checkBoundBufferObject:
+      if (boundBuffer == 0) goto errorNoBufferBound;
       if (pname == 0x88bd) {
         mapPointer = 0;
         if (*(char *)(boundBuffer + 0x44) != '\0') {
@@ -828,24 +828,24 @@ LAB_00059778:
           boundBuffer = *(int *)(glContext + 0x4a68);
         }
         else {
-          if (target != 0x88ec) goto LAB_00059760;
+          if (target != 0x88ec) goto errorInvalidTarget;
           boundBuffer = *(int *)(glContext + 0x4a6c);
         }
-        goto LAB_00059778;
+        goto checkBoundBufferObject;
       }
       if (target == 0x8892) {
         boundBuffer = *(int *)(*(int *)(glContext + 0x4a60) + 0x358);
-        goto LAB_00059778;
+        goto checkBoundBufferObject;
       }
     }
-LAB_00059760:
+errorInvalidTarget:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
     glErrorCode = 0x500;
   }
   else {
-LAB_00059780:
+errorNoBufferBound:
     if (*(int *)(glContext + 0x7574) != 0) {
       return;
     }
@@ -902,7 +902,7 @@ void _glClear_NoopExec(int glContext,undefined4 mask,double forwardedFloatArg1,d
       forwardedFloatArg1 = forwardedFloatArg1;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
-LAB_000598fc:
+loadChangeWord3NoPending:
       changeWord3 = *(uint *)(glContext + 0x31c);
     }
     else {
@@ -925,7 +925,7 @@ LAB_000598fc:
         if (*(char *)(glContext + 0x3094) != '\0') {
           forwardedFloatArg1 = (double)_gleUpdateLightRGBASums(glContext,glContext + 0x2e60,1);
         }
-        goto LAB_000598fc;
+        goto loadChangeWord3NoPending;
       }
     }
     rendererInfoByte79Zero = rendererInfoByte79 == '\0';
@@ -957,7 +957,7 @@ LAB_000598fc:
             *(uint *)(glContext + 0x31c) = *(uint *)(glContext + 0x31c) | 0x10000000;
           }
           forwardedFloatArg1 = (double)_gleUpdateDispatchCodeChange(glContext,dispatchFlags);
-          if (*(char *)(glContext + 0x759d) == '\0') goto LAB_00059a1c;
+          if (*(char *)(glContext + 0x759d) == '\0') goto errorInvalidOperationIfNone;
         }
       }
       else {
@@ -976,7 +976,7 @@ LAB_000598fc:
                   forwardedFloatArg8);
     return;
   }
-LAB_00059a1c:
+errorInvalidOperationIfNone:
   if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x506;
   }

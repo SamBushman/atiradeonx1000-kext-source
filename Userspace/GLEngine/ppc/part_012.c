@@ -498,19 +498,19 @@ void _glColorMaterial_Exec(glContext, face, mode)
   undefined4 glErrorCode;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
-    if ((face < 0x404) || ((0x405 < face && (face != 0x408)))) goto LAB_0005df54;
+    if ((face < 0x404) || ((0x405 < face && (face != 0x408)))) goto errorInvalidEnum;
     if (mode != 0x1600) {
       if (mode < 0x1601) {
         if (2 < mode - 0x1200) {
-LAB_0005df54:
+errorInvalidEnum:
           if (*(int *)(glContext + 0x7574) != 0) {
             return;
           }
           glErrorCode = 0x500;
-          goto LAB_0005df64;
+          goto storeGlError;
         }
       }
-      else if (mode != 0x1602) goto LAB_0005df54;
+      else if (mode != 0x1602) goto errorInvalidEnum;
     }
     *(short *)(glContext + 0x30a4) = (short)face;
     *(short *)(glContext + 0x30a6) = (short)mode;
@@ -522,7 +522,7 @@ LAB_0005df54:
       return;
     }
     glErrorCode = 0x502;
-LAB_0005df64:
+storeGlError:
     *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   }
   return;

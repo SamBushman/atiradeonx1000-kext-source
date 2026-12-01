@@ -100,7 +100,7 @@ void _gleUpdatePrimitiveData(glContext)
       stagedFuncPtr1 = PTR__gleVPBeginLinesTCLRDirty_001123d4;
       stagedFuncPtr3 = PTR__gleBeginLinesRenderTCLRDirty_001123ac;
       stagedFuncPtr2 = PTR__gleBeginPrimitiveTCLRDirtyFunc_001113d8;
-      if (*(int *)(glContext + 0x48d0) != 0) goto LAB_000068ec;
+      if (*(int *)(glContext + 0x48d0) != 0) goto assignBeginFuncToAllPrimSlots;
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5434) == 0)) {
         *(undefined **)(glContext + 0x49e0) = PTR__gleBeginPointsRenderTCLRDirty_001123b0;
         stagedFuncPtr2 = PTR__gleBeginLineLoopRenderTCLRDirty_001123a8;
@@ -158,7 +158,7 @@ void _gleUpdatePrimitiveData(glContext)
       stagedFuncPtr3 = PTR__gleBeginLinesRenderTCL_001123fc;
       stagedFuncPtr2 = PTR__gleBeginPrimitiveTCLFunc_001113dc;
       if (*(int *)(glContext + 0x48d0) != 0) {
-LAB_000068ec:
+assignBeginFuncToAllPrimSlots:
         *(undefined **)(glContext + 0x4a04) = stagedFuncPtr2;
         *(undefined **)(glContext + 0x49e0) = stagedFuncPtr2;
         *(undefined **)(glContext + 0x49e4) = stagedFuncPtr2;
@@ -169,7 +169,7 @@ LAB_000068ec:
         *(undefined **)(glContext + 0x49f8) = stagedFuncPtr2;
         *(undefined **)(glContext + 0x49fc) = stagedFuncPtr2;
         *(undefined **)(glContext + 0x4a00) = stagedFuncPtr2;
-        goto LAB_00006d54;
+        goto applyRslNoopBeginOverride;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5434) == 0)) {
         *(undefined **)(glContext + 0x49e0) = PTR__gleBeginPointsRenderTCL_00112400;
@@ -247,7 +247,7 @@ LAB_000068ec:
     *(undefined **)(glContext + 0x4a00) = PTR__gleBeginQuadStripSelectFeedback_001122ec;
   }
   *(undefined **)(glContext + 0x4a04) = stagedFuncPtr3;
-LAB_00006d54:
+applyRslNoopBeginOverride:
   stagedFuncPtr3 = PTR__gleBeginRSLNoop_001113d4;
   if ((*(char *)(glContext + 0x34da) != '\0') && (*(short *)(glContext + 0x34d6) == 0x408)) {
     *(undefined **)(glContext + 0x4a04) = PTR__gleBeginRSLNoop_001113d4;
@@ -385,7 +385,7 @@ void _gleUpdateLightColorChangeFunc(glContext)
       if (glContextShort30a6 < 0x1202) {
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_F_A_001121c0;
         if (glContextShort30a6 != 0x1200) {
-LAB_000070d4:
+selectFrontAmbientDiffuseChange:
           colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_F_AD_001121b4;
         }
       }
@@ -393,7 +393,7 @@ LAB_000070d4:
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_F_S_001121b8;
         if ((glContextShort30a6 != 0x1202) &&
            (colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_F_E_001121c4, glContextShort30a6 != 0x1600))
-        goto LAB_000070d4;
+        goto selectFrontAmbientDiffuseChange;
       }
     }
   }
@@ -404,7 +404,7 @@ LAB_000070d4:
       if (glContextShort30a6 < 0x1202) {
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_B_A_001121ac;
         if (glContextShort30a6 != 0x1200) {
-LAB_0000713c:
+selectBackAmbientDiffuseChange:
           colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_B_AD_001121a0;
         }
       }
@@ -412,7 +412,7 @@ LAB_0000713c:
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_B_S_001121a4;
         if ((glContextShort30a6 != 0x1202) &&
            (colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_B_E_001121b0, glContextShort30a6 != 0x1600))
-        goto LAB_0000713c;
+        goto selectBackAmbientDiffuseChange;
       }
     }
   }
@@ -423,7 +423,7 @@ LAB_0000713c:
       if (glContextShort30a6 < 0x1202) {
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_FB_A_00112198;
         if (glContextShort30a6 != 0x1200) {
-LAB_000071a4:
+selectFrontBackAmbientDiffuseChange:
           colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_FB_AD_0011218c;
         }
       }
@@ -431,26 +431,26 @@ LAB_000071a4:
         colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_FB_S_00112190;
         if ((glContextShort30a6 != 0x1202) &&
            (colorChangeFunc = (code *)PTR__gleLightMaterialRGBAChange_FB_E_0011219c, glContextShort30a6 != 0x1600))
-        goto LAB_000071a4;
+        goto selectFrontBackAmbientDiffuseChange;
       }
     }
   }
-  if (*(code **)(glContext + 0x4de0) == colorChangeFunc) goto LAB_000071fc;
+  if (*(code **)(glContext + 0x4de0) == colorChangeFunc) goto storeColorChangeFunc;
   if (*(char *)(glContext + 0x30ab) == '\0') {
-LAB_000071dc:
+loadColorMaterialFlag4df8:
     glContextByte4df8 = *(char *)(glContext + 0x4df8);
   }
   else {
     glContextByte4df8 = *(char *)(glContext + 0x4df8);
     if (glContextByte4df8 == '\0') {
       (**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
-      goto LAB_000071dc;
+      goto loadColorMaterialFlag4df8;
     }
   }
   if (glContextByte4df8 != '\0') {
     (*colorChangeFunc)(glContext,glContext + 0x2a0);
   }
-LAB_000071fc:
+storeColorChangeFunc:
   *(code **)(glContext + 0x4de0) = colorChangeFunc;
   return;
 }
@@ -517,9 +517,9 @@ void _gleSetColorMaterialEnable(glContext)
     *(undefined **)((glContextWord4680 & -(uint)(glColor4fvSlot == 0) | glContextPtr4684 & ~-(uint)(glColor4fvSlot == 0)) + 0x98) = handlerPtr;
     glContextWord5408 = *(int *)(glContext + 0x5408);
   }
-  if (glContextWord5408 != 0) goto LAB_00007490;
+  if (glContextWord5408 != 0) goto applyColorMaterialIfActive;
   if ((*(char *)(glContext + 0x7580) == '\0') || (*(int *)(glContext + 0x4e1c) != 0x1c00)) {
-LAB_00007464:
+installGlEndExecHandler:
     selectMaskThenDispatchTable = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x128) == 0);
     selectMaskThenDispatchTable = *(uint *)(glContext + 0x4680) & selectMaskThenDispatchTable | *(uint *)(glContext + 0x4684) & ~selectMaskThenDispatchTable;
     handlerPtr = PTR__glEnd_Exec_00112164;
@@ -530,13 +530,13 @@ LAB_00007464:
     handlerPtr = PTR__glEndRDirty_Exec_00112160;
   }
   else {
-    if (*(char *)(glContext + 0x4df8) != '\0') goto LAB_00007464;
+    if (*(char *)(glContext + 0x4df8) != '\0') goto installGlEndExecHandler;
     selectMaskThenDispatchTable = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x128) == 0);
     selectMaskThenDispatchTable = *(uint *)(glContext + 0x4680) & selectMaskThenDispatchTable | *(uint *)(glContext + 0x4684) & ~selectMaskThenDispatchTable;
     handlerPtr = PTR__glEndNoMat_Exec_00112168;
   }
   *(undefined **)(selectMaskThenDispatchTable + 0x128) = handlerPtr;
-LAB_00007490:
+applyColorMaterialIfActive:
   if (colorMaterialActive == '\0') {
     return;
   }
@@ -1033,10 +1033,10 @@ int _gleUpdateMatrixFunc(glContext)
   *(undefined **)(glContext + 0x5064) = setModelviewFuncAllPtr;
   if ((matrixChangeBits & 0x18) == 0) {
     if (((*(uint *)(glContext + 0x318) & 1) == 0) && ((*(uint *)(glContext + 0x31c) & 0x200000) == 0))
-    goto LAB_00007f38;
+    goto afterProjectionFuncSelect;
   }
   *(undefined **)(glContext + 0x5060) = PTR__gleSetProjectionFuncAll_00112228;
-LAB_00007f38:
+afterProjectionFuncSelect:
   if ((matrixChangeBits & 0xff0000) != 0) {
     lastResult = ((int (*)())_gleUpdateTextureTransform)(glContext);
   }
@@ -1560,7 +1560,7 @@ void _gleUpdateTextureCoordGen(glContext)
     previousUnitFlag = *texGenFlagCursor;
     if (((*(char *)(texGenState + 8) == '\0') || (*(char *)(texGenState + 9) == '\0')) ||
        (*(char *)(texGenState + 0xb) != '\0')) {
-LAB_00008f68:
+evaluateTexGenEnabledAxes:
       if (((*(char *)(texGenState + 8) == '\0') && (*(char *)(texGenState + 9) == '\0')) &&
          ((*(char *)(texGenState + 10) == '\0' && (*(char *)(texGenState + 0xb) == '\0')))) {
         *texGenFlagCursor = '\0';
@@ -1579,7 +1579,7 @@ LAB_00008f68:
            (((texGenEnabledT && (*(short *)(unitStateBase + 0x3d0c) == -0x7aee)) ||
             ((texGenEnabledR && (*(short *)(unitStateBase + 0x3d30) == -0x7aee)))))) {
           *(undefined1 *)(glContext + 0x53e6) = 1;
-LAB_0000909c:
+setEyeSlowTexGenFuncs:
           *(undefined1 *)(glContext + 0x53e5) = 1;
           *(undefined **)(glContext + 0x53e0) = vtxTexGenEyeSlowFunc;
           *(undefined **)(texGenFlagCursor + -4) = multiVtxTexGenEyeSlowFunc;
@@ -1588,7 +1588,7 @@ LAB_0000909c:
                  (((*(char *)(texGenState + 9) != '\0' && (*(short *)(unitStateBase + 0x3d0c) == 0x2400)) ||
                   ((*(char *)(texGenState + 10) != '\0' && (*(short *)(unitStateBase + 0x3d30) == 0x2400))))))
                 || ((*(char *)(texGenState + 0xb) != '\0' && (*(short *)(unitStateBase + 0x3d54) == 0x2400))))
-        goto LAB_0000909c;
+        goto setEyeSlowTexGenFuncs;
         if (((((*(char *)(texGenState + 8) != '\0') && (*(short *)(texGenState + -0x88) == 0x2401)) ||
              ((*(char *)(texGenState + 9) != '\0' && (*(short *)(unitStateBase + 0x3d0c) == 0x2401)))) ||
             ((*(char *)(texGenState + 10) != '\0' && (*(short *)(unitStateBase + 0x3d30) == 0x2401)))) ||
@@ -1603,7 +1603,7 @@ LAB_0000909c:
       *texGenFlagCursor = '\x01';
       vtxTexGenReflectSTRFunc = PTR__gleVtxTextureCoordGenReflectSTR_00111474;
       genModeS = *(ushort *)(texGenState + -0x88);
-      if (genModeS != *(ushort *)(texGenState + -100)) goto LAB_00008f68;
+      if (genModeS != *(ushort *)(texGenState + -100)) goto evaluateTexGenEnabledAxes;
       if (*(char *)(texGenState + 10) == '\0') {
         if (genModeS == 0x2401) {
           *(undefined1 *)(glContext + 0x53e4) = 1;
@@ -1617,7 +1617,7 @@ LAB_0000909c:
             *(undefined **)(texGenFlagCursor + -4) = multiVtxTexGenEyeSTFunc;
           }
           else {
-LAB_00008ef8:
+setReflectSTTexGenFuncs:
             *(undefined1 *)(glContext + 0x53e5) = 1;
             *(undefined1 *)(glContext + 0x53e6) = 1;
             *(undefined **)(glContext + 0x53e0) = vtxTexGenReflectSTFunc;
@@ -1631,7 +1631,7 @@ LAB_00008ef8:
           *(undefined **)(texGenFlagCursor + -4) = multiVtxTexGenSphereSTFunc;
         }
         else {
-          if (genModeS != 0x8511) goto LAB_00008ef8;
+          if (genModeS != 0x8511) goto setReflectSTTexGenFuncs;
           *(undefined1 *)(glContext + 0x53e6) = 1;
           *(undefined1 *)(glContext + 0x53e5) = 1;
           *(undefined **)(glContext + 0x53e0) = vtxTexGenNormalSTFunc;
@@ -1639,14 +1639,14 @@ LAB_00008ef8:
         }
       }
       else {
-        if (genModeS != *(ushort *)(texGenState + -0x40)) goto LAB_00008f68;
+        if (genModeS != *(ushort *)(texGenState + -0x40)) goto evaluateTexGenEnabledAxes;
         if (genModeS == 0x8511) {
           *(undefined **)(glContext + 0x53e0) = vtxTexGenNormalSTRFunc;
           *(undefined1 *)(glContext + 0x53e6) = 1;
           multiVtxTexGenSTRFunc = multiVtxTexGenNormalSTRFunc;
         }
         else {
-          if (genModeS != 0x8512) goto LAB_00008f68;
+          if (genModeS != 0x8512) goto evaluateTexGenEnabledAxes;
           *(undefined1 *)(glContext + 0x53e6) = 1;
           *(undefined **)(glContext + 0x53e0) = vtxTexGenReflectSTRFunc;
           multiVtxTexGenSTRFunc = PTR__gleMultiVtxTextureCoordGenReflectSTR_00111470;
@@ -1801,9 +1801,9 @@ void _gleUpdatePolyMode(glContext)
     *(undefined1 *)(glContext + 0x4fe0) = polyModeOrCullActive;
     polyModeFallbackFlag = 0;
     if (!modeMismatchOrFlagged) {
-      if (glContextByte34da == '\0') goto LAB_0000951c;
+      if (glContextByte34da == '\0') goto storePolyModeFallbackFlag;
       if ((*(char *)(glContext + 0x4fe2) != '\0') && (*(char *)(glContext + 0x30aa) == '\0'))
-      goto LAB_00009508;
+      goto checkCullFaceActive;
     }
   }
   else {
@@ -1819,16 +1819,16 @@ void _gleUpdatePolyMode(glContext)
     *(undefined1 *)(glContext + 0x4fe0) = polyModeOrCullActive;
     polyModeFallbackFlag = 0;
     if (!modeMismatchOrFlagged) {
-      if (glContextByte34da == '\0') goto LAB_0000951c;
+      if (glContextByte34da == '\0') goto storePolyModeFallbackFlag;
       if (*(char *)(glContext + 0x4fe2) != '\0') {
-LAB_00009508:
+checkCullFaceActive:
         polyModeFallbackFlag = 0;
-        if (*(char *)(*(int *)(glContext + 0x468c) + 0x78) != '\0') goto LAB_0000951c;
+        if (*(char *)(*(int *)(glContext + 0x468c) + 0x78) != '\0') goto storePolyModeFallbackFlag;
       }
     }
   }
   polyModeFallbackFlag = 1;
-LAB_0000951c:
+storePolyModeFallbackFlag:
   *(undefined1 *)(glContext + 0x34de) = polyModeFallbackFlag;
   if ((*(int *)(glContext + 0x4e1c) == 0x1c00) &&
      ((**(uint **)(glContext + 0x468c) >> 1 & 1) != (**(uint **)(glContext + 0x468c) & 1))) {
@@ -3313,19 +3313,19 @@ void _gliExecDispatchTable(glContext)
       emptySlotMask = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x128) == 0);
       selectedDispatchTable = *(uint *)(glContext + 0x4680) & emptySlotMask | *(uint *)(glContext + 0x4684) & ~emptySlotMask;
       slotHandler = PTR__glEndRDirty_Exec_00112160;
-      goto LAB_0000ccc0;
+      goto storeEndExecSlot;
     }
     if (*(char *)(glContext + 0x4df8) == '\0') {
       emptySlotMask = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x128) == 0);
       selectedDispatchTable = *(uint *)(glContext + 0x4680) & emptySlotMask | *(uint *)(glContext + 0x4684) & ~emptySlotMask;
       slotHandler = PTR__glEndNoMat_Exec_00112168;
-      goto LAB_0000ccc0;
+      goto storeEndExecSlot;
     }
   }
   emptySlotMask = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x128) == 0);
   selectedDispatchTable = *(uint *)(glContext + 0x4680) & emptySlotMask | *(uint *)(glContext + 0x4684) & ~emptySlotMask;
   slotHandler = PTR__glEnd_Exec_00112164;
-LAB_0000ccc0:
+storeEndExecSlot:
   *(undefined **)(selectedDispatchTable + 0x128) = slotHandler;
   emptySlotMask = -(uint)(*(int *)(*(uint *)(glContext + 0x4684) + 0x130) == 0);
   *(undefined **)
@@ -5198,7 +5198,7 @@ int _glGetString_Exec(glContext, name)
       return (char *)0x0;
     }
     glErrorCode = 0x502;
-    goto LAB_0001231c;
+    goto setGlErrorAndReturnNull;
   }
   if (name == 0x1f03) {
     cursor2 = &_engine_extensions;
@@ -5283,7 +5283,7 @@ int _glGetString_Exec(glContext, name)
           srcCursor = "GL_ARB_texture_non_power_of_two";
           break;
         case 0x14:
-          if (*(char *)(glContext + 0x7584) != '\0') goto LAB_000122ec;
+          if (*(char *)(glContext + 0x7584) != '\0') goto nextExtensionIndex;
           srcCursor = "GL_ARB_vertex_buffer_object";
           break;
         case 0x15:
@@ -5472,7 +5472,7 @@ int _glGetString_Exec(glContext, name)
           dstCursor = dstCursor + 1;
         }
       }
-LAB_000122ec:
+nextExtensionIndex:
       loopIndex = loopIndex + 1;
       if (0x4e < (int)loopIndex) {
         *dstCursor = '\0';
@@ -5496,13 +5496,13 @@ LAB_000122ec:
         }
         return queriedString;
       }
-      goto LAB_00011cf8;
+      goto forwardGetStringToDriver;
     }
-    if (0x1f01 < name) goto LAB_00011cf8;
+    if (0x1f01 < name) goto forwardGetStringToDriver;
     nameMatches = name == 0x1f00;
-LAB_00011c44:
+testNameIsVendorOrDriverQuery:
     if (nameMatches) {
-LAB_00011cf8:
+forwardGetStringToDriver:
       queriedString = (char *)(**(code **)(glContext + 0x47bc))(*(undefined4 *)(glContext + 0x4688),name);
       return queriedString;
     }
@@ -5513,7 +5513,7 @@ LAB_00011cf8:
     }
     if (name < 0x8875) {
       nameMatches = name == 0x1f04;
-      goto LAB_00011c44;
+      goto testNameIsVendorOrDriverQuery;
     }
     if (name == 0x8b8c) {
       return "1.10";
@@ -5523,7 +5523,7 @@ LAB_00011cf8:
     return (char *)0x0;
   }
   glErrorCode = 0x500;
-LAB_0001231c:
+setGlErrorAndReturnNull:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return (char *)0x0;
 }
@@ -5693,40 +5693,40 @@ int _gliAttachDrawableWithOptions(glContext, drawableWord484c, drawableWord4848,
   if (attachResult == 2) {
     ((void (*)())_gliUpdatePluginConfig)(glContext,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,
                incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
-LAB_00012634:
+markPluginStateChanged:
     pluginStateChanged = true;
-LAB_00012638:
+revertDetachIfFallback:
     if (rendererMismatchMaskThenFallbackRendererRecord < 0) {
       _gliDetachRevert(glContext);
     }
-LAB_000126b8:
+attachResultSuccess:
     attachResult = 0;
   }
   else {
-    if ((attachResult < 2) || (attachResult == 4)) goto LAB_00012638;
-    if (attachResult < 4) goto LAB_00012634;
+    if ((attachResult < 2) || (attachResult == 4)) goto revertDetachIfFallback;
+    if (attachResult < 4) goto markPluginStateChanged;
     if (attachResult == 0x2720) {
       if ((drawableWord484c == 0) || (glContextByte85a5 = (uint)*(byte *)(glContext + 0x85a5), glContextByte85a5 == 0xff)) {
         attachResult = 0x2720;
-        goto LAB_00012744;
+        goto clearDrawableOnAttachError;
       }
       *(undefined1 *)(glContext + 0x85a7) = 1;
       rendererMismatchMaskThenFallbackRendererRecord = glContextByte85a5 * 0x2e0 + glContext;
       attachResult = (**(code **)(*(int *)(rendererMismatchMaskThenFallbackRendererRecord + 0x8884) + 0x138))
                         (*(undefined4 *)(rendererMismatchMaskThenFallbackRendererRecord + 0x85ac),drawableWord484c,drawableWord4848,forwardedArg5);
-      if (4 < attachResult) goto LAB_000126d8;
+      if (4 < attachResult) goto checkAttachResultNonzero;
       if (glContextByte85a5 != *(byte *)(glContext + 0x85a8)) {
         _gliSwitchPlugin(glContext,glContextByte85a5);
         pluginStateChanged = true;
       }
-      goto LAB_000126b8;
+      goto attachResultSuccess;
     }
     if (rendererMismatchMaskThenFallbackRendererRecord < 0) {
       _gliDetachRevert(glContext);
     }
-LAB_000126d8:
+checkAttachResultNonzero:
     if (attachResult != 0) {
-LAB_00012744:
+clearDrawableOnAttachError:
       *(undefined4 *)(glContext + 0x4848) = 0;
       *(undefined4 *)(glContext + 0x484c) = 0;
       if ((*(char *)(glContext + 0x4692) != '\0') && (*(char *)(glContext + 0x4691) == '\0')) {
@@ -5734,7 +5734,7 @@ LAB_00012744:
       }
       *(undefined1 *)(glContext + 0x4691) = 0;
       *(undefined1 *)(glContext + 0x4692) = 1;
-      goto LAB_00012774;
+      goto setCurrentPluginDispatchTable;
     }
   }
   glContextByte4692 = '\0';
@@ -5753,7 +5753,7 @@ LAB_00012744:
   }
   *(undefined1 *)(glContext + 0x4691) = glContextByte4691;
   *(undefined4 *)(glContext + 0x757c) = 0xffffffff;
-LAB_00012774:
+setCurrentPluginDispatchTable:
   ((void (*)())_gliSetCurrentPluginDispatchTable)(glContext);
   return attachResult;
 }
@@ -5922,7 +5922,7 @@ void _glGetIntegerv_Exec(glContext, pname, params)
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00012aa8;
+      goto setGlErrorAndReturn;
     }
     if (remaining != -1) {
       if (valueType[0] == 0x1404) {
@@ -5970,7 +5970,7 @@ void _glGetIntegerv_Exec(glContext, pname, params)
     return;
   }
   glErrorCode = 0x502;
-LAB_00012aa8:
+setGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -6035,32 +6035,32 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
   valueCount = 1;
   if (pname == 0x6092) {
     scalarResult = (uint)*(ushort *)(glContext + 0x2808);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (0x6092 < pname) {
     if (pname == 0x84e2) {
       scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xb4);
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (0x84e2 < pname) {
       if (pname == 0x86aa) {
         scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 0xac);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0x86ab) {
         if (pname == 0x854e) {
           scalarResult = *(uint *)(glContext + 0x41fc);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0x854f) {
           if (pname == 0x8505) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0xa4);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname < 0x8506) {
             if (pname == 0x84ef) {
               scalarResult = (uint)*(ushort *)(glContext + 0x3176);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname < 0x84f0) {
               if (pname == 0x84e5) {
@@ -6090,13 +6090,13 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                   if ((int)otherLimit < (int)scalarResult) {
                     scalarResult = otherLimit;
                   }
-                  goto LAB_00015efc;
+                  goto storeMatrixModeValueReturnOne;
                 }
                 matrixPtr = glContext + 0x1c40;
               }
-              goto LAB_00014d40;
+              goto getTransposeMatrixd;
             }
-            if (pname == 0x84f8) goto LAB_00015960;
+            if (pname == 0x84f8) goto loadRendererRecordWordE8;
             if (0x84f8 < pname) {
               if (pname == 0x84ff) {
                 scalarResult = (uint)(int)*(float *)(*(int *)(glContext + 0x468c) + 0xac);
@@ -6113,17 +6113,17 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                 }
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0xa0);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
-            if (pname == 0x84f5) goto LAB_000155d4;
+            if (pname == 0x84f5) goto getTexUnitFlagBit2;
             if (pname != 0x84f6) {
               return 0;
             }
-            goto LAB_00015948;
+            goto loadTexUnitObjectField4;
           }
           if (pname == 0x851f) {
             scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x4a60) + 0x342);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x851f < pname) {
             if (pname == 0x852a) {
@@ -6143,18 +6143,18 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                   }
                   scalarResult = (uint)*(byte *)(glContext + 0x41f8);
                 }
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname == 0x8534) {
                 scalarResult = (uint)*(ushort *)(glContext + 0x317a);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (0x8534 < pname) {
                 if (pname != 0x854d) {
                   return 0;
                 }
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x98);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname != 0x852b) {
                 return 0;
@@ -6164,11 +6164,11 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
               values[2] = (double)*(float *)(glContext + 0x4218);
               fourthComponent = (double)*(float *)(glContext + 0x421c);
             }
-            goto LAB_00015a8c;
+            goto storeFourthComponentDouble;
           }
           if (pname == 0x8514) {
             scalarResult = *(uint *)(*(int *)(*(int *)(glContext + 0x53d4) * 0x14 + glContext + 0x5154) + 4);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x8514 < pname) {
             if (pname == 0x851c) {
@@ -6180,14 +6180,14 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
               }
               scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 0x348);
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname != 0x850a) {
             if (pname != 0x8513) {
               return 0;
             }
             scalarResult = *(uint *)(*(int *)(glContext + 0x53d4) * 0x7c + glContext + 0x3534) & 1;
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           matrixPtr = glContext + 0x1d00;
         }
@@ -6232,11 +6232,11 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                   }
                   scalarResult = (uint)*(byte *)(*(int *)(glContext + 0x468c) + 0xc6);
                 }
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname == 0x86a6) {
                 scalarResult = (uint)*(byte *)(glContext + 0x4662);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname < 0x86a7) {
                 if (pname == 0x86a4) {
@@ -6248,7 +6248,7 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                   }
                   scalarResult = (uint)*(byte *)(glContext + 0x4660);
                 }
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname != 0x86a8) {
                 if (pname < 0x86a9) {
@@ -6257,19 +6257,19 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                 else {
                   scalarResult = *(ushort *)(*(int *)(glContext + 0x4a60) + 0xb0) & 0xffff7fff;
                 }
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               *values = (double)*(float *)(glContext + 0x2d0);
               values[1] = (double)*(float *)(glContext + 0x2d4);
               values[2] = (double)*(float *)(glContext + 0x2d8);
               fourthComponent = (double)*(float *)(glContext + 0x2dc);
-              goto LAB_00015a8c;
+              goto storeFourthComponentDouble;
             }
             if (pname != 0x85b4) {
               if (pname < 0x85b5) {
                 if (pname == 0x85b1) {
                   scalarResult = *(uint *)(glContext + 0x507c);
-                  goto LAB_00015f48;
+                  goto storeScalarResultReturnOne;
                 }
                 if (pname < 0x85b2) {
                   if (pname == 0x855a) {
@@ -6281,59 +6281,59 @@ int _gleGetState(glContext, pname, values, valueType, valueIsDoubleFlag)
                     }
                     scalarResult = (uint)*(byte *)(glContext + 0x30ae);
                   }
-                  goto LAB_00015f48;
+                  goto storeScalarResultReturnOne;
                 }
                 if (pname == 0x85b2) {
                   scalarResult = (uint)*(byte *)(glContext + 0x31e6);
-                  goto LAB_00015f48;
+                  goto storeScalarResultReturnOne;
                 }
                 if (pname != 0x85b3) {
                   return 0;
                 }
-LAB_000155d4:
+getTexUnitFlagBit2:
                 scalarResult = *(uint *)(*(int *)(glContext + 0x53d4) * 0x7c + glContext + 0x3534) >> 2 & 1;
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname == 0x8620) {
                 scalarResult = (uint)*(byte *)(glContext + 0x4664);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (0x8620 < pname) {
                 if (pname == 0x862f) {
                   scalarResult = 8;
-                  goto LAB_00015f48;
+                  goto storeScalarResultReturnOne;
                 }
                 if (pname < 0x8630) {
                   if (pname != 0x862e) {
                     return 0;
                   }
                   scalarResult = 2;
-                  goto LAB_00015f48;
+                  goto storeScalarResultReturnOne;
                 }
                 if (pname != 0x8640) {
                   return 0;
                 }
                 currentMatrixPtr = *(int *)(*(int *)(glContext + 0x4ff4) * 4 + glContext + 0x4ffc);
-                goto LAB_00014c5c;
+                goto computeStackDepthPlusOne;
               }
               if (pname == 0x85b5) {
                 scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 4);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname != 0x85b6) {
                 return 0;
               }
-LAB_00015960:
+loadRendererRecordWordE8:
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0xe8);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
-LAB_00015948:
+loadTexUnitObjectField4:
             scalarResult = *(uint *)(*(int *)(*(int *)(glContext + 0x53d4) * 0x14 + glContext + 0x515c) + 4);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           matrixPtr = glContext + *(int *)(glContext + 0x4ff4) * 0x40 + 0x1bc0;
         }
-LAB_00014c84:
+getCurrentMatrixd:
         _gleGetMatrixd(matrixPtr,values);
       }
       else {
@@ -6343,12 +6343,12 @@ LAB_00014c84:
           if (edgeFlagArrayBuffer != 0) {
             scalarResult = *(uint *)(edgeFlagArrayBuffer + 4);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0x889c) {
           if (pname == 0x883d) {
             scalarResult = (uint)*(ushort *)(glContext + 0x30e2);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x883d < pname) {
             if (pname == 0x8894) {
@@ -6357,7 +6357,7 @@ LAB_00014c84:
               if (arrayBuffer != 0) {
                 scalarResult = *(uint *)(arrayBuffer + 4);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (0x8894 < pname) {
               if (pname == 0x8897) {
@@ -6407,11 +6407,11 @@ LAB_00014c84:
                   scalarResult = *(uint *)(texCoordArrayBuffer + 4);
                 }
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname == 0x8872) {
               scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xb6);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname < 0x8873) {
               if (pname == 0x8869) {
@@ -6423,25 +6423,25 @@ LAB_00014c84:
                 }
                 scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xba);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname == 0x8890) {
               scalarResult = (uint)*(byte *)(glContext + 0x312a);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname != 0x8891) {
               return 0;
             }
             *values = *(double *)(glContext + 0x312c);
             secondValue = *(double *)(glContext + 0x3134);
-LAB_00015cf4:
+storeSecondDoubleReturnTwo:
             valueCount = 2;
             values[1] = secondValue;
-            goto LAB_00015d48;
+            goto setDoubleResultTypeReturnCount;
           }
           if (pname == 0x8801) {
             scalarResult = (uint)*(ushort *)(glContext + 0x351a);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x8801 < pname) {
             if (pname == 0x8804) {
@@ -6479,14 +6479,14 @@ LAB_00015cf4:
                 }
               }
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x8723 < pname) {
             if (pname != 0x8800) {
               return 0;
             }
             scalarResult = (uint)*(ushort *)(glContext + 0x3518);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname < 0x8722) {
             if (pname == 0x86ab) {
@@ -6498,15 +6498,15 @@ LAB_00015cf4:
               }
               scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 0x334) >> 0x15 & 1;
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           matrixPtr = glContext + pname * 0x40 + -0x21ab40;
-          goto LAB_00014c84;
+          goto getCurrentMatrixd;
         }
         if (pname == 0x8a10) {
           *(uint *)values = *(uint *)(*(int *)(glContext + 0x468c) + 0x1c);
           scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x20);
-          goto LAB_00015638;
+          goto storeSecondIntReturnTwo;
         }
         if (0x8a10 < pname) {
           if (pname == 0x8b4d) {
@@ -6579,14 +6579,14 @@ LAB_00015cf4:
             }
             scalarResult = (uint)*(byte *)(glContext + 0x50b5);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x88ef) {
           scalarResult = 0;
           if (*(int *)(glContext + 0x4a6c) != 0) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x4a6c) + 4);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0x88ef < pname) {
           if (pname == 0x897c) {
@@ -6598,7 +6598,7 @@ LAB_00015cf4:
                 return 0;
               }
               scalarResult = *(byte *)(glContext + 0x7583) + 0x404;
-              goto LAB_00015efc;
+              goto storeMatrixModeValueReturnOne;
             }
             scalarResult = *(uint *)(glContext + 0x3520) >> 2 & 1;
           }
@@ -6617,7 +6617,7 @@ LAB_00015cf4:
             }
             scalarResult = (uint)*(byte *)(*(int *)(glContext + 0x468c) + 0x27);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x889e) {
           scalarResult = 0;
@@ -6625,7 +6625,7 @@ LAB_00015cf4:
           if (weightArrayBuffer != 0) {
             scalarResult = *(uint *)(weightArrayBuffer + 4);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0x889f) {
           if (pname == 0x889c) {
@@ -6645,7 +6645,7 @@ LAB_00015cf4:
               scalarResult = *(uint *)(fogCoordArrayBuffer + 4);
             }
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname != 34999) {
           if (pname != 0x88ed) {
@@ -6655,23 +6655,23 @@ LAB_00015cf4:
           if (*(int *)(glContext + 0x4a68) != 0) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x4a68) + 4);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         matrixPtr = glContext + *(int *)(glContext + 0x4ff4) * 0x40 + 0x1bc0;
-LAB_00014d40:
+getTransposeMatrixd:
         _gleGetTransposeMatrixd(matrixPtr,values);
       }
       valueCount = 0x10;
-      goto LAB_00015d48;
+      goto setDoubleResultTypeReturnCount;
     }
     if (pname == 0x809f) {
       scalarResult = (uint)*(byte *)(glContext + 0x41f2);
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname < 0x80a0) {
       if (pname == 0x806d) {
         scalarResult = *(uint *)(glContext + 0x31dc);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (0x806d < pname) {
         if (pname == 0x807e) {
@@ -6795,7 +6795,7 @@ LAB_00014d40:
         else {
           scalarResult = (uint)*(byte *)(glContext + 0x41f1);
         }
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname == 0x8021) {
         floatStateValue = (double)*(float *)(glContext + 0x339c);
@@ -6803,7 +6803,7 @@ LAB_00014d40:
       else if (pname < 0x8022) {
         if (pname == 0x8011) {
           scalarResult = *(uint *)(glContext + 0x3410) >> 1 & 1;
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0x8012) {
           if (pname != 0x8005) {
@@ -6827,13 +6827,13 @@ LAB_00014d40:
               }
               scalarResult = *(uint *)(glContext + 0x3410) & 1;
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           *values = (double)*(float *)(glContext + 0x30d0);
           values[1] = (double)*(float *)(glContext + 0x30d4);
           values[2] = (double)*(float *)(glContext + 0x30d8);
           fourthComponent = (double)*(float *)(glContext + 0x30dc);
-          goto LAB_00015a8c;
+          goto storeFourthComponentDouble;
         }
         if (pname == 0x801d) {
           floatStateValue = (double)*(float *)(glContext + 0x3398);
@@ -6841,7 +6841,7 @@ LAB_00014d40:
         else if (pname < 0x801e) {
           if (pname == 0x8012) {
             scalarResult = *(uint *)(glContext + 0x3410) >> 2 & 1;
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname != 0x801c) {
             return 0;
@@ -6886,11 +6886,11 @@ LAB_00014d40:
           else {
             scalarResult = *(uint *)(0x31b4 + glContext);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x8024) {
           scalarResult = *(uint *)(glContext + 0x3410) >> 4 & 1;
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0x8024 < pname) {
           if (pname == 0x802e) {
@@ -6902,7 +6902,7 @@ LAB_00014d40:
             }
             scalarResult = (uint)*(byte *)(glContext + 0x34dd);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x8022) {
           floatStateValue = (double)*(float *)(glContext + 0x33a4);
@@ -6918,7 +6918,7 @@ LAB_00014d40:
     else {
       if (pname == 0x80f0) {
         scalarResult = *(uint *)(glContext + 0x5080);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0x80f1) {
         if (pname == 0x80b8) {
@@ -6927,12 +6927,12 @@ LAB_00014d40:
         else if (pname < 0x80b9) {
           if (pname == 0x80b1) {
             matrixPtr = glContext + 0x1c40;
-            goto LAB_00014c84;
+            goto getCurrentMatrixd;
           }
           if (pname < 0x80b2) {
             if (pname == 0x80a9) {
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x5c);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname < 0x80aa) {
               if (pname == 0x80a0) {
@@ -6944,14 +6944,14 @@ LAB_00014d40:
                 }
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x58);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname != 0x80aa) {
               if (pname != 0x80ab) {
                 return 0;
               }
               scalarResult = (uint)*(byte *)(glContext + 0x41f4);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             floatStateValue = (double)*(float *)(glContext + 0x41ec);
           }
@@ -6965,10 +6965,10 @@ LAB_00014d40:
                   return 0;
                 }
                 scalarResult = 5;
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord = *(int *)(glContext + 0x5004);
-              goto LAB_00014bf4;
+              goto computeMatrixStackDepthPlusOne;
             }
             if (pname == 0x80b6) {
               floatStateValue = (double)*(float *)(glContext + 0x336c);
@@ -6984,7 +6984,7 @@ LAB_00014d40:
         else {
           if (pname == 0x80ca) {
             scalarResult = (uint)*(ushort *)(glContext + 0x30ce);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0x80ca < pname) {
             if (pname == 0x80d1) {
@@ -7016,7 +7016,7 @@ LAB_00014d40:
               }
               scalarResult = 150000;
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname == 0x80bb) {
             floatStateValue = (double)*(float *)(glContext + 0x3378);
@@ -7027,9 +7027,9 @@ LAB_00014d40:
                 if (pname != 0x80c9) {
                   return 0;
                 }
-                goto LAB_00014d8c;
+                goto getBlendSrcFactor;
               }
-              goto LAB_00014d84;
+              goto getBlendDstFactor;
             }
             if (pname == 0x80b9) {
               floatStateValue = (double)*(float *)(glContext + 0x3368);
@@ -7075,7 +7075,7 @@ LAB_00014d40:
                 *(uint *)(values + 3) = 0x3ff00000;
                 *(uint *)((int)values + 0x1c) = 0;
                 values[2] = (double)glContextFloat2c8;
-                goto LAB_00015a90;
+                goto markDoubleResultReturn;
               }
               if (pname != 0x845a) {
                 return 0;
@@ -7088,7 +7088,7 @@ LAB_00014d40:
               scalarResult = (uint)(int)*(float *)(*(int *)(glContext + 0x468c) + 0x60);
               *(uint *)values = scalarResult;
               rangeMax = *(float *)(*(int *)(glContext + 0x468c) + 100);
-LAB_00014828:
+storeRangeMaxIntReturnTwo:
               *(int *)(values + 1) = (int)rangeMax;
               if (scalarResult == 0) {
                 *(uint *)values = 1;
@@ -7107,12 +7107,12 @@ LAB_00014828:
                   scalarResult = (uint)(int)*(float *)(*(int *)(glContext + 0x468c) + 0x6c);
                   *(uint *)values = scalarResult;
                   rangeMax = *(float *)(*(int *)(glContext + 0x468c) + 0x70);
-                  goto LAB_00014828;
+                  goto storeRangeMaxIntReturnTwo;
                 }
                 matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord = *(int *)(glContext + 0x53d8);
               }
               scalarResult = matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord + 0x84c0;
-              goto LAB_00015efc;
+              goto storeMatrixModeValueReturnOne;
             }
             if (pname == 0x845c) {
               scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 0x94);
@@ -7124,16 +7124,16 @@ LAB_00014828:
               scalarResult = *(uint *)(*(int *)(glContext + 0x4a60) + 0x334) >> 0x14 & 1;
             }
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x81a8) {
           scalarResult = *(uint *)(glContext + 0x4984);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0x81a8 < pname) {
           if (pname == 0x81fb) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x53d4) * 0x7c + glContext + 0x3534) >> 8 & 1;
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname < 0x81fc) {
             if (pname == 0x81a9) {
@@ -7145,7 +7145,7 @@ LAB_00014828:
               }
               scalarResult = (uint)*(ushort *)(glContext + 0x30a8);
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname != 0x8406) {
             if (pname < 0x8407) {
@@ -7160,16 +7160,16 @@ LAB_00014828:
               }
               scalarResult = (uint)*(ushort *)(glContext + 0x3166);
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           glContextPtr4854 = *(int *)(glContext + 0x4854);
           *values = (double)*(float *)(glContextPtr4854 + -0x1c0);
           values[1] = (double)*(float *)(glContextPtr4854 + -0x1bc);
           floatStateValueB = *(float *)(glContextPtr4854 + -0x1b8);
-LAB_00015d40:
+storeThirdDoubleReturnThree:
           valueCount = 3;
           values[2] = (double)floatStateValueB;
-          goto LAB_00015d48;
+          goto setDoubleResultTypeReturnCount;
         }
         if (pname == 0x8128) {
           floatStateValue = (double)*(float *)(glContext + 0x3428);
@@ -7181,12 +7181,12 @@ LAB_00015d40:
                 return 0;
               }
               scalarResult = (uint)*(ushort *)(glContext + 0x3178);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             *values = (double)*(float *)(glContext + 0x342c);
             values[1] = (double)*(float *)(glContext + 0x3430);
             floatStateValueB = *(float *)(glContext + 0x3434);
-            goto LAB_00015d40;
+            goto storeThirdDoubleReturnThree;
           }
           if (pname == 0x8126) {
             floatStateValue = (double)*(float *)(glContext + 0x3420);
@@ -7200,24 +7200,24 @@ LAB_00015d40:
         }
       }
     }
-    goto LAB_0001467c;
+    goto storeSingleDoubleValue;
   }
   if (pname == 0xc61) {
     if (7 < *(int *)(glContext + 0x53d4)) {
       return -1;
     }
     scalarResult = (uint)*(byte *)(*(int *)(glContext + 0x53d4) * 0x94 + glContext + 0x3d79);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (0xc61 < pname) {
     if (pname == 0xd3b) {
       scalarResult = 0x10;
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname < 0xd3c) {
       if (pname == 0xd11) {
         scalarResult = *(uint *)(glContext + 0x3414) >> 1 & 1;
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0xd12) {
         if (pname == 0xcf0) {
@@ -7339,7 +7339,7 @@ LAB_00015d40:
           }
           scalarResult = *(uint *)(glContext + 0x3414) & 1;
         }
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname == 0xd1e) {
         floatStateValue = (double)*(float *)(glContext + 0x320c);
@@ -7363,7 +7363,7 @@ LAB_00015d40:
                 }
                 scalarResult = *(uint *)(glContext + 0x3210);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname == 0xd15) {
               floatStateValue = (double)*(float *)(glContext + 0x31e8);
@@ -7403,7 +7403,7 @@ LAB_00015d40:
       else {
         if (pname == 0xd34) {
           scalarResult = 0x100;
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0xd34 < pname) {
           if (pname == 0xd37) {
@@ -7427,15 +7427,15 @@ LAB_00015d40:
             if (0xd39 < pname) {
               *(uint *)values = *(uint *)(*(int *)(glContext + 0x468c) + 0xc);
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x10);
-              goto LAB_00015638;
+              goto storeSecondIntReturnTwo;
             }
             scalarResult = 5;
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0xd31) {
           scalarResult = 8;
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0xd31 < pname) {
           if (pname == 0xd32) {
@@ -7447,14 +7447,14 @@ LAB_00015d40:
             }
             scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x468c) + 0xbc);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname != 0xd1f) {
           if (pname != 0xd30) {
             return 0;
           }
           scalarResult = 10;
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         floatStateValue = (double)*(float *)(glContext + 0x3208);
       }
@@ -7462,12 +7462,12 @@ LAB_00015d40:
     else {
       if (pname == 0xdb2) {
         scalarResult = (uint)*(byte *)(glContext + 0x74ed);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0xdb3) {
         if (pname == 0xd70) {
           scalarResult = (*(int *)(glContext + 0x4fbc) - glContext) + -0x4e2c >> 2;
-          goto LAB_00015efc;
+          goto storeMatrixModeValueReturnOne;
         }
         if (0xd70 < pname) {
           if (pname == 0xd94) {
@@ -7524,13 +7524,13 @@ LAB_00015d40:
           else {
             scalarResult = (uint)*(byte *)(glContext + 0x74ec);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0xd55) {
           framebufferObject = *(int *)(glContext + 0x744c);
           if (framebufferObject == 0) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x38);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           attachmentIndexThenBody = 0;
           srcCursor = (int *)(framebufferObject + 0xd4);
@@ -7541,7 +7541,7 @@ LAB_00015d40:
             attachmentIndexThenBody = attachmentIndexThenBody + 1;
           } while (attachmentIndexThenBody < 4);
           scalarResult = 0;
-          if (attachmentIndexThenBody == 4) goto LAB_00015f48;
+          if (attachmentIndexThenBody == 4) goto storeScalarResultReturnOne;
           attachmentRecord = attachmentIndexThenBody * 0x18 + framebufferObject;
           attachmentIndexThenBody = *(int *)(attachmentIndexThenBody * 4 + framebufferObject + 0xd4) + 0x10;
           attachmentParamB = *(undefined4 *)(attachmentRecord + 0x38);
@@ -7552,7 +7552,7 @@ LAB_00015d40:
           if (0xd55 < pname) {
             if (pname == 0xd58) {
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x44);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (0xd58 < pname) {
               if (pname == 0xd5a) {
@@ -7567,7 +7567,7 @@ LAB_00015d40:
                 }
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x50);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname != 0xd56) {
               if (pname != 0xd57) {
@@ -7576,10 +7576,10 @@ LAB_00015d40:
               framebufferObject = *(int *)(glContext + 0x744c);
               if (framebufferObject == 0) {
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x40);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               scalarResult = 0;
-              if (*(int *)(framebufferObject + 0xe8) == 0) goto LAB_00015450;
+              if (*(int *)(framebufferObject + 0xe8) == 0) goto storeIntReturnOne;
               glContextPtr479c = *(code **)(glContext + 0x479c);
               attachmentParamB = *(undefined4 *)(framebufferObject + 0xb0);
               rendererTextureName = *(undefined4 *)
@@ -7587,12 +7587,12 @@ LAB_00015d40:
               sizeQueryEnum = 0x884a;
               glContextWord4688 = *(undefined4 *)(glContext + 0x4688);
               attachmentParamA = *(undefined4 *)(framebufferObject + 0xac);
-              goto LAB_00015488;
+              goto queryDriverTextureLevelParam;
             }
             framebufferObject = *(int *)(glContext + 0x744c);
             if (framebufferObject == 0) {
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x3c);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             scalarResult = 0;
             if (*(int *)(framebufferObject + 0xe4) != 0) {
@@ -7603,15 +7603,15 @@ LAB_00015d40:
               sizeQueryEnum = 0x884a;
               glContextWord4688 = *(undefined4 *)(glContext + 0x4688);
               attachmentParamA = *(undefined4 *)(framebufferObject + 0x94);
-              goto LAB_00015488;
+              goto queryDriverTextureLevelParam;
             }
-            goto LAB_00015450;
+            goto storeIntReturnOne;
           }
           if (pname == 0xd52) {
             framebufferObject = *(int *)(glContext + 0x744c);
             if (framebufferObject == 0) {
               scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x2c);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             attachmentIndexThenBody = 0;
             srcCursor = (int *)(framebufferObject + 0xd4);
@@ -7622,7 +7622,7 @@ LAB_00015d40:
               attachmentIndexThenBody = attachmentIndexThenBody + 1;
             } while (attachmentIndexThenBody < 4);
             scalarResult = 0;
-            if (attachmentIndexThenBody == 4) goto LAB_00015f48;
+            if (attachmentIndexThenBody == 4) goto storeScalarResultReturnOne;
             attachmentRecord = attachmentIndexThenBody * 0x18 + framebufferObject;
             attachmentIndexThenBody = *(int *)(attachmentIndexThenBody * 4 + framebufferObject + 0xd4) + 0x10;
             attachmentParamB = *(undefined4 *)(attachmentRecord + 0x38);
@@ -7640,13 +7640,13 @@ LAB_00015d40:
                 }
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x28);
               }
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname == 0xd53) {
               framebufferObject = *(int *)(glContext + 0x744c);
               if (framebufferObject == 0) {
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x30);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               attachmentIndexThenBody = 0;
               srcCursor = (int *)(framebufferObject + 0xd4);
@@ -7657,7 +7657,7 @@ LAB_00015d40:
                 attachmentIndexThenBody = attachmentIndexThenBody + 1;
               } while (attachmentIndexThenBody < 4);
               scalarResult = 0;
-              if (attachmentIndexThenBody == 4) goto LAB_00015f48;
+              if (attachmentIndexThenBody == 4) goto storeScalarResultReturnOne;
               attachmentRecord = attachmentIndexThenBody * 0x18 + framebufferObject;
               attachmentIndexThenBody = *(int *)(attachmentIndexThenBody * 4 + framebufferObject + 0xd4) + 0x10;
               attachmentParamB = *(undefined4 *)(attachmentRecord + 0x38);
@@ -7671,7 +7671,7 @@ LAB_00015d40:
               framebufferObject = *(int *)(glContext + 0x744c);
               if (framebufferObject == 0) {
                 scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x34);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               attachmentIndexThenBody = 0;
               srcCursor = (int *)(framebufferObject + 0xd4);
@@ -7682,7 +7682,7 @@ LAB_00015d40:
                 attachmentIndexThenBody = attachmentIndexThenBody + 1;
               } while (attachmentIndexThenBody < 4);
               scalarResult = 0;
-              if (attachmentIndexThenBody == 4) goto LAB_00015f48;
+              if (attachmentIndexThenBody == 4) goto storeScalarResultReturnOne;
               attachmentRecord = attachmentIndexThenBody * 0x18 + framebufferObject;
               attachmentIndexThenBody = *(int *)(attachmentIndexThenBody * 4 + framebufferObject + 0xd4) + 0x10;
               attachmentParamB = *(undefined4 *)(attachmentRecord + 0x38);
@@ -7695,18 +7695,18 @@ LAB_00015d40:
         glContextPtr479c = *(code **)(glContext + 0x479c);
         glContextWord4688 = *(undefined4 *)(glContext + 0x4688);
         attachmentParamA = *(undefined4 *)(attachmentRecord + 0x34);
-LAB_00015488:
+queryDriverTextureLevelParam:
         (*glContextPtr479c)(glContextWord4688,rendererTextureName,attachmentParamA,attachmentParamB,sizeQueryEnum,values);
         return 1;
       }
       if (pname == 0xdf1) {
         scalarResult = *(uint *)(glContext + 0x4fd4);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0xdf2) {
         if (pname == 0xdb8) {
           scalarResult = (uint)*(byte *)(glContext + 0x74ea);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0xdb9) {
           if (pname == 0xdb5) {
@@ -7732,26 +7732,26 @@ LAB_00015488:
             }
             scalarResult = (uint)*(byte *)(glContext + 0x74e9);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0xdd2) {
           *values = (double)*(float *)(glContext + 0x74bc);
           values[1] = (double)*(float *)(glContext + 0x74c0);
           values[2] = (double)*(float *)(glContext + 0x74cc);
           fourthComponent2 = (double)*(float *)(glContext + 0x74d0);
-          goto LAB_00014704;
+          goto storeFourthDoubleReturnFour;
         }
         if (0xdd2 < pname) {
           if (pname == 0xde0) {
             scalarResult = *(uint *)(*(int *)(glContext + 0x53d4) * 0x7c + glContext + 0x3534) >> 4 & 1;
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0xde0 < pname) {
             if (pname != 0xde1) {
               return 0;
             }
             scalarResult = *(uint *)(*(int *)(glContext + 0x53d4) * 0x7c + glContext + 0x3534) >> 3 & 1;
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname != 0xdd3) {
             return 0;
@@ -7759,12 +7759,12 @@ LAB_00015488:
           *values = (double)CONCAT44(0x43300000,*(uint *)(glContext + 0x74b8) ^ 0x80000000) -
                      DOUBLE_00108d58;
           intToDoubleMagicThenValue = (double)CONCAT44(0x43300000,*(uint *)(glContext + 0x74c8) ^ 0x80000000) - intToDoubleMagicThenValue;
-          goto LAB_00014860;
+          goto storeSecondRangeDoubleReturnTwo;
         }
         if (pname == 0xdd0) {
           *values = (double)*(float *)(glContext + 0x74ac);
           secondValue = (double)*(float *)(glContext + 0x74b0);
-          goto LAB_00015cf4;
+          goto storeSecondDoubleReturnTwo;
         }
         if (pname != 0xdd1) {
           return 0;
@@ -7776,7 +7776,7 @@ LAB_00015488:
       else {
         if (pname == 0x2a02) {
           scalarResult = (uint)*(byte *)(glContext + 0x34dc);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0x2a02 < pname) {
           if (pname < 0x4008) {
@@ -7799,12 +7799,12 @@ LAB_00015488:
             }
             scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x9c);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0x1700) {
-LAB_00014c74:
+selectModelviewMatrix:
           matrixPtr = glContext + 0x1cc0;
-          goto LAB_00014c84;
+          goto getCurrentMatrixd;
         }
         if (pname < 0x1701) {
           if (pname == 0xdf2) {
@@ -7816,29 +7816,29 @@ LAB_00014c74:
             }
             scalarResult = *(uint *)(glContext + 0x4e28);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname != 0x2a00) {
           if (pname != 0x2a01) {
             return 0;
           }
           scalarResult = (uint)*(byte *)(glContext + 0x34db);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         floatStateValue = (double)*(float *)(glContext + 0x34cc);
       }
     }
-    goto LAB_0001467c;
+    goto storeSingleDoubleValue;
   }
   if (pname == 0xb74) {
     scalarResult = (uint)*(ushort *)(glContext + 0x3124);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (pname < 0xb75) {
     if (pname == 0xb40) {
       *(uint *)values = (uint)*(ushort *)(glContext + 0x34d0);
       scalarResult = (uint)*(ushort *)(glContext + 0x34d2);
-LAB_00015638:
+storeSecondIntReturnTwo:
       *(uint *)(values + 1) = scalarResult;
       return 2;
     }
@@ -7846,15 +7846,15 @@ LAB_00015638:
       if (pname == 0xb12) {
         *values = (double)*(float *)(*(int *)(glContext + 0x468c) + 0x60);
         intToDoubleMagicThenValue = (double)*(float *)(*(int *)(glContext + 0x468c) + 100);
-LAB_00014860:
+storeSecondRangeDoubleReturnTwo:
         valueCount = 2;
         values[1] = intToDoubleMagicThenValue;
-        goto LAB_00015d48;
+        goto setDoubleResultTypeReturnCount;
       }
       if (0xb12 < pname) {
         if (pname == 0xb24) {
           scalarResult = (uint)*(byte *)(glContext + 0x318c);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0xb24 < pname) {
           if (pname == 0xb30) {
@@ -7886,11 +7886,11 @@ LAB_00014860:
               }
             }
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname == 0xb21) {
           scalarResult = (uint)(int)*(float *)(glContext + 0x3180);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0xb22) {
           if (pname != 0xb13) {
@@ -7898,7 +7898,7 @@ LAB_00014860:
               return 0;
             }
             scalarResult = (uint)*(byte *)(glContext + 0x318d);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           floatStateValue = (double)*(float *)(*(int *)(glContext + 0x468c) + 0x68);
         }
@@ -7906,39 +7906,39 @@ LAB_00014860:
           if (pname == 0xb22) {
             *values = (double)*(float *)(*(int *)(glContext + 0x468c) + 0x6c);
             intToDoubleMagicThenValue = (double)*(float *)(*(int *)(glContext + 0x468c) + 0x70);
-            goto LAB_00014860;
+            goto storeSecondRangeDoubleReturnTwo;
           }
           if (pname != 0xb23) {
             return 0;
           }
           floatStateValue = (double)*(float *)(*(int *)(glContext + 0x468c) + 0x74);
         }
-        goto LAB_0001467c;
+        goto storeSingleDoubleValue;
       }
       if (pname == 0xb05) {
         *(uint *)values = 0x3ff00000;
         *(uint *)((int)values + 4) = 0;
-        goto LAB_00015d48;
+        goto setDoubleResultTypeReturnCount;
       }
       if (0xb05 < pname) {
         if (pname == 0xb08) {
           scalarResult = (uint)*(byte *)(glContext + 0x2ef);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (0xb08 < pname) {
           if (pname == 0xb10) {
             scalarResult = (uint)*(byte *)(glContext + 0x343c);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (0xb10 < pname) {
             scalarResult = (uint)(int)*(float *)(glContext + 0x341c);
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname != 0xb09) {
             return 0;
           }
           floatStateValue = (double)*(float *)(*(int *)(glContext + 0x4854) + -0x1d8);
-          goto LAB_0001467c;
+          goto storeSingleDoubleValue;
         }
         if (pname == 0xb06) {
           if (7 < *(int *)(glContext + 0x53d4)) {
@@ -7960,17 +7960,17 @@ LAB_00014860:
           values[2] = (double)*(float *)(glContext + 0x2e8);
           fourthComponent2 = (double)*(float *)(glContextPtr4854 + -0x1e4);
         }
-LAB_00014704:
+storeFourthDoubleReturnFour:
         valueCount = 4;
         values[3] = fourthComponent2;
-        goto LAB_00015d48;
+        goto setDoubleResultTypeReturnCount;
       }
       if (pname == 0xb02) {
         valueCount = 3;
         *values = (double)*(float *)(glContext + 0x2b0);
         values[1] = (double)*(float *)(glContext + 0x2b4);
         values[2] = (double)*(float *)(glContext + 0x2b8);
-        goto LAB_00015a90;
+        goto markDoubleResultReturn;
       }
       if (pname < 0xb03) {
         if (pname != 0xb00) {
@@ -7978,7 +7978,7 @@ LAB_00014704:
             return 0;
           }
           floatStateValue = (double)*(float *)(glContext + 700);
-          goto LAB_00014670;
+          goto scaleStateDoubleByConstant;
         }
         *values = (double)*(float *)(glContext + 0x2a0);
         values[1] = (double)*(float *)(glContext + 0x2a4);
@@ -7995,7 +7995,7 @@ LAB_00014704:
           values[1] = (double)*(float *)(matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord + 0x124);
           values[2] = (double)*(float *)(matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord + 0x128);
           fourthComponent2 = (double)*(float *)(matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord + 300);
-          goto LAB_00014704;
+          goto storeFourthDoubleReturnFour;
         }
         if (pname != 0xb04) {
           return 0;
@@ -8010,7 +8010,7 @@ LAB_00014704:
     else {
       if (pname == 0xb56) {
         scalarResult = (uint)*(ushort *)(glContext + 0x30a6);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (0xb56 < pname) {
         if (pname == 0xb64) {
@@ -8028,18 +8028,18 @@ LAB_00014704:
             if (0xb70 < pname) {
               if (pname == 0xb72) {
                 scalarResult = (uint)*(byte *)(glContext + 0x31a4);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               if (pname < 0xb73) {
                 scalarResult = (uint)*(byte *)(glContext + 0x3128);
-                goto LAB_00015f48;
+                goto storeScalarResultReturnOne;
               }
               doubleStateValue = *(double *)(glContext + 0x30e8);
-              goto LAB_00014d74;
+              goto storeSingleDoubleMarkDouble;
             }
             if (pname == 0xb65) {
               scalarResult = (uint)*(ushort *)(glContext + 0x3164);
-              goto LAB_00015f48;
+              goto storeScalarResultReturnOne;
             }
             if (pname != 0xb66) {
               return 0;
@@ -8048,11 +8048,11 @@ LAB_00014704:
             values[1] = (double)*(float *)(glContext + 0x3144);
             values[2] = (double)*(float *)(glContext + 0x3148);
             fourthComponent = (double)*(float *)(glContext + 0x314c);
-            goto LAB_00015a8c;
+            goto storeFourthComponentDouble;
           }
           if (pname == 0xb61) {
             floatStateValue = (double)*(float *)(glContext + 0x3160);
-            goto LAB_00014670;
+            goto scaleStateDoubleByConstant;
           }
           if (pname < 0xb62) {
             if (pname == 0xb57) {
@@ -8064,7 +8064,7 @@ LAB_00014704:
               }
               scalarResult = (uint)*(byte *)(glContext + 0x316a);
             }
-            goto LAB_00015f48;
+            goto storeScalarResultReturnOne;
           }
           if (pname == 0xb62) {
             floatStateValue = (double)*(float *)(glContext + 0x3150);
@@ -8076,15 +8076,15 @@ LAB_00014704:
             floatStateValue = (double)*(float *)(glContext + 0x3154);
           }
         }
-LAB_0001467c:
+storeSingleDoubleValue:
         *values = floatStateValue;
-LAB_00015d48:
+setDoubleResultTypeReturnCount:
         *valueType = 0x140a;
         return valueCount;
       }
       if (pname == 0xb46) {
         scalarResult = (uint)*(ushort *)(glContext + 0x34d4);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0xb47) {
         if (pname == 0xb43) {
@@ -8110,11 +8110,11 @@ LAB_00015d48:
           }
           scalarResult = (uint)*(ushort *)(glContext + 0x34d6);
         }
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname == 0xb52) {
         scalarResult = (uint)*(byte *)(glContext + 0x30ac);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname < 0xb53) {
         if (pname == 0xb50) {
@@ -8126,33 +8126,33 @@ LAB_00015d48:
           }
           scalarResult = (uint)*(byte *)(glContext + 0x30ad);
         }
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname == 0xb54) {
         scalarResult = *(uint *)(glContext + 0x34f4);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (0xb54 < pname) {
         scalarResult = (uint)*(ushort *)(glContext + 0x30a4);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       *values = (double)*(float *)(glContext + 0x2810);
       values[1] = (double)*(float *)(glContext + 0x2814);
       values[2] = (double)*(float *)(glContext + 0x2818);
       fourthComponent = (double)*(float *)(glContext + 0x281c);
     }
-LAB_00015a8c:
+storeFourthComponentDouble:
     valueCount = 4;
     values[3] = fourthComponent;
-LAB_00015a90:
+markDoubleResultReturn:
     *valueType = 0x140a;
     *valueIsDoubleFlag = 1;
     return valueCount;
   }
   if (pname == 0xbe0) {
-LAB_00014d84:
+getBlendDstFactor:
     scalarResult = (uint)*(ushort *)(glContext + 0x30ca);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (0xbe0 < pname) {
     if (pname == 0xc22) {
@@ -8160,7 +8160,7 @@ LAB_00014d84:
       values[1] = (double)*(float *)(glContext + 0x3104);
       values[2] = (double)*(float *)(glContext + 0x3108);
       fourthComponent = (double)*(float *)(glContext + 0x310c);
-      goto LAB_00015a8c;
+      goto storeFourthComponentDouble;
     }
     if (0xc22 < pname) {
       if (pname == 0xc40) {
@@ -8176,7 +8176,7 @@ LAB_00014d84:
             *(uint *)(values + 1) = (uint)*(byte *)(glContext + 0x31a1);
             *(uint *)(values + 2) = (uint)*(byte *)(glContext + 0x31a2);
             scalarResult = (uint)*(byte *)(glContext + 0x31a3);
-            goto LAB_00014ed8;
+            goto storeFourthIntReturnFour;
           }
           if (pname != 0xc30) {
             return 0;
@@ -8222,16 +8222,16 @@ LAB_00014d84:
         }
         scalarResult = (uint)*(byte *)(*(int *)(glContext + 0x53d4) * 0x94 + glContext + 0x3d78);
       }
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname == 0xc00) {
       scalarResult = *(uint *)(*(int *)(glContext + 0x468c) + 0x54);
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname < 0xc01) {
       if (pname == 0xbf0) {
         scalarResult = (uint)*(ushort *)(glContext + 0x3190);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (0xbf0 < pname) {
         if (pname == 0xbf1) {
@@ -8243,25 +8243,25 @@ LAB_00014d84:
           }
           scalarResult = (uint)*(byte *)(glContext + 0x3193);
         }
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
       if (pname != 0xbe1) {
         if (pname != 0xbe2) {
           return 0;
         }
         scalarResult = (uint)*(byte *)(glContext + 0x30e4);
-        goto LAB_00015f48;
+        goto storeScalarResultReturnOne;
       }
-LAB_00014d8c:
+getBlendSrcFactor:
       scalarResult = (uint)*(ushort *)(glContext + 0x30c8);
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname == 0xc10) {
       *(uint *)values = *(uint *)(glContext + 0x34e0);
       *(uint *)(values + 1) = *(uint *)(glContext + 0x34e4);
       *(uint *)(values + 2) = *(uint *)(glContext + 0x34e8);
       scalarResult = *(uint *)(glContext + 0x34ec);
-      goto LAB_00014ed8;
+      goto storeFourthIntReturnFour;
     }
     if (pname < 0xc11) {
       if (pname == 0xc01) {
@@ -8283,7 +8283,7 @@ LAB_00014d8c:
           scalarResult = (uint)*(ushort *)(*(int *)(glContext + 0x744c) + 200);
         }
       }
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname != 0xc20) {
       if (pname < 0xc21) {
@@ -8295,19 +8295,19 @@ LAB_00014d8c:
       else {
         scalarResult = *(uint *)(glContext + 0x3194);
       }
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     floatStateValue = (double)*(float *)(glContext + 0x3110);
-LAB_00014670:
+scaleStateDoubleByConstant:
     floatStateValue = floatStateValue * DOUBLE_00108d98;
-    goto LAB_0001467c;
+    goto storeSingleDoubleValue;
   }
   if (pname == 0xba2) {
     *(uint *)values = *(uint *)(glContext + 0x1ba0);
     *(uint *)(values + 1) = *(uint *)(glContext + 0x1ba4);
     *(uint *)(values + 2) = *(uint *)(glContext + 0x1ba8);
     scalarResult = *(uint *)(glContext + 0x1bac);
-LAB_00014ed8:
+storeFourthIntReturnFour:
     *(uint *)(values + 3) = scalarResult;
     return 4;
   }
@@ -8322,7 +8322,7 @@ LAB_00014ed8:
       if (0xba8 < pname) {
         if (pname == 0xbc0) {
           scalarResult = (uint)*(byte *)(glContext + 0x30c6);
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname < 0xbc1) {
           if (pname == 0xbb0) {
@@ -8334,7 +8334,7 @@ LAB_00014ed8:
             }
             scalarResult = *(uint *)(glContext + 0x5144);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         if (pname != 0xbc2) {
           if (pname < 0xbc2) {
@@ -8346,21 +8346,21 @@ LAB_00014ed8:
             }
             scalarResult = (uint)*(byte *)(glContext + 0x313c);
           }
-          goto LAB_00015f48;
+          goto storeScalarResultReturnOne;
         }
         doubleStateValue = (double)*(float *)(glContext + 0x30c0);
-LAB_00014d74:
+storeSingleDoubleMarkDouble:
         *values = doubleStateValue;
-        goto LAB_00015a90;
+        goto markDoubleResultReturn;
       }
       if (pname == 0xba5) {
         if (7 < *(int *)(glContext + 0x53d4)) {
           return -1;
         }
         currentMatrixPtr = *(int *)(*(int *)(glContext + 0x53d4) * 4 + glContext + 0x503c);
-LAB_00014c5c:
+computeStackDepthPlusOne:
         scalarResult = currentMatrixPtr + 1;
-LAB_00015450:
+storeIntReturnOne:
         *(uint *)values = scalarResult;
         return 1;
       }
@@ -8374,26 +8374,26 @@ LAB_00015450:
           }
           matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord = *(int *)(glContext + 0x5008);
         }
-LAB_00014bf4:
+computeMatrixStackDepthPlusOne:
         scalarResult = matrixStackTopOrTexUnitOrRendererOffsetOrTexCoordRecord + 1;
-        goto LAB_00015efc;
+        goto storeMatrixModeValueReturnOne;
       }
-      if (pname == 0xba6) goto LAB_00014c74;
+      if (pname == 0xba6) goto selectModelviewMatrix;
       if (pname != 0xba7) {
         return 0;
       }
       matrixPtr = glContext + 0x1c80;
     }
-    goto LAB_00014c84;
+    goto getCurrentMatrixd;
   }
   if (pname == 0xb94) {
     scalarResult = (uint)*(ushort *)((uint)*(byte *)(glContext + 0x7583) * 0x10 + glContext + 0x3502);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (pname < 0xb95) {
     if (pname == 0xb91) {
       scalarResult = *(uint *)(glContext + 0x3114);
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (0xb91 < pname) {
       if (pname == 0xb92) {
@@ -8405,24 +8405,24 @@ LAB_00014bf4:
         }
         scalarResult = *(uint *)((uint)*(byte *)(glContext + 0x7583) * 0x10 + glContext + 0x34f8);
       }
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     if (pname != 0xb80) {
       if (pname != 0xb90) {
         return 0;
       }
       scalarResult = *(uint *)(glContext + 0x3520) >> (*(byte *)(glContext + 0x7583) & 0x3f) & 1;
-      goto LAB_00015f48;
+      goto storeScalarResultReturnOne;
     }
     *values = (double)*(float *)(glContext + 0x30f0);
     values[1] = (double)*(float *)(glContext + 0x30f4);
     values[2] = (double)*(float *)(glContext + 0x30f8);
     fourthComponent = (double)*(float *)(glContext + 0x30fc);
-    goto LAB_00015a8c;
+    goto storeFourthComponentDouble;
   }
   if (pname == 0xb97) {
     scalarResult = *(uint *)((uint)*(byte *)(glContext + 0x7583) * 0x10 + glContext + 0x34fc);
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (pname < 0xb98) {
     if (pname == 0xb95) {
@@ -8434,7 +8434,7 @@ LAB_00014bf4:
       }
       scalarResult = (uint)*(ushort *)((uint)*(byte *)(glContext + 0x7583) * 0x10 + glContext + 0x3506);
     }
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   if (pname != 0xba0) {
     if (pname < 0xba1) {
@@ -8446,7 +8446,7 @@ LAB_00014bf4:
     else {
       scalarResult = (uint)*(byte *)(glContext + 0x280d);
     }
-    goto LAB_00015f48;
+    goto storeScalarResultReturnOne;
   }
   matrixModeIndex = *(int *)(glContext + 0x4ff4);
   switch(matrixModeIndex) {
@@ -8468,7 +8468,7 @@ LAB_00014bf4:
   case 6:
   case 7:
     scalarResult = matrixModeIndex + 0x871c;
-    goto LAB_00015efc;
+    goto storeMatrixModeValueReturnOne;
   case 8:
   case 9:
   case 10:
@@ -8478,11 +8478,11 @@ LAB_00014bf4:
   case 0xe:
   case 0xf:
     scalarResult = matrixModeIndex + 35000;
-LAB_00015efc:
+storeMatrixModeValueReturnOne:
     *(uint *)values = scalarResult;
     return 1;
   }
-LAB_00015f48:
+storeScalarResultReturnOne:
   *(uint *)values = scalarResult;
   return 1;
 }
@@ -8541,41 +8541,41 @@ void _glMatrixMode_Exec(glContext, mode)
   if (*(short *)(glContext + 0x4a10) < 0) {
     if (mode == 0x850a) {
       internalMatrixMode = 5;
-      goto LAB_000160d8;
+      goto storeMatrixModeAndUpdate;
     }
     if (mode < 0x850b) {
       if (mode == 0x1701) {
         internalMatrixMode = 3;
-        goto LAB_000160d8;
+        goto storeMatrixModeAndUpdate;
       }
       if (mode < 0x1702) {
         if (mode == 0x1700) {
           internalMatrixMode = 4;
-          goto LAB_000160d8;
+          goto storeMatrixModeAndUpdate;
         }
       }
       else {
         if (mode == 0x1702) {
           internalMatrixMode = *(int *)(glContext + 0x53d4) + 0x10;
-          goto LAB_000160d8;
+          goto storeMatrixModeAndUpdate;
         }
         if (mode == 0x1800) {
           internalMatrixMode = 2;
-          goto LAB_000160d8;
+          goto storeMatrixModeAndUpdate;
         }
       }
     }
     else if (0x8721 < mode) {
       if (mode < 0x8724) {
         internalMatrixMode = mode - 0x871c;
-LAB_000160d8:
+storeMatrixModeAndUpdate:
         *(int *)(glContext + 0x4ff4) = internalMatrixMode;
         ((void (*)())_gleUpdateMatrixMode)(glContext);
         return;
       }
       if (mode - 0x88c0 < 8) {
         internalMatrixMode = mode - 35000;
-        goto LAB_000160d8;
+        goto storeMatrixModeAndUpdate;
       }
     }
     if (*(int *)(glContext + 0x7574) != 0) {

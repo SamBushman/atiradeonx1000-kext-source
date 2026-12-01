@@ -46,9 +46,9 @@ void _glStencilFuncSeparate_Exec(glContext, face, func, ref, mask)
       return;
     }
     glErrorCode = 0x502;
-    goto LAB_000908d0;
+    goto storeGlErrorAndReturn;
   }
-  if (7 < func - 0x200U) goto LAB_000908c0;
+  if (7 < func - 0x200U) goto errorInvalidEnumFunc;
   if ((int)ref < 0) {
     ref = 0;
   }
@@ -63,15 +63,15 @@ void _glStencilFuncSeparate_Exec(glContext, face, func, ref, mask)
     *(undefined2 *)(glContext + 0x3510) = funcWord16;
     *(uint *)(glContext + 0x350c) = ref;
     *(undefined4 *)(glContext + 0x3508) = mask;
-    goto LAB_00090958;
+    goto markStencilFuncDirty;
   }
   if (face < 0x406) {
     if (face == 0x404) {
-LAB_0009094c:
+storeFrontStencilFunc:
       *(undefined2 *)(glContext + 0x3500) = funcWord16;
       *(uint *)(glContext + 0x34fc) = ref;
       *(undefined4 *)(glContext + 0x34f8) = mask;
-LAB_00090958:
+markStencilFuncDirty:
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x10000000;
       return;
     }
@@ -80,14 +80,14 @@ LAB_00090958:
     *(undefined2 *)(glContext + 0x3510) = funcWord16;
     *(uint *)(glContext + 0x350c) = ref;
     *(undefined4 *)(glContext + 0x3508) = mask;
-    goto LAB_0009094c;
+    goto storeFrontStencilFunc;
   }
-LAB_000908c0:
+errorInvalidEnumFunc:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x500;
-LAB_000908d0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -246,7 +246,7 @@ void _glPolygonStipple_Exec(glContext, mask)
   if (*(short *)(glContext + 0x4a10) < 0) {
     pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < mask + 0x20) goto LAB_00090c68;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < mask + 0x20) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
@@ -271,7 +271,7 @@ void _glPolygonStipple_Exec(glContext, mask)
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x1000000;
   }
   else {
-LAB_00090c68:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x502;
     }
@@ -303,7 +303,7 @@ void _glGetPolygonStipple_Exec(glContext, mask)
   if (*(short *)(glContext + 0x4a10) < 0) {
     pixelPackBuffer = *(int *)(glContext + 0x4a68);
     if (pixelPackBuffer != 0) {
-      if (*(int *)(pixelPackBuffer + 0x38) < mask + 0x20) goto LAB_00090dc0;
+      if (*(int *)(pixelPackBuffer + 0x38) < mask + 0x20) goto errorInvalidOperation;
       if (*(int *)(pixelPackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelPackBuffer + 0x10);
       }
@@ -326,7 +326,7 @@ void _glGetPolygonStipple_Exec(glContext, mask)
     } while (remaining != 0);
   }
   else {
-LAB_00090dc0:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x502;
     }
@@ -423,7 +423,7 @@ int _glAreTexturesResident_Exec(glContext, n, textures, residences)
                 *(undefined4 *)(glContext + 0x7574) = 0x501;
               }
               allResident = 0;
-              goto LAB_000910e0;
+              goto freeResidenceBufferAndUnlock;
             }
             isResident = (**(code **)(glContext + 0x47ac))
                               (*(undefined4 *)(glContext + 0x4688),
@@ -445,7 +445,7 @@ int _glAreTexturesResident_Exec(glContext, n, textures, residences)
             } while (loopIndex < n);
           }
         }
-LAB_000910e0:
+freeResidenceBufferAndUnlock:
         _free(residenceBuffer);
         if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
           _pthread_mutex_unlock(*(int *)(glContext + 0x5148) + 0x8028);
@@ -649,7 +649,7 @@ int _glCompressedTexImage3D_Comp(glContextThenListRecord, target, level, interna
     return callResult;
   }
   if ((internalformat < 0x83f0) || (((0x83f3 < internalformat && (internalformat != 0x8837)) || (imageSize < 1)))) {
-LAB_000915e4:
+errorInvalidOperation:
     if (glContextThenListRecord[0x1d5d] == 0) {
       glContextThenListRecord[0x1d5d] = 0x502;
     }
@@ -657,7 +657,7 @@ LAB_000915e4:
   else {
     pixelUnpackBuffer = glContextThenListRecord[0x129b];
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_000915e4;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContextThenListRecord,pixelUnpackBuffer + 0x10);
       }
@@ -703,7 +703,7 @@ int _glCompressedTexImage2D_Comp(glContext, target, level, internalformat, width
     return calleeResult;
   }
   if (((internalformat < 0x83f0) || ((0x83f3 < internalformat && (internalformat != 0x8837)))) || (imageSize < 1)) {
-LAB_0009177c:
+errorInvalidOperation:
     if (glContext[0x1d5d] == 0) {
       glContext[0x1d5d] = 0x502;
     }
@@ -711,7 +711,7 @@ LAB_0009177c:
   else {
     pixelUnpackBuffer = glContext[0x129b];
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_0009177c;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
@@ -785,7 +785,7 @@ int _glCompressedTexSubImage3D_Comp(glContext, target, level, xoffset, yoffset, 
     return calleeResult;
   }
   if ((format < 0x83f0) || (((0x83f3 < format && (format != 0x8837)) || (imageSize < 1)))) {
-LAB_00091924:
+errorInvalidOperation:
     if (glContext[0x1d5d] == 0) {
       glContext[0x1d5d] = 0x502;
     }
@@ -793,7 +793,7 @@ LAB_00091924:
   else {
     pixelUnpackBuffer = glContext[0x129b];
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_00091924;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
@@ -843,7 +843,7 @@ int _glCompressedTexSubImage2D_Comp(glContext, target, level, xoffset, yoffset, 
     return execResultThenMemcpyResult;
   }
   if (((format < 0x83f0) || ((0x83f3 < format && (format != 0x8837)))) || (imageSize < 1)) {
-LAB_00091acc:
+errorInvalidOperation:
     if (glContext[0x1d5d] == 0) {
       glContext[0x1d5d] = 0x502;
     }
@@ -851,7 +851,7 @@ LAB_00091acc:
   else {
     pixelUnpackBuffer = glContext[0x129b];
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_00091acc;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
@@ -935,11 +935,11 @@ int _glCompressedTexImage3D_Exec(glContext, target, level, internalformat, width
         return glContext;
       }
       glErrorCode = 0x501;
-      goto LAB_00091ce0;
+      goto storeGlErrorAndReturn;
     }
     pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_00091cd0;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
       }
@@ -952,7 +952,7 @@ int _glCompressedTexImage3D_Exec(glContext, target, level, internalformat, width
     }
     objectFlags = *(ushort *)(contextThenTextureObject + 0x24);
     if ((objectFlags & 0x3c00) == 0x1000) {
-LAB_00091ce8:
+prepareTextureLevelUpload:
       faceIndex = target - 0x8515;
       if (5 < faceIndex) {
         faceIndex = 0;
@@ -992,16 +992,16 @@ LAB_00091ce8:
     }
     if ((objectFlags & 0x3c00) == 0) {
       *(ushort *)(contextThenTextureObject + 0x24) = objectFlags | 0x1000;
-      goto LAB_00091ce8;
+      goto prepareTextureLevelUpload;
     }
-    if ((objectFlags & 0xc00) == 0) goto LAB_00091ce8;
+    if ((objectFlags & 0xc00) == 0) goto prepareTextureLevelUpload;
   }
-LAB_00091cd0:
+errorInvalidOperation:
   if (*(int *)(glContext + 0x7574) != 0) {
     return contextThenTextureObject;
   }
   glErrorCode = 0x502;
-LAB_00091ce0:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return contextThenTextureObject;
 }
@@ -1034,11 +1034,11 @@ int _glCompressedTexImage2D_Exec(glContext, target, level, internalformat, width
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00091f94;
+      goto storeGlErrorAndReturn;
     }
     unpackBuffer = *(int *)(glContext + 0x4a6c);
     if (unpackBuffer != 0) {
-      if (*(int *)(unpackBuffer + 0x38) < imageSize + data) goto LAB_00091f84;
+      if (*(int *)(unpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       if (*(int *)(unpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,unpackBuffer + 0x10);
       }
@@ -1051,7 +1051,7 @@ int _glCompressedTexImage2D_Exec(glContext, target, level, internalformat, width
     }
     textureTargetBits = *(ushort *)(textureObject + 0x24);
     if ((textureTargetBits & 0x3c00) == 0x1000) {
-LAB_00091f9c:
+prepareTextureLevelUpload:
       faceIndex = target - 0x8515;
       if (5 < faceIndex) {
         faceIndex = 0;
@@ -1090,16 +1090,16 @@ LAB_00091f9c:
     }
     if ((textureTargetBits & 0x3c00) == 0) {
       *(ushort *)(textureObject + 0x24) = textureTargetBits | 0x1000;
-      goto LAB_00091f9c;
+      goto prepareTextureLevelUpload;
     }
-    if ((textureTargetBits & 0xc00) == 0) goto LAB_00091f9c;
+    if ((textureTargetBits & 0xc00) == 0) goto prepareTextureLevelUpload;
   }
-LAB_00091f84:
+errorInvalidOperation:
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00091f94:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
@@ -1157,7 +1157,7 @@ int _glCompressedTexSubImage3D_Exec(glContext, target, level, xoffset, yoffset, 
   if (*(short *)(glContext + 0x4a10) < 0) {
     pixelUnpackBuffer = *(int *)(glContext + 0x4a6c);
     if (pixelUnpackBuffer != 0) {
-      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto LAB_000921f0;
+      if (*(int *)(pixelUnpackBuffer + 0x38) < imageSize + data) goto errorInvalidOperation;
       data = data + *(int *)(pixelUnpackBuffer + 0x30);
     }
     if ((width != 0) && (height != 0)) {
@@ -1298,7 +1298,7 @@ int _glCompressedTexSubImage3D_Exec(glContext, target, level, xoffset, yoffset, 
     }
   }
   else {
-LAB_000921f0:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x502;
     }
@@ -1335,7 +1335,7 @@ int _glCompressedTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, 
   if (*(short *)(glContext + 0x4a10) < 0) {
     unpackBufferThenFaceMaskOffsetThenMipmapResult = *(int *)(glContext + 0x4a6c);
     if (unpackBufferThenFaceMaskOffsetThenMipmapResult != 0) {
-      if (*(int *)(unpackBufferThenFaceMaskOffsetThenMipmapResult + 0x38) < imageSize + data) goto LAB_000927a4;
+      if (*(int *)(unpackBufferThenFaceMaskOffsetThenMipmapResult + 0x38) < imageSize + data) goto errorInvalidOperation;
       data = data + *(int *)(unpackBufferThenFaceMaskOffsetThenMipmapResult + 0x30);
     }
     if (((width != 0) && (height != 0)) &&
@@ -1473,7 +1473,7 @@ int _glCompressedTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, 
     }
   }
   else {
-LAB_000927a4:
+errorInvalidOperation:
     if (*(int *)(glContext + 0x7574) == 0) {
       *(undefined4 *)(glContext + 0x7574) = 0x502;
     }
@@ -1559,14 +1559,14 @@ void _glGetCompressedTexImage_Exec(glContext, target, lod, img)
         return;
       }
       glErrorCode = 0x500;
-      goto LAB_00092efc;
+      goto storeGlErrorAndReturn;
     }
     if (0xe < lod) {
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
       glErrorCode = 0x501;
-      goto LAB_00092efc;
+      goto storeGlErrorAndReturn;
     }
     faceIndexThenHeight = target - 0x8515;
     if (5 < faceIndexThenHeight) {
@@ -1596,7 +1596,7 @@ void _glGetCompressedTexImage_Exec(glContext, target, lod, img)
                ,forwardedArg7,forwardedArg8,&packedRowBytes,rowPadding,&imageBytes,imagePadding);
     pixelPackBuffer = *(int *)(glContext + 0x4a68);
     if (pixelPackBuffer == 0) {
-LAB_00092f24:
+readCompressedLevelData:
       if ((((*(byte *)(levelRecord + 0xcf) & 1) != 0) && (img + packOffset == *(int *)(levelRecord + 0xd8)))
          && (*(short *)(levelRecord + 0xd6) == 0)) {
         return;
@@ -1630,14 +1630,14 @@ LAB_00092f24:
         _gleSynchronizePluginBuffer(glContext,pixelPackBuffer + 0x10);
       }
       img = img + *(int *)(pixelPackBuffer + 0x30);
-      goto LAB_00092f24;
+      goto readCompressedLevelData;
     }
   }
   if (*(int *)(glContext + 0x7574) != 0) {
     return;
   }
   glErrorCode = 0x502;
-LAB_00092efc:
+storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }

@@ -41,7 +41,7 @@ double _gleBytesPerElement(uint type)
 {
   if (type < 0x1404) {
     if (0x1401 < type) {
-LAB_000e1e14:
+returnInvalidTypeSize:
       return (double)FLOAT_00108ea4;
     }
     if (0x13ff < type) {
@@ -49,7 +49,7 @@ LAB_000e1e14:
     }
   }
   else {
-    if (type == 0x140b) goto LAB_000e1e14;
+    if (type == 0x140b) goto returnInvalidTypeSize;
     if (type < 0x140c) {
       if (type < 0x1407) {
         return (double)FLOAT_00108ea8;

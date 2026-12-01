@@ -29,7 +29,7 @@ use	_gleSelectTriangleFanFunc_body	piVar5	nextPolygonList	CONFIRMED	polygonList 
 use	_gleSelectTriangleFanFunc_body	piVar5	nextPolygonList	CONFIRMED	piVar10 (spare list) assigned after _gleClipPolyPlane swapped the lists; assigned back to polygonList	^\s*if\ \(\(\*\(char\ \*\)\(param_1\ \+\ 0x4e18\)\ ==\ '\\0'\)\ \|\|$	+6
 use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*uVar7\ =\ iVar13\ \+\ 0x100;$	+1
 use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*uVar17\ =\ uVar7;$	+1
-use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*if\ \(uVar15\ <\ uVar7\)\ goto\ LAB_000f1f60;$	+5
+use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*if\ \(uVar15\ <\ uVar7\)\ goto\ flushRunVertices;$	+5
 use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*uVar7\ =\ uVar17;$	+1
 use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*uVar7\ =\ uVar17;$@2	+1
 use	_gleSelectTriangleFanFunc_body	uVar7	fanVertexCursor	CONFIRMED	address of the next fan vertex (vertexCursor+0x100, +0x100 per triangle) in the culling loop	^\s*\}\ while\ \(uVar7\ <=\ uVar15\);$	+1

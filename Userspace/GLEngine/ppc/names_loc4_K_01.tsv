@@ -59,7 +59,7 @@ use	_glDetachObjectARB_Exec	iVar5	sharedStateThenContainerObject	CONFIRMED	ctx+0
 use	_glDetachObjectARB_Exec	iVar5	attachedRefCount	CONFIRMED	reference count of the attached object (hashObject+8) after the decrement; the object is deleted with _gleDeleteHashNameAndObject when it drops to 1	^\s*iVar5\ =\ \*\(int\ \*\)\(iVar6\ \+\ 8\)\ \+\ \-1;$	+3
 use	_glDetachObjectARB_Exec	iVar9	attachmentCount	CONFIRMED	number of attachments of the container (+0x48) before the detach	^\s*iVar9\ =\ \*\(int\ \*\)\(iVar5\ \+\ 0x48\);$	+1
 use	_glDetachObjectARB_Exec	iVar9	attachmentCount	CONFIRMED	number of attachments of the container (+0x48) before the detach	^\s*if\ \(0\ <\ iVar9\)\ \{$	+1
-use	_glDetachObjectARB_Exec	iVar9	attachmentCount	CONFIRMED	number of attachments of the container (+0x48) before the detach	^\s*if\ \(iVar9\ <=\ iVar10\)\ goto\ LAB_000875c8;$	+1
+use	_glDetachObjectARB_Exec	iVar9	attachmentCount	CONFIRMED	number of attachments of the container (+0x48) before the detach	^\s*if\ \(iVar9\ <=\ iVar10\)\ goto\ checkAttachmentFound;$	+1
 use	_glDetachObjectARB_Exec	iVar9	attachmentCount	CONFIRMED	number of attachments of the container (+0x48) before the detach	^\s*if\ \(iVar9\ !=\ 1\)\ \{$	+2
 local	_glDetachObjectARB_Exec	bVar1	attachmentFound	CONFIRMED	set when the attached object is found in the container's attachment array; the detach proceeds only then
 local	_glDetachObjectARB_Exec	iVar3	attachmentEntry	CONFIRMED	entry of the container's attachment array (+0x44) compared with hashObject while the array is copied without the detached object
