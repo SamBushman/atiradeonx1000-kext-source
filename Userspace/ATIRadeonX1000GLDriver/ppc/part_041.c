@@ -582,7 +582,7 @@ loopSetInstNextA:
   *(undefined4 *)(program + 0x34) = 4;
   Arena__free(*(undefined4 *)(compiler + 0x378),classBaseOffsets);
   return Compiler__logf(*(undefined4 *)(program + 8),
-               "Register puVar7 : Repartition -> %d physical + %d virtual = %d regs\n",physicalRegCount,
+               "Register allocation : Repartition -> %d physical + %d virtual = %d regs\n",physicalRegCount,
                virtualRegCount,totalRegCount);
 }
 
