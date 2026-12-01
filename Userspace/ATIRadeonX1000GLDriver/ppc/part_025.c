@@ -1851,25 +1851,25 @@ int ConstRecord__findInTable(constTables, constRecord)
   uint loopCounterB;
   undefined4 *selectedTable;
   int loopCounter;
-  /* issue #64 live-repro (crash #4, past the case-0x28 fix): local_2c/local_28/local_24/
-   * local_20/local_1c were 5 SEPARATELY declared locals that selectedTable's pointer arithmetic
+  /* issue #64 live-repro (crash #4, past the case-0x28 fix): the five table-slot copies
+   * (frame slots 0x2c, 0x28, 0x24, 0x20, 0x1c) were 5 SEPARATELY declared locals that selectedTable's pointer arithmetic
    * (`selectedTable = selectedTable + 1`, below) treats as one contiguous 5-word array - the same
    * Ghidra local-splitting defect class already fixed in Program__translateILStream and ffpsBuildProgram's
-   * local_68 cluster. An initial fix just gave local_2c a value (matching the +4-per-slot
-   * source pattern the other four follow: local_28=constTables+8, local_24=+0xc, local_20=+0x10,
-   * local_1c=+0x14, so local_2c=+4) but that alone was insufficient: live-verified via a real
-   * disassembly of this rebuild that gcc placed local_2c at frame offset 84 while
-   * local_28/local_24/local_20/local_1c landed at offsets 68/64/60/56 - contiguous with EACH
-   * OTHer but 16 bytes away from local_2c - so selectedTable's forward walk from &local_2c by separate
+   * ilProgramRecord cluster. An initial fix just gave the first slot a value (matching the +4-per-slot
+   * source pattern the other four follow: slot 2 = constTables+8, slot 3 = +0xc, slot 4 = +0x10,
+   * slot 5 = +0x14, so slot 1 = +4) but that alone was insufficient: live-verified via a real
+   * disassembly of this rebuild that gcc placed the first slot at frame offset 84 while
+   * the other four landed at offsets 68/64/60/56 - contiguous with EACH
+   * OTHer but 16 bytes away from the first slot - so selectedTable's forward walk from the first slot by separate
    * declared locals never actually reaches them; it walks off into unrelated stack space,
    * which happened to read back as 0 and crashed three frames down in HashTable__remove
    * (constTables[4]() through a NULL dispatch pointer). Fixed properly this time by giving the
    * cluster real, guaranteed-contiguous storage as an array, per this project's own
    * established fix pattern for this exact defect class. */
-  undefined4 local_cluster[5];
+  undefined4 constTableSlotCopies[5];
 
   loopCounterB = 0;
-  selectedTable = local_cluster;
+  selectedTable = constTableSlotCopies;
   loopCounter = 4;
   do {
     if (((int)*(char *)(constRecord + 0x15c) >> (loopCounterB & 0x3f) & 1U) == 0) break;
@@ -1877,11 +1877,11 @@ int ConstRecord__findInTable(constTables, constRecord)
     selectedTable = selectedTable + 1;
     loopCounter = loopCounter + -1;
   } while (loopCounter != 0);
-  local_cluster[0] = *(undefined4 *)(constTables + 4);
-  local_cluster[1] = *(undefined4 *)(constTables + 8);
-  local_cluster[2] = *(undefined4 *)(constTables + 0xc);
-  local_cluster[3] = *(undefined4 *)(constTables + 0x10);
-  local_cluster[4] = *(undefined4 *)(constTables + 0x14);
+  constTableSlotCopies[0] = *(undefined4 *)(constTables + 4);
+  constTableSlotCopies[1] = *(undefined4 *)(constTables + 8);
+  constTableSlotCopies[2] = *(undefined4 *)(constTables + 0xc);
+  constTableSlotCopies[3] = *(undefined4 *)(constTables + 0x10);
+  constTableSlotCopies[4] = *(undefined4 *)(constTables + 0x14);
   return HashTable__remove(*selectedTable,constRecord);
 }
 

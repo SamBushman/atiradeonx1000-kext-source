@@ -151,44 +151,44 @@ int Inst__distributeResultScale(rootInst, program)
   int opcode;
   uint *operandFlagsPtr;
   int curInst;
-  /* NOTE (issue #64): local_68/local_64/local_60 are passed by address (&local_68) to Arena__alloc/
+  /* NOTE (issue #64): the worklist vector words (capacity, count, data) are passed by address (&worklistCapacity) to Arena__alloc/
    * Vector__removeAt/Vector__elementRefGrow as one contiguous 3-word vector struct (capacity, count, data-ptr).
    * Ghidra split it into 3 separate scalar locals, which -O0 does NOT lay out contiguously (confirmed
    * live: real stack deltas were 0x44/0x4 bytes, not 4/4) - forced into one array so the compiler
    * can't reorder/pad between them. */
-  undefined4 local_68vec_158c3c[3];
-#define local_68_vec local_68vec_158c3c[0]
-#define local_64_vec local_68vec_158c3c[1]
-#define local_60_vec local_68vec_158c3c[2]
+  undefined4 worklistVector[3];
+#define worklistCapacity worklistVector[0]
+#define worklistCount worklistVector[1]
+#define worklistData worklistVector[2]
   undefined4 worklistArena;
   undefined4 src1ReadMask;
   undefined4 src2ReadMask;
   undefined4 src3ReadMask [6];
   
   worklistArena = *(undefined4 *)(*(int *)(program + 8) + 0x378);
-  local_68_vec = 2;
-  local_64_vec = 0;
-  local_60_vec = Arena__alloc(worklistArena,8);
-  pushIndex = local_64_vec;
-  if (local_64_vec < local_68_vec) {
-    pushByteOffset = local_64_vec * 4;
-    _memset(local_60_vec + pushByteOffset,0,4);
-    local_64_vec = pushIndex + 1;
-    pushSlot = (int *)(pushByteOffset + local_60_vec);
+  worklistCapacity = 2;
+  worklistCount = 0;
+  worklistData = Arena__alloc(worklistArena,8);
+  pushIndex = worklistCount;
+  if (worklistCount < worklistCapacity) {
+    pushByteOffset = worklistCount * 4;
+    _memset(worklistData + pushByteOffset,0,4);
+    worklistCount = pushIndex + 1;
+    pushSlot = (int *)(pushByteOffset + worklistData);
   }
   else {
-    pushSlot = (int *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+    pushSlot = (int *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
   }
   *pushSlot = rootInst;
   changedRoot = 0;
   do {
-    topIndex = local_64_vec - 1;
+    topIndex = worklistCount - 1;
     topSlot = (int *)0x0;
-    if (topIndex < local_64_vec) {
-      topSlot = (int *)(topIndex * 4 + local_60_vec);
+    if (topIndex < worklistCount) {
+      topSlot = (int *)(topIndex * 4 + worklistData);
     }
     curInst = *topSlot;
-    Vector__removeAt(&local_68_vec,topIndex);
+    Vector__removeAt(&worklistCapacity,topIndex);
     scale = *(int *)(curInst + 0x124);
     opcode = *(int *)(*(int *)(curInst + 0x88) + 8);
     if (opcode - 0x12U < 3) {
@@ -220,16 +220,16 @@ int Inst__distributeResultScale(rootInst, program)
           }
           else {
             ((int (*)())Inst__shiftTargetField)(curInst,operandVReg,scale,destSelect,src1ReadMaskCopy,program);
-            pushIndex = local_64_vec;
+            pushIndex = worklistCount;
             *(undefined4 *)(curInst + 0x124) = 0;
-            if (local_64_vec < local_68_vec) {
-              pushByteOffset = local_64_vec * 4;
-              _memset(pushByteOffset + local_60_vec,0,4);
-              local_64_vec = pushIndex + 1;
-              pushedSlot = (undefined4 *)(pushByteOffset + local_60_vec);
+            if (worklistCount < worklistCapacity) {
+              pushByteOffset = worklistCount * 4;
+              _memset(pushByteOffset + worklistData,0,4);
+              worklistCount = pushIndex + 1;
+              pushedSlot = (undefined4 *)(pushByteOffset + worklistData);
             }
             else {
-              pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+              pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
             }
             *pushedSlot = operandVReg;
           }
@@ -333,44 +333,44 @@ checkScale:
               canApply2 = Inst__canShiftTargetField(curInst,callResult,scale,destSelect,src2ReadMaskCopy,program);
               if (canApply2 == 0) break;
               ((int (*)())Inst__shiftTargetField)(curInst,callResult,scale,destSelect,src2ReadMaskCopy,program);
-              pushIndex = local_64_vec;
+              pushIndex = worklistCount;
               *(undefined4 *)(curInst + 0x124) = 0;
-              if (local_64_vec < local_68_vec) {
-                pushByteOffset2 = local_64_vec * 4;
-                _memset(pushByteOffset2 + local_60_vec,0,4);
-                local_64_vec = pushIndex + 1;
-                pushedSlot = (undefined4 *)(pushByteOffset2 + local_60_vec);
+              if (worklistCount < worklistCapacity) {
+                pushByteOffset2 = worklistCount * 4;
+                _memset(pushByteOffset2 + worklistData,0,4);
+                worklistCount = pushIndex + 1;
+                pushedSlot = (undefined4 *)(pushByteOffset2 + worklistData);
               }
               else {
-                pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+                pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
               }
               *pushedSlot = callResult;
             }
             else {
               ((int (*)())Inst__shiftTargetField)(curInst,operandVReg,scale,destSelect,src1ReadMaskCopy,program);
-              pushIndex = local_64_vec;
+              pushIndex = worklistCount;
               *(undefined4 *)(curInst + 0x124) = 0;
-              if (local_64_vec < local_68_vec) {
-                pushByteOffset3 = local_64_vec * 4;
-                _memset(pushByteOffset3 + local_60_vec,0,4);
-                local_64_vec = pushIndex + 1;
-                pushedSlot = (undefined4 *)(pushByteOffset3 + local_60_vec);
+              if (worklistCount < worklistCapacity) {
+                pushByteOffset3 = worklistCount * 4;
+                _memset(pushByteOffset3 + worklistData,0,4);
+                worklistCount = pushIndex + 1;
+                pushedSlot = (undefined4 *)(pushByteOffset3 + worklistData);
               }
               else {
-                pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+                pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
               }
               *pushedSlot = operandVReg;
             }
             ((int (*)())Inst__shiftTargetField)(curInst,operandVReg2,scale,destSelect,src3ReadMaskCopy,program);
-            pushIndex = local_64_vec;
-            if (local_64_vec < local_68_vec) {
-              pushByteOffset = local_64_vec * 4;
-              _memset(pushByteOffset + local_60_vec,0,4);
-              local_64_vec = pushIndex + 1;
-              pushedSlot = (undefined4 *)(pushByteOffset + local_60_vec);
+            pushIndex = worklistCount;
+            if (worklistCount < worklistCapacity) {
+              pushByteOffset = worklistCount * 4;
+              _memset(pushByteOffset + worklistData,0,4);
+              worklistCount = pushIndex + 1;
+              pushedSlot = (undefined4 *)(pushByteOffset + worklistData);
             }
             else {
-              pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+              pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
             }
             *pushedSlot = operandVReg2;
           }
@@ -384,36 +384,36 @@ checkScale:
           changedRoot = 1;
         }
         ((int (*)())Inst__shiftTargetField)(curInst,operandVReg,scale,destSelect,src1ReadMaskCopy,program);
-        pushIndex = local_64_vec;
-        if (local_64_vec < local_68_vec) {
-          pushByteOffset4 = local_64_vec * 4;
-          _memset(pushByteOffset4 + local_60_vec,0,4);
-          local_64_vec = pushIndex + 1;
-          pushedSlot = (undefined4 *)(pushByteOffset4 + local_60_vec);
+        pushIndex = worklistCount;
+        if (worklistCount < worklistCapacity) {
+          pushByteOffset4 = worklistCount * 4;
+          _memset(pushByteOffset4 + worklistData,0,4);
+          worklistCount = pushIndex + 1;
+          pushedSlot = (undefined4 *)(pushByteOffset4 + worklistData);
         }
         else {
-          pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+          pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
         }
         *pushedSlot = operandVReg;
         if (operandVReg != callResult) {
           ((int (*)())Inst__shiftTargetField)(curInst,callResult,scale,destSelect,src2ReadMaskCopy,program);
 setPushIndex:
-          pushIndex = local_64_vec;
-          if (local_64_vec < local_68_vec) {
-            pushByteOffset = local_64_vec * 4;
-            _memset(pushByteOffset + local_60_vec,0,4);
-            local_64_vec = pushIndex + 1;
-            pushedSlot = (undefined4 *)(pushByteOffset + local_60_vec);
+          pushIndex = worklistCount;
+          if (worklistCount < worklistCapacity) {
+            pushByteOffset = worklistCount * 4;
+            _memset(pushByteOffset + worklistData,0,4);
+            worklistCount = pushIndex + 1;
+            pushedSlot = (undefined4 *)(pushByteOffset + worklistData);
           }
           else {
-            pushedSlot = (undefined4 *)Vector__elementRefGrow(&local_68_vec,local_64_vec);
+            pushedSlot = (undefined4 *)Vector__elementRefGrow(&worklistCapacity,worklistCount);
           }
           *pushedSlot = callResult;
         }
       }
     }
-  } while (local_64_vec != 0);
-  Arena__free(worklistArena,local_60_vec);
+  } while (worklistCount != 0);
+  Arena__free(worklistArena,worklistData);
   return changedRoot;
 }
 

@@ -3743,7 +3743,7 @@ int ffvpEmitPointSizeAttenuation(programBuilder, sizeSource, useDistanceSquared)
   undefined1 tempA [4];
   undefined4 tempAReg;
   undefined1 tempAMask [16];
-  /* #216: tempASelect is the swizzle half of the tempA operand that ffvpAllocTempRegister fills (stock: tempA + 24, frame slots local_68..local_5c); a separate local array never received the allocator's words, so the RSQ source swizzle was uninitialised stack */
+  /* #216: tempASelect is the swizzle half of the tempA operand that ffvpAllocTempRegister fills (stock: tempA + 24, the last words of the tempA frame record); a separate local array never received the allocator's words, so the RSQ source swizzle was uninitialised stack */
   undefined4 pointSizeOutFile;
   int deadSrcTempFile;
   int deadEmitFnSlot;
@@ -3973,14 +3973,14 @@ setClampMinMax:
     }
     (**(code **)(((unsigned char *)0x000012e8) + glCtx))
               (programBuilder,dstTempFile,tempBReg,tempBMask,srcTempFile,attenParamReg,&selectArrA[0],&zeroWords4_001fa5e8);
-    /* stack words, stock 0x9a468-0x9a4a8: r20 = rec[0], tempBReg, &local_90 (= tempBMask + 16), &zeroWords4_001fa5e8, r17 = rec[2] (constFile), *(programBuilder + 0x340), &selectArrE[0], &zeroWords4_001fa5e8 */
+    /* stack words, stock 0x9a468-0x9a4a8: r20 = rec[0], tempBReg, &tempBMask[16] (= tempBMask + 16), &zeroWords4_001fa5e8, r17 = rec[2] (constFile), *(programBuilder + 0x340), &selectArrE[0], &zeroWords4_001fa5e8 */
     (**(code **)(((unsigned char *)0x000012fc) + glCtx))
               (programBuilder,pointSizeOutFile,*(undefined4 *)(programBuilder + 0x6c),&swizzleWordsYYYY_001dbd24,a4_00,sizeSrcReg,&selectArrD[0],
                &zeroWords4_001fa5e8,**(int **)(programBuilder + 0x3ec),tempBReg,tempBMask + 16,&zeroWords4_001fa5e8,constFile,*(int *)(programBuilder + 0x340),&selectArrE[0],&zeroWords4_001fa5e8);
     ffvpFreeTempRegister(programBuilder,tempB);
   }
   else {
-    /* stack words, stock 0x9a4d8-0x9a520: uVar5, uVar6 (the stock's r27/r28), &selectArrA[0], &zeroWords4_001fa5e8, r17 = rec[2] (constFile), *(programBuilder + 0x340), &selectArrE[0], &zeroWords4_001fa5e8 */
+    /* stack words, stock 0x9a4d8-0x9a520: the two register-held words (the stock's r27/r28), &selectArrA[0], &zeroWords4_001fa5e8, r17 = rec[2] (constFile), *(programBuilder + 0x340), &selectArrE[0], &zeroWords4_001fa5e8 */
     (**(code **)(((unsigned char *)0x000012fc) + glCtx))
               (programBuilder,pointSizeOutFile,*(undefined4 *)(programBuilder + 0x6c),&swizzleWordsYYYY_001dbd24,a4_00,sizeSrcReg,&selectArrD[0],
                &zeroWords4_001fa5e8,srcTempFile,attenParamReg,&selectArrA[0],&zeroWords4_001fa5e8,constFile,*(int *)(programBuilder + 0x340),&selectArrE[0],&zeroWords4_001fa5e8);

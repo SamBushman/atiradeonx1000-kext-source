@@ -156,9 +156,9 @@ int Program__insertPhiNodes(program)
    * HashTableIterator__begin, which read/write program[0..4] - 5 words, 0x14 bytes. iteratorState was declared
    * only 16 bytes (4 words); iteratorCurrent sits exactly at the missing 5th word by its own hex name
    * (0x60-0x50=0x10). The main loop below re-reads iteratorCurrent as its own continuation value
-   * (iVar13 = iteratorCurrent) right after each HashTableIterator__advance call - with the two locals not contiguous,
-   * that call's real update to program[4] never reaches iteratorCurrent, so iVar13 never changes and the
-   * while(iVar13!=0) loop spins forever (confirmed live: the rebuilt driver hangs at 99% CPU
+   * (the loop cursor = iteratorCurrent) right after each HashTableIterator__advance call - with the two locals not contiguous,
+   * that call's real update to program[4] never reaches iteratorCurrent, so the loop cursor never changes and the
+   * while(cursor!=0) loop spins forever (confirmed live: the rebuilt driver hangs at 99% CPU
    * inside HashTableIterator__advance, never returning). Merged into one 0x14-byte buffer. */
   unsigned char iteratorState [0x14];
 #define iteratorCurrent (*(int *)(iteratorState + 0x10))
