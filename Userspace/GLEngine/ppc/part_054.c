@@ -1397,7 +1397,7 @@ LAB_000faa98:
         if (5 >= typeBorderDepthOrRowCount) {
           if (typeBorderDepthOrRowCount == 0) {
             levelRecordThenComponentCount = 4;
-            convertTypeArg7 = &DAT_0010a634;
+            convertTypeArg7 = &picBasePlus0x10000_gleGenerateMipmapData;
             filter1D = (code *)PTR__gle8888Filter1_001115d8;
             originalCompressedData = *(int *)(sourceImage + 0x14);
             decodedData = _malloc((uint)*(ushort *)(sourceImage + 4) * 4 * (uint)*(ushort *)(sourceImage + 6) *

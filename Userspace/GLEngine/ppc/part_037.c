@@ -117,7 +117,7 @@ double _glVertexAttrib4NbvARB_Exec(glContext, index, v)
       if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
         vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
       }
-      (*vertexFunc)(glContext,0,v,incomingR6,incomingR7,*(int *)(glContext + 0x4858),&DAT_0010f52c,0x43300000,
+      (*vertexFunc)(glContext,0,v,incomingR6,incomingR7,*(int *)(glContext + 0x4858),&picBasePlus0x60000_glVertexAttrib4NbvARB_Exec,0x43300000,
                 (double)((float)((double)CONCAT44(0x43300000,(int)*v ^ 0x80000000) -
                                 DOUBLE_00108d58) * FLOAT_00108e60 + FLOAT_00108e64),
                 (double)((float)((double)CONCAT44(0x43300000,(int)v[1] ^ 0x80000000) -
@@ -211,7 +211,7 @@ double _glVertexAttrib4NsvARB_Exec(glContext, index, v)
       if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
         vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
       }
-      (*vertexFunc)(glContext,0,v,incomingR6,incomingR7,*(int *)(glContext + 0x4858),&DAT_0010f7f4,
+      (*vertexFunc)(glContext,0,v,incomingR6,incomingR7,*(int *)(glContext + 0x4858),&picBasePlus0x60000_glVertexAttrib4NsvARB_Exec,
                 (double)((float)((double)CONCAT44(0x43300000,(int)*v ^ 0x80000000) -
                                 DOUBLE_00108d58) * FLOAT_00108e70 + FLOAT_00108e74),
                 (double)((float)((double)CONCAT44(0x43300000,(int)v[1] ^ 0x80000000) -
