@@ -65,8 +65,8 @@ IOReturn IOATIR500DVDContext::clientMemoryForType(UInt32 type, UInt32*options, I
   int newDescriptor;
   int newSize;
   int newState;
-  /* one 16-byte stack object filled by the +0x5ac/+0x5b4/+0x560 callees (Ghidra named its words auStack_58 and local_50; #85) */
-  int auStack_58[4];
+  /* one 16-byte ring-submit record filled by the +0x5ac/+0x5b4/+0x560 callees (Ghidra named its words ringSubmitRecord and local_50; #85). Word [2] is the number of ring dwords the callee produced: the accelerator's ring write pointer (accelerator+0x708) is advanced by [2]*4 bytes and the record is then handed to the +0x560 submit method; [2] == 0 means nothing to submit. The other words are only forwarded to the callees. */
+  int ringSubmitRecord[4];
   SInt32 rv5b4 = 0;
   /* one real 7-word VendorCommandBuffer (mirror of the 0x1c-byte slot at self+0x90). allocCommandBuffer fills it by address, so it must be ONE contiguous object - seven separate int locals only worked in stock by stack-adjacency luck (same bug class as #164/#160); in our gcc 4.0.1 build they scatter and the alloc result never reached the copy-back (#168) */
   int cmdBufBlock[7];
@@ -180,7 +180,7 @@ submitCommandBuffer:
             this->map_transfer_to_GART((VendorTransferBuffer *)((UInt8 *)(self + kIOATIR500DVDContext_commandBuffer)));
           }
           /* the decompile dropped this call's result (shipped: `or r28,r3,r3` at 0xf428, tested at 0xf534) */
-          rv5b4 = VCALL(M<int>(self), 0x5b4)(self,auStack_58);
+          rv5b4 = VCALL(M<int>(self), 0x5b4)(self,ringSubmitRecord);
           textureSlot = self;
           do {
             if (M<UInt8 *>(textureSlot + 0x104) != (UInt8 *)0x0) {
@@ -188,14 +188,14 @@ submitCommandBuffer:
             }
             textureSlot = textureSlot + 4;
           } while (self + 0x48 != textureSlot);
-          if (auStack_58[2] == 0) {
+          if (ringSubmitRecord[2] == 0) {
             submitStamp = M<int>(M<int>(self + kIOATIR500DVDContext_accelerator) + 0x50) + -1;
           }
           else {
             M<int>(M<int>(self + kIOATIR500DVDContext_accelerator) + 0x708) =
-                 auStack_58[2] * 4 + M<int>(M<int>(self + kIOATIR500DVDContext_accelerator) + 0x708);
+                 ringSubmitRecord[2] * 4 + M<int>(M<int>(self + kIOATIR500DVDContext_accelerator) + 0x708);
             submitStamp = VCALL(*M<int *>(self + kIOATIR500DVDContext_accelerator), 0x560)
-                              (M<int *>(self + kIOATIR500DVDContext_accelerator),auStack_58);
+                              (M<int *>(self + kIOATIR500DVDContext_accelerator),ringSubmitRecord);
           }
           surfaceWords = M<int *>(self + kIOATIR500DVDContext_boundSurface);
           surfaceStamp = VCALL(*surfaceWords, 0x5b4)(surfaceWords,submitStamp,M<UInt32>(self + kIOATIR500DVDContext_surfaceFlagsBitmask));
