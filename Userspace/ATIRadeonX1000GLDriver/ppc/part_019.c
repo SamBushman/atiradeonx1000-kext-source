@@ -2984,7 +2984,7 @@ int ildisAppendf(disassembler, format, fmtArgR5, fmtArgR6, fmtArgR7, fmtArgR8, f
 {
   unsigned int ghidra_home[8] = { disassembler, format, fmtArgR5, fmtArgR6, fmtArgR7, fmtArgR8, fmtArgR9, fmtArgR10 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
   uint currentLength;
-  undefined1 auStack_224 [536];
+  undefined1 formattedTextBuffer [536];
   
   (*(unsigned int *)((unsigned char *)ghidra_home + 8)) = fmtArgR5;
   (*(unsigned int *)((unsigned char *)ghidra_home + 12)) = fmtArgR6;
@@ -2992,10 +2992,10 @@ int ildisAppendf(disassembler, format, fmtArgR5, fmtArgR6, fmtArgR7, fmtArgR8, f
   (*(unsigned int *)((unsigned char *)ghidra_home + 20)) = fmtArgR8;
   (*(unsigned int *)((unsigned char *)ghidra_home + 24)) = fmtArgR9;
   (*(unsigned int *)((unsigned char *)ghidra_home + 28)) = fmtArgR10;
-  printf_LDBLStub_1a3428(auStack_224,0x200,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),fmtArgR7,fmtArgR8,fmtArgR9,fmtArgR10);
+  printf_LDBLStub_1a3428(formattedTextBuffer,0x200,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),fmtArgR7,fmtArgR8,fmtArgR9,fmtArgR10);
   currentLength = _strlen(disassembler + 0x10);
   if (currentLength <= 0x1ff - currentLength) {
-    _strcat(disassembler + 0x10,auStack_224);
+    _strcat(disassembler + 0x10,formattedTextBuffer);
   }
   return;
 }

@@ -1,0 +1,1 @@
+local	ildisAppendf	auStack_224	formattedTextBuffer	CONFIRMED	536-byte stack buffer: printf_LDBLStub (vsnprintf-style, size arg 0x200) formats `format` into it, then _strcat appends it to the disassembler text buffer at disassembler+0x10 (only when it fits)
