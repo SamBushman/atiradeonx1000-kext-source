@@ -10,7 +10,7 @@ while [ $v -le $V ]; do
     sleep 60
     ENVX=""; [ -n "$KU_IMG" ] && [ $tag = rebuilt ] && ENVX="env GLD_REDIRECT_FROM=ATIRadeonX1000GLDriver GLD_REDIRECT_TO=\$HOME/rung3/gld_$KU_IMG/gld_link/ATIRadeonX1000GLDriver_renamed DYLD_INSERT_LIBRARIES=\$HOME/rung3/$SRC/Tools/userspace/gld_redirect.dylib DYLD_LIBRARY_PATH=\$HOME/rung3/final_eval/dyld_dir_$KU_IMG"
     for p in features pipeline scale statechange upload; do
-      timeout 900 ssh G5 "cd \$HOME/rung3/$SRC/Tests/userspace && $ENVX ./perf_gl_$p" >> "$O/$tag/run${v}_methods.txt" 2>> "$O/driver.log" || echo "perf_gl_$p $tag v$v rc=$?" >> "$O/driver.log"
+      timeout 900 ssh G5 "cd \$HOME/rung3/$SRC/Tests/userspace && $ENVX sh ../with_gl_holder.sh ./perf_gl_$p" >> "$O/$tag/run${v}_methods.txt" 2>> "$O/driver.log" || echo "perf_gl_$p $tag v$v rc=$?" >> "$O/driver.log"
     done
     : > "$O/$tag/run${v}_gl.txt"
   done

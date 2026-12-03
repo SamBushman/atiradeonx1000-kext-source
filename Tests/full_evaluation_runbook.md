@@ -82,7 +82,7 @@ Manifest: write `~/g5logs/final_eval/manifest.txt` = HEAD sha + md5 of the kext 
 All on the G5 from `$S/Tests`; results into `~/rung3/final_eval/stock_*`.
 1. Interface baseline: `sh compare_to_baseline.sh` and `DEEP=1 sh compare_to_baseline.sh` (must be IDENTICAL to the recorded stock baselines; this proves the machine is in the known state - it is the one place stock parity is still required, because it is about the machine, not the driver).
 2. GL feature suite: `sh run_gl_feature_suite.sh ~/rung3/final_eval/stock_gl 120` (about 90 self-checking programs checked against the GL spec formulas plus `cgl_probe`). Stock is known to fail some (#129-#139, userspace GLDriver bugs): the stock result is the reference, not "all pass".
-3. Performance: `sh perf_collect.sh ~/rung3/final_eval/stock_perf 5 50000 100` (per-method call cost + GL create/draw/readback cycles, 5 repetitions).
+3. Performance (every GL-churn benchmark runs through `Tests/with_gl_holder.sh`, which keeps one live GL context so the kext's command-buffer ring stays warm; without it each context create/destroy rebuilds the ring and Draw100Tri+Flush reads 0.215 instead of 0.118 ms, see `Tests/evidence/perf_bistable_dec03.md`; wrap any new GL-churn benchmark the same way): `sh perf_collect.sh ~/rung3/final_eval/stock_perf 5 50000 100` (per-method call cost + GL create/draw/readback cycles, 5 repetitions).
 4. Opcode battery (GL): `cd Tools/userspace && sh run_all_opcode_workloads.sh ~/rung3/final_eval/stock_opcodes` (needs `opcode_recorder.dylib`, `glcov`, `glwin`; Godot game and editor 40 s each; the Godot paths are hard-coded on Test HD). Compare against `Tests/baseline/opcode/`.
 
 ## Phase 2 - Rebuilt, same boot (arm U first, then hot-swap for K and KU)
