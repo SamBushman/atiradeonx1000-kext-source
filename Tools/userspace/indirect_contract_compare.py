@@ -8,6 +8,7 @@ address order, so a register loaded before a conditional (stock _glVertex2f_Exec
           load of the same offset into ANY register (the value was read) - otherwise the rebuilt call cannot pass it.
   STACK   stock stores to the outgoing argument area (`stw/stfs/stfd/stb/sth rN,0x38..0x7c(r1)`) in the window: the count of distinct slots must not exceed the rebuilt's
           (a dropped 9th+ argument; indirect calls were never extended with stack arguments).
+GATE mode (`--gate 0x4858,0x485c,...`; prints only GATE rows, exit status 1 if any): a stock register loaded from one of the listed implicit-argument offsets (the vertex cursor ctx+0x4858 is r8 of every vertex-submit call, #311) in the window of an indirect call, where the rebuilt FUNCTION never reads that offset at all (a load, or the `addi rX,rY,OFF` the compiler hoists); the rebuilt must read the value somewhere before it can pass it. The windowed rows stay a candidate list.
 Each site k of a function in the stock is paired with site k of the rebuilt; a differing site count is printed as COUNT. This is a CANDIDATE FILTER: confirm by gdb register/stack dump
 at the callee entry (stock vs rebuilt) or by reading both. Rows: kind, function, site, detail."""
 import re, sys, collections
@@ -82,12 +83,17 @@ def sig(win):
     return val, stack, None
 
 def main():
+    gate = None
+    if '--gate' in sys.argv:
+        i = sys.argv.index('--gate'); gate = set(x.strip().lower() for x in sys.argv[i + 1].split(',')); del sys.argv[i:i + 2]
     S = parse(sys.argv[1]); R = parse(sys.argv[2])
-    nm = ns = 0
+    nm = ns = ng = 0
     for f, sins in S.items():
         if f not in R or not sins: continue
         ss = sites(sins); rs = sites(R[f])
-        if len(ss) != len(rs): print('COUNT\t%s\tstock %d rebuilt %d' % (f, len(ss), len(rs))); continue
+        if len(ss) != len(rs):
+            if gate is None: print('COUNT\t%s\tstock %d rebuilt %d' % (f, len(ss), len(rs)))
+            continue
         for i, ((sa, sop, sw), (ra, rop, rw)) in enumerate(zip(ss, rs)):
             sv, sst, _ = sig(sw); rv, rst, _ = sig(rw)
             miss = []
@@ -99,7 +105,18 @@ def main():
             for (k, r), v in sorted(sv.items()):
                 if v[0] != 'ld' or not ((k == 'r' and 4 <= r <= 10) or (k == 'f' and 1 <= r <= 13)): continue
                 if rv.get((k, r)) != v and v[1] not in roffs: miss.append('%s%d<-%s (rebuilt %s)' % (k, r, v[1], rv.get((k, r), ('?',))[0] if rv.get((k, r), ('?',))[0] != 'ld' else 'ld ' + str(rv[(k, r)][1])))
+            if gate is not None:
+                froffs = set()
+                for a_, op_, ar_ in R[f]:
+                    if op_ == 'addi' and ar_.count(',') >= 2: froffs.add(ar_.split(';')[0].split(',')[2].strip().lower())      # the compiler hoisted the address ctx+OFF into a register (`addi r28,r31,0x4858`, loads then use offset 0)
+                    if op_ in LOADS:
+                        m_ = memop(ar_)
+                        if m_ and m_[3] != 'r1': froffs.add(m_[2].lower())
+                for (k, r), v in sorted(sv.items()):
+                    if v[0] == 'ld' and str(v[1]).lower() in gate and str(v[1]).lower() not in froffs: print('GATE\t%s\t#%d\t%s%d<-%s never read by the rebuilt function' % (f, i, k, r, v[1])); ng += 1
+                continue
             if miss: print('MEMREG\t%s\t#%d\t%s' % (f, i, ' '.join(miss))); nm += 1
             if len(sst) > len(rst): print('STACK\t%s\t#%d\tstock slots %s rebuilt %s' % (f, i, ','.join(hex(x) for x in sorted(sst)), ','.join(hex(x) for x in sorted(rst)))); ns += 1
+    if gate is not None: print('# GATE rows %d' % ng); sys.exit(1 if ng else 0)
     print('# MEMREG rows %d, STACK rows %d' % (nm, ns))
 main()

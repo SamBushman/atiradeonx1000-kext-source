@@ -6966,7 +6966,8 @@ void _gleFlushAndSubmit(int glContext,double forwardedFloatArg1,double forwarded
   (**(code **)(glContext + 0x4a0c))(glContext);
                     
                     
-  (**(int ( **)(int,double,double,double,double))(glContext + 0x4884))(glContext, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
+  /* stock `lwz r8,0x4858(r3)` before the tail call: the vertex cursor is the implicit r8 argument of the vertex-submit function (#311) */
+  (**(void ( **)(int,int,int,int,int,int,double,double,double,double))(glContext + 0x4884))(glContext, 0, 0, 0, 0, *(int *)(glContext + 0x4858), forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
   return;
 }
 
