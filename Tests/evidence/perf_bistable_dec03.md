@@ -51,4 +51,7 @@ Not derivable from the source alone: which sub-step of the type-1 submit takes t
 
 **Consequence for all perf comparisons:** hold a persistent context (e.g. `draw_loop 1 N`) in a background process, or record whether another client holds one. Stock and rebuilt behave identically here (same code path).
 
-**Open:** which client holds the context on a fresh boot (presumably WindowServer's Quartz Extreme context) and why it is absent after the GL window tests. Userspace (CoreGraphics) side: not in this corpus; check the idle `ATIR500GLContext` count in the IORegistry on a fresh boot vs. in the slow state.
+**Who can hold a live 3D context (GLDriver + kext code, no hardware):**
+- Only `IOServiceOpen(..., type 1)` creates an `IOATIR500GLContext` (`IOATIR500Accelerator::newUserClient`: 0 = surface client, 1 = GL, 2 = 2D (GA plug-in), 3 = DVD). `_gldCreateContext` (GLDriver ppc part_000.c:~3372) opens one per CGL context and closes it in `_gldDestroyContext`; nothing in the GLDriver caches a GL connection across contexts. The type-0 connection cached per renderer by `_gldAttachDrawable` (part_001.c:~235) is a surface client and does not count in the live lists (`+0x60` GL / `+0x68` DVD); 2D clients (GA) do not either.
+- `_gld_testRendererAvailable` (part_005.c:~7185) opens a type-1 client, calls method 3, closes it: if no other context is live this alone runs `setup3D` + `teardown3D` (a cold ring).
+- Therefore the only thing that keeps the ring warm between benchmark iterations is another process holding a CGL context, i.e. a Quartz Extreme / compositing client such as WindowServer. Whether that client exists is decided in CoreGraphics (not in this corpus); the kext and GLDriver behave identically for stock and rebuilt either way.
