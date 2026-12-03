@@ -3343,7 +3343,7 @@ void _glTexParameterf_Exec(undefined4 glContext,undefined4 target,undefined4 pna
   float fStack00000024;
   
   fStack00000024 = (float)param;
-  ((int (*)())_glTexParameterF_Exec)(glContext,target,pname,&STACKARG(0x24));
+  ((int (*)())_glTexParameterF_Exec)(glContext,target,pname,&fStack00000024);
   return;
 }
 
@@ -4801,9 +4801,7 @@ void _glVertex2f_Exec(int glContext,double x,double y)
   }
                     
                     
-  (*UNRECOVERED_JUMPTABLE)
-            (glContext,x,y,(double)*(float *)(glContext + 0x20),
-             (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -4821,7 +4819,7 @@ void _gleSetVertexSubmitFunc(int glContext,undefined4 unusedArg2,undefined4 unus
   }
                     
                     
-  (*((int (*)(int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
+  (*((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, unusedArg2, unusedArg3, unusedArg4, unusedArg5, unusedArg6, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
   return;
 }
 

@@ -56,7 +56,7 @@ void _glVertex3f_Exec(int glContext,double x,double y,double z)
   }
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,x,y,z,(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,y,z,(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -4753,8 +4753,7 @@ int _glVertex3_ListExec(glContext, recordedArgs)
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = *(code **)(glContext + 0x28);
   }
-  (*vertexFunc)(glContext,(double)*recordedArgs,(double)recordedArgs[1],(double)recordedArgs[2],
-            (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)*recordedArgs,(double)recordedArgs[1],(double)recordedArgs[2],(double)*(float *)(glContext + 0x24));
   return 0xc;
 }
 

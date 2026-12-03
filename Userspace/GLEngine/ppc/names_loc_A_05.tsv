@@ -327,7 +327,7 @@ use	_glGetString_Exec	pcVar5	cursor	INFERRED	only ever set to a start value and 
 use	_glGetString_Exec	pcVar5	cursor	INFERRED	only ever set to a start value and stepped (cursor)	^\s*pcVar5\ =\ pcVar5\ \+\ 1;$	+2
 use	_glGetString_Exec	ppuVar4	cursor2	INFERRED	only ever set to a start value and stepped (cursor)	^\s*ppuVar4\ =\ \&_engine_extensions;$	+1
 use	_glGetString_Exec	ppuVar4	cursor2	INFERRED	only ever set to a start value and stepped (cursor)	^\s*pcVar5\ =\ \*ppuVar4;$	+2
-use	_glGetString_Exec	ppuVar4	cursor2	INFERRED	only ever set to a start value and stepped (cursor)	^\s*\}\ while\ \(\(int\)ppuVar4\ <\ 0x110389\);$	+1
+use	_glGetString_Exec	ppuVar4	cursor2	INFERRED	only ever set to a start value and stepped (cursor)	^\s*\}\ while\ \(\(int\)ppuVar4\ <\ \(int\)\&_engine_extensions\ \+\ 0x61\);.*$	+1
 use	_glGetString_Exec	uVar7	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar7\ =\ 0;$	+1
 use	_glGetString_Exec	uVar7	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*if\ \(\(\*\(uint\ \*\)\(\(\(int\)uVar7\ >>\ 5\)\ \*\ 4\ \+\ \*\(int\ \*\)\(param_1\ \+\ 0x468c\)\ \+\ 0x124\)\ >>\ \(uVar7\ \&\ 0x1f\)\ \&$	+2
 use	_glGetString_Exec	uVar7	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*switch\(uVar7\)\ \{$	+1

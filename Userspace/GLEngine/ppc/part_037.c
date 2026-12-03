@@ -44,8 +44,7 @@ double _glVertexAttrib4dvARB_Exec(glContext, index, v)
     }
                     
                     
-    (*((int (*)(int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-              (glContext, index, v, (double)(float)*v, (double)(float)v[1], (double)(float)v[2], (double)(float)v[3]);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,index,v,0,0,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)(float)v[3]);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {

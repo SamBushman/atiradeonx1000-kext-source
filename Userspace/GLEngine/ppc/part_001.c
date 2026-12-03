@@ -5215,7 +5215,7 @@ int _glGetString_Exec(glContext, name)
       }
       *dstCursor = ' ';
       dstCursor = dstCursor + 1;
-    } while ((int)cursor2 < 0x110389);
+    } while ((int)cursor2 < (int)&_engine_extensions + 0x61);   /* stock: cursor2 < 0x110389 with _engine_extensions at 0x110328 = 25 entries (the literal was a stock link address) */
     loopIndex = 0;
     do {
       if ((*(uint *)(((int)loopIndex >> 5) * 4 + *(int *)(glContext + 0x468c) + 0x124) >> (loopIndex & 0x1f) &

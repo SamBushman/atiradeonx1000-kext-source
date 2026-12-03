@@ -337,10 +337,8 @@ void _glVertex2s_Exec(glContext, x, y)
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = *(code **)(glContext + 0x28);
   }
-  (*vertexFunc)(glContext,(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
-                                   DOUBLE_00108d58),
-            (double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58),
-            (double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
+                                   DOUBLE_00108d58),(double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58),(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 

@@ -1053,7 +1053,7 @@ undefined4 _glConvolutionParameterf_Comp(undefined4 glContext,undefined4 target,
   float fStack00000024;
   
   fStack00000024 = (float)params;
-  calleeResult = ((int (*)())_glConvolutionParameterF_Comp)(glContext,target,pname,&STACKARG(0x24));
+  calleeResult = ((int (*)())_glConvolutionParameterF_Comp)(glContext,target,pname,&fStack00000024);
   return calleeResult;
 }
 

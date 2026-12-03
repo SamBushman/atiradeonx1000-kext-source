@@ -472,9 +472,8 @@ void _glVertexAttrib1sARB_Exec(glContext, index, x)
       if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
         vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
       }
-      (*vertexFunc)(glContext,(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
-                                       DOUBLE_00108d58),(double)defaultZero,(double)defaultZero,
-                (double)*(float *)(glContext + 0x24));
+      ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
+                                       DOUBLE_00108d58),(double)defaultZero,(double)defaultZero,(double)*(float *)(glContext + 0x24));
     }
     else {
       attribSlotBase = glContext + index * 0x10;
@@ -543,7 +542,7 @@ void _glVertexAttrib1fARB_Exec(int glContext,uint index,float x)
     }
                     
                     
-    (*UNRECOVERED_JUMPTABLE)(glContext,0,x,(double)zeroComponent,(double)zeroComponent,(double)oneComponent);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,(double)zeroComponent,(double)zeroComponent,(double)oneComponent);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -599,8 +598,7 @@ void _glVertexAttrib1dARB_Exec(int glContext,uint index,double x)
     }
                     
                     
-    (*vertexFunc)
-              (glContext,0,(double)(float)x,(double)zero,(double)zero,(double)one);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)zero,(double)zero,(double)one);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -653,10 +651,8 @@ void _glVertexAttrib2sARB_Exec(glContext, index, x, y)
       if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
         vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
       }
-      (*vertexFunc)(glContext,(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
-                                       DOUBLE_00108d58),
-                (double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58)
-                ,(double)zeroComponent,(double)oneComponent);
+      ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
+                                       DOUBLE_00108d58),(double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58),(double)zeroComponent,(double)oneComponent);
     }
     else {
       attribRecord = glContext + index * 0x10;
@@ -729,7 +725,7 @@ void _glVertexAttrib2fARB_Exec(int glContext,uint index,float x,float y)
     }
                     
                     
-    (*((int (*)(int,int))vertexFunc))(glContext, index);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,index,0,0,0,*(int *)(glContext + 0x4858),(double)x,(double)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -786,9 +782,7 @@ void _glVertexAttrib2dARB_Exec(int glContext,uint index,double x,double y,double
     }
                     
                     
-    (*vertexFunc)
-              (glContext,0,(double)(float)x,(double)(float)y,(double)zero,(double)one
-              );
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)zero,(double)one);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -931,7 +925,7 @@ void _glVertexAttrib3fARB_Exec(int glContext,uint index,float x,float y,float z)
     }
                     
                     
-    (*((int (*)(int,int))UNRECOVERED_JUMPTABLE))(glContext, index);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,index,0,0,0,*(int *)(glContext + 0x4858),(double)x,(double)y,(double)z,(double)*(float *)(glContext + 0x24));
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -987,9 +981,7 @@ void _glVertexAttrib3dARB_Exec(int glContext,uint index,double x,double y,double
     }
                     
                     
-    (*UNRECOVERED_JUMPTABLE)
-              (glContext,0,(double)(float)x,(double)(float)y,(double)(float)z,
-               (double)oneComponent);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)oneComponent);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -1134,7 +1126,7 @@ void _glVertexAttrib4fARB_Exec(int glContext,uint index,float x,float y,float z,
     }
                     
                     
-    (*((int (*)(int,int))UNRECOVERED_JUMPTABLE))(glContext, index);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,index,0,0,0,*(int *)(glContext + 0x4858),(double)x,(double)y,(double)z,(double)w);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -1189,8 +1181,7 @@ void _glVertexAttrib4dARB_Exec(int glContext,uint index,double x,double y,double
     }
                     
                     
-    (*((int (*)(int,int,double,double,double,double))vertexFunc))
-              (glContext, index, (double)(float)x, (double)(float)y, (double)(float)z, (double)(float)w);
+    ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,index,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)(float)w);
     return;
   }
   if (*(int *)(glContext + 0x7574) != 0) {
@@ -1324,9 +1315,8 @@ double _glVertexAttrib1svARB_Exec(glContext, index, v)
       if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
         vertexFunc = (code *)PTR__gleFlushAndSubmit_00112050;
       }
-      (*vertexFunc)(glContext,(double)(float)((double)CONCAT44(0x43300000,(int)*v ^ 0x80000000) -
-                                       DOUBLE_00108d58),(double)zero,(double)zero,
-                (double)*(float *)(glContext + 0x24));
+      ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)((double)CONCAT44(0x43300000,(int)*v ^ 0x80000000) -
+                                       DOUBLE_00108d58),(double)zero,(double)zero,(double)*(float *)(glContext + 0x24));
     }
     else {
       attribRecord = glContext + index * 0x10;

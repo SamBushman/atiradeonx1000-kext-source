@@ -1339,10 +1339,8 @@ void _glVertex2i_Exec(glContext, x, y)
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = *(code **)(glContext + 0x28);
   }
-  (*vertexFunc)(glContext,(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
-                                   DOUBLE_00108d58),
-            (double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58),
-            (double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)((double)CONCAT44(0x43300000,x ^ 0x80000000) -
+                                   DOUBLE_00108d58),(double)(float)((double)CONCAT44(0x43300000,y ^ 0x80000000) - DOUBLE_00108d58),(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -1487,7 +1485,7 @@ int _gleDeleteHashNameAndObject(glContext, forwardedArg2, forwardedArg3)
     removeNameResultThenObject = _gleRemoveHashObject(forwardedArg2,forwardedArg3);
     if ((removeNameResultThenObject != 0) && (newRefCount = *(int *)(removeNameResultThenObject + 8) + -1, *(int *)(removeNameResultThenObject + 8) = newRefCount, newRefCount == 0))
     {
-      (**(code **)(removeNameResultThenObject + 0xc))(glContext);
+      (**(code **)(removeNameResultThenObject + 0xc))(glContext,removeNameResultThenObject);
     }
     wasDeleted = 1;
   }
@@ -1632,8 +1630,7 @@ void _gleFreeEnableHashObject(chainNode)
 }
 
 /* _glVertex4f_Exec @ 0x31200 (32 bytes) */
-void _glVertex4f_Exec(glContext)
-  int glContext;
+void _glVertex4f_Exec(int glContext,double x,double y,double z,double w)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -1643,7 +1640,7 @@ void _glVertex4f_Exec(glContext)
   }
                     
                     
-  (*((int (*)(int))UNRECOVERED_JUMPTABLE))(glContext);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,y,z,w);
   return;
 }
 

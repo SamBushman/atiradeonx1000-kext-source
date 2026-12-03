@@ -2886,8 +2886,7 @@ void _glVertex3d_Exec(int glContext,double x,double y,double z)
   }
                     
                     
-  (*((int (*)(int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, (double)(float)x, (double)(float)y, (double)(float)z, (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)*(float *)(glContext + 0x24));
   return;
 }
 

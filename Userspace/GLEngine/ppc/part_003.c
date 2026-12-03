@@ -916,7 +916,7 @@ advanceRangeNode:
       hashObject = ((int (*)())_gleRemoveHashObject)(hashTable,hashName);
       if ((hashObject != 0) &&
          (referenceCount = *(int *)(hashObject + 8) + -1, *(int *)(hashObject + 8) = referenceCount, referenceCount == 0)) {
-        (**(code **)(hashObject + 0xc))(glContext);
+        (**(code **)(hashObject + 0xc))(glContext,hashObject);
       }
     }
     if (rangeFirstName < overlapStart) {
@@ -2577,8 +2577,7 @@ void _glVertex4fv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)*v, (double)v[1], (double)v[2], (double)v[3]);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)v[3]);
   return;
 }
 

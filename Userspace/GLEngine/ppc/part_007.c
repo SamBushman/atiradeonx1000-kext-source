@@ -317,7 +317,7 @@ reloadChangeWord3:
 callDriverReadPixels:
         (**(code **)(glContext + 0x46a0))
                   (*(undefined4 *)(glContext + 0x4688),x,y,width,height,format,type
-                   ,pixels);
+                   ,pixels,0,0);
         return;
       }
       imageEndOffset = _gleOffsetLimitImage(glContext + 0x31b0,width,height,format,type,pixels);
@@ -332,7 +332,8 @@ callDriverReadPixels:
           pixels = pixels + *(int *)(pixelPackBufferThenFlagCursor + 0x30);
           pluginReadResult = (**(code **)(glContext + 0x46a0))
                             (*(undefined4 *)(glContext + 0x4688),x,y,width,height,
-                             format,type,pixels);
+                             format,type,pixels,0,
+                             *(undefined4 *)(pixelPackBufferThenFlagCursor + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10));
           if (pluginReadResult != 0) {
             *(undefined4 *)(pixelPackBufferThenFlagCursor + 0x40) =
                  *(undefined4 *)
@@ -5336,8 +5337,7 @@ void _glVertex2d_Exec(int glContext,double x,double y)
   }
                     
                     
-  (*((int (*)(int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, (double)(float)x, (double)(float)y, (double)*(float *)(glContext + 0x20), (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 

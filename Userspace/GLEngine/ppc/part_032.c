@@ -294,7 +294,7 @@ undefined4 _glTexParameterf_Comp(undefined4 glContext,undefined4 target,undefine
   float fStack00000024;
   
   fStack00000024 = (float)param;
-  listRecord = ((int (*)())_glTexParameterF_Comp)(glContext,target,pname,&STACKARG(0x24));
+  listRecord = ((int (*)())_glTexParameterF_Comp)(glContext,target,pname,&fStack00000024);
   return listRecord;
 }
 
@@ -2460,8 +2460,7 @@ int _glVertex2_ListExec(glContext, listRecord)
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = *(code **)(glContext + 0x28);
   }
-  (*vertexFunc)(glContext,(double)*listRecord,(double)listRecord[1],(double)*(float *)(glContext + 0x20),
-            (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)*listRecord,(double)listRecord[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return 8;
 }
 
@@ -2476,7 +2475,7 @@ int _glVertex4_ListExec(glContext, listRecord)
   if (*(int *)(glContext + 0x4858) == *(int *)(glContext + 0x485c)) {
     vertexFunc = *(code **)(glContext + 0x28);
   }
-  (*vertexFunc)(glContext,(double)*listRecord,(double)listRecord[1],(double)listRecord[2],(double)listRecord[3]);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))vertexFunc)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)*listRecord,(double)listRecord[1],(double)listRecord[2],(double)listRecord[3]);
   return 0x10;
 }
 
@@ -2514,8 +2513,7 @@ void _glVertex2dv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)(float)*v, (double)(float)v[1], (double)*(float *)(glContext + 0x20), (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -2557,8 +2555,7 @@ void _glVertex3dv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)(float)*v, (double)(float)v[1], (double)(float)v[2], (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -2599,8 +2596,7 @@ void _glVertex4d_Exec(int glContext,double x,double y,double z,double w)
   }
                     
                     
-  (*((int (*)(int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, (double)(float)x, (double)(float)y, (double)(float)z, (double)(float)w);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)(float)w);
   return;
 }
 
@@ -2640,8 +2636,7 @@ void _glVertex4dv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)(float)*v, (double)(float)v[1], (double)(float)v[2], (double)(float)v[3]);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)(float)v[3]);
   return;
 }
 
@@ -2706,8 +2701,7 @@ void _glVertex2fv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)*v, (double)v[1], (double)*(float *)(glContext + 0x20), (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -2749,8 +2743,7 @@ void _glVertex3fv_Exec(glContext, v)
   }
                     
                     
-  (*((int (*)(int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))
-            (glContext, v, (double)*v, (double)v[1], (double)v[2], (double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)*(float *)(glContext + 0x24));
   return;
 }
 

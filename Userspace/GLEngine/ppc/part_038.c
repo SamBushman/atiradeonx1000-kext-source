@@ -713,7 +713,7 @@ void _glCombinerParameterfNV_Exec(int glContext,int pname,float param)
   
   fStack00000020 = (float)param;
   if (pname - 0x854eU < 2) {
-    ((void (*)())_glCombinerParameterfvNV_Exec)(glContext,pname,&STACKARG(0x20));
+    ((void (*)())_glCombinerParameterfvNV_Exec)(glContext,pname,&fStack00000020);
   }
   else if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x500;
@@ -807,7 +807,7 @@ void _glCombinerParameteriNV_Exec(int glContext,int pname,undefined4 param,doubl
   
   if (pname - 0x854eU < 2) {
     uStack00000020 = param;
-    ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,&STACKARG(0x20),forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,
+    ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,&uStack00000020,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,
                forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0);
   }
   else if (*(int *)(glContext + 0x7574) == 0) {

@@ -30,6 +30,9 @@ static const Shape shapes[] = {
 enum { V_PLAIN, V_PLANE0, V_PLANE01, V_LIT, V_ZCLIP, V_FLAT, V_LINEMODE, NVAR };
 static const char *vname[NVAR] = {"plain", "plane0", "plane01", "lit", "zclip", "flat", "linemode"};
 enum { M_ARRAYS, M_ELEMENTS, M_LOCKED, NMETH };
+enum { R_RENDER, R_FEEDBACK, R_SELECT, NRMODE };   /* GL_FEEDBACK / GL_SELECT clear GLEngine's TCL flag (ctx+0x7580), so vertex-array draws take the software path (_gleExecuteVertexArray -> _gleExecuteClippedVertexArray) */
+static const char *rname[NRMODE] = {"render", "feedback", "select"};
+static GLfloat fbuf[16384]; static GLuint sbuf[4096];
 static const char *mname[NMETH] = {"DrawArrays", "DrawElements", "LockedArrays"};
 
 static unsigned fnv(const unsigned char *p, int n) { unsigned h = 2166136261u; while (n--) { h ^= *p++; h *= 16777619u; } return h; }
@@ -52,7 +55,7 @@ int main(void) {
     unsigned all = 2166136261u;
     for (int s = 0; s < NSHAPE; s++) for (int var = 0; var < NVAR; var++) {
         if (var == V_LINEMODE && !shapes[s].isPoly) continue;
-        for (int m = 0; m < NMETH; m++) {
+        for (int rm = 0; rm < NRMODE; rm++) for (int m = 0; m < NMETH; m++) {
             const Shape *sh = &shapes[s];
             float vert[16][3]; unsigned char col[16][4]; float nrm[16][3]; unsigned short idx[16];
             for (int i = 0; i < sh->n; i++) {
@@ -77,16 +80,32 @@ int main(void) {
             glEnableClientState(GL_VERTEX_ARRAY); glVertexPointer(3, GL_FLOAT, 0, vert);
             glEnableClientState(GL_COLOR_ARRAY); glColorPointer(4, GL_UNSIGNED_BYTE, 0, col);
             if (var == V_LIT) { glEnableClientState(GL_NORMAL_ARRAY); glNormalPointer(GL_FLOAT, 0, nrm); } else glDisableClientState(GL_NORMAL_ARRAY);
+            if (rm == R_FEEDBACK) { memset(fbuf, 0, sizeof fbuf); glFeedbackBuffer(16384, GL_4D_COLOR_TEXTURE, fbuf); glRenderMode(GL_FEEDBACK); }
+            if (rm == R_SELECT) { memset(sbuf, 0, sizeof sbuf); glSelectBuffer(4096, sbuf); glRenderMode(GL_SELECT); glInitNames(); glPushName(7); }
             if (m == M_LOCKED) glLockArraysEXT(0, sh->n);
             if (m == M_ELEMENTS) glDrawElements(sh->mode, sh->n, GL_UNSIGNED_SHORT, idx);
             else glDrawArrays(sh->mode, 0, sh->n);
             if (m == M_LOCKED) glUnlockArraysEXT();
-            glFinish();
-            glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, px);
-            int lit = 0; for (int i = 0; i < W*H; i++) if (px[i*4] | px[i*4+1] | px[i*4+2]) lit++;
-            unsigned h = fnv(px, W*H*4);
+            int lit = 0; unsigned h;
+            if (rm == R_RENDER) {
+                glFinish();
+                glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, px);
+                for (int i = 0; i < W*H; i++) if (px[i*4] | px[i*4+1] | px[i*4+2]) lit++;
+                h = fnv(px, W*H*4);
+            } else if (rm == R_FEEDBACK) {
+                int nw = glRenderMode(GL_RENDER); lit = nw; if (nw < 0) nw = 0; if (nw > 16384) nw = 16384;
+                h = fnv((const unsigned char *)fbuf, nw * 4) ^ (unsigned)lit;
+                if (getenv("CLIPDUMP") && !strcmp(sh->name, getenv("CLIPDUMP")) && var == V_PLANE0 && m == M_ARRAYS) {   /* optional: dump the feedback buffer of one scenario */
+                    printf("DUMP %s plane0 words=%d\n", sh->name, nw);
+                    for (int i = 0; i < nw; i++) printf("%s%g%s", (i % 13 == 0) ? "  " : "", fbuf[i], (i % 13 == 12) ? "\n" : " ");
+                    printf("\n");
+                }
+            } else {
+                int hits = glRenderMode(GL_RENDER); lit = hits; int nw = hits > 0 ? hits * 4 : 0; if (nw > 4096) nw = 4096;
+                h = fnv((const unsigned char *)sbuf, nw * 4) ^ (unsigned)hits;
+            }
             all ^= h; all *= 16777619u;
-            printf("%s %s %s hash=%08x lit=%d\n", sh->name, vname[var], mname[m], h, lit);
+            printf("%s %s %s %s hash=%08x lit=%d\n", sh->name, vname[var], mname[m], rname[rm], h, lit);
             total++;
         }
     }

@@ -25,7 +25,7 @@ int _gliGetVersion(majorVersion, minorVersion, outValue3)
   mach_port_t host;
   kern_return_t hostInfoStatus;
   int sysctlStatusThenPluginResult;
-  integer_t hostBasicInfo [3];
+  integer_t hostBasicInfo [12];   /* host_basic_info is 12 words: the decompile split it into [3] + the two cpu fields, relying on frame adjacency (defect class #282) */
   int hostCpuType;
   int hostCpuSubtype;
   mach_msg_type_number_t hostInfoCount [2];
@@ -41,6 +41,8 @@ int _gliGetVersion(majorVersion, minorVersion, outValue3)
   if (hostInfoStatus != 0) {
     return 0;
   }
+  hostCpuType = hostBasicInfo[3];      /* host_basic_info.cpu_type */
+  hostCpuSubtype = hostBasicInfo[4];   /* host_basic_info.cpu_subtype */
   if (hostCpuType != 0x12) goto afterProcessorDetect;
   sysctlMibAndVectorUnit[0] = 6;
   sysctlResultLength[0] = 4;
