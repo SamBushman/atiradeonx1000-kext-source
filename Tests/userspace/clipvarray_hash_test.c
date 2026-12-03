@@ -11,6 +11,9 @@
 #include <OpenGL/gl.h>
 #include <OpenGL/glext.h>
 
+#ifndef kCGLRendererGenericID
+#define kCGLRendererGenericID 0x00020200   /* Tiger headers lack it: Apple Software Renderer */
+#endif
 #define W 64
 #define H 64
 
@@ -44,15 +47,20 @@ int main(int argc, char **argv) {
      * through _gleExecuteTCLVertexArray; a renderer without hardware TCL leaves it 0 and _gleExecuteVertexArray -> _gleExecuteClippedVertexArray runs in GL_RENDER mode too. */
     int sw = argc > 1 && !strcmp(argv[1], "sw");
     CGLPixelFormatAttribute attrs[] = { kCGLPFAPBuffer, kCGLPFAAccelerated, kCGLPFANoRecovery, kCGLPFAColorSize, 32, kCGLPFADepthSize, 16, (CGLPixelFormatAttribute)0 };
-    CGLPixelFormatAttribute attrsSw[] = { kCGLPFAPBuffer, kCGLPFARendererID, (CGLPixelFormatAttribute)kCGLRendererGenericID, kCGLPFAColorSize, 32, kCGLPFADepthSize, 16, (CGLPixelFormatAttribute)0 };
+    CGLPixelFormatAttribute attrsSw[] = { kCGLPFAOffScreen, kCGLPFARendererID, (CGLPixelFormatAttribute)kCGLRendererGenericID, kCGLPFAColorSize, 32, kCGLPFADepthSize, 16, (CGLPixelFormatAttribute)0 };
     if (CGLChoosePixelFormat(sw ? attrsSw : attrs, &pf, &npix) || !npix) { fprintf(stderr, "FAIL ChoosePixelFormat\n"); return 1; }
     CGLContextObj ctx = NULL;
     if (CGLCreateContext(pf, NULL, &ctx)) { fprintf(stderr, "FAIL CreateContext\n"); return 1; }
     CGLDestroyPixelFormat(pf);
-    CGLPBufferObj pbuf = NULL;
+    CGLPBufferObj pbuf = NULL; static unsigned char offscreen[W*H*4];
+    if (sw) {   /* the generic renderer has no pbuffers: render to an offscreen drawable */
+        if (CGLSetCurrentContext(ctx)) { fprintf(stderr, "FAIL SetCurrentContext\n"); return 1; }
+        if (CGLSetOffScreen(ctx, W, H, W*4, offscreen)) { fprintf(stderr, "FAIL SetOffScreen\n"); return 1; }
+    } else {
     if (CGLCreatePBuffer(W, H, GL_TEXTURE_RECTANGLE_EXT, GL_RGBA, 0, &pbuf)) { fprintf(stderr, "FAIL CreatePBuffer\n"); return 1; }
     if (CGLSetCurrentContext(ctx)) { fprintf(stderr, "FAIL SetCurrentContext\n"); return 1; }
     if (CGLSetPBuffer(ctx, pbuf, 0, 0, 0)) { fprintf(stderr, "FAIL SetPBuffer\n"); return 1; }
+    }
 
     static unsigned char px[W*H*4];
     int total = 0;

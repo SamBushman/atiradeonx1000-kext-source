@@ -11,5 +11,5 @@ n=0; while [ ! -f "$R" ]; do
   sleep 1
 done
 "$@"; rc=$?
-kill $H 2>/dev/null; rm -f "$R"
+kill $H 2>/dev/null; wait $H 2>/dev/null; rm -f "$R"
 exit $rc
