@@ -34,6 +34,7 @@ class UW:
     def __repr__(self): return 'UW(%r)' % (getattr(self.v, 'raw', self.v),)
 SWATCH = tuple(int(x, 0) for x in os.environ['TD_SWATCH'].split(',')) if os.environ.get('TD_SWATCH') else None
 STOP = 0x70000000
+WILDCALL = os.environ.get('TD_WILDCALL') == '1'
 CALLOUT = 0x60000000
 RING = 0x58000000; RING_SIZE = 0x10000       # the stand-in for the kernel-mapped command ring: its contents are what the hardware is programmed by (packets: register offsets + values)
 IMGMAX = 0x400000            # both images are mapped below this; values in [0x1000, IMGMAX) are treated as image pointers by the normaliser, so the generator never makes such values
@@ -301,7 +302,11 @@ class Sim:
         self.cov.add(addr - self.slide); self.n += 1
         if self.n > self.limit: self.status = 'TIMEOUT'; uc.emu_stop(); return
         if addr == STOP: self.status = 'RET'; uc.emu_stop(); return
+        if WILDCALL and ARENA + 0x70000 <= addr < ARENA + 0x80000:      # TD_WILDCALL=1 (gleng_ctx_diff.py GC_WILDCTX): a branch to a stand-in for run-time generated / table code: record the callee's input registers, return 0 to the caller
+            self.wildcalls.append((addr - ARENA, [uc.reg_read(UC_PPC_REG_0 + 3 + i) for i in range(8)], [uc.reg_read(UC_PPC_REG_FPR1 + i) for i in range(13)]))
+            uc.reg_write(UC_PPC_REG_3, 0); uc.reg_write(UC_PPC_REG_PC, uc.reg_read(UC_PPC_REG_LR)); return
         if not (CALLOUT <= addr < CALLOUT + 0x10000) and not (self.img.lo <= addr - self.slide < self.img.end) and NULLPAGE <= addr:       # a wild branch into non-code (arena / stack data): whatever executes there is arbitrary, so the run ends at the fetch
+            self.wildregs = ([uc.reg_read(UC_PPC_REG_0 + 3 + i) for i in range(8)], [uc.reg_read(UC_PPC_REG_FPR1 + i) for i in range(13)], addr)      # the registers a wild branch (run-time generated code, an unrecovered jump table target) is entered with: the callee's inputs (gleng_ctx_diff.py GC_WILDREGS compares them stock vs rebuilt, issue #311)
             self.ev.append(('F', 'wild', self.na(addr))); self.fpc = self.pc - self.slide; self.status = 'FAULT'; uc.emu_stop(); return
         if ENTRYARGS and self.act: self.act = [tr for tr in self.act if tr[1] != addr]
         if ENTRYARGS and self.n > 1 and (addr - self.slide) in self.entries: self.snap_entry(uc, self.entries[addr - self.slide])
@@ -556,7 +561,7 @@ class Sim:
         for i, b in enumerate(dargs[:13]): uc.reg_write(UC_PPC_REG_FPR1 + i, b)
         uc.reg_write(UC_PPC_REG_1, self.sp0); uc.reg_write(UC_PPC_REG_LR, STOP)
         self.entry_nv = [uc.reg_read(UC_PPC_REG_0 + i) for i in range(14, 32)]
-        self.fpc = None; self.fa = None; self.ev = []; self.evpc = {}; self.fwb = bytearray(STACK_SIZE) if ENTRYARGS else None; self.ent = []; self.act = []; self.sw = []; self.uh = {}; self.nc_by = {}; self.vcbret = []; self.pw = []; self.rd8 = set(); self.cov = set(); self.n = 0; self.limit = limit; self.status = '?'; self.ncalls = 0; self.pc = entry + self.slide
+        self.wildregs = None; self.wildcalls = []; self.fpc = None; self.fa = None; self.ev = []; self.evpc = {}; self.fwb = bytearray(STACK_SIZE) if ENTRYARGS else None; self.ent = []; self.act = []; self.sw = []; self.uh = {}; self.nc_by = {}; self.vcbret = []; self.pw = []; self.rd8 = set(); self.cov = set(); self.n = 0; self.limit = limit; self.status = '?'; self.ncalls = 0; self.pc = entry + self.slide
         try: uc.emu_start(entry + self.slide, STOP, count=limit + 10)
         except UcError as e:
             if self.status == '?':

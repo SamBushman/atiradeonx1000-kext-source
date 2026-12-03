@@ -49,9 +49,11 @@ def main(argv):
             for o in range(0, 0x800, 4): put(0x4000 + 0x800 * k + o, struct.pack('>I', A + 0x4000 + 0x800 * ((k + 1) % 6) + (o & 0x3f0)))
     arena = bytes(arena)
     limit = int(opt['--limit'])
+    import struct as _st
+    DARGS = [_st.unpack('>Q', _st.pack('>d', 3.5 + k))[0] for k in range(13)] if os.environ.get('GC_FPRS') else []
     def run2(name, args, reset, sw=()):
         s = fl[name][0]; r = nm[name]
-        return ss.run(s, args, [], list(sw), arena, limit=limit, reset=reset), sr.run(r, args, [], list(sw), arena, limit=limit, reset=reset)
+        return ss.run(s, args, DARGS, list(sw), arena, limit=limit, reset=reset), sr.run(r, args, DARGS, list(sw), arena, limit=limit, reset=reset)
     for name in names:
         if name not in fl or name not in nm: print('%-40s MISSING stock=%s rebuilt=%s' % (name, name in fl, name in nm), flush=True); continue
         a, b = run2('_gleDCBFree', [0], True)                                        # state reset (trivial call)
@@ -66,6 +68,13 @@ def main(argv):
         v0, _d = t.compare(a, b, 'i')
         ctx = int.from_bytes(ss.uc.mem_read(A + OUT, 4), 'big'); ctx_r = int.from_bytes(sr.uc.mem_read(A + OUT, 4), 'big')
         if not ctx or ctx != ctx_r: print('%-40s NOCTX stock=%x rebuilt=%x (%s)' % (name, ctx, ctx_r, v0), flush=True); continue
+        if os.environ.get('GC_WILDCTX'):      # GC_WILDCTX=1: every word of the context that points into the image text (a function pointer slot: ctx+0x28, +0x4884, ...) is replaced by a stand-in address A+0x70000+offset (distinct per slot), and the vertex cursor ctx+0x4858 / limit +0x485c by arena words: a call through a slot is then a recorded call (registers r3..r10, f1..f13) that returns 0 (TD_WILDCALL=1)
+            for sim, im in ((ss, S), (sr, R)):
+                cx = ctx if sim is ss else ctx_r
+                for o in range(0, 0x9000, 4):
+                    w = int.from_bytes(sim.uc.mem_read(cx + o, 4), 'big')
+                    if any(lo + sim.slide <= w < hi + sim.slide for lo, hi in im.text): sim.uc.mem_write(cx + o, struct.pack('>I', A + 0x70000 + o))
+                sim.uc.mem_write(cx + 0x4858, struct.pack('>I', A + 0x20000)); sim.uc.mem_write(cx + 0x485c, struct.pack('>I', A + 0x21000))
         n = nargs.get(name.lstrip('_'), 1)
         if os.environ.get('GC_PTRARGS'): n = 8 if os.environ['GC_PTRARGS'] == '2' else max(n, 3)      # GC_PTRARGS=2: all eight argument registers      # GC_PTRARGS=1: arguments 2.. are zeroed arena objects (functions taking a second struct pointer fault on a junk value otherwise)
         args = [ctx] + [(A + 0x4000 + 0x800 * k) if os.environ.get('GC_PTRARGS') else 0 for k in range(max(0, min(n, 8) - 1))]
@@ -77,6 +86,18 @@ def main(argv):
             if spec.startswith(name + '='): sw = tuple({'P': A + 0x4000, 'Q': A + 0x4800, 'R': A + 0x5000}[x] if x in 'PQR' else int(x) for x in spec.split('=', 1)[1].split(','))
         a, b = run2(name, args, False, sw)
         v, det = t.compare(a, b, 'i')
+        if os.environ.get('GC_WILDREGS') and ss.wildregs and sr.wildregs:      # GC_WILDREGS=1: at the first wild branch (generated code / unrecovered jump) compare the callee's input registers r3..r10, f1..f13 (distinct per register with GC_PTRARGS=2 GC_FPRS=1, so a register the rebuilt did not set shows the residue 0x1111xxxx)
+            wa, wb = ss.wildregs, sr.wildregs
+            d = ['r%d: %#x vs %#x' % (3 + i, x, y) for i, (x, y) in enumerate(zip(wa[0], wb[0])) if x != y] + ['f%d: %#x vs %#x' % (1 + i, x, y) for i, (x, y) in enumerate(zip(wa[1], wb[1])) if x != y]
+            print('WILD %-40s %s' % (name, ('DIFF ' + '; '.join(d)) if d else 'same'), flush=True)
+        if os.environ.get('GC_WILDCTX'):
+            wa, wb = ss.wildcalls, sr.wildcalls
+            if len(wa) != len(wb) or [x[0] for x in wa] != [x[0] for x in wb]: print('WILDCALLS %-40s SEQ stock %s rebuilt %s' % (name, [hex(x[0]) for x in wa][:8], [hex(x[0]) for x in wb][:8]), flush=True)
+            for k, (x, y) in enumerate(zip(wa, wb)):
+                ein = set(args) | set(DARGS)      # tier A: the stock value is NOT one of the call's own entry values (the function defined it: a load, a computation) - the rebuilt must pass the same; tier B: a pass-through of an entry value (dead unless the callee consumes it)
+                d = ['%s%d%s: %#x vs %#x' % ('r', 3 + i, '' if p_ in ein else '*', p_, q_) for i, (p_, q_) in enumerate(zip(x[1], y[1])) if p_ != q_] + ['%s%d%s: %#x vs %#x' % ('f', 1 + i, '' if p_ in ein else '*', p_, q_) for i, (p_, q_) in enumerate(zip(x[2], y[2])) if p_ != q_]
+                if x[0] == y[0] and d: print('WILDCALL %-40s #%d slot %#x DIFF %s' % (name, k, x[0], '; '.join(d)), flush=True)
+            if wa or wb: print('WILDCALLS %-40s n %d/%d' % (name, len(wa), len(wb)), flush=True)
         print('%-40s %-14s stock %s rebuilt %s events %d/%d cov %d  %s' % (name, v, a[0] if not isinstance(a[0], int) else hex(a[0]), b[0] if not isinstance(b[0], int) else hex(b[0]), len(a[1]), len(b[1]), len(a[3]), det[:200]), flush=True)
         if os.environ.get('GC_RDDIFF') and v in ('READ_SET', 'FAULT_PARTIAL'):      # GC_RDDIFF=1: every one-sided read of each segment, in the format rd_check.py classifies (load-width class)
             sga, _f1 = t.segments(a[1]); sgb, _f2 = t.segments(b[1])

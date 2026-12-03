@@ -29,3 +29,13 @@ Commit eb722bbd (issue #311 fixes). Arm KUG = rebuilt kext installed in /System/
 
 Hot-swap note: the same rebuilt kext hot-swapped (arms K/KU/KUG before the reboot) measured Draw100Tri+Flush 0.202 ms (+64%) and open/close +10-20%; booted from the installed path it matches stock. Kernel performance must not be judged from a hot-swap.
 Not yet done: arm UG (stock kext + all rebuilt userspace), Phase 3 Godot, soak, T3, `_gleExecuteClippedVertexArray` dynamic equivalence, remaining #311 audit rows.
+
+## Update Dec 3 (later): arm UG (stock kext + rebuilt GLDriver/GLEngine/libGL/libGLProgrammability)
+Stock kext restored with `swap.sh stock` + reboot (installed md5 9c7a9fff, `kextstat` shows the stock 4.1.9). Run `phase_arm_g.sh UG` (R_GE = fix311e image), 07:46-07:51 PST, fresh boot. Loaded-image proof: the redirect log shows GLEngine and GLDriver redirected to the rebuilt images; libGL / libGLProgrammability map from dyld_dir_9e87623c.
+| step | result |
+|---|---|
+| baseline normal / deep | IDENTICAL to baseline |
+| GL feature suite | 84 programs, 0 with non-zero exit |
+| perf_collect 5 runs vs stock_perf | 24 metrics OK, 0 regressions (Draw100Tri+Flush 123 vs 123 us) |
+| opcode battery | probes/features/windows done; Godot game 40 s + editor 15 s ran, exit wait 0-1 s |
+Files: `~/g5logs/final_eval/dec02/ugperf/` (report.txt, run log, proofs), G5 `~/rung3/final_eval/rebuiltUG_*`. The G5 now runs the STOCK kext again (rebuilt kext boot-install of Dec 3 reverted by swap.sh stock; the rebuilt kext copy stays in /Library/ATIRadeonX1000-Rebuilt/rebuilt).
