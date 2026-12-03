@@ -37,11 +37,15 @@ static const char *mname[NMETH] = {"DrawArrays", "DrawElements", "LockedArrays"}
 
 static unsigned fnv(const unsigned char *p, int n) { unsigned h = 2166136261u; while (n--) { h ^= *p++; h *= 16777619u; } return h; }
 
-int main(void) {
+int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IONBF, 0);
     CGLPixelFormatObj pf; GLint npix = 0;
+    /* `sw` argument: run on the generic (software) renderer. The hardware path sets ctx+0x7580 (TCL flag, renderer-info byte +0x79) to 1 in render mode, so vertex-array draws go
+     * through _gleExecuteTCLVertexArray; a renderer without hardware TCL leaves it 0 and _gleExecuteVertexArray -> _gleExecuteClippedVertexArray runs in GL_RENDER mode too. */
+    int sw = argc > 1 && !strcmp(argv[1], "sw");
     CGLPixelFormatAttribute attrs[] = { kCGLPFAPBuffer, kCGLPFAAccelerated, kCGLPFANoRecovery, kCGLPFAColorSize, 32, kCGLPFADepthSize, 16, (CGLPixelFormatAttribute)0 };
-    if (CGLChoosePixelFormat(attrs, &pf, &npix) || !npix) { fprintf(stderr, "FAIL ChoosePixelFormat\n"); return 1; }
+    CGLPixelFormatAttribute attrsSw[] = { kCGLPFAPBuffer, kCGLPFARendererID, (CGLPixelFormatAttribute)kCGLRendererGenericID, kCGLPFAColorSize, 32, kCGLPFADepthSize, 16, (CGLPixelFormatAttribute)0 };
+    if (CGLChoosePixelFormat(sw ? attrsSw : attrs, &pf, &npix) || !npix) { fprintf(stderr, "FAIL ChoosePixelFormat\n"); return 1; }
     CGLContextObj ctx = NULL;
     if (CGLCreateContext(pf, NULL, &ctx)) { fprintf(stderr, "FAIL CreateContext\n"); return 1; }
     CGLDestroyPixelFormat(pf);
