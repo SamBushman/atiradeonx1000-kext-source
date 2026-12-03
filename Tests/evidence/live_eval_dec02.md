@@ -12,3 +12,20 @@ Evidence on the dev machine: `~/g5logs/final_eval/dec02/live/` (manifest.txt, ar
 No panic (panic.log size unchanged at 243419 bytes). The opcode battery's Godot step launched Godot directly from ssh and exits immediately (not counted; Phase 3 uses the Terminal method). Perf: U single pass 2-5 % slower than stock with GLD_REDIRECT_LOG set (known 6-10 % logging cost, #232); interleaved Phase 5 run decides.
 
 Rebuilt GLEngine live (GLD_REDIRECT_MAP): crashes on the first glVertex2f in every program (#311, implicit r8 cursor argument of the runtime-generated vertex functions). `issue310_uniformmatrix4_list_test.c` is valid (stock GLEngine: 0 immediate mismatches, 136 list mismatches); `clipvarray_hash_test.c` is the clipped-draw comparison. Both wait for #311.
+
+## Update Dec 3: rebuilt GLEngine live, boot-installed kext (arm KUG)
+
+Commit eb722bbd (issue #311 fixes). Arm KUG = rebuilt kext installed in /System/Library/Extensions and loaded at boot (md5 3b06271ad2c6cfe88ad582679a0aec05, backup of the stock kext in G5 ~/rung3/backup_dec03_pre_boot_install) + rebuilt GLDriver, libGL, libGLProgrammability and GLEngine (gleng_fix311e) via `phase_arm_g.sh` (GLD_REDIRECT_MAP; `GLD_REDIRECT_LOG` proves both GLEngine and GLDriver were redirected).
+
+| step | result |
+|---|---|
+| Phase 1 baseline compare, normal | IDENTICAL to baseline/stock_4.1.9_g5_tiger.txt |
+| baseline compare, DEEP | IDENTICAL to baseline/stock_4.1.9_g5_tiger_deep.txt (the leak-count absolute difference seen in hot-swapped arms is gone) |
+| GL feature suite | 84 programs, 0 non-zero exits (includes the intended accum / pointsprite / texturelod_range fixes) |
+| perf_collect 5 runs vs stock_perf | 24 metrics OK, 0 regressions (Draw100Tri+Flush 0.122 vs 0.123 ms, CreateContext 2006 vs 1978 us, open_close within 3%) |
+| opcode battery | probes/features/windows done (Godot steps are invalid from ssh: Phase 3 via Terminal .command) |
+| #310 replay (GLEngine redirect, hot-swap kext) | PASS 0/576 (stock: 136 mismatches) |
+| clipvarray_hash_test | 540 scenarios identical to stock; `_gleExecuteClippedVertexArray` not reached live (TCL path) |
+
+Hot-swap note: the same rebuilt kext hot-swapped (arms K/KU/KUG before the reboot) measured Draw100Tri+Flush 0.202 ms (+64%) and open/close +10-20%; booted from the installed path it matches stock. Kernel performance must not be judged from a hot-swap.
+Not yet done: arm UG (stock kext + all rebuilt userspace), Phase 3 Godot, soak, T3, `_gleExecuteClippedVertexArray` dynamic equivalence, remaining #311 audit rows.

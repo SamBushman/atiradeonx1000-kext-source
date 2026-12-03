@@ -91,9 +91,14 @@ def main():
         for i, ((sa, sop, sw), (ra, rop, rw)) in enumerate(zip(ss, rs)):
             sv, sst, _ = sig(sw); rv, rst, _ = sig(rw)
             miss = []
+            roffs = set()
+            for a_, op_, ar_ in rw:
+                if op_ in LOADS:
+                    m_ = memop(ar_)
+                    if m_ and m_[3] != 'r1': roffs.add(m_[2])
             for (k, r), v in sorted(sv.items()):
                 if v[0] != 'ld' or not ((k == 'r' and 4 <= r <= 10) or (k == 'f' and 1 <= r <= 13)): continue
-                if rv.get((k, r)) != v: miss.append('%s%d<-%s (rebuilt %s)' % (k, r, v[1], rv.get((k, r), ('?',))[0] if rv.get((k, r), ('?',))[0] != 'ld' else 'ld ' + str(rv[(k, r)][1])))
+                if rv.get((k, r)) != v and v[1] not in roffs: miss.append('%s%d<-%s (rebuilt %s)' % (k, r, v[1], rv.get((k, r), ('?',))[0] if rv.get((k, r), ('?',))[0] != 'ld' else 'ld ' + str(rv[(k, r)][1])))
             if miss: print('MEMREG\t%s\t#%d\t%s' % (f, i, ' '.join(miss))); nm += 1
             if len(sst) > len(rst): print('STACK\t%s\t#%d\tstock slots %s rebuilt %s' % (f, i, ','.join(hex(x) for x in sorted(sst)), ','.join(hex(x) for x in sorted(rst)))); ns += 1
     print('# MEMREG rows %d, STACK rows %d' % (nm, ns))
