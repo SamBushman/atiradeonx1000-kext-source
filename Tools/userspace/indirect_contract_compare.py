@@ -83,7 +83,8 @@ def sig(win):
     return val, stack, None
 
 def main():
-    gate = None
+    gate = None; fw = '--funcwide' in sys.argv
+    if fw: sys.argv.remove('--funcwide')
     if '--gate' in sys.argv:
         i = sys.argv.index('--gate'); gate = set(x.strip().lower() for x in sys.argv[i + 1].split(',')); del sys.argv[i:i + 2]
     S = parse(sys.argv[1]); R = parse(sys.argv[2])
@@ -115,8 +116,24 @@ def main():
                 for (k, r), v in sorted(sv.items()):
                     if v[0] == 'ld' and str(v[1]).lower() in gate and str(v[1]).lower() not in froffs: print('GATE\t%s\t#%d\t%s%d<-%s never read by the rebuilt function' % (f, i, k, r, v[1])); ng += 1
                 continue
+            if fw:
+                froffs2 = set()
+                for a_, op_, ar_ in R[f]:
+                    if op_ == 'addi' and ar_.count(',') >= 2: froffs2.add(ar_.split(';')[0].split(',')[2].strip().lower())
+                    if op_ in LOADS:
+                        m_ = memop(ar_)
+                        if m_ and m_[3] != 'r1': froffs2.add(m_[2].lower())
+                miss = [x for x in miss if re.search(r'<-(\S+)', x).group(1).lower() not in froffs2]
+                rst = sst            # STACK is judged per function below
             if miss: print('MEMREG\t%s\t#%d\t%s' % (f, i, ' '.join(miss))); nm += 1
             if len(sst) > len(rst): print('STACK\t%s\t#%d\tstock slots %s rebuilt %s' % (f, i, ','.join(hex(x) for x in sorted(sst)), ','.join(hex(x) for x in sorted(rst)))); ns += 1
+    if fw:
+        for f, sins in S.items():
+            if f not in R or not sins: continue
+            ss = sites(sins); rs = sites(R[f])
+            if len(ss) != len(rs): continue
+            a = sorted(len(sig(w)[1]) for _, _, w in ss); b = sorted(len(sig(w)[1]) for _, _, w in rs)
+            if any(x > y for x, y in zip(a, b)): print('STACKFN\t%s\tstock per-site stack-slot counts %s rebuilt %s' % (f, a, b)); ns += 1
     if gate is not None: print('# GATE rows %d' % ng); sys.exit(1 if ng else 0)
     print('# MEMREG rows %d, STACK rows %d' % (nm, ns))
 main()

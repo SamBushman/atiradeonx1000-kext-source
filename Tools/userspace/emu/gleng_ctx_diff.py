@@ -49,7 +49,7 @@ def main(argv):
             for o in range(0, 0x800, 4): put(0x4000 + 0x800 * k + o, struct.pack('>I', A + 0x4000 + 0x800 * ((k + 1) % 6) + (o & 0x3f0)))
     if os.environ.get('GC_IDXFILL'):      # GC_IDXFILL=W (1/2/4): the first argument object (A+0x4000) holds the indices 0,1,2.. of width W (an index array for the vertex-array rows)
         W = int(os.environ['GC_IDXFILL'])
-        for k in range(0x400): put(0x4000 + k * W, k.to_bytes(W, 'big'))
+        for k in range(0x400): put(0x4000 + k * W, (k % (1 << (8 * W - (1 if W == 1 else 0)))).to_bytes(W, 'big'))
     if os.environ.get('GC_CLIPFLAGS'):    # GC_CLIPFLAGS=f,f,..: the per-vertex clip-flag byte table at A+0x30000 (pattern repeated), read by _gleExecuteClippedVertexArray / _gleVAClipLine
         pat = [int(x, 0) for x in os.environ['GC_CLIPFLAGS'].split(',')]
         for k in range(0x400): put(0x30000 + k, bytes([pat[k % len(pat)]]))
