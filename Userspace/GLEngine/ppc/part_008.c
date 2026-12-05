@@ -3600,7 +3600,7 @@ loadLevelFlags:
         pluginResult = (**(code **)(glContext + 0x470c))
                           (*(undefined4 *)(glContext + 0x4688),
                            *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),levelThenDispatchFlagsThenFaceIndex,
-                           level,0,0,0,x);
+                           level,0,0,0,x,y,width,height);
         if (pluginResult != 0) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)

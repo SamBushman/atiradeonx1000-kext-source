@@ -1214,7 +1214,7 @@ storeRasterPosition:
         }
         (**(code **)(glContext + 0x46a4))
                   (*(undefined4 *)(glContext + 0x4688),rasterPos,*recordedArgs,recordedArgs[1],recordedArgs[2],
-                   recordedArgs[3],recordedArgs + 5,1);
+                   recordedArgs[3],recordedArgs + 5,1,0);
         return recordSize;
       }
     }
@@ -1591,7 +1591,7 @@ storeRasterPosition:
       if (pixelUnpackBuffer != 0) {
         vertexBufferBaseThenDrawResult = (**(code **)(glContext + 0x46a4))
                           (*(undefined4 *)(glContext + 0x4688),rasterPositionVertex,width,height,format,type
-                           ,pixels,0);
+                           ,pixels,0,*(undefined4 *)(pixelUnpackBuffer + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10));
         if (vertexBufferBaseThenDrawResult != 0) {
           return;
         }
@@ -1605,7 +1605,7 @@ storeRasterPosition:
         return;
       }
       (**(code **)(glContext + 0x46a4))
-                (*(undefined4 *)(glContext + 0x4688),rasterPositionVertex,width,height,format,type,pixels,0
+                (*(undefined4 *)(glContext + 0x4688),rasterPositionVertex,width,height,format,type,pixels,0,0
                 );
       return;
     }

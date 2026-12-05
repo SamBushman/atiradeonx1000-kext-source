@@ -2283,13 +2283,13 @@ void _gleSwitchRenderersReadBuffers(glContext, rendererIndex, copyContextData)
     *copyContextData = readHeightThenColorBuffer;
     readHeightThenColorBuffer = _malloc(readWidth * readHeightThenColorBuffer * 4);
     copyContextData[2] = readHeightThenColorBuffer;
-    f1AfterHookCall = (double)(**(double ( **)(int,int,int,int,int,int,int,int))(glContext + 0x46a0))
-                                 (*(undefined4 *)(glContext + 0x4688), 0, 0, copyContextData[1], *copyContextData, 0x80e1, 0x8367, readHeightThenColorBuffer);
+    f1AfterHookCall = (double)(**(double ( **)(int,int,int,int,int,int,int,int,int,int))(glContext + 0x46a0))
+                                 (*(undefined4 *)(glContext + 0x4688), 0, 0, copyContextData[1], *copyContextData, 0x80e1, 0x8367, readHeightThenColorBuffer, 0, 0);
     if (*(int *)(rendererIndex * 0x2e0 + glContext + 0x85ec) != 0) {
       depthBuffer = _malloc(copyContextData[1] * *copyContextData * 4);
       copyContextData[4] = depthBuffer;
-      f1AfterHookCall = (double)(**(double ( **)(int,int,int,int,int,int,int,int))(glContext + 0x46a0))
-                                   (*(undefined4 *)(glContext + 0x4688), 0, 0, copyContextData[1], *copyContextData, 0x1902, 0x1406, depthBuffer);
+      f1AfterHookCall = (double)(**(double ( **)(int,int,int,int,int,int,int,int,int,int))(glContext + 0x46a0))
+                                   (*(undefined4 *)(glContext + 0x4688), 0, 0, copyContextData[1], *copyContextData, 0x1902, 0x1406, depthBuffer, 0, 0);
     }
     dirtyBitsAfterRead = *(uint *)(glContext + 0x310);
     *(undefined4 *)(0x31b4 + glContext) = savedWord1;
@@ -2371,14 +2371,14 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
                 (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
       (**(code **)(glContext + 0x46a4))
                 (*(undefined4 *)(glContext + 0x4688),&scaledVertexX,copyContextData[1],*copyContextData,0x1902,0x1406,
-                 copyContextData[4],0);
+                 copyContextData[4],0,0);
       _glDisable_Exec(glContext,0xb71);
       _glDepthFunc_Exec(glContext,(uint)savedDepthFunc);
       (**(code **)(glContext + 0x4788))
                 (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
     }
-    forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,int,int,int,int))(glContext + 0x46a4))
-                                 (*(undefined4 *)(glContext + 0x4688), &scaledVertexX, copyContextData[1], *copyContextData, 0x80e1, 0x8367, copyContextData[2], 0);
+    forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,int,int,int,int,int))(glContext + 0x46a4))
+                                 (*(undefined4 *)(glContext + 0x4688), &scaledVertexX, copyContextData[1], *copyContextData, 0x80e1, 0x8367, copyContextData[2], 0, 0);
     if (scissorWasEnabled) {
       forwardedFloatArg1 = (double)((undefined4 (*)())_gleToggleScissorEnableState)(glContext,1,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,viewportOffsetY);
     }

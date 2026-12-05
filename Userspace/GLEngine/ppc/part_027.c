@@ -1175,7 +1175,7 @@ int _glCompressedTexSubImage3D_Exec(glContext, target, level, xoffset, yoffset, 
              (returnValue = (**(code **)(glContext + 0x4710))
                                 (*(undefined4 *)(glContext + 0x4688),
                                  *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                                 level,xoffset,yoffset,zoffset,width), returnValue != 0)) {
+                                 level,xoffset,yoffset,zoffset,width,height,depth,format,0,data,0,*(undefined4 *)(pixelUnpackBuffer + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10)), returnValue != 0)) {
             *(undefined4 *)(textureObject + 0x20) =
                  *(undefined4 *)
                   ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -1228,7 +1228,7 @@ int _glCompressedTexSubImage3D_Exec(glContext, target, level, xoffset, yoffset, 
            (returnValue = (**(code **)(glContext + 0x4710))
                               (*(undefined4 *)(glContext + 0x4688),
                                *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                               level,xoffset,yoffset,zoffset,width), returnValue == 0)) {
+                               level,xoffset,yoffset,zoffset,width,height,depth,format,0,data,0,0), returnValue == 0)) {
           levelFlagByte = *(byte *)(levelBase + 0xcf);
           if ((levelFlagByte & 0x10) == 0) {
             if ((levelFlagByte & 0x40) == 0) {
@@ -1356,7 +1356,7 @@ int _glCompressedTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, 
             (pluginResult = (**(code **)(glContext + 0x4710))
                                (*(undefined4 *)(glContext + 0x4688),
                                 *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),faceIndex
-                                ,level,xoffset,yoffset,0,width), pluginResult != 0)))) {
+                                ,level,xoffset,yoffset,0,width,height,1,format,0,data,0,*(undefined4 *)(unpackBufferThenFaceMaskOffsetThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10)), pluginResult != 0)))) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)
                 ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -1409,7 +1409,7 @@ int _glCompressedTexSubImage2D_Exec(glContext, target, level, xoffset, yoffset, 
          (faceMaskOffsetThenPluginResult = (**(code **)(glContext + 0x4710))
                             (*(undefined4 *)(glContext + 0x4688),
                              *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),faceIndex,
-                             level,xoffset,yoffset,0,width), faceMaskOffsetThenPluginResult == 0)) {
+                             level,xoffset,yoffset,0,width,height,1,format,0,data,0,0), faceMaskOffsetThenPluginResult == 0)) {
         levelFlags = *(byte *)(levelRecord + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {

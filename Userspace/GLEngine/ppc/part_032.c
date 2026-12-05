@@ -1317,7 +1317,7 @@ int _glTexSubImage1D_ListExec(glContext, listRecord)
          (pluginHookResult = (**(code **)(glContext + 0x4710))
                             (*(undefined4 *)(glContext + 0x4688),
                              *(undefined4 *)(textureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4),0,levelIndex,
-                             listRecord[2],0,0,listRecord[3]), pluginHookResult == 0)) {
+                             listRecord[2],0,0,listRecord[3],1,1,listRecord[4],listRecord[5],listRecord + 7,1,0), pluginHookResult == 0)) {
         levelFlags = *(byte *)(levelSlot + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {
@@ -1554,7 +1554,7 @@ checkWidthNonZero:
             (callbackResult = (**(code **)(glContext + 0x4710))
                                (*(undefined4 *)(glContext + 0x4688),
                                 *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                                level,xoffset,0,0,width), callbackResult != 0)))) {
+                                level,xoffset,0,0,width,1,1,format,type,pixels,0,*(undefined4 *)(pixelUnpackBuffer + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10)), callbackResult != 0)))) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)
                 ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -1607,7 +1607,7 @@ checkWidthNonZero:
           (pixelUnpackBuffer = (**(code **)(glContext + 0x4710))
                              (*(undefined4 *)(glContext + 0x4688),
                               *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                              level,xoffset,0,0,width), pixelUnpackBuffer == 0)))) {
+                              level,xoffset,0,0,width,1,1,format,type,pixels,0,0), pixelUnpackBuffer == 0)))) {
         levelFlagByte = *(byte *)(levelBase + 0xcf);
         if ((levelFlagByte & 0x10) == 0) {
           if ((levelFlagByte & 0x40) == 0) {
@@ -1744,7 +1744,7 @@ int _glTexSubImage2D_ListExec(glContext, listRecord)
          (pluginResult = (**(code **)(glContext + 0x4710))
                             (*(undefined4 *)(glContext + 0x4688),
                              *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),faceIndex,
-                             mipLevel,listRecord[2],listRecord[3],0,listRecord[4]), pluginResult == 0)) {
+                             mipLevel,listRecord[2],listRecord[3],0,listRecord[4],listRecord[5],1,listRecord[6],listRecord[7],listRecord + 9,1,0), pluginResult == 0)) {
         levelFlags = *(byte *)(levelRecord + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {
@@ -2018,7 +2018,7 @@ int _glTexSubImage3D_ListExec(glContext, listRecord)
          (pluginResult = (**(code **)(glContext + 0x4710))
                             (*(undefined4 *)(glContext + 0x4688),
                              *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,mipLevel,
-                             listRecord[2],listRecord[3],listRecord[4],listRecord[5]), pluginResult == 0)) {
+                             listRecord[2],listRecord[3],listRecord[4],listRecord[5],listRecord[6],listRecord[7],listRecord[8],listRecord[9],listRecord + 0xb,1,0), pluginResult == 0)) {
         levelFlags = *(byte *)(levelRecord + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {
@@ -2285,7 +2285,7 @@ checkWidthHeightNonZero:
             (pluginResult = (**(code **)(glContext + 0x4710))
                                (*(undefined4 *)(glContext + 0x4688),
                                 *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                                level,xoffset,yoffset,zoffset,width), pluginResult != 0)))) {
+                                level,xoffset,yoffset,zoffset,width,height,depth,format,type,pixels,0,*(undefined4 *)(pixelUnpackBufferThenResult + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10)), pluginResult != 0)))) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)
                 ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -2338,7 +2338,7 @@ checkWidthHeightNonZero:
           (pixelUnpackBufferThenResult = (**(code **)(glContext + 0x4710))
                              (*(undefined4 *)(glContext + 0x4688),
                               *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                              level,xoffset,yoffset,zoffset,width), pixelUnpackBufferThenResult == 0)))) {
+                              level,xoffset,yoffset,zoffset,width,height,depth,format,type,pixels,0,0), pixelUnpackBufferThenResult == 0)))) {
         levelFlags = *(byte *)(levelRecord + 0xcf);
         if ((levelFlags & 0x10) == 0) {
           if ((levelFlags & 0x40) == 0) {

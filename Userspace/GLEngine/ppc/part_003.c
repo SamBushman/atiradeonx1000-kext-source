@@ -243,7 +243,8 @@ raiseInvalidOperationIfUnset:
       callbackResult = (**(code **)(glContext + 0x4710))
                         (*(undefined4 *)(glContext + 0x4688),
                          *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4),face,
-                         level,xoffset,yoffset,0,width);
+                         level,xoffset,yoffset,0,width,height,1,format,type,pixels,0,
+                         *(undefined4 *)(pixelUnpackBuffer + (uint)*(byte *)(glContext + 0x85a8) * 4 + 0x10));
       if (callbackResult != 0) goto updateTextureAfterPluginUpload;
       if (*(int *)(pixelUnpackBuffer + 0x40) != 0) {
         _gleSynchronizePluginBuffer(glContext,pixelUnpackBuffer + 0x10);
@@ -251,7 +252,7 @@ raiseInvalidOperationIfUnset:
       glContextWord4688ThenTextureImagePutResultThenZero = *(undefined4 *)(glContext + 0x4688);
       pluginTextureHandle = *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + (uint)*(byte *)(glContext + 0x85a8) * 4);
     }
-    callbackResult = (**(code **)(glContext + 0x4710))(glContextWord4688ThenTextureImagePutResultThenZero,pluginTextureHandle,face,level,xoffset,yoffset,0,width);
+    callbackResult = (**(code **)(glContext + 0x4710))(glContextWord4688ThenTextureImagePutResultThenZero,pluginTextureHandle,face,level,xoffset,yoffset,0,width,height,1,format,type,pixels,0,0);
     if (callbackResult != 0) {
 updateTextureAfterPluginUpload:
       *(undefined4 *)(glContextThenBytesPerElementThenTextureObjectThenMipmapResult + 0x20) =
@@ -540,7 +541,7 @@ int _gleModifyPluginTextureLevel(glContext, textureObjectThenHandleCursor, textu
       rendererRecordCursor = rendererRecordCursor + 0x2e0;
       loopIndex = loopIndex + 1;
       textureObjectThenHandleCursor = textureObjectThenHandleCursor + 1;
-      (**(code **)(*rendererCallbacks + 0x158))(*rendererHandlePtr,rendererTextureHandle,faceIndex,level,forwardedArg6,yoffset,forwardedArg8,forwardedArg9);
+      (**(code **)(*rendererCallbacks + 0x158))(*rendererHandlePtr,rendererTextureHandle,faceIndex,level,forwardedArg6,yoffset,forwardedArg8,forwardedArg9,height,unusedArg11);
     } while (loopIndex < (int)(uint)*(byte *)(glContext + 0x85a4));
   }
   if ((*(byte *)((int)textureLevel + 0xb) & 0x80) != 0) {

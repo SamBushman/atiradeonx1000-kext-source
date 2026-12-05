@@ -137,7 +137,7 @@ loadChangeWord3NoPending:
         (pluginHandled = (**(code **)(glContext + 0x470c))
                            (*(undefined4 *)(glContext + 0x4688),
                             *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,level
-                            ,xoffset,0,0,x), pluginHandled == 0)))) {
+                            ,xoffset,0,0,x,y,width,1), pluginHandled == 0)))) {
       levelFlags = *(byte *)(dirtyWordThenLevelRecordCursor + 0xcf);
       if ((levelFlags & 0x10) == 0) {
         if ((levelFlags & 0x40) == 0) {
@@ -547,7 +547,7 @@ loadChangeWord3NoPending:
         (pluginResult = (**(code **)(glContext + 0x470c))
                            (*(undefined4 *)(glContext + 0x4688),
                             *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),faceIndex,
-                            level,xoffset,yoffset,0,x), pluginResult != 0)))) {
+                            level,xoffset,yoffset,0,x,y,width,height), pluginResult != 0)))) {
       *(undefined4 *)(textureObject + 0x20) =
            *(undefined4 *)
             ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -958,7 +958,7 @@ loadChangeWord3NoPending:
         (pluginResult = (**(code **)(glContext + 0x470c))
                            (*(undefined4 *)(glContext + 0x4688),
                             *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,level
-                            ,xoffset,yoffset,zoffset,x), pluginResult != 0)))) {
+                            ,xoffset,yoffset,zoffset,x,y,width,height), pluginResult != 0)))) {
       *(undefined4 *)(textureObject + 0x20) =
            *(undefined4 *)
             ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);
@@ -3362,7 +3362,7 @@ releaseTexturePluginLevel:
             (createLevelThenCopyCallbackResult = (**(code **)(glContext + 0x470c))
                                (*(undefined4 *)(glContext + 0x4688),
                                 *(undefined4 *)(textureObject + (uint)*(byte *)(glContext + 0x85a8) * 4),0,
-                                level,0,0,0,x), createLevelThenCopyCallbackResult != 0)))) {
+                                level,0,0,0,x,y,width,border), createLevelThenCopyCallbackResult != 0)))) {
           *(undefined4 *)(textureObject + 0x20) =
                *(undefined4 *)
                 ((uint)*(byte *)(glContext + 0x85a8) * 4 + *(int *)(glContext + 0x5148) + 0x8054);

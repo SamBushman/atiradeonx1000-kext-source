@@ -64,7 +64,7 @@ void _gleTextureImageCopy(glContext, levelRecord, unusedArg3, x, y, width, heigh
   (**(code **)(glContext + 0x46a0))
             (*(undefined4 *)(glContext + 0x4688),x,y,width,height,
              *(undefined2 *)(levelRecord + 0x10),*(undefined2 *)(levelRecord + 0x12),
-             *(undefined4 *)(levelRecord + 0x14));
+             *(undefined4 *)(levelRecord + 0x14),1,0);
   *(undefined4 *)(glContext + 0x31b0) = savedWord31b0;
   *(undefined4 *)(glContext + 0x31c8) = savedWord31c8;
   *(undefined4 *)(0x31b4 + glContext) = savedWord31b4;
@@ -125,7 +125,7 @@ void _gleTextureSubImageCopy(glContext, textureLevel, xoffset, yoffset, zoffset,
   (**(code **)(glContext + 0x46a0))
             (*(undefined4 *)(glContext + 0x4688),x,y,width,height,
              *(undefined2 *)(textureLevel + 0x10),*(undefined2 *)(textureLevel + 0x12),
-             *(undefined4 *)(textureLevel + 0x14));
+             *(undefined4 *)(textureLevel + 0x14),1,0);
   *(undefined4 *)(glContext + 0x31b0) = savedPackRowLength;
   *(undefined4 *)(glContext + 0x31c8) = savedPackSwapAndLsbBytes;
   *(undefined4 *)(0x31b4 + glContext) = savedPackImageHeight;
