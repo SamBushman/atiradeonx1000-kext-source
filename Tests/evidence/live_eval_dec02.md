@@ -63,3 +63,14 @@ Rebuilt kext kext_build_9e87623c (md5 3b06271a) vs stock; KUG = image set 9e8762
 - **Godot game fps (90 s x 3 visits per side, flushes per 90 s from the recorder):** K stock 10453/10701/10735 vs rebuilt 10700/10756/10720; KUG stock 10698/10723/10704 vs rebuilt 10706/10721/10763. Equal; no crash in any game.out. Medians per visit are noisy on both sides (stock v1..v3 K: 9010/9426/9938 us). Loaded-image proof for KUG in a separate untimed run (cgl_probe with the arm's gd_env): GLDriver 9e87623c and GLEngine 401ab1c7 both redirected.
 - **2D compositing / WindowServer gestures (3 runs x 4 visits, 200 ticks), `perf_2d_report2.py`:** K: 180 metrics, 139 EQUIVALENT, 31 INCONCLUSIVE, 10 ZERO, **0 DIFFERENT** (A/A control: 8 DIFFERENT, the test's false-positive rate). KUG (rebuilt GA + GLDriver + GLEngine in WindowServer, env via launchd incl. GLEngine map, verified with `launchctl getenv`): 138 EQUIVALENT, 32 INCONCLUSIVE, 9 ZERO, **1 DIFFERENT = `dashboard.d.active`** (25.5 vs 54.5 ticks above 1.5x idle median); the other dashboard.d readouts are EQUIVALENT (median 1.046, peak 1.061) and A/A also yields one DIFFERENT: the lone `.active` threshold-fragile case of the runbook, noise.
 Tool change: `perf_2d_compare.sh` takes `KU_GE` (GLEngine image) for the KU arm.
+
+## Update Dec 5: Phase 6 (T3, 27 selector tests, rebuilt kext 9e87623c / kext_build_9e87623c)
+
+Run: `SRC=src_9e87623c KEXT=kext_build_9e87623c sh Tools/t3_phaseR_all.sh`, one test per boot from a fresh stock boot (09:42 to 14:52 PST), results in `~/g5logs/final_eval/t3_dec05/t3_phaseR/` (summary.tsv, per-test `.out/.mirror/.rebuilt.norm/.stock.norm/.diff`). No hang (no rc 3), no crash, 27 of 27 tests ran.
+
+* rc 0 (same as stock): 20 tests.
+* rc 1: 7 tests, every one classified against `Tests/destructive/phaseS_rerun/EVIDENCE.md`:
+  * `dvd_images`, `dvd_lock_buffers`, `gl_set_stereo_enable`, `surface_locks`: `rebuilt.norm` is byte-identical (`cmp`) to the Nov 3 `stockhs.norm`; the rc 1 comes from the older Phase S comparison file.
+  * `dvd_write_regs_scratch`: the test's own "full-range diff ... expected 0" check fails on stock and rebuilt alike (volatile registers); rebuilt showed 16 changed registers, inside the 14-17 range of earlier runs, with the always-changing set present.
+  * `gl_read_buffer`, `surface_read`: the only differing line (`diff` against `stockhs.norm`, one line each) is the `first row: b0..b7` NOTE, data written by the asynchronous GPU copy and non-deterministic across runs per EVIDENCE.md; the pass criterion (16 bytes changed inside rows 0..3, 0 outside) is identical.
+* Result: no divergence attributable to the rebuilt kext. The G5 ends on the stock kext (md5 9c7a9fff...).
