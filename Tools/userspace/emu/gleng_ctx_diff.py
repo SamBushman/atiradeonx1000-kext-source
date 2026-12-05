@@ -47,6 +47,12 @@ def main(argv):
     if os.environ.get('GC_PTRFILL'):      # GC_PTRFILL=1: every word of the six argument objects (A+0x4000+0x800*k) points at the next argument object, so a NULL field read from one is a valid object
         for k in range(6):
             for o in range(0, 0x800, 4): put(0x4000 + 0x800 * k + o, struct.pack('>I', A + 0x4000 + 0x800 * ((k + 1) % 6) + (o & 0x3f0)))
+    if os.environ.get('GC_IDXFILL'):      # GC_IDXFILL=W (1/2/4): the first argument object (A+0x4000) holds the indices 0,1,2.. of width W (an index array for the vertex-array rows)
+        W = int(os.environ['GC_IDXFILL'])
+        for k in range(0x400): put(0x4000 + k * W, k.to_bytes(W, 'big'))
+    if os.environ.get('GC_CLIPFLAGS'):    # GC_CLIPFLAGS=f,f,..: the per-vertex clip-flag byte table at A+0x30000 (pattern repeated), read by _gleExecuteClippedVertexArray / _gleVAClipLine
+        pat = [int(x, 0) for x in os.environ['GC_CLIPFLAGS'].split(',')]
+        for k in range(0x400): put(0x30000 + k, bytes([pat[k % len(pat)]]))
     arena = bytes(arena)
     limit = int(opt['--limit'])
     import struct as _st
@@ -75,6 +81,12 @@ def main(argv):
                     w = int.from_bytes(sim.uc.mem_read(cx + o, 4), 'big')
                     if any(lo + sim.slide <= w < hi + sim.slide for lo, hi in im.text): sim.uc.mem_write(cx + o, struct.pack('>I', A + 0x70000 + o))
                 sim.uc.mem_write(cx + 0x4858, struct.pack('>I', A + 0x20000)); sim.uc.mem_write(cx + 0x485c, struct.pack('>I', A + 0x21000))
+        if os.environ.get('GC_CLIPSTATE'):      # GC_CLIPSTATE=1: populated vertex-array state for _gleExecuteClippedVertexArray (ctx words 0x1261 stride, 0x126b clip-flag table+stride, 0x1269 vertex data, 0x1268/0x1266/0x1265/0x1267 index stack, 0x1264 ushort bias, 0x11b9 draw hook, 0x11a2/0x126a renderer args; 0x1420 != 0x1101, +0x34d6 != 0x408)
+            for sim in (ss, sr):
+                cx = ctx if sim is ss else ctx_r
+                for w_, v_ in ((0x1261, 0x40), (0x126b, A + 0x30000 + 0x40), (0x1269, A + 0x50000), (0x1268, A + 0x40000), (0x1266, 0x100), (0x1265, 0), (0x1267, A + 0x40000), (0x1264, 0), (0x1420, 0x1100), (0x11a2, A + 0x4000), (0x126a, A + 0x4800), (0x1271, A + 0x70000 + 0x49c4)):
+                    sim.uc.mem_write(cx + 4 * w_, struct.pack('>I', v_))
+                sim.uc.mem_write(cx + 0x34d6, struct.pack('>H', 0))
         n = nargs.get(name.lstrip('_'), 1)
         if os.environ.get('GC_PTRARGS'): n = 8 if os.environ['GC_PTRARGS'] == '2' else max(n, 3)      # GC_PTRARGS=2: all eight argument registers      # GC_PTRARGS=1: arguments 2.. are zeroed arena objects (functions taking a second struct pointer fault on a junk value otherwise)
         args = [ctx] + [(A + 0x4000 + 0x800 * k) if os.environ.get('GC_PTRARGS') else 0 for k in range(max(0, min(n, 8) - 1))]

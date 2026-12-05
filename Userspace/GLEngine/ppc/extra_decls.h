@@ -1,3 +1,4 @@
+extern int _LowBitsMask;
 extern int _HighBitsMask;
 extern int ___glMsbToLsbTable;
 extern int _clip_interp_funcs;

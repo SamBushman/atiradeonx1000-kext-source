@@ -533,7 +533,7 @@ int _gleFillImage(glContext, width, height, unusedArg4, format, type, image, des
     skipBitsThenBitShift = skipBitsThenBitShift + skipBytes * -8;
     bitsRemainingInByte = -skipBitsThenBitShift + 8;
     srcCursor = (byte *)(image + skipRowsThenRowStart * bitmapRowBytes + skipBytes);
-    keepMask = *(byte *)(-skipBitsThenBitShift + 0x1111d0);
+    keepMask = ((byte *)&_LowBitsMask)[8 - skipBitsThenBitShift];
     nextByteMask = (&_HighBitsMask)[skipBitsThenBitShift];
     if (0 < height) {
       isMsbFirst = lsbFirst == '\0';
@@ -689,7 +689,7 @@ void _gleEmptyImage(glContext, width, height, format, type, source, image)
     rowLengthThenRowStrideThenBitmapRemainderThenSkipBytesThenBitsLeft = ((int)skipBitsThenBitShift >> 3) + (uint)((int)skipBitsThenBitShift < 0 && (skipBitsThenBitShift & 7) != 0);
     skipBitsThenBitShift = skipBitsThenBitShift + rowLengthThenRowStrideThenBitmapRemainderThenSkipBytesThenBitsLeft * -8;
     bitmapRowStart = (byte *)(image + skipRows * bitmapRowStride + rowLengthThenRowStrideThenBitmapRemainderThenSkipBytesThenBitsLeft);
-    leadMask = *(byte *)(-skipBitsThenBitShift + 0x1111d0);
+    leadMask = ((byte *)&_LowBitsMask)[8 - skipBitsThenBitShift];
     spillMask = (&_HighBitsMask)[skipBitsThenBitShift];
     if (0 < height) {
       do {
