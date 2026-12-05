@@ -11,7 +11,7 @@ off) for v in DYLD_INSERT_LIBRARIES GLD_REDIRECT_MAP GLD_REDIRECT_LOG DYLD_LIBRA
 on)
   [ -n "$IMG" ] && [ -n "$SHA" ] || { echo "usage: ku_env.sh on IMG SHA"; exit 2; }
   sudo launchctl setenv DYLD_INSERT_LIBRARIES $R/src_$SHA/Tools/userspace/gld_redirect.dylib
-  sudo launchctl setenv GLD_REDIRECT_MAP ATIRadeonX1000GLDriver=$R/gld_$IMG/gld_link/ATIRadeonX1000GLDriver_renamed,ATIRadeonX1000GA=$R/us_$IMG/ga/ATIRadeonX1000GA,ATIRadeonX1000VADriver=$R/us_$IMG/va/ATIRadeonX1000VADriver
+  sudo launchctl setenv GLD_REDIRECT_MAP ATIRadeonX1000GLDriver=$R/gld_$IMG/gld_link/ATIRadeonX1000GLDriver_renamed,ATIRadeonX1000GA=$R/us_$IMG/ga/ATIRadeonX1000GA,ATIRadeonX1000VADriver=$R/us_$IMG/va/ATIRadeonX1000VADriver${R_GE:+,GLEngine.bundle/GLEngine=$R_GE}
   sudo launchctl setenv DYLD_LIBRARY_PATH $R/final_eval/dyld_dir_$IMG
   if [ "$NOLOG" = 1 ]; then sudo launchctl unsetenv GLD_REDIRECT_LOG; else rm -f $LOG 2>/dev/null; sudo sh -c "rm -f $LOG; touch $LOG; chmod 666 $LOG"; sudo launchctl setenv GLD_REDIRECT_LOG $LOG; fi
   echo "ku_env: on (img $IMG, sha $SHA, NOLOG=${NOLOG:-0})"; sudo launchctl getenv DYLD_INSERT_LIBRARIES

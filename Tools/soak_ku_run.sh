@@ -7,6 +7,7 @@
 IMG=${1:?img}; SHA=${2:?sha}; R=$HOME/rung3; E=$R/final_eval
 export DYLD_INSERT_LIBRARIES=$R/src_$SHA/Tools/userspace/gld_redirect.dylib
 export GLD_REDIRECT_MAP=ATIRadeonX1000GLDriver=$R/gld_$IMG/gld_link/ATIRadeonX1000GLDriver_renamed,ATIRadeonX1000GA=$R/us_$IMG/ga/ATIRadeonX1000GA,ATIRadeonX1000VADriver=$R/us_$IMG/va/ATIRadeonX1000VADriver
+[ -n "$R_GE" ] && export GLD_REDIRECT_MAP="$GLD_REDIRECT_MAP,GLEngine.bundle/GLEngine=$R_GE"   # optional rebuilt GLEngine image (arm KUG)
 export DYLD_LIBRARY_PATH=$E/dyld_dir_$IMG
 export GLD_REDIRECT_LOG=$E/soak_ku2_redirect.log; : > $GLD_REDIRECT_LOG
 cd ${SOAKDIR:-$R/srchead/Tests} && LOG=$E/soak_ku2.log MASK_INSTANCE_COUNTS=1 exec sh soak.sh ${DURATION:-14400}
