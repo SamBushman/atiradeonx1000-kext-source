@@ -74,3 +74,6 @@ Run: `SRC=src_9e87623c KEXT=kext_build_9e87623c sh Tools/t3_phaseR_all.sh`, one 
   * `dvd_write_regs_scratch`: the test's own "full-range diff ... expected 0" check fails on stock and rebuilt alike (volatile registers); rebuilt showed 16 changed registers, inside the 14-17 range of earlier runs, with the always-changing set present.
   * `gl_read_buffer`, `surface_read`: the only differing line (`diff` against `stockhs.norm`, one line each) is the `first row: b0..b7` NOTE, data written by the asynchronous GPU copy and non-deterministic across runs per EVIDENCE.md; the pass criterion (16 bytes changed inside rows 0..3, 0 outside) is identical.
 * Result: no divergence attributable to the rebuilt kext. The G5 ends on the stock kext (md5 9c7a9fff...).
+
+### Phase 7 after the T3 reboots (Dec 5, 15:10 PST, fresh stock boot, stock kext md5 9c7a9fff)
+`compare_to_baseline.sh` IDENTICAL (stock_4.1.9_g5_tiger.txt) and `DEEP=1` IDENTICAL (stock_4.1.9_g5_tiger_deep.txt); Tiger HD `diskutil verifyVolume` OK; Test HD `fsck_hfs -n -f` OK (the volume cannot be unmounted for `verifyVolume` while the working tree is on it); `panic.log` unchanged (243419 bytes, Nov 13). Evidence `~/g5logs/final_eval/dec05/phase7/`.
