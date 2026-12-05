@@ -11,7 +11,7 @@ visit=1
 while [ $visit -le $VISITS ]; do
   for tag in $SEQ; do
     if [ $tag = stock ] || [ $tag = burn ]; then D=$ST; else D=$RB; fi
-    if [ -n "$KU_SHA" ]; then if [ $tag = stock ] || [ $tag = burn ]; then KUM="off"; else KUM="on ${KU_IMG:-$KU_SHA} $KU_SHA"; fi; timeout 60 ssh G5 "NOLOG=1 sh \$HOME/rung3/ku_env.sh $KUM" >> "$O/ku_env.log" 2>&1 < /dev/null || { echo "ku_env FAILED v$visit $tag" >> "$O/driver.log"; exit 1; }; fi
+    if [ -n "$KU_SHA" ]; then if [ $tag = stock ] || [ $tag = burn ]; then KUM="off"; else KUM="on ${KU_IMG:-$KU_SHA} $KU_SHA"; fi; timeout 60 ssh G5 "NOLOG=1 ${KU_GE:+R_GE=$KU_GE} sh \$HOME/rung3/ku_env.sh $KUM" >> "$O/ku_env.log" 2>&1 < /dev/null || { echo "ku_env FAILED v$visit $tag" >> "$O/driver.log"; exit 1; }; fi
     if [ $tag = boot ]; then echo "boot: no swap (whatever driver the G5 booted with)" >> "$O/driver.log"; else
     timeout 100 ssh G5 "sh \$HOME/rung3/swap.sh $D 2>&1 | tail -1; sh \$HOME/rung3/srchead/Tools/issue157_unstick_hotswap/unstick_hotswap_vram.sh 2>&1 | tail -1; killall Dock; true" >> "$O/driver.log" 2>&1 || { echo "swap FAILED v$visit $tag" >> "$O/driver.log"; exit 1; }
     fi
