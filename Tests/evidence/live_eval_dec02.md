@@ -77,3 +77,34 @@ Run: `SRC=src_9e87623c KEXT=kext_build_9e87623c sh Tools/t3_phaseR_all.sh`, one 
 
 ### Phase 7 after the T3 reboots (Dec 5, 15:10 PST, fresh stock boot, stock kext md5 9c7a9fff)
 `compare_to_baseline.sh` IDENTICAL (stock_4.1.9_g5_tiger.txt) and `DEEP=1` IDENTICAL (stock_4.1.9_g5_tiger_deep.txt); Tiger HD `diskutil verifyVolume` OK; Test HD `fsck_hfs -n -f` OK (the volume cannot be unmounted for `verifyVolume` while the working tree is on it); `panic.log` unchanged (243419 bytes, Nov 13). Evidence `~/g5logs/final_eval/dec05/phase7/`.
+
+## Update Dec 5 (evening): Phase 9, boot-time install, real games and `perf_dvd_idct` (user approval Dec 5: "you are also approved for phase 9 when you're ready for it")
+
+Kext 9e87623c (md5 3b06271ad2c6cfe88ad582679a0aec05) installed into `/System/Library/Extensions/ATIRadeonX1000.kext` (binary only; stock Info.plist kept) after a backup of the stock binary, Info.plist, `Extensions.mkext`, `Extensions.kextcache` and `kernelcache.86C01707` (G5 `~/rung3/bootinstall_backup_dec05`, dev `~/g5logs/final_eval/phase9_backup_dec05`, md5s identical). Discrete commands per `Tests/boot_time_install_procedure.md`. Userspace arms use `~/rung3/ut_env_9e87623c` (GLDriver + GA + VA + GLEngine gleng_401ab1c7 through the redirect map, libGL / libGLProgrammability via DYLD_LIBRARY_PATH, no `GLD_REDIRECT_LOG`). One side per boot, watchdog `-d 14400` on each (all samples `ok`, `panic.log` 243419 B unchanged, no reboot). Evidence: `~/g5logs/final_eval/dec05/phase9/` (`gamefps/` with `report_stock_vs_{U,K,KU}.txt`, `side_*.log`, `halo_*`; `rebuilt_run*.txt`, `stock_run*.txt`, `rebuilt_cache_boot_run1.txt`) and `dec05/watch_games_*.tsv`.
+
+Sides: stock = stock kext + stock userspace (prelinked boot); U = stock kext + rebuilt userspace; K = rebuilt kext (boot-installed) + stock userspace; KU = rebuilt kext + rebuilt userspace (verdict). Rule: not slower than stock by more than max(5 %, 3x stock noise).
+
+| Title / metric | stock | U | K | KU | verdict |
+|---|---|---|---|---|---|
+| UT2004 DM-Antalus high avg fps | 73.21 | 72.05 (-1.6 %) | 72.99 (-0.3 %) | 72.49 (-1.0 %) | OK |
+| UT2004 DM-Antalus low | 87.28 | 85.88 (-1.6 %) | 86.99 (-0.3 %) | 86.28 (-1.1 %) | OK |
+| UT2004 ONS-Torlan high | 65.65 | 64.53 (-1.7 %) | 65.54 (-0.2 %) | 64.63 (-1.6 %) | OK |
+| UT2004 ONS-Torlan low | 68.57 | 67.75 (-1.2 %) | 68.35 (-0.3 %) | 67.92 (-1.0 %) | OK |
+| Doom 3 1024x768 high / low | 33.83 / 34.10 | 33.37 / 33.97 | 33.83 / 34.10 | 33.57 / 33.93 | OK (-0.8 % / -0.5 % KU) |
+| Doom 3 1920x1080 high / low | 31.17 / 31.53 | 31.20 / 31.50 | 31.23 / 31.57 | 31.20 / 31.60 | OK (+0.1 % / +0.2 %) |
+| Halo 800x600 high (runs 1/2/3 fps) | 87.99 / 93.20 / 93.14 | 91.71 / 92.28 / 92.15 | 87.77 / 92.66 / 92.66 | 87.14 / 91.71 / 92.26 | OK (KU -1.0 % to -1.6 % per run) |
+| Halo 640x480 low (runs 1/2/3 fps) | 123.98 / 124.14 / - | 122.02 / 122.10 / 122.49 | 123.73 / 123.80 / - | 122.17 / 122.52 / - | OK (KU -1.4 %) |
+
+All UT2004 and Doom 3 reports: REGRESSIONS 0 (the only NOISY rows are ONS-Torlan min/stall, whose stock noise is 14-15 %). Frame counts identical on every side (Doom 3 demo1).
+`perf_dvd_idct 2000 12`, medians over three runs (us, 1 / 4 / 12 macroblocks): stock 4.38-4.47 / 5.01-5.04 / 12.03; rebuilt kext (boot-installed) 4.29-4.38 / 5.07 / 12.06 (+0.3 % at 12 mb); all RESULT: PASS.
+
+**Deviations from the runbook:**
+* Halo `640x480 low` run 3 produced no `Timedemo.txt` after 600 s on stock, K and KU (and not on U): the same harness step fails on three of four sides including stock, so it is a harness artifact of that run slot, not the driver. n=2 for that cell on those sides.
+* The K boot loaded the rebuilt kext through kextd (`0x6b352000`, size 0x4f000); kextd regenerated the kernel cache after the install `touch` (cache files 4917589 B vs the backed-up 4909167 B), so the KU boot loaded it from the prelinked cache at `0x541000` (the stock load address). The loaded image was therefore confirmed by the installed md5 and by `perf_dvd_idct` (5.07 / 12.06 us on the KU boot, equal to the K boot's rebuilt runs and different from all three stock runs 5.01-5.04 / 12.03), not by the load address. Not proven by a memory read (no `/dev/kmem` access by rule).
+* The `kextstat` size is 0x4f000 for both kexts, so size cannot distinguish them.
+* One `pkill -f` was attempted to stop the watchdog and was blocked by the auto-mode classifier before it ran (against the kill-by-pid rule); the watchdog was killed by pid. No effect on the run.
+* Stock baseline for `perf_dvd_idct` is the prelinked stock boot; K/KU were run on boots that load the installed binary (see the caveat in `boot_time_install_procedure.md`).
+
+**Restore (Dec 5 19:04-19:20):** stock binary, `Extensions.mkext`, `Extensions.kextcache`, `kernelcache.86C01707` copied back (root:wheel 644, md5 equal to the backup), `touch /System/Library/Extensions`, two reboots: installed md5 9c7a9fff5ee767ed5280e58d55df92cd, kextstat `0x541000 0x4f000` (prelinked stock again after the second reboot), `compare_to_baseline.sh` IDENTICAL, `DEEP=1` IDENTICAL (`dec05/phase7/phase9_restore_{normal,deep}.txt`), `panic.log` unchanged at 243419 B. The G5 ends on stock.
+
+**Phase 9 verdict:** pass for UT2004, Doom 3, Halo and `perf_dvd_idct` on arms U, K and KU: no title is slower than stock by more than 1.7 % (limit 5 %); no crash, hang or panic on any side.
