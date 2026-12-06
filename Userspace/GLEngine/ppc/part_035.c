@@ -518,7 +518,8 @@ void _glVertexAttrib1sARB_CompExec(glContext, index, x)
 }
 
 /* _glVertexAttrib1fARB_Exec @ 0xac254 (136 bytes) */
-void _glVertexAttrib1fARB_Exec(int glContext,uint index,float x)
+void _glVertexAttrib1fARB_Exec_padded(int glContext,uint index,float x,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9,int pad10,int pad11) __asm__("_glVertexAttrib1fARB_Exec");
+void _glVertexAttrib1fARB_Exec_padded(int glContext,uint index,float x,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9,int pad10,int pad11)
 {
   float zeroComponent;
   float oneComponent;
@@ -574,7 +575,7 @@ void _glVertexAttrib1fARB_CompExec(undefined4 glContext,undefined4 index,float x
 }
 
 /* _glVertexAttrib1dARB_Exec @ 0xac380 (144 bytes) */
-void _glVertexAttrib1dARB_Exec(int glContext,uint index,double x)
+void _glVertexAttrib1dARB_Exec(int glContext,uint index,double x,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9,int pad10)
 {
   float zero;
   float one;
@@ -701,7 +702,8 @@ void _glVertexAttrib2sARB_CompExec(glContext, index, x, y)
 }
 
 /* _glVertexAttrib2fARB_Exec @ 0xac66c (132 bytes) */
-void _glVertexAttrib2fARB_Exec(int glContext,uint index,float x,float y)
+void _glVertexAttrib2fARB_Exec_padded(int glContext,uint index,float x,float y,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9,int pad10) __asm__("_glVertexAttrib2fARB_Exec");
+void _glVertexAttrib2fARB_Exec_padded(int glContext,uint index,float x,float y,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9,int pad10)
 {
   undefined4 zeroBits;
   undefined4 oneBits;
@@ -903,7 +905,8 @@ void _glVertexAttrib3sARB_CompExec(glContext, index, x, y, z)
 }
 
 /* _glVertexAttrib3fARB_Exec @ 0xacb00 (128 bytes) */
-void _glVertexAttrib3fARB_Exec(int glContext,uint index,float x,float y,float z)
+void _glVertexAttrib3fARB_Exec_padded(int glContext,uint index,float x,float y,float z,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9) __asm__("_glVertexAttrib3fARB_Exec");
+void _glVertexAttrib3fARB_Exec_padded(int glContext,uint index,float x,float y,float z,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8,int pad9)
 {
   undefined4 oneComponent;
   int attribRecord;
@@ -1106,7 +1109,8 @@ void _glVertexAttrib4sARB_CompExec(glContext, index, x, y, z, w)
 }
 
 /* _glVertexAttrib4fARB_Exec @ 0xad018 (124 bytes) */
-void _glVertexAttrib4fARB_Exec(int glContext,uint index,float x,float y,float z,float w)
+void _glVertexAttrib4fARB_Exec_padded(int glContext,uint index,float x,float y,float z,float w,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8) __asm__("_glVertexAttrib4fARB_Exec");
+void _glVertexAttrib4fARB_Exec_padded(int glContext,uint index,float x,float y,float z,float w,int pad1,int pad2,int pad3,int pad4,int pad5,int pad6,int pad7,int pad8)
 {
   int attribSlotBase;
   code *UNRECOVERED_JUMPTABLE;

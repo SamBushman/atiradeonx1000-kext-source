@@ -2124,7 +2124,7 @@ extern void _glVertexAttrib1sARB_CompExec();
 extern void _glVertexAttrib1fARB_Exec(int param_1,uint param_2,float fparam_1);
 extern undefined4 * _glVertexAttrib1fARB_Comp(undefined4 param_1,undefined4 param_2,float fparam_1);
 extern void _glVertexAttrib1fARB_CompExec(undefined4 param_1,undefined4 param_2,float fparam_1);
-extern void _glVertexAttrib1dARB_Exec(int param_1,uint param_2,double fparam_1);
+extern void _glVertexAttrib1dARB_Exec();
 extern undefined4 * _glVertexAttrib1dARB_Comp(undefined4 param_1,undefined4 param_2,double fparam_1);
 extern void _glVertexAttrib1dARB_CompExec(undefined4 param_1,undefined4 param_2,double fparam_1);
 extern void _glVertexAttrib2sARB_Exec();

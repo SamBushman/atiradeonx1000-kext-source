@@ -21,10 +21,22 @@ int _glVertexAttrib1svARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib1fvARB_Exec @ 0xad6e4 (144 bytes) */
-double _glVertexAttrib1fvARB_Exec(glContext, index, v)
+double _glVertexAttrib1fvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   float *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float defaultZero;
   float defaultOne;
@@ -95,10 +107,22 @@ int _glVertexAttrib1fvARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib1dvARB_Exec @ 0xad83c (152 bytes) */
-double _glVertexAttrib1dvARB_Exec(glContext, index, v)
+double _glVertexAttrib1dvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   double *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float defaultZero;
   int attribSlotBase;
@@ -253,10 +277,22 @@ int _glVertexAttrib2svARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib2fvARB_Exec @ 0xadb90 (148 bytes) */
-double _glVertexAttrib2fvARB_Exec(glContext, index, v)
+double _glVertexAttrib2fvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   float *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float defaultZero;
   float defaultOne;
@@ -330,10 +366,22 @@ int _glVertexAttrib2fvARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib2dvARB_Exec @ 0xadcf4 (164 bytes) */
-double _glVertexAttrib2dvARB_Exec(glContext, index, v)
+double _glVertexAttrib2dvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   double *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float zeroComponent;
   float oneComponent;
@@ -494,10 +542,22 @@ int _glVertexAttrib3svARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib3fvARB_Exec @ 0xae098 (152 bytes) */
-double _glVertexAttrib3fvARB_Exec(glContext, index, v)
+double _glVertexAttrib3fvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   float *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float defaultOne;
   float zValue;
@@ -570,10 +630,22 @@ int _glVertexAttrib3fvARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib3dvARB_Exec @ 0xae20c (176 bytes) */
-double _glVertexAttrib3dvARB_Exec(glContext, index, v)
+double _glVertexAttrib3dvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   double *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   float oneComponent;
   int attribRecord;
@@ -1137,10 +1209,22 @@ int _glVertexAttrib4uivARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib4fvARB_Exec @ 0xaf200 (156 bytes) */
-double _glVertexAttrib4fvARB_Exec(glContext, index, v)
+double _glVertexAttrib4fvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   float *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   int attribRecord;
   code *vertexFunc;

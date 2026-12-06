@@ -21,10 +21,22 @@ int _glVertexAttrib4fvARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib4dvARB_Exec @ 0xaf380 (188 bytes) */
-double _glVertexAttrib4dvARB_Exec(glContext, index, v)
+double _glVertexAttrib4dvARB_Exec(glContext, index, v, pad1, pad2, pad3, pad4, pad5, pad6, pad7, pad8, pad9, pad10, pad11)
   int glContext;
   uint index;
   double *v;
+  int pad1;
+  int pad2;
+  int pad3;
+  int pad4;
+  int pad5;
+  int pad6;
+  int pad7;
+  int pad8;
+  int pad9;
+  int pad10;
+  int pad11;
+
 {
   int attribRecord;
   code *UNRECOVERED_JUMPTABLE;
