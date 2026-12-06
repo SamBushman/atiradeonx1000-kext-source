@@ -123,3 +123,19 @@ Chain `~/g5logs/final_eval/dec05/run_phase48.sh` (log `p48/chain.log`, 20:23-22:
 * **Display sleep (`p48/dsleep`, 3 cycles each side)**: every cycle `pre_harness_rc=0`, `post_harness_rc=0` (87 `[OK]` lines, 0 FAIL in the post harness of the rebuilt side), kext loaded, panic.log unchanged. Deviation: both sides were written to the same OUTDIR (`dsleep/log.txt` holds both, the per-cycle png/txt files are the rebuilt side's, the boot side's were overwritten).
 * **Expose/Dashboard (`p48/expose`)**: screen-change fraction against the pre-action shot (4-px grid, sum-of-channel difference > 48): Expose all 82.9 % / Expose app 82.9 % / show desktop 27.8 % / Dashboard 99.3 % on BOTH boot and rebuilt, every after-shot back to 0.0 % (Nov 8: 82.7 / 82.7 / 28.4 / 99.2 %).
 * Verdict K arm: no divergence from stock.
+
+## Update Dec 6: Phase 4 proper run (`Tools/phase4_fresh_boots.sh`, sides boot / K / KU, each from a fresh boot) and Phase 8 KU
+Evidence `~/g5logs/final_eval/dec05/phase4/{boot,K,KU}/{sweep,video,dsleep,dvd,proof}`, 23:55 Dec 5 - 01:17 Dec 6; script gained `KU_GE` (rebuilt GLEngine 401ab1c7 in the KU map). Ends on stock: kextstat 0x541000, md5 9c7a9fff, `panic.log` 243419 B unchanged after every side.
+**Deviation:** the earlier ad-hoc runs `p48` (K) and `p48ku` (KU) ran their app sweeps with a stale `~/rung3/side_env` from Nov 7 (recorder + passthrough redirect dylib of an old tree, no map): in `p48ku` the apps got NO rebuilt userspace (only WindowServer had GA/GLDriver/GLEngine). Superseded by this run for sweeps/video/dsleep/DVD; p48 K-arm results above agree with this run's K side.
+| | boot | K | KU |
+|---|---|---|---|
+| sweep (9 apps) | 9/9, crash logs unchanged | 9/9, unchanged | 9/9, unchanged |
+| VLC recorder rows | 5135 | 5165 | 5029 |
+| QuickTime rows | 181 | 31 | 31 |
+| display sleep x3 | harness rc 0 / rc 0 | rc 0 / rc 0 | rc 0 / rc 0 |
+| DVD (generated disc, overlay at ~18 s) | decodes (earlier run frame 556) | 00:00:18.585 / frame 557 | 00:00:18.485 / frame 554 (windowed) |
+* QuickTime 181 vs 31: documented hot-swap artifact (hot-swapped stock control also 31, `p48/video_control`); K and KU equal the control.
+* KU loaded-image proof: `KU/proof/ws_redirect_after.log` WindowServer redirected GA, GLDriver, GLEngine (at the early check after unstick only GA was loaded - script note, GL loads later); per-app `redirect.log` shows GLEngine+GLDriver redirected for Aquaria, Godot, Half-Life, Marathon, Motion, UT2004, VVVVVV (2 'redirected' lines each); Srb2mac and Quartz Composer loaded no GL driver in that run (0 redirect lines, 7-9 passthroughs; `dyld_dir_9e87623c` libGL path in effect) - so these two did not exercise the rebuilt GL stack; not established why.
+* KU observations, not differences established: Half-Life still alive after its quit step (also on the ad-hoc sides); DVD on KU was launched via `side_launch` (windowed, 554 frames at 18.5 s = real time) vs fullscreen on K; DVD `.watch`: K `dvd=1 gl=1 2d=1` x20, KU `dvd=1 gl=2 2d=1 surface=2` x19, boot `dvd=0` throughout (hot-swap/watch artifact class; overlay is the evidence).
+**Phase 8 KU (`p48ku/expose`, WindowServer on rebuilt GA/GLDriver/GLEngine, kext hot-swapped):** change fractions 82.9 / 82.9 / 27.8 / 99.3 % and every after-shot 0.0 %, identical to boot and K. No divergence.
+Verdict Phase 4 / 8, arms K and KU: no divergence from stock beyond the classified hot-swap artifact; Srb2mac and Quartz Composer coverage gap on KU noted.
