@@ -5327,7 +5327,7 @@ void _gleBeginPolygonRenderTCL(glContext)
 }
 
 /* _glVertex2d_Exec @ 0x4ca78 (52 bytes) */
-void _glVertex2d_Exec(int glContext,double x,double y)
+void _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -5337,7 +5337,7 @@ void _glVertex2d_Exec(int glContext,double x,double y)
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 

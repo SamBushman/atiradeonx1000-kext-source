@@ -2566,9 +2566,7 @@ double _glMultiTexCoord4fv_Exec(glContext, target, v)
 }
 
 /* _glVertex4fv_Exec @ 0x225f0 (48 bytes) */
-void _glVertex4fv_Exec(glContext, v)
-  int glContext;
-  float *v;
+void _glVertex4fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2578,7 +2576,7 @@ void _glVertex4fv_Exec(glContext, v)
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,0,0,0,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)v[3]);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)v[3]);
   return;
 }
 

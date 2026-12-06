@@ -1630,7 +1630,7 @@ void _gleFreeEnableHashObject(chainNode)
 }
 
 /* _glVertex4f_Exec @ 0x31200 (32 bytes) */
-void _glVertex4f_Exec(int glContext,double x,double y,double z,double w)
+void _glVertex4f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double w)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -1640,7 +1640,7 @@ void _glVertex4f_Exec(int glContext,double x,double y,double z,double w)
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,y,z,w);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,z,w);
   return;
 }
 

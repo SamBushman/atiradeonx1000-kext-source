@@ -4791,7 +4791,7 @@ void _glMultiTexCoord2f_Exec(int glContext,uint target,float sCoord,float tCoord
 }
 
 /* _glVertex2f_Exec @ 0x1d20c (44 bytes) */
-void _glVertex2f_Exec(int glContext,double x,double y)
+void _glVertex2f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -4801,7 +4801,7 @@ void _glVertex2f_Exec(int glContext,double x,double y)
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,0,0,0,0,*(int *)(glContext + 0x4858),x,y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
   return;
 }
 
@@ -4819,7 +4819,8 @@ void _gleSetVertexSubmitFunc(int glContext,undefined4 unusedArg2,undefined4 unus
   }
                     
                     
-  (*((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, unusedArg2, unusedArg3, unusedArg4, unusedArg5, unusedArg6, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
+  /* void cast: with the int return type gcc 4.0.1 stored the incoming doubles into the caller parameter area (0xc8..0xd8(r1)), which corrupts a caller whose frameless tail-call stub reserved 8 words only (#313); stock forwards them in FPRs only */
+  (*((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, unusedArg2, unusedArg3, unusedArg4, unusedArg5, unusedArg6, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
   return;
 }
 
