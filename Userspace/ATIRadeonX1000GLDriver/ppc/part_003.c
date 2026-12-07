@@ -2871,7 +2871,10 @@ int _gldPageoffBuffer(ctx, buffer)
   if (*(int *)(buffer + 8) != 0) {
     _pthread_mutex_lock(*(undefined4 *)(ctx + GLD_mutex));
     pluginRecord = (undefined4 *)**(undefined4 **)(buffer + 8);
-    kind = (*(unsigned char *)((unsigned char *)&(MACH_HEADER.sizeofcmds) + 2));
+    if (pluginRecord == (undefined4 *)0x0) {
+      /* stock 0x1e1a0: `lbz r0,0x16(r30)` with r30 == 0 (faults); Ghidra folded the NULL base into a read of the Mach header (MACH_HEADER.sizeofcmds + 2), which the static code model turned into an unconditional read of address 0x16 (#315) */
+      kind = *(char *)((int)pluginRecord + 0x16);
+    }
     if ((pluginRecord == (undefined4 *)0x0) ||
        (kind = *(char *)((int)pluginRecord + 0x16), *(char *)((int)pluginRecord + 0x16) != '\a')) {
       if (kind == '\x06') {
