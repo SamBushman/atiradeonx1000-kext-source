@@ -1,0 +1,20 @@
+# #315: gl.statechange.program.alternate_x10 (Dec 6)
+## Is the gap real? Yes, and it is CPU time in the userspace stacks
+Interleaved runs on the stock kext (rebuilt GLDriver + GLEngine g313d vs stock userspace, 8 runs each, `perf_gl_statechange`), `~/g5logs/final_eval/dec06_315/`: the metric is bistable (Tests/evidence/perf_bistable_dec03.md); mode-matched medians: high mode stock 257.4 us vs rebuilt 271.7 us (1.056, noise 0.2 %), low mode 179.3 vs 186.6 (1.04). `program.same_x10` (plain draw) is +2.5 % (150.0 vs 153.6): about 3.6 us of the 14.3 us gap is the draw baseline, ~10.7 us is program-switch specific.
+## What it is not
+* Not the command stream: `Tools/userspace/iokit_cbdump.c` dumps the mapped command buffer at each submit: for 10 alternating switches+draws (1624 dwords) and the fixed-program case (424 dwords) the stock and rebuilt buffers are identical except dword 6 (a counter).
+* Not the kernel calls: the IOKit call sequence per iteration is identical (`Tools/userspace/iokit_timing.c`: one type-1 map + one selector-8 submit); medians equal (submit 108.2 vs 108.3 us, map 12.1 vs 12.0 us); slow bursts of the map call (16 -> 32 us) occur in stock too (3000-iteration traces: 4 of 8 stock runs, `io2/`).
+## What it is: user CPU per switch + draw pair
+`Tests/userspace/perf_gl_progcpu.c` (100 `glUseProgram`+`drawquad` pairs between two glFinish, timer outside the kernel round trip; stable to 0.01 us over 6 runs): alternating programs stock 5.18 us per pair, rebuilt 5.83 us (+12.6 %, of which glUseProgram 0.61 vs 0.74); same program: equal (0.67 / 0.67).
+`Tools/userspace/pcsample.c` + `pcsample_resolve.py` (in-process PC sampler, jittered 300-600 us; stock functions resolved from the corpus address comments): user samples +14 % in GLDriver and +14 % in GLEngine over many functions, none dominant (largest `_gleUpdateViewScissorData` 1106 -> 1792, 473 -> 732 instructions). Per part: GLDriver part_007 +28 %, part_004 +20 %, part_009 +34 %, part_013 +22 %, part_016 +16 %; GLEngine part_001 +24 %, part_002 +22 %.
+Code shape: rebuilt text is 16-18 % larger than stock (GLDriver 0x1ca338 vs 0x1a1ee4; GLEngine 0x133c74 vs 0x1069b4) and has 3.4x / 1.7x the non-lazy pointers (GLDriver 1862 vs 555 entries; GLEngine 3237 vs 1911). With `-mdynamic-no-pic` gcc 4.0.1 reaches every extern global through `lis; lwz rX,lo16(L_sym$non_lazy_ptr); lwz/lfd 0(rX)` (hidden visibility does not change it, test `vis.c`: same code), where stock addresses its own data directly (`addis rX,pic_base,..; lfd`). Rewriting the int->double magic idiom of the hottest function by hand recovered only 0.05 us of 0.62.
+## Experiments (progcpu us per pair; stock 5.18; base rebuilt 5.82)
+| change | result |
+|---|---|
+| per-part flags, GLDriver part_007: -Os 5.57, -fno-tree-pre -fno-tree-dominator-opts 5.64, -fno-schedule-insns2 5.70, -O1 5.73, -O3 5.83, -fno-gcse 5.80 | up to -4 % for one part |
+| static code model (`-fno-pic -mno-dynamic-no-pic`: direct `lis/lwz lo16(sym)`, no non-lazy pointer; link line already has `-read_only_relocs suppress`) both images, all parts | GLDriver only 5.51, GLEngine only 5.73, both 5.47 (-6.1 %) |
+| static model + one more per-part flag on the hot parts (-Os / no-tree-pre+dominator / no-schedule-insns2) | best GLDriver part_007 no-tree-pre 5.40 (-1.3 %); every other variant -0.6 .. +3.5 % (not worth the layout chaos seen in #314) |
+Local relocations of the static images: GLDriver 40563 vs 39792, GLEngine 29521 vs 29346 (+2 % / +0.6 %), text 0.4 % / 4 % smaller; the images load and run through gld_redirect (slid images).
+Result with the static model (images `gld_S1`, `gleng_S1`, interleaved 8 x `perf_gl_statechange`, `statechange_S1.txt`): program.alternate_x10 high mode stock 257.5 vs 265.8 us = 1.032 (was 1.056); tex_bind.alternate 1.3 %, blendfunc 2 %, same_x10 +2.5 % unchanged.
+## Not done yet (needs the user's agreement: build-wide code model change in both build scripts)
+glperf A/B on the full set, 84-program GL suite, fnfuzz parity (hot parts or whole image), second independent rebuild, durable gate (non-lazy-pointer count / text size + progcpu in the build checklist).
