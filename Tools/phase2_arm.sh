@@ -5,7 +5,7 @@
 #   K  = rebuilt kext + stock userspace (no environment)
 #   KU = rebuilt kext + rebuilt userspace
 # GA / VA are loaded by WindowServer / the video stack, not by these workloads: they are proven and exercised in Phase 4 (WindowServer relaunch).
-ARM=${1:?STOCK|U|K|KU}; SHA=${SHA:?set SHA}; IMG=${IMG:?set IMG}; S=$HOME/rung3/src_$SHA; E=$HOME/rung3/final_eval; W=$HOME/rung3/opwork_$SHA; P=$E/rebuilt${ARM}
+ARM=${1:?STOCK|U|K|KU}; SHA=${SHA:?set SHA}; IMG=${IMG:?set IMG}; S=$HOME/rung3/src_$SHA; E=$HOME/rung3/final_eval; W=$HOME/rung3/opwork_$SHA; P=$E/rebuilt${ARM}${TAG}
 R_GLD=$HOME/rung3/gld_$IMG/gld_link/ATIRadeonX1000GLDriver_renamed; UD=$HOME/rung3/us_$IMG; DD=$E/dyld_dir_$IMG
 mkdir -p $E $DD; rm -f $DD/*; ln -s $UD/libgl/libGL.dylib $DD/libGL.dylib; ln -s $UD/glprog/libGLProgrammability.dylib $DD/libGLProgrammability.dylib
 case $ARM in
