@@ -10,7 +10,10 @@ H=${1:-G5}; EV=${2:-$HOME/g5logs/gld_image}; SHA=$(git rev-parse --short HEAD) |
 export LINK_OPT=${LINK_OPT:--O2 -mtune=970}
 # code model: stock reaches its globals with direct pc-relative/absolute addressing; -fPIC adds a non-lazy-pointer load per global access (1862 NL pointers), which cost
 # the state-change draw paths 5-8% (pcd microbench: arb env +7.5% -> -0.1%, UT2004 DM-Antalus_high min -5.0% -> -1.9%). -mdynamic-no-pic matches stock. LINK_PIC=-fPIC restores the old image.
-export LINK_PIC=${LINK_PIC:--mdynamic-no-pic}
+# #315: gcc 4.0.1 reaches every extern global through a non-lazy pointer under -mdynamic-no-pic (hidden visibility does not change it), stock addresses its data directly; the rebuilt text
+# was 16-18% larger and the program-switch+draw path 12.6% slower than stock (perf_gl_progcpu 5.82 vs 5.18 us). The static model (no PIC, direct lis/lo16 addressing) gives 5.47 us.
+# LINK_PIC=-mdynamic-no-pic restores the previous image. Evidence: Tests/evidence/gld_program_switch_315.md.
+export LINK_PIC=${LINK_PIC:--fno-pic -mno-dynamic-no-pic}
 # the parts that are almost entirely shader-compiler code (Compiler__/Scheduler__/RegAlloc__/PackState__/Program__/IRInst__/ValueKey__/R300*/Khan*/Fudo*...) are built -Os: the first flush on a
 # fresh context runs that compiler, and -Os code is 3-4% smaller and +1-2% faster there, while the draw/state parts stay -O2 (issue #212; -Os everywhere makes draw100 +3-4%).
 # LINK_OPT_ALT_FILES="" builds everything at LINK_OPT.
