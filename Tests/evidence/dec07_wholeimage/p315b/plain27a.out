@@ -1,0 +1,1278 @@
+DIFF _glePreInitTOC                           1d9c (-->i, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=94834a5a | rebuilt st=0 r3=80000000 f1=0000000000000000 dg=94834a5a | args 0 fffffffc 500013c8 53c2b94e 324abdf1 | dargs c023900000000000 3fe0000000000000 c00a000000000000 400a000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz_gs85(10207) malloc: *** error for object 0x50000f14: pointer being reallocated was not allocated
+fnfuzz_gs85(10207) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10210) malloc: *** error for object 0x50000f14: pointer being reallocated was not allocated
+fnfuzz_gs85(10210) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10212) malloc: *** error for object 0x50000f14: pointer being reallocated was not allocated
+fnfuzz_gs85(10212) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10214) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10216) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10218) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10220) malloc: *** error for object 0x50000f80: pointer being reallocated was not allocated
+fnfuzz_gs85(10220) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10222) malloc: *** error for object 0x50000f80: pointer being reallocated was not allocated
+fnfuzz_gs85(10222) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10224) malloc: *** error for object 0x50000f80: pointer being reallocated was not allocated
+fnfuzz_gs85(10224) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10226) malloc: *** error for object 0x50000fd5: pointer being reallocated was not allocated
+fnfuzz_gs85(10226) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10228) malloc: *** error for object 0x50000fd5: pointer being reallocated was not allocated
+fnfuzz_gs85(10228) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10230) malloc: *** error for object 0x50000fd5: pointer being reallocated was not allocated
+fnfuzz_gs85(10230) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10232) malloc: *** error for object 0x50001000: pointer being reallocated was not allocated
+fnfuzz_gs85(10232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10234) malloc: *** error for object 0x50001000: pointer being reallocated was not allocated
+fnfuzz_gs85(10234) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10236) malloc: *** error for object 0x50001000: pointer being reallocated was not allocated
+fnfuzz_gs85(10236) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10238) malloc: *** error for object 0x50000ff0: pointer being reallocated was not allocated
+fnfuzz_gs85(10238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10240) malloc: *** error for object 0x50000ff0: pointer being reallocated was not allocated
+fnfuzz_gs85(10240) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10242) malloc: *** error for object 0x50000ff0: pointer being reallocated was not allocated
+fnfuzz_gs85(10242) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10244) malloc: *** error for object 0x50000fc0: pointer being reallocated was not allocated
+fnfuzz_gs85(10244) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10246) malloc: *** error for object 0x50000fc0: pointer being reallocated was not allocated
+fnfuzz_gs85(10246) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10248) malloc: *** error for object 0x50000fc0: pointer being reallocated was not allocated
+fnfuzz_gs85(10248) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10250) malloc: *** error for object 0x50000fd4: pointer being reallocated was not allocated
+fnfuzz_gs85(10250) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10252) malloc: *** error for object 0x50000fd4: pointer being reallocated was not allocated
+fnfuzz_gs85(10252) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10254) malloc: *** error for object 0x50000fd4: pointer being reallocated was not allocated
+fnfuzz_gs85(10254) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10256) malloc: *** error for object 0x50000fd6: pointer being reallocated was not allocated
+fnfuzz_gs85(10256) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10258) malloc: *** error for object 0x50000fd6: pointer being reallocated was not allocated
+fnfuzz_gs85(10258) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10260) malloc: *** error for object 0x50000fd6: pointer being reallocated was not allocated
+fnfuzz_gs85(10260) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10262) malloc: ***  Deallocation of a pointer not malloced: 0x50000f30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10264) malloc: ***  Deallocation of a pointer not malloced: 0x50000f30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10266) malloc: ***  Deallocation of a pointer not malloced: 0x50000f30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(10268) malloc: *** error for object 0x50000f9c: pointer being reallocated was not allocated
+fnfuzz_gs85(10268) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10270) malloc: *** error for object 0x50000f9c: pointer being reallocated was not allocated
+fnfuzz_gs85(10270) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10272) malloc: *** error for object 0x50000f9c: pointer being reallocated was not allocated
+fnfuzz_gs85(10272) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10273) malloc: *** error for object 0x50000f08: pointer being reallocated was not allocated
+fnfuzz_gs85(10273) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10275) malloc: *** error for object 0x50000f08: pointer being reallocated was not allocated
+fnfuzz_gs85(10275) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(10277) malloc: *** error for object 0x50000f08: pointer being reallocated was not allocated
+fnfuzz_gs85(10277) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(13310) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13312) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13314) malloc: ***  Deallocation of a pointer not malloced: 0x50000f54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13316) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13318) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13320) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13322) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13324) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13326) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13328) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13330) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13332) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13333) malloc: ***  Deallocation of a pointer not malloced: 0x50000fc8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13336) malloc: ***  Deallocation of a pointer not malloced: 0x50000fc8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13338) malloc: ***  Deallocation of a pointer not malloced: 0x50000fc8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13340) malloc: ***  Deallocation of a pointer not malloced: 0x50000fe0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13342) malloc: ***  Deallocation of a pointer not malloced: 0x50000fe0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13344) malloc: ***  Deallocation of a pointer not malloced: 0x50000fe0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13346) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13348) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13350) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13352) malloc: ***  Deallocation of a pointer not malloced: 0x50000f2c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13354) malloc: ***  Deallocation of a pointer not malloced: 0x50000f2c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13356) malloc: ***  Deallocation of a pointer not malloced: 0x50000f2c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13358) malloc: ***  Deallocation of a pointer not malloced: 0x50000ffb; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13360) malloc: ***  Deallocation of a pointer not malloced: 0x50000ffb; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13362) malloc: ***  Deallocation of a pointer not malloced: 0x50000ffb; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13364) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13366) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13368) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13370) malloc: ***  Deallocation of a pointer not malloced: 0x50000fb4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13372) malloc: ***  Deallocation of a pointer not malloced: 0x50000fb4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13374) malloc: ***  Deallocation of a pointer not malloced: 0x50000fb4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13376) malloc: ***  Deallocation of a pointer not malloced: 0x50000f64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13378) malloc: ***  Deallocation of a pointer not malloced: 0x50000f64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13380) malloc: ***  Deallocation of a pointer not malloced: 0x50000f64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13651) malloc: ***  Deallocation of a pointer not malloced: 0x1000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13653) malloc: ***  Deallocation of a pointer not malloced: 0x1000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(13655) malloc: ***  Deallocation of a pointer not malloced: 0x1000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14029) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14031) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14033) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14035) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14037) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14039) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14041) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14043) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14045) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14047) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14049) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14051) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14053) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14055) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14057) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14059) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14061) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14062) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14064) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14066) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14069) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14071) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14073) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14074) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14076) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14078) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14081) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14083) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14085) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14087) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14089) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14091) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14093) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14095) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14098) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(14099) malloc: ***  Deallocation of a pointer not malloced: 0x50001000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(20667) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20667) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20669) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20671) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20671) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20685) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20685) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20687) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20687) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20689) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20689) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20691) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20691) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20693) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20693) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20695) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20695) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20697) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20697) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20699) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20699) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20701) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20701) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20703) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20703) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20705) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20705) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20707) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20707) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20708) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20708) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20710) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20710) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20712) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20712) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20720) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20720) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20722) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20722) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(20724) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(20724) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(23966) malloc: ***  Deallocation of a pointer not malloced: 0x50013e70; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23969) malloc: ***  Deallocation of a pointer not malloced: 0x50013e70; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23971) malloc: ***  Deallocation of a pointer not malloced: 0x50013e70; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23973) malloc: ***  Deallocation of a pointer not malloced: 0x50001648; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23974) malloc: ***  Deallocation of a pointer not malloced: 0x50001648; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23976) malloc: ***  Deallocation of a pointer not malloced: 0x50001648; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23978) malloc: ***  Deallocation of a pointer not malloced: 0x50012994; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23980) malloc: ***  Deallocation of a pointer not malloced: 0x50012994; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23982) malloc: ***  Deallocation of a pointer not malloced: 0x50012994; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23984) malloc: ***  Deallocation of a pointer not malloced: 0x50014858; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23986) malloc: ***  Deallocation of a pointer not malloced: 0x50014858; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23988) malloc: ***  Deallocation of a pointer not malloced: 0x50014858; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23991) malloc: ***  Deallocation of a pointer not malloced: 0x5000aa28; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23993) malloc: ***  Deallocation of a pointer not malloced: 0x5000aa28; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23994) malloc: ***  Deallocation of a pointer not malloced: 0x5000aa28; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23996) malloc: ***  Deallocation of a pointer not malloced: 0x5001ed98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(23999) malloc: ***  Deallocation of a pointer not malloced: 0x5001ed98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24000) malloc: ***  Deallocation of a pointer not malloced: 0x5001ed98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24002) malloc: ***  Deallocation of a pointer not malloced: 0x50017c14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24005) malloc: ***  Deallocation of a pointer not malloced: 0x50017c14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24006) malloc: ***  Deallocation of a pointer not malloced: 0x50017c14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24008) malloc: ***  Deallocation of a pointer not malloced: 0x5001ca84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24010) malloc: ***  Deallocation of a pointer not malloced: 0x5001ca84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24013) malloc: ***  Deallocation of a pointer not malloced: 0x5001ca84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24014) malloc: ***  Deallocation of a pointer not malloced: 0x5000a400; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24017) malloc: ***  Deallocation of a pointer not malloced: 0x5000a400; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24019) malloc: ***  Deallocation of a pointer not malloced: 0x5000a400; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24021) malloc: ***  Deallocation of a pointer not malloced: 0x50009bdc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24023) malloc: ***  Deallocation of a pointer not malloced: 0x50009bdc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24025) malloc: ***  Deallocation of a pointer not malloced: 0x50009bdc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24027) malloc: ***  Deallocation of a pointer not malloced: 0x50011e18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24029) malloc: ***  Deallocation of a pointer not malloced: 0x50011e18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24031) malloc: ***  Deallocation of a pointer not malloced: 0x50011e18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24033) malloc: ***  Deallocation of a pointer not malloced: 0x50010e3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24035) malloc: ***  Deallocation of a pointer not malloced: 0x50010e3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(24037) malloc: ***  Deallocation of a pointer not malloced: 0x50010e3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26347) malloc: ***  Deallocation of a pointer not malloced: 0x7; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26350) malloc: ***  Deallocation of a pointer not malloced: 0x7; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26352) malloc: ***  Deallocation of a pointer not malloced: 0x7; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26360) malloc: ***  Deallocation of a pointer not malloced: 0xc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26362) malloc: ***  Deallocation of a pointer not malloced: 0xc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26364) malloc: ***  Deallocation of a pointer not malloced: 0xc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26378) malloc: ***  Deallocation of a pointer not malloced: 0x205db699; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26380) malloc: ***  Deallocation of a pointer not malloced: 0x205db699; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26382) malloc: ***  Deallocation of a pointer not malloced: 0x205db699; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26384) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26386) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26388) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26397) malloc: ***  Deallocation of a pointer not malloced: 0xd; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26399) malloc: ***  Deallocation of a pointer not malloced: 0xd; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(26401) malloc: ***  Deallocation of a pointer not malloced: 0xd; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_gs85(17076) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17076) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17078) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17078) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17080) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17080) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17088) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17088) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17091) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17091) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17093) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17093) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17095) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17095) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17097) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17097) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17099) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17099) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17118) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17118) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17121) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17121) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17123) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17123) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17125) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17125) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17128) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17128) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17130) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17130) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17132) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17132) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17133) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17133) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17135) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17135) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17232) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17235) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17235) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17237) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17237) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17245) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17245) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17247) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17247) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17249) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17249) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17257) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17257) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17260) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17260) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17262) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17262) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17275) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17275) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17277) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17277) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17279) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17279) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17281) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17281) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17283) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17283) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(17285) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(17285) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18223) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18223) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18225) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18225) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18227) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18227) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18229) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18229) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18232) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18234) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18234) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18236) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18236) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18238) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18240) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18240) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18255) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18255) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18258) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18258) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18260) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18260) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18274) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18274) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18276) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18276) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18278) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18278) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18280) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18280) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18282) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18282) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(18284) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(18284) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26014) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26014) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26016) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26016) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26018) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26018) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26092) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26092) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26094) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26094) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(26096) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(26096) malloc: *** set a breakpoint in szone_error to debug
+DIFF _glGetHistogramParameterfv_Exec          6a9d8 (iiip->v, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=7c431661 | rebuilt st=0 r3=3fffe8b0 f1=0000000000000000 dg=3ee5116f | args 0 0 5a4 50002220 0 | dargs 3f495464dc22ab25 3ff4000000000000 c0c457edb6db6db7 c025900000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DIFF _glGetMinmaxParameterfv_Exec             6aca8 (iiip->v, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=8c7082fd | rebuilt st=0 r3=3fffe8b0 f1=0000000000000000 dg=0e5986b2 | args 8000000 7fff 0 50003474 fffffff7 | dargs 0000000000000000 bff0000000000000 3fe0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz_gs85(28332) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28332) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28334) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28334) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28336) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28336) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28356) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28356) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28359) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28359) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28361) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28361) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28369) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28369) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28371) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28371) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28373) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28373) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28424) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28424) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28426) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28426) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28429) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28880) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28880) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28882) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28882) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28884) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28884) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28886) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28886) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28888) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28888) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28890) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28890) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28892) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28892) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28894) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28894) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28896) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28896) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28910) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28910) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28912) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28912) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28915) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28915) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3766) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3766) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3768) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3768) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3770) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3770) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14572) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14572) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14574) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14574) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14576) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14576) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14578) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14578) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14580) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14580) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14582) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14582) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14590) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14590) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14592) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14592) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14593) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14593) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14620) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14620) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14622) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14622) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14624) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14624) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14645) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14645) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14647) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14647) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14649) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14649) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14652) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14652) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14654) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14654) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14656) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14656) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14664) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14664) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14667) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14667) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14669) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14677) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14677) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14679) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14679) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14681) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14681) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14696) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14696) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14698) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14698) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14700) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14700) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14709) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14709) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14711) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14711) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(14713) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(14713) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15143) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15143) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15145) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15145) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15148) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15148) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15168) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15168) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15170) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15170) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15172) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15172) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15217) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15217) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15219) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15219) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15221) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15221) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15230) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15230) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15231) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15231) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15233) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15233) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15236) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15236) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15237) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15237) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15240) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15240) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15259) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15259) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15261) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15261) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15263) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15263) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15265) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15265) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15267) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15267) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15269) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15269) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15277) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15277) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15279) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15279) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15281) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15281) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15283) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15283) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15285) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15285) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15287) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15287) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15367) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15367) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15369) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15369) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15371) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15371) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15390) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15390) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15392) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15392) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15394) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15394) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15407) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15407) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15409) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15409) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15410) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15410) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15425) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15425) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15426) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15426) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15429) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15442) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15442) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15444) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15444) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15446) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15446) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15496) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15496) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15498) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15498) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15500) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15500) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15609) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15609) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15611) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15611) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15613) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15613) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15621) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15621) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15623) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15623) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15625) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15625) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15644) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15644) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15646) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15646) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15648) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15648) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15651) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15651) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15653) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15653) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15655) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15655) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15663) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15663) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15666) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15666) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15667) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15667) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15675) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15675) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15677) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15677) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(15679) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(15679) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27322) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27322) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27324) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27324) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27326) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27326) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27333) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27333) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27335) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27335) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27337) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27337) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27345) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27345) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27348) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27348) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27349) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27349) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27351) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27351) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27354) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27354) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27356) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27356) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27364) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27364) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27366) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27366) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27368) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27368) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27370) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27370) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27372) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27372) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27374) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27374) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27388) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27388) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27390) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27390) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27392) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27392) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27394) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27394) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27396) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27396) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27398) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27398) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27429) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27431) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27431) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27434) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27434) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27442) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27442) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27445) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27445) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27447) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27447) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27462) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27462) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27463) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27463) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27466) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27466) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27480) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27480) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27482) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27482) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27484) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27484) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27486) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27486) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27488) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27488) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27490) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27490) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27509) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27509) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27511) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27511) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27513) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27513) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27515) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27515) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27517) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27517) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27519) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27519) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27521) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27521) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27523) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27523) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27526) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27526) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27534) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27534) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27536) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27536) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27537) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27537) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27563) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27563) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27565) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27565) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27567) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27567) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27587) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27587) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27589) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27589) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27591) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27591) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27878) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27878) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27880) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27880) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27882) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27882) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27884) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27884) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27886) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27886) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27888) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27888) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27902) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27902) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27904) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27904) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27906) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27906) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27914) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27914) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27916) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27916) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27919) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27919) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27927) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27927) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27929) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27929) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27931) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27931) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27945) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27945) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27947) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27947) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27949) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27949) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27951) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27951) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27954) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27954) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27955) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27955) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27963) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27963) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27965) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27965) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27967) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27967) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27969) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27969) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27971) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27971) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27973) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27973) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27987) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27987) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27989) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27989) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27992) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27992) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27993) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27993) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27996) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27996) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27997) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27997) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(27999) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(27999) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28001) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28001) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28003) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28003) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28059) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28059) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28061) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28061) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28063) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28063) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28065) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28065) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28067) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28067) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28070) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28070) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28156) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28156) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28158) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28158) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28160) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28160) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28162) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28162) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28164) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28164) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28166) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28166) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28383) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28383) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28385) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28385) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28387) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28387) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28425) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28425) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28426) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28426) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28429) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28431) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28431) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28433) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28433) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28435) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28435) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28437) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28437) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28439) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28439) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28441) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28441) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28461) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28461) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28463) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28463) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28466) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28466) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28504) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28504) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28506) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28506) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28508) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28508) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28510) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28510) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28512) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28512) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28514) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28514) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28528) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28528) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28530) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28530) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28532) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28532) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28540) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28540) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28541) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28541) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28543) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28543) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28545) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28545) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28547) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28547) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28549) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28549) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28551) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28551) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28553) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28553) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28555) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28555) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28569) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28569) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28571) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28571) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28573) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28573) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28587) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28587) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28589) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28589) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28591) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28591) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28611) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28611) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28613) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28613) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28616) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28616) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28617) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28617) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28620) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28620) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28621) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28621) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28629) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28629) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28631) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28631) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28633) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28633) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28659) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28659) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28661) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28661) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28663) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28663) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28979) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28979) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28981) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28981) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28983) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28983) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28991) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28991) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28993) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28993) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28995) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28995) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28997) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28997) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(28999) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(28999) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29001) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29001) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29015) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29015) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29017) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29017) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29019) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29019) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29027) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29027) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29029) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29029) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29030) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29030) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29033) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29033) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29035) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29035) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29037) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29037) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29039) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29039) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29041) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29041) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29043) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29043) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29057) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29057) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29059) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29059) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29061) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29061) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29063) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29063) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29065) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29065) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29067) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29067) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29069) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29069) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29071) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29071) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29073) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29073) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29075) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29075) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29077) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29077) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29079) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29079) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29101) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29101) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29106) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29106) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29114) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29114) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29141) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29141) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29143) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29143) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29145) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29145) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29147) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29147) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29148) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29148) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29151) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29151) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29153) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29153) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29155) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29155) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29157) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29157) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29165) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29165) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29167) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29167) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29169) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29169) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29190) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29190) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29192) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29192) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29194) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29194) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29208) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29208) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29210) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29210) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29212) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29212) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29214) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29214) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29216) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29216) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29217) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29217) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29238) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29240) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29240) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29242) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29242) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29250) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29250) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29251) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29251) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(29253) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(29253) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(569) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(569) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(571) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(571) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(573) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(573) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(582) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(582) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(584) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(584) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(586) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(586) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(588) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(588) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(590) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(590) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(592) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(592) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(612) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(612) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(614) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(614) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(616) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(616) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(624) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(624) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(626) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(626) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(628) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(628) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(630) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(630) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(632) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(632) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(634) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(634) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(636) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(636) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(638) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(638) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(640) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(640) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(686) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(686) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(688) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(688) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(690) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(690) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(704) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(704) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(706) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(706) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(708) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(708) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(710) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(710) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(712) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(712) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(714) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(714) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(716) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(716) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(718) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(718) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(720) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(720) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(741) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(741) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(743) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(743) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(745) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(745) malloc: *** set a breakpoint in szone_error to debug
+DIFF _glUniformMatrix4fvARB_Comp              8db6c (iinnp->i, 12 trials: 4 differ, 8 agree) trial 0 mode 0: stock st=0 r3=5000a238 f1=0000000000000000 dg=76ce9f3c | rebuilt st=0 r3=5000a2e8 f1=0000000000000000 dg=a31c3dab | args 0 fb9ce3b0 c 10 5001b97c | dargs 3fe0000000000000 3ff0000000000000 3fe0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz_gs85(760) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(760) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(762) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(762) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(764) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(764) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(778) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(778) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(780) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(780) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(782) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(782) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(784) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(784) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(786) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(786) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(788) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(790) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(790) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(793) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(793) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(795) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(795) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(797) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(797) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(799) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(799) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(801) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(801) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(808) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(808) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(811) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(811) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(813) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(813) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(815) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(815) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(817) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(817) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(819) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(819) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(821) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(821) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(823) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(823) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(825) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(825) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(827) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(827) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(829) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(829) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(831) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(831) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(840) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(840) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(842) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(842) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(844) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(844) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(852) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(852) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(854) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(854) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(856) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(856) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(859) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(859) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(860) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(860) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(863) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(863) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(865) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(865) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(866) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(866) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(868) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(868) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(870) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(870) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(872) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(872) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(874) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(874) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(876) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(876) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(878) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(878) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(880) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(880) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(889) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(889) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(890) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(890) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(893) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(893) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(913) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(913) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(915) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(915) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(917) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(917) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(925) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(925) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(927) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(927) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(929) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(929) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(931) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(931) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(933) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(933) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(935) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(935) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(937) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(937) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(939) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(939) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(942) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(942) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(943) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(943) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(945) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(945) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(947) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(947) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3566) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3566) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3568) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3568) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3570) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3570) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3572) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3572) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3574) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3574) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3576) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3576) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3585) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3585) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3587) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3587) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3589) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3589) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3645) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3645) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3647) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3647) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3649) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3649) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3651) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3651) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3653) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3653) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3655) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3655) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3669) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3671) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3671) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3673) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3673) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3681) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3681) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3682) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3682) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3685) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3685) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3687) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3687) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3689) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3689) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_gs85(3691) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_gs85(3691) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz: 1337 functions, 16044 trials (each: stock twice + rebuilt); 4 differ, 116 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

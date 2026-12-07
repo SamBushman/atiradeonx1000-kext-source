@@ -1,0 +1,8 @@
+interposer: 85 stock slots, 85 rebuilt slots, 85 distinct imports
+IMP FUN_0001ff98                             live 0/200 trials (44 ended in a fault in both images), 0 calls, imports: -
+IMP FUN_00065f84                             live 0/200 trials (52 ended in a fault in both images), 0 calls, imports: -
+IMP FUN_00066f4c                             live 0/200 trials (24 ended in a fault in both images), 0 calls, imports: -
+IMP FUN_00087750                             live 0/200 trials (54 ended in a fault in both images), 0 calls, imports: -
+interposer: 0 of 4 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 4 functions, 800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS

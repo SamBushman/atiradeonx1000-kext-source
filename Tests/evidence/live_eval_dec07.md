@@ -28,8 +28,8 @@ Evidence `~/g5logs/final_eval/dec07/phase4/{boot,KU}`, 01:54-02:55 Dec 7. Ends o
 * Srb2mac and Quartz Composer again loaded no GL driver on KU (0 redirects, 7-9 passthroughs; rebuilt libGL mapped). The Srb2mac screenshots of both sides show the same software-looking intro frame; so these two apps did not exercise the rebuilt GL stack. Whether they load the GL driver on the stock boot was not measured (no redirect log there): not established.
 * Half-Life still alive after its quit step on KU (same as Dec 6; not a difference established).
 
-## Not yet done in this re-evaluation
-Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's go-ahead for the boot-time install), Phase 7 recheck, whole-image GLEngine fnfuzz (all three ledgers, ~30 h), GLDriver parity beyond the GL suite (not fuzzed: panic hazard).
+## Not done / limits
+GLDriver parity beyond the GL suite, glperf, progcpu and the soak is not fuzzed (live GLDriver fuzzing has panicked this G5). Arm K (rebuilt kext + stock userspace) was carried over from Dec 5/6 (kext binary byte-identical, md5 3b06271a); T3 carried over for the same reason. Everything else of the plan is done and recorded below.
 
 ## Phase 5 - soak, KUG arm (Dec 7, 03:23-07:24 PST)
 Rebuilt kext (hot-swapped, 0x6a8a5000) + image set 2593a8cd + GLEngine gleng_p315b via redirect. 842 rounds, 14415 s, 0 STEP-DIFF/TRANSIENT, transients_recovered=0.
@@ -66,3 +66,18 @@ User authorised the boot-time install on Dec 7 07:57 ("Do both"). Backup of the 
 ## Phase 9 restore and Phase 7 recheck (Dec 7 11:06-11:25 PST)
 Restore as separate commands: `ku_env.sh off`; stock binary (md5 9c7a9fff...) and `kernelcache.86C01707` (79a135ea...) copied back via /tmp, root:wheel 644; `Extensions.mkext` (492e7401...) and `Extensions.kextcache` (ff578025...) were never changed by the install and already equal the backup; `touch /System/Library/Extensions`; reboot 1 (stock loaded by kextd at 0x6b331000), reboot 2 (prelinked stock at 0x541000, size 0x4f000). Installed md5 9c7a9fff5ee767ed5280e58d55df92cd, panic.log 243419 B (Nov 13) unchanged.
 `compare_to_baseline.sh` IDENTICAL, `DEEP=1` IDENTICAL, Tiger HD `diskutil verifyVolume` OK, Test HD `fsck_hfs -n -f` OK (`~/g5logs/final_eval/dec07/phase7b/`). **The G5 ends the Phase 9 window on stock.**
+
+## Whole-image GLEngine fnfuzz, candidate gleng_p315b vs control gleng_g313d (Dec 7 11:29-12:17 PST)
+Script `Tests/userspace/gleng_wholeimage_sweep.sh` (+ `gleng_wholeimage_gap.sh`), harness `fnfuzz_gs85`, ledgers `gl1ec1_{plain27,ctx30,imp3}_n25.tsv` retargeted to each image's `nm` by name, stock vs image, one parent per image, both images run side by side, G5 on stock throughout (watchdog all ok, panic.log 243419, no G5 crash). Control = gleng_g313d, the last image verified before the static code model (#315). Flags: plain27 in two halves, 12 trials, `FNFUZZ_LISTCTX=1 FNFUZZ_FLOATARGS=1`; ctx30 24 trials, same flags; imp3 200 trials `FNFUZZ_INTERPOSE=1`. The whole sweep took 48 minutes, not the ~30 h I had estimated (the estimate assumed 1000 trials per row).
+Retargeting by name dropped 77 ledger rows (plain27 19, ctx30 54, imp3 4; 72 distinct functions): internal functions the ledgers name `FUN_xxxxxxxx`, renamed by the naming rounds (`names_funcs_*.tsv`). `gleng_wholeimage_gap.sh` appends alias entries (old name -> address of the new name) to the nm and fuzzes exactly those rows (same flags), so every ledger row of both images is covered.
+| stage | functions / trials | candidate p315b | control g313d |
+|---|---|---|---|
+| plain27 half a | 1337 / 16044 | 4 differ, 116 uninformative | 4 differ, 116 uninformative |
+| plain27 half b | 1317 / 16008 | 0 differ, 174 uninformative | 0 differ, 174 uninformative |
+| ctx30 | 561 / 13560 | 6 differ, 155 uninformative | 6 differ, 155 uninformative |
+| imp3 | 186 / 37400 | 23 differ, 21 uninformative | 23 differ, 21 uninformative |
+| gap plain27 | 19 / 228 | 0 differ, 5 uninformative | 0 differ, 5 uninformative |
+| gap ctx30 | 54 / 1296 | 0 differ, 5 uninformative | 0 differ, 5 uninformative |
+| gap imp3 | 4 / 800 | 0 differ | 0 differ |
+In every stage the DIFF rows (function name AND trials-differing count) are identical between the candidate and the control, nothing is nondeterministic in the stock. So the static code model and the other changes since g313d (#313 reverted tail-call variants, #315 gldPageoffBuffer, naming) change no result this harness can see. DIFF names: plain27a `_glePreInitTOC`, `_glGetHistogramParameterfv_Exec`, `_glGetMinmaxParameterfv_Exec` (the r3 leftovers of EVIDENCE_fnfuzz.md sections 1-9, previously classified) and `_glUniformMatrix4fvARB_Comp` (4 of 12 trials; not on the Nov 12 list, present in the control, so not from this change; its cause is not established); ctx30 `_glepUnloadRenderers`, `_gleImagingUnpackData`, `_gleImagingPackData`, `_gleConvolutionFilter1D`, `_gleConvolutionFilter2D`, `_gleSeparableFilter2D` (imaging pack/unpack stack-residue artifacts of EVIDENCE_fnfuzz.md sections 6-8, plus `_glepUnloadRenderers` r3).
+Limits: (1) the imp3 stage used the basic interposer profile without the Nov 12 graph spec, `gleng_import_nargs2.tsv` and regenerated `data_addrs` (those need per-image data address tables), so its 23 DIFF rows (identical in both images) are a weaker result than the Nov 12 graph-profile run (0 differ) and are used here only for the candidate-vs-control comparison; (2) the control comparison proves "no change relative to g313d", and g313d's own parity to stock rests on the earlier recorded sweeps (EVIDENCE_fnfuzz.md); (3) 12 / 24 trials per row (the regression-set settings), not 1000; (4) GLDriver not fuzzed. Evidence: `Tests/evidence/dec07_wholeimage/`, raw `~/g5logs/final_eval/dec07/wholeimage/`.
