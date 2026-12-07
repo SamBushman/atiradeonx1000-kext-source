@@ -1,0 +1,18 @@
+# Re-evaluation of the rebuilt userspace after #313/#314/#315 (Dec 7 2026) - status
+
+Image set `2593a8cd` (composite, `make_image_set.sh 2593a8cd 9e87623c gld=3d856334`): GLDriver `gld_3d856334` (md5 ec49e630...), GLEngine `gleng_p315b` (md5 1d3cec4b..., added through `GLD_REDIRECT_MAP` / `R_GE` / `KU_GE`), GA / VA / libGL / libGLProgrammability unchanged from 9e87623c. Kext `kext_build_9e87623c` (md5 3b06271a): the kext sources did not change since; a rebuild at HEAD differs only in 64 bytes of compiler-generated anonymous-namespace hash strings, so the K arm and T3 results of Dec 5 carry over. Tree `src_2593a8cd` (276 test programs built, 0 failed). Evidence: `~/g5logs/final_eval/dec07`. Both GLDriver and GLEngine were built with the static code model (#315).
+
+## Phase 0 gates
+difftest 987 cases, 930 PASS, 57 FAIL (same as recorded); `apply_names --check` GLEngine 0 errors after e6a894ce (3 anchors made stale by #312), GLDriver 263 errors identical at 9e87623c (#317); `lost_return_audit` GLDriver and GLEngine 0; `indirect_contract_compare --gate 0x4858,0x485c` 0 rows; width audit GLDriver 43 flagged vs 32 for the previous image: the 11 new rows have identical byte/half counts to the previous image and only fewer word accesses (the non-lazy-pointer loads are gone), no new narrowing; `codegen_gate.sh` 0 non-lazy pointers in both images (also after a second independent rebuild).
+
+## Phase 2 arms (same boot, `phase2_arm.sh STOCK|U|KU`, TAG=_dec07)
+Baseline normal IDENTICAL on all arms; deep IDENTICAL on STOCK and U, KU differs only in the hot-swap leak-check instance counts (known). Loaded-image proof: GLDriver gld_2593a8cd and GLEngine gleng_p315b redirected, libGL from dyld_dir_2593a8cd. GL suite (84 programs): U and KU identical to each other; against stock accum / pointsprite / texturelod_range now pass (intended fixes), the other differing outputs are printed addresses only (cgl_probe, pbo, vertexblend). perf_collect: U 24/24 OK; KU vs boot-resident stock open_close.2d 1.13 and open_close.dvd 1.06 = the known hot-swap load-mechanism artifact (Dec 3, `live_eval_dec02.md`: hot-swapped stock shows the same, like for like 24 OK; interleaved Phase 3 is hot-swap on both sides).
+
+## Phase 3 (arm KUG, hot-swap A B A B, from a fresh stock boot)
+* Godot game, flushes per 90 s, stock / rebuilt: 10395 / 10677, 10708 / 10782, 10756 / 10720 (equal, no crash, no timeout).
+* 2D compositing and WindowServer gestures (3 runs x 4 visits, 200 ticks): 180 metrics, 123 EQUIVALENT, 47 INCONCLUSIVE, 10 ZERO, 0 DIFFERENT.
+* GL userspace perf (3 visits): compile_100tri 0.987, tricount 100/1000/5000/20000 = 1.005 / 0.977 / 0.962 / 0.957, program.alternate_x10 1.024 (NOISY row, both bistable modes appear), 9 IMPROVED (teximage2d x0.5, copypixels, blendfunc), 33 OK. One REGRESSION row, `gl.lighting.onelight` 40.08 vs 124.63 us: a bistable row (perf_bistable_dec03.md); the per-run medians are 124.18-124.66 us on the stock side and 124.84-124.96 us on the rebuilt side (+0.2 %), the compared figure is the low mode quantile of a bimodal distribution. No rc != 0 in the driver log.
+* Deviation: the first glperf attempt (`glperf_KUG_FAILED_wrong_KU_GE_path`) had the GLEngine path passed in the wrong form (the script prepends `$HOME/rung3/`); the rebuilt programs died at load (rc 98), no data was produced; rerun with the correct path.
+
+## Not yet done in this re-evaluation
+Phase 4 KU side, Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's go-ahead for the boot-time install), Phase 7 recheck, whole-image GLEngine fnfuzz (all three ledgers, ~30 h), GLDriver parity beyond the GL suite (not fuzzed: panic hazard).
