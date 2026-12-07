@@ -1,0 +1,16 @@
+08:04 start SIDE=stock IMG=
+08:16 ut2004 done
+08:34 doom3 done
+stock_high run1: Run Time Demo box r=95 after 2 click(s)
+stock_high run1: Average frame rate=87.21fps
+stock_high run2: Run Time Demo box r=95 after 2 click(s)
+stock_high run2: Average frame rate=92.00fps
+stock_high run3: Run Time Demo box r=95 after 1 click(s)
+stock_high run3: Average frame rate=92.39fps
+stock_low run1: Run Time Demo box r=95 after 2 click(s)
+stock_low run1: Average frame rate=123.00fps
+stock_low run2: Run Time Demo box r=95 after 1 click(s)
+stock_low run2: Average frame rate=122.56fps
+stock_low run3: Run Time Demo box r=255 after 5 click(s)
+stock_low run3: NO Timedemo.txt after 600s
+08:57 halo done; ALL DONE SIDE=stock

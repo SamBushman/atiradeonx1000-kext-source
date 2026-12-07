@@ -45,3 +45,10 @@ Files: `Tests/evidence/dec07_phase8/` (screenshots in ~/g5logs/final_eval/dec07/
 
 ## Phase 7 - harness recheck on a fresh stock boot (Dec 7 07:50 PST)
 After the Phase 5/8 hot-swaps and reboots: `compare_to_baseline.sh` IDENTICAL (stock_4.1.9_g5_tiger.txt) and `DEEP=1` IDENTICAL (stock_4.1.9_g5_tiger_deep.txt); Tiger HD `diskutil verifyVolume /` OK; Test HD `fsck_hfs -n -f /dev/rdisk2s3` OK; kextstat 0x541000, installed md5 9c7a9fff, panic.log 243419 bytes unchanged. **PASS.** Evidence `~/g5logs/final_eval/dec07/phase7/`.
+
+## Phase 9 step 1 - real games on the fresh stock boot: stock vs arm U (Dec 7 08:04-09:38 PST)
+Arm U = stock kext (0x541000 throughout) + rebuilt userspace image set 2593a8cd incl. the p315b GLEngine (`ut_env_2593a8cd`, no redirect log). Watchdog 30 s: all ok, panic.log 243419 unchanged. Reports: `Tests/evidence/dec07_games/report_stock_vs_U.txt`; raw in `~/g5logs/final_eval/dec07/games/`.
+* UT2004 avg fps (stock -> U): DM-Antalus high 73.19 -> 72.45 (-1.0 %), low 87.43 -> 86.71 (-0.8 %), ONS-Torlan high 65.74 -> 64.98 (-1.2 %), low 68.72 -> 68.16 (-0.8 %); min/p90 all OK or NOISY.
+* Doom 3 demo1 fps: 1024x768 high 33.97 -> 33.20 (-2.3 %), low 34.20 -> 33.80 (-1.2 %); 1920x1080 high 31.27 -> 31.17, low 31.60 -> 31.53. REGRESSIONS 0.
+* Halo avg fps (3 runs): 800x600 high stock 87.21 / 92.00 / 92.39, U 91.68 / 92.61 / 92.30; 640x480 low stock 123.00 / 122.56 / 123.91, U 122.00 / 122.28 / 121.79 (-1.2 %). Stock 640x480 low run 3 produced no Timedemo.txt after 600 s on the Halo harness (same step as Dec 5, a harness artifact; n=2 for that cell on stock); the U side completed 3/3.
+* **One report row flagged REGRESSION: UT2004 DM-Antalus low `stall`** (the single worst frame of 1801: stock 63.4/63.3/64.3 ms, U 69.4/65.3/67.2 ms, +5.7 % vs the 5.0 % tolerance). Not a defect finding: the same row is stock 61.7-64.8 vs U 69.4/63.3/66.3 on Dec 5 (same shape), the avg, min and p90 rows of that map are within 1 %, the second/third worst frames are within 3 %. One outlier frame per 60 s run; the cause of the outlier (first-use cost or noise) is not established.
