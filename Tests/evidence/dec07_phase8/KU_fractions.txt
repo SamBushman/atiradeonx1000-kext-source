@@ -1,0 +1,9 @@
+1_expose_all 82.9%
+2_after_expose_all 0.0%
+3_expose_app 82.9%
+4_after_expose_app 0.0%
+5_show_desktop 27.8%
+6_after_show_desktop 0.0%
+7_dashboard 99.3%
+8_after_dashboard 0.0%
+9_after_cycles 0.0%

@@ -35,3 +35,10 @@ Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's
 Rebuilt kext (hot-swapped, 0x6a8a5000) + image set 2593a8cd + GLEngine gleng_p315b via redirect. 842 rounds, 14415 s, 0 STEP-DIFF/TRANSIENT, transients_recovered=0.
 Redirect proof: 842 perf_baseline rounds = 842 GLEngine_rebuilt lines = 842 gld_2593a8cd lines. Watchdog 473 samples all ok, kext address constant, panic.log constant 243419, display 1920x1080 at start and end, hwup down_samples=0.
 Evidence: `Tests/evidence/dec07_soak_KUG/` (redirect log 733 KB kept in ~/g5logs/final_eval/dec07/soak_KUG). **PASS.**
+
+## Phase 8 - Expose/Dashboard (Dec 7, 07:36-07:45 PST)
+`Tools/expose_dashboard_test.sh`, change fraction vs the pre-action shot (4-px grid, channel-sum diff > 48).
+* boot (fresh stock boot, kext 0x541000): Expose all 82.9 %, Expose app 82.9 %, show desktop 27.8 %, Dashboard 99.3 %; every after-shot and the 3x cycles shot 0.0 %.
+* KU (same boot, kext_build_9e87623c hot-swapped at 0x6a312000 + unstick, WindowServer restarted with GA + GLDriver gld_2593a8cd + GLEngine_rebuilt, proven in the redirect log): 82.9 / 82.9 / 27.8 / 99.3 %, every after-shot 0.0 %.
+* panic.log 243419 bytes unchanged, display 1920x1080, WindowServer alive. Identical to boot and to Dec 2 / Dec 6. **PASS.**
+Files: `Tests/evidence/dec07_phase8/` (screenshots in ~/g5logs/final_eval/dec07/phase8).

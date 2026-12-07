@@ -1,0 +1,5 @@
+Finder window id 3
+   97    0 0x6a312000 0x4f000    0x4e000    com.apple.ATIRadeonX1000 (4.1.9) <72 71 16 11>
+-rw-r--r--   1 root  admin  243419 Nov 13 16:29 /Library/Logs/panic.log
+1
+          Resolution: 1920 x 1080 @ 60 Hz
