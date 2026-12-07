@@ -1,0 +1,34 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/LoginPlugins/DisplayServices.loginPlugin/Contents/MacOS/DisplayServices") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/LoginPlugins/FSDisconnect.loginPlugin/Contents/MacOS/FSDisconnect") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GA.plugin/Contents/MacOS/ATIRadeonX1000GA") -> redirected to "/Users/bushmas/rung3/us_2593a8cd/ga/ATIRadeonX1000GA"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/LoginPlugins/BezelServices.loginPlugin/Contents/MacOS/BezelServices") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/TextEncodings/Unicode Encodings.bundle/Contents/MacOS/Unicode Encodings") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/IOUSBLib.bundle/Contents/MacOS/IOUSBLib") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/CoreServices/Search.bundle/Contents/MacOS/Search") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_p315b/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_2593a8cd/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/LiveType.component/Contents/MacOS/LiveType") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/DivX Decoder.component/Contents/MacOS/DivX Decoder") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/Motion.component/Contents/MacOS/Motion") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/IOAudioFamily.kext/Contents/PlugIns/AOAHALPlugin.bundle/Contents/MacOS/AOAHALPlugin") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/CoreServices/Menu Extras/Classic.menu/Contents/MacOS/Classic") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/LiveType.component/Contents/MacOS/LiveType") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/DivX Decoder.component/Contents/MacOS/DivX Decoder") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/Motion.component/Contents/MacOS/Motion") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/Library/QuickTime/AJAUncompressedCodec.component/Contents/MacOS/AJAUncompressedCodec") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_nologin.so") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_afpmount.so") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_securityserver.so") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_unix.so") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_deny.so") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/usr/lib/pam/pam_permit.so") passthrough

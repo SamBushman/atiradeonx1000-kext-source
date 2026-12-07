@@ -30,3 +30,8 @@ Evidence `~/g5logs/final_eval/dec07/phase4/{boot,KU}`, 01:54-02:55 Dec 7. Ends o
 
 ## Not yet done in this re-evaluation
 Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's go-ahead for the boot-time install), Phase 7 recheck, whole-image GLEngine fnfuzz (all three ledgers, ~30 h), GLDriver parity beyond the GL suite (not fuzzed: panic hazard).
+
+## Phase 5 - soak, KUG arm (Dec 7, 03:23-07:24 PST)
+Rebuilt kext (hot-swapped, 0x6a8a5000) + image set 2593a8cd + GLEngine gleng_p315b via redirect. 842 rounds, 14415 s, 0 STEP-DIFF/TRANSIENT, transients_recovered=0.
+Redirect proof: 842 perf_baseline rounds = 842 GLEngine_rebuilt lines = 842 gld_2593a8cd lines. Watchdog 473 samples all ok, kext address constant, panic.log constant 243419, display 1920x1080 at start and end, hwup down_samples=0.
+Evidence: `Tests/evidence/dec07_soak_KUG/` (redirect log 733 KB kept in ~/g5logs/final_eval/dec07/soak_KUG). **PASS.**
