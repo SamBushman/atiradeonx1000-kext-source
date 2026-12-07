@@ -14,5 +14,19 @@ Baseline normal IDENTICAL on all arms; deep IDENTICAL on STOCK and U, KU differs
 * GL userspace perf (3 visits): compile_100tri 0.987, tricount 100/1000/5000/20000 = 1.005 / 0.977 / 0.962 / 0.957, program.alternate_x10 1.024 (NOISY row, both bistable modes appear), 9 IMPROVED (teximage2d x0.5, copypixels, blendfunc), 33 OK. One REGRESSION row, `gl.lighting.onelight` 40.08 vs 124.63 us: a bistable row (perf_bistable_dec03.md); the per-run medians are 124.18-124.66 us on the stock side and 124.84-124.96 us on the rebuilt side (+0.2 %), the compared figure is the low mode quantile of a bimodal distribution. No rc != 0 in the driver log.
 * Deviation: the first glperf attempt (`glperf_KUG_FAILED_wrong_KU_GE_path`) had the GLEngine path passed in the wrong form (the script prepends `$HOME/rung3/`); the rebuilt programs died at load (rc 98), no data was produced; rerun with the correct path.
 
+## Phase 4 (`phase4_fresh_boots.sh`, sides boot and KU, each from a fresh boot; K side carries over from Dec 5/6, kext identical)
+Evidence `~/g5logs/final_eval/dec07/phase4/{boot,KU}`, 01:54-02:55 Dec 7. Ends on stock (reboot); `panic.log` 243419 B unchanged on both sides, kext count 1.
+| | boot | KU |
+|---|---|---|
+| sweep (9 apps) | 9/9, crash logs unchanged | 9/9, crash logs unchanged |
+| VLC recorder rows | 5119 | 5151 |
+| QuickTime rows | 181 | 31 |
+| display sleep x3 | harness rc 0 | harness rc 0 |
+| DVD (generated disc) | overlay 00:00:05.506 / frame 165 (fullscreen), disc ends as before (#234) | overlay 00:00:06.707 / frame 201 (windowed, `side_launch`), same end state |
+* KU loaded-image proof: WindowServer `ws_redirect_after.log` shows GA (`us_2593a8cd`), GLDriver (`gld_2593a8cd`) and GLEngine (`gleng_p315b`) redirected (at the early check after the unstick only GA, GL loads later: same as Dec 6); per-app `redirect.log`: GLEngine + GLDriver redirected for Aquaria, Godot, Half-Life, Marathon, Motion, UT2004, VVVVVV.
+* QuickTime 181 vs 31: the documented hot-swap artifact (Dec 6: hot-swapped stock control also 31).
+* Srb2mac and Quartz Composer again loaded no GL driver on KU (0 redirects, 7-9 passthroughs; rebuilt libGL mapped). The Srb2mac screenshots of both sides show the same software-looking intro frame; so these two apps did not exercise the rebuilt GL stack. Whether they load the GL driver on the stock boot was not measured (no redirect log there): not established.
+* Half-Life still alive after its quit step on KU (same as Dec 6; not a difference established).
+
 ## Not yet done in this re-evaluation
-Phase 4 KU side, Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's go-ahead for the boot-time install), Phase 7 recheck, whole-image GLEngine fnfuzz (all three ledgers, ~30 h), GLDriver parity beyond the GL suite (not fuzzed: panic hazard).
+Phase 5 soak KUG (4 h), Phase 8 KU, Phase 9 games and DVD IDCT (needs the user's go-ahead for the boot-time install), Phase 7 recheck, whole-image GLEngine fnfuzz (all three ledgers, ~30 h), GLDriver parity beyond the GL suite (not fuzzed: panic hazard).
