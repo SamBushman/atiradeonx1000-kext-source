@@ -1,0 +1,264 @@
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1019: glAccum_impl: anchor '^\\s*if\\ \\(fVar11\\ <=\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1021: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1023: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1025: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1027: glAccum_impl: anchor '^\\s*if\\ \\(fVar11\\ <=\\ fVar5\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1029: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$@4' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1031: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$@5' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1033: glAccum_impl: anchor '^\\s*if\\ \\(FLOAT_001aa0d4\\ <=\\ fVar5\\)\\ \\{$@6' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1059: glAccum_impl: anchor '^\\s*if\\ \\(fVar11\\ <=\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1061: glAccum_impl: anchor '^\\s*if\\ \\(fVar11\\ <=\\ fVar5\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1071: glAccum_impl: anchor '^\\s*if\\ \\(dVar52\\ <=\\ dVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1076: glAccum_impl: anchor '^\\s*if\\ \\(dVar52\\ <=\\ dVar50\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1104: glAccum_impl: anchor '^\\s*if\\ \\(dVar52\\ <=\\ dVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1105: glAccum_impl: anchor '^\\s*if\\ \\(dVar52\\ <=\\ dVar50\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1114: glAccum_impl: anchor '^\\s*if\\ \\(dVar54\\ <=\\ dVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1117: glAccum_impl: anchor '^\\s*if\\ \\(dVar54\\ <=\\ dVar50\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1120: glAccum_impl: anchor '^\\s*if\\ \\(dVar55\\ <=\\ dVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1123: glAccum_impl: anchor '^\\s*if\\ \\(dVar55\\ <=\\ dVar50\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1126: glAccum_impl: anchor '^\\s*if\\ \\(dVar56\\ <=\\ dVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1129: glAccum_impl: anchor '^\\s*if\\ \\(dVar56\\ <=\\ dVar50\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:24: FUN_00018a40: anchor '^\\s*uVar13\\ =\\ _glgPixelCenters\\(uVar12,extraout_r4,puVar16,puVar17,uVar19,piVar18,pcVar22,pcVar26\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:25: FUN_00018a40: anchor '^\\s*uVar20\\ =\\ _glgPixelCenters\\(uVar13,extraout_r4_00,puVar16,puVar17,uVar19,piVar18,pcVar22,pcVar26\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:40: FUN_00018a40: anchor '^\\s*uVar20\\ =\\ _glgPixelCenters\\(uVar13,extraout_r4_00,puVar16,puVar17,uVar19,piVar18,pcVar22,pcVar26\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:50: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar5\\ \\-\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:52: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar5\\ \\+\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:54: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar3\\ \\+\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:56: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar3\\ \\+\\ 0\\.999975\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:58: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar3\\ \\+\\ 0\\.999975\\);$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:61: FUN_00018a40: anchor '^\\s*uVar29\\ =\\ \\(uint\\)\\(int\\)\\(fVar3\\ \\+\\ 0\\.999975\\);$@4' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:88: FUN_00018a40: anchor '^\\s*iVar33\\ =\\ \\(int\\)\\(fVar4\\ \\+\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:93: FUN_00018a40: anchor '^\\s*if\\ \\(fVar5\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:95: FUN_00018a40: anchor '^\\s*iVar33\\ =\\ \\(int\\)\\(fVar6\\ \\-\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:97: FUN_00018a40: anchor '^\\s*iVar33\\ =\\ \\(int\\)\\(fVar6\\ \\+\\ 0\\.999975\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv:103: FUN_00018a40: anchor '^\\s*uVar13\\ =\\ _glgPixelCenters\\(uVar12,extraout_r4,puVar16,puVar17,uVar19,piVar18,pcVar22,pcVar26\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R4_bitmap.tsv:23: FUN_00016670: anchor '^\\s*pfVar25\\[9\\]\\ =\\ fVar6\\ \\+\\ fVar8\\ \\+\\ fVar9;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R4_bitmap.tsv:26: FUN_00016670: anchor '^\\s*fVar4\\ =\\ fVar6\\ \\+\\ fVar8\\ \\+\\ fVar9;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R3_f620.tsv:99: FUN_0000f620: anchor '^\\s*iVar27\\ =\\ \\(int\\)\\(\\(ulonglong\\)uVar41\\ >>\\ 0x20\\);$@1' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R3_f620.tsv:144: FUN_0000f620: anchor '^\\s*uVar41\\ =\\ \\(\\(char\\ \\*\\ \\(\\*\\)\\(\\)\\)FUN_0000bfa0\\)\\(\\(int\\)\\(uVar40\\ >>\\ 0x20\\),\\(int\\)uVar40,local_84,$@1' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv:1388: gldPackColorForSurfaceFormat: anchor '^\\s*if\\ \\(\\(dVar8\\ <=\\ fparam_2\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f2a3d0.tsv:64: FUN_0002a3d0: anchor '^\\s*fVar8\\ =\\ \\-fVar5\\ \\+\\ fVar12\\ \\+\\ FLOAT_001aa0d4;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f28350.tsv:61: FUN_00028350: anchor '^\\s*if\\ \\(\\-fVar12\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f28350.tsv:75: FUN_00028350: anchor '^\\s*if\\ \\(\\-fVar4\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_t.tsv:5: FUN_00040ac4: anchor '^\\s*uVar11\\ =\\ \\(\\*\\(uint\\ \\*\\)\\(param_2\\ \\*\\ 8\\ \\+\\ \\*param_1\\ \\+\\ \\*\\(int\\ \\*\\)\\(\\*param_1\\ \\+\\ 0x54\\)\\ \\*\\ 8\\ \\+\\ 4\\)\\ >>\\ 0x1a\\ \\&\\ 3\\)\\ \\+\\ 1$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_34.tsv:212: fragmentTranslateScalarMathBody: anchor '^\\s*uVar5\\ =\\ \\(\\*\\(uint\\ \\*\\)\\(param_2\\ \\*\\ 8\\ \\+\\ \\*param_1\\ \\+\\ \\*\\(int\\ \\*\\)\\(\\*param_1\\ \\+\\ 0x54\\)\\ \\*\\ 8\\ \\+\\ 4\\)\\ >>\\ 0x1a\\ \\&\\ 3\\)\\ \\+\\ 1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_34.tsv:171: fragmentTranslateScalarMath: anchor '^\\s*uVar6\\ =\\ \\(\\*\\(uint\\ \\*\\)\\(param_2\\ \\*\\ 8\\ \\+\\ \\*param_1\\ \\+\\ \\*\\(int\\ \\*\\)\\(\\*param_1\\ \\+\\ 0x54\\)\\ \\*\\ 8\\ \\+\\ 4\\)\\ >>\\ 0x1a\\ \\&\\ 3\\)\\ \\+\\ 1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gR_1.tsv:1864: FUN_000520c0: anchor '^\\s*fVar5\\ =\\ fVar1\\ \\*\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,\\*\\(uint\\ \\*\\)\\(iVar8\\ \\+\\ 0x160\\)\\ \\^\\ 0x80000000\\)\\ \\-$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gR_1.tsv:1745: FUN_0004d770: anchor '^\\s*fVar5\\ =\\ fVar1\\ \\*\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,\\*\\(uint\\ \\*\\)\\(iVar8\\ \\+\\ 0x160\\)\\ \\^\\ 0x80000000\\)\\ \\-$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_32.tsv:32: FUN_0004d770: anchor '^\\s*fVar5\\ =\\ fVar1\\ \\*\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,\\*\\(uint\\ \\*\\)\\(iVar8\\ \\+\\ 0x160\\)\\ \\^\\ 0x80000000\\)\\ \\-$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_u.tsv:52: FUN_000656b0: neither local_68 nor variantKeyOutputMask present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_u.tsv:53: FUN_000656b0: neither local_64 nor variantKeyFlags present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_90.tsv:5: ffvpBuildPassThroughProgram: neither local_60 nor variantKeyWord2 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_90.tsv:6: ffvpBuildPassThroughProgram: neither local_5c nor variantKeyWord3 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_48.tsv:15: FUN_0008f7f0: anchor '^\\s*iVar17\\ =\\ \\(int\\)\\(fVar5\\ \\*\\ \\*\\(float\\ \\*\\)\\(param_1\\ \\+\\ 0x2814\\)\\ \\*\\ 0\\.5\\ \\*\\ \\(fVar1\\ \\-\\ fVar4\\)\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_10.tsv:32: arbfpFetchParameterValue: anchor '^\\s*dVar21\\ =\\ _sqrt\\(\\(double\\)\\(fVar5\\ \\*\\ fVar5\\ \\+\\ fVar2\\ \\*\\ fVar2\\ \\+\\ fVar3\\ \\*\\ fVar3\\)\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_10.tsv:35: arbfpFetchParameterValue: anchor '^\\s*dVar21\\ =\\ _sqrt\\(\\(double\\)\\(fVar5\\ \\*\\ fVar5\\ \\+\\ fVar2\\ \\*\\ fVar2\\ \\+\\ fVar3\\ \\*\\ fVar3\\)\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_2.tsv:48: FUN_0009f0b0: anchor '^\\s*local_f4\\ =\\ fVar7\\ \\*\\ local_f8\\ \\+\\ fVar14\\ \\*\\ local_fc\\ \\+\\ fVar13\\ \\*\\ local_104\\ \\+\\ fVar12\\ \\*\\ local_100;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_2.tsv:100: FUN_0009f0b0: anchor '^\\s*local_f4\\ =\\ fVar7\\ \\*\\ local_f8\\ \\+\\ fVar14\\ \\*\\ local_fc\\ \\+\\ fVar13\\ \\*\\ local_104\\ \\+\\ fVar12\\ \\*\\ local_100;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_50.tsv:21: FUN_000a6860: anchor '^\\s*iVar20\\ =\\ \\(int\\)\\(fVar6\\ \\*\\ \\*\\(float\\ \\*\\)\\(param_1\\ \\+\\ 0x2814\\)\\ \\*\\ FLOAT_001aa10c\\ \\*\\ \\(fVar3\\ \\-\\ fVar2\\)\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_50.tsv:23: FUN_000a6860: anchor '^\\s*iVar20\\ =\\ \\(int\\)\\(fVar6\\ \\*\\ \\*\\(float\\ \\*\\)\\(param_1\\ \\+\\ 0x2814\\)\\ \\*\\ FLOAT_001aa10c\\ \\*\\ \\(fVar3\\ \\-\\ fVar2\\)\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_61.tsv:35: FUN_000a5c40: anchor '^\\s*iVar5\\ =\\ \\(int\\)\\(fVar1\\ \\-\\ 2\\.1474836e\\+09\\)\\ \\+\\ \\-0x80000000;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_10.tsv:2: FUN_000a4980: anchor '^\\s*if\\ \\(\\(fVar5\\ <\\ fVar4\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_10.tsv:5: FUN_000a4980: anchor '^\\s*if\\ \\(\\(fVar5\\ <\\ fVar4\\)\\ \\&\\&$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv:85: FUN_000a4980: anchor '^\\s*if\\ \\(fVar4\\ \\*\\ fVar4\\ <=\\ fVar12\\ \\*\\ fVar12\\ \\+\\ fVar5\\ \\*\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv:94: FUN_000a4980: anchor '^\\s*if\\ \\(fVar5\\ <=\\ fVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv:96: FUN_000a4980: anchor '^\\s*if\\ \\(fVar4\\ \\*\\ fVar4\\ <=\\ fVar12\\ \\*\\ fVar12\\ \\+\\ fVar5\\ \\*\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv:148: FUN_000a4980: anchor '^\\s*if\\ \\(fVar4\\ \\*\\ fVar4\\ <=\\ fVar12\\ \\*\\ fVar12\\ \\+\\ fVar5\\ \\*\\ fVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv:149: FUN_000a4980: anchor '^\\s*if\\ \\(fVar4\\ \\*\\ fVar4\\ <=\\ fVar50\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv:6: FUN_000a4770: anchor '^\\s*if\\ \\(\\(fVar2\\ <\\ fVar1\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv:13: FUN_000a4770: anchor '^\\s*if\\ \\(\\(fVar2\\ <\\ fVar1\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv:15: FUN_000a4770: anchor '^\\s*if\\ \\(\\-\\(fVar3\\ \\-\\ FLOAT_001aa0e8\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_41.tsv:8: FUN_000a3790: anchor '^\\s*if\\ \\(\\-\\(float\\)\\(fparam_1\\ \\-\\ dVar8\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_47.tsv:4: FUN_000b6f20: anchor '^\\s*if\\ \\(\\-fVar1\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_36.tsv:6: FUN_000a9ac0: anchor '^\\s*if\\ \\(0\\.0\\ <\\ fVar4\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_53.tsv:11: FUN_000a9ac0: anchor '^\\s*if\\ \\(0\\.0\\ <\\ fVar3\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:2: FUN_000a9640: anchor '^\\s*if\\ \\(fVar3\\ <=\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,uVar11\\)\\ \\-\\ dVar13\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:10: FUN_000a9640: anchor '^\\s*if\\ \\(\\-\\(fVar3\\ \\-\\ fVar4\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:11: FUN_000a9640: anchor '^\\s*if\\ \\(fVar3\\ <=\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,uVar11\\)\\ \\-\\ dVar13\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:14: FUN_000a9640: anchor '^\\s*if\\ \\(fVar3\\ \\-\\ fVar5\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:15: FUN_000a9640: anchor '^\\s*if\\ \\(\\-\\(fVar3\\ \\-\\ fVar5\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:16: FUN_000a9640: anchor '^\\s*if\\ \\(\\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,uVar11\\)\\ \\-\\ DOUBLE_001aa250\\)\\ <=\\ fVar3\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:32: FUN_000a9640: anchor '^\\s*if\\ \\(\\-\\(fVar3\\ \\-\\ fVar5\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:33: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:34: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:43: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:45: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:47: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:50: FUN_000a9640: anchor '^\\s*if\\ \\(\\(fVar4\\ <\\ fVar6\\)\\ \\&\\&\\ \\(fVar7\\ =\\ fVar5,\\ fVar6\\ <\\ fVar5\\)\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv:62: FUN_000a9640: anchor '^\\s*if\\ \\(fVar3\\ <=\\ \\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,uVar11\\)\\ \\-\\ dVar13\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_7.tsv:133: FUN_000a9640: anchor '^\\s*if\\ \\(fVar3\\ \\-\\ fVar4\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_7.tsv:141: FUN_000a9640: anchor '^\\s*if\\ \\(\\(float\\)\\(\\(double\\)CONCAT44\\(0x43300000,uVar11\\)\\ \\-\\ DOUBLE_001aa250\\)\\ <=\\ fVar3\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_9a.tsv:36: FUN_000a9070: anchor '^\\s*uVar13\\ =\\ 3\\ \\-\\ \\(fVar1\\ <=\\ FLOAT_001aa158\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_9a.tsv:39: FUN_000a9070: anchor '^\\s*uVar13\\ =\\ 3\\ \\-\\ \\(fVar3\\ <=\\ FLOAT_001aa158\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:52: FUN_000a8630: neither dVar1 nor productM03 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:53: FUN_000a8630: neither dVar9 nor productM02 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:54: FUN_000a8630: neither dVar10 nor productM03B present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:4: FUN_000a8630: anchor '^\\s*dVar9\\ =\\ fparam_8\\ \\*\\ dVar38;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:5: FUN_000a8630: anchor '^\\s*dVar1\\ =\\ fparam_8\\ \\*\\ dVar34;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:6: FUN_000a8630: anchor '^\\s*dVar10\\ =\\ fparam_3\\ \\*\\ dVar34;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:40: FUN_000a8630: anchor '^\\s*fVar12\\ =\\ fVar11\\ \\*\\ fVar19\\ \\+\\ fVar18\\ \\*\\ fVar21\\ \\+\\ fVar17\\ \\*\\ fVar22\\ \\+\\ fVar16\\ \\*\\ fVar20;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv:41: FUN_000a8630: anchor '^\\s*if\\ \\(\\(fVar12\\ <\\ FLOAT_001aa198\\)\\ \\|\\|\\ \\(uVar26\\ =\\ 0,\\ FLOAT_001aa19c\\ <\\ fVar12\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv:30: psnRaReleaseUse: anchor '^\\s*uVar2\\ =\\ \\*\\(short\\ \\*\\)\\(param_3\\ \\+\\ 1\\)\\ \\+\\ 1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv:50: psnRaReleaseUse: anchor '^\\s*sVar10\\ =\\ \\*\\(short\\ \\*\\)\\(\\(uVar1\\ \\-\\ 1\\)\\ \\*\\ 4\\ \\+\\ iVar6\\)\\ \\+\\ \\-1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv:51: psnRaReleaseUse: anchor '^\\s*if\\ \\(\\*\\(short\\ \\*\\)\\(iVar11\\ \\+\\ iVar6\\)\\ !=\\ sVar10\\)\\ break;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv:71: psnRaReleaseUse: anchor '^\\s*if\\ \\(\\*\\(short\\ \\*\\)\\(iVar6\\ \\+\\ iVar11\\)\\ !=\\ sVar10\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv:73: psnRaReleaseUse: anchor '^\\s*if\\ \\(\\*\\(short\\ \\*\\)\\(iVar11\\ \\+\\ iVar6\\)\\ !=\\ sVar10\\)\\ break;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_aa.tsv:185: ilAssembleProgram: neither local_78 nor convertedConstant present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gT_B4.tsv:27: ilAssembleProgram: anchor '^\\s*local_78\\ =\\ \\(longlong\\)\\(int\\)local_2240\\[uVar32\\ \\*\\ 4\\ \\+\\ iVar36\\];$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_2.tsv:30: FUN_000e44c4: anchor '^\\s*if\\ \\(\\(\\(\\(param_4\\ \\&\\ 0x80000\\)\\ !=\\ 0\\)\\ \\&\\&\\ \\(fVar2\\ =\\ FLOAT_001aa114,\\ fVar3\\ <=\\ fVar1\\)\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_4.tsv:591: FUN_000f14f8: anchor '^\\s*iVar6\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xb8\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:695: FUN_000f14f8: anchor '^\\s*iVar9\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar8\\ \\+\\ 0x7c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:192: FUN_000f07a8: anchor '^\\s*iVar15\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar14\\ \\+\\ 0x48\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:194: FUN_000f07a8: anchor '^\\s*iVar15\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar14\\ \\+\\ 0x7c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_5.tsv:840: FUN_000f47a8: anchor "^\\s*if\\ \\(\\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_24\\ \\+\\ iVar1\\ \\+\\ \\-4\\)\\ !=\\ '\\\\x01'\\)\\ \\&\\&$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_5.tsv:797: FUN_000f3c30: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_34\\ \\+\\ iVar4\\ \\+\\ \\-4\\)\\ !=\\ '\\\\x01'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1764: FUN_000fd5c8: neither local_100 nor sharedTempIndex present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv:73: FUN_000fd5c8: end anchor '^\\s*uVar46\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x2c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv:79: FUN_000fd5c8: end anchor '^\\s*iVar43\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x2c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv:98: FUN_000fd5c8: anchor '^\\s*uVar46\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x2c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv:59: FUN_000fd5c8: end anchor '^\\s*in_r8\\ =\\ \\(uint\\ \\*\\*\\*\\*\\*\\*\\)\\&local_104;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv:60: FUN_000fd5c8: anchor '^\\s*local_104\\ =\\ \\*\\(uint\\ \\*\\*\\*\\*\\*\\*\\*\\)\\(iVar34\\ \\+\\ 0x10\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv:115: FUN_000fd5c8: end anchor '^\\s*uVar46\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x2c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv:158: FUN_000fd5c8: end anchor '^\\s*local_104\\ =\\ ppppppuVar48;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv:396: FUN_000fd5c8: anchor '^\\s*\\*\\(uint\\ \\*\\*\\*\\*\\*\\*\\*\\)\\(\\(int\\)pvVar16\\ \\+\\ 0x9c\\)\\ =\\ local_104;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_5.tsv:170: FUN_000fd5c8: anchor '^\\s*iVar43\\ =\\ \\(\\&local_104\\)\\[uVar10\\ \\-\\ 0x55\\];$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_5.tsv:171: FUN_000fd5c8: anchor '^\\s*\\(\\&local_104\\)\\[uVar10\\ \\-\\ 0x55\\]\\ =\\ iVar43;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:897: FUN_000fd5c8: anchor '^\\s*CONCAT13\\(\\*\\(undefined1\\ \\*\\)\\(\\(int\\)\\&local_104\\ \\+\\ iVar34\\),\\(int3\\)ppppppuVar48\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:898: FUN_000fd5c8: anchor '^\\s*\\(\\*\\(unsigned\\ short\\ \\*\\)\\(\\(unsigned\\ char\\ \\*\\)\\&\\(local_104\\)\\ \\+\\ 2\\)\\)\\ =\\ CONCAT11\\(\\*\\(undefined1\\ \\*\\)\\(\\(int\\)\\&local_104\\ \\+\\ iVar34\\),\\(char\\)ppppppuVar48\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:992: FUN_000fd5c8: anchor '^\\s*iVar43\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x2c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1018: FUN_000fd5c8: anchor '^\\s*iVar43\\ =\\ local_100;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1021: FUN_000fd5c8: anchor '^\\s*iVar43\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar18\\ \\+\\ 0x38\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1043: FUN_000fd5c8: anchor '^\\s*iVar43\\ =\\ \\(\\&local_104\\)\\[uVar10\\ \\-\\ 0x55\\];$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1141: FUN_000fd5c8: anchor '^\\s*CONCAT13\\(\\*\\(undefined1\\ \\*\\)\\(\\(int\\)\\&local_104\\ \\+\\ iVar34\\),\\(int3\\)ppppppuVar48\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1142: FUN_000fd5c8: anchor '^\\s*\\(\\*\\(unsigned\\ short\\ \\*\\)\\(\\(unsigned\\ char\\ \\*\\)\\&\\(local_104\\)\\ \\+\\ 0\\)\\)\\ =\\ \\(undefined2\\)\\(\\(uint\\)ppppppuVar48\\ >>\\ 0x10\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:1143: FUN_000fd5c8: anchor '^\\s*ppppppuVar48\\ =\\ local_104;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_r14_translate.tsv:361: Program__translateILInstruction: anchor '^\\s*uVar39\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(puVar21\\ \\+\\ 0xb4\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:669: IRInst__canFoldConstantSource: anchor '^\\s*iVar5\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar7\\ \\+\\ 0xf0\\)\\)\\(dVar9,piVar7\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:687: IRInst__canFoldConstantSource: anchor '^\\s*iVar5\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar7\\ \\+\\ 0xf0\\)\\)\\(dVar9,piVar7\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv:692: IRInst__canFoldConstantSource: anchor '^\\s*iVar5\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar7\\ \\+\\ 0xf0\\)\\)\\(dVar9,piVar7\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv:183: FUN_00103d78: anchor '^\\s*if\\ \\(fVar1\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv:184: FUN_00103d78: anchor '^\\s*if\\ \\(\\-fVar1\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv:186: FUN_00103d78: anchor '^\\s*if\\ \\(fVar1\\ <\\ 0\\.0\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv:187: FUN_00103d78: anchor '^\\s*if\\ \\(\\-fVar1\\ <\\ 0\\.0\\)\\ \\{$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv:1148: FUN_0010647c: neither local_34 nor srcSelectWord present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv:1149: FUN_0010647c: neither local_30 nor srcDestSelectWord present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv:7: FUN_0010cb48: anchor '^\\s*\\(piVar10,1,iVar6,\\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_64\\ \\+\\ \\(uVar9\\ \\-\\ 4\\)\\),iVar5,in_r8,$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv:55: FUN_0010cb48: anchor '^\\s*\\(piVar10,1,iVar6,\\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_64\\ \\+\\ \\(uVar9\\ \\-\\ 4\\)\\),iVar5,in_r8,$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv:57: FUN_0010cb48: anchor '^\\s*\\(piVar10,1,iVar6,\\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_64\\ \\+\\ \\(uVar9\\ \\-\\ 4\\)\\),iVar5,in_r8,$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv:65: FUN_0010cb48: anchor '^\\s*\\(piVar10,1,iVar6,\\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_64\\ \\+\\ \\(uVar9\\ \\-\\ 4\\)\\),iVar5,in_r8,$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv:50: FUN_0010c670: anchor '^\\s*\\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar2\\ \\+\\ \\-4\\)\\ =\\ \\*\\(undefined1\\ \\*\\)\\(uVar10\\ \\+\\ iVar8\\ \\+\\ 0x10\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv:53: FUN_0010c670: anchor '^\\s*uVar10\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar2\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv:85: FUN_0010c670: anchor '^\\s*\\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar2\\ \\+\\ \\-4\\)\\ =\\ \\*\\(undefined1\\ \\*\\)\\(uVar10\\ \\+\\ iVar8\\ \\+\\ 0x10\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv:86: FUN_0010c670: anchor '^\\s*uVar10\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar2\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:401: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:402: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:403: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:404: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$@4' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:405: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$@5' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:406: FUN_001102e0: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 8\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xc4\\)\\)\\(\\);$@6' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv:552: FUN_001102e0: anchor '^\\s*\\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_94\\ \\+\\ iVar14\\ \\+\\ \\-4\\)\\ =\\ 0;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_27_trio5.tsv:38: FUN_0010fc88: anchor '^\\s*if\\ \\(iVar5\\ <\\ iVar1\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_24_10fb54.tsv:7: FUN_0010fb54: anchor '^\\s*if\\ \\(iVar4\\ <\\ iVar5\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv:6: FudoPs__vslot69_shouldFlattenIf: anchor '^\\s*if\\ \\(\\-\\(fVar1\\ \\-\\ fVar2\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv:12: FudoPs__vslot69_shouldFlattenIf: anchor '^\\s*if\\ \\(fVar1\\ \\-\\ fVar2\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv:13: FudoPs__vslot69_shouldFlattenIf: anchor '^\\s*if\\ \\(\\-\\(fVar1\\ \\-\\ fVar2\\)\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv:14: FudoPs__vslot69_shouldFlattenIf: anchor '^\\s*if\\ \\(FLOAT_001aa1bc\\ <\\ fVar2\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:288: FUN_00142fdc: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_8c\\ \\+\\ iVar3\\ \\+\\ \\-4\\)\\ !=\\ '\\\\0'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:23: FUN_00141930: neither local_60 nor entryPad1 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:24: FUN_00141930: neither local_5c nor entryPad2 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3131: FUN_00141930: neither local_74 nor entrySources present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3132: FUN_00141930: neither local_64 nor entryComponents present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:59: FUN_00141930: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ \\(uVar7\\ \\-\\ 4\\)\\)\\ !=\\ '\\\\x04'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:66: FUN_00141930: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ \\(uVar7\\ \\-\\ 4\\)\\)\\ !=\\ '\\\\x04'\\)\\ \\{$@2" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:100: FUN_00141930: anchor '^\\s*local_64\\[uVar20\\]\\ =\\ \\(byte\\)uVar21;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv:105: FUN_00141930: anchor '^\\s*local_64\\[uVar20\\]\\ =\\ \\(byte\\)uVar21;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:34: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:36: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:42: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:48: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$@4' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:50: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$@5' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:52: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_64;$@6' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:54: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_74;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:59: FUN_00141930: anchor '^\\s*pbVar13\\ =\\ local_74;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:68: FUN_00141930: anchor '^\\s*pbVar15\\ =\\ local_64;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:71: FUN_00141930: anchor '^\\s*pbVar15\\ =\\ local_64;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:74: FUN_00141930: anchor '^\\s*pbVar15\\ =\\ local_74;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:79: FUN_00141930: anchor '^\\s*pbVar15\\ =\\ local_74;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:84: FUN_00141930: anchor '^\\s*pbVar17\\ =\\ local_74;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:89: FUN_00141930: anchor '^\\s*pbVar17\\ =\\ local_74;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:94: FUN_00141930: anchor '^\\s*pbVar17\\ =\\ local_64;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:99: FUN_00141930: anchor '^\\s*pbVar17\\ =\\ local_64;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:106: FUN_00141930: anchor '^\\s*\\}\\ while\\ \\(local_64\\ !=\\ pbVar18\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:109: FUN_00141930: anchor '^\\s*\\}\\ while\\ \\(local_64\\ !=\\ pbVar18\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:116: FUN_00141930: anchor '^\\s*pbVar18\\ =\\ local_64;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:120: FUN_00141930: anchor '^\\s*pbVar18\\ =\\ local_64;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv:136: FUN_00141930: anchor '^\\s*\\*\\(int\\ \\*\\*\\)\\(local_74\\ \\+\\ uVar21\\ \\*\\ 4\\)\\ =\\ piVar5;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3153: FUN_00141930: anchor '^\\s*uVar7\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ iVar9\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3157: FUN_00141930: anchor '^\\s*local_64\\[uVar21\\]\\ =\\ \\(byte\\)uVar7;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3158: FUN_00141930: anchor '^\\s*uVar7\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ iVar9\\ \\+\\ \\-4\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3162: FUN_00141930: anchor '^\\s*local_64\\[uVar21\\]\\ =\\ \\(byte\\)uVar7;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3172: FUN_00141930: anchor '^\\s*\\*\\(int\\ \\*\\*\\)\\(local_74\\ \\+\\ uVar20\\ \\*\\ 4\\)\\ =\\ piVar10;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3192: FUN_00141930: anchor '^\\s*\\*\\(int\\ \\*\\*\\)\\(local_74\\ \\+\\ uVar20\\ \\*\\ 4\\)\\ =\\ piVar16;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:3203: FUN_00141930: anchor '^\\s*\\*\\(int\\ \\*\\*\\)\\(local_74\\ \\+\\ uVar21\\ \\*\\ 4\\)\\ =\\ piVar16;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:144: FUN_00141930: anchor '^\\s*uVar7\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ iVar9\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:147: FUN_00141930: anchor '^\\s*uVar7\\ =\\ \\(uint\\)\\*\\(byte\\ \\*\\)\\(\\(int\\)local_84\\ \\+\\ iVar9\\ \\+\\ \\-4\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:187: FUN_00141930: anchor '^\\s*local_64\\[uVar20\\]\\ =\\ \\(byte\\)uVar21;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:191: FUN_00141930: anchor '^\\s*local_64\\[uVar20\\]\\ =\\ \\(byte\\)uVar21;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:213: FUN_00141930: anchor '^\\s*local_64\\[uVar21\\]\\ =\\ \\(byte\\)uVar7;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:217: FUN_00141930: anchor '^\\s*local_64\\[uVar21\\]\\ =\\ \\(byte\\)uVar7;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:97: FUN_001411dc: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar3\\ \\+\\ \\-4\\)\\ !=\\ '\\\\x04'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:32: FUN_0013d820: anchor '^\\s*cVar2\\ =\\ \\*\\(char\\ \\*\\)\\(\\(int\\)local_40\\ \\+\\ iVar8\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:9: FUN_0013a38c: anchor '^\\s*\\*\\(char\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar4\\ \\+\\ \\-4\\)\\ =\\ \\(char\\)\\(iVar4\\ \\+\\ 1\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:12: FUN_0013a38c: anchor '^\\s*uVar1\\ =\\ \\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar4\\ \\+\\ \\-3\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:13: FUN_0013a38c: anchor '^\\s*\\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar4\\ \\+\\ \\-3\\)\\ =\\ uVar2;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:16: FUN_0013a38c: anchor '^\\s*uVar2\\ =\\ \\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar7\\ \\+\\ \\-4\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:17: FUN_0013a38c: anchor '^\\s*\\*\\(undefined1\\ \\*\\)\\(\\(int\\)local_44\\ \\+\\ iVar7\\ \\+\\ \\-4\\)\\ =\\ uVar1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2390: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar14\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2391: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar14\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2395: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar21\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar8\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2399: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar22\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2400: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar22\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv:2401: Inst__collapseAlgebraic_00155a60: anchor '^\\s*iVar22\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:143: FUN_001541f0: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x60\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:144: FUN_001541f0: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x60\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:145: FUN_001541f0: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x60\\)\\)\\(\\);$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:138: FUN_001524b8: anchor '^\\s*iVar5\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar10\\ \\+\\ 0x60\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:139: FUN_001524b8: anchor '^\\s*iVar5\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar10\\ \\+\\ 0x60\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:126: FUN_00151a74: anchor '^\\s*iVar2\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x60\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:127: FUN_00151a74: anchor '^\\s*iVar2\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x60\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:128: FUN_00151a74: anchor '^\\s*iVar2\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar10\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:120: FUN_00151370: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar10\\ \\+\\ 0x60\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:121: FUN_00151370: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar10\\ \\+\\ 0x60\\)\\)\\(\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv:122: FUN_00151370: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar11\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:348: FUN_001486e8: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_48\\ \\+\\ iVar3\\ \\+\\ \\-4\\)\\ ==\\ '\\\\x04'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv:343: FUN_0014846c: anchor "^\\s*if\\ \\(\\*\\(char\\ \\*\\)\\(\\(int\\)local_48\\ \\+\\ iVar3\\ \\+\\ \\-4\\)\\ ==\\ '\\\\x04'\\)\\ \\{$" not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:31: Scheduler__buildDependencyGraph: anchor '^\\s*iVar7\\ =\\ \\*\\(int\\ \\*\\)\\(\\*(?:param_1|scheduler)\\ \\+\\ 0x3c4\\)\\ \\+\\ 1;$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:35: Scheduler__buildDependencyGraph: anchor '^\\s*\\(iVar7\\ =\\ FUN_00126760\\((?:piVar14|inst)\\[0x26\\]\\),\\ iVar7\\ !=\\ 0\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:36: Scheduler__buildDependencyGraph: anchor '^\\s*\\(iVar7\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*(?:piVar14|inst)\\ \\+\\ 0x50\\)\\)\\((?:piVar14|inst)\\),\\ iVar7\\ ==\\ 0\\)\\ \\&\\&$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:37: Scheduler__buildDependencyGraph: anchor '^\\s*\\(iVar7\\ =\\ FUN_000e07dc\\(\\*(?:param_1|scheduler),0x25\\),\\ iVar7\\ ==\\ 0\\)\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:263: Scheduler__buildDependencyGraph: anchor '^\\s*iVar12\\ =\\ 0;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv:270: Scheduler__buildDependencyGraph: anchor '^\\s*iVar23\\ =\\ 0;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044b.tsv:2: Scheduler__packDotProductCandidates: anchor '^\\s*if\\ \\(iVar6\\ ==\\ 0\\)\\ goto\\ LAB_issue76_skip_169b70;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044.tsv:448: Scheduler__computeNodePriorities: anchor '^\\s*/\\*\\ issue\\ \\#76:\\ same\\ shared\\-array\\ gap\\ as\\ elsewhere\\ in\\ this\\ function\\ \\-\\ \\*piVar4\\ \\(the$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044.tsv:449: Scheduler__computeNodePriorities: anchor '^\\s*if\\ \\(\\*piVar4\\ ==\\ 0\\)\\ goto\\ LAB_issue76_skip_1670fc_inner;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv:878: FUN_0015ea3c: neither iVar3 nor checkResult2 in the segment
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv:888: FUN_0015ea3c: neither iVar3 nor isMovResult in the segment
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv:143: FUN_0015e494: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar9\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv:10: pass_sched_preprocess_and_schedule_inst: anchor '^\\s*iVar4\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*(?:param_1|scheduler)\\ \\+\\ 0x30c\\)\\ \\+\\ 0x13c\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv:43: pass_sched_preprocess_and_schedule_inst: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar13\\ \\+\\ 0x50\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv:52: pass_sched_preprocess_and_schedule_inst: anchor '^\\s*iVar8\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*(?:param_1|scheduler)\\ \\+\\ 0x30c\\)\\ \\+\\ 0x138\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv:65: pass_sched_preprocess_and_schedule_inst: anchor '^\\s*iVar9\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*(?:param_1|scheduler)\\ \\+\\ 0x30c\\)\\ \\+\\ 0x140\\)\\)\\(\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_E1.tsv:271: Scheduler__scheduleBlock: anchor '^\\s*if\\ \\(\\(\\*piVar3\\ !=\\ 0\\)\\ \\&\\&\\ \\(\\*\\(int\\ \\*\\)\\(\\*piVar3\\ \\+\\ 0x34\\)\\ ==\\ 0\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_8.tsv:37: ValueKey__mixLiteralSources: anchor '^\\s*iVar14\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 0x238\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xf0\\)\\)$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_8.tsv:41: ValueKey__mixLiteralSources: anchor '^\\s*iVar6\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*\\*\\(int\\ \\*\\*\\)\\(\\*\\(int\\ \\*\\)\\(param_1\\ \\+\\ 0x238\\)\\ \\+\\ 0x30c\\)\\ \\+\\ 0xf0\\)\\)$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv:99: FUN_00178e90: anchor '^\\s*if\\ \\(\\-fVar3\\ <\\ 0\\.0\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:1: ValueKey__simplifyModifiersAndAddressing: neither aiStack_94 nor constVecOrInsts present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:2: ValueKey__simplifyModifiersAndAddressing: neither local_98 nor constVecLane0 present
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:77: ValueKey__simplifyModifiersAndAddressing: anchor '^\\s*iVar10\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar24\\ \\+\\ 0x154\\)\\)\\(piVar24,uVar22,\\&local_98,\\&local_9c\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:78: ValueKey__simplifyModifiersAndAddressing: anchor '^\\s*iVar10\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar24\\ \\+\\ 0x154\\)\\)\\(piVar24,uVar22,\\&local_98,\\&local_9c\\);$@2' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:79: ValueKey__simplifyModifiersAndAddressing: anchor '^\\s*iVar10\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar24\\ \\+\\ 0x154\\)\\)\\(piVar24,uVar22,\\&local_98,\\&local_9c\\);$@3' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv:107: ValueKey__simplifyModifiersAndAddressing: anchor '^\\s*piVar24\\ =\\ aiStack_94\\ \\+\\ iVar19\\ \\+\\ \\-1;$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv:117: FUN_0017d6ac: anchor '^\\s*fVar10\\ =\\ GH_U2F\\(0x7fff0000U\\);$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv:118: FUN_0017d6ac: anchor '^\\s*if\\ \\(\\(GH_F2U\\(fVar10\\)\\ ==\\ 0x7fff0000U\\)\\)\\ \\{$' not found
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gW_1.tsv:2200: R300SchedModel__vslot28: anchor '^\\s*iVar10\\ =\\ \\(\\*\\*\\(code\\ \\*\\*\\)\\(\\*piVar4\\ \\+\\ 0x5c\\)\\)\\(\\);$' not found
+0 renames pending, 104776 already applied, 263 errors
