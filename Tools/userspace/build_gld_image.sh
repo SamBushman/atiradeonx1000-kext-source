@@ -35,4 +35,4 @@ sed -i 's#^gcc -arch ppc -bundle#gcc -B/usr/local/opt/ld64/bin/ -arch ppc -bundl
 tar czf "$EV/gld_link.tgz" -C "$EV" gld_link && scp -q "$EV/gld_link.tgz" $H:rung3/gld_$SHA.tgz || exit 2
 ssh $H "cd rung3 && rm -rf gld_$SHA && mkdir gld_$SHA && cd gld_$SHA && tar xzf ../gld_$SHA.tgz && cd gld_link && (PATH=/usr/local/opt/ld64/bin:\$PATH sh build.sh ATIRadeonX1000GLDriver_renamed > ../build.log 2>&1; echo \$? > ../build.rc) </dev/null"
 ssh $H "cd rung3/gld_$SHA && cat build.rc && grep -c 'COMPILE FAIL' build.log; grep -v 'COMPILE FAIL' build.log | head -20; ls -l gld_link/ATIRadeonX1000GLDriver_renamed"
-[ "$(ssh $H cat rung3/gld_$SHA/build.rc)" = 0 ] && ssh $H "test -s rung3/gld_$SHA/gld_link/ATIRadeonX1000GLDriver_renamed" && echo "BUILT $SHA: ~/rung3/gld_$SHA/gld_link/ATIRadeonX1000GLDriver_renamed"
+[ "$(ssh $H cat rung3/gld_$SHA/build.rc)" = 0 ] && ssh $H "test -s rung3/gld_$SHA/gld_link/ATIRadeonX1000GLDriver_renamed" && echo "BUILT $SHA: ~/rung3/gld_$SHA/gld_link/ATIRadeonX1000GLDriver_renamed" && { sh "$(dirname "$0")/codegen_gate.sh" $H rung3/gld_$SHA/gld_link/ATIRadeonX1000GLDriver_renamed || echo "WARNING: code-model gate failed (#315)"; }
