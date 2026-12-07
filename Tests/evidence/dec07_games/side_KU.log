@@ -1,0 +1,16 @@
+10:08 start SIDE=KU IMG=2593a8cd
+10:19 ut2004 done
+10:38 doom3 done
+KU_high run1: Run Time Demo box r=95 after 2 click(s)
+KU_high run1: Average frame rate=87.49fps
+KU_high run2: Run Time Demo box r=95 after 2 click(s)
+KU_high run2: Average frame rate=92.39fps
+KU_high run3: Run Time Demo box r=95 after 1 click(s)
+KU_high run3: Average frame rate=91.92fps
+KU_low run1: Run Time Demo box r=95 after 2 click(s)
+KU_low run1: Average frame rate=123.04fps
+KU_low run2: Run Time Demo box r=95 after 1 click(s)
+KU_low run2: Average frame rate=121.80fps
+KU_low run3: Run Time Demo box r=255 after 5 click(s)
+KU_low run3: NO Timedemo.txt after 600s
+11:00 halo done; ALL DONE SIDE=KU

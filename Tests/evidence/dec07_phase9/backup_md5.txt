@@ -1,0 +1,5 @@
+9c7a9fff5ee767ed5280e58d55df92cd ATIRadeonX1000.stock
+ff578025aa553af79d2b6a03f21878d7 Extensions.kextcache
+492e7401cc0aa168bc01327b7fcab9d2 Extensions.mkext
+ff7b7a23a6f3c85806558c80b645bf43 Info.plist.stock
+79a135ea8413a022a31c9442522cc126 kernelcache.86C01707

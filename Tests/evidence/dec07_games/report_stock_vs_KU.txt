@@ -1,0 +1,37 @@
+# UT2004 stock vs KU (Dec 7)
+== DM-Antalus_high  (stock n=3, KU n=3)
+   avg    stock     73.19  KU     72.74  delta   -0.6%  tol  5.0%  noise  0.2%  OK
+   min    stock     20.35  KU     20.37  delta   +0.1%  tol  6.2%  noise  2.1%  OK
+   p90    stock     15.27  KU     15.34  delta   -0.5%  tol  5.0%  noise  0.2%  OK
+   stall  stock     69.75  KU     65.52  delta   +6.1%  tol 15.5%  noise  5.2%  NOISY
+   avg-fps cross-check (csv vs game line): worst 0.3%
+== DM-Antalus_low  (stock n=3, KU n=3)
+   avg    stock     87.43  KU     86.51  delta   -1.0%  tol  5.0%  noise  0.1%  OK
+   min    stock     27.09  KU     26.91  delta   -0.7%  tol  5.0%  noise  1.2%  OK
+   p90    stock     12.93  KU     13.06  delta   -1.0%  tol  5.0%  noise  0.2%  OK
+   stall  stock     63.67  KU     63.21  delta   +0.7%  tol  5.0%  noise  0.8%  OK
+   avg-fps cross-check (csv vs game line): worst 0.3%
+== ONS-Torlan_high  (stock n=3, KU n=3)
+   avg    stock     65.74  KU     65.16  delta   -0.9%  tol  5.0%  noise  0.1%  OK
+   min    stock      7.95  KU      7.56  delta   -4.9%  tol 39.4%  noise 13.1%  NOISY
+   p90    stock     17.02  KU     17.18  delta   -1.0%  tol  5.0%  noise  0.2%  OK
+   stall  stock    127.34  KU    135.66  delta   -6.5%  tol 42.6%  noise 14.2%  NOISY
+   avg-fps cross-check (csv vs game line): worst 0.3%
+== ONS-Torlan_low  (stock n=3, KU n=3)
+   avg    stock     68.72  KU     68.22  delta   -0.7%  tol  5.0%  noise  0.0%  OK
+   min    stock      9.25  KU      9.27  delta   +0.3%  tol  5.0%  noise  1.0%  OK
+   p90    stock     15.94  KU     16.06  delta   -0.7%  tol  5.0%  noise  0.0%  OK
+   stall  stock    108.16  KU    107.89  delta   +0.3%  tol  5.0%  noise  1.0%  OK
+   avg-fps cross-check (csv vs game line): worst 0.2%
+REGRESSIONS: 0
+
+# Doom 3 stock vs KU (Dec 7)
+== 1024x768_high_demo1  (stock n=3, KU n=3)
+   fps  stock   33.97  KU   33.50  delta   -1.4%  tol  5.0%  noise  0.2%  OK
+== 1024x768_low_demo1  (stock n=3, KU n=3)
+   fps  stock   34.20  KU   33.67  delta   -1.6%  tol  5.0%  noise  0.3%  OK
+== 1920x1080_high_demo1  (stock n=3, KU n=3)
+   fps  stock   31.27  KU   31.00  delta   -0.9%  tol  5.0%  noise  1.0%  OK
+== 1920x1080_low_demo1  (stock n=3, KU n=3)
+   fps  stock   31.60  KU   31.50  delta   -0.3%  tol  5.0%  noise  0.3%  OK
+REGRESSIONS: 0
