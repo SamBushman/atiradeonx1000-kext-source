@@ -129,7 +129,8 @@ if want devtools; then
             *)  if grep -q -e '-dynamiclib' "$f"; then
                     fw=$(fw_for "$f" | tr "\n" " ")
                     if $CC -arch ppc -dynamiclib -I. -o "$b.dylib" "$f" $fw -framework IOKit -framework CoreFoundation >> "$ERR" 2>&1 \
-                       || $CC -arch ppc -dynamiclib -I. -o "$b.dylib" "$f" $fw -undefined suppress -flat_namespace >> "$ERR" 2>&1; then report "$key" ok; else report "$key" fail; fi
+                       || $CC -arch ppc -dynamiclib -I. -o "$b.dylib" "$f" $fw -undefined suppress -flat_namespace >> "$ERR" 2>&1 \
+                       || $CC -arch ppc -std=gnu99 -dynamiclib -I. -o "$b.dylib" "$f" $fw -lpthread >> "$ERR" 2>&1; then report "$key" ok; else report "$key" fail; fi
                 else
                     if try "$f" "$b"; then report "$key" ok; else report "$key" fail; fi
                 fi;;
