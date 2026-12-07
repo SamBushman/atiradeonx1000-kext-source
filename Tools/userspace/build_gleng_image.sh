@@ -8,6 +8,9 @@
 # Same optimisation/code model as the GLDriver image: -O2 -mtune=970, -mdynamic-no-pic (stock addresses its globals directly).
 H=${1:-G5}; EV=${2:-$HOME/g5logs/gleng-corpus/link}; SHA=${IMG_TAG:-$(git rev-parse --short HEAD)} || exit 2
 export LINK_OPT=${LINK_OPT:--O2 -mtune=970} LINK_PIC=${LINK_PIC:--mdynamic-no-pic}
+# #314: the display-list COMPILE path (part_005 = _gleAddListItem/_glBegin_Comp/_glEnd_Comp, part_006 = _gleEndList/_gleOptimizeDisplayList/_EstablishVertexFormat, part_032 = _glVertex*_Comp) is 14-15 % slower than stock with plain -O2;
+# these three parts are compiled with -fno-tree-pre -fno-tree-dominator-opts (compile_100tri 56.5 -> 49.6 us, stock 48.9; stable (+-0.5 us) under 5 placement perturbations of the earlier parts, Tests/evidence/gleng_display_list_314.md). Override: LINK_OPT_ALT_FILES= (empty = none).
+export LINK_OPT_ALT_FILES=${LINK_OPT_ALT_FILES-part_005 part_006 part_032} LINK_OPT_ALT=${LINK_OPT_ALT:--O2 -fno-tree-pre -fno-tree-dominator-opts -mtune=970}
 STOCK=${STOCK_GLENGINE:-$HOME/Documents/ATI-X1900-Decomp/tiger-hd-pull/GLEngine.bundle.bin}
 GDATA=${GLENGINE_GHIDRA_DATA:-$EV/gleng_data.tsv}
 if [ ! -f "$GDATA" ]; then
