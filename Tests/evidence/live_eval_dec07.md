@@ -42,3 +42,6 @@ Evidence: `Tests/evidence/dec07_soak_KUG/` (redirect log 733 KB kept in ~/g5logs
 * KU (same boot, kext_build_9e87623c hot-swapped at 0x6a312000 + unstick, WindowServer restarted with GA + GLDriver gld_2593a8cd + GLEngine_rebuilt, proven in the redirect log): 82.9 / 82.9 / 27.8 / 99.3 %, every after-shot 0.0 %.
 * panic.log 243419 bytes unchanged, display 1920x1080, WindowServer alive. Identical to boot and to Dec 2 / Dec 6. **PASS.**
 Files: `Tests/evidence/dec07_phase8/` (screenshots in ~/g5logs/final_eval/dec07/phase8).
+
+## Phase 7 - harness recheck on a fresh stock boot (Dec 7 07:50 PST)
+After the Phase 5/8 hot-swaps and reboots: `compare_to_baseline.sh` IDENTICAL (stock_4.1.9_g5_tiger.txt) and `DEEP=1` IDENTICAL (stock_4.1.9_g5_tiger_deep.txt); Tiger HD `diskutil verifyVolume /` OK; Test HD `fsck_hfs -n -f /dev/rdisk2s3` OK; kextstat 0x541000, installed md5 9c7a9fff, panic.log 243419 bytes unchanged. **PASS.** Evidence `~/g5logs/final_eval/dec07/phase7/`.
