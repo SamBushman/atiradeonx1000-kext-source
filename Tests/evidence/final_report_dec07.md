@@ -15,7 +15,7 @@ Per `Tests/full_evaluation_runbook.md` "Report". Details, numbers and evidence p
 | 3 perf: GL userspace, 2D, Godot | ref | - | carried over | pass | tricount 1.005 / 0.977 / 0.962 / 0.957, compile_100tri 0.987, 9 improved; one bistable row classified; 2D 0 DIFFERENT |
 | 4 consumers (sweep 9 apps, VLC, QuickTime, DVD, display sleep x3) | pass | - | carried over | pass | QuickTime 181 vs 31 rows = documented hot-swap artifact; Srb2mac / Quartz Composer loaded no GL driver on KU (not established whether they use GL on stock) |
 | 5 soak 4 h | Dec 4 | - | Dec 4 | pass (842 rounds, 14415 s, 0 STEP-DIFF/TRANSIENT) | watchdog all ok, panic.log unchanged |
-| 7 baseline recheck (3x, incl. after Phase 9) | IDENTICAL normal + deep, volumes OK | | | | machine ends on stock, md5 9c7a9fff, 0x541000, panic.log 243419 |
+| 7 baseline recheck (2x: 07:50 and after Phase 9) | IDENTICAL normal + deep, volumes OK | | | | machine ends on stock, md5 9c7a9fff, 0x541000, panic.log 243419 |
 | 8 Expose / Dashboard | 82.9 / 82.9 / 27.8 / 99.3 %, after-shots 0.0 | - | carried over | identical | pass |
 | 9 games (UT2004, Doom 3, Halo) | ref | all within 2.3 % of stock | carried over (Dec 5, <= 1.7 %) | all within 1.6 % | pass; see flagged rows below |
 | 9 perf_dvd_idct (us 1/4/12 mb) | 4.29-4.41 / 5.01-5.07 / 12.03 | - | rebuilt 4.29-4.32 / 5.01-5.04 / 12.03 | | equal |
