@@ -1,0 +1,52 @@
+==== lighting move light: stock 2.710 us/draw, rebuilt 2.921 (+7.8%)
+  lib GLDriver                           stock 1.724 rebuilt 1.878 us/draw (+0.155)
+  lib GLEngine                           stock 0.539 rebuilt 0.520 us/draw (-0.019)
+  lib IOKit                              stock 0.000 rebuilt 0.000 us/draw (+0.000)
+  lib [libSystem.B.dylib]                stock 0.000 rebuilt 0.000 us/draw (+0.000)
+  lib com.apple.ATIRadeonX1000           stock 0.024 rebuilt 0.023 us/draw (-0.001)
+  lib libGL.dylib                        stock 0.030 rebuilt 0.029 us/draw (-0.001)
+  lib libSystem.B.dylib                  stock 0.046 rebuilt 0.044 us/draw (-0.002)
+  lib mach_kernel                        stock 0.019 rebuilt 0.015 us/draw (-0.004)
+  lib pcd                                stock 0.054 rebuilt 0.055 us/draw (+0.001)
+  lib unreadable                         stock 0.244 rebuilt 0.318 us/draw (+0.074)
+  top per-function deltas (us/draw): stock rebuilt delta
+   gldInitDispatch(lump)                      0.222 0.000 -0.222
+   gld_reserveDrawSpace                       0.000 0.161 +0.161
+   gldGetQueryInfo(lump)                      0.141 0.000 -0.141
+   gldEmitProgramConstants                    0.000 0.140 +0.140
+   0x11c8c44 [756B](lump)                     0.103 0.000 -0.103
+   gldUpdateDispatch                          0.000 0.093 +0.093
+   gldUpdateDispatch(lump)                    0.092 0.000 -0.092
+   ffvpBuildLightKey                          0.000 0.085 +0.085
+   0x1191bec [1.3KB](lump)                    0.068 0.000 -0.068
+   gld_validateStreamState                    0.000 0.064 +0.064
+   ffvpValidateProgram                        0.000 0.064 +0.064
+   gldLookupProgramVariant                    0.000 0.061 +0.061
+   0x11e2c2c [724B](lump)                     0.057 0.000 -0.057
+   gld_ensureRingSpace                        0.000 0.055 +0.055
+==== matrix change + draw: stock 1.806 us/draw, rebuilt 1.967 (+8.9%)
+  lib GLDriver                           stock 0.695 rebuilt 0.873 us/draw (+0.178)
+  lib GLEngine                           stock 0.544 rebuilt 0.494 us/draw (-0.050)
+  lib IOKit                              stock 0.000 rebuilt 0.000 us/draw (+0.000)
+  lib [libSystem.B.dylib]                stock 0.000 rebuilt 0.000 us/draw (+0.000)
+  lib com.apple.ATIRadeonX1000           stock 0.038 rebuilt 0.039 us/draw (+0.001)
+  lib libGL.dylib                        stock 0.067 rebuilt 0.067 us/draw (+0.000)
+  lib libSystem.B.dylib                  stock 0.088 rebuilt 0.090 us/draw (+0.002)
+  lib mach_kernel                        stock 0.040 rebuilt 0.047 us/draw (+0.007)
+  lib pcd                                stock 0.061 rebuilt 0.055 us/draw (-0.006)
+  lib unreadable                         stock 0.253 rebuilt 0.275 us/draw (+0.023)
+  top per-function deltas (us/draw): stock rebuilt delta
+   gldInitDispatch(lump)                      0.188 0.000 -0.188
+   gld_reserveDrawSpace                       0.000 0.157 +0.157
+   gldGetQueryInfo(lump)                      0.098 0.000 -0.098
+   gldUpdateDispatch(lump)                    0.094 0.000 -0.094
+   gldUpdateDispatch                          0.000 0.081 +0.081
+   gld_drawArraysDirect                       0.000 0.075 +0.075
+   0x11c8c44 [756B](lump)                     0.058 0.000 -0.058
+   gldEmitProgramConstants                    0.000 0.049 +0.049
+   gldValidateViewport                        0.045 0.000 -0.045
+   ffvpValidateProgram                        0.000 0.043 +0.043
+   gld_updateInverseMatrix                    0.000 0.043 +0.043
+   gldValidateState                           0.000 0.041 +0.041
+   gld_validateDirtyState                     0.040 0.077 +0.037
+   fpVariantCacheLookup                       0.000 0.035 +0.035

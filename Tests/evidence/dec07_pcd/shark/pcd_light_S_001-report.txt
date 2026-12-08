@@ -1,0 +1,230 @@
+
+================================================================================
+Session
+================================================================================
+Authored by: System Administrator on 2026-12-07 16:39:14 -0800 (started 2026-12-07 16:38:39 -0800)
+Version: Shark 4.5.0 (Session v0.2.2)
+Host: sam-bushmans-power-mac-g5.local
+Operating System: Mac OS X 10.4.11 (8S165)
+Machine Class: PowerMac11,2
+Memory: 16384 MB
+Processor: 4 x 2500/1250 MHz PPC 970MP v1.1
+Memory Controller: Kodiak v2
+IO Controller: Shasta
+CHUD.framework: v4.5.0
+CHUDProf.kext: v156
+CHUDUtils.kext: v156
+
+================================================================================
+Sampling Configuration
+================================================================================
+Timed Samples & Counters
+-Sampling begins immediately.
+-A sample is taken every 1ms.
+
+
+================================================================================
+Module: SharkProfileAnalysis
+================================================================================
+REPORT:
+
+
+================================================================================
+Active Process Summary
+================================================================================
+Process [PID]                     % Total
+-----------------------------------------
+pcd [26358]                        100.0%
+-----------------------------------------
+Total                              100.0%
+
+Process [PID]                     # Total
+-----------------------------------------
+pcd [26358]                         34333
+-----------------------------------------
+Total                               34333
+
+===============================================================================================
+  pcd [26358]
+    % Total                               Symbol                  Library      Address   Length
+-----------------------------------------------------------------------------------------------
+      10.9%                    0x11e51ac [4.2KB]   ATIRadeonX1000GLDriver    0x11e51ac   0x10d4
+       8.4%                    0x11efac0 [7.6KB]   ATIRadeonX1000GLDriver    0x11efac0   0x1e38
+       8.2%                      gldInitDispatch   ATIRadeonX1000GLDriver    0x1168ce0   0x88c0
+       5.2%                      gldGetQueryInfo   ATIRadeonX1000GLDriver    0x11715a0   0x62f0
+       4.0%     gleDrawArraysOrElements_IMM_Exec                 GLEngine    0x105589c    0x400
+       3.8%                     0x11c8c44 [756B]   ATIRadeonX1000GLDriver    0x11c8c44    0x2f4
+       3.4%                    gldUpdateDispatch   ATIRadeonX1000GLDriver    0x1168290    0xa50
+       3.3%                    0x11e1e00 [2.2KB]   ATIRadeonX1000GLDriver    0x11e1e00    0x8f4
+       3.1%                 gleVectorNormalizeNO                 GLEngine    0x100f6c0     0xcc
+       2.8%         gleDrawArraysOrElements_Core                 GLEngine    0x1056c78    0x214
+       2.5%               0x2854a64 [unreadable]                             0x2854a64      0x4
+       2.5%                    0x1191bec [1.3KB]   ATIRadeonX1000GLDriver    0x1191bec    0x504
+       2.2%                     0x11e50b0 [128B]   ATIRadeonX1000GLDriver    0x11e50b0     0x80
+       2.1%            gleRenderPrimitiveTCLFunc                 GLEngine    0x1026d50     0xe8
+       2.1%             gleFlushPrimitiveTCLFunc                 GLEngine    0x105e198    0x348
+       2.1%                     0x11e2c2c [724B]   ATIRadeonX1000GLDriver    0x11e2c2c    0x2d4
+       1.8%               gleUpdateLightPosition                 GLEngine    0x100f4a4    0x21c
+       1.8%                     0x11e4dcc [736B]   ATIRadeonX1000GLDriver    0x11e4dcc    0x2e0
+       1.8%                     0x11d6468 [980B]   ATIRadeonX1000GLDriver    0x11d6468    0x3d4
+       1.6%                    0x11980c0 [3.0KB]   ATIRadeonX1000GLDriver    0x11980c0    0xbf8
+       1.6%                                 main                      pcd       0x2c10   0x2650
+       1.6%               0x2854a74 [unreadable]                             0x2854a74      0x4
+       1.6%                               memcmp        libSystem.B.dylib   0x901311a0    0x118
+       1.5%                    0x11c97b0 [1.2KB]   ATIRadeonX1000GLDriver    0x11c97b0    0x4c0
+       1.4%                       glLightfv_Exec                 GLEngine    0x1039658    0x5dc
+       1.2%                     0x11d6094 [976B]   ATIRadeonX1000GLDriver    0x11d6094    0x3d0
+       1.2%                    0x12039a0 [1.2KB]   ATIRadeonX1000GLDriver    0x12039a0    0x4cc
+       1.0%               0x2854a60 [unreadable]                             0x2854a60      0x4
+       1.0%               0x2854a94 [unreadable]                             0x2854a94      0x4
+       0.7%                     0x1192544 [464B]   ATIRadeonX1000GLDriver    0x1192544    0x1d0
+       0.7%                     0x1192e30 [240B]   ATIRadeonX1000GLDriver    0x1192e30     0xf0
+       0.7%               glePopAndCopyMaterials                 GLEngine    0x10421b0     0x98
+       0.7%             gleBeginPrimitiveTCLFunc                 GLEngine    0x1025120     0xa8
+       0.6%               0x2854a84 [unreadable]                             0x2854a84      0x4
+       0.6%              glDrawElements_IMM_Exec                 GLEngine    0x10b099c     0x88
+       0.6%                            glLightfv              libGL.dylib   0x92f28260     0x8c
+       0.6%                    0x1193100 [1.3KB]   ATIRadeonX1000GLDriver    0x1193100    0x510
+       0.5%                       glDrawElements              libGL.dylib   0x92f2c638     0x94
+       0.5%               0x2854a44 [unreadable]                             0x2854a44      0x4
+       0.5%               0x2854aa4 [unreadable]                             0x2854aa4      0x4
+       0.5%               0x2854a54 [unreadable]                             0x2854a54      0x4
+       0.5%                     0x11ab370 [656B]   ATIRadeonX1000GLDriver    0x11ab370    0x290
+       0.4%              gleUpdateLightModelFunc                 GLEngine    0x100f824     0xd0
+       0.4%                    0x11fc580 [2.4KB]   ATIRadeonX1000GLDriver    0x11fc580    0x994
+       0.4%                     0x11d6954 [532B]   ATIRadeonX1000GLDriver    0x11d6954    0x214
+       0.3% ATIR500GLContext::process_command_buffer(VendorCommandDescriptor*) com.apple.ATIRadeonX1000     0x56d820   0x5db0
+       0.3%                      0x12e922c [76B]   ATIRadeonX1000GLDriver    0x12e922c     0x4c
+       0.3%               0x2854a70 [unreadable]                             0x2854a70      0x4
+       0.3%             dyld_stub_glDrawElements                      pcd       0x5c20     0x20
+       0.2%                     0x1193614 [344B]   ATIRadeonX1000GLDriver    0x1193614    0x158
+       0.2%                  0x11e26f4 [unknown]   ATIRadeonX1000GLDriver    0x11e26f4      0x1
+       0.2% ATIR500GLContext::submit_context_buffer() com.apple.ATIRadeonX1000     0x56c8b0    0x360
+       0.2% IOATIR500GLContext::clientMemoryForType(unsigned long, unsigned long*, IOMemoryDescriptor**) com.apple.ATIRadeonX1000     0x54c160    0xeb0
+       0.2%                   gleUpdateLightFast                 GLEngine    0x100f78c     0x98
+       0.2%                             shandler              mach_kernel      0xabc20    0x41c
+       0.2%                     mulckPatch_eieio              mach_kernel      0xa4b24     0xdc
+       0.1%               0x2854a80 [unreadable]                             0x2854a80      0x4
+       0.1%                        mach_msg_trap        libSystem.B.dylib   0x9000af40     0x24
+       0.1%               0x2854ac0 [unreadable]                             0x2854ac0      0x4
+       0.1%                     dyld_stub_memcmp   ATIRadeonX1000GLDriver    0x12e9e20     0x20
+       0.1%                      0x12e927c [80B]   ATIRadeonX1000GLDriver    0x12e927c     0x50
+       0.1% ATIRadeonX1000::submit_buffer(unsigned long*, unsigned long, unsigned long) com.apple.ATIRadeonX1000     0x562980    0x360
+       0.1%                          _mutex_lock              mach_kernel      0xa43a0     0x34
+       0.1%               0x2854a90 [unreadable]                             0x2854a90      0x4
+       0.1%                  0x11e2f00 [unknown]   ATIRadeonX1000GLDriver    0x11e2f00      0x1
+       0.1% ATIR500GLContext::write_kernel_context_buffer_regs(unsigned long*, unsigned long, unsigned long, unsigned long) com.apple.ATIRadeonX1000     0x56a8e0    0x9c0
+       0.1%                     0x1192f44 [440B]   ATIRadeonX1000GLDriver    0x1192f44    0x1b8
+       0.1%               0x2854a50 [unreadable]                             0x2854a50      0x4
+       0.1%                  dyld_stub_glLightfv                      pcd       0x59a0     0x20
+       0.1%                    0x11962f4 [3.0KB]   ATIRadeonX1000GLDriver    0x11962f4    0xbf8
+       0.1% OSSet::getNextObjectForIterator(void*, OSObject**) const              mach_kernel     0x304640     0x78
+       0.1%               0x2854aa0 [unreadable]                             0x2854aa0      0x4
+       0.1%                     OSCompareAndSwap              mach_kernel      0xa4060     0x1c
+       0.0%                       ipc_kmsg_alloc              mach_kernel      0x1a24c    0x10c
+       0.0%                   _enable_preemption              mach_kernel      0xa4ca0     0xc0
+       0.0%                     0x11c8900 [832B]   ATIRadeonX1000GLDriver    0x11c8900    0x340
+       0.0%              mach_msg_overwrite_trap              mach_kernel      0x22820   0x1110
+       0.0%               0x2854ab4 [unreadable]                             0x2854ab4      0x4
+       0.0%               0x2854a40 [unreadable]                             0x2854a40      0x4
+       0.0%   ATIRadeonX1000::submit_ring_data() com.apple.ATIRadeonX1000     0x561030    0x1b0
+       0.0%                   mig_get_reply_port        libSystem.B.dylib   0x9000adb8     0xa8
+       0.0%                     ipc_right_copyin              mach_kernel      0x20930    0x3c0
+       0.0%                      mlckPatch_isync              mach_kernel      0xa43d4    0x2ec
+       0.0% OSCollectionIterator::initWithCollection(OSCollection const*)              mach_kernel     0x2fdf70     0x84
+       0.0%               ipc_right_copyin_check              mach_kernel      0x20854     0xdc
+       0.0% IOATIR500GLContext::init_command_buffer_header(VendorCommandBufferHeader*, unsigned long, unsigned long) com.apple.ATIRadeonX1000     0x549440     0x50
+       0.0% OSObject::taggedRetain(void const*) const              mach_kernel     0x2fbcfc     0x94
+       0.0% IOMemoryDescriptor::makeMapping(IOMemoryDescriptor*, task*, unsigned, unsigned long, unsigned long, unsigned long)              mach_kernel     0x2da074    0x398
+       0.0% ATIR500GLContext::clientMemoryForType(unsigned long, unsigned long*, IOMemoryDescriptor**) com.apple.ATIRadeonX1000     0x569000     0xa0
+       0.0%            ml_set_interrupts_enabled              mach_kernel      0xaf280     0x80
+       0.0%                  memcpy_nop_if_32bit              mach_kernel      0xacbf8    0x618
+       0.0% _IOMemoryMap::copyCompatible(IOMemoryDescriptor*, task*, unsigned, unsigned long, unsigned long, unsigned long)              mach_kernel     0x2d9a48    0x160
+       0.0%                                zfree              mach_kernel      0x40424    0x150
+       0.0%                   ipc_kobject_server              mach_kernel      0x290f0    0x2f0
+       0.0% IOMemoryDescriptor::map(task*, unsigned, unsigned long, unsigned long, unsigned long)              mach_kernel     0x2d9e28     0x78
+       0.0%                io_connect_map_memory                    IOKit   0x90af3028    0x1c8
+       0.0%                hwcsatomicPatch_isync              mach_kernel      0xa407c     0x24
+       0.0%         dyld_stub_mig_get_reply_port                    IOKit   0x90b4b1e0     0x20
+       0.0% OSMetaClass::instanceConstructed() const              mach_kernel     0x2fac7c     0x48
+       0.0%                             mach_msg        libSystem.B.dylib   0x9000ae60     0xe0
+       0.0%             is_io_connect_map_memory              mach_kernel     0x2eb8ec    0x13c
+       0.0%                gldDestroyVertexArray   ATIRadeonX1000GLDriver    0x1151c20   0xe9a0
+       0.0%                               copyin              mach_kernel      0xab540    0x280
+       0.0%                     0x11909f4 [152B]   ATIRadeonX1000GLDriver    0x11909f4     0x98
+       0.0% OSObject::taggedRelease(void const*, int) const              mach_kernel     0x2fbda4     0xf0
+       0.0%                  MapUserMemoryWindow              mach_kernel      0x9999c     0xf8
+       0.0%                      ipc_right_check              mach_kernel      0x1fb3c     0xb8
+       0.0%                           hw_map_seg              mach_kernel      0xa0a80    0x140
+       0.0%                     0x1196ef0 [280B]   ATIRadeonX1000GLDriver    0x1196ef0    0x118
+       0.0%   OSArray::getObject(unsigned) const              mach_kernel     0x2fcddc     0x24
+       0.0%                                kfree              mach_kernel      0x2c088     0xb4
+       0.0%                      kalloc_canblock              mach_kernel      0x2bcf8     0xe8
+       0.0%                ipc_port_release_send              mach_kernel      0x1f170     0xcc
+       0.0%               ipc_kmsg_copyin_header              mach_kernel      0x1ad1c    0x4d8
+       0.0%            iokit_lookup_connect_port              mach_kernel      0x8a060     0x80
+       0.0%                      zalloc_canblock              mach_kernel      0x3ff90    0x3c0
+       0.0% OSSet::containsObject(OSMetaClassBase const*) const              mach_kernel     0x304408     0x50
+       0.0%             OSObject::retain() const              mach_kernel     0x2fbea8     0x14
+       0.0% OSCollectionIterator::getNextObject()              mach_kernel     0x2fe2c0    0x14c
+       0.0%                        ipc_kmsg_free              mach_kernel      0x1a358    0x118
+       0.0%                 ipc_kmsg_copyin_body              mach_kernel      0x1b1f4    0x74c
+       0.0%                 iokit_server_routine              mach_kernel      0x8a7b0   0x6268
+       0.0%                   IOConnectMapMemory                    IOKit   0x90aedfac      0x4
+       0.0%                 convert_port_to_task              mach_kernel      0x2aea0     0x78
+       0.0% ATIRadeonX1000::checkForTimeStamp(unsigned long) com.apple.ATIRadeonX1000     0x560090     0x30
+       0.0% ATIR500GLContext::WriteVertexArrayOffset(unsigned long*, unsigned long) com.apple.ATIRadeonX1000     0x569470    0x110
+       0.0%               0x2854a48 [unreadable]                             0x2854a48      0x4
+       0.0%                     0x1193d38 [120B]   ATIRadeonX1000GLDriver    0x1193d38     0x78
+       0.0% OSSet::member(OSMetaClassBase const*) const              mach_kernel     0x304458     0x68
+       0.0%                     OSObject::init()              mach_kernel     0x2fbcec      0x8
+       0.0% OSMetaClass::checkMetaCast(OSMetaClassBase const*) const              mach_kernel     0x2fb3f4     0x64
+       0.0% OSCollectionIterator::withCollection(OSCollection const*)              mach_kernel     0x2fdff4     0x7c
+       0.0%                       munge_wwwwwwww              mach_kernel     0x2ace20     0x80
+       0.0%               ipc_right_lookup_write              mach_kernel      0x1f714     0x84
+       0.0%                         ipc_kmsg_get              mach_kernel      0x1a880    0x15c
+       0.0%                      ipc_kmsg_copyin              mach_kernel      0x1b940     0x78
+       0.0% IOUserClient::mapClientMemory(unsigned long, task*, unsigned long, unsigned)              mach_kernel     0x2e9a40     0xbc
+       0.0% IOATIR500Surface::update_ref_stamps(unsigned long, unsigned long) com.apple.ATIRadeonX1000     0x555fe0     0x10
+       0.0% HZMEM_GetBlockOffset(_HZDATA*, unsigned long, unsigned long) com.apple.ATIRadeonX1000     0x587790     0x80
+       0.0%                   dyld_stub_mach_msg                    IOKit   0x90b4afa0     0x20
+       0.0%                                bzero              mach_kernel      0xac78c    0x1f4
+       0.0% ATIRadeonX1000::waitForTimeStamp(unsigned long) com.apple.ATIRadeonX1000     0x5671e0    0x180
+       0.0% ATIRadeonX1000::submit_commands(VendorCommandDescriptor*) com.apple.ATIRadeonX1000     0x562ce0     0x50
+       0.0% ATIR500GLContext::compute_zb_bw_cntl(unsigned long) com.apple.ATIRadeonX1000     0x568e40     0x90
+       0.0% ATIR500GLContext::compute_sc_hyperz_en(unsigned long) com.apple.ATIRadeonX1000     0x568df0     0x50
+       0.0%               0x2854a4c [unreadable]                             0x2854a4c      0x4
+       0.0%                  0x11e6280 [unknown]   ATIRadeonX1000GLDriver    0x11e6280      0x1
+       0.0%                     0x11d5b70 [248B]   ATIRadeonX1000GLDriver    0x11d5b70     0xf8
+       0.0%                     0x1190858 [108B]   ATIRadeonX1000GLDriver    0x1190858     0x6c
+       0.0%                      task_deallocate              mach_kernel      0x38160     0x90
+       0.0% OSObject::taggedRelease(void const*) const              mach_kernel     0x2fbd90     0x14
+       0.0% OSObject::OSObject[not-in-charge](OSMetaClass const*)              mach_kernel     0x2fb8f4     0x44
+       0.0% OSObject::operator delete(void*, unsigned long)              mach_kernel     0x2fc038    0x118
+       0.0% OSMetaClass::instanceDestructed() const              mach_kernel     0x2facc4     0x80
+       0.0% OSIterator::~OSIterator [not-in-charge]()              mach_kernel     0x300dbc     0x2c
+       0.0% OSIterator::OSIterator[not-in-charge](OSMetaClass const*)              mach_kernel     0x300d44     0x3c
+       0.0% OSCollectionIterator::OSCollectionIterator[in-charge]()              mach_kernel     0x2fdf24     0x4c
+       0.0%         OSCollectionIterator::free()              mach_kernel     0x2fe070     0xb4
+       0.0%                     mulckPatch_isync              mach_kernel      0xa4b20      0x4
+       0.0%               ipc_object_copyin_type              mach_kernel      0x1e01c     0x60
+       0.0%                    ipc_object_copyin              mach_kernel      0x1e07c     0xac
+       0.0%                     ipc_entry_lookup              mach_kernel      0x18f7c     0xc8
+       0.0%                  IORecursiveLockLock              mach_kernel     0x2b2824     0x60
+       0.0% IOMemoryDescriptor::getLength() const              mach_kernel     0x2d6f54      0x8
+       0.0% IOMemoryDescriptor::addMapping(IOMemoryMap*)              mach_kernel     0x2da40c     0x74
+       0.0% IOATIR500Surface::increment_refcounts(unsigned long) com.apple.ATIRadeonX1000     0x555ff0     0x10
+       0.0% IOATIR500Surface::decrement_refcounts(unsigned long) com.apple.ATIRadeonX1000     0x556000     0x10
+       0.0%                        hw_atomic_sub              mach_kernel      0xa40c0     0x20
+       0.0%              dyld_stub_mach_msg_trap        libSystem.B.dylib   0x9019b980     0x20
+       0.0%                   dyld_stub___fflush        libSystem.B.dylib   0x9019a920     0x20
+       0.0%                       current_thread              mach_kernel      0xaff00     0x20
+       0.0% ATIR500GLContext::getMetaClass() const com.apple.ATIRadeonX1000     0x568aa0     0x10
+       0.0% _IOMemoryMap::taggedRelease(void const*) const              mach_kernel     0x2d9894     0x58
+       0.0%    _IOMemoryMap::getVirtualAddress()              mach_kernel     0x2d9a08      0x8
+       0.0%                     0x11e32d4 [172B]   ATIRadeonX1000GLDriver    0x11e32d4     0xac
+       0.0%                     0x11cc710 [148B]   ATIRadeonX1000GLDriver    0x11cc710     0x94
+       0.0%                  0x1192540 [unknown]   ATIRadeonX1000GLDriver    0x1192540      0x1
+       0.0%                     0x119225c [732B]   ATIRadeonX1000GLDriver    0x119225c    0x2dc
+
+===============================================================================================

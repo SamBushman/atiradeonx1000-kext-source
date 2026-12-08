@@ -1,0 +1,11 @@
+PCD arrays 3tri                  median 0.347 us/draw  min 0.347 max 0.347
+PCD arrays 100tri                median 6.015 us/draw  min 6.014 max 6.045
+PCD elements 300idx ushort       median 6.015 us/draw  min 6.015 max 6.017
+PCD elements 900idx ushort       median 18.041 us/draw  min 18.040 max 18.047
+PCD elements col+tex 300         median 7.738 us/draw  min 7.738 max 7.740
+PCD tex rebind each draw         median 2.782 us/draw  min 2.779 max 2.783
+PCD blend toggle + draw          median 2.163 us/draw  min 2.161 max 2.163
+PCD lighting move light          median 2.641 us/draw  min 2.641 max 2.647
+PCD matrix change + draw         median 1.740 us/draw  min 1.739 max 1.744
+PCD immediate quad               median 0.302 us/draw  min 0.302 max 0.302
+PCD arb prog env param change    median 1.973 us/draw  min 1.970 max 1.974

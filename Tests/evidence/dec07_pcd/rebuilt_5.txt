@@ -1,0 +1,17 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_p315b/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_2593a8cd/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+PCD arrays 3tri                  median 0.299 us/draw  min 0.299 max 0.299
+PCD arrays 100tri                median 6.017 us/draw  min 6.016 max 6.047
+PCD elements 300idx ushort       median 6.015 us/draw  min 6.015 max 6.016
+PCD elements 900idx ushort       median 18.048 us/draw  min 18.047 max 18.055
+PCD elements col+tex 300         median 7.719 us/draw  min 7.718 max 7.720
+PCD tex rebind each draw         median 2.651 us/draw  min 2.650 max 2.651
+PCD blend toggle + draw          median 2.117 us/draw  min 2.116 max 2.118
+PCD lighting move light          median 2.847 us/draw  min 2.843 max 2.854
+PCD matrix change + draw         median 1.826 us/draw  min 1.824 max 1.829
+PCD immediate quad               median 0.313 us/draw  min 0.313 max 0.313
+PCD arb prog env param change    median 1.890 us/draw  min 1.889 max 1.890
