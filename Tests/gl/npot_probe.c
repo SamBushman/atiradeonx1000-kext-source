@@ -33,6 +33,7 @@ static void npot_pattern(const char *name, GLenum target, int w, int h, GLenum f
     for (y = 4; y < 124; y += 8) for (x = 4; x < 124; x += 8) {   /* sample points away from texel edges */
         float u = (x + 0.5f) / 128.0f * reps + 0.0013f, v = (y + 0.5f) / 128.0f * reps + 0.0013f; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
         if (wrap == GL_MIRRORED_REPEAT) { int ku = (int)u, kv = (int)v; u -= ku; v -= kv; if (ku & 1) u = 1.0f - u; if (kv & 1) v = 1.0f - v; }
+        else if (wrap == GL_CLAMP_TO_EDGE) { if (u > 0.9999f) u = 0.9999f; if (v > 0.9999f) v = 0.9999f; }
         else { u -= (float)(int)u; v -= (float)(int)v; }
         tx = (int)(u * w); ty = (int)(v * h); if (tx > w - 1) tx = w - 1; if (ty > h - 1) ty = h - 1;
         if (filt == GL_NEAREST) {
@@ -65,6 +66,7 @@ static void npot_mip(const char *name, int w, int h, GLenum minf, GLenum wrap, f
     for (y = 2; y < vp - 1; y += vp / 14 ? vp / 14 : 1) for (x = 2; x < vp - 1; x += vp / 14 ? vp / 14 : 1) {
         float u = (x + 0.5f) / (float)vp * reps, v = (y + 0.5f) / (float)vp * reps; int tx, ty, ex, ey; unsigned char *g = win + 4 * (y * 128 + x);
         if (wrap == GL_MIRRORED_REPEAT) { int ku = (int)u, kv = (int)v; u -= ku; v -= kv; if (ku & 1) u = 1.0f - u; if (kv & 1) v = 1.0f - v; }
+        else if (wrap == GL_CLAMP_TO_EDGE) { if (u > 0.9999f) u = 0.9999f; if (v > 0.9999f) v = 0.9999f; }
         else { u -= (float)(int)u; v -= (float)(int)v; }
         tx = (int)(u * w); ty = (int)(v * h); if (tx > w - 1) tx = w - 1; if (ty > h - 1) ty = h - 1; ex = tx * 2; ey = ty * 4; n++;
         if (abs((int)g[0] - ex) > 14 + (128 / vp) * 6 || abs((int)g[1] - ey) > 20 + (128 / vp) * 8 || abs((int)g[2] - 128) > 6) { bad++; if (shown++ < 3) printf("    MISMATCH win(%d,%d) got %u,%u,%u expect ~%d,%d,128\n", x, y, g[0], g[1], g[2], ex, ey); }
@@ -152,6 +154,7 @@ static void runtests(void) {
     npot_pattern("R7 NPOT 100x60 NEAREST/REPEAT after MIRRORED", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
     npot_pattern("R8 NPOT 100x60 NEAREST/MIRRORED_REPEAT x3", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_MIRRORED_REPEAT, 3.0f);
     npot_pattern("R9 POT 64x64 NEAREST/MIRRORED_REPEAT control", GL_TEXTURE_2D, 64, 64, GL_NEAREST, GL_MIRRORED_REPEAT, 2.0f);
+    npot_pattern("Ra NPOT 100x60 NEAREST/CLAMP x2 (must clamp, not wrap)", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 2.0f);
     {   const char *p = "!!ARBfp1.0\nTEMP c;\nTEX c, fragment.texcoord[0], texture[0], 2D;\nMOV result.color, c;\nEND\n";
         glGenProgramsARB(1, &fp_id); glBindProgramARB(GL_FRAGMENT_PROGRAM_ARB, fp_id);
         glProgramStringARB(GL_FRAGMENT_PROGRAM_ARB, GL_PROGRAM_FORMAT_ASCII_ARB, (GLsizei)strlen(p), p); err("glProgramStringARB");
@@ -162,6 +165,10 @@ static void runtests(void) {
         npot_pattern("P4 ARBfp TEX POT 64x64 NEAREST/REPEAT control", GL_TEXTURE_2D, 64, 64, GL_NEAREST, GL_REPEAT, 2.0f);
         npot_pattern("P5 ARBfp TEX NPOT 100x60 NEAREST/MIRRORED_REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_MIRRORED_REPEAT, 2.0f);
         npot_pattern("P6 ARBfp TEX NPOT 100x60 NEAREST/CLAMP after MIRRORED", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+        npot_pattern("P7 ARBfp TEX NPOT 100x60 NEAREST/CLAMP x2 (must clamp, not wrap)", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 2.0f);
+        npot_pattern("P8 ARBfp TEX NPOT 100x60 NEAREST/REPEAT after CLAMP x2", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
+        npot_pattern("P9 ARBfp TEX NPOT 100x60 NEAREST/MIRRORED after REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_MIRRORED_REPEAT, 2.0f);
+        npot_pattern("Pa ARBfp TEX NPOT 100x60 NEAREST/CLAMP x2 after MIRRORED", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 2.0f);
     }
     exit(0);
 }
