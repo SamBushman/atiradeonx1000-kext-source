@@ -2497,6 +2497,10 @@ uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask
   uint divSel;
   uint divComp;
   uint writeMask;
+  uint mirrorFrac;
+  uint mirrorHalf;
+  uint mirrorFracTok;
+  uint mirrorHalfTok;
 
   scratchReg = ilNextCounterValue(programRecord) & 0xffff;
   scratchTok = scratchReg | 0x440000;
@@ -2530,12 +2534,70 @@ uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask
     outCursor[4] = modWord;
     outCursor = outCursor + 5;
   }
+  if ((repeatMask & 0xc) != 0) {
+    /* GL_MIRRORED_REPEAT on the axes in bits 2/3: t.axis = |frc(t) - 2*frc(0.5*floor(t))|, built from the IL's
+     * source constants (swizzle selector 5 = 1.0) and modifiers (_bias = x-0.5, _x2, _abs, negate bits 3/7/11/15):
+     *   frc f,t ; add h,t,-f ; mul h,h,(1.0)_bias ; frc h,h ; add h,f,-(h)_x2 ; mov t.axes,|h| */
+    mirrorFrac = ilNextCounterValue(programRecord) & 0xffff;
+    mirrorHalf = ilNextCounterValue(programRecord) & 0xffff;
+    mirrorFracTok = mirrorFrac | 0x440000;
+    mirrorHalfTok = mirrorHalf | 0x440000;
+    outCursor[0] = 0x31;
+    outCursor[1] = mirrorFracTok;
+    outCursor[2] = 0x55;
+    outCursor[3] = scratchTok;
+    outCursor[4] = 0x3210;
+    outCursor[5] = 3;
+    outCursor[6] = mirrorHalfTok;
+    outCursor[7] = 0x55;
+    outCursor[8] = scratchTok;
+    outCursor[9] = 0x3210;
+    outCursor[10] = mirrorFracTok;
+    outCursor[11] = 0xba98;
+    outCursor[12] = 0x49;
+    outCursor[13] = mirrorHalfTok;
+    outCursor[14] = 0x55;
+    outCursor[15] = mirrorHalfTok;
+    outCursor[16] = 0x3210;
+    outCursor[17] = mirrorHalfTok;
+    outCursor[18] = 0x25555;
+    outCursor[19] = 0x31;
+    outCursor[20] = mirrorHalfTok;
+    outCursor[21] = 0x55;
+    outCursor[22] = mirrorHalfTok;
+    outCursor[23] = 0x3210;
+    outCursor[24] = 3;
+    outCursor[25] = mirrorHalfTok;
+    outCursor[26] = 0x55;
+    outCursor[27] = mirrorFracTok;
+    outCursor[28] = 0x3210;
+    outCursor[29] = mirrorHalfTok;
+    outCursor[30] = 0x4ba98;
+    writeMask = 0;
+    if ((repeatMask & 4) != 0) {
+      writeMask = 1;
+    }
+    if ((repeatMask & 8) != 0) {
+      writeMask = writeMask | 4;
+    }
+    outCursor[31] = 0x47;
+    outCursor[32] = scratchTok;
+    outCursor[33] = writeMask;
+    outCursor[34] = mirrorHalfTok;
+    outCursor[35] = 0x103210;
+    outCursor = outCursor + 0x24;
+  }
   writeMask = 0;
   if ((repeatMask & 1) != 0) {
     writeMask = 1;
   }
   if ((repeatMask & 2) != 0) {
     writeMask = writeMask | 4;
+  }
+  if (writeMask == 0) {
+    *coordWord = scratchTok;
+    *coordExtra = 0x3210;
+    return outCursor;
   }
   outCursor[0] = 0x31;
   outCursor[1] = scratchTok;
@@ -3227,7 +3289,7 @@ setReadCursor:
     textureInstCount = textureInstCount + 1;
     /* OpenGL 2 backport (#9): room for the REPEAT wrap sequence ilEmitNpotWrap emits ahead of this fetch. */
     if (gld_npotRepeatMaskForUnit(ctx,(uint)*(byte *)((int)scanCursor + 1)) != 0) {
-      shadowExtraWords = shadowExtraWords + 0x40;
+      shadowExtraWords = shadowExtraWords + 0x70;
     }
     sizeBytes = scanCursor[1];
     scratchWord = *scanCursor;

@@ -377,7 +377,7 @@ storeTexture2:
   *(char *)(texture + 0x1c) = scratchChar24;
   npotRepeatMask = gld_npotRepeatMask((int)texture);
   scratchUint15 = (uint)*(ushort *)(scratchInt26 + 0x10);
-  if ((npotRepeatMask & 1) != 0) {
+  if ((npotRepeatMask & 5) != 0) {
     scratchUint15 = 0x812f;
   }
   if (*(ushort *)((int)texture + 0x9a) != scratchUint15) {
@@ -394,7 +394,7 @@ storeTexture2:
     }
   }
   scratchUint15 = (uint)*(ushort *)(scratchInt26 + 0x12);
-  if ((npotRepeatMask & 2) != 0) {
+  if ((npotRepeatMask & 10) != 0) {
     scratchUint15 = 0x812f;
   }
   if (*(ushort *)(texture + 0x27) != scratchUint15) {
@@ -693,7 +693,7 @@ storeTexture2:
   *(char *)(texture + 0x70) = flag71;
   npotRepeatMask = gld_npotRepeatMask(texture);
   scratchUint7 = (uint)*(ushort *)(texImages + 0x10);
-  if ((npotRepeatMask & 1) != 0) {
+  if ((npotRepeatMask & 5) != 0) {
     scratchUint7 = 0x812f;
   }
   if (*(ushort *)(texture + 0x9a) != scratchUint7) {
@@ -710,7 +710,7 @@ storeTexture2:
     }
   }
   scratchUint7 = (uint)*(ushort *)(texImages + 0x12);
-  if ((npotRepeatMask & 2) != 0) {
+  if ((npotRepeatMask & 10) != 0) {
     scratchUint7 = 0x812f;
   }
   if (*(ushort *)(texture + 0x9c) != scratchUint7) {
@@ -1991,12 +1991,12 @@ int gldTextureHasNonPowerOfTwoSize(texture)
   return 0;
 }
 
-/* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D (non-mipmapped
- * filter) whose wrap mode is GL_REPEAT. The texture units cannot wrap such a texture, so the hardware
+/* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D whose wrap mode is
+ * GL_REPEAT; bit2 = S, bit3 = T for GL_MIRRORED_REPEAT (0x8370). The texture units cannot wrap such a texture, so the hardware
  * sampler is programmed CLAMP_TO_EDGE for those axes and ilRewriteForTextureState wraps the coordinate
- * with FRC before the fetch (the shader emulation Mesa's r300 driver uses). Mirrored wrap modes are not
- * emulated: they return 0 and gldTextureMakeResident keeps rejecting them (software fallback). Mipmapped
- * filters are handled too (gld_npotMipChain). */
+ * with FRC before the fetch (the shader emulation Mesa's r300 driver uses). GL_MIRRORED_REPEAT is
+ * emulated the same way (see ilEmitNpotWrap); the other mirror modes (MIRROR_CLAMP*) return 0 and
+ * gldTextureMakeResident keeps rejecting them (software fallback). Mipmapped filters are handled too. */
 int gld_npotRepeatMask(texture)
   int texture;
 {
@@ -2034,16 +2034,22 @@ int gld_npotRepeatMask(texture)
   }
   wrapS = (uint)*(ushort *)(texImages + 0x10);
   wrapT = (uint)*(ushort *)(texImages + 0x12);
-  if ((wrapS == 0x8742) || (wrapS == 0x8743) || (wrapS == 0x8370) || (wrapS == 0x8912) ||
-      (wrapT == 0x8742) || (wrapT == 0x8743) || (wrapT == 0x8370) || (wrapT == 0x8912)) {
+  if ((wrapS == 0x8742) || (wrapS == 0x8743) || (wrapS == 0x8912) ||
+      (wrapT == 0x8742) || (wrapT == 0x8743) || (wrapT == 0x8912)) {
     return 0;
   }
   mask = 0;
   if (wrapS == 0x2901) {
     mask = 1;
   }
+  else if (wrapS == 0x8370) {
+    mask = 4;
+  }
   if (wrapT == 0x2901) {
     mask = mask | 2;
+  }
+  else if (wrapT == 0x8370) {
+    mask = mask | 8;
   }
   return mask;
 }
@@ -3123,12 +3129,12 @@ setScratchFlag41:
         if (1) { /* #9: mipmapped NPOT 2D filters accepted */
           scratchUint27 = *(ushort *)(scratchInt25 + 0x10);
           if (scratchUint27 < 0x8744) {
-            if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370)) {
+            if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && ((scratchUint27 != 0x8370) || (scratchFlag41 == 3))) {
 loopSetScratchUint27:
               scratchUint27 = *(ushort *)(scratchInt25 + 0x12);
               if (0x8743 < scratchUint27) goto checkScratchUint27;
 loopCheckScratchUint27:
-              if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370))
+              if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && ((scratchUint27 != 0x8370) || (scratchFlag41 == 3)))
               goto storeTexture;
             }
           }
