@@ -1,0 +1,166 @@
+/* OpenGL 2.x backport probe (Dec 7 2026). Read-only GL client: reports what the STOCK
+ * Tiger driver does for (A) MRT via FBO + glDrawBuffersARB + gl_FragData, (B) NPOT 2D
+ * textures (non-mipmapped, clamp) and NPOT rectangle textures. No driver/install changes.
+ * Build (Tiger): gcc -o ogl2_probe ogl2_probe.c -framework OpenGL -framework GLUT */
+#define GL_GLEXT_PROTOTYPES 1
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#include <GLUT/glut.h>
+
+static void quad(void);
+static void err(const char *where) {
+    GLenum e; int n = 0;
+    while ((e = glGetError()) != GL_NO_ERROR && n++ < 8) printf("  GL error 0x%04x after %s\n", e, where);
+    if (!n) printf("  (no GL error after %s)\n", where);
+}
+static void px(const char *tag, int x, int y) {
+    unsigned char p[4] = {9,9,9,9}; unsigned int q[1] = {0x09090909u}; GLenum e1, e2;
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glGetError();
+    glReadPixels(x, y, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, p); e1 = glGetError();
+    printf("  %s px(%d,%d) = %u,%u,%u,%u (glReadPixels err 0x%04x)\n", tag, x, y, p[0], p[1], p[2], p[3], e1);
+    glReadPixels(x, y, 1, 1, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, q); e2 = glGetError();
+    printf("    BGRA/8888_REV read = 0x%08x (err 0x%04x)\n", q[0], e2);
+}
+static void texpx(const char *tag, GLuint t, int w, int h) {
+    unsigned char *b = malloc(w * h * 4); unsigned char *p; memset(b, 9, w * h * 4);
+    glBindTexture(GL_TEXTURE_2D, t); glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, b);
+    p = b + ((h / 2) * w + w / 2) * 4;
+    printf("  %s glGetTexImage texel(%d,%d) = %u,%u,%u,%u\n", tag, w / 2, h / 2, p[0], p[1], p[2], p[3]);
+    free(b);
+}
+static void show(const char *tag, GLuint t) {
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
+    glViewport(0, 0, 128, 128); glClearColor(0.5f, 0.5f, 0.5f, 1); glClear(GL_COLOR_BUFFER_BIT);
+    glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    glColor4f(1,1,1,1); quad(); glDisable(GL_TEXTURE_2D); glFinish();
+    glReadBuffer(GL_BACK); px(tag, 64, 64);
+}
+static GLhandleARB mk(GLenum t, const char *src) {
+    GLhandleARB s = glCreateShaderObjectARB(t); GLint ok = 0; char log[2048] = "";
+    glShaderSourceARB(s, 1, &src, NULL); glCompileShaderARB(s);
+    glGetObjectParameterivARB(s, GL_OBJECT_COMPILE_STATUS_ARB, &ok);
+    glGetInfoLogARB(s, sizeof log, NULL, log);
+    printf("  compile %s: %s %s\n", t == GL_VERTEX_SHADER_ARB ? "vs" : "fs", ok ? "ok" : "FAILED", log);
+    return s;
+}
+static void quad(void) {
+    glBegin(GL_QUADS);
+    glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1);
+    glTexCoord2f(1,1); glVertex2f(1,1);   glTexCoord2f(0,1); glVertex2f(-1,1);
+    glEnd();
+}
+static void part_mrt(void) {
+    GLuint tex[2], fbo; GLenum st; GLint maxdb = -1, db0 = -1, db1 = -1; int i;
+    GLenum bufs[2] = { GL_COLOR_ATTACHMENT0_EXT, GL_COLOR_ATTACHMENT1_EXT };
+    printf("[A] MRT\n");
+    glGetIntegerv(GL_MAX_DRAW_BUFFERS_ARB, &maxdb); err("get MAX_DRAW_BUFFERS");
+    printf("  GL_MAX_DRAW_BUFFERS = %d\n", maxdb);
+    glGenTextures(2, tex); glGenFramebuffersEXT(1, &fbo);
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo);
+    for (i = 0; i < 2; i++) {
+        glBindTexture(GL_TEXTURE_2D, tex[i]);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 64, 64, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glFramebufferTexture2DEXT(GL_FRAMEBUFFER_EXT, GL_COLOR_ATTACHMENT0_EXT + i, GL_TEXTURE_2D, tex[i], 0);
+    }
+    err("fbo setup");
+    st = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
+    printf("  FBO status (2 colour attachments) = 0x%04x (complete=0x8cd5)\n", st);
+    glDrawBuffersARB(2, bufs); err("glDrawBuffersARB(2)");
+    glGetIntegerv(GL_DRAW_BUFFER0_ARB, &db0); glGetIntegerv(GL_DRAW_BUFFER1_ARB, &db1);
+    printf("  DRAW_BUFFER0=0x%04x DRAW_BUFFER1=0x%04x\n", db0, db1);
+    {
+        GLhandleARB vs = mk(GL_VERTEX_SHADER_ARB, "void main(){gl_Position=ftransform();}");
+        GLhandleARB fs = mk(GL_FRAGMENT_SHADER_ARB,
+            "void main(){gl_FragData[0]=vec4(1.0,0.0,0.0,1.0);gl_FragData[1]=vec4(0.0,1.0,0.0,1.0);}");
+        GLhandleARB pr = glCreateProgramObjectARB(); GLint ok = 0; char log[2048] = "";
+        glAttachObjectARB(pr, vs); glAttachObjectARB(pr, fs); glLinkProgramARB(pr);
+        glGetObjectParameterivARB(pr, GL_OBJECT_LINK_STATUS_ARB, &ok);
+        glGetInfoLogARB(pr, sizeof log, NULL, log);
+        printf("  link: %s %s\n", ok ? "ok" : "FAILED", log);
+        glViewport(0, 0, 64, 64); glClearColor(0,0,1,1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glUseProgramObjectARB(pr); quad(); glUseProgramObjectARB(0); err("draw MRT");
+    }
+    glReadBuffer(GL_COLOR_ATTACHMENT0_EXT); px("attachment0 (expect 255,0,0,255)", 32, 32);
+    glReadBuffer(GL_COLOR_ATTACHMENT1_EXT); px("attachment1 (expect 0,255,0,255)", 32, 32);
+    err("readback");
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
+    show("attachment0 sampled to window (expect 255,0,0,255)", tex[0]);
+    show("attachment1 sampled to window (expect 0,255,0,255)", tex[1]);
+    err("glGetTexImage");
+}
+static void npot_case(const char *name, GLenum target, int w, int h, GLenum minf, GLenum wrap, int mips) {
+    GLuint t, fbo, rt; unsigned char *d = malloc(w * h * 4); int i;
+    printf("[B] %s %dx%d\n", name, w, h);
+    for (i = 0; i < w * h; i++) { d[4*i]=0; d[4*i+1]=0; d[4*i+2]=255; d[4*i+3]=255; }
+    glGenTextures(1, &t); glBindTexture(target, t);
+    glTexParameteri(target, GL_TEXTURE_MIN_FILTER, minf);
+    glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(target, GL_TEXTURE_WRAP_S, wrap); glTexParameteri(target, GL_TEXTURE_WRAP_T, wrap);
+    if (mips) glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
+    glTexImage2D(target, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); err("glTexImage2D");
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
+    glViewport(0, 0, 128, 128); glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT);
+    glEnable(target); glBindTexture(target, t);
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    glColor4f(1,1,1,1);
+    glBegin(GL_QUADS);
+    { float sx = (target == GL_TEXTURE_RECTANGLE_EXT) ? (float)w : 1.0f, sy = (target == GL_TEXTURE_RECTANGLE_EXT) ? (float)h : 1.0f;
+      glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(sx,0); glVertex2f(1,-1);
+      glTexCoord2f(sx,sy); glVertex2f(1,1); glTexCoord2f(0,sy); glVertex2f(-1,1); }
+    glEnd(); glDisable(target); glFinish(); err("draw");
+    glReadBuffer(GL_BACK);
+    px("window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored)", 64, 64);
+    free(d);
+}
+static void runtests(void) {
+    const char *ext; static int ran = 0;
+    if (ran++) return;
+    printf("GL_VENDOR   %s\nGL_RENDERER %s\nGL_VERSION  %s\nGLSL        %s\n",
+        glGetString(GL_VENDOR), glGetString(GL_RENDERER), glGetString(GL_VERSION),
+        glGetString(0x8B8C));
+    ext = (const char *)glGetString(GL_EXTENSIONS);
+    printf("ARB_draw_buffers advertised: %s\nARB_texture_non_power_of_two advertised: %s\nEXT_framebuffer_object advertised: %s\n",
+        strstr(ext, "GL_ARB_draw_buffers") ? "yes" : "no",
+        strstr(ext, "GL_ARB_texture_non_power_of_two") ? "yes" : "no",
+        strstr(ext, "GL_EXT_framebuffer_object") ? "yes" : "no");
+    glGetError();
+    printf("[00] sanity: default framebuffer clear + glReadPixels\n");
+    glClearColor(0.25f,0.5f,0.75f,1); glClear(GL_COLOR_BUFFER_BIT); glFinish();
+    glReadBuffer(GL_BACK); px("back buffer (expect 64,127/128,191,255)",32,32);
+    glReadBuffer(GL_FRONT); px("front buffer (expect same)",32,32); err("window sanity");
+    printf("[0] sanity: FBO clear then sample to window\n");
+    { GLuint t0, f0; glGenTextures(1,&t0); glBindTexture(GL_TEXTURE_2D,t0);
+      glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,64,64,0,GL_RGBA,GL_UNSIGNED_BYTE,NULL);
+      glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+      glGenFramebuffersEXT(1,&f0); glBindFramebufferEXT(GL_FRAMEBUFFER_EXT,f0);
+      glFramebufferTexture2DEXT(GL_FRAMEBUFFER_EXT,GL_COLOR_ATTACHMENT0_EXT,GL_TEXTURE_2D,t0,0);
+      glViewport(0,0,64,64); glClearColor(1,0.5f,0,1); glClear(GL_COLOR_BUFFER_BIT); glFinish();
+      show("FBO clear colour sampled to window (expect 255,127/128,0,255)", t0); err("sanity"); }
+    part_mrt();
+    npot_case("POT control 2D NEAREST/CLAMP", GL_TEXTURE_2D, 64, 64, GL_NEAREST, GL_CLAMP_TO_EDGE, 0);
+    npot_case("NPOT 2D NEAREST/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 0);
+    npot_case("NPOT 2D LINEAR/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_LINEAR, GL_CLAMP_TO_EDGE, 0);
+    npot_case("NPOT 2D NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 0);
+    npot_case("NPOT 2D mipmapped LINEAR_MIPMAP_LINEAR/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1);
+    npot_case("NPOT RECTANGLE NEAREST/CLAMP_TO_EDGE", GL_TEXTURE_RECTANGLE_EXT, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 0);
+    printf("DONE\n"); fflush(stdout);
+    exit(0);
+}
+int main(int argc, char **argv) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    glutInit(&argc, argv); glutInitDisplayMode(GLUT_RGBA | GLUT_DEPTH);
+    glutInitWindowSize(128, 128); glutCreateWindow("ogl2_probe");
+    glutDisplayFunc(runtests); glutShowWindow();
+    glutMainLoop();
+    return 0;
+}

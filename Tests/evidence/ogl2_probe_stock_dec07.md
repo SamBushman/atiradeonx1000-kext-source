@@ -1,0 +1,27 @@
+# OpenGL2 backport: live probe on the STOCK driver (Dec 7 2026)
+
+Program: `Tests/gl/ogl2_probe.c` (GLUT client, no driver or install change). G5 on stock kext (md5 9c7a9fff, loaded at 0x541000), stock GLDriver (md5 5d63b5e3) and stock GLEngine (md5 02f4a285). Run through Terminal in the Aqua session. Output: `dec07_ogl2_probe/stock_final.txt` (final run). Earlier runs are in `~/g5logs/final_eval/dec07/ogl2_probe/` on the dev machine.
+
+## Results (final run)
+`GL_VERSION 1.5 ATI-1.4.19`, GLSL `1.10`. Advertised: EXT_framebuffer_object yes, ARB_draw_buffers no, ARB_texture_non_power_of_two no.
+
+**A. MRT (ARB_draw_buffers behaviour) WORKS on the stock driver although it is not advertised.**
+- `GL_MAX_DRAW_BUFFERS` = 4, FBO with two RGBA8 texture attachments complete (0x8cd5).
+- `glDrawBuffersARB(2, {COLOR0, COLOR1})`: no GL error; `GL_DRAW_BUFFER0/1` read back as 0x8ce0/0x8ce1.
+- GLSL 1.10 shader writing `gl_FragData[0]=(1,0,0,1)`, `gl_FragData[1]=(0,1,0,1)` compiles, links, draws with no GL error. Each attachment sampled onto the window: attachment0 = 255,0,0,255; attachment1 = 0,255,0,255. Both targets received their own output.
+
+**B. NPOT 2D textures are rejected by GLEngine, as the static trace predicted.**
+- 100x60 `glTexImage2D` returns GL_INVALID_VALUE (0x0501) for all four cases (NEAREST/clamp, LINEAR/clamp, NEAREST/REPEAT, mipmapped/clamp); the texture then samples as white (255,255,255,255).
+- Control 64x64 2D samples correctly (0,0,255,255).
+- NPOT RECTANGLE (GL_TEXTURE_RECTANGLE_EXT, 100x60, NEAREST/clamp) is accepted and samples correctly (0,0,255,255).
+
+## Harness notes (so nobody repeats them)
+- `glReadPixels` against an FBO returned nothing (sentinel untouched) or white, even for the control. This is the known stock quirk (ati-x1900-driver-quirks #4/#6). The probe therefore samples FBO attachments onto the window and reads the window.
+- A plain `glClear` into an FBO texture did NOT show up when sampled (white), while a shader draw did. Not investigated; the MRT result above is from a draw, not a clear.
+- GLUT tests must run inside the display callback after `glutMainLoop` starts.
+- Run 3 aborted once with `malloc: vm_allocate(size=2496557056) failed` (rc 138) with the same binary logic as later runs; not reproduced in later runs, cause not established.
+- Not run: NPOT cases that GLEngine would accept (needs the bit set), so the GLDriver NPOT path (clamp accepted, REPEAT/mipmapped flagged) is still untested live.
+
+## What this changes
+- #8: the whole MRT path works on stock. The only missing piece for GL_ARB_draw_buffers is the advertise bit (idx 22), at least for the 2-target FBO shader case tested. 3-4 targets, non-FBO draw buffers and the fixed-function path were not tested.
+- #9: GLEngine's bit 0x80000 is the gate (stock rejects NPOT 2D with INVALID_VALUE). Whether GLDriver then renders NPOT 2D textures is the next live question and needs the bit set in a rebuilt GLEngine or GLDriver.

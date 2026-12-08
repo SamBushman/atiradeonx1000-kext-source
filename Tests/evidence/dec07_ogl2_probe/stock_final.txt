@@ -1,0 +1,70 @@
+GL_VENDOR   ATI Technologies Inc.
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION  1.5 ATI-1.4.19
+GLSL        1.10
+ARB_draw_buffers advertised: no
+ARB_texture_non_power_of_two advertised: no
+EXT_framebuffer_object advertised: yes
+[00] sanity: default framebuffer clear + glReadPixels
+  back buffer (expect 64,127/128,191,255) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  front buffer (expect same) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after window sanity)
+[0] sanity: FBO clear then sample to window
+  FBO clear colour sampled to window (expect 255,127/128,0,255) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+  (no GL error after sanity)
+[A] MRT
+  (no GL error after get MAX_DRAW_BUFFERS)
+  GL_MAX_DRAW_BUFFERS = 4
+  (no GL error after fbo setup)
+  FBO status (2 colour attachments) = 0x8cd5 (complete=0x8cd5)
+  (no GL error after glDrawBuffersARB(2))
+  DRAW_BUFFER0=0x8ce0 DRAW_BUFFER1=0x8ce1
+  compile vs: ok 
+  compile fs: ok 
+  link: ok 
+  (no GL error after draw MRT)
+  attachment0 (expect 255,0,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  attachment1 (expect 0,255,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  (no GL error after readback)
+  attachment0 sampled to window (expect 255,0,0,255) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+  attachment1 sampled to window (expect 0,255,0,255) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+  (no GL error after glGetTexImage)
+[B] POT control 2D NEAREST/CLAMP 64x64
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D NEAREST/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D LINEAR/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D NEAREST/REPEAT 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D mipmapped LINEAR_MIPMAP_LINEAR/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT RECTANGLE NEAREST/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+DONE
+rc=0
