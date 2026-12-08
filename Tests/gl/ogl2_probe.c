@@ -140,7 +140,7 @@ static void npot_pattern(const char *name, GLenum target, int w, int h, GLenum f
     glEnd(); glDisable(target); glFinish(); glReadBuffer(GL_BACK);
     glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, win);
     for (y = 4; y < 124; y += 8) for (x = 4; x < 124; x += 8) {   /* sample points away from texel edges */
-        float u = (x + 0.5f) / 128.0f * reps, v = (y + 0.5f) / 128.0f * reps; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
+        float u = (x + 0.5f) / 128.0f * reps + 0.0013f, v = (y + 0.5f) / 128.0f * reps + 0.0013f; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
         u -= (float)(int)u; v -= (float)(int)v; tx = (int)(u * w); ty = (int)(v * h);
         if (filt == GL_NEAREST) {
             n++;
@@ -287,24 +287,26 @@ static void mip_level_test(const char *name, int w, int h) {
     free(d);
 }
 static void wrap_check(const char *name, GLenum wrap, float reps, int w, int h) {
-    GLuint t; unsigned char *d = malloc(w * h * 4), *win = malloc(128 * 128 * 4); int x, y, bad = 0, n = 0, shown = 0;
+    GLuint t; unsigned char *d = malloc(w * h * 4), *win = malloc(128 * 128 * 4); int x, y, bad = 0, n = 0, shown = 0; char map[15][17]; memset(map, ' ', sizeof(map));
     for (y = 0; y < h; y++) for (x = 0; x < w; x++) { unsigned char *q = d + 4 * (y * w + x); q[0] = x * 2; q[1] = y * 4; q[2] = 128; q[3] = 255; }
     glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, wrap); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, wrap);
-    glGetError(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+    while (glGetError()) ; glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
     printf("[K] wrap check %s %dx%d texcoord 0..%g: glTexImage2D err 0x%04x\n", name, w, h, reps, glGetError());
     draw_win(wrap, reps); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, win);
     for (y = 4; y < 124; y += 8) for (x = 4; x < 124; x += 8) {
         float u = (x + 0.5f) / 128.0f * reps, v = (y + 0.5f) / 128.0f * reps; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
         if (wrap == GL_MIRRORED_REPEAT) { int iu = (int)u, iv = (int)v; u -= iu; v -= iv; if (iu & 1) u = 1.0f - u; if (iv & 1) v = 1.0f - v; }
         else { u -= (float)(int)u; v -= (float)(int)v; }
-        tx = (int)(u * w); ty = (int)(v * h); if (tx >= w) tx = w - 1; if (ty >= h) ty = h - 1; n++;
+        tx = (int)(u * w); ty = (int)(v * h); if (tx >= w) tx = w - 1; if (ty >= h) ty = h - 1; n++; map[y / 8][x / 8] = '.';
         /* skip points within one texel of a wrap/mirror seam: nearest rounding differs there */
-        { float fu = u * w - tx, fv = v * h - ty; if (fu < 0.1f || fu > 0.9f || fv < 0.1f || fv > 0.9f) { n--; continue; } }
-        if (g[0] != (unsigned char)(tx * 2) || g[1] != (unsigned char)(ty * 4)) { bad++; if (shown++ < 3) printf("    MISMATCH win(%d,%d) got %u,%u expect %u,%u\n", x, y, g[0], g[1], tx*2, ty*4); }
+        { float fu = u * w - tx, fv = v * h - ty; if (fu < 0.03f || fu > 0.97f || fv < 0.03f || fv > 0.97f) { n--; continue; } }
+        if (g[0] != (unsigned char)(tx * 2) || g[1] != (unsigned char)(ty * 4)) { bad++; map[y / 8][x / 8] = (g[0] == (unsigned char)(tx * 2)) ? 'y' : (g[1] == (unsigned char)(ty * 4)) ? 'x' : 'X'; if (shown++ < 3) printf("    MISMATCH win(%d,%d) got %u,%u expect %u,%u\n", x, y, g[0], g[1], tx*2, ty*4); }
     }
-    printf("  %d of %d checked sample points mismatch\n", bad, n); free(d); free(win);
+    printf("  %d of %d checked sample points mismatch\n", bad, n);
+    { int r; printf("  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):\n"); for (r = 0; r < 15; r++) { map[r][15] = 0; printf("    %s\n", map[r]); } }
+    free(d); free(win);
 }
 static void gen_mip_test(const char *name, int w, int h, int via_ext) {
     GLuint t; unsigned char *d = malloc(w * h * 4); int x, y, k; GLenum e;
@@ -383,6 +385,8 @@ static void runtests(void) {
     wrap_check("POT control 64x64 REPEAT", GL_REPEAT, 2.0f, 64, 64);
     wrap_check("POT control 64x64 MIRRORED_REPEAT", GL_MIRRORED_REPEAT, 2.0f, 64, 64);
     wrap_check("NPOT 100x60 REPEAT", GL_REPEAT, 2.0f, 100, 60);
+    { static const int sz[][2] = {{128,128},{128,60},{64,60},{100,64},{96,64},{96,96},{80,80},{72,72},{120,120},{65,64},{64,65},{160,64},{192,64},{256,60},{100,128}}; int i;
+      for (i = 0; i < (int)(sizeof(sz)/sizeof(sz[0])); i++) wrap_check("REPEAT sweep", GL_REPEAT, 2.0f, sz[i][0], sz[i][1]); }
     wrap_check("NPOT 100x60 MIRRORED_REPEAT", GL_MIRRORED_REPEAT, 2.0f, 100, 60);
     mip_level_test("POT control", 128, 64);
     mip_level_test("NPOT", 100, 60);
