@@ -515,6 +515,7 @@ storeTexture2:
     scratchInt26 = (int)(char)scratchUint15;
   }
   texture[0x16] = (scratchInt26 + -1) * 0x4000000 & 0x3c000000U | texture[0x16] & 0xc3ffffffU;
+  gld_dbgHex5(8, texture[0x16], *(byte *)((int)texture + 0x6e), *(byte *)((int)texture + 0xa5), scratchUint16, scratchUint15);  /* DBG-REMOVE */
   *(byte *)((int)texture + 0x39) = *(byte *)((int)texture + 0x39) & 0x7f;
   return;
 }
