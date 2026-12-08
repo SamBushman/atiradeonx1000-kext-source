@@ -3895,7 +3895,7 @@ setFormatInfo2:
 checkTexImages:
       if (*(char *)((int)texImages + 0x6d) == '\0') {
         scratchInt11 = ((int (*)())gldTextureHasNonPowerOfTwoSize)(texture);
-        if (scratchInt11 == 0) {
+        if (scratchInt11 == 0 && _getenv("NPOT_FORCE") == 0) {
           scratchStack74 = texture[0xc];
           scratchStack78 = (uint)*(byte *)(scratchStack74 + 0x6c);
           scratchStack7c = (uint)*(byte *)(scratchStack74 + 0x69);
@@ -4563,7 +4563,7 @@ checkScratchUint23:
         }
       }
       if ((*(byte *)((int)texImages + 1) & 0xf) == 3 && (ushort)(*(short *)((int)texImages + 0x16) + 0xda00U) >= 2 &&
-          ((int (*)())gldTextureHasNonPowerOfTwoSize)(texture) != 0) {
+          (((int (*)())gldTextureHasNonPowerOfTwoSize)(texture) != 0 || _getenv("NPOT_FORCE") != 0)) {
         scratchInt11 = ((int (*)())gld_uploadNpotMips)(ctxSaved,texture);
       }
       else {
