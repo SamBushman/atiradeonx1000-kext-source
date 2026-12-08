@@ -678,6 +678,36 @@ setTokenText:
       if (*(int *)(*(int *)cppGlobalSlot + 0x158) == 120 && tokenText[0] == 'g' && tokenText[3] == 'P' && _memcmp(tokenText,"gl_PointCoord",14) == 0) {
         tokenText = "gl_TexCoord[7].xy";
       }
+      /* OpenGL 2.x backport (tiger-opengl2-backport #22): GLSL 1.20 matrix built-ins transpose() / outerProduct() (square 2..4 only) are not in this
+       * compiler's built-in table, and the grammar has no op for them. Under #version 120 the two names are renamed and ordinary GLSL
+       * definitions (written with matN(column...) constructors and m[i][j]) are injected as one line before the first token of the shader so that
+       * line numbers do not move. `_bk_` is an ordinary identifier; the injection happens once per compile (flag bit 30 cleared by _ResetPreprocessor). */
+      if (*(int *)(*(int *)cppGlobalSlot + 0x158) == 120) {
+        if (tokenText[0] == 't' && _memcmp(tokenText,"transpose",10) == 0) {
+          tokenText = "_bk_transpose";
+        }
+        else if (tokenText[0] == 'o' && _memcmp(tokenText,"outerProduct",13) == 0) {
+          tokenText = "_bk_outerProduct";
+        }
+        if ((*(uint *)(*(int *)cppGlobalSlot + 0x154) & 0x40000000) == 0) {
+          static const char helperText[] =
+            "mat2 _bk_transpose(mat2 m){return mat2(m[0][0],m[1][0],m[0][1],m[1][1]);} "
+            "mat3 _bk_transpose(mat3 m){return mat3(m[0][0],m[1][0],m[2][0],m[0][1],m[1][1],m[2][1],m[0][2],m[1][2],m[2][2]);} "
+            "mat4 _bk_transpose(mat4 m){return mat4(m[0][0],m[1][0],m[2][0],m[3][0],m[0][1],m[1][1],m[2][1],m[3][1],"
+            "m[0][2],m[1][2],m[2][2],m[3][2],m[0][3],m[1][3],m[2][3],m[3][3]);} "
+            "mat2 _bk_outerProduct(vec2 c,vec2 r){return mat2(c*r[0],c*r[1]);} "
+            "mat3 _bk_outerProduct(vec3 c,vec3 r){return mat3(c*r[0],c*r[1],c*r[2]);} "
+            "mat4 _bk_outerProduct(vec4 c,vec4 r){return mat4(c*r[0],c*r[1],c*r[2],c*r[3]);} ";
+          int helperLen = sizeof(helperText) - 1;
+          int tokLen = _strlen(tokenText);
+          if (helperLen + tokLen < maxLengthOrResult) {
+            _memcpy(outBuf,helperText,helperLen);
+            _strcpy((char *)outBuf + helperLen,tokenText);
+            *(uint *)(*(int *)cppGlobalSlot + 0x154) = *(uint *)(*(int *)cppGlobalSlot + 0x154) | 0xc0000000;
+            return helperLen + tokLen;
+          }
+        }
+      }
       length = _strlen(tokenText);
       if (length < maxLengthOrResult) {
         maxLengthOrResult = 0;

@@ -1892,7 +1892,7 @@ int _ResetPreprocessor()
     elseIndex = *(int *)(_cpp + 0x138);
   }
   *(undefined4 *)(_cpp + 0x138) = 0;
-  *(uint *)(_cpp + 0x154) = *(uint *)(_cpp + 0x154) & 0x7fffffff;
+  *(uint *)(_cpp + 0x154) = *(uint *)(_cpp + 0x154) & 0x3fffffff; /* bit 30 = 1.20 helper functions already injected (part_003.c _yylex_CPP, tiger-opengl2-backport #22) */
   *(undefined4 *)(_cpp + 0x158) = 110; /* no #version line means GLSL 1.10 (tiger-opengl2-backport #12) */
   return 1;
 }
