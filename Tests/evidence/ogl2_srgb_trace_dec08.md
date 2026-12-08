@@ -1,0 +1,14 @@
+# #16 sRGB: static trace of the TX_FORMAT1 path (Dec 8 2026)
+
+Static analysis only, GLDriver/GLEngine corpora. Nothing run.
+
+## Established
+- Per-unit TX_FORMAT1 shadow = ctx+0x1d5c+unit*4, written in gldValidateTextureUnits (GLDriver part_007.c ~1393/1530) as `*(texObj+0x1c)`; later copied into register packets (header 0x1130+unit).
+- texObj there is the `hwState` sub-struct (`texture+0x3c`..: `hwState = texture + 0xf` ints) built by gld_buildTextureHardwareState (part_005.c:62). TX_FORMAT1 is `texture[0x17]`.
+- texture[0x17] is rebuilt only when format/size/target changes (part_005.c ~262-310). The rebuild masks preserve bit 21 (0x200000: `& 0xffe00000`, `& 0xf93fffff` keep bits 21..) so the GAMMA bit (TX_FORMAT1 bit 21) is not cleared or set by existing code. A hook is possible at the end of that block: OR 0x200000 when the texture is sRGB.
+- Format table: textureFormatTable (entries 0x24 bytes, index = scratchUint20 from texture+0x38); word +0x1c and +0x20 provide the TX_FORMAT bits.
+- GLEngine: _gleCheckTexImageArgs (part_002.c:1932) rejects unlisted internalformats with GL_INVALID_ENUM; 0x8C40-0x8C43 would need adding. _gleTexLevelStorage (part_007.c:669) and _gleReqToBase (part_002.c:2920) also switch on internalformat.
+
+## Not established
+- Layout relation between the GLEngine texture object and `texImages = texture[0xc]` in the driver (texImages[0x2a]=internalFormat, [0x2c]=format, [0x2d]=type at byte 0x54/0x58/0x5a). This decides where an sRGB flag can be carried from engine to driver (candidate: keep internalformat 0x8C40.. in the stored field and test it in the driver, mapping to RGB8/RGBA8 in gld_selectTextureHardwareFormat).
+- Whether gamma-before-filter applies to all sampling paths used by the X1900 driver.
