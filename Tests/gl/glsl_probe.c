@@ -117,6 +117,10 @@ static void runtests(void) {
     /* other 1.20 features worth knowing about */
     render("array-ctor-120", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[3](0.25, 0.5, 0.75); gl_FragColor = vec4(a[0], a[1], a[2], 1.0); }\n", 64, 128, 191, 0);
     render("invariant-120", VS_PASS, "#version 120\ninvariant gl_FragColor;\nvoid main(){ gl_FragColor = vec4(1.0, 0.5, 0.0, 1.0); }\n", 255, 128, 0, 0);
+    render("transpose-mat3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(1.0,2.0,3.0, 4.0,5.0,6.0, 7.0,8.0,9.0); mat3 t = transpose(m); gl_FragColor = vec4(t[0][1] / 8.0, t[2][0] / 8.0, t[1][2] / 8.0, 1.0); }\n", 128, 96, 255, 0);
+    render("transpose-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(1.0); m[3][0] = 0.5; m[0][3] = 0.25; mat4 t = transpose(m); gl_FragColor = vec4(t[0][3], t[3][0], t[1][1], 1.0); }\n", 128, 64, 255, 0);
+    render("outerProduct-vec3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = outerProduct(vec3(1.0,0.5,0.25), vec3(0.5,1.0,0.0)); gl_FragColor = vec4(m[0][0], m[1][1], m[0][2], 1.0); }\n", 128, 128, 32, 0);
+    render("transpose-110-must-fail", VS_PASS, "void main(){ mat2 m = mat2(1.0); mat2 t = transpose(m); gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
     render("transpose-120", VS_PASS, "#version 120\nvoid main(){ mat2 m = mat2(1.0, 2.0, 3.0, 4.0); mat2 t = transpose(m); gl_FragColor = vec4(t[0][1] * 0.25, t[1][0] * 0.25, 0.0, 1.0); }\n", 191, 128, 0, 0);
     render("lowp-ignored-no", VS_PASS, "void main(){ gl_FragColor = vec4(gl_Color.rgb, 1.0); }\n", 255, 255, 255, 0);
     printf("DONE\n");
