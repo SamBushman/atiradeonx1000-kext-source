@@ -5459,6 +5459,9 @@ int _glGetString_Exec(glContext, name)
           break;
         case 0x4e:
           srcCursor = "GL_SGI_color_matrix";
+          break;
+        case 0x4f:
+          srcCursor = "GL_EXT_texture_sRGB";
         }
         if (srcCursor != (char *)0x0) {
           copiedChar = *srcCursor;
@@ -5474,7 +5477,7 @@ int _glGetString_Exec(glContext, name)
       }
 nextExtensionIndex:
       loopIndex = loopIndex + 1;
-      if (0x4e < (int)loopIndex) {
+      if (0x4f < (int)loopIndex) {
         *dstCursor = '\0';
         return (char *)(glContext + 0x759e);
       }

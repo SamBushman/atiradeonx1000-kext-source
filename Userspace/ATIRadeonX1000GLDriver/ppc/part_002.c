@@ -8952,7 +8952,7 @@ int gld_fillCapsBlock(ctx, stateBlock, pixelFormat)
    * Bit 19 stays clear until non-power-of-two REPEAT/mipmapped textures work (#9); with it set they sample wrongly or
    * are rejected. Deliberate deviation from stock. */
   stateBlock[0x49] = stateBlock[0x49] | 0xfff7ffff;
-  stateBlock[0x4b] = stateBlock[0x4b] | 0x74fc;
+  stateBlock[0x4b] = stateBlock[0x4b] | 0xf4fc;
   *(undefined2 *)((int)stateBlock + 0xee) = 0x12;
   stateBlock[0x4a] = stateBlock[0x4a] | 0x447f9e7;
   *(undefined2 *)(stateBlock + 0x3f) = 0x400;

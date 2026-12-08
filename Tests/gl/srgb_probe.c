@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 #include <OpenGL/gl.h>
 #include <OpenGL/glext.h>
 #include <GLUT/glut.h>
@@ -39,12 +40,42 @@ static void one(const char *name, GLint ifmt, GLenum fmt, int v, int expect, int
     printf("  RESULT %s v=%d: got %d,%d,%d expect %d glerr=0x%x %s\n", name, v, p[0], p[1], p[2], expect, err, ok ? "OK" : "WRONG"); }
     glDeleteTextures(1, &t);
 }
+static GLhandleARB mk(GLenum t, const char *src) {
+    GLhandleARB s = glCreateShaderObjectARB(t); GLint ok = 0; char log[1024] = "";
+    glShaderSourceARB(s, 1, &src, NULL); glCompileShaderARB(s);
+    glGetObjectParameterivARB(s, GL_OBJECT_COMPILE_STATUS_ARB, &ok); glGetInfoLogARB(s, sizeof log, NULL, log);
+    if (!ok) printf("  compile FAILED: %s\n", log);
+    return s;
+}
+/* sample an sRGB texture in a fragment shader (texture2D) */
+static void shader_check(const char *name, GLint ifmt, GLenum fmt, int v, int expect) {
+    unsigned char texels[4 * 4 * 4], p[4] = {9,9,9,9}; GLuint t; int i;
+    GLhandleARB vs = mk(GL_VERTEX_SHADER_ARB, "void main(){gl_Position=ftransform();gl_TexCoord[0]=gl_MultiTexCoord0;}");
+    GLhandleARB fs = mk(GL_FRAGMENT_SHADER_ARB, "uniform sampler2D s; void main(){gl_FragColor=texture2D(s,gl_TexCoord[0].xy);}");
+    GLhandleARB pr = glCreateProgramObjectARB();
+    for (i = 0; i < 16; i++) { texels[i*4] = texels[i*4+1] = texels[i*4+2] = v; texels[i*4+3] = 255; }
+    glAttachObjectARB(pr, vs); glAttachObjectARB(pr, fs); glLinkProgramARB(pr);
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexImage2D(GL_TEXTURE_2D, 0, ifmt, 4, 4, 0, fmt, GL_UNSIGNED_BYTE, texels);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glViewport(0, 0, 128, 128); glClearColor(0.5f,0.5f,0.5f,1); glClear(GL_COLOR_BUFFER_BIT);
+    glUseProgramObjectARB(pr); glUniform1iARB(glGetUniformLocationARB(pr, "s"), 0);
+    glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1); glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd();
+    glUseProgramObjectARB(0); glFinish();
+    glReadBuffer(GL_BACK); glReadPixels(64, 64, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, p);
+    total++; { int ok = abs(p[0] - expect) <= 3 && abs(p[1] - expect) <= 3; if (!ok) bad++;
+    printf("  RESULT %s v=%d: got %d,%d,%d expect %d %s\n", name, v, p[0], p[1], p[2], expect, ok ? "OK" : "WRONG"); }
+    glDeleteTextures(1, &t);
+}
 static void runtests(void) {
     int vals[3] = {64, 128, 200}, i;
+    { const char *ext = (const char *)glGetString(GL_EXTENSIONS); printf("GL_EXT_texture_sRGB advertised: %s\n", strstr(ext, "GL_EXT_texture_sRGB") ? "yes" : "no"); }
     for (i = 0; i < 3; i++) one("control-RGBA8", GL_RGBA8, GL_RGBA, vals[i], vals[i], GL_NEAREST);
     for (i = 0; i < 3; i++) one("SRGB8_ALPHA8-nearest", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]), GL_NEAREST);
     for (i = 0; i < 3; i++) one("SRGB8-nearest", GL_SRGB8, GL_RGB, vals[i], lin(vals[i]), GL_NEAREST);
     for (i = 0; i < 3; i++) one("SRGB8_ALPHA8-linear", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]), GL_LINEAR);
+    for (i = 0; i < 3; i++) shader_check("glsl-SRGB8_ALPHA8", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]));
+    shader_check("glsl-control-RGBA8", GL_RGBA8, GL_RGBA, 128, 128);
     one("control-RGBA8-after", GL_RGBA8, GL_RGBA, 128, 128, GL_NEAREST);
     printf("SUMMARY srgb_probe: %d checks, %d wrong\n", total, bad);
 }
