@@ -2346,6 +2346,12 @@ int gld_uploadNpotMips(ctxSaved, texture)
         }
       }
     }
+    if (_getenv("NPOT_FILL") != 0) {
+      for (npotRow = 0; npotRow < npotTotal / 4; npotRow++) {
+        ((uint *)((char *)backing + 0xda0))[npotRow] =
+             (((npotRow >> 3) & 0xff) << 24) | ((((npotRow >> 3) >> 8) & 0xff) << 16) | ((npotRow & 7) << 8) | 0xff;
+      }
+    }
     if ((*(uint *)(ctxSaved + 0x24) & 0x82) != 0) {
       gldFlushDataCacheRange(ctxSaved,(char *)backing + 0xda0,scratchInt7);
     }

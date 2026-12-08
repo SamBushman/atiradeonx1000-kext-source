@@ -67,9 +67,64 @@ static void npot_mip(const char *name, int w, int h, GLenum minf, GLenum wrap, f
     }
     printf("  tolerance check: %d of %d sample points outside tolerance (renderer: %s)\n", bad, n, glGetString(GL_RENDERER)); free(d); free(win);
 }
+static void npot_levels(const char *name, int w, int h) {
+    GLuint t; int k, nl = 0, ww = w, hh = h, bad = 0; unsigned char *d, px[4];
+    if (!want(name)) return;
+    printf("[L] %s %dx%d explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST\n", name, w, h);
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    for (k = 0; ; k++) {
+        int i; d = malloc(ww * hh * 4);
+        for (i = 0; i < ww * hh; i++) { d[4*i] = 40 * k + 20; d[4*i+1] = 255 - 40 * k; d[4*i+2] = 100; d[4*i+3] = 255; }
+        glTexImage2D(GL_TEXTURE_2D, k, GL_RGBA8, ww, hh, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); free(d); nl++;
+        if (ww == 1 && hh == 1) break; if (ww > 1) ww /= 2; if (hh > 1) hh /= 2;
+    }
+    err("glTexImage2D levels");
+    glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    for (k = 0; k < nl; k++) {
+        int vw = w >> k, vh = h >> k; if (vw < 1) vw = 1; if (vh < 1) vh = 1;
+        glViewport(0, 0, 128, 128); glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, vw, vh);
+        glColor4f(1,1,1,1); glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1);
+        glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd(); glFinish();
+        glReadBuffer(GL_BACK); glReadPixels(vw / 2, vh / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
+        printf("  level %d (draw %dx%d): got %u,%u,%u expect %d,%d,100 %s\n", k, vw, vh, px[0], px[1], px[2], 40*k+20, 255-40*k,
+               (abs(px[0] - (40*k+20)) < 3 && abs(px[1] - (255-40*k)) < 3) ? "OK" : "MISMATCH");
+        if (!(abs(px[0] - (40*k+20)) < 3 && abs(px[1] - (255-40*k)) < 3)) bad++;
+    }
+    glDisable(GL_TEXTURE_2D); printf("  levels wrong: %d of %d (renderer: %s)\n", bad, nl, glGetString(GL_RENDERER));
+}
+static void npot_decode(const char *name, int w, int h, int lvl) {
+    GLuint t; int k, ww = w, hh = h, x, y, vw, vh; unsigned char *d, px[4];
+    if (!want(name)) return;
+    printf("[D] %s %dx%d decode memory offset read for level %d (needs NPOT_FILL=1)\n", name, w, h, lvl);
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    for (k = 0; ; k++) {
+        d = calloc(ww * hh * 4, 1); glTexImage2D(GL_TEXTURE_2D, k, GL_RGBA8, ww, hh, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); free(d);
+        if (ww == 1 && hh == 1) break; if (ww > 1) ww /= 2; if (hh > 1) hh /= 2;
+    }
+    glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+    vw = w >> lvl; vh = h >> lvl; if (vw < 1) vw = 1; if (vh < 1) vh = 1;
+    glViewport(0, 0, 128, 128); glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, vw, vh);
+    glColor4f(1,1,1,1); glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1);
+    glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd(); glFinish(); glReadBuffer(GL_BACK);
+    for (y = 0; y < vh; y += (vh > 4 ? vh / 4 : 1)) for (x = 0; x < vw; x += (vw > 4 ? vw / 4 : 1)) {
+        glReadPixels(x, y, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
+        printf("  level %d texel(%d,%d): rgba %u,%u,%u,%u -> byte offset %u\n", lvl, x, y, px[0], px[1], px[2], px[3], (px[0] + 256 * px[1]) * 32 + px[2] * 4);
+    }
+    glDisable(GL_TEXTURE_2D);
+}
 static void runtests(void) {
     static int ran = 0; if (ran++) return;
     printf("NPOT advertised: %s\n", strstr((const char *)glGetString(GL_EXTENSIONS), "GL_ARB_texture_non_power_of_two") ? "yes" : "no");
+    npot_decode("D0 NPOT 100x60 level0", 100, 60, 0);
+    npot_decode("D1 NPOT 100x60 level1", 100, 60, 1);
+    npot_decode("D2 NPOT 100x60 level2", 100, 60, 2);
+    npot_levels("L1 POT 128x64", 128, 64);
+    npot_levels("L2 NPOT 100x60", 100, 60);
+    npot_levels("L3 NPOT 101x61", 101, 61);
     npot_mip("M1 POT 128x64 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP control", 128, 64, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1.0f, 1, 128);
     npot_mip("M2 NPOT 100x60 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP CLAMP", 100, 60, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1.0f, 1, 128);
     npot_mip("M3 NPOT 100x60 LINEAR_MIPMAP_NEAREST glGenerateMipmapEXT CLAMP", 100, 60, GL_LINEAR_MIPMAP_NEAREST, GL_CLAMP_TO_EDGE, 1.0f, 2, 128);
