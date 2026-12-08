@@ -2834,6 +2834,7 @@ int ilRewriteForTextureState(ctx, compileOutput, compileRecord, ilSource, scHand
   if (ctx != 0) {
     for (npotUnit = 0; npotUnit < 0x10; npotUnit = npotUnit + 1) {
       npotMask = gld_npotRepeatMaskForUnit(ctx,npotUnit);
+      gld_dbgHex5(4, npotUnit, npotMask, (int)*compileRecord, (int)compileRecord, ctx);  /* DBG-REMOVE */
       if (npotMask != 0) {
         *(uint *)(((unsigned char *)0x000015d0) + (int)*compileRecord + npotUnit * 4) = (uint)npotMask << 8;
       }

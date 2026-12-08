@@ -5688,6 +5688,7 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
     *(undefined4 *)(instanceSlotOffset + instanceTable) = newInstance;
   }
   else {
+    gld_dbgHex5(6, (int)programInstance, forceRecompile, programInstance[0x119], *(int *)(((unsigned char *)0x00001130) + glContext), 0);  /* DBG-REMOVE */
     if ((forceRecompile != 1) && (programInstance[0x119] == '\0')) goto storeX000011d0;
     *(undefined4 *)(instanceSlotOffset + instanceTable) = 0;
     (**(code **)(((unsigned char *)0x00001224) + glContext))(glContext,programInstance);
@@ -5700,6 +5701,7 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
   }
   programInstance = *(char **)(*(int *)(((unsigned char *)0x00001130) + glContext) * 4 + *(int *)(boundProgram + 0x70));
   *programInstance = '\0';
+  gld_dbgHex5(5, (int)programInstance, forceRecompile, boundProgram, *(int *)(((unsigned char *)0x00001130) + glContext), 0);  /* DBG-REMOVE */
   if (a1Ptr74_2[0x55] == '\0') {
     wordData = 0;
     wordCount = 0;
