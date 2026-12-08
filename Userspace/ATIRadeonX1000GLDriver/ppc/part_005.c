@@ -325,6 +325,7 @@ int gld_buildTextureHardwareState(ctxSaved, texture)
   else {
     texture[0x10] = scratchUint15 << 0x1e | *(uint *)(scratchUint16 * 0x20 + *texture + 0x48);
   }
+  gld_dbgHex5(*(byte *)((int)texture + 0x73) + 0, texture[0x15], texture[0x16], texture[0x17], texture[0x18], texture[0x10]);  /* DBG-REMOVE */
   scratchInt26 = texture[0xc];
   scratchChar29 = *(char *)((int)texture + 0x72);
   if (GH_U2F((unsigned int)(texture[0x24])) != *(float *)(scratchInt26 + 0x2c)) {
@@ -1989,6 +1990,27 @@ int gldTextureHasNonPowerOfTwoSize(texture)
     return 1;
   }
   return 0;
+}
+
+/* DBG-REMOVE: print five hardware-state words as hex */
+void gld_dbgHex5(tag, a, b, c, d, e)
+  int tag; uint a; uint b; uint c; uint d; uint e;
+{
+  char buf[64];
+  uint w[5];
+  int i;
+  int j;
+  w[0] = a; w[1] = b; w[2] = c; w[3] = d; w[4] = e;
+  buf[0] = 'H'; buf[1] = '0' + (tag % 10); buf[2] = ':';
+  for (i = 0; i < 5; i++) {
+    buf[3 + i * 9] = ' ';
+    for (j = 0; j < 8; j++) {
+      uint nib = (w[i] >> (28 - j * 4)) & 0xf;
+      buf[4 + i * 9 + j] = nib < 10 ? '0' + nib : 'a' + nib - 10;
+    }
+  }
+  buf[48] = 0;
+  _puts(buf);
 }
 
 /* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D (non-mipmapped

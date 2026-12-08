@@ -126,6 +126,9 @@ static void runtests(void) {
     npot_levels("L1 POT 128x64", 128, 64);
     npot_levels("L2 NPOT 100x60", 100, 60);
     npot_levels("L3 NPOT 101x61", 101, 61);
+    npot_levels("L4 NPOT 96x64 (width only)", 96, 64);
+    npot_levels("L5 NPOT 128x48 (height only)", 128, 48);
+    npot_levels("L6 NPOT 64x96 (height only, tall)", 64, 96);
     npot_mip("M1 POT 128x64 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP control", 128, 64, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1.0f, 1, 128);
     npot_mip("M2 NPOT 100x60 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP CLAMP", 100, 60, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1.0f, 1, 128);
     npot_mip("M3 NPOT 100x60 LINEAR_MIPMAP_NEAREST glGenerateMipmapEXT CLAMP", 100, 60, GL_LINEAR_MIPMAP_NEAREST, GL_CLAMP_TO_EDGE, 1.0f, 2, 128);
