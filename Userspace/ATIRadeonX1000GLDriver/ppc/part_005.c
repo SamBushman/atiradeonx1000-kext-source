@@ -2018,6 +2018,9 @@ int gld_npotRepeatMask(texture)
   if ((*(byte *)(texImages + 1) & 0xf) != 3) {
     return 0;
   }
+  if ((ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2) {
+    return 0;
+  }
   levelRecord = *(short *)(texImages + 0x3c) * 0x18 + texImages;
   borderWidth = (uint)*(byte *)(levelRecord + 0xaa);
   levelWidth = (uint)*(ushort *)(levelRecord + 0xa4) + borderWidth * -2;
@@ -3048,7 +3051,7 @@ setScratchFlag41:
         scratchUint22 = 1;
       }
       if (((scratchUint28 & scratchUint28 - 1) != 0) || ((scratchUint22 & scratchUint22 - 1) != 0)) {
-        if (1) { /* #9 experiment: mipmapped NPOT 2D filters are no longer rejected here */
+        if ((ushort)(*(short *)(scratchInt25 + 0x16) + 0xda00U) < 2) {
           scratchUint27 = *(ushort *)(scratchInt25 + 0x10);
           if (scratchUint27 < 0x8744) {
             if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370)) {
