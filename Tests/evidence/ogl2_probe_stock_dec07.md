@@ -25,3 +25,25 @@ Program: `Tests/gl/ogl2_probe.c` (GLUT client, no driver or install change). G5 
 ## What this changes
 - #8: the whole MRT path works on stock. The only missing piece for GL_ARB_draw_buffers is the advertise bit (idx 22), at least for the 2-target FBO shader case tested. 3-4 targets, non-FBO draw buffers and the fixed-function path were not tested.
 - #9: GLEngine's bit 0x80000 is the gate (stock rejects NPOT 2D with INVALID_VALUE). Whether GLDriver then renders NPOT 2D textures is the next live question and needs the bit set in a rebuilt GLEngine or GLDriver.
+
+## Rebuilt GLDriver with the two bits set (Dec 7 2026, later) - redirect harness, nothing installed
+Image: GLDriver `gld_c485a339` (commit c485a339: `gld_fillCapsBlock` word0 `|= 0xffffffff`, i.e. only bits 19 and 22 added) + GLEngine `gleng_p315b`, loaded through `gld_redirect.dylib` (env `~/rung3/ut_env_ogl2_c485a339`, G5). Build: 0 compile failures, code-model gate OK (0 nl_symbol_ptr). Control: the same probe under `ut_env_2593a8cd` (unchanged rebuilt pair) reproduces the stock results exactly. Outputs: `dec07_ogl2_probe/redirect_control_2593a8cd.txt`, `redirect_caps_bits_c485a339.txt`. Kernel and system install untouched; panic.log unchanged (243419).
+
+| check | control (2593a8cd) | new (c485a339) |
+|---|---|---|
+| GL_ARB_draw_buffers / GL_ARB_texture_non_power_of_two advertised | no / no | yes / yes |
+| MRT, 2 targets, gl_FragData[0..1] | correct | correct |
+| NPOT 100x60 NEAREST/CLAMP: accepted; 225 pattern sample points | rejected 0x501 | accepted; 0 mismatch |
+| NPOT 101x61 NEAREST/CLAMP: 225 pattern sample points | rejected | 0 mismatch when run first |
+| NPOT 100x60 LINEAR/CLAMP | rejected | accepted, centre value plausible (not checked per texel) |
+| NPOT 100x60 NEAREST/REPEAT, texcoord 0..2 | rejected | accepted but WRONG: 218 of 225 sample points mismatch (rows read as texel row 0) |
+| NPOT 100x60 mipmapped (LINEAR_MIPMAP_LINEAR, GENERATE_MIPMAP) | rejected | still rejected, GL_INVALID_VALUE at glTexImage2D |
+| size scan 12 widths x 6 heights, none a power of two, NEAREST/CLAMP | all rejected | all accepted |
+| NPOT RECTANGLE | ok | ok |
+
+Observed, not explained: in one run, 101x61 NEAREST/CLAMP raised GL_INVALID_VALUE at glTexImage2D when it came after a REPEAT texture (E3), but not when run first (E1) or in the size scan; 100x60 after the REPEAT texture was fine (E4). Cause not established.
+
+Conclusions the data supports:
+1. Setting the two bits is enough for MRT (#8) and for NPOT 2D with NEAREST/LINEAR + CLAMP_TO_EDGE (#9).
+2. #9 is NOT done: REPEAT-wrapped NPOT textures sample wrongly, mipmapped NPOT is rejected, and one state-dependent GL_INVALID_VALUE is unexplained.
+3. Advertising GL_ARB_texture_non_power_of_two while REPEAT is wrong could make applications that test the extension render incorrectly. This image must not be installed as is; it is a test image only. Not tested: the GL suite or any game against this image.

@@ -122,6 +122,56 @@ static void npot_case(const char *name, GLenum target, int w, int h, GLenum minf
     px("window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored)", 64, 64);
     free(d);
 }
+static void npot_pattern(const char *name, GLenum target, int w, int h, GLenum filt, GLenum wrap, float reps) {
+    GLuint t; unsigned char *d = malloc(w * h * 4), *win = malloc(128 * 128 * 4); int x, y, bad = 0, shown = 0, n = 0;
+    printf("[C] pattern %s %dx%d texcoord range 0..%g\n", name, w, h, reps);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        unsigned char *q = d + 4 * (y * w + x); q[0] = x * 2; q[1] = y * 4; q[2] = 128; q[3] = 255; }
+    glGenTextures(1, &t); glBindTexture(target, t);
+    glTexParameteri(target, GL_TEXTURE_MIN_FILTER, filt); glTexParameteri(target, GL_TEXTURE_MAG_FILTER, filt);
+    glTexParameteri(target, GL_TEXTURE_WRAP_S, wrap); glTexParameteri(target, GL_TEXTURE_WRAP_T, wrap);
+    glGetError(); glTexImage2D(target, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); err("glTexImage2D");
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0); glViewport(0, 0, 128, 128);
+    glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT);
+    glEnable(target); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE); glColor4f(1,1,1,1);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(reps,0); glVertex2f(1,-1);
+    glTexCoord2f(reps,reps); glVertex2f(1,1); glTexCoord2f(0,reps); glVertex2f(-1,1);
+    glEnd(); glDisable(target); glFinish(); glReadBuffer(GL_BACK);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, win);
+    for (y = 4; y < 124; y += 8) for (x = 4; x < 124; x += 8) {   /* sample points away from texel edges */
+        float u = (x + 0.5f) / 128.0f * reps, v = (y + 0.5f) / 128.0f * reps; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
+        u -= (float)(int)u; v -= (float)(int)v; tx = (int)(u * w); ty = (int)(v * h);
+        if (filt == GL_NEAREST) {
+            n++;
+            if (g[0] != (unsigned char)(tx * 2) || g[1] != (unsigned char)(ty * 4) || g[2] != 128) {
+                bad++; if (shown++ < 4) printf("    MISMATCH win(%d,%d) got %u,%u,%u expect %u,%u,128 (texel %d,%d)\n", x, y, g[0], g[1], g[2], tx*2, ty*4, tx, ty);
+            }
+        }
+    }
+    printf("  nearest-sample check: %d of %d sample points mismatch\n", bad, n);
+    if (filt != GL_NEAREST) printf("  (non-nearest filter: values not checked, centre = %u,%u,%u)\n", win[4*(64*128+64)], win[4*(64*128+64)+1], win[4*(64*128+64)+2]);
+    free(d); free(win);
+}
+static void size_scan(void) {
+    static const int ws[] = {3, 5, 33, 63, 65, 99, 100, 101, 102, 127, 129, 300};
+    static const int hs[] = {3, 5, 60, 61, 100, 129};
+    int i, j; GLuint t; unsigned char *d = calloc(300 * 300, 4);
+    printf("[D] glTexImage2D size scan, NEAREST/CLAMP_TO_EDGE (A = accepted, . = GL error)\n      h:");
+    for (j = 0; j < 6; j++) printf(" %4d", hs[j]);
+    printf("\n");
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    for (i = 0; i < 12; i++) {
+        printf("  w=%4d:", ws[i]);
+        for (j = 0; j < 6; j++) {
+            glGetError(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, ws[i], hs[j], 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+            printf("    %c", glGetError() == GL_NO_ERROR ? 'A' : '.');
+        }
+        printf("\n");
+    }
+    free(d);
+}
 static void runtests(void) {
     const char *ext; static int ran = 0;
     if (ran++) return;
@@ -153,6 +203,17 @@ static void runtests(void) {
     npot_case("NPOT 2D NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 0);
     npot_case("NPOT 2D mipmapped LINEAR_MIPMAP_LINEAR/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_LINEAR_MIPMAP_LINEAR, GL_CLAMP_TO_EDGE, 1);
     npot_case("NPOT RECTANGLE NEAREST/CLAMP_TO_EDGE", GL_TEXTURE_RECTANGLE_EXT, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 0);
+    npot_pattern("POT control 64x64 NEAREST/CLAMP", GL_TEXTURE_2D, 64, 64, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    npot_pattern("NPOT 100x60 NEAREST/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    npot_pattern("NPOT 100x60 NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
+    npot_pattern("NPOT 101x61 NEAREST/CLAMP_TO_EDGE (odd sizes)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    npot_pattern("NPOT 100x60 LINEAR/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_LINEAR, GL_CLAMP_TO_EDGE, 1.0f);
+    size_scan();
+    printf("[E] order check for the 101x61 pattern case\n");
+    npot_pattern("E1 NPOT 101x61 NEAREST/CLAMP (first)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    npot_pattern("E2 NPOT 100x60 NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
+    npot_pattern("E3 NPOT 101x61 NEAREST/CLAMP (after a REPEAT texture)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    npot_pattern("E4 NPOT 100x60 NEAREST/CLAMP (after a REPEAT texture)", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
     printf("DONE\n"); fflush(stdout);
     exit(0);
 }
