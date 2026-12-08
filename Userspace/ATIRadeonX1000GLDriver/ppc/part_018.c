@@ -2504,6 +2504,7 @@ uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask
 
   scratchReg = ilNextCounterValue(programRecord) & 0xffff;
   scratchTok = scratchReg | 0x440000;
+  gld_dbgHex5(1, repeatMask, scratchReg, *coordWord, *coordExtra, programRecord);  /* DBG-REMOVE */
   srcTok = (*coordWord & 0xffff) | (*coordWord & 0x3f0000) | 0x400000;
   modWord = 0x3210;
   if ((*coordWord & 0x400000) != 0) {
