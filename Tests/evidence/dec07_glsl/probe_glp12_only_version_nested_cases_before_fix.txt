@@ -1,0 +1,144 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_p315b/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_2593a8cd/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+GL_VERSION 1.5 ATI-1.4.19 | GLSL 1.10 | RENDERER ATI Radeon X1900 OpenGL Engine
+[110-baseline]
+  110-baseline VS: compile OK
+  110-baseline FS: compile OK
+  link OK
+  RESULT 110-baseline: pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+[no-version]
+  no-version VS: compile OK
+  no-version FS: compile OK
+  link OK
+  RESULT no-version: pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+[version-120]
+  version-120 VS: compile OK
+  version-120 FS: compile OK
+  link OK
+  RESULT version-120: pixel 0,0,255 expect 0,0,255 OK  (glGetError 0x0000)
+[version-130-must-fail]
+  version-130-must-fail VS: compile OK
+  version-130-must-fail FS: compile FAILED log: ERROR: 0:1: '' :  Version number not supported by GL2
+
+  RESULT version-130-must-fail: compile failed
+[version-100-must-fail]
+  version-100-must-fail VS: compile OK
+  version-100-must-fail FS: compile FAILED log: ERROR: 0:1: '' :  Version number not supported by GL2
+
+  RESULT version-100-must-fail: compile failed
+[nested-ifdef-A]
+  nested-ifdef-A VS: compile OK
+  nested-ifdef-A FS: compile OK
+  link OK
+  RESULT nested-ifdef-A: pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+[nested-ifdef-B]
+  nested-ifdef-B VS: compile OK
+  nested-ifdef-B FS: compile OK
+  link OK
+  RESULT nested-ifdef-B: pixel 0,255,255 expect 0,255,255 OK  (glGetError 0x0000)
+[nested-ifdef-C]
+  nested-ifdef-C VS: compile OK
+  nested-ifdef-C FS: compile FAILED log: ERROR: 0:15: 'c' : undeclared identifier 
+ERROR: 0:15: 'assign' :  cannot convert from 'float' to 'FragColor 4-component vector of float'
+
+  RESULT nested-ifdef-C: compile failed
+[nested-if-expr]
+  nested-if-expr VS: compile OK
+  nested-if-expr FS: compile OK
+  link OK
+  RESULT nested-if-expr: pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+[skip-nested-endif]
+  skip-nested-endif VS: compile OK
+  skip-nested-endif FS: compile FAILED log: ERROR: 0:6: 'junk' : undeclared identifier 
+ERROR: 0:8: 'gl_FragColor' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT skip-nested-endif: compile failed
+[skip-nested-else-after]
+  skip-nested-else-after VS: compile OK
+  skip-nested-else-after FS: compile FAILED log: ERROR: 0:11: 'c' : undeclared identifier 
+ERROR: 0:11: 'assign' :  cannot convert from 'float' to 'FragColor 4-component vector of float'
+
+  RESULT skip-nested-else-after: compile failed
+[skip-three-deep]
+  skip-three-deep VS: compile OK
+  skip-three-deep FS: compile FAILED log: ERROR: 0:15: 'c' : undeclared identifier 
+ERROR: 0:15: 'assign' :  cannot convert from 'float' to 'FragColor 4-component vector of float'
+
+  RESULT skip-three-deep: compile failed
+[skip-then-reuse-depth]
+  skip-then-reuse-depth VS: compile OK
+  skip-then-reuse-depth FS: compile OK
+  link OK
+  RESULT skip-then-reuse-depth: pixel 128,255,128 expect 128,255,128 OK  (glGetError 0x0000)
+[elif-chain]
+  elif-chain VS: compile OK
+  elif-chain FS: compile OK
+  link OK
+  RESULT elif-chain: pixel 128,64,191 expect 128,64,191 OK  (glGetError 0x0000)
+[else-after-else-must-fail]
+  else-after-else-must-fail VS: compile OK
+  else-after-else-must-fail FS: compile OK
+  link OK
+  RESULT else-after-else-must-fail: pixel 255,255,255 expect 0,0,0 WRONG  (glGetError 0x0000)
+[endif-without-if-must-fail]
+  endif-without-if-must-fail VS: compile OK
+  endif-without-if-must-fail FS: compile FAILED log: ERROR: 0:2: '' : syntax error #endif mismatch
+
+  RESULT endif-without-if-must-fail: compile failed
+[mat3-from-mat4-110-must-fail]
+  mat3-from-mat4-110-must-fail VS: compile OK
+  mat3-from-mat4-110-must-fail FS: compile FAILED log: ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+  RESULT mat3-from-mat4-110-must-fail: compile failed
+[mat3-from-mat4-120]
+  mat3-from-mat4-120 VS: compile OK
+  mat3-from-mat4-120 FS: compile FAILED log: ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+  RESULT mat3-from-mat4-120: compile failed
+[mat4-from-mat3-120]
+  mat4-from-mat3-120 VS: compile OK
+  mat4-from-mat3-120 FS: compile FAILED log: ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+  RESULT mat4-from-mat3-120: compile failed
+[pointcoord-120]
+  pointcoord-120 VS: compile OK
+  pointcoord-120 FS: compile FAILED log: ERROR: 0:2: 'gl_PointCoord' : undeclared identifier 
+ERROR: 0:2: 'x' :  field selection requires structure, vector, or matrix on left hand side 
+ERROR: 0:2: 'y' :  field selection requires structure, vector, or matrix on left hand side 
+
+  RESULT pointcoord-120: compile failed
+[mat3x4-type-120]
+  mat3x4-type-120 VS: compile OK
+  mat3x4-type-120 FS: compile FAILED log: ERROR: 0:2: 'mat3x4' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat3x4-type-120: compile failed
+[array-ctor-120]
+  array-ctor-120 VS: compile OK
+  array-ctor-120 FS: compile FAILED log: ERROR: 0:2: '=' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT array-ctor-120: compile failed
+[invariant-120]
+  invariant-120 VS: compile OK
+  invariant-120 FS: compile FAILED log: ERROR: 0:2: 'invariant' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT invariant-120: compile failed
+[transpose-120]
+  transpose-120 VS: compile OK
+  transpose-120 FS: compile FAILED log: ERROR: 0:2: 'transpose' : no matching overloaded function found 
+ERROR: 0:2: '=' :  cannot convert from 'const float' to '2X2 matrix of float'
+
+  RESULT transpose-120: compile failed
+[lowp-ignored-no]
+  lowp-ignored-no VS: compile OK
+  lowp-ignored-no FS: compile OK
+  link OK
+  RESULT lowp-ignored-no: pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)
+DONE

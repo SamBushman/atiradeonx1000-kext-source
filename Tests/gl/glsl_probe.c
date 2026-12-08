@@ -58,6 +58,19 @@ static void runtests(void) {
         "#ifdef OUTER\n#ifdef INNER\n vec4 c = vec4(0.0);\n#else\n vec4 c = vec4(0.1);\n#endif\n#else\n#ifdef OTHER\n vec4 c = vec4(0.2);\n#else\n vec4 c = vec4(1.0, 0.0, 1.0, 1.0);\n#endif\n#endif\n gl_FragColor = c; }\n", 255, 0, 255, 0);
     render("nested-if-expr", VS_PASS,
         "#define A 1\n#define B 0\nvoid main(){\n#if A\n#if B\n vec4 c = vec4(0.0);\n#else\n vec4 c = vec4(0.25, 0.5, 0.75, 1.0);\n#endif\n#endif\n gl_FragColor = c; }\n", 64, 128, 191, 0);
+    /* more #10 cases: nested conditionals inside a SKIPPED region */
+    render("skip-nested-endif", VS_PASS,
+        "void main(){\n#ifdef NO1\n#ifdef NO2\n junk junk\n#endif\n junk\n#endif\n gl_FragColor = vec4(0.0, 0.5, 1.0, 1.0); }\n", 0, 128, 255, 0);
+    render("skip-nested-else-after", VS_PASS,
+        "void main(){\n#ifdef NO1\n#ifdef NO2\n junk\n#else\n junk2\n#endif\n#else\n vec4 c = vec4(1.0, 0.5, 0.0, 1.0);\n#endif\n gl_FragColor = c; }\n", 255, 128, 0, 0);
+    render("skip-three-deep", VS_PASS,
+        "void main(){\n#if 0\n#if 1\n#ifdef X\n junk\n#else\n junk\n#endif\n#else\n junk\n#endif\n#else\n vec4 c = vec4(0.25, 0.25, 0.5, 1.0);\n#endif\n gl_FragColor = c; }\n", 64, 64, 128, 0);
+    render("skip-then-reuse-depth", VS_PASS,
+        "void main(){ vec4 c = vec4(0.0);\n#ifdef NO\n#ifdef NO2\n#else\n#endif\n#endif\n#ifdef YES_NOT\n#else\n c = vec4(0.5, 1.0, 0.5, 1.0);\n#endif\n gl_FragColor = c; }\n", 128, 255, 128, 0);
+    render("elif-chain", VS_PASS,
+        "#define V 2\nvoid main(){\n#if V == 1\n vec4 c = vec4(0.0);\n#elif V == 2\n vec4 c = vec4(0.5, 0.25, 0.75, 1.0);\n#elif V == 3\n vec4 c = vec4(1.0);\n#else\n vec4 c = vec4(0.1);\n#endif\n gl_FragColor = c; }\n", 128, 64, 191, 0);
+    render("else-after-else-stock-accepts", VS_PASS, "void main(){\n#ifdef X\n#else\n#else\n#endif\n gl_FragColor = vec4(1.0); }\n", 255, 255, 255, 0);
+    render("endif-without-if-must-fail", VS_PASS, "void main(){\n#endif\n gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
     /* #13 matN(matM) */
     render("mat3-from-mat4-110-must-fail", VS_PASS, "#version 110\nvoid main(){ mat4 m = mat4(2.0); mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.5, 0.0, 0.0, 1.0); }\n", 0, 0, 0, 0);
     render("mat3-from-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(2.0); m[1][1] = 1.0; mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.25, n[1][1] * 0.5, n[2][2] * 0.25, 1.0); }\n", 128, 128, 128, 0);

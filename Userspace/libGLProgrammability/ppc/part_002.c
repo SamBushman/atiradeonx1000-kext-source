@@ -495,7 +495,10 @@ int _CPPelse(matchElse, yylvalpp, unusedArg3, unusedArg4, unusedArg5, unusedArg6
         }
         if (directiveAtom != _endifAtom) break;
         skipDepth = skipDepth + -1;
-        if (skipDepth < 1) {
+        /* OpenGL 2.x backport (tiger-opengl2-backport #10, Dec 7 2026): stock tests 'skipDepth < 1' here (addic. r18,r18,-1; bgt), so the
+         * #endif of a NESTED #if/#ifdef/#ifndef inside a skipped region (skipDepth 1 -> 0) was taken for the #endif that closes the skip,
+         * ending the skip one level early. The 3Dlabs reference preprocessor this code derives from tests '--depth < 0'. */
+        if (skipDepth < 0) {
           *(undefined4 *)(*(int *)(*(int *)cppRef + 0x138) * 4 + *(int *)cppRef + 0x38) = 0;
           *(int *)(*(int *)cppRef + 0x138) = *(int *)(*(int *)cppRef + 0x138) + -1;
           ifDepth = *(int *)(*(int *)cppRef + 0x34);
@@ -505,6 +508,9 @@ int _CPPelse(matchElse, yylvalpp, unusedArg3, unusedArg4, unusedArg5, unusedArg6
           *(int *)(*(int *)cppRef + 0x34) = ifDepth + -1;
           return 0x10e;
         }
+        /* a '#else' met inside the skipped nested construct marked its else-seen slot (_ChkCorrectElseNesting); clear it with the
+         * level, as the active-path #endif does, or the next construct at this depth gets a false '#else after a #else' (#10) */
+        *(undefined4 *)(*(int *)(*(int *)cppRef + 0x138) * 4 + *(int *)cppRef + 0x38) = 0;
         *(int *)(*(int *)cppRef + 0x138) = *(int *)(*(int *)cppRef + 0x138) + -1;
         unusedArg7 = *(int *)cppRef;
         *(int *)(unusedArg7 + 0x34) = *(int *)(unusedArg7 + 0x34) + -1;
