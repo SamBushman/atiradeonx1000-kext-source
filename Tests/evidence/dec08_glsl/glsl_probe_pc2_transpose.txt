@@ -1,0 +1,402 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_82f193f6/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_4aae93f4/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+GL_VERSION 1.5 ATI-1.4.19 | GLSL 1.10 | RENDERER ATI Radeon X1900 OpenGL Engine
+[110-baseline]
+  110-baseline VS: compile OK
+  110-baseline FS: compile OK
+  link OK
+  RESULT 110-baseline: pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+[no-version]
+  no-version VS: compile OK
+  no-version FS: compile OK
+  link OK
+  RESULT no-version: pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+[version-120]
+  version-120 VS: compile OK
+  version-120 FS: compile OK
+  link OK
+  RESULT version-120: pixel 0,0,255 expect 0,0,255 OK  (glGetError 0x0000)
+[version-130-must-fail]
+  version-130-must-fail VS: compile OK
+  version-130-must-fail FS: compile FAILED log: ERROR: 0:1: '' :  Version number not supported by GL2
+
+  RESULT version-130-must-fail: compile failed
+[version-100-must-fail]
+  version-100-must-fail VS: compile OK
+  version-100-must-fail FS: compile FAILED log: ERROR: 0:1: '' :  Version number not supported by GL2
+
+  RESULT version-100-must-fail: compile failed
+[nested-ifdef-A]
+  nested-ifdef-A VS: compile OK
+  nested-ifdef-A FS: compile OK
+  link OK
+  RESULT nested-ifdef-A: pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+[nested-ifdef-B]
+  nested-ifdef-B VS: compile OK
+  nested-ifdef-B FS: compile OK
+  link OK
+  RESULT nested-ifdef-B: pixel 0,255,255 expect 0,255,255 OK  (glGetError 0x0000)
+[nested-ifdef-C]
+  nested-ifdef-C VS: compile OK
+  nested-ifdef-C FS: compile OK
+  link OK
+  RESULT nested-ifdef-C: pixel 255,0,255 expect 255,0,255 OK  (glGetError 0x0000)
+[nested-if-expr]
+  nested-if-expr VS: compile OK
+  nested-if-expr FS: compile OK
+  link OK
+  RESULT nested-if-expr: pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+[skip-nested-endif]
+  skip-nested-endif VS: compile OK
+  skip-nested-endif FS: compile OK
+  link OK
+  RESULT skip-nested-endif: pixel 0,128,255 expect 0,128,255 OK  (glGetError 0x0000)
+[skip-nested-else-after]
+  skip-nested-else-after VS: compile OK
+  skip-nested-else-after FS: compile OK
+  link OK
+  RESULT skip-nested-else-after: pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)
+[skip-three-deep]
+  skip-three-deep VS: compile OK
+  skip-three-deep FS: compile OK
+  link OK
+  RESULT skip-three-deep: pixel 64,64,128 expect 64,64,128 OK  (glGetError 0x0000)
+[skip-then-reuse-depth]
+  skip-then-reuse-depth VS: compile OK
+  skip-then-reuse-depth FS: compile OK
+  link OK
+  RESULT skip-then-reuse-depth: pixel 128,255,128 expect 128,255,128 OK  (glGetError 0x0000)
+[elif-chain]
+  elif-chain VS: compile OK
+  elif-chain FS: compile OK
+  link OK
+  RESULT elif-chain: pixel 128,64,191 expect 128,64,191 OK  (glGetError 0x0000)
+[else-after-else-stock-accepts]
+  else-after-else-stock-accepts VS: compile OK
+  else-after-else-stock-accepts FS: compile OK
+  link OK
+  RESULT else-after-else-stock-accepts: pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)
+[endif-without-if-must-fail]
+  endif-without-if-must-fail VS: compile OK
+  endif-without-if-must-fail FS: compile FAILED log: ERROR: 0:2: '' : syntax error #endif mismatch
+
+  RESULT endif-without-if-must-fail: compile failed
+[mat3-from-mat4-110-must-fail]
+  mat3-from-mat4-110-must-fail VS: compile OK
+  mat3-from-mat4-110-must-fail FS: compile FAILED log: ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+  RESULT mat3-from-mat4-110-must-fail: compile failed
+[mat3-from-mat4-120]
+  mat3-from-mat4-120 VS: compile OK
+  mat3-from-mat4-120 FS: compile OK
+  link OK
+  RESULT mat3-from-mat4-120: pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)
+[mat4-from-mat3-120]
+  mat4-from-mat3-120 VS: compile OK
+  mat4-from-mat3-120 FS: compile OK
+  link OK
+  RESULT mat4-from-mat3-120: pixel 128,255,64 expect 128,255,64 OK  (glGetError 0x0000)
+[mat3-from-mat4-values]
+  mat3-from-mat4-values VS: compile OK
+  mat3-from-mat4-values FS: compile OK
+  link OK
+  RESULT mat3-from-mat4-values: pixel 128,51,64 expect 128,51,64 OK  (glGetError 0x0000)
+[mat3-from-mat4-corner]
+  mat3-from-mat4-corner VS: compile OK
+  mat3-from-mat4-corner FS: compile OK
+  link OK
+  RESULT mat3-from-mat4-corner: pixel 89,26,179 expect 89,26,179 OK  (glGetError 0x0000)
+[mat2-from-mat4-values]
+  mat2-from-mat4-values VS: compile OK
+  mat2-from-mat4-values FS: compile OK
+  link OK
+  RESULT mat2-from-mat4-values: pixel 128,51,153 expect 128,51,153 OK  (glGetError 0x0000)
+[mat2-from-mat3-values]
+  mat2-from-mat3-values VS: compile OK
+  mat2-from-mat3-values FS: compile OK
+  link OK
+  RESULT mat2-from-mat3-values: pixel 102,51,128 expect 102,51,128 OK  (glGetError 0x0000)
+[mat4-from-mat2-padding]
+  mat4-from-mat2-padding VS: compile OK
+  mat4-from-mat2-padding FS: compile OK
+  link OK
+  RESULT mat4-from-mat2-padding: pixel 51,77,128 expect 51,77,128 OK  (glGetError 0x0000)
+[mat3-from-mat2-padding]
+  mat3-from-mat2-padding VS: compile OK
+  mat3-from-mat2-padding FS: compile OK
+  link OK
+  RESULT mat3-from-mat2-padding: pixel 77,255,0 expect 77,255,0 OK  (glGetError 0x0000)
+[mat4-from-mat3-padding-values]
+  mat4-from-mat3-padding-values VS: compile OK
+  mat4-from-mat3-padding-values FS: compile OK
+  link OK
+  RESULT mat4-from-mat3-padding-values: pixel 204,255,0 expect 204,255,0 OK  (glGetError 0x0000)
+[mat3-from-const-mat4]
+  mat3-from-const-mat4 VS: compile OK
+  mat3-from-const-mat4 FS: compile OK
+  link OK
+  RESULT mat3-from-const-mat4: pixel 128,0,128 expect 128,0,128 OK  (glGetError 0x0000)
+[mat3-from-mat4-function-param]
+  mat3-from-mat4-function-param VS: compile OK
+  mat3-from-mat4-function-param FS: compile OK
+  link OK
+  RESULT mat3-from-mat4-function-param: pixel 128,51,64 expect 128,51,64 OK  (glGetError 0x0000)
+[mat3-from-mat3-same-120]
+  mat3-from-mat3-same-120 VS: compile OK
+  mat3-from-mat3-same-120 FS: compile OK
+  link OK
+  RESULT mat3-from-mat3-same-120: pixel 102,204,230 expect 102,204,230 OK  (glGetError 0x0000)
+[mat3-two-args-must-fail-120]
+  mat3-two-args-must-fail-120 VS: compile OK
+  mat3-two-args-must-fail-120 FS: compile FAILED log: ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+  RESULT mat3-two-args-must-fail-120: compile failed
+[implicit-int-to-float-120]
+  implicit-int-to-float-120 VS: compile OK
+  implicit-int-to-float-120 FS: compile OK
+  link OK
+  RESULT implicit-int-to-float-120: pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)
+[implicit-int-arg-120]
+  implicit-int-arg-120 VS: compile OK
+  implicit-int-arg-120 FS: compile OK
+  link OK
+  RESULT implicit-int-arg-120: pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+[implicit-int-110-must-fail]
+  implicit-int-110-must-fail VS: compile OK
+  implicit-int-110-must-fail FS: compile FAILED log: ERROR: 0:2: '=' :  cannot convert from 'const int' to 'float'
+
+  RESULT implicit-int-110-must-fail: compile failed
+[const-array-init-120]
+  const-array-init-120 VS: compile OK
+  const-array-init-120 FS: compile FAILED log: ERROR: 0:2: 'const float' : cannot declare arrays of this type 
+ERROR: 0:2: '=' : syntax error parse error
+
+  RESULT const-array-init-120: compile failed
+[array-length-120]
+  array-length-120 VS: compile OK
+  array-length-120 FS: compile FAILED log: ERROR: 0:2: '.' : cannot apply dot operator to an array 
+ERROR: 0:2: 'length' :  field selection requires structure, vector, or matrix on left hand side 
+ERROR: 0:2: '(' : syntax error parse error
+
+  RESULT array-length-120: compile failed
+[outerProduct-120]
+  outerProduct-120 VS: compile OK
+  outerProduct-120 FS: compile OK
+  link OK
+  RESULT outerProduct-120: pixel 32,64,128 expect 32,64,128 OK  (glGetError 0x0000)
+[centroid-varying-120]
+  centroid-varying-120 VS: compile OK
+  centroid-varying-120 FS: compile OK
+  link OK
+  RESULT centroid-varying-120: pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)
+[invariant-varying-110]
+  invariant-varying-110 VS: compile OK
+  invariant-varying-110 FS: compile OK
+  link OK
+  RESULT invariant-varying-110: pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)
+[sampler-textureprojlod-120]
+  sampler-textureprojlod-120 VS: compile OK
+  sampler-textureprojlod-120 FS: compile OK
+  link OK
+  RESULT sampler-textureprojlod-120: pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)
+[uniform-init-110]
+  uniform-init-110 VS: compile OK
+  uniform-init-110 FS: compile OK
+  link OK
+  RESULT uniform-init-110: pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)
+[fn-exact-float-120]
+  fn-exact-float-120 VS: compile OK
+  fn-exact-float-120 FS: compile OK
+  link OK
+  RESULT fn-exact-float-120: pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+[fn-exact-float-110]
+  fn-exact-float-110 VS: compile OK
+  fn-exact-float-110 FS: compile OK
+  link OK
+  RESULT fn-exact-float-110: pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+[builtin-max-int-120]
+  builtin-max-int-120 VS: compile OK
+  builtin-max-int-120 FS: compile OK
+  link OK
+  RESULT builtin-max-int-120: pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+[builtin-pow-int-120]
+  builtin-pow-int-120 VS: compile OK
+  builtin-pow-int-120 FS: compile OK
+  link OK
+  RESULT builtin-pow-int-120: pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)
+[fn-two-arg-mixed-120]
+  fn-two-arg-mixed-120 VS: compile OK
+  fn-two-arg-mixed-120 FS: compile OK
+  link OK
+  RESULT fn-two-arg-mixed-120: pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+[fn-int-to-float-second-120]
+  fn-int-to-float-second-120 VS: compile OK
+  fn-int-to-float-second-120 FS: compile OK
+  link OK
+  RESULT fn-int-to-float-second-120: pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+[fn-int-arg-110-must-fail]
+  fn-int-arg-110-must-fail VS: compile OK
+  fn-int-arg-110-must-fail FS: compile FAILED log: ERROR: 0:3: 'half_' : no matching overloaded function found 
+
+  RESULT fn-int-arg-110-must-fail: compile failed
+[builtin-max-int-110-must-fail]
+  builtin-max-int-110-must-fail VS: compile OK
+  builtin-max-int-110-must-fail FS: compile FAILED log: ERROR: 0:2: 'max' : no matching overloaded function found 
+
+  RESULT builtin-max-int-110-must-fail: compile failed
+[fn-overload-exact-wins-120]
+  fn-overload-exact-wins-120 VS: compile OK
+  fn-overload-exact-wins-120 FS: compile OK
+  link OK
+  RESULT fn-overload-exact-wins-120: pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)
+[invariant-gl_Position-vs-120]
+  invariant-gl_Position-vs-120 VS: compile OK
+  invariant-gl_Position-vs-120 FS: compile OK
+  link OK
+  RESULT invariant-gl_Position-vs-120: pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+[invariant-centroid-varying-120]
+  invariant-centroid-varying-120 VS: compile OK
+  invariant-centroid-varying-120 FS: compile OK
+  link OK
+  RESULT invariant-centroid-varying-120: pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)
+[invariant-list-vs-110]
+  invariant-list-vs-110 VS: compile OK
+  invariant-list-vs-110 FS: compile OK
+  link OK
+  RESULT invariant-list-vs-110: pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)
+[pointcoord-120]
+  pointcoord-120 VS: compile OK
+  pointcoord-120 FS: compile OK
+  link OK
+  RESULT pointcoord-120: pixel 129,126,0 expect 128,128,0 OK  (glGetError 0x0000)
+[mat3x4-type-120]
+  mat3x4-type-120 VS: compile OK
+  mat3x4-type-120 FS: compile FAILED log: ERROR: 0:2: 'mat3x4' : syntax error parse error
+
+  RESULT mat3x4-type-120: compile failed
+[array-ctor-120]
+  array-ctor-120 VS: compile OK
+  array-ctor-120 FS: compile FAILED log: ERROR: 0:2: '=' : syntax error parse error
+
+  RESULT array-ctor-120: compile failed
+[invariant-120]
+  invariant-120 VS: compile OK
+  invariant-120 FS: compile OK
+  link OK
+  RESULT invariant-120: pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)
+[transpose-mat3-120]
+  transpose-mat3-120 VS: compile OK
+  transpose-mat3-120 FS: compile OK
+  link OK
+  RESULT transpose-mat3-120: pixel 128,96,255 expect 128,96,255 OK  (glGetError 0x0000)
+[transpose-mat4-120]
+  transpose-mat4-120 VS: compile OK
+  transpose-mat4-120 FS: compile OK
+  link OK
+  RESULT transpose-mat4-120: pixel 128,64,255 expect 128,64,255 OK  (glGetError 0x0000)
+[outerProduct-vec3-120]
+  outerProduct-vec3-120 VS: compile OK
+  outerProduct-vec3-120 FS: compile OK
+  link OK
+  RESULT outerProduct-vec3-120: pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)
+[outerProduct-vec4-120]
+  outerProduct-vec4-120 VS: compile OK
+  outerProduct-vec4-120 FS: compile OK
+  link OK
+  RESULT outerProduct-vec4-120: pixel 128,8,64 expect 128,8,64 OK  (glGetError 0x0000)
+[transpose-110-must-fail]
+  transpose-110-must-fail VS: compile OK
+  transpose-110-must-fail FS: compile FAILED log: ERROR: 0:1: 'transpose' : no matching overloaded function found 
+ERROR: 0:1: '=' :  cannot convert from 'const float' to '2X2 matrix of float'
+
+  RESULT transpose-110-must-fail: compile failed
+[op3-user-110]
+  op3-user-110 VS: compile OK
+  op3-user-110 FS: compile OK
+  link OK
+  RESULT op3-user-110: pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+[op3-inline-110]
+  op3-inline-110 VS: compile OK
+  op3-inline-110 FS: compile OK
+  link OK
+  RESULT op3-inline-110: pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+[op3-vec-110]
+  op3-vec-110 VS: compile OK
+  op3-vec-110 FS: compile OK
+  link OK
+  RESULT op3-vec-110: pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+[v3-rx]
+  v3-rx VS: compile OK
+  v3-rx FS: compile OK
+  link OK
+  RESULT v3-rx: pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+[v3-mul]
+  v3-mul VS: compile OK
+  v3-mul FS: compile OK
+  link OK
+  RESULT v3-mul: pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+[v3-xyz-id]
+  v3-xyz-id VS: compile OK
+  v3-xyz-id FS: compile OK
+  link OK
+  RESULT v3-xyz-id: pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)
+[q1-float-s]
+  q1-float-s VS: compile OK
+  q1-float-s FS: compile OK
+  link OK
+  RESULT q1-float-s: pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+[q2-idx0-only]
+  q2-idx0-only VS: compile OK
+  q2-idx0-only FS: compile OK
+  link OK
+  RESULT q2-idx0-only: pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+[q3-idx1-only]
+  q3-idx1-only VS: compile OK
+  q3-idx1-only FS: compile OK
+  link OK
+  RESULT q3-idx1-only: pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)
+[q4-two-vecs]
+  q4-two-vecs VS: compile OK
+  q4-two-vecs FS: compile OK
+  link OK
+  RESULT q4-two-vecs: pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+[q5-two-idx]
+  q5-two-idx VS: compile OK
+  q5-two-idx FS: compile OK
+  link OK
+  RESULT q5-two-idx: pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)
+[q6-dyn-c]
+  q6-dyn-c VS: compile OK
+  q6-dyn-c FS: compile OK
+  link OK
+  RESULT q6-dyn-c: pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)
+[q7-dyn-all]
+  q7-dyn-all VS: compile OK
+  q7-dyn-all FS: compile OK
+  link OK
+  RESULT q7-dyn-all: pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)
+[q8-xy]
+  q8-xy VS: compile OK
+  q8-xy FS: compile OK
+  link OK
+  RESULT q8-xy: pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+[q9-two-only]
+  q9-two-only VS: compile OK
+  q9-two-only FS: compile OK
+  link OK
+  RESULT q9-two-only: pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)
+[transpose-120]
+  transpose-120 VS: compile OK
+  transpose-120 FS: compile OK
+  link OK
+  RESULT transpose-120: pixel 191,128,0 expect 191,128,0 OK  (glGetError 0x0000)
+[lowp-ignored-no]
+  lowp-ignored-no VS: compile OK
+  lowp-ignored-no FS: compile OK
+  link OK
+  RESULT lowp-ignored-no: pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)
+DONE
