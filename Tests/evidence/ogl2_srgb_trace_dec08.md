@@ -22,3 +22,10 @@ GLEngine writes internalformat at its texture-object short +0x78 (`textureObject
 - Probe `Tests/gl/srgb_probe.c` (redirect harness, GLDriver+GLEngine 6baeda3f): 13/13 pass. GL_SRGB8_ALPHA8 and GL_SRGB8 with GL_NEAREST and GL_LINEAR read back v=64/128/200 as 13/55/147 (= sRGB->linear), RGBA8 controls unchanged. Output: `dec08_srgb/srgb_probe_6baeda3f.txt`.
 - Regression: GL feature suite 84/84 output files identical to the glpi6 baseline (excluding the gld_redirect path lines).
 - Not done: advertising an extension string (no table entry for EXT_texture_sRGB in the 79-entry list), compressed sRGB (S3TC) variants, sRGB luminance formats (0x8C44-0x8C47), copy-from-framebuffer/subimage paths with sRGB, GL_GENERATE_MIPMAP with sRGB (probe uses level 0 only).
+
+## Update (commit 82f193f6): full 0x8C40-0x8C4B family + extension string
+- Engine/driver accept GL_SRGB[8][_ALPHA[8]], GL_SLUMINANCE[8][_ALPHA[8]], GL_COMPRESSED_SRGB[_ALPHA], GL_COMPRESSED_SLUMINANCE[_ALPHA] (compressed generic = stored uncompressed, allowed as a hint). Kind table packed in constant 0xe4af50 (2 bits per format: 0 RGB, 1 RGBA, 2 L, 3 LA) -> RGB8/RGBA8/L8/LA8.
+- GL_EXT_texture_sRGB advertised: new extension index 0x4f (engine `_glGetString_Exec` loop bound 0x4e->0x4f, case 0x4f), bit 15 of caps word 2 set (`0x74fc` -> `0xf4fc`) in gld_fillCapsBlock.
+- Probe (srgb_probe.c, 29 checks) passes 29/29: fixed-function and GLSL texture2D sampling, NEAREST and LINEAR, RGB/RGBA/L/LA/compressed-generic. Output `dec08_srgb/srgb_probe_82f193f6.txt`.
+- GL feature suite 84/84 identical to glpi6 baseline (gld_redirect lines excluded) on 82f193f6.
+- Not covered: S3TC-specific compressed sRGB (not part of core 2.1), GL_GENERATE_MIPMAP/glGenerateMipmap sRGB (probe is level 0), glCopyTexImage/CopyTexSubImage into sRGB, framebuffer sRGB.
