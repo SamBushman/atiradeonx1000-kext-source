@@ -1508,6 +1508,7 @@ loopSetLodBiasFromProgram:
               }
               depthModeKey = depthModeKey | (uint)gld_npotRepeatMaskForUnit(glContext,loopIndex) << 8;
               if (boundProgramTexState == 0) goto loopSetLodBiasFromProgram;
+              gld_dbgHex5(2, depthModeKey, *(uint *)(((unsigned char *)0x000015d0) + unitWordOffset + boundProgramTexState), loopIndex, boundProgramTexState, boundProgramEntry);  /* DBG-REMOVE */
               if ((depthModeKey != *(uint *)(((unsigned char *)0x000015d0) + unitWordOffset + boundProgramTexState)) &&
                  (*(undefined4 *)(((unsigned char *)0x000015cc) + boundProgramTexState) = 1, boundProgramEntry != 0)) {
                 *(undefined1 *)(boundProgramEntry + 0x119) = 1;
