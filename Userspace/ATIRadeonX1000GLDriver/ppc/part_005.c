@@ -3063,6 +3063,8 @@ int gldTextureMakeResident(ctx, texture, scratchArg3, staleArgR6, staleArgR7, sc
   int *scratchStack5c;
   uint scratchStack58;
   uint scratchStack54;
+  int npotRowCopy;
+  int npotRow;
   
   texImages = (ushort *)texture[0xc];
   ctxSaved = ctx;
@@ -3980,12 +3982,23 @@ checkScratchUint23:
                     scratchUint20 = ((int (*)())gldTextureFormatCodeMatchesType)((uint)scratchUint27,(uint)scratchUint6,scratchUint15);
                     scratchInt11 = gldPixelUnitBytes((uint)scratchUint27,(uint)scratchUint6);
                     scratchUint20 = lookupBlk[1] == scratchInt11 * lookupBlk[11] & scratchUint20;
+                    npotRowCopy = 0;
                     if (gld_npotMipChain(texture) != 0) {
-                      scratchUint20 = 0; /* #9: padded destination rows, never the contiguous block copy */
+                      /* #9: padded destination rows, never the contiguous block copy. Formats that need no
+                       * conversion copy row by row instead (same bandwidth, one memcpy per row). */
+                      if ((scratchUint20 != 0) && (scratchFlag2)) {
+                        npotRowCopy = 1;
+                      }
+                      scratchUint20 = 0;
                     }
                     if (((scratchUint20 == 0) || (scratchUint23 = lookupBlk[0] & 0x1f, scratchUint23 != 0)) ||
                        (scratchUint36 = lookupBlk[1] & 0x1f, scratchUint36 != 0)) {
-                      if (scratchFlag39) {
+                      if (npotRowCopy != 0) {
+                        for (npotRow = 0; npotRow < (int)lookupBlk[12]; npotRow = npotRow + 1) {
+                          _memcpy(lookupBlk[4] + npotRow * lookupBlk[5],lookupBlk[0] + npotRow * lookupBlk[1],lookupBlk[1]);
+                        }
+                      }
+                      else if (scratchFlag39) {
                         if (scratchFlag2) {
                           _glgProcessPixels(0,scratchStack64,scratchUint15,scratchPtr18,scratchUint20,scratchUint23,scratchUint36,scratchUint8);
                         }
