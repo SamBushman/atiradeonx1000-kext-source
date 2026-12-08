@@ -7597,6 +7597,7 @@ setScratchR73:
   goto loopCallTParseContext_recover2;
 }
 
+static int yylexInvState = 0;
 /* yylex @ 0x97bac120 (4128 bytes) */
 int yylex(yYSTYPE, parseContext)
   unsigned char * yYSTYPE;
@@ -8061,6 +8062,18 @@ loopSetStateOffset:
     token = 0;
     break;
   case 0x56:
+    /* OpenGL 2.x backport (tiger-opengl2-backport #21): `invariant` (GLSL 1.10/1.20) and `centroid` (1.20) carry no semantics this compiler
+     * needs (invariance guarantee / interpolation sample position), so they are consumed here and the parser never sees them. `centroid` is
+     * dropped. `invariant` is dropped and starts yylexInvState: if the next token is `varying` (or a dropped `centroid`) the declaration
+     * continues normally, otherwise it is a re-declaration statement (`invariant gl_Position, x;`) and every token through the `;` is
+     * discarded (see the hook before the final return). The scanner is fed token by token by _yylex_CPP, so no look-ahead in the buffer. */
+    if (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) == 120 && _memcmp((char *)_yytext,"centroid",9) == 0) {
+      goto yyActCase1;
+    }
+    if (_memcmp((char *)_yytext,"invariant",10) == 0) {
+      yylexInvState = 1;
+      goto yyActCase1;
+    }
     *(char **)yYSTYPE = _yylineno;
     yyBp = _yytext;
     poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
@@ -8371,6 +8384,24 @@ loopSetStateOffset:
     *(undefined4 *)((int)parseContext + 0x60) = 1;
     yy_delete_buffer(_yy_current_buffer);
     token = 0;
+  }
+  if (yylexInvState != 0) {
+    if (token == 0) {
+      yylexInvState = 0;
+    }
+    else {
+      if (yylexInvState == 1) {
+        if (_memcmp((char *)_yytext,"varying",8) == 0) {
+          yylexInvState = 0;
+          return token;
+        }
+        yylexInvState = 2;
+      }
+      if (*(char *)_yytext == ';') {
+        yylexInvState = 0;
+      }
+      goto yyActCase1;
+    }
   }
   return token;
 setYyAct:
