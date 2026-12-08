@@ -1,0 +1,636 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_82f193f6/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_e62d889d/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+GL_VENDOR   ATI Technologies Inc.
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION  1.5 ATI-1.4.19
+GLSL        1.10
+ARB_draw_buffers advertised: yes
+ARB_texture_non_power_of_two advertised: yes
+EXT_framebuffer_object advertised: yes
+[00] sanity: default framebuffer clear + glReadPixels
+  back buffer (expect 64,127/128,191,255) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  front buffer (expect same) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after window sanity)
+[0] sanity: FBO clear then sample to window
+  FBO clear colour sampled to window (expect 255,127/128,0,255) px(64,64) = 57,82,66,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff395242 (err 0x0000)
+  (no GL error after sanity)
+[A] MRT
+  (no GL error after get MAX_DRAW_BUFFERS)
+  GL_MAX_DRAW_BUFFERS = 4
+  (no GL error after fbo setup)
+  FBO status (2 colour attachments) = 0x8cd5 (complete=0x8cd5)
+  (no GL error after glDrawBuffersARB(2))
+  DRAW_BUFFER0=0x8ce0 DRAW_BUFFER1=0x8ce1
+  compile vs: ok 
+  compile fs: ok 
+  link: ok 
+  (no GL error after draw MRT)
+  attachment0 (expect 255,0,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  attachment1 (expect 0,255,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  (no GL error after readback)
+  attachment0 sampled to window (expect 255,0,0,255) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+  attachment1 sampled to window (expect 0,255,0,255) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+  (no GL error after glGetTexImage)
+[B] POT control 2D NEAREST/CLAMP 64x64
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D NEAREST/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D LINEAR/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D NEAREST/REPEAT 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D mipmapped LINEAR_MIPMAP_LINEAR/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT RECTANGLE NEAREST/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[C] pattern POT control 64x64 NEAREST/CLAMP 64x64 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern NPOT 100x60 NEAREST/CLAMP_TO_EDGE 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+    MISMATCH win(68,4) got 198,16,128 expect 14,16,128 (texel 7,4)
+    MISMATCH win(76,4) got 198,16,128 expect 38,16,128 (texel 19,4)
+    MISMATCH win(84,4) got 198,16,128 expect 64,16,128 (texel 32,4)
+    MISMATCH win(92,4) got 198,16,128 expect 88,16,128 (texel 44,4)
+  nearest-sample check: 161 of 225 sample points mismatch
+[C] pattern NPOT 101x61 NEAREST/CLAMP_TO_EDGE (odd sizes) 101x61 texcoord range 0..1
+  (no GL error after glTexImage2D)
+    MISMATCH win(92,4) got 144,8,128 expect 146,8,128 (texel 73,2)
+    MISMATCH win(116,4) got 182,8,128 expect 184,8,128 (texel 92,2)
+    MISMATCH win(4,12) got 6,20,128 expect 6,24,128 (texel 3,6)
+    MISMATCH win(12,12) got 18,20,128 expect 18,24,128 (texel 9,6)
+  nearest-sample check: 43 of 225 sample points mismatch
+[C] pattern NPOT 100x60 LINEAR/CLAMP_TO_EDGE 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 0 sample points mismatch
+  (non-nearest filter: values not checked, centre = 100,119,128)
+[D] glTexImage2D size scan, NEAREST/CLAMP_TO_EDGE (A = accepted, . = GL error)
+      h:    3    5   60   61  100  129
+  w=   3:    A    A    A    A    A    A
+  w=   5:    A    A    A    A    A    A
+  w=  33:    A    A    A    A    A    A
+  w=  63:    A    A    A    A    A    A
+  w=  65:    A    A    A    A    A    A
+  w=  99:    A    A    A    A    A    A
+  w= 100:    A    A    A    A    A    A
+  w= 101:    A    A    A    A    A    A
+  w= 102:    A    A    A    A    A    A
+  w= 127:    A    A    A    A    A    A
+  w= 129:    A    A    A    A    A    A
+  w= 300:    A    A    A    A    A    A
+[F] 3 render target(s), gl_FragData[0..2]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  (no GL error after glDrawBuffersARB)
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (expect its own colour) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+    want 255,255,0 |   target 3 (not written: expect clear colour 51,51,51) px(64,64) = 0,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff000000 (err 0x0000)
+[F] 4 render target(s), gl_FragData[0..3]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  (no GL error after glDrawBuffersARB)
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (expect its own colour) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+    want 255,255,0 |   target 3 (expect its own colour) px(64,64) = 255,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffff00 (err 0x0000)
+[F] 4 render target(s) (sparse draw-buffer list with GL_NONE), gl_FragData[0..3]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  (no GL error after glDrawBuffersARB)
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (not written: expect clear colour 51,51,51) px(64,64) = 0,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff000000 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+    want 255,255,0 |   target 3 (not written: expect clear colour 51,51,51) px(64,64) = 0,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff000000 (err 0x0000)
+[G] glDrawBuffersARB on the default framebuffer (window is double-buffered)
+  (no GL error after glDrawBuffersARB(1,{GL_BACK}))
+  DRAW_BUFFER0 = 0x0405 (GL_BACK = 0x0405)
+  GL_BACK clear (expect 64,127/128,191,255) px(64,64) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after glDrawBuffersARB(1,{GL_NONE}))
+  after clear with GL_NONE (expect still 64,127/128,191,255) px(64,64) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after restore GL_BACK)
+  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x0000
+[E] order check for the 101x61 pattern case
+[C] pattern E1 NPOT 101x61 NEAREST/CLAMP (first) 101x61 texcoord range 0..1
+  (no GL error after glTexImage2D)
+    MISMATCH win(92,4) got 144,8,128 expect 146,8,128 (texel 73,2)
+    MISMATCH win(116,4) got 182,8,128 expect 184,8,128 (texel 92,2)
+    MISMATCH win(4,12) got 6,20,128 expect 6,24,128 (texel 3,6)
+    MISMATCH win(12,12) got 18,20,128 expect 18,24,128 (texel 9,6)
+  nearest-sample check: 43 of 225 sample points mismatch
+[C] pattern E2 NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+    MISMATCH win(68,4) got 198,16,128 expect 14,16,128 (texel 7,4)
+    MISMATCH win(76,4) got 198,16,128 expect 38,16,128 (texel 19,4)
+    MISMATCH win(84,4) got 198,16,128 expect 64,16,128 (texel 32,4)
+    MISMATCH win(92,4) got 198,16,128 expect 88,16,128 (texel 44,4)
+  nearest-sample check: 161 of 225 sample points mismatch
+[C] pattern E3 NPOT 101x61 NEAREST/CLAMP (after a REPEAT texture) 101x61 texcoord range 0..1
+  (no GL error after glTexImage2D)
+    MISMATCH win(92,4) got 144,8,128 expect 146,8,128 (texel 73,2)
+    MISMATCH win(116,4) got 182,8,128 expect 184,8,128 (texel 92,2)
+    MISMATCH win(4,12) got 6,20,128 expect 6,24,128 (texel 3,6)
+    MISMATCH win(12,12) got 18,20,128 expect 18,24,128 (texel 9,6)
+  nearest-sample check: 43 of 225 sample points mismatch
+[C] pattern E4 NPOT 100x60 NEAREST/CLAMP (after a REPEAT texture) 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[H] POT control 128x64 LINEAR_MIPMAP_LINEAR + GENERATE_MIPMAP (128x64)
+  level 0 glTexImage2D: err 0x0000
+[H] NPOT 100x60 NEAREST + GENERATE_MIPMAP (100x60)
+  level 0 glTexImage2D: err 0x0000
+[H] NPOT 100x60 LINEAR_MIPMAP_LINEAR, level 0 only, no generation (100x60)
+  level 0 glTexImage2D: err 0x0000
+[H] NPOT 100x60 level 0 then explicit level 1 (50x30) (100x60)
+  level 0 glTexImage2D: err 0x0000
+  level 1 glTexImage2D 50x30: err 0x0000
+[H] NPOT 100x60 NEAREST, then glGenerateMipmapEXT (100x60)
+  level 0 glTexImage2D: err 0x0000
+  glGenerateMipmapEXT: err 0x0000
+[H] NPOT 100x60 LINEAR_MIPMAP_LINEAR + GENERATE_MIPMAP (the failing case) (100x60)
+  level 0 glTexImage2D: err 0x0000
+[I] REPEAT dump 100x60 texcoord 0..1, row y=64: texel x (R/2) at window x=4..124 step 12; then column x=64: texel y (G/4) at y=4..124 step 12
+  texel x:   3(exp  3)  12(exp 12)  22(exp 22)  31(exp 31)  41(exp 41)  50(exp 50)  59(exp 59)  69(exp 69)  78(exp 78)  87(exp 87)  97(exp 97)
+  texel y:   2(exp  2)   7(exp  7)  13(exp 13)  18(exp 18)  24(exp 24)  30(exp 30)  35(exp 35)  41(exp 41)  47(exp 47)  52(exp 52)  58(exp 58)
+[I] REPEAT dump 100x60 texcoord 0..2, row y=64: texel x (R/2) at window x=4..124 step 12; then column x=64: texel y (G/4) at y=4..124 step 12
+  texel x:   7(exp  7)  25(exp 25)  44(exp 44)  63(exp 63)  82(exp 82)  99(exp  0)  99(exp 19)  99(exp 38)  99(exp 57)  99(exp 75)  99(exp 94)
+  texel y:   4(exp  4)  15(exp 15)  26(exp 26)  37(exp 37)  49(exp 49)  59(exp  0)  59(exp 11)  59(exp 22)  59(exp 34)  59(exp 45)  59(exp 56)
+[K] wrap check POT control 64x64 REPEAT 64x64 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check POT control 64x64 MIRRORED_REPEAT 64x64 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check NPOT 100x60 REPEAT 100x60 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 198,16 expect 14,16
+    MISMATCH win(76,4) got 198,16 expect 38,16
+    MISMATCH win(84,4) got 198,16 expect 64,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 128x128 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 0 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check REPEAT sweep 128x60 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 0 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check REPEAT sweep 64x60 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 126,16 expect 8,16
+    MISMATCH win(76,4) got 126,16 expect 24,16
+    MISMATCH win(84,4) got 126,16 expect 40,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 100x64 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 198,16 expect 14,16
+    MISMATCH win(76,4) got 198,16 expect 38,16
+    MISMATCH win(84,4) got 198,16 expect 64,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 96x64 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 190,16 expect 12,16
+    MISMATCH win(76,4) got 190,16 expect 36,16
+    MISMATCH win(84,4) got 190,16 expect 60,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 96x96 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 190,24 expect 12,24
+    MISMATCH win(76,4) got 190,24 expect 36,24
+    MISMATCH win(84,4) got 190,24 expect 60,24
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 80x80 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 158,20 expect 10,20
+    MISMATCH win(76,4) got 158,20 expect 30,20
+    MISMATCH win(84,4) got 158,20 expect 50,20
+  153 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 72x72 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 142,20 expect 10,20
+    MISMATCH win(76,4) got 142,20 expect 28,20
+    MISMATCH win(84,4) got 142,20 expect 46,20
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 120x120 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 238,32 expect 16,32
+    MISMATCH win(76,4) got 238,32 expect 46,32
+    MISMATCH win(84,4) got 238,32 expect 76,32
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 65x64 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 128,16 expect 8,16
+    MISMATCH win(76,4) got 128,16 expect 24,16
+    MISMATCH win(84,4) got 128,16 expect 40,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 64x65 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 126,16 expect 8,16
+    MISMATCH win(76,4) got 126,16 expect 24,16
+    MISMATCH win(84,4) got 126,16 expect 40,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 160x64 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 62,16 expect 22,16
+    MISMATCH win(84,4) got 62,16 expect 102,16
+    MISMATCH win(92,4) got 62,16 expect 142,16
+  153 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    ........x.xxxxx
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+    yyyyyyyyXyXXXXX
+[K] wrap check REPEAT sweep 192x64 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 126,16 expect 26,16
+    MISMATCH win(76,4) got 126,16 expect 74,16
+    MISMATCH win(84,4) got 126,16 expect 122,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[K] wrap check REPEAT sweep 256x60 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 0 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check REPEAT sweep 100x128 texcoord 0..2: glTexImage2D err 0x0000
+  0 of 0 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+    ...............
+[K] wrap check NPOT 100x60 MIRRORED_REPEAT 100x60 texcoord 0..2: glTexImage2D err 0x0000
+    MISMATCH win(68,4) got 198,16 expect 184,16
+    MISMATCH win(76,4) got 198,16 expect 160,16
+    MISMATCH win(84,4) got 198,16 expect 134,16
+  161 of 225 checked sample points mismatch
+  map (row 0 = window y 4; '.' ok, 'x' only u wrong(red bad), 'y' only v wrong, 'X' both wrong):
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    ........xxxxxxx
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+    yyyyyyyyXXXXXXX
+[J] mip levels POT control 128x64: level k coloured col[k]; draw at a size that selects level k (NEAREST_MIPMAP_NEAREST)
+  draw 128x128 expect level 0 = 255,  0,  0  got 255,  0,  0 OK
+  draw  64x64  expect level 1 =   0,255,  0  got   0,255,  0 OK
+  draw  32x32  expect level 2 =   0,  0,255  got   0,  0,255 OK
+  draw  16x16  expect level 3 = 255,255,  0  got 255,255,  0 OK
+  draw   8x8   expect level 4 =   0,255,255  got   0,255,255 OK
+  draw   4x4   expect level 5 = 255,  0,255  got 255,  0,255 OK
+[J] mip levels NPOT 100x60: level k coloured col[k]; draw at a size that selects level k (NEAREST_MIPMAP_NEAREST)
+  draw 100x100 expect level 0 = 255,  0,  0  got 255,  0,  0 OK
+  draw  50x50  expect level 1 =   0,255,  0  got   0,255,  0 OK
+  draw  25x25  expect level 2 =   0,  0,255  got   0,  0,255 OK
+  draw  12x12  expect level 3 = 255,255,  0  got 255,255,  0 OK
+  draw   6x6   expect level 4 =   0,255,255  got   0,255,255 OK
+  draw   3x3   expect level 5 = 255,  0,255  got 255,  0,255 OK
+[L] generated mipmaps POT control 128x64 (GENERATE_MIPMAP_SGIS): left half red, right half blue; sample level k at a size that selects it
+  upload+generate err 0x0000
+  draw 128x128 left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  64x64  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  32x32  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  16x16  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw   8x8   left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+[L] generated mipmaps POT control 128x64 (glGenerateMipmapEXT): left half red, right half blue; sample level k at a size that selects it
+  upload+generate err 0x0000
+  draw 128x128 left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  64x64  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  32x32  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  16x16  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw   8x8   left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+[L] generated mipmaps NPOT 100x60 (GENERATE_MIPMAP_SGIS): left half red, right half blue; sample level k at a size that selects it
+  upload+generate err 0x0000
+  draw 100x100 left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  50x50  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  25x25  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw  12x12  left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+  draw   6x6   left px 255,  0,  0 (expect 255,0,0)  right px   0,  0,255 (expect 0,0,255) OK
+[L] generated mipmaps NPOT 100x60 (glGenerateMipmapEXT): left half red, right half blue; sample level k at a size that selects it
+  upload+generate err 0x0501
+  draw 100x100 left px 255,255,255 (expect 255,0,0)  right px 255,255,255 (expect 0,0,255) WRONG
+  draw  50x50  left px 255,255,255 (expect 255,0,0)  right px 255,255,255 (expect 0,0,255) WRONG
+  draw  25x25  left px 255,255,255 (expect 255,0,0)  right px 255,255,255 (expect 0,0,255) WRONG
+  draw  12x12  left px 255,255,255 (expect 255,0,0)  right px 255,255,255 (expect 0,0,255) WRONG
+  draw   6x6   left px 255,255,255 (expect 255,0,0)  right px 255,255,255 (expect 0,0,255) WRONG
+DONE

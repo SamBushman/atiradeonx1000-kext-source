@@ -1,0 +1,30 @@
+NPOT advertised: yes
+[C] pattern R1 NPOT 100x60 NEAREST/REPEAT (first textured draw) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R2 NPOT 100x60 NEAREST/CLAMP after REPEAT 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R3 NPOT 100x60 NEAREST/REPEAT again 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R4 NPOT 100x60 LINEAR/REPEAT (values not checked) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 0 sample points mismatch
+  (non-nearest filter: values not checked, centre = 1,0,128)
+[C] pattern R5 POT 64x64 NEAREST/REPEAT control 64x64 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+  (no GL error after glProgramStringARB)
+[C] pattern P1 ARBfp TEX NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P2 ARBfp TEX NPOT 100x60 NEAREST/CLAMP after REPEAT 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P3 ARBfp TEX NPOT 100x60 NEAREST/REPEAT again 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P4 ARBfp TEX POT 64x64 NEAREST/REPEAT control 64x64 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
