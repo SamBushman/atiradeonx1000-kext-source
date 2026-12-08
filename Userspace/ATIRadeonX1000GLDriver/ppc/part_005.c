@@ -220,6 +220,19 @@ int gld_buildTextureHardwareState(ctxSaved, texture)
            texImages[scratchUint16 * 0xc + 0x52] + (ushort)*(byte *)(texImages + scratchUint16 * 0xc + 0x55) * -2;
       *(ushort *)(texture + 0x1e) =
            texImages[scratchUint16 * 0xc + 0x53] + (ushort)*(byte *)(texImages + scratchUint16 * 0xc + 0x55) * -2;
+      if (((ushort)(texImages[0x16] + 0xda00U) >= 2) && (_getenv("NPOT_PAD") != 0)) {
+        /* #9 experiment: mipmapped NPOT 2D textures are programmed with their power-of-two padded size */
+        scratchUint22 = 1;
+        while (scratchUint22 < *(ushort *)((int)texture + 0x76)) {
+          scratchUint22 = scratchUint22 << 1;
+        }
+        *(ushort *)((int)texture + 0x76) = (ushort)scratchUint22;
+        scratchUint22 = 1;
+        while (scratchUint22 < *(ushort *)(texture + 0x1e)) {
+          scratchUint22 = scratchUint22 << 1;
+        }
+        *(ushort *)(texture + 0x1e) = (ushort)scratchUint22;
+      }
     }
     scratchDouble31 = DOUBLE_001aa250;
     scratchUint22 = (uint)*(ushort *)((int)texture + 0x76);
