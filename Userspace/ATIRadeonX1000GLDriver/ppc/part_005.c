@@ -4502,7 +4502,7 @@ checkScratchUint23:
           return 0;
         }
       }
-      if ((*(byte *)(texImages + 1) & 0xf) == 3 && (ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2 &&
+      if ((*(byte *)((int)texImages + 1) & 0xf) == 3 && (ushort)(*(short *)((int)texImages + 0x16) + 0xda00U) >= 2 &&
           ((int (*)())gldTextureHasNonPowerOfTwoSize)(texture) != 0) {
         scratchInt11 = ((int (*)())gld_uploadNpotMips)(ctxSaved,texture);
       }
