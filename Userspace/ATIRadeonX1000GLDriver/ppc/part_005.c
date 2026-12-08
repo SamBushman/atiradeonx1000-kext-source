@@ -2047,6 +2047,7 @@ int gld_npotRepeatMask(texture)
   if (wrapT == 0x2901) {
     mask = mask | 2;
   }
+  if (mask != 0) { _puts("DBG npotRepeatMask nonzero"); }  /* DBG-REMOVE */
   return mask;
 }
 

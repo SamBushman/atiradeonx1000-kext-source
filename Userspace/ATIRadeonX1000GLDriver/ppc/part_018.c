@@ -2502,6 +2502,7 @@ uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask
   uint divComp;
   uint writeMask;
 
+  _puts("DBG ilEmitNpotWrap");  /* DBG-REMOVE */
   scratchReg = ilNextCounterValue(programRecord) & 0xffff;
   scratchTok = scratchReg | 0x440000;
   srcTok = (*coordWord & 0xffff) | (*coordWord & 0x3f0000) | 0x400000;
