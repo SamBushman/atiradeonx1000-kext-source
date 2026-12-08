@@ -8946,7 +8946,10 @@ int gld_fillCapsBlock(ctx, stateBlock, pixelFormat)
   stateBlock[0x36] = 0x8837;
   stateBlock[0x3e] = 0;
   stateBlock[0x42] = 0;
-  stateBlock[0x49] = stateBlock[0x49] | 0xffb7ffff;
+  /* OpenGL 2.x backport (tiger-opengl2-backport #8/#9, Dec 7 2026): stock ORs 0xffb7ffff, which leaves bit 19
+   * (GL_ARB_texture_non_power_of_two) and bit 22 (GL_ARB_draw_buffers) of the extension word clear. 0xffffffff
+   * sets them. Deliberate deviation from stock; see Tests/evidence/ogl2_backport_caps_dec07.md. */
+  stateBlock[0x49] = stateBlock[0x49] | 0xffffffff;
   stateBlock[0x4b] = stateBlock[0x4b] | 0x74fc;
   *(undefined2 *)((int)stateBlock + 0xee) = 0x12;
   stateBlock[0x4a] = stateBlock[0x4a] | 0x447f9e7;
