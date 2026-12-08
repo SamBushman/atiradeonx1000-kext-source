@@ -2314,6 +2314,14 @@ int gld_uploadNpotMips(ctxSaved, texture)
     for (npotLevel = npotBase; npotLevel <= npotLast; npotLevel++) {
       npotRec = scratchInt9_levels_base + npotLevel * 0x18;
       npotBorder = (int)*(byte *)(npotRec + 10);
+      {  /* DBG-REMOVE */
+        char dbg[40]; uint dv; int di;  /* DBG-REMOVE */
+        dbg[0] = 'L'; dbg[1] = '0' + (npotLevel % 10); dbg[2] = *(int *)(npotRec + 0x14) == 0 ? 'N' : 'P';  /* DBG-REMOVE */
+        dbg[3] = ' '; dv = (uint)*(ushort *)(npotRec + 4); for (di = 0; di < 4; di++) { dbg[7 - di] = '0' + (dv % 10); dv = dv / 10; }  /* DBG-REMOVE */
+        dbg[8] = 'x'; dv = (uint)*(ushort *)(npotRec + 6); for (di = 0; di < 4; di++) { dbg[12 - di] = '0' + (dv % 10); dv = dv / 10; }  /* DBG-REMOVE */
+        dbg[13] = ' '; dbg[14] = 'b'; dbg[15] = '0' + npotBorder; dbg[16] = ' '; dbg[17] = 'f'; dv = (uint)*(ushort *)(npotRec + 0x10); for (di = 0; di < 5; di++) { dbg[22 - di] = '0' + (dv % 10); dv = dv / 10; } dbg[23] = 0;  /* DBG-REMOVE */
+        _puts(dbg);  /* DBG-REMOVE */
+      }  /* DBG-REMOVE */
       if (*(int *)(npotRec + 0x14) == 0) {
         continue;
       }

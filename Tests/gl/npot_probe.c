@@ -105,6 +105,7 @@ static void npot_decode(const char *name, int w, int h, int lvl) {
         d = calloc(ww * hh * 4, 1); glTexImage2D(GL_TEXTURE_2D, k, GL_RGBA8, ww, hh, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); free(d);
         if (ww == 1 && hh == 1) break; if (ww > 1) ww /= 2; if (hh > 1) hh /= 2;
     }
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_LOD, (float)lvl); glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_LOD, (float)lvl);
     glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
     vw = w >> lvl; vh = h >> lvl; if (vw < 1) vw = 1; if (vh < 1) vh = 1;
     glViewport(0, 0, 128, 128); glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, vw, vh);
