@@ -1,0 +1,20 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_6baeda3f/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_6baeda3f/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+  RESULT control-RGBA8 v=64: got 64,64,64 expect 64 glerr=0x0 OK
+  RESULT control-RGBA8 v=128: got 128,128,128 expect 128 glerr=0x0 OK
+  RESULT control-RGBA8 v=200: got 200,200,200 expect 200 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-nearest v=64: got 13,13,13 expect 13 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-nearest v=128: got 55,55,55 expect 55 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-nearest v=200: got 147,147,147 expect 147 glerr=0x0 OK
+  RESULT SRGB8-nearest v=64: got 13,13,13 expect 13 glerr=0x0 OK
+  RESULT SRGB8-nearest v=128: got 55,55,55 expect 55 glerr=0x0 OK
+  RESULT SRGB8-nearest v=200: got 147,147,147 expect 147 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-linear v=64: got 13,13,13 expect 13 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-linear v=128: got 55,55,55 expect 55 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-linear v=200: got 147,147,147 expect 147 glerr=0x0 OK
+  RESULT control-RGBA8-after v=128: got 128,128,128 expect 128 glerr=0x0 OK
+SUMMARY srgb_probe: 13 checks, 0 wrong

@@ -15,3 +15,10 @@ GLEngine writes internalformat at its texture-object short +0x78 (`textureObject
 ## Not established
 - (resolved above) Layout relation between the GLEngine texture object and `texImages = texture[0xc]` in the driver (texImages[0x2a]=internalFormat, [0x2c]=format, [0x2d]=type at byte 0x54/0x58/0x5a). This decides where an sRGB flag can be carried from engine to driver (candidate: keep internalformat 0x8C40.. in the stored field and test it in the driver, mapping to RGB8/RGBA8 in gld_selectTextureHardwareFormat).
 - Whether gamma-before-filter applies to all sampling paths used by the X1900 driver.
+
+## Implementation and result (Dec 8, commit 6baeda3f)
+- GLEngine: `_gleCheckTexImageArgs` accepts 0x8C40-0x8C43; `_gleReqToBase` maps them to RGB/RGBA base; `_gleTexLevelStorage` stores them as RGB8/RGBA8.
+- GLDriver: `gld_selectTextureHardwareFormat` maps them to RGB8/RGBA8 hardware format; `gld_buildTextureHardwareState` sets TX_FORMAT1 bit 21 (0x200000, GAMMA) for these internal formats and clears it otherwise (outside the rebuild-on-change block, so format changes always refresh it).
+- Probe `Tests/gl/srgb_probe.c` (redirect harness, GLDriver+GLEngine 6baeda3f): 13/13 pass. GL_SRGB8_ALPHA8 and GL_SRGB8 with GL_NEAREST and GL_LINEAR read back v=64/128/200 as 13/55/147 (= sRGB->linear), RGBA8 controls unchanged. Output: `dec08_srgb/srgb_probe_6baeda3f.txt`.
+- Regression: GL feature suite 84/84 output files identical to the glpi6 baseline (excluding the gld_redirect path lines).
+- Not done: advertising an extension string (no table entry for EXT_texture_sRGB in the 79-entry list), compressed sRGB (S3TC) variants, sRGB luminance formats (0x8C44-0x8C47), copy-from-framebuffer/subimage paths with sRGB, GL_GENERATE_MIPMAP with sRGB (probe uses level 0 only).
