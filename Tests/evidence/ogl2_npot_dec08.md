@@ -35,3 +35,13 @@ Full RGBA8 chain re-specified + one draw per iteration (the driver uploads lazil
 | NPOT 250x120 | 3.09 | 2.93 |
 
 NPOT uploads cost the same as POT; the row-copy fast path is ~1-5% faster than the generic converter (near the noise level), so the skipped contiguous block copy has no measurable impact. The dominant cost is elsewhere (engine-side image handling in glTexImage2D). The block copy itself cannot be used for NPOT levels: destination rows are padded to the power-of-two stride while source rows are the real width.
+
+### Caps check after a software fallback: reproduced (Tests/gl/npot_fallback_probe.c, Dec 8, gld_1e4192a8)
+
+```
+[F1] NPOT CLAMP before any fallback:   glTexImage2D 100x60 ok, draw on "ATI Radeon X1900 OpenGL Engine"
+[F2] NPOT MIRRORED_REPEAT:             glTexImage2D ok, draw renderer "Apple Software Renderer"  (fallback)
+[F3] NPOT 80x40 CLAMP afterwards:      glTexImage2D -> error 0x0501 (GL_INVALID_VALUE)   <-- the defect
+[F4] NPOT 90x50 REPEAT afterwards:     glTexImage2D ok, draw back on the X1900 renderer
+```
+So the mirrored NPOT draw switches the context to the software renderer, the first NPOT glTexImage2D issued while it is active is rejected (software renderer caps lack ARB_texture_non_power_of_two bit 19), and the context returns to the hardware renderer at the next draw.
