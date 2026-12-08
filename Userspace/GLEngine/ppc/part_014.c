@@ -916,7 +916,11 @@ requireStereoRendererInfo:
         if (*(int *)(glContext + 0x744c) == 0) goto errorInvalidOperation;
         loopIndex3 = loopIndex3 + 1;
       }
-      if (*(uint *)(dupCheckIndexThenRendererInfo + 0x14) <= loopIndex3) goto errorInvalidOperation;
+      /* Deliberate deviation from stock (tiger-opengl2-backport #8, Dec 7 2026): stock tests `max <= count` after the
+       * colour-attachment count has been incremented (0x634b4 addi, 0x634bc cmplw, 0x634c0 bge), so the 4th
+       * attachment is rejected with GL_INVALID_OPERATION although GL_MAX_DRAW_BUFFERS (renderer record +0x14) is 4.
+       * `max < count` allows exactly max attachments. Tests/evidence/ogl2_probe_stock_dec07.md. */
+      if (*(uint *)(dupCheckIndexThenRendererInfo + 0x14) < loopIndex3) goto errorInvalidOperation;
 nextBufferIndex:
       loopIndex = loopIndex + 1;
     } while (loopIndex < n);

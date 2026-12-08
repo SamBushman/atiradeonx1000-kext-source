@@ -1286,7 +1286,7 @@ use	_glDrawBuffersARB_Exec	piVar4	cursor	INFERRED	only ever set to a start value
 use	_glDrawBuffersARB_Exec	piVar4	cursor	INFERRED	only ever set to a start value and stepped (cursor)	^\s*piVar4\ =\ piVar4\ \+\ 1;$	+1
 use	_glDrawBuffersARB_Exec	uVar7	loopIndex3	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar7\ =\ 0;$	+1
 use	_glDrawBuffersARB_Exec	uVar7	loopIndex3	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*uVar7\ =\ uVar7\ \+\ 1;$	+1
-use	_glDrawBuffersARB_Exec	uVar7	loopIndex3	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*if\ \(\*\(uint\ \*\)\(iVar8\ \+\ 0x14\)\ <=\ uVar7\)\ goto\ errorInvalidOperation;$	+1
+use	_glDrawBuffersARB_Exec	uVar7	loopIndex3	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*if\ \(\*\(uint\ \*\)\(iVar8\ \+\ 0x14\)\ <\ uVar7\)\ goto\ errorInvalidOperation;$	+1
 use	_glDrawPixels_ListExec	iVar10	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar10\ =\ 0;$	+1
 use	_glDrawPixels_ListExec	iVar10	loopIndex	INFERRED	only ever set to a start value and stepped (loopIndex)	^\s*iVar10\ =\ iVar10\ \+\ 1;$	+2
 use	_glDrawPixels_ListExec	iVar10	remaining	INFERRED	only ever set to a start value and stepped (remaining)	^\s*iVar10\ =\ 0x13;$	+1

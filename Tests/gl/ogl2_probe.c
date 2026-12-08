@@ -172,12 +172,10 @@ static void size_scan(void) {
     }
     free(d);
 }
-static void mrt4(void) {
-    GLuint tex[4], fbo; int i; GLenum st;
-    GLenum b4[4] = { GL_COLOR_ATTACHMENT0_EXT, GL_COLOR_ATTACHMENT1_EXT, GL_COLOR_ATTACHMENT2_EXT, GL_COLOR_ATTACHMENT3_EXT };
-    GLenum bsparse[4] = { GL_COLOR_ATTACHMENT0_EXT, GL_NONE, GL_COLOR_ATTACHMENT2_EXT, GL_NONE };
-    static const unsigned char want[4][3] = { {255,0,0}, {0,255,0}, {0,0,255}, {255,255,0} };
-    printf("[F] 4 render targets, gl_FragData[0..3]\n");
+static void mrtn(int n, int sparse) {
+    GLuint tex[4], fbo; int i; GLenum st; GLenum bufs[4]; char fsrc[600] = "void main(){";
+    static const float col[4][3] = { {1,0,0}, {0,1,0}, {0,0,1}, {1,1,0} };
+    printf("[F] %d render target(s)%s, gl_FragData[0..%d]\n", n, sparse ? " (sparse draw-buffer list with GL_NONE)" : "", n - 1);
     glGenTextures(4, tex); glGenFramebuffersEXT(1, &fbo); glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo);
     for (i = 0; i < 4; i++) {
         glBindTexture(GL_TEXTURE_2D, tex[i]);
@@ -187,37 +185,39 @@ static void mrt4(void) {
     }
     st = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
     printf("  FBO status (4 colour attachments) = 0x%04x\n", st);
+    for (i = 0; i < n; i++) {
+        char t[80]; sprintf(t, "gl_FragData[%d]=vec4(%g,%g,%g,1.0);", i, col[i][0], col[i][1], col[i][2]); strcat(fsrc, t);
+        bufs[i] = GL_COLOR_ATTACHMENT0_EXT + i;
+    }
+    strcat(fsrc, "}");
+    if (sparse) { bufs[1] = GL_NONE; bufs[3] = GL_NONE; }
     {
         GLhandleARB vs = mk(GL_VERTEX_SHADER_ARB, "void main(){gl_Position=ftransform();}");
-        GLhandleARB fs = mk(GL_FRAGMENT_SHADER_ARB,
-          "void main(){gl_FragData[0]=vec4(1.0,0.0,0.0,1.0);gl_FragData[1]=vec4(0.0,1.0,0.0,1.0);"
-          "gl_FragData[2]=vec4(0.0,0.0,1.0,1.0);gl_FragData[3]=vec4(1.0,1.0,0.0,1.0);}");
+        GLhandleARB fs = mk(GL_FRAGMENT_SHADER_ARB, fsrc);
         GLhandleARB pr = glCreateProgramObjectARB(); GLint ok = 0;
         glAttachObjectARB(pr, vs); glAttachObjectARB(pr, fs); glLinkProgramARB(pr);
         glGetObjectParameterivARB(pr, GL_OBJECT_LINK_STATUS_ARB, &ok); printf("  link: %s\n", ok ? "ok" : "FAILED");
-        glDrawBuffersARB(4, b4); err("glDrawBuffersARB(4)");
+        glGetError(); glDrawBuffersARB(n, bufs); err("glDrawBuffersARB");
         glViewport(0, 0, 64, 64); glClearColor(0.2f,0.2f,0.2f,1); glClear(GL_COLOR_BUFFER_BIT);
-        glUseProgramObjectARB(pr); quad(); glFinish(); err("draw 4 targets");
-        for (i = 0; i < 4; i++) { char tag[96]; sprintf(tag, "target %d (expect %d,%d,%d)", i, want[i][0], want[i][1], want[i][2]); show(tag, tex[i]); }
-        /* sparse list: only 0 and 2 written; 1 and 3 must keep their previous content */
-        glDrawBuffersARB(4, bsparse); err("glDrawBuffersARB(sparse with GL_NONE)");
-        glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo);
-        glViewport(0, 0, 64, 64);
-        glUseProgramObjectARB(pr);
-        glBegin(GL_QUADS); glVertex2f(-1,-1); glVertex2f(1,-1); glVertex2f(1,1); glVertex2f(-1,1); glEnd(); glFinish();
-        glUseProgramObjectARB(0); err("sparse draw");
-        show("sparse: target 1 still (0,255,0)", tex[1]);
-        show("sparse: target 0 (255,0,0)", tex[0]);
+        glUseProgramObjectARB(pr); quad(); glFinish(); glUseProgramObjectARB(0); err("draw");
+        for (i = 0; i < 4; i++) {
+            char tag[110]; sprintf(tag, "target %d %s", i, i >= n || (sparse && (i == 1 || i == 3)) ? "(not written: expect clear colour 51,51,51)" : "(expect its own colour)");
+            printf("    want %d,%d,%d | ", (int)(col[i][0]*255), (int)(col[i][1]*255), (int)(col[i][2]*255)); show(tag, tex[i]);
+        }
     }
     glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
-    printf("[G] glDrawBuffersARB on the default framebuffer\n");
+}
+static void mrt4(void) {
+    mrtn(3, 0); mrtn(4, 0); mrtn(4, 1);
+    printf("[G] glDrawBuffersARB on the default framebuffer (window is double-buffered)\n");
     { GLint db = -1; GLenum one = GL_BACK, none = GL_NONE;
-      glDrawBuffersARB(1, &one); err("glDrawBuffersARB(1,{GL_BACK})"); glGetIntegerv(GL_DRAW_BUFFER0_ARB, &db); printf("  DRAW_BUFFER0 = 0x%04x (GL_BACK = 0x0405)\n", db);
+      glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
+      glGetError(); glDrawBuffersARB(1, &one); err("glDrawBuffersARB(1,{GL_BACK})"); glGetIntegerv(GL_DRAW_BUFFER0_ARB, &db); printf("  DRAW_BUFFER0 = 0x%04x (GL_BACK = 0x0405)\n", db);
       glClearColor(0.25f,0.5f,0.75f,1); glClear(GL_COLOR_BUFFER_BIT); glFinish(); glReadBuffer(GL_BACK); px("GL_BACK clear (expect 64,127/128,191,255)", 64, 64);
       glDrawBuffersARB(1, &none); err("glDrawBuffersARB(1,{GL_NONE})");
       glClearColor(1,0,0,1); glClear(GL_COLOR_BUFFER_BIT); glFinish(); px("after clear with GL_NONE (expect still 64,127/128,191,255)", 64, 64);
-      glDrawBuffersARB(1, &one); }
-    { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x (GL_INVALID_OPERATION=0x0502 per ARB_draw_buffers)\n", glGetError()); }
+      glDrawBuffersARB(1, &one); err("restore GL_BACK"); }
+    { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x (spec: GL_INVALID_OPERATION = 0x0502)\n", glGetError()); }
 }
 static void runtests(void) {
     const char *ext; static int ran = 0;
@@ -267,7 +267,7 @@ static void runtests(void) {
 }
 int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IONBF, 0);
-    glutInit(&argc, argv); glutInitDisplayMode(GLUT_RGBA | GLUT_DEPTH);
+    glutInit(&argc, argv); glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH);
     glutInitWindowSize(128, 128); glutCreateWindow("ogl2_probe");
     glutDisplayFunc(runtests); glutShowWindow();
     glutMainLoop();
