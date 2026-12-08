@@ -2218,6 +2218,7 @@ int gld_uploadNpotMips(ctxSaved, texture)
   npotModeA = 0;
   npotModeX = 0;
   npotModeR = 0;
+  _puts("DBG gld_uploadNpotMips");  /* DBG-REMOVE */
   npotModeStr = (char *)_getenv("NPOT_MODE");
   if (npotModeStr != 0) {
     npotModeA = npotModeStr[0] == 'B';
@@ -2346,6 +2347,7 @@ int gld_uploadNpotMips(ctxSaved, texture)
         }
       }
     }
+    _puts((dirtyLevelMask & 1) ? "DBG npot copy block" : "DBG npot no copy");  /* DBG-REMOVE */
     if (_getenv("NPOT_FILL") != 0) {
       for (npotRow = 0; npotRow < npotTotal / 4; npotRow++) {
         ((uint *)((char *)backing + 0xda0))[npotRow] =
