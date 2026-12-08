@@ -1,0 +1,202 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_p315b/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_5595339f/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+GL_VENDOR   ATI Technologies Inc.
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION  1.5 ATI-1.4.19
+GLSL        1.10
+ARB_draw_buffers advertised: yes
+ARB_texture_non_power_of_two advertised: no
+EXT_framebuffer_object advertised: yes
+[00] sanity: default framebuffer clear + glReadPixels
+  back buffer (expect 64,127/128,191,255) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  front buffer (expect same) px(32,32) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after window sanity)
+[0] sanity: FBO clear then sample to window
+  FBO clear colour sampled to window (expect 255,127/128,0,255) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+  (no GL error after sanity)
+[A] MRT
+  (no GL error after get MAX_DRAW_BUFFERS)
+  GL_MAX_DRAW_BUFFERS = 4
+  (no GL error after fbo setup)
+  FBO status (2 colour attachments) = 0x8cd5 (complete=0x8cd5)
+  (no GL error after glDrawBuffersARB(2))
+  DRAW_BUFFER0=0x8ce0 DRAW_BUFFER1=0x8ce1
+  compile vs: ok 
+  compile fs: ok 
+  link: ok 
+  (no GL error after draw MRT)
+  attachment0 (expect 255,0,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  attachment1 (expect 0,255,0,255) px(32,32) = 9,9,9,9 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x09090909 (err 0x0000)
+  (no GL error after readback)
+  attachment0 sampled to window (expect 255,0,0,255) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+  attachment1 sampled to window (expect 0,255,0,255) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+  (no GL error after glGetTexImage)
+[B] POT control 2D NEAREST/CLAMP 64x64
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[B] NPOT 2D NEAREST/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D LINEAR/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D NEAREST/REPEAT 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT 2D mipmapped LINEAR_MIPMAP_LINEAR/CLAMP_TO_EDGE 100x60
+  GL error 0x0501 after glTexImage2D
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 255,255,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffffffff (err 0x0000)
+[B] NPOT RECTANGLE NEAREST/CLAMP_TO_EDGE 100x60
+  (no GL error after glTexImage2D)
+  (no GL error after draw)
+  window centre (0,0,255,255 = sampled; 255,255,0,255 = clear colour, texture ignored) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+[C] pattern POT control 64x64 NEAREST/CLAMP 64x64 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern NPOT 100x60 NEAREST/CLAMP_TO_EDGE 100x60 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 6,8,128 (texel 3,2)
+    MISMATCH win(12,4) got 255,255,255 expect 18,8,128 (texel 9,2)
+    MISMATCH win(20,4) got 255,255,255 expect 32,8,128 (texel 16,2)
+    MISMATCH win(28,4) got 255,255,255 expect 44,8,128 (texel 22,2)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 14,16,128 (texel 7,4)
+    MISMATCH win(12,4) got 255,255,255 expect 38,16,128 (texel 19,4)
+    MISMATCH win(20,4) got 255,255,255 expect 64,16,128 (texel 32,4)
+    MISMATCH win(28,4) got 255,255,255 expect 88,16,128 (texel 44,4)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern NPOT 101x61 NEAREST/CLAMP_TO_EDGE (odd sizes) 101x61 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 6,8,128 (texel 3,2)
+    MISMATCH win(12,4) got 255,255,255 expect 18,8,128 (texel 9,2)
+    MISMATCH win(20,4) got 255,255,255 expect 32,8,128 (texel 16,2)
+    MISMATCH win(28,4) got 255,255,255 expect 44,8,128 (texel 22,2)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern NPOT 100x60 LINEAR/CLAMP_TO_EDGE 100x60 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+  nearest-sample check: 0 of 0 sample points mismatch
+  (non-nearest filter: values not checked, centre = 255,255,255)
+[D] glTexImage2D size scan, NEAREST/CLAMP_TO_EDGE (A = accepted, . = GL error)
+      h:    3    5   60   61  100  129
+  w=   3:    .    .    .    .    .    .
+  w=   5:    .    .    .    .    .    .
+  w=  33:    .    .    .    .    .    .
+  w=  63:    .    .    .    .    .    .
+  w=  65:    .    .    .    .    .    .
+  w=  99:    .    .    .    .    .    .
+  w= 100:    .    .    .    .    .    .
+  w= 101:    .    .    .    .    .    .
+  w= 102:    .    .    .    .    .    .
+  w= 127:    .    .    .    .    .    .
+  w= 129:    .    .    .    .    .    .
+  w= 300:    .    .    .    .    .    .
+[F] 3 render target(s), gl_FragData[0..2]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  (no GL error after glDrawBuffersARB)
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (expect its own colour) px(64,64) = 0,255,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff00ff00 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+    want 255,255,0 |   target 3 (not written: expect clear colour 51,51,51) px(64,64) = 246,246,246,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xfff6f6f6 (err 0x0000)
+[F] 4 render target(s), gl_FragData[0..3]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  GL error 0x0502 after glDrawBuffersARB
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (expect its own colour) px(64,64) = 0,0,0,38 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x26000000 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,0,38 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x26000000 (err 0x0000)
+    want 255,255,0 |   target 3 (expect its own colour) px(64,64) = 0,0,0,38 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x26000000 (err 0x0000)
+[F] 4 render target(s) (sparse draw-buffer list with GL_NONE), gl_FragData[0..3]
+  FBO status (4 colour attachments) = 0x8cd5
+  compile vs: ok 
+  compile fs: ok 
+  link: ok
+  (no GL error after glDrawBuffersARB)
+  (no GL error after draw)
+    want 255,0,0 |   target 0 (expect its own colour) px(64,64) = 255,0,0,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xffff0000 (err 0x0000)
+    want 0,255,0 |   target 1 (not written: expect clear colour 51,51,51) px(64,64) = 0,0,0,0 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x00000000 (err 0x0000)
+    want 0,0,255 |   target 2 (expect its own colour) px(64,64) = 0,0,255,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff0000ff (err 0x0000)
+    want 255,255,0 |   target 3 (not written: expect clear colour 51,51,51) px(64,64) = 0,0,0,1 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0x01000000 (err 0x0000)
+[G] glDrawBuffersARB on the default framebuffer (window is double-buffered)
+  (no GL error after glDrawBuffersARB(1,{GL_BACK}))
+  DRAW_BUFFER0 = 0x0405 (GL_BACK = 0x0405)
+  GL_BACK clear (expect 64,127/128,191,255) px(64,64) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after glDrawBuffersARB(1,{GL_NONE}))
+  after clear with GL_NONE (expect still 64,127/128,191,255) px(64,64) = 64,128,191,255 (glReadPixels err 0x0000)
+    BGRA/8888_REV read = 0xff4080bf (err 0x0000)
+  (no GL error after restore GL_BACK)
+  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x0000 (spec: GL_INVALID_OPERATION = 0x0502)
+[E] order check for the 101x61 pattern case
+[C] pattern E1 NPOT 101x61 NEAREST/CLAMP (first) 101x61 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 6,8,128 (texel 3,2)
+    MISMATCH win(12,4) got 255,255,255 expect 18,8,128 (texel 9,2)
+    MISMATCH win(20,4) got 255,255,255 expect 32,8,128 (texel 16,2)
+    MISMATCH win(28,4) got 255,255,255 expect 44,8,128 (texel 22,2)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern E2 NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 14,16,128 (texel 7,4)
+    MISMATCH win(12,4) got 255,255,255 expect 38,16,128 (texel 19,4)
+    MISMATCH win(20,4) got 255,255,255 expect 64,16,128 (texel 32,4)
+    MISMATCH win(28,4) got 255,255,255 expect 88,16,128 (texel 44,4)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern E3 NPOT 101x61 NEAREST/CLAMP (after a REPEAT texture) 101x61 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 6,8,128 (texel 3,2)
+    MISMATCH win(12,4) got 255,255,255 expect 18,8,128 (texel 9,2)
+    MISMATCH win(20,4) got 255,255,255 expect 32,8,128 (texel 16,2)
+    MISMATCH win(28,4) got 255,255,255 expect 44,8,128 (texel 22,2)
+  nearest-sample check: 225 of 225 sample points mismatch
+[C] pattern E4 NPOT 100x60 NEAREST/CLAMP (after a REPEAT texture) 100x60 texcoord range 0..1
+  GL error 0x0501 after glTexImage2D
+    MISMATCH win(4,4) got 255,255,255 expect 6,8,128 (texel 3,2)
+    MISMATCH win(12,4) got 255,255,255 expect 18,8,128 (texel 9,2)
+    MISMATCH win(20,4) got 255,255,255 expect 32,8,128 (texel 16,2)
+    MISMATCH win(28,4) got 255,255,255 expect 44,8,128 (texel 22,2)
+  nearest-sample check: 225 of 225 sample points mismatch
+DONE
+rc=$?

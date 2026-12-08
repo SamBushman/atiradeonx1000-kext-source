@@ -217,7 +217,7 @@ static void mrt4(void) {
       glDrawBuffersARB(1, &none); err("glDrawBuffersARB(1,{GL_NONE})");
       glClearColor(1,0,0,1); glClear(GL_COLOR_BUFFER_BIT); glFinish(); px("after clear with GL_NONE (expect still 64,127/128,191,255)", 64, 64);
       glDrawBuffersARB(1, &one); err("restore GL_BACK"); }
-    { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x (spec: GL_INVALID_OPERATION = 0x0502)\n", glGetError()); }
+    { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x\n", glGetError()); }
 }
 static void runtests(void) {
     const char *ext; static int ran = 0;

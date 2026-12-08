@@ -47,3 +47,22 @@ Conclusions the data supports:
 1. Setting the two bits is enough for MRT (#8) and for NPOT 2D with NEAREST/LINEAR + CLAMP_TO_EDGE (#9).
 2. #9 is NOT done: REPEAT-wrapped NPOT textures sample wrongly, mipmapped NPOT is rejected, and one state-dependent GL_INVALID_VALUE is unexplained.
 3. Advertising GL_ARB_texture_non_power_of_two while REPEAT is wrong could make applications that test the extension render incorrectly. This image must not be installed as is; it is a test image only. Not tested: the GL suite or any game against this image.
+
+## Draw buffers only (#8): bit 22 set, bit 19 left clear (Dec 7 2026, later)
+Images (all via the redirect harness, nothing installed, panic.log unchanged at 243419): GLDriver `gld_5595339f` (word0 `|= 0xfff7ffff`: GL_ARB_draw_buffers advertised, NPOT not) with GLEngine `gleng_p315b` (A) and with GLEngine `gleng_64fe7bdf` (B, adds the attachment-limit fix below). Outputs: `dec07_ogl2_probe/db_only/`.
+
+| check | A: 5595339f + p315b | B: 5595339f + 64fe7bdf |
+|---|---|---|
+| GL_ARB_draw_buffers / NPOT advertised | yes / no | yes / no |
+| 2 targets | correct | correct |
+| 3 targets (gl_FragData[0..2]) | correct | correct |
+| 4 targets (gl_FragData[0..3]) | glDrawBuffersARB(4) raises GL_INVALID_OPERATION (0x0502); only target 0 written | correct: 255,0,0 / 0,255,0 / 0,0,255 / 255,255,0, no error |
+| sparse list {A0, NONE, A2, NONE} | A0 and A2 written, A1/A3 untouched | same |
+| default framebuffer: glDrawBuffersARB(1,{GL_BACK}), GL_NONE | correct (GL_NONE clear leaves the buffer unchanged) | same |
+| NPOT 2D | rejected (GL_INVALID_VALUE), as stock | same |
+| GL feature suite (84 programs): exit codes and FAIL lines vs Dec 7 arm U (`rebuiltU_gl`) | identical; 0 non-zero exits | identical; 0 non-zero exits |
+| suite outputs, byte compare after dropping the `gld_redirect:` stderr lines | all 84 identical | all 84 identical |
+
+Stock defect found and fixed in the corpus: `_glDrawBuffersARB_Exec` tests `max <= count` after incrementing the colour-attachment count (stock instructions 0x634b4 `addi`, 0x634b8 `lwz 0x14`, 0x634bc `cmplw`, 0x634c0 `bge`), so the 4th attachment is rejected while `GL_MAX_DRAW_BUFFERS` reports 4. `part_014.c` now tests `max < count`. This is a deliberate deviation from stock and is recorded in `Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md`. Not run: a fnfuzz pass of this function against the new image (it will show the intended DIFF for exactly-`max`-attachment inputs), so no other behaviour change of the function is proven beyond the probe and the GL suite.
+
+Not tested: draw buffers with the fixed-function pipeline or with blending/alpha per target; the 'BACK+FRONT on the default framebuffer' case returned no error (I did not establish what the spec requires there); games or the soak against these images; install on the G5.
