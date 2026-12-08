@@ -3755,6 +3755,11 @@ loopSetTargetBasicType:
       if (targetBasicType == (stackTypeBits >> 0x13 & 0x3f)) {
         return intermTyped;
       }
+      /* OpenGL 2.x backport (tiger-opengl2-backport #20): GLSL 1.20 spec 4.1.10 allows implicit int -> float for scalars/vectors,
+       * which the 3Dlabs front end removed. Basic types: 1 = float, 2 = int. Only for #version 120 and non-constructor ops. */
+      if (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) == 120 && targetBasicType == 1 && (stackTypeBits >> 0x13 & 0x3f) == 2) {
+        goto implicitIntToFloat;
+      }
       return (int *)0x0;
     }
     targetBasicType = 2;
@@ -3763,6 +3768,7 @@ loopSetTargetBasicType:
     if (op != 0x68) goto loopSetTargetBasicType;
     targetBasicType = 1;
   }
+implicitIntToFloat:
   isAggregateOnly = true;
   intermAggregate = (**(code **)(*intermTyped + 0x1c))(intermTyped);
   if (intermAggregate == 0) {
