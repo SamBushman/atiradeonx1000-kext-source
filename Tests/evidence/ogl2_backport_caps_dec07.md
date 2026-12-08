@@ -37,3 +37,10 @@ Not established:
 - Whether the Leopard GLDriver applies the same restriction or relaxes it (a quick immediate-compare search in both binaries did not locate the equivalent code; not resolved).
 - What the kext does for NPOT (pitch, tiling, mip layout).
 - Whether `gld_selectTextureHardwareFormat` / `gld_uploadTextureLevel` accept arbitrary sizes.
+
+## Draw buffers / MRT (#8), static, Dec 7 (later)
+- GLEngine: `glDrawBuffersARB` is fully implemented (part_014.c:826). `glGetIntegerv(GL_MAX_DRAW_BUFFERS_ARB 0x8824)` returns `record+0x14` and `GL_DRAW_BUFFER0..15` (0x8825..0x8834, first 4 handled) read the draw-buffer state (part_001.c:6461-6480). `gld_fillCapsBlock` sets `record+0x14 = 4`.
+- GLDriver `gld_updateDrawBufferConfig` (0xa7a60, part_015.c:4097): programs 4 per-attachment format registers (`streamBase+0x233c + 4*i`), sets a 16-bit draw-buffer mask in `ctx+0x1ae4`, builds the unit-setup command list for that mask (`gld_buildUnitSetupCmdList`) and rebuilds the fixed-function pixel shader when the mask changes. It does this for the default framebuffer (4-entry enable table) and for a framebuffer object (`drawFramebuffer+0x90`, 4 entries).
+- The shader compiler already has MRT concepts (`UMRT_EN` in the pixel-shader dump, a per-render-target live table in part_017.c:7225-7320).
+- Reading: the whole chain for up to 4 draw buffers exists in Tiger's code. The only thing missing for `GL_ARB_draw_buffers` is the advertised bit (idx 22).
+- Not established (no code reading answers these): whether a `gl_FragData[n]` shader reaches all 4 targets correctly; whether the kext/command stream carries the extra targets; whether anything gates the dispatch of `glDrawBuffersARB` on the extension bit. A live probe on the stock driver would answer these without changing anything.
