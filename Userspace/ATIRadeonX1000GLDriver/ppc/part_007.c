@@ -1416,6 +1416,7 @@ loopStoreGlContext:
               goto setPendingUnitBits;
             }
           }
+          gld_dbgHex5(3, *(uint *)(glContext + 0x44), loopIndex, texObj, gld_npotRepeatMaskForUnit(glContext,loopIndex), *(byte *)(glContext + 0x20));  /* DBG-REMOVE */
           if ((*(uint *)(glContext + 0x44) & 0x20000) == 0) {
             if (((int)(uint)*(byte *)(glContext + 0x20) >> (loopIndex & 0x3f) & 1U) == 0) {
               lodBiasFromProgram = false;
@@ -1462,7 +1463,6 @@ loopStoreGlContext:
           else {
             unitWordOffset = loopIndex * 4;
             texBaseFormat = *(short *)(texObj + 0x38);
-            gld_dbgHex5(3, *(uint *)(glContext + 0x44), loopIndex, texObj, gld_npotRepeatMaskForUnit(glContext,loopIndex), 0);  /* DBG-REMOVE */
             *(uint *)(unitWordOffset + *(int *)(((unsigned char *)0x00001144) + glContext) + 0x2c) =
                  (uint)*(byte *)(texObj + 0x30);
             programTable = *(int *)(((unsigned char *)0x00001154) + glContext);
