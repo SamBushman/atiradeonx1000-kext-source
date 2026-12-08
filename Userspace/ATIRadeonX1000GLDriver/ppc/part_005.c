@@ -2262,7 +2262,7 @@ int gld_uploadNpotMips(ctxSaved, texture)
   scratchInt7 = alignedRowBytes * levelHeight;
   scratchUint17 = 0;
   npotBase = (int)baseLevelByte;
-  npotLast = (int)*(byte *)(texture[0xc] + 0x5f);
+  npotLast = (int)*(byte *)(texture[0xc] + 0x6b);
   if (npotLast < npotBase) {
     npotLast = npotBase;
   }
@@ -2447,7 +2447,7 @@ int gld_uploadNpotMips(ctxSaved, texture)
   *(byte *)(texture[0xd] + 0x17) = baseLevelByte;
   fitsSizeLimit = (int)(levelWidth << (texelShift & 0x3f)) >> scratchInt7 < 0x2000;
   *(undefined1 *)(texture[0xd] + 0x34) = 1;
-  *(undefined1 *)(texture[0xd] + 0x35) = 1;
+  *(char *)(texture[0xd] + 0x35) = (char)(npotLast - npotBase + 1);
   *(uint *)(*texture + 0x20) = (uint)fitsSizeLimit << 0x1f | *(uint *)(*texture + 0x20) & 0x7fffffff;
   *(uint *)(*texture + 0x20) = *(uint *)(*texture + 0x20) | 0x40000000;
   backing[1] = 0x20;
