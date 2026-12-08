@@ -1236,9 +1236,15 @@ int _CPPversion(yylvalpp)
     }
     atoiResult = _atoi(yylvalpp + 3);
     *yylvalpp = atoiResult;
-    if (atoiResult != 0x6e) {
+    /* OpenGL 2.x backport (tiger-opengl2-backport #12, Dec 7 2026): stock accepts only 110 (atoiResult != 0x6e). Leopard's
+     * _readCPPline checks the number against a table {110, 120}; the accepted version is kept in _cpp+0x158 for the
+     * per-construct gates (#13 matN(matM), #14 gl_PointCoord) and __VERSION__. */
+    if (atoiResult != 110 && atoiResult != 120) {
       _CPPShInfoLogMsg("Version number not supported by GL2",extraOut2,leftoverR5,leftoverR6,leftoverR7,leftoverR8,
                        leftoverR9);
+    }
+    else {
+      *(int *)(_cpp + 0x158) = atoiResult;
     }
     currentInput = *(int *)(*(int *)cppRef + 0x20);
     nextToken = (**(code **)(currentInput + 4))(currentInput,yylvalpp);
@@ -1746,7 +1752,8 @@ loopSetParenDepth:
         }
         goto setCppRef;
       }
-      yylvalpp[3] = 0x31303000;
+      /* stock yields 100 for every shader; a '#version 120' shader sees 120 (tiger-opengl2-backport #12) */
+      yylvalpp[3] = (*(int *)(_cpp + 0x158) == 120) ? 0x31323000 : 0x31303000;
       atoiResult = _atoi(yylvalpp + 3);
       *yylvalpp = atoiResult;
       goto callUngetToken;
@@ -1842,7 +1849,7 @@ int _InitCPPStruct()
   undefined1 *clearCursor;
   int clearCount;
   
-  cppStruct = (int *)_malloc(0x158);
+  cppStruct = (int *)_malloc(0x160); /* OpenGL 2.x backport (tiger-opengl2-backport #12): stock 0x158; +0x158 holds the #version of the shader being compiled */
   success = 0;
   _cpp = cppStruct;
   if (cppStruct != (int *)0x0) {
@@ -1880,6 +1887,7 @@ int _ResetPreprocessor()
   }
   *(undefined4 *)(_cpp + 0x138) = 0;
   *(uint *)(_cpp + 0x154) = *(uint *)(_cpp + 0x154) & 0x7fffffff;
+  *(undefined4 *)(_cpp + 0x158) = 110; /* no #version line means GLSL 1.10 (tiger-opengl2-backport #12) */
   return 1;
 }
 

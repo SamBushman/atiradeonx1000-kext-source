@@ -1,0 +1,81 @@
+/* glsl_probe.c - GLSL front-end probe for the Tiger OpenGL 2.x backport (tiger-opengl2-backport #10 #12 #13 #14 #15).
+ * Compiles small shaders, prints compile status + info log, and for the ones that link also renders and checks pixels.
+ * Build on the G5: gcc -o glsl_probe glsl_probe.c -framework OpenGL -framework GLUT        Run from a GUI session. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <OpenGL/gl.h>
+#include <GLUT/glut.h>
+#ifndef GL_COMPILE_STATUS
+#define GL_COMPILE_STATUS 0x8B81
+#endif
+typedef char GLch;
+static int win;
+static GLuint mk(GLenum type, const char *src, int *ok, const char *tag) {
+    GLuint s = glCreateShader(type); GLint st = 0, len = 0; char log[2048]; log[0] = 0;
+    glShaderSource(s, 1, (const GLch **)&src, NULL); glCompileShader(s);
+    glGetShaderiv(s, GL_COMPILE_STATUS, &st); glGetShaderInfoLog(s, sizeof(log) - 1, &len, log);
+    printf("  %s %s: compile %s%s%s\n", tag, type == GL_VERTEX_SHADER ? "VS" : "FS", st ? "OK" : "FAILED", len ? " log: " : "", len ? log : "");
+    { char *n; while ((n = strchr(log, '\n'))) *n = ' '; }
+    *ok = st; return s;
+}
+static const char *VS_PASS = "void main(){ gl_Position = ftransform(); gl_FrontColor = gl_Color; gl_TexCoord[0] = gl_MultiTexCoord0; }\n";
+/* Draw a full-window quad with FS (and VS), read the centre pixel, compare with the expected rgb. */
+static int render(const char *tag, const char *vs, const char *fs, int er, int eg, int eb, int points) {
+    int ok1, ok2; GLuint v, f, p; GLint linked = 0; unsigned char px[4] = {7,7,7,7}; char log[1024]; GLint len = 0;
+    printf("[%s]\n", tag);
+    v = mk(GL_VERTEX_SHADER, vs, &ok1, tag); f = mk(GL_FRAGMENT_SHADER, fs, &ok2, tag);
+    if (!ok1 || !ok2) { printf("  RESULT %s: compile failed\n", tag); return 0; }
+    p = glCreateProgram(); glAttachShader(p, v); glAttachShader(p, f); glLinkProgram(p); glGetProgramiv(p, GL_LINK_STATUS, &linked);
+    glGetProgramInfoLog(p, sizeof(log) - 1, &len, log); if (len) { char *n; while ((n = strchr(log, '\n'))) *n = ' '; }
+    printf("  link %s%s%s\n", linked ? "OK" : "FAILED", len ? " log: " : "", len ? log : "");
+    if (!linked) { printf("  RESULT %s: link failed\n", tag); return 0; }
+    glUseProgram(p); glViewport(0, 0, 64, 64); glMatrixMode(GL_PROJECTION); glLoadIdentity(); glMatrixMode(GL_MODELVIEW); glLoadIdentity();
+    glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT); glColor4f(1, 1, 1, 1);
+    if (points) { glEnable(GL_POINT_SPRITE_ARB); glTexEnvi(GL_POINT_SPRITE_ARB, GL_COORD_REPLACE_ARB, GL_TRUE); glPointSize(64.0f); glBegin(GL_POINTS); glVertex2f(0, 0); glEnd(); }
+    else { glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1); glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd(); }
+    glFinish(); glUseProgram(0); glReadBuffer(GL_BACK); glReadPixels(32, 32, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
+    printf("  RESULT %s: pixel %u,%u,%u expect %d,%d,%d %s  (glGetError 0x%04x)\n", tag, px[0], px[1], px[2], er, eg, eb,
+           (abs(px[0]-er) <= 2 && abs(px[1]-eg) <= 2 && abs(px[2]-eb) <= 2) ? "OK" : "WRONG", glGetError());
+    return 1;
+}
+static void runtests(void) {
+    printf("GL_VERSION %s | GLSL %s | RENDERER %s\n", glGetString(GL_VERSION), glGetString(0x8B8C), glGetString(GL_RENDERER));
+    render("110-baseline", VS_PASS, "#version 110\nvoid main(){ gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("no-version", VS_PASS, "void main(){ gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0); }\n", 0, 255, 0, 0);
+    render("version-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(0.0, 0.0, 1.0, 1.0); }\n", 0, 0, 255, 0);
+    render("version-130-must-fail", VS_PASS, "#version 130\nvoid main(){ gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
+    render("version-100-must-fail", VS_PASS, "#version 100\nvoid main(){ gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
+    /* #10: variable declared in the taken branch of a nested conditional */
+    render("nested-ifdef-A", VS_PASS,
+        "#define OUTER\n#define INNER\nvoid main(){\n"
+        "#ifdef OUTER\n#ifdef INNER\n vec4 c = vec4(1.0, 1.0, 0.0, 1.0);\n#else\n vec4 c = vec4(0.0);\n#endif\n#else\n vec4 c = vec4(0.5);\n#endif\n gl_FragColor = c; }\n", 255, 255, 0, 0);
+    render("nested-ifdef-B", VS_PASS,
+        "#define OUTER\nvoid main(){\n"
+        "#ifdef OUTER\n#ifdef INNER\n vec4 c = vec4(0.0);\n#else\n vec4 c = vec4(0.0, 1.0, 1.0, 1.0);\n#endif\n#else\n vec4 c = vec4(0.5);\n#endif\n gl_FragColor = c; }\n", 0, 255, 255, 0);
+    render("nested-ifdef-C", VS_PASS,
+        "void main(){\n"
+        "#ifdef OUTER\n#ifdef INNER\n vec4 c = vec4(0.0);\n#else\n vec4 c = vec4(0.1);\n#endif\n#else\n#ifdef OTHER\n vec4 c = vec4(0.2);\n#else\n vec4 c = vec4(1.0, 0.0, 1.0, 1.0);\n#endif\n#endif\n gl_FragColor = c; }\n", 255, 0, 255, 0);
+    render("nested-if-expr", VS_PASS,
+        "#define A 1\n#define B 0\nvoid main(){\n#if A\n#if B\n vec4 c = vec4(0.0);\n#else\n vec4 c = vec4(0.25, 0.5, 0.75, 1.0);\n#endif\n#endif\n gl_FragColor = c; }\n", 64, 128, 191, 0);
+    /* #13 matN(matM) */
+    render("mat3-from-mat4-110-must-fail", VS_PASS, "#version 110\nvoid main(){ mat4 m = mat4(2.0); mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.5, 0.0, 0.0, 1.0); }\n", 0, 0, 0, 0);
+    render("mat3-from-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(2.0); m[1][1] = 1.0; mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.25, n[1][1] * 0.5, n[2][2] * 0.25, 1.0); }\n", 128, 128, 128, 0);
+    render("mat4-from-mat3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(0.5); mat4 n = mat4(m); gl_FragColor = vec4(n[0][0], n[3][3], n[0][1] + 0.25, 1.0); }\n", 128, 255, 64, 0);
+    /* #14 gl_PointCoord */
+    render("pointcoord-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(gl_PointCoord.x, gl_PointCoord.y, 0.0, 1.0); }\n", 128, 128, 0, 1);
+    /* #15 non-square matrix types in the shader */
+    render("mat3x4-type-120", VS_PASS, "#version 120\nuniform mat3x4 m;\nvoid main(){ gl_FragColor = vec4(0.5); }\n", 128, 128, 128, 0);
+    /* other 1.20 features worth knowing about */
+    render("array-ctor-120", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[3](0.25, 0.5, 0.75); gl_FragColor = vec4(a[0], a[1], a[2], 1.0); }\n", 64, 128, 191, 0);
+    render("invariant-120", VS_PASS, "#version 120\ninvariant gl_FragColor;\nvoid main(){ gl_FragColor = vec4(1.0, 0.5, 0.0, 1.0); }\n", 255, 128, 0, 0);
+    render("transpose-120", VS_PASS, "#version 120\nvoid main(){ mat2 m = mat2(1.0, 2.0, 3.0, 4.0); mat2 t = transpose(m); gl_FragColor = vec4(t[0][1] * 0.25, t[1][0] * 0.25, 0.0, 1.0); }\n", 191, 128, 0, 0);
+    render("lowp-ignored-no", VS_PASS, "void main(){ gl_FragColor = vec4(gl_Color.rgb, 1.0); }\n", 255, 255, 255, 0);
+    printf("DONE\n");
+}
+static void display(void) { static int done; if (!done) { done = 1; runtests(); exit(0); } }
+int main(int argc, char **argv) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    glutInit(&argc, argv); glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH); glutInitWindowSize(64, 64); win = glutCreateWindow("glsl_probe");
+    glutDisplayFunc(display); glutMainLoop(); return 0;
+}
