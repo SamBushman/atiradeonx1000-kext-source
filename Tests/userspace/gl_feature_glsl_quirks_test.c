@@ -3,6 +3,8 @@
  * limits so a future change (including a rebuilt driver) is checked against the SAME documented facts, not just
  * "did it compile with no error" in general.
  *   quirk 7:  #version 110 compiles; #version 120 is rejected outright (GLSL version ceiling is 1.10 on this driver).
+ *             With the environment variable GLSL_VERSION_120 set the expectation flips (OpenGL 2.x backport, issue #12 of
+ *             SamBushman/tiger-opengl2-backport): #version 120 must compile, and under it mat3(mat4) must compile (#13).
  *   quirk 10: a mat3(mat4_expr) matrix-from-matrix constructor is rejected under #version 110 (spec-correct: GLSL 1.10
  *             reserves this construction) - checked as "fails to compile", not a bug, matching the skill's own framing.
  *   quirk 13: gl_PointCoord is undeclared under #version 110 (added in GLSL 1.20) - also spec-correct for this version,
@@ -54,12 +56,17 @@ int main(void) {
         printf("quirk7 #version 110 compiles:   %s (want yes) log=%.80s\n", ok ? "yes" : "no", log);
         if (!ok) bad++;
     }
-    /* quirk 7: #version 120 is rejected */
+    /* quirk 7: #version 120 is rejected (stock) / accepted (GLSL_VERSION_120) */
     {
         const char *src = "#version 120\nvoid main() { gl_Position = ftransform(); }\n";
         int ok = compiles(src, GL_VERTEX_SHADER, log, sizeof log);
-        printf("quirk7 #version 120 rejected:   %s (want yes, i.e. compile failed) log=%.80s\n", !ok ? "yes" : "no", log);
-        if (ok) bad++;
+        if (getenv("GLSL_VERSION_120")) {
+            printf("quirk7 #version 120 compiles:   %s (want yes, GLSL_VERSION_120 set) log=%.80s\n", ok ? "yes" : "no", log);
+            if (!ok) bad++;
+        } else {
+            printf("quirk7 #version 120 rejected:   %s (want yes, i.e. compile failed) log=%.80s\n", !ok ? "yes" : "no", log);
+            if (ok) bad++;
+        }
     }
     /* quirk 10: mat3(mat4) is rejected under #version 110 */
     {
