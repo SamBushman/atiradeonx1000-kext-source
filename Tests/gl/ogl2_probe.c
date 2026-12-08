@@ -172,6 +172,53 @@ static void size_scan(void) {
     }
     free(d);
 }
+static void mrt4(void) {
+    GLuint tex[4], fbo; int i; GLenum st;
+    GLenum b4[4] = { GL_COLOR_ATTACHMENT0_EXT, GL_COLOR_ATTACHMENT1_EXT, GL_COLOR_ATTACHMENT2_EXT, GL_COLOR_ATTACHMENT3_EXT };
+    GLenum bsparse[4] = { GL_COLOR_ATTACHMENT0_EXT, GL_NONE, GL_COLOR_ATTACHMENT2_EXT, GL_NONE };
+    static const unsigned char want[4][3] = { {255,0,0}, {0,255,0}, {0,0,255}, {255,255,0} };
+    printf("[F] 4 render targets, gl_FragData[0..3]\n");
+    glGenTextures(4, tex); glGenFramebuffersEXT(1, &fbo); glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo);
+    for (i = 0; i < 4; i++) {
+        glBindTexture(GL_TEXTURE_2D, tex[i]);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 64, 64, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glFramebufferTexture2DEXT(GL_FRAMEBUFFER_EXT, GL_COLOR_ATTACHMENT0_EXT + i, GL_TEXTURE_2D, tex[i], 0);
+    }
+    st = glCheckFramebufferStatusEXT(GL_FRAMEBUFFER_EXT);
+    printf("  FBO status (4 colour attachments) = 0x%04x\n", st);
+    {
+        GLhandleARB vs = mk(GL_VERTEX_SHADER_ARB, "void main(){gl_Position=ftransform();}");
+        GLhandleARB fs = mk(GL_FRAGMENT_SHADER_ARB,
+          "void main(){gl_FragData[0]=vec4(1.0,0.0,0.0,1.0);gl_FragData[1]=vec4(0.0,1.0,0.0,1.0);"
+          "gl_FragData[2]=vec4(0.0,0.0,1.0,1.0);gl_FragData[3]=vec4(1.0,1.0,0.0,1.0);}");
+        GLhandleARB pr = glCreateProgramObjectARB(); GLint ok = 0;
+        glAttachObjectARB(pr, vs); glAttachObjectARB(pr, fs); glLinkProgramARB(pr);
+        glGetObjectParameterivARB(pr, GL_OBJECT_LINK_STATUS_ARB, &ok); printf("  link: %s\n", ok ? "ok" : "FAILED");
+        glDrawBuffersARB(4, b4); err("glDrawBuffersARB(4)");
+        glViewport(0, 0, 64, 64); glClearColor(0.2f,0.2f,0.2f,1); glClear(GL_COLOR_BUFFER_BIT);
+        glUseProgramObjectARB(pr); quad(); glFinish(); err("draw 4 targets");
+        for (i = 0; i < 4; i++) { char tag[96]; sprintf(tag, "target %d (expect %d,%d,%d)", i, want[i][0], want[i][1], want[i][2]); show(tag, tex[i]); }
+        /* sparse list: only 0 and 2 written; 1 and 3 must keep their previous content */
+        glDrawBuffersARB(4, bsparse); err("glDrawBuffersARB(sparse with GL_NONE)");
+        glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo);
+        glViewport(0, 0, 64, 64);
+        glUseProgramObjectARB(pr);
+        glBegin(GL_QUADS); glVertex2f(-1,-1); glVertex2f(1,-1); glVertex2f(1,1); glVertex2f(-1,1); glEnd(); glFinish();
+        glUseProgramObjectARB(0); err("sparse draw");
+        show("sparse: target 1 still (0,255,0)", tex[1]);
+        show("sparse: target 0 (255,0,0)", tex[0]);
+    }
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
+    printf("[G] glDrawBuffersARB on the default framebuffer\n");
+    { GLint db = -1; GLenum one = GL_BACK, none = GL_NONE;
+      glDrawBuffersARB(1, &one); err("glDrawBuffersARB(1,{GL_BACK})"); glGetIntegerv(GL_DRAW_BUFFER0_ARB, &db); printf("  DRAW_BUFFER0 = 0x%04x (GL_BACK = 0x0405)\n", db);
+      glClearColor(0.25f,0.5f,0.75f,1); glClear(GL_COLOR_BUFFER_BIT); glFinish(); glReadBuffer(GL_BACK); px("GL_BACK clear (expect 64,127/128,191,255)", 64, 64);
+      glDrawBuffersARB(1, &none); err("glDrawBuffersARB(1,{GL_NONE})");
+      glClearColor(1,0,0,1); glClear(GL_COLOR_BUFFER_BIT); glFinish(); px("after clear with GL_NONE (expect still 64,127/128,191,255)", 64, 64);
+      glDrawBuffersARB(1, &one); }
+    { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x (GL_INVALID_OPERATION=0x0502 per ARB_draw_buffers)\n", glGetError()); }
+}
 static void runtests(void) {
     const char *ext; static int ran = 0;
     if (ran++) return;
@@ -209,6 +256,7 @@ static void runtests(void) {
     npot_pattern("NPOT 101x61 NEAREST/CLAMP_TO_EDGE (odd sizes)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
     npot_pattern("NPOT 100x60 LINEAR/CLAMP_TO_EDGE", GL_TEXTURE_2D, 100, 60, GL_LINEAR, GL_CLAMP_TO_EDGE, 1.0f);
     size_scan();
+    mrt4();
     printf("[E] order check for the 101x61 pattern case\n");
     npot_pattern("E1 NPOT 101x61 NEAREST/CLAMP (first)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
     npot_pattern("E2 NPOT 100x60 NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
