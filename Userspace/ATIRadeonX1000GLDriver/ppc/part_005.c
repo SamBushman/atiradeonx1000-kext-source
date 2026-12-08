@@ -2373,6 +2373,9 @@ int gld_uploadNpotMips(ctxSaved, texture)
   scratchInt11 = texture[0xd];
   *(byte *)(scratchInt11 + 0x15) = (byte)(scratchUint17 << 2) | (byte)((tileModeFlag << (packedFormatFlag & 0x3f)) << 3) & 0x18
   ;
+  if (_getenv("NPOT_FLAG15") != 0) {
+    *(byte *)(scratchInt11 + 0x15) = (byte)(*(char *)_getenv("NPOT_FLAG15") - 'a');
+  }
   backing = (int *)*texture;
   if ((dirtyLevelMask & 1) != 0) {
     convertBlockPtr = convertOutB;
