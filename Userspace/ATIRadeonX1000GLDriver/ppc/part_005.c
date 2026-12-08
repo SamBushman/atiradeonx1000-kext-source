@@ -515,7 +515,6 @@ storeTexture2:
   }
   texture[0x16] = (scratchInt26 + -1) * 0x4000000 & 0x3c000000U | texture[0x16] & 0xc3ffffffU;
   *(byte *)((int)texture + 0x39) = *(byte *)((int)texture + 0x39) & 0x7f;
-  gld_dbgOverrideFormat(texture);  /* DBG-REMOVE */
   return;
 }
 
@@ -1992,74 +1991,12 @@ int gldTextureHasNonPowerOfTwoSize(texture)
   return 0;
 }
 
-/* DBG-REMOVE: NPOT_W/NPOT_H override the programmed size, NPOT_PITCH (texels, 0 = off) forces TX_PITCH_EN + pitch,
- * NPOT_F0/NPOT_F2 OR raw bits into TX_FORMAT0/TX_FORMAT2 (hex). Hardware-behaviour experiments only. */
-int gld_dbgEnvNum(name, base)
-  char *name;
-  int base;
-{
-  char *v;
-  int n;
-  int d;
-
-  v = (char *)_getenv(name);
-  if (v == 0) {
-    return -1;
-  }
-  n = 0;
-  while (*v != 0) {
-    d = *v;
-    if (d >= '0' && d <= '9') {
-      d = d - '0';
-    }
-    else if (d >= 'a' && d <= 'f') {
-      d = d - 'a' + 10;
-    }
-    else {
-      break;
-    }
-    n = n * base + d;
-    v = v + 1;
-  }
-  return n;
-}
-
-void gld_dbgOverrideFormat(texture)
-  int *texture;
-{
-  int w;
-  int h;
-  int pitch;
-  int f;
-
-  w = gld_dbgEnvNum("NPOT_W", 10);
-  h = gld_dbgEnvNum("NPOT_H", 10);
-  if (w > 0) {
-    texture[0x16] = (texture[0x16] & 0xfffff800) | ((w - 1) & 0x7ff);
-  }
-  if (h > 0) {
-    texture[0x16] = (texture[0x16] & 0xffc007ff) | (((h - 1) & 0x3ff) << 11);
-  }
-  pitch = gld_dbgEnvNum("NPOT_PITCH", 10);
-  if (pitch > 0) {
-    texture[0x16] = texture[0x16] | 0x80000000;
-    texture[0x18] = (texture[0x18] & 0xffffc000) | ((pitch - 1) & 0x3fff);
-  }
-  f = gld_dbgEnvNum("NPOT_F0", 16);
-  if (f > 0) {
-    texture[0x16] = texture[0x16] | f;
-  }
-  f = gld_dbgEnvNum("NPOT_F2", 16);
-  if (f > 0) {
-    texture[0x18] = texture[0x18] | f;
-  }
-}
-
 /* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D (non-mipmapped
  * filter) whose wrap mode is GL_REPEAT. The texture units cannot wrap such a texture, so the hardware
  * sampler is programmed CLAMP_TO_EDGE for those axes and ilRewriteForTextureState wraps the coordinate
- * with FRC before the fetch (the shader emulation Mesa's r300 driver uses). Mirrored wrap modes and
- * mipmapped filters are not emulated: they return 0 and gldTextureMakeResident keeps rejecting them. */
+ * with FRC before the fetch (the shader emulation Mesa's r300 driver uses). Mirrored wrap modes are not
+ * emulated: they return 0 and gldTextureMakeResident keeps rejecting them (software fallback). Mipmapped
+ * filters are handled too (gld_npotMipChain). */
 int gld_npotRepeatMask(texture)
   int texture;
 {
