@@ -1462,6 +1462,7 @@ loopStoreGlContext:
           else {
             unitWordOffset = loopIndex * 4;
             texBaseFormat = *(short *)(texObj + 0x38);
+            gld_dbgHex5(3, *(uint *)(glContext + 0x44), loopIndex, texObj, gld_npotRepeatMaskForUnit(glContext,loopIndex), 0);  /* DBG-REMOVE */
             *(uint *)(unitWordOffset + *(int *)(((unsigned char *)0x00001144) + glContext) + 0x2c) =
                  (uint)*(byte *)(texObj + 0x30);
             programTable = *(int *)(((unsigned char *)0x00001154) + glContext);
