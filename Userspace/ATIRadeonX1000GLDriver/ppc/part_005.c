@@ -306,6 +306,12 @@ int gld_buildTextureHardwareState(ctxSaved, texture)
       texture[0x17] = texture[0x17] & 0xfffff1ffU | 0xa00;
     }
   }
+  if ((ushort)(texImages[0x2a] - 0x8c40) < 4) {
+    texture[0x17] = texture[0x17] | 0x200000;
+  }
+  else {
+    texture[0x17] = texture[0x17] & 0xffdfffff;
+  }
   scratchUint15 = (uint)texture[0x32] >> 0x16;
   if (*texture == 0) {
     if ((*texImages & 0x400) == 0) {
@@ -1164,6 +1170,9 @@ int gld_selectTextureHardwareFormat(ctx, texture)
   }
   externalFormat = texImages[0x2c];
   internalFormat = texImages[0x2a];
+  if ((ushort)(internalFormat - 0x8c40) < 4) {
+    internalFormat = (internalFormat < 0x8c42) ? 0x8051 : 0x8058;
+  }
   dataType = texImages[0x2d];
   surfaceFormatNibble = *(uint *)(ctx + 0x154) & 0xf;
   if (externalFormat != 0x1900) {

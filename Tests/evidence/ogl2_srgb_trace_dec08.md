@@ -9,6 +9,9 @@ Static analysis only, GLDriver/GLEngine corpora. Nothing run.
 - Format table: textureFormatTable (entries 0x24 bytes, index = scratchUint20 from texture+0x38); word +0x1c and +0x20 provide the TX_FORMAT bits.
 - GLEngine: _gleCheckTexImageArgs (part_002.c:1932) rejects unlisted internalformats with GL_INVALID_ENUM; 0x8C40-0x8C43 would need adding. _gleTexLevelStorage (part_007.c:669) and _gleReqToBase (part_002.c:2920) also switch on internalformat.
 
+## Layout relation (derived Dec 8)
+GLEngine writes internalformat at its texture-object short +0x78 (`textureObject[0x1e]`), format at +0x7c, type at +0x7e (part_002.c:2831-2834). The driver reads them as `texImages[0x2a]`, `[0x2c]`, `[0x2d]` (bytes 0x54/0x58/0x5a). Constant offset 0x24 for all three, so the driver's `texImages` is the same engine object seen at base+0x24; the engine's requested internalformat reaches the driver unchanged.
+
 ## Not established
-- Layout relation between the GLEngine texture object and `texImages = texture[0xc]` in the driver (texImages[0x2a]=internalFormat, [0x2c]=format, [0x2d]=type at byte 0x54/0x58/0x5a). This decides where an sRGB flag can be carried from engine to driver (candidate: keep internalformat 0x8C40.. in the stored field and test it in the driver, mapping to RGB8/RGBA8 in gld_selectTextureHardwareFormat).
+- (resolved above) Layout relation between the GLEngine texture object and `texImages = texture[0xc]` in the driver (texImages[0x2a]=internalFormat, [0x2c]=format, [0x2d]=type at byte 0x54/0x58/0x5a). This decides where an sRGB flag can be carried from engine to driver (candidate: keep internalformat 0x8C40.. in the stored field and test it in the driver, mapping to RGB8/RGBA8 in gld_selectTextureHardwareFormat).
 - Whether gamma-before-filter applies to all sampling paths used by the X1900 driver.

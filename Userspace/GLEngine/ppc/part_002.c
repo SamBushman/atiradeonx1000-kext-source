@@ -1953,6 +1953,9 @@ int _gleCheckTexImageArgs(glContext, level, format, type, internalformat, border
   if (subImageArgsCheck == 0) {
     return 0;
   }
+  if ((uint)(internalformat - 0x8c40) < 4) {
+    goto checkDepthFormatMatchesFormat;
+  }
   if (internalformat < 0x83f4) {
     if (internalformat < 0x83f0) {
       if (internalformat < 0x804e) {
@@ -2922,6 +2925,9 @@ resetLevelsAndNotifyRenderers:
 int _gleReqToBase(internalformat)
   uint internalformat;
 {
+  if (internalformat - 0x8c40 < 4) {
+    return (internalformat < 0x8c42) ? 0x1907 : 0x1908;
+  }
   if (internalformat == 0x86f4) {
     return 0x86f4;
   }

@@ -681,6 +681,9 @@ void _gleTexLevelStorage(glContext, internalformat, format, type, storedFormat, 
   undefined2 chosenFormat;
   undefined2 chosenType;
   
+  if (internalformat - 0x8c40 < 4) {
+    internalformat = (internalformat < 0x8c42) ? 0x8051 : 0x8058;
+  }
   if ((format == 0x85b9) && (type - 0x85ba < 2)) {
     *storedFormat = 0x85b9;
     goto storeRequestedType;
