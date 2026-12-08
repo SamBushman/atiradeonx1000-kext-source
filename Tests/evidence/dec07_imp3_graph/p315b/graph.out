@@ -1,0 +1,782 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+IMP _gliGetVersion                           live 200/200 trials (0 ended in a fault in both images), 600 calls, imports: mach_port_deallocate host_info mach_host_self
+IMP _glepLoadRenderers                       live 197/200 trials (0 ended in a fault in both images), 11816 calls, imports: free malloc scandir CFRelease CFStringGetCString CFStringGetLength CFStringGetCStringPtr IORegistryEntryCreateCFProperty
+IMP _glepAddPlugin                           live 200/200 trials (0 ended in a fault in both images), 200 calls, imports: malloc
+IMP _glepPluginConnect                       live 0/200 trials (184 ended in a fault in both images), 0 calls, imports: -
+IMP _glepValidatePlugin                      live 0/200 trials (193 ended in a fault in both images), 0 calls, imports: -
+IMP _gleOptimizeDisplayListCreateHashTable   live 200/200 trials (0 ended in a fault in both images), 8400 calls, imports: calloc malloc
+IMP _gliGetInteger                           live 18/200 trials (12 ended in a fault in both images), 35 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc ShGetLinkerBindingTable ShGetCompilerPPStream ShGetLinkerPPStream
+IMP _gliQueryRendererInfo                    live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gliDestroyRendererInfo                  live 143/200 trials (0 ended in a fault in both images), 143 calls, imports: free
+IMP _gleDCBAlloc                             live 200/200 trials (0 ended in a fault in both images), 200 calls, imports: malloc
+IMP _gleCreateSharedState                    live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleCreateSharedState                    31b4 (n->v) every one of 200 trials ended in a signal in both images
+IMP _gleCreateEnableHashTable                live 200/200 trials (0 ended in a fault in both images), 2400 calls, imports: malloc
+IMP _gleAddEnableHashFunc                    live 0/200 trials (189 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateTextureObject                  live 200/200 trials (0 ended in a fault in both images), 200 calls, imports: malloc
+IMP _gleInitPipelineProgramState             live 11/200 trials (189 ended in a fault in both images), 59 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glePPEmulatorInitialize                 live 11/200 trials (189 ended in a fault in both images), 11 calls, imports: PPEmulatorCreate
+IMP _gleGenHashNames                         live 44/200 trials (0 ended in a fault in both images), 44 calls, imports: free malloc
+IMP _gleDCBRealloc                           live 32/200 trials (141 ended in a fault in both images), 32 calls, imports: free malloc realloc
+IMP _glGenTextures_Exec                      live 89/200 trials (0 ended in a fault in both images), 187 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glBindTexture_Exec                      live 15/200 trials (105 ended in a fault in both images), 30 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleAddHashName                          live 160/200 trials (0 ended in a fault in both images), 160 calls, imports: malloc
+IMP _gleBuildVertexFuncNO                    live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildVertexFuncNO                    1d2d4 (nnpniipi->v) every one of 200 trials ended in a signal in both images
+IMP _gleShareSharedState                     live 29/200 trials (171 ended in a fault in both images), 58 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenProgramsARB_Exec                   live 85/200 trials (0 ended in a fault in both images), 163 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glBindProgramARB_Exec                   live 8/200 trials (98 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glProgramStringARB_Exec                 live 51/200 trials (28 ended in a fault in both images), 102 calls, imports: free malloc
+IMP _glePPParse                              live 172/200 trials (28 ended in a fault in both images), 5547 calls, imports: pthread_mutex_unlock pthread_mutex_lock calloc free malloc PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate PPStreamGetStream PPEmulatorProgramFree PPStreamParamBindingIsEqual PPStreamAttribBindingIsEqual PPStreamChunkListRemoveChunk PPParserFree PPStreamAddTempUsage PPStreamAddOperation PPStreamAddParamBinding PPStreamAddOutputBinding PPStreamChunkListGetMaxIndex PPStreamGetTexOperationCount PPStreamAttachParamBindingArraysChunkList PPStreamAttachParamBindingsChunkList PPStreamAttachOperationsChunkList PPStreamChunkCreateFromChunk PPStreamChunkListAddChunk PPStreamChunkListCreate PPStreamChunkListSort PPStreamChunkListCreateFromChunkList PPStreamChunkListGetStream PPParserBuildErrorString PPParserParse PPParserAttachStream PPStreamCreate PPParserAttachString PPParserInit PPParserCreate PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+DIFF _glePPParse                              22dc0 (npn->v, 200 trials: 11 differ, 189 agree) trial 8 mode 0: stock st=0 r3=0129dabc f1=0000000000000000 dg=b58eba1e | rebuilt st=0 r3=0129dabc f1=0000000000000000 dg=8a312de0 | args 50001000 50010d40 0 fffffff8 5000b8dc | dargs 3f3c0ca600b02928 0000000000000000 3fe0000000000000 0000000000000000 | calls 37/37 trace 9198fda9/9198fda9 mask 3f7fc0c00004c073/3f7fc0c00004c073
+IMP _glePPPruneParamArrays                   live 138/200 trials (0 ended in a fault in both images), 322 calls, imports: PPStreamChunkListRemoveChunk
+IMP _glePPPruneAttribs                       live 147/200 trials (0 ended in a fault in both images), 346 calls, imports: PPStreamAttribBindingIsEqual PPStreamChunkListRemoveChunk
+IMP _glePPPruneOutputs                       live 155/200 trials (0 ended in a fault in both images), 385 calls, imports: PPStreamOutputBindingIsEqual PPStreamChunkListRemoveChunk
+IMP _glePPPruneLocals                        live 150/200 trials (0 ended in a fault in both images), 336 calls, imports: PPStreamChunkListRemoveChunk
+IMP _glePPPruneParams                        live 119/200 trials (0 ended in a fault in both images), 181 calls, imports: PPStreamParamBindingIsEqual PPStreamChunkListRemoveChunk
+IMP _PPEmulatorProgramSetupHandlesFromPPStream live 200/200 trials (0 ended in a fault in both images), 1201 calls, imports: PPStreamChunkListGetMaxIndex PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+IMP _gleTextureImagePut_Slow                 live 2/200 trials (198 ended in a fault in both images), 26 calls, imports: glgProcessPixels glgConvertType
+IMP _gleFreeVertexMachine                    live 0/200 trials (188 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePixelMap                         live 10/200 trials (190 ended in a fault in both images), 100 calls, imports: free
+IMP _gleFreeAllAttrib                        live 0/200 trials (190 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeVertexArrays                     live 0/200 trials (189 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeVertexArrayState                 live 0/200 trials (185 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeShaderState                      live 0/200 trials (187 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePipelineProgramState             live 0/200 trials (188 ended in a fault in both images), 0 calls, imports: -
+IMP _gleClearPipelineProgram                 live 49/200 trials (148 ended in a fault in both images), 91 calls, imports: free PPStreamFree PPEmulatorProgramFree
+IMP _gleFreeTextureState                     live 0/200 trials (192 ended in a fault in both images), 0 calls, imports: -
+IMP _gleReleaseSharedState                   live 21/200 trials (179 ended in a fault in both images), 42 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glDeleteProgramsARB_Exec                live 1/200 trials (47 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleRemoveHashName                       live 17/200 trials (0 ended in a fault in both images), 17 calls, imports: free malloc
+IMP _gleDestroyEnableHashTable               live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleDestroyEnableHashTable               3115c (-->v) every one of 200 trials ended in a signal in both images
+IMP _glGenLists_Exec                         live 85/200 trials (0 ended in a fault in both images), 167 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _gleNewList                              live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleNewList                              33a74 (nip->i) every one of 200 trials ended in a signal in both images
+IMP _gleAddListItem                          live 11/200 trials (189 ended in a fault in both images), 13 calls, imports: realloc
+IMP _gleEndList                              live 1/200 trials (199 ended in a fault in both images), 2 calls, imports: free realloc
+IMP _gleOptimizeDisplayList                  live 0/200 trials (182 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteLists_Exec                      live 0/200 trials (46 ended in a fault in both images), 0 calls, imports: -
+IMP _CloseCurrentVAR                         live 84/200 trials (116 ended in a fault in both images), 137 calls, imports: realloc
+IMP _gleAllocateTextureLevel                 live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddAttribElem                        live 18/200 trials (182 ended in a fault in both images), 18 calls, imports: malloc
+IMP _gleSetAttrib                            live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeTextureLevel                     live 9/200 trials (191 ended in a fault in both images), 9 calls, imports: free
+IMP _gleCreateFenceObject                    live 200/200 trials (0 ended in a fault in both images), 200 calls, imports: malloc
+IMP _glPrioritizeTextures_Exec               live 60/200 trials (0 ended in a fault in both images), 120 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleCopyPixelMapi                        live 187/200 trials (1 ended in a fault in both images), 187 calls, imports: free realloc
+IMP _gleCopyPixelMapf                        live 186/200 trials (1 ended in a fault in both images), 186 calls, imports: free realloc
+IMP _gleBuildInterpolateFunc                 live 0/200 trials (194 ended in a fault in both images), 0 calls, imports: -
+IMP _glepPluginDisconnect                    live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glepUnloadRenderers                     live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetTexImage_Exec                      live 11/200 trials (14 ended in a fault in both images), 30 calls, imports: glgProcessPixels glgConvertType
+IMP _glBindBuffer_Exec                       live 23/200 trials (103 ended in a fault in both images), 71 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glDeleteBuffers_Exec                    live 70/200 trials (44 ended in a fault in both images), 152 calls, imports: pthread_mutex_unlock pthread_mutex_lock free
+IMP _glIsBuffer_Exec                         live 85/200 trials (0 ended in a fault in both images), 170 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBufferSubData_Exec                    live 0/200 trials (29 ended in a fault in both images), 0 calls, imports: -
+IMP _glMapBuffer_Exec                        live 0/200 trials (24 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetColorTable_Exec                    live 11/200 trials (21 ended in a fault in both images), 33 calls, imports: glgProcessPixels glgConvertType
+IMP _glDrawPixels_Comp                       live 71/200 trials (32 ended in a fault in both images), 142 calls, imports: glgProcessPixels glgConvertType
+IMP _glGenRenderbuffersEXT_Exec              live 85/200 trials (0 ended in a fault in both images), 164 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glBindRenderbufferEXT_Exec              live 40/200 trials (72 ended in a fault in both images), 182 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glRenderbufferStorageEXT_Exec           live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsRenderbufferEXT_Exec                live 1/200 trials (57 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenFramebuffersEXT_Exec               live 84/200 trials (0 ended in a fault in both images), 168 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glDeleteFramebuffersEXT_Exec            live 64/200 trials (26 ended in a fault in both images), 128 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBindFramebufferEXT_Exec               live 0/200 trials (125 ended in a fault in both images), 0 calls, imports: -
+IMP _glFramebufferTexture1DEXT_Exec          live 15/200 trials (12 ended in a fault in both images), 30 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glFramebufferTexture2DEXT_Exec          live 26/200 trials (7 ended in a fault in both images), 52 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glFramebufferTexture3DEXT_Exec          live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsFramebufferEXT_Exec                 live 82/200 trials (0 ended in a fault in both images), 164 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCheckFramebufferStatusEXT_Exec        live 4/200 trials (79 ended in a fault in both images), 8 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenerateMipmapEXT_Exec                live 0/200 trials (109 ended in a fault in both images), 0 calls, imports: -
+IMP _glHistogram_Exec                        live 102/200 trials (0 ended in a fault in both images), 153 calls, imports: calloc free
+IMP _glLockArraysEXT_Exec                    live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsProgramARB_Exec                     live 74/200 trials (0 ended in a fault in both images), 148 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glPixelMapfv_Exec                       live 22/200 trials (32 ended in a fault in both images), 44 calls, imports: free malloc
+IMP _glPixelMapuiv_Exec                      live 38/200 trials (24 ended in a fault in both images), 76 calls, imports: free malloc
+IMP _glPixelMapusv_Exec                      live 34/200 trials (30 ended in a fault in both images), 68 calls, imports: free malloc
+IMP _glUseProgramObjectARB_Exec              live 68/200 trials (31 ended in a fault in both images), 136 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCreateShaderObjectARB_Exec            live 116/200 trials (0 ended in a fault in both images), 440 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc ShInitialize
+IMP _glCreateProgramObjectARB_Exec           live 5/200 trials (45 ended in a fault in both images), 30 calls, imports: malloc ShConstructLinker ShInitialize
+IMP _glDeleteObjectARB_Exec                  live 75/200 trials (0 ended in a fault in both images), 150 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glAttachObjectARB_Exec                  live 86/200 trials (0 ended in a fault in both images), 184 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glDetachObjectARB_Exec                  live 85/200 trials (0 ended in a fault in both images), 170 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCompileShaderARB_Exec                 live 97/200 trials (0 ended in a fault in both images), 279 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc ShGetInfoLog ShCompile ShConstructCompiler
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _evaluateImageUnits                      live 158/200 trials (10 ended in a fault in both images), 280 calls, imports: ShGetUniformTypeInfo
+IMP _glLinkProgramARB_Exec                   live 160/200 trials (3 ended in a fault in both images), 5673 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc ShGetInfoLog ShGetAttribLocation ShGetActiveAttrib ShGetUniformLocation ShGetActiveUniform PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate glpPPShaderLinearizeStreamMgr PPStreamDuplicate PPStreamGetStream ShGetPPStreamManager ShGetNumShaderLocalParams ShGetShaderLocalParamRemapTable ShGetActiveUserUniformsSize ShGetMaxAttributeLength ShGetNumActiveAttributes ShGetMaxUniformLength ShGetNumActiveUniforms ShLink PPEmulatorProgramFree ShGetUniformTypeInfo PPStreamChunkListGetMaxIndex PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+DIFF _glLinkProgramARB_Exec                   88140 (ni->v, 200 trials: 14 differ, 186 agree) trial 2 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=bc42d30b | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=8c400106 | args 50001000 2 0 7e666558 80000000 | dargs c015100000000000 0000000000000000 400a000000000000 0000000000000000 | calls 47/47 trace ee1ee0e0/ee1ee0e0 mask 000000001ffff163/000000001ffff163
+IMP _glValidateProgramARB_Exec               live 126/200 trials (0 ended in a fault in both images), 276 calls, imports: pthread_mutex_unlock free malloc
+IMP _glUniform4fARB_Exec                     live 36/200 trials (28 ended in a fault in both images), 36 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3fARB_Exec                     live 47/200 trials (24 ended in a fault in both images), 47 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2fARB_Exec                     live 48/200 trials (32 ended in a fault in both images), 48 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1fARB_Exec                     live 45/200 trials (29 ended in a fault in both images), 45 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4fvARB_Exec                    live 39/200 trials (18 ended in a fault in both images), 39 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3fvARB_Exec                    live 39/200 trials (16 ended in a fault in both images), 39 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2fvARB_Exec                    live 36/200 trials (17 ended in a fault in both images), 36 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1fvARB_Exec                    live 38/200 trials (18 ended in a fault in both images), 38 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4iARB_Exec                     live 42/200 trials (21 ended in a fault in both images), 42 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3iARB_Exec                     live 53/200 trials (18 ended in a fault in both images), 53 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2iARB_Exec                     live 45/200 trials (33 ended in a fault in both images), 45 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1iARB_Exec                     live 34/200 trials (34 ended in a fault in both images), 34 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4ivARB_Exec                    live 41/200 trials (17 ended in a fault in both images), 41 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3ivARB_Exec                    live 41/200 trials (16 ended in a fault in both images), 41 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2ivARB_Exec                    live 38/200 trials (19 ended in a fault in both images), 38 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1ivARB_Exec                    live 24/200 trials (24 ended in a fault in both images), 24 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix2fvARB_Exec              live 56/200 trials (22 ended in a fault in both images), 56 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix3fvARB_Exec              live 52/200 trials (27 ended in a fault in both images), 52 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix4fvARB_Exec              live 56/200 trials (22 ended in a fault in both images), 56 calls, imports: ShGetUniformTypeInfo
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetObjectParameterfvARB_Exec          live 77/200 trials (1 ended in a fault in both images), 154 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetObjectParameterivARB_Exec          live 86/200 trials (0 ended in a fault in both images), 172 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetShaderiv_Exec                      live 82/200 trials (0 ended in a fault in both images), 164 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetProgramiv_Exec                     live 76/200 trials (0 ended in a fault in both images), 152 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetInfoLogARB_Exec                    live 49/200 trials (70 ended in a fault in both images), 98 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetShaderInfoLog_Exec                 live 72/200 trials (27 ended in a fault in both images), 144 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetProgramInfoLog_Exec                live 48/200 trials (41 ended in a fault in both images), 96 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glIsShader_Exec                         live 82/200 trials (0 ended in a fault in both images), 164 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glIsProgram_Exec                        live 87/200 trials (0 ended in a fault in both images), 174 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetAttachedObjectsARB_Exec            live 58/200 trials (22 ended in a fault in both images), 116 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformLocationARB_Exec            live 89/200 trials (0 ended in a fault in both images), 174 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShGetUniformLocation
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetActiveUniformARB_Exec              live 70/200 trials (40 ended in a fault in both images), 140 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformfvARB_Exec                  live 77/200 trials (0 ended in a fault in both images), 154 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformivARB_Exec                  live 88/200 trials (0 ended in a fault in both images), 176 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetShaderSourceARB_Exec               live 80/200 trials (16 ended in a fault in both images), 160 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBindAttribLocationARB_Exec            live 98/200 trials (0 ended in a fault in both images), 188 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShAttributeBindingRequest
+IMP _glGetAttribLocationARB_Exec             live 100/200 trials (0 ended in a fault in both images), 204 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShGetAttribLocation
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetActiveAttribARB_Exec               live 65/200 trials (46 ended in a fault in both images), 130 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glAreTexturesResident_Exec              live 4/200 trials (51 ended in a fault in both images), 4 calls, imports: malloc
+IMP _glIsTexture_Exec                        live 82/200 trials (0 ended in a fault in both images), 164 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetCompressedTexImage_Exec            live 22/200 trials (33 ended in a fault in both images), 66 calls, imports: glgProcessPixels glgConvertType
+IMP _glBindVertexArrayEXT_Exec               live 0/200 trials (60 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteVertexArraysEXT_Exec            live 1/200 trials (57 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenVertexArraysEXT_Exec               live 85/200 trials (0 ended in a fault in both images), 170 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+IMP _glIsVertexArrayEXT_Exec                 live 75/200 trials (0 ended in a fault in both images), 150 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleDecomposePrimitiveVertices           live 3/200 trials (72 ended in a fault in both images), 3 calls, imports: malloc
+IMP _gleBuildInterpFunc                      live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildInterpFunc                      c20e0 (nn->v) every one of 200 trials ended in a signal in both images
+IMP _gleBuildCompileFuncTCLNO                live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncTCLNO                c2488 (nn->v) every one of 200 trials ended in a signal in both images
+IMP _gleBuildCompileFuncNO                   live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncNO                   c2a80 (nn->v) every one of 200 trials ended in a signal in both images
+IMP _gleBuildCompileFuncTCLAV                live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncTCLAV                c30a4 (nn->v) every one of 200 trials ended in a signal in both images
+IMP _gleBuildCompileFuncAV                   live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncAV                   c386c (nn->v) every one of 200 trials ended in a signal in both images
+IMP _gleAddClientAttribElem                  live 1/200 trials (199 ended in a fault in both images), 1 calls, imports: malloc
+IMP _gleFreeCopyContextData                  live 8/200 trials (181 ended in a fault in both images), 18 calls, imports: free
+IMP _gleSwitchRenderersReadBuffers           live 0/200 trials (167 ended in a fault in both images), 0 calls, imports: -
+IMP _gleGetMapData                           live 0/200 trials (37 ended in a fault in both images), 0 calls, imports: -
+IMP _gleReclaimContextResources              live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleReclaimContextResources              c8888 (n->v) every one of 200 trials ended in a signal in both images
+IMP _gleQuickOptimizeDisplayList             live 0/200 trials (188 ended in a fault in both images), 0 calls, imports: -
+IMP _CopySourceSubImageToTexture             live 72/200 trials (328 ended in a fault in both images), 216 calls, imports: glgProcessPixels glgConvertType
+IMP _gleBindRenderbuffer                     live 28/200 trials (134 ended in a fault in both images), 73 calls, imports: free malloc
+IMP _gleFreeFramebufferState                 live 71/200 trials (47 ended in a fault in both images), 290 calls, imports: pthread_mutex_unlock pthread_mutex_lock free
+IMP _gleLFSParse                             live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleLFSParse                             cedc8 (n->v) every one of 200 trials ended in a signal in both images
+IMP _LFSParserCreate                         live 200/200 trials (0 ended in a fault in both images), 200 calls, imports: calloc
+IMP _LFSParserPreprocessString               live 14/200 trials (186 ended in a fault in both images), 14 calls, imports: calloc
+IMP _LFSParserAttachString                   live 168/200 trials (22 ended in a fault in both images), 168 calls, imports: calloc free
+IMP _LFSParserParseRegister                  live 0/200 trials (148 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSParserBuildErrorString               live 0/200 trials (181 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSStreamChunkOutputDebugInfo           live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSStreamCreate                         live 200/200 trials (0 ended in a fault in both images), 1400 calls, imports: calloc
+IMP _LFSStreamOutputDebugInfo                live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _LFSStreamOutputDebugInfo                d21ec (p->v) every one of 200 trials ended in a signal in both images
+IMP _gleGetHashMachineObjectNameTargetPairs  live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleGetHashMachineObjectNameTargetPairs  d2364 (npnp->v) every one of 200 trials ended in a signal in both images
+IMP _gleImagingUnpackData                    live 162/200 trials (38 ended in a fault in both images), 486 calls, imports: glgProcessPixels glgConvertType
+IMP _gleImagingPackData                      live 168/200 trials (32 ended in a fault in both images), 504 calls, imports: glgProcessPixels glgConvertType
+IMP _gleConvolutionFilter1D                  live 11/200 trials (186 ended in a fault in both images), 44 calls, imports: glgProcessPixels glgConvertType malloc
+IMP _gleConvolutionFilter2D                  live 3/200 trials (186 ended in a fault in both images), 12 calls, imports: glgProcessPixels glgConvertType malloc
+IMP _gleSeparableFilter2D                    live 2/200 trials (189 ended in a fault in both images), 14 calls, imports: glgProcessPixels glgConvertType malloc
+IMP _gleExecuteTCLVertexArray                live 0/200 trials (154 ended in a fault in both images), 0 calls, imports: -
+IMP _gleExecuteClippedVertexArray            live 0/200 trials (34 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateQueryObject                    live 26/200 trials (174 ended in a fault in both images), 26 calls, imports: malloc
+IMP _gle_dtostr                              live 0/200 trials (130 ended in a fault in both images), 0 calls, imports: -
+IMP _gleDetachShaderObjectIterFunc           live 0/200 trials (187 ended in a fault in both images), 0 calls, imports: -
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _gleFreeShaderObject                     live 191/200 trials (9 ended in a fault in both images), 1118 calls, imports: free PPEmulatorProgramFree ShDestruct
+IMP _gleShaderParse                          live 109/200 trials (0 ended in a fault in both images), 298 calls, imports: free malloc ShGetInfoLog ShCompile ShConstructCompiler
+IMP _gleGenerateMipmapData                   live 5/200 trials (193 ended in a fault in both images), 20 calls, imports: glgProcessPixels glgConvertType malloc
+IMP _gleVPEmulate                            live 102/200 trials (71 ended in a fault in both images), 204 calls, imports: PPEmulatorRun PPEmulatorAttachProgram
+IMP _glepDeletePlugin                        live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+interposer: 136 of 186 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 186 functions, 37400 trials (each: stock twice + rebuilt); 2 differ, 13 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

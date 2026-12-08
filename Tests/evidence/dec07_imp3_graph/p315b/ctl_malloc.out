@@ -1,0 +1,310 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+IMP _gliGetVersion                           live 20/20 trials (0 ended in a fault in both images), 60 calls, imports: mach_port_deallocate host_info mach_host_self
+IMP _glepLoadRenderers                       live 19/20 trials (0 ended in a fault in both images), 1325 calls, imports: free malloc scandir CFRelease CFStringGetCString CFStringGetLength CFStringGetCStringPtr IORegistryEntryCreateCFProperty
+DIFF _glepLoadRenderers                       1630 (-->v, 20 trials: 19 differ, 1 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=4348ff2e | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=3cfd62e0 | args 5000dc08 fffffff8 5001371c fffffff4 1 | dargs 401c900000000000 bff0000000000000 0000000000000000 0000000000000000 | calls 33/33 trace 9b99c445/4139a0c7 mask 0000000000000060/0000000000000060
+IMP _glepAddPlugin                           live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: malloc
+DIFF _glepAddPlugin                           19b8 (-->i, 20 trials: 20 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=4e4ac874 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=ae965abc | args 80000 e042c39c 0 bfb91a27 50013c20 | dargs c019b00000000000 0000000000000000 c010d00000000000 c0c687a492492492 | calls 1/1 trace bd74bc63/bd74bc63 mask 0000000000000040/0000000000000040
+IMP _glepPluginConnect                       live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _glepValidatePlugin                      live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+IMP _gleOptimizeDisplayListCreateHashTable   live 20/20 trials (0 ended in a fault in both images), 840 calls, imports: calloc malloc
+IMP _gliGetInteger                           live 2/20 trials (0 ended in a fault in both images), 3 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShGetCompilerPPStream
+IMP _gliQueryRendererInfo                    live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gliDestroyRendererInfo                  live 14/20 trials (0 ended in a fault in both images), 14 calls, imports: free
+IMP _gleDCBAlloc                             live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: malloc
+DIFF _gleDCBAlloc                             3170 (n->v, 20 trials: 15 differ, 5 agree) trial 0 mode 0: stock st=0 r3=50016020 f1=0000000000000000 dg=1cfa8d40 | rebuilt st=0 r3=50016040 f1=0000000000000000 dg=ef88019e | args 0 47e608c4 1994a506 6303f708 8000 | dargs 0000000000000000 c0b4580000000000 c00b600000000000 3ff0000000000000 | calls 1/1 trace a571709b/a571709b mask 0000000000000040/0000000000000040
+IMP _gleCreateSharedState                    live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleCreateSharedState                    31b4 (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleCreateEnableHashTable                live 20/20 trials (0 ended in a fault in both images), 240 calls, imports: malloc
+DIFF _gleCreateEnableHashTable                33d8 (-->i, 20 trials: 20 differ, 0 agree) trial 0 mode 0: stock st=0 r3=5001a160 f1=0000000000000000 dg=98553f26 | rebuilt st=0 r3=5001a220 f1=0000000000000000 dg=87842281 | args 6 9 20 0 0 | dargs bff0000000000000 4025c80000000000 0000000000000000 40c5088000000000 | calls 12/12 trace e4b2eb55/e4b2eb55 mask 0000000000000040/0000000000000040
+IMP _gleAddEnableHashFunc                    live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateTextureObject                  live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: malloc
+DIFF _gleCreateTextureObject                  59fc (ni->v, 20 trials: 20 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=508b3ed8 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=fc0afce1 | args 43de83cd 0 7f8235c 7ffffff 400000 | dargs 3fe0000000000000 c09e780000000000 c005400000000000 3ff0000000000000 | calls 1/1 trace 89631987/89631987 mask 0000000000000040/0000000000000040
+IMP _gleInitPipelineProgramState             live 1/20 trials (19 ended in a fault in both images), 5 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc
+DIFF _gleInitPipelineProgramState             5e5c (n->v, 20 trials: 1 differ, 19 agree) trial 19 mode 0: stock st=0 r3=00000005 f1=0000000000000000 dg=21a8ae2f | rebuilt st=0 r3=00000005 f1=0000000000000000 dg=0d961b01 | args 200000 f683aabb fffffffa 5001ed7c 0 | dargs 40c408c924924925 c0c3b136db6db6db c0c8295b6db6db6e 3f4b089a02752546 | calls 5/5 trace fcfa1eaa/fcfa1eaa mask 0000000000000043/0000000000000043
+IMP _glePPEmulatorInitialize                 live 1/20 trials (19 ended in a fault in both images), 1 calls, imports: PPEmulatorCreate
+IMP _gleGenHashNames                         live 6/20 trials (0 ended in a fault in both images), 6 calls, imports: free malloc
+DIFF _gleGenHashNames                         123dc (nn->v, 20 trials: 5 differ, 15 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=a1803bf8 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=6a5ca512 | args 50001000 6 6 67ff05df ffffff | dargs bff0000000000000 40be026db6db6db7 400c000000000000 0000000000000000 | calls 1/1 trace c1719caf/c1719caf mask 0000000000000040/0000000000000040
+IMP _gleDCBRealloc                           live 2/20 trials (15 ended in a fault in both images), 2 calls, imports: free
+IMP _glGenTextures_Exec                      live 10/20 trials (0 ended in a fault in both images), 19 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenTextures_Exec                      17540 (nnp->v, 20 trials: 5 differ, 15 agree) trial 1 mode 0: stock st=0 r3=00000004 f1=0000000000000000 dg=c447e7b4 | rebuilt st=0 r3=00000004 f1=0000000000000000 dg=c7f4295e | args 50001000 3 500107a0 5001c900 fffffff4 | dargs 3ff0000000000000 40c3770000000000 c0c5b8c924924925 3f2322f2734f82f5 | calls 3/3 trace 3546cb39/3546cb39 mask 0000000000000043/0000000000000043
+IMP _glBindTexture_Exec                      live 0/20 trials (11 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddHashName                          live 16/20 trials (0 ended in a fault in both images), 16 calls, imports: malloc
+DIFF _gleAddHashName                          17ca0 (nn->v, 20 trials: 16 differ, 4 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=746e4f4a | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=7a74f7dc | args 50001000 21 14103c9a 3f83292e 95a47039 | dargs 3ff0000000000000 3ff0000000000000 3ff0000000000000 c01bf00000000000 | calls 1/1 trace c1719caf/c1719caf mask 0000000000000040/0000000000000040
+IMP _gleBuildVertexFuncNO                    live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildVertexFuncNO                    1d2d4 (nnpniipi->v) every one of 20 trials ended in a signal in both images
+IMP _gleShareSharedState                     live 5/20 trials (15 ended in a fault in both images), 10 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenProgramsARB_Exec                   live 9/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenProgramsARB_Exec                   22620 (nnp->v, 20 trials: 3 differ, 17 agree) trial 5 mode 0: stock st=0 r3=0129df5c f1=0000000000000000 dg=3bcd7694 | rebuilt st=0 r3=0129df5c f1=0000000000000000 dg=f377327b | args 50001000 1 500107d0 0 0 | dargs 0000000000000000 c01fa00000000000 c018000000000000 c0c2d86db6db6db7 | calls 3/3 trace 25005174/25005174 mask 0000000000000043/0000000000000043
+IMP _glBindProgramARB_Exec                   live 0/20 trials (12 ended in a fault in both images), 0 calls, imports: -
+IMP _glProgramStringARB_Exec                 live 5/20 trials (2 ended in a fault in both images), 10 calls, imports: free malloc
+DIFF _glProgramStringARB_Exec                 22aa4 (nnnnn->v, 20 trials: 5 differ, 15 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=680e28d0 | rebuilt st=0 r3=50008574 f1=0000000000000000 dg=f62e7b79 | args 50001000 8804 8875 6 50013840 | dargs 3fe0000000000000 3f49fc2a8869c66d c0aa424924924925 c092036db6db6db7 | calls 2/2 trace 262c9ed3/f8f180f1 mask 0000000000000060/0000000000000060
+IMP _glePPParse                              live 17/20 trials (3 ended in a fault in both images), 497 calls, imports: pthread_mutex_unlock pthread_mutex_lock calloc free malloc PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate PPStreamGetStream PPStreamParamBindingIsEqual PPStreamChunkListRemoveChunk PPParserFree PPStreamAddTempUsage PPStreamAddOperation PPStreamAddParamBinding PPStreamAddOutputBinding PPStreamChunkListGetMaxIndex PPStreamGetTexOperationCount PPStreamAttachParamBindingArraysChunkList PPStreamAttachParamBindingsChunkList PPStreamAttachOperationsChunkList PPStreamChunkCreateFromChunk PPStreamChunkListAddChunk PPStreamChunkListCreate PPStreamChunkListSort PPStreamChunkListCreateFromChunkList PPStreamChunkListGetStream PPParserBuildErrorString PPParserParse PPParserAttachStream PPStreamCreate PPParserAttachString PPParserInit PPParserCreate PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+DIFF _glePPParse                              22dc0 (npn->v, 20 trials: 9 differ, 11 agree) trial 0 mode 0: stock st=0 r3=0129dc1c f1=0000000000000000 dg=96df1905 | rebuilt st=0 r3=0129dc1c f1=0000000000000000 dg=7a55c085 | args 50001000 50010d40 1 5 fffffff3 | dargs c01f000000000000 401c200000000000 0000000000000000 3ff0000000000000 | calls 42/42 trace 841abc9a/d0739127 mask 3f7fe0c800042073/3f7fe0c800042073
+IMP _glePPPruneParamArrays                   live 13/20 trials (0 ended in a fault in both images), 34 calls, imports: PPStreamChunkListRemoveChunk
+IMP _glePPPruneAttribs                       live 15/20 trials (0 ended in a fault in both images), 30 calls, imports: PPStreamAttribBindingIsEqual PPStreamChunkListRemoveChunk
+IMP _glePPPruneOutputs                       live 16/20 trials (0 ended in a fault in both images), 42 calls, imports: PPStreamChunkListRemoveChunk
+IMP _glePPPruneLocals                        live 13/20 trials (0 ended in a fault in both images), 35 calls, imports: PPStreamChunkListRemoveChunk
+IMP _glePPPruneParams                        live 10/20 trials (0 ended in a fault in both images), 19 calls, imports: PPStreamParamBindingIsEqual PPStreamChunkListRemoveChunk
+IMP _PPEmulatorProgramSetupHandlesFromPPStream live 20/20 trials (0 ended in a fault in both images), 112 calls, imports: PPStreamChunkListGetMaxIndex PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+IMP _gleTextureImagePut_Slow                 live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleTextureImagePut_Slow                 27448 (nnnnnnnnnninn->v) every one of 20 trials ended in a signal in both images
+IMP _gleFreeVertexMachine                    live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePixelMap                         live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleFreePixelMap                         2fcc4 (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleFreeAllAttrib                        live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleFreeAllAttrib                        2fe5c (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleFreeVertexArrays                     live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeVertexArrayState                 live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeShaderState                      live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePipelineProgramState             live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+IMP _gleClearPipelineProgram                 live 2/20 trials (18 ended in a fault in both images), 5 calls, imports: free PPStreamFree PPEmulatorProgramFree
+IMP _gleFreeTextureState                     live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleFreeTextureState                     3085c (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleReleaseSharedState                   live 5/20 trials (15 ended in a fault in both images), 10 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glDeleteProgramsARB_Exec                live 0/20 trials (3 ended in a fault in both images), 0 calls, imports: -
+IMP _gleRemoveHashName                       live 1/20 trials (0 ended in a fault in both images), 1 calls, imports: malloc
+DIFF _gleRemoveHashName                       30f80 (nn->v, 20 trials: 1 differ, 19 agree) trial 17 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=66f43213 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=9489862d | args 50001000 7 800000 0 2 | dargs 3ff0000000000000 0000000000000000 3fe0000000000000 40b4da9249249249 | calls 1/1 trace c1719caf/c1719caf mask 0000000000000040/0000000000000040
+IMP _gleDestroyEnableHashTable               live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleDestroyEnableHashTable               3115c (-->v) every one of 20 trials ended in a signal in both images
+IMP _glGenLists_Exec                         live 5/20 trials (0 ended in a fault in both images), 10 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenLists_Exec                         33944 (nn->v, 20 trials: 1 differ, 19 agree) trial 9 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=a29e7f1f | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=008f398e | args 50001000 3 8b0c855f 0 76e6bb23 | dargs 3ff0000000000000 4017500000000000 0000000000000000 0000000000000000 | calls 3/3 trace edebb451/edebb451 mask 0000000000000043/0000000000000043
+IMP _gleNewList                              live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleNewList                              33a74 (nip->i) every one of 20 trials ended in a signal in both images
+IMP _gleAddListItem                          live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleAddListItem                          392ec (nin->i) every one of 20 trials ended in a signal in both images
+IMP _gleEndList                              live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleEndList                              3add4 (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleOptimizeDisplayList                  live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteLists_Exec                      live 0/20 trials (6 ended in a fault in both images), 0 calls, imports: -
+IMP _CloseCurrentVAR                         live 9/20 trials (11 ended in a fault in both images), 14 calls, imports: realloc
+IMP _gleAllocateTextureLevel                 live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddAttribElem                        live 2/20 trials (18 ended in a fault in both images), 2 calls, imports: malloc
+DIFF _gleAddAttribElem                        49138 (ni->v, 20 trials: 2 differ, 18 agree) trial 3 mode 0: stock st=0 r3=0000000f f1=0000000000000000 dg=7133fb25 | rebuilt st=0 r3=0000000f f1=0000000000000000 dg=adbe561f | args f fffffff5 c7039153 0 40000 | dargs 3fe0000000000000 4028600000000000 3ff4000000000000 0000000000000000 | calls 1/1 trace 7d9d45a3/7d9d45a3 mask 0000000000000040/0000000000000040
+IMP _gleSetAttrib                            live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeTextureLevel                     live 2/20 trials (18 ended in a fault in both images), 2 calls, imports: free
+IMP _gleCreateFenceObject                    live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: malloc
+DIFF _gleCreateFenceObject                    4fe64 (i->v, 20 trials: 20 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=e0820512 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=9bcfdf96 | args 0 4000000 50011b04 5000fdfc 5000e9cc | dargs c002000000000000 3ff0000000000000 3fe0000000000000 c0c7994924924925 | calls 1/1 trace 9571576b/9571576b mask 0000000000000040/0000000000000040
+IMP _glPrioritizeTextures_Exec               live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleCopyPixelMapi                        live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: realloc
+IMP _gleCopyPixelMapf                        live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: realloc
+IMP _gleBuildInterpolateFunc                 live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _glepPluginDisconnect                    live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glepUnloadRenderers                     live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetTexImage_Exec                      live 1/20 trials (2 ended in a fault in both images), 2 calls, imports: glgConvertType
+IMP _glBindBuffer_Exec                       live 3/20 trials (8 ended in a fault in both images), 10 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc
+DIFF _glBindBuffer_Exec                       58520 (nni->v, 20 trials: 3 differ, 17 agree) trial 2 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=ade55eb3 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=e974c63a | args 50001000 8893 3 0 3 | dargs bff0000000000000 3fe0000000000000 c0b6b50000000000 bff0000000000000 | calls 2/2 trace 532a6aa1/532a6aa1 mask 0000000000000040/0000000000000040
+IMP _glDeleteBuffers_Exec                    live 9/20 trials (3 ended in a fault in both images), 20 calls, imports: pthread_mutex_unlock pthread_mutex_lock free
+IMP _glIsBuffer_Exec                         live 7/20 trials (0 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBufferSubData_Exec                    live 0/20 trials (2 ended in a fault in both images), 0 calls, imports: -
+IMP _glMapBuffer_Exec                        live 0/20 trials (2 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetColorTable_Exec                    live 0/20 trials (1 ended in a fault in both images), 0 calls, imports: -
+IMP _glDrawPixels_Comp                       live 7/20 trials (3 ended in a fault in both images), 14 calls, imports: glgProcessPixels glgConvertType
+IMP _glGenRenderbuffersEXT_Exec              live 7/20 trials (0 ended in a fault in both images), 13 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenRenderbuffersEXT_Exec              65e94 (nnp->v, 20 trials: 1 differ, 19 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=102283fb | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=244478cf | args 50001000 3 50010750 fffffffa 0 | dargs 4014000000000000 c01f000000000000 3ff0000000000000 3ff0000000000000 | calls 1/1 trace c1719caf/c1719caf mask 0000000000000040/0000000000000040
+IMP _glBindRenderbufferEXT_Exec              live 5/20 trials (8 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc
+DIFF _glBindRenderbufferEXT_Exec              6613c (nni->v, 20 trials: 2 differ, 18 agree) trial 3 mode 0: stock st=0 r3=00000003 f1=0000000000000000 dg=ed6cc002 | rebuilt st=0 r3=00000003 f1=0000000000000000 dg=b755ae14 | args 50001000 8d41 23 0 fffffff4 | dargs 40c04d1249249249 bffc000000000000 c018000000000000 3ff0000000000000 | calls 4/4 trace 2fc5eacf/2fc5eacf mask 0000000000000043/0000000000000043
+IMP _glRenderbufferStorageEXT_Exec           live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsRenderbufferEXT_Exec                live 0/20 trials (4 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenFramebuffersEXT_Exec               live 6/20 trials (0 ended in a fault in both images), 11 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenFramebuffersEXT_Exec               666d4 (nnp->v, 20 trials: 2 differ, 18 agree) trial 6 mode 0: stock st=0 r3=0129def8 f1=0000000000000000 dg=83e75b63 | rebuilt st=0 r3=0129def8 f1=0000000000000000 dg=88233dcb | args 50001000 1 50010790 fffffff cbecb364 | dargs bff0000000000000 3fe0000000000000 c0a8ac9249249249 c022e00000000000 | calls 3/3 trace edebb451/edebb451 mask 0000000000000043/0000000000000043
+IMP _glDeleteFramebuffersEXT_Exec            live 6/20 trials (4 ended in a fault in both images), 12 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBindFramebufferEXT_Exec               live 0/20 trials (13 ended in a fault in both images), 0 calls, imports: -
+IMP _glFramebufferTexture1DEXT_Exec          live 1/20 trials (2 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glFramebufferTexture2DEXT_Exec          live 2/20 trials (1 ended in a fault in both images), 4 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glFramebufferTexture3DEXT_Exec          live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsFramebufferEXT_Exec                 live 9/20 trials (0 ended in a fault in both images), 18 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCheckFramebufferStatusEXT_Exec        live 0/20 trials (6 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenerateMipmapEXT_Exec                live 0/20 trials (10 ended in a fault in both images), 0 calls, imports: -
+IMP _glHistogram_Exec                        live 14/20 trials (0 ended in a fault in both images), 23 calls, imports: calloc free
+IMP _glLockArraysEXT_Exec                    live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsProgramARB_Exec                     live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glPixelMapfv_Exec                       live 2/20 trials (6 ended in a fault in both images), 4 calls, imports: free malloc
+DIFF _glPixelMapfv_Exec                       7accc (ninn->v, 20 trials: 2 differ, 18 agree) trial 4 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=23206e00 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=7c7141a9 | args 50001000 c74 10 10 8 | dargs 3fe0000000000000 3ff0000000000000 3fe0000000000000 3fe5800000000000 | calls 2/2 trace 302f9cea/302f9cea mask 0000000000000060/0000000000000060
+IMP _glPixelMapuiv_Exec                      live 3/20 trials (4 ended in a fault in both images), 6 calls, imports: free malloc
+DIFF _glPixelMapuiv_Exec                      7b54c (ninn->v, 20 trials: 3 differ, 17 agree) trial 6 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=754f7e32 | rebuilt st=0 r3=5000617c f1=0000000000000000 dg=d50c78f5 | args 50001000 c78 100 10 10 | dargs c0c57e5b6db6db6e 4015000000000000 4012000000000000 3ff0000000000000 | calls 2/2 trace 9ecde436/9ecde436 mask 0000000000000060/0000000000000060
+IMP _glPixelMapusv_Exec                      live 4/20 trials (3 ended in a fault in both images), 8 calls, imports: free malloc
+DIFF _glPixelMapusv_Exec                      7bd60 (ninp->v, 20 trials: 4 differ, 16 agree) trial 0 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=3234b1ad | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=4972d08d | args 50001000 c77 4 50014720 0 | dargs 4012300000000000 0000000000000000 3fe0000000000000 3ff0000000000000 | calls 2/2 trace 95bee392/95bee392 mask 0000000000000060/0000000000000060
+IMP _glUseProgramObjectARB_Exec              live 7/20 trials (1 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCreateShaderObjectARB_Exec            live 15/20 trials (0 ended in a fault in both images), 61 calls, imports: pthread_mutex_unlock pthread_mutex_lock malloc ShInitialize
+DIFF _glCreateShaderObjectARB_Exec            86e14 (np->v, 20 trials: 15 differ, 5 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=f409243f | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=76a0163b | args 50001000 8b30 531d2604 200000 2 | dargs c0a06f6db6db6db7 3fe0000000000000 3fe0000000000000 0000000000000000 | calls 5/5 trace 804c7713/804c7713 mask 0000000080000043/0000000080000043
+IMP _glCreateProgramObjectARB_Exec           live 0/20 trials (5 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteObjectARB_Exec                  live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glAttachObjectARB_Exec                  live 7/20 trials (0 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glDetachObjectARB_Exec                  live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCompileShaderARB_Exec                 live 8/20 trials (0 ended in a fault in both images), 28 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc ShGetInfoLog ShCompile ShConstructCompiler
+DIFF _glCompileShaderARB_Exec                 87a1c (ni->v, 20 trials: 1 differ, 19 agree) trial 18 mode 0: stock st=0 r3=0129d604 f1=0000000000000000 dg=d139af34 | rebuilt st=0 r3=0129d604 f1=0000000000000000 dg=ebc21ffa | args 50001000 9 fffffff7 f fffffffd | dargs 4011800000000000 c0adbc9249249249 4025b00000000000 4016f00000000000 | calls 8/8 trace 1b254489/1b254489 mask 0000000000000163/0000000000000163
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _evaluateImageUnits                      live 16/20 trials (2 ended in a fault in both images), 28 calls, imports: ShGetUniformTypeInfo
+IMP _glLinkProgramARB_Exec                   live 18/20 trials (0 ended in a fault in both images), 681 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc ShGetInfoLog ShGetActiveUniform PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate glpPPShaderLinearizeStreamMgr PPStreamDuplicate PPStreamGetStream ShGetPPStreamManager ShGetNumShaderLocalParams ShGetShaderLocalParamRemapTable ShGetActiveUserUniformsSize ShGetMaxAttributeLength ShGetNumActiveAttributes ShGetMaxUniformLength ShGetNumActiveUniforms ShLink PPEmulatorProgramFree ShGetUniformTypeInfo PPStreamChunkListGetMaxIndex PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+DIFF _glLinkProgramARB_Exec                   88140 (ni->v, 20 trials: 17 differ, 3 agree) trial 0 mode 0: stock st=0 r3=0129d4bc f1=0000000000000000 dg=dce41d64 | rebuilt st=0 r3=0129d4bc f1=0000000000000000 dg=0e1c71fa | args 50001000 5 1a291a8d 3 2000 | dargs 0000000000000000 4011000000000000 c02cb00000000000 0000000000000000 | calls 49/49 trace 31270081/da24faf1 mask 000010003fffe163/000010003fffe163
+IMP _glValidateProgramARB_Exec               live 13/20 trials (0 ended in a fault in both images), 24 calls, imports: pthread_mutex_unlock free malloc
+DIFF _glValidateProgramARB_Exec               88b68 (ni->v, 20 trials: 4 differ, 16 agree) trial 4 mode 0: stock st=0 r3=000000be f1=0000000000000000 dg=f6b1c25a | rebuilt st=0 r3=000000be f1=0000000000000000 dg=f56ba759 | args 50001000 8 0 0 0 | dargs 0000000000000000 402bd80000000000 0000000000000000 c0a961b6db6db6db | calls 1/1 trace 077077e1/077077e1 mask 0000000000000040/0000000000000040
+IMP _glUniform4fARB_Exec                     live 2/20 trials (1 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3fARB_Exec                     live 2/20 trials (6 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2fARB_Exec                     live 3/20 trials (5 ended in a fault in both images), 3 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1fARB_Exec                     live 7/20 trials (3 ended in a fault in both images), 7 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4fvARB_Exec                    live 2/20 trials (3 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3fvARB_Exec                    live 5/20 trials (1 ended in a fault in both images), 5 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2fvARB_Exec                    live 6/20 trials (0 ended in a fault in both images), 6 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1fvARB_Exec                    live 2/20 trials (2 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4iARB_Exec                     live 3/20 trials (2 ended in a fault in both images), 3 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3iARB_Exec                     live 12/20 trials (0 ended in a fault in both images), 12 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2iARB_Exec                     live 5/20 trials (3 ended in a fault in both images), 5 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1iARB_Exec                     live 3/20 trials (2 ended in a fault in both images), 3 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4ivARB_Exec                    live 2/20 trials (1 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3ivARB_Exec                    live 4/20 trials (2 ended in a fault in both images), 4 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2ivARB_Exec                    live 7/20 trials (2 ended in a fault in both images), 7 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1ivARB_Exec                    live 0/20 trials (3 ended in a fault in both images), 0 calls, imports: -
+IMP _glUniformMatrix2fvARB_Exec              live 5/20 trials (0 ended in a fault in both images), 5 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix3fvARB_Exec              live 7/20 trials (2 ended in a fault in both images), 7 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix4fvARB_Exec              live 6/20 trials (2 ended in a fault in both images), 6 calls, imports: ShGetUniformTypeInfo
+IMP _glGetObjectParameterfvARB_Exec          live 12/20 trials (0 ended in a fault in both images), 24 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetObjectParameterivARB_Exec          live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetShaderiv_Exec                      live 10/20 trials (0 ended in a fault in both images), 20 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetProgramiv_Exec                     live 11/20 trials (0 ended in a fault in both images), 22 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetInfoLogARB_Exec                    live 8/20 trials (7 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetShaderInfoLog_Exec                 live 7/20 trials (3 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetProgramInfoLog_Exec                live 4/20 trials (7 ended in a fault in both images), 8 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glIsShader_Exec                         live 9/20 trials (0 ended in a fault in both images), 18 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glIsProgram_Exec                        live 10/20 trials (0 ended in a fault in both images), 20 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetAttachedObjectsARB_Exec            live 9/20 trials (1 ended in a fault in both images), 18 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformLocationARB_Exec            live 11/20 trials (0 ended in a fault in both images), 22 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShGetUniformLocation
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetActiveUniformARB_Exec              live 6/20 trials (5 ended in a fault in both images), 12 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformfvARB_Exec                  live 6/20 trials (0 ended in a fault in both images), 12 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetUniformivARB_Exec                  live 7/20 trials (0 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetShaderSourceARB_Exec               live 9/20 trials (3 ended in a fault in both images), 18 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBindAttribLocationARB_Exec            live 7/20 trials (0 ended in a fault in both images), 17 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShAttributeBindingRequest
+IMP _glGetAttribLocationARB_Exec             live 9/20 trials (0 ended in a fault in both images), 19 calls, imports: pthread_mutex_unlock pthread_mutex_lock ShGetAttribLocation
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _glGetActiveAttribARB_Exec               live 5/20 trials (4 ended in a fault in both images), 10 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glAreTexturesResident_Exec              live 0/20 trials (2 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsTexture_Exec                        live 12/20 trials (0 ended in a fault in both images), 24 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGetCompressedTexImage_Exec            live 3/20 trials (4 ended in a fault in both images), 9 calls, imports: glgProcessPixels glgConvertType
+IMP _glBindVertexArrayEXT_Exec               live 0/20 trials (6 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteVertexArraysEXT_Exec            live 0/20 trials (8 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenVertexArraysEXT_Exec               live 8/20 trials (0 ended in a fault in both images), 14 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc
+DIFF _glGenVertexArraysEXT_Exec               abf40 (nnp->v, 20 trials: 3 differ, 17 agree) trial 6 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=2c059f65 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=8f29f67c | args 50001000 2 500107e0 fffffff8 f | dargs c0a9429249249249 0000000000000000 3fe0000000000000 bfd0000000000000 | calls 1/1 trace c1719caf/c1719caf mask 0000000000000040/0000000000000040
+IMP _glIsVertexArrayEXT_Exec                 live 8/20 trials (0 ended in a fault in both images), 16 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleDecomposePrimitiveVertices           live 1/20 trials (12 ended in a fault in both images), 1 calls, imports: malloc
+DIFF _gleDecomposePrimitiveVertices           b46f4 (npnnnp->v, 20 trials: 1 differ, 19 agree) trial 18 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=d84bdf48 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=61970c49 | args 100000 50014f28 33 0 fffffff7 | dargs 40a5420000000000 0000000000000000 c023680000000000 3f34727dcbddb984 | calls 1/1 trace c58c65fb/c58c65fb mask 0000000000000040/0000000000000040
+IMP _gleBuildInterpFunc                      live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildInterpFunc                      c20e0 (nn->v) every one of 20 trials ended in a signal in both images
+IMP _gleBuildCompileFuncTCLNO                live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncTCLNO                c2488 (nn->v) every one of 20 trials ended in a signal in both images
+IMP _gleBuildCompileFuncNO                   live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncNO                   c2a80 (nn->v) every one of 20 trials ended in a signal in both images
+IMP _gleBuildCompileFuncTCLAV                live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncTCLAV                c30a4 (nn->v) every one of 20 trials ended in a signal in both images
+IMP _gleBuildCompileFuncAV                   live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleBuildCompileFuncAV                   c386c (nn->v) every one of 20 trials ended in a signal in both images
+IMP _gleAddClientAttribElem                  live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleAddClientAttribElem                  c7034 (ni->v) every one of 20 trials ended in a signal in both images
+IMP _gleFreeCopyContextData                  live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleFreeCopyContextData                  c7e38 (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleSwitchRenderersReadBuffers           live 0/20 trials (16 ended in a fault in both images), 0 calls, imports: -
+IMP _gleGetMapData                           live 0/20 trials (6 ended in a fault in both images), 0 calls, imports: -
+IMP _gleReclaimContextResources              live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleReclaimContextResources              c8888 (n->v) every one of 20 trials ended in a signal in both images
+IMP _gleQuickOptimizeDisplayList             live 0/20 trials (18 ended in a fault in both images), 0 calls, imports: -
+IMP _CopySourceSubImageToTexture             live 6/20 trials (34 ended in a fault in both images), 18 calls, imports: glgProcessPixels glgConvertType
+IMP _gleBindRenderbuffer                     live 1/20 trials (15 ended in a fault in both images), 2 calls, imports: malloc
+DIFF _gleBindRenderbuffer                     cd4bc (nn->v, 20 trials: 1 differ, 19 agree) trial 2 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=a2de7daa | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=1c4e971d | args 50001000 3 20000000 0 2 | dargs 0000000000000000 401e000000000000 bff0000000000000 3fe0000000000000 | calls 2/2 trace 0f2ff425/0f2ff425 mask 0000000000000040/0000000000000040
+IMP _gleFreeFramebufferState                 live 12/20 trials (4 ended in a fault in both images), 40 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _gleLFSParse                             live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleLFSParse                             cedc8 (n->v) every one of 20 trials ended in a signal in both images
+IMP _LFSParserCreate                         live 20/20 trials (0 ended in a fault in both images), 20 calls, imports: calloc
+IMP _LFSParserPreprocessString               live 1/20 trials (19 ended in a fault in both images), 1 calls, imports: calloc
+IMP _LFSParserAttachString                   live 15/20 trials (4 ended in a fault in both images), 15 calls, imports: free
+IMP _LFSParserParseRegister                  live 0/20 trials (15 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSParserBuildErrorString               live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSStreamChunkOutputDebugInfo           live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _LFSStreamCreate                         live 20/20 trials (0 ended in a fault in both images), 140 calls, imports: calloc
+IMP _LFSStreamOutputDebugInfo                live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _LFSStreamOutputDebugInfo                d21ec (p->v) every one of 20 trials ended in a signal in both images
+IMP _gleGetHashMachineObjectNameTargetPairs  live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleGetHashMachineObjectNameTargetPairs  d2364 (npnp->v) every one of 20 trials ended in a signal in both images
+IMP _gleImagingUnpackData                    live 15/20 trials (5 ended in a fault in both images), 45 calls, imports: glgProcessPixels glgConvertType
+IMP _gleImagingPackData                      live 15/20 trials (5 ended in a fault in both images), 45 calls, imports: glgProcessPixels glgConvertType
+IMP _gleConvolutionFilter1D                  live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleConvolutionFilter1D                  d3be8 (niiniii->v) every one of 20 trials ended in a signal in both images
+IMP _gleConvolutionFilter2D                  live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+IMP _gleSeparableFilter2D                    live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleSeparableFilter2D                    d3e1c (niinniiii->v) every one of 20 trials ended in a signal in both images
+IMP _gleExecuteTCLVertexArray                live 0/20 trials (13 ended in a fault in both images), 0 calls, imports: -
+IMP _gleExecuteClippedVertexArray            live 0/20 trials (3 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateQueryObject                    live 1/20 trials (19 ended in a fault in both images), 1 calls, imports: malloc
+DIFF _gleCreateQueryObject                    e1450 (ni->v, 20 trials: 1 differ, 19 agree) trial 9 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=3fa27dd8 | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=056cbf00 | args 80000 fffffff2 0 1 50011e48 | dargs c008000000000000 3ff0000000000000 3ffc000000000000 3fe0000000000000 | calls 1/1 trace 9571576b/9571576b mask 0000000000000040/0000000000000040
+IMP _gle_dtostr                              live 0/20 trials (14 ended in a fault in both images), 0 calls, imports: -
+IMP _gleDetachShaderObjectIterFunc           live 0/20 trials (19 ended in a fault in both images), 0 calls, imports: -
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+graph spec: the object pool (0x15000 bytes by default, FNFUZZ_ARENA_KB enlarges it) is exhausted - shrink the types reachable from this function
+IMP _gleFreeShaderObject                     live 19/20 trials (1 ended in a fault in both images), 128 calls, imports: free PPEmulatorProgramFree ShDestruct
+IMP _gleShaderParse                          live 10/20 trials (0 ended in a fault in both images), 27 calls, imports: free malloc ShGetInfoLog ShCompile ShConstructCompiler
+DIFF _gleShaderParse                          f48d8 (nn->v, 20 trials: 1 differ, 19 agree) trial 9 mode 0: stock st=0 r3=50016010 f1=0000000000000000 dg=e070430d | rebuilt st=0 r3=50016020 f1=0000000000000000 dg=73fdff5d | args 50001000 50013530 29690bea 8000 0 | dargs 409f2d2492492492 3fe0000000000000 3ff0000000000000 c01da00000000000 | calls 4/4 trace 07f90464/07f90464 mask 0000000000000140/0000000000000140
+IMP _gleGenerateMipmapData                   live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF _gleGenerateMipmapData                   fa61c (nnnnn->v) every one of 20 trials ended in a signal in both images
+IMP _gleVPEmulate                            live 9/20 trials (7 ended in a fault in both images), 18 calls, imports: PPEmulatorRun PPEmulatorAttachProgram
+IMP _glepDeletePlugin                        live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+interposer: 116 of 186 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 186 functions, 3740 trials (each: stock twice + rebuilt); 32 differ, 24 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

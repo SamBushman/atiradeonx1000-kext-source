@@ -39,7 +39,7 @@ Per `Tests/full_evaluation_runbook.md` "Report". Details, numbers and evidence p
 * Arm K and T3 carried over from Dec 5/6 (kext binary byte-identical); only `perf_dvd_idct` was repeated on the boot-installed kext.
 * Phase 9 stock reference is the prelinked boot; the rebuilt boot load shares that load address (cannot tell by address).
 * Halo 640x480 low run 3 gave no Timedemo.txt on the Halo harness on stock and KU (stock Dec 5 too); n=2 for that cell.
-* The first sweep script's name-based ledger retarget dropped 77 FUN_ rows; fixed by an extra gap stage on both images (`gleng_wholeimage_gap.sh`); the fnfuzz imp3 stage used the basic interposer profile (no graph spec / import-nargs / data tables).
+* The first sweep script's name-based ledger retarget dropped 77 FUN_ rows; fixed by an extra gap stage on both images (`gleng_wholeimage_gap.sh`); the fnfuzz imp3 stage of that sweep used the basic interposer profile (no graph spec / import-nargs / data tables); it was repeated afterwards with the graph profile on both images (live_eval_dec07.md, "imp3 stage with the graph profile"): 136 of 186 functions reached an import, candidate == control, 2 rows (`_glePPParse`, `_glLinkProgramARB_Exec`) = the Nov 14 stack-residue artifact, malloc mismatch control detects 32 functions.
 * The whole-image fnfuzz was estimated at ~30 h and took 48 min (12 / 24 trials per row, not 1000).
 
 ## Open issues relevant to the run
