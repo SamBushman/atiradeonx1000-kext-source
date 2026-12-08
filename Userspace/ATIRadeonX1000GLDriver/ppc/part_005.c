@@ -4043,6 +4043,9 @@ checkScratchUint23:
                     scratchUint20 = ((int (*)())gldTextureFormatCodeMatchesType)((uint)scratchUint27,(uint)scratchUint6,scratchUint15);
                     scratchInt11 = gldPixelUnitBytes((uint)scratchUint27,(uint)scratchUint6);
                     scratchUint20 = lookupBlk[1] == scratchInt11 * lookupBlk[11] & scratchUint20;
+                    if (gld_npotMipChain(texture) != 0) {
+                      scratchUint20 = 0; /* #9: padded destination rows, never the contiguous block copy */
+                    }
                     if (((scratchUint20 == 0) || (scratchUint23 = lookupBlk[0] & 0x1f, scratchUint23 != 0)) ||
                        (scratchUint36 = lookupBlk[1] & 0x1f, scratchUint36 != 0)) {
                       if (scratchFlag39) {
