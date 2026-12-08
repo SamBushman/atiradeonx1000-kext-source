@@ -2276,7 +2276,17 @@ int gld_uploadNpotMips(ctxSaved, texture)
     if ((int)npotH < 1) {
       npotH = 1;
     }
-    if (npotModeX != 0) {
+    if (npotModeX == 2) {
+      npotStrideK = 1;
+      while (npotStrideK < npotW) {
+        npotStrideK = npotStrideK << 1;
+      }
+      npotStrideK = npotStrideK << (texelShift & 0x3f);
+      if (npotStrideK < 0x20) {
+        npotStrideK = 0x20;
+      }
+    }
+    else if (npotModeX != 0) {
       npotStrideK = npotStride0 >> npotK;
       if (npotStrideK < 0x20) {
         npotStrideK = 0x20;

@@ -111,15 +111,18 @@ static void npot_decode(const char *name, int w, int h, int lvl) {
     glViewport(0, 0, 128, 128); glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT); glViewport(0, 0, vw, vh);
     glColor4f(1,1,1,1); glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1);
     glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd(); glFinish(); glReadBuffer(GL_BACK);
-    for (y = 0; y < vh; y += (vh > 4 ? vh / 4 : 1)) for (x = 0; x < vw; x += (vw > 4 ? vw / 4 : 1)) {
+    { int pts[8][2]; int pi; pts[0][0]=0; pts[0][1]=0; pts[1][0]=1; pts[1][1]=0; pts[2][0]=0; pts[2][1]=1; pts[3][0]=vw-1; pts[3][1]=0;
+      pts[4][0]=0; pts[4][1]=vh-1; pts[5][0]=vw-1; pts[5][1]=vh-1; pts[6][0]=vw/2; pts[6][1]=vh/2; pts[7][0]=vw/2+1; pts[7][1]=vh/2;
+      for (pi = 0; pi < 8; pi++) { x = pts[pi][0]; y = pts[pi][1];
         glReadPixels(x, y, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px);
-        printf("  level %d texel(%d,%d): rgba %u,%u,%u,%u -> byte offset %u\n", lvl, x, y, px[0], px[1], px[2], px[3], (px[0] + 256 * px[1]) * 32 + px[2] * 4);
-    }
+        printf("  level %d texel(%d,%d): rgba %u,%u,%u,%u -> byte offset %u\n", lvl, x, y, px[0], px[1], px[2], px[3], (px[0] + 256 * px[1]) * 32 + px[2] * 4); } }
     glDisable(GL_TEXTURE_2D);
 }
 static void runtests(void) {
     static int ran = 0; if (ran++) return;
     printf("NPOT advertised: %s\n", strstr((const char *)glGetString(GL_EXTENSIONS), "GL_ARB_texture_non_power_of_two") ? "yes" : "no");
+    npot_decode("D3 NPOT 128x48 level1", 128, 48, 1);
+    npot_decode("D4 NPOT 128x48 level2", 128, 48, 2);
     npot_decode("D0 NPOT 100x60 level0", 100, 60, 0);
     npot_decode("D1 NPOT 100x60 level1", 100, 60, 1);
     npot_decode("D2 NPOT 100x60 level2", 100, 60, 2);
