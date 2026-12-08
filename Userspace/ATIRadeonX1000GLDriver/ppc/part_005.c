@@ -2317,6 +2317,9 @@ int gld_uploadNpotMips(ctxSaved, texture)
     scratchInt11 = scratchUint18 * (((scratchUint18 + levelHeight) - 1) / scratchUint18) * scratchUint23;
   }
   *(short *)((int)texture + 0x3e) = (short)(scratchUint23 >> (texelShift & 0x3f));
+  if (_getenv("NPOT_NOPITCH") != 0) {
+    *(short *)((int)texture + 0x3e) = 0;
+  }
   scratchUint18 = texelShift;
   gld_ensureTextureBackingSized2Result = gld_ensureTextureBackingSized2(ctxSaved,texture,scratchInt7 + 0x3a0,scratchInt11);
   staleArgR10 = 0;
