@@ -2290,6 +2290,8 @@ loopCheckShadowCompareUnitMask:
     }
     scanTokenWord = &scanState;
     ((int (*)())ilRemapSourceOperandRegister)(operandPtrA,texSourceExtraPtr,&scanState);
+    _puts(gld_npotRepeatMaskForUnit(ctx,texUnit) != 0 ? "DBG p2 mask" : "DBG p2 nomask");  /* DBG-REMOVE */
+    if (((uint)operandWord2b74 & 0x1800000) != 0) { _puts("DBG p2 reladdr"); }  /* DBG-REMOVE */
     if ((((uint)operandWord2b74 & 0x1800000) == 0) && (gld_npotRepeatMaskForUnit(ctx,texUnit) != 0)) {
       dstCursor = (uint *******)
                    ilEmitNpotWrap(&scanState,dstCursor,&operandWord2b74,&operandWord2b98,gld_npotRepeatMaskForUnit(ctx,texUnit));
@@ -3230,6 +3232,7 @@ setReadCursor:
   case 0x5d:
     readCursor = scanCursor + 2;
     textureInstCount = textureInstCount + 1;
+    _puts(ctx != 0 ? "DBG scan5d ctx" : "DBG scan5d noctx");  /* DBG-REMOVE */
     /* OpenGL 2 backport (#9): room for the REPEAT wrap sequence ilEmitNpotWrap emits ahead of this fetch. */
     if (gld_npotRepeatMaskForUnit(ctx,(uint)*(byte *)((int)scanCursor + 1)) != 0) {
       shadowExtraWords = shadowExtraWords + 0x40;
