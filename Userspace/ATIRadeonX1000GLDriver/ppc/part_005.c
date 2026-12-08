@@ -2082,9 +2082,6 @@ int gld_npotRepeatMask(texture)
   if ((*(byte *)(texImages + 1) & 0xf) != 3) {
     return 0;
   }
-  if ((ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2) {
-    return 0;
-  }
   levelRecord = *(short *)(texImages + 0x3c) * 0x18 + texImages;
   borderWidth = (uint)*(byte *)(levelRecord + 0xaa);
   levelWidth = (uint)*(ushort *)(levelRecord + 0xa4) + borderWidth * -2;
@@ -2130,6 +2127,75 @@ int gld_npotRepeatMaskForUnit(glContext, unit)
     return 0;
   }
   return gld_npotRepeatMask(hwStatePtr - 0x3c);
+}
+
+/* OpenGL 2 backport (#9): non-zero for a GL_TEXTURE_2D with a non-power-of-two base size and a mipmapped minification
+ * filter. The hardware lays mip chains out from the power-of-two padded sizes (verified with a stock chain programmed
+ * with a smaller TX_FORMAT0 size), so these textures go through the stock power-of-two mip upload with padded log2
+ * sizes while TX_FORMAT0 carries the real size. */
+int gld_npotMipChain(texture)
+  int texture;
+{
+  int texImages;
+
+  if (texture == 0) {
+    return 0;
+  }
+  texImages = *(int *)(texture + 0x30);
+  if (texImages == 0) {
+    return 0;
+  }
+  if ((*(byte *)(texImages + 1) & 0xf) != 3) {
+    return 0;
+  }
+  if ((ushort)(*(short *)(texImages + 0x16) + 0xda00U) < 2) {
+    return 0;
+  }
+  return gldTextureHasNonPowerOfTwoSize(texture);
+}
+
+/* Real size (border removed) of mip level `level` of a 2D texture; axis 0 = width, 1 = height. */
+int gld_npotMipLevelDim(texture, level, axis)
+  int texture;
+  int level;
+  int axis;
+{
+  int texImages;
+  int levelRecord;
+  int dim;
+
+  texImages = *(int *)(texture + 0x30);
+  levelRecord = texImages + 0xa0 + level * 0x18;
+  dim = (int)*(ushort *)(levelRecord + 4 + axis * 2) - (int)*(byte *)(levelRecord + 10) * 2;
+  if (dim < 1) {
+    dim = 1;
+  }
+  return dim;
+}
+
+/* The power-of-two log2 size fields (+0x60..0x62, +0x64..0x66 of the engine texture image block); for a
+ * mipmapped NPOT 2D texture the log2 of the size rounded up to a power of two. */
+int gld_texLogField(texture, field)
+  int texture;
+  int field;
+{
+  int texImages;
+  int dim;
+  int log;
+
+  texImages = *(int *)(texture + 0x30);
+  if (gld_npotMipChain(texture) == 0) {
+    return (int)*(byte *)(texImages + field);
+  }
+  if ((field & 3) == 2) {
+    return 0;
+  }
+  dim = gld_npotMipLevelDim(texture,(int)*(short *)(texImages + 0x3c),field & 1);
+  log = 0;
+  while ((1 << log) < dim) {
+    log = log + 1;
+  }
+  return log;
 }
 
 /* gld_createInternalTexture @ 0x30c50 (684 bytes) */
@@ -3115,7 +3181,7 @@ setScratchFlag41:
         scratchUint22 = 1;
       }
       if (((scratchUint28 & scratchUint28 - 1) != 0) || ((scratchUint22 & scratchUint22 - 1) != 0)) {
-        if ((ushort)(*(short *)(scratchInt25 + 0x16) + 0xda00U) < 2) {
+        if (1) { /* #9: mipmapped NPOT 2D filters accepted */
           scratchUint27 = *(ushort *)(scratchInt25 + 0x10);
           if (scratchUint27 < 0x8744) {
             if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370)) {
@@ -3460,7 +3526,11 @@ setFormatInfo2:
 checkTexImages:
       if (*(char *)((int)texImages + 0x6d) == '\0') {
         scratchInt11 = ((int (*)())gldTextureHasNonPowerOfTwoSize)(texture);
-        if (scratchInt11 == 0) {
+        if (scratchInt11 == 0 || gld_npotMipChain(texture) != 0) {
+          if (scratchInt11 != 0) {
+            /* #9: mipmapped NPOT 2D: stock power-of-two chain layout, real size programmed, pitch addressing off */
+            *(short *)((int)texture + 0x3e) = 0;
+          }
           scratchStack74 = texture[0xc];
           scratchStack78 = (uint)*(byte *)(scratchStack74 + 0x6c);
           scratchStack7c = (uint)*(byte *)(scratchStack74 + 0x69);
@@ -3521,12 +3591,12 @@ loopSetScratchInt11:
             if (((*(uint *)(&textureFormatTable_field18_001d9f4c + scratchInt11) & 0x30000000) != 0x20000000) ||
                (scratchInt11 = 1, scratchUint22 != 1)) goto loopSetScratchInt11;
           }
-          scratchUint28 = *(byte *)(scratchStack74 + 0x62) - scratchStack7c;
+          scratchUint28 = gld_texLogField(texture,0x62) - scratchStack7c;
           scratchUint22 = scratchUint28;
           if ((int)scratchUint28 < 0) {
             scratchUint22 = 0;
           }
-          scratchInt33 = *(byte *)(scratchStack74 + 0x60) - scratchStack7c;
+          scratchInt33 = gld_texLogField(texture,0x60) - scratchStack7c;
           if (scratchInt33 < 0) {
             scratchInt33 = 0;
           }
@@ -3534,7 +3604,7 @@ loopSetScratchInt11:
           if ((int)scratchUint32 < 0) {
             scratchUint32 = 0;
           }
-          scratchInt33 = *(byte *)(scratchStack74 + 0x61) - scratchStack7c;
+          scratchInt33 = gld_texLogField(texture,0x61) - scratchStack7c;
           if (scratchInt33 < 0) {
             scratchInt33 = 0;
           }
@@ -3905,20 +3975,25 @@ checkScratchUint23:
                       }
                       lookupBlk[0] = lookupBlk[0] + scratchInt25 * scratchInt29;
                     }
-                    scratchUint23 = *(byte *)(scratchStack74 + 0x60) - scratchUint30;
+                    scratchUint23 = gld_texLogField(texture,0x60) - scratchUint30;
                     if ((int)scratchUint23 < 0) {
                       scratchUint23 = 0;
                     }
                     lookupBlk[11] = 1 << (scratchUint23 & 0x3f);
-                    scratchInt25 = *(byte *)(scratchStack74 + 0x61) - scratchUint30;
+                    scratchInt25 = gld_texLogField(texture,0x61) - scratchUint30;
                     if (scratchInt25 < 0) {
                       scratchInt25 = 0;
                     }
-                    scratchInt29 = *(byte *)(scratchStack74 + 0x62) - scratchUint30;
+                    scratchInt29 = gld_texLogField(texture,0x62) - scratchUint30;
                     if (scratchInt29 < 0) {
                       scratchInt29 = 0;
                     }
                     lookupBlk[12] = 1 << (scratchInt25 + scratchInt29 & 0x3fU);
+                    if (gld_npotMipChain(texture) != 0) {
+                      /* #9: copy the level's real size into the power-of-two padded slot */
+                      lookupBlk[11] = gld_npotMipLevelDim(texture,scratchUint30,0);
+                      lookupBlk[12] = gld_npotMipLevelDim(texture,scratchUint30,1);
+                    }
                     scratchPtr18 = (undefined1 *)&lookupBlk[3];
                     scratchFlag40 = (int)scratchStackb0 < 0;
                     scratchFlag1 = 0 < (int)scratchStackb0;
@@ -3948,10 +4023,10 @@ checkScratchUint23:
                     if (((scratchFlag39) && (!scratchFlag2)) &&
                        (scratchUint36 = scratchStack68, (bool)((byte)(scratchStack68 >> 0x1d) & 1))) {
                       scratchUint23 = 1;
-                      scratchStack90 = _valloc(((1 << (*(byte *)(scratchStack74 + 100) + 2 & 0x3f)) + 0x1fU &
+                      scratchStack90 = _valloc(((1 << (gld_texLogField(texture,0x64) + 2 & 0x3f)) + 0x1fU &
                                          0xffffffe0) <<
-                                         ((uint)*(byte *)(scratchStack74 + 0x66) +
-                                          (uint)*(byte *)(scratchStack74 + 0x65) & 0x3f));
+                                         ((uint)gld_texLogField(texture,0x66) +
+                                          (uint)gld_texLogField(texture,0x65) & 0x3f));
                       scratchUint36 = scratchStack68;
                       scratchStack68 = (uint)(byte)(((int)scratchStack90 < 0) << 3 | (0 < (int)scratchStack90) << 2 |
                                               (scratchStack90 == 0) << 1 | xerSummaryOverflow & 1) << 0x1c |
