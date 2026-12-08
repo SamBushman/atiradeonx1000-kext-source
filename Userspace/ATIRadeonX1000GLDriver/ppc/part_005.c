@@ -96,6 +96,7 @@ int gld_buildTextureHardwareState(ctxSaved, texture)
   int *hwState;
   double scratchDouble31;
   double scratchDouble32;
+  int npotRepeatMask;
   
   hwState = texture + 0xf;
   texture[0x2e] = (int)texture;
@@ -374,9 +375,13 @@ storeTexture:
   }
 storeTexture2:
   *(char *)(texture + 0x1c) = scratchChar24;
+  npotRepeatMask = gld_npotRepeatMask((int)texture);
   scratchUint15 = (uint)*(ushort *)(scratchInt26 + 0x10);
+  if ((npotRepeatMask & 1) != 0) {
+    scratchUint15 = 0x812f;
+  }
   if (*(ushort *)((int)texture + 0x9a) != scratchUint15) {
-    *(ushort *)((int)texture + 0x9a) = *(ushort *)(scratchInt26 + 0x10);
+    *(ushort *)((int)texture + 0x9a) = (ushort)scratchUint15;
     if (scratchChar29 == '\0') {
       texture[0x14] =
            (scratchUint15 * 0x29 >> 0x10 & 1 | scratchUint15 * 0x97 >> 9 & 2 | scratchUint15 * 0x113 >> 7 & 4) ^ 2 |
@@ -389,8 +394,11 @@ storeTexture2:
     }
   }
   scratchUint15 = (uint)*(ushort *)(scratchInt26 + 0x12);
+  if ((npotRepeatMask & 2) != 0) {
+    scratchUint15 = 0x812f;
+  }
   if (*(ushort *)(texture + 0x27) != scratchUint15) {
-    *(ushort *)(texture + 0x27) = *(ushort *)(scratchInt26 + 0x12);
+    *(ushort *)(texture + 0x27) = (ushort)scratchUint15;
     if (*(char *)((int)texture + 0x6d) == '\x01') {
       texture[0x14] = texture[0x14] & 0xffffffc7;
     }
@@ -607,6 +615,7 @@ int gld_updateTextureSamplerState(ctxSaved, texture)
   int scratchInt8;
   char flag71;
   char flag72;
+  int npotRepeatMask;
   int texImages;
   int hwState;
   double doubleConst;
@@ -682,9 +691,13 @@ storeTexture2:
     }
   }
   *(char *)(texture + 0x70) = flag71;
+  npotRepeatMask = gld_npotRepeatMask(texture);
   scratchUint7 = (uint)*(ushort *)(texImages + 0x10);
+  if ((npotRepeatMask & 1) != 0) {
+    scratchUint7 = 0x812f;
+  }
   if (*(ushort *)(texture + 0x9a) != scratchUint7) {
-    *(ushort *)(texture + 0x9a) = *(ushort *)(texImages + 0x10);
+    *(ushort *)(texture + 0x9a) = (ushort)scratchUint7;
     if (flag72 == '\0') {
       *(uint *)(texture + 0x50) =
            (scratchUint7 * 0x29 >> 0x10 & 1 | scratchUint7 * 0x97 >> 9 & 2 | scratchUint7 * 0x113 >> 7 & 4) ^ 2 |
@@ -697,8 +710,11 @@ storeTexture2:
     }
   }
   scratchUint7 = (uint)*(ushort *)(texImages + 0x12);
+  if ((npotRepeatMask & 2) != 0) {
+    scratchUint7 = 0x812f;
+  }
   if (*(ushort *)(texture + 0x9c) != scratchUint7) {
-    *(ushort *)(texture + 0x9c) = *(ushort *)(texImages + 0x12);
+    *(ushort *)(texture + 0x9c) = (ushort)scratchUint7;
     if (*(char *)(texture + 0x6d) == '\x01') {
       *(uint *)(texture + 0x50) = *(uint *)(texture + 0x50) & 0xffffffc7;
     }
@@ -1975,6 +1991,83 @@ int gldTextureHasNonPowerOfTwoSize(texture)
   return 0;
 }
 
+/* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D (non-mipmapped
+ * filter) whose wrap mode is GL_REPEAT. The texture units cannot wrap such a texture, so the hardware
+ * sampler is programmed CLAMP_TO_EDGE for those axes and ilRewriteForTextureState wraps the coordinate
+ * with FRC before the fetch (the shader emulation Mesa's r300 driver uses). Mirrored wrap modes and
+ * mipmapped filters are not emulated: they return 0 and gldTextureMakeResident keeps rejecting them. */
+int gld_npotRepeatMask(texture)
+  int texture;
+{
+  int texImages;
+  int levelRecord;
+  uint borderWidth;
+  uint levelWidth;
+  uint levelHeight;
+  uint wrapS;
+  uint wrapT;
+  int mask;
+
+  if (texture == 0) {
+    return 0;
+  }
+  texImages = *(int *)(texture + 0x30);
+  if (texImages == 0) {
+    return 0;
+  }
+  if ((*(byte *)(texImages + 1) & 0xf) != 3) {
+    return 0;
+  }
+  if ((ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2) {
+    return 0;
+  }
+  levelRecord = *(short *)(texImages + 0x3c) * 0x18 + texImages;
+  borderWidth = (uint)*(byte *)(levelRecord + 0xaa);
+  levelWidth = (uint)*(ushort *)(levelRecord + 0xa4) + borderWidth * -2;
+  if ((int)levelWidth < 1) {
+    levelWidth = 1;
+  }
+  levelHeight = (uint)*(ushort *)(levelRecord + 0xa6) + borderWidth * -2;
+  if ((int)levelHeight < 1) {
+    levelHeight = 1;
+  }
+  if (((levelWidth & levelWidth - 1) == 0) && ((levelHeight & levelHeight - 1) == 0)) {
+    return 0;
+  }
+  wrapS = (uint)*(ushort *)(texImages + 0x10);
+  wrapT = (uint)*(ushort *)(texImages + 0x12);
+  if ((wrapS == 0x8742) || (wrapS == 0x8743) || (wrapS == 0x8370) || (wrapS == 0x8912) ||
+      (wrapT == 0x8742) || (wrapT == 0x8743) || (wrapT == 0x8370) || (wrapT == 0x8912)) {
+    return 0;
+  }
+  mask = 0;
+  if (wrapS == 0x2901) {
+    mask = 1;
+  }
+  if (wrapT == 0x2901) {
+    mask = mask | 2;
+  }
+  return mask;
+}
+
+/* OpenGL 2 backport (#9): gld_npotRepeatMask for the texture bound to texture unit `unit` of glContext
+ * (the per-unit table at glContext+0x13f8 holds texture+0x3c). */
+int gld_npotRepeatMaskForUnit(glContext, unit)
+  int glContext;
+  uint unit;
+{
+  int hwStatePtr;
+
+  if (glContext == 0) {
+    return 0;
+  }
+  hwStatePtr = *(int *)(glContext + 0x13f8 + (unit & 0xf) * 4);
+  if (hwStatePtr == 0) {
+    return 0;
+  }
+  return gld_npotRepeatMask(hwStatePtr - 0x3c);
+}
+
 /* gld_createInternalTexture @ 0x30c50 (684 bytes) */
 int gld_createInternalTexture(glContext, width, height, depth, enumParam5, formatIndex, enumParam7, dimension)
   int glContext;
@@ -2961,12 +3054,12 @@ setScratchFlag41:
         if ((ushort)(*(short *)(scratchInt25 + 0x16) + 0xda00U) < 2) {
           scratchUint27 = *(ushort *)(scratchInt25 + 0x10);
           if (scratchUint27 < 0x8744) {
-            if (((scratchUint27 < 0x8742) && (scratchUint27 != 0x2901)) && (scratchUint27 != 0x8370)) {
+            if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370)) {
 loopSetScratchUint27:
               scratchUint27 = *(ushort *)(scratchInt25 + 0x12);
               if (0x8743 < scratchUint27) goto checkScratchUint27;
 loopCheckScratchUint27:
-              if (((scratchUint27 < 0x8742) && (scratchUint27 != 0x2901)) && (scratchUint27 != 0x8370))
+              if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370))
               goto storeTexture;
             }
           }

@@ -2290,6 +2290,10 @@ loopCheckShadowCompareUnitMask:
     }
     scanTokenWord = &scanState;
     ((int (*)())ilRemapSourceOperandRegister)(operandPtrA,texSourceExtraPtr,&scanState);
+    if ((((uint)operandWord2b74 & 0x1800000) == 0) && (gld_npotRepeatMaskForUnit(ctx,texUnit) != 0)) {
+      dstCursor = (uint *******)
+                   ilEmitNpotWrap(&scanState,dstCursor,&operandWord2b74,&operandWord2b98,gld_npotRepeatMaskForUnit(ctx,texUnit));
+    }
     *dstCursor = texTokenWord;
     nextDstCursorB = dstCursor + 1;
     if (hasSecondWord) {
@@ -2477,6 +2481,74 @@ joined_r0x000ca538:
   tokenCursor = srcCursor;
   dstCursorCarry = dstCursor;
   goto nextTokenSecondPass;
+}
+
+/* OpenGL 2 backport (#9): emit the coordinate wrap for a non-power-of-two texture whose REPEAT axes the hardware
+ * samples CLAMP_TO_EDGE. Writes "[rcp t.w,c.divcomp; mul t,c,t.www]" (projective source) or "mov t,c", then
+ * "frc t.<axes>,t", into outCursor, and redirects the fetch's coordinate operand (coordWord/coordExtra, already
+ * remapped) to the scratch temporary t. Returns the advanced output cursor. */
+uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask)
+  int programRecord;
+  uint *outCursor;
+  uint *coordWord;
+  uint *coordExtra;
+  int repeatMask;
+{
+  uint scratchReg;
+  uint scratchTok;
+  uint srcTok;
+  uint modWord;
+  uint divSel;
+  uint divComp;
+  uint writeMask;
+
+  scratchReg = ilNextCounterValue(programRecord) & 0xffff;
+  scratchTok = scratchReg | 0x440000;
+  srcTok = (*coordWord & 0xffff) | (*coordWord & 0x3f0000) | 0x400000;
+  modWord = 0x3210;
+  if ((*coordWord & 0x400000) != 0) {
+    modWord = *coordExtra;
+  }
+  divSel = modWord >> 0x15 & 7;
+  if (divSel != 0) {
+    divComp = modWord >> (divSel * 4 & 0x1f) & 7;
+    outCursor[0] = 0x51;
+    outCursor[1] = scratchTok;
+    outCursor[2] = 0x40;
+    outCursor[3] = srcTok;
+    outCursor[4] = divComp << 0xc | divComp << 8 | divComp << 4 | divComp;
+    outCursor[5] = 0x49;
+    outCursor[6] = scratchTok;
+    outCursor[7] = 0x55;
+    outCursor[8] = srcTok;
+    outCursor[9] = modWord & 0xff1fffff;
+    outCursor[10] = scratchTok;
+    outCursor[11] = 0x3333;
+    outCursor = outCursor + 0xc;
+  }
+  else {
+    outCursor[0] = 0x47;
+    outCursor[1] = scratchTok;
+    outCursor[2] = 0x55;
+    outCursor[3] = srcTok;
+    outCursor[4] = modWord;
+    outCursor = outCursor + 5;
+  }
+  writeMask = 0;
+  if ((repeatMask & 1) != 0) {
+    writeMask = 1;
+  }
+  if ((repeatMask & 2) != 0) {
+    writeMask = writeMask | 4;
+  }
+  outCursor[0] = 0x31;
+  outCursor[1] = scratchTok;
+  outCursor[2] = writeMask;
+  outCursor[3] = scratchTok;
+  outCursor[4] = 0x3210;
+  *coordWord = scratchTok;
+  *coordExtra = 0x3210;
+  return outCursor + 5;
 }
 
 /* ilRewriteForTextureState @ 0xcae90 (7760 bytes) */
@@ -2695,7 +2767,19 @@ int ilRewriteForTextureState(ctx, compileOutput, compileRecord, ilSource, scHand
   uint ******operandPtrLocal;
   int *scratchArrayPtr;
   uint ******operandPtrExt;
+  int npotUnit;
+  int npotMask;
   
+  /* OpenGL 2 backport (#9): record, per unit, the NPOT-REPEAT wrap mask this compile bakes in, in the slot
+   * gldValidateTextureUnits compares (key bits 8-9); a later change of that mask marks the program for recompile. */
+  if (ctx != 0) {
+    for (npotUnit = 0; npotUnit < 0x10; npotUnit = npotUnit + 1) {
+      npotMask = gld_npotRepeatMaskForUnit(ctx,npotUnit);
+      if (npotMask != 0) {
+        *(uint *)(((unsigned char *)0x000015d0) + (int)*compileRecord + npotUnit * 4) = (uint)npotMask << 8;
+      }
+    }
+  }
   ilWordCount = 8;
   scratchBuffer = 0;
   do {
@@ -3145,6 +3229,10 @@ setReadCursor:
   case 0x5d:
     readCursor = scanCursor + 2;
     textureInstCount = textureInstCount + 1;
+    /* OpenGL 2 backport (#9): room for the REPEAT wrap sequence ilEmitNpotWrap emits ahead of this fetch. */
+    if (gld_npotRepeatMaskForUnit(ctx,(uint)*(byte *)((int)scanCursor + 1)) != 0) {
+      shadowExtraWords = shadowExtraWords + 0x40;
+    }
     sizeBytes = scanCursor[1];
     scratchWord = *scanCursor;
     if ((((scratchWord & 0xc000000) == 0x4000000) ||

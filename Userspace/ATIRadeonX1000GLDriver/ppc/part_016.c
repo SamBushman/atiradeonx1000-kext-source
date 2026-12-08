@@ -186,7 +186,7 @@ int gld_updateTextureUnitState(ctx, unitMask)
           *(undefined4 *)(((unsigned char *)0x000013f8) + unitWordOffset + streamBase) = 0;
           unitRegBase8 = loopIndex * 8 + streamBase;
           unitHalfOffset = loopIndex * 2 + streamBase;
-          *(uint *)(unitRegBase8 + 0x18ac) = *(uint *)(unitRegBase8 + 0x18ac) & 0xfffffffe;
+          *(uint *)(unitRegBase8 + 0x18ac) = *(uint *)(unitRegBase8 + 0x18ac) & 0xfffffcfe;
           *(ushort *)(unitHalfOffset + 0x187c) = *(ushort *)(unitHalfOffset + 0x187c) & 0x7fff;
           *(byte *)(ctx + 0x260) = *(byte *)(ctx + 0x260) & ~unitBit8;
         }
@@ -219,7 +219,8 @@ int gld_updateTextureUnitState(ctx, unitMask)
           *(uint *)(unitRegBase8Bound + 0x18ac) =
                (texField68 & 1) << 0x14 |
                (texField69 & 7) << 0x15 |
-               (texField6a & 1) << 0x13 | (texField6b & 7) << 4 | *(uint *)(unitRegBase8Bound + 0x18ac) & 0xff07ff8f;
+               (texField6a & 1) << 0x13 | (texField6b & 7) << 4 | *(uint *)(unitRegBase8Bound + 0x18ac) & 0xff07fc8f |
+               (uint)gld_npotRepeatMask(boundTexture) << 8;
           if (*(ushort *)(boundTexture + 0x74) == 0x1902) {
             *(uint *)(ctx + 0x1a48) = *(uint *)(ctx + 0x1a48) | 0x80000000;
           }

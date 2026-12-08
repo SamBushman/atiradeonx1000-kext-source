@@ -1506,6 +1506,7 @@ loopSetLodBiasFromProgram:
                   depthModeKey = depthKeyBase | 0x21;
                 }
               }
+              depthModeKey = depthModeKey | (uint)gld_npotRepeatMaskForUnit(glContext,loopIndex) << 8;
               if (boundProgramTexState == 0) goto loopSetLodBiasFromProgram;
               if ((depthModeKey != *(uint *)(((unsigned char *)0x000015d0) + unitWordOffset + boundProgramTexState)) &&
                  (*(undefined4 *)(((unsigned char *)0x000015cc) + boundProgramTexState) = 1, boundProgramEntry != 0)) {

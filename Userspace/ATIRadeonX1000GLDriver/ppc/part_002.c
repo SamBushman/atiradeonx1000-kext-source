@@ -8951,7 +8951,7 @@ int gld_fillCapsBlock(ctx, stateBlock, pixelFormat)
    * bit 22 only: multiple render targets already work in the driver (Tests/evidence/ogl2_probe_stock_dec07.md).
    * Bit 19 stays clear until non-power-of-two REPEAT/mipmapped textures work (#9); with it set they sample wrongly or
    * are rejected. Deliberate deviation from stock. */
-  stateBlock[0x49] = stateBlock[0x49] | 0xfff7ffff;
+  stateBlock[0x49] = stateBlock[0x49] | 0xffffffff; /* #9: NPOT bit set for the REPEAT-emulation work; see ogl2 NPOT evidence */
   stateBlock[0x4b] = stateBlock[0x4b] | 0xf4fc;
   *(undefined2 *)((int)stateBlock + 0xee) = 0x12;
   stateBlock[0x4a] = stateBlock[0x4a] | 0x447f9e7;
