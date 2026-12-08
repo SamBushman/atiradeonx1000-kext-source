@@ -1953,7 +1953,7 @@ int _gleCheckTexImageArgs(glContext, level, format, type, internalformat, border
   if (subImageArgsCheck == 0) {
     return 0;
   }
-  if ((uint)(internalformat - 0x8c40) < 4) {
+  if ((uint)(internalformat - 0x8c40) < 12) {
     goto checkDepthFormatMatchesFormat;
   }
   if (internalformat < 0x83f4) {
@@ -2925,8 +2925,9 @@ resetLevelsAndNotifyRenderers:
 int _gleReqToBase(internalformat)
   uint internalformat;
 {
-  if (internalformat - 0x8c40 < 4) {
-    return (internalformat < 0x8c42) ? 0x1907 : 0x1908;
+  if (internalformat - 0x8c40 < 12) {
+    /* sRGB family (EXT_texture_sRGB): 2-bit kind per format, 0=RGB 1=RGBA 2=L 3=LA */
+    return (0x1907 + (((0xe4af50 >> ((internalformat - 0x8c40) * 2)) & 3) == 1) + (((0xe4af50 >> ((internalformat - 0x8c40) * 2)) & 3) == 2) * 2 + (((0xe4af50 >> ((internalformat - 0x8c40) * 2)) & 3) == 3) * 3);
   }
   if (internalformat == 0x86f4) {
     return 0x86f4;

@@ -681,8 +681,13 @@ void _gleTexLevelStorage(glContext, internalformat, format, type, storedFormat, 
   undefined2 chosenFormat;
   undefined2 chosenType;
   
-  if (internalformat - 0x8c40 < 4) {
-    internalformat = (internalformat < 0x8c42) ? 0x8051 : 0x8058;
+  if (internalformat - 0x8c40 < 12) {
+    switch ((0xe4af50 >> ((internalformat - 0x8c40) * 2)) & 3) {
+    case 0: internalformat = 0x8051; break;
+    case 1: internalformat = 0x8058; break;
+    case 2: internalformat = 0x8040; break;
+    default: internalformat = 0x8045; break;
+    }
   }
   if ((format == 0x85b9) && (type - 0x85ba < 2)) {
     *storedFormat = 0x85b9;

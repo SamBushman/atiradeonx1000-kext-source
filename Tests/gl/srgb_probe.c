@@ -14,6 +14,10 @@
 #define GL_SRGB8 0x8C41
 #define GL_SRGB_ALPHA 0x8C42
 #define GL_SRGB8_ALPHA8 0x8C43
+#define GL_SLUMINANCE8_ALPHA8 0x8C45
+#define GL_SLUMINANCE8 0x8C47
+#define GL_COMPRESSED_SRGB 0x8C48
+#define GL_COMPRESSED_SRGB_ALPHA 0x8C49
 #endif
 static int bad = 0, total = 0;
 static int lin(int v) { double c = v / 255.0; c = c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); return (int)(c * 255.0 + 0.5); }
@@ -26,6 +30,8 @@ static void quad(void) {
 static void one(const char *name, GLint ifmt, GLenum fmt, int v, int expect, int filter) {
     unsigned char texels[4 * 4 * 4], p[4] = {9,9,9,9}; GLuint t; int i, err;
     for (i = 0; i < 16; i++) { texels[i*4] = texels[i*4+1] = texels[i*4+2] = v; texels[i*4+3] = 255; }
+    if (fmt == GL_LUMINANCE) for (i = 0; i < 16; i++) texels[i] = v;
+    if (fmt == GL_LUMINANCE_ALPHA) for (i = 0; i < 16; i++) { texels[i*2] = v; texels[i*2+1] = 255; }
     if (fmt == GL_RGB) for (i = 0; i < 16; i++) { texels[i*3] = texels[i*3+1] = texels[i*3+2] = v; }
     glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
     while (glGetError() != GL_NO_ERROR) {}
@@ -74,6 +80,10 @@ static void runtests(void) {
     for (i = 0; i < 3; i++) one("SRGB8_ALPHA8-nearest", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]), GL_NEAREST);
     for (i = 0; i < 3; i++) one("SRGB8-nearest", GL_SRGB8, GL_RGB, vals[i], lin(vals[i]), GL_NEAREST);
     for (i = 0; i < 3; i++) one("SRGB8_ALPHA8-linear", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]), GL_LINEAR);
+    for (i = 0; i < 3; i++) one("SLUMINANCE8-nearest", GL_SLUMINANCE8, GL_LUMINANCE, vals[i], lin(vals[i]), GL_NEAREST);
+    for (i = 0; i < 3; i++) one("SLUMINANCE8_ALPHA8-nearest", GL_SLUMINANCE8_ALPHA8, GL_LUMINANCE_ALPHA, vals[i], lin(vals[i]), GL_NEAREST);
+    for (i = 0; i < 3; i++) one("COMPRESSED_SRGB-nearest", GL_COMPRESSED_SRGB, GL_RGB, vals[i], lin(vals[i]), GL_NEAREST);
+    for (i = 0; i < 3; i++) one("COMPRESSED_SRGB_ALPHA-nearest", GL_COMPRESSED_SRGB_ALPHA, GL_RGBA, vals[i], lin(vals[i]), GL_NEAREST);
     for (i = 0; i < 3; i++) shader_check("glsl-SRGB8_ALPHA8", GL_SRGB8_ALPHA8, GL_RGBA, vals[i], lin(vals[i]));
     shader_check("glsl-control-RGBA8", GL_RGBA8, GL_RGBA, 128, 128);
     one("control-RGBA8-after", GL_RGBA8, GL_RGBA, 128, 128, GL_NEAREST);
