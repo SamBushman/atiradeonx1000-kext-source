@@ -2504,7 +2504,6 @@ uint *ilEmitNpotWrap(programRecord, outCursor, coordWord, coordExtra, repeatMask
 
   scratchReg = ilNextCounterValue(programRecord) & 0xffff;
   scratchTok = scratchReg | 0x440000;
-  gld_dbgHex5(1, repeatMask, scratchReg, *coordWord, *coordExtra, programRecord);  /* DBG-REMOVE */
   srcTok = (*coordWord & 0xffff) | (*coordWord & 0x3f0000) | 0x400000;
   modWord = 0x3210;
   if ((*coordWord & 0x400000) != 0) {
@@ -2834,10 +2833,7 @@ int ilRewriteForTextureState(ctx, compileOutput, compileRecord, ilSource, scHand
   if (ctx != 0) {
     for (npotUnit = 0; npotUnit < 0x10; npotUnit = npotUnit + 1) {
       npotMask = gld_npotRepeatMaskForUnit(ctx,npotUnit);
-      gld_dbgHex5(4, npotUnit, npotMask, (int)*compileRecord, (int)compileRecord, ctx);  /* DBG-REMOVE */
-      if (npotMask != 0) {
-        *(uint *)(((unsigned char *)0x000015d0) + (int)*compileRecord + npotUnit * 4) = (uint)npotMask << 8;
-      }
+      *(uint *)(((unsigned char *)0x000015d0) + (int)*compileRecord + npotUnit * 4) = (uint)npotMask << 8;
     }
   }
   ilWordCount = 8;
