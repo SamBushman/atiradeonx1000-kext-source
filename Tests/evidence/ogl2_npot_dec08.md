@@ -22,3 +22,16 @@ Implementation (commits 091b117e and predecessors): mipmapped GL_TEXTURE_2D with
 - the REPEAT shader emulation (`gld_npotRepeatMask`) now also applies to mipmapped textures.
 
 Results (Tests/gl/npot_probe.c, redirect harness, gld_091b117e): L2/L4/L5/L6 explicit per-level colours correct for every level whose draw size has an unambiguous LOD (the remaining mismatches are probe LOD-rounding artefacts: 1-texel-high levels and the L1 POT control also mismatch there); M2-M7 (LINEAR_MIPMAP_LINEAR/NEAREST, GENERATE_MIPMAP, glGenerateMipmapEXT, CLAMP and REPEAT x2, minified) 0 outside tolerance; R1-R5, P1-P4 0 mismatches; renderer stays "ATI Radeon X1900 OpenGL Engine" (no software fallback).
+
+### Upload cost of the NPOT mip path (Tests/gl/npot_upload_bench.c, Dec 8)
+
+Full RGBA8 chain re-specified + one draw per iteration (the driver uploads lazily at the draw), ms per iteration, redirect harness, G5:
+
+| size | generic converter (091b117e) | row-by-row memcpy (1e4192a8) |
+|---|---|---|
+| POT 1024x512 (block-copy path, control) | 49.70 | 49.65 |
+| NPOT 1000x500 | 47.96 | 47.66 |
+| POT 256x128 | 3.28 | 3.16 |
+| NPOT 250x120 | 3.09 | 2.93 |
+
+NPOT uploads cost the same as POT; the row-copy fast path is ~1-5% faster than the generic converter (near the noise level), so the skipped contiguous block copy has no measurable impact. The dominant cost is elsewhere (engine-side image handling in glTexImage2D). The block copy itself cannot be used for NPOT levels: destination rows are padded to the power-of-two stride while source rows are the real width.
