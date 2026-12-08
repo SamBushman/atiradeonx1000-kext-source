@@ -1,0 +1,16 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_82f193f6/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_4aae93f4/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+  compile log: ERROR: 0:1: 'gl_PointCoord' : undeclared identifier 
+ERROR: 0:1: 'constructor' : not enough data provided for construction 
+
+  RESULT gl_PointCoord-110-rejected: OK
+  RESULT pointcoord-left: got 36,124 expect(ref) 36,124 OK
+  RESULT pointcoord-right: got 227,124 expect(ref) 227,124 OK
+  RESULT pointcoord-top: got 131,28 expect(ref) 131,28 OK
+  RESULT pointcoord-bottom: got 131,219 expect(ref) 131,219 OK
+  RESULT pointcoord-varies-across-sprite: OK
+SUMMARY pointcoord_probe: 7 checks, 0 wrong
