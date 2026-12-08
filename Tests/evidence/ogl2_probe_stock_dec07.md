@@ -66,3 +66,26 @@ Images (all via the redirect harness, nothing installed, panic.log unchanged at 
 Stock defect found and fixed in the corpus: `_glDrawBuffersARB_Exec` tests `max <= count` after incrementing the colour-attachment count (stock instructions 0x634b4 `addi`, 0x634b8 `lwz 0x14`, 0x634bc `cmplw`, 0x634c0 `bge`), so the 4th attachment is rejected while `GL_MAX_DRAW_BUFFERS` reports 4. `part_014.c` now tests `max < count`. This is a deliberate deviation from stock and is recorded in `Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md`. Not run: a fnfuzz pass of this function against the new image (it will show the intended DIFF for exactly-`max`-attachment inputs), so no other behaviour change of the function is proven beyond the probe and the GL suite.
 
 Not tested: draw buffers with the fixed-function pipeline or with blending/alpha per target; the 'BACK+FRONT on the default framebuffer' case returned no error (I did not establish what the spec requires there); games or the soak against these images; install on the G5.
+
+## #9 NPOT: root-cause work, Dec 7 2026 (later)
+Images (redirect harness, nothing installed, panic.log unchanged at 243419): `c485a339` = NPOT + draw-buffers bits set, GLDriver otherwise as the corpus; `exp1` = c485a339 plus a scratch patch that forces the NPOT flag at `gldTextureMakeResident` (`texture+0x44`, part_005.c `loopStoreTexture`) to 0. The exp1 patch was never committed and was reverted from the working tree. Outputs: `dec07_ogl2_probe/npot/`.
+
+| case (NPOT 100x60 unless noted) | c485a339 (flag intact) | exp1 (flag forced 0) |
+|---|---|---|
+| NEAREST/LINEAR + CLAMP_TO_EDGE | exact | not re-run |
+| POT control REPEAT / MIRRORED_REPEAT, texcoord 0..2 | 0/225 mismatch | 0/225 |
+| NPOT REPEAT, texcoord 0..2 | 105/105 mismatch | 105/105 mismatch |
+| NPOT MIRRORED_REPEAT, texcoord 0..2 | 105/105 mismatch (+ GL_INVALID_VALUE at glTexImage2D) | 105/105 mismatch |
+| explicit mip levels (level k = colour k), NEAREST_MIPMAP_NEAREST + CLAMP | all 6 levels correct | level 0 correct, levels 1-5 wrong (grey garbage) |
+| GENERATE_MIPMAP_SGIS, red/blue halves, levels 0-4 | all correct | level 0 correct, levels 1-4 wrong |
+| glGenerateMipmapEXT, same texture | err 0x0501 + white (wrong) in this run; error-free and not sampled in an earlier run | level 0 correct, levels 1-4 wrong |
+| POT control: mip levels, generated mipmaps | correct | correct |
+
+What the data supports:
+1. NPOT with REPEAT / MIRRORED_REPEAT does not work on this driver even when the driver's own restriction flag is lifted (exp1 still 105/105 wrong). So removing the flag is not a fix.
+2. The flag matters for something else: with it forced to 0, NPOT mipmapped textures break from level 1 up, so the flagged path is what currently makes NPOT mipmaps work. My earlier static reading ("flagged = not made resident, only wrap modes are flagged") was incomplete and is withdrawn. What flagged textures do after `gldTextureMakeResident` returns 0 was not traced.
+3. Hardware documentation (R3xx 3D register reference, `TX:TX_FORMAT0` TXWIDTH/TXHEIGHT, `~/Documents/AMD Docs/R3xx_3D_Registers.pdf`): "When wrapping or mirroring, must be a power of 2. When mipmapping, must be a power of 2 or padded to a power of 2 in memory." This is the R3xx generation; I found no R5xx 3D register reference in the docs folder, so whether the X1900 (R580) is less restricted is not established.
+4. Sampled REPEAT data (`repeat_dump`, texcoord 0..1, c485a339) reads texel x = 3,0,2,3,33,34,35,65,66,67,97 where 3,12,22,31,41,50,59,69,78,87,97 is expected: a staircase in steps of about 32. This looks like a row pitch mismatch (data packed at 100 texels read as if padded to 128) but that is an inference, not established.
+5. Unexplained and state-dependent: GL_INVALID_VALUE (0x0501) appears on the glTexImage2D / glGenerateMipmapEXT that follows a draw with an NPOT REPEAT/MIRRORED texture (seen 6 times across runs; never seen when no such draw preceded). It also appeared once on glGenerateMipmapEXT in a run where the previous draws were mip tests; cause not established.
+
+Conclusion for #9: the bit alone gives correct NPOT for clamp-wrapped 2D textures (with or without mipmaps, explicit or SGIS-generated). REPEAT/MIRRORED_REPEAT on NPOT needs real work: the hardware documentation says wrapping needs power-of-two sizes, so the fix is most likely coordinate emulation (fract in the generated fragment program) or a pitch/padding fix, to be designed. glGenerateMipmapEXT on NPOT and the stray GL_INVALID_VALUE need their own investigation. Until then bit 19 stays clear in the corpus.

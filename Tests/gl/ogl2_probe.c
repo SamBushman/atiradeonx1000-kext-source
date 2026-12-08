@@ -219,6 +219,117 @@ static void mrt4(void) {
       glDrawBuffersARB(1, &one); err("restore GL_BACK"); }
     { GLenum two[2] = { GL_BACK, GL_FRONT }; glGetError(); glDrawBuffersARB(2, two); printf("  glDrawBuffersARB(2,{BACK,FRONT}) on default fb: error 0x%04x\n", glGetError()); }
 }
+static GLuint mkpat(int w, int h) {
+    GLuint t; unsigned char *d = malloc(w * h * 4); int x, y;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { unsigned char *q = d + 4 * (y * w + x); q[0] = x * 2; q[1] = y * 4; q[2] = 128; q[3] = 255; }
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t); free(d); return t;
+}
+static void draw_win(GLenum wrap_unused, float reps) {
+    glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0); glViewport(0, 0, 128, 128);
+    glClearColor(1,1,0,1); glClear(GL_COLOR_BUFFER_BIT);
+    glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE); glColor4f(1,1,1,1);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(reps,0); glVertex2f(1,-1);
+    glTexCoord2f(reps,reps); glVertex2f(1,1); glTexCoord2f(0,reps); glVertex2f(-1,1);
+    glEnd(); glDisable(GL_TEXTURE_2D); glFinish(); glReadBuffer(GL_BACK);
+}
+static void mip_variant(const char *name, int w, int h, GLenum minf, int genmip, int level1, int genext) {
+    GLuint t; unsigned char *d = calloc(w * h * 4, 1); GLenum e;
+    printf("[H] %s (%dx%d)\n", name, w, h);
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, minf); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    if (genmip) glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
+    glGetError(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+    e = glGetError(); printf("  level 0 glTexImage2D: err 0x%04x\n", e);
+    if (level1) { glTexImage2D(GL_TEXTURE_2D, 1, GL_RGBA8, w / 2, h / 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, d); e = glGetError(); printf("  level 1 glTexImage2D %dx%d: err 0x%04x\n", w / 2, h / 2, e); }
+    if (genext) { glGenerateMipmapEXT(GL_TEXTURE_2D); e = glGetError(); printf("  glGenerateMipmapEXT: err 0x%04x\n", e); }
+    free(d);
+}
+static void repeat_dump(float reps) {
+    GLuint t; int w = 100, h = 60, x, y; unsigned char *d = malloc(w * h * 4), *win = malloc(128 * 128 * 4);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { unsigned char *q = d + 4 * (y * w + x); q[0] = x * 2; q[1] = y * 4; q[2] = 128; q[3] = 255; }
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+    printf("[I] REPEAT dump 100x60 texcoord 0..%g, row y=64: texel x (R/2) at window x=4..124 step 12; then column x=64: texel y (G/4) at y=4..124 step 12\n", reps);
+    draw_win(GL_REPEAT, reps); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, win);
+    printf("  texel x:"); for (x = 4; x < 128; x += 12) { float u = (x + 0.5f) / 128.0f * reps; u -= (float)(int)u; printf(" %3d(exp %2d)", win[4*(64*128+x)] / 2, (int)(u * w)); }
+    printf("\n  texel y:"); for (y = 4; y < 128; y += 12) { float v = (y + 0.5f) / 128.0f * reps; v -= (float)(int)v; printf(" %3d(exp %2d)", win[4*(y*128+64)+1] / 4, (int)(v * h)); }
+    printf("\n"); free(d); free(win);
+}
+static void mip_level_test(const char *name, int w, int h) {
+    static const unsigned char col[8][3] = { {255,0,0},{0,255,0},{0,0,255},{255,255,0},{0,255,255},{255,0,255},{255,255,255},{128,128,128} };
+    GLuint t; int lvl = 0, lw = w, lh = h, k; unsigned char *d = malloc(w * h * 4); GLenum e;
+    printf("[J] mip levels %s %dx%d: level k coloured col[k]; draw at a size that selects level k (NEAREST_MIPMAP_NEAREST)\n", name, w, h);
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glGetError();
+    for (;;) {
+        int i; for (i = 0; i < lw * lh; i++) { d[4*i] = col[lvl][0]; d[4*i+1] = col[lvl][1]; d[4*i+2] = col[lvl][2]; d[4*i+3] = 255; }
+        glTexImage2D(GL_TEXTURE_2D, lvl, GL_RGBA8, lw, lh, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+        if ((e = glGetError()) != 0) printf("  level %d (%dx%d) glTexImage2D err 0x%04x\n", lvl, lw, lh, e);
+        if (lw == 1 && lh == 1) break;
+        lw = lw > 1 ? lw / 2 : 1; lh = lh > 1 ? lh / 2 : 1; lvl++;
+    }
+    for (k = 0; k <= 5 && k <= lvl; k++) {
+        int S = w >> k; unsigned char p[4] = {9,9,9,9}; if (S < 1) S = 1;
+        glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0); glViewport(0, 0, S, S); glScissor(0, 0, 128, 128);
+        glClearColor(0.5f,0.5f,0.5f,1); glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE); glColor4f(1,1,1,1);
+        glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1); glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd();
+        glDisable(GL_TEXTURE_2D); glFinish(); glReadBuffer(GL_BACK); glReadPixels(S / 2, S / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, p);
+        printf("  draw %3dx%-3d expect level %d = %3d,%3d,%3d  got %3u,%3u,%3u %s\n", S, S, k, col[k][0], col[k][1], col[k][2], p[0], p[1], p[2],
+               (p[0] == col[k][0] && p[1] == col[k][1] && p[2] == col[k][2]) ? "OK" : "WRONG");
+    }
+    free(d);
+}
+static void wrap_check(const char *name, GLenum wrap, float reps, int w, int h) {
+    GLuint t; unsigned char *d = malloc(w * h * 4), *win = malloc(128 * 128 * 4); int x, y, bad = 0, n = 0, shown = 0;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { unsigned char *q = d + 4 * (y * w + x); q[0] = x * 2; q[1] = y * 4; q[2] = 128; q[3] = 255; }
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, wrap); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, wrap);
+    glGetError(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+    printf("[K] wrap check %s %dx%d texcoord 0..%g: glTexImage2D err 0x%04x\n", name, w, h, reps, glGetError());
+    draw_win(wrap, reps); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, 128, 128, GL_RGBA, GL_UNSIGNED_BYTE, win);
+    for (y = 4; y < 124; y += 8) for (x = 4; x < 124; x += 8) {
+        float u = (x + 0.5f) / 128.0f * reps, v = (y + 0.5f) / 128.0f * reps; int tx, ty; unsigned char *g = win + 4 * (y * 128 + x);
+        if (wrap == GL_MIRRORED_REPEAT) { int iu = (int)u, iv = (int)v; u -= iu; v -= iv; if (iu & 1) u = 1.0f - u; if (iv & 1) v = 1.0f - v; }
+        else { u -= (float)(int)u; v -= (float)(int)v; }
+        tx = (int)(u * w); ty = (int)(v * h); if (tx >= w) tx = w - 1; if (ty >= h) ty = h - 1; n++;
+        /* skip points within one texel of a wrap/mirror seam: nearest rounding differs there */
+        { float fu = u * w - tx, fv = v * h - ty; if (fu < 0.1f || fu > 0.9f || fv < 0.1f || fv > 0.9f) { n--; continue; } }
+        if (g[0] != (unsigned char)(tx * 2) || g[1] != (unsigned char)(ty * 4)) { bad++; if (shown++ < 3) printf("    MISMATCH win(%d,%d) got %u,%u expect %u,%u\n", x, y, g[0], g[1], tx*2, ty*4); }
+    }
+    printf("  %d of %d checked sample points mismatch\n", bad, n); free(d); free(win);
+}
+static void gen_mip_test(const char *name, int w, int h, int via_ext) {
+    GLuint t; unsigned char *d = malloc(w * h * 4); int x, y, k; GLenum e;
+    printf("[L] generated mipmaps %s %dx%d (%s): left half red, right half blue; sample level k at a size that selects it\n", name, w, h, via_ext ? "glGenerateMipmapEXT" : "GENERATE_MIPMAP_SGIS");
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { unsigned char *q = d + 4 * (y * w + x); int r = x < w / 2; q[0] = r ? 255 : 0; q[1] = 0; q[2] = r ? 0 : 255; q[3] = 255; }
+    glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    if (!via_ext) glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
+    glGetError(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, d);
+    if (via_ext) glGenerateMipmapEXT(GL_TEXTURE_2D);
+    e = glGetError(); printf("  upload+generate err 0x%04x\n", e);
+    for (k = 0; k <= 4; k++) {
+        int S = w >> k; unsigned char L[4] = {9,9,9,9}, R[4] = {9,9,9,9}; if (S < 2) S = 2;
+        glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0); glViewport(0, 0, S, S);
+        glClearColor(0.5f,0.5f,0.5f,1); glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE); glColor4f(1,1,1,1);
+        glBegin(GL_QUADS); glTexCoord2f(0,0); glVertex2f(-1,-1); glTexCoord2f(1,0); glVertex2f(1,-1); glTexCoord2f(1,1); glVertex2f(1,1); glTexCoord2f(0,1); glVertex2f(-1,1); glEnd();
+        glDisable(GL_TEXTURE_2D); glFinish(); glReadBuffer(GL_BACK);
+        glReadPixels(S / 4, S / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, L); glReadPixels(S - 1 - S / 4, S / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, R);
+        printf("  draw %3dx%-3d left px %3u,%3u,%3u (expect 255,0,0)  right px %3u,%3u,%3u (expect 0,0,255) %s\n", S, S, L[0], L[1], L[2], R[0], R[1], R[2],
+               (L[0] == 255 && L[1] == 0 && L[2] == 0 && R[0] == 0 && R[1] == 0 && R[2] == 255) ? "OK" : "WRONG");
+    }
+    free(d);
+}
 static void runtests(void) {
     const char *ext; static int ran = 0;
     if (ran++) return;
@@ -262,6 +373,21 @@ static void runtests(void) {
     npot_pattern("E2 NPOT 100x60 NEAREST/REPEAT", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_REPEAT, 2.0f);
     npot_pattern("E3 NPOT 101x61 NEAREST/CLAMP (after a REPEAT texture)", GL_TEXTURE_2D, 101, 61, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
     npot_pattern("E4 NPOT 100x60 NEAREST/CLAMP (after a REPEAT texture)", GL_TEXTURE_2D, 100, 60, GL_NEAREST, GL_CLAMP_TO_EDGE, 1.0f);
+    mip_variant("POT control 128x64 LINEAR_MIPMAP_LINEAR + GENERATE_MIPMAP", 128, 64, GL_LINEAR_MIPMAP_LINEAR, 1, 0, 0);
+    mip_variant("NPOT 100x60 NEAREST + GENERATE_MIPMAP", 100, 60, GL_NEAREST, 1, 0, 0);
+    mip_variant("NPOT 100x60 LINEAR_MIPMAP_LINEAR, level 0 only, no generation", 100, 60, GL_LINEAR_MIPMAP_LINEAR, 0, 0, 0);
+    mip_variant("NPOT 100x60 level 0 then explicit level 1 (50x30)", 100, 60, GL_NEAREST, 0, 1, 0);
+    mip_variant("NPOT 100x60 NEAREST, then glGenerateMipmapEXT", 100, 60, GL_NEAREST, 0, 0, 1);
+    mip_variant("NPOT 100x60 LINEAR_MIPMAP_LINEAR + GENERATE_MIPMAP (the failing case)", 100, 60, GL_LINEAR_MIPMAP_LINEAR, 1, 0, 0);
+    repeat_dump(1.0f); repeat_dump(2.0f);
+    wrap_check("POT control 64x64 REPEAT", GL_REPEAT, 2.0f, 64, 64);
+    wrap_check("POT control 64x64 MIRRORED_REPEAT", GL_MIRRORED_REPEAT, 2.0f, 64, 64);
+    wrap_check("NPOT 100x60 REPEAT", GL_REPEAT, 2.0f, 100, 60);
+    wrap_check("NPOT 100x60 MIRRORED_REPEAT", GL_MIRRORED_REPEAT, 2.0f, 100, 60);
+    mip_level_test("POT control", 128, 64);
+    mip_level_test("NPOT", 100, 60);
+    gen_mip_test("POT control", 128, 64, 0); gen_mip_test("POT control", 128, 64, 1);
+    gen_mip_test("NPOT", 100, 60, 0); gen_mip_test("NPOT", 100, 60, 1);
     printf("DONE\n"); fflush(stdout);
     exit(0);
 }
