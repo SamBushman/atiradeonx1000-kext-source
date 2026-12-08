@@ -2018,9 +2018,6 @@ int gld_npotRepeatMask(texture)
   if ((*(byte *)(texImages + 1) & 0xf) != 3) {
     return 0;
   }
-  if ((ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2) {
-    return 0;
-  }
   levelRecord = *(short *)(texImages + 0x3c) * 0x18 + texImages;
   borderWidth = (uint)*(byte *)(levelRecord + 0xaa);
   levelWidth = (uint)*(ushort *)(levelRecord + 0xa4) + borderWidth * -2;
@@ -2883,6 +2880,440 @@ storeTexture:
   return 1;
 }
 
+/* OpenGL 2 backport (#9): upload of a non-power-of-two GL_TEXTURE_2D with a mipmap chain. Derived from
+ * gld_uploadTextureLevel (which only handles the base level). Mesa's r300 driver lays NPOT mip chains out
+ * with a per-level pitch (width aligned to 32 bytes) and each level's height padded to a power of two
+ * (r300_texture_desc.c). Experiment layout modes via getenv NPOT_MODE: char0 A=stride0 align32(w*bpp)
+ * B=pow2(w)*bpp; char1 X=stride_k align32(w_k*bpp) Y=max(32,stride0>>k); char2 0=rows pow2(h_k) 1=h_k
+ * 2=max(1,pow2(h0)>>k). */
+int gld_uploadNpotMips(ctxSaved, texture)
+  int ctxSaved;
+  int *texture;
+{
+  int gld_ensureTextureBackingSized2Result;
+  uint loopIndex;
+  bool fitsSizeLimit;
+  byte baseLevelByte;
+  ushort dirtyLevelMask;
+  uint scratchUint4;
+  uint scratchUint5;
+  uint alignedRowBytes;
+  int scratchInt7;
+  uint scratchUint8;
+  int scratchInt9;
+  uint oldSamplerWord31c;
+  int scratchInt11;
+  undefined4 *packetEndB;
+  undefined4 *packetEndC;
+  uint scratchUint14;
+  undefined1 *convertBlockPtr;
+  undefined1 *outputBlockPtr;
+  uint scratchUint17;
+  uint scratchUint18;
+  undefined4 staleArgR10;
+  int *packetEndA;
+  uint levelNumber;
+  uint tileModeFlag;
+  uint scratchUint23;
+  uint levelHeight;
+  uint levelWidth;
+  int scratchInt26;
+  int *backing;
+  int *uploadPtr;
+  undefined *formatEntry;
+  int levelRecord;
+  uint texelShift;
+  uint formatClass;
+  int hwFormatCode;
+  int bytesPerTexel;
+  undefined1 lookupOutScratch [4];
+  int descSrc;
+  int descSrcPitch;
+  undefined1 convertOutA [4];
+  undefined1 convertOutB [4];
+  int *descDst;
+  uint descDstPitch;
+  undefined4 descZeroC0;
+  uint descWidth;
+  uint descHeight;
+  undefined4 descZeroB0;
+  undefined4 descZeroAC;
+  uint packedFormatFlag;
+  int tileBitsZero;
+  int *cacheFlushStart;
+  int *formatLookupBlockPtr;
+  int scratchInt9_levels_base;
+  uint npotOffsets[16];
+  uint npotStrides[16];
+  int npotLast;
+  int npotLevel;
+  uint npotTotal;
+  uint npotStride0;
+  uint npotK;
+  uint npotP2W;
+  uint npotP2H;
+  uint npotRows;
+  uint npotStrideK;
+  char *npotModeStr;
+  int npotModeA;
+  int npotModeX;
+  int npotModeR;
+  int npotBase;
+  char *npotDst;
+  char *npotSrc;
+  uint npotRow;
+  uint npotW;
+  uint npotH;
+  int npotRec;
+  int npotBorder;
+  int npotUnit;
+  uint npotSrcPitch;
+  
+  scratchInt9 = texture[0xc];
+  scratchInt7 = (uint)*(byte *)(texture + 0xe) * 0x24;
+  baseLevelByte = *(byte *)(scratchInt9 + 0x5e);
+  levelNumber = (uint)baseLevelByte;
+  dirtyLevelMask = *(ushort *)(scratchInt9 + 0x7c);
+  formatLookupBlockPtr = &descSrc;
+  scratchInt9_levels_base = scratchInt9 + 0xa0;
+  levelRecord = scratchInt9 + 0xa0 + levelNumber * 0x18;
+  scratchUint23 = (uint)((*(uint *)(&textureFormatTable_field14_001d9f48 + scratchInt7) & 7) == 4);
+  scratchInt9 = gldPixelUnitBytes((uint)*(ushort *)(levelRecord + 0x10),(uint)*(ushort *)(levelRecord + 0x12));
+  outputBlockPtr = lookupOutScratch;
+  scratchInt26 = scratchInt9 * (uint)*(ushort *)(levelRecord + 0xc);
+  tileModeFlag = scratchUint23 ^ 1;
+  scratchInt9 = (uint)*(byte *)(levelRecord + 10) * (scratchInt9 + scratchInt26) + *(int *)(levelRecord + 0x14);
+  ((int (*)())gldTextureFormatLookup)((uint)*(byte *)(texture + 0xe),texture,formatLookupBlockPtr,&texelShift,outputBlockPtr,outputBlockPtr,&bytesPerTexel,
+               &formatClass,&hwFormatCode);
+  levelWidth = (uint)*(ushort *)(levelRecord + 4) + (uint)*(byte *)(levelRecord + 10) * -2;
+  if ((int)levelWidth < 1) {
+    levelWidth = 1;
+  }
+  levelHeight = (uint)*(ushort *)(levelRecord + 6) + (uint)*(byte *)(levelRecord + 10) * -2;
+  if ((int)levelHeight < 1) {
+    levelHeight = 1;
+  }
+  descZeroC0 = 0;
+  if (scratchUint23 == 0) {
+    scratchUint17 = *(uint *)(&textureFormatTable_field18_001d9f4c + scratchInt7) >> 0x1c & 3;
+    if (scratchUint17 == 0) {
+      tileBitsZero = 1;
+      scratchUint18 = 0;
+    }
+    else {
+      tileBitsZero = 0;
+      scratchUint18 = scratchUint17;
+    }
+  }
+  else {
+    scratchUint17 = 0;
+    tileBitsZero = 0;
+    scratchUint18 = 0;
+  }
+  if (((scratchUint23 != 0) || ((*(uint *)(&textureFormatTable_field18_001d9f4c + scratchInt7) & 0x30000000) != 0x20000000)) ||
+     (packedFormatFlag = 1, (*(uint *)(&textureFormatTable_field14_001d9f48 + scratchInt7) & 7) != 1)) {
+    packedFormatFlag = 0;
+  }
+  scratchUint18 = 8 << scratchUint18;
+  scratchUint23 = (0x20 >> (texelShift + scratchUint17 & 0x3f)) * 8;
+  if ((levelWidth <= scratchUint23) || (scratchUint17 = 1, levelHeight <= scratchUint18)) {
+    scratchUint17 = 0;
+  }
+  alignedRowBytes = (levelWidth << (texelShift & 0x3f)) + 0x1f & 0xffffffe0;
+  scratchInt7 = alignedRowBytes * levelHeight;
+  scratchUint17 = 0;
+  npotBase = (int)baseLevelByte;
+  npotLast = (int)*(byte *)(texture[0xc] + 0x5f);
+  if (npotLast < npotBase) {
+    npotLast = npotBase;
+  }
+  if (npotLast - npotBase > 11) {
+    npotLast = npotBase + 11;
+  }
+  npotModeA = 0;
+  npotModeX = 0;
+  npotModeR = 0;
+  npotModeStr = (char *)_getenv("NPOT_MODE");
+  if (npotModeStr != 0) {
+    npotModeA = npotModeStr[0] == 'B';
+    if (npotModeStr[0] != 0) {
+      npotModeX = npotModeStr[1] == 'Y';
+      if (npotModeStr[1] != 0) {
+        npotModeR = npotModeStr[2] - '0';
+      }
+    }
+  }
+  npotP2W = 1;
+  while (npotP2W < levelWidth) {
+    npotP2W = npotP2W << 1;
+  }
+  npotP2H = 1;
+  while (npotP2H < levelHeight) {
+    npotP2H = npotP2H << 1;
+  }
+  npotStride0 = levelWidth << (texelShift & 0x3f);
+  if (npotModeA != 0) {
+    npotStride0 = npotP2W << (texelShift & 0x3f);
+  }
+  npotStride0 = (npotStride0 + 0x1f) & 0xffffffe0;
+  npotTotal = 0;
+  for (npotLevel = npotBase; npotLevel <= npotLast; npotLevel++) {
+    npotK = (uint)(npotLevel - npotBase);
+    npotW = levelWidth >> npotK;
+    if ((int)npotW < 1) {
+      npotW = 1;
+    }
+    npotH = levelHeight >> npotK;
+    if ((int)npotH < 1) {
+      npotH = 1;
+    }
+    if (npotModeX != 0) {
+      npotStrideK = npotStride0 >> npotK;
+      if (npotStrideK < 0x20) {
+        npotStrideK = 0x20;
+      }
+    }
+    else {
+      npotStrideK = ((npotW << (texelShift & 0x3f)) + 0x1f) & 0xffffffe0;
+    }
+    if (npotModeR == 1) {
+      npotRows = npotH;
+    }
+    else if (npotModeR == 2) {
+      npotRows = npotP2H >> npotK;
+      if ((int)npotRows < 1) {
+        npotRows = 1;
+      }
+    }
+    else {
+      npotRows = 1;
+      while (npotRows < npotH) {
+        npotRows = npotRows << 1;
+      }
+    }
+    npotOffsets[npotLevel - npotBase] = npotTotal;
+    npotStrides[npotLevel - npotBase] = npotStrideK;
+    npotTotal = npotTotal + npotStrideK * npotRows;
+  }
+  npotTotal = (npotTotal + 0x1f) & 0xffffffe0;
+  alignedRowBytes = npotStride0;
+  scratchInt7 = npotTotal;
+  if (scratchUint17 == 0) {
+    tileModeFlag = 0;
+    scratchInt11 = scratchInt7;
+    scratchUint23 = alignedRowBytes;
+  }
+  else {
+    scratchUint23 = scratchUint23 * (((scratchUint23 + levelWidth) - 1) / scratchUint23) << (texelShift & 0x3f);
+    scratchInt11 = scratchUint18 * (((scratchUint18 + levelHeight) - 1) / scratchUint18) * scratchUint23;
+  }
+  *(short *)((int)texture + 0x3e) = (short)(scratchUint23 >> (texelShift & 0x3f));
+  scratchUint18 = texelShift;
+  gld_ensureTextureBackingSized2Result = gld_ensureTextureBackingSized2(ctxSaved,texture,scratchInt7 + 0x3a0,scratchInt11);
+  staleArgR10 = 0;
+  if (gld_ensureTextureBackingSized2Result == 0) {
+    return 0;
+  }
+  scratchInt11 = texture[0xd];
+  *(byte *)(scratchInt11 + 0x15) = (byte)(scratchUint17 << 2) | (byte)((tileModeFlag << (packedFormatFlag & 0x3f)) << 3) & 0x18
+  ;
+  backing = (int *)*texture;
+  if ((dirtyLevelMask & 1) != 0) {
+    convertBlockPtr = convertOutB;
+    _glgConvertType((uint)*(ushort *)(levelRecord + 0x10),(uint)*(ushort *)(levelRecord + 0x12),convertOutA,
+                    convertBlockPtr,outputBlockPtr,scratchUint18,scratchInt11,0);
+    descZeroAC = 0;
+    descZeroB0 = 0;
+    scratchUint14 = (uint)*(byte *)(texture + 0xe);
+    for (npotLevel = npotBase; npotLevel <= npotLast; npotLevel++) {
+      npotRec = scratchInt9_levels_base + npotLevel * 0x18;
+      npotBorder = (int)*(byte *)(npotRec + 10);
+      if (*(int *)(npotRec + 0x14) == 0) {
+        continue;
+      }
+      npotW = (uint)*(ushort *)(npotRec + 4) + npotBorder * -2;
+      if ((int)npotW < 1) {
+        npotW = 1;
+      }
+      npotH = (uint)*(ushort *)(npotRec + 6) + npotBorder * -2;
+      if ((int)npotH < 1) {
+        npotH = 1;
+      }
+      scratchInt26 = gldPixelUnitBytes((uint)*(ushort *)(npotRec + 0x10),(uint)*(ushort *)(npotRec + 0x12));
+      npotSrcPitch = scratchInt26 * (uint)*(ushort *)(npotRec + 0xc);
+      npotSrc = (char *)(npotBorder * (scratchInt26 + npotSrcPitch) + *(int *)(npotRec + 0x14));
+      npotDst = (char *)backing + 0xda0 + npotOffsets[npotLevel - npotBase];
+      descSrc = (int)npotSrc;
+      descSrcPitch = npotSrcPitch;
+      descDst = (int *)npotDst;
+      descDstPitch = npotStrides[npotLevel - npotBase];
+      descWidth = npotW;
+      descHeight = npotH;
+      scratchInt26 = ((int (*)())gldTextureFormatCodeMatchesType)((uint)*(ushort *)(npotRec + 0x10),(uint)*(ushort *)(npotRec + 0x12),scratchUint14);
+      if (scratchInt26 == 0) {
+        _glgProcessPixels(0,formatLookupBlockPtr,scratchUint14,convertBlockPtr,outputBlockPtr,scratchUint18,scratchInt11,staleArgR10);
+      }
+      else {
+        for (npotRow = 0; npotRow < npotH; npotRow++) {
+          _memcpy(npotDst,npotSrc,bytesPerTexel * npotW);
+          npotDst = npotDst + npotStrides[npotLevel - npotBase];
+          npotSrc = npotSrc + npotSrcPitch;
+        }
+      }
+    }
+    if ((*(uint *)(ctxSaved + 0x24) & 0x82) != 0) {
+      gldFlushDataCacheRange(ctxSaved,(char *)backing + 0xda0,scratchInt7);
+    }
+  }
+  if ((*(byte *)((int)texture + 0x39) & 3) == 0) goto storeTexture;
+  if ((formatClass < 3) || ((scratchInt7 = 1, 4 < formatClass && (scratchInt7 = 2, formatClass != 6)))) {
+    scratchInt7 = 0;
+  }
+  uploadPtr = backing + 0x280;
+  *(byte *)(texture[0xd] + 0x17) = baseLevelByte;
+  fitsSizeLimit = (int)(levelWidth << (texelShift & 0x3f)) >> scratchInt7 < 0x2000;
+  *(undefined1 *)(texture[0xd] + 0x34) = 1;
+  *(undefined1 *)(texture[0xd] + 0x35) = 1;
+  *(uint *)(*texture + 0x20) = (uint)fitsSizeLimit << 0x1f | *(uint *)(*texture + 0x20) & 0x7fffffff;
+  *(uint *)(*texture + 0x20) = *(uint *)(*texture + 0x20) | 0x40000000;
+  backing[1] = 0x20;
+  backing[2] = 0;
+  *backing = 0;
+  scratchUint18 = backing[8];
+  backing[8] = scratchUint18 & 0xefffffff;
+  *(char *)((int)backing + 0x1a) = (char)texelShift;
+  *(undefined2 *)(backing + 6) = 1;
+  *(short *)(backing + 5) = (short)levelWidth;
+  *(short *)((int)backing + 0x16) = (short)levelHeight;
+  backing[8] = scratchUint18 & 0xcfffffff;
+  backing[3] = scratchUint23;
+  backing[4] = alignedRowBytes;
+  *(char *)((int)backing + 0x1b) = (char)hwFormatCode;
+  scratchInt9 = (uint)*(byte *)(texture + 0xe) * 0x24;
+  formatEntry = &textureFormatTable_001d9f34 + scratchInt9;
+  if ((*(uint *)(&textureFormatTable_field18_001d9f4c + scratchInt9) & 0x10000) == 0) {
+    if ((*(uint *)(&textureFormatTable_field14_001d9f48 + scratchInt9) & 8) == 0) {
+      scratchUint18 = *(uint *)(&textureFormatTable_field14_001d9f48 + scratchInt9) & 7;
+      if (scratchUint18 == 1) {
+        formatEntry = &textureFormatEntry6_001da00c;
+      }
+      else if (scratchUint18 < 2) {
+        if (scratchUint18 == 0) {
+          formatEntry = &textureFormatEntry3_001d9fa0;
+        }
+        else {
+loopSetFormatEntry:
+          formatEntry = &textureFormatEntry18_001da1bc;
+        }
+      }
+      else {
+        if (scratchUint18 == 2) goto setFormatEntry;
+        if (scratchUint18 != 3) goto loopSetFormatEntry;
+        formatEntry = &textureFormatEntry30_001da36c;
+      }
+    }
+    else {
+setFormatEntry:
+      formatEntry = &textureFormatEntry8_001da054;
+    }
+  }
+  _memcpy(backing + 0x2a0,ptrTo_textureStateBlockTemplate_001e899c,0x23c);
+  scratchUint8 = backing[0x306];
+  oldSamplerWord31c = backing[0x31c];
+  backing[0x2ab] = 0;
+  scratchUint18 = *(uint *)(formatEntry + 0x18) >> 5 & 0x1f;
+  backing[0x306] = scratchUint18 | scratchUint8 & 0xffffffe0;
+  scratchUint14 = (*(uint *)(formatEntry + 0x18) & 0x18) << 5;
+  backing[0x306] = scratchUint14 | scratchUint18 | scratchUint8 & 0xfffffce0;
+  scratchUint4 = (*(uint *)(formatEntry + 0x18) & 6) << 9;
+  backing[0x306] = scratchUint4 | scratchUint14 | scratchUint18 | scratchUint8 & 0xfffff0e0;
+  scratchUint5 = *(uint *)(formatEntry + 0x1c) >> 0x12 & 0x3000;
+  backing[0x306] = scratchUint5 | scratchUint4 | scratchUint14 | scratchUint18 | scratchUint8 & 0xffffc0e0;
+  backing[0x306] =
+       *(uint *)(formatEntry + 0x1c) >> 0xe & 0xc000 |
+       scratchUint5 | scratchUint4 | scratchUint14 | scratchUint18 | scratchUint8 & 0xfff000e0;
+  scratchUint18 = *(uint *)(formatEntry + 0x1c) >> 7 & 0x1f;
+  backing[0x31c] = scratchUint18 | oldSamplerWord31c & 0xfffffe00;
+  scratchUint14 = (*(uint *)(formatEntry + 0x1c) & 0x70) << 5;
+  backing[0x31c] = scratchUint14 | scratchUint18 | oldSamplerWord31c & 0xfffff000;
+  scratchUint4 = (*(uint *)(formatEntry + 0x1c) & 0xe) << 0xb;
+  backing[0x31c] = scratchUint4 | scratchUint14 | scratchUint18 | oldSamplerWord31c & 0xffff8000;
+  scratchUint5 = *(uint *)(formatEntry + 0x20) >> 0xe & 0x38000;
+  backing[0x31c] = scratchUint5 | scratchUint4 | scratchUint14 | scratchUint18 | oldSamplerWord31c & 0xfffc0000;
+  scratchUint8 = *(uint *)(formatEntry + 0x20) >> 8 & 0x1c0000;
+  backing[0x31c] = scratchUint8 | scratchUint5 | scratchUint4 | scratchUint14 | scratchUint18 | oldSamplerWord31c & 0xffc00000;
+  backing[0x31c] =
+       (*(uint *)(formatEntry + 0x20) >> 0x19 & 1) << 0x16 |
+       scratchUint8 | scratchUint5 | scratchUint4 | scratchUint14 | scratchUint18 | oldSamplerWord31c & 0xf8000000;
+  packetEndA = uploadPtr;
+  if (fitsSizeLimit) {
+    *uploadPtr = (int)((unsigned char *)0x00001393U);
+    backing[0x281] = 10;
+    backing[0x282] = 0x5c8;
+    backing[0x283] = 0x20000;
+    backing[0x284] = 0x575;
+    packetEndA = backing + 0x286;
+    backing[0x285] = hwFormatCode;
+  }
+  scratchInt26 = (int)packetEndA - (int)uploadPtr >> 2;
+  *(short *)(backing + levelNumber * 8 + 0x10) = (short)scratchInt26;
+  scratchInt9 = backing[1];
+  backing[levelNumber * 8 + 0x17] = (int)(backing + 0x368);
+  backing[levelNumber * 8 + 0x11] = 0xda0;
+  backing[levelNumber * 8 + 0x15] = 0;
+  *(undefined2 *)((int)backing + levelNumber * 0x20 + 0x42) = 1;
+  for (npotLevel = npotBase + 1; npotLevel <= npotLast; npotLevel++) {
+    backing[npotLevel * 8 + 0x11] = 0xda0 + npotOffsets[npotLevel - npotBase];
+    backing[npotLevel * 8 + 0x12] = npotOffsets[npotLevel - npotBase];
+    backing[npotLevel * 8 + 0x13] = 0;
+    backing[npotLevel * 8 + 0x14] = 0;
+    backing[npotLevel * 8 + 0x15] = 0;
+    *(undefined2 *)((int)backing + npotLevel * 0x20 + 0x42) = 1;
+    backing[npotLevel * 8 + 0x17] = (int)((char *)backing + 0xda0 + npotOffsets[npotLevel - npotBase]);
+    *(short *)(backing + npotLevel * 8 + 0x16) = 0;
+    *(short *)(backing + npotLevel * 8 + 0x10) = 0;
+  }
+  backing[levelNumber * 8 + 0x12] = 0;
+  backing[levelNumber * 8 + 0x13] = 0;
+  backing[levelNumber * 8 + 0x14] = 0;
+  *(short *)(backing + levelNumber * 8 + 0x16) =
+       (short)((int)(backing + 0x32f) - (int)uploadPtr >> 2) - (short)scratchInt9;
+  if ((tileModeFlag == 0) || (levelNumber = 1, tileBitsZero != 0)) {
+    levelNumber = 0;
+  }
+  scratchUint17 = (packedFormatFlag << 1 | levelNumber) << 1 | scratchUint17;
+  packetEndB = (undefined4 *)
+            ((int (*)())gld_buildTextureStatePacket)(backing + 0x32f,formatEntry,alignedRowBytes,scratchUint23,scratchUint17,
+                         (int)(levelWidth << (texelShift & 0x3f)) >> (*(uint *)(formatEntry + 0x14) & 7),
+                         levelHeight);
+  *packetEndB = ((unsigned char *)0x00001393U);
+  packetEndB[1] = 10;
+  packetEndB[2] = 0x5c8;
+  packetEndB[3] = 0x20000;
+  packetEndB[4] = ((unsigned char *)0x00001040U);
+  packetEndB[5] = 0;
+  if (fitsSizeLimit) {
+    packetEndC = (undefined4 *)
+              ((int (*)())gld_emitRenderTargetPacket)(packetEndA,formatClass,alignedRowBytes,scratchUint23,scratchUint17,0,
+                           levelHeight << 0x10 | (int)(levelWidth << (texelShift & 0x3f)) >> scratchInt7);
+    *packetEndC = 0xd0b;
+    packetEndC[1] = 5;
+    packetEndC[2] = 0x5c8;
+    packetEndC[3] = 0x10000;
+    packetEndC[4] = ((unsigned char *)0x00001040U);
+    packetEndC[5] = 0;
+    scratchInt26 = (int)packetEndC + (0x18 - (int)uploadPtr) >> 2;
+  }
+  *backing = scratchInt26;
+  backing[2] = ((int)packetEndB + (0x18 - (int)uploadPtr) >> 2) - backing[1];
+storeTexture:
+  *(ushort *)(texture[0xd] + 0x1c) = dirtyLevelMask | *(ushort *)(texture[0xd] + 0x1c);
+  *(ushort *)(texture[0xd] + 0x28) = ~dirtyLevelMask & *(ushort *)(texture[0xd] + 0x28);
+  *(byte *)((int)texture + 0x39) = *(byte *)((int)texture + 0x39) & 0xf8;
+  *(ushort *)(texture + 9) = ~dirtyLevelMask & *(ushort *)(texture + 9);
+  return 1;
+}
+
 /* gldTextureMakeResident @ 0x32100 (8252 bytes) */
 int gldTextureMakeResident(ctx, texture, scratchArg3, staleArgR6, staleArgR7, scratchArg6)
   int ctx;
@@ -3051,7 +3482,7 @@ setScratchFlag41:
         scratchUint22 = 1;
       }
       if (((scratchUint28 & scratchUint28 - 1) != 0) || ((scratchUint22 & scratchUint22 - 1) != 0)) {
-        if ((ushort)(*(short *)(scratchInt25 + 0x16) + 0xda00U) < 2) {
+        if (1) { /* #9: mipmapped NPOT 2D filters are accepted (gld_uploadNpotMips lays the chain out) */
           scratchUint27 = *(ushort *)(scratchInt25 + 0x10);
           if (scratchUint27 < 0x8744) {
             if (((scratchUint27 < 0x8742) && ((scratchUint27 != 0x2901) || (scratchFlag41 == 3))) && (scratchUint27 != 0x8370)) {
@@ -4063,7 +4494,13 @@ checkScratchUint23:
           return 0;
         }
       }
-      scratchInt11 = ((int (*)())gld_uploadTextureLevel)(ctxSaved,texture);
+      if ((*(byte *)(texImages + 1) & 0xf) == 3 && (ushort)(*(short *)(texImages + 0x16) + 0xda00U) >= 2 &&
+          ((int (*)())gldTextureHasNonPowerOfTwoSize)(texture) != 0) {
+        scratchInt11 = ((int (*)())gld_uploadNpotMips)(ctxSaved,texture);
+      }
+      else {
+        scratchInt11 = ((int (*)())gld_uploadTextureLevel)(ctxSaved,texture);
+      }
       if (scratchInt11 == 0) {
         return 0;
       }
