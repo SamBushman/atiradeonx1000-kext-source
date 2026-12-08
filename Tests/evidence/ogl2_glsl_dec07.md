@@ -19,3 +19,11 @@ Probe results (`dec07_glsl/probe_glp12_only_version_nested_cases_before_fix.txt`
 | skip-three-deep | FAILED | OK |
 | nested-ifdef-A/B, nested-if-expr, skip-then-reuse-depth, elif-chain, 110 baseline, version 120 accept / 130,100 reject | OK | OK (unchanged) |
 `else-after-else`: stock logs the error but still compiles (the probe now records this as stock behaviour); unchanged.
+
+## #13 `matN(matM)` constructors (GLSL 1.20)
+Changes (Userspace/libGLProgrammability/ppc):
+- `TParseContext__constructorErrorCheck` (part_004.c): the "constructing matrix from matrix (reserved)" error is raised only unless the shader is `#version 120` and the constructor has exactly one argument (spec 5.4.2); the size checks ("too many arguments" / "not enough data") are skipped for the matrix-from-matrix case.
+- `TParseContext__addConstructor` (part_005.c): a matN(matM) of constants is no longer folded by `removeChildNode`, which copies the argument's elements one by one (the matrix-from-scalars rule) and produced a wrong constant.
+- New function `TPPStreamCompiler__constructMatrixResize` (part_012.c) called from `TPPStreamCompiler__construct`: per destination column an identity constant write for the lanes the source does not cover, then one masked move of the overlapping source column (or constant lanes when the source is a constant). Without it the stock element-wise path flattens the source matrix column-major (verified: first build with only the gate lifted gave pixel 128,0,0 for `mat3(mat4)` where 128,128,128 is correct).
+Results (`dec07_glsl/probe_glp_matN_matM.txt`, redirect harness): mat3(mat4), mat4(mat3), mat2(mat4), mat2(mat3), mat4(mat2), mat3(mat2) with distinct matrix entries (off-diagonal, corner, padding lanes), a constant source `mat3(mat4(0.5))`, a function parameter source, and `mat3(mat3)` all give the expected pixels; `#version 110` still rejects the construct; `mat3(m, vec3)` (two arguments) is still rejected under 1.20. Non-matrix probe rows are identical to the previous image.
+Not covered: uniform-sourced matrices (probe does not set uniforms yet), matrix arrays, matN(matM) inside constant-expression initialisers of globals.

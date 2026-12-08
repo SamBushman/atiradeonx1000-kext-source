@@ -2743,6 +2743,147 @@ setArgElemsUsedWork:
   return argsConsumed;
 }
 
+/* TPPStreamCompiler__constructMatrixResize - NEW, not in the stock binary (tiger-opengl2-backport #13, Dec 7 2026).
+ * GLSL 1.20 matN(matM) (spec 5.4.2): if the source is larger the upper-left NxN is taken, if smaller the result is the identity matrix with the source
+ * copied into the upper-left MxM. dest is the result temporary of TPPStreamCompiler__construct, argOperand a matrix operand without a direct index.
+ * Uses the same operation record layout as constructElement/constructDiagonal (14 words: header, flags, dest0, dest1, src0A, src0B, src1A, src1B,
+ * src2A, src2B, auxA, auxB, line, word13): an optional constant write for the lanes the source does not cover (identity), then one masked move
+ * per source column. A constant (symbol-less) source operand (a folded matM constant, data pointer at +4, column-major) writes every lane as a constant. */
+int TPPStreamCompiler__constructMatrixResize(this, destPtr, argOperand)
+  unsigned char * this;
+  unsigned char ** destPtr;
+  unsigned char * argOperand;
+{
+  uint rec [14];
+  uint desc [2];
+  uint lanes [4];
+  unsigned char * argSlot;
+  int destSize;
+  int argSize;
+  int copySize;
+  int column;
+  int lane;
+  int count;
+  int destSymbol;
+  uint streamType;
+  ushort destGlType;
+  uint dest0;
+  
+  argSlot = argOperand;
+  ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_)(this,destPtr,&argSlot);
+  argOperand = argSlot;
+  destSize = ParseOperand__GetLogicalSize(*destPtr);
+  argSize = ParseOperand__GetLogicalSize(argOperand);
+  copySize = argSize;
+  if (destSize < copySize) {
+    copySize = destSize;
+  }
+  for (column = 0; column < destSize; column = column + 1) {
+    if (column == 0) {
+      ParseOperand__AddDirectIndex(*destPtr,0);
+    }
+    else {
+      *(int *)(*(int *)(*destPtr + 0x20) * 4 + *(int *)(*destPtr + 0x1c) + -4) = column;
+    }
+    destSymbol = *(int *)*destPtr;
+    if (destSymbol == 0) {
+      destGlType = *(ushort *)(*destPtr + 0x18);
+    }
+    else {
+      destGlType = *(ushort *)(destSymbol + 0x2c);
+    }
+    streamType = GetPPStreamTypeForGLType((uint)destGlType);
+    /* identity lanes: every lane of a column the source does not cover, the lanes above the source size otherwise */
+    count = 0;
+    if (*(int *)argOperand == 0) {
+      /* constant source: all lanes of the column are constants (source value, or identity outside the source) */
+      for (lane = 0; lane < destSize; lane = lane + 1) {
+        if ((column < argSize) && (lane < argSize)) {
+          lanes[count] = *(uint *)(*(int *)(argOperand + 4) + (column * argSize + lane) * 4);
+        }
+        else {
+          lanes[count] = (lane == column) ? 0x3f800000 : 0;
+        }
+        count = count + 1;
+      }
+    }
+    else {
+      for (lane = (column < argSize) ? argSize : 0; lane < destSize; lane = lane + 1) {
+        lanes[count] = (lane == column) ? 0x3f800000 : 0;
+        count = count + 1;
+      }
+    }
+    if (0 < count) {
+      rec[0] = 0x20000000; rec[1] = 0; rec[2] = 0; rec[3] = 0; rec[4] = 0; rec[5] = 0; rec[6] = 0; rec[7] = 0;
+      rec[8] = 0; rec[9] = 0; rec[10] = 0; rec[11] = 0; rec[12] = *(uint *)(this + 0x90); rec[13] = 0;
+      ((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)desc,this,*destPtr,0,0,0);
+      dest0 = desc[0] & 0xfffe1c2f | 0x6c;
+      for (lane = 0; lane < count; lane = lane + 1) {
+        int destLane = ((*(int *)argOperand != 0) && (column < argSize) ? argSize : 0) + lane;
+        if (destLane == 0) {
+          dest0 = ((uint)lane & 3) << 8 | dest0 & 0xfffffcff | 0x2000;
+        }
+        else if (destLane == 1) {
+          dest0 = ((uint)lane & 3) << 6 | dest0 & 0xffffff3f | 0x4000;
+        }
+        else if (destLane == 2) {
+          dest0 = ((uint)lane & 3) << 4 | dest0 & 0xffffffcf | 0x8000;
+        }
+        else {
+          dest0 = ((uint)lane & 3) << 2 | dest0 & 0xfffffff3 | 0x10000;
+        }
+      }
+      rec[2] = dest0;
+      rec[3] = desc[1];
+      ((int (*)())TPPStreamCompiler__getConstantAsSourceVar)((unsigned char *)desc,(uint)this,lanes,count,0x1406);
+      rec[4] = desc[0];
+      rec[5] = desc[1];
+      rec[1] = (dest0 >> 0xc & 1) << 0x1c | rec[1] & 0xefffffff;
+      rec[1] = ((uint)(count - 1) * 0x4000000 & 0xc000000) | (streamType & 7) << 0x17 | rec[1] & 0xf073ffff;
+      ((int (*)())TPPStreamCompiler__AddOperation)(this,destPtr,(unsigned char *)rec,(char *)0x0,0);
+    }
+    if ((column < copySize) && (*(int *)argOperand != 0)) {
+      if (column == 0) {
+        ParseOperand__AddDirectIndex(argOperand,0);
+      }
+      else {
+        *(int *)(*(int *)(argOperand + 0x20) * 4 + *(int *)(argOperand + 0x1c) + -4) = column;
+      }
+      rec[0] = 0x20000000; rec[1] = 0; rec[2] = 0; rec[3] = 0; rec[4] = 0; rec[5] = 0; rec[6] = 0; rec[7] = 0;
+      rec[8] = 0; rec[9] = 0; rec[10] = 0; rec[11] = 0; rec[12] = *(uint *)(this + 0x90); rec[13] = 0;
+      ((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)desc,this,*destPtr,0,0,0);
+      dest0 = desc[0] & 0xfffe1c2f | 0x6c;
+      rec[3] = desc[1];
+      ((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)desc,this,argOperand,0,0,0,0,0);
+      rec[4] = desc[0];
+      rec[5] = desc[1];
+      for (lane = 0; lane < copySize; lane = lane + 1) {
+        if (lane == 0) {
+          dest0 = ((uint)lane & 3) << 8 | dest0 & 0xfffffcff | 0x2000;
+        }
+        else if (lane == 1) {
+          dest0 = ((uint)lane & 3) << 6 | dest0 & 0xffffff3f | 0x4000;
+        }
+        else if (lane == 2) {
+          dest0 = ((uint)lane & 3) << 4 | dest0 & 0xffffffcf | 0x8000;
+        }
+        else {
+          dest0 = ((uint)lane & 3) << 2 | dest0 & 0xfffffff3 | 0x10000;
+        }
+      }
+      rec[2] = dest0;
+      rec[1] = (dest0 >> 0xc & 1) << 0x1c | rec[1] & 0xefffffff;
+      rec[1] = ((uint)(copySize - 1) * 0x4000000 & 0xc000000) | (streamType & 7) << 0x17 | rec[1] & 0xf073ffff;
+      ((int (*)())TPPStreamCompiler__AddOperation)(this,destPtr,(unsigned char *)rec,(char *)0x0,0);
+    }
+  }
+  ParseOperand__RemoveDirectIndex(*destPtr);
+  if ((0 < copySize) && (*(int *)argOperand != 0)) {
+    ParseOperand__RemoveDirectIndex(argOperand);
+  }
+  return 1;
+}
+
 /* TPPStreamCompiler__constructFromOperand @ 0x97bc7354 (1620 bytes) */
 int TPPStreamCompiler__constructFromOperand(this, destOperandPtr, argOperands, argCount)
   unsigned char * this;
@@ -3068,6 +3209,12 @@ int TPPStreamCompiler__construct(this, type, argOperands, argCount)
     }
     else {
       argGlType = *(short *)(argSymbol + 0x2c);
+    }
+    /* matN(matM) of a different size (GLSL 1.20, tiger-opengl2-backport #13): the stock element-wise path would flatten the source matrix */
+    if (((resultGlType != argGlType) && (ParseOperand__IsMatrix(resultOperandSlots[0]) != 0)) &&
+       (ParseOperand__IsMatrix(*argOperands) != 0 && (*(int *)(*argOperands + 0x20) == 0))) {
+      ((int (*)())TPPStreamCompiler__constructMatrixResize)(this,resultOperandSlots,*argOperands);
+      return resultOperandSlots[0];
     }
     if (resultGlType == argGlType) {
       resultLogicalSize = ParseOperand__GetLogicalSize(resultOperandSlots[0]);

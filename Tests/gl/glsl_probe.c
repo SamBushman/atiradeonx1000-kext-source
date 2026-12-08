@@ -75,6 +75,18 @@ static void runtests(void) {
     render("mat3-from-mat4-110-must-fail", VS_PASS, "#version 110\nvoid main(){ mat4 m = mat4(2.0); mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.5, 0.0, 0.0, 1.0); }\n", 0, 0, 0, 0);
     render("mat3-from-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(2.0); m[1][1] = 1.0; mat3 n = mat3(m); gl_FragColor = vec4(n[0][0] * 0.25, n[1][1] * 0.5, n[2][2] * 0.25, 1.0); }\n", 128, 128, 128, 0);
     render("mat4-from-mat3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(0.5); mat4 n = mat4(m); gl_FragColor = vec4(n[0][0], n[3][3], n[0][1] + 0.25, 1.0); }\n", 128, 255, 64, 0);
+    /* #13 value tests with distinct entries (column-major: m[c][r]) */
+    render("mat3-from-mat4-values", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(0.1,0.2,0.3,0.4, 0.5,0.6,0.7,0.8, 0.9,0.25,0.35,0.45, 0.55,0.65,0.75,0.85); mat3 n = mat3(m); gl_FragColor = vec4(n[1][0], n[0][1], n[2][1], 1.0); }\n", 128, 51, 64, 0);
+    render("mat3-from-mat4-corner", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(0.1,0.2,0.3,0.4, 0.5,0.6,0.7,0.8, 0.9,0.25,0.35,0.45, 0.55,0.65,0.75,0.85); mat3 n = mat3(m); gl_FragColor = vec4(n[2][2], n[0][0], n[1][2], 1.0); }\n", 89, 26, 179, 0);
+    render("mat2-from-mat4-values", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(0.1,0.2,0.3,0.4, 0.5,0.6,0.7,0.8, 0.9,0.25,0.35,0.45, 0.55,0.65,0.75,0.85); mat2 n = mat2(m); gl_FragColor = vec4(n[1][0], n[0][1], n[1][1], 1.0); }\n", 128, 51, 153, 0);
+    render("mat2-from-mat3-values", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(0.1,0.2,0.3, 0.4,0.5,0.6, 0.7,0.8,0.9); mat2 n = mat2(m); gl_FragColor = vec4(n[1][0], n[0][1], n[1][1], 1.0); }\n", 102, 51, 128, 0);
+    render("mat4-from-mat2-padding", VS_PASS, "#version 120\nvoid main(){ mat2 s = mat2(0.1,0.2,0.3,0.4); mat4 n = mat4(s); gl_FragColor = vec4(n[0][1], n[1][0], n[2][2] * 0.5 + n[3][2] * 0.5 + n[2][0], 1.0); }\n", 51, 77, 128, 0);
+    render("mat3-from-mat2-padding", VS_PASS, "#version 120\nvoid main(){ mat2 s = mat2(0.1,0.2,0.3,0.4); mat3 n = mat3(s); gl_FragColor = vec4(n[1][0], n[2][2], n[0][2] + n[2][1] + n[2][0], 1.0); }\n", 77, 255, 0, 0);
+    render("mat4-from-mat3-padding-values", VS_PASS, "#version 120\nvoid main(){ mat3 s = mat3(0.1,0.2,0.3, 0.4,0.5,0.6, 0.7,0.8,0.9); mat4 n = mat4(s); gl_FragColor = vec4(n[2][1], n[3][3], n[3][0] + n[0][3] + n[3][2], 1.0); }\n", 204, 255, 0, 0);
+    render("mat3-from-const-mat4", VS_PASS, "#version 120\nvoid main(){ mat3 n = mat3(mat4(0.5)); gl_FragColor = vec4(n[0][0], n[1][0], n[2][2], 1.0); }\n", 128, 0, 128, 0);
+    render("mat3-from-mat4-function-param", VS_PASS, "#version 120\nmat3 f(mat4 a){ return mat3(a); }\nvoid main(){ mat4 m = mat4(0.1,0.2,0.3,0.4, 0.5,0.6,0.7,0.8, 0.9,0.25,0.35,0.45, 0.55,0.65,0.75,0.85); mat3 n = f(m); gl_FragColor = vec4(n[1][0], n[0][1], n[2][1], 1.0); }\n", 128, 51, 64, 0);
+    render("mat3-from-mat3-same-120", VS_PASS, "#version 120\nvoid main(){ mat3 s = mat3(0.1,0.2,0.3, 0.4,0.5,0.6, 0.7,0.8,0.9); mat3 n = mat3(s); gl_FragColor = vec4(n[1][0], n[2][1], n[2][2], 1.0); }\n", 102, 204, 230, 0);
+    render("mat3-two-args-must-fail-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(1.0); mat3 n = mat3(m, vec3(1.0)); gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
     /* #14 gl_PointCoord */
     render("pointcoord-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(gl_PointCoord.x, gl_PointCoord.y, 0.0, 1.0); }\n", 128, 128, 0, 1);
     /* #15 non-square matrix types in the shader */

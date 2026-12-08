@@ -2210,6 +2210,16 @@ int TParseContext__addConstructor(this, intermNode, type, op, function, line)
       if (nodeAggregate == 0) {
         return resultNode;
       }
+      /* OpenGL 2.x backport (tiger-opengl2-backport #13): matN(matM) of constants must not be folded by removeChildNode, which copies the
+       * argument's elements one by one (the matrix-from-scalars semantic); keep the constructor node, TPPStreamCompiler__constructMatrixResize
+       * evaluates it with the 1.20 rules. TType layout as in removeMatrixConstNode: bit 0x400 of the last word = matrix. */
+      if (op - 0x72U < 3) {
+        uint argTypeBuf [10];
+        (**(code **)(*(int *)intermNode + 0x38))(argTypeBuf,intermNode);
+        if ((argTypeBuf[9] & 0x400) != 0) {
+          return resultNode;
+        }
+      }
       convertedAggregate = (int *)(**(code **)(*(int *)resultNode + 0x1c))(resultNode);
       convertedSequence = (**(code **)(*convertedAggregate + 100))(convertedAggregate);
       convertedSequence = ((int (*)())TParseContext__canNodeBeRemoved)(this,(unsigned char *)**(undefined4 **)(convertedSequence + 4));

@@ -6204,16 +6204,18 @@ setTotalSize:
     errorReason = "constructing from a non-dereferenced array";
   }
   else {
-    if (matrixInMatrix) {
+    /* OpenGL 2.x backport (tiger-opengl2-backport #13, Dec 7 2026): GLSL 1.20 makes matN(matM) legal (spec 5.4.2: one matrix argument, no others);
+     * 1.10 still reserves it. Stock rejects it for every version. The version of the shader being compiled is kept in _cpp+0x158 (#12). */
+    if (matrixInMatrix && (*(int *)(_cpp + 0x158) != 120 || paramIndex != 1)) {
       errorReason = "constructing matrix from matrix";
       errorToken = "constructor";
       extraInfoFormat = "(reserved)";
       goto callError;
     }
-    if (overFull) {
+    if (overFull && !matrixInMatrix) {
       errorReason = "too many arguments";
     }
-    else if (((totalSize == 1) ||
+    else if (((matrixInMatrix) || (totalSize == 1) ||
              (paramIndex = (**(code **)(*type + 0x30))(type,paramSizeResult,scratchR5,functionCopy,opCopy),
              paramSizeResult = r4Out7, paramIndex <= totalSize)) && ((0 < totalSize || (op != 0x75)))) {
       argTyped = (int *)(**(code **)(*(int *)intermNode + 0x14))(intermNode,paramSizeResult,scratchR5,functionCopy,opCopy);
