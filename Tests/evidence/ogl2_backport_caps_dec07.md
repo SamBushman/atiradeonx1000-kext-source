@@ -25,3 +25,15 @@ The other off entries are NV_*, ATI_pn_triangles, EXT_paletted_texture, EXT_sten
 
 ## Kext comparison (issue #2)
 `dec07_ogl2/{tiger,leo}_kext.syms`, `syms.py`: Tiger 1215 symbols, Leopard 1377, 1150 common. Leopard has per-token `process_*` handlers (FBO, DrawBuffer, FSAAResolve, PixelObject, GenerateMipmaps...), Tiger has `process_command` only.
+
+## GLDriver NPOT path (#9), static, Dec 7 (later)
+Source: GLDriver corpus `part_005.c`, `gldTextureMakeResident` (0x32100) and `gldTextureHasNonPowerOfTwoSize` (0x30b50).
+- GLDriver already contains a non-power-of-two check on the texture image level (width/height/depth minus border, `x & (x-1)`), per target kind. It is used by `gldTextureMakeResident` and by a mipmap-generation routine (which returns early for NPOT).
+- In `gldTextureMakeResident` (part_005.c ~2915-2982) a per-texture byte (`texture+0x44`) is set to 1 for an NPOT texture when the min-filter word at image-record `+0x16` is not 0x2600/0x2601 (i.e. a mipmapped filter), or when the wrap words at `+0x10`/`+0x12` are one of 0x2901 (REPEAT), 0x8370 (MIRRORED_REPEAT), 0x8742/0x8743/0x8912 (the MIRROR_CLAMP family). Otherwise it is set to 0 (NPOT with a non-mipmapped filter and clamp-type wrap goes down the normal path).
+- Later in the same function (part_005.c:3955), when that byte is 1 the function returns 0 before `gld_uploadTextureLevel`, so such a texture is not made resident.
+- Reading: GLDriver is written to accept NPOT textures only under those filter and wrap restrictions. This is a reading of the decompile; it has not been run, and the meaning of a 0 return (incomplete texture, software fallback, or other) was not traced.
+
+Not established:
+- Whether the Leopard GLDriver applies the same restriction or relaxes it (a quick immediate-compare search in both binaries did not locate the equivalent code; not resolved).
+- What the kext does for NPOT (pitch, tiling, mip layout).
+- Whether `gld_selectTextureHardwareFormat` / `gld_uploadTextureLevel` accept arbitrary sizes.
