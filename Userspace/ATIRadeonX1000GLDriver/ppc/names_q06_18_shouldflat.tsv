@@ -3,15 +3,15 @@ local	FudoPs__vslot69_shouldFlattenIf	param_3	optionSource	INFERRED	object queri
 use	FudoPs__vslot69_shouldFlattenIf	fVar1	thenArmCost	INFERRED	instruction count of the then arm as a float, minus the bias	^\s*fVar1\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar5\ \^\ 0x80000000\)\ \-\ dVar10\)\ \-\ fVar2;$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar1	thenArmCost	INFERRED	instruction count of the then arm as a float, minus the bias	^\s*fVar1\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar5\ \^\ 0x80000000\)\ \-\ dVar10\)\ \-\ fVar2;$@2	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar1	thenArmCost	INFERRED	instruction count of the then arm as a float, minus the bias	^\s*fVar3\ =\ fVar1;$	+2
-use	FudoPs__vslot69_shouldFlattenIf	fVar1	thenArmCost	INFERRED	instruction count of the then arm as a float, minus the bias	^\s*if\ \(\-\(fVar1\ \-\ fVar2\)\ <\ 0\.0\)\ \{$	+1
+use	FudoPs__vslot69_shouldFlattenIf	fVar1	thenArmCost	INFERRED	instruction count of the then arm as a float, minus the bias	^\s*if\ \(\!\(0\.0\ \<\=\ fVar1\ \-\ fVar2\)\)\ \{$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*fVar2\ =\ FLOAT_001aa108;$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*fVar1\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar5\ \^\ 0x80000000\)\ \-\ dVar10\)\ \-\ fVar2;$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*fVar2\ =\ FLOAT_001aa108;$@2	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*fVar1\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar5\ \^\ 0x80000000\)\ \-\ dVar10\)\ \-\ fVar2;$@2	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*fVar2\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uVar6\ \^\ 0x80000000\)\ \-\ dVar10\)\ \-\ fVar2;$	+1
-use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(fVar1\ \-\ fVar2\ <\ 0\.0\)\ \{$	+2
-use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(\-\(fVar1\ \-\ fVar2\)\ <\ 0\.0\)\ \{$	+2
-use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(FLOAT_001aa1bc\ <\ fVar2\)\ \{$	+1
+use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(\!\(0\.0\ \<\=\ fVar1\ \-\ fVar2\)\)\ \{$	+2
+use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(\!\(0\.0\ \<\=\ fVar1\ \-\ fVar2\)\)\ \{$	+2
+use	FudoPs__vslot69_shouldFlattenIf	fVar2	elseCostScratch	INFERRED	bias constant first, then the else arm's cost, then the larger of the two costs	^\s*if\ \(\!\(fVar2\ \<\=\ FLOAT_001aa1bc\)\)\ \{$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar3	largerCost	INFERRED	the larger of the two arm costs while the maximum is formed	^\s*fVar3\ =\ fVar1;$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar3	largerCost	INFERRED	the larger of the two arm costs while the maximum is formed	^\s*fVar3\ =\ fVar2;$	+1
 use	FudoPs__vslot69_shouldFlattenIf	fVar3	largerCost	INFERRED	the larger of the two arm costs while the maximum is formed	^\s*fVar2\ =\ fVar3;$	+1

@@ -7,7 +7,7 @@ use	pass_sched_preprocess_and_schedule_inst	iVar4	fileSize0	INFERRED	HwLimits sl
 use	pass_sched_preprocess_and_schedule_inst	iVar4	wordsLeft	INFERRED	word count of the live-out bit set, counted down while it is cleared	^\s*iVar4\ =\ \*piVar7;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar4	wordsLeft	INFERRED	word count of the live-out bit set, counted down while it is cleared	^\s*if\ \(iVar4\ ==\ 0\)\ \{$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar4	wordsLeft	INFERRED	word count of the live-out bit set, counted down while it is cleared	^\s*iVar4\ =\ iVar4\ \+\ \-1;$@2	+2	all	none
-use	pass_sched_preprocess_and_schedule_inst	iVar4	fileRegCount	INFERRED	HwLimits slot 79 (0x13c): number of registers of the second file; the last-use arrays exist only when it is positive	^\s*iVar4\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*(?:param_1|scheduler)\ \+\ 0x30c\)\ \+\ 0x13c\)\)\(\);$	+2	all	none
+use	pass_sched_preprocess_and_schedule_inst	iVar4	fileRegCount	INFERRED	HwLimits slot 79 (0x13c): number of registers of the second file; the last-use arrays exist only when it is positive	^\s*iVar4\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\ \+\ 0x13c\)\)\(\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\,\*param_1\)\;$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar4	fileRegCount	INFERRED	HwLimits slot 79 (0x13c): number of registers of the second file; the last-use arrays exist only when it is positive	^\s*iVar8\ =\ FUN_00193e18\(\*\(undefined4\ \*\)\(iVar8\ \+\ 0x378\),iVar4\ <<\ 2\);$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar4	registerCount	CONFIRMED	scheduler[0x51]: number of hardware registers (file 0 + file 1)	^\s*iVar4\ =\ (?:param_1|scheduler)\[0x51\];$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar4	registerCount	CONFIRMED	scheduler[0x51]: number of hardware registers (file 0 + file 1)	^\s*(?:param_1|scheduler)\[0x52\]\ =\ iVar4;$	+1	all	none
@@ -40,7 +40,7 @@ use	pass_sched_preprocess_and_schedule_inst	iVar8	programAlias	INFERRED	schedule
 use	pass_sched_preprocess_and_schedule_inst	iVar8	programAlias	INFERRED	scheduler[1]: the program	^\s*\(\*\*\(code\ \*\*\)\(\*\(int\ \*\)(?:param_1|scheduler)\[2\]\ \+\ 0x70\)\)\(\(int\ \*\)(?:param_1|scheduler)\[2\],iVar8\);$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	isEntry	CONFIRMED	IRInst vslot 13 (0x34, isEntry) of the instruction	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*piVar15\ \+\ 0x34\)\)\(piVar15\);$@2	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	isExport	CONFIRMED	IRInst vslot 26 (0x68, isExport) of the instruction	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*piVar15\ \+\ 0x68\)\)\(piVar15\);$	+2	all	none
-use	pass_sched_preprocess_and_schedule_inst	iVar8	isUndefined	CONFIRMED	IRInst vslot 20 (0x50, isUndefined) of the export's source	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*piVar13\ \+\ 0x50\)\)\(\);$	+2	all	none
+use	pass_sched_preprocess_and_schedule_inst	iVar8	isUndefined	CONFIRMED	IRInst vslot 20 (0x50, isUndefined) of the export's source	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar13\ \+\ 0x50\)\)\(piVar13\)\;$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	minRegSortEnabled	CONFIRMED	Compiler__isOptionEnabled(compiler, 0x43) OPT_MIN_REG_SORT	^\s*iVar8\ =\ FUN_000e07dc\(\*(?:param_1|scheduler),0x43\);$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	block	INFERRED	current block of the program's list (program + 900, then block + 8)	^\s*iVar8\ =\ \*\(int\ \*\)\((?:param_1|scheduler)\[1\]\ \+\ 900\);$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	block	INFERRED	current block of the program's list (program + 900, then block + 8)	^\s*iVar9\ =\ FUN_00194034\(iVar8\ \+\ 0x90\);$	+1	all	none
@@ -49,7 +49,7 @@ use	pass_sched_preprocess_and_schedule_inst	iVar8	block	INFERRED	current block o
 use	pass_sched_preprocess_and_schedule_inst	iVar8	block	INFERRED	current block of the program's list (program + 900, then block + 8)	^\s*iVar8\ =\ \*\(int\ \*\)\(iVar8\ \+\ 8\);$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	regIndex	INFERRED	register number 0.. marked as used	^\s*iVar8\ =\ 0;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	regIndex	INFERRED	register number 0.. marked as used	^\s*iVar9\ =\ iVar8\ \+\ 1;$	+3	all	none
-use	pass_sched_preprocess_and_schedule_inst	iVar8	fileSize02	INFERRED	HwLimits slot 78 (0x138): size of register file 0	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*(?:param_1|scheduler)\ \+\ 0x30c\)\ \+\ 0x138\)\)\(\);$	+1	all	none
+use	pass_sched_preprocess_and_schedule_inst	iVar8	fileSize02	INFERRED	HwLimits slot 78 (0x138): size of register file 0	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\ \+\ 0x138\)\)\(\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\,\*param_1\)\;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	fileSize02	INFERRED	HwLimits slot 78 (0x138): size of register file 0	^\s*iVar10\ =\ iVar8\ \+\ iVar9;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	fileSize02	INFERRED	HwLimits slot 78 (0x138): size of register file 0	^\s*iVar11\ =\ iVar8\ \+\ iVar9\ \+\ iVar10;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar8	poolRoot	INFERRED	arena owning the external-node vector header	^\s*iVar8\ =\ \*\(int\ \*\)\(iVar4\ \+\ \-4\);$	+4	all	none
@@ -62,7 +62,7 @@ use	pass_sched_preprocess_and_schedule_inst	iVar9	regIndex2	INFERRED	register nu
 use	pass_sched_preprocess_and_schedule_inst	iVar9	regIndex2	INFERRED	register number of file 1 marked as used	^\s*iVar9\ =\ 0;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar9	regIndex2	INFERRED	register number of file 1 marked as used	^\s*iVar10\ =\ iVar8\ \+\ iVar9;$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar9	regIndex2	INFERRED	register number of file 1 marked as used	^\s*\}\ while\ \(iVar9\ <=\ (?:param_1|scheduler)\[0x67\]\);$	+1	all	none
-use	pass_sched_preprocess_and_schedule_inst	iVar9	fileSize12	INFERRED	HwLimits slot 80 (0x140): size of register file 1	^\s*iVar9\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*(?:param_1|scheduler)\ \+\ 0x30c\)\ \+\ 0x140\)\)\(\);$	+1	all	none
+use	pass_sched_preprocess_and_schedule_inst	iVar9	fileSize12	INFERRED	HwLimits slot 80 (0x140): size of register file 1	^\s*iVar9\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\ \+\ 0x140\)\)\(\*\(int\ \*\*\)\(\*param_1\ \+\ 0x30c\)\,\*param_1\)\;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar9	fileSize12	INFERRED	HwLimits slot 80 (0x140): size of register file 1	^\s*iVar11\ =\ iVar8\ \+\ iVar9\ \+\ iVar10;$	+1	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar9	fileSize12	INFERRED	HwLimits slot 80 (0x140): size of register file 1	^\s*if\ \(\(\*\(int\ \*\)\(iVar8\ \+\ 0x28\)\ !=\ 0\)\ \&\&\ \(iVar9\ =\ \*\(int\ \*\)\(iVar8\ \+\ 0x14\),\ iVar9\ ==\ iVar4\ \+\ \-4\)\)\ \{$	+2	all	none
 use	pass_sched_preprocess_and_schedule_inst	iVar10	hwRegister	INFERRED	register number of file 1 passed to Program__markHwRegUsed	^\s*iVar10\ =\ iVar8\ \+\ iVar9;$	+1	all	none

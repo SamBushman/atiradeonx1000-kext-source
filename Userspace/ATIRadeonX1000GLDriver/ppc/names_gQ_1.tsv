@@ -1016,21 +1016,21 @@ use	glAccum_impl	fVar2	valueScaleB	INFERRED	value * (1/127) or value * (1/32767)
 use	glAccum_impl	fVar2	valueScaleB	INFERRED	value * (1/127) or value * (1/32767): accum sample to colour scale (GL_RETURN 16-bit)	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)psVar38\[2\]\ \^\ 0x80000000$	+2
 use	glAccum_impl	fVar2	valueScaleB	INFERRED	value * (1/127) or value * (1/32767): accum sample to colour scale (GL_RETURN 16-bit)	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)psVar38\[3\]\ \^\ 0x80000000$	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)\*pcVar37\ \^\ 0x80000000$	+2
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(fVar11\ <=\ fVar5\)\ \{$	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar6\ \=\ fVar5\ \*\ fVar1\;$	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$	+3
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@2	+3
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$@2	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$@2	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@3	+3
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$@3	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$@3	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)\*psVar38\ \^\ 0x80000000\)$	+2
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(fVar11\ <=\ fVar5\)\ \{$@2	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar6\ \=\ fVar5\ \*\ fVar1\;$@2	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)psVar38\[1\]\ \^\ 0x80000000$	+2
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$@4	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$@4	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)psVar38\[2\]\ \^\ 0x80000000$	+2
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$@5	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$@5	+2
 use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*fVar5\ =\ fVar2\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,\(int\)psVar38\[3\]\ \^\ 0x80000000$	+2
-use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(FLOAT_001aa0d4\ <=\ fVar5\)\ \{$@6	+2
+use	glAccum_impl	fVar5	scaledSample	INFERRED	accum channel sample (bias-converted int) times valueScaleB	^\s*if\ \(\!\(fVar5\ \<\ FLOAT_001aa0d4\)\)\ \{$@6	+2
 use	glAccum_impl	fVar6	alpha1Out	INFERRED	scaled alpha output (1 bit)	^\s*fVar6\ =\ FLOAT_001aa0d4;$	+1
 use	glAccum_impl	fVar6	alpha1Out	INFERRED	scaled alpha output (1 bit)	^\s*fVar6\ =\ fVar5\ \*\ fVar1;$	+1
 use	glAccum_impl	fVar6	alpha1Out	INFERRED	scaled alpha output (1 bit)	^\s*\(ushort\)\(\(int\)fVar6\ <<\ 0xf\)\ \|\ \(ushort\)\(\(int\)fVar9\ <<\ 10\)\ \|$	+1
@@ -1056,9 +1056,9 @@ use	glAccum_impl	fVar9	red5Out	INFERRED	scaled and clamped red output (5 bits)	^
 use	glAccum_impl	fVar9	red5Out	INFERRED	scaled and clamped red output (5 bits)	^\s*fVar9\ =\ fVar5\ \*\ fVar12;$@2	+1
 use	glAccum_impl	fVar9	red5Out	INFERRED	scaled and clamped red output (5 bits)	^\s*\(ushort\)\(\(int\)fVar6\ <<\ 0xf\)\ \|\ \(ushort\)\(\(int\)fVar9\ <<\ 10\)\ \|$@2	+1
 use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*fVar11\ =\ FLOAT_001aa0d4;$	+1
-use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*if\ \(fVar11\ <=\ fVar5\)\ \{$	+1
+use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*if\ \(\!\(fVar5\ \<\ fVar11\)\)\ \{$	+1
 use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*fVar11\ =\ FLOAT_001aa0d4;$@2	+1
-use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*if\ \(fVar11\ <=\ fVar5\)\ \{$@2	+1
+use	glAccum_impl	fVar11	zeroF	INFERRED	FLOAT 0.0 lower clamp bound	^\s*if\ \(\!\(fVar5\ \<\ fVar11\)\)\ \{$@2	+1
 use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	^\s*fVar12\ =\ FLOAT_001aa0ec;$	+1
 use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	^\s*fVar9\ =\ fVar5\ \*\ fVar12;$	+1
 use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	^\s*fVar7\ =\ fVar5\ \*\ fVar12;$	+1
@@ -1068,12 +1068,12 @@ use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	
 use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	^\s*fVar7\ =\ fVar5\ \*\ fVar12;$@2	+1
 use	glAccum_impl	fVar12	channelMax31	INFERRED	FLOAT 31.0 five-bit channel scale	^\s*fVar8\ =\ fVar5\ \*\ fVar12;$@2	+1
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$	+3
-use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*if\ \(dVar52\ <=\ dVar50\)\ \{$	+2
+use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*if\ \(\!\(dVar50\ \<\ dVar52\)\)\ \{$	+2
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@2	+5
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@3	+5
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@4	+5
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@5	+3
-use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*if\ \(dVar52\ <=\ dVar50\)\ \{$@2	+2
+use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*if\ \(\!\(dVar50\ \<\ dVar52\)\)\ \{$@2	+2
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@6	+5
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@7	+5
 use	glAccum_impl	dVar50	scaledSampleD	INFERRED	accum channel sample (bias-converted) times valueScale	^\s*dVar50\ =\ \(double\)\(fVar1\ \*\ \(float\)\(\(double\)CONCAT44\(0x43300000,$@8	+5
@@ -1101,8 +1101,8 @@ use	glAccum_impl	dVar51	intBiasD	INFERRED	DOUBLE 4503601774854144.0 (0x433000008
 use	glAccum_impl	dVar51	intBiasD	INFERRED	DOUBLE 4503601774854144.0 (0x4330000080000000): sign-flip int-to-double conversion bias	^\s*\*pcVar37\ =\ \(char\)\(int\)\(fparam_1\ \*$	+16
 use	glAccum_impl	dVar51	intBiasD	INFERRED	DOUBLE 4503601774854144.0 (0x4330000080000000): sign-flip int-to-double conversion bias	^\s*dVar51\ =\ DOUBLE_001aa1e0;$@6	+1
 use	glAccum_impl	dVar51	zeroD	INFERRED	FLOAT 0.0 compared with value	^\s*if\ \(fparam_1\ !=\ dVar51\)\ \{$	+1
-use	glAccum_impl	dVar52	clampMinD	INFERRED	0.0 lower clamp bound	^\s*if\ \(dVar52\ <=\ dVar50\)\ \{$	+1
-use	glAccum_impl	dVar52	clampMinD	INFERRED	0.0 lower clamp bound	^\s*if\ \(dVar52\ <=\ dVar50\)\ \{$@2	+1
+use	glAccum_impl	dVar52	clampMinD	INFERRED	0.0 lower clamp bound	^\s*if\ \(\!\(dVar50\ \<\ dVar52\)\)\ \{$	+1
+use	glAccum_impl	dVar52	clampMinD	INFERRED	0.0 lower clamp bound	^\s*if\ \(\!\(dVar50\ \<\ dVar52\)\)\ \{$	+1
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*fVar2\ =\ \(float\)\(dVar50\ \*\ dVar53\);$	+1
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*dVar55\ =\ \(double\)\(float\)\(dVar50\ \*\ dVar53\);$	+1
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*dVar54\ =\ \(double\)\(float\)\(dVar50\ \*\ dVar53\);$	+1
@@ -1111,22 +1111,22 @@ use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*fVar2\ =
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*dVar55\ =\ \(double\)\(float\)\(dVar50\ \*\ dVar53\);$@2	+1
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*dVar54\ =\ \(double\)\(float\)\(dVar50\ \*\ dVar53\);$@2	+1
 use	glAccum_impl	dVar53	channelMax255D	INFERRED	255.0 channel scale	^\s*dVar56\ =\ \(double\)\(float\)\(dVar50\ \*\ dVar53\);$@2	+1
-use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar54\ <=\ dVar50\)\ \{$	+2
+use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar54\)\)\ \{$	+2
 use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar54\)\ \{$	+2
 use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*uVar13\ =\ \(uint\)\(int\)dVar54;$	+1
-use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar54\ <=\ dVar50\)\ \{$@2	+2
+use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar54\)\)\ \{$@2	+2
 use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar54\)\ \{$@2	+2
 use	glAccum_impl	dVar54	blueOut	INFERRED	scaled and clamped blue output channel (GL_RETURN 32-bit)	^\s*uVar13\ =\ \(uint\)\(int\)dVar54;$@2	+1
-use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar55\ <=\ dVar50\)\ \{$	+2
+use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar55\)\)\ \{$	+2
 use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar55\)\ \{$	+2
 use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*iVar17\ =\ \(int\)dVar55;$	+1
-use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar55\ <=\ dVar50\)\ \{$@2	+2
+use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar55\)\)\ \{$@2	+2
 use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar55\)\ \{$@2	+2
 use	glAccum_impl	dVar55	greenOut	INFERRED	scaled and clamped green output channel (GL_RETURN 32-bit)	^\s*iVar17\ =\ \(int\)dVar55;$@2	+1
-use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar56\ <=\ dVar50\)\ \{$	+2
+use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar56\)\)\ \{$	+2
 use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar56\)\ \{$	+2
 use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*iVar15\ =\ \(int\)dVar56;$	+1
-use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(dVar56\ <=\ dVar50\)\ \{$@2	+2
+use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(\!\(dVar50\ \<\ dVar56\)\)\ \{$@2	+2
 use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*if\ \(DOUBLE_001aa1e8\ <=\ dVar56\)\ \{$@2	+2
 use	glAccum_impl	dVar56	alphaOut	INFERRED	scaled and clamped alpha output channel (GL_RETURN 32-bit)	^\s*iVar15\ =\ \(int\)dVar56;$@2	+1
 local	glAccum_impl	sStack_252	accumFixedValueA8S32	INFERRED	(short)(int)(value*32767.0 or 127.0): glAccum value as the fixed-point multiplier, spilled to the stack before reload
@@ -1385,7 +1385,7 @@ use	gldPackColorForSurfaceFormat	dVar11	redChannelD	INFERRED	red component (clam
 use	gldPackColorForSurfaceFormat	dVar11	redChannelD	INFERRED	red component (clamped), then multiplied by the 8-bit scale in place	^\s*dVar11\ =\ DOUBLE_001aa200;$	+1
 use	gldPackColorForSurfaceFormat	dVar11	redChannelD	INFERRED	red component (clamped), then multiplied by the 8-bit scale in place	^\s*dVar11\ =\ dVar11\ \*\ DOUBLE_001aa258;$	+3
 use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*dVar12\ =\ DOUBLE_001aa228;$	+1
-use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*if\ \(\(dVar8\ <=\ fparam_2\)\ \&\&$	+2
+use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*if\ \(DOUBLE_001aa1e8\ \<\=\ dVar12\)\ \{$	+2
 use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*dVar12\ =\ DOUBLE_001aa200;$	+1
 use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*dVar12\ =\ dVar12\ \*\ DOUBLE_001aa258;$	+3
 use	gldPackColorForSurfaceFormat	dVar12	greenChannelD	INFERRED	green component (clamped), then multiplied by the 8-bit scale in place	^\s*uVar3\ =\ \(uint\)\(int\)dVar12;$	+1

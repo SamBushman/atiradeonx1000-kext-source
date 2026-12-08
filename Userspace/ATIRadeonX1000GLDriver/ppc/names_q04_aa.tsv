@@ -182,7 +182,7 @@ local	ilAssembleProgram	local_cc	neverSetWord0cc	INFERRED	never set
 local	ilAssembleProgram	local_c8	texInstructionCount	INFERRED	count of opcode 0x5d/0x5e instructions
 local	ilAssembleProgram	local_c4	headerWord6Zero	INFERRED	programHeader[6] == 0
 local	ilAssembleProgram	local_7c	neverSetWord7c	INFERRED	never set
-local	ilAssembleProgram	local_78	convertedConstant	INFERRED	declaration float converted to int
+# STALE (#317, Dec 7 2026: ilAssembleProgram: neither local_78 nor convertedConstant occurs in ilAssembleProgram any more; the row is kept for its evidence text) local	ilAssembleProgram	local_78	convertedConstant	INFERRED	declaration float converted to int
 local	ilAssembleProgram	local_70	operandPtrA	INFERRED	pointer to the first remap operand token
 local	ilAssembleProgram	local_6c	inputMaskWordsPtr	INFERRED	pointer to inputMaskWords
 local	ilAssembleProgram	local_60	operandPtrB	INFERRED	pointer to the second remap operand extension

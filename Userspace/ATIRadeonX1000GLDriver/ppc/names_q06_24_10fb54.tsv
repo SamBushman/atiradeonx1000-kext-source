@@ -4,7 +4,7 @@ use	FUN_0010fb54	iVar3	bindingKind	INFERRED	FUN_0010e40c: kind of the export's b
 use	FUN_0010fb54	iVar3	exportRecordInst	INFERRED	instruction of the export record whose register is rewritten	^\s*iVar3\ =\ \*piVar8;$	+3
 use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*iVar4\ =\ 1;$	+1
 use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*iVar4\ =\ 0;$	+1
-use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*if\ \(iVar4\ <\ iVar5\)\ \{$	+2
+use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*iVar4\ \=\ iVar5\;$	+2
 use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*iVar4\ =\ iVar4\ \+\ 1;$	+1
 use	FUN_0010fb54	iVar4	slotEnd	INFERRED	highest slot used + 1, passed to FUN_0010fa24	^\s*return\ \(\(int\ \(\*\)\(\)\)FUN_0010fa24\)\(2,auStack_f8,iVar6,iVar4,\*\(undefined4\ \*\)\(param_3\ \+\ 0x418\)\);$	+1
 use	FUN_0010fb54	iVar5	assignedSlot	INFERRED	slot given to the export	^\s*iVar5\ =\ iVar6\ \+\ iVar3;$	+1

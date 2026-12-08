@@ -49,8 +49,8 @@ use	FUN_00064230	iVar13	outputsLeft	INFERRED	8 .. 0: output registers left to ex
 use	FUN_00064230	iVar13	outputsLeft	INFERRED	8 .. 0: output registers left to examine	^\s*iVar13\ =\ iVar13\ \+\ \-1;$	+2
 local	FUN_000656b0	param_1	glContext	INFERRED	GL context
 local	FUN_000656b0	local_70	variantKey	INFERRED	0x30-byte key (_memset to 0) that identifies the fixed-function vertex program variant in the variant cache (fpVariantCacheLookup/Insert)
-local	FUN_000656b0	local_68	variantKeyOutputMask	INFERRED	key word 2: glContext+0x1804, the enabled vertex output mask
-local	FUN_000656b0	local_64	variantKeyFlags	INFERRED	key word 3: glContext+0x44 bits 11/9 and byte glContext+0x11d3 << 2
+# STALE (#317, Dec 7 2026: FUN_000656b0: neither local_68 nor variantKeyOutputMask occurs in ffvpSelectPassThroughVariant any more; the row is kept for its evidence text) local	FUN_000656b0	local_68	variantKeyOutputMask	INFERRED	key word 2: glContext+0x1804, the enabled vertex output mask
+# STALE (#317, Dec 7 2026: FUN_000656b0: neither local_64 nor variantKeyFlags occurs in ffvpSelectPassThroughVariant any more; the row is kept for its evidence text) local	FUN_000656b0	local_64	variantKeyFlags	INFERRED	key word 3: glContext+0x44 bits 11/9 and byte glContext+0x11d3 << 2
 use	FUN_000656b0	uVar8	ctxFlags	INFERRED	glContext+0x44: context state flag word	^\s*uVar8\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x44\);$	+1
 use	FUN_000656b0	uVar8	ctxFlags	INFERRED	glContext+0x44: context state flag word	^\s*if\ \(\(uVar8\ \&\ 0xc00\)\ !=\ 0\)\ \{$	+3
 use	FUN_000656b0	uVar8	positionPassThrough	INFERRED	glContext+0x44 >> 10 & 1: argument of ffvpEmitPositionPassThrough	^\s*uVar8\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x44\)\ >>\ 10\ \&\ 1;$	+1

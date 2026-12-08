@@ -180,10 +180,10 @@ use	FUN_00103d78	dVar3	clampedValue	INFERRED	max(cappedAtMax, minLimit): the sat
 use	FUN_00103d78	dVar3	clampedValue	INFERRED	max(cappedAtMax, minLimit): the saturated result scaled afterwards	^\s*dVar3\ =\ dVar5;$	+1
 use	FUN_00103d78	dVar3	clampedValue	INFERRED	max(cappedAtMax, minLimit): the saturated result scaled afterwards	^\s*dVar3\ =\ dVar4;$@2	+1
 use	FUN_00103d78	fVar1	distanceToMax	INFERRED	maxLimit - value, sign selects the clamp	^\s*fVar1\ =\ \(float\)\(dVar3\ \-\ fparam_1\);$	+1
-use	FUN_00103d78	fVar1	distanceToMax	INFERRED	maxLimit - value, sign selects the clamp	^\s*if\ \(fVar1\ <\ 0\.0\)\ \{$	+1
-use	FUN_00103d78	fVar1	distanceToMax	INFERRED	maxLimit - value, sign selects the clamp	^\s*if\ \(\-fVar1\ <\ 0\.0\)\ \{$	+1
+use	FUN_00103d78	fVar1	distanceToMax	INFERRED	maxLimit - value, sign selects the clamp	^\s*if\ \(\!\(0\.0\ \<\=\ fVar1\)\)\ \{$	+1
+use	FUN_00103d78	fVar1	distanceToMax	INFERRED	maxLimit - value, sign selects the clamp	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar1\)\)\ \{$	+1
 use	FUN_00103d78	fVar1	distanceAboveMin	INFERRED	cappedAtMax - minLimit, sign selects the clamp	^\s*fVar1\ =\ \(float\)\(dVar4\ \-\ dVar5\);$	+1
-use	FUN_00103d78	fVar1	distanceAboveMin	INFERRED	cappedAtMax - minLimit, sign selects the clamp	^\s*if\ \(fVar1\ <\ 0\.0\)\ \{$@2	+1
-use	FUN_00103d78	fVar1	distanceAboveMin	INFERRED	cappedAtMax - minLimit, sign selects the clamp	^\s*if\ \(\-fVar1\ <\ 0\.0\)\ \{$@2	+1
+use	FUN_00103d78	fVar1	distanceAboveMin	INFERRED	cappedAtMax - minLimit, sign selects the clamp	^\s*if\ \(\!\(0\.0\ \<\=\ fVar1\)\)\ \{$@2	+1
+use	FUN_00103d78	fVar1	distanceAboveMin	INFERRED	cappedAtMax - minLimit, sign selects the clamp	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar1\)\)\ \{$@2	+1
 use	FUN_00104bf8	iVar7	remainingLanes	INFERRED	counts 4 lanes down	^\s*iVar7\ =\ 4;$	+1
 use	FUN_00104bf8	iVar7	remainingLanes	INFERRED	counts 4 lanes down	^\s*iVar7\ =\ iVar7\ \+\ \-1;$	+2

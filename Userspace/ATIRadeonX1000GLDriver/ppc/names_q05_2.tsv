@@ -27,7 +27,7 @@ local	FUN_000e5570	puVar7	replayStack	INFERRED	ilReader[0x22] replay stack vecto
 local	FUN_000e44c4	fVar1	laneValue	INFERRED	one source component after swizzle select (0..3 = stored lane, 4 = 0.0, 5 = 1.0), before modifiers
 local	FUN_000e44c4	fVar2	modifiedComponent	INFERRED	component after the invert/bias/x2/clamp modifier bits
 use	FUN_000e44c4	fVar3	zeroConst	INFERRED	FLOAT_001aa0d4 = 0.0	^\s*fVar3\ =\ FLOAT_001aa0d4;$	+1
-use	FUN_000e44c4	fVar3	zeroConst	INFERRED	FLOAT_001aa0d4 = 0.0	^\s*if\ \(\(\(\(param_4\ \&\ 0x80000\)\ !=\ 0\)\ \&\&\ \(fVar2\ =\ FLOAT_001aa114,\ fVar3\ <=\ fVar1\)\)\ \&\&$	+2
+use	FUN_000e44c4	fVar3	zeroConst	INFERRED	FLOAT_001aa0d4 = 0.0	^\s*if\ \(\(\(\(param_4\ \&\ 0x80000\)\ \!\=\ 0\)\ \&\&\ \(fVar2\ \=\ FLOAT_001aa114\,\ \!\(fVar1\ \<\ fVar3\)\)\)\ \&\&$	+2
 use	FUN_000e44c4	fVar3	divisor	INFERRED	divide-by-component factor: 1.0 or the selected lane (bits 0xe00000)	^\s*fVar3\ =\ FLOAT_001aa0e8;$	+1
 use	FUN_000e44c4	fVar3	divisor	INFERRED	divide-by-component factor: 1.0 or the selected lane (bits 0xe00000)	^\s*fVar3\ =\ \*\(float\ \*\)\(param_3\ \+\ uVar8\ \*\ 4\);$	+1
 use	FUN_000e44c4	fVar3	divisor	INFERRED	divide-by-component factor: 1.0 or the selected lane (bits 0xe00000)	^\s*fVar4\ =\ \*\(float\ \*\)\(uVar8\ \+\ param_3\)\ /\ fVar3;$	+1

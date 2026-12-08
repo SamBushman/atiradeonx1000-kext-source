@@ -33,10 +33,10 @@ use	FUN_000a9070	uVar13	envSrcShortCopy	INFERRED	16-bit environment field widene
 use	FUN_000a9070	uVar13	envSrcShortCopy	INFERRED	16-bit environment field widened for the bit-pattern remap	^\s*if\ \(uVar13\ !=\ uVar7\)\ \{$@3	+1
 use	FUN_000a9070	uVar13	envSrcShortCopy	INFERRED	16-bit environment field widened for the bit-pattern remap	^\s*\*puVar11\ =\ \(\(uVar13\ \*\ 0x11\ >>\ 4\ \&\ 1\ \|\ uVar13\ \*\ 0x37\ >>\ 6\ \&\ 2\ \|\ uVar13\ \*\ 0x51\ >>\ 7\ \&\ 4\ \|$	+2
 use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ =\ 1;$	+1
-use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ =\ 3\ \-\ \(fVar1\ <=\ FLOAT_001aa158\);$	+1
+use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ \=\ 3\ \-\ \(\!\(FLOAT_001aa158\ \<\ fVar1\)\)\;$	+1
 use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*puVar11\[1\]\ =\ \(uVar13\ \&\ 3\)\ <<\ 0xb\ \|\ puVar11\[1\]\ \&\ 0xffffe7ff;$	+1
 use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ =\ 1;$@2	+1
-use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ =\ 3\ \-\ \(fVar3\ <=\ FLOAT_001aa158\);$	+1
+use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*uVar13\ \=\ 3\ \-\ \(\!\(FLOAT_001aa158\ \<\ fVar3\)\)\;$	+1
 use	FUN_000a9070	uVar13	filterKind	INFERRED	1, or 3 - (float <= FLOAT_001aa158): combiner filter kind code	^\s*puVar11\[1\]\ =\ \(uVar13\ \&\ 3\)\ <<\ 0x11\ \|\ puVar11\[1\]\ \&\ 0xfff9ffff;$	+1
 local	FUN_000a9070	iVar14	unitCombinerBase8	INFERRED	glContextPtr4 + 0x1ae4 + unit * 8: first combiner word pair of the unit
 local	FUN_000a9070	iVar15	streamBase	INFERRED	glContextPtr4 + 0x240, the embedded stream object

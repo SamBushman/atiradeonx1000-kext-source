@@ -398,12 +398,12 @@ use	FUN_001102e0	iVar8	laneCounter	INFERRED	lane counter 0..3	^\s*bVar1\ =\ iVar
 use	FUN_001102e0	iVar8	laneCounter	INFERRED	lane counter 0..3	^\s*iVar8\ =\ iVar8\ \+\ 1;$@5	+1
 use	FUN_001102e0	iVar8	laneCounter	INFERRED	lane counter 0..3	^\s*iVar8\ =\ 0;$@6	+1
 use	FUN_001102e0	iVar8	laneCounter	INFERRED	lane counter 0..3	^\s*FUN_00104104\(\*puVar11,iVar8,0,0\);$	+3
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$	+2
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$@2	+2
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$@3	+2
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$@4	+2
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$@5	+2
-use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\);$@6	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
+use	FUN_001102e0	iVar8	packingSupported	INFERRED	result of the target vtable query (+0xc4) that enables the second packing stage	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xc4\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$@4	+2
 use	FUN_001102e0	iVar8	needsLaneFixup	INFERRED	FUN_0010ecb8 result for the entry instruction	^\s*iVar8\ =\ FUN_0010ecb8\(\*piVar24\);$	+2
 use	FUN_001102e0	iVar8	groupSizeRemaining	INFERRED	countdown from 4	^\s*iVar8\ =\ 4;$	+1
 use	FUN_001102e0	iVar8	groupSizeRemaining	INFERRED	countdown from 4	^\s*if\ \(\(iVar8\ ==\ piVar24\[5\]\)\ \&\&\ \(uVar31\ =\ 0,\ 0\ <\ \(int\)uVar7\)\)\ \{$	+1
@@ -549,7 +549,7 @@ use	FUN_001102e0	iVar14	swapEntryInst	INFERRED	instruction of the entry while it
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*iVar14\ =\ 0;$	+1
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*\*\(undefined4\ \*\)\(local_54\ \+\ iVar14\)\ =\ 0;$	+2
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*iVar14\ =\ 0;$@2	+1
-use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*\*\(undefined1\ \*\)\(\(int\)local_94\ \+\ iVar14\ \+\ \-4\)\ =\ 0;$	+2
+use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*\*\(undefined1\ \*\)\(\(int\)\&local_98\ \+\ iVar14\)\ \=\ 0\;$	+2
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*\*\(int\ \*\)\(local_54\ \+\ iVar14\ \*\ 4\)\ =\ \*piVar13;$	+1
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*\*\(int\ \*\)\(iVar16\ \+\ 0x18\)\ =\ iVar14;$	+1
 use	FUN_001102e0	iVar14	laneStep	INFERRED	lane counter 0..3	^\s*bVar1\ =\ iVar14\ !=\ 3;$	+1

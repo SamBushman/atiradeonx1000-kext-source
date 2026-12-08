@@ -96,7 +96,7 @@ use	FUN_00178e90	fVar2	laneOneResult	INFERRED	result of lane 1: max(x,0) when x 
 use	FUN_00178e90	fVar2	laneOneResult	INFERRED	result of lane 1: max(x,0) when x > 0, else 0	^\s*fVar2\ =\ fVar1;$	+1
 use	FUN_00178e90	fVar2	laneOneResult	INFERRED	result of lane 1: max(x,0) when x > 0, else 0	^\s*\*param_1\ =\ fVar2;$	+1
 use	FUN_00178e90	fVar3	xValue	INFERRED	constant x of the LIT instruction	^\s*fVar3\ =\ \*pfVar4;$	+3
-use	FUN_00178e90	fVar3	xValue	INFERRED	constant x of the LIT instruction	^\s*if\ \(\-fVar3\ <\ 0\.0\)\ \{$	+1
+use	FUN_00178e90	fVar3	xValue	INFERRED	constant x of the LIT instruction	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar3\)\)\ \{$	+1
 use	FUN_00178e90	fVar3	clampHigh	INFERRED	upper clamp 128.0 or the exponent value	^\s*fVar3\ =\ 128\.0;$	+1
 use	FUN_00178e90	fVar3	clampHigh	INFERRED	upper clamp 128.0 or the exponent value	^\s*fVar3\ =\ local_58\[3\];$	+1
 use	FUN_00178e90	fVar3	clampHigh	INFERRED	upper clamp 128.0 or the exponent value	^\s*fVar1\ =\ fVar3;$@2	+1
@@ -114,8 +114,8 @@ use	FUN_0017d6ac	bVar2	valueFlags	INFERRED	flag byte (+9) of the value-number re
 use	FUN_0017d6ac	bVar2	valueFlags	INFERRED	flag byte (+9) of the value-number record: negate / abs / scale flags	^\s*bVar2\ =\ \*\(byte\ \*\)\(iVar5\ \+\ 9\);$@2	+2
 use	FUN_0017d6ac	bVar2	valueFlags	INFERRED	flag byte (+9) of the value-number record: negate / abs / scale flags	^\s*bVar2\ =\ \*\(byte\ \*\)\(iVar5\ \+\ 9\);$@3	+1
 use	FUN_0017d6ac	bVar2	valueFlags	INFERRED	flag byte (+9) of the value-number record: negate / abs / scale flags	^\s*if\ \(\(bVar2\ \&\ 2\)\ !=\ 0\)\ \{$	+1
-use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*fVar10\ =\ GH_U2F\(0x7fff0000U\);$	+1
-use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*if\ \(\(GH_F2U\(fVar10\)\ ==\ 0x7fff0000U\)\)\ \{$	+2
+use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*fVar10\ \=\ GH_U2F\(0x7ffffffeU\)\;$	+1
+use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*if\ \(\(GH_F2U\(fVar10\)\ \=\=\ 0x7ffffffeU\)\)\ \{$	+2
 use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*else\ if\ \(fVar10\ !=\ \*pfVar3\)\ \{$	+1
 use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*iVar5\ =\ FUN_00173e10\(\*\(undefined4\ \*\)\(param_1\ \+\ 0x238\),\ GH_F2U\(fVar10\)\);$	+1
 use	FUN_0017d6ac	fVar10	commonValue	INFERRED	constant common to all written lanes (0x7fff0000 until the first lane)	^\s*\*\(float\ \*\)\(\(int\)param_2\ \+\ iVar5\)\ =\ fVar10;$	+1

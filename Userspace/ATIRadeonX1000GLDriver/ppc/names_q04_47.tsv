@@ -1,7 +1,7 @@
 use	FUN_000b6f20	fVar1	texObjectBias	INFERRED	float at texture object +0x4c, added to the unit bias (ctx unit +0x470) to give the combined bias	^\s*fVar1\ =\ \*\(float\ \*\)\(param_2\ \+\ 0x4c\);$	+1
 use	FUN_000b6f20	fVar1	texObjectBias	INFERRED	float at texture object +0x4c, added to the unit bias (ctx unit +0x470) to give the combined bias	^\s*dVar13\ =\ \(double\)\(float\)\(\(double\)\(fVar1\ \+\ fVar2\)\ \+\ dVar11\);$	+1
 use	FUN_000b6f20	fVar1	extentDiff	INFERRED	difference of the two ratios (engine+0x15c)/FLOAT_001aa1b4 and (engine+0x160)/FLOAT_001aa1b8, used to pick the larger	^\s*fVar1\ =\ \(float\)\(dVar14\ \-\ dVar12\);$	+2
-use	FUN_000b6f20	fVar1	extentDiff	INFERRED	difference of the two ratios (engine+0x15c)/FLOAT_001aa1b4 and (engine+0x160)/FLOAT_001aa1b8, used to pick the larger	^\s*if\ \(\-fVar1\ <\ 0\.0\)\ \{$	+1
+use	FUN_000b6f20	fVar1	extentDiff	INFERRED	difference of the two ratios (engine+0x15c)/FLOAT_001aa1b4 and (engine+0x160)/FLOAT_001aa1b8, used to pick the larger	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar1\)\)\ \{$	+1
 use	FUN_000b6f20	fVar1	scaledBias	INFERRED	max ratio * combined bias * FLOAT_001aa1a8 + max ratio	^\s*dVar11\ =\ \(double\)\(fVar1\ \*\ FLOAT_001aa1ac\);$	+1
 use	FUN_000b6f20	fVar1	scaledBias	INFERRED	max ratio * combined bias * FLOAT_001aa1a8 + max ratio	^\s*dVar14\ =\ \(double\)\(fVar1\ \*\ FLOAT_001aa1bc\);$	+2
 use	FUN_000b6f20	fVar1	scaledBias	INFERRED	max ratio * combined bias * FLOAT_001aa1a8 + max ratio	^\s*uVar6\ =\ \(uint\)\(int\)\(fVar1\ \*\ FLOAT_001aa1bc\);$	+1

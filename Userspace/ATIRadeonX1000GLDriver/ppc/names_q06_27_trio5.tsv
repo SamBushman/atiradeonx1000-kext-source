@@ -35,7 +35,7 @@ use	FUN_0010fc88	iVar3	exportInstA	INFERRED	instruction of the export record (fi
 use	FUN_0010fc88	iVar3	exportInstB	INFERRED	instruction of the export record (second read)	^\s*iVar3\ =\ \*piVar6;$@2	+3
 use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*iVar5\ =\ 1;$	+1
 use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*iVar5\ =\ 0;$	+1
-use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*if\ \(iVar5\ <\ iVar1\)\ \{$	+2
+use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*iVar5\ \=\ iVar1\;$	+2
 use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*iVar5\ =\ iVar5\ \+\ 1;$	+1
 use	FUN_0010fc88	iVar5	slotEnd	INFERRED	highest slot assigned + 1, passed to FUN_0010fa24	^\s*return\ \(\(int\ \(\*\)\(\)\)FUN_0010fa24\)\(param_1,auStack_f8,iVar7,iVar5,\*\(undefined4\ \*\)\(param_4\ \+\ 0x418\)\);$	+1
 use	FUN_0010fc88	iVar7	outputBase	INFERRED	program output base (+0x3f0)	^\s*iVar7\ =\ \*\(int\ \*\)\(param_4\ \+\ 0x3f0\);$	+1

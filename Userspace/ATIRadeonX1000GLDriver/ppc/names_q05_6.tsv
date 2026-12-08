@@ -189,9 +189,9 @@ use	FUN_000f07a8	iVar15	pushedUnwrittenSelectB	INFERRED	copy of unwrittenLanesSe
 use	FUN_000f07a8	iVar15	vtable0x64Result	INFERRED	consumer vtable +0x64 query (+100)	^\s*iVar15\ =\ \(\*\*\(code\ \*\*\)\(\*piVar3\ \+\ 100\)\)\(piVar3\);$	+2
 use	FUN_000f07a8	iVar15	vtable0x64Result	INFERRED	consumer vtable +0x64 query (+100)	^\s*iVar15\ =\ \(\*\*\(code\ \*\*\)\(\*piVar3\ \+\ 100\)\)\(piVar3\);$@2	+2
 use	FUN_000f07a8	iVar15	selectIsIdentity	INFERRED	SelectWord__areCompatible(writtenLanesSelect, 0x10203): identity xyzw swizzle test	^\s*iVar15\ =\ FUN_000f2d18\(local_84,0x10203\);$	+3
-use	FUN_000f07a8	iVar15	sourceIsConstant	INFERRED	operand vreg vtable +0x48 query: source is a constant register	^\s*iVar15\ =\ \(\*\*\(code\ \*\*\)\(\*piVar14\ \+\ 0x48\)\)\(\);$	+2
+use	FUN_000f07a8	iVar15	sourceIsConstant	INFERRED	operand vreg vtable +0x48 query: source is a constant register	^\s*iVar15\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar14\ \+\ 0x48\)\)\(piVar14\)\;$	+2
 use	FUN_000f07a8	iVar15	constantsEncodable	INFERRED	hardware-info vtable +0xe8 on the 1.0 constant quad	^\s*iVar15\ =\ \(\*\*\(code\ \*\*\)\(\*piVar14\ \+\ 0xe8\)\)\(piVar14,local_74,auStack_78,0x10203\);$	+2
-use	FUN_000f07a8	iVar15	sourceVtable0x7cResult	INFERRED	operand vreg vtable +0x7c query	^\s*iVar15\ =\ \(\*\*\(code\ \*\*\)\(\*piVar14\ \+\ 0x7c\)\)\(\);$	+4
+use	FUN_000f07a8	iVar15	sourceVtable0x7cResult	INFERRED	operand vreg vtable +0x7c query	^\s*iVar15\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar14\ \+\ 0x7c\)\)\(piVar14\)\;$	+4
 use	FUN_000f07a8	iVar8	pushedUnwrittenSelect	INFERRED	copy of unwrittenLanesSelect pushed on the mask stack	^\s*iVar8\ =\ local_80;$	+1
 use	FUN_000f07a8	iVar8	pushedUnwrittenSelect	INFERRED	copy of unwrittenLanesSelect pushed on the mask stack	^\s*\*piVar14\ =\ iVar8;$	+1
 use	FUN_000f07a8	bVar1	allSourcesForwardable	INFERRED	cleared when a source cannot be forwarded with the written-lanes select	^\s*bVar1\ =\ true;$	+1
@@ -666,7 +666,7 @@ local	FUN_000e2524	param_2	result	INFERRED	output object: +0xf8 status (0/1/2), 
 local	FUN_000e2524	param_3	request	INFERRED	compile request parsed by FUN_00193c00
 local	FUN_000e2524	param_4	requestFlags	INFERRED	flag word passed to Compiler__applyRequestFlags
 local	FUN_000e2524	param_5	compileInput	INFERRED	stored at compiler+0x398 (compile input object)
-use	IRInst__canFoldConstantSource	iVar5	constEncodable	INFERRED	hardware-info vtable +0xf0 on the (signed) float constant: nonzero when it can be encoded as an immediate	^\s*iVar5\ =\ \(\*\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(dVar9,piVar7\);$	+2
+use	IRInst__canFoldConstantSource	iVar5	constEncodable	INFERRED	hardware-info vtable +0xf0 on the (signed) float constant: nonzero when it can be encoded as an immediate	^\s*iVar5\ \=\ \(\(int\ \(\*\)\(int\ \*\,\ double\)\)\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(piVar7\,dVar9\)\;$	+2
 use	IRInst__canFoldConstantSource	iVar5	operandRecordB	INFERRED	operand record of inst operandIndex	^\s*iVar5\ =\ FUN_001054ec\(param_1,param_2\);$@2	+6
 use	IRInst__canFoldConstantSource	iVar3	inst2Foldable	INFERRED	FUN_0011379c(compiler, inst2): inst2 is a foldable mov	^\s*iVar3\ =\ FUN_0011379c\(\*\(undefined4\ \*\)\(param_4\ \+\ 8\),param_3\);$	+2
 use	IRInst__canFoldConstantSource	bVar1	notLastLane	INFERRED	loop continue flag (lane != 3)	^\s*bVar1\ =\ iVar8\ !=\ 3;$	+1
@@ -684,15 +684,15 @@ use	IRInst__canFoldConstantSource	uVar6	selectedComponentB	INFERRED	component se
 use	IRInst__canFoldConstantSource	uVar6	selectedComponentB	INFERRED	component selected by the lane of the operand record (negatable path)	^\s*dVar9\ =\ \(double\)\*\(float\ \*\)\(uVar6\ \*\ 0x18\ \+\ iVar3\ \+\ 0x20\);$	+1
 use	IRInst__canFoldConstantSource	uVar6	selectedComponentB	INFERRED	component selected by the lane of the operand record (negatable path)	^\s*dVar9\ =\ \-\(double\)\*\(float\ \*\)\(uVar6\ \*\ 0x18\ \+\ iVar3\ \+\ 0x20\);$	+1
 use	IRInst__canFoldConstantSource	piVar7	hardwareInfo	INFERRED	compiler+0x30c hardware-info object (vtable +0xf0 immediate query)	^\s*piVar7\ =\ \*\(int\ \*\*\)\(\*\(int\ \*\)\(param_4\ \+\ 8\)\ \+\ 0x30c\);$	+1
-use	IRInst__canFoldConstantSource	piVar7	hardwareInfo	INFERRED	compiler+0x30c hardware-info object (vtable +0xf0 immediate query)	^\s*iVar5\ =\ \(\*\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(dVar9,piVar7\);$	+1
+use	IRInst__canFoldConstantSource	piVar7	hardwareInfo	INFERRED	compiler+0x30c hardware-info object (vtable +0xf0 immediate query)	^\s*iVar5\ \=\ \(\(int\ \(\*\)\(int\ \*\,\ double\)\)\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(piVar7\,dVar9\)\;$	+1
 use	IRInst__canFoldConstantSource	piVar7	hardwareInfo	INFERRED	compiler+0x30c hardware-info object (vtable +0xf0 immediate query)	^\s*piVar7\ =\ \*\(int\ \*\*\)\(\*\(int\ \*\)\(param_4\ \+\ 8\)\ \+\ 0x30c\);$@2	+1
 use	IRInst__canFoldConstantSource	piVar7	hardwareInfo	INFERRED	compiler+0x30c hardware-info object (vtable +0xf0 immediate query)	^\s*if\ \(\(uVar2\ !=\ 4\)\ \&\&$	+4
 use	IRInst__canFoldConstantSource	dVar9	constValue	INFERRED	float constant of the selected component, negated when negateFlag	^\s*dVar9\ =\ \(double\)\*\(float\ \*\)\(uVar6\ \*\ 0x18\ \+\ iVar3\ \+\ 0x20\);$	+1
 use	IRInst__canFoldConstantSource	dVar9	constValue	INFERRED	float constant of the selected component, negated when negateFlag	^\s*dVar9\ =\ \-\(double\)\*\(float\ \*\)\(uVar6\ \*\ 0x18\ \+\ iVar3\ \+\ 0x20\);$	+1
-use	IRInst__canFoldConstantSource	dVar9	constValue	INFERRED	float constant of the selected component, negated when negateFlag	^\s*iVar5\ =\ \(\*\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(dVar9,piVar7\);$	+1
+use	IRInst__canFoldConstantSource	dVar9	constValue	INFERRED	float constant of the selected component, negated when negateFlag	^\s*iVar5\ \=\ \(\(int\ \(\*\)\(int\ \*\,\ double\)\)\*\(code\ \*\*\)\(\*piVar7\ \+\ 0xf0\)\)\(piVar7\,dVar9\)\;$	+1
 use	FUN_000f14f8	iVar12	vtable	INFERRED	vtable pointer of the object	^\s*iVar12\ =\ \*piVar7;$	+1
 use	FUN_000f14f8	iVar12	vtable	INFERRED	vtable pointer of the object	^\s*iVar12\ =\ \(\*\*\(code\ \*\*\)\(iVar12\ \+\ 0x7c\)\)\(piVar7\);$	+7
-use	FUN_000f14f8	iVar9	sourceCheckResult	INFERRED	scratch for the successive source suitability queries (vtable +0x7c, FUN_0011379c, scheduling distance, vtable +0x28)	^\s*iVar9\ =\ \(\*\*\(code\ \*\*\)\(\*piVar8\ \+\ 0x7c\)\)\(\);$	+7
+use	FUN_000f14f8	iVar9	sourceCheckResult	INFERRED	scratch for the successive source suitability queries (vtable +0x7c, FUN_0011379c, scheduling distance, vtable +0x28)	^\s*iVar9\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar8\ \+\ 0x7c\)\)\(piVar8\)\;$	+7
 use	FUN_000f14f8	bVar1	singleFold	INFERRED	foldedCount == 1	^\s*bVar1\ =\ iVar12\ ==\ 1;$	+1
 use	FUN_000f14f8	bVar1	singleFold	INFERRED	foldedCount == 1	^\s*if\ \(bVar1\)\ \{$	+1
 use	RegisterMap__findConstVectorExact	piVar2	vectorSlot	INFERRED	element reference in the constant instruction vector	^\s*piVar2\ =\ \(int\ \*\)\(uVar7\ \*\ 4\ \+\ puVar8\[2\]\);$	+1
@@ -894,8 +894,8 @@ use	FUN_000fd5c8	iVar34	firstSourceWordIndex	INFERRED	number of destination toke
 use	FUN_000fd5c8	iVar34	usedBitmapWord	INFERRED	address of the 32-bit word of the used-register bitmap holding sourceRegisterIndex	^\s*iVar34\ =\ \(uVar44\ >>\ 3\ \&\ 0x1ffffffc\)\ \+\ \*\(int\ \*\)\(param_1\ \+\ 0x434\);$	+2
 use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*if\ \(\(iVar43\ !=\ 0\)\ \&\&\ \(iVar34\ =\ FUN_000f30d4\(local_178\),\ 1\ <\ \(int\)ppppppuVar38\)\)\ \{$	+1
 use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*CONCAT31\(\(int3\)\(\(uint\)ppppppuVar48\ >>\ 8\),$	+2
-use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*CONCAT13\(\*\(undefined1\ \*\)\(\(int\)\&local_104\ \+\ iVar34\),\(int3\)ppppppuVar48\);$	+1
-use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*\(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_104\)\ \+\ 2\)\)\ =\ CONCAT11\(\*\(undefined1\ \*\)\(\(int\)\&local_104\ \+\ iVar34\),\(char\)ppppppuVar48\);$	+1
+use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*CONCAT13\(\*\(undefined1\ \*\)\(\(int\)local_104\ \+\ iVar34\)\,\(int3\)ppppppuVar48\)\;$	+1
+use	FUN_000fd5c8	iVar34	firstWrittenLane	INFERRED	SelectWord::firstWrittenComponent of the staged select word	^\s*\(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)local_104\ \+\ 2\)\)\ \=\ CONCAT11\(\*\(undefined1\ \*\)\(\(int\)local_104\ \+\ iVar34\)\,\(char\)ppppppuVar48\)\;$	+1
 use	FUN_000fd5c8	iVar34	hwQueryResult	INFERRED	hardware-info vtable +0x34 query result	^\s*iVar34\ =\ \(\*\*\(code\ \*\*\)\(\*piVar18\ \+\ 0x34\)\)\(piVar18,ppppppuVar19\);$	+2
 use	FUN_000fd5c8	iVar34	selectedLane	INFERRED	lane index picked by the mask scan (last lane whose mask byte is 0), -1 when none	^\s*iVar34\ =\ \-1;$	+1
 use	FUN_000fd5c8	iVar34	selectedLane	INFERRED	lane index picked by the mask scan (last lane whose mask byte is 0), -1 when none	^\s*iVar21\ =\ iVar34;$	+1
@@ -989,7 +989,7 @@ use	FUN_000fd5c8	iVar43	nextListNode	INFERRED	next link (+8) of the pending inst
 use	FUN_000fd5c8	iVar43	nextListNode	INFERRED	next link (+8) of the pending instruction list node being flushed	^\s*iVar43\ =\ \*\(int\ \*\)\(local_164\ \+\ 8\);$@2	+1
 use	FUN_000fd5c8	iVar43	nextListNode	INFERRED	next link (+8) of the pending instruction list node being flushed	^\s*while\ \(iVar47\ =\ iVar43,\ iVar47\ !=\ 0\)\ \{$@6	+1
 use	FUN_000fd5c8	iVar43	nextListNode	INFERRED	next link (+8) of the pending instruction list node being flushed	^\s*iVar43\ =\ \*\(int\ \*\)\(iVar47\ \+\ 8\);$@6	+1
-use	FUN_000fd5c8	iVar43	loadInterpRecord	INFERRED	record returned by the virtual register vtable +0x2c query: lane kind/index are set on it	^\s*iVar43\ =\ \(\*\*\(code\ \*\*\)\(\*piVar18\ \+\ 0x2c\)\)\(\);$	+1
+use	FUN_000fd5c8	iVar43	loadInterpRecord	INFERRED	record returned by the virtual register vtable +0x2c query: lane kind/index are set on it	^\s*iVar43\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar18\ \+\ 0x2c\)\)\(piVar18\)\;$	+1
 use	FUN_000fd5c8	iVar43	loadInterpRecord	INFERRED	record returned by the virtual register vtable +0x2c query: lane kind/index are set on it	^\s*\*\(uint\ \*\*\*\*\*\*\*\)\(iVar43\ \+\ 0x140\)\ =\ ppppppuVar19;$	+1
 use	FUN_000fd5c8	iVar43	loadInterpRecord	INFERRED	record returned by the virtual register vtable +0x2c query: lane kind/index are set on it	^\s*FUN_00104104\(iVar43,iVar47,iVar34,ppppppuVar19\);$	+1
 use	FUN_000fd5c8	iVar43	exportVReg	INFERRED	virtual register of type 0x2c (FUN_00127534 lookup, FUN_001275a0 create) used as operand 0 and 1	^\s*iVar43\ =\ FUN_00127534\(\*\(undefined4\ \*\)\(param_1\ \+\ 0x3ac\),0x2c,0,0\);$	+2
@@ -1015,10 +1015,10 @@ use	FUN_000fd5c8	iVar43	scopeObject	INFERRED	scope object (loop/if) taken from t
 use	FUN_000fd5c8	iVar43	scopeObject	INFERRED	scope object (loop/if) taken from the top element of the scope stack: +0x150 continue target, +0x154 break target, +0x138/+0x13c counters	^\s*FUN_000ec178\(ppppppuVar48,iVar43,\*\(undefined4\ \*\)\(iVar43\ \+\ 300\),in_r6\);$	+1
 use	FUN_000fd5c8	iVar43	scopeObject	INFERRED	scope object (loop/if) taken from the top element of the scope stack: +0x150 continue target, +0x154 break target, +0x138/+0x13c counters	^\s*\*\(undefined4\ \*\)\(iVar43\ \+\ 0x13c\)\ =\ 1;$	+1
 use	FUN_000fd5c8	iVar43	scopeObject	INFERRED	scope object (loop/if) taken from the top element of the scope stack: +0x150 continue target, +0x154 break target, +0x138/+0x13c counters	^\s*iVar43\ =\ \*piVar18;$@4	+3
-use	FUN_000fd5c8	iVar43	savedRegisterIndex	INFERRED	register index saved in local_100, stored into operand 0 (+8)	^\s*iVar43\ =\ local_100;$	+1
+use	FUN_000fd5c8	iVar43	savedRegisterIndex	INFERRED	register index saved in local_100, stored into operand 0 (+8)	^\s*iVar43\ \=\ local_104\[1\]\;$	+1
 use	FUN_000fd5c8	iVar43	savedRegisterIndex	INFERRED	register index saved in local_100, stored into operand 0 (+8)	^\s*\*\(int\ \*\)\(iVar20\ \+\ 8\)\ =\ iVar43;$	+1
 use	FUN_000fd5c8	iVar43	savedRegisterIndex	INFERRED	register index saved in local_100, stored into operand 0 (+8)	^\s*\*\(int\ \*\)\(iVar20\ \+\ 8\)\ =\ iVar43;$@2	+1
-use	FUN_000fd5c8	iVar43	scopeQueryResult	INFERRED	virtual query (vtable +0x38/+0x3c or slots 0xe/0xf) of the scope/block object	^\s*iVar43\ =\ \(\*\*\(code\ \*\*\)\(\*piVar18\ \+\ 0x38\)\)\(\);$	+2
+use	FUN_000fd5c8	iVar43	scopeQueryResult	INFERRED	virtual query (vtable +0x38/+0x3c or slots 0xe/0xf) of the scope/block object	^\s*iVar43\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar18\ \+\ 0x38\)\)\(piVar18\)\;$	+2
 use	FUN_000fd5c8	iVar43	scopeQueryResult	INFERRED	virtual query (vtable +0x38/+0x3c or slots 0xe/0xf) of the scope/block object	^\s*iVar43\ =\ \(\*\(code\ \*\)\(\*ppppuVar51\)\[0xe\]\)\(ppppuVar51\);$	+2
 use	FUN_000fd5c8	iVar43	scopeQueryResult	INFERRED	virtual query (vtable +0x38/+0x3c or slots 0xe/0xf) of the scope/block object	^\s*iVar43\ =\ \(\*\(code\ \*\)\(\*local_184\)\[0xe\]\)\(\);$	+2
 use	FUN_000fd5c8	iVar43	tableOpcode	INFERRED	opcode read from the opcode table while searching for ilOpcode	^\s*iVar43\ =\ \*piVar18;$@3	+1
@@ -1040,7 +1040,7 @@ use	FUN_000fd5c8	iVar43	transformFailed	INFERRED	FUN_0012f0f8 result; nonzero sk
 use	FUN_000fd5c8	iVar43	breakTargetBlockB	INFERRED	scope+0x154 break target block of the structured scope	^\s*iVar43\ =\ \*\(int\ \*\)\(iVar20\ \+\ 0x154\);$	+3
 use	FUN_000fd5c8	iVar43	breakTargetBlockB	INFERRED	scope+0x154 break target block of the structured scope	^\s*FUN_000ec3ac\(param_1,iVar43,ppppppuVar48\);$	+2
 use	FUN_000fd5c8	iVar43	breakTargetBlockB	INFERRED	scope+0x154 break target block of the structured scope	^\s*\*\(uint\ \*\*\*\*\*\)\(iVar43\ \+\ 0xb8\)\ =\ local_188;$	+1
-use	FUN_000fd5c8	iVar43	cachedTempIndex	INFERRED	temp register index cached per template token in the local_104 array, allocated on first use	^\s*iVar43\ =\ \(\&local_104\)\[uVar10\ \-\ 0x55\];$	+5
+use	FUN_000fd5c8	iVar43	cachedTempIndex	INFERRED	temp register index cached per template token in the local_104 array, allocated on first use	^\s*iVar43\ \=\ local_104\[uVar10\ \-\ 0x55\]\;$	+5
 use	FUN_000fd5c8	iVar43	cachedTempIndex	INFERRED	temp register index cached per template token in the local_104 array, allocated on first use	^\s*\*\(int\ \*\)\(iVar20\ \+\ 8\)\ =\ iVar43;$@3	+1
 use	FUN_000fd5c8	iVar43	loadedProgramValue	INFERRED	value loaded from the program table used for the operand (+0x10)	^\s*iVar43\ =\ \*\(int\ \*\)\(local_60\ \+\ \-0x2c30\);$	+2
 use	FUN_000fd5c8	iVar43	loadedProgramValue	INFERRED	value loaded from the program table used for the operand (+0x10)	^\s*\*\(int\ \*\)\(iVar20\ \+\ 0x10\)\ =\ iVar43;$	+1
@@ -1138,9 +1138,9 @@ use	FUN_000fd5c8	ppppppuVar48	operandLoopIndex	INFERRED	operand index 0.. while 
 use	FUN_000fd5c8	ppppppuVar48	operandLoopIndex	INFERRED	operand index 0.. while operands are copied	^\s*ppppppuVar48\ =\ \(uint\ \*\*\*\*\*\*\)\(\(int\)ppppppuVar48\ \+\ 1\);$	+2
 use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*ppppppuVar48\ =\ \*\(uint\ \*\*\*\*\*\*\*\)\(iVar43\ \+\ 0x10\);$	+2
 use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*CONCAT31\(\(int3\)\(\(uint\)ppppppuVar48\ >>\ 8\),$	+2
-use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*CONCAT13\(\*\(undefined1\ \*\)\(\(int\)\&local_104\ \+\ iVar34\),\(int3\)ppppppuVar48\);$	+1
-use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*\(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)\&\(local_104\)\ \+\ 0\)\)\ =\ \(undefined2\)\(\(uint\)ppppppuVar48\ >>\ 0x10\);$	+2
-use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*ppppppuVar48\ =\ local_104;$	+1
+use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*CONCAT13\(\*\(undefined1\ \*\)\(\(int\)local_104\ \+\ iVar34\)\,\(int3\)ppppppuVar48\)\;$	+1
+use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*\(\*\(unsigned\ short\ \*\)\(\(unsigned\ char\ \*\)local_104\ \+\ 0\)\)\ \=\ \(undefined2\)\(\(uint\)ppppppuVar48\ \>\>\ 0x10\)\;$	+2
+use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*ppppppuVar48\ \=\ local_104\[0\]\;$	+1
 use	FUN_000fd5c8	ppppppuVar48	destSelectWordCopy	INFERRED	select word of operand 0 (+0x10) copied through local_104 and rewritten	^\s*\*\(uint\ \*\*\*\*\*\*\*\)\(iVar43\ \+\ 0x10\)\ =\ ppppppuVar48;$	+1
 use	FUN_000fd5c8	ppppppuVar19	interpRegisterNumber	INFERRED	register number of the interpolant declaration (0xf with hardware flag 0x80, else token short)	^\s*ppppppuVar19\ =\ \(uint\ \*\*\*\*\*\*\)\(\(int\)\(\(unsigned\ char\ \*\)0xc\)\ \+\ 3\);$	+1
 use	FUN_000fd5c8	ppppppuVar19	interpRegisterNumber	INFERRED	register number of the interpolant declaration (0xf with hardware flag 0x80, else token short)	^\s*ppppppuVar19\ =\ \(uint\ \*\*\*\*\*\*\)\(int\)\*\(short\ \*\)\(\(int\)\*param_2\[0x19\]\ \+\ 2\);$	+1
@@ -1761,7 +1761,7 @@ local	FUN_000fd5c8	local_78	constantsBaseB	INFERRED	base address (DAT_001ad5d8) 
 local	FUN_000fd5c8	local_5c	constantsBaseC	INFERRED	base address (DAT_001ad5d8) of the constant select-word area addressed at -0x2bf8
 local	FUN_000fd5c8	local_174	lastDeclRegister	INFERRED	register number of the last declaration (or -1), passed by address to FUN_000fb3d4
 local	FUN_000fd5c8	local_a4	outputSlotCounter	INFERRED	0, incremented per processed destination; passed as the mode selector of FUN_000f9a58
-local	FUN_000fd5c8	local_100	sharedTempIndex	INFERRED	temp register index allocated once (compiler+0x3ac - 1) and reused by the operand records
+# STALE (#317, Dec 7 2026: FUN_000fd5c8: neither local_100 nor sharedTempIndex occurs in Program__translateILStream any more; the row is kept for its evidence text) local	FUN_000fd5c8	local_100	sharedTempIndex	INFERRED	temp register index allocated once (compiler+0x3ac - 1) and reused by the operand records
 local	FUN_000fd5c8	local_c4	fetchFlagBit	INFERRED	token bit 24 stored inverted in fetchDescriptor[9]
 local	FUN_000fd5c8	local_b8	writtenComponentCount	INFERRED	IRInst__countWrittenComponents(builtInstB)
 local	FUN_000fd5c8	local_b4	opcodeVariantFlag	INFERRED	0 or 1, passed to the operand binder (FUN_000fb3d4 call in the operand loop)

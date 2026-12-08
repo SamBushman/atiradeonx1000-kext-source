@@ -8,7 +8,7 @@ use	FUN_000a9ac0	iVar13	lightDirPtr	INFERRED	engine + 0x2500 + 0x80*light: per-l
 use	FUN_000a9ac0	iVar13	lightDirPtr	INFERRED	engine + 0x2500 + 0x80*light: per-light direction vector (x at +0, y +4, z +8)	^\s*\*\(undefined4\ \*\)\(param_4\ \+\ 8\)\ =\ \*\(undefined4\ \*\)\(iVar13\ \+\ 4\);$	+2
 use	FUN_000a9ac0	iVar13	lightDirPtr	INFERRED	engine + 0x2500 + 0x80*light: per-light direction vector (x at +0, y +4, z +8)	^\s*\*\(float\ \*\)\(param_4\ \+\ 8\)\ =\ fVar3\ \*\ \*\(float\ \*\)\(iVar13\ \+\ 4\);$	+2
 use	FUN_000a9ac0	fVar3	lightDirLengthSq	INFERRED	squared length of the light direction, normalised with the 0x5f375a00 rsqrt + Newton step	^\s*fVar3\ =\ \*\(float\ \*\)\(iVar13\ \+\ 8\)\ \*\ \*\(float\ \*\)\(iVar13\ \+\ 8\)\ \+$	+1
-use	FUN_000a9ac0	fVar3	lightDirLengthSq	INFERRED	squared length of the light direction, normalised with the 0x5f375a00 rsqrt + Newton step	^\s*if\ \(0\.0\ <\ fVar3\)\ \{$	+2
+use	FUN_000a9ac0	fVar3	lightDirLengthSq	INFERRED	squared length of the light direction, normalised with the 0x5f375a00 rsqrt + Newton step	^\s*if\ \(fVar3\ \=\=\ 1\.0\)\ \{$	+2
 use	FUN_000a9ac0	fVar3	spotDirLengthSq	INFERRED	squared length of the second (spot/half-vector) direction at +0x14a0	^\s*fVar3\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x000014a0\)\ \+\ \(int\)\(param_1\ \+\ iVar5\ \+\ 0xc\)\);$	+1
 use	FUN_000a9ac0	fVar3	spotDirLengthSq	INFERRED	squared length of the second (spot/half-vector) direction at +0x14a0	^\s*fVar3\ =\ fVar3\ \*\ fVar3\ \+\ fVar4\ \*\ fVar4\ \+\ fVar7\ \*\ fVar7;$	+3
 use	FUN_000a9ac0	fVar3	spotDirLengthSq	INFERRED	squared length of the second (spot/half-vector) direction at +0x14a0	^\s*fVar3\ \*\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x000014a0\)\ \+\ \(int\)\(param_1\ \+\ iVar5\ \+\ 8\)\);$	+1

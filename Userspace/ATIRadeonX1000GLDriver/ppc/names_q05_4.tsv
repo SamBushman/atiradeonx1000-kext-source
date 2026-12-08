@@ -588,7 +588,7 @@ use	FUN_000f14f8	iVar4	placementInstRef	INFERRED	program+0x340, the placement in
 use	FUN_000f14f8	iVar4	composedSelectWord	INFERRED	select word composed by FUN_000f302c (SelectWord::compose)	^\s*iVar4\ =\ local_3c;$	+1
 use	FUN_000f14f8	iVar4	composedSelectWord	INFERRED	select word composed by FUN_000f302c (SelectWord::compose)	^\s*piVar10\[0x27\]\ =\ iVar4;$	+1
 use	FUN_000f14f8	iVar4	composedSelectWord	INFERRED	select word composed by FUN_000f302c (SelectWord::compose)	^\s*FUN_000f302c\(local_38,iVar4,\*\(undefined4\ \*\)\(iVar9\ \+\ 0x10\)\);$	+2
-use	FUN_000f14f8	iVar6	hwFoldRejects	INFERRED	hardware description virtual slot 0xb8 result: the fold is not allowed	^\s*iVar6\ =\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xb8\)\)\(\);$	+6
+use	FUN_000f14f8	iVar6	hwFoldRejects	INFERRED	hardware description virtual slot 0xb8 result: the fold is not allowed	^\s*iVar6\ \=\ \(\*\*\(code\ \*\*\)\(\*\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\ \+\ 0xb8\)\)\(\*\(int\ \*\*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$	+6
 use	FUN_000f14f8	iVar6	sourceBlock	INFERRED	block that contains the source instruction	^\s*iVar6\ =\ piVar5\[0x56\];$	+1
 use	FUN_000f14f8	iVar6	sourceBlock	INFERRED	block that contains the source instruction	^\s*FUN_00193f74\(iVar4,\*\(undefined4\ \*\)\(iVar6\ \+\ 200\)\);$	+2
 use	FUN_000f14f8	iVar6	sourceBlock	INFERRED	block that contains the source instruction	^\s*if\ \(\(\(\(iVar12\ !=\ 0\)\ \|\|$	+6

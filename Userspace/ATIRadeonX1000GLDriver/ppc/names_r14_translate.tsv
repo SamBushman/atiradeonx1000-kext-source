@@ -358,4 +358,4 @@ use	Program__translateILInstruction	uVar39	movTableElementRefB	INFERRED	same pai
 use	Program__translateILInstruction	uVar39	movTableElementRefC	INFERRED	same pair: read of the slot's inst +0x94	^\s*uVar39\ =\ CONCAT44\(uVar22\ \*\ 4\ \+\ puVar37\[2\],uVar8\);$@3	+1
 use	Program__translateILInstruction	uVar39	movTableElementRefC	INFERRED	same pair: read of the slot's inst +0x94	^\s*uVar39\ =\ FUN_0019423c\(puVar37,uVar22\);$@3	+1
 use	Program__translateILInstruction	uVar39	movTableElementRefC	INFERRED	same pair: read of the slot's inst +0x94	^\s*uVar8\ =\ \(undefined4\)uVar39;$@3	+2
-use	Program__translateILInstruction	uVar39	hwVtableCallPair	INFERRED	(hw vtable +0xb4)() 64-bit result: high half tested for zero	^\s*uVar39\ =\ \(\*\*\(code\ \*\*\)\(puVar21\ \+\ 0xb4\)\)\(\);$	+6
+use	Program__translateILInstruction	uVar39	hwVtableCallPair	INFERRED	(hw vtable +0xb4)() 64-bit result: high half tested for zero	^\s*uVar39\ \=\ \(\*\*\(code\ \*\*\)\(puVar21\ \+\ 0xb4\)\)\(\*\(undefined4\ \*\)\(\*\(int\ \*\)\(param_1\ \+\ 8\)\ \+\ 0x30c\)\)\;$	+6

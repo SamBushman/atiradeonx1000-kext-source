@@ -1,0 +1,262 @@
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv	1148	STALE	FUN_0010647c: neither local_34 nor srcSelectWord occurs in IRInst__validate any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv	1149	STALE	FUN_0010647c: neither local_30 nor srcDestSelectWord occurs in IRInst__validate any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R3_f620.tsv	144	STALE	FUN_0000f620: neither uVar41 nor floatPrintResult occurs in arbProgramIrToText any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_u.tsv	52	STALE	FUN_000656b0: neither local_68 nor variantKeyOutputMask occurs in ffvpSelectPassThroughVariant any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_u.tsv	53	STALE	FUN_000656b0: neither local_64 nor variantKeyFlags occurs in ffvpSelectPassThroughVariant any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_90.tsv	5	STALE	ffvpBuildPassThroughProgram: neither local_60 nor variantKeyWord2 occurs in ffvpBuildPassThroughProgram any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_90.tsv	6	STALE	ffvpBuildPassThroughProgram: neither local_5c nor variantKeyWord3 occurs in ffvpBuildPassThroughProgram any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	52	STALE	FUN_000a8630: neither dVar1 nor productM03 occurs in gld_updateInverseMatrix any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	53	STALE	FUN_000a8630: neither dVar9 nor productM02 occurs in gld_updateInverseMatrix any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	54	STALE	FUN_000a8630: neither dVar10 nor productM03B occurs in gld_updateInverseMatrix any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_aa.tsv	185	STALE	ilAssembleProgram: neither local_78 nor convertedConstant occurs in ilAssembleProgram any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1764	STALE	FUN_000fd5c8: neither local_100 nor sharedTempIndex occurs in Program__translateILStream any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	23	STALE	FUN_00141930: neither local_60 nor entryPad1 occurs in PostPack__matchOperandLanes any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	24	STALE	FUN_00141930: neither local_5c nor entryPad2 occurs in PostPack__matchOperandLanes any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3131	STALE	FUN_00141930: neither local_74 nor entrySources occurs in PostPack__matchOperandLanes any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3132	STALE	FUN_00141930: neither local_64 nor entryComponents occurs in PostPack__matchOperandLanes any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	1	STALE	ValueKey__simplifyModifiersAndAddressing: neither aiStack_94 nor constVecOrInsts occurs in ValueKey__simplifyModifiersAndAddressing any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	2	STALE	ValueKey__simplifyModifiersAndAddressing: neither local_98 nor constVecLane0 occurs in ValueKey__simplifyModifiersAndAddressing any more
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1019	glAccum_impl	anchor	NO CANDIDATE	0.57	s*if (fVar11 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1021	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1023	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1025	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1027	glAccum_impl	anchor	NO CANDIDATE	0.57	s*if (fVar11 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1029	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1031	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1033	glAccum_impl	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa0d4 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1059	glAccum_impl	anchor	NO CANDIDATE	0.54	s*if (fVar11 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1061	glAccum_impl	anchor	NO CANDIDATE	0.54	s*if (fVar11 <= fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1071	glAccum_impl	anchor	rewrite	0.8	s*if (dVar52 <= dVar50) {  ->  if (!(dVar50 < dVar52)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1076	glAccum_impl	anchor	rewrite	0.8	s*if (dVar52 <= dVar50) {  ->  if (!(dVar50 < dVar52)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1104	glAccum_impl	anchor	rewrite	0.75	s*if (dVar52 <= dVar50) {  ->  if (!(dVar50 < dVar52)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1105	glAccum_impl	anchor	rewrite	0.8	s*if (dVar52 <= dVar50) {  ->  if (!(dVar50 < dVar52)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1114	glAccum_impl	anchor	rewrite	0.75	s*if (dVar54 <= dVar50) {  ->  if (!(dVar50 < dVar54)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1117	glAccum_impl	anchor	rewrite	0.8	s*if (dVar54 <= dVar50) {  ->  if (!(dVar50 < dVar54)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1120	glAccum_impl	anchor	rewrite	0.75	s*if (dVar55 <= dVar50) {  ->  if (!(dVar50 < dVar55)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1123	glAccum_impl	anchor	rewrite	0.8	s*if (dVar55 <= dVar50) {  ->  if (!(dVar50 < dVar55)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1126	glAccum_impl	anchor	rewrite	0.75	s*if (dVar56 <= dVar50) {  ->  if (!(dVar50 < dVar56)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1129	glAccum_impl	anchor	rewrite	0.8	s*if (dVar56 <= dVar50) {  ->  if (!(dVar50 < dVar56)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R3_f620.tsv	99	FUN_0000f620	anchor	NO CANDIDATE	0.45	s*iVar27 = (int)((ulonglong)uVar41 >> 0x20);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R4_bitmap.tsv	23	FUN_00016670	anchor	rewrite	0.95	s*pfVar25[9] = fVar6 + fVar8 + fVar9;  ->  pfVar25[9] = fVar6 + (fVar8 + fVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_R4_bitmap.tsv	26	FUN_00016670	anchor	rewrite	0.94	s*fVar4 = fVar6 + fVar8 + fVar9;  ->  fVar4 = fVar6 + (fVar8 + fVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	24	FUN_00018a40	anchor	rewrite	0.74	s*uVar13 = _glgPixelCenters(uVar12,extraout_r4,puVar16,puVar17,uVar19,  ->  uVar12 = _glgConvertType(param_5,param_6,puVar16,puVar17,uVar19,piVar1
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	25	FUN_00018a40	anchor	rewrite	0.73	s*uVar20 = _glgPixelCenters(uVar13,extraout_r4_00,puVar16,puVar17,uVar  ->  uVar12 = _glgConvertType(param_5,param_6,puVar16,puVar17,uVar19,piVar1
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	40	FUN_00018a40	anchor	NO CANDIDATE	0.51	s*uVar20 = _glgPixelCenters(uVar13,extraout_r4_00,puVar16,puVar17,uVar19,piVar18,pcVar22,p
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	50	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar5 - 0.999975);  ->  uVar29 = (uint)(int)(fVar5 - 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	52	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar5 + 0.999975);  ->  uVar29 = (uint)(int)(fVar5 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	54	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar3 + 0.999975);  ->  uVar29 = (uint)(int)(fVar3 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	56	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar3 + 0.999975);  ->  uVar29 = (uint)(int)(fVar3 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	58	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar3 + 0.999975);  ->  uVar29 = (uint)(int)(fVar3 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	61	FUN_00018a40	anchor	rewrite	0.96	s*uVar29 = (uint)(int)(fVar3 + 0.999975);  ->  uVar29 = (uint)(int)(fVar3 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	88	FUN_00018a40	anchor	rewrite	0.96	s*iVar33 = (int)(fVar4 + 0.999975);  ->  iVar33 = (int)(fVar4 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	93	FUN_00018a40	anchor	NO CANDIDATE	0.57	s*if (fVar5 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	95	FUN_00018a40	anchor	rewrite	0.96	s*iVar33 = (int)(fVar6 - 0.999975);  ->  iVar33 = (int)(fVar6 - 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	97	FUN_00018a40	anchor	rewrite	0.96	s*iVar33 = (int)(fVar6 + 0.999975);  ->  iVar33 = (int)(fVar6 + 0.999975f);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f18a40.tsv	103	FUN_00018a40	anchor	rewrite	0.74	s*uVar13 = _glgPixelCenters(uVar12,extraout_r4,puVar16,puVar17,uVar19,  ->  uVar12 = _glgConvertType(param_5,param_6,puVar16,puVar17,uVar19,piVar1
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f28350.tsv	61	FUN_00028350	anchor	NO CANDIDATE	0.61	s*if (-fVar12 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f28350.tsv	75	FUN_00028350	anchor	NO CANDIDATE	0.59	s*if (-fVar4 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_X_f2a3d0.tsv	64	FUN_0002a3d0	anchor	rewrite	0.95	s*fVar8 = -fVar5 + fVar12 + FLOAT_001aa0d4;  ->  fVar8 = -fVar5 + (fVar12 + FLOAT_001aa0d4);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gQ_1.tsv	1388	gldPackColorForSurfaceFormat	anchor	NO CANDIDATE	0.5	s*if ((dVar8 <= fparam_2) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_34.tsv	171	fragmentTranslateScalarMath	anchor	NO CANDIDATE	0.69	s*uVar6 = (*(uint *)(param_2 * 8 + *param_1 + *(int *)(*param_1 + 0x54) * 8 + 4) >> 0x1a &
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_34.tsv	212	fragmentTranslateScalarMathBody	anchor	NO CANDIDATE	0.69	s*uVar5 = (*(uint *)(param_2 * 8 + *param_1 + *(int *)(*param_1 + 0x54) * 8 + 4) >> 0x1a &
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_t.tsv	5	FUN_00040ac4	anchor	NO CANDIDATE	0.69	s*uVar11 = (*(uint *)(param_2 * 8 + *param_1 + *(int *)(*param_1 + 0x54) * 8 + 4) >> 0x1a 
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gR_1.tsv	1745	FUN_0004d770	anchor	rewrite	0.91	s*fVar5 = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)(iVar8   ->  flippedOriginY = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q02_32.tsv	32	FUN_0004d770	anchor	rewrite	0.95	s*fVar5 = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)(iVar8   ->  fVar5 = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)(iVar16 +
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gR_1.tsv	1864	FUN_000520c0	anchor	rewrite	0.91	s*fVar5 = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)(iVar8   ->  flippedOriginY = fVar1 * (float)((double)CONCAT44(0x43300000,*(uint *)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_10.tsv	32	arbfpFetchParameterValue	anchor	rewrite	0.97	s*dVar21 = _sqrt((double)(fVar5 * fVar5 + fVar2 * fVar2 + fVar3 * fVar  ->  dVar21 = _sqrt((double)(fVar5 * fVar5 + (fVar2 * fVar2 + fVar3 * fVar3
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_10.tsv	35	arbfpFetchParameterValue	anchor	rewrite	0.97	s*dVar21 = _sqrt((double)(fVar5 * fVar5 + fVar2 * fVar2 + fVar3 * fVar  ->  dVar21 = _sqrt((double)(fVar5 * fVar5 + (fVar2 * fVar2 + fVar3 * fVar3
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q03_48.tsv	15	FUN_0008f7f0	anchor	rewrite	0.97	s*iVar17 = (int)(fVar5 * *(float *)(param_1 + 0x2814) * 0.5 * (fVar1 -  ->  iVar17 = (int)(fVar5 * (*(float *)(param_1 + 0x2814) * 0.5) * (fVar1 -
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_2.tsv	48	FUN_0009f0b0	anchor	rewrite	0.97	s*local_f4 = fVar7 * local_f8 + fVar14 * local_fc + fVar13 * local_104  ->  local_f4 = fVar7 * local_f8 + (fVar14 * local_fc + (fVar13 * local_104
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gS_2.tsv	100	FUN_0009f0b0	anchor	rewrite	0.97	s*local_f4 = fVar7 * local_f8 + fVar14 * local_fc + fVar13 * local_104  ->  local_f4 = fVar7 * local_f8 + (fVar14 * local_fc + (fVar13 * local_104
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_41.tsv	8	FUN_000a3790	anchor	rewrite	0.79	s*if (-(float)(fparam_1 - dVar8) < 0.0) {  ->  if (!(0.0 <= -(float)(fparam_1 - dVar8))) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv	6	FUN_000a4770	anchor	NO CANDIDATE	0.56	s*if ((fVar2 < fVar1) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv	13	FUN_000a4770	anchor	NO CANDIDATE	0.53	s*if ((fVar2 < fVar1) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_63.tsv	15	FUN_000a4770	anchor	rewrite	0.78	s*if (-(fVar3 - FLOAT_001aa0e8) < 0.0) {  ->  if (!(0.0 <= fVar3 - FLOAT_001aa0e8)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_10.tsv	2	FUN_000a4980	anchor	NO CANDIDATE	0.56	s*if ((fVar5 < fVar4) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_10.tsv	5	FUN_000a4980	anchor	NO CANDIDATE	0.56	s*if ((fVar5 < fVar4) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv	85	FUN_000a4980	anchor	NO CANDIDATE	0.67	s*if (fVar4 * fVar4 <= fVar12 * fVar12 + fVar5 * fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv	94	FUN_000a4980	anchor	rewrite	0.83	s*if (fVar5 <= fVar50) {  ->  if (!(fVar50 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv	96	FUN_000a4980	anchor	NO CANDIDATE	0.67	s*if (fVar4 * fVar4 <= fVar12 * fVar12 + fVar5 * fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv	148	FUN_000a4980	anchor	NO CANDIDATE	0.67	s*if (fVar4 * fVar4 <= fVar12 * fVar12 + fVar5 * fVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_12.tsv	149	FUN_000a4980	anchor	NO CANDIDATE	0.62	s*if (fVar4 * fVar4 <= fVar50) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_61.tsv	35	FUN_000a5c40	anchor	rewrite	0.91	s*iVar5 = (int)(fVar1 - 2.1474836e+09) + -0x80000000;  ->  iVar5 = (int)(fVar1 - 2147483648.0) + -0x80000000;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_50.tsv	21	FUN_000a6860	anchor	rewrite	0.98	s*iVar20 = (int)(fVar6 * *(float *)(param_1 + 0x2814) * FLOAT_001aa10c  ->  iVar20 = (int)(fVar6 * (*(float *)(param_1 + 0x2814) * FLOAT_001aa10c)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_50.tsv	23	FUN_000a6860	anchor	rewrite	0.98	s*iVar20 = (int)(fVar6 * *(float *)(param_1 + 0x2814) * FLOAT_001aa10c  ->  iVar20 = (int)(fVar6 * (*(float *)(param_1 + 0x2814) * FLOAT_001aa10c)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	4	FUN_000a8630	anchor	NO CANDIDATE	0.47	s*dVar9 = fparam_8 * dVar38;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	5	FUN_000a8630	anchor	NO CANDIDATE	0.49	s*dVar1 = fparam_8 * dVar34;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	6	FUN_000a8630	anchor	NO CANDIDATE	0.49	s*dVar10 = fparam_3 * dVar34;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	40	FUN_000a8630	anchor	rewrite	0.96	s*fVar12 = fVar11 * fVar19 + fVar18 * fVar21 + fVar17 * fVar22 + fVar1  ->  fVar12 = fVar11 * fVar19 + (fVar18 * fVar21 + (fVar17 * fVar22 + fVar1
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_98.tsv	41	FUN_000a8630	anchor	rewrite	0.71	s*if ((fVar12 < FLOAT_001aa198) || (uVar26 = 0, FLOAT_001aa19c < fVar1  ->  if ((!(FLOAT_001aa198 <= fVar12)) || (uVar26 = 0,!(fVar12 <= FLOAT_001
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_9a.tsv	36	FUN_000a9070	anchor	rewrite	0.73	s*uVar13 = 3 - (fVar1 <= FLOAT_001aa158);  ->  uVar13 = 3 - (!(FLOAT_001aa158 < fVar1));
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_9a.tsv	39	FUN_000a9070	anchor	rewrite	0.73	s*uVar13 = 3 - (fVar3 <= FLOAT_001aa158);  ->  uVar13 = 3 - (!(FLOAT_001aa158 < fVar3));
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	2	FUN_000a9640	anchor	rewrite	0.85	s*if (fVar3 <= (float)((double)CONCAT44(0x43300000,uVar11) - dVar13))   ->  if (!((float)((double)CONCAT44(0x43300000,uVar11) - dVar13) < fVar3)) 
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	10	FUN_000a9640	anchor	rewrite	0.72	s*if (-(fVar3 - fVar4) < 0.0) {  ->  if (!(0.0 <= fVar3 - fVar4)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	11	FUN_000a9640	anchor	rewrite	0.85	s*if (fVar3 <= (float)((double)CONCAT44(0x43300000,uVar11) - dVar13))   ->  if (!((float)((double)CONCAT44(0x43300000,uVar11) - dVar13) < fVar3)) 
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	14	FUN_000a9640	anchor	NO CANDIDATE	0.69	s*if (fVar3 - fVar5 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	15	FUN_000a9640	anchor	rewrite	0.72	s*if (-(fVar3 - fVar5) < 0.0) {  ->  if (!(0.0 <= fVar3 - fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	16	FUN_000a9640	anchor	rewrite	0.86	s*if ((float)((double)CONCAT44(0x43300000,uVar11) - DOUBLE_001aa250) <  ->  if (!(fVar3 < (float)((double)CONCAT44(0x43300000,uVar11) - DOUBLE_001
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	32	FUN_000a9640	anchor	rewrite	0.72	s*if (-(fVar3 - fVar5) < 0.0) {  ->  if (!(0.0 <= fVar3 - fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	33	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	34	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	43	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	45	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	47	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	50	FUN_000a9640	anchor	NO CANDIDATE	0.66	s*if ((fVar4 < fVar6) && (fVar7 = fVar5, fVar6 < fVar5)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_45.tsv	62	FUN_000a9640	anchor	rewrite	0.85	s*if (fVar3 <= (float)((double)CONCAT44(0x43300000,uVar11) - dVar13))   ->  if (!((float)((double)CONCAT44(0x43300000,uVar11) - dVar13) < fVar3)) 
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_7.tsv	133	FUN_000a9640	anchor	NO CANDIDATE	0.69	s*if (fVar3 - fVar4 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_7.tsv	141	FUN_000a9640	anchor	rewrite	0.86	s*if ((float)((double)CONCAT44(0x43300000,uVar11) - DOUBLE_001aa250) <  ->  if (!(fVar3 < (float)((double)CONCAT44(0x43300000,uVar11) - DOUBLE_001
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_36.tsv	6	FUN_000a9ac0	anchor	NO CANDIDATE	0.57	s*if (0.0 < fVar4) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_53.tsv	11	FUN_000a9ac0	anchor	NO CANDIDATE	0.62	s*if (0.0 < fVar3) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_47.tsv	4	FUN_000b6f20	anchor	NO CANDIDATE	0.59	s*if (-fVar1 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv	30	psnRaReleaseUse	anchor	rewrite	0.96	s*uVar2 = *(short *)(param_3 + 1) + 1;  ->  uVar2 = *(ushort *)(param_3 + 1) + 1;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv	50	psnRaReleaseUse	anchor	rewrite	0.97	s*sVar10 = *(short *)((uVar1 - 1) * 4 + iVar6) + -1;  ->  sVar10 = *(ushort *)((uVar1 - 1) * 4 + iVar6) + -1;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv	51	psnRaReleaseUse	anchor	rewrite	0.97	s*if (*(short *)(iVar11 + iVar6) != sVar10) break;  ->  if (*(ushort *)(iVar11 + iVar6) != sVar10) break;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv	71	psnRaReleaseUse	anchor	rewrite	0.97	s*if (*(short *)(iVar6 + iVar11) != sVar10) {  ->  if (*(ushort *)(iVar6 + iVar11) != sVar10) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q04_67.tsv	73	psnRaReleaseUse	anchor	rewrite	0.97	s*if (*(short *)(iVar11 + iVar6) != sVar10) break;  ->  if (*(ushort *)(iVar11 + iVar6) != sVar10) break;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gT_B4.tsv	27	ilAssembleProgram	anchor	NO CANDIDATE	0.65	s*local_78 = (longlong)(int)local_2240[uVar32 * 4 + iVar36];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_2.tsv	30	FUN_000e44c4	anchor	rewrite	0.86	s*if ((((param_4 & 0x80000) != 0) && (fVar2 = FLOAT_001aa114, fVar3 <=  ->  if ((((param_4 & 0x80000) != 0) && (fVar2 = FLOAT_001aa114, !(fVar1 < 
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	192	FUN_000f07a8	anchor	rewrite	0.9	s*iVar15 = (**(code **)(*piVar14 + 0x48))();  ->  iVar15 = (**(code **)(*piVar14 + 0x48))(piVar14);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	194	FUN_000f07a8	anchor	rewrite	0.9	s*iVar15 = (**(code **)(*piVar14 + 0x7c))();  ->  iVar15 = (**(code **)(*piVar14 + 0x7c))(piVar14);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_4.tsv	591	FUN_000f14f8	anchor	rewrite	0.73	s*iVar6 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xb  ->  iVar6 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xb8)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	695	FUN_000f14f8	anchor	rewrite	0.91	s*iVar9 = (**(code **)(*piVar8 + 0x7c))();  ->  iVar9 = (**(code **)(*piVar8 + 0x7c))(piVar8);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_5.tsv	797	FUN_000f3c30	anchor	rewrite	0.91	s*if (*(char *)((int)local_34 + iVar4 + -4) != '\x01') {  ->  if (*(char *)((int)&local_38 + iVar4) != '\x01') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_5.tsv	840	FUN_000f47a8	anchor	rewrite	0.91	s*if ((*(char *)((int)local_24 + iVar1 + -4) != '\x01') &&  ->  if ((*(char *)((int)&local_28 + iVar1) != '\x01') &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	669	IRInst__canFoldConstantSource	anchor	NO CANDIDATE	0.66	s*iVar5 = (**(code **)(*piVar7 + 0xf0))(dVar9,piVar7);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	687	IRInst__canFoldConstantSource	anchor	rewrite	0.71	s*iVar5 = (**(code **)(*piVar7 + 0xf0))(dVar9,piVar7);  ->  iVar5 = ((int (*)(int *, double))*(code **)(*piVar7 + 0xf0))(piVar7,dV
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	692	IRInst__canFoldConstantSource	anchor	rewrite	0.71	s*iVar5 = (**(code **)(*piVar7 + 0xf0))(dVar9,piVar7);  ->  iVar5 = ((int (*)(int *, double))*(code **)(*piVar7 + 0xf0))(piVar7,dV
+Userspace/ATIRadeonX1000GLDriver/ppc/names_r14_translate.tsv	361	Program__translateILInstruction	anchor	NO CANDIDATE	0.63	s*uVar39 = (**(code **)(puVar21 + 0xb4))();
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv	73	FUN_000fd5c8	end anchor	rewrite	0.92	s*uVar46 = (**(code **)(*piVar18 + 0x2c))();  ->  uVar46 = (**(code **)(*piVar18 + 0x28))
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv	79	FUN_000fd5c8	end anchor	rewrite	0.9	s*iVar43 = (**(code **)(*piVar18 + 0x2c))();  ->  iVar43 = (**(code **)(*piVar18 + 0x2c))(piVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_1.tsv	98	FUN_000fd5c8	anchor	rewrite	0.85	s*uVar46 = (**(code **)(*piVar18 + 0x2c))();  ->  uVar46 = (**(code **)(*piVar18 + 0x2c))(piVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv	59	FUN_000fd5c8	end anchor	rewrite	0.95	s*in_r8 = (uint ******)&local_104;  ->  in_r8 = (uint ******)local_104;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv	60	FUN_000fd5c8	anchor	rewrite	0.95	s*local_104 = *(uint *******)(iVar34 + 0x10);  ->  local_104[0] = *(uint *******)(iVar34 + 0x10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv	115	FUN_000fd5c8	end anchor	rewrite	0.92	s*uVar46 = (**(code **)(*piVar18 + 0x2c))();  ->  uVar46 = (**(code **)(*piVar18 + 0x28))
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv	158	FUN_000fd5c8	end anchor	rewrite	0.91	s*local_104 = ppppppuVar48;  ->  local_104[0] = ppppppuVar48;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_4.tsv	396	FUN_000fd5c8	anchor	rewrite	0.95	s**(uint *******)((int)pvVar16 + 0x9c) = local_104;  ->  *(uint *******)((int)pvVar16 + 0x9c) = local_104[0];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_5.tsv	170	FUN_000fd5c8	anchor	rewrite	0.93	s*iVar43 = (&local_104)[uVar10 - 0x55];  ->  iVar43 = local_104[uVar10 - 0x55];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gU_5.tsv	171	FUN_000fd5c8	anchor	rewrite	0.93	s*(&local_104)[uVar10 - 0x55] = iVar43;  ->  local_104[uVar10 - 0x55] = iVar43;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	897	FUN_000fd5c8	anchor	rewrite	0.98	s*CONCAT13(*(undefined1 *)((int)&local_104 + iVar34),(int3)ppppppuVar4  ->  CONCAT13(*(undefined1 *)((int)local_104 + iVar34),(int3)ppppppuVar48);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	898	FUN_000fd5c8	anchor	rewrite	0.98	s*(*(unsigned short *)((unsigned char *)&(local_104) + 2)) = CONCAT11(  ->  (*(unsigned short *)((unsigned char *)local_104 + 2)) = CONCAT11(*(und
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	992	FUN_000fd5c8	anchor	rewrite	0.85	s*iVar43 = (**(code **)(*piVar18 + 0x2c))();  ->  iVar43 = (**(code **)(*piVar18 + 0x2c))(piVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1018	FUN_000fd5c8	anchor	rewrite	0.79	s*iVar43 = local_100;  ->  iVar43 = local_104[1];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1021	FUN_000fd5c8	anchor	rewrite	0.9	s*iVar43 = (**(code **)(*piVar18 + 0x38))();  ->  iVar43 = (**(code **)(*piVar18 + 0x38))(piVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1043	FUN_000fd5c8	anchor	rewrite	0.93	s*iVar43 = (&local_104)[uVar10 - 0x55];  ->  iVar43 = local_104[uVar10 - 0x55];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1141	FUN_000fd5c8	anchor	rewrite	0.98	s*CONCAT13(*(undefined1 *)((int)&local_104 + iVar34),(int3)ppppppuVar4  ->  CONCAT13(*(undefined1 *)((int)local_104 + iVar34),(int3)ppppppuVar48);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1142	FUN_000fd5c8	anchor	rewrite	0.97	s*(*(unsigned short *)((unsigned char *)&(local_104) + 0)) = (undefine  ->  (*(unsigned short *)((unsigned char *)local_104 + 0)) = (undefined2)((
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q05_6.tsv	1143	FUN_000fd5c8	anchor	rewrite	0.91	s*ppppppuVar48 = local_104;  ->  ppppppuVar48 = local_104[0];
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv	183	FUN_00103d78	anchor	NO CANDIDATE	0.57	s*if (fVar1 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv	184	FUN_00103d78	anchor	NO CANDIDATE	0.59	s*if (-fVar1 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv	186	FUN_00103d78	anchor	NO CANDIDATE	0.57	s*if (fVar1 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gV_027.tsv	187	FUN_00103d78	anchor	NO CANDIDATE	0.59	s*if (-fVar1 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv	50	FUN_0010c670	anchor	rewrite	0.94	s**(undefined1 *)((int)local_44 + iVar2 + -4) = *(undefined1 *)(uVar10  ->  *(undefined1 *)((int)&local_48 + iVar2) = *(undefined1 *)(uVar10 + iVa
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv	53	FUN_0010c670	anchor	rewrite	0.9	s*uVar10 = (uint)*(byte *)((int)local_44 + iVar2 + -4);  ->  uVar10 = (uint)*(byte *)((int)&local_48 + iVar2);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv	85	FUN_0010c670	anchor	rewrite	0.94	s**(undefined1 *)((int)local_44 + iVar2 + -4) = *(undefined1 *)(uVar10  ->  *(undefined1 *)((int)&local_48 + iVar2) = *(undefined1 *)(uVar10 + iVa
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_15_10c670.tsv	86	FUN_0010c670	anchor	rewrite	0.9	s*uVar10 = (uint)*(byte *)((int)local_44 + iVar2 + -4);  ->  uVar10 = (uint)*(byte *)((int)&local_48 + iVar2);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv	7	FUN_0010cb48	anchor	rewrite	0.92	s*(piVar10,1,iVar6,(uint)*(byte *)((int)local_64 + (uVar9 - 4)),iVar5,  ->  (piVar10,1,iVar6,(uint)*(byte *)((int)&local_68 + uVar9),iVar5,in_r8,
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv	55	FUN_0010cb48	anchor	rewrite	0.92	s*(piVar10,1,iVar6,(uint)*(byte *)((int)local_64 + (uVar9 - 4)),iVar5,  ->  (piVar10,1,iVar6,(uint)*(byte *)((int)&local_68 + uVar9),iVar5,in_r8,
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv	57	FUN_0010cb48	anchor	rewrite	0.87	s*(piVar10,1,iVar6,(uint)*(byte *)((int)local_64 + (uVar9 - 4)),iVar5,  ->  (piVar10,1,iVar6,(uint)*(byte *)((int)&local_68 + uVar9),iVar5,in_r8,
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_10_10cb48.tsv	65	FUN_0010cb48	anchor	rewrite	0.92	s*(piVar10,1,iVar6,(uint)*(byte *)((int)local_64 + (uVar9 - 4)),iVar5,  ->  (piVar10,1,iVar6,(uint)*(byte *)((int)&local_68 + uVar9),iVar5,in_r8,
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_24_10fb54.tsv	7	FUN_0010fb54	anchor	NO CANDIDATE	0.67	s*if (iVar4 < iVar5) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_27_trio5.tsv	38	FUN_0010fc88	anchor	NO CANDIDATE	0.67	s*if (iVar5 < iVar1) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	401	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	402	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	403	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	404	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	405	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	406	FUN_001102e0	anchor	rewrite	0.78	s*iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc  ->  iVar8 = (**(code **)(**(int **)(*(int *)(param_1 + 8) + 0x30c) + 0xc4)
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_2.tsv	552	FUN_001102e0	anchor	rewrite	0.9	s**(undefined1 *)((int)local_94 + iVar14 + -4) = 0;  ->  *(undefined1 *)((int)&local_98 + iVar14) = 0;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv	6	FudoPs__vslot69_shouldFlattenIf	anchor	rewrite	0.72	s*if (-(fVar1 - fVar2) < 0.0) {  ->  if (!(0.0 <= fVar1 - fVar2)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv	12	FudoPs__vslot69_shouldFlattenIf	anchor	NO CANDIDATE	0.69	s*if (fVar1 - fVar2 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv	13	FudoPs__vslot69_shouldFlattenIf	anchor	rewrite	0.72	s*if (-(fVar1 - fVar2) < 0.0) {  ->  if (!(0.0 <= fVar1 - fVar2)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q06_18_shouldflat.tsv	14	FudoPs__vslot69_shouldFlattenIf	anchor	NO CANDIDATE	0.66	s*if (FLOAT_001aa1bc < fVar2) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	9	FUN_0013a38c	anchor	rewrite	0.91	s**(char *)((int)local_44 + iVar4 + -4) = (char)(iVar4 + 1);  ->  *(char *)((int)&local_48 + iVar4) = (char)(iVar4 + 1);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	12	FUN_0013a38c	anchor	rewrite	0.92	s*uVar1 = *(undefined1 *)((int)local_44 + iVar4 + -3);  ->  uVar1 = *(undefined1 *)((int)&local_48 + iVar4 + 1);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	13	FUN_0013a38c	anchor	rewrite	0.92	s**(undefined1 *)((int)local_44 + iVar4 + -3) = uVar2;  ->  *(undefined1 *)((int)&local_48 + iVar4 + 1) = uVar2;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	16	FUN_0013a38c	anchor	rewrite	0.9	s*uVar2 = *(undefined1 *)((int)local_44 + iVar7 + -4);  ->  uVar2 = *(undefined1 *)((int)&local_48 + iVar7);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	17	FUN_0013a38c	anchor	rewrite	0.9	s**(undefined1 *)((int)local_44 + iVar7 + -4) = uVar1;  ->  *(undefined1 *)((int)&local_48 + iVar7) = uVar1;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	32	FUN_0013d820	anchor	rewrite	0.89	s*cVar2 = *(char *)((int)local_40 + iVar8 + -4);  ->  cVar2 = *(char *)((int)&local_44 + iVar8);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	97	FUN_001411dc	anchor	rewrite	0.91	s*if (*(char *)((int)local_44 + iVar3 + -4) != '\x04') {  ->  if (*(char *)((int)&local_48 + iVar3) != '\x04') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	59	FUN_00141930	anchor	rewrite	0.9	s*if (*(char *)((int)local_84 + (uVar7 - 4)) != '\x04') {  ->  if (*(char *)((int)&local_88 + uVar7) != '\x04') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	66	FUN_00141930	anchor	rewrite	0.9	s*if (*(char *)((int)local_84 + (uVar7 - 4)) != '\x04') {  ->  if (*(char *)((int)&local_88 + uVar7) != '\x04') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	100	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar20] = (byte)uVar21;  ->  ((byte *)(local_84 + 8))[uVar20] = (byte)uVar21;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_25.tsv	105	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar20] = (byte)uVar21;  ->  ((byte *)(local_84 + 8))[uVar20] = (byte)uVar21;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	34	FUN_00141930	anchor	NO CANDIDATE	0.62	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	36	FUN_00141930	anchor	NO CANDIDATE	0.67	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	42	FUN_00141930	anchor	NO CANDIDATE	0.67	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	48	FUN_00141930	anchor	NO CANDIDATE	0.67	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	50	FUN_00141930	anchor	NO CANDIDATE	0.67	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	52	FUN_00141930	anchor	NO CANDIDATE	0.67	s*pbVar13 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	54	FUN_00141930	anchor	NO CANDIDATE	0.59	s*pbVar13 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	59	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar13 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	68	FUN_00141930	anchor	NO CANDIDATE	0.59	s*pbVar15 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	71	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar15 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	74	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar15 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	79	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar15 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	84	FUN_00141930	anchor	NO CANDIDATE	0.6	s*pbVar17 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	89	FUN_00141930	anchor	NO CANDIDATE	0.65	s*pbVar17 = local_74;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	94	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar17 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	99	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar17 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	106	FUN_00141930	anchor	rewrite	0.74	s*} while (local_64 != pbVar18);  ->  } while (((byte *)(local_84 + 8)) != pbVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	109	FUN_00141930	anchor	rewrite	0.74	s*} while (local_64 != pbVar18);  ->  } while (((byte *)(local_84 + 8)) != pbVar18);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	116	FUN_00141930	anchor	NO CANDIDATE	0.59	s*pbVar18 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	120	FUN_00141930	anchor	NO CANDIDATE	0.64	s*pbVar18 = local_64;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_26.tsv	136	FUN_00141930	anchor	rewrite	0.8	s**(int **)(local_74 + uVar21 * 4) = piVar5;  ->  *(int **)(((byte *)(local_84 + 4)) + uVar21 * 4) = piVar5;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3153	FUN_00141930	anchor	rewrite	0.85	s*uVar7 = (uint)*(byte *)((int)local_84 + iVar9 + -4);  ->  uVar7 = (uint)*(byte *)((int)&local_88 + iVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3157	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar21] = (byte)uVar7;  ->  ((byte *)(local_84 + 8))[uVar21] = (byte)uVar7;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3158	FUN_00141930	anchor	rewrite	0.9	s*uVar7 = (uint)*(byte *)((int)local_84 + iVar9 + -4);  ->  uVar7 = (uint)*(byte *)((int)&local_88 + iVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3162	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar21] = (byte)uVar7;  ->  ((byte *)(local_84 + 8))[uVar21] = (byte)uVar7;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3172	FUN_00141930	anchor	rewrite	0.81	s**(int **)(local_74 + uVar20 * 4) = piVar10;  ->  *(int **)(((byte *)(local_84 + 4)) + uVar20 * 4) = piVar10;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3192	FUN_00141930	anchor	rewrite	0.81	s**(int **)(local_74 + uVar20 * 4) = piVar16;  ->  *(int **)(((byte *)(local_84 + 4)) + uVar20 * 4) = piVar16;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	3203	FUN_00141930	anchor	rewrite	0.81	s**(int **)(local_74 + uVar21 * 4) = piVar16;  ->  *(int **)(((byte *)(local_84 + 4)) + uVar21 * 4) = piVar16;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	144	FUN_00141930	anchor	rewrite	0.9	s*uVar7 = (uint)*(byte *)((int)local_84 + iVar9 + -4);  ->  uVar7 = (uint)*(byte *)((int)&local_88 + iVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	147	FUN_00141930	anchor	rewrite	0.9	s*uVar7 = (uint)*(byte *)((int)local_84 + iVar9 + -4);  ->  uVar7 = (uint)*(byte *)((int)&local_88 + iVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	187	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar20] = (byte)uVar21;  ->  ((byte *)(local_84 + 8))[uVar20] = (byte)uVar21;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	191	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar20] = (byte)uVar21;  ->  ((byte *)(local_84 + 8))[uVar20] = (byte)uVar21;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	213	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar21] = (byte)uVar7;  ->  ((byte *)(local_84 + 8))[uVar21] = (byte)uVar7;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	217	FUN_00141930	anchor	rewrite	0.78	s*local_64[uVar21] = (byte)uVar7;  ->  ((byte *)(local_84 + 8))[uVar21] = (byte)uVar7;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	288	FUN_00142fdc	anchor	rewrite	0.88	s*if (*(char *)((int)local_8c + iVar3 + -4) != '\0') {  ->  if (*(char *)((int)&local_90 + iVar3) != '\0') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	343	FUN_0014846c	anchor	rewrite	0.91	s*if (*(char *)((int)local_48 + iVar3 + -4) == '\x04') {  ->  if (*(char *)((int)&local_4c + iVar3) == '\x04') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_5.tsv	348	FUN_001486e8	anchor	rewrite	0.91	s*if (*(char *)((int)local_48 + iVar3 + -4) == '\x04') {  ->  if (*(char *)((int)&local_4c + iVar3) == '\x04') {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	120	FUN_00151370	anchor	rewrite	0.9	s*iVar4 = (**(code **)(*piVar10 + 0x60))();  ->  iVar4 = (**(code **)(*piVar10 + 0x60))(piVar10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	121	FUN_00151370	anchor	rewrite	0.9	s*iVar4 = (**(code **)(*piVar10 + 0x60))();  ->  iVar4 = (**(code **)(*piVar10 + 0x60))(piVar10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	122	FUN_00151370	anchor	rewrite	0.85	s*iVar4 = (**(code **)(*piVar11 + 0x5c))();  ->  iVar4 = (**(code **)(*piVar11 + 0x5c))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	126	FUN_00151a74	anchor	rewrite	0.9	s*iVar2 = (**(code **)(*piVar11 + 0x60))();  ->  iVar2 = (**(code **)(*piVar11 + 0x60))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	127	FUN_00151a74	anchor	rewrite	0.9	s*iVar2 = (**(code **)(*piVar11 + 0x60))();  ->  iVar2 = (**(code **)(*piVar11 + 0x60))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	128	FUN_00151a74	anchor	rewrite	0.85	s*iVar2 = (**(code **)(*piVar10 + 0x5c))();  ->  iVar2 = (**(code **)(*piVar10 + 0x5c))(piVar10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	138	FUN_001524b8	anchor	rewrite	0.9	s*iVar5 = (**(code **)(*piVar10 + 0x60))();  ->  iVar5 = (**(code **)(*piVar10 + 0x60))(piVar10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	139	FUN_001524b8	anchor	rewrite	0.9	s*iVar5 = (**(code **)(*piVar10 + 0x60))();  ->  iVar5 = (**(code **)(*piVar10 + 0x60))(piVar10);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	143	FUN_001541f0	anchor	rewrite	0.9	s*iVar4 = (**(code **)(*piVar11 + 0x60))();  ->  iVar4 = (**(code **)(*piVar11 + 0x60))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	144	FUN_001541f0	anchor	rewrite	0.9	s*iVar4 = (**(code **)(*piVar11 + 0x60))();  ->  iVar4 = (**(code **)(*piVar11 + 0x60))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_6.tsv	145	FUN_001541f0	anchor	rewrite	0.9	s*iVar4 = (**(code **)(*piVar11 + 0x60))();  ->  iVar4 = (**(code **)(*piVar11 + 0x60))(piVar11);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2390	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar14 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar14 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2391	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar14 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar14 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2395	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar21 = (**(code **)(*piVar8 + 0x5c))();  ->  iVar21 = (**(code **)(*piVar8 + 0x5c))(piVar8);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2399	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar22 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar22 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2400	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar22 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar22 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q07_32.tsv	2401	Inst__collapseAlgebraic_00155a60	anchor	rewrite	0.91	s*iVar22 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar22 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I2_pat.tsv	143	FUN_0015e494	anchor	rewrite	0.91	s*iVar8 = (**(code **)(*piVar9 + 0x5c))();  ->  iVar8 = (**(code **)(*piVar9 + 0x5c))(piVar9);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044.tsv	448	Scheduler__computeNodePriorities	anchor	NO CANDIDATE	0.28	s*/* issue #76: same shared-array gap as elsewhere in this function - *piVar4 (the
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044.tsv	449	Scheduler__computeNodePriorities	anchor	NO CANDIDATE	0.4	s*if (*piVar4 == 0) goto LAB_issue76_skip_1670fc_inner;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044b.tsv	2	Scheduler__packDotProductCandidates	anchor	NO CANDIDATE	0.4	s*if (iVar6 == 0) goto LAB_issue76_skip_169b70;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	31	Scheduler__buildDependencyGraph	anchor	rewrite	0.78	s*iVar7 = *(int *)(*(?:param_1|scheduler) + 0x3c4) + 1;  ->  iVar7 = *(int *)(*param_1 + 0x3c4) + 1;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	35	Scheduler__buildDependencyGraph	anchor	NO CANDIDATE	0.62	s*(iVar7 = FUN_00126760((?:piVar14|inst)[0x26]), iVar7 != 0) &&
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	36	Scheduler__buildDependencyGraph	anchor	rewrite	0.76	s*(iVar7 = (**(code **)(*(?:piVar14|inst) + 0x50))((?:piVar14|inst)),   ->  ((iVar7 = (**(code **)(*piVar14 + 0x50))(piVar14), iVar7 != 0 ||
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	37	Scheduler__buildDependencyGraph	anchor	NO CANDIDATE	0.66	s*(iVar7 = FUN_000e07dc(*(?:param_1|scheduler),0x25), iVar7 == 0))) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	263	Scheduler__buildDependencyGraph	anchor	NO CANDIDATE	0.64	s*iVar12 = 0;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_bdg.tsv	270	Scheduler__buildDependencyGraph	anchor	NO CANDIDATE	0.64	s*iVar23 = 0;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_E1.tsv	271	Scheduler__scheduleBlock	anchor	rewrite	0.77	s*if ((*piVar3 != 0) && (*(int *)(*piVar3 + 0x34) == 0)) {  ->  if (*(int *)(*piVar3 + 0x34) == 0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv	10	pass_sched_preprocess_and_schedule_inst	anchor	rewrite	0.7	s*iVar4 = (**(code **)(**(int **)(*(?:param_1|scheduler) + 0x30c) + 0x  ->  iVar4 = (**(code **)(**(int **)(*param_1 + 0x30c) + 0x13c))(*(int **)(
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv	43	pass_sched_preprocess_and_schedule_inst	anchor	rewrite	0.9	s*iVar8 = (**(code **)(*piVar13 + 0x50))();  ->  iVar8 = (**(code **)(*piVar13 + 0x50))(piVar13);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv	52	pass_sched_preprocess_and_schedule_inst	anchor	rewrite	0.7	s*iVar8 = (**(code **)(**(int **)(*(?:param_1|scheduler) + 0x30c) + 0x  ->  iVar8 = (**(code **)(**(int **)(*param_1 + 0x30c) + 0x138))(*(int **)(
+Userspace/ATIRadeonX1000GLDriver/ppc/names_I1_p044c.tsv	65	pass_sched_preprocess_and_schedule_inst	anchor	rewrite	0.7	s*iVar9 = (**(code **)(**(int **)(*(?:param_1|scheduler) + 0x30c) + 0x  ->  iVar9 = (**(code **)(**(int **)(*param_1 + 0x30c) + 0x140))(*(int **)(
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv	99	FUN_00178e90	anchor	NO CANDIDATE	0.59	s*if (-fVar3 < 0.0) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_8.tsv	37	ValueKey__mixLiteralSources	anchor	rewrite	0.86	s*iVar14 = (**(code **)(**(int **)(*(int *)(param_1 + 0x238) + 0x30c)   ->  iVar14 = ((int (*)(int *, double))*(code **)(**(int **)(*(int *)(param
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_8.tsv	41	ValueKey__mixLiteralSources	anchor	rewrite	0.81	s*iVar6 = (**(code **)(**(int **)(*(int *)(param_1 + 0x238) + 0x30c) +  ->  iVar6 = ((int (*)(int *, double))*(code **)(**(int **)(*(int *)(param_
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv	117	FUN_0017d6ac	anchor	rewrite	0.78	s*fVar10 = GH_U2F(0x7fff0000U);  ->  fVar10 = GH_U2F(0x7ffffffeU);
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_19.tsv	118	FUN_0017d6ac	anchor	rewrite	0.87	s*if ((GH_F2U(fVar10) == 0x7fff0000U)) {  ->  if ((GH_F2U(fVar10) == 0x7ffffffeU)) {
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	77	ValueKey__simplifyModifiersAndAddressing	anchor	rewrite	0.9	s*iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,&local_98,&l  ->  iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,constVec,&loca
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	78	ValueKey__simplifyModifiersAndAddressing	anchor	rewrite	0.9	s*iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,&local_98,&l  ->  iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,constVec,&loca
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	79	ValueKey__simplifyModifiersAndAddressing	anchor	rewrite	0.9	s*iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,&local_98,&l  ->  iVar10 = (**(code **)(*piVar24 + 0x154))(piVar24,uVar22,constVec,&loca
+Userspace/ATIRadeonX1000GLDriver/ppc/names_q08_7.tsv	107	ValueKey__simplifyModifiersAndAddressing	anchor	NO CANDIDATE	0.68	s*piVar24 = aiStack_94 + iVar19 + -1;
+Userspace/ATIRadeonX1000GLDriver/ppc/names_gW_1.tsv	2200	R300SchedModel__vslot28	anchor	rewrite	0.91	s*iVar10 = (**(code **)(*piVar4 + 0x5c))();  ->  iVar10 = (**(code **)(*piVar4 + 0x5c))(piVar4);
+rewrites 164, no candidate 79

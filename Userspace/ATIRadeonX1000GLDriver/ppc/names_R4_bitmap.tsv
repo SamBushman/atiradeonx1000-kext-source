@@ -20,10 +20,10 @@ local	FUN_00016670	fVar5	pixelX	INFERRED	running x of the current bitmap column,
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar8\ =\ \(float\)dVar27;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[1\]\ =\ fVar6\ \+\ fVar8;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[1\]\ =\ fVar6\ \+\ fVar8;$@2	+1
-use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[9\]\ =\ fVar6\ \+\ fVar8\ \+\ fVar9;$	+1
+use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[9\]\ \=\ fVar6\ \+\ \(fVar8\ \+\ fVar9\)\;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar8\ =\ \(fVar8\ \+\ fVar9\)\ \-\ fVar9;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[1\]\ =\ fVar6\ \+\ fVar8;$@3	+1
-use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar4\ =\ fVar6\ \+\ fVar8\ \+\ fVar9;$	+1
+use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar4\ \=\ fVar6\ \+\ \(fVar8\ \+\ fVar9\)\;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar8\ =\ \(fVar8\ \+\ fVar9\)\ \-\ fVar9;$@2	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*pfVar25\[0x19\]\ =\ fVar6\ \+\ fVar8;$	+1
 use	FUN_00016670	fVar8	pixelY	INFERRED	running y of the current bitmap row	^\s*fVar8\ =\ fVar8\ \+\ fVar7;$	+1

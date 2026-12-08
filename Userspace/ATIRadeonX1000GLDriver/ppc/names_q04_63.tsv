@@ -3,16 +3,16 @@ use	FUN_000a4770	fVar2	modeScale	INFERRED	1.0, or FLOAT_001aa108 when the engine
 use	FUN_000a4770	fVar2	modeScale	INFERRED	1.0, or FLOAT_001aa108 when the engine mode short at caps+0x2e10 equals 0x1102	^\s*uVar4\ =\ \(uint\)\(int\)\(\(float\)\(\(double\)CONCAT44\(0x43300000,iVar6\)\ \-\ DOUBLE_001aa250\)\ \*\ FLOAT_001aa10c\ \*$	+2
 use	FUN_000a4770	fVar1	pointSizeRequested	INFERRED	requested point size (caps+0x2e20), tested against the integer limits ctx+0x13e0/0x13e4	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002e20\)\ \+\ iVar7\);$	+6
 use	FUN_000a4770	fVar1	pointSizeRequestedF	INFERRED	requested point size (caps+0x2e20), quantized below against ctx+0x13e8..0x13f0	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002e20\)\ \+\ iVar7\);$@2	+1
-use	FUN_000a4770	fVar1	pointSizeRequestedF	INFERRED	requested point size (caps+0x2e20), quantized below against ctx+0x13e8..0x13f0	^\s*if\ \(\(fVar2\ <\ fVar1\)\ \&\&$	+2
+use	FUN_000a4770	fVar1	pointSizeRequestedF	INFERRED	requested point size (caps+0x2e20), quantized below against ctx+0x13e8..0x13f0	^\s*if\ \(\(\!\(fVar1\ \<\=\ fVar2\)\)\ \&\&$	+2
 use	FUN_000a4770	fVar1	pointSizeRequestedF	INFERRED	requested point size (caps+0x2e20), quantized below against ctx+0x13e8..0x13f0	^\s*\(float\)\(\(double\)CONCAT44\(0x43300000,$	+3
 use	FUN_000a4770	fVar1	pointSizeClamped	INFERRED	quantized size clamped to at least 1.0	^\s*fVar1\ =\ fVar3;$	+1
 use	FUN_000a4770	fVar1	pointSizeClamped	INFERRED	quantized size clamped to at least 1.0	^\s*fVar1\ =\ FLOAT_001aa0e8;$	+1
 use	FUN_000a4770	fVar1	pointSizeClamped	INFERRED	quantized size clamped to at least 1.0	^\s*fVar1\ =\ fVar3;$@2	+1
 use	FUN_000a4770	fVar1	pointSizeClamped	INFERRED	quantized size clamped to at least 1.0	^\s*uVar4\ =\ \(uint\)\(int\)\(\(float\)\(\(double\)CONCAT44\(0x43300000,iVar6\)\ \-\ DOUBLE_001aa250\)\ \*\ FLOAT_001aa10c\ \*$	+2
 use	FUN_000a4770	fVar3	quantizedSize	INFERRED	initial quantized size (the lower limit ctx+0x13e8)	^\s*fVar3\ =\ fVar2;$	+1
-use	FUN_000a4770	fVar3	quantizedSize	INFERRED	size snapped to the granularity ctx+0x13f0 between ctx+0x13e8 and ctx+0x13ec	^\s*if\ \(\(fVar2\ <\ fVar1\)\ \&\&$	+3
+use	FUN_000a4770	fVar3	quantizedSize	INFERRED	size snapped to the granularity ctx+0x13f0 between ctx+0x13e8 and ctx+0x13ec	^\s*fVar1\ \=\ fVar3\;$	+3
 use	FUN_000a4770	fVar3	quantizedSize	INFERRED	size snapped to the granularity ctx+0x13f0 between ctx+0x13e8 and ctx+0x13ec	^\s*fVar1\ =\ fVar3;$	+2
-use	FUN_000a4770	fVar3	quantizedSize	INFERRED	size snapped to the granularity ctx+0x13f0 between ctx+0x13e8 and ctx+0x13ec	^\s*if\ \(\-\(fVar3\ \-\ FLOAT_001aa0e8\)\ <\ 0\.0\)\ \{$	+2
+use	FUN_000a4770	fVar3	quantizedSize	INFERRED	size snapped to the granularity ctx+0x13f0 between ctx+0x13e8 and ctx+0x13ec	^\s*if\ \(\!\(0\.0\ \<\=\ fVar3\ \-\ FLOAT_001aa0e8\)\)\ \{$	+2
 local	FUN_000a4770	uVar4	pixelSize	INFERRED	return value: rounded point size, or glContextWord8 * size / 2 scaled pixel extent
 local	FUN_000a4770	iVar7	engineCaps	INFERRED	*(engine+0x10) capability table
 local	FUN_000a3a60	fVar1	rampLengthF	INFERRED	2 * (int)(tableSize * 0.5 / (clampedSizeF + 1.0)) as float: length of the coverage ramp

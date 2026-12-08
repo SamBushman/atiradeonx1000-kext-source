@@ -58,7 +58,7 @@ use	FUN_00028350	fVar2	heightF	CONFIRMED	(float)height, or 1.0 when height < 1	^
 use	FUN_00028350	fVar2	heightF	CONFIRMED	(float)height, or 1.0 when height < 1	^\s*fVar11\ =\ fVar2;$@2	+1
 use	FUN_00028350	fVar12	rectXF	CONFIRMED	(float)rectX	^\s*fVar12\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_e4\)\ \-\ DOUBLE_001aa1e0\)\ \+\ FLOAT_001aa0d4;$	+1
 use	FUN_00028350	fVar12	rectXF	CONFIRMED	(float)rectX	^\s*fVar14\ =\ fVar12;$	+2
-use	FUN_00028350	fVar12	rectXF	CONFIRMED	(float)rectX	^\s*if\ \(\-fVar12\ <\ 0\.0\)\ \{$	+1
+use	FUN_00028350	fVar12	rectXF	CONFIRMED	(float)rectX	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar12\)\)\ \{$	+1
 use	FUN_00028350	fVar11	rectRightF	CONFIRMED	(float)(rectX + width)	^\s*fVar11\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_dc\)\ \-\ DOUBLE_001aa1e0\)\ \+\ FLOAT_001aa0d4;$	+1
 use	FUN_00028350	fVar11	rectRightF	CONFIRMED	(float)(rectX + width)	^\s*fVar8\ =\ fVar5\ \-\ fVar11;$	+1
 use	FUN_00028350	fVar11	rectRightF	CONFIRMED	(float)(rectX + width)	^\s*fVar11\ =\ fVar5;$	+1
@@ -72,7 +72,7 @@ use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y 
 use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y origin flipped against the height	^\s*fVar18\ =\ fVar4\ \+\ fVar18;$	+1
 use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y origin flipped against the height	^\s*fVar4\ =\ fVar4\ \-\ fVar18;$	+1
 use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y origin flipped against the height	^\s*fVar12\ =\ fVar4;$	+2
-use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y origin flipped against the height	^\s*if\ \(\-fVar4\ <\ 0\.0\)\ \{$	+1
+use	FUN_00028350	fVar4	flippedYF	INFERRED	(float)(clampedHeight - rectY): the y origin flipped against the height	^\s*if\ \(\!\(0\.0\ \<\=\ \-fVar4\)\)\ \{$	+1
 local	FUN_00028350	uStack_f4	widthI2dLo	CONFIRMED	GCC int-to-double idiom: the word pair {0x43300000, value ^ 0x80000000} read back as a double and reduced by the magic constant DOUBLE_001aa1e0: width
 local	FUN_00028350	local_f8	widthI2dHi	CONFIRMED	GCC int-to-double idiom: the word pair {0x43300000, value ^ 0x80000000} read back as a double and reduced by the magic constant DOUBLE_001aa1e0: width (high word 0x43300000)
 local	FUN_00028350	uStack_ec	heightI2dLo	CONFIRMED	GCC int-to-double idiom: the word pair {0x43300000, value ^ 0x80000000} read back as a double and reduced by the magic constant DOUBLE_001aa1e0: height

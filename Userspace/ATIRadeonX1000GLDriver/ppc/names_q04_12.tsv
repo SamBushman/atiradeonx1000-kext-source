@@ -82,7 +82,7 @@ use	FUN_000a4980	fVar11	firstCoord	INFERRED	0.5 - radius: coordinate of the firs
 use	FUN_000a4980	fVar11	firstCoord	INFERRED	0.5 - radius: coordinate of the first texel centre relative to the mask centre	^\s*fVar12\ =\ fVar11;$@2	+1
 use	FUN_000a4980	fVar11	firstCoord	INFERRED	0.5 - radius: coordinate of the first texel centre relative to the mask centre	^\s*fVar13\ =\ fVar11;$	+1
 use	FUN_000a4980	fVar12	colCoord	INFERRED	running column coordinate (starts at firstCoord, +1.0 per texel)	^\s*fVar12\ =\ fVar11;$	+1
-use	FUN_000a4980	fVar12	colCoord	INFERRED	running column coordinate (starts at firstCoord, +1.0 per texel)	^\s*if\ \(fVar4\ \*\ fVar4\ <=\ fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\)\ \{$	+1
+use	FUN_000a4980	fVar12	colCoord	INFERRED	running column coordinate (starts at firstCoord, +1.0 per texel)	^\s*if\ \(\!\(fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\ \<\ fVar4\ \*\ fVar4\)\)\ \{$	+1
 use	FUN_000a4980	fVar12	colCoord	INFERRED	running column coordinate (starts at firstCoord, +1.0 per texel)	^\s*fVar12\ =\ fVar12\ \+\ 1\.0;$	+1
 use	FUN_000a4980	fVar12	rowCoord	INFERRED	running row coordinate (starts at firstCoord, +1.0 per row)	^\s*fVar12\ =\ fVar11;$@2	+1
 use	FUN_000a4980	fVar12	rowCoord	INFERRED	running row coordinate (starts at firstCoord, +1.0 per row)	^\s*fVar50\ =\ fVar13\ \*\ fVar13\ \+\ fVar12\ \*\ fVar12;$	+1
@@ -91,9 +91,9 @@ local	FUN_000a4980	fVar13	colCoord2	INFERRED	running column coordinate in the so
 use	FUN_000a4980	fVar5	innerLimitSq	INFERRED	squared radius below which the mask is fully covered (0.0 for the hard-edged mask)	^\s*fVar5\ =\ 0\.0;$	+1
 use	FUN_000a4980	fVar5	innerLimitSq	INFERRED	squared radius below which the mask is fully covered (0.0 for the hard-edged mask)	^\s*fVar5\ =\ 0\.0;$@2	+1
 use	FUN_000a4980	fVar5	innerLimitSq	INFERRED	squared radius below which the mask is fully covered (0.0 for the hard-edged mask)	^\s*fVar5\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_dc\)\ \-\ 4503601774854144\.0\)\ \-\ 0\.5;$	+2
-use	FUN_000a4980	fVar5	innerLimitSq	INFERRED	squared radius below which the mask is fully covered (0.0 for the hard-edged mask)	^\s*if\ \(fVar5\ <=\ fVar50\)\ \{$	+1
+use	FUN_000a4980	fVar5	innerLimitSq	INFERRED	squared radius below which the mask is fully covered (0.0 for the hard-edged mask)	^\s*if\ \(\!\(fVar50\ \<\ fVar5\)\)\ \{$	+1
 use	FUN_000a4980	fVar5	rowCoord2	INFERRED	running row coordinate in the hard-edged loop	^\s*fVar5\ =\ fVar11;$	+1
-use	FUN_000a4980	fVar5	rowCoord2	INFERRED	running row coordinate in the hard-edged loop	^\s*if\ \(fVar4\ \*\ fVar4\ <=\ fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\)\ \{$	+1
+use	FUN_000a4980	fVar5	rowCoord2	INFERRED	running row coordinate in the hard-edged loop	^\s*if\ \(\!\(fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\ \<\ fVar4\ \*\ fVar4\)\)\ \{$	+1
 use	FUN_000a4980	fVar5	rowCoord2	INFERRED	running row coordinate in the hard-edged loop	^\s*fVar5\ =\ fVar5\ \+\ 1\.0;$	+1
 use	FUN_000a4980	uVar15	maskValue	INFERRED	0xff inside the circle, 0 outside	^\s*uVar15\ =\ 0xff;$	+1
 use	FUN_000a4980	uVar15	maskValue	INFERRED	0xff inside the circle, 0 outside	^\s*uVar15\ =\ 0;$	+1
@@ -145,8 +145,8 @@ use	FUN_000a4980	uVar34	entryWord4X4	INFERRED	cacheEntry+4 << 2	^\s*uVar34\ =\ \
 use	FUN_000a4980	uVar34	entryWord4X4	INFERRED	cacheEntry+4 << 2	^\s*uStack_cc\ =\ uVar34\ \^\ 0x80000000;$	+1
 use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*fVar4\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_e4\)\ \-\ 4503601774854144\.0\);$	+1
 use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*fVar11\ =\ 0\.5\ \-\ fVar4;$	+1
-use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*if\ \(fVar4\ \*\ fVar4\ <=\ fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\)\ \{$	+1
-use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*if\ \(fVar4\ \*\ fVar4\ <=\ fVar50\)\ \{$	+1
+use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*if\ \(\!\(fVar12\ \*\ fVar12\ \+\ fVar5\ \*\ fVar5\ \<\ fVar4\ \*\ fVar4\)\)\ \{$	+1
+use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*if\ \(\!\(fVar50\ \<\ fVar4\ \*\ fVar4\)\)\ \{$	+1
 use	FUN_000a4980	fVar4	entryWord4X2F	INFERRED	entryWord4X2 converted to float (2^52 trick)	^\s*iVar41\ =\ \(int\)\(\(fVar4\ \-\ fVar50\)\ \+\ 0\.5\);$	+1
 use	FUN_000a4980	fVar4	entryWord4X4F	INFERRED	entryWord4X4 converted to float (2^52 trick)	^\s*fVar4\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_cc\)\ \-\ 4503601774854144\.0\);$	+1
 use	FUN_000a4980	fVar4	entryWord4X4F	INFERRED	entryWord4X4 converted to float (2^52 trick)	^\s*fVar4\ /\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_c4\)\ \-\ 4503601774854144\.0\);$	+1

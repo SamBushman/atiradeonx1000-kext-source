@@ -32,7 +32,7 @@ use	FUN_000a5c40	iVar5	engineCaps	INFERRED	*(engine+0x10) capability table holdi
 use	FUN_000a5c40	iVar5	engineCaps	INFERRED	*(engine+0x10) capability table holding the clear colour floats at +0x2da0..0x2dac	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002dac\)\ \+\ iVar5\)\ \*\ 255\.0;$	+1
 use	FUN_000a5c40	iVar5	engineCaps	INFERRED	*(engine+0x10) capability table holding the clear colour floats at +0x2da0..0x2dac	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002da0\)\ \+\ iVar5\)\ \*\ 255\.0;$	+1
 use	FUN_000a5c40	iVar5	engineCaps	INFERRED	*(engine+0x10) capability table holding the clear colour floats at +0x2da0..0x2dac	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002da4\)\ \+\ iVar5\)\ \*\ 255\.0;$	+1
-use	FUN_000a5c40	iVar5	clearGreenByte	INFERRED	green clear value (caps+0x2da4 * 255) as an integer	^\s*iVar5\ =\ \(int\)\(fVar1\ \-\ 2\.1474836e\+09\)\ \+\ \-0x80000000;$	+1
+use	FUN_000a5c40	iVar5	clearGreenByte	INFERRED	green clear value (caps+0x2da4 * 255) as an integer	^\s*iVar5\ \=\ \(int\)\(fVar1\ \-\ 2147483648\.0\)\ \+\ \-0x80000000\;$	+1
 use	FUN_000a5c40	iVar5	clearGreenByte	INFERRED	green clear value (caps+0x2da4 * 255) as an integer	^\s*iVar5\ =\ \(int\)fVar1;$	+1
 use	FUN_000a5c40	iVar5	clearGreenByte	INFERRED	green clear value (caps+0x2da4 * 255) as an integer	^\s*\*\(uint\ \*\)\(param_1\ \+\ 0x1a94\)\ =\ uVar7\ \|\ iVar2\ <<\ 0x18\ \|\ iVar3\ <<\ 0x10\ \|\ iVar5\ <<\ 8;$	+1
 use	FUN_000a5c40	fVar1	clearBlueScaled	INFERRED	caps+0x2da8 * 255.0	^\s*fVar1\ =\ \*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00002da8\)\ \+\ iVar5\)\ \*\ 255\.0;$	+3

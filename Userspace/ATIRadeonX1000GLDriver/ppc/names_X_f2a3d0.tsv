@@ -61,7 +61,7 @@ use	FUN_0002a3d0	iVar26	surfaceBase	INFERRED	*(int *)*surfaceInfo: base address 
 use	FUN_0002a3d0	fVar5	rasterX	INFERRED	*(float *)(rasterPosition + 0x20)	^\s*fVar5\ =\ \*\(float\ \*\)\(param_2\ \+\ 0x20\);$	+1
 use	FUN_0002a3d0	fVar5	rasterX	INFERRED	*(float *)(rasterPosition + 0x20)	^\s*fVar8\ =\ fVar5\ \+\ FLOAT_001aa0d4\ \+\ FLOAT_001aa0d4;$	+1
 use	FUN_0002a3d0	fVar5	rasterX	INFERRED	*(float *)(rasterPosition + 0x20)	^\s*fVar11\ =\ \(float\)\(\(double\)CONCAT44\(0x43300000,uStack_e4\)\ \-\ DOUBLE_001aa1e0\)\ \+\ fVar5\ \+$	+1
-use	FUN_0002a3d0	fVar5	rasterX	INFERRED	*(float *)(rasterPosition + 0x20)	^\s*fVar8\ =\ \-fVar5\ \+\ fVar12\ \+\ FLOAT_001aa0d4;$	+2
+use	FUN_0002a3d0	fVar5	rasterX	INFERRED	*(float *)(rasterPosition + 0x20)	^\s*fVar8\ \=\ \-fVar5\ \+\ \(fVar12\ \+\ FLOAT_001aa0d4\)\;$	+2
 use	FUN_0002a3d0	fVar6	rasterY	INFERRED	*(float *)(rasterPosition + 0x24)	^\s*fVar6\ =\ \*\(float\ \*\)\(param_2\ \+\ 0x24\);$	+1
 use	FUN_0002a3d0	fVar6	rasterY	INFERRED	*(float *)(rasterPosition + 0x24)	^\s*fVar2\ =\ fVar4\ \-\ \(fVar6\ \+\ FLOAT_001aa0d4\);$	+2
 use	FUN_0002a3d0	fVar6	rasterY	INFERRED	*(float *)(rasterPosition + 0x24)	^\s*fVar5\ =\ \-fVar6\ \+\ \(FLOAT_001aa0d4\ \-\ \(fVar11\ \+\ fVar4\)\);$	+2

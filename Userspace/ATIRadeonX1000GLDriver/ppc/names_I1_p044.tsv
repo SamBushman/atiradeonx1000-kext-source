@@ -445,8 +445,8 @@ use	Scheduler__computeNodePriorities	piVar4	predEdge	INFERRED	the predecessor ed
 use	Scheduler__computeNodePriorities	piVar4	predEdge	INFERRED	the predecessor edge, then a cursor over its four component bytes	^\s*piVar4\ =\ \(int\ \*\)\(\(int\)piVar4\ \+\ 1\);$	+1	all	none
 use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*piVar4\ =\ \(int\ \*\)\(iVar3\ \+\ puVar20\[2\]\);$	+1	all	none
 use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*piVar4\ =\ \(int\ \*\)FUN_0019423c\(puVar20,uVar7\);$@2	+1	all	none
-use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*/\*\ issue\ \#76:\ same\ shared\-array\ gap\ as\ elsewhere\ in\ this\ function\ \-\ \*piVar4\ \(the$	+2	all	none
-use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*if\ \(\*piVar4\ ==\ 0\)\ goto\ LAB_issue76_skip_1670fc_inner;$	+3	all	none
+use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*iVar8\ \=\ \*\(int\ \*\)\(\*piVar4\ \+\ 0x58\)\;$	+2	all	none
+use	Scheduler__computeNodePriorities	piVar4	descendantNodeSlot	INFERRED	slot of the node vector element of the descendant	^\s*iVar8\ \=\ \*\(int\ \*\)\(\*piVar4\ \+\ 0x58\)\;$	+3	all	none
 use	Scheduler__computeNodePriorities	puVar20	allNodes	CONFIRMED	scheduler[6]: vector of all nodes	^\s*puVar20\ =\ \(uint\ \*\)(?:param_1|scheduler)\[6\];$	+3	all	none
 use	Scheduler__computeNodePriorities	puVar20	allNodes	CONFIRMED	scheduler[6]: vector of all nodes	^\s*_memset\(uVar7\ \*\ 4\ \+\ puVar20\[2\],0,\((?:uVar15|nodeIndex)\ \-\ uVar7\)\ \*\ 4\ \+\ 4\);$	+2	all	none
 use	Scheduler__computeNodePriorities	puVar20	allNodes	CONFIRMED	scheduler[6]: vector of all nodes	^\s*piVar4\ =\ \(int\ \*\)\(iVar11\ \+\ puVar20\[2\]\);$	+1	all	none

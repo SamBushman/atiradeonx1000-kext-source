@@ -5,7 +5,7 @@ use	FUN_000a3790	dVar6	clampScratch	INFERRED	scratch for clamping the size param
 use	FUN_000a3790	dVar6	clampScratch	INFERRED	scratch for clamping the size parameter against 1.0	^\s*fparam_1\ =\ dVar6;$	+1
 local	FUN_000a3790	dVar7	filterWidthF	INFERRED	(int)(tableSize / (clampedSize + FLOAT_001aa108)) as float: number of samples per filter window
 use	FUN_000a3790	dVar8	oneF	INFERRED	constant 1.0 (FLOAT_001aa0e8) used while setting up the weight	^\s*dVar6\ =\ dVar8;$	+2
-use	FUN_000a3790	dVar8	oneF	INFERRED	constant 1.0 (FLOAT_001aa0e8) used while setting up the weight	^\s*if\ \(\-\(float\)\(fparam_1\ \-\ dVar8\)\ <\ 0\.0\)\ \{$	+1
+use	FUN_000a3790	dVar8	oneF	INFERRED	constant 1.0 (FLOAT_001aa0e8) used while setting up the weight	^\s*if\ \(\!\(0\.0\ \<\=\ \-\(float\)\(fparam_1\ \-\ dVar8\)\)\)\ \{$	+1
 use	FUN_000a3790	dVar8	coverageSum	INFERRED	accumulated coverage for the current entry, starts at 0.0	^\s*dVar9\ =\ dVar8;$	+1
 use	FUN_000a3790	dVar9	sampleIndexF	INFERRED	float loop counter of the first sample loop	^\s*dVar9\ =\ dVar8;$	+1
 use	FUN_000a3790	dVar9	sampleIndexF	INFERRED	float loop counter of the first sample loop	^\s*\}\ while\ \(dVar9\ <\ dVar7\);$	+1

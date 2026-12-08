@@ -140,7 +140,7 @@ use	FUN_0015e494	iVar5	lane	INFERRED	lane 0..3 of the select remap	^\s*iVar5\ =\
 use	FUN_0015e494	uVar6	extraSelect	INFERRED	select word (+0x10) of the extra source record (default 0x10203 when there is none), restored after the rebuild	^\s*uVar6\ =\ 0x10203;$	+83	all	all
 use	FUN_0015e494	uVar6	remappedSelect	INFERRED	newSelectWord copied out of the lane loop	^\s*uVar6\ =\ local_7c;$	+5	all	all
 use	FUN_0015e494	iVar7	producerResultMode	INFERRED	OpcodeInfo__getResultMode of clampedValue: only the modes 0, 3, 4, 5, 7 take the saturate modifier	^\s*iVar7\ =\ FUN_001134bc\(piVar4\[0x22\],piVar4,param_2\);$	+79	all	all
-use	FUN_0015e494	iVar8	isPresub	INFERRED	vslot 23 (0x5c, isPresub) of a source of the rebuilt inst	^\s*iVar8\ =\ \(\*\*\(code\ \*\*\)\(\*piVar9\ \+\ 0x5c\)\)\(\);$	+1	all	all
+use	FUN_0015e494	iVar8	isPresub	INFERRED	vslot 23 (0x5c, isPresub) of a source of the rebuilt inst	^\s*iVar8\ \=\ \(\*\*\(code\ \*\*\)\(\*piVar9\ \+\ 0x5c\)\)\(piVar9\)\;$	+1	all	all
 use	FUN_0015e494	uVar12	allocatedRegister	CONFIRMED	cloneResult +0x14c, stored as destination register (record 0 +8) of the clone	^\s*uVar12\ =\ \*\(undefined4\ \*\)\(iVar8\ \+\ 0x14c\);$	+3	all	all
 use	FUN_0015e494	uVar12	parentBlock	CONFIRMED	nextNode +0x158: the block inst is re-inserted into	^\s*uVar12\ =\ \*\(undefined4\ \*\)\(iVar13\ \+\ 0x158\);$	+2	all	all
 use	FUN_0015e494	iVar17	lane2	INFERRED	lane 0..3 of the remap table build loop	^\s*iVar17\ =\ 0;$	+15	all	all
@@ -875,7 +875,7 @@ use	FUN_0015ea3c	bVar2	moreLanes2	INFERRED	lane != 3 continue flag	^\s*bVar2\ =\
 use	FUN_0015ea3c	iVar3	checkResult	INFERRED	predicate slot / FUN_000f5a0c results gating the mix transformation	^\s*if\ \(\(\(\(param_1\ !=\ 0\)\ \&\&\ \(\*\(int\ \*\)\(\*\(int\ \*\)\(param_1\ \+\ 0x88\)\ \+\ 8\)\ !=\ 0x8e\)\)\ \&\&$	+12	all	all
 use	FUN_0015ea3c	iVar3	laneIndex	INFERRED	lane 0..3	^\s*iVar3\ =\ 0;$	+11	all	all
 use	FUN_0015ea3c	iVar3	passArgCopy	INFERRED	copy of pass left in a register for the call that follows	^\s*iVar3\ =\ param_4;$	+0	all	all
-use	FUN_0015ea3c	iVar3	checkResult2	INFERRED	IRInst vslot 25 (isMov) of operandVReg	^\s*iVar3\ =\ \(\*\*\(code\ \*\*\)\(\*piVar4\ \+\ 100\)\)\(piVar4\);$	+1	all	all
+# STALE (#317, Dec 7 2026: FUN_0015ea3c / Inst__tryMix: iVar3 is gone from the function and the new name is only declared, never used - the uses carry the name checkResult; the row is kept for its evidence text) use	FUN_0015ea3c	iVar3	checkResult2	INFERRED	IRInst vslot 25 (isMov) of operandVReg	^\s*iVar3\ =\ \(\*\*\(code\ \*\*\)\(\*piVar4\ \+\ 100\)\)\(piVar4\);$	+1	all	all
 use	FUN_0015ea3c	iVar3	checkResult3	INFERRED	FUN_000f5a0c(operandVReg, 1, operandVReg, pass)	^\s*iVar3\ =\ FUN_000f5a0c\(piVar4,1,piVar4,param_4\);$	+1	all	all
 use	FUN_0015ea3c	iVar3	laneIndex2	INFERRED	lane 0..3	^\s*iVar3\ =\ 0;$@2	+9	all	all
 use	FUN_0015ea3c	iVar3	laneIndex3	INFERRED	lane 0..3	^\s*iVar3\ =\ 0;$@3	+9	all	all
@@ -885,7 +885,7 @@ use	FUN_0015ea3c	iVar3	src2SelectOut	INFERRED	local_60: select word stored into 
 use	FUN_0015ea3c	iVar3	srcIndex	INFERRED	1-based source index while the sources of operandVReg are copied to node	^\s*iVar3\ =\ 1;$	+14	all	all
 use	FUN_0015ea3c	iVar3	srcCount	INFERRED	node source count (node[0x21]) while unwritten lanes are cleared	^\s*iVar3\ =\ param_3\[0x21\];$	+15	all	all
 use	FUN_0015ea3c	iVar3	srcSelectOut	INFERRED	local_60: select word stored into node operand numSources	^\s*iVar3\ =\ local_60;$@2	+6	all	all
-use	FUN_0015ea3c	iVar3	isMovResult	INFERRED	IRInst vslot 25 (isMov) of operandVReg	^\s*iVar3\ =\ \(\*\*\(code\ \*\*\)\(\*piVar4\ \+\ 100\)\)\(piVar4\);$@2	+1	all	all
+# STALE (#317, Dec 7 2026: FUN_0015ea3c / Inst__tryMix: iVar3 is gone from the function and the new name is only declared, never used - the uses carry the name checkResult; the row is kept for its evidence text) use	FUN_0015ea3c	iVar3	isMovResult	INFERRED	IRInst vslot 25 (isMov) of operandVReg	^\s*iVar3\ =\ \(\*\*\(code\ \*\*\)\(\*piVar4\ \+\ 100\)\)\(piVar4\);$@2	+1	all	all
 use	FUN_0015ea3c	iVar5	prevNode	INFERRED	node+4: list neighbour after which the clone is inserted	^\s*iVar5\ =\ param_3\[1\];$	+13	all	all
 use	FUN_0015ea3c	iVar5	laneIndex9	INFERRED	lane 0..3	^\s*iVar5\ =\ 0;$	+9	all	all
 use	FUN_0015ea3c	iVar5	destRecord	CONFIRMED	IRInst__getOperandRecord(node, 0)	^\s*iVar5\ =\ FUN_001054ec\(param_3,0\);$	+2	all	all
@@ -1145,8 +1145,8 @@ local	FUN_0010647c	bVar1	moreLanes	INFERRED	lane != 3 continue flag
 local	FUN_0010647c	uVar2	readComponent	INFERRED	component read through the source select byte for this lane (4 = unused)
 local	FUN_0010647c	iVar6	laneIndex2	INFERRED	lane 0..3 of the source destination-select scan
 local	FUN_0010647c	local_38	destSelectWord	CONFIRMED	select word (+0x10) of operand record 0 (destination)
-local	FUN_0010647c	local_34	srcSelectWord	CONFIRMED	select word (+0x10) of the source operand record being validated
-local	FUN_0010647c	local_30	srcDestSelectWord	CONFIRMED	select word (+0x10) of operand record 0 of the source definition
+# STALE (#317, Dec 7 2026: FUN_0010647c: neither local_34 nor srcSelectWord occurs in IRInst__validate any more; the row is kept for its evidence text) local	FUN_0010647c	local_34	srcSelectWord	CONFIRMED	select word (+0x10) of the source operand record being validated
+# STALE (#317, Dec 7 2026: FUN_0010647c: neither local_30 nor srcDestSelectWord occurs in IRInst__validate any more; the row is kept for its evidence text) local	FUN_0010647c	local_30	srcDestSelectWord	CONFIRMED	select word (+0x10) of operand record 0 of the source definition
 use	FUN_0010647c	iVar3	slotResult	INFERRED	IRInst vslot 9 (0x24) result per operand	^\s*iVar3\ =\ \(\*\*\(code\ \*\*\)\(\*param_1\ \+\ 0x24\)\)\(param_1\);$	+1	all	all
 use	FUN_0010647c	iVar3	destRecord	CONFIRMED	IRInst__getOperandRecord(inst, 0)	^\s*iVar3\ =\ FUN_001054ec\(param_1,0\);$	+2	all	all
 use	FUN_0010647c	iVar3	lanesLeft	INFERRED	countdown of the four destination select bytes	^\s*iVar3\ =\ 4;$	+0	all	all

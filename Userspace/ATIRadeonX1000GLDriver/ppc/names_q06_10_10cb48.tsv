@@ -4,7 +4,7 @@ use	FUN_0010cb48	uVar7	fallbackSourceValue	INFERRED	source operand word taken fr
 use	FUN_0010cb48	uVar7	fallbackSourceValue	INFERRED	source operand word taken from the first used lane, 0 when none	^\s*FUN_0010b93c\(local_48,piVar3,iVar11,uVar7,param_2\);$	+1
 use	FUN_0010cb48	iVar6	laneStep	INFERRED	lane counter 0..3 while the copies are swizzled	^\s*iVar6\ =\ 0;$	+1
 use	FUN_0010cb48	iVar6	laneStep	INFERRED	lane counter 0..3 while the copies are swizzled	^\s*uVar9\ =\ \(uint\)\*\(byte\ \*\)\(\(int\)\&local_70\ \+\ iVar6\);$	+1
-use	FUN_0010cb48	iVar6	laneStep	INFERRED	lane counter 0..3 while the copies are swizzled	^\s*\(piVar10,1,iVar6,\(uint\)\*\(byte\ \*\)\(\(int\)local_64\ \+\ \(uVar9\ \-\ 4\)\),iVar5,in_r8,$	+2
+use	FUN_0010cb48	iVar6	laneStep	INFERRED	lane counter 0..3 while the copies are swizzled	^\s*\(piVar10\,1\,iVar6\,\(uint\)\*\(byte\ \*\)\(\(int\)\&local_68\ \+\ uVar9\)\,iVar5\,in_r8\,$	+2
 use	FUN_0010cb48	iVar6	laneStep	INFERRED	lane counter 0..3 while the copies are swizzled	^\s*bVar1\ =\ iVar6\ !=\ 3;$	+2
 use	FUN_0010cb48	iVar4	foundOperand	INFERRED	operand number returned with the constant search (0 when not found)	^\s*iVar4\ =\ \(int\)\(\(ulonglong\)uVar12\ >>\ 0x20\);$	+2
 use	FUN_0010cb48	iVar4	foundOperand	INFERRED	operand number returned with the constant search (0 when not found)	^\s*iVar6\ =\ FUN_001054ec\(piVar10,iVar4\);$	+2
@@ -52,9 +52,9 @@ use	FUN_0010cb48	iVar5	operandCountLimit	INFERRED	operand count (vtable slot 0x1
 use	FUN_0010cb48	iVar5	operandCountLimit	INFERRED	operand count (vtable slot 0x14), the loop bound	^\s*for\ \(iVar2\ =\ 1;\ iVar5\ =\ \(\*\*\(code\ \*\*\)\(\*piVar3\ \+\ 0x14\)\)\(piVar3\),\ iVar11\ =\ local_6c,$	+2
 use	FUN_0010cb48	iVar5	operandCountLimit	INFERRED	operand count (vtable slot 0x14), the loop bound	^\s*iVar5\ =\ FUN_001054ec\(piVar3,iVar2\);$	+2
 use	FUN_0010cb48	iVar5	passArg	INFERRED	pass object kept as an argument register	^\s*iVar5\ =\ param_2;$	+1
-use	FUN_0010cb48	iVar5	passArg	INFERRED	pass object kept as an argument register	^\s*\(piVar10,1,iVar6,\(uint\)\*\(byte\ \*\)\(\(int\)local_64\ \+\ \(uVar9\ \-\ 4\)\),iVar5,in_r8,$	+2
+use	FUN_0010cb48	iVar5	passArg	INFERRED	pass object kept as an argument register	^\s*\(piVar10\,1\,iVar6\,\(uint\)\*\(byte\ \*\)\(\(int\)\&local_68\ \+\ uVar9\)\,iVar5\,in_r8\,$	+2
 use	FUN_0010cb48	extraout_r4	staleArg4	INFERRED	r4 left over, forwarded to IRInst__findConstantOperandWithValue	^\s*uVar12\ =\ \(\(int\ \(\*\)\(\)\)FUN_0010b184\)\(piVar10,extraout_r4,local_64,fparam_1\);$	+1
-use	FUN_0010cb48	in_r8	staleArg8	INFERRED	r8 left over, forwarded to the swizzle setter	^\s*\(piVar10,1,iVar6,\(uint\)\*\(byte\ \*\)\(\(int\)local_64\ \+\ \(uVar9\ \-\ 4\)\),iVar5,in_r8,$	+2
+use	FUN_0010cb48	in_r8	staleArg8	INFERRED	r8 left over, forwarded to the swizzle setter	^\s*\(piVar10\,1\,iVar6\,\(uint\)\*\(byte\ \*\)\(\(int\)\&local_68\ \+\ uVar9\)\,iVar5\,in_r8\,$	+2
 use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy instructions	^\s*puVar8\ =\ local_5c;$	+1
 use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy instructions	^\s*\*puVar8\ =\ piVar10;$	+1
 use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy instructions	^\s*puVar8\ =\ puVar8\ \+\ 1;$	+1
@@ -62,7 +62,7 @@ use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy
 use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy instructions	^\s*piVar10\ =\ \(int\ \*\)\*puVar8;$	+1
 use	FUN_0010cb48	puVar8	copyListCursor	INFERRED	cursor over the list of new copy instructions	^\s*puVar8\ =\ puVar8\ \+\ 1;$@2	+1
 use	FUN_0010cb48	uVar9	laneSelector	INFERRED	swizzle byte of the lane (4 = not used)	^\s*uVar9\ =\ \(uint\)\*\(byte\ \*\)\(\(int\)\&local_70\ \+\ iVar6\);$	+2
-use	FUN_0010cb48	uVar9	laneSelector	INFERRED	swizzle byte of the lane (4 = not used)	^\s*\(piVar10,1,iVar6,\(uint\)\*\(byte\ \*\)\(\(int\)local_64\ \+\ \(uVar9\ \-\ 4\)\),iVar5,in_r8,$	+2
+use	FUN_0010cb48	uVar9	laneSelector	INFERRED	swizzle byte of the lane (4 = not used)	^\s*\(piVar10\,1\,iVar6\,\(uint\)\*\(byte\ \*\)\(\(int\)\&local_68\ \+\ uVar9\)\,iVar5\,in_r8\,$	+2
 use	FUN_0010cb48	uVar9	recordLaneByte	INFERRED	swizzle byte of the lane in operand N	^\s*uVar9\ =\ \(uint\)\*\(byte\ \*\)\(iVar2\ \+\ iVar5\ \+\ 0x10\);$	+2
 use	FUN_0010cb48	uVar9	recordLaneByte	INFERRED	swizzle byte of the lane in operand N	^\s*uVar7\ =\ \*\(undefined4\ \*\)\(uVar9\ \*\ 0x18\ \+\ iVar11\ \+\ 0x20\);$	+1
 use	FUN_0010cb48	piVar10	copyInst	INFERRED	new instruction (IRLoadConst__vslot73 object) that carries one operand of the original	^\s*piVar10\ =\ \(int\ \*\)FUN_0010a240\(0xa2,param_2\);$	+6

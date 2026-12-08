@@ -29,10 +29,10 @@ use	arbfpFetchParameterValue	fVar1	materialSpecularB	INFERRED	state block +0x28e
 use	arbfpFetchParameterValue	fVar1	materialSpecularB	INFERRED	state block +0x28e8	^\s*fVar1\ =\ \*\(float\ \*\)\(iVar16\ \+\ 0x2b28\);$	+1
 use	arbfpFetchParameterValue	fVar1	materialSpecularB	INFERRED	state block +0x28e8	^\s*param_3\[2\]\ =\ fVar1\ \*\ \*\(float\ \*\)\(\*\(int\ \*\)\(param_2\ \+\ 0xc\)\ \*\ 0x80\ \+\ iVar16\ \+\ 0x24e8\);$	+1
 use	arbfpFetchParameterValue	fVar2	lightDirX	INFERRED	light i position/direction X (+0x24f0, 0x80 per light), first term of the half-vector normalisation	^\s*fVar2\ =\ \*\(float\ \*\)\(iVar9\ \*\ 0x80\ \+\ iVar16\ \+\ 0x24f0\);$	+2
-use	arbfpFetchParameterValue	fVar2	lightDirX	INFERRED	light i position/direction X (+0x24f0, 0x80 per light), first term of the half-vector normalisation	^\s*dVar21\ =\ _sqrt\(\(double\)\(fVar5\ \*\ fVar5\ \+\ fVar2\ \*\ fVar2\ \+\ fVar3\ \*\ fVar3\)\);$	+1
+use	arbfpFetchParameterValue	fVar2	lightDirX	INFERRED	light i position/direction X (+0x24f0, 0x80 per light), first term of the half-vector normalisation	^\s*dVar21\ \=\ _sqrt\(\(double\)\(fVar5\ \*\ fVar5\ \+\ \(fVar2\ \*\ fVar2\ \+\ fVar3\ \*\ fVar3\)\)\)\;$	+1
 use	arbfpFetchParameterValue	fVar2	lightDirX	INFERRED	light i position/direction X (+0x24f0, 0x80 per light), first term of the half-vector normalisation	^\s*\*param_3\ =\ fVar1\ \*\ fVar2;$	+1
 use	arbfpFetchParameterValue	fVar3	lightDirY	INFERRED	light i direction Y (+0x24f4)	^\s*fVar3\ =\ \*\(float\ \*\)\(\*\(int\ \*\)\(param_2\ \+\ 0xc\)\ \*\ 0x80\ \+\ iVar16\ \+\ 0x24f4\);$	+2
-use	arbfpFetchParameterValue	fVar3	lightDirY	INFERRED	light i direction Y (+0x24f4)	^\s*dVar21\ =\ _sqrt\(\(double\)\(fVar5\ \*\ fVar5\ \+\ fVar2\ \*\ fVar2\ \+\ fVar3\ \*\ fVar3\)\);$	+1
+use	arbfpFetchParameterValue	fVar3	lightDirY	INFERRED	light i direction Y (+0x24f4)	^\s*dVar21\ \=\ _sqrt\(\(double\)\(fVar5\ \*\ fVar5\ \+\ \(fVar2\ \*\ fVar2\ \+\ fVar3\ \*\ fVar3\)\)\)\;$	+1
 use	arbfpFetchParameterValue	fVar3	lightDirY	INFERRED	light i direction Y (+0x24f4)	^\s*param_3\[1\]\ =\ fVar3\ \*\ fVar1;$	+1
 use	arbfpFetchParameterValue	fVar5	halfVectorZ	INFERRED	light i direction Z (+0x24f8) + 1.0: Z of the unnormalised half vector (L + (0,0,1))	^\s*fVar5\ =\ \*\(float\ \*\)\(\*\(int\ \*\)\(param_2\ \+\ 0xc\)\ \*\ 0x80\ \+\ iVar16\ \+\ 0x24f8\)\ \+\ fVar1;$	+3
 use	arbfpFetchParameterValue	fVar5	halfVectorZ	INFERRED	light i direction Z (+0x24f8) + 1.0: Z of the unnormalised half vector (L + (0,0,1))	^\s*param_3\[2\]\ =\ fVar5\ \*\ fVar1;$	+1

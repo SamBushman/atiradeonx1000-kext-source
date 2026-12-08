@@ -1,5 +1,5 @@
 use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*iVar6\ =\ \*piVar3;$	+1	all	none
-use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*if\ \(iVar6\ ==\ 0\)\ goto\ LAB_issue76_skip_169b70;$	+1	all	none
+use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*if\ \(\*\(int\ \*\)\(iVar6\ \+\ 0x18\)\ \<\ iVar1\)\ \{$	+1	all	none
 use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*puVar10\ =\ \*\(uint\ \*\*\)\(iVar6\ \+\ 0x44\);$	+1	all	none
 use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*iVar11\ =\ \*\(int\ \*\)\(iVar6\ \+\ 0x18\);$	+2	all	none
 use	Scheduler__packDotProductCandidates	iVar6	node	INFERRED	node being examined (scheduler[6]... element)	^\s*\*\(int\ \*\)\(iVar6\ \+\ 0x18\)\ =\ iVar11;$	+1	all	none

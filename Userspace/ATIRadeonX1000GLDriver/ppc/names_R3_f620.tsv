@@ -96,7 +96,7 @@ use	FUN_0000f620	iVar20	elementsSoFar	INFERRED	element count of the current TEMP
 use	FUN_0000f620	iVar24	emitLength6	INFERRED	bytes appended by the last print step (FUN_0000cdf0 return, strcpy counter)	^\s*iVar24\ =\ \(\(int\ \(\*\)\(\)\)FUN_0000cdf0\)\(local_84,\*\(undefined4\ \*\)$@1	+27	all	all
 use	FUN_0000f620	iVar24	emitLength6	INFERRED	bytes appended by the last print step (FUN_0000cdf0 return, strcpy counter)	^\s*iVar24\ =\ \(\(int\ \(\*\)\(\)\)FUN_0000cdf0\)\(local_84,\*\(undefined4\ \*\)\(local_6c\ \+\ uVar33\ \*\ 4\)\);$@1	+26	all	all
 use	FUN_0000f620	iVar27	entriesLeft	INFERRED	countdown of TEMP entries still to scan in the group-numbering pass	^\s*iVar27\ =\ uVar33\ \-\ \(int\)in_r8;$@1	+8	all	all
-use	FUN_0000f620	iVar27	floatTextCursor	INFERRED	high word of FUN_0000bfa0's 64-bit return: the output cursor after one float was formatted	^\s*iVar27\ =\ \(int\)\(\(ulonglong\)uVar41\ >>\ 0x20\);$@1	+67	all	all
+use	FUN_0000f620	iVar27	floatTextCursor	INFERRED	high word of FUN_0000bfa0's 64-bit return: the output cursor after one float was formatted	^\s*\*\(char\ \*\)\(iVar27\ \+\ iVar19\)\ \=\ cVar10\;$	+67	all	all
 use	FUN_0000f620	puVar13	lineCursor	INFERRED	write cursor inside the instruction line being printed; each print helper's returned cursor (or cursor + emitted length) is assigned back	^\s*puVar13\ =\ local_84;$@1	+1181	all	all
 use	FUN_0000f620	uVar17	declWord	INFERRED	first word of the TEMP/PARAM/OUTPUT entry being printed; bits 24..31 feed the ":n" type suffix printer FUN_0000ce90	^\s*uVar17\ =\ \*puVar28;$@1	+50	all	all
 use	FUN_0000f620	uVar17	tempArraysLeft	INFERRED	countdown over the TEMP array descriptors (program[0x10]) while searching for the one starting at the id	^\s*uVar17\ =\ param_1\[0x10\];$@1	+14	all	all
@@ -141,7 +141,7 @@ use	FUN_0000f620	uVar35	tmpRegisterNumbers	INFERRED	malloc((highest TEMP id+1)*4
 use	FUN_0000f620	uVar35	maxTempId	INFERRED	highest register id found among the TEMP entries (-1 = none)	^\s*uVar35\ =\ 0xffffffff;$@1	+11	all	all
 use	FUN_0000f620	uVar35	tmpRegisterNumbers	INFERRED	malloc((highest TEMP id+1)*4): per register id, the number printed after "tmp"	^\s*uVar35\ =\ _malloc\(iVar7\);$@1	+3844	all	all
 use	FUN_0000f620	uVar40	printResult	INFERRED	64-bit return of FUN_0000ce90 / FUN_0000cdf0 / FUN_0000c8a0; the high word is the new cursor or length	^\s*uVar40\ =\ \(ulonglong\)uVar33;$@1	+1382	all	all
-use	FUN_0000f620	uVar41	floatPrintResult	INFERRED	64-bit return of FUN_0000bfa0 (float to text); the high word is the cursor after the number	^\s*uVar41\ =\ \(\(char\ \*\ \(\*\)\(\)\)FUN_0000bfa0\)\(\(int\)\(uVar40\ >>\ 0x20\),\(int\)uVar40,local_84,$@1	+57	all	all
+# STALE (#317, Dec 7 2026: FUN_0000f620: neither uVar41 nor floatPrintResult occurs in arbProgramIrToText any more; the row is kept for its evidence text) use	FUN_0000f620	uVar41	floatPrintResult	INFERRED	64-bit return of FUN_0000bfa0 (float to text); the high word is the cursor after the number	^\s*uVar41\ =\ \(\(char\ \*\ \(\*\)\(\)\)FUN_0000bfa0\)\(\(int\)\(uVar40\ >>\ 0x20\),\(int\)uVar40,local_84,$@1	+57	all	all
 use	FUN_0000f620	uVar5	entryHalfword	CONFIRMED	first halfword of the ATTRIB / PARAM entry (binding kind in the low bits)	^\s*uVar5\ =\ \*\(ushort\ \*\)puVar31;$@1	+615	all	all
 local	FUN_0000f620	uVar8	entryWord	INFERRED	32-bit word read from the table entry being printed: word 0 or 1 of an instruction record, or an operand word
 local	FUN_0000f620	local_6c	paramRegisterNumbers	INFERRED	malloc((highest PARAM id+1)*4): per register id, the number printed after "prm"

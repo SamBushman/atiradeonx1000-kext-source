@@ -47,10 +47,10 @@ use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*uVar10\ =\ \(uin
 use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*\(\*\*\(code\ \*\*\)\(\*param_2\ \+\ 0x88\)\)\(param_2,iVar8\ \+\ 1,iVar2,iVar2\);$	+1
 use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*else\ if\ \(local_44\[0\]\ !=\ iVar2\)\ \{$	+1
 use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*\(param_2,iVar7,iVar2,\*\(undefined1\ \*\)\(iVar8\ \+\ iVar4\ \+\ 0x10\)\);$	+1
-use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*\*\(undefined1\ \*\)\(\(int\)local_44\ \+\ iVar2\ \+\ \-4\)\ =\ \*\(undefined1\ \*\)\(uVar10\ \+\ iVar8\ \+\ 0x10\);$	+1
+use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*\*\(undefined1\ \*\)\(\(int\)\&local_48\ \+\ iVar2\)\ \=\ \*\(undefined1\ \*\)\(uVar10\ \+\ iVar8\ \+\ 0x10\)\;$	+1
 use	FUN_0010c670	iVar2	laneIndex	INFERRED	lane counter 0..3	^\s*bVar1\ =\ iVar2\ !=\ 3;$	+2
 use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*iVar2\ =\ 0;$@2	+1
-use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*uVar10\ =\ \(uint\)\*\(byte\ \*\)\(\(int\)local_44\ \+\ iVar2\ \+\ \-4\);$	+1
+use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*uVar10\ \=\ \(uint\)\*\(byte\ \*\)\(\(int\)\&local_48\ \+\ iVar2\)\;$	+1
 use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*\(\*\*\(code\ \*\*\)\(\*param_2\ \+\ 0x88\)\)\(param_2,iVar8\ \+\ 1,iVar2,iVar2\);$@2	+1
 use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*else\ if\ \(local_44\[0\]\ !=\ iVar2\)\ \{$@2	+1
 use	FUN_0010c670	iVar2	laneIndexB	INFERRED	lane counter 0..3	^\s*\(param_2,iVar7,iVar2,\*\(undefined1\ \*\)\(iVar8\ \+\ iVar4\ \+\ 0x10\)\);$@2	+1
@@ -82,8 +82,8 @@ use	FUN_0010c670	uVar9	candidateLaneByteB	INFERRED	swizzle byte of the lane in t
 use	FUN_0010c670	uVar10	laneSelectByte	INFERRED	swizzle byte of the lane in the target's source operand	^\s*uVar10\ =\ \(uint\)\*\(byte\ \*\)\(iVar2\ \+\ iVar8\ \+\ 0x10\);$	+2
 use	FUN_0010c670	uVar10	laneSelectByte	INFERRED	swizzle byte of the lane in the target's source operand	^\s*if\ \(\*\(char\ \*\)\(uVar10\ \+\ iVar8\ \+\ 0x10\)\ ==\ '\\x04'\)\ \{$	+1
 use	FUN_0010c670	uVar10	laneSelectByte	INFERRED	swizzle byte of the lane in the target's source operand	^\s*uVar9\ =\ \(uint\)\*\(byte\ \*\)\(uVar10\ \+\ iVar7\ \+\ 0x10\);$	+1
-use	FUN_0010c670	uVar10	laneSelectByte	INFERRED	swizzle byte of the lane in the target's source operand	^\s*\*\(undefined1\ \*\)\(\(int\)local_44\ \+\ iVar2\ \+\ \-4\)\ =\ \*\(undefined1\ \*\)\(uVar10\ \+\ iVar8\ \+\ 0x10\);$	+1
-use	FUN_0010c670	uVar10	savedLaneSelectByte	INFERRED	saved swizzle byte of the lane (local_44 bytes)	^\s*uVar10\ =\ \(uint\)\*\(byte\ \*\)\(\(int\)local_44\ \+\ iVar2\ \+\ \-4\);$	+2
+use	FUN_0010c670	uVar10	laneSelectByte	INFERRED	swizzle byte of the lane in the target's source operand	^\s*\*\(undefined1\ \*\)\(\(int\)\&local_48\ \+\ iVar2\)\ \=\ \*\(undefined1\ \*\)\(uVar10\ \+\ iVar8\ \+\ 0x10\)\;$	+1
+use	FUN_0010c670	uVar10	savedLaneSelectByte	INFERRED	saved swizzle byte of the lane (local_44 bytes)	^\s*uVar10\ \=\ \(uint\)\*\(byte\ \*\)\(\(int\)\&local_48\ \+\ iVar2\)\;$	+2
 use	FUN_0010c670	uVar10	savedLaneSelectByte	INFERRED	saved swizzle byte of the lane (local_44 bytes)	^\s*uVar9\ =\ \(uint\)\*\(byte\ \*\)\(uVar10\ \+\ iVar7\ \+\ 0x10\);$@2	+1
 use	FUN_0010c670	dVar11	constantValueA	INFERRED	float constant of the selected component	^\s*\(\(void\ \(\*\)\(\)\)FUN_0010bd50\)\(param_2,\(int\)uVar12,iVar8\ \+\ 1,param_3,dVar11\);$	+1
 use	FUN_0010c670	dVar11	constantValueB	INFERRED	float constant of the selected component	^\s*\(\(void\ \(\*\)\(\)\)FUN_0010bd50\)\(param_2,\(int\)uVar12,iVar8\ \+\ 1,param_3,dVar11\);$@2	+1

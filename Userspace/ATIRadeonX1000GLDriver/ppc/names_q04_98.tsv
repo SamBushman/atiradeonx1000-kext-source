@@ -1,9 +1,9 @@
 local	FUN_000a8630	fVar11	m00	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1920), row-major
 use	FUN_000a8630	fVar13	m01	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1924), row-major	^\s*fVar13\ =\ \*\(float\ \*\)\(param_2\ \+\ 0x1924\);$	+1
 use	FUN_000a8630	fVar13	m01	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1924), row-major	^\s*fVar20\ =\ fVar15\ \*\ fVar3\ \+\ \(fVar13\ \*\ fVar4\ \-\ fVar12\ \*\ fVar2\);$	+1
-use	FUN_000a8630	dVar38	m02	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1928), row-major	^\s*dVar9\ =\ fparam_8\ \*\ dVar38;$	+3
-use	FUN_000a8630	dVar34	m03	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x192c), row-major	^\s*dVar1\ =\ fparam_8\ \*\ dVar34;$	+1
-use	FUN_000a8630	dVar34	m03	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x192c), row-major	^\s*dVar10\ =\ fparam_3\ \*\ dVar34;$	+1
+use	FUN_000a8630	dVar38	m02	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1928), row-major	^\s*\(fparam_3\ \*\ dVar38\ \-\ \(dVar28\ \*\ dVar37\)\)\)$	+3
+use	FUN_000a8630	dVar34	m03	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x192c), row-major	^\s*fparam_2\ \=\ \-\(minorI\ \*\ dVar34\ \-\ fparam_6\)\;$	+1
+use	FUN_000a8630	dVar34	m03	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x192c), row-major	^\s*fparam_2\ \=\ \-\(minorI\ \*\ dVar34\ \-\ fparam_6\)\;$	+1
 local	FUN_000a8630	fVar18	m10	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1930), row-major
 use	FUN_000a8630	fVar12	m11	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1934), row-major	^\s*fVar12\ =\ \*\(float\ \*\)\(param_2\ \+\ 0x1934\);$	+1
 use	FUN_000a8630	fVar12	m11	INFERRED	element of the 4x4 matrix at engineState+0x1920 (offset 0x1934), row-major	^\s*fVar20\ =\ fVar15\ \*\ fVar3\ \+\ \(fVar13\ \*\ fVar4\ \-\ fVar12\ \*\ fVar2\);$	+1
@@ -37,8 +37,8 @@ local	FUN_000a8630	fVar19	cofactor0	INFERRED	first cofactor of column 0 (multipl
 local	FUN_000a8630	fVar21	cofactor1	INFERRED	second cofactor (multiplies m10)
 local	FUN_000a8630	fVar22	cofactor2	INFERRED	third cofactor (multiplies m20)
 local	FUN_000a8630	fVar20	cofactor3	INFERRED	fourth cofactor (multiplies m30)
-use	FUN_000a8630	fVar12	determinant	INFERRED	m00*cofactor0 + m10*cofactor1 + m20*cofactor2 + m30*cofactor3	^\s*fVar12\ =\ fVar11\ \*\ fVar19\ \+\ fVar18\ \*\ fVar21\ \+\ fVar17\ \*\ fVar22\ \+\ fVar16\ \*\ fVar20;$	+1
-use	FUN_000a8630	fVar12	determinant	INFERRED	m00*cofactor0 + m10*cofactor1 + m20*cofactor2 + m30*cofactor3	^\s*if\ \(\(fVar12\ <\ FLOAT_001aa198\)\ \|\|\ \(uVar26\ =\ 0,\ FLOAT_001aa19c\ <\ fVar12\)\)\ \{$	+1
+use	FUN_000a8630	fVar12	determinant	INFERRED	m00*cofactor0 + m10*cofactor1 + m20*cofactor2 + m30*cofactor3	^\s*fVar12\ \=\ fVar11\ \*\ fVar19\ \+\ \(fVar18\ \*\ fVar21\ \+\ \(fVar17\ \*\ fVar22\ \+\ fVar16\ \*\ fVar20\)\)\;$	+1
+use	FUN_000a8630	fVar12	determinant	INFERRED	m00*cofactor0 + m10*cofactor1 + m20*cofactor2 + m30*cofactor3	^\s*if\ \(\(\!\(FLOAT_001aa198\ \<\=\ fVar12\)\)\ \|\|\ \(uVar26\ \=\ 0\,\!\(fVar12\ \<\=\ FLOAT_001aa19c\)\)\)\ \{$	+1
 local	FUN_000a8630	dVar27	inverseDeterminant	INFERRED	1.0 / determinant
 local	FUN_000a8630	uVar26	inverseValid	INFERRED	1 when |determinant| is outside the tolerance range and the inverse was stored
 use	FUN_000a8630	fVar12	scaledCofactor3	INFERRED	cofactor3 * 1/determinant	^\s*\*\(float\ \*\)\(\(\(unsigned\ char\ \*\)0x00001388\)\ \+\ param_1\)\ =\ fVar12;$	+1
@@ -49,9 +49,9 @@ use	FUN_000a8630	dVar34	scaledMinorB	INFERRED	inverse element scaled by 1/determ
 use	FUN_000a8630	dVar38	scaledMinorC	INFERRED	inverse element scaled by 1/determinant	^\s*dVar38\ =\ fparam_4\ \*\ dVar27;$	+2
 use	FUN_000a8630	dVar39	scaledMinorD	INFERRED	inverse element scaled by 1/determinant	^\s*dVar39\ =\ fparam_2\ \*\ dVar27;$	+2
 local	FUN_000a8630	dVar8	scaledMinorE	INFERRED	inverse element scaled by 1/determinant
-local	FUN_000a8630	dVar1	productM03	INFERRED	partial product used in an inverse element
-local	FUN_000a8630	dVar9	productM02	INFERRED	partial product used in an inverse element
-local	FUN_000a8630	dVar10	productM03B	INFERRED	partial product used in an inverse element
+# STALE (#317, Dec 7 2026: FUN_000a8630: neither dVar1 nor productM03 occurs in gld_updateInverseMatrix any more; the row is kept for its evidence text) local	FUN_000a8630	dVar1	productM03	INFERRED	partial product used in an inverse element
+# STALE (#317, Dec 7 2026: FUN_000a8630: neither dVar9 nor productM02 occurs in gld_updateInverseMatrix any more; the row is kept for its evidence text) local	FUN_000a8630	dVar9	productM02	INFERRED	partial product used in an inverse element
+# STALE (#317, Dec 7 2026: FUN_000a8630: neither dVar10 nor productM03B occurs in gld_updateInverseMatrix any more; the row is kept for its evidence text) local	FUN_000a8630	dVar10	productM03B	INFERRED	partial product used in an inverse element
 use	FUN_000a8630	uVar23	ctxWord40	INFERRED	glContext+0x40 dirty flag word	^\s*uVar23\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x40\);$	+1
 use	FUN_000a8630	uVar23	ctxWord40	INFERRED	glContext+0x40 dirty flag word	^\s*uVar23\ =\ \*\(uint\ \*\)\(param_1\ \+\ 0x40\)\ \|\ 0x10000;$	+2
 use	FUN_000a8630	uVar23	ctxWord40	INFERRED	glContext+0x40 dirty flag word	^\s*uVar23\ =\ uVar23\ \|\ 0x10000;$	+2

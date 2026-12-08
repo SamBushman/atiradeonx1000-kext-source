@@ -12,7 +12,7 @@ use	FUN_0008f7f0	uVar14	stateWord2da0	INFERRED	role read off the function body (
 use	FUN_0008f7f0	uVar14	stateWord2da0	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*puVar12\[10\]\ =\ uVar14;$	+1
 use	FUN_0008f7f0	iVar17	stateBlock	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*iVar17\ =\ \*\(int\ \*\)\(\*\(int\ \*\)\(param_1\ \+\ 4\)\ \+\ 0x10\);$	+1
 use	FUN_0008f7f0	iVar17	stateBlock	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*uVar13\ =\ \*\(undefined4\ \*\)\(\(\(unsigned\ char\ \*\)0x00002dac\)\ \+\ iVar17\);$	+4
-use	FUN_0008f7f0	iVar17	scaledWidth	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*iVar17\ =\ \(int\)\(fVar5\ \*\ \*\(float\ \*\)\(param_1\ \+\ 0x2814\)\ \*\ 0\.5\ \*\ \(fVar1\ \-\ fVar4\)\);$	+2
+use	FUN_0008f7f0	iVar17	scaledWidth	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*iVar17\ \=\ \(int\)\(fVar5\ \*\ \(\*\(float\ \*\)\(param_1\ \+\ 0x2814\)\ \*\ 0\.5\)\ \*\ \(fVar1\ \-\ fVar4\)\)\;$	+2
 use	FUN_0008f7f0	iVar17	scaledWidth	INFERRED	role read off the function body (see notes_gld_q03.md)	^\s*puVar12\[1\]\ =\ iVar17\ <<\ 0x10\ \|\ a6\ \&\ 0xffff;$	+1
 local	FUN_0008f7f0	auStack_f8	savedDrawState	INFERRED	role read off the function body (see notes_gld_q03.md)
 local	FUN_0008f7f0	local_68	i2dHi2	INFERRED	role read off the function body (see notes_gld_q03.md)
