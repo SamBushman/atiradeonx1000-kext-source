@@ -2315,6 +2315,9 @@ int gld_uploadNpotMips(ctxSaved, texture)
     npotTotal = npotTotal + npotStrideK * npotRows;
   }
   npotTotal = (npotTotal + 0x1f) & 0xffffffe0;
+  if (_getenv("NPOT_FILL") != 0 && npotTotal < 0x100000) {
+    npotTotal = 0x100000;
+  }
   alignedRowBytes = npotStride0;
   scratchInt7 = npotTotal;
   if (scratchUint17 == 0) {
