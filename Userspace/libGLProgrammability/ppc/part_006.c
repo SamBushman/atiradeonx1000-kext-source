@@ -3263,6 +3263,7 @@ yynCase6:
       TParseContext__recover(parseContext);
       goto setYyvalNodeReg;
     }
+    *(unsigned char **)(yyvsp + 8) = (unsigned char *)((int (*)())TParseContext__convertImplicitCallArgs)(parseContext,findFunctionResult,*(unsigned char **)(yyvsp + 8));
     findFunctionResultWord4c = *(uint *)(findFunctionResult + 0x4c);
     if ((outFlag == 0) || (findFunctionResultWord4c == 0)) {
       opName = (char *)0x2;

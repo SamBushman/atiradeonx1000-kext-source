@@ -98,6 +98,15 @@ static void runtests(void) {
     render("invariant-varying-110", VS_PASS, "#version 110\ninvariant varying vec4 c;\nvoid main(){ gl_FragColor = vec4(0.5); }\n", 128, 128, 128, 0);
     render("sampler-textureprojlod-120", VS_PASS, "#version 120\nuniform sampler2D t;\nvoid main(){ gl_FragColor = texture2DProj(t, vec3(0.5, 0.5, 1.0)); }\n", 0, 0, 0, 0);
     render("uniform-init-110", VS_PASS, "#version 110\nuniform float u;\nvoid main(){ gl_FragColor = vec4(u); }\n", 0, 0, 0, 0);
+    render("fn-exact-float-120", VS_PASS, "#version 120\nfloat half_(float x){ return x * 0.5; }\nvoid main(){ gl_FragColor = vec4(half_(1.0), 0.0, 0.0, 1.0); }\n", 128, 0, 0, 0);
+    render("fn-exact-float-110", VS_PASS, "#version 110\nfloat half_(float x){ return x * 0.5; }\nvoid main(){ gl_FragColor = vec4(half_(1.0), 0.0, 0.0, 1.0); }\n", 128, 0, 0, 0);
+    render("builtin-max-int-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(max(0.5, 0), 0.0, 0.0, 1.0); }\n", 128, 0, 0, 0);
+    render("builtin-pow-int-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(pow(0.5, 2) * 4.0 / 4.0, 0.0, 0.0, 1.0); }\n", 64, 0, 0, 0);
+    render("fn-two-arg-mixed-120", VS_PASS, "#version 120\nfloat f(int a, float b){ return float(a) * 0.25 + b; }\nvoid main(){ gl_FragColor = vec4(f(1, 0.25) , 0.0, 0.0, 1.0); }\n", 128, 0, 0, 0);
+    render("fn-int-to-float-second-120", VS_PASS, "#version 120\nfloat f(int a, float b){ return float(a) * 0.25 + b; }\nvoid main(){ gl_FragColor = vec4(f(1, 1), 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("fn-int-arg-110-must-fail", VS_PASS, "#version 110\nfloat half_(float x){ return x * 0.5; }\nvoid main(){ gl_FragColor = vec4(half_(1), 0.0, 0.0, 1.0); }\n", 0, 0, 0, 0);
+    render("builtin-max-int-110-must-fail", VS_PASS, "#version 110\nvoid main(){ gl_FragColor = vec4(max(0.5, 0), 0.0, 0.0, 1.0); }\n", 0, 0, 0, 0);
+    render("fn-overload-exact-wins-120", VS_PASS, "#version 120\nfloat f(int a){ return 0.25; }\nfloat f(float a){ return 0.75; }\nvoid main(){ gl_FragColor = vec4(f(1), f(1.0), 0.0, 1.0); }\n", 64, 191, 0, 0);
     /* #14 gl_PointCoord */
     render("pointcoord-120", VS_PASS, "#version 120\nvoid main(){ gl_FragColor = vec4(gl_PointCoord.x, gl_PointCoord.y, 0.0, 1.0); }\n", 128, 128, 0, 1);
     /* #15 non-square matrix types in the shader */

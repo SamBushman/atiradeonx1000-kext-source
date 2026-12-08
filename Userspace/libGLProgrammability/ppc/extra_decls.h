@@ -295,3 +295,5 @@ extern int guardBlockSize;
 extern int std____default_alloc_template_true_0____S_node_allocator_lock;
 extern int std__string___Rep___S_terminal;
 extern int std__string___S_empty_rep_storage;
+extern int TParseContext__findFunctionImplicit();
+extern int TParseContext__convertImplicitCallArgs();

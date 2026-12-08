@@ -1413,6 +1413,166 @@ setExtBehavior:
   return isDisabled;
 }
 
+/* OpenGL 2.x backport (tiger-opengl2-backport #20): GLSL 1.20 allows implicit int -> float conversion of function arguments (spec 5.9). The
+ * symbol table is keyed by the mangled name "name(" + one segment per parameter ([v|m] basic-letter size ';': "f1;" float, "i1;" int, "vi3;"
+ * ivec3). When the exact name is not found, retry with int scalar/vector segments turned into float segments (fewest changes first). */
+int TParseContext__findFunctionImplicit(this, function, builtInOut)
+  unsigned char * this;
+  unsigned char * function;
+  bool *builtInOut;
+{
+  int *symbolTable;
+  char *orig;
+  int len;
+  char buf [512];
+  char tmp [512];
+  int segPos [12];
+  int nseg;
+  char *p;
+  char *q;
+  char *e;
+  int count;
+  unsigned int mask;
+  int i;
+  int levelIndex;
+  int level;
+  int *foundSymbol;
+  int findResult [7];
+  unsigned char *keyString;
+  int ctorAlloc [1];
+
+  symbolTable = *(int **)(this + 4);
+  orig = *(char **)(function + 0x48);
+  len = *(int *)(orig + -0xc);
+  if (len <= 0 || len >= 500) {
+    return 0;
+  }
+  _memcpy(buf,orig,len);
+  buf[len] = 0;
+  p = buf;
+  while (*p != 0 && *p != '(') {
+    p = p + 1;
+  }
+  if (*p == 0) {
+    return 0;
+  }
+  p = p + 1;
+  nseg = 0;
+  while (*p != 0 && nseg < 12) {
+    q = p;
+    if (*q == 'v' || *q == 'm') {
+      q = q + 1;
+    }
+    if (*q == 'i' && q[1] >= '1' && q[1] <= '4' && q[2] == ';') {
+      segPos[nseg] = (int)(q - buf);
+      nseg = nseg + 1;
+    }
+    e = p;
+    while (*e != 0 && *e != ';') {
+      e = e + 1;
+    }
+    if (*e == 0) {
+      break;
+    }
+    p = e + 1;
+  }
+  for (count = 1; count <= nseg; count = count + 1) {
+    for (mask = 1; mask < (1U << nseg); mask = mask + 1) {
+      int bits = 0;
+      for (i = 0; i < nseg; i = i + 1) {
+        bits = bits + (int)((mask >> i) & 1);
+      }
+      if (bits != count) {
+        continue;
+      }
+      _memcpy(tmp,buf,len + 1);
+      for (i = 0; i < nseg; i = i + 1) {
+        if (((mask >> i) & 1) != 0) {
+          tmp[segPos[i]] = 'f';
+        }
+      }
+      keyString = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),8);
+      ctorAlloc[0] = GetGlobalPoolAllocator();
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(keyString,tmp,(unsigned char *)ctorAlloc);
+      levelIndex = (symbolTable[1] - *symbolTable >> 2) + -1;
+      while( true ) {
+        level = *(int *)(*symbolTable + levelIndex * 4);
+        std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)findResult,level,keyString);
+        foundSymbol = (int *)0x0;
+        if (findResult[0] != *(int *)(level + 4)) {
+          foundSymbol = *(int **)(findResult[0] + 0x18);
+        }
+        if ((foundSymbol != (int *)0x0) || (levelIndex + -1 < 0)) break;
+        levelIndex = levelIndex + -1;
+      }
+      if (foundSymbol != (int *)0x0 && (**(code **)(*foundSymbol + 0xc))(foundSymbol) != 0) {
+        if (builtInOut != (bool *)0x0) {
+          *(uint *)builtInOut = (uint)(levelIndex == 0);
+        }
+        return (int)foundSymbol;
+      }
+    }
+  }
+  return 0;
+}
+
+/* tiger-opengl2-backport #20: after a call resolved (possibly through the implicit conversion retry above), convert every int argument that
+ * meets a float parameter (GLSL 1.20 only). argsNode is the single argument node or the argument aggregate; returns the node to use. */
+int TParseContext__convertImplicitCallArgs(this, function, argsNode)
+  unsigned char * this;
+  unsigned char * function;
+  unsigned char * argsNode;
+{
+  int paramCount;
+  int i;
+  int *aggregate;
+  int seq;
+  int *paramType;
+  int *arg;
+  int converted;
+  int argBasic;
+  int paramBasic;
+
+  if (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) != 120 || argsNode == (unsigned char *)0x0) {
+    return (int)argsNode;
+  }
+  paramCount = (int)(*(uint *)(function + 0x14) - *(uint *)(function + 0x10)) >> 3;
+  aggregate = (int *)(**(code **)(*(int *)argsNode + 0x1c))(argsNode);
+  if (aggregate != (int *)0x0 && *(int *)((unsigned char *)aggregate + 0x30) == 0) {
+    seq = (**(code **)(*aggregate + 100))(aggregate);
+    for (i = 0; i < paramCount && i < (*(int *)(seq + 8) - *(int *)(seq + 4) >> 2); i = i + 1) {
+      paramType = *(int **)(*(uint *)(function + 0x10) + i * 8 + 4);
+      arg = *(int **)(*(int *)(seq + 4) + i * 4);
+      arg = (int *)(**(code **)(*arg + 0x14))(arg);
+      if (arg == (int *)0x0) {
+        continue;
+      }
+      argBasic = (**(code **)(*arg + 0x40))(arg);
+      paramBasic = (**(code **)(*paramType + 0x20))(paramType);
+      if (argBasic == 2 && paramBasic == 1) {
+        converted = ((int (*)())TIntermediate__addConversion)(*(unsigned char **)this,0x68,(unsigned char *)paramType,arg);
+        if (converted != 0) {
+          *(int *)(*(int *)(seq + 4) + i * 4) = converted;
+        }
+      }
+    }
+    return (int)argsNode;
+  }
+  if (paramCount == 1) {
+    paramType = *(int **)(*(uint *)(function + 0x10) + 4);
+    arg = (int *)argsNode;
+    argBasic = (**(code **)(*arg + 0x40))(arg);
+    paramBasic = (**(code **)(*paramType + 0x20))(paramType);
+    if (argBasic == 2 && paramBasic == 1) {
+      converted = ((int (*)())TIntermediate__addConversion)(*(unsigned char **)this,0x68,(unsigned char *)paramType,arg);
+      if (converted != 0) {
+        return converted;
+      }
+    }
+  }
+  return (int)argsNode;
+}
+
 /* TParseContext__findFunction @ 0x97b9da08 (356 bytes) */
 int TParseContext__findFunction(this, sourceLoc, function, builtInOut, scratchR8, scratchR9)
   unsigned char * this;
@@ -1471,6 +1631,12 @@ int TParseContext__findFunction(this, sourceLoc, function, builtInOut, scratchR8
     errorReason = "function name expected";
   }
   else {
+    if (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x158) == 120) {
+      foundSymbol = (int *)TParseContext__findFunctionImplicit(this,function,builtInOut);
+      if (foundSymbol != (int *)0x0) {
+        return foundSymbol;
+      }
+    }
     nameStringRef = *(int *)(function + 4);
     nameChars = *(int *)(nameStringRef + 4);
     terminalChar = *stringTerminalPtr_a7b7ba18;
