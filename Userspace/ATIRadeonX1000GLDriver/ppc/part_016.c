@@ -1276,7 +1276,7 @@ double gld_updatePointState(int glContext,int pointState)
   if ((*(int *)(glContext + 0xe4) < 2) && ((pointStateWord & 1) == 0)) {
     needsScaleRecompute = false;
     needsDerivedScale = 0;
-    if (*(int *)(glContext + 0xec) == 0) goto storeGlContext;
+    if (*(int *)(glContext + 0xec) == 0 && (pointSpriteFlag & 1) == 0) goto storeGlContext; /* #14: gl_PointCoord needs the sprite scale with point sprites on even when no unit has GL_COORD_REPLACE */
   }
   needsScaleRecompute = true;
   needsDerivedScale = 1;

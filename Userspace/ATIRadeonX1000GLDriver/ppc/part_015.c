@@ -1698,7 +1698,7 @@ int gld_setPrimitiveInputRegisters(glContext, primitiveMode, unitCounter, unused
         else {
           unitEnableMask = ((unsigned char *)0x000011d3)[glContext];
         }
-        glContextWordec = *(uint *)(glContext + 0xec);
+        glContextWordec = *(uint *)(glContext + 0xec) | 0x80; /* #14: unit 7 carries gl_PointCoord (libGLProgrammability rewrites it to gl_TexCoord[7].xy); applies only if the program reads unit 7 (unitEnableMask) */
         if (((unsigned char *)0x000013b2)[glContext] == '\0') {
 loopSetRegisterCount:
           registerCount = 0;

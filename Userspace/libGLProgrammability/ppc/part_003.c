@@ -672,6 +672,12 @@ setTokenText:
       tokenText = (char *)_GetStringOfAtom(atomTable,token);
     }
     if (tokenText != (char *)0x0) {
+      /* OpenGL 2.x backport (tiger-opengl2-backport #14): GLSL 1.20 gl_PointCoord is rewritten here (the single point where the scanner
+       * receives source text, one token per call) into the reserved texture-coordinate varying gl_TexCoord[7].xy; the GLDriver turns on
+       * point-sprite coordinate replacement for unit 7 when point sprites are enabled and the fragment program reads that unit. */
+      if (*(int *)(*(int *)cppGlobalSlot + 0x158) == 120 && tokenText[0] == 'g' && tokenText[3] == 'P' && _memcmp(tokenText,"gl_PointCoord",14) == 0) {
+        tokenText = "gl_TexCoord[7].xy";
+      }
       length = _strlen(tokenText);
       if (length < maxLengthOrResult) {
         maxLengthOrResult = 0;
