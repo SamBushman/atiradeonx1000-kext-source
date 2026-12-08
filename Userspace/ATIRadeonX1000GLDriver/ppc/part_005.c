@@ -2027,6 +2027,24 @@ void gld_dbgHex5(tag, a, b, c, d, e)
   _puts(buf);
 }
 
+/* DBG-REMOVE: dump the first 0x30 words of the texture backing header and the texture hw words */
+void gld_dbgDumpBacking(texture)
+  int *texture;
+{
+  int *b;
+  int i;
+  if (_getenv("NPOT_DUMP") == 0 || texture[0] == 0) {
+    return;
+  }
+  b = (int *)texture[0];
+  _puts("DUMP backing");
+  for (i = 0; i < 0x30; i += 5) {
+    gld_dbgHex5(i / 5, b[i], b[i + 1], b[i + 2], b[i + 3], b[i + 4]);
+  }
+  gld_dbgHex5(7, texture[0x10], texture[0x15], texture[0x16], texture[0x17], texture[0x18]);
+  gld_dbgHex5(6, *(uint *)(texture[0xd] + 0x14), *(uint *)(texture[0xd] + 0x18), *(uint *)(texture[0xd] + 0x34), texture[2], texture[3]);
+}
+
 /* OpenGL 2 backport (#9): bit0 = S axis, bit1 = T axis of a non-power-of-two GL_TEXTURE_2D (non-mipmapped
  * filter) whose wrap mode is GL_REPEAT. The texture units cannot wrap such a texture, so the hardware
  * sampler is programmed CLAMP_TO_EDGE for those axes and ilRewriteForTextureState wraps the coordinate
@@ -4653,6 +4671,7 @@ checkTexImages2:
   texture[0x32] = texture[0x32] & 0xff3fffff;
 callGldBuildTextureHardwareState:
   ((int (*)())gld_buildTextureHardwareState)(ctxSaved,texture);
+  gld_dbgDumpBacking(texture);  /* DBG-REMOVE */
   return 1;
 }
 
