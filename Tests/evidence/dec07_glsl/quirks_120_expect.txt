@@ -1,0 +1,13 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_p315b/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_2593a8cd/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+quirk7 #version 110 compiles:   yes (want yes) log=
+quirk7 #version 120 compiles:   yes (want yes, GLSL_VERSION_120 set) log=
+quirk10 mat3(mat4) rejected:    yes (want yes, i.e. compile failed) log=ERROR: 0:2: 'constructor' : constructing matrix from matrix (reserved)
+
+quirk13 gl_PointCoord rejected: yes (want yes, i.e. compile failed) log=ERROR: 0:2: 'gl_PointCoord' : undeclared identifier 
+ERROR: 0:2: 'constructor' :
+RESULT: PASS (0 mismatches of 4 checks)
