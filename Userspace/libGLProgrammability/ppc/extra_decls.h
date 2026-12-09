@@ -307,3 +307,4 @@ extern unsigned char *gl2_makeIntConst(), *gl2_seqChild(), *gl2_findVariable(), 
 extern int gl2_seqCount(), gl2_constIntValue();
 extern unsigned int gl2_arrayCtorOp();
 extern int gl2_require120();
+extern unsigned char *gl2_convertElement();

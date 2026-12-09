@@ -1439,6 +1439,45 @@ unsigned char * gl2_arrayCtorCall(parseContext, argsNode, opWord, line)
   return node;
 }
 
+/* Implicit int -> float conversion of one array initializer element (GLSL 1.20 5.4.1). An int constant is converted at parse time (the
+ * generic addConversion node of two int constants in a row was seen to misbehave in the back end: float a[2] = float[2](1, 0)). */
+unsigned char * gl2_convertElement(parseContext, elemType, node, line)
+  int parseContext;
+  uint * elemType;
+  unsigned char * node;
+  uint line;
+{
+  uint nodeType [10];
+  uint constType [10];
+  int * unionNode;
+  int i;
+  unsigned char * converted;
+  float value;
+  unsigned char * constArray;
+  
+  (**(code **)(*(uint *)node + 0x38))(nodeType,node);
+  if (((elemType[9] >> 0x13 & 0x3f) == 1) && ((nodeType[9] >> 0x13 & 0x3f) == 2) && ((elemType[9] & 0x7fe00) == 0x800) &&
+      ((nodeType[9] & 0x7fe00) == 0x800)) {
+    unionNode = (int *)(**(code **)(*(uint *)node + 0x18))(node);
+    if (unionNode != (int *)0x0) {
+      value = (float)*(int *)unionNode[0xc];
+      for (i = 0; i < 10; i = i + 1) {
+        constType[i] = 0;
+      }
+      constType[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
+      constType[9] = 0x4080800;
+      constArray = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),4);
+      *(float *)constArray = value;
+      return (unsigned char *)TIntermediate__addConstantUnion(*(unsigned char **)parseContext,constArray,(unsigned char *)constType,line);
+    }
+  }
+  converted = (unsigned char *)TIntermediate__addConversion(*(unsigned char **)parseContext,0x76,(unsigned char *)elemType,node);
+  if (converted != (unsigned char *)0x0) {
+    return converted;
+  }
+  return node;
+}
+
 /* Rules 219/220: fully_specified_type IDENTIFIER [ constant_expression ] = initializer (sizeEntry 0: IDENTIFIER [ ] = initializer).
  * Declares the array through arrayErrorCheck exactly like rules 123/124, then returns the aggregate of the assignments a[i] = e_i. */
 unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEntry, sizeEntry, initEntry)
@@ -1468,7 +1507,6 @@ unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEn
   unsigned char * result;
   unsigned char * constArray;
   unsigned char * valueNode;
-  unsigned char * convertedNode;
   
   line = *(uint *)identEntry;
   if (gl2_require120(parseContext,(char *)line,"=") == 0) {
@@ -1539,10 +1577,7 @@ unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEn
     }
     (**(code **)(*(uint *)elemNode + 0x34))(elemNode,(unsigned char *)elemType);
     valueNode = gl2_seqChild(initNode,i);
-    convertedNode = (unsigned char *)TIntermediate__addConversion(*(unsigned char **)parseContext,0x76,(unsigned char *)elemType,valueNode);
-    if (convertedNode != (unsigned char *)0x0) {
-      valueNode = convertedNode;
-    }
+    valueNode = gl2_convertElement(parseContext,elemType,valueNode,line);
     assignNode = (unsigned char *)TIntermediate__addAssign
                                      (*(unsigned char **)parseContext,0x76,elemNode,valueNode,line);
     if (assignNode == (unsigned char *)0x0) {
