@@ -1164,6 +1164,21 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
             location = ((int (*)())Binding__GetLocation)(found);
           }
         }
+        if (location == 0xffffffff) {
+          /* OpenGL 2 backport (#15): a non-square matrix uniform m is the structure uniform m.c0, m.c1, ... in consecutive locations; its location
+           * is that of the first column (glUniformMatrix{2x3,..}fv in libGL sets the columns one by one) */
+          Binding__SetName(probe,str);
+          Binding__CatName(probe,".c1");
+          found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
+          if (found != (unsigned char *)0x0) {
+            Binding__SetName(probe,str);
+            Binding__CatName(probe,".c0");
+            found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
+            if (found != (unsigned char *)0x0) {
+              location = ((int (*)())Binding__GetLocation)(found);
+            }
+          }
+        }
       }
       else {
         location = ((int (*)())Binding__GetLocation)(found);
