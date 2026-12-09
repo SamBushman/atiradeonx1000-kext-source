@@ -1165,12 +1165,16 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           }
         }
         if (location == 0xffffffff) {
-          /* OpenGL 2 backport (#15): a non-square matrix uniform m is the structure uniform m.c0, m.c1, ... (columns the shader never reads are not active);
+          /* OpenGL 2 backport (#15): a non-square matrix uniform m is the structure uniform m._bk3c0, m._bk3c1, ... (columns the shader never reads are not active);
            * its location is that of the first active column. libGL's glUniformMatrix{2x3,..}fv finds the other columns by name */
           int column;
-          for (column = 0; (column < 4) && (location == 0xffffffff); column = column + 1) {
+          char suffix [8];
+          /* tried in column order, so the first active column wins; the column count of the matrix is not known from the name */
+          for (column = 0; (column < 12) && (location == 0xffffffff); column = column + 1) {
+            suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
+            suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + column / 3); suffix[7] = 0;
             Binding__SetName(probe,str);
-            Binding__CatName(probe,column == 0 ? ".c0" : (column == 1 ? ".c1" : (column == 2 ? ".c2" : ".c3")));
+            Binding__CatName(probe,suffix);
             found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
             if (found != (unsigned char *)0x0) {
               location = ((int (*)())Binding__GetLocation)(found);

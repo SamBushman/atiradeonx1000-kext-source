@@ -38,7 +38,12 @@ static void shape(const char *name, int c, int r, const char *entry, const char 
     snprintf(fs, sizeof(fs), "#version 120\nuniform mat%dx%d m;\nvoid main(){ gl_FragColor = vec4(m[0].x, m[1].y, m[%d].%s, 1.0); }\n", c, r, c - 1, r > 2 ? "z" : "y");
     printf("[%s]\n", name); p = build(fs); if (!p) { printf("  RESULT %s: build failed\n", name); return; }
     glUseProgram(p); dump(p);
-    loc = glGetUniformLocation(p, "m"); printf("  glGetUniformLocation(m) = %d  (m.c0 = %d, m.c1 = %d)\n", loc, glGetUniformLocation(p, "m.c0"), glGetUniformLocation(p, "m.c1"));
+    loc = glGetUniformLocation(p, "m");
+    {   char cn[32]; GLint cnt = 0, k, found = 0; GLenum want = 0x8B65 + (c - 2) * 2 + (r < c ? r - 2 : r - 3);
+        snprintf(cn, sizeof(cn), "m._bk%dc1", c); printf("  glGetUniformLocation(m) = %d  (%s = %d)\n", loc, cn, glGetUniformLocation(p, cn));
+        glGetProgramiv(p, GL_ACTIVE_UNIFORMS, &cnt);
+        for (k = 0; k < cnt; k++) { char nm[64]; GLsizei l = 0; GLint sz = 0; GLenum ty = 0; glGetActiveUniform(p, k, sizeof(nm), &l, &sz, &ty, nm); if (!strcmp(nm, "m")) found = (ty == want); }
+        printf("  RESULT %s-reported-type: %s (want 0x%04x, %d active uniform(s))\n", name, found ? "OK" : "WRONG", want, cnt); }
     /* column-major: column k holds 0.25*(k+1) .. in each row slot: value = (k*r + row + 1) / (c*r) */
     for (i = 0; i < c * r; i++) v[i] = (float)(i + 1) / (float)(c * r);
     f = (MatFn)dlsym(RTLD_DEFAULT, fn); if (!f) { printf("  RESULT %s: %s not exported\n", name, fn); return; }
@@ -58,7 +63,7 @@ static void structctl(void) {
     printf("[struct-uniform-control]\n");
     p = build("struct S { vec3 c0; vec3 c1; };\nuniform S m;\nvoid main(){ gl_FragColor = vec4(m.c0.x, m.c1.y, m.c1.z, 1.0); }\n"); if (!p) return;
     glUseProgram(p); dump(p); a = glGetUniformLocation(p, "m.c0"); b = glGetUniformLocation(p, "m.c1");
-    printf("  m = %d, m.c0 = %d, m.c1 = %d\n", glGetUniformLocation(p, "m"), a, b);
+    printf("  m = %d, m._bk3c0 = %d, m._bk3c1 = %d\n", glGetUniformLocation(p, "m"), a, b);
     if (a >= 0 && b >= 0) { glUniform3f(a, 0.5f, 0, 0); glUniform3f(b, 0, 0.25f, 1.0f); px("struct-uniform-set", 128, 64, 255); }
     glUseProgram(0);
 }

@@ -2409,3 +2409,120 @@ unsigned char * gl2_uniformFieldType(fieldType)
   copy[9] = (copy[9] & 0x1ffffff) | (6 << 0x19);
   return (unsigned char *)copy;
 }
+
+/* ===== OpenGL 2.1 backport (#15): a non-square matrix uniform is reported by glGetActiveUniform as ONE uniform of type GL_FLOAT_MATCxR =====
+ * The compiler lowers matCxR to a structure whose members are named _bk<C>c<J> (see Tools/userspace/gl2/gen_nonsquare_helpers.py), so the active
+ * uniforms are "m._bk3c0", "m._bk3c1", ... (only the columns the shader reads). The first active column of each matrix stands for the matrix:
+ * it is reported under the matrix name, with the matrix type rebuilt from the column count in the member name and the column vector type. */
+
+/* Length of the matrix name when `name` ends in "._bk<C>c<J>" (also stores C and J), else -1. */
+int gl2_colSuffix(name, cols, col)
+  char * name;
+  int * cols;
+  int * col;
+{
+  int n;
+  
+  n = _strlen(name);
+  if ((n < 8) || (name[n - 7] != '.') || (name[n - 6] != '_') || (name[n - 5] != 'b') || (name[n - 4] != 'k') || (name[n - 2] != 'c')) {
+    return -1;
+  }
+  if ((name[n - 3] < '2') || (name[n - 3] > '4') || (name[n - 1] < '0') || (name[n - 1] > '3')) {
+    return -1;
+  }
+  *cols = name[n - 3] - '0';
+  *col = name[n - 1] - '0';
+  return n - 7;
+}
+
+/* 1 when the active uniform binding is reported to the application (not a column of a matrix whose earlier column is also active). */
+int gl2_isReportedUniform(table, binding)
+  unsigned char * table;
+  unsigned char * binding;
+{
+  char * name;
+  int cols;
+  int col;
+  int base;
+  int i;
+  int count;
+  unsigned char * other;
+  char * otherName;
+  int otherCols;
+  int otherCol;
+  
+  name = *(char **)(binding + 8);
+  base = gl2_colSuffix(name,&cols,&col);
+  if ((base < 0) || (col == 0)) {
+    return 1;
+  }
+  count = *(int *)(table + 0x20);
+  for (i = 0; i < count; i = i + 1) {
+    other = (unsigned char *)BindingTable__FindUniformBindingByIndex(table,i);
+    if ((other == (unsigned char *)0x0) || (other == binding)) {
+      continue;
+    }
+    otherName = *(char **)(other + 8);
+    if ((gl2_colSuffix(otherName,&otherCols,&otherCol) == base) && (otherCols == cols) && (otherCol < col) && (_memcmp(otherName,name,base) == 0)) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+/* Number of uniforms the application sees. */
+int gl2_reportedUniformCount(table)
+  unsigned char * table;
+{
+  int i;
+  int count;
+  int reported;
+  unsigned char * binding;
+  
+  count = *(int *)(table + 0x20);
+  reported = 0;
+  for (i = 0; i < count; i = i + 1) {
+    binding = (unsigned char *)BindingTable__FindUniformBindingByIndex(table,i);
+    if ((binding != (unsigned char *)0x0) && (gl2_isReportedUniform(table,binding) != 0)) {
+      reported = reported + 1;
+    }
+  }
+  return reported;
+}
+
+/* The k-th uniform the application sees (the binding of the first active column for a matrix), or 0. */
+unsigned char * gl2_reportedUniformAt(table, k)
+  unsigned char * table;
+  int k;
+{
+  int i;
+  int count;
+  unsigned char * binding;
+  
+  count = *(int *)(table + 0x20);
+  for (i = 0; i < count; i = i + 1) {
+    binding = (unsigned char *)BindingTable__FindUniformBindingByIndex(table,i);
+    if ((binding != (unsigned char *)0x0) && (gl2_isReportedUniform(table,binding) != 0)) {
+      if (k == 0) {
+        return binding;
+      }
+      k = k - 1;
+    }
+  }
+  return (unsigned char *)0;
+}
+
+/* GL_FLOAT_MATCxR for C columns of a vecR (columnType = GL_FLOAT_VEC2/3/4), or 0. */
+unsigned int gl2_matrixGLType(cols, columnType)
+  int cols;
+  unsigned int columnType;
+{
+  int rows;
+  
+  rows = (int)columnType - 0x8b50 + 2;
+  if ((rows < 2) || (rows > 4) || (rows == cols)) {
+    return 0;
+  }
+  /* GL_FLOAT_MAT2x3 0x8B65, 2x4 0x8B66, 3x2 0x8B67, 3x4 0x8B68, 4x2 0x8B69, 4x3 0x8B6A */
+  return 0x8b65 + (cols - 2) * 2 + ((rows < cols) ? rows - 2 : rows - 3);
+}

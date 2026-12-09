@@ -130,7 +130,8 @@ int _ShGetNumActiveUniforms(handle)
   if ((handle != (int *)0x0) && (linkerObj = (**(code **)(*handle + 0xc))(handle), linkerObj != 0)) {
     result = 0;
     if (*(unsigned char **)(linkerObj + 4) != (unsigned char *)0x0) {
-      result = BindingTable__GetNumActiveUniformBindings(*(unsigned char **)(linkerObj + 4));
+      /* OpenGL 2 backport (#15): the columns of a non-square matrix uniform are reported as one uniform */
+      result = gl2_reportedUniformCount(*(unsigned char **)(linkerObj + 4));
     }
   }
   return result;

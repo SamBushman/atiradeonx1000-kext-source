@@ -4,8 +4,9 @@
  * Not in the stock library. A GLSL 1.20 non-square matrix uniform is compiled to the structure uniform { vecR c0, c1, ...; } (one uniform location
  * per column; glGetUniformLocation of the matrix name returns the first active column), so these entry points find the columns of the matrix at
  * `location` by name in the current program and upload each with glUniform{R}fv (columns the shader never reads are not uniforms and are skipped). */
-/* The location of every column of the matrix whose first active column is at `location`: the active uniform at that location is named "m.cJ" (or
- * "m[n].cJ"); a column the shader never reads is not an active uniform, so the columns are looked up by name instead of assumed consecutive. */
+/* The location of column `column` of element `element` (0 for a single matrix) of the matrix whose first active column is at `location`.
+ * glGetActiveUniform reports a non-square matrix as one uniform "m" (or "m[k]") of type GL_FLOAT_MATCxR; its columns are the structure members
+ * "m._bk<C>c<J>". A column the shader never reads is not an active uniform, so each column is looked up by name instead of assumed consecutive. */
 int gl2_matrixColumnLocation(program, location, element, column)
   int program;
   int location;
@@ -20,6 +21,7 @@ int gl2_matrixColumnLocation(program, location, element, column)
   int size;
   unsigned int type;
   int n;
+  int cols;
   int open;
   int index;
   int digits;
@@ -32,53 +34,48 @@ int gl2_matrixColumnLocation(program, location, element, column)
     type = 0;
     name[0] = 0;
     _glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
-    if (_glGetUniformLocation(program,name) != location) {
+    if ((type < 0x8b65) || (type > 0x8b6a) || (_glGetUniformLocation(program,name) != location)) {
       continue;
     }
-    /* strip the ".cJ" suffix */
+    /* the column count C of GL_FLOAT_MAT2x3,2x4,3x2,3x4,4x2,4x3 */
+    cols = 2 + (type - 0x8b65) / 2;
     n = length;
-    if ((n < 4) || (name[n - 3] != '.') || (name[n - 2] != 'c')) {
-      return -1;
-    }
-    name[n - 3] = 0;
     /* "m[3]" (element 3 of an array of matrices): the element index moves by `element` */
-    n = n - 3;
     open = -1;
     if ((n > 2) && (name[n - 1] == ']')) {
       for (index = n - 2; index >= 0 && name[index] != '['; index = index - 1) { }
       open = index;
     }
+    digits = 0;
     if (open >= 0) {
       int base;
+      int value;
+      char text [12];
+      int t;
       base = 0;
-      for (digits = open + 1; digits < n - 1; digits = digits + 1) {
-        base = base * 10 + (name[digits] - '0');
+      for (index = open + 1; index < n - 1; index = index + 1) {
+        base = base * 10 + (name[index] - '0');
       }
-      name[open] = 0;
-      for (digits = 0; name[digits] != 0; digits = digits + 1) { probe[digits] = name[digits]; }
+      for (index = 0; index < open; index = index + 1) { probe[digits++] = name[index]; }
       probe[digits++] = '[';
-      {
-        int value;
-        char text [12];
-        int t;
-        value = base + element;
-        t = 0;
-        if (value == 0) { text[t++] = '0'; }
-        while (value > 0) { text[t++] = (char)('0' + value % 10); value = value / 10; }
-        while (t > 0) { probe[digits++] = text[--t]; }
-      }
+      value = base + element;
+      t = 0;
+      if (value == 0) { text[t++] = '0'; }
+      while (value > 0) { text[t++] = (char)('0' + value % 10); value = value / 10; }
+      while (t > 0) { probe[digits++] = text[--t]; }
       probe[digits++] = ']';
-      probe[digits] = 0;
     }
     else {
-      for (digits = 0; name[digits] != 0; digits = digits + 1) { probe[digits] = name[digits]; }
-      probe[digits] = 0;
+      for (index = 0; index < n; index = index + 1) { probe[digits++] = name[index]; }
     }
-    for (n = 0; probe[n] != 0; n = n + 1) { }
-    probe[n] = '.';
-    probe[n + 1] = 'c';
-    probe[n + 2] = (char)('0' + column);
-    probe[n + 3] = 0;
+    probe[digits++] = '.';
+    probe[digits++] = '_';
+    probe[digits++] = 'b';
+    probe[digits++] = 'k';
+    probe[digits++] = (char)('0' + cols);
+    probe[digits++] = 'c';
+    probe[digits++] = (char)('0' + column);
+    probe[digits] = 0;
     return _glGetUniformLocation(program,probe);
   }
   return -1;

@@ -325,3 +325,8 @@ extern unsigned char *gl2_binaryOp();
 extern unsigned char *gl2_makeFloatConst();
 extern void gl2_matError();
 extern unsigned char *gl2_uniformFieldType();
+extern int gl2_colSuffix();
+extern int gl2_isReportedUniform();
+extern int gl2_reportedUniformCount();
+extern unsigned char *gl2_reportedUniformAt();
+extern unsigned int gl2_matrixGLType();

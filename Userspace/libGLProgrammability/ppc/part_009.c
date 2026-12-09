@@ -3697,10 +3697,14 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
   long nameLength;
   ulong glType;
   
-  binding = (unsigned char *)BindingTable__FindUniformBindingByIndex(*(unsigned char **)(this + 4),index)
-  ;
+  /* OpenGL 2 backport (#15): index counts the uniforms the application sees (a non-square matrix is one uniform, see gl2_reportedUniformAt) */
+  binding = gl2_reportedUniformAt(*(unsigned char **)(this + 4),index);
   found = 0;
   if (binding != (unsigned char *)0x0) {
+    int matCols;
+    int matCol;
+    int matBase;
+    matBase = gl2_colSuffix(*(char **)(binding + 8),&matCols,&matCol);
     if (bufSize == 0) {
       if (lengthOut != (long *)0x0) {
         *lengthOut = 0;
@@ -3709,6 +3713,9 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
     else {
       _strncpy(str,*(char **)(binding + 8),bufSize);
       str[bufSize + -1] = '\0';
+      if ((matBase >= 0) && (matBase < bufSize)) {
+        str[matBase] = '\0';
+      }
       if (lengthOut != (long *)0x0) {
         nameLength = _strlen(str);
         *lengthOut = nameLength;
@@ -3720,6 +3727,9 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
     }
     if (typeOut != (ulong *)0x0) {
       glType = Binding__GetOpenGLType(binding);
+      if ((matBase >= 0) && (gl2_matrixGLType(matCols,glType) != 0)) {
+        glType = gl2_matrixGLType(matCols,glType);
+      }
       *typeOut = glType;
     }
     found = 1;
