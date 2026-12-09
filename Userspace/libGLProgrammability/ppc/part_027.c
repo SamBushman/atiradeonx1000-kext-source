@@ -3399,7 +3399,7 @@ int gl2_dynParseFull(node, base, index, cols, outer, pre, npre)
   }
   if ((node != (unsigned char *)0x0) && gl2_vtableHas(node,(int)TIntermBinary__getAsBinaryNode)) {
     op = *(int *)(node + 0x30);
-    if ((op == 0x2d) || (op == 0x2e)) {
+    if ((op == 0x2d) || (op == 0x2e) || (op == 0x30)) {
       inner = gl2_dynPeel(*(unsigned char **)(node + 0x34),pre,npre);
       if (gl2_dynChain(inner,base,index,cols)) {
         *outer = node;
