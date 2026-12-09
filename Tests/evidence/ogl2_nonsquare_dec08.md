@@ -54,8 +54,10 @@ varying/attribute change) identical to `npot37`, `npot39` on the final stack: se
 * Non-square matrices as `gl_*` built-ins do not exist. Varyings/attributes must be declared one per statement up to 4 per statement, 16 per shader.
   Arrays of non-square matrix varyings and `invariant`/`centroid` on them ARE supported (Dec 8 evening, probes `nv-varying-array*`, `nv-varying-invariant*`,
   `nv-varying-centroid`).
-* Dynamic-index writes `m[i] = v` and `m[i] op= v` (`+= -= *= /=`) are supported (`nd-*`, `ndx-*`, `ndy-*` probes: 14 cases, all OK). `m[i].x = s` and
-  `m[i][j] = s` are still not supported.
+* Dynamic-index writes `m[i] = v`, `m[i] op= v`, and component writes `m[i].y = s`, `m[i].xz = v`, `m[i][2] = s`, also with calls in the index (`m[f()] = v`)
+  are supported (`nd-*`, `ndx-*`, `ndy-*`, `nw-*` probes, all OK). The component write is lowered per column on `m.c<k>` with the same swizzle/index node
+  (`gl2_dynColumnRef`); a call in the index is hoisted into a temporary and its comma prefix is peeled off the l-value (`gl2_dynPeel`). A dynamic *component*
+  index (`m[i][j] = s` with non-constant j) is not covered.
 * Function calls inside a lowered operator are now evaluated once (Dec 8 evening, item 4). A call or an already lowered comma expression found in an
   operand is assigned to a global temporary `_bkt_<type><n>` (declared in the lexer-injected helper text: 16 per type for float, int, vec2-4, mat2-4 and the
   six non-square structures, ~2.2 KB; the helper text is ~6.4 KB of the 0x2000-byte lexer buffer) and the temporary is read instead:
@@ -90,3 +92,8 @@ byte-identical to `npot37_gl` except `gl_feature_pbo_test.out` (mapped address) 
 * glsl_probe full run: 212 results; diff against `out_glsl_cu7full.txt` shows only 19 added passing cases (nd-*, ndx-*, ndy-*, nv-varying-array*, invariant, centroid), no changed row.
 * GL suite `npot40_gl`: 84 programs, same 2 non-zero exits; every output file byte-identical to `npot39_gl` (summary.tsv differs only after column 3).
 Stock defects fixed on the way: null-checks in column assignment; cloning of int->float conversion nodes and of multiplies that `promote()` had specialised (ops 0x26-0x29).
+
+## Final regression (Dec 8, stack `us_glpcx3` / `ut_env_cx3b`)
+
+glsl_probe full run: 227 results, only added passing cases vs the baseline `out_glsl_cu7full.txt`. GL suite `npot43_gl`: 84 programs, same 2 non-zero exits,
+outputs identical to npot39 except `pbo_test.out` (mapped address) and summary.tsv.
