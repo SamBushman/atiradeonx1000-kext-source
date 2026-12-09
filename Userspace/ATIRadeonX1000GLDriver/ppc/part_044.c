@@ -5847,7 +5847,8 @@ setSource1Flags:
       if (((int)*(char *)(sourceDef + 0x15c) >> (sourceComponentC & 0x3f) & 1U) == 0) {
         return 0;
       }
-      *literalCursor = (outputScaleFromExponentResult * *(float *)(sourceComponentC * 0x18 + sourceDef + 0x20));
+      /* #318: inst3 is the instruction with no output scale (its scale code is 0 in both fall-through cases), so its constant lanes must be used unscaled. Scaling them by inst1's output scale halved/quartered lanes that never carried that scale. */
+      *literalCursor = *(float *)(sourceComponentC * 0x18 + sourceDef + 0x20);
     }
     moreComponentsB = loopIndex != 3;
     literalCursor = literalCursor + 1;
@@ -5876,7 +5877,8 @@ setLastOperandBufPtr:
   loopIndex = 0;
   literalCursor = literalCursorA;
   do {
-    operandRecord2 = IRInst__getOperandRecord(inst,0);
+    /* #318: the scale lanes belong to inst1, the instruction whose source operand feeds the merged MAD (inst1 == inst2 when only inst2 carries an output scale). */
+    operandRecord2 = IRInst__getOperandRecord(inst1,0);
     if (*(char *)(loopIndex + operandRecord2 + 0x10) == '\0') {
       *literalCursor = outputScaleFromExponentResult;
     }
