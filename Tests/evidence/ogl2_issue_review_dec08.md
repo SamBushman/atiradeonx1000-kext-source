@@ -47,3 +47,31 @@ programs, 2 known non-zero exits, outputs equal to npot44/npot45 except pbo/vert
   slot is shared too). `#pragma optimize(off)` does not change it. Not established whether the front end (parameter copy-in) or the driver's scheduler/inliner is responsible.
 * Defect 1 ("first draw after a dynamically indexed program is black") unchanged (`ctl-after-dyn-110`, `warmup-after-dyn-index`); it now also lands on `ctl-global-arr-direct-110` in the full probe order because the
   preceding `ctl-global-arr-fn` programs really use relative addressing now. The GLDriver scheduler has address-register handling (`Scheduler__tryReuseAddressRegister`, `splitAddressRegisterUses`); not traced.
+
+
+## #26 (calls with parameters in one expression) and #23 defect 1, Dec 8 night
+### #26 root cause and fix
+* `GL2_DUMP_PP=1` (new diagnostic in `_ShLink`, writes the linked PP stream to stderr; `Tests/gl/glsl_dump.c` drives it) for
+  `float h(float x){...}  vec4(h(0.0), h(1.0), h(2.0), 1.0)` showed the call sequence was correct (`MOV param; CAL; MOV copy,ret ...`) but the
+  caller's result copies were `tmp2`/`tmp3` and the callee body (`label_0`) also used `tmp2`/`tmp3` as its internal temporaries
+  (`MUL tmp2..; ADD tmp3..`). The PP stream has no per-function register scope; `TemporaryAllocator` releases a callee's slots at the end of its body and hands the
+  same numbers to the caller. Every later call overwrote the earlier copies (observed 128,191,191 = the values of the later calls).
+* Fix: `gl2TempFloor[class]` / `gl2TempHigh[class]` in `TemporaryAllocator__getTemporary` (part_010.c): when a function body finishes (`gl2_tempFloorRaise` before
+  `ParseFunctionStack__pop`), later allocations of that type start above every slot used so far. Reset per compile with `gl2_tempReset`.
+* Result: q23-k3/k4/p1-p4 now correct; the three rows that returned run-to-run garbage (`trx-c2`, `trv-B-locals`, `trv-C-swz`, noted earlier as the stock
+  `return StructCtor` miscompile) are correct too (same root cause: caller temps aliasing callee temps). Full glsl_probe 249 results: only those rows changed; GL suite `npot49` identical to `npot48`.
+  Installed: libGLProgrammability b2dff2c0.
+
+### #23 defect 1 (black draw after a dynamically indexed array program): characterised, root cause not found
+Front end output (GL2_DUMP_PP) for the dyn program: `ADDRESS adr0; ... ARL adr0.x, tmp5.x; MOV res0.x, tmp0[adr0.x].x` (relative addressing of a TEMP array).
+Trigger (reproduced with `Tests/gl/dyn_black_probe.c`, rebuilt GLDriver; stock reproduces it per the earlier control):
+1. a fragment program with a local array indexed by a run-time value has drawn (a const-index array, a long 250-op program, if/else, a dynamic-bound loop do NOT trigger);
+2. `glUseProgram(P2)` with any other program;
+3. `glClear(GL_COLOR_BUFFER_BIT)` (full-surface, unscissored) while P2 is bound;
+4. draw with P2 and NO state change in between  ->  nothing is drawn (clear colour read back) for every draw of P2 until P2 is unbound/rebound after a state change.
+Does not trigger when: `glClear` is before `glUseProgram`; any real state change (glViewport, glColorMask, glDepthMask, glEnable/Disable of DEPTH_TEST/BLEND/CULL_FACE, glLoadIdentity, glScissor values, glDepthFunc, glPolygonMode) sits between the clear and the draw
+(no-op calls such as glDisable of an already disabled capability, glActiveTexture, glFlush/glFinish do not heal); the clear is scissored (`glScissor(1,1,62,62)`, which avoids the fast-clear path); the next program is the same dyn program; the next draw is fixed function.
+Code read (GLDriver corpus): `gld_clearBuffers` -> `gld_clearStreamBuffers` -> `gld_emitClearFillPacket` + `gld_emitInternalViewportPacket`, which wraps an internal draw in
+`gldEnterInternalDrawState` / `gldLeaveInternalDrawState` (part_012.c 3248/3478): Enter forces `ctx+0x23e0 = 0` (fragment program variant selector), Leave restores it, zeroes the current program state's "emitted" words
+(`drawStateWords[0]`, `[0x4c0]` or `[7]`, `[0x54b]`) and calls `gldRebindCurrentProgram`. A state change sets `ctx+0x29` and re-validates everything; without one the draw uses the state prepared during the clear. Which per-program word
+the ADDRESS/ARL program leaves different is not established.
