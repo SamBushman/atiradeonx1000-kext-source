@@ -1869,10 +1869,10 @@ int TIntermConstantUnion__compileNode(this, pPStreamCompiler, strayArg3, strayAr
   *(undefined4 *)(pPStreamCompiler + 0x90) = sourceLine;
   (**(code **)(*(int *)this + 0x38))(stackType,this);
   if ((stackTypeBits & 0x400) == 0) {
-    componentCount = (int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18;
+    componentCount = ((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18 & 0xf);
   }
   else {
-    componentCount = (int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18;
+    componentCount = ((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18 & 0xf);
     componentCount = componentCount * componentCount;
   }
   *(int *)((int)constantOperand + 0x24) = componentCount;
@@ -4865,10 +4865,10 @@ int TIntermConstantUnion__indirectNode(this, pPStreamCompiler, strayArg3, strayA
   *(undefined4 *)(pPStreamCompiler + 0x90) = sourceLine;
   (**(code **)(*(int *)this + 0x38))(stackType,this);
   if ((stackTypeBits & 0x400) == 0) {
-    componentCount = (int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18;
+    componentCount = ((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18 & 0xf);
   }
   else {
-    componentCount = (int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18;
+    componentCount = ((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18 & 0xf);
     componentCount = componentCount * componentCount;
   }
   *(int *)((int)constantOperand + 0x24) = componentCount;

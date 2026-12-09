@@ -2542,10 +2542,10 @@ int TIntermediate__changeAggrToTempConst(this, intermAggregate, symbolTable, lin
   lineCopy = line;
   (**(code **)(*(int *)intermAggregate + 0x38))(typeTemp,intermAggregate,symbolTable,line);
   if ((typeTempBits & 0x400) == 0) {
-    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
   }
   else {
-    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
     objectSize = objectSize * objectSize;
   }
   poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
@@ -2614,10 +2614,10 @@ int TIntermediate__copyConstUnion(this, intermConstantUnion)
     else {
       (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp2,intermConstantUnion);
       if ((typeTemp2Bits & 0x400) == 0) {
-        objectSize = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+        objectSize = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
       }
       else {
-        objectSize = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+        objectSize = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
         objectSize = objectSize * objectSize;
       }
     }
@@ -2690,10 +2690,10 @@ int TIntermediate__promoteConstantUnion(this, basicType, intermConstantUnion)
   intermConstantUnionCopy = intermConstantUnion;
   (**(code **)(*intermConstantUnion + 0x38))(typeTempOverlay,intermConstantUnion,intermConstantUnion);
   if ((typeTempBits & 0x400) == 0) {
-    componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+    componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
   }
   else {
-    componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+    componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
     componentCount = componentCount * componentCount;
   }
   typeTempOverlay[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;
@@ -2900,10 +2900,10 @@ int __ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__
         while( true ) {
           (**(code **)(*(int *)intermAggregate + 0x38))(typeTemp,intermAggregate);
           if ((typeTempBits & 0x400) == 0) {
-            componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+            componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
           }
           else {
-            componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+            componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
             componentCount = componentCount * componentCount;
           }
           typeTemp[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;
@@ -3123,10 +3123,10 @@ int TIntermediate__removeMatrixConstNode(this, vector, type, intermAggregate, in
       while( true ) {
         (**(code **)(*(int *)intermAggregate + 0x38))(typeTemp,intermAggregate);
         if ((typeTempBits & 0x400) == 0) {
-          componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+          componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
         }
         else {
-          componentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
+          componentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
           componentCount = componentCount * componentCount;
         }
         typeTemp[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;
@@ -3136,7 +3136,7 @@ int TIntermediate__removeMatrixConstNode(this, vector, type, intermAggregate, in
         constValueSlot = (undefined4 *)TPoolAllocator__allocate(poolAllocator,4);
         (**(code **)(*(int *)intermAggregate + 0x38))(&stackType,intermAggregate);
         stackType = &PTR___ZN5TTypeD1Ev_a7b7cff8;
-        diagonalStride = ((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18) + 1;
+        diagonalStride = (((int)(stackTypeBits << 0xd | stackTypeBits >> 0x13) >> 0x18 & 0xf)) + 1;
         if (elementIndex == (elementIndex / diagonalStride) * diagonalStride) {
           childVtable = *(int *)**(undefined4 **)(aggregateSequence + 4);
           childVtable = (**(code **)(childVtable + 0x18))
@@ -3261,12 +3261,12 @@ int TType__getCompleteString(result, type)
     writeCursor = writeCursor + sprintfResult;
   }
   if ((typeBits & 0x400) == 0) {
-    nominalSize = (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
+    nominalSize = ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
     if (nominalSize < 2) goto setBasicString;
     sprintfResult = _sprintf(writeCursor,"%d-component vector of ",nominalSize);
   }
   else {
-    nominalSize = (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
+    nominalSize = ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
     sprintfResult = _sprintf(writeCursor,"%dX%d matrix of ",nominalSize,nominalSize);
   }
   typeBits = *(uint *)(type + 0x24);
@@ -3590,10 +3590,10 @@ int OutputConstantUnion(intermConstantUnion, intermTraverser)
   else {
     (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp2,intermConstantUnion);
     if ((typeTemp2Bits & 0x400) == 0) {
-      componentCount = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+      componentCount = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
     }
     else {
-      componentCount = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+      componentCount = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
       componentCount = componentCount * componentCount;
     }
   }
@@ -4105,10 +4105,10 @@ int ParseSymbol(intermSymbol, intermTraverser)
     isNotMatrix = (traverserTypeBits & 0x400) == 0;
     cr0Reg = isNotMatrix << 1;
     if (isNotMatrix) {
-      instanceSize = (int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18;
+      instanceSize = ((int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18 & 0xf);
     }
     else {
-      instanceSize = (int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18;
+      instanceSize = ((int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18 & 0xf);
       instanceSize = instanceSize * instanceSize;
     }
   }
@@ -4134,10 +4134,10 @@ int ParseSymbol(intermSymbol, intermTraverser)
         if (*(int *)(foundVariable + 0x14) == 0) {
           variableTypeBits = *(uint *)(foundVariable + 0x30);
           if ((variableTypeBits & 0x400) == 0) {
-            objectSize = (int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18;
+            objectSize = ((int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18 & 0xf);
           }
           else {
-            objectSize = (int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18;
+            objectSize = ((int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18 & 0xf);
             objectSize = objectSize * objectSize;
           }
         }
@@ -4642,10 +4642,10 @@ int ParseAggregate(preVisit, intermAggregate, intermTraverser, scratchR6, scratc
         else {
           (**(code **)(*(int *)intermAggregate + 0x38))(typeTemp2,intermAggregate);
           if ((typeTemp2Bits & 0x400) == 0) {
-            objectSize = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+            objectSize = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
           }
           else {
-            objectSize = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+            objectSize = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
             objectSize = objectSize * objectSize;
           }
           *(int *)(intermTraverser + 0x78) = objectSize;
@@ -4658,7 +4658,7 @@ int ParseAggregate(preVisit, intermAggregate, intermTraverser, scratchR6, scratc
           (**(code **)(*(int *)intermAggregate + 0x38))
                     (typeTemp2,intermAggregate,intermTraverserCopy,scratchR6,scratchR7,scratchR8,typeTemp1Bits & 0x400);
           typeTemp2[0] = &PTR___ZN5TTypeD1Ev_a7b7d488;
-          *(int *)(intermTraverser + 0x80) = (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18;
+          *(int *)(intermTraverser + 0x80) = ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf);
         }
       }
       sequence = (**(code **)(*(int *)intermAggregate + 100))(intermAggregate);
@@ -4809,10 +4809,10 @@ int ParseConstantUnion(intermConstantUnion, intermTraverser, scratchR5, scratchR
     instanceSize = *(int *)(intermTraverser + 0x54);
   }
   else if ((traverserTypeBits & 0x400) == 0) {
-    instanceSize = (int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18;
+    instanceSize = ((int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18 & 0xf);
   }
   else {
-    instanceSize = (int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18;
+    instanceSize = ((int)(traverserTypeBits << 0xd | traverserTypeBits >> 0x13) >> 0x18 & 0xf);
     instanceSize = instanceSize * instanceSize;
   }
   startIndex = *(int *)(intermTraverser + 0x30);
@@ -4826,10 +4826,10 @@ int ParseConstantUnion(intermConstantUnion, intermTraverser, scratchR5, scratchR
       else {
         (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp2a,intermConstantUnion,scratchR5,scratchR6,scratchR7,scratchR8,traverserField3c);
         if ((typeTemp2aBits & 0x400) == 0) {
-          typeTemp2aStructureSize = (int)(typeTemp2aBits << 0xd | typeTemp2aBits >> 0x13) >> 0x18;
+          typeTemp2aStructureSize = ((int)(typeTemp2aBits << 0xd | typeTemp2aBits >> 0x13) >> 0x18 & 0xf);
         }
         else {
-          typeTemp2aStructureSize = (int)(typeTemp2aBits << 0xd | typeTemp2aBits >> 0x13) >> 0x18;
+          typeTemp2aStructureSize = ((int)(typeTemp2aBits << 0xd | typeTemp2aBits >> 0x13) >> 0x18 & 0xf);
           typeTemp2aStructureSize = typeTemp2aStructureSize * typeTemp2aStructureSize;
         }
       }
@@ -4887,10 +4887,10 @@ setTypeTemp2Live:
                 typeTemp3Live = true;
                 (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp3b,intermConstantUnion);
                 if ((typeTemp3bBits & 0x400) == 0) {
-                  nodeObjectSize = (int)(typeTemp3bBits << 0xd | typeTemp3bBits >> 0x13) >> 0x18;
+                  nodeObjectSize = ((int)(typeTemp3bBits << 0xd | typeTemp3bBits >> 0x13) >> 0x18 & 0xf);
                 }
                 else {
-                  nodeObjectSize = (int)(typeTemp3bBits << 0xd | typeTemp3bBits >> 0x13) >> 0x18;
+                  nodeObjectSize = ((int)(typeTemp3bBits << 0xd | typeTemp3bBits >> 0x13) >> 0x18 & 0xf);
                   nodeObjectSize = nodeObjectSize * nodeObjectSize;
                 }
                 if (1 < nodeObjectSize) goto loopSetAdvanceSource;
@@ -4951,10 +4951,10 @@ setTypeTemp2Live2:
               typeTemp3Live = true;
               (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp3a,intermConstantUnion);
               if ((typeTemp3aBits & 0x400) == 0) {
-                nodeObjectSizeB = (int)(typeTemp3aBits << 0xd | typeTemp3aBits >> 0x13) >> 0x18;
+                nodeObjectSizeB = ((int)(typeTemp3aBits << 0xd | typeTemp3aBits >> 0x13) >> 0x18 & 0xf);
               }
               else {
-                nodeObjectSizeB = (int)(typeTemp3aBits << 0xd | typeTemp3aBits >> 0x13) >> 0x18;
+                nodeObjectSizeB = ((int)(typeTemp3aBits << 0xd | typeTemp3aBits >> 0x13) >> 0x18 & 0xf);
                 nodeObjectSizeB = nodeObjectSizeB * nodeObjectSizeB;
               }
               if (1 < nodeObjectSizeB) goto loopSetAdvanceSource2;

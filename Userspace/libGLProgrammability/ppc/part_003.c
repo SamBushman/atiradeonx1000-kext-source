@@ -2902,7 +2902,7 @@ storeTypeTemp1:
         if ((typeTemp1Bits & 0x200) != 0) goto setOperandInvalid;
         typeTemp2Live = true;
         (**(code **)(*intermTyped1 + 0x38))(typeTemp2,intermTyped1);
-        if ((1 < (int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18) && ((typeTemp2Bits & 0x400) == 0))
+        if ((1 < ((int)(typeTemp2Bits << 0xd | typeTemp2Bits >> 0x13) >> 0x18 & 0xf)) && ((typeTemp2Bits & 0x400) == 0))
         goto setOperandInvalid;
         typeTemp3Live = true;
         (**(code **)(*intermTyped1 + 0x38))(typeTemp3,intermTyped1);
@@ -2932,7 +2932,7 @@ setOperandInvalid:
         if ((typeTemp2Bits & 0x200) != 0) goto setOperandInvalid2;
         typeTemp3Live = true;
         (**(code **)(*intermTyped1 + 0x38))(typeTemp3Alt,intermTyped1);
-        if ((1 < (int)(typeTemp3AltBits << 0xd | typeTemp3AltBits >> 0x13) >> 0x18) && ((typeTemp3AltBits & 0x400) == 0))
+        if ((1 < ((int)(typeTemp3AltBits << 0xd | typeTemp3AltBits >> 0x13) >> 0x18 & 0xf)) && ((typeTemp3AltBits & 0x400) == 0))
         goto setOperandInvalid2;
 loopStoreTypeTemp3Alt:
         typeTemp3Alt[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;
@@ -3359,7 +3359,7 @@ int TIntermediate__addUnaryMath(this, op, intermNode, sourceLoc, symbolTable, sc
       typeTemp4Live = true;
       (**(code **)(*operandNode + 0x38))(typeTemp4,operandNode);
       scratchR4 = r4Out4;
-      if ((1 < (int)(typeTemp4Bits << 0xd | typeTemp4Bits >> 0x13) >> 0x18) && ((typeTemp4Bits & 0x400) == 0))
+      if ((1 < ((int)(typeTemp4Bits << 0xd | typeTemp4Bits >> 0x13) >> 0x18 & 0xf)) && ((typeTemp4Bits & 0x400) == 0))
       goto setOperandInvalid;
 loopStoreTypeTemp4:
       typeTemp4[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;

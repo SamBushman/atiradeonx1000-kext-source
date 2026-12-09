@@ -928,10 +928,10 @@ int __ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
     if (copyScratch == 0) {
       copyScratch = *(uint *)(variable + 0x30);
       if ((copyScratch & 0x400) == 0) {
-        copyScratch = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        copyScratch = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
       }
       else {
-        nominalSize = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        nominalSize = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
         copyScratch = nominalSize * nominalSize;
       }
       if (copyScratch == 1) {
@@ -1007,10 +1007,10 @@ int __ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
     if (copyScratch == 0) {
       copyScratch = *(uint *)(variable + 0x30);
       if ((copyScratch & 0x400) == 0) {
-        copyScratch = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        copyScratch = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
       }
       else {
-        nominalSize = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        nominalSize = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
         copyScratch = nominalSize * nominalSize;
       }
       if (copyScratch == 1) {
@@ -1086,10 +1086,10 @@ int __ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
     if (copyScratch == 0) {
       copyScratch = *(uint *)(variable + 0x30);
       if ((copyScratch & 0x400) == 0) {
-        copyScratch = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        copyScratch = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
       }
       else {
-        nominalSize = (int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18;
+        nominalSize = ((int)(copyScratch << 0xd | copyScratch >> 0x13) >> 0x18 & 0xf);
         copyScratch = nominalSize * nominalSize;
       }
       if (copyScratch == 1) {
