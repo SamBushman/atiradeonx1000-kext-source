@@ -1709,6 +1709,21 @@ void gl2_floatType(t, size, matrix)
   t[9] = 0x80000 | (uint)size << 0xb | (uint)matrix << 10;
 }
 
+
+/* A second copy of a symbol node (a node may have only one parent in the tree; the lowering reads the same operand several times). Other
+ * kinds of node are returned as they are. */
+unsigned char * gl2_dup(parseContext, node, line)
+  int parseContext;
+  unsigned char * node;
+  uint line;
+{
+  if ((node != (unsigned char *)0x0) && (*(int *)node == ((int)&PTR_vtable_a7b7c0dc + 8))) {
+    return (unsigned char *)TIntermediate__addSymbol
+                              (*(unsigned char **)parseContext,*(int *)(node + 0x30),node + 0x34,node + 8,(int)line);
+  }
+  return node;
+}
+
 /* Field k of a structure-typed node (the same TIntermBinary the grammar builds for s.field). */
 unsigned char * gl2_structField(parseContext, node, k, line)
   int parseContext;
@@ -1724,7 +1739,7 @@ unsigned char * gl2_structField(parseContext, node, k, line)
   (**(code **)(*(uint *)node + 0x38))(t,node);
   fieldType = *(unsigned char **)(*(int *)(t[2] + 4) + k * 8);
   indexNode = gl2_makeIntConst(parseContext,k,line);
-  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2f,node,indexNode,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2f,gl2_dup(parseContext,node,line),indexNode,line);
   if (select != (unsigned char *)0x0) {
     (**(code **)(*(uint *)select + 0x34))(select,fieldType);
   }
@@ -1750,7 +1765,7 @@ unsigned char * gl2_matColumn(parseContext, node, kind, a, b, k, line)
   }
   gl2_floatType(t,b,0);
   indexNode = gl2_makeIntConst(parseContext,k,line);
-  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,node,indexNode,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,gl2_dup(parseContext,node,line),indexNode,line);
   if (select != (unsigned char *)0x0) {
     (**(code **)(*(uint *)select + 0x34))(select,(unsigned char *)t);
   }
@@ -1774,7 +1789,7 @@ unsigned char * gl2_vecComp(parseContext, node, n, k, line)
   }
   gl2_floatType(t,1,0);
   indexNode = gl2_makeIntConst(parseContext,k,line);
-  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,node,indexNode,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,gl2_dup(parseContext,node,line),indexNode,line);
   if (select != (unsigned char *)0x0) {
     (**(code **)(*(uint *)select + 0x34))(select,(unsigned char *)t);
   }
@@ -1938,14 +1953,14 @@ unsigned char * gl2_matBinary(parseContext, op, left, right, line)
   if ((op == 0x13) || (op == 0x14) || (op == 0x16) || (op == 0x15)) {
     if (((kl == 3) || (kl == 4)) && (kr == 1)) {
       for (j = 0; j < la; j = j + 1) {
-        cols[j] = gl2_binaryOp(parseContext,op,gl2_matColumn(parseContext,left,kl,la,lb,j,line),right,line);
+        cols[j] = gl2_binaryOp(parseContext,op,gl2_matColumn(parseContext,left,kl,la,lb,j,line),gl2_dup(parseContext,right,line),line);
         if (cols[j] == (unsigned char *)0x0) goto failed;
       }
       return gl2_makeMatrix(parseContext,la,lb,cols,line);
     }
     if ((kl == 1) && ((kr == 3) || (kr == 4))) {
       for (j = 0; j < ra; j = j + 1) {
-        cols[j] = gl2_binaryOp(parseContext,op,left,gl2_matColumn(parseContext,right,kr,ra,rb,j,line),line);
+        cols[j] = gl2_binaryOp(parseContext,op,gl2_dup(parseContext,left,line),gl2_matColumn(parseContext,right,kr,ra,rb,j,line),line);
         if (cols[j] == (unsigned char *)0x0) goto failed;
       }
       return gl2_makeMatrix(parseContext,ra,rb,cols,line);
@@ -2023,7 +2038,7 @@ unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
   }
   select = gl2_structField(parseContext,base,cols - 1,line);
   for (k = cols - 2; 0 <= k; k = k + -1) {
-    condition = gl2_binaryOp(parseContext,0x1d,indexNode,gl2_makeIntConst(parseContext,k,line),line);
+    condition = gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,indexNode,line),gl2_makeIntConst(parseContext,k,line),line);
     select = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
                                 (*(unsigned char **)parseContext,(int *)condition,(int *)gl2_structField(parseContext,base,k,line),(int *)select,line);
     if (select == (unsigned char *)0x0) {
