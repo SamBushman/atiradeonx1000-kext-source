@@ -2744,10 +2744,10 @@ int gl2_isSpace(c)
   return (c == ' ') || (c == '\t') || (c == '\n') || (c == '\r');
 }
 
-int gl2_isQualifier(word)
-  char * word;
+int gl2_isQualifier(text)
+  char * text;
 {
-  return (_memcmp(word,"invariant",10) == 0) || (_memcmp(word,"centroid",9) == 0);
+  return (_memcmp(text,"invariant",10) == 0) || (_memcmp(text,"centroid",9) == 0);
 }
 
 /* Rewrites one source string; declarations found are appended to the tables. Returns the new string (malloc) or the input when unchanged. */
