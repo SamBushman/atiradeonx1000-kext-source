@@ -56,10 +56,15 @@ varying/attribute change) identical to `npot37`, `npot39` on the final stack: se
   `nv-varying-centroid`).
 * Dynamic-index writes `m[i] = v` and `m[i] op= v` (`+= -= *= /=`) are supported (`nd-*`, `ndx-*`, `ndy-*` probes: 14 cases, all OK). `m[i].x = s` and
   `m[i][j] = s` are still not supported.
-* **Function calls inside a lowered operator are still evaluated once per use (not hoisted).** Hoisting needs a typed temporary per matrix/vector type;
-  the only place to declare them is the lexer-injected helper text, which already uses ~5.5 KB of the 0x2000-byte lexer read buffer (`_yylex_CPP`, caller
-  `numToRead` capped at 0x2000), so there is no room for temporaries of every type. Pure functions give identical results; a function with side effects
-  or out/inout parameters gives wrong/rejected results. Not implemented.
+* Function calls inside a lowered operator are now evaluated once (Dec 8 evening, item 4). A call or an already lowered comma expression found in an
+  operand is assigned to a global temporary `_bkt_<type><n>` (declared in the lexer-injected helper text: 16 per type for float, int, vec2-4, mat2-4 and the
+  six non-square structures, ~2.2 KB; the helper text is ~6.4 KB of the 0x2000-byte lexer buffer) and the temporary is read instead:
+  `(_bkt_s230 = mk(), result)`. Wrappers `gl2_matBinary/Index/Compound/CtorCall/dynMatAssign` -> `*Core` do the hoisting (`gl2_hoist`). Functions with
+  out/inout parameters now work too. Limit: 16 hoists per type per shader (a chain of call-containing matrix operations uses ~3 per term, since each
+  intermediate result is hoisted again); beyond that the compile fails with "too many function calls inside non-square matrix operations".
+  Probes `hc-*` (8 cases) pass; 5 of the first 7 (hc-once, hc-out, hc-matvec, hc-transpose, hc-ctor) fail on the previous build (double evaluation / out-param
+  rejection), so they discriminate. Full glsl_probe: 220 results, only added passing cases vs the baseline. GL suite `npot42_gl`: same 84 programs and
+  2 non-zero exits; all outputs identical to npot39 except `pbo_test.out` (mapped address) and summary.tsv.
 * Column copy cost: a varying/attribute matrix costs one extra assignment per column per shader (the compiler may remove it).
 * Attribute columns must be consecutive locations, as in GLSL; auto-assigned locations are consecutive because the columns are declared back to back.
 
