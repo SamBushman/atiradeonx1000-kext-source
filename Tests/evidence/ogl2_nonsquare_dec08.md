@@ -51,11 +51,15 @@ varying/attribute change) identical to `npot37`, `npot39` on the final stack: se
 
 ## Remaining limitations
 
-* Non-square matrices as `gl_*` built-ins do not exist; varyings/attributes must be single declarators (up to 4 per statement, 16 per shader), not arrays
-  (`varying mat2x3 m[2];` is left unrewritten and reported by the compiler); `invariant`/`centroid` before such a varying is not rewritten.
-* A dynamic index *write* into a non-square matrix is still not supported; a `return` in the user's `main` is fine (the wrapper runs after it).
-* A function called inside a non-square matrix operator is evaluated twice (the lowering reads each operand several times); functions with out/inout
-  parameters are rejected.
+* Non-square matrices as `gl_*` built-ins do not exist. Varyings/attributes must be declared one per statement up to 4 per statement, 16 per shader.
+  Arrays of non-square matrix varyings and `invariant`/`centroid` on them ARE supported (Dec 8 evening, probes `nv-varying-array*`, `nv-varying-invariant*`,
+  `nv-varying-centroid`).
+* Dynamic-index writes `m[i] = v` and `m[i] op= v` (`+= -= *= /=`) are supported (`nd-*`, `ndx-*`, `ndy-*` probes: 14 cases, all OK). `m[i].x = s` and
+  `m[i][j] = s` are still not supported.
+* **Function calls inside a lowered operator are still evaluated once per use (not hoisted).** Hoisting needs a typed temporary per matrix/vector type;
+  the only place to declare them is the lexer-injected helper text, which already uses ~5.5 KB of the 0x2000-byte lexer read buffer (`_yylex_CPP`, caller
+  `numToRead` capped at 0x2000), so there is no room for temporaries of every type. Pure functions give identical results; a function with side effects
+  or out/inout parameters gives wrong/rejected results. Not implemented.
 * Column copy cost: a varying/attribute matrix costs one extra assignment per column per shader (the compiler may remove it).
 * Attribute columns must be consecutive locations, as in GLSL; auto-assigned locations are consecutive because the columns are declared back to back.
 
@@ -75,3 +79,9 @@ varying/attribute change) identical to `npot37`, `npot39` on the final stack: se
 
 84 programs, 2 with non-zero exit (`gl_feature_glsl_quirks_test`, `gl_feature_texture_fbo_quirks_test`: the same two as npot37/npot38). Every output file is
 byte-identical to `npot37_gl` except `gl_feature_pbo_test.out` (mapped address) and `gl_feature_vertexblend_test.out` (dlsym addresses).
+
+## Regression runs after items 1-3 (Dec 8 21:10, stack `us_glpcv10`/`ut_env_cv10b`)
+
+* glsl_probe full run: 212 results; diff against `out_glsl_cu7full.txt` shows only 19 added passing cases (nd-*, ndx-*, ndy-*, nv-varying-array*, invariant, centroid), no changed row.
+* GL suite `npot40_gl`: 84 programs, same 2 non-zero exits; every output file byte-identical to `npot39_gl` (summary.tsv differs only after column 3).
+Stock defects fixed on the way: null-checks in column assignment; cloning of int->float conversion nodes and of multiplies that `promote()` had specialised (ops 0x26-0x29).
