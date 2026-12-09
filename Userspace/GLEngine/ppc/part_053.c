@@ -1887,8 +1887,8 @@ double _gleSphereGenST(undefined4 glContext,undefined4 eyePosition,float *normal
   }
   if ((double)FLOAT_00108e80 < inverseLength) {
     lengthSquaredThenNewtonTermThenOffset = (double)FLOAT_00108e90;
-    stOut[1] = (float)((double)reflectY * inverseLength + (double)lengthSquaredThenNewtonTermThenOffset);
-    *stOut = (float)((double)reflectX * inverseLength + (double)lengthSquaredThenNewtonTermThenOffset);
+    stOut[1] = GH_FMADDS((float)((double)reflectY),(float)(inverseLength),(float)((double)lengthSquaredThenNewtonTermThenOffset));
+    *stOut = GH_FMADDS((float)((double)reflectX),(float)(inverseLength),(float)((double)lengthSquaredThenNewtonTermThenOffset));
   }
   else {
     stOut[1] = 0.5;

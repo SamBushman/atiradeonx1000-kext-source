@@ -105,7 +105,7 @@ void _gleTransformNormalBlend(int glContext,uint vertexArrayThenCursor,int verte
                blendWeight * (normalZ * matrix20 + (normalX * matrix00 + (normalY * matrix10))
                         ) + *(float *)(vertexCursor + 0xf0);
           *(float *)(vertexCursor + 0xf8) =
-               blendWeight * (normalZ * matrix22 + (float)((double)normalX * forwardedFloatArg1 + (double)(normalY * matrix12))) +
+               blendWeight * (normalZ * matrix22 + GH_FMADDS((float)((double)normalX),(float)(forwardedFloatArg1),(float)((double)(normalY * matrix12)))) +
                *(float *)(vertexCursor + 0xf8);
           *(float *)(vertexCursor + 0xf4) =
                blendWeight * (normalZ * matrix21 + (normalX * matrix01 + (normalY * matrix11))
@@ -2361,7 +2361,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
     _memset(&scaledVertexX,0,0x100);
     scaledVertexX = *(float *)(glContext + 0x4a44) * scaledVertexX + *(float *)(glContext + 0x4a48);
     viewportOffsetY = (double)*(float *)(glContext + 0x4a50);
-    scaledVertexY = (float)((double)*(float *)(glContext + 0x4a4c) * (double)scaledVertexY + viewportOffsetY);
+    scaledVertexY = GH_FMADDS((float)((double)*(float *)(glContext + 0x4a4c)),(float)((double)scaledVertexY),(float)(viewportOffsetY));
     scaledVertexZ = *(float *)(glContext + 0x4a54) * scaledVertexZ;
     if (copyContextData[4] != 0) {
       savedDepthFunc = *(ushort *)(glContext + 0x3124);
@@ -3907,14 +3907,13 @@ setupDrawPixelsShare:
             nextTileYOffsetF = (tileYOffsetF + tileHeight);
           }
           scaledTileHeight = (double)(float)((double)tileHeight * absZoomY);
-          nextTileDestY = (float)((double)scaledTileHeight * zoomYSign + (double)tileDestY);
+          nextTileDestY = GH_FMADDS((float)((double)scaledTileHeight),(float)(zoomYSign),(float)((double)tileDestY));
           intToDoubleLow3 = ((int (*)())_pixelCenters)((double)tileDestY,(double)nextTileDestY,zoomY);
           glContextPlus10000Copy2 = glContextPlus10000Copy;
           intToDoubleHigh3 = 0x43300000;
           intToDoubleLow3 = intToDoubleLow3 ^ 0x80000000;
           doubleToIntScratch1 = (longlong)(int)nextTileYOffsetF;
-          quadY1 = (float)((double)(float)((double)CONCAT44(0x43300000,intToDoubleLow3) - intToDoubleBias2) *
-                          zoomYSign + (double)quadY0);
+          quadY1 = GH_FMADDS((float)((double)(float)((double)CONCAT44(0x43300000,intToDoubleLow3) - intToDoubleBias2)),(float)(zoomYSign),(float)((double)quadY0));
           if (!((double)tileWidth < (double)FLOAT_00108e54)) {
             minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3 = (double)scaledTileHeight;
             if ((double)tileHeight < (double)scaledTileHeight) {

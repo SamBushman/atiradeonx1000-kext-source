@@ -127,6 +127,8 @@ extern vec16 vectorPermute(), vectorConditionalSelect();
 #define enforceInOrderExecutionIO() __asm__ __volatile__("eieio" ::: "memory")
 #define trap(x) __asm__ __volatile__("trap")
 #define halt_baddata() __builtin_trap()
+/* #243/#244: ONE single-precision fused multiply-add (the stock's `fmadds`): a*b+c rounded once. gcc 4.0.1 (the image compiler) has no inlined __builtin_fmaf (it emits a call to fmaf). */
+static inline float GH_FMADDS(float a, float b, float c) { float r; __asm__("fmadds %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
 #endif
 /* bit reinterpretation between a float and a 32-bit word (ghidra2c fix_float_int: casts that are only Ghidra's typing of a union word or a
    pointer held in a float-typed variable) */

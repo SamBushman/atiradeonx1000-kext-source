@@ -142,6 +142,8 @@ static inline unsigned int GH_F2U(float f) { union { float f; unsigned int u; } 
 static inline float GH_U2F(unsigned int u) { union { unsigned int u; float f; } x; x.u = u; return x.f; }
 /* #244: an empty asm that takes the value as an in/out operand ends the multiply: gcc cannot contract `x*y` into a later add (the stock compiler did not fuse these sites) */
 #define GH_NOFUSE(x) __asm__("" : "+f"(x))
+/* #243/#244: ONE single-precision fused multiply-add (the stock's `fmadds`): a*b+c rounded once. gcc 4.0.1 (the image compiler) has no inlined __builtin_fmaf (it emits a call to fmaf). */
+static inline float GH_FMADDS(float a, float b, float c) { float r; __asm__("fmadds %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
 /* #244: ONE double-precision fused multiply-add (the stock's `fmadd`) on float/double operands, for sites where gcc 7 would narrow the written double expression to a single-precision fmadds */
 static inline double GH_FMADD(double a, double b, double c) { double r; __asm__("fmadd %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
 

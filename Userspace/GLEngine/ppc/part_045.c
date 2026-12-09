@@ -3885,7 +3885,7 @@ void _glePreEvaluate(undefined4 unusedArg1,int order,undefined4 unusedArg3,float
           coeffIndex = newCoeffIndex;
           do {
             newCoeffIndex = coeffIndex + 1;
-            newCoeff = (double)oneMinusU * (double)coeffs[coeffIndex] + (double)carry;
+            newCoeff = (double)GH_FMADDS((float)oneMinusU,coeffs[coeffIndex],(float)carry);   /* #243: single-precision fmadds as the stock */
             carry = (double)(coeffs[coeffIndex] * u);
             coeffs[coeffIndex] = (float)newCoeff;
             remaining = remaining + -1;
@@ -3947,7 +3947,7 @@ void _glePreEvaluateWithDeriv(undefined4 unusedArg1,int order,undefined4 unusedA
         coefficientIndexA = nextIndex;
         do {
           nextIndex = coefficientIndexA + 1;
-          blended = (double)oneMinusUValue * (double)coefficients[coefficientIndexA] + (double)carry;
+          blended = (double)GH_FMADDS((float)oneMinusUValue,coefficients[coefficientIndexA],(float)carry);   /* #243: single-precision fmadds as the stock */
           carry = (double)(coefficients[coefficientIndexA] * floatArg1);
           coefficients[coefficientIndexA] = (float)blended;
           innerCount = innerCount + -1;
@@ -3982,7 +3982,7 @@ void _glePreEvaluateWithDeriv(undefined4 unusedArg1,int order,undefined4 unusedA
     coefficientIndex = nextIndex;
     do {
       nextIndex = coefficientIndex + 1;
-      blended = (double)oneMinusUValue * (double)coefficients[coefficientIndex] + (double)carry;
+      blended = (double)GH_FMADDS((float)oneMinusUValue,coefficients[coefficientIndex],(float)carry);   /* #243: single-precision fmadds as the stock */
       carry = (double)(coefficients[coefficientIndex] * floatArg1);
       coefficients[coefficientIndex] = (float)blended;
       degreeCursor = degreeCursor + -1;

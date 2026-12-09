@@ -182,7 +182,7 @@ void _glEvalMesh1_Exec(int glContext,int mode,uint i1,int i2,double forwardedFlo
       if ((i1 != 0) &&
          (stepIndexAsFloat = (double)(float)((double)CONCAT44(0x43300000,i1 ^ 0x80000000) - intToDoubleMagic),
          evalParameter = (double)glContextFloat74b0, stepIndexAsFloat != (double)(float)gridSegmentsAsDouble)) {
-        evalParameter = (double)(float)(stepIndexAsFloat * (double)glContextFloat74b4 + (double)glContextFloat74ac);
+        evalParameter = (double)GH_FMADDS((float)(stepIndexAsFloat),(float)((double)glContextFloat74b4),(float)((double)glContextFloat74ac));
       }
       ((void (*)())_gleEvalMap1)(glContext,evalParameter);
     }
