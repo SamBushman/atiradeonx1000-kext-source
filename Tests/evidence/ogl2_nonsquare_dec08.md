@@ -27,7 +27,41 @@ The stock back end drops every member of a `uniform` structure from the active-u
 (field select), gives the member symbol the member's own TType, which carries no qualifier. Fix: member types of a uniform structure are copied with the
 uniform qualifier (`gl2_uniformFieldType`, `part_011.c`). After the fix the members are listed (`m.c0`, `m.c1`) and settable (`struct-uniform-set` OK).
 
-## Limitations (documented, not fixed)
+## Limitations removed later on Dec 8 (user: "proceed" on removing them)
+
+Stack: libGL `us_glpcu7/libgl` (3442f129) + libGLProgrammability `us_glpcu7/glprog`; evidence `~/g5logs/final_eval/dec07/ogl2_image/` (`out_nsu_cu7.txt`,
+`out_glsl_cu7full.txt`), GL suite `npot39`.
+
+| Former limitation | Now | How | Probe |
+|---|---|---|---|
+| no prototypes in the SDK `gl.h` | `Userspace/libGL/gl2_matrix.h` (prototypes + `GL_FLOAT_MATCxR`) | header only | compiles on the G5 |
+| `glGetActiveUniform` listed columns | one `m` of type 0x8B65..0x8B6A; arrays are `m[0]` with the element count | column members are named `_bk<C>c<J>` (column count in the name, so unused trailing columns still give the right type); `gl2_reportedUniformAt` / `gl2_isReportedUniform` in `part_027.c`, used by `_ShGetNumActiveUniforms` and `TGenericLinker__getActiveUniform` | `nsu_probe` `*-reported-type` (6 shapes) |
+| arrays of non-square matrix uniforms (issue #24) | work | `gl2_isUniformChain` follows the index chain to the uniform symbol in the op 0x2f block of `TIntermBinary::compileNode` (the type of an index node has no qualifier); `glUniformMatrix*fv` finds the element by `m[k]` | `struct-array-control`, `mat2x3-array-set` |
+| operands that are function calls / unary expressions | cloned (`gl2_dup`): `transpose(m)*v`, `f(x)*v`, `m*(-v)`, `outerProduct(a,b)*v` | function call (op 2) copies name, user-defined flag, per-argument qualifier vector; refused with a message when the function has `out`/`inout` parameters (the call would repeat side effects); unary via `addUnaryMath` | `ns4-*` (16 cases) |
+| non-square varyings | work | source pre-pass in `_ShCompile` (`gl2_prepassStrings`): `varying mat2x3 m;` becomes `mat2x3 m; varying vec3 _bkv_m_0; varying vec3 _bkv_m_1;`, the user's `main` is renamed `_bk_main` and a `main` that copies columns in/out is appended (newlines preserved, so line numbers do not move) | `nv-varying-*` (6 cases) |
+| non-square attributes | work | same pre-pass (`_bka<C>_m_<J>`); `glBindAttribLocation(p, L, "m")` binds the columns at L..L+C-1 (`gl2_bindMatrixAttrib`), `glGetAttribLocation("m")` is the first active column, `glGetActiveAttrib` reports one `m` of type 0x8B65.. | `nsu_probe` `mat2x3-attrib-bound`, `mat2x3-attrib-auto` |
+
+Stock defect found on the way: an index node applied to a constant folded from an operator (`(-vec2(-1.0,-0.5))` indexed by the lowering) reaches the back
+end unfolded and `TIntermBinary::indirectNode` dereferences the null symbol of the constant operand (EXC_BAD_ACCESS at 0x4c). The lowering now takes the
+component of a constant vector directly (`gl2_vecComp`). Plain GLSL cannot hit it (the grammar folds constant indexing itself).
+
+Results: `nsu_probe` all OK (12 uniform set/transpose cases, 6 reported types, array, 2 attribute cases); `glsl_probe` 193 results, identical to the
+previous baseline (`out_glsl_glpyt21.txt`) except the new cases and `pointcoord-120` (now OK, was WRONG in that older run); GL suite `npot38` (before the
+varying/attribute change) identical to `npot37`, `npot39` on the final stack: see the end of this file.
+
+## Remaining limitations
+
+* Non-square matrices as `gl_*` built-ins do not exist; varyings/attributes must be single declarators (up to 4 per statement, 16 per shader), not arrays
+  (`varying mat2x3 m[2];` is left unrewritten and reported by the compiler); `invariant`/`centroid` before such a varying is not rewritten.
+* A dynamic index *write* into a non-square matrix is still not supported; a `return` in the user's `main` is fine (the wrapper runs after it).
+* A function called inside a non-square matrix operator is evaluated twice (the lowering reads each operand several times); functions with out/inout
+  parameters are rejected.
+* Column copy cost: a varying/attribute matrix costs one extra assignment per column per shader (the compiler may remove it).
+* Attribute columns must be consecutive locations, as in GLSL; auto-assigned locations are consecutive because the columns are declared back to back.
+
+## Original limitations (Dec 8 morning; superseded by the table above)
+
+
 
 * Non-square matrices as varyings, vertex attributes or `gl_*` built-ins: not supported (structures cannot be varyings).
 * `glGetActiveUniform` lists the columns (`m.c0`, `m.c1`, type vecR) rather than one `m` of type 0x8B65-0x8B6A; `glGetUniform*` of the matrix name is the first column only.
@@ -36,3 +70,8 @@ uniform qualifier (`gl2_uniformFieldType`, `part_011.c`). After the fix the memb
 * An operand that is not a symbol, constant, index/swizzle/field, arithmetic or constructor expression (e.g. a function call) used by a lowered operator is
   rejected with "too complex ... assign it to a variable first" (the lowering reads an operand several times and a tree node has one parent).
 * `mat*vec` etc. between a non-square matrix and a built-in square matrix are supported for `*` between matrices only when the dimensions agree (GLSL rules).
+
+## GL suite on the final stack (npot39, Dec 8 20:15)
+
+84 programs, 2 with non-zero exit (`gl_feature_glsl_quirks_test`, `gl_feature_texture_fbo_quirks_test`: the same two as npot37/npot38). Every output file is
+byte-identical to `npot37_gl` except `gl_feature_pbo_test.out` (mapped address) and `gl_feature_vertexblend_test.out` (dlsym addresses).
