@@ -71,11 +71,28 @@ static void plainctl(void) {
     p = build("struct S { vec3 c0; vec3 c1; };\nuniform S m;\nuniform vec3 v;\nvoid main(){ gl_FragColor = vec4(m.c0 + m.c1 + v, 1.0); }\n"); if (!p) return;
     glUseProgram(p); dump(p); glUseProgram(0);
 }
+/* an array of non-square matrices: element i of the array occupies columns m[i].c0, m[i].c1 */
+static void arrayctl(void) {
+    GLuint p; GLint loc; float v[12]; int i; MatFn f;
+    printf("[struct-array-control]\n");
+    p = build("struct S { vec3 c0; vec3 c1; };\nuniform S m[2];\nvoid main(){ gl_FragColor = vec4(m[1].c1.x, m[0].c0.y, m[1].c0.z, 1.0); }\n");
+    if (p) { glUseProgram(p); dump(p); glUseProgram(0); }
+    printf("[mat2x3-array]\n");
+    p = build("#version 120\nuniform mat2x3 m[2];\nvoid main(){ gl_FragColor = vec4(m[1][1].x, m[0][0].y, m[1][0].z, 1.0); }\n"); if (!p) { printf("  RESULT mat2x3-array: build failed\n"); return; }
+    glUseProgram(p); dump(p); loc = glGetUniformLocation(p, "m"); printf("  glGetUniformLocation(m) = %d\n", loc);
+    for (i = 0; i < 12; i++) v[i] = (float)(i + 1) / 12.0f;
+    f = (MatFn)dlsym(RTLD_DEFAULT, "glUniformMatrix2x3fv"); if (!f || loc < 0) { printf("  RESULT mat2x3-array: no entry point or location\n"); return; }
+    f(loc, 2, GL_FALSE, v);
+    /* m[1] = v[6..11]: column 1 = v[9..11]; m[0] column 0 = v[0..2]; m[1] column 0 = v[6..8] */
+    px("mat2x3-array-set", (int)(v[9] * 255 + 0.5f), (int)(v[1] * 255 + 0.5f), (int)(v[8] * 255 + 0.5f));
+    glUseProgram(0);
+}
 static void display(void) {
     static int done = 0; if (done) return; done = 1;
     printf("GL_VERSION %s | RENDERER %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
     glViewport(0, 0, 64, 64); glMatrixMode(GL_PROJECTION); glLoadIdentity(); glMatrixMode(GL_MODELVIEW); glLoadIdentity();
     plainctl();
+    arrayctl();
     structctl();
     shape("mat2x3", 2, 3, "", "glUniformMatrix2x3fv");
     shape("mat3x2", 3, 2, "", "glUniformMatrix3x2fv");
