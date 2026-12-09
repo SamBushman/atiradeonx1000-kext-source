@@ -2027,7 +2027,10 @@ unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
   unsigned char * condition;
   
   gl2_classify(base,&cols,&rows);
-  unionNode = (int *)(**(code **)(*(uint *)indexNode + 0x18))(indexNode);
+  unionNode = (int *)0x0;
+  if ((**(code **)(*(uint *)indexNode + 0x44))(indexNode) == 2) {
+    unionNode = (int *)(**(code **)(*(uint *)indexNode + 0x18))(indexNode);
+  }
   if (unionNode != (int *)0x0) {
     k = *(int *)unionNode[0xc];
     if ((k < 0) || (cols <= k)) {
