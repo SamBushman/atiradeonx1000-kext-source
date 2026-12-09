@@ -2256,11 +2256,15 @@ loopStoreResultOperand:
       fieldIndex = **(int **)(rightOperand + 4);
       ParseSymbol__CatName(leftSymbol,".");
       fieldType = *(int **)(*(int *)(structTypeFields + 4) + fieldIndex * 8);
+      /* OpenGL 2 backport (#15): a member of a uniform structure is a uniform (the member type itself carries no qualifier) */
+      if ((**(code **)(**(int **)(this + 0x34) + 0x44))(*(int **)(this + 0x34)) == 6) {
+        fieldType = (int *)gl2_uniformFieldType((unsigned char *)fieldType);
+      }
       fieldTypeVtable = *fieldType;
       fieldNameString = (**(code **)(fieldTypeVtable + 0x1c))(fieldType,r4In2,unusedArg3,unusedArg4,op,unusedArg6,fieldTypeVtable);
       *(undefined1 *)(*(int *)(fieldNameString + 4) + *(int *)(*(int *)(fieldNameString + 4) + -0xc)) = *stringTerminalPtr_a7b7bd04;
       ParseSymbol__CatName(leftSymbol,*(char **)(fieldNameString + 4));
-      ParseSymbol__SetParseTreeType(leftSymbol,*(unsigned char **)(*(int *)(structTypeFields + 4) + fieldIndex * 8));
+      ParseSymbol__SetParseTreeType(leftSymbol,(unsigned char *)fieldType);
       symbolIsArray = 0;
       goto loopSetLeftSymbol;
     }

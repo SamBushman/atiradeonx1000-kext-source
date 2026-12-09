@@ -2394,3 +2394,18 @@ unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
   }
   return gl2_makeMatrix(parseContext,cols,rows,colNodes,line);
 }
+
+/* Copy of a structure member type that is qualified like the uniform structure it belongs to (for the back end's symbol table). */
+unsigned char * gl2_uniformFieldType(fieldType)
+  unsigned char * fieldType;
+{
+  unsigned int * copy;
+  int i;
+  
+  copy = (unsigned int *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),0x28);
+  for (i = 0; i < 10; i = i + 1) {
+    copy[i] = ((unsigned int *)fieldType)[i];
+  }
+  copy[9] = (copy[9] & 0x1ffffff) | (6 << 0x19);
+  return (unsigned char *)copy;
+}
