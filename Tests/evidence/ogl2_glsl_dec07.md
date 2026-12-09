@@ -41,3 +41,22 @@ Not implemented: the semantics (invariance of position between shaders, centroid
 
 ## #22 transpose()/outerProduct() (Dec 8 2026)
 `_yylex_CPP` (libGLProgrammability part_003.c) renames the two names under `#version 120` and injects one line of GLSL helper definitions before the first token (once per compile, flag bit 30 of the cpp flags word, cleared in `_ResetPreprocessor`). Probe rows (redirect harness, glprog gtp1/GLDriver 4aae93f4): transpose mat2/mat3/mat4, outerProduct vec2/vec3/vec4 all correct; `transpose-110-must-fail` still fails; GL suite 84/84 identical. Output `dec08_glsl/glsl_probe_pc2_transpose.txt`. Side finding: stock constant-vector bug filed as atiradeonx1000-kext-source #318 (`glsl_probe_stock_constfold.txt`).
+
+## GLSL 1.20 array syntax: constructors, initializers, length() (Dec 8, tiger-opengl2-backport #20)
+
+**What changed.** The parser tables of `libGLProgrammability` (bison 1.x layout: yypact/yydefact/yytable/yycheck/yypgoto/yydefgoto/yyr1/yyr2) were regenerated from the recovered grammar plus five appended rules (216-220) and replace the stock tables in the rebuilt corpus (`gl2_yy*` arrays at the end of part_006.c, yyparse redirected to them, `GL2_YYLAST/YYFINAL/YYNRULES` replace the hard-coded 0x4ef/0x14d/0xd7).
+- 216 `constructor_identifier : constructor_identifier [ constant_expression ]`, 217 `... [ ]` (array constructor type; the op word carries `0x8000 | N<<16`)
+- 218 `postfix_expression : postfix_expression . FIELD_SELECTION ( )` (`length()`)
+- 219/220 `single_declaration : fully_specified_type IDENTIFIER [ ] = initializer` / `[ constant_expression ] = initializer`
+Actions are small helper functions at the end of part_027.c (`gl2_arrayCtorOp`, `gl2_arrayCtorCall`, `gl2_arrayInitDecl`, `gl2_arrayLength`, `gl2_require120`, ...). `float a[3] = float[3](x,y,z)` is lowered to the declaration plus `a[0]=x; a[1]=y; a[2]=z` (a `const` array becomes an ordinary variable; size mismatches, non-constructor initializers, 1.10 and `length()` on non-arrays are compile errors).
+
+**Table validation (all reproducible, `Tools/userspace/yygrammar/regen/`).** `gen_tables.py` uses bison 3.8 only for the LALR(1) automaton and packs the old table format itself. With the stock grammar (no extension rules) the regenerated tables parse 6000 random sentences of the grammar and mutations of them (1936 accepted, 4064 rejected) with exactly the stock tables' reduction sequences and error positions (`difftest.py`, 0 mismatches, stock tables read from the Tiger dylib). With the extension rules bison reports one conflict only (the dangling else, as in the stock grammar); of 6000 sentences one differs, a mutated sentence that uses the new `[` after a type name.
+
+**Probe results** (`Tests/gl/glsl_probe.c`, current driver stack `gld_a4fa6786` + the new compiler): const-array-init, array-ctor, array-length now compile and render the expected pixels; typed arrays (vec3, int, bool, mat2), unsized `float a[] = float[](..)`, a global initializer, comma declarations, element conversion int->float, a loop over `a.length()`, a dynamically indexed array and non-constant elements pass; the must-fail cases fail with a specific error. Everything else in the probe is unchanged from before the change (78/78 results identical).
+
+**Two Tiger compiler/driver defects found while testing (reproduced with the STOCK GLDriver on plain `#version 110` code, so not caused by this work, not fixed):**
+1. The first draw after a program that indexes an array with a runtime index (`ctl-dyn-110` then `ctl-after-dyn-110`) comes out black; the same shader drawn a second time is correct.
+2. Reading an array through a function parameter index (`float f(int i){ return g[i]; }` with a global or a by-value array parameter, `ctl-global-arr-fn-110`, `ctl-local-arr-fn-110`) returns the last element for every index (191,191,191 instead of 64,128,191). Direct constant indexing is correct.
+Not established: the compiler or driver component responsible for either.
+
+**Not covered:** array constructors in expression position other than the initializer (`f(float[2](..))`, `x = float[2](..)`) are not lowered; array-of-structure constructors are rejected; `float[3] a = ...` (type-with-brackets declaration) is not in the grammar; global `const` arrays are not constant expressions.
