@@ -1785,6 +1785,10 @@ with open(os.path.join(out, 'unresolved_data.txt'), 'w') as w:
 
 # ---------------------------------------------------------------------------------------------- exports + build script
 ex = sorted({n for n, a, s in mo.exports(m)} - set(TOOLCHAIN_FN))
+# symbols the rebuilt image exports in addition to the stock's (new entry points of the OpenGL 2.x backport): corpus_dir/extra_exports.txt, one name per line
+_xe = os.path.join(sys.argv[1], 'extra_exports.txt')
+if os.path.exists(_xe):
+    ex = sorted(set(ex) | {l.strip() for l in open(_xe) if l.strip()})
 open(os.path.join(out, 'exports.txt'), 'w').write('\n'.join(ex) + '\n')
 idl = m.id_dylib
 def ver(v):
