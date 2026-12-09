@@ -1793,6 +1793,10 @@ unsigned char * gl2_dup(parseContext, node, line)
       (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
       return copy;
     }
+    if ((op >= 0x26) && (op <= 0x29)) {
+      /* TIntermBinary::promote turned a multiply into vector*scalar, vector*matrix, matrix*vector or matrix*scalar; the generic multiply redoes it */
+      op = 0x15;
+    }
     copy = gl2_binaryOp(parseContext,op,left,right,line);
     if ((copy == (unsigned char *)0x0) && (left != (unsigned char *)0x0) && (right != (unsigned char *)0x0)) {
       uint lt [10];
