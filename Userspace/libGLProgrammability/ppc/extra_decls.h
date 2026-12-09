@@ -297,3 +297,9 @@ extern int std__string___Rep___S_terminal;
 extern int std__string___S_empty_rep_storage;
 extern int TParseContext__findFunctionImplicit();
 extern int TParseContext__convertImplicitCallArgs();
+
+/* OpenGL 2 backport: regenerated parser tables (end of part_006.c) */
+#define GL2_YYLAST 4693
+#define GL2_YYFINAL 61
+#define GL2_YYNRULES 220
+extern short gl2_yypact[], gl2_yydefact[], gl2_yytable[], gl2_yycheck[], gl2_yypgoto[], gl2_yydefgoto[], gl2_yyr1[], gl2_yyr2[];
