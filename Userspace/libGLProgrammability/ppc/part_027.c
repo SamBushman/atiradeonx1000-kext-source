@@ -1903,7 +1903,7 @@ unsigned char * gl2_dup(parseContext, node, line)
     char why [200];
     int kindCode;
     if ((aggregate != (int *)0x0) && (aggregate[0xc] == 0x25)) {
-      gl2_matError(parseContext,(char *)line," too many function calls inside non-square matrix operations in this shader (8 temporaries per type); assign intermediate results to variables","matrix");
+      gl2_matError(parseContext,(char *)line," too many function calls inside non-square matrix operations in this shader (16 temporaries per type); assign intermediate results to variables","matrix");
       return gl2_makeFloatConst(parseContext,0.0f,line);
     }
     kindCode = 4000;
@@ -3420,7 +3420,7 @@ unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
  * The lowering reads an operand several times (a tree node has one parent, so each read is a copy). A function call (or an already lowered
  * comma expression) found in an operand is therefore assigned to a global temporary first,   (_bkt_<type><n> = call, ... , result)
  * and the temporary is read instead. The temporaries are declared in the helper text the lexer injects (part_003.c). Each type has
- * 8 of them per compile; when they are used up the operand is copied (evaluated more than once) as before. */
+ * 16 of them per compile; when they are used up the operand is copied (evaluated more than once) as before. */
 static int gl2_tempUsed[18];
 
 void gl2_tempReset()
@@ -3474,12 +3474,12 @@ void gl2_tempName(slot, n, text)
   char * text;
 {
   text[0] = '_'; text[1] = 'b'; text[2] = 'k'; text[3] = 't'; text[4] = '_';
-  if (slot == 0) { text[5] = 'f'; text[6] = '0' + n; text[7] = '\0'; }
-  else if (slot == 1) { text[5] = 'i'; text[6] = '0' + n; text[7] = '\0'; }
-  else if (slot < 5) { text[5] = 'v'; text[6] = '0' + slot; text[7] = '0' + n; text[8] = '\0'; }
-  else if (slot < 8) { text[5] = 'm'; text[6] = '0' + (slot - 3); text[7] = '0' + n; text[8] = '\0'; }
+  if (slot == 0) { text[5] = 'f'; text[6] = (char)(n < 10 ? '0' + n : 'a' + n - 10); text[7] = '\0'; }
+  else if (slot == 1) { text[5] = 'i'; text[6] = (char)(n < 10 ? '0' + n : 'a' + n - 10); text[7] = '\0'; }
+  else if (slot < 5) { text[5] = 'v'; text[6] = '0' + slot; text[7] = (char)(n < 10 ? '0' + n : 'a' + n - 10); text[8] = '\0'; }
+  else if (slot < 8) { text[5] = 'm'; text[6] = '0' + (slot - 3); text[7] = (char)(n < 10 ? '0' + n : 'a' + n - 10); text[8] = '\0'; }
   else {
-    text[5] = 's'; text[6] = '2' + (slot - 8) / 3; text[7] = '2' + (slot - 8) % 3; text[8] = '0' + n; text[9] = '\0';
+    text[5] = 's'; text[6] = '2' + (slot - 8) / 3; text[7] = '2' + (slot - 8) % 3; text[8] = (char)(n < 10 ? '0' + n : 'a' + n - 10); text[9] = '\0';
   }
 }
 
@@ -3550,7 +3550,7 @@ void gl2_hoist(parseContext, slot, prefix, count, line)
   op = aggregate[0xc];
   if ((op == 2) || (op == 0x25)) {
     kind = gl2_tempSlot(node);
-    if ((kind < 0) || (8 <= gl2_tempUsed[kind]) || (7 < *count)) {
+    if ((kind < 0) || (16 <= gl2_tempUsed[kind]) || (7 < *count)) {
       return;
     }
     n = gl2_tempUsed[kind];
