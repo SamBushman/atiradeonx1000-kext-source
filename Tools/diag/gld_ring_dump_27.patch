@@ -59,7 +59,7 @@ index 9283b5d7..53252b2e 100644
    engineObjects = *(int *)(stream + 4);
    scratchUint7 = (uint)((scratchUint8 & 0x10000000) != *(uint *)(stream + 0x2780));
 diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
-index 46a2cfe9..0be1b9b5 100644
+index 46a2cfe9..2ccb4763 100644
 --- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
 +++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
 @@ -8066,6 +8066,9 @@ void gldPrimInlineQuads(int ctx,uint data,undefined4 elementCount,undefined4 ext
@@ -72,6 +72,14 @@ index 46a2cfe9..0be1b9b5 100644
    topology = 7;
    unitCount = ((uint (*)())gld_prepareDrawCount)(ctx,0,7,elementCount,extraArg4,extraArg5,staleArgR9);
    if (unitCount != 0) {
+@@ -8095,6 +8098,7 @@ void gldPrimInlineQuads(int ctx,uint data,undefined4 elementCount,undefined4 ext
+     *ringStart = 0x82c;
+     dataEnd = data + unitCount * vertexStride * 4 * 4;
+     topology = *(undefined4 *)(GLD_vap_vte_cntl + ctx);
++    if (_getenv("GLD_FORCE_VTE") != 0) { topology = 0x405; }
+     ringStart[2] = 0x821;
+     ringStart[3] = 0xd;
+     ringStart[1] = topology;
 diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
 index 7588f6ef..f9c782a0 100644
 --- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
