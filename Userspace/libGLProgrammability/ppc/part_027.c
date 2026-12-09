@@ -1798,6 +1798,13 @@ unsigned char * gl2_dup(parseContext, node, line)
   if (gl2_vtableHas(node,(int)TIntermUnary__compileNode)) {
     /* unary operator (-x, !x, a built-in function of one argument): same operator on a copy of the operand */
     (**(code **)(*(uint *)node + 0x38))(t,node);
+    if ((0x65 < *(int *)(node + 0x30)) && (*(int *)(node + 0x30) < 0x76)) {
+      /* a scalar conversion float(x), int(x), bool(x): a one-argument constructor aggregate (as gl2_floatComp builds it) */
+      copy = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line),line);
+      copy = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,copy,*(int *)(node + 0x30),line);
+      (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+      return copy;
+    }
     copy = (unsigned char *)TIntermediate__addUnaryMath(*(unsigned char **)parseContext,*(int *)(node + 0x30),
                                                        (int *)gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line),line,
                                                        *(unsigned char **)(parseContext + 4),0,0);
