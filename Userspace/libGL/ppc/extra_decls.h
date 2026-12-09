@@ -9,3 +9,5 @@ extern int _glUniformMatrix2x4fv();
 extern int _glUniformMatrix4x2fv();
 extern int _glUniformMatrix3x4fv();
 extern int _glUniformMatrix4x3fv();
+extern int gl2_matrixColumnLocation();
+extern void gl2_uploadColumns();
