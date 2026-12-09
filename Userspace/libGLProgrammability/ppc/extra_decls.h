@@ -324,6 +324,3 @@ extern int gl2_classifyArg();
 extern unsigned char *gl2_binaryOp();
 extern unsigned char *gl2_makeFloatConst();
 extern void gl2_matError();
-extern unsigned char *gl2_convertElement();
-extern unsigned char *gl2_seqChild();
-extern int gl2_seqCount();
