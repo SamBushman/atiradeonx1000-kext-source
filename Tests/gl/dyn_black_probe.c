@@ -65,6 +65,19 @@ static void sizes(void) {
     setup(); printf("[Z plain program of N madd -> green (green expected)]\n");
     for (k = 0; k < 7; k++) { n = ns[k]; draw("big", prog(bigprog(n)), 0); printf("    ^ N=%d\n", n); bindclear("big -> green", g); }
 }
+static GLuint prog2(const char *vs, const char *fs) {
+    GLuint v = mk1(GL_VERTEX_SHADER, vs), f = mk1(GL_FRAGMENT_SHADER, fs), p = glCreateProgram();
+    glAttachShader(p, v); glAttachShader(p, f); glLinkProgram(p); return p;
+}
+static void general(void) {
+    const char *vs_tc = "varying vec4 t0; varying vec4 t1; void main(){ gl_Position = ftransform(); gl_FrontColor = gl_Color; t0 = gl_Color; t1 = gl_Color * 0.5; gl_TexCoord[0] = gl_MultiTexCoord0; gl_TexCoord[1] = gl_MultiTexCoord0; }\n";
+    GLuint g = prog(FS_GREEN); setup();
+    printf("[G other first programs (no array) -> bind green, clear, draw; green expected]\n");
+    draw("varyings t0,t1,texcoords", prog2(vs_tc, "varying vec4 t0; varying vec4 t1; void main(){ gl_FragColor = t0 + t1 + gl_TexCoord[0] + gl_TexCoord[1]; }\n"), 0); bindclear("varyings -> green", g);
+    draw("texture-less 4 texcoords", prog2("void main(){ gl_Position = ftransform(); gl_TexCoord[0] = gl_MultiTexCoord0; gl_TexCoord[1] = gl_MultiTexCoord1; gl_TexCoord[2] = gl_MultiTexCoord2; gl_TexCoord[3] = gl_MultiTexCoord3; }\n", "void main(){ gl_FragColor = gl_TexCoord[0] + gl_TexCoord[1] + gl_TexCoord[2] + gl_TexCoord[3]; }\n"), 0); bindclear("4 texcoords -> green", g);
+    draw("fragment depth write", prog(FS_BRANCH), 0); bindclear("branch -> green", g);
+    draw("dyn", prog(FS_DYN), 0); bindclear("dyn -> green", g);
+}
 static void variants2(void) {
     GLuint g = prog(FS_GREEN);
     setup(); printf("[W first program kinds, then bind green + clear + draw (green expected)]\n");
@@ -99,7 +112,7 @@ static void state_sweep(void) {
     setup(); printf("[S state call between clear and draw (green expected 0,255,0)]\n");
     for (m = (getenv("DB_POST") ? atoi(getenv("DB_POST")) : 0); m <= (getenv("DB_POST") ? atoi(getenv("DB_POST")) : 15); m++) {
         static unsigned char px[16];
-        draw("dyn", d, 0);
+        draw("first", getenv("DB_FIRST") ? pl : d, 0);
         glUseProgram(g); glClear(GL_COLOR_BUFFER_BIT); postcall(m); glColor4f(1,1,1,1); glUseProgram(g); quad(); glFinish(); glUseProgram(0);
         glReadPixels(32, 32, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, px); printf("    postcall %2d                               pixel %3u,%3u,%3u\n", m, px[0], px[1], px[2]);
     }
@@ -121,6 +134,7 @@ static void variants(void) {
 static void runtests(void) {
     GLuint pd, pp, pq; (void)pd; (void)pp; (void)pq;
     printf("GL_VERSION %s | RENDERER %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
+    if (getenv("DB_GENERAL")) { general(); printf("DONE\n"); fflush(stdout); exit(0); }
     if (getenv("DB_SIZES")) { sizes(); printf("DONE\n"); fflush(stdout); exit(0); }
     if (getenv("DB_SWEEP")) { state_sweep(); printf("DONE\n"); fflush(stdout); exit(0); }
     if (getenv("DB_VARIANTS2")) { variants2(); printf("DONE\n"); fflush(stdout); exit(0); }
