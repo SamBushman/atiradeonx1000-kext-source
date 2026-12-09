@@ -1717,7 +1717,19 @@ unsigned char * gl2_dup(parseContext, node, line)
   unsigned char * node;
   uint line;
 {
-  if ((node != (unsigned char *)0x0) && (*(int *)node == ((int)&PTR_vtable_a7b7c0dc + 8))) {
+  int slot;
+  int isSymbol;
+  
+  isSymbol = 0;
+  if (node != (unsigned char *)0x0) {
+    /* only a symbol node's vtable holds TIntermSymbol::getAsSymbolNode */
+    for (slot = 0; slot < 24; slot = slot + 1) {
+      if (*(int *)(*(int *)node + slot * 4) == (int)TIntermSymbol__getAsSymbolNode) {
+        isSymbol = 1;
+      }
+    }
+  }
+  if (isSymbol) {
     return (unsigned char *)TIntermediate__addSymbol
                               (*(unsigned char **)parseContext,*(int *)(node + 0x30),node + 0x34,node + 8,(int)line);
   }
