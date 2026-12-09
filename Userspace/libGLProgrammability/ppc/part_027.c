@@ -2176,6 +2176,17 @@ unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
     gl2_matError(parseContext,(char *)line," not enough arguments for the matrix constructor","constructor");
     return (unsigned char *)0x0;
   }
+  if (argc == cols) {
+    /* one column vector per argument: used as is */
+    for (j = 0; j < cols; j = j + 1) {
+      arg = gl2_seqChild(list,j);
+      if ((gl2_classify(arg,&a,&b) != 2) || (a != rows)) break;
+      colNodes[j] = arg;
+    }
+    if (j == cols) {
+      return gl2_makeMatrix(parseContext,cols,rows,colNodes,line);
+    }
+  }
   if (argc == 1) {
     arg = gl2_seqChild(list,0);
     srcKind = gl2_classify(arg,&srcCols,&srcRows);
