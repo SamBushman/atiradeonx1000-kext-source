@@ -127,6 +127,9 @@ static void runtests(void) {
     render("arr-bool-120", VS_PASS, "#version 120\nvoid main(){ bool b[2] = bool[2](true, false); gl_FragColor = vec4(b[0] ? 1.0 : 0.0, b[1] ? 1.0 : 0.0, 0.5, 1.0); }\n", 255, 0, 128, 0);
     render("arr-comma-decl-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](0.5, 0.25), b = 0.75; gl_FragColor = vec4(a[0], a[1], b, 1.0); }\n", 128, 64, 191, 0);
     render("arr-dyn-index-120", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[3](0.0, 0.5, 1.0); int i = int(gl_Color.r * 2.0); gl_FragColor = vec4(a[i], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    /* stock quirk (reproduced with the stock GLDriver on 1.10 code, see ctl-dyn-110 / ctl-after-dyn-110): the first draw after a program that indexes an array
+     * dynamically comes out black, so a throwaway draw separates the cases below from the dynamic-index test */
+    render("warmup-after-dyn-index", VS_PASS, "void main(){ gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
     render("arr-int-literal-to-float-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
     render("arr-count-mismatch-must-fail", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[3](1.0, 2.0); gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
     render("arr-size-mismatch-must-fail", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[2](1.0, 2.0); gl_FragColor = vec4(1.0); }\n", 0, 0, 0, 0);
@@ -150,6 +153,22 @@ static void runtests(void) {
     render("arr-conv-g-120", VS_PASS, "#version 120\nvoid main(){ float a[3] = float[3](1, 0, 1); gl_FragColor = vec4(a[0], a[1], a[2], 1.0); }\n", 255, 0, 255, 0);
     render("arr-conv-h-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); float r = a[0]; gl_FragColor = vec4(r, 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
     render("arr-conv-i-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], a[0], a[0], 1.0); }\n", 255, 255, 255, 0);
+    render("arr-f10-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1.0, 0.0); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-f10b-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1.0, 0.0); gl_FragColor = vec4(a[0], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-f01-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](0.0, 1.0); gl_FragColor = vec4(a[1], a[0], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-f10-var-120", VS_PASS, "#version 120\nvoid main(){ float a[2]; a[0] = 1.0; a[1] = 0.0; gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-f10-vec-110", VS_PASS, "void main(){ float a0 = 1.0; float a1 = 0.0; gl_FragColor = vec4(a0, a1, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-i10-r-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-i10-g-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(0.0, a[1], 0.0, 1.0); }\n", 0, 0, 0, 0);
+    render("arr-i10-both-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], a[1], 0.5, 1.0); }\n", 255, 0, 128, 0);
+    render("arr-i01-both-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](0, 1); gl_FragColor = vec4(a[0], a[1], 0.5, 1.0); }\n", 0, 255, 128, 0);
+    render("arr-i21-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](2, 1); gl_FragColor = vec4(a[0] * 0.25, a[1] * 0.25, 0.5, 1.0); }\n", 128, 64, 128, 0);
+    render("arr-int-literal-dup-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-int-literal-dup2-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    /* does a dynamically indexed array leave state behind that blacks out the next program? (1.10 only, no 1.20 features) */
+    render("ctl-dyn-110", VS_PASS, "float a[3];\nvoid main(){ a[0] = 0.0; a[1] = 0.5; a[2] = 1.0; int i = int(gl_Color.r * 2.0); gl_FragColor = vec4(a[i], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("ctl-after-dyn-110", VS_PASS, "void main(){ float x = 1.0; float y = 0.0; gl_FragColor = vec4(x, y, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("ctl-after-dyn2-110", VS_PASS, "void main(){ float x = 1.0; float y = 0.0; gl_FragColor = vec4(x, y, 0.0, 1.0); }\n", 255, 0, 0, 0);
     render("invariant-120", VS_PASS, "#version 120\ninvariant gl_FragColor;\nvoid main(){ gl_FragColor = vec4(1.0, 0.5, 0.0, 1.0); }\n", 255, 128, 0, 0);
     render("transpose-mat3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(1.0,2.0,3.0, 4.0,5.0,6.0, 7.0,8.0,9.0); mat3 t = transpose(m); gl_FragColor = vec4(t[0][1] / 8.0, t[2][0] / 8.0, t[1][2] / 8.0, 1.0); }\n", 128, 96, 255, 0);
     render("transpose-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(1.0); m[3][0] = 0.5; m[0][3] = 0.25; mat4 t = transpose(m); gl_FragColor = vec4(t[0][3], t[3][0], t[1][1], 1.0); }\n", 128, 64, 255, 0);

@@ -1409,8 +1409,7 @@ unsigned char * gl2_arrayCtorCall(parseContext, argsNode, opWord, line)
   }
   count = gl2_seqCount(argsNode);
   if ((count < 1) || ((declared != 0) && (count != declared))) {
-    { char dbg [64]; _sprintf(dbg,"count=%d declared=%d node=%p",count,declared,argsNode); /* DBG-REMOVE */
-    TParseContext__error(parseContext,(char *)line," wrong number of arguments for the array constructor",dbg,"",0,0,0); }
+    TParseContext__error(parseContext,(char *)line," wrong number of arguments for the array constructor","constructor","",0,0,0);
     TParseContext__recover(parseContext);
     return (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,op,line);
   }
