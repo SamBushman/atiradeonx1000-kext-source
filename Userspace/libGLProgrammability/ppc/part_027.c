@@ -3347,6 +3347,8 @@ unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
   unsigned char * newValue;
   unsigned char * selection;
   unsigned char * assignment;
+  unsigned char * condition;
+  unsigned char * current;
   
   if (!gl2_dynParse(left,&base,&index,&cols)) {
     return (unsigned char *)0x0;
@@ -3368,10 +3370,14 @@ unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
     else {
       newValue = gl2_binaryOp(parseContext,binaryOp,gl2_structField(parseContext,base,k,line),gl2_dup(parseContext,value,line),line);
     }
+    condition = gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,index,line),gl2_makeIntConst(parseContext,k,line),line);
+    current = gl2_structField(parseContext,base,k,line);
+    if ((newValue == (unsigned char *)0x0) || (condition == (unsigned char *)0x0) || (current == (unsigned char *)0x0)) {
+      gl2_matError(parseContext,(char *)line," cannot build the column assignment (the value does not fit a column of the matrix)","assign");
+      return (unsigned char *)0x0;
+    }
     selection = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
-                  (*(unsigned char **)parseContext,
-                   (int *)gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,index,line),gl2_makeIntConst(parseContext,k,line),line),
-                   (int *)newValue,(int *)gl2_structField(parseContext,base,k,line),line);
+                  (*(unsigned char **)parseContext,(int *)condition,(int *)newValue,(int *)current,line);
     if (selection == (unsigned char *)0x0) {
       gl2_matError(parseContext,(char *)line," cannot convert the value to a column of the matrix","assign");
       return (unsigned char *)0x0;
