@@ -1,5 +1,5 @@
 diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
-index 2e1b92a2..5633692f 100644
+index 2e1b92a2..2ed5e9a6 100644
 --- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
 +++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
 @@ -210,6 +210,18 @@ int gld_submitRing(ctx, terminatorWord)
@@ -21,7 +21,17 @@ index 2e1b92a2..5633692f 100644
    _IOConnectMapMemory(*(undefined4 *)(ctx + GLD_connect),1,*(undefined4 *)taskPtr,ctx + GLD_ringMap,
                        ctx + GLD_ringMapSize,1);
    mappedBuffer = *(int *)(ctx + GLD_ringMap);
-@@ -6215,6 +6227,12 @@ int gld_emitPrimitiveVertices(ctx, hwPrimType, extraVertexAttribs, vertexAttribs
+@@ -5507,6 +5519,9 @@ setScratchUint24:
+         *(undefined **)(dispatch + 0x5c) = ptrTo_gldFlush_001e897c;
+       }
+     }
++    if (_getenv("GLD_RING_DUMP") != 0) {
++      printf_LDBLStub_1a337c("UPDDISP: 20=%x 1cc=%x 1d0=%x d0=%x d1=%x d2=%x d3=%x\n",(int)*(char *)(ctx + 0x20),*(undefined4 *)(ctx + 0x1cc),*(undefined4 *)(ctx + 0x1d0),dirtyBits[0],dirtyBits[1],dirtyBits[2],dirtyBits[3]);
++    }
+     scratchPtr5 = ptrTo_gldPrimWrapperLines_23a24_001e8910;
+     scratchPtr4 = ptrTo_gldPrimInlineLines_001e88ec;
+     if ((*(char *)(ctx + 0x20) == '\0') || (*(int *)(ctx + GLD_currentProgram) == 0)) {
+@@ -6215,6 +6230,12 @@ int gld_emitPrimitiveVertices(ctx, hwPrimType, extraVertexAttribs, vertexAttribs
    undefined4 scratchUint5;
    undefined4 gb_aa_config;
  
@@ -34,6 +44,34 @@ index 2e1b92a2..5633692f 100644
    emitsExtraVertex = hwPrimType == 5;
    connection = *(undefined4 *)(ctx + 4);
    gb_aa_config = *(undefined4 *)(ctx + 0x1ca0);
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_004.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_004.c
+index 9283b5d7..53252b2e 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_004.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_004.c
+@@ -5814,6 +5814,9 @@ int gld_validateStreamState(stream, dirtyBits)
+   int bufferEnumOffset;
+   uint scalarIn [4];
+   
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    printf_LDBLStub_1a337c("VALIDATE: d0=%x d1=%x d2=%x d3=%x d4=%x 2780=%x 2a43=%x\n",dirtyBits[0],dirtyBits[1],dirtyBits[2],dirtyBits[3],dirtyBits[4],*(undefined4 *)(stream + 0x2780),(int)*(char *)(*(int *)(stream + 4) + 0x2a43));
++  }
+   scratchUint8 = dirtyBits[3];
+   engineObjects = *(int *)(stream + 4);
+   scratchUint7 = (uint)((scratchUint8 & 0x10000000) != *(uint *)(stream + 0x2780));
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
+index 46a2cfe9..0be1b9b5 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_005.c
+@@ -8066,6 +8066,9 @@ void gldPrimInlineQuads(int ctx,uint data,undefined4 elementCount,undefined4 ext
+   double staleStackArg_ffffffa8;
+   undefined4 staleArgR9;
+   
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    printf_LDBLStub_1a337c("INLINEQ: 1cc=%x 20=%x 29e8=%x 1d0=%x\n",*(undefined4 *)(ctx + 0x1cc),(int)*(char *)(ctx + 0x20),*(undefined4 *)(ctx + 0x29e8),*(undefined4 *)(ctx + 0x1d0),0,0,0);
++  }
+   topology = 7;
+   unitCount = ((uint (*)())gld_prepareDrawCount)(ctx,0,7,elementCount,extraArg4,extraArg5,staleArgR9);
+   if (unitCount != 0) {
 diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
 index 7588f6ef..f9c782a0 100644
 --- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
@@ -49,7 +87,7 @@ index 7588f6ef..f9c782a0 100644
    packet[0x3b] = 0x860;
    packet[0x3a] = vapVtxSize;
 diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
-index a9c263e3..69b6d62d 100644
+index a9c263e3..5369afe4 100644
 --- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
 +++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
 @@ -3267,6 +3267,13 @@ int gldEnterInternalDrawState(glContext, resetReg1af4, modeBitsB, modeBitsA, sav
@@ -61,7 +99,7 @@ index a9c263e3..69b6d62d 100644
 +    printf_LDBLStub_1a337c("%s: 1b30=%x 1aa0=%x 1aa4=%x 1b9c=%x 1ba0=%x cur148c=%x cur1488=%x 1e5c=%x 1e70=%x dirty29=%x 38=%x 44=%x\n","ENTER",*(undefined4 *)(glContext + 0x1b30),*(undefined4 *)(glContext + 0x1aa0),*(undefined4 *)(glContext + 0x1aa4),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x148c),*(undefined4 *)(glContext + 0x1488),*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),(int)*(char *)(glContext + 0x29),*(undefined4 *)(glContext + 0x38),*(undefined4 *)(glContext + 0x44));
 +  }
 +  if (_getenv("GLD_RING_DUMP") != 0) {
-+    printf_LDBLStub_1a337c("ENTER-vtx: 248c=%x 1ca4=%x 1ca0=%x 2440=%x 2444=%x be4=%x 249c=%x 243c=%d\n",*(undefined4 *)(glContext + 0x248c),*(undefined4 *)(glContext + 0x1ca4),*(undefined4 *)(glContext + 0x1ca0),*(undefined4 *)(glContext + 0x2440),*(undefined4 *)(glContext + 0x2444),glContext + 0x1be4,glContext + 0x249c,*(undefined4 *)(glContext + 0x243c),0);
++    printf_LDBLStub_1a337c("ENTER-vtx: v14c=%x v8c=%x 248c=%x 1ca4=%x 1ca0=%x 2440=%x 2444=%x be4=%x 249c=%x 243c=%d\n",*(undefined4 *)(glContext + 0x14c),*(undefined4 *)(glContext + 0x8c),*(undefined4 *)(glContext + 0x248c),*(undefined4 *)(glContext + 0x1ca4),*(undefined4 *)(glContext + 0x1ca0),*(undefined4 *)(glContext + 0x2440),*(undefined4 *)(glContext + 0x2444),glContext + 0x1be4,glContext + 0x249c,*(undefined4 *)(glContext + 0x243c),0);
 +  }
    modeBitsBIsZero = modeBitsB == 0;
    a2 = modeBitsB;
@@ -96,8 +134,22 @@ index a9c263e3..69b6d62d 100644
 +    int fpCur;
 +    fpCur = *(int *)(glContext + 0x1488);
 +    printf_LDBLStub_1a337c("LEAVE-words: 1af8=%x 1b9c=%x 1ba0=%x 248c=%x 2440=%x 2444=%x 1b3c=%x 1af4=%x 1b50=%x 1f2c=%x 1a60=%x 1b74=%x 1b84=%x 1aec=%x 1a4c=%x 1a50=%x 1a80=%x\n",*(undefined4 *)(glContext + 0x1af8),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x248c),**(undefined4 **)(glContext + 0x2440),**(undefined4 **)(glContext + 0x2444),*(undefined4 *)(glContext + 0x1b3c),*(undefined4 *)(glContext + 0x1af4),*(undefined4 *)(glContext + 0x1b50),*(undefined4 *)(glContext + 0x1f2c),*(undefined4 *)(glContext + 0x1a60),*(undefined4 *)(glContext + 0x1b74),*(undefined4 *)(glContext + 0x1b84),*(undefined4 *)(glContext + 0x1aec),*(undefined4 *)(glContext + 0x1a4c),*(undefined4 *)(glContext + 0x1a50),*(undefined4 *)(glContext + 0x1a80));
-+    printf_LDBLStub_1a337c("LEAVE-after-rebind: cur1488=%x flag=%x 37cc=%d 37d0=%d 37d8=%d 1e5c=%x 1e70=%x 23e0=%x 44=%x\n",fpCur,(fpCur != 0) ? (int)*(char *)fpCur : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37cc) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d0) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d8) : -1,*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),*(undefined4 *)(glContext + 0x23e0),*(undefined4 *)(glContext + 0x44),0,0);
++    printf_LDBLStub_1a337c("LEAVE-after-rebind: v14c=%x v8c=%x cur1488=%x flag=%x 37cc=%d 37d0=%d 37d8=%d 1e5c=%x 1e70=%x 23e0=%x 44=%x\n",*(undefined4 *)(glContext + 0x14c),*(undefined4 *)(glContext + 0x8c),fpCur,(fpCur != 0) ? (int)*(char *)fpCur : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37cc) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d0) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d8) : -1,*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),*(undefined4 *)(glContext + 0x23e0),*(undefined4 *)(glContext + 0x44),0,0);
 +  }
    (**(code **)(((unsigned char *)0x00001330) + glContext))(glContext,0xc0100000);
    *(uint *)(glContext + 0x1930) = *(uint *)(glContext + 0x1930) & 0x3fefffff;
    packet = (undefined4 *)
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_016.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_016.c
+index cf4ca7cf..3318c795 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_016.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_016.c
+@@ -8597,6 +8597,9 @@ int gld_bindProgramStateAndEmit(glContext, programObj, updateArg)
+   uint programState;
+   int unitShadowCursor;
+   
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    printf_LDBLStub_1a337c("BIND: prog=%x 3d4=%x state=%x flags=%x 1b9c=%x 1ba0=%x\n",(int)programObj,(int)*(char *)(glContext + 0x3d4),programObj[5],*programObj,*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),0);
++  }
+   result = 0;
+   if (*(char *)(glContext + 0x3d4) == '\0') {
+     glContextByte124 = *(char *)(glContext + 0x124);
