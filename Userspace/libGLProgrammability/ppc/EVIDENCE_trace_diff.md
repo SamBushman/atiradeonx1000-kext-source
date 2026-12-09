@@ -197,3 +197,14 @@ No corpus change.
 
 ## Update Nov 17 (19:30): tally of the rows that still fault in every run (`trace_diff_census_ptrgraph_fo_gseed_fuzz30.tsv`, TD_GSEED as above)
 85 rows still FAULT/FAULT. Last zero-valued read before the fault: none 45 (arena-derived pointer, includes `__dyld_func_lookup`, `___initialize_Cplusplus`, `_CPPerror`); image word 268439564 = 0x1000100c 14 (the `std::__throw_*` helpers and string::replace: C++ exception runtime, not emulated); 785592 (0xbfcb8) 13 (TParseContext::nonInitErrorCheck, insertBuiltInArrayAtGlobalLevel, TVariable::clone: need a real symbol-table object); 268447756 (0x1000300c) 6 (TVariable/TFunction copy ctors with a std::map argument); 268439436 (0x10000f8c) 3 (throw_length/runtime/underflow_error); _InitCPP/_InitScanner 2; initializeSymbolTable 1; PaParseComment 1. These need typed object graphs (symbol table, std::map) or the exception runtime; not established whether the hardware fnfuzz covers them informatively (to be read from the final passes). No corpus change, no new defect.
+
+## Dec 9 2026 re-verification on HEAD images (image tag bdcc09e2m, main 814e3b50 sources)
+
+Census `TD_ENTRYARGS=1 TD_HEAP=1 TD_REPAIR=12`, `--all 16 --fuzz 150`, full 1769-row emu ledger retargeted by symbol (`retarget_by_old_nm.py`); evidence files in ~/g5logs/final_eval/dec09/trace.
+* #292 `_glpDCBFree`: 197 runs, 197 IDENTICAL, 0 EFFECTS, 0 UNINIT_REBUILT; rebuilt code is `lbz r0,-1(r3); subf r3,r0,r3; b free` (tail call, same as stock).
+* #289 `_idstr`: 570 runs, 457 IDENTICAL + 111 REORDERED, 0 EFFECTS; rebuilt compare is `addi r2,r2,-0x2e; cmplwi cr7,r2,1` (unsigned, as stock).
+* #291/#304 `_M_range_insert`: 242 runs, 0 EFFECTS (151 REORDERED, rest identical); size computed with `srawi`+unsigned `cmplw`.
+* #258 `_PPCRuntimeCompilerSetRegister`: 157 runs identical; fnfuzz rz plain 400 (STACKFILL2=5a5a5a5a RUNINIT NANCANON): HEAD 0 differ / control us_295fc0af 281 differ (and LoadRegister RUNINIT flagged).
+* New EFFECTS rows in the wider ledger (not in the Nov gate set) are retained OpenGL 2.x backport behaviour or stock-bug fixes: `_InitCPPStruct`/`_InitPreprocessor` malloc 0x160 vs stock 0x158 (#12 `#version` slot), BindingTable__Find*/CollectClientAttributeBindings/getActiveUniform (#15 non-square matrix uniforms/attributes), `_PPParserParseSourceVar` (stock calloc with a garbage count = #305 stock overrun fix).
+* No UNINIT_REBUILT row in the glprog emu census (0 of 1768), GA (0/35), VA (0/76), libGL (0/892).
+* fma_audit (#244/#243) on HEAD: GA/VA/libGL fused-op mix identical (0 differing); glprog FPMODE=0 14 functions differ (_InterpreterEmulateOp stock fmadds132 vs rebuilt fmadds128+fmadd4, texture sampler functions ...): OPEN, single/double class (#27) candidates, not yet classified.
