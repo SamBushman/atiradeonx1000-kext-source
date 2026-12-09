@@ -5519,7 +5519,8 @@ forwardGetStringToDriver:
       goto testNameIsVendorOrDriverQuery;
     }
     if (name == 0x8b8c) {
-      return "1.10";
+      /* OpenGL 2.1 backport (#18): GLSL 1.20 is accepted (libGLProgrammability version table) */
+      return "1.20";
     }
   }
   if (*(int *)(glContext + 0x7574) != 0) {

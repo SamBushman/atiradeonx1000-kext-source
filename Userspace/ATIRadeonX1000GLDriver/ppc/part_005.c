@@ -7451,7 +7451,8 @@ int _gldGetString(ctx, name)
   case 0x1f01:
     break;
   case 0x1f02:
-    return "1.5 ATI-1.4.19";
+    /* OpenGL 2.1 backport (#17): the driver now implements the OpenGL 2.1 feature set the backport added (GLSL 1.20, MRT, NPOT, sRGB, point sprites, non-square matrices) */
+    return "2.1 ATI-1.4.19";
   case 0x1f03:
     return "";
   case 0x1f04:
