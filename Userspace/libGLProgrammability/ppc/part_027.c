@@ -1799,11 +1799,19 @@ unsigned char * gl2_dup(parseContext, node, line)
     /* unary operator (-x, !x, a built-in function of one argument): same operator on a copy of the operand */
     (**(code **)(*(uint *)node + 0x38))(t,node);
     if ((0x65 < *(int *)(node + 0x30)) && (*(int *)(node + 0x30) < 0x76)) {
-      /* a scalar conversion float(x), int(x), bool(x): a one-argument constructor aggregate (as gl2_floatComp builds it) */
+      /* a constructor-operator node of one argument */
       copy = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line),line);
       copy = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,copy,*(int *)(node + 0x30),line);
       (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
       return copy;
+    }
+    if (*(int *)(node + 0x30) == 0x10) {
+      /* the int -> float conversion node of float(i) (the same call the constructor code makes) */
+      copy = (unsigned char *)TIntermediate__addConversion(*(unsigned char **)parseContext,0x68,(unsigned char *)t,
+                                                          (int *)gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line));
+      if (copy != (unsigned char *)0x0) {
+        return copy;
+      }
     }
     copy = (unsigned char *)TIntermediate__addUnaryMath(*(unsigned char **)parseContext,*(int *)(node + 0x30),
                                                        (int *)gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line),line,
