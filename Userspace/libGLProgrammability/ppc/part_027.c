@@ -1402,6 +1402,11 @@ unsigned char * gl2_arrayCtorCall(parseContext, argsNode, opWord, line)
   
   op = opWord & 0xff;
   declared = (int)(opWord >> 16 & 0x7fff);
+  /* function_call_header_with_parameters hands over the first argument itself and only builds the aggregate from the second one on:
+   * setAggregateOperator(EOpNull) wraps a lone argument (and keeps an existing argument list). */
+  if (argsNode != (unsigned char *)0x0) {
+    argsNode = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,argsNode,0,line);
+  }
   count = gl2_seqCount(argsNode);
   if ((count < 1) || ((declared != 0) && (count != declared))) {
     { char dbg [64]; _sprintf(dbg,"count=%d declared=%d node=%p",count,declared,argsNode); /* DBG-REMOVE */
@@ -1429,7 +1434,7 @@ unsigned char * gl2_arrayCtorCall(parseContext, argsNode, opWord, line)
   typeBuf[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
   typeBuf[1] = (uint)count;
   typeBuf[9] = basic << 0x13 | size << 0xb | matrix << 10 | 0x200;
-  node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,argsNode,0,line);
+  node = argsNode;
   (**(code **)(*(uint *)node + 0x34))(node,(unsigned char *)typeBuf);
   return node;
 }
