@@ -1,0 +1,103 @@
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
+index 2e1b92a2..5633692f 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_003.c
+@@ -210,6 +210,18 @@ int gld_submitRing(ctx, terminatorWord)
+   taskPtr = ptrTo_machTaskSelf_001e88b4;
+   *headerWord = (int)writeCursor - (int)headerWord >> 2 | *headerWord;
+   *writeCursor = terminatorWord;
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    /* diagnostic (tiger-opengl2-backport #27, Tools/gld_ring_dump.patch): GLD_RING_DUMP=1 writes every submitted ring (first header .. terminator) to stderr */
++    static int ringSubmitNumber;
++    unsigned int * dumpWord;
++    unsigned int * dumpBase;
++    dumpBase = (unsigned int *)(*(int *)(ctx + GLD_ringMap) + 0x1c);
++    ringSubmitNumber = ringSubmitNumber + 1;
++    printf_LDBLStub_1a337c("RING %d words %d\n",ringSubmitNumber,(int)((unsigned int *)writeCursor - dumpBase) + 1,0,0,0,0,0);
++    for (dumpWord = dumpBase; dumpWord <= (unsigned int *)writeCursor; dumpWord = dumpWord + 1) {
++      printf_LDBLStub_1a337c("%04x: %08x\n",(int)(dumpWord - dumpBase),*dumpWord,0,0,0,0,0);
++    }
++  }
+   _IOConnectMapMemory(*(undefined4 *)(ctx + GLD_connect),1,*(undefined4 *)taskPtr,ctx + GLD_ringMap,
+                       ctx + GLD_ringMapSize,1);
+   mappedBuffer = *(int *)(ctx + GLD_ringMap);
+@@ -6215,6 +6227,12 @@ int gld_emitPrimitiveVertices(ctx, hwPrimType, extraVertexAttribs, vertexAttribs
+   undefined4 scratchUint5;
+   undefined4 gb_aa_config;
+ 
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    unsigned int * va;
++    va = (unsigned int *)vertexAttribs;
++    printf_LDBLStub_1a337c("PRIMV: type=%x count=%d 1ca0=%x 1ca4=%x 243c=%d 2440=%x extra=%x va=%x\n",hwPrimType,vertexCount,*(undefined4 *)(ctx + 0x1ca0),*(undefined4 *)(ctx + 0x1ca4),*(undefined4 *)(ctx + 0x243c),*(undefined4 *)(ctx + 0x2440),extraVertexAttribs,vertexAttribs,0);
++    printf_LDBLStub_1a337c("PRIMV-va0: p[0..3]=%x %x %x %x c[0xc..0xf]=%x %x %x %x t0[0x14..0x16,0x13]=%x %x %x %x flag1f=%x\n",va[0],va[1],va[2],va[3],va[0xc],va[0xd],va[0xe],va[0xf],va[0x14],va[0x15],va[0x16],va[0x13],va[0x1f]);
++  }
+   emitsExtraVertex = hwPrimType == 5;
+   connection = *(undefined4 *)(ctx + 4);
+   gb_aa_config = *(undefined4 *)(ctx + 0x1ca0);
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
+index 7588f6ef..f9c782a0 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_007.c
+@@ -2837,6 +2837,9 @@ int gldEmitHardwareState(glContext)
+   packet[0x38] = 0x1082c;
+   packet[0x37] = vapOutVtxFmt1;
+   packet[0x39] = *(undefined4 *)(glContext + 0x1b84);
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    printf_LDBLStub_1a337c("PKT860: 248c=%x 1ca4=%x 1b9c=%x 1ba0=%x 2440=%x\n",*(undefined4 *)(glContext + 0x248c),*(undefined4 *)(glContext + 0x1ca4),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x2440),0,0);
++  }
+   vapVtxSize = *(undefined4 *)(glContext + 0x248c);
+   packet[0x3b] = 0x860;
+   packet[0x3a] = vapVtxSize;
+diff --git a/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c b/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
+index a9c263e3..69b6d62d 100644
+--- a/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
++++ b/Userspace/ATIRadeonX1000GLDriver/ppc/part_012.c
+@@ -3267,6 +3267,13 @@ int gldEnterInternalDrawState(glContext, resetReg1af4, modeBitsB, modeBitsA, sav
+   int stateBlock;
+   undefined4 savedWord1930;
+   
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    /* diagnostic (tiger-opengl2-backport #27) */
++    printf_LDBLStub_1a337c("%s: 1b30=%x 1aa0=%x 1aa4=%x 1b9c=%x 1ba0=%x cur148c=%x cur1488=%x 1e5c=%x 1e70=%x dirty29=%x 38=%x 44=%x\n","ENTER",*(undefined4 *)(glContext + 0x1b30),*(undefined4 *)(glContext + 0x1aa0),*(undefined4 *)(glContext + 0x1aa4),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x148c),*(undefined4 *)(glContext + 0x1488),*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),(int)*(char *)(glContext + 0x29),*(undefined4 *)(glContext + 0x38),*(undefined4 *)(glContext + 0x44));
++  }
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    printf_LDBLStub_1a337c("ENTER-vtx: 248c=%x 1ca4=%x 1ca0=%x 2440=%x 2444=%x be4=%x 249c=%x 243c=%d\n",*(undefined4 *)(glContext + 0x248c),*(undefined4 *)(glContext + 0x1ca4),*(undefined4 *)(glContext + 0x1ca0),*(undefined4 *)(glContext + 0x2440),*(undefined4 *)(glContext + 0x2444),glContext + 0x1be4,glContext + 0x249c,*(undefined4 *)(glContext + 0x243c),0);
++  }
+   modeBitsBIsZero = modeBitsB == 0;
+   a2 = modeBitsB;
+   ((int (*)())gldSaveRasterState)(glContext,savedState);
+@@ -3496,6 +3503,10 @@ int gldLeaveInternalDrawState(glContext, savedState)
+   int stateObject;
+   double staleFpArg1;
+   
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    /* diagnostic (tiger-opengl2-backport #27) */
++    printf_LDBLStub_1a337c("%s: 1b30=%x 1aa0=%x 1aa4=%x 1b9c=%x 1ba0=%x cur148c=%x cur1488=%x 1e5c=%x 1e70=%x dirty29=%x 38=%x 44=%x\n","LEAVE-before-restore",*(undefined4 *)(glContext + 0x1b30),*(undefined4 *)(glContext + 0x1aa0),*(undefined4 *)(glContext + 0x1aa4),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x148c),*(undefined4 *)(glContext + 0x1488),*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),(int)*(char *)(glContext + 0x29),*(undefined4 *)(glContext + 0x38),*(undefined4 *)(glContext + 0x44));
++  }
+   drawStateWords = *(undefined4 **)(glContext + 0x2440);
+   *(undefined4 *)(glContext + 0x1b74) = *savedState;
+   *(undefined4 *)(glContext + 0x1b84) = savedState[1];
+@@ -3530,6 +3541,10 @@ int gldLeaveInternalDrawState(glContext, savedState)
+   *(undefined4 *)(glContext + 0x1c8c) = savedState[0x1f];
+   *(undefined4 *)(glContext + 0x1c94) = savedState[0x20];
+   *(undefined4 *)(glContext + 0x1bc0) = savedState[0x21];
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    /* diagnostic (tiger-opengl2-backport #27) */
++    printf_LDBLStub_1a337c("%s: 1b30=%x 1aa0=%x 1aa4=%x 1b9c=%x 1ba0=%x cur148c=%x cur1488=%x 1e5c=%x 1e70=%x dirty29=%x 38=%x 44=%x\n","LEAVE-after-restore",*(undefined4 *)(glContext + 0x1b30),*(undefined4 *)(glContext + 0x1aa0),*(undefined4 *)(glContext + 0x1aa4),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x148c),*(undefined4 *)(glContext + 0x1488),*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),(int)*(char *)(glContext + 0x29),*(undefined4 *)(glContext + 0x38),*(undefined4 *)(glContext + 0x44));
++  }
+   hookFn = *(code **)(((unsigned char *)0x00001334) + glContext);
+   regValue = savedState[0x22];
+   *(undefined4 *)(glContext + 0x1bb0) = regValue;
+@@ -3556,6 +3571,12 @@ storeDrawStateWords:
+     drawStateWords[0x54b] = 0;
+   }
+   ((void (*)())gldRebindCurrentProgram)(glContext,retR4,staleArg5,staleArg6);
++  if (_getenv("GLD_RING_DUMP") != 0) {
++    int fpCur;
++    fpCur = *(int *)(glContext + 0x1488);
++    printf_LDBLStub_1a337c("LEAVE-words: 1af8=%x 1b9c=%x 1ba0=%x 248c=%x 2440=%x 2444=%x 1b3c=%x 1af4=%x 1b50=%x 1f2c=%x 1a60=%x 1b74=%x 1b84=%x 1aec=%x 1a4c=%x 1a50=%x 1a80=%x\n",*(undefined4 *)(glContext + 0x1af8),*(undefined4 *)(glContext + 0x1b9c),*(undefined4 *)(glContext + 0x1ba0),*(undefined4 *)(glContext + 0x248c),**(undefined4 **)(glContext + 0x2440),**(undefined4 **)(glContext + 0x2444),*(undefined4 *)(glContext + 0x1b3c),*(undefined4 *)(glContext + 0x1af4),*(undefined4 *)(glContext + 0x1b50),*(undefined4 *)(glContext + 0x1f2c),*(undefined4 *)(glContext + 0x1a60),*(undefined4 *)(glContext + 0x1b74),*(undefined4 *)(glContext + 0x1b84),*(undefined4 *)(glContext + 0x1aec),*(undefined4 *)(glContext + 0x1a4c),*(undefined4 *)(glContext + 0x1a50),*(undefined4 *)(glContext + 0x1a80));
++    printf_LDBLStub_1a337c("LEAVE-after-rebind: cur1488=%x flag=%x 37cc=%d 37d0=%d 37d8=%d 1e5c=%x 1e70=%x 23e0=%x 44=%x\n",fpCur,(fpCur != 0) ? (int)*(char *)fpCur : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37cc) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d0) : -1,(fpCur != 0) ? *(int *)(fpCur + 0x37d8) : -1,*(undefined4 *)(glContext + 0x1e5c),*(undefined4 *)(glContext + 0x1e70),*(undefined4 *)(glContext + 0x23e0),*(undefined4 *)(glContext + 0x44),0,0);
++  }
+   (**(code **)(((unsigned char *)0x00001330) + glContext))(glContext,0xc0100000);
+   *(uint *)(glContext + 0x1930) = *(uint *)(glContext + 0x1930) & 0x3fefffff;
+   packet = (undefined4 *)

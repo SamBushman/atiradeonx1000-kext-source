@@ -75,3 +75,11 @@ Code read (GLDriver corpus): `gld_clearBuffers` -> `gld_clearStreamBuffers` -> `
 `gldEnterInternalDrawState` / `gldLeaveInternalDrawState` (part_012.c 3248/3478): Enter forces `ctx+0x23e0 = 0` (fragment program variant selector), Leave restores it, zeroes the current program state's "emitted" words
 (`drawStateWords[0]`, `[0x4c0]` or `[7]`, `[0x54b]`) and calls `gldRebindCurrentProgram`. A state change sets `ctx+0x29` and re-validates everything; without one the draw uses the state prepared during the clear. Which per-program word
 the ADDRESS/ARL program leaves different is not established.
+
+## #27 root-cause trace (Dec 9) — NOT yet resolved
+Diagnostic patch: `Tools/diag/gld_ring_dump_27.patch` (GLD_RING_DUMP=1 env: dumps ring submits, Enter/Leave/PKT860 state, PRIMV). Apply with `git apply`, build with build_gld_image.sh.
+Data (dyn_black_probe scenario fail vs control, G5):
+- Failing draw (quad) goes through `gldPrimInlineQuads` (0x917/0x308c8 per-vertex attribute regs); control emits 0xc0303500 packets (different path, control draws a plain program first so ring structures are not directly comparable).
+- Clear's `gldEnterInternalDrawState` snapshots `ctx+0x248c` (VAP vtx size) and the CONTENTS of the current stream-control words (`*(ctx+0x2440)`, `*(ctx+0x2444)`), `gldLeaveInternalDrawState` restores them. After the dyn-index program Enter sees 248c=0/1ba0=0 (control: 248c=c); Leave restores 0 into ctx+0x248c and 1ba0 stale (3/4 vs 0).
+- At the post-clear draw the PKT860 state packet again carries 248c=c, 1ba0=4, 1b9c=3, so the state words are correct at draw time; failing draw still renders black. Remaining unknown: what in the failing draw's packet stream (stream-control re-emit skipped because ctx+0x2440 already == be4 block while hardware holds the clear's stream config?) differs. Unproven.
+- Not established: why draw does not re-emit VAP_PROG_STREAM_CNTL after Leave; no fix applied. Hypothesis to test next: Leave restores ctx+0x2440 pointer/contents without re-emitting hardware stream control (gldPrimInline* only re-emit when pointer != own block).
