@@ -215,8 +215,11 @@ void _glDepthRange_Exec(int glContext,double zNear,double zFar,double forwardedF
 storeClampedNear:
   *(double *)(glContext + 0x1b90) = clampedDepthOrUpperBound;
   doubleZero = DOUBLE_00108d60;
-  if ((zFar < DOUBLE_00108d60) || (clampedDepthOrUpperBound = DOUBLE_00108d68, DOUBLE_00108d68 < zFar)) {
-    zFar = clampedDepthOrUpperBound;
+  if (zFar < doubleZero) {
+    zFar = doubleZero;      /* #243: the stock clamps zFar < 0 to 0.0 (f0 still holds the 0.0 constant); the decompile's merged `||` assigned the clamped zNear instead */
+  }
+  else if (DOUBLE_00108d68 < zFar) {
+    zFar = DOUBLE_00108d68;
   }
   *(double *)(glContext + 0x1b98) = zFar;
   *(float *)(glContext + 0x1bb4) = (float)zFar;

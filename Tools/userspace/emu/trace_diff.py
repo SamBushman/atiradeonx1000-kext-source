@@ -38,6 +38,8 @@ SWATCH = tuple(int(x, 0) for x in os.environ['TD_SWATCH'].split(',')) if os.envi
 STOP = 0x70000000
 WILDCALL = os.environ.get('TD_WILDCALL') == '1'
 VCB_SMALL = int(os.environ.get('TD_VCBSMALL', '0'))
+VCBLOG = os.environ.get('TD_VCBLOG')
+VCB_MASK = int(os.environ['TD_VCBMASK'], 0) if os.environ.get('TD_VCBMASK') else None
 CALLOUT = 0x60000000
 RING = 0x58000000; RING_SIZE = 0x10000       # the stand-in for the kernel-mapped command ring: its contents are what the hardware is programmed by (packets: register offsets + values)
 IMGMAX = 0x400000            # both images are mapped below this; values in [0x1000, IMGMAX) are treated as image pointers by the normaliser, so the generator never makes such values
@@ -364,6 +366,7 @@ class Sim:
             rv3 = (h & 0x3f) if nm.lstrip('_') in ('sprintf', 'snprintf', 'vsprintf', 'vsnprintf', 'fprintf', 'printf', 'vfprintf', 'vprintf') else h & 0xffff
             if nm == 'vcb' and REPAIR_FETCH and kn < 64 and int.from_bytes(uc.mem_read(ARENA + ARENA_SIZE - 4 * (kn + 1), 4), 'big') == (0x5bcb0000 | kn): rv3 = ARENA + 0x1000 + ((h * 16) % (ARENA_SIZE - 0x3000))      # TD_REPAIR_FETCH=1: a marker word at the end of the arena (set by repair_step) makes this virtual call return a pointer to an arena object (a virtual method that returns a child / type object) instead of a small count
             if nm == 'vcb' and VCB_SMALL: rv3 = h % VCB_SMALL      # TD_VCBSMALL=N: virtual-method call-outs return 0..N-1 (N=2: boolean-like queries; #294 criterion 3 needs queries that return 1, a 16-bit hash value is almost never 1)
+            if nm == 'vcb' and VCB_MASK is not None: rv3 = (VCB_MASK >> kn) & 1      # TD_VCBMASK=M: the kn-th virtual query returns bit kn of M (the hash above is constant per call number, so TD_VCBSMALL=2 alone returned 0 for the first three queries in every trial: #294 criterion 3 coverage)
             if nm == 'vcb': self.vcbret.append((kn, rv3))
             if REAL_SPRINTF and nm.lstrip('_') in ('sprintf', 'snprintf', 'vsprintf', 'vsnprintf'):
                 try:
@@ -983,6 +986,10 @@ def eval_input(row, ia, da, sw, arena, sims, ctl, full=False):
     if SINGLE_FP.match(row['name']): da = [single_exact(v) for v in da]       # a float parameter never holds a non-single value in an ABI-conforming call: such inputs are out of contract (the corpus declares the params double; rebuilt rounds at call boundaries, stock does not)
     aA = ssA.run(row['stock'], ia, da, sw, arena); bA = srA.run(row['reb'], ia, da, sw, arena)
     v, det = compare(aA, bA, row['rc'])
+    if VCBLOG:      # TD_VCBLOG=file: per run, the stock's virtual-query returns, the number of non-vcb call-outs made after the first query, verdict and end states (#294 criterion 3 coverage count)
+        _ev = aA[1]; _first = next((i for i, e in enumerate(_ev) if e[0] == 'C' and e[1] == 'vcb'), None)
+        _after = 0 if _first is None else sum(1 for e in _ev[_first + 1:] if e[0] == 'C')
+        with open(VCBLOG, 'a') as _f: _f.write('%s\t%s\t%s/%s\t%s\t%d\t%d\n' % (row['name'], v, aA[0], bA[0], ''.join(str(x[1]) for x in ssA.vcbret), len(ssA.vcbret), _after))
     if v == 'IDENTICAL' and not full: return v, det, aA, bA
     aB = ssB.run(row['stock'], ia, da, sw, arena); bB = srB.run(row['reb'], ia, da, sw, arena)
     us = not same_run(aA, aB); ur = not same_run(bA, bB)
