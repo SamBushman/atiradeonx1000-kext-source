@@ -1,0 +1,89 @@
+GL_VERSION 2.1 ATI-1.4.19 | RENDERER ATI Radeon X1900 OpenGL Engine
+[plain-uniform-control]
+  active uniforms: 4
+    #0 'v' size 1 type 0x8b51 location 0
+    #1 'f[0]' size 2 type 0x1406 location 1
+    #2 'q' size 1 type 0x8b5b location 3
+    #3 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[struct-uniform-control-2]
+  active uniforms: 4
+    #0 'm.c0' size 1 type 0x8b51 location 0
+    #1 'm.c1' size 1 type 0x8b51 location 1
+    #2 'v' size 1 type 0x8b51 location 2
+    #3 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[struct-array-control]
+  active uniforms: 4
+    #0 'm[1].c1' size 1 type 0x8b51 location 0
+    #1 'm[0].c0' size 1 type 0x8b51 location 1
+    #2 'm[1].c0' size 1 type 0x8b51 location 2
+    #3 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[mat2x3-array]
+  active uniforms: 2
+    #0 'm[0]' size 2 type 0x8b65 location 1
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 1
+  RESULT mat2x3-array-set: pixel 213,43,191 expect 213,43,191 OK (glGetError 0x0000)
+[struct-uniform-control]
+  active uniforms: 3
+    #0 'm.c0' size 1 type 0x8b51 location 0
+    #1 'm.c1' size 1 type 0x8b51 location 1
+    #2 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  m = -1, m._bk3c0 = 0, m._bk3c1 = 1
+  RESULT struct-uniform-set: pixel 128,64,255 expect 128,64,255 OK (glGetError 0x0000)
+    attrib #0 'm' size 1 type 0x8b65 location 3
+    attrib #1 'gl_Vertex' size 1 type 0x8b52 location 0
+  glGetAttribLocation(m) = 3, active attributes 2 (0x8b65 = FLOAT_MAT2x3)
+  RESULT mat2x3-attrib-bound: pixel 255,128,64 expect 255,128,64 OK (glGetError 0x0000)
+    attrib #0 'm' size 1 type 0x8b65 location 1
+    attrib #1 'gl_Vertex' size 1 type 0x8b52 location 0
+  glGetAttribLocation(m) = 1, active attributes 2 (0x8b65 = FLOAT_MAT2x3)
+  RESULT mat2x3-attrib-auto: pixel 255,128,64 expect 255,128,64 OK (glGetError 0x0000)
+[mat2x3]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b65 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk2c1 = 1)
+  RESULT mat2x3-reported-type: OK (want 0x8b65, 2 active uniform(s))
+  RESULT mat2x3-set: pixel 43,213,255 expect 43,213,255 OK (glGetError 0x0000)
+  RESULT mat2x3-transpose: pixel 43,213,255 expect 43,213,255 OK (glGetError 0x0000)
+[mat3x2]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b67 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk3c1 = 1)
+  RESULT mat3x2-reported-type: OK (want 0x8b67, 2 active uniform(s))
+  RESULT mat3x2-set: pixel 43,170,255 expect 43,170,255 OK (glGetError 0x0000)
+  RESULT mat3x2-transpose: pixel 43,170,255 expect 43,170,255 OK (glGetError 0x0000)
+[mat2x4]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b66 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk2c1 = 1)
+  RESULT mat2x4-reported-type: OK (want 0x8b66, 2 active uniform(s))
+  RESULT mat2x4-set: pixel 32,191,223 expect 32,191,223 OK (glGetError 0x0000)
+  RESULT mat2x4-transpose: pixel 32,191,223 expect 32,191,223 OK (glGetError 0x0000)
+[mat4x2]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b69 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk4c1 = 1)
+  RESULT mat4x2-reported-type: OK (want 0x8b69, 2 active uniform(s))
+  RESULT mat4x2-set: pixel 32,128,255 expect 32,128,255 OK (glGetError 0x0000)
+  RESULT mat4x2-transpose: pixel 32,128,255 expect 32,128,255 OK (glGetError 0x0000)
+[mat3x4]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b68 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk3c1 = 1)
+  RESULT mat3x4-reported-type: OK (want 0x8b68, 2 active uniform(s))
+  RESULT mat3x4-set: pixel 21,128,234 expect 21,128,234 OK (glGetError 0x0000)
+  RESULT mat3x4-transpose: pixel 21,128,234 expect 21,128,234 OK (glGetError 0x0000)
+[mat4x3]
+  active uniforms: 2
+    #0 'm' size 1 type 0x8b6a location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  glGetUniformLocation(m) = 0  (m._bk4c1 = 1)
+  RESULT mat4x3-reported-type: OK (want 0x8b6a, 2 active uniform(s))
+  RESULT mat4x3-set: pixel 21,106,255 expect 21,106,255 OK (glGetError 0x0000)
+  RESULT mat4x3-transpose: pixel 21,106,255 expect 21,106,255 OK (glGetError 0x0000)
+DONE

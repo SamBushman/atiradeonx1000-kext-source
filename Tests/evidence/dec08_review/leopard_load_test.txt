@@ -1,0 +1,5 @@
+Leopard (10.5.9) X1900 binaries loaded on the Tiger 10.4.11 G5, Dec 8 2026 (~/rung3/leopard_load_test; one process per file, NSCreateObjectFileImageFromFile+NSLinkModule(RETURN_ON_ERROR|BINDNOW) for bundles, dlopen(RTLD_NOW) for dylibs; the kernel extension was not touched)
+leopard libGLProgrammability.dylib : dlopen FAILED  Symbol not found: _chmod$UNIX2003 (expected in /usr/lib/libSystem.B.dylib)
+leopard libGL.dylib                : dlopen LOADED
+leopard ATIRadeonX1000GLDriver.bundle : NSLinkModule FAILED  Symbol not found: _IOConnectCallMethod (expected in IOKit.framework)
+leopard GLEngine.bundle            : NSLinkModule FAILED  Symbol not found: _PPParserGetErrorString (expected in OpenGL.framework libGLProgrammability.dylib)

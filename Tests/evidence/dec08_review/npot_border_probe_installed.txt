@@ -1,0 +1,17 @@
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+clamp-to-border-nearest 128x64: centre/right/left/top/bottom class 4 2 2 2 2 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+clamp-to-border-nearest 100x60: centre/right/left/top/bottom class 4 2 2 2 2 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+  RESULT clamp-to-border-nearest: NPOT == POT OK
+clamp-to-border-linear 128x64: centre/right/left/top/bottom class 4 2 2 2 2 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+clamp-to-border-linear 100x60: centre/right/left/top/bottom class 4 2 2 2 2 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+  RESULT clamp-to-border-linear: NPOT == POT OK
+clamp-nearest 128x64: centre/right/left/top/bottom class 4 4 4 4 4 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+clamp-nearest 100x60: centre/right/left/top/bottom class 4 4 4 4 4 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+  RESULT clamp-nearest: NPOT == POT OK
+clamp-linear 128x64: centre/right/left/top/bottom class 4 6 6 6 6 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+clamp-linear 100x60: centre/right/left/top/bottom class 4 6 6 6 6 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+  RESULT clamp-linear: NPOT == POT OK
+clamp-to-edge-linear 128x64: centre/right/left/top/bottom class 4 4 4 4 4 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+clamp-to-edge-linear 100x60: centre/right/left/top/bottom class 4 4 4 4 4 (4 = red, 2 = blue, 0 = black)  glGetError 0x0000
+  RESULT clamp-to-edge-linear: NPOT == POT OK
+DONE fails=0 renderer-after=ATI Radeon X1900 OpenGL Engine

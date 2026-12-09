@@ -1,0 +1,38 @@
+# tiger-opengl2-backport: review of all open issues, Dec 8 2026 (after the final install)
+
+Stack under test: the installed Tiger HD system (swap.sh gl2: GLDriver 7f46a1e3, GA 82bb0231, VA 8d5b7636, libGL 6b3df3d6, libGLProgrammability fa829eab, GLEngine 73c166e8,
+stock kext 9c7a9fff). `glGetString`: GL_VERSION `2.1 ATI-1.4.19`, GLSL `1.20`, 88 extensions (`dec08_review/gl_extensions_installed.txt`).
+
+## #2 kext vs userspace: answer (b)
+Both changed. Tiger 516,088 / Leopard 628,056 byte PPC kext slices, 1,150 common symbols, 53 only Tiger, 205 only Leopard (symbol comparison of Dec 7, #2 comment); the userspace
+GLDriver/GLEngine/libGLProgrammability differ as well (#2 comments of Sep 13/14).
+
+## #3 capability matrix, final state (GL 2.0 / 2.1 / GLSL 1.20 against Tiger 10.4.11 X1900; "now" = installed stack)
+| item | Tiger stock | now | evidence |
+|---|---|---|---|
+| ARB shader objects, GLSL 1.10, core shader entry points | present | present | #7, GL suite |
+| `#version 120` | rejected | accepted (multi-version table) | #12, ogl2_glsl_dec07.md |
+| nested `#if/#ifdef` in skipped regions | bug | fixed | #10 |
+| `matN(matM)` | rejected | works | #13 |
+| implicit int -> float | rejected under 120 | works | #20 |
+| `invariant` / `centroid` | syntax error | works (also on non-square matrix varyings) | #21, ogl2_nonsquare_dec08.md |
+| `transpose`/`outerProduct`/`matrixCompMult` (square, non-square) | absent | works | #22, #15 |
+| array constructors, initialisers, `length()` | absent | works (initialiser forms; expression-position constructors not covered) | #20, ogl2_glsl_dec07.md |
+| non-square matrices (`matCxR`: operators, constructors, indexing, dynamic-index writes, uniforms/varyings/attributes, `glUniformMatrix2x3fv` family, glGetActiveUniform) | absent | works; no `gl_*` built-in non-square matrices; non-constant component index `m[i][j]=s` not covered | #15, #24 |
+| `gl_PointCoord` | unknown identifier | works | #14, ogl2_pointcoord_dec08.md |
+| MRT `ARB_draw_buffers` / `glDrawBuffers` | absent | works (4 targets after the `_glDrawBuffersARB_Exec` fix) | #8 |
+| NPOT `GL_TEXTURE_2D` (REPEAT, MIRRORED_REPEAT, mipmaps, CLAMP*, CLAMP_TO_BORDER) | rejected | works in hardware; MIRROR_CLAMP* modes (ATI_texture_mirror_once, not core) use the software fallback | #9, ogl2_npot_dec08.md, `dec08_review/npot_border_probe_installed.txt` |
+| sRGB textures (`EXT_texture_sRGB`, 0x8C40-4B) | absent | works | #16, ogl2_srgb_trace_dec08.md |
+| `GL_EXTENSIONS` advertisement | no NPOT/MRT/sRGB | advertised (caps words 0xffb7ffff.., idx 19/22/0x4f) | #19 |
+| `GL_VERSION` / `GL_SHADING_LANGUAGE_VERSION` | 1.5 / 1.10 | 2.1 / 1.20 | #17, #18, ogl2_version_strings_dec08.md |
+| dynamic array indexing | stock bugs (black next draw; last element via parameter) | unchanged stock defects | #23 |
+
+## #5 transplant of Leopard binaries: no-go (measured)
+`dec08_review/leopard_load_test.txt`: libGLProgrammability needs `_chmod$UNIX2003` (not in Tiger libSystem), GLDriver needs `_IOConnectCallMethod` (not in Tiger IOKit), GLEngine
+needs a Leopard-only libGLProgrammability symbol; only libGL loads. Together with #2 (b) the kernel interface also differs, so no Leopard binary can run on Tiger.
+
+## Defect found while checking the installed system (rebuilt dylibs unlinkable by Tiger's own ld)
+`gcc -framework OpenGL` on the installed stack failed: "libGL.dylib load command 7 unknown cmd field". ld64 adds LC_UUID and LC_SEGMENT_SPLIT_INFO (0x1e) to dylibs by default. Fix:
+`-Wl,-no_uuid -Wl,-macosx_version_min,10.4` for dylibs in `Tools/userspace/link_corpus.py`. Result: load commands equal the stock set (LC_SEGMENT x3, ID_DYLIB, SYMTAB, DYSYMTAB,
+LOAD_DYLIB); a program linked with the stock ld in a clean environment against the installed libGL runs and reports 2.1. Regression: GL suite npot46 (redirect) and npot47 (installed) = 84
+programs, 2 known non-zero exits, outputs equal to npot44/npot45 except pbo/vertexblend addresses; glsl_probe 227 results unchanged. Reinstalled (`swap.sh gl2`), no reboot needed.
