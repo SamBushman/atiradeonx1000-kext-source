@@ -1793,7 +1793,19 @@ unsigned char * gl2_dup(parseContext, node, line)
       (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
       return copy;
     }
-    return gl2_binaryOp(parseContext,op,left,right,line);
+    copy = gl2_binaryOp(parseContext,op,left,right,line);
+    if ((copy == (unsigned char *)0x0) && (left != (unsigned char *)0x0) && (right != (unsigned char *)0x0)) {
+      uint lt [10];
+      uint rt [10];
+      uint ot [10];
+      char why [200];
+      (**(code **)(*(uint *)left + 0x38))(lt,left);
+      (**(code **)(*(uint *)right + 0x38))(rt,right);
+      (**(code **)(*(uint *)node + 0x38))(ot,node);
+      _sprintf(why," internal: cloning an operator node failed (op %d, left type %x struct %x, right type %x struct %x, original %x, original left %x right %x)",op,lt[9],lt[2],rt[9],rt[2],ot[9],0,0);
+      gl2_matError(parseContext,(char *)line,why,"matrix");
+    }
+    return copy;
   }
   if (gl2_vtableHas(node,(int)TIntermUnary__compileNode)) {
     /* unary operator (-x, !x, a built-in function of one argument): same operator on a copy of the operand */
