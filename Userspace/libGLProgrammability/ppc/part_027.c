@@ -1886,7 +1886,7 @@ unsigned char * gl2_dup(parseContext, node, line)
     }
     return copy;
   }
-  if ((aggregate != (int *)0x0) && ((aggregate[0xc] == 0) || ((0x65 < aggregate[0xc]) && (aggregate[0xc] < 0x76)))) {
+  if ((aggregate != (int *)0x0) && ((aggregate[0xc] == 0) || (aggregate[0xc] == 1) || ((0x65 < aggregate[0xc]) && (aggregate[0xc] < 0x76)))) {
     count = gl2_seqCount(node);
     if (0 < count) {
       (**(code **)(*(uint *)node + 0x38))(t,node);
