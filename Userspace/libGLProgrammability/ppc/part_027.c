@@ -3200,7 +3200,7 @@ int gl2_bindMatrixAttrib(linker, request)
       Binding__SetActualSize(binding,1);
       Binding__SetDecSize(binding,1);
       Binding__SetBuiltIn(binding,*(int *)(symbol + 0x34));
-      InsertClientAttribBinding(linker,binding);
+      TGenericLinker__InsertClientAttribBinding(linker,binding);
     }
     return 1;
   }
