@@ -3373,7 +3373,9 @@ unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
     condition = gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,index,line),gl2_makeIntConst(parseContext,k,line),line);
     current = gl2_structField(parseContext,base,k,line);
     if ((newValue == (unsigned char *)0x0) || (condition == (unsigned char *)0x0) || (current == (unsigned char *)0x0)) {
-      gl2_matError(parseContext,(char *)line," cannot build the column assignment (the value does not fit a column of the matrix)","assign");
+      char why [160];
+      _sprintf(why," cannot build the column assignment (the value does not fit a column of the matrix; value %d condition %d column %d)",newValue != (unsigned char *)0x0,condition != (unsigned char *)0x0,current != (unsigned char *)0x0);
+      gl2_matError(parseContext,(char *)line,why,"assign");
       return (unsigned char *)0x0;
     }
     selection = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
