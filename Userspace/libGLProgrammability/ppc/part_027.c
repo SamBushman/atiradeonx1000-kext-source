@@ -1902,6 +1902,10 @@ unsigned char * gl2_dup(parseContext, node, line)
   {
     char why [200];
     int kindCode;
+    if ((aggregate != (int *)0x0) && (aggregate[0xc] == 0x25)) {
+      gl2_matError(parseContext,(char *)line," too many function calls inside non-square matrix operations in this shader (8 temporaries per type); assign intermediate results to variables","matrix");
+      return gl2_makeFloatConst(parseContext,0.0f,line);
+    }
     kindCode = 4000;
     if (aggregate != (int *)0x0) { kindCode = 1000 + aggregate[0xc]; }
     else if (gl2_vtableHas(node,(int)TIntermSelection__getAsSelectionNode)) { kindCode = 2000; }
@@ -3416,7 +3420,7 @@ unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
  * The lowering reads an operand several times (a tree node has one parent, so each read is a copy). A function call (or an already lowered
  * comma expression) found in an operand is therefore assigned to a global temporary first,   (_bkt_<type><n> = call, ... , result)
  * and the temporary is read instead. The temporaries are declared in the helper text the lexer injects (part_003.c). Each type has
- * GL2_TEMPSLOTS of them per compile; when they are used up the operand is copied (evaluated more than once) as before. */
+ * 8 of them per compile; when they are used up the operand is copied (evaluated more than once) as before. */
 static int gl2_tempUsed[18];
 
 void gl2_tempReset()
@@ -3546,7 +3550,7 @@ void gl2_hoist(parseContext, slot, prefix, count, line)
   op = aggregate[0xc];
   if ((op == 2) || (op == 0x25)) {
     kind = gl2_tempSlot(node);
-    if ((kind < 0) || (4 <= gl2_tempUsed[kind]) || (7 < *count)) {
+    if ((kind < 0) || (8 <= gl2_tempUsed[kind]) || (7 < *count)) {
       return;
     }
     n = gl2_tempUsed[kind];
