@@ -1875,7 +1875,16 @@ unsigned char * gl2_dup(parseContext, node, line)
       return copy;
     }
   }
-  gl2_matError(parseContext,(char *)line," this operand is too complex for a non-square matrix operation (not a variable, field, index, constructor, function call or unary expression); assign it to a variable first","matrix");
+  {
+    char why [200];
+    int kindCode;
+    kindCode = 4000;
+    if (aggregate != (int *)0x0) { kindCode = 1000 + aggregate[0xc]; }
+    else if (gl2_vtableHas(node,(int)TIntermSelection__getAsSelectionNode)) { kindCode = 2000; }
+    else if (gl2_vtableHas(node,(int)TIntermUnary__compileNode)) { kindCode = 3000 + *(int *)(node + 0x30); }
+    _sprintf(why," this operand is too complex for a non-square matrix operation (not a variable, field, index, constructor, function call or unary expression; kind %d); assign it to a variable first",kindCode);
+    gl2_matError(parseContext,(char *)line,why,"matrix");
+  }
   return gl2_makeFloatConst(parseContext,0.0f,line);
 }
 
