@@ -35,6 +35,7 @@ class UW:
 SWATCH = tuple(int(x, 0) for x in os.environ['TD_SWATCH'].split(',')) if os.environ.get('TD_SWATCH') else None
 STOP = 0x70000000
 WILDCALL = os.environ.get('TD_WILDCALL') == '1'
+VCB_SMALL = int(os.environ.get('TD_VCBSMALL', '0'))
 CALLOUT = 0x60000000
 RING = 0x58000000; RING_SIZE = 0x10000       # the stand-in for the kernel-mapped command ring: its contents are what the hardware is programmed by (packets: register offsets + values)
 IMGMAX = 0x400000            # both images are mapped below this; values in [0x1000, IMGMAX) are treated as image pointers by the normaliser, so the generator never makes such values
@@ -360,6 +361,7 @@ class Sim:
             h = zlib.crc32(('%s/%d' % (nm, kn)).encode())      # a deterministic return value keyed by the call-out's name and its own call number (the same in both images; not by the total number of call-outs: a stock that inlines a memcpy / strlen the rebuilt calls, or the reverse, would shift every later result and look like a behavioural difference, e.g. HashTable__find's hash vcb)
             rv3 = (h & 0x3f) if nm.lstrip('_') in ('sprintf', 'snprintf', 'vsprintf', 'vsnprintf', 'fprintf', 'printf', 'vfprintf', 'vprintf') else h & 0xffff
             if nm == 'vcb' and REPAIR_FETCH and kn < 64 and int.from_bytes(uc.mem_read(ARENA + ARENA_SIZE - 4 * (kn + 1), 4), 'big') == (0x5bcb0000 | kn): rv3 = ARENA + 0x1000 + ((h * 16) % (ARENA_SIZE - 0x3000))      # TD_REPAIR_FETCH=1: a marker word at the end of the arena (set by repair_step) makes this virtual call return a pointer to an arena object (a virtual method that returns a child / type object) instead of a small count
+            if nm == 'vcb' and VCB_SMALL: rv3 = h % VCB_SMALL      # TD_VCBSMALL=N: virtual-method call-outs return 0..N-1 (N=2: boolean-like queries; #294 criterion 3 needs queries that return 1, a 16-bit hash value is almost never 1)
             if nm == 'vcb': self.vcbret.append((kn, rv3))
             if REAL_SPRINTF and nm.lstrip('_') in ('sprintf', 'snprintf', 'vsprintf', 'vsnprintf'):
                 try:

@@ -6444,7 +6444,7 @@ int vsDisassembleVertexProgram(sinkArg, shaderState, optionsArg, sinkFn, argR7, 
 }
 
 /* psnReportError @ 0xd03b4 (152 bytes) */
-int psnReportError(severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5, fmtArg6)
+int psnReportError(severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5, fmtArg6, fmtArg7, fmtArg8, fmtArg9, fmtArg10, fmtArg11)
   undefined4 severity;
   undefined4 format;
   undefined4 fmtArg1;
@@ -6453,8 +6453,16 @@ int psnReportError(severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5
   undefined4 fmtArg4;
   undefined4 fmtArg5;
   undefined4 fmtArg6;
+  undefined4 fmtArg7;
+  undefined4 fmtArg8;
+  undefined4 fmtArg9;
+  undefined4 fmtArg10;
+  undefined4 fmtArg11;
 {
-  unsigned int ghidra_home[8] = { severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5, fmtArg6 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
+  /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots), FOLLOWED BY the five stack arguments at entry-sp + 0x38..0x48: the stock hands the vsprintf the address of the
+     first variable argument and the stack arguments continue the register home slots contiguously (#319: the array ended at r10, so a format consuming more than six variable
+     arguments - the pixel-shader dump's lookup_dxdy has eleven - read words behind it) */
+  unsigned int ghidra_home[13] = { severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5, fmtArg6, fmtArg7, fmtArg8, fmtArg9, fmtArg10, fmtArg11 };
   undefined1 lineBuffer [280];
   
   if (psnSinkCallbacks_001fa61c != (undefined4 *)0x0) {
@@ -6464,6 +6472,11 @@ int psnReportError(severity, format, fmtArg1, fmtArg2, fmtArg3, fmtArg4, fmtArg5
     (*(unsigned int *)((unsigned char *)ghidra_home + 20)) = fmtArg4;
     (*(unsigned int *)((unsigned char *)ghidra_home + 24)) = fmtArg5;
     (*(unsigned int *)((unsigned char *)ghidra_home + 28)) = fmtArg6;
+    (*(unsigned int *)((unsigned char *)ghidra_home + 32)) = fmtArg7;
+    (*(unsigned int *)((unsigned char *)ghidra_home + 36)) = fmtArg8;
+    (*(unsigned int *)((unsigned char *)ghidra_home + 40)) = fmtArg9;
+    (*(unsigned int *)((unsigned char *)ghidra_home + 44)) = fmtArg10;
+    (*(unsigned int *)((unsigned char *)ghidra_home + 48)) = fmtArg11;
     printf_LDBLStub_1a34d4(lineBuffer,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),fmtArg2,fmtArg3,fmtArg4,fmtArg5,fmtArg6);
     (*(code *)*psnSinkCallbacks_001fa61c)(psnSinkContext_001fa618,"",lineBuffer,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)));
   }
@@ -8645,7 +8658,7 @@ checkRsRecord2:
               argR8 = &semWaitText;
               argR9 = (char *)&semGrabText;
               ((int (*)())psnReportError)(0,"lookup(%s.%s, tex%02d)%s%s%s%s",registerTextPtr,srcSwizzleTextPtr,texUnit2,argR8,
-                           argR9,&aluWaitText);
+                           argR9,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               srcSwizzleTextZ = (char *)texUnit2;
@@ -8662,7 +8675,7 @@ checkRsRecord2:
               argR8 = &semWaitText;
               argR9 = (char *)&semGrabText;
               ((int (*)())psnReportError)(0,"lookup_proj(%s.%s, tex%02d)%s%s%s%s",registerTextPtr,srcSwizzleTextPtr,texUnit2,argR8,
-                           argR9,&aluWaitText);
+                           argR9,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               srcSwizzleTextZ = (char *)texUnit2;
@@ -8671,7 +8684,7 @@ checkRsRecord2:
               argR8 = &semWaitText;
               argR9 = (char *)&semGrabText;
               ((int (*)())psnReportError)(0,"lookup_lodbias(%s.%s, tex%02d)%s%s%s%s",registerTextPtr,srcSwizzleTextPtr,texUnit2,
-                           argR8,argR9,&aluWaitText);
+                           argR8,argR9,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               srcSwizzleTextZ = (char *)texUnit2;
@@ -8680,7 +8693,7 @@ checkRsRecord2:
               argR8 = &semWaitText;
               argR9 = (char *)&semGrabText;
               ((int (*)())psnReportError)(0,"lookup_lod(%s.%s, tex%02d)%s%s%s%s",registerTextPtr,srcSwizzleTextPtr,texUnit2,argR8,
-                           argR9,&aluWaitText);
+                           argR9,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               srcSwizzleTextZ = (char *)texUnit2;
@@ -8726,7 +8739,7 @@ checkRsRecord2:
               argR9 = (char *)(uint)*(ushort *)((int)instructionRecord2 + 0x12);
               staleStackArg_fffffd2c = &semWaitText;
               ((int (*)())psnReportError)(0,"lookup_dxdy(%s.%s, r%02d.%s, r%02d.%s,  tex%02d)%s%s%s%s",registerTextPtr,
-                           srcSwizzleTextPtr,srcSwizzleTextZ,argR8,argR9,operandText0);
+                           srcSwizzleTextPtr,srcSwizzleTextZ,argR8,argR9,operandText0,texUnit2,&semWaitText,&semGrabText,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               break;
@@ -8734,7 +8747,7 @@ checkRsRecord2:
               argR8 = &semWaitText;
               argR9 = (char *)&semGrabText;
               ((int (*)())psnReportError)(0,"lookup_uncached(%s.%s, tex%02d)%s%s%s%s",registerTextPtr,srcSwizzleTextPtr,texUnit2,
-                           argR8,argR9,&aluWaitText);
+                           argR8,argR9,&aluWaitText,&ignUncText);
               neutralLineArg0 = registerTextPtr;
               argR6 = (char *)srcSwizzleTextPtr;
               srcSwizzleTextZ = (char *)texUnit2;

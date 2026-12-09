@@ -6,7 +6,7 @@
 #   (plus ~/rung3/us_<sha>/sbs/{libGL,libGLProgrammability}.dylib under a different install name, for the side-by-side tests)
 #   ~/rung3/us_<sha>/libgl/libGL.dylib   ~/rung3/us_<sha>/glprog/libGLProgrammability.dylib   ~/rung3/us_<sha>/ga/ATIRadeonX1000GA.plugin   ~/rung3/us_<sha>/va/ATIRadeonX1000VADriver
 # Exit 0 only if every image linked. Inputs: stock binaries in $TIGER (~/Documents/ATI-X1900-Decomp/tiger-hd-pull), Ghidra data dumps in $LINK (work-bugwf/link), OpenGL headers in $GLH (default: fetched from the host).
-H=${1:-G5}; EV=${2:-$HOME/g5logs/us_images}; SHA=$(git rev-parse --short HEAD) || exit 2
+H=${1:-G5}; EV=${2:-$HOME/g5logs/us_images}; SHA=${IMAGE_TAG:-$(git rev-parse --short HEAD)} || exit 2
 TIGER=${TIGER:-$HOME/Documents/ATI-X1900-Decomp/tiger-hd-pull}; LINK=${LINK:-$HOME/Documents/ATI-X1900-Decomp/work-bugwf/link}
 GLH=${GLH:-$EV/glhdr}
 mkdir -p "$EV" "$GLH"

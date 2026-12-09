@@ -4,7 +4,7 @@
 # Steps: link_corpus.py (dev) -> fix_link_tree.py (renamed `L...` names are file-local assembler labels on Mach-O) -> ship -> build.sh on the host with ld64 first
 # in PATH and -B (the stock ld mis-links this size). Result on the host: ~/rung3/gld_<sha>/gld_link/ATIRadeonX1000GLDriver_renamed (install name = stock's).
 # Needs the stock binary and the Ghidra data dump (paths below); exit 0 only if the host link produced the image.
-H=${1:-G5}; EV=${2:-$HOME/g5logs/gld_image}; SHA=$(git rev-parse --short HEAD) || exit 2
+H=${1:-G5}; EV=${2:-$HOME/g5logs/gld_image}; SHA=${IMAGE_TAG:-$(git rev-parse --short HEAD)} || exit 2
 # optimisation level of the image: -O2 -mtune=970 by default (stock's own code has the -mtune=970 nop padding; issue #209: -O0 was 20-39% slower than stock in UT2004/Doom 3,
 # -O1 left state-change paths 5-9% slower). LINK_OPT=-O1 / -O0 give the older images; the GL suite is byte-identical to stock at -O1 and -O2 -mtune=970.
 export LINK_OPT=${LINK_OPT:--O2 -mtune=970}
