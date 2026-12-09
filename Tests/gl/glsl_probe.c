@@ -148,6 +148,14 @@ static void runtests(void) {
     render("q23-i-sum-vars", VS_PASS, "float g[3];\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; int k0 = int(gl_Color.r * 0.0); int k1 = k0 + 1; int k2 = k0 + 2; gl_FragColor = vec4(g[k0] + g[k1] + g[k2], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
     render("q23-j-two", VS_PASS, "float g[3];\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; int k0 = int(gl_Color.r * 0.0); int k1 = k0 + 1; int k2 = k0 + 2; gl_FragColor = vec4(g[k0], g[k2], 0.0, 1.0); }\n", 64, 191, 0, 0);
     render("q23-k-generic-param", VS_PASS, "#version 110\nfloat h(int i){ return float(i) * 0.25 + 0.25; }\nvoid main(){ gl_FragColor = vec4(h(0), h(1), h(2), 1.0); }\n", 64, 128, 191, 0);
+    render("q23-k1-single", VS_PASS, "float h(int i){ return float(i) * 0.25 + 0.25; }\nvoid main(){ gl_FragColor = vec4(h(1), 0.0, 0.0, 1.0); }\n", 128, 0, 0, 0);
+    render("q23-p1-optoff", VS_PASS, "#pragma optimize(off)\nfloat h(float x){ return x * 0.25 + 0.25; }\nvoid main(){ gl_FragColor = vec4(h(0.0), h(1.0), h(2.0), 1.0); }\n", 64, 128, 191, 0);
+    render("q23-p2-opton", VS_PASS, "#pragma optimize(on)\nfloat h(float x){ return x * 0.25 + 0.25; }\nvoid main(){ gl_FragColor = vec4(h(0.0), h(1.0), h(2.0), 1.0); }\n", 64, 128, 191, 0);
+    render("q23-p3-sum", VS_PASS, "float h(float x){ return x * 0.25; }\nvoid main(){ gl_FragColor = vec4(h(1.0) + h(2.0), 0.0, 0.0, 1.0); }\n", 191, 0, 0, 0);
+    render("q23-p4-twice-sep-vec", VS_PASS, "float h(float x){ return x * 0.25; }\nvoid main(){ vec2 v = vec2(h(1.0), h(2.0)); gl_FragColor = vec4(v, 0.0, 1.0); }\n", 64, 128, 0, 0);
+    render("q23-k2-seq", VS_PASS, "float h(int i){ return float(i) * 0.25 + 0.25; }\nvoid main(){ float a = h(0); float b = h(1); float c = h(2); gl_FragColor = vec4(a, b, c, 1.0); }\n", 64, 128, 191, 0);
+    render("q23-k3-float-param", VS_PASS, "float h(float x){ return x * 0.25 + 0.25; }\nvoid main(){ gl_FragColor = vec4(h(0.0), h(1.0), h(2.0), 1.0); }\n", 64, 128, 191, 0);
+    render("q23-k4-int-mul", VS_PASS, "float h(int i){ return float(i) * 0.25; }\nvoid main(){ gl_FragColor = vec4(h(1), h(2), h(3), 1.0); }\n", 64, 128, 191, 0);
     render("q23-l-array-local-fn", VS_PASS, "float f(int i){ float l[3]; l[0] = 0.25; l[1] = 0.5; l[2] = 0.75; return l[i]; }\nvoid main(){ gl_FragColor = vec4(f(0), f(1), f(2), 1.0); }\n", 64, 128, 191, 0);
     render("q23-m-arr-fnparam-float", VS_PASS, "float g[3];\nfloat f(float x){ return g[int(x)]; }\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; gl_FragColor = vec4(f(0.0), f(1.0), f(2.0), 1.0); }\n", 64, 128, 191, 0);
     render("q23-n-two-calls", VS_PASS, "float g[3];\nfloat f(int i){ return g[i]; }\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; gl_FragColor = vec4(f(0), f(2), 0.0, 1.0); }\n", 64, 191, 0, 0);

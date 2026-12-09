@@ -36,3 +36,14 @@ needs a Leopard-only libGLProgrammability symbol; only libGL loads. Together wit
 `-Wl,-no_uuid -Wl,-macosx_version_min,10.4` for dylibs in `Tools/userspace/link_corpus.py`. Result: load commands equal the stock set (LC_SEGMENT x3, ID_DYLIB, SYMTAB, DYSYMTAB,
 LOAD_DYLIB); a program linked with the stock ld in a clean environment against the installed libGL runs and reports 2.1. Regression: GL suite npot46 (redirect) and npot47 (installed) = 84
 programs, 2 known non-zero exits, outputs equal to npot44/npot45 except pbo/vertexblend addresses; glsl_probe 227 results unchanged. Reinstalled (`swap.sh gl2`), no reboot needed.
+
+## #23 (dynamic array indexing), Dec 8 late: defect 2 fixed, defect 1 open
+* Defect 2 ("array indexed by a function parameter returns the last element") is not about arrays: `float h(int i){...}` called three times in ONE expression (`vec4(h(0), h(1), h(2), 1.0)`)
+  returns the last call's value for all three (`q23-k-generic-param`, `q23-l`, `q23-m`, `q23-n` probes; separate statements are correct). Cause in libGLProgrammability
+  (`TIntermAggregate::compileNode`, call case): the caller gets the callee's one named return-value operand (`TPPStreamCompiler::newReturnValue`), shared by every call of the function.
+* Fix (part_011.c): copy it into a fresh temporary (`newTemporary` + `assignOperands`) right after the call. Array cases now pass on the installed system: `ctl-global-arr-fn-110`, `ctl-local-arr-fn-110`,
+  `arr-const-global-120`, `q23-l/m/n` (64,128,191). Full glsl_probe (249 results): no other row changed except those; GL suite `npot48` identical to `npot46`. Installed (libGLProgrammability f780af6e).
+* Not fixed: non-array functions with a parameter, called more than once in one expression, still return wrong values (`q23-k3/k4`, `q23-p1..p4`: the results shift by one call, not "last for all": the parameter
+  slot is shared too). `#pragma optimize(off)` does not change it. Not established whether the front end (parameter copy-in) or the driver's scheduler/inliner is responsible.
+* Defect 1 ("first draw after a dynamically indexed program is black") unchanged (`ctl-after-dyn-110`, `warmup-after-dyn-index`); it now also lands on `ctl-global-arr-direct-110` in the full probe order because the
+  preceding `ctl-global-arr-fn` programs really use relative addressing now. The GLDriver scheduler has address-register handling (`Scheduler__tryReuseAddressRegister`, `splitAddressRegisterUses`); not traced.
