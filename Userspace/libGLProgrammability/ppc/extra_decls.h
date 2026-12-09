@@ -344,3 +344,6 @@ extern int gl2_reportedAttribCount();
 extern unsigned char *gl2_reportedAttribAt();
 extern void gl2_attribColumnName();
 extern int gl2_bindMatrixAttrib();
+extern void gl2_put();
+extern int gl2_isSpace();
+extern int gl2_isQualifier();
