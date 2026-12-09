@@ -4247,7 +4247,14 @@ int _ShCompile(handle, str, numStrings, optLevel, debugOptions)
       success = 0;
     }
   }
-  parseResult = PaParseStrings(str,(int *)0x0,numStrings,0,(unsigned char *)&parseContextIntermediate);
+  {
+    /* OpenGL 2 backport (#15): non-square matrix varyings/attributes are rewritten into per-column varyings/attributes before parsing */
+    char ** gl2Owned;
+    char ** gl2Strings;
+    gl2Strings = gl2_prepassStrings(str,numStrings,language,&gl2Owned);
+    parseResult = PaParseStrings(gl2Strings,(int *)0x0,numStrings,0,(unsigned char *)&parseContextIntermediate);
+    gl2_prepassFree(gl2Owned,numStrings);
+  }
   infoSinkRef = infoSink;
   if (parseResult != 0) {
     success = 0;

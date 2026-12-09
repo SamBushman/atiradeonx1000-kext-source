@@ -2695,3 +2695,345 @@ int gl2_isUniformChain(node)
   }
   return 0;
 }
+
+/* ===== OpenGL 2.1 backport (#15): non-square matrix varyings and attributes =====
+ * A structure can not be a varying or an attribute, so a #version 120 shader declaring `varying mat2x3 m;` / `attribute mat3x4 m;` is rewritten
+ * before it is parsed (_ShCompile calls gl2_prepassStrings):
+ *     varying mat2x3 m;      ->   mat2x3 m;  varying vec3 _bkv_m_0;  varying vec3 _bkv_m_1;      (attribute: _bka_m_<j>)
+ *     void main() {...}      ->   void _bk_main() {...}   and, appended:   void main(){ <copy in> _bk_main(); <copy out> }
+ * The matrix stays an ordinary global of the lowered structure type; the vertex shader copies it into the column varyings after the user's main
+ * (and the attribute columns into it before), the fragment shader copies the column varyings into it before. Line numbers do not move (the
+ * replacement keeps the newlines of the declaration; the wrapper is appended at the end). Shaders without such a declaration are not touched. */
+int gl2_isIdentChar(c)
+  int c;
+{
+  return ((c >= 'a') && (c <= 'z')) || ((c >= 'A') && (c <= 'Z')) || ((c >= '0') && (c <= '9')) || (c == '_');
+}
+
+/* Non-square matrix type spelled at p ("mat2x3"): 1 and its columns/rows, else 0. */
+int gl2_nonSquareAt(p, cols, rows)
+  char * p;
+  int * cols;
+  int * rows;
+{
+  if ((p[0] == 'm') && (p[1] == 'a') && (p[2] == 't') && (p[3] >= '2') && (p[3] <= '4') && (p[4] == 'x') && (p[5] >= '2') && (p[5] <= '4') &&
+      (p[3] != p[5]) && !gl2_isIdentChar(p[6])) {
+    *cols = p[3] - '0';
+    *rows = p[5] - '0';
+    return 1;
+  }
+  return 0;
+}
+
+/* Rewrites one source string; declarations found are appended to the tables. Returns the new string (malloc) or the input when unchanged. */
+char * gl2_prepassOne(src, language, names, colsTab, rowsTab, kindTab, count, mainRenamed)
+  char * src;
+  int language;
+  char * names;       /* 16 names of 64 bytes */
+  int * colsTab;
+  int * rowsTab;
+  int * kindTab;      /* 0 varying, 1 attribute */
+  int * count;
+  int * mainRenamed;
+{
+  int length;
+  int p;
+  int o;
+  int depth;
+  int lineStart;
+  int changed;
+  int c;
+  char * out;
+  char prev [16];
+  
+  length = _strlen(src);
+  out = (char *)_malloc(length * 8 + 2048);
+  if (out == (char *)0x0) {
+    return src;
+  }
+  p = 0;
+  o = 0;
+  depth = 0;
+  lineStart = 1;
+  changed = 0;
+  prev[0] = 0;
+  while (p < length) {
+    c = src[p];
+    if ((c == '/') && (src[p + 1] == '/')) {
+      while ((p < length) && (src[p] != '\n')) { out[o++] = src[p++]; }
+      continue;
+    }
+    if ((c == '/') && (src[p + 1] == '*')) {
+      out[o++] = src[p++];
+      out[o++] = src[p++];
+      while ((p < length) && !((src[p] == '*') && (src[p + 1] == '/'))) { out[o++] = src[p++]; }
+      if (p < length) { out[o++] = src[p++]; out[o++] = src[p++]; }
+      continue;
+    }
+    if ((c == '#') && lineStart) {
+      while (p < length) {
+        if ((src[p] == '\\') && (src[p + 1] == '\n')) { out[o++] = src[p++]; }
+        else if (src[p] == '\n') { break; }
+        out[o++] = src[p++];
+      }
+      continue;
+    }
+    if (c == '\n') { lineStart = 1; }
+    else if ((c != ' ') && (c != '\t') && (c != '\r')) { lineStart = 0; }
+    if (!gl2_isIdentChar(c) || ((c >= '0') && (c <= '9'))) {
+      if (c == '{') { depth = depth + 1; }
+      if (c == '}') { depth = depth - 1; }
+      if ((c != ' ') && (c != '\t') && (c != '\r') && (c != '\n')) { prev[0] = 0; }
+      out[o++] = src[p++];
+      continue;
+    }
+    {   /* identifier */
+      int start;
+      int n;
+      start = p;
+      while ((p < length) && gl2_isIdentChar(src[p])) { p = p + 1; }
+      n = p - start;
+      if (((n == 7) && (_memcmp(src + start,"varying",7) == 0)) || ((n == 9) && (_memcmp(src + start,"attribute",9) == 0))) {
+        int kind;
+        int q;
+        int cols;
+        int rows;
+        int ndecl;
+        int ok;
+        int j;
+        int lines;
+        int first;
+        kind = (n == 9) ? 1 : 0;
+        q = p;
+        ok = 0;
+        ndecl = 0;
+        cols = 0;
+        rows = 0;
+        while ((src[q] == ' ') || (src[q] == '\t') || (src[q] == '\n') || (src[q] == '\r')) { q = q + 1; }
+        /* an optional precision qualifier */
+        if (((_memcmp(src + q,"lowp",4) == 0) || (_memcmp(src + q,"highp",5) == 0) || (_memcmp(src + q,"mediump",7) == 0)) && !gl2_isIdentChar(src[q + ((src[q] == 'l') ? 4 : (src[q] == 'h' ? 5 : 7))])) {
+          q = q + ((src[q] == 'l') ? 4 : (src[q] == 'h' ? 5 : 7));
+          while ((src[q] == ' ') || (src[q] == '\t') || (src[q] == '\n') || (src[q] == '\r')) { q = q + 1; }
+        }
+        if (gl2_nonSquareAt(src + q,&cols,&rows) && ((kind == 0) || (language == 0)) && (*count < 16) && (_memcmp(prev,"invariant",10) != 0) && (_memcmp(prev,"centroid",9) != 0)) {
+          int nameStart[4];
+          int nameLen[4];
+          q = q + 6;
+          ok = 1;
+          for (;;) {
+            while ((src[q] == ' ') || (src[q] == '\t') || (src[q] == '\n') || (src[q] == '\r')) { q = q + 1; }
+            if (!gl2_isIdentChar(src[q]) || ((src[q] >= '0') && (src[q] <= '9')) || (ndecl >= 4) || (*count + ndecl >= 16)) { ok = 0; break; }
+            nameStart[ndecl] = q;
+            while (gl2_isIdentChar(src[q])) { q = q + 1; }
+            nameLen[ndecl] = q - nameStart[ndecl];
+            if (nameLen[ndecl] > 40) { ok = 0; break; }
+            ndecl = ndecl + 1;
+            while ((src[q] == ' ') || (src[q] == '\t') || (src[q] == '\n') || (src[q] == '\r')) { q = q + 1; }
+            if (src[q] == ',') { q = q + 1; continue; }
+            if (src[q] == ';') { q = q + 1; break; }
+            ok = 0;
+            break;
+          }
+          if (ok) {
+            lines = 0;
+            for (j = p; j < q; j = j + 1) { if (src[j] == '\n') { lines = lines + 1; } }
+            for (first = 0; first < ndecl; first = first + 1) {
+              char * nm;
+              int col;
+              nm = names + (*count) * 64;
+              _memcpy(nm,src + nameStart[first],nameLen[first]);
+              nm[nameLen[first]] = 0;
+              colsTab[*count] = cols;
+              rowsTab[*count] = rows;
+              kindTab[*count] = kind;
+              *count = *count + 1;
+              /* mat2x3 m; varying vec3 _bkv_m_0; ... */
+              out[o++] = 'm'; out[o++] = 'a'; out[o++] = 't'; out[o++] = (char)('0' + cols); out[o++] = 'x'; out[o++] = (char)('0' + rows); out[o++] = ' ';
+              _memcpy(out + o,nm,nameLen[first]); o = o + nameLen[first];
+              out[o++] = ';';
+              for (col = 0; col < cols; col = col + 1) {
+                const char * word;
+                word = kind ? " attribute vec" : " varying vec";
+                _memcpy(out + o,word,_strlen(word)); o = o + _strlen(word);
+                out[o++] = (char)('0' + rows);
+                out[o++] = ' '; out[o++] = '_'; out[o++] = 'b'; out[o++] = 'k'; out[o++] = kind ? 'a' : 'v'; out[o++] = '_';
+                _memcpy(out + o,nm,nameLen[first]); o = o + nameLen[first];
+                out[o++] = '_'; out[o++] = (char)('0' + col); out[o++] = ';';
+              }
+              out[o++] = ' ';
+            }
+            for (j = 0; j < lines; j = j + 1) { out[o++] = '\n'; }
+            p = q;
+            changed = 1;
+            prev[0] = 0;
+            continue;
+          }
+        }
+      }
+      /* main: `void main (`, outside any block */
+      if ((n == 4) && (_memcmp(src + start,"main",4) == 0) && (depth == 0) && (_memcmp(prev,"void",5) == 0)) {
+        int q2;
+        q2 = p;
+        while ((src[q2] == ' ') || (src[q2] == '\t') || (src[q2] == '\n') || (src[q2] == '\r')) { q2 = q2 + 1; }
+        if (src[q2] == '(') {
+          _memcpy(out + o,"_bk_main",8);
+          o = o + 8;
+          *mainRenamed = 1;
+          changed = 1;
+          prev[0] = 0;
+          continue;
+        }
+      }
+      _memcpy(out + o,src + start,n);
+      o = o + n;
+      if (n < 15) {
+        _memcpy(prev,src + start,n);
+        prev[n] = 0;
+      }
+      else {
+        prev[0] = 0;
+      }
+    }
+  }
+  out[o] = 0;
+  if (!changed) {
+    _free(out);
+    return src;
+  }
+  return out;
+}
+
+/* The source strings to compile: the originals, or (when a #version 120 shader declares a non-square matrix varying/attribute) rewritten copies.
+ * *owned receives the array to pass to gl2_prepassFree afterwards (0 when nothing was rewritten). */
+char ** gl2_prepassStrings(str, numStrings, language, owned)
+  char ** str;
+  int numStrings;
+  int language;
+  char *** owned;
+{
+  int i;
+  int found;
+  char ** copy;
+  char names [16 * 64];
+  int colsTab [16];
+  int rowsTab [16];
+  int kindTab [16];
+  int count;
+  int mainRenamed;
+  int j;
+  
+  *owned = (char **)0x0;
+  found = 0;
+  for (i = 0; (i < numStrings) && !found; i = i + 1) {
+    char * s;
+    s = str[i];
+    if (s == (char *)0x0) { continue; }
+    for (j = 0; s[j] != 0; j = j + 1) {
+      if ((s[j] == '#') && (_memcmp(s + j,"#version",8) == 0)) {
+        int q;
+        q = j + 8;
+        while ((s[q] == ' ') || (s[q] == '\t')) { q = q + 1; }
+        if ((s[q] == '1') && (s[q + 1] == '2') && (s[q + 2] == '0')) { found = 1; }
+        break;
+      }
+    }
+  }
+  if (!found) {
+    return str;
+  }
+  copy = (char **)_malloc(numStrings * 2 * sizeof(char *));
+  if (copy == (char **)0x0) {
+    return str;
+  }
+  count = 0;
+  mainRenamed = 0;
+  found = 0;
+  for (i = 0; i < numStrings; i = i + 1) {
+    copy[numStrings + i] = str[i];
+    copy[i] = (str[i] != (char *)0x0) ? gl2_prepassOne(str[i],language,names,colsTab,rowsTab,kindTab,&count,&mainRenamed) : str[i];
+    if (copy[i] != str[i]) { found = 1; }
+  }
+  if ((count == 0) || !mainRenamed) {
+    /* nothing to lower, or no main to wrap: leave the shader as written (the compiler reports whatever is wrong) */
+    for (i = 0; i < numStrings; i = i + 1) { if (copy[i] != str[i]) { _free(copy[i]); } }
+    _free(copy);
+    return str;
+  }
+  {   /* append the wrapper main to the last string */
+    char * last;
+    char * wrapped;
+    int base;
+    int o;
+    int d;
+    int col;
+    last = copy[numStrings - 1];
+    base = _strlen(last);
+    wrapped = (char *)_malloc(base + count * 4 * 200 + 256);
+    if (wrapped == (char *)0x0) {
+      for (i = 0; i < numStrings; i = i + 1) { if (copy[i] != str[i]) { _free(copy[i]); } }
+      _free(copy);
+      return str;
+    }
+    _memcpy(wrapped,last,base);
+    o = base;
+    wrapped[o++] = '\n';
+    _memcpy(wrapped + o,"void main(){ ",13);
+    o = o + 13;
+    for (d = 0; d < count; d = d + 1) {   /* copy in: attribute columns (vertex), varying columns (fragment) */
+      int nameLen;
+      nameLen = _strlen(names + d * 64);
+      if (((language == 0) && (kindTab[d] == 1)) || ((language != 0) && (kindTab[d] == 0))) {
+        for (col = 0; col < colsTab[d]; col = col + 1) {
+          _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
+          wrapped[o++] = '.'; wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = (char)('0' + colsTab[d]); wrapped[o++] = 'c'; wrapped[o++] = (char)('0' + col);
+          wrapped[o++] = '=';
+          wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = kindTab[d] ? 'a' : 'v'; wrapped[o++] = '_';
+          _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
+          wrapped[o++] = '_'; wrapped[o++] = (char)('0' + col); wrapped[o++] = ';';
+        }
+      }
+    }
+    _memcpy(wrapped + o," _bk_main(); ",13);
+    o = o + 13;
+    for (d = 0; d < count; d = d + 1) {   /* copy out: varying columns (vertex) */
+      int nameLen;
+      nameLen = _strlen(names + d * 64);
+      if ((language == 0) && (kindTab[d] == 0)) {
+        for (col = 0; col < colsTab[d]; col = col + 1) {
+          wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = 'v'; wrapped[o++] = '_';
+          _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
+          wrapped[o++] = '_'; wrapped[o++] = (char)('0' + col); wrapped[o++] = '=';
+          _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
+          wrapped[o++] = '.'; wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = (char)('0' + colsTab[d]); wrapped[o++] = 'c'; wrapped[o++] = (char)('0' + col);
+          wrapped[o++] = ';';
+        }
+      }
+    }
+    wrapped[o++] = '}';
+    wrapped[o++] = '\n';
+    wrapped[o] = 0;
+    if (copy[numStrings - 1] != str[numStrings - 1]) {
+      _free(copy[numStrings - 1]);
+    }
+    copy[numStrings - 1] = wrapped;
+  }
+  *owned = copy;
+  return copy;
+}
+
+void gl2_prepassFree(copy, numStrings)
+  char ** copy;
+  int numStrings;
+{
+  int i;
+  
+  if (copy == (char **)0x0) {
+    return;
+  }
+  for (i = 0; i < numStrings; i = i + 1) {
+    if (copy[i] != copy[numStrings + i]) {
+      _free(copy[i]);
+    }
+  }
+  _free(copy);
+}

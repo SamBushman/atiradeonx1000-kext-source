@@ -333,3 +333,8 @@ extern unsigned int gl2_matrixGLType();
 extern int gl2_isUniformChain();
 extern int gl2_splitColumn();
 extern int gl2_matrixReportedSize();
+extern int gl2_isIdentChar();
+extern int gl2_nonSquareAt();
+extern char *gl2_prepassOne();
+extern char **gl2_prepassStrings();
+extern void gl2_prepassFree();
