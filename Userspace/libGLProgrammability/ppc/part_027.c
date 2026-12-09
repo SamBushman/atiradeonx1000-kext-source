@@ -1620,3 +1620,639 @@ unsigned char * gl2_arrayLength(parseContext, baseEntry, fieldEntry)
   TParseContext__recover(parseContext);
   return gl2_makeIntConst(parseContext,1,*(uint *)fieldEntry);
 }
+
+/* ===== OpenGL 2.x backport (tiger-opengl2-backport #15): GLSL 1.20 non-square matrices =====
+ * matCxR (C columns, R rows) is the injected structure _bk_matCxR { vecR c0, c1, ... } (lexer rename and injection: part_003.c _yylex_CPP).
+ * The structure type, its assignment, equality, parameters, returns and arrays come from the ordinary structure support; the functions below lower
+ * the matrix-specific syntax to vector operations on its columns: m[i], matCxR(...), and + - * / between matrices, vectors and scalars.
+ * Matrix kinds used below: 1 = float scalar, 2 = float vector (a = size), 3 = built-in square matrix (a = b = size), 4 = _bk_mat structure (a = C, b = R). */
+int gl2_classify(node, aOut, bOut)
+  unsigned char * node;
+  int * aOut;
+  int * bOut;
+{
+  uint t [10];
+  uint basic;
+  uint size;
+  char * name;
+  
+  if (node == (unsigned char *)0x0) {
+    return 0;
+  }
+  (**(code **)(*(uint *)node + 0x38))(t,node);
+  if ((t[9] & 0x200) != 0) {
+    return 0;
+  }
+  basic = t[9] >> 0x13 & 0x3f;
+  size = t[9] >> 0xb & 0xff;
+  if (basic == 0xe) {
+    if (t[4] == 0) {
+      return 0;
+    }
+    name = *(char **)(t[4] + 4);
+    if ((name[0] == '_') && (name[1] == 'b') && (name[2] == 'k') && (name[3] == '_') && (name[4] == 'm') && (name[5] == 'a') && (name[6] == 't') &&
+        (name[7] >= '2') && (name[7] <= '4') && (name[8] == 'x') && (name[9] >= '2') && (name[9] <= '4') && (name[10] == '\0')) {
+      *aOut = name[7] - '0';
+      *bOut = name[9] - '0';
+      return 4;
+    }
+    return 0;
+  }
+  if ((basic != 1) || (size < 1) || (4 < size)) {
+    return 0;
+  }
+  if ((t[9] & 0x400) != 0) {
+    *aOut = (int)size;
+    *bOut = (int)size;
+    return 3;
+  }
+  if (size == 1) {
+    return 1;
+  }
+  *aOut = (int)size;
+  return 2;
+}
+
+/* 1 when either operand is a non-square matrix structure (the only case the operator hooks take over). */
+int gl2_matInvolved(left, right)
+  unsigned char * left;
+  unsigned char * right;
+{
+  int a;
+  int b;
+  
+  return (gl2_classify(left,&a,&b) == 4) || (gl2_classify(right,&a,&b) == 4);
+}
+
+void gl2_matError(parseContext, line, reason, token)
+  int parseContext;
+  char * line;
+  char * reason;
+  char * token;
+{
+  TParseContext__error(parseContext,line,reason,token,"",0,0,0);
+  TParseContext__recover(parseContext);
+}
+
+/* A fresh TType of a float scalar / vector / built-in matrix (bits as the compiler builds them for temporaries). */
+void gl2_floatType(t, size, matrix)
+  uint * t;
+  int size;
+  int matrix;
+{
+  int i;
+  
+  for (i = 0; i < 10; i = i + 1) {
+    t[i] = 0;
+  }
+  t[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
+  t[9] = 0x80000 | (uint)size << 0xb | (uint)matrix << 10;
+}
+
+/* Field k of a structure-typed node (the same TIntermBinary the grammar builds for s.field). */
+unsigned char * gl2_structField(parseContext, node, k, line)
+  int parseContext;
+  unsigned char * node;
+  int k;
+  uint line;
+{
+  uint t [10];
+  unsigned char * fieldType;
+  unsigned char * indexNode;
+  unsigned char * select;
+  
+  (**(code **)(*(uint *)node + 0x38))(t,node);
+  fieldType = *(unsigned char **)(*(int *)(t[2] + 4) + k * 8);
+  indexNode = gl2_makeIntConst(parseContext,k,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2f,node,indexNode,line);
+  if (select != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)select + 0x34))(select,fieldType);
+  }
+  return select;
+}
+
+/* Column k of a matrix-like node. */
+unsigned char * gl2_matColumn(parseContext, node, kind, a, b, k, line)
+  int parseContext;
+  unsigned char * node;
+  int kind;
+  int a;
+  int b;
+  int k;
+  uint line;
+{
+  uint t [10];
+  unsigned char * indexNode;
+  unsigned char * select;
+  
+  if (kind == 4) {
+    return gl2_structField(parseContext,node,k,line);
+  }
+  gl2_floatType(t,b,0);
+  indexNode = gl2_makeIntConst(parseContext,k,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,node,indexNode,line);
+  if (select != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)select + 0x34))(select,(unsigned char *)t);
+  }
+  return select;
+}
+
+/* Component k of a float vector node of size n (the node itself for a scalar). */
+unsigned char * gl2_vecComp(parseContext, node, n, k, line)
+  int parseContext;
+  unsigned char * node;
+  int n;
+  int k;
+  uint line;
+{
+  uint t [10];
+  unsigned char * indexNode;
+  unsigned char * select;
+  
+  if (n == 1) {
+    return node;
+  }
+  gl2_floatType(t,1,0);
+  indexNode = gl2_makeIntConst(parseContext,k,line);
+  select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,node,indexNode,line);
+  if (select != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)select + 0x34))(select,(unsigned char *)t);
+  }
+  return select;
+}
+
+unsigned char * gl2_binaryOp(parseContext, op, left, right, line)
+  int parseContext;
+  int op;
+  unsigned char * left;
+  unsigned char * right;
+  uint line;
+{
+  if ((left == (unsigned char *)0x0) || (right == (unsigned char *)0x0)) {
+    return (unsigned char *)0x0;
+  }
+  return (unsigned char *)TIntermediate__addBinaryMath
+                            (*(unsigned char **)parseContext,op,(int *)left,(int *)right,(int)line,*(unsigned char **)(parseContext + 4));
+}
+
+/* A vector of n float scalar nodes (the vecN constructor aggregate the grammar builds). */
+unsigned char * gl2_makeVector(parseContext, comps, n, line)
+  int parseContext;
+  unsigned char ** comps;
+  int n;
+  uint line;
+{
+  uint t [10];
+  unsigned char * aggregate;
+  unsigned char * node;
+  int i;
+  
+  if (n == 1) {
+    return comps[0];
+  }
+  aggregate = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,comps[0],line);
+  for (i = 1; i < n; i = i + 1) {
+    aggregate = (unsigned char *)TIntermediate__growAggregate(*(unsigned char **)parseContext,aggregate,comps[i],line);
+  }
+  node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,aggregate,0x68 + n - 1,line);
+  gl2_floatType(t,n,0);
+  (**(code **)(*(uint *)node + 0x34))(node,(unsigned char *)t);
+  return node;
+}
+
+/* The TType of the structure _bk_matCxR (taken from its declaration in the symbol table), 0 if it was not injected. */
+unsigned char * gl2_matStructType(parseContext, cols, rows)
+  int parseContext;
+  int cols;
+  int rows;
+{
+  char text [11];
+  unsigned char * nameString;
+  uint allocatorArg [4];
+  unsigned char * symbol;
+  
+  text[0] = '_'; text[1] = 'b'; text[2] = 'k'; text[3] = '_'; text[4] = 'm'; text[5] = 'a'; text[6] = 't';
+  text[7] = (char)('0' + cols); text[8] = 'x'; text[9] = (char)('0' + rows); text[10] = '\0';
+  nameString = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),8);
+  allocatorArg[0] = GetGlobalPoolAllocator();
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(nameString,text,(unsigned char *)allocatorArg);
+  symbol = gl2_findVariable(parseContext,nameString);
+  if (symbol == (unsigned char *)0x0) {
+    return (unsigned char *)0x0;
+  }
+  return symbol + 0xc;
+}
+
+/* A matrix of cols vectors of rows components: the built-in matN when square, the structure otherwise. */
+unsigned char * gl2_makeMatrix(parseContext, cols, rows, colNodes, line)
+  int parseContext;
+  int cols;
+  int rows;
+  unsigned char ** colNodes;
+  uint line;
+{
+  uint t [10];
+  unsigned char * aggregate;
+  unsigned char * node;
+  unsigned char * structType;
+  int op;
+  int i;
+  
+  aggregate = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,colNodes[0],line);
+  for (i = 1; i < cols; i = i + 1) {
+    aggregate = (unsigned char *)TIntermediate__growAggregate(*(unsigned char **)parseContext,aggregate,colNodes[i],line);
+  }
+  if (cols == rows) {
+    op = 0x70 + cols;
+    gl2_floatType(t,cols,1);
+    node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,aggregate,op,line);
+    (**(code **)(*(uint *)node + 0x34))(node,(unsigned char *)t);
+    return node;
+  }
+  structType = gl2_matStructType(parseContext,cols,rows);
+  if (structType == (unsigned char *)0x0) {
+    gl2_matError(parseContext,(char *)line," non-square matrix types require #version 120","matrix");
+    return (unsigned char *)0x0;
+  }
+  node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,aggregate,0x75,line);
+  (**(code **)(*(uint *)node + 0x34))(node,structType);
+  return node;
+}
+
+/* sum over k of columns[k] * comps[k]: matrix * vector. */
+unsigned char * gl2_matTimesVector(parseContext, mat, kind, cols, rows, vec, vecKind, line)
+  int parseContext;
+  unsigned char * mat;
+  int kind;
+  int cols;
+  int rows;
+  unsigned char * vec;
+  int vecKind;
+  uint line;
+{
+  unsigned char * sum;
+  unsigned char * term;
+  int k;
+  
+  sum = (unsigned char *)0x0;
+  for (k = 0; k < cols; k = k + 1) {
+    term = gl2_binaryOp(parseContext,0x15,gl2_matColumn(parseContext,mat,kind,cols,rows,k,line),gl2_vecComp(parseContext,vec,cols,k,line),line);
+    if (sum == (unsigned char *)0x0) {
+      sum = term;
+    }
+    else {
+      sum = gl2_binaryOp(parseContext,0x13,sum,term,line);
+    }
+    if (sum == (unsigned char *)0x0) {
+      return (unsigned char *)0x0;
+    }
+  }
+  return sum;
+}
+
+/* Binary operators with a non-square matrix operand (called from the grammar actions for * / + - before the ordinary operator code). */
+unsigned char * gl2_matBinary(parseContext, op, left, right, line)
+  int parseContext;
+  int op;
+  unsigned char * left;
+  unsigned char * right;
+  uint line;
+{
+  int kl;
+  int kr;
+  int la;
+  int lb;
+  int ra;
+  int rb;
+  unsigned char * cols [4];
+  unsigned char * lcol;
+  unsigned char * rcol;
+  unsigned char * sum;
+  unsigned char * term;
+  int j;
+  int k;
+  
+  la = 0; lb = 0; ra = 0; rb = 0;
+  kl = gl2_classify(left,&la,&lb);
+  kr = gl2_classify(right,&ra,&rb);
+  if ((op == 0x13) || (op == 0x14) || (op == 0x16) || (op == 0x15)) {
+    if (((kl == 3) || (kl == 4)) && (kr == 1)) {
+      for (j = 0; j < la; j = j + 1) {
+        cols[j] = gl2_binaryOp(parseContext,op,gl2_matColumn(parseContext,left,kl,la,lb,j,line),right,line);
+        if (cols[j] == (unsigned char *)0x0) goto failed;
+      }
+      return gl2_makeMatrix(parseContext,la,lb,cols,line);
+    }
+    if ((kl == 1) && ((kr == 3) || (kr == 4))) {
+      for (j = 0; j < ra; j = j + 1) {
+        cols[j] = gl2_binaryOp(parseContext,op,left,gl2_matColumn(parseContext,right,kr,ra,rb,j,line),line);
+        if (cols[j] == (unsigned char *)0x0) goto failed;
+      }
+      return gl2_makeMatrix(parseContext,ra,rb,cols,line);
+    }
+  }
+  if ((op == 0x13) || (op == 0x14) || (op == 0x16)) {
+    if (((kl == 3) || (kl == 4)) && (kl == kr) && (la == ra) && (lb == rb)) {
+      for (j = 0; j < la; j = j + 1) {
+        cols[j] = gl2_binaryOp(parseContext,op,gl2_matColumn(parseContext,left,kl,la,lb,j,line),gl2_matColumn(parseContext,right,kr,ra,rb,j,line),line);
+        if (cols[j] == (unsigned char *)0x0) goto failed;
+      }
+      return gl2_makeMatrix(parseContext,la,lb,cols,line);
+    }
+  }
+  if (op == 0x15) {
+    if (((kl == 3) || (kl == 4)) && (kr == 2) && (la == ra)) {
+      return gl2_matTimesVector(parseContext,left,kl,la,lb,right,kr,line);
+    }
+    if ((kl == 2) && ((kr == 3) || (kr == 4)) && (la == rb)) {
+      /* row vector times matrix: component k = dot(vec, column k) */
+      for (k = 0; k < ra; k = k + 1) {
+        rcol = gl2_matColumn(parseContext,right,kr,ra,rb,k,line);
+        sum = (unsigned char *)0x0;
+        for (j = 0; j < la; j = j + 1) {
+          term = gl2_binaryOp(parseContext,0x15,gl2_vecComp(parseContext,left,la,j,line),gl2_vecComp(parseContext,rcol,rb,j,line),line);
+          if (sum == (unsigned char *)0x0) {
+            sum = term;
+          }
+          else {
+            sum = gl2_binaryOp(parseContext,0x13,sum,term,line);
+          }
+          if (sum == (unsigned char *)0x0) goto failed;
+        }
+        cols[k] = sum;
+      }
+      return gl2_makeVector(parseContext,cols,ra,line);
+    }
+    if (((kl == 3) || (kl == 4)) && ((kr == 3) || (kr == 4)) && (la == rb)) {
+      for (j = 0; j < ra; j = j + 1) {
+        rcol = gl2_matColumn(parseContext,right,kr,ra,rb,j,line);
+        cols[j] = gl2_matTimesVector(parseContext,left,kl,la,lb,rcol,2,line);
+        if (cols[j] == (unsigned char *)0x0) goto failed;
+      }
+      return gl2_makeMatrix(parseContext,ra,lb,cols,line);
+    }
+  }
+  gl2_matError(parseContext,(char *)line," wrong operand types for a non-square matrix operation","matrix");
+failed:
+  return (unsigned char *)0x0;
+}
+
+/* m[i]: a column of a non-square matrix (a constant index selects the field, anything else a chain of conditionals). */
+unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
+  int parseContext;
+  unsigned char * base;
+  unsigned char * indexNode;
+  uint line;
+{
+  int cols;
+  int rows;
+  int k;
+  int * unionNode;
+  unsigned char * select;
+  unsigned char * condition;
+  
+  gl2_classify(base,&cols,&rows);
+  unionNode = (int *)(**(code **)(*(uint *)indexNode + 0x18))(indexNode);
+  if (unionNode != (int *)0x0) {
+    k = *(int *)unionNode[0xc];
+    if ((k < 0) || (cols <= k)) {
+      gl2_matError(parseContext,(char *)line," matrix index out of range","[");
+      k = 0;
+    }
+    return gl2_structField(parseContext,base,k,line);
+  }
+  select = gl2_structField(parseContext,base,cols - 1,line);
+  for (k = cols - 2; 0 <= k; k = k + -1) {
+    condition = gl2_binaryOp(parseContext,0x1d,indexNode,gl2_makeIntConst(parseContext,k,line),line);
+    select = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
+                                (*(unsigned char **)parseContext,(int *)condition,(int *)gl2_structField(parseContext,base,k,line),(int *)select,line);
+    if (select == (unsigned char *)0x0) {
+      return (unsigned char *)0x0;
+    }
+  }
+  return select;
+}
+
+/* m op= x: the compound assignment of a non-square matrix operand (the target is evaluated twice, so it has to be a plain l-value). */
+unsigned char * gl2_matCompound(parseContext, assignOp, target, value, line)
+  int parseContext;
+  uint assignOp;
+  unsigned char * target;
+  unsigned char * value;
+  uint line;
+{
+  int binaryOp;
+  unsigned char * result;
+  unsigned char * assignNode;
+  
+  if (assignOp == 0x77) { binaryOp = 0x13; }
+  else if (assignOp == 0x78) { binaryOp = 0x14; }
+  else if (assignOp == 0x79) { binaryOp = 0x15; }
+  else if (assignOp == 0x7e) { binaryOp = 0x16; }
+  else {
+    gl2_matError(parseContext,(char *)line," operator not supported for non-square matrices","matrix");
+    return (unsigned char *)0x0;
+  }
+  result = gl2_matBinary(parseContext,binaryOp,target,value,line);
+  if (result == (unsigned char *)0x0) {
+    return (unsigned char *)0x0;
+  }
+  assignNode = (unsigned char *)TIntermediate__addAssign(*(unsigned char **)parseContext,0x76,target,result,line);
+  if (assignNode == (unsigned char *)0x0) {
+    gl2_matError(parseContext,(char *)line," cannot convert the matrix expression to the type of the target","assign");
+  }
+  return assignNode;
+}
+
+unsigned char * gl2_makeFloatConst(parseContext, value, line)
+  int parseContext;
+  float value;
+  uint line;
+{
+  uint typeBuf [10];
+  int i;
+  unsigned char * constArray;
+  
+  for (i = 0; i < 10; i = i + 1) {
+    typeBuf[i] = 0;
+  }
+  typeBuf[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
+  typeBuf[9] = 0x4080800;
+  constArray = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),4);
+  *(float *)constArray = value;
+  return (unsigned char *)TIntermediate__addConstantUnion(*(unsigned char **)parseContext,constArray,(unsigned char *)typeBuf,line);
+}
+
+/* The argument list of a constructor call: the aggregate the grammar built from two or more arguments, else a list wrapping the lone argument. */
+unsigned char * gl2_argList(parseContext, argsNode, line)
+  int parseContext;
+  unsigned char * argsNode;
+  uint line;
+{
+  int * aggregate;
+  
+  if (argsNode == (unsigned char *)0x0) {
+    return (unsigned char *)0x0;
+  }
+  aggregate = (int *)(**(code **)(*(uint *)argsNode + 0x1c))(argsNode);
+  if ((aggregate != (int *)0x0) && (aggregate[0xc] == 0)) {
+    return argsNode;
+  }
+  return (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,argsNode,line);
+}
+
+/* 1 when function is the constructor of a _bk_mat structure (rule 14 hook); *cols / *rows receive the dimensions. */
+int gl2_isMatCtor(function, cols, rows)
+  unsigned char * function;
+  int * cols;
+  int * rows;
+{
+  char * name;
+  
+  if (*(uint *)(function + 0x4c) != 0x75) {
+    return 0;
+  }
+  if (*(uint *)(function + 0x2c) == 0) {
+    return 0;
+  }
+  name = *(char **)(*(uint *)(function + 0x2c) + 4);
+  if ((name[0] == '_') && (name[1] == 'b') && (name[2] == 'k') && (name[3] == '_') && (name[4] == 'm') && (name[5] == 'a') && (name[6] == 't') &&
+      (name[7] >= '2') && (name[7] <= '4') && (name[8] == 'x') && (name[9] >= '2') && (name[9] <= '4') && (name[10] == '\0')) {
+    *cols = name[7] - '0';
+    *rows = name[9] - '0';
+    return 1;
+  }
+  return 0;
+}
+
+/* A float component of an argument converted to float where the argument is an int constant or int/bool expression. */
+unsigned char * gl2_floatComp(parseContext, node, kind, size, k, line)
+  int parseContext;
+  unsigned char * node;
+  int kind;
+  int size;
+  int k;
+  uint line;
+{
+  uint floatType [10];
+  
+  gl2_floatType(floatType,1,0);
+  return gl2_convertElement(parseContext,floatType,gl2_vecComp(parseContext,node,size,k,line),line);
+}
+
+/* matCxR(...): scalars and vectors fill the columns in order, one scalar makes a diagonal matrix, one matrix is copied/resized (GLSL 1.20 5.4.2). */
+unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
+  int parseContext;
+  unsigned char * argsNode;
+  unsigned char * function;
+  uint line;
+{
+  int cols;
+  int rows;
+  unsigned char * list;
+  int argc;
+  int i;
+  int j;
+  int total;
+  int kind;
+  int a;
+  int b;
+  int used;
+  unsigned char * arg;
+  unsigned char * colNodes [4];
+  unsigned char * comps [4];
+  unsigned char * scalarNodes [16];
+  unsigned char * srcCol;
+  int srcKind;
+  int srcCols;
+  int srcRows;
+  
+  gl2_isMatCtor(function,&cols,&rows);
+  list = gl2_argList(parseContext,argsNode,line);
+  argc = gl2_seqCount(list);
+  if (argc < 1) {
+    gl2_matError(parseContext,(char *)line," not enough arguments for the matrix constructor","constructor");
+    return (unsigned char *)0x0;
+  }
+  if (argc == 1) {
+    arg = gl2_seqChild(list,0);
+    srcKind = gl2_classify(arg,&srcCols,&srcRows);
+    if (srcKind == 1) {
+      /* one scalar: the diagonal */
+      for (j = 0; j < cols; j = j + 1) {
+        for (i = 0; i < rows; i = i + 1) {
+          if (i == j) {
+            comps[i] = gl2_floatComp(parseContext,arg,1,1,0,line);
+          }
+          else {
+            comps[i] = gl2_makeFloatConst(parseContext,0.0f,line);
+          }
+          if (comps[i] == (unsigned char *)0x0) return (unsigned char *)0x0;
+        }
+        colNodes[j] = gl2_makeVector(parseContext,comps,rows,line);
+      }
+      return gl2_makeMatrix(parseContext,cols,rows,colNodes,line);
+    }
+    if ((srcKind == 3) || (srcKind == 4)) {
+      /* a matrix of any size: copy what overlaps, the rest is the identity */
+      for (j = 0; j < cols; j = j + 1) {
+        srcCol = (unsigned char *)0x0;
+        if (j < srcCols) {
+          srcCol = gl2_matColumn(parseContext,arg,srcKind,srcCols,srcRows,j,line);
+        }
+        for (i = 0; i < rows; i = i + 1) {
+          if ((srcCol != (unsigned char *)0x0) && (i < srcRows)) {
+            comps[i] = gl2_vecComp(parseContext,srcCol,srcRows,i,line);
+          }
+          else if (i == j) {
+            comps[i] = gl2_makeFloatConst(parseContext,1.0f,line);
+          }
+          else {
+            comps[i] = gl2_makeFloatConst(parseContext,0.0f,line);
+          }
+          if (comps[i] == (unsigned char *)0x0) return (unsigned char *)0x0;
+        }
+        colNodes[j] = gl2_makeVector(parseContext,comps,rows,line);
+      }
+      return gl2_makeMatrix(parseContext,cols,rows,colNodes,line);
+    }
+  }
+  /* general case: flatten the scalar and vector arguments to float components, column by column */
+  total = cols * rows;
+  used = 0;
+  for (i = 0; (i < argc) && (used < total); i = i + 1) {
+    arg = gl2_seqChild(list,i);
+    kind = gl2_classify(arg,&a,&b);
+    if (kind == 1) {
+      scalarNodes[used] = gl2_floatComp(parseContext,arg,1,1,0,line);
+      used = used + 1;
+    }
+    else if (kind == 2) {
+      for (j = 0; (j < a) && (used < total); j = j + 1) {
+        scalarNodes[used] = gl2_floatComp(parseContext,arg,2,a,j,line);
+        used = used + 1;
+      }
+    }
+    else {
+      gl2_matError(parseContext,(char *)line," a matrix argument must be the only argument of a matrix constructor","constructor");
+      return (unsigned char *)0x0;
+    }
+  }
+  if ((used < total) || (i < argc)) {
+    if (used < total) {
+      gl2_matError(parseContext,(char *)line," not enough arguments for the matrix constructor","constructor");
+    }
+    else {
+      gl2_matError(parseContext,(char *)line," too many arguments for the matrix constructor","constructor");
+    }
+    return (unsigned char *)0x0;
+  }
+  for (j = 0; j < cols; j = j + 1) {
+    for (i = 0; i < rows; i = i + 1) {
+      if (scalarNodes[j * rows + i] == (unsigned char *)0x0) return (unsigned char *)0x0;
+      comps[i] = scalarNodes[j * rows + i];
+    }
+    colNodes[j] = gl2_makeVector(parseContext,comps,rows,line);
+  }
+  return gl2_makeMatrix(parseContext,cols,rows,colNodes,line);
+}

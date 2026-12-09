@@ -1688,6 +1688,8 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   unsigned char *functionTypeBitsWord;
   unsigned char *constructorIdentifierUserDefWord4;
   unsigned char *stackNodeWord4c;
+  int gl2MatCols;
+  int gl2MatRows;
   unsigned char *typeNameString;
   unsigned char *symbol;
   unsigned char *yyvalNodeReg;
@@ -2534,6 +2536,14 @@ setTypeTmp1BitsOrPubQualifier:
   case 0xbb:
     goto yynCase6;
   case 8:
+    if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x7c),(unsigned char *)0x0)) {
+      /* OpenGL 2 backport (#15): m[i] on a non-square matrix selects a column */
+      yyvalNode = gl2_matIndex((int)parseContext,*(unsigned char **)(yyvsp + -0x7c),*(unsigned char **)(yyvsp + -0x24),*(uint *)(yyvsp + -0x58));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     queryResult = (**(code **)(**(int **)(yyvsp + -0x7c) + 0x54))
                        (*(int **)(yyvsp + -0x7c),scratchR4,scratchR5,scratchR6,scratchR7,staleR8Value);
     if (((queryResult == 0) &&
@@ -3242,6 +3252,14 @@ yynCase6:
     if (((uint)stackNodeWord4c & 0x8000) != 0) {
       /* OpenGL 2 backport (#15/#20): call of an array constructor float[3](...) */
       yyvalNode = (unsigned char *)gl2_arrayCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),(uint)stackNodeWord4c,*(uint *)yyvsp);
+      goto setYyvalNodeReg;
+    }
+    if ((stackNodeWord4c == (unsigned char *)0x75) && gl2_isMatCtor(stackNode,&gl2MatCols,&gl2MatRows)) {
+      /* OpenGL 2 backport (#15): call of a non-square matrix constructor mat3x4(...) */
+      yyvalNode = gl2_matCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),stackNode,*(uint *)yyvsp);
+      if (yyvalNode == (unsigned char *)0x0) {
+        yyvalNode = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,0x75,*(uint *)yyvsp);
+      }
       goto setYyvalNodeReg;
     }
     if (stackNodeWord4c != (unsigned char *)0x0) {
@@ -4037,6 +4055,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
+    if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
+      /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
+      yyvalNode = gl2_matBinary((int)parseContext,0x15,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     yyvalNode = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x15,*(uint *)(yyvsp + -0x50),scratchR6,
@@ -4073,6 +4099,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
+    if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
+      /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
+      yyvalNode = gl2_matBinary((int)parseContext,0x16,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     yyvalNode = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x16,*(uint *)(yyvsp + -0x50),scratchR6,
@@ -4139,6 +4173,14 @@ loopSetYyvalNodeReg:
   case 0x35:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
+    if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
+      /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
+      yyvalNode = gl2_matBinary((int)parseContext,0x13,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     yyvalNode = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x13,*(uint *)(yyvsp + -0x50),scratchR6,
@@ -4169,6 +4211,14 @@ loopSetYyvalNodeReg:
   case 0x36:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
+    if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
+      /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
+      yyvalNode = gl2_matBinary((int)parseContext,0x14,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     yyvalNode = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x14,*(uint *)(yyvsp + -0x50),scratchR6,
@@ -4737,6 +4787,14 @@ setTypeTmp1VtableCopy:
     if (lValueError != 0) {
       TParseContext__recover(parseContext);
     }
+    if ((*(uint *)(yyvsp + -0x28) != 0x76) && gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
+      /* OpenGL 2 backport (#15): m op= x with a non-square matrix operand is m = m op x */
+      yyvalNode = gl2_matCompound((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalNode;
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
     yyvalNode = (unsigned char *)
