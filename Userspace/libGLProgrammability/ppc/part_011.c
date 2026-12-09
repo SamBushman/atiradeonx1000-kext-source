@@ -3253,6 +3253,20 @@ operatorCodeCase0:
                                  (this,r4In7,lastCallArg3Ptr,functionNameData,carriedR4,operatorCode,returnNameData,name);
       resultOperand[0] = (unsigned char *)
                     TPPStreamCompiler__newReturnValue((unsigned char *)compiler,nodeType,returnValueName);
+      {
+        /* OpenGL 2 backport (tiger-opengl2-backport #23): the stock compiler hands the caller the callee's one named return-value operand, so two calls of the same
+         * function inside one expression (vec4(f(0), f(1), f(2), 1.0)) all read the value of the LAST call. Copy the value into a fresh temporary right after the call. */
+        unsigned char * returnOperand;
+        unsigned char * copyOperand;
+        returnOperand = resultOperand[0];
+        copyOperand = (unsigned char *)TPPStreamCompiler__newTemporary((unsigned char *)compiler,nodeType);
+        TPPStreamCompiler__assignOperands((unsigned char *)compiler,&copyOperand,&returnOperand,0);
+        if (returnOperand != (unsigned char *)0x0) {
+          __ZN12ParseOperandD1Ev(returnOperand);
+          __ZdlPv(returnOperand);
+        }
+        resultOperand[0] = copyOperand;
+      }
     }
     break;
   case 3:
