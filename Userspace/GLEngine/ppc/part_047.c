@@ -91,7 +91,7 @@ int _gleGetFrac(float floatArg1)
                                        DOUBLE_00108d58)) * FLOAT_00108f54);
   }
   return (int)((floatArg1 - (float)((double)CONCAT44(0x43300000,
-                                                       (int)(floatArg1 - (double)FLOAT_00108f50) ^
+                                                       (int)(floatArg1 - FLOAT_00108f50) ^   /* #243: single-precision fsubs feeding fctiwz as the stock (found by the float-edge differential: a double fsub differs for |x| >= 2^23) */
                                                        0x80000000) - DOUBLE_00108d58)) *
               FLOAT_00108f54);
 }

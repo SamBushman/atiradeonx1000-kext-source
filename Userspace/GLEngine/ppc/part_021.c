@@ -2940,7 +2940,7 @@ void _glPixelStoref_Exec(int glContext,uint pname,float param)
   }
   if (pname == 0xd02) {
     if (!(param < (double)FLOAT_00108e50)) {
-      *(int *)(glContext + 0x31b0) = (int)(param + (double)FLOAT_00108e90);
+      *(int *)(glContext + 0x31b0) = (int)(param + FLOAT_00108e90);
       goto markPixelStoreDirty;
     }
 errorInvalidValue:
@@ -2951,7 +2951,7 @@ errorInvalidValue:
     if (pname < 0xd03) {
       if (pname == 0xcf3) {
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(glContext + 0x31d4) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31d4) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
@@ -2968,20 +2968,20 @@ errorInvalidValue:
           goto errorInvalidEnumPname;
         }
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(glContext + 0x31cc) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31cc) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
       else if (pname == 0xcf5) {
         if ((((param == (double)FLOAT_00108e54) || (param == (double)FLOAT_00108ea4)) ||
             (param == (double)FLOAT_00108ea8)) || (param == (double)FLOAT_00108eac)) {
-          *(int *)(glContext + 0x31e0) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31e0) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
       else if (pname < 0xcf5) {
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(glContext + 0x31d8) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31d8) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
@@ -3002,7 +3002,7 @@ errorInvalidValue:
     }
     if (pname == 0x806b) {
       if (!(param < (double)FLOAT_00108e50)) {
-        *(int *)(glContext + 0x31c0) = (int)(param + (double)FLOAT_00108e90);
+        *(int *)(glContext + 0x31c0) = (int)(param + FLOAT_00108e90);
         goto markPixelStoreDirty;
       }
       goto errorInvalidValue;
@@ -3010,13 +3010,13 @@ errorInvalidValue:
     if (0x806b < pname) {
       if (pname == 0x806d) {
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(glContext + 0x31dc) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31dc) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
       else if (pname < 0x806d) {
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(0x31b4 + glContext) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(0x31b4 + glContext) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
@@ -3029,7 +3029,7 @@ errorInvalidValue:
           goto errorInvalidEnumPname;
         }
         if (!(param < (double)FLOAT_00108e50)) {
-          *(int *)(glContext + 0x31d0) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x31d0) = (int)(param + FLOAT_00108e90);
           goto markPixelStoreDirty;
         }
       }
@@ -3037,14 +3037,14 @@ errorInvalidValue:
     }
     if (pname == 0xd04) {
       if (!(param < (double)FLOAT_00108e50)) {
-        *(int *)(glContext + 0x31bc) = (int)(param + (double)FLOAT_00108e90);
+        *(int *)(glContext + 0x31bc) = (int)(param + FLOAT_00108e90);
         goto markPixelStoreDirty;
       }
       goto errorInvalidValue;
     }
     if (pname < 0xd04) {
       if (!(param < (double)FLOAT_00108e50)) {
-        *(int *)(glContext + 0x31b8) = (int)(param + (double)FLOAT_00108e90);
+        *(int *)(glContext + 0x31b8) = (int)(param + FLOAT_00108e90);
         goto markPixelStoreDirty;
       }
       goto errorInvalidValue;
@@ -3052,7 +3052,7 @@ errorInvalidValue:
     if (pname == 0xd05) {
       if (((param == (double)FLOAT_00108e54) || (param == (double)FLOAT_00108ea4)) ||
          ((param == (double)FLOAT_00108ea8 || (param == (double)FLOAT_00108eac)))) {
-        *(int *)(glContext + 0x31c4) = (int)(param + (double)FLOAT_00108e90);
+        *(int *)(glContext + 0x31c4) = (int)(param + FLOAT_00108e90);
         goto markPixelStoreDirty;
       }
       goto errorInvalidValue;
@@ -3280,13 +3280,13 @@ storeGlErrorAndReturn:
         else if (pname == 0xd12) {
           defaultValue = (double)FLOAT_00108e50;
           transferBit = 4;
-          *(int *)(glContext + 0x3214) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x3214) = (int)(param + FLOAT_00108e90);
         }
         else {
           if (pname != 0xd13) goto errorInvalidEnumPname;
           defaultValue = (double)FLOAT_00108e50;
           transferBit = 8;
-          *(int *)(glContext + 0x3210) = (int)(param + (double)FLOAT_00108e90);
+          *(int *)(glContext + 0x3210) = (int)(param + FLOAT_00108e90);
         }
       }
       else if (pname == 0xd18) {

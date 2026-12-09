@@ -17,6 +17,7 @@ import machoutil, capstone
 
 FPMODE2 = os.environ.get('FPMODE') == '2'
 FPMODE3 = os.environ.get('FPMODE') == '3'
+FPMODE4 = os.environ.get('FPMODE') == '4'
 FUSED = ('fmadd', 'fmadds', 'fmsub', 'fmsubs', 'fnmadd', 'fnmadds', 'fnmsub', 'fnmsubs')
 # FPMODE=1 (issue #236/#243 audit): count single-precision arithmetic, double-precision arithmetic, frsp and float->int conversions instead of the fused ops
 if os.environ.get('FPMODE') == '1':
@@ -32,6 +33,8 @@ def mix(img, addr, size):
         return None
     if FPMODE2:
         return mix2(data, addr)
+    if FPMODE4:
+        return mix4(data, addr)
     if FPMODE3:
         return mix3(data, addr)
     for o in range(0, len(data) - 3, 4):
@@ -105,8 +108,37 @@ def mix3(data, addr):
             c['DF' if rounded else 'DU'] += 1
     return c
 
+def mix4(data, addr):
+    """FPMODE=4 (#243 dec 9): effective precision of every arithmetic op.  S = single op (fadds/fsubs/fmuls/fdivs, fmadds family) OR a double op whose result is rounded to
+    single before any other use (next `frsp` / `stfs` of the dest register within 40 instructions: equal to the single op for + - * /); U = double op whose result is not
+    rounded (feeds fctiwz, fcmpu, a double store or a call); F = double FUSED op rounded after (double rounding, differs from SF).  A change of S/U/F between stock and
+    rebuilt is a single/double difference (`_gleGetFrac`: stock fsubs -> fctiwz, rebuilt fsub -> fctiwz)."""
+    ins_l = []
+    for o in range(0, len(data) - 3, 4):
+        for ins in md.disasm(data[o:o + 4], addr + o):
+            ops = [x.strip() for x in ins.op_str.split(',')]
+            ins_l.append((ins.mnemonic.rstrip('.'), ops))
+    c = collections.Counter()
+    single = ('fadds', 'fsubs', 'fmuls', 'fdivs')
+    dbl = ('fadd', 'fsub', 'fmul', 'fdiv')
+    for i, (m, ops) in enumerate(ins_l):
+        if m in single or m in ('fmadds', 'fmsubs', 'fnmadds', 'fnmsubs'):
+            c['S'] += 1
+        elif m in dbl or m in ('fmadd', 'fmsub', 'fnmadd', 'fnmsub'):
+            if len(ops) >= 3 and all(o == 'f31' for o in ops[:3]) and m not in dbl: continue
+            d = ops[0]; rounded = False
+            for m2, o2 in ins_l[i + 1:i + 40]:
+                if m2 == 'frsp' and len(o2) == 2 and o2[1] == d: rounded = True; break
+                if m2 in ('stfs', 'stfsx') and o2 and o2[0] == d: rounded = True; break
+                if o2 and o2[0] == d and m2 not in ('stfd', 'stfdx', 'stfs', 'stfsx', 'fcmpu', 'fctiwz'): break
+            if rounded: c['F' if m in ('fmadd', 'fmsub', 'fnmadd', 'fnmsub') else 'S'] += 1
+            else: c['U'] += 1
+    return c
+
 
 def fmt(c):
+    if FPMODE4:
+        return ' '.join('%s%d' % (k, c[k]) for k in ('S', 'U', 'F') if c[k]) or '-'
     if FPMODE3:
         return ' '.join('%s%d' % (k, c[k]) for k in ('SF', 'DF', 'DU') if c[k]) or '-'
     if FPMODE2:
