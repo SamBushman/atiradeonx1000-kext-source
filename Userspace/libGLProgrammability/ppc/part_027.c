@@ -1673,6 +1673,34 @@ int gl2_classify(node, aOut, bOut)
   return 2;
 }
 
+/* Like gl2_classify, but int and bool scalars/vectors count as 1 / 2 too (the arguments of a matrix constructor are converted to float). */
+int gl2_classifyArg(node, aOut, bOut)
+  unsigned char * node;
+  int * aOut;
+  int * bOut;
+{
+  uint t [10];
+  uint basic;
+  uint size;
+  int kind;
+  
+  kind = gl2_classify(node,aOut,bOut);
+  if (kind != 0) {
+    return kind;
+  }
+  (**(code **)(*(uint *)node + 0x38))(t,node);
+  basic = t[9] >> 0x13 & 0x3f;
+  size = t[9] >> 0xb & 0xff;
+  if (((basic == 2) || (basic == 3)) && ((t[9] & 0x600) == 0) && (0 < size) && (size < 5)) {
+    if (size == 1) {
+      return 1;
+    }
+    *aOut = (int)size;
+    return 2;
+  }
+  return 0;
+}
+
 /* 1 when either operand is a non-square matrix structure (the only case the operator hooks take over). */
 int gl2_matInvolved(left, right)
   unsigned char * left;
@@ -1710,30 +1738,79 @@ void gl2_floatType(t, size, matrix)
 }
 
 
-/* A second copy of a symbol node (a node may have only one parent in the tree; the lowering reads the same operand several times). Other
- * kinds of node are returned as they are. */
+/* 1 when the vtable of node holds fn (a node kind is told by the kind-specific getAsXxxNode of its vtable). */
+int gl2_vtableHas(node, fn)
+  unsigned char * node;
+  int fn;
+{
+  int slot;
+  
+  for (slot = 0; slot < 24; slot = slot + 1) {
+    if (*(int *)(*(int *)node + slot * 4) == fn) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+/* A fresh copy of an expression tree. A node may have only one parent (RemoveAllTreeNodes destroys each node it reaches), and the lowering
+ * reads one operand several times. Symbols, constants, index/field/swizzle/arithmetic nodes and constructors are copied; anything else
+ * (function calls, unary operators) is reported and replaced by a constant. */
 unsigned char * gl2_dup(parseContext, node, line)
   int parseContext;
   unsigned char * node;
   uint line;
 {
-  int slot;
-  int isSymbol;
+  uint t [10];
+  int * unionNode;
+  int * aggregate;
+  unsigned char * left;
+  unsigned char * right;
+  unsigned char * copy;
+  int op;
+  int count;
+  int i;
   
-  isSymbol = 0;
-  if (node != (unsigned char *)0x0) {
-    /* only a symbol node's vtable holds TIntermSymbol::getAsSymbolNode */
-    for (slot = 0; slot < 24; slot = slot + 1) {
-      if (*(int *)(*(int *)node + slot * 4) == (int)TIntermSymbol__getAsSymbolNode) {
-        isSymbol = 1;
-      }
-    }
+  if (node == (unsigned char *)0x0) {
+    return node;
   }
-  if (isSymbol) {
+  if (gl2_vtableHas(node,(int)TIntermSymbol__getAsSymbolNode)) {
     return (unsigned char *)TIntermediate__addSymbol
                               (*(unsigned char **)parseContext,*(int *)(node + 0x30),node + 0x34,node + 8,(int)line);
   }
-  return node;
+  unionNode = (int *)(**(code **)(*(uint *)node + 0x18))(node);
+  if (unionNode != (int *)0x0) {
+    (**(code **)(*(uint *)node + 0x38))(t,node);
+    return (unsigned char *)TIntermediate__addConstantUnion(*(unsigned char **)parseContext,(unsigned char *)unionNode[0xc],(unsigned char *)t,line);
+  }
+  if (gl2_vtableHas(node,(int)TIntermBinary__getAsBinaryNode)) {
+    op = *(int *)(node + 0x30);
+    left = gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line);
+    right = gl2_dup(parseContext,*(unsigned char **)(node + 0x38),line);
+    if ((op == 0x2d) || (op == 0x2e) || (op == 0x2f) || (op == 0x30)) {
+      (**(code **)(*(uint *)node + 0x38))(t,node);
+      copy = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,op,left,right,line);
+      (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+      return copy;
+    }
+    return gl2_binaryOp(parseContext,op,left,right,line);
+  }
+  aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node);
+  if ((aggregate != (int *)0x0) && ((aggregate[0xc] == 0) || ((0x65 < aggregate[0xc]) && (aggregate[0xc] < 0x76)))) {
+    count = gl2_seqCount(node);
+    if (0 < count) {
+      (**(code **)(*(uint *)node + 0x38))(t,node);
+      copy = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,gl2_dup(parseContext,gl2_seqChild(node,0),line),line);
+      for (i = 1; i < count; i = i + 1) {
+        copy = (unsigned char *)TIntermediate__growAggregate(*(unsigned char **)parseContext,copy,gl2_dup(parseContext,gl2_seqChild(node,i),line),line);
+      }
+      copy = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,copy,aggregate[0xc],line);
+      (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+      return copy;
+    }
+  }
+  gl2_matError(parseContext,(char *)line," this operand is too complex for a non-square matrix operation; assign it to a variable first","matrix");
+  return gl2_makeFloatConst(parseContext,0.0f,line);
 }
 
 /* Field k of a structure-typed node (the same TIntermBinary the grammar builds for s.field). */
@@ -1797,7 +1874,7 @@ unsigned char * gl2_vecComp(parseContext, node, n, k, line)
   unsigned char * select;
   
   if (n == 1) {
-    return node;
+    return gl2_dup(parseContext,node,line);
   }
   gl2_floatType(t,1,0);
   indexNode = gl2_makeIntConst(parseContext,k,line);
@@ -2167,9 +2244,27 @@ unsigned char * gl2_floatComp(parseContext, node, kind, size, k, line)
   uint line;
 {
   uint floatType [10];
+  uint nodeType [10];
+  unsigned char * comp;
+  unsigned char * aggregate;
   
   gl2_floatType(floatType,1,0);
-  return gl2_convertElement(parseContext,floatType,gl2_vecComp(parseContext,node,size,k,line),line);
+  comp = gl2_vecComp(parseContext,node,size,k,line);
+  if (comp == (unsigned char *)0x0) {
+    return comp;
+  }
+  (**(code **)(*(uint *)comp + 0x38))(nodeType,comp);
+  if ((nodeType[9] >> 0x13 & 0x3f) == 1) {
+    return comp;
+  }
+  if ((**(code **)(*(uint *)comp + 0x18))(comp) != 0) {
+    return gl2_convertElement(parseContext,floatType,comp,line);
+  }
+  /* int or bool expression: float(x) */
+  aggregate = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,comp,line);
+  aggregate = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,aggregate,0x68,line);
+  (**(code **)(*(uint *)aggregate + 0x34))(aggregate,(unsigned char *)floatType);
+  return aggregate;
 }
 
 /* matCxR(...): scalars and vectors fill the columns in order, one scalar makes a diagonal matrix, one matrix is copied/resized (GLSL 1.20 5.4.2). */
@@ -2219,7 +2314,7 @@ unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
   }
   if (argc == 1) {
     arg = gl2_seqChild(list,0);
-    srcKind = gl2_classify(arg,&srcCols,&srcRows);
+    srcKind = gl2_classifyArg(arg,&srcCols,&srcRows);
     if (srcKind == 1) {
       /* one scalar: the diagonal */
       for (j = 0; j < cols; j = j + 1) {
@@ -2265,7 +2360,7 @@ unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
   used = 0;
   for (i = 0; (i < argc) && (used < total); i = i + 1) {
     arg = gl2_seqChild(list,i);
-    kind = gl2_classify(arg,&a,&b);
+    kind = gl2_classifyArg(arg,&a,&b);
     if (kind == 1) {
       scalarNodes[used] = gl2_floatComp(parseContext,arg,1,1,0,line);
       used = used + 1;

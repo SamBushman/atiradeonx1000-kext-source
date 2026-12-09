@@ -319,3 +319,5 @@ extern int gl2_isMatCtor();
 extern unsigned char *gl2_makeFloatConst();
 extern unsigned char *gl2_argList();
 extern unsigned char *gl2_dup();
+extern int gl2_vtableHas();
+extern int gl2_classifyArg();
