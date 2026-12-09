@@ -1850,7 +1850,9 @@ ln = ['#!/bin/sh', '# build.sh - compile + link on the Tiger G5 (gcc 4.0.1). Usa
       '# INSTALL overrides the install name (a dlopen() of a copy that keeps the stock name returns the already-loaded system image)',
       'gcc -arch ppc %s -o $OUT obj/*.o -exported_symbols_list exports.txt -read_only_relocs suppress %s %s' % (
           kind,
-          ('-install_name "${INSTALL:-%s}" -compatibility_version %s -current_version %s' % (idl[1], ver(idl[3]), ver(idl[2]))) if idl and kind == '-dynamiclib' else '',
+          # a dylib must carry only load commands Tiger's own ld (gcc 4.0.1, Xcode 2.x) knows: ld64 adds LC_UUID and LC_SEGMENT_SPLIT_INFO by default, and the stock
+          # linker then refuses every program that links -framework OpenGL ("load command 7 unknown cmd field"). -no_uuid + -macosx_version_min 10.4 leave only the stock set.
+          ('-install_name "${INSTALL:-%s}" -compatibility_version %s -current_version %s -Wl,-no_uuid -Wl,-macosx_version_min,10.4' % (idl[1], ver(idl[3]), ver(idl[2]))) if idl and kind == '-dynamiclib' else '',
           ' '.join(cfg.get('link_flags', auto_flags) + cfg.get('extra_link_flags', [])))]
 open(os.path.join(out, 'build.sh'), 'w').write('\n'.join(ln) + '\n')
 print('%s: %d typed data decls, %d data labels emitted, %d unresolved data symbols, %d toolchain functions dropped, %d exports' % (os.path.basename(stock), typed, len(defined), len(undefined), len(dropped), len(ex)))
