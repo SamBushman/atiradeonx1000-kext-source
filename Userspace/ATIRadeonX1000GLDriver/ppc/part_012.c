@@ -5012,7 +5012,8 @@ int arbParseOptionalSign(parser)
 }
 
 /* arbParseFloatConstant @ 0x897b0 (164 bytes) */
-float arbParseFloatConstant(int parser)
+/* #243: returns the UNROUNDED double product (the stock `fmul f1,f30,f31; ... blr` has no frsp); callers round when they store */
+double arbParseFloatConstant(int parser)
 {
   uint sign;
   double value;

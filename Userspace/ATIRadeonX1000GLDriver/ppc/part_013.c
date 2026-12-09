@@ -570,7 +570,7 @@ loopCallArbSetError2:
   }
   tokenBit = 1 << (parser[5] & 0x3fU);
   if ((tokenBit & 0x6018000) != 0) {
-    constantValue = ((float (*)())arbParseFloatConstant)(parser);
+    constantValue = (float)((double (*)())arbParseFloatConstant)(parser);
     constVec[constVecX_IDX] = constantValue;
     constVec[constVecY_IDX] = constVec[constVecX_IDX];
     constVec[constVecZ_IDX] = constVec[constVecX_IDX];
@@ -584,19 +584,19 @@ loopCallArbSetError2:
   constVec[3] = 1.0;
   constVec[constVecZ_IDX] = 0.0;
   constVec[constVecY_IDX] = 0.0;
-  constantValue = ((float (*)())arbParseFloatConstant)(parser);
+  constantValue = (float)((double (*)())arbParseFloatConstant)(parser);
   constVec[constVecX_IDX] = constantValue;
   if (parser[5] == 0x13) {
     arbNextToken(parser);
-    constantValue = ((float (*)())arbParseFloatConstant)(parser);
+    constantValue = (float)((double (*)())arbParseFloatConstant)(parser);
     constVec[constVecY_IDX] = constantValue;
     if (parser[5] == 0x13) {
       arbNextToken(parser);
-      constantValue = ((float (*)())arbParseFloatConstant)(parser);
+      constantValue = (float)((double (*)())arbParseFloatConstant)(parser);
       constVec[constVecZ_IDX] = constantValue;
       if (parser[5] == 0x13) {
         arbNextToken(parser);
-        constantValue = ((float (*)())arbParseFloatConstant)(parser);
+        constantValue = (float)((double (*)())arbParseFloatConstant)(parser);
         constVec[3] = constantValue;
         goto callArbExpectToken;
       }

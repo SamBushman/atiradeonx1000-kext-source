@@ -990,7 +990,7 @@ extern int arbInternConstant();
 extern int arbDeclareVariable();
 extern int arbParseResultBinding();
 extern int arbParseOptionalSign();
-extern float arbParseFloatConstant(int param_1);
+extern double arbParseFloatConstant(int param_1);
 extern int arbParseLocalParamNumber();
 extern int arbParseEnvParamNumber();
 extern int arbParseTexCoordNumber();
