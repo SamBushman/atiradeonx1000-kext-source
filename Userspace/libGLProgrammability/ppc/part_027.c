@@ -3266,3 +3266,98 @@ int gl2_bindMatrixAttrib(linker, request)
   }
   return 0;
 }
+
+/* ===== OpenGL 2.1 backport (#15): m[i] = v with a non-square matrix and a non-constant index =====
+ * m[i] (see gl2_matIndex) is a chain of conditionals, which is not an l-value. The assignment is recognised by the shape of that chain and lowered to
+ *     (m.c0 = (i == 0) ? v : m.c0, m.c1 = (i == 1) ? v : m.c1, ..., m[i])
+ * for `=`, and with `m.ck op v` in place of v for `+= -= *= /=`. v is evaluated once per column that is tested, like every other operand of the lowering. */
+
+/* 1 when node is the conditional chain gl2_matIndex builds for a dynamic index; stores the matrix, the index expression and the column count. */
+int gl2_dynParse(node, base, index, cols)
+  unsigned char * node;
+  unsigned char ** base;
+  unsigned char ** index;
+  int * cols;
+{
+  unsigned char * condition;
+  unsigned char * trueBranch;
+  unsigned char * falseBranch;
+  int n;
+  
+  if ((node == (unsigned char *)0x0) || !gl2_vtableHas(node,(int)TIntermSelection__getAsSelectionNode)) {
+    return 0;
+  }
+  condition = *(unsigned char **)(node + 0x30);
+  trueBranch = *(unsigned char **)(node + 0x34);
+  falseBranch = *(unsigned char **)(node + 0x38);
+  if ((condition == (unsigned char *)0x0) || !gl2_vtableHas(condition,(int)TIntermBinary__getAsBinaryNode) || (*(int *)(condition + 0x30) != 0x1d)) {
+    return 0;
+  }
+  if ((trueBranch == (unsigned char *)0x0) || !gl2_vtableHas(trueBranch,(int)TIntermBinary__getAsBinaryNode) || (*(int *)(trueBranch + 0x30) != 0x2f)) {
+    return 0;
+  }
+  *base = *(unsigned char **)(trueBranch + 0x34);
+  *index = *(unsigned char **)(condition + 0x34);
+  n = 2;
+  while ((falseBranch != (unsigned char *)0x0) && gl2_vtableHas(falseBranch,(int)TIntermSelection__getAsSelectionNode)) {
+    n = n + 1;
+    falseBranch = *(unsigned char **)(falseBranch + 0x38);
+  }
+  *cols = n;
+  return 1;
+}
+
+unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
+  int parseContext;
+  uint assignOp;
+  unsigned char * left;
+  unsigned char * value;
+  uint line;
+{
+  unsigned char * base;
+  unsigned char * index;
+  int cols;
+  int k;
+  int binaryOp;
+  unsigned char * acc;
+  unsigned char * newValue;
+  unsigned char * selection;
+  unsigned char * assignment;
+  
+  if (!gl2_dynParse(left,&base,&index,&cols)) {
+    return (unsigned char *)0x0;
+  }
+  binaryOp = 0;
+  if (assignOp == 0x77) { binaryOp = 0x13; }
+  else if (assignOp == 0x78) { binaryOp = 0x14; }
+  else if (assignOp == 0x79) { binaryOp = 0x15; }
+  else if (assignOp == 0x7e) { binaryOp = 0x16; }
+  else if (assignOp != 0x76) {
+    gl2_matError(parseContext,(char *)line," operator not supported for a non-square matrix column","assign");
+    return (unsigned char *)0x0;
+  }
+  acc = gl2_matIndex(parseContext,base,index,line);
+  for (k = cols - 1; 0 <= k; k = k - 1) {
+    if (binaryOp == 0) {
+      newValue = gl2_dup(parseContext,value,line);
+    }
+    else {
+      newValue = gl2_binaryOp(parseContext,binaryOp,gl2_structField(parseContext,base,k,line),gl2_dup(parseContext,value,line),line);
+    }
+    selection = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
+                  (*(unsigned char **)parseContext,
+                   (int *)gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,index,line),gl2_makeIntConst(parseContext,k,line),line),
+                   (int *)newValue,(int *)gl2_structField(parseContext,base,k,line),line);
+    if (selection == (unsigned char *)0x0) {
+      gl2_matError(parseContext,(char *)line," cannot convert the value to a column of the matrix","assign");
+      return (unsigned char *)0x0;
+    }
+    assignment = (unsigned char *)TIntermediate__addAssign(*(unsigned char **)parseContext,0x76,gl2_structField(parseContext,base,k,line),selection,line);
+    if (assignment == (unsigned char *)0x0) {
+      gl2_matError(parseContext,(char *)line," cannot convert the value to a column of the matrix","assign");
+      return (unsigned char *)0x0;
+    }
+    acc = (unsigned char *)TIntermediate__addComma(*(unsigned char **)parseContext,assignment,acc,line);
+  }
+  return acc;
+}

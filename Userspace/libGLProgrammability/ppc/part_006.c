@@ -4783,6 +4783,22 @@ setTypeTmp1VtableCopy:
     scratchR7 = (char *)typeTmp1VtableAddr;
     goto checkStillShared3;
   case 0x51:
+    {
+      /* OpenGL 2 backport (#15): m[i] = v / m[i] op= v with a non-square matrix and a non-constant index */
+      unsigned char * dynBase;
+      unsigned char * dynIndex;
+      int dynCols;
+      if (gl2_dynParse(*(unsigned char **)(yyvsp + -0x50),&dynBase,&dynIndex,&dynCols)) {
+        yyvalNode = gl2_dynMatAssign((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+        yyvalNodeReg = yyvalNode;
+        typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+        typeTmp7VtableReg = typeTmp7Vtable[0];
+        if (yyvalNode == (unsigned char *)0x0) {
+          TParseContext__recover(parseContext);
+        }
+        break;
+      }
+    }
     lValueError = TParseContext__lValueErrorCheck
                        (parseContext,*(uint *)(yyvsp + -0x2c),"assign",
                         *(unsigned char **)(yyvsp + -0x50),scratchR7,staleR8Value,staleR9Value,scratchR10);

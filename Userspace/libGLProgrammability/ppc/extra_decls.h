@@ -347,3 +347,5 @@ extern int gl2_bindMatrixAttrib();
 extern void gl2_put();
 extern int gl2_isSpace();
 extern int gl2_isQualifier();
+extern int gl2_dynParse();
+extern unsigned char *gl2_dynMatAssign();
