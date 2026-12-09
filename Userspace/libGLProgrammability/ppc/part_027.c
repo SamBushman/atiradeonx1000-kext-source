@@ -2123,7 +2123,7 @@ unsigned char * gl2_matTimesVector(parseContext, mat, kind, cols, rows, vec, vec
 }
 
 /* Binary operators with a non-square matrix operand (called from the grammar actions for * / + - before the ordinary operator code). */
-unsigned char * gl2_matBinary(parseContext, op, left, right, line)
+unsigned char * gl2_matBinaryCore(parseContext, op, left, right, line)
   int parseContext;
   int op;
   unsigned char * left;
@@ -2210,7 +2210,7 @@ failed:
 }
 
 /* m[i]: a column of a non-square matrix (a constant index selects the field, anything else a chain of conditionals). */
-unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
+unsigned char * gl2_matIndexCore(parseContext, base, indexNode, line)
   int parseContext;
   unsigned char * base;
   unsigned char * indexNode;
@@ -2249,7 +2249,7 @@ unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
 }
 
 /* m op= x: the compound assignment of a non-square matrix operand (the target is evaluated twice, so it has to be a plain l-value). */
-unsigned char * gl2_matCompound(parseContext, assignOp, target, value, line)
+unsigned char * gl2_matCompoundCore(parseContext, assignOp, target, value, line)
   int parseContext;
   uint assignOp;
   unsigned char * target;
@@ -2376,7 +2376,7 @@ unsigned char * gl2_floatComp(parseContext, node, kind, size, k, line)
 }
 
 /* matCxR(...): scalars and vectors fill the columns in order, one scalar makes a diagonal matrix, one matrix is copied/resized (GLSL 1.20 5.4.2). */
-unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
+unsigned char * gl2_matCtorCallCore(parseContext, argsNode, function, line)
   int parseContext;
   unsigned char * argsNode;
   unsigned char * function;
@@ -3021,6 +3021,7 @@ char ** gl2_prepassStrings(str, numStrings, language, owned)
   int language;
   char *** owned;
 {
+  gl2_tempReset();
   int i;
   int found;
   char ** copy;
@@ -3347,7 +3348,7 @@ int gl2_dynParse(node, base, index, cols)
   return 1;
 }
 
-unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
+unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
   int parseContext;
   uint assignOp;
   unsigned char * left;
@@ -3408,4 +3409,259 @@ unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
     acc = (unsigned char *)TIntermediate__addComma(*(unsigned char **)parseContext,assignment,acc,line);
   }
   return acc;
+}
+
+
+/* ===== OpenGL 2.1 backport (#15): function calls used by a non-square matrix operation are evaluated once =====
+ * The lowering reads an operand several times (a tree node has one parent, so each read is a copy). A function call (or an already lowered
+ * comma expression) found in an operand is therefore assigned to a global temporary first,   (_bkt_<type><n> = call, ... , result)
+ * and the temporary is read instead. The temporaries are declared in the helper text the lexer injects (part_003.c). Each type has
+ * GL2_TEMPSLOTS of them per compile; when they are used up the operand is copied (evaluated more than once) as before. */
+static int gl2_tempUsed[18];
+
+void gl2_tempReset()
+{
+  int i;
+  for (i = 0; i < 18; i = i + 1) {
+    gl2_tempUsed[i] = 0;
+  }
+}
+
+/* The temporary type slot of node (0 float, 1 int, 2-4 vec2-4, 5-7 mat2-4, 8+ non-square matrix structures), -1 when none fits. */
+int gl2_tempSlot(node)
+  unsigned char * node;
+{
+  uint t [10];
+  int a;
+  int b;
+  int kind;
+  uint basic;
+  uint size;
+  
+  (**(code **)(*(uint *)node + 0x38))(t,node);
+  if ((t[9] & 0x200) != 0) {
+    return -1;
+  }
+  kind = gl2_classify(node,&a,&b);
+  if (kind == 4) {
+    return 8 + (a - 2) * 3 + (b - 2);
+  }
+  basic = t[9] >> 0x13 & 0x3f;
+  size = t[9] >> 0xb & 0xff;
+  if ((basic == 1) && (0 < size) && (size < 5)) {
+    if ((t[9] & 0x400) != 0) {
+      return 3 + size;
+    }
+    if (size == 1) {
+      return 0;
+    }
+    return size;
+  }
+  if ((basic == 2) && (size == 1) && ((t[9] & 0x400) == 0)) {
+    return 1;
+  }
+  return -1;
+}
+
+/* Name of temporary number n of a type slot into text (at least 12 bytes). */
+void gl2_tempName(slot, n, text)
+  int slot;
+  int n;
+  char * text;
+{
+  text[0] = '_'; text[1] = 'b'; text[2] = 'k'; text[3] = 't'; text[4] = '_';
+  if (slot == 0) { text[5] = 'f'; text[6] = '0' + n; text[7] = '\0'; }
+  else if (slot == 1) { text[5] = 'i'; text[6] = '0' + n; text[7] = '\0'; }
+  else if (slot < 5) { text[5] = 'v'; text[6] = '0' + slot; text[7] = '0' + n; text[8] = '\0'; }
+  else if (slot < 8) { text[5] = 'm'; text[6] = '0' + (slot - 3); text[7] = '0' + n; text[8] = '\0'; }
+  else {
+    text[5] = 's'; text[6] = '2' + (slot - 8) / 3; text[7] = '2' + (slot - 8) % 3; text[8] = '0' + n; text[9] = '\0';
+  }
+}
+
+unsigned char * gl2_tempSymbol(parseContext, text, line)
+  int parseContext;
+  char * text;
+  uint line;
+{
+  unsigned char * nameString;
+  uint allocatorArg [4];
+  unsigned char * symbol;
+  
+  nameString = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),8);
+  allocatorArg[0] = GetGlobalPoolAllocator();
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(nameString,text,(unsigned char *)allocatorArg);
+  symbol = gl2_findVariable(parseContext,nameString);
+  if (symbol == (unsigned char *)0x0) {
+    return (unsigned char *)0x0;
+  }
+  return (unsigned char *)TIntermediate__addSymbol
+                            (*(unsigned char **)parseContext,*(uint *)(symbol + 8),*(unsigned char **)(symbol + 4),symbol + 0xc,(int)line);
+}
+
+/* Replaces the call / comma expression in *slot by a temporary (and records the assignment in prefix); descends through the node kinds
+ * gl2_dup can copy. */
+void gl2_hoist(parseContext, slot, prefix, count, line)
+  int parseContext;
+  unsigned char ** slot;
+  unsigned char ** prefix;
+  int * count;
+  uint line;
+{
+  unsigned char * node;
+  int * aggregate;
+  int op;
+  int n;
+  int kind;
+  int i;
+  char text [16];
+  unsigned char * target;
+  unsigned char * source;
+  unsigned char * assignment;
+  unsigned char * sequence;
+  
+  node = *slot;
+  if (node == (unsigned char *)0x0) {
+    return;
+  }
+  if (gl2_vtableHas(node,(int)TIntermSymbol__getAsSymbolNode)) {
+    return;
+  }
+  if ((**(code **)(*(uint *)node + 0x18))(node) != 0) {
+    return;
+  }
+  if (gl2_vtableHas(node,(int)TIntermBinary__getAsBinaryNode)) {
+    gl2_hoist(parseContext,(unsigned char **)(node + 0x34),prefix,count,line);
+    gl2_hoist(parseContext,(unsigned char **)(node + 0x38),prefix,count,line);
+    return;
+  }
+  if (gl2_vtableHas(node,(int)TIntermUnary__compileNode)) {
+    gl2_hoist(parseContext,(unsigned char **)(node + 0x34),prefix,count,line);
+    return;
+  }
+  aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node);
+  if (aggregate == (int *)0x0) {
+    return;
+  }
+  op = aggregate[0xc];
+  if ((op == 2) || (op == 0x25)) {
+    kind = gl2_tempSlot(node);
+    if ((kind < 0) || (4 <= gl2_tempUsed[kind]) || (7 < *count)) {
+      return;
+    }
+    n = gl2_tempUsed[kind];
+    gl2_tempUsed[kind] = n + 1;
+    gl2_tempName(kind,n,text);
+    target = gl2_tempSymbol(parseContext,text,line);
+    source = gl2_tempSymbol(parseContext,text,line);
+    if ((target == (unsigned char *)0x0) || (source == (unsigned char *)0x0)) {
+      return;
+    }
+    assignment = (unsigned char *)TIntermediate__addAssign(*(unsigned char **)parseContext,0x76,target,node,line);
+    if (assignment == (unsigned char *)0x0) {
+      return;
+    }
+    prefix[*count] = assignment;
+    *count = *count + 1;
+    *slot = source;
+    return;
+  }
+  if ((op == 0) || ((0x65 < op) && (op < 0x76))) {
+    n = gl2_seqCount(node);
+    sequence = (unsigned char *)(**(code **)(*aggregate + 100))(aggregate);
+    for (i = 0; i < n; i = i + 1) {
+      gl2_hoist(parseContext,(unsigned char **)(*(int *)(sequence + 4) + i * 4),prefix,count,line);
+    }
+  }
+}
+
+/* result preceded by the recorded assignments, in order. */
+unsigned char * gl2_hoistWrap(parseContext, result, prefix, count, line)
+  int parseContext;
+  unsigned char * result;
+  unsigned char ** prefix;
+  int count;
+  uint line;
+{
+  int i;
+  
+  for (i = count - 1; (0 <= i) && (result != (unsigned char *)0x0); i = i - 1) {
+    result = (unsigned char *)TIntermediate__addComma(*(unsigned char **)parseContext,prefix[i],result,line);
+  }
+  return result;
+}
+
+unsigned char * gl2_matBinary(parseContext, op, left, right, line)
+  int parseContext;
+  int op;
+  unsigned char * left;
+  unsigned char * right;
+  uint line;
+{
+  unsigned char * prefix [8];
+  int count;
+  
+  count = 0;
+  gl2_hoist(parseContext,&left,prefix,&count,line);
+  gl2_hoist(parseContext,&right,prefix,&count,line);
+  return gl2_hoistWrap(parseContext,gl2_matBinaryCore(parseContext,op,left,right,line),prefix,count,line);
+}
+
+unsigned char * gl2_matIndex(parseContext, base, indexNode, line)
+  int parseContext;
+  unsigned char * base;
+  unsigned char * indexNode;
+  uint line;
+{
+  unsigned char * prefix [8];
+  int count;
+  
+  count = 0;
+  gl2_hoist(parseContext,&base,prefix,&count,line);
+  gl2_hoist(parseContext,&indexNode,prefix,&count,line);
+  return gl2_hoistWrap(parseContext,gl2_matIndexCore(parseContext,base,indexNode,line),prefix,count,line);
+}
+
+unsigned char * gl2_matCompound(parseContext, assignOp, target, value, line)
+  int parseContext;
+  uint assignOp;
+  unsigned char * target;
+  unsigned char * value;
+  uint line;
+{
+  unsigned char * prefix [8];
+  int count;
+  
+  count = 0;
+  gl2_hoist(parseContext,&value,prefix,&count,line);
+  return gl2_hoistWrap(parseContext,gl2_matCompoundCore(parseContext,assignOp,target,value,line),prefix,count,line);
+}
+
+unsigned char * gl2_matCtorCall(parseContext, argsNode, function, line)
+  int parseContext;
+  unsigned char * argsNode;
+  unsigned char * function;
+  uint line;
+{
+  unsigned char * prefix [8];
+  int count;
+  
+  count = 0;
+  gl2_hoist(parseContext,&argsNode,prefix,&count,line);
+  return gl2_hoistWrap(parseContext,gl2_matCtorCallCore(parseContext,argsNode,function,line),prefix,count,line);
+}
+
+unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
+  int parseContext;
+  uint assignOp;
+  unsigned char * left;
+  unsigned char * value;
+  uint line;
+{
+  unsigned char * prefix [8];
+  int count;
+  
+  count = 0;
+  gl2_hoist(parseContext,&value,prefix,&count,line);
+  return gl2_hoistWrap(parseContext,gl2_dynMatAssignCore(parseContext,assignOp,left,value,line),prefix,count,line);
 }

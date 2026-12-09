@@ -747,7 +747,8 @@ setTokenText:
             "4c1;r._bk4c2=x._bk4c2*y._bk4c2;r._bk4c3=x._bk4c3*y._bk4c3;return r;} _bk_mat4x3 _bk_matrixCompMult(_"
             "bk_mat4x3 x,_bk_mat4x3 y){_bk_mat4x3 r;r._bk4c0=x._bk4c0*y._bk4c0;r._bk4c1=x._bk4c1*y._bk4c1;r._bk4c"
             "2=x._bk4c2*y._bk4c2;r._bk4c3=x._bk4c3*y._bk4c3;return r;} "
-            /* END nonsquare_helpers */;
+            /* END nonsquare_helpers */
+            "float _bkt_f0,_bkt_f1,_bkt_f2,_bkt_f3; int _bkt_i0,_bkt_i1,_bkt_i2,_bkt_i3; vec2 _bkt_v20,_bkt_v21,_bkt_v22,_bkt_v23; vec3 _bkt_v30,_bkt_v31,_bkt_v32,_bkt_v33; vec4 _bkt_v40,_bkt_v41,_bkt_v42,_bkt_v43; mat2 _bkt_m20,_bkt_m21,_bkt_m22,_bkt_m23; mat3 _bkt_m30,_bkt_m31,_bkt_m32,_bkt_m33; mat4 _bkt_m40,_bkt_m41,_bkt_m42,_bkt_m43; _bk_mat2x3 _bkt_s230,_bkt_s231,_bkt_s232,_bkt_s233; _bk_mat2x4 _bkt_s240,_bkt_s241,_bkt_s242,_bkt_s243; _bk_mat3x2 _bkt_s320,_bkt_s321,_bkt_s322,_bkt_s323; _bk_mat3x4 _bkt_s340,_bkt_s341,_bkt_s342,_bkt_s343; _bk_mat4x2 _bkt_s420,_bkt_s421,_bkt_s422,_bkt_s423; _bk_mat4x3 _bkt_s430,_bkt_s431,_bkt_s432,_bkt_s433; ";
           int helperLen = sizeof(helperText) - 1;
           int tokLen = _strlen(tokenText);
           if (helperLen + tokLen < maxLengthOrResult) {
