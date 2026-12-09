@@ -1795,7 +1795,66 @@ unsigned char * gl2_dup(parseContext, node, line)
     }
     return gl2_binaryOp(parseContext,op,left,right,line);
   }
+  if (gl2_vtableHas(node,(int)TIntermUnary__compileNode)) {
+    /* unary operator (-x, !x, a built-in function of one argument): same operator on a copy of the operand */
+    (**(code **)(*(uint *)node + 0x38))(t,node);
+    copy = (unsigned char *)TIntermediate__addUnaryMath(*(unsigned char **)parseContext,*(int *)(node + 0x30),
+                                                       (int *)gl2_dup(parseContext,*(unsigned char **)(node + 0x34),line),line,
+                                                       *(unsigned char **)(parseContext + 4),0,0);
+    if (copy != (unsigned char *)0x0) {
+      (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+      return copy;
+    }
+  }
   aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node);
+  if ((aggregate != (int *)0x0) && (aggregate[0xc] == 2)) {
+    /* function call (user functions, and the helpers the matrix lowering injects: transpose, outerProduct, matrixCompMult). The copy calls the
+     * function again, so the value is computed twice: refused when the function has out/inout parameters (their side effects would repeat). */
+    int * source;
+    int * target;
+    int qualifier;
+    count = gl2_seqCount(node);
+    source = (int *)(**(code **)(*(uint *)aggregate + 0x78))(aggregate);
+    for (i = 0; i < count; i = i + 1) {
+      qualifier = *(int *)(source[1] + i * 4);
+      if ((qualifier == 10) || (qualifier == 0xb)) {
+        gl2_matError(parseContext,(char *)line," a function with out or inout parameters can not be called inside a non-square matrix operation; assign the result to a variable first","matrix");
+        return gl2_makeFloatConst(parseContext,0.0f,line);
+      }
+    }
+    (**(code **)(*(uint *)node + 0x38))(t,node);
+    if (count > 0) {
+      copy = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,gl2_dup(parseContext,gl2_seqChild(node,0),line),line);
+      for (i = 1; i < count; i = i + 1) {
+        copy = (unsigned char *)TIntermediate__growAggregate(*(unsigned char **)parseContext,copy,gl2_dup(parseContext,gl2_seqChild(node,i),line),line);
+      }
+    }
+    else {
+      copy = (unsigned char *)0x0;
+    }
+    copy = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,copy,2,line);
+    (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+    target = (int *)(**(code **)(*(uint *)copy + 0x1c))(copy);
+    TIntermAggregate__setName((unsigned char *)target,(unsigned char *)TIntermAggregate__getName((unsigned char *)aggregate));
+    if (TIntermAggregate__isUserDefined((unsigned char *)aggregate) != 0) {
+      TIntermAggregate__setUserDefined((unsigned char *)target);
+    }
+    source = (int *)(**(code **)(*(uint *)target + 0x78))(target);
+    for (i = 0; i < count; i = i + 1) {
+      int * qualifiers;
+      int pushed;
+      qualifiers = (int *)(**(code **)(*(uint *)aggregate + 0x78))(aggregate);
+      pushed = *(int *)(qualifiers[1] + i * 4);
+      if (source[2] == source[3]) {
+        std__vector_int_pool_allocator_int_____M_insert_aux((unsigned char *)source,(int *)source[2],&pushed);
+      }
+      else {
+        *(int *)source[2] = pushed;
+        source[2] = source[2] + 4;
+      }
+    }
+    return copy;
+  }
   if ((aggregate != (int *)0x0) && ((aggregate[0xc] == 0) || ((0x65 < aggregate[0xc]) && (aggregate[0xc] < 0x76)))) {
     count = gl2_seqCount(node);
     if (0 < count) {
@@ -1809,7 +1868,7 @@ unsigned char * gl2_dup(parseContext, node, line)
       return copy;
     }
   }
-  gl2_matError(parseContext,(char *)line," this operand is too complex for a non-square matrix operation; assign it to a variable first","matrix");
+  gl2_matError(parseContext,(char *)line," this operand is too complex for a non-square matrix operation (not a variable, field, index, constructor, function call or unary expression); assign it to a variable first","matrix");
   return gl2_makeFloatConst(parseContext,0.0f,line);
 }
 
