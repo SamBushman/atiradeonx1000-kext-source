@@ -3368,6 +3368,7 @@ loopSetParamScanIndex:
       }
       _free(childCursor);
     }
+    gl2_tempFloorRaise();
     ParseFunctionStack__pop(functionStack);
     lastOpIndexAtEnd = TPPStreamCompiler__LastOperationIndex(compiler);
     FunctionTable__setLastOp(*(unsigned char **)(compiler + 0x6c),functionIndex,lastOpIndexAtEnd);

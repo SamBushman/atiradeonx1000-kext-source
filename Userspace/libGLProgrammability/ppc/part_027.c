@@ -3531,6 +3531,7 @@ void gl2_tempReset()
   for (i = 0; i < 18; i = i + 1) {
     gl2_tempUsed[i] = 0;
   }
+  gl2_tempFloorReset();
 }
 
 /* The temporary type slot of node (0 float, 1 int, 2-4 vec2-4, 5-7 mat2-4, 8+ non-square matrix structures), -1 when none fits. */

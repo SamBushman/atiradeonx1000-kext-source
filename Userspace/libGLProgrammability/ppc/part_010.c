@@ -55,6 +55,29 @@ int __ZN18TemporaryAllocatorD4Ev(this)
   return;
 }
 
+/* OpenGL 2 backport (tiger-opengl2-backport #26): the PP stream has no per-function register scope, but the allocator hands the same slot numbers to a callee body (released at its end)
+ * and to the temporaries the caller keeps alive across the call (parameter copies, copied results), so a later call overwrote them. gl2TempFloor[class] = number of slots ever handed out
+ * when the last function body finished; later allocations start above it. Reset per compile in gl2_tempReset. */
+int gl2TempFloor[0x19];
+int gl2TempHigh[0x19];
+
+void gl2_tempFloorReset(void)
+{
+  int c;
+  for (c = 0; c < 0x19; c = c + 1) {
+    gl2TempFloor[c] = 0;
+    gl2TempHigh[c] = 0;
+  }
+}
+
+void gl2_tempFloorRaise(void)
+{
+  int c;
+  for (c = 0; c < 0x19; c = c + 1) {
+    gl2TempFloor[c] = gl2TempHigh[c];
+  }
+}
+
 /* TemporaryAllocator__getTemporary @ 0x97bb9f0c (408 bytes) */
 int TemporaryAllocator__getTemporary(this, glType)
   unsigned char * this;
@@ -87,9 +110,10 @@ int TemporaryAllocator__getTemporary(this, glType)
     }
   }
   classOffset = classIdx * 4;
-  slotOffset = 0;
-  if (*(uint *)(this + classOffset + 100) != 0) {
-    slotPtr = *(int **)(this + classOffset);
+  loopIndex = (uint)gl2TempFloor[classIdx];
+  slotOffset = loopIndex * 4;
+  if (*(uint *)(this + classOffset + 100) > loopIndex) {
+    slotPtr = (int *)(*(int *)(this + classOffset) + slotOffset);
     slotValue = *slotPtr;
     while (slotValue != 0) {
       loopIndex = loopIndex + 1;
@@ -99,7 +123,7 @@ int TemporaryAllocator__getTemporary(this, glType)
       slotValue = *slotPtr;
     }
   }
-  if (*(uint *)(this + classOffset + 100) <= loopIndex) {
+  while (*(uint *)(this + classOffset + 100) <= loopIndex) {
     allocation = _malloc(*(uint *)(this + classOffset + 100) * 4 + 0x40);
     remaining = *(int *)(this + classOffset + 100);
     copyIdx = 0;
@@ -130,6 +154,9 @@ int TemporaryAllocator__getTemporary(this, glType)
     }
   }
   *(undefined4 *)(slotOffset + *(int *)(this + classOffset)) = 1;
+  if ((int)loopIndex + 1 > gl2TempHigh[classIdx]) {
+    gl2TempHigh[classIdx] = (int)loopIndex + 1;
+  }
   return loopIndex;
 }
 

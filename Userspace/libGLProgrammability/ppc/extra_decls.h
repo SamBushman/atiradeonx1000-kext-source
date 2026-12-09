@@ -360,3 +360,6 @@ extern int gl2_dynParseFull();
 extern unsigned char *gl2_dynColumnRef();
 extern void gl2_tempReset();
 extern int gl2_tempSlot();
+
+extern void gl2_tempFloorReset();
+extern void gl2_tempFloorRaise();
