@@ -903,10 +903,10 @@ loopCheckUpdateFlag:
         if (*(int *)(lookedUpVariable + 0x14) == 0) {
           variableTypeBits = *(uint *)(lookedUpVariable + 0x30);
           if ((variableTypeBits & 0x400) == 0) {
-            componentCount = ((int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18 & 0xf);
+            componentCount = (int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18;
           }
           else {
-            componentCount = ((int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18 & 0xf);
+            componentCount = (int)(variableTypeBits << 0xd | variableTypeBits >> 0x13) >> 0x18;
             componentCount = componentCount * componentCount;
           }
         }
@@ -2039,10 +2039,10 @@ loopCallNewNodeVirtual28:
         if (newNode[5] == 0) {
           variableBitsCopy = newNode[0xc];
           if ((variableBitsCopy & 0x400) == 0) {
-            typeSize = ((int)(variableBitsCopy << 0xd | variableBitsCopy >> 0x13) >> 0x18 & 0xf);
+            typeSize = (int)(variableBitsCopy << 0xd | variableBitsCopy >> 0x13) >> 0x18;
           }
           else {
-            typeSize = ((int)(variableBitsCopy << 0xd | variableBitsCopy >> 0x13) >> 0x18 & 0xf);
+            typeSize = (int)(variableBitsCopy << 0xd | variableBitsCopy >> 0x13) >> 0x18;
             typeSize = typeSize * typeSize;
           }
         }
@@ -2167,10 +2167,10 @@ setParseResult:
       if (newNode[5] == 0) {
         variableBits = newNode[0xc];
         if ((variableBits & 0x400) == 0) {
-          typeSize = ((int)(variableBits << 0xd | variableBits >> 0x13) >> 0x18 & 0xf);
+          typeSize = (int)(variableBits << 0xd | variableBits >> 0x13) >> 0x18;
         }
         else {
-          typeSize = ((int)(variableBits << 0xd | variableBits >> 0x13) >> 0x18 & 0xf);
+          typeSize = (int)(variableBits << 0xd | variableBits >> 0x13) >> 0x18;
           typeSize = typeSize * typeSize;
         }
       }
@@ -2678,10 +2678,10 @@ int TParseContext__addConstVectorNode(this, vectorFields, intermTyped, line, scr
   }
   (**(code **)(*(int *)intermAggregate + 0x38))(typeTempOverlay,intermAggregate);
   if ((typeTempBits & 0x400) == 0) {
-    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
   }
   else {
-    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
     objectSize = objectSize * objectSize;
   }
   poolAllocator = (unsigned char *)((int (*)())GetGlobalPoolAllocator)();
@@ -2726,10 +2726,10 @@ setFieldCount:
     do {
       (**(code **)(*(int *)intermTyped + 0x38))(typeTempOverlay,intermTyped);
       if ((typeTempBits & 0x400) == 0) {
-        nodeComponentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+        nodeComponentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
       }
       else {
-        nodeComponentCount = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+        nodeComponentCount = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
         nodeComponentCount = nodeComponentCount * nodeComponentCount;
       }
       typeTempOverlay[0] = &PTR___ZN5TTypeD1Ev_a7b7d4d0;
@@ -2789,7 +2789,7 @@ int TParseContext__addConstMatrixNode(this, columnIndex, intermTyped, line)
   (**(code **)(*(int *)intermTyped + 0x38))(typeTemp,intermTyped);
   typeTemp[0] = &PTR___ZN5TTypeD1Ev_a7b7d4d0;
   columnOffset = columnIndex;
-  if (((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf) <= columnIndex) {
+  if ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 <= columnIndex) {
     fwdR5 = "";
     fwdR6 = "[";
     scratchR7 = "matrix field selection out of range \'%d\'";
@@ -2807,7 +2807,7 @@ int TParseContext__addConstMatrixNode(this, columnIndex, intermTyped, line)
     resultNode = TIntermediate__addConstantUnion
                       (*(unsigned char **)this,
                        (unsigned char *)
-                       (constArray + (((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf)) * columnOffset * 4),
+                       (constArray + ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18) * columnOffset * 4),
                        (unsigned char *)typeTemp,line);
     return resultNode;
   }
@@ -2819,10 +2819,10 @@ int TParseContext__addConstMatrixNode(this, columnIndex, intermTyped, line)
   }
   (**(code **)(*(int *)intermAggregate + 0x38))((unsigned char *)typeTemp,intermAggregate);
   if ((typeTempBits & 0x400) == 0) {
-    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
   }
   else {
-    objectSize = ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf);
+    objectSize = (int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18;
     objectSize = objectSize * objectSize;
   }
   poolAllocator = (unsigned char *)((int (*)())GetGlobalPoolAllocator)();
@@ -2858,7 +2858,7 @@ storeTypeTemp:
     (**(code **)(*(int *)intermAggregate + 0x38))(typeTemp,intermAggregate);
     resultNode = TIntermediate__addConstantUnion
                       (*(unsigned char **)this,
-                       newConstArray + (((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18 & 0xf)) * columnOffset * 4,
+                       newConstArray + ((int)(typeTempBits << 0xd | typeTempBits >> 0x13) >> 0x18) * columnOffset * 4,
                        (unsigned char *)typeTemp,line);
   }
   return resultNode;

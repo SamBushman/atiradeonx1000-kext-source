@@ -241,10 +241,10 @@ int TType__getInstanceSize(this)
   
   typeBits = *(uint *)(this + 0x24);
   if ((typeBits & 0x400) != 0) {
-    nominalSize = ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
+    nominalSize = (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
     return nominalSize * nominalSize;
   }
-  return ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
+  return (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
 }
 
 /* TType__isMatrix @ 0x97c31334 (12 bytes) */
@@ -261,7 +261,7 @@ int TType__isVector(this)
   uint typeBits;
   
   typeBits = *(uint *)(this + 0x24);
-  if (((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf) < 2) {
+  if ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 < 2) {
     return 0;
   }
   if ((typeBits & 0x400) != 0) {
@@ -391,7 +391,7 @@ int TType__changeQualifier(this, qualifier)
 int TType__getNominalSize(this)
   unsigned char * this;
 {
-  return ((int)(*(uint *)(this + 0x24) << 0xd | *(uint *)(this + 0x24) >> 0x13) >> 0x18 & 0xf);  /* low nibble: the high nibble marks a lowered non-square matrix (tiger-opengl2-backport #15) */
+  return (int)(*(uint *)(this + 0x24) << 0xd | *(uint *)(this + 0x24) >> 0x13) >> 0x18;
 }
 
 /* std___Rb_tree_rotate_left @ 0x97c314f8 (92 bytes) */
@@ -991,7 +991,7 @@ int TIntermTyped__getQualifier(this)
 int TIntermTyped__getNominalSize(this)
   unsigned char * this;
 {
-  return ((int)(*(uint *)(this + 0x2c) << 0xd | *(uint *)(this + 0x2c) >> 0x13) >> 0x18 & 0xf);
+  return (int)(*(uint *)(this + 0x2c) << 0xd | *(uint *)(this + 0x2c) >> 0x13) >> 0x18;
 }
 
 /* TIntermTyped__getSize @ 0x97c31f24 (40 bytes) */
@@ -1003,10 +1003,10 @@ int TIntermTyped__getSize(this)
   
   typeBits = *(uint *)(this + 0x2c);
   if ((typeBits & 0x400) != 0) {
-    nominalSize = ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
+    nominalSize = (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
     return nominalSize * nominalSize;
   }
-  return ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf);
+  return (int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18;
 }
 
 /* TIntermTyped__isMatrix @ 0x97c31f4c (12 bytes) */
@@ -1030,7 +1030,7 @@ int TIntermTyped__isVector(this)
   uint typeBits;
   
   typeBits = *(uint *)(this + 0x2c);
-  if (((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 & 0xf) < 2) {
+  if ((int)(typeBits << 0xd | typeBits >> 0x13) >> 0x18 < 2) {
     return 0;
   }
   if ((typeBits & 0x400) != 0) {
