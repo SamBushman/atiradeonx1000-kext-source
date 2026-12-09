@@ -3704,7 +3704,12 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
     int matCols;
     int matCol;
     int matBase;
-    matBase = gl2_colSuffix(*(char **)(binding + 8),&matCols,&matCol);
+    int matElem;
+    int matNameLen;
+    matBase = -1;
+    if (gl2_splitColumn(*(char **)(binding + 8),&matNameLen,&matElem,&matCols,&matCol)) {
+      matBase = matNameLen;
+    }
     if (bufSize == 0) {
       if (lengthOut != (long *)0x0) {
         *lengthOut = 0;
@@ -3713,8 +3718,14 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
     else {
       _strncpy(str,*(char **)(binding + 8),bufSize);
       str[bufSize + -1] = '\0';
-      if ((matBase >= 0) && (matBase < bufSize)) {
-        str[matBase] = '\0';
+      if (matBase >= 0) {
+        /* the matrix name; an array of matrices is "m[0]" like any other array */
+        char * full;
+        int k;
+        full = *(char **)(binding + 8);
+        for (k = 0; (k < matBase) && (k < bufSize - 1); k = k + 1) { str[k] = full[k]; }
+        if ((matElem >= 0) && (k + 3 < bufSize)) { str[k++] = '['; str[k++] = '0'; str[k++] = ']'; }
+        str[k] = '\0';
       }
       if (lengthOut != (long *)0x0) {
         nameLength = _strlen(str);
@@ -3723,6 +3734,9 @@ int TGenericLinker__getActiveUniform(this, index, bufSize, lengthOut, sizeOut, t
     }
     if (sizeOut != (long *)0x0) {
       activeSize = Binding__GetActualSize(binding);
+      if (matBase >= 0) {
+        activeSize = gl2_matrixReportedSize(*(unsigned char **)(this + 4),binding);
+      }
       *sizeOut = activeSize;
     }
     if (typeOut != (ulong *)0x0) {

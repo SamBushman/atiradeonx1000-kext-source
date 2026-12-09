@@ -2435,7 +2435,41 @@ int gl2_colSuffix(name, cols, col)
   return n - 7;
 }
 
-/* 1 when the active uniform binding is reported to the application (not a column of a matrix whose earlier column is also active). */
+/* Splits the name of a matrix column uniform "m._bk3c1" or "m[2]._bk3c1": the length of the matrix name (without the element index) in *baseLen,
+ * the element index in *elem (-1 for a single matrix), and C and J. Returns 0 when the name is not a matrix column. */
+int gl2_splitColumn(name, baseLen, elem, cols, col)
+  char * name;
+  int * baseLen;
+  int * elem;
+  int * cols;
+  int * col;
+{
+  int n;
+  int i;
+  int value;
+  
+  n = gl2_colSuffix(name,cols,col);
+  if (n < 0) {
+    return 0;
+  }
+  *baseLen = n;
+  *elem = -1;
+  if ((n > 2) && (name[n - 1] == ']')) {
+    for (i = n - 2; (i > 0) && (name[i] != '['); i = i - 1) { }
+    if (name[i] == '[') {
+      value = 0;
+      for (n = i + 1; name[n] != ']'; n = n + 1) {
+        value = value * 10 + (name[n] - '0');
+      }
+      *baseLen = i;
+      *elem = value;
+    }
+  }
+  return 1;
+}
+
+/* 1 when the active uniform binding is reported to the application: not a column of a matrix (or an element of an array of matrices) whose
+ * earlier column or element is also active. An array of matrices is one uniform named "m[0]", like any other array. */
 int gl2_isReportedUniform(table, binding)
   unsigned char * table;
   unsigned char * binding;
@@ -2444,16 +2478,18 @@ int gl2_isReportedUniform(table, binding)
   int cols;
   int col;
   int base;
+  int elem;
   int i;
   int count;
   unsigned char * other;
   char * otherName;
   int otherCols;
   int otherCol;
+  int otherBase;
+  int otherElem;
   
   name = *(char **)(binding + 8);
-  base = gl2_colSuffix(name,&cols,&col);
-  if ((base < 0) || (col == 0)) {
+  if (!gl2_splitColumn(name,&base,&elem,&cols,&col)) {
     return 1;
   }
   count = *(int *)(table + 0x20);
@@ -2463,11 +2499,52 @@ int gl2_isReportedUniform(table, binding)
       continue;
     }
     otherName = *(char **)(other + 8);
-    if ((gl2_colSuffix(otherName,&otherCols,&otherCol) == base) && (otherCols == cols) && (otherCol < col) && (_memcmp(otherName,name,base) == 0)) {
+    if (gl2_splitColumn(otherName,&otherBase,&otherElem,&otherCols,&otherCol) && (otherBase == base) && (otherCols == cols) &&
+        (_memcmp(otherName,name,base) == 0) && ((otherElem < elem) || ((otherElem == elem) && (otherCol < col)))) {
       return 0;
     }
   }
   return 1;
+}
+
+/* Size glGetActiveUniform reports for a matrix: 1, or the highest active element index + 1 for an array of matrices. */
+int gl2_matrixReportedSize(table, binding)
+  unsigned char * table;
+  unsigned char * binding;
+{
+  char * name;
+  int cols;
+  int col;
+  int base;
+  int elem;
+  int i;
+  int count;
+  int size;
+  unsigned char * other;
+  char * otherName;
+  int otherCols;
+  int otherCol;
+  int otherBase;
+  int otherElem;
+  
+  name = *(char **)(binding + 8);
+  if (!gl2_splitColumn(name,&base,&elem,&cols,&col) || (elem < 0)) {
+    return 1;
+  }
+  size = elem + 1;
+  count = *(int *)(table + 0x20);
+  for (i = 0; i < count; i = i + 1) {
+    other = (unsigned char *)BindingTable__FindUniformBindingByIndex(table,i);
+    if (other == (unsigned char *)0x0) {
+      continue;
+    }
+    otherName = *(char **)(other + 8);
+    if (gl2_splitColumn(otherName,&otherBase,&otherElem,&otherCols,&otherCol) && (otherBase == base) && (otherCols == cols) &&
+        (_memcmp(otherName,name,base) == 0) && (otherElem + 1 > size)) {
+      size = otherElem + 1;
+    }
+  }
+  return size;
 }
 
 /* Number of uniforms the application sees. */

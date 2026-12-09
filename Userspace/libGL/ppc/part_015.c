@@ -34,31 +34,47 @@ int gl2_matrixColumnLocation(program, location, element, column)
     type = 0;
     name[0] = 0;
     _glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
-    if ((type < 0x8b65) || (type > 0x8b6a) || (_glGetUniformLocation(program,name) != location)) {
+    if ((type < 0x8b65) || (type > 0x8b6a)) {
       continue;
     }
     /* the column count C of GL_FLOAT_MAT2x3,2x4,3x2,3x4,4x2,4x3 */
     cols = 2 + (type - 0x8b65) / 2;
     n = length;
-    /* "m[3]" (element 3 of an array of matrices): the element index moves by `element` */
+    /* an array of matrices is reported as "m[0]" with size = number of elements; `location` is the first column of one of its elements */
     open = -1;
-    if ((n > 2) && (name[n - 1] == ']')) {
+    if ((n > 3) && (name[n - 1] == ']')) {
       for (index = n - 2; index >= 0 && name[index] != '['; index = index - 1) { }
       open = index;
     }
     digits = 0;
     if (open >= 0) {
-      int base;
+      int e;
+      int match;
       int value;
       char text [12];
       int t;
-      base = 0;
-      for (index = open + 1; index < n - 1; index = index + 1) {
-        base = base * 10 + (name[index] - '0');
+      match = -1;
+      for (e = 0; (e < size) && (match < 0); e = e + 1) {
+        digits = 0;
+        for (index = 0; index < open; index = index + 1) { probe[digits++] = name[index]; }
+        probe[digits++] = '[';
+        value = e;
+        t = 0;
+        if (value == 0) { text[t++] = '0'; }
+        while (value > 0) { text[t++] = (char)('0' + value % 10); value = value / 10; }
+        while (t > 0) { probe[digits++] = text[--t]; }
+        probe[digits++] = ']';
+        probe[digits] = 0;
+        if (_glGetUniformLocation(program,probe) == location) { match = e; }
       }
+      if (match < 0) {
+        continue;
+      }
+      /* element match + element of the array */
+      digits = 0;
       for (index = 0; index < open; index = index + 1) { probe[digits++] = name[index]; }
       probe[digits++] = '[';
-      value = base + element;
+      value = match + element;
       t = 0;
       if (value == 0) { text[t++] = '0'; }
       while (value > 0) { text[t++] = (char)('0' + value % 10); value = value / 10; }
@@ -66,6 +82,9 @@ int gl2_matrixColumnLocation(program, location, element, column)
       probe[digits++] = ']';
     }
     else {
+      if (_glGetUniformLocation(program,name) != location) {
+        continue;
+      }
       for (index = 0; index < n; index = index + 1) { probe[digits++] = name[index]; }
     }
     probe[digits++] = '.';

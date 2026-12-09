@@ -331,3 +331,5 @@ extern int gl2_reportedUniformCount();
 extern unsigned char *gl2_reportedUniformAt();
 extern unsigned int gl2_matrixGLType();
 extern int gl2_isUniformChain();
+extern int gl2_splitColumn();
+extern int gl2_matrixReportedSize();

@@ -1170,10 +1170,17 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           int column;
           char suffix [8];
           /* tried in column order, so the first active column wins; the column count of the matrix is not known from the name */
-          for (column = 0; (column < 12) && (location == 0xffffffff); column = column + 1) {
+          /* the second 12 are the first element of an array of matrices: "m" means "m[0]" */
+          for (column = 0; (column < 24) && (location == 0xffffffff); column = column + 1) {
             suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
-            suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + column / 3); suffix[7] = 0;
+            suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + (column % 12) / 3); suffix[7] = 0;
             Binding__SetName(probe,str);
+            if (column >= 12) {
+              if (str[_strlen(str) - 1] == ']') {
+                break;
+              }
+              Binding__CatName(probe,"[0]");
+            }
             Binding__CatName(probe,suffix);
             found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
             if (found != (unsigned char *)0x0) {
