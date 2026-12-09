@@ -22,6 +22,7 @@ int gl2_matrixColumnLocation(program, location, element, column)
   int n;
   int open;
   int index;
+  int digits;
   
   count = 0;
   _glGetProgramiv(program,0x8b86,&count);
@@ -49,7 +50,6 @@ int gl2_matrixColumnLocation(program, location, element, column)
     }
     if (open >= 0) {
       int base;
-      int digits;
       base = 0;
       for (digits = open + 1; digits < n - 1; digits = digits + 1) {
         base = base * 10 + (name[digits] - '0');
