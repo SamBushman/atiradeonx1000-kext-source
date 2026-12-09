@@ -2526,3 +2526,27 @@ unsigned int gl2_matrixGLType(cols, columnType)
   /* GL_FLOAT_MAT2x3 0x8B65, 2x4 0x8B66, 3x2 0x8B67, 3x4 0x8B68, 4x2 0x8B69, 4x3 0x8B6A */
   return 0x8b65 + (cols - 2) * 2 + ((rows < cols) ? rows - 2 : rows - 3);
 }
+
+/* 1 when node is a uniform or an element/member selected from one (m, m[1], m[1].c0): the type of an index node carries no storage qualifier, so the
+ * chain of index and field-select nodes is followed down to the symbol. Used for the members of uniform structures and of arrays of them. */
+int gl2_isUniformChain(node)
+  unsigned char * node;
+{
+  int depth;
+  int op;
+  
+  for (depth = 0; (depth < 8) && (node != (unsigned char *)0x0); depth = depth + 1) {
+    if ((**(code **)(*(int *)node + 0x44))(node) == 6) {
+      return 1;
+    }
+    if (!gl2_vtableHas(node,(int)TIntermBinary__getAsBinaryNode)) {
+      return 0;
+    }
+    op = *(int *)(node + 0x30);
+    if ((op != 0x2d) && (op != 0x2f)) {
+      return 0;
+    }
+    node = *(unsigned char **)(node + 0x34);
+  }
+  return 0;
+}

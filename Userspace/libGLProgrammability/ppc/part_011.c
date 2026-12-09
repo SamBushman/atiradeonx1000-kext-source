@@ -2257,7 +2257,7 @@ loopStoreResultOperand:
       ParseSymbol__CatName(leftSymbol,".");
       fieldType = *(int **)(*(int *)(structTypeFields + 4) + fieldIndex * 8);
       /* OpenGL 2 backport (#15): a member of a uniform structure is a uniform (the member type itself carries no qualifier) */
-      if ((**(code **)(**(int **)(this + 0x34) + 0x44))(*(int **)(this + 0x34)) == 6) {
+      if (gl2_isUniformChain(*(unsigned char **)(this + 0x34))) {
         fieldType = (int *)gl2_uniformFieldType((unsigned char *)fieldType);
       }
       fieldTypeVtable = *fieldType;
