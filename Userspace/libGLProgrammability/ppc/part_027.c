@@ -1227,3 +1227,326 @@ int TIntermConstantUnion__getAsConstantUnion()
   return;
 }
 
+/* ======================================================================================================================================
+ * OpenGL 2 backport (tiger-opengl2-backport #15/#20, Dec 2026): GLSL 1.20 array constructors, array initializers and length().
+ * NEW code, not in the stock binary. The grammar rules 216-220 (tables gl2_yy* at the end of part_006.c) call these from yyparse.
+ *   - the array constructor type float[3] is the constructor op of float with 0x8000 and the count N << 16 or'ed in (function+0x4c);
+ *   - rule 14 (function_call) turns a call of such a constructor into the argument aggregate typed as an array (gl2_arrayCtorCall);
+ *   - rules 219/220 (single_declaration with initializer) declare the array and lower the initializer to one element assignment a[i] = e_i;
+ *   - rule 218 (array.length()) becomes an int constant.
+ * Value stack entries are 0x2c bytes: +0 line, +4 op/string, +8 node, +0x10.. type words (see notes_ttype_layout.md).
+ * ====================================================================================================================================== */
+unsigned char * gl2_makeIntConst(parseContext, value, line)
+  int parseContext;
+  int value;
+  uint line;
+{
+  uint typeBuf [10];
+  int i;
+  unsigned char * constArray;
+  
+  for (i = 0; i < 10; i = i + 1) {
+    typeBuf[i] = 0;
+  }
+  typeBuf[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
+  typeBuf[9] = 0x4100800;
+  constArray = (unsigned char *)TPoolAllocator__allocate((unsigned char *)GetGlobalPoolAllocator(),4);
+  *(int *)constArray = value;
+  return (unsigned char *)TIntermediate__addConstantUnion(*(unsigned char **)parseContext,constArray,(unsigned char *)typeBuf,line);
+}
+
+/* Number of children of an aggregate node, -1 when the node is not an aggregate. */
+int gl2_seqCount(node)
+  unsigned char * node;
+{
+  int * aggregate;
+  int sequence;
+  
+  if (node == (unsigned char *)0x0) {
+    return -1;
+  }
+  aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node);
+  if (aggregate == (int *)0x0) {
+    return -1;
+  }
+  sequence = (**(code **)(*aggregate + 100))(aggregate);
+  return (*(int *)(sequence + 8) - *(int *)(sequence + 4)) >> 2;
+}
+
+unsigned char * gl2_seqChild(node, index)
+  unsigned char * node;
+  int index;
+{
+  int * aggregate;
+  int sequence;
+  
+  aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node);
+  sequence = (**(code **)(*aggregate + 100))(aggregate);
+  return *(unsigned char **)(*(int *)(sequence + 4) + index * 4);
+}
+
+/* Innermost declaration of a variable by name (TString *), 0 if none. */
+unsigned char * gl2_findVariable(parseContext, name)
+  int parseContext;
+  unsigned char * name;
+{
+  int * levels;
+  int begin;
+  int idx;
+  int current;
+  int found [4];
+  int symbol;
+  
+  levels = *(int **)(parseContext + 4);
+  begin = *levels;
+  for (idx = ((levels[1] - begin) >> 2) + -1; -1 < idx; idx = idx + -1) {
+    current = *(int *)(begin + idx * 4);
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)found,current,name);
+    if (found[0] != *(int *)(current + 4)) {
+      symbol = *(int *)(found[0] + 0x18);
+      if (symbol != 0) {
+        return (unsigned char *)symbol;
+      }
+    }
+  }
+  return (unsigned char *)0x0;
+}
+
+/* Constant positive int value of a constant_expression node, 0 when it is not one. */
+int gl2_constIntValue(node)
+  int * node;
+{
+  int * unionNode;
+  int basicType;
+  
+  if (node == (int *)0x0) {
+    return 0;
+  }
+  unionNode = (int *)(**(code **)(*node + 0x18))(node);
+  if (unionNode == (int *)0x0) {
+    return 0;
+  }
+  basicType = (**(code **)(*unionNode + 0x40))(unionNode);
+  if ((basicType != 2) || (*(int *)unionNode[0xc] < 1)) {
+    return 0;
+  }
+  return *(int *)unionNode[0xc];
+}
+
+/* Rules 216/217: constructor_identifier [ constant_expression ] / [ ].  entry = the constructor_identifier value, sizeEntry = the constant_expression
+ * entry (0 for the unsized form). Returns the constructor op word of the array constructor. */
+uint gl2_arrayCtorOp(parseContext, entry, sizeEntry)
+  int parseContext;
+  unsigned char * entry;
+  unsigned char * sizeEntry;
+{
+  uint op;
+  int count;
+  
+  op = *(uint *)(entry + 4);
+  count = 0;
+  if ((op & 0x8000) != 0) {
+    TParseContext__error(parseContext,*(char **)entry," arrays of arrays are not supported","[","",0,0,0);
+    TParseContext__recover(parseContext);
+    return op;
+  }
+  if (op == 0x75) {
+    TParseContext__error(parseContext,*(char **)entry," array constructors of structures are not supported","[","",0,0,0);
+    TParseContext__recover(parseContext);
+    return op;
+  }
+  if (sizeEntry != (unsigned char *)0x0) {
+    count = gl2_constIntValue(*(int **)(sizeEntry + 8));
+    if ((count < 1) || (0x7fff < count)) {
+      TParseContext__error(parseContext,*(char **)entry," array size must be a positive integer constant","[","",0,0,0);
+      TParseContext__recover(parseContext);
+      count = 1;
+    }
+  }
+  return op | 0x8000 | (uint)count << 16;
+}
+
+/* Rule 14 with an array constructor: the argument aggregate becomes an array-typed node (EOpNull aggregate). */
+unsigned char * gl2_arrayCtorCall(parseContext, argsNode, opWord, line)
+  int parseContext;
+  unsigned char * argsNode;
+  uint opWord;
+  uint line;
+{
+  uint typeBuf [10];
+  uint op;
+  uint basic;
+  uint size;
+  uint matrix;
+  int count;
+  int i;
+  int declared;
+  unsigned char * node;
+  
+  op = opWord & 0xff;
+  declared = (int)(opWord >> 16 & 0x7fff);
+  count = gl2_seqCount(argsNode);
+  if ((count < 1) || ((declared != 0) && (count != declared))) {
+    TParseContext__error(parseContext,(char *)line," wrong number of arguments for the array constructor","constructor","",0,0,0);
+    TParseContext__recover(parseContext);
+    return (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,op,line);
+  }
+  if (op < 0x66 || 0x74 < op) {
+    TParseContext__error(parseContext,(char *)line," unsupported array constructor type","constructor","",0,0,0);
+    TParseContext__recover(parseContext);
+    return (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,op,line);
+  }
+  matrix = 0;
+  size = 1;
+  if (op == 0x66) { basic = 2; }
+  else if (op == 0x67) { basic = 3; }
+  else if (op == 0x68) { basic = 1; }
+  else if (op < 0x6c) { basic = 1; size = op - 0x67; }
+  else if (op < 0x6f) { basic = 3; size = op - 0x6a; }
+  else if (op < 0x72) { basic = 2; size = op - 0x6d; }
+  else { basic = 1; size = op - 0x70; matrix = 1; }
+  for (i = 0; i < 10; i = i + 1) {
+    typeBuf[i] = 0;
+  }
+  typeBuf[0] = (uint)&PTR___ZN5TTypeD1Ev_a7b7d640;
+  typeBuf[1] = (uint)count;
+  typeBuf[9] = basic << 0x13 | size << 0xb | matrix << 10 | 0x200;
+  node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,argsNode,0,line);
+  (**(code **)(*(uint *)node + 0x34))(node,(unsigned char *)typeBuf);
+  return node;
+}
+
+/* Rules 219/220: fully_specified_type IDENTIFIER [ constant_expression ] = initializer (sizeEntry 0: IDENTIFIER [ ] = initializer).
+ * Declares the array through arrayErrorCheck exactly like rules 123/124, then returns the aggregate of the assignments a[i] = e_i. */
+unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEntry, sizeEntry, initEntry)
+  int parseContext;
+  unsigned char * typeEntry;
+  unsigned char * identEntry;
+  unsigned char * bracketEntry;
+  unsigned char * sizeEntry;
+  unsigned char * initEntry;
+{
+  uint elemType [10];
+  uint initType [10];
+  uint qualifier;
+  uint line;
+  int count;
+  int declared;
+  int i;
+  int failed;
+  int * levels;
+  unsigned char * initNode;
+  unsigned char * sizeNode;
+  unsigned char * variable;
+  unsigned char * symbolNode;
+  unsigned char * indexNode;
+  unsigned char * elemNode;
+  unsigned char * assignNode;
+  unsigned char * result;
+  unsigned char * constArray;
+  
+  line = *(uint *)identEntry;
+  if (TParseContext__structQualifierErrorCheck(parseContext,line,typeEntry + 0x10,0,0,0,0) != 0) {
+    TParseContext__recover(parseContext);
+  }
+  initNode = *(unsigned char **)(initEntry + 8);
+  count = -1;
+  if (initNode != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)initNode + 0x38))(initType,initNode);
+    if ((initType[9] & 0x200) != 0) {
+      count = (int)initType[1];
+    }
+  }
+  if (count < 1) {
+    TParseContext__error(parseContext,(char *)line," array initializer must be an array constructor","=","",0,0,0);
+    TParseContext__recover(parseContext);
+    return (unsigned char *)0x0;
+  }
+  declared = 0;
+  sizeNode = (unsigned char *)0x0;
+  if (sizeEntry != (unsigned char *)0x0) {
+    sizeNode = *(unsigned char **)(sizeEntry + 8);
+    declared = gl2_constIntValue((int *)sizeNode);
+    if ((declared != 0) && (declared != count)) {
+      TParseContext__error(parseContext,(char *)line," array initializer size does not match the declaration","=","",0,0,0);
+      TParseContext__recover(parseContext);
+      return (unsigned char *)0x0;
+    }
+  }
+  if (sizeNode == (unsigned char *)0x0) {
+    sizeNode = gl2_makeIntConst(parseContext,count,line);
+  }
+  /* a const array is declared as an ordinary variable (its elements are assigned below) */
+  qualifier = *(uint *)(typeEntry + 0x14);
+  if (qualifier == 2) {
+    levels = *(int **)(parseContext + 4);
+    qualifier = (uint)((uint)(levels[1] - *levels >> 2) < 4);
+  }
+  failed = TParseContext__arrayErrorCheck
+                     (parseContext,*(unsigned char **)(bracketEntry),*(unsigned char **)(identEntry + 4),*(uint *)(typeEntry + 0x10),qualifier,
+                      *(uint *)(typeEntry + 0x18),*(uint *)(typeEntry + 0x1c),*(uint *)(typeEntry + 0x20),*(unsigned char **)(typeEntry + 0x24),
+                      *(undefined4 *)(typeEntry + 0x28),(int *)sizeNode);
+  if (failed != 0) {
+    TParseContext__recover(parseContext);
+    return (unsigned char *)0x0;
+  }
+  variable = gl2_findVariable(parseContext,*(unsigned char **)(identEntry + 4));
+  if (variable == (unsigned char *)0x0) {
+    return (unsigned char *)0x0;
+  }
+  for (i = 0; i < 10; i = i + 1) {
+    elemType[i] = *(uint *)(variable + 0xc + i * 4);
+  }
+  elemType[1] = 0;
+  elemType[9] = elemType[9] & 0xfffffdff;
+  result = (unsigned char *)0x0;
+  for (i = 0; i < count; i = i + 1) {
+    symbolNode = (unsigned char *)TIntermediate__addSymbol
+                                     (*(unsigned char **)parseContext,*(uint *)(variable + 8),*(unsigned char **)(variable + 4),variable + 0xc,line);
+    indexNode = gl2_makeIntConst(parseContext,i,line);
+    elemNode = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,symbolNode,indexNode,line);
+    if (elemNode == (unsigned char *)0x0) {
+      TParseContext__recover(parseContext);
+      return result;
+    }
+    (**(code **)(*(uint *)elemNode + 0x34))(elemNode,(unsigned char *)elemType);
+    assignNode = (unsigned char *)TIntermediate__addAssign
+                                     (*(unsigned char **)parseContext,0x76,elemNode,gl2_seqChild(initNode,i),line);
+    if (assignNode == (unsigned char *)0x0) {
+      TParseContext__error(parseContext,(char *)line," array initializer element has the wrong type","=","",0,0,0);
+      TParseContext__recover(parseContext);
+      return result;
+    }
+    if (result == (unsigned char *)0x0) {
+      result = (unsigned char *)TIntermediate__makeAggregate(*(unsigned char **)parseContext,assignNode,line);
+    }
+    else {
+      result = (unsigned char *)TIntermediate__growAggregate(*(unsigned char **)parseContext,result,assignNode,line);
+    }
+  }
+  return result;
+}
+
+/* Rule 218: postfix_expression . FIELD_SELECTION ( ).  baseEntry = the postfix_expression entry, fieldEntry = the FIELD_SELECTION token entry. */
+unsigned char * gl2_arrayLength(parseContext, baseEntry, fieldEntry)
+  int parseContext;
+  unsigned char * baseEntry;
+  unsigned char * fieldEntry;
+{
+  uint typeBuf [10];
+  char * name;
+  unsigned char * node;
+  
+  name = *(char **)(*(int *)(fieldEntry + 4) + 4);
+  node = *(unsigned char **)(baseEntry + 8);
+  if ((name[0] == 'l') && (name[1] == 'e') && (name[2] == 'n') && (name[3] == 'g') && (name[4] == 't') && (name[5] == 'h') && (name[6] == '\0') &&
+      (node != (unsigned char *)0x0)) {
+    (**(code **)(*(uint *)node + 0x38))(typeBuf,node);
+    if (((typeBuf[9] & 0x200) != 0) && (0 < (int)typeBuf[1])) {
+      return gl2_makeIntConst(parseContext,(int)typeBuf[1],*(uint *)fieldEntry);
+    }
+  }
+  TParseContext__error(parseContext,*(char **)fieldEntry," length() is only available for sized arrays","length","",0,0,0);
+  TParseContext__recover(parseContext);
+  return gl2_makeIntConst(parseContext,1,*(uint *)fieldEntry);
+}

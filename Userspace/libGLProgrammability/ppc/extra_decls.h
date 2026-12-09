@@ -303,3 +303,6 @@ extern int TParseContext__convertImplicitCallArgs();
 #define GL2_YYFINAL 61
 #define GL2_YYNRULES 220
 extern short gl2_yypact[], gl2_yydefact[], gl2_yytable[], gl2_yycheck[], gl2_yypgoto[], gl2_yydefgoto[], gl2_yyr1[], gl2_yyr2[];
+extern unsigned char *gl2_makeIntConst(), *gl2_seqChild(), *gl2_findVariable(), *gl2_arrayCtorCall(), *gl2_arrayInitDecl(), *gl2_arrayLength();
+extern int gl2_seqCount(), gl2_constIntValue();
+extern unsigned int gl2_arrayCtorOp();

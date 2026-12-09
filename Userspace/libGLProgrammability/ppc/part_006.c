@@ -2442,6 +2442,46 @@ loopSetTypeTmp1VtableOrStr1Alloc:
     intermediate = *(unsigned char **)parseContext;
     scratchR6 = *(char **)yyvsp;
     goto setTypeTmp1VtableCopy;
+  case 0xd8:
+    /* OpenGL 2 backport rule 216: constructor_identifier : constructor_identifier LEFT_BRACKET constant_expression RIGHT_BRACKET */
+    yyvalOp = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x84,yyvsp + -0x2c);
+    break;
+  case 0xd9:
+    /* rule 217: constructor_identifier : constructor_identifier LEFT_BRACKET RIGHT_BRACKET */
+    yyvalOp = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x58,(unsigned char *)0x0);
+    break;
+  case 0xda:
+    /* rule 218: postfix_expression : postfix_expression DOT FIELD_SELECTION LEFT_PAREN RIGHT_PAREN (array.length()) */
+    yyvalNodeReg = gl2_arrayLength((int)parseContext,yyvsp + -0xb0,yyvsp + -0x58);
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  case 0xdb:
+    /* rule 219: single_declaration : fully_specified_type IDENTIFIER LEFT_BRACKET RIGHT_BRACKET EQUAL initializer */
+    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0xcc);
+    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -200);
+    yyvalSize = *(unsigned char **)(yyvsp + -0xc4);
+    yyvalMatrix = *(unsigned char **)(yyvsp + -0xc0);
+    yyvalArray = *(unsigned char **)(yyvsp + -0xbc);
+    yyvalUserDef = *(unsigned char **)(yyvsp + -0xb8);
+    yyvalTypeLine = *(unsigned char **)(yyvsp + -0xb4);
+    yyvalNodeReg = gl2_arrayInitDecl((int)parseContext,yyvsp + -0xdc,yyvsp + -0xb0,yyvsp + -0x84,(unsigned char *)0x0,yyvsp);
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
+  case 0xdc:
+    /* rule 220: single_declaration : fully_specified_type IDENTIFIER LEFT_BRACKET constant_expression RIGHT_BRACKET EQUAL initializer */
+    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0xf8);
+    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0xf4);
+    yyvalSize = *(unsigned char **)(yyvsp + -0xf0);
+    yyvalMatrix = *(unsigned char **)(yyvsp + -0xec);
+    yyvalArray = *(unsigned char **)(yyvsp + -0xe8);
+    yyvalUserDef = *(unsigned char **)(yyvsp + -0xe4);
+    yyvalTypeLine = *(unsigned char **)(yyvsp + -0xe0);
+    yyvalNodeReg = gl2_arrayInitDecl((int)parseContext,yyvsp + -0x108,yyvsp + -0xdc,yyvsp + -0xb0,yyvsp + -0x84,yyvsp);
+    typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
+    typeTmp7VtableReg = typeTmp7Vtable[0];
+    break;
   default:
     goto yynCase2;
   case 3:
@@ -3199,6 +3239,11 @@ yynCase6:
   case 0xe:
     stackNode = *(unsigned char **)(yyvsp + 0x10);
     stackNodeWord4c = *(unsigned char **)(stackNode + 0x4c);
+    if (((uint)stackNodeWord4c & 0x8000) != 0) {
+      /* OpenGL 2 backport (#15/#20): call of an array constructor float[3](...) */
+      yyvalNode = (unsigned char *)gl2_arrayCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),(uint)stackNodeWord4c,*(uint *)yyvsp);
+      goto setYyvalNodeReg;
+    }
     if (stackNodeWord4c != (unsigned char *)0x0) {
       picBase2 = (unsigned char *)0xa7b8374c;
       typeTmp1Word20OrPubType = (unsigned char *)0x0;
