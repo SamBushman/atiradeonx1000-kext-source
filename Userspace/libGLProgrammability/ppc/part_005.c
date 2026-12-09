@@ -4427,6 +4427,14 @@ loopCallZN13TInfoSinkBase6appendEPKc:
     *(undefined4 *)(this + 0x7c) = linkerWord7c;
     linkResult = TGenericLinker__link(this,shaderHandles,numShaders);
     if (linkResult != 0) {
+      if (_getenv("GL2_DUMP_PP") != 0) {
+        /* diagnostic (tiger-opengl2-backport): GL2_DUMP_PP=1 in the environment writes the linked pre-processed token stream of every linked program to stderr */
+        char * ppDump;
+        ppDump = (char *)_ShGetLinkerPPStream(handle);
+        if (ppDump != (char *)0x0) {
+          _write(2,ppDump,_strlen(ppDump));
+        }
+      }
       return 1;
     }
   }
