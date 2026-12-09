@@ -104,3 +104,6 @@ Chain (all measured on the G5 with the GLD_RING_DUMP patch, Tools/diag/gld_ring_
 Fix: store `ctx+0x7580 = switchResult & 1` before the selectors (Userspace/GLEngine/ppc/part_041.c, deliberate deviation from stock ordering).
 Verification (G5, rebuilt GLEngine gleng_d88b4ed3 + rebuilt GLDriver): dyn_black DB_SWEEP DB_POST=0 now pixel 0,255,0 (was 0,0,0); DB_GENERAL 'dyn -> green' now 0,255,0; scenario B passes; GL feature suite npotfix = identical summary to npot49 baseline (84 programs, same 2 known non-zero exits).
 Earlier hypotheses refuted: stale vtx size, FF-VS constants, VTE/viewport (forcing VTE=0x405 did not help).
+
+## #318 (Dec 9)
+Fixed: wrong constant lanes in merged MAD (Inst__mergeSplatSourceInsts_001621c8). q4/q8 now 128,128,32. Evidence: Tests/evidence/dec09_318/EVIDENCE.md. Related unfixed: r7 (ValueKey literal path), filed separately.
