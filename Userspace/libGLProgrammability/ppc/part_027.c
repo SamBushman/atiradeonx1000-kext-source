@@ -3317,8 +3317,34 @@ int gl2_bindMatrixAttrib(linker, request)
  *     (m.c0 = (i == 0) ? v : m.c0, m.c1 = (i == 1) ? v : m.c1, ..., m[i])
  * for `=`, and with `m.ck op v` in place of v for `+= -= *= /=`. v is evaluated once per column that is tested, like every other operand of the lowering. */
 
+/* Strips the leading assignments of a comma expression (the hoisted calls), returning the last operand; the stripped ones go to pre. */
+unsigned char * gl2_dynPeel(node, pre, npre)
+  unsigned char * node;
+  unsigned char ** pre;
+  int * npre;
+{
+  int * aggregate;
+  int n;
+  int i;
+  
+  while ((node != (unsigned char *)0x0) && ((aggregate = (int *)(**(code **)(*(uint *)node + 0x1c))(node)) != (int *)0x0) && (aggregate[0xc] == 0x25)) {
+    n = gl2_seqCount(node);
+    if (n < 2) {
+      break;
+    }
+    for (i = 0; i < n - 1; i = i + 1) {
+      if (*npre < 8) {
+        pre[*npre] = gl2_seqChild(node,i);
+        *npre = *npre + 1;
+      }
+    }
+    node = gl2_seqChild(node,n - 1);
+  }
+  return node;
+}
+
 /* 1 when node is the conditional chain gl2_matIndex builds for a dynamic index; stores the matrix, the index expression and the column count. */
-int gl2_dynParse(node, base, index, cols)
+int gl2_dynChain(node, base, index, cols)
   unsigned char * node;
   unsigned char ** base;
   unsigned char ** index;
@@ -3352,16 +3378,85 @@ int gl2_dynParse(node, base, index, cols)
   return 1;
 }
 
-unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
+/* Recognises the l-values m[i] (outer = 0) and m[i].x / m[i].xy / m[i][j] (outer = the swizzle/index node over m[i]), also when the hoisted
+ * calls of the index put the chain inside a comma expression (those assignments go to pre). */
+int gl2_dynParseFull(node, base, index, cols, outer, pre, npre)
+  unsigned char * node;
+  unsigned char ** base;
+  unsigned char ** index;
+  int * cols;
+  unsigned char ** outer;
+  unsigned char ** pre;
+  int * npre;
+{
+  unsigned char * inner;
+  int op;
+  
+  *outer = (unsigned char *)0x0;
+  node = gl2_dynPeel(node,pre,npre);
+  if (gl2_dynChain(node,base,index,cols)) {
+    return 1;
+  }
+  if ((node != (unsigned char *)0x0) && gl2_vtableHas(node,(int)TIntermBinary__getAsBinaryNode)) {
+    op = *(int *)(node + 0x30);
+    if ((op == 0x2d) || (op == 0x2e)) {
+      inner = gl2_dynPeel(*(unsigned char **)(node + 0x34),pre,npre);
+      if (gl2_dynChain(inner,base,index,cols)) {
+        *outer = node;
+        return 1;
+      }
+    }
+  }
+  return 0;
+}
+
+int gl2_dynParse(node, base, index, cols)
+  unsigned char * node;
+  unsigned char ** base;
+  unsigned char ** index;
+  int * cols;
+{
+  unsigned char * outer;
+  unsigned char * pre [8];
+  int npre;
+  
+  npre = 0;
+  return gl2_dynParseFull(node,base,index,cols,&outer,pre,&npre);
+}
+
+/* The l-value / r-value m.c<k> with the outer component selection of the original expression applied to it. */
+unsigned char * gl2_dynColumnRef(parseContext, outer, base, k, line)
   int parseContext;
-  uint assignOp;
-  unsigned char * left;
-  unsigned char * value;
+  unsigned char * outer;
+  unsigned char * base;
+  int k;
   uint line;
 {
+  uint t [10];
+  unsigned char * copy;
+  
+  if (outer == (unsigned char *)0x0) {
+    return gl2_structField(parseContext,base,k,line);
+  }
+  (**(code **)(*(uint *)outer + 0x38))(t,outer);
+  copy = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,*(int *)(outer + 0x30),gl2_structField(parseContext,base,k,line),
+                                                  gl2_dup(parseContext,*(unsigned char **)(outer + 0x38),line),line);
+  if (copy != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)copy + 0x34))(copy,(unsigned char *)t);
+  }
+  return copy;
+}
+
+unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, base, index, cols, outer, value, line)
+  int parseContext;
+  uint assignOp;
   unsigned char * base;
   unsigned char * index;
   int cols;
+  unsigned char * outer;
+  unsigned char * value;
+  uint line;
+{
   int k;
   int binaryOp;
   unsigned char * acc;
@@ -3370,10 +3465,9 @@ unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
   unsigned char * assignment;
   unsigned char * condition;
   unsigned char * current;
+  unsigned char * chain;
+  uint t [10];
   
-  if (!gl2_dynParse(left,&base,&index,&cols)) {
-    return (unsigned char *)0x0;
-  }
   binaryOp = 0;
   if (assignOp == 0x77) { binaryOp = 0x13; }
   else if (assignOp == 0x78) { binaryOp = 0x14; }
@@ -3383,20 +3477,28 @@ unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
     gl2_matError(parseContext,(char *)line," operator not supported for a non-square matrix column","assign");
     return (unsigned char *)0x0;
   }
-  acc = gl2_matIndex(parseContext,base,index,line);
-  for (k = cols - 1; 0 <= k; k = k - 1) {
+  /* the value of the whole expression: the written column / component, read back */
+  chain = gl2_matIndex(parseContext,base,index,line);
+  acc = chain;
+  if (outer != (unsigned char *)0x0) {
+    (**(code **)(*(uint *)outer + 0x38))(t,outer);
+    acc = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,*(int *)(outer + 0x30),chain,
+                                                   gl2_dup(parseContext,*(unsigned char **)(outer + 0x38),line),line);
+    if (acc != (unsigned char *)0x0) {
+      (**(code **)(*(uint *)acc + 0x34))(acc,(unsigned char *)t);
+    }
+  }
+  for (k = cols - 1; (0 <= k) && (acc != (unsigned char *)0x0); k = k - 1) {
     if (binaryOp == 0) {
       newValue = gl2_dup(parseContext,value,line);
     }
     else {
-      newValue = gl2_binaryOp(parseContext,binaryOp,gl2_structField(parseContext,base,k,line),gl2_dup(parseContext,value,line),line);
+      newValue = gl2_binaryOp(parseContext,binaryOp,gl2_dynColumnRef(parseContext,outer,base,k,line),gl2_dup(parseContext,value,line),line);
     }
     condition = gl2_binaryOp(parseContext,0x1d,gl2_dup(parseContext,index,line),gl2_makeIntConst(parseContext,k,line),line);
-    current = gl2_structField(parseContext,base,k,line);
+    current = gl2_dynColumnRef(parseContext,outer,base,k,line);
     if ((newValue == (unsigned char *)0x0) || (condition == (unsigned char *)0x0) || (current == (unsigned char *)0x0)) {
-      char why [160];
-      _sprintf(why," cannot build the column assignment (the value does not fit a column of the matrix; value %d condition %d column %d)",newValue != (unsigned char *)0x0,condition != (unsigned char *)0x0,current != (unsigned char *)0x0);
-      gl2_matError(parseContext,(char *)line,why,"assign");
+      gl2_matError(parseContext,(char *)line," cannot build the column assignment (the value does not fit the matrix column or component)","assign");
       return (unsigned char *)0x0;
     }
     selection = (unsigned char *)__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
@@ -3405,7 +3507,7 @@ unsigned char * gl2_dynMatAssignCore(parseContext, assignOp, left, value, line)
       gl2_matError(parseContext,(char *)line," cannot convert the value to a column of the matrix","assign");
       return (unsigned char *)0x0;
     }
-    assignment = (unsigned char *)TIntermediate__addAssign(*(unsigned char **)parseContext,0x76,gl2_structField(parseContext,base,k,line),selection,line);
+    assignment = (unsigned char *)TIntermediate__addAssign(*(unsigned char **)parseContext,0x76,gl2_dynColumnRef(parseContext,outer,base,k,line),selection,line);
     if (assignment == (unsigned char *)0x0) {
       gl2_matError(parseContext,(char *)line," cannot convert the value to a column of the matrix","assign");
       return (unsigned char *)0x0;
@@ -3662,10 +3764,20 @@ unsigned char * gl2_dynMatAssign(parseContext, assignOp, left, value, line)
   unsigned char * value;
   uint line;
 {
-  unsigned char * prefix [8];
+  unsigned char * prefix [16];
+  unsigned char * base;
+  unsigned char * index;
+  unsigned char * outer;
+  int cols;
   int count;
+  int npre;
   
   count = 0;
+  npre = 0;
+  if (!gl2_dynParseFull(left,&base,&index,&cols,&outer,prefix,&npre)) {
+    return (unsigned char *)0x0;
+  }
+  count = npre;
   gl2_hoist(parseContext,&value,prefix,&count,line);
-  return gl2_hoistWrap(parseContext,gl2_dynMatAssignCore(parseContext,assignOp,left,value,line),prefix,count,line);
+  return gl2_hoistWrap(parseContext,gl2_dynMatAssignCore(parseContext,assignOp,base,index,cols,outer,value,line),prefix,count,line);
 }
