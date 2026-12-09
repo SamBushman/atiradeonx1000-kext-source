@@ -135,6 +135,16 @@ static void runtests(void) {
     render("arr-110-must-fail", VS_PASS, "#version 110\nvoid main(){ float a[2] = float[2](1.0, 0.0); gl_FragColor = vec4(a[0]); }\n", 0, 0, 0, 0);
     render("length-nonarray-must-fail", VS_PASS, "#version 120\nvoid main(){ float a = 1.0; gl_FragColor = vec4(float(a.length())); }\n", 0, 0, 0, 0);
     render("arr-nonconst-elements-120", VS_PASS, "#version 120\nvoid main(){ float x = gl_Color.r; float a[2] = float[2](x * 0.5, x * 0.25); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 128, 64, 0, 0);
+    /* controls for the two array probe failures: plain element assignment with an int literal; global array read through a function parameter */
+    render("ctl-elem-assign-int-120", VS_PASS, "#version 120\nvoid main(){ float a[2]; a[0] = 1; a[1] = 0; gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("ctl-elem-assign-int-110-must-fail", VS_PASS, "#version 110\nvoid main(){ float a[2]; a[0] = 1; a[1] = 0; gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 0, 0, 0, 0);
+    render("ctl-global-arr-fn-110", VS_PASS, "float g[3];\nfloat f(int i){ return g[i]; }\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; gl_FragColor = vec4(f(0), f(1), f(2), 1.0); }\n", 64, 128, 191, 0);
+    render("ctl-global-arr-direct-110", VS_PASS, "float g[3];\nvoid main(){ g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; gl_FragColor = vec4(g[0], g[1], g[2], 1.0); }\n", 64, 128, 191, 0);
+    render("ctl-local-arr-fn-110", VS_PASS, "float f(float g[3], int i){ return g[i]; }\nvoid main(){ float g[3]; g[0] = 0.25; g[1] = 0.5; g[2] = 0.75; gl_FragColor = vec4(f(g, 0), f(g, 1), f(g, 2), 1.0); }\n", 64, 128, 191, 0);
+    render("arr-conv-a-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](1, 0.0); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-conv-b-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](0.0, 1); gl_FragColor = vec4(a[0], a[1], 0.0, 1.0); }\n", 0, 255, 0, 0);
+    render("arr-conv-c-120", VS_PASS, "#version 120\nvoid main(){ float a[1] = float[1](1); gl_FragColor = vec4(a[0], 0.0, 0.0, 1.0); }\n", 255, 0, 0, 0);
+    render("arr-conv-d-120", VS_PASS, "#version 120\nvoid main(){ float a[2] = float[2](0.5, 1); float b = 1; gl_FragColor = vec4(a[1], b, a[0], 1.0); }\n", 255, 255, 128, 0);
     render("invariant-120", VS_PASS, "#version 120\ninvariant gl_FragColor;\nvoid main(){ gl_FragColor = vec4(1.0, 0.5, 0.0, 1.0); }\n", 255, 128, 0, 0);
     render("transpose-mat3-120", VS_PASS, "#version 120\nvoid main(){ mat3 m = mat3(1.0,2.0,3.0, 4.0,5.0,6.0, 7.0,8.0,9.0); mat3 t = transpose(m); gl_FragColor = vec4(t[0][1] / 8.0, t[2][0] / 8.0, t[1][2] / 8.0, 1.0); }\n", 128, 96, 255, 0);
     render("transpose-mat4-120", VS_PASS, "#version 120\nvoid main(){ mat4 m = mat4(1.0); m[3][0] = 0.5; m[0][3] = 0.25; mat4 t = transpose(m); gl_FragColor = vec4(t[0][3], t[3][0], t[1][1], 1.0); }\n", 128, 64, 255, 0);
