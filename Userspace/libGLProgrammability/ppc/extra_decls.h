@@ -306,3 +306,4 @@ extern short gl2_yypact[], gl2_yydefact[], gl2_yytable[], gl2_yycheck[], gl2_yyp
 extern unsigned char *gl2_makeIntConst(), *gl2_seqChild(), *gl2_findVariable(), *gl2_arrayCtorCall(), *gl2_arrayInitDecl(), *gl2_arrayLength();
 extern int gl2_seqCount(), gl2_constIntValue();
 extern unsigned int gl2_arrayCtorOp();
+extern int gl2_require120();

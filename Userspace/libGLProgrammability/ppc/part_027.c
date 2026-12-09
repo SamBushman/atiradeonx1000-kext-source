@@ -1236,6 +1236,20 @@ int TIntermConstantUnion__getAsConstantUnion()
  *   - rule 218 (array.length()) becomes an int constant.
  * Value stack entries are 0x2c bytes: +0 line, +4 op/string, +8 node, +0x10.. type words (see notes_ttype_layout.md).
  * ====================================================================================================================================== */
+/* The 1.20 array syntax is rejected for older versions (#version 110 / none). _cpp+0x158 holds the shader version (see #12). */
+int gl2_require120(parseContext, line, what)
+  int parseContext;
+  char * line;
+  char * what;
+{
+  if (*(int *)(_cpp + 0x158) == 120) {
+    return 1;
+  }
+  TParseContext__error(parseContext,line," this syntax requires #version 120",what,"",0,0,0);
+  TParseContext__recover(parseContext);
+  return 0;
+}
+
 unsigned char * gl2_makeIntConst(parseContext, value, line)
   int parseContext;
   int value;
@@ -1345,6 +1359,9 @@ uint gl2_arrayCtorOp(parseContext, entry, sizeEntry)
   
   op = *(uint *)(entry + 4);
   count = 0;
+  if (gl2_require120(parseContext,*(char **)entry,"[") == 0) {
+    return op;
+  }
   if ((op & 0x8000) != 0) {
     TParseContext__error(parseContext,*(char **)entry," arrays of arrays are not supported","[","",0,0,0);
     TParseContext__recover(parseContext);
@@ -1446,6 +1463,9 @@ unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEn
   unsigned char * constArray;
   
   line = *(uint *)identEntry;
+  if (gl2_require120(parseContext,(char *)line,"=") == 0) {
+    return (unsigned char *)0x0;
+  }
   if (TParseContext__structQualifierErrorCheck(parseContext,line,typeEntry + 0x10,0,0,0,0) != 0) {
     TParseContext__recover(parseContext);
   }
@@ -1537,6 +1557,9 @@ unsigned char * gl2_arrayLength(parseContext, baseEntry, fieldEntry)
   char * name;
   unsigned char * node;
   
+  if (gl2_require120(parseContext,*(char **)fieldEntry,"length") == 0) {
+    return gl2_makeIntConst(parseContext,1,*(uint *)fieldEntry);
+  }
   name = *(char **)(*(int *)(fieldEntry + 4) + 4);
   node = *(unsigned char **)(baseEntry + 8);
   if ((name[0] == 'l') && (name[1] == 'e') && (name[2] == 'n') && (name[3] == 'g') && (name[4] == 't') && (name[5] == 'h') && (name[6] == '\0') &&
