@@ -321,6 +321,7 @@ static void runtests(void) {
     render("q318-f10-zyx", "void main(){ gl_Position=ftransform(); gl_FrontColor=gl_Color; }\n", "void main(){ vec3 c = vec3(1.0,0.5,0.25); vec3 a = c*0.5; vec3 b = c*1.0; gl_FragColor = vec4(a.z, b.y, a.x, 1.0); }\n", 32, 128, 128, 0);
     render("q318-e11-cy", "void main(){ gl_Position=ftransform(); gl_FrontColor=gl_Color; }\n", "void main(){ vec3 c = vec3(1.0,0.5,0.25); vec3 a = c*0.5; gl_FragColor = vec4(a.x, c.y, a.z, 1.0); }\n", 128, 128, 32, 0);
     render("q318-r38-pow2", "void main(){ gl_Position=ftransform(); gl_FrontColor=gl_Color; }\n", "void main(){ vec3 c = vec3(0.5,2.0,0.125); vec3 a = c*0.5; vec3 b = c*0.5; gl_FragColor = vec4(b.x, b.z, a.y, 1.0); }\n", 64, 16, 255, 0);
+    render("q320-r7", "void main(){ gl_Position=ftransform(); gl_FrontColor=gl_Color; }\n", "void main(){ vec3 c = vec3(0.25,0.0,0.5); vec3 a = c*0.6; vec3 b = c*2.0; gl_FragColor = vec4(b.y, a.x, a.z, 1.0); }\n", 0, 38, 77, 0);
     render("transpose-120", VS_PASS, "#version 120\nvoid main(){ mat2 m = mat2(1.0, 2.0, 3.0, 4.0); mat2 t = transpose(m); gl_FragColor = vec4(t[0][1] * 0.25, t[1][0] * 0.25, 0.0, 1.0); }\n", 191, 128, 0, 0);
     render("lowp-ignored-no", VS_PASS, "void main(){ gl_FragColor = vec4(gl_Color.rgb, 1.0); }\n", 255, 255, 255, 0);
     printf("DONE\n");

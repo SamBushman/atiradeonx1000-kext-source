@@ -4226,7 +4226,7 @@ setNewInstOperandCount:
           newInstLaneCursor = newConstInst;
           do {
             if (*(char *)((int)&operandSelectB + loopIndexD) != '\x04') {
-              (**(code **)(*newConstInst + 0x88))(newConstInst,1,loopIndexD);
+              (**(code **)(*newConstInst + 0x88))(newConstInst,1,loopIndexD,*(undefined1 *)((int)&operandSelectB + loopIndexD));
               *(undefined1 *)(newInstLaneCursor + 0x27) = 0;
               (**(code **)(*node + 0x88))(node,operandIndex3,loopIndexD,loopIndexD);
             }

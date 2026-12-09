@@ -2239,7 +2239,7 @@ setOperandIndex2:
                   }
                 }
                 else {
-                  (**(code **)(*chainProducerCopy + 0x88))(chainProducerCopy,1,loopIndex);
+                  (**(code **)(*chainProducerCopy + 0x88))(chainProducerCopy,1,loopIndex,*(undefined1 *)((uint)componentUnused + operandRecord + 0x10));
                 }
               }
               moreComponents = loopIndex != 3;
