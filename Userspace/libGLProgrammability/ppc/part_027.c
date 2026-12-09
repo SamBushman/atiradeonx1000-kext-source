@@ -1467,6 +1467,8 @@ unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEn
   unsigned char * assignNode;
   unsigned char * result;
   unsigned char * constArray;
+  unsigned char * valueNode;
+  unsigned char * convertedNode;
   
   line = *(uint *)identEntry;
   if (gl2_require120(parseContext,(char *)line,"=") == 0) {
@@ -1536,8 +1538,13 @@ unsigned char * gl2_arrayInitDecl(parseContext, typeEntry, identEntry, bracketEn
       return result;
     }
     (**(code **)(*(uint *)elemNode + 0x34))(elemNode,(unsigned char *)elemType);
+    valueNode = gl2_seqChild(initNode,i);
+    convertedNode = (unsigned char *)TIntermediate__addConversion(*(unsigned char **)parseContext,0x76,(unsigned char *)elemType,valueNode);
+    if (convertedNode != (unsigned char *)0x0) {
+      valueNode = convertedNode;
+    }
     assignNode = (unsigned char *)TIntermediate__addAssign
-                                     (*(unsigned char **)parseContext,0x76,elemNode,gl2_seqChild(initNode,i),line);
+                                     (*(unsigned char **)parseContext,0x76,elemNode,valueNode,line);
     if (assignNode == (unsigned char *)0x0) {
       TParseContext__error(parseContext,(char *)line," array initializer element has the wrong type","=","",0,0,0);
       TParseContext__recover(parseContext);
