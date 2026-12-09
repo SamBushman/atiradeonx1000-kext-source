@@ -1304,7 +1304,7 @@ char * textPrintDoubleShortest(undefined4 unusedArg1,undefined4 unusedArg2,char 
   scaledValue = value;
   if (!(DOUBLE_001aa228 < value)) {
     decimalExponent[0] = 0;
-    halfTolerance = tolerance * DOUBLE_001aa240;
+    halfTolerance = tolerance * DOUBLE_001aa240; GH_NOFUSE(halfTolerance);
   }
   else {
     if ((value < DOUBLE_001aa210) || (DOUBLE_001aa230 < value)) {
@@ -1324,7 +1324,7 @@ char * textPrintDoubleShortest(undefined4 unusedArg1,undefined4 unusedArg2,char 
       decimalExponent[0] = 0;
       scaledTolerance = tolerance;
     }
-    halfTolerance = tolerance * DOUBLE_001aa240;
+    halfTolerance = tolerance * DOUBLE_001aa240; GH_NOFUSE(halfTolerance);
     for (; scaledSum = halfTolerance + scaledValue, DOUBLE_001aa238 <= scaledSum; scaledValue = scaledValue * DOUBLE_001aa220) {
       decimalExponent[0] = decimalExponent[0] + 1;
       scaledTolerance = scaledTolerance * DOUBLE_001aa238;
@@ -1337,7 +1337,7 @@ char * textPrintDoubleShortest(undefined4 unusedArg1,undefined4 unusedArg2,char 
     }
     if ((int)(((int)decimalExponent[0] >> 0x1f ^ decimalExponent[0]) - ((int)decimalExponent[0] >> 0x1f)) < 4) {
       decimalExponent[0] = 0;
-      halfTolerance = scaledTolerance * DOUBLE_001aa240;
+      halfTolerance = scaledTolerance * DOUBLE_001aa240; GH_NOFUSE(halfTolerance);
       tolerance = scaledTolerance;
       scaledValue = value;
     }

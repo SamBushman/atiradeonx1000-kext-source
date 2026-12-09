@@ -4623,9 +4623,11 @@ loopSetScratchInt30:
     else {
       sliceStep = (float)(1.0 / ((double)CONCAT44(0x43300000,halfDepth ^ 0x80000000) - 4503601774854144.0))
       ;
-      sliceCoord = sliceStep * 0.5 +
-              (float)((1.0 / ((double)CONCAT44(0x43300000,1 << (depthLevelCount & 0x3f) ^ 0x80000000) -
-                             4503601774854144.0)) * 0.0078125);
+      /* #244: the stock does ONE double fma (fmadd) on the float sliceStep, the double constant 0.5 and the float term, then frsp; the plain C double expression is narrowed by gcc 7 to a
+       * single-precision fmadds, so the fma is spelled out */
+      sliceCoord = (float)GH_FMADD((double)sliceStep, 0.5,
+              (double)(float)((1.0 / ((double)CONCAT44(0x43300000,1 << (depthLevelCount & 0x3f) ^ 0x80000000) -
+                             4503601774854144.0)) * 0.0078125));
       tailCursor = drawCursor;
       if (0 < (int)halfDepth) {
         baseLevel = 0;

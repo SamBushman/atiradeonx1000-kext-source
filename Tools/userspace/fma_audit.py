@@ -16,6 +16,7 @@ sys.path.insert(0, here)
 import machoutil, capstone
 
 FPMODE2 = os.environ.get('FPMODE') == '2'
+FPMODE3 = os.environ.get('FPMODE') == '3'
 FUSED = ('fmadd', 'fmadds', 'fmsub', 'fmsubs', 'fnmadd', 'fnmadds', 'fnmsub', 'fnmsubs')
 # FPMODE=1 (issue #236/#243 audit): count single-precision arithmetic, double-precision arithmetic, frsp and float->int conversions instead of the fused ops
 if os.environ.get('FPMODE') == '1':
@@ -31,11 +32,19 @@ def mix(img, addr, size):
         return None
     if FPMODE2:
         return mix2(data, addr)
+    if FPMODE3:
+        return mix3(data, addr)
     for o in range(0, len(data) - 3, 4):
         for ins in md.disasm(data[o:o + 4], addr + o):
             m = ins.mnemonic.rstrip('.')
-            if m in FUSED and not (m.startswith('f') and len(ins.op_str.split(',')) >= 2 and ins.op_str.split(',')[0].strip() == ins.op_str.split(',')[1].strip() == 'f31'):   # embedded jump-table words decode as FP ops on f31,f31
-                c[m] += 1
+            if m in FUSED:
+                o = [x.strip() for x in ins.op_str.split(',')]
+                # embedded jump-table words (0xFFFFxxxx) decode as DOUBLE-precision FP ops on f31,f31,..; a real `fmadd f31,f31,fX,fY` has the same top 16 bits, so these are counted
+                # under a separate key '?mnemonic' (single-precision forms, opcode 59, can never be a jump-table word and are always counted) (#244 dec 9: the old filter hid real f31 accumulators)
+                if len(o) >= 2 and o[0] == o[1] == 'f31' and not m.endswith('s'):
+                    c['?' + m] += 1
+                else:
+                    c[m] += 1
     return c
 
 
@@ -52,7 +61,7 @@ def mix2(data, addr):
     for o in range(0, len(data) - 3, 4):
         for ins in md.disasm(data[o:o + 4], addr + o):
             ops = [x.strip() for x in ins.op_str.split(',')]
-            if ins.mnemonic.startswith('f') and len(ops) >= 2 and ops[0] == ops[1] == 'f31':
+            if ins.mnemonic.startswith('f') and len(ops) >= 2 and ops[0] == ops[1] == 'f31' and not ins.mnemonic.rstrip('.').endswith('s'):   # single-precision forms (opcode 59) cannot be jump-table words
                 continue
             ins_l.append((ins.mnemonic.rstrip('.'), ops))
     c = collections.Counter(); pend = {}
@@ -76,10 +85,33 @@ def mix2(data, addr):
     return c
 
 
+def mix3(data, addr):
+    """FPMODE=3 (#244 dec 9): the fused-op KIND per function: SF = single-precision fused (fmadds family), DF = double fused op whose result is next rounded by `frsp` (a
+    single-precision value computed with ONE double fma then rounded again: differs from SF in rare double-rounding cases), DU = double fused op not rounded by a following frsp.
+    Jump-table words (all-f31 operands) are skipped.  A SF<->DF swap between stock and rebuilt is a real single/double fusion difference."""
+    ins_l = []
+    for o in range(0, len(data) - 3, 4):
+        for ins in md.disasm(data[o:o + 4], addr + o):
+            ops = [x.strip() for x in ins.op_str.split(',')]
+            ins_l.append((ins.mnemonic.rstrip('.'), ops))
+    c = collections.Counter()
+    for i, (m, ops) in enumerate(ins_l):
+        if m in ('fmadds', 'fmsubs', 'fnmadds', 'fnmsubs'):
+            c['SF'] += 1
+        elif m in ('fmadd', 'fmsub', 'fnmadd', 'fnmsub'):
+            if len(ops) >= 2 and ops[0] == ops[1] == 'f31' and ops[2] == 'f31':
+                continue
+            rounded = any(m2 == 'frsp' and len(o2) == 2 and o2[1] == ops[0] for m2, o2 in ins_l[i + 1:i + 6])
+            c['DF' if rounded else 'DU'] += 1
+    return c
+
+
 def fmt(c):
+    if FPMODE3:
+        return ' '.join('%s%d' % (k, c[k]) for k in ('SF', 'DF', 'DU') if c[k]) or '-'
     if FPMODE2:
         return ' '.join('%s%d' % (k, c[k]) for k in ('S', 'D', 'frsp', 'cvt', 'pairs') if c[k]) or '-'
-    return ' '.join('%s%d' % (k, c[k]) for k in FUSED if c[k]) or '-'
+    return ' '.join('%s%d' % (k, c[k]) for k in FUSED + tuple('?' + f for f in FUSED) if c[k]) or '-'
 
 
 def main():

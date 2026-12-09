@@ -9362,7 +9362,7 @@ double gld_updateUnitBiasRegisters(int glContext,int texObject,int loopIndex,int
   if (!(0.0 <= -extentDiff)) {
     ratioA = intConvBias;
   }
-  scaledBias = (float)((double)(float)(ratioA * combinedBias) * FLOAT_001aa1a8 + ratioA);
+  scaledBias = (float)(ratioA * combinedBias) * FLOAT_001aa1a8 + ratioA;   /* #244: single-precision fmuls + fmadds as the stock (the double-typed form fused in double and rounded once more) */
   if (modeBits13 == 2) {
     biasBase = (double)(scaledBias * FLOAT_001aa1ac);
   }

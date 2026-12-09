@@ -15,6 +15,8 @@ not recorded: how a compiler lays out its frame is not external.
 """
 import sys, os, struct, zlib, bisect, random, re, math
 FLOAT_EXACT = os.environ.get('TD_FLOATEXACT') == '1'
+FLOAT_GRID = os.environ.get('TD_FLOATGRID') == '1'    # #244 dec 9: half of the double arguments are k/N for N in the colour/normalised denominators: a fused vs an unfused a*b+c differs EXACTLY on such values (random floats hit a double-rounding or fusion-boundary case with p~2^-24)
+GRID_DEN = (255, 65535, 127, 32767, 31, 63, 15, 7, 3, 1023, 4095, 100, 10)
 ENTRYARGS = os.environ.get('TD_ENTRYARGS') == '1'      # TD_ENTRYARGS=1: at every call of an in-image function (a ledger entry) the words the caller itself wrote into its own frame at the pointer arguments r3..r10 are recorded and compared per callee name (stock vs rebuilt): the content of a stack record handed to a callee, which the ordinary event stream never shows when the callee faults / returns before reading it
 FLOAT_EDGE = os.environ.get('TD_FLOATEDGE') == '1'       # TD_FLOATEDGE=1: the double-argument pool also holds values around 2^23..2^26 (where a single-precision add/sub differs from a double one before an integer conversion) and their halves
 EDGE_VALS = (8388608.0, 8388609.0, -8388608.0, -8388609.0, 16777215.0, 16777216.0, -16777216.0, -16777217.0, 33554432.0, -33554432.0, 67108864.0, -67108864.0, 12345678.5)
@@ -620,6 +622,8 @@ class Gen:
         r = self.r; k = r.randrange(12)
         v = [0.0, 1.0, -1.0, 0.5, 2.0, r.uniform(-4, 4), r.uniform(-1000, 1000), r.uniform(0, 1), 1e-3, 65536.0, r.uniform(-1e6, 1e6), -0.0][k]
         if FLOAT_EDGE and r.randrange(4) == 0: v = r.choice(EDGE_VALS)
+        if FLOAT_GRID and r.randrange(2) == 0:
+            n = r.choice(GRID_DEN); v = struct.unpack('>f', struct.pack('>f', r.randrange(-n // 4, n * 2 + 1) / n))[0]
         if FLOAT_EXACT: v = struct.unpack('>f', struct.pack('>f', v))[0]       # TD_FLOATEXACT=1: every double argument is exactly representable as a single (what a caller of a prototyped `float` parameter passes)
         return struct.unpack('>Q', struct.pack('>d', v))[0]
     def arena(self):

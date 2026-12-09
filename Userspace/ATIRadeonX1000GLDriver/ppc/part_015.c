@@ -1467,8 +1467,7 @@ loopSetCoverageValue:
           samplePosF2 = (float)((double)CONCAT44(0x43300000,loopIndex3 + loopIndex ^ 0x80000000) -
                                   DOUBLE_001aa1e0);
           if ((filterWidthF <= samplePosF2) && (samplePosF2 < (float)(tableSizeF - filterWidthF))) {
-            coverageSum = (float)(sampleWeight * (double)((float)(filterWidthF - sampleIndexF2) - FLOAT_001aa0e8) +
-                                   coverageSum);
+            coverageSum = sampleWeight * ((float)(filterWidthF - sampleIndexF2) - FLOAT_001aa0e8) + coverageSum;   /* #244: single-precision fmadds as the stock (the (double) cast made it a double fma + frsp) */
           }
           loopIndex3 = loopIndex3 + 1;
           sampleIndexF2 = (float)((double)CONCAT44(0x43300000,loopIndex3 ^ 0x80000000) - DOUBLE_001aa1e0)

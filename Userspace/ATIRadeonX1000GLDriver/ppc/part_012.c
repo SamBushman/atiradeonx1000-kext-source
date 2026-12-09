@@ -4402,7 +4402,7 @@ setSuffixChar:
     ((int (*)())arbSetError)(parser,"invalid suffix on number");
   }
   *(double *)(parser + 0x1c) = value;
-  *(int *)(parser + 0x18) = (int)GH_F2U((float)(value));
+  *(int *)(parser + 0x18) = (int)value;   /* #236 class (found by the float-grid differential, #244): the stock stores the INTEGER fctiwz(value) here (lwz 0x4c(r1); stw 0x18(r30)); the corpus stored the bits of (float)value */
   if ((isIntegerLiteral) && (value == (double)CONCAT44(0x43300000,(int)value) - DOUBLE_001aa250)) {
     *(undefined4 *)(parser + 0x14) = 0xf;
   }

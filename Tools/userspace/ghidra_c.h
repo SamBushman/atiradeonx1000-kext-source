@@ -132,6 +132,10 @@ extern vec16 vectorPermute(), vectorConditionalSelect();
    pointer held in a float-typed variable) */
 static inline unsigned int GH_F2U(float f) { union { float f; unsigned int u; } x; x.f = f; return x.u; }
 static inline float GH_U2F(unsigned int u) { union { unsigned int u; float f; } x; x.u = u; return x.f; }
+/* #244: an empty asm that takes the value as an in/out operand ends the multiply: gcc cannot contract `x*y` into a later add (the stock compiler did not fuse these sites) */
+#define GH_NOFUSE(x) __asm__("" : "+f"(x))
+/* #244: ONE double-precision fused multiply-add (the stock's `fmadd`) on float/double operands, for sites where gcc 7 would narrow the written double expression to a single-precision fmadds */
+static inline double GH_FMADD(double a, double b, double c) { double r; __asm__("fmadd %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
 static inline double GH_U2D(unsigned long long u) { union { unsigned long long u; double d; } x; x.u = u; return x.d; }   /* a double built from its two words (`(ulonglong)hi << 0x20`) */
 
 /* glAccum_impl (16-bit accumulation store: 15-bit magnitude, 32767 == 1.0): saturating helpers. GH_SAT16 clamps an int to the signed 16-bit range (accumulation
