@@ -113,7 +113,8 @@ int _ShGetNumActiveAttributes(handle)
   if ((handle != (int *)0x0) && (linkerObj = (**(code **)(*handle + 0xc))(handle), linkerObj != 0)) {
     result = 0;
     if (*(unsigned char **)(linkerObj + 4) != (unsigned char *)0x0) {
-      result = BindingTable__GetNumActiveAttributeBindings(*(unsigned char **)(linkerObj + 4));
+      /* OpenGL 2 backport (#15): the columns of a non-square matrix attribute are reported as one attribute */
+      result = gl2_reportedAttribCount(*(unsigned char **)(linkerObj + 4));
     }
   }
   return result;

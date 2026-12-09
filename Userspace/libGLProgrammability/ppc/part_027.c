@@ -2856,7 +2856,9 @@ char * gl2_prepassOne(src, language, names, colsTab, rowsTab, kindTab, count, ma
                 word = kind ? " attribute vec" : " varying vec";
                 _memcpy(out + o,word,_strlen(word)); o = o + _strlen(word);
                 out[o++] = (char)('0' + rows);
-                out[o++] = ' '; out[o++] = '_'; out[o++] = 'b'; out[o++] = 'k'; out[o++] = kind ? 'a' : 'v'; out[o++] = '_';
+                out[o++] = ' '; out[o++] = '_'; out[o++] = 'b'; out[o++] = 'k'; out[o++] = kind ? 'a' : 'v';
+                if (kind) { out[o++] = (char)('0' + cols); }
+                out[o++] = '_';
                 _memcpy(out + o,nm,nameLen[first]); o = o + nameLen[first];
                 out[o++] = '_'; out[o++] = (char)('0' + col); out[o++] = ';';
               }
@@ -2987,7 +2989,9 @@ char ** gl2_prepassStrings(str, numStrings, language, owned)
           _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
           wrapped[o++] = '.'; wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = (char)('0' + colsTab[d]); wrapped[o++] = 'c'; wrapped[o++] = (char)('0' + col);
           wrapped[o++] = '=';
-          wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = kindTab[d] ? 'a' : 'v'; wrapped[o++] = '_';
+          wrapped[o++] = '_'; wrapped[o++] = 'b'; wrapped[o++] = 'k'; wrapped[o++] = kindTab[d] ? 'a' : 'v';
+          if (kindTab[d]) { wrapped[o++] = (char)('0' + colsTab[d]); }
+          wrapped[o++] = '_';
           _memcpy(wrapped + o,names + d * 64,nameLen); o = o + nameLen;
           wrapped[o++] = '_'; wrapped[o++] = (char)('0' + col); wrapped[o++] = ';';
         }
@@ -3036,4 +3040,169 @@ void gl2_prepassFree(copy, numStrings)
     }
   }
   _free(copy);
+}
+
+/* ----- attribute columns "_bka<C>_<name>_<J>": reporting as one matrix attribute, and glBindAttribLocation / glGetAttribLocation of the matrix name ----- */
+
+/* 1 when name is an attribute column; stores C, J, and the position/length of the matrix name inside it. */
+int gl2_attribSplit(name, cols, col, nameStart, nameLen)
+  char * name;
+  int * cols;
+  int * col;
+  int * nameStart;
+  int * nameLen;
+{
+  int n;
+  
+  n = _strlen(name);
+  if ((n < 9) || (name[0] != '_') || (name[1] != 'b') || (name[2] != 'k') || (name[3] != 'a') || (name[4] < '2') || (name[4] > '4') || (name[5] != '_') ||
+      (name[n - 2] != '_') || (name[n - 1] < '0') || (name[n - 1] > '3')) {
+    return 0;
+  }
+  *cols = name[4] - '0';
+  *col = name[n - 1] - '0';
+  *nameStart = 6;
+  *nameLen = n - 8;
+  return 1;
+}
+
+int gl2_isReportedAttrib(table, binding)
+  unsigned char * table;
+  unsigned char * binding;
+{
+  char * name;
+  int cols;
+  int col;
+  int start;
+  int len;
+  int i;
+  int count;
+  unsigned char * other;
+  char * otherName;
+  int oCols;
+  int oCol;
+  int oStart;
+  int oLen;
+  
+  name = *(char **)(binding + 8);
+  if (!gl2_attribSplit(name,&cols,&col,&start,&len)) {
+    return 1;
+  }
+  count = *(int *)(table + 0x1c);
+  for (i = 0; i < count; i = i + 1) {
+    other = (unsigned char *)BindingTable__GetAttribBindingByIndex(table,i);
+    if ((other == (unsigned char *)0x0) || (other == binding)) {
+      continue;
+    }
+    otherName = *(char **)(other + 8);
+    if (gl2_attribSplit(otherName,&oCols,&oCol,&oStart,&oLen) && (oCols == cols) && (oLen == len) && (oCol < col) && (_memcmp(otherName + 6,name + 6,len) == 0)) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+int gl2_reportedAttribCount(table)
+  unsigned char * table;
+{
+  int i;
+  int count;
+  int reported;
+  unsigned char * binding;
+  
+  count = *(int *)(table + 0x1c);
+  reported = 0;
+  for (i = 0; i < count; i = i + 1) {
+    binding = (unsigned char *)BindingTable__GetAttribBindingByIndex(table,i);
+    if ((binding != (unsigned char *)0x0) && (gl2_isReportedAttrib(table,binding) != 0)) {
+      reported = reported + 1;
+    }
+  }
+  return reported;
+}
+
+unsigned char * gl2_reportedAttribAt(table, k)
+  unsigned char * table;
+  int k;
+{
+  int i;
+  int count;
+  unsigned char * binding;
+  
+  count = *(int *)(table + 0x1c);
+  for (i = 0; i < count; i = i + 1) {
+    binding = (unsigned char *)BindingTable__GetAttribBindingByIndex(table,i);
+    if ((binding != (unsigned char *)0x0) && (gl2_isReportedAttrib(table,binding) != 0)) {
+      if (k == 0) {
+        return binding;
+      }
+      k = k - 1;
+    }
+  }
+  return (unsigned char *)0;
+}
+
+/* Name of attribute column J of matrix `str` with C columns, in buf (at least 128 bytes). */
+void gl2_attribColumnName(buf, cols, str, col)
+  char * buf;
+  int cols;
+  char * str;
+  int col;
+{
+  int n;
+  
+  n = _strlen(str);
+  if (n > 100) {
+    n = 100;
+  }
+  buf[0] = '_'; buf[1] = 'b'; buf[2] = 'k'; buf[3] = 'a'; buf[4] = (char)('0' + cols); buf[5] = '_';
+  _memcpy(buf + 6,str,n);
+  buf[6 + n] = '_';
+  buf[7 + n] = (char)('0' + col);
+  buf[8 + n] = 0;
+}
+
+/* A glBindAttribLocation request for the matrix attribute `request` (name N, location L): binds its columns _bka<C>_N_<j> at L+j. Returns 1 when
+ * the vertex shader declares such a matrix (the request is then not an attribute of its own). */
+int gl2_bindMatrixAttrib(linker, request)
+  unsigned char * linker;
+  unsigned char * request;
+{
+  char name [128];
+  int cols;
+  int col;
+  int symbol;
+  unsigned char * binding;
+  int location;
+  
+  if (*(unsigned char **)(linker + 0x28) == (unsigned char *)0x0) {
+    return 0;
+  }
+  location = Binding__GetLocation(request);
+  for (cols = 2; cols <= 4; cols = cols + 1) {
+    gl2_attribColumnName(name,cols,*(char **)(request + 8),0);
+    symbol = ParseSymbolTable__FindGlobalSymbolByName(*(unsigned char **)(linker + 0x28),name);
+    if (symbol == 0) {
+      continue;
+    }
+    for (col = 0; col < cols; col = col + 1) {
+      gl2_attribColumnName(name,cols,*(char **)(request + 8),col);
+      symbol = ParseSymbolTable__FindGlobalSymbolByName(*(unsigned char **)(linker + 0x28),name);
+      if (symbol == 0) {
+        continue;
+      }
+      binding = operator_new(0x38);
+      __ZN7BindingC1Ev(binding);
+      Binding__SetName(binding,name);
+      Binding__SetLocation(binding,location + col);
+      Binding__SetClientRequest(binding,1);
+      Binding__SetOpenGLType(binding,*(ushort *)(symbol + 0x2c));
+      Binding__SetActualSize(binding,1);
+      Binding__SetDecSize(binding,1);
+      Binding__SetBuiltIn(binding,*(int *)(symbol + 0x34));
+      InsertClientAttribBinding(linker,binding);
+    }
+    return 1;
+  }
+  return 0;
 }

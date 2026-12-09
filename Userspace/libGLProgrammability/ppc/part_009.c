@@ -1642,6 +1642,10 @@ int TGenericLinker__CollectClientAttributeBindings(this)
                             (*(unsigned char **)(this + 4),(unsigned char *)0x0); binding != (unsigned char *)0x0;
         binding = (unsigned char *)
                  BindingTable__NextAttribRequestBinding(*(unsigned char **)(this + 4),binding)) {
+      if (gl2_bindMatrixAttrib(this,binding) != 0) {
+        /* OpenGL 2 backport (#15): a non-square matrix attribute; its columns are bound at consecutive locations */
+        continue;
+      }
       symbol = ParseSymbolTable__FindGlobalSymbolByName
                         (*(unsigned char **)(this + 0x28),*(char **)(binding + 8));
       if (symbol == 0) {
@@ -3804,19 +3808,36 @@ int TGenericLinker__getActiveAttrib(this, index, bufSize, lengthOut, sizeOut, ty
   long activeSize;
   ulong glType;
   
-  binding = (unsigned char *)BindingTable__GetAttribBindingByIndex(*(unsigned char **)(this + 4),index);
+  /* OpenGL 2 backport (#15): index counts the attributes the application sees (the columns of a non-square matrix attribute are one) */
+  binding = gl2_reportedAttribAt(*(unsigned char **)(this + 4),index);
   found = 0;
   if (binding != (unsigned char *)0x0) {
+    int matCols;
+    int matCol;
+    int matStart;
+    int matLen;
+    int isMatrix;
+    isMatrix = gl2_attribSplit(*(char **)(binding + 8),&matCols,&matCol,&matStart,&matLen);
     if (bufSize == 0) {
       if (lengthOut != (long *)0x0) {
         *lengthOut = 0;
       }
     }
     else {
-      _strncpy(str,*(char **)(binding + 8),bufSize);
-      str[bufSize + -1] = '\0';
-      if (lengthOut != (long *)0x0) {
-        *lengthOut = *(long *)(binding + 0x10);
+      if (isMatrix != 0) {
+        int k;
+        for (k = 0; (k < matLen) && (k < bufSize - 1); k = k + 1) { str[k] = (*(char **)(binding + 8))[matStart + k]; }
+        str[k] = '\0';
+        if (lengthOut != (long *)0x0) {
+          *lengthOut = k;
+        }
+      }
+      else {
+        _strncpy(str,*(char **)(binding + 8),bufSize);
+        str[bufSize + -1] = '\0';
+        if (lengthOut != (long *)0x0) {
+          *lengthOut = *(long *)(binding + 0x10);
+        }
       }
     }
     if (sizeOut != (long *)0x0) {
@@ -3825,6 +3846,9 @@ int TGenericLinker__getActiveAttrib(this, index, bufSize, lengthOut, sizeOut, ty
     }
     if (typeOut != (ulong *)0x0) {
       glType = Binding__GetOpenGLType(binding);
+      if ((isMatrix != 0) && (gl2_matrixGLType(matCols,glType) != 0)) {
+        glType = gl2_matrixGLType(matCols,glType);
+      }
       *typeOut = glType;
     }
     found = 1;

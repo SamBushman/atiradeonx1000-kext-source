@@ -92,6 +92,30 @@ static void arrayctl(void) {
     px("mat2x3-array-set", (int)(v[9] * 255 + 0.5f), (int)(v[1] * 255 + 0.5f), (int)(v[8] * 255 + 0.5f));
     glUseProgram(0);
 }
+/* a non-square matrix attribute: glBindAttribLocation / glGetAttribLocation of the matrix name, glGetActiveAttrib, and the values set per column */
+static void attribs(int bindIt) {
+    const char *vs = "#version 120\nattribute mat2x3 m;\nvarying vec3 c;\nvoid main(){ gl_Position = ftransform(); c = m * vec2(1.0, 1.0); }\n";
+    const char *fs = "#version 120\nvarying vec3 c;\nvoid main(){ gl_FragColor = vec4(c, 1.0); }\n";
+    GLuint v = glCreateShader(GL_VERTEX_SHADER), f = glCreateShader(GL_FRAGMENT_SHADER), p = glCreateProgram(); GLint st = 0, n = 0, i, loc; char log[1024]; GLsizei len = 0;
+    const char *tag = bindIt ? "mat2x3-attrib-bound" : "mat2x3-attrib-auto";
+    glShaderSource(v, 1, (const GLch **)&vs, NULL); glCompileShader(v); glGetShaderiv(v, GL_COMPILE_STATUS, &st);
+    if (!st) { glGetShaderInfoLog(v, sizeof(log) - 1, &len, log); printf("  RESULT %s: VS compile FAILED: %s\n", tag, log); return; }
+    glShaderSource(f, 1, (const GLch **)&fs, NULL); glCompileShader(f);
+    glAttachShader(p, v); glAttachShader(p, f);
+    if (bindIt) glBindAttribLocation(p, 3, "m");
+    glLinkProgram(p); glGetProgramiv(p, GL_LINK_STATUS, &st);
+    if (!st) { glGetProgramInfoLog(p, sizeof(log) - 1, &len, log); printf("  RESULT %s: link FAILED: %s\n", tag, log); return; }
+    glUseProgram(p);
+    glGetProgramiv(p, GL_ACTIVE_ATTRIBUTES, &n);
+    for (i = 0; i < n; i++) { char nm[64]; GLint sz = 0; GLenum ty = 0; len = 0; glGetActiveAttrib(p, i, sizeof(nm), &len, &sz, &ty, nm); printf("    attrib #%d '%s' size %d type 0x%04x location %d\n", i, nm, sz, ty, glGetAttribLocation(p, nm)); }
+    loc = glGetAttribLocation(p, "m");
+    printf("  glGetAttribLocation(m) = %d, active attributes %d (0x8b65 = FLOAT_MAT2x3)\n", loc, n);
+    if (loc < 0) { printf("  RESULT %s: no location\n", tag); return; }
+    if (bindIt && loc != 3) { printf("  RESULT %s: bound at 3 but located at %d WRONG\n", tag, loc); return; }
+    glVertexAttrib3f(loc, 1.0f, 0.0f, 0.0f); glVertexAttrib3f(loc + 1, 0.0f, 0.5f, 0.25f);
+    px(tag, 255, 128, 64);
+    glUseProgram(0);
+}
 static void display(void) {
     static int done = 0; if (done) return; done = 1;
     printf("GL_VERSION %s | RENDERER %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
@@ -99,6 +123,8 @@ static void display(void) {
     plainctl();
     arrayctl();
     structctl();
+    attribs(1);
+    attribs(0);
     shape("mat2x3", 2, 3, "", "glUniformMatrix2x3fv");
     shape("mat3x2", 3, 2, "", "glUniformMatrix3x2fv");
     shape("mat2x4", 2, 4, "", "glUniformMatrix2x4fv");

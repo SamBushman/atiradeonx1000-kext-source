@@ -767,6 +767,22 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
         return location;
       }
     }
+    if ((str[0] != '_') || (str[1] != 'b') || (str[2] != 'k') || (str[3] != 'a')) {
+      /* OpenGL 2 backport (#15): a non-square matrix attribute m is the attribute columns _bka<C>_m_<J>; its location is that of the first active one */
+      char columnName [128];
+      int cols;
+      int col;
+      int columnLocation;
+      for (col = 0; col < 4; col = col + 1) {
+        for (cols = 2; cols <= 4; cols = cols + 1) {
+          gl2_attribColumnName(columnName,cols,str,col);
+          columnLocation = BindingTable__FindAttribBindingLocationByName(this,columnName);
+          if (columnLocation != -1) {
+            return columnLocation;
+          }
+        }
+      }
+    }
   }
   return 0xffffffff;
 }
