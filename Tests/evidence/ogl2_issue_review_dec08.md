@@ -107,3 +107,6 @@ Earlier hypotheses refuted: stale vtx size, FF-VS constants, VTE/viewport (forci
 
 ## #318 (Dec 9)
 Fixed: wrong constant lanes in merged MAD (Inst__mergeSplatSourceInsts_001621c8). q4/q8 now 128,128,32. Evidence: Tests/evidence/dec09_318/EVIDENCE.md. Related unfixed: r7 (ValueKey literal path), filed separately.
+
+## #320 (Dec 9)
+Fixed: dropped 4th arg (source lane byte, r6) to IRInst vslot 0x88 in Inst__insertMovForExtraSource_0015f44c and Inst__tryComposeSelectWithProducer_00149de4; r7 now 0,38,77. Evidence: Tests/evidence/dec09_320/EVIDENCE.md.
