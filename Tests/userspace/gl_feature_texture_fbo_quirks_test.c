@@ -42,9 +42,16 @@ int main(void) {
         GLuint tex; glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 100, 60, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
         GLenum e = glGetError();
-        printf("quirk3 NPOT glTexImage2D: error=0x%04x (want GL_INVALID_VALUE=0x%04x) %s\n", e, GL_INVALID_VALUE,
-               e == GL_INVALID_VALUE ? "OK (still rejected, as documented)" : "MISMATCH (no longer rejected!)");
-        if (e != GL_INVALID_VALUE) bad++;
+        const char *glv = (const char *)glGetString(GL_VERSION);
+        if ((glv && glv[0] == '2') || getenv("GL_NPOT_SUPPORTED")) {
+            /* the OpenGL 2.1 backport (GL_VERSION 2.x) supports non-power-of-two textures */
+            printf("quirk3 NPOT glTexImage2D: error=0x%04x (want GL_NO_ERROR, GL_VERSION 2.x) %s\n", e, e == GL_NO_ERROR ? "OK (NPOT accepted by the backport)" : "MISMATCH (NPOT rejected)");
+            if (e != GL_NO_ERROR) bad++;
+        } else {
+            printf("quirk3 NPOT glTexImage2D: error=0x%04x (want GL_INVALID_VALUE=0x%04x) %s\n", e, GL_INVALID_VALUE,
+                   e == GL_INVALID_VALUE ? "OK (still rejected, as documented)" : "MISMATCH (no longer rejected!)");
+            if (e != GL_INVALID_VALUE) bad++;
+        }
         glDeleteTextures(1, &tex);
     }
 

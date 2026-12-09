@@ -60,8 +60,10 @@ int main(void) {
     {
         const char *src = "#version 120\nvoid main() { gl_Position = ftransform(); }\n";
         int ok = compiles(src, GL_VERTEX_SHADER, log, sizeof log);
-        if (getenv("GLSL_VERSION_120")) {
-            printf("quirk7 #version 120 compiles:   %s (want yes, GLSL_VERSION_120 set) log=%.80s\n", ok ? "yes" : "no", log);
+        /* the OpenGL 2.1 backport reports GL_VERSION 2.x: #version 120 is then supported; GLSL_VERSION_120 forces the same expectation */
+        const char *glv = (const char *)glGetString(GL_VERSION);
+        if (getenv("GLSL_VERSION_120") || (glv && glv[0] == '2')) {
+            printf("quirk7 #version 120 compiles:   %s (want yes, GL_VERSION 2.x or GLSL_VERSION_120 set) log=%.80s\n", ok ? "yes" : "no", log);
             if (!ok) bad++;
         } else {
             printf("quirk7 #version 120 rejected:   %s (want yes, i.e. compile failed) log=%.80s\n", !ok ? "yes" : "no", log);

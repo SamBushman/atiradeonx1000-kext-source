@@ -978,3 +978,8 @@ No rebuilt defect found. Still NOT established (unchanged from Nov 15): psnDumpP
 
 ## Deliberate deviation: `_glDrawBuffersARB_Exec` attachment limit (Dec 7 2026)
 Stock 0x634b4..0x634c0: `addi r7,r7,1` (colour-attachment count), `lwz r0,0x14(r10)` (GL_MAX_DRAW_BUFFERS, 4), `cmplw r7,r0`, `bge -> GL_INVALID_OPERATION`. With 4 attachments the 4th is rejected, so only 3 render targets can be selected although `GL_MAX_DRAW_BUFFERS` reports 4. Verified on the live stock driver: `glDrawBuffersARB(4,...)` with 4 attachments raises 0x0502, 3 attachments work (`Tests/evidence/ogl2_probe_stock_dec07.md`). The rebuilt corpus changes `<=` to `<` (part_014.c). fnfuzz of this function will show a DIFF for argument sets with exactly `max` colour attachments; this is the intended difference, like #310.
+
+## _gleSwitchToNonRevertRenderer (0xc899c): deliberate deviation from stock (tiger-opengl2-backport #27), Dec 9
+Change (part_041.c): `ctx+0x7580 = switchResult & 1` is stored BEFORE `_gleUpdatePrimitiveData/_gleUpdateDrawArraysFuncs/_gleSelectVertexSubmitFunc` (stock stores it only at function end, so the selectors saw the previous mode).
+fnfuzz (plain and ctx ledgers, 300 trials, images d88b4ed3 with fix and 0184ea78): 0 differ, but UNINFORMATIVE: every trial ends in a signal in both images (needs a real engine context), so the random fuzz cannot see this branch. Not established by fuzz.
+Evidence instead is live A/B on the G5 with the on-screen probe Tests/userspace/gl_feature_renderer_switch_test: engine WITHOUT the fix (npot49 env) FAILS 2 checks (green draw after a dyn program reads 0,0,0), engine WITH the fix passes all 8; control (plain-first) passes in both. GL feature suite with the fix = baseline.
