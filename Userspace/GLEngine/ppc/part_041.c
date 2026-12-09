@@ -2567,6 +2567,8 @@ double _gleSwitchToNonRevertRenderer(glContext)
       _gleSetColorMaterialEnable(glContext);
       *(undefined4 *)(glContext + 0x48d0) = 0;
       *(undefined4 *)(glContext + 0x48d4) = 0;
+      /* #27: the renderer-mode flag must be current BEFORE the primitive/vertex-submit function sets are selected from it (the stock stores it only at the end of this function, so these selectors saw the previous (software) value and the engine kept the software vertex path while the driver dispatched the hardware one) */
+      *(byte *)(glContext + 0x7580) = (byte)switchResult & 1;
       _gleUpdatePrimitiveData(glContext);
       _gleUpdateDrawArraysFuncs(glContext);
       _gleSelectVertexSubmitFunc(glContext);
