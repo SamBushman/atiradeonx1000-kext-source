@@ -1935,6 +1935,15 @@ unsigned char * gl2_vecComp(parseContext, node, n, k, line)
   if (n == 1) {
     return gl2_dup(parseContext,node,line);
   }
+  if ((**(code **)(*(uint *)node + 0x44))(node) == 2) {
+    /* a constant vector: its component is a constant (an index node on a constant folded from an operator, e.g. -vec2(1.0,2.0), is not folded
+     * and the back end then dereferences the null symbol of the constant operand in TIntermBinary::indirectNode) */
+    int * unionNode;
+    unionNode = (int *)(**(code **)(*(uint *)node + 0x18))(node);
+    if (unionNode != (int *)0x0) {
+      return gl2_makeFloatConst(parseContext,((float *)unionNode[0xc])[k],line);
+    }
+  }
   gl2_floatType(t,1,0);
   indexNode = gl2_makeIntConst(parseContext,k,line);
   select = (unsigned char *)TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,gl2_dup(parseContext,node,line),indexNode,line);
