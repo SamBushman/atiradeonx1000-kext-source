@@ -21,8 +21,10 @@ static GLuint mk(GLenum type, const char *src, int *ok, const char *tag) {
 }
 static const char *VS_PASS = "void main(){ gl_Position = ftransform(); gl_FrontColor = gl_Color; gl_TexCoord[0] = gl_MultiTexCoord0; }\n";
 /* Draw a full-window quad with FS (and VS), read the centre pixel, compare with the expected rgb. */
+static const char *only_filter = 0;   /* argv[1]: run only the cases whose tag contains it */
 static int render(const char *tag, const char *vs, const char *fs, int er, int eg, int eb, int points) {
     int ok1, ok2; GLuint v, f, p; GLint linked = 0; unsigned char px[4] = {7,7,7,7}; char log[1024]; GLint len = 0;
+    if (only_filter && !strstr(tag, only_filter)) return 1;
     printf("[%s]\n", tag);
     v = mk(GL_VERTEX_SHADER, vs, &ok1, tag); f = mk(GL_FRAGMENT_SHADER, fs, &ok2, tag);
     if (!ok1 || !ok2) { printf("  RESULT %s: compile failed\n", tag); return 0; }
@@ -237,6 +239,7 @@ static void runtests(void) {
 }
 static void display(void) { static int done; if (!done) { done = 1; runtests(); exit(0); } }
 int main(int argc, char **argv) {
+    if (argc > 1) only_filter = argv[1];
     setvbuf(stdout, NULL, _IONBF, 0);
     glutInit(&argc, argv); glutInitDisplayMode(GLUT_RGBA | GLUT_DOUBLE | GLUT_DEPTH); glutInitWindowSize(64, 64); win = glutCreateWindow("glsl_probe");
     glutDisplayFunc(display); glutMainLoop(); return 0;

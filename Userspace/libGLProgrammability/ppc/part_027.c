@@ -2108,14 +2108,16 @@ int gl2_isMatCtor(function, cols, rows)
   int * rows;
 {
   char * name;
+  int nameString;
   
   if (*(uint *)(function + 0x4c) != 0x75) {
     return 0;
   }
-  if (*(uint *)(function + 0x2c) == 0) {
+  nameString = (int)(**(code **)(*(int *)(function + 0x1c) + 0x18))(function + 0x1c);
+  if (nameString == 0) {
     return 0;
   }
-  name = *(char **)(*(uint *)(function + 0x2c) + 4);
+  name = *(char **)(nameString + 4);
   if ((name[0] == '_') && (name[1] == 'b') && (name[2] == 'k') && (name[3] == '_') && (name[4] == 'm') && (name[5] == 'a') && (name[6] == 't') &&
       (name[7] >= '2') && (name[7] <= '4') && (name[8] == 'x') && (name[9] >= '2') && (name[9] <= '4') && (name[10] == '\0')) {
     *cols = name[7] - '0';
