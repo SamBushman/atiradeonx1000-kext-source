@@ -4095,7 +4095,7 @@ storeOpVec:
           do {
             squaredComponent = *componentCursor;
             componentCursor = componentCursor + 1;
-            mathAccumulator = (double)(float)((double)squaredComponent * (double)squaredComponent + mathAccumulator);
+            mathAccumulator = (double)GH_FMADDS((float)((double)squaredComponent),(float)((double)squaredComponent),(float)(mathAccumulator));
             dimension = dimension - 1;
           } while (dimension != 0);
         }
@@ -4163,7 +4163,7 @@ storeOpVec2:
           do {
             squaredComponent = *componentCursor;
             componentCursor = componentCursor + 1;
-            sqrtValue = (double)(float)((double)squaredComponent * (double)squaredComponent + sqrtValue);
+            sqrtValue = (double)GH_FMADDS((float)((double)squaredComponent),(float)((double)squaredComponent),(float)(sqrtValue));
             dimension = dimension - 1;
           } while (dimension != 0);
         }
@@ -4465,8 +4465,7 @@ setI2dLo2:
               srcElementPtr = componentCursor + 4;
               srcBElement = componentCursor + 8;
               componentCursor = componentCursor + 1;
-              mathAccumulator = (double)(float)((double)(*srcElementPtr - *srcBElement) * (double)(*srcElementPtr - *srcBElement) +
-                                      mathAccumulator);
+              mathAccumulator = (double)GH_FMADDS((float)((double)(*srcElementPtr - *srcBElement)),(float)((double)(*srcElementPtr - *srcBElement)),(float)(mathAccumulator));
               dimension = dimension - 1;
             } while (dimension != 0);
           }
@@ -4516,12 +4515,9 @@ loopStoreOpVec3:
         scratchF6 = (double)opVec[10];
         scratchF7 = (double)opVec[9];
         scratchF8 = (double)opVec[8];
-        opVec[0] = (float)((double)opVec[5] * scratchF6 -
-                              (double)(float)(scratchF7 * (double)opVec[6]));
-        opVec[2] = (float)((double)opVec[4] * scratchF7 -
-                              (double)(float)(scratchF8 * (double)opVec[5]));
-        opVec[1] = (float)((double)opVec[6] * scratchF8 -
-                              (double)(float)(scratchF6 * (double)opVec[4]));
+        opVec[0] = GH_FMADDS((float)((double)opVec[5]),(float)(scratchF6),(float)(-((double)(float)(scratchF7 * (double)opVec[6]))));
+        opVec[2] = GH_FMADDS((float)((double)opVec[4]),(float)(scratchF7),(float)(-((double)(float)(scratchF8 * (double)opVec[5]))));
+        opVec[1] = GH_FMADDS((float)((double)opVec[6]),(float)(scratchF8),(float)(-((double)(float)(scratchF6 * (double)opVec[4]))));
         goto loopStoreOpVec4;
       case 0x2f:
         dimension = (uint)*(byte *)((int)inst + 5);
@@ -4730,7 +4726,7 @@ storeOpVec6:
         scratchF8 = (double)opVec[1];
         opVec[2] = opVec[6] * opVec[10] + (1.0 - opVec[6]) * srcC[2];
         scratchF7 = (double)opVec[2];
-        opVec[3] = (float)((double)opVec[7] * (double)opVec[0xb] + scratchF5);
+        opVec[3] = GH_FMADDS((float)((double)opVec[7]),(float)((double)opVec[0xb]),(float)(scratchF5));
         scratchF6 = (double)opVec[3];
         break;
       case 0x3d:
@@ -5104,11 +5100,11 @@ opcodeCase6:
           mathTemp = (double)srcC[0];
           operandComponent = (float)((double)operandComponent + sqrtResult);
           scratchF7 = (double)(operandComponent * opVec[0xb]);
-          opVec[0] = (float)(mathTemp * (double)opVec[4] - (double)(operandComponent * opVec[8]));
-          opVec[1] = (float)(mathTemp * (double)opVec[5] - (double)(operandComponent * opVec[9]));
-          opVec[2] = (float)(mathTemp * (double)opVec[6] - (double)(operandComponent * opVec[10]));
+          opVec[0] = GH_FMADDS((float)(mathTemp),(float)((double)opVec[4]),(float)(-((double)(operandComponent * opVec[8]))));
+          opVec[1] = GH_FMADDS((float)(mathTemp),(float)((double)opVec[5]),(float)(-((double)(operandComponent * opVec[9]))));
+          opVec[2] = GH_FMADDS((float)(mathTemp),(float)((double)opVec[6]),(float)(-((double)(operandComponent * opVec[10]))));
           scratchF8 = (double)opVec[2];
-          opVec[3] = (float)(mathTemp * (double)opVec[7] - scratchF7);
+          opVec[3] = GH_FMADDS((float)(mathTemp),(float)((double)opVec[7]),(float)(-(scratchF7)));
         }
         else {
           opVec[3] = 0.0;
@@ -5697,8 +5693,8 @@ void _InterpreterRun(int emulator,int elementCount,double scratchF1,double scrat
       vertexW = (float)((double)*(float *)(machine + 0xa30) + one);
       vertexWDouble = (double)vertexW;
       *(float *)(machine + 0xa30) = vertexW;
-      *(float *)(machine + 0xa38) = (float)(xScale * vertexWDouble + xBias);
-      *(float *)(machine + 0xa3c) = (float)(one / (double)(float)(invWScale * vertexWDouble + invWBias));
+      *(float *)(machine + 0xa38) = GH_FMADDS((float)xScale,vertexW,(float)xBias);   /* #244: stock single fmadds 0x97bd3570 */
+      *(float *)(machine + 0xa3c) = (float)(one / (double)GH_FMADDS((float)invWScale,vertexW,(float)invWBias));   /* #244: stock single fmadds 0x97bd3578 */
     }
   } while( true );
 }
