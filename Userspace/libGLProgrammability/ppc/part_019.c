@@ -156,10 +156,7 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
   undefined4 op1AuxB;
   undefined4 op1Line;
   undefined4 op1Word13;
-  uint keyIteratorOverlay;
-  uint lookupKeyBank;
-  undefined4 lookupKeyPrecision;
-  undefined4 lookupKeyType;
+  uint keyInfo [10];   /* the 0x28-byte register-key/type-info object (stock r1+0xe0): [0] register, [1] bank, [2] precision, [3] type, [4] size-pair header; also the hash-set iterator (<= 0x10 bytes, words 0-3). Stock overlays words 4-9 on the pair-op words below; those are rewritten before every read (were keyIteratorOverlay, lookupKeyBank, lookupKeyPrecision, lookupKeyType and keySizePairHeaderOverlay) */
   undefined4 keySizePairHeaderOverlay;
   uint pairOpFlags;
   uint pairOpDest0;
@@ -313,18 +310,18 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
         if (0 < sourceCount) {
           operandCursor = branchOp;
           do {
-            lookupKeyBank = *(uint *)(operandCursor + 0x1c) >> 0x17 & 7;
-            keyIteratorOverlay = (uint)*(ushort *)(operandCursor + 0x22);
+            keyInfo[1] = *(uint *)(operandCursor + 0x1c) >> 0x17 & 7;
+            keyInfo[0] = (uint)*(ushort *)(operandCursor + 0x22);
             tempInfo = (undefined4 *)
-                      _HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),&keyIteratorOverlay);
+                      _HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),keyInfo);
             if (tempInfo == (undefined4 *)0x0) {
-              ((int (*)())_GetRegisterTypeInfo)(stream,&keyIteratorOverlay);
+              ((int (*)())_GetRegisterTypeInfo)(stream,keyInfo);
               srcOriginalCopy = _malloc(0x28);
-              _memcpy(srcOriginalCopy,&keyIteratorOverlay,0x28);
+              _memcpy(srcOriginalCopy,keyInfo,0x28);
               tempInfo = (undefined4 *)_malloc(0x28);
-              _memcpy(tempInfo,&keyIteratorOverlay,0x28);
+              _memcpy(tempInfo,keyInfo,0x28);
               tempInfo[1] = 1;
-              addTempRegisterResult2 = _AddTempRegister(stream,lookupKeyPrecision,lookupKeyType,keySizePairHeaderOverlay);
+              addTempRegisterResult2 = _AddTempRegister(stream,keyInfo[2],keyInfo[3],keyInfo[4]);
               *tempInfo = addTempRegisterResult2;
               _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset),srcOriginalCopy,tempInfo);
               _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo,srcOriginalCopy);
@@ -340,17 +337,17 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
           } while (sourceCount != 0);
         }
         if ((*(uint *)(branchOp + 0x14) & 0x1e000) != 0) {
-          lookupKeyBank = *(uint *)(branchOp + 0x14) >> 0x11 & 7;
-          keyIteratorOverlay = (uint)*(ushort *)(branchOp + 0x1a);
-          tempInfo = (undefined4 *)_HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),&keyIteratorOverlay);
+          keyInfo[1] = *(uint *)(branchOp + 0x14) >> 0x11 & 7;
+          keyInfo[0] = (uint)*(ushort *)(branchOp + 0x1a);
+          tempInfo = (undefined4 *)_HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),keyInfo);
           if (tempInfo == (undefined4 *)0x0) {
-            ((int (*)())_GetRegisterTypeInfo)(stream,&keyIteratorOverlay);
+            ((int (*)())_GetRegisterTypeInfo)(stream,keyInfo);
             destOriginalCopy = _malloc(0x28);
-            _memcpy(destOriginalCopy,&keyIteratorOverlay,0x28);
+            _memcpy(destOriginalCopy,keyInfo,0x28);
             tempInfo = (undefined4 *)_malloc(0x28);
-            _memcpy(tempInfo,&keyIteratorOverlay,0x28);
+            _memcpy(tempInfo,keyInfo,0x28);
             tempInfo[1] = 1;
-            addTempRegisterResult2 = _AddTempRegister(stream,lookupKeyPrecision,lookupKeyType,keySizePairHeaderOverlay);
+            addTempRegisterResult2 = _AddTempRegister(stream,keyInfo[2],keyInfo[3],keyInfo[4]);
             *tempInfo = addTempRegisterResult2;
             _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset),destOriginalCopy,tempInfo);
             _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo,destOriginalCopy);
@@ -445,8 +442,8 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
   loopByteOffset = 0;
   do {
     if (*(int *)((int)branchTables + loopByteOffset + 0x10) != 0) {
-      _HashSetIteratorSetup(**(undefined4 **)((int)branchTables + loopByteOffset),&keyIteratorOverlay);
-      modifiedPair = (int *)_HashSetIteratorNext(&keyIteratorOverlay);
+      _HashSetIteratorSetup(**(undefined4 **)((int)branchTables + loopByteOffset),keyInfo);
+      modifiedPair = (int *)_HashSetIteratorNext(keyInfo);
       while (modifiedPair != (int *)0x0) {
         pairTempInfo = modifiedPair[1];
         op2Src0A = 0;
@@ -489,7 +486,7 @@ setPairOpDest0:
                     (*(uint *)(pairTempInfo + 0xc) & 7) << 0x17 | (*(uint *)(pairTempInfo + 8) & 3) << 0x12;
         _PPStreamInsertOperationAfterChunk
                   (stream,&keySizePairHeaderOverlay,0,0,*(undefined4 *)((int)branchTables + loopByteOffset + 0x10));
-        modifiedPair = (int *)_HashSetIteratorNext(&keyIteratorOverlay);
+        modifiedPair = (int *)_HashSetIteratorNext(keyInfo);
       }
       _PPStreamRemoveOperation(stream,*(undefined4 *)((int)branchTables + loopByteOffset + 0x10));
     }

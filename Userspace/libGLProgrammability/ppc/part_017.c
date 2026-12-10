@@ -10294,60 +10294,46 @@ int _glpPPShaderToProgram(shader, printOptions, printFlags)
   undefined4 ppStreamCreateResult;
   int ppParserParseResult;
   int parser;
-  undefined4 limitAt450;
-  undefined4 limitAt454;
-  undefined4 limitAt458;
-  undefined4 limitAt45c;
-  undefined4 limitAt460;
-  undefined4 limitAt464;
-  undefined4 limitAt468;
-  undefined4 limitAt46c;
-  undefined4 limitAt470;
-  undefined4 limitAt474;
-  undefined4 limitAt478;
-  undefined4 limitAt47c;
-  undefined4 limitAt480;
-  undefined4 limitAt484;
-  undefined4 limitAt488;
   undefined4 streamInfo [5];
+  undefined4 parserLimits [15];   /* the 0x3c-byte limits block copied to parser+0x450 (stock r1+0x40); index = (parser offset - 0x450) / 4 (were fifteen separate locals named limitAt450..limitAt488) */
   
-  _memset(&limitAt450,0,0x3c);
+  _memset(parserLimits,0,0x3c);
   glpPPShaderToProgramStringResult = ((int (*)())_glpPPShaderToProgramString)(shader,printOptions,printFlags);
   parser = 0;
   allocation2 = 0;
   if (glpPPShaderToProgramStringResult != 0) {
     if (*shader == 0x8b30) {
       parser = _PPParserCreate(2);
-      limitAt460 = 0x100;
-      limitAt45c = 0x8000;
-      limitAt464 = 0x80;
-      limitAt468 = 0x40;
-      limitAt46c = 0;
-      limitAt450 = 0x80;
-      limitAt454 = 0x80;
-      limitAt488 = 0;
+      parserLimits[4] = 0x100;
+      parserLimits[3] = 0x8000;
+      parserLimits[5] = 0x80;
+      parserLimits[6] = 0x40;
+      parserLimits[7] = 0;
+      parserLimits[0] = 0x80;
+      parserLimits[1] = 0x80;
+      parserLimits[14] = 0;
     }
     else if (*shader == 0x8b31) {
       parser = _PPParserCreate(0);
-      limitAt488 = 0x10;
-      limitAt45c = 0x8000;
-      limitAt464 = 0x100;
-      limitAt468 = 0x20;
-      limitAt46c = 2;
-      limitAt450 = 0x100;
-      limitAt454 = 0x100;
-      limitAt460 = 0x100;
+      parserLimits[14] = 0x10;
+      parserLimits[3] = 0x8000;
+      parserLimits[5] = 0x100;
+      parserLimits[6] = 0x20;
+      parserLimits[7] = 2;
+      parserLimits[0] = 0x100;
+      parserLimits[1] = 0x100;
+      parserLimits[4] = 0x100;
     }
     ppStreamCreateResult = _PPStreamCreate();
     _PPParserAttachStream(parser,ppStreamCreateResult);
-    limitAt474 = 0x10;
-    limitAt478 = 4;
-    limitAt47c = 1;
-    limitAt480 = 6;
-    limitAt484 = 8;
-    limitAt458 = 8;
-    limitAt470 = 8;
-    _memcpy(parser + 0x450,&limitAt450,0x3c);
+    parserLimits[9] = 0x10;
+    parserLimits[10] = 4;
+    parserLimits[11] = 1;
+    parserLimits[12] = 6;
+    parserLimits[13] = 8;
+    parserLimits[2] = 8;
+    parserLimits[8] = 8;
+    _memcpy(parser + 0x450,parserLimits,0x3c);
     _PPParserAttachString(parser,glpPPShaderToProgramStringResult,1);
     ppParserParseResult = _PPParserParse(parser);
     allocation2 = 0;
@@ -10767,8 +10753,7 @@ int _InlineFunctionsBranch(stream)
   int opChunk;
   bool noOps;
   int callPredecessor;
-  uint opHeader;
-  uint opFlags;
+  uint opHeader [14];   /* the 0x38-byte op copy (stock r1+0x40): [0] header word, [1] flags word (were separate opHeader + opFlags locals) */
   int funcInfos [6];
   
   opList = *(int **)(stream + 0x20);
@@ -10826,20 +10811,20 @@ int _InlineFunctionsBranch(stream)
           copyingCallee = true;
           insertedChunk = callPredecessor;
           do {
-            _memcpy(&opHeader,calleeChunk + 0xc,0x38);
-            if (((opHeader >> 0x12 & 0xff) == 0x4d) &&
-               ((opHeader & 0x3ffff) != *(uint *)(calleeRecordOffset + funcInfos[0] + 4))) {
-              opFlags = returnWord0 & 0x3ffff | opFlags & 0xfffc0000;
-              opHeader = opHeader & 0xfc03ffff | 0x12c0000;
+            _memcpy(opHeader,calleeChunk + 0xc,0x38);
+            if (((opHeader[0] >> 0x12 & 0xff) == 0x4d) &&
+               ((opHeader[0] & 0x3ffff) != *(uint *)(calleeRecordOffset + funcInfos[0] + 4))) {
+              opHeader[1] = returnWord0 & 0x3ffff | opHeader[1] & 0xfffc0000;
+              opHeader[0] = opHeader[0] & 0xfc03ffff | 0x12c0000;
             }
-            else if ((opHeader >> 0x12 & 0xff) == 0x4d) {
-              opHeader = opHeader & 0xfc03ffff | 0x1b80000;
+            else if ((opHeader[0] >> 0x12 & 0xff) == 0x4d) {
+              opHeader[0] = opHeader[0] & 0xfc03ffff | 0x1b80000;
             }
             keepIndexFlag = 0;
             if ((callOpIndex == 0) && (inlinedStartIndex == 0xffffffff)) {
               keepIndexFlag = 1;
             }
-            insertedChunk = _PPStreamInsertOperationAfterChunk(stream,&opHeader,calleeChunk + 0x44,keepIndexFlag,insertedChunk);
+            insertedChunk = _PPStreamInsertOperationAfterChunk(stream,opHeader,calleeChunk + 0x44,keepIndexFlag,insertedChunk);
             insertedWord1 = *(uint *)(insertedChunk + 0x10);
             if ((insertedWord1 & 0x3ffff) != 0) {
               opsScanned = 0;
@@ -11149,15 +11134,7 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
   int loopIndex2;
   int componentsLeft;
   int oldEntryAddr;
-  undefined4 entryInUse;
-  uint destFile;
-  int destRegister;
-  uint srcFile;
-  int srcRegister;
-  uint componentCountMinusOne;
-  uint swizzle [4];
-  uint componentValid [4];
-  uint entryTail [8];
+  uint entry [18];   /* the 0x48-byte available-copy entry (stock r1+0x40): [0] in-use, [1] dest file, [2] dest register, [3] src file, [4] src register, [5] component count-1, [6..9] swizzle, [10..13] component valid, [14..17] tail (were separate locals + entryTail[8]) */
   
   elementCount = 1;
   if (((((*movInst >> 0x12 & 0xff) == 0) && (destWord1 = movInst[3], -1 < (int)destWord1)) &&
@@ -11171,21 +11148,21 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
     loopIndex2 = 0;
     if (elementCount != 0) {
       do {
-        destRegister = (destWord1 & 0xffff) + loopIndex2;
-        componentCountMinusOne = instWord1 >> 0x1a & 3;
-        srcRegister = (uint)*(ushort *)((int)movInst + 0x16) + loopIndex2;
-        srcFile = srcWord0 >> 0x17 & 7;
-        destFile = destWord0 >> 0x11 & 7;
-        entryTail[0] = srcWord0 >> 0x1b & 1;
+        entry[2] = (destWord1 & 0xffff) + loopIndex2;
+        entry[5] = instWord1 >> 0x1a & 3;
+        entry[4] = (uint)*(ushort *)((int)movInst + 0x16) + loopIndex2;
+        entry[3] = srcWord0 >> 0x17 & 7;
+        entry[1] = destWord0 >> 0x11 & 7;
+        entry[14] = srcWord0 >> 0x1b & 1;
         componentsLeft = 4;
-        entryInUse = 1;
+        entry[0] = 1;
         loopIndex = 0;
         validSoFar = 0;
-        componentCursor = &entryInUse;
+        componentCursor = entry;
         do {
           destComponentWritten = 0;
           destComponentSelect = 0;
-          if (validSoFar <= componentCountMinusOne) {
+          if (validSoFar <= entry[5]) {
             if (loopIndex == 1) {
               destComponentWritten = destWord0 >> 0xe & 1;
               destComponentSelect = destWord0 >> 6 & 3;
@@ -11224,7 +11201,7 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
           componentsLeft = componentsLeft + -1;
         } while (componentsLeft != 0);
         if (loopIndex < 4) {
-          clearCursor = &srcRegister;
+          clearCursor = (int *)&entry[4];
           unusedSlotsLeft = 0;
           do {
             clearCursor[10] = 0;
@@ -11233,11 +11210,11 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
             unusedSlotsLeft = unusedSlotsLeft + -1;
           } while (unusedSlotsLeft != 0);
         }
-        entryTail[2] = ((int (*)())_GetStreamArray_97c06668)(destFile,destRegister,stream);
-        entryTail[3] = ((int (*)())_GetStreamArray_97c06668)(srcFile,srcRegister,stream);
+        entry[16] = ((int (*)())_GetStreamArray_97c06668)(entry[1],entry[2],stream);
+        entry[17] = ((int (*)())_GetStreamArray_97c06668)(entry[3],entry[4],stream);
         if (((movInst[1] & 0x10000000) != 0) && (loopIndex2 == 0)) {
-          entryTail[1] = 1;
-          findMatchingAvailableCopyResult = ((int (*)())_FindMatchingAvailableCopy)(&entryInUse,copyTable);
+          entry[15] = 1;
+          findMatchingAvailableCopyResult = ((int (*)())_FindMatchingAvailableCopy)(entry,copyTable);
           if (findMatchingAvailableCopyResult == 0) {
             entryCount = *copyTable;
             if ((entryCount & 7) == 0) {
@@ -11262,12 +11239,12 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
               }
               copyTable[1] = grownTable;
             }
-            _memcpy(entryCount * 0x48 + copyTable[1],&entryInUse,0x48);
+            _memcpy(entryCount * 0x48 + copyTable[1],entry,0x48);
             *copyTable = *copyTable + 1;
           }
           else {
             slotsLeft = 4;
-            componentCursor = &entryInUse;
+            componentCursor = entry;
             flagSlot = findMatchingAvailableCopyResult;
             do {
               if ((componentCursor[10] == 1) && (*(int *)(flagSlot + 0x28) == 0)) {
@@ -11288,11 +11265,11 @@ loopStoreFlagSlot:
             } while (slotsLeft != 0);
           }
         }
-        entryTail[1] = 0;
+        entry[15] = 0;
         do {
-          updateACUsingAvailableCopyTableResult = ((int (*)())_UpdateACUsingAvailableCopyTable)(&entryInUse,copyTable,stream);
+          updateACUsingAvailableCopyTableResult = ((int (*)())_UpdateACUsingAvailableCopyTable)(entry,copyTable,stream);
         } while (updateACUsingAvailableCopyTableResult != 0);
-        findMatchingAvailableCopyResult = ((int (*)())_FindMatchingAvailableCopy)(&entryInUse,copyTable);
+        findMatchingAvailableCopyResult = ((int (*)())_FindMatchingAvailableCopy)(entry,copyTable);
         if (findMatchingAvailableCopyResult == 0) {
           entryCount = *copyTable;
           if ((entryCount & 7) == 0) {
@@ -11315,12 +11292,12 @@ loopStoreFlagSlot:
             }
             copyTable[1] = grownTable;
           }
-          _memcpy(entryCount * 0x48 + copyTable[1],&entryInUse,0x48);
+          _memcpy(entryCount * 0x48 + copyTable[1],entry,0x48);
           *copyTable = *copyTable + 1;
         }
         else {
           slotsLeft = 4;
-          componentCursor = &entryInUse;
+          componentCursor = entry;
           flagSlot = findMatchingAvailableCopyResult;
           do {
             if ((componentCursor[10] == 1) && (*(int *)(flagSlot + 0x28) == 0)) {

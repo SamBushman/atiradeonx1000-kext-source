@@ -14,12 +14,11 @@ int _PPCRuntimeCompilerGetOffsetInRegister(compiler, registerIndex)
   int registerIndex;
 {
   int registerRecord;
-  int descriptorCopy [2];
-  byte descriptorCopyTail [40];
+  int descriptorCopy [9];   /* the 0x24-byte descriptor copy (stock r1+0x40); byte at +8+idx is read below (was descriptorCopy[2] + a separate tail array) */
   
   registerRecord = registerIndex * 0x38 + compiler;
   _memcpy(descriptorCopy,registerRecord + 8,0x24);
-  return *(undefined4 *)(descriptorCopy[0] + (uint)descriptorCopyTail[*(int *)(registerRecord + 4)] * 4);
+  return *(undefined4 *)(descriptorCopy[0] + (uint)*((byte *)descriptorCopy + 8 + *(int *)(registerRecord + 4)) * 4);
 }
 
 /* _PPCRuntimeCompilerBuildTransferSwizzle @ 0x97bda0d4 (104 bytes) */
@@ -570,17 +569,9 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
   uint *codeCursor;
   uint storeRsField;
   uint loopIndex;
-  int destDescWord0;
-  undefined4 destDescWord1;
-  undefined4 destDescWord2;
-  undefined4 destDescWord3;
-  undefined4 destDescWord4;
-  undefined4 destDescWord5;
-  undefined4 destDescWord6;
-  undefined4 destDescWord7;
-  undefined4 destDescWord8;
+  undefined4 destDesc [9];   /* the 0x24-byte destination descriptor copy (stock r1+0x60), words 0-8 (were nine separate locals) */
   
-  _memcpy(&destDescWord0,*(int *)(compiler + 0xe28) + 0xc,0x24);
+  _memcpy(destDesc,*(int *)(compiler + 0xe28) + 0xc,0x24);
   storeRsField = 0x2000000;
   _PPCRuntimeCompilerDirtyRegister(compiler,0x10);
   _PPCRuntimeCompilerDirtyRegister(compiler,0x11);
@@ -588,20 +579,20 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
   _PPCRuntimeCompilerDirtyRegister(compiler,0x13);
   loopIndex = 0;
   do {
-    if (((*(unsigned char *)((unsigned char *)&(destDescWord7) + 0)) >> (loopIndex & 0x3f) & 1) != 0) {
-      if (((*(unsigned short *)((unsigned char *)&(destDescWord4) + 0)) == 1) || ((*(uint *)(compiler + 0xe50) & 4) == 0)) {
+    if (((*(unsigned char *)((unsigned char *)&(destDesc[7]) + 0)) >> (loopIndex & 0x3f) & 1) != 0) {
+      if (((*(unsigned short *)((unsigned char *)&(destDesc[4]) + 0)) == 1) || ((*(uint *)(compiler + 0xe50) & 4) == 0)) {
         codeCursor = *(uint **)(compiler + 0xe30);
-        *codeCursor = storeRsField | (uint)(ushort)((*(unsigned short *)((unsigned char *)&(destDescWord4) + 0)) + 5) << 0x10 |
-                  *(uint *)(loopIndex * 4 + destDescWord0 + destIndex * 0x10) & 0xffff | 0xd0000000;
+        *codeCursor = storeRsField | (uint)(ushort)((*(unsigned short *)((unsigned char *)&(destDesc[4]) + 0)) + 5) << 0x10 |
+                  *(uint *)(loopIndex * 4 + destDesc[0] + destIndex * 0x10) & 0xffff | 0xd0000000;
         *(uint **)(compiler + 0xe30) = codeCursor + 1;
       }
       else {
         _PPCRuntimeCompilerDirtyRegistersWithData
-                  (compiler,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,destDescWord6,destDescWord7,
-                   destDescWord8,loopIndex);
+                  (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
+                   destDesc[8],loopIndex);
         _PPCRuntimeCompilerSetRegister
-                  (compiler,loopIndex + 0x10,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,
-                   destDescWord6,destDescWord7,destDescWord8,0,loopIndex);
+                  (compiler,loopIndex + 0x10,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],
+                   destDesc[6],destDesc[7],destDesc[8],0,loopIndex);
       }
     }
     loopIndex = loopIndex + 1;
@@ -628,23 +619,15 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
   undefined4 leftoverR10;
   int codeCursor2;
   int chunkBytes;
-  int destDescWord0;
-  undefined4 destDescWord1;
-  undefined4 destDescWord2;
-  undefined4 destDescWord3;
-  undefined4 destDescWord4;
-  undefined4 destDescWord5;
-  undefined4 destDescWord6;
-  uint destDescWord7;
-  undefined4 destDescWord8;
+  undefined4 destDesc [9];   /* the 0x24-byte destination descriptor copy (stock r1+0x60), words 0-8 (were nine separate locals) */
   
   instruction = *(int *)(compiler + 0xe28);
-  _memcpy(&destDescWord0,instruction + 0xc,0x24);
-  destDescWord0 = destDescWord0 + destIndex * 0x10;
+  _memcpy(destDesc,instruction + 0xc,0x24);
+  destDesc[0] = destDesc[0] + destIndex * 0x10;
   _PPCRuntimeCompilerDirtyRegister(compiler,2);
-  swizzleDescPtr = &destDescWord2;
+  swizzleDescPtr = &destDesc[2];
   ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,2,swizzleDescPtr);
-  _PPEmulatorVariableSwizzleFromMask(&destDescWord0,leftoverR4,swizzleDescPtr,leftoverR6,leftoverR7,leftoverR8,leftoverR9,leftoverR10);
+  _PPEmulatorVariableSwizzleFromMask(destDesc,leftoverR4,swizzleDescPtr,leftoverR6,leftoverR7,leftoverR8,leftoverR9,leftoverR10);
   if (*(char *)(instruction + 6) != '\0') {
     chunkBytes = _glpRTCAddAChunk_97bd7cbc
                       (&_glpOpBuildConditionCodeAVRTC,*(undefined4 *)(compiler + 0xe30));
@@ -652,35 +635,35 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
     chunkBytes = chunkBytes * 4;
     codeWritePtr = (undefined4 *)(codeCursor2 + chunkBytes);
     *(undefined4 **)(compiler + 0xe30) = codeWritePtr;
-    if ((*(unsigned char *)((unsigned char *)&(destDescWord7) + 0)) == '\x0f') {
+    if ((*(unsigned char *)((unsigned char *)&(destDesc[7]) + 0)) == '\x0f') {
       *(undefined4 *)(codeCursor2 + chunkBytes) = 0x12852c84;
     }
     else {
       *(undefined4 *)(codeCursor2 + chunkBytes) = 0x10836a8c;
       *(undefined4 **)(compiler + 0xe30) = codeWritePtr + 2;
       maskWord = 0x1063212c;
-      if ((destDescWord7 & 0x1000000) == 0) {
+      if ((destDesc[7] & 0x1000000) == 0) {
         maskWord = 0x1063492c;
       }
       codeWritePtr[1] = maskWord;
       codeCursor = *(undefined4 **)(compiler + 0xe30);
       maskWord = 0x1063212c;
       *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-      if ((destDescWord7 & 0x2000000) == 0) {
+      if ((destDesc[7] & 0x2000000) == 0) {
         maskWord = 0x1063492c;
       }
       *codeCursor = maskWord;
       codeCursor = *(undefined4 **)(compiler + 0xe30);
       maskWord = 0x1063212c;
       *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-      if ((destDescWord7 & 0x4000000) == 0) {
+      if ((destDesc[7] & 0x4000000) == 0) {
         maskWord = 0x1063492c;
       }
       *codeCursor = maskWord;
       codeCursor = *(undefined4 **)(compiler + 0xe30);
       maskWord = 0x1063212c;
       *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-      if ((destDescWord7 & 0x8000000) == 0) {
+      if ((destDesc[7] & 0x8000000) == 0) {
         maskWord = 0x1063492c;
       }
       *codeCursor = maskWord;
@@ -689,26 +672,26 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
     }
     *(undefined4 **)(compiler + 0xe30) = codeWritePtr + 1;
   }
-  if ((char)destDescWord4 != '\0') {
+  if ((char)destDesc[4] != '\0') {
     _PPCRuntimeCompilerSaveAllTemporariesToMemory(compiler);
   }
-  if (((((*(unsigned short *)((unsigned char *)&(destDescWord4) + 0)) == 1) || ((*(unsigned short *)((unsigned char *)&(destDescWord4) + 0)) == 9)) || ((*(uint *)(compiler + 0xe50) & 4) == 0))
-     || ((destDescWord4 & 0xff) != 0)) {
+  if (((((*(unsigned short *)((unsigned char *)&(destDesc[4]) + 0)) == 1) || ((*(unsigned short *)((unsigned char *)&(destDesc[4]) + 0)) == 9)) || ((*(uint *)(compiler + 0xe50) & 4) == 0))
+     || ((destDesc[4] & 0xff) != 0)) {
     _PPCRuntimeCompilerSetRegister
-              (compiler,2,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,destDescWord6,destDescWord7,
-               destDescWord8,0,0);
+              (compiler,2,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
+               destDesc[8],0,0);
     _PPCRuntimeCompilerSaveRegisterToMemory(compiler,2);
     _PPCRuntimeCompilerDirtyRegistersWithData
-              (compiler,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,destDescWord6,destDescWord7,
-               destDescWord8,0);
+              (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
+               destDesc[8],0);
   }
   else {
     _PPCRuntimeCompilerDirtyRegistersWithData
-              (compiler,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,destDescWord6,destDescWord7,
-               destDescWord8,0);
+              (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
+               destDesc[8],0);
     _PPCRuntimeCompilerSetRegister
-              (compiler,2,destDescWord0,destDescWord1,destDescWord2,destDescWord3,destDescWord4,destDescWord5,destDescWord6,destDescWord7,
-               destDescWord8,0,0);
+              (compiler,2,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
+               destDesc[8],0,0);
   }
   return;
 }

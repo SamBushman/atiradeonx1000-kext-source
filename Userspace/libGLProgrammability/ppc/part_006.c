@@ -1991,17 +1991,19 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   unsigned char yyssInit [400];
   unsigned char yyvsInit [8800];
   unsigned char yylval [48];
-  uint yyval;
-  undefined4 yyvalOp;
-  unsigned char * yyvalNode;
-  uint yyvalNode2;
-  unsigned char * yyvalTypeOrFunction;
-  unsigned char * yyvalQualifierOrParamType;
-  unsigned char * yyvalSize;
-  unsigned char * yyvalMatrix;
-  unsigned char * yyvalArray;
-  unsigned char * yyvalUserDef;
-  unsigned char * yyvalTypeLine;
+  struct {   /* the 0x2c-byte bison semantic-value object $$ (stock r1+0x2470..0x249b, eleven words; the next frame object starts at r1+0x24a0). Was eleven separate locals yyval, yyvalOp, yyvalNode, ... */
+    uint val;
+    undefined4 op;
+    unsigned char * node;
+    uint node2;
+    unsigned char * typeOrFunction;
+    unsigned char * qualifierOrParamType;
+    unsigned char * size;
+    unsigned char * matrix;
+    unsigned char * array;
+    unsigned char * userDef;
+    unsigned char * typeLine;
+  } yyvalFrame;
   unsigned char * typeTmp1VtableOrStr1Alloc;
   unsigned char * typeTmp1ArraySizeOrStr1Data;
   unsigned char * typeTmp1StructureOrPubSize;
@@ -2309,10 +2311,10 @@ setYyruleByteOffset:
   yylen = (int)*(short *)((char *)gl2_yyr2 + yyruleByteOffset);
   if (0 < yylen) {
     scratchR5 = (char *)0x2c;
-    _memcpy(&yyval,yyvsp + (1 - yylen) * 0x2c,0x2c);
+    _memcpy(&yyvalFrame,yyvsp + (1 - yylen) * 0x2c,0x2c);
     scratchR4 = r4Out2;
   }
-  yyvalNodeReg = yyvalNode;
+  yyvalNodeReg = yyvalFrame.node;
   typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
   typeTmp7VtableReg = typeTmp7Vtable[0];
   if (GL2_YYNRULES < yyn) goto yynDefault;
@@ -2448,11 +2450,11 @@ loopSetTypeTmp1VtableOrStr1Alloc:
     goto setTypeTmp1VtableCopy;
   case 0xd8:
     /* OpenGL 2 backport rule 216: constructor_identifier : constructor_identifier LEFT_BRACKET constant_expression RIGHT_BRACKET */
-    yyvalOp = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x84,yyvsp + -0x2c);
+    yyvalFrame.op = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x84,yyvsp + -0x2c);
     break;
   case 0xd9:
     /* rule 217: constructor_identifier : constructor_identifier LEFT_BRACKET RIGHT_BRACKET */
-    yyvalOp = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x58,(unsigned char *)0x0);
+    yyvalFrame.op = gl2_arrayCtorOp((int)parseContext,yyvsp + -0x58,(unsigned char *)0x0);
     break;
   case 0xda:
     /* rule 218: postfix_expression : postfix_expression DOT FIELD_SELECTION LEFT_PAREN RIGHT_PAREN (array.length()) */
@@ -2462,26 +2464,26 @@ loopSetTypeTmp1VtableOrStr1Alloc:
     break;
   case 0xdb:
     /* rule 219: single_declaration : fully_specified_type IDENTIFIER LEFT_BRACKET RIGHT_BRACKET EQUAL initializer */
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0xcc);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -200);
-    yyvalSize = *(unsigned char **)(yyvsp + -0xc4);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0xc0);
-    yyvalArray = *(unsigned char **)(yyvsp + -0xbc);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -0xb8);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0xb4);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0xcc);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -200);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0xc4);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0xc0);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -0xbc);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -0xb8);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0xb4);
     yyvalNodeReg = gl2_arrayInitDecl((int)parseContext,yyvsp + -0xdc,yyvsp + -0xb0,yyvsp + -0x84,(unsigned char *)0x0,yyvsp);
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0xdc:
     /* rule 220: single_declaration : fully_specified_type IDENTIFIER LEFT_BRACKET constant_expression RIGHT_BRACKET EQUAL initializer */
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0xf8);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0xf4);
-    yyvalSize = *(unsigned char **)(yyvsp + -0xf0);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0xec);
-    yyvalArray = *(unsigned char **)(yyvsp + -0xe8);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -0xe4);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0xe0);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0xf8);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0xf4);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0xf0);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0xec);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -0xe8);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -0xe4);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0xe0);
     yyvalNodeReg = gl2_arrayInitDecl((int)parseContext,yyvsp + -0x108,yyvsp + -0xdc,yyvsp + -0xb0,yyvsp + -0x84,yyvsp);
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -2540,8 +2542,8 @@ setTypeTmp1BitsOrPubQualifier:
   case 8:
     if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x7c),(unsigned char *)0x0)) {
       /* OpenGL 2 backport (#15): m[i] on a non-square matrix selects a column */
-      yyvalNode = gl2_matIndex((int)parseContext,*(unsigned char **)(yyvsp + -0x7c),*(unsigned char **)(yyvsp + -0x24),*(uint *)(yyvsp + -0x58));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matIndex((int)parseContext,*(unsigned char **)(yyvsp + -0x7c),*(unsigned char **)(yyvsp + -0x24),*(uint *)(yyvsp + -0x58));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -2591,7 +2593,7 @@ setTypeTmp1BitsOrPubQualifier:
       isVector = (**(code **)(**(int **)(yyvsp + -0x7c) + 0x58))(*(int **)(yyvsp + -0x7c));
       if (isVector == 0) {
         isMatrix = (**(code **)(**(int **)(yyvsp + -0x7c) + 0x50))(*(int **)(yyvsp + -0x7c));
-        nodePair = CONCAT44(yyvalNode,r4Out3);
+        nodePair = CONCAT44(yyvalFrame.node,r4Out3);
         if (isMatrix != 0) {
           constantUnion = (**(code **)(**(int **)(yyvsp + -0x24) + 0x18))(*(int **)(yyvsp + -0x24));
           scratchR5 = *(char **)(yyvsp + -0x7c);
@@ -2643,7 +2645,7 @@ setTypeTmp1BitsOrPubQualifier:
                       ((int)parseContext,*(char **)(yyvsp + -0x58),"","[",
                        "field selection out of range \'%d\'",staleR8Value,staleR9Value,scratchR10);
             TParseContext__recover(parseContext);
-            nodePair = CONCAT44(yyvalNode,r4Out6);
+            nodePair = CONCAT44(yyvalFrame.node,r4Out6);
             goto setYyvalNode;
           }
         }
@@ -2738,9 +2740,9 @@ loopCallTParseContext_recover:
       nodePair = TIntermediate__addIndex(intermediate,indexOpCode,scratchR5,scratchR6,scratchR7);
     }
 setYyvalNode:
-    yyvalNode = (unsigned char *)((ulonglong)nodePair >> 0x20);
-    resultNode = yyvalNode;
-    if (yyvalNode == (unsigned char *)0x0) {
+    yyvalFrame.node = (unsigned char *)((ulonglong)nodePair >> 0x20);
+    resultNode = yyvalFrame.node;
+    if (yyvalFrame.node == (unsigned char *)0x0) {
       poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
       constArray = (unsigned char *)TPoolAllocator__allocate(poolAllocator,4);
       *(undefined4 *)constArray = 0;
@@ -2796,8 +2798,8 @@ setYyvalNode:
         typeTmp2Word18OrPubLine2 = (unsigned char *)0x0;
         typeTmp2MaxArraySize = (unsigned char *)0x0;
         typeTmp2VtableOrPubArray = typeVtable2;
-        (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,&typeTmp2VtableOrPubArray);
-        yyvalNodeReg = yyvalNode;
+        (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,&typeTmp2VtableOrPubArray);
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp2VtableOrPubArray = typeVtable2;
         typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
         typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -2822,8 +2824,8 @@ setYyvalNode:
           typeTmp3Word18OrTypeTmp4Structure = isMatrix2;
           typeTmp3MaxArraySizeOrTypeTmp4Word0c = isMatrix2;
           typeTmp3Word20OrTypeTmp4TypeName = isMatrix2;
-          (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,&typeTmp3VtableOrPub3Array);
-          yyvalNodeReg = yyvalNode;
+          (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,&typeTmp3VtableOrPub3Array);
+          yyvalNodeReg = yyvalFrame.node;
           typeTmp7VtableReg = typeTmp7Vtable[0];
           break;
         }
@@ -2831,8 +2833,8 @@ setYyvalNode:
       queryResult = (**(code **)(**(int **)(yyvsp + -0x7c) + 0x58))(*(int **)(yyvsp + -0x7c));
       if (queryResult == 0) {
         (**(code **)(**(int **)(yyvsp + -0x7c) + 0x38))(&typeTmp3VtableOrPub3Array,*(int **)(yyvsp + -0x7c));
-        (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,&typeTmp3VtableOrPub3Array);
-        yyvalNodeReg = yyvalNode;
+        (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,&typeTmp3VtableOrPub3Array);
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp3VtableReg = picBase2 + -0x610c;
         typeTmp7VtableReg = typeTmp7Vtable[0];
       }
@@ -2849,10 +2851,10 @@ setYyvalNode:
         typeTmp3MaxArraySizeOrTypeTmp4Word0c = (unsigned char *)0x0;
         typeTmp3Word20OrTypeTmp4TypeName = (unsigned char *)0x0;
         typeTmp3VtableOrPub3Array = typeTmp3VtableReg;
-        (**(code **)(*(unsigned char **)yyvalNode + 0x34))
-                  (yyvalNode,&typeTmp3VtableOrPub3Array,scratchR5,scratchR6,scratchR7,staleR8Value,*(unsigned char **)yyvalNode)
+        (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))
+                  (yyvalFrame.node,&typeTmp3VtableOrPub3Array,scratchR5,scratchR6,scratchR7,staleR8Value,*(unsigned char **)yyvalFrame.node)
         ;
-        yyvalNodeReg = yyvalNode;
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp7VtableReg = typeTmp7Vtable[0];
       }
       break;
@@ -2878,8 +2880,8 @@ setTypeTmp2VtableOrPubArray:
       typeTmp2Word14OrPubUserDef2 = typeTmp2Word20OrPub3Type;
       typeTmp2Word18OrPubLine2 = typeTmp2Word20OrPub3Type;
       typeTmp2MaxArraySize = typeTmp2Word20OrPub3Type;
-      (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,&typeTmp2VtableOrPubArray);
-      yyvalNodeReg = yyvalNode;
+      (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,&typeTmp2VtableOrPubArray);
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp2VtableOrPubArray = typeVtable2;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -2920,18 +2922,18 @@ setTypeTmp2VtableOrPubArray:
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
                 ((unsigned char *)(typeTmp5ArraySizeOrStr4Data + -0xc),destroyAlloc1);
     }
-    (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,(unsigned char *)&typeTmp2VtableOrPubArray);
+    (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,(unsigned char *)&typeTmp2VtableOrPubArray);
     typeTmp3VtableReg = picBase2 + -0x610c;
     destroyAlloc2[0] = typeStr3Alloc;
     refCountPtr2 = (int *)(typeTmp4BitsOrStr3Data - 4);
     oldRefCount4 = atomicAddWord(refCountPtr2,-1);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp2VtableOrPubArray = typeTmp3VtableReg;
     typeTmp7VtableReg = typeTmp3VtableReg;
     if (oldRefCount4 < 1) {
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
                 ((unsigned char *)(typeTmp4BitsOrStr3Data - 0xc),destroyAlloc2);
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
     }
     break;
   case 10:
@@ -3008,7 +3010,7 @@ setTypeTmp2VtableOrPubArray:
                                      *(uint *)yyvsp);
         scratchR7 = *(char **)(yyvsp + -0x2c);
         typeTmp1TypeNameOrStr2Alloc = typeVtable3;
-        yyvalNode = (unsigned char *)
+        yyvalFrame.node = (unsigned char *)
                     TIntermediate__addIndex
                               (*(unsigned char **)parseContext,0x2d,*(uint *)(yyvsp + -0x50),scratchR6,
                                scratchR7);
@@ -3023,8 +3025,8 @@ setTypeTmp2VtableOrPubArray:
         pubMatrix = typeTmp1ArraySizeCopy2;
         typeTmp2VtableOrPubArray = typeTmp1ArraySizeCopy2;
         typeTmp1TypeNameOrStr2Alloc = typeVtable3;
-        (**(code **)(*(uint *)yyvalNode + 0x34))(yyvalNode,(unsigned char *)&typeTmp1TypeNameOrStr2Alloc);
-        yyvalNodeReg = yyvalNode;
+        (**(code **)(*(uint *)yyvalFrame.node + 0x34))(yyvalFrame.node,(unsigned char *)&typeTmp1TypeNameOrStr2Alloc);
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp1TypeNameOrStr2Alloc = typeVtable3;
         typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
         typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -3052,7 +3054,7 @@ setTypeTmp2VtableOrPubArray:
                                      *(uint *)yyvsp);
         typeTmp1TypeNameOrStr2Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
         scratchR7 = *(char **)(yyvsp + -0x2c);
-        yyvalNode = (unsigned char *)
+        yyvalFrame.node = (unsigned char *)
                     TIntermediate__addIndex
                               (*(unsigned char **)parseContext,0x2d,*(uint *)(yyvsp + -0x50),scratchR6,
                                scratchR7);
@@ -3069,9 +3071,9 @@ setTypeTmp2VtableOrPubArray:
         pubSize = isVector2;
         pubMatrix = isVector2;
         typeTmp2VtableOrPubArray = isVector2;
-        (**(code **)(*(uint *)yyvalNode + 0x34))(yyvalNode,(unsigned char *)&typeTmp1TypeNameOrStr2Alloc);
+        (**(code **)(*(uint *)yyvalFrame.node + 0x34))(yyvalFrame.node,(unsigned char *)&typeTmp1TypeNameOrStr2Alloc);
         typeTmp1TypeNameOrStr2Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
-        yyvalNodeReg = yyvalNode;
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
         typeTmp7VtableReg = typeTmp7Vtable[0];
       }
@@ -3096,17 +3098,17 @@ setTypeTmp2VtableOrPubArray:
     if ((uint)typeTmp2Word14OrPubUserDef2 >> 0x19 == 2) {
       postfixExpressionNode2 = *(unsigned char **)(yyvsp + -0x50);
       scratchR6 = *(char **)yyvsp;
-      yyvalNode = (unsigned char *)
+      yyvalFrame.node = (unsigned char *)
                   TParseContext__addConstVectorNode
                             (parseContext,(unsigned char *)&typeTmp1VtableOrStr1Alloc,postfixExpressionNode2,(int)scratchR6,scratchR7,
                              picBase2);
-      if (yyvalNode == (unsigned char *)0x0) goto loopCallTParseContext_recover2;
+      if (yyvalFrame.node == (unsigned char *)0x0) goto loopCallTParseContext_recover2;
       basicType2 = (**(code **)(**(int **)(yyvsp + -0x50) + 0x40))(*(int **)(yyvsp + -0x50));
       typeTmp3Word14OrTypeTmp4ArraySize = (unsigned char *)
                   ((*(uint *)(*(int *)(*(uint *)(yyvsp + 4) + 4) + -0xc) & 0xff) << 0xb |
                   (basicType2 & 0x3f) << 0x13 | (uint)typeTmp3Word14OrTypeTmp4ArraySize & 0x1ff | 0x4000000);
-      nodeSetTypeFunc = *(unsigned char **)(*(unsigned char **)yyvalNode + 0x34);
-      nodeVtable = *(unsigned char **)yyvalNode;
+      nodeSetTypeFunc = *(unsigned char **)(*(unsigned char **)yyvalFrame.node + 0x34);
+      nodeVtable = *(unsigned char **)yyvalFrame.node;
 loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
       typeTmp3TypeNameOrTypeTmp4Vtable = (unsigned char *)0x0;
       typeTmp3Word0c = (unsigned char *)0x0;
@@ -3117,8 +3119,8 @@ loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
       pub3Size = (unsigned char *)0x0;
       typeTmp2BitsOrPub3Qualifier = (unsigned char *)0x0;
       typeTmp2Word20OrPub3Type = typeVtable2;
-      (*(code *)nodeSetTypeFunc)(yyvalNode,&typeTmp2Word20OrPub3Type,postfixExpressionNode2,scratchR6,scratchR7,picBase2Copy,nodeVtable);
-      yyvalNodeReg = yyvalNode;
+      (*(code *)nodeSetTypeFunc)(yyvalFrame.node,&typeTmp2Word20OrPub3Type,postfixExpressionNode2,scratchR6,scratchR7,picBase2Copy,nodeVtable);
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp2Word20OrPub3Type = typeVtable2;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -3144,12 +3146,12 @@ loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
       postfixExpressionNode2 = *(unsigned char **)(yyvsp + -0x50);
       scratchR7 = *(char **)(yyvsp + -0x2c);
       typeTmp2Word20OrPub3Type = typeVtable2;
-      yyvalNode = (unsigned char *)
+      yyvalFrame.node = (unsigned char *)
                   TIntermediate__addIndex(*(unsigned char **)parseContext,0x2d,postfixExpressionNode2,scratchR6,scratchR7);
       basicType3 = (**(code **)(**(int **)(yyvsp + -0x50) + 0x40))(*(int **)(yyvsp + -0x50));
       typeTmp3Word14OrTypeTmp4ArraySize = (unsigned char *)((basicType3 & 0x3f) << 0x13 | (uint)typeTmp3Word14OrTypeTmp4ArraySize & 0x1ff | 0x800);
-      nodeSetTypeFunc = *(unsigned char **)(*(unsigned char **)yyvalNode + 0x34);
-      nodeVtable = yyvalNode;
+      nodeSetTypeFunc = *(unsigned char **)(*(unsigned char **)yyvalFrame.node + 0x34);
+      nodeVtable = yyvalFrame.node;
       goto loopSetTypeTmp3TypeNameOrTypeTmp4Vtable;
     }
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&typeTmp2Word20OrPub3Type,*(unsigned char **)(yyvsp + 4));
@@ -3158,9 +3160,9 @@ loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
                                  *(uint *)yyvsp);
     postfixExpressionNode = *(uint *)(yyvsp + -0x50);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addIndex(*(unsigned char **)parseContext,0x30,postfixExpressionNode,scratchR6,scratchR7);
-    nodeVtableWord = *(unsigned char **)yyvalNode;
+    nodeVtableWord = *(unsigned char **)yyvalFrame.node;
     basicType3 = (**(code **)(**(int **)(yyvsp + -0x50) + 0x40))(*(int **)(yyvsp + -0x50));
     typeTmp3BitsOrTypeTmp4Word14 = (*(uint *)(typeTmp2BitsOrPub3Qualifier + -0xc) & 0xff) << 0xb |
                 (basicType3 & 0x3f) << 0x13 | typeTmp3BitsOrTypeTmp4Word14 & 0x1ff;
@@ -3174,7 +3176,7 @@ loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
     typeTmp3MaxArraySizeOrTypeTmp4Word0c = (unsigned char *)0x0;
     typeTmp3VtableOrPub3Array = typeVtable2;
     (**(code **)(nodeVtableWord + 0x34))
-              (yyvalNode,&typeTmp3VtableOrPub3Array,postfixExpressionNode,scratchR6,scratchR7,picBase2Copy,*(uint *)(typeTmp2BitsOrPub3Qualifier + -0xc));
+              (yyvalFrame.node,&typeTmp3VtableOrPub3Array,postfixExpressionNode,scratchR6,scratchR7,picBase2Copy,*(uint *)(typeTmp2BitsOrPub3Qualifier + -0xc));
     refCountPtr = typeTmp2BitsOrPub3Qualifier + -4;
     destroyAlloc3[0] = typeTmp2Word20OrPub3Type;
     destroyRep = (unsigned char *)(typeTmp2BitsOrPub3Qualifier + -0xc);
@@ -3192,14 +3194,14 @@ loopSetTypeTmp3TypeNameOrTypeTmp4Vtable:
     }
     scratchR6 = *(char **)yyvsp;
     scratchR7 = *(char **)((int)parseContext + 4);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addUnaryMath
                           (*(unsigned char **)parseContext,9,*(uint *)(yyvsp + -0x24),scratchR6,scratchR7,
                            staleR8Value,staleR9Value);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR6 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR6,*(uint *)(yyvsp + -0x24) + 8);
     TParseContext__unaryOpError(parseContext,*(uint *)yyvsp,"++",scratchR6);
@@ -3222,14 +3224,14 @@ loopDestroyTypeTmp1StringRep:
     }
     scratchR6 = *(char **)yyvsp;
     scratchR7 = *(char **)((int)parseContext + 4);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addUnaryMath
                           (*(unsigned char **)parseContext,10,*(uint *)(yyvsp + -0x24),scratchR6,scratchR7,
                            staleR8Value,staleR9Value);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR6 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR6,*(uint *)(yyvsp + -0x24) + 8);
     TParseContext__unaryOpError(parseContext,*(uint *)yyvsp,"--",scratchR6);
@@ -3253,14 +3255,14 @@ yynCase6:
     stackNodeWord4c = *(unsigned char **)(stackNode + 0x4c);
     if (((uint)stackNodeWord4c & 0x8000) != 0) {
       /* OpenGL 2 backport (#15/#20): call of an array constructor float[3](...) */
-      yyvalNode = (unsigned char *)gl2_arrayCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),(uint)stackNodeWord4c,*(uint *)yyvsp);
+      yyvalFrame.node = (unsigned char *)gl2_arrayCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),(uint)stackNodeWord4c,*(uint *)yyvsp);
       goto setYyvalNodeReg;
     }
     if ((stackNodeWord4c == (unsigned char *)0x75) && gl2_isMatCtor(stackNode,&gl2MatCols,&gl2MatRows)) {
       /* OpenGL 2 backport (#15): call of a non-square matrix constructor mat3x4(...) */
-      yyvalNode = gl2_matCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),stackNode,*(uint *)yyvsp);
-      if (yyvalNode == (unsigned char *)0x0) {
-        yyvalNode = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,0x75,*(uint *)yyvsp);
+      yyvalFrame.node = gl2_matCtorCall((int)parseContext,*(unsigned char **)(yyvsp + 8),stackNode,*(uint *)yyvsp);
+      if (yyvalFrame.node == (unsigned char *)0x0) {
+        yyvalFrame.node = (unsigned char *)TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,(unsigned char *)0x0,0x75,*(uint *)yyvsp);
       }
       goto setYyvalNodeReg;
     }
@@ -3284,22 +3286,22 @@ yynCase6:
       if (constructorError == 0) {
         scratchR6 = (char *)stackNodeWord4c;
         scratchR7 = (char *)stackNode;
-        yyvalNode = (unsigned char *)
+        yyvalFrame.node = (unsigned char *)
                     TParseContext__addConstructor
                               (parseContext,*(unsigned char **)(yyvsp + 8),(unsigned char *)&typeTmp1VtableOrStr1Alloc,stackNodeWord4c,stackNode,
                                *(uint *)yyvsp);
       }
       else {
-        yyvalNode = (unsigned char *)0x0;
+        yyvalFrame.node = (unsigned char *)0x0;
       }
-      if (yyvalNode == (unsigned char *)0x0) {
+      if (yyvalFrame.node == (unsigned char *)0x0) {
         TParseContext__recover(parseContext);
         scratchR6 = *(char **)yyvsp;
-        yyvalNode = (unsigned char *)
+        yyvalFrame.node = (unsigned char *)
                     TIntermediate__setAggregateOperator
                               (*(unsigned char **)parseContext,(unsigned char *)0x0,stackNodeWord4c,scratchR6);
       }
-      (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,(unsigned char *)&typeTmp1VtableOrStr1Alloc);
+      (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,(unsigned char *)&typeTmp1VtableOrStr1Alloc);
       typeTmp1VtableOrStr1Alloc = picBase2 + -0x610c;
       goto setYyvalNodeReg;
     }
@@ -3321,7 +3323,7 @@ yynCase6:
       typeTmp1Word18OrPubLine = findFunctionResult;
       typeTmp1MaxArraySize = findFunctionResult;
       typeTmp1Word20OrPubType = findFunctionResult;
-      yyvalNode = (unsigned char *)
+      yyvalFrame.node = (unsigned char *)
                   TIntermediate__addConstantUnion
                             (*(unsigned char **)parseContext,constArray,(unsigned char *)&typeTmp1VtableOrStr1Alloc,(int)scratchR6);
       typeTmp1VtableOrStr1Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
@@ -3333,19 +3335,19 @@ yynCase6:
     if ((outFlag == 0) || (findFunctionResultWord4c == 0)) {
       opName = (char *)0x2;
       scratchR6 = *(char **)yyvsp;
-      yyvalNode = (unsigned char *)
+      yyvalFrame.node = (unsigned char *)
                   TIntermediate__setAggregateOperator
                             (*(unsigned char **)parseContext,*(unsigned char **)(yyvsp + 8),2,scratchR6);
-      (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,findFunctionResult + 0x1c);
+      (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,findFunctionResult + 0x1c);
       if (outFlag == 0) {
-        aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalNode + 0x1c))(yyvalNode);
+        aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalFrame.node + 0x1c))(yyvalFrame.node);
         (**(code **)(*aggregateNode + 0x70))(aggregateNode);
       }
-      aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalNode + 0x1c))(yyvalNode);
+      aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalFrame.node + 0x1c))(yyvalFrame.node);
       objVtable = *aggregateNode;
       mangledName = (**(code **)(*(unsigned char **)findFunctionResult + 8))(findFunctionResult);
       (**(code **)(objVtable + 0x68))(aggregateNode,mangledName);
-      aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalNode + 0x1c))(yyvalNode);
+      aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalFrame.node + 0x1c))(yyvalFrame.node);
       this = (unsigned char *)(**(code **)(*aggregateNode + 0x78))(aggregateNode);
       callTarget = r4Out11;
       for (loopIndex2 = 0; loopIndex2 < (int)(*(uint *)(findFunctionResult + 0x14) - *(uint *)(findFunctionResult + 0x10)) >> 3;
@@ -3355,13 +3357,13 @@ yynCase6:
         qualifier1 = (**(code **)(qualifier1 + 0x24))
                            (paramEntry,callTarget,opName,scratchR6,scratchR7,staleR8Value,qualifier1);
         if (qualifier1 - 10U < 2) {
-          aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalNode + 0x1c))(yyvalNode);
+          aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalFrame.node + 0x1c))(yyvalFrame.node);
           paramList = (**(code **)(*aggregateNode + 100))(aggregateNode);
           paramArrayBegin = *(int *)(paramList + 4);
           argType = *(int **)(paramArrayBegin + loopIndex2 * 4);
           scratchR6 = (char *)(**(code **)(*argType + 0x14))
                                       (argType,r4In8,opName,scratchR6,scratchR7,staleR8Value,paramArrayBegin);
-          nodeLine = (**(code **)*(unsigned char **)yyvalNode)(yyvalNode);
+          nodeLine = (**(code **)*(unsigned char **)yyvalFrame.node)(yyvalFrame.node);
           opName = "assign";
           lValueError2 = TParseContext__lValueErrorCheck
                              (parseContext,nodeLine,"assign",(unsigned char *)scratchR6,scratchR7,staleR8Value,paramArrayBegin,
@@ -3401,11 +3403,11 @@ yynCase6:
         functionCallGenericNode = *(uint *)(yyvsp + 8);
         scratchR6 = (char *)0x0;
         scratchR7 = *(char **)((int)parseContext + 4);
-        yyvalNode = (unsigned char *)
+        yyvalFrame.node = (unsigned char *)
                     TIntermediate__addUnaryMath
                               (*(unsigned char **)parseContext,findFunctionResultWord4c,functionCallGenericNode,0,scratchR7,staleR8Value,
                                *(uint *)(findFunctionResult + 0x10));
-        if (yyvalNode != (unsigned char *)0x0) goto callYyvalNodeVirtual34;
+        if (yyvalFrame.node != (unsigned char *)0x0) goto callYyvalNodeVirtual34;
         picBase = (unsigned char *)0xa7b8374c;
         TType__getCompleteString(&typeTmp1VtableOrStr1Alloc,*(uint *)(yyvsp + 8) + 8);
         staleR8Value = typeTmp1ArraySizeOrStr1Data;
@@ -3432,39 +3434,39 @@ yynCase6:
         goto loopCheckYyerrstatus2;
       }
       scratchR6 = *(char **)yyvsp;
-      yyvalNode = (unsigned char *)
+      yyvalFrame.node = (unsigned char *)
                   TIntermediate__setAggregateOperator
                             (*(unsigned char **)parseContext,*(unsigned char **)(yyvsp + 8),findFunctionResultWord4c,
                              scratchR6);
     }
 callYyvalNodeVirtual34:
-    (**(code **)(*(unsigned char **)yyvalNode + 0x34))(yyvalNode,findFunctionResult + 0x1c);
+    (**(code **)(*(unsigned char **)yyvalFrame.node + 0x34))(yyvalFrame.node,findFunctionResult + 0x1c);
 setYyvalNodeReg:
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     if (stackNode != (unsigned char *)0x0) {
       stackNodeVtable = *(int *)stackNode;
 loopCallStackNodeVirtual4:
       (**(code **)(stackNodeVtable + 4))(stackNode);
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
     break;
   case 0xf:
   case 0x10:
-    _memcpy(&yyval,yyvsp + -0x2c,0x2c);
-    yyval = *(uint *)yyvsp;
-    yyvalNodeReg = yyvalNode;
+    _memcpy(&yyvalFrame,yyvsp + -0x2c,0x2c);
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x11:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
     goto setYyvalNodeReg2;
   case 0x12:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + 0x10);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + 0x10);
 setYyvalNodeReg2:
     yyvalNodeReg = (unsigned char *)0x0;
     break;
@@ -3520,7 +3522,7 @@ setYyvalNodeReg2:
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
                 ((unsigned char *)(typeTmp1Word14OrStr2Data + -0xc),destroyAlloc7);
     }
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
     yyvalNodeReg = *(unsigned char **)(yyvsp + 8);
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -3577,7 +3579,7 @@ setYyvalNodeReg2:
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
                 ((unsigned char *)(typeTmp1Word14OrStr2Data + -0xc),destroyAlloc8);
     }
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x48);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x48);
     intermediate = *(unsigned char **)parseContext;
     leftNode = *(unsigned char **)(yyvsp + -0x50);
     operandNode = *(unsigned char **)(yyvsp + 8);
@@ -3589,7 +3591,7 @@ loopSetYyvalNodeReg:
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x15:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
     break;
   case 0x16:
     if (*(uint *)(yyvsp + 4) != 0x75) {
@@ -3624,8 +3626,8 @@ loopSetYyvalNodeReg:
       *(uint *)(newFunction + 0x44) = allocatorArg2;
       *(uint *)(newFunction + 0x4c) = constructorIdentifierOp;
       *(uint *)(newFunction + 0x50) = 0;
-      yyvalNodeReg = yyvalNode;
-      yyvalTypeOrFunction = newFunction;
+      yyvalNodeReg = yyvalFrame.node;
+      yyvalFrame.typeOrFunction = newFunction;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
       break;
@@ -3687,7 +3689,7 @@ loopSetYyvalNodeReg:
     oldRefCount3 = atomicAddWord(refCountPtr,-1);
     stillShared = 0 < (int)oldRefCount3;
     destroyAllocArg = destroyAlloc9;
-    yyvalTypeOrFunction = newFunction;
+    yyvalFrame.typeOrFunction = newFunction;
     goto loopSetYyvalNodeReg2;
   case 0x17:
     reservedError = TParseContext__reservedErrorCheck(parseContext,*(uint *)yyvsp,*(unsigned char **)(yyvsp + 4));
@@ -3738,35 +3740,35 @@ loopSetYyvalNodeReg:
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc(newFunction + 0x44,1,0x28);
     *(uint *)(newFunction + 0x50) = 0;
     *(uint *)(newFunction + 0x4c) = 0;
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = newFunction;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = newFunction;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x18:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x68;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x68;
     break;
   case 0x19:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x66;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x66;
     break;
   case 0x1a:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x67;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x67;
     break;
   case 0x1b:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x69;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x69;
     break;
   case 0x1c:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6a;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6a;
     break;
   case 0x1d:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6b;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6b;
     break;
   case 0x1e:
     if (1 < *(uint *)((int)parseContext + 0xc)) {
@@ -3777,9 +3779,9 @@ loopSetYyvalNodeReg:
                  "bvec2","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6c;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6c;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3792,9 +3794,9 @@ loopSetYyvalNodeReg:
                  "bvec3","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6d;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6d;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3807,9 +3809,9 @@ loopSetYyvalNodeReg:
                  "bvec4","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6e;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6e;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3822,9 +3824,9 @@ loopSetYyvalNodeReg:
                  "ivec2","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x6f;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x6f;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3837,9 +3839,9 @@ loopSetYyvalNodeReg:
                  "ivec3","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x70;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x70;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3852,9 +3854,9 @@ loopSetYyvalNodeReg:
                  "ivec4","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x71;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x71;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3867,9 +3869,9 @@ loopSetYyvalNodeReg:
                  ,"","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x72;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x72;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3882,9 +3884,9 @@ loopSetYyvalNodeReg:
                  ,"","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x73;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x73;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -3897,38 +3899,38 @@ loopSetYyvalNodeReg:
                  ,"","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x74;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x74;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x27:
-    yyvalUserDef = (unsigned char *)(*(uint *)(yyvsp + 8) + 0xc);
+    yyvalFrame.userDef = (unsigned char *)(*(uint *)(yyvsp + 8) + 0xc);
     typeTmp1Word20OrPubType = (unsigned char *)0xe;
     pubMatrix = (unsigned char *)0x0;
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = (unsigned char *)
+    yyvalFrame.qualifierOrParamType = (unsigned char *)
                 (uint)((uint)((*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4) >> 2)
                       < 4);
     pubSize = (unsigned char *)0x1;
-    yyvalTypeLine = *(unsigned char **)yyvsp;
-    yyvalArray = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)yyvsp;
+    yyvalFrame.array = (unsigned char *)0x0;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalOp = 0x75;
-    yyvalTypeOrFunction = (unsigned char *)0xe;
-    yyvalSize = (unsigned char *)0x1;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalFrame.op = 0x75;
+    yyvalFrame.typeOrFunction = (unsigned char *)0xe;
+    yyvalFrame.size = (unsigned char *)0x1;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0xe;
     typeTmp1StructureOrPubSize = (unsigned char *)0x1;
-    yyval = *(uint *)yyvsp;
-    typeTmp1ArraySizeOrStr1Data = yyvalQualifierOrParamType;
-    typeTmp1Word14OrStr2Data = yyvalUserDef;
-    pubCopy850Line = yyvalTypeLine;
-    typeTmp1BitsOrPubQualifier = yyvalQualifierOrParamType;
-    typeTmp2ArraySizeOrPubUserDef = yyvalUserDef;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    yyvalFrame.val = *(uint *)yyvsp;
+    typeTmp1ArraySizeOrStr1Data = yyvalFrame.qualifierOrParamType;
+    typeTmp1Word14OrStr2Data = yyvalFrame.userDef;
+    pubCopy850Line = yyvalFrame.typeLine;
+    typeTmp1BitsOrPubQualifier = yyvalFrame.qualifierOrParamType;
+    typeTmp2ArraySizeOrPubUserDef = yyvalFrame.userDef;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     break;
   case 0x29:
     lValueError = TParseContext__lValueErrorCheck
@@ -3939,14 +3941,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + -0x2c);
     scratchR7 = *(char **)((int)parseContext + 4);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addUnaryMath
                           (*(unsigned char **)parseContext,0xb,*(uint *)(yyvsp + 8),scratchR6,scratchR7,
                            staleR8Value,staleR9Value);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR6 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR6,*(uint *)(yyvsp + 8) + 8);
     TParseContext__unaryOpError(parseContext,*(uint *)(yyvsp + -0x2c),"++",scratchR6);
@@ -3966,14 +3968,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + -0x2c);
     scratchR7 = *(char **)((int)parseContext + 4);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addUnaryMath
                           (*(unsigned char **)parseContext,0xc,*(uint *)(yyvsp + 8),scratchR6,scratchR7,
                            staleR8Value,staleR9Value);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR6 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR6,*(uint *)(yyvsp + 8) + 8);
     TParseContext__unaryOpError(parseContext,*(uint *)(yyvsp + -0x2c),"--",scratchR6);
@@ -3990,14 +3992,14 @@ loopSetYyvalNodeReg:
     if (*(uint *)(yyvsp + -0x28) == 0) goto yynCase2;
     scratchR6 = *(char **)(yyvsp + -0x2c);
     scratchR7 = *(char **)((int)parseContext + 4);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addUnaryMath
                           (*(unsigned char **)parseContext,*(uint *)(yyvsp + -0x28),
                            *(uint *)(yyvsp + 8),scratchR6,scratchR7,staleR8Value,staleR9Value);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     unaryOperatorOp = *(uint *)(yyvsp + -0x28);
     msgText2 = "";
     if (unaryOperatorOp == 6) {
@@ -4022,16 +4024,16 @@ loopSetYyvalNodeReg:
     destroyAllocArg = destroyAlloc12;
     goto checkStillShared3;
   case 0x2c:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0;
     break;
   case 0x2d:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 5;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 5;
     break;
   case 0x2e:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 6;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 6;
     break;
   case 0x2f:
     if (1 < *(int *)((int)parseContext + 0xc) - 2U) {
@@ -4042,9 +4044,9 @@ loopSetYyvalNodeReg:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 8;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 8;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4059,20 +4061,20 @@ loopSetYyvalNodeReg:
     scratchR7 = *(char **)(yyvsp + -0x2c);
     if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
       /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
-      yyvalNode = gl2_matBinary((int)parseContext,0x15,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matBinary((int)parseContext,0x15,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   }
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x15,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4103,20 +4105,20 @@ loopSetYyvalNodeReg:
     scratchR7 = *(char **)(yyvsp + -0x2c);
     if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
       /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
-      yyvalNode = gl2_matBinary((int)parseContext,0x16,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matBinary((int)parseContext,0x16,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   }
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x16,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4145,14 +4147,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x17,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4177,20 +4179,20 @@ loopSetYyvalNodeReg:
     scratchR7 = *(char **)(yyvsp + -0x2c);
     if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
       /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
-      yyvalNode = gl2_matBinary((int)parseContext,0x13,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matBinary((int)parseContext,0x13,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   }
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x13,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4215,20 +4217,20 @@ loopSetYyvalNodeReg:
     scratchR7 = *(char **)(yyvsp + -0x2c);
     if (gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
       /* OpenGL 2 backport (#15): operator with a non-square matrix operand */
-      yyvalNode = gl2_matBinary((int)parseContext,0x14,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matBinary((int)parseContext,0x14,*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   }
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x14,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4257,14 +4259,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x19,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4293,14 +4295,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x18,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4323,14 +4325,14 @@ loopSetYyvalNodeReg:
   case 0x3b:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x21,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4352,14 +4354,14 @@ loopSetYyvalNodeReg:
   case 0x3c:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x22,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4381,14 +4383,14 @@ loopSetYyvalNodeReg:
   case 0x3d:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x23,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4410,14 +4412,14 @@ loopSetYyvalNodeReg:
   case 0x3e:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x24,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4439,14 +4441,14 @@ loopSetYyvalNodeReg:
   case 0x40:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x1d,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4468,14 +4470,14 @@ loopSetYyvalNodeReg:
   case 0x41:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x1e,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4503,14 +4505,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x1a,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4539,14 +4541,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x1c,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4575,14 +4577,14 @@ loopSetYyvalNodeReg:
     }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x1b,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4615,14 +4617,14 @@ loopCallTParseContext_recover2:
   case 0x49:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x2c,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4644,14 +4646,14 @@ loopCallTParseContext_recover2:
   case 0x4b:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x2b,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4703,14 +4705,14 @@ setTypeTmp1VtableCopy:
   case 0x4d:
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addBinaryMath
                           (*(unsigned char **)parseContext,0x2a,*(uint *)(yyvsp + -0x50),scratchR6,
                            scratchR7,*(undefined4 *)((int)parseContext + 4));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(&typeTmp1TypeNameOrStr2Alloc,*(uint *)(yyvsp + -0x50) + 8);
@@ -4741,7 +4743,7 @@ setTypeTmp1VtableCopy:
     typeTmp1VtableAddr = (unsigned char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x84);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 __ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i
                           (*(void **)parseContext,*(unsigned char **)(yyvsp + -0xa8),
                            *(unsigned char **)(yyvsp + -0x50),(unsigned char *)scratchR6,(int)scratchR7)
@@ -4757,12 +4759,12 @@ setTypeTmp1VtableCopy:
     typeTmp1VtableOrStr1Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
     typeTmp2VtableOrPubArray = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
     if (!foundMatch) {
-      yyvalNode = (unsigned char *)0x0;
+      yyvalFrame.node = (unsigned char *)0x0;
     }
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(typeTmp1VtableAddr,*(uint *)(yyvsp + 8) + 8);
     TType__getCompleteString(scratchR6,*(uint *)(yyvsp + -0x50) + 8);
@@ -4789,11 +4791,11 @@ setTypeTmp1VtableCopy:
       unsigned char * dynIndex;
       int dynCols;
       if (gl2_dynParse(*(unsigned char **)(yyvsp + -0x50),&dynBase,&dynIndex,&dynCols)) {
-        yyvalNode = gl2_dynMatAssign((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-        yyvalNodeReg = yyvalNode;
+        yyvalFrame.node = gl2_dynMatAssign((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
         typeTmp7VtableReg = typeTmp7Vtable[0];
-        if (yyvalNode == (unsigned char *)0x0) {
+        if (yyvalFrame.node == (unsigned char *)0x0) {
           TParseContext__recover(parseContext);
         }
         break;
@@ -4807,22 +4809,22 @@ setTypeTmp1VtableCopy:
     }
     if ((*(uint *)(yyvsp + -0x28) != 0x76) && gl2_matInvolved(*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8))) {
       /* OpenGL 2 backport (#15): m op= x with a non-square matrix operand is m = m op x */
-      yyvalNode = gl2_matCompound((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
-    yyvalNodeReg = yyvalNode;
+      yyvalFrame.node = gl2_matCompound((int)parseContext,*(uint *)(yyvsp + -0x28),*(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + 8),*(uint *)(yyvsp + -0x2c));
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   }
     scratchR6 = *(char **)(yyvsp + 8);
     scratchR7 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addAssign
                           (*(unsigned char **)parseContext,*(uint *)(yyvsp + -0x28),
                            *(uint *)(yyvsp + -0x50),scratchR6,scratchR7);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -4843,8 +4845,8 @@ setTypeTmp1VtableCopy:
     destroyAllocArg = destroyAlloc54;
     goto loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS2;
   case 0x52:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x76;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x76;
     break;
   case 0x53:
     if (1 < *(uint *)((int)parseContext + 0xc)) {
@@ -4855,9 +4857,9 @@ setTypeTmp1VtableCopy:
                  "","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x79;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x79;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4870,9 +4872,9 @@ setTypeTmp1VtableCopy:
                  "","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x7e;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x7e;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4885,19 +4887,19 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x7f;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x7f;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x56:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x77;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x77;
     break;
   case 0x57:
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x78;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x78;
     break;
   case 0x58:
     if (1 < *(int *)((int)parseContext + 0xc) - 2U) {
@@ -4908,9 +4910,9 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x83;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x83;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4923,9 +4925,9 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x84;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x84;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4938,9 +4940,9 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x80;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x80;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4953,9 +4955,9 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x82;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x82;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -4968,22 +4970,22 @@ setTypeTmp1VtableCopy:
                  scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyval = *(uint *)yyvsp;
-    yyvalOp = 0x81;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalFrame.op = 0x81;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x5e:
     scratchR6 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addComma
                           (*(unsigned char **)parseContext,*(unsigned char **)(yyvsp + -0x50),
                            *(unsigned char **)(yyvsp + 8),(int)scratchR6);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
-    if (yyvalNode != (unsigned char *)0x0) break;
+    if (yyvalFrame.node != (unsigned char *)0x0) break;
     scratchR7 = (char *)&typeTmp1VtableOrStr1Alloc;
     scratchR6 = (char *)&typeTmp1TypeNameOrStr2Alloc;
     TType__getCompleteString(scratchR7,*(uint *)(yyvsp + 8) + 8);
@@ -5045,16 +5047,16 @@ checkErrorCheckResult:
   case 99:
   case 100:
   case 0xa0:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + 0x10);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + 0x10);
     break;
   case 0x65:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
     binaryNode = (**(code **)(**(int **)(yyvsp + 0x14) + 0x20))
                        (*(int **)(yyvsp + 0x14),scratchR4,scratchR5,scratchR6,scratchR7,staleR8Value,staleR9Value);
     if (binaryNode == 0) {
 loopSetStackNode:
       stackNode = *(unsigned char **)(yyvsp + 0x14);
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
       if (stackNode == (unsigned char *)0x0) break;
@@ -5106,13 +5108,13 @@ loopSetStackNode:
     stillShared = 0 < (int)oldRefCount2;
     destroyAllocArg = destroyAlloc58;
 loopSetYyvalNodeReg2:
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     if (!stillShared) {
 loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_(destroyRep,destroyAllocArg);
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
@@ -5129,7 +5131,7 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
       TParseContext__recover(parseContext);
       goto loopSetStackNode;
     }
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x48);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x48);
     functionHeaderWithParametersFunction = *(uint *)(yyvsp + -0x48);
     elementEnd = *(uint **)(functionHeaderWithParametersFunction + 0x14);
     if (elementEnd == *(uint **)(functionHeaderWithParametersFunction + 0x18)) {
@@ -5172,7 +5174,7 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
     destroyRep = (unsigned char *)(typeTmp1ArraySizeOrStr1Data + -0xc);
     destroyAlloc59[0] = typeTmp1VtableOrStr1Alloc;
     oldRefCount2 = atomicAddWord(refCountPtr,-1);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     if (0 < (int)oldRefCount2) break;
@@ -5284,8 +5286,8 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEmc(newFunction + 0x44,1,0x28);
     *(uint *)(newFunction + 0x50) = 0;
     *(uint *)(newFunction + 0x4c) = 0;
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = newFunction;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = newFunction;
     typeTmp1VtableOrStr1Alloc = typeVtable3;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
@@ -5366,10 +5368,10 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
       *(void **)(newType + 0x10) = fieldTypeName;
     }
     typeTmp1VtableOrStr1Alloc = typeTmp1TypeNameOrStr2Alloc;
-    yyval = *(uint *)yyvsp;
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = typeTmp1VtableOrStr1Alloc;
-    yyvalQualifierOrParamType = (unsigned char *)newType;
+    yyvalFrame.val = *(uint *)yyvsp;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = typeTmp1VtableOrStr1Alloc;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)newType;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)newType;
     typeTmp1Word14OrStr2Data = (unsigned char *)newType;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
@@ -5522,10 +5524,10 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
       *(undefined4 *)(newType + 4) = indexValue;
     }
     typeTmp1TypeNameOrStr2Alloc = *(unsigned char **)(yyvsp + -0x80);
-    yyval = *(uint *)(yyvsp + -0x84);
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = typeTmp1TypeNameOrStr2Alloc;
-    yyvalQualifierOrParamType = (unsigned char *)newType;
+    yyvalFrame.val = *(uint *)(yyvsp + -0x84);
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = typeTmp1TypeNameOrStr2Alloc;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)newType;
     typeTmp1VtableOrStr1Alloc = typeTmp1TypeNameOrStr2Alloc;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)newType;
     typeTmp1Word14OrStr2Data = (unsigned char *)newType;
@@ -5534,14 +5536,14 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
     break;
   case 0x6a:
   case 0x6c:
-    _memcpy(&yyval,yyvsp,0x2c);
+    _memcpy(&yyvalFrame,yyvsp,0x2c);
     parameterTypeSpecifierLine = *(uint *)yyvsp;
     paramQualifierArg = *(uint *)(yyvsp + -0x44);
     scratchR6 = *(char **)(yyvsp + -0x1c);
     goto setScratchR7;
   case 0x6b:
   case 0x6d:
-    _memcpy(&yyval,yyvsp,0x2c);
+    _memcpy(&yyvalFrame,yyvsp,0x2c);
     parameterSamplerError = TParseContext__parameterSamplerErrorCheck
                        (parseContext,*(uint *)yyvsp,*(uint *)(yyvsp + -0x1c),
                         *(uint *)(yyvsp + 0x14));
@@ -5552,28 +5554,28 @@ loopCallZNSbIcSt11charTraitsIcE14poolAllocatorIcEE4Rep10MDestroyERKS23:
     scratchR6 = *(char **)(yyvsp + -0x1c);
     paramQualifierArg = 0;
 setScratchR7:
-    scratchR7 = (char *)yyvalQualifierOrParamType;
-    errorCheckResult = TParseContext__paramErrorCheck(parseContext,parameterTypeSpecifierLine,paramQualifierArg,scratchR6,yyvalQualifierOrParamType);
+    scratchR7 = (char *)yyvalFrame.qualifierOrParamType;
+    errorCheckResult = TParseContext__paramErrorCheck(parseContext,parameterTypeSpecifierLine,paramQualifierArg,scratchR6,yyvalFrame.qualifierOrParamType);
 loopSetYyvalNodeReg3:
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     if (errorCheckResult == 0) break;
 loopCallTParseContext_recover4:
     TParseContext__recover(parseContext);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x6e:
   case 0x6f:
-    yyvalTypeOrFunction = (unsigned char *)0x9;
+    yyvalFrame.typeOrFunction = (unsigned char *)0x9;
     break;
   case 0x70:
-    yyvalTypeOrFunction = (unsigned char *)0xa;
+    yyvalFrame.typeOrFunction = (unsigned char *)0xa;
     break;
   case 0x71:
-    yyvalTypeOrFunction = (unsigned char *)0xb;
+    yyvalFrame.typeOrFunction = (unsigned char *)0xb;
     break;
   case 0x72:
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
@@ -5636,10 +5638,10 @@ loopCallTParseContext_recover4:
       }
       *(void **)(newType + 0x10) = fieldTypeName;
     }
-    yyvalTypeOrFunction = typeTmp1TypeNameOrStr2Alloc;
+    yyvalFrame.typeOrFunction = typeTmp1TypeNameOrStr2Alloc;
     typeTmp1VtableOrStr1Alloc = typeTmp1TypeNameOrStr2Alloc;
-    yyvalNodeReg = yyvalNode;
-    yyvalQualifierOrParamType = (unsigned char *)newType;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)newType;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)newType;
     typeTmp1Word14OrStr2Data = (unsigned char *)newType;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
@@ -5787,27 +5789,27 @@ loopCallTParseContext_recover4:
       *(undefined4 *)(newType + 4) = indexValue;
     }
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0x0;
-    yyval = *(uint *)(yyvsp + -0x58);
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = typeTmp1VtableOrStr1Alloc;
-    yyvalQualifierOrParamType = (unsigned char *)newType;
+    yyvalFrame.val = *(uint *)(yyvsp + -0x58);
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = typeTmp1VtableOrStr1Alloc;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)newType;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)newType;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x74:
-    _memcpy(&yyval,yyvsp,0x2c);
-    yyvalNodeReg = yyvalNode;
+    _memcpy(&yyvalFrame,yyvsp,0x2c);
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x75:
-    _memcpy(&yyval,yyvsp + -0x58,0x2c);
+    _memcpy(&yyvalFrame,yyvsp + -0x58,0x2c);
     identifierLine = *(uint *)yyvsp;
     valueSlot = (unsigned char *)(yyvsp + -0x48);
     goto setStructQualifierError;
   case 0x76:
-    _memcpy(&yyval,yyvsp + -0xb0,0x2c);
+    _memcpy(&yyvalFrame,yyvsp + -0xb0,0x2c);
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,*(uint *)(yyvsp + -0x58),(unsigned char *)(yyvsp + -0xa0),scratchR6,
                         scratchR7,staleR8Value,staleR9Value);
@@ -5819,13 +5821,13 @@ loopCallTParseContext_recover4:
     nodeOpArg = 0;
     goto storeYyOutArgs;
   case 0x77:
-    _memcpy(&yyval,yyvsp + -0xdc,0x2c);
+    _memcpy(&yyvalFrame,yyvsp + -0xdc,0x2c);
     identifierLine = *(uint *)(yyvsp + -0x84);
     valueSlot = (unsigned char *)(yyvsp + -0xcc);
     goto setStructQualifierError2;
   case 0x78:
     slotArg = yyvsp + -0xa0;
-    _memcpy(&yyval,yyvsp + -0xb0,0x2c);
+    _memcpy(&yyvalFrame,yyvsp + -0xb0,0x2c);
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,*(uint *)(yyvsp + -0x58),(unsigned char *)slotArg,scratchR6,scratchR7,
                         staleR8Value,staleR9Value);
@@ -5851,76 +5853,76 @@ loopCallTParseContext_recover4:
     }
     goto callTParseContext_recover2;
   case 0x79:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + 0x10);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + 0x14);
-    yyvalSize = *(unsigned char **)(yyvsp + 0x18);
-    yyvalMatrix = *(unsigned char **)(yyvsp + 0x1c);
-    yyvalArray = *(unsigned char **)(yyvsp + 0x20);
-    yyvalUserDef = *(unsigned char **)(yyvsp + 0x24);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + 0x28);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + 0x10);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + 0x14);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + 0x18);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + 0x1c);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + 0x20);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + 0x24);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + 0x28);
     yyvalNodeReg = (unsigned char *)0x0;
     break;
   case 0x7a:
-    yyvalNode = (unsigned char *)0x0;
+    yyvalFrame.node = (unsigned char *)0x0;
     valueSlot = (unsigned char *)(yyvsp + -0x1c);
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0x18);
-    yyvalSize = *(unsigned char **)(yyvsp + -0x14);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0x10);
-    yyvalArray = *(unsigned char **)(yyvsp + -0xc);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -8);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0x18);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0x14);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0x10);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -0xc);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -8);
     staleR9Value = *(unsigned char **)(yyvsp + -4);
     identifierLine = *(uint *)yyvsp;
-    yyvalTypeLine = staleR9Value;
+    yyvalFrame.typeLine = staleR9Value;
 setStructQualifierError:
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,identifierLine,valueSlot,scratchR6,scratchR7,staleR8Value,staleR9Value);
     if (structQualifierError != 0) {
       TParseContext__recover(parseContext);
     }
-    scratchR6 = (char *)&yyvalTypeOrFunction;
+    scratchR6 = (char *)&yyvalFrame.typeOrFunction;
     errorCheckResult = TParseContext__nonInitErrorCheck
                        (parseContext,*(uint *)yyvsp,*(unsigned char **)(yyvsp + 4),(unsigned char *)scratchR6);
     goto loopSetYyvalNodeReg3;
   case 0x7b:
-    yyvalNode = (unsigned char *)0x0;
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x74);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0x70);
-    yyvalSize = *(unsigned char **)(yyvsp + -0x6c);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0x68);
-    yyvalArray = *(unsigned char **)(yyvsp + -100);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -0x60);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0x5c);
+    yyvalFrame.node = (unsigned char *)0x0;
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x74);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0x70);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0x6c);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0x68);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -100);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -0x60);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0x5c);
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,*(uint *)(yyvsp + -0x58),(unsigned char *)(yyvsp + -0x74),scratchR6,
-                        scratchR7,staleR8Value,yyvalTypeLine);
+                        scratchR7,staleR8Value,yyvalFrame.typeLine);
     if (structQualifierError != 0) {
       TParseContext__recover(parseContext);
     }
     leftBracketLine2 = *(unsigned char **)(yyvsp + -0x2c);
     identifierValue = *(uint *)(yyvsp + -0x54);
-    typeTmp1VtableOrStr1Alloc = yyvalTypeOrFunction;
-    typeTmp1ArraySizeOrStr1Data = yyvalQualifierOrParamType;
-    typeTmp1StructureOrPubSize = yyvalSize;
-    typeTmp1Word0cOrPubMatrix = yyvalMatrix;
-    typeTmp1TypeNameOrStr2Alloc = yyvalArray;
-    typeTmp1Word14OrStr2Data = yyvalUserDef;
-    pubCopy850Line = yyvalTypeLine;
+    typeTmp1VtableOrStr1Alloc = yyvalFrame.typeOrFunction;
+    typeTmp1ArraySizeOrStr1Data = yyvalFrame.qualifierOrParamType;
+    typeTmp1StructureOrPubSize = yyvalFrame.size;
+    typeTmp1Word0cOrPubMatrix = yyvalFrame.matrix;
+    typeTmp1TypeNameOrStr2Alloc = yyvalFrame.array;
+    typeTmp1Word14OrStr2Data = yyvalFrame.userDef;
+    pubCopy850Line = yyvalFrame.typeLine;
     yyOutArgs[0x10] = 0;
-    yyOutArgs[0xf] = yyvalTypeLine;
+    yyOutArgs[0xf] = yyvalFrame.typeLine;
     goto storeYyOutArgs2;
   case 0x7c:
-    yyvalNode = (unsigned char *)0x0;
+    yyvalFrame.node = (unsigned char *)0x0;
     valueSlot = (unsigned char *)(yyvsp + -0xa0);
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0xa0);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0x9c);
-    yyvalSize = *(unsigned char **)(yyvsp + -0x98);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0x94);
-    yyvalArray = *(unsigned char **)(yyvsp + -0x90);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -0x8c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0xa0);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0x9c);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0x98);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0x94);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -0x90);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -0x8c);
     staleR9Value = *(unsigned char **)(yyvsp + -0x88);
     identifierLine = *(uint *)(yyvsp + -0x84);
-    yyvalTypeLine = staleR9Value;
+    yyvalFrame.typeLine = staleR9Value;
 setStructQualifierError2:
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,identifierLine,valueSlot,scratchR6,scratchR7,staleR8Value,staleR9Value);
@@ -5932,41 +5934,41 @@ setStructQualifierError2:
     nodeOpArg = *(uint *)(yyvsp + -0x24);
 storeYyOutArgs:
     yyOutArgs[0x10] = nodeOpArg;
-    yyOutArgs[0xf] = yyvalTypeLine;
-    typeTmp1VtableOrStr1Alloc = yyvalTypeOrFunction;
-    typeTmp1ArraySizeOrStr1Data = yyvalQualifierOrParamType;
-    typeTmp1StructureOrPubSize = yyvalSize;
-    typeTmp1Word0cOrPubMatrix = yyvalMatrix;
-    typeTmp1TypeNameOrStr2Alloc = yyvalArray;
-    typeTmp1Word14OrStr2Data = yyvalUserDef;
-    pubCopy850Line = yyvalTypeLine;
+    yyOutArgs[0xf] = yyvalFrame.typeLine;
+    typeTmp1VtableOrStr1Alloc = yyvalFrame.typeOrFunction;
+    typeTmp1ArraySizeOrStr1Data = yyvalFrame.qualifierOrParamType;
+    typeTmp1StructureOrPubSize = yyvalFrame.size;
+    typeTmp1Word0cOrPubMatrix = yyvalFrame.matrix;
+    typeTmp1TypeNameOrStr2Alloc = yyvalFrame.array;
+    typeTmp1Word14OrStr2Data = yyvalFrame.userDef;
+    pubCopy850Line = yyvalFrame.typeLine;
 storeYyOutArgs2:
     yyOutArgs[0xe] = typeTmp1Word14OrStr2Data;
     scratchR6 = (char *)typeTmp1VtableOrStr1Alloc;
     scratchR7 = (char *)typeTmp1ArraySizeOrStr1Data;
-    yyvalTypeOrFunction = typeTmp1VtableOrStr1Alloc;
-    yyvalQualifierOrParamType = typeTmp1ArraySizeOrStr1Data;
-    yyvalSize = typeTmp1StructureOrPubSize;
-    yyvalMatrix = typeTmp1Word0cOrPubMatrix;
-    yyvalArray = typeTmp1TypeNameOrStr2Alloc;
-    yyvalUserDef = typeTmp1Word14OrStr2Data;
-    yyvalTypeLine = pubCopy850Line;
+    yyvalFrame.typeOrFunction = typeTmp1VtableOrStr1Alloc;
+    yyvalFrame.qualifierOrParamType = typeTmp1ArraySizeOrStr1Data;
+    yyvalFrame.size = typeTmp1StructureOrPubSize;
+    yyvalFrame.matrix = typeTmp1Word0cOrPubMatrix;
+    yyvalFrame.array = typeTmp1TypeNameOrStr2Alloc;
+    yyvalFrame.userDef = typeTmp1Word14OrStr2Data;
+    yyvalFrame.typeLine = pubCopy850Line;
     errorCheckResult = TParseContext__arrayErrorCheck
                        ((int)parseContext,leftBracketLine2,identifierValue,typeTmp1VtableOrStr1Alloc,typeTmp1ArraySizeOrStr1Data,typeTmp1StructureOrPubSize,typeTmp1Word0cOrPubMatrix,
                         typeTmp1TypeNameOrStr2Alloc,yyOutArgs[0xe],yyOutArgs[0xf],yyOutArgs[0x10]);
     goto loopSetYyvalNodeReg3;
   case 0x7d:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x74);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x74);
     slotArg = yyvsp + -0x74;
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0x70);
-    yyvalSize = *(unsigned char **)(yyvsp + -0x6c);
-    yyvalMatrix = *(unsigned char **)(yyvsp + -0x68);
-    yyvalArray = *(unsigned char **)(yyvsp + -100);
-    yyvalUserDef = *(unsigned char **)(yyvsp + -0x60);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0x5c);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0x70);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + -0x6c);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + -0x68);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + -100);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + -0x60);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0x5c);
     structQualifierError = TParseContext__structQualifierErrorCheck
                        (parseContext,*(uint *)(yyvsp + -0x58),(unsigned char *)slotArg,scratchR6,scratchR7,
-                        staleR8Value,yyvalTypeLine);
+                        staleR8Value,yyvalFrame.typeLine);
     if (structQualifierError != 0) {
       TParseContext__recover(parseContext);
     }
@@ -5984,13 +5986,13 @@ storeYyOutArgs2:
     }
     goto yynCase60;
   case 0x7e:
-    yyvalSize = *(unsigned char **)(yyvsp + 0x18);
-    yyvalMatrix = *(unsigned char **)(yyvsp + 0x1c);
-    yyvalArray = *(unsigned char **)(yyvsp + 0x20);
-    yyvalUserDef = *(unsigned char **)(yyvsp + 0x24);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + 0x28);
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + 0x10);
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + 0x14);
+    yyvalFrame.size = *(unsigned char **)(yyvsp + 0x18);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + 0x1c);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + 0x20);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + 0x24);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + 0x28);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + 0x10);
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + 0x14);
     break;
   case 0x7f:
     typeSpecifierType = *(unsigned char **)(yyvsp + 0x10);
@@ -6073,14 +6075,14 @@ storeYyOutArgs2:
       typeTmp1ArraySizeOrStr1Data = (unsigned char *)0x5;
     }
 setYyvalTypeOrFunction:
-    yyvalTypeOrFunction = typeTmp1VtableOrStr1Alloc;
-    yyvalQualifierOrParamType = typeTmp1ArraySizeOrStr1Data;
-    yyvalSize = typeTmp1StructureOrPubSize;
-    yyvalMatrix = typeTmp1Word0cOrPubMatrix;
-    yyvalArray = typeTmp1TypeNameOrStr2Alloc;
-    yyvalUserDef = typeTmp1Word14OrStr2Data;
-    yyvalTypeLine = typeTmp1Word18OrPubLine;
-    yyvalNodeReg = yyvalNode;
+    yyvalFrame.typeOrFunction = typeTmp1VtableOrStr1Alloc;
+    yyvalFrame.qualifierOrParamType = typeTmp1ArraySizeOrStr1Data;
+    yyvalFrame.size = typeTmp1StructureOrPubSize;
+    yyvalFrame.matrix = typeTmp1Word0cOrPubMatrix;
+    yyvalFrame.array = typeTmp1TypeNameOrStr2Alloc;
+    yyvalFrame.userDef = typeTmp1Word14OrStr2Data;
+    yyvalFrame.typeLine = typeTmp1Word18OrPubLine;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -6095,23 +6097,23 @@ setYyvalTypeOrFunction:
     }
     typeSpecifierInit = &typeQualifierUniformInit_97c35750;
 setYyvalTypeLine:
-    yyvalTypeLine = (unsigned char *)typeSpecifierInit[6];
-    yyvalSize = (unsigned char *)typeSpecifierInit[2];
-    yyvalMatrix = (unsigned char *)typeSpecifierInit[3];
-    yyvalArray = (unsigned char *)typeSpecifierInit[4];
+    yyvalFrame.typeLine = (unsigned char *)typeSpecifierInit[6];
+    yyvalFrame.size = (unsigned char *)typeSpecifierInit[2];
+    yyvalFrame.matrix = (unsigned char *)typeSpecifierInit[3];
+    yyvalFrame.array = (unsigned char *)typeSpecifierInit[4];
     scratchR7 = (char *)typeSpecifierInit[5];
-    scratchR6 = (char *)yyvalTypeLine;
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = (unsigned char *)*typeSpecifierInit;
-    yyvalQualifierOrParamType = (unsigned char *)typeSpecifierInit[1];
-    yyvalUserDef = (unsigned char *)scratchR7;
+    scratchR6 = (char *)yyvalFrame.typeLine;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = (unsigned char *)*typeSpecifierInit;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)typeSpecifierInit[1];
+    yyvalFrame.userDef = (unsigned char *)scratchR7;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)*typeSpecifierInit;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)typeSpecifierInit[1];
-    typeTmp1StructureOrPubSize = yyvalSize;
-    typeTmp1Word0cOrPubMatrix = yyvalMatrix;
-    typeTmp1TypeNameOrStr2Alloc = yyvalArray;
+    typeTmp1StructureOrPubSize = yyvalFrame.size;
+    typeTmp1Word0cOrPubMatrix = yyvalFrame.matrix;
+    typeTmp1TypeNameOrStr2Alloc = yyvalFrame.array;
     typeTmp1Word14OrStr2Data = (unsigned char *)scratchR7;
-    pubCopy850Line = yyvalTypeLine;
+    pubCopy850Line = yyvalFrame.typeLine;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -6124,21 +6126,21 @@ setYyvalTypeLine:
                       < 4);
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
     typeTmp2ArraySizeOrPubUserDef = (unsigned char *)0x0;
-    yyvalTypeLine = *(unsigned char **)yyvsp;
-    yyvalSize = (unsigned char *)0x1;
-    yyvalUserDef = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)yyvsp;
+    yyvalFrame.size = (unsigned char *)0x1;
+    yyvalFrame.userDef = (unsigned char *)0x0;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0x0;
     typeTmp1StructureOrPubSize = (unsigned char *)0x1;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
     typeTmp1Word14OrStr2Data = (unsigned char *)0x0;
-    yyvalTypeOrFunction = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalArray = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = typeTmp1BitsOrPubQualifier;
+    yyvalFrame.typeOrFunction = (unsigned char *)0x0;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalFrame.array = (unsigned char *)0x0;
+    yyvalFrame.qualifierOrParamType = typeTmp1BitsOrPubQualifier;
     typeTmp1ArraySizeOrStr1Data = typeTmp1BitsOrPubQualifier;
-    pubCopy850Line = yyvalTypeLine;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    pubCopy850Line = yyvalFrame.typeLine;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     break;
   case 0x85:
     symbolTable = *(int **)((int)parseContext + 4);
@@ -6211,7 +6213,7 @@ setLevelsBytes4:
       TParseContext__recover(parseContext);
     }
     levelsBytes = (*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4);
-    yyvalSize = (unsigned char *)0x2;
+    yyvalFrame.size = (unsigned char *)0x2;
     goto setTypeTmp1BitsOrPubQualifier2;
   case 0x92:
     if (1 < *(uint *)((int)parseContext + 0xc)) {
@@ -6223,7 +6225,7 @@ setLevelsBytes4:
       TParseContext__recover(parseContext);
     }
     levelsBytes = (*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4);
-    yyvalSize = (unsigned char *)0x3;
+    yyvalFrame.size = (unsigned char *)0x3;
     goto setTypeTmp1BitsOrPubQualifier2;
   case 0x93:
     if (1 < *(uint *)((int)parseContext + 0xc)) {
@@ -6235,29 +6237,29 @@ setLevelsBytes4:
       TParseContext__recover(parseContext);
     }
     levelsBytes = (*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4);
-    yyvalSize = (unsigned char *)0x4;
+    yyvalFrame.size = (unsigned char *)0x4;
 setTypeTmp1BitsOrPubQualifier2:
     typeTmp1BitsOrPubQualifier = (unsigned char *)(uint)((uint)(levelsBytes >> 2) < 4);
     typeTmp1Word20OrPubType = (unsigned char *)0x1;
     pubMatrix = (unsigned char *)0x1;
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
     typeTmp2ArraySizeOrPubUserDef = (unsigned char *)0x0;
-    yyvalTypeLine = *(unsigned char **)yyvsp;
-    yyvalMatrix = (unsigned char *)0x1;
-    yyvalUserDef = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)yyvsp;
+    yyvalFrame.matrix = (unsigned char *)0x1;
+    yyvalFrame.userDef = (unsigned char *)0x0;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0x1;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x1;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
     typeTmp1Word14OrStr2Data = (unsigned char *)0x0;
-    yyvalTypeOrFunction = (unsigned char *)0x1;
-    yyvalArray = (unsigned char *)0x0;
-    yyvalNodeReg = yyvalNode;
-    yyvalQualifierOrParamType = typeTmp1BitsOrPubQualifier;
+    yyvalFrame.typeOrFunction = (unsigned char *)0x1;
+    yyvalFrame.array = (unsigned char *)0x0;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.qualifierOrParamType = typeTmp1BitsOrPubQualifier;
     typeTmp1ArraySizeOrStr1Data = typeTmp1BitsOrPubQualifier;
-    typeTmp1StructureOrPubSize = yyvalSize;
-    pubCopy850Line = yyvalTypeLine;
-    pubSize = yyvalSize;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    typeTmp1StructureOrPubSize = yyvalFrame.size;
+    pubCopy850Line = yyvalFrame.typeLine;
+    pubSize = yyvalFrame.size;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -6379,14 +6381,14 @@ setTypeTmp1BitsOrPubQualifier3:
     typeTmp1Word14OrStr2Data = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
-    yyvalUserDef = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalArray = (unsigned char *)0x0;
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = typeTmp1Word20OrPubType;
-    yyvalQualifierOrParamType = typeTmp1BitsOrPubQualifier;
-    yyvalSize = pubSize;
-    yyvalTypeLine = typeTmp2StructureOrPubLine;
+    yyvalFrame.userDef = (unsigned char *)0x0;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalFrame.array = (unsigned char *)0x0;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = typeTmp1Word20OrPubType;
+    yyvalFrame.qualifierOrParamType = typeTmp1BitsOrPubQualifier;
+    yyvalFrame.size = pubSize;
+    yyvalFrame.typeLine = typeTmp2StructureOrPubLine;
     typeTmp1VtableOrStr1Alloc = typeTmp1Word20OrPubType;
     typeTmp1ArraySizeOrStr1Data = typeTmp1BitsOrPubQualifier;
     typeTmp1StructureOrPubSize = pubSize;
@@ -6403,21 +6405,21 @@ setTypeTmp1BitsOrPubQualifier3:
                  " supported in vertex/fragment shaders only ","struct","","",staleR9Value,scratchR10);
       TParseContext__recover(parseContext);
     }
-    yyvalSize = *(unsigned char **)(yyvsp + 0x18);
-    yyvalMatrix = *(unsigned char **)(yyvsp + 0x1c);
-    yyvalArray = *(unsigned char **)(yyvsp + 0x20);
-    yyvalUserDef = *(unsigned char **)(yyvsp + 0x24);
-    yyvalTypeLine = *(unsigned char **)(yyvsp + 0x28);
-    yyvalNodeReg = yyvalNode;
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + 0x10);
-    yyvalQualifierOrParamType = (unsigned char *)
+    yyvalFrame.size = *(unsigned char **)(yyvsp + 0x18);
+    yyvalFrame.matrix = *(unsigned char **)(yyvsp + 0x1c);
+    yyvalFrame.array = *(unsigned char **)(yyvsp + 0x20);
+    yyvalFrame.userDef = *(unsigned char **)(yyvsp + 0x24);
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + 0x28);
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + 0x10);
+    yyvalFrame.qualifierOrParamType = (unsigned char *)
                 (uint)((uint)((*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4) >> 2)
                       < 4);
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0x9d:
-    yyvalUserDef = (unsigned char *)(*(uint *)(yyvsp + 8) + 0xc);
+    yyvalFrame.userDef = (unsigned char *)(*(uint *)(yyvsp + 8) + 0xc);
     typeTmp1Word20OrPubType = (unsigned char *)0xe;
     pubSize = (unsigned char *)0x1;
     pubMatrix = (unsigned char *)0x0;
@@ -6425,21 +6427,21 @@ setTypeTmp1BitsOrPubQualifier3:
                 (uint)((uint)((*(int **)((int)parseContext + 4))[1] - **(int **)((int)parseContext + 4) >> 2)
                       < 4);
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
-    yyvalTypeLine = *(unsigned char **)yyvsp;
-    yyvalTypeOrFunction = (unsigned char *)0xe;
-    yyvalSize = (unsigned char *)0x1;
-    yyvalArray = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)yyvsp;
+    yyvalFrame.typeOrFunction = (unsigned char *)0xe;
+    yyvalFrame.size = (unsigned char *)0x1;
+    yyvalFrame.array = (unsigned char *)0x0;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0xe;
     typeTmp1StructureOrPubSize = (unsigned char *)0x1;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = typeTmp1BitsOrPubQualifier;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalFrame.qualifierOrParamType = typeTmp1BitsOrPubQualifier;
     typeTmp1ArraySizeOrStr1Data = typeTmp1BitsOrPubQualifier;
-    typeTmp1Word14OrStr2Data = yyvalUserDef;
-    pubCopy850Line = yyvalTypeLine;
-    typeTmp2ArraySizeOrPubUserDef = yyvalUserDef;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    typeTmp1Word14OrStr2Data = yyvalFrame.userDef;
+    pubCopy850Line = yyvalFrame.typeLine;
+    typeTmp2ArraySizeOrPubUserDef = yyvalFrame.userDef;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     break;
   case 0x9e:
     poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
@@ -6558,23 +6560,23 @@ setTypeTmp1BitsOrPubQualifier3:
     pubSize = (unsigned char *)0x1;
     pubMatrix = (unsigned char *)0x0;
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0xb0);
-    yyvalTypeOrFunction = (unsigned char *)0xe;
-    yyvalSize = (unsigned char *)0x1;
-    yyvalArray = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0xb0);
+    yyvalFrame.typeOrFunction = (unsigned char *)0xe;
+    yyvalFrame.size = (unsigned char *)0x1;
+    yyvalFrame.array = (unsigned char *)0x0;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0xe;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)0x0;
     typeTmp1StructureOrPubSize = (unsigned char *)0x1;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalNodeReg = yyvalNode;
-    yyvalUserDef = (unsigned char *)newType;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)0x0;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.userDef = (unsigned char *)newType;
     typeTmp1Word14OrStr2Data = (unsigned char *)newType;
-    pubCopy850Line = yyvalTypeLine;
+    pubCopy850Line = yyvalFrame.typeLine;
     typeTmp2ArraySizeOrPubUserDef = (unsigned char *)newType;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -6629,38 +6631,38 @@ setTypeTmp1BitsOrPubQualifier3:
     pubSize = (unsigned char *)0x1;
     pubMatrix = (unsigned char *)0x0;
     typeTmp2VtableOrPubArray = (unsigned char *)0x0;
-    yyvalTypeLine = *(unsigned char **)(yyvsp + -0x84);
-    yyvalTypeOrFunction = (unsigned char *)0xe;
-    yyvalSize = (unsigned char *)0x1;
-    yyvalArray = (unsigned char *)0x0;
+    yyvalFrame.typeLine = *(unsigned char **)(yyvsp + -0x84);
+    yyvalFrame.typeOrFunction = (unsigned char *)0xe;
+    yyvalFrame.size = (unsigned char *)0x1;
+    yyvalFrame.array = (unsigned char *)0x0;
     typeTmp1VtableOrStr1Alloc = (unsigned char *)0xe;
     typeTmp1ArraySizeOrStr1Data = (unsigned char *)0x0;
     typeTmp1StructureOrPubSize = (unsigned char *)0x1;
     typeTmp1Word0cOrPubMatrix = (unsigned char *)0x0;
     typeTmp1TypeNameOrStr2Alloc = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = (unsigned char *)0x0;
-    yyvalMatrix = (unsigned char *)0x0;
-    yyvalNodeReg = yyvalNode;
-    yyvalUserDef = (unsigned char *)newType;
+    yyvalFrame.qualifierOrParamType = (unsigned char *)0x0;
+    yyvalFrame.matrix = (unsigned char *)0x0;
+    yyvalNodeReg = yyvalFrame.node;
+    yyvalFrame.userDef = (unsigned char *)newType;
     typeTmp1Word14OrStr2Data = (unsigned char *)newType;
-    pubCopy850Line = yyvalTypeLine;
+    pubCopy850Line = yyvalFrame.typeLine;
     typeTmp2ArraySizeOrPubUserDef = (unsigned char *)newType;
-    typeTmp2StructureOrPubLine = yyvalTypeLine;
+    typeTmp2StructureOrPubLine = yyvalFrame.typeLine;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
   case 0xa1:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
-    for (loopIndex = 0; yyssBase = stringTerminalPtr_a7b7ba88, yyvalNodeReg = yyvalNode, typeTmp3VtableReg = typeTmp3VtableOrPub3Array,
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    for (loopIndex = 0; yyssBase = stringTerminalPtr_a7b7ba88, yyvalNodeReg = yyvalFrame.node, typeTmp3VtableReg = typeTmp3VtableOrPub3Array,
         typeTmp7VtableReg = typeTmp7Vtable[0],
         loopIndex < (uint)(*(int *)(*(uint *)(yyvsp + 0x10) + 8) -
                         *(int *)(*(uint *)(yyvsp + 0x10) + 4) >> 3); loopIndex = loopIndex + 1) {
       loopIndex3 = 0;
       fieldByteOffset2 = loopIndex * 8;
       while( true ) {
-        elementPtr = *(undefined4 **)(yyvalTypeOrFunction + 8);
-        if ((uint)((int)elementPtr - *(int *)(yyvalTypeOrFunction + 4) >> 3) <= loopIndex3) break;
-        fieldType = *(int **)(*(int *)(yyvalTypeOrFunction + 4) + loopIndex3 * 8);
+        elementPtr = *(undefined4 **)(yyvalFrame.typeOrFunction + 8);
+        if ((uint)((int)elementPtr - *(int *)(yyvalFrame.typeOrFunction + 4) >> 3) <= loopIndex3) break;
+        fieldType = *(int **)(*(int *)(yyvalFrame.typeOrFunction + 4) + loopIndex3 * 8);
         fieldNameStr3 = *fieldType;
         fieldNameStr3 = (**(code **)(fieldNameStr3 + 0x1c))
                            (fieldType,elementPtr,scratchR5,scratchR6,scratchR7,staleR8Value,fieldNameStr3);
@@ -6699,9 +6701,9 @@ setTypeTmp1BitsOrPubQualifier3:
         loopIndex3 = loopIndex3 + 1;
       }
       scratchR5 = (char *)(*(int *)(*(uint *)(yyvsp + 0x10) + 4) + fieldByteOffset2);
-      if (elementPtr == *(undefined4 **)(yyvalTypeOrFunction + 0xc)) {
+      if (elementPtr == *(undefined4 **)(yyvalFrame.typeOrFunction + 0xc)) {
         std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux
-                  ((unsigned char *)yyvalTypeOrFunction,elementPtr,scratchR5);
+                  ((unsigned char *)yyvalFrame.typeOrFunction,elementPtr,scratchR5);
       }
       else {
         if (elementPtr != (undefined4 *)0x0) {
@@ -6709,12 +6711,12 @@ setTypeTmp1BitsOrPubQualifier3:
           *elementPtr = *(undefined4 *)(*(int *)(*(uint *)(yyvsp + 0x10) + 4) + fieldByteOffset2);
           elementPtr[1] = scratchR5Word4;
         }
-        *(int *)(yyvalTypeOrFunction + 8) = *(int *)(yyvalTypeOrFunction + 8) + 8;
+        *(int *)(yyvalFrame.typeOrFunction + 8) = *(int *)(yyvalFrame.typeOrFunction + 8) + 8;
       }
     }
     break;
   case 0xa2:
-    yyvalTypeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
+    yyvalFrame.typeOrFunction = *(unsigned char **)(yyvsp + -0x1c);
     fieldType = (int *)**(undefined4 **)(*(uint *)(yyvsp + -0x1c) + 4);
     identifierString3 = (unsigned char *)
               (**(code **)(*fieldType + 0x1c))
@@ -6726,17 +6728,17 @@ setTypeTmp1BitsOrPubQualifier3:
     if (voidError != 0) {
       TParseContext__recover(parseContext);
     }
-    for (loopIndex = 0; yyvalNodeReg = yyvalNode, typeTmp3VtableReg = typeTmp3VtableOrPub3Array, typeTmp7VtableReg = typeTmp7Vtable[0],
-        loopIndex < (uint)((int)(*(uint *)(yyvalTypeOrFunction + 8) - *(uint *)(yyvalTypeOrFunction + 4)) >> 3);
+    for (loopIndex = 0; yyvalNodeReg = yyvalFrame.node, typeTmp3VtableReg = typeTmp3VtableOrPub3Array, typeTmp7VtableReg = typeTmp7Vtable[0],
+        loopIndex < (uint)((int)(*(uint *)(yyvalFrame.typeOrFunction + 8) - *(uint *)(yyvalFrame.typeOrFunction + 4)) >> 3);
         loopIndex = loopIndex + 1) {
-      fieldType = *(int **)(*(uint *)(yyvalTypeOrFunction + 4) + loopIndex * 8);
+      fieldType = *(int **)(*(uint *)(yyvalFrame.typeOrFunction + 4) + loopIndex * 8);
       typeSpecifierSize4 = *(uint *)(yyvsp + -0x40);
       scratchR6 = *(char **)(yyvsp + -0x3c);
       scratchR7 = *(char **)(yyvsp + -0x34);
       (**(code **)(*fieldType + 0xc))(fieldType,*(uint *)(yyvsp + -0x48),typeSpecifierSize4,scratchR6,scratchR7);
       typeSpecifierUserDef2 = *(int **)(yyvsp + -0x34);
       if (typeSpecifierUserDef2 != (int *)0x0) {
-        paramEntry = *(int **)(*(uint *)(yyvalTypeOrFunction + 4) + loopIndex * 8);
+        paramEntry = *(int **)(*(uint *)(yyvalFrame.typeOrFunction + 4) + loopIndex * 8);
         objVtable = *paramEntry;
         userTypeName = (**(code **)(*typeSpecifierUserDef2 + 0x18))
                            (typeSpecifierUserDef2,r4In12,typeSpecifierSize4,scratchR6,scratchR7,staleR8Value,*typeSpecifierUserDef2);
@@ -6758,14 +6760,14 @@ setTypeTmp1BitsOrPubQualifier3:
     }
     goto setYyvalTypeOrFunction2;
   case 0xa4:
-    typeList = yyvalTypeOrFunction;
+    typeList = yyvalFrame.typeOrFunction;
 setYyvalTypeOrFunction2:
-    yyvalTypeOrFunction = typeList;
-    elementEnd = *(uint **)(yyvalTypeOrFunction + 8);
-    if (elementEnd == *(uint **)(yyvalTypeOrFunction + 0xc)) {
+    yyvalFrame.typeOrFunction = typeList;
+    elementEnd = *(uint **)(yyvalFrame.typeOrFunction + 8);
+    if (elementEnd == *(uint **)(yyvalFrame.typeOrFunction + 0xc)) {
       std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux
-                ((unsigned char *)yyvalTypeOrFunction,elementEnd,yyvsp + 0x10);
-      yyvalNodeReg = yyvalNode;
+                ((unsigned char *)yyvalFrame.typeOrFunction,elementEnd,yyvsp + 0x10);
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
@@ -6775,10 +6777,10 @@ setYyvalTypeOrFunction2:
         structDeclaratorWord14 = *(uint *)(yyvsp + 0x14);
         *elementEnd = *(uint *)(yyvsp + 0x10);
         elementEnd[1] = structDeclaratorWord14;
-        finishPtr2 = *(int *)(yyvalTypeOrFunction + 8);
+        finishPtr2 = *(int *)(yyvalFrame.typeOrFunction + 8);
       }
-      *(int *)(yyvalTypeOrFunction + 8) = finishPtr2 + 8;
-      yyvalNodeReg = yyvalNode;
+      *(int *)(yyvalFrame.typeOrFunction + 8) = finishPtr2 + 8;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
@@ -6799,30 +6801,30 @@ setYyvalTypeOrFunction2:
     *(unsigned char **)(newTypeMem + 0x14) = (unsigned char *)0x0;
     *(unsigned char **)(newTypeMem + 0x18) = (unsigned char *)0x0;
     *(unsigned char **)(newTypeMem + 0x1c) = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = *(unsigned char **)yyvsp;
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)yyvsp;
     methodArg = *(undefined **)(yyvsp + 4);
     nodeMethod = *(code **)(*(unsigned char **)newTypeMem + 0x14);
-    yyvalTypeOrFunction = newTypeMem;
+    yyvalFrame.typeOrFunction = newTypeMem;
     goto callNodeMethod;
   case 0xa6:
     poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
-    yyvalTypeOrFunction = (unsigned char *)TPoolAllocator__allocate(poolAllocator,0x28);
+    yyvalFrame.typeOrFunction = (unsigned char *)TPoolAllocator__allocate(poolAllocator,0x28);
     staleR8Value = (unsigned char *)0xa7b8374c;
     typeVtablePtr = &PTR___ZN5TTypeD1Ev_a7b7d640;
-    *(undefined ***)yyvalTypeOrFunction = &PTR___ZN5TTypeD1Ev_a7b7d640;
-    typeBitsWord = (unsigned char *)((uint)*(unsigned char **)(yyvalTypeOrFunction + 0x24) & 0x9ff | 0x800);
-    *(unsigned char **)(yyvalTypeOrFunction + 0x20) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0x24) = typeBitsWord;
-    *(unsigned char **)(yyvalTypeOrFunction + 4) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 8) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0xc) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0x10) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0x14) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0x18) = (unsigned char *)0x0;
-    *(unsigned char **)(yyvalTypeOrFunction + 0x1c) = (unsigned char *)0x0;
-    yyvalQualifierOrParamType = *(unsigned char **)(yyvsp + -0x84);
-    (**(code **)(*(unsigned char **)yyvalTypeOrFunction + 0x14))
-              (yyvalTypeOrFunction,*(uint *)(yyvsp + -0x80),scratchR5,scratchR6,scratchR7,0xa7b8374c,
+    *(undefined ***)yyvalFrame.typeOrFunction = &PTR___ZN5TTypeD1Ev_a7b7d640;
+    typeBitsWord = (unsigned char *)((uint)*(unsigned char **)(yyvalFrame.typeOrFunction + 0x24) & 0x9ff | 0x800);
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x20) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x24) = typeBitsWord;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 4) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 8) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0xc) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x10) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x14) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x18) = (unsigned char *)0x0;
+    *(unsigned char **)(yyvalFrame.typeOrFunction + 0x1c) = (unsigned char *)0x0;
+    yyvalFrame.qualifierOrParamType = *(unsigned char **)(yyvsp + -0x84);
+    (**(code **)(*(unsigned char **)yyvalFrame.typeOrFunction + 0x14))
+              (yyvalFrame.typeOrFunction,*(uint *)(yyvsp + -0x80),scratchR5,scratchR6,scratchR7,0xa7b8374c,
                &PTR___ZN5TTypeD1Ev_a7b7d640);
     constantUnion = (**(code **)(**(int **)(yyvsp + -0x24) + 0x18))(*(int **)(yyvsp + -0x24));
     if (constantUnion != 0) {
@@ -6831,7 +6833,7 @@ setYyvalTypeOrFunction2:
       queryResult = (**(code **)(*constantUnionNode2 + 0x40))(constantUnionNode2);
       if ((queryResult == 2) &&
          (queryResult = (**(code **)(**(int **)(yyvsp + -0x24) + 0x18))(*(int **)(yyvsp + -0x24)),
-         yyvalTypeCopy = yyvalTypeOrFunction, 0 < **(int **)(queryResult + 0x30))) {
+         yyvalTypeCopy = yyvalFrame.typeOrFunction, 0 < **(int **)(queryResult + 0x30))) {
         constantUnionNode = (**(code **)(**(int **)(yyvsp + -0x24) + 0x18))
                            (*(int **)(yyvsp + -0x24),r4In13,scratchR5,scratchR6,scratchR7,staleR8Value,
                             typeVtablePtr,scratchR10);
@@ -6839,7 +6841,7 @@ setYyvalTypeOrFunction2:
         *(unsigned char **)(yyvalTypeCopy + 0x24) =
              (unsigned char *)((uint)*(unsigned char **)(yyvalTypeCopy + 0x24) | 0x200);
         *(unsigned char **)(yyvalTypeCopy + 4) = indexConstant;
-        yyvalNodeReg = yyvalNode;
+        yyvalNodeReg = yyvalFrame.node;
         typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
         typeTmp7VtableReg = typeTmp7Vtable[0];
         break;
@@ -6872,7 +6874,7 @@ setYyvalTypeOrFunction2:
     if (treeFinish2 == *(int **)(symbolTable3 + 8)) {
       std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux
                 (symbolTable3,treeFinish2,destroyAlloc67);
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
@@ -6883,7 +6885,7 @@ setYyvalTypeOrFunction2:
         levelsFinish = *(int *)(symbolTable3 + 4);
       }
       *(int *)(symbolTable3 + 4) = levelsFinish + 4;
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
     }
@@ -6897,7 +6899,7 @@ setYyvalTypeOrFunction2:
       levelsEnd = symbolTable[1];
     }
     symbolTable[1] = levelsEnd + -4;
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -6946,14 +6948,14 @@ setYyvalNodeReg3:
     break;
   case 0xbd:
   case 0xcc:
-    yyvalNode2 = *(uint *)(yyvsp + 8);
+    yyvalFrame.node2 = *(uint *)(yyvsp + 8);
     yyvalNodeReg = *(unsigned char **)(yyvsp + -0x50);
     break;
   case 0xbe:
     yyvalNodeReg = *(unsigned char **)(yyvsp + 8);
     goto setYyvalNode2;
   case 0xbf:
-    yyvalNode = *(unsigned char **)(yyvsp + 8);
+    yyvalFrame.node = *(unsigned char **)(yyvsp + 8);
     nodeLine2 = (**(code **)**(undefined4 **)(yyvsp + 8))(*(undefined4 **)(yyvsp + 8));
     errorCheckResult = __ZN13TParseContext14boolErrorCheckEiPK12TIntermTyped
                        (parseContext,nodeLine2,*(unsigned char **)(yyvsp + 8),scratchR6,scratchR7,staleR8Value);
@@ -7022,7 +7024,7 @@ callTParseContext_recover2:
     whileLine = *(uint *)(yyvsp + -0xb0);
 setScratchR6:
     scratchR6 = (char *)0x0;
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__addLoop(intermediate,loopBodyNode,conditionNode,(unsigned char *)0x0,scratchR7,whileLine);
     loopDepth = *(int *)((int)parseContext + 0x20);
 loopSetLoopDepth:
@@ -7062,7 +7064,7 @@ yynCasec3:
     loopDepth = *(int *)((int)parseContext + 0x20) + 1;
 storeParseContext:
     *(int *)((int)parseContext + 0x20) = loopDepth;
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -7075,7 +7077,7 @@ storeParseContext:
       levelsEnd = symbolTable[1];
     }
     symbolTable[1] = levelsEnd + -4;
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__makeAggregate
                           (*(unsigned char **)parseContext,*(unsigned char **)(yyvsp + -0x7c),
                            *(uint *)(yyvsp + -0xdc));
@@ -7086,18 +7088,18 @@ storeParseContext:
                          *(unsigned char **)(yyvsp + -0x50),*(unsigned char **)(yyvsp + -0x4c),1,
                          *(uint *)(yyvsp + -0x108));
     scratchR6 = *(char **)(yyvsp + -0x108);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__growAggregate
-                          (*(unsigned char **)parseContext,(unsigned char *)yyvalNode,addLoopResult,(int)scratchR6)
+                          (*(unsigned char **)parseContext,(unsigned char *)yyvalFrame.node,addLoopResult,(int)scratchR6)
     ;
-    aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode = (int *)(**(code **)(*(unsigned char **)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     (**(code **)(*aggregateNode + 0x60))(aggregateNode,1);
     loopDepth = *(int *)((int)parseContext + 0x20);
     goto loopSetLoopDepth;
   case 0xcb:
     yyvalNodeReg = *(unsigned char **)(yyvsp + -0x24);
 setYyvalNode2:
-    yyvalNode2 = 0;
+    yyvalFrame.node2 = 0;
     break;
   case 0xcd:
     if (*(int *)((int)parseContext + 0x20) < 1) {
@@ -7126,12 +7128,12 @@ setYyvalNode2:
   case 0xcf:
     returnLine = *(uint *)(yyvsp + -0x2c);
     addBranchResult = __ZN13TIntermediate9addBranchE9TOperatori(*(void **)parseContext,99,returnLine);
-    yyvalNode = (unsigned char *)((ulonglong)addBranchResult >> 0x20);
+    yyvalFrame.node = (unsigned char *)((ulonglong)addBranchResult >> 0x20);
     currentFunctionObj = (int *)**(undefined4 **)((int)parseContext + 0x28);
     queryResult = (*(code *)currentFunctionObj[8])
                        (*(undefined4 **)((int)parseContext + 0x28),(int)addBranchResult,returnLine,scratchR6,scratchR7,
                         staleR8Value,currentFunctionObj);
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     if (queryResult == 0) break;
@@ -7143,7 +7145,7 @@ setYyvalNode2:
     scratchR6 = *(char **)(yyvsp + -0x58);
     addBranchResult = __ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi
                        (*(void **)parseContext,99,expressionNode,scratchR6);
-    yyvalNode = (unsigned char *)((ulonglong)addBranchResult >> 0x20);
+    yyvalFrame.node = (unsigned char *)((ulonglong)addBranchResult >> 0x20);
     currentFunctionObj = *(int **)((int)parseContext + 0x28);
     *(undefined4 *)((int)parseContext + 0x2c) = 1;
     queryResult = (**(code **)(*currentFunctionObj + 0x20))
@@ -7163,7 +7165,7 @@ setYyvalNode2:
       }
       picBase2 = (unsigned char *)0xa7b8374c;
       typeTmp1VtableOrStr1Alloc = (unsigned char *)&PTR___ZN5TTypeD1Ev_a7b7d640;
-      yyvalNodeReg = yyvalNode;
+      yyvalNodeReg = yyvalFrame.node;
       typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
       typeTmp7VtableReg = typeTmp7Vtable[0];
       if (foundMatch) break;
@@ -7451,7 +7453,7 @@ storeParseContext2:
     TIntermediate__setAggregateOperator(*(unsigned char **)parseContext,newDeclNode,4,scratchR6);
     *(unsigned char **)(yyvsp + 8) = newDeclNode;
     *(undefined4 *)((int)parseContext + 0x20) = 0;
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
     break;
@@ -7478,13 +7480,13 @@ storeParseContext2:
       levelsEnd = symbolTable[1];
     }
     symbolTable[1] = levelsEnd + -4;
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TIntermediate__growAggregate
                           (*(unsigned char **)parseContext,*(unsigned char **)(yyvsp + -0x50),
                            *(unsigned char **)(yyvsp + 8),0);
     scratchR6 = *(char **)(yyvsp + -0x58);
     TIntermediate__setAggregateOperator
-              (*(unsigned char **)parseContext,(unsigned char *)yyvalNode,3,scratchR6);
+              (*(unsigned char **)parseContext,(unsigned char *)yyvalFrame.node,3,scratchR6);
     mangledNameStr = (**(code **)(**(int **)(yyvsp + -0x48) + 8))(*(int **)(yyvsp + -0x48));
     *(undefined1 *)(*(int *)(mangledNameStr + 4) + *(int *)(*(int *)(mangledNameStr + 4) + -0xc)) =
          **(undefined1 **)(picBase + -0x7cc4);
@@ -7492,7 +7494,7 @@ storeParseContext2:
     ctorAlloc18[0] = GetGlobalPoolAllocator();
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
               (&typeTmp1VtableOrStr1Alloc,typeNameData,(unsigned char *)ctorAlloc18);
-    aggregateNode = (int *)(**(code **)(*(uint *)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode = (int *)(**(code **)(*(uint *)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     (**(code **)(*aggregateNode + 0x68))(aggregateNode,&typeTmp1VtableOrStr1Alloc);
     refCountPtr = typeTmp1ArraySizeOrStr1Data + -4;
     destroyAlloc70[0] = typeTmp1VtableOrStr1Alloc;
@@ -7502,26 +7504,26 @@ storeParseContext2:
                 ((unsigned char *)(typeTmp1ArraySizeOrStr1Data + -0xc),destroyAlloc70);
     }
     functionPrototypeFunction = *(uint *)(yyvsp + -0x48);
-    aggregateNode = (int *)(**(code **)(*(uint *)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode = (int *)(**(code **)(*(uint *)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     (**(code **)(*aggregateNode + 0x34))(aggregateNode,functionPrototypeFunction + 0x1c);
-    aggregateNode3 = (**(code **)(*(uint *)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode3 = (**(code **)(*(uint *)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     *(undefined4 *)(aggregateNode3 + 0x60) = *(undefined4 *)((int)parseContext + 0x40);
-    aggregateNode3 = (**(code **)(*(uint *)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode3 = (**(code **)(*(uint *)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     *(undefined4 *)(aggregateNode3 + 100) = *(undefined4 *)((int)parseContext + 0x44);
-    aggregateNode2 = (unsigned char *)(**(code **)(*(uint *)yyvalNode + 0x1c))(yyvalNode);
+    aggregateNode2 = (unsigned char *)(**(code **)(*(uint *)yyvalFrame.node + 0x1c))(yyvalFrame.node);
     TIntermAggregate__addToPragmaTable(aggregateNode2,(unsigned char *)((int)parseContext + 0x48));
-    yyvalNodeReg = yyvalNode;
+    yyvalNodeReg = yyvalFrame.node;
     typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
     typeTmp7VtableReg = typeTmp7Vtable[0];
   }
 yynDefault:
   typeTmp7Vtable[0] = typeTmp7VtableReg;
   typeTmp3VtableOrPub3Array = typeTmp3VtableReg;
-  yyvalNode = yyvalNodeReg;
+  yyvalFrame.node = yyvalNodeReg;
   scratchR5 = (char *)0x2c;
   yyssp = yyssp + yylen * -2;
   yyvsp = yyvsp + yylen * -0x2c + 0x2c;
-  _memcpy(yyvsp,&yyval,0x2c);
+  _memcpy(yyvsp,&yyvalFrame,0x2c);
   scratchR10 = gl2_yyr1[yyn] * 2;
   yytableIndex = (int)*(short *)((char *)gl2_yypgoto + scratchR10) + (int)*(short *)yyssp;
   scratchR4 = r4Out17;
@@ -7597,13 +7599,13 @@ setLevelsBegin:
 setFunctionHeader:
   functionHeader = *(unsigned char **)(yyvsp + -0x1c);
   symbolTable = *(int **)((int)parseContext + 4);
-  yyval = *(uint *)yyvsp;
+  yyvalFrame.val = *(uint *)yyvsp;
   nextUniqueId = symbolTable[3];
   symbolTable[3] = (int)(nextUniqueId + 1U);
   *(unsigned char **)(functionHeader + 8) = (unsigned char *)(nextUniqueId + 1U);
   lastLevel2 = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
   typeTmp1ArraySizeOrStr1Data = (unsigned char *)0x0;
-  yyvalTypeOrFunction = functionHeader;
+  yyvalFrame.typeOrFunction = functionHeader;
   keyString = (unsigned char *)
             (**(code **)(*(unsigned char **)functionHeader + 8))
                       (functionHeader,staleR4Value,errorText,scratchR6,scratchR7,staleR8Value,symbolTable);
@@ -7656,15 +7658,15 @@ loopCheckTypeTmp1StructureCopy2:
   if ((uint)typeTmp1BitsOrPubQualifier >> 0x19 == 2) {
     scratchR5 = *(char **)(yyvsp + -0x50);
     scratchR6 = *(char **)(yyvsp + -0x2c);
-    yyvalNode = (unsigned char *)
+    yyvalFrame.node = (unsigned char *)
                 TParseContext__addConstStruct
                           (parseContext,*(unsigned char **)(yyvsp + 4),(unsigned char *)scratchR5,(int)scratchR6,
                            scratchR7,picBase2);
-    if (yyvalNode == (unsigned char *)0x0) goto loopCallTParseContext_recover2;
+    if (yyvalFrame.node == (unsigned char *)0x0) goto loopCallTParseContext_recover2;
     typeVtablePtr = *(undefined ***)(typeTmp1StructureCopy2 + 4);
-    (**(code **)(*(int *)yyvalNode + 0x34))
-              (yyvalNode,typeVtablePtr[loopIndex * 2],scratchR5,scratchR6,scratchR7,picBaseValue,typeVtablePtr);
-    newTypeMem = (unsigned char *)(**(code **)(*(uint *)yyvalNode + 0x3c))(yyvalNode);
+    (**(code **)(*(int *)yyvalFrame.node + 0x34))
+              (yyvalFrame.node,typeVtablePtr[loopIndex * 2],scratchR5,scratchR6,scratchR7,picBaseValue,typeVtablePtr);
+    newTypeMem = (unsigned char *)(**(code **)(*(uint *)yyvalFrame.node + 0x3c))(yyvalFrame.node);
     methodArg = (undefined *)0x2;
     nodeMethod = *(code **)(*(unsigned char **)newTypeMem + 0x28);
   }
@@ -7693,11 +7695,11 @@ loopCheckTypeTmp1StructureCopy2:
     typeVtablePtr = *(undefined ***)(typeTmp1StructureCopy2 + 4);
     methodArg = typeVtablePtr[loopIndex * 2];
     nodeMethod = *(code **)(*(unsigned char **)newTypeMem + 0x34);
-    yyvalNode = newTypeMem;
+    yyvalFrame.node = newTypeMem;
   }
 callNodeMethod:
   (*nodeMethod)(newTypeMem,methodArg,scratchR5,scratchR6,scratchR7,picBaseValue,typeVtablePtr);
-  yyvalNodeReg = yyvalNode;
+  yyvalNodeReg = yyvalFrame.node;
   typeTmp3VtableReg = typeTmp3VtableOrPub3Array;
   typeTmp7VtableReg = typeTmp7Vtable[0];
   goto yynDefault;

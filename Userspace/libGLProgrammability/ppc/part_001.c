@@ -2285,24 +2285,20 @@ int _IncreaseHashTableSize(atable)
   undefined4 success;
   int findHashLocResult;
   int atomString;
-  int oldTable [3];
-  int oldHashEntries;
-  int oldHashSize;
-  int oldAtomToString;
-  int oldNextFree;
+  int oldTable [14];   /* the 0x38-byte copy of the atom table (stock r1+0x40): [3] hash entries, [4] hash size, [10] atom->string, [12] next free (were separate locals) */
   
   _memcpy(oldTable,atable,0x38);
-  initAtomTableResult = _InitAtomTable(atable,oldHashSize * 2 + 1);
+  initAtomTableResult = _InitAtomTable(atable,oldTable[4] * 2 + 1);
   success = 0;
   if (initAtomTableResult != 0) {
     atom = *(int *)(atable + 0x30);
-    if (atom < oldNextFree) {
+    if (atom < oldTable[12]) {
       do {
-        atomString = oldTable[0] + *(int *)(atom * 4 + oldAtomToString);
+        atomString = oldTable[0] + *(int *)(atom * 4 + oldTable[10]);
         findHashLocResult = ((int (*)())_FindHashLoc)(oldTable,atomString);
-        _AddAtomFixed(atable,atomString,*(undefined4 *)(findHashLocResult * 8 + oldHashEntries + 4));
+        _AddAtomFixed(atable,atomString,*(undefined4 *)(findHashLocResult * 8 + oldTable[3] + 4));
         atom = atom + 1;
-      } while (atom < oldNextFree);
+      } while (atom < oldTable[12]);
     }
     _FreeAtomTable(oldTable);
     success = 1;
