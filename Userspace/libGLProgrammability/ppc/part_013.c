@@ -5093,8 +5093,12 @@ opcodeCase6:
             dimension = dimension - 1;
           } while (dimension != 0);
         }
-        sqrtValue = (double)-(srcC[0] * srcC[0] * (1.0 - operandComponent * operandComponent) - 1.0);
-        if (!(sqrtValue < 0.0)) {
+        /* #244: stock: fmuls dot*dot, fmuls srcC0*srcC0, fsub 1.0 - dot^2 (double), fnmsub (double fused), frsp, then a SINGLE compare against 0.0 */
+        { float dotSquared = operandComponent * operandComponent;
+          float srcC0Squared = srcC[0] * srcC[0];
+          double oneMinusDotSq = 1.0 - (double)dotSquared;
+          sqrtValue = (double)(float)GH_FMADD(-(double)srcC0Squared, oneMinusDotSq, 1.0); }
+        if (!((float)sqrtValue < 0.0f)) {
           operandComponent = srcC[0] * operandComponent;
           sqrtResult = _sqrt(sqrtValue);
           mathTemp = (double)srcC[0];

@@ -1471,16 +1471,22 @@ int _InterpreterNoiseGeneratorSmoothHermiteCurve(noise, fraction, curve)
 {
   double threeConst;
   double fractionD;
+  double twiceD;
   
   threeConst = DOUBLE_97c30a80;
+  /* #244: the stock computes 3 - (f + f) with fadd + fsub (no fused multiply-add); GH_NOFUSE keeps gcc from rewriting f + f into f * 2 fused with the subtract */
   fractionD = (double)*fraction;
-  *curve = (float)((double)(float)(fractionD * fractionD) * (DOUBLE_97c30a80 - (fractionD + fractionD)));
+  twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
+  *curve = (float)((double)(float)(fractionD * fractionD) * (DOUBLE_97c30a80 - twiceD));
   fractionD = (double)fraction[1];
-  curve[1] = (float)((double)(float)(fractionD * fractionD) * (threeConst - (fractionD + fractionD)));
+  twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
+  curve[1] = (float)((double)(float)(fractionD * fractionD) * (threeConst - twiceD));
   fractionD = (double)fraction[2];
-  curve[2] = (float)((double)(float)(fractionD * fractionD) * (threeConst - (fractionD + fractionD)));
+  twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
+  curve[2] = (float)((double)(float)(fractionD * fractionD) * (threeConst - twiceD));
   fractionD = (double)fraction[3];
-  curve[3] = (float)((double)(float)(fractionD * fractionD) * (threeConst - (fractionD + fractionD)));
+  twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
+  curve[3] = (float)((double)(float)(fractionD * fractionD) * (threeConst - twiceD));
   return;
 }
 
