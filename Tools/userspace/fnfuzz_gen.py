@@ -16,6 +16,7 @@ key, dis, dump, link, snm, rnm, out = sys.argv[1:8]
 # and adds a column per function: the indirect-call slots `param:off[:off...]` (each a code pointer the stock loads from `*(param+off)` or deeper and jumps to) that the harness
 # fills with recording stubs.
 CTX = bool(os.environ.get('FNFUZZ_CTX'))
+FORCE_CTX = set(x for x in os.environ.get('FNFUZZ_FORCE_CTX', '').split(',') if x)
 # FNFUZZ_RZ_STORED=1: a load from the red zone (`lwz r9,0xfff4(r1)`) is the function's own when an earlier instruction of the SAME function stored to that slot (`stfd f0,0xfff0(r1)`: the
 # float->int move of a leaf function; GLEngine has 715 of them), and only a load of a slot nothing stored is a fragment of a caller's frame
 RZ_STORED = bool(os.environ.get('FNFUZZ_RZ_STORED'))
@@ -346,7 +347,8 @@ for ent, (nm, rs) in sorted(fns.items()):
         bad = None
     if bad == 'redzone' and nm in FORCE_RZ: bad = None; badc = None if badc == 'redzone' else badc
     if CTX:
-        if not ((bad or ind_chains(ctxops)) and not badc and ent not in UNS):
+        if nm in FORCE_CTX: pass                      # FNFUZZ_FORCE_CTX=name,...: a hand-chosen function the generator would leave out as unsafe-import-reachable (the harness stubs its indirect slots; a real import it reaches is judged by reading)
+        elif not ((bad or ind_chains(ctxops)) and not badc and ent not in UNS):
             WHY.append((ent, nm, 'unsafe-import-reachable' if (badc or ent in UNS) else 'plain-candidate')); continue         # what the plain ledger cannot run (indirect calls, imports): unless it can reach an unsafe import, that is left for the live test
         bad = None
     first = seq[idx[ent]][1:] if ent in idx else ('', '')
