@@ -161,11 +161,19 @@ def main():
         end = syms[i + 1][0] if i + 1 < len(syms) else a + 4
         byname.setdefault(n, (a, end - a))
     rows = same = nosym = 0
+    # FMA_TRUE_EXTENT=1 (#244 dec 9): a ledger size can end before the stock function does (case tails Ghidra left outside the function body, e.g. glprog _EmulateOp
+    # refract case at 0x97c0ed80, reached through the jump table): count the stock up to the next ledger address instead
+    nextled = {}
+    if os.environ.get('FMA_TRUE_EXTENT') == '1':
+        la = sorted(int(l.split('\t')[0], 16) for l in open(led) if l.startswith('0x'))
+        nextled = {a: b for a, b in zip(la, la[1:])}
     for l in open(led):
         p = l.rstrip('\n').split('\t')
         if len(p) < 3 or not p[0].startswith('0x'):
             continue
         sa = int(p[0], 16); sz = int(p[1]); name = p[2]
+        if sa in nextled:
+            sz = max(sz, nextled[sa] - sa)
         sm = mix(S, sa, sz)
         if sm is None:
             continue
