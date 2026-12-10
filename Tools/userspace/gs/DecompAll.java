@@ -303,14 +303,17 @@ public class DecompAll extends GhidraScript {
             for (int c = 0; c < close[i]; c++) sb.append(')');
         }
         // safety net: every statement of the result must balance its parentheses/brackets, else the injection misplaced a closer: keep the decompiler's own text for this function
+        String ck = sb.toString().replaceAll("\\bs_[^\\s]*?_[0-9a-f]{8}\\b", "s_X");      // Ghidra's string-label names (`s_[_97c29860`, `s_(TR_97c2d7a0`) carry the string's brackets/parentheses: not syntax
         int db = 0; boolean ok = true; ArrayDeque<Boolean> stk = new ArrayDeque<>();      // paren stack: true = the paren of a `for (a; b; c)` header, whose ; are not statement ends
-        for (int i = 0; i < sb.length() && ok; i++) { char ch = sb.charAt(i);
-            if (ch == '(') { int e = i; while (e > 0 && sb.charAt(e - 1) == ' ') e--; stk.push(e >= 3 && sb.substring(e - 3, e).equals("for") && (e == 3 || !Character.isLetterOrDigit(sb.charAt(e - 4)) && sb.charAt(e - 4) != '_')); }
+        for (int i = 0; i < ck.length() && ok; i++) { char ch = ck.charAt(i);
+            // string and character literals hold brackets / semicolons / parentheses that are not syntax (shader text, `';'`, `'['`): skip their content
+            if (ch == '"' || ch == '\'') { int e = i + 1; while (e < ck.length() && ck.charAt(e) != ch) { if (ck.charAt(e) == '\\') e++; e++; } i = e; continue; }
+            if (ch == '(') { int e = i; while (e > 0 && ck.charAt(e - 1) == ' ') e--; stk.push(e >= 3 && ck.substring(e - 3, e).equals("for") && (e == 3 || !Character.isLetterOrDigit(ck.charAt(e - 4)) && ck.charAt(e - 4) != '_')); }
             else if (ch == ')') { if (stk.isEmpty()) ok = false; else stk.pop(); }
             else if (ch == '[') db++; else if (ch == ']') { db--; if (db < 0) ok = false; }
             else if (ch == ';') { if (db != 0 || !(stk.isEmpty() || (stk.size() == 1 && stk.peek()))) ok = false; }
             else if (ch == '{' || ch == '}') { if (db != 0 || !stk.isEmpty()) ok = false; }
-            if (!ok) { System.out.println("PARENFLOAT unbalanced near: " + sb.substring(Math.max(0, i - 260), Math.min(sb.length(), i + 40)).replace("\n", " | ")); } }
+            if (!ok) { System.out.println("PARENFLOAT unbalanced near: " + ck.substring(Math.max(0, i - 260), Math.min(ck.length(), i + 40)).replace("\n", " | ")); } }
         if (!ok) { System.out.println("PARENFLOAT unbalanced, function left as the decompiler printed it"); count[0] = 0; count[1] = 0; count[3] = 0; return null; }
         return sb.toString();
     }

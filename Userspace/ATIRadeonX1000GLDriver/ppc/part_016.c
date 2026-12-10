@@ -1930,7 +1930,7 @@ checkDirtyBitsWord8:
             *(undefined4 *)(((unsigned char *)0x000014b0) + (int)dirtyWord1) = *(undefined4 *)(dirtyWord3 + 0x24fc);
             lightDirX = *(float *)(engineState + loopIndex);
             lightDirLengthSq = *(float *)(lightDirPtr + 8) * *(float *)(lightDirPtr + 8) +
-                    lightDirX * lightDirX + *(float *)(lightDirPtr + 4) * *(float *)(lightDirPtr + 4);
+                    (lightDirX * lightDirX + *(float *)(lightDirPtr + 4) * *(float *)(lightDirPtr + 4));
             if (!(lightDirLengthSq <= 0.0)) {
               if (lightDirLengthSq == 1.0) {
                 *(float *)(scratchR6 + 4) = lightDirX;
@@ -2024,7 +2024,7 @@ checkDirtyBitsWord8:
               spotDirX = *(float *)(((unsigned char *)0x000014a0) + (int)(glContext + loopIndex2 + 4));
               spotDirLengthSq = *(float *)(((unsigned char *)0x000014a0) + (int)(glContext + loopIndex2 + 0xc));
               spotDirY = *(float *)(((unsigned char *)0x000014a0) + (int)(glContext + loopIndex2 + 8));
-              spotDirLengthSq = spotDirLengthSq * spotDirLengthSq + spotDirX * spotDirX + spotDirY * spotDirY;
+              spotDirLengthSq = spotDirLengthSq * spotDirLengthSq + (spotDirX * spotDirX + spotDirY * spotDirY);
               if (!(spotDirLengthSq <= 0.0)) {
                 if (spotDirLengthSq == 1.0) {
                   *(float *)(((unsigned char *)0x000014f0) + (int)(glContext + loopIndex2 + 4)) = spotDirX;
