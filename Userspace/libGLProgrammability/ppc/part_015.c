@@ -14,7 +14,7 @@ int _PPCRuntimeCompilerGetOffsetInRegister(compiler, registerIndex)
   int registerIndex;
 {
   int registerRecord;
-  int descriptorCopyFrame [9];   /* the 0x24-byte descriptor copy (stock r1+0x40); byte at +8+idx is read below (was descriptorCopyFrame[2] + a separate tail array) */
+  int descriptorCopyFrame [9] __attribute__((aligned(16)));   /* Apple gcc 4 16-byte-aligns a local array of 16+ bytes: the stock copy sits at r1+0x40, gcc 7 put it at r1+0x38 (an index past the 36 copied bytes then read different stack words) */   /* the 0x24-byte descriptor copy (stock r1+0x40); byte at +8+idx is read below (was descriptorCopyFrame[2] + a separate tail array) */
   
   registerRecord = registerIndex * 0x38 + compiler;
   _memcpy(descriptorCopyFrame,registerRecord + 8,0x24);
