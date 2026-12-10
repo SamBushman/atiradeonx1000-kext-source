@@ -122,3 +122,5 @@ extern vec16 vectorPermute(), vectorConditionalSelect();
    pointer held in a float-typed variable) */
 static inline unsigned int GH_F2U(float f) { union { float f; unsigned int u; } x; x.f = f; return x.u; }
 static inline float GH_U2F(unsigned int u) { union { unsigned int u; float f; } x; x.u = u; return x.f; }
+/* #243/#244: ONE single-precision fused multiply-add (the stock's `fmadds`): a*b+c rounded once. gcc 4.0.1 (the image compiler) has no inlined __builtin_fmaf (it emits a call to fmaf). */
+static inline float GH_FMADDS(float a, float b, float c) { float r; __asm__("fmadds %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }

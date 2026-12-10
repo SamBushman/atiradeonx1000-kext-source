@@ -650,10 +650,10 @@ setCoordS:
   sampleCoordR = texelCoordR;
   ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&sampleCoordS);
   loadTexelResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel1D)(sampler,linearTexelData,textureObject + linearRecordIndex,&sampleCoordS,&texelLr);
-  *texelOut = (float)(fracS * (double)texelHr + (double)(weightL * texelLr));
-  texelOut[3] = (float)(fracS * (double)texelHa + (double)(weightL * texelLa));
-  texelOut[1] = (float)(fracS * (double)texelHg + (double)(weightL * texelLg));
-  texelOut[2] = (float)(fracS * (double)texelHb + (double)(weightL * texelLb));
+  *texelOut = GH_FMADDS((float)fracS,texelHr,weightL * texelLr);   /* #244: stock fmuls + fmadds */
+  texelOut[3] = GH_FMADDS((float)fracS,texelHa,weightL * texelLa);   /* #244: stock fmuls + fmadds */
+  texelOut[1] = GH_FMADDS((float)fracS,texelHg,weightL * texelLg);   /* #244: stock fmuls + fmadds */
+  texelOut[2] = GH_FMADDS((float)fracS,texelHb,weightL * texelLb);   /* #244: stock fmuls + fmadds */
   return loadTexelResult;
 }
 
@@ -1762,7 +1762,7 @@ int _InterpreterNoiseGeneratorCalculate1D(noise, point, result)
     samplePoint[2] = 0.0;
     samplePoint[3] = 0.0;
     octaveNoise = (double)((double (*)())_InterpreterNoiseGeneratorInterpolatedNoise1D)(noise,samplePoint);
-    noiseSum = (float)(octaveNoise * (double)(float)amplitude + (double)noiseSum);
+    noiseSum = GH_FMADDS((float)octaveNoise,(float)amplitude,noiseSum);   /* #244: the stock single fmadds (one rounding) */
     loopIndex = nextOctave;
   } while (nextOctave < 8);
   result[3] = noiseSum;
@@ -1807,7 +1807,7 @@ int _InterpreterNoiseGeneratorCalculate2D(noise, point, result)
     samplePointZ = 0;
     samplePointW = 0;
     octaveNoise = (double)((double (*)())_InterpreterNoiseGeneratorInterpolatedNoise2D)(noise,&samplePointX);
-    noiseSum = (float)(octaveNoise * (double)(float)amplitude + (double)noiseSum);
+    noiseSum = GH_FMADDS((float)octaveNoise,(float)amplitude,noiseSum);   /* #244: the stock single fmadds (one rounding) */
     loopIndex = nextOctave;
   } while (nextOctave < 8);
   result[3] = noiseSum;
@@ -1854,7 +1854,7 @@ int _InterpreterNoiseGeneratorCalculate3D(noise, point, result)
     samplePointZ = point[2] * frequencyF;
     samplePointW = 0;
     octaveNoise = (double)((double (*)())_InterpreterNoiseGeneratorInterpolatedNoise3D)(noise,&samplePointX);
-    noiseSum = (float)(octaveNoise * (double)(float)amplitude + (double)noiseSum);
+    noiseSum = GH_FMADDS((float)octaveNoise,(float)amplitude,noiseSum);   /* #244: the stock single fmadds (one rounding) */
     loopIndex = nextOctave;
   } while (nextOctave < 8);
   result[3] = noiseSum;
