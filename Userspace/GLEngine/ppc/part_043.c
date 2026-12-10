@@ -2848,66 +2848,66 @@ int _LFSParserParseOperation(parser)
      (opcode, destination, destWriteMask, sources[0..8]); constantUseCount is the zeroed
      words at r1+0x190; word at r1+0x18c is padding. */
   struct {
-    uint opcode;
-    undefined1 destination [8];
-    uint destWriteMask;
-    int sources [15];
-    int stockPad18c;
-    int constantUseCount [8];
+    uint opcodeWord;
+    undefined1 destinationBytes [8];
+    uint destWriteMaskWord;
+    int sourcesArr [15];
+    int stockPad18cWord;
+    int constantUseCountArr [8];
   } op;
   
   constantRegCount = 0;
-  _memset(&op.opcode,0,0x44);
-  op.constantUseCount[0] = 0;
-  op.constantUseCount[1] = 0;
+  _memset(&op.opcodeWord,0,0x44);
+  op.constantUseCountArr[0] = 0;
+  op.constantUseCountArr[1] = 0;
   sourceCount = 0;
-  op.constantUseCount[2] = 0;
-  op.constantUseCount[3] = 0;
-  op.constantUseCount[4] = 0;
-  op.constantUseCount[5] = 0;
-  op.constantUseCount[6] = 0;
-  op.constantUseCount[7] = 0;
+  op.constantUseCountArr[2] = 0;
+  op.constantUseCountArr[3] = 0;
+  op.constantUseCountArr[4] = 0;
+  op.constantUseCountArr[5] = 0;
+  op.constantUseCountArr[6] = 0;
+  op.constantUseCountArr[7] = 0;
   statusOrCompareOrPart = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
   if (statusOrCompareOrPart == 0) {
     return 8;
   }
   statusOrCompareOrPart = _memcmp(tokenBuffer,"MOV",4);
   if (statusOrCompareOrPart == 0) {
-    op.opcode = 0;
+    op.opcodeWord = 0;
   }
   else {
     statusOrCompareOrPart = _memcmp(tokenBuffer,"ADD",4);
-    op.opcode = 0x100;
+    op.opcodeWord = 0x100;
     if (statusOrCompareOrPart != 0) {
       statusOrCompareOrPart = _memcmp(tokenBuffer,"MUL",4);
-      op.opcode = 0x200;
+      op.opcodeWord = 0x200;
       if (statusOrCompareOrPart != 0) {
         statusOrCompareOrPart = _memcmp(tokenBuffer,"SUB",4);
-        op.opcode = 0x300;
+        op.opcodeWord = 0x300;
         if (statusOrCompareOrPart != 0) {
           statusOrCompareOrPart = _memcmp(tokenBuffer,"DOT3",5);
-          op.opcode = 0x400;
+          op.opcodeWord = 0x400;
           if (statusOrCompareOrPart != 0) {
             statusOrCompareOrPart = _memcmp(tokenBuffer,"DOT4",5);
-            op.opcode = 0x500;
+            op.opcodeWord = 0x500;
             if (statusOrCompareOrPart != 0) {
               statusOrCompareOrPart = _memcmp(tokenBuffer,"MAD",4);
-              op.opcode = 0x600;
+              op.opcodeWord = 0x600;
               if (statusOrCompareOrPart != 0) {
                 statusOrCompareOrPart = _memcmp(tokenBuffer,"LERP",5);
-                op.opcode = 0x700;
+                op.opcodeWord = 0x700;
                 if (statusOrCompareOrPart != 0) {
                   statusOrCompareOrPart = _memcmp(tokenBuffer,"CND",4);
-                  op.opcode = 0x800;
+                  op.opcodeWord = 0x800;
                   if (statusOrCompareOrPart != 0) {
                     statusOrCompareOrPart = _memcmp(tokenBuffer,"CND0",5);
-                    op.opcode = 0x900;
+                    op.opcodeWord = 0x900;
                     if (statusOrCompareOrPart != 0) {
                       statusOrCompareOrPart = _memcmp(tokenBuffer,"DOT2ADD",8);
                       if (statusOrCompareOrPart != 0) {
                         return 3;
                       }
-                      op.opcode = 0xa00;
+                      op.opcodeWord = 0xa00;
                     }
                   }
                 }
@@ -2918,22 +2918,22 @@ int _LFSParserParseOperation(parser)
       }
     }
   }
-  if (op.opcode == 0) {
+  if (op.opcodeWord == 0) {
     sourceCount = 1;
   }
-  else if (op.opcode < 0x501) {
+  else if (op.opcodeWord < 0x501) {
     sourceCount = 2;
   }
-  else if (op.opcode < 0xa01) {
+  else if (op.opcodeWord < 0xa01) {
     sourceCount = 3;
   }
-  statusOrCompareOrPart = ((int (*)())_LFSParserParseDestination)(parser,op.destination);
+  statusOrCompareOrPart = ((int (*)())_LFSParserParseDestination)(parser,op.destinationBytes);
   if (statusOrCompareOrPart != 0) {
     return statusOrCompareOrPart;
   }
   sourceIndex = 0;
   if (sourceCount != 0) {
-    sourceCursor = op.sources;
+    sourceCursor = op.sourcesArr;
     do {
       statusOrCompareOrPart = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
       if (statusOrCompareOrPart == 0) {
@@ -2943,23 +2943,23 @@ int _LFSParserParseOperation(parser)
         return 10;
       }
       statusOrCompareOrPart = ((int (*)())_LFSParserParseSourceVar)(parser,sourceCursor);
-      if (op.sources[sourceIndex * 4] == 2) {
-        if (op.constantUseCount[op.sources[sourceIndex * 4 + 1]] == 0) {
+      if (op.sourcesArr[sourceIndex * 4] == 2) {
+        if (op.constantUseCountArr[op.sourcesArr[sourceIndex * 4 + 1]] == 0) {
           constantRegCount = constantRegCount + 1;
         }
-        op.constantUseCount[op.sources[sourceIndex * 4 + 1]] = op.constantUseCount[op.sources[sourceIndex * 4 + 1]] + 1;
+        op.constantUseCountArr[op.sourcesArr[sourceIndex * 4 + 1]] = op.constantUseCountArr[op.sourcesArr[sourceIndex * 4 + 1]] + 1;
       }
-      if ((*(char *)(parser + 0x19) != '\x03') && (op.sources[sourceIndex * 4] == 4)) {
+      if ((*(char *)(parser + 0x19) != '\x03') && (op.sourcesArr[sourceIndex * 4] == 4)) {
         return 0x14;
       }
-      if ((op.sources[sourceIndex * 4] == 4) && (op.sources[sourceIndex * 4 + 1] == 1)) {
-        if ((op.destWriteMask & 0x80000) == 0) {
-          if (op.sources[sourceIndex * 4 + 2] == 0x4000) {
+      if ((op.sourcesArr[sourceIndex * 4] == 4) && (op.sourcesArr[sourceIndex * 4 + 1] == 1)) {
+        if ((op.destWriteMaskWord & 0x80000) == 0) {
+          if (op.sourcesArr[sourceIndex * 4 + 2] == 0x4000) {
             return 0x1c;
           }
         }
         else {
-          swizzle = op.sources[sourceIndex * 4 + 2];
+          swizzle = op.sourcesArr[sourceIndex * 4 + 2];
           if (((swizzle != 0x1000) && (swizzle != 0x2000)) && (swizzle != 0x3000)) {
             return 0x1c;
           }
@@ -2980,7 +2980,7 @@ int _LFSParserParseOperation(parser)
   pendingMask = *(uint *)(passIndex * 0x10 + parser + 0x1c);
   if (pendingMask != 0) {
     if (((((pendingMask & 0x10000) != 0) || ((pendingMask & 0x20000) != 0)) || ((pendingMask & 0x40000) != 0)) &&
-       (((*(uint *)(passIndex * 0x10 + parser + 0x1c) & 0x80000) == 0 && (op.destWriteMask == 0x80000)))) {
+       (((*(uint *)(passIndex * 0x10 + parser + 0x1c) & 0x80000) == 0 && (op.destWriteMaskWord == 0x80000)))) {
       alphaPairsWithRgb = true;
     }
     statusOrCompareOrPart = passIndex * 0x10 + parser;
@@ -2989,7 +2989,7 @@ int _LFSParserParseOperation(parser)
     passIndex = (uint)*(byte *)(parser + 0x19);
     if (alphaPairsWithRgb) goto checkOperationPassLimit;
   }
-  if (((op.destWriteMask & 0x70000) == 0) || ((op.destWriteMask & 0x80000) != 0)) {
+  if (((op.destWriteMaskWord & 0x70000) == 0) || ((op.destWriteMaskWord & 0x80000) != 0)) {
     statusOrCompareOrPart = passIndex * 0x10 + parser;
     *(int *)(statusOrCompareOrPart + 0x20) = *(int *)(statusOrCompareOrPart + 0x20) + 1;
   }
@@ -2998,20 +2998,20 @@ int _LFSParserParseOperation(parser)
     if (7 < *(uint *)(statusOrCompareOrPart + 0x20)) {
       return 0x16;
     }
-    *(uint *)(statusOrCompareOrPart + 0x1c) = op.destWriteMask;
+    *(uint *)(statusOrCompareOrPart + 0x1c) = op.destWriteMaskWord;
   }
   passIndex = (uint)*(byte *)(parser + 0x19);
 checkOperationPassLimit:
   statusOrCompareOrPart = 0x16;
   if (*(uint *)(passIndex * 0x10 + parser + 0x20) < 9) {
     if (passIndex == 2) {
-      _LFSStreamAddPreliminaryPassOperation(*(undefined4 *)(parser + 0x14),&op.opcode);
+      _LFSStreamAddPreliminaryPassOperation(*(undefined4 *)(parser + 0x14),&op.opcodeWord);
     }
     else {
       if (passIndex != 3) {
         return 0xc;
       }
-      _LFSStreamAddOutputPassOperation(*(undefined4 *)(parser + 0x14),&op.opcode);
+      _LFSStreamAddOutputPassOperation(*(undefined4 *)(parser + 0x14),&op.opcodeWord);
     }
     statusOrCompareOrPart = 0;
   }

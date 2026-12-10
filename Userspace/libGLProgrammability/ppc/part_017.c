@@ -10753,7 +10753,7 @@ int _InlineFunctionsBranch(stream)
   int opChunk;
   bool noOps;
   int callPredecessor;
-  uint opHeader [14];   /* the 0x38-byte op copy (stock r1+0x40): [0] header word, [1] flags word (were separate opHeader + opFlags locals) */
+  uint opHeaderFrame [14];   /* the 0x38-byte op copy (stock r1+0x40): [0] header word, [1] flags word (were separate opHeaderFrame + opFlags locals) */
   int funcInfos [6];
   
   opList = *(int **)(stream + 0x20);
@@ -10811,20 +10811,20 @@ int _InlineFunctionsBranch(stream)
           copyingCallee = true;
           insertedChunk = callPredecessor;
           do {
-            _memcpy(opHeader,calleeChunk + 0xc,0x38);
-            if (((opHeader[0] >> 0x12 & 0xff) == 0x4d) &&
-               ((opHeader[0] & 0x3ffff) != *(uint *)(calleeRecordOffset + funcInfos[0] + 4))) {
-              opHeader[1] = returnWord0 & 0x3ffff | opHeader[1] & 0xfffc0000;
-              opHeader[0] = opHeader[0] & 0xfc03ffff | 0x12c0000;
+            _memcpy(opHeaderFrame,calleeChunk + 0xc,0x38);
+            if (((opHeaderFrame[0] >> 0x12 & 0xff) == 0x4d) &&
+               ((opHeaderFrame[0] & 0x3ffff) != *(uint *)(calleeRecordOffset + funcInfos[0] + 4))) {
+              opHeaderFrame[1] = returnWord0 & 0x3ffff | opHeaderFrame[1] & 0xfffc0000;
+              opHeaderFrame[0] = opHeaderFrame[0] & 0xfc03ffff | 0x12c0000;
             }
-            else if ((opHeader[0] >> 0x12 & 0xff) == 0x4d) {
-              opHeader[0] = opHeader[0] & 0xfc03ffff | 0x1b80000;
+            else if ((opHeaderFrame[0] >> 0x12 & 0xff) == 0x4d) {
+              opHeaderFrame[0] = opHeaderFrame[0] & 0xfc03ffff | 0x1b80000;
             }
             keepIndexFlag = 0;
             if ((callOpIndex == 0) && (inlinedStartIndex == 0xffffffff)) {
               keepIndexFlag = 1;
             }
-            insertedChunk = _PPStreamInsertOperationAfterChunk(stream,opHeader,calleeChunk + 0x44,keepIndexFlag,insertedChunk);
+            insertedChunk = _PPStreamInsertOperationAfterChunk(stream,opHeaderFrame,calleeChunk + 0x44,keepIndexFlag,insertedChunk);
             insertedWord1 = *(uint *)(insertedChunk + 0x10);
             if ((insertedWord1 & 0x3ffff) != 0) {
               opsScanned = 0;

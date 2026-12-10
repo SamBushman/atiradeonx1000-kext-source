@@ -14,11 +14,11 @@ int _PPCRuntimeCompilerGetOffsetInRegister(compiler, registerIndex)
   int registerIndex;
 {
   int registerRecord;
-  int descriptorCopy [9];   /* the 0x24-byte descriptor copy (stock r1+0x40); byte at +8+idx is read below (was descriptorCopy[2] + a separate tail array) */
+  int descriptorCopyFrame [9];   /* the 0x24-byte descriptor copy (stock r1+0x40); byte at +8+idx is read below (was descriptorCopyFrame[2] + a separate tail array) */
   
   registerRecord = registerIndex * 0x38 + compiler;
-  _memcpy(descriptorCopy,registerRecord + 8,0x24);
-  return *(undefined4 *)(descriptorCopy[0] + (uint)*((byte *)descriptorCopy + 8 + *(int *)(registerRecord + 4)) * 4);
+  _memcpy(descriptorCopyFrame,registerRecord + 8,0x24);
+  return *(undefined4 *)(descriptorCopyFrame[0] + (uint)*((byte *)descriptorCopyFrame + 8 + *(int *)(registerRecord + 4)) * 4);
 }
 
 /* _PPCRuntimeCompilerBuildTransferSwizzle @ 0x97bda0d4 (104 bytes) */
