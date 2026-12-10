@@ -8412,7 +8412,7 @@ reportUnknownAlphaOp:
       ((int (*)())psnReportError)(0," \n",neutralLineArg0,argR6,neutralRecordCountArg,argR8,argR9,argR10);
     }
     ((int (*)())psnReportError)(0," RS Instructions:\n \n",neutralLineArg0,argR6,neutralRecordCountArg,argR8,argR9,argR10);
-    if ((pixelShader[0x12] == 1) && (recordCount2 != 0)) {
+    if ((pixelShader[0x12] == 1) && (0 < (int)recordCount2)) {
       rsScanRecord2 = pixelShader + 0x24;
       rsRecordNumber2 = 1;
       rsNextRecord2 = rsScanRecord2;
@@ -8474,7 +8474,7 @@ checkRsRecord2:
         rsScanRecord2 = rsScanRecord2 + 0x12;
         rsNextRecord2 = rsNextRecordCopy2 + 0x12;
         rsRecord2 = rsNextRecordCopy2;
-      } while ((uint)rsRecordNumber2 <= recordCount2);
+      } while (rsRecordNumber2 <= (int)recordCount2);
     }
     else {
       rsRecordNumber2 = 1;
@@ -8482,7 +8482,7 @@ checkRsRecord2:
     blankLineFormatOffset = 0x1a1848;
     ((int (*)())psnReportError)(0," \n US Program:\n",neutralLineArg0,argR6,neutralRecordCountArg,argR8,argR9,argR10);
     ((int (*)())psnReportError)(0,blankLineFormatOffset + 0x5b00,neutralLineArg0,argR6,neutralRecordCountArg,argR8,argR9,argR10);
-    if ((uint)rsRecordNumber2 <= recordCount2) {
+    if (rsRecordNumber2 <= (int)recordCount2) {
       texFlagsByte = 0;
       instructionRecord2 = pixelShader + rsRecordNumber2 * 0x12;
       instructionNumber = 0;
@@ -9573,7 +9573,7 @@ reportUnknownAlphaOpSecond:
         instructionRecord2 = instructionRecord2 + 0x12;
         instructionNumber = instructionNumber + 1;
         neutralRecordCountArg = recordCount2;
-      } while ((uint)rsRecordNumber2 <= recordCount2);
+      } while (rsRecordNumber2 <= (int)recordCount2);
     }
     ((int (*)())psnReportError)(0,blankLineFormatOffset + 0x5b00,neutralLineArg0,argR6,neutralRecordCountArg,argR8,argR9,argR10);
     ((int (*)())psnReportError)(0,"======== End r520 neutral format pixel shader =============\n",neutralLineArg0,argR6,
