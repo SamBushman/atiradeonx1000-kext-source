@@ -1,0 +1,3 @@
+READ_SET trial 19 segment 48: only stock reads (1342570824, 2)
+verdicts {'TIMEOUT': 25, 'REORDERED': 57, 'IDENTICAL': 97, 'READ_SET': 21}
+{'trials_with_vsprintf': 200, 'wide(>6 words) calls': 119, 'trials_with_wide': 21}

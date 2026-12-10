@@ -1,0 +1,28 @@
+=== image 319A
+fmt0 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt0 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt1 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt1 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt2 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt2 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt3 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt3 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt4 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt4 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt5 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt5 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+RESULT: 0/12 not IDENTICAL
+=== image 319B
+fmt0 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt0 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt1 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt1 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt2 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt2 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt3 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt3 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt4 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt4 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+fmt5 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt5 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+RESULT: 0/12 not IDENTICAL

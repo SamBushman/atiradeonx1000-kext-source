@@ -1,0 +1,3 @@
+verdicts {'TIMEOUT': 25, 'REORDERED': 42, 'IDENTICAL': 97, 'EFFECTS': 15, 'READ_SET': 21}
+{'trials_with_vsprintf': 200, 'wide(>6 words) calls': 119, 'trials_with_wide': 21}
+first EFFECTS trial 9: calls differ at #71: stock ('C', 'vsprintf', (0x7f0fdbcc~('OWNFRAME',), 0x101a7b24~('STR', b'+++ R300PSN_INST_HEADER : %08x %08x %02x %02x %04x %04x %04x %04x %04x %04x %04x\n'), ('VA', 1342490224, 1342565476, 139, 148, 20480, 60748, 20487, 7508, 0, 22, 63588)~('VA', 1342490224, 1342565476, 139, 148

@@ -8311,7 +8311,10 @@ reportUnknownAlphaOp:
           argR10 = (byte *)(uint)*(ushort *)((int)pixelShader + 0x16);
           ((int (*)())psnReportError)(0,
                        "+++ R300PSN_INST_HEADER : %08x %08x %02x %02x %04x %04x %04x %04x %04x %04x %04x\n"
-                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10);
+                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10,
+                       (uint)*(ushort *)((int)pixelShader + 0x18),(uint)*(ushort *)((int)pixelShader + 0x1a),
+                       (uint)*(ushort *)((int)pixelShader + 0x1c),(uint)*(ushort *)((int)pixelShader + 0x1e),
+                       (uint)*(ushort *)((int)pixelShader + 0x22));   /* #319: the five stack arguments (stock 0xd4bd4..0xd4be4) */
           break;
         case 1:
           psnLineArg0 = (uint)*(ushort *)(pixelShader + 1);
@@ -8322,7 +8325,8 @@ reportUnknownAlphaOp:
           argR10 = (byte *)(uint)*(byte *)((int)pixelShader + 0xb);
           ((int (*)())psnReportError)(0,
                        "+++ R300PSN_INST_RS     : %04x %04x %02x %02x %02x %02x %02x %02x %02x %02x\n"
-                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10);
+                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10,
+                       (uint)*(byte *)((int)pixelShader + 0xc),(uint)*(byte *)((int)pixelShader + 0xd),(uint)*(byte *)((int)pixelShader + 0xe),(uint)*(byte *)((int)pixelShader + 0xf));   /* #319: stack arguments (stock 0xd4c24..0xd4c30) */
           break;
         case 2:
           psnLineArg0 = (uint)*(ushort *)(pixelShader + 3);
@@ -8340,16 +8344,19 @@ reportUnknownAlphaOp:
           ((int (*)())psnReportError)(0,"+++ RGB_ADDR            : %04x %04x %04x %04x %02x %02x %02x\n",
                        (uint)*(ushort *)(pixelShader + 3),(uint)*(ushort *)((int)pixelShader + 0xe),
                        (uint)*(ushort *)(pixelShader + 4),(uint)*(ushort *)((int)pixelShader + 0x12),
-                       (uint)*(byte *)(pixelShader + 5),(uint)*(byte *)((int)pixelShader + 0x15));
+                       (uint)*(byte *)(pixelShader + 5),(uint)*(byte *)((int)pixelShader + 0x15),
+                       (uint)*(byte *)((int)pixelShader + 0x16));   /* #319: 7th word (stock 0xd4ca0) */
           ((int (*)())psnReportError)(0,"+++ ALPHA_ADDR          : %04x %04x %04x %04x %02x %02x %02x %02x\n",
                        (uint)*(ushort *)(pixelShader + 6),(uint)*(ushort *)((int)pixelShader + 0x1a),
                        (uint)*(ushort *)(pixelShader + 7),(uint)*(ushort *)((int)pixelShader + 0x1e),
-                       (uint)*(byte *)(pixelShader + 8),(uint)*(byte *)((int)pixelShader + 0x21));
+                       (uint)*(byte *)(pixelShader + 8),(uint)*(byte *)((int)pixelShader + 0x21),
+                       (uint)*(byte *)((int)pixelShader + 0x22),(uint)*(byte *)((int)pixelShader + 0x23));   /* #319: stack arguments (stock 0xd4cd4..0xd4cd8) */
           ((int (*)())psnReportError)(0,
                        "+++ RGB_INST            : %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n"
                        ,(uint)*(byte *)((int)pixelShader + 0x2a),(uint)*(byte *)((int)pixelShader + 0x2d),
                        (uint)*(byte *)((int)pixelShader + 0x2b),(uint)*(byte *)((int)pixelShader + 0x2e),
-                       (uint)*(byte *)(pixelShader + 0xb),(uint)*(byte *)((int)pixelShader + 0x2f));
+                       (uint)*(byte *)(pixelShader + 0xb),(uint)*(byte *)((int)pixelShader + 0x2f),
+                       (uint)*(byte *)((int)pixelShader + 0x30),(uint)*(byte *)((int)pixelShader + 0x31),(uint)*(byte *)((int)pixelShader + 0x32),(uint)*(byte *)((int)pixelShader + 0x33),(uint)*(byte *)((int)pixelShader + 0x34));   /* #319: stack arguments (stock 0xd4d18..0xd4d28) */
           psnLineArg0 = (uint)*(byte *)((int)pixelShader + 0x39);
           psnLineArg1 = (uint *)(uint)*(byte *)(pixelShader + 0xf);
           argR7 = (uint)*(byte *)((int)pixelShader + 0x3a);
@@ -8358,7 +8365,8 @@ reportUnknownAlphaOp:
           argR10 = (byte *)(uint)*(byte *)((int)pixelShader + 0x3e);
           ((int (*)())psnReportError)(0,
                        "+++ ALPHA_INST          : %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n"
-                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10);
+                       ,psnLineArg0,psnLineArg1,argR7,argR8,argR9,argR10,
+                       (uint)*(byte *)((int)pixelShader + 0x3f),(uint)*(byte *)((int)pixelShader + 0x40),(uint)*(byte *)((int)pixelShader + 0x41),(uint)*(byte *)((int)pixelShader + 0x42));   /* #319: stack arguments (stock 0xd4d64..0xd4d70) */
         }
       }
       psnRecordIndex = psnRecordIndex + 1;

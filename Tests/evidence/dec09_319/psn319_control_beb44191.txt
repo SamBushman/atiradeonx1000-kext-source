@@ -1,0 +1,13 @@
+fmt0 fillA: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 1342197760, 1342197776, 200869, 1342197792, 1342197808, 1342197824, 13
+fmt0 fillB: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 1342197760, 1342197776, 200869, 1342197792, 1342197808, 1342197824, 13
+fmt1 fillA: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 1342197760, 1342197776, 200869, 1342197792, 332051, 1342197808, 463233
+fmt1 fillB: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 1342197760, 1342197776, 200869, 1342197792, 332051, 1342197808, 463233
+fmt2 fillA: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233, 528824, 594415,
+fmt2 fillB: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233, 528824, 594415,
+fmt3 fillA: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233)~('VA', 69687, 1
+fmt3 fillB: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233)~('VA', 69687, 1
+fmt4 fillA: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233, 528824, 594415,
+fmt4 fillB: EFFECTS  (RET/RET, 6/6 events)  calls differ at #1: stock ('C', 'vsprintf', (0x7f0fdedc~('OWNFRAME',), 1342193664, ('VA', 69687, 135278, 200869, 266460, 332051, 397642, 463233, 528824, 594415,
+fmt5 fillA: IDENTICAL  (RET/RET, 6/6 events)  
+fmt5 fillB: IDENTICAL  (RET/RET, 6/6 events)  
+RESULT: 10/12 not IDENTICAL

@@ -1,0 +1,108 @@
+file	line	func	arraywords	offset	avail_bytes	callee/context
+ATIRadeonX1000GA/ppc/part_001.c	618	__WaitComplete	8	4	28	return _io_connect_method_scalarI_structureI(*(undefined4 *)(accel + 0xc),7,&(*(unsigned int *)((unsigned char
+ATIRadeonX1000GLDriver/ppc/part_018.c	4370	scDisassembleIL	8	12	20	return ((int (*)())scDisassembleILImpl)(sinkArg,tokenStart,tokenCount,&(*(unsigned int *)((unsigned char *)ghi
+ATIRadeonX1000GLDriver/ppc/part_018.c	4387	scDumpSrcShader	8	8	24	return ((int (*)())scDumpSrcShaderImpl)(sinkContext,shaderState,&(*(unsigned int *)((unsigned char *)ghidra_ho
+ATIRadeonX1000GLDriver/ppc/part_018.c	4403	scDumpShader	8	16	16	return ((int (*)())scDumpShaderImpl)(sinkArg,shaderState,optionsArg,argR6,&(*(unsigned int *)((unsigned char *
+ATIRadeonX1000GLDriver/ppc/part_018.c	4419	scDumpShaderToString	8	8	24	return ((int (*)())scDumpShaderToStringImpl)(sinkArg,shaderState,&(*(unsigned int *)((unsigned char *)ghidra_h
+ATIRadeonX1000GLDriver/ppc/part_018.c	4491	scLogToSink	8	12	20	return (*(code *)*sinkRecord)(sinkContext,"",argR5,&(*(unsigned int *)((unsigned char *)ghidra_home + 12)),arg
+ATIRadeonX1000GLDriver/ppc/part_018.c	5023	scDisasmPrintf	8	8	24	printf_LDBLStub_1a34d4(lineBuffer,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),fmtArg2,fmtArg
+ATIRadeonX1000GLDriver/ppc/part_018.c	5033	scDisasmPrintf	8	8	24	(*(undefined4 *)(disasmCtx + 0xc),"",lineBuffer,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)));
+ATIRadeonX1000GLDriver/ppc/part_018.c	6467	psnReportError	8	8	24	printf_LDBLStub_1a34d4(lineBuffer,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),fmtArg2,fmtArg
+ATIRadeonX1000GLDriver/ppc/part_018.c	6468	psnReportError	8	8	24	(*(code *)*psnSinkCallbacks_001fa61c)(psnSinkContext_001fa618,"",lineBuffer,&(*(unsigned int *)((unsigned char
+ATIRadeonX1000GLDriver/ppc/part_019.c	2995	ildisAppendf	8	8	24	printf_LDBLStub_1a3428(formattedTextBuffer,0x200,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 8))
+ATIRadeonX1000GLDriver/ppc/part_019.c	3053	ildisAppendIndentedf	8	12	20	printf_LDBLStub_1a3428(lineBuffer,0x200,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 12)),fmtArgR
+ATIRadeonX1000GLDriver/ppc/part_024.c	4239	SelectWord__compose	8	4	28	*(undefined1 *)outSelect = *(undefined1 *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 4)) + (uint
+ATIRadeonX1000GLDriver/ppc/part_024.c	4243	SelectWord__compose	8	4	28	*(undefined1 *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 4)) + (uint)(*(byte *)((unsigned char 
+ATIRadeonX1000GLDriver/ppc/part_024.c	4247	SelectWord__compose	8	4	28	*(undefined1 *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 4)) + (uint)(*(byte *)((unsigned char 
+ATIRadeonX1000GLDriver/ppc/part_024.c	4252	SelectWord__compose	8	4	28	*(undefined1 *)((int)outSelect + 3) = *(undefined1 *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 
+ATIRadeonX1000GLDriver/ppc/part_024.c	4269	SelectWord__isSplat	8	0	32	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_024.c	4296	SelectWord__firstUsedComponent	8	0	32	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_024.c	4299	SelectWord__firstUsedComponent	8	0	32	return (uint)*(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 0)) + loopCounter);
+ATIRadeonX1000GLDriver/ppc/part_025.c	61	laneBytes__mapTwoThreeToOne	8	4	28	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	86	laneBytes__mergeOneAndTwo	8	4	28	laneStart = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	130	SelectWord__markLanesWhereSecondIsOne	8	4	28	laneACursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	131	SelectWord__markLanesWhereSecondIsOne	8	8	24	laneBCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_025.c	158	SelectWord__mergeWrittenLanes	8	4	28	stateCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	159	SelectWord__mergeWrittenLanes	8	8	24	writtenCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_025.c	186	SelectWord__fillUnusedLanes	8	4	28	laneACursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	187	SelectWord__fillUnusedLanes	8	8	24	laneBCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_025.c	215	SelectWord__markEqualLanes	8	4	28	laneACursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	216	SelectWord__markEqualLanes	8	8	24	laneBCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_025.c	243	laneBytes__commonSelect	8	0	32	laneCursor = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_025.c	269	SelectWord__firstWrittenComponent	8	0	32	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_025.c	293	SelectWord__firstUnwrittenComponent	8	0	32	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_025.c	487	SelectWord__fillUnusedWithFirstUsed	8	4	28	fillCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	497	SelectWord__fillUnusedWithFirstUsed	8	4	28	*fillCursor = *(char *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 4)) + loopCounter);
+ATIRadeonX1000GLDriver/ppc/part_025.c	617	WriteMask__fromUsedComponents	8	4	28	laneCursor = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	638	WriteMask__fromUsedLanes	8	4	28	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	664	LaneBytes__buildSelectWordOfZeroLanes	8	4	28	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	689	laneBytes__clearSetLanes	8	4	28	laneCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_025.c	1089	IRInst__computeSourceLaneMask	8	16	16	destMaskCursor = &(*(unsigned int *)((unsigned char *)ghidra_home + 16));
+ATIRadeonX1000GLDriver/ppc/part_026.c	467	IRInst__sourceMatchesConstant	8	8	24	skipMaskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_026.c	515	IRInst__getUniformSourceConstant	8	8	24	laneMaskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_026.c	953	Program__findOrCreateConstInst	8	8	24	selectByteCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_026.c	1161	IRInst__setConstantOperand	8	12	20	candidateOperand = &(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+ATIRadeonX1000GLDriver/ppc/part_026.c	2360	IRInst__applyDescriptorSelects	8	8	24	overrideCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_026.c	2376	IRInst__applyDescriptorSelects	8	8	24	overrideCursor2 = (undefined1 *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_027.c	476	IRInst__allSelectsAreHwConstants	8	8	24	selectPtr = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_027.c	485	IRInst__allSelectsAreHwConstants	8	12	20	} while (selectPtr != &(*(unsigned int *)((unsigned char *)ghidra_home + 12)));
+ATIRadeonX1000GLDriver/ppc/part_037.c	2907	ExportValue__vslot10	8	4	28	maskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_037.c	3432	Interpolator__vslot10	8	4	28	maskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_038.c	792	VRegPool__find	8	4	28	((int (*)())VRegPool__canonicalizeKey)(cache,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)),&(*(unsign
+ATIRadeonX1000GLDriver/ppc/part_038.c	792	VRegPool__find	8	8	24	((int (*)())VRegPool__canonicalizeKey)(cache,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)),&(*(unsign
+ATIRadeonX1000GLDriver/ppc/part_038.c	812	VRegPool__create	8	4	28	((int (*)())VRegPool__canonicalizeKey)(cache,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)),&(*(unsign
+ATIRadeonX1000GLDriver/ppc/part_038.c	812	VRegPool__create	8	8	24	((int (*)())VRegPool__canonicalizeKey)(cache,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)),&(*(unsign
+ATIRadeonX1000GLDriver/ppc/part_039.c	207	KhanPs__vslot58_matchImmediateConstantCode	8	12	20	laneByteCursor = &(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+ATIRadeonX1000GLDriver/ppc/part_039.c	507	KhanPs__vslot9_createCompareInst	8	24	8	Program__applySourceTokenToOperand(program,&(*(unsigned int *)((unsigned char *)ghidra_home + 24)),**(undefine
+ATIRadeonX1000GLDriver/ppc/part_039.c	508	KhanPs__vslot9_createCompareInst	8	24	8	Program__applySourceTokenToOperand(program,&(*(unsigned int *)((unsigned char *)ghidra_home + 24)),*(undefined
+ATIRadeonX1000GLDriver/ppc/part_039.c	1153	KhanVs__vslot58_matchImmediateConstantCode	8	12	20	laneByteBase = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+ATIRadeonX1000GLDriver/ppc/part_039.c	1587	KhanVs__vslot9_createCompareInst	8	24	8	Program__applySourceTokenToOperand(program,&(*(unsigned int *)((unsigned char *)ghidra_home + 24)),**(undefine
+ATIRadeonX1000GLDriver/ppc/part_039.c	1594	KhanVs__vslot9_createCompareInst	8	24	8	Program__applySourceTokenToOperand(program,&(*(unsigned int *)((unsigned char *)ghidra_home + 24)),*(undefined
+ATIRadeonX1000GLDriver/ppc/part_042.c	5076	PostPack__buildLaneMap	8	12	20	laneMapBase = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+ATIRadeonX1000GLDriver/ppc/part_042.c	7008	PostPack__remapRootUsers_0014375c	8	8	24	((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 8)) + (uint)*(byte *)((int)&laneSelectBytes + loopInd
+ATIRadeonX1000GLDriver/ppc/part_042.c	7091	PostPack__remapRootUsers_0014375c	8	8	24	remapBytePtr = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_042.c	8944	SelectWord__writtenLanesCoverRead	8	4	28	selectBBytePtr = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_042.c	8945	SelectWord__writtenLanesCoverRead	8	0	32	selectABytePtr = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 0));
+ATIRadeonX1000GLDriver/ppc/part_044.c	6289	Inst__tryCollapseSimilar	8	0	32	callResult = ((int (*)())Inst__collapseWithChainedSource)(&(*(unsigned int *)((unsigned char *)ghidra_home + 0
+ATIRadeonX1000GLDriver/ppc/part_044.c	7261	Scheduler__findFreeHwRegister	8	4	28	requestedMaskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_044.c	7303	Scheduler__findFreeHwRegister	8	4	28	requestedMaskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 4));
+ATIRadeonX1000GLDriver/ppc/part_044.c	7951	Scheduler__addDataDependencyEdge	8	20	12	maskByte = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 20));
+ATIRadeonX1000GLDriver/ppc/part_044.c	9410	Scheduler__findFreeTempRegister	8	8	24	requestedMaskCursor = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_047.c	1533	ValueKey__findLaneWithSameValue	8	8	24	loopPtr2 = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_047.c	1548	ValueKey__findLaneWithSameValue	8	12	20	} while (loopPtr2 != &(*(unsigned int *)((unsigned char *)ghidra_home + 12)));
+ATIRadeonX1000GLDriver/ppc/part_050.c	117	FudoPs__encodeUniformImmediate	8	8	24	loopPtr = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+ATIRadeonX1000GLDriver/ppc/part_050.c	308	FudoPs__classifyLiteralOperand	8	12	20	loopPtr = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+ATIRadeonX1000GLDriver/ppc/part_053.c	2125	R520MachineAssembler__vslot66_selectBitsForLiteralLanes	8	16	16	loopPtr2 = (byte *)&(*(unsigned int *)((unsigned char *)ghidra_home + 16));
+GLEngine/ppc/part_002.c	1258	_glTexParameteri_Exec	8	12	20	((int (*)())_glTexParameterI_Exec)(glContext,target,pname,&(*(unsigned int *)((unsigned char *)ghidra_home + 1
+GLEngine/ppc/part_016.c	1100	_glConvolutionParameteri_Comp	8	12	20	listRecord = ((int (*)())_glConvolutionParameterI_Comp)(glContext,target,pname,&(*(unsigned int *)((unsigned c
+GLEngine/ppc/part_032.c	419	_glTexParameteri_Comp	8	12	20	texParameterResult = ((int (*)())_glTexParameterI_Comp)(glContext,target,pname,&(*(unsigned int *)((unsigned c
+libGLProgrammability/ppc/part_003.c	3709	TIntermediate__setAggregateOperator	8	4	28	(sequence,sequenceFinish,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)));
+libGLProgrammability/ppc/part_003.c	4222	TIntermediate__growAggregate	8	4	28	(sequence,sequenceFinish,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)));
+libGLProgrammability/ppc/part_003.c	4239	TIntermediate__growAggregate	8	8	24	(sequence,sequenceFinish,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)));
+libGLProgrammability/ppc/part_003.c	4329	TIntermediate__makeAggregate	8	4	28	(sequence,sequenceInsertSlot,&(*(unsigned int *)((unsigned char *)ghidra_home + 4)));
+libGLProgrammability/ppc/part_004.c	5471	TParseContext__error	8	20	12	_vsnprintf(formattedInfoBuf,400,extraInfoFormat,&(*(unsigned int *)((unsigned char *)ghidra_home + 20)));
+libGLProgrammability/ppc/part_005.c	593	TParseContext__arrayErrorCheck	8	12	20	(unsigned char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 12)));
+libGLProgrammability/ppc/part_013.c	125	TPPStreamCompiler__error	8	16	16	_vsprintf(message,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)));
+libGLProgrammability/ppc/part_013.c	173	TPPStreamCompiler__warning	8	16	16	_vsprintf(message,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)));
+libGLProgrammability/ppc/part_014.c	3191	_PPCRuntimeCompilerLoadRegister	12	16	32	*emitCursor = (*(uint * *)((unsigned char *)ghidra_home + 8))[*(byte *)((int)&(*(unsigned int *)((unsigned cha
+libGLProgrammability/ppc/part_014.c	3192	_PPCRuntimeCompilerLoadRegister	12	16	32	swizzleComponent = *(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 16)) + elementCopy);
+libGLProgrammability/ppc/part_014.c	3202	_PPCRuntimeCompilerLoadRegister	12	16	32	(*(uint * *)((unsigned char *)ghidra_home + 8))[*(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_hom
+libGLProgrammability/ppc/part_014.c	3211	_PPCRuntimeCompilerLoadRegister	12	16	32	*codeCursor = (uint)*(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 16)) + elementCopy) << 2
+libGLProgrammability/ppc/part_014.c	3245	_PPCRuntimeCompilerLoadRegister	12	16	32	swizzleDiffers = _memcmp(compiler + matchRegister * 0xe + 0x1c4,&(*(unsigned int *)((unsigned char *)ghidra_ho
+libGLProgrammability/ppc/part_014.c	3248	_PPCRuntimeCompilerLoadRegister	12	16	32	(transferSwizzle,compiler + matchRegister * 0xe + 0x1c4,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)
+libGLProgrammability/ppc/part_014.c	3367	_PPCRuntimeCompilerLoadRegister	12	16	32	_PPCRuntimeCompilerSwizzleRegisterAV(compiler,regIndex - 0x20,&(*(unsigned int *)((unsigned char *)ghidra_home
+libGLProgrammability/ppc/part_014.c	4001	_PPCRuntimeCompilerDirtyRegistersWithData	11	12	32	operandSwizzlePtr = (char *)&(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+libGLProgrammability/ppc/part_014.c	4160	_PPCRuntimeCompilerSetRegister	11	8	36	_memcpy(record + 8,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),0x24);
+libGLProgrammability/ppc/part_014.c	4211	_PPCRuntimeCompilerRegisterContainsData	8	16	16	*(char *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 16)) + element) && ((*(char *)((unsigned cha
+libGLProgrammability/ppc/part_014.c	4223	_PPCRuntimeCompilerRegisterContainsData	8	16	16	swizzleCompare = _memcmp(vectorRecord + 0x10,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)),(*(uint *
+libGLProgrammability/ppc/part_014.c	4231	_PPCRuntimeCompilerRegisterContainsData	8	16	16	(*(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 16)) + componentIndex) < 4)) {
+libGLProgrammability/ppc/part_014.c	4237	_PPCRuntimeCompilerRegisterContainsData	8	16	16	if (recordSwizzleByte == *(byte *)((int)&(*(unsigned int *)((unsigned char *)ghidra_home + 16)) + componentInd
+libGLProgrammability/ppc/part_021.c	433	__ZNSs6appendERKSsmm	8	12	20	copyLenPtr = &(*(unsigned int *)((unsigned char *)ghidra_home + 12));
+libGLProgrammability/ppc/part_021.c	1165	__ZNKSs5rfindEPKcmm	8	8	24	startPtr = &(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+libGLProgrammability/ppc/part_022.c	360	__ZNKSs7compareEmmRKSs	8	8	24	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+libGLProgrammability/ppc/part_022.c	412	__ZNKSs7compareEmmRKSsmm	8	8	24	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+libGLProgrammability/ppc/part_022.c	419	__ZNKSs7compareEmmRKSsmm	8	20	12	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 20));
+libGLProgrammability/ppc/part_022.c	493	__ZNKSs7compareEmmPKc	8	8	24	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+libGLProgrammability/ppc/part_022.c	539	__ZNKSs7compareEmmPKcm	8	16	16	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 16));
+libGLProgrammability/ppc/part_022.c	546	__ZNKSs7compareEmmPKcm	8	8	24	minRef = &(*(unsigned int *)((unsigned char *)ghidra_home + 8));
+libGLProgrammability/ppc/part_025.c	1005	check_exception_spec	8	8	24	adjusted = ((int (*)())get_adjusted_ptr)(catchType,throwType,&(*(unsigned int *)((unsigned char *)ghidra_home 
