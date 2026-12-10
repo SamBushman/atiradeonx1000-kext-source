@@ -196,7 +196,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
     { static int dump = -1; if (dump < 0) dump = getenv("FNFUZZ_IMPDUMP") != NULL; if (dump) { fprintf(stderr, "  [%s call %u] %s(%x %x %x %x %x %x %x %x)\n", cur_img ? "rebuilt" : "stock", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]); } }
     for (int i = 0; i < nargs_tab[idx]; i++) {
         unsigned v = a[i];
-        if (v >= ARENA_BASE && v <= ARENA_BASE + ARENA_SIZE - 16) { h = (h ^ 0xA7E4A000u) * 16777619u; for (int k = 0; k < 16; k++) h = (h ^ ((unsigned char *)v)[k]) * 16777619u; }
+        if (v >= ARENA_BASE && v <= ARENA_BASE + ARENA_SIZE - 16) { h = (h ^ 0xA7E4A000u) * 16777619u; if (((unsigned)v & 3) == 0) { for (int k = 0; k < 4; k++) { unsigned w4 = ((unsigned *)v)[k]; if (in_image(w4)) w4 = 0x1A6E0001; for (int kb = 0; kb < 4; kb++) h = (h ^ ((w4 >> (8 * kb)) & 0xff)) * 16777619u; } } else for (int k = 0; k < 16; k++) h = (h ^ ((unsigned char *)v)[k]) * 16777619u; }   /* Dec 10 (#322): a word-aligned block is hashed word by word with an image pointer (a callback slot such as a hash table's hash/equals function) normalised: the two images place the same function at different addresses */
         else { int sr = -1; for (int q = 0; q < nstackrec; q++) if (stackrec[q].idx == idx && stackrec[q].arg == i) sr = stackrec[q].words;
                if (sr > 0 && v >= 0xbf000000u && v < 0xbffffff0u && (v & 3) == 0) { h = (h ^ 0x57ACEC00u) * 16777619u; for (int k = 0; k < sr; k++) { unsigned w = ((unsigned *)v)[k]; if (in_image(w)) w = 0x1A6E0001; h = (h ^ w) * 16777619u; if (getenv("FNFUZZ_RECDUMP")) { if (k % 8 == 0) fprintf(stderr, "\n   %s rec+%02x:", cur_img ? "R" : "S", k * 4); fprintf(stderr, " %08x", w); } } }
                else { if (in_image(v)) v = 0x1A6E0001; else if (v >= 0xbf000000u && v < 0xc0000000u) v = 0x57AC0001;   /* a stack address differs with the frame layout of the two images */
@@ -315,9 +315,23 @@ static void on_sig_info(int s, siginfo_t *si, void *ucv) {
             if (!g_fix_valid) for (int k = 0; k < 8; k++) { unsigned delta = R[ra] - cur_args[k]; if (delta < 0x20000u) { g_fix_valid = 1; g_fix_arg = (unsigned)k + 1; g_fix_disp = delta + (unsigned)D; break; } }   /* the base is an incoming argument itself */ } }
     report(s, 0, 0, 0);
 }
+/* FNFUZZ_MASKHEAP=SIZE:OFF[,SIZE:OFF..] (hex, Dec 10, #322): in the graph-spec heap (blocks {+0 size word, data at +16}, allocated back to back from GM_LO) the word at byte OFF of every block of exactly SIZE bytes counts as 0 in the arena
+   digest and the verbose dump.  For a word that is UNINITIALISED STACK RESIDUE IN THE STOCK TOO (so the two images can only differ there by residue): e.g. 1c:18 = usage word 3 that _AddTempRegister's caller-owned 4-word local
+   leaves undefined (stock 0x97c0b4d0 writes frame words 0x40/0x44/0x48 only; _PPStreamAddTempUsage copies four words).  A mask is data, evidenced per use; a run with the mask must be paired with one without. */
+static unsigned mh_size[8], mh_off[8]; static int mh_n = -1;
+static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
+    if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } }
+    if (!mh_n) return 0;
+    unsigned addr = ARENA_BASE + wi * 4; if (addr < GM_LO || addr >= GM_HI) return 0;
+    unsigned p = GM_LO;
+    while (p + 16 < GM_HI && p <= addr) { unsigned sz = *(unsigned *)p, need = (sz + 15) & ~15u; if (!sz) break; unsigned b = p + 16;
+        if (addr >= b && addr < b + need) { for (int k = 0; k < mh_n; k++) if (sz == mh_size[k] && addr == b + mh_off[k]) return 1; return 0; }
+        p = b + need; }
+    return 0;
+}
 static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) {
     unsigned *w = (unsigned *)ARENA_BASE; unsigned long long h = 1469598103934665603ULL;
-    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); h = fnv((unsigned char *)&v, 4, h); }
+    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if (mh_n != 0 && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
     for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (getenv("FNFUZZ_WATCHDUMP")) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
     if (gs_rec_n && getenv("FNFUZZ_RECDUMP")) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
     if (gs_rec_n) { h = fnv((unsigned char *)&gs_rec_hash, 4, h); h = fnv((unsigned char *)&gs_rec_n, 4, h); }
@@ -327,7 +341,7 @@ static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) 
     if (bc_child) bc("W status %d", status);
     (void)!write(wfd, &r, sizeof r);
     if (getenv("FNFUZZ_VERBOSE")) { static unsigned dumpbuf[ARENA_MAX / 4]; ualarm(0, 0);   /* Nov 14: 131072 four-byte writes took longer than the 300 ms alarm, so SIGALRM's handler (report) wrote a SECOND result block into the middle of the dump; one buffer, one write, alarm off */
-        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; dumpbuf[i] = nan_canon_w(v); }
+        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (mh_n != 0 && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
         { const char *pp = (const char *)dumpbuf; size_t left = ARENA_SIZE; while (left) { ssize_t k = write(wfd, pp, left); if (k <= 0) break; pp += k; left -= (size_t)k; } } }
     _exit(0);
 }
@@ -999,6 +1013,10 @@ int main(int argc, char **argv) {
                 { const char *ld = getenv("FNFUZZ_LISTDIFFS");
                   if (ld) { int dif = ru || !same(&a, &b, mode ? 'd' : (c->rc == 'd' ? 'v' : c->rc));
                             if (dif || ld[0] == '2') printf("%s %-40s trial %d mode %d%s: stock st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x\n", dif ? "DT" : "AT", c->name, t, mode, ru ? " RUNINIT" : "", a.status, a.r3, a.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4]); } }
+                /* FNFUZZ_DUMPTRIAL=N (Dec 10, #322) with FNFUZZ_VERBOSE and FNFUZZ_DUMPARENA=prefix: the whole arena (graph pool + digested heap) of trial N of every function as prefix.<func>.S / .R, differing or not
+                   (coverage evidence: which heap chunks a graph-spec run really built). */
+                { const char *dt = getenv("FNFUZZ_DUMPTRIAL"); if (dt && getenv("FNFUZZ_DUMPARENA") && getenv("FNFUZZ_VERBOSE") && last_arena[0] && last_arena[1] && !mode && t == atoi(dt)) {
+                    char fnm[300]; for (int im = 0; im < 2; im++) { snprintf(fnm, sizeof fnm, "%s.%s.%c", getenv("FNFUZZ_DUMPARENA"), c->name, im ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite(last_arena[im], 1, ARENA_SIZE, df); fclose(df); } } } }
                 if (!ru && same(&a, &b, mode ? 'd' : (c->rc == 'd' ? 'v' : c->rc))) good++;
                 else { diffs++;
                     /* FNFUZZ_DUMPARENA=prefix (with FNFUZZ_VERBOSE): the whole arena of the FIRST differing trial of each function, as prefix.S / prefix.R (ARENA_BASE-relative, 0x20000 bytes) - the
