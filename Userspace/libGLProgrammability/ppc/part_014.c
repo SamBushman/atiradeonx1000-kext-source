@@ -584,7 +584,7 @@ loopCheckTextureState:
       nearestRecordIndex = level * 0x34 + 0x50;
       nearestTexelData = textureObject[level * 0x34 + 0x70];
     }
-    texelCoordS = (uint)(coordS * levelWidthF);
+    texelCoordS = (uint)(int)(coordS * levelWidthF);   /* #236: the stock converts with a plain signed fctiwz (0x97bd432c); (uint)float is a 2^31-split conversion */
     intCastScratch = 0;
     texelCoordT = 0;
     texelCoordR = 0;
@@ -745,7 +745,7 @@ loopCheckTextureState:
       nearestTexelData = textureObject[level * 0x34 + 0x70];
       nearestHeightF = GH_U2F((unsigned int)(textureObject[level * 0x34 + 0x49]));
     }
-    texelCoordS = (uint)(coordS * nearestWidthF);
+    texelCoordS = (uint)(int)(coordS * nearestWidthF);   /* #236: plain signed fctiwz in the stock (0x97bd46c4) */
     texelCoordT = (uint)(int)(coordT * nearestHeightF);
     intCastScratch = 0;
     texelCoordR = 0;
@@ -1174,7 +1174,7 @@ loopCheckTextureState:
       nearestTexelData = textureObject[level * 0x34 + 0x70];
       nearestRecordIndex = level * 0x34 + 0x50;
     }
-    texelCoordS = (uint)*texCoord;
+    texelCoordS = (uint)(int)*texCoord;   /* #236: plain signed fctiwz in the stock (0x97bd5204) */
     texelCoordT = (uint)(int)texCoord[1];
     intCastScratch = 0;
     texelCoordR = 0;
