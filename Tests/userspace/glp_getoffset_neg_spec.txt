@@ -1,0 +1,13 @@
+# NEG control: index range widened to 0..255 (reads the caller frame) - must show differences.
+# glp_getoffset_spec.txt - _PPCRuntimeCompilerGetOffsetInRegister (#282 crit 2): the register record (compiler + index*0x38; index fixed to 0 here) holds, at +4, a byte index into the
+# copied 0x24-byte descriptor (the function reads descriptorCopy + 8 + index). The stock frame object is 0x24 bytes at r1+0x40, so only 0..0x1b stays inside it; a larger value reads the
+# caller-side frame, whose contents differ between the two images (the stock reads that stack too: harness input, not a defect). Record word +8 (descriptorCopy[0]) is the base of
+# the lookup table, so it is a pointer to a 0x400-byte table (the looked-up byte is at most 0xff, times 4).
+type TBL 0x400
+  randfill 0x0 0x400 65536
+type CMP 0x200
+  u32 0x04 0 255
+  ptr 0x08 TBL
+func _PPCRuntimeCompilerGetOffsetInRegister
+  arg 0 ptr CMP
+  arg 1 int 0 0

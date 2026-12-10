@@ -1,5 +1,8 @@
 /* fnfuzz.c - pure-function differential test of a rebuilt userspace image against the stock one (issue #68, criterion 1).
  *
+ * FNFUZZ_ALARM_US=n (Dec 10, #282): the per-run watchdog in microseconds (default 300000); on a loaded machine a pure function that normally finishes in microseconds can hit 0.3 s in one of the RUNINIT runs and not the other, which the harness reports as "REBUILT READS UNINITIALISED STACK (st 14/0)" - rerun such a row with FNFUZZ_ALARM_US=5000000 before classifying it.
+ * FNFUZZ_WATCHADDR=hexaddr (Dec 10): with FNFUZZ_INTERPOSE, print the two words at that arena address at every import call (find which call-out step writes a differing digest word).
+ *
  *   fnfuzz LEDGER.tsv STOCK_IMAGE REBUILT_IMAGE [trials] [name-substring|@first,count]
  *
  * LEDGER.tsv comes from Tools/userspace/fnfuzz_gen.py (candidate functions: no indirect call, no hardware / atomic instruction, no import outside a
@@ -189,6 +192,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
     unsigned h = trace_c ? trace_c : 2166136261u; h = (h ^ (unsigned)idx) * 16777619u;
     ncalls_c++; mask_c[idx >> 5] |= 1u << (idx & 31);
     { static int bi = -1; if (bi < 0) bi = getenv("FNFUZZ_BCIMP") != NULL; if (bi) bc("I %u %s(%x %x %x %x) idx %d ra %x", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], idx, (unsigned)__builtin_return_address(1)); }   /* FNFUZZ_BCIMP=1 (#273): every import call of the child as a UDP breadcrumb, so the last one before a hang is known */
+    { static unsigned wa = 1; if (wa == 1) wa = getenv("FNFUZZ_WATCHADDR") ? (unsigned)strtoul(getenv("FNFUZZ_WATCHADDR"), 0, 16) : 0; if (wa) fprintf(stderr, "  [%s watch @%u %s: %08x %08x]\n", cur_img ? "R" : "S", ncalls_c, stub_names[idx], *(unsigned *)wa, *(unsigned *)(wa + 4)); }
     { static int dump = -1; if (dump < 0) dump = getenv("FNFUZZ_IMPDUMP") != NULL; if (dump) { fprintf(stderr, "  [%s call %u] %s(%x %x %x %x %x %x %x %x)\n", cur_img ? "rebuilt" : "stock", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]); } }
     for (int i = 0; i < nargs_tab[idx]; i++) {
         unsigned v = a[i];
@@ -656,6 +660,7 @@ static int gs_semantic(const char *nm, unsigned *a, unsigned *r) {
     return 0;
 }
 static unsigned alarm_us = 300000;
+static unsigned alarm_base(void) { const char *e = getenv("FNFUZZ_ALARM_US"); return e ? (unsigned)strtoul(e, 0, 10) : 300000u; }
 static struct { unsigned addr, val; } cur_patch[16]; static int ncur_patch; static unsigned cur_apatch[8];   /* FNFUZZ_REPAIR: arena words the repair loop found must be pointers */
 static unsigned tick_n, tick_ms;
 /* FNFUZZ_TRAPAT=hexaddr[,hexaddr..] (#273): STOCK-image code addresses (the file vaddr, as in the .dis) are overwritten in the forked child with a `tw 31,0,0` trap before the function runs; the SIGTRAP handler sends all
@@ -910,6 +915,7 @@ static void repair_loop(void *fn0, cand_t *c, unsigned seed, int mode) {
 }
 
 int main(int argc, char **argv) {
+    alarm_us = alarm_base();
     { const char *ak = getenv("FNFUZZ_ARENA_KB"); if (ak) { unsigned kb = (unsigned)atoi(ak); if (kb >= 128 && kb * 1024u <= ARENA_MAX) arena_size = kb * 1024u; else { fprintf(stderr, "FNFUZZ_ARENA_KB must be 128..512\n"); return 2; } } }
     if (argc >= 4) bc("START rows %s stock %s image %s trials %s", argv[1], argv[2], argv[3], argc > 4 ? argv[4] : "?");
     if (argc < 4) { fprintf(stderr, "usage: fnfuzz LEDGER.tsv STOCK REBUILT [trials] [filter|@first,count]\n"); return 2; }
@@ -984,7 +990,7 @@ int main(int argc, char **argv) {
                 ntrials++; if (!a.status && !b.status) nrun_ok++; if (ncur_patch || cur_apatch[0] || cur_apatch[1] || cur_apatch[2] || cur_apatch[3]) npatched++;
                 if (!same(&a, &a2, c->rc)) { nd++; continue; }
                 if ((a.status == 14) != (b.status == 14)) {   /* a hang on one side only: the -O0 rebuild is several times slower than the -O2 stock on a long loop (`_pow_10(0x5000ec80)`), and machine load adds to it - rerun both with a 6 s limit before blaming the code */
-                    alarm_us = 6000000; run_one(fn[0], c, seed, mode, 0, &a); run_one(fn[1], c, seed, mode, 1, &b); alarm_us = 300000;
+                    alarm_us = 6000000; run_one(fn[0], c, seed, mode, 0, &a); run_one(fn[1], c, seed, mode, 1, &b); alarm_us = alarm_base();
                 }
                 if (a.status && b.status && a.status == b.status) crash2++;
                 if (interpose && !a.status && !b.status && a.ncalls) { live++; lcalls += a.ncalls; for (int q = 0; q < 5; q++) lmask[q] |= a.mask[q]; }
