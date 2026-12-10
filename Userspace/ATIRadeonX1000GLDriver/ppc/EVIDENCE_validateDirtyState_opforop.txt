@@ -1,0 +1,7 @@
+gld_validateDirtyState (#241 crit 2): op-for-op read of the three length-squared sums (fmuls + 2 fmadds), operand ORDER per site
+stock 0xa9ac0 (stock_gld.dis)           c282b (HEAD 98f34b98)                    b7714d68 (pre-fix)
+site1 light dir  : y(+4) x(+0) z(+8)    y(0x2504) x(0x2500) z(0x2508)  SAME      x z y   DIFFERENT
+site2 spot dir A : +8   +4   +0xc       0x14a8 0x14a4 0x14ac           SAME      0x14a8 0x14a4 0x14ac  same (unchanged by 097de52e)
+site3 spot dir B : +8   +4   +0xc       0x14a8 0x14a4 0x14ac           SAME      0x14a4 0x14ac 0x14a8  DIFFERENT
+(stock: 000aa670-78, 000aa794-9c, 000aa938-40; c282b: 000c3d84-8c, 000c3eac-b4, 000c4024-2c; pre-fix: 000c45c0-c8, 000c46e8-f0, 000c4860-68)
+Rounding of fmuls/fmadds depends only on the op order and operands, so c282b is bit-identical to stock at all three sites and b7714d68 is not at sites 1 and 3.
