@@ -1988,20 +1988,9 @@ int setWord30(object, value)
 int ILReader__currentOpcode(ilReader)
   int ilReader;
 {
-  /* issue #64 live-repro (2nd crash, past the calloc(44) fix): *(ilReader+0x8e) is a "current
-   * token subtype" cache that can transiently hold an out-of-range value (confirmed: every other
-   * reader in this file - ILReader__fetchToken:2265, and part_022.c:840/842/852/854/858 - checks
-   * `< 0xbf` before trusting it, resetting to 0 otherwise). This function, this field's only
-   * other reader, returned it raw with no such check - live-verified the caller (ILReader__decodeInstruction)
-   * then used the unclamped value (0xc000 in the reproducing run) as an unbounded switch/table
-   * index, crashing in OpcodeRecord__getOperandByteB's table lookup three calls later. Added the same clamp every
-   * other consumer already has. */
-  undefined2 opcode;
-  opcode = *(undefined2 *)(ilReader + 0x8e);
-  if (0xbe < (ushort)opcode) {
-    opcode = 0;
-  }
-  return opcode;
+  /* Stock returns the raw halfword (lhz r3,0x8e(r3); blr) - no clamp. The field is the low
+   * half of the token word fetchToken stored at +0x8c, i.e. the IL stream's own opcode. */
+  return *(unsigned short *)(ilReader + 0x8e);
 }
 
 /* ILReader__lookupBoolConst @ 0xe4410 (64 bytes) */
