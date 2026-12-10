@@ -2988,21 +2988,10 @@ void _glePPParse(glContext, programRecord, programKind)
   int sourceTextThenStream;
   uint loopIndexThenNextOrdinalThenRendererWord11aBit0;
   undefined4 paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList;
-  uint limitsWord0ThenAttribBindingWord0;
-  uint limitsWord1ThenAttribBindingWord1;
-  undefined4 limitsWord2;
-  undefined4 limitsWord3;
-  uint limitsWord4ThenOutputBindingWord0;
-  undefined4 limitsWord5ThenOutputBindingWord1;
-  undefined4 limitsWord6;
-  undefined4 limitsWord7;
-  uint limitsWord8ThenParamBindingWord0;
-  undefined4 limitsWord9ThenParamBindingWord1;
-  undefined4 limitsWord10ThenParamBindingWord2;
-  undefined4 limitsWord11ThenParamBindingWord3;
-  undefined4 limitsWord12;
-  undefined4 limitsWord13;
-  undefined4 limitsWord14;
+  /* One 0x3c-byte stock frame object at r1+0x40 (15 words, all initialised before the 0x3c memcpy
+     into the parser); words 4..7 and 8..11 double as the output/param binding records whose
+     addresses are passed to _PPStreamAddOutputBinding/_PPStreamAddParamBinding. */
+  uint limitsFrame [15];
   uint operationWord0;
   uint operationWord1;
   undefined4 operationWord2;
@@ -3045,31 +3034,31 @@ void _glePPParse(glContext, programRecord, programKind)
   oldStreamThenParser = _PPParserCreate(isFragmentProgram << 1);
   _PPParserInit();
   if (isFragmentProgram) {
-    limitsWord5ThenOutputBindingWord1 = 0x80;
-    limitsWord6 = 0x40;
-    limitsWord7 = 0;
-    limitsWord0ThenAttribBindingWord0 = 0x80;
-    limitsWord1ThenAttribBindingWord1 = 0x80;
-    limitsWord14 = 0;
+    limitsFrame[5] = 0x80;
+    limitsFrame[6] = 0x40;
+    limitsFrame[7] = 0;
+    limitsFrame[0] = 0x80;
+    limitsFrame[1] = 0x80;
+    limitsFrame[14] = 0;
   }
   else {
-    limitsWord14 = 0x10;
-    limitsWord5ThenOutputBindingWord1 = 0x100;
-    limitsWord6 = 0x20;
-    limitsWord7 = 2;
-    limitsWord0ThenAttribBindingWord0 = 0x100;
-    limitsWord1ThenAttribBindingWord1 = 0x100;
+    limitsFrame[14] = 0x10;
+    limitsFrame[5] = 0x100;
+    limitsFrame[6] = 0x20;
+    limitsFrame[7] = 2;
+    limitsFrame[0] = 0x100;
+    limitsFrame[1] = 0x100;
   }
-  limitsWord4ThenOutputBindingWord0 = 0x100;
-  limitsWord3 = 0x8000;
-  limitsWord9ThenParamBindingWord1 = 0x10;
-  limitsWord10ThenParamBindingWord2 = 4;
-  limitsWord11ThenParamBindingWord3 = 1;
-  limitsWord12 = 6;
-  limitsWord13 = 8;
-  limitsWord2 = 8;
-  limitsWord8ThenParamBindingWord0 = 8;
-  _memcpy(oldStreamThenParser + 0x450,&limitsWord0ThenAttribBindingWord0,0x3c);
+  limitsFrame[4] = 0x100;
+  limitsFrame[3] = 0x8000;
+  limitsFrame[9] = 0x10;
+  limitsFrame[10] = 4;
+  limitsFrame[11] = 1;
+  limitsFrame[12] = 6;
+  limitsFrame[13] = 8;
+  limitsFrame[2] = 8;
+  limitsFrame[8] = 8;
+  _memcpy(oldStreamThenParser + 0x450,limitsFrame,0x3c);
   _PPParserAttachString(oldStreamThenParser,sourceTextThenStream,1);
   sourceTextThenStream = _PPStreamCreate();
   _PPParserAttachStream(oldStreamThenParser,sourceTextThenStream);
@@ -3200,18 +3189,18 @@ void _glePPParse(glContext, programRecord, programKind)
       if (((*(byte *)(oldStreamThenParser + 0x442) & 1) != 0) &&
          ((*(ushort *)(*(int *)(glContext + 0x468c) + 0x11a) & 2) == 0)) {
         for (parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = **(int **)(sourceTextThenStream + 0x18); parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram != 0; parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram = *(int *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 8)) {
-          limitsWord0ThenAttribBindingWord0 = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0xc);
-          limitsWord1ThenAttribBindingWord1 = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x10);
-          if ((limitsWord0ThenAttribBindingWord0 >> 0x10 & 0xf) == 1) break;
+          limitsFrame[0] = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0xc);
+          limitsFrame[1] = *(uint *)(parseStatusThenPruneStatusThenAllocatedBlockThenPackedProgramStreamThenAttribBindingChunkThenEmulatorProgram + 0x10);
+          if ((limitsFrame[0] >> 0x10 & 0xf) == 1) break;
         }
         paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x1c);
-        limitsWord4ThenOutputBindingWord0 = 0;
+        limitsFrame[4] = 0;
         loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
-        limitsWord5ThenOutputBindingWord1 = 0;
+        limitsFrame[5] = 0;
         newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
-        limitsWord4ThenOutputBindingWord0 = limitsWord4ThenOutputBindingWord0 & 0xfff0ffff | 0x10000;
-        limitsWord5ThenOutputBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord5ThenOutputBindingWord1) + 0)),newOrdinalThenMaxChunkIndex + 1);
-        _PPStreamAddOutputBinding(sourceTextThenStream,&limitsWord4ThenOutputBindingWord0);
+        limitsFrame[4] = limitsFrame[4] & 0xfff0ffff | 0x10000;
+        limitsFrame[5] = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsFrame[5]) + 0)),newOrdinalThenMaxChunkIndex + 1);
+        _PPStreamAddOutputBinding(sourceTextThenStream,&limitsFrame[4]);
         outputBinding2Word1 = 0;
         outputBinding2Word0 = 0;
         newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
@@ -3220,21 +3209,21 @@ void _glePPParse(glContext, programRecord, programKind)
         _PPStreamAddOutputBinding(sourceTextThenStream,&outputBinding2Word0);
         paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x10);
         do {
-          limitsWord8ThenParamBindingWord0 = 0;
-          limitsWord9ThenParamBindingWord1 = 0;
-          limitsWord10ThenParamBindingWord2 = 0;
-          limitsWord11ThenParamBindingWord3 = 0;
+          limitsFrame[8] = 0;
+          limitsFrame[9] = 0;
+          limitsFrame[10] = 0;
+          limitsFrame[11] = 0;
           newOrdinalThenMaxChunkIndex = _PPStreamChunkListGetMaxIndex(paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList);
-          limitsWord9ThenParamBindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsWord9ThenParamBindingWord1) + 0)),newOrdinalThenMaxChunkIndex + 1);
+          limitsFrame[9] = CONCAT22((*(unsigned short *)((unsigned char *)&(limitsFrame[9]) + 0)),newOrdinalThenMaxChunkIndex + 1);
           if ((*(ushort *)(*(int *)(glContext + 0x468c) + 0x11a) & 1) == 0) {
-            opWord0ThenParamBindingTypeBits = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x104000;
+            opWord0ThenParamBindingTypeBits = limitsFrame[8] & 0xffe03fff | 0x104000;
           }
           else {
-            opWord0ThenParamBindingTypeBits = limitsWord8ThenParamBindingWord0 & 0xffe03fff | 0x100000;
+            opWord0ThenParamBindingTypeBits = limitsFrame[8] & 0xffe03fff | 0x100000;
           }
-          limitsWord8ThenParamBindingWord0 = (loopIndexThenNextOrdinalThenRendererWord11aBit0 & 3) << 0xc | opWord0ThenParamBindingTypeBits & 0xffffc8ff;
+          limitsFrame[8] = (loopIndexThenNextOrdinalThenRendererWord11aBit0 & 3) << 0xc | opWord0ThenParamBindingTypeBits & 0xffffc8ff;
           loopIndexThenNextOrdinalThenRendererWord11aBit0 = loopIndexThenNextOrdinalThenRendererWord11aBit0 + 1;
-          _PPStreamAddParamBinding(sourceTextThenStream,&limitsWord8ThenParamBindingWord0);
+          _PPStreamAddParamBinding(sourceTextThenStream,&limitsFrame[8]);
         } while (loopIndexThenNextOrdinalThenRendererWord11aBit0 < 4);
         paramArrayChunkListThenNewOrdinalWordThenRenumberedBindingListThenOutputBindingChunkListThenParamBindingChunkList = *(undefined4 *)(sourceTextThenStream + 0x10);
         loopIndexThenNextOrdinalThenRendererWord11aBit0 = 0;
@@ -3271,8 +3260,8 @@ void _glePPParse(glContext, programRecord, programKind)
                      loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x11 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x13 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17;
           operationWord2 = 0x3e000;
           operationWord3 = tempUsageWord1 & 0xffff;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 3);
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 3);
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord9 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3286,8 +3275,8 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x2a8000;
           operationWord2 = 0x3e000;
           operationWord0 = 0x68fc0000;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 2);
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 2);
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3301,8 +3290,8 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x15 | 0x8d8000;
           operationWord0 = 0x6cfc0000;
           operationWord2 = 0x3e000;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 1);
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 1);
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3316,9 +3305,9 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord6 = loopIndexThenNextOrdinalThenRendererWord11aBit0 << 0x17 | 0x7f8000;
           operationWord2 = 0x7e000;
           operationWord0 = 0x6cfc0000;
-          operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
-          operationWord5 = limitsWord9ThenParamBindingWord1 & 0xffff;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord3 = limitsFrame[5] & 0xffff;
+          operationWord5 = limitsFrame[9] & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3333,7 +3322,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x3e000;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord5 = (uint)(ushort)((*(unsigned short *)((unsigned char *)&(paramBinding2Word1) + 2)) - 3);
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord8 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord9 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3348,7 +3337,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x3e000;
           operationWord0 = 0x68fc0000;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 2);
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3365,7 +3354,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 1);
           operationWord3 = tempUsageWord1 & 0xffff;
           operationWord9 = tempUsageWord1 & 0xffff;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord1 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord10 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
           operationWord11 = loopIndexThenNextOrdinalThenRendererWord11aBit0;
@@ -3385,10 +3374,10 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x62000;
           operationWord4 = 0x10d8000;
           operationWord6 = 0xd8000;
-          operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 3);
+          operationWord3 = limitsFrame[5] & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 3);
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3400,10 +3389,10 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x64000;
           operationWord4 = 0x10d8000;
           operationWord6 = 0xd8000;
-          operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 2);
+          operationWord3 = limitsFrame[5] & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 2);
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3415,10 +3404,10 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x68000;
           operationWord4 = 0x10d8000;
           operationWord6 = 0xd8000;
-          operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
-          operationWord5 = (uint)(ushort)((short)limitsWord9ThenParamBindingWord1 - 1);
+          operationWord3 = limitsFrame[5] & 0xffff;
+          operationWord5 = (uint)(ushort)((short)limitsFrame[9] - 1);
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3430,10 +3419,10 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord2 = 0x70000;
           operationWord4 = 0x10d8000;
           operationWord6 = 0xd8000;
-          operationWord3 = limitsWord5ThenOutputBindingWord1 & 0xffff;
-          operationWord5 = limitsWord9ThenParamBindingWord1 & 0xffff;
+          operationWord3 = limitsFrame[5] & 0xffff;
+          operationWord5 = limitsFrame[9] & 0xffff;
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3448,7 +3437,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord3 = outputBinding2Word1 & 0xffff;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 3);
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3463,7 +3452,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord3 = outputBinding2Word1 & 0xffff;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 2);
           operationWord1 = 0;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord8 = 0;
           operationWord9 = 0;
           operationWord10 = 0;
@@ -3477,7 +3466,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord6 = 0xd8000;
           operationWord5 = (uint)(ushort)((short)paramBinding2Word1 - 1);
           operationWord3 = outputBinding2Word1 & 0xffff;
-          operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+          operationWord7 = limitsFrame[1] & 0xffff;
           operationWord1 = 0;
           operationWord8 = 0;
           operationWord9 = 0;
@@ -3494,7 +3483,7 @@ void _glePPParse(glContext, programRecord, programKind)
           operationWord8 = 0;
           operationWord9 = 0;
         }
-        operationWord7 = limitsWord1ThenAttribBindingWord1 & 0xffff;
+        operationWord7 = limitsFrame[1] & 0xffff;
         operationWord5 = paramBinding2Word1 & 0xffff;
         operationWord3 = outputBinding2Word1 & 0xffff;
         operationWord1 = operationWord13;

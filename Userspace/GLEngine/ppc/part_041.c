@@ -2323,9 +2323,9 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
   double incomingFpr6;
   double incomingFpr7;
   double incomingFpr8;
-  float scaledVertexX;
-  float scaledVertexY;
-  float scaledVertexZ;
+  /* One 0x100-byte stock frame object at r1+0x50 (memset whole, nothing else lives in
+     [0x50,0x150); recoveryStateBuffer is at r1+0x150). Words 0..2 are the scaled vertex. */
+  float scaledVertex [64];
   undefined1 recoveryStateBuffer [80];
   undefined4 savedWord0;
   undefined4 savedWord1;
@@ -2358,11 +2358,11 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
     if (scissorWasEnabled) {
       ((undefined4 (*)())_gleToggleScissorEnableState)(glContext,0,saveStateResult,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
     }
-    _memset(&scaledVertexX,0,0x100);
-    scaledVertexX = *(float *)(glContext + 0x4a44) * scaledVertexX + *(float *)(glContext + 0x4a48);
+    _memset(scaledVertex,0,0x100);
+    scaledVertex[0] = *(float *)(glContext + 0x4a44) * scaledVertex[0] + *(float *)(glContext + 0x4a48);
     viewportOffsetY = (double)*(float *)(glContext + 0x4a50);
-    scaledVertexY = GH_FMADDS((float)((double)*(float *)(glContext + 0x4a4c)),(float)((double)scaledVertexY),(float)(viewportOffsetY));
-    scaledVertexZ = *(float *)(glContext + 0x4a54) * scaledVertexZ;
+    scaledVertex[1] = GH_FMADDS((float)((double)*(float *)(glContext + 0x4a4c)),(float)((double)scaledVertex[1]),(float)(viewportOffsetY));
+    scaledVertex[2] = *(float *)(glContext + 0x4a54) * scaledVertex[2];
     if (copyContextData[4] != 0) {
       savedDepthFunc = *(ushort *)(glContext + 0x3124);
       _glEnable_Exec(glContext,0xb71);
@@ -2370,7 +2370,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
       (**(code **)(glContext + 0x4788))
                 (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
       (**(code **)(glContext + 0x46a4))
-                (*(undefined4 *)(glContext + 0x4688),&scaledVertexX,copyContextData[1],*copyContextData,0x1902,0x1406,
+                (*(undefined4 *)(glContext + 0x4688),scaledVertex,copyContextData[1],*copyContextData,0x1902,0x1406,
                  copyContextData[4],0,0);
       _glDisable_Exec(glContext,0xb71);
       _glDepthFunc_Exec(glContext,(uint)savedDepthFunc);
@@ -2378,7 +2378,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
                 (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
     }
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,int,int,int,int,int))(glContext + 0x46a4))
-                                 (*(undefined4 *)(glContext + 0x4688), &scaledVertexX, copyContextData[1], *copyContextData, 0x80e1, 0x8367, copyContextData[2], 0, 0);
+                                 (*(undefined4 *)(glContext + 0x4688), scaledVertex, copyContextData[1], *copyContextData, 0x80e1, 0x8367, copyContextData[2], 0, 0);
     if (scissorWasEnabled) {
       forwardedFloatArg1 = (double)((undefined4 (*)())_gleToggleScissorEnableState)(glContext,1,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,viewportOffsetY);
     }

@@ -387,33 +387,19 @@ void _gleOptimizeDisplayList(glContext, list)
   byte incomingCr6;
   byte attribSizeByte;
   byte crField7VarBytesCompare;
-  undefined4 vertexFormatWord0;
-  undefined4 vertexFormatWord1;
-  undefined4 vertexFormatWord2;
-  undefined4 positionNormalColorFogSizes;
-  undefined4 secondaryColorSizeWord;
-  undefined4 texCoordSizes0to3;
-  undefined4 texCoordSizes4to7;
-  undefined1 attribSizes [4];
-  undefined4 attribSizes4to7;
-  undefined4 attribSizes8to11;
-  uint attribSizes12to15;
-  int positionOffset;
-  int fixedAttribOffsets [7];
-  int texCoordOffsets [8];
-  int attribOffsets [15];
-  int attrib15Offset;
-  uint nextFormatWord0ThenTexCoordS;
-  uint nextFormatWord1ThenTexCoordT;
-  uint nextFormatWord2ThenTexCoordR;
-  uint nextFormatWord3ThenTexCoordQ;
-  uint nextFormatWord4ThenMultiTexCoordS;
-  uint nextFormatWord5ThenMultiTexCoordT;
-  uint nextFormatWord6ThenMultiTexCoordR;
-  uint nextFormatWord7ThenMultiTexCoordQ;
-  uint nextFormatWord8;
-  uint nextFormatWord9;
-  uint nextFormatWord10;
+  /* Stock frame r1+0x40..0x11c as ONE object (the stock memcpy/memset/compare/offset-table loops
+     run across these words, so they must be adjacent): fmt = 11-word vertex format record
+     (words 0-2 header, 3 position/normal/color/fog sizes, 4 secondary color size, 5-6 texcoord
+     sizes, 7-10 sixteen attrib size bytes) at r1+0x40 (memcpy'd 0x2c); stockPad6c; offsets = 32
+     words at r1+0x70 (memset 0x80): [0] vertex bytes, [1..7] fixed attrib offsets, [8..15]
+     texcoord offsets, [16..30] attrib offsets, [31] attrib15 offset; next = 11-word format
+     record at r1+0xf0 (also reused as texcoord temporaries). */
+  struct {
+    uint fmt [11];
+    uint stockPad6c;
+    int offsets [32];
+    uint next [11];
+  } fr;
   uint attrib1fvX;
   undefined4 attrib1fvY;
   undefined4 attrib1fvZ;
@@ -546,18 +532,18 @@ void _gleOptimizeDisplayList(glContext, list)
           varWriteCursor = varRecordStart;
           if (commandFunc == PTR__glBegin_ListExec_00112150) {
             primitiveMode = commandCursor[1];
-            attribSizes12to15 = 0;
-            vertexFormatWord0 = 0;
-            vertexFormatWord1 = 0;
-            vertexFormatWord2 = 0;
-            positionNormalColorFogSizes = 0;
-            secondaryColorSizeWord = 0;
-            texCoordSizes0to3 = 0;
-            texCoordSizes4to7 = 0;
-            *(unsigned int *)attribSizes = (unsigned int)0x0;
-            attribSizes4to7 = 0;
-            attribSizes8to11 = 0;
-            vertexCount = ((int (*)())_EstablishVertexFormat)(&vertexFormatWord0,commandCursor,commandCount,loopIndex,commandSizeTable,&endCommandIndex,&scanCommandPtr);
+            fr.fmt[10] = 0;
+            fr.fmt[0] = 0;
+            fr.fmt[1] = 0;
+            fr.fmt[2] = 0;
+            fr.fmt[3] = 0;
+            fr.fmt[4] = 0;
+            fr.fmt[5] = 0;
+            fr.fmt[6] = 0;
+            fr.fmt[7] = 0;
+            fr.fmt[8] = 0;
+            fr.fmt[9] = 0;
+            vertexCount = ((int (*)())_EstablishVertexFormat)(&fr.fmt[0],commandCursor,commandCount,loopIndex,commandSizeTable,&endCommandIndex,&scanCommandPtr);
             if (((int)vertexCount < 0x1a) || (9 < primitiveMode)) {
               payloadBytes = *(int *)(loopIndex * 4 + commandSizeTable) - 4;
               attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = _gleAddListItem(glContext,*commandCursor,payloadBytes);
@@ -621,10 +607,10 @@ markBatchNotMergeable:
                     } while (scanEntry != (uint *)0x0);
                     if (((scanEntry == (uint *)0x0) || (vertexCountRemainderThenBatchVertexCount = *scanEntry, vertexCountRemainderThenBatchVertexCount != 0)) ||
                        ((primitiveMode != scanCommandPtr[1] ||
-                        (nextFormatWord0ThenTexCoordS = vertexCountRemainderThenBatchVertexCount, nextFormatWord1ThenTexCoordT = vertexCountRemainderThenBatchVertexCount, nextFormatWord2ThenTexCoordR = vertexCountRemainderThenBatchVertexCount, nextFormatWord3ThenTexCoordQ = vertexCountRemainderThenBatchVertexCount,
-                        nextFormatWord4ThenMultiTexCoordS = vertexCountRemainderThenBatchVertexCount, nextFormatWord5ThenMultiTexCoordT = vertexCountRemainderThenBatchVertexCount, nextFormatWord6ThenMultiTexCoordR = vertexCountRemainderThenBatchVertexCount, nextFormatWord7ThenMultiTexCoordQ = vertexCountRemainderThenBatchVertexCount,
-                        nextFormatWord8 = vertexCountRemainderThenBatchVertexCount, nextFormatWord9 = vertexCountRemainderThenBatchVertexCount, nextFormatWord10 = vertexCountRemainderThenBatchVertexCount,
-                        vertexCountRemainderThenBatchVertexCount = ((int (*)())_EstablishVertexFormat)(&nextFormatWord0ThenTexCoordS,scanCommandPtr,commandCount,loopIndex + endCommandIndex + 1,commandSizeTable,
+                        (fr.next[0] = vertexCountRemainderThenBatchVertexCount, fr.next[1] = vertexCountRemainderThenBatchVertexCount, fr.next[2] = vertexCountRemainderThenBatchVertexCount, fr.next[3] = vertexCountRemainderThenBatchVertexCount,
+                        fr.next[4] = vertexCountRemainderThenBatchVertexCount, fr.next[5] = vertexCountRemainderThenBatchVertexCount, fr.next[6] = vertexCountRemainderThenBatchVertexCount, fr.next[7] = vertexCountRemainderThenBatchVertexCount,
+                        fr.next[8] = vertexCountRemainderThenBatchVertexCount, fr.next[9] = vertexCountRemainderThenBatchVertexCount, fr.next[10] = vertexCountRemainderThenBatchVertexCount,
+                        vertexCountRemainderThenBatchVertexCount = ((int (*)())_EstablishVertexFormat)(&fr.next[0],scanCommandPtr,commandCount,loopIndex + endCommandIndex + 1,commandSizeTable,
                                            &endCommandIndex,&scanCommandPtr), vertexCountRemainderThenBatchVertexCount == 0)))) goto markBatchNotMergeable;
                     if (isTriangles) {
                       if (vertexCountRemainderThenBatchVertexCount != (vertexCountRemainderThenBatchVertexCount / 3) * 3) {
@@ -639,13 +625,13 @@ markBatchVertexCountInvalid:
                     }
                     else if ((primitiveMode == 7) && ((vertexCountRemainderThenBatchVertexCount & 3) != 0)) goto markBatchVertexCountInvalid;
                     if (!(bool)(incomingCr4 >> 1 & 1)) break;
-                    formatCompareCursor = &vertexFormatWord0;
+                    formatCompareCursor = (undefined4 *)&fr;
                     while( true ) {
                       if (*(char *)(formatCompareCursor + 3) != *(char *)(formatCompareCursor + 0x2f)) {
                         incomingCr4 = in_xer_so & 1 | 4;
                       }
                       formatCompareCursor = (undefined4 *)((int)formatCompareCursor + 1);
-                      if (attribSizes + 3 < formatCompareCursor) break;
+                      if ((byte *)&fr.fmt[7] + 3 < (byte *)formatCompareCursor) break;
                       if (!(bool)(incomingCr4 >> 1 & 1)) goto initVertexFormatLayout;
                     }
                     if (!(bool)(incomingCr4 >> 1 & 1)) break;
@@ -657,10 +643,10 @@ markBatchVertexCountInvalid:
               }
             }
 initVertexFormatLayout:
-            _memset(&positionOffset,0,0x80);
+            _memset(fr.offsets,0,0x80);
             hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = 0x1e;
-            cursor = &vertexFormatWord1;
-            srcCursor = (byte *)((int)&positionNormalColorFogSizes + 1);
+            cursor = (undefined4 *)&fr + 1;
+            srcCursor = (byte *)((int)&fr.fmt[3] + 1);
             do {
               attribSizeByte = *srcCursor;
               srcCursor = srcCursor + 1;
@@ -676,7 +662,7 @@ initVertexFormatLayout:
                        (uint)(incomingCr6 & 0xf) << 4 |
                        (uint)(byte)(((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | noVerticesLeft << 1 |
                                    in_xer_so & 1);
-            positionOffset = attrib15Offset + (attribSizes12to15 & 0xff);
+            fr.offsets[0] = fr.offsets[31] + (fr.fmt[10] & 0xff);
             while (!noVerticesLeft) {
               vertexIndex = 0;
               vertexCountRemainderThenBatchVertexCount = vertexCount;
@@ -693,7 +679,7 @@ initVertexFormatLayout:
               }
               vertexCount = vertexCount - vertexCountRemainderThenBatchVertexCount;
               attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = 0x2c;
-              vertexDataBytes = vertexCountRemainderThenBatchVertexCount * (positionOffset + (positionNormalColorFogSizes >> 0x18));
+              vertexDataBytes = vertexCountRemainderThenBatchVertexCount * (fr.offsets[0] + (fr.fmt[3] >> 0x18));
               hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexDataBytes + 0x2c;
               crField7VarBytesCompare = (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining < varBytesRemaining) << 3 | (varBytesRemaining < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) << 2 |
                        (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == varBytesRemaining) << 1 | in_xer_so & 1;
@@ -736,7 +722,7 @@ initVertexFormatLayout:
                 incomingCr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
                             in_xer_so & 1;
                 if (vertexCount != 0) {
-                  carryVertexCopy = _malloc(positionOffset + (positionNormalColorFogSizes >> 0x18));
+                  carryVertexCopy = _malloc(fr.offsets[0] + (fr.fmt[3] >> 0x18));
                   savedConditionBits = (uint)(byte)((carryVertexCopy < 0) << 3 | (0 < carryVertexCopy) << 2 |
                                           (carryVertexCopy == 0) << 1 | in_xer_so & 1) << 0x1c |
                              (uint)(incomingCr1 & 0xf) << 0x18 | (uint)crField2PrimitiveModeCompare << 0x14 |
@@ -749,17 +735,17 @@ initVertexFormatLayout:
                 vertexRecord = (int)varWriteCursor + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
                 incomingCr3 = ((int)vertexCount < 0) << 3 | (0 < (int)vertexCount) << 2 | (vertexCount == 0) << 1 |
                             in_xer_so & 1;
-                _memcpy(vertexRecord,carryVertexCopy,positionOffset);
+                _memcpy(vertexRecord,carryVertexCopy,fr.offsets[0]);
               }
               varBytesRemaining = varBytesRemaining - (vertexDataBytes + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes);
               varWriteCursor = (uint *)((int)varWriteCursor + vertexDataBytes + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes);
               incomingCr4 = (0 < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < 0) << 2 | (vertexCountRemainderThenBatchVertexCount == 0) << 1 |
                           in_xer_so & 1;
-              _memcpy(varRecordStart,&vertexFormatWord0,0x2c);
+              _memcpy(varRecordStart,&fr.fmt[0],0x2c);
               *varRecordStart = primitiveMode;
               varRecordStart[1] = vertexCountRemainderThenBatchVertexCount;
-              positionSize = positionNormalColorFogSizes >> 0x18;
-              varRecordStart[2] = positionOffset + positionSize;
+              positionSize = fr.fmt[3] >> 0x18;
+              varRecordStart[2] = fr.offsets[0] + positionSize;
               if (0 < (int)vertexCountRemainderThenBatchVertexCount) {
                 do {
                   commandEntryPtr = (int *)0x0;
@@ -770,7 +756,7 @@ initVertexFormatLayout:
                   }
                   operands = commandCursor + 1;
                   hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
-                  vertexRecord = (int)varRecordStart + vertexIndex * (positionOffset + positionSize) + 0x2c;
+                  vertexRecord = (int)varRecordStart + vertexIndex * (fr.offsets[0] + positionSize) + 0x2c;
                   nextVertexIndex = vertexIndex;
                   switch(hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
                   default:
@@ -780,32 +766,32 @@ initVertexFormatLayout:
                   case 4:
                     if (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == 2) {
                       rawOperandWordC = *operands;
-                      *(uint *)(vertexRecord + positionOffset + 4) = commandCursor[2];
-                      *(uint *)(vertexRecord + positionOffset) = rawOperandWordC;
-                      if (0xb < (*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0))) {
-                        *(undefined4 *)(vertexRecord + positionOffset + 8) = 0;
+                      *(uint *)(vertexRecord + fr.offsets[0] + 4) = commandCursor[2];
+                      *(uint *)(vertexRecord + fr.offsets[0]) = rawOperandWordC;
+                      if (0xb < (*(unsigned char *)((unsigned char *)&(fr.fmt[3]) + 0))) {
+                        *(undefined4 *)(vertexRecord + fr.offsets[0] + 8) = 0;
                       }
 fillDefaultWComponent:
-                      if (0xf < (*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0))) {
-                        *(undefined4 *)(vertexRecord + positionOffset + 0xc) = 0x3f800000;
+                      if (0xf < (*(unsigned char *)((unsigned char *)&(fr.fmt[3]) + 0))) {
+                        *(undefined4 *)(vertexRecord + fr.offsets[0] + 0xc) = 0x3f800000;
                       }
                     }
                     else {
                       if (hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining == 3) {
                         rawOperandWordC = commandCursor[3];
                         rawOperandWordA = commandCursor[2];
-                        *(uint *)(vertexRecord + positionOffset) = *operands;
-                        *(uint *)(vertexRecord + positionOffset + 4) = rawOperandWordA;
-                        *(uint *)(vertexRecord + positionOffset + 8) = rawOperandWordC;
+                        *(uint *)(vertexRecord + fr.offsets[0]) = *operands;
+                        *(uint *)(vertexRecord + fr.offsets[0] + 4) = rawOperandWordA;
+                        *(uint *)(vertexRecord + fr.offsets[0] + 8) = rawOperandWordC;
                         goto fillDefaultWComponent;
                       }
                       rawOperandWordC = commandCursor[4];
                       rawOperandWordA = commandCursor[2];
                       rawOperandWordB = commandCursor[3];
-                      *(uint *)(vertexRecord + positionOffset) = *operands;
-                      *(uint *)(vertexRecord + positionOffset + 0xc) = rawOperandWordC;
-                      *(uint *)(vertexRecord + positionOffset + 4) = rawOperandWordA;
-                      *(uint *)(vertexRecord + positionOffset + 8) = rawOperandWordB;
+                      *(uint *)(vertexRecord + fr.offsets[0]) = *operands;
+                      *(uint *)(vertexRecord + fr.offsets[0] + 0xc) = rawOperandWordC;
+                      *(uint *)(vertexRecord + fr.offsets[0] + 4) = rawOperandWordA;
+                      *(uint *)(vertexRecord + fr.offsets[0] + 8) = rawOperandWordB;
                     }
                     nextVertexIndex = vertexIndex + 1;
                     incomingCr4 = ((int)nextVertexIndex < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndex) << 2 |
@@ -815,10 +801,10 @@ fillDefaultWComponent:
                   case 5:
                     rawOperandWordD = commandCursor[3];
                     rawOperandWordC = commandCursor[2];
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1]) = *operands;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = rawOperandWordD;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = rawOperandWordC;
-                    if ((*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 2)) == '\x10') {
+                    *(uint *)(vertexRecord + fr.offsets[2]) = *operands;
+                    *(uint *)(vertexRecord + fr.offsets[2] + 8) = rawOperandWordD;
+                    *(uint *)(vertexRecord + fr.offsets[2] + 4) = rawOperandWordC;
+                    if ((*(unsigned char *)((unsigned char *)&(fr.fmt[3]) + 2)) == '\x10') {
                       commandCursor[4] = 0x3f800000;
                     }
                     goto switchD_0003b6b4_caseD_0;
@@ -826,84 +812,84 @@ fillDefaultWComponent:
                     rawOperandWordD = commandCursor[4];
                     rawOperandWordB = commandCursor[2];
                     rawOperandWordC = commandCursor[3];
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1]) = *operands;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 0xc) = rawOperandWordD;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 4) = rawOperandWordB;
-                    *(uint *)(vertexRecord + fixedAttribOffsets[1] + 8) = rawOperandWordC;
+                    *(uint *)(vertexRecord + fr.offsets[2]) = *operands;
+                    *(uint *)(vertexRecord + fr.offsets[2] + 0xc) = rawOperandWordD;
+                    *(uint *)(vertexRecord + fr.offsets[2] + 4) = rawOperandWordB;
+                    *(uint *)(vertexRecord + fr.offsets[2] + 8) = rawOperandWordC;
                     goto switchD_0003b6b4_caseD_0;
                   case 7:
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[0];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[1];
                     goto copyFourRawOperandWords;
                   case 8:
                   case 9:
                   case 10:
                   case 0xb:
-                    nextFormatWord2ThenTexCoordR = 0;
-                    nextFormatWord3ThenTexCoordQ = 0x3f800000;
-                    nextFormatWord1ThenTexCoordT = 0;
-                    nextFormatWord0ThenTexCoordS = *operands;
+                    fr.next[2] = 0;
+                    fr.next[3] = 0x3f800000;
+                    fr.next[1] = 0;
+                    fr.next[0] = *operands;
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                     if (8 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
-                      nextFormatWord1ThenTexCoordT = commandCursor[2];
+                      fr.next[1] = commandCursor[2];
                       hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                     }
                     if (9 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
-                      nextFormatWord2ThenTexCoordR = commandCursor[3];
+                      fr.next[2] = commandCursor[3];
                       hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = *commandEntryPtr;
                     }
                     if (10 < hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) {
-                      nextFormatWord3ThenTexCoordQ = commandCursor[4];
+                      fr.next[3] = commandCursor[4];
                     }
-                    if ((*(unsigned char *)((unsigned char *)&(texCoordSizes0to3) + 0)) == '\x04') {
-                      *(uint *)(vertexRecord + texCoordOffsets[0]) = nextFormatWord0ThenTexCoordS;
+                    if ((*(unsigned char *)((unsigned char *)&(fr.fmt[5]) + 0)) == '\x04') {
+                      *(uint *)(vertexRecord + fr.offsets[8]) = fr.next[0];
                     }
-                    else if ((*(unsigned char *)((unsigned char *)&(texCoordSizes0to3) + 0)) == '\b') {
-                      *(uint *)(vertexRecord + texCoordOffsets[0]) = nextFormatWord0ThenTexCoordS;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 4) = nextFormatWord1ThenTexCoordT;
+                    else if ((*(unsigned char *)((unsigned char *)&(fr.fmt[5]) + 0)) == '\b') {
+                      *(uint *)(vertexRecord + fr.offsets[8]) = fr.next[0];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 4) = fr.next[1];
                     }
-                    else if ((*(unsigned char *)((unsigned char *)&(texCoordSizes0to3) + 0)) == '\f') {
-                      *(uint *)(vertexRecord + texCoordOffsets[0]) = nextFormatWord0ThenTexCoordS;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 8) = nextFormatWord2ThenTexCoordR;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 4) = nextFormatWord1ThenTexCoordT;
+                    else if ((*(unsigned char *)((unsigned char *)&(fr.fmt[5]) + 0)) == '\f') {
+                      *(uint *)(vertexRecord + fr.offsets[8]) = fr.next[0];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 8) = fr.next[2];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 4) = fr.next[1];
                     }
-                    else if ((*(unsigned char *)((unsigned char *)&(texCoordSizes0to3) + 0)) == '\x10') {
-                      *(uint *)(vertexRecord + texCoordOffsets[0]) = nextFormatWord0ThenTexCoordS;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 0xc) = nextFormatWord3ThenTexCoordQ;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 4) = nextFormatWord1ThenTexCoordT;
-                      *(uint *)(vertexRecord + texCoordOffsets[0] + 8) = nextFormatWord2ThenTexCoordR;
+                    else if ((*(unsigned char *)((unsigned char *)&(fr.fmt[5]) + 0)) == '\x10') {
+                      *(uint *)(vertexRecord + fr.offsets[8]) = fr.next[0];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 0xc) = fr.next[3];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 4) = fr.next[1];
+                      *(uint *)(vertexRecord + fr.offsets[8] + 8) = fr.next[2];
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 0xc:
                   case 0xd:
                   case 0xe:
-                    nextFormatWord6ThenMultiTexCoordR = 0;
-                    nextFormatWord7ThenMultiTexCoordQ = 0x3f800000;
-                    nextFormatWord4ThenMultiTexCoordS = commandCursor[2];
-                    nextFormatWord5ThenMultiTexCoordT = commandCursor[3];
+                    fr.next[6] = 0;
+                    fr.next[7] = 0x3f800000;
+                    fr.next[4] = commandCursor[2];
+                    fr.next[5] = commandCursor[3];
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = *commandEntryPtr;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = texCoordOffsets[*operands];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[8 + *operands];
                     if (0xc < attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) {
-                      nextFormatWord6ThenMultiTexCoordR = commandCursor[4];
+                      fr.next[6] = commandCursor[4];
                       attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = *commandEntryPtr;
                     }
                     if (0xd < attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes) {
-                      nextFormatWord7ThenMultiTexCoordQ = commandCursor[5];
+                      fr.next[7] = commandCursor[5];
                     }
-                    attribBytes = *(char *)((int)&texCoordSizes0to3 + *operands);
+                    attribBytes = *(char *)((int)&fr.fmt[5] + *operands);
                     if (attribBytes == '\b') {
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = fr.next[4];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = fr.next[5];
                     }
                     else if (attribBytes == '\f') {
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = nextFormatWord6ThenMultiTexCoordR;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = fr.next[4];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = fr.next[6];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = fr.next[5];
                     }
                     else if (attribBytes == '\x10') {
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = nextFormatWord4ThenMultiTexCoordS;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = nextFormatWord7ThenMultiTexCoordQ;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = nextFormatWord5ThenMultiTexCoordT;
-                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = nextFormatWord6ThenMultiTexCoordR;
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = fr.next[4];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 0xc) = fr.next[7];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 4) = fr.next[5];
+                      *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 8) = fr.next[6];
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 0xf:
@@ -913,8 +899,8 @@ fillDefaultWComponent:
                     attrib1fvZ = 0;
                     attribIndex = *operands;
                     attrib1fvX = commandCursor[2];
-                    attribBytes = attribSizes[attribIndex];
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     if (attribBytes == '\x04') {
                       *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1fvX;
                     }
@@ -942,8 +928,8 @@ fillDefaultWComponent:
                     attrib1svY = 0;
                     attrib1svZ = 0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleLow = (int)*(short *)(commandCursor + 2) ^ 0x80000000U;
                     intToDoubleHigh = 0x43300000;
                     convertedAttribYOrSingleX = (float)((double)CONCAT44(0x43300000,
@@ -978,9 +964,9 @@ storeAttribSingleComponent:
                     attrib1dvY = 0;
                     attrib1dvZ = 0;
                     attribIndex = *operands;
-                    attribBytes = attribSizes[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     attrib1dvX = (float)*(double *)(commandCursor + 2);
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     if (attribBytes == '\x04') {
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib1dvX;
                     }
@@ -1009,8 +995,8 @@ storeAttribSingleComponent:
                     attrib2fvZ = 0;
                     attribIndex = *operands;
                     attrib2fvX = commandCursor[2];
-                    attribBytes = attribSizes[attribIndex];
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     convertedAttribYOrSingleX = GH_U2F((unsigned int)(commandCursor[3]));
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib2fvY = convertedAttribYOrSingleX;
@@ -1044,8 +1030,8 @@ storeAttribSecondComponent:
                     attrib2svW = 0x3f800000;
                     attrib2svZ = 0;
                     attribIndex = *operands;
-                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000) -
@@ -1085,8 +1071,8 @@ storeAttribXForFourBytes:
                     attrib2dvZ = 0;
                     attribIndex = *operands;
                     attrib2dvX = (float)*(double *)(commandCursor + 2);
-                    attribBytes = attribSizes[attribIndex];
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     attrib2dvY = (float)*(double *)(commandCursor + 4);
                     if (attribBytes == '\x04') {
                       *(float *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining) = attrib2dvX;
@@ -1118,9 +1104,9 @@ storeAttribXForFourBytes:
                     attribIndex = *operands;
                     convertedAttribXOrW = GH_U2F((unsigned int)(commandCursor[2]));
                     attrib3fvX = convertedAttribXOrW;
-                    attribBytes = attribSizes[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     convertedAttribYOrSingleX = GH_U2F((unsigned int)(commandCursor[3]));
-                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = fr.offsets[16 + attribIndex];
                     attrib3fvY = convertedAttribYOrSingleX;
                     convertedAttribZOrShortY = GH_U2F((unsigned int)(commandCursor[4]));
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
@@ -1153,8 +1139,8 @@ storeAttribWZYForSixteenBytes:
                     attrib3svY = 0.0;
                     attrib3svW = 0x3f800000;
                     attribIndex = *operands;
-                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
@@ -1186,9 +1172,9 @@ storeAttribZYAtOffsets:
                     attrib3dvW = 0x3f800000;
                     attribIndex = *operands;
                     convertedAttribYOrSingleX = (float)*(double *)(commandCursor + 2);
-                    attribBytes = attribSizes[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     attrib3dvX = convertedAttribYOrSingleX;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     convertedAttribZOrShortY = (float)*(double *)(commandCursor + 4);
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib3dvY = convertedAttribZOrShortY;
@@ -1223,8 +1209,8 @@ storeAttrib3RemainingComponents:
                     attrib4ubvX = 0.0;
                     attrib4ubvY = 0.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
@@ -1261,8 +1247,8 @@ convertUintAttribForTwelveBytes:
                     attrib4NubvX = 0.0;
                     attrib4NubvY = 0.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
                     convertedAttribYOrSingleX = (GH_U2F((unsigned int)((*(byte *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
@@ -1300,8 +1286,8 @@ joined_r0x0003ca24:
                     attrib4ivY = 0.0;
                     attrib4ivW = 1.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2] ^ 0x80000000) -
@@ -1327,8 +1313,8 @@ joined_r0x0003ca24:
                     attrib4NivY = 0.0;
                     attrib4NivW = 1.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4NivX = (float)((double)CONCAT44(0x43300000,commandCursor[2] ^ 0x80000000) -
@@ -1368,8 +1354,8 @@ joined_r0x0003ca24:
                     attrib4bvY = 0.0;
                     attrib4bvW = 1.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(char *)(commandCursor + 2) ^ 0x80000000) -
@@ -1394,8 +1380,8 @@ joined_r0x0003ca24:
                     attrib4NbvY = 0.0;
                     attrib4NbvW = 1.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4NbvX = (float)((double)CONCAT44(0x43300000,
@@ -1438,8 +1424,8 @@ joined_r0x0003ca24:
                     attrib4usvX = 0.0;
                     attrib4usvY = 0.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
                     convertedAttribYOrSingleX = GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0;
@@ -1463,8 +1449,8 @@ convertUshortAttribForFourBytes:
                     attrib4NusvX = 0.0;
                     attrib4NusvY = 0.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     uintToFloatMagicA = 0x4b000000;
                     uintToFloatMagicB = 0x4b000000;
                     convertedAttribYOrSingleX = (GH_U2F((unsigned int)((*(ushort *)(commandCursor + 2) | 0x4b000000))) - 8388608.0) *
@@ -1491,8 +1477,8 @@ convertNormalizedUshortAttribForFourBytes:
                     attrib4uivY = 0.0;
                     attrib4uivW = 1.0;
                     attribIndex = *operands;
-                    attribBytes = attribSizes[attribIndex];
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     intToDoubleHigh = 0x43300000;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70);
                     attrib4uivX = convertedAttribXOrW;
@@ -1510,8 +1496,8 @@ convertNormalizedUshortAttribForFourBytes:
                     attrib4NuivY = 0.0;
                     attrib4NuivW = 1.0;
                     attribIndex = *operands;
-                    attribBytes = attribSizes[attribIndex];
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     intToDoubleHigh = 0x43300000;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70) *
                             FLOAT_00108e6c;
@@ -1537,10 +1523,10 @@ convertNormalizedUshortAttribForFourBytes:
                     attribIndex = *operands;
                     attrib4fvX = convertedAttribYOrSingleX;
                     convertedAttribZOrShortY = GH_U2F((unsigned int)(commandCursor[3]));
-                    attribBytes = attribSizes[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     attrib4fvY = convertedAttribZOrShortY;
                     convertedAttribWOrZ = GH_U2F((unsigned int)(commandCursor[4]));
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     attrib4fvZ = convertedAttribWOrZ;
                     convertedAttribXOrW = GH_U2F((unsigned int)(commandCursor[5]));
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
@@ -1557,8 +1543,8 @@ joined_r0x0003d058:
                     attrib4svY = 0.0;
                     attrib4svW = 1.0;
                     attribIndex = *operands;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     convertedAttribXOrW = (float)((double)CONCAT44(0x43300000,
                                                      (int)*(short *)(commandCursor + 2) ^ 0x80000000) -
@@ -1618,8 +1604,8 @@ testAttribIndexAfterIntegerAttrib:
                     attrib4NsvY = 0.0;
                     attrib4NsvW = 1.0;
                     attribIndex = *operands;
-                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = attribOffsets[attribIndex];
-                    attribBytes = attribSizes[attribIndex];
+                    attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = fr.offsets[16 + attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     intToDoubleHigh = 0x43300000;
                     hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = vertexRecord + attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
                     attrib4NsvX = (float)((double)CONCAT44(0x43300000,commandCursor[2]) - DOUBLE_00108d70) *
@@ -1661,9 +1647,9 @@ testAttribIndexAfterFloatAttrib:
                     attrib4dvY = 0.0;
                     attribIndex = *operands;
                     convertedAttribYOrSingleX = (float)*(double *)(commandCursor + 2);
-                    attribBytes = attribSizes[attribIndex];
+                    attribBytes = ((byte *)&fr.fmt[7])[attribIndex];
                     attrib4dvX = convertedAttribYOrSingleX;
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribOffsets[attribIndex];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[16 + attribIndex];
                     convertedAttribZOrShortY = (float)*(double *)(commandCursor + 4);
                     attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining;
                     attrib4dvY = convertedAttribZOrShortY;
@@ -1686,25 +1672,25 @@ storeAttrib3ZYAtOffsets:
                     if (0 < (int)operandCopyCount) {
                       do {
                         attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes = hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 1;
-                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4 + fixedAttribOffsets[4]) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 2];
+                        *(uint *)(vertexRecord + hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining * 4 + fr.offsets[5]) = commandCursor[hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining + 2];
                         operandCopyCount = *operands;
                         hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes;
                       } while (attribDestinationThenAttribTableOffsetThenRecordHeaderBytesThenListRecordThenTexCoordCommandTypeThenCopyIndexNextThenArrayDataBytes < (int)operandCopyCount);
                     }
-                    if ((int)operandCopyCount < (int)(uint)(attribSizes[0] >> 2)) {
-                      dstCursor = (undefined4 *)(vertexRecord + operandCopyCount * 4 + fixedAttribOffsets[4]);
+                    if ((int)operandCopyCount < (int)(uint)(((byte *)&fr.fmt[7])[0] >> 2)) {
+                      dstCursor = (undefined4 *)(vertexRecord + operandCopyCount * 4 + fr.offsets[5]);
                       do {
                         *dstCursor = 0;
                         operandCopyCount = operandCopyCount + 1;
                         dstCursor = dstCursor + 1;
-                      } while ((int)operandCopyCount < (int)(uint)(attribSizes[0] >> 2));
+                      } while ((int)operandCopyCount < (int)(uint)(((byte *)&fr.fmt[7])[0] >> 2));
                     }
                     goto switchD_0003b6b4_caseD_0;
                   case 0x27:
-                    *(uint *)(vertexRecord + fixedAttribOffsets[2]) = *operands;
+                    *(uint *)(vertexRecord + fr.offsets[3]) = *operands;
                     goto switchD_0003b6b4_caseD_0;
                   case 0x28:
-                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fixedAttribOffsets[3];
+                    hashChainEntryThenCopyIndexThenCommandKindThenRecordBytesThenAttribOffsetThenRemaining = fr.offsets[4];
 copyFourRawOperandWords:
                     rawOperandWordD = commandCursor[3];
                     rawOperandWordC = commandCursor[2];
@@ -1720,7 +1706,7 @@ copyPositionIfAttribIndexZero:
                     incomingCr4 = ((int)nextVertexIndexForCompare < (int)vertexCountRemainderThenBatchVertexCount) << 3 | ((int)vertexCountRemainderThenBatchVertexCount < (int)nextVertexIndexForCompare) << 2 |
                                 (nextVertexIndexForCompare == vertexCountRemainderThenBatchVertexCount) << 1 | in_xer_so & 1;
 copyVertexRecordToOutput:
-                    _memcpy(vertexRecord + positionOffset + (uint)(*(unsigned char *)((unsigned char *)&(positionNormalColorFogSizes) + 0)),vertexRecord,positionOffset);
+                    _memcpy(vertexRecord + fr.offsets[0] + (uint)(*(unsigned char *)((unsigned char *)&(fr.fmt[3]) + 0)),vertexRecord,fr.offsets[0]);
                     nextVertexIndex = vertexIndex + 1;
                   }
 switchD_0003b6b4_caseD_0:
@@ -1732,12 +1718,12 @@ switchD_0003b6b4_caseD_0:
                   }
                   loopIndex = loopIndex + 1;
                   if (!(bool)(incomingCr4 >> 3)) break;
-                  positionSize = positionNormalColorFogSizes >> 0x18;
+                  positionSize = fr.fmt[3] >> 0x18;
                   vertexIndex = nextVertexIndex;
                 } while( true );
               }
               if (!(bool)((byte)(savedConditionBits >> 0x1d) & 1)) {
-                _memcpy(carryVertexCopy,vertexRecord,positionOffset);
+                _memcpy(carryVertexCopy,vertexRecord,fr.offsets[0]);
               }
               noVerticesLeft = (bool)((incomingCr3 & 2) >> 1);
             }
