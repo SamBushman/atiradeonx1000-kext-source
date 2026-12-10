@@ -5097,7 +5097,7 @@ opcodeCase6:
         { float dotSquared = operandComponent * operandComponent;
           float srcC0Squared = srcC[0] * srcC[0];
           double oneMinusDotSq = 1.0 - (double)dotSquared;
-          sqrtValue = (double)(float)GH_FMADD(-(double)srcC0Squared, oneMinusDotSq, 1.0); }
+          sqrtValue = (double)(float)GH_FNMSUB((double)srcC0Squared, oneMinusDotSq, 1.0); }
         if (!((float)sqrtValue < 0.0f)) {
           operandComponent = srcC[0] * operandComponent;
           sqrtResult = _sqrt(sqrtValue);

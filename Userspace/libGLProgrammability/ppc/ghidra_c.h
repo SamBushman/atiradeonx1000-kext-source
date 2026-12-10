@@ -128,3 +128,5 @@ static inline float GH_U2F(unsigned int u) { union { unsigned int u; float f; } 
 static inline float GH_FMADDS(float a, float b, float c) { float r; __asm__("fmadds %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
 /* #244: ONE double-precision fused multiply-add (the stock's `fmadd`) on float/double operands, for sites where gcc 7 would narrow the written double expression to a single-precision fmadds */
 static inline double GH_FMADD(double a, double b, double c) { double r; __asm__("fmadd %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
+/* #244: ONE double-precision fnmsub: -(a*b - c). Not fma(-a,b,c): the two differ in the sign of an exact zero result (-0.0 vs +0.0) */
+static inline double GH_FNMSUB(double a, double b, double c) { double r; __asm__("fnmsub %0,%1,%2,%3" : "=f"(r) : "f"(a), "f"(b), "f"(c)); return r; }
