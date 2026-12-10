@@ -736,6 +736,9 @@ int _EmulateOp(compileContext, inst, hashSet)
   int inst;
   undefined4 hashSet;
 {
+  float refractEta2;
+  double refractOneMinusDot2;
+  float accumF;   /* #243: single-precision accumulator (stock: fmadds; the double accumulator rounded twice) */
   bool wCompareResult;
   float clampLoweredW;
   float clampLowered;
@@ -1099,7 +1102,7 @@ setScalarResult:
     exp2Value = _exp2((double)src0[3]);
     goto storeDestInfo2;
   case 0x12:
-    mathAccumulator = 0.0;
+    accumF = 0.0;
     sizeMinusOne = *(uint *)(inst + 0x10) >> 0x1a & 3;
     if (sizeMinusOne != 0xffffffff) {
       remainingCount = sizeMinusOne + 1;
@@ -1107,11 +1110,11 @@ setScalarResult:
       do {
         component = *srcComponentCursor;
         srcComponentCursor = srcComponentCursor + 1;
-        mathAccumulator = (double)(float)((double)component * (double)component + mathAccumulator);
+        accumF = component * component + accumF;
         remainingCount = remainingCount + -1;
       } while (remainingCount != 0);
     }
-    mathAccumulator = _sqrt(mathAccumulator);
+    mathAccumulator = _sqrt((double)accumF);
 loopSetScalarResult2:
     scalarResult = (float)mathAccumulator;
 storeDestInfo:
@@ -1169,7 +1172,7 @@ storeDestInfo2:
     *(float *)(destInfo + 0x20) = (float)exp2Value;
     goto loopCheckFoldFailed;
   case 0x15:
-    sqrtValue = 0.0;
+    accumF = 0.0;
     sizeMinusOne = *(uint *)(inst + 0x10) >> 0x1a & 3;
     if (sizeMinusOne != 0xffffffff) {
       remainingCount = sizeMinusOne + 1;
@@ -1177,10 +1180,11 @@ storeDestInfo2:
       do {
         component = *srcComponentCursor;
         srcComponentCursor = srcComponentCursor + 1;
-        sqrtValue = (double)(float)((double)component * (double)component + sqrtValue);
+        accumF = component * component + accumF;
         remainingCount = remainingCount + -1;
       } while (remainingCount != 0);
     }
+    sqrtValue = (double)accumF;
     sqrtResult = _sqrt(sqrtValue);
     componentIndex2 = 0;
     if ((*(uint *)(inst + 0x10) >> 0x1a & 3) != 0xffffffff) {
@@ -1480,15 +1484,15 @@ loopSetFoldFailed:
     break;
   case 0x2b:
     if (*compileContext - 0x8b30U < 2) {
-      mathAccumulator = 0.0;
+      accumF = 0.0;
       componentIndex2 = 0;
       for (remainingComponents = (*(uint *)(inst + 0x10) >> 0x1a & 3) + 1; remainingComponents != 0; remainingComponents = remainingComponents + -1)
       {
-        mathAccumulator = (double)(float)((double)(src0[componentIndex2] - src1[componentIndex2]) *
-                                 (double)(src0[componentIndex2] - src1[componentIndex2]) + mathAccumulator);
+        accumF = (src0[componentIndex2] - src1[componentIndex2]) *
+                                 (src0[componentIndex2] - src1[componentIndex2]) + accumF;
         componentIndex2 = componentIndex2 + 1;
       }
-      mathAccumulator = _sqrt(mathAccumulator);
+      mathAccumulator = _sqrt((double)accumF);
 loopSetScalarResult3:
       scalarResult = (float)mathAccumulator;
       goto loopSetFoldFailed;
@@ -1988,7 +1992,9 @@ loopSetResultKnown:
       componentIndex = componentIndex + 1;
     }
     operandComponent = *src2;
-    sqrtValue = (double)-(operandComponent * operandComponent * (1.0 - scalarResult * scalarResult) - 1.0);
+    refractEta2 = operandComponent * operandComponent;   /* stock 0x97c0edc8: fmuls single, then fsub + fnmsub in DOUBLE, one frsp */
+    refractOneMinusDot2 = 1.0 - (double)(scalarResult * scalarResult);
+    sqrtValue = (double)(float)-((double)refractEta2 * refractOneMinusDot2 - 1.0);
     if (!(sqrtValue < 0.0)) {
       sqrtResult = _sqrt(sqrtValue);
       scalarResult = (float)((double)(operandComponent * scalarResult) + sqrtResult);
