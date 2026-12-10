@@ -1454,7 +1454,8 @@ loopSetFlags:
     break;
   case 0x1b:
     status = 0;
-    ava_render_slot(ctx,(int)GH_F2U((float)(SUB41(*value,0))),(int)(char)*(undefined4 *)(ctx + 0x114),
+    /* #236: the stock passes extsb(*(word *)value) (lwz + extsb), not the bits of the float converted from the byte (the decompile's GH_F2U((float)SUB41(..)) converted the byte with the int->float magic idiom) */
+    ava_render_slot(ctx,(int)(signed char)SUB41(*value,0),(int)(char)*(undefined4 *)(ctx + 0x114),
                  ctx + 0x10c,*(undefined4 *)(ctx + 0x118));
     hue = *(float *)(ctx + 300);
     brightness = *(float *)(ctx + 0x134);
