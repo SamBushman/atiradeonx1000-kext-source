@@ -8946,12 +8946,12 @@ int gld_fillCapsBlock(ctx, stateBlock, pixelFormat)
   stateBlock[0x36] = 0x8837;
   stateBlock[0x3e] = 0;
   stateBlock[0x42] = 0;
-  /* OpenGL 2.x backport (tiger-opengl2-backport #8, Dec 7 2026): stock ORs 0xffb7ffff, which leaves bit 22
-   * (GL_ARB_draw_buffers) and bit 19 (GL_ARB_texture_non_power_of_two) of the extension word clear. 0xfff7ffff sets
-   * bit 22 only: multiple render targets already work in the driver (Tests/evidence/ogl2_probe_stock_dec07.md).
-   * Bit 19 stays clear until non-power-of-two REPEAT/mipmapped textures work (#9); with it set they sample wrongly or
-   * are rejected. Deliberate deviation from stock. */
-  stateBlock[0x49] = stateBlock[0x49] | 0xffffffff; /* #9: NPOT bit set for the REPEAT-emulation work; see ogl2 NPOT evidence */
+  /* OpenGL 2.x backport (tiger-opengl2-backport #8, #9): stock ORs 0xffb7ffff into the extension word, which leaves bit 22
+   * (GL_ARB_draw_buffers) and bit 19 (GL_ARB_texture_non_power_of_two) clear. This build ORs 0xffffffff, setting both:
+   * multiple render targets work in the driver (Tests/evidence/ogl2_probe_stock_dec07.md), and non-power-of-two textures
+   * work, REPEAT / MIRRORED_REPEAT being emulated in the fragment shader over the hardware's CLAMP_TO_EDGE
+   * (ilEmitNpotWrap, gld_npotRepeatMaskForUnit; Tests/evidence/ogl2_npot_dec08.md). Deliberate deviation from stock. */
+  stateBlock[0x49] = stateBlock[0x49] | 0xffffffff;
   stateBlock[0x4b] = stateBlock[0x4b] | 0xf4fc;
   *(undefined2 *)((int)stateBlock + 0xee) = 0x12;
   stateBlock[0x4a] = stateBlock[0x4a] | 0x447f9e7;
