@@ -1,0 +1,48 @@
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine") -> redirected to "/Users/bushmas/rung3/gleng_B10/gleng_link/GLEngine_rebuilt"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver") -> redirected to "/Users/bushmas/rung3/gld_B7/gld_link/ATIRadeonX1000GLDriver_renamed"
+gld_redirect: NSCreateObjectFileImageFromFile result=1
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver") passthrough
+gld_redirect: NSCreateObjectFileImageFromFile("/System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLRendererFloat.bundle/GLRendererFloat") passthrough
+GL_VERSION 2.1 ATI-1.4.19
+1. glCallLists element types
+  OK  GL_BYTE {3,7} -> list 7 (want 7)
+  OK  GL_UNSIGNED_BYTE {200,9} -> list 9 (want 9)
+  OK  GL_SHORT {12,21} -> list 21 (want 21)
+  OK  GL_UNSIGNED_SHORT {65000,33} -> list 33 (want 33)
+  OK  GL_INT {5,150,44} -> list 44 (want 44)
+  OK  GL_UNSIGNED_INT {70,0x80000001,120} -> list 120 (want 120)
+  OK  GL_FLOAT {4,90,17} -> list 17 (want 17)
+  OK  GL_2_BYTES {0x000a,0x0037} -> list 55 (want 55)
+  OK  GL_3_BYTES -> list 77 (want 77)
+  OK  GL_4_BYTES -> list 99 (want 99)
+  OK  GL_INT {-1} base 100 -> list 99 (want 99)
+  OK  GL_SHORT {-5} base 100 -> list 95 (want 95)
+  OK  GL_BYTE {-2} base 100 -> list 98 (want 98)
+2. pixel maps
+  OK  glPixelMapfv/glGetPixelMapfv [0] = 0 (want 0)
+  OK  glPixelMapfv/glGetPixelMapfv [1] = 0.25 (want 0.25)
+  OK  glPixelMapfv/glGetPixelMapfv [2] = 0.5 (want 0.5)
+  OK  glPixelMapfv/glGetPixelMapfv [3] = 1 (want 1)
+  OK  glPixelMapuiv -> glGetPixelMapfv [0] = 0 (want 0)
+  OK  glPixelMapuiv -> glGetPixelMapfv [1] = 0.25 (want 0.25)
+  OK  glPixelMapuiv -> glGetPixelMapfv [2] = 0.5 (want 0.5)
+  OK  glPixelMapuiv -> glGetPixelMapfv [3] = 1 (want 1)
+  OK  glGetPixelMapuiv [0] = 0 (want ~0)
+  OK  glGetPixelMapuiv [1] = 1073741823 (want ~1073741824)
+  OK  glGetPixelMapuiv [2] = 2147483647 (want ~2147483648)
+  OK  glGetPixelMapuiv [3] = 4294967295 (want ~4294967295)
+  OK  glPixelMapusv -> glGetPixelMapfv [0] = 0 (want 0)
+  OK  glGetPixelMapusv [0] = 0 (want 0)
+  OK  glPixelMapusv -> glGetPixelMapfv [1] = 0.250004 (want 0.250004)
+  OK  glGetPixelMapusv [1] = 16384 (want 16384)
+  OK  glPixelMapusv -> glGetPixelMapfv [2] = 0.500008 (want 0.500008)
+  OK  glGetPixelMapusv [2] = 32768 (want 32768)
+  OK  glPixelMapusv -> glGetPixelMapfv [3] = 1 (want 1)
+  OK  glGetPixelMapusv [3] = 65535 (want 65535)
+3. histogram
+  OK  GL_UNSIGNED_INT red bin3=4 bin0=0 (want 4, 0)
+  OK  GL_UNSIGNED_INT green bin0=4 bin3=0 (want 4, 0)
+  OK  GL_INT blue bin3=4 bin0=0 (want 4, 0)
+  OK  GL_FLOAT alpha bin3=4 bin0=0 (want 4, 0)
+RESULT: PASS (0 mismatches)
