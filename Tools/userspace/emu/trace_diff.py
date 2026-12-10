@@ -15,6 +15,7 @@ not recorded: how a compiler lays out its frame is not external.
 """
 import sys, os, struct, zlib, bisect, random, re, math
 FLOAT_EXACT = os.environ.get('TD_FLOATEXACT') == '1'
+FIXARG = os.environ.get('TD_FIXARG', '')
 FLOAT_GRID = os.environ.get('TD_FLOATGRID') == '1'    # #244 dec 9: half of the double arguments are k/N for N in the colour/normalised denominators: a fused vs an unfused a*b+c differs EXACTLY on such values (random floats hit a double-rounding or fusion-boundary case with p~2^-24)
 GRID_DEN = (255, 65535, 127, 32767, 31, 63, 15, 7, 3, 1023, 4095, 100, 10)
 ENTRYARGS = os.environ.get('TD_ENTRYARGS') == '1'      # TD_ENTRYARGS=1: at every call of an in-image function (a ledger entry) the words the caller itself wrote into its own frame at the pointer arguments r3..r10 are recorded and compared per callee name (stock vs rebuilt): the content of a stack record handed to a callee, which the ordinary event stream never shows when the callee faults / returns before reading it
@@ -658,6 +659,9 @@ class Gen:
             elif ch == 'f': da.append(self.dbl()); ia.append(self.int_())
             elif ch == 'd': da.append(self.dbl()); ia += [self.int_(), self.int_()]
         ia = (ia + [self.int_() for _ in range(8)])[:8]
+        if FIXARG:       # TD_FIXARG='1=27,2=0': force integer argument registers (r3 = index 0) to a value (#236: reach one case of a switch on an argument)
+            for kv in FIXARG.split(','):
+                k, v = kv.split('='); ia[int(k)] = int(v, 0) & 0xffffffff
         da = (da + [self.dbl() for _ in range(13)])[:13]
         sw = [(0 if (k := self.r.randrange(4)) == 0 else self.ptr() if k < 3 else self.int_()) for _ in range(16)]
         return ia, da, sw
