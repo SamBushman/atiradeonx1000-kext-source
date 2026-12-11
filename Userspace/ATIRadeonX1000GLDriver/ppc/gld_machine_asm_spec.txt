@@ -1,0 +1,29 @@
+# machine-assembler rows: R300VMachineAssembler__transitionState (event*5+state in the 25-entry tables 0x1e6668/0x1e66cc) and the vslot65 thunks (this, node, compiler) -> ConstRecord__emitStores
+type TIARR 0x400
+  randfill 0x00 0x400 4096
+type TOBJ 0x100
+  randfill 0x00 0x100 4096
+  u32 0x1c 0 4
+  u32 0x58 4 20
+  ptr 0x44 TIARR
+func R300VMachineAssembler__transitionState
+  arg 0 ptr TOBJ
+  arg 1 int 0 4
+type CSUB 0x400
+  randfill 0x00 0x400 4096
+type COMP 0x600
+  randfill 0x00 0x600 4096
+  ptr 0x398 CSUB
+type NODE 0x200
+  randfill 0x00 0x200 4096
+  u32 0x98 2 4
+type MA 0x200
+  randfill 0x00 0x200 4096
+func R300MachineAssembler__vslot65_declareNodeRegisters
+  arg 0 ptr MA
+  arg 1 ptr NODE
+  arg 2 ptr COMP
+func R520MachineAssembler__vslot65_declareNodeRegisters
+  arg 0 ptr MA
+  arg 1 ptr NODE
+  arg 2 ptr COMP
