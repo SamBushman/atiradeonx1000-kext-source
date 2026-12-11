@@ -101,6 +101,20 @@ for s in m.syms:
 TOOLCHAIN_FN = set(cfg.get('toolchain_functions', [])) | {'dyld_stub_binding_helper', 'cfm_stub_binding_helper', '__dyld_func_lookup', '___initialize_Cplusplus'} | opts['exclude']
 TOOLCHAIN_RE = re.compile(r'^(save|rest)(FP|GP|GPR|VR|F|G)\w*$|^(saveFP|restFP)$|^_*dyld_func_lookup_(call|island)\w*$')   # the last: crt long-branch thunks `b __dyld_func_lookup` (issue #227)
 TOOLCHAIN_RANGES = [(int(a, 16), int(b, 16)) for a, b in cfg.get('toolchain_addr_ranges', [])]
+EH_BLOBS = []     # (address, FDE range, LSDA address, CFI bytes, CIE): functions with C++ landing pads, linked from the stock words (#325, cfg eh_raw_landing_pads)
+if cfg.get('eh_raw_landing_pads'):
+    import eh_frame_fdes, eh_raw
+    _cies, _fd = eh_frame_fdes.parse_eh(stock)
+    _lp_fns = set()
+    for _l in list(open(os.path.join(corpus, 'eh_callsites.tsv')))[1:]:
+        _f = _l.rstrip('\n').split('\t')
+        if _f[4] != '-':
+            _lp_fns.add(int(_f[0], 16))
+    for _d in _fd:
+        if _d['pc'] in _lp_fns and _d['lsda']:
+            EH_BLOBS.append((_d['pc'], _d['range'], _d['lsda'], _d['cfi'], _cies[_d['cie']]))
+            TOOLCHAIN_RANGES.append((_d['pc'], _d['pc'] + _d['range']))
+    print('eh raw: %d functions with landing pads linked from the stock words' % len(EH_BLOBS))
 def toolchain_fn(name, addr=None):
     return name in TOOLCHAIN_FN or bool(TOOLCHAIN_RE.match(name)) or (addr is not None and any(lo <= addr < hi for lo, hi in TOOLCHAIN_RANGES))
 TOOLCHAIN_DATA = set(cfg.get('toolchain_data', [])) | {'dyld__mh_dylib_header', 'dyld_lazy_symbol_binding_entry_point', 'dyld_func_lookup_pointer', 'dyld__mh_bundle_header', '__mh_bundle_header', '__mh_dylib_header', '__mh_execute_header'}
@@ -1022,6 +1036,8 @@ def clipped_lines(lo_, ws_):
         a_ = lo_ + 4 * i_
         if a_ in tg_:
             out_.append('Lre_%x_%x:' % (lo_, a_))
+        for _ml in raw_mid_labels.get(a_, []) if 'raw_mid_labels' in globals() else []:
+            out_ += ['.globl %s' % _ml, '%s:' % _ml]
         if i_ in fx_:
             out_.append(pic_word(a_, w_, fx_[i_][0], fx_[i_][1]))
         elif w_ == 0x429f0005 and fx_:
@@ -1070,6 +1086,7 @@ def fn_symbol_for(addr):
     return None
 
 targets = set()        # data addresses that need a label
+glob_targets = set()   # the ones raw code (code.s, another object) refers to: their LD_<address> label must be global
 for _nm, _sp in cfg.get('data_anchors', {}).items():
     targets.add(int(_sp['base'], 16))      # the object a PIC anchor is measured from needs a label
 # data objects no pointer word and no anchor reaches (a token stream nothing in the stock references) get their LD_<address> label from the config, so a `target` row can name them
@@ -1085,12 +1102,30 @@ def register_raw(t, ext):
     for _i, (_k, _t, _r) in pic_fixups(ext[0], [struct.unpack('>I', m.read(_a, 4))[0] for _a in range(ext[0], ext[1], 4)]).items():
         if m.sec_at(_t) is not None:
             targets.add(_t)           # the constant a PIC-base access of the entry reaches needs its label
+            glob_targets.add(_t)
 for _a in cfg.get('extra_raw_entries', []):      # code a name used by the decompile (`label_overrides`) stands for, with no function and no data word reaching it (a Ghidra thunk, `b <fn>`)
     _a = int(_a, 16)
     register_raw(_a, next((e_ for e_ in extents if e_[0] == _a), None) or (_a, _a + 4))
 for _a, _sz, _nm in failed_fns:
     register_raw(_a, (_a, _a + _sz))
     raw_extra_labels[_a].append(fn_label.get(_nm, _nm))
+raw_mid_labels = collections.defaultdict(list)
+for _a, _rng, _ls, _cfi, _cie in EH_BLOBS:
+    register_raw(_a, (_a, _a + _rng))
+    _in = [(_la, fn_label.get(_ln, _ln)) for _la, _ls_, _ln, _lp in sorted(ledger) if _a <= _la < _a + _rng and not _lp.startswith('landing_pads/')]
+    for _k, (_la, _lab) in enumerate(_in):
+        if _la == _a or (_k == 0 and _in[0][0] != _a):
+            raw_extra_labels[_a].append(_lab)       # the entry (a function whose ledger address is a word after the FDE's start: ___cxa_call_unexpected_97c19d00)
+        else:
+            raw_mid_labels[_la].append(_lab)
+    _lsda_b, _ents, _tenc = eh_raw.parse_lsda(lambda a_, n_: m.read(a_, n_), _ls)
+    for _e in _ents:
+        _v = struct.unpack('>i', m.read(_e, 4))[0]
+        if _v:
+            _t = (_v & 0xffffffff) if _tenc == 0 else struct.unpack('>I', m.read((_e + _v) & 0xffffffff, 4))[0]
+            if m.sec_at(_t) is not None:
+                targets.add(_t)
+                glob_targets.add(_t)
 def raw_entry_asm():
     """the raw entries as assembler: the stock words, relative branches symbolic (via stubs), and a branch to whatever follows the block when its
     last instruction is not an unconditional transfer (b / blr / bctr), since the next stock block is not laid out after it here"""
@@ -1113,6 +1148,11 @@ def raw_entry_asm():
                 raise SystemExit('raw entry 0x%x falls through to 0x%x, which has no symbol' % (t_, hi_))
             out_.append('b %s' % clip_stub(hi_, n_))
         out_.append(clip_stub_asm().replace('\\n', '\n') + '.text')
+    if EH_BLOBS:
+        _pc = struct.unpack('>I', m.read(EH_BLOBS[0][4]['pers_ptr_addr'], 4))[0]
+        def _lab_code(a_):
+            return '_raw_entry_%x' % a_ if a_ in raw_entries else code_target_name(a_)
+        out_ += eh_raw.emit([(a_, r_, l_, c_) for a_, r_, l_, c_, _ in EH_BLOBS], lambda a_, n_: m.read(a_, n_), _lab_code, first_name_of, _pc)
     return out_
 word_expr = {}         # addr -> asm expression for that word (pointer words), decided in pass 1
 clipped_at = {start_: names_[0] for names_, words_, target_, start_ in clipped_blocks}
@@ -1264,6 +1304,8 @@ def emit_label(a):
         S.append('%s:' % nm)
     if a in targets and ld(a) not in defined:   # a `target` row naming the object a `data` row already labelled (r35) must not label it twice
         defined.add(ld(a))
+        if a in glob_targets:
+            S.append('.globl %s' % ld(a))
         S.append('%s:' % ld(a))
 
 label_positions = sorted(set(a2 for a2 in names_at if names_at[a2]) | set(targets))
@@ -1478,7 +1520,7 @@ gl_protos = None
 if cfg.get('gl_headers'):
     import fix_gl_stubs
     gl_protos = fix_gl_stubs.parse_prototypes(cfg['gl_headers'])
-dropped_addr = {n_: a_ for a_, s_, n_, p_ in ledger if toolchain_fn(n_, a_) or toolchain_fn(fn_label.get(n_, ''))}
+dropped_addr = {n_: a_ for a_, s_, n_, p_ in ledger if (toolchain_fn(n_, a_) or toolchain_fn(fn_label.get(n_, ''))) and not any(b_[0] <= a_ < b_[0] + b_[1] for b_ in EH_BLOBS)}   # a function linked from the stock words has a label: its name is not a number
 _part_files = [('', f) for f in sorted(os.listdir(corpus)) if re.match(r'part_\d+\.c$', f)]
 for d_ in EXTRA_DIRS:
     _part_files += [(d_, f) for f in sorted(os.listdir(os.path.join(corpus, d_))) if re.match(r'part_\d+\.c$', f)]
