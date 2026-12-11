@@ -2603,7 +2603,7 @@ int TIntermediate__copyConstUnion(this, intermConstantUnion)
   oldConstArray = *(int *)(intermConstantUnion + 0x30);
   resultNode = (unsigned char *)0x0;
   if (oldConstArray != 0) {
-    (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp1);
+    (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp1,intermConstantUnion);
     typeTemp1[0] = &PTR___ZN5TTypeD1Ev_a7b7cff8;
     if ((typeTemp1Bits >> 0x13 & 0x3f) == 0xe) {
       (**(code **)(*(int *)intermConstantUnion + 0x38))(typeTemp2,intermConstantUnion);
@@ -3802,8 +3802,7 @@ int TIntermConstantUnion__traverse(this, intermTraverser)
   }
                     
                     
-  (**(code **)(intermTraverser + 4))(this);
-  return;
+  return ((int (*)())(*(code **)(intermTraverser + 4)))(this,intermTraverser);   /* stock: lwz r12,4(r4); mtctr r12; bctr - r3 AND r4 reach the callback unchanged (a 1-arg call worked only by -O0 register luck; found by the instrumented image, #181) */
 }
 
 /* TIntermBinary__traverse @ 0x97b97d68 (324 bytes) */

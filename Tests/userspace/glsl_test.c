@@ -32,6 +32,13 @@ static char *slurp(const char *path, long *len) {
     char *b = malloc(n + 1); if (fread(b, 1, n, f) != (size_t)n) { fclose(f); return NULL; } b[n] = 0; fclose(f); if (len) *len = n; return b;
 }
 
+/* GT_STACKFILL=<hex word>: fill 64 KB of stack below the caller with that word right before each library call (issue #181: an uninitialised stack read in either image
+ * makes the output depend on the fill word; run once with 0 and once with 5a5a5a5a and compare). Unset: no fill (the original behaviour). */
+static unsigned gt_fill; static int gt_fill_on;
+static void __attribute__((noinline)) stack_fill(void) { volatile unsigned buf[16384]; for (int i = 0; i < 16384; i++) buf[i] = gt_fill; }
+#define FILL() do { if (gt_fill_on) stack_fill(); } while (0)
+
+typedef int (*abr_t)(void *, unsigned long, const char *);
 static void run_child(const char *lib, const char *shader, int lang, const char *outpath) {
     if (strcmp(outpath, "/dev/stdout")) alarm(60);   /* not in --one (gdb) mode */
     FILE *out = fopen(outpath, "w"); if (!out) _exit(2);
@@ -43,13 +50,17 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
     mk_t mkl = dlsym(L, "ShConstructLinker"); int (*link)(void *, void **, int, int, int) = dlsym(L, "ShLink");
     const char *(*getlp)(void *) = dlsym(L, "ShGetLinkerShaderToProgramString"), *(*getlb)(void *) = dlsym(L, "ShGetLinkerBindingTable");
     const char *(*getls)(void *) = dlsym(L, "ShGetLinkerStats"), *(*getlpp)(void *) = dlsym(L, "ShGetLinkerPPStream");
+    { const char *sf = getenv("GT_STACKFILL"); if (sf) { gt_fill = (unsigned)strtoul(sf, NULL, 16); gt_fill_on = 1; } }
+    FILL();
     fprintf(out, "init=%d\n", init());
     static const struct { int mode; unsigned dbg; const char *name; } var[4] = { { 0, 0, "A parse" }, { 1, 1, "B tree+codegen" }, { 1, 0, "C codegen" }, { 1, 0, "D codegen+link" } };
     const char *only = getenv("GT_VARIANTS");   /* debugging: e.g. GT_VARIANTS=AC runs just those variants, in that order */
     for (int vi = 0; vi < (only ? (int)strlen(only) : 4); vi++) {
         int v = only ? only[vi] - 'A' : vi;
+        FILL();
         void *h = mk(lang, 0);
         const char *s[1] = { shader };
+        FILL();
         int rc = comp(h, s, 1, var[v].mode, var[v].dbg);
         const char *l = lg(h);
         fprintf(out, "== variant %s: rc=%d\n--- log (%d bytes)\n%s\n", var[v].name, rc, l ? (int)strlen(l) : -1, l ? l : "(null)");
@@ -57,6 +68,7 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
         fprintf(out, "--- program (%s)\n%s\n", pp ? "string" : "none", pp ? (const char *)pp : "(null)");
         if (v == 3 && rc) {   /* what the GL driver does next: link the compiled shader; the linker owns the final program text, binding table and statistics */
             void *lk = mkl(lang, 0);
+            if (getenv("GT_API")) { abr_t abr0 = dlsym(L, "ShAttributeBindingRequest"); static const char *rq[4] = { "pos", "a", "a0", "nosuch" }; for (int i = 0; abr0 && i < 4; i++) fprintf(out, "--- bind request %d %s: %d\n", i + 1, rq[i], abr0(lk, i + 1, rq[i])); }
             void *hs[1] = { h };
             int lrc = link(lk, hs, 1, 0, 0);
             const char *ll = lg(lk);
@@ -64,6 +76,21 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
             const char *(*fn[4])(void *) = { getlp, getlb, getls, getlpp };
             static const char *fname[4] = { "program", "binding table", "stats", "pp stream" };
             for (int q = 0; q < 4; q++) { const char *t = fn[q] ? fn[q](lk) : NULL; fprintf(out, "--- linker %s (%s)\n%s\n", fname[q], t ? "string" : "none", t ? t : "(null)"); }
+            if (getenv("GT_API") && lrc) {   /* issue #181 criterion 2: the linker / binding-table query exports a GL driver calls after a link (BindingTable find/get methods, TGenericLinker getActive methods), same queries on both images */
+                typedef int (*q0_t)(void *); typedef int (*q2_t)(void *, int); typedef int (*q3_t)(void *, const char *);
+                typedef int (*act_t)(void *, unsigned long, long, long *, long *, unsigned long *, char *);
+                typedef int (*uti_t)(void *, long, long *, unsigned long *, unsigned char *);
+                q0_t nat = dlsym(L, "ShGetNumActiveAttributes"), nau = dlsym(L, "ShGetNumActiveUniforms"), mal = dlsym(L, "ShGetMaxAttributeLength"), mul = dlsym(L, "ShGetMaxUniformLength"), uus = dlsym(L, "ShGetActiveUserUniformsSize");
+                q3_t gal = dlsym(L, "ShGetAttribLocation"), gul = dlsym(L, "ShGetUniformLocation"); q2_t nslp = dlsym(L, "ShGetNumShaderLocalParams"), slpt = dlsym(L, "ShGetShaderLocalParamRemapTable");
+                act_t gaa = dlsym(L, "ShGetActiveAttrib"), gau = dlsym(L, "ShGetActiveUniform"); uti_t uti = dlsym(L, "ShGetUniformTypeInfo");
+                int na = nat ? nat(lk) : -1, nu = nau ? nau(lk) : -1;
+                fprintf(out, "--- api: attribs %d (max len %d) uniforms %d (max len %d) user uniform size %d, local params %d/%d, remap table %s\n", na, mal ? mal(lk) : -1, nu, mul ? mul(lk) : -1, uus ? uus(lk) : -1, nslp ? nslp(lk, lang) : -1, nslp ? nslp(lk, 1 - lang) : -1, slpt && slpt(lk, lang) ? "present" : "none");
+                for (int i = 0; i < na && i < 64; i++) { char nm[256] = ""; long ln = -7, sz = -7; unsigned long ty = 0xdead; int r = gaa ? gaa(lk, i, 256, &ln, &sz, &ty, nm) : -9;
+                    fprintf(out, "  attrib %d: r=%d len=%ld size=%ld type=%lx name=%s loc=%d\n", i, r, ln, sz, ty, nm, gal ? gal(lk, nm) : -9); }
+                for (int i = 0; i < nu && i < 64; i++) { char nm[256] = ""; long ln = -7, sz = -7, sz2 = -7; unsigned long ty = 0xdead, ty2 = 0xdead; unsigned char su = 0xee; int r = gau ? gau(lk, i, 256, &ln, &sz, &ty, nm) : -9; int r2 = uti ? uti(lk, i, &sz2, &ty2, &su) : -9; char el[300]; snprintf(el, sizeof el, "%s[1]", nm);
+                    fprintf(out, "  uniform %d: r=%d len=%ld size=%ld type=%lx name=%s loc=%d loc1=%d | typeinfo r=%d size=%ld type=%lx stage=%02x\n", i, r, ln, sz, ty, nm, gul ? gul(lk, nm) : -9, gul ? gul(lk, el) : -9, r2, sz2, ty2, su); }
+                { static const char *probe[] = { "gl_Vertex", "pos", "a", "nosuch", "gl_ModelViewMatrix", "u", "m4" }; for (int i = 0; i < 7; i++) { fprintf(out, "  probe %s:", probe[i]); fflush(out); fprintf(out, " attrib=%d", gal ? gal(lk, probe[i]) : -9); fflush(out); fprintf(out, " uniform=%d\n", gul ? gul(lk, probe[i]) : -9); fflush(out); } }
+            }
             des(lk);
         }
         des(h);

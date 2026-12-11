@@ -3308,7 +3308,7 @@ int TAllocation__checkGuardBlock(this, offset, expectedValue)
   int offset;
   char *expectedValue;
 {
-  return;
+  return (int)this;
 }
 
 /* TPoolAllocator__push @ 0x97ba0120 (136 bytes) */
@@ -3543,12 +3543,11 @@ int RemoveSymbol(intermSymbol, intermTraverser)
   unsigned char * intermTraverser;
 {
   if (intermSymbol == (unsigned char *)0x0) {
-    return;
+    return (int)intermSymbol;
   }
                     
                     
-  (**(code **)(*(int *)intermSymbol + 0x30))(intermSymbol);
-  return;
+  return ((int (*)())(**(code **)(*(int *)intermSymbol + 0x30)))(intermSymbol,intermTraverser);   /* stock tail call: lwz r2,0(r3); lwz r12,0x30(r2); mtctr; bctr - r3 and r4 pass through unchanged (#181) */
 }
 
 /* RemoveBinary @ 0x97ba0588 (56 bytes) */
@@ -3605,12 +3604,11 @@ int RemoveConstantUnion(intermConstantUnion, intermTraverser)
   unsigned char * intermTraverser;
 {
   if (intermConstantUnion == (unsigned char *)0x0) {
-    return;
+    return (int)intermConstantUnion;
   }
                     
                     
-  (**(code **)(*(int *)intermConstantUnion + 0x30))(intermConstantUnion);
-  return;
+  return ((int (*)())(**(code **)(*(int *)intermConstantUnion + 0x30)))(intermConstantUnion,intermTraverser);   /* stock tail call: lwz r2,0(r3); lwz r12,0x30(r2); mtctr; bctr - r3 and r4 pass through unchanged (#181) */
 }
 
 /* RemoveAllTreeNodes @ 0x97ba0680 (168 bytes) */
@@ -3777,10 +3775,9 @@ int _ShDestruct(handle)
       compilerToDelete = (unsigned char *)(**(code **)(*handle + 8))(handle);
       DeleteCompiler(compilerToDelete);
     }
-    _pthread_mutex_unlock(&_glsl_allocator_lock);
-    return;
+    return _pthread_mutex_unlock(&_glsl_allocator_lock);   /* stock: tail call (b) - the unlock result is the API result (#181) */
   }
-  return;
+  return 0;
 }
 
 /* _ShFinalize @ 0x97ba0a6c (112 bytes) */
@@ -4452,6 +4449,6 @@ loopCallZN13TInfoSinkBase6appendEPKc:
 int ShSetEncryptionMethod(unusedArg1)
   void *unusedArg1;
 {
-  return;
+  return (int)unusedArg1;
 }
 

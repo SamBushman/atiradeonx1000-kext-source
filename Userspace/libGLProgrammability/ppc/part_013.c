@@ -260,9 +260,10 @@ setString:
 }
 
 /* TPPStreamCompiler__reportStats @ 0x97bc9dfc (4 bytes) */
-int TPPStreamCompiler__reportStats()
+int TPPStreamCompiler__reportStats(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TPPStreamCompiler__reset @ 0x97bc9e00 (324 bytes) */
@@ -2528,9 +2529,10 @@ int FunctionTable__getLastOp(this, functionIndex)
 }
 
 /* FunctionTable__dump @ 0x97bccda8 (4 bytes) */
-int FunctionTable__dump()
+int FunctionTable__dump(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _InterpreterCreate @ 0x97bccdac (60 bytes) */

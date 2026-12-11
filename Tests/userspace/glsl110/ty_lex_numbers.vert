@@ -1,0 +1,1 @@
+void main() { float a = 1.; float b = .5; float c = 1e3; float d = 1.5E-2; float e = 1e+2; float f = 0x10; int g = 0x7fffffff; int h = 0777; int i = 08; float j = 1.0f; float k = 1e; int l = 99999999999; gl_Position = vec4(a + b + c + d + e); }

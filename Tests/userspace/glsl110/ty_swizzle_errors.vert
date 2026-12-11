@@ -1,0 +1,1 @@
+void main() { vec2 a = vec2(1.0); float b = a.z; vec3 c = a.xyz; vec2 d = a.xr; vec4 e = a.xyzw; float f = a.q; vec2 g; g.xx = vec2(1.0); float h = 1.0; float i = h.x; float j = h.y; gl_Position = vec4(1.0); }

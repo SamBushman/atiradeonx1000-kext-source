@@ -866,9 +866,10 @@ int TIntermNode__getAsSymbolNode()
 }
 
 /* TIntermTyped__getAsTyped @ 0x97c31d98 (4 bytes) */
-int TIntermTyped__getAsTyped()
+int TIntermTyped__getAsTyped(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TIntermTyped__setType @ 0x97c31d9c (152 bytes) */
@@ -1216,15 +1217,17 @@ int TIntermSymbol__getSymbol(this)
 }
 
 /* TIntermSymbol__getAsSymbolNode @ 0x97c32394 (4 bytes) */
-int TIntermSymbol__getAsSymbolNode()
+int TIntermSymbol__getAsSymbolNode(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TIntermConstantUnion__getAsConstantUnion @ 0x97c32398 (4 bytes) */
-int TIntermConstantUnion__getAsConstantUnion()
+int TIntermConstantUnion__getAsConstantUnion(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ======================================================================================================================================

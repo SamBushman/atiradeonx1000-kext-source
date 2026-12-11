@@ -664,9 +664,10 @@ int _PPParserAddScope(parser, scope)
 }
 
 /* _PPParserInit @ 0x97b7ce80 (4 bytes) */
-int _PPParserInit()
+int _PPParserInit(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _PPParserAttachString @ 0x97b7ce84 (228 bytes) */

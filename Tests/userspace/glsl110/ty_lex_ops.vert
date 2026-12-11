@@ -1,0 +1,1 @@
+void main() { int a = 3; a <<= 1; a >>= 1; a &= 1; a |= 1; a ^= 1; a %= 2; a = a << 1; a = a >> 1; a = a & 1; a = a | 1; a = a ^ 1; a = ~a; a = a % 2; bool b = a && a; b = a ^^ a; gl_Position = vec4(1.0); }

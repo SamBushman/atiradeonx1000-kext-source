@@ -1,0 +1,1 @@
+void main() { vec2 a; vec3 b; mat2 m; mat3 n; bool t; int i; float f; float r1 = a + b; mat2 r2 = m * n; vec2 r3 = a * n; bool r4 = t + t; int r5 = i + f; bool r6 = a < b; bool r7 = a && a; float r8 = -t; float r9 = !f; float r10 = ~f; int r11 = i % f; i = f % f; gl_Position = vec4(1.0); }

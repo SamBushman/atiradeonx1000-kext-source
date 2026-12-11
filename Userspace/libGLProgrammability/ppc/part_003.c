@@ -1731,16 +1731,17 @@ int TBuiltIns__getNumStrings(this, language, arrayIndex)
 }
 
 /* __ZN9TBuiltIns10initializeEv @ 0x97b8b114 (4 bytes) */
-int __ZN9TBuiltIns10initializeEv()
+int __ZN9TBuiltIns10initializeEv(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZN9TBuiltIns10initializeERK16TBuiltInResource @ 0x97b8b118 (4 bytes) */
 int __ZN9TBuiltIns10initializeERK16TBuiltInResource(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable @ 0x97b8b11c (5284 bytes) */

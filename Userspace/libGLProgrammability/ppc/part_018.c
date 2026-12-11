@@ -186,9 +186,10 @@ int _BitSetXorTest(bitSet, otherBitSet)
 }
 
 /* _defaultHashFunction @ 0x97c085e0 (4 bytes) */
-int _defaultHashFunction()
+int _defaultHashFunction(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _defaultEqualsFunction @ 0x97c085e4 (8 bytes) */

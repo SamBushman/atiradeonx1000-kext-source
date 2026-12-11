@@ -5168,7 +5168,7 @@ int TIntermSelection__indirectNode(this, pPStreamCompiler)
   
   trueBlock = (int *)0x0;
   if (*(int *)(this + 0x34) != 0) {
-    childResult = (void *)(**(code **)(**(int **)(this + 0x30) + 0x10))(*(int **)(this + 0x30));
+    childResult = (void *)(**(code **)(**(int **)(this + 0x30) + 0x10))(*(int **)(this + 0x30),pPStreamCompiler);
     if (childResult != (void *)0x0) {
       __ZN12ParseOperandD1Ev(childResult);
       __ZdlPv(childResult);
@@ -5203,7 +5203,7 @@ int TIntermLoop__indirectNode(this, pPStreamCompiler)
   
   testNode = *(int **)(this + 0xc);
   if (testNode != (int *)0x0) {
-    childResult = (void *)(**(code **)(*testNode + 0x10))(testNode);
+    childResult = (void *)(**(code **)(*testNode + 0x10))(testNode,pPStreamCompiler);
     if (childResult != (void *)0x0) {
       __ZN12ParseOperandD1Ev(childResult);
       __ZdlPv(childResult);
@@ -5227,14 +5227,15 @@ int TIntermLoop__indirectNode(this, pPStreamCompiler)
 }
 
 /* TIntermBranch__indirectNode @ 0x97bc36a4 (88 bytes) */
-int TIntermBranch__indirectNode(thisNode)
+int TIntermBranch__indirectNode(thisNode, pPStreamCompiler)
   unsigned char * thisNode;
+  unsigned char * pPStreamCompiler;
 {
   int *r3In0;
   void *this;
   
   r3In0 = *(int **)(thisNode + 0xc);
-  if ((r3In0 != (int *)0x0) && (this = (void *)(**(code **)(*r3In0 + 0x10))(r3In0), this != (void *)0x0)) {
+  if ((r3In0 != (int *)0x0) && (this = (void *)(**(code **)(*r3In0 + 0x10))(r3In0,pPStreamCompiler), this != (void *)0x0)) {
     __ZN12ParseOperandD1Ev(this);
     __ZdlPv(this);
   }

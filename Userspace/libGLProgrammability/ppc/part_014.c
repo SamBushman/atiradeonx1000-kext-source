@@ -3028,9 +3028,10 @@ int _PPCRuntimeCompilerFree(compiler)
 }
 
 /* _PPCRuntimeCompilerOutputAllRegisters @ 0x97bd7f5c (4 bytes) */
-int _PPCRuntimeCompilerOutputAllRegisters()
+int _PPCRuntimeCompilerOutputAllRegisters(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _PPCRuntimeCompilerAttachEmulatorContext @ 0x97bd7f60 (12 bytes) */

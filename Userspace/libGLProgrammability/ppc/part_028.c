@@ -40,9 +40,10 @@ int TIntermBinary__getRight(this)
 }
 
 /* TIntermBinary__getAsBinaryNode @ 0x97c323c4 (4 bytes) */
-int TIntermBinary__getAsBinaryNode()
+int TIntermBinary__getAsBinaryNode(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TIntermUnary__setOperand @ 0x97c323c8 (8 bytes) */
@@ -126,9 +127,10 @@ int __ZN16TIntermAggregateD0Ev(this)
 }
 
 /* TIntermAggregate__getAsAggregate @ 0x97c32538 (4 bytes) */
-int TIntermAggregate__getAsAggregate()
+int TIntermAggregate__getAsAggregate(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TIntermAggregate__setOperator @ 0x97c3253c (8 bytes) */
@@ -206,9 +208,10 @@ int TIntermSelection__getFalseBlock(this)
 }
 
 /* TIntermSelection__getAsSelectionNode @ 0x97c32590 (4 bytes) */
-int TIntermSelection__getAsSelectionNode()
+int TIntermSelection__getAsSelectionNode(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear @ 0x97c32594 (96 bytes) */

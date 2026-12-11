@@ -1,0 +1,2 @@
+uniform sampler2D t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17; varying vec2 uv;
+void main() { gl_FragColor = texture2D(t0,uv)+texture2D(t1,uv)+texture2D(t2,uv)+texture2D(t3,uv)+texture2D(t4,uv)+texture2D(t5,uv)+texture2D(t6,uv)+texture2D(t7,uv)+texture2D(t8,uv)+texture2D(t9,uv)+texture2D(t10,uv)+texture2D(t11,uv)+texture2D(t12,uv)+texture2D(t13,uv)+texture2D(t14,uv)+texture2D(t15,uv)+texture2D(t16,uv)+texture2D(t17,uv); }

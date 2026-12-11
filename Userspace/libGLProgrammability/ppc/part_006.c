@@ -96,10 +96,9 @@ int _ShAttributeBindingRequest(handle, index, str)
   if ((handle != (int *)0x0) &&
      (linkerObj = (unsigned char *)(**(code **)(*handle + 0xc))(handle), linkerObj != (unsigned char *)0x0
      )) {
-    TGenericLinker__attributeBindingRequest(linkerObj,index,str);
-    return;
+    return TGenericLinker__attributeBindingRequest(linkerObj,index,str);   /* stock: tail call (b), its result is the API result - a bare return worked only by -O0 register luck (#181) */
   }
-  return;
+  return 0;   /* stock: r3 is 0 on both fall-out paths (NULL handle / NULL linker) */
 }
 
 /* _ShGetNumActiveAttributes @ 0x97ba1ee0 (104 bytes) */

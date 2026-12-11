@@ -35,12 +35,19 @@ def reason(rs):
                 mm = re.search(r'symbol stub for: (\S+)', arg)
                 if mm and mm.group(1).lstrip('_') not in WL: why['calls an import (' + mm.group(1).lstrip('_') + ')'] += 1
     return sorted(why)
+# the dump names functions FUN_<addr> / `Class::method`, the renamed corpus has other names: resolve through the stock ADDRESS in the link tree's `/* name @ 0xaddr (N bytes) */` headers
+import glob
+BYADDR = {}
+for _pf in glob.glob(os.path.join(link, '*part_*.c')):
+    for _m in re.finditer(r'(?m)^/\* (\S+) @ 0x([0-9a-f]+) \(\d+ bytes\) \*/', open(_pf, errors='replace').read()):
+        BYADDR.setdefault(int(_m.group(2), 16), _m.group(1))
 fns = []
 for l in open(ranges):
     f = l.rstrip('\n').split('\t')
     if len(f) > 3 and f[0].startswith('0x') and f[2] == 'fn': fns.append((int(f[0], 16), f[1], [tuple(int(x, 16) for x in r.split('-')) for r in f[3].split(';') if r]))
 out = []; n = collections.Counter(); rc = collections.Counter()
 for ent, name, rs in sorted(fns):
+    name = BYADDR.get(ent, name.replace('::', '__'))   # RANGES.tsv spells C++ methods `Class::method`, the corpus / decls.h `Class__method` (the unnormalised name left ~20 entered C++ methods in 'not a C function of the rebuilt image', #181)
     sym = asm.get(name) or ('_' + name if not name.startswith(('FUN_', '_')) else name)
     a = R.get(sym) if sym in R else (R.get('_' + name) or R.get(name))
     size = sum(h - l_ for l_, h in rs)

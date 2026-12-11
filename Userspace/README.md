@@ -503,16 +503,10 @@ millicode, clipped entries and dropped toolchain code are not instrumented):
 |---|---|---|---|---|---|---|---|
 | libGL | 897 | 890 | 7 | 0 | 1 | 0 | 4 (+3 dyld / crt) |
 | GLDriver | 3994 | 2823 | 1171 | 304 | 801 | 28 | 233 |
-| libGLProgrammability | 1295 | 670 | 625 | 733 (multi-count) | 89 | 45 | 310 |
+| libGLProgrammability (regenerated 2026-12-11, #181) | 1794 | 1405 | 389 | 247 (multi-count) | 24 | 25 | 291 (246 of them tiny <=48-byte alias/accessor entries; list + reasons in `libGLProgrammability/ppc/coverage_unreached.tsv`) |
 | GA | 40 | 9 | 31 | 46 (multi-count: every IOConnect* / CF* call) | 1 | 0 | 7 |
 | VA | 80 | 36 | 44 | 52 (multi-count) | 2 | 2 | 11 |
-**glprog's row is a known undercount, not yet fixed (2026-09-26):** 3 of the 141 `glsl_test` shaders crash on the instrumented image, in
-`TParseContext::executeInitializer` (reached through `ShInitialize`/`generateBuiltInSymbolTable`/`initializeSymbolTable`, so on every shader, but only
-3 of 141 actually hit the garbage read) - see the `KNOWN ISSUE` comment on `link_corpus.py`'s `COVERAGE` block. Every function only reached through
-those 3 shaders' run therefore reads as "not entered" here when it may well be entered by the other 138 or by a non-instrumented test; the 670/625
-split (and the "no static blocker" 310) are a lower bound on "entered", not a measurement. The crash is independent of defect class 25 above (fixed,
-but re-tested against a fresh instrumented rebuild and the crash is unchanged) and of `cov_seen`'s size; only removing the hook object entirely stops
-it. Do not re-derive conclusions from these two rows until it is root-caused and the table regenerated.
+**glprog's row was regenerated for #181 (2026-12-11).** The instrumented-image crash in `TParseContext::executeInitializer` was not a hook artefact: it was a set of C functions returning r3 only by -O0 register luck (fixed, see `libGLProgrammability/ppc/EVIDENCE_glsl_differential.md`; the remaining class is #324). The instrumented image now matches the non-instrumented one on 141/141, 403/403 and 79/79 shaders. The earlier "310 no static blocker" counted tiny thunks and mis-mapped C++ names as non-C; `test_coverage.py` now maps by stock address.
 Reading it: GA is an IOKit user-client plug-in - every function it has left calls `IOConnectMapMemory` / `io_connect_method_*` / `IOAccelFindAccelerator`, i.e. needs the accelerator kext and hardware behind it (the
 surface / blit / flush / start / stop paths; `radeonFill` / `Copy` / `Highlight` / `SolidScanlines` and the 3D setup); its factory / QueryInterface path needs the CFPlugIn type UUID. GLDriver: 801 of the 1171
 call through the context's function tables, i.e. need a live driver context (#64). The rows marked "no static blocker" (GLDriver 233, glprog 310, VA 11, GA 7, libGL 4) are functions a test COULD reach; for glprog

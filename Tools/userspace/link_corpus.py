@@ -1804,12 +1804,10 @@ for c_, nm_, cur_, comp_ in m.dylibs:
     if f_ not in auto_flags:
         auto_flags.append(f_)
 if os.environ.get('COVERAGE'):      # function coverage of the rebuilt image (issue #65): every C function appends its image offset to $COV_FILE the first time a process enters it.
-    # KNOWN ISSUE (2026-09-26): linking this hook object into glprog - even compiled plain, with every part_*.c's -finstrument-functions calls
-    # left off, so nothing in the image ever calls it - makes 3 of 141 glsl_test shaders (e.g. v_ctor.vert) crash in TParseContext::executeInitializer
-    # on a garbage pointer read off TParseContext's own stack frame, reached through generateBuiltInSymbolTable/initializeSymbolTable/ShInitialize.
-    # Shrinking cov_seen to 16 bytes does not stop it; removing this file entirely does. So it is not this array's size, and (given the crash is
-    # unchanged whether the calls fire or not) not the __cyg_profile_* calls clobbering a register either - something about the mere presence of an
-    # extra linked object shifts a layout-sensitive address this function's stack computation depends on. Not root-caused; do not trust glprog's
+    # (#181, 2026-12-11) The old crash of 3/141 glsl_test shaders in TParseContext::executeInitializer on this image was real C defects, fixed in the corpus:
+    # functions that return r3 / forward r4 unchanged in stock were written with bare returns or dropped arguments and worked only by -O0 register luck,
+    # which the hook calls break (they leave the function address in r3). Root cause list: Userspace/libGLProgrammability/ppc/EVIDENCE_glsl_differential.md;
+    # the remaining candidates of that class are tracked in #324 - until they are fixed a COVERAGE image of another corpus may show the same crash.
     # function-coverage numbers for the functions on that path until it is.
     with open(os.path.join(out, 'x_cov_part_000.c'), 'w') as f_:
         f_.write(r'''#include <fcntl.h>

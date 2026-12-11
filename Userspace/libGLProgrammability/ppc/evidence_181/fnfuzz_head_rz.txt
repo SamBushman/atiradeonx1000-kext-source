@@ -1,0 +1,2 @@
+fnfuzz: 500 functions, 6000 trials (each: stock twice + rebuilt); 0 differ, 97 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS

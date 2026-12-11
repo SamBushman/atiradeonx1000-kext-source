@@ -99,9 +99,10 @@ int __ZNKSs8capacityEv(this)
 }
 
 /* __ZNKSs13get_allocatorEv @ 0x97c1344c (4 bytes) */
-int __ZNKSs13get_allocatorEv()
+int __ZNKSs13get_allocatorEv(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSs4_Rep10_M_refdataEv @ 0x97c13450 (8 bytes) */

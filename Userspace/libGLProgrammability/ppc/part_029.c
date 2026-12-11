@@ -744,9 +744,10 @@ int TShHandleBase__getAsLinker()
 }
 
 /* TGenericLinker__getAsLinker @ 0x97c34b30 (4 bytes) */
-int TGenericLinker__getAsLinker()
+int TGenericLinker__getAsLinker(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZN9TCompilerD1Ev @ 0x97c34b34 (88 bytes) */
@@ -783,9 +784,10 @@ int TCompiler__getPPStream()
 }
 
 /* TCompiler__getAsCompiler @ 0x97c34bf8 (4 bytes) */
-int TCompiler__getAsCompiler()
+int TCompiler__getAsCompiler(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TCompiler__linkable @ 0x97c34bfc (8 bytes) */
@@ -823,14 +825,14 @@ int TCompiler__getTableString()
 int TCompiler__setOpimizationLevel(this)
   undefined4 this;
 {
-  return;
+  return (int)this;
 }
 
 /* TCompiler__setDebugOptions @ 0x97c34c28 (4 bytes) */
 int TCompiler__setDebugOptions(this)
   undefined4 this;
 {
-  return;
+  return (int)this;
 }
 
 /* TCompiler__getNewCompilationAllocator @ 0x97c34c2c (60 bytes) */

@@ -14,42 +14,45 @@ int __ZdlPv(block)
 }
 
 /* __ZNSaIcEC2Ev @ 0x97c17374 (4 bytes) */
-int __ZNSaIcEC2Ev()
+int __ZNSaIcEC2Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIcEC1Ev @ 0x97c17378 (4 bytes) */
-int __ZNSaIcEC1Ev()
+int __ZNSaIcEC1Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIcEC4Ev @ 0x97c1737c (4 bytes) */
-int __ZNSaIcEC4Ev()
+int __ZNSaIcEC4Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIcEC2ERKS_ @ 0x97c17380 (4 bytes) */
 int __ZNSaIcEC2ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIcEC1ERKS_ @ 0x97c17384 (4 bytes) */
 int __ZNSaIcEC1ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIcEC4ERKS_ @ 0x97c17388 (4 bytes) */
 int __ZNSaIcEC4ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIcED2Ev @ 0x97c1738c (8 bytes) */
@@ -70,7 +73,7 @@ int __ZNSaIcED1Ev(this)
 int __ZNSaIcED4Ev(this)
   void *this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNKSaIcE7addressERc @ 0x97c173a0 (8 bytes) */
@@ -293,46 +296,49 @@ int __ZNSaIcE9constructEPcRKc(this, slot, value)
 int __ZNSaIcE7destroyEPc(this)
   char *this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwEC2Ev @ 0x97c17798 (4 bytes) */
-int __ZNSaIwEC2Ev()
+int __ZNSaIwEC2Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIwEC1Ev @ 0x97c1779c (4 bytes) */
-int __ZNSaIwEC1Ev()
+int __ZNSaIwEC1Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIwEC4Ev @ 0x97c177a0 (4 bytes) */
-int __ZNSaIwEC4Ev()
+int __ZNSaIwEC4Ev(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* __ZNSaIwEC2ERKS_ @ 0x97c177a4 (4 bytes) */
 int __ZNSaIwEC2ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwEC1ERKS_ @ 0x97c177a8 (4 bytes) */
 int __ZNSaIwEC1ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwEC4ERKS_ @ 0x97c177ac (4 bytes) */
 int __ZNSaIwEC4ERKS_(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwED2Ev @ 0x97c177b0 (8 bytes) */
@@ -353,7 +359,7 @@ int __ZNSaIwED1Ev(this)
 int __ZNSaIwED4Ev(this)
   void *this;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNKSaIwE7addressERw @ 0x97c177c4 (8 bytes) */
@@ -423,7 +429,7 @@ int __ZNSaIwE9constructEPwRKw(this, p, val)
 int __ZNSaIwE7destroyEPw(this)
   unsigned char * this;
 {
-  return;
+  return (int)this;
 }
 
 /* std____default_alloc_template_true_0____S_refill @ 0x97c1785c (152 bytes) */

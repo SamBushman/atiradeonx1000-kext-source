@@ -1,0 +1,13 @@
+DIFF __ZN13TInfoSinkBase6appendEPKc           97b8c834 (pp->v, 12 trials: 1 differ, 11 agree) trial 4 mode 0: stock st=0 r3=50037d8c f1=0000000000000000 dg=8de8cc7f | rebuilt st=0 r3=50037d8c f1=0000000000000000 dg=8de8cc7f | args
+DIFF __ZN13TInfoSinkBase6appendEic            97b8c8f8 (pni->v, 12 trials: 1 differ, 11 agree) trial 7 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=9c29d663 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=9c29d663 | arg
+DIFF _PPCConstantsAndScratchInitialise        97be5700 (i->d, 12 trials: 1 differ, 23 agree) trial 4 mode 1: stock st=0 r3=00000000 f1=3ff71547652b82fe dg=b06100ce | rebuilt st=0 r3=00000000 f1=3fe62e4300000000 dg=b06100ce | args 
+DIFF __ZNSs6assignEPKcm                       97c13aa8 (ppn->v, 12 trials: 3 differ, 9 agree) trial 2 mode 0: stock st=0 r3=50018918 f1=0000000000000000 dg=9a395dea | rebuilt st=0 r3=50018918 f1=0000000000000000 dg=9a5e5cb6 | args
+DIFF __ZNSs6assignEPKc                        97c13ba4 (pp->v, 12 trials: 4 differ, 8 agree) trial 1 mode 0: stock st=0 r3=50003018 f1=0000000000000000 dg=f7700c69 | rebuilt st=0 r3=50003018 f1=0000000000000000 dg=8956911f | args 
+DIFF __ZNSsaSEPKc                             97c13ca8 (pp->v, 12 trials: 5 differ, 7 agree) trial 1 mode 0: stock st=0 r3=5005a2a0 f1=0000000000000000 dg=d518b270 | rebuilt st=0 r3=5005a2a0 f1=0000000000000000 dg=4181851e | args 
+DIFF __ZNSs7reserveEm                         97c145e8 (pn->v, 12 trials: 1 differ, 11 agree) trial 7 mode 0: stock st=0 r3=5001c7ac f1=0000000000000000 dg=017cb802 | rebuilt st=0 r3=5001c7b8 f1=0000000000000000 dg=017cb802 | args
+DIFF __ZNSs6insertEmPKcm                      97c14ca0 (pnpn->v, 12 trials: 1 differ, 11 agree) trial 4 mode 0: stock st=0 r3=50075228 f1=0000000000000000 dg=818b2f87 | rebuilt st=0 r3=50075228 f1=0000000000000000 dg=e4c8a163 | ar
+DIFF __ZNSs6insertEmRKSsmm                    97c14dec (pnpnn->v, 12 trials: 1 differ, 11 agree) trial 10 mode 0: stock st=0 r3=5003dcd0 f1=0000000000000000 dg=9fd9d693 | rebuilt st=0 r3=5003dcd0 f1=0000000000000000 dg=79232c7f | 
+DIFF __ZNSs4_Rep9_S_createEmRKSaIcE           97c16430 (np->i, 12 trials: 4 differ, 8 agree) trial 2 mode 0: stock st=0 r3=03801600 f1=0000000000000000 dg=fda5f5d2 | rebuilt st=0 r3=03801600 f1=0000000000000000 dg=fda5f5d2 | args 
+DIFF __ZNSs4_Rep10_M_destroyERKSaIcE          97c165cc (pn->v, 12 trials: 6 differ, 6 agree) trial 1 mode 0: stock st=0 r3=0129dfcc f1=0000000000000000 dg=4be537f8 | rebuilt st=0 r3=0129dfcc f1=0000000000000000 dg=4be537f8 | args 
+fnfuzz: 298 functions, 3588 trials (each: stock twice + rebuilt); 11 differ, 134 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

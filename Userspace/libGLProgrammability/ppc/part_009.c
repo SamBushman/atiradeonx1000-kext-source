@@ -1526,9 +1526,10 @@ int TGenericLinker__GetFullTableString(this)
 }
 
 /* TGenericLinker__ReportStats @ 0x97bb4aac (4 bytes) */
-int TGenericLinker__ReportStats()
+int TGenericLinker__ReportStats(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* TGenericLinker__InsertClientAttribBinding @ 0x97bb4ab0 (92 bytes) */
@@ -3689,11 +3690,11 @@ int TGenericLinker__attributeBindingRequest(this, location, str)
     insertAttribRequestBindingResult = BindingTable__InsertAttribRequestBinding(*(unsigned char **)(this + 4),binding);
     if ((insertAttribRequestBindingResult == 0) && (binding != (unsigned char *)0x0)) {
       __ZN7BindingD1Ev(binding);
-      __ZdlPv(binding);
-      return;
+      return __ZdlPv(binding);   /* stock: tail call (b __ZdlPv) - r3 is the delete's */
     }
+    return insertAttribRequestBindingResult;   /* stock: r3 = the InsertAttribRequestBinding result (nonzero) reaches blr */
   }
-  return;
+  return compareResult;   /* stock: r3 = the memcmp result (0) reaches blr. The three bare returns worked only by -O0 register luck; the COVERAGE image returned its own function address (#181) */
 }
 
 /* TGenericLinker__getActiveUniform @ 0x97bb8450 (192 bytes) */

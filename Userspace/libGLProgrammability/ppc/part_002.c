@@ -681,9 +681,10 @@ int _op_mod(lhs, rhs)
 }
 
 /* _op_pos @ 0x97b86c94 (4 bytes) */
-int _op_pos()
+int _op_pos(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _op_cmpl @ 0x97b86ca0 (8 bytes) */
@@ -944,7 +945,7 @@ int _CPPifdef(isIfdef, yylvalpp)
   
   cppRef = PTR__cpp_a7b7c0a4;
   token = (**(code **)(*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x20) + 4))
-                    (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x20));
+                    (*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x20),yylvalpp);
   cppState = *(int *)cppRef;
   nameAtom = *(undefined4 *)(yylvalpp + 8);
   ifDepth = *(int *)(cppState + 0x34) + 1;
@@ -1607,7 +1608,7 @@ int _macro_scan(macroInput, yylvalpp, unusedArg3, unusedArg4, unusedArg5, unused
     }
   }
   if (0 < readTokenResult) {
-    return;
+    return readTokenResult;   /* stock: r3 = _ReadToken result reaches blr unchanged (a bare return worked only by -O0 register luck; #181) */
   }
   *(uint *)(macroInput[6] + 0xc) = *(uint *)(macroInput[6] + 0xc) & 0x7fffffff;
   *(undefined4 *)(*(int *)cppRef + 0x20) = *macroInput;
@@ -1630,8 +1631,7 @@ setCurrentInput:
   currentInput = *(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x20);
                     
                     
-  (**(code **)(currentInput + 4))(currentInput,yylvalpp,unusedArg3,unusedArg4,unusedArg5,unusedArg6,*(int *)PTR__cpp_a7b7c0a4);
-  return;
+  return (**(code **)(currentInput + 4))(currentInput,yylvalpp,unusedArg3,unusedArg4,unusedArg5,unusedArg6,*(int *)PTR__cpp_a7b7c0a4);   /* stock tail call (bctr): the callee's token is this function's result */
 }
 
 /* _MacroExpand @ 0x97b87ffc (1024 bytes) */

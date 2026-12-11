@@ -2930,9 +2930,10 @@ loopSetTableBase:
 }
 
 /* _instructionIndexHashFunction @ 0x97c102e8 (4 bytes) */
-int _instructionIndexHashFunction()
+int _instructionIndexHashFunction(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _UnrollConstantLoopSimple @ 0x97c102f4 (596 bytes) */

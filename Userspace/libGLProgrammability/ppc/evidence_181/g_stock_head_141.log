@@ -1,0 +1,8 @@
+DIFF e_recursion.vert
+DIFF v_func.vert
+SAME-CRASH v_longident.vert: both images die with signal 11 after identical output (the stock's own bug, reproduced)
+DIFF v_manyfuncs.vert
+DIFF v_matrix2.vert
+DIFF v_recurse_free.vert
+GLSL: 141 shaders, 136 identical, 5 different, 0 crashed
+RESULT: FAIL
