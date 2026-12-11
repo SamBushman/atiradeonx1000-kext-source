@@ -81,10 +81,14 @@ def parse_lsda(read, addr):
 
 
 def emit(blobs, read, label_for_code, label_for_data, pers_cell, tag='eh'):
-    """blobs: [(F, range, lsda_addr, cfi_bytes)] ; returns assembler lines (sections are switched inside; ends in .text).  label_for_code(F) is the raw entry label."""
+    """blobs: [(F, range, lsda_addr or None, cfi_bytes, cie)] ; returns assembler lines (sections are switched inside; ends in .text).  label_for_code(F) is the raw entry label.
+    A function without an LSDA gets the stock's own augmentation data (zPLR: length 4 and a zero LSDA pointer; zPR: length 0); the CIE of each kind used is emitted once,
+    with the stock's augmentation and initial instructions (bytes verbatim, padding included)."""
     o = ['.section __DATA,__const', '.align 2', 'L%s_pers:' % tag, '.long %s' % label_for_code(pers_cell)]
     lsda_lines = []
-    for F, rng, lsda, cfi in blobs:
+    for F, rng, lsda, cfi, cie in blobs:
+        if lsda is None:
+            continue
         data, ents, tenc = parse_lsda(read, lsda)
         entset = {e - lsda: e for e in ents}
         lsda_lines += ['.align 2', 'L%s_lsda_%x:' % (tag, F)]
@@ -109,14 +113,30 @@ def emit(blobs, read, label_for_code, label_for_data, pers_cell, tag='eh'):
                 lsda_lines.append('.byte 0x%02x' % data[pos]); pos += 1
     o += ['.section __DATA,__gcc_except_tab'] + lsda_lines
     # the type cells above live in __const; the LSDA stays in __gcc_except_tab
-    o += ['.section __TEXT,__eh_frame,coalesced,no_toc+strip_static_syms+live_support',
-          'L%s_CIE:' % tag, '.set L%s_cl,L%s_ECIE-L%s_SCIE' % (tag, tag, tag), '.long L%s_cl' % tag, 'L%s_SCIE:' % tag,
-          '.long 0x0', '.byte 0x1', '.ascii "zPLR\\0"', '.byte 0x1', '.byte 0x7c', '.byte 0x41', '.byte 0x7',
-          '.byte 0x90', '.long L%s_pers - .' % tag, '.byte 0x10', '.byte 0x10', '.byte 0xc', '.byte 0x1', '.byte 0x0', '.align 2', 'L%s_ECIE:' % tag]
-    for F, rng, lsda, cfi in blobs:
+    o += ['.section __TEXT,__eh_frame,coalesced,no_toc+strip_static_syms+live_support']
+    kinds = {}
+    for F, rng, lsda, cfi, cie in blobs:
+        kinds[cie['aug']] = cie
+    for aug, cie in sorted(kinds.items()):
+        c = 'L%s_CIE_%s' % (tag, aug)
+        n = 1 + 4 + (1 if 'L' in aug else 0) + 1
+        body = ['.long 0x0', '.byte 0x1', '.ascii "%s\\0"' % aug, '.byte 0x%x' % cie['code_align'], '.byte 0x%x' % (cie['data_align'] & 0x7f), '.byte 0x%x' % cie['ra'],
+                '.byte 0x%x' % n, '.byte 0x%x' % cie['pers_enc'], '.long L%s_pers - .' % tag]
+        if 'L' in aug:
+            body.append('.byte 0x%x' % cie['lsda_enc'])
+        body.append('.byte 0x%x' % cie['fde_enc'])
+        body += ['.byte 0x%02x' % b for b in cie['initial']]
+        o += [c + ':', '.set %s_cl,%s_E-%s_S' % (c, c, c), '.long %s_cl' % c, '%s_S:' % c] + body + ['.align 2', '%s_E:' % c]
+    for F, rng, lsda, cfi, cie in blobs:
+        c = 'L%s_CIE_%s' % (tag, cie['aug'])
         o += ['L%s_SF_%x:' % (tag, F), '.set L%s_fl_%x,L%s_EF_%x-L%s_AF_%x' % (tag, F, tag, F, tag, F), '.long L%s_fl_%x' % (tag, F),
-              'L%s_AF_%x:' % (tag, F), '.long L%s_AF_%x - L%s_CIE' % (tag, F, tag), '.long %s - .' % label_for_code(F), '.long %d' % rng, '.byte 0x4',
-              '.long L%s_lsda_%x - .' % (tag, F)]
+              'L%s_AF_%x:' % (tag, F), '.long L%s_AF_%x - %s' % (tag, F, c), '.long %s - .' % label_for_code(F), '.long %d' % rng]
+        if 'L' not in cie['aug']:
+            o += ['.byte 0x0']
+        elif lsda is None:
+            o += ['.byte 0x4', '.long 0']
+        else:
+            o += ['.byte 0x4', '.long L%s_lsda_%x - .' % (tag, F)]
         o += ['.byte 0x%02x' % b for b in cfi] + ['.align 2', 'L%s_EF_%x:' % (tag, F)]
     o += ['.text']
     return o

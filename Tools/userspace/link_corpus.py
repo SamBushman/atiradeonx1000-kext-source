@@ -110,8 +110,9 @@ if cfg.get('eh_raw_landing_pads'):
         _f = _l.rstrip('\n').split('\t')
         if _f[4] != '-':
             _lp_fns.add(int(_f[0], 16))
+    _extra_raw = set(int(x, 16) for x in cfg.get('eh_raw_extra', []))      # personality-bearing functions without landing pads that sit on a throw path (std::terminate, std::__throw_bad_alloc ...)
     for _d in _fd:
-        if _d['pc'] in _lp_fns and _d['lsda']:
+        if (_d['pc'] in _lp_fns and _d['lsda']) or _d['pc'] in _extra_raw:
             EH_BLOBS.append((_d['pc'], _d['range'], _d['lsda'], _d['cfi'], _cies[_d['cie']]))
             TOOLCHAIN_RANGES.append((_d['pc'], _d['pc'] + _d['range']))
     print('eh raw: %d functions with landing pads linked from the stock words' % len(EH_BLOBS))
@@ -1113,12 +1114,16 @@ for _a, _sz, _nm in failed_fns:
 raw_mid_labels = collections.defaultdict(list)
 for _a, _rng, _ls, _cfi, _cie in EH_BLOBS:
     register_raw(_a, (_a, _a + _rng), glob=True)
+    for _l in cfg.get('eh_raw_labels', {}).get('%x' % _a, []):      # a name the stock gives the entry that no ledger row carries (the 8-byte millicode head of ___cxa_allocate_exception)
+        raw_extra_labels[_a].append(_l)
     _in = [(_la, fn_label.get(_ln, _ln)) for _la, _ls_, _ln, _lp in sorted(ledger) if _a <= _la < _a + _rng and not _lp.startswith('landing_pads/')]
     for _k, (_la, _lab) in enumerate(_in):
         if _la == _a or (_k == 0 and _in[0][0] != _a):
             raw_extra_labels[_a].append(_lab)       # the entry (a function whose ledger address is a word after the FDE's start: ___cxa_call_unexpected_97c19d00)
         else:
             raw_mid_labels[_la].append(_lab)
+    if _ls is None:
+        continue
     _lsda_b, _ents, _tenc = eh_raw.parse_lsda(lambda a_, n_: m.read(a_, n_), _ls)
     for _e in _ents:
         _v = struct.unpack('>i', m.read(_e, 4))[0]
@@ -1153,7 +1158,7 @@ def raw_entry_asm():
         _pc = struct.unpack('>I', m.read(EH_BLOBS[0][4]['pers_ptr_addr'], 4))[0]
         def _lab_code(a_):
             return '_raw_entry_%x' % a_ if a_ in raw_entries else code_target_name(a_)
-        out_ += eh_raw.emit([(a_, r_, l_, c_) for a_, r_, l_, c_, _ in EH_BLOBS], lambda a_, n_: m.read(a_, n_), _lab_code, first_name_of, _pc)
+        out_ += eh_raw.emit([(a_, r_, l_, c_, ci_) for a_, r_, l_, c_, ci_ in EH_BLOBS], lambda a_, n_: m.read(a_, n_), _lab_code, first_name_of, _pc)
     return out_
 word_expr = {}         # addr -> asm expression for that word (pointer words), decided in pass 1
 clipped_at = {start_: names_[0] for names_, words_, target_, start_ in clipped_blocks}
@@ -1881,10 +1886,15 @@ void __cyg_profile_func_exit(void *fn, void *site) {}
 EH_FROM_STOCK = bool(cfg.get('eh_frame_from_stock'))     # #325: the stock carries __TEXT,__eh_frame for its statically linked C++ runtime; give the image FDEs for the same functions
 if EH_FROM_STOCK:
     import eh_frame_fdes
-    _eh = sorted(set(a for a, rng, aug, al in eh_frame_fdes.fdes(stock)))
-    _eh_labels = [cfg.get('label_overrides', {}).get(fn_by_addr[a], fn_label.get(fn_by_addr[a], fn_by_addr[a])) for a in _eh if a in fn_by_addr]
-    print('eh_frame: %d stock FDEs, %d functions named in the corpus' % (len(_eh), len(_eh_labels)))
-    open(os.path.join(out, 'eh_funcs.txt'), 'w').write('\n'.join(_eh_labels) + '\n')
+    _eh_cies, _eh_fd = eh_frame_fdes.parse_eh(stock)
+    _eh_raw = set(b_[0] for b_ in EH_BLOBS)           # the FDEs of the raw-linked functions come from eh_raw.emit
+    def _eh_lab(a):
+        return cfg.get('label_overrides', {}).get(fn_by_addr[a], fn_label.get(fn_by_addr[a], fn_by_addr[a]))
+    # label <TAB> kind: the CIE kind of the stock FDE (PLR / PR: it names the personality, so the generated FDE gets the same CIE and augmentation data; R: none)
+    _eh_labels = ['%s\t%s' % (_eh_lab(d['pc']), {'zPLR': 'PLR', 'zPR': 'PR'}.get(_eh_cies[d['cie']]['aug'], 'R')) for d in _eh_fd if d['pc'] in fn_by_addr and d['pc'] not in _eh_raw]
+    _pers_a = struct.unpack('>I', m.read(_eh_cies[_eh_fd[0]['cie']]['pers_ptr_addr'], 4))[0]
+    print('eh_frame: %d stock FDEs, %d functions named in the corpus, personality %s' % (len(_eh_fd), len(_eh_labels), _eh_lab(_pers_a) if _pers_a in fn_by_addr else '?'))
+    open(os.path.join(out, 'eh_funcs.txt'), 'w').write('\n'.join(['#PERS\t%s' % (_eh_lab(_pers_a) if _pers_a in fn_by_addr else '')] + _eh_labels) + '\n')
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eh_filter.pl'), os.path.join(out, 'eh_filter.pl'))
 if cfg.get('fuse_madd') and os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')).split()[0] == '-O0':   # the fuse pass is for the -O0 code; optimised code is already fused by gcc
     import shutil

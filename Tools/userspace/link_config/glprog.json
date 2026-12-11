@@ -2,6 +2,8 @@
  "fuse_madd": true,
  "eh_frame_from_stock": true,
  "eh_raw_landing_pads": true,
+ "eh_raw_labels": {"97c19134": ["___cxa_allocate_exception"]},
+ "eh_raw_extra": ["97c19e0c", "97c12cc4", "97c19134", "97c1939c", "97c34c80", "97c34cc0", "97c34d00", "97c34d40", "97c34d80", "97c34dc0", "97c34e00", "97c34e40", "97c34e8c", "97c34ed8", "97c34f24", "97c34f70", "97c34fbc", "97c35008"],
  "link_opt": "-O2 -mtune=970",
  "drop_decls": [
   "NAN",
