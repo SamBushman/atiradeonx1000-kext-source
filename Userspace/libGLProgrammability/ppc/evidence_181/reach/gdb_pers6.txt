@@ -1,0 +1,15 @@
+set confirm off
+set pagination off
+tbreak main
+run x logic
+set $base = (long)&PPParserCreate - 0x3f70
+break *($base + 0xd5f10)
+break *($base + 0xd5630)
+break *($base + 0xd4f70)
+continue
+bt 8
+continue
+bt 8
+continue
+bt 12
+quit
