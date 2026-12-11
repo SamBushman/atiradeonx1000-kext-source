@@ -1406,11 +1406,17 @@ int Arena__free(arena, ptr)
 {
   int lastAllocation;
   
-  if ((*(int *)(arena + 0x28) != 0) && (lastAllocation = *(int *)(arena + 0x14), lastAllocation == ptr)) {
-    _memset(lastAllocation,0,*(int *)(arena + 8) - lastAllocation);
-    *(undefined4 *)(arena + 8) = *(undefined4 *)(arena + 0x14);
+  if (*(int *)(arena + 0x28) != 0) {
+    lastAllocation = *(int *)(arena + 0x14);
+    if (lastAllocation == ptr) {
+      _memset(lastAllocation,0,*(int *)(arena + 8) - lastAllocation);
+      *(undefined4 *)(arena + 8) = *(undefined4 *)(arena + 0x14);
+    }
+    /* stock 0x193cc0: r3 = *(arena + 0x14) on both sub-paths (the compare loads it into r3; _memset returns its destination) */
+    return lastAllocation;
   }
-  return;
+  /* stock leaves r3 untouched when the arena has no last-allocation tracking: returns the arena */
+  return arena;
 }
 
 /* List__freeAllNodes @ 0x193d18 (124 bytes) */
@@ -1613,7 +1619,12 @@ int DListNode__clear(list)
     (**(code **)(*node + 4))(node);
     node = nextNode;
   }
-  return ((int (*)())DList__initSentinel)(list);
+  /* Stock 0x194018 tail-calls DList__initSentinel (0x193fa4), which never writes r3, so the function returns its
+   * ARGUMENT (the list) to its callers (five stock functions hand it up; ~Program 0xecfac/0xed124 return it onward).
+   * The inlined initSentinel here left list + 0xc (the sentinel address) in r3 instead (Dec 10, #282: dtor_ecfac /
+   * dtor_ed124 r3 5000137c stock vs 50001388 rebuilt, digest equal in 300 trials). */
+  DList__initSentinel(list);
+  return list;
 }
 
 /* DList__unlink @ 0x19401c (24 bytes) */

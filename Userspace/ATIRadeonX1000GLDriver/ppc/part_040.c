@@ -3966,7 +3966,9 @@ int RegAlloc__initRegisterTables(allocator)
       tableEntryCount = tableEntryCount + -1;
     } while (tableEntryCount != 0);
   }
-  return;
+  /* stock 0x1315e4 returns with r3 = the third Arena__alloc result (0x1315b4 bl 0x193e18; the fill loop never writes r3):
+   * the rebuilt left allocator + 0x460 there (Dec 10, #282: r3 50009b80 stock vs 50001460 rebuilt, digest equal, 300 trials). */
+  return allocation;
 }
 
 

@@ -3162,6 +3162,7 @@ int pass_sched_preprocess_and_schedule_inst(scheduler, program)
   int *scheduler;
   int program;
 {
+  int freeResult;
   undefined4 *allocation;
   undefined4 vectorData;
   undefined4 arena;
@@ -3426,18 +3427,21 @@ code_r0x00171ba0:
   Compiler__logf(*scheduler,"Scheduler : Total dot-product transformed %d\n",scheduler[0x6a],staleArg6,staleArg7);
   Program__beginPass(scheduler[1],(int)"schedule_inst");
   Program__freeBlockBitsets(program);
+  /* Return value: the stock's cleanup ends in a tail call to Arena__free (0x171e48) or a blr right after one, so the function
+   * returns the LAST Arena__free result (the do loop always runs one). The rebuilt left the freed block in r3 (Scheduler__run
+   * r3 5000ccc0 stock vs 5000cd00 rebuilt, arena byte-identical, Dec 10 #282). */
   liveOutSet = scheduler[0x4c];
   componentCursor = scheduler;
   if (liveOutSet != 0) {
-    Arena__free(*(undefined4 *)(liveOutSet + -4),liveOutSet + -4);
+    freeResult = Arena__free(*(undefined4 *)(liveOutSet + -4),liveOutSet + -4);
   }
   do {
     if (!noSecondFile) {
-      Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x54]);
-      Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x58]);
+      freeResult = Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x54]);
+      freeResult = Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x58]);
     }
     nextComponentCursor = componentCursor + 1;
-    Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x4d]);
+    freeResult = Arena__free(*(undefined4 *)(*scheduler + 0x378),componentCursor[0x4d]);
     componentCursor = nextComponentCursor;
   } while (componentArrayCursor != nextComponentCursor);
   bundleRecord = scheduler[0xc];
@@ -3445,24 +3449,20 @@ code_r0x00171ba0:
     deadVtable = ptrTo_DListNode__vtable_001e8b48 + 8;
     *(undefined **)(bundleRecord + 0x14) = deadVtable;
     *(undefined **)(bundleRecord + 0x20) = deadVtable;
-    Arena__free(*(undefined4 *)(bundleRecord + -4),bundleRecord + -4);
+    freeResult = Arena__free(*(undefined4 *)(bundleRecord + -4),bundleRecord + -4);
   }
   nodeVector = scheduler[6];
   if (nodeVector != 0) {
-    Arena__free(*(undefined4 *)(nodeVector + 0xc),*(undefined4 *)(nodeVector + 8));
-    Arena__free(*(undefined4 *)(nodeVector + -4),nodeVector + -4);
+    freeResult = Arena__free(*(undefined4 *)(nodeVector + 0xc),*(undefined4 *)(nodeVector + 8));
+    freeResult = Arena__free(*(undefined4 *)(nodeVector + -4),nodeVector + -4);
   }
   externalNodeVector = scheduler[5];
   if (externalNodeVector != 0) {
-    Arena__free(*(undefined4 *)(externalNodeVector + 0xc),*(undefined4 *)(externalNodeVector + 8));
+    freeResult = Arena__free(*(undefined4 *)(externalNodeVector + 0xc),*(undefined4 *)(externalNodeVector + 8));
     poolRoot = *(int *)(externalNodeVector + -4);
-    if ((*(int *)(poolRoot + 0x28) != 0) && (fileSize12 = *(int *)(poolRoot + 0x14), fileSize12 == externalNodeVector + -4)) {
-      _memset(fileSize12,0,*(int *)(poolRoot + 8) - fileSize12);
-      *(undefined4 *)(poolRoot + 8) = *(undefined4 *)(poolRoot + 0x14);
-    }
-    return;
+    freeResult = Arena__free(poolRoot,externalNodeVector + -4);
   }
-  return;
+  return freeResult;
 }
 
 /* Scheduler__run @ 0x171e68 (200 bytes) */
