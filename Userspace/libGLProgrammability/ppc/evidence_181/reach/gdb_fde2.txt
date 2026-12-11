@@ -1,0 +1,12 @@
+set confirm off
+set pagination off
+tbreak main
+run x bad
+set $base = (long)&PPParserCreate - 0x1c60
+break *($base + 0xda450)
+continue
+finish
+info registers r3
+continue
+bt 12
+quit

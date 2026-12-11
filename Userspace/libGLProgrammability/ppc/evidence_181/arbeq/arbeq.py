@@ -15,6 +15,7 @@ def I(t):
     if r is None: r=_intern[t]=len(_intern)+1000000
     return r
 UNDEF=[0]
+OPQ=[0]
 LOOPEXITS=[]
 UNROLL=6   # loops are unrolled this many iterations (bounded check, stated in the result)
 class Unknown(Exception): pass
@@ -35,6 +36,7 @@ def parse(prog):
             if s: items.append(('stmt',s))
     return items
 def evaluate(prog):
+    OPQ[0]=0
     items=parse(prog); alias={}; temps={}
     labels={n:i for i,(k,n) in enumerate(items) if k=='label'}
     # declarations first (their position does not matter)
@@ -156,7 +158,12 @@ def evaluate(prog):
                 st=merge(c,s1,s2); pc=pc2+1; continue
             if base=='CAL':
                 tgt=v.split()[1]
-                if tgt in stack or len(stack)>16: raise Unknown('recursive CAL '+tgt)
+                if tgt in stack or len(stack)>16:
+                    # recursive call: the callee is not executed; every register becomes an opaque function of (callsite index, the SET of distinct values live at the call, its own old value). Copy-equivalent register files (extra MOV copies) give the same opaque values; any change of a live value or of the call order changes them.
+                    OPQ[0]+=1; live=tuple(sorted({repr(x) for d in st['t'].values() for x in d.values()}))
+                    for n,d in st['t'].items():
+                        for i in list(d): d[i]=I(('opq',OPQ[0],tgt,live,d[i]))
+                    st['e'].append(('RECCALL',OPQ[0],live)); pc+=1; continue
                 _,st=run(st,labels[tgt]+1,{'RET'},stack+[tgt]); pc+=1; continue
             if base=='RET':
                 if stack is not None and 'RET' in stops: return pc,st

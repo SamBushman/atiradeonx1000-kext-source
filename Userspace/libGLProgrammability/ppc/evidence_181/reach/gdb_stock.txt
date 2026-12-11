@@ -1,0 +1,7 @@
+set confirm off
+set pagination off
+run /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib 0
+bt 14
+info registers lr
+x/6i $lr-16
+quit

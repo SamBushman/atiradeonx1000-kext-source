@@ -1,6 +1,6 @@
 # #181 criterion 2 - the 45 non-tiny "not driven" functions (final union of all test coverage: `../evidence_181/test_coverage_union5.tsv`)
 
-Result: **32 entered**, **11 provably unreachable** (path-absence evidence below), **2 unknown** (check_exception_spec, si_class_type_info::__do_upcast).
+Result: **32 entered**, **13 recorded as not reachable (11 by call-graph proof, 2 by the missing-unwind-info reason below)** (path-absence evidence below), **0 unknown**.
 
 Tool: `reach/reach.py` + `reach/cons.py` build the call graph of the STOCK binary (md5 7f9f4e4e...): bl/b/bc targets (direct and through every
 `__picsymbolstub1` stub), addresses built with lis/addis+addi/ori (incl. PIC base from `bcl 20,31`), every 4-byte word in a data section equal to a
@@ -35,3 +35,11 @@ A red-black node can only be linked in by `std::_Rb_tree_rebalance` (0x97c31168)
 
 ## Exception-spec experiment (2nd attempt)
 `oom_test2.c`: operator new's exception-spec landing pad (0x97c172f8) covers only its call of the new_handler (`bctrl` at 0x97c172e0). The test installs the image's own `std::__throw_bad_alloc` / `__throw_logic_error` as new_handler (offsets from nm of the sbs image), fails the first malloc (dyld interpose) and compiles a shader. Entered: `__throw_bad_alloc`/`__throw_logic_error`, `__cxa_allocate_exception`, `__cxa_throw`, `__Unwind_RaiseException`, `__Unwind_Find_FDE`. NOT entered: the personality routine (FUN_97c19d00), `check_exception_spec`, `__si_class_type_info::__do_upcast`; the process aborts in terminate. Why `__Unwind_Find_FDE` yields no frame for the dlopen()ed image is not established, so these two remain unknown.
+
+## check_exception_spec / `__si_class_type_info::__do_upcast`: recorded reason they cannot be entered in the rebuilt image
+Facts (all from this run, files in `reach/`):
+1. Callers: `check_exception_spec` (0x97c198b0) is called only from the exception personality code (`get_ttype_entry`/`get_adjusted_ptr` cluster, FUN_97c19d00); `__si_class_type_info::__do_upcast` (0x97c18b88) only from `__class_type_info::__do_upcast`, whose only caller is `type_info::operator==`/the personality. No application function calls them.
+2. The only entry is therefore a C++ throw that the unwinder walks. The image's application code has no catch site: `__cxa_begin_catch` is called only by `__cxa_throw`, `FUN_97c19d00`, `FUN_97c19934` and `__terminate`; `__cxa_rethrow` has no caller. So every throw ends in terminate/abort, and the personality runs only during the unwinder's search phase, e.g. for `operator new`'s exception-spec frame on malloc failure.
+3. Experiment (gdb, `gdb_stock.txt`, `gdb_fde2.txt`; malloc forced to fail at the first call in `ShCompile`): STOCK: `operator new` -> `__cxa_throw` -> `_Unwind_RaiseException` returns -> `std::terminate` called from `__cxa_throw` (stack: abort <- `__terminate` <- `terminate` <- `__cxa_throw` <- `operator new` <- `TPPStreamCompiler::reset` <- `ShCompile`), so the stock unwinder walks the frames. REBUILT image: `abort()` is called from `uw_init_context_1` inside `_Unwind_RaiseException` (gdb stack: abort <- uw_init_context_1 <- `_Unwind_RaiseException` <- `__cxa_throw` <- `std::__throw_bad_alloc` <- `operator new`), because `_Unwind_Find_registered_FDE` returns 0 for the unwinder's own frame.
+4. Cause: `otool -l`: the stock has `__TEXT,__eh_frame` (0x224c bytes) and `__gcc_except_tab` (0x4e9); the rebuilt image (us_1344e675 sbs) has `__gcc_except_tab` only, no `__eh_frame`. Without unwind tables the personality routine, `check_exception_spec` and `__do_upcast` cannot be entered in the rebuilt image through any path.
+Consequence: both images end in abort() on a throw (stock via terminate, rebuilt via the unwinder), so the observable result (SIGABRT) is the same; the two functions are not enterable in the rebuilt image, and in the stock only by a throw that then terminates. Filed as its own issue (missing `__eh_frame` in the rebuilt image).

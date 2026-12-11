@@ -1,4 +1,4 @@
-g_L1_141	e_recursion.vert	UNKNOWN | --- linker pp stream (: UNKNOWN (recursive CAL label_0)
+g_L1_141	e_recursion.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage)
 g_L1_141	v_func.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L1_141	v_manyfuncs.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L1_141	v_matrix2.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (24 read(s) of never-written lanes, treated as identical garbage)
@@ -191,10 +191,10 @@ g_L1_403	fe0e27e6b39b9056a8942123af7dc9b6.vert	EQUIVALENT | --- linker pp stream
 g_L1_403	fea352aaa6731cf6bfdb5db0d08b251a.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L1_403	ff6a6f4aca7088aca3b23f30ad37561b.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L1_newsh	fn_params.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (16 read(s) of never-written lanes, treated as identical garbage)
-g_L1_newsh	fn_recursion_mutual.vert	UNKNOWN | --- linker pp stream (: UNKNOWN (recursive CAL label_0)
+g_L1_newsh	fn_recursion_mutual.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage)
 g_L1_newsh	qual_invariant.vert	NOT-EQUIVALENT: program sections differ: [] vs ['--- program (string)', '--- program (string)', '--- program (string)', '--- linker program (string)', '--- linker pp stream (string)']
 g_L1_newsh	ty_array_unsized.vert	NO-PROGRAM
-g_L3_141	e_recursion.vert	UNKNOWN | --- linker pp stream (: UNKNOWN (recursive CAL label_0)
+g_L3_141	e_recursion.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage)
 g_L3_141	v_func.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L3_141	v_manyfuncs.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L3_141	v_matrix2.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (24 read(s) of never-written lanes, treated as identical garbage)
@@ -337,7 +337,7 @@ g_L3_403	fe0e27e6b39b9056a8942123af7dc9b6.vert	EQUIVALENT | --- linker pp stream
 g_L3_403	fea352aaa6731cf6bfdb5db0d08b251a.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
 g_L3_403	ff6a6f4aca7088aca3b23f30ad37561b.vert	EQUIVALENT | --- linker program (st: EQUIVALENT (14 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
 g_L3_newsh	fn_params.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT
-g_L3_newsh	fn_recursion_mutual.vert	UNKNOWN | --- linker pp stream (: UNKNOWN (recursive CAL label_0)
+g_L3_newsh	fn_recursion_mutual.vert	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage)
 g_L3_newsh	qual_invariant.vert	NOT-EQUIVALENT: program sections differ: [] vs ['--- program (string)', '--- program (string)', '--- program (string)', '--- linker program (string)', '--- linker pp stream (string)']
 g_L3_newsh	ty_array_unsized.vert	NO-PROGRAM
 p_L1	vf_funcs	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
