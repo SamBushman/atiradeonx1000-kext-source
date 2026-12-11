@@ -1138,3 +1138,18 @@ Criterion 2 (no DIFF traceable to a callee one image stubs and the other runs): 
 - GLEngine `_glTexGen_Comp`: stored code pointer (22.16). `_glMaterialfv_Exec` / `_glMaterialiv_Exec` ctx rows: 0 differ untyped (22.16) and 0 differ/0 uninformative with `gle_mat_spec.txt` (params typed as a pointer to 64 random bytes); whether the graph spec is applied by the ctx harness was not verified, so the typed run adds no proven coverage.
 
 **Not done / not established.** GLDriver pointer-class rows (`gldptr`, 150/50): not run (queue stopped for load). libGL imp NaN 100: not run. 2000-trial reruns of float/d-class rows: not run. The 19 GLEngine ctx and 8 rz uninformative rows, libGL imp 888 rows, VA imp 15 rows need typed specs. Zero-differ rows were not rerun at higher trials beyond 300/100. libGL dyld glue mechanism: not established. glprog on the final image: running (`d_g325`, 300/100) at the time of this entry.
+
+## #326 - `_gleUpdateLightRGBASums` / `_gleSetAttrib`: integers held in float variables
+
+Stock tests the linked-material pointer (`*(ctx+0x8f*4+material)`) with an integer compare (`cmpwi`/`beq` at 0x2f2b0); the corpus declared it `float`, so `0x80000000` (-0.0f) compared equal to 0 (NULL).
+Fix: `int linkedMaterial` (16 `GH_F2U` sites now plain reads). Same class in `_gleSetAttrib`: loop counters / mask words copied with lwz/stw were float locals; now `int` (genuine float copy loops keep float).
+Corpus audit (float-declared locals loaded by lwz / stored by stw / compared as ints): only these two functions are real defects; the other hits are bit-exact lfs/stfs word carriers (benign) - classified in the #326 comment.
+
+Verification (G5, graph profile, spec `Tests/userspace/gleng_lightsums_spec.txt`: linked pointer NULL, 0x80000000, non-NULL; 100 trials per function, plain and NaN mode):
+| run | result |
+|---|---|
+| stock vs stock-copy (control) | 0 differ, PASS (plain + NaN) |
+| stock vs previous image 6fce4f61 (known-bad = the original defect) | `_gleUpdateLightRGBASums` 14/100 differ, FAIL |
+| stock copy with `beq` at 0x2f2b0 inverted (byte-patched known-bad) | `_gleUpdateLightRGBASums` 14/100 differ, FAIL |
+| stock vs new image 602133372b3040fe69277a7668ffc913 | 0 differ, PASS (plain + NaN) |
+image_function_diff 6fce4f61 -> 60213337: 3557 functions each, instruction sequence differs only in `_gleUpdateLightRGBASums` (register allocation) and `_gleSetAttrib` (counter reg). Wall/frame/int-global audits unchanged vs HEAD.

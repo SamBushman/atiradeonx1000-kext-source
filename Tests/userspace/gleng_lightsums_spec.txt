@@ -1,0 +1,46 @@
+# gleng_lightsums_spec.txt - FNFUZZ_GRAPHSPEC for _gleUpdateLightRGBASums (#326): the material's linked-material word (+0x23c) is NULL in some trials and a real
+# object in others, so the stock's `lwz r2,0x23c(r4); cmpwi r2,0` is taken both ways; the sibling set puts 0x80000000 (an integer that is -0.0 as a float) there:
+# the bug of #326 (a float-compare NULL test) shows up as a different result only in that set.
+# Layout (stock): +0x234 mask byte, +0x235 dirty mask byte, +0x236 "copy from linked" flag byte (of the linked material), float fields 0x1d0.. (scene colour, ambient sums, shininess caches).
+type LNK 0x280
+  randfill 0x00 0x280 0x40000000
+  pick 0x234 0x00000000 0x0e0e0000 0x01020300 0x0f0f0f00 0xff00ff00 0x0e0f0000
+type MATP 0x280
+  randfill 0x00 0x280 0x40000000
+  pick 0x234 0x00000000 0x0e0e0000 0x01020300 0x0f0f0f00 0xff00ff00 0x0e0f0000
+  ptr 0x23c LNK 100
+type MAT0 0x280
+  randfill 0x00 0x280 0x40000000
+  pick 0x234 0x00000000 0x0e0e0000 0x01020300 0x0f0f0f00 0xff00ff00 0x0e0f0000
+  set 0x23c 0
+type MATZ 0x280
+  randfill 0x00 0x280 0x40000000
+  pick 0x234 0x00000000 0x0e0e0000 0x01020300 0x0f0f0f00 0xff00ff00 0x0e0f0000
+  set 0x23c 0x80000000
+type CTXL 0x8800
+  randfill 0x00 0x8800 0x40000000
+func _gleUpdateLightRGBASums
+  arg 0 ptr CTXL
+  arg 1 ptr MATP
+  arg 2 pick 0 1
+func _gleUpdateLightRGBASums
+  arg 0 ptr CTXL
+  arg 1 ptr MAT0
+  arg 2 pick 0 1
+func _gleUpdateLightRGBASums
+  arg 0 ptr CTXL
+  arg 1 ptr MATZ
+  arg 2 pick 0 1
+# ---- _gleSetAttrib (#326): the counts and masks the function copies through `loopCountThenMaskWord74d8` / `maskWord74dc` (stock: integer registers) ----
+type ABS 0x2400
+  randfill 0x00 0x2400 12
+type ABR 0x2400
+  randfill 0x00 0x2400 0xffffffff
+func _gleSetAttrib
+  arg 0 ptr CTXL
+  arg 1 pick 0x40 0x10000 0x20000 0x1000 0x40000 0x80000 0x20000000 0x2 0x4 0x20
+  arg 2 ptr ABS
+func _gleSetAttrib
+  arg 0 ptr CTXL
+  arg 1 pick 0x40 0x10000 0x20000 0x1000 0x40000 0x80000 0x20000000 0x2 0x4 0x20
+  arg 2 ptr ABR

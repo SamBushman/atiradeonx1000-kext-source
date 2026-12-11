@@ -4120,7 +4120,8 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
   int glContextPtr4854;
   int dstCursor11;
   float copiedFloatThenLoopCountThenMaskWord74d8;
-  float maskWord74dc;
+  int loopCountThenMaskWord74d8;
+  int maskWord74dc;
   byte derivedByte3;
   float *srcCursor6;
   undefined2 *srcPtr3;
@@ -4399,13 +4400,13 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
       *(undefined1 *)(glContext + 0x30ae) = *(undefined1 *)((int)attribBuffer + 0x23);
       *(undefined1 *)(glContext + 0x30aa) = *(undefined1 *)(attribBuffer + 9);
       *(float *)(glContext + 0x30a0) = attribBuffer[10];
-      copiedFloatThenLoopCountThenMaskWord74d8 = attribBuffer[7];
-      if (8 < (int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8)) {
-        copiedFloatThenLoopCountThenMaskWord74d8 = 1.12104e-44;
+      loopCountThenMaskWord74d8 = *(int *)(attribBuffer + 7);
+      if (8 < loopCountThenMaskWord74d8) {
+        loopCountThenMaskWord74d8 = 8;
       }
       dstCursor4 = glContext;
       cursor5 = attribBuffer;
-      if (0 < (int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8)) {
+      if (0 < loopCountThenMaskWord74d8) {
         do {
           *(float *)(dstCursor4 + 0x2850) = cursor5[0x17];
           *(float *)(dstCursor4 + 0x2854) = cursor5[0x18];
@@ -4432,10 +4433,10 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
           *(float *)(dstCursor4 + 0x2870) = cursor5[0x21];
           *(float *)(dstCursor4 + 0x2874) = cursor5[0x22];
           *(float *)(dstCursor4 + 0x2878) = cursor5[0x23];
-          copiedFloatThenLoopCountThenMaskWord74d8 = GH_U2F((unsigned int)(((int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8) + -1)));
+          loopCountThenMaskWord74d8 = loopCountThenMaskWord74d8 + -1;
           dstCursor4 = dstCursor4 + 0x80;
           cursor5 = cursor5 + 0x19;
-        } while (copiedFloatThenLoopCountThenMaskWord74d8 != 0.0);
+        } while (loopCountThenMaskWord74d8 != 0);
       }
       dstCursor4 = glContext;
       dstCursor10 = glContext;
@@ -4752,12 +4753,12 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
         *(float *)(glContext + 0x74c8) = attribBuffer[8];
         *(float *)(glContext + 0x74cc) = attribBuffer[0xb];
         *(float *)(glContext + 0x74d0) = attribBuffer[0xc];
-        copiedFloatThenLoopCountThenMaskWord74d8 = attribBuffer[3];
-        *(float *)(glContext + 0x74d8) = copiedFloatThenLoopCountThenMaskWord74d8;
-        maskWord74dc = attribBuffer[0xd];
-        *(float *)(glContext + 0x74dc) = maskWord74dc;
+        loopCountThenMaskWord74d8 = *(int *)(attribBuffer + 3);
+        *(int *)(glContext + 0x74d8) = loopCountThenMaskWord74d8;
+        maskWord74dc = *(int *)(attribBuffer + 0xd);
+        *(int *)(glContext + 0x74dc) = maskWord74dc;
         do {
-          if (((uint)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8) & 1 << (loopIndex7 & 0x3f)) == 0) {
+          if (((uint)loopCountThenMaskWord74d8 & 1 << (loopIndex7 & 0x3f)) == 0) {
             *(undefined1 *)(glContext + loopIndex7 + 0x7524) = 0;
           }
           else {
@@ -4769,7 +4770,7 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
             *(char *)(glContext + loopIndex7 + 0x7524) = derivedByte;
           }
           derivedByte = '\0';
-          if (((uint)GH_F2U(maskWord74dc) & 1 << (loopIndex7 & 0x3f)) != 0) {
+          if (((uint)maskWord74dc & 1 << (loopIndex7 & 0x3f)) != 0) {
             derivedByte = '\x04';
             if (*(int *)(glContext + 0x7450) != 0) {
               derivedByte = *(char *)(loopIndex7 + *(int *)(glContext + 0x7450) + 0x9db8) << 2;
@@ -4855,12 +4856,12 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
       *(undefined2 *)(glContext + 0x2808) = *(undefined2 *)((int)attribBuffer + 0x12);
       *(undefined2 *)(glContext + 0x280a) = *(undefined2 *)((int)attribBuffer + 0x16);
       *(float *)(glContext + 0x2800) = attribBuffer[6];
-      copiedFloatThenLoopCountThenMaskWord74d8 = *attribBuffer;
-      if (6 < (int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8)) {
-        copiedFloatThenLoopCountThenMaskWord74d8 = 8.40779e-45;
+      loopCountThenMaskWord74d8 = *(int *)attribBuffer;
+      if (6 < loopCountThenMaskWord74d8) {
+        loopCountThenMaskWord74d8 = 6;
       }
       *(float *)(glContext + 0x4188) = attribBuffer[0x80a];
-      if (0 < (int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8)) {
+      if (0 < loopCountThenMaskWord74d8) {
         cursor11 = attribBuffer + 0x808;
         dstCursor4 = glContext + 0x4180;
         do {
@@ -4871,8 +4872,8 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
           cursor11 = cursor11 + 4;
           *(float *)(dstCursor4 + 0x18) = *srcPtr2;
           dstCursor4 = dstCursor4 + 0x10;
-          copiedFloatThenLoopCountThenMaskWord74d8 = GH_U2F((unsigned int)(((int)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8) + -1)));
-        } while (copiedFloatThenLoopCountThenMaskWord74d8 != 0.0);
+          loopCountThenMaskWord74d8 = loopCountThenMaskWord74d8 + -1;
+        } while (loopCountThenMaskWord74d8 != 0);
       }
       if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
         _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
@@ -4990,12 +4991,12 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
     *(undefined1 *)(glContext + 0x3192) = *(undefined1 *)(attribBuffer + 0x27);
     *(undefined1 *)(glContext + 0x313c) = *(undefined1 *)((int)attribBuffer + 0x96);
     *(undefined1 *)(glContext + 0x3128) = *(undefined1 *)((int)attribBuffer + 0x95);
-    copiedFloatThenLoopCountThenMaskWord74d8 = *attribBuffer;
-    *(float *)(glContext + 0x74d8) = copiedFloatThenLoopCountThenMaskWord74d8;
-    maskWord74dc = attribBuffer[4];
-    *(float *)(glContext + 0x74dc) = maskWord74dc;
+    loopCountThenMaskWord74d8 = *(int *)attribBuffer;
+    *(int *)(glContext + 0x74d8) = loopCountThenMaskWord74d8;
+    maskWord74dc = *(int *)(attribBuffer + 4);
+    *(int *)(glContext + 0x74dc) = maskWord74dc;
     do {
-      if (((uint)GH_F2U(copiedFloatThenLoopCountThenMaskWord74d8) & 1 << (loopIndex8 & 0x3f)) == 0) {
+      if (((uint)loopCountThenMaskWord74d8 & 1 << (loopIndex8 & 0x3f)) == 0) {
         *(undefined1 *)(glContext + loopIndex8 + 0x7524) = 0;
       }
       else {
@@ -5006,7 +5007,7 @@ int _gleSetAttrib(glContext, attribBit, attribBuffer)
         *(char *)(glContext + loopIndex8 + 0x7524) = derivedByte;
       }
       derivedByte = '\0';
-      if (((uint)GH_F2U(maskWord74dc) & 1 << (loopIndex8 & 0x3f)) != 0) {
+      if (((uint)maskWord74dc & 1 << (loopIndex8 & 0x3f)) != 0) {
         derivedByte = '\x04';
         if (*(int *)(glContext + 0x7450) != 0) {
           derivedByte = *(char *)(loopIndex8 + *(int *)(glContext + 0x7450) + 0x9db8) << 2;

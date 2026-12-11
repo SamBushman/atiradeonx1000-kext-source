@@ -36,7 +36,7 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
   int sceneDirtyWord324AddressThenLoopIndex;
   byte dirtyBitIndex;
   byte dirtyMask;
-  float linkedMaterial;
+  int linkedMaterial;
   float sceneColorRed;
   float materialSpecularG;
   float materialDiffuseG;
@@ -87,27 +87,27 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
   float shininess;
   float powTableEndX;
   
-  linkedMaterial = material[0x8f];
+  linkedMaterial = *(int *)(material + 0x8f);
   dirtyMask = *(byte *)((int)material + 0x235) | *(byte *)(material + 0x8d);
-  if (linkedMaterial == 0.0) {
+  if (linkedMaterial == 0) {
     copyFromLinkedMask = 0;
-    linkedMaterial = 0.0;
+    linkedMaterial = 0;
   }
   else {
     copyFromLinkedMask = 0;
-    if (*(char *)((int)GH_F2U(linkedMaterial) + 0x236) == '\0') {
-      copyFromLinkedMask = ~(uint)(*(byte *)((int)material + 0x235) | *(byte *)((int)GH_F2U(linkedMaterial) + 0x234)) & 0xff;
+    if (*(char *)(linkedMaterial + 0x236) == '\0') {
+      copyFromLinkedMask = ~(uint)(*(byte *)((int)material + 0x235) | *(byte *)(linkedMaterial + 0x234)) & 0xff;
     }
   }
   if ((dirtyMask & 0xe) != 0) {
     if ((copyFromLinkedMask & 0xe) == 0xe) {
-      linkedSceneGreen = *(float *)((int)GH_F2U(linkedMaterial) + 0x1d4);
-      linkedSceneBlue = *(float *)((int)GH_F2U(linkedMaterial) + 0x1d8);
-      linkedSceneAlpha = *(float *)((int)GH_F2U(linkedMaterial) + 0x1dc);
-      linkedAmbientSumRed = *(float *)((int)GH_F2U(linkedMaterial) + 0x1e8);
-      linkedAmbientSumGreen = *(float *)((int)GH_F2U(linkedMaterial) + 0x1ec);
-      linkedAmbientSumBlue = *(float *)((int)GH_F2U(linkedMaterial) + 0x1f0);
-      material[0x74] = *(float *)((int)GH_F2U(linkedMaterial) + 0x1d0);
+      linkedSceneGreen = *(float *)(linkedMaterial + 0x1d4);
+      linkedSceneBlue = *(float *)(linkedMaterial + 0x1d8);
+      linkedSceneAlpha = *(float *)(linkedMaterial + 0x1dc);
+      linkedAmbientSumRed = *(float *)(linkedMaterial + 0x1e8);
+      linkedAmbientSumGreen = *(float *)(linkedMaterial + 0x1ec);
+      linkedAmbientSumBlue = *(float *)(linkedMaterial + 0x1f0);
+      material[0x74] = *(float *)(linkedMaterial + 0x1d0);
       material[0x75] = linkedSceneGreen;
       material[0x76] = linkedSceneBlue;
       material[0x77] = linkedSceneAlpha;
@@ -185,14 +185,14 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
       }
     }
     else {
-      linkedShininessCache1 = *(float *)((int)GH_F2U(linkedMaterial) + 0x1f8);
+      linkedShininessCache1 = *(float *)(linkedMaterial + 0x1f8);
       glContextWord54243ThenSceneDirtyWord348AddressThenRemainingThenRemaining2ThenUserLightRecord = 0xb;
-      linkedShininessCache2 = *(float *)((int)GH_F2U(linkedMaterial) + 0x1fc);
+      linkedShininessCache2 = *(float *)(linkedMaterial + 0x1fc);
       cursor = material + 0x82;
-      linkedShininessCache3 = *(float *)((int)GH_F2U(linkedMaterial) + 0x200);
-      srcCursor = (float *)((int)GH_F2U(linkedMaterial) + 0x208);
-      linkedShininessCache4 = *(float *)((int)GH_F2U(linkedMaterial) + 0x204);
-      material[0x7d] = *(float *)((int)GH_F2U(linkedMaterial) + 500);
+      linkedShininessCache3 = *(float *)(linkedMaterial + 0x200);
+      srcCursor = (float *)(linkedMaterial + 0x208);
+      linkedShininessCache4 = *(float *)(linkedMaterial + 0x204);
+      material[0x7d] = *(float *)(linkedMaterial + 500);
       material[0x7e] = linkedShininessCache1;
       material[0x7f] = linkedShininessCache2;
       material[0x80] = linkedShininessCache3;
@@ -218,7 +218,7 @@ double _gleUpdateLightRGBASums(glContext, material, faceIndex)
       }
     }
     else {
-      linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address = (int)GH_F2U(linkedMaterial) + sceneDirtyWord324AddressThenLoopIndex;
+      linkedLightProductsThenGlContextWord5424ThenSpecularDirtyWord348Address = linkedMaterial + sceneDirtyWord324AddressThenLoopIndex;
       if ((dirtyMask >> 2 & 1) != 0) {
         if ((copyFromLinkedMask & 4) == 0) {
           materialAmbientG = material[1];
