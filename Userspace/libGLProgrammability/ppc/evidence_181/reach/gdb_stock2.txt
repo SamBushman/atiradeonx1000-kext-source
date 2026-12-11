@@ -1,0 +1,5 @@
+set confirm off
+set pagination off
+run /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib logic
+bt 12
+quit
