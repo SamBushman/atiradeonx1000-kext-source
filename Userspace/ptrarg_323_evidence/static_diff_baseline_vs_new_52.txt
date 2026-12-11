@@ -1,0 +1,172 @@
+LENGTH    IRInst__foldResultScaleIntoUsers
+     738 vs 732 instructions
+FRAME     IRInst__replaceBodyKeepLinks
+     addi r23,r1,0x38 -> addi r23,r1,0x48
+     stw r27,0x38(r1) -> stw r27,0x48(r1)
+     stw r27,0x3c(r1) -> stw r27,0x4c(r1)
+     stw r27,0x40(r1) -> stw r27,0x50(r1)
+     addi r1,r1,0xc0 -> addi r1,r1,0xe0
+OTHER     IRInst__replaceWithMovOfSource
+     addi r4,r1,0x38 -> or r5,r13,r13
+     or r5,r13,r13 -> or r6,r27,r27 (bijection broken)
+     or r6,r27,r27 -> or r3,r31,r31 (bijection broken)
+     or r3,r31,r31 -> addi r4,r1,0x48
+LENGTH    Inst__collapseAddOfMulToMad
+     382 vs 370 instructions
+LENGTH    Inst__collapseAlgebraic_00158264
+     475 vs 470 instructions
+LENGTH    Inst__collapseAlgebraic_0015ceb0
+     1133 vs 1085 instructions
+OTHER     Inst__collapseClampToSaturate
+     lis r2,0x1e -> lis r2,0x1d
+     lis r2,0x1e -> lis r2,0x1d
+     lis r2,0x1e -> lis r2,0x1d
+     addi r23,r1,0x38 -> or r3,r31,r31
+     or r3,r31,r31 -> li r4,__mh_bundle_header
+     li r4,__mh_bundle_header -> li r30,__mh_bundle_header (bijection broken)
+LENGTH    Inst__collapseMulOfAddWithUnitConstant
+     518 vs 513 instructions
+LENGTH    Inst__foldChainedDest_001494dc
+     544 vs 547 instructions
+LENGTH    Inst__foldOutputScaleIntoConstants
+     325 vs 320 instructions
+LENGTH    Inst__hoistScalarMulOutOfDot
+     326 vs 322 instructions
+LENGTH    Inst__insertMovForExtraSource_0015f44c
+     990 vs 963 instructions
+LENGTH    Inst__mergeAddAndMadSharedOperands
+     608 vs 605 instructions
+LENGTH    Inst__mergeMovAndMadByLanes
+     993 vs 983 instructions
+LENGTH    Inst__mergeMulWithSharedConstant_001541f0
+     826 vs 810 instructions
+LENGTH    Inst__mergeSplatSourceInsts_00151370
+     451 vs 443 instructions
+LENGTH    Inst__mergeSplatSourceInsts_00151a74
+     657 vs 649 instructions
+LENGTH    Inst__movAndShiftUseVector
+     311 vs 310 instructions
+LENGTH    Program__loadDefaultConstants
+     124 vs 120 instructions
+FRAME     Program__removeUnreachableBlocks
+     addi r3,r1,0x3c -> addi r3,r1,0x4c
+     stw r0,0x48(r1) -> stw r0,0x58(r1)
+     stw r2,0x3c(r1) -> stw r2,0x4c(r1)
+     stw r0,0x40(r1) -> stw r0,0x50(r1)
+     stw r2,0x44(r1) -> stw r2,0x54(r1)
+     lwz r3,0x48(r1) -> lwz r3,0x58(r1)
+LENGTH    R300MachineAssembler__assembleAluInstruction
+     2302 vs 2264 instructions
+LENGTH    R300VSchedModel__vslot27
+     582 vs 578 instructions
+LENGTH    _gldGetTextureLevelInfo
+     140 vs 136 instructions
+FRAME     arbfpUpdateConstantsFp24
+     addi r5,r1,0x38 -> addi r5,r1,0x48
+     lfs f1,0x38(r1) -> lfs f1,0x48(r1)
+     lfs f1,0x3c(r1) -> lfs f1,0x4c(r1)
+     lfs f1,0x40(r1) -> lfs f1,0x50(r1)
+     lfs f1,0x44(r1) -> lfs f1,0x54(r1)
+     addi r1,r1,0xc0 -> addi r1,r1,0xe0
+OTHER     evaluateConstantComparison
+     lis r2,0x1e -> lis r2,0x1d
+     li r4,0x1 -> or r30,r3,r3
+     or r29,r3,r3 -> li r4,0x1
+     or r6,r30,r30 -> or r5,r31,r31 (bijection broken)
+     or r5,r31,r31 -> bl IRInst__getUniformSourceConstant
+     bl IRInst__getUniformSourceConstant -> cmpwi cr7,r3,__mh_bundle_header
+FRAME     extvsEmitCrs
+     stw r26,0x38(r1) -> stw r26,0x48(r1)
+     stb r25,0x50(r1) -> stb r25,0x60(r1)
+     stw r0,0x48(r1) -> stw r0,0x58(r1)
+     stw r0,0x4c(r1) -> stw r0,0x5c(r1)
+     stw r0,0x40(r1) -> stw r0,0x50(r1)
+     stw r0,0x44(r1) -> stw r0,0x54(r1)
+FRAME     extvsEmitDst
+     stw r28,0x38(r1) -> stw r28,0x48(r1)
+     stb r27,0x50(r1) -> stb r27,0x60(r1)
+     stw r0,0x48(r1) -> stw r0,0x58(r1)
+     stw r0,0x4c(r1) -> stw r0,0x5c(r1)
+     stw r0,0x40(r1) -> stw r0,0x50(r1)
+     stw r0,0x44(r1) -> stw r0,0x54(r1)
+LENGTH    extvsEmitFogOutput
+     414 vs 417 instructions
+FRAME     extvsEmitSub
+     stw r28,0x38(r1) -> stw r28,0x48(r1)
+     stb r27,0x50(r1) -> stb r27,0x60(r1)
+     stw r0,0x48(r1) -> stw r0,0x58(r1)
+     stw r0,0x4c(r1) -> stw r0,0x5c(r1)
+     stw r0,0x40(r1) -> stw r0,0x50(r1)
+     stw r0,0x44(r1) -> stw r0,0x54(r1)
+LENGTH    gld_compileFragmentProgram
+     1712 vs 1548 instructions
+LENGTH    gld_updateScissorRect
+     104 vs 88 instructions
+FRAME     scDumpPixelProgram
+     addi r29,r1,0x38 -> addi r29,r1,0x48
+     stw r23,0x3c(r1) -> stw r23,0x4c(r1)
+     stw r24,0x38(r1) -> stw r24,0x48(r1)
+     addi r1,r1,0xc0 -> addi r1,r1,0xd0
+TOTAL 32 {'LENGTH': 22, 'FRAME': 7, 'OTHER': 3}
+OTHER     _LFSParserParseConstantBinding
+     addi r29,r1,0x138 -> cmpwi r3,__mh_bundle_header
+     cmpwi r3,__mh_bundle_header -> bne 0xed430
+     addi r30,r1,0x38 -> lwz r0,0x180(r1)
+     addi r26,r1,0x148 -> li r3,0x5
+     addi r27,r1,0x140 -> cmpwi cr7,r0,0x2
+     bne 0xed430 -> bne cr7,0xed430
+LENGTH    _LFSParserParseRegisterInit
+     248 vs 244 instructions
+LENGTH    _PPEmulatorProgramSetupHandlesFromPPStream
+     236 vs 232 instructions
+LENGTH    _glMaterialfv_Exec
+     292 vs 304 instructions
+LENGTH    _glMaterialiv_Exec
+     580 vs 592 instructions
+TOTAL 5 {'OTHER': 1, 'LENGTH': 4}
+LENGTH    __ZN14TGenericLinker31AllocateTextureUnitsForVaryingsEv
+     1372 vs 1320 instructions
+LENGTH    __ZN14TGenericLinker14FixOutputReadsEv
+     276 vs 272 instructions
+LENGTH    __ZN13TParseContext31insertBuiltInArrayAtGlobalLevelEv
+     220 vs 216 instructions
+LENGTH    __ZN17TSymbolTableLevel5cloneERSt3mapIP7TVectorI9TTypeLineES4_St4lessIS4_ESaISt4pairIKS4_S4_EEE
+     116 vs 104 instructions
+LENGTH    _AddConstantParam
+     128 vs 136 instructions
+FRAME     _AddTempRegister
+     stw r0,0x40(r1) -> stw r0,0x48(r1)
+     stw r0,0x38(r1) -> stw r0,0x40(r1)
+     stw r0,0x3c(r1) -> stw r0,0x44(r1)
+     lhz r2,0x3c(r1) -> lhz r2,0x44(r1)
+     lwz r0,0x38(r1) -> lwz r0,0x40(r1)
+     addi r4,r1,0x38 -> addi r4,r1,0x40
+LENGTH    _InterpreterWriteFinalFragmentToBuffer
+     124 vs 120 instructions
+LENGTH    _LinearizeFixOutputReads
+     224 vs 220 instructions
+OTHER     _PPCRuntimeCompilerSaveRegisterToMemory
+     or r28,r4,r4 -> or r27,r4,r4 (bijection broken)
+     lwz r26,0x38(r1) -> lwz r29,0x40(r1) (bijection broken)
+     lwz r0,__mh_dylib_header(r26) -> lwz r0,__mh_dylib_header(r29) (bijection broken)
+     rlwinm r2,r28,11,0,20 -> rlwinm r2,r27,11,0,20 (bijection broken)
+     rlwinm r0,r28,16,0,15 -> rlwinm r0,r27,16,0,15 (bijection broken)
+     lwz r9,__mh_dylib_header(r26) -> lwz r9,__mh_dylib_header(r29) (bijection broken)
+LENGTH    _PPParserParseOperation
+     380 vs 376 instructions
+LENGTH    _PPParserParseParamBinding
+     1508 vs 1500 instructions
+OTHER     _StoreStr
+     addi r4,r1,0x78 -> addi r4,r25,0x40
+LENGTH    _UnrollConstantLoopSimple
+     180 vs 176 instructions
+OTHER     __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource
+     addi r23,r1,0x38 -> li r3,__mh_dylib_header
+     li r3,__mh_dylib_header -> addi r23,r1,0x40
+     addi r3,r23,0x20 -> or r4,r29,r29
+     or r4,r29,r29 -> or r5,r28,r28 (bijection broken)
+     or r5,r28,r28 -> addi r3,r1,0x60
+     addi r4,r1,0x78 -> addi r4,r23,0x40
+LENGTH    _updateExtensionBehavior
+     404 vs 400 instructions
+TOTAL 15 {'LENGTH': 11, 'FRAME': 1, 'OTHER': 3}
