@@ -54,6 +54,8 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
     FILL();
     fprintf(out, "init=%d\n", init());
     static const struct { int mode; unsigned dbg; const char *name; } var[4] = { { 0, 0, "A parse" }, { 1, 1, "B tree+codegen" }, { 1, 0, "C codegen" }, { 1, 0, "D codegen+link" } };
+    /* GT_LEVEL=n (issue #181): the optimisation level the GL engine passes to ShCompile / ShLink (it initialises glContext+0x7594 = 3, GLEngine part_000.c); variants B/C/D and the link use n instead of 1 / 0. Unset: the original 1 / 0. */
+    const char *glev = getenv("GT_LEVEL"); int lvl = glev ? atoi(glev) : -1;
     const char *only = getenv("GT_VARIANTS");   /* debugging: e.g. GT_VARIANTS=AC runs just those variants, in that order */
     for (int vi = 0; vi < (only ? (int)strlen(only) : 4); vi++) {
         int v = only ? only[vi] - 'A' : vi;
@@ -61,7 +63,7 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
         void *h = mk(lang, 0);
         const char *s[1] = { shader };
         FILL();
-        int rc = comp(h, s, 1, var[v].mode, var[v].dbg);
+        int rc = comp(h, s, 1, (lvl >= 0 && var[v].mode) ? lvl : var[v].mode, var[v].dbg);
         const char *l = lg(h);
         fprintf(out, "== variant %s: rc=%d\n--- log (%d bytes)\n%s\n", var[v].name, rc, l ? (int)strlen(l) : -1, l ? l : "(null)");
         void *pp = getpp(h);   /* the generated ARB program text (or "No Shader Program generated.") */
@@ -70,7 +72,7 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
             void *lk = mkl(lang, 0);
             if (getenv("GT_API")) { abr_t abr0 = dlsym(L, "ShAttributeBindingRequest"); static const char *rq[4] = { "pos", "a", "a0", "nosuch" }; for (int i = 0; abr0 && i < 4; i++) fprintf(out, "--- bind request %d %s: %d\n", i + 1, rq[i], abr0(lk, i + 1, rq[i])); }
             void *hs[1] = { h };
-            int lrc = link(lk, hs, 1, 0, 0);
+            int lrc = link(lk, hs, 1, lvl >= 0 ? lvl : 0, 0);
             const char *ll = lg(lk);
             fprintf(out, "== link: rc=%d\n--- log (%d bytes)\n%s\n", lrc, ll ? (int)strlen(ll) : -1, ll ? ll : "(null)");
             const char *(*fn[4])(void *) = { getlp, getlb, getls, getlpp };
@@ -96,6 +98,7 @@ static void run_child(const char *lib, const char *shader, int lang, const char 
         des(h);
         fflush(out);
     }
+    if (getenv("GT_API")) { int (*fin)(void) = dlsym(L, "ShFinalize"); if (fin) { fprintf(out, "--- ShFinalize\n"); fflush(out); fin(); fprintf(out, "--- ShFinalize returned\n"); } }   /* TPoolAllocator::popAll / FreeGlobalPools with a live pool */
     fprintf(out, "END\n"); fclose(out); _exit(0);
 }
 

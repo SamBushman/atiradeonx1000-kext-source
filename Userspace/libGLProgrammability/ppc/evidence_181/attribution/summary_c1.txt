@@ -1,0 +1,10 @@
+glsl L1 newsh: GLSL: 79 shaders, 77 identical, 2 different, 0 crashed
+glsl L1 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+glsl L1 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+prog L1: GLSL-PROG: 30 sets, 29 identical, 1 different, 0 crashed
+glsl L3 newsh: GLSL: 79 shaders, 77 identical, 2 different, 0 crashed
+glsl L3 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+glsl L3 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+prog L3: GLSL-PROG: 30 sets, 29 identical, 1 different, 0 crashed
+direct: DIRECT: DIFFERENT (stock exit 0, rebuilt exit 0)
+DONE

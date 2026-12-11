@@ -1239,8 +1239,7 @@ setWritePtr:
   writePtr = writePtr + copyEnd;
 bindingWordDefault2:
   *writePtr = '\0';
-  _realloc(allocation,writePtr + (1 - (int)allocation));
-  return;
+  return (int)_realloc(allocation,writePtr + (1 - (int)allocation));   /* stock: r3 = the realloc result at blr; a bare return worked only by -O0 register luck (#181, #324) */
 }
 
 /* PrintParam @ 0x97baf68c (1228 bytes) */
@@ -1480,8 +1479,7 @@ setWritePtr2:
   writePtr = writePtr + copyEnd;
 bindingWordDefault:
   *writePtr = '\0';
-  _realloc(allocation,writePtr + (1 - (int)allocation));
-  return;
+  return (int)_realloc(allocation,writePtr + (1 - (int)allocation));   /* stock: r3 = the realloc result at blr (#181, #324) */
 }
 
 /* PrintOutput @ 0x97bafbf4 (420 bytes) */
