@@ -2303,20 +2303,24 @@ int evaluateConstantComparison(inst, resultKnownOut)
   undefined4 laneMask;
   int gotConstant;
   bool comparisonResult;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 72; base -72); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     int src1KindSlot;   /* -0x48 */
     float src1ValueSlot;   /* -0x44 */
-    undefined1 pad_10 [16];
+    undefined1 pad_8 [16];
     int src2KindSlot;   /* -0x30 */
     float src2ValueSlot;   /* -0x2c */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define src1Kind (*((int *)((char *)&fr + 0)))
+  #define src1Value (*((float *)((char *)&fr + 4)))
+  #define src2Kind (*((int *)((char *)&fr + 24)))
+  #define src2Value (*((float *)((char *)&fr + 28)))
   
   laneMask = laneWord01010100_001b2d70;
-  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,((int *)((char *)&fr + 0)));
-  if ((((gotConstant == 0) || ((*((int *)((char *)&fr + 0))) != 2)) ||
-      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,((int *)((char *)&fr + 24))), gotConstant == 0)) || ((*((int *)((char *)&fr + 24))) != 2)) {
+  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,&src1Kind);
+  if ((((gotConstant == 0) || (src1Kind != 2)) ||
+      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,&src2Kind), gotConstant == 0)) || (src2Kind != 2)) {
     comparisonResult = false;
     *resultKnownOut = 0;
   }
@@ -2324,27 +2328,31 @@ int evaluateConstantComparison(inst, resultKnownOut)
     comparisonResult = false;
     switch(*(undefined4 *)(inst + 300)) {
     case 0:
-      comparisonResult = (*((float *)((char *)&fr + 4))) == (*((float *)((char *)&fr + 28)));
+      comparisonResult = src1Value == src2Value;
       break;
     case 1:
-      comparisonResult = (*((float *)((char *)&fr + 4))) != (*((float *)((char *)&fr + 28)));
+      comparisonResult = src1Value != src2Value;
       break;
     case 2:
-      comparisonResult = (*((float *)((char *)&fr + 28))) < (*((float *)((char *)&fr + 4)));
+      comparisonResult = src2Value < src1Value;
       break;
     case 3:
-      comparisonResult = (*((float *)((char *)&fr + 28))) <= (*((float *)((char *)&fr + 4)));
+      comparisonResult = src2Value <= src1Value;
       break;
     case 4:
-      comparisonResult = (*((float *)((char *)&fr + 4))) < (*((float *)((char *)&fr + 28)));
+      comparisonResult = src1Value < src2Value;
       break;
     case 5:
-      comparisonResult = (*((float *)((char *)&fr + 4))) <= (*((float *)((char *)&fr + 28)));
+      comparisonResult = src1Value <= src2Value;
     }
     *resultKnownOut = 1;
   }
   return comparisonResult;
 }
+#undef src1Kind
+#undef src1Value
+#undef src2Kind
+#undef src2Value
 
 /* R520MachineAssembler__vslot29_patchBranchTarget @ 0x1a1160 (144 bytes) */
 int R520MachineAssembler__vslot29_patchBranchTarget(this)

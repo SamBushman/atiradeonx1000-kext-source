@@ -43,5 +43,5 @@
   }
  ],
  "mirror_frames": true,
- "mirror_skip": ["TGenericLinker__AllocateTextureUnitsForVaryings", "TGenericLinker__FixOutputReads", "TParseContext__insertBuiltInArrayAtGlobalLevel", "TSymbolTableLevel__clone", "_AddConstantParam", "_AddTempRegister", "_InterpreterWriteFinalFragmentToBuffer", "_LinearizeFixOutputReads", "_PPCRuntimeCompilerSaveRegisterToMemory", "_PPParserParseOperation", "_PPParserParseParamBinding", "_StoreStr", "_UnrollConstantLoopSimple", "__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource", "_updateExtensionBehavior"]
+ "mirror_skip": ["yyparse", "TParseContext__arrayErrorCheck", "TGenericLinker__AllocateTextureUnitsForVaryings", "TGenericLinker__FixOutputReads", "TParseContext__insertBuiltInArrayAtGlobalLevel", "TSymbolTableLevel__clone", "_AddConstantParam", "_AddTempRegister", "_InterpreterWriteFinalFragmentToBuffer", "_LinearizeFixOutputReads", "_PPCRuntimeCompilerSaveRegisterToMemory", "_PPParserParseOperation", "_PPParserParseParamBinding", "_StoreStr", "_UnrollConstantLoopSimple", "__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource", "_updateExtensionBehavior", "TParseContext__nonInitErrorCheck", "__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable"]
 }

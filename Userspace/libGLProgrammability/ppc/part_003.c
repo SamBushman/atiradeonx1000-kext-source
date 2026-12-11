@@ -1781,139 +1781,304 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
   undefined *variableVtable;
   undefined4 symbolTableLevel;
   undefined8 nameStringAllocationPair;
-  undefined4 poolAllocatorArg [4];
-  undefined **stackType;
-  undefined4 stackTypeArraySize;
-  undefined4 stackTypeStructure;
-  undefined4 stackTypeFieldName;
-  undefined4 stackTypeTypeName;
-  undefined4 stackTypeWord14;
-  undefined4 stackTypeStructureSize;
-  undefined4 stackTypeWord1c;
-  undefined4 stackTypeWord20;
-  uint stackTypeBits;
-  undefined4 insertResultCopy;
-  undefined4 insertResultFlagCopy;
-  undefined4 insertResult;
-  undefined4 insertResultFlag;
-  undefined4 nameCopy;
-  int nameCopyChars;
-  int *variableForInsert;
-  undefined4 destroyAllocator [4];
-  undefined4 poolAllocatorArgB [4];
-  undefined **stackTypeB;
-  undefined4 stackTypeBArraySize;
-  undefined4 stackTypeBStructure;
-  undefined4 stackTypeBFieldName;
-  undefined4 stackTypeBTypeName;
-  undefined4 stackTypeBWord14;
-  undefined4 stackTypeBStructureSize;
-  undefined4 stackTypeBWord1c;
-  undefined4 stackTypeBWord20;
-  uint stackTypeBBits;
-  undefined4 insertResultCopyB;
-  undefined4 insertResultFlagCopyB;
-  undefined4 insertResultB;
-  undefined4 insertResultFlagB;
-  undefined4 nameCopyB;
-  int nameCopyCharsB;
-  int *variableForInsertB;
-  undefined4 destroyAllocatorB [4];
-  undefined4 poolAllocatorArgC [4];
-  undefined **stackTypeC;
-  undefined4 stackTypeCArraySize;
-  undefined4 stackTypeCStructure;
-  undefined4 stackTypeCFieldName;
-  undefined4 stackTypeCTypeName;
-  undefined4 stackTypeCWord14;
-  undefined4 stackTypeCStructureSize;
-  undefined4 stackTypeCWord1c;
-  undefined4 stackTypeCWord20;
-  uint stackTypeCBits;
-  undefined4 insertResultCopyC;
-  undefined4 insertResultFlagCopyC;
-  undefined4 insertResultC;
-  undefined4 insertResultFlagC;
-  undefined4 nameCopyC;
-  int nameCopyCharsC;
-  int *variableForInsertC;
-  undefined4 destroyAllocatorC [4];
-  undefined4 poolAllocatorArgD [4];
-  undefined **stackTypeD;
-  undefined4 stackTypeDArraySize;
-  undefined4 stackTypeDStructure;
-  undefined4 stackTypeDFieldName;
-  undefined4 stackTypeDTypeName;
-  undefined4 stackTypeDWord14;
-  undefined4 stackTypeDStructureSize;
-  undefined4 stackTypeDWord1c;
-  undefined4 stackTypeDWord20;
-  uint stackTypeDBits;
-  undefined4 insertResultCopyD;
-  undefined4 insertResultFlagCopyD;
-  undefined4 insertResultD;
-  undefined4 insertResultFlagD;
-  undefined4 nameCopyD;
-  int nameCopyCharsD;
-  int *variableForInsertD;
-  undefined4 destroyAllocatorD [4];
-  undefined4 poolAllocatorArgE [4];
-  undefined **stackTypeE;
-  undefined4 stackTypeEArraySize;
-  undefined4 stackTypeEStructure;
-  undefined4 stackTypeEFieldName;
-  undefined4 stackTypeETypeName;
-  undefined4 stackTypeEWord14;
-  undefined4 stackTypeEStructureSize;
-  undefined4 stackTypeEWord1c;
-  undefined4 stackTypeEWord20;
-  uint stackTypeEBits;
-  undefined4 insertResultCopyE;
-  undefined4 insertResultFlagCopyE;
-  undefined4 insertResultE;
-  undefined4 insertResultFlagE;
-  undefined4 nameCopyE;
-  int nameCopyCharsE;
-  int *variableForInsertE;
-  undefined4 destroyAllocatorE [4];
-  undefined4 poolAllocatorArgF [4];
-  undefined **stackTypeF;
-  undefined4 stackTypeFArraySize;
-  undefined4 stackTypeFStructure;
-  undefined4 stackTypeFFieldName;
-  undefined4 stackTypeFTypeName;
-  undefined4 stackTypeFWord14;
-  undefined4 stackTypeFStructureSize;
-  undefined4 stackTypeFWord1c;
-  undefined4 stackTypeFWord20;
-  uint stackTypeFBits;
-  undefined4 insertResultCopyF;
-  undefined4 insertResultFlagCopyF;
-  undefined4 insertResultF;
-  undefined4 insertResultFlagF;
-  undefined4 nameCopyF;
-  int nameCopyCharsF;
-  int *variableForInsertF;
-  undefined4 destroyAllocatorF [4];
-  undefined4 poolAllocatorArgG [4];
-  undefined **stackTypeG;
-  undefined4 stackTypeGArraySize;
-  undefined4 stackTypeGStructure;
-  undefined4 stackTypeGFieldName;
-  undefined4 stackTypeGTypeName;
-  undefined4 stackTypeGWord14;
-  undefined4 stackTypeGStructureSize;
-  undefined4 stackTypeGWord1c;
-  undefined4 stackTypeGWord20;
-  uint stackTypeGBits;
-  undefined4 insertResultCopyG;
-  undefined4 insertResultFlagCopyG;
-  undefined4 insertResultG;
-  undefined4 insertResultFlagG;
-  undefined4 nameCopyG;
-  int nameCopyCharsG;
-  int *variableForInsertG;
-  undefined4 destroyAllocatorG [6];
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 944; base -944); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    undefined4 poolAllocatorArgSlot [4];   /* -0x3b0 */
+    undefined **stackTypeSlot;   /* -0x3a0 */
+    undefined4 stackTypeArraySizeSlot;   /* -0x39c */
+    undefined4 stackTypeStructureSlot;   /* -0x398 */
+    undefined4 stackTypeFieldNameSlot;   /* -0x394 */
+    undefined4 stackTypeTypeNameSlot;   /* -0x390 */
+    undefined4 stackTypeWord14Slot;   /* -0x38c */
+    undefined4 stackTypeStructureSizeSlot;   /* -0x388 */
+    undefined4 stackTypeWord1cSlot;   /* -0x384 */
+    undefined4 stackTypeWord20Slot;   /* -0x380 */
+    uint stackTypeBitsSlot;   /* -0x37c */
+    undefined1 pad_38 [8];
+    undefined4 insertResultCopySlot;   /* -0x370 */
+    undefined4 insertResultFlagCopySlot;   /* -0x36c */
+    undefined1 pad_48 [8];
+    undefined4 insertResultSlot;   /* -0x360 */
+    undefined4 insertResultFlagSlot;   /* -0x35c */
+    undefined1 pad_58 [8];
+    undefined4 nameCopySlot;   /* -0x350 */
+    int nameCopyCharsSlot;   /* -0x34c */
+    int *variableForInsertSlot;   /* -0x348 */
+    undefined1 pad_6c [4];
+    undefined4 destroyAllocatorSlot [4];   /* -0x340 */
+    undefined4 poolAllocatorArgBSlot [4];   /* -0x330 */
+    undefined **stackTypeBSlot;   /* -0x320 */
+    undefined4 stackTypeBArraySizeSlot;   /* -0x31c */
+    undefined4 stackTypeBStructureSlot;   /* -0x318 */
+    undefined4 stackTypeBFieldNameSlot;   /* -0x314 */
+    undefined4 stackTypeBTypeNameSlot;   /* -0x310 */
+    undefined4 stackTypeBWord14Slot;   /* -0x30c */
+    undefined4 stackTypeBStructureSizeSlot;   /* -0x308 */
+    undefined4 stackTypeBWord1cSlot;   /* -0x304 */
+    undefined4 stackTypeBWord20Slot;   /* -0x300 */
+    uint stackTypeBBitsSlot;   /* -0x2fc */
+    undefined1 pad_b8 [8];
+    undefined4 insertResultCopyBSlot;   /* -0x2f0 */
+    undefined4 insertResultFlagCopyBSlot;   /* -0x2ec */
+    undefined1 pad_c8 [8];
+    undefined4 insertResultBSlot;   /* -0x2e0 */
+    undefined4 insertResultFlagBSlot;   /* -0x2dc */
+    undefined1 pad_d8 [8];
+    undefined4 nameCopyBSlot;   /* -0x2d0 */
+    int nameCopyCharsBSlot;   /* -0x2cc */
+    int *variableForInsertBSlot;   /* -0x2c8 */
+    undefined1 pad_ec [4];
+    undefined4 destroyAllocatorBSlot [4];   /* -0x2c0 */
+    undefined4 poolAllocatorArgCSlot [4];   /* -0x2b0 */
+    undefined **stackTypeCSlot;   /* -0x2a0 */
+    undefined4 stackTypeCArraySizeSlot;   /* -0x29c */
+    undefined4 stackTypeCStructureSlot;   /* -0x298 */
+    undefined4 stackTypeCFieldNameSlot;   /* -0x294 */
+    undefined4 stackTypeCTypeNameSlot;   /* -0x290 */
+    undefined4 stackTypeCWord14Slot;   /* -0x28c */
+    undefined4 stackTypeCStructureSizeSlot;   /* -0x288 */
+    undefined4 stackTypeCWord1cSlot;   /* -0x284 */
+    undefined4 stackTypeCWord20Slot;   /* -0x280 */
+    uint stackTypeCBitsSlot;   /* -0x27c */
+    undefined1 pad_138 [8];
+    undefined4 insertResultCopyCSlot;   /* -0x270 */
+    undefined4 insertResultFlagCopyCSlot;   /* -0x26c */
+    undefined1 pad_148 [8];
+    undefined4 insertResultCSlot;   /* -0x260 */
+    undefined4 insertResultFlagCSlot;   /* -0x25c */
+    undefined1 pad_158 [8];
+    undefined4 nameCopyCSlot;   /* -0x250 */
+    int nameCopyCharsCSlot;   /* -0x24c */
+    int *variableForInsertCSlot;   /* -0x248 */
+    undefined1 pad_16c [4];
+    undefined4 destroyAllocatorCSlot [4];   /* -0x240 */
+    undefined4 poolAllocatorArgDSlot [4];   /* -0x230 */
+    undefined **stackTypeDSlot;   /* -0x220 */
+    undefined4 stackTypeDArraySizeSlot;   /* -0x21c */
+    undefined4 stackTypeDStructureSlot;   /* -0x218 */
+    undefined4 stackTypeDFieldNameSlot;   /* -0x214 */
+    undefined4 stackTypeDTypeNameSlot;   /* -0x210 */
+    undefined4 stackTypeDWord14Slot;   /* -0x20c */
+    undefined4 stackTypeDStructureSizeSlot;   /* -0x208 */
+    undefined4 stackTypeDWord1cSlot;   /* -0x204 */
+    undefined4 stackTypeDWord20Slot;   /* -0x200 */
+    uint stackTypeDBitsSlot;   /* -0x1fc */
+    undefined1 pad_1b8 [8];
+    undefined4 insertResultCopyDSlot;   /* -0x1f0 */
+    undefined4 insertResultFlagCopyDSlot;   /* -0x1ec */
+    undefined1 pad_1c8 [8];
+    undefined4 insertResultDSlot;   /* -0x1e0 */
+    undefined4 insertResultFlagDSlot;   /* -0x1dc */
+    undefined1 pad_1d8 [8];
+    undefined4 nameCopyDSlot;   /* -0x1d0 */
+    int nameCopyCharsDSlot;   /* -0x1cc */
+    int *variableForInsertDSlot;   /* -0x1c8 */
+    undefined1 pad_1ec [4];
+    undefined4 destroyAllocatorDSlot [4];   /* -0x1c0 */
+    undefined4 poolAllocatorArgESlot [4];   /* -0x1b0 */
+    undefined **stackTypeESlot;   /* -0x1a0 */
+    undefined4 stackTypeEArraySizeSlot;   /* -0x19c */
+    undefined4 stackTypeEStructureSlot;   /* -0x198 */
+    undefined4 stackTypeEFieldNameSlot;   /* -0x194 */
+    undefined4 stackTypeETypeNameSlot;   /* -0x190 */
+    undefined4 stackTypeEWord14Slot;   /* -0x18c */
+    undefined4 stackTypeEStructureSizeSlot;   /* -0x188 */
+    undefined4 stackTypeEWord1cSlot;   /* -0x184 */
+    undefined4 stackTypeEWord20Slot;   /* -0x180 */
+    uint stackTypeEBitsSlot;   /* -0x17c */
+    undefined1 pad_238 [8];
+    undefined4 insertResultCopyESlot;   /* -0x170 */
+    undefined4 insertResultFlagCopyESlot;   /* -0x16c */
+    undefined1 pad_248 [8];
+    undefined4 insertResultESlot;   /* -0x160 */
+    undefined4 insertResultFlagESlot;   /* -0x15c */
+    undefined1 pad_258 [8];
+    undefined4 nameCopyESlot;   /* -0x150 */
+    int nameCopyCharsESlot;   /* -0x14c */
+    int *variableForInsertESlot;   /* -0x148 */
+    undefined1 pad_26c [4];
+    undefined4 destroyAllocatorESlot [4];   /* -0x140 */
+    undefined4 poolAllocatorArgFSlot [4];   /* -0x130 */
+    undefined **stackTypeFSlot;   /* -0x120 */
+    undefined4 stackTypeFArraySizeSlot;   /* -0x11c */
+    undefined4 stackTypeFStructureSlot;   /* -0x118 */
+    undefined4 stackTypeFFieldNameSlot;   /* -0x114 */
+    undefined4 stackTypeFTypeNameSlot;   /* -0x110 */
+    undefined4 stackTypeFWord14Slot;   /* -0x10c */
+    undefined4 stackTypeFStructureSizeSlot;   /* -0x108 */
+    undefined4 stackTypeFWord1cSlot;   /* -0x104 */
+    undefined4 stackTypeFWord20Slot;   /* -0x100 */
+    uint stackTypeFBitsSlot;   /* -0xfc */
+    undefined1 pad_2b8 [8];
+    undefined4 insertResultCopyFSlot;   /* -0xf0 */
+    undefined4 insertResultFlagCopyFSlot;   /* -0xec */
+    undefined1 pad_2c8 [8];
+    undefined4 insertResultFSlot;   /* -0xe0 */
+    undefined4 insertResultFlagFSlot;   /* -0xdc */
+    undefined1 pad_2d8 [8];
+    undefined4 nameCopyFSlot;   /* -0xd0 */
+    int nameCopyCharsFSlot;   /* -0xcc */
+    int *variableForInsertFSlot;   /* -0xc8 */
+    undefined1 pad_2ec [4];
+    undefined4 destroyAllocatorFSlot [4];   /* -0xc0 */
+    undefined4 poolAllocatorArgGSlot [4];   /* -0xb0 */
+    undefined **stackTypeGSlot;   /* -0xa0 */
+    undefined4 stackTypeGArraySizeSlot;   /* -0x9c */
+    undefined4 stackTypeGStructureSlot;   /* -0x98 */
+    undefined4 stackTypeGFieldNameSlot;   /* -0x94 */
+    undefined4 stackTypeGTypeNameSlot;   /* -0x90 */
+    undefined4 stackTypeGWord14Slot;   /* -0x8c */
+    undefined4 stackTypeGStructureSizeSlot;   /* -0x88 */
+    undefined4 stackTypeGWord1cSlot;   /* -0x84 */
+    undefined4 stackTypeGWord20Slot;   /* -0x80 */
+    uint stackTypeGBitsSlot;   /* -0x7c */
+    undefined1 pad_338 [8];
+    undefined4 insertResultCopyGSlot;   /* -0x70 */
+    undefined4 insertResultFlagCopyGSlot;   /* -0x6c */
+    undefined1 pad_348 [8];
+    undefined4 insertResultGSlot;   /* -0x60 */
+    undefined4 insertResultFlagGSlot;   /* -0x5c */
+    undefined1 pad_358 [8];
+    undefined4 nameCopyGSlot;   /* -0x50 */
+    int nameCopyCharsGSlot;   /* -0x4c */
+    int *variableForInsertGSlot;   /* -0x48 */
+    undefined1 pad_36c [4];
+    undefined4 destroyAllocatorGSlot [6];   /* -0x40 */
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
+  #define poolAllocatorArg ((unsigned int *)((char *)&fr + 0))
+  #define stackType (*((undefined ** *)((char *)&fr + 16)))
+  #define stackTypeArraySize (*((unsigned int *)((char *)&fr + 20)))
+  #define stackTypeStructure (*((unsigned int *)((char *)&fr + 24)))
+  #define stackTypeFieldName (*((unsigned int *)((char *)&fr + 28)))
+  #define stackTypeTypeName (*((unsigned int *)((char *)&fr + 32)))
+  #define stackTypeWord14 (*((unsigned int *)((char *)&fr + 36)))
+  #define stackTypeStructureSize (*((unsigned int *)((char *)&fr + 40)))
+  #define stackTypeWord1c (*((unsigned int *)((char *)&fr + 44)))
+  #define stackTypeWord20 (*((unsigned int *)((char *)&fr + 48)))
+  #define stackTypeBits (*((unsigned int *)((char *)&fr + 52)))
+  #define insertResultCopy (*((unsigned int *)((char *)&fr + 64)))
+  #define insertResultFlagCopy (*((unsigned int *)((char *)&fr + 68)))
+  #define insertResult (*((unsigned int *)((char *)&fr + 80)))
+  #define insertResultFlag (*((unsigned int *)((char *)&fr + 84)))
+  #define nameCopy (*((unsigned int *)((char *)&fr + 96)))
+  #define nameCopyChars (*((int *)((char *)&fr + 100)))
+  #define variableForInsert (*((int * *)((char *)&fr + 104)))
+  #define destroyAllocator ((unsigned int *)((char *)&fr + 112))
+  #define poolAllocatorArgB ((unsigned int *)((char *)&fr + 128))
+  #define stackTypeB (*((undefined ** *)((char *)&fr + 144)))
+  #define stackTypeBArraySize (*((unsigned int *)((char *)&fr + 148)))
+  #define stackTypeBStructure (*((unsigned int *)((char *)&fr + 152)))
+  #define stackTypeBFieldName (*((unsigned int *)((char *)&fr + 156)))
+  #define stackTypeBTypeName (*((unsigned int *)((char *)&fr + 160)))
+  #define stackTypeBWord14 (*((unsigned int *)((char *)&fr + 164)))
+  #define stackTypeBStructureSize (*((unsigned int *)((char *)&fr + 168)))
+  #define stackTypeBWord1c (*((unsigned int *)((char *)&fr + 172)))
+  #define stackTypeBWord20 (*((unsigned int *)((char *)&fr + 176)))
+  #define stackTypeBBits (*((unsigned int *)((char *)&fr + 180)))
+  #define insertResultCopyB (*((unsigned int *)((char *)&fr + 192)))
+  #define insertResultFlagCopyB (*((unsigned int *)((char *)&fr + 196)))
+  #define insertResultB (*((unsigned int *)((char *)&fr + 208)))
+  #define insertResultFlagB (*((unsigned int *)((char *)&fr + 212)))
+  #define nameCopyB (*((unsigned int *)((char *)&fr + 224)))
+  #define nameCopyCharsB (*((int *)((char *)&fr + 228)))
+  #define variableForInsertB (*((int * *)((char *)&fr + 232)))
+  #define destroyAllocatorB ((unsigned int *)((char *)&fr + 240))
+  #define poolAllocatorArgC ((unsigned int *)((char *)&fr + 256))
+  #define stackTypeC (*((undefined ** *)((char *)&fr + 272)))
+  #define stackTypeCArraySize (*((unsigned int *)((char *)&fr + 276)))
+  #define stackTypeCStructure (*((unsigned int *)((char *)&fr + 280)))
+  #define stackTypeCFieldName (*((unsigned int *)((char *)&fr + 284)))
+  #define stackTypeCTypeName (*((unsigned int *)((char *)&fr + 288)))
+  #define stackTypeCWord14 (*((unsigned int *)((char *)&fr + 292)))
+  #define stackTypeCStructureSize (*((unsigned int *)((char *)&fr + 296)))
+  #define stackTypeCWord1c (*((unsigned int *)((char *)&fr + 300)))
+  #define stackTypeCWord20 (*((unsigned int *)((char *)&fr + 304)))
+  #define stackTypeCBits (*((unsigned int *)((char *)&fr + 308)))
+  #define insertResultCopyC (*((unsigned int *)((char *)&fr + 320)))
+  #define insertResultFlagCopyC (*((unsigned int *)((char *)&fr + 324)))
+  #define insertResultC (*((unsigned int *)((char *)&fr + 336)))
+  #define insertResultFlagC (*((unsigned int *)((char *)&fr + 340)))
+  #define nameCopyC (*((unsigned int *)((char *)&fr + 352)))
+  #define nameCopyCharsC (*((int *)((char *)&fr + 356)))
+  #define variableForInsertC (*((int * *)((char *)&fr + 360)))
+  #define destroyAllocatorC ((unsigned int *)((char *)&fr + 368))
+  #define poolAllocatorArgD ((unsigned int *)((char *)&fr + 384))
+  #define stackTypeD (*((undefined ** *)((char *)&fr + 400)))
+  #define stackTypeDArraySize (*((unsigned int *)((char *)&fr + 404)))
+  #define stackTypeDStructure (*((unsigned int *)((char *)&fr + 408)))
+  #define stackTypeDFieldName (*((unsigned int *)((char *)&fr + 412)))
+  #define stackTypeDTypeName (*((unsigned int *)((char *)&fr + 416)))
+  #define stackTypeDWord14 (*((unsigned int *)((char *)&fr + 420)))
+  #define stackTypeDStructureSize (*((unsigned int *)((char *)&fr + 424)))
+  #define stackTypeDWord1c (*((unsigned int *)((char *)&fr + 428)))
+  #define stackTypeDWord20 (*((unsigned int *)((char *)&fr + 432)))
+  #define stackTypeDBits (*((unsigned int *)((char *)&fr + 436)))
+  #define insertResultCopyD (*((unsigned int *)((char *)&fr + 448)))
+  #define insertResultFlagCopyD (*((unsigned int *)((char *)&fr + 452)))
+  #define insertResultD (*((unsigned int *)((char *)&fr + 464)))
+  #define insertResultFlagD (*((unsigned int *)((char *)&fr + 468)))
+  #define nameCopyD (*((unsigned int *)((char *)&fr + 480)))
+  #define nameCopyCharsD (*((int *)((char *)&fr + 484)))
+  #define variableForInsertD (*((int * *)((char *)&fr + 488)))
+  #define destroyAllocatorD ((unsigned int *)((char *)&fr + 496))
+  #define poolAllocatorArgE ((unsigned int *)((char *)&fr + 512))
+  #define stackTypeE (*((undefined ** *)((char *)&fr + 528)))
+  #define stackTypeEArraySize (*((unsigned int *)((char *)&fr + 532)))
+  #define stackTypeEStructure (*((unsigned int *)((char *)&fr + 536)))
+  #define stackTypeEFieldName (*((unsigned int *)((char *)&fr + 540)))
+  #define stackTypeETypeName (*((unsigned int *)((char *)&fr + 544)))
+  #define stackTypeEWord14 (*((unsigned int *)((char *)&fr + 548)))
+  #define stackTypeEStructureSize (*((unsigned int *)((char *)&fr + 552)))
+  #define stackTypeEWord1c (*((unsigned int *)((char *)&fr + 556)))
+  #define stackTypeEWord20 (*((unsigned int *)((char *)&fr + 560)))
+  #define stackTypeEBits (*((unsigned int *)((char *)&fr + 564)))
+  #define insertResultCopyE (*((unsigned int *)((char *)&fr + 576)))
+  #define insertResultFlagCopyE (*((unsigned int *)((char *)&fr + 580)))
+  #define insertResultE (*((unsigned int *)((char *)&fr + 592)))
+  #define insertResultFlagE (*((unsigned int *)((char *)&fr + 596)))
+  #define nameCopyE (*((unsigned int *)((char *)&fr + 608)))
+  #define nameCopyCharsE (*((int *)((char *)&fr + 612)))
+  #define variableForInsertE (*((int * *)((char *)&fr + 616)))
+  #define destroyAllocatorE ((unsigned int *)((char *)&fr + 624))
+  #define poolAllocatorArgF ((unsigned int *)((char *)&fr + 640))
+  #define stackTypeF (*((undefined ** *)((char *)&fr + 656)))
+  #define stackTypeFArraySize (*((unsigned int *)((char *)&fr + 660)))
+  #define stackTypeFStructure (*((unsigned int *)((char *)&fr + 664)))
+  #define stackTypeFFieldName (*((unsigned int *)((char *)&fr + 668)))
+  #define stackTypeFTypeName (*((unsigned int *)((char *)&fr + 672)))
+  #define stackTypeFWord14 (*((unsigned int *)((char *)&fr + 676)))
+  #define stackTypeFStructureSize (*((unsigned int *)((char *)&fr + 680)))
+  #define stackTypeFWord1c (*((unsigned int *)((char *)&fr + 684)))
+  #define stackTypeFWord20 (*((unsigned int *)((char *)&fr + 688)))
+  #define stackTypeFBits (*((unsigned int *)((char *)&fr + 692)))
+  #define insertResultCopyF (*((unsigned int *)((char *)&fr + 704)))
+  #define insertResultFlagCopyF (*((unsigned int *)((char *)&fr + 708)))
+  #define insertResultF (*((unsigned int *)((char *)&fr + 720)))
+  #define insertResultFlagF (*((unsigned int *)((char *)&fr + 724)))
+  #define nameCopyF (*((unsigned int *)((char *)&fr + 736)))
+  #define nameCopyCharsF (*((int *)((char *)&fr + 740)))
+  #define variableForInsertF (*((int * *)((char *)&fr + 744)))
+  #define destroyAllocatorF ((unsigned int *)((char *)&fr + 752))
+  #define poolAllocatorArgG ((unsigned int *)((char *)&fr + 768))
+  #define stackTypeG (*((undefined ** *)((char *)&fr + 784)))
+  #define stackTypeGArraySize (*((unsigned int *)((char *)&fr + 788)))
+  #define stackTypeGStructure (*((unsigned int *)((char *)&fr + 792)))
+  #define stackTypeGFieldName (*((unsigned int *)((char *)&fr + 796)))
+  #define stackTypeGTypeName (*((unsigned int *)((char *)&fr + 800)))
+  #define stackTypeGWord14 (*((unsigned int *)((char *)&fr + 804)))
+  #define stackTypeGStructureSize (*((unsigned int *)((char *)&fr + 808)))
+  #define stackTypeGWord1c (*((unsigned int *)((char *)&fr + 812)))
+  #define stackTypeGWord20 (*((unsigned int *)((char *)&fr + 816)))
+  #define stackTypeGBits (*((unsigned int *)((char *)&fr + 820)))
+  #define insertResultCopyG (*((unsigned int *)((char *)&fr + 832)))
+  #define insertResultFlagCopyG (*((unsigned int *)((char *)&fr + 836)))
+  #define insertResultG (*((unsigned int *)((char *)&fr + 848)))
+  #define insertResultFlagG (*((unsigned int *)((char *)&fr + 852)))
+  #define nameCopyG (*((unsigned int *)((char *)&fr + 864)))
+  #define nameCopyCharsG (*((int *)((char *)&fr + 868)))
+  #define variableForInsertG (*((int * *)((char *)&fr + 872)))
+  #define destroyAllocatorG ((unsigned int *)((char *)&fr + 880))
   
   if (language == 0) {
     poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
@@ -2562,6 +2727,139 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
   TSymbolTableLevel__relateToOperator((unsigned char *)*levelArrayBegin,operatorName,operatorCode);
   return;
 }
+#undef poolAllocatorArg
+#undef stackType
+#undef stackTypeArraySize
+#undef stackTypeStructure
+#undef stackTypeFieldName
+#undef stackTypeTypeName
+#undef stackTypeWord14
+#undef stackTypeStructureSize
+#undef stackTypeWord1c
+#undef stackTypeWord20
+#undef stackTypeBits
+#undef insertResultCopy
+#undef insertResultFlagCopy
+#undef insertResult
+#undef insertResultFlag
+#undef nameCopy
+#undef nameCopyChars
+#undef variableForInsert
+#undef destroyAllocator
+#undef poolAllocatorArgB
+#undef stackTypeB
+#undef stackTypeBArraySize
+#undef stackTypeBStructure
+#undef stackTypeBFieldName
+#undef stackTypeBTypeName
+#undef stackTypeBWord14
+#undef stackTypeBStructureSize
+#undef stackTypeBWord1c
+#undef stackTypeBWord20
+#undef stackTypeBBits
+#undef insertResultCopyB
+#undef insertResultFlagCopyB
+#undef insertResultB
+#undef insertResultFlagB
+#undef nameCopyB
+#undef nameCopyCharsB
+#undef variableForInsertB
+#undef destroyAllocatorB
+#undef poolAllocatorArgC
+#undef stackTypeC
+#undef stackTypeCArraySize
+#undef stackTypeCStructure
+#undef stackTypeCFieldName
+#undef stackTypeCTypeName
+#undef stackTypeCWord14
+#undef stackTypeCStructureSize
+#undef stackTypeCWord1c
+#undef stackTypeCWord20
+#undef stackTypeCBits
+#undef insertResultCopyC
+#undef insertResultFlagCopyC
+#undef insertResultC
+#undef insertResultFlagC
+#undef nameCopyC
+#undef nameCopyCharsC
+#undef variableForInsertC
+#undef destroyAllocatorC
+#undef poolAllocatorArgD
+#undef stackTypeD
+#undef stackTypeDArraySize
+#undef stackTypeDStructure
+#undef stackTypeDFieldName
+#undef stackTypeDTypeName
+#undef stackTypeDWord14
+#undef stackTypeDStructureSize
+#undef stackTypeDWord1c
+#undef stackTypeDWord20
+#undef stackTypeDBits
+#undef insertResultCopyD
+#undef insertResultFlagCopyD
+#undef insertResultD
+#undef insertResultFlagD
+#undef nameCopyD
+#undef nameCopyCharsD
+#undef variableForInsertD
+#undef destroyAllocatorD
+#undef poolAllocatorArgE
+#undef stackTypeE
+#undef stackTypeEArraySize
+#undef stackTypeEStructure
+#undef stackTypeEFieldName
+#undef stackTypeETypeName
+#undef stackTypeEWord14
+#undef stackTypeEStructureSize
+#undef stackTypeEWord1c
+#undef stackTypeEWord20
+#undef stackTypeEBits
+#undef insertResultCopyE
+#undef insertResultFlagCopyE
+#undef insertResultE
+#undef insertResultFlagE
+#undef nameCopyE
+#undef nameCopyCharsE
+#undef variableForInsertE
+#undef destroyAllocatorE
+#undef poolAllocatorArgF
+#undef stackTypeF
+#undef stackTypeFArraySize
+#undef stackTypeFStructure
+#undef stackTypeFFieldName
+#undef stackTypeFTypeName
+#undef stackTypeFWord14
+#undef stackTypeFStructureSize
+#undef stackTypeFWord1c
+#undef stackTypeFWord20
+#undef stackTypeFBits
+#undef insertResultCopyF
+#undef insertResultFlagCopyF
+#undef insertResultF
+#undef insertResultFlagF
+#undef nameCopyF
+#undef nameCopyCharsF
+#undef variableForInsertF
+#undef destroyAllocatorF
+#undef poolAllocatorArgG
+#undef stackTypeG
+#undef stackTypeGArraySize
+#undef stackTypeGStructure
+#undef stackTypeGFieldName
+#undef stackTypeGTypeName
+#undef stackTypeGWord14
+#undef stackTypeGStructureSize
+#undef stackTypeGWord1c
+#undef stackTypeGWord20
+#undef stackTypeGBits
+#undef insertResultCopyG
+#undef insertResultFlagCopyG
+#undef insertResultG
+#undef insertResultFlagG
+#undef nameCopyG
+#undef nameCopyCharsG
+#undef variableForInsertG
+#undef destroyAllocatorG
 
 /* __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource @ 0x97b8c5c0 (600 bytes) */
 int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(language, symbolTable, builtInResource)
@@ -2587,7 +2885,7 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
   int uniqueId;
   undefined4 symbolTableLevel;
   undefined8 nameStringAllocationPair;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 112), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 112; base -112); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined4 allocatorArgSlot [4];   /* -0x70 */
     undefined4 insertResultFirstSlot;   /* -0x60 */
@@ -2603,6 +2901,15 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     undefined4 destroyAllocatorArgSlot [6];   /* -0x30 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define allocatorArg ((unsigned int *)((char *)&fr + 0))
+  #define insertResultFirst (*((unsigned int *)((char *)&fr + 16)))
+  #define insertResultSecond (*((unsigned int *)((char *)&fr + 20)))
+  #define mapInsertFirst (*((unsigned int *)((char *)&fr + 32)))
+  #define mapInsertSecond (*((unsigned int *)((char *)&fr + 36)))
+  #define nameCopyAllocator (*((unsigned int *)((char *)&fr + 48)))
+  #define nameCopyChars (*((int *)((char *)&fr + 52)))
+  #define mapEntryVariable (*((int * *)((char *)&fr + 56)))
+  #define destroyAllocatorArg ((unsigned int *)((char *)&fr + 64))
   
   if (language == 1) {
     fragDataArraySize = *(int *)(builtInResource + 0x2c);
@@ -2615,8 +2922,8 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     staleR4 = (undefined4)nameStringAllocationPair;
     nameString = (void *)0x0;
     if (this != (void *)0x0) {
-      ((unsigned int *)((char *)&fr + 0))[0] = GetGlobalPoolAllocator();
-      builtInResource = (unsigned char *)((unsigned int *)((char *)&fr + 0));
+      allocatorArg[0] = GetGlobalPoolAllocator();
+      builtInResource = (unsigned char *)allocatorArg;
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(this,nameChars,builtInResource);
       nameString = this;
       staleR4 = r4Out0;
@@ -2645,23 +2952,32 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     symbolTable[3] = uniqueId + 1;
     variable[2] = uniqueId + 1;
     symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
-    (*((unsigned int *)((char *)&fr + 20))) = 0;
+    insertResultSecond = 0;
     variableNameRef = (unsigned char *)(**(code **)(*variable + 8))(variable,staleR4,builtInResource,scratchR6,scratchR7,scratchR8,0);
-    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(((unsigned int *)((char *)&fr + 48)),variableNameRef);
-    (*((int * *)((char *)&fr + 56))) = variable;
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)& (*((unsigned int *)((char *)&fr + 32))),symbolTableLevel,((unsigned int *)((char *)&fr + 48)));
-    (*((unsigned int *)((char *)&fr + 16))) = (*((unsigned int *)((char *)&fr + 32)));
-    refCountPtr = (int *)((*((int *)((char *)&fr + 52))) + -4);
-    (*((unsigned int *)((char *)&fr + 20))) = (*((unsigned int *)((char *)&fr + 36)));
-    ((unsigned int *)((char *)&fr + 64))[0] = (*((unsigned int *)((char *)&fr + 48)));
+    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopyAllocator,variableNameRef);
+    mapEntryVariable = variable;
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&mapInsertFirst,symbolTableLevel,&nameCopyAllocator);
+    insertResultFirst = mapInsertFirst;
+    refCountPtr = (int *)(nameCopyChars + -4);
+    insertResultSecond = mapInsertSecond;
+    destroyAllocatorArg[0] = nameCopyAllocator;
     oldRefCount = atomicAddWord(refCountPtr,-1);
     if (oldRefCount < 1) {
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                ((unsigned char *)((*((int *)((char *)&fr + 52))) + -0xc),((unsigned int *)((char *)&fr + 64)));
+                ((unsigned char *)(nameCopyChars + -0xc),destroyAllocatorArg);
     }
   }
   return;
 }
+#undef allocatorArg
+#undef insertResultFirst
+#undef insertResultSecond
+#undef mapInsertFirst
+#undef mapInsertSecond
+#undef nameCopyAllocator
+#undef nameCopyChars
+#undef mapEntryVariable
+#undef destroyAllocatorArg
 
 /* GetPreprocessorBuiltinString @ 0x97b8c818 (28 bytes) */
 int GetPreprocessorBuiltinString()

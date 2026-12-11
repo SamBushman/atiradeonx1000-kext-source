@@ -1680,20 +1680,31 @@ int Scheduler__selectNextNode(scheduler, cycleLimit)
   int slotRewritable;
   int *piStack00000018;
   /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - vecCapacity/vecCount/vecData/vecArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
-  unsigned char local_78_buf [0x10];
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 120; base -120); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    unsigned char local_78_bufSlot [0x10];   /* -0x78 */
+    unsigned char local_68_bufSlot [0x10];   /* -0x68 */
+    uint workStackCapacitySlot;   /* -0x58 */
+    uint workStackCountSlot;   /* -0x54 */
+    int workStackDataSlot;   /* -0x50 */
+    undefined1 free_2c [36];
+    undefined1 free_50 [4];
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
+  #define local_78_buf ((unsigned char *)((char *)&fr + 0))
+  #define local_68_buf ((unsigned char *)((char *)&fr + 16))
+  #define workStackCapacity (*((unsigned int *)((char *)&fr + 32)))
+  #define workStackCount (*((unsigned int *)((char *)&fr + 36)))
+  #define workStackData (*((int *)((char *)&fr + 40)))
   #define vecCapacity (*(undefined * *)(local_78_buf + 0x00))
   #define vecCount (*(undefined * *)(local_78_buf + 0x04))
   #define vecData (*(int *)(local_78_buf + 0x08))
   #define vecArena (*(undefined4 *)(local_78_buf + 0x0c))
   /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - vec2Capacity/vec2Count/vec2Data/vec2Arena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
-  unsigned char local_68_buf [0x10];
   #define vec2Capacity (*(undefined * *)(local_68_buf + 0x00))
   #define vec2Count (*(undefined * *)(local_68_buf + 0x04))
   #define vec2Data (*(int *)(local_68_buf + 0x08))
   #define vec2Arena (*(undefined4 *)(local_68_buf + 0x0c))
-  uint workStackCapacity;
-  uint workStackCount;
-  int workStackData;
   undefined4 stackArgB8;
   undefined4 stackArgBC;
   
@@ -2285,10 +2296,10 @@ workStackLoop:
                   copyNode = *copySlot;
                   ((int (*)())SchedModel__uncountNode)(scheduler[2],copyNode);
                   copyInst = *(int *)(copyNode + 0x38);
-                  SelectWord__selectWhereMasked(&STACKARG(0xffffffb8),0,*(undefined4 *)(copyInst + 0xc));
+                  SelectWord__selectWhereMasked(((unsigned char *)&fr + 48),0,*(undefined4 *)(copyInst + 0xc));
                   *(undefined4 *)(copyInst + 0x9c) = stackArgB8;
                   copyInst = *(int *)(copyNode + 0x38);
-                  SelectWord__maskUnused(&STACKARG(0xffffffbc),0x10203,*(undefined4 *)(copyInst + 0xc));
+                  SelectWord__maskUnused(((unsigned char *)&fr + 52),0x10203,*(undefined4 *)(copyInst + 0xc));
                   operandRecord = IRInst__getOperandRecord(copyInst,1);
                   *(undefined4 *)(operandRecord + 0x10) = stackArgBC;
                   arena = (**(code **)(*(int *)scheduler[2] + 0x4c))
@@ -2557,6 +2568,11 @@ code_r0x0016f044:
 #undef vec2Count
 #undef vec2Data
 #undef vec2Arena
+#undef local_78_buf
+#undef local_68_buf
+#undef workStackCapacity
+#undef workStackCount
+#undef workStackData
 
 /* Scheduler__scheduleCycle @ 0x170990 (572 bytes) */
 int Scheduler__scheduleCycle(scheduler)

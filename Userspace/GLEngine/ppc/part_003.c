@@ -2992,33 +2992,66 @@ void _glePPParse(glContext, programRecord, programKind)
      into the parser); words 4..7 and 8..11 double as the output/param binding records whose
      addresses are passed to _PPStreamAddOutputBinding/_PPStreamAddParamBinding. */
   uint limitsFrame [15];
-  uint operationWord0;
-  uint operationWord1;
-  undefined4 operationWord2;
-  uint operationWord3;
-  uint operationWord4;
-  uint operationWord5;
-  uint operationWord6;
-  uint operationWord7;
-  uint operationWord8;
-  uint operationWord9;
-  uint operationWord10;
-  uint operationWord11;
-  uint operationWord12;
-  uint operationWord13;
-  uint tempUsageWord0;
-  undefined4 tempUsageWord1;
-  uint tempUsageWord2;
-  uint tempUsageWord3;
-  uint outputBinding2Word0;
-  undefined4 outputBinding2Word1;
-  uint paramBinding2Word0;
-  undefined4 paramBinding2Word1;
-  undefined4 paramBinding2Word2;
-  undefined4 paramBinding2Word3;
-  uint paramBindingCount;
-  undefined4 paramArrayCount;
-  int packedEntryCount [5];
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 208; base -208); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    uint operationWord0Slot;   /* -0xd0 */
+    uint operationWord1Slot;   /* -0xcc */
+    undefined4 operationWord2Slot;   /* -0xc8 */
+    uint operationWord3Slot;   /* -0xc4 */
+    uint operationWord4Slot;   /* -0xc0 */
+    uint operationWord5Slot;   /* -0xbc */
+    uint operationWord6Slot;   /* -0xb8 */
+    uint operationWord7Slot;   /* -0xb4 */
+    uint operationWord8Slot;   /* -0xb0 */
+    uint operationWord9Slot;   /* -0xac */
+    uint operationWord10Slot;   /* -0xa8 */
+    uint operationWord11Slot;   /* -0xa4 */
+    uint operationWord12Slot;   /* -0xa0 */
+    uint operationWord13Slot;   /* -0x9c */
+    undefined1 pad_38 [8];
+    uint tempUsageWord0Slot;   /* -0x90 */
+    undefined4 tempUsageWord1Slot;   /* -0x8c */
+    uint tempUsageWord2Slot;   /* -0x88 */
+    uint tempUsageWord3Slot;   /* -0x84 */
+    uint outputBinding2Word0Slot;   /* -0x80 */
+    undefined4 outputBinding2Word1Slot;   /* -0x7c */
+    undefined1 pad_58 [8];
+    uint paramBinding2Word0Slot;   /* -0x70 */
+    undefined4 paramBinding2Word1Slot;   /* -0x6c */
+    undefined4 paramBinding2Word2Slot;   /* -0x68 */
+    undefined4 paramBinding2Word3Slot;   /* -0x64 */
+    uint paramBindingCountSlot;   /* -0x60 */
+    undefined4 paramArrayCountSlot;   /* -0x5c */
+    int packedEntryCountSlot [5];   /* -0x58 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
+  #define operationWord0 (*((unsigned int *)((char *)&fr + 0)))
+  #define operationWord1 (*((unsigned int *)((char *)&fr + 4)))
+  #define operationWord2 (*((unsigned int *)((char *)&fr + 8)))
+  #define operationWord3 (*((unsigned int *)((char *)&fr + 12)))
+  #define operationWord4 (*((unsigned int *)((char *)&fr + 16)))
+  #define operationWord5 (*((unsigned int *)((char *)&fr + 20)))
+  #define operationWord6 (*((unsigned int *)((char *)&fr + 24)))
+  #define operationWord7 (*((unsigned int *)((char *)&fr + 28)))
+  #define operationWord8 (*((unsigned int *)((char *)&fr + 32)))
+  #define operationWord9 (*((unsigned int *)((char *)&fr + 36)))
+  #define operationWord10 (*((unsigned int *)((char *)&fr + 40)))
+  #define operationWord11 (*((unsigned int *)((char *)&fr + 44)))
+  #define operationWord12 (*((unsigned int *)((char *)&fr + 48)))
+  #define operationWord13 (*((unsigned int *)((char *)&fr + 52)))
+  #define tempUsageWord0 (*((unsigned int *)((char *)&fr + 64)))
+  #define tempUsageWord1 (*((unsigned int *)((char *)&fr + 68)))
+  #define tempUsageWord2 (*((unsigned int *)((char *)&fr + 72)))
+  #define tempUsageWord3 (*((unsigned int *)((char *)&fr + 76)))
+  #define outputBinding2Word0 (*((unsigned int *)((char *)&fr + 80)))
+  #define outputBinding2Word1 (*((unsigned int *)((char *)&fr + 84)))
+  #define paramBinding2Word0 (*((unsigned int *)((char *)&fr + 96)))
+  #define paramBinding2Word1 (*((unsigned int *)((char *)&fr + 100)))
+  #define paramBinding2Word2 (*((unsigned int *)((char *)&fr + 104)))
+  #define paramBinding2Word3 (*((unsigned int *)((char *)&fr + 108)))
+  #define paramBindingCount (*((unsigned int *)((char *)&fr + 112)))
+  #define paramArrayCount (*((unsigned int *)((char *)&fr + 116)))
+  #define packedEntryCount ((int *)((char *)&fr + 120))
   
   sourceTextThenStream = programRecord[1];
   oldStreamThenParser = *programRecord;
@@ -3520,6 +3553,33 @@ freeParserReturn:
   _PPParserFree(oldStreamThenParser);
   return;
 }
+#undef operationWord0
+#undef operationWord1
+#undef operationWord2
+#undef operationWord3
+#undef operationWord4
+#undef operationWord5
+#undef operationWord6
+#undef operationWord7
+#undef operationWord8
+#undef operationWord9
+#undef operationWord10
+#undef operationWord11
+#undef operationWord12
+#undef operationWord13
+#undef tempUsageWord0
+#undef tempUsageWord1
+#undef tempUsageWord2
+#undef tempUsageWord3
+#undef outputBinding2Word0
+#undef outputBinding2Word1
+#undef paramBinding2Word0
+#undef paramBinding2Word1
+#undef paramBinding2Word2
+#undef paramBinding2Word3
+#undef paramBindingCount
+#undef paramArrayCount
+#undef packedEntryCount
 
 /* _glePPPruneParamArrays @ 0x240d4 (300 bytes) */
 int _glePPPruneParamArrays(parser)
@@ -4207,7 +4267,7 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
   int parameterChunk;
   int identityMappedChunk;
   int resultChunk;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 64), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     uint operandDescriptorSlot;   /* -0x40 */
     undefined4 operandDescriptorWord2Slot;   /* -0x3c */
@@ -4218,6 +4278,12 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
     int componentStrideSlot [2];   /* -0x24 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define operandDescriptor (*((unsigned int *)((char *)&fr + 0)))
+  #define operandDescriptorWord2 (*((unsigned int *)((char *)&fr + 4)))
+  #define chunkEntryCount ((unsigned char *)((char *)&fr + 16))
+  #define handleOffset (*((int *)((char *)&fr + 20)))
+  #define resultComponentStride ((unsigned char *)((char *)&fr + 24))
+  #define componentStride ((int *)((char *)&fr + 28))
   
   tempCountThenRemaining = 0;
   if (*(int *)(*(int *)(ppStream + 4) + 8) != 0) {
@@ -4231,53 +4297,59 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
   loopIndex = 0;
   indexHandleBank = *(int *)(emulatorProgram + 0x80);
   for (; tempCountThenRemaining != 0; tempCountThenRemaining = tempCountThenRemaining + -1) {
-    (*((int *)((char *)&fr + 20))) = loopIndex * 0x10;
+    handleOffset = loopIndex * 0x10;
     loopIndex = loopIndex + 1;
-    *(int *)((*((int *)((char *)&fr + 20))) + indexHandleBank) = (*((int *)((char *)&fr + 20)));
-    handleEntry = (*((int *)((char *)&fr + 20))) + indexHandleBank;
-    *(int *)(handleEntry + 4) = (*((int *)((char *)&fr + 20))) + 4;
-    *(int *)(handleEntry + 8) = (*((int *)((char *)&fr + 20))) + 8;
-    *(int *)(handleEntry + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
+    *(int *)(handleOffset + indexHandleBank) = handleOffset;
+    handleEntry = handleOffset + indexHandleBank;
+    *(int *)(handleEntry + 4) = handleOffset + 4;
+    *(int *)(handleEntry + 8) = handleOffset + 8;
+    *(int *)(handleEntry + 0xc) = handleOffset + 0xc;
   }
   resultHandleBank = *(int *)(emulatorProgram + 0x8c);
   for (resultChunk = **(int **)(ppStream + 0x1c); resultChunk != 0; resultChunk = *(int *)(resultChunk + 8)) {
-    _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),resultChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
-    ((void (*)())_gleVPGetResultOffset)(glContext,(*((unsigned int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),((int *)((char *)&fr + 20)),((unsigned char *)((char *)&fr + 24)));
-    *(int *)(resultHandleBank + (uint)*(ushort *)(resultChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
+    _PPStreamChunkGetStream(&operandDescriptor,resultChunk,ppStream,chunkEntryCount,0);
+    ((void (*)())_gleVPGetResultOffset)(glContext,operandDescriptor,operandDescriptorWord2,&handleOffset,resultComponentStride);
+    *(int *)(resultHandleBank + (uint)*(ushort *)(resultChunk + 0x12) * 0x10) = handleOffset;
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 4) = handleOffset + 4;
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 8) = handleOffset + 8;
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 0xc) = handleOffset + 0xc;
   }
   identityHandleBank = *(int *)(emulatorProgram + 0x98);
   for (identityMappedChunk = **(int **)(ppStream + 0x18); identityMappedChunk != 0; identityMappedChunk = *(int *)(identityMappedChunk + 8)) {
-    (*((int *)((char *)&fr + 20))) = (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10;
-    *(int *)(identityHandleBank + (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
+    handleOffset = (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10;
+    *(int *)(identityHandleBank + (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10) = handleOffset;
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 4) = handleOffset + 4;
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 8) = handleOffset + 8;
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 0xc) = handleOffset + 0xc;
   }
   parameterHandleBank = *(int *)(emulatorProgram + 0xa4);
   for (parameterChunk = **(int **)(ppStream + 0x10); parameterChunk != 0; parameterChunk = *(int *)(parameterChunk + 8)) {
     operandKind = *(uint *)(parameterChunk + 0xc) >> 0x10 & 0x1f;
     if ((operandKind == 1) || (operandKind == 0x11)) {
-      _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),parameterChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
-      (*((int *)((char *)&fr + 20))) = ((*((unsigned int *)((char *)&fr + 0))) & 0xffff) * 0x10;
-      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
+      _PPStreamChunkGetStream(&operandDescriptor,parameterChunk,ppStream,chunkEntryCount,0);
+      handleOffset = (operandDescriptor & 0xffff) * 0x10;
+      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = handleOffset;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = handleOffset + 4;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = handleOffset + 8;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = handleOffset + 0xc;
     }
     else {
-      _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),parameterChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
-      ((void (*)())_gleVPGetParameterPtr)(glContext,(*((unsigned int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),((int *)((char *)&fr + 20)),((int *)((char *)&fr + 28)));
-      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0];
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0] * 2;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0] * 3;
+      _PPStreamChunkGetStream(&operandDescriptor,parameterChunk,ppStream,chunkEntryCount,0);
+      ((void (*)())_gleVPGetParameterPtr)(glContext,operandDescriptor,operandDescriptorWord2,&handleOffset,componentStride);
+      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = handleOffset;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = handleOffset + componentStride[0];
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = handleOffset + componentStride[0] * 2;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = handleOffset + componentStride[0] * 3;
     }
   }
   return;
 }
+#undef operandDescriptor
+#undef operandDescriptorWord2
+#undef chunkEntryCount
+#undef handleOffset
+#undef resultComponentStride
+#undef componentStride
 
 /* _gleVPGetResultOffset @ 0x25564 (204 bytes) */
 void _gleVPGetResultOffset(glContext, operandDescriptor, unusedArg3, outOffset, outComponentStride)

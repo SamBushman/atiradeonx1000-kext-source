@@ -1,9 +1,0 @@
-## gld all functions of the recompiled parts
-TOTAL 960 {'IDENTICAL': 960}
-## gleng all functions of the recompiled parts
-TOTAL 272 {'IDENTICAL': 272}
-## glprog all functions of the recompiled parts
-DIFF         _macro_scan
-DIFF         _ShAttributeBindingRequest
-DIFF         __ZN14TGenericLinker23attributeBindingRequestEmPKc
-TOTAL 1862 {'IDENTICAL': 1859, 'DIFF': 3}

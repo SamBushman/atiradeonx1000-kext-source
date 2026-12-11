@@ -755,14 +755,17 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   int scaleExponentWord;
   int program;
   int otherIndex;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 120), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 120; base -120); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined4 lastOperandRecordSlot;   /* -0x78 */
     int lastOperandSourceSlot;   /* -0x74 */
-    undefined1 pad_10 [12];
+    undefined1 pad_8 [12];
     undefined4 lastOperandFlagsSlot;   /* -0x64 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define lastOperandRecord (*((unsigned int *)((char *)&fr + 0)))
+  #define lastOperandSource (*((int *)((char *)&fr + 4)))
+  #define lastOperandFlags (*((unsigned int *)((char *)&fr + 20)))
   
   program = *(int *)(compiler + 0x6c4);
   nextLink = inst[2];
@@ -771,13 +774,13 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   useCount = IRInst__useCount(inst,program);
   operandRecord3 = IRInst__getOperandRecord(inst,0);
   destSelect = *(int *)(operandRecord3 + 0x10);
-  (*((unsigned int *)((char *)&fr + 20))) = 0;
-  (*((unsigned int *)((char *)&fr + 0))) = 0;
-  (*((int *)((char *)&fr + 4))) = 0;
+  lastOperandFlags = 0;
+  lastOperandRecord = 0;
+  lastOperandSource = 0;
   outputClampFlag = inst[0x48];
   scaleExponentWord = inst[0x49];
   if ((inst[5] & 0x200U) != 0) {
-    IRInst__readLastOperand(inst,((unsigned int *)((char *)&fr + 0)));
+    IRInst__readLastOperand(inst,&lastOperandRecord);
   }
   operandVReg = IRInst__getOperandSource(inst,operandIndex);
   operandModifiers = inst[operandIndex * 6 + 0x28];
@@ -809,11 +812,14 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   IROperand__setModifierBits(inst + 0x29,2,operandModifiers >> 1 & 1);
   operandRecord2 = IRInst__getOperandRecord(inst,1);
   *(undefined4 *)(operandRecord2 + 0x10) = operandSelect;
-  if ((*((int *)((char *)&fr + 4))) != 0) {
-    IRInst__setLastOperandFromRecord(inst,((unsigned int *)((char *)&fr + 0)),trackUses,compiler);
+  if (lastOperandSource != 0) {
+    IRInst__setLastOperandFromRecord(inst,&lastOperandRecord,trackUses,compiler);
   }
   return Block__insertInstBefore(ownerBlock,nextLink,inst);
 }
+#undef lastOperandRecord
+#undef lastOperandSource
+#undef lastOperandFlags
 
 /* IRInst__canonicalizeCommutativeOperands @ 0x10d358 (372 bytes) */
 int IRInst__canonicalizeCommutativeOperands(inst, compiler)

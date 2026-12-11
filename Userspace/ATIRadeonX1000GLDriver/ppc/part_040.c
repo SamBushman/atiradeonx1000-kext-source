@@ -81,7 +81,7 @@ int Program__removeUnreachableBlocks(program)
   uint loopIndex;
   int block;
   int nextBlock;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 72; base -72); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined1 pad_0 [4];
     undefined4 predVectorCopyCapacitySlot;   /* -0x44 */
@@ -90,6 +90,10 @@ int Program__removeUnreachableBlocks(program)
     undefined4 predVectorCopyArenaSlot;   /* -0x38 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define predVectorCopyCapacity (*((unsigned int *)((char *)&fr + 4)))
+  #define predVectorCopyCount (*((unsigned int *)((char *)&fr + 8)))
+  #define predVectorCopyData (*((unsigned int *)((char *)&fr + 12)))
+  #define predVectorCopyArena (*((unsigned int *)((char *)&fr + 16)))
   
   entryBlock = *(int *)(program + 0x3a0);
   do {
@@ -106,16 +110,16 @@ int Program__removeUnreachableBlocks(program)
           predecessorBlock = *(int *)(blockPredecessorTotal + *(int *)(*(int *)(block + 0xd0) + 8));
           if (predecessorBlock != 0) {
             successorPredVector = *(undefined4 **)(predecessorBlock + 0xd4);
-            (*((unsigned int *)((char *)&fr + 16))) = successorPredVector[3];
-            (*((unsigned int *)((char *)&fr + 4))) = *successorPredVector;
-            (*((unsigned int *)((char *)&fr + 8))) = successorPredVector[1];
-            (*((unsigned int *)((char *)&fr + 12))) = successorPredVector[2];
-            Vector__removeValue(((unsigned int *)((char *)&fr + 4)),block);
+            predVectorCopyArena = successorPredVector[3];
+            predVectorCopyCapacity = *successorPredVector;
+            predVectorCopyCount = successorPredVector[1];
+            predVectorCopyData = successorPredVector[2];
+            Vector__removeValue(&predVectorCopyCapacity,block);
             predecessorCount = Block__predecessorCount(predecessorBlock);
             if (predecessorCount == 0) {
               removedAny = true;
             }
-            Arena__free((*((unsigned int *)((char *)&fr + 16))),(*((unsigned int *)((char *)&fr + 12))));
+            Arena__free(predVectorCopyArena,predVectorCopyData);
           }
           blockPredecessorTotal = blockPredecessorTotal + 4;
         }
@@ -128,6 +132,10 @@ int Program__removeUnreachableBlocks(program)
   } while (removedAny);
   return;
 }
+#undef predVectorCopyCapacity
+#undef predVectorCopyCount
+#undef predVectorCopyData
+#undef predVectorCopyArena
 
 /* Block__bridgePredecessorToSuccessor @ 0x12b64c (92 bytes) */
 int Block__bridgePredecessorToSuccessor(block)

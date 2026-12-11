@@ -2953,7 +2953,7 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   int insertionPoint;
   int copyCursor;
   int bodyOperation;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 128), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined4 opHeaderSlot;   /* -0x80 */
     undefined4 opFlagsSlot;   /* -0x7c */
@@ -2971,6 +2971,20 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
     undefined4 opWord13Slot;   /* -0x4c */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define opHeader (*((unsigned int *)((char *)&fr + 0)))
+  #define opFlags (*((unsigned int *)((char *)&fr + 4)))
+  #define opDest0 (*((unsigned int *)((char *)&fr + 8)))
+  #define opDest1 (*((unsigned int *)((char *)&fr + 12)))
+  #define opSrc0A (*((unsigned int *)((char *)&fr + 16)))
+  #define opSrc0B (*((unsigned int *)((char *)&fr + 20)))
+  #define opSrc1A (*((unsigned int *)((char *)&fr + 24)))
+  #define opSrc1B (*((unsigned int *)((char *)&fr + 28)))
+  #define opSrc2A (*((unsigned int *)((char *)&fr + 32)))
+  #define opSrc2B (*((unsigned int *)((char *)&fr + 36)))
+  #define opAuxA (*((unsigned int *)((char *)&fr + 40)))
+  #define opAuxB (*((unsigned int *)((char *)&fr + 44)))
+  #define opLine (*((unsigned int *)((char *)&fr + 48)))
+  #define opWord13 (*((unsigned int *)((char *)&fr + 52)))
   
   insertionPoint = loopEnd;
   if (0 < iterationCount) {
@@ -2989,21 +3003,21 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
         _HashTableAdd(labelMap,(*(uint *)(bodyOperation + 0xc) & 0x3ffff) + 1,
                       (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       }
-      (*((unsigned int *)((char *)&fr + 4))) = 0;
-      (*((unsigned int *)((char *)&fr + 0))) = 0x1b80000;
-      (*((unsigned int *)((char *)&fr + 8))) = 0;
-      (*((unsigned int *)((char *)&fr + 12))) = 0;
-      (*((unsigned int *)((char *)&fr + 16))) = 0;
-      (*((unsigned int *)((char *)&fr + 20))) = 0;
-      (*((unsigned int *)((char *)&fr + 24))) = 0;
-      (*((unsigned int *)((char *)&fr + 28))) = 0;
-      (*((unsigned int *)((char *)&fr + 32))) = 0;
-      (*((unsigned int *)((char *)&fr + 36))) = 0;
-      (*((unsigned int *)((char *)&fr + 40))) = 0;
-      (*((unsigned int *)((char *)&fr + 44))) = 0;
-      (*((unsigned int *)((char *)&fr + 48))) = 0;
-      (*((unsigned int *)((char *)&fr + 52))) = 0;
-      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,((unsigned int *)((char *)&fr + 0)),0,0,insertionPoint);
+      opFlags = 0;
+      opHeader = 0x1b80000;
+      opDest0 = 0;
+      opDest1 = 0;
+      opSrc0A = 0;
+      opSrc0B = 0;
+      opSrc1A = 0;
+      opSrc1B = 0;
+      opSrc2A = 0;
+      opSrc2B = 0;
+      opAuxA = 0;
+      opAuxB = 0;
+      opLine = 0;
+      opWord13 = 0;
+      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,&opHeader,0,0,insertionPoint);
       _HashTableAdd(labelMap,(*(uint *)(loopEnd + 0xc) & 0x3ffff) + 1,
                     (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       if (isFirstInsert) {
@@ -3039,6 +3053,20 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   }
   return;
 }
+#undef opHeader
+#undef opFlags
+#undef opDest0
+#undef opDest1
+#undef opSrc0A
+#undef opSrc0B
+#undef opSrc1A
+#undef opSrc1B
+#undef opSrc2A
+#undef opSrc2B
+#undef opAuxA
+#undef opAuxB
+#undef opLine
+#undef opWord13
 
 /* _RepifyConstantLoopSimple @ 0x97c10548 (384 bytes) */
 int _RepifyConstantLoopSimple(compileContext, loopStart, loopEnd, iterationCount)

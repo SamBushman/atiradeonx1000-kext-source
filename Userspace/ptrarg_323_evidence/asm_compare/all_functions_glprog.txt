@@ -1,0 +1,2 @@
+## glprog: baseline = HEAD corpus with the 19 functions reverted to their pre-#323 text and mirror_skip emptied (same main HEAD, fork G's changes included), new = HEAD
+TOTAL 1217 {'IDENTICAL': 1217}

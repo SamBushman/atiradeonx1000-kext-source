@@ -1454,7 +1454,7 @@ int TSymbolTableLevel__clone(this, map)
   undefined4 staleR6;
   undefined4 staleR7;
   undefined4 staleR8;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 144), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 144; base -144); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     int iterSlot [4];   /* -0x90 */
     int treeEndSlot;   /* -0x80 */
@@ -1472,6 +1472,16 @@ int TSymbolTableLevel__clone(this, map)
     undefined4 destroyAllocSlot [6];   /* -0x40 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define iter ((int *)((char *)&fr + 0))
+  #define treeEnd (*((int *)((char *)&fr + 16)))
+  #define insertIter (*((unsigned int *)((char *)&fr + 32)))
+  #define unusedInsertWord (*((unsigned int *)((char *)&fr + 36)))
+  #define insertResultAlloc (*((unsigned int *)((char *)&fr + 48)))
+  #define insertResultData (*((unsigned int *)((char *)&fr + 52)))
+  #define nameCopyAlloc (*((unsigned int *)((char *)&fr + 64)))
+  #define nameCopyData (*((int *)((char *)&fr + 68)))
+  #define pairSymbol (*((int * *)((char *)&fr + 72)))
+  #define destroyAlloc ((unsigned int *)((char *)&fr + 80))
   
   poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
   newLevel = (undefined4 *)TPoolAllocator__allocate(poolAllocator,0x10);
@@ -1486,33 +1496,43 @@ int TSymbolTableLevel__clone(this, map)
   *(undefined4 *)(newLevel[1] + 8) = newLevel[1];
   headerOrNewRefCount = newLevel[1];
   *(int *)(headerOrNewRefCount + 0xc) = headerOrNewRefCount;
-  (*((int *)((char *)&fr + 16))) = *(int *)(this + 4);
-  ((int *)((char *)&fr + 0))[0] = *(int *)((*((int *)((char *)&fr + 16))) + 8);
-  if (((int *)((char *)&fr + 0))[0] != (*((int *)((char *)&fr + 16)))) {
+  treeEnd = *(int *)(this + 4);
+  iter[0] = *(int *)(treeEnd + 8);
+  if (iter[0] != treeEnd) {
     do {
-      clonedSymbol = (int *)(**(code **)(**(int **)(((int *)((char *)&fr + 0))[0] + 0x18) + 0x18))
-                                (*(int **)(((int *)((char *)&fr + 0))[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
-      (*((unsigned int *)((char *)&fr + 36))) = 0;
+      clonedSymbol = (int *)(**(code **)(**(int **)(iter[0] + 0x18) + 0x18))
+                                (*(int **)(iter[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
+      unusedInsertWord = 0;
       symbolName = (unsigned char *)(**(code **)(*clonedSymbol + 8))(clonedSymbol);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(((unsigned int *)((char *)&fr + 64)),symbolName);
-      insertKeyPtr = ((unsigned int *)((char *)&fr + 64));
-      (*((int * *)((char *)&fr + 72))) = clonedSymbol;
-      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)& (*((unsigned int *)((char *)&fr + 48))),newLevel,((unsigned int *)((char *)&fr + 64)));
-      (*((unsigned int *)((char *)&fr + 32))) = (*((unsigned int *)((char *)&fr + 48)));
-      refCountPtr = (int *)((*((int *)((char *)&fr + 68))) + -4);
-      (*((unsigned int *)((char *)&fr + 36))) = (*((unsigned int *)((char *)&fr + 52)));
-      ((unsigned int *)((char *)&fr + 80))[0] = (*((unsigned int *)((char *)&fr + 64)));
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopyAlloc,symbolName);
+      insertKeyPtr = &nameCopyAlloc;
+      pairSymbol = clonedSymbol;
+      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&insertResultAlloc,newLevel,&nameCopyAlloc);
+      insertIter = insertResultAlloc;
+      refCountPtr = (int *)(nameCopyData + -4);
+      unusedInsertWord = insertResultData;
+      destroyAlloc[0] = nameCopyAlloc;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)((*((int *)((char *)&fr + 68))) + -0xc),((unsigned int *)((char *)&fr + 80)));
+                  ((unsigned char *)(nameCopyData + -0xc),destroyAlloc);
       }
-      std___Rb_tree_base_iterator___M_increment((unsigned char *)((int *)((char *)&fr + 0)));
-      (*((int *)((char *)&fr + 16))) = *(int *)(this + 4);
-    } while (((int *)((char *)&fr + 0))[0] != (*((int *)((char *)&fr + 16))));
+      std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
+      treeEnd = *(int *)(this + 4);
+    } while (iter[0] != treeEnd);
   }
   return newLevel;
 }
+#undef iter
+#undef treeEnd
+#undef insertIter
+#undef unusedInsertWord
+#undef insertResultAlloc
+#undef insertResultData
+#undef nameCopyAlloc
+#undef nameCopyData
+#undef pairSymbol
+#undef destroyAlloc
 
 /* TSymbolTable__copyTable @ 0x97ba3550 (492 bytes) */
 int TSymbolTable__copyTable(this, symbolTable)
@@ -1604,12 +1624,6 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   undefined *scratchR9;
   uint scratchR10;
 {
-  unsigned char *typeAt840Structure;
-  unsigned char *pubCopy850Line;
-  unsigned char *typeAt850Word18;
-  unsigned char *typeAt840Word14;
-  unsigned char *typeTmp1Word18OrPubLine;
-  unsigned char *typeAt840ArraySize;
   int yylen;
   int yytoken;
   int fieldNameStr2;
@@ -1808,7 +1822,6 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   int lValueError;
   unsigned char * parseVectorFieldsResult;
   int parseMatrixFieldsResult;
-  unsigned char * setStructSizeResult;
   int arraySetMaxSizeResult;
   int nextUniqueId;
   int loopIndex4;
@@ -1828,8 +1841,6 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   unsigned char * typeSpecifierUserDef;
   unsigned char * typeSpecifierSize3;
   unsigned char * typeSpecifierType;
-  unsigned char * typeSpecifierTypeLine2;
-  unsigned char * typeSpecifierQualifier2;
   unsigned char * typeSpecifierTypeLine;
   unsigned char * typeSpecifierMatrix2;
   unsigned char * typeSpecifierSize2;
@@ -1837,8 +1848,6 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   uint sizeBits;
   uint basicTypeBits2;
   uint qualifierBits2;
-  unsigned char * typeSpecifierMatrix;
-  unsigned char * typeSpecifierSize;
   unsigned char * newType;
   unsigned char * fullySpecifiedTypeTypeLine;
   unsigned char * parameterDeclarationParamType2;
@@ -1994,10 +2003,402 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
   char *opName;
   ulonglong yylexResult;
   undefined8 nodePair;
-  unsigned char yyssBeforeInit [2];
-  unsigned char yyssInit [400];
-  unsigned char yyvsInit [8800];
-  unsigned char yylval [48];
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 11432; base -11432); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    undefined1 pad_0 [6];
+    unsigned char yyssBeforeInitSlot [2];   /* -0x2ca2 */
+    unsigned char yyssInitSlot [400];   /* -0x2ca0 */
+    unsigned char yyvsInitSlot [8800];   /* -0x2b10 */
+    unsigned char yylvalSlot [48];   /* -0x8b0 */
+    undefined1 pad_2428 [48];
+    unsigned char *typeTmp1VtableOrStr1AllocSlot;   /* -0x850 */
+    unsigned char *typeSpecifierQualifier2Slot;   /* -0x84c */
+    unsigned char *typeTmp1StructureOrPubSizeSlot;   /* -0x848 */
+    unsigned char *typeTmp1Word0cOrPubMatrixSlot;   /* -0x844 */
+    unsigned char *typeTmp1TypeNameOrStr2AllocSlot;   /* -0x840 */
+    unsigned char *typeAt840ArraySizeSlot;   /* -0x83c */
+    unsigned char *typeAt840StructureSlot;   /* -0x838 */
+    unsigned char *typeTmp1MaxArraySizeSlot;   /* -0x834 */
+    unsigned char *typeTmp1Word20OrPubTypeSlot;   /* -0x830 */
+    unsigned char *typeAt840Word14Slot;   /* -0x82c */
+    unsigned char *typeSpecifierSizeSlot;   /* -0x828 */
+    unsigned char *typeSpecifierMatrixSlot;   /* -0x824 */
+    unsigned char *typeTmp2VtableOrPubArraySlot;   /* -0x820 */
+    unsigned char *typeTmp2ArraySizeOrPubUserDefSlot;   /* -0x81c */
+    unsigned char *typeTmp2StructureOrPubLineSlot;   /* -0x818 */
+    unsigned char *typeTmp2Word0cOrPubMatrix2Slot;   /* -0x814 */
+    unsigned char *typeTmp2TypeNameOrPubArray2Slot;   /* -0x810 */
+    unsigned char *typeTmp2Word14OrPubUserDef2Slot;   /* -0x80c */
+    unsigned char *setStructSizeResultSlot;   /* -0x808 */
+    unsigned char *typeTmp2MaxArraySizeSlot;   /* -0x804 */
+    unsigned char *typeTmp2Word20OrPub3TypeSlot;   /* -0x800 */
+    unsigned char *typeTmp2BitsOrPub3QualifierSlot;   /* -0x7fc */
+    unsigned char *pub3SizeSlot;   /* -0x7f8 */
+    unsigned char *pub3MatrixSlot;   /* -0x7f4 */
+    unsigned char *typeTmp3VtableOrPub3ArraySlot;   /* -0x7f0 */
+    unsigned char *typeTmp3ArraySizeOrPub3UserDefSlot;   /* -0x7ec */
+    unsigned char *typeTmp3StructureOrPub3LineSlot;   /* -0x7e8 */
+    unsigned char *typeTmp3Word0cSlot;   /* -0x7e4 */
+    unsigned char *typeTmp3TypeNameOrTypeTmp4VtableSlot;   /* -0x7e0 */
+    unsigned char *typeTmp3Word14OrTypeTmp4ArraySizeSlot;   /* -0x7dc */
+    unsigned char *typeTmp3Word18OrTypeTmp4StructureSlot;   /* -0x7d8 */
+    unsigned char *typeTmp3MaxArraySizeOrTypeTmp4Word0cSlot;   /* -0x7d4 */
+    unsigned char *typeTmp3Word20OrTypeTmp4TypeNameSlot;   /* -0x7d0 */
+    uint typeTmp3BitsOrTypeTmp4Word14Slot;   /* -0x7cc */
+    undefined1 pad_24e0 [8];
+    undefined4 typeStr3AllocSlot;   /* -0x7c0 */
+    uint typeTmp4BitsOrStr3DataSlot;   /* -0x7bc */
+    undefined1 pad_24f0 [8];
+    unsigned char *typeTmp5VtableOrStr4AllocSlot;   /* -0x7b0 */
+    char *typeTmp5ArraySizeOrStr4DataSlot;   /* -0x7ac */
+    undefined1 pad_2500 [40];
+    unsigned char *typeTmp6VtableSlot;   /* -0x780 */
+    int typeTmp6ArraySizeSlot;   /* -0x77c */
+    undefined1 pad_2530 [20];
+    int typeTmp6MaxArraySizeSlot;   /* -0x764 */
+    undefined1 pad_2548 [16];
+    unsigned char *typeTmp7VtableSlot [4];   /* -0x750 */
+    unsigned char *typeTmp7TypeNameSlot;   /* -0x740 */
+    undefined1 pad_256c [28];
+    undefined4 ctorAlloc1Slot [4];   /* -0x720 */
+    unsigned char *destroyAlloc1Slot [4];   /* -0x710 */
+    undefined4 destroyAlloc2Slot [4];   /* -0x700 */
+    unsigned char *destroyAlloc3Slot [4];   /* -0x6f0 */
+    unsigned char *destroyAlloc4Slot [4];   /* -0x6e0 */
+    unsigned char *destroyAlloc5Slot [4];   /* -0x6d0 */
+    unsigned char *destroyAlloc6Slot [4];   /* -0x6c0 */
+    undefined4 ctorAlloc2Slot [4];   /* -0x6b0 */
+    unsigned char *destroyAlloc7Slot [4];   /* -0x6a0 */
+    undefined4 ctorAlloc3Slot [4];   /* -0x690 */
+    unsigned char *destroyAlloc8Slot [4];   /* -0x680 */
+    undefined4 ctorAlloc4Slot [4];   /* -0x670 */
+    unsigned char *functionPoolSlot;   /* -0x660 */
+    undefined1 pad_264c [12];
+    unsigned char *destroyAlloc9Slot [4];   /* -0x650 */
+    uint allocatorArg1Slot;   /* -0x640 */
+    undefined1 pad_266c [12];
+    uint allocatorArg2Slot;   /* -0x630 */
+    undefined1 pad_267c [12];
+    uint allocatorArg3Slot;   /* -0x620 */
+    undefined1 pad_268c [12];
+    unsigned char *destroyAlloc10Slot [4];   /* -0x610 */
+    unsigned char *destroyAlloc11Slot [4];   /* -0x600 */
+    unsigned char *destroyAlloc12Slot [4];   /* -0x5f0 */
+    unsigned char *destroyAlloc13Slot [4];   /* -0x5e0 */
+    unsigned char *destroyAlloc14Slot [4];   /* -0x5d0 */
+    unsigned char *destroyAlloc15Slot [4];   /* -0x5c0 */
+    unsigned char *destroyAlloc16Slot [4];   /* -0x5b0 */
+    unsigned char *destroyAlloc17Slot [4];   /* -0x5a0 */
+    unsigned char *destroyAlloc18Slot [4];   /* -0x590 */
+    unsigned char *destroyAlloc19Slot [4];   /* -0x580 */
+    unsigned char *destroyAlloc20Slot [4];   /* -0x570 */
+    unsigned char *destroyAlloc21Slot [4];   /* -0x560 */
+    unsigned char *destroyAlloc22Slot [4];   /* -0x550 */
+    unsigned char *destroyAlloc23Slot [4];   /* -0x540 */
+    unsigned char *destroyAlloc24Slot [4];   /* -0x530 */
+    unsigned char *destroyAlloc25Slot [4];   /* -0x520 */
+    unsigned char *destroyAlloc26Slot [4];   /* -0x510 */
+    unsigned char *destroyAlloc27Slot [4];   /* -0x500 */
+    unsigned char *destroyAlloc28Slot [4];   /* -0x4f0 */
+    unsigned char *destroyAlloc29Slot [4];   /* -0x4e0 */
+    unsigned char *destroyAlloc30Slot [4];   /* -0x4d0 */
+    unsigned char *destroyAlloc31Slot [4];   /* -0x4c0 */
+    unsigned char *destroyAlloc32Slot [4];   /* -0x4b0 */
+    unsigned char *destroyAlloc33Slot [4];   /* -0x4a0 */
+    unsigned char *destroyAlloc34Slot [4];   /* -0x490 */
+    unsigned char *destroyAlloc35Slot [4];   /* -0x480 */
+    unsigned char *destroyAlloc36Slot [4];   /* -0x470 */
+    unsigned char *destroyAlloc37Slot [4];   /* -0x460 */
+    unsigned char *destroyAlloc38Slot [4];   /* -0x450 */
+    unsigned char *destroyAlloc39Slot [4];   /* -0x440 */
+    unsigned char *destroyAlloc40Slot [4];   /* -0x430 */
+    unsigned char *destroyAlloc41Slot [4];   /* -0x420 */
+    unsigned char *destroyAlloc42Slot [4];   /* -0x410 */
+    unsigned char *destroyAlloc43Slot [4];   /* -0x400 */
+    unsigned char *destroyAlloc44Slot [4];   /* -0x3f0 */
+    unsigned char *destroyAlloc45Slot [4];   /* -0x3e0 */
+    unsigned char *destroyAlloc46Slot [4];   /* -0x3d0 */
+    unsigned char *destroyAlloc47Slot [4];   /* -0x3c0 */
+    unsigned char *destroyAlloc48Slot [4];   /* -0x3b0 */
+    unsigned char *destroyAlloc49Slot [4];   /* -0x3a0 */
+    unsigned char *destroyAlloc50Slot [4];   /* -0x390 */
+    unsigned char *destroyAlloc51Slot [4];   /* -0x380 */
+    unsigned char *destroyAlloc52Slot [4];   /* -0x370 */
+    unsigned char *destroyAlloc53Slot [4];   /* -0x360 */
+    unsigned char *destroyAlloc54Slot [4];   /* -0x350 */
+    unsigned char *destroyAlloc55Slot [4];   /* -0x340 */
+    unsigned char *destroyAlloc56Slot [4];   /* -0x330 */
+    int levelFindIterSlot [4];   /* -0x320 */
+    unsigned char *symbolKeyStrAllocSlot;   /* -0x310 */
+    int symbolKeyStrDataSlot;   /* -0x30c */
+    unsigned char *symbolValueSlot;   /* -0x308 */
+    undefined1 pad_29a4 [4];
+    unsigned char *destroyAlloc57Slot [4];   /* -0x300 */
+    undefined4 ctorAlloc5Slot [4];   /* -0x2f0 */
+    unsigned char *destroyAlloc58Slot [4];   /* -0x2e0 */
+    undefined4 ctorAlloc6Slot [4];   /* -0x2d0 */
+    unsigned char *destroyAlloc59Slot [4];   /* -0x2c0 */
+    undefined4 ctorAlloc7Slot [4];   /* -0x2b0 */
+    uint allocatorArg4Slot;   /* -0x2a0 */
+    undefined1 pad_2a0c [12];
+    undefined4 ctorAlloc8Slot [4];   /* -0x290 */
+    undefined4 ctorAlloc9Slot [4];   /* -0x280 */
+    unsigned char *destroyAlloc60Slot [4];   /* -0x270 */
+    undefined4 ctorAlloc10Slot [4];   /* -0x260 */
+    undefined4 ctorAlloc11Slot [4];   /* -0x250 */
+    undefined4 ctorAlloc12Slot [4];   /* -0x240 */
+    unsigned char *destroyAlloc61Slot [4];   /* -0x230 */
+    undefined4 ctorAlloc13Slot [4];   /* -0x220 */
+    undefined4 ctorAlloc14Slot [4];   /* -0x210 */
+    unsigned char *destroyAlloc62Slot [4];   /* -0x200 */
+    unsigned char *destroyAlloc63Slot [4];   /* -0x1f0 */
+    undefined4 variableKeyStrAllocSlot;   /* -0x1e0 */
+    int variableKeyStrDataSlot;   /* -0x1dc */
+    int *variableValueSlot;   /* -0x1d8 */
+    undefined1 pad_2ad4 [4];
+    undefined4 destroyAlloc64Slot [4];   /* -0x1d0 */
+    undefined4 ctorAlloc15Slot [4];   /* -0x1c0 */
+    undefined4 ctorAlloc16Slot [4];   /* -0x1b0 */
+    unsigned char *destroyAlloc65Slot [4];   /* -0x1a0 */
+    unsigned char *destroyAlloc66Slot [4];   /* -0x190 */
+    undefined4 allocatorArg5Slot;   /* -0x180 */
+    undefined1 pad_2b2c [12];
+    unsigned char *levelPoolSlot;   /* -0x170 */
+    undefined1 pad_2b3c [12];
+    undefined4 *destroyAlloc67Slot [4];   /* -0x160 */
+    unsigned char *loopPoolCopySlot;   /* -0x150 */
+    undefined1 pad_2b5c [12];
+    unsigned char *switchPoolCopySlot;   /* -0x140 */
+    undefined1 pad_2b6c [12];
+    unsigned char *nodePoolSlot;   /* -0x130 */
+    undefined1 pad_2b7c [12];
+    undefined4 allocatorArg6Slot;   /* -0x120 */
+    undefined1 pad_2b8c [12];
+    undefined4 allocatorArg7Slot;   /* -0x110 */
+    undefined1 pad_2b9c [12];
+    undefined4 allocatorArg8Slot;   /* -0x100 */
+    undefined1 pad_2bac [12];
+    undefined4 nodeKeyStrAllocSlot;   /* -0xf0 */
+    int nodeKeyStrDataSlot;   /* -0xec */
+    int *nodeValueSlot;   /* -0xe8 */
+    undefined1 pad_2bc4 [4];
+    undefined4 destroyAlloc68Slot [4];   /* -0xe0 */
+    undefined4 ctorAlloc17Slot [4];   /* -0xd0 */
+    unsigned char *destroyAlloc69Slot [4];   /* -0xc0 */
+    undefined4 ctorAlloc18Slot [4];   /* -0xb0 */
+    unsigned char *destroyAlloc70Slot [4];   /* -0xa0 */
+    uint declaredNameLenSlot;   /* -0x90 */
+    uint existingNameLenSlot;   /* -0x8c */
+    int outFlagSlot;   /* -0x88 */
+    int callArgSlot;   /* -0x84 */
+    unsigned char *operandOut1Slot;   /* -0x80 */
+    unsigned char *operandOut2Slot;   /* -0x7c */
+    uint leftTextLenSlot;   /* -0x78 */
+    uint rightTextLenSlot;   /* -0x74 */
+    unsigned char *initializerNodeOutSlot;   /* -0x70 */
+    int yyruleByteOffsetSlot;   /* -0x6c */
+    undefined *typeVtableAddrSlot;   /* -0x68 */
+    unsigned char *picBaseSlot;   /* -0x64 */
+    unsigned char *yyssBytesSlot;   /* -0x60 */
+    unsigned char *picBase2Slot;   /* -0x5c */
+    int *paramVectorPtrSlot;   /* -0x58 */
+    int picBaseConstSlot;   /* -0x54 */
+    /* alias typeTmp1ArraySizeOrStr1DataSlot unsigned char* stock -0x84c */
+    /* alias typeTmp1Word14OrStr2DataSlot unsigned char* stock -0x83c */
+    /* alias pubCopy850LineSlot unsigned char* stock -0x838 */
+    /* alias typeAt850Word18Slot unsigned char* stock -0x838 */
+    /* alias typeTmp1Word18OrPubLineSlot unsigned char* stock -0x838 */
+    /* alias typeSpecifierTypeLine2Slot unsigned char* stock -0x838 */
+    /* alias typeTmp1BitsOrPubQualifierSlot unsigned char* stock -0x82c */
+    /* alias pubSizeSlot unsigned char* stock -0x828 */
+    /* alias pubMatrixSlot unsigned char* stock -0x824 */
+    /* alias typeTmp2Word18OrPubLine2Slot unsigned char* stock -0x808 */
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
+  #define yyssBeforeInit ((unsigned char *)((char *)&fr + 6))
+  #define yyssInit ((unsigned char *)((char *)&fr + 8))
+  #define yyvsInit ((unsigned char *)((char *)&fr + 408))
+  #define yylval ((unsigned char *)((char *)&fr + 9208))
+  #define typeTmp1VtableOrStr1Alloc (*((unsigned char * *)((char *)&fr + 9304)))
+  #define typeSpecifierQualifier2 (*((unsigned char * *)((char *)&fr + 9308)))
+  #define typeTmp1ArraySizeOrStr1Data (*((unsigned char * *)((char *)&fr + 9308)))
+  #define typeTmp1StructureOrPubSize (*((unsigned char * *)((char *)&fr + 9312)))
+  #define typeTmp1Word0cOrPubMatrix (*((unsigned char * *)((char *)&fr + 9316)))
+  #define typeTmp1TypeNameOrStr2Alloc (*((unsigned char * *)((char *)&fr + 9320)))
+  #define typeAt840ArraySize (*((unsigned char * *)((char *)&fr + 9324)))
+  #define typeTmp1Word14OrStr2Data (*((unsigned char * *)((char *)&fr + 9324)))
+  #define typeAt840Structure (*((unsigned char * *)((char *)&fr + 9328)))
+  #define pubCopy850Line (*((unsigned char * *)((char *)&fr + 9328)))
+  #define typeAt850Word18 (*((unsigned char * *)((char *)&fr + 9328)))
+  #define typeTmp1Word18OrPubLine (*((unsigned char * *)((char *)&fr + 9328)))
+  #define typeSpecifierTypeLine2 (*((unsigned char * *)((char *)&fr + 9328)))
+  #define typeTmp1MaxArraySize (*((unsigned char * *)((char *)&fr + 9332)))
+  #define typeTmp1Word20OrPubType (*((unsigned char * *)((char *)&fr + 9336)))
+  #define typeAt840Word14 (*((unsigned char * *)((char *)&fr + 9340)))
+  #define typeTmp1BitsOrPubQualifier (*((unsigned char * *)((char *)&fr + 9340)))
+  #define typeSpecifierSize (*((unsigned char * *)((char *)&fr + 9344)))
+  #define pubSize (*((unsigned char * *)((char *)&fr + 9344)))
+  #define typeSpecifierMatrix (*((unsigned char * *)((char *)&fr + 9348)))
+  #define pubMatrix (*((unsigned char * *)((char *)&fr + 9348)))
+  #define typeTmp2VtableOrPubArray (*((unsigned char * *)((char *)&fr + 9352)))
+  #define typeTmp2ArraySizeOrPubUserDef (*((unsigned char * *)((char *)&fr + 9356)))
+  #define typeTmp2StructureOrPubLine (*((unsigned char * *)((char *)&fr + 9360)))
+  #define typeTmp2Word0cOrPubMatrix2 (*((unsigned char * *)((char *)&fr + 9364)))
+  #define typeTmp2TypeNameOrPubArray2 (*((unsigned char * *)((char *)&fr + 9368)))
+  #define typeTmp2Word14OrPubUserDef2 (*((unsigned char * *)((char *)&fr + 9372)))
+  #define setStructSizeResult (*((unsigned char * *)((char *)&fr + 9376)))
+  #define typeTmp2Word18OrPubLine2 (*((unsigned char * *)((char *)&fr + 9376)))
+  #define typeTmp2MaxArraySize (*((unsigned char * *)((char *)&fr + 9380)))
+  #define typeTmp2Word20OrPub3Type (*((unsigned char * *)((char *)&fr + 9384)))
+  #define typeTmp2BitsOrPub3Qualifier (*((unsigned char * *)((char *)&fr + 9388)))
+  #define pub3Size (*((unsigned char * *)((char *)&fr + 9392)))
+  #define pub3Matrix (*((unsigned char * *)((char *)&fr + 9396)))
+  #define typeTmp3VtableOrPub3Array (*((unsigned char * *)((char *)&fr + 9400)))
+  #define typeTmp3ArraySizeOrPub3UserDef (*((unsigned char * *)((char *)&fr + 9404)))
+  #define typeTmp3StructureOrPub3Line (*((unsigned char * *)((char *)&fr + 9408)))
+  #define typeTmp3Word0c (*((unsigned char * *)((char *)&fr + 9412)))
+  #define typeTmp3TypeNameOrTypeTmp4Vtable (*((unsigned char * *)((char *)&fr + 9416)))
+  #define typeTmp3Word14OrTypeTmp4ArraySize (*((unsigned char * *)((char *)&fr + 9420)))
+  #define typeTmp3Word18OrTypeTmp4Structure (*((unsigned char * *)((char *)&fr + 9424)))
+  #define typeTmp3MaxArraySizeOrTypeTmp4Word0c (*((unsigned char * *)((char *)&fr + 9428)))
+  #define typeTmp3Word20OrTypeTmp4TypeName (*((unsigned char * *)((char *)&fr + 9432)))
+  #define typeTmp3BitsOrTypeTmp4Word14 (*((unsigned int *)((char *)&fr + 9436)))
+  #define typeStr3Alloc (*((unsigned int *)((char *)&fr + 9448)))
+  #define typeTmp4BitsOrStr3Data (*((unsigned int *)((char *)&fr + 9452)))
+  #define typeTmp5VtableOrStr4Alloc (*((unsigned char * *)((char *)&fr + 9464)))
+  #define typeTmp5ArraySizeOrStr4Data (*((char * *)((char *)&fr + 9468)))
+  #define typeTmp6Vtable (*((unsigned char * *)((char *)&fr + 9512)))
+  #define typeTmp6ArraySize (*((int *)((char *)&fr + 9516)))
+  #define typeTmp6MaxArraySize (*((int *)((char *)&fr + 9540)))
+  #define typeTmp7Vtable ((unsigned char * *)((char *)&fr + 9560))
+  #define typeTmp7TypeName (*((unsigned char * *)((char *)&fr + 9576)))
+  #define ctorAlloc1 ((unsigned int *)((char *)&fr + 9608))
+  #define destroyAlloc1 ((unsigned char * *)((char *)&fr + 9624))
+  #define destroyAlloc2 ((unsigned int *)((char *)&fr + 9640))
+  #define destroyAlloc3 ((unsigned char * *)((char *)&fr + 9656))
+  #define destroyAlloc4 ((unsigned char * *)((char *)&fr + 9672))
+  #define destroyAlloc5 ((unsigned char * *)((char *)&fr + 9688))
+  #define destroyAlloc6 ((unsigned char * *)((char *)&fr + 9704))
+  #define ctorAlloc2 ((unsigned int *)((char *)&fr + 9720))
+  #define destroyAlloc7 ((unsigned char * *)((char *)&fr + 9736))
+  #define ctorAlloc3 ((unsigned int *)((char *)&fr + 9752))
+  #define destroyAlloc8 ((unsigned char * *)((char *)&fr + 9768))
+  #define ctorAlloc4 ((unsigned int *)((char *)&fr + 9784))
+  #define functionPool (*((unsigned char * *)((char *)&fr + 9800)))
+  #define destroyAlloc9 ((unsigned char * *)((char *)&fr + 9816))
+  #define allocatorArg1 (*((unsigned int *)((char *)&fr + 9832)))
+  #define allocatorArg2 (*((unsigned int *)((char *)&fr + 9848)))
+  #define allocatorArg3 (*((unsigned int *)((char *)&fr + 9864)))
+  #define destroyAlloc10 ((unsigned char * *)((char *)&fr + 9880))
+  #define destroyAlloc11 ((unsigned char * *)((char *)&fr + 9896))
+  #define destroyAlloc12 ((unsigned char * *)((char *)&fr + 9912))
+  #define destroyAlloc13 ((unsigned char * *)((char *)&fr + 9928))
+  #define destroyAlloc14 ((unsigned char * *)((char *)&fr + 9944))
+  #define destroyAlloc15 ((unsigned char * *)((char *)&fr + 9960))
+  #define destroyAlloc16 ((unsigned char * *)((char *)&fr + 9976))
+  #define destroyAlloc17 ((unsigned char * *)((char *)&fr + 9992))
+  #define destroyAlloc18 ((unsigned char * *)((char *)&fr + 10008))
+  #define destroyAlloc19 ((unsigned char * *)((char *)&fr + 10024))
+  #define destroyAlloc20 ((unsigned char * *)((char *)&fr + 10040))
+  #define destroyAlloc21 ((unsigned char * *)((char *)&fr + 10056))
+  #define destroyAlloc22 ((unsigned char * *)((char *)&fr + 10072))
+  #define destroyAlloc23 ((unsigned char * *)((char *)&fr + 10088))
+  #define destroyAlloc24 ((unsigned char * *)((char *)&fr + 10104))
+  #define destroyAlloc25 ((unsigned char * *)((char *)&fr + 10120))
+  #define destroyAlloc26 ((unsigned char * *)((char *)&fr + 10136))
+  #define destroyAlloc27 ((unsigned char * *)((char *)&fr + 10152))
+  #define destroyAlloc28 ((unsigned char * *)((char *)&fr + 10168))
+  #define destroyAlloc29 ((unsigned char * *)((char *)&fr + 10184))
+  #define destroyAlloc30 ((unsigned char * *)((char *)&fr + 10200))
+  #define destroyAlloc31 ((unsigned char * *)((char *)&fr + 10216))
+  #define destroyAlloc32 ((unsigned char * *)((char *)&fr + 10232))
+  #define destroyAlloc33 ((unsigned char * *)((char *)&fr + 10248))
+  #define destroyAlloc34 ((unsigned char * *)((char *)&fr + 10264))
+  #define destroyAlloc35 ((unsigned char * *)((char *)&fr + 10280))
+  #define destroyAlloc36 ((unsigned char * *)((char *)&fr + 10296))
+  #define destroyAlloc37 ((unsigned char * *)((char *)&fr + 10312))
+  #define destroyAlloc38 ((unsigned char * *)((char *)&fr + 10328))
+  #define destroyAlloc39 ((unsigned char * *)((char *)&fr + 10344))
+  #define destroyAlloc40 ((unsigned char * *)((char *)&fr + 10360))
+  #define destroyAlloc41 ((unsigned char * *)((char *)&fr + 10376))
+  #define destroyAlloc42 ((unsigned char * *)((char *)&fr + 10392))
+  #define destroyAlloc43 ((unsigned char * *)((char *)&fr + 10408))
+  #define destroyAlloc44 ((unsigned char * *)((char *)&fr + 10424))
+  #define destroyAlloc45 ((unsigned char * *)((char *)&fr + 10440))
+  #define destroyAlloc46 ((unsigned char * *)((char *)&fr + 10456))
+  #define destroyAlloc47 ((unsigned char * *)((char *)&fr + 10472))
+  #define destroyAlloc48 ((unsigned char * *)((char *)&fr + 10488))
+  #define destroyAlloc49 ((unsigned char * *)((char *)&fr + 10504))
+  #define destroyAlloc50 ((unsigned char * *)((char *)&fr + 10520))
+  #define destroyAlloc51 ((unsigned char * *)((char *)&fr + 10536))
+  #define destroyAlloc52 ((unsigned char * *)((char *)&fr + 10552))
+  #define destroyAlloc53 ((unsigned char * *)((char *)&fr + 10568))
+  #define destroyAlloc54 ((unsigned char * *)((char *)&fr + 10584))
+  #define destroyAlloc55 ((unsigned char * *)((char *)&fr + 10600))
+  #define destroyAlloc56 ((unsigned char * *)((char *)&fr + 10616))
+  #define levelFindIter ((int *)((char *)&fr + 10632))
+  #define symbolKeyStrAlloc (*((unsigned char * *)((char *)&fr + 10648)))
+  #define symbolKeyStrData (*((int *)((char *)&fr + 10652)))
+  #define symbolValue (*((unsigned char * *)((char *)&fr + 10656)))
+  #define destroyAlloc57 ((unsigned char * *)((char *)&fr + 10664))
+  #define ctorAlloc5 ((unsigned int *)((char *)&fr + 10680))
+  #define destroyAlloc58 ((unsigned char * *)((char *)&fr + 10696))
+  #define ctorAlloc6 ((unsigned int *)((char *)&fr + 10712))
+  #define destroyAlloc59 ((unsigned char * *)((char *)&fr + 10728))
+  #define ctorAlloc7 ((unsigned int *)((char *)&fr + 10744))
+  #define allocatorArg4 (*((unsigned int *)((char *)&fr + 10760)))
+  #define ctorAlloc8 ((unsigned int *)((char *)&fr + 10776))
+  #define ctorAlloc9 ((unsigned int *)((char *)&fr + 10792))
+  #define destroyAlloc60 ((unsigned char * *)((char *)&fr + 10808))
+  #define ctorAlloc10 ((unsigned int *)((char *)&fr + 10824))
+  #define ctorAlloc11 ((unsigned int *)((char *)&fr + 10840))
+  #define ctorAlloc12 ((unsigned int *)((char *)&fr + 10856))
+  #define destroyAlloc61 ((unsigned char * *)((char *)&fr + 10872))
+  #define ctorAlloc13 ((unsigned int *)((char *)&fr + 10888))
+  #define ctorAlloc14 ((unsigned int *)((char *)&fr + 10904))
+  #define destroyAlloc62 ((unsigned char * *)((char *)&fr + 10920))
+  #define destroyAlloc63 ((unsigned char * *)((char *)&fr + 10936))
+  #define variableKeyStrAlloc (*((unsigned int *)((char *)&fr + 10952)))
+  #define variableKeyStrData (*((int *)((char *)&fr + 10956)))
+  #define variableValue (*((int * *)((char *)&fr + 10960)))
+  #define destroyAlloc64 ((unsigned int *)((char *)&fr + 10968))
+  #define ctorAlloc15 ((unsigned int *)((char *)&fr + 10984))
+  #define ctorAlloc16 ((unsigned int *)((char *)&fr + 11000))
+  #define destroyAlloc65 ((unsigned char * *)((char *)&fr + 11016))
+  #define destroyAlloc66 ((unsigned char * *)((char *)&fr + 11032))
+  #define allocatorArg5 (*((unsigned int *)((char *)&fr + 11048)))
+  #define levelPool (*((unsigned char * *)((char *)&fr + 11064)))
+  #define destroyAlloc67 ((undefined4 * *)((char *)&fr + 11080))
+  #define loopPoolCopy (*((unsigned char * *)((char *)&fr + 11096)))
+  #define switchPoolCopy (*((unsigned char * *)((char *)&fr + 11112)))
+  #define nodePool (*((unsigned char * *)((char *)&fr + 11128)))
+  #define allocatorArg6 (*((unsigned int *)((char *)&fr + 11144)))
+  #define allocatorArg7 (*((unsigned int *)((char *)&fr + 11160)))
+  #define allocatorArg8 (*((unsigned int *)((char *)&fr + 11176)))
+  #define nodeKeyStrAlloc (*((unsigned int *)((char *)&fr + 11192)))
+  #define nodeKeyStrData (*((int *)((char *)&fr + 11196)))
+  #define nodeValue (*((int * *)((char *)&fr + 11200)))
+  #define destroyAlloc68 ((unsigned int *)((char *)&fr + 11208))
+  #define ctorAlloc17 ((unsigned int *)((char *)&fr + 11224))
+  #define destroyAlloc69 ((unsigned char * *)((char *)&fr + 11240))
+  #define ctorAlloc18 ((unsigned int *)((char *)&fr + 11256))
+  #define destroyAlloc70 ((unsigned char * *)((char *)&fr + 11272))
+  #define declaredNameLen (*((unsigned int *)((char *)&fr + 11288)))
+  #define existingNameLen (*((unsigned int *)((char *)&fr + 11292)))
+  #define outFlag (*((int *)((char *)&fr + 11296)))
+  #define callArgSlot (*((int *)((char *)&fr + 11300)))
+  #define operandOut1 (*((unsigned char * *)((char *)&fr + 11304)))
+  #define operandOut2 (*((unsigned char * *)((char *)&fr + 11308)))
+  #define leftTextLen (*((unsigned int *)((char *)&fr + 11312)))
+  #define rightTextLen (*((unsigned int *)((char *)&fr + 11316)))
+  #define initializerNodeOut (*((unsigned char * *)((char *)&fr + 11320)))
+  #define yyruleByteOffset (*((int *)((char *)&fr + 11324)))
+  #define typeVtableAddr (*((undefined * *)((char *)&fr + 11328)))
+  #define picBase (*((unsigned char * *)((char *)&fr + 11332)))
+  #define yyssBytes (*((unsigned char * *)((char *)&fr + 11336)))
+  #define picBase2 (*((unsigned char * *)((char *)&fr + 11340)))
+  #define paramVectorPtr (*((int * *)((char *)&fr + 11344)))
+  #define picBaseConst (*((int *)((char *)&fr + 11348)))
   struct {   /* the 0x2c-byte bison semantic-value object $$ (stock r1+0x2470..0x249b, eleven words; the next frame object starts at r1+0x24a0). Was eleven separate locals yyval, yyvalOp, yyvalNode, ... */
     uint val;
     undefined4 op;
@@ -2011,175 +2412,6 @@ int yyparse(parseContext, scratchR4, scratchR5, scratchR6, scratchR7, scratchR8,
     unsigned char * userDef;
     unsigned char * typeLine;
   } yyvalFrame;
-  unsigned char * typeTmp1VtableOrStr1Alloc;
-  unsigned char * typeTmp1ArraySizeOrStr1Data;
-  unsigned char * typeTmp1StructureOrPubSize;
-  unsigned char * typeTmp1Word0cOrPubMatrix;
-  unsigned char * typeTmp1TypeNameOrStr2Alloc;
-  unsigned char * typeTmp1Word14OrStr2Data;
-  unsigned char * typeTmp1MaxArraySize;
-  unsigned char * typeTmp1Word20OrPubType;
-  unsigned char * typeTmp1BitsOrPubQualifier;
-  unsigned char * pubSize;
-  unsigned char * pubMatrix;
-  unsigned char * typeTmp2VtableOrPubArray;
-  unsigned char * typeTmp2ArraySizeOrPubUserDef;
-  unsigned char * typeTmp2StructureOrPubLine;
-  unsigned char * typeTmp2Word0cOrPubMatrix2;
-  unsigned char * typeTmp2TypeNameOrPubArray2;
-  unsigned char * typeTmp2Word14OrPubUserDef2;
-  unsigned char * typeTmp2Word18OrPubLine2;
-  unsigned char * typeTmp2MaxArraySize;
-  unsigned char * typeTmp2Word20OrPub3Type;
-  unsigned char * typeTmp2BitsOrPub3Qualifier;
-  unsigned char * pub3Size;
-  unsigned char * pub3Matrix;
-  unsigned char * typeTmp3VtableOrPub3Array;
-  unsigned char * typeTmp3ArraySizeOrPub3UserDef;
-  unsigned char * typeTmp3StructureOrPub3Line;
-  unsigned char * typeTmp3Word0c;
-  unsigned char * typeTmp3TypeNameOrTypeTmp4Vtable;
-  unsigned char * typeTmp3Word14OrTypeTmp4ArraySize;
-  unsigned char * typeTmp3Word18OrTypeTmp4Structure;
-  unsigned char * typeTmp3MaxArraySizeOrTypeTmp4Word0c;
-  unsigned char * typeTmp3Word20OrTypeTmp4TypeName;
-  uint typeTmp3BitsOrTypeTmp4Word14;
-  undefined4 typeStr3Alloc;
-  uint typeTmp4BitsOrStr3Data;
-  unsigned char * typeTmp5VtableOrStr4Alloc;
-  char *typeTmp5ArraySizeOrStr4Data;
-  unsigned char * typeTmp6Vtable;
-  int typeTmp6ArraySize;
-  int typeTmp6MaxArraySize;
-  unsigned char * typeTmp7Vtable [4];
-  unsigned char * typeTmp7TypeName;
-  undefined4 ctorAlloc1 [4];
-  unsigned char * destroyAlloc1 [4];
-  undefined4 destroyAlloc2 [4];
-  unsigned char * destroyAlloc3 [4];
-  unsigned char * destroyAlloc4 [4];
-  unsigned char * destroyAlloc5 [4];
-  unsigned char * destroyAlloc6 [4];
-  undefined4 ctorAlloc2 [4];
-  unsigned char * destroyAlloc7 [4];
-  undefined4 ctorAlloc3 [4];
-  unsigned char * destroyAlloc8 [4];
-  undefined4 ctorAlloc4 [4];
-  unsigned char * functionPool;
-  unsigned char * destroyAlloc9 [4];
-  uint allocatorArg1;
-  uint allocatorArg2;
-  uint allocatorArg3;
-  unsigned char * destroyAlloc10 [4];
-  unsigned char * destroyAlloc11 [4];
-  unsigned char * destroyAlloc12 [4];
-  unsigned char * destroyAlloc13 [4];
-  unsigned char * destroyAlloc14 [4];
-  unsigned char * destroyAlloc15 [4];
-  unsigned char * destroyAlloc16 [4];
-  unsigned char * destroyAlloc17 [4];
-  unsigned char * destroyAlloc18 [4];
-  unsigned char * destroyAlloc19 [4];
-  unsigned char * destroyAlloc20 [4];
-  unsigned char * destroyAlloc21 [4];
-  unsigned char * destroyAlloc22 [4];
-  unsigned char * destroyAlloc23 [4];
-  unsigned char * destroyAlloc24 [4];
-  unsigned char * destroyAlloc25 [4];
-  unsigned char * destroyAlloc26 [4];
-  unsigned char * destroyAlloc27 [4];
-  unsigned char * destroyAlloc28 [4];
-  unsigned char * destroyAlloc29 [4];
-  unsigned char * destroyAlloc30 [4];
-  unsigned char * destroyAlloc31 [4];
-  unsigned char * destroyAlloc32 [4];
-  unsigned char * destroyAlloc33 [4];
-  unsigned char * destroyAlloc34 [4];
-  unsigned char * destroyAlloc35 [4];
-  unsigned char * destroyAlloc36 [4];
-  unsigned char * destroyAlloc37 [4];
-  unsigned char * destroyAlloc38 [4];
-  unsigned char * destroyAlloc39 [4];
-  unsigned char * destroyAlloc40 [4];
-  unsigned char * destroyAlloc41 [4];
-  unsigned char * destroyAlloc42 [4];
-  unsigned char * destroyAlloc43 [4];
-  unsigned char * destroyAlloc44 [4];
-  unsigned char * destroyAlloc45 [4];
-  unsigned char * destroyAlloc46 [4];
-  unsigned char * destroyAlloc47 [4];
-  unsigned char * destroyAlloc48 [4];
-  unsigned char * destroyAlloc49 [4];
-  unsigned char * destroyAlloc50 [4];
-  unsigned char * destroyAlloc51 [4];
-  unsigned char * destroyAlloc52 [4];
-  unsigned char * destroyAlloc53 [4];
-  unsigned char * destroyAlloc54 [4];
-  unsigned char * destroyAlloc55 [4];
-  unsigned char * destroyAlloc56 [4];
-  int levelFindIter [4];
-  unsigned char * symbolKeyStrAlloc;
-  int symbolKeyStrData;
-  unsigned char * symbolValue;
-  unsigned char * destroyAlloc57 [4];
-  undefined4 ctorAlloc5 [4];
-  unsigned char * destroyAlloc58 [4];
-  undefined4 ctorAlloc6 [4];
-  unsigned char * destroyAlloc59 [4];
-  undefined4 ctorAlloc7 [4];
-  uint allocatorArg4;
-  undefined4 ctorAlloc8 [4];
-  undefined4 ctorAlloc9 [4];
-  unsigned char * destroyAlloc60 [4];
-  undefined4 ctorAlloc10 [4];
-  undefined4 ctorAlloc11 [4];
-  undefined4 ctorAlloc12 [4];
-  unsigned char * destroyAlloc61 [4];
-  undefined4 ctorAlloc13 [4];
-  undefined4 ctorAlloc14 [4];
-  unsigned char * destroyAlloc62 [4];
-  unsigned char * destroyAlloc63 [4];
-  undefined4 variableKeyStrAlloc;
-  int variableKeyStrData;
-  int *variableValue;
-  undefined4 destroyAlloc64 [4];
-  undefined4 ctorAlloc15 [4];
-  undefined4 ctorAlloc16 [4];
-  unsigned char * destroyAlloc65 [4];
-  unsigned char * destroyAlloc66 [4];
-  undefined4 allocatorArg5;
-  unsigned char * levelPool;
-  undefined4 *destroyAlloc67 [4];
-  unsigned char * loopPoolCopy;
-  unsigned char * switchPoolCopy;
-  unsigned char * nodePool;
-  undefined4 allocatorArg6;
-  undefined4 allocatorArg7;
-  undefined4 allocatorArg8;
-  undefined4 nodeKeyStrAlloc;
-  int nodeKeyStrData;
-  int *nodeValue;
-  undefined4 destroyAlloc68 [4];
-  undefined4 ctorAlloc17 [4];
-  unsigned char * destroyAlloc69 [4];
-  undefined4 ctorAlloc18 [4];
-  unsigned char * destroyAlloc70 [4];
-  uint declaredNameLen;
-  uint existingNameLen;
-  int outFlag;
-  int callArgSlot;
-  unsigned char * operandOut1;
-  unsigned char * operandOut2;
-  uint leftTextLen;
-  uint rightTextLen;
-  unsigned char * initializerNodeOut;
-  int yyruleByteOffset;
-  undefined *typeVtableAddr;
-  unsigned char * picBase;
-  unsigned char * yyssBytes;
-  unsigned char * picBase2;
-  int *paramVectorPtr;
-  int picBaseConst;
   
   yyOutArgs = yy_outargs;
   yyvsp = yyvsInit;
@@ -7726,6 +7958,191 @@ setScratchR73:
 }
 
 static int yylexInvState = 0;
+#undef yyssBeforeInit
+#undef yyssInit
+#undef yyvsInit
+#undef yylval
+#undef typeTmp1VtableOrStr1Alloc
+#undef typeSpecifierQualifier2
+#undef typeTmp1ArraySizeOrStr1Data
+#undef typeTmp1StructureOrPubSize
+#undef typeTmp1Word0cOrPubMatrix
+#undef typeTmp1TypeNameOrStr2Alloc
+#undef typeAt840ArraySize
+#undef typeTmp1Word14OrStr2Data
+#undef typeAt840Structure
+#undef pubCopy850Line
+#undef typeAt850Word18
+#undef typeTmp1Word18OrPubLine
+#undef typeSpecifierTypeLine2
+#undef typeTmp1MaxArraySize
+#undef typeTmp1Word20OrPubType
+#undef typeAt840Word14
+#undef typeTmp1BitsOrPubQualifier
+#undef typeSpecifierSize
+#undef pubSize
+#undef typeSpecifierMatrix
+#undef pubMatrix
+#undef typeTmp2VtableOrPubArray
+#undef typeTmp2ArraySizeOrPubUserDef
+#undef typeTmp2StructureOrPubLine
+#undef typeTmp2Word0cOrPubMatrix2
+#undef typeTmp2TypeNameOrPubArray2
+#undef typeTmp2Word14OrPubUserDef2
+#undef setStructSizeResult
+#undef typeTmp2Word18OrPubLine2
+#undef typeTmp2MaxArraySize
+#undef typeTmp2Word20OrPub3Type
+#undef typeTmp2BitsOrPub3Qualifier
+#undef pub3Size
+#undef pub3Matrix
+#undef typeTmp3VtableOrPub3Array
+#undef typeTmp3ArraySizeOrPub3UserDef
+#undef typeTmp3StructureOrPub3Line
+#undef typeTmp3Word0c
+#undef typeTmp3TypeNameOrTypeTmp4Vtable
+#undef typeTmp3Word14OrTypeTmp4ArraySize
+#undef typeTmp3Word18OrTypeTmp4Structure
+#undef typeTmp3MaxArraySizeOrTypeTmp4Word0c
+#undef typeTmp3Word20OrTypeTmp4TypeName
+#undef typeTmp3BitsOrTypeTmp4Word14
+#undef typeStr3Alloc
+#undef typeTmp4BitsOrStr3Data
+#undef typeTmp5VtableOrStr4Alloc
+#undef typeTmp5ArraySizeOrStr4Data
+#undef typeTmp6Vtable
+#undef typeTmp6ArraySize
+#undef typeTmp6MaxArraySize
+#undef typeTmp7Vtable
+#undef typeTmp7TypeName
+#undef ctorAlloc1
+#undef destroyAlloc1
+#undef destroyAlloc2
+#undef destroyAlloc3
+#undef destroyAlloc4
+#undef destroyAlloc5
+#undef destroyAlloc6
+#undef ctorAlloc2
+#undef destroyAlloc7
+#undef ctorAlloc3
+#undef destroyAlloc8
+#undef ctorAlloc4
+#undef functionPool
+#undef destroyAlloc9
+#undef allocatorArg1
+#undef allocatorArg2
+#undef allocatorArg3
+#undef destroyAlloc10
+#undef destroyAlloc11
+#undef destroyAlloc12
+#undef destroyAlloc13
+#undef destroyAlloc14
+#undef destroyAlloc15
+#undef destroyAlloc16
+#undef destroyAlloc17
+#undef destroyAlloc18
+#undef destroyAlloc19
+#undef destroyAlloc20
+#undef destroyAlloc21
+#undef destroyAlloc22
+#undef destroyAlloc23
+#undef destroyAlloc24
+#undef destroyAlloc25
+#undef destroyAlloc26
+#undef destroyAlloc27
+#undef destroyAlloc28
+#undef destroyAlloc29
+#undef destroyAlloc30
+#undef destroyAlloc31
+#undef destroyAlloc32
+#undef destroyAlloc33
+#undef destroyAlloc34
+#undef destroyAlloc35
+#undef destroyAlloc36
+#undef destroyAlloc37
+#undef destroyAlloc38
+#undef destroyAlloc39
+#undef destroyAlloc40
+#undef destroyAlloc41
+#undef destroyAlloc42
+#undef destroyAlloc43
+#undef destroyAlloc44
+#undef destroyAlloc45
+#undef destroyAlloc46
+#undef destroyAlloc47
+#undef destroyAlloc48
+#undef destroyAlloc49
+#undef destroyAlloc50
+#undef destroyAlloc51
+#undef destroyAlloc52
+#undef destroyAlloc53
+#undef destroyAlloc54
+#undef destroyAlloc55
+#undef destroyAlloc56
+#undef levelFindIter
+#undef symbolKeyStrAlloc
+#undef symbolKeyStrData
+#undef symbolValue
+#undef destroyAlloc57
+#undef ctorAlloc5
+#undef destroyAlloc58
+#undef ctorAlloc6
+#undef destroyAlloc59
+#undef ctorAlloc7
+#undef allocatorArg4
+#undef ctorAlloc8
+#undef ctorAlloc9
+#undef destroyAlloc60
+#undef ctorAlloc10
+#undef ctorAlloc11
+#undef ctorAlloc12
+#undef destroyAlloc61
+#undef ctorAlloc13
+#undef ctorAlloc14
+#undef destroyAlloc62
+#undef destroyAlloc63
+#undef variableKeyStrAlloc
+#undef variableKeyStrData
+#undef variableValue
+#undef destroyAlloc64
+#undef ctorAlloc15
+#undef ctorAlloc16
+#undef destroyAlloc65
+#undef destroyAlloc66
+#undef allocatorArg5
+#undef levelPool
+#undef destroyAlloc67
+#undef loopPoolCopy
+#undef switchPoolCopy
+#undef nodePool
+#undef allocatorArg6
+#undef allocatorArg7
+#undef allocatorArg8
+#undef nodeKeyStrAlloc
+#undef nodeKeyStrData
+#undef nodeValue
+#undef destroyAlloc68
+#undef ctorAlloc17
+#undef destroyAlloc69
+#undef ctorAlloc18
+#undef destroyAlloc70
+#undef declaredNameLen
+#undef existingNameLen
+#undef outFlag
+#undef callArgSlot
+#undef operandOut1
+#undef operandOut2
+#undef leftTextLen
+#undef rightTextLen
+#undef initializerNodeOut
+#undef yyruleByteOffset
+#undef typeVtableAddr
+#undef picBase
+#undef yyssBytes
+#undef picBase2
+#undef paramVectorPtr
+#undef picBaseConst
+
 /* yylex @ 0x97bac120 (4128 bytes) */
 int yylex(yYSTYPE, parseContext)
   unsigned char * yYSTYPE;

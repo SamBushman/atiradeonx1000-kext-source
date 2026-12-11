@@ -205,7 +205,7 @@ int TParseContext__insertBuiltInArrayAtGlobalLevel(this)
   undefined4 symbolTableLevel;
   int *symbolTable;
   byte cr0Flags;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 128), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined4 allocatorArgSlot [4];   /* -0x80 */
     int findResultSlot [4];   /* -0x70 */
@@ -222,15 +222,25 @@ int TParseContext__insertBuiltInArrayAtGlobalLevel(this)
     undefined4 destroyAllocatorArgSlot [5];   /* -0x30 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define allocatorArg ((unsigned int *)((char *)&fr + 0))
+  #define findResult ((int *)((char *)&fr + 16))
+  #define insertResultFirst (*((unsigned int *)((char *)&fr + 32)))
+  #define insertResultSecond (*((int *)((char *)&fr + 36)))
+  #define mapInsertFirst (*((unsigned int *)((char *)&fr + 48)))
+  #define mapInsertSecond (*((int *)((char *)&fr + 52)))
+  #define nameCopy (*((unsigned int *)((char *)&fr + 64)))
+  #define nameCopyChars (*((int *)((char *)&fr + 68)))
+  #define mapEntryVariable (*((int * *)((char *)&fr + 72)))
+  #define destroyAllocatorArg ((unsigned int *)((char *)&fr + 80))
   
   poolAllocator = (unsigned char *)((int (*)())GetGlobalPoolAllocator)();
   newNameString = (void *)((int (*)())TPoolAllocator__allocate)(poolAllocator,8);
   cr0Flags = (newNameString == (void *)0x0) << 1;
   nameString = (void *)0x0;
   if (newNameString != (void *)0x0) {
-    ((unsigned int *)((char *)&fr + 0))[0] = ((int (*)())GetGlobalPoolAllocator)();
+    allocatorArg[0] = ((int (*)())GetGlobalPoolAllocator)();
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-              (newNameString,"gl_TexCoord",(unsigned char *)((unsigned int *)((char *)&fr + 0)));
+              (newNameString,"gl_TexCoord",(unsigned char *)allocatorArg);
     nameString = newNameString;
   }
   symbolTable = *(int **)(this + 4);
@@ -238,10 +248,10 @@ int TParseContext__insertBuiltInArrayAtGlobalLevel(this)
   levelIndex = (symbolTable[1] - levelsBegin >> 2) + -1;
   while( true ) {
     levelsBegin = *(int *)(levelsBegin + levelIndex * 4);
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)((int *)((char *)&fr + 16)),levelsBegin,nameString);
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)findResult,levelsBegin,nameString);
     foundVariable = 0;
-    if (((int *)((char *)&fr + 16))[0] != *(int *)(levelsBegin + 4)) {
-      foundVariable = *(int *)(((int *)((char *)&fr + 16))[0] + 0x18);
+    if (findResult[0] != *(int *)(levelsBegin + 4)) {
+      foundVariable = *(int *)(findResult[0] + 0x18);
     }
     levelIndex = levelIndex + -1;
     if (foundVariable != 0) break;
@@ -299,21 +309,21 @@ loopStoreNameChars:
   symbolTable[3] = uniqueId + 1;
   newVariable[2] = uniqueId + 1;
   symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
-  (*((int *)((char *)&fr + 36))) = 0;
+  insertResultSecond = 0;
   variableNameRef = (unsigned char *)(**(code **)(*newVariable + 8))(newVariable,typeWord1c,foundTypeWord24,foundTypeWord20,foundTypeWord1c,scratchR8,symbolTable,0);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(((unsigned int *)((char *)&fr + 64)),variableNameRef);
-  (*((int * *)((char *)&fr + 72))) = newVariable;
-  std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)& (*((unsigned int *)((char *)&fr + 48))),symbolTableLevel,((unsigned int *)((char *)&fr + 64)));
-  (*((unsigned int *)((char *)&fr + 32))) = (*((unsigned int *)((char *)&fr + 48)));
-  refCountPtr = (int *)((*((int *)((char *)&fr + 68))) + -4);
-  (*((int *)((char *)&fr + 36))) = (*((int *)((char *)&fr + 52)));
-  ((unsigned int *)((char *)&fr + 80))[0] = (*((unsigned int *)((char *)&fr + 64)));
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopy,variableNameRef);
+  mapEntryVariable = newVariable;
+  std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&mapInsertFirst,symbolTableLevel,&nameCopy);
+  insertResultFirst = mapInsertFirst;
+  refCountPtr = (int *)(nameCopyChars + -4);
+  insertResultSecond = mapInsertSecond;
+  destroyAllocatorArg[0] = nameCopy;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-              ((unsigned char *)((*((int *)((char *)&fr + 68))) + -0xc),((unsigned int *)((char *)&fr + 80)));
+              ((unsigned char *)(nameCopyChars + -0xc),destroyAllocatorArg);
   }
-  if ((*((int *)((char *)&fr + 36))) != 0) {
+  if (insertResultSecond != 0) {
     return 0;
   }
   (**(code **)(*newVariable + 4))(newVariable);
@@ -323,6 +333,16 @@ loopStoreNameChars:
   errorMessage = "INTERNAL ERROR inserting new symbol";
   goto loopStoreNameChars;
 }
+#undef allocatorArg
+#undef findResult
+#undef insertResultFirst
+#undef insertResultSecond
+#undef mapInsertFirst
+#undef mapInsertSecond
+#undef nameCopy
+#undef nameCopyChars
+#undef mapEntryVariable
+#undef destroyAllocatorArg
 
 /* TParseContext__arrayErrorCheck @ 0x97b9c180 (2552 bytes) */
 int TParseContext__arrayErrorCheck(parseContext, line, text, publicType, intermTyped, ptSize, ptMatrix, ptArray, ptUserDef, ptLine, arraySizeNode)
@@ -338,24 +358,7 @@ int TParseContext__arrayErrorCheck(parseContext, line, text, publicType, intermT
   undefined4 ptLine;
   int *arraySizeNode;
 {
-  uint stackTypeBWord14;
-  char *stackTypeBTypeName;
-  char *stackTypeBFieldName;
-  char *stackTypeBStructure;
-  char *stackTypeBArraySize;
-  undefined **stackTypeTypeNameOverlay;
   int arraySizeBasicType;
-  uint ptCopyQualifier;
-  uint ptCopyType;
-  uint pt2CopyLine;
-  unsigned char * pt2CopyUserDef;
-  uint pt2CopyArray;
-  uint pt2CopySize;
-  unsigned char * pt2CopyQualifier;
-  uint pt2CopyType;
-  uint ptCopyLine;
-  unsigned char * ptCopyUserDef;
-  uint ptCopyArray;
   unsigned char * variableNameString;
   undefined8 typeNameAllocation;
   undefined8 structSizeResult;
@@ -405,47 +408,128 @@ int TParseContext__arrayErrorCheck(parseContext, line, text, publicType, intermT
   undefined4 symbolTableLevel;
   int *symbolTableLevels;
   undefined8 variableAllocation;
-  undefined **stackType;
-  char *stackTypeArraySize;
-  int stackTypeStructure;
-  char *stackTypeFieldName;
-  char *stackTypeWord14;
-  char *stackTypeStructureSize;
-  char *stackTypeWord1c;
-  char *stackTypeWord20;
-  uint stackTypeBits;
-  undefined4 stackTypeBStructureSize;
-  undefined4 stackTypeBWord1c;
-  uint stackTypeBWord20;
-  uint stackTypeBBits;
-  uint ptCopySize;
-  uint ptCopyMatrix;
-  uint pt3CopyType;
-  unsigned char * pt3CopyQualifier;
-  uint pt3CopySize;
-  uint pt3CopyMatrix;
-  uint pt3CopyArray;
-  unsigned char * pt3CopyUserDef;
-  uint pt3CopyLine;
-  uint pt2CopyMatrix;
-  uint pt4CopyType;
-  unsigned char * pt4CopyQualifier;
-  uint pt4CopySize;
-  uint pt4CopyMatrix;
-  uint pt4CopyArray;
-  unsigned char * pt4CopyUserDef;
-  undefined4 pt4CopyLine;
-  undefined4 destroyAllocator2 [4];
-  undefined **destroyAllocator3 [4];
-  int levelFindResult [4];
-  undefined4 poolAllocatorArg1 [4];
-  undefined4 nameCopy;
-  int nameCopyChars;
-  int *variableForInsert;
-  undefined4 destroyAllocator1 [4];
-  undefined4 poolAllocatorArg2 [4];
-  uint builtIn;
-  uint sameScope;
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 304; base -304); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    undefined **stackTypeSlot;   /* -0x130 */
+    char *stackTypeArraySizeSlot;   /* -0x12c */
+    int stackTypeStructureSlot;   /* -0x128 */
+    char *stackTypeFieldNameSlot;   /* -0x124 */
+    undefined **stackTypeTypeNameOverlaySlot;   /* -0x120 */
+    char *stackTypeBArraySizeSlot;   /* -0x11c */
+    char *stackTypeBStructureSlot;   /* -0x118 */
+    char *stackTypeBFieldNameSlot;   /* -0x114 */
+    char *stackTypeBTypeNameSlot;   /* -0x110 */
+    uint stackTypeBWord14Slot;   /* -0x10c */
+    undefined4 stackTypeBStructureSizeSlot;   /* -0x108 */
+    undefined4 stackTypeBWord1cSlot;   /* -0x104 */
+    uint ptCopyTypeSlot;   /* -0x100 */
+    uint ptCopyQualifierSlot;   /* -0xfc */
+    uint ptCopySizeSlot;   /* -0xf8 */
+    uint ptCopyMatrixSlot;   /* -0xf4 */
+    uint ptCopyArraySlot;   /* -0xf0 */
+    unsigned char *ptCopyUserDefSlot;   /* -0xec */
+    uint ptCopyLineSlot;   /* -0xe8 */
+    uint pt3CopyMatrixSlot;   /* -0xe4 */
+    uint pt2CopyTypeSlot;   /* -0xe0 */
+    unsigned char *pt2CopyQualifierSlot;   /* -0xdc */
+    uint pt2CopySizeSlot;   /* -0xd8 */
+    uint pt2CopyMatrixSlot;   /* -0xd4 */
+    uint pt2CopyArraySlot;   /* -0xd0 */
+    unsigned char *pt2CopyUserDefSlot;   /* -0xcc */
+    uint pt2CopyLineSlot;   /* -0xc8 */
+    uint pt4CopyMatrixSlot;   /* -0xc4 */
+    uint pt4CopyArraySlot;   /* -0xc0 */
+    unsigned char *pt4CopyUserDefSlot;   /* -0xbc */
+    undefined4 pt4CopyLineSlot;   /* -0xb8 */
+    undefined1 pad_7c [4];
+    undefined4 destroyAllocator2Slot [4];   /* -0xb0 */
+    undefined **destroyAllocator3Slot [4];   /* -0xa0 */
+    int levelFindResultSlot [4];   /* -0x90 */
+    undefined4 poolAllocatorArg1Slot [4];   /* -0x80 */
+    undefined4 nameCopySlot;   /* -0x70 */
+    int nameCopyCharsSlot;   /* -0x6c */
+    int *variableForInsertSlot;   /* -0x68 */
+    undefined1 pad_cc [4];
+    undefined4 destroyAllocator1Slot [4];   /* -0x60 */
+    undefined4 poolAllocatorArg2Slot [4];   /* -0x50 */
+    uint builtInSlot;   /* -0x40 */
+    uint sameScopeSlot;   /* -0x3c */
+    /* alias stackTypeWord14Slot char* stock -0x11c */
+    /* alias stackTypeStructureSizeSlot char* stock -0x118 */
+    /* alias stackTypeWord1cSlot char* stock -0x114 */
+    /* alias stackTypeWord20Slot char* stock -0x110 */
+    /* alias stackTypeBitsSlot uint stock -0x10c */
+    /* alias stackTypeBWord20Slot uint stock -0x100 */
+    /* alias stackTypeBBitsSlot uint stock -0xfc */
+    /* alias pt3CopyTypeSlot uint stock -0xf0 */
+    /* alias pt3CopyQualifierSlot unsigned char* stock -0xec */
+    /* alias pt3CopySizeSlot uint stock -0xe8 */
+    /* alias pt3CopyArraySlot uint stock -0xe0 */
+    /* alias pt3CopyUserDefSlot unsigned char* stock -0xdc */
+    /* alias pt3CopyLineSlot uint stock -0xd8 */
+    /* alias pt4CopyTypeSlot uint stock -0xd0 */
+    /* alias pt4CopyQualifierSlot unsigned char* stock -0xcc */
+    /* alias pt4CopySizeSlot uint stock -0xc8 */
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
+  #define stackType (*((undefined ** *)((char *)&fr + 0)))
+  #define stackTypeArraySize (*((char * *)((char *)&fr + 4)))
+  #define stackTypeStructure (*((int *)((char *)&fr + 8)))
+  #define stackTypeFieldName (*((char * *)((char *)&fr + 12)))
+  #define stackTypeTypeNameOverlay (*((undefined ** *)((char *)&fr + 16)))
+  #define stackTypeBArraySize (*((char * *)((char *)&fr + 20)))
+  #define stackTypeWord14 (*((char * *)((char *)&fr + 20)))
+  #define stackTypeBStructure (*((char * *)((char *)&fr + 24)))
+  #define stackTypeStructureSize (*((char * *)((char *)&fr + 24)))
+  #define stackTypeBFieldName (*((char * *)((char *)&fr + 28)))
+  #define stackTypeWord1c (*((char * *)((char *)&fr + 28)))
+  #define stackTypeBTypeName (*((char * *)((char *)&fr + 32)))
+  #define stackTypeWord20 (*((char * *)((char *)&fr + 32)))
+  #define stackTypeBWord14 (*((unsigned int *)((char *)&fr + 36)))
+  #define stackTypeBits (*((unsigned int *)((char *)&fr + 36)))
+  #define stackTypeBStructureSize (*((unsigned int *)((char *)&fr + 40)))
+  #define stackTypeBWord1c (*((unsigned int *)((char *)&fr + 44)))
+  #define ptCopyType (*((unsigned int *)((char *)&fr + 48)))
+  #define stackTypeBWord20 (*((unsigned int *)((char *)&fr + 48)))
+  #define ptCopyQualifier (*((unsigned int *)((char *)&fr + 52)))
+  #define stackTypeBBits (*((unsigned int *)((char *)&fr + 52)))
+  #define ptCopySize (*((unsigned int *)((char *)&fr + 56)))
+  #define ptCopyMatrix (*((unsigned int *)((char *)&fr + 60)))
+  #define ptCopyArray (*((unsigned int *)((char *)&fr + 64)))
+  #define pt3CopyType (*((unsigned int *)((char *)&fr + 64)))
+  #define ptCopyUserDef (*((unsigned char * *)((char *)&fr + 68)))
+  #define pt3CopyQualifier (*((unsigned char * *)((char *)&fr + 68)))
+  #define ptCopyLine (*((unsigned int *)((char *)&fr + 72)))
+  #define pt3CopySize (*((unsigned int *)((char *)&fr + 72)))
+  #define pt3CopyMatrix (*((unsigned int *)((char *)&fr + 76)))
+  #define pt2CopyType (*((unsigned int *)((char *)&fr + 80)))
+  #define pt3CopyArray (*((unsigned int *)((char *)&fr + 80)))
+  #define pt2CopyQualifier (*((unsigned char * *)((char *)&fr + 84)))
+  #define pt3CopyUserDef (*((unsigned char * *)((char *)&fr + 84)))
+  #define pt2CopySize (*((unsigned int *)((char *)&fr + 88)))
+  #define pt3CopyLine (*((unsigned int *)((char *)&fr + 88)))
+  #define pt2CopyMatrix (*((unsigned int *)((char *)&fr + 92)))
+  #define pt2CopyArray (*((unsigned int *)((char *)&fr + 96)))
+  #define pt4CopyType (*((unsigned int *)((char *)&fr + 96)))
+  #define pt2CopyUserDef (*((unsigned char * *)((char *)&fr + 100)))
+  #define pt4CopyQualifier (*((unsigned char * *)((char *)&fr + 100)))
+  #define pt2CopyLine (*((unsigned int *)((char *)&fr + 104)))
+  #define pt4CopySize (*((unsigned int *)((char *)&fr + 104)))
+  #define pt4CopyMatrix (*((unsigned int *)((char *)&fr + 108)))
+  #define pt4CopyArray (*((unsigned int *)((char *)&fr + 112)))
+  #define pt4CopyUserDef (*((unsigned char * *)((char *)&fr + 116)))
+  #define pt4CopyLine (*((unsigned int *)((char *)&fr + 120)))
+  #define destroyAllocator2 ((unsigned int *)((char *)&fr + 128))
+  #define destroyAllocator3 ((undefined ** *)((char *)&fr + 144))
+  #define levelFindResult ((int *)((char *)&fr + 160))
+  #define poolAllocatorArg1 ((unsigned int *)((char *)&fr + 176))
+  #define nameCopy (*((unsigned int *)((char *)&fr + 192)))
+  #define nameCopyChars (*((int *)((char *)&fr + 196)))
+  #define variableForInsert (*((int * *)((char *)&fr + 200)))
+  #define destroyAllocator1 ((unsigned int *)((char *)&fr + 208))
+  #define poolAllocatorArg2 ((unsigned int *)((char *)&fr + 224))
+  #define builtIn (*((unsigned int *)((char *)&fr + 240)))
+  #define sameScope (*((unsigned int *)((char *)&fr + 244)))
   
   (*(uint *)((unsigned char *)ghidra_home + 12)) = publicType;
   (*(uint *)((unsigned char *)ghidra_home + 16)) = intermTyped;
@@ -793,6 +877,64 @@ storeIdentifierChars:
   }
   return 1;
 }
+#undef stackType
+#undef stackTypeArraySize
+#undef stackTypeStructure
+#undef stackTypeFieldName
+#undef stackTypeTypeNameOverlay
+#undef stackTypeBArraySize
+#undef stackTypeWord14
+#undef stackTypeBStructure
+#undef stackTypeStructureSize
+#undef stackTypeBFieldName
+#undef stackTypeWord1c
+#undef stackTypeBTypeName
+#undef stackTypeWord20
+#undef stackTypeBWord14
+#undef stackTypeBits
+#undef stackTypeBStructureSize
+#undef stackTypeBWord1c
+#undef ptCopyType
+#undef stackTypeBWord20
+#undef ptCopyQualifier
+#undef stackTypeBBits
+#undef ptCopySize
+#undef ptCopyMatrix
+#undef ptCopyArray
+#undef pt3CopyType
+#undef ptCopyUserDef
+#undef pt3CopyQualifier
+#undef ptCopyLine
+#undef pt3CopySize
+#undef pt3CopyMatrix
+#undef pt2CopyType
+#undef pt3CopyArray
+#undef pt2CopyQualifier
+#undef pt3CopyUserDef
+#undef pt2CopySize
+#undef pt3CopyLine
+#undef pt2CopyMatrix
+#undef pt2CopyArray
+#undef pt4CopyType
+#undef pt2CopyUserDef
+#undef pt4CopyQualifier
+#undef pt2CopyLine
+#undef pt4CopySize
+#undef pt4CopyMatrix
+#undef pt4CopyArray
+#undef pt4CopyUserDef
+#undef pt4CopyLine
+#undef destroyAllocator2
+#undef destroyAllocator3
+#undef levelFindResult
+#undef poolAllocatorArg1
+#undef nameCopy
+#undef nameCopyChars
+#undef variableForInsert
+#undef destroyAllocator1
+#undef poolAllocatorArg2
+#undef builtIn
+#undef sameScope
 
 /* TParseContext__arraySetMaxSize @ 0x97b9cb78 (600 bytes) */
 int TParseContext__arraySetMaxSize(this, intermSymbol, type, maxSize, updateFlag, line)
@@ -1002,35 +1144,72 @@ int TParseContext__nonInitErrorCheck(this, sourceLoc, text, publicType)
   char *structTypeNameChars;
   undefined4 symbolTableLevel;
   undefined8 structSizeResult;
-  undefined **stackType;
-  int stackTypeArraySize;
-  int stackTypeStructure;
-  int stackTypeFieldName;
-  void *stackTypeTypeName;
-  int stackTypeWord14;
-  int stackTypeStructureSize;
-  int stackTypeWord1c;
-  int stackTypeWord20;
-  uint stackTypeBits;
-  uint ptCopy1Type;
-  int ptCopy1Qualifier;
-  uint ptCopy1Size;
-  uint ptCopy1Matrix;
-  uint ptCopy1Array;
-  int *ptCopy1UserDef;
-  unsigned char * ptCopy1Line;
-  uint ptCopy2Type;
-  int ptCopy2Qualifier;
-  uint ptCopy2Size;
-  uint ptCopy2Matrix;
-  uint ptCopy2Array;
-  int *ptCopy2UserDef;
-  unsigned char * ptCopy2Line;
-  undefined4 allocatorArg [4];
-  undefined4 nameCopy;
-  int nameCopyChars;
-  int *mapEntryVariable;
-  undefined4 destroyAllocatorArg [5];
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 208; base -208); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    undefined **stackTypeSlot;   /* -0xd0 */
+    int stackTypeArraySizeSlot;   /* -0xcc */
+    int stackTypeStructureSlot;   /* -0xc8 */
+    int stackTypeFieldNameSlot;   /* -0xc4 */
+    void *stackTypeTypeNameSlot;   /* -0xc0 */
+    int stackTypeWord14Slot;   /* -0xbc */
+    int stackTypeStructureSizeSlot;   /* -0xb8 */
+    int stackTypeWord1cSlot;   /* -0xb4 */
+    int stackTypeWord20Slot;   /* -0xb0 */
+    uint stackTypeBitsSlot;   /* -0xac */
+    undefined1 pad_28 [8];
+    uint ptCopy1TypeSlot;   /* -0xa0 */
+    int ptCopy1QualifierSlot;   /* -0x9c */
+    uint ptCopy1SizeSlot;   /* -0x98 */
+    uint ptCopy1MatrixSlot;   /* -0x94 */
+    uint ptCopy1ArraySlot;   /* -0x90 */
+    int *ptCopy1UserDefSlot;   /* -0x8c */
+    unsigned char *ptCopy1LineSlot;   /* -0x88 */
+    undefined1 pad_4c [4];
+    uint ptCopy2TypeSlot;   /* -0x80 */
+    int ptCopy2QualifierSlot;   /* -0x7c */
+    uint ptCopy2SizeSlot;   /* -0x78 */
+    uint ptCopy2MatrixSlot;   /* -0x74 */
+    uint ptCopy2ArraySlot;   /* -0x70 */
+    int *ptCopy2UserDefSlot;   /* -0x6c */
+    unsigned char *ptCopy2LineSlot;   /* -0x68 */
+    undefined1 pad_6c [4];
+    undefined4 allocatorArgSlot [4];   /* -0x60 */
+    undefined4 nameCopySlot;   /* -0x50 */
+    int nameCopyCharsSlot;   /* -0x4c */
+    int *mapEntryVariableSlot;   /* -0x48 */
+    undefined1 pad_8c [4];
+    undefined4 destroyAllocatorArgSlot [5];   /* -0x40 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
+  #define stackType (*((undefined ** *)((char *)&fr + 0)))
+  #define stackTypeArraySize (*((int *)((char *)&fr + 4)))
+  #define stackTypeStructure (*((int *)((char *)&fr + 8)))
+  #define stackTypeFieldName (*((int *)((char *)&fr + 12)))
+  #define stackTypeTypeName (*((void * *)((char *)&fr + 16)))
+  #define stackTypeWord14 (*((int *)((char *)&fr + 20)))
+  #define stackTypeStructureSize (*((int *)((char *)&fr + 24)))
+  #define stackTypeWord1c (*((int *)((char *)&fr + 28)))
+  #define stackTypeWord20 (*((int *)((char *)&fr + 32)))
+  #define stackTypeBits (*((unsigned int *)((char *)&fr + 36)))
+  #define ptCopy1Type (*((unsigned int *)((char *)&fr + 48)))
+  #define ptCopy1Qualifier (*((int *)((char *)&fr + 52)))
+  #define ptCopy1Size (*((unsigned int *)((char *)&fr + 56)))
+  #define ptCopy1Matrix (*((unsigned int *)((char *)&fr + 60)))
+  #define ptCopy1Array (*((unsigned int *)((char *)&fr + 64)))
+  #define ptCopy1UserDef (*((int * *)((char *)&fr + 68)))
+  #define ptCopy1Line (*((unsigned char * *)((char *)&fr + 72)))
+  #define ptCopy2Type (*((unsigned int *)((char *)&fr + 80)))
+  #define ptCopy2Qualifier (*((int *)((char *)&fr + 84)))
+  #define ptCopy2Size (*((unsigned int *)((char *)&fr + 88)))
+  #define ptCopy2Matrix (*((unsigned int *)((char *)&fr + 92)))
+  #define ptCopy2Array (*((unsigned int *)((char *)&fr + 96)))
+  #define ptCopy2UserDef (*((int * *)((char *)&fr + 100)))
+  #define ptCopy2Line (*((unsigned char * *)((char *)&fr + 104)))
+  #define allocatorArg ((unsigned int *)((char *)&fr + 112))
+  #define nameCopy (*((unsigned int *)((char *)&fr + 128)))
+  #define nameCopyChars (*((int *)((char *)&fr + 132)))
+  #define mapEntryVariable (*((int * *)((char *)&fr + 136)))
+  #define destroyAllocatorArg ((unsigned int *)((char *)&fr + 144))
   
   reservedErrorCheckResult = TParseContext__reservedErrorCheck(this,sourceLoc,text);
   if (reservedErrorCheckResult != 0) {
@@ -1161,6 +1340,35 @@ int TParseContext__nonInitErrorCheck(this, sourceLoc, text, publicType)
   }
   return true;
 }
+#undef stackType
+#undef stackTypeArraySize
+#undef stackTypeStructure
+#undef stackTypeFieldName
+#undef stackTypeTypeName
+#undef stackTypeWord14
+#undef stackTypeStructureSize
+#undef stackTypeWord1c
+#undef stackTypeWord20
+#undef stackTypeBits
+#undef ptCopy1Type
+#undef ptCopy1Qualifier
+#undef ptCopy1Size
+#undef ptCopy1Matrix
+#undef ptCopy1Array
+#undef ptCopy1UserDef
+#undef ptCopy1Line
+#undef ptCopy2Type
+#undef ptCopy2Qualifier
+#undef ptCopy2Size
+#undef ptCopy2Matrix
+#undef ptCopy2Array
+#undef ptCopy2UserDef
+#undef ptCopy2Line
+#undef allocatorArg
+#undef nameCopy
+#undef nameCopyChars
+#undef mapEntryVariable
+#undef destroyAllocatorArg
 
 /* TParseContext__paramErrorCheck @ 0x97b9d3d8 (216 bytes) */
 int TParseContext__paramErrorCheck(this, sourceLoc, qualifier1, qualifier2, type)

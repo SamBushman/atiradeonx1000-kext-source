@@ -2013,7 +2013,7 @@ int _PPParserParseParamBinding(parser, isBraceList, bindingCountOut)
   int part2;
   undefined4 *constantValues;
   int loopIndex;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 384), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 384; base -384); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     char partTextSlot [256];   /* -0x180 */
     undefined4 bindingWordSlot;   /* -0x80 */
@@ -2036,288 +2036,306 @@ int _PPParserParseParamBinding(parser, isBraceList, bindingCountOut)
     uint arrayEndSlot [4];   /* -0x3c */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define partText ((char *)((char *)&fr + 0))
+  #define bindingWord (*((unsigned int *)((char *)&fr + 256)))
+  #define bindingOrdinalWord (*((unsigned int *)((char *)&fr + 260)))
+  #define bindingExtra0 (*((unsigned int *)((char *)&fr + 264)))
+  #define bindingExtra1 (*((unsigned int *)((char *)&fr + 268)))
+  #define arrayFirstOrdinal (*((unsigned int *)((char *)&fr + 272)))
+  #define arrayLastOrdinalLo (*((unsigned short *)((char *)&fr + 276)))
+  #define arrayLastOrdinalHi (*((short *)((char *)&fr + 278)))
+  #define constX (*((unsigned int *)((char *)&fr + 288)))
+  #define constY (*((unsigned int *)((char *)&fr + 292)))
+  #define constZ (*((unsigned int *)((char *)&fr + 296)))
+  #define constW (*((unsigned int *)((char *)&fr + 300)))
+  #define scalarX (*((unsigned int *)((char *)&fr + 304)))
+  #define scalarY (*((unsigned int *)((char *)&fr + 308)))
+  #define scalarZ (*((unsigned int *)((char *)&fr + 312)))
+  #define scalarW (*((unsigned int *)((char *)&fr + 316)))
+  #define arrayStart (*((unsigned int *)((char *)&fr + 320)))
+  #define arrayEnd ((unsigned int *)((char *)&fr + 324))
   
   singleBinding = isBraceList == 0;
   profile = *(uint *)(parser + 0x48c);
   loopIndex = 0;
   if (!singleBinding) {
-    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
     if (part == 0) {
       return 0x2d;
     }
-    if (((char *)((char *)&fr + 0))[0] != '{') {
+    if (partText[0] != '{') {
       return 10;
     }
   }
   isFragmentProgram = ((profile ^ 2) >> 1 & 1) == 0;
-  (*((unsigned short *)((char *)&fr + 276))) = 0;
-  (*((unsigned int *)((char *)&fr + 272))) = (uint)*(ushort *)(parser + 0x22);
+  arrayLastOrdinalLo = 0;
+  arrayFirstOrdinal = (uint)*(ushort *)(parser + 0x22);
   do {
-    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),1);
+    part = ((int (*)())_PPParserGetPart)(parser,partText,1);
     if (part == 0) {
       return 0x2d;
     }
-    (*((unsigned int *)((char *)&fr + 268))) = 0;
-    (*((unsigned int *)((char *)&fr + 260))) = (uint)*(ushort *)(parser + 0x22);
-    (*((unsigned int *)((char *)&fr + 256))) = 0;
-    (*((unsigned int *)((char *)&fr + 264))) = 0;
-    compareResult = _memcmp(((char *)((char *)&fr + 0)),"program",8);
+    bindingExtra1 = 0;
+    bindingOrdinalWord = (uint)*(ushort *)(parser + 0x22);
+    bindingWord = 0;
+    bindingExtra0 = 0;
+    compareResult = _memcmp(partText,"program",8);
     if (compareResult == 0) {
-      part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
       if (part == 0) {
         return 0x2d;
       }
-      if (((char *)((char *)&fr + 0))[0] != '.') {
+      if (partText[0] != '.') {
         return 10;
       }
       if (part != 1) {
         return 10;
       }
-      part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
       if (part == 0) {
         return 0x2d;
       }
-      compareResult = _memcmp(((char *)((char *)&fr + 0)),"env",4);
+      compareResult = _memcmp(partText,"env",4);
       if (compareResult == 0) {
-        (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff | 0x20000;
+        bindingWord = bindingWord & 0xffe0ffff | 0x20000;
         if (singleBinding) {
-          arrayStatus = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
-          ((unsigned int *)((char *)&fr + 324))[0] = (*((unsigned int *)((char *)&fr + 320)));
+          arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+          arrayEnd[0] = arrayStart;
         }
         else {
-          arrayStatus = _PPParserParseRangeArray(parser,((unsigned int *)((char *)&fr + 320)),((unsigned int *)((char *)&fr + 324)));
+          arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
         }
         if (arrayStatus != 0) {
           return arrayStatus;
         }
-        rangeIndex = (*((unsigned int *)((char *)&fr + 320)));
+        rangeIndex = arrayStart;
         while( true ) {
           if (*(uint *)(parser + 0x450) <= rangeIndex) {
             return 0x2e;
           }
-          (*((unsigned int *)((char *)&fr + 256))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(short)rangeIndex);
-          ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),((unsigned int *)((char *)&fr + 256)));
-          if (rangeIndex == ((unsigned int *)((char *)&fr + 324))[0]) break;
+          bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)rangeIndex);
+          ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
+          if (rangeIndex == arrayEnd[0]) break;
           loopIndex = loopIndex + 1;
           rangeIndex = rangeIndex + 1;
           nextOrdinal = *(int *)(parser + 0x20) + 1;
-          (*((unsigned int *)((char *)&fr + 260))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 260))) + 0)),(short)nextOrdinal);
+          bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
           *(int *)(parser + 0x20) = nextOrdinal;
         }
       }
       else {
-        compareResult = _memcmp(((char *)((char *)&fr + 0)),"local",6);
+        compareResult = _memcmp(partText,"local",6);
         if (compareResult == 0) {
-          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff | 0x10000;
+          bindingWord = bindingWord & 0xffe0ffff | 0x10000;
           if (singleBinding) {
-            arrayStatus = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
-            ((unsigned int *)((char *)&fr + 324))[0] = (*((unsigned int *)((char *)&fr + 320)));
+            arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+            arrayEnd[0] = arrayStart;
           }
           else {
-            arrayStatus = _PPParserParseRangeArray(parser,((unsigned int *)((char *)&fr + 320)),((unsigned int *)((char *)&fr + 324)));
+            arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
           }
           if (arrayStatus != 0) {
             return arrayStatus;
           }
-          rangeIndex = (*((unsigned int *)((char *)&fr + 320)));
+          rangeIndex = arrayStart;
           while( true ) {
             if (*(uint *)(parser + 0x454) <= rangeIndex) {
               return 0x2f;
             }
-            (*((unsigned int *)((char *)&fr + 256))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(short)rangeIndex);
-            ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),((unsigned int *)((char *)&fr + 256)));
-            if (rangeIndex == ((unsigned int *)((char *)&fr + 324))[0]) break;
+            bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)rangeIndex);
+            ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
+            if (rangeIndex == arrayEnd[0]) break;
             loopIndex = loopIndex + 1;
             rangeIndex = rangeIndex + 1;
             nextOrdinal = *(int *)(parser + 0x20) + 1;
-            (*((unsigned int *)((char *)&fr + 260))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 260))) + 0)),(short)nextOrdinal);
+            bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
             *(int *)(parser + 0x20) = nextOrdinal;
           }
         }
       }
     }
     else {
-      compareResult = _memcmp(((char *)((char *)&fr + 0)),"state",6);
+      compareResult = _memcmp(partText,"state",6);
       if (compareResult == 0) {
-        part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
         if (part == 0) {
           return 0x2d;
         }
-        if (((char *)((char *)&fr + 0))[0] != '.') {
+        if (partText[0] != '.') {
           return 10;
         }
         if (part != 1) {
           return 10;
         }
-        part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
         if (part == 0) {
           return 0x2d;
         }
-        compareResult = _memcmp(((char *)((char *)&fr + 0)),"material",9);
+        compareResult = _memcmp(partText,"material",9);
         if (compareResult == 0) {
-          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0fffe | 0x50000;
-          part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+          bindingWord = bindingWord & 0xffe0fffe | 0x50000;
+          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
           if (part == 0) {
             return 0x2d;
           }
-          if (((char *)((char *)&fr + 0))[0] != '.') {
+          if (partText[0] != '.') {
             return 10;
           }
           if (part != 1) {
             return 10;
           }
-          part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
           if (part == 0) {
             return 0x2d;
           }
-          compareResult = _memcmp(((char *)((char *)&fr + 0)),"front",6);
+          compareResult = _memcmp(partText,"front",6);
           if (compareResult == 0) {
 loopSetPart:
-            part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
             if (part == 0) {
               return 0x2d;
             }
-            if ((((char *)((char *)&fr + 0))[0] != '.') || (part != 1)) {
+            if ((partText[0] != '.') || (part != 1)) {
               return 10;
             }
-            part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
             if (part == 0) {
               return 0x2d;
             }
           }
           else {
-            compareResult = _memcmp(((char *)((char *)&fr + 0)),"back",5);
+            compareResult = _memcmp(partText,"back",5);
             if (compareResult == 0) {
-              (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) | 1;
+              bindingWord = bindingWord | 1;
               goto loopSetPart;
             }
           }
-          compareResult = _memcmp(((char *)((char *)&fr + 0)),"ambient",8);
+          compareResult = _memcmp(partText,"ambient",8);
           if (compareResult == 0) {
-            (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffffff1;
+            bindingWord = bindingWord & 0xfffffff1;
           }
           else {
-            compareResult = _memcmp(((char *)((char *)&fr + 0)),"diffuse",8);
+            compareResult = _memcmp(partText,"diffuse",8);
             if (compareResult == 0) {
               materialProperty = 1;
 loopSetBindingWord:
-              (*((unsigned int *)((char *)&fr + 256))) = materialProperty << 1 | (*((unsigned int *)((char *)&fr + 256))) & 0xfffffff1;
+              bindingWord = materialProperty << 1 | bindingWord & 0xfffffff1;
             }
             else {
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"specular",9);
+              compareResult = _memcmp(partText,"specular",9);
               if (compareResult == 0) {
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffffff1 | 4;
+                bindingWord = bindingWord & 0xfffffff1 | 4;
               }
               else {
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"emission",9);
+                compareResult = _memcmp(partText,"emission",9);
                 if (compareResult != 0) {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"shininess",10);
+                  compareResult = _memcmp(partText,"shininess",10);
                   if (compareResult != 0) {
                     return 10;
                   }
                   materialProperty = 4;
                   goto loopSetBindingWord;
                 }
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffffff1 | 6;
+                bindingWord = bindingWord & 0xfffffff1 | 6;
               }
             }
           }
         }
         else {
-          compareResult = _memcmp(((char *)((char *)&fr + 0)),"normalscale",0xc);
+          compareResult = _memcmp(partText,"normalscale",0xc);
           if (compareResult == 0) {
             ppStream = *(undefined4 *)(parser + 0x1c);
             stateClass = 0x12;
 loopSetBindingWord2:
-            (*((unsigned int *)((char *)&fr + 256))) = stateClass << 0x10 | (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff;
+            bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
             goto callPPStreamAddParamBinding;
           }
-          compareResult = _memcmp(((char *)((char *)&fr + 0)),"light",6);
+          compareResult = _memcmp(partText,"light",6);
           if (compareResult == 0) {
-            (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff | 0x30000;
-            arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+            bindingWord = bindingWord & 0xffe0ffff | 0x30000;
+            arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
             if (arrayResult != 0) {
               return arrayResult;
             }
-            if (*(uint *)(parser + 0x484) <= (*((unsigned int *)((char *)&fr + 320)))) {
+            if (*(uint *)(parser + 0x484) <= arrayStart) {
               return 0x3c;
             }
-            (*((unsigned int *)((char *)&fr + 256))) = CONCAT31((*(unsigned int *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(undefined1)(*((unsigned int *)((char *)&fr + 320))));
-            part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+            bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
+            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
             if (part == 0) {
               return 0x2d;
             }
-            if (((char *)((char *)&fr + 0))[0] != '.') {
+            if (partText[0] != '.') {
               return 10;
             }
             if (part != 1) {
               return 10;
             }
-            part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
             if (part == 0) {
               return 0x2d;
             }
-            compareResult = _memcmp(((char *)((char *)&fr + 0)),"ambient",8);
+            compareResult = _memcmp(partText,"ambient",8);
             if (compareResult == 0) {
-              (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff;
+              bindingWord = bindingWord & 0xfffff0ff;
             }
             else {
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"diffuse",8);
+              compareResult = _memcmp(partText,"diffuse",8);
               if (compareResult == 0) {
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff | 0x100;
+                bindingWord = bindingWord & 0xfffff0ff | 0x100;
               }
               else {
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"specular",9);
+                compareResult = _memcmp(partText,"specular",9);
                 if (compareResult == 0) {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff | 0x200;
+                  bindingWord = bindingWord & 0xfffff0ff | 0x200;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"position",9);
+                  compareResult = _memcmp(partText,"position",9);
                   if (compareResult == 0) {
-                    (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff | 0x300;
+                    bindingWord = bindingWord & 0xfffff0ff | 0x300;
                   }
                   else {
-                    compareResult = _memcmp(((char *)((char *)&fr + 0)),"attenuation",0xc);
+                    compareResult = _memcmp(partText,"attenuation",0xc);
                     if (compareResult == 0) {
-                      (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff | 0x500;
+                      bindingWord = bindingWord & 0xfffff0ff | 0x500;
                     }
                     else {
-                      compareResult = _memcmp(((char *)((char *)&fr + 0)),"spot",5);
+                      compareResult = _memcmp(partText,"spot",5);
                       if (compareResult == 0) {
-                        part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                         if (part == 0) {
                           return 0x2d;
                         }
-                        if (((char *)((char *)&fr + 0))[0] != '.') {
+                        if (partText[0] != '.') {
                           return 10;
                         }
                         if (part != 1) {
                           return 10;
                         }
-                        part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                         if (part == 0) {
                           return 0x2d;
                         }
-                        compareResult = _memcmp(((char *)((char *)&fr + 0)),"direction",10);
+                        compareResult = _memcmp(partText,"direction",10);
                         if (compareResult != 0) {
                           return 10;
                         }
                         lightProperty = 4;
                       }
                       else {
-                        compareResult = _memcmp(((char *)((char *)&fr + 0)),"half",5);
+                        compareResult = _memcmp(partText,"half",5);
                         if (compareResult == 0) {
                           lightProperty = 6;
                         }
                         else {
-                          compareResult = _memcmp(((char *)((char *)&fr + 0)),"spotcutoff",0xb);
+                          compareResult = _memcmp(partText,"spotcutoff",0xb);
                           if (compareResult != 0) {
                             return 10;
                           }
                           lightProperty = 7;
                         }
                       }
-                      (*((unsigned int *)((char *)&fr + 256))) = lightProperty << 8 | (*((unsigned int *)((char *)&fr + 256))) & 0xfffff0ff;
+                      bindingWord = lightProperty << 8 | bindingWord & 0xfffff0ff;
                     }
                   }
                 }
@@ -2325,271 +2343,271 @@ loopSetBindingWord2:
             }
           }
           else {
-            compareResult = _memcmp(((char *)((char *)&fr + 0)),"lightmodel",0xb);
+            compareResult = _memcmp(partText,"lightmodel",0xb);
             if (compareResult == 0) {
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (((char *)((char *)&fr + 0))[0] != '.') {
+              if (partText[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"ambient",8);
+              compareResult = _memcmp(partText,"ambient",8);
               if (compareResult != 0) {
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"front",6);
+                compareResult = _memcmp(partText,"front",6);
                 if (compareResult == 0) {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffffffe;
+                  bindingWord = bindingWord & 0xfffffffe;
 loopSetPart2:
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (((char *)((char *)&fr + 0))[0] != '.') {
+                  if (partText[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"back",5);
+                  compareResult = _memcmp(partText,"back",5);
                   if (compareResult == 0) {
-                    (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) | 1;
+                    bindingWord = bindingWord | 1;
                     goto loopSetPart2;
                   }
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"scenecolor",0xb);
+                compareResult = _memcmp(partText,"scenecolor",0xb);
                 if (compareResult != 0) {
                   return 10;
                 }
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0fff1 | 0x5000a;
+                bindingWord = bindingWord & 0xffe0fff1 | 0x5000a;
                 goto setPpStream;
               }
               stateClass = 6;
               goto setBindingWord;
             }
-            compareResult = _memcmp(((char *)((char *)&fr + 0)),"lightprod",10);
+            compareResult = _memcmp(partText,"lightprod",10);
             if (compareResult == 0) {
-              (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0feff | 0x40000;
-              arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+              bindingWord = bindingWord & 0xffe0feff | 0x40000;
+              arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
               if (arrayResult != 0) {
                 return arrayResult;
               }
-              (*((unsigned int *)((char *)&fr + 256))) = CONCAT31((*(unsigned int *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(undefined1)(*((unsigned int *)((char *)&fr + 320))));
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (((char *)((char *)&fr + 0))[0] != '.') {
+              if (partText[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"front",6);
+              compareResult = _memcmp(partText,"front",6);
               if (compareResult == 0) {
 loopSetPart3:
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (((char *)((char *)&fr + 0))[0] != '.') {
+                if (partText[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
               }
               else {
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"back",5);
+                compareResult = _memcmp(partText,"back",5);
                 if (compareResult == 0) {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) | 0x100;
+                  bindingWord = bindingWord | 0x100;
                   goto loopSetPart3;
                 }
               }
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"ambient",8);
+              compareResult = _memcmp(partText,"ambient",8);
               if (compareResult == 0) {
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff9ff;
+                bindingWord = bindingWord & 0xfffff9ff;
               }
               else {
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"diffuse",8);
+                compareResult = _memcmp(partText,"diffuse",8);
                 if (compareResult == 0) {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff9ff | 0x200;
+                  bindingWord = bindingWord & 0xfffff9ff | 0x200;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"specular",9);
+                  compareResult = _memcmp(partText,"specular",9);
                   if (compareResult != 0) {
                     return 10;
                   }
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff9ff | 0x400;
+                  bindingWord = bindingWord & 0xfffff9ff | 0x400;
                 }
               }
               goto setPpStream;
             }
             if (isFragmentProgram) {
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"texenv",7);
+              compareResult = _memcmp(partText,"texenv",7);
               if (compareResult != 0) goto setCompareResult;
-              (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffe0 | 0x90000;
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              bindingWord = bindingWord & 0xffe0ffe0 | 0x90000;
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (((char *)((char *)&fr + 0))[0] == '[') {
+              if (partText[0] == '[') {
                 ((int (*)())_PPParserReturnPart)(parser);
-                arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+                arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
                 if (arrayResult != 0) {
                   return arrayResult;
                 }
-                (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 320))) & 0x1f | (*((unsigned int *)((char *)&fr + 256))) & 0xffffffe0;
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                bindingWord = arrayStart & 0x1f | bindingWord & 0xffffffe0;
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
               }
-              if (((char *)((char *)&fr + 0))[0] != '.') {
+              if (partText[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"color",6);
+              compareResult = _memcmp(partText,"color",6);
 loopCheckCompareResult:
               if (compareResult != 0) {
                 return 10;
               }
             }
             else {
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"texgen",7);
+              compareResult = _memcmp(partText,"texgen",7);
               if (compareResult == 0) {
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (((char *)((char *)&fr + 0))[0] == '[') {
+                if (partText[0] == '[') {
                   ((int (*)())_PPParserReturnPart)(parser);
-                  arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
                   if (arrayResult != 0) {
                     return arrayResult;
                   }
-                  if (*(uint *)(parser + 0x470) <= (*((unsigned int *)((char *)&fr + 320)))) {
+                  if (*(uint *)(parser + 0x470) <= arrayStart) {
                     return 0x38;
                   }
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 320))) & 0x1f | (*((unsigned int *)((char *)&fr + 256))) & 0xffffffe0;
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  bindingWord = arrayStart & 0x1f | bindingWord & 0xffffffe0;
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
                 }
                 else {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffffe0;
+                  bindingWord = bindingWord & 0xffffffe0;
                 }
-                if (((char *)((char *)&fr + 0))[0] != '.') {
+                if (partText[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"eye",4);
+                compareResult = _memcmp(partText,"eye",4);
                 if (compareResult == 0) {
                   stateClass = 7;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"object",7);
+                  compareResult = _memcmp(partText,"object",7);
                   if (compareResult != 0) {
                     return 10;
                   }
                   stateClass = 8;
                 }
-                (*((unsigned int *)((char *)&fr + 256))) = stateClass << 0x10 | (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff;
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (((char *)((char *)&fr + 0))[0] != '.') {
+                if (partText[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"s",2);
+                compareResult = _memcmp(partText,"s",2);
                 if (compareResult == 0) {
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff1f;
+                  bindingWord = bindingWord & 0xffffff1f;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"t",2);
+                  compareResult = _memcmp(partText,"t",2);
                   if (compareResult == 0) {
-                    (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff1f | 0x20;
+                    bindingWord = bindingWord & 0xffffff1f | 0x20;
                   }
                   else {
-                    compareResult = _memcmp(((char *)((char *)&fr + 0)),"r",2);
+                    compareResult = _memcmp(partText,"r",2);
                     if (compareResult == 0) {
-                      (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff1f | 0x40;
+                      bindingWord = bindingWord & 0xffffff1f | 0x40;
                     }
                     else {
-                      compareResult = _memcmp(((char *)((char *)&fr + 0)),"q",2);
+                      compareResult = _memcmp(partText,"q",2);
                       if (compareResult != 0) {
                         return 0x11;
                       }
-                      (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff1f | 0x60;
+                      bindingWord = bindingWord & 0xffffff1f | 0x60;
                     }
                   }
                 }
                 goto setPpStream;
               }
 setCompareResult:
-              compareResult = _memcmp(((char *)((char *)&fr + 0)),"fog",4);
+              compareResult = _memcmp(partText,"fog",4);
               if (compareResult == 0) {
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (((char *)((char *)&fr + 0))[0] != '.') {
+                if (partText[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"color",6);
+                compareResult = _memcmp(partText,"color",6);
                 if (compareResult == 0) {
                   stateClass = 0xb;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"params",7);
+                  compareResult = _memcmp(partText,"params",7);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2598,149 +2616,149 @@ setCompareResult:
               }
               else {
                 if (isFragmentProgram) {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"depth",6);
+                  compareResult = _memcmp(partText,"depth",6);
                   if (compareResult != 0) {
 loopSetCompareResult:
-                    compareResult = _memcmp(((char *)((char *)&fr + 0)),"matrix",7);
+                    compareResult = _memcmp(partText,"matrix",7);
                     if (compareResult != 0) {
                       return 10;
                     }
-                    (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe03fff | 0x100000;
-                    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                    bindingWord = bindingWord & 0xffe03fff | 0x100000;
+                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                     if (part == 0) {
                       return 0x2d;
                     }
-                    if (((char *)((char *)&fr + 0))[0] != '.') {
+                    if (partText[0] != '.') {
                       return 10;
                     }
                     if (part != 1) {
                       return 10;
                     }
-                    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                     if (part == 0) {
                       return 0x2d;
                     }
-                    compareResult = _memcmp(((char *)((char *)&fr + 0)),"modelview",10);
+                    compareResult = _memcmp(partText,"modelview",10);
                     if (compareResult == 0) {
-                      (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff | 0x300;
-                      part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                      bindingWord = bindingWord & 0xfffff8ff | 0x300;
+                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                       if (part == 0) {
                         return 0x2d;
                       }
                       ((int (*)())_PPParserReturnPart)(parser);
-                      if (((char *)((char *)&fr + 0))[0] == '[') {
+                      if (partText[0] == '[') {
 loopSetArrayResult:
-                        arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+                        arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
                         if (arrayResult != 0) {
                           return arrayResult;
                         }
 loopSetBindingWord3:
-                        (*((unsigned int *)((char *)&fr + 256))) = CONCAT31((*(unsigned int *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(undefined1)(*((unsigned int *)((char *)&fr + 320))));
+                        bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
                       }
                       else {
-                        (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff00;
+                        bindingWord = bindingWord & 0xffffff00;
                       }
                     }
                     else {
-                      compareResult = _memcmp(((char *)((char *)&fr + 0)),"projection",0xb);
+                      compareResult = _memcmp(partText,"projection",0xb);
                       if (compareResult == 0) {
-                        (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff | 0x100;
+                        bindingWord = bindingWord & 0xfffff8ff | 0x100;
                       }
                       else {
-                        compareResult = _memcmp(((char *)((char *)&fr + 0)),"mvp",4);
+                        compareResult = _memcmp(partText,"mvp",4);
                         if (compareResult == 0) {
-                          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff;
+                          bindingWord = bindingWord & 0xfffff8ff;
                         }
                         else {
-                          compareResult = _memcmp(((char *)((char *)&fr + 0)),"color",6);
+                          compareResult = _memcmp(partText,"color",6);
                           if (compareResult == 0) {
-                            (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff | 0x200;
+                            bindingWord = bindingWord & 0xfffff8ff | 0x200;
                           }
                           else {
-                            compareResult = _memcmp(((char *)((char *)&fr + 0)),"texture",8);
+                            compareResult = _memcmp(partText,"texture",8);
                             if (compareResult != 0) {
-                              compareResult = _memcmp(((char *)((char *)&fr + 0)),"program",8);
+                              compareResult = _memcmp(partText,"program",8);
                               if (compareResult != 0) {
                                 return 10;
                               }
-                              (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff | 0x500;
-                              arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+                              bindingWord = bindingWord & 0xfffff8ff | 0x500;
+                              arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
                               if (arrayResult != 0) {
                                 return arrayResult;
                               }
-                              if (*(uint *)(parser + 0x458) <= (*((unsigned int *)((char *)&fr + 320)))) {
+                              if (*(uint *)(parser + 0x458) <= arrayStart) {
                                 return 0x30;
                               }
                               goto loopSetBindingWord3;
                             }
-                            (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xfffff8ff | 0x400;
-                            part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                            bindingWord = bindingWord & 0xfffff8ff | 0x400;
+                            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                             if (part == 0) {
                               return 0x2d;
                             }
                             ((int (*)())_PPParserReturnPart)(parser);
-                            if (((char *)((char *)&fr + 0))[0] == '[') goto loopSetArrayResult;
-                            (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffffff00;
+                            if (partText[0] == '[') goto loopSetArrayResult;
+                            bindingWord = bindingWord & 0xffffff00;
                           }
                         }
                       }
                     }
-                    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
-                    savedChar = ((char *)((char *)&fr + 0))[0];
+                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                    savedChar = partText[0];
                     if (part == 0) {
                       return 0x2d;
                     }
-                    ((char *)((char *)&fr + 0))[0] = savedChar;
-                    if ((((char *)((char *)&fr + 0))[0] == '.') && (part == 1)) {
-                      part2 = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                    partText[0] = savedChar;
+                    if ((partText[0] == '.') && (part == 1)) {
+                      part2 = ((int (*)())_PPParserGetPart)(parser,partText,0);
                       if (part2 == 0) {
                         return 0x2d;
                       }
-                      compareResult2 = _memcmp(((char *)((char *)&fr + 0)),"inverse",8);
+                      compareResult2 = _memcmp(partText,"inverse",8);
                       if (compareResult2 == 0) {
-                        (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffff3fff | 0x8000;
+                        bindingWord = bindingWord & 0xffff3fff | 0x8000;
                       }
                       else {
-                        compareResult2 = _memcmp(((char *)((char *)&fr + 0)),"transpose",10);
+                        compareResult2 = _memcmp(partText,"transpose",10);
                         if (compareResult2 == 0) {
-                          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffff3fff | 0x4000;
+                          bindingWord = bindingWord & 0xffff3fff | 0x4000;
                         }
                         else {
-                          compareResult2 = _memcmp(((char *)((char *)&fr + 0)),"invtrans",9);
+                          compareResult2 = _memcmp(partText,"invtrans",9);
                           if (compareResult2 != 0) {
                             ((int (*)())_PPParserReturnPart)(parser);
-                            ((char *)((char *)&fr + 0))[1] = 0;
-                            ((char *)((char *)&fr + 0))[0] = savedChar;
+                            partText[1] = 0;
+                            partText[0] = savedChar;
                             savedChar = '.';
                             goto setArrayStart;
                           }
-                          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffff3fff | 0xc000;
+                          bindingWord = bindingWord & 0xffff3fff | 0xc000;
                         }
                       }
-                      part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
-                      savedChar = ((char *)((char *)&fr + 0))[0];
+                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                      savedChar = partText[0];
                       if (part == 0) {
                         return 0x2d;
                       }
                     }
 setArrayStart:
-                    (*((unsigned int *)((char *)&fr + 320))) = 0;
-                    ((unsigned int *)((char *)&fr + 324))[0] = 3;
+                    arrayStart = 0;
+                    arrayEnd[0] = 3;
                     if ((savedChar == '.') && (part == 1)) {
-                      part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                       if (part == 0) {
                         return 0x2d;
                       }
-                      compareResult = _memcmp(((char *)((char *)&fr + 0)),"row",4);
+                      compareResult = _memcmp(partText,"row",4);
                       if (compareResult != 0) {
                         return 10;
                       }
                       if (singleBinding) {
-                        arrayStatus = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
-                        ((unsigned int *)((char *)&fr + 324))[0] = (*((unsigned int *)((char *)&fr + 320)));
+                        arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                        arrayEnd[0] = arrayStart;
                       }
                       else {
-                        arrayStatus = _PPParserParseRangeArray(parser,((unsigned int *)((char *)&fr + 320)),((unsigned int *)((char *)&fr + 324)));
+                        arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
                       }
                       if (arrayStatus != 0) {
                         return arrayStatus;
@@ -2752,68 +2770,68 @@ setArrayStart:
                       }
                       ((int (*)())_PPParserReturnPart)(parser);
                     }
-                    if (3 < (int)(*((unsigned int *)((char *)&fr + 320)))) {
+                    if (3 < (int)arrayStart) {
                       return 10;
                     }
-                    if (3 < (int)((unsigned int *)((char *)&fr + 324))[0]) {
+                    if (3 < (int)arrayEnd[0]) {
                       return 10;
                     }
-                    rangeIndex = (*((unsigned int *)((char *)&fr + 320)));
+                    rangeIndex = arrayStart;
                     while( true ) {
-                      (*((unsigned int *)((char *)&fr + 256))) = (rangeIndex & 3) << 0xc | (*((unsigned int *)((char *)&fr + 256))) & 0xffffcfff;
-                      ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),((unsigned int *)((char *)&fr + 256)));
-                      if (rangeIndex == ((unsigned int *)((char *)&fr + 324))[0]) break;
+                      bindingWord = (rangeIndex & 3) << 0xc | bindingWord & 0xffffcfff;
+                      ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
+                      if (rangeIndex == arrayEnd[0]) break;
                       loopIndex = loopIndex + 1;
                       rangeIndex = rangeIndex + 1;
                       nextOrdinal = *(int *)(parser + 0x20) + 1;
-                      (*((unsigned int *)((char *)&fr + 260))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 260))) + 0)),(short)nextOrdinal);
+                      bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
                       *(int *)(parser + 0x20) = nextOrdinal;
                     }
                     goto setLoopIndex;
                   }
-                  (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff | 0xf0000;
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  bindingWord = bindingWord & 0xffe0ffff | 0xf0000;
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (((char *)((char *)&fr + 0))[0] != '.') {
+                  if (partText[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"range",6);
+                  compareResult = _memcmp(partText,"range",6);
                   goto loopCheckCompareResult;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"clip",5);
+                compareResult = _memcmp(partText,"clip",5);
                 if (compareResult == 0) {
-                  arrayResult = ((int (*)())_PPParserParseArray)(parser,((unsigned int *)((char *)&fr + 320)));
+                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
                   if (arrayResult != 0) {
                     return arrayResult;
                   }
-                  if (*(uint *)(parser + 0x480) <= (*((unsigned int *)((char *)&fr + 320)))) {
+                  if (*(uint *)(parser + 0x480) <= arrayStart) {
                     return 0x3b;
                   }
-                  (*((unsigned int *)((char *)&fr + 256))) = CONCAT31((*(unsigned int *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(undefined1)(*((unsigned int *)((char *)&fr + 320))));
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (((char *)((char *)&fr + 0))[0] != '.') {
+                  if (partText[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"plane",6);
+                  compareResult = _memcmp(partText,"plane",6);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2821,28 +2839,28 @@ setArrayStart:
                   stateClass = 10;
                   goto loopSetBindingWord2;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"point",6);
+                compareResult = _memcmp(partText,"point",6);
                 if (compareResult != 0) goto loopSetCompareResult;
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (((char *)((char *)&fr + 0))[0] != '.') {
+                if (partText[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(((char *)((char *)&fr + 0)),"size",5);
+                compareResult = _memcmp(partText,"size",5);
                 if (compareResult == 0) {
                   stateClass = 0xd;
                 }
                 else {
-                  compareResult = _memcmp(((char *)((char *)&fr + 0)),"attenuation",0xc);
+                  compareResult = _memcmp(partText,"attenuation",0xc);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2850,7 +2868,7 @@ setArrayStart:
                 }
               }
 setBindingWord:
-              (*((unsigned int *)((char *)&fr + 256))) = stateClass << 0x10 | (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff;
+              bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
             }
           }
         }
@@ -2858,58 +2876,58 @@ setPpStream:
         ppStream = *(undefined4 *)(parser + 0x1c);
       }
       else {
-        if (((char *)((char *)&fr + 0))[0] == '{') {
-          (*((unsigned int *)((char *)&fr + 256))) = 0x110000;
-          (*((unsigned int *)((char *)&fr + 288))) = 0;
-          (*((unsigned int *)((char *)&fr + 300))) = 0x3f800000;
-          (*((unsigned int *)((char *)&fr + 296))) = 0;
-          (*((unsigned int *)((char *)&fr + 292))) = 0;
-          scalars = _PPParserGetScalars(parser,((unsigned int *)((char *)&fr + 288)),4);
+        if (partText[0] == '{') {
+          bindingWord = 0x110000;
+          constX = 0;
+          constW = 0x3f800000;
+          constZ = 0;
+          constY = 0;
+          scalars = _PPParserGetScalars(parser,&constX,4);
           if (scalars != 0) {
             return scalars;
           }
-          part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
           if (part == 0) {
             return 0x2d;
           }
-          if (((char *)((char *)&fr + 0))[0] != '}') {
+          if (partText[0] != '}') {
             return 10;
           }
           ppStream = *(undefined4 *)(parser + 0x1c);
-          constantValues = ((unsigned int *)((char *)&fr + 288));
+          constantValues = &constX;
         }
         else {
           ((int (*)())_PPParserReturnPart)(parser);
-          constantValues = ((unsigned int *)((char *)&fr + 304));
-          (*((unsigned int *)((char *)&fr + 256))) = (*((unsigned int *)((char *)&fr + 256))) & 0xffe0ffff | 0x110000;
+          constantValues = &scalarX;
+          bindingWord = bindingWord & 0xffe0ffff | 0x110000;
           scalars = _PPParserGetScalars(parser,constantValues,1);
           if (scalars != 0) {
             return 10;
           }
           ppStream = *(undefined4 *)(parser + 0x1c);
-          (*((unsigned int *)((char *)&fr + 316))) = (*((unsigned int *)((char *)&fr + 304)));
-          (*((unsigned int *)((char *)&fr + 308))) = (*((unsigned int *)((char *)&fr + 304)));
-          (*((unsigned int *)((char *)&fr + 312))) = (*((unsigned int *)((char *)&fr + 304)));
+          scalarW = scalarX;
+          scalarY = scalarX;
+          scalarZ = scalarX;
         }
         _PPStreamAddConstant(ppStream,constantValues);
         ppStream = *(undefined4 *)(parser + 0x1c);
-        (*((unsigned int *)((char *)&fr + 256))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 256))) + 0)),(short)*(int *)(parser + 0x2c));
+        bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)*(int *)(parser + 0x2c));
         *(int *)(parser + 0x2c) = *(int *)(parser + 0x2c) + 1;
       }
 callPPStreamAddParamBinding:
-      ((int (*)())_PPStreamAddParamBinding)(ppStream,((unsigned int *)((char *)&fr + 256)));
+      ((int (*)())_PPStreamAddParamBinding)(ppStream,&bindingWord);
     }
 setLoopIndex:
     loopIndex = loopIndex + 1;
     *(int *)(parser + 0x20) = *(int *)(parser + 0x20) + 1;
     if (singleBinding) goto checkBindingCountOut;
-    part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
     if (part == 0) {
       return 0x2d;
     }
-  } while (((char *)((char *)&fr + 0))[0] == ',');
+  } while (partText[0] == ',');
   resultCode = 10;
-  if (((char *)((char *)&fr + 0))[0] == '}') {
+  if (partText[0] == '}') {
 checkBindingCountOut:
     if (*bindingCountOut == 0) {
       *bindingCountOut = loopIndex;
@@ -2920,9 +2938,9 @@ checkBindingCountOut:
     bindingCount = *(uint *)(parser + 0x20);
     resultCode = 0x34;
     if (bindingCount <= *(uint *)(parser + 0x464)) {
-      (*(unsigned int *)((char *)&fr + 276)) = CONCAT22((*((unsigned short *)((char *)&fr + 276))),*(short *)(parser + 0x22) + -1);
+      (*(unsigned int *)((char *)&fr + 276)) = CONCAT22(arrayLastOrdinalLo,*(short *)(parser + 0x22) + -1);
       if (1 < loopIndex) {
-        _PPStreamAddParamBindingArray(*(undefined4 *)(parser + 0x1c),((unsigned int *)((char *)&fr + 272)));
+        _PPStreamAddParamBindingArray(*(undefined4 *)(parser + 0x1c),&arrayFirstOrdinal);
         bindingCount = *(uint *)(parser + 0x20);
       }
       resultCode = 0x34;
@@ -2933,6 +2951,24 @@ checkBindingCountOut:
   }
   return resultCode;
 }
+#undef partText
+#undef bindingWord
+#undef bindingOrdinalWord
+#undef bindingExtra0
+#undef bindingExtra1
+#undef arrayFirstOrdinal
+#undef arrayLastOrdinalLo
+#undef arrayLastOrdinalHi
+#undef constX
+#undef constY
+#undef constZ
+#undef constW
+#undef scalarX
+#undef scalarY
+#undef scalarZ
+#undef scalarW
+#undef arrayStart
+#undef arrayEnd
 
 /* _PPParserScopeFindMacro @ 0x97b802b8 (100 bytes) */
 int _PPParserScopeFindMacro(scope, name)
@@ -3659,7 +3695,7 @@ int _PPParserParseOperation(parser, opcode, precision, updateCC, saturate, ccReg
   uint sourceCount;
   undefined4 *sourceCursor;
   uint loopIndex;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 656), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 656; base -656); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     char partBufSlot [256];   /* -0x290 */
     undefined1 branchLabelTextSlot [256];   /* -0x190 */
@@ -3682,30 +3718,48 @@ int _PPParserParseOperation(parser, opcode, precision, updateCC, saturate, ccReg
     int sourceSwizzleInfoSlot [6];   /* -0x4c */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define partBuf ((char *)((char *)&fr + 0))
+  #define branchLabelText ((unsigned char *)((char *)&fr + 256))
+  #define opHeader (*((unsigned int *)((char *)&fr + 512)))
+  #define opFlags (*((unsigned int *)((char *)&fr + 516)))
+  #define opDest0 (*((unsigned int *)((char *)&fr + 520)))
+  #define opDest1 (*((unsigned int *)((char *)&fr + 524)))
+  #define opSrc0A (*((unsigned int *)((char *)&fr + 528)))
+  #define opSrc0B (*((unsigned int *)((char *)&fr + 532)))
+  #define opSrc1A (*((unsigned int *)((char *)&fr + 536)))
+  #define opSrc1B (*((unsigned int *)((char *)&fr + 540)))
+  #define opSrc2A (*((unsigned int *)((char *)&fr + 544)))
+  #define opSrc2B (*((unsigned int *)((char *)&fr + 548)))
+  #define opAuxA (*((unsigned int *)((char *)&fr + 552)))
+  #define opAuxB (*((unsigned int *)((char *)&fr + 556)))
+  #define opLine (*((int *)((char *)&fr + 560)))
+  #define opWord13 (*((unsigned int *)((char *)&fr + 564)))
+  #define branchTarget (*((unsigned int *)((char *)&fr + 576)))
+  #define sourceSwizzleInfo ((int *)((char *)&fr + 580))
   
-  (*((int *)((char *)&fr + 560))) = *(int *)(parser + 0x18);
+  opLine = *(int *)(parser + 0x18);
   status = 0;
-  (*((unsigned int *)((char *)&fr + 576))) = 0;
+  branchTarget = 0;
   sourceCount = 0;
   requireScalarSwizzle = false;
-  (*((unsigned int *)((char *)&fr + 520))) = 0;
+  opDest0 = 0;
   hasDestination = true;
-  (*((unsigned int *)((char *)&fr + 524))) = 0;
+  opDest1 = 0;
   addressDestination = false;
-  (*((unsigned int *)((char *)&fr + 528))) = 0;
-  (*((unsigned int *)((char *)&fr + 532))) = 0;
-  (*((unsigned int *)((char *)&fr + 536))) = 0;
-  (*((unsigned int *)((char *)&fr + 540))) = 0;
-  (*((unsigned int *)((char *)&fr + 544))) = 0;
-  (*((unsigned int *)((char *)&fr + 548))) = 0;
-  (*((unsigned int *)((char *)&fr + 552))) = 0;
-  (*((unsigned int *)((char *)&fr + 556))) = 0;
-  (*((unsigned int *)((char *)&fr + 564))) = 0;
+  opSrc0A = 0;
+  opSrc0B = 0;
+  opSrc1A = 0;
+  opSrc1B = 0;
+  opSrc2A = 0;
+  opSrc2B = 0;
+  opAuxA = 0;
+  opAuxB = 0;
+  opWord13 = 0;
   if ((*(byte *)(parser + 0x441) & 1) == 0) {
-    (*((int *)((char *)&fr + 560))) = (*((int *)((char *)&fr + 560))) + *(int *)(parser + 0x10);
+    opLine = opLine + *(int *)(parser + 0x10);
   }
-  (*((unsigned int *)((char *)&fr + 512))) = (opcode & 0xff) << 0x12;
-  (*((unsigned int *)((char *)&fr + 516))) = (precision & 3) << 0x12 |
+  opHeader = (opcode & 0xff) << 0x12;
+  opFlags = (precision & 3) << 0x12 |
              (saturate & 1) << 0x14 | (ccRegister & 1) << 0x15 | (updateCC & 1) << 0x16;
   switch(opcode) {
   case 0:
@@ -3790,14 +3844,14 @@ setRequireScalarSwizzle:
     break;
   case 0x4b:
   case 0x4c:
-    ppParserParseBranchLabelResult = _PPParserParseBranchLabel(parser,((unsigned char *)((char *)&fr + 256)),((unsigned int *)((char *)&fr + 576)));
+    ppParserParseBranchLabelResult = _PPParserParseBranchLabel(parser,branchLabelText,&branchTarget);
     if (ppParserParseBranchLabelResult != 0) {
       return ppParserParseBranchLabelResult;
     }
   case 0x4d:
   case 0x54:
   case 0x55:
-    status = _PPParserParseBranchCondition(parser,((unsigned int *)((char *)&fr + 520)),opcode);
+    status = _PPParserParseBranchCondition(parser,&opDest0,opcode);
     goto setHasDestination;
   case 0x4f:
     sourceCount = 1;
@@ -3826,10 +3880,10 @@ setHasDestination2:
   }
   if (hasDestination) {
     if (addressDestination) {
-      status = _PPParserParseAddressDestination(parser,((unsigned int *)((char *)&fr + 520)));
+      status = _PPParserParseAddressDestination(parser,&opDest0);
     }
     else {
-      status = ((int (*)())_PPParserParseDestination)(parser,((unsigned int *)((char *)&fr + 520)),opcode);
+      status = ((int (*)())_PPParserParseDestination)(parser,&opDest0,opcode);
     }
     if (status != 0) {
       return status;
@@ -3837,41 +3891,41 @@ setHasDestination2:
   }
   loopIndex = 0;
   if (sourceCount != 0) {
-    sourceCursor = ((unsigned int *)((char *)&fr + 528));
+    sourceCursor = &opSrc0A;
     do {
-      ((int *)((char *)&fr + 580))[0] = 0;
+      sourceSwizzleInfo[0] = 0;
       if (hasDestination) {
-        part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+        part = ((int (*)())_PPParserGetPart)(parser,partBuf,0);
         if (part == 0) {
           return 0x2d;
         }
-        if (((char *)((char *)&fr + 0))[0] != ',') {
+        if (partBuf[0] != ',') {
           return 0x1f;
         }
       }
       if (opcode == 0x41) {
         if (loopIndex == 0) {
-          status = ((int (*)())_PPParserParseSourceVar)(parser,((unsigned int *)((char *)&fr + 528)),0x41,((int *)((char *)&fr + 580)));
+          status = ((int (*)())_PPParserParseSourceVar)(parser,&opSrc0A,0x41,sourceSwizzleInfo);
         }
         else {
-          status = _PPParserParseSwizzleCode(parser,((unsigned int *)((char *)&fr + 536)));
+          status = _PPParserParseSwizzleCode(parser,&opSrc1A);
         }
       }
       else {
         if ((loopIndex == 3) && (opcode == 0x62)) {
-          sourceTarget = ((unsigned int *)((char *)&fr + 552));
+          sourceTarget = &opAuxA;
         }
         else {
           if ((loopIndex != 1) || (((1 < opcode - 0x42 && (opcode != 0x46)) && (opcode != 0x44)))) {
             if ((opcode == 0x4a) || (opcode - 0x60 < 2)) {
-              status = _PPParserParseAddressSourceVar(parser,((unsigned int *)((char *)&fr + 528)));
+              status = _PPParserParseAddressSourceVar(parser,&opSrc0A);
             }
             else {
-              status = ((int (*)())_PPParserParseSwizzleSourceVar)(parser,sourceCursor,opcode,((int *)((char *)&fr + 580)));
+              status = ((int (*)())_PPParserParseSwizzleSourceVar)(parser,sourceCursor,opcode,sourceSwizzleInfo);
             }
             goto checkStatus;
           }
-          sourceTarget = ((unsigned int *)((char *)&fr + 536));
+          sourceTarget = &opSrc1A;
         }
         status = _PPParserParseTextureSourceVar(parser,sourceTarget);
       }
@@ -3879,34 +3933,52 @@ checkStatus:
       if (status != 0) {
         return status;
       }
-      if ((requireScalarSwizzle) && (((int *)((char *)&fr + 580))[0] == 0)) {
+      if ((requireScalarSwizzle) && (sourceSwizzleInfo[0] == 0)) {
         return 0x14;
       }
       loopIndex = loopIndex + 1;
       sourceCursor = sourceCursor + 2;
     } while (loopIndex < sourceCount);
   }
-  part = ((int (*)())_PPParserGetPart)(parser,((char *)((char *)&fr + 0)),0);
+  part = ((int (*)())_PPParserGetPart)(parser,partBuf,0);
   resultCode = 0x2d;
-  if ((part != 0) && (resultCode = 0x1e, ((char *)((char *)&fr + 0))[0] == ';')) {
+  if ((part != 0) && (resultCode = 0x1e, partBuf[0] == ';')) {
     status = *(int *)(parser + 0x1c);
     resultCode = 0x32;
     if (*(uint *)(*(int *)(status + 0x20) + 8) < *(uint *)(parser + 0x45c)) {
       lastOpChunk = *(int *)(*(int *)(status + 0x20) + 4);
       if (lastOpChunk == 0) {
-        (*((unsigned int *)((char *)&fr + 512))) = sourceCount << 0x1d | (*((unsigned int *)((char *)&fr + 512))) & 0x3ffffff;
+        opHeader = sourceCount << 0x1d | opHeader & 0x3ffffff;
       }
       else {
-        (*((unsigned int *)((char *)&fr + 512))) = *(uint *)(lastOpChunk + 0xc) >> 3 & 0x1c000000 | sourceCount << 0x1d | (*((unsigned int *)((char *)&fr + 512))) & 0x3ffffff;
+        opHeader = *(uint *)(lastOpChunk + 0xc) >> 3 & 0x1c000000 | sourceCount << 0x1d | opHeader & 0x3ffffff;
       }
-      (*((unsigned int *)((char *)&fr + 564))) = (*((unsigned int *)((char *)&fr + 576)));
-      _PPStreamAddOperation(status,((unsigned int *)((char *)&fr + 512)),((unsigned char *)((char *)&fr + 256)),*(undefined1 *)(parser + 0x440));
+      opWord13 = branchTarget;
+      _PPStreamAddOperation(status,&opHeader,branchLabelText,*(undefined1 *)(parser + 0x440));
       *(undefined1 *)(parser + 0x440) = 0;
       resultCode = 0;
     }
   }
   return resultCode;
 }
+#undef partBuf
+#undef branchLabelText
+#undef opHeader
+#undef opFlags
+#undef opDest0
+#undef opDest1
+#undef opSrc0A
+#undef opSrc0B
+#undef opSrc1A
+#undef opSrc1B
+#undef opSrc2A
+#undef opSrc2B
+#undef opAuxA
+#undef opAuxB
+#undef opLine
+#undef opWord13
+#undef branchTarget
+#undef sourceSwizzleInfo
 
 /* _PPParserParseDestination @ 0x97b81994 (604 bytes) */
 int _PPParserParseDestination(parser, operand, opcode)

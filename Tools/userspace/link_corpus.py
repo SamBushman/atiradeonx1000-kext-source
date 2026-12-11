@@ -778,6 +778,13 @@ if cfg.get('symbolize_pic_bases') and img_lo >= 0x10000000:
                     pic_base_skipped.append((_fn, _v, 'assigned different constants')); continue
                 _L = next(iter(_rhs.values()))
                 _dm = re.search(r'(?m)^  ([A-Za-z_][\w ]*?)\s*(\**)\s*%s;' % re.escape(_v), _chunk)
+                if _dm is None:      # a frame slot declared as a view of the `fr` frame object (`#define NAME (*((T *)((char *)&fr + K)))`, #323): the slot's type is T
+                    _mm = re.search(r'(?m)^\s*#\s*define\s+%s\s+\(\*\(\(([^()]+?)\s*\*\)\(\(char \*\)&fr ' % re.escape(_v), _chunk)
+                    if _mm:
+                        class _FakeDecl:
+                            def __init__(self, t): self.t = t
+                            def group(self, i): return self.t.replace('*', '').strip() if i == 1 else '*' * self.t.count('*')
+                        _dm = _FakeDecl(_mm.group(1))
                 _ty = (_dm.group(1) if _dm else '').split()[-1:] or ['']
                 if _dm and (len(_dm.group(2)) + _dm.group(1).count('*')) and _ty[0] not in ('char', 'uchar', 'byte', 'undefined', 'undefined1', 'void'):
                     pic_base_skipped.append((_fn, _v, 'pointer to a non-byte type: displacements are scaled')); continue
@@ -790,8 +797,8 @@ if cfg.get('symbolize_pic_bases') and img_lo >= 0x10000000:
                     for _um in re.finditer(r'\b%s\b' % re.escape(_x), _chunk):
                         _ls = _chunk.rfind('\n', 0, _um.start()) + 1; _le = _chunk.find('\n', _um.end()); _le = len(_chunk) if _le < 0 else _le
                         _line = _chunk[_ls:_le]; _after = _chunk[_um.end():_um.end() + 40]; _before = _chunk[max(0, _um.start() - 60):_um.start()]
-                        if re.fullmatch(r'\s*[A-Za-z_][\w ]*?\s*\**\s*%s;\s*' % re.escape(_x), _line):
-                            continue                                      # a declaration
+                        if re.fullmatch(r'\s*[A-Za-z_][\w ]*?\s*\**\s*%s;\s*' % re.escape(_x), _line) or re.match(r'\s*#\s*(?:define|undef)\s+%s\b' % re.escape(_x), _line):
+                            continue                                      # a declaration (or the #define/#undef of a frame-slot view, #323)
                         if re.match(r'\s*=(?!=)', _after):
                             continue                                      # `x = ...` the assignment's left-hand side (any statement or comma expression)
                         _km = re.match(r'\s*([+-])\s*(-?)(0x[0-9a-f]+|\d+)\b', _after)

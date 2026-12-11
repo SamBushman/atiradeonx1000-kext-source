@@ -3224,7 +3224,7 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
   double specularIndexAsDouble;
   double ambientIndexAsDouble;
   double diffuseIndexAsDouble;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 64), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     float materialRedSlot;   /* -0x40 */
     float materialGreenSlot;   /* -0x3c */
@@ -3234,148 +3234,154 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
     uint intToDoubleLowSlot;   /* -0x2c */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define materialRed (*((float *)((char *)&fr + 0)))
+  #define materialGreen (*((float *)((char *)&fr + 4)))
+  #define materialBlue (*((float *)((char *)&fr + 8)))
+  #define materialAlpha (*((float *)((char *)&fr + 12)))
+  #define intToDoubleHigh (*((unsigned int *)((char *)&fr + 16)))
+  #define intToDoubleLow (*((unsigned int *)((char *)&fr + 20)))
   
   if (((*(char *)(glContext + 0x7580) != '\0') && (-1 < *(short *)(glContext + 0x4a10))) &&
      (*(char *)(glContext + 0x4664) == '\0')) {
     ((undefined4 (*)())_gleForceToSoftwareTCL)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
   }
   if (pname == (undefined *)0x1600) {
-    (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-    (*((unsigned int *)((char *)&fr + 20))) = params[3] ^ 0x80000000;
-    (*((float *)((char *)&fr + 0))) = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+    intToDoubleHigh = 0x43300000;
+    intToDoubleLow = params[3] ^ 0x80000000;
+    materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 4))) = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+    materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 12))) = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) * FLOAT_00108e68 +
+    materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68 +
                FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 8))) = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+    materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_E(glContext,((float *)((char *)&fr + 0)));
+      _gleLightMaterialRGBAChange_B_E(glContext,&materialRed);
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_E(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_F_E(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_E(glContext,((float *)((char *)&fr + 0)));
+      _gleLightMaterialRGBAChange_FB_E(glContext,&materialRed);
       goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1601) {
     if (pname == ((unsigned char *)0x00001201)) {
-      (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-      (*((unsigned int *)((char *)&fr + 20))) = params[3] ^ 0x80000000;
-      (*((float *)((char *)&fr + 0))) = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+      intToDoubleHigh = 0x43300000;
+      intToDoubleLow = params[3] ^ 0x80000000;
+      materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 4))) = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+      materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 12))) = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) * FLOAT_00108e68
+      materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68
                  + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 8))) = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+      materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_D(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_B_D(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_D(glContext,((float *)((char *)&fr + 0)));
+          _gleLightMaterialRGBAChange_F_D(glContext,&materialRed);
           goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_D(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_FB_D(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
     }
     else if (((unsigned char *)0x00001201) < pname) {
       if (pname == ((unsigned char *)0x00001202)) {
-        (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-        (*((unsigned int *)((char *)&fr + 20))) = params[3] ^ 0x80000000;
-        (*((float *)((char *)&fr + 0))) = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+        intToDoubleHigh = 0x43300000;
+        intToDoubleLow = params[3] ^ 0x80000000;
+        materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        (*((float *)((char *)&fr + 4))) = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+        materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        (*((float *)((char *)&fr + 12))) = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) *
+        materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        (*((float *)((char *)&fr + 8))) = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+        materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
         if (face == 0x405) {
-          _gleLightMaterialRGBAChange_B_S(glContext,((float *)((char *)&fr + 0)));
+          _gleLightMaterialRGBAChange_B_S(glContext,&materialRed);
           goto notifyMaterialChanged;
         }
         if (face < 0x406) {
           if (face == 0x404) {
-            _gleLightMaterialRGBAChange_F_S(glContext,((float *)((char *)&fr + 0)));
+            _gleLightMaterialRGBAChange_F_S(glContext,&materialRed);
             goto notifyMaterialChanged;
           }
         }
         else if (face == 0x408) {
-          _gleLightMaterialRGBAChange_FB_S(glContext,((float *)((char *)&fr + 0)));
+          _gleLightMaterialRGBAChange_FB_S(glContext,&materialRed);
           goto notifyMaterialChanged;
         }
       }
     }
     else if (pname == ((unsigned char *)0x00001200)) {
-      (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-      (*((unsigned int *)((char *)&fr + 20))) = params[3] ^ 0x80000000;
-      (*((float *)((char *)&fr + 0))) = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+      intToDoubleHigh = 0x43300000;
+      intToDoubleLow = params[3] ^ 0x80000000;
+      materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 4))) = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+      materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 12))) = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) * FLOAT_00108e68
+      materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68
                  + FLOAT_00108e6c;
-      (*((float *)((char *)&fr + 8))) = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+      materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_A(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_B_A(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_A(glContext,((float *)((char *)&fr + 0)));
+          _gleLightMaterialRGBAChange_F_A(glContext,&materialRed);
           goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_A(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_FB_A(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
     }
   }
   else if (pname == (undefined *)0x1602) {
-    (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-    (*((unsigned int *)((char *)&fr + 20))) = params[3] ^ 0x80000000;
-    (*((float *)((char *)&fr + 0))) = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+    intToDoubleHigh = 0x43300000;
+    intToDoubleLow = params[3] ^ 0x80000000;
+    materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 4))) = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+    materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 12))) = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) * FLOAT_00108e68 +
+    materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68 +
                FLOAT_00108e6c;
-    (*((float *)((char *)&fr + 8))) = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+    materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_AD(glContext,((float *)((char *)&fr + 0)));
+      _gleLightMaterialRGBAChange_B_AD(glContext,&materialRed);
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_AD(glContext,((float *)((char *)&fr + 0)));
+        _gleLightMaterialRGBAChange_F_AD(glContext,&materialRed);
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_AD(glContext,((float *)((char *)&fr + 0)));
+      _gleLightMaterialRGBAChange_FB_AD(glContext,&materialRed);
       goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1602) {
-    (*((unsigned int *)((char *)&fr + 20))) = *params;
-    if (((int)(*((unsigned int *)((char *)&fr + 20))) < 0) || (*(int *)(*(int *)(glContext + 0x468c) + 0xa0) < (int)(*((unsigned int *)((char *)&fr + 20))))) {
+    intToDoubleLow = *params;
+    if (((int)intToDoubleLow < 0) || (*(int *)(*(int *)(glContext + 0x468c) + 0xa0) < (int)intToDoubleLow)) {
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
@@ -3383,32 +3389,32 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
       goto storeGlErrorAndReturn;
     }
     if (face == 0x405) {
-      (*((unsigned int *)((char *)&fr + 20))) = (*((unsigned int *)((char *)&fr + 20))) ^ 0x80000000;
-      (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-      ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58));
+      intToDoubleLow = intToDoubleLow ^ 0x80000000;
+      intToDoubleHigh = 0x43300000;
+      ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        (*((unsigned int *)((char *)&fr + 20))) = (*((unsigned int *)((char *)&fr + 20))) ^ 0x80000000;
-        (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-        ((void (*)())_gleLightMaterialShineChange_F)(glContext,(double)(float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58)
+        intToDoubleLow = intToDoubleLow ^ 0x80000000;
+        intToDoubleHigh = 0x43300000;
+        ((void (*)())_gleLightMaterialShineChange_F)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58)
                   );
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      (*((unsigned int *)((char *)&fr + 20))) = (*((unsigned int *)((char *)&fr + 20))) ^ 0x80000000;
-      (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-      ((void (*)())_gleLightMaterialShineChange_FB)(glContext,(double)(float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58));
+      intToDoubleLow = intToDoubleLow ^ 0x80000000;
+      intToDoubleHigh = 0x43300000;
+      ((void (*)())_gleLightMaterialShineChange_FB)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
       goto notifyMaterialChanged;
     }
   }
   else if (pname == (undefined *)0x1603) {
-    (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
-    (*((unsigned int *)((char *)&fr + 20))) = params[2] * 0x101 ^ 0x80000000;
+    intToDoubleHigh = 0x43300000;
+    intToDoubleLow = params[2] * 0x101 ^ 0x80000000;
     ambientIndexAsDouble = (double)CONCAT44(0x43300000,*params * 0x101 ^ 0x80000000) - DOUBLE_00108d58;
-    specularIndexAsDouble = (double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58;
+    specularIndexAsDouble = (double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58;
     diffuseIndexAsDouble = (double)CONCAT44(0x43300000,params[1] * 0x101 ^ 0x80000000) - DOUBLE_00108d58;
     if (face == 0x405) {
       lastFaceIndex = 1;
@@ -3453,6 +3459,12 @@ storeGlErrorAndReturn:
   *(undefined4 *)(glContext + 0x7574) = glErrorCode;
   return;
 }
+#undef materialRed
+#undef materialGreen
+#undef materialBlue
+#undef materialAlpha
+#undef intToDoubleHigh
+#undef intToDoubleLow
 
 /* _glMaterialiv_CompExec @ 0x76e1c (72 bytes) */
 void _glMaterialiv_CompExec(glContext, face, pname, params)

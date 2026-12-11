@@ -1,0 +1,4 @@
+## gld: every function/label of the recompiled parts, baseline (b323 link tree) vs new
+TOTAL 1020 {'IDENTICAL': 1020}
+## gleng: every function/label of the recompiled parts, baseline (b323 link tree) vs new
+TOTAL 272 {'IDENTICAL': 272}

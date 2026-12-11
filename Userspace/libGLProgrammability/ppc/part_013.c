@@ -5443,7 +5443,7 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
   int programInfo;
   int emulator;
   int *fragmentColor;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 64), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined1 destinationColorSlot [16];   /* -0x40 */
     int resultRSlot;   /* -0x30 */
@@ -5452,6 +5452,11 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
     int resultASlot;   /* -0x24 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define destinationColor ((unsigned char *)((char *)&fr + 0))
+  #define resultR (*((int *)((char *)&fr + 16)))
+  #define resultG (*((int *)((char *)&fr + 20)))
+  #define resultB (*((int *)((char *)&fr + 24)))
+  #define resultA (*((int *)((char *)&fr + 28)))
   
   fragmentColor = machine + 0x292;
   emulator = *machine;
@@ -5471,37 +5476,42 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x68) != 0) {
-    ((int (*)())_InterpreterUnpackPixel)(machine,((unsigned char *)((char *)&fr + 0)),*(undefined4 *)(emulator + 0xd88));
+    ((int (*)())_InterpreterUnpackPixel)(machine,destinationColor,*(undefined4 *)(emulator + 0xd88));
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 8) != 0) {
-    _InterpreterRasterOpMachine_Blending(machine + 0x289,fragmentColor,((unsigned char *)((char *)&fr + 0)),((int *)((char *)&fr + 16)));
-    machine[0x292] = (*((int *)((char *)&fr + 16)));
-    machine[0x293] = (*((int *)((char *)&fr + 20)));
-    machine[0x294] = (*((int *)((char *)&fr + 24)));
-    machine[0x295] = (*((int *)((char *)&fr + 28)));
+    _InterpreterRasterOpMachine_Blending(machine + 0x289,fragmentColor,destinationColor,&resultR);
+    machine[0x292] = resultR;
+    machine[0x293] = resultG;
+    machine[0x294] = resultB;
+    machine[0x295] = resultA;
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x20) != 0) {
-    _InterpreterRasterOpMachine_LogicOp(machine + 0x289,fragmentColor,((unsigned char *)((char *)&fr + 0)),((int *)((char *)&fr + 16)));
-    machine[0x292] = (*((int *)((char *)&fr + 16)));
-    machine[0x293] = (*((int *)((char *)&fr + 20)));
-    machine[0x294] = (*((int *)((char *)&fr + 24)));
-    machine[0x295] = (*((int *)((char *)&fr + 28)));
+    _InterpreterRasterOpMachine_LogicOp(machine + 0x289,fragmentColor,destinationColor,&resultR);
+    machine[0x292] = resultR;
+    machine[0x293] = resultG;
+    machine[0x294] = resultB;
+    machine[0x295] = resultA;
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x40) == 0) {
-    (*((int *)((char *)&fr + 28))) = machine[0x295];
-    (*((int *)((char *)&fr + 16))) = machine[0x292];
-    (*((int *)((char *)&fr + 20))) = machine[0x293];
-    (*((int *)((char *)&fr + 24))) = machine[0x294];
+    resultA = machine[0x295];
+    resultR = machine[0x292];
+    resultG = machine[0x293];
+    resultB = machine[0x294];
   }
   else {
-    _InterpreterRasterOpMachine_BufferMask(machine + 0x289,fragmentColor,((unsigned char *)((char *)&fr + 0)),((int *)((char *)&fr + 16)));
+    _InterpreterRasterOpMachine_BufferMask(machine + 0x289,fragmentColor,destinationColor,&resultR);
   }
-  ((int (*)())_InterpreterPackPixel)(machine,((int *)((char *)&fr + 16)),*(undefined4 *)(emulator + 0xd88));
+  ((int (*)())_InterpreterPackPixel)(machine,&resultR,*(undefined4 *)(emulator + 0xd88));
   return;
 }
+#undef destinationColor
+#undef resultR
+#undef resultG
+#undef resultB
+#undef resultA
 
 /* _InterpreterRun @ 0x97bd31e0 (1020 bytes) */
 void _InterpreterRun(int emulator,int elementCount,double scratchF1,double scratchF2,double scratchF3,double scratchF4,double scratchF5,double scratchF6,double scratchF7,double scratchF8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)

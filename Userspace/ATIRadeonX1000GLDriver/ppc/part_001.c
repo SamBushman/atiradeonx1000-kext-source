@@ -1477,7 +1477,7 @@ int _gldGetTextureLevelInfo(ctx, texture, face, level, pname, valueOut)
   uint residentSize;
   int boundTextureSize;
   int boundSlotCursor;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 88), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 88; base -88); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     uint infoComponentsSlot;   /* -0x58 */
     uint infoRedSizeSlot;   /* -0x54 */
@@ -1491,8 +1491,18 @@ int _gldGetTextureLevelInfo(ctx, texture, face, level, pname, valueOut)
     byte infoCompressedSlot;   /* -0x34 */
     undefined1 tail_pad [67];
   } fr __attribute__((aligned(8)));
+  #define infoComponents (*((unsigned int *)((char *)&fr + 0)))
+  #define infoRedSize (*((unsigned int *)((char *)&fr + 4)))
+  #define infoGreenSize (*((unsigned int *)((char *)&fr + 8)))
+  #define infoBlueSize (*((unsigned int *)((char *)&fr + 12)))
+  #define infoAlphaSize (*((unsigned int *)((char *)&fr + 16)))
+  #define infoLuminanceSize (*((unsigned int *)((char *)&fr + 20)))
+  #define infoIntensitySize (*((unsigned int *)((char *)&fr + 24)))
+  #define infoDepthSize (*((unsigned int *)((char *)&fr + 28)))
+  #define infoCompressedImageSize (*((unsigned int *)((char *)&fr + 32)))
+  #define infoCompressed (*((unsigned char *)((char *)&fr + 36)))
   
-  gld_getTextureFormatInfo(ctx,texture,face,level,((unsigned int *)((char *)&fr + 0)));
+  gld_getTextureFormatInfo(ctx,texture,face,level,&infoComponents);
   if ((**(ushort **)(texture + 0x30) & 0x100) != 0) {
     residentSize = gld_textureMemoryBytes(ctx,texture);
     boundSlotCursor = ctx;
@@ -1509,59 +1519,69 @@ int _gldGetTextureLevelInfo(ctx, texture, face, level, pname, valueOut)
     }
   }
   if (pname == (undefined *)0x805f) {
-    *valueOut = (*((unsigned int *)((char *)&fr + 16)));
+    *valueOut = infoAlphaSize;
     return 0;
   }
   if (pname < (undefined *)0x8060) {
     if (pname == (undefined *)0x805c) {
-      *valueOut = (*((unsigned int *)((char *)&fr + 4)));
+      *valueOut = infoRedSize;
       return 0;
     }
     if (pname < (undefined *)0x805d) {
       if (pname == ((unsigned char *)0x00001003)) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 0)));
+        *valueOut = infoComponents;
         return 0;
       }
     }
     else {
       if (pname == (undefined *)0x805d) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 8)));
+        *valueOut = infoGreenSize;
         return 0;
       }
       if (pname == (undefined *)0x805e) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 12)));
+        *valueOut = infoBlueSize;
         return 0;
       }
     }
   }
   else {
     if (pname == (undefined *)0x86a0) {
-      *valueOut = (*((unsigned int *)((char *)&fr + 32)));
+      *valueOut = infoCompressedImageSize;
       return 0;
     }
     if (pname < (undefined *)0x86a1) {
       if (pname == (undefined *)0x8060) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 20)));
+        *valueOut = infoLuminanceSize;
         return 0;
       }
       if (pname == (undefined *)0x8061) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 24)));
+        *valueOut = infoIntensitySize;
         return 0;
       }
     }
     else {
       if (pname == (undefined *)0x86a1) {
-        *valueOut = (uint)(*((unsigned char *)((char *)&fr + 36)));
+        *valueOut = (uint)infoCompressed;
         return 0;
       }
       if (pname == (undefined *)0x884a) {
-        *valueOut = (*((unsigned int *)((char *)&fr + 28)));
+        *valueOut = infoDepthSize;
         return 0;
       }
     }
   }
   return 0;
 }
+#undef infoComponents
+#undef infoRedSize
+#undef infoGreenSize
+#undef infoBlueSize
+#undef infoAlphaSize
+#undef infoLuminanceSize
+#undef infoIntensitySize
+#undef infoDepthSize
+#undef infoCompressedImageSize
+#undef infoCompressed
 
 /* _gldDeleteTextureLevel @ 0x9180 (264 bytes) */
 int _gldDeleteTextureLevel(ctx, texture, face, level)

@@ -3658,7 +3658,7 @@ int Program__loadDefaultConstants(program, ilReader)
   uint programKindSet;
   int nextConstIndex;
   int constIndex;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 72; base -72); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     int constScratch0Slot;   /* -0x48 */
     undefined4 intConstWord1Slot;   /* -0x44 */
@@ -3670,16 +3670,24 @@ int Program__loadDefaultConstants(program, ilReader)
     float defaultFloatWSlot;   /* -0x2c */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define constScratch0 (*((int *)((char *)&fr + 0)))
+  #define intConstWord1 (*((unsigned int *)((char *)&fr + 4)))
+  #define intConstWord2 (*((unsigned int *)((char *)&fr + 8)))
+  #define intConstWord3 (*((unsigned int *)((char *)&fr + 12)))
+  #define defaultFloatX (*((float *)((char *)&fr + 16)))
+  #define defaultFloatY (*((float *)((char *)&fr + 20)))
+  #define defaultFloatZ (*((float *)((char *)&fr + 24)))
+  #define defaultFloatW (*((float *)((char *)&fr + 28)))
   
   programKindSet = *(uint *)(program + 0x30) & 1 | *(uint *)(program + 0x30) >> 0xe & 1;
   boolConstCount = CompileInput__getBoolConstCount(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet);
   if (0 < boolConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,((int *)((char *)&fr + 0)));
-      ILReader__appendBoolConst(ilReader,constIndex,(uint)((*((int *)((char *)&fr + 0))) != 0));
+      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,&constScratch0);
+      ILReader__appendBoolConst(ilReader,constIndex,(uint)(constScratch0 != 0));
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,((int *)((char *)&fr + 0)));
+      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,&constScratch0);
       constIndex = nextConstIndex;
     } while (boolConstCount != nextConstIndex);
   }
@@ -3687,10 +3695,10 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < intConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,((int *)((char *)&fr + 0)));
-      ILReader__appendIntConst(ilReader,constIndex,(*((int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),(*((unsigned int *)((char *)&fr + 8))),(*((unsigned int *)((char *)&fr + 12))));
+      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&constScratch0);
+      ILReader__appendIntConst(ilReader,constIndex,constScratch0,intConstWord1,intConstWord2,intConstWord3);
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,((int *)((char *)&fr + 0)));
+      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,&constScratch0);
       constIndex = nextConstIndex;
     } while (intConstCount != nextConstIndex);
   }
@@ -3698,15 +3706,23 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < floatConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,((float *)((char *)&fr + 16)));
-      ILReader__appendFloatConst(ilReader,constIndex,(((float *)((char *)&fr + 16)))[0],(((float *)((char *)&fr + 16)))[1],(((float *)((char *)&fr + 16)))[2],(((float *)((char *)&fr + 16)))[3]);
+      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&defaultFloatX);
+      ILReader__appendFloatConst(ilReader,constIndex,(&defaultFloatX)[0],(&defaultFloatX)[1],(&defaultFloatX)[2],(&defaultFloatX)[3]);
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,((float *)((char *)&fr + 16)));
+      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,&defaultFloatX);
       constIndex = nextConstIndex;
     } while (floatConstCount != nextConstIndex);
   }
   return;
 }
+#undef constScratch0
+#undef intConstWord1
+#undef intConstWord2
+#undef intConstWord3
+#undef defaultFloatX
+#undef defaultFloatY
+#undef defaultFloatZ
+#undef defaultFloatW
 
 /* Program__translateILInstruction @ 0xfb3d4 (2560 bytes) */
 int Program__translateILInstruction(program, list, tokenWords, descriptor, evalStackOrScratch, argR8, movByRegisterPtr)
@@ -5267,13 +5283,117 @@ int Program__translateILStream(program, ilReader)
   uint *****secondTokenWord;
   undefined1 *registerEndC;
   double literalValue;
-  uint ****scopeLevel;
-  uint *****previousBlock;
-  uint *****currentBlock;
-  int *templateCursor;
-  undefined4 stagedSelectWord;
-  uint ****lastDeclRegister;
-  uint *****unusedTracker;
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 392; base -392); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
+  struct {
+    uint ****scopeLevelSlot;   /* -0x188 */
+    uint *****previousBlockSlot;   /* -0x184 */
+    uint *****currentBlockSlot;   /* -0x180 */
+    int *templateCursorSlot;   /* -0x17c */
+    undefined4 stagedSelectWordSlot;   /* -0x178 */
+    uint ****lastDeclRegisterSlot;   /* -0x174 */
+    uint *****unusedTrackerSlot;   /* -0x170 */
+    unsigned char pendingListAStorageSlot [0x18];   /* -0x16c */
+    unsigned char pendingListBStorageSlot [0x18];   /* -0x154 */
+    uint *movByRegisterSlot;   /* -0x13c */
+    undefined4 unusedInit1Slot;   /* -0x138 */
+    undefined4 unusedInit2Slot;   /* -0x134 */
+    undefined4 unusedInit3Slot;   /* -0x130 */
+    undefined4 unusedInit4Slot;   /* -0x12c */
+    undefined4 unusedInit5Slot;   /* -0x128 */
+    undefined4 templateModeWordSlot;   /* -0x124 */
+    undefined1 pad_68 [4];
+    int pendingListHeadSlot;   /* -0x11c */
+    uint ****unusedTemplateModeSlot;   /* -0x118 */
+    undefined1 pad_74 [16];
+    undefined4 tempIndexCacheSlot [9];   /* -0x104 */
+    undefined1 pad_a8 [8];
+    undefined4 composedSelectOutSlot;   /* -0xd8 */
+    uint ****markedSelectOutSlot;   /* -0xd4 */
+    undefined4 extraOperandTemp2Slot;   /* -0xd0 */
+    undefined4 extraOperandTemp1Slot;   /* -0xcc */
+    undefined4 fetchResultTempSlot;   /* -0xc8 */
+    uint fetchFlagBitSlot;   /* -0xc4 */
+    uint *****destOperandCountSlot;   /* -0xc0 */
+    int opcodeFallthroughSlot;   /* -0xbc */
+    int writtenComponentCountSlot;   /* -0xb8 */
+    undefined4 opcodeVariantFlagSlot;   /* -0xb4 */
+    uint *conditionStackSlot;   /* -0xb0 */
+    int extraSeenSlot;   /* -0xac */
+    uint *****ifStackSlot;   /* -0xa8 */
+    uint *****outputSlotCounterSlot;   /* -0xa4 */
+    undefined4 *usedRegisterBitmapSlot;   /* -0xa0 */
+    uint literalValue3Slot;   /* -0x9c */
+    uint literalValue2Slot;   /* -0x98 */
+    uint literalValue1Slot;   /* -0x94 */
+    uint literalValue0Slot;   /* -0x90 */
+    uint mulAddLiteral3Slot;   /* -0x8c */
+    uint *****mulAddLiteral2Slot;   /* -0x88 */
+    uint *****mulAddLiteral1Slot;   /* -0x84 */
+    uint mulAddLiteral0Slot;   /* -0x80 */
+    uint ****scopeLevelPtrSlot;   /* -0x7c */
+    undefined *constantsBaseBSlot;   /* -0x78 */
+    int opcodeTableBaseSlot;   /* -0x74 */
+    undefined4 *selectWordPtrSlot;   /* -0x70 */
+    undefined1 *pendingListASlot;   /* -0x6c */
+    undefined1 *pendingListBSlot;   /* -0x68 */
+    int opcodeTableOffsetSlot;   /* -0x64 */
+    undefined *constantsBaseSlot;   /* -0x60 */
+    undefined *constantsBaseCSlot;   /* -0x5c */
+    uint ****scopeLevelPtrCopySlot;   /* -0x58 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
+  #define scopeLevel (*((uint **** *)((char *)&fr + 0)))
+  #define previousBlock (*((uint ***** *)((char *)&fr + 4)))
+  #define currentBlock (*((uint ***** *)((char *)&fr + 8)))
+  #define templateCursor (*((int * *)((char *)&fr + 12)))
+  #define stagedSelectWord (*((unsigned int *)((char *)&fr + 16)))
+  #define lastDeclRegister (*((uint **** *)((char *)&fr + 20)))
+  #define unusedTracker (*((uint ***** *)((char *)&fr + 24)))
+  #define pendingListAStorage ((unsigned char *)((char *)&fr + 28))
+  #define pendingListBStorage ((unsigned char *)((char *)&fr + 52))
+  #define movByRegister (*((uint * *)((char *)&fr + 76)))
+  #define unusedInit1 (*((unsigned int *)((char *)&fr + 80)))
+  #define unusedInit2 (*((unsigned int *)((char *)&fr + 84)))
+  #define unusedInit3 (*((unsigned int *)((char *)&fr + 88)))
+  #define unusedInit4 (*((unsigned int *)((char *)&fr + 92)))
+  #define unusedInit5 (*((unsigned int *)((char *)&fr + 96)))
+  #define templateModeWord (*((unsigned int *)((char *)&fr + 100)))
+  #define pendingListHead (*((int *)((char *)&fr + 108)))
+  #define unusedTemplateMode (*((uint **** *)((char *)&fr + 112)))
+  #define tempIndexCache ((unsigned int *)((char *)&fr + 132))
+  #define composedSelectOut (*((unsigned int *)((char *)&fr + 176)))
+  #define markedSelectOut (*((uint **** *)((char *)&fr + 180)))
+  #define extraOperandTemp2 (*((unsigned int *)((char *)&fr + 184)))
+  #define extraOperandTemp1 (*((unsigned int *)((char *)&fr + 188)))
+  #define fetchResultTemp (*((unsigned int *)((char *)&fr + 192)))
+  #define fetchFlagBit (*((unsigned int *)((char *)&fr + 196)))
+  #define destOperandCount (*((uint ***** *)((char *)&fr + 200)))
+  #define opcodeFallthrough (*((int *)((char *)&fr + 204)))
+  #define writtenComponentCount (*((int *)((char *)&fr + 208)))
+  #define opcodeVariantFlag (*((unsigned int *)((char *)&fr + 212)))
+  #define conditionStack (*((uint * *)((char *)&fr + 216)))
+  #define extraSeen (*((int *)((char *)&fr + 220)))
+  #define ifStack (*((uint ***** *)((char *)&fr + 224)))
+  #define outputSlotCounter (*((uint ***** *)((char *)&fr + 228)))
+  #define usedRegisterBitmap (*((undefined4 * *)((char *)&fr + 232)))
+  #define literalValue3 (*((unsigned int *)((char *)&fr + 236)))
+  #define literalValue2 (*((unsigned int *)((char *)&fr + 240)))
+  #define literalValue1 (*((unsigned int *)((char *)&fr + 244)))
+  #define literalValue0 (*((unsigned int *)((char *)&fr + 248)))
+  #define mulAddLiteral3 (*((unsigned int *)((char *)&fr + 252)))
+  #define mulAddLiteral2 (*((uint ***** *)((char *)&fr + 256)))
+  #define mulAddLiteral1 (*((uint ***** *)((char *)&fr + 260)))
+  #define mulAddLiteral0 (*((unsigned int *)((char *)&fr + 264)))
+  #define scopeLevelPtr (*((uint **** *)((char *)&fr + 268)))
+  #define constantsBaseB (*((undefined * *)((char *)&fr + 272)))
+  #define opcodeTableBase (*((int *)((char *)&fr + 276)))
+  #define selectWordPtr (*((undefined4 * *)((char *)&fr + 280)))
+  #define pendingListA (*((undefined1 * *)((char *)&fr + 284)))
+  #define pendingListB (*((undefined1 * *)((char *)&fr + 288)))
+  #define opcodeTableOffset (*((int *)((char *)&fr + 292)))
+  #define constantsBase (*((undefined * *)((char *)&fr + 296)))
+  #define constantsBaseC (*((undefined * *)((char *)&fr + 300)))
+  #define scopeLevelPtrCopy (*((uint **** *)((char *)&fr + 304)))
   /* issue #64 live-repro (2nd instance, same function): DListNode__init(pendingListA=pendingListAStorage), two lines
    * below DListNode__init(pendingListB=pendingListBStorage) which already got this fix, writes the same 6-word/0x18-byte
    * sentinel-list header (see the comment on pendingListBStorage just below) - word[2] (self-referential "next",
@@ -5283,7 +5403,6 @@ int Program__translateILStream(program, ilReader)
    * real unusedPtr13 but reads back as MallocPreScribble's 0xAA fill - i.e. never received the init write,
    * same root cause as pendingListBHead's, just missed by that fix since it's a second, independent instance.
    * Merged into one 0x18-byte buffer the same way, aliased back to the original name. */
-  unsigned char pendingListAStorage [0x18];
 #define pendingListAHead (*(int *)(pendingListAStorage + 0x08))
   /* issue #64 live-repro: DListNode__init (called below via pendingListB=pendingListBStorage) writes program[0]
    * through program[5] - 6 words, 0x18 bytes - into whatever pendingListBStorage points to, including a
@@ -5295,52 +5414,8 @@ int Program__translateILStream(program, ilReader)
    * all in the rebuild (confirmed live: read as garbage/uninitialized), corrupting every one of the
    * four unlink loops that use it as a list head - traced down to a crash in DList__unlink, a plain
    * linked-list unlink helper, dereferencing garbage. Merged into one 0x18-byte buffer. */
-  unsigned char pendingListBStorage [0x18];
 #define pendingListBHead (*(int *)(pendingListBStorage + 0x08))
-  uint *movByRegister;
-  undefined4 unusedInit1;
-  undefined4 unusedInit2;
-  undefined4 unusedInit3;
-  undefined4 unusedInit4;
-  undefined4 unusedInit5;
-  undefined4 templateModeWord;
-  int pendingListHead;
-  uint ****unusedTemplateMode;
   /* the stock's 0x24-byte frame object at r1+0xcc: words 0..8 = cached temp index per template token 0x55..0x5d; word 0 doubles as the select-word scratch and word 1 (r1+0xd0) as the shared temp index, so they are one object, not separate locals */
-  undefined4 tempIndexCache [9];
-  undefined4 composedSelectOut;
-  uint ****markedSelectOut;
-  undefined4 extraOperandTemp2;
-  undefined4 extraOperandTemp1;
-  undefined4 fetchResultTemp;
-  uint fetchFlagBit;
-  uint *****destOperandCount;
-  int opcodeFallthrough;
-  int writtenComponentCount;
-  undefined4 opcodeVariantFlag;
-  uint *conditionStack;
-  int extraSeen;
-  uint *****ifStack;
-  uint *****outputSlotCounter;
-  undefined4 *usedRegisterBitmap;
-  uint literalValue3;
-  uint literalValue2;
-  uint literalValue1;
-  uint literalValue0;
-  uint mulAddLiteral3;
-  uint *****mulAddLiteral2;
-  uint *****mulAddLiteral1;
-  uint mulAddLiteral0;
-  uint ****scopeLevelPtr;
-  undefined *constantsBaseB;
-  int opcodeTableBase;
-  undefined4 *selectWordPtr;
-  undefined1 *pendingListA;
-  undefined1 *pendingListB;
-  int opcodeTableOffset;
-  undefined *constantsBase;
-  undefined *constantsBaseC;
-  uint ****scopeLevelPtrCopy;
   
   hwInfoObj = *(int *)(*(int *)(program + 8) + 0x30c);
   literalValue3 = 0;
@@ -8435,3 +8510,56 @@ code_r0x00103bb0:
 }
 #undef pendingListBHead
 #undef pendingListAHead
+#undef scopeLevel
+#undef previousBlock
+#undef currentBlock
+#undef templateCursor
+#undef stagedSelectWord
+#undef lastDeclRegister
+#undef unusedTracker
+#undef pendingListAStorage
+#undef pendingListBStorage
+#undef movByRegister
+#undef unusedInit1
+#undef unusedInit2
+#undef unusedInit3
+#undef unusedInit4
+#undef unusedInit5
+#undef templateModeWord
+#undef pendingListHead
+#undef unusedTemplateMode
+#undef tempIndexCache
+#undef composedSelectOut
+#undef markedSelectOut
+#undef extraOperandTemp2
+#undef extraOperandTemp1
+#undef fetchResultTemp
+#undef fetchFlagBit
+#undef destOperandCount
+#undef opcodeFallthrough
+#undef writtenComponentCount
+#undef opcodeVariantFlag
+#undef conditionStack
+#undef extraSeen
+#undef ifStack
+#undef outputSlotCounter
+#undef usedRegisterBitmap
+#undef literalValue3
+#undef literalValue2
+#undef literalValue1
+#undef literalValue0
+#undef mulAddLiteral3
+#undef mulAddLiteral2
+#undef mulAddLiteral1
+#undef mulAddLiteral0
+#undef scopeLevelPtr
+#undef constantsBaseB
+#undef opcodeTableBase
+#undef selectWordPtr
+#undef pendingListA
+#undef pendingListB
+#undef opcodeTableOffset
+#undef constantsBase
+#undef constantsBaseC
+#undef scopeLevelPtrCopy
+

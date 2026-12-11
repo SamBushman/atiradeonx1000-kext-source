@@ -794,24 +794,27 @@ int IRInst__replaceBodyKeepLinks(inst, srcInst, program)
   int useCount;
   undefined4 nextLink;
   undefined4 ownerBlock;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 72; base -72); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined4 counterSnapshotSlot;   /* -0x48 */
     undefined4 counterSnapshotUseCountSlot;   /* -0x44 */
     undefined4 counterSnapshotInstIdSlot;   /* -0x40 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define counterSnapshot (*((unsigned int *)((char *)&fr + 0)))
+  #define counterSnapshotUseCount (*((unsigned int *)((char *)&fr + 4)))
+  #define counterSnapshotInstId (*((unsigned int *)((char *)&fr + 8)))
   
-  (*((unsigned int *)((char *)&fr + 0))) = 0;
-  (*((unsigned int *)((char *)&fr + 4))) = 0;
-  (*((unsigned int *)((char *)&fr + 8))) = 0;
-  IRInst__saveCounters(inst,((unsigned int *)((char *)&fr + 0)),0xffffffff);
+  counterSnapshot = 0;
+  counterSnapshotUseCount = 0;
+  counterSnapshotInstId = 0;
+  IRInst__saveCounters(inst,&counterSnapshot,0xffffffff);
   nextLink = *(undefined4 *)(inst + 4);
   ownerBlock = *(undefined4 *)(inst + 0x158);
   useCount = IRInst__useCount(inst,program);
   DList__unlink(inst);
   IRInst__copyBodyFrom(inst,srcInst);
-  IRInst__restoreCounters(inst,((unsigned int *)((char *)&fr + 0)));
+  IRInst__restoreCounters(inst,&counterSnapshot);
   useEpoch = *(int *)(program + 0x478);
   *(undefined4 *)(inst + 0x94) = *(undefined4 *)(inst + 0x14c);
   *(int *)(inst + 0x160) = useCount + useEpoch;
@@ -819,6 +822,9 @@ int IRInst__replaceBodyKeepLinks(inst, srcInst, program)
   Block__insertInstAfter(ownerBlock,nextLink,inst);
   return (**(code **)(*srcInst + 0xc))(srcInst,0,*(undefined4 *)(program + 8));
 }
+#undef counterSnapshot
+#undef counterSnapshotUseCount
+#undef counterSnapshotInstId
 
 /* IRInst__scaleByOutputScale @ 0x10aee8 (80 bytes) */
 int IRInst__scaleByOutputScale(outValue, inst, valueBits)

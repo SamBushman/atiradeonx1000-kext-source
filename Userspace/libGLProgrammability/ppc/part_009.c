@@ -1019,7 +1019,7 @@ int TGenericLinker__FixOutputReads(this)
   unsigned char * stageEntry;
   int outputSymbol;
   uint operandIdx;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 160), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 160; base -160); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     uint tempUsageFlagsSlot;   /* -0xa0 */
     undefined4 opChunkScratchWordSlot;   /* -0x9c */
@@ -1027,6 +1027,10 @@ int TGenericLinker__FixOutputReads(this)
     int tempUsageWord3Slot;   /* -0x94 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define tempUsageFlags (*((unsigned int *)((char *)&fr + 0)))
+  #define opChunkScratchWord (*((unsigned int *)((char *)&fr + 4)))
+  #define tempUsageWord2 (*((int *)((char *)&fr + 8)))
+  #define tempUsageWord3 (*((int *)((char *)&fr + 12)))
   uint opRecord [14];
   
   stage = 0;
@@ -1038,19 +1042,19 @@ int TGenericLinker__FixOutputReads(this)
           outputSymbol = *(int *)(outputSymbol + 8)) {
         outputIsRead = false;
         outputReg = *(ushort *)(outputSymbol + 0x12);
-        (*((unsigned int *)((char *)&fr + 4))) = **(int **)(*(int *)(stageEntry + 0x30) + 0x20);
-        if ((*((unsigned int *)((char *)&fr + 4))) != 0) {
+        opChunkScratchWord = **(int **)(*(int *)(stageEntry + 0x30) + 0x20);
+        if (opChunkScratchWord != 0) {
           do {
             operandIdx = 0;
-            operandCount = *(uint *)((*((unsigned int *)((char *)&fr + 4))) + 0xc) >> 0x1d;
+            operandCount = *(uint *)(opChunkScratchWord + 0xc) >> 0x1d;
             if (operandCount != 0) {
-              operandCursor = (*((unsigned int *)((char *)&fr + 4))) + 0x10;
+              operandCursor = opChunkScratchWord + 0x10;
               do {
                 if ((((*(uint *)(operandCursor + 0xc) >> 0x17 & 7) == 3) &&
                     (*(ushort *)(operandCursor + 0x12) == outputReg)) ||
-                   (((*(uint *)((*((unsigned int *)((char *)&fr + 4))) + 0xc) & 0x3fc0000) == 0x1b40000 &&
-                    (((*(uint *)((*((unsigned int *)((char *)&fr + 4))) + 0x14) & 0xe0000) == 0x60000 &&
-                     (*(ushort *)((*((unsigned int *)((char *)&fr + 4))) + 0x1a) == outputReg)))))) {
+                   (((*(uint *)(opChunkScratchWord + 0xc) & 0x3fc0000) == 0x1b40000 &&
+                    (((*(uint *)(opChunkScratchWord + 0x14) & 0xe0000) == 0x60000 &&
+                     (*(ushort *)(opChunkScratchWord + 0x1a) == outputReg)))))) {
                   outputIsRead = true;
                   break;
                 }
@@ -1059,24 +1063,24 @@ int TGenericLinker__FixOutputReads(this)
                 operandCursor = operandCursor + 8;
               } while (operandIdx < operandCount);
             }
-            (*((unsigned int *)((char *)&fr + 4))) = *(int *)((*((unsigned int *)((char *)&fr + 4))) + 8);
-          } while ((*((unsigned int *)((char *)&fr + 4))) != 0);
+            opChunkScratchWord = *(int *)(opChunkScratchWord + 8);
+          } while (opChunkScratchWord != 0);
           if (outputIsRead) {
-            (*((unsigned int *)((char *)&fr + 0))) = 0;
-            (*((int *)((char *)&fr + 8))) = (*((unsigned int *)((char *)&fr + 4)));
-            (*((int *)((char *)&fr + 12))) = (*((unsigned int *)((char *)&fr + 4)));
+            tempUsageFlags = 0;
+            tempUsageWord2 = opChunkScratchWord;
+            tempUsageWord3 = opChunkScratchWord;
             maxIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(*(int *)(stageEntry + 0x30) + 4));
-            (*((unsigned int *)((char *)&fr + 4))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 4))) + 0)),(short)maxIndex + 1);
-            (*((unsigned int *)((char *)&fr + 0))) = (*(uint *)(outputSymbol + 0xc) >> 0x18 & 3) << 0x18 |
+            opChunkScratchWord = CONCAT22((*(unsigned short *)((unsigned char *)&(opChunkScratchWord) + 0)),(short)maxIndex + 1);
+            tempUsageFlags = (*(uint *)(outputSymbol + 0xc) >> 0x18 & 3) << 0x18 |
                        (*(uint *)(outputSymbol + 0xc) >> 0x1a & 7) << 0x1a |
-                       *(uint *)(outputSymbol + 0xc) & 0xe0000000 | (*((unsigned int *)((char *)&fr + 0))) & 0xffffff;
-            _PPStreamAddTempUsage(*(undefined4 *)(stageEntry + 0x30),((unsigned int *)((char *)&fr + 0)));
+                       *(uint *)(outputSymbol + 0xc) & 0xe0000000 | tempUsageFlags & 0xffffff;
+            _PPStreamAddTempUsage(*(undefined4 *)(stageEntry + 0x30),&tempUsageFlags);
             for (opChunk = **(int **)(*(int *)(stageEntry + 0x30) + 0x20); opChunk != 0;
                 opChunk = *(int *)(opChunk + 8)) {
               if (((*(uint *)(opChunk + 0x14) & 0xe0000) == 0x60000) &&
                  (*(ushort *)(opChunk + 0x1a) == outputReg)) {
                 *(uint *)(opChunk + 0x14) = *(uint *)(opChunk + 0x14) & 0xfff1ffff | 0x20000;
-                *(undefined2 *)(opChunk + 0x1a) = (*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 4))) + 2));
+                *(undefined2 *)(opChunk + 0x1a) = (*(unsigned short *)((unsigned char *)&(opChunkScratchWord) + 2));
               }
               chunkHeaderWord = *(uint *)(opChunk + 0xc);
               operandIdx = 0;
@@ -1086,7 +1090,7 @@ int TGenericLinker__FixOutputReads(this)
                   if (((*(uint *)(operandCursor2 + 0xc) >> 0x17 & 7) == 3) &&
                      (*(ushort *)(operandCursor2 + 0x12) == outputReg)) {
                     *(uint *)(operandCursor2 + 0xc) = *(uint *)(operandCursor2 + 0xc) & 0xfc7fffff | 0x800000;
-                    *(undefined2 *)(operandCursor2 + 0x12) = (*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 4))) + 2));
+                    *(undefined2 *)(operandCursor2 + 0x12) = (*(unsigned short *)((unsigned char *)&(opChunkScratchWord) + 2));
                     chunkHeaderWord = *(uint *)(opChunk + 0xc);
                   }
                   operandIdx = operandIdx + 1;
@@ -1115,7 +1119,7 @@ int TGenericLinker__FixOutputReads(this)
                 mainReached = true;
               }
               if ((mainReached) && ((chunkHeader & 0x3fc0000) == 0x1340000)) {
-                componentCount = (*((unsigned int *)((char *)&fr + 0))) >> 0x18 & 3;
+                componentCount = tempUsageFlags >> 0x18 & 3;
                 opRecord[opDest0_IDX] = componentCount << 10 | 0x6c;
                 opRecord[opSrc1A_IDX] = 0;
                 opRecord[opSrc1B_IDX] = 0;
@@ -1144,12 +1148,12 @@ loopSetOpDest03:
                     goto loopSetOpDest03;
                   }
                 }
-                componentCount = (*((unsigned int *)((char *)&fr + 0))) >> 0x18 & 3;
-                opRecord[opFlags_IDX] = ((*((unsigned int *)((char *)&fr + 0))) >> 0x1d & 3) << 0x12 |
-                           componentCount << 0x1a | ((*((unsigned int *)((char *)&fr + 0))) >> 0x1a & 7) << 0x17;
+                componentCount = tempUsageFlags >> 0x18 & 3;
+                opRecord[opFlags_IDX] = (tempUsageFlags >> 0x1d & 3) << 0x12 |
+                           componentCount << 0x1a | (tempUsageFlags >> 0x1a & 7) << 0x17;
                 opRecord[opDest0_IDX] = opRecord[opDest0_IDX] | 0x60000;
                 opRecord[opSrc0A_IDX] = componentCount << 0xc | 0x8d8000;
-                opRecord[opSrc0B_IDX] = (*((unsigned int *)((char *)&fr + 4))) & 0xffff;
+                opRecord[opSrc0B_IDX] = opChunkScratchWord & 0xffff;
                 opRecord[opDest1_IDX] = (uint)outputReg;
                 insertedOp = _PPStreamInsertOperationAfterChunk
                                   (*(undefined4 *)(this + stageOffset + 0x30),opRecord,0,0,
@@ -1187,6 +1191,11 @@ loopSetOpDest03:
 #undef opAuxB_IDX
 #undef opLine_IDX
 #undef opWord13_IDX
+#undef tempUsageFlags
+#undef opChunkScratchWord
+#undef tempUsageWord2
+#undef tempUsageWord3
+
 /* TGenericLinker__OptimizeFunctionIO @ 0x97bb419c (696 bytes) */
 int TGenericLinker__OptimizeFunctionIO(this)
   unsigned char * this;
@@ -1957,7 +1966,7 @@ int TGenericLinker__AllocateTextureUnitsForVaryings(this)
   int usedSetCount;
   void *infoSink;
   uint copyCountdown;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 224), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 224; base -224); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     uint slotPlanSlot [14];   /* -0xe0 */
     undefined4 opRecordWord6Slot;   /* -0xa8 */
@@ -1980,6 +1989,22 @@ int TGenericLinker__AllocateTextureUnitsForVaryings(this)
     uint *opRecordSlot;   /* -0x58 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define slotPlan ((unsigned int *)((char *)&fr + 0))
+  #define opRecordWord6 (*((unsigned int *)((char *)&fr + 56)))
+  #define opRecordWord7 (*((unsigned int *)((char *)&fr + 60)))
+  #define opRecordWord8 (*((unsigned int *)((char *)&fr + 64)))
+  #define opRecordWord9 (*((unsigned int *)((char *)&fr + 68)))
+  #define opRecordWord10 (*((unsigned int *)((char *)&fr + 72)))
+  #define opRecordWord11 (*((unsigned int *)((char *)&fr + 76)))
+  #define opRecordWord12 (*((unsigned int *)((char *)&fr + 80)))
+  #define opRecordWord13 (*((unsigned int *)((char *)&fr + 84)))
+  #define outputBindingWord (*((unsigned int *)((char *)&fr + 96)))
+  #define outputBindingChunkIndex (*((unsigned int *)((char *)&fr + 100)))
+  #define attribBindingWord (*((unsigned int *)((char *)&fr + 112)))
+  #define attribBindingChunkIndex (*((unsigned int *)((char *)&fr + 116)))
+  #define vec4Index (*((unsigned int *)((char *)&fr + 128)))
+  #define insideMain (*((int *)((char *)&fr + 132)))
+  #define opRecord (*((uint * *)((char *)&fr + 136)))
   
   *(undefined4 *)(this + 0x74) = 0xffffffff;
   *(undefined4 *)(this + 0x78) = 0;
@@ -2109,7 +2134,7 @@ int TGenericLinker__AllocateTextureUnitsForVaryings(this)
                                           *(char **)(parseSymbol + 0x14));
               if (((vertexSymbol == (int *)0x0) ||
                   (typeOrVec4Count = (uint)*(ushort *)(parseSymbol + 0x2c), typeOrVec4Count != *(ushort *)(vertexSymbol + 0xb)))
-                 || ((*(char *)*vertexSymbol != '\0' || ((*((unsigned int *)((char *)&fr + 128))) = 0, vertexSymbol[0x17] == 0)))) {
+                 || ((*(char *)*vertexSymbol != '\0' || (vec4Index = 0, vertexSymbol[0x17] == 0)))) {
                 success = 0;
                 if (vertexSymbol == (int *)0x0) {
 code_r0x97bb689c:
@@ -2156,16 +2181,16 @@ override_jmp_97bb67f0_case_0:
                 _free(messageText);
               }
               else {
-                while (typeOrVec4Count = ((int (*)())GetVec4sForType)(typeOrVec4Count), (*((unsigned int *)((char *)&fr + 128))) < typeOrVec4Count) {
-                  ((unsigned int *)((char *)&fr + 0))[7] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[3] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[4] = 0xffffffff;
+                while (typeOrVec4Count = ((int (*)())GetVec4sForType)(typeOrVec4Count), vec4Index < typeOrVec4Count) {
+                  slotPlan[7] = 0xffffffff;
+                  slotPlan[3] = 0xffffffff;
+                  slotPlan[4] = 0xffffffff;
                   slotCursor = 0;
-                  ((unsigned int *)((char *)&fr + 0))[5] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[6] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[0] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[1] = 0xffffffff;
-                  ((unsigned int *)((char *)&fr + 0))[2] = 0xffffffff;
+                  slotPlan[5] = 0xffffffff;
+                  slotPlan[6] = 0xffffffff;
+                  slotPlan[0] = 0xffffffff;
+                  slotPlan[1] = 0xffffffff;
+                  slotPlan[2] = 0xffffffff;
                   do {
                     slotsFree = true;
                     if (componentCount == 2) {
@@ -2201,7 +2226,7 @@ code_r0x97bb5b90:
                     slotsFree = !slotsFree;
                     if ((!slotsFree) && (component = 0, componentCount != 0)) {
                       slotMapCursor = (int *)(slotCursor * 4 + slotMap);
-                      slotPlanCursor = ((unsigned int *)((char *)&fr + 0));
+                      slotPlanCursor = slotPlan;
                       copyCountdown = componentCount;
                       do {
                         usedMask = *(uint *)(this + 0x78);
@@ -2260,7 +2285,7 @@ code_r0x97bb5cd0:
                         runComponent = 0;
                         if (componentCount != 0) {
                           slotMapCursor = (int *)((slotCursor + (offsetInRun - 1)) * 4 + slotMap);
-                          slotPlanCursor = ((unsigned int *)((char *)&fr + 0));
+                          slotPlanCursor = slotPlan;
                           copyCountdown = componentCount;
                           do {
                             usedMask = *(uint *)(this + 0x78);
@@ -2288,10 +2313,10 @@ code_r0x97bb5cd0:
                           placedNext = placed;
                           if (*(int *)(scanIndex * 4 + slotMap) == 0) {
                             setNo = ((int)scanIndex >> 2) + (uint)((int)scanIndex < 0 && (scanIndex & 3) != 0);
-                            ((unsigned int *)((char *)&fr + 0))[placed] = setNo;
+                            slotPlan[placed] = setNo;
                             placedNext = placed + 1;
                             *(uint *)(this + 0x78) = *(uint *)(this + 0x78) | 1 << (setNo & 0x3f);
-                            ((unsigned int *)((char *)&fr + 0))[placed + 4] = scanIndex + setNo * -4;
+                            slotPlan[placed + 4] = scanIndex + setNo * -4;
                             *(int *)(scanIndex * 4 + slotMap) = allocationId;
                           }
                           if (placedNext == componentCount) {
@@ -2315,7 +2340,7 @@ code_r0x97bb5cd0:
                   }
                   else {
                     functionTable = *(unsigned char **)(this + 0x38);
-                    (*((int *)((char *)&fr + 132))) = 0;
+                    insideMain = 0;
                     functionIndex = 0;
                     if ((functionTable != (unsigned char *)0x0) && (*(int *)(functionTable + 4) != 0)) {
                       while( true ) {
@@ -2332,16 +2357,16 @@ code_r0x97bb5cd0:
                         opChunk = *(int *)(opChunk + 8)) {
                       opIndex = FunctionTable__getFirstOp(*(unsigned char **)(this + 0x38),functionIndex);
                       if (opIndex == (*(uint *)(opChunk + 0xc) & 0x3ffff)) {
-                        (*((int *)((char *)&fr + 132))) = 1;
+                        insideMain = 1;
                       }
-                      if ((((*((int *)((char *)&fr + 132))) != 0) && ((*(uint *)(opChunk + 0xc) & 0x3fc0000) == 0x1340000))
+                      if (((insideMain != 0) && ((*(uint *)(opChunk + 0xc) & 0x3fc0000) == 0x1340000))
                          && (componentIndex = 0, componentCount != 0)) {
                         planOffset = 0;
-                        (*((uint * *)((char *)&fr + 136))) = ((unsigned int *)((char *)&fr + 0)) + 8;
+                        opRecord = slotPlan + 8;
 code_r0x97bb5ec0:
                         ppStreamManager = *(int *)(this + 0x30);
                         setComponent = 0;
-                        setIndex = *(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset);
+                        setIndex = *(uint *)((int)slotPlan + planOffset);
                         for (bindingChunk = **(int **)(ppStreamManager + 0x1c); bindingChunk != 0;
                             bindingChunk = *(int *)(bindingChunk + 8)) {
                           if (((*(uint *)(bindingChunk + 0xc) & 0xf0000) == 0x60000) &&
@@ -2352,23 +2377,23 @@ code_r0x97bb5ec0:
                             goto code_r0x97bb5f28;
                           }
                         }
-                        (*((unsigned int *)((char *)&fr + 100))) = 0;
-                        (*((unsigned int *)((char *)&fr + 96))) = setIndex & 0x1f | 0x4060000;
+                        outputBindingChunkIndex = 0;
+                        outputBindingWord = setIndex & 0x1f | 0x4060000;
                         slotMapCursor = (int *)(setIndex * 0x10 + slotMap + 0xc);
                         lastComponent = 3;
                         do {
                           mapWord = *slotMapCursor;
                           slotMapCursor = slotMapCursor + -1;
                           if (mapWord != 0) {
-                            (*((unsigned int *)((char *)&fr + 96))) = (lastComponent & 3) << 0x18 | setIndex & 0x1f | 0x4060000;
+                            outputBindingWord = (lastComponent & 3) << 0x18 | setIndex & 0x1f | 0x4060000;
                             break;
                           }
                           lastComponent = lastComponent - 1;
                         } while (-1 < (int)lastComponent);
                         maxIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(ppStreamManager + 0x1c));
                         bindingChunkIndex = (short)maxIndex + 1;
-                        (*((unsigned int *)((char *)&fr + 100))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 100))) + 0)),bindingChunkIndex);
-                        _PPStreamAddOutputBinding(*(undefined4 *)(this + 0x30),((unsigned int *)((char *)&fr + 96)));
+                        outputBindingChunkIndex = CONCAT22((*(unsigned short *)((unsigned char *)&(outputBindingChunkIndex) + 0)),bindingChunkIndex);
+                        _PPStreamAddOutputBinding(*(undefined4 *)(this + 0x30),&outputBindingWord);
 code_r0x97bb5fe4:
                         ppStreamManager = *(int *)(this + 0x30);
                         goto code_r0x97bb5fe8;
@@ -2396,7 +2421,7 @@ code_r0x97bb61d0:
                       if (opIndex == (*(uint *)(opChunk + 0xc) & 0x3ffff)) {
                         componentIndex = 0;
                         if (componentCount != 0) {
-                          (*((uint * *)((char *)&fr + 136))) = ((unsigned int *)((char *)&fr + 0)) + 8;
+                          opRecord = slotPlan + 8;
                           planOffset = 0;
                           goto code_r0x97bb62a8;
                         }
@@ -2406,7 +2431,7 @@ code_r0x97bb61d0:
                   }
 code_r0x97bb6720:
                   typeOrVec4Count = (uint)*(ushort *)(parseSymbol + 0x2c);
-                  (*((unsigned int *)((char *)&fr + 128))) = (*((unsigned int *)((char *)&fr + 128))) + 1;
+                  vec4Index = vec4Index + 1;
                 }
               }
             }
@@ -2454,30 +2479,30 @@ code_r0x97bb5f28:
     }
   }
 code_r0x97bb5fe8:
-  (*((unsigned int *)((char *)&fr + 56))) = 0;
-  (*((unsigned int *)((char *)&fr + 60))) = 0;
-  (*((unsigned int *)((char *)&fr + 64))) = 0;
-  (*((unsigned int *)((char *)&fr + 68))) = 0;
-  (*((unsigned int *)((char *)&fr + 72))) = 0;
-  (*((unsigned int *)((char *)&fr + 76))) = 0;
-  ((unsigned int *)((char *)&fr + 0))[9] = 0;
+  opRecordWord6 = 0;
+  opRecordWord7 = 0;
+  opRecordWord8 = 0;
+  opRecordWord9 = 0;
+  opRecordWord10 = 0;
+  opRecordWord11 = 0;
+  slotPlan[9] = 0;
   vertexDestWord = 0x60000;
   vertexSrcWord = 0x800000;
-  ((unsigned int *)((char *)&fr + 0))[8] = 0x20000000;
-  ((unsigned int *)((char *)&fr + 0))[0xc] = 0x800000;
-  ((unsigned int *)((char *)&fr + 0))[10] = 0x60000;
-  (*((unsigned int *)((char *)&fr + 80))) = *(undefined4 *)(opChunk + 0x3c);
-  ((unsigned int *)((char *)&fr + 0))[0xb] = (uint)bindingChunkIndex;
-  (*((unsigned int *)((char *)&fr + 84))) = 0;
-  ((unsigned int *)((char *)&fr + 0))[0xd] = (uint)(ushort)(*(short *)(*vertexSymbol + 0x12) + (short)(*((unsigned int *)((char *)&fr + 128))));
-  planSet = *(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset);
+  slotPlan[8] = 0x20000000;
+  slotPlan[0xc] = 0x800000;
+  slotPlan[10] = 0x60000;
+  opRecordWord12 = *(undefined4 *)(opChunk + 0x3c);
+  slotPlan[0xb] = (uint)bindingChunkIndex;
+  opRecordWord13 = 0;
+  slotPlan[0xd] = (uint)(ushort)(*(short *)(*vertexSymbol + 0x12) + (short)vec4Index);
+  planSet = *(uint *)((int)slotPlan + planOffset);
   while ((planSet == setIndex && (componentIndex < componentCount))) {
-    planComponent = *(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset + 0x10);
+    planComponent = *(uint *)((int)slotPlan + planOffset + 0x10);
     if (planComponent == 1) {
       vertexDestWord = (setComponent & 3) << 6 | vertexDestWord & 0xffffff3f | 0x4000;
 code_r0x97bb60fc:
       vertexDestWord = (planComponent & 3) << 10 | vertexDestWord & 0xfffff3ff;
-      ((unsigned int *)((char *)&fr + 0))[10] = vertexDestWord;
+      slotPlan[10] = vertexDestWord;
     }
     else {
       if (1 < (int)planComponent) {
@@ -2499,7 +2524,7 @@ code_r0x97bb6108:
     if (setComponent == 1) {
       vertexSrcWord = (componentIndex & 3) << 0x13 | vertexSrcWord & 0xffe7ffff;
 code_r0x97bb6150:
-      ((unsigned int *)((char *)&fr + 0))[0xc] = vertexSrcWord;
+      slotPlan[0xc] = vertexSrcWord;
     }
     else {
       if (1 < (int)setComponent) {
@@ -2521,11 +2546,11 @@ code_r0x97bb6154:
     componentIndex = componentIndex + 1;
     setComponent = setComponent + 1;
     planOffset = componentIndex * 4;
-    planSet = ((unsigned int *)((char *)&fr + 0))[componentIndex];
+    planSet = slotPlan[componentIndex];
   }
-  ((unsigned int *)((char *)&fr + 0))[0xc] = (setComponent - 1) * 0x1000 & 0x3000 | vertexSrcWord;
-  ((unsigned int *)((char *)&fr + 0))[9] = (setComponent - 1) * 0x4000000 & 0xc000000 | 0x800000;
-  insertedOp = _PPStreamInsertOperationAfterChunk(ppStreamManager,(*((uint * *)((char *)&fr + 136))),0,0,*(undefined4 *)(opChunk + 4));
+  slotPlan[0xc] = (setComponent - 1) * 0x1000 & 0x3000 | vertexSrcWord;
+  slotPlan[9] = (setComponent - 1) * 0x4000000 & 0xc000000 | 0x800000;
+  insertedOp = _PPStreamInsertOperationAfterChunk(ppStreamManager,opRecord,0,0,*(undefined4 *)(opChunk + 4));
   _PPStreamChangeBranchTargets
             (*(undefined4 *)(this + 0x30),*(uint *)(opChunk + 0xc) & 0x3ffff,
              *(uint *)(insertedOp + 0xc) & 0x3ffff);
@@ -2533,7 +2558,7 @@ code_r0x97bb6154:
   goto code_r0x97bb5ec0;
 code_r0x97bb62a8:
   setComponent = 0;
-  setIndex = *(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset);
+  setIndex = *(uint *)((int)slotPlan + planOffset);
   for (bindingChunk = **(int **)(*(int *)(this + 0x34) + 0x18); bindingChunk != 0; bindingChunk = *(int *)(bindingChunk + 8)
       ) {
     if (((*(uint *)(bindingChunk + 0xc) & 0xf0000) == 0x70000) &&
@@ -2544,23 +2569,23 @@ code_r0x97bb62a8:
       goto code_r0x97bb630c;
     }
   }
-  (*((unsigned int *)((char *)&fr + 116))) = 0;
-  (*((unsigned int *)((char *)&fr + 112))) = setIndex & 0x1f | 0x4070000;
+  attribBindingChunkIndex = 0;
+  attribBindingWord = setIndex & 0x1f | 0x4070000;
   slotMapCursor = (int *)(setIndex * 0x10 + slotMap + 0xc);
   lastComponent = 3;
   do {
     mapWord = *slotMapCursor;
     slotMapCursor = slotMapCursor + -1;
     if (mapWord != 0) {
-      (*((unsigned int *)((char *)&fr + 112))) = (lastComponent & 3) << 0x18 | setIndex & 0x1f | 0x4070000;
+      attribBindingWord = (lastComponent & 3) << 0x18 | setIndex & 0x1f | 0x4070000;
       break;
     }
     lastComponent = lastComponent - 1;
   } while (-1 < (int)lastComponent);
   maxIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(*(int *)(this + 0x34) + 0x18));
   bindingChunkIndex = (short)maxIndex + 1;
-  (*((unsigned int *)((char *)&fr + 116))) = CONCAT22((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 116))) + 0)),bindingChunkIndex);
-  _PPStreamAddAttribBinding(*(undefined4 *)(this + 0x34),((unsigned int *)((char *)&fr + 112)));
+  attribBindingChunkIndex = CONCAT22((*(unsigned short *)((unsigned char *)&(attribBindingChunkIndex) + 0)),bindingChunkIndex);
+  _PPStreamAddAttribBinding(*(undefined4 *)(this + 0x34),&attribBindingWord);
   goto code_r0x97bb63d0;
   while (lastComponent = lastComponent - 1, -1 < (int)lastComponent) {
 code_r0x97bb630c:
@@ -2572,29 +2597,29 @@ code_r0x97bb630c:
     }
   }
 code_r0x97bb63d0:
-  (*((unsigned int *)((char *)&fr + 56))) = 0;
-  (*((unsigned int *)((char *)&fr + 60))) = 0;
-  (*((unsigned int *)((char *)&fr + 64))) = 0;
-  (*((unsigned int *)((char *)&fr + 68))) = 0;
-  (*((unsigned int *)((char *)&fr + 72))) = 0;
-  (*((unsigned int *)((char *)&fr + 76))) = 0;
-  ((unsigned int *)((char *)&fr + 0))[0xb] = 0;
-  ((unsigned int *)((char *)&fr + 0))[9] = 0;
+  opRecordWord6 = 0;
+  opRecordWord7 = 0;
+  opRecordWord8 = 0;
+  opRecordWord9 = 0;
+  opRecordWord10 = 0;
+  opRecordWord11 = 0;
+  slotPlan[0xb] = 0;
+  slotPlan[9] = 0;
   fragmentDestWord = 0x20000;
-  ((unsigned int *)((char *)&fr + 0))[8] = 0x20000000;
-  ((unsigned int *)((char *)&fr + 0))[10] = 0x20000;
-  (*((unsigned int *)((char *)&fr + 80))) = *(undefined4 *)(opChunk + 0x3c);
-  (*((unsigned int *)((char *)&fr + 84))) = 0;
+  slotPlan[8] = 0x20000000;
+  slotPlan[10] = 0x20000;
+  opRecordWord12 = *(undefined4 *)(opChunk + 0x3c);
+  opRecordWord13 = 0;
   fragmentSrcWord = 0;
-  ((unsigned int *)((char *)&fr + 0))[0xd] = (uint)bindingChunkIndex;
-  ((unsigned int *)((char *)&fr + 0))[0xc] = 0;
-  planSet = *(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset);
-  ((unsigned int *)((char *)&fr + 0))[0xb] = (uint)(ushort)(*(short *)(*(int *)parseSymbol + 0x12) + (short)(*((unsigned int *)((char *)&fr + 128))));
+  slotPlan[0xd] = (uint)bindingChunkIndex;
+  slotPlan[0xc] = 0;
+  planSet = *(uint *)((int)slotPlan + planOffset);
+  slotPlan[0xb] = (uint)(ushort)(*(short *)(*(int *)parseSymbol + 0x12) + (short)vec4Index);
   while ((planSet == setIndex && (componentIndex < componentCount))) {
     if (setComponent == 1) {
       fragmentDestWord = (componentIndex & 3) << 6 | fragmentDestWord & 0xffffff3f | 0x4000;
 code_r0x97bb64dc:
-      ((unsigned int *)((char *)&fr + 0))[10] = fragmentDestWord;
+      slotPlan[10] = fragmentDestWord;
     }
     else {
       if (1 < (int)setComponent) {
@@ -2615,23 +2640,23 @@ code_r0x97bb64dc:
     }
 code_r0x97bb64e0:
     if (setComponent == 1) {
-      fragmentSrcWord = (*(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset + 0x10) & 3) << 0x13 | fragmentSrcWord & 0xffe7ffff;
+      fragmentSrcWord = (*(uint *)((int)slotPlan + planOffset + 0x10) & 3) << 0x13 | fragmentSrcWord & 0xffe7ffff;
 code_r0x97bb6544:
-      ((unsigned int *)((char *)&fr + 0))[0xc] = fragmentSrcWord;
+      slotPlan[0xc] = fragmentSrcWord;
     }
     else {
       if (1 < (int)setComponent) {
         if (setComponent == 2) {
-          fragmentSrcWord = (*(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset + 0x10) & 3) << 0x11 | fragmentSrcWord & 0xfff9ffff;
+          fragmentSrcWord = (*(uint *)((int)slotPlan + planOffset + 0x10) & 3) << 0x11 | fragmentSrcWord & 0xfff9ffff;
         }
         else {
           if (setComponent != 3) goto code_r0x97bb6548;
-          fragmentSrcWord = (*(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset + 0x10) & 3) << 0xf | fragmentSrcWord & 0xfffe7fff;
+          fragmentSrcWord = (*(uint *)((int)slotPlan + planOffset + 0x10) & 3) << 0xf | fragmentSrcWord & 0xfffe7fff;
         }
         goto code_r0x97bb6544;
       }
       if (setComponent == 0) {
-        fragmentSrcWord = (*(uint *)((int)((unsigned int *)((char *)&fr + 0)) + planOffset + 0x10) & 3) << 0x15 | fragmentSrcWord & 0xff9fffff;
+        fragmentSrcWord = (*(uint *)((int)slotPlan + planOffset + 0x10) & 3) << 0x15 | fragmentSrcWord & 0xff9fffff;
         goto code_r0x97bb6544;
       }
     }
@@ -2639,12 +2664,12 @@ code_r0x97bb6548:
     componentIndex = componentIndex + 1;
     setComponent = setComponent + 1;
     planOffset = componentIndex * 4;
-    planSet = ((unsigned int *)((char *)&fr + 0))[componentIndex];
+    planSet = slotPlan[componentIndex];
   }
   lastComponentCount = setComponent - 1;
-  ((unsigned int *)((char *)&fr + 0))[0xc] = lastComponentCount * 0x1000 & 0x3000U | fragmentSrcWord;
-  ((unsigned int *)((char *)&fr + 0))[10] = lastComponentCount * 0x400 & 0xc00U | fragmentDestWord & 0xfffff3ff;
-  ((unsigned int *)((char *)&fr + 0))[9] = lastComponentCount * 0x4000000 & 0xc000000U | 0x800000;
+  slotPlan[0xc] = lastComponentCount * 0x1000 & 0x3000U | fragmentSrcWord;
+  slotPlan[10] = lastComponentCount * 0x400 & 0xc00U | fragmentDestWord & 0xfffff3ff;
+  slotPlan[9] = lastComponentCount * 0x4000000 & 0xc000000U | 0x800000;
   firstOp = FunctionTable__getFirstOp(*(unsigned char **)(this + 0x3c),functionIndex);
   if (firstOp == (*(uint *)(opChunk + 0xc) & 0x3ffff)) {
     lastIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(*(int *)(this + 0x34) + 0x20));
@@ -2654,7 +2679,7 @@ code_r0x97bb6548:
               (*(undefined4 *)(this + 0x34),firstOpValue,*(uint *)(opChunk + 0xc) & 0x3ffff);
   }
   insertedOp = _PPStreamInsertOperationAfterChunk
-                     (*(undefined4 *)(this + 0x34),(*((uint * *)((char *)&fr + 136))),0,1,*(undefined4 *)(opChunk + 4));
+                     (*(undefined4 *)(this + 0x34),opRecord,0,1,*(undefined4 *)(opChunk + 4));
   if (insertedOp != 0) {
     FunctionTable__setFirstOp(*(unsigned char **)(this + 0x3c),functionIndex,0);
     for (fragmentChunk = **(int **)(*(int *)(this + 0x34) + 0x24); opChunk = insertedOp, fragmentChunk != 0;
@@ -2669,6 +2694,22 @@ code_r0x97bb6548:
   if (componentCount <= componentIndex) goto code_r0x97bb6720;
   goto code_r0x97bb62a8;
 }
+#undef slotPlan
+#undef opRecordWord6
+#undef opRecordWord7
+#undef opRecordWord8
+#undef opRecordWord9
+#undef opRecordWord10
+#undef opRecordWord11
+#undef opRecordWord12
+#undef opRecordWord13
+#undef outputBindingWord
+#undef outputBindingChunkIndex
+#undef attribBindingWord
+#undef attribBindingChunkIndex
+#undef vec4Index
+#undef insideMain
+#undef opRecord
 
 /* TGenericLinker__CoalesceCommonUniforms @ 0x97bb6b48 (484 bytes) */
 int TGenericLinker__CoalesceCommonUniforms(this)

@@ -3754,7 +3754,7 @@ int _PPCRuntimeCompilerSaveRegisterToMemory(compiler, regIndex)
   uint *codeWritePtr;
   uint ppcInstWord;
   int scalarRecord;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 80), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     uint *descOffsetsSlot;   /* -0x50 */
     undefined4 descBankSlot;   /* -0x4c */
@@ -3766,6 +3766,14 @@ int _PPCRuntimeCompilerSaveRegisterToMemory(compiler, regIndex)
     uint descWriteMaskSlot;   /* -0x34 */
     undefined1 tail_pad [64];
   } fr __attribute__((aligned(8)));
+  #define descOffsets (*((uint * *)((char *)&fr + 0)))
+  #define descBank (*((unsigned int *)((char *)&fr + 4)))
+  #define descSwizzle (*((unsigned int *)((char *)&fr + 8)))
+  #define descIndexInfo (*((unsigned int *)((char *)&fr + 12)))
+  #define descStorage (*((unsigned int *)((char *)&fr + 16)))
+  #define descFlags5 (*((unsigned int *)((char *)&fr + 20)))
+  #define descType (*((unsigned int *)((char *)&fr + 24)))
+  #define descWriteMask (*((unsigned int *)((char *)&fr + 28)))
   
   if (*(int *)(compiler + 0xe4c) == 0) {
     scalarRecord = regIndex * 0x38 + compiler;
@@ -3784,19 +3792,19 @@ loopStoreCodeWritePtr:
     if (*(int *)(fieldInstWord + 0x700) != 0) {
       return;
     }
-    _memcpy(((uint * *)((char *)&fr + 0)),fieldInstWord + 0x708,0x24);
-    offsetTable = (*((uint * *)((char *)&fr + 0)));
+    _memcpy(&descOffsets,fieldInstWord + 0x708,0x24);
+    offsetTable = descOffsets;
     fieldInstWord = *(ushort *)(fieldInstWord + 0x718) + 5;
-    _PPEmulatorVariableMaskFromSwizzle(((uint * *)((char *)&fr + 0)));
-    if ((*(unsigned char *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 28))) + 0)) == '\x0f') {
+    _PPEmulatorVariableMaskFromSwizzle(&descOffsets);
+    if ((*(unsigned char *)((unsigned char *)&(descWriteMask) + 0)) == '\x0f') {
       programTarget = *(int *)(*(int *)(compiler + 0xe24) + 0x38);
-      if ((((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 16))) + 0)) == 1)) && (*offsetTable == 0)) {
+      if ((((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)&(descStorage) + 0)) == 1)) && (*offsetTable == 0)) {
         codeCursor2 = *(uint **)(compiler + 0xe30);
         *codeCursor2 = regIndex << 0x10 | regIndex << 0xb | 0x12600484;
         *(uint **)(compiler + 0xe30) = codeCursor2 + 1;
         return;
       }
-      if ((char)(*((unsigned int *)((char *)&fr + 16))) == '\0') {
+      if ((char)descStorage == '\0') {
         if (*offsetTable == 0) {
           codeWritePtr = *(uint **)(compiler + 0xe30);
           vectorInstWord = regIndex << 0x15 | fieldInstWord * 0x800 | 0x7c0001ce;
@@ -3807,7 +3815,7 @@ loopStoreCodeWritePtr:
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c0079ce;
       }
       else {
-        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,(*((uint * *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),(*((unsigned int *)((char *)&fr + 8))),(*((unsigned int *)((char *)&fr + 12))),(*((unsigned int *)((char *)&fr + 16))),(*((unsigned int *)((char *)&fr + 20))),(*((unsigned int *)((char *)&fr + 24))));
+        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
         ppcInstWord = 0x82ef0000;
         codeCursor2 = *(uint **)(compiler + 0xe30);
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00b9ce;
@@ -3815,34 +3823,34 @@ loopStoreCodeWritePtr:
     }
     else {
       programTarget = *(int *)(*(int *)(compiler + 0xe24) + 0x38);
-      if (((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 16))) + 0)) == 1)) {
+      if (((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)&(descStorage) + 0)) == 1)) {
         codeCursor = *(undefined4 **)(compiler + 0xe30);
         codeCursor[1] = 0x10836a8c;
         *codeCursor = 0x10694c84;
         *(undefined4 **)(compiler + 0xe30) = codeCursor + 3;
         vectorInstWord2 = 0x1063212c;
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x1000000) == 0) {
+        if ((descWriteMask & 0x1000000) == 0) {
           vectorInstWord2 = 0x1063492c;
         }
         codeCursor[2] = vectorInstWord2;
         codeCursor = *(undefined4 **)(compiler + 0xe30);
         vectorInstWord2 = 0x1063212c;
         *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x2000000) == 0) {
+        if ((descWriteMask & 0x2000000) == 0) {
           vectorInstWord2 = 0x1063492c;
         }
         *codeCursor = vectorInstWord2;
         codeCursor = *(undefined4 **)(compiler + 0xe30);
         vectorInstWord2 = 0x1063212c;
         *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x4000000) == 0) {
+        if ((descWriteMask & 0x4000000) == 0) {
           vectorInstWord2 = 0x1063492c;
         }
         *codeCursor = vectorInstWord2;
         codeCursor = *(undefined4 **)(compiler + 0xe30);
         vectorInstWord2 = 0x1063212c;
         *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x8000000) == 0) {
+        if ((descWriteMask & 0x8000000) == 0) {
           vectorInstWord2 = 0x1063492c;
         }
         *codeCursor = vectorInstWord2;
@@ -3851,7 +3859,7 @@ loopStoreCodeWritePtr:
         goto loopStoreCodeWritePtr;
       }
       programTarget = *(int *)(*(int *)(compiler + 0xe24) + 0x38);
-      if (((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)& (*((unsigned int *)((char *)&fr + 16))) + 0)) == 9)) {
+      if (((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)&(descStorage) + 0)) == 9)) {
         codeCursor = *(undefined4 **)(compiler + 0xe30);
         *codeCursor = 0x39e00210;
         codeCursor[1] = regIndex << 0x15 | 0x7c0379ce;
@@ -3859,26 +3867,26 @@ loopStoreCodeWritePtr:
         codeCursor[2] = 0xc1a30218;
         goto storeCompiler;
       }
-      if ((char)(*((unsigned int *)((char *)&fr + 16))) == '\0') {
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x1000000) != 0) {
+      if ((char)descStorage == '\0') {
+        if ((descWriteMask & 0x1000000) != 0) {
           codeCursor2 = *(uint **)(compiler + 0xe30);
           *codeCursor2 = (ushort)*offsetTable | 0x39e00000;
           codeCursor2[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00798e;
           *(uint **)(compiler + 0xe30) = codeCursor2 + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x2000000) != 0) {
+        if ((descWriteMask & 0x2000000) != 0) {
           codeCursor2 = *(uint **)(compiler + 0xe30);
           *codeCursor2 = *(ushort *)((int)offsetTable + 6) | 0x39e00000;
           codeCursor2[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00798e;
           *(uint **)(compiler + 0xe30) = codeCursor2 + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x4000000) != 0) {
+        if ((descWriteMask & 0x4000000) != 0) {
           codeCursor2 = *(uint **)(compiler + 0xe30);
           *codeCursor2 = *(ushort *)((int)offsetTable + 10) | 0x39e00000;
           codeCursor2[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00798e;
           *(uint **)(compiler + 0xe30) = codeCursor2 + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x8000000) == 0) {
+        if ((descWriteMask & 0x8000000) == 0) {
           return;
         }
         codeCursor2 = *(uint **)(compiler + 0xe30);
@@ -3886,26 +3894,26 @@ loopStoreCodeWritePtr:
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00798e;
       }
       else {
-        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,(*((uint * *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),(*((unsigned int *)((char *)&fr + 8))),(*((unsigned int *)((char *)&fr + 12))),(*((unsigned int *)((char *)&fr + 16))),(*((unsigned int *)((char *)&fr + 20))),(*((unsigned int *)((char *)&fr + 24))));
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x1000000) != 0) {
+        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
+        if ((descWriteMask & 0x1000000) != 0) {
           codeCursor = *(undefined4 **)(compiler + 0xe30);
           *codeCursor = 0x82ef0000;
           codeCursor[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00b98e;
           *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x2000000) != 0) {
+        if ((descWriteMask & 0x2000000) != 0) {
           codeCursor = *(undefined4 **)(compiler + 0xe30);
           *codeCursor = 0x82ef0004;
           codeCursor[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00b98e;
           *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x4000000) != 0) {
+        if ((descWriteMask & 0x4000000) != 0) {
           codeCursor = *(undefined4 **)(compiler + 0xe30);
           *codeCursor = 0x82ef0008;
           codeCursor[1] = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00b98e;
           *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
         }
-        if (((*((unsigned int *)((char *)&fr + 28))) & 0x8000000) == 0) {
+        if ((descWriteMask & 0x8000000) == 0) {
           return;
         }
         codeCursor2 = *(uint **)(compiler + 0xe30);
@@ -3922,6 +3930,14 @@ storeCompiler:
   *(uint **)(compiler + 0xe30) = codeWritePtr;
   return;
 }
+#undef descOffsets
+#undef descBank
+#undef descSwizzle
+#undef descIndexInfo
+#undef descStorage
+#undef descFlags5
+#undef descType
+#undef descWriteMask
 
 /* _PPCRuntimeCompilerDirtyRegister @ 0x97bd9964 (112 bytes) */
 int _PPCRuntimeCompilerDirtyRegister(compiler, regIndex)

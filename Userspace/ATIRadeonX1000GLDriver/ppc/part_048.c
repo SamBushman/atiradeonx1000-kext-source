@@ -6053,14 +6053,14 @@ int IRInst__foldResultScaleIntoUsers(producerInst, scaleExponent, program)
   uint *vector;
   int fillCount;
   double scaledConst;
-  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 248), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
+  /* the stock frame slots of this function as ONE object (#323), members at their stock offsets (struct offset = stock distance below the caller r1 + 248; base -248); size, alignment and place as the link step's ghidra_frame array. The names below are views of the object (rewrites.mirror_frame writes the same expressions): */
   struct {
     undefined1 validateScratchSlot [4];   /* -0xf8 */
     uint laneConstantsSlot;   /* -0xf4 */
-    undefined1 pad_10 [12];
+    undefined1 pad_8 [12];
     uint uniformKindSlot;   /* -0xe4 */
     float uniformValueSlot;   /* -0xe0 */
-    undefined1 pad_24 [20];
+    undefined1 pad_1c [20];
     undefined4 convHi1Slot;   /* -0xc8 */
     uint convLo1Slot;   /* -0xc4 */
     undefined4 convHi2Slot;   /* -0xc0 */
@@ -6086,6 +6086,33 @@ int IRInst__foldResultScaleIntoUsers(producerInst, scaleExponent, program)
     int doubleScaleExponentSlot;   /* -0x70 */
     undefined1 tail_pad [68];
   } fr __attribute__((aligned(8)));
+  #define validateScratch ((unsigned char *)((char *)&fr + 0))
+  #define laneConstants (*((unsigned int *)((char *)&fr + 4)))
+  #define uniformKind (*((unsigned int *)((char *)&fr + 20)))
+  #define uniformValue (*((float *)((char *)&fr + 24)))
+  #define convHi1 (*((unsigned int *)((char *)&fr + 48)))
+  #define convLo1 (*((unsigned int *)((char *)&fr + 52)))
+  #define convHi2 (*((unsigned int *)((char *)&fr + 56)))
+  #define convLo2 (*((unsigned int *)((char *)&fr + 60)))
+  #define convHi3 (*((unsigned int *)((char *)&fr + 64)))
+  #define convLo3 (*((unsigned int *)((char *)&fr + 68)))
+  #define convHi4 (*((unsigned int *)((char *)&fr + 72)))
+  #define convLo4 (*((unsigned int *)((char *)&fr + 76)))
+  #define convHi5 (*((unsigned int *)((char *)&fr + 80)))
+  #define convLo5 (*((unsigned int *)((char *)&fr + 84)))
+  #define convHi6 (*((unsigned int *)((char *)&fr + 88)))
+  #define convLo6 (*((unsigned int *)((char *)&fr + 92)))
+  #define convHi7 (*((unsigned int *)((char *)&fr + 96)))
+  #define convLo7 (*((unsigned int *)((char *)&fr + 100)))
+  #define convHi8 (*((unsigned int *)((char *)&fr + 104)))
+  #define convLo8 (*((unsigned int *)((char *)&fr + 108)))
+  #define otherSelectWord (*((unsigned int *)((char *)&fr + 112)))
+  #define savedDestSelect (*((int *)((char *)&fr + 116)))
+  #define savedSaturate (*((int *)((char *)&fr + 120)))
+  #define savedResultScale (*((int *)((char *)&fr + 124)))
+  #define block (*((int *)((char *)&fr + 128)))
+  #define afterInst (*((int *)((char *)&fr + 132)))
+  #define doubleScaleExponent (*((int *)((char *)&fr + 136)))
   
   testResult = (**(code **)(*producerInst + 0x24))(producerInst,scaleExponent,program);
   if ((((testResult == 0) ||
@@ -6140,18 +6167,18 @@ loopSetOperandSrc2:
               if ((producerInst != operandSrc) || (operandSrc = (int *)IRInst__getOperandSource(inst,2), producerInst != operandSrc)
                  ) {
                 if ((int)scaleExponent < 0) {
-                  (*((unsigned int *)((char *)&fr + 52))) = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
-                  (*((unsigned int *)((char *)&fr + 48))) = 0x43300000;
-                  scaleMultiplier = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 52)))) - 4503601774854144.0);
+                  convLo1 = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
+                  convHi1 = 0x43300000;
+                  scaleMultiplier = (float)((double)CONCAT44(0x43300000,convLo1) - 4503601774854144.0);
                 }
                 else {
-                  (*((unsigned int *)((char *)&fr + 56))) = 0x43300000;
-                  (*((unsigned int *)((char *)&fr + 60))) = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
-                  scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 60)))) - 4503601774854144.0)
+                  convHi2 = 0x43300000;
+                  convLo2 = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
+                  scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,convLo2) - 4503601774854144.0)
                   ;
                 }
                 fillCounter = 4;
-                laneConstPtr = ((unsigned int *)((char *)&fr + 4));
+                laneConstPtr = &laneConstants;
                 do {
                   *laneConstPtr = 0x7ffffffe;
                   laneConstPtr = laneConstPtr + 1;
@@ -6160,7 +6187,7 @@ loopSetOperandSrc2:
                 fillByteOffset = 0;
                 fillCount = 4;
                 do {
-                  *(float *)(fillByteOffset + (int)& (*((unsigned int *)((char *)&fr + 4)))) = scaleMultiplier;
+                  *(float *)(fillByteOffset + (int)&laneConstants) = scaleMultiplier;
                   fillByteOffset = fillByteOffset + 4;
                   fillCount = fillCount + -1;
                 } while (fillCount != 0);
@@ -6176,36 +6203,36 @@ loopSetOperandSrc2:
             goto loopSetCanFold;
           }
           uniformFound = IRInst__getOperandRecord(inst,0);
-          uniformFound = IRInst__getUniformSourceConstant(inst,2,*(undefined4 *)(uniformFound + 0x10),((unsigned int *)((char *)&fr + 20)));
-          uniformConstValue = (*((float *)((char *)&fr + 24)));
-          if (((uniformFound == 0) || ((*((unsigned int *)((char *)&fr + 20))) != 2)) ||
+          uniformFound = IRInst__getUniformSourceConstant(inst,2,*(undefined4 *)(uniformFound + 0x10),&uniformKind);
+          uniformConstValue = uniformValue;
+          if (((uniformFound == 0) || (uniformKind != 2)) ||
              (inst = (int *)IRInst__getOperandSource(inst,1), producerInst != inst)) goto loopSetCanFold;
           if ((int)scaleExponent < 0) {
-            (*((unsigned int *)((char *)&fr + 68))) = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
-            (*((unsigned int *)((char *)&fr + 64))) = 0x43300000;
-            scaleMultiplier2 = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 68)))) - 4503601774854144.0);
+            convLo3 = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
+            convHi3 = 0x43300000;
+            scaleMultiplier2 = (float)((double)CONCAT44(0x43300000,convLo3) - 4503601774854144.0);
           }
           else {
-            (*((unsigned int *)((char *)&fr + 72))) = 0x43300000;
-            (*((unsigned int *)((char *)&fr + 76))) = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
-            scaleMultiplier2 = 1.0 / (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 76)))) - 4503601774854144.0);
+            convHi4 = 0x43300000;
+            convLo4 = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
+            scaleMultiplier2 = 1.0 / (float)((double)CONCAT44(0x43300000,convLo4) - 4503601774854144.0);
           }
-          laneConstPtr = ((unsigned int *)((char *)&fr + 4));
+          laneConstPtr = &laneConstants;
           do {
             *laneConstPtr = 0x7ffffffe;
             laneConstPtr = laneConstPtr + 1;
-          } while (((unsigned int *)((char *)&fr + 20)) != laneConstPtr);
+          } while (&uniformKind != laneConstPtr);
           fillByteOffset = 0;
           fillCount = 4;
           do {
-            *(float *)(fillByteOffset + (int)& (*((unsigned int *)((char *)&fr + 4)))) = uniformConstValue * scaleMultiplier2;
+            *(float *)(fillByteOffset + (int)&laneConstants) = uniformConstValue * scaleMultiplier2;
             fillByteOffset = fillByteOffset + 4;
             fillCount = fillCount + -1;
           } while (fillCount != 0);
 setHwLimits:
           hwLimits = *(int **)(*(int *)(program + 8) + 0x30c);
           testResult = (**(code **)(*hwLimits + 0xe8))
-                            (hwLimits,((unsigned int *)((char *)&fr + 4)),((unsigned char *)((char *)&fr + 0)),0x10203,*(int *)(program + 8));
+                            (hwLimits,&laneConstants,validateScratch,0x10203,*(int *)(program + 8));
 joined_r0x001851e0:
           if (testResult == 0) goto loopSetCanFold;
         }
@@ -6216,7 +6243,7 @@ joined_r0x001851e0:
     }
     userIndex = userIndex - 1;
     if (-1 < (int)userIndex) {
-      (*((int *)((char *)&fr + 136))) = scaleExponent << 1;
+      doubleScaleExponent = scaleExponent << 1;
       do {
         if (0 < (int)userIndex) {
           prevUserIndex = userIndex - 1;
@@ -6271,7 +6298,7 @@ loopCheckUserInst:
           if ((userInst[0x21] == 2) &&
              ((operandSrc = (int *)IRInst__getOperandSource(userInst,1), producerInst == operandSrc &&
               (operandSrc = (int *)IRInst__getOperandSource(userInst,2), producerInst == operandSrc)))) {
-            userInst[0x49] = userInst[0x49] - (*((int *)((char *)&fr + 136)));
+            userInst[0x49] = userInst[0x49] - doubleScaleExponent;
           }
           else {
 loopStoreUserInst:
@@ -6283,19 +6310,19 @@ loopStoreUserInst:
             if (userOpcode != 0x13) {
               if (userOpcode == 0x14) {
                 operandRecordTmp = IRInst__getOperandRecord(userInst,0);
-                IRInst__getUniformSourceConstant(userInst,2,*(undefined4 *)(operandRecordTmp + 0x10),((unsigned int *)((char *)&fr + 20)));
+                IRInst__getUniformSourceConstant(userInst,2,*(undefined4 *)(operandRecordTmp + 0x10),&uniformKind);
                 if ((int)scaleExponent < 0) {
-                  (*((unsigned int *)((char *)&fr + 100))) = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
-                  (*((unsigned int *)((char *)&fr + 96))) = 0x43300000;
-                  scaleMultiplier = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 100)))) - 4503601774854144.0);
+                  convLo7 = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
+                  convHi7 = 0x43300000;
+                  scaleMultiplier = (float)((double)CONCAT44(0x43300000,convLo7) - 4503601774854144.0);
                 }
                 else {
-                  (*((unsigned int *)((char *)&fr + 104))) = 0x43300000;
-                  (*((unsigned int *)((char *)&fr + 108))) = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
-                  scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 108)))) - 4503601774854144.0)
+                  convHi8 = 0x43300000;
+                  convLo8 = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
+                  scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,convLo8) - 4503601774854144.0)
                   ;
                 }
-                scaledConst = (double)((*((float *)((char *)&fr + 24))) * scaleMultiplier);
+                scaledConst = (double)(uniformValue * scaleMultiplier);
                 IROperand__setModifierBits(userInst + 0x2f,1,0);
                 IROperand__setModifierBits(userInst + 0x2f,2,0);
                 ((void (*)())IRInst__makeLiteralVec4Float)(userInst,program,2,scaledConst,scaledConst,scaledConst,scaledConst);
@@ -6312,23 +6339,23 @@ setOperandSrc:
             if ((producerInst != operandSrc) || (operandSrc = (int *)IRInst__getOperandSource(userInst,2), producerInst != operandSrc))
             {
               if ((int)scaleExponent < 0) {
-                (*((unsigned int *)((char *)&fr + 84))) = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
-                (*((unsigned int *)((char *)&fr + 80))) = 0x43300000;
-                scaleMultiplier = (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 84)))) - 4503601774854144.0);
+                convLo5 = 1 << (-scaleExponent & 0x3f) ^ 0x80000000;
+                convHi5 = 0x43300000;
+                scaleMultiplier = (float)((double)CONCAT44(0x43300000,convLo5) - 4503601774854144.0);
               }
               else {
-                (*((unsigned int *)((char *)&fr + 88))) = 0x43300000;
-                (*((unsigned int *)((char *)&fr + 92))) = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
-                scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 92)))) - 4503601774854144.0);
+                convHi6 = 0x43300000;
+                convLo6 = 1 << (scaleExponent & 0x3f) ^ 0x80000000;
+                scaleMultiplier = 1.0 / (float)((double)CONCAT44(0x43300000,convLo6) - 4503601774854144.0);
               }
               scaledConst = (double)scaleMultiplier;
-              (*((int *)((char *)&fr + 132))) = userInst[1];
-              (*((int *)((char *)&fr + 128))) = userInst[0x56];
+              afterInst = userInst[1];
+              block = userInst[0x56];
               DList__unlink(userInst);
               operandRecordTmp = IRInst__getOperandRecord(userInst,0);
-              (*((int *)((char *)&fr + 116))) = *(int *)(operandRecordTmp + 0x10);
-              (*((int *)((char *)&fr + 124))) = userInst[0x49];
-              (*((int *)((char *)&fr + 120))) = userInst[0x48];
+              savedDestSelect = *(int *)(operandRecordTmp + 0x10);
+              savedResultScale = userInst[0x49];
+              savedSaturate = userInst[0x48];
               useCount = IRInst__useCount(userInst,program);
               savedField10 = userInst[4];
               operandSrc = (int *)IRInst__getOperandSource(userInst,1);
@@ -6350,7 +6377,7 @@ setOperandSrc:
               otherOperandRegOffset = userInst[operandIndex * 6 + 0x26];
               otherOperandReg = userInst[operandIndex * 6 + 0x25];
               operandRecord = IRInst__getOperandRecord(userInst,operandIndex);
-              (*((unsigned int *)((char *)&fr + 112))) = *(undefined4 *)(operandRecord + 0x10);
+              otherSelectWord = *(undefined4 *)(operandRecord + 0x10);
               otherOperandFlags = userInst[operandIndex * 6 + 0x28];
               operandVReg = IRInst__getOperandSource(userInst,operandIndex);
               (**(code **)(*userInst + 0xc))(userInst,1,*(undefined4 *)(program + 8));
@@ -6358,9 +6385,9 @@ setOperandSrc:
               userInst[4] = savedField10;
               userInst[0x25] = userInst[0x53];
               userInst[0x26] = 0;
-              userInst[0x27] = (*((int *)((char *)&fr + 116)));
-              userInst[0x48] = (*((int *)((char *)&fr + 120)));
-              userInst[0x49] = (*((int *)((char *)&fr + 124)));
+              userInst[0x27] = savedDestSelect;
+              userInst[0x48] = savedSaturate;
+              userInst[0x49] = savedResultScale;
               userInst[0x58] = useCount + *(int *)(program + 0x478);
               IRInst__setOperandSource(userInst,1,sourceDef,1,*(undefined4 *)(program + 8));
               operandRecordTmp = IRInst__getOperandRecord(userInst,1);
@@ -6375,11 +6402,11 @@ setOperandSrc:
               *(int *)(operandRecordTmp + 0xc) = otherOperandRegOffset;
               *(int *)(operandRecordTmp + 8) = otherOperandReg;
               operandRecordTmp = IRInst__getOperandRecord(userInst,3);
-              *(undefined4 *)(operandRecordTmp + 0x10) = (*((unsigned int *)((char *)&fr + 112)));
+              *(undefined4 *)(operandRecordTmp + 0x10) = otherSelectWord;
               IROperand__setModifierBits(userInst + 0x35,2,otherOperandFlags >> 1 & 1);
               IROperand__setModifierBits(userInst + 0x35,1,otherOperandFlags & 1);
               ((void (*)())IRInst__makeLiteralVec4Float)(userInst,program,2,scaledConst,scaledConst,scaledConst,scaledConst);
-              Block__insertInstAfter((*((int *)((char *)&fr + 128))),(*((int *)((char *)&fr + 132))),userInst);
+              Block__insertInstAfter(block,afterInst,userInst);
               goto setUserIndex;
             }
             goto loopStoreUserInst;
@@ -6396,6 +6423,33 @@ setUserIndex:
   }
   return canFold;
 }
+#undef validateScratch
+#undef laneConstants
+#undef uniformKind
+#undef uniformValue
+#undef convHi1
+#undef convLo1
+#undef convHi2
+#undef convLo2
+#undef convHi3
+#undef convLo3
+#undef convHi4
+#undef convLo4
+#undef convHi5
+#undef convLo5
+#undef convHi6
+#undef convLo6
+#undef convHi7
+#undef convLo7
+#undef convHi8
+#undef convLo8
+#undef otherSelectWord
+#undef savedDestSelect
+#undef savedSaturate
+#undef savedResultScale
+#undef block
+#undef afterInst
+#undef doubleScaleExponent
 
 /* Inst__tryDp3Add @ 0x1859bc (640 bytes) */
 int Inst__tryDp3Add(inst, program, compiler)
