@@ -17,7 +17,7 @@ be linked as it stands. This tool
 
 `build.sh` (run on the Tiger G5 with Apple gcc 4.0.1) compiles and links the dylib/bundle with the stock's install name and versions.
 """
-import sys, os, re, json, struct, collections, glob
+import sys, os, re, json, struct, collections, glob, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machoutil as mo
 import rewrites
@@ -1835,18 +1835,28 @@ void __cyg_profile_func_exit(void *fn, void *site) {}
 ''' % HEADER_SYM)
 # issue #229: the stock images were built by an optimising gcc that contracts a*b+c into one fused multiply-add; the -O0 rebuilt image does not, and rounds twice.
 # cfg "fuse_madd": every part is compiled to assembly, Tools/userspace/fuse_madd.py fuses the mul+add/sub pairs, and that assembly is assembled (the -O0 code is otherwise unchanged).
+EH_FROM_STOCK = bool(cfg.get('eh_frame_from_stock'))     # #325: the stock carries __TEXT,__eh_frame for its statically linked C++ runtime; give the image FDEs for the same functions
+if EH_FROM_STOCK:
+    import eh_frame_fdes
+    _eh = sorted(set(a for a, rng, aug, al in eh_frame_fdes.fdes(stock)))
+    _eh_labels = [cfg.get('label_overrides', {}).get(fn_by_addr[a], fn_label.get(fn_by_addr[a], fn_by_addr[a])) for a in _eh if a in fn_by_addr]
+    print('eh_frame: %d stock FDEs, %d functions named in the corpus' % (len(_eh), len(_eh_labels)))
+    open(os.path.join(out, 'eh_funcs.txt'), 'w').write('\n'.join(_eh_labels) + '\n')
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eh_filter.pl'), os.path.join(out, 'eh_filter.pl'))
 if cfg.get('fuse_madd') and os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')).split()[0] == '-O0':   # the fuse pass is for the -O0 code; optimised code is already fused by gcc
     import shutil
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fuse_madd.py'), os.path.join(out, 'fuse_madd.py'))
     COMPILE_CMD = ('{ gcc $CF $XF -S $f -o obj/${f%.c}.s && ${FUSE_PY:-/usr/local/bin/python3} fuse_madd.py obj/${f%.c}.s 2>>obj/fuse_madd.log && gcc $CF $XF -c obj/${f%.c}.s -o obj/${f%.c}.o; }')
+elif EH_FROM_STOCK:
+    COMPILE_CMD = '{ gcc $CF $XF -S $f -o obj/${f%.c}.s && perl eh_filter.pl eh_funcs.txt obj/${f%.c}.s && gcc $CF $XF -c obj/${f%.c}.s -o obj/${f%.c}.o; }'
 else:
     COMPILE_CMD = 'gcc $CF $XF -c $f -o obj/${f%.c}.o'
 kind = '-dynamiclib' if m.filetype == 6 else '-bundle'
 ln = ['#!/bin/sh', '# build.sh - compile + link on the Tiger G5 (gcc 4.0.1). Usage: sh build.sh [OUT_NAME]',
-      'set -e', 'cd "$(dirname "$0")"', 'OUT=${1:-linked.out}', 'CFLAGS="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL%s"' % (os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')), os.environ.get('LINK_PIC', '-fPIC'), ' -finstrument-functions' if os.environ.get('COVERAGE') else ''),
+      'set -e', 'cd "$(dirname "$0")"', 'OUT=${1:-linked.out}', 'CFLAGS="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL%s%s"' % (os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else '', ' -finstrument-functions' if os.environ.get('COVERAGE') else ''),
       'rm -rf obj; mkdir obj',
       # LINK_OPT_ALT_FILES (space-separated part basenames) are compiled with LINK_OPT_ALT instead of LINK_OPT (issue #212: the shader-compiler parts are faster at -Os, the draw/state parts at -O2)
-      'ALTFILES=" %s "; CFLAGS_ALT="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL"' % (os.environ.get('LINK_OPT_ALT_FILES', ''), os.environ.get('LINK_OPT_ALT', '-Os -mtune=970'), os.environ.get('LINK_PIC', '-fPIC')),
+      'ALTFILES=" %s "; CFLAGS_ALT="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL%s"' % (os.environ.get('LINK_OPT_ALT_FILES', ''), os.environ.get('LINK_OPT_ALT', '-Os -mtune=970'), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else ''),
       '# BUILD_JOBS=N (default 1 = the old sequential loop) compiles N parts at a time (groups of N, `wait` after each group): the parts are independent, the objects are identical',
       'J=${BUILD_JOBS:-1}; n=0',
       'for f in part_*.c x_*part_*.c; do [ -f $f ] || continue; XF=; grep -qw vec16 $f && XF=-maltivec; CF="$CFLAGS"; case "$ALTFILES" in *" ${f%.c} "*) CF="$CFLAGS_ALT";; esac; ( ' + COMPILE_CMD + ' || echo "COMPILE FAIL $f" ) & n=$((n+1)); if [ $n -ge $J ]; then wait; n=0; fi; done; wait',

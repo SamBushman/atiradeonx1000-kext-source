@@ -1,5 +1,6 @@
 {
  "fuse_madd": true,
+ "eh_frame_from_stock": true,
  "link_opt": "-O2 -mtune=970",
  "drop_decls": [
   "NAN",
