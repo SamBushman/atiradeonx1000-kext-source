@@ -3224,154 +3224,158 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
   double specularIndexAsDouble;
   double ambientIndexAsDouble;
   double diffuseIndexAsDouble;
-  float materialRed;
-  float materialGreen;
-  float materialBlue;
-  float materialAlpha;
-  undefined4 intToDoubleHigh;
-  uint intToDoubleLow;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  struct {
+    float materialRedSlot;   /* -0x40 */
+    float materialGreenSlot;   /* -0x3c */
+    float materialBlueSlot;   /* -0x38 */
+    float materialAlphaSlot;   /* -0x34 */
+    undefined4 intToDoubleHighSlot;   /* -0x30 */
+    uint intToDoubleLowSlot;   /* -0x2c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   if (((*(char *)(glContext + 0x7580) != '\0') && (-1 < *(short *)(glContext + 0x4a10))) &&
      (*(char *)(glContext + 0x4664) == '\0')) {
     ((undefined4 (*)())_gleForceToSoftwareTCL)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
   }
   if (pname == (undefined *)0x1600) {
-    intToDoubleHigh = 0x43300000;
-    intToDoubleLow = params[3] ^ 0x80000000;
-    materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.intToDoubleHighSlot = 0x43300000;
+    fr.intToDoubleLowSlot = params[3] ^ 0x80000000;
+    fr.materialRedSlot = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.materialGreenSlot = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68 +
+    fr.materialAlphaSlot = (float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58) * FLOAT_00108e68 +
                FLOAT_00108e6c;
-    materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.materialBlueSlot = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_E(glContext,&materialRed);
+      _gleLightMaterialRGBAChange_B_E(glContext,&fr.materialRedSlot);
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_E(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_F_E(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_E(glContext,&materialRed);
+      _gleLightMaterialRGBAChange_FB_E(glContext,&fr.materialRedSlot);
       goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1601) {
     if (pname == ((unsigned char *)0x00001201)) {
-      intToDoubleHigh = 0x43300000;
-      intToDoubleLow = params[3] ^ 0x80000000;
-      materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.intToDoubleHighSlot = 0x43300000;
+      fr.intToDoubleLowSlot = params[3] ^ 0x80000000;
+      fr.materialRedSlot = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.materialGreenSlot = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68
+      fr.materialAlphaSlot = (float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58) * FLOAT_00108e68
                  + FLOAT_00108e6c;
-      materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.materialBlueSlot = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_D(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_B_D(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_D(glContext,&materialRed);
+          _gleLightMaterialRGBAChange_F_D(glContext,&fr.materialRedSlot);
           goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_D(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_FB_D(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
     }
     else if (((unsigned char *)0x00001201) < pname) {
       if (pname == ((unsigned char *)0x00001202)) {
-        intToDoubleHigh = 0x43300000;
-        intToDoubleLow = params[3] ^ 0x80000000;
-        materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+        fr.intToDoubleHighSlot = 0x43300000;
+        fr.intToDoubleLowSlot = params[3] ^ 0x80000000;
+        fr.materialRedSlot = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+        fr.materialGreenSlot = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) *
+        fr.materialAlphaSlot = (float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
-        materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+        fr.materialBlueSlot = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                    FLOAT_00108e68 + FLOAT_00108e6c;
         if (face == 0x405) {
-          _gleLightMaterialRGBAChange_B_S(glContext,&materialRed);
+          _gleLightMaterialRGBAChange_B_S(glContext,&fr.materialRedSlot);
           goto notifyMaterialChanged;
         }
         if (face < 0x406) {
           if (face == 0x404) {
-            _gleLightMaterialRGBAChange_F_S(glContext,&materialRed);
+            _gleLightMaterialRGBAChange_F_S(glContext,&fr.materialRedSlot);
             goto notifyMaterialChanged;
           }
         }
         else if (face == 0x408) {
-          _gleLightMaterialRGBAChange_FB_S(glContext,&materialRed);
+          _gleLightMaterialRGBAChange_FB_S(glContext,&fr.materialRedSlot);
           goto notifyMaterialChanged;
         }
       }
     }
     else if (pname == ((unsigned char *)0x00001200)) {
-      intToDoubleHigh = 0x43300000;
-      intToDoubleLow = params[3] ^ 0x80000000;
-      materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.intToDoubleHighSlot = 0x43300000;
+      fr.intToDoubleLowSlot = params[3] ^ 0x80000000;
+      fr.materialRedSlot = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.materialGreenSlot = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
-      materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68
+      fr.materialAlphaSlot = (float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58) * FLOAT_00108e68
                  + FLOAT_00108e6c;
-      materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+      fr.materialBlueSlot = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                  FLOAT_00108e68 + FLOAT_00108e6c;
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_A(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_B_A(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_A(glContext,&materialRed);
+          _gleLightMaterialRGBAChange_F_A(glContext,&fr.materialRedSlot);
           goto notifyMaterialChanged;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_A(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_FB_A(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
     }
   }
   else if (pname == (undefined *)0x1602) {
-    intToDoubleHigh = 0x43300000;
-    intToDoubleLow = params[3] ^ 0x80000000;
-    materialRed = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.intToDoubleHighSlot = 0x43300000;
+    fr.intToDoubleLowSlot = params[3] ^ 0x80000000;
+    fr.materialRedSlot = (float)((double)CONCAT44(0x43300000,*params ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    materialGreen = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.materialGreenSlot = (float)((double)CONCAT44(0x43300000,params[1] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
-    materialAlpha = (float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58) * FLOAT_00108e68 +
+    fr.materialAlphaSlot = (float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58) * FLOAT_00108e68 +
                FLOAT_00108e6c;
-    materialBlue = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
+    fr.materialBlueSlot = (float)((double)CONCAT44(0x43300000,params[2] ^ 0x80000000) - DOUBLE_00108d58) *
                FLOAT_00108e68 + FLOAT_00108e6c;
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_AD(glContext,&materialRed);
+      _gleLightMaterialRGBAChange_B_AD(glContext,&fr.materialRedSlot);
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_AD(glContext,&materialRed);
+        _gleLightMaterialRGBAChange_F_AD(glContext,&fr.materialRedSlot);
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_AD(glContext,&materialRed);
+      _gleLightMaterialRGBAChange_FB_AD(glContext,&fr.materialRedSlot);
       goto notifyMaterialChanged;
     }
   }
   else if (pname < (undefined *)0x1602) {
-    intToDoubleLow = *params;
-    if (((int)intToDoubleLow < 0) || (*(int *)(*(int *)(glContext + 0x468c) + 0xa0) < (int)intToDoubleLow)) {
+    fr.intToDoubleLowSlot = *params;
+    if (((int)fr.intToDoubleLowSlot < 0) || (*(int *)(*(int *)(glContext + 0x468c) + 0xa0) < (int)fr.intToDoubleLowSlot)) {
       if (*(int *)(glContext + 0x7574) != 0) {
         return;
       }
@@ -3379,32 +3383,32 @@ void _glMaterialiv_Exec(int glContext,uint face,undefined *pname,uint *params,do
       goto storeGlErrorAndReturn;
     }
     if (face == 0x405) {
-      intToDoubleLow = intToDoubleLow ^ 0x80000000;
-      intToDoubleHigh = 0x43300000;
-      ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
+      fr.intToDoubleLowSlot = fr.intToDoubleLowSlot ^ 0x80000000;
+      fr.intToDoubleHighSlot = 0x43300000;
+      ((void (*)())_gleLightMaterialShineChange_B)(glContext,(double)(float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58));
       goto notifyMaterialChanged;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        intToDoubleLow = intToDoubleLow ^ 0x80000000;
-        intToDoubleHigh = 0x43300000;
-        ((void (*)())_gleLightMaterialShineChange_F)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58)
+        fr.intToDoubleLowSlot = fr.intToDoubleLowSlot ^ 0x80000000;
+        fr.intToDoubleHighSlot = 0x43300000;
+        ((void (*)())_gleLightMaterialShineChange_F)(glContext,(double)(float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58)
                   );
         goto notifyMaterialChanged;
       }
     }
     else if (face == 0x408) {
-      intToDoubleLow = intToDoubleLow ^ 0x80000000;
-      intToDoubleHigh = 0x43300000;
-      ((void (*)())_gleLightMaterialShineChange_FB)(glContext,(double)(float)((double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58));
+      fr.intToDoubleLowSlot = fr.intToDoubleLowSlot ^ 0x80000000;
+      fr.intToDoubleHighSlot = 0x43300000;
+      ((void (*)())_gleLightMaterialShineChange_FB)(glContext,(double)(float)((double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58));
       goto notifyMaterialChanged;
     }
   }
   else if (pname == (undefined *)0x1603) {
-    intToDoubleHigh = 0x43300000;
-    intToDoubleLow = params[2] * 0x101 ^ 0x80000000;
+    fr.intToDoubleHighSlot = 0x43300000;
+    fr.intToDoubleLowSlot = params[2] * 0x101 ^ 0x80000000;
     ambientIndexAsDouble = (double)CONCAT44(0x43300000,*params * 0x101 ^ 0x80000000) - DOUBLE_00108d58;
-    specularIndexAsDouble = (double)CONCAT44(0x43300000,intToDoubleLow) - DOUBLE_00108d58;
+    specularIndexAsDouble = (double)CONCAT44(0x43300000,fr.intToDoubleLowSlot) - DOUBLE_00108d58;
     diffuseIndexAsDouble = (double)CONCAT44(0x43300000,params[1] * 0x101 ^ 0x80000000) - DOUBLE_00108d58;
     if (face == 0x405) {
       lastFaceIndex = 1;

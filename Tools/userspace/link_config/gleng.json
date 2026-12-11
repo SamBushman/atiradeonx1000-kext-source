@@ -4,6 +4,7 @@
   "MACH_HEADER": "__mh_bundle_header"
  },
  "mirror_frames": true,
+ "mirror_skip": ["_LFSParserParseConstantBinding", "_LFSParserParseRegisterInit", "_PPEmulatorProgramSetupHandlesFromPPStream", "_glMaterialfv_Exec", "_glMaterialiv_Exec"],
  "mirror_stackaddr": false,
  "drop_decls": [
   "LZCOUNT"

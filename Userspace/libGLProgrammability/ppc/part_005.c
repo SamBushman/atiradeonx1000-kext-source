@@ -205,25 +205,32 @@ int TParseContext__insertBuiltInArrayAtGlobalLevel(this)
   undefined4 symbolTableLevel;
   int *symbolTable;
   byte cr0Flags;
-  undefined4 allocatorArg [4];
-  int findResult [4];
-  undefined4 insertResultFirst;
-  int insertResultSecond;
-  undefined4 mapInsertFirst;
-  int mapInsertSecond;
-  undefined4 nameCopy;
-  int nameCopyChars;
-  int *mapEntryVariable;
-  undefined4 destroyAllocatorArg [5];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  struct {
+    undefined4 allocatorArgSlot [4];   /* -0x80 */
+    int findResultSlot [4];   /* -0x70 */
+    undefined4 insertResultFirstSlot;   /* -0x60 */
+    int insertResultSecondSlot;   /* -0x5c */
+    undefined1 pad_28 [8];
+    undefined4 mapInsertFirstSlot;   /* -0x50 */
+    int mapInsertSecondSlot;   /* -0x4c */
+    undefined1 pad_38 [8];
+    undefined4 nameCopySlot;   /* -0x40 */
+    int nameCopyCharsSlot;   /* -0x3c */
+    int *mapEntryVariableSlot;   /* -0x38 */
+    undefined1 pad_4c [4];
+    undefined4 destroyAllocatorArgSlot [5];   /* -0x30 */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
   poolAllocator = (unsigned char *)((int (*)())GetGlobalPoolAllocator)();
   newNameString = (void *)((int (*)())TPoolAllocator__allocate)(poolAllocator,8);
   cr0Flags = (newNameString == (void *)0x0) << 1;
   nameString = (void *)0x0;
   if (newNameString != (void *)0x0) {
-    allocatorArg[0] = ((int (*)())GetGlobalPoolAllocator)();
+    fr.allocatorArgSlot[0] = ((int (*)())GetGlobalPoolAllocator)();
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-              (newNameString,"gl_TexCoord",(unsigned char *)allocatorArg);
+              (newNameString,"gl_TexCoord",(unsigned char *)fr.allocatorArgSlot);
     nameString = newNameString;
   }
   symbolTable = *(int **)(this + 4);
@@ -231,10 +238,10 @@ int TParseContext__insertBuiltInArrayAtGlobalLevel(this)
   levelIndex = (symbolTable[1] - levelsBegin >> 2) + -1;
   while( true ) {
     levelsBegin = *(int *)(levelsBegin + levelIndex * 4);
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)findResult,levelsBegin,nameString);
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find((unsigned char *)fr.findResultSlot,levelsBegin,nameString);
     foundVariable = 0;
-    if (findResult[0] != *(int *)(levelsBegin + 4)) {
-      foundVariable = *(int *)(findResult[0] + 0x18);
+    if (fr.findResultSlot[0] != *(int *)(levelsBegin + 4)) {
+      foundVariable = *(int *)(fr.findResultSlot[0] + 0x18);
     }
     levelIndex = levelIndex + -1;
     if (foundVariable != 0) break;
@@ -292,21 +299,21 @@ loopStoreNameChars:
   symbolTable[3] = uniqueId + 1;
   newVariable[2] = uniqueId + 1;
   symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
-  insertResultSecond = 0;
+  fr.insertResultSecondSlot = 0;
   variableNameRef = (unsigned char *)(**(code **)(*newVariable + 8))(newVariable,typeWord1c,foundTypeWord24,foundTypeWord20,foundTypeWord1c,scratchR8,symbolTable,0);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopy,variableNameRef);
-  mapEntryVariable = newVariable;
-  std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&mapInsertFirst,symbolTableLevel,&nameCopy);
-  insertResultFirst = mapInsertFirst;
-  refCountPtr = (int *)(nameCopyChars + -4);
-  insertResultSecond = mapInsertSecond;
-  destroyAllocatorArg[0] = nameCopy;
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.nameCopySlot,variableNameRef);
+  fr.mapEntryVariableSlot = newVariable;
+  std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&fr.mapInsertFirstSlot,symbolTableLevel,&fr.nameCopySlot);
+  fr.insertResultFirstSlot = fr.mapInsertFirstSlot;
+  refCountPtr = (int *)(fr.nameCopyCharsSlot + -4);
+  fr.insertResultSecondSlot = fr.mapInsertSecondSlot;
+  fr.destroyAllocatorArgSlot[0] = fr.nameCopySlot;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-              ((unsigned char *)(nameCopyChars + -0xc),destroyAllocatorArg);
+              ((unsigned char *)(fr.nameCopyCharsSlot + -0xc),fr.destroyAllocatorArgSlot);
   }
-  if (insertResultSecond != 0) {
+  if (fr.insertResultSecondSlot != 0) {
     return 0;
   }
   (**(code **)(*newVariable + 4))(newVariable);

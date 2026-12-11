@@ -3658,24 +3658,29 @@ int Program__loadDefaultConstants(program, ilReader)
   uint programKindSet;
   int nextConstIndex;
   int constIndex;
-  int constScratch0;
-  undefined4 intConstWord1;
-  undefined4 intConstWord2;
-  undefined4 intConstWord3;
-  float defaultFloatX;
-  float defaultFloatY;
-  float defaultFloatZ;
-  float defaultFloatW;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    int constScratch0Slot;   /* -0x48 */
+    undefined4 intConstWord1Slot;   /* -0x44 */
+    undefined4 intConstWord2Slot;   /* -0x40 */
+    undefined4 intConstWord3Slot;   /* -0x3c */
+    float defaultFloatXSlot;   /* -0x38 */
+    float defaultFloatYSlot;   /* -0x34 */
+    float defaultFloatZSlot;   /* -0x30 */
+    float defaultFloatWSlot;   /* -0x2c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   programKindSet = *(uint *)(program + 0x30) & 1 | *(uint *)(program + 0x30) >> 0xe & 1;
   boolConstCount = CompileInput__getBoolConstCount(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet);
   if (0 < boolConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,&constScratch0);
-      ILReader__appendBoolConst(ilReader,constIndex,(uint)(constScratch0 != 0));
+      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,&fr.constScratch0Slot);
+      ILReader__appendBoolConst(ilReader,constIndex,(uint)(fr.constScratch0Slot != 0));
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,&constScratch0);
+      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,&fr.constScratch0Slot);
       constIndex = nextConstIndex;
     } while (boolConstCount != nextConstIndex);
   }
@@ -3683,10 +3688,10 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < intConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&constScratch0);
-      ILReader__appendIntConst(ilReader,constIndex,constScratch0,intConstWord1,intConstWord2,intConstWord3);
+      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&fr.constScratch0Slot);
+      ILReader__appendIntConst(ilReader,constIndex,fr.constScratch0Slot,fr.intConstWord1Slot,fr.intConstWord2Slot,fr.intConstWord3Slot);
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,&constScratch0);
+      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,&fr.constScratch0Slot);
       constIndex = nextConstIndex;
     } while (intConstCount != nextConstIndex);
   }
@@ -3694,10 +3699,10 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < floatConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&defaultFloatX);
-      ILReader__appendFloatConst(ilReader,constIndex,(&defaultFloatX)[0],(&defaultFloatX)[1],(&defaultFloatX)[2],(&defaultFloatX)[3]);
+      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&fr.defaultFloatXSlot);
+      ILReader__appendFloatConst(ilReader,constIndex,(&fr.defaultFloatXSlot)[0],(&fr.defaultFloatXSlot)[1],(&fr.defaultFloatXSlot)[2],(&fr.defaultFloatXSlot)[3]);
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,&defaultFloatX);
+      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,&fr.defaultFloatXSlot);
       constIndex = nextConstIndex;
     } while (floatConstCount != nextConstIndex);
   }

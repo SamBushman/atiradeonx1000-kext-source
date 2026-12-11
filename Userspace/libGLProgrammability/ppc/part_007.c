@@ -636,66 +636,75 @@ int _StoreStr(str)
   ulong length;
   unsigned char * destroyResult;
   unsigned char * tokenString;
-  undefined4 newStrAlloc;
-  int newStrData;
-  undefined4 newStrAllocCopy;
-  undefined4 copyStrAlloc;
-  int copyStrData;
-  undefined4 ctorAlloc [4];
-  undefined4 copyDestroyAlloc [4];
-  undefined4 concatStrAlloc;
-  int concatStrData;
-  undefined4 accumStrAlloc;
-  int accumStrData;
-  undefined4 concatDestroyAlloc [4];
-  undefined4 accumDestroyAlloc [4];
-  undefined4 newDestroyAlloc [7];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 192; base -192): #323 */
+  struct {
+    undefined4 newStrAllocSlot;   /* -0xc0 */
+    int newStrDataSlot;   /* -0xbc */
+    undefined1 pad_8 [8];
+    undefined4 newStrAllocCopySlot;   /* -0xb0 */
+    undefined1 pad_14 [12];
+    undefined4 copyStrAllocSlot;   /* -0xa0 */
+    int copyStrDataSlot;   /* -0x9c */
+    undefined1 pad_28 [8];
+    undefined4 ctorAllocSlot [4];   /* -0x90 */
+    undefined4 copyDestroyAllocSlot [4];   /* -0x80 */
+    undefined4 concatStrAllocSlot;   /* -0x70 */
+    int concatStrDataSlot;   /* -0x6c */
+    undefined1 pad_58 [8];
+    undefined4 accumStrAllocSlot;   /* -0x60 */
+    int accumStrDataSlot;   /* -0x5c */
+    undefined1 pad_68 [8];
+    undefined4 concatDestroyAllocSlot [4];   /* -0x50 */
+    undefined4 accumDestroyAllocSlot [4];   /* -0x40 */
+    undefined4 newDestroyAllocSlot [7];   /* -0x30 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
   emptyRep = emptyStringRepPtr_a7b7baa8;
   emptyRepRefCount = (int *)(emptyStringRepPtr_a7b7baa8 + 8);
   atomicAddWord(emptyRepRefCount,1);
-  newStrAlloc = GetGlobalPoolAllocator();
-  newStrData = emptyRep + 0xc;
-  newStrAllocCopy = newStrAlloc;
-  ctorAlloc[0] = GetGlobalPoolAllocator();
+  fr.newStrAllocSlot = GetGlobalPoolAllocator();
+  fr.newStrDataSlot = emptyRep + 0xc;
+  fr.newStrAllocCopySlot = fr.newStrAllocSlot;
+  fr.ctorAllocSlot[0] = GetGlobalPoolAllocator();
   __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-            ((unsigned char *)&copyStrAlloc,str,(unsigned char *)ctorAlloc);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(&newStrAlloc,(unsigned char *)&copyStrAlloc);
-  refCountPtr = (int *)(copyStrData + -4);
-  copyDestroyAlloc[0] = copyStrAlloc;
+            ((unsigned char *)&fr.copyStrAllocSlot,str,(unsigned char *)fr.ctorAllocSlot);
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(&fr.newStrAllocSlot,(unsigned char *)&fr.copyStrAllocSlot);
+  refCountPtr = (int *)(fr.copyStrDataSlot + -4);
+  fr.copyDestroyAllocSlot[0] = fr.copyStrAllocSlot;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-              ((unsigned char *)(copyStrData + -0xc),copyDestroyAlloc);
+              ((unsigned char *)(fr.copyStrDataSlot + -0xc),fr.copyDestroyAllocSlot);
   }
   tokenString = (unsigned char *)(*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x2c) + 0x58);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_((unsigned char *)&accumStrAlloc,tokenString);
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_((unsigned char *)&fr.accumStrAllocSlot,tokenString);
   length = _strlen(" ");
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&accumStrAlloc," ",length);
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&fr.accumStrAllocSlot," ",length);
   __ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_
-            ((unsigned char *)&concatStrAlloc,(unsigned char *)&accumStrAlloc,&newStrAlloc);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(tokenString,(unsigned char *)&concatStrAlloc);
-  refCountPtr = (int *)(concatStrData + -4);
-  concatDestroyAlloc[0] = concatStrAlloc;
+            ((unsigned char *)&fr.concatStrAllocSlot,(unsigned char *)&fr.accumStrAllocSlot,&fr.newStrAllocSlot);
+  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(tokenString,(unsigned char *)&fr.concatStrAllocSlot);
+  refCountPtr = (int *)(fr.concatStrDataSlot + -4);
+  fr.concatDestroyAllocSlot[0] = fr.concatStrAllocSlot;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-              ((unsigned char *)(concatStrData + -0xc),concatDestroyAlloc);
+              ((unsigned char *)(fr.concatStrDataSlot + -0xc),fr.concatDestroyAllocSlot);
   }
-  refCountPtr = (int *)(accumStrData + -4);
-  accumDestroyAlloc[0] = accumStrAlloc;
+  refCountPtr = (int *)(fr.accumStrDataSlot + -4);
+  fr.accumDestroyAllocSlot[0] = fr.accumStrAllocSlot;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-              ((unsigned char *)(accumStrData + -0xc),accumDestroyAlloc);
+              ((unsigned char *)(fr.accumStrDataSlot + -0xc),fr.accumDestroyAllocSlot);
   }
-  refCountPtr = (int *)(newStrData + -4);
-  destroyResult = (unsigned char *)(newStrData + -0xc);
-  newDestroyAlloc[0] = newStrAlloc;
+  refCountPtr = (int *)(fr.newStrDataSlot + -4);
+  destroyResult = (unsigned char *)(fr.newStrDataSlot + -0xc);
+  fr.newDestroyAllocSlot[0] = fr.newStrAllocSlot;
   oldRefCount = atomicAddWord(refCountPtr,-1);
   if (oldRefCount < 1) {
     destroyResult = (unsigned char *)
-             __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_(destroyResult,newDestroyAlloc);
+             __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_(destroyResult,fr.newDestroyAllocSlot);
   }
   return destroyResult;
 }
@@ -860,205 +869,219 @@ int _updateExtensionBehavior(extensionName, behaviorName)
   undefined4 staleR8;
   undefined4 staleR9;
   void *infoSink;
-  int extIter [4];
-  undefined4 msgStrAlloc;
-  char *msgStrData;
-  undefined4 msgAllocCopy;
-  int firstExtNode;
-  int endNodeAll;
-  int findIter [4];
-  undefined4 keyStrAlloc;
-  int keyStrData;
-  undefined4 keyCtorAlloc [4];
-  undefined4 keyDestroyAlloc [4];
-  int endNodeFind;
-  char *fullStrAlloc;
-  int fullStrData;
-  undefined4 catStrAlloc;
-  int catStrData;
-  undefined4 errPrefixStrAlloc;
-  int errPrefixStrData;
-  undefined4 errPrefixCtorAlloc [4];
-  char *errFullDestroyAlloc [4];
-  undefined4 errCatDestroyAlloc [4];
-  undefined4 errPrefixDestroyAlloc [4];
-  undefined4 warnPrefixStrAlloc;
-  int warnPrefixStrData;
-  undefined4 warnPrefixCtorAlloc [4];
-  char *warnFullDestroyAlloc [4];
-  undefined4 warnCatDestroyAlloc [4];
-  undefined4 warnPrefixDestroyAlloc [4];
-  char lineText [64];
-  undefined4 msgDestroyAllocAll [4];
-  undefined4 msgDestroyAllocFound [4];
-  undefined4 msgDestroyAllocErr [5];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 496; base -496): #323 */
+  struct {
+    int extIterSlot [4];   /* -0x1f0 */
+    undefined4 msgStrAllocSlot;   /* -0x1e0 */
+    char *msgStrDataSlot;   /* -0x1dc */
+    undefined1 pad_18 [8];
+    undefined4 msgAllocCopySlot;   /* -0x1d0 */
+    undefined1 pad_24 [12];
+    int firstExtNodeSlot;   /* -0x1c0 */
+    undefined1 pad_34 [12];
+    int endNodeAllSlot;   /* -0x1b0 */
+    undefined1 pad_44 [12];
+    int findIterSlot [4];   /* -0x1a0 */
+    undefined4 keyStrAllocSlot;   /* -0x190 */
+    int keyStrDataSlot;   /* -0x18c */
+    undefined1 pad_68 [8];
+    undefined4 keyCtorAllocSlot [4];   /* -0x180 */
+    undefined4 keyDestroyAllocSlot [4];   /* -0x170 */
+    int endNodeFindSlot;   /* -0x160 */
+    undefined1 pad_94 [12];
+    char *fullStrAllocSlot;   /* -0x150 */
+    int fullStrDataSlot;   /* -0x14c */
+    undefined1 pad_a8 [8];
+    undefined4 catStrAllocSlot;   /* -0x140 */
+    int catStrDataSlot;   /* -0x13c */
+    undefined1 pad_b8 [8];
+    undefined4 errPrefixStrAllocSlot;   /* -0x130 */
+    int errPrefixStrDataSlot;   /* -0x12c */
+    undefined1 pad_c8 [8];
+    undefined4 errPrefixCtorAllocSlot [4];   /* -0x120 */
+    char *errFullDestroyAllocSlot [4];   /* -0x110 */
+    undefined4 errCatDestroyAllocSlot [4];   /* -0x100 */
+    undefined4 errPrefixDestroyAllocSlot [4];   /* -0xf0 */
+    undefined4 warnPrefixStrAllocSlot;   /* -0xe0 */
+    int warnPrefixStrDataSlot;   /* -0xdc */
+    undefined1 pad_118 [8];
+    undefined4 warnPrefixCtorAllocSlot [4];   /* -0xd0 */
+    char *warnFullDestroyAllocSlot [4];   /* -0xc0 */
+    undefined4 warnCatDestroyAllocSlot [4];   /* -0xb0 */
+    undefined4 warnPrefixDestroyAllocSlot [4];   /* -0xa0 */
+    char lineTextSlot [64];   /* -0x90 */
+    undefined4 msgDestroyAllocAllSlot [4];   /* -0x50 */
+    undefined4 msgDestroyAllocFoundSlot [4];   /* -0x40 */
+    undefined4 msgDestroyAllocErrSlot [5];   /* -0x30 */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
   behavior2 = ((int (*)())_GetBehavior)(behaviorName);
   emptyRep = emptyStringRepPtr_a7b7baa8;
   emptyRepRefCount = (int *)(emptyStringRepPtr_a7b7baa8 + 8);
   atomicAddWord(emptyRepRefCount,1);
-  msgStrAlloc = GetGlobalPoolAllocator();
-  msgStrData = (char *)(emptyRep + 0xc);
+  fr.msgStrAllocSlot = GetGlobalPoolAllocator();
+  fr.msgStrDataSlot = (char *)(emptyRep + 0xc);
   cmpLen = 4;
-  msgAllocCopy = msgStrAlloc;
+  fr.msgAllocCopySlot = fr.msgStrAllocSlot;
   compareResult = _memcmp(extensionName,"all",4);
   cppPtr = PTR__cpp_a7b7c0a4;
   if (compareResult == 0) {
     if (1 < behavior2) {
-      extIter[0] = *(int *)(*(int *)(*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x2c) + 0x34) + 8);
-      firstExtNode = extIter[0];
-      while (endNodeAll = *(int *)(*(int *)(*(int *)cppPtr + 0x2c) + 0x34), extIter[0] != endNodeAll
+      fr.extIterSlot[0] = *(int *)(*(int *)(*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x2c) + 0x34) + 8);
+      fr.firstExtNodeSlot = fr.extIterSlot[0];
+      while (fr.endNodeAllSlot = *(int *)(*(int *)(*(int *)cppPtr + 0x2c) + 0x34), fr.extIterSlot[0] != fr.endNodeAllSlot
             ) {
-        *(uint *)(extIter[0] + 0x18) = behavior2;
-        std___Rb_tree_base_iterator___M_increment((unsigned char *)extIter);
+        *(uint *)(fr.extIterSlot[0] + 0x18) = behavior2;
+        std___Rb_tree_base_iterator___M_increment((unsigned char *)fr.extIterSlot);
       }
 loopSetRefCountPtr:
-      refCountPtr = (int *)(msgStrData + -4);
-      msgDestroyAllocAll[0] = msgStrAlloc;
+      refCountPtr = (int *)(fr.msgStrDataSlot + -4);
+      fr.msgDestroyAllocAllSlot[0] = fr.msgStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (0 < oldRefCount) {
         return;
       }
-      destroyAllocPtr = msgDestroyAllocAll;
+      destroyAllocPtr = fr.msgDestroyAllocAllSlot;
       goto code_r0x97baf34c;
     }
     ((int (*)())_CPPShInfoLogMsg)("extension \'all\' cannot have \'require\' or \'enable\' behavior",r4Out0,
                      cmpLen,staleR6,staleR7,staleR8,staleR9);
-    refCountPtr = (int *)(msgStrData + -4);
-    msgDestroyAllocErr[0] = msgStrAlloc;
+    refCountPtr = (int *)(fr.msgStrDataSlot + -4);
+    fr.msgDestroyAllocErrSlot[0] = fr.msgStrAllocSlot;
     oldRefCount = atomicAddWord(refCountPtr,-1);
-    destroyAllocPtr = msgDestroyAllocErr;
+    destroyAllocPtr = fr.msgDestroyAllocErrSlot;
   }
   else {
     parseContextState = *(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x2c);
-    keyCtorAlloc[0] = GetGlobalPoolAllocator();
+    fr.keyCtorAllocSlot[0] = GetGlobalPoolAllocator();
     __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-              (&keyStrAlloc,extensionName,(unsigned char *)keyCtorAlloc);
-    std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find((unsigned char *)findIter,parseContextState + 0x30,&keyStrAlloc);
-    extIter[0] = findIter[0];
-    refCountPtr = (int *)(keyStrData + -4);
-    keyDestroyAlloc[0] = keyStrAlloc;
+              (&fr.keyStrAllocSlot,extensionName,(unsigned char *)fr.keyCtorAllocSlot);
+    std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find((unsigned char *)fr.findIterSlot,parseContextState + 0x30,&fr.keyStrAllocSlot);
+    fr.extIterSlot[0] = fr.findIterSlot[0];
+    refCountPtr = (int *)(fr.keyStrDataSlot + -4);
+    fr.keyDestroyAllocSlot[0] = fr.keyStrAllocSlot;
     oldRefCount = atomicAddWord(refCountPtr,-1);
     if (oldRefCount < 1) {
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                ((unsigned char *)(keyStrData + -0xc),keyDestroyAlloc);
+                ((unsigned char *)(fr.keyStrDataSlot + -0xc),fr.keyDestroyAllocSlot);
     }
-    endNodeFind = *(int *)(*(int *)(*(int *)cppPtr + 0x2c) + 0x34);
-    if (extIter[0] != endNodeFind) {
-      *(uint *)(extIter[0] + 0x18) = behavior2;
+    fr.endNodeFindSlot = *(int *)(*(int *)(*(int *)cppPtr + 0x2c) + 0x34);
+    if (fr.extIterSlot[0] != fr.endNodeFindSlot) {
+      *(uint *)(fr.extIterSlot[0] + 0x18) = behavior2;
       goto loopSetRefCountPtr;
     }
     if (behavior2 == 0) {
-      errPrefixCtorAlloc[0] = GetGlobalPoolAllocator();
+      fr.errPrefixCtorAllocSlot[0] = GetGlobalPoolAllocator();
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-                ((unsigned char *)&errPrefixStrAlloc,"extension \'",(unsigned char *)errPrefixCtorAlloc);
+                ((unsigned char *)&fr.errPrefixStrAllocSlot,"extension \'",(unsigned char *)fr.errPrefixCtorAllocSlot);
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_
-                ((unsigned char *)&catStrAlloc,(unsigned char *)&errPrefixStrAlloc);
+                ((unsigned char *)&fr.catStrAllocSlot,(unsigned char *)&fr.errPrefixStrAllocSlot);
       length = _strlen(extensionName);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&catStrAlloc,extensionName,length)
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&fr.catStrAllocSlot,extensionName,length)
       ;
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fullStrAlloc,(unsigned char *)&catStrAlloc);
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.fullStrAllocSlot,(unsigned char *)&fr.catStrAllocSlot);
       length = _strlen("\' is not supported");
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm
-                (&fullStrAlloc,"\' is not supported",length);
+                (&fr.fullStrAllocSlot,"\' is not supported",length);
       terminator = *stringTerminalPtr_a7b7baa4;
-      *(byte *)(fullStrData + *(int *)(fullStrData + -0xc)) = terminator;
-      ((int (*)())_CPPShInfoLogMsg)(fullStrData,r4Out1,length,staleR6,staleR7,staleR8,(uint)terminator);
-      refCountPtr = (int *)(fullStrData + -4);
-      errFullDestroyAlloc[0] = fullStrAlloc;
+      *(byte *)(fr.fullStrDataSlot + *(int *)(fr.fullStrDataSlot + -0xc)) = terminator;
+      ((int (*)())_CPPShInfoLogMsg)(fr.fullStrDataSlot,r4Out1,length,staleR6,staleR7,staleR8,(uint)terminator);
+      refCountPtr = (int *)(fr.fullStrDataSlot + -4);
+      fr.errFullDestroyAllocSlot[0] = fr.fullStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(fullStrData + -0xc),errFullDestroyAlloc);
+                  ((unsigned char *)(fr.fullStrDataSlot + -0xc),fr.errFullDestroyAllocSlot);
       }
-      refCountPtr = (int *)(catStrData + -4);
-      errCatDestroyAlloc[0] = catStrAlloc;
+      refCountPtr = (int *)(fr.catStrDataSlot + -4);
+      fr.errCatDestroyAllocSlot[0] = fr.catStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(catStrData + -0xc),errCatDestroyAlloc);
+                  ((unsigned char *)(fr.catStrDataSlot + -0xc),fr.errCatDestroyAllocSlot);
       }
-      refCountPtr = (int *)(errPrefixStrData + -4);
-      errPrefixDestroyAlloc[0] = errPrefixStrAlloc;
+      refCountPtr = (int *)(fr.errPrefixStrDataSlot + -4);
+      fr.errPrefixDestroyAllocSlot[0] = fr.errPrefixStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(errPrefixStrData + -0xc),errPrefixDestroyAlloc);
+                  ((unsigned char *)(fr.errPrefixStrDataSlot + -0xc),fr.errPrefixDestroyAllocSlot);
       }
     }
     else if ((-1 < (int)behavior2) && ((int)behavior2 < 4)) {
-      warnPrefixCtorAlloc[0] = GetGlobalPoolAllocator();
+      fr.warnPrefixCtorAllocSlot[0] = GetGlobalPoolAllocator();
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-                ((unsigned char *)&warnPrefixStrAlloc,"extension \'",(unsigned char *)warnPrefixCtorAlloc);
+                ((unsigned char *)&fr.warnPrefixStrAllocSlot,"extension \'",(unsigned char *)fr.warnPrefixCtorAllocSlot);
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_
-                ((unsigned char *)&catStrAlloc,(unsigned char *)&warnPrefixStrAlloc);
+                ((unsigned char *)&fr.catStrAllocSlot,(unsigned char *)&fr.warnPrefixStrAllocSlot);
       length = _strlen(extensionName);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&catStrAlloc,extensionName,length)
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm((unsigned char *)&fr.catStrAllocSlot,extensionName,length)
       ;
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_
-                ((unsigned char *)&fullStrAlloc,(unsigned char *)&catStrAlloc);
+                ((unsigned char *)&fr.fullStrAllocSlot,(unsigned char *)&fr.catStrAllocSlot);
       length = _strlen("\' is not supported");
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm
-                ((unsigned char *)&fullStrAlloc,"\' is not supported",length);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(&msgStrAlloc,(unsigned char *)&fullStrAlloc);
-      refCountPtr = (int *)(fullStrData + -4);
-      warnFullDestroyAlloc[0] = fullStrAlloc;
+                ((unsigned char *)&fr.fullStrAllocSlot,"\' is not supported",length);
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_(&fr.msgStrAllocSlot,(unsigned char *)&fr.fullStrAllocSlot);
+      refCountPtr = (int *)(fr.fullStrDataSlot + -4);
+      fr.warnFullDestroyAllocSlot[0] = fr.fullStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(fullStrData + -0xc),warnFullDestroyAlloc);
+                  ((unsigned char *)(fr.fullStrDataSlot + -0xc),fr.warnFullDestroyAllocSlot);
       }
-      refCountPtr = (int *)(catStrData + -4);
-      warnCatDestroyAlloc[0] = catStrAlloc;
+      refCountPtr = (int *)(fr.catStrDataSlot + -4);
+      fr.warnCatDestroyAllocSlot[0] = fr.catStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(catStrData + -0xc),warnCatDestroyAlloc);
+                  ((unsigned char *)(fr.catStrDataSlot + -0xc),fr.warnCatDestroyAllocSlot);
       }
-      refCountPtr = (int *)(warnPrefixStrData + -4);
-      warnPrefixDestroyAlloc[0] = warnPrefixStrAlloc;
+      refCountPtr = (int *)(fr.warnPrefixStrDataSlot + -4);
+      fr.warnPrefixDestroyAllocSlot[0] = fr.warnPrefixStrAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(warnPrefixStrData + -0xc),warnPrefixDestroyAlloc);
+                  ((unsigned char *)(fr.warnPrefixStrDataSlot + -0xc),fr.warnPrefixDestroyAllocSlot);
       }
-      msgText = msgStrData;
+      msgText = fr.msgStrDataSlot;
       infoSink = *(void **)(*(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x2c) + 8);
-      msgStrData[*(int *)(msgStrData + -0xc)] = *stringTerminalPtr_a7b7baa4;
+      fr.msgStrDataSlot[*(int *)(fr.msgStrDataSlot + -0xc)] = *stringTerminalPtr_a7b7baa4;
       lineNo = _yylineno;
                     
       __ZN13TInfoSinkBase6appendEPKc(infoSink,"WARNING: ");
       column = lineNo & 0xffff;
       stringNo = (int)lineNo >> 0x10;
       if (column == 0) {
-        _sprintf(lineText,"%d:? ",stringNo);
+        _sprintf(fr.lineTextSlot,"%d:? ",stringNo);
       }
       else {
-        _sprintf(lineText,"%d:%d",stringNo,column);
+        _sprintf(fr.lineTextSlot,"%d:%d",stringNo,column);
       }
-      __ZNSsC1EPKcRKSaIcE((unsigned char *)&fullStrAlloc,lineText,(unsigned char *)&catStrAlloc);
-      fullStrAlloc[*(int *)(fullStrAlloc + -0xc)] = *PTR__S_terminal_a7b7c0b8;
-      __ZN13TInfoSinkBase6appendEPKc(infoSink,fullStrAlloc);
-      refCountPtr = (int *)(fullStrAlloc + -4);
+      __ZNSsC1EPKcRKSaIcE((unsigned char *)&fr.fullStrAllocSlot,fr.lineTextSlot,(unsigned char *)&fr.catStrAllocSlot);
+      fr.fullStrAllocSlot[*(int *)(fr.fullStrAllocSlot + -0xc)] = *PTR__S_terminal_a7b7c0b8;
+      __ZN13TInfoSinkBase6appendEPKc(infoSink,fr.fullStrAllocSlot);
+      refCountPtr = (int *)(fr.fullStrAllocSlot + -4);
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
-        __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(fullStrAlloc + -0xc));
+        __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(fr.fullStrAllocSlot + -0xc));
       }
       __ZN13TInfoSinkBase6appendEPKc(infoSink,": ");
       __ZN13TInfoSinkBase6appendEPKc(infoSink,msgText);
       __ZN13TInfoSinkBase6appendEPKc(infoSink,"\n");
     }
-    refCountPtr = (int *)(msgStrData + -4);
-    msgDestroyAllocFound[0] = msgStrAlloc;
+    refCountPtr = (int *)(fr.msgStrDataSlot + -4);
+    fr.msgDestroyAllocFoundSlot[0] = fr.msgStrAllocSlot;
     oldRefCount = atomicAddWord(refCountPtr,-1);
-    destroyAllocPtr = msgDestroyAllocFound;
+    destroyAllocPtr = fr.msgDestroyAllocFoundSlot;
   }
   if (0 < oldRefCount) {
     return;
   }
 code_r0x97baf34c:
   __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-            ((unsigned char *)(msgStrData + -0xc),destroyAllocPtr);
+            ((unsigned char *)(fr.msgStrDataSlot + -0xc),destroyAllocPtr);
   return;
 }
 

@@ -794,20 +794,25 @@ int IRInst__replaceBodyKeepLinks(inst, srcInst, program)
   int useCount;
   undefined4 nextLink;
   undefined4 ownerBlock;
-  undefined4 counterSnapshot;
-  undefined4 counterSnapshotUseCount;
-  undefined4 counterSnapshotInstId;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 counterSnapshotSlot;   /* -0x48 */
+    undefined4 counterSnapshotUseCountSlot;   /* -0x44 */
+    undefined4 counterSnapshotInstIdSlot;   /* -0x40 */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
-  counterSnapshot = 0;
-  counterSnapshotUseCount = 0;
-  counterSnapshotInstId = 0;
-  IRInst__saveCounters(inst,&counterSnapshot,0xffffffff);
+  fr.counterSnapshotSlot = 0;
+  fr.counterSnapshotUseCountSlot = 0;
+  fr.counterSnapshotInstIdSlot = 0;
+  IRInst__saveCounters(inst,&fr.counterSnapshotSlot,0xffffffff);
   nextLink = *(undefined4 *)(inst + 4);
   ownerBlock = *(undefined4 *)(inst + 0x158);
   useCount = IRInst__useCount(inst,program);
   DList__unlink(inst);
   IRInst__copyBodyFrom(inst,srcInst);
-  IRInst__restoreCounters(inst,&counterSnapshot);
+  IRInst__restoreCounters(inst,&fr.counterSnapshotSlot);
   useEpoch = *(int *)(program + 0x478);
   *(undefined4 *)(inst + 0x94) = *(undefined4 *)(inst + 0x14c);
   *(int *)(inst + 0x160) = useCount + useEpoch;

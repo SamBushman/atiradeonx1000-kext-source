@@ -319,97 +319,104 @@ int R300MachineAssembler__assembleAluInstruction(this, irInst)
   byte in_xer_so = 0;
   int clearCount;
   undefined8 operandVReg;
-  int rgbHwOpcode;
-  int alphaHwOpcode;
-  int sourceRegister;
-  int alphaSelect [4];
-  int rgbMod [4];
-  int alphaMod [4];
-  int rgbSelect [4];
-  int alphaLaneEnables;
-  int classifyOut2b;
-  undefined4 rgbLaneEnables;
-  undefined4 srcpEnablesAlpha;
-  int *composedSelect;
-  uint swizzleMask;
-  int *movInst;
-  int sourceReplaced;
-  uint classifyFlagBit4;
-  uint classifyFlagBit2;
-  uint classifyWritesAlpha;
-  uint classifyWritesRgb;
-  int irOpcode;
-  int crFlagsWord;
-  undefined *picBase;
-  int *alphaModAlias;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 256; base -256): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    int rgbHwOpcodeSlot;   /* -0xf8 */
+    int alphaHwOpcodeSlot;   /* -0xf4 */
+    int sourceRegisterSlot;   /* -0xf0 */
+    int alphaSelectSlot [4];   /* -0xec */
+    int rgbModSlot [4];   /* -0xdc */
+    int alphaModSlot [4];   /* -0xcc */
+    int rgbSelectSlot [4];   /* -0xbc */
+    int alphaLaneEnablesSlot;   /* -0xac */
+    int classifyOut2bSlot;   /* -0xa8 */
+    undefined1 pad_5c [8];
+    undefined4 rgbLaneEnablesSlot;   /* -0x9c */
+    undefined4 srcpEnablesAlphaSlot;   /* -0x98 */
+    undefined1 pad_6c [12];
+    int *composedSelectSlot;   /* -0x88 */
+    uint swizzleMaskSlot;   /* -0x84 */
+    int *movInstSlot;   /* -0x80 */
+    int sourceReplacedSlot;   /* -0x7c */
+    uint classifyFlagBit4Slot;   /* -0x78 */
+    uint classifyFlagBit2Slot;   /* -0x74 */
+    uint classifyWritesAlphaSlot;   /* -0x70 */
+    uint classifyWritesRgbSlot;   /* -0x6c */
+    int irOpcodeSlot;   /* -0x68 */
+    int crFlagsWordSlot;   /* -0x64 */
+    undefined *picBaseSlot;   /* -0x60 */
+    int *alphaModAliasSlot;   /* -0x5c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
-  stagedArg2 = &alphaLaneEnables;
-  stagedArg4 = &rgbHwOpcode;
-  alphaHardwareOpcodeOut = &alphaHwOpcode;
+  stagedArg2 = &fr.alphaLaneEnablesSlot;
+  stagedArg4 = &fr.rgbHwOpcodeSlot;
+  alphaHardwareOpcodeOut = &fr.alphaHwOpcodeSlot;
   stagedArg3 = irInst;
-  classifyFlags = R300MachineAssembler__classifyAluOperation(this,&rgbLaneEnables,stagedArg2,irInst,stagedArg4,alphaHardwareOpcodeOut);
-  classifyWritesRgb = classifyFlags & 1;
-  classifyWritesAlpha = classifyFlags >> 1 & 1;
-  irOpcode = *(int *)(irInst[0x22] + 8);
-  alphaModAlias = alphaMod;
+  classifyFlags = R300MachineAssembler__classifyAluOperation(this,&fr.rgbLaneEnablesSlot,stagedArg2,irInst,stagedArg4,alphaHardwareOpcodeOut);
+  fr.classifyWritesRgbSlot = classifyFlags & 1;
+  fr.classifyWritesAlphaSlot = classifyFlags >> 1 & 1;
+  fr.irOpcodeSlot = *(int *)(irInst[0x22] + 8);
+  fr.alphaModAliasSlot = fr.alphaModSlot;
   clearCount = 4;
-  classifyFlagBit4 = classifyFlags >> 4 & 1;
-  classifyFlagBit2 = classifyFlags >> 2 & 1;
+  fr.classifyFlagBit4Slot = classifyFlags >> 4 & 1;
+  fr.classifyFlagBit2Slot = classifyFlags >> 2 & 1;
   clearOffset = 0;
   do {
-    *(undefined4 *)(clearOffset + (int)rgbSelect) = 0;
-    *(undefined4 *)(clearOffset + (int)rgbMod) = 0;
-    *(undefined4 *)(clearOffset + (int)alphaSelect) = 0;
-    *(undefined4 *)(clearOffset + (int)alphaModAlias) = 0;
+    *(undefined4 *)(clearOffset + (int)fr.rgbSelectSlot) = 0;
+    *(undefined4 *)(clearOffset + (int)fr.rgbModSlot) = 0;
+    *(undefined4 *)(clearOffset + (int)fr.alphaSelectSlot) = 0;
+    *(undefined4 *)(clearOffset + (int)fr.alphaModAliasSlot) = 0;
     clearOffset = clearOffset + 4;
     clearCount = clearCount + -1;
   } while (clearCount != 0);
   sourceCount = (**(code **)(*irInst + 0x14))(irInst);
-  classifyRgbCopy = classifyWritesRgb;
-  classifyAlphaCopy = classifyWritesAlpha;
-  if (irOpcode == 0xb4) {
+  classifyRgbCopy = fr.classifyWritesRgbSlot;
+  classifyAlphaCopy = fr.classifyWritesAlphaSlot;
+  if (fr.irOpcodeSlot == 0xb4) {
     sourceCount = 3;
 loopSetSrcIdx:
     srcIdx = (int *)((int)((unsigned char *)0x0) + 1);
     irInstWords = irInst + 0x26;
-    writesRgb = classifyWritesRgb != 0;
-    writesAlpha = classifyWritesAlpha != 0;
-    crFlagsWord = (uint)(byte)(((int)classifyFlagBit4 < 0) << 3 | (0 < (int)classifyFlagBit4) << 2 |
-                            (classifyFlagBit4 == 0) << 1 | in_xer_so & 1) << 0x1c;
-    picBase = &constPoolAnchor_001b81b8;
+    writesRgb = fr.classifyWritesRgbSlot != 0;
+    writesAlpha = fr.classifyWritesAlphaSlot != 0;
+    fr.crFlagsWordSlot = (uint)(byte)(((int)fr.classifyFlagBit4Slot < 0) << 3 | (0 < (int)fr.classifyFlagBit4Slot) << 2 |
+                            (fr.classifyFlagBit4Slot == 0) << 1 | in_xer_so & 1) << 0x1c;
+    fr.picBaseSlot = &constPoolAnchor_001b81b8;
     do {
       operandRecordTmp = IRInst__getOperandRecord(irInst,srcIdx);
       swizzle = *(int **)(operandRecordTmp + 0x10);
-      sourceRegister = -1;
+      fr.sourceRegisterSlot = -1;
       operandVReg = IRInst__getOperandSource(irInst,srcIdx);
       sourceInst = (int *)((ulonglong)operandVReg >> 0x20);
-      picTableWord = *(int *)(picBase + -0x56f8);
-      isForwardableMov = (**(code **)(*sourceInst + 0x60))(sourceInst,(int)operandVReg,stagedArg2,stagedArg3,stagedArg4,alphaHardwareOpcodeOut,picBase);
+      picTableWord = *(int *)(fr.picBaseSlot + -0x56f8);
+      isForwardableMov = (**(code **)(*sourceInst + 0x60))(sourceInst,(int)operandVReg,stagedArg2,stagedArg3,stagedArg4,alphaHardwareOpcodeOut,fr.picBaseSlot);
       if (isForwardableMov == 0) {
-        sourceReplaced = 0;
-        movInst = (int *)0x0;
+        fr.sourceReplacedSlot = 0;
+        fr.movInstSlot = (int *)0x0;
       }
       else {
-        movInst = sourceInst;
+        fr.movInstSlot = sourceInst;
         operandRecordTmp = IRInst__getOperandRecord(sourceInst,1);
         operandSelectWord = *(undefined4 *)(operandRecordTmp + 0x10);
         operandRecordTmp = IRInst__getOperandRecord(irInst,srcIdx);
         picTableWord = *(int *)(operandRecordTmp + 0x10);
-        SelectWord__compose(&composedSelect,operandSelectWord,picTableWord);
-        swizzle = composedSelect;
-        sourceInst = (int *)IRInst__getOperandSource(movInst,1);
+        SelectWord__compose(&fr.composedSelectSlot,operandSelectWord,picTableWord);
+        swizzle = fr.composedSelectSlot;
+        sourceInst = (int *)IRInst__getOperandSource(fr.movInstSlot,1);
         stagedArg4 = (int *)this[3];
         stagedArg3 = (int *)0x0;
         stagedArg2 = sourceInst;
         IRInst__setOperandSource(irInst,srcIdx,sourceInst,0,stagedArg4);
         if (srcIdx == (int *)0x0) {
-          sourceReplaced = 1;
+          fr.sourceReplacedSlot = 1;
           irInst[0x27] = (int)swizzle;
         }
         else {
           operandRecordTmp = IRInst__getOperandRecord(irInst,srcIdx);
           *(int **)(operandRecordTmp + 0x10) = swizzle;
-          sourceReplaced = 1;
+          fr.sourceReplacedSlot = 1;
         }
       }
       sourceKind = sourceInst[0x26];
@@ -419,24 +426,24 @@ loopSetSrcIdx:
           stagedArg2 = srcIdx;
           /* dropped 2 args (found auditing #70 via ExtendIndirectCalls.java / ground-truth
            * disassembly): stock passes srcIdx and loopPtr2 (the value just computed above) too. */
-          sourceRegister = (**(code **)(*this + 0x158))(this,irInst,srcIdx,stagedArg3);
+          fr.sourceRegisterSlot = (**(code **)(*this + 0x158))(this,irInst,srcIdx,stagedArg3);
 loopSetIsThirdSource:
           isThirdSource = srcIdx == (int *)((int)((unsigned char *)0x0) + 3);
-          crFlagsByte = (byte)((uint)crFlagsWord >> 0x18);
+          crFlagsByte = (byte)((uint)fr.crFlagsWordSlot >> 0x18);
           if ((isThirdSource) && (!(bool)(crFlagsByte >> 5 & 1))) {
-            alphaSelect[2] = 0x11;
+            fr.alphaSelectSlot[2] = 0x11;
           }
           if (writesRgb) {
-            laneEnable = rgbLaneEnables;
+            laneEnable = fr.rgbLaneEnablesSlot;
             if (isThirdSource) {
               if (!(bool)(crFlagsByte >> 5 & 1)) goto checkWritesAlpha;
-              if (classifyFlagBit2 != 0) {
-                laneEnable = srcpEnablesAlpha;
+              if (fr.classifyFlagBit2Slot != 0) {
+                laneEnable = fr.srcpEnablesAlphaSlot;
               }
             }
             selectsWFlag = anyEnabledLaneSelectsW(swizzle,laneEnable);
             anyEnabledLaneSelectsXyzResult = anyEnabledLaneSelectsXyz(swizzle,laneEnable);
-            rgbSelect[(int)srcIdx] = 0x14;
+            fr.rgbSelectSlot[(int)srcIdx] = 0x14;
             selectSrcIdx = srcIdx;
             if (selectsWFlag == 0) {
               if (anyEnabledLaneSelectsXyzResult != 0) {
@@ -457,7 +464,7 @@ loopSetIsThirdSource:
                          ((*(uint *)(slotIter[7] + 0x14) & 0x40) != 0)) && ((sourceInst[5] & 0x40U) != 0))))
                       && (*(int *)(slotIter[7] + 0x94) == sourceInst[0x25])))) {
                     usedMaskOld = this[0x20];
-                    *slotWordPtr = sourceRegister;
+                    *slotWordPtr = fr.sourceRegisterSlot;
                     this[0x20] = 1 << (slotIndex & 0x3f) | usedMaskOld;
                     goto setSelectMethod;
                   }
@@ -492,7 +499,7 @@ setSelectMethod:
                         ((*(uint *)(slotIter[10] + 0x14) & 0x40) != 0)) &&
                        (((sourceInst[5] & 0x40U) != 0 && (*(int *)(slotIter[10] + 0x94) == sourceInst[0x25])))))))) {
                     usedMaskOld = this[0x21];
-                    *slotWordPtr = sourceRegister;
+                    *slotWordPtr = fr.sourceRegisterSlot;
                     this[0x21] = 1 << (slotIndex & 0x3f) | usedMaskOld;
                     goto setSelectMethod2;
                   }
@@ -536,10 +543,10 @@ setSelectMethod2:
                     rgbUsedMaskOld = this[0x20];
                     usedMaskOld = this[0x21];
                     slotIndex = 1 << (slotIndex & 0x3f);
-                    slotIter[0x12] = sourceRegister;
+                    slotIter[0x12] = fr.sourceRegisterSlot;
                     this[0x20] = slotIndex | rgbUsedMaskOld;
                     this[0x21] = slotIndex | usedMaskOld;
-                    slotIter[0xe] = sourceRegister;
+                    slotIter[0xe] = fr.sourceRegisterSlot;
                     goto callSelectSourceVfnF4;
                   }
                   moreSlots = slotIndex != 3;
@@ -549,11 +556,11 @@ setSelectMethod2:
                 } while (moreSlots);
                 stagedArg4 = (int *)((int)((unsigned char *)0x0) + 3);
 callSelectSourceVfnF4:
-                (**(code **)(*this + 0xf4))(this,srcIdx,rgbSelect,rgbMod,stagedArg4,swizzle);
+                (**(code **)(*this + 0xf4))(this,srcIdx,fr.rgbSelectSlot,fr.rgbModSlot,stagedArg4,swizzle);
                 selectMethod = *(code **)(*this + 0xf8);
 joined_r0x00199c90:
                 if (isThirdSource) {
-                  if ((bool)((byte)((uint)crFlagsWord >> 0x1d) & 1)) {
+                  if ((bool)((byte)((uint)fr.crFlagsWordSlot >> 0x1d) & 1)) {
                     selectSrcIdx = (int *)((int)((unsigned char *)0x0) + 3);
                   }
                   else {
@@ -561,8 +568,8 @@ joined_r0x00199c90:
                   }
                 }
               }
-              stagedArg2 = rgbSelect;
-              stagedArg3 = rgbMod;
+              stagedArg2 = fr.rgbSelectSlot;
+              stagedArg3 = fr.rgbModSlot;
               /* dropped 4 args (found auditing #70 via ExtendIndirectCalls.java / ground-truth
                * disassembly): stock passes stagedArg2, stagedArg3, r21 (== stagedArg4: the search loop's
                * `r23 - 1`, or 3 only when the loop runs out - NOT a literal 3, #80), and swizzle
@@ -576,13 +583,13 @@ checkWritesAlpha:
           if (writesAlpha) {
             operandRecordTmp = IRInst__getOperandRecord(irInst,srcIdx);
             swizzle2 = *(int **)(operandRecordTmp + 0x10);
-            alphaLanes = alphaLaneEnables;
-            if ((isThirdSource) && (classifyFlagBit2 != 0)) {
-              alphaLanes = classifyOut2b;
+            alphaLanes = fr.alphaLaneEnablesSlot;
+            if ((isThirdSource) && (fr.classifyFlagBit2Slot != 0)) {
+              alphaLanes = fr.classifyOut2bSlot;
             }
             selectsW = anyEnabledLaneSelectsW(swizzle2,alphaLanes);
             alphaLanes = anyEnabledLaneSelectsXyz(swizzle2,alphaLanes);
-            alphaSelect[(int)srcIdx] = 0x10;
+            fr.alphaSelectSlot[(int)srcIdx] = 0x10;
             if (selectsW != 0) {
               slotIndex = 1;
               slotWordPtr = this + 0x12;
@@ -602,7 +609,7 @@ checkWritesAlpha:
                        ((*(uint *)(slotIter[10] + 0x14) & 0x40) != 0)))) &&
                      (((sourceInst[5] & 0x40U) != 0 && (*(int *)(slotIter[10] + 0x94) == sourceInst[0x25])))))))) {
                   usedMaskOld = this[0x21];
-                  *slotWordPtr = sourceRegister;
+                  *slotWordPtr = fr.sourceRegisterSlot;
                   this[0x21] = 1 << (slotIndex & 0x3f) | usedMaskOld;
                   goto setSelectSrcIdx;
                 }
@@ -615,15 +622,15 @@ checkWritesAlpha:
 setSelectSrcIdx:
               selectSrcIdx = srcIdx;
               if (isThirdSource) {
-                if ((bool)((byte)((uint)crFlagsWord >> 0x1d) & 1)) {
+                if ((bool)((byte)((uint)fr.crFlagsWordSlot >> 0x1d) & 1)) {
                   selectSrcIdx = (int *)((int)((unsigned char *)0x0) + 3);
                 }
                 else {
                   selectSrcIdx = (int *)((int)((unsigned char *)0x0) + 1);
                 }
               }
-              stagedArg2 = alphaSelect;
-              stagedArg3 = alphaModAlias;
+              stagedArg2 = fr.alphaSelectSlot;
+              stagedArg3 = fr.alphaModAliasSlot;
               alphaHardwareOpcodeOut = swizzle2;
               /* dropped 4 args (found auditing #70 via ExtendIndirectCalls.java / ground-truth
                * disassembly): stock passes loopPtr, loopPtr2, r21 (== a4, search-loop r23-1 / 3 on exhaustion - not a literal 3, #80), and unusedPtr too. */
@@ -647,7 +654,7 @@ setSelectSrcIdx:
                        ((*(uint *)(slotIter[7] + 0x14) & 0x40) != 0)) && ((sourceInst[5] & 0x40U) != 0)) &&
                      (*(int *)(slotIter[7] + 0x94) == sourceInst[0x25])))))) {
                   usedMaskOld = this[0x20];
-                  *slotWordPtr = sourceRegister;
+                  *slotWordPtr = fr.sourceRegisterSlot;
                   this[0x20] = 1 << (slotIndex & 0x3f) | usedMaskOld;
                   goto setSelectSrcIdx2;
                 }
@@ -660,15 +667,15 @@ setSelectSrcIdx:
 setSelectSrcIdx2:
               selectSrcIdx2 = srcIdx;
               if (isThirdSource) {
-                if ((bool)((byte)((uint)crFlagsWord >> 0x1d) & 1)) {
+                if ((bool)((byte)((uint)fr.crFlagsWordSlot >> 0x1d) & 1)) {
                   selectSrcIdx2 = (int *)((int)((unsigned char *)0x0) + 3);
                 }
                 else {
                   selectSrcIdx2 = (int *)((int)((unsigned char *)0x0) + 1);
                 }
               }
-              stagedArg2 = alphaSelect;
-              stagedArg3 = alphaModAlias;
+              stagedArg2 = fr.alphaSelectSlot;
+              stagedArg3 = fr.alphaModAliasSlot;
               /* dropped 4 args (found auditing #70 via ExtendIndirectCalls.java / ground-truth
                * disassembly): stock passes stagedArg2, stagedArg3, r21 (== stagedArg4, not a literal 3, #80), and swizzle2 too -
                * swizzle2 directly, not selectSrcIdx2 (reassigned below, diverged from swizzle2 by here). */
@@ -680,7 +687,7 @@ setSelectSrcIdx2:
         else {
           if ((((sourceInst[0x20] != 0) && (sourceKind = RegKind__flagBit0(sourceKind), sourceKind != 0)) &&
               ((sourceInst[5] & 2U) == 0)) && (sourceKind = (**(code **)(*sourceInst + 0x50))(sourceInst), sourceKind == 0)) {
-            sourceRegister = RegAlloc__registerOfInst(*(undefined4 *)(this[3] + 0x6c4),sourceInst);
+            fr.sourceRegisterSlot = RegAlloc__registerOfInst(*(undefined4 *)(this[3] + 0x6c4),sourceInst);
             vslot80Result = (**(code **)(*sourceInst + 0x80))(sourceInst);
             if (vslot80Result != 0) {
               stagedArg3 = (int *)this[3];
@@ -693,30 +700,30 @@ setSelectSrcIdx2:
           }
           vslot50Result = (**(code **)(*sourceInst + 0x50))(sourceInst);
           if (vslot50Result != 0) {
-            sourceRegister = thunk_FUN_00134de8(*(undefined4 *)(this[3] + 0x6c4),sourceInst);
+            fr.sourceRegisterSlot = thunk_FUN_00134de8(*(undefined4 *)(this[3] + 0x6c4),sourceInst);
             goto loopSetIsThirdSource;
           }
           vslot48Result = (**(code **)(*sourceInst + 0x48))(sourceInst);
           if (vslot48Result != 0) {
             if (sourceInst[0x26] == 0x33) {
-              stagedArg2 = &sourceRegister;
+              stagedArg2 = &fr.sourceRegisterSlot;
               /* dropped 1 arg (found auditing #70 via ExtendIndirectCalls.java / ground-truth
                * disassembly): stock passes &sourceRegister (loopPtr) too. */
               vslotDcResult = (**(code **)(*this + 0xdc))(this,sourceInst,stagedArg2);
               if (vslotDcResult == 0) {
                 if ((srcIdx != (int *)((int)((unsigned char *)0x0) + 3)) ||
-                   ((bool)((byte)((uint)crFlagsWord >> 0x1d) & 1))) {
+                   ((bool)((byte)((uint)fr.crFlagsWordSlot >> 0x1d) & 1))) {
                   if (writesRgb) {
-                    stagedArg2 = rgbSelect;
-                    stagedArg3 = rgbMod;
+                    stagedArg2 = fr.rgbSelectSlot;
+                    stagedArg3 = fr.rgbModSlot;
                     stagedArg4 = irInst;
                     /* dropped 3 args (found auditing #70 via ExtendIndirectCalls.java /
                      * ground-truth disassembly): stock passes loopPtr, loopPtr2, a4 too. */
                     (**(code **)(*this + 0xd4))(this,srcIdx,stagedArg2,stagedArg3,stagedArg4);
                   }
                   if (writesAlpha) {
-                    stagedArg2 = alphaSelect;
-                    stagedArg3 = alphaModAlias;
+                    stagedArg2 = fr.alphaSelectSlot;
+                    stagedArg3 = fr.alphaModAliasSlot;
                     stagedArg4 = irInst;
                     /* dropped 3 args (found auditing #70 via ExtendIndirectCalls.java /
                      * ground-truth disassembly): stock passes loopPtr, loopPtr2, a4 too. */
@@ -724,41 +731,41 @@ setSelectSrcIdx2:
                   }
                 }
                 else {
-                  alphaSelect[2] = 0x11;
-                  stagedArg2 = alphaSelect;
-                  stagedArg3 = alphaModAlias;
+                  fr.alphaSelectSlot[2] = 0x11;
+                  stagedArg2 = fr.alphaSelectSlot;
+                  stagedArg3 = fr.alphaModAliasSlot;
                   stagedArg4 = irInst;
                   (**(code **)(*this + 0xd8))
-                            (this,3,alphaSelect,alphaModAlias,irInst,alphaHardwareOpcodeOut,*(code **)(*this + 0xd8)
+                            (this,3,fr.alphaSelectSlot,fr.alphaModAliasSlot,irInst,alphaHardwareOpcodeOut,*(code **)(*this + 0xd8)
                             );
-                  alphaSelect[1] = alphaSelect[3];
+                  fr.alphaSelectSlot[1] = fr.alphaSelectSlot[3];
                 }
                 goto checkSourceReplaced;
               }
             }
             else {
-              sourceRegister = sourceInst[0x25];
+              fr.sourceRegisterSlot = sourceInst[0x25];
               stagedArg2 = sourceInst;
-              R300MachineAssembler__trackMaxLevelAndAssemble(this,sourceRegister,sourceInst);
-              sourceRegister = (**(code **)(*this + 0xe0))(this,sourceRegister);
+              R300MachineAssembler__trackMaxLevelAndAssemble(this,fr.sourceRegisterSlot,sourceInst);
+              fr.sourceRegisterSlot = (**(code **)(*this + 0xe0))(this,fr.sourceRegisterSlot);
             }
             goto loopSetIsThirdSource;
           }
           vslot5cResult = (**(code **)(*sourceInst + 0x5c))(sourceInst);
           if (vslot5cResult == 0) goto loopSetIsThirdSource;
           if ((srcIdx != (int *)((int)((unsigned char *)0x0) + 3)) ||
-             ((bool)((byte)((uint)crFlagsWord >> 0x1d) & 1))) {
+             ((bool)((byte)((uint)fr.crFlagsWordSlot >> 0x1d) & 1))) {
             if (writesRgb) {
-              stagedArg2 = rgbSelect;
-              stagedArg3 = rgbMod;
+              stagedArg2 = fr.rgbSelectSlot;
+              stagedArg3 = fr.rgbModSlot;
               stagedArg4 = swizzle;
               /* dropped 3 args (found auditing #70 via ExtendIndirectCalls.java /
                * ground-truth disassembly): stock passes loopPtr, loopPtr2, a4 too. */
               (**(code **)(*this + 0xec))(this,srcIdx,stagedArg2,stagedArg3,stagedArg4);
             }
             if (writesAlpha) {
-              stagedArg2 = alphaSelect;
-              stagedArg3 = alphaModAlias;
+              stagedArg2 = fr.alphaSelectSlot;
+              stagedArg3 = fr.alphaModAliasSlot;
               stagedArg4 = swizzle;
               /* dropped 3 args (found auditing #70 via ExtendIndirectCalls.java /
                * ground-truth disassembly): stock passes loopPtr, loopPtr2, a4 too. */
@@ -766,16 +773,16 @@ setSelectSrcIdx2:
             }
           }
           else {
-            alphaSelect[2] = 0x11;
-            stagedArg2 = alphaSelect;
-            stagedArg3 = alphaModAlias;
+            fr.alphaSelectSlot[2] = 0x11;
+            stagedArg2 = fr.alphaSelectSlot;
+            stagedArg3 = fr.alphaModAliasSlot;
             stagedArg4 = swizzle;
             (**(code **)(*this + 0xf0))
-                      (this,1,alphaSelect,alphaModAlias,swizzle,alphaHardwareOpcodeOut,*(code **)(*this + 0xf0));
+                      (this,1,fr.alphaSelectSlot,fr.alphaModAliasSlot,swizzle,alphaHardwareOpcodeOut,*(code **)(*this + 0xf0));
           }
-          SelectWord__readMask(&swizzleMask,swizzle);
-          swizzleLowByte = swizzleMask & 0xff;
-          swizzleHighClear = (swizzleMask & 0xffffff00) == 0;
+          SelectWord__readMask(&fr.swizzleMaskSlot,swizzle);
+          swizzleLowByte = fr.swizzleMaskSlot & 0xff;
+          swizzleHighClear = (fr.swizzleMaskSlot & 0xffffff00) == 0;
           srcOpcode = *(int *)(sourceInst[0x22] + 8);
           sourceWidth = (**(code **)(*sourceInst + 0x14))
                              (sourceInst,staleArg1,stagedArg2,stagedArg3,stagedArg4,alphaHardwareOpcodeOut,sourceInst[0x22],*(code **)(*sourceInst + 0x14));
@@ -1058,17 +1065,17 @@ checkIsOpcode9a:
           }
         }
 checkSourceReplaced:
-        if (sourceReplaced != 0) {
+        if (fr.sourceReplacedSlot != 0) {
           if (writesAlpha) {
-            (**(code **)(*this + 0x10c))(this,srcIdx,alphaModAlias,movInst,picTableWord);
+            (**(code **)(*this + 0x10c))(this,srcIdx,fr.alphaModAliasSlot,fr.movInstSlot,picTableWord);
           }
           if (writesRgb) {
-            (**(code **)(*this + 0x108))(this,srcIdx,rgbMod,movInst,picTableWord);
+            (**(code **)(*this + 0x108))(this,srcIdx,fr.rgbModSlot,fr.movInstSlot,picTableWord);
           }
           stagedArg4 = (int *)this[3];
           stagedArg3 = (int *)0x0;
-          stagedArg2 = movInst;
-          IRInst__setOperandSource(irInst,srcIdx,movInst,0,stagedArg4);
+          stagedArg2 = fr.movInstSlot;
+          IRInst__setOperandSource(irInst,srcIdx,fr.movInstSlot,0,stagedArg4);
           if (srcIdx == (int *)0x0) {
             irInst[0x27] = picTableWord;
           }
@@ -1085,7 +1092,7 @@ checkSourceReplaced:
   else if (0 < sourceCount) goto loopSetSrcIdx;
   (**(code **)(*this + 0x118))(this,this[0x20],this + 0xd,this[0x21],this + 0x11);
   (**(code **)(*this + 0x11c))
-            (this,irInst,classifyWritesRgb,rgbSelect,rgbMod,classifyWritesAlpha,alphaSelect,alphaModAlias);
+            (this,irInst,fr.classifyWritesRgbSlot,fr.rgbSelectSlot,fr.rgbModSlot,fr.classifyWritesAlphaSlot,fr.alphaSelectSlot,fr.alphaModAliasSlot);
   if (irInst[0x26] == 0x2c) {
 loopSetSelectMethod:
     selectMethod = *(code **)(*this + 0x124);
@@ -1096,20 +1103,20 @@ loopSetSelectMethod:
        || (sourceCount = (**(code **)(*irInst + 0x50))(irInst), sourceCount != 0)) {
       selectMethod = *(code **)(*this + 0x120);
       allocatedRegister = thunk_FUN_00134de8(*(undefined4 *)(this[3] + 0x6c4),irInst);
-      (*selectMethod)(this,classifyWritesRgb,classifyWritesAlpha,irInst,allocatedRegister);
+      (*selectMethod)(this,fr.classifyWritesRgbSlot,fr.classifyWritesAlphaSlot,irInst,allocatedRegister);
       goto checkClassifyRgbCopy;
     }
     if ((irInst[5] & 2U) != 0) goto loopSetSelectMethod;
     if ((irInst[5] & 0x80000U) == 0) goto checkClassifyRgbCopy;
     selectMethod = *(code **)(*this + 0x128);
   }
-  (*selectMethod)(this,classifyWritesRgb,classifyWritesAlpha,irInst);
+  (*selectMethod)(this,fr.classifyWritesRgbSlot,fr.classifyWritesAlphaSlot,irInst);
 checkClassifyRgbCopy:
   if (classifyRgbCopy != 0) {
-    (**(code **)(*this + 300))(this,rgbHwOpcode,irOpcode,irInst);
+    (**(code **)(*this + 300))(this,fr.rgbHwOpcodeSlot,fr.irOpcodeSlot,irInst);
   }
   if (classifyAlphaCopy != 0) {
-    (**(code **)(*this + 0x130))(this,alphaHwOpcode,irOpcode,irInst);
+    (**(code **)(*this + 0x130))(this,fr.alphaHwOpcodeSlot,fr.irOpcodeSlot,irInst);
   }
   return;
 }

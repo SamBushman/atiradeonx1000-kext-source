@@ -77,6 +77,7 @@
   "extern unsigned char DAT_001d91c8[] asm(\"DAT_001d91c8\");"
  ],
  "mirror_frames": true,
+ "mirror_skip": ["IRInst__foldResultScaleIntoUsers", "IRInst__replaceBodyKeepLinks", "IRInst__replaceWithMovOfSource", "Inst__collapseAddOfMulToMad", "Inst__collapseAlgebraic_00158264", "Inst__collapseAlgebraic_0015ceb0", "Inst__collapseClampToSaturate", "Inst__collapseMulOfAddWithUnitConstant", "Inst__foldChainedDest_001494dc", "Inst__foldOutputScaleIntoConstants", "Inst__hoistScalarMulOutOfDot", "Inst__insertMovForExtraSource_0015f44c", "Inst__mergeAddAndMadSharedOperands", "Inst__mergeMovAndMadByLanes", "Inst__mergeMulWithSharedConstant_001541f0", "Inst__mergeSplatSourceInsts_00151370", "Inst__mergeSplatSourceInsts_00151a74", "Inst__movAndShiftUseVector", "Program__loadDefaultConstants", "Program__removeUnreachableBlocks", "R300MachineAssembler__assembleAluInstruction", "R300VSchedModel__vslot27", "_gldGetTextureLevelInfo", "arbfpUpdateConstantsFp24", "evaluateConstantComparison", "extvsEmitCrs", "extvsEmitDst", "extvsEmitFogOutput", "extvsEmitSub", "gld_compileFragmentProgram", "gld_updateScissorRect", "scDumpPixelProgram"],
  "symbolize_literals_ctx": true,
  "symbolize_anchors": true,
  "extra_data_labels": [

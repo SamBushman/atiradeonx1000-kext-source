@@ -3027,64 +3027,69 @@ int _LFSParserParseRegisterInit(parser)
   int parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat;
   uint listIndex;
   int *registerListHead;
-  char tokenBuffer [256];
-  undefined4 initOperation;
-  int sourceRegisterKind;
-  int sourceRegisterIndex;
-  int destRegisterIndex;
-  int coordFormat;
-  int destRegisterKind [5];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 320; base -320): #323 */
+  struct {
+    char tokenBufferSlot [256];   /* -0x140 */
+    undefined4 initOperationSlot;   /* -0x40 */
+    int sourceRegisterKindSlot;   /* -0x3c */
+    int sourceRegisterIndexSlot;   /* -0x38 */
+    int destRegisterIndexSlot;   /* -0x34 */
+    int coordFormatSlot;   /* -0x30 */
+    undefined1 pad_114 [12];
+    int destRegisterKindSlot [5];   /* -0x20 */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
   registerListHead = (int *)0x0;
-  initOperation = 0;
-  sourceRegisterKind = 0;
-  sourceRegisterIndex = 0;
-  destRegisterIndex = 0;
-  coordFormat = 0;
-  getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+  fr.initOperationSlot = 0;
+  fr.sourceRegisterKindSlot = 0;
+  fr.sourceRegisterIndexSlot = 0;
+  fr.destRegisterIndexSlot = 0;
+  fr.coordFormatSlot = 0;
+  getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
   parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
   if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
-    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"PassTexCoord",0xd);
+    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(fr.tokenBufferSlot,"PassTexCoord",0xd);
     if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode == 0) {
-      initOperation = 0;
+      fr.initOperationSlot = 0;
     }
     else {
-      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"SampleMap",10);
+      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(fr.tokenBufferSlot,"SampleMap",10);
       if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
         return 3;
       }
-      initOperation = 0x10;
+      fr.initOperationSlot = 0x10;
     }
-    parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,destRegisterKind,&destRegisterIndex);
-    if ((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, destRegisterKind[0] == 1)) {
+    parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,fr.destRegisterKindSlot,&fr.destRegisterIndexSlot);
+    if ((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, fr.destRegisterKindSlot[0] == 1)) {
       parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x17;
-      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = (uint)*(byte *)(parser + 0x19) * 0x10 + parser + destRegisterIndex;
+      getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = (uint)*(byte *)(parser + 0x19) * 0x10 + parser + fr.destRegisterIndexSlot;
       if (*(char *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x24) == '\0') {
         *(undefined1 *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x24) = 1;
-        getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+        getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
         parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
-        if (((((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 10, tokenBuffer[0] == ',')) &&
-             (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,&sourceRegisterKind,&sourceRegisterIndex), parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0)) &&
-            ((sourceRegisterKind == 1 || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, sourceRegisterKind == 5)))) &&
-           ((*(char *)(parser + 0x19) != '\x02' || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x18, sourceRegisterKind != 1)))) {
-          getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+        if (((((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 10, fr.tokenBufferSlot[0] == ',')) &&
+             (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = ((int (*)())_LFSParserParseRegister)(parser,&fr.sourceRegisterKindSlot,&fr.sourceRegisterIndexSlot), parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0)) &&
+            ((fr.sourceRegisterKindSlot == 1 || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 5, fr.sourceRegisterKindSlot == 5)))) &&
+           ((*(char *)(parser + 0x19) != '\x02' || (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x18, fr.sourceRegisterKindSlot != 1)))) {
+          getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
           parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
-          if ((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0xe, tokenBuffer[0] == '.')) {
-            getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+          if ((getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0xe, fr.tokenBufferSlot[0] == '.')) {
+            getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
             parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 8;
             if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
-              getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"str",4);
+              getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(fr.tokenBufferSlot,"str",4);
               if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode == 0) {
                 getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0;
               }
               else {
-                parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(tokenBuffer,"stq",4);
+                parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(fr.tokenBufferSlot,"stq",4);
                 getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0x100;
                 if (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0) {
-                  parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(tokenBuffer,"str_dr",7);
+                  parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = _memcmp(fr.tokenBufferSlot,"str_dr",7);
                   getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = 0x200;
                   if (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0) {
-                    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(tokenBuffer,"stq_dq",7);
+                    getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = _memcmp(fr.tokenBufferSlot,"stq_dq",7);
                     if (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0) {
                       return 0xe;
                     }
@@ -3092,8 +3097,8 @@ int _LFSParserParseRegisterInit(parser)
                   }
                 }
               }
-              coordFormat = getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode;
-              if (sourceRegisterKind == 5) {
+              fr.coordFormatSlot = getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode;
+              if (fr.sourceRegisterKindSlot == 5) {
                 listIndex = 0;
                 do {
                   if (listIndex == 0) {
@@ -3103,8 +3108,8 @@ int _LFSParserParseRegisterInit(parser)
                     registerListHead = *(int **)(*(int *)(parser + 0x14) + 0xc);
                   }
                   for (getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = *registerListHead; getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode != 0; getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x4c)) {
-                    if ((*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 8) == 5) && (*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0xc) == sourceRegisterIndex)) {
-                      if (coordFormat == 0) {
+                    if ((*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 8) == 5) && (*(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0xc) == fr.sourceRegisterIndexSlot)) {
+                      if (fr.coordFormatSlot == 0) {
                         parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x14);
                         if ((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x200) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0)) {
                           return 0x19;
@@ -3113,13 +3118,13 @@ int _LFSParserParseRegisterInit(parser)
                       else {
                         parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = *(int *)(getPartResultThenMemcmpResultThenRegisterInitFlagAddrThenCoordFormatCodeThenRegisterNode + 0x14);
                       }
-                      if (((coordFormat == 0x100) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x300)) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x100)) {
+                      if (((fr.coordFormatSlot == 0x100) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x300)) && (parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat != 0x100)) {
                         return 0x19;
                       }
-                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (coordFormat != 0x200)) && (coordFormat != 0)) {
+                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0) && (fr.coordFormatSlot != 0x200)) && (fr.coordFormatSlot != 0)) {
                         return 0x19;
                       }
-                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0x100) && (coordFormat != 0x300)) && (coordFormat != 0x100)) {
+                      if (((parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat == 0x100) && (fr.coordFormatSlot != 0x300)) && (fr.coordFormatSlot != 0x100)) {
                         return 0x19;
                       }
                     }
@@ -3128,20 +3133,20 @@ int _LFSParserParseRegisterInit(parser)
                 } while (listIndex < 2);
               }
               passKind = *(char *)(parser + 0x19);
-              if (((passKind == '\x03') && (sourceRegisterKind == 1)) &&
-                 ((coordFormat == 0x100 || (coordFormat == 0x300)))) {
+              if (((passKind == '\x03') && (fr.sourceRegisterKindSlot == 1)) &&
+                 ((fr.coordFormatSlot == 0x100 || (fr.coordFormatSlot == 0x300)))) {
                 parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0x1a;
               }
               else {
                 if (passKind == '\x02') {
                   _LFSStreamAddPreliminaryPassRegisterInit
-                            (*(undefined4 *)(parser + 0x14),&initOperation);
+                            (*(undefined4 *)(parser + 0x14),&fr.initOperationSlot);
                 }
                 else {
                   if (passKind != '\x03') {
                     return 0xc;
                   }
-                  _LFSStreamAddOutputPassRegisterInit(*(undefined4 *)(parser + 0x14),&initOperation);
+                  _LFSStreamAddOutputPassRegisterInit(*(undefined4 *)(parser + 0x14),&fr.initOperationSlot);
                 }
                 parseStatusThenStqCompareResultThenStrDrCompareResultThenExistingCoordFormat = 0;
               }
@@ -3163,110 +3168,115 @@ int _LFSParserParseConstantBinding(parser)
   int compareResult;
   int bindingNode;
   int tokenLength;
-  char tokenBuffer [256];
-  int bindingKind;
-  int registerIndex;
-  uint envIndex;
-  undefined4 constantIndex;
-  uint localIndex;
-  float literalValue [4];
-  longlong floatToIntTemp;
-  longlong floatToIntTemp2;
-  int registerInfo [5];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 352; base -352): #323 */
+  struct {
+    char tokenBufferSlot [256];   /* -0x160 */
+    int bindingKindSlot;   /* -0x60 */
+    int registerIndexSlot;   /* -0x5c */
+    uint envIndexSlot;   /* -0x58 */
+    undefined4 constantIndexSlot;   /* -0x54 */
+    uint localIndexSlot;   /* -0x50 */
+    undefined1 pad_114 [12];
+    float literalValueSlot [4];   /* -0x40 */
+    longlong floatToIntTempSlot;   /* -0x30 */
+    longlong floatToIntTemp2Slot;   /* -0x28 */
+    int registerInfoSlot [5];   /* -0x20 */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
-  bindingKind = 0;
-  localIndex = 0;
-  registerIndex = 0;
-  envIndex = 0;
-  constantIndex = 0;
-  status = ((int (*)())_LFSParserParseRegister)(parser,registerInfo,&registerIndex);
-  if ((status == 0) && (status = 5, registerInfo[0] == 2)) {
+  fr.bindingKindSlot = 0;
+  fr.localIndexSlot = 0;
+  fr.registerIndexSlot = 0;
+  fr.envIndexSlot = 0;
+  fr.constantIndexSlot = 0;
+  status = ((int (*)())_LFSParserParseRegister)(parser,fr.registerInfoSlot,&fr.registerIndexSlot);
+  if ((status == 0) && (status = 5, fr.registerInfoSlot[0] == 2)) {
     for (bindingNode = *(int *)**(undefined4 **)(parser + 0x14); bindingNode != 0;
         bindingNode = *(int *)(bindingNode + 0x4c)) {
-      if (*(int *)(bindingNode + 8) == registerIndex) {
+      if (*(int *)(bindingNode + 8) == fr.registerIndexSlot) {
         return 0x11;
       }
     }
-    tokenLength = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+    tokenLength = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
     status = 8;
-    if ((tokenLength != 0) && (status = 0xf, tokenBuffer[0] == '=')) {
-      tokenLength = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+    if ((tokenLength != 0) && (status = 0xf, fr.tokenBufferSlot[0] == '=')) {
+      tokenLength = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
       status = 8;
       if (tokenLength != 0) {
-        compareResult = _memcmp(tokenBuffer,"program",8);
+        compareResult = _memcmp(fr.tokenBufferSlot,"program",8);
         if (compareResult == 0) {
-          partLength = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+          partLength = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
           if (partLength == 0) {
             return 8;
           }
-          if (tokenBuffer[0] != '.') {
+          if (fr.tokenBufferSlot[0] != '.') {
             return 0xf;
           }
-          partLength = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+          partLength = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
           if (partLength == 0) {
             return 8;
           }
-          compareResult = _memcmp(tokenBuffer,"env",4);
+          compareResult = _memcmp(fr.tokenBufferSlot,"env",4);
           if (compareResult == 0) {
-            bindingKind = compareResult;
-            status = ((int (*)())_LFSParserParseArray)(parser,literalValue);
+            fr.bindingKindSlot = compareResult;
+            status = ((int (*)())_LFSParserParseArray)(parser,fr.literalValueSlot);
             if (status != 0) {
               return status;
             }
-            if (DOUBLE_00108d80 <= (double)literalValue[0]) {
-              envIndex = (uint)(int)((double)literalValue[0] - DOUBLE_00108d80);
-              floatToIntTemp2 = (longlong)(int)envIndex;
-              envIndex = envIndex ^ 0x80000000;
+            if (DOUBLE_00108d80 <= (double)fr.literalValueSlot[0]) {
+              fr.envIndexSlot = (uint)(int)((double)fr.literalValueSlot[0] - DOUBLE_00108d80);
+              fr.floatToIntTemp2Slot = (longlong)(int)fr.envIndexSlot;
+              fr.envIndexSlot = fr.envIndexSlot ^ 0x80000000;
             }
             else {
-              envIndex = (uint)(int)literalValue[0];
-              floatToIntTemp = (longlong)(int)envIndex;
+              fr.envIndexSlot = (uint)(int)fr.literalValueSlot[0];
+              fr.floatToIntTempSlot = (longlong)(int)fr.envIndexSlot;
             }
           }
           else {
-            compareResult = _memcmp(tokenBuffer,"local",6);
+            compareResult = _memcmp(fr.tokenBufferSlot,"local",6);
             if (compareResult != 0) {
               return 0xf;
             }
-            bindingKind = 2;
-            status = ((int (*)())_LFSParserParseArray)(parser,literalValue);
+            fr.bindingKindSlot = 2;
+            status = ((int (*)())_LFSParserParseArray)(parser,fr.literalValueSlot);
             if (status != 0) {
               return status;
             }
-            if (DOUBLE_00108d80 <= (double)literalValue[0]) {
-              localIndex = (uint)(int)((double)literalValue[0] - DOUBLE_00108d80);
-              floatToIntTemp = (longlong)(int)localIndex;
-              localIndex = localIndex ^ 0x80000000;
+            if (DOUBLE_00108d80 <= (double)fr.literalValueSlot[0]) {
+              fr.localIndexSlot = (uint)(int)((double)fr.literalValueSlot[0] - DOUBLE_00108d80);
+              fr.floatToIntTempSlot = (longlong)(int)fr.localIndexSlot;
+              fr.localIndexSlot = fr.localIndexSlot ^ 0x80000000;
             }
             else {
-              localIndex = (uint)(int)literalValue[0];
-              floatToIntTemp2 = (longlong)(int)localIndex;
+              fr.localIndexSlot = (uint)(int)fr.literalValueSlot[0];
+              fr.floatToIntTemp2Slot = (longlong)(int)fr.localIndexSlot;
             }
           }
         }
         else {
-          compareResult = _memcmp(tokenBuffer,"{",2);
+          compareResult = _memcmp(fr.tokenBufferSlot,"{",2);
           if (compareResult != 0) {
             return 0xf;
           }
-          bindingKind = 1;
-          registerInfo[1] = 4;
-          literalValue[0] = 0.0;
-          literalValue[3] = 0.0;
-          literalValue[2] = 0.0;
-          literalValue[1] = 0.0;
-          ((int (*)())_LFSParserGetScalars)(parser,literalValue,registerInfo + 1);
-          partLength = ((int (*)())_LFSParserGetPart)(parser,tokenBuffer);
+          fr.bindingKindSlot = 1;
+          fr.registerInfoSlot[1] = 4;
+          fr.literalValueSlot[0] = 0.0;
+          fr.literalValueSlot[3] = 0.0;
+          fr.literalValueSlot[2] = 0.0;
+          fr.literalValueSlot[1] = 0.0;
+          ((int (*)())_LFSParserGetScalars)(parser,fr.literalValueSlot,fr.registerInfoSlot + 1);
+          partLength = ((int (*)())_LFSParserGetPart)(parser,fr.tokenBufferSlot);
           if (partLength == 0) {
             return 8;
           }
-          if (tokenBuffer[0] != '}') {
+          if (fr.tokenBufferSlot[0] != '}') {
             return 0xf;
           }
-          constantIndex = *(undefined4 *)(*(int *)(*(int *)(parser + 0x14) + 0x14) + 8);
-          _LFSStreamAddConstant(*(int *)(parser + 0x14),literalValue);
+          fr.constantIndexSlot = *(undefined4 *)(*(int *)(*(int *)(parser + 0x14) + 0x14) + 8);
+          _LFSStreamAddConstant(*(int *)(parser + 0x14),fr.literalValueSlot);
         }
-        _LFSStreamAddConstantBinding(*(undefined4 *)(parser + 0x14),&bindingKind);
+        _LFSStreamAddConstantBinding(*(undefined4 *)(parser + 0x14),&fr.bindingKindSlot);
         status = 0;
       }
     }

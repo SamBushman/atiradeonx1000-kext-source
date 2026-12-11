@@ -1477,18 +1477,23 @@ int _gldGetTextureLevelInfo(ctx, texture, face, level, pname, valueOut)
   uint residentSize;
   int boundTextureSize;
   int boundSlotCursor;
-  uint infoComponents;
-  uint infoRedSize;
-  uint infoGreenSize;
-  uint infoBlueSize;
-  uint infoAlphaSize;
-  uint infoLuminanceSize;
-  uint infoIntensitySize;
-  uint infoDepthSize;
-  uint infoCompressedImageSize;
-  byte infoCompressed;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 96; base -96): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    uint infoComponentsSlot;   /* -0x58 */
+    uint infoRedSizeSlot;   /* -0x54 */
+    uint infoGreenSizeSlot;   /* -0x50 */
+    uint infoBlueSizeSlot;   /* -0x4c */
+    uint infoAlphaSizeSlot;   /* -0x48 */
+    uint infoLuminanceSizeSlot;   /* -0x44 */
+    uint infoIntensitySizeSlot;   /* -0x40 */
+    uint infoDepthSizeSlot;   /* -0x3c */
+    uint infoCompressedImageSizeSlot;   /* -0x38 */
+    byte infoCompressedSlot;   /* -0x34 */
+    undefined1 tail_pad [67];
+  } fr __attribute__((aligned(16)));
   
-  gld_getTextureFormatInfo(ctx,texture,face,level,&infoComponents);
+  gld_getTextureFormatInfo(ctx,texture,face,level,&fr.infoComponentsSlot);
   if ((**(ushort **)(texture + 0x30) & 0x100) != 0) {
     residentSize = gld_textureMemoryBytes(ctx,texture);
     boundSlotCursor = ctx;
@@ -1505,53 +1510,53 @@ int _gldGetTextureLevelInfo(ctx, texture, face, level, pname, valueOut)
     }
   }
   if (pname == (undefined *)0x805f) {
-    *valueOut = infoAlphaSize;
+    *valueOut = fr.infoAlphaSizeSlot;
     return 0;
   }
   if (pname < (undefined *)0x8060) {
     if (pname == (undefined *)0x805c) {
-      *valueOut = infoRedSize;
+      *valueOut = fr.infoRedSizeSlot;
       return 0;
     }
     if (pname < (undefined *)0x805d) {
       if (pname == ((unsigned char *)0x00001003)) {
-        *valueOut = infoComponents;
+        *valueOut = fr.infoComponentsSlot;
         return 0;
       }
     }
     else {
       if (pname == (undefined *)0x805d) {
-        *valueOut = infoGreenSize;
+        *valueOut = fr.infoGreenSizeSlot;
         return 0;
       }
       if (pname == (undefined *)0x805e) {
-        *valueOut = infoBlueSize;
+        *valueOut = fr.infoBlueSizeSlot;
         return 0;
       }
     }
   }
   else {
     if (pname == (undefined *)0x86a0) {
-      *valueOut = infoCompressedImageSize;
+      *valueOut = fr.infoCompressedImageSizeSlot;
       return 0;
     }
     if (pname < (undefined *)0x86a1) {
       if (pname == (undefined *)0x8060) {
-        *valueOut = infoLuminanceSize;
+        *valueOut = fr.infoLuminanceSizeSlot;
         return 0;
       }
       if (pname == (undefined *)0x8061) {
-        *valueOut = infoIntensitySize;
+        *valueOut = fr.infoIntensitySizeSlot;
         return 0;
       }
     }
     else {
       if (pname == (undefined *)0x86a1) {
-        *valueOut = (uint)infoCompressed;
+        *valueOut = (uint)fr.infoCompressedSlot;
         return 0;
       }
       if (pname == (undefined *)0x884a) {
-        *valueOut = infoDepthSize;
+        *valueOut = fr.infoDepthSizeSlot;
         return 0;
       }
     }

@@ -5632,45 +5632,51 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
   int loopIndex4;
   double f1AfterCall;
   double f1AfterCall2;
-  char dstFlags [4];
-  undefined1 dstOperandOut [8];
-  undefined1 src1OperandOut [8];
-  undefined1 src0OperandOut [8];
-  uint wordCount;
-  uint wordCapacity;
-  int wordData;
-  undefined4 dstWord1;
-  undefined4 dstWord2;
-  undefined4 dstWord3Copy;
-  undefined4 src2Word0;
-  undefined4 src2Word1;
-  undefined4 src2Word2;
-  undefined4 src2Word3;
-  undefined4 src2Word4;
-  undefined4 src2Word5;
-  undefined4 src2Word6Mod;
-  undefined4 src2Word7Copy;
-  undefined4 src1Word0;
-  undefined4 src1Word1;
-  undefined4 src1Word2;
-  undefined4 src1Word3;
-  undefined4 src1Word4;
-  undefined4 src1Word5;
-  undefined4 src1Word6Mod;
-  undefined4 src1Word7Copy;
-  undefined4 src0Word0;
-  undefined4 src0Word1;
-  undefined4 src0Word2;
-  undefined4 src0Word3;
-  undefined4 src0Word4;
-  undefined4 src0Word5;
-  undefined4 src0Word6Mod;
-  undefined4 src0Word7;
-  uint src2OperandOut [66];
-  int anyDstWritten;
-  undefined1 *src0OperandOutPtr;
-  uint *src2OperandOutPtr;
-  uint *tokenVecPtr;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 528; base -528): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    char dstFlagsSlot [4];   /* -0x208 */
+    undefined1 dstOperandOutSlot [8];   /* -0x204 */
+    undefined1 src1OperandOutSlot [8];   /* -0x1fc */
+    undefined1 src0OperandOutSlot [8];   /* -0x1f4 */
+    uint wordCountSlot;   /* -0x1ec */
+    uint wordCapacitySlot;   /* -0x1e8 */
+    int wordDataSlot;   /* -0x1e4 */
+    undefined4 dstWord1Slot;   /* -0x1e0 */
+    undefined4 dstWord2Slot;   /* -0x1dc */
+    undefined4 dstWord3CopySlot;   /* -0x1d8 */
+    undefined1 pad_3c [4];
+    undefined4 src2Word0Slot;   /* -0x1d0 */
+    undefined4 src2Word1Slot;   /* -0x1cc */
+    undefined4 src2Word2Slot;   /* -0x1c8 */
+    undefined4 src2Word3Slot;   /* -0x1c4 */
+    undefined4 src2Word4Slot;   /* -0x1c0 */
+    undefined4 src2Word5Slot;   /* -0x1bc */
+    undefined4 src2Word6ModSlot;   /* -0x1b8 */
+    undefined4 src2Word7CopySlot;   /* -0x1b4 */
+    undefined4 src1Word0Slot;   /* -0x1b0 */
+    undefined4 src1Word1Slot;   /* -0x1ac */
+    undefined4 src1Word2Slot;   /* -0x1a8 */
+    undefined4 src1Word3Slot;   /* -0x1a4 */
+    undefined4 src1Word4Slot;   /* -0x1a0 */
+    undefined4 src1Word5Slot;   /* -0x19c */
+    undefined4 src1Word6ModSlot;   /* -0x198 */
+    undefined4 src1Word7CopySlot;   /* -0x194 */
+    undefined4 src0Word0Slot;   /* -0x190 */
+    undefined4 src0Word1Slot;   /* -0x18c */
+    undefined4 src0Word2Slot;   /* -0x188 */
+    undefined4 src0Word3Slot;   /* -0x184 */
+    undefined4 src0Word4Slot;   /* -0x180 */
+    undefined4 src0Word5Slot;   /* -0x17c */
+    undefined4 src0Word6ModSlot;   /* -0x178 */
+    undefined4 src0Word7Slot;   /* -0x174 */
+    uint src2OperandOutSlot [66];   /* -0x170 */
+    int anyDstWrittenSlot;   /* -0x68 */
+    undefined1 *src0OperandOutPtrSlot;   /* -0x64 */
+    uint *src2OperandOutPtrSlot;   /* -0x60 */
+    uint *tokenVecPtrSlot;   /* -0x5c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   boundProgram = *(int *)(((unsigned char *)0x0000121c) + glContext);
   a1Ptr74_2 = *(char **)(boundProgram + 0x74);
@@ -5713,125 +5719,125 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
   programInstance = *(char **)(*(int *)(((unsigned char *)0x00001130) + glContext) * 4 + *(int *)(boundProgram + 0x70));
   *programInstance = '\0';
   if (a1Ptr74_2[0x55] == '\0') {
-    wordData = 0;
-    wordCount = 0;
-    wordCapacity = 0;
+    fr.wordDataSlot = 0;
+    fr.wordCountSlot = 0;
+    fr.wordCapacitySlot = 0;
     allocation = (**(code **)(glContext + 0xc))(0x200);
-    if (wordData != 0) {
-      _memcpy(allocation,wordData,wordCount << 2);
-      (**(code **)(glContext + 0x18))(wordData);
+    if (fr.wordDataSlot != 0) {
+      _memcpy(allocation,fr.wordDataSlot,fr.wordCountSlot << 2);
+      (**(code **)(glContext + 0x18))(fr.wordDataSlot);
     }
-    wordCapacity = wordCapacity + 0x80;
-    *(undefined4 *)(allocation + wordCount * 4) = 1;
-    wordCount = wordCount + 1;
-    wordData = allocation;
-    if (wordCapacity <= wordCount) {
-      allocation2 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-      if (wordData != 0) {
-        _memcpy(allocation2,wordData,wordCount << 2);
-        (**(code **)(glContext + 0x18))(wordData);
+    fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+    *(undefined4 *)(allocation + fr.wordCountSlot * 4) = 1;
+    fr.wordCountSlot = fr.wordCountSlot + 1;
+    fr.wordDataSlot = allocation;
+    if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+      allocation2 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+      if (fr.wordDataSlot != 0) {
+        _memcpy(allocation2,fr.wordDataSlot,fr.wordCountSlot << 2);
+        (**(code **)(glContext + 0x18))(fr.wordDataSlot);
       }
-      wordCapacity = wordCapacity + 0x80;
-      wordData = allocation2;
+      fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+      fr.wordDataSlot = allocation2;
     }
-    *(undefined4 *)(wordCount * 4 + wordData) = 0x10200;
-    wordCount = wordCount + 1;
-    if (wordCapacity <= wordCount) {
-      allocation3 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-      if (wordData != 0) {
-        _memcpy(allocation3,wordData,wordCount << 2);
-        (**(code **)(glContext + 0x18))(wordData);
+    *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x10200;
+    fr.wordCountSlot = fr.wordCountSlot + 1;
+    if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+      allocation3 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+      if (fr.wordDataSlot != 0) {
+        _memcpy(allocation3,fr.wordDataSlot,fr.wordCountSlot << 2);
+        (**(code **)(glContext + 0x18))(fr.wordDataSlot);
       }
-      wordCapacity = wordCapacity + 0x80;
-      wordData = allocation3;
+      fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+      fr.wordDataSlot = allocation3;
     }
-    *(undefined4 *)(wordCount * 4 + wordData) = 0x1ff0016;
-    wordCount = wordCount + 1;
-    if (wordCapacity <= wordCount) {
-      allocation4 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-      if (wordData != 0) {
-        _memcpy(allocation4,wordData,wordCount << 2);
-        (**(code **)(glContext + 0x18))(wordData);
+    *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x1ff0016;
+    fr.wordCountSlot = fr.wordCountSlot + 1;
+    if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+      allocation4 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+      if (fr.wordDataSlot != 0) {
+        _memcpy(allocation4,fr.wordDataSlot,fr.wordCountSlot << 2);
+        (**(code **)(glContext + 0x18))(fr.wordDataSlot);
       }
-      wordCapacity = wordCapacity + 0x80;
-      wordData = allocation4;
+      fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+      fr.wordDataSlot = allocation4;
     }
-    *(undefined4 *)(wordCount * 4 + wordData) = 0x120000;
-    wordCount = wordCount + 1;
+    *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x120000;
+    fr.wordCountSlot = fr.wordCountSlot + 1;
     if (*a1Ptr74_2 != '\0') {
-      if (wordCapacity <= wordCount) {
-        allocation5 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation5,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation5 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation5,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation5;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation5;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x1ff0016;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation6 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation6,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x1ff0016;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation6 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation6,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation6;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation6;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x130000;
-      wordCount = wordCount + 1;
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x130000;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
     }
     if (a1Ptr74_2[1] != '\0') {
-      if (wordCapacity <= wordCount) {
-        allocation7 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation7,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation7 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation7,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation7;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation7;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x1ff0016;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation8 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation8,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x1ff0016;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation8 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation8,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation8;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation8;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x100000;
-      wordCount = wordCount + 1;
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x100000;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
     }
     if (a1Ptr74_2[2] != '\0') {
       instanceTable = 0x3ff0016;
-      if (wordCapacity <= wordCount) {
-        allocation9 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation9,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation9 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation9,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation9;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation9;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x3ff0016;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation10 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation10,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x3ff0016;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation10 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation10,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation10;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation10;
       }
-      *(undefined **)(wordCount * 4 + wordData) = ((unsigned char *)0x00160000);
-      wordCount = wordCount + 1;
+      *(undefined **)(fr.wordCountSlot * 4 + fr.wordDataSlot) = ((unsigned char *)0x00160000);
+      fr.wordCountSlot = fr.wordCountSlot + 1;
     }
-    tokenCountCache = wordCount;
+    tokenCountCache = fr.wordCountSlot;
     if (((unsigned char *)0x000013b1)[glContext] != '\0') {
       loopIndex6 = 0;
       cursor = a1Ptr74_2;
@@ -5860,46 +5866,46 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
           case 8:
             instanceTable = loopIndex6 << 0x10 | 0x12000019;
           }
-          if (wordCapacity <= tokenCountCache) {
-            allocation11 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation11,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= tokenCountCache) {
+            allocation11 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation11,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            tokenCountCache = wordCount;
-            wordData = allocation11;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            tokenCountCache = fr.wordCountSlot;
+            fr.wordDataSlot = allocation11;
           }
-          *(uint *)(tokenCountCache * 4 + wordData) = instanceTable;
-          tokenCountCache = wordCount + 1;
-          wordCount = tokenCountCache;
+          *(uint *)(tokenCountCache * 4 + fr.wordDataSlot) = instanceTable;
+          tokenCountCache = fr.wordCountSlot + 1;
+          fr.wordCountSlot = tokenCountCache;
         }
         if (((int)loopIndex6 < (int)(uint)(byte)((unsigned char *)0x000013b0)[glContext]) &&
            ((inputBit & *(uint *)(a1Ptr74_2 + 0xc)) != 0)) {
-          if (wordCapacity <= tokenCountCache) {
-            allocation12 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation12,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= tokenCountCache) {
+            allocation12 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation12,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            tokenCountCache = wordCount;
-            wordData = allocation12;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            tokenCountCache = fr.wordCountSlot;
+            fr.wordDataSlot = allocation12;
           }
-          *(undefined4 *)(tokenCountCache * 4 + wordData) = 0x1ff0016;
-          wordCount = wordCount + 1;
-          if (wordCapacity <= wordCount) {
-            allocation13 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation13,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          *(undefined4 *)(tokenCountCache * 4 + fr.wordDataSlot) = 0x1ff0016;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation13 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation13,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation13;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation13;
           }
-          *(uint *)(wordCount * 4 + wordData) = loopIndex6 & 0xffff | 0x110000;
-          tokenCountCache = wordCount + 1;
-          wordCount = tokenCountCache;
+          *(uint *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = loopIndex6 & 0xffff | 0x110000;
+          tokenCountCache = fr.wordCountSlot + 1;
+          fr.wordCountSlot = tokenCountCache;
         }
         loopIndex6 = loopIndex6 + 1;
         cursor = cursor + 4;
@@ -5914,249 +5920,249 @@ undefined4 gld_compileFragmentProgram(int glContext,int forceRecompile,undefined
         paramRecordA = loopIndex4 + *(int *)(a1Ptr74_2 + 0x80);
         if (*(int *)(paramRecordA + 8) == 0x34) {
           constDeclToken = *(uint *)(paramRecordA + 4) & 0xffff | constDeclToken & 0xffff0000;
-          if (wordCapacity <= tokenCountCache) {
-            allocation14 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation14,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= tokenCountCache) {
+            allocation14 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation14,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            tokenCountCache = wordCount;
-            wordData = allocation14;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            tokenCountCache = fr.wordCountSlot;
+            fr.wordDataSlot = allocation14;
           }
-          *(undefined4 *)(tokenCountCache * 4 + wordData) = 0x1c;
-          wordCount = wordCount + 1;
-          if (wordCapacity <= wordCount) {
-            allocation15 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation15,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          *(undefined4 *)(tokenCountCache * 4 + fr.wordDataSlot) = 0x1c;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation15 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation15,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation15;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation15;
           }
-          *(uint *)(wordCount * 4 + wordData) = constDeclToken;
-          wordCount = wordCount + 1;
+          *(uint *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = constDeclToken;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
           paramConstWord = *(undefined4 *)(*(int *)(paramRecordA + 0xc) * 0x10 + *(int *)(a1Ptr74_2 + 0x8c));
-          if (wordCapacity <= wordCount) {
-            allocation16 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation16,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation16 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation16,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation16;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation16;
           }
-          *(undefined4 *)(wordCount * 4 + wordData) = paramConstWord;
-          wordCount = wordCount + 1;
+          *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = paramConstWord;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
           paramConstWord = *(undefined4 *)(*(int *)(paramRecordA + 0xc) * 0x10 + *(int *)(a1Ptr74_2 + 0x8c) + 4);
-          if (wordCapacity <= wordCount) {
-            allocation17 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation17,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation17 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation17,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation17;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation17;
           }
-          *(undefined4 *)(wordCount * 4 + wordData) = paramConstWord;
-          wordCount = wordCount + 1;
+          *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = paramConstWord;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
           paramConstWord = *(undefined4 *)(*(int *)(paramRecordA + 0xc) * 0x10 + *(int *)(a1Ptr74_2 + 0x8c) + 8);
-          if (wordCapacity <= wordCount) {
-            allocation18 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation18,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation18 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation18,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation18;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation18;
           }
-          *(undefined4 *)(wordCount * 4 + wordData) = paramConstWord;
-          wordCount = wordCount + 1;
+          *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = paramConstWord;
+          fr.wordCountSlot = fr.wordCountSlot + 1;
           paramConstWord = *(undefined4 *)(*(int *)(paramRecordA + 0xc) * 0x10 + *(int *)(a1Ptr74_2 + 0x8c) + 0xc);
-          if (wordCapacity <= wordCount) {
-            allocation19 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-            if (wordData != 0) {
-              _memcpy(allocation19,wordData,wordCount << 2);
-              (**(code **)(glContext + 0x18))(wordData);
+          if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+            allocation19 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+            if (fr.wordDataSlot != 0) {
+              _memcpy(allocation19,fr.wordDataSlot,fr.wordCountSlot << 2);
+              (**(code **)(glContext + 0x18))(fr.wordDataSlot);
             }
-            wordCapacity = wordCapacity + 0x80;
-            wordData = allocation19;
+            fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+            fr.wordDataSlot = allocation19;
           }
-          *(undefined4 *)(wordCount * 4 + wordData) = paramConstWord;
-          tokenCountCache = wordCount + 1;
+          *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = paramConstWord;
+          tokenCountCache = fr.wordCountSlot + 1;
           paramCount = *(int *)(a1Ptr74_2 + 0x84);
-          wordCount = tokenCountCache;
+          fr.wordCountSlot = tokenCountCache;
         }
         loopIndex3 = loopIndex3 + 1;
         loopIndex4 = loopIndex4 + 0x14;
       } while (loopIndex3 < paramCount);
     }
     if (**(int **)(a1Ptr74_2 + 100) == 0x41) {
-      tokenVecPtr = &wordCount;
+      fr.tokenVecPtrSlot = &fr.wordCountSlot;
 loopCheckWordCapacity:
-      if (wordCapacity <= tokenCountCache) {
-        allocation20 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation20,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      if (fr.wordCapacitySlot <= tokenCountCache) {
+        allocation20 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation20,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        tokenCountCache = wordCount;
-        wordData = allocation20;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        tokenCountCache = fr.wordCountSlot;
+        fr.wordDataSlot = allocation20;
       }
-      *(undefined4 *)(tokenCountCache * 4 + wordData) = 0x47;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation21 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation21,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(tokenCountCache * 4 + fr.wordDataSlot) = 0x47;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation21 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation21,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation21;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation21;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x570000;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation22 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation22,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x570000;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation22 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation22,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation22;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation22;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0;
-      wordCount = wordCount + 1;
-      if (wordCapacity <= wordCount) {
-        allocation23 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-        if (wordData != 0) {
-          _memcpy(allocation23,wordData,wordCount << 2);
-          (**(code **)(glContext + 0x18))(wordData);
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
+      if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+        allocation23 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+        if (fr.wordDataSlot != 0) {
+          _memcpy(allocation23,fr.wordDataSlot,fr.wordCountSlot << 2);
+          (**(code **)(glContext + 0x18))(fr.wordDataSlot);
         }
-        wordCapacity = wordCapacity + 0x80;
-        wordData = allocation23;
+        fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+        fr.wordDataSlot = allocation23;
       }
-      *(undefined4 *)(wordCount * 4 + wordData) = 0x40000;
-      wordCount = wordCount + 1;
+      *(undefined4 *)(fr.wordCountSlot * 4 + fr.wordDataSlot) = 0x40000;
+      fr.wordCountSlot = fr.wordCountSlot + 1;
     }
     else {
-      tokenVecPtr = &wordCount;
+      fr.tokenVecPtrSlot = &fr.wordCountSlot;
       loopIndex = 0;
-      anyDstWritten = 0;
-      src0OperandOutPtr = src0OperandOut;
-      src2OperandOutPtr = src2OperandOut;
+      fr.anyDstWrittenSlot = 0;
+      fr.src0OperandOutPtrSlot = fr.src0OperandOutSlot;
+      fr.src2OperandOutPtrSlot = fr.src2OperandOutSlot;
       loopIndex5 = 0;
       do {
-        dstFlags[0] = '\0';
+        fr.dstFlagsSlot[0] = '\0';
         instRecord = loopIndex5 + *(int *)(a1Ptr74_2 + 100);
         instOpcode = *(uint *)(loopIndex5 + *(int *)(a1Ptr74_2 + 100));
-        dstWord1 = *(undefined4 *)(instRecord + 4);
-        dstWord2 = *(undefined4 *)(instRecord + 8);
+        fr.dstWord1Slot = *(undefined4 *)(instRecord + 4);
+        fr.dstWord2Slot = *(undefined4 *)(instRecord + 8);
         staleArgR8 = *(undefined4 *)(instRecord + 0xc);
-        src0Word0 = *(undefined4 *)(instRecord + 0x10);
-        src0Word1 = *(undefined4 *)(instRecord + 0x14);
-        src0Word2 = *(undefined4 *)(instRecord + 0x18);
-        src0Word3 = *(undefined4 *)(instRecord + 0x1c);
-        src0Word4 = *(undefined4 *)(instRecord + 0x20);
-        src0Word5 = *(undefined4 *)(instRecord + 0x24);
+        fr.src0Word0Slot = *(undefined4 *)(instRecord + 0x10);
+        fr.src0Word1Slot = *(undefined4 *)(instRecord + 0x14);
+        fr.src0Word2Slot = *(undefined4 *)(instRecord + 0x18);
+        fr.src0Word3Slot = *(undefined4 *)(instRecord + 0x1c);
+        fr.src0Word4Slot = *(undefined4 *)(instRecord + 0x20);
+        fr.src0Word5Slot = *(undefined4 *)(instRecord + 0x24);
         src0Word6 = *(undefined4 *)(instRecord + 0x28);
-        src0Word7 = *(undefined4 *)(instRecord + 0x2c);
-        src1Word0 = *(undefined4 *)(instRecord + 0x30);
-        src1Word1 = *(undefined4 *)(instRecord + 0x34);
-        src1Word2 = *(undefined4 *)(instRecord + 0x38);
-        src1Word3 = *(undefined4 *)(instRecord + 0x3c);
-        (*(unsigned char *)((unsigned char *)&(src0Word6Mod) + 0)) = (byte)((uint)src0Word6 >> 0x18);
-        src0ModifierByte = (*(unsigned char *)((unsigned char *)&(src0Word6Mod) + 0));
-        src0ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(src0Word6Mod) + 0));
-        src1Word4 = *(undefined4 *)(instRecord + 0x40);
-        src1Word5 = *(undefined4 *)(instRecord + 0x44);
+        fr.src0Word7Slot = *(undefined4 *)(instRecord + 0x2c);
+        fr.src1Word0Slot = *(undefined4 *)(instRecord + 0x30);
+        fr.src1Word1Slot = *(undefined4 *)(instRecord + 0x34);
+        fr.src1Word2Slot = *(undefined4 *)(instRecord + 0x38);
+        fr.src1Word3Slot = *(undefined4 *)(instRecord + 0x3c);
+        (*(unsigned char *)((unsigned char *)&(fr.src0Word6ModSlot) + 0)) = (byte)((uint)src0Word6 >> 0x18);
+        src0ModifierByte = (*(unsigned char *)((unsigned char *)&(fr.src0Word6ModSlot) + 0));
+        src0ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(fr.src0Word6ModSlot) + 0));
+        fr.src1Word4Slot = *(undefined4 *)(instRecord + 0x40);
+        fr.src1Word5Slot = *(undefined4 *)(instRecord + 0x44);
         src1Word6 = *(undefined4 *)(instRecord + 0x48);
         src1Word7 = *(undefined4 *)(instRecord + 0x4c);
-        src2Word0 = *(undefined4 *)(instRecord + 0x50);
-        src2Word1 = *(undefined4 *)(instRecord + 0x54);
-        src2Word2 = *(undefined4 *)(instRecord + 0x58);
-        src2Word3 = *(undefined4 *)(instRecord + 0x5c);
-        (*(unsigned char *)((unsigned char *)&(src1Word6Mod) + 0)) = (byte)((uint)src1Word6 >> 0x18);
-        src1ModifierByte = (*(unsigned char *)((unsigned char *)&(src1Word6Mod) + 0));
-        src1ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(src1Word6Mod) + 0));
+        fr.src2Word0Slot = *(undefined4 *)(instRecord + 0x50);
+        fr.src2Word1Slot = *(undefined4 *)(instRecord + 0x54);
+        fr.src2Word2Slot = *(undefined4 *)(instRecord + 0x58);
+        fr.src2Word3Slot = *(undefined4 *)(instRecord + 0x5c);
+        (*(unsigned char *)((unsigned char *)&(fr.src1Word6ModSlot) + 0)) = (byte)((uint)src1Word6 >> 0x18);
+        src1ModifierByte = (*(unsigned char *)((unsigned char *)&(fr.src1Word6ModSlot) + 0));
+        src1ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(fr.src1Word6ModSlot) + 0));
         src2Word6 = *(undefined4 *)(instRecord + 0x68);
         src2Word7 = *(undefined4 *)(instRecord + 0x6c);
-        src2Word4 = *(undefined4 *)(instRecord + 0x60);
-        src2Word5 = *(undefined4 *)(instRecord + 100);
-        (*(unsigned char *)((unsigned char *)&(src2Word6Mod) + 0)) = (byte)((uint)src2Word6 >> 0x18);
-        src2ModifierByte = (*(unsigned char *)((unsigned char *)&(src2Word6Mod) + 0));
-        src2ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(src2Word6Mod) + 0));
-        dstWord3Copy = staleArgR8;
-        src2Word6Mod = src2Word6;
-        src2Word7Copy = src2Word7;
-        src1Word6Mod = src1Word6;
-        src1Word7Copy = src1Word7;
-        src0Word6Mod = src0Word6;
+        fr.src2Word4Slot = *(undefined4 *)(instRecord + 0x60);
+        fr.src2Word5Slot = *(undefined4 *)(instRecord + 100);
+        (*(unsigned char *)((unsigned char *)&(fr.src2Word6ModSlot) + 0)) = (byte)((uint)src2Word6 >> 0x18);
+        src2ModifierByte = (*(unsigned char *)((unsigned char *)&(fr.src2Word6ModSlot) + 0));
+        src2ModifierBits = (uint)(*(unsigned char *)((unsigned char *)&(fr.src2Word6ModSlot) + 0));
+        fr.dstWord3CopySlot = staleArgR8;
+        fr.src2Word6ModSlot = src2Word6;
+        fr.src2Word7CopySlot = src2Word7;
+        fr.src1Word6ModSlot = src1Word6;
+        fr.src1Word7CopySlot = src1Word7;
+        fr.src0Word6ModSlot = src0Word6;
         if (instOpcode < 0x20) {
           if ((0x1c < instOpcode) || (instOpcode == 0xb)) goto callGldConvertDestOperand;
 loopCallGldConvertDestOperand:
-          ((int (*)())gld_convertDestOperand)(dstWord1,dstWord2,staleArgR8,dstOperandOut,dstFlags,
+          ((int (*)())gld_convertDestOperand)(fr.dstWord1Slot,fr.dstWord2Slot,staleArgR8,fr.dstOperandOutSlot,fr.dstFlagsSlot,
                        (uint)*(byte *)(*(int *)(a1Ptr74_2 + 0x94) + loopIndex));
-          src0Word6Mod = CONCAT13(src0ModifierByte,(*(unsigned int *)((unsigned char *)&(src0Word6Mod) + 1)));
-          ((int (*)())gld_classifyOperand)(src0Word0,src0Word1,src0Word2,src0Word3,src0Word4,src0Word5,src0Word6Mod,
-                       src0Word7,*(undefined4 *)(a1Ptr74_2 + 0x78),src0OperandOutPtr);
-          src1Word6Mod = CONCAT13(src1ModifierByte,(*(unsigned int *)((unsigned char *)&(src1Word6Mod) + 1)));
-          src1Word7Copy = src1Word7;
-          ((int (*)())gld_classifyOperand)(src1Word0,src1Word1,src1Word2,src1Word3,src1Word4,src1Word5,src1Word6Mod,src1Word7,
-                       *(undefined4 *)(a1Ptr74_2 + 0x78),src1OperandOut);
-          src2Word6Mod = CONCAT13(src2ModifierByte,(*(unsigned int *)((unsigned char *)&(src2Word6Mod) + 1)));
-          src2Word7Copy = src2Word7;
-          ((int (*)())gld_classifyOperand)(src2Word0,src2Word1,src2Word2,src2Word3,src2Word4,src2Word5,src2Word6Mod,src2Word7,
-                       *(undefined4 *)(a1Ptr74_2 + 0x78),src2OperandOutPtr);
-          staleArgR7 = dstOperandOut;
-          ((int (*)())gld_emitFormatConvertTokens)(glContext,a1Ptr74_2,tokenVecPtr,instOpcode,dstOperandOut,staleArgR8,src0OperandOutPtr,src1OperandOut,
-                       src2OperandOutPtr,src0ModifierBits,src1ModifierBits,src2ModifierBits,src0Word2,src0Word3,src0Word4,src0Word5,src1Word2
-                       ,src1Word3,src1Word4,src1Word5,src2Word2,src2Word3,src2Word4,src2Word5,
+          fr.src0Word6ModSlot = CONCAT13(src0ModifierByte,(*(unsigned int *)((unsigned char *)&(fr.src0Word6ModSlot) + 1)));
+          ((int (*)())gld_classifyOperand)(fr.src0Word0Slot,fr.src0Word1Slot,fr.src0Word2Slot,fr.src0Word3Slot,fr.src0Word4Slot,fr.src0Word5Slot,fr.src0Word6ModSlot,
+                       fr.src0Word7Slot,*(undefined4 *)(a1Ptr74_2 + 0x78),fr.src0OperandOutPtrSlot);
+          fr.src1Word6ModSlot = CONCAT13(src1ModifierByte,(*(unsigned int *)((unsigned char *)&(fr.src1Word6ModSlot) + 1)));
+          fr.src1Word7CopySlot = src1Word7;
+          ((int (*)())gld_classifyOperand)(fr.src1Word0Slot,fr.src1Word1Slot,fr.src1Word2Slot,fr.src1Word3Slot,fr.src1Word4Slot,fr.src1Word5Slot,fr.src1Word6ModSlot,src1Word7,
+                       *(undefined4 *)(a1Ptr74_2 + 0x78),fr.src1OperandOutSlot);
+          fr.src2Word6ModSlot = CONCAT13(src2ModifierByte,(*(unsigned int *)((unsigned char *)&(fr.src2Word6ModSlot) + 1)));
+          fr.src2Word7CopySlot = src2Word7;
+          ((int (*)())gld_classifyOperand)(fr.src2Word0Slot,fr.src2Word1Slot,fr.src2Word2Slot,fr.src2Word3Slot,fr.src2Word4Slot,fr.src2Word5Slot,fr.src2Word6ModSlot,src2Word7,
+                       *(undefined4 *)(a1Ptr74_2 + 0x78),fr.src2OperandOutPtrSlot);
+          staleArgR7 = fr.dstOperandOutSlot;
+          ((int (*)())gld_emitFormatConvertTokens)(glContext,a1Ptr74_2,fr.tokenVecPtrSlot,instOpcode,fr.dstOperandOutSlot,staleArgR8,fr.src0OperandOutPtrSlot,fr.src1OperandOutSlot,
+                       fr.src2OperandOutPtrSlot,src0ModifierBits,src1ModifierBits,src2ModifierBits,fr.src0Word2Slot,fr.src0Word3Slot,fr.src0Word4Slot,fr.src0Word5Slot,fr.src1Word2Slot
+                       ,fr.src1Word3Slot,fr.src1Word4Slot,fr.src1Word5Slot,fr.src2Word2Slot,fr.src2Word3Slot,fr.src2Word4Slot,fr.src2Word5Slot,
                        (uint)*(byte *)(loopIndex + *(int *)(a1Ptr74_2 + 0x94)));
         }
         else {
           if (2 < instOpcode - 0x3d) goto loopCallGldConvertDestOperand;
 callGldConvertDestOperand:
-          ((int (*)())gld_convertDestOperand)(dstWord1,dstWord2,staleArgR8,src1OperandOut,dstFlags,0);
-          src0Word6Mod = CONCAT13(src0ModifierByte,(*(unsigned int *)((unsigned char *)&(src0Word6Mod) + 1)));
-          ((int (*)())gld_classifyOperand)(src0Word0,src0Word1,src0Word2,src0Word3,src0Word4,src0Word5,src0Word6Mod,
-                       src0Word7,*(undefined4 *)(a1Ptr74_2 + 0x78),dstOperandOut);
-          staleArgR7 = src1OperandOut;
-          ((int (*)())gld_emitInstructionTokens)(glContext,a1Ptr74_2,tokenVecPtr,instOpcode,src1OperandOut,staleArgR8,dstOperandOut,src0Word2,
-                       src0Word3,src0Word4,src0Word5,src0ModifierBits,src1Word7,src2Word7);
+          ((int (*)())gld_convertDestOperand)(fr.dstWord1Slot,fr.dstWord2Slot,staleArgR8,fr.src1OperandOutSlot,fr.dstFlagsSlot,0);
+          fr.src0Word6ModSlot = CONCAT13(src0ModifierByte,(*(unsigned int *)((unsigned char *)&(fr.src0Word6ModSlot) + 1)));
+          ((int (*)())gld_classifyOperand)(fr.src0Word0Slot,fr.src0Word1Slot,fr.src0Word2Slot,fr.src0Word3Slot,fr.src0Word4Slot,fr.src0Word5Slot,fr.src0Word6ModSlot,
+                       fr.src0Word7Slot,*(undefined4 *)(a1Ptr74_2 + 0x78),fr.dstOperandOutSlot);
+          staleArgR7 = fr.src1OperandOutSlot;
+          ((int (*)())gld_emitInstructionTokens)(glContext,a1Ptr74_2,fr.tokenVecPtrSlot,instOpcode,fr.src1OperandOutSlot,staleArgR8,fr.dstOperandOutSlot,fr.src0Word2Slot,
+                       fr.src0Word3Slot,fr.src0Word4Slot,fr.src0Word5Slot,src0ModifierBits,src1Word7,src2Word7);
         }
-        if (dstFlags[0] != '\0') {
-          anyDstWritten = 1;
+        if (fr.dstFlagsSlot[0] != '\0') {
+          fr.anyDstWrittenSlot = 1;
         }
         loopIndex5 = loopIndex5 + 0x70;
         loopIndex = loopIndex + 1;
       } while (*(int *)(*(int *)(a1Ptr74_2 + 100) + loopIndex5) != 0x41);
-      tokenCountCache = wordCount;
-      if (anyDstWritten == 0) goto loopCheckWordCapacity;
+      tokenCountCache = fr.wordCountSlot;
+      if (fr.anyDstWrittenSlot == 0) goto loopCheckWordCapacity;
     }
-    if (wordCapacity <= wordCount) {
-      allocation24 = (**(code **)(glContext + 0xc))(wordCapacity * 4 + 0x200);
-      if (wordData != 0) {
-        _memcpy(allocation24,wordData,wordCount << 2);
-        (**(code **)(glContext + 0x18))(wordData);
+    if (fr.wordCapacitySlot <= fr.wordCountSlot) {
+      allocation24 = (**(code **)(glContext + 0xc))(fr.wordCapacitySlot * 4 + 0x200);
+      if (fr.wordDataSlot != 0) {
+        _memcpy(allocation24,fr.wordDataSlot,fr.wordCountSlot << 2);
+        (**(code **)(glContext + 0x18))(fr.wordDataSlot);
       }
-      wordCapacity = wordCapacity + 0x80;
-      wordData = allocation24;
+      fr.wordCapacitySlot = fr.wordCapacitySlot + 0x80;
+      fr.wordDataSlot = allocation24;
     }
-    tokenByteOffset = wordCount * 4;
-    *(undefined4 *)(tokenByteOffset + wordData) = 0x28;
-    wordCount = wordCount + 1;
-    unused = tokenVecPtr;
-    tokenByteOffset = (**(code **)(((unsigned char *)0x00001288) + glContext))(glContext,boundProgram,programInstance,tokenVecPtr,staleArgR7,staleArgR8,tokenByteOffset);
+    tokenByteOffset = fr.wordCountSlot * 4;
+    *(undefined4 *)(tokenByteOffset + fr.wordDataSlot) = 0x28;
+    fr.wordCountSlot = fr.wordCountSlot + 1;
+    unused = fr.tokenVecPtrSlot;
+    tokenByteOffset = (**(code **)(((unsigned char *)0x00001288) + glContext))(glContext,boundProgram,programInstance,fr.tokenVecPtrSlot,staleArgR7,staleArgR8,tokenByteOffset);
     fpPassThrough1 = f1AfterCall2;
     if (tokenByteOffset < 0) {
       glContextWord1130_2 = *(int *)(((unsigned char *)0x00001130) + glContext);
       a1Word70 = *(int *)(boundProgram + 0x70);
       failedInstance = *(undefined4 *)(glContextWord1130_2 * 4 + a1Word70);
       if (tokenByteOffset == -1) {
-        printf_LDBLStub_1a32d0(src2OperandOut,
+        printf_LDBLStub_1a32d0(fr.src2OperandOutSlot,
                      "Fragment program exceeded native resources:\n  Temporaries          - %d\n  Parameters           - %d\n  Attributes           - %d\n  ALU instructions     - %d\n  Texture instructions - %d\n  Texture indirections - %d\n"
                      ,*(undefined4 *)(boundProgram + 0x68),*(undefined4 *)(boundProgram + 100),
                      *(undefined4 *)(boundProgram + 0x60),*(undefined4 *)(boundProgram + 0x54),
@@ -6164,10 +6170,10 @@ callGldConvertDestOperand:
         if (*(int *)(((unsigned char *)0x00001128) + glContext) != 0) {
           (**(code **)(glContext + 0x18))(*(int *)(((unsigned char *)0x00001128) + glContext));
         }
-        errorTextLength = _strlen(src2OperandOut);
+        errorTextLength = _strlen(fr.src2OperandOutSlot);
         allocation26 = (**(code **)(glContext + 0xc))(errorTextLength + 1);
         *(undefined4 *)(((unsigned char *)0x00001128) + glContext) = allocation26;
-        _strcpy(allocation26,src2OperandOut);
+        _strcpy(allocation26,fr.src2OperandOutSlot);
         glContextWord1130_2 = *(int *)(((unsigned char *)0x00001130) + glContext);
         a1Word70 = *(int *)(boundProgram + 0x70);
       }
@@ -6178,7 +6184,7 @@ callCompileFailureCallback:
     }
   }
   else {
-    unused = src2OperandOut;
+    unused = fr.src2OperandOutSlot;
     scanResult = ((int (*)())gld_scanProgramTokens)(glContext,boundProgram,unused);
     if (scanResult == 0) {
       if (*(int *)(((unsigned char *)0x00001128) + glContext) != 0) {
@@ -6222,9 +6228,9 @@ storeX000011d0:
           }
         }
         else {
-          arbfpFetchParameterValue(glContext,paramRecord,&dstWord1,unused);
+          arbfpFetchParameterValue(glContext,paramRecord,&fr.dstWord1Slot,unused);
           unused = *(uint **)(paramRecord + 4);
-          (**(code **)(((unsigned char *)0x00001280) + glContext))(glContext,programInstance,loopIndex2,unused,&dstWord1,1,1);
+          (**(code **)(((unsigned char *)0x00001280) + glContext))(glContext,programInstance,loopIndex2,unused,&fr.dstWord1Slot,1,1);
           a1Ptr74 = *(int *)(boundProgram + 0x74);
         }
         loopIndex2 = loopIndex2 + 1;

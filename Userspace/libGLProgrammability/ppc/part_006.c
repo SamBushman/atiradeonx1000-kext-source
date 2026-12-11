@@ -1455,16 +1455,24 @@ int TSymbolTableLevel__clone(this, map)
   undefined4 staleR6;
   undefined4 staleR7;
   undefined4 staleR8;
-  int iter [4];
-  int treeEnd;
-  undefined4 insertIter;
-  undefined4 unusedInsertWord;
-  undefined4 insertResultAlloc;
-  undefined4 insertResultData;
-  undefined4 nameCopyAlloc;
-  int nameCopyData;
-  int *pairSymbol;
-  undefined4 destroyAlloc [6];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 144; base -144): #323 */
+  struct {
+    int iterSlot [4];   /* -0x90 */
+    int treeEndSlot;   /* -0x80 */
+    undefined1 pad_14 [12];
+    undefined4 insertIterSlot;   /* -0x70 */
+    undefined4 unusedInsertWordSlot;   /* -0x6c */
+    undefined1 pad_28 [8];
+    undefined4 insertResultAllocSlot;   /* -0x60 */
+    undefined4 insertResultDataSlot;   /* -0x5c */
+    undefined1 pad_38 [8];
+    undefined4 nameCopyAllocSlot;   /* -0x50 */
+    int nameCopyDataSlot;   /* -0x4c */
+    int *pairSymbolSlot;   /* -0x48 */
+    undefined1 pad_4c [4];
+    undefined4 destroyAllocSlot [6];   /* -0x40 */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
   newLevel = (undefined4 *)TPoolAllocator__allocate(poolAllocator,0x10);
@@ -1479,30 +1487,30 @@ int TSymbolTableLevel__clone(this, map)
   *(undefined4 *)(newLevel[1] + 8) = newLevel[1];
   headerOrNewRefCount = newLevel[1];
   *(int *)(headerOrNewRefCount + 0xc) = headerOrNewRefCount;
-  treeEnd = *(int *)(this + 4);
-  iter[0] = *(int *)(treeEnd + 8);
-  if (iter[0] != treeEnd) {
+  fr.treeEndSlot = *(int *)(this + 4);
+  fr.iterSlot[0] = *(int *)(fr.treeEndSlot + 8);
+  if (fr.iterSlot[0] != fr.treeEndSlot) {
     do {
-      clonedSymbol = (int *)(**(code **)(**(int **)(iter[0] + 0x18) + 0x18))
-                                (*(int **)(iter[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
-      unusedInsertWord = 0;
+      clonedSymbol = (int *)(**(code **)(**(int **)(fr.iterSlot[0] + 0x18) + 0x18))
+                                (*(int **)(fr.iterSlot[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
+      fr.unusedInsertWordSlot = 0;
       symbolName = (unsigned char *)(**(code **)(*clonedSymbol + 8))(clonedSymbol);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopyAlloc,symbolName);
-      insertKeyPtr = &nameCopyAlloc;
-      pairSymbol = clonedSymbol;
-      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&insertResultAlloc,newLevel,&nameCopyAlloc);
-      insertIter = insertResultAlloc;
-      refCountPtr = (int *)(nameCopyData + -4);
-      unusedInsertWord = insertResultData;
-      destroyAlloc[0] = nameCopyAlloc;
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.nameCopyAllocSlot,symbolName);
+      insertKeyPtr = &fr.nameCopyAllocSlot;
+      fr.pairSymbolSlot = clonedSymbol;
+      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&fr.insertResultAllocSlot,newLevel,&fr.nameCopyAllocSlot);
+      fr.insertIterSlot = fr.insertResultAllocSlot;
+      refCountPtr = (int *)(fr.nameCopyDataSlot + -4);
+      fr.unusedInsertWordSlot = fr.insertResultDataSlot;
+      fr.destroyAllocSlot[0] = fr.nameCopyAllocSlot;
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(nameCopyData + -0xc),destroyAlloc);
+                  ((unsigned char *)(fr.nameCopyDataSlot + -0xc),fr.destroyAllocSlot);
       }
-      std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
-      treeEnd = *(int *)(this + 4);
-    } while (iter[0] != treeEnd);
+      std___Rb_tree_base_iterator___M_increment((unsigned char *)fr.iterSlot);
+      fr.treeEndSlot = *(int *)(this + 4);
+    } while (fr.iterSlot[0] != fr.treeEndSlot);
   }
   return newLevel;
 }

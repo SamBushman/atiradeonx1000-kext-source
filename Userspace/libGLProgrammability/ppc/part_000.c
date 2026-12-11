@@ -2012,306 +2012,311 @@ int _PPParserParseParamBinding(parser, isBraceList, bindingCountOut)
   int part2;
   undefined4 *constantValues;
   int loopIndex;
-  char partText [256];
-  undefined4 bindingWord;
-  undefined4 bindingOrdinalWord;
-  undefined4 bindingExtra0;
-  undefined4 bindingExtra1;
-  uint arrayFirstOrdinal;
-  undefined2 arrayLastOrdinalLo;
-  short arrayLastOrdinalHi;
-  undefined4 constX;
-  undefined4 constY;
-  undefined4 constZ;
-  undefined4 constW;
-  undefined4 scalarX;
-  undefined4 scalarY;
-  undefined4 scalarZ;
-  undefined4 scalarW;
-  undefined4 arrayStart;
-  uint arrayEnd [4];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 384; base -384): #323 */
+  struct {
+    char partTextSlot [256];   /* -0x180 */
+    undefined4 bindingWordSlot;   /* -0x80 */
+    undefined4 bindingOrdinalWordSlot;   /* -0x7c */
+    undefined4 bindingExtra0Slot;   /* -0x78 */
+    undefined4 bindingExtra1Slot;   /* -0x74 */
+    uint arrayFirstOrdinalSlot;   /* -0x70 */
+    undefined2 arrayLastOrdinalLoSlot;   /* -0x6c */
+    short arrayLastOrdinalHiSlot;   /* -0x6a */
+    undefined1 pad_118 [8];
+    undefined4 constXSlot;   /* -0x60 */
+    undefined4 constYSlot;   /* -0x5c */
+    undefined4 constZSlot;   /* -0x58 */
+    undefined4 constWSlot;   /* -0x54 */
+    undefined4 scalarXSlot;   /* -0x50 */
+    undefined4 scalarYSlot;   /* -0x4c */
+    undefined4 scalarZSlot;   /* -0x48 */
+    undefined4 scalarWSlot;   /* -0x44 */
+    undefined4 arrayStartSlot;   /* -0x40 */
+    uint arrayEndSlot [4];   /* -0x3c */
+    undefined1 tail_pad [76];
+  } fr __attribute__((aligned(16)));
   
   singleBinding = isBraceList == 0;
   profile = *(uint *)(parser + 0x48c);
   loopIndex = 0;
   if (!singleBinding) {
-    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
     if (part == 0) {
       return 0x2d;
     }
-    if (partText[0] != '{') {
+    if (fr.partTextSlot[0] != '{') {
       return 10;
     }
   }
   isFragmentProgram = ((profile ^ 2) >> 1 & 1) == 0;
-  arrayLastOrdinalLo = 0;
-  arrayFirstOrdinal = (uint)*(ushort *)(parser + 0x22);
+  fr.arrayLastOrdinalLoSlot = 0;
+  fr.arrayFirstOrdinalSlot = (uint)*(ushort *)(parser + 0x22);
   do {
-    part = ((int (*)())_PPParserGetPart)(parser,partText,1);
+    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,1);
     if (part == 0) {
       return 0x2d;
     }
-    bindingExtra1 = 0;
-    bindingOrdinalWord = (uint)*(ushort *)(parser + 0x22);
-    bindingWord = 0;
-    bindingExtra0 = 0;
-    compareResult = _memcmp(partText,"program",8);
+    fr.bindingExtra1Slot = 0;
+    fr.bindingOrdinalWordSlot = (uint)*(ushort *)(parser + 0x22);
+    fr.bindingWordSlot = 0;
+    fr.bindingExtra0Slot = 0;
+    compareResult = _memcmp(fr.partTextSlot,"program",8);
     if (compareResult == 0) {
-      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+      part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
       if (part == 0) {
         return 0x2d;
       }
-      if (partText[0] != '.') {
+      if (fr.partTextSlot[0] != '.') {
         return 10;
       }
       if (part != 1) {
         return 10;
       }
-      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+      part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
       if (part == 0) {
         return 0x2d;
       }
-      compareResult = _memcmp(partText,"env",4);
+      compareResult = _memcmp(fr.partTextSlot,"env",4);
       if (compareResult == 0) {
-        bindingWord = bindingWord & 0xffe0ffff | 0x20000;
+        fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffff | 0x20000;
         if (singleBinding) {
-          arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
-          arrayEnd[0] = arrayStart;
+          arrayStatus = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
+          fr.arrayEndSlot[0] = fr.arrayStartSlot;
         }
         else {
-          arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
+          arrayStatus = _PPParserParseRangeArray(parser,&fr.arrayStartSlot,fr.arrayEndSlot);
         }
         if (arrayStatus != 0) {
           return arrayStatus;
         }
-        rangeIndex = arrayStart;
+        rangeIndex = fr.arrayStartSlot;
         while( true ) {
           if (*(uint *)(parser + 0x450) <= rangeIndex) {
             return 0x2e;
           }
-          bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)rangeIndex);
-          ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
-          if (rangeIndex == arrayEnd[0]) break;
+          fr.bindingWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(short)rangeIndex);
+          ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&fr.bindingWordSlot);
+          if (rangeIndex == fr.arrayEndSlot[0]) break;
           loopIndex = loopIndex + 1;
           rangeIndex = rangeIndex + 1;
           nextOrdinal = *(int *)(parser + 0x20) + 1;
-          bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
+          fr.bindingOrdinalWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingOrdinalWordSlot) + 0)),(short)nextOrdinal);
           *(int *)(parser + 0x20) = nextOrdinal;
         }
       }
       else {
-        compareResult = _memcmp(partText,"local",6);
+        compareResult = _memcmp(fr.partTextSlot,"local",6);
         if (compareResult == 0) {
-          bindingWord = bindingWord & 0xffe0ffff | 0x10000;
+          fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffff | 0x10000;
           if (singleBinding) {
-            arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
-            arrayEnd[0] = arrayStart;
+            arrayStatus = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
+            fr.arrayEndSlot[0] = fr.arrayStartSlot;
           }
           else {
-            arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
+            arrayStatus = _PPParserParseRangeArray(parser,&fr.arrayStartSlot,fr.arrayEndSlot);
           }
           if (arrayStatus != 0) {
             return arrayStatus;
           }
-          rangeIndex = arrayStart;
+          rangeIndex = fr.arrayStartSlot;
           while( true ) {
             if (*(uint *)(parser + 0x454) <= rangeIndex) {
               return 0x2f;
             }
-            bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)rangeIndex);
-            ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
-            if (rangeIndex == arrayEnd[0]) break;
+            fr.bindingWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(short)rangeIndex);
+            ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&fr.bindingWordSlot);
+            if (rangeIndex == fr.arrayEndSlot[0]) break;
             loopIndex = loopIndex + 1;
             rangeIndex = rangeIndex + 1;
             nextOrdinal = *(int *)(parser + 0x20) + 1;
-            bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
+            fr.bindingOrdinalWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingOrdinalWordSlot) + 0)),(short)nextOrdinal);
             *(int *)(parser + 0x20) = nextOrdinal;
           }
         }
       }
     }
     else {
-      compareResult = _memcmp(partText,"state",6);
+      compareResult = _memcmp(fr.partTextSlot,"state",6);
       if (compareResult == 0) {
-        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+        part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
         if (part == 0) {
           return 0x2d;
         }
-        if (partText[0] != '.') {
+        if (fr.partTextSlot[0] != '.') {
           return 10;
         }
         if (part != 1) {
           return 10;
         }
-        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+        part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
         if (part == 0) {
           return 0x2d;
         }
-        compareResult = _memcmp(partText,"material",9);
+        compareResult = _memcmp(fr.partTextSlot,"material",9);
         if (compareResult == 0) {
-          bindingWord = bindingWord & 0xffe0fffe | 0x50000;
-          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+          fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0fffe | 0x50000;
+          part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
           if (part == 0) {
             return 0x2d;
           }
-          if (partText[0] != '.') {
+          if (fr.partTextSlot[0] != '.') {
             return 10;
           }
           if (part != 1) {
             return 10;
           }
-          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+          part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
           if (part == 0) {
             return 0x2d;
           }
-          compareResult = _memcmp(partText,"front",6);
+          compareResult = _memcmp(fr.partTextSlot,"front",6);
           if (compareResult == 0) {
 loopSetPart:
-            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+            part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
             if (part == 0) {
               return 0x2d;
             }
-            if ((partText[0] != '.') || (part != 1)) {
+            if ((fr.partTextSlot[0] != '.') || (part != 1)) {
               return 10;
             }
-            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+            part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
             if (part == 0) {
               return 0x2d;
             }
           }
           else {
-            compareResult = _memcmp(partText,"back",5);
+            compareResult = _memcmp(fr.partTextSlot,"back",5);
             if (compareResult == 0) {
-              bindingWord = bindingWord | 1;
+              fr.bindingWordSlot = fr.bindingWordSlot | 1;
               goto loopSetPart;
             }
           }
-          compareResult = _memcmp(partText,"ambient",8);
+          compareResult = _memcmp(fr.partTextSlot,"ambient",8);
           if (compareResult == 0) {
-            bindingWord = bindingWord & 0xfffffff1;
+            fr.bindingWordSlot = fr.bindingWordSlot & 0xfffffff1;
           }
           else {
-            compareResult = _memcmp(partText,"diffuse",8);
+            compareResult = _memcmp(fr.partTextSlot,"diffuse",8);
             if (compareResult == 0) {
               materialProperty = 1;
 loopSetBindingWord:
-              bindingWord = materialProperty << 1 | bindingWord & 0xfffffff1;
+              fr.bindingWordSlot = materialProperty << 1 | fr.bindingWordSlot & 0xfffffff1;
             }
             else {
-              compareResult = _memcmp(partText,"specular",9);
+              compareResult = _memcmp(fr.partTextSlot,"specular",9);
               if (compareResult == 0) {
-                bindingWord = bindingWord & 0xfffffff1 | 4;
+                fr.bindingWordSlot = fr.bindingWordSlot & 0xfffffff1 | 4;
               }
               else {
-                compareResult = _memcmp(partText,"emission",9);
+                compareResult = _memcmp(fr.partTextSlot,"emission",9);
                 if (compareResult != 0) {
-                  compareResult = _memcmp(partText,"shininess",10);
+                  compareResult = _memcmp(fr.partTextSlot,"shininess",10);
                   if (compareResult != 0) {
                     return 10;
                   }
                   materialProperty = 4;
                   goto loopSetBindingWord;
                 }
-                bindingWord = bindingWord & 0xfffffff1 | 6;
+                fr.bindingWordSlot = fr.bindingWordSlot & 0xfffffff1 | 6;
               }
             }
           }
         }
         else {
-          compareResult = _memcmp(partText,"normalscale",0xc);
+          compareResult = _memcmp(fr.partTextSlot,"normalscale",0xc);
           if (compareResult == 0) {
             ppStream = *(undefined4 *)(parser + 0x1c);
             stateClass = 0x12;
 loopSetBindingWord2:
-            bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
+            fr.bindingWordSlot = stateClass << 0x10 | fr.bindingWordSlot & 0xffe0ffff;
             goto callPPStreamAddParamBinding;
           }
-          compareResult = _memcmp(partText,"light",6);
+          compareResult = _memcmp(fr.partTextSlot,"light",6);
           if (compareResult == 0) {
-            bindingWord = bindingWord & 0xffe0ffff | 0x30000;
-            arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+            fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffff | 0x30000;
+            arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
             if (arrayResult != 0) {
               return arrayResult;
             }
-            if (*(uint *)(parser + 0x484) <= arrayStart) {
+            if (*(uint *)(parser + 0x484) <= fr.arrayStartSlot) {
               return 0x3c;
             }
-            bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
-            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+            fr.bindingWordSlot = CONCAT31((*(unsigned int *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(undefined1)fr.arrayStartSlot);
+            part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
             if (part == 0) {
               return 0x2d;
             }
-            if (partText[0] != '.') {
+            if (fr.partTextSlot[0] != '.') {
               return 10;
             }
             if (part != 1) {
               return 10;
             }
-            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+            part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
             if (part == 0) {
               return 0x2d;
             }
-            compareResult = _memcmp(partText,"ambient",8);
+            compareResult = _memcmp(fr.partTextSlot,"ambient",8);
             if (compareResult == 0) {
-              bindingWord = bindingWord & 0xfffff0ff;
+              fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff0ff;
             }
             else {
-              compareResult = _memcmp(partText,"diffuse",8);
+              compareResult = _memcmp(fr.partTextSlot,"diffuse",8);
               if (compareResult == 0) {
-                bindingWord = bindingWord & 0xfffff0ff | 0x100;
+                fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff0ff | 0x100;
               }
               else {
-                compareResult = _memcmp(partText,"specular",9);
+                compareResult = _memcmp(fr.partTextSlot,"specular",9);
                 if (compareResult == 0) {
-                  bindingWord = bindingWord & 0xfffff0ff | 0x200;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff0ff | 0x200;
                 }
                 else {
-                  compareResult = _memcmp(partText,"position",9);
+                  compareResult = _memcmp(fr.partTextSlot,"position",9);
                   if (compareResult == 0) {
-                    bindingWord = bindingWord & 0xfffff0ff | 0x300;
+                    fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff0ff | 0x300;
                   }
                   else {
-                    compareResult = _memcmp(partText,"attenuation",0xc);
+                    compareResult = _memcmp(fr.partTextSlot,"attenuation",0xc);
                     if (compareResult == 0) {
-                      bindingWord = bindingWord & 0xfffff0ff | 0x500;
+                      fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff0ff | 0x500;
                     }
                     else {
-                      compareResult = _memcmp(partText,"spot",5);
+                      compareResult = _memcmp(fr.partTextSlot,"spot",5);
                       if (compareResult == 0) {
-                        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                        part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                         if (part == 0) {
                           return 0x2d;
                         }
-                        if (partText[0] != '.') {
+                        if (fr.partTextSlot[0] != '.') {
                           return 10;
                         }
                         if (part != 1) {
                           return 10;
                         }
-                        part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                        part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                         if (part == 0) {
                           return 0x2d;
                         }
-                        compareResult = _memcmp(partText,"direction",10);
+                        compareResult = _memcmp(fr.partTextSlot,"direction",10);
                         if (compareResult != 0) {
                           return 10;
                         }
                         lightProperty = 4;
                       }
                       else {
-                        compareResult = _memcmp(partText,"half",5);
+                        compareResult = _memcmp(fr.partTextSlot,"half",5);
                         if (compareResult == 0) {
                           lightProperty = 6;
                         }
                         else {
-                          compareResult = _memcmp(partText,"spotcutoff",0xb);
+                          compareResult = _memcmp(fr.partTextSlot,"spotcutoff",0xb);
                           if (compareResult != 0) {
                             return 10;
                           }
                           lightProperty = 7;
                         }
                       }
-                      bindingWord = lightProperty << 8 | bindingWord & 0xfffff0ff;
+                      fr.bindingWordSlot = lightProperty << 8 | fr.bindingWordSlot & 0xfffff0ff;
                     }
                   }
                 }
@@ -2319,271 +2324,271 @@ loopSetBindingWord2:
             }
           }
           else {
-            compareResult = _memcmp(partText,"lightmodel",0xb);
+            compareResult = _memcmp(fr.partTextSlot,"lightmodel",0xb);
             if (compareResult == 0) {
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (partText[0] != '.') {
+              if (fr.partTextSlot[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(partText,"ambient",8);
+              compareResult = _memcmp(fr.partTextSlot,"ambient",8);
               if (compareResult != 0) {
-                compareResult = _memcmp(partText,"front",6);
+                compareResult = _memcmp(fr.partTextSlot,"front",6);
                 if (compareResult == 0) {
-                  bindingWord = bindingWord & 0xfffffffe;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xfffffffe;
 loopSetPart2:
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (partText[0] != '.') {
+                  if (fr.partTextSlot[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
                 }
                 else {
-                  compareResult = _memcmp(partText,"back",5);
+                  compareResult = _memcmp(fr.partTextSlot,"back",5);
                   if (compareResult == 0) {
-                    bindingWord = bindingWord | 1;
+                    fr.bindingWordSlot = fr.bindingWordSlot | 1;
                     goto loopSetPart2;
                   }
                 }
-                compareResult = _memcmp(partText,"scenecolor",0xb);
+                compareResult = _memcmp(fr.partTextSlot,"scenecolor",0xb);
                 if (compareResult != 0) {
                   return 10;
                 }
-                bindingWord = bindingWord & 0xffe0fff1 | 0x5000a;
+                fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0fff1 | 0x5000a;
                 goto setPpStream;
               }
               stateClass = 6;
               goto setBindingWord;
             }
-            compareResult = _memcmp(partText,"lightprod",10);
+            compareResult = _memcmp(fr.partTextSlot,"lightprod",10);
             if (compareResult == 0) {
-              bindingWord = bindingWord & 0xffe0feff | 0x40000;
-              arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+              fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0feff | 0x40000;
+              arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
               if (arrayResult != 0) {
                 return arrayResult;
               }
-              bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              fr.bindingWordSlot = CONCAT31((*(unsigned int *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(undefined1)fr.arrayStartSlot);
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (partText[0] != '.') {
+              if (fr.partTextSlot[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(partText,"front",6);
+              compareResult = _memcmp(fr.partTextSlot,"front",6);
               if (compareResult == 0) {
 loopSetPart3:
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (partText[0] != '.') {
+                if (fr.partTextSlot[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
               }
               else {
-                compareResult = _memcmp(partText,"back",5);
+                compareResult = _memcmp(fr.partTextSlot,"back",5);
                 if (compareResult == 0) {
-                  bindingWord = bindingWord | 0x100;
+                  fr.bindingWordSlot = fr.bindingWordSlot | 0x100;
                   goto loopSetPart3;
                 }
               }
-              compareResult = _memcmp(partText,"ambient",8);
+              compareResult = _memcmp(fr.partTextSlot,"ambient",8);
               if (compareResult == 0) {
-                bindingWord = bindingWord & 0xfffff9ff;
+                fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff9ff;
               }
               else {
-                compareResult = _memcmp(partText,"diffuse",8);
+                compareResult = _memcmp(fr.partTextSlot,"diffuse",8);
                 if (compareResult == 0) {
-                  bindingWord = bindingWord & 0xfffff9ff | 0x200;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff9ff | 0x200;
                 }
                 else {
-                  compareResult = _memcmp(partText,"specular",9);
+                  compareResult = _memcmp(fr.partTextSlot,"specular",9);
                   if (compareResult != 0) {
                     return 10;
                   }
-                  bindingWord = bindingWord & 0xfffff9ff | 0x400;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff9ff | 0x400;
                 }
               }
               goto setPpStream;
             }
             if (isFragmentProgram) {
-              compareResult = _memcmp(partText,"texenv",7);
+              compareResult = _memcmp(fr.partTextSlot,"texenv",7);
               if (compareResult != 0) goto setCompareResult;
-              bindingWord = bindingWord & 0xffe0ffe0 | 0x90000;
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffe0 | 0x90000;
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              if (partText[0] == '[') {
+              if (fr.partTextSlot[0] == '[') {
                 ((int (*)())_PPParserReturnPart)(parser);
-                arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
                 if (arrayResult != 0) {
                   return arrayResult;
                 }
-                bindingWord = arrayStart & 0x1f | bindingWord & 0xffffffe0;
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                fr.bindingWordSlot = fr.arrayStartSlot & 0x1f | fr.bindingWordSlot & 0xffffffe0;
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
               }
-              if (partText[0] != '.') {
+              if (fr.partTextSlot[0] != '.') {
                 return 10;
               }
               if (part != 1) {
                 return 10;
               }
-              part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+              part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
               if (part == 0) {
                 return 0x2d;
               }
-              compareResult = _memcmp(partText,"color",6);
+              compareResult = _memcmp(fr.partTextSlot,"color",6);
 loopCheckCompareResult:
               if (compareResult != 0) {
                 return 10;
               }
             }
             else {
-              compareResult = _memcmp(partText,"texgen",7);
+              compareResult = _memcmp(fr.partTextSlot,"texgen",7);
               if (compareResult == 0) {
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (partText[0] == '[') {
+                if (fr.partTextSlot[0] == '[') {
                   ((int (*)())_PPParserReturnPart)(parser);
-                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
                   if (arrayResult != 0) {
                     return arrayResult;
                   }
-                  if (*(uint *)(parser + 0x470) <= arrayStart) {
+                  if (*(uint *)(parser + 0x470) <= fr.arrayStartSlot) {
                     return 0x38;
                   }
-                  bindingWord = arrayStart & 0x1f | bindingWord & 0xffffffe0;
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  fr.bindingWordSlot = fr.arrayStartSlot & 0x1f | fr.bindingWordSlot & 0xffffffe0;
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
                 }
                 else {
-                  bindingWord = bindingWord & 0xffffffe0;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xffffffe0;
                 }
-                if (partText[0] != '.') {
+                if (fr.partTextSlot[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(partText,"eye",4);
+                compareResult = _memcmp(fr.partTextSlot,"eye",4);
                 if (compareResult == 0) {
                   stateClass = 7;
                 }
                 else {
-                  compareResult = _memcmp(partText,"object",7);
+                  compareResult = _memcmp(fr.partTextSlot,"object",7);
                   if (compareResult != 0) {
                     return 10;
                   }
                   stateClass = 8;
                 }
-                bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                fr.bindingWordSlot = stateClass << 0x10 | fr.bindingWordSlot & 0xffe0ffff;
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (partText[0] != '.') {
+                if (fr.partTextSlot[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(partText,"s",2);
+                compareResult = _memcmp(fr.partTextSlot,"s",2);
                 if (compareResult == 0) {
-                  bindingWord = bindingWord & 0xffffff1f;
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff1f;
                 }
                 else {
-                  compareResult = _memcmp(partText,"t",2);
+                  compareResult = _memcmp(fr.partTextSlot,"t",2);
                   if (compareResult == 0) {
-                    bindingWord = bindingWord & 0xffffff1f | 0x20;
+                    fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff1f | 0x20;
                   }
                   else {
-                    compareResult = _memcmp(partText,"r",2);
+                    compareResult = _memcmp(fr.partTextSlot,"r",2);
                     if (compareResult == 0) {
-                      bindingWord = bindingWord & 0xffffff1f | 0x40;
+                      fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff1f | 0x40;
                     }
                     else {
-                      compareResult = _memcmp(partText,"q",2);
+                      compareResult = _memcmp(fr.partTextSlot,"q",2);
                       if (compareResult != 0) {
                         return 0x11;
                       }
-                      bindingWord = bindingWord & 0xffffff1f | 0x60;
+                      fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff1f | 0x60;
                     }
                   }
                 }
                 goto setPpStream;
               }
 setCompareResult:
-              compareResult = _memcmp(partText,"fog",4);
+              compareResult = _memcmp(fr.partTextSlot,"fog",4);
               if (compareResult == 0) {
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (partText[0] != '.') {
+                if (fr.partTextSlot[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(partText,"color",6);
+                compareResult = _memcmp(fr.partTextSlot,"color",6);
                 if (compareResult == 0) {
                   stateClass = 0xb;
                 }
                 else {
-                  compareResult = _memcmp(partText,"params",7);
+                  compareResult = _memcmp(fr.partTextSlot,"params",7);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2592,149 +2597,149 @@ setCompareResult:
               }
               else {
                 if (isFragmentProgram) {
-                  compareResult = _memcmp(partText,"depth",6);
+                  compareResult = _memcmp(fr.partTextSlot,"depth",6);
                   if (compareResult != 0) {
 loopSetCompareResult:
-                    compareResult = _memcmp(partText,"matrix",7);
+                    compareResult = _memcmp(fr.partTextSlot,"matrix",7);
                     if (compareResult != 0) {
                       return 10;
                     }
-                    bindingWord = bindingWord & 0xffe03fff | 0x100000;
-                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                    fr.bindingWordSlot = fr.bindingWordSlot & 0xffe03fff | 0x100000;
+                    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                     if (part == 0) {
                       return 0x2d;
                     }
-                    if (partText[0] != '.') {
+                    if (fr.partTextSlot[0] != '.') {
                       return 10;
                     }
                     if (part != 1) {
                       return 10;
                     }
-                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                     if (part == 0) {
                       return 0x2d;
                     }
-                    compareResult = _memcmp(partText,"modelview",10);
+                    compareResult = _memcmp(fr.partTextSlot,"modelview",10);
                     if (compareResult == 0) {
-                      bindingWord = bindingWord & 0xfffff8ff | 0x300;
-                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                      fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff | 0x300;
+                      part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                       if (part == 0) {
                         return 0x2d;
                       }
                       ((int (*)())_PPParserReturnPart)(parser);
-                      if (partText[0] == '[') {
+                      if (fr.partTextSlot[0] == '[') {
 loopSetArrayResult:
-                        arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                        arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
                         if (arrayResult != 0) {
                           return arrayResult;
                         }
 loopSetBindingWord3:
-                        bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
+                        fr.bindingWordSlot = CONCAT31((*(unsigned int *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(undefined1)fr.arrayStartSlot);
                       }
                       else {
-                        bindingWord = bindingWord & 0xffffff00;
+                        fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff00;
                       }
                     }
                     else {
-                      compareResult = _memcmp(partText,"projection",0xb);
+                      compareResult = _memcmp(fr.partTextSlot,"projection",0xb);
                       if (compareResult == 0) {
-                        bindingWord = bindingWord & 0xfffff8ff | 0x100;
+                        fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff | 0x100;
                       }
                       else {
-                        compareResult = _memcmp(partText,"mvp",4);
+                        compareResult = _memcmp(fr.partTextSlot,"mvp",4);
                         if (compareResult == 0) {
-                          bindingWord = bindingWord & 0xfffff8ff;
+                          fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff;
                         }
                         else {
-                          compareResult = _memcmp(partText,"color",6);
+                          compareResult = _memcmp(fr.partTextSlot,"color",6);
                           if (compareResult == 0) {
-                            bindingWord = bindingWord & 0xfffff8ff | 0x200;
+                            fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff | 0x200;
                           }
                           else {
-                            compareResult = _memcmp(partText,"texture",8);
+                            compareResult = _memcmp(fr.partTextSlot,"texture",8);
                             if (compareResult != 0) {
-                              compareResult = _memcmp(partText,"program",8);
+                              compareResult = _memcmp(fr.partTextSlot,"program",8);
                               if (compareResult != 0) {
                                 return 10;
                               }
-                              bindingWord = bindingWord & 0xfffff8ff | 0x500;
-                              arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                              fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff | 0x500;
+                              arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
                               if (arrayResult != 0) {
                                 return arrayResult;
                               }
-                              if (*(uint *)(parser + 0x458) <= arrayStart) {
+                              if (*(uint *)(parser + 0x458) <= fr.arrayStartSlot) {
                                 return 0x30;
                               }
                               goto loopSetBindingWord3;
                             }
-                            bindingWord = bindingWord & 0xfffff8ff | 0x400;
-                            part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                            fr.bindingWordSlot = fr.bindingWordSlot & 0xfffff8ff | 0x400;
+                            part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                             if (part == 0) {
                               return 0x2d;
                             }
                             ((int (*)())_PPParserReturnPart)(parser);
-                            if (partText[0] == '[') goto loopSetArrayResult;
-                            bindingWord = bindingWord & 0xffffff00;
+                            if (fr.partTextSlot[0] == '[') goto loopSetArrayResult;
+                            fr.bindingWordSlot = fr.bindingWordSlot & 0xffffff00;
                           }
                         }
                       }
                     }
-                    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
-                    savedChar = partText[0];
+                    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
+                    savedChar = fr.partTextSlot[0];
                     if (part == 0) {
                       return 0x2d;
                     }
-                    partText[0] = savedChar;
-                    if ((partText[0] == '.') && (part == 1)) {
-                      part2 = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                    fr.partTextSlot[0] = savedChar;
+                    if ((fr.partTextSlot[0] == '.') && (part == 1)) {
+                      part2 = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                       if (part2 == 0) {
                         return 0x2d;
                       }
-                      compareResult2 = _memcmp(partText,"inverse",8);
+                      compareResult2 = _memcmp(fr.partTextSlot,"inverse",8);
                       if (compareResult2 == 0) {
-                        bindingWord = bindingWord & 0xffff3fff | 0x8000;
+                        fr.bindingWordSlot = fr.bindingWordSlot & 0xffff3fff | 0x8000;
                       }
                       else {
-                        compareResult2 = _memcmp(partText,"transpose",10);
+                        compareResult2 = _memcmp(fr.partTextSlot,"transpose",10);
                         if (compareResult2 == 0) {
-                          bindingWord = bindingWord & 0xffff3fff | 0x4000;
+                          fr.bindingWordSlot = fr.bindingWordSlot & 0xffff3fff | 0x4000;
                         }
                         else {
-                          compareResult2 = _memcmp(partText,"invtrans",9);
+                          compareResult2 = _memcmp(fr.partTextSlot,"invtrans",9);
                           if (compareResult2 != 0) {
                             ((int (*)())_PPParserReturnPart)(parser);
-                            partText[1] = 0;
-                            partText[0] = savedChar;
+                            fr.partTextSlot[1] = 0;
+                            fr.partTextSlot[0] = savedChar;
                             savedChar = '.';
                             goto setArrayStart;
                           }
-                          bindingWord = bindingWord & 0xffff3fff | 0xc000;
+                          fr.bindingWordSlot = fr.bindingWordSlot & 0xffff3fff | 0xc000;
                         }
                       }
-                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
-                      savedChar = partText[0];
+                      part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
+                      savedChar = fr.partTextSlot[0];
                       if (part == 0) {
                         return 0x2d;
                       }
                     }
 setArrayStart:
-                    arrayStart = 0;
-                    arrayEnd[0] = 3;
+                    fr.arrayStartSlot = 0;
+                    fr.arrayEndSlot[0] = 3;
                     if ((savedChar == '.') && (part == 1)) {
-                      part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                      part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                       if (part == 0) {
                         return 0x2d;
                       }
-                      compareResult = _memcmp(partText,"row",4);
+                      compareResult = _memcmp(fr.partTextSlot,"row",4);
                       if (compareResult != 0) {
                         return 10;
                       }
                       if (singleBinding) {
-                        arrayStatus = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
-                        arrayEnd[0] = arrayStart;
+                        arrayStatus = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
+                        fr.arrayEndSlot[0] = fr.arrayStartSlot;
                       }
                       else {
-                        arrayStatus = _PPParserParseRangeArray(parser,&arrayStart,arrayEnd);
+                        arrayStatus = _PPParserParseRangeArray(parser,&fr.arrayStartSlot,fr.arrayEndSlot);
                       }
                       if (arrayStatus != 0) {
                         return arrayStatus;
@@ -2746,68 +2751,68 @@ setArrayStart:
                       }
                       ((int (*)())_PPParserReturnPart)(parser);
                     }
-                    if (3 < (int)arrayStart) {
+                    if (3 < (int)fr.arrayStartSlot) {
                       return 10;
                     }
-                    if (3 < (int)arrayEnd[0]) {
+                    if (3 < (int)fr.arrayEndSlot[0]) {
                       return 10;
                     }
-                    rangeIndex = arrayStart;
+                    rangeIndex = fr.arrayStartSlot;
                     while( true ) {
-                      bindingWord = (rangeIndex & 3) << 0xc | bindingWord & 0xffffcfff;
-                      ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&bindingWord);
-                      if (rangeIndex == arrayEnd[0]) break;
+                      fr.bindingWordSlot = (rangeIndex & 3) << 0xc | fr.bindingWordSlot & 0xffffcfff;
+                      ((int (*)())_PPStreamAddParamBinding)(*(undefined4 *)(parser + 0x1c),&fr.bindingWordSlot);
+                      if (rangeIndex == fr.arrayEndSlot[0]) break;
                       loopIndex = loopIndex + 1;
                       rangeIndex = rangeIndex + 1;
                       nextOrdinal = *(int *)(parser + 0x20) + 1;
-                      bindingOrdinalWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingOrdinalWord) + 0)),(short)nextOrdinal);
+                      fr.bindingOrdinalWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingOrdinalWordSlot) + 0)),(short)nextOrdinal);
                       *(int *)(parser + 0x20) = nextOrdinal;
                     }
                     goto setLoopIndex;
                   }
-                  bindingWord = bindingWord & 0xffe0ffff | 0xf0000;
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffff | 0xf0000;
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (partText[0] != '.') {
+                  if (fr.partTextSlot[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  compareResult = _memcmp(partText,"range",6);
+                  compareResult = _memcmp(fr.partTextSlot,"range",6);
                   goto loopCheckCompareResult;
                 }
-                compareResult = _memcmp(partText,"clip",5);
+                compareResult = _memcmp(fr.partTextSlot,"clip",5);
                 if (compareResult == 0) {
-                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&arrayStart);
+                  arrayResult = ((int (*)())_PPParserParseArray)(parser,&fr.arrayStartSlot);
                   if (arrayResult != 0) {
                     return arrayResult;
                   }
-                  if (*(uint *)(parser + 0x480) <= arrayStart) {
+                  if (*(uint *)(parser + 0x480) <= fr.arrayStartSlot) {
                     return 0x3b;
                   }
-                  bindingWord = CONCAT31((*(unsigned int *)((unsigned char *)&(bindingWord) + 0)),(undefined1)arrayStart);
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  fr.bindingWordSlot = CONCAT31((*(unsigned int *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(undefined1)fr.arrayStartSlot);
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  if (partText[0] != '.') {
+                  if (fr.partTextSlot[0] != '.') {
                     return 10;
                   }
                   if (part != 1) {
                     return 10;
                   }
-                  part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                  part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                   if (part == 0) {
                     return 0x2d;
                   }
-                  compareResult = _memcmp(partText,"plane",6);
+                  compareResult = _memcmp(fr.partTextSlot,"plane",6);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2815,28 +2820,28 @@ setArrayStart:
                   stateClass = 10;
                   goto loopSetBindingWord2;
                 }
-                compareResult = _memcmp(partText,"point",6);
+                compareResult = _memcmp(fr.partTextSlot,"point",6);
                 if (compareResult != 0) goto loopSetCompareResult;
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                if (partText[0] != '.') {
+                if (fr.partTextSlot[0] != '.') {
                   return 10;
                 }
                 if (part != 1) {
                   return 10;
                 }
-                part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+                part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
                 if (part == 0) {
                   return 0x2d;
                 }
-                compareResult = _memcmp(partText,"size",5);
+                compareResult = _memcmp(fr.partTextSlot,"size",5);
                 if (compareResult == 0) {
                   stateClass = 0xd;
                 }
                 else {
-                  compareResult = _memcmp(partText,"attenuation",0xc);
+                  compareResult = _memcmp(fr.partTextSlot,"attenuation",0xc);
                   if (compareResult != 0) {
                     return 10;
                   }
@@ -2844,7 +2849,7 @@ setArrayStart:
                 }
               }
 setBindingWord:
-              bindingWord = stateClass << 0x10 | bindingWord & 0xffe0ffff;
+              fr.bindingWordSlot = stateClass << 0x10 | fr.bindingWordSlot & 0xffe0ffff;
             }
           }
         }
@@ -2852,58 +2857,58 @@ setPpStream:
         ppStream = *(undefined4 *)(parser + 0x1c);
       }
       else {
-        if (partText[0] == '{') {
-          bindingWord = 0x110000;
-          constX = 0;
-          constW = 0x3f800000;
-          constZ = 0;
-          constY = 0;
-          scalars = _PPParserGetScalars(parser,&constX,4);
+        if (fr.partTextSlot[0] == '{') {
+          fr.bindingWordSlot = 0x110000;
+          fr.constXSlot = 0;
+          fr.constWSlot = 0x3f800000;
+          fr.constZSlot = 0;
+          fr.constYSlot = 0;
+          scalars = _PPParserGetScalars(parser,&fr.constXSlot,4);
           if (scalars != 0) {
             return scalars;
           }
-          part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+          part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
           if (part == 0) {
             return 0x2d;
           }
-          if (partText[0] != '}') {
+          if (fr.partTextSlot[0] != '}') {
             return 10;
           }
           ppStream = *(undefined4 *)(parser + 0x1c);
-          constantValues = &constX;
+          constantValues = &fr.constXSlot;
         }
         else {
           ((int (*)())_PPParserReturnPart)(parser);
-          constantValues = &scalarX;
-          bindingWord = bindingWord & 0xffe0ffff | 0x110000;
+          constantValues = &fr.scalarXSlot;
+          fr.bindingWordSlot = fr.bindingWordSlot & 0xffe0ffff | 0x110000;
           scalars = _PPParserGetScalars(parser,constantValues,1);
           if (scalars != 0) {
             return 10;
           }
           ppStream = *(undefined4 *)(parser + 0x1c);
-          scalarW = scalarX;
-          scalarY = scalarX;
-          scalarZ = scalarX;
+          fr.scalarWSlot = fr.scalarXSlot;
+          fr.scalarYSlot = fr.scalarXSlot;
+          fr.scalarZSlot = fr.scalarXSlot;
         }
         _PPStreamAddConstant(ppStream,constantValues);
         ppStream = *(undefined4 *)(parser + 0x1c);
-        bindingWord = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord) + 0)),(short)*(int *)(parser + 0x2c));
+        fr.bindingWordSlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingWordSlot) + 0)),(short)*(int *)(parser + 0x2c));
         *(int *)(parser + 0x2c) = *(int *)(parser + 0x2c) + 1;
       }
 callPPStreamAddParamBinding:
-      ((int (*)())_PPStreamAddParamBinding)(ppStream,&bindingWord);
+      ((int (*)())_PPStreamAddParamBinding)(ppStream,&fr.bindingWordSlot);
     }
 setLoopIndex:
     loopIndex = loopIndex + 1;
     *(int *)(parser + 0x20) = *(int *)(parser + 0x20) + 1;
     if (singleBinding) goto checkBindingCountOut;
-    part = ((int (*)())_PPParserGetPart)(parser,partText,0);
+    part = ((int (*)())_PPParserGetPart)(parser,fr.partTextSlot,0);
     if (part == 0) {
       return 0x2d;
     }
-  } while (partText[0] == ',');
+  } while (fr.partTextSlot[0] == ',');
   resultCode = 10;
-  if (partText[0] == '}') {
+  if (fr.partTextSlot[0] == '}') {
 checkBindingCountOut:
     if (*bindingCountOut == 0) {
       *bindingCountOut = loopIndex;
@@ -2914,9 +2919,9 @@ checkBindingCountOut:
     bindingCount = *(uint *)(parser + 0x20);
     resultCode = 0x34;
     if (bindingCount <= *(uint *)(parser + 0x464)) {
-      arrayLastOrdinalLo = CONCAT22(arrayLastOrdinalLo,*(short *)(parser + 0x22) + -1);
+      fr.arrayLastOrdinalLoSlot = CONCAT22(fr.arrayLastOrdinalLoSlot,*(short *)(parser + 0x22) + -1);
       if (1 < loopIndex) {
-        _PPStreamAddParamBindingArray(*(undefined4 *)(parser + 0x1c),&arrayFirstOrdinal);
+        _PPStreamAddParamBindingArray(*(undefined4 *)(parser + 0x1c),&fr.arrayFirstOrdinalSlot);
         bindingCount = *(uint *)(parser + 0x20);
       }
       resultCode = 0x34;
@@ -3653,48 +3658,53 @@ int _PPParserParseOperation(parser, opcode, precision, updateCC, saturate, ccReg
   uint sourceCount;
   undefined4 *sourceCursor;
   uint loopIndex;
-  char partBuf [256];
-  undefined1 branchLabelText [256];
-  uint opHeader;
-  uint opFlags;
-  undefined4 opDest0;
-  undefined4 opDest1;
-  undefined4 opSrc0A;
-  undefined4 opSrc0B;
-  undefined4 opSrc1A;
-  undefined4 opSrc1B;
-  undefined4 opSrc2A;
-  undefined4 opSrc2B;
-  undefined4 opAuxA;
-  undefined4 opAuxB;
-  int opLine;
-  undefined4 opWord13;
-  undefined4 branchTarget;
-  int sourceSwizzleInfo [6];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 656; base -656): #323 */
+  struct {
+    char partBufSlot [256];   /* -0x290 */
+    undefined1 branchLabelTextSlot [256];   /* -0x190 */
+    uint opHeaderSlot;   /* -0x90 */
+    uint opFlagsSlot;   /* -0x8c */
+    undefined4 opDest0Slot;   /* -0x88 */
+    undefined4 opDest1Slot;   /* -0x84 */
+    undefined4 opSrc0ASlot;   /* -0x80 */
+    undefined4 opSrc0BSlot;   /* -0x7c */
+    undefined4 opSrc1ASlot;   /* -0x78 */
+    undefined4 opSrc1BSlot;   /* -0x74 */
+    undefined4 opSrc2ASlot;   /* -0x70 */
+    undefined4 opSrc2BSlot;   /* -0x6c */
+    undefined4 opAuxASlot;   /* -0x68 */
+    undefined4 opAuxBSlot;   /* -0x64 */
+    int opLineSlot;   /* -0x60 */
+    undefined4 opWord13Slot;   /* -0x5c */
+    undefined1 pad_238 [8];
+    undefined4 branchTargetSlot;   /* -0x50 */
+    int sourceSwizzleInfoSlot [6];   /* -0x4c */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
-  opLine = *(int *)(parser + 0x18);
+  fr.opLineSlot = *(int *)(parser + 0x18);
   status = 0;
-  branchTarget = 0;
+  fr.branchTargetSlot = 0;
   sourceCount = 0;
   requireScalarSwizzle = false;
-  opDest0 = 0;
+  fr.opDest0Slot = 0;
   hasDestination = true;
-  opDest1 = 0;
+  fr.opDest1Slot = 0;
   addressDestination = false;
-  opSrc0A = 0;
-  opSrc0B = 0;
-  opSrc1A = 0;
-  opSrc1B = 0;
-  opSrc2A = 0;
-  opSrc2B = 0;
-  opAuxA = 0;
-  opAuxB = 0;
-  opWord13 = 0;
+  fr.opSrc0ASlot = 0;
+  fr.opSrc0BSlot = 0;
+  fr.opSrc1ASlot = 0;
+  fr.opSrc1BSlot = 0;
+  fr.opSrc2ASlot = 0;
+  fr.opSrc2BSlot = 0;
+  fr.opAuxASlot = 0;
+  fr.opAuxBSlot = 0;
+  fr.opWord13Slot = 0;
   if ((*(byte *)(parser + 0x441) & 1) == 0) {
-    opLine = opLine + *(int *)(parser + 0x10);
+    fr.opLineSlot = fr.opLineSlot + *(int *)(parser + 0x10);
   }
-  opHeader = (opcode & 0xff) << 0x12;
-  opFlags = (precision & 3) << 0x12 |
+  fr.opHeaderSlot = (opcode & 0xff) << 0x12;
+  fr.opFlagsSlot = (precision & 3) << 0x12 |
              (saturate & 1) << 0x14 | (ccRegister & 1) << 0x15 | (updateCC & 1) << 0x16;
   switch(opcode) {
   case 0:
@@ -3779,14 +3789,14 @@ setRequireScalarSwizzle:
     break;
   case 0x4b:
   case 0x4c:
-    ppParserParseBranchLabelResult = _PPParserParseBranchLabel(parser,branchLabelText,&branchTarget);
+    ppParserParseBranchLabelResult = _PPParserParseBranchLabel(parser,fr.branchLabelTextSlot,&fr.branchTargetSlot);
     if (ppParserParseBranchLabelResult != 0) {
       return ppParserParseBranchLabelResult;
     }
   case 0x4d:
   case 0x54:
   case 0x55:
-    status = _PPParserParseBranchCondition(parser,&opDest0,opcode);
+    status = _PPParserParseBranchCondition(parser,&fr.opDest0Slot,opcode);
     goto setHasDestination;
   case 0x4f:
     sourceCount = 1;
@@ -3815,10 +3825,10 @@ setHasDestination2:
   }
   if (hasDestination) {
     if (addressDestination) {
-      status = _PPParserParseAddressDestination(parser,&opDest0);
+      status = _PPParserParseAddressDestination(parser,&fr.opDest0Slot);
     }
     else {
-      status = ((int (*)())_PPParserParseDestination)(parser,&opDest0,opcode);
+      status = ((int (*)())_PPParserParseDestination)(parser,&fr.opDest0Slot,opcode);
     }
     if (status != 0) {
       return status;
@@ -3826,41 +3836,41 @@ setHasDestination2:
   }
   loopIndex = 0;
   if (sourceCount != 0) {
-    sourceCursor = &opSrc0A;
+    sourceCursor = &fr.opSrc0ASlot;
     do {
-      sourceSwizzleInfo[0] = 0;
+      fr.sourceSwizzleInfoSlot[0] = 0;
       if (hasDestination) {
-        part = ((int (*)())_PPParserGetPart)(parser,partBuf,0);
+        part = ((int (*)())_PPParserGetPart)(parser,fr.partBufSlot,0);
         if (part == 0) {
           return 0x2d;
         }
-        if (partBuf[0] != ',') {
+        if (fr.partBufSlot[0] != ',') {
           return 0x1f;
         }
       }
       if (opcode == 0x41) {
         if (loopIndex == 0) {
-          status = ((int (*)())_PPParserParseSourceVar)(parser,&opSrc0A,0x41,sourceSwizzleInfo);
+          status = ((int (*)())_PPParserParseSourceVar)(parser,&fr.opSrc0ASlot,0x41,fr.sourceSwizzleInfoSlot);
         }
         else {
-          status = _PPParserParseSwizzleCode(parser,&opSrc1A);
+          status = _PPParserParseSwizzleCode(parser,&fr.opSrc1ASlot);
         }
       }
       else {
         if ((loopIndex == 3) && (opcode == 0x62)) {
-          sourceTarget = &opAuxA;
+          sourceTarget = &fr.opAuxASlot;
         }
         else {
           if ((loopIndex != 1) || (((1 < opcode - 0x42 && (opcode != 0x46)) && (opcode != 0x44)))) {
             if ((opcode == 0x4a) || (opcode - 0x60 < 2)) {
-              status = _PPParserParseAddressSourceVar(parser,&opSrc0A);
+              status = _PPParserParseAddressSourceVar(parser,&fr.opSrc0ASlot);
             }
             else {
-              status = ((int (*)())_PPParserParseSwizzleSourceVar)(parser,sourceCursor,opcode,sourceSwizzleInfo);
+              status = ((int (*)())_PPParserParseSwizzleSourceVar)(parser,sourceCursor,opcode,fr.sourceSwizzleInfoSlot);
             }
             goto checkStatus;
           }
-          sourceTarget = &opSrc1A;
+          sourceTarget = &fr.opSrc1ASlot;
         }
         status = _PPParserParseTextureSourceVar(parser,sourceTarget);
       }
@@ -3868,28 +3878,28 @@ checkStatus:
       if (status != 0) {
         return status;
       }
-      if ((requireScalarSwizzle) && (sourceSwizzleInfo[0] == 0)) {
+      if ((requireScalarSwizzle) && (fr.sourceSwizzleInfoSlot[0] == 0)) {
         return 0x14;
       }
       loopIndex = loopIndex + 1;
       sourceCursor = sourceCursor + 2;
     } while (loopIndex < sourceCount);
   }
-  part = ((int (*)())_PPParserGetPart)(parser,partBuf,0);
+  part = ((int (*)())_PPParserGetPart)(parser,fr.partBufSlot,0);
   resultCode = 0x2d;
-  if ((part != 0) && (resultCode = 0x1e, partBuf[0] == ';')) {
+  if ((part != 0) && (resultCode = 0x1e, fr.partBufSlot[0] == ';')) {
     status = *(int *)(parser + 0x1c);
     resultCode = 0x32;
     if (*(uint *)(*(int *)(status + 0x20) + 8) < *(uint *)(parser + 0x45c)) {
       lastOpChunk = *(int *)(*(int *)(status + 0x20) + 4);
       if (lastOpChunk == 0) {
-        opHeader = sourceCount << 0x1d | opHeader & 0x3ffffff;
+        fr.opHeaderSlot = sourceCount << 0x1d | fr.opHeaderSlot & 0x3ffffff;
       }
       else {
-        opHeader = *(uint *)(lastOpChunk + 0xc) >> 3 & 0x1c000000 | sourceCount << 0x1d | opHeader & 0x3ffffff;
+        fr.opHeaderSlot = *(uint *)(lastOpChunk + 0xc) >> 3 & 0x1c000000 | sourceCount << 0x1d | fr.opHeaderSlot & 0x3ffffff;
       }
-      opWord13 = branchTarget;
-      _PPStreamAddOperation(status,&opHeader,branchLabelText,*(undefined1 *)(parser + 0x440));
+      fr.opWord13Slot = fr.branchTargetSlot;
+      _PPStreamAddOperation(status,&fr.opHeaderSlot,fr.branchLabelTextSlot,*(undefined1 *)(parser + 0x440));
       *(undefined1 *)(parser + 0x440) = 0;
       resultCode = 0;
     }

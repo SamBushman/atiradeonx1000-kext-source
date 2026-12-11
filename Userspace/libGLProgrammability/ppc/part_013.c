@@ -5441,11 +5441,15 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
   int programInfo;
   int emulator;
   int *fragmentColor;
-  undefined1 destinationColor [16];
-  int resultR;
-  int resultG;
-  int resultB;
-  int resultA;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  struct {
+    undefined1 destinationColorSlot [16];   /* -0x40 */
+    int resultRSlot;   /* -0x30 */
+    int resultGSlot;   /* -0x2c */
+    int resultBSlot;   /* -0x28 */
+    int resultASlot;   /* -0x24 */
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(16)));
   
   fragmentColor = machine + 0x292;
   emulator = *machine;
@@ -5465,35 +5469,35 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x68) != 0) {
-    ((int (*)())_InterpreterUnpackPixel)(machine,destinationColor,*(undefined4 *)(emulator + 0xd88));
+    ((int (*)())_InterpreterUnpackPixel)(machine,fr.destinationColorSlot,*(undefined4 *)(emulator + 0xd88));
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 8) != 0) {
-    _InterpreterRasterOpMachine_Blending(machine + 0x289,fragmentColor,destinationColor,&resultR);
-    machine[0x292] = resultR;
-    machine[0x293] = resultG;
-    machine[0x294] = resultB;
-    machine[0x295] = resultA;
+    _InterpreterRasterOpMachine_Blending(machine + 0x289,fragmentColor,fr.destinationColorSlot,&fr.resultRSlot);
+    machine[0x292] = fr.resultRSlot;
+    machine[0x293] = fr.resultGSlot;
+    machine[0x294] = fr.resultBSlot;
+    machine[0x295] = fr.resultASlot;
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x20) != 0) {
-    _InterpreterRasterOpMachine_LogicOp(machine + 0x289,fragmentColor,destinationColor,&resultR);
-    machine[0x292] = resultR;
-    machine[0x293] = resultG;
-    machine[0x294] = resultB;
-    machine[0x295] = resultA;
+    _InterpreterRasterOpMachine_LogicOp(machine + 0x289,fragmentColor,fr.destinationColorSlot,&fr.resultRSlot);
+    machine[0x292] = fr.resultRSlot;
+    machine[0x293] = fr.resultGSlot;
+    machine[0x294] = fr.resultBSlot;
+    machine[0x295] = fr.resultASlot;
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 0x40) == 0) {
-    resultA = machine[0x295];
-    resultR = machine[0x292];
-    resultG = machine[0x293];
-    resultB = machine[0x294];
+    fr.resultASlot = machine[0x295];
+    fr.resultRSlot = machine[0x292];
+    fr.resultGSlot = machine[0x293];
+    fr.resultBSlot = machine[0x294];
   }
   else {
-    _InterpreterRasterOpMachine_BufferMask(machine + 0x289,fragmentColor,destinationColor,&resultR);
+    _InterpreterRasterOpMachine_BufferMask(machine + 0x289,fragmentColor,fr.destinationColorSlot,&fr.resultRSlot);
   }
-  ((int (*)())_InterpreterPackPixel)(machine,&resultR,*(undefined4 *)(emulator + 0xd88));
+  ((int (*)())_InterpreterPackPixel)(machine,&fr.resultRSlot,*(undefined4 *)(emulator + 0xd88));
   return;
 }
 

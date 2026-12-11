@@ -2586,15 +2586,22 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
   int uniqueId;
   undefined4 symbolTableLevel;
   undefined8 nameStringAllocationPair;
-  undefined4 allocatorArg [4];
-  undefined4 insertResultFirst;
-  undefined4 insertResultSecond;
-  undefined4 mapInsertFirst;
-  undefined4 mapInsertSecond;
-  undefined4 nameCopyAllocator;
-  int nameCopyChars;
-  int *mapEntryVariable;
-  undefined4 destroyAllocatorArg [6];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 112; base -112): #323 */
+  struct {
+    undefined4 allocatorArgSlot [4];   /* -0x70 */
+    undefined4 insertResultFirstSlot;   /* -0x60 */
+    undefined4 insertResultSecondSlot;   /* -0x5c */
+    undefined1 pad_18 [8];
+    undefined4 mapInsertFirstSlot;   /* -0x50 */
+    undefined4 mapInsertSecondSlot;   /* -0x4c */
+    undefined1 pad_28 [8];
+    undefined4 nameCopyAllocatorSlot;   /* -0x40 */
+    int nameCopyCharsSlot;   /* -0x3c */
+    int *mapEntryVariableSlot;   /* -0x38 */
+    undefined1 pad_3c [4];
+    undefined4 destroyAllocatorArgSlot [6];   /* -0x30 */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   if (language == 1) {
     fragDataArraySize = *(int *)(builtInResource + 0x2c);
@@ -2607,8 +2614,8 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     staleR4 = (undefined4)nameStringAllocationPair;
     nameString = (void *)0x0;
     if (this != (void *)0x0) {
-      allocatorArg[0] = GetGlobalPoolAllocator();
-      builtInResource = (unsigned char *)allocatorArg;
+      fr.allocatorArgSlot[0] = GetGlobalPoolAllocator();
+      builtInResource = (unsigned char *)fr.allocatorArgSlot;
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(this,nameChars,builtInResource);
       nameString = this;
       staleR4 = r4Out0;
@@ -2637,19 +2644,19 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     symbolTable[3] = uniqueId + 1;
     variable[2] = uniqueId + 1;
     symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
-    insertResultSecond = 0;
+    fr.insertResultSecondSlot = 0;
     variableNameRef = (unsigned char *)(**(code **)(*variable + 8))(variable,staleR4,builtInResource,scratchR6,scratchR7,scratchR8,0);
-    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopyAllocator,variableNameRef);
-    mapEntryVariable = variable;
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&mapInsertFirst,symbolTableLevel,&nameCopyAllocator);
-    insertResultFirst = mapInsertFirst;
-    refCountPtr = (int *)(nameCopyChars + -4);
-    insertResultSecond = mapInsertSecond;
-    destroyAllocatorArg[0] = nameCopyAllocator;
+    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.nameCopyAllocatorSlot,variableNameRef);
+    fr.mapEntryVariableSlot = variable;
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&fr.mapInsertFirstSlot,symbolTableLevel,&fr.nameCopyAllocatorSlot);
+    fr.insertResultFirstSlot = fr.mapInsertFirstSlot;
+    refCountPtr = (int *)(fr.nameCopyCharsSlot + -4);
+    fr.insertResultSecondSlot = fr.mapInsertSecondSlot;
+    fr.destroyAllocatorArgSlot[0] = fr.nameCopyAllocatorSlot;
     oldRefCount = atomicAddWord(refCountPtr,-1);
     if (oldRefCount < 1) {
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                ((unsigned char *)(nameCopyChars + -0xc),destroyAllocatorArg);
+                ((unsigned char *)(fr.nameCopyCharsSlot + -0xc),fr.destroyAllocatorArgSlot);
     }
   }
   return;

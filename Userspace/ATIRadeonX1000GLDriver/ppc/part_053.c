@@ -2303,15 +2303,21 @@ int evaluateConstantComparison(inst, resultKnownOut)
   undefined4 laneMask;
   int gotConstant;
   bool comparisonResult;
-  int src1Kind;
-  float src1Value;
-  int src2Kind;
-  float src2Value;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    int src1KindSlot;   /* -0x48 */
+    float src1ValueSlot;   /* -0x44 */
+    undefined1 pad_10 [16];
+    int src2KindSlot;   /* -0x30 */
+    float src2ValueSlot;   /* -0x2c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   laneMask = laneWord01010100_001b2d70;
-  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,&src1Kind);
-  if ((((gotConstant == 0) || (src1Kind != 2)) ||
-      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,&src2Kind), gotConstant == 0)) || (src2Kind != 2)) {
+  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,&fr.src1KindSlot);
+  if ((((gotConstant == 0) || (fr.src1KindSlot != 2)) ||
+      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,&fr.src2KindSlot), gotConstant == 0)) || (fr.src2KindSlot != 2)) {
     comparisonResult = false;
     *resultKnownOut = 0;
   }
@@ -2319,22 +2325,22 @@ int evaluateConstantComparison(inst, resultKnownOut)
     comparisonResult = false;
     switch(*(undefined4 *)(inst + 300)) {
     case 0:
-      comparisonResult = src1Value == src2Value;
+      comparisonResult = fr.src1ValueSlot == fr.src2ValueSlot;
       break;
     case 1:
-      comparisonResult = src1Value != src2Value;
+      comparisonResult = fr.src1ValueSlot != fr.src2ValueSlot;
       break;
     case 2:
-      comparisonResult = src2Value < src1Value;
+      comparisonResult = fr.src2ValueSlot < fr.src1ValueSlot;
       break;
     case 3:
-      comparisonResult = src2Value <= src1Value;
+      comparisonResult = fr.src2ValueSlot <= fr.src1ValueSlot;
       break;
     case 4:
-      comparisonResult = src1Value < src2Value;
+      comparisonResult = fr.src1ValueSlot < fr.src2ValueSlot;
       break;
     case 5:
-      comparisonResult = src1Value <= src2Value;
+      comparisonResult = fr.src1ValueSlot <= fr.src2ValueSlot;
     }
     *resultKnownOut = 1;
   }

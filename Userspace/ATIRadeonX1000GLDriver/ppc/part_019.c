@@ -38,14 +38,19 @@ int scDumpPixelProgram(sinkContext, shaderState, optionsArg, sinkFn, argR7, argR
 {
   undefined4 sinkFnCopy;
   undefined4 staleArgR10;
-  undefined4 sinkFnField;
-  undefined4 sinkContextField;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 sinkFnFieldSlot;   /* -0x38 */
+    undefined4 sinkContextFieldSlot;   /* -0x34 */
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(16)));
 
   sinkFnCopy = sinkFn;
-  psnClearSinkRecord2(&sinkFnField);
-  sinkFnField = sinkFn;
-  sinkContextField = sinkContext;
-  ((int (*)())scDumpPixelProgramPsn)(&sinkFnField,shaderState,optionsArg,sinkFnCopy,argR7,argR8,0,staleArgR10);
+  psnClearSinkRecord2(&fr.sinkFnFieldSlot);
+  fr.sinkFnFieldSlot = sinkFn;
+  fr.sinkContextFieldSlot = sinkContext;
+  ((int (*)())scDumpPixelProgramPsn)(&fr.sinkFnFieldSlot,shaderState,optionsArg,sinkFnCopy,argR7,argR8,0,staleArgR10);
   return 0;
 }
 

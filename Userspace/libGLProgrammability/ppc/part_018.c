@@ -2512,18 +2512,22 @@ int _AddTempRegister(stream, precision, type, vecSize)
   uint vecSize;
 {
   undefined4 maxIndex;
-  uint usageWord0;
-  undefined4 usageWord1;
-  undefined4 usageWord2;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 48; base -48): #323 */
+  struct {
+    uint usageWord0Slot;   /* -0x30 */
+    undefined4 usageWord1Slot;   /* -0x2c */
+    undefined4 usageWord2Slot;   /* -0x28 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
-  usageWord0 = 0;
-  usageWord1 = 0;
-  usageWord2 = 0;
+  fr.usageWord0Slot = 0;
+  fr.usageWord1Slot = 0;
+  fr.usageWord2Slot = 0;
   maxIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(stream + 4));
-  usageWord0 = (vecSize & 3) << 0x18 | (type & 7) << 0x1a | precision << 0x1d | usageWord0 & 0xffffff;
-  usageWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(usageWord1) + 0)),(short)maxIndex + 1);
-  _PPStreamAddTempUsage(stream,&usageWord0);
-  return usageWord1 & 0xffff;
+  fr.usageWord0Slot = (vecSize & 3) << 0x18 | (type & 7) << 0x1a | precision << 0x1d | fr.usageWord0Slot & 0xffffff;
+  fr.usageWord1Slot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.usageWord1Slot) + 0)),(short)maxIndex + 1);
+  _PPStreamAddTempUsage(stream,&fr.usageWord0Slot);
+  return fr.usageWord1Slot & 0xffff;
 }
 
 /* _AddConstantParam @ 0x97c0b550 (436 bytes) */
@@ -2550,25 +2554,30 @@ int _AddConstantParam(stream, precision, type, vecSize, constXBits, constYBits, 
   float stackConstY;
   float stackConstZ;
   float stackConstW;
-  float constantX;
-  float constantY;
-  float constantZ;
-  float constantW;
-  longlong convertScratch;
-  undefined4 bindingWord0;
-  undefined4 bindingWord1;
-  undefined4 bindingWord2;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    float constantXSlot;   /* -0x50 */
+    float constantYSlot;   /* -0x4c */
+    float constantZSlot;   /* -0x48 */
+    float constantWSlot;   /* -0x44 */
+    longlong convertScratchSlot;   /* -0x40 */
+    undefined1 pad_18 [8];
+    undefined4 bindingWord0Slot;   /* -0x30 */
+    undefined4 bindingWord1Slot;   /* -0x2c */
+    undefined4 bindingWord2Slot;   /* -0x28 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
-  constantX = constX;
-  constantY = constY;
-  constantZ = constZ;
-  constantW = constW;
+  fr.constantXSlot = constX;
+  fr.constantYSlot = constY;
+  fr.constantZSlot = constZ;
+  fr.constantWSlot = constW;
   if (type != 1) {
-    constantX = GH_U2F((unsigned int)((int)constX));
-    constantY = GH_U2F((unsigned int)((int)constY));
-    constantZ = GH_U2F((unsigned int)((int)constZ));
-    constantW = GH_U2F((unsigned int)((int)constW));
-    convertScratch = (longlong)(int)GH_F2U(constantW);
+    fr.constantXSlot = GH_U2F((unsigned int)((int)constX));
+    fr.constantYSlot = GH_U2F((unsigned int)((int)constY));
+    fr.constantZSlot = GH_U2F((unsigned int)((int)constZ));
+    fr.constantWSlot = GH_U2F((unsigned int)((int)constW));
+    fr.convertScratchSlot = (longlong)(int)GH_F2U(fr.constantWSlot);
   }
   bindingList = *(int **)(stream + 0x10);
   bindingChunk = *bindingList;
@@ -2582,7 +2591,7 @@ int _AddConstantParam(stream, precision, type, vecSize, constXBits, constYBits, 
       if (((((chunkWord >> 0x10 & 0x1f) == 0x11) && ((chunkWord >> 0x1a & 7) == type)) &&
           ((chunkWord >> 0x18 & 3) == vecSize)) && (chunkWord >> 0x1d == precision)) {
         constantChunk = _PPStreamChunkListChunkAtIndex(*(undefined4 *)(stream + 0x2c),chunkWord & 0xffff);
-        constantChunk = _memcmp(&constantX,constantChunk + 0xc,0x10);
+        constantChunk = _memcmp(&fr.constantXSlot,constantChunk + 0xc,0x10);
         if (constantChunk == 0) {
           return *(undefined2 *)(bindingChunk + 0x12);
         }
@@ -2591,18 +2600,18 @@ int _AddConstantParam(stream, precision, type, vecSize, constXBits, constYBits, 
     } while (bindingChunk != 0);
     bindingList = *(int **)(stream + 0x10);
   }
-  bindingWord1 = 0;
-  bindingWord0 = 0x110000;
-  bindingWord2 = 0;
+  fr.bindingWord1Slot = 0;
+  fr.bindingWord0Slot = 0x110000;
+  fr.bindingWord2Slot = 0;
   maxIndex = _PPStreamChunkListGetMaxIndex(bindingList);
-  chunkWord = (uint)bindingWord0 >> 0x10;
-  bindingWord1 = CONCAT22((*(unsigned short *)((unsigned char *)&(bindingWord1) + 0)),(short)maxIndex + 1);
-  bindingWord0 = CONCAT22((ushort)((precision << 0x1d) >> 0x10) |
+  chunkWord = (uint)fr.bindingWord0Slot >> 0x10;
+  fr.bindingWord1Slot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.bindingWord1Slot) + 0)),(short)maxIndex + 1);
+  fr.bindingWord0Slot = CONCAT22((ushort)((precision << 0x1d) >> 0x10) |
                       (ushort)(((vecSize & 3) << 0x18) >> 0x10) |
                       (ushort)(((type & 7) << 0x1a) >> 0x10) | (ushort)chunkWord & 0xff,
                       *(undefined2 *)(*(int *)(stream + 0x2c) + 10));
-  _PPStreamAddConstant(stream,&constantX);
-  _PPStreamAddParamBinding(stream,&bindingWord0);
-  return (*(unsigned short *)((unsigned char *)&(bindingWord1) + 2));
+  _PPStreamAddConstant(stream,&fr.constantXSlot);
+  _PPStreamAddParamBinding(stream,&fr.bindingWord0Slot);
+  return (*(unsigned short *)((unsigned char *)&(fr.bindingWord1Slot) + 2));
 }
 

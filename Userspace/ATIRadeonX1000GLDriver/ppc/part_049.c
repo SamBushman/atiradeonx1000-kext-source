@@ -1355,11 +1355,18 @@ int Inst__movAndShiftUseVector(inst, program)
   uint loopIndex;
   uint *vector;
   int *inst1;
-  undefined4 lastOperandCopy;
-  undefined4 lastOperandCopy1;
-  int lastOperandCopySelect;
-  undefined4 lastOperandCopy5;
-  int composedSelect [5];
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 96; base -96): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 lastOperandCopySlot;   /* -0x58 */
+    undefined4 lastOperandCopy1Slot;   /* -0x54 */
+    undefined1 pad_10 [8];
+    int lastOperandCopySelectSlot;   /* -0x48 */
+    undefined4 lastOperandCopy5Slot;   /* -0x44 */
+    undefined1 pad_20 [8];
+    int composedSelectSlot [5];   /* -0x38 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
   if (*(int *)(inst[0x22] + 8) != 0x31) {
     return;
@@ -1433,10 +1440,10 @@ setSourceDef2:
             operandRecord2 = IRInst__getOperandRecord(operandVReg,1);
             sourceSelectWord = *(undefined4 *)(operandRecord2 + 0x10);
             operandRecord2 = IRInst__getOperandRecord(inst1,operandIndex);
-            SelectWord__compose(composedSelect,sourceSelectWord,*(undefined4 *)(operandRecord2 + 0x10));
-            operandCountOrSelect = composedSelect[0];
+            SelectWord__compose(fr.composedSelectSlot,sourceSelectWord,*(undefined4 *)(operandRecord2 + 0x10));
+            operandCountOrSelect = fr.composedSelectSlot[0];
             if ((*(int *)(inst1[0x22] + 8) != 0x8e) ||
-               (((operandRecord = SelectWord__isIdentity(composedSelect[0]), operandRecord != 0 && ((inst[0x2e] & 1U) == 0)) &&
+               (((operandRecord = SelectWord__isIdentity(fr.composedSelectSlot[0]), operandRecord != 0 && ((inst[0x2e] & 1U) == 0)) &&
                 ((inst[0x2e] & 2U) == 0)))) {
               IRInst__setOperandSource(inst1,operandIndex,sourceDef2,1,*(undefined4 *)(program + 8));
               if (operandIndex == 0) {
@@ -1458,10 +1465,10 @@ setSourceDef2:
            (operandFlagsPtr = (int *)IRInst__getOperandSource(inst1,inst1[0x21]), inst == operandFlagsPtr)) {
           isSourceSelectIdentity = IRInst__isSourceSelectIdentity(operandFlagsPtr,1);
           if (isSourceSelectIdentity != 0) {
-            lastOperandCopy5 = 0;
-            lastOperandCopy = 0;
-            lastOperandCopy1 = 0;
-            IRInst__readLastOperand(inst1,&lastOperandCopy);
+            fr.lastOperandCopy5Slot = 0;
+            fr.lastOperandCopySlot = 0;
+            fr.lastOperandCopy1Slot = 0;
+            IRInst__readLastOperand(inst1,&fr.lastOperandCopySlot);
             compilerCtx = *(undefined4 *)(program + 8);
             sourceDef = IRInst__getOperandSource(inst1,inst1[0x21]);
             vector2 = *(uint **)(sourceDef + 0x10);
@@ -1493,9 +1500,9 @@ setSourceDef2:
             inst1[0x21] = inst1[0x21] + -1;
             inst1[5] = inst1[5] & 0xfffffdff;
             IRInst__setExtraOperandSource(inst1,sourceDef2,1,*(undefined4 *)(program + 8));
-            lastOperandSelect = lastOperandCopySelect;
+            lastOperandSelect = fr.lastOperandCopySelectSlot;
             if (inst1[0x21] == 0) {
-              inst1[0x27] = lastOperandCopySelect;
+              inst1[0x27] = fr.lastOperandCopySelectSlot;
             }
             else {
               operandCountOrSelect = IRInst__getOperandRecord(inst1,inst1[0x21]);
@@ -5808,23 +5815,30 @@ int R300VSchedModel__vslot27(this, inst)
   int block;
   int loopIndex;
   int nextSeenBank2;
-  int sourceBank;
-  int sourceIndex;
-  int otherBank;
-  int otherIndex;
-  uint src3CopyOrLaneMask;
-  uint src3CopyWord1;
-  uint src3CopyWord5;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 176; base -176): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    int sourceBankSlot;   /* -0xa8 */
+    int sourceIndexSlot;   /* -0xa4 */
+    int otherBankSlot;   /* -0xa0 */
+    int otherIndexSlot;   /* -0x9c */
+    uint src3CopyOrLaneMaskSlot;   /* -0x98 */
+    uint src3CopyWord1Slot;   /* -0x94 */
+    undefined1 pad_20 [12];
+    uint src3CopyWord5Slot;   /* -0x84 */
+    undefined1 pad_30 [20];
+    uint src2CopyWord5Slot;   /* -0x6c */
+    undefined4 readMask1Slot;   /* -0x68 */
+    undefined4 selectMasked1Slot;   /* -0x64 */
+    int readMask2Slot;   /* -0x60 */
+    undefined4 selectMasked2Slot;   /* -0x5c */
+    uint readMask3Slot;   /* -0x58 */
+    undefined4 selectMasked3Slot;   /* -0x54 */
+    uint readMask4Slot;   /* -0x50 */
+    undefined4 selectMasked4Slot [6];   /* -0x4c */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   uint src2CopyWord[2];
-  uint src2CopyWord5;
-  undefined4 readMask1;
-  undefined4 selectMasked1;
-  int readMask2;
-  undefined4 selectMasked2;
-  uint readMask3;
-  undefined4 selectMasked3;
-  uint readMask4;
-  undefined4 selectMasked4 [6];
   
   changed = 0;
   compiler = *(int *)(this + 8);
@@ -5846,11 +5860,11 @@ int R300VSchedModel__vslot27(this, inst)
           *(undefined4 *)((int)callResult + 0x98) = 0;
           *(undefined4 *)((int)callResult + 0x94) = *(undefined4 *)((int)callResult + 0x14c);
           operandRecord = IRInst__getOperandRecord(inst,operandNumber);
-          SelectWord__readMask(&readMask1,*(undefined4 *)(operandRecord + 0x10));
-          usedMask = readMask1;
-          SelectWord__selectWhereMasked(&selectMasked1,0,readMask1);
+          SelectWord__readMask(&fr.readMask1Slot,*(undefined4 *)(operandRecord + 0x10));
+          usedMask = fr.readMask1Slot;
+          SelectWord__selectWhereMasked(&fr.selectMasked1Slot,0,fr.readMask1Slot);
           *(undefined4 *)((int)callResult + 0xc) = usedMask;
-          *(undefined4 *)((int)callResult + 0x9c) = selectMasked1;
+          *(undefined4 *)((int)callResult + 0x9c) = fr.selectMasked1Slot;
           IROperand__setModifierBits((int)callResult + 0xa4,1,0);
           IROperand__setModifierBits((int)callResult + 0xbc,1,1);
           IRInst__setOperandSource(callResult,1,sourceDef,0,*(undefined4 *)(this + 8));
@@ -5871,24 +5885,24 @@ int R300VSchedModel__vslot27(this, inst)
   target = *(int **)(*(int *)(this + 8) + 0x30c);
   callResult2 = (**(code **)(*target + 0x84))(target);
   if ((callResult2 == 0) && (*(int *)(inst[0x22] + 8) == 0x25)) {
-    src3CopyOrLaneMask = callResult2;
-    src3CopyWord1 = callResult2;
-    src3CopyWord5 = callResult2;
+    fr.src3CopyOrLaneMaskSlot = callResult2;
+    fr.src3CopyWord1Slot = callResult2;
+    fr.src3CopyWord5Slot = callResult2;
     src2CopyWord[0] = callResult2;
     src2CopyWord[1] = callResult2;
-    src2CopyWord5 = callResult2;
+    fr.src2CopyWord5Slot = callResult2;
     src2Record = IRInst__getOperandRecord(inst,2);
     IROperand__copyFrom(&src2CopyWord[0],src2Record);
     src3Record = IRInst__getOperandRecord(inst,3);
-    IROperand__copyFrom(&src3CopyOrLaneMask,src3Record);
+    IROperand__copyFrom(&fr.src3CopyOrLaneMaskSlot,src3Record);
     callResult = IRInst__create(0x29,*(undefined4 *)(this + 8));
     *(undefined4 *)((int)callResult + 0x98) = 0;
     *(undefined4 *)((int)callResult + 0x94) = *(undefined4 *)((int)callResult + 0x14c);
     src1Record = IRInst__getOperandRecord(inst,1);
-    SelectWord__readMask(&readMask2,*(undefined4 *)(src1Record + 0x10));
-    SelectWord__selectWhereMasked(&selectMasked2,0,readMask2);
-    *(undefined4 *)((int)callResult + 0x9c) = selectMasked2;
-    *(int *)((int)callResult + 0xc) = readMask2;
+    SelectWord__readMask(&fr.readMask2Slot,*(undefined4 *)(src1Record + 0x10));
+    SelectWord__selectWhereMasked(&fr.selectMasked2Slot,0,fr.readMask2Slot);
+    *(undefined4 *)((int)callResult + 0x9c) = fr.selectMasked2Slot;
+    *(int *)((int)callResult + 0xc) = fr.readMask2Slot;
     IRInst__copyOperandFrom(callResult,1,inst,1);
     ((void (*)())IRInst__makeLiteralVec4Float)(callResult,program,2,0.0,0.0,0.0,0.0);
     *(int *)((int)callResult + 0x160) = *(int *)(program + 0x478) + 2;
@@ -5898,7 +5912,7 @@ int R300VSchedModel__vslot27(this, inst)
     *(undefined4 *)((int)inst2 + 0x94) = *(undefined4 *)((int)inst2 + 0x14c);
     destRecord = IRInst__getOperandRecord(callResult,0);
     destSelect = *(undefined4 *)(destRecord + 0x10);
-    *(int *)((int)inst2 + 0xc) = readMask2;
+    *(int *)((int)inst2 + 0xc) = fr.readMask2Slot;
     *(undefined4 *)((int)inst2 + 0x9c) = destSelect;
     IRInst__setOperandSource(inst2,1,callResult,0,*(undefined4 *)(this + 8));
     IROperand__setModifierBits((int)inst2 + 0xa4,1,1);
@@ -5910,7 +5924,7 @@ int R300VSchedModel__vslot27(this, inst)
     *(undefined4 *)((int)inst3 + 0x94) = *(undefined4 *)((int)inst3 + 0x14c);
     destRecord = IRInst__getOperandRecord(callResult,0);
     destSelect = *(undefined4 *)(destRecord + 0x10);
-    *(int *)((int)inst3 + 0xc) = readMask2;
+    *(int *)((int)inst3 + 0xc) = fr.readMask2Slot;
     *(undefined4 *)((int)inst3 + 0x9c) = destSelect;
     IRInst__setOperandSource(inst3,1,callResult,0,*(undefined4 *)(this + 8));
     newSrc2Record = IRInst__getOperandRecord(inst3,2);
@@ -5927,11 +5941,11 @@ int R300VSchedModel__vslot27(this, inst)
     inst[0x25] = inst[0x53];
     destSelectWord = IRInst__getOperandRecord(callResult,0);
     destSelectWord = *(int *)(destSelectWord + 0x10);
-    inst[3] = readMask2;
+    inst[3] = fr.readMask2Slot;
     inst[0x27] = destSelectWord;
     IRInst__setOperandSource(inst,1,inst2,0,*(undefined4 *)(this + 8));
     instSrc2Record = IRInst__getOperandRecord(inst,2);
-    IROperand__copyFrom(instSrc2Record,&src3CopyOrLaneMask);
+    IROperand__copyFrom(instSrc2Record,&fr.src3CopyOrLaneMaskSlot);
     IRInst__setOperandSource(inst,3,inst3,0,*(undefined4 *)(this + 8));
     inst[0x58] = levelOffset + *(int *)(program + 0x478);
     Block__insertInstAfter(block,inst3,inst);
@@ -5945,32 +5959,32 @@ int R300VSchedModel__vslot27(this, inst)
       return changed;
     }
     sourceDef = IRInst__getOperandSource(inst,loopIndex);
-    operandIndex = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,loopIndex,&sourceBank,&sourceIndex);
+    operandIndex = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,loopIndex,&fr.sourceBankSlot,&fr.sourceIndexSlot);
     nextSeenBank1 = seenIndexBank1;
     nextSeenBank2 = seenIndexBank2;
     if (operandIndex != 0) {
-      if (sourceBank == 2) {
-        nextSeenBank2 = sourceIndex;
-        if ((seenIndexBank2 < 0) || (seenIndexBank2 == sourceIndex)) goto code_r0x0019125c;
+      if (fr.sourceBankSlot == 2) {
+        nextSeenBank2 = fr.sourceIndexSlot;
+        if ((seenIndexBank2 < 0) || (seenIndexBank2 == fr.sourceIndexSlot)) goto code_r0x0019125c;
         callResult = IRInst__create(0x31,*(undefined4 *)(this + 8));
         *(undefined4 *)((int)callResult + 0x98) = 0;
         *(undefined4 *)((int)callResult + 0x94) = *(undefined4 *)((int)callResult + 0x14c);
         IRInst__setOperandSource(callResult,1,sourceDef,0,*(undefined4 *)(this + 8));
-        src3CopyOrLaneMask = 0;
+        fr.src3CopyOrLaneMaskSlot = 0;
         for (scanIndex = 1; operandIndex = (**(code **)(*inst + 0x14))(inst), scanIndex <= operandIndex;
             scanIndex = scanIndex + 1) {
-          operandIndex = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,scanIndex,&otherBank,&otherIndex);
-          if (((operandIndex != 0) && (otherBank == sourceBank)) && (otherIndex == sourceIndex)) {
+          operandIndex = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,scanIndex,&fr.otherBankSlot,&fr.otherIndexSlot);
+          if (((operandIndex != 0) && (fr.otherBankSlot == fr.sourceBankSlot)) && (fr.otherIndexSlot == fr.sourceIndexSlot)) {
             operandIndex = IRInst__getOperandRecord(inst,scanIndex);
-            SelectWord__readMask(&readMask3,*(undefined4 *)(operandIndex + 0x10));
-            src3CopyOrLaneMask = readMask3 | src3CopyOrLaneMask;
+            SelectWord__readMask(&fr.readMask3Slot,*(undefined4 *)(operandIndex + 0x10));
+            fr.src3CopyOrLaneMaskSlot = fr.readMask3Slot | fr.src3CopyOrLaneMaskSlot;
             IRInst__setOperandSource(inst,scanIndex,callResult,0,*(undefined4 *)(this + 8));
           }
         }
         operandIndex = 1;
-        SelectWord__selectWhereMasked(&selectMasked3,0,src3CopyOrLaneMask);
-        *(undefined4 *)((int)callResult + 0x9c) = selectMasked3;
-        *(uint *)((int)callResult + 0xc) = src3CopyOrLaneMask;
+        SelectWord__selectWhereMasked(&fr.selectMasked3Slot,0,fr.src3CopyOrLaneMaskSlot);
+        *(undefined4 *)((int)callResult + 0x9c) = fr.selectMasked3Slot;
+        *(uint *)((int)callResult + 0xc) = fr.src3CopyOrLaneMaskSlot;
         canonicalMov = Program__findOrInsertEquivalentInst(block,callResult);
         if (*(int *)(canonicalMov + 0x158) == 0) {
           changed = 1;
@@ -5989,27 +6003,27 @@ int R300VSchedModel__vslot27(this, inst)
         }
       }
       nextSeenBank2 = seenIndexBank2;
-      if (((sourceBank == 1) && (nextSeenBank1 = sourceIndex, -1 < seenIndexBank1)) && (seenIndexBank1 != sourceIndex)) {
+      if (((fr.sourceBankSlot == 1) && (nextSeenBank1 = fr.sourceIndexSlot, -1 < seenIndexBank1)) && (seenIndexBank1 != fr.sourceIndexSlot)) {
         callResult = IRInst__create(0x31,*(undefined4 *)(this + 8));
         *(undefined4 *)((int)callResult + 0x98) = 0;
         *(undefined4 *)((int)callResult + 0x94) = *(undefined4 *)((int)callResult + 0x14c);
         IRInst__setOperandSource(callResult,1,sourceDef,0,*(undefined4 *)(this + 8));
-        src3CopyOrLaneMask = 0;
+        fr.src3CopyOrLaneMaskSlot = 0;
         for (scanIndex2 = 1; nextSeenBank2 = (**(code **)(*inst + 0x14))(inst), scanIndex2 <= nextSeenBank2;
             scanIndex2 = scanIndex2 + 1) {
-          otherBank = 4;
-          nextSeenBank2 = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,scanIndex2,&otherBank,&otherIndex);
-          if (((nextSeenBank2 != 0) && (otherBank == sourceBank)) && (otherIndex == sourceIndex)) {
+          fr.otherBankSlot = 4;
+          nextSeenBank2 = ((int (*)())R300VSchedModel__classifySourceBank)(this,inst,scanIndex2,&fr.otherBankSlot,&fr.otherIndexSlot);
+          if (((nextSeenBank2 != 0) && (fr.otherBankSlot == fr.sourceBankSlot)) && (fr.otherIndexSlot == fr.sourceIndexSlot)) {
             nextSeenBank2 = IRInst__getOperandRecord(inst,scanIndex2);
-            SelectWord__readMask(&readMask4,*(undefined4 *)(nextSeenBank2 + 0x10));
-            src3CopyOrLaneMask = readMask4 | src3CopyOrLaneMask;
+            SelectWord__readMask(&fr.readMask4Slot,*(undefined4 *)(nextSeenBank2 + 0x10));
+            fr.src3CopyOrLaneMaskSlot = fr.readMask4Slot | fr.src3CopyOrLaneMaskSlot;
             IRInst__setOperandSource(inst,scanIndex2,callResult,0,*(undefined4 *)(this + 8));
           }
         }
         scanIndex = 1;
-        SelectWord__selectWhereMasked(selectMasked4,0,src3CopyOrLaneMask);
-        *(undefined4 *)((int)callResult + 0x9c) = selectMasked4[0];
-        *(uint *)((int)callResult + 0xc) = src3CopyOrLaneMask;
+        SelectWord__selectWhereMasked(fr.selectMasked4Slot,0,fr.src3CopyOrLaneMaskSlot);
+        *(undefined4 *)((int)callResult + 0x9c) = fr.selectMasked4Slot[0];
+        *(uint *)((int)callResult + 0xc) = fr.src3CopyOrLaneMaskSlot;
         canonicalMov2 = Program__findOrInsertEquivalentInst(block,callResult);
         if (*(int *)(canonicalMov2 + 0x158) == 0) {
           changed = 1;

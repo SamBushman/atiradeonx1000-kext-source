@@ -11817,24 +11817,28 @@ int _LinearizeFixOutputReads(stream)
   uint sourceCount;
   int sourceOperandRewrite;
   int outputChunk;
-  uint tempDeclWord0;
-  undefined4 tempDeclWord1Overlay;
-  int tempDeclWord2;
-  int tempDeclWord3;
-  undefined4 movHeader;
-  uint movFlags;
-  uint movDest0;
-  uint movDest1;
-  uint movSrc0A;
-  uint movSrc0B;
-  undefined4 movSrc1A;
-  undefined4 movSrc1B;
-  undefined4 movSrc2A;
-  undefined4 movSrc2B;
-  undefined4 movAuxA;
-  undefined4 movAuxB;
-  undefined4 movLine;
-  undefined4 movWord13;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  struct {
+    uint tempDeclWord0Slot;   /* -0x80 */
+    undefined4 tempDeclWord1OverlaySlot;   /* -0x7c */
+    int tempDeclWord2Slot;   /* -0x78 */
+    int tempDeclWord3Slot;   /* -0x74 */
+    undefined4 movHeaderSlot;   /* -0x70 */
+    uint movFlagsSlot;   /* -0x6c */
+    uint movDest0Slot;   /* -0x68 */
+    uint movDest1Slot;   /* -0x64 */
+    uint movSrc0ASlot;   /* -0x60 */
+    uint movSrc0BSlot;   /* -0x5c */
+    undefined4 movSrc1ASlot;   /* -0x58 */
+    undefined4 movSrc1BSlot;   /* -0x54 */
+    undefined4 movSrc2ASlot;   /* -0x50 */
+    undefined4 movSrc2BSlot;   /* -0x4c */
+    undefined4 movAuxASlot;   /* -0x48 */
+    undefined4 movAuxBSlot;   /* -0x44 */
+    undefined4 movLineSlot;   /* -0x40 */
+    undefined4 movWord13Slot;   /* -0x3c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   outputChunk = **(int **)(stream + 0x1c);
   do {
@@ -11843,18 +11847,18 @@ int _LinearizeFixOutputReads(stream)
     }
     readsOutput = false;
     outputIndex = *(ushort *)(outputChunk + 0x12);
-    tempDeclWord1Overlay = **(int **)(stream + 0x20);
-    if (tempDeclWord1Overlay != 0) {
+    fr.tempDeclWord1OverlaySlot = **(int **)(stream + 0x20);
+    if (fr.tempDeclWord1OverlaySlot != 0) {
       do {
         loopIndex = 0;
-        sourceCount = *(uint *)(tempDeclWord1Overlay + 0xc) >> 0x1d;
+        sourceCount = *(uint *)(fr.tempDeclWord1OverlaySlot + 0xc) >> 0x1d;
         if (sourceCount != 0) {
-          sourceOperand = tempDeclWord1Overlay + 0x10;
+          sourceOperand = fr.tempDeclWord1OverlaySlot + 0x10;
           do {
             if ((((*(uint *)(sourceOperand + 0xc) >> 0x17 & 7) == 3) && (*(ushort *)(sourceOperand + 0x12) == outputIndex)
-                ) || (((*(uint *)(tempDeclWord1Overlay + 0xc) >> 0x12 & 0xff) == 0x6d &&
-                      (((*(uint *)(tempDeclWord1Overlay + 0x14) >> 0x11 & 7) == 3 &&
-                       (*(ushort *)(tempDeclWord1Overlay + 0x1a) == outputIndex)))))) {
+                ) || (((*(uint *)(fr.tempDeclWord1OverlaySlot + 0xc) >> 0x12 & 0xff) == 0x6d &&
+                      (((*(uint *)(fr.tempDeclWord1OverlaySlot + 0x14) >> 0x11 & 7) == 3 &&
+                       (*(ushort *)(fr.tempDeclWord1OverlaySlot + 0x1a) == outputIndex)))))) {
               readsOutput = true;
               break;
             }
@@ -11863,18 +11867,18 @@ int _LinearizeFixOutputReads(stream)
             sourceOperand = sourceOperand + 8;
           } while (loopIndex < sourceCount);
         }
-        tempDeclWord1Overlay = *(int *)(tempDeclWord1Overlay + 8);
-      } while (tempDeclWord1Overlay != 0);
+        fr.tempDeclWord1OverlaySlot = *(int *)(fr.tempDeclWord1OverlaySlot + 8);
+      } while (fr.tempDeclWord1OverlaySlot != 0);
       if (readsOutput) {
-        tempDeclWord0 = 0;
-        tempDeclWord2 = tempDeclWord1Overlay;
-        tempDeclWord3 = tempDeclWord1Overlay;
+        fr.tempDeclWord0Slot = 0;
+        fr.tempDeclWord2Slot = fr.tempDeclWord1OverlaySlot;
+        fr.tempDeclWord3Slot = fr.tempDeclWord1OverlaySlot;
         maxIndex = _PPStreamChunkListGetMaxIndex(*(undefined4 *)(stream + 4));
-        tempDeclWord1Overlay = CONCAT22((*(unsigned short *)((unsigned char *)&(tempDeclWord1Overlay) + 0)),(short)maxIndex + 1);
-        tempDeclWord0 = (*(uint *)(outputChunk + 0xc) >> 0x18 & 3) << 0x18 |
+        fr.tempDeclWord1OverlaySlot = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.tempDeclWord1OverlaySlot) + 0)),(short)maxIndex + 1);
+        fr.tempDeclWord0Slot = (*(uint *)(outputChunk + 0xc) >> 0x18 & 3) << 0x18 |
                    (*(uint *)(outputChunk + 0xc) >> 0x1a & 7) << 0x1a |
-                   *(uint *)(outputChunk + 0xc) & 0xe0000000 | tempDeclWord0 & 0xffffff;
-        _PPStreamAddTempUsage(stream,&tempDeclWord0);
+                   *(uint *)(outputChunk + 0xc) & 0xe0000000 | fr.tempDeclWord0Slot & 0xffffff;
+        _PPStreamAddTempUsage(stream,&fr.tempDeclWord0Slot);
         opList = *(int **)(stream + 0x20);
         opChunk = *opList;
         if (opChunk != 0) {
@@ -11882,7 +11886,7 @@ int _LinearizeFixOutputReads(stream)
             if (((*(uint *)(opChunk + 0x14) >> 0x11 & 7) == 3) && (*(ushort *)(opChunk + 0x1a) == outputIndex)
                ) {
               *(uint *)(opChunk + 0x14) = *(uint *)(opChunk + 0x14) & 0xfff1ffff | 0x20000;
-              *(undefined2 *)(opChunk + 0x1a) = (*(unsigned short *)((unsigned char *)&(tempDeclWord1Overlay) + 2));
+              *(undefined2 *)(opChunk + 0x1a) = (*(unsigned short *)((unsigned char *)&(fr.tempDeclWord1OverlaySlot) + 2));
             }
             opWord0 = *(uint *)(opChunk + 0xc);
             loopIndex2 = 0;
@@ -11892,7 +11896,7 @@ int _LinearizeFixOutputReads(stream)
                 if (((*(uint *)(sourceOperandRewrite + 0xc) >> 0x17 & 7) == 3) &&
                    (*(ushort *)(sourceOperandRewrite + 0x12) == outputIndex)) {
                   *(uint *)(sourceOperandRewrite + 0xc) = *(uint *)(sourceOperandRewrite + 0xc) & 0xfc7fffff | 0x800000;
-                  *(undefined2 *)(sourceOperandRewrite + 0x12) = (*(unsigned short *)((unsigned char *)&(tempDeclWord1Overlay) + 2));
+                  *(undefined2 *)(sourceOperandRewrite + 0x12) = (*(unsigned short *)((unsigned char *)&(fr.tempDeclWord1OverlaySlot) + 2));
                   opWord0 = *(uint *)(opChunk + 0xc);
                 }
                 loopIndex2 = loopIndex2 + 1;
@@ -11905,44 +11909,44 @@ int _LinearizeFixOutputReads(stream)
         }
         for (opChunk = *opList; opChunk != 0; opChunk = *(int *)(opChunk + 8)) {
           if ((*(uint *)(opChunk + 0xc) >> 0x12 & 0xff) == 0x4d) {
-            tempSizeMinusOne = tempDeclWord0 >> 0x18 & 3;
-            movDest0 = tempSizeMinusOne << 10 | 0x6c;
-            movSrc1A = 0;
-            movSrc1B = 0;
-            movSrc2A = 0;
-            movSrc2B = 0;
-            movAuxA = 0;
-            movAuxB = 0;
-            movLine = *(undefined4 *)(opChunk + 0x3c);
-            movHeader = 0x20000000;
-            movWord13 = 0;
+            tempSizeMinusOne = fr.tempDeclWord0Slot >> 0x18 & 3;
+            fr.movDest0Slot = tempSizeMinusOne << 10 | 0x6c;
+            fr.movSrc1ASlot = 0;
+            fr.movSrc1BSlot = 0;
+            fr.movSrc2ASlot = 0;
+            fr.movSrc2BSlot = 0;
+            fr.movAuxASlot = 0;
+            fr.movAuxBSlot = 0;
+            fr.movLineSlot = *(undefined4 *)(opChunk + 0x3c);
+            fr.movHeaderSlot = 0x20000000;
+            fr.movWord13Slot = 0;
             if (tempSizeMinusOne == 1) {
 loopSetMovDest0:
-              movDest0 = movDest0 | 0x4000;
+              fr.movDest0Slot = fr.movDest0Slot | 0x4000;
 loopSetMovDest02:
-              movDest0 = movDest0 | 0x2000;
+              fr.movDest0Slot = fr.movDest0Slot | 0x2000;
             }
             else {
               if (1 < tempSizeMinusOne) {
                 if (tempSizeMinusOne != 2) {
                   if (tempSizeMinusOne != 3) goto setTempSizeMinusOne;
-                  movDest0 = 0x10c6c;
+                  fr.movDest0Slot = 0x10c6c;
                 }
-                movDest0 = movDest0 | 0x8000;
+                fr.movDest0Slot = fr.movDest0Slot | 0x8000;
                 goto loopSetMovDest0;
               }
               if (tempSizeMinusOne == 0) goto loopSetMovDest02;
             }
 setTempSizeMinusOne:
-            tempSizeMinusOne = tempDeclWord0 >> 0x18 & 3;
-            movFlags = (tempDeclWord0 >> 0x1d & 3) << 0x12 |
-                       tempSizeMinusOne << 0x1a | (tempDeclWord0 >> 0x1a & 7) << 0x17;
-            movDest0 = movDest0 | 0x60000;
-            movSrc0A = tempSizeMinusOne << 0xc | 0x8d8000;
-            movSrc0B = tempDeclWord1Overlay & 0xffff;
-            movDest1 = (uint)outputIndex;
+            tempSizeMinusOne = fr.tempDeclWord0Slot >> 0x18 & 3;
+            fr.movFlagsSlot = (fr.tempDeclWord0Slot >> 0x1d & 3) << 0x12 |
+                       tempSizeMinusOne << 0x1a | (fr.tempDeclWord0Slot >> 0x1a & 7) << 0x17;
+            fr.movDest0Slot = fr.movDest0Slot | 0x60000;
+            fr.movSrc0ASlot = tempSizeMinusOne << 0xc | 0x8d8000;
+            fr.movSrc0BSlot = fr.tempDeclWord1OverlaySlot & 0xffff;
+            fr.movDest1Slot = (uint)outputIndex;
             movChunk = _PPStreamInsertOperationAfterChunk
-                              (stream,&movHeader,0,0,*(undefined4 *)(opChunk + 4));
+                              (stream,&fr.movHeaderSlot,0,0,*(undefined4 *)(opChunk + 4));
             _PPStreamChangeBranchTargets
                       (stream,*(uint *)(opChunk + 0xc) & 0x3ffff,*(uint *)(movChunk + 0xc) & 0x3ffff);
           }

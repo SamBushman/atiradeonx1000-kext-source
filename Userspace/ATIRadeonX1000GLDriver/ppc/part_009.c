@@ -17,20 +17,26 @@ int extvsEmitSub(ctx, shader, instRecord)
   int src0Operand;
   int *symbolList;
   int instCount;
-  undefined4 operandAKind;
-  undefined4 operandAIndex;
-  undefined4 operandASelX;
-  undefined4 operandASelY;
-  undefined4 operandASelZ;
-  undefined4 operandASelW;
-  undefined1 operandAFlag;
-  undefined4 operandBKind;
-  undefined4 operandBIndex;
-  undefined4 operandBSelX;
-  undefined4 operandBSelY;
-  undefined4 operandBSelZ;
-  undefined4 operandBSelW;
-  undefined1 operandBFlag;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 operandAKindSlot;   /* -0x78 */
+    undefined4 operandAIndexSlot;   /* -0x74 */
+    undefined4 operandASelXSlot;   /* -0x70 */
+    undefined4 operandASelYSlot;   /* -0x6c */
+    undefined4 operandASelZSlot;   /* -0x68 */
+    undefined4 operandASelWSlot;   /* -0x64 */
+    undefined1 operandAFlagSlot;   /* -0x60 */
+    undefined1 pad_21 [3];
+    undefined4 operandBKindSlot;   /* -0x5c */
+    undefined4 operandBIndexSlot;   /* -0x58 */
+    undefined4 operandBSelXSlot;   /* -0x54 */
+    undefined4 operandBSelYSlot;   /* -0x50 */
+    undefined4 operandBSelZSlot;   /* -0x4c */
+    undefined4 operandBSelWSlot;   /* -0x48 */
+    undefined1 operandBFlagSlot;   /* -0x44 */
+    undefined1 tail_pad [67];
+  } fr __attribute__((aligned(16)));
   
   src0Operand = instRecord + 0x20;
   symbolList = shader + 7;
@@ -83,27 +89,27 @@ int extvsEmitSub(ctx, shader, instRecord)
     }
     instSlot = instCount * 0x10 + *(int *)(hwProgram + 0x1c);
     tempSlot = extvsAllocTempSlot(ctx,shader);
-    operandAKind = 3;
-    operandAFlag = 0;
-    operandASelW = 1;
-    operandASelX = 1;
-    operandASelY = 1;
-    operandASelZ = 1;
-    operandAIndex = tempSlot;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,3,0,0);
+    fr.operandAKindSlot = 3;
+    fr.operandAFlagSlot = 0;
+    fr.operandASelWSlot = 1;
+    fr.operandASelXSlot = 1;
+    fr.operandASelYSlot = 1;
+    fr.operandASelZSlot = 1;
+    fr.operandAIndexSlot = tempSlot;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,3,0,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src0Operand,instSlot + 4,0);
     swizzleWord = *(uint *)(instSlot + 4) & 0xfe001fff | 0x1248000;
     *(uint *)(instSlot + 0xc) = swizzleWord;
     *(uint *)(instSlot + 8) = swizzleWord;
     extvsEncodeSourceOperand(ctx,shader,instRecord + 4,instSlot + 0x10,3,0,0);
-    operandBKind = 3;
-    operandBFlag = 0;
-    operandBSelX = 0x87d5;
-    operandBSelY = 0x87d6;
-    operandBSelZ = 0x87d7;
-    operandBSelW = 0x87d8;
-    operandBIndex = tempSlot;
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 0x14,0);
+    fr.operandBKindSlot = 3;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelXSlot = 0x87d5;
+    fr.operandBSelYSlot = 0x87d6;
+    fr.operandBSelZSlot = 0x87d7;
+    fr.operandBSelWSlot = 0x87d8;
+    fr.operandBIndexSlot = tempSlot;
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 0x14,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src1Operand,instSlot + 0x18,0);
     swizzleWord = *(uint *)(instSlot + 0x18);
     emittedInstCount = 2;
@@ -141,21 +147,28 @@ int extvsEmitCrs(ctx, shader, instRecord)
   int instSlot;
   int hwProgram2;
   int iStack00000020;
-  undefined4 operandAKind;
-  int operandAIndex;
-  undefined4 operandASelX;
-  undefined4 operandASelY;
-  undefined4 operandASelZ;
-  undefined4 operandASelW;
-  undefined1 operandAFlag;
-  undefined4 operandBKind;
-  int operandBIndex;
-  undefined4 operandBSelX;
-  undefined4 operandBSelY;
-  undefined4 operandBSelZ;
-  undefined4 operandBSelW;
-  undefined1 operandBFlag;
-  undefined4 *operandBPtr;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 160; base -160): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 operandAKindSlot;   /* -0x98 */
+    int operandAIndexSlot;   /* -0x94 */
+    undefined4 operandASelXSlot;   /* -0x90 */
+    undefined4 operandASelYSlot;   /* -0x8c */
+    undefined4 operandASelZSlot;   /* -0x88 */
+    undefined4 operandASelWSlot;   /* -0x84 */
+    undefined1 operandAFlagSlot;   /* -0x80 */
+    undefined1 pad_21 [3];
+    undefined4 operandBKindSlot;   /* -0x7c */
+    int operandBIndexSlot;   /* -0x78 */
+    undefined4 operandBSelXSlot;   /* -0x74 */
+    undefined4 operandBSelYSlot;   /* -0x70 */
+    undefined4 operandBSelZSlot;   /* -0x6c */
+    undefined4 operandBSelWSlot;   /* -0x68 */
+    undefined1 operandBFlagSlot;   /* -0x64 */
+    undefined1 pad_3d [11];
+    undefined4 *operandBPtrSlot;   /* -0x58 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
   src0Operand = instRecord + 0x20;
   symbolList = shader + 7;
@@ -180,14 +193,14 @@ int extvsEmitCrs(ctx, shader, instRecord)
     }
     hwProgramOrInstSlot = instCount * 0x10 + *(int *)(hwProgramOrInstSlot + 0x1c);
     tempSlot = extvsAllocTempSlot(ctx,shader);
-    operandAKind = 3;
-    operandAFlag = 0;
-    operandASelW = 1;
-    operandASelX = 1;
-    operandASelY = 1;
-    operandASelZ = 1;
-    operandAIndex = tempSlot;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,hwProgramOrInstSlot,2,0,0);
+    fr.operandAKindSlot = 3;
+    fr.operandAFlagSlot = 0;
+    fr.operandASelWSlot = 1;
+    fr.operandASelXSlot = 1;
+    fr.operandASelYSlot = 1;
+    fr.operandASelZSlot = 1;
+    fr.operandAIndexSlot = tempSlot;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,hwProgramOrInstSlot,2,0,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src0Operand,hwProgramOrInstSlot + 4,0);
     swizzleWord = *(uint *)(hwProgramOrInstSlot + 4);
     *(uint *)(hwProgramOrInstSlot + 4) =
@@ -222,14 +235,14 @@ int extvsEmitCrs(ctx, shader, instRecord)
          swizzleWord >> 2 & 0x2000000 |
          (swizzleWord & 0x70000) << 3 | (swizzleWord & 0xe000) << 3 | swizzleWord >> 6 & 0xe000 | swizzleWord & 0xe0001fff |
          0x1400000;
-    operandBKind = 3;
-    operandBSelX = 0x87d9;
-    operandBSelY = 0x87da;
-    operandBSelZ = 0x87db;
-    operandBSelW = 0x87dc;
-    operandBFlag = 0;
-    operandBIndex = tempSlot;
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,hwProgramOrInstSlot + 0x1c,0);
+    fr.operandBKindSlot = 3;
+    fr.operandBSelXSlot = 0x87d9;
+    fr.operandBSelYSlot = 0x87da;
+    fr.operandBSelZSlot = 0x87db;
+    fr.operandBSelWSlot = 0x87dc;
+    fr.operandBFlagSlot = 0;
+    fr.operandBIndexSlot = tempSlot;
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,hwProgramOrInstSlot + 0x1c,0);
     emittedInstCount = 2;
   }
   else {
@@ -250,41 +263,41 @@ int extvsEmitCrs(ctx, shader, instRecord)
     }
     instSlot = instCountValue * 0x10 + *(int *)(hwProgram2 + 0x1c);
     tempIndex = extvsAllocTempSlot(ctx,shader);
-    operandBPtr = &operandBKind;
+    fr.operandBPtrSlot = &fr.operandBKindSlot;
     hwProgram = **(int **)(*(int *)(((unsigned char *)0x0000118c) + ctx) * 4 + *shader);
     tempSlotRecord = tempIndex * 0x28 + *(int *)(hwProgram + 0x4c);
     savedSlotFlag = *(undefined1 *)(tempSlotRecord + 0x10);
     *(undefined1 *)(tempSlotRecord + 0x10) = 1;
     tempSlot = extvsAllocTempSlot(ctx,shader);
     *(undefined1 *)(tempIndex * 0x28 + *(int *)(hwProgram + 0x4c) + 0x10) = savedSlotFlag;
-    operandAFlag = 0;
-    operandAKind = 3;
-    operandASelX = 1;
-    operandASelY = 1;
-    operandASelZ = 1;
-    operandASelW = 1;
-    operandAIndex = tempIndex;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,3,0,0);
+    fr.operandAFlagSlot = 0;
+    fr.operandAKindSlot = 3;
+    fr.operandASelXSlot = 1;
+    fr.operandASelYSlot = 1;
+    fr.operandASelZSlot = 1;
+    fr.operandASelWSlot = 1;
+    fr.operandAIndexSlot = tempIndex;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,3,0,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src0Operand,instSlot + 4,0);
     swizzleWord = *(uint *)(instSlot + 4) & 0xfe001fff | 0x1248000;
     *(uint *)(instSlot + 0xc) = swizzleWord;
     *(uint *)(instSlot + 8) = swizzleWord;
-    operandAFlag = 0;
-    operandASelW = 1;
-    operandAKind = 3;
-    operandASelX = 1;
-    operandASelY = 1;
-    operandASelZ = 1;
-    operandAIndex = tempSlot;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot + 0x10,2,0,0);
-    operandBSelX = 0x87d7;
-    operandBSelY = 0x87d5;
-    operandBFlag = 0;
-    operandBSelZ = 0x87d6;
-    operandBSelW = 0x87dd;
-    operandBKind = 3;
-    operandBIndex = tempIndex;
-    extvsEncodeSourceSwizzle(shader,symbolList,operandBPtr,instSlot + 0x14,0);
+    fr.operandAFlagSlot = 0;
+    fr.operandASelWSlot = 1;
+    fr.operandAKindSlot = 3;
+    fr.operandASelXSlot = 1;
+    fr.operandASelYSlot = 1;
+    fr.operandASelZSlot = 1;
+    fr.operandAIndexSlot = tempSlot;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot + 0x10,2,0,0);
+    fr.operandBSelXSlot = 0x87d7;
+    fr.operandBSelYSlot = 0x87d5;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelZSlot = 0x87d6;
+    fr.operandBSelWSlot = 0x87dd;
+    fr.operandBKindSlot = 3;
+    fr.operandBIndexSlot = tempIndex;
+    extvsEncodeSourceSwizzle(shader,symbolList,fr.operandBPtrSlot,instSlot + 0x14,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src1Operand,instSlot + 0x18,0);
     swizzleWord = *(uint *)(instSlot + 0x18);
     swizzleWord = (swizzleWord & 0x2000000) << 2 |
@@ -295,14 +308,14 @@ int extvsEmitCrs(ctx, shader, instRecord)
     *(uint *)(instSlot + 0x1c) = swizzleWord;
     *(uint *)(instSlot + 0x18) = swizzleWord;
     extvsEncodeSourceOperand(ctx,shader,iStack00000020 + 4,instSlot + 0x20,4,0,0);
-    operandBSelX = 0x87d6;
-    operandBSelY = 0x87d7;
-    operandBFlag = 0;
-    operandBSelZ = 0x87d5;
-    operandBSelW = 0x87de;
-    operandBKind = 3;
-    operandBIndex = tempIndex;
-    extvsEncodeSourceSwizzle(shader,symbolList,operandBPtr,instSlot + 0x24,0);
+    fr.operandBSelXSlot = 0x87d6;
+    fr.operandBSelYSlot = 0x87d7;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelZSlot = 0x87d5;
+    fr.operandBSelWSlot = 0x87de;
+    fr.operandBKindSlot = 3;
+    fr.operandBIndexSlot = tempIndex;
+    extvsEncodeSourceSwizzle(shader,symbolList,fr.operandBPtrSlot,instSlot + 0x24,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src1Operand,instSlot + 0x28,0);
     swizzleWord = *(uint *)(instSlot + 0x28);
     *(uint *)(instSlot + 0x28) =
@@ -311,14 +324,14 @@ int extvsEmitCrs(ctx, shader, instRecord)
          swizzleWord >> 2 & 0x2000000 |
          (swizzleWord & 0x70000) << 3 | (swizzleWord & 0xe000) << 3 | swizzleWord >> 6 & 0xe000 | swizzleWord & 0xe0001fff |
          0x1400000;
-    operandBSelX = 0x87d9;
-    operandBSelY = 0x87da;
-    operandBKind = 3;
-    operandBSelZ = 0x87db;
-    operandBSelW = 0x87dc;
-    operandBFlag = 0;
-    operandBIndex = tempSlot;
-    extvsEncodeSourceSwizzle(shader,symbolList,operandBPtr,instSlot + 0x2c,0);
+    fr.operandBSelXSlot = 0x87d9;
+    fr.operandBSelYSlot = 0x87da;
+    fr.operandBKindSlot = 3;
+    fr.operandBSelZSlot = 0x87db;
+    fr.operandBSelWSlot = 0x87dc;
+    fr.operandBFlagSlot = 0;
+    fr.operandBIndexSlot = tempSlot;
+    extvsEncodeSourceSwizzle(shader,symbolList,fr.operandBPtrSlot,instSlot + 0x2c,0);
     emittedInstCount = 3;
   }
   return emittedInstCount;
@@ -999,20 +1012,26 @@ int extvsEmitDst(ctx, shader, instRecord)
   int src0Operand;
   int *symbolList;
   int instCount;
-  undefined4 operandAKind;
-  undefined4 operandAIndex;
-  undefined4 operandASelX;
-  undefined4 operandASelY;
-  undefined4 operandASelZ;
-  undefined4 operandASelW;
-  undefined1 operandAFlag;
-  undefined4 operandBKind;
-  undefined4 operandBIndex;
-  undefined4 operandBSelX;
-  undefined4 operandBSelY;
-  undefined4 operandBSelZ;
-  undefined4 operandBSelW;
-  undefined1 operandBFlag;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 operandAKindSlot;   /* -0x78 */
+    undefined4 operandAIndexSlot;   /* -0x74 */
+    undefined4 operandASelXSlot;   /* -0x70 */
+    undefined4 operandASelYSlot;   /* -0x6c */
+    undefined4 operandASelZSlot;   /* -0x68 */
+    undefined4 operandASelWSlot;   /* -0x64 */
+    undefined1 operandAFlagSlot;   /* -0x60 */
+    undefined1 pad_21 [3];
+    undefined4 operandBKindSlot;   /* -0x5c */
+    undefined4 operandBIndexSlot;   /* -0x58 */
+    undefined4 operandBSelXSlot;   /* -0x54 */
+    undefined4 operandBSelYSlot;   /* -0x50 */
+    undefined4 operandBSelZSlot;   /* -0x4c */
+    undefined4 operandBSelWSlot;   /* -0x48 */
+    undefined1 operandBFlagSlot;   /* -0x44 */
+    undefined1 tail_pad [67];
+  } fr __attribute__((aligned(16)));
   
   src0Operand = instRecord + 0x20;
   symbolList = shader + 7;
@@ -1059,27 +1078,27 @@ int extvsEmitDst(ctx, shader, instRecord)
     }
     instSlot = instCount * 0x10 + *(int *)(hwProgram + 0x1c);
     tempSlot = extvsAllocTempSlot(ctx,shader);
-    operandAKind = 3;
-    operandAFlag = 0;
-    operandASelW = 1;
-    operandASelX = 1;
-    operandASelY = 1;
-    operandASelZ = 1;
-    operandAIndex = tempSlot;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,3,0,0);
+    fr.operandAKindSlot = 3;
+    fr.operandAFlagSlot = 0;
+    fr.operandASelWSlot = 1;
+    fr.operandASelXSlot = 1;
+    fr.operandASelYSlot = 1;
+    fr.operandASelZSlot = 1;
+    fr.operandAIndexSlot = tempSlot;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,3,0,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src0Operand,instSlot + 4,0);
     swizzleWord = *(uint *)(instSlot + 4) & 0xfe001fff | 0x1248000;
     *(uint *)(instSlot + 0xc) = swizzleWord;
     *(uint *)(instSlot + 8) = swizzleWord;
     extvsEncodeSourceOperand(ctx,shader,instRecord + 4,instSlot + 0x10,5,0,0);
-    operandBKind = 3;
-    operandBFlag = 0;
-    operandBSelX = 0x87d5;
-    operandBSelY = 0x87d6;
-    operandBSelZ = 0x87d7;
-    operandBSelW = 0x87d8;
-    operandBIndex = tempSlot;
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 0x14,0);
+    fr.operandBKindSlot = 3;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelXSlot = 0x87d5;
+    fr.operandBSelYSlot = 0x87d6;
+    fr.operandBSelZSlot = 0x87d7;
+    fr.operandBSelWSlot = 0x87d8;
+    fr.operandBIndexSlot = tempSlot;
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 0x14,0);
     extvsEncodeSourceSwizzle(shader,symbolList,src1Operand,instSlot + 0x18,0);
     emittedInstCount = 2;
     *(undefined4 *)(instSlot + 0x1c) = *(undefined4 *)(instSlot + 0x18);
@@ -1213,36 +1232,43 @@ int extvsEmitFogOutput(ctx, shader, instRecord)
   int *symbolList;
   int glStateExt;
   int instCount;
-  undefined4 operandAKind;
-  uint operandAIndex;
-  undefined4 operandASelX;
-  undefined4 operandASelY;
-  undefined4 operandASelZ;
-  uint operandASelW;
-  undefined1 operandAFlag;
-  undefined4 operandBKind;
-  uint operandBIndex;
-  undefined4 operandBSelX;
-  undefined4 operandBSelY;
-  undefined4 operandBSelZ;
-  undefined4 operandBSelW;
-  undefined1 operandBFlag;
-  undefined4 operandCKind;
-  undefined4 operandCIndex;
-  undefined4 operandCSelX;
-  undefined4 operandCSelY;
-  undefined4 operandCSelZ;
-  undefined4 operandCSelW;
-  undefined1 operandCFlag;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 176; base -176): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    undefined4 operandAKindSlot;   /* -0xa8 */
+    uint operandAIndexSlot;   /* -0xa4 */
+    undefined4 operandASelXSlot;   /* -0xa0 */
+    undefined4 operandASelYSlot;   /* -0x9c */
+    undefined4 operandASelZSlot;   /* -0x98 */
+    uint operandASelWSlot;   /* -0x94 */
+    undefined1 operandAFlagSlot;   /* -0x90 */
+    undefined1 pad_21 [3];
+    undefined4 operandBKindSlot;   /* -0x8c */
+    uint operandBIndexSlot;   /* -0x88 */
+    undefined4 operandBSelXSlot;   /* -0x84 */
+    undefined4 operandBSelYSlot;   /* -0x80 */
+    undefined4 operandBSelZSlot;   /* -0x7c */
+    undefined4 operandBSelWSlot;   /* -0x78 */
+    undefined1 operandBFlagSlot;   /* -0x74 */
+    undefined1 pad_3d [3];
+    undefined4 operandCKindSlot;   /* -0x70 */
+    undefined4 operandCIndexSlot;   /* -0x6c */
+    undefined4 operandCSelXSlot;   /* -0x68 */
+    undefined4 operandCSelYSlot;   /* -0x64 */
+    undefined4 operandCSelZSlot;   /* -0x60 */
+    undefined4 operandCSelWSlot;   /* -0x5c */
+    undefined1 operandCFlagSlot;   /* -0x58 */
+    undefined1 tail_pad [71];
+  } fr __attribute__((aligned(16)));
   
   glStateExt = *(int *)(*(int *)(ctx + 4) + 0x10);
   hwProgram = **(int **)(*(int *)(((unsigned char *)0x0000118c) + ctx) * 4 + *shader);
   fogParamRegister = *(undefined4 *)(hwProgram + 0x60);
-  operandAIndex = extvsAllocTempSlot(ctx,shader);
-  *instRecord = (operandAIndex & 0x7f) << 0xd | *instRecord & 0xfff010ff | 0x100000;
+  fr.operandAIndexSlot = extvsAllocTempSlot(ctx,shader);
+  *instRecord = (fr.operandAIndexSlot & 0x7f) << 0xd | *instRecord & 0xfff010ff | 0x100000;
   fogMode = *(short *)(((unsigned char *)0x00002e04) + glStateExt);
-  operandBIndex = operandAIndex;
-  operandCIndex = fogParamRegister;
+  fr.operandBIndexSlot = fr.operandAIndexSlot;
+  fr.operandCIndexSlot = fogParamRegister;
   if (fogMode == 0x801) {
     hwProgramLocal = **(int **)(*(int *)(((unsigned char *)0x0000118c) + ctx) * 4 + *shader);
     instCount = *(int *)(hwProgramLocal + 0x18);
@@ -1259,43 +1285,43 @@ int extvsEmitFogOutput(ctx, shader, instRecord)
         *(int *)(hwProgramLocal + 0x20) = *(int *)(hwProgramLocal + 0x20) + 0x10;
       }
     }
-    operandASelY = 0;
-    operandASelZ = 0;
-    operandASelW = 0;
-    operandAFlag = 0;
-    operandAKind = 3;
+    fr.operandASelYSlot = 0;
+    fr.operandASelZSlot = 0;
+    fr.operandASelWSlot = 0;
+    fr.operandAFlagSlot = 0;
+    fr.operandAKindSlot = 3;
     instSlot = instCount * 0x10 + *(int *)(hwProgramLocal + 0x1c);
-    operandASelX = 1;
+    fr.operandASelXSlot = 1;
     symbolList = shader + 7;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,2,0,0);
-    operandBKind = 3;
-    operandBFlag = 0;
-    operandBSelW = 0x87d5;
-    operandBSelX = 0x87d5;
-    operandBSelY = 0x87d5;
-    operandBSelZ = 0x87d5;
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 4,0);
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 8,0);
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,2,0,0);
+    fr.operandBKindSlot = 3;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelWSlot = 0x87d5;
+    fr.operandBSelXSlot = 0x87d5;
+    fr.operandBSelYSlot = 0x87d5;
+    fr.operandBSelZSlot = 0x87d5;
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 4,0);
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 8,0);
     *(undefined4 *)(instSlot + 0xc) = *(undefined4 *)(instSlot + 8);
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot + 0x10,2,0,0);
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 0x14,0);
-    operandCFlag = 0;
-    operandCKind = 4;
-    operandCSelW = 0x87d7;
-    operandCSelX = 0x87d7;
-    operandCSelY = 0x87d7;
-    operandCSelZ = 0x87d7;
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandCKind,instSlot + 0x18,0);
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot + 0x10,2,0,0);
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 0x14,0);
+    fr.operandCFlagSlot = 0;
+    fr.operandCKindSlot = 4;
+    fr.operandCSelWSlot = 0x87d7;
+    fr.operandCSelXSlot = 0x87d7;
+    fr.operandCSelYSlot = 0x87d7;
+    fr.operandCSelZSlot = 0x87d7;
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandCKindSlot,instSlot + 0x18,0);
     *(undefined4 *)(instSlot + 0x1c) = *(undefined4 *)(instSlot + 0x18);
-    operandAKind = 1;
-    operandAIndex = 0x87bd;
-    operandASelX = 0;
-    operandASelY = 0;
-    operandASelZ = 0;
-    operandASelW = (uint)*(byte *)(hwProgram + 0x42);
-    operandAFlag = 0;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot + 0x20,3,1,0);
-    extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 0x24,0);
+    fr.operandAKindSlot = 1;
+    fr.operandAIndexSlot = 0x87bd;
+    fr.operandASelXSlot = 0;
+    fr.operandASelYSlot = 0;
+    fr.operandASelZSlot = 0;
+    fr.operandASelWSlot = (uint)*(byte *)(hwProgram + 0x42);
+    fr.operandAFlagSlot = 0;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot + 0x20,3,1,0);
+    extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 0x24,0);
     emittedInstCount = 3;
     *(undefined4 *)(instSlot + 0x2c) = *(undefined4 *)(instSlot + 0x24);
     *(undefined4 *)(instSlot + 0x28) = *(undefined4 *)(instSlot + 0x24);
@@ -1316,29 +1342,29 @@ int extvsEmitFogOutput(ctx, shader, instRecord)
         *(int *)(hwProgramLocal + 0x20) = *(int *)(hwProgramLocal + 0x20) + 0x10;
       }
     }
-    operandASelX = 0;
-    operandASelY = 0;
-    operandAKind = 1;
-    operandASelZ = 0;
-    operandAIndex = 0x87bd;
+    fr.operandASelXSlot = 0;
+    fr.operandASelYSlot = 0;
+    fr.operandAKindSlot = 1;
+    fr.operandASelZSlot = 0;
+    fr.operandAIndexSlot = 0x87bd;
     instSlot = instCount * 0x10 + *(int *)(hwProgramLocal + 0x1c);
-    operandASelW = (uint)*(byte *)(hwProgram + 0x42);
-    operandAFlag = 0;
-    extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,1,0,0);
-    operandBSelX = 0x87dd;
-    operandBSelW = 0x87dd;
-    operandBFlag = 0;
-    operandBSelY = 0x87de;
-    operandBKind = 3;
-    operandBSelZ = 0x87d5;
-    extvsEncodeSourceSwizzle(shader,shader + 7,&operandBKind,instSlot + 4,0);
-    operandCSelW = 0x87dd;
-    operandCFlag = 0;
-    operandCSelX = 0x87dd;
-    operandCSelY = 0x87d6;
-    operandCSelZ = 0x87d7;
-    operandCKind = 4;
-    extvsEncodeSourceSwizzle(shader,shader + 7,&operandCKind,instSlot + 8,0);
+    fr.operandASelWSlot = (uint)*(byte *)(hwProgram + 0x42);
+    fr.operandAFlagSlot = 0;
+    extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,1,0,0);
+    fr.operandBSelXSlot = 0x87dd;
+    fr.operandBSelWSlot = 0x87dd;
+    fr.operandBFlagSlot = 0;
+    fr.operandBSelYSlot = 0x87de;
+    fr.operandBKindSlot = 3;
+    fr.operandBSelZSlot = 0x87d5;
+    extvsEncodeSourceSwizzle(shader,shader + 7,&fr.operandBKindSlot,instSlot + 4,0);
+    fr.operandCSelWSlot = 0x87dd;
+    fr.operandCFlagSlot = 0;
+    fr.operandCSelXSlot = 0x87dd;
+    fr.operandCSelYSlot = 0x87d6;
+    fr.operandCSelZSlot = 0x87d7;
+    fr.operandCKindSlot = 4;
+    extvsEncodeSourceSwizzle(shader,shader + 7,&fr.operandCKindSlot,instSlot + 8,0);
     emittedInstCount = 1;
     *(undefined4 *)(instSlot + 0xc) = *(undefined4 *)(instSlot + 8);
   }
@@ -1360,39 +1386,39 @@ int extvsEmitFogOutput(ctx, shader, instRecord)
           *(int *)(hwProgramLocal + 0x20) = *(int *)(hwProgramLocal + 0x20) + 0x10;
         }
       }
-      operandASelY = 0;
-      operandASelZ = 0;
-      operandASelW = 0;
-      operandAFlag = 0;
-      operandAKind = 3;
+      fr.operandASelYSlot = 0;
+      fr.operandASelZSlot = 0;
+      fr.operandASelWSlot = 0;
+      fr.operandAFlagSlot = 0;
+      fr.operandAKindSlot = 3;
       instSlot = instCount * 0x10 + *(int *)(hwProgramLocal + 0x1c);
-      operandASelX = 1;
+      fr.operandASelXSlot = 1;
       symbolList = shader + 7;
-      extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot,2,0,0);
-      operandBKind = 3;
-      operandBFlag = 0;
-      operandBSelW = 0x87d5;
-      operandBSelX = 0x87d5;
-      operandBSelY = 0x87d5;
-      operandBSelZ = 0x87d5;
-      extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 4,0);
-      operandCFlag = 0;
-      operandCKind = 4;
-      operandCSelW = 0x87d7;
-      operandCSelX = 0x87d7;
-      operandCSelY = 0x87d7;
-      operandCSelZ = 0x87d7;
-      extvsEncodeSourceSwizzle(shader,symbolList,&operandCKind,instSlot + 8,0);
+      extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot,2,0,0);
+      fr.operandBKindSlot = 3;
+      fr.operandBFlagSlot = 0;
+      fr.operandBSelWSlot = 0x87d5;
+      fr.operandBSelXSlot = 0x87d5;
+      fr.operandBSelYSlot = 0x87d5;
+      fr.operandBSelZSlot = 0x87d5;
+      extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 4,0);
+      fr.operandCFlagSlot = 0;
+      fr.operandCKindSlot = 4;
+      fr.operandCSelWSlot = 0x87d7;
+      fr.operandCSelXSlot = 0x87d7;
+      fr.operandCSelYSlot = 0x87d7;
+      fr.operandCSelZSlot = 0x87d7;
+      extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandCKindSlot,instSlot + 8,0);
       *(undefined4 *)(instSlot + 0xc) = *(undefined4 *)(instSlot + 8);
-      operandAKind = 1;
-      operandAIndex = 0x87bd;
-      operandASelX = 0;
-      operandASelY = 0;
-      operandASelZ = 0;
-      operandASelW = (uint)*(byte *)(hwProgram + 0x42);
-      operandAFlag = 0;
-      extvsEncodeSourceOperand(ctx,shader,&operandAKind,instSlot + 0x10,3,1,0);
-      extvsEncodeSourceSwizzle(shader,symbolList,&operandBKind,instSlot + 0x14,0);
+      fr.operandAKindSlot = 1;
+      fr.operandAIndexSlot = 0x87bd;
+      fr.operandASelXSlot = 0;
+      fr.operandASelYSlot = 0;
+      fr.operandASelZSlot = 0;
+      fr.operandASelWSlot = (uint)*(byte *)(hwProgram + 0x42);
+      fr.operandAFlagSlot = 0;
+      extvsEncodeSourceOperand(ctx,shader,&fr.operandAKindSlot,instSlot + 0x10,3,1,0);
+      extvsEncodeSourceSwizzle(shader,symbolList,&fr.operandBKindSlot,instSlot + 0x14,0);
       emittedInstCount = 2;
       *(undefined4 *)(instSlot + 0x1c) = *(undefined4 *)(instSlot + 0x14);
       *(undefined4 *)(instSlot + 0x18) = *(undefined4 *)(instSlot + 0x14);

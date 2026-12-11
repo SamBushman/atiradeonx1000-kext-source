@@ -81,10 +81,15 @@ int Program__removeUnreachableBlocks(program)
   uint loopIndex;
   int block;
   int nextBlock;
-  undefined4 predVectorCopyCapacity;
-  undefined4 predVectorCopyCount;
-  undefined4 predVectorCopyData;
-  undefined4 predVectorCopyArena;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    undefined1 pad_0 [12];
+    undefined4 predVectorCopyCapacitySlot;   /* -0x44 */
+    undefined4 predVectorCopyCountSlot;   /* -0x40 */
+    undefined4 predVectorCopyDataSlot;   /* -0x3c */
+    undefined4 predVectorCopyArenaSlot;   /* -0x38 */
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(16)));
   
   entryBlock = *(int *)(program + 0x3a0);
   do {
@@ -101,16 +106,16 @@ int Program__removeUnreachableBlocks(program)
           predecessorBlock = *(int *)(blockPredecessorTotal + *(int *)(*(int *)(block + 0xd0) + 8));
           if (predecessorBlock != 0) {
             successorPredVector = *(undefined4 **)(predecessorBlock + 0xd4);
-            predVectorCopyArena = successorPredVector[3];
-            predVectorCopyCapacity = *successorPredVector;
-            predVectorCopyCount = successorPredVector[1];
-            predVectorCopyData = successorPredVector[2];
-            Vector__removeValue(&predVectorCopyCapacity,block);
+            fr.predVectorCopyArenaSlot = successorPredVector[3];
+            fr.predVectorCopyCapacitySlot = *successorPredVector;
+            fr.predVectorCopyCountSlot = successorPredVector[1];
+            fr.predVectorCopyDataSlot = successorPredVector[2];
+            Vector__removeValue(&fr.predVectorCopyCapacitySlot,block);
             predecessorCount = Block__predecessorCount(predecessorBlock);
             if (predecessorCount == 0) {
               removedAny = true;
             }
-            Arena__free(predVectorCopyArena,predVectorCopyData);
+            Arena__free(fr.predVectorCopyArenaSlot,fr.predVectorCopyDataSlot);
           }
           blockPredecessorTotal = blockPredecessorTotal + 4;
         }

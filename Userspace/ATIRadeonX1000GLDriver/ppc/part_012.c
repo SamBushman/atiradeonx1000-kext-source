@@ -3704,10 +3704,15 @@ int arbfpUpdateConstantsFp24(context, fpProgram, unusedArg3, unusedArg4)
   int entryOffset;
   int hwConstants;
   int paramEntry;
-  float paramX;
-  float paramY;
-  float paramZ;
-  float paramW;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  struct {
+    undefined1 pad_0 [8];
+    float paramXSlot;   /* -0x48 */
+    float paramYSlot;   /* -0x44 */
+    float paramZSlot;   /* -0x40 */
+    float paramWSlot;   /* -0x3c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   fpInfo = *(int *)(fpProgram + 0x74);
   hwConstants = *(int *)(*(int *)(((unsigned char *)0x00001130) + context) * 4 + *(int *)(fpProgram + 0x70));
@@ -3717,11 +3722,11 @@ int arbfpUpdateConstantsFp24(context, fpProgram, unusedArg3, unusedArg4)
     do {
       paramEntry = entryOffset + *(int *)(fpInfo + 0x80);
       if (*(int *)(paramEntry + 8) != 0x34) {
-        arbfpFetchParameterValue(context,paramEntry,&paramX,unusedArg4);
-        fp24X = ((uint (*)())floatToFp24)((double)paramX);
-        fp24Y = ((uint (*)())floatToFp24)((double)paramY);
-        fp24Z = ((uint (*)())floatToFp24)((double)paramZ);
-        fp24W = ((uint (*)())floatToFp24)((double)paramW);
+        arbfpFetchParameterValue(context,paramEntry,&fr.paramXSlot,unusedArg4);
+        fp24X = ((uint (*)())floatToFp24)((double)fr.paramXSlot);
+        fp24Y = ((uint (*)())floatToFp24)((double)fr.paramYSlot);
+        fp24Z = ((uint (*)())floatToFp24)((double)fr.paramZSlot);
+        fp24W = ((uint (*)())floatToFp24)((double)fr.paramWSlot);
         constRegOffset = *(int *)(paramEntry + 4) * 0x10;
         slotPtr = constRegOffset + hwConstants;
         if ((((fp24X == *(int *)(slotPtr + 0x8c)) && (fp24Y == *(int *)(slotPtr + 0x90))) &&

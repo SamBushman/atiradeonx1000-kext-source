@@ -2952,20 +2952,24 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   int insertionPoint;
   int copyCursor;
   int bodyOperation;
-  undefined4 opHeader;
-  undefined4 opFlags;
-  undefined4 opDest0;
-  undefined4 opDest1;
-  undefined4 opSrc0A;
-  undefined4 opSrc0B;
-  undefined4 opSrc1A;
-  undefined4 opSrc1B;
-  undefined4 opSrc2A;
-  undefined4 opSrc2B;
-  undefined4 opAuxA;
-  undefined4 opAuxB;
-  undefined4 opLine;
-  undefined4 opWord13;
+  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  struct {
+    undefined4 opHeaderSlot;   /* -0x80 */
+    undefined4 opFlagsSlot;   /* -0x7c */
+    undefined4 opDest0Slot;   /* -0x78 */
+    undefined4 opDest1Slot;   /* -0x74 */
+    undefined4 opSrc0ASlot;   /* -0x70 */
+    undefined4 opSrc0BSlot;   /* -0x6c */
+    undefined4 opSrc1ASlot;   /* -0x68 */
+    undefined4 opSrc1BSlot;   /* -0x64 */
+    undefined4 opSrc2ASlot;   /* -0x60 */
+    undefined4 opSrc2BSlot;   /* -0x5c */
+    undefined4 opAuxASlot;   /* -0x58 */
+    undefined4 opAuxBSlot;   /* -0x54 */
+    undefined4 opLineSlot;   /* -0x50 */
+    undefined4 opWord13Slot;   /* -0x4c */
+    undefined1 tail_pad [72];
+  } fr __attribute__((aligned(16)));
   
   insertionPoint = loopEnd;
   if (0 < iterationCount) {
@@ -2984,21 +2988,21 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
         _HashTableAdd(labelMap,(*(uint *)(bodyOperation + 0xc) & 0x3ffff) + 1,
                       (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       }
-      opFlags = 0;
-      opHeader = 0x1b80000;
-      opDest0 = 0;
-      opDest1 = 0;
-      opSrc0A = 0;
-      opSrc0B = 0;
-      opSrc1A = 0;
-      opSrc1B = 0;
-      opSrc2A = 0;
-      opSrc2B = 0;
-      opAuxA = 0;
-      opAuxB = 0;
-      opLine = 0;
-      opWord13 = 0;
-      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,&opHeader,0,0,insertionPoint);
+      fr.opFlagsSlot = 0;
+      fr.opHeaderSlot = 0x1b80000;
+      fr.opDest0Slot = 0;
+      fr.opDest1Slot = 0;
+      fr.opSrc0ASlot = 0;
+      fr.opSrc0BSlot = 0;
+      fr.opSrc1ASlot = 0;
+      fr.opSrc1BSlot = 0;
+      fr.opSrc2ASlot = 0;
+      fr.opSrc2BSlot = 0;
+      fr.opAuxASlot = 0;
+      fr.opAuxBSlot = 0;
+      fr.opLineSlot = 0;
+      fr.opWord13Slot = 0;
+      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,&fr.opHeaderSlot,0,0,insertionPoint);
       _HashTableAdd(labelMap,(*(uint *)(loopEnd + 0xc) & 0x3ffff) + 1,
                     (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       if (isFirstInsert) {
