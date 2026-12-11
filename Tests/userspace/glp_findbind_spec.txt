@@ -27,13 +27,8 @@ type FTAB 0x40
 func BindingTable__FindAttribBindingLocationByName
   arg 0 ptr FTAB
   arg 1 ptr FBNAME
+type FUNAME 0x40
+  istr 0x00 color|tex0|mvp|m
 func BindingTable__FindClientUniformBindingLocationByName
   arg 0 ptr FTAB
-  arg 1 ptr FBNAME
-# control for the attribute lookup: a name that starts with _bka skips the backport block (`if str[0..3] != "_bka"`), the rebuilt then does exactly the stock lookup
-type FBKA 0x40
-  randfill 0x00 0x40 65536
-  istr 0x00 _bka2_m_0|_bka3_n_1|_bka4_q_2
-func BindingTable__FindAttribBindingLocationByName
-  arg 0 ptr FTAB
-  arg 1 ptr FBKA
+  arg 1 ptr FUNAME

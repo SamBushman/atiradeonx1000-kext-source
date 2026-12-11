@@ -1,0 +1,28 @@
+# glp_findbind_bka_spec.txt - control for glp_findbind_spec.txt: attribute names that start _bka skip the #15 block, so the rebuilt does exactly the stock lookup (fnfuzz uses the FIRST `func` of a name in a spec file, hence a separate file)
+type FBNAME 0x40
+  randfill 0x00 0x40 65536
+type FBIND 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 0 0
+  u32 0x04 0 0
+  ptr 0x08 FBNAME
+  u32 0x10 0 60
+  u32 0x2c 0 1
+type FBKT 0x40
+  randfill 0x00 0x40 65536
+  ptr 0x00 FBIND
+  ptr 0x04 FBIND
+  ptr 0x08 FBIND
+  ptr 0x0c FBIND
+type FTAB 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 1 4
+  ptr 0x10 FBKT
+  ptr 0x18 FBKT
+# control for the attribute lookup: a name that starts with _bka skips the backport block (`if str[0..3] != "_bka"`), the rebuilt then does exactly the stock lookup
+type FBKA 0x40
+  randfill 0x00 0x40 65536
+  istr 0x00 _bka2_m_0|_bka3_n_1|_bka4_q_2
+func BindingTable__FindAttribBindingLocationByName
+  arg 0 ptr FTAB
+  arg 1 ptr FBKA
