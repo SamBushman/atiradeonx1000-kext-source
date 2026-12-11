@@ -1,0 +1,12 @@
+yy_try_NUL_trans
+std::string::push_back
+std::string::_M_replace
+std::__default_alloc_template<true,0>::reallocate
+__cxxabiv1::__class_type_info::__do_dyncast
+__cxxabiv1::__si_class_type_info::__do_dyncast
+__cxxabiv1::__si_class_type_info::__do_upcast
+check_exception_spec
+__Unwind_ForcedUnwind
+std::_Rb_tree<std::string,std::pair<std::string const,std::string>
+std::_Rb_tree<TVector<TTypeLine>*,std::pair<TVector<TTypeLine>*const,TVector<TTypeLine>*>
+TCompiler::getNewCompilationAllocator

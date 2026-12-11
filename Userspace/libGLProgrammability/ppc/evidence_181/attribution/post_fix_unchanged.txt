@@ -1,0 +1,1 @@
+Post-fix check: the 352 differing (corpus,shader) rows of the pre-fix head image (310c336e) and of the post-PrintAttribute/PrintParam-fix head image (532f7cb2) are the identical list (diff of sorted lists empty) and every output file of all 8 runs is byte-identical (diff -rq ctl_head ctl_h11 = 0 for g_L1/L3 x newsh/141/403 and p_L1/L3).

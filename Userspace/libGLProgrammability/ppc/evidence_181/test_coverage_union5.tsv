@@ -1724,7 +1724,7 @@
 0x97c32a60	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	4	yes	
 0x97c32a64	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	180	yes	
 0x97c32b18	__ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc	112	yes	
-0x97c32b88	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	340	no	atomic / cache / barrier instruction
+0x97c32b88	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	340	yes	
 0x97c32cdc	std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____lower_bound	176	yes	
 0x97c32d8c	__ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_9TBehaviorESt10_Select1stIS8_ESt4lessIS4_ES2_IS8_EE13insert_uniqueESt17_Rb_tree_iteratorIS8_RS8_PS8_ERKS8_	568	yes	
 0x97c32fc4	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	112	yes	
@@ -1784,7 +1784,7 @@
 0x97c34c1c	TCompiler__getTableString	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c34c24	TCompiler__setOpimizationLevel	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c34c28	TCompiler__setDebugOptions	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c34c2c	TCompiler__getNewCompilationAllocator	60	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34c2c	TCompiler__getNewCompilationAllocator	60	yes	
 0x97c34c68	TPPStreamCompiler__setOpimizationLevel	8	yes	
 0x97c34c70	TPPStreamCompiler__setDebugOptions	8	yes	
 0x97c34c78	TPPStreamCompiler__getPPStream	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
