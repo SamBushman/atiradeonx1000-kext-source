@@ -19,17 +19,17 @@ type FTAB 0x40
   u32 0x00 1 4
   ptr 0x10 FBKT
   ptr 0x18 FBKT
-# control for the uniform lookup: ONE hash bucket and one bound uniform per bucket slot, whose name is one of the names the lookup is asked for - a trial whose name IS found never reaches the
-# #15 block, the rebuilt then does exactly the stock lookup and must agree
-type FUN2 0x40
-  istr 0x00 color|tex0|mvp|m
+# control for the uniform lookup: ONE hash bucket (count 1), whose slot 0 holds a binding named "color" with the fields Binding__operator== compares (+0xc = sum of the name characters 543, +0x10 = length 5,
+# +8 = name); the lookup is asked for "color", so the first FindUniformBinding FINDS it and the #15 block is never reached - the rebuilt then does exactly the stock lookup and must agree
+type FUNC1 0x20
+  istr 0x00 color
 type FBIND1 0x40
   randfill 0x00 0x40 65536
   u32 0x00 0 0
   u32 0x04 0 0
-  ptr 0x08 FUN2
-  u32 0x10 0 6
-  u32 0x2c 0 1
+  ptr 0x08 FUNC1
+  u32 0x0c 543 543
+  u32 0x10 5 5
 type FBKT1 0x40
   randfill 0x00 0x40 65536
   ptr 0x00 FBIND1
@@ -40,8 +40,6 @@ type FTAB1 0x40
   randfill 0x00 0x40 65536
   u32 0x00 1 1
   ptr 0x18 FBKT1
-type FUNAME 0x40
-  istr 0x00 color|tex0|mvp|m
 func BindingTable__FindClientUniformBindingLocationByName
   arg 0 ptr FTAB1
-  arg 1 ptr FUNAME
+  arg 1 ptr FUNC1
