@@ -1,0 +1,46 @@
+# valid-range inputs for the 7 sweep rows (Dec 10 night), derived from the stock disassembly
+type BITOBJ 0x80
+  randfill 0x00 0x80 4096
+func ilAllocLowestFreeBit8
+  arg 0 ptr BITOBJ
+func RegKind__laneCount
+  arg 0 int 0 69
+func KhanPs__vslot62_lookupTableEntry
+  arg 1 int 0 4
+type DROWS 0x100
+  randfill 0x00 0x100 4096
+type DCTX 0x1700
+  randfill 0x00 0x1700 4096
+  ptr 0x18 DROWS
+func gld_dropStaleTextureShadow
+  arg 0 ptr DCTX
+  arg 1 int 0 7
+type RCTX 0x20000
+  randfill 0x00 0x20000 4096
+  u32 0x1286c 0x00100000 0x00f00000
+  u32 0x1287c 0x00100000 0x00f00000
+  u32 0x1288c 0x00100000 0x00f00000
+  u32 0x1289c 0x00100000 0x00f00000
+  u32 0x6450 1 7
+  u32 0x6454 1 7
+  u32 0x6458 1 7
+  u32 0x645c 1 7
+func recordRemapComponents
+  arg 0 ptr RCTX
+  arg 1 int 0 3
+func regBindingSet
+  arg 0 ptr RCTX
+  arg 1 int 0 1
+  arg 2 int 0 3
+  arg 3 int 0 15
+  arg 4 int 0 1
+type ASTATE 0x1500
+  randfill 0x00 0x1500 4096
+  set 0x13b4 0x00ff0000
+type ARBP 0x40
+  randfill 0x00 0x40 4096
+  u32 0x14 15 15
+  u32 0x18 0 7
+  ptr 0x00 ASTATE
+func arbParseLightNumber
+  arg 0 ptr ARBP
