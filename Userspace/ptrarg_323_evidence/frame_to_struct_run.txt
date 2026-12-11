@@ -1,0 +1,62 @@
+OK  gld IRInst__foldResultScaleIntoUsers: 27 members, base -256, tail 76
+OK  gld IRInst__replaceBodyKeepLinks: 3 members, base -80, tail 76
+OK  gld IRInst__replaceWithMovOfSource: 3 members, base -128, tail 64
+OK  gld Inst__collapseAddOfMulToMad: 16 members, base -208, tail 76
+OK  gld Inst__collapseAlgebraic_00158264: 12 members, base -176, tail 64
+OK  gld Inst__collapseAlgebraic_0015ceb0: 16 members, base -272, tail 76
+OK  gld Inst__collapseClampToSaturate: 7 members, base -144, tail 64
+OK  gld Inst__collapseMulOfAddWithUnitConstant: 19 members, base -208, tail 72
+OK  gld Inst__foldChainedDest_001494dc: 8 members, base -112, tail 76
+OK  gld Inst__foldOutputScaleIntoConstants: 7 members, base -176, tail 68
+OK  gld Inst__hoistScalarMulOutOfDot: 7 members, base -160, tail 68
+OK  gld Inst__insertMovForExtraSource_0015f44c: 16 members, base -208, tail 76
+OK  gld Inst__mergeAddAndMadSharedOperands: 10 members, base -144, tail 68
+OK  gld Inst__mergeMovAndMadByLanes: 10 members, base -192, tail 68
+OK  gld Inst__mergeMulWithSharedConstant_001541f0: 20 members, base -240, tail 76
+OK  gld Inst__mergeSplatSourceInsts_00151370: 22 members, base -208, tail 76
+OK  gld Inst__mergeSplatSourceInsts_00151a74: 15 members, base -208, tail 72
+OK  gld Inst__movAndShiftUseVector: 5 members, base -96, tail 68
+OK  gld Program__loadDefaultConstants: 8 members, base -80, tail 72
+OK  gld Program__removeUnreachableBlocks: 4 members, base -80, tail 68
+OK  gld R300MachineAssembler__assembleAluInstruction: 23 members, base -256, tail 72
+OK  gld R300VSchedModel__vslot27: 16 members, base -176, tail 68
+OK  gld _gldGetTextureLevelInfo: 10 members, base -96, tail 67
+OK  gld arbfpUpdateConstantsFp24: 4 members, base -80, tail 72
+OK  gld evaluateConstantComparison: 4 members, base -80, tail 72
+OK  gld extvsEmitCrs: 15 members, base -160, tail 68
+OK  gld extvsEmitDst: 14 members, base -128, tail 67
+OK  gld extvsEmitFogOutput: 21 members, base -176, tail 71
+OK  gld extvsEmitSub: 14 members, base -128, tail 67
+OK  gld gld_compileFragmentProgram: 39 members, base -528, tail 72
+OK  gld gld_updateScissorRect: 4 members, base -48, tail 72
+OK  gld scDumpPixelProgram: 2 members, base -64, tail 64
+OK  gleng _LFSParserParseConstantBinding: 10 members, base -352, tail 76
+OK  gleng _LFSParserParseRegisterInit: 7 members, base -320, tail 76
+OK  gleng _PPEmulatorProgramSetupHandlesFromPPStream: 6 members, base -64, tail 76
+OK  gleng _glMaterialfv_Exec: 6 members, base -64, tail 72
+OK  gleng _glMaterialiv_Exec: 6 members, base -64, tail 72
+OK  glprog TGenericLinker__AllocateTextureUnitsForVaryings: 16 members, base -224, tail 68
+OK  glprog TGenericLinker__FixOutputReads: 4 members, base -160, tail 64
+OK  glprog TParseContext__insertBuiltInArrayAtGlobalLevel: 10 members, base -128, tail 76
+OK  glprog TSymbolTableLevel__clone: 10 members, base -144, tail 72
+OK  glprog _AddConstantParam: 8 members, base -80, tail 68
+OK  glprog _AddTempRegister: 3 members, base -48, tail 68
+OK  glprog _InterpreterWriteFinalFragmentToBuffer: 5 members, base -64, tail 64
+OK  glprog _LinearizeFixOutputReads: 18 members, base -128, tail 72
+OK  glprog _PPCRuntimeCompilerSaveRegisterToMemory: 8 members, base -80, tail 64
+OK  glprog _PPParserParseOperation: 18 members, base -656, tail 68
+OK  glprog _PPParserParseParamBinding: 18 members, base -384, tail 76
+OK  glprog _StoreStr: 14 members, base -192, tail 68
+OK  glprog _UnrollConstantLoopSimple: 14 members, base -128, tail 72
+OK  glprog __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource: 9 members, base -112, tail 72
+OK  glprog _updateExtensionBehavior: 32 members, base -496, tail 76
+SKIP gld Inst__collapseAssociativeChain_00156d48: slot declared in a form not understood: /* issue #64 (auto): growable-vector header (capacity/count/data-pointer/arena) used with Vector__elementRefGrow - vecCapacity/vecCount/vecData/vecArena are its four words by their own hex offsets. Vector__elementRefGrow unconditionally reads all four on every call (even its "no grow needed" path reallocs+copies+frees), so they must be one contiguous buffer; left as four separate locals, an -O0 rebuild does not place them contiguously. Merged into one 0x10-byte buffer (part of the issue #64 live-differential sweep). */
+SKIP gld Inst__mergeAddWithSharedConstant_00152ea8: overlapping slots operandIndex19/oneOperandIndex
+SKIP gld Program__translateILStream: slot declared in a form not understood: uint ****scopeLevel;
+SKIP gld Scheduler__selectNextNode: stack0x/STACKARG use or name fr taken
+SKIP gleng _glePPParse: slots without a simple declaration: ['limitsWord0ThenAttribBindingWord0', 'limitsWord10ThenParamBindingWord2', 'limitsWord11ThenParamBindingWord3', 'limitsWord12', 'limitsWord13', 'limitsWord14', 'limitsWord1ThenAttribBindingWord1', 'limitsWord2', 'limitsWord3', 'limitsWord4ThenOutputBindingWord0', 'limitsWord5ThenOutputBindingWord1', 'limitsWord6', 'limitsWord7', 'limitsWord8ThenParamBindingWord0', 'limitsWord9ThenParamBindingWord1']
+SKIP glprog TParseContext__arrayErrorCheck: stack0x/STACKARG use or name fr taken
+SKIP glprog TParseContext__nonInitErrorCheck: slot declared in a form not understood: undefined **stackType;
+SKIP glprog __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable: slot declared in a form not understood: undefined **stackType;
+SKIP glprog yyparse: slot declared in a form not understood: unsigned char *typeAt840Structure;
+functions ok 52, skipped 9

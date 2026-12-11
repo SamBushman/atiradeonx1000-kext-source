@@ -1,0 +1,9 @@
+== glprog stock vs identical stock copy (control 1, 60 trials)
+fnfuzz: 15 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 7 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
+== glprog stock vs stock copy with one word of _AddTempRegister flipped (control 2: must flag)
+== control 2: stock vs copy with mulli r0,r4,0x38 -> 0x30 in _PPCRuntimeCompilerSaveRegisterToMemory (must flag), 200 trials
+DIFF _PPCRuntimeCompilerSaveRegisterToMemory  97bd93ec (-->v, 200 trials: 3 differ, 197 agree) trial 129 mode 0: stock st=0 r3=50007144 f1=0000000000000000 dg=b7efd8f6 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=b7efd8f6 | args 50007144 8 500118a4 0 6 | dargs 3fd2000000000000 3f42d77318fc5048
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
+== control 1: identical copy, same row, 200 trials

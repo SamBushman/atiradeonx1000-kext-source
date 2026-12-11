@@ -1,0 +1,37 @@
+functions: old 1932, new 1932, only in old 1, only in new 1, instruction sequence differs in 17
+  _PPParserParseParamBinding
+      stmw r13,0xffb4(r1)   ->   stmw r15,0xffbc(r1)
+  _PPParserParseSourceVar
+      addi r4,r4,0x28   ->   addi r4,r4,0xfed8
+  _PPParserParseOperation
+      stmw r18,0xffc8(r1)   ->   stmw r24,0xffe0(r1)
+  __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource
+      addi r23,r1,0x38   ->   li r3,__mh_dylib_header
+  __ZN13TIntermediate13makeAggregateEP11TIntermNodei
+      lwz r2,0x18c(r2)   ->   lwz r2,0x4c(r2)
+  __ZN13TParseContext31insertBuiltInArrayAtGlobalLevelEv
+      stmw r15,0xffbc(r1)   ->   stmw r16,0xffc0(r1)
+  __ZN17TSymbolTableLevel5cloneERSt3mapIP7TVectorI9TTypeLineES4_St4lessIS4_ESaISt4pairIKS4_S4_EEE
+      stmw r14,0xffb8(r1)   ->   stmw r21,0xffd4(r1)
+  _StoreStr
+      addi r25,r1,0x38   ->   addi r25,r1,0x40
+  _updateExtensionBehavior
+      stmw r19,0xffcc(r1)   ->   stmw r22,0xffd8(r1)
+  __ZN14TGenericLinker14FixOutputReadsEv
+      stmw r16,0xffc0(r1)   ->   stmw r18,0xffc8(r1)
+  __ZN14TGenericLinker31AllocateTextureUnitsForVaryingsEv
+      li r2,0x1   ->   li r3,0x80
+  _InterpreterWriteFinalFragmentToBuffer
+      stmw r25,0xffe4(r1)   ->   stmw r26,0xffe8(r1)
+  _PPCRuntimeCompilerSaveRegisterToMemory
+      stmw r26,0xffe8(r1)   ->   stmw r27,0xffec(r1)
+  _LinearizeFixOutputReads
+      stmw r20,0xffd0(r1)   ->   stmw r24,0xffe0(r1)
+  _AddTempRegister
+      stw r0,0x40(r1)   ->   stw r0,0x48(r1)
+  _AddConstantParam
+      or r26,r5,r5   ->   or r27,r5,r5
+  _UnrollConstantLoopSimple
+      addi r18,r1,0x38   ->   addi r18,r1,0x40
+  only in old: us_b323/sbs/libGLProgrammability.dylib
+  only in new: us_n323/sbs/libGLProgrammability.dylib

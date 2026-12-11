@@ -1,0 +1,13 @@
+functions: old 3558, new 3558, only in old 1, only in new 1, instruction sequence differs in 5
+  _PPEmulatorProgramSetupHandlesFromPPStream
+      stmw r20,0xffd0(r1)   ->   stmw r21,0xffd4(r1)
+  _glMaterialfv_Exec
+      addi r4,r1,0x70   ->   lfs f12,__mh_bundle_header(r31)
+  _glMaterialiv_Exec
+      addi r4,r1,0x70   ->   stw r0,0x80(r1)
+  _LFSParserParseRegisterInit
+      stmw r26,0xffe8(r1)   ->   stmw r29,0xfff4(r1)
+  _LFSParserParseConstantBinding
+      stmw r26,0xffe8(r1)   ->   stmw r28,0xfff0(r1)
+  only in old: gleng_b323/gleng_link/GLEngine_rebuilt
+  only in new: gleng_n323/gleng_link/GLEngine_rebuilt

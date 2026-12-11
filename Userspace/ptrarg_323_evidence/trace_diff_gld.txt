@@ -1,0 +1,210 @@
+== b323 _gldGetTextureLevelInfo
+  end states (stock,rebuilt): FAULT/FAULT 38, RET/RET 2
+  first REORDERED: fill A trial 3  same writes/reads per segment; order differs
+     stock status RET, 21 events | rebuilt status RET, 21 events
+== b323 gld_updateScissorRect
+gld_updateScissorRect (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 26 rebuilt 22 of ~70
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 extvsEmitSub
+extvsEmitSub (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 18 rebuilt 18 of ~232
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 extvsEmitCrs
+extvsEmitCrs (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 17 of ~245
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 extvsEmitDst
+extvsEmitDst (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 17 of ~135
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 extvsEmitFogOutput
+extvsEmitFogOutput (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 9 rebuilt 9 of ~266
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 arbfpUpdateConstantsFp24
+arbfpUpdateConstantsFp24 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 11 rebuilt 11 of ~86
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 gld_compileFragmentProgram
+gld_compileFragmentProgram (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 12 rebuilt 12 of ~46
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 scDumpPixelProgram
+  end states (stock,rebuilt): FAULT/FAULT 37, RET/RET 3
+  first REORDERED: fill A trial 2  same writes/reads per segment; order differs
+     stock status RET, 298 events | rebuilt status RET, 286 events
+== b323 Program__loadDefaultConstants
+Program__loadDefaultConstants (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 15 of ~105
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 IRInst__replaceBodyKeepLinks
+IRInst__replaceBodyKeepLinks (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 15 of ~50
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 IRInst__replaceWithMovOfSource
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 14  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 Program__removeUnreachableBlocks
+Program__removeUnreachableBlocks (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 8 rebuilt 10 of ~69
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__foldOutputScaleIntoConstants
+Inst__foldOutputScaleIntoConstants (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 10 rebuilt 11 of ~245
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__foldChainedDest_001494dc
+  end states (stock,rebuilt): FAULT/FAULT 39, RET/RET 1
+  first LAYOUT_DEP: fill A trial 20  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 Inst__collapseAddOfMulToMad
+Inst__collapseAddOfMulToMad (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 12 of ~355
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__collapseMulOfAddWithUnitConstant
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 27  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 Inst__mergeSplatSourceInsts_00151370
+Inst__mergeSplatSourceInsts_00151370 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 12 of ~335
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__mergeSplatSourceInsts_00151a74
+Inst__mergeSplatSourceInsts_00151a74 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 15 of ~474
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__mergeMulWithSharedConstant_001541f0
+Inst__mergeMulWithSharedConstant_001541f0 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 16 of ~533
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__collapseAlgebraic_00158264
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 16  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 Inst__mergeAddAndMadSharedOperands
+Inst__mergeAddAndMadSharedOperands (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 22 rebuilt 22 of ~613
+  end states (stock,rebuilt): FAULT/FAULT 37, RET/RET 3
+== b323 Inst__collapseAlgebraic_0015ceb0
+  end states (stock,rebuilt): FAULT/FAULT 36, RET/RET 3, TIMEOUT/TIMEOUT 1
+  first TIMEOUT: fill A trial 2  
+     stock status TIMEOUT, 5 events | rebuilt status TIMEOUT, 5 events
+== b323 Inst__collapseClampToSaturate
+Inst__collapseClampToSaturate (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 13 rebuilt 14 of ~193
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__insertMovForExtraSource_0015f44c
+Inst__insertMovForExtraSource_0015f44c (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 22 rebuilt 25 of ~644
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__hoistScalarMulOutOfDot
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 9  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 Inst__mergeMovAndMadByLanes
+Inst__mergeMovAndMadByLanes (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 21 rebuilt 12 of ~966
+  end states (stock,rebuilt): FAULT/FAULT 36, RET/RET 4
+== b323 IRInst__foldResultScaleIntoUsers
+IRInst__foldResultScaleIntoUsers (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 12 rebuilt 13 of ~610
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 Inst__movAndShiftUseVector
+Inst__movAndShiftUseVector (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 8 rebuilt 9 of ~302
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 R300VSchedModel__vslot27
+R300VSchedModel__vslot27 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 16 of ~314
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 R300MachineAssembler__assembleAluInstruction
+R300MachineAssembler__assembleAluInstruction (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 15 of ~2125
+  end states (stock,rebuilt): FAULT/FAULT 40
+== b323 evaluateConstantComparison
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 25  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 2 events | rebuilt status FAULT, 2 events
+== n323 _gldGetTextureLevelInfo
+  end states (stock,rebuilt): FAULT/FAULT 38, RET/RET 2
+  first REORDERED: fill A trial 3  same writes/reads per segment; order differs
+     stock status RET, 21 events | rebuilt status RET, 21 events
+== n323 gld_updateScissorRect
+gld_updateScissorRect (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 26 rebuilt 19 of ~70
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 extvsEmitSub
+extvsEmitSub (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 18 rebuilt 18 of ~232
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 extvsEmitCrs
+extvsEmitCrs (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 17 of ~245
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 extvsEmitDst
+extvsEmitDst (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 17 of ~135
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 extvsEmitFogOutput
+extvsEmitFogOutput (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 9 rebuilt 9 of ~266
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 arbfpUpdateConstantsFp24
+arbfpUpdateConstantsFp24 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 11 rebuilt 11 of ~86
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 gld_compileFragmentProgram
+gld_compileFragmentProgram (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 12 rebuilt 10 of ~46
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 scDumpPixelProgram
+  end states (stock,rebuilt): FAULT/FAULT 37, RET/RET 3
+  first REORDERED: fill A trial 2  same writes/reads per segment; order differs
+     stock status RET, 298 events | rebuilt status RET, 286 events
+== n323 Program__loadDefaultConstants
+Program__loadDefaultConstants (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 15 of ~105
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 IRInst__replaceBodyKeepLinks
+IRInst__replaceBodyKeepLinks (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 15 of ~50
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 IRInst__replaceWithMovOfSource
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 14  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 Program__removeUnreachableBlocks
+Program__removeUnreachableBlocks (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 8 rebuilt 10 of ~69
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__foldOutputScaleIntoConstants
+Inst__foldOutputScaleIntoConstants (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 10 rebuilt 10 of ~245
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__foldChainedDest_001494dc
+  end states (stock,rebuilt): FAULT/FAULT 39, RET/RET 1
+  first LAYOUT_DEP: fill A trial 20  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 Inst__collapseAddOfMulToMad
+Inst__collapseAddOfMulToMad (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 12 of ~355
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__collapseMulOfAddWithUnitConstant
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 27  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 Inst__mergeSplatSourceInsts_00151370
+Inst__mergeSplatSourceInsts_00151370 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 12 of ~335
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__mergeSplatSourceInsts_00151a74
+Inst__mergeSplatSourceInsts_00151a74 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 15 of ~474
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__mergeMulWithSharedConstant_001541f0
+Inst__mergeMulWithSharedConstant_001541f0 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 16 of ~533
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__collapseAlgebraic_00158264
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 16  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 Inst__mergeAddAndMadSharedOperands
+Inst__mergeAddAndMadSharedOperands (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 22 rebuilt 22 of ~613
+  end states (stock,rebuilt): FAULT/FAULT 37, RET/RET 3
+== n323 Inst__collapseAlgebraic_0015ceb0
+  end states (stock,rebuilt): FAULT/FAULT 36, RET/RET 3, TIMEOUT/TIMEOUT 1
+  first TIMEOUT: fill A trial 2  
+     stock status TIMEOUT, 5 events | rebuilt status TIMEOUT, 5 events
+== n323 Inst__collapseClampToSaturate
+Inst__collapseClampToSaturate (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 13 rebuilt 14 of ~193
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__insertMovForExtraSource_0015f44c
+Inst__insertMovForExtraSource_0015f44c (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 22 rebuilt 25 of ~644
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__hoistScalarMulOutOfDot
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 9  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 Inst__mergeMovAndMadByLanes
+Inst__mergeMovAndMadByLanes (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 21 rebuilt 12 of ~966
+  end states (stock,rebuilt): FAULT/FAULT 36, RET/RET 4
+== n323 IRInst__foldResultScaleIntoUsers
+IRInst__foldResultScaleIntoUsers (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 12 rebuilt 13 of ~610
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 Inst__movAndShiftUseVector
+Inst__movAndShiftUseVector (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 8 rebuilt 9 of ~302
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 R300VSchedModel__vslot27
+R300VSchedModel__vslot27 (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 14 rebuilt 16 of ~314
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 R300MachineAssembler__assembleAluInstruction
+R300MachineAssembler__assembleAluInstruction (rc v, pc -): 40 runs: IDENTICAL 40; function instructions covered: stock 16 rebuilt 17 of ~2125
+  end states (stock,rebuilt): FAULT/FAULT 40
+== n323 evaluateConstantComparison
+  end states (stock,rebuilt): FAULT/FAULT 40
+  first LAYOUT_DEP: fill A trial 25  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 2 events | rebuilt status FAULT, 2 events

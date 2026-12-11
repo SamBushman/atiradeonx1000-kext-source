@@ -1,0 +1,36 @@
+== b323 _glMaterialfv_Exec
+     stock status RET, 3 events | rebuilt status RET, 4 events
+  first TIMEOUT: fill A trial 43  
+     stock status TIMEOUT, 40006 events | rebuilt status TIMEOUT, 50002 events
+== b323 _glMaterialiv_Exec
+_glMaterialiv_Exec (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 49 rebuilt 36 of ~492
+  end states (stock,rebuilt): FAULT/FAULT 56, RET/RET 4
+== b323 _LFSParserParseRegisterInit
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+  first REORDERED: fill A trial 2  same writes/reads per segment; order differs
+     stock status FAULT, 9 events | rebuilt status FAULT, 9 events
+== b323 _LFSParserParseConstantBinding
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+  first REORDERED: fill A trial 1  same writes/reads per segment; order differs
+     stock status FAULT, 8 events | rebuilt status FAULT, 8 events
+== b323 _PPEmulatorProgramSetupHandlesFromPPStream
+_PPEmulatorProgramSetupHandlesFromPPStream (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 21 rebuilt 25 of ~211
+  end states (stock,rebuilt): FAULT/FAULT 60
+== n323 _glMaterialfv_Exec
+     stock status RET, 3 events | rebuilt status RET, 4 events
+  first TIMEOUT: fill A trial 43  
+     stock status TIMEOUT, 40006 events | rebuilt status TIMEOUT, 50002 events
+== n323 _glMaterialiv_Exec
+_glMaterialiv_Exec (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 49 rebuilt 34 of ~492
+  end states (stock,rebuilt): FAULT/FAULT 56, RET/RET 4
+== n323 _LFSParserParseRegisterInit
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+  first REORDERED: fill A trial 2  same writes/reads per segment; order differs
+     stock status FAULT, 9 events | rebuilt status FAULT, 9 events
+== n323 _LFSParserParseConstantBinding
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+  first REORDERED: fill A trial 1  same writes/reads per segment; order differs
+     stock status FAULT, 8 events | rebuilt status FAULT, 8 events
+== n323 _PPEmulatorProgramSetupHandlesFromPPStream
+_PPEmulatorProgramSetupHandlesFromPPStream (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 21 rebuilt 25 of ~211
+  end states (stock,rebuilt): FAULT/FAULT 60

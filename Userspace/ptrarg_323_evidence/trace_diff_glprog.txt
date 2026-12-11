@@ -1,0 +1,94 @@
+== b323 _AddAtom
+row _AddAtom not in /home/sam/g5logs/final_eval/dec10/E/fz/led_glprog_b323.tsv
+== b323 _PPParserParseParamBinding
+  first REORDERED: fill A trial 3  same writes/reads per segment; order differs
+     stock status FAULT, 7 events | rebuilt status FAULT, 7 events
+== b323 _PPParserParseOperation
+  first LAYOUT_DEP: fill A trial 38  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 22 rebuilt 16 of ~150
+  end states (stock,rebuilt): FAULT/FAULT 1, RET/RET 59
+== b323 _StoreStr
+_StoreStr (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 16 rebuilt 17 of ~112
+  end states (stock,rebuilt): FAULT/FAULT 60
+== b323 _updateExtensionBehavior
+  first LAYOUT_DEP: fill A trial 43  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 _InterpreterWriteFinalFragmentToBuffer
+  first LAYOUT_DEP: fill A trial 0  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 _PPCRuntimeCompilerSaveRegisterToMemory
+  first READ_SET: fill A trial 12  segment 0: only stock reads (1342230272, 4)
+     stock status RET, 3 events | rebuilt status RET, 2 events
+== b323 _LinearizeFixOutputReads
+_LinearizeFixOutputReads (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 14 rebuilt 16 of ~229
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+== b323 _AddTempRegister
+  first LAYOUT_DEP: fill A trial 4  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 _AddConstantParam
+  first LAYOUT_DEP: fill A trial 18  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 _UnrollConstantLoopSimple
+  first PTR_VALUE_DEP: fill A trial 24  segment 2: write (1543503896, 4): stock [0x100952e8~('IMG', 611048)] vs rebuilt [0x100ac310~('IMGR', '_instructionIndexHashFunction', 0)]
+     stock status FAULT, 23 events | rebuilt status FAULT, 25 events
+== b323 TParseContext__insertBuiltInArrayAtGlobalLevel
+TParseContext__insertBuiltInArrayAtGlobalLevel (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 8 rebuilt 8 of ~185
+  end states (stock,rebuilt): FAULT/FAULT 60
+== b323 TSymbolTableLevel__clone
+TSymbolTableLevel__clone (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 7 rebuilt 9 of ~88
+  end states (stock,rebuilt): FAULT/FAULT 60
+== b323 TGenericLinker__FixOutputReads
+  first LAYOUT_DEP: fill A trial 38  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== b323 TGenericLinker__AllocateTextureUnitsForVaryings
+  first LAYOUT_DEP: fill A trial 26  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 2 events | rebuilt status FAULT, 2 events
+== n323 _AddAtom
+row _AddAtom not in /home/sam/g5logs/final_eval/dec10/E/fz/led_glprog_n323.tsv
+== n323 _PPParserParseParamBinding
+  first REORDERED: fill A trial 3  same writes/reads per segment; order differs
+     stock status FAULT, 7 events | rebuilt status FAULT, 7 events
+== n323 _PPParserParseOperation
+  first LAYOUT_DEP: fill A trial 38  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 22 rebuilt 16 of ~150
+  end states (stock,rebuilt): FAULT/FAULT 1, RET/RET 59
+== n323 _StoreStr
+_StoreStr (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 16 rebuilt 17 of ~112
+  end states (stock,rebuilt): FAULT/FAULT 60
+== n323 _updateExtensionBehavior
+  first LAYOUT_DEP: fill A trial 43  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 _InterpreterWriteFinalFragmentToBuffer
+  first LAYOUT_DEP: fill A trial 0  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 _PPCRuntimeCompilerSaveRegisterToMemory
+  first READ_SET: fill A trial 12  segment 0: only stock reads (1342230272, 4)
+     stock status RET, 3 events | rebuilt status RET, 2 events
+== n323 _LinearizeFixOutputReads
+_LinearizeFixOutputReads (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 14 rebuilt 16 of ~229
+  end states (stock,rebuilt): FAULT/FAULT 59, RET/RET 1
+== n323 _AddTempRegister
+  first LAYOUT_DEP: fill A trial 4  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 _AddConstantParam
+  first LAYOUT_DEP: fill A trial 18  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 _UnrollConstantLoopSimple
+  first PTR_VALUE_DEP: fill A trial 24  segment 2: write (1543503896, 4): stock [0x100952e8~('IMG', 611048)] vs rebuilt [0x100ac310~('IMGR', '_instructionIndexHashFunction', 0)]
+     stock status FAULT, 23 events | rebuilt status FAULT, 25 events
+== n323 TParseContext__insertBuiltInArrayAtGlobalLevel
+TParseContext__insertBuiltInArrayAtGlobalLevel (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 8 rebuilt 9 of ~185
+  end states (stock,rebuilt): FAULT/FAULT 60
+== n323 TSymbolTableLevel__clone
+TSymbolTableLevel__clone (rc v, pc -): 60 runs: IDENTICAL 60; function instructions covered: stock 7 rebuilt 9 of ~88
+  end states (stock,rebuilt): FAULT/FAULT 60
+== n323 TGenericLinker__FixOutputReads
+  first LAYOUT_DEP: fill A trial 38  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 1 events | rebuilt status FAULT, 1 events
+== n323 TGenericLinker__AllocateTextureUnitsForVaryings
+  first LAYOUT_DEP: fill A trial 26  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+     stock status FAULT, 2 events | rebuilt status FAULT, 2 events

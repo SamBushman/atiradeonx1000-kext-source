@@ -1,0 +1,107 @@
+functions: old 4470, new 4470, only in old 1, only in new 1, instruction sequence differs in 53
+  _gldGetTextureLevelInfo
+      stmw r25,0xffe4(r1)   ->   stmw r26,0xffe8(r1)
+  arbProgramIrToText
+      addi r2,r2,0xdc   ->   addi r2,r2,0xf6cc
+  gld_updateScissorRect
+      addi r8,r1,0x40   ->   li r7,__mh_bundle_header
+  extvsEmitSub
+      stw r28,0x38(r1)   ->   stw r28,0x48(r1)
+  extvsEmitCrs
+      stw r26,0x38(r1)   ->   stw r26,0x48(r1)
+  extvsEmitDst
+      stw r28,0x38(r1)   ->   stw r28,0x48(r1)
+  extvsEmitFogOutput
+      stmw r20,0xffd0(r1)   ->   stmw r21,0xffd4(r1)
+  extvsPrepareHardwareProgram
+  arbfpUpdateConstantsFp24
+      addi r5,r1,0x38   ->   addi r5,r1,0x48
+  gld_compileFragmentProgram
+      or r16,r3,r3   ->   or r24,r3,r3
+  scDumpPixelProgram
+      addi r29,r1,0x38   ->   addi r29,r1,0x48
+  Program__loadDefaultConstants
+      addi r27,r3,0x8   ->   addi r28,r3,0x8
+  IRInst__replaceBodyKeepLinks
+      addi r23,r1,0x38   ->   addi r23,r1,0x48
+  IRInst__replaceWithMovOfSource
+      addi r22,r31,0x10   ->   addi r23,r31,0x10
+  KhanVs__vslot96_installHardwareTables
+      stw r11,0x10fc(r2)   ->   stw r11,0xfc(r2)
+  FudoVs__vslot96_installHardwareTables
+      stw r0,0x10e4(r2)   ->   stw r0,0xe4(r2)
+  KhanVs__ctor_12a578
+      stw r29,0x10f4(r9)   ->   stw r29,0xf4(r9)
+  KhanVs__ctor_12a6c0
+      stw r29,0x10f4(r9)   ->   stw r29,0xf4(r9)
+  FudoVs__ctor_12a808
+      stw r0,0x10e4(r2)   ->   stw r0,0xe4(r2)
+  FudoVs__ctor_12a8bc
+      stw r0,0x10e4(r2)   ->   stw r0,0xe4(r2)
+  Program__removeUnreachableBlocks
+      addi r3,r1,0x3c   ->   addi r3,r1,0x4c
+  Inst__foldOutputScaleIntoConstants
+      or r26,r4,r4   ->   or r27,r4,r4
+  Inst__foldChainedDest_001494dc
+      addi r4,r1,0x44   ->   addi r4,r1,0x54
+  Inst__collapseAddOfMulToMad
+      or r24,r5,r5   ->   or r25,r5,r5
+  Inst__collapseMulOfAddWithUnitConstant
+      addi r22,r26,0x98   ->   addi r23,r26,0x98
+  Inst__mergeSplatSourceInsts_00151370
+      stmw r13,0xffb4(r1)   ->   stmw r14,0xffb8(r1)
+  Inst__mergeSplatSourceInsts_00151a74
+      addi r24,r1,0x38   ->   bl IRInst__getOperandRecord
+  Inst__mergeMulWithSharedConstant_001541f0
+      addi r22,r30,0x120   ->   addi r23,r30,0x120
+  Inst__collapseAlgebraic_00158264
+      addi r22,r1,0x38   ->   cmpwi cr4,r30,0x12
+  Inst__mergeAddAndMadSharedOperands
+      stmw r13,0xffac(r1)   ->   stmw r14,0xffb0(r1)
+  Inst__collapseAlgebraic_0015ceb0
+      or r27,r4,r4   ->   or r28,r4,r4
+  Inst__collapseClampToSaturate
+      or r27,r3,r3   ->   or r28,r3,r3
+  Inst__insertMovForExtraSource_0015f44c
+      or r27,r5,r5   ->   or r30,r5,r5
+  Inst__hoistScalarMulOutOfDot
+      addi r25,r1,0x48   ->   lwz r29,0x8(r2)
+  Inst__mergeMovAndMadByLanes
+      addi r24,r1,0x40   ->   lwz r4,0x84(r30)
+  IRInst__foldResultScaleIntoUsers
+      addi r31,r1,0x40   ->   rlwinm r0,r0,0,26,31
+  Inst__movAndShiftUseVector
+      stmw r16,0xffc0(r1)   ->   stmw r17,0xffc4(r1)
+  R300VSchedModel__vslot27
+      stmw r15,0xffbc(r1)   ->   stmw r18,0xffc8(r1)
+  R300MachineAssembler__assembleAluInstruction
+      or r16,r4,r4   ->   or r19,r4,r4
+  R300VMachineAssembler__logStatistics
+      addi r4,r4,0x4   ->   addi r4,r4,0xf004
+  R300VMachineAssembler__vslot2_exceedsLimits
+      addi r4,r4,0x84   ->   addi r4,r4,0xf084
+  R300VMachineAssembler__vslot14_assembleInstruction
+  evaluateConstantComparison
+      stmw r28,0xfff0(r1)   ->   stmw r29,0xfff4(r1)
+  stub_getrealaddr
+      addi r29,r2,0x9c   ->   addi r29,r2,0xf09c
+  printf_LDBLStub_1a34d4
+      addi r3,r3,0xa8   ->   addi r3,r3,0xf0a8
+  printf_LDBLStub_1a3428
+      addi r3,r3,0xb4   ->   addi r3,r3,0xf0b4
+  printf_LDBLStub_1a337c
+      addi r3,r3,0xc0   ->   addi r3,r3,0xf0c0
+  printf_LDBLStub_1a32d0
+      addi r3,r3,0xc8   ->   addi r3,r3,0xf0c8
+  IRPseudo__getKindName
+      addi r3,r3,0xd0   ->   addi r3,r3,0xf0d0
+  EntryBlock__getKindName
+      addi r3,r3,0xd8   ->   addi r3,r3,0xf0d8
+  AnyBlock__getKindName
+      addi r3,r3,0xe0   ->   addi r3,r3,0xf0e0
+  ExitBlock__getKindName
+      addi r3,r3,0xe4   ->   addi r3,r3,0xf0e4
+  PostLoopFooter__getKindName
+      addi r3,r3,0xf8   ->   addi r3,r3,0xf0f8
+  only in old: gld_b323/gld_link/ATIRadeonX1000GLDriver_renamed
+  only in new: gld_n323/gld_link/ATIRadeonX1000GLDriver_renamed

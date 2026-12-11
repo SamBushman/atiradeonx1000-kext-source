@@ -1,0 +1,54 @@
+== glprog n323 plain
+fnfuzz: 15 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 7 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
+== gld n323 plain
+fnfuzz: 32 functions, 1920 trials (each: stock twice + rebuilt); 0 differ, 22 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
+== gleng n323 plain
+DIFF _glMaterialfv_Exec                       32a5c (-->v, 40 trials: 28 differ, 12 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=370ccff0 | rebuilt st=0 r3=00007574 f1=0000000000000000 dg=370ccff0 | args 0 50002d08 10 10000 0 | dargs 4005000000000000 3ff0000000000000 3fe0000000000000 3ff0000000000000 | c
+DIFF _glMaterialiv_Exec                       7666c (-->v, 40 trials: 32 differ, 8 agree) trial 0 mode 0: stock st=0 r3=5000db44 f1=0000000000000000 dg=cd4e5688 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=22da0d43 | args 5000db44 fffffff2 80 20000 0 | dargs c028900000000000 c01ee00000000000 3fe0000000000000 3fe00000000000
+DIFF _LFSParserParseRegisterInit              d06bc (-->i, 40 trials: 9 differ, 31 agree) trial 0 mode 0: stock st=0 r3=00000400 f1=0000000000000000 dg=0cdef15f | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=0cdef15f | args 400 0 fffffff3 800000 acd | dargs 4024a00000000000 c014200000000000 0000000000000000 bff0000000000000 
+DIFF _LFSParserParseConstantBinding           d0a68 (-->i, 40 trials: 1 differ, 39 agree) trial 39 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=eafe56f3 | rebuilt st=0 r3=00000008 f1=0000000000000000 dg=eafe56f3 | args 800000 0 230419e9 0 4a5e1605 | dargs 3ff0000000000000 3ff0000000000000 c0b21b0000000000 40c66a5b6db6d
+fnfuzz: 5 functions, 200 trials (each: stock twice + rebuilt); 4 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
+== glprog n323 runinit
+UNINF _StoreStr                                97bae874 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _updateExtensionBehavior                 97baed64 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _InterpreterWriteFinalFragmentToBuffer   97bd3068 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _AddTempRegister                         97c0b4d0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _AddConstantParam                        97c0b550 (-->v) every one of 60 trials ended in a signal in both images
+UNINF TParseContext__insertBuiltInArrayAtGlobalLevel 97b9be9c (-->v) every one of 60 trials ended in a signal in both images
+UNINF TSymbolTableLevel__clone                 97ba33f0 (-->v) every one of 60 trials ended in a signal in both images
+fnfuzz: 15 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 7 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
+== gld n323 runinit
+UNINF extvsEmitSub                             5bbc0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF extvsEmitCrs                             5bf60 (-->v) every one of 60 trials ended in a signal in both images
+UNINF extvsEmitDst                             5d9c0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF extvsEmitFogOutput                       5e0d0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF scDumpPixelProgram                       d4e8c (-->v) every one of 60 trials ended in a signal in both images
+UNINF Program__loadDefaultConstants            fb230 (-->v) every one of 60 trials ended in a signal in both images
+UNINF IRInst__replaceBodyKeepLinks             10ae20 (-->v) every one of 60 trials ended in a signal in both images
+UNINF IRInst__replaceWithMovOfSource           10d15c (-->v) every one of 60 trials ended in a signal in both images
+UNINF Program__removeUnreachableBlocks         12b520 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__collapseMulOfAddWithUnitConstant   14bdbc (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__mergeSplatSourceInsts_00151370     151370 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__mergeSplatSourceInsts_00151a74     151a74 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__mergeMulWithSharedConstant_001541f0 1541f0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__collapseAlgebraic_00158264         158264 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__collapseClampToSaturate            15e494 (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__insertMovForExtraSource_0015f44c   15f44c (-->v) every one of 60 trials ended in a signal in both images
+UNINF Inst__hoistScalarMulOutOfDot             163478 (-->v) every one of 60 trials ended in a signal in both images
+UNINF IRInst__foldResultScaleIntoUsers         184ef0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF R300VSchedModel__vslot27                 190990 (-->v) every one of 60 trials ended in a signal in both images
+UNINF R300MachineAssembler__assembleAluInstruction 1981ac (-->v) every one of 60 trials ended in a signal in both images
+UNINF evaluateConstantComparison               1a0fe4 (-->v) every one of 60 trials ended in a signal in both images
+fnfuzz: 32 functions, 1920 trials (each: stock twice + rebuilt); 0 differ, 21 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
+== gleng n323 runinit
+DIFF _glMaterialfv_Exec                       32a5c (-->v, 40 trials: 28 differ, 12 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=370ccff0 | rebuilt st=0 r3=00007574 f1=0000000000000000 dg=370ccff0 | args 0 50002d08 10 10000 0 | dargs 4005000000000000 3ff0000000000000 3fe0000000000000 3ff0000000000000 | c
+DIFF _glMaterialiv_Exec                       7666c (-->v, 40 trials: 32 differ, 8 agree) trial 0 mode 0: stock st=0 r3=5000db44 f1=0000000000000000 dg=cd4e5688 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=22da0d43 | args 5000db44 fffffff2 80 20000 0 | dargs c028900000000000 c01ee00000000000 3fe0000000000000 3fe00000000000
+DIFF _LFSParserParseRegisterInit              d06bc (-->i, 40 trials: 9 differ, 31 agree) trial 0 mode 0: stock st=0 r3=00000400 f1=0000000000000000 dg=0cdef15f | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=0cdef15f | args 400 0 fffffff3 800000 acd | dargs 4024a00000000000 c014200000000000 0000000000000000 bff0000000000000 
+DIFF _LFSParserParseConstantBinding           d0a68 (-->i, 40 trials: 1 differ, 39 agree) trial 39 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=eafe56f3 | rebuilt st=0 r3=00000008 f1=0000000000000000 dg=eafe56f3 | args 800000 0 230419e9 0 4a5e1605 | dargs 3ff0000000000000 3ff0000000000000 c0b21b0000000000 40c66a5b6db6d
+fnfuzz: 5 functions, 200 trials (each: stock twice + rebuilt); 4 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
