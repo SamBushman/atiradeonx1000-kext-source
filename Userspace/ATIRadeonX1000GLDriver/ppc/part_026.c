@@ -3658,9 +3658,8 @@ int Program__loadDefaultConstants(program, ilReader)
   uint programKindSet;
   int nextConstIndex;
   int constIndex;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int constScratch0Slot;   /* -0x48 */
     undefined4 intConstWord1Slot;   /* -0x44 */
     undefined4 intConstWord2Slot;   /* -0x40 */
@@ -3669,18 +3668,18 @@ int Program__loadDefaultConstants(program, ilReader)
     float defaultFloatYSlot;   /* -0x34 */
     float defaultFloatZSlot;   /* -0x30 */
     float defaultFloatWSlot;   /* -0x2c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   programKindSet = *(uint *)(program + 0x30) & 1 | *(uint *)(program + 0x30) >> 0xe & 1;
   boolConstCount = CompileInput__getBoolConstCount(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet);
   if (0 < boolConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,&fr.constScratch0Slot);
-      ILReader__appendBoolConst(ilReader,constIndex,(uint)(fr.constScratch0Slot != 0));
+      CompileInput__readBoolConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,1,((int *)((char *)&fr + 0)));
+      ILReader__appendBoolConst(ilReader,constIndex,(uint)((*((int *)((char *)&fr + 0))) != 0));
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,&fr.constScratch0Slot);
+      ((int (*)())Program__createConstantVReg)(program,0,constIndex,1,((int *)((char *)&fr + 0)));
       constIndex = nextConstIndex;
     } while (boolConstCount != nextConstIndex);
   }
@@ -3688,10 +3687,10 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < intConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&fr.constScratch0Slot);
-      ILReader__appendIntConst(ilReader,constIndex,fr.constScratch0Slot,fr.intConstWord1Slot,fr.intConstWord2Slot,fr.intConstWord3Slot);
+      CompileInput__readIntConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,((int *)((char *)&fr + 0)));
+      ILReader__appendIntConst(ilReader,constIndex,(*((int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),(*((unsigned int *)((char *)&fr + 8))),(*((unsigned int *)((char *)&fr + 12))));
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,&fr.constScratch0Slot);
+      ((int (*)())Program__createConstantVReg)(program,2,constIndex,4,((int *)((char *)&fr + 0)));
       constIndex = nextConstIndex;
     } while (intConstCount != nextConstIndex);
   }
@@ -3699,10 +3698,10 @@ int Program__loadDefaultConstants(program, ilReader)
   if (0 < floatConstCount) {
     constIndex = 0;
     do {
-      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,&fr.defaultFloatXSlot);
-      ILReader__appendFloatConst(ilReader,constIndex,(&fr.defaultFloatXSlot)[0],(&fr.defaultFloatXSlot)[1],(&fr.defaultFloatXSlot)[2],(&fr.defaultFloatXSlot)[3]);
+      CompileInput__readFloatConst(*(undefined4 *)(*(int *)(program + 8) + 0x398),programKindSet,constIndex,4,((float *)((char *)&fr + 16)));
+      ILReader__appendFloatConst(ilReader,constIndex,(((float *)((char *)&fr + 16)))[0],(((float *)((char *)&fr + 16)))[1],(((float *)((char *)&fr + 16)))[2],(((float *)((char *)&fr + 16)))[3]);
       nextConstIndex = constIndex + 1;
-      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,&fr.defaultFloatXSlot);
+      ((int (*)())Program__createConstantVReg)(program,1,constIndex,4,((float *)((char *)&fr + 16)));
       constIndex = nextConstIndex;
     } while (floatConstCount != nextConstIndex);
   }

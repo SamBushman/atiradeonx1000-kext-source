@@ -4207,7 +4207,7 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
   int parameterChunk;
   int identityMappedChunk;
   int resultChunk;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 64), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
     uint operandDescriptorSlot;   /* -0x40 */
     undefined4 operandDescriptorWord2Slot;   /* -0x3c */
@@ -4216,8 +4216,8 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
     int handleOffsetSlot;   /* -0x2c */
     undefined1 resultComponentStrideSlot [4];   /* -0x28 */
     int componentStrideSlot [2];   /* -0x24 */
-    undefined1 tail_pad [76];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
   
   tempCountThenRemaining = 0;
   if (*(int *)(*(int *)(ppStream + 4) + 8) != 0) {
@@ -4231,49 +4231,49 @@ void _PPEmulatorProgramSetupHandlesFromPPStream(emulatorProgram, glContext, ppSt
   loopIndex = 0;
   indexHandleBank = *(int *)(emulatorProgram + 0x80);
   for (; tempCountThenRemaining != 0; tempCountThenRemaining = tempCountThenRemaining + -1) {
-    fr.handleOffsetSlot = loopIndex * 0x10;
+    (*((int *)((char *)&fr + 20))) = loopIndex * 0x10;
     loopIndex = loopIndex + 1;
-    *(int *)(fr.handleOffsetSlot + indexHandleBank) = fr.handleOffsetSlot;
-    handleEntry = fr.handleOffsetSlot + indexHandleBank;
-    *(int *)(handleEntry + 4) = fr.handleOffsetSlot + 4;
-    *(int *)(handleEntry + 8) = fr.handleOffsetSlot + 8;
-    *(int *)(handleEntry + 0xc) = fr.handleOffsetSlot + 0xc;
+    *(int *)((*((int *)((char *)&fr + 20))) + indexHandleBank) = (*((int *)((char *)&fr + 20)));
+    handleEntry = (*((int *)((char *)&fr + 20))) + indexHandleBank;
+    *(int *)(handleEntry + 4) = (*((int *)((char *)&fr + 20))) + 4;
+    *(int *)(handleEntry + 8) = (*((int *)((char *)&fr + 20))) + 8;
+    *(int *)(handleEntry + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
   }
   resultHandleBank = *(int *)(emulatorProgram + 0x8c);
   for (resultChunk = **(int **)(ppStream + 0x1c); resultChunk != 0; resultChunk = *(int *)(resultChunk + 8)) {
-    _PPStreamChunkGetStream(&fr.operandDescriptorSlot,resultChunk,ppStream,fr.chunkEntryCountSlot,0);
-    ((void (*)())_gleVPGetResultOffset)(glContext,fr.operandDescriptorSlot,fr.operandDescriptorWord2Slot,&fr.handleOffsetSlot,fr.resultComponentStrideSlot);
-    *(int *)(resultHandleBank + (uint)*(ushort *)(resultChunk + 0x12) * 0x10) = fr.handleOffsetSlot;
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 4) = fr.handleOffsetSlot + 4;
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 8) = fr.handleOffsetSlot + 8;
-    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 0xc) = fr.handleOffsetSlot + 0xc;
+    _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),resultChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
+    ((void (*)())_gleVPGetResultOffset)(glContext,(*((unsigned int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),((int *)((char *)&fr + 20)),((unsigned char *)((char *)&fr + 24)));
+    *(int *)(resultHandleBank + (uint)*(ushort *)(resultChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
+    *(int *)((uint)*(ushort *)(resultChunk + 0x12) * 0x10 + resultHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
   }
   identityHandleBank = *(int *)(emulatorProgram + 0x98);
   for (identityMappedChunk = **(int **)(ppStream + 0x18); identityMappedChunk != 0; identityMappedChunk = *(int *)(identityMappedChunk + 8)) {
-    fr.handleOffsetSlot = (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10;
-    *(int *)(identityHandleBank + (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10) = fr.handleOffsetSlot;
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 4) = fr.handleOffsetSlot + 4;
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 8) = fr.handleOffsetSlot + 8;
-    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 0xc) = fr.handleOffsetSlot + 0xc;
+    (*((int *)((char *)&fr + 20))) = (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10;
+    *(int *)(identityHandleBank + (uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
+    *(int *)((uint)*(ushort *)(identityMappedChunk + 0x12) * 0x10 + identityHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
   }
   parameterHandleBank = *(int *)(emulatorProgram + 0xa4);
   for (parameterChunk = **(int **)(ppStream + 0x10); parameterChunk != 0; parameterChunk = *(int *)(parameterChunk + 8)) {
     operandKind = *(uint *)(parameterChunk + 0xc) >> 0x10 & 0x1f;
     if ((operandKind == 1) || (operandKind == 0x11)) {
-      _PPStreamChunkGetStream(&fr.operandDescriptorSlot,parameterChunk,ppStream,fr.chunkEntryCountSlot,0);
-      fr.handleOffsetSlot = (fr.operandDescriptorSlot & 0xffff) * 0x10;
-      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = fr.handleOffsetSlot;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = fr.handleOffsetSlot + 4;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = fr.handleOffsetSlot + 8;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = fr.handleOffsetSlot + 0xc;
+      _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),parameterChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
+      (*((int *)((char *)&fr + 20))) = ((*((unsigned int *)((char *)&fr + 0))) & 0xffff) * 0x10;
+      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = (*((int *)((char *)&fr + 20))) + 4;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = (*((int *)((char *)&fr + 20))) + 8;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + 0xc;
     }
     else {
-      _PPStreamChunkGetStream(&fr.operandDescriptorSlot,parameterChunk,ppStream,fr.chunkEntryCountSlot,0);
-      ((void (*)())_gleVPGetParameterPtr)(glContext,fr.operandDescriptorSlot,fr.operandDescriptorWord2Slot,&fr.handleOffsetSlot,fr.componentStrideSlot);
-      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = fr.handleOffsetSlot;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = fr.handleOffsetSlot + fr.componentStrideSlot[0];
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = fr.handleOffsetSlot + fr.componentStrideSlot[0] * 2;
-      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = fr.handleOffsetSlot + fr.componentStrideSlot[0] * 3;
+      _PPStreamChunkGetStream(((unsigned int *)((char *)&fr + 0)),parameterChunk,ppStream,((unsigned char *)((char *)&fr + 16)),0);
+      ((void (*)())_gleVPGetParameterPtr)(glContext,(*((unsigned int *)((char *)&fr + 0))),(*((unsigned int *)((char *)&fr + 4))),((int *)((char *)&fr + 20)),((int *)((char *)&fr + 28)));
+      *(int *)(parameterHandleBank + (uint)*(ushort *)(parameterChunk + 0x12) * 0x10) = (*((int *)((char *)&fr + 20)));
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 4) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0];
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 8) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0] * 2;
+      *(int *)((uint)*(ushort *)(parameterChunk + 0x12) * 0x10 + parameterHandleBank + 0xc) = (*((int *)((char *)&fr + 20))) + ((int *)((char *)&fr + 28))[0] * 3;
     }
   }
   return;

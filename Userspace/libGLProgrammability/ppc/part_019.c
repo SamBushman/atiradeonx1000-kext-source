@@ -2953,7 +2953,7 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   int insertionPoint;
   int copyCursor;
   int bodyOperation;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 128), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
     undefined4 opHeaderSlot;   /* -0x80 */
     undefined4 opFlagsSlot;   /* -0x7c */
@@ -2969,8 +2969,8 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
     undefined4 opAuxBSlot;   /* -0x54 */
     undefined4 opLineSlot;   /* -0x50 */
     undefined4 opWord13Slot;   /* -0x4c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   insertionPoint = loopEnd;
   if (0 < iterationCount) {
@@ -2989,21 +2989,21 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
         _HashTableAdd(labelMap,(*(uint *)(bodyOperation + 0xc) & 0x3ffff) + 1,
                       (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       }
-      fr.opFlagsSlot = 0;
-      fr.opHeaderSlot = 0x1b80000;
-      fr.opDest0Slot = 0;
-      fr.opDest1Slot = 0;
-      fr.opSrc0ASlot = 0;
-      fr.opSrc0BSlot = 0;
-      fr.opSrc1ASlot = 0;
-      fr.opSrc1BSlot = 0;
-      fr.opSrc2ASlot = 0;
-      fr.opSrc2BSlot = 0;
-      fr.opAuxASlot = 0;
-      fr.opAuxBSlot = 0;
-      fr.opLineSlot = 0;
-      fr.opWord13Slot = 0;
-      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,&fr.opHeaderSlot,0,0,insertionPoint);
+      (*((unsigned int *)((char *)&fr + 4))) = 0;
+      (*((unsigned int *)((char *)&fr + 0))) = 0x1b80000;
+      (*((unsigned int *)((char *)&fr + 8))) = 0;
+      (*((unsigned int *)((char *)&fr + 12))) = 0;
+      (*((unsigned int *)((char *)&fr + 16))) = 0;
+      (*((unsigned int *)((char *)&fr + 20))) = 0;
+      (*((unsigned int *)((char *)&fr + 24))) = 0;
+      (*((unsigned int *)((char *)&fr + 28))) = 0;
+      (*((unsigned int *)((char *)&fr + 32))) = 0;
+      (*((unsigned int *)((char *)&fr + 36))) = 0;
+      (*((unsigned int *)((char *)&fr + 40))) = 0;
+      (*((unsigned int *)((char *)&fr + 44))) = 0;
+      (*((unsigned int *)((char *)&fr + 48))) = 0;
+      (*((unsigned int *)((char *)&fr + 52))) = 0;
+      insertionPoint = _PPStreamInsertOperationAfterChunk(stream,((unsigned int *)((char *)&fr + 0)),0,0,insertionPoint);
       _HashTableAdd(labelMap,(*(uint *)(loopEnd + 0xc) & 0x3ffff) + 1,
                     (*(uint *)(insertionPoint + 0xc) & 0x3ffff) + 1);
       if (isFirstInsert) {

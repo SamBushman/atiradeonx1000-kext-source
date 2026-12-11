@@ -38,19 +38,18 @@ int scDumpPixelProgram(sinkContext, shaderState, optionsArg, sinkFn, argR7, argR
 {
   undefined4 sinkFnCopy;
   undefined4 staleArgR10;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 56), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     undefined4 sinkFnFieldSlot;   /* -0x38 */
     undefined4 sinkContextFieldSlot;   /* -0x34 */
     undefined1 tail_pad [64];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
 
   sinkFnCopy = sinkFn;
-  psnClearSinkRecord2(&fr.sinkFnFieldSlot);
-  fr.sinkFnFieldSlot = sinkFn;
-  fr.sinkContextFieldSlot = sinkContext;
-  ((int (*)())scDumpPixelProgramPsn)(&fr.sinkFnFieldSlot,shaderState,optionsArg,sinkFnCopy,argR7,argR8,0,staleArgR10);
+  psnClearSinkRecord2(((unsigned int *)((char *)&fr + 0)));
+  (*((unsigned int *)((char *)&fr + 0))) = sinkFn;
+  (*((unsigned int *)((char *)&fr + 4))) = sinkContext;
+  ((int (*)())scDumpPixelProgramPsn)(((unsigned int *)((char *)&fr + 0)),shaderState,optionsArg,sinkFnCopy,argR7,argR8,0,staleArgR10);
   return 0;
 }
 

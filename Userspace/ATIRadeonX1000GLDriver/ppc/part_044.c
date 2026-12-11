@@ -1943,9 +1943,8 @@ int Inst__mergeAddAndMadSharedOperands(node, pass)
   undefined4 freeMadIndex;
   uint madSrc2Abs;
   int *lanePtr;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 144; base -144): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 136), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int mergedDestSelectSlot;   /* -0x88 */
     undefined4 madDestSelectSlot;   /* -0x84 */
     undefined4 addDestSelectSlot;   /* -0x80 */
@@ -1958,7 +1957,7 @@ int Inst__mergeAddAndMadSharedOperands(node, pass)
     undefined1 pad_2c [12];
     undefined4 lastOperandRecord5Slot;   /* -0x58 */
     undefined1 tail_pad [68];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   
   if ((*(uint *)(node + 0x14) & 0x200) == 0) {
     return 0;
@@ -1996,14 +1995,14 @@ int Inst__mergeAddAndMadSharedOperands(node, pass)
     return 0;
   }
   operandRecord3 = IRInst__getOperandRecord(addInst,0);
-  fr.addDestSelectSlot = *(undefined4 *)(operandRecord3 + 0x10);
+  (*((unsigned int *)((char *)&fr + 8))) = *(undefined4 *)(operandRecord3 + 0x10);
   operandRecord = IRInst__getOperandRecord(madInst,0);
   laneScan = 0;
-  fr.madDestSelectSlot = *(undefined4 *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 4))) = *(undefined4 *)(operandRecord + 0x10);
   lanesLeft = 4;
   do {
-    if ((*(char *)((int)&fr.addDestSelectSlot + laneScan) != '\x01') &&
-       (*(char *)((int)&fr.madDestSelectSlot + laneScan) != '\x01')) {
+    if ((*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneScan) != '\x01') &&
+       (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneScan) != '\x01')) {
       return 0;
     }
     laneScan = laneScan + 1;
@@ -2098,11 +2097,11 @@ checkAddSrc2Resolved2:
     freeMadIndex = 1;
   }
 setLastOperandRecord5:
-  fr.lastOperandRecord5Slot = 0;
-  fr.lastOperandRecordSlot = 0;
-  fr.lastOperandSourceSlot = 0;
+  (*((unsigned int *)((char *)&fr + 48))) = 0;
+  (*((unsigned int *)((char *)&fr + 28))) = 0;
+  (*((int *)((char *)&fr + 32))) = 0;
   if ((*(uint *)(operandVReg5 + 0x14) & 0x200) != 0) {
-    IRInst__readLastOperand(operandVReg5,&fr.lastOperandRecordSlot);
+    IRInst__readLastOperand(operandVReg5,((unsigned int *)((char *)&fr + 28)));
   }
   depthAboveBase = *(int *)(addInst + 0x160) - *(int *)(pass + 0x478);
   if (depthAboveBase < 0) {
@@ -2110,19 +2109,19 @@ setLastOperandRecord5:
   }
   if (addInst == node) {
     operandRecord = IRInst__getOperandRecord(addInst,0);
-    fr.addDestSelectCopySlot = *(int *)(operandRecord + 0x10);
+    (*((int *)((char *)&fr + 12))) = *(int *)(operandRecord + 0x10);
     operandRecord = IRInst__getOperandRecord(addInst,1);
-    fr.addSrc1SelectSlot = *(undefined4 *)(operandRecord + 0x10);
+    (*((unsigned int *)((char *)&fr + 16))) = *(undefined4 *)(operandRecord + 0x10);
     operandRecord = IRInst__getOperandRecord(addInst,2);
-    fr.addSrc2SelectSlot = *(undefined4 *)(operandRecord + 0x10);
+    (*((unsigned int *)((char *)&fr + 20))) = *(undefined4 *)(operandRecord + 0x10);
     operandRecord = IRInst__getOperandRecord(madInst,freeMadIndex);
-    fr.madFreeSelectSlot = *(undefined4 *)(operandRecord + 0x10);
+    (*((unsigned int *)((char *)&fr + 24))) = *(undefined4 *)(operandRecord + 0x10);
     lanesLeft2 = 4;
-    fr.mergedDestSelectSlot = fr.addDestSelectCopySlot;
+    (*((int *)((char *)&fr + 0))) = (*((int *)((char *)&fr + 12)));
     laneIdx = 0;
     do {
-      if (*(char *)((int)&fr.madDestSelectSlot + laneIdx) != '\x01') {
-        *(char *)((int)&fr.mergedDestSelectSlot + laneIdx) = *(char *)((int)&fr.madDestSelectSlot + laneIdx);
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneIdx) != '\x01') {
+        *(char *)((int)& (*((int *)((char *)&fr + 0))) + laneIdx) = *(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneIdx);
       }
       laneIdx = laneIdx + 1;
       lanesLeft2 = lanesLeft2 + -1;
@@ -2136,7 +2135,7 @@ setLastOperandRecord5:
     mergedInst = (int *)IRInst__cloneInto(madInst,addInst,*(undefined4 *)(pass + 8),0);
     Block__insertInstAfter(*(undefined4 *)(prevNode + 0x158),prevNode,mergedInst);
     allocatedRegister = mergedInst[0x53];
-    mergedInst[0x27] = fr.mergedDestSelectSlot;
+    mergedInst[0x27] = (*((int *)((char *)&fr + 0)));
     operandRecord2 = IRInst__getOperandRecord(mergedInst,0);
     *(int *)(operandRecord2 + 8) = allocatedRegister;
     operandVReg2 = (int *)IRInst__getOperandSource(madInst,madIndexForAddSrc1);
@@ -2149,7 +2148,7 @@ setLastOperandRecord5:
       literalInst[0x21] = 1;
       literalInst[0x25] = literalInst[0x53];
       literalInst[0x26] = 0x36;
-      literalInst[0x27] = fr.mergedDestSelectSlot;
+      literalInst[0x27] = (*((int *)((char *)&fr + 0)));
       sourceDef = IRInst__getOperandSource(mergedInst,freeMadIndex);
       IRInst__setOperandSource(literalInst,1,sourceDef,0,*(undefined4 *)(pass + 8));
       if (*(int *)(pass + 0x478) < *(int *)(sourceDef + 0x160)) {
@@ -2160,8 +2159,8 @@ setLastOperandRecord5:
       }
       laneA = 0;
       do {
-        if (*(char *)((int)&fr.madDestSelectSlot + laneA) != '\x01') {
-          (**(code **)(*literalInst + 0x88))(literalInst,1,laneA,*(undefined1 *)((int)&fr.madFreeSelectSlot + laneA));
+        if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneA) != '\x01') {
+          (**(code **)(*literalInst + 0x88))(literalInst,1,laneA,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 24))) + laneA));
           (**(code **)(*mergedInst + 0x88))(mergedInst,freeMadIndex,laneA,laneA);
         }
         moreLanes = laneA != 3;
@@ -2171,7 +2170,7 @@ setLastOperandRecord5:
       laneB = 0;
       ((void (*)())IRInst__makeLiteralVec4Float)(literalInst,pass,2,1.0,1.0,1.0,1.0);
       do {
-        if (*(char *)((int)&fr.addDestSelectCopySlot + laneB) != '\x01') {
+        if (*(char *)((int)& (*((int *)((char *)&fr + 12))) + laneB) != '\x01') {
           (**(code **)(*literalInst + 0x88))(literalInst,1,laneB,4);
           (**(code **)(*literalInst + 0x88))(literalInst,2,laneB,laneB);
         }
@@ -2186,7 +2185,7 @@ setLastOperandRecord5:
       laneC = 0;
       lanePtr = operandVReg;
       do {
-        if (*(char *)((int)&fr.addDestSelectCopySlot + laneC) != '\x01') {
+        if (*(char *)((int)& (*((int *)((char *)&fr + 12))) + laneC) != '\x01') {
           srcCount = srcCount + 1;
           operandVReg[0x21] = srcCount;
           ((void (*)())IRInst__makeLiteralVec4Float)(operandVReg,pass,srcCount,1.0,1.0,1.0,1.0);
@@ -2206,28 +2205,28 @@ setLastOperandRecord5:
     }
     laneD = 0;
     do {
-      if (*(char *)((int)&fr.addDestSelectCopySlot + laneD) != '\x01') {
+      if (*(char *)((int)& (*((int *)((char *)&fr + 12))) + laneD) != '\x01') {
         isMixResult3 = (**(code **)(*operandVReg2 + 0x60))(operandVReg2);
         if (isMixResult3 == 0) {
           (**(code **)(*mergedInst + 0x88))
-                    (mergedInst,madIndexForAddSrc1,laneD,*(undefined1 *)((int)&fr.addSrc1SelectSlot + laneD));
+                    (mergedInst,madIndexForAddSrc1,laneD,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 16))) + laneD));
         }
         else {
           operandRecord2 = IRInst__getOperandRecord(operandVReg2,0);
           firstUnwrittenComponentResult = SelectWord__firstUnwrittenComponent(*(undefined4 *)(operandRecord2 + 0x10));
-          (**(code **)(*operandVReg2 + 0x88))(operandVReg2,1,firstUnwrittenComponentResult,*(undefined1 *)((int)&fr.addSrc1SelectSlot + laneD));
+          (**(code **)(*operandVReg2 + 0x88))(operandVReg2,1,firstUnwrittenComponentResult,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 16))) + laneD));
           (**(code **)(*mergedInst + 0x88))(mergedInst,madIndexForAddSrc1,laneD,firstUnwrittenComponentResult);
           *(undefined1 *)((int)operandVReg2 + firstUnwrittenComponentResult + 0x9c) = 0;
         }
         isMixResult4 = (**(code **)(*operandVReg3 + 0x60))(operandVReg3);
         if (isMixResult4 == 0) {
           (**(code **)(*mergedInst + 0x88))
-                    (mergedInst,madIndexForAddSrc2,laneD,*(undefined1 *)((int)&fr.addSrc2SelectSlot + laneD));
+                    (mergedInst,madIndexForAddSrc2,laneD,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 20))) + laneD));
         }
         else {
           operandRecord2 = IRInst__getOperandRecord(operandVReg3,0);
           firstUnwrittenComponentResult = SelectWord__firstUnwrittenComponent(*(undefined4 *)(operandRecord2 + 0x10));
-          (**(code **)(*operandVReg3 + 0x88))(operandVReg3,1,firstUnwrittenComponentResult,*(undefined1 *)((int)&fr.addSrc2SelectSlot + laneD));
+          (**(code **)(*operandVReg3 + 0x88))(operandVReg3,1,firstUnwrittenComponentResult,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 20))) + laneD));
           (**(code **)(*mergedInst + 0x88))(mergedInst,madIndexForAddSrc2,laneD,firstUnwrittenComponentResult);
           *(undefined1 *)((int)operandVReg3 + firstUnwrittenComponentResult + 0x9c) = 0;
         }
@@ -2248,13 +2247,13 @@ setLastOperandRecord5:
     else {
       operandVReg3[0x58] = *(int *)(pass + 0x478) + 1;
     }
-    if (fr.lastOperandSourceSlot != 0) {
-      IRInst__setLastOperandFromRecord(mergedInst,&fr.lastOperandRecordSlot,0,*(undefined4 *)(pass + 8));
-      if (*(int *)(pass + 0x478) < *(int *)(fr.lastOperandSourceSlot + 0x160)) {
-        *(int *)(fr.lastOperandSourceSlot + 0x160) = *(int *)(fr.lastOperandSourceSlot + 0x160) + 1;
+    if ((*((int *)((char *)&fr + 32))) != 0) {
+      IRInst__setLastOperandFromRecord(mergedInst,((unsigned int *)((char *)&fr + 28)),0,*(undefined4 *)(pass + 8));
+      if (*(int *)(pass + 0x478) < *(int *)((*((int *)((char *)&fr + 32))) + 0x160)) {
+        *(int *)((*((int *)((char *)&fr + 32))) + 0x160) = *(int *)((*((int *)((char *)&fr + 32))) + 0x160) + 1;
       }
       else {
-        *(int *)(fr.lastOperandSourceSlot + 0x160) = *(int *)(pass + 0x478) + 1;
+        *(int *)((*((int *)((char *)&fr + 32))) + 0x160) = *(int *)(pass + 0x478) + 1;
       }
     }
     mergedInst[0x58] = depthAboveBase + *(int *)(pass + 0x478);
@@ -2664,9 +2663,8 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
   int opcodeOrSourcesDifferResult;
   int laneIdx;
   int countdownB;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 272; base -272): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 264), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int partnerOperand1SelectSlot;   /* -0x108 */
     int mergedDestSelectASlot;   /* -0x104 */
     int combinedDestSelectSlot;   /* -0x100 */
@@ -2685,8 +2683,8 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
     int mergedWrittenLanesSlot;   /* -0x68 */
     int *combinedDestSelectPtrSlot;   /* -0x64 */
     undefined *constTablePtrSlot;   /* -0x60 */
-    undefined1 tail_pad [76];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
   
   if ((node[5] & 0x200U) == 0) {
     return 0;
@@ -2744,17 +2742,17 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
         }
       }
       operandRecord2 = IRInst__getOperandRecord(node,0);
-      fr.operandSelectSlot = *(int *)(operandRecord2 + 0x10);
+      (*((int *)((char *)&fr + 12))) = *(int *)(operandRecord2 + 0x10);
       operandRecord2 = IRInst__getOperandRecord(a0,0);
-      fr.combinedDestSelectSlot = *(int *)(operandRecord2 + 0x10);
+      (*((int *)((char *)&fr + 8))) = *(int *)(operandRecord2 + 0x10);
       if ((((!sourcesCrossMatch) && (a0[0x49] == node[0x49])) && (a0[0x48] == node[0x48])) &&
-         ((fr.operandSelectSlot != 0x1010100 && (*(int *)(operandRecord2 + 0x10) != 0x1010100)))) {
+         (((*((int *)((char *)&fr + 12))) != 0x1010100 && (*(int *)(operandRecord2 + 0x10) != 0x1010100)))) {
         newSource3 = 4;
-        fr.combinedDestSelectPtrSlot = &fr.combinedDestSelectSlot;
+        (*((int * *)((char *)&fr + 164))) = ((int *)((char *)&fr + 8));
         laneIdx = 0;
         do {
-          if ((*(char *)(laneIdx + (int)&fr.combinedDestSelectSlot) != '\x01') &&
-             (*(char *)((int)&fr.operandSelectSlot + laneIdx) != '\x01')) goto checkPartnerSwapped;
+          if ((*(char *)(laneIdx + (int)& (*((int *)((char *)&fr + 8)))) != '\x01') &&
+             (*(char *)((int)& (*((int *)((char *)&fr + 12))) + laneIdx) != '\x01')) goto checkPartnerSwapped;
           laneIdx = laneIdx + 1;
           newSource3 = newSource3 + -1;
         } while (newSource3 != 0);
@@ -2762,16 +2760,16 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
              ) && (((uint)a0[0x2e] >> 1 & 1) == ((uint)node[0x2e] >> 1 & 1))) &&
            (opcodeOrSourcesDifferResult = Inst__opcodeOrSourcesDiffer(partnerSource2,nodeSource2), opcodeOrSourcesDifferResult == 0)) {
           *(int *)(pass + 0x280) = *(int *)(pass + 0x280) + 1;
-          SelectWord__mergeWrittenLanes(&fr.mergedWrittenLanesSlot,fr.combinedDestSelectSlot,fr.operandSelectSlot);
-          fr.mergedDestSelectASlot = fr.mergedWrittenLanesSlot;
-          newConstInstA = (int *)((int (*)())IRInst__createWithConstantOperands)(2,fr.mergedWrittenLanesSlot,nodeSource2,pass,*(undefined4 *)(pass + 8),1.0);
+          SelectWord__mergeWrittenLanes(((int *)((char *)&fr + 160)),(*((int *)((char *)&fr + 8))),(*((int *)((char *)&fr + 12))));
+          (*((int *)((char *)&fr + 4))) = (*((int *)((char *)&fr + 160)));
+          newConstInstA = (int *)((int (*)())IRInst__createWithConstantOperands)(2,(*((int *)((char *)&fr + 160))),nodeSource2,pass,*(undefined4 *)(pass + 8),1.0);
           if (*(int *)(pass + 0x478) < partnerSource2[0x58]) {
             partnerSource2[0x58] = partnerSource2[0x58] + 1;
           }
           else {
             partnerSource2[0x58] = *(int *)(pass + 0x478) + 1;
           }
-          newConstInstB = (int *)((int (*)())IRInst__createWithConstantOperands)(2,fr.mergedDestSelectASlot,partnerSource2,pass,*(undefined4 *)(pass + 8),1.0
+          newConstInstB = (int *)((int (*)())IRInst__createWithConstantOperands)(2,(*((int *)((char *)&fr + 4))),partnerSource2,pass,*(undefined4 *)(pass + 8),1.0
                                        );
           operandRecord2 = IRInst__getOperandRecord(node,2);
           operandSelectB = *(undefined4 *)(operandRecord2 + 0x10);
@@ -2781,63 +2779,63 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
           operandSelectB = *(undefined4 *)(operandRecord2 + 0x10);
           operandRecord2 = IRInst__getOperandRecord(newConstInstB,1);
           *(undefined4 *)(operandRecord2 + 0x10) = operandSelectB;
-          fr.partnerOperand1CopySlot[partnerOperand1Copy_IDX] = 0;
-          fr.partnerOperand1CopySlot[partnerOperand1Copy1_IDX] = 0;
-          fr.partnerOperand1CopySlot[partnerOperand1CopyEnd_IDX] = 0;
-          fr.partnerOperand2CopySlot[0] = 0;
-          fr.partnerOperand2CopySlot[1] = 0;
-          fr.partnerOperand2CopySlot[partnerOperand2CopyEnd_IDX] = 0;
-          fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX] = 0;
-          fr.nodeOperand1CopySlot[nodeOperand1Copy1_IDX] = 0;
-          fr.nodeOperand1CopySlot[nodeOperand1CopyEnd_IDX] = 0;
-          fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX] = 0;
-          fr.nodeOperand2CopySlot[nodeOperand2Copy1_IDX] = 0;
-          fr.nodeOperand2CopySlot[nodeOperand2CopyEnd_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 104))[partnerOperand1Copy_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 104))[partnerOperand1Copy1_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 104))[partnerOperand1CopyEnd_IDX] = 0;
+          ((int *)((char *)&fr + 32))[0] = 0;
+          ((int *)((char *)&fr + 32))[1] = 0;
+          ((int *)((char *)&fr + 32))[partnerOperand2CopyEnd_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy1_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 80))[nodeOperand1CopyEnd_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy1_IDX] = 0;
+          ((unsigned int *)((char *)&fr + 56))[nodeOperand2CopyEnd_IDX] = 0;
           operandRecord = IRInst__getOperandRecord(a0,1);
-          IROperand__copyFrom(&fr.partnerOperand1CopySlot[partnerOperand1Copy_IDX],operandRecord);
+          IROperand__copyFrom(&((unsigned int *)((char *)&fr + 104))[partnerOperand1Copy_IDX],operandRecord);
           operandRecord = IRInst__getOperandRecord(a0,2);
-          IROperand__copyFrom(fr.partnerOperand2CopySlot,operandRecord);
+          IROperand__copyFrom(((int *)((char *)&fr + 32)),operandRecord);
           operandRecord = IRInst__getOperandRecord(node,1);
-          IROperand__copyFrom(&fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX],operandRecord);
+          IROperand__copyFrom(&((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX],operandRecord);
           operandRecord = IRInst__getOperandRecord(node,2);
-          IROperand__copyFrom(&fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX],operandRecord);
+          IROperand__copyFrom(&((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX],operandRecord);
           operandRecord2 = IRInst__getOperandRecord(node,1);
-          fr.nodeOperand1SelectSlot = *(int *)(operandRecord2 + 0x10);
+          (*((int *)((char *)&fr + 16))) = *(int *)(operandRecord2 + 0x10);
           operandRecord2 = IRInst__getOperandRecord(a0,1);
-          fr.partnerOperand1SelectSlot = *(int *)(operandRecord2 + 0x10);
-          fr.counterSaveSlot[0] = 0;
-          fr.counterSaveSlot[1] = 0;
-          fr.counterSaveSlot[2] = 0;
-          IRInst__saveCounters(node,fr.counterSaveSlot,0xffffffff);
-          fr.lastOperandBuf0Slot = 0;
-          fr.lastOperandSourceSaveSlot = 0;
-          fr.lastOperandBuf2Slot = 0;
+          (*((int *)((char *)&fr + 0))) = *(int *)(operandRecord2 + 0x10);
+          ((int *)((char *)&fr + 20))[0] = 0;
+          ((int *)((char *)&fr + 20))[1] = 0;
+          ((int *)((char *)&fr + 20))[2] = 0;
+          IRInst__saveCounters(node,((int *)((char *)&fr + 20)),0xffffffff);
+          (*((unsigned int *)((char *)&fr + 128))) = 0;
+          (*((int *)((char *)&fr + 132))) = 0;
+          (*((unsigned int *)((char *)&fr + 148))) = 0;
           if ((a0[5] & 0x200U) != 0) {
-            IRInst__readLastOperand(a0,&fr.lastOperandBuf0Slot);
+            IRInst__readLastOperand(a0,((unsigned int *)((char *)&fr + 128)));
           }
           afterInst2 = node[1];
           DList__unlink(node);
           IRInst__reinitAsTrinary(node,0x14,*(undefined4 *)(pass + 8));
           Block__insertInstAfter(*(undefined4 *)(afterInst2 + 0x158),afterInst2,node);
-          IRInst__restoreCounters(node,fr.counterSaveSlot);
+          IRInst__restoreCounters(node,((int *)((char *)&fr + 20)));
           partnerOutputScale = a0[0x49];
           node[0x48] = a0[0x48];
           node[0x49] = partnerOutputScale;
           operandRecord = IRInst__getOperandRecord(node,3);
-          IROperand__copyFrom(operandRecord,&fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX]);
+          IROperand__copyFrom(operandRecord,&((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX]);
           operandRecord = IRInst__getOperandRecord(node,1);
-          IROperand__copyFrom(operandRecord,&fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX]);
+          IROperand__copyFrom(operandRecord,&((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX]);
           operandRecord = IRInst__getOperandRecord(node,2);
-          IROperand__copyFrom(operandRecord,fr.partnerOperand2CopySlot);
+          IROperand__copyFrom(operandRecord,((int *)((char *)&fr + 32)));
           IRInst__setOperandSource(node,1,newConstInstA,0,*(undefined4 *)(pass + 8));
           IRInst__setOperandSource(node,2,newConstInstB,0,*(undefined4 *)(pass + 8));
           IROperand__setModifierBits(node + 0x29,1,0);
           node[0x26] = 0;
           loopIndexC = 0;
           node[0x25] = node[0x53];
-          node[0x27] = fr.mergedDestSelectASlot;
+          node[0x27] = (*((int *)((char *)&fr + 4)));
           do {
-            if (*(char *)((int)&fr.mergedDestSelectASlot + loopIndexC) == '\0') {
+            if (*(char *)((int)& (*((int *)((char *)&fr + 4))) + loopIndexC) == '\0') {
               (**(code **)(*node + 0x88))(node,1,loopIndexC,loopIndexC);
               (**(code **)(*node + 0x88))(node,2,loopIndexC,loopIndexC);
               operandRecord3 = IRInst__getOperandRecord(newConstInstB,1);
@@ -2846,12 +2844,12 @@ int Inst__collapseAlgebraic_0015ceb0(node, pass)
               if (laneSelectByteB == '\x04') {
                 if (*(char *)(loopIndexC + newSource3 + 0x10) == '\x04') goto setIsLast;
                 (**(code **)(*newConstInstB + 0x88))(newConstInstB,2,loopIndexC,loopIndexC);
-                selectWordPtr = &fr.nodeOperand1SelectSlot;
+                selectWordPtr = ((int *)((char *)&fr + 16));
                 setLaneFn = *(code **)(*node + 0x88);
               }
               else {
                 (**(code **)(*newConstInstA + 0x88))(newConstInstA,2,loopIndexC,loopIndexC);
-                selectWordPtr = &fr.partnerOperand1SelectSlot;
+                selectWordPtr = ((int *)((char *)&fr + 0));
                 setLaneFn = *(code **)(*node + 0x88);
               }
               (*setLaneFn)(node,3,loopIndexC,*(undefined1 *)(loopIndexC + (int)selectWordPtr));
@@ -2867,13 +2865,13 @@ setIsLast:
             if (isLast) {
               Block__insertInstBefore(node[0x56],node,newConstInstB);
               Block__insertInstBefore(node[0x56],node,newConstInstA);
-              if (fr.lastOperandSourceSaveSlot != 0) {
-                IRInst__setLastOperandFromRecord(node,&fr.lastOperandBuf0Slot,0,*(undefined4 *)(pass + 8));
-                if (*(int *)(pass + 0x478) < *(int *)(fr.lastOperandSourceSaveSlot + 0x160)) {
-                  *(int *)(fr.lastOperandSourceSaveSlot + 0x160) = *(int *)(fr.lastOperandSourceSaveSlot + 0x160) + 1;
+              if ((*((int *)((char *)&fr + 132))) != 0) {
+                IRInst__setLastOperandFromRecord(node,((unsigned int *)((char *)&fr + 128)),0,*(undefined4 *)(pass + 8));
+                if (*(int *)(pass + 0x478) < *(int *)((*((int *)((char *)&fr + 132))) + 0x160)) {
+                  *(int *)((*((int *)((char *)&fr + 132))) + 0x160) = *(int *)((*((int *)((char *)&fr + 132))) + 0x160) + 1;
                 }
                 else {
-                  *(int *)(fr.lastOperandSourceSaveSlot + 0x160) = *(int *)(pass + 0x478) + 1;
+                  *(int *)((*((int *)((char *)&fr + 132))) + 0x160) = *(int *)(pass + 0x478) + 1;
                 }
               }
               for (operandIndex2 = 1; newSource3 = (**(code **)(*a0 + 0x14))(a0), operandIndex2 <= newSource3;
@@ -2966,23 +2964,23 @@ setSourceDef5:
     operandIndex4 = 1;
   }
   operandRecord5 = IRInst__getOperandRecord(node,0);
-  fr.partnerOperand1SelectSlot = *(int *)(operandRecord5 + 0x10);
+  (*((int *)((char *)&fr + 0))) = *(int *)(operandRecord5 + 0x10);
   operandRecord5 = IRInst__getOperandRecord(a0,0);
-  fr.mergedDestSelectASlot = *(int *)(operandRecord5 + 0x10);
+  (*((int *)((char *)&fr + 4))) = *(int *)(operandRecord5 + 0x10);
   if ((a0[0x49] == node[0x49]) && (a0[0x48] == node[0x48])) {
     if (((inst[0x2e] & 1U) == (inst2[operandIndex3 * 6 + 0x28] & 1U)) &&
        (((uint)inst[0x2e] >> 1 & 1) == ((uint)inst2[operandIndex3 * 6 + 0x28] >> 1 & 1))) {
       loopIndex = 0;
       countdownB = 4;
       do {
-        if ((*(char *)((int)&fr.mergedDestSelectASlot + loopIndex) != '\x01') &&
-           (*(char *)((int)&fr.partnerOperand1SelectSlot + loopIndex) != '\x01')) {
+        if ((*(char *)((int)& (*((int *)((char *)&fr + 4))) + loopIndex) != '\x01') &&
+           (*(char *)((int)& (*((int *)((char *)&fr + 0))) + loopIndex) != '\x01')) {
           return 0;
         }
         loopIndex = loopIndex + 1;
         countdownB = countdownB + -1;
       } while (countdownB != 0);
-      if ((fr.partnerOperand1SelectSlot != 0x1010100) && (*(int *)(operandRecord5 + 0x10) != 0x1010100)) {
+      if (((*((int *)((char *)&fr + 0))) != 0x1010100) && (*(int *)(operandRecord5 + 0x10) != 0x1010100)) {
         *(int *)(pass + 0x280) = *(int *)(pass + 0x280) + 1;
         nodeUseCount = node[0x58] - *(int *)(pass + 0x478);
         trackUses = *(uint *)(pass + 0x30) >> 7 & 1;
@@ -2996,35 +2994,35 @@ setSourceDef5:
         savedNodeField48 = node[0x48];
         loopIndex = 0;
         savedNodeField49 = node[0x49];
-        fr.combinedDestSelectPtrSlot = &fr.combinedDestSelectSlot;
-        fr.combinedDestSelectSlot = fr.partnerOperand1SelectSlot;
+        (*((int * *)((char *)&fr + 164))) = ((int *)((char *)&fr + 8));
+        (*((int *)((char *)&fr + 8))) = (*((int *)((char *)&fr + 0)));
         do {
-          if (*(char *)((int)&fr.mergedDestSelectASlot + loopIndex) != '\x01') {
-            *(char *)(loopIndex + (int)&fr.combinedDestSelectSlot) = *(char *)((int)&fr.mergedDestSelectASlot + loopIndex);
+          if (*(char *)((int)& (*((int *)((char *)&fr + 4))) + loopIndex) != '\x01') {
+            *(char *)(loopIndex + (int)& (*((int *)((char *)&fr + 8)))) = *(char *)((int)& (*((int *)((char *)&fr + 4))) + loopIndex);
           }
           loopIndex = loopIndex + 1;
           countdownB = countdownB + -1;
         } while (countdownB != 0);
         operandRecord6 = IRInst__getOperandRecord(inst2,operandIndex4);
         loopIndex = 0;
-        fr.operandSelectSlot = *(int *)(operandRecord6 + 0x10);
+        (*((int *)((char *)&fr + 12))) = *(int *)(operandRecord6 + 0x10);
         countdownB = 4;
         do {
-          if (*(char *)(loopIndex + (int)fr.combinedDestSelectPtrSlot) == '\0') {
-            *(char *)((int)&fr.operandSelectSlot + loopIndex) = (char)loopIndex;
+          if (*(char *)(loopIndex + (int)(*((int * *)((char *)&fr + 164)))) == '\0') {
+            *(char *)((int)& (*((int *)((char *)&fr + 12))) + loopIndex) = (char)loopIndex;
           }
           loopIndex = loopIndex + 1;
           countdownB = countdownB + -1;
         } while (countdownB != 0);
         operandRecord4 = IRInst__getOperandRecord(inst2,operandIndex3);
-        fr.partnerOperand2CopySlot[0] = *(int *)(operandRecord4 + 0x10);
+        ((int *)((char *)&fr + 32))[0] = *(int *)(operandRecord4 + 0x10);
         operandRecord6 = IRInst__getOperandRecord(inst,1);
         loopIndex = 0;
-        fr.nodeOperand1SelectSlot = *(int *)(operandRecord6 + 0x10);
+        (*((int *)((char *)&fr + 16))) = *(int *)(operandRecord6 + 0x10);
         countdownB = 4;
         do {
-          if (*(char *)((int)fr.partnerOperand2CopySlot + loopIndex) == '\x04') {
-            *(undefined1 *)((int)fr.partnerOperand2CopySlot + loopIndex) = *(undefined1 *)((int)&fr.nodeOperand1SelectSlot + loopIndex);
+          if (*(char *)((int)((int *)((char *)&fr + 32)) + loopIndex) == '\x04') {
+            *(undefined1 *)((int)((int *)((char *)&fr + 32)) + loopIndex) = *(undefined1 *)((int)& (*((int *)((char *)&fr + 16))) + loopIndex);
           }
           loopIndex = loopIndex + 1;
           countdownB = countdownB + -1;
@@ -3037,7 +3035,7 @@ setSourceDef5:
         *(undefined4 *)(vslot73Result + 0x84) = 1;
         *(undefined4 *)(vslot73Result + 0x94) = *(undefined4 *)(vslot73Result + 0x14c);
         *(undefined4 *)(vslot73Result + 0x98) = 0x36;
-        *(int *)(vslot73Result + 0x9c) = fr.combinedDestSelectSlot;
+        *(int *)(vslot73Result + 0x9c) = (*((int *)((char *)&fr + 8)));
         IRInst__setOperandSource(vslot73Result,1,newSource,0,*(undefined4 *)(pass + 8));
         operandRecord7 = IRInst__getOperandRecord(inst2,operandIndex4);
         operandSelectB = *(undefined4 *)(operandRecord7 + 0x10);
@@ -3070,16 +3068,16 @@ setSourceDef5:
           IRInst__foldConstantSourcesIntoClone(sourceDef,vslot73Result,*(undefined4 *)(pass + 8));
         }
         newSource2 = 0;
-        fr.constTablePtrSlot = &constPoolAnchor_001acec0;
-        fr.counterSaveSlot[0] = 0x4040404;
+        (*((undefined * *)((char *)&fr + 168))) = &constPoolAnchor_001acec0;
+        ((int *)((char *)&fr + 20))[0] = 0x4040404;
         if (((a0[5] & 0x200U) != 0) && (newSource2 = IRInst__getOperandSource(a0,a0[0x21]), newSource2 != 0)) {
           operandRecord8 = IRInst__getOperandRecord(node,node[0x21]);
           loopIndexB = 0;
-          fr.counterSaveSlot[0] = *(int *)(operandRecord8 + 0x10);
+          ((int *)((char *)&fr + 20))[0] = *(int *)(operandRecord8 + 0x10);
           countdown = 4;
           do {
-            if (*(char *)(loopIndexB + (int)fr.combinedDestSelectPtrSlot) == '\0') {
-              *(undefined1 *)((int)fr.counterSaveSlot + loopIndexB) = 4;
+            if (*(char *)(loopIndexB + (int)(*((int * *)((char *)&fr + 164)))) == '\0') {
+              *(undefined1 *)((int)((int *)((char *)&fr + 20)) + loopIndexB) = 4;
             }
             loopIndexB = loopIndexB + 1;
             countdown = countdown + -1;
@@ -3097,16 +3095,16 @@ setSourceDef5:
             operandIndex = operandIndex + 1;
           } while (operandIndex <= node[0x21]);
         }
-        fr.nodeOperand1CopySlot[nodeOperand1CopyEnd_IDX] = 0;
-        fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX] = 0;
-        fr.nodeOperand2CopySlot[nodeOperand2Copy1_IDX] = 0;
-        fr.nodeOperand2CopySlot[nodeOperand2CopyEnd_IDX] = 0;
-        fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX] = 0;
-        fr.nodeOperand1CopySlot[nodeOperand1Copy1_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 80))[nodeOperand1CopyEnd_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy1_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 56))[nodeOperand2CopyEnd_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX] = 0;
+        ((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy1_IDX] = 0;
         operandRecord = IRInst__getOperandRecord(inst2,operandIndex4);
-        IROperand__copyFrom(&fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX],operandRecord);
+        IROperand__copyFrom(&((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX],operandRecord);
         operandRecord = IRInst__getOperandRecord(inst2,operandIndex3);
-        IROperand__copyFrom(&fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX],operandRecord);
+        IROperand__copyFrom(&((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX],operandRecord);
         afterInst = node[1];
         DList__unlink(node);
         IRInst__reinitAsBinary(node,0x12,*(undefined4 *)(pass + 8));
@@ -3115,15 +3113,15 @@ setSourceDef5:
         passStampD = *(int *)(pass + 0x478);
         node[4] = savedNodeField4;
         node[0x58] = nodeUseCount + passStampD;
-        node[0x27] = fr.combinedDestSelectSlot;
+        node[0x27] = (*((int *)((char *)&fr + 8)));
         node[0x48] = savedNodeField48;
         node[0x49] = savedNodeField49;
         node[0x25] = savedNodeField53;
         node[0x26] = savedNodeField26;
         operandRecord = IRInst__getOperandRecord(node,operandIndex4);
-        IROperand__copyModifiersAndSelect(operandRecord,&fr.nodeOperand2CopySlot[nodeOperand2Copy_IDX]);
+        IROperand__copyModifiersAndSelect(operandRecord,&((unsigned int *)((char *)&fr + 56))[nodeOperand2Copy_IDX]);
         IRInst__setOperandSource(node,operandIndex4,vslot73Result,0,*(undefined4 *)(pass + 8));
-        destSelectSaved = fr.operandSelectSlot;
+        destSelectSaved = (*((int *)((char *)&fr + 12)));
         if (notTrackingUses) {
           if (*(int *)(pass + 0x478) < *(int *)(vslot73Result + 0x160)) {
             *(int *)(vslot73Result + 0x160) = *(int *)(vslot73Result + 0x160) + 1;
@@ -3133,16 +3131,16 @@ setSourceDef5:
           }
         }
         if (operandIndex4 == 0) {
-          node[0x27] = fr.operandSelectSlot;
+          node[0x27] = (*((int *)((char *)&fr + 12)));
         }
         else {
           operandRecord3 = IRInst__getOperandRecord(node,operandIndex4);
           *(int *)(operandRecord3 + 0x10) = destSelectSaved;
         }
         operandRecord = IRInst__getOperandRecord(node,operandIndex3);
-        IROperand__copyModifiersAndSelect(operandRecord,&fr.nodeOperand1CopySlot[nodeOperand1Copy_IDX]);
+        IROperand__copyModifiersAndSelect(operandRecord,&((unsigned int *)((char *)&fr + 80))[nodeOperand1Copy_IDX]);
         IRInst__setOperandSource(node,operandIndex3,sourceDef2,0,*(undefined4 *)(pass + 8));
-        selectWordCopy = fr.partnerOperand2CopySlot[0];
+        selectWordCopy = ((int *)((char *)&fr + 32))[0];
         if (notTrackingUses) {
           if (*(int *)(pass + 0x478) < *(int *)(sourceDef2 + 0x160)) {
             *(int *)(sourceDef2 + 0x160) = *(int *)(sourceDef2 + 0x160) + 1;
@@ -3152,15 +3150,15 @@ setSourceDef5:
           }
         }
         if (operandIndex3 == 0) {
-          node[0x27] = fr.partnerOperand2CopySlot[0];
+          node[0x27] = ((int *)((char *)&fr + 32))[0];
         }
         else {
           operandRecord2 = IRInst__getOperandRecord(node,operandIndex3);
           *(int *)(operandRecord2 + 0x10) = selectWordCopy;
         }
-        if ((newSource2 != 0) && (fr.counterSaveSlot[0] != *(int *)(((unsigned char *)0x00003190U) + (int)fr.constTablePtrSlot))) {
+        if ((newSource2 != 0) && (((int *)((char *)&fr + 20))[0] != *(int *)(((unsigned char *)0x00003190U) + (int)(*((undefined * *)((char *)&fr + 168)))))) {
           IRInst__setExtraOperandSource(node,newSource2,trackUses,*(undefined4 *)(pass + 8));
-          restoredSelectWord = fr.counterSaveSlot[0];
+          restoredSelectWord = ((int *)((char *)&fr + 20))[0];
           operandRecord3 = IRInst__getOperandRecord(node,3);
           *(int *)(operandRecord3 + 0x10) = restoredSelectWord;
           if (notTrackingUses) {
@@ -3392,9 +3390,8 @@ int Inst__collapseClampToSaturate(inst, program)
   int depthBasePlusOne;
   int compiler;
   int lane2;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 144; base -144): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 136), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     undefined4 destSelectWordSlot;   /* -0x88 */
     byte remapSelectSlot [4];   /* -0x84 */
     undefined4 srcSelectWordSlot;   /* -0x80 */
@@ -3404,7 +3401,7 @@ int Inst__collapseClampToSaturate(inst, program)
     undefined1 pad_20 [12];
     undefined4 savedDestRecord5Slot;   /* -0x64 */
     undefined1 tail_pad [64];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   
   compiler = *(int *)(program + 8);
   hwSupport = (**(code **)(**(int **)(compiler + 0x30c) + 0x80))(*(int **)(compiler + 0x30c),program);
@@ -3434,17 +3431,17 @@ int Inst__collapseClampToSaturate(inst, program)
   *(int *)(program + 0x1a8) = *(int *)(program + 0x1a8) + 1;
   operandRecord2 = IRInst__getOperandRecord(inst,0);
   lane2 = 0;
-  fr.remapSelectSlot[0] = 4;
-  fr.remapSelectSlot[1] = 4;
-  fr.remapSelectSlot[2] = 4;
-  fr.remapSelectSlot[3] = 4;
-  fr.destSelectWordSlot = *(undefined4 *)(operandRecord2 + 0x10);
+  ((unsigned char *)((char *)&fr + 4))[0] = 4;
+  ((unsigned char *)((char *)&fr + 4))[1] = 4;
+  ((unsigned char *)((char *)&fr + 4))[2] = 4;
+  ((unsigned char *)((char *)&fr + 4))[3] = 4;
+  (*((unsigned int *)((char *)&fr + 0))) = *(undefined4 *)(operandRecord2 + 0x10);
   do {
-    if (*(char *)((int)&fr.destSelectWordSlot + lane2) != '\x01') {
+    if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + lane2) != '\x01') {
       operandRecord2 = IRInst__getOperandRecord(inst,1);
       srcSelectByte = *(byte *)(lane2 + operandRecord2 + 0x10);
       operandRecord2 = IRInst__getOperandRecord(middleInst,1);
-      fr.remapSelectSlot[lane2] = *(byte *)((uint)srcSelectByte + operandRecord2 + 0x10);
+      ((unsigned char *)((char *)&fr + 4))[lane2] = *(byte *)((uint)srcSelectByte + operandRecord2 + 0x10);
     }
     moreLanes = lane2 != 3;
     lane2 = lane2 + 1;
@@ -3454,11 +3451,11 @@ int Inst__collapseClampToSaturate(inst, program)
   if (depthAboveBase < 0) {
     depthAboveBase = 0;
   }
-  fr.savedDestRecord5Slot = 0;
-  fr.savedDestRecordSlot = 0;
-  fr.savedDestRecord1Slot = 0;
+  (*((unsigned int *)((char *)&fr + 36))) = 0;
+  (*((unsigned int *)((char *)&fr + 16))) = 0;
+  (*((unsigned int *)((char *)&fr + 20))) = 0;
   operandRecord5 = IRInst__getOperandRecord(inst,0);
-  IROperand__copyFrom(&fr.savedDestRecordSlot,operandRecord5);
+  IROperand__copyFrom(((unsigned int *)((char *)&fr + 16)),operandRecord5);
   nextNode = inst[2];
   if (depthBase < clampedValue[0x58]) {
     clampedValue[0x58] = clampedValue[0x58] + 1;
@@ -3547,7 +3544,7 @@ setProducerCheck:
   }
   inst[0x58] = depthBase + depthAboveBase;
   operandRecord7 = IRInst__getOperandRecord(inst,0);
-  IROperand__copyFrom(operandRecord7,&fr.savedDestRecordSlot);
+  IROperand__copyFrom(operandRecord7,((unsigned int *)((char *)&fr + 16)));
   parentBlock = *(undefined4 *)(nextNode + 0x158);
   inst[0x48] = 1;
   Block__insertInstBefore(parentBlock,nextNode,inst);
@@ -3561,15 +3558,15 @@ setProducerCheck:
         srcIndexOut = srcIndexOut + 1) {
       operandRecord4 = IRInst__getOperandRecord(inst,srcIndexOut);
       lane = 0;
-      fr.newSelectWordSlot = 0x4040404;
-      fr.srcSelectWordSlot = *(undefined4 *)(operandRecord4 + 0x10);
+      (*((unsigned int *)((char *)&fr + 12))) = 0x4040404;
+      (*((unsigned int *)((char *)&fr + 8))) = *(undefined4 *)(operandRecord4 + 0x10);
       lanesLeft = 4;
       do {
-        if (*(char *)((int)&fr.destSelectWordSlot + lane) == '\0') {
-          *(undefined1 *)((int)&fr.newSelectWordSlot + lane) =
-               *(undefined1 *)((int)&fr.srcSelectWordSlot + (uint)fr.remapSelectSlot[lane]);
+        if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + lane) == '\0') {
+          *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 12))) + lane) =
+               *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 8))) + (uint)((unsigned char *)((char *)&fr + 4))[lane]);
         }
-        remappedSelect = fr.newSelectWordSlot;
+        remappedSelect = (*((unsigned int *)((char *)&fr + 12)));
         lane = lane + 1;
         lanesLeft = lanesLeft + -1;
       } while (lanesLeft != 0);
@@ -4027,9 +4024,8 @@ int Inst__insertMovForExtraSource_0015f44c(inst, operandIndex7, node, pass)
   uint nodeSrcModifierBits;
   uint slotBits;
   double selectConstant;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 208; base -208): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 200), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     undefined4 producerDestSelectSlot;   /* -0xc8 */
     undefined4 copyPropagateOutSlot;   /* -0xc4 */
     undefined4 operandSelectCSlot;   /* -0xc0 */
@@ -4048,8 +4044,8 @@ int Inst__insertMovForExtraSource_0015f44c(inst, operandIndex7, node, pass)
     undefined4 *nodeDestSelectPtrCSlot;   /* -0x7c */
     undefined1 pad_58 [8];
     undefined4 constBitsSlot;   /* -0x70 */
-    undefined1 tail_pad [76];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [68];
+  } fr __attribute__((aligned(8)));
   
   producer = (int *)0x0;
   if ((node[5] & 0x200U) != 0) {
@@ -4079,7 +4075,7 @@ int Inst__insertMovForExtraSource_0015f44c(inst, operandIndex7, node, pass)
   operandRecord3 = IRInst__getOperandRecord(node,node[0x21]);
   inst1 = *(undefined4 *)(operandRecord3 + 0x10);
   operandRecord3 = IRInst__getOperandRecord(producer,0);
-  fr.producerDestSelectSlot = *(undefined4 *)(operandRecord3 + 0x10);
+  (*((unsigned int *)((char *)&fr + 0))) = *(undefined4 *)(operandRecord3 + 0x10);
   if (0 < node[0x21]) {
     operandIndex5 = 1;
     do {
@@ -4109,38 +4105,38 @@ setNodeOpcode:
 checkNodeOpcode:
     if (nodeOpcode - 0x12U < 3) {
       operandCount = (**(code **)(*producer + 0x14))(producer);
-      fr.foldInfoSlot[1] = 0;
-      fr.lastOperandRecordBufSlot = 0;
-      fr.lastOperandSourceSaveSlot = 0;
+      ((int *)((char *)&fr + 40))[1] = 0;
+      (*((unsigned int *)((char *)&fr + 24))) = 0;
+      (*((int *)((char *)&fr + 28))) = 0;
       if (operandCount < 1) {
-        fr.foldInfoSlot[2] = 0;
-        fr.foldInfoSlot[4] = 0;
-        fr.foldInfoSlot[3] = 0;
+        ((int *)((char *)&fr + 40))[2] = 0;
+        ((int *)((char *)&fr + 40))[4] = 0;
+        ((int *)((char *)&fr + 40))[3] = 0;
         goto setSlotIdx;
       }
       operandIndex2 = 1;
-      fr.foldInfoSlot[4] = 0;
+      ((int *)((char *)&fr + 40))[4] = 0;
       nonConstLanes = 0;
-      fr.foldInfoSlot[3] = 0;
+      ((int *)((char *)&fr + 40))[3] = 0;
       do {
         sourceDef = IRInst__getOperandSource(producer,operandIndex2);
         if (*(int *)(sourceDef + 0x98) == 0x33) {
           operandRecord7 = IRInst__getOperandRecord(producer,operandIndex2);
           loopIndexG = 0;
-          fr.nodeDestSelectSlot = *(undefined4 *)(operandRecord7 + 0x10);
+          (*((unsigned int *)((char *)&fr + 12))) = *(undefined4 *)(operandRecord7 + 0x10);
           do {
-            constSelectByte = *(byte *)((int)&fr.nodeDestSelectSlot + loopIndexG);
+            constSelectByte = *(byte *)((int)& (*((unsigned int *)((char *)&fr + 12))) + loopIndexG);
             if ((constSelectByte != 4) &&
                (operandRecord7 = IRInst__getOperandRecord(node,0), *(char *)(loopIndexG + operandRecord7 + 0x10) == '\x01')) {
               constantValue = *(float *)((uint)constSelectByte * 0x18 + sourceDef + 0x20);
-              fr.constBitsSlot = 0;
+              (*((unsigned int *)((char *)&fr + 88))) = 0;
               if (constantValue == 0.0) {
-                fr.foldInfoSlot[3] = fr.foldInfoSlot[3] | 1 << (loopIndexG & 0x3f);
+                ((int *)((char *)&fr + 40))[3] = ((int *)((char *)&fr + 40))[3] | 1 << (loopIndexG & 0x3f);
               }
               else {
-                fr.constBitsSlot = 0x3f800000;
+                (*((unsigned int *)((char *)&fr + 88))) = 0x3f800000;
                 if (constantValue == 1.0) {
-                  fr.foldInfoSlot[4] = fr.foldInfoSlot[4] | 1 << (loopIndexG & 0x3f);
+                  ((int *)((char *)&fr + 40))[4] = ((int *)((char *)&fr + 40))[4] | 1 << (loopIndexG & 0x3f);
                 }
                 else {
                   nonConstLanes = nonConstLanes | 1 << (loopIndexG & 0x3f);
@@ -4152,44 +4148,44 @@ checkNodeOpcode:
           } while (moreComponents);
         }
         else {
-          IRInst__readLastOperand(node,&fr.lastOperandRecordBufSlot);
-          fr.lastOperandSourceSaveSlot = sourceDef;
+          IRInst__readLastOperand(node,((unsigned int *)((char *)&fr + 24)));
+          (*((int *)((char *)&fr + 28))) = sourceDef;
         }
         operandIndex2 = operandIndex2 + 1;
       } while (operandIndex2 <= operandCount);
-      fr.foldInfoSlot[2] = 0;
-      if ((fr.foldInfoSlot[4] != 0) &&
-         ((1 < nodeOpcode - 0x13U || (fr.foldInfoSlot[2] = 6, (node[0x2e] & 1U) != (node[0x34] & 1U))))) {
+      ((int *)((char *)&fr + 40))[2] = 0;
+      if ((((int *)((char *)&fr + 40))[4] != 0) &&
+         ((1 < nodeOpcode - 0x13U || (((int *)((char *)&fr + 40))[2] = 6, (node[0x2e] & 1U) != (node[0x34] & 1U))))) {
         if (nodeOpcode == 0x12) {
-          fr.foldInfoSlot[2] = 2;
+          ((int *)((char *)&fr + 40))[2] = 2;
           if ((node[0x34] & 1U) != 0) {
             nodeSrcModifierBits = node[0x2e];
-            fr.foldInfoSlot[2] = 4;
+            ((int *)((char *)&fr + 40))[2] = 4;
             goto joined_r0x0015f784;
           }
         }
         else {
           if (nodeOpcode == 0x14) {
             nodeSrcModifierBits = node[0x3a];
-            fr.foldInfoSlot[2] = 1;
+            ((int *)((char *)&fr + 40))[2] = 1;
 joined_r0x0015f784:
             if ((nodeSrcModifierBits & 1) == 0) goto checkNonConstLanes;
           }
-          fr.foldInfoSlot[2] = -1;
+          ((int *)((char *)&fr + 40))[2] = -1;
         }
       }
 checkNonConstLanes:
-      if ((nonConstLanes == 0) && (-1 < fr.foldInfoSlot[2])) {
+      if ((nonConstLanes == 0) && (-1 < ((int *)((char *)&fr + 40))[2])) {
 setSlotIdx:
         slotIdx = 2;
-        noOneLanes = fr.foldInfoSlot[4] == 0;
+        noOneLanes = ((int *)((char *)&fr + 40))[4] == 0;
         operandRecord2 = IRInst__getOperandRecord(node,0);
-        fr.nodeDestSelectPtrSlot = &fr.nodeDestSelectSlot;
-        fr.producerDestSelectPtrSlot = &fr.producerDestSelectSlot;
-        fr.nodeDestSelectSlot = *(undefined4 *)(operandRecord2 + 0x10);
-        fr.nodeDestSelectPtrBSlot = fr.nodeDestSelectPtrSlot;
-        fr.producerDestSelectPtrBSlot = fr.producerDestSelectPtrSlot;
-        fr.nodeDestSelectPtrCSlot = fr.nodeDestSelectPtrSlot;
+        (*((undefined4 * *)((char *)&fr + 60))) = ((unsigned int *)((char *)&fr + 12));
+        (*((undefined4 * *)((char *)&fr + 64))) = ((unsigned int *)((char *)&fr + 0));
+        (*((unsigned int *)((char *)&fr + 12))) = *(undefined4 *)(operandRecord2 + 0x10);
+        (*((undefined4 * *)((char *)&fr + 68))) = (*((undefined4 * *)((char *)&fr + 60)));
+        (*((undefined4 * *)((char *)&fr + 72))) = (*((undefined4 * *)((char *)&fr + 64)));
+        (*((undefined4 * *)((char *)&fr + 76))) = (*((undefined4 * *)((char *)&fr + 60)));
         do {
           operandIndex3 = 3 - slotIdx;
           operandCount = (**(code **)(*node + 0x14))(node);
@@ -4197,27 +4193,27 @@ setSlotIdx:
             IRInst__setOperandSource(node,node[0x21],0,0,compilerCtx2);
             node[0x21] = node[0x21] + -1;
             node[5] = node[5] & 0xfffffdff;
-            if (fr.lastOperandSourceSaveSlot != 0) {
+            if ((*((int *)((char *)&fr + 28))) != 0) {
               operandRecord3 = IRInst__getOperandRecord(node,0);
               loopIndexB = 0;
-              selectByteCursor = fr.foldInfoSlot;
-              fr.operandSelectBSlot = *(int *)(operandRecord3 + 0x10);
+              selectByteCursor = ((int *)((char *)&fr + 40));
+              (*((int *)((char *)&fr + 16))) = *(int *)(operandRecord3 + 0x10);
               countdown = 4;
               do {
-                if (*(char *)((int)&fr.operandSelectBSlot + loopIndexB) != '\x01') {
+                if (*(char *)((int)& (*((int *)((char *)&fr + 16))) + loopIndexB) != '\x01') {
                   *(undefined1 *)selectByteCursor = 4;
                 }
                 loopIndexB = loopIndexB + 1;
                 selectByteCursor = (int *)((int)selectByteCursor + 1);
                 countdown = countdown + -1;
               } while (countdown != 0);
-              if (fr.foldInfoSlot[0] != 0x4040404) {
-                IRInst__setLastOperandFromRecord(node,&fr.lastOperandRecordBufSlot,0,compilerCtx2);
-                if (*(int *)(pass + 0x478) < *(int *)(fr.lastOperandSourceSaveSlot + 0x160)) {
-                  *(int *)(fr.lastOperandSourceSaveSlot + 0x160) = *(int *)(fr.lastOperandSourceSaveSlot + 0x160) + 1;
+              if (((int *)((char *)&fr + 40))[0] != 0x4040404) {
+                IRInst__setLastOperandFromRecord(node,((unsigned int *)((char *)&fr + 24)),0,compilerCtx2);
+                if (*(int *)(pass + 0x478) < *(int *)((*((int *)((char *)&fr + 28))) + 0x160)) {
+                  *(int *)((*((int *)((char *)&fr + 28))) + 0x160) = *(int *)((*((int *)((char *)&fr + 28))) + 0x160) + 1;
                 }
                 else {
-                  *(int *)(fr.lastOperandSourceSaveSlot + 0x160) = *(int *)(pass + 0x478) + 1;
+                  *(int *)((*((int *)((char *)&fr + 28))) + 0x160) = *(int *)(pass + 0x478) + 1;
                 }
               }
             }
@@ -4226,14 +4222,14 @@ setSlotIdx:
             return 1;
           }
           inst1 = IRInst__getOperandSource(node,operandIndex3);
-          if ((noOneLanes) || ((fr.foldInfoSlot[3] == 0 && (nodeOpcode == 0x13)))) {
-            slotBits = fr.foldInfoSlot[2] >> (slotIdx & 0x3f);
+          if ((noOneLanes) || ((((int *)((char *)&fr + 40))[3] == 0 && (nodeOpcode == 0x13)))) {
+            slotBits = ((int *)((char *)&fr + 40))[2] >> (slotIdx & 0x3f);
             if ((slotBits & 1) == 0) goto setNewInstOperandCount;
             newInstOperandCount = 2;
             selectConstant = 1.0;
           }
           else {
-            slotBits = fr.foldInfoSlot[2] >> (slotIdx & 0x3f);
+            slotBits = ((int *)((char *)&fr + 40))[2] >> (slotIdx & 0x3f);
             if ((slotBits & 1) == 0) {
 setNewInstOperandCount:
               newInstOperandCount = 2;
@@ -4244,15 +4240,15 @@ setNewInstOperandCount:
               selectConstant = 1.0;
             }
           }
-          hasZeroLanes = fr.foldInfoSlot[3] != 0;
+          hasZeroLanes = ((int *)((char *)&fr + 40))[3] != 0;
           loopIndexD = 0;
           newConstInst = (int *)((int (*)())IRInst__createWithConstantOperands)(newInstOperandCount,0x1010101,inst1,pass,compilerCtx2,selectConstant);
           operandRecord4 = IRInst__getOperandRecord(node,operandIndex3);
-          fr.operandSelectBSlot = *(int *)(operandRecord4 + 0x10);
+          (*((int *)((char *)&fr + 16))) = *(int *)(operandRecord4 + 0x10);
           newInstLaneCursor = newConstInst;
           do {
-            if (*(char *)((int)&fr.operandSelectBSlot + loopIndexD) != '\x04') {
-              (**(code **)(*newConstInst + 0x88))(newConstInst,1,loopIndexD,*(undefined1 *)((int)&fr.operandSelectBSlot + loopIndexD));
+            if (*(char *)((int)& (*((int *)((char *)&fr + 16))) + loopIndexD) != '\x04') {
+              (**(code **)(*newConstInst + 0x88))(newConstInst,1,loopIndexD,*(undefined1 *)((int)& (*((int *)((char *)&fr + 16))) + loopIndexD));
               *(undefined1 *)(newInstLaneCursor + 0x27) = 0;
               (**(code **)(*node + 0x88))(node,operandIndex3,loopIndexD,loopIndexD);
             }
@@ -4267,7 +4263,7 @@ setNewInstOperandCount:
           do {
             operandRecord = IRInst__getOperandRecord(newConstInst,1);
             if ((*(char *)(loopIndexE + operandRecord + 0x10) == '\x04') &&
-               (*(char *)(loopIndexE + (int)fr.nodeDestSelectPtrSlot) == '\x01')) {
+               (*(char *)(loopIndexE + (int)(*((undefined4 * *)((char *)&fr + 60)))) == '\x01')) {
               if ((newInstOperandCount == 3) || (selectConstant == 1.0)) {
                 if (firstSplatLane < 0) {
                   (**(code **)(*newConstInst + 0x88))(newConstInst,2,loopIndexE,loopIndexE);
@@ -4295,9 +4291,9 @@ setMoreComponentsB:
             loopIndexF = 0;
             nodeLaneCursor = node;
             do {
-              if ((((fr.foldInfoSlot[4] >> (loopIndexF & 0x3f) & 1U) != 0) &&
-                  (*(char *)(loopIndexF + (int)fr.producerDestSelectPtrSlot) != '\x01')) &&
-                 (*(char *)(loopIndexF + (int)fr.nodeDestSelectPtrBSlot) == '\x01')) {
+              if ((((((int *)((char *)&fr + 40))[4] >> (loopIndexF & 0x3f) & 1U) != 0) &&
+                  (*(char *)(loopIndexF + (int)(*((undefined4 * *)((char *)&fr + 64)))) != '\x01')) &&
+                 (*(char *)(loopIndexF + (int)(*((undefined4 * *)((char *)&fr + 68)))) == '\x01')) {
                 if ((slotBits & 1) == 0) {
                   (**(code **)(*node + 0x88))(node,operandIndex3,loopIndexF,secondSplatLane);
                 }
@@ -4315,9 +4311,9 @@ setMoreComponentsB:
             loopIndexG = 0;
             nodeLaneCursor = node;
             do {
-              if ((((fr.foldInfoSlot[3] >> (loopIndexG & 0x3f) & 1U) != 0) &&
-                  (*(char *)(loopIndexG + (int)fr.producerDestSelectPtrBSlot) != '\x01')) &&
-                 (*(char *)(loopIndexG + (int)fr.nodeDestSelectPtrCSlot) == '\x01')) {
+              if ((((((int *)((char *)&fr + 40))[3] >> (loopIndexG & 0x3f) & 1U) != 0) &&
+                  (*(char *)(loopIndexG + (int)(*((undefined4 * *)((char *)&fr + 72)))) != '\x01')) &&
+                 (*(char *)(loopIndexG + (int)(*((undefined4 * *)((char *)&fr + 76)))) == '\x01')) {
                 (**(code **)(*node + 0x88))(node,operandIndex3,loopIndexG,secondSplatLane);
                 *(undefined1 *)(nodeLaneCursor + 0x27) = 0;
               }
@@ -4376,10 +4372,10 @@ setCompilerCtx:
   if (producerUnused) {
     (**(code **)(*producer + 0xc))(producer,0,*(undefined4 *)(pass + 8));
   }
-  fr.counterSaveWord2Slot = 0;
-  fr.lastOperandRecordBufSlot = 0;
-  fr.lastOperandSourceSaveSlot = 0;
-  IRInst__saveCounters(node,&fr.lastOperandRecordBufSlot,0xffffffff);
+  (*((unsigned int *)((char *)&fr + 32))) = 0;
+  (*((unsigned int *)((char *)&fr + 24))) = 0;
+  (*((int *)((char *)&fr + 28))) = 0;
+  IRInst__saveCounters(node,((unsigned int *)((char *)&fr + 24)),0xffffffff);
   cloneResult = IRInst__clone(node,*(undefined4 *)(pass + 8),0);
   Block__insertInstAfter(*(undefined4 *)(node[1] + 0x158),node[1],cloneResult);
   *(int *)(cloneResult + 0x160) = *(int *)(pass + 0x478) + 1;
@@ -4389,14 +4385,14 @@ setCompilerCtx:
   node[0x21] = producer[0x21] + 1;
   Block__insertInstAfter(block2,cloneResult,node);
   operandRecord2 = IRInst__getOperandRecord(cloneResult,0);
-  fr.operandSelectBSlot = *(int *)(operandRecord2 + 0x10);
+  (*((int *)((char *)&fr + 16))) = *(int *)(operandRecord2 + 0x10);
   operandRecord2 = IRInst__getOperandRecord(producer,0);
   loopIndexC = 0;
-  fr.operandSelectCSlot = *(undefined4 *)(operandRecord2 + 0x10);
+  (*((unsigned int *)((char *)&fr + 8))) = *(undefined4 *)(operandRecord2 + 0x10);
   countdownB = 4;
   do {
-    if (*(char *)((int)&fr.operandSelectCSlot + loopIndexC) != '\x01') {
-      *(char *)((int)&fr.operandSelectBSlot + loopIndexC) = *(char *)((int)&fr.operandSelectCSlot + loopIndexC);
+    if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + loopIndexC) != '\x01') {
+      *(char *)((int)& (*((int *)((char *)&fr + 16))) + loopIndexC) = *(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + loopIndexC);
     }
     loopIndexC = loopIndexC + 1;
     countdownB = countdownB + -1;
@@ -4430,7 +4426,7 @@ setCompilerCtx:
     *(undefined4 *)(operandRecord2 + 0x10) = producerDestSelectCopy;
   }
   operandRecord2 = IRInst__getOperandRecord(cloneResult,0);
-  fr.operandSelectSlot = *(undefined4 *)(operandRecord2 + 0x10);
+  (*((unsigned int *)((char *)&fr + 20))) = *(undefined4 *)(operandRecord2 + 0x10);
   if (1 < producer[0x21]) {
     operandIndex = 2;
     do {
@@ -4456,13 +4452,13 @@ setCompilerCtx:
       }
       operandRecord5 = IRInst__getOperandRecord(producer,operandIndex);
       loopIndex = 0;
-      fr.nodeDestSelectSlot = *(undefined4 *)(operandRecord5 + 0x10);
+      (*((unsigned int *)((char *)&fr + 12))) = *(undefined4 *)(operandRecord5 + 0x10);
       countdownC = 4;
       do {
-        if (*(char *)((int)&fr.operandSelectSlot + loopIndex) != '\x04') {
-          *(undefined1 *)((int)&fr.nodeDestSelectSlot + loopIndex) = 4;
+        if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 20))) + loopIndex) != '\x04') {
+          *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 12))) + loopIndex) = 4;
         }
-        restoredSelectWord = fr.nodeDestSelectSlot;
+        restoredSelectWord = (*((unsigned int *)((char *)&fr + 12)));
         loopIndex = loopIndex + 1;
         countdownC = countdownC + -1;
       } while (countdownC != 0);
@@ -4472,14 +4468,14 @@ setCompilerCtx:
       *(undefined4 *)(operandRecord4 + 0x10) = restoredSelectWord;
     } while (operandIndex <= producer[0x21]);
   }
-  node[0x27] = fr.operandSelectBSlot;
+  node[0x27] = (*((int *)((char *)&fr + 16)));
   node[0x25] = node[0x53];
   node[0x26] = 0x36;
-  IRInst__restoreCounters(node,&fr.lastOperandRecordBufSlot);
+  IRInst__restoreCounters(node,((unsigned int *)((char *)&fr + 24)));
   node[0x56] = *(int *)(cloneResult + 0x158);
-  fr.copyPropagateOutSlot = 0;
-  Inst__tryCopyPropagate(node,pass,&fr.copyPropagateOutSlot);
-  ((int (*)())Inst__foldProducerIntoConsumer)(inst,operandIndex7,node,pass,&fr.copyPropagateOutSlot);
+  (*((unsigned int *)((char *)&fr + 4))) = 0;
+  Inst__tryCopyPropagate(node,pass,((unsigned int *)((char *)&fr + 4)));
+  ((int (*)())Inst__foldProducerIntoConsumer)(inst,operandIndex7,node,pass,((unsigned int *)((char *)&fr + 4)));
   return 1;
 }
 
@@ -6358,9 +6354,8 @@ int Inst__hoistScalarMulOutOfDot(consumer, consumerSrcIndex, inst, program)
   undefined4 result;
   int nextNode;
   int lanesLeft;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 160; base -160): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 152), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int destSelectWordSlot;   /* -0x98 */
     undefined4 scalarSelectSlot;   /* -0x94 */
     undefined4 mulVectorSelectSlot;   /* -0x90 */
@@ -6371,14 +6366,14 @@ int Inst__hoistScalarMulOutOfDot(consumer, consumerSrcIndex, inst, program)
     undefined1 pad_2c [12];
     undefined4 lastOperandRecord5Slot;   /* -0x68 */
     undefined1 tail_pad [68];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   undefined4 savedCounters[3];
   
   compiler = *(undefined4 *)(program + 8);
   dotOpcode = *(int *)(inst[0x22] + 8);
   operandRecord = IRInst__getOperandRecord(inst,0);
-  fr.destSelectWordSlot = *(int *)(operandRecord + 0x10);
-  if ((dotOpcode - 0x1cU < 2) && (operandRecord = SelectWord__isSingleComponentConstant(fr.destSelectWordSlot), operandRecord != 0)) {
+  (*((int *)((char *)&fr + 0))) = *(int *)(operandRecord + 0x10);
+  if ((dotOpcode - 0x1cU < 2) && (operandRecord = SelectWord__isSingleComponentConstant((*((int *)((char *)&fr + 0)))), operandRecord != 0)) {
     result = 0;
     for (operandRecord = 1; srcCountBound = (**(code **)(*inst + 0x14))(inst), operandRecord <= srcCountBound;
         operandRecord = operandRecord + 1) {
@@ -6399,12 +6394,12 @@ int Inst__hoistScalarMulOutOfDot(consumer, consumerSrcIndex, inst, program)
             scalarDef = IRInst__getOperandSource(mulInst,2);
             vectorDef = IRInst__getOperandSource(mulInst,1);
             scalarOperandIndex = 2;
-            fr.scalarSelectSlot = src2SelectWord;
+            (*((unsigned int *)((char *)&fr + 4))) = src2SelectWord;
             vectorOperandIndex = 1;
           }
           else {
             scalarDef = IRInst__getOperandSource(mulInst,1);
-            fr.scalarSelectSlot = src1SelectWord;
+            (*((unsigned int *)((char *)&fr + 4))) = src1SelectWord;
             vectorDef = IRInst__getOperandSource(mulInst,2);
             scalarOperandIndex = 1;
             vectorOperandIndex = 2;
@@ -6412,8 +6407,8 @@ int Inst__hoistScalarMulOutOfDot(consumer, consumerSrcIndex, inst, program)
           laneScan = 0;
           lanesLeft = 4;
           do {
-            if (*(char *)((int)&fr.scalarSelectSlot + laneScan) != '\x04') {
-              scalarSelectByte = *(undefined1 *)((int)&fr.scalarSelectSlot + laneScan);
+            if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneScan) != '\x04') {
+              scalarSelectByte = *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneScan);
               goto setMulOperandRecord;
             }
             laneScan = laneScan + 1;
@@ -6422,9 +6417,9 @@ int Inst__hoistScalarMulOutOfDot(consumer, consumerSrcIndex, inst, program)
           scalarSelectByte = 0;
 setMulOperandRecord:
           mulOperandRecord = IRInst__getOperandRecord(mulInst,vectorOperandIndex);
-          fr.mulVectorSelectSlot = *(undefined4 *)(mulOperandRecord + 0x10);
+          (*((unsigned int *)((char *)&fr + 8))) = *(undefined4 *)(mulOperandRecord + 0x10);
           mulOperandRecord = IRInst__getOperandRecord(inst,operandRecord);
-          fr.dotOperandSelectSlot = *(undefined4 *)(mulOperandRecord + 0x10);
+          (*((unsigned int *)((char *)&fr + 12))) = *(undefined4 *)(mulOperandRecord + 0x10);
           *(int *)(program + 0x284) = *(int *)(program + 0x284) + 1;
           if (*(int *)(program + 0x478) < *(int *)(vectorDef + 0x160)) {
             *(int *)(vectorDef + 0x160) = *(int *)(vectorDef + 0x160) + 1;
@@ -6438,11 +6433,11 @@ setMulOperandRecord:
           else {
             *(int *)(scalarDef + 0x160) = *(int *)(program + 0x478) + 1;
           }
-          fr.lastOperandRecordSlot = 0;
-          fr.lastOperandSourceSlot = 0;
-          fr.lastOperandRecord5Slot = 0;
+          (*((unsigned int *)((char *)&fr + 28))) = 0;
+          (*((int *)((char *)&fr + 32))) = 0;
+          (*((unsigned int *)((char *)&fr + 48))) = 0;
           if ((inst[5] & 0x200U) != 0) {
-            IRInst__readLastOperand(inst,&fr.lastOperandRecordSlot);
+            IRInst__readLastOperand(inst,((unsigned int *)((char *)&fr + 28)));
             IRInst__setOperandSource(inst,inst[0x21],0,0,compiler);
             inst[0x21] = inst[0x21] + -1;
             inst[5] = inst[5] & 0xfffffdff;
@@ -6474,32 +6469,32 @@ setMulOperandRecord:
           lanesLeft2 = 4;
           laneIndex = 0;
           do {
-            if (*(byte *)((int)&fr.dotOperandSelectSlot + laneIndex) != 4) {
-              *(undefined1 *)((int)&fr.dotOperandSelectSlot + laneIndex) =
-                   *(undefined1 *)((int)&fr.mulVectorSelectSlot + (uint)*(byte *)((int)&fr.dotOperandSelectSlot + laneIndex));
+            if (*(byte *)((int)& (*((unsigned int *)((char *)&fr + 12))) + laneIndex) != 4) {
+              *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 12))) + laneIndex) =
+                   *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 8))) + (uint)*(byte *)((int)& (*((unsigned int *)((char *)&fr + 12))) + laneIndex));
             }
-            src1SelectWord = fr.dotOperandSelectSlot;
+            src1SelectWord = (*((unsigned int *)((char *)&fr + 12)));
             laneIndex = laneIndex + 1;
             lanesLeft2 = lanesLeft2 + -1;
           } while (lanesLeft2 != 0);
           if (operandRecord == 0) {
-            *(undefined4 *)(newDot + 0x9c) = fr.dotOperandSelectSlot;
+            *(undefined4 *)(newDot + 0x9c) = (*((unsigned int *)((char *)&fr + 12)));
           }
           else {
             newDotRecord = IRInst__getOperandRecord(newDot,operandRecord);
             *(undefined4 *)(newDotRecord + 0x10) = src1SelectWord;
           }
           *(int *)(newDot + 0x160) = *(int *)(program + 0x478) + 1;
-          if (fr.lastOperandSourceSlot != 0) {
-            IRInst__setLastOperandFromRecord(newMul,&fr.lastOperandRecordSlot,0,compiler);
+          if ((*((int *)((char *)&fr + 32))) != 0) {
+            IRInst__setLastOperandFromRecord(newMul,((unsigned int *)((char *)&fr + 28)),0,compiler);
           }
           IRInst__restoreCounters(newMul,&savedCounters[0]);
           newMul[0x48] = savedSaturate;
           newMul[0x49] = savedResultScale;
           laneIndex2 = 0;
-          newMul[0x27] = fr.destSelectWordSlot;
+          newMul[0x27] = (*((int *)((char *)&fr + 0)));
           do {
-            if (*(char *)((int)&fr.destSelectWordSlot + laneIndex2) == '\x01') {
+            if (*(char *)((int)& (*((int *)((char *)&fr + 0))) + laneIndex2) == '\x01') {
               (**(code **)(*newMul + 0x88))(newMul,1,laneIndex2,4);
               (**(code **)(*newMul + 0x88))(newMul,2,laneIndex2,4);
             }
@@ -6596,9 +6591,8 @@ int Inst__mergeMovAndMadByLanes(node, pass)
   int extraOpcode;
   int lanesLeft;
   float literalValue;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 192; base -192): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 184), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     undefined4 extraSourceSelectSlot;   /* -0xb8 */
     undefined4 movDestSelectSlot;   /* -0xb4 */
     undefined4 madDestSelectSlot;   /* -0xb0 */
@@ -6611,7 +6605,7 @@ int Inst__mergeMovAndMadByLanes(node, pass)
     undefined1 pad_2c [12];
     undefined4 lastOperandRecord5Slot;   /* -0x88 */
     undefined1 tail_pad [68];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   struct { int header; float value; } uniformConstant;
   
   if ((*(uint *)(node + 0x14) & 0x200) == 0) {
@@ -6627,7 +6621,7 @@ int Inst__mergeMovAndMadByLanes(node, pass)
   nodeOpcode = *(int *)(*(int *)(node + 0x88) + 8);
   extraOpcode = *(int *)(*(int *)(sourceDef2 + 0x88) + 8);
   operandRecord2 = IRInst__getOperandRecord(node,*(undefined4 *)(node + 0x84));
-  fr.extraSourceSelectSlot = *(undefined4 *)(operandRecord2 + 0x10);
+  (*((unsigned int *)((char *)&fr + 0))) = *(undefined4 *)(operandRecord2 + 0x10);
   if (nodeOpcode == 0x31) {
     if (extraOpcode != 0x14) {
       return 0;
@@ -6637,13 +6631,13 @@ int Inst__mergeMovAndMadByLanes(node, pass)
     uniformConstant.header = *(undefined4 *)(operandRecord2 + 0x10);
     lanesLeft = 4;
     do {
-      if (*(char *)((int)&fr.extraSourceSelectSlot + laneScan) == '\x04') {
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneScan) == '\x04') {
         if (*(char *)((int)&uniformConstant.header + laneScan) == '\0') {
-          *(char *)((int)&fr.extraSourceSelectSlot + laneScan) = (char)laneScan;
+          *(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneScan) = (char)laneScan;
         }
       }
       else {
-        *(undefined1 *)((int)&fr.extraSourceSelectSlot + laneScan) = 4;
+        *(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneScan) = 4;
       }
       laneScan = laneScan + 1;
       lanesLeft = lanesLeft + -1;
@@ -6668,23 +6662,23 @@ int Inst__mergeMovAndMadByLanes(node, pass)
     return 0;
   }
   operandRecord = IRInst__getOperandRecord(movInst,0);
-  fr.movDestSelectSlot = *(int *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 4))) = *(int *)(operandRecord + 0x10);
   operandRecord = IRInst__getOperandRecord(madInst,0);
-  fr.madDestSelectSlot = *(undefined4 *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 8))) = *(undefined4 *)(operandRecord + 0x10);
   splitRgbAlphaEnabled = Compiler__isOptionEnabled(*(undefined4 *)(pass + 8),0x30);
   if (splitRgbAlphaEnabled != 0) {
-    if ((char)fr.movDestSelectSlot == '\0') {
+    if ((char)(*((unsigned int *)((char *)&fr + 4))) == '\0') {
       return 0;
     }
-    if ((char)fr.madDestSelectSlot == '\0') {
+    if ((char)(*((unsigned int *)((char *)&fr + 8))) == '\0') {
       return 0;
     }
   }
   laneScan2 = 0;
   lanesLeft2 = 4;
   do {
-    if ((*(char *)((int)&fr.movDestSelectSlot + laneScan2) != '\x01') &&
-       (*(char *)((int)&fr.madDestSelectSlot + laneScan2) != '\x01')) {
+    if ((*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneScan2) != '\x01') &&
+       (*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneScan2) != '\x01')) {
       return 0;
     }
     laneScan2 = laneScan2 + 1;
@@ -6742,28 +6736,28 @@ checkMovSrcResolved2:
       otherIndexB = 2;
     }
   }
-  fr.lastOperandRecord5Slot = 0;
-  fr.lastOperandRecordSlot = 0;
-  fr.lastOperandSourceSlot = 0;
+  (*((unsigned int *)((char *)&fr + 48))) = 0;
+  (*((unsigned int *)((char *)&fr + 28))) = 0;
+  (*((int *)((char *)&fr + 32))) = 0;
   if ((*(uint *)(sourceDef2 + 0x14) & 0x200) != 0) {
-    IRInst__readLastOperand(sourceDef2,&fr.lastOperandRecordSlot);
+    IRInst__readLastOperand(sourceDef2,((unsigned int *)((char *)&fr + 28)));
   }
   movDepthAboveBase = *(int *)(movInst + 0x160) - *(int *)(pass + 0x478);
   if (movDepthAboveBase < 0) {
     movDepthAboveBase = 0;
   }
   operandRecord = IRInst__getOperandRecord(movInst,1);
-  fr.movSrc1SelectSlot = *(undefined4 *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 20))) = *(undefined4 *)(operandRecord + 0x10);
   operandRecord = IRInst__getOperandRecord(madInst,otherIndexA);
-  fr.madOtherSelectASlot = *(undefined4 *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 24))) = *(undefined4 *)(operandRecord + 0x10);
   operandRecord = IRInst__getOperandRecord(madInst,otherIndexB);
-  fr.madOtherSelectBSlot = *(undefined4 *)(operandRecord + 0x10);
+  (*((unsigned int *)((char *)&fr + 12))) = *(undefined4 *)(operandRecord + 0x10);
   lanesLeft3 = 4;
-  fr.mergedDestSelectSlot = fr.movDestSelectSlot;
+  (*((int *)((char *)&fr + 16))) = (*((unsigned int *)((char *)&fr + 4)));
   laneScan3 = 0;
   do {
-    if (*(char *)((int)&fr.madDestSelectSlot + laneScan3) != '\x01') {
-      *(char *)((int)&fr.mergedDestSelectSlot + laneScan3) = *(char *)((int)&fr.madDestSelectSlot + laneScan3);
+    if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneScan3) != '\x01') {
+      *(char *)((int)& (*((int *)((char *)&fr + 16))) + laneScan3) = *(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneScan3);
     }
     laneScan3 = laneScan3 + 1;
     lanesLeft3 = lanesLeft3 + -1;
@@ -6812,7 +6806,7 @@ checkMovSrcResolved2:
   mergedInst = (int *)IRInst__cloneInto(madInst,node,*(undefined4 *)(pass + 8),0);
   Block__insertInstAfter(*(undefined4 *)(prevNode + 0x158),prevNode,mergedInst);
   allocatedRegister = mergedInst[0x53];
-  mergedInst[0x27] = fr.mergedDestSelectSlot;
+  mergedInst[0x27] = (*((int *)((char *)&fr + 16)));
   operandRecord2 = IRInst__getOperandRecord(mergedInst,0);
   *(int *)(operandRecord2 + 8) = allocatedRegister;
   isMixA = (**(code **)(*madSrcA + 0x60))(madSrcA);
@@ -6822,7 +6816,7 @@ checkMovSrcResolved2:
     madSrcA[0x21] = 1;
     madSrcA[0x25] = madSrcA[0x53];
     madSrcA[0x26] = 0x36;
-    madSrcA[0x27] = fr.mergedDestSelectSlot;
+    madSrcA[0x27] = (*((int *)((char *)&fr + 16)));
     sourceDef = IRInst__getOperandSource(mergedInst,otherIndexA);
     IRInst__setOperandSource(madSrcA,1,sourceDef,0,*(undefined4 *)(pass + 8));
     if (*(int *)(pass + 0x478) < *(int *)(sourceDef + 0x160)) {
@@ -6835,8 +6829,8 @@ checkMovSrcResolved2:
     laneA = 0;
     ((void (*)())IRInst__makeLiteralVec4Float)(madSrcA,pass,2,literalValue,literalValue,literalValue,literalValue);
     do {
-      if (*(char *)((int)&fr.madDestSelectSlot + laneA) != '\x01') {
-        (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneA,*(undefined1 *)((int)&fr.madOtherSelectASlot + laneA));
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneA) != '\x01') {
+        (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneA,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 24))) + laneA));
         (**(code **)(*madSrcA + 0x88))(madSrcA,2,laneA,4);
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexA,laneA,laneA);
       }
@@ -6845,7 +6839,7 @@ checkMovSrcResolved2:
     } while (moreLanes);
     laneA = 0;
     do {
-      if (*(char *)((int)&fr.movDestSelectSlot + laneA) != '\x01') {
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneA) != '\x01') {
         (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneA,4);
         (**(code **)(*madSrcA + 0x88))(madSrcA,2,laneA,laneA);
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexA,laneA,laneA);
@@ -6884,7 +6878,7 @@ checkMovSrcResolved2:
           } while (moreLanes2);
           laneScan4 = 0;
           do {
-            if (*(char *)((int)&fr.extraSourceSelectSlot + laneScan4) != '\x04') {
+            if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneScan4) != '\x04') {
               foundConstant = true;
               (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexA,laneScan4,selectLaneA);
             }
@@ -6918,7 +6912,7 @@ checkMovSrcResolved2:
 setLaneB:
     laneB = 0;
     do {
-      if (*(char *)((int)&fr.extraSourceSelectSlot + laneB) != '\x04') {
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneB) != '\x04') {
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexA,laneB,selectedLane);
       }
       moreLanes = laneB != 3;
@@ -6933,7 +6927,7 @@ setIsMixB:
     madSrcA[0x21] = 1;
     madSrcA[0x25] = madSrcA[0x53];
     madSrcA[0x26] = 0x36;
-    madSrcA[0x27] = fr.mergedDestSelectSlot;
+    madSrcA[0x27] = (*((int *)((char *)&fr + 16)));
     sourceDef = IRInst__getOperandSource(mergedInst,otherIndexB);
     IRInst__setOperandSource(madSrcA,1,sourceDef,0,*(undefined4 *)(pass + 8));
     if (*(int *)(pass + 0x478) < *(int *)(sourceDef + 0x160)) {
@@ -6946,8 +6940,8 @@ setIsMixB:
     laneC = 0;
     ((void (*)())IRInst__makeLiteralVec4Float)(madSrcA,pass,2,0.0,0.0,0.0,0.0);
     do {
-      if (*(char *)((int)&fr.madDestSelectSlot + laneC) != '\x01') {
-        (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneC,*(undefined1 *)((int)&fr.madOtherSelectBSlot + laneC));
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 8))) + laneC) != '\x01') {
+        (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneC,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 12))) + laneC));
         (**(code **)(*madSrcA + 0x88))(madSrcA,2,laneC,4);
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexB,laneC,laneC);
       }
@@ -6956,7 +6950,7 @@ setIsMixB:
     } while (moreLanes);
     laneC = 0;
     do {
-      if (*(char *)((int)&fr.movDestSelectSlot + laneC) != '\x01') {
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneC) != '\x01') {
         (**(code **)(*madSrcA + 0x88))(madSrcA,1,laneC,4);
         (**(code **)(*madSrcA + 0x88))(madSrcA,2,laneC,laneC);
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexB,laneC,laneC);
@@ -6995,7 +6989,7 @@ setIsMixB:
           } while (moreLanes2);
           laneScan5 = 0;
           do {
-            if (*(char *)((int)&fr.extraSourceSelectSlot + laneScan5) != '\x04') {
+            if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneScan5) != '\x04') {
               foundConstant = true;
               (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexB,laneScan5,selectLaneB);
             }
@@ -7029,7 +7023,7 @@ setIsMixB:
 setLaneD:
     laneD = 0;
     do {
-      if (*(char *)((int)&fr.extraSourceSelectSlot + laneD) != '\x04') {
+      if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 0))) + laneD) != '\x04') {
         (**(code **)(*mergedInst + 0x88))(mergedInst,otherIndexB,laneD,selectedLane);
       }
       moreLanes = laneD != 3;
@@ -7039,16 +7033,16 @@ setLaneD:
 setLaneE:
   laneE = 0;
   do {
-    if (*(char *)((int)&fr.movDestSelectSlot + laneE) != '\x01') {
+    if (*(char *)((int)& (*((unsigned int *)((char *)&fr + 4))) + laneE) != '\x01') {
       isMixResult = (**(code **)(*operandVReg + 0x60))(operandVReg);
       if (isMixResult == 0) {
-        (**(code **)(*mergedInst + 0x88))(mergedInst,matchedSrcIndex,laneE,*(undefined1 *)((int)&fr.movSrc1SelectSlot + laneE))
+        (**(code **)(*mergedInst + 0x88))(mergedInst,matchedSrcIndex,laneE,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 20))) + laneE))
         ;
       }
       else {
         operandRecord3 = IRInst__getOperandRecord(operandVReg,0);
         firstUnwrittenComponentResult = SelectWord__firstUnwrittenComponent(*(undefined4 *)(operandRecord3 + 0x10));
-        (**(code **)(*operandVReg + 0x88))(operandVReg,1,firstUnwrittenComponentResult,*(undefined1 *)((int)&fr.movSrc1SelectSlot + laneE));
+        (**(code **)(*operandVReg + 0x88))(operandVReg,1,firstUnwrittenComponentResult,*(undefined1 *)((int)& (*((unsigned int *)((char *)&fr + 20))) + laneE));
         (**(code **)(*mergedInst + 0x88))(mergedInst,matchedSrcIndex,laneE,firstUnwrittenComponentResult);
         *(undefined1 *)((int)operandVReg + firstUnwrittenComponentResult + 0x9c) = 0;
       }
@@ -7062,13 +7056,13 @@ setLaneE:
   else {
     operandVReg[0x58] = *(int *)(pass + 0x478) + 1;
   }
-  if (fr.lastOperandSourceSlot != 0) {
-    IRInst__setLastOperandFromRecord(mergedInst,&fr.lastOperandRecordSlot,0,*(undefined4 *)(pass + 8));
-    if (*(int *)(pass + 0x478) < *(int *)(fr.lastOperandSourceSlot + 0x160)) {
-      *(int *)(fr.lastOperandSourceSlot + 0x160) = *(int *)(fr.lastOperandSourceSlot + 0x160) + 1;
+  if ((*((int *)((char *)&fr + 32))) != 0) {
+    IRInst__setLastOperandFromRecord(mergedInst,((unsigned int *)((char *)&fr + 28)),0,*(undefined4 *)(pass + 8));
+    if (*(int *)(pass + 0x478) < *(int *)((*((int *)((char *)&fr + 32))) + 0x160)) {
+      *(int *)((*((int *)((char *)&fr + 32))) + 0x160) = *(int *)((*((int *)((char *)&fr + 32))) + 0x160) + 1;
     }
     else {
-      *(int *)(fr.lastOperandSourceSlot + 0x160) = *(int *)(pass + 0x478) + 1;
+      *(int *)((*((int *)((char *)&fr + 32))) + 0x160) = *(int *)(pass + 0x478) + 1;
     }
   }
   mergedInst[0x58] = movDepthAboveBase + *(int *)(pass + 0x478);

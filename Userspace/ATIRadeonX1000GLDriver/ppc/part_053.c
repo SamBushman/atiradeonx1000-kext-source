@@ -2303,21 +2303,20 @@ int evaluateConstantComparison(inst, resultKnownOut)
   undefined4 laneMask;
   int gotConstant;
   bool comparisonResult;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int src1KindSlot;   /* -0x48 */
     float src1ValueSlot;   /* -0x44 */
     undefined1 pad_10 [16];
     int src2KindSlot;   /* -0x30 */
     float src2ValueSlot;   /* -0x2c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   laneMask = laneWord01010100_001b2d70;
-  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,&fr.src1KindSlot);
-  if ((((gotConstant == 0) || (fr.src1KindSlot != 2)) ||
-      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,&fr.src2KindSlot), gotConstant == 0)) || (fr.src2KindSlot != 2)) {
+  gotConstant = IRInst__getUniformSourceConstant(inst,1,laneWord01010100_001b2d70,((int *)((char *)&fr + 0)));
+  if ((((gotConstant == 0) || ((*((int *)((char *)&fr + 0))) != 2)) ||
+      (gotConstant = IRInst__getUniformSourceConstant(inst,2,laneMask,((int *)((char *)&fr + 24))), gotConstant == 0)) || ((*((int *)((char *)&fr + 24))) != 2)) {
     comparisonResult = false;
     *resultKnownOut = 0;
   }
@@ -2325,22 +2324,22 @@ int evaluateConstantComparison(inst, resultKnownOut)
     comparisonResult = false;
     switch(*(undefined4 *)(inst + 300)) {
     case 0:
-      comparisonResult = fr.src1ValueSlot == fr.src2ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 4))) == (*((float *)((char *)&fr + 28)));
       break;
     case 1:
-      comparisonResult = fr.src1ValueSlot != fr.src2ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 4))) != (*((float *)((char *)&fr + 28)));
       break;
     case 2:
-      comparisonResult = fr.src2ValueSlot < fr.src1ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 28))) < (*((float *)((char *)&fr + 4)));
       break;
     case 3:
-      comparisonResult = fr.src2ValueSlot <= fr.src1ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 28))) <= (*((float *)((char *)&fr + 4)));
       break;
     case 4:
-      comparisonResult = fr.src1ValueSlot < fr.src2ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 4))) < (*((float *)((char *)&fr + 28)));
       break;
     case 5:
-      comparisonResult = fr.src1ValueSlot <= fr.src2ValueSlot;
+      comparisonResult = (*((float *)((char *)&fr + 4))) <= (*((float *)((char *)&fr + 28)));
     }
     *resultKnownOut = 1;
   }

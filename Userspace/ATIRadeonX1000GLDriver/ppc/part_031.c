@@ -755,15 +755,14 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   int scaleExponentWord;
   int program;
   int otherIndex;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 128; base -128): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 120), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     undefined4 lastOperandRecordSlot;   /* -0x78 */
     int lastOperandSourceSlot;   /* -0x74 */
     undefined1 pad_10 [12];
     undefined4 lastOperandFlagsSlot;   /* -0x64 */
     undefined1 tail_pad [64];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   
   program = *(int *)(compiler + 0x6c4);
   nextLink = inst[2];
@@ -772,13 +771,13 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   useCount = IRInst__useCount(inst,program);
   operandRecord3 = IRInst__getOperandRecord(inst,0);
   destSelect = *(int *)(operandRecord3 + 0x10);
-  fr.lastOperandFlagsSlot = 0;
-  fr.lastOperandRecordSlot = 0;
-  fr.lastOperandSourceSlot = 0;
+  (*((unsigned int *)((char *)&fr + 20))) = 0;
+  (*((unsigned int *)((char *)&fr + 0))) = 0;
+  (*((int *)((char *)&fr + 4))) = 0;
   outputClampFlag = inst[0x48];
   scaleExponentWord = inst[0x49];
   if ((inst[5] & 0x200U) != 0) {
-    IRInst__readLastOperand(inst,&fr.lastOperandRecordSlot);
+    IRInst__readLastOperand(inst,((unsigned int *)((char *)&fr + 0)));
   }
   operandVReg = IRInst__getOperandSource(inst,operandIndex);
   operandModifiers = inst[operandIndex * 6 + 0x28];
@@ -810,8 +809,8 @@ int IRInst__replaceWithMovOfSource(inst, operandIndex, trackUses, compiler)
   IROperand__setModifierBits(inst + 0x29,2,operandModifiers >> 1 & 1);
   operandRecord2 = IRInst__getOperandRecord(inst,1);
   *(undefined4 *)(operandRecord2 + 0x10) = operandSelect;
-  if (fr.lastOperandSourceSlot != 0) {
-    IRInst__setLastOperandFromRecord(inst,&fr.lastOperandRecordSlot,trackUses,compiler);
+  if ((*((int *)((char *)&fr + 4))) != 0) {
+    IRInst__setLastOperandFromRecord(inst,((unsigned int *)((char *)&fr + 0)),trackUses,compiler);
   }
   return Block__insertInstBefore(ownerBlock,nextLink,inst);
 }

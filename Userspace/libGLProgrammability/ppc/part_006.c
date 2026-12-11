@@ -1454,7 +1454,7 @@ int TSymbolTableLevel__clone(this, map)
   undefined4 staleR6;
   undefined4 staleR7;
   undefined4 staleR8;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 144; base -144): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 144), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
     int iterSlot [4];   /* -0x90 */
     int treeEndSlot;   /* -0x80 */
@@ -1470,8 +1470,8 @@ int TSymbolTableLevel__clone(this, map)
     int *pairSymbolSlot;   /* -0x48 */
     undefined1 pad_4c [4];
     undefined4 destroyAllocSlot [6];   /* -0x40 */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
   newLevel = (undefined4 *)TPoolAllocator__allocate(poolAllocator,0x10);
@@ -1486,30 +1486,30 @@ int TSymbolTableLevel__clone(this, map)
   *(undefined4 *)(newLevel[1] + 8) = newLevel[1];
   headerOrNewRefCount = newLevel[1];
   *(int *)(headerOrNewRefCount + 0xc) = headerOrNewRefCount;
-  fr.treeEndSlot = *(int *)(this + 4);
-  fr.iterSlot[0] = *(int *)(fr.treeEndSlot + 8);
-  if (fr.iterSlot[0] != fr.treeEndSlot) {
+  (*((int *)((char *)&fr + 16))) = *(int *)(this + 4);
+  ((int *)((char *)&fr + 0))[0] = *(int *)((*((int *)((char *)&fr + 16))) + 8);
+  if (((int *)((char *)&fr + 0))[0] != (*((int *)((char *)&fr + 16)))) {
     do {
-      clonedSymbol = (int *)(**(code **)(**(int **)(fr.iterSlot[0] + 0x18) + 0x18))
-                                (*(int **)(fr.iterSlot[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
-      fr.unusedInsertWordSlot = 0;
+      clonedSymbol = (int *)(**(code **)(**(int **)(((int *)((char *)&fr + 0))[0] + 0x18) + 0x18))
+                                (*(int **)(((int *)((char *)&fr + 0))[0] + 0x18),map,insertKeyPtr,staleR6,staleR7,staleR8,headerOrNewRefCount);
+      (*((unsigned int *)((char *)&fr + 36))) = 0;
       symbolName = (unsigned char *)(**(code **)(*clonedSymbol + 8))(clonedSymbol);
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.nameCopyAllocSlot,symbolName);
-      insertKeyPtr = &fr.nameCopyAllocSlot;
-      fr.pairSymbolSlot = clonedSymbol;
-      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&fr.insertResultAllocSlot,newLevel,&fr.nameCopyAllocSlot);
-      fr.insertIterSlot = fr.insertResultAllocSlot;
-      refCountPtr = (int *)(fr.nameCopyDataSlot + -4);
-      fr.unusedInsertWordSlot = fr.insertResultDataSlot;
-      fr.destroyAllocSlot[0] = fr.nameCopyAllocSlot;
+      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(((unsigned int *)((char *)&fr + 64)),symbolName);
+      insertKeyPtr = ((unsigned int *)((char *)&fr + 64));
+      (*((int * *)((char *)&fr + 72))) = clonedSymbol;
+      std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)& (*((unsigned int *)((char *)&fr + 48))),newLevel,((unsigned int *)((char *)&fr + 64)));
+      (*((unsigned int *)((char *)&fr + 32))) = (*((unsigned int *)((char *)&fr + 48)));
+      refCountPtr = (int *)((*((int *)((char *)&fr + 68))) + -4);
+      (*((unsigned int *)((char *)&fr + 36))) = (*((unsigned int *)((char *)&fr + 52)));
+      ((unsigned int *)((char *)&fr + 80))[0] = (*((unsigned int *)((char *)&fr + 64)));
       oldRefCount = atomicAddWord(refCountPtr,-1);
       if (oldRefCount < 1) {
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(fr.nameCopyDataSlot + -0xc),fr.destroyAllocSlot);
+                  ((unsigned char *)((*((int *)((char *)&fr + 68))) + -0xc),((unsigned int *)((char *)&fr + 80)));
       }
-      std___Rb_tree_base_iterator___M_increment((unsigned char *)fr.iterSlot);
-      fr.treeEndSlot = *(int *)(this + 4);
-    } while (fr.iterSlot[0] != fr.treeEndSlot);
+      std___Rb_tree_base_iterator___M_increment((unsigned char *)((int *)((char *)&fr + 0)));
+      (*((int *)((char *)&fr + 16))) = *(int *)(this + 4);
+    } while (((int *)((char *)&fr + 0))[0] != (*((int *)((char *)&fr + 16))));
   }
   return newLevel;
 }

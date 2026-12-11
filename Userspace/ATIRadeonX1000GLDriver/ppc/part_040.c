@@ -81,15 +81,15 @@ int Program__removeUnreachableBlocks(program)
   uint loopIndex;
   int block;
   int nextBlock;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [12];
+    undefined1 pad_0 [4];
     undefined4 predVectorCopyCapacitySlot;   /* -0x44 */
     undefined4 predVectorCopyCountSlot;   /* -0x40 */
     undefined4 predVectorCopyDataSlot;   /* -0x3c */
     undefined4 predVectorCopyArenaSlot;   /* -0x38 */
     undefined1 tail_pad [68];
-  } fr __attribute__((aligned(16)));
+  } fr __attribute__((aligned(8)));
   
   entryBlock = *(int *)(program + 0x3a0);
   do {
@@ -106,16 +106,16 @@ int Program__removeUnreachableBlocks(program)
           predecessorBlock = *(int *)(blockPredecessorTotal + *(int *)(*(int *)(block + 0xd0) + 8));
           if (predecessorBlock != 0) {
             successorPredVector = *(undefined4 **)(predecessorBlock + 0xd4);
-            fr.predVectorCopyArenaSlot = successorPredVector[3];
-            fr.predVectorCopyCapacitySlot = *successorPredVector;
-            fr.predVectorCopyCountSlot = successorPredVector[1];
-            fr.predVectorCopyDataSlot = successorPredVector[2];
-            Vector__removeValue(&fr.predVectorCopyCapacitySlot,block);
+            (*((unsigned int *)((char *)&fr + 16))) = successorPredVector[3];
+            (*((unsigned int *)((char *)&fr + 4))) = *successorPredVector;
+            (*((unsigned int *)((char *)&fr + 8))) = successorPredVector[1];
+            (*((unsigned int *)((char *)&fr + 12))) = successorPredVector[2];
+            Vector__removeValue(((unsigned int *)((char *)&fr + 4)),block);
             predecessorCount = Block__predecessorCount(predecessorBlock);
             if (predecessorCount == 0) {
               removedAny = true;
             }
-            Arena__free(fr.predVectorCopyArenaSlot,fr.predVectorCopyDataSlot);
+            Arena__free((*((unsigned int *)((char *)&fr + 16))),(*((unsigned int *)((char *)&fr + 12))));
           }
           blockPredecessorTotal = blockPredecessorTotal + 4;
         }

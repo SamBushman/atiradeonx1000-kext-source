@@ -3704,15 +3704,14 @@ int arbfpUpdateConstantsFp24(context, fpProgram, unusedArg3, unusedArg4)
   int entryOffset;
   int hwConstants;
   int paramEntry;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 80; base -80): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 72), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     float paramXSlot;   /* -0x48 */
     float paramYSlot;   /* -0x44 */
     float paramZSlot;   /* -0x40 */
     float paramWSlot;   /* -0x3c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   fpInfo = *(int *)(fpProgram + 0x74);
   hwConstants = *(int *)(*(int *)(((unsigned char *)0x00001130) + context) * 4 + *(int *)(fpProgram + 0x70));
@@ -3722,11 +3721,11 @@ int arbfpUpdateConstantsFp24(context, fpProgram, unusedArg3, unusedArg4)
     do {
       paramEntry = entryOffset + *(int *)(fpInfo + 0x80);
       if (*(int *)(paramEntry + 8) != 0x34) {
-        arbfpFetchParameterValue(context,paramEntry,&fr.paramXSlot,unusedArg4);
-        fp24X = ((uint (*)())floatToFp24)((double)fr.paramXSlot);
-        fp24Y = ((uint (*)())floatToFp24)((double)fr.paramYSlot);
-        fp24Z = ((uint (*)())floatToFp24)((double)fr.paramZSlot);
-        fp24W = ((uint (*)())floatToFp24)((double)fr.paramWSlot);
+        arbfpFetchParameterValue(context,paramEntry,((float *)((char *)&fr + 0)),unusedArg4);
+        fp24X = ((uint (*)())floatToFp24)((double)(*((float *)((char *)&fr + 0))));
+        fp24Y = ((uint (*)())floatToFp24)((double)(*((float *)((char *)&fr + 4))));
+        fp24Z = ((uint (*)())floatToFp24)((double)(*((float *)((char *)&fr + 8))));
+        fp24W = ((uint (*)())floatToFp24)((double)(*((float *)((char *)&fr + 12))));
         constRegOffset = *(int *)(paramEntry + 4) * 0x10;
         slotPtr = constRegOffset + hwConstants;
         if ((((fp24X == *(int *)(slotPtr + 0x8c)) && (fp24Y == *(int *)(slotPtr + 0x90))) &&

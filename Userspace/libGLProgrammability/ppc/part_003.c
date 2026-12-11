@@ -2587,7 +2587,7 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
   int uniqueId;
   undefined4 symbolTableLevel;
   undefined8 nameStringAllocationPair;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 112; base -112): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 112), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
     undefined4 allocatorArgSlot [4];   /* -0x70 */
     undefined4 insertResultFirstSlot;   /* -0x60 */
@@ -2601,8 +2601,8 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     int *mapEntryVariableSlot;   /* -0x38 */
     undefined1 pad_3c [4];
     undefined4 destroyAllocatorArgSlot [6];   /* -0x30 */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   if (language == 1) {
     fragDataArraySize = *(int *)(builtInResource + 0x2c);
@@ -2615,8 +2615,8 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     staleR4 = (undefined4)nameStringAllocationPair;
     nameString = (void *)0x0;
     if (this != (void *)0x0) {
-      fr.allocatorArgSlot[0] = GetGlobalPoolAllocator();
-      builtInResource = (unsigned char *)fr.allocatorArgSlot;
+      ((unsigned int *)((char *)&fr + 0))[0] = GetGlobalPoolAllocator();
+      builtInResource = (unsigned char *)((unsigned int *)((char *)&fr + 0));
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(this,nameChars,builtInResource);
       nameString = this;
       staleR4 = r4Out0;
@@ -2645,19 +2645,19 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource(langua
     symbolTable[3] = uniqueId + 1;
     variable[2] = uniqueId + 1;
     symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
-    fr.insertResultSecondSlot = 0;
+    (*((unsigned int *)((char *)&fr + 20))) = 0;
     variableNameRef = (unsigned char *)(**(code **)(*variable + 8))(variable,staleR4,builtInResource,scratchR6,scratchR7,scratchR8,0);
-    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&fr.nameCopyAllocatorSlot,variableNameRef);
-    fr.mapEntryVariableSlot = variable;
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&fr.mapInsertFirstSlot,symbolTableLevel,&fr.nameCopyAllocatorSlot);
-    fr.insertResultFirstSlot = fr.mapInsertFirstSlot;
-    refCountPtr = (int *)(fr.nameCopyCharsSlot + -4);
-    fr.insertResultSecondSlot = fr.mapInsertSecondSlot;
-    fr.destroyAllocatorArgSlot[0] = fr.nameCopyAllocatorSlot;
+    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(((unsigned int *)((char *)&fr + 48)),variableNameRef);
+    (*((int * *)((char *)&fr + 56))) = variable;
+    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)& (*((unsigned int *)((char *)&fr + 32))),symbolTableLevel,((unsigned int *)((char *)&fr + 48)));
+    (*((unsigned int *)((char *)&fr + 16))) = (*((unsigned int *)((char *)&fr + 32)));
+    refCountPtr = (int *)((*((int *)((char *)&fr + 52))) + -4);
+    (*((unsigned int *)((char *)&fr + 20))) = (*((unsigned int *)((char *)&fr + 36)));
+    ((unsigned int *)((char *)&fr + 64))[0] = (*((unsigned int *)((char *)&fr + 48)));
     oldRefCount = atomicAddWord(refCountPtr,-1);
     if (oldRefCount < 1) {
       __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                ((unsigned char *)(fr.nameCopyCharsSlot + -0xc),fr.destroyAllocatorArgSlot);
+                ((unsigned char *)((*((int *)((char *)&fr + 52))) + -0xc),((unsigned int *)((char *)&fr + 64)));
     }
   }
   return;

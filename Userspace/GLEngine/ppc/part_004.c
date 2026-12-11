@@ -2647,7 +2647,7 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
   int materialSlot;
   uint lastFaceSlot;
   double shininess;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 64; base -64): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 64), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
     float colorRedSlot;   /* -0x40 */
     float colorGreenSlot;   /* -0x3c */
@@ -2655,114 +2655,114 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
     float colorAlphaSlot;   /* -0x34 */
     undefined4 intToDoubleHighSlot;   /* -0x30 */
     uint maxShininessBiasedSlot;   /* -0x2c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   if (((*(char *)(glContext + 0x7580) != '\0') && (-1 < *(short *)(glContext + 0x4a10))) &&
      (*(char *)(glContext + 0x4664) == '\0')) {
     ((undefined4 (*)())_gleForceToSoftwareTCL)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
   }
   if (pname == (undefined *)0x1600) {
-    fr.colorAlphaSlot = params[3];
-    fr.colorRedSlot = *params;
-    fr.colorGreenSlot = params[1];
-    fr.colorBlueSlot = params[2];
+    (*((float *)((char *)&fr + 12))) = params[3];
+    (*((float *)((char *)&fr + 0))) = *params;
+    (*((float *)((char *)&fr + 4))) = params[1];
+    (*((float *)((char *)&fr + 8))) = params[2];
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_E(glContext,&fr.colorRedSlot);
+      _gleLightMaterialRGBAChange_B_E(glContext,((float *)((char *)&fr + 0)));
       goto reapplyColorMaterialChange;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_E(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_F_E(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_E(glContext,&fr.colorRedSlot);
+      _gleLightMaterialRGBAChange_FB_E(glContext,((float *)((char *)&fr + 0)));
       goto reapplyColorMaterialChange;
     }
   }
   else if (pname < (undefined *)0x1601) {
     if (pname == ((unsigned char *)0x00001201)) {
-      fr.colorAlphaSlot = params[3];
-      fr.colorRedSlot = *params;
-      fr.colorGreenSlot = params[1];
-      fr.colorBlueSlot = params[2];
+      (*((float *)((char *)&fr + 12))) = params[3];
+      (*((float *)((char *)&fr + 0))) = *params;
+      (*((float *)((char *)&fr + 4))) = params[1];
+      (*((float *)((char *)&fr + 8))) = params[2];
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_D(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_B_D(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_D(glContext,&fr.colorRedSlot);
+          _gleLightMaterialRGBAChange_F_D(glContext,((float *)((char *)&fr + 0)));
           goto reapplyColorMaterialChange;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_D(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_FB_D(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
     }
     else if (((unsigned char *)0x00001201) < pname) {
       if (pname == ((unsigned char *)0x00001202)) {
-        fr.colorAlphaSlot = params[3];
-        fr.colorRedSlot = *params;
-        fr.colorGreenSlot = params[1];
-        fr.colorBlueSlot = params[2];
+        (*((float *)((char *)&fr + 12))) = params[3];
+        (*((float *)((char *)&fr + 0))) = *params;
+        (*((float *)((char *)&fr + 4))) = params[1];
+        (*((float *)((char *)&fr + 8))) = params[2];
         if (face == 0x405) {
-          _gleLightMaterialRGBAChange_B_S(glContext,&fr.colorRedSlot);
+          _gleLightMaterialRGBAChange_B_S(glContext,((float *)((char *)&fr + 0)));
           goto reapplyColorMaterialChange;
         }
         if (face < 0x406) {
           if (face == 0x404) {
-            _gleLightMaterialRGBAChange_F_S(glContext,&fr.colorRedSlot);
+            _gleLightMaterialRGBAChange_F_S(glContext,((float *)((char *)&fr + 0)));
             goto reapplyColorMaterialChange;
           }
         }
         else if (face == 0x408) {
-          _gleLightMaterialRGBAChange_FB_S(glContext,&fr.colorRedSlot);
+          _gleLightMaterialRGBAChange_FB_S(glContext,((float *)((char *)&fr + 0)));
           goto reapplyColorMaterialChange;
         }
       }
     }
     else if (pname == ((unsigned char *)0x00001200)) {
-      fr.colorAlphaSlot = params[3];
-      fr.colorRedSlot = *params;
-      fr.colorGreenSlot = params[1];
-      fr.colorBlueSlot = params[2];
+      (*((float *)((char *)&fr + 12))) = params[3];
+      (*((float *)((char *)&fr + 0))) = *params;
+      (*((float *)((char *)&fr + 4))) = params[1];
+      (*((float *)((char *)&fr + 8))) = params[2];
       if (face == 0x405) {
-        _gleLightMaterialRGBAChange_B_A(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_B_A(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
       if (face < 0x406) {
         if (face == 0x404) {
-          _gleLightMaterialRGBAChange_F_A(glContext,&fr.colorRedSlot);
+          _gleLightMaterialRGBAChange_F_A(glContext,((float *)((char *)&fr + 0)));
           goto reapplyColorMaterialChange;
         }
       }
       else if (face == 0x408) {
-        _gleLightMaterialRGBAChange_FB_A(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_FB_A(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
     }
   }
   else if (pname == (undefined *)0x1602) {
-    fr.colorAlphaSlot = params[3];
-    fr.colorRedSlot = *params;
-    fr.colorGreenSlot = params[1];
-    fr.colorBlueSlot = params[2];
+    (*((float *)((char *)&fr + 12))) = params[3];
+    (*((float *)((char *)&fr + 0))) = *params;
+    (*((float *)((char *)&fr + 4))) = params[1];
+    (*((float *)((char *)&fr + 8))) = params[2];
     if (face == 0x405) {
-      _gleLightMaterialRGBAChange_B_AD(glContext,&fr.colorRedSlot);
+      _gleLightMaterialRGBAChange_B_AD(glContext,((float *)((char *)&fr + 0)));
       goto reapplyColorMaterialChange;
     }
     if (face < 0x406) {
       if (face == 0x404) {
-        _gleLightMaterialRGBAChange_F_AD(glContext,&fr.colorRedSlot);
+        _gleLightMaterialRGBAChange_F_AD(glContext,((float *)((char *)&fr + 0)));
         goto reapplyColorMaterialChange;
       }
     }
     else if (face == 0x408) {
-      _gleLightMaterialRGBAChange_FB_AD(glContext,&fr.colorRedSlot);
+      _gleLightMaterialRGBAChange_FB_AD(glContext,((float *)((char *)&fr + 0)));
       goto reapplyColorMaterialChange;
     }
   }
@@ -2770,9 +2770,9 @@ void _glMaterialfv_Exec(int glContext,uint face,undefined *pname,float *params,d
     if (pname < (undefined *)0x1602) {
       shininess = (double)*params;
       if (!(shininess < (double)FLOAT_00108e50)) {
-        fr.intToDoubleHighSlot = 0x43300000;
-        fr.maxShininessBiasedSlot = *(uint *)(*(int *)(glContext + 0x468c) + 0xa0) ^ 0x80000000;
-        if (!((double)(float)((double)CONCAT44(0x43300000,fr.maxShininessBiasedSlot) - DOUBLE_00108d58) <
+        (*((unsigned int *)((char *)&fr + 16))) = 0x43300000;
+        (*((unsigned int *)((char *)&fr + 20))) = *(uint *)(*(int *)(glContext + 0x468c) + 0xa0) ^ 0x80000000;
+        if (!((double)(float)((double)CONCAT44(0x43300000,(*((unsigned int *)((char *)&fr + 20)))) - DOUBLE_00108d58) <
              shininess)) {
           if (face == 0x405) {
             ((void (*)())_gleLightMaterialShineChange_B)(glContext,shininess);

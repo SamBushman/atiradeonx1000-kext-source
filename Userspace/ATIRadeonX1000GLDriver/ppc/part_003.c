@@ -4405,63 +4405,62 @@ int gld_updateScissorRect(ctx)
   int scissorHeight;
   int renderHeight;
   int scratchInt3;
-  /* the stock frame slots of this function as ONE object, members at their stock offsets (struct offset = stock distance below the caller r1 + 48; base -48): #323 */
+  /* the stock frame of this function as ONE object (#323): layout = the stock frame slots at their stock offsets (struct offset = stock distance below the caller r1 + 40), size and alignment as the link step's ghidra_frame array; slots are accessed as (*(T *)((char *)&fr + K)) exactly as rewrites.mirror_frame writes them */
   struct {
-    undefined1 pad_0 [8];
     int rectXSlot;   /* -0x28 */
     int rectYSlot;   /* -0x24 */
     int rectWidthOrRightSlot;   /* -0x20 */
     int rectHeightOrBottomSlot;   /* -0x1c */
-    undefined1 tail_pad [72];
-  } fr __attribute__((aligned(16)));
+    undefined1 tail_pad [64];
+  } fr __attribute__((aligned(8)));
   
   *(undefined1 *)(ctx + 0x2a5e) = 1;
   scratchInt3 = *(int *)(ctx + 0x10);
   if (((unsigned char *)0x00003190)[scratchInt3] == '\0') {
-    fr.rectWidthOrRightSlot = *(int *)(ctx + 0x15c);
-    fr.rectHeightOrBottomSlot = *(int *)(ctx + 0x160);
-    fr.rectXSlot = 0;
-    fr.rectYSlot = 0;
+    (*((int *)((char *)&fr + 8))) = *(int *)(ctx + 0x15c);
+    (*((int *)((char *)&fr + 12))) = *(int *)(ctx + 0x160);
+    (*((int *)((char *)&fr + 0))) = 0;
+    (*((int *)((char *)&fr + 4))) = 0;
   }
   else {
-    fr.rectXSlot = *(int *)(((unsigned char *)0x00003180) + scratchInt3);
+    (*((int *)((char *)&fr + 0))) = *(int *)(((unsigned char *)0x00003180) + scratchInt3);
     if (((unsigned char *)0x00002b7c)[ctx] == '\0') {
-      fr.rectYSlot = *(int *)(((unsigned char *)0x00003184) + scratchInt3);
+      (*((int *)((char *)&fr + 4))) = *(int *)(((unsigned char *)0x00003184) + scratchInt3);
       scissorHeight = *(int *)(((unsigned char *)0x0000318c) + scratchInt3);
       renderHeight = *(int *)(ctx + 0x160);
     }
     else {
       scissorHeight = *(int *)(((unsigned char *)0x0000318c) + scratchInt3);
       renderHeight = *(int *)(ctx + 0x160);
-      fr.rectYSlot = renderHeight - (*(int *)(((unsigned char *)0x00003184) + scratchInt3) + scissorHeight);
+      (*((int *)((char *)&fr + 4))) = renderHeight - (*(int *)(((unsigned char *)0x00003184) + scratchInt3) + scissorHeight);
     }
     scratchInt3 = *(int *)(((unsigned char *)0x00003188) + scratchInt3);
-    if (fr.rectXSlot < 0) {
-      scratchInt3 = scratchInt3 + fr.rectXSlot;
-      fr.rectXSlot = 0;
+    if ((*((int *)((char *)&fr + 0))) < 0) {
+      scratchInt3 = scratchInt3 + (*((int *)((char *)&fr + 0)));
+      (*((int *)((char *)&fr + 0))) = 0;
     }
-    if (fr.rectYSlot < 0) {
-      scissorHeight = scissorHeight + fr.rectYSlot;
-      fr.rectYSlot = 0;
+    if ((*((int *)((char *)&fr + 4))) < 0) {
+      scissorHeight = scissorHeight + (*((int *)((char *)&fr + 4)));
+      (*((int *)((char *)&fr + 4))) = 0;
     }
-    fr.rectWidthOrRightSlot = *(int *)(ctx + 0x15c) - fr.rectXSlot;
-    if (scratchInt3 <= fr.rectWidthOrRightSlot) {
-      fr.rectWidthOrRightSlot = scratchInt3;
+    (*((int *)((char *)&fr + 8))) = *(int *)(ctx + 0x15c) - (*((int *)((char *)&fr + 0)));
+    if (scratchInt3 <= (*((int *)((char *)&fr + 8)))) {
+      (*((int *)((char *)&fr + 8))) = scratchInt3;
     }
-    fr.rectHeightOrBottomSlot = renderHeight - fr.rectYSlot;
-    if (scissorHeight <= renderHeight - fr.rectYSlot) {
-      fr.rectHeightOrBottomSlot = scissorHeight;
+    (*((int *)((char *)&fr + 12))) = renderHeight - (*((int *)((char *)&fr + 4)));
+    if (scissorHeight <= renderHeight - (*((int *)((char *)&fr + 4)))) {
+      (*((int *)((char *)&fr + 12))) = scissorHeight;
     }
-    if (fr.rectWidthOrRightSlot < 1) {
+    if ((*((int *)((char *)&fr + 8))) < 1) {
       return;
     }
-    if (fr.rectHeightOrBottomSlot < 1) {
+    if ((*((int *)((char *)&fr + 12))) < 1) {
       return;
     }
   }
-  fr.rectWidthOrRightSlot = fr.rectXSlot + fr.rectWidthOrRightSlot;
-  fr.rectHeightOrBottomSlot = fr.rectYSlot + fr.rectHeightOrBottomSlot;
-  gldDrawInternalRect(ctx + 0x240,0,0,&fr.rectXSlot,0);
+  (*((int *)((char *)&fr + 8))) = (*((int *)((char *)&fr + 0))) + (*((int *)((char *)&fr + 8)));
+  (*((int *)((char *)&fr + 12))) = (*((int *)((char *)&fr + 4))) + (*((int *)((char *)&fr + 12)));
+  gldDrawInternalRect(ctx + 0x240,0,0,((int *)((char *)&fr + 0)),0);
   return;
 }
 
