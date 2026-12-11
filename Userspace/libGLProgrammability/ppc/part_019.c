@@ -139,55 +139,63 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
   undefined4 elseReverseTable;
   int operandCursor;
   int endifChunkHome;
-  undefined1 condInfo0 [8];
-  undefined1 condInfo0Rest [40];
-  undefined1 condInfo1 [48];
-  uint opFrame [42] __attribute__((aligned(16)));   /* ONE frame object at the stock layout, r1+0xe0..0x188 (issue #322): [0..9] the 0x28-byte register-key/type-info object (r1+0xe0); [4..] the size-pair op (r1+0xf0, 0x38 bytes, overlays keyInfo[4..]); [12..] op1 and op2 (r1+0x110, the same storage in the stock, 0x38 bytes; op+0x20 is also the hash-set iterator at r1+0x130); [28..] op3 (r1+0x150). The callees (_PPStreamInsertOperation*, the hash-set iterator) read the whole 0x38-byte operation / the iterator struct, so the objects must be contiguous as in the stock. */
-  undefined1 *srcInfoPtrs;
-  int srcInfoPtrs1;
-  int srcInfoPtrs2;
-  uint srcNegateFlags [4];
-  int srcBroadcastFlags [4];
-  undefined1 *condInfos [2];
-  undefined8 condOpcodes;
-  int branchTables [10];
-  uint anlSrcBank0;
-  undefined4 anlSrcBank1;
-  uint anlSrcNumber0;
-  undefined4 anlSrcNumber1;
-  uint anlSrcNegate0;
-  undefined4 anlSrcNegate1;
-  int selectScratch [3];
-  int *anlSrcSizesPtr;
-  uint *anlSrcBanksPtr;
-  uint *anlSrcNumbersPtr;
-  uint *anlSrcNegatesPtr;
-  undefined1 *anlSrcLoopEnd;
+  /* The stock frame r1+0x40..0x230 as ONE object with every member at its stock offset (member offset + 0x40), so the function no longer depends on the link step's
+     rewrites.mirror_frame to keep the objects adjacent (issue #322).  Offsets, widths and uses from the stock disassembly (EVIDENCE_flattenif_322.md). */
+  struct {
+    undefined1 condInfo0Slot [8];                 /* 0x40  first 0x30-byte condition-info block (with the next member) */
+    undefined1 condInfo0RestSlot [40];            /* 0x48 */
+    undefined1 condInfo1Slot [48];                /* 0x70  condInfo block 1 */
+    uint op1 [14];                            /* 0xa0  the 0x38-byte op record of the compare loop (hdr, type word, dest word, dest regnum, 4 src pairs, chunk+0x3c, text length) */
+    uint pad_d8 [2];                          /* 0xd8 */
+    uint opFrame [42];                        /* 0xe0  register info [0..9] / iterators / op records, see EVIDENCE_flattenif_322.md */
+    uint pad_188 [2];                         /* 0x188 */
+    undefined1 *srcInfoPtrsSlot;                  /* 0x190 three source-info pointers, indexed as an array */
+    int srcInfoPtrs1Slot;                         /* 0x194 */
+    int srcInfoPtrs2Slot;                         /* 0x198 */
+    uint pad_19c;                             /* 0x19c */
+    uint srcNegateFlagsSlot [4];                  /* 0x1a0 */
+    int srcBroadcastFlagsSlot [4];                /* 0x1b0 */
+    undefined1 *condInfosSlot [2];                /* 0x1c0 */
+    undefined8 condOpcodesSlot;                   /* 0x1c8 (stfd of a constant: two words {0, 10}) */
+    int branchTablesSlot [10];                    /* 0x1d0 */
+    uint anlSrcBank0Slot;                         /* 0x1f8 */
+    undefined4 anlSrcBank1Slot;                   /* 0x1fc */
+    uint anlSrcNumber0Slot;                       /* 0x200 */
+    undefined4 anlSrcNumber1Slot;                 /* 0x204 */
+    uint anlSrcNegate0Slot;                       /* 0x208 */
+    undefined4 anlSrcNegate1Slot;                 /* 0x20c */
+    int selectScratchSlot [3];                    /* 0x210 */
+    int *anlSrcSizesPtrSlot;                      /* 0x21c */
+    uint *anlSrcBanksPtrSlot;                     /* 0x220 */
+    uint *anlSrcNumbersPtrSlot;                   /* 0x224 */
+    uint *anlSrcNegatesPtrSlot;                   /* 0x228 */
+    undefined1 *anlSrcLoopEndSlot;                /* 0x22c */
+  } fr __attribute__((aligned(16)));
   
   condComponent = *(uint *)(ifChunk + 0x1c) >> 0x15 & 3;
-  condOpcodes = 10;
-  condInfos[1] = condInfo1;
-  condInfos[0] = condInfo0;
+  fr.condOpcodesSlot = 10;
+  fr.condInfosSlot[1] = fr.condInfo1Slot;
+  fr.condInfosSlot[0] = fr.condInfo0Slot;
   loopIndex = 0;
   loopByteOffset = 0;
   endifChunkHome = endifChunk;
   do {
-    opFrame[24] = *(undefined4 *)(ifChunk + 0x3c);
-    opFrame[15] = 0;
+    fr.op1[12] = *(undefined4 *)(ifChunk + 0x3c);
+    fr.op1[3] = 0;
     condPrecision = *(uint *)(ifChunk + 0x10) >> 0x12 & 3;
-    opFrame[16] = 0;
-    opFrame[17] = 0;
+    fr.op1[4] = 0;
+    fr.op1[5] = 0;
     condType = *(uint *)(ifChunk + 0x10) >> 0x17 & 7;
-    opFrame[18] = 0;
-    opFrame[19] = 0;
-    opFrame[20] = 0;
-    opFrame[21] = 0;
-    opFrame[22] = 0;
-    opFrame[23] = 0;
-    opFrame[25] = 0;
+    fr.op1[6] = 0;
+    fr.op1[7] = 0;
+    fr.op1[8] = 0;
+    fr.op1[9] = 0;
+    fr.op1[10] = 0;
+    fr.op1[11] = 0;
+    fr.op1[13] = 0;
     condDestWord = condComponent << 10;
-    opFrame[13] = condType << 0x17 | condPrecision << 0x12;
-    opFrame[12] = (*(uint *)((int)&condOpcodes + loopByteOffset) & 0xff) << 0x12 | 0x20000000;
+    fr.op1[1] = condType << 0x17 | condPrecision << 0x12;
+    fr.op1[0] = (*(uint *)((int)&fr.condOpcodesSlot + loopByteOffset) & 0xff) << 0x12 | 0x20000000;
     if (condComponent == 1) {
       condDestWord = 0x4400;
     }
@@ -202,22 +210,22 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
     else if (condComponent == 0) {
       condDestWord = 0x2000;
     }
-    opFrame[14] = condDestWord | 0x20000;
+    fr.op1[2] = condDestWord | 0x20000;
     addTempRegisterResult = _AddTempRegister(stream,condPrecision,condType,(condDestWord & 0xc00) >> 10);
-    opFrame[16] = (*(uint *)(ifChunk + 0x1c) >> 0x1b & 1) << 0x1b |
+    fr.op1[4] = (*(uint *)(ifChunk + 0x1c) >> 0x1b & 1) << 0x1b |
                 (*(uint *)(ifChunk + 0x1c) >> 0x17 & 7) << 0x17 |
-                condComponent << 0x15 | opFrame[16] & 0xf41fcfff;
-    opFrame[15] = CONCAT22((*(unsigned short *)((unsigned char *)&(opFrame[15]) + 0)),addTempRegisterResult);
-    opFrame[17] = CONCAT22((*(unsigned short *)((unsigned char *)&(opFrame[17]) + 0)),*(undefined2 *)(ifChunk + 0x22));
-    _PPStreamInsertOperationBeforeChunk(stream,&opFrame[12],0,0,ifChunk);
+                condComponent << 0x15 | fr.op1[4] & 0xf41fcfff;
+    fr.op1[3] = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.op1[3]) + 0)),addTempRegisterResult);
+    fr.op1[5] = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.op1[5]) + 0)),*(undefined2 *)(ifChunk + 0x22));
+    _PPStreamInsertOperationBeforeChunk(stream,fr.op1,0,0,ifChunk);
     loopIndex = loopIndex + 1;
-    *(uint *)(*(int *)((int)condInfos + loopByteOffset) + 4) = opFrame[14] >> 0x11 & 7;
-    **(uint **)((int)condInfos + loopByteOffset) = opFrame[15] & 0xffff;
-    *(uint *)(*(int *)((int)condInfos + loopByteOffset) + 8) = opFrame[13] >> 0x12 & 3;
-    *(uint *)(*(int *)((int)condInfos + loopByteOffset) + 0xc) = opFrame[13] >> 0x17 & 7;
-    condInfoSlot = (int *)((int)condInfos + loopByteOffset);
+    *(uint *)(*(int *)((int)fr.condInfosSlot + loopByteOffset) + 4) = fr.op1[2] >> 0x11 & 7;
+    **(uint **)((int)fr.condInfosSlot + loopByteOffset) = fr.op1[3] & 0xffff;
+    *(uint *)(*(int *)((int)fr.condInfosSlot + loopByteOffset) + 8) = fr.op1[1] >> 0x12 & 3;
+    *(uint *)(*(int *)((int)fr.condInfosSlot + loopByteOffset) + 0xc) = fr.op1[1] >> 0x17 & 7;
+    condInfoSlot = (int *)((int)fr.condInfosSlot + loopByteOffset);
     loopByteOffset = loopByteOffset + 4;
-    *(uint *)(*condInfoSlot + 0x10) = opFrame[14] >> 10 & 3;
+    *(uint *)(*condInfoSlot + 0x10) = fr.op1[2] >> 10 & 3;
   } while (loopIndex < 2);
   elseForwardTable = 0;
   elseReverseTable = 0;
@@ -229,53 +237,53 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
     elseReverseTable = _HashTableNew((*(uint *)(*(int *)(stream + 4) + 8) >> 5) + 1,regHashFunctionPtr,regEqualsFunctionPtr
                           );
   }
-  selectScratch[2] = _HashSetNew((*(uint *)(*(int *)(stream + 4) + 8) >> 5) + 1,regHashFunctionPtr,
+  fr.selectScratchSlot[2] = _HashSetNew((*(uint *)(*(int *)(stream + 4) + 8) >> 5) + 1,regHashFunctionPtr,
                             regEqualsFunctionPtr);
-  branchTables[0] = ifForwardTable;
-  branchTables[1] = elseForwardTable;
-  branchTables[2] = ifReverseTable;
-  branchTables[3] = elseReverseTable;
-  branchTables[4] = ifChunk;
-  branchTables[5] = elseChunk;
+  fr.branchTablesSlot[0] = ifForwardTable;
+  fr.branchTablesSlot[1] = elseForwardTable;
+  fr.branchTablesSlot[2] = ifReverseTable;
+  fr.branchTablesSlot[3] = elseReverseTable;
+  fr.branchTablesSlot[4] = ifChunk;
+  fr.branchTablesSlot[5] = elseChunk;
   if (elseChunk == 0) {
     elseChunk = endifChunkHome;
   }
   loopIndex = 0;
-  branchTables[6] = elseChunk;
+  fr.branchTablesSlot[6] = elseChunk;
   loopByteOffset = 0;
-  branchTables[7] = endifChunkHome;
+  fr.branchTablesSlot[7] = endifChunkHome;
   do {
-    branchOp = *(int *)((int)branchTables + loopByteOffset + 0x10);
+    branchOp = *(int *)((int)fr.branchTablesSlot + loopByteOffset + 0x10);
     if ((branchOp != 0) &&
-       (branchOp = *(int *)(branchOp + 8), branchOp != *(int *)((int)branchTables + loopByteOffset + 0x18))) {
-      anlSrcSizesPtr = branchTables + 8;
-      anlSrcBanksPtr = &anlSrcBank0;
-      anlSrcNumbersPtr = &anlSrcNumber0;
-      anlSrcNegatesPtr = &anlSrcNegate0;
-      anlSrcLoopEnd = condInfo0Rest;
+       (branchOp = *(int *)(branchOp + 8), branchOp != *(int *)((int)fr.branchTablesSlot + loopByteOffset + 0x18))) {
+      fr.anlSrcSizesPtrSlot = fr.branchTablesSlot + 8;
+      fr.anlSrcBanksPtrSlot = &fr.anlSrcBank0Slot;
+      fr.anlSrcNumbersPtrSlot = &fr.anlSrcNumber0Slot;
+      fr.anlSrcNegatesPtrSlot = &fr.anlSrcNegate0Slot;
+      fr.anlSrcLoopEndSlot = fr.condInfo0RestSlot;
       do {
         sourceCount = _GetValidArgs(branchOp);
         if (0 < sourceCount) {
           operandCursor = branchOp;
           do {
-            opFrame[1] = *(uint *)(operandCursor + 0x1c) >> 0x17 & 7;
-            opFrame[0] = (uint)*(ushort *)(operandCursor + 0x22);
+            fr.opFrame[1] = *(uint *)(operandCursor + 0x1c) >> 0x17 & 7;
+            fr.opFrame[0] = (uint)*(ushort *)(operandCursor + 0x22);
             tempInfo = (undefined4 *)
-                      _HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),opFrame);
+                      _HashTableGet(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset),fr.opFrame);
             if (tempInfo == (undefined4 *)0x0) {
-              ((int (*)())_GetRegisterTypeInfo)(stream,opFrame);
+              ((int (*)())_GetRegisterTypeInfo)(stream,fr.opFrame);
               srcOriginalCopy = _malloc(0x28);
-              _memcpy(srcOriginalCopy,opFrame,0x28);
+              _memcpy(srcOriginalCopy,fr.opFrame,0x28);
               tempInfo = (undefined4 *)_malloc(0x28);
-              _memcpy(tempInfo,opFrame,0x28);
+              _memcpy(tempInfo,fr.opFrame,0x28);
               tempInfo[1] = 1;
-              addTempRegisterResult2 = _AddTempRegister(stream,opFrame[2],opFrame[3],opFrame[4]);
+              addTempRegisterResult2 = _AddTempRegister(stream,fr.opFrame[2],fr.opFrame[3],fr.opFrame[4]);
               *tempInfo = addTempRegisterResult2;
-              _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset),srcOriginalCopy,tempInfo);
-              _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo,srcOriginalCopy);
+              _HashTableAdd(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset),srcOriginalCopy,tempInfo);
+              _HashTableAdd(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 8),tempInfo,srcOriginalCopy);
             }
             else {
-              _HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo);
+              _HashTableGet(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 8),tempInfo);
             }
             sourceCount = sourceCount + -1;
             *(uint *)(operandCursor + 0x1c) =
@@ -285,47 +293,47 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
           } while (sourceCount != 0);
         }
         if ((*(uint *)(branchOp + 0x14) & 0x1e000) != 0) {
-          opFrame[1] = *(uint *)(branchOp + 0x14) >> 0x11 & 7;
-          opFrame[0] = (uint)*(ushort *)(branchOp + 0x1a);
-          tempInfo = (undefined4 *)_HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset),opFrame);
+          fr.opFrame[1] = *(uint *)(branchOp + 0x14) >> 0x11 & 7;
+          fr.opFrame[0] = (uint)*(ushort *)(branchOp + 0x1a);
+          tempInfo = (undefined4 *)_HashTableGet(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset),fr.opFrame);
           if (tempInfo == (undefined4 *)0x0) {
-            ((int (*)())_GetRegisterTypeInfo)(stream,opFrame);
+            ((int (*)())_GetRegisterTypeInfo)(stream,fr.opFrame);
             destOriginalCopy = _malloc(0x28);
-            _memcpy(destOriginalCopy,opFrame,0x28);
+            _memcpy(destOriginalCopy,fr.opFrame,0x28);
             tempInfo = (undefined4 *)_malloc(0x28);
-            _memcpy(tempInfo,opFrame,0x28);
+            _memcpy(tempInfo,fr.opFrame,0x28);
             tempInfo[1] = 1;
-            addTempRegisterResult2 = _AddTempRegister(stream,opFrame[2],opFrame[3],opFrame[4]);
+            addTempRegisterResult2 = _AddTempRegister(stream,fr.opFrame[2],fr.opFrame[3],fr.opFrame[4]);
             *tempInfo = addTempRegisterResult2;
-            _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset),destOriginalCopy,tempInfo);
-            _HashTableAdd(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo,destOriginalCopy);
+            _HashTableAdd(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset),destOriginalCopy,tempInfo);
+            _HashTableAdd(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 8),tempInfo,destOriginalCopy);
           }
           else {
-            destOriginalCopy = _HashTableGet(*(undefined4 *)((int)branchTables + loopByteOffset + 8),tempInfo);
+            destOriginalCopy = _HashTableGet(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 8),tempInfo);
           }
-          if (selectScratch[2] != 0) {
-            _HashSetAdd(selectScratch[2],destOriginalCopy);
+          if (fr.selectScratchSlot[2] != 0) {
+            _HashSetAdd(fr.selectScratchSlot[2],destOriginalCopy);
           }
           *(uint *)(branchOp + 0x14) = (tempInfo[1] & 7) << 0x11 | *(uint *)(branchOp + 0x14) & 0xfff1ffff;
           *(undefined2 *)(branchOp + 0x1a) = *(undefined2 *)((int)tempInfo + 2);
         }
         if ((*(uint *)(branchOp + 0xc) >> 0x12 & 0xff) == 0x4f) {
-          opFrame[16] = 0;
-          opFrame[17] = 0;
-          opFrame[18] = 0;
-          opFrame[19] = 0;
-          opFrame[20] = 0;
-          opFrame[21] = 0;
-          opFrame[22] = 0;
-          opFrame[23] = 0;
-          opFrame[24] = *(undefined4 *)(branchOp + 0x3c);
-          opFrame[15] = 0;
-          opFrame[12] = 0x40900000;
-          opFrame[25] = 0;
+          fr.opFrame[16] = 0;
+          fr.opFrame[17] = 0;
+          fr.opFrame[18] = 0;
+          fr.opFrame[19] = 0;
+          fr.opFrame[20] = 0;
+          fr.opFrame[21] = 0;
+          fr.opFrame[22] = 0;
+          fr.opFrame[23] = 0;
+          fr.opFrame[24] = *(undefined4 *)(branchOp + 0x3c);
+          fr.opFrame[15] = 0;
+          fr.opFrame[12] = 0x40900000;
+          fr.opFrame[25] = 0;
           killPrecision = *(uint *)(branchOp + 0x10) >> 0x12 & 3;
           killMaskWord = condComponent << 10;
           killType = *(uint *)(branchOp + 0x10) >> 0x17 & 7;
-          opFrame[13] = killType << 0x17 | killPrecision << 0x12;
+          fr.opFrame[13] = killType << 0x17 | killPrecision << 0x12;
           if (condComponent == 1) {
             killMaskWord = 0x4400;
           }
@@ -340,48 +348,48 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
           else if (condComponent == 0) {
             killMaskWord = 0x2000;
           }
-          opFrame[14] = killMaskWord | 0x20000;
+          fr.opFrame[14] = killMaskWord | 0x20000;
           addTempRegisterResult = _AddTempRegister(stream,killPrecision,killType,(killMaskWord & 0xc00) >> 10);
-          anlLoopEnd = anlSrcLoopEnd;
-          anlNegatesBase = anlSrcNegatesPtr;
-          anlBanksBase = anlSrcBanksPtr;
-          anlSizesBase = anlSrcSizesPtr;
-          opFrame[15] = CONCAT22((*(unsigned short *)((unsigned char *)&(opFrame[15]) + 0)),addTempRegisterResult);
+          anlLoopEnd = fr.anlSrcLoopEndSlot;
+          anlNegatesBase = fr.anlSrcNegatesPtrSlot;
+          anlBanksBase = fr.anlSrcBanksPtrSlot;
+          anlSizesBase = fr.anlSrcSizesPtrSlot;
+          fr.opFrame[15] = CONCAT22((*(unsigned short *)((unsigned char *)&(fr.opFrame[15]) + 0)),addTempRegisterResult);
           anlOperandOffset = 0;
-          branchTables[8] = *(uint *)(branchOp + 0x1c) >> 0x15 & 3;
-          branchTables[9] = condComponent;
-          anlSrcBank0 = *(uint *)(branchOp + 0x1c) >> 0x17 & 7;
-          anlSrcBank1 = *(undefined4 *)(*(int *)((int)condInfos + loopByteOffset) + 4);
-          anlSrcNumber0 = (uint)*(ushort *)(branchOp + 0x22);
-          anlSrcNumber1 = **(undefined4 **)((int)condInfos + loopByteOffset);
-          anlNumberHalfCursor = (undefined2 *)((int)anlSrcNumbersPtr + 2);
-          anlSrcNegate0 = (uint)((*(uint *)(branchOp + 0x1c) & 0x8000000) == 0);
-          anlSrcNegate1 = 0;
-          anlSrcCursor = condInfo0;
+          fr.branchTablesSlot[8] = *(uint *)(branchOp + 0x1c) >> 0x15 & 3;
+          fr.branchTablesSlot[9] = condComponent;
+          fr.anlSrcBank0Slot = *(uint *)(branchOp + 0x1c) >> 0x17 & 7;
+          fr.anlSrcBank1Slot = *(undefined4 *)(*(int *)((int)fr.condInfosSlot + loopByteOffset) + 4);
+          fr.anlSrcNumber0Slot = (uint)*(ushort *)(branchOp + 0x22);
+          fr.anlSrcNumber1Slot = **(undefined4 **)((int)fr.condInfosSlot + loopByteOffset);
+          anlNumberHalfCursor = (undefined2 *)((int)fr.anlSrcNumbersPtrSlot + 2);
+          fr.anlSrcNegate0Slot = (uint)((*(uint *)(branchOp + 0x1c) & 0x8000000) == 0);
+          fr.anlSrcNegate1Slot = 0;
+          anlSrcCursor = fr.condInfo0Slot;
           do {
-            oldSrcWord = *(uint *)((char *)opFrame + 0x40 + (anlSrcCursor - condInfo0));
-            *(uint *)((char *)opFrame + 0x40 + (anlSrcCursor - condInfo0)) = oldSrcWord & 0xffffcfff;
+            oldSrcWord = *(uint *)((char *)fr.opFrame + 0x40 + (anlSrcCursor - fr.condInfo0Slot));
+            *(uint *)((char *)fr.opFrame + 0x40 + (anlSrcCursor - fr.condInfo0Slot)) = oldSrcWord & 0xffffcfff;
             anlSizeShifted = (*(uint *)(anlOperandOffset + (int)anlSizesBase) & 3) << 0x15;
-            *(uint *)((char *)opFrame + 0x40 + (anlSrcCursor - condInfo0)) = anlSizeShifted | oldSrcWord & 0xff9fcfff;
+            *(uint *)((char *)fr.opFrame + 0x40 + (anlSrcCursor - fr.condInfo0Slot)) = anlSizeShifted | oldSrcWord & 0xff9fcfff;
             anlBankShifted = (*(uint *)(anlOperandOffset + (int)anlBanksBase) & 7) << 0x17;
-            *(uint *)((char *)opFrame + 0x40 + (anlSrcCursor - condInfo0)) = anlBankShifted | anlSizeShifted | oldSrcWord & 0xfc1fcfff;
+            *(uint *)((char *)fr.opFrame + 0x40 + (anlSrcCursor - fr.condInfo0Slot)) = anlBankShifted | anlSizeShifted | oldSrcWord & 0xfc1fcfff;
             anlNumberHalf = *anlNumberHalfCursor;
             anlNumberHalfCursor = anlNumberHalfCursor + 2;
-            *(undefined2 *)((char *)opFrame + 0x46 + (anlSrcCursor - condInfo0)) = anlNumberHalf;
+            *(undefined2 *)((char *)fr.opFrame + 0x46 + (anlSrcCursor - fr.condInfo0Slot)) = anlNumberHalf;
             anlNegateSlot = (uint *)(anlOperandOffset + (int)anlNegatesBase);
             anlOperandOffset = anlOperandOffset + 4;
-            *(uint *)((char *)opFrame + 0x40 + (anlSrcCursor - condInfo0)) = (*anlNegateSlot & 1) << 0x1b | anlBankShifted | anlSizeShifted | oldSrcWord & 0xf41fcfff;
+            *(uint *)((char *)fr.opFrame + 0x40 + (anlSrcCursor - fr.condInfo0Slot)) = (*anlNegateSlot & 1) << 0x1b | anlBankShifted | anlSizeShifted | oldSrcWord & 0xf41fcfff;
             anlSrcCursor = anlSrcCursor + 8;
           } while (anlSrcCursor <= anlLoopEnd);
           killSrcWord = *(uint *)(branchOp + 0x1c);
-          newBankShifted = (opFrame[14] >> 0x11 & 7) << 0x17;
+          newBankShifted = (fr.opFrame[14] >> 0x11 & 7) << 0x17;
           *(uint *)(branchOp + 0x1c) = newBankShifted | killSrcWord & 0xfc7fffff;
           *(uint *)(branchOp + 0x1c) = condComponent << 0x15 | newBankShifted | killSrcWord & 0xfc1fffff | 0x8000000;
           *(undefined2 *)(branchOp + 0x22) = addTempRegisterResult;
-          _PPStreamInsertOperationBeforeChunk(stream,&opFrame[12],0,0,branchOp);
+          _PPStreamInsertOperationBeforeChunk(stream,&fr.opFrame[12],0,0,branchOp);
         }
         branchOp = *(int *)(branchOp + 8);
-      } while (branchOp != *(int *)((int)branchTables + loopByteOffset + 0x18));
+      } while (branchOp != *(int *)((int)fr.branchTablesSlot + loopByteOffset + 0x18));
     }
     loopIndex = loopIndex + 1;
     loopByteOffset = loopByteOffset + 4;
@@ -389,21 +397,21 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
   loopIndex = 0;
   loopByteOffset = 0;
   do {
-    if (*(int *)((int)branchTables + loopByteOffset + 0x10) != 0) {
-      _HashSetIteratorSetup(**(undefined4 **)((int)branchTables + loopByteOffset),opFrame);
-      modifiedPair = (int *)_HashSetIteratorNext(opFrame);
+    if (*(int *)((int)fr.branchTablesSlot + loopByteOffset + 0x10) != 0) {
+      _HashSetIteratorSetup(**(undefined4 **)((int)fr.branchTablesSlot + loopByteOffset),fr.opFrame);
+      modifiedPair = (int *)_HashSetIteratorNext(fr.opFrame);
       while (modifiedPair != (int *)0x0) {
         pairTempInfo = modifiedPair[1];
-        opFrame[16] = 0;
-        opFrame[10] = 0;
-        opFrame[11] = 0;
-        opFrame[12] = 0;
-        opFrame[13] = 0;
-        opFrame[14] = 0;
-        opFrame[15] = 0;
-        opFrame[17] = 0;
-        opFrame[4] = 0x20000000;
-        opFrame[16] = *(undefined4 *)(*(int *)((int)branchTables + loopByteOffset + 0x10) + 0x3c);
+        fr.opFrame[16] = 0;
+        fr.opFrame[10] = 0;
+        fr.opFrame[11] = 0;
+        fr.opFrame[12] = 0;
+        fr.opFrame[13] = 0;
+        fr.opFrame[14] = 0;
+        fr.opFrame[15] = 0;
+        fr.opFrame[17] = 0;
+        fr.opFrame[4] = 0x20000000;
+        fr.opFrame[16] = *(undefined4 *)(*(int *)((int)fr.branchTablesSlot + loopByteOffset + 0x10) + 0x3c);
         sizeShifted = (*(uint *)(pairTempInfo + 0x10) & 3) << 10;
         pairDestWord = sizeShifted | 0x6c;
         sizeBits = *(uint *)(pairTempInfo + 0x10) & 3;
@@ -425,55 +433,55 @@ loopSetPairDestWord2:
           if (sizeBits == 0) goto loopSetPairDestWord2;
         }
 setPairOpDest0:
-        opFrame[6] = (*(uint *)(pairTempInfo + 4) & 7) << 0x11 | pairDestWord;
-        opFrame[7] = (uint)*(ushort *)(pairTempInfo + 2);
-        opFrame[8] = (*(uint *)(*modifiedPair + 4) & 7) << 0x17 |
+        fr.opFrame[6] = (*(uint *)(pairTempInfo + 4) & 7) << 0x11 | pairDestWord;
+        fr.opFrame[7] = (uint)*(ushort *)(pairTempInfo + 2);
+        fr.opFrame[8] = (*(uint *)(*modifiedPair + 4) & 7) << 0x17 |
                     ((pairDestWord & 0xc00) >> 10) << 0xc | 0xd8000;
-        opFrame[9] = (uint)*(ushort *)(*modifiedPair + 2);
-        opFrame[5] = (*(uint *)(pairTempInfo + 0x10) & 3) << 0x1a |
+        fr.opFrame[9] = (uint)*(ushort *)(*modifiedPair + 2);
+        fr.opFrame[5] = (*(uint *)(pairTempInfo + 0x10) & 3) << 0x1a |
                     (*(uint *)(pairTempInfo + 0xc) & 7) << 0x17 | (*(uint *)(pairTempInfo + 8) & 3) << 0x12;
         _PPStreamInsertOperationAfterChunk
-                  (stream,&opFrame[4],0,0,*(undefined4 *)((int)branchTables + loopByteOffset + 0x10));
-        modifiedPair = (int *)_HashSetIteratorNext(opFrame);
+                  (stream,&fr.opFrame[4],0,0,*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 0x10));
+        modifiedPair = (int *)_HashSetIteratorNext(fr.opFrame);
       }
-      _PPStreamRemoveOperation(stream,*(undefined4 *)((int)branchTables + loopByteOffset + 0x10));
+      _PPStreamRemoveOperation(stream,*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 0x10));
     }
     loopIndex = loopIndex + 1;
     loopByteOffset = loopByteOffset + 4;
   } while (loopIndex < 2);
-  _HashSetIteratorSetup(selectScratch[2],&opFrame[20]);
-  modifiedRegister = _HashSetIteratorNext(&opFrame[20]);
+  _HashSetIteratorSetup(fr.selectScratchSlot[2],&fr.opFrame[20]);
+  modifiedRegister = _HashSetIteratorNext(&fr.opFrame[20]);
   do {
     if (modifiedRegister == 0) {
       loopIndex = 0;
       loopByteOffset = 0;
       _PPStreamRemoveOperation(stream,endifChunkHome);
       do {
-        if (*(undefined4 **)((int)branchTables + loopByteOffset) != (undefined4 *)0x0) {
-          _HashSetIteratorSetup(**(undefined4 **)((int)branchTables + loopByteOffset),&opFrame[28]);
-          freedPair = (undefined4 *)_HashSetIteratorNext(&opFrame[28]);
+        if (*(undefined4 **)((int)fr.branchTablesSlot + loopByteOffset) != (undefined4 *)0x0) {
+          _HashSetIteratorSetup(**(undefined4 **)((int)fr.branchTablesSlot + loopByteOffset),&fr.opFrame[28]);
+          freedPair = (undefined4 *)_HashSetIteratorNext(&fr.opFrame[28]);
           while (freedPair != (undefined4 *)0x0) {
             _free(*freedPair);
             _free(freedPair[1]);
-            freedPair = (undefined4 *)_HashSetIteratorNext(&opFrame[28]);
+            freedPair = (undefined4 *)_HashSetIteratorNext(&fr.opFrame[28]);
           }
-          _HashTableFree(*(undefined4 *)((int)branchTables + loopByteOffset));
-          _HashTableFree(*(undefined4 *)((int)branchTables + loopByteOffset + 8));
+          _HashTableFree(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset));
+          _HashTableFree(*(undefined4 *)((int)fr.branchTablesSlot + loopByteOffset + 8));
         }
         loopIndex = loopIndex + 1;
         loopByteOffset = loopByteOffset + 4;
       } while (loopIndex < 2);
-      _HashSetFree(selectScratch[2]);
+      _HashSetFree(fr.selectScratchSlot[2]);
       return;
     }
-    selectScratch[0] = 0;
-    selectScratch[1] = 0;
+    fr.selectScratchSlot[0] = 0;
+    fr.selectScratchSlot[1] = 0;
     loopIndex = 0;
     tableOffset = 0;
     do {
-      if (*(int *)((int)branchTables + tableOffset) != 0) {
-        branchValueInfo = _HashTableGet(*(int *)((int)branchTables + tableOffset),modifiedRegister);
-        *(undefined4 *)((int)selectScratch + tableOffset) = branchValueInfo;
+      if (*(int *)((int)fr.branchTablesSlot + tableOffset) != 0) {
+        branchValueInfo = _HashTableGet(*(int *)((int)fr.branchTablesSlot + tableOffset),modifiedRegister);
+        *(undefined4 *)((int)fr.selectScratchSlot + tableOffset) = branchValueInfo;
       }
       loopIndex = loopIndex + 1;
       tableOffset = tableOffset + 4;
@@ -481,97 +489,97 @@ setPairOpDest0:
     loopIndex = 0;
     tableOffset = 0;
     do {
-      selectedRegister = *(int *)((int)selectScratch + tableOffset);
-      if (*(int *)((int)selectScratch + tableOffset) == 0) {
+      selectedRegister = *(int *)((int)fr.selectScratchSlot + tableOffset);
+      if (*(int *)((int)fr.selectScratchSlot + tableOffset) == 0) {
         selectedRegister = modifiedRegister;
       }
       loopIndex = loopIndex + 1;
-      *(int *)((int)selectScratch + tableOffset) = selectedRegister;
+      *(int *)((int)fr.selectScratchSlot + tableOffset) = selectedRegister;
       tableOffset = tableOffset + 4;
     } while (loopIndex < 2);
-    if (selectScratch[0] != selectScratch[1]) {
-      opFrame[29] = 0;
-      opFrame[41] = 0;
-      opFrame[28] = 0x60f80000;
-      opFrame[40] = *(undefined4 *)(endifChunkHome + 0x3c);
-      opFrame[32] = 0;
-      opFrame[33] = 0;
-      opFrame[34] = 0;
-      opFrame[35] = 0;
-      opFrame[36] = 0;
-      opFrame[37] = 0;
-      opFrame[38] = 0;
-      opFrame[39] = 0;
+    if (fr.selectScratchSlot[0] != fr.selectScratchSlot[1]) {
+      fr.opFrame[29] = 0;
+      fr.opFrame[41] = 0;
+      fr.opFrame[28] = 0x60f80000;
+      fr.opFrame[40] = *(undefined4 *)(endifChunkHome + 0x3c);
+      fr.opFrame[32] = 0;
+      fr.opFrame[33] = 0;
+      fr.opFrame[34] = 0;
+      fr.opFrame[35] = 0;
+      fr.opFrame[36] = 0;
+      fr.opFrame[37] = 0;
+      fr.opFrame[38] = 0;
+      fr.opFrame[39] = 0;
       destSizeShifted = (*(uint *)(modifiedRegister + 0x10) & 3) << 10;
-      opFrame[30] = destSizeShifted | 0x6c;
+      fr.opFrame[30] = destSizeShifted | 0x6c;
       destSizeBits = *(uint *)(modifiedRegister + 0x10) & 3;
       if (destSizeBits == 1) {
 loopSetOp3Dest0:
-        opFrame[30] = opFrame[30] | 0x4000;
+        fr.opFrame[30] = fr.opFrame[30] | 0x4000;
 loopSetOp3Dest02:
-        opFrame[30] = opFrame[30] | 0x2000;
+        fr.opFrame[30] = fr.opFrame[30] | 0x2000;
       }
       else {
         if (1 < destSizeBits) {
           if (destSizeBits != 2) {
             if (destSizeBits != 3) goto setOp3Dest0;
-            opFrame[30] = destSizeShifted | 0x1006c;
+            fr.opFrame[30] = destSizeShifted | 0x1006c;
           }
-          opFrame[30] = opFrame[30] | 0x8000;
+          fr.opFrame[30] = fr.opFrame[30] | 0x8000;
           goto loopSetOp3Dest0;
         }
         if (destSizeBits == 0) goto loopSetOp3Dest02;
       }
 setOp3Dest0:
-      opFrame[30] = (*(uint *)(modifiedRegister + 4) & 7) << 0x11 | opFrame[30];
-      srcBroadcastFlags[2] = 0;
-      srcNegateFlags[2] = 0;
-      opFrame[31] = (uint)*(ushort *)(modifiedRegister + 2);
-      srcInfoPtrs = condInfos[0];
-      srcInfoPtrs1 = selectScratch[0];
-      srcInfoPtrs2 = selectScratch[1];
-      srcBroadcastFlags[0] = 1;
-      srcBroadcastFlags[1] = 0;
-      srcNegateFlags[0] = 1;
-      srcNegateFlags[1] = 0;
-      destWordCopy = opFrame[30];
+      fr.opFrame[30] = (*(uint *)(modifiedRegister + 4) & 7) << 0x11 | fr.opFrame[30];
+      fr.srcBroadcastFlagsSlot[2] = 0;
+      fr.srcNegateFlagsSlot[2] = 0;
+      fr.opFrame[31] = (uint)*(ushort *)(modifiedRegister + 2);
+      fr.srcInfoPtrsSlot = fr.condInfosSlot[0];
+      fr.srcInfoPtrs1Slot = fr.selectScratchSlot[0];
+      fr.srcInfoPtrs2Slot = fr.selectScratchSlot[1];
+      fr.srcBroadcastFlagsSlot[0] = 1;
+      fr.srcBroadcastFlagsSlot[1] = 0;
+      fr.srcNegateFlagsSlot[0] = 1;
+      fr.srcNegateFlagsSlot[1] = 0;
+      destWordCopy = fr.opFrame[30];
       sourceIndex = 0;
       do {
-        (&opFrame[32])[sourceIndex * 2] = (destWordCopy >> 10 & 3) << 0xc | (&opFrame[32])[sourceIndex * 2] & 0xffffcfff;
+        (&fr.opFrame[32])[sourceIndex * 2] = (destWordCopy >> 10 & 3) << 0xc | (&fr.opFrame[32])[sourceIndex * 2] & 0xffffcfff;
         swizzleComponent = condComponent;
-        if (srcBroadcastFlags[sourceIndex] == 0) {
+        if (fr.srcBroadcastFlagsSlot[sourceIndex] == 0) {
           swizzleComponent = 0;
         }
-        (&opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x15 | (&opFrame[32])[sourceIndex * 2] & 0xff9fffff;
+        (&fr.opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x15 | (&fr.opFrame[32])[sourceIndex * 2] & 0xff9fffff;
         swizzleComponent = condComponent;
-        if (srcBroadcastFlags[sourceIndex] == 0) {
+        if (fr.srcBroadcastFlagsSlot[sourceIndex] == 0) {
           swizzleComponent = 1;
         }
-        (&opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x13 | (&opFrame[32])[sourceIndex * 2] & 0xffe7ffff;
+        (&fr.opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x13 | (&fr.opFrame[32])[sourceIndex * 2] & 0xffe7ffff;
         swizzleComponent = condComponent;
-        if (srcBroadcastFlags[sourceIndex] == 0) {
+        if (fr.srcBroadcastFlagsSlot[sourceIndex] == 0) {
           swizzleComponent = 2;
         }
-        (&opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x11 | (&opFrame[32])[sourceIndex * 2] & 0xfff9ffff;
+        (&fr.opFrame[32])[sourceIndex * 2] = swizzleComponent << 0x11 | (&fr.opFrame[32])[sourceIndex * 2] & 0xfff9ffff;
         swizzleComponent = condComponent;
-        if (srcBroadcastFlags[sourceIndex] == 0) {
+        if (fr.srcBroadcastFlagsSlot[sourceIndex] == 0) {
           swizzleComponent = 3;
         }
-        (&opFrame[32])[sourceIndex * 2] = swizzleComponent << 0xf | (&opFrame[32])[sourceIndex * 2] & 0xfffe7fff;
+        (&fr.opFrame[32])[sourceIndex * 2] = swizzleComponent << 0xf | (&fr.opFrame[32])[sourceIndex * 2] & 0xfffe7fff;
         nextSourceIndex = sourceIndex + 1;
-        (&opFrame[32])[sourceIndex * 2] =
-             (*(uint *)((&srcInfoPtrs)[sourceIndex] + 4) & 7) << 0x17 | (&opFrame[32])[sourceIndex * 2] & 0xfc7fffff;
-        (&((undefined2 *)opFrame)[67])[sourceIndex * 4] = *(undefined2 *)((&srcInfoPtrs)[sourceIndex] + 2);
-        (&opFrame[32])[sourceIndex * 2] =
-             (srcNegateFlags[sourceIndex] & 1) << 0x1b | (&opFrame[32])[sourceIndex * 2] & 0xf7ffffff;
-        destWordCopy = opFrame[30];
+        (&fr.opFrame[32])[sourceIndex * 2] =
+             (*(uint *)((&fr.srcInfoPtrsSlot)[sourceIndex] + 4) & 7) << 0x17 | (&fr.opFrame[32])[sourceIndex * 2] & 0xfc7fffff;
+        (&((undefined2 *)fr.opFrame)[67])[sourceIndex * 4] = *(undefined2 *)((&fr.srcInfoPtrsSlot)[sourceIndex] + 2);
+        (&fr.opFrame[32])[sourceIndex * 2] =
+             (fr.srcNegateFlagsSlot[sourceIndex] & 1) << 0x1b | (&fr.opFrame[32])[sourceIndex * 2] & 0xf7ffffff;
+        destWordCopy = fr.opFrame[30];
         sourceIndex = nextSourceIndex;
       } while (nextSourceIndex < 3);
-      opFrame[29] = (*(uint *)(modifiedRegister + 0x10) & 3) << 0x1a |
+      fr.opFrame[29] = (*(uint *)(modifiedRegister + 0x10) & 3) << 0x1a |
                   (*(uint *)(modifiedRegister + 0xc) & 7) << 0x17 | (*(uint *)(modifiedRegister + 8) & 3) << 0x12;
-      _PPStreamInsertOperationAfterChunk(stream,&opFrame[28],0,0,endifChunkHome);
+      _PPStreamInsertOperationAfterChunk(stream,&fr.opFrame[28],0,0,endifChunkHome);
     }
-    modifiedRegister = _HashSetIteratorNext(&opFrame[20]);
+    modifiedRegister = _HashSetIteratorNext(&fr.opFrame[20]);
   } while( true );
 }
 

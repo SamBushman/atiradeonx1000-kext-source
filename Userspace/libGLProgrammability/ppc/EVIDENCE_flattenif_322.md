@@ -16,6 +16,7 @@ So the range is words, not bytes/doubles/arrays-of-bytes; `uint opFrame[42]` is 
 |---|---|---|---|---|---|
 | 0xe0..0x108 | [0..9] | 0x28-byte register info `{regNum(u16 in word), bank 0-7, precision, type, size, isConst, const[4] (4 floats, ints when type==1)}` | words | caller stw 0xe0/0xe4 (key = first 8 bytes); `_GetRegisterTypeInfo` fills [2..9] | `_HashTableGet` (key, hash+equals callbacks); `_AddTempRegister(stream,[2],[3],[4])` = lwz 0xe8/0xec/0xf0; `memcpy(.,.,0x28)` x4 (two malloc'd copies per miss) |
 | 0xe0..0xeb | [0..2] | hash-set iterator, time-shared with the register info (per-word types below) | `{HashSet *set (POINTER), uint bucketIndex, uint entryIndex}` | `_HashSetIteratorSetup` (stw r3->+0, 0->+8, 0->+4: writes all 3) | `_HashSetIteratorNext` (lwz +0 = set; set+0 = bucket count, set+4 = bucket array of 8-byte {count, entries*}; +4 bucket idx; +8 entry idx; returns the entry pointer) |
+| 0xa0..0xd7 | op1[0..13] | op record of the compare loop (two iterations; hdr `(opcode&0xff)<<18 | 0x20000000`; inserted before ifChunk at stock 0x97c0baec with r4=r1+0xa0) | words + u16 at +0xe (0xae), +0x16 (0xb6) | stw/sth, zeroed at 0xa0..0xd4 | `_PPStreamInsertOperationBeforeChunk`; lwz 0xa4/0xa8/0xb0 read back after the insert |
 | 0xf0..0x127 | [4..17] | op record #2 (the "pair" op, 0x38 bytes, hdr 0x20000000) | words + u16 at +0xe, +0x16 | stw/sth in the pair loop | `_PPStreamInsertOperationAfterChunk` (memcpy 0x38) |
 | 0x110..0x147 | [12..25] | op record #1 (cond op, hdr 0x40900000) | words + u16 at +0xe (0x11e), +0x16 | stw/sth | `_PPStreamInsertOperationBeforeChunk` (memcpy 0x38); lhz 0x11e/lwz 0x118 re-read |
 | 0x130..0x13b | [20..22] | iterator {set*, bucket, entry} (overlaps op#1 words 8..10; op#1 is dead by then) | words | Setup | Next |
@@ -38,24 +39,35 @@ Per overlap, "later object writes every word before reading it":
 - op3 [28..41] over iterator C [28..30]: nested iterator C loop runs, then op3 [28],[29],[30],[31],[32..39],[40],[41] are all written (corpus 412-448) before the Insert; iterator B [20..22] does not overlap op3.
 Dynamic proof: fixed image e31bbd26, RUNINIT (stack pre-filled 0x5a5a5a5a), kill spec, 200 trials vs stock: 0 differ, PASS (an uninitialised read of any overlapped word would differ).
 
-## Is the corpus right?
-Yes: `uint opFrame[42]` at +0xa0 from the stock base (built image: base r1+0x40; key 0x40, op2 0x50, op1 0x70, iter 0x90,
-op3 0xb0, op1 aux 0xa0/0xa4 — every relative offset equals stock: delta 0xa0). No access is wrongly 4-byte; nothing changed in the corpus.
-frame_ptrarg_audit on HEAD: 0 `_FlattenIf` hits; on the pre-fix source (86958be2): 9 hits.
+## Is the corpus right? (corrected)
+`uint opFrame[42]` element width and indexing are right. One error found in e31bbd26: it put the compare-loop op (stock r1+0xa0, 14 words, the op passed at the first
+InsertOperationBeforeChunk, r4=r30=r1+0xa0) into opFrame[12..25] (r1+0x110, the branch op's slot) and claimed op1/op2 were "the same storage in the stock". The stock has them as
+two separate 0x38 objects (0xa0 and 0x110). Behaviourally identical (fuzz clean) but not the stock layout; fixed in this commit (`fr.op1`).
+
+## Mirror independence (this commit)
+The whole stock frame r1+0x40..0x230 is now ONE struct `fr` (members at stock offset-0x40; typed: condInfo blocks, op1[14], opFrame[42], the three srcInfoPtr slots, flag tables, condInfos[2] pointers,
+condOpcodes (the stfd local, 8 bytes {0,10}), branchTables[10], anl* words/pointers, selectScratch[3], loop-end pointer). Member names carry a `Slot` suffix because the link step's
+local-rename rewrite (`unrename_locals`, rows in names_*.tsv) rewrites any identifier equal to a naming-row name, and mirror_frame then mangled the declarations (observed: `undefined1 ((unsigned char *)((char *)ghidra_frame + 0)) [8]`).
+No Ghidra-named local is left, so `mirror_frame` has nothing to mirror: the linked `_FlattenIf` (and the whole linked glprog tree) is byte-identical with and without
+`mirror_skip=["_FlattenIf"]` (`diff -q` of the two trees), and has no `ghidra_frame`. Built image (gcc 7, G5): the struct lands at r1+0x40: op hdrs at r1+0x110 / 0x150, addi r1 targets
+0x40 0x48 0x70 0xa0 0xe0 0xf0 0x110 0x130 0x150 0x1c0 0x1c8 0x1d0... = the stock offsets exactly.
+Why the old no-mirror fixed-source build failed 200/200: the other scalars (srcInfoPtrs 0x190..0x198 indexed as an array, anlSrc{Bank,Number,Negate}0/1 pairs read through pointers, condInfo0+Rest, flag tables, condInfos/condOpcodes/branchTables)
+were separate locals and relied on mirror_frame for adjacency.
 
 ## Why the unfixed build matched anyway: the LINK STEP, not gcc luck
-`Tools/userspace/link_config/glprog.json` has `mirror_frames: true`; `link_corpus.py` (line ~1540) runs `rewrites.mirror_frame` on every function not in `mirror_skip`, which
-puts every Ghidra-named stack local (`local_NN`) into ONE `ghidra_frame[N]` array at its stock offset (docstring: "gcc -O0 lays separate scalars out in any order ... the frame
-array reproduces the stock layout exactly"). The linked tree of the unfixed image (`~/rung3/us_86958be2/glprog/part_019.c`, `_FlattenIf`) has `unsigned long long ghidra_frame[70]`
-with op1/op2/op3/pair slots as `local_1e0..local_100` (172 ghidra_frame references). In the built image they sit at stock-relative offsets (stock + 0x20: op2 hdr 0x130 vs stock 0x110,
-op3 hdr 0x170 vs 0x150, condInfo0 0x60 vs 0x40), so `&op2Header` was contiguous and `condInfo0 + 0xe0` hit op2's src0. The one object NOT mirrored was `keyInfo[10]` (renamed, a plain
-local at r1+0x38; stock 0xe0): its overlay with the pair-op words was not reproduced, and nothing depended on it. So the SOURCE hazard (#322) was real but masked in the image by mirror_frame.
+`glprog.json` has `mirror_frames: true`; `link_corpus.py` (~line 1540) runs `rewrites.mirror_frame` on every function not in `mirror_skip`, putting every Ghidra-named local into ONE
+`ghidra_frame[N]` at its stock offset. The unfixed linked tree (`~/rung3/us_86958be2/glprog/part_019.c`) has `ghidra_frame[70]` (172 references); the built image has the objects at stock+0x20.
+The one non-mirrored object was `keyInfo[10]` (nothing depended on it). So the source hazard was real but masked by the link step.
 
-## Control for criterion 2 (re-evaluated)
-Control on unfixed SOURCE without the masking: link 86958be2 with `mirror_skip=["_FlattenIf"]` (glprog_skip.json), build, fnfuzz graph spec + RUNINIT, 200 trials vs stock:
-**198 differ (FAIL)**. Layout in that image: op2 hdr r1+0x1d4, op3 hdr r1+0x144 (stock: op3 0x40 ABOVE op2; here 0x90 BELOW) - gcc scatters the locals. So the unfixed source is
-only correct because the link step mirrors the frame. That is a legitimate control (unfixed source, no mirror => fails).
-Caveat, not established: the FIXED source with the same `mirror_skip` also FAILS (200/200). So with mirroring off the rest of the function's scalar locals
-(condInfos/srcInfoPtrs/... still `ghidra_frame` slots) also need the mirror; this control shows the function depends on mirror_frame, it does NOT show that the opFrame object alone
-makes the function independent of it. Whether the op objects alone are now safe without the mirror is not separated (would need the other locals fixed too).
-Also: audit flags the pre-fix SOURCE (9 hits, 0 after); known-bad image c65584e0 (op3 header split) flags 198/200 in RUNINIT; fixed image e31bbd26 PASS (200 trials, RUNINIT).
+## Controls and results (all 200 trials, RUNINIT = stack pre-filled 0x5a5a5a5a, FNFUZZ_ARENA_KB=512, graph spec, G5 load < 6, one parent)
+| build | result |
+|---|---|
+| unfixed source 86958be2, normal link (mirrored) | correct (earlier clean runs) |
+| unfixed source 86958be2, `mirror_skip=[_FlattenIf]` (control) | **198/200 differ, FAIL** (op3 hdr r1+0x144, op2 hdr r1+0x1d4: gcc scatters the locals) |
+| e31bbd26 (partial fix), `mirror_skip` | 200/200 differ, FAIL (the other scalars still needed the mirror) |
+| this commit, normal link = `mirror_skip` link (identical trees) | **PASS 0 differ**, kill spec (`glp_flattenif_kill_spec.txt`) and plain spec (`glp_flattenif_spec.txt`) |
+| known-bad c65584e0 (op3 header split) | 198/200 flag |
+trace_diff stock vs this image (`TD_ENTRYARGS=1 TD_HEAP=1 TD_REPAIR=12`, --all 16 --fuzz 150): 1931 runs, FAULT_MISMATCH 0, EFFECTS 0, READ_SET 0, UNINIT_REBUILT 0, 14 IDENTICAL / 320 REORDERED
+(same writes/reads per segment, order differs); every run ends FAULT/FAULT in both images, so this row is weak on depth (stock coverage 344 insns, rebuilt 363) - the fnfuzz row above is the strong evidence.
+frame_ptrarg_audit: source corpus 0 `_FlattenIf` hits (150 total elsewhere, #323), linked glprog tree 0 hits; pre-fix source 9 hits.
+Not done: the other six rebuilt libraries were not rebuilt/re-run (only part_019.c changed).
