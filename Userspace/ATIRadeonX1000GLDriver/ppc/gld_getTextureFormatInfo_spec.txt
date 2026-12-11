@@ -1,0 +1,14 @@
+# gld_getTextureFormatInfo valid inputs: format index byte (tex+0x38) 1..48 (table 0x1d9f34..0x1da630, 0x24-byte entries), image pointer at +0x30
+type GIMG 0x1000
+  randfill 0x00 0x1000 4096
+type GTEX 0x80
+  randfill 0x00 0x80 4096
+  u32 0x38 0x01000000 0x30000000
+  ptr 0x30 GIMG
+type GOUT 0x40
+  randfill 0x00 0x40 4096
+func gld_getTextureFormatInfo
+  arg 1 ptr GTEX
+  arg 2 int 0 1
+  arg 3 int 0 3
+  arg 4 ptr GOUT
