@@ -66,8 +66,28 @@ The one non-mirrored object was `keyInfo[10]` (nothing depended on it). So the s
 | unfixed source 86958be2, `mirror_skip=[_FlattenIf]` (control) | **198/200 differ, FAIL** (op3 hdr r1+0x144, op2 hdr r1+0x1d4: gcc scatters the locals) |
 | e31bbd26 (partial fix), `mirror_skip` | 200/200 differ, FAIL (the other scalars still needed the mirror) |
 | this commit, normal link = `mirror_skip` link (identical trees) | **PASS 0 differ**, kill spec (`glp_flattenif_kill_spec.txt`) and plain spec (`glp_flattenif_spec.txt`) |
-| known-bad c65584e0 (op3 header split) | 198/200 flag |
+| known-bad c65584e0 (op3 header split), kill spec AND plain spec | **PASS, 0 differ, 0 UNINIT rows** (an earlier claim here that it flags 198/200 was fork C's and I could NOT reproduce it; withdrawn) |
 trace_diff stock vs this image (`TD_ENTRYARGS=1 TD_HEAP=1 TD_REPAIR=12`, --all 16 --fuzz 150): 1931 runs, FAULT_MISMATCH 0, EFFECTS 0, READ_SET 0, UNINIT_REBUILT 0, 14 IDENTICAL / 320 REORDERED
 (same writes/reads per segment, order differs); every run ends FAULT/FAULT in both images, so this row is weak on depth (stock coverage 344 insns, rebuilt 363) - the fnfuzz row above is the strong evidence.
 frame_ptrarg_audit: source corpus 0 `_FlattenIf` hits (150 total elsewhere, #323), linked glprog tree 0 hits; pre-fix source 9 hits.
 Not done: the other six rebuilt libraries were not rebuilt/re-run (only part_019.c changed).
+
+## Literal check of criterion 2 (RUNINIT env FNFUZZ_STACKFILL=0 FNFUZZ_RUNINIT=1 FNFUZZ_STACKFILL2=5a5a5a5a, 200 trials, via us_<sha>/sbs, `fik_run.sh`)
+Count of rows containing `REBUILT READS UNINITIALISED STACK` / count of `DIFF` rows (outputs `ri_<tag>.full` in ~/rung3/fnf_C, copies of the counts in ~/g5logs/dec10_322/ri_*.cnt):
+| image | UNINIT rows | DIFF rows | RESULT |
+|---|---|---|---|
+| fixed 29519fa6 (us_ind322) | 0 | 0 | PASS |
+| control: unfixed 86958be2 + mirror_skip (us_ctl322) | **0** | 1 (198/200 trials differ: stock st=0 r3=03800000, rebuilt st=10 r3=0) | FAIL |
+| c65584e0 (kill spec; plain spec also 0/0) | 0 | 0 | PASS |
+So the criterion's wording ("no ... UNINITIALISED STACK row, with a control on the unfixed image that does") is only HALF met by data: the fixed image has no such row, but NO control ever
+produced the UNINIT row. The unfixed-source control is caught as a stock-vs-rebuilt DIFF (the rebuilt returns status 10, the same for either fill word, so the detector - which fires only when the
+rebuilt result CHANGES with the fill word, fnfuzz.c ~line 1000 - does not). Not relabelled: it is a DIFF control, not an UNINIT control.
+
+## difftest
+`Tools/difftest/difftest.py` tests single functions of the stock vs rebuilt KEXT (unlinked MH_OBJECT kext images, Unicorn); it has no glprog/dylib mode, so it cannot be run on the changed glprog image.
+The kext was not changed. The userspace equivalents above (fnfuzz differential, trace_diff, frame_ptrarg_audit) are what was run.
+
+## Image for 29519fa6 (normal link; linked tree `diff -rq` identical to the one built; the evidence-only commits after it change no source)
+- side-by-side form (`us_ind322/sbs/libGLProgrammability.dylib`, used by the fuzz): md5 fcfe4ee75355aa4a0bdabed1ef661b75, G5 ~/rung3/us_ind322/sbs/
+- stock-install-name form (`us_ind322/glprog/libGLProgrammability.dylib`, for the gl2 install set): md5 936d37186b5d65b3ba68533b644f112a, G5 ~/rung3/us_ind322/glprog/
+Built from the linked tree of HEAD 29519fa6 for part_019.c; the other glprog parts are as of that HEAD. Nothing installed.
