@@ -1,0 +1,54 @@
+# glp_activeq_spec.txt - TGenericLinker__getActiveAttrib / getActiveUniform (libGLProgrammability, #265 imp run Dec 11).
+# Both carry OpenGL 2 backport code (#15): the index is counted over the attributes / uniforms the application sees (gl2_reportedAttribAt / gl2_reportedUniformAt), which walks
+# `count = *(table + 0x1c)` (attributes) / `*(table + 0x20)` (uniforms) active indexes 0..count-1 through BindingTable__Get/FindBindingByIndex, where the stock asks for the active index
+# `index` directly. The two agree on a consistent table (count = the number of bindings, active indexes 0..count-1, no matrix-column names): here ONE attribute and ONE uniform binding,
+# active index 0, count 1 (the generated spec before this one left the count a random word, so the rebuilt loop ran to a random count over a list the stock never sized).
+type AQNM 0x20
+  istr 0x00 pos|color|normal|tex0
+type AQA 0x40
+  randfill 0x00 0x40 65536
+  set 0x00 0
+  ptr 0x08 AQNM 100
+  u32 0x10 0 20
+  u32 0x1c 1 4
+  set 0x20 0
+  u16 0x24 0x8b50 0x8b5c
+type AQU 0x40
+  randfill 0x00 0x40 65536
+  set 0x00 0
+  ptr 0x08 AQNM 100
+  u32 0x10 0 20
+  u32 0x1c 1 4
+  set 0x20 0
+  u16 0x24 0x8b50 0x8b5c
+  u8 0x34 0 255
+  u8 0x35 0 255
+type AQTAB 0x40
+  randfill 0x00 0x40 65536
+  list 0x0c AQA 1 1 0x00
+  list 0x14 AQU 1 1 0x00
+  u32 0x1c 1 1
+  u32 0x20 1 1
+type AQLNK 0x100
+  randfill 0x00 0x100 65536
+  ptr 0x04 AQTAB
+type AQOUTW 0x10
+  rand 0x00
+type AQOUTB 0x40
+  rand 0x00
+func TGenericLinker__getActiveAttrib
+  arg 0 ptr AQLNK
+  arg 1 int 0 3
+  arg 2 int 0 16
+  arg 3 ptr AQOUTW 70
+  arg 4 ptr AQOUTW 70
+  arg 5 ptr AQOUTW 70
+  arg 6 ptr AQOUTB
+func TGenericLinker__getActiveUniform
+  arg 0 ptr AQLNK
+  arg 1 int 0 3
+  arg 2 int 0 16
+  arg 3 ptr AQOUTW 70
+  arg 4 ptr AQOUTW 70
+  arg 5 ptr AQOUTW 70
+  arg 6 ptr AQOUTB
