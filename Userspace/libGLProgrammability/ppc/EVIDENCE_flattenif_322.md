@@ -91,3 +91,18 @@ The kext was not changed. The userspace equivalents above (fnfuzz differential, 
 - side-by-side form (`us_ind322/sbs/libGLProgrammability.dylib`, used by the fuzz): md5 fcfe4ee75355aa4a0bdabed1ef661b75, G5 ~/rung3/us_ind322/sbs/
 - stock-install-name form (`us_ind322/glprog/libGLProgrammability.dylib`, for the gl2 install set): md5 936d37186b5d65b3ba68533b644f112a, G5 ~/rung3/us_ind322/glprog/
 Built from the linked tree of HEAD 29519fa6 for part_019.c; the other glprog parts are as of that HEAD. Nothing installed.
+
+## Criterion 2 control that yields the UNINIT row (byte-patched STOCK copy, `Tools/userspace/stockcopy_uninit_control.sh`)
+Method (as gld_stockcopy_bad): copy the stock libGLProgrammability, change the displacement of ONE r1-relative load in `_FlattenIf` to a frame slot the function never writes
+(pad words 0xd8/0xdc/0xde, never accessed in the stock), run it as the "rebuilt" image against the real stock: kill spec, 200 trials, `FNFUZZ_STACKFILL=0 FNFUZZ_RUNINIT=1 FNFUZZ_STACKFILL2=5a5a5a5a`.
+FIRST ATTEMPT WAS INVALID: with the stock's own install name `dlopen` returns the stock image for the copy (a function replaced by `li r3,0; blr` still PASSed), so the first A-G
+runs compared stock with itself; the copy needs a different install name (same length: `libGLProgrammabilitX.dylib`); after that the `li r3,0; blr` sanity patch gives DIFF 20/20.
+| patched load (stock addr, orig -> new) | UNINIT rows | result |
+|---|---|---|
+| none (self control; re-patch of 0xe8 -> 0xe8) | 0 | PASS |
+| B `lwz r2,0x118(r1)` @97c0c060 -> 0xd8 (op word, bits go into chunk+0x1c) | **1 row, 200/200 trials**: `REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 0/0 r3 03800000/03800000 dg f595ba8f/2014bc07` | FAIL |
+| C `lhz r2,0x11e(r1)` @97c0c088 -> 0xde (dest regnum half, stored to chunk+0x22) | **1 row, 200/200 trials**: `... dg 40cb66cc/42e05823` | FAIL |
+| A `lwz r4,0xe8` @97c0bd1c -> 0xd8; D `lwz r5,0xec` @97c0bd20 -> 0xdc (AddTempRegister args) | 0 | PASS (value not output-relevant on the paths the spec reaches / not reached) |
+| E/F/G `lwz` @97c0ba00/ba08/ba18 (first-loop op words) | 0 | PASS (masked/ not output-relevant) |
+Fixed image 29519fa6 under the identical env/spec (`fik_run.sh ind322 200 1`): 0 UNINIT rows, 0 DIFF rows, PASS. So criterion 2 now has a control that yields the literal row (B, C) and the fixed image has none.
+Partial-mirror control (unfixed source, mirror on, op3 header split = c65584e0): 0 UNINIT, 0 DIFF, PASS with both specs - in that build the extra local happened to sit next to written words; not informative.
