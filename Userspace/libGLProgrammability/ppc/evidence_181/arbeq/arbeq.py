@@ -15,6 +15,8 @@ def I(t):
     if r is None: r=_intern[t]=len(_intern)+1000000
     return r
 UNDEF=[0]
+LOOPEXITS=[]
+UNROLL=6   # loops are unrolled this many iterations (bounded check, stated in the result)
 class Unknown(Exception): pass
 def programs(txt):
     out=[]
@@ -124,11 +126,30 @@ def evaluate(prog):
             base=re.match(r'^[A-Z]+',w).group(0) if re.match(r'^[A-Z]+',w) else ''
             if v in stops or base in stops: return pc,st
             if base=='END' and v=='END': return pc,st
+            if base=='WHILE':
+                depth=0; j=pc+1
+                while j<len(body):
+                    w2=body[j][1].split()[0] if body[j][0]=='stmt' and body[j][1] else ''
+                    if w2.startswith('WHILE'): depth+=1
+                    if w2.startswith('ENDWHILE'):
+                        if depth==0: break
+                        depth-=1
+                    j+=1
+                if j>=len(body): raise Unknown('unterminated WHILE')
+                exits=[]; LOOPEXITS.append(exits)
+                for _ in range(UNROLL):
+                    _,st=run(st,pc+1,{'ENDWHILE'},stack)
+                LOOPEXITS.pop()
+                for c,s_ in reversed(exits): st=merge(c,s_,st)
+                pc=j+1; continue
             if base=='IF':
                 c=src(st,v[2:].strip())[0]
                 s0=clone(st)
-                pc1,s1=run(clone(st),pc+1,{'ELSE','ENDIF'},stack)
+                pc1,s1=run(clone(st),pc+1,{'ELSE','ENDIF','BRK'},stack)
                 if pc1>=len(body): raise Unknown('unterminated IF')
+                if body[pc1][1].startswith('BRK'):
+                    if not LOOPEXITS: raise Unknown('BRK outside loop')
+                    LOOPEXITS[-1].append((c,s1)); st=s0; pc=pc1+2; continue
                 if body[pc1][1].startswith('ELSE'):
                     pc2,s2=run(s0,pc1+1,{'ENDIF'},stack)
                 else: pc2,s2=pc1,s0

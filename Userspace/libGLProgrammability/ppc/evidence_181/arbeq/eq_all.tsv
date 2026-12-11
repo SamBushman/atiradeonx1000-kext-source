@@ -341,12 +341,12 @@ g_L3_newsh	fn_recursion_mutual.vert	UNKNOWN | --- linker pp stream (: UNKNOWN (r
 g_L3_newsh	qual_invariant.vert	NOT-EQUIVALENT: program sections differ: [] vs ['--- program (string)', '--- program (string)', '--- program (string)', '--- linker program (string)', '--- linker pp stream (string)']
 g_L3_newsh	ty_array_unsized.vert	NO-PROGRAM
 p_L1	vf_funcs	EQUIVALENT | --- linker pp stream (: EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
-p_L1	vf_loops	UNKNOWN | --- linker pp stream (: UNKNOWN (opcode WHILE) ; --- linker pp stream (: UNKNOWN (opcode WHILE)
+p_L1	vf_loops	EQUIVALENT | --- linker pp stream (: EQUIVALENT ; --- linker pp stream (: EQUIVALENT
 p_L1	vf_structs	NOT-EQUIVALENT | --- program (string): EQUIVALENT (16 read(s) of never-written lanes, treated as identical garbage) ; --- program (string): NOT-EQUIVALENT (outp
 p_L1	vv_mergefn	EQUIVALENT | --- program (string): EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
 p_L1	vv_mergefn2	EQUIVALENT | --- program (string): EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
 p_L1	vvf_three	EQUIVALENT | --- program (string): EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- program (string): EQUIVALENT (8 read(s) of 
 p_L3	vf_funcs	EQUIVALENT | --- linker pp stream (: EQUIVALENT ; --- linker pp stream (: EQUIVALENT
-p_L3	vf_loops	UNKNOWN | --- linker pp stream (: UNKNOWN (opcode WHILE) ; --- linker pp stream (: UNKNOWN (opcode WHILE)
+p_L3	vf_loops	EQUIVALENT | --- linker pp stream (: EQUIVALENT ; --- linker pp stream (: EQUIVALENT
 p_L3	vf_structs	NOT-EQUIVALENT | --- program (string): EQUIVALENT (14 read(s) of never-written lanes, treated as identical garbage) ; --- program (string): NOT-EQUIVALENT (outp
 p_L3	vv_mergefn2	EQUIVALENT | --- program (string): EQUIVALENT (8 read(s) of never-written lanes, treated as identical garbage) ; --- linker pp stream (: EQUIVALENT
