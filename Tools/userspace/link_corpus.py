@@ -1097,12 +1097,13 @@ prebound_import_words, ext_addend_fixed = [], []   # external-reloc words: prebo
 unresolved_ptr_words = []   # (address, value) of relocated data words whose target has no symbol in the link
 raw_entries = {}            # stock address -> (lo, hi) raw code extent that data points at and no function owns
 raw_extra_labels = collections.defaultdict(list)   # raw entry address -> further assembler labels (a failed function's own name)
-def register_raw(t, ext):
+def register_raw(t, ext, glob=False):
     raw_entries[t] = ext
     for _i, (_k, _t, _r) in pic_fixups(ext[0], [struct.unpack('>I', m.read(_a, 4))[0] for _a in range(ext[0], ext[1], 4)]).items():
         if m.sec_at(_t) is not None:
             targets.add(_t)           # the constant a PIC-base access of the entry reaches needs its label
-            glob_targets.add(_t)
+            if glob:                  # only the C++ landing-pad blobs (#325): their LD_ labels must be global; GLEngine/GLDriver raw entries keep local labels (symbol table unchanged by #325)
+                glob_targets.add(_t)
 for _a in cfg.get('extra_raw_entries', []):      # code a name used by the decompile (`label_overrides`) stands for, with no function and no data word reaching it (a Ghidra thunk, `b <fn>`)
     _a = int(_a, 16)
     register_raw(_a, next((e_ for e_ in extents if e_[0] == _a), None) or (_a, _a + 4))
@@ -1111,7 +1112,7 @@ for _a, _sz, _nm in failed_fns:
     raw_extra_labels[_a].append(fn_label.get(_nm, _nm))
 raw_mid_labels = collections.defaultdict(list)
 for _a, _rng, _ls, _cfi, _cie in EH_BLOBS:
-    register_raw(_a, (_a, _a + _rng))
+    register_raw(_a, (_a, _a + _rng), glob=True)
     _in = [(_la, fn_label.get(_ln, _ln)) for _la, _ls_, _ln, _lp in sorted(ledger) if _a <= _la < _a + _rng and not _lp.startswith('landing_pads/')]
     for _k, (_la, _lab) in enumerate(_in):
         if _la == _a or (_k == 0 and _in[0][0] != _a):
