@@ -1,0 +1,4 @@
+# gld_outscale_spec.txt - outputScaleFromExponent(exponent) (GLDriver): `*(float *)(outputScaleByExponent_001af9ec + exponent * 4)`; isOutputScaleValue walks the 7 floats at outputScaleTable_001af9e0 and the
+# by-exponent base is the centre entry (0x1af9ec = 0x1af9e0 + 3 floats), so the exponent the driver passes is -3..3; any other value reads past the table into whatever follows in each image (#259/#264 fp delta, Dec 11)
+func outputScaleFromExponent
+  arg 0 int -3 3
