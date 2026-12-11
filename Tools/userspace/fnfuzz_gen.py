@@ -68,6 +68,14 @@ for _pf in sorted(glob.glob(os.path.join(link, 'part_*.c'))):
             _mm = re.match(r'(.*?[\s*])(\w+)$', _d)
             if _mm: _decl[_mm.group(2)] = _mm.group(1).strip()
         if _names and all(n in _decl for n in _names): CTYPES[_m.group(1)] = [_decl[n] for n in _names]
+# functions the decompiled corpus declares as returning double/float: Ghidra's own signature often says `undefined` (a floating result in f1 that no caller code of the dump
+# showed it using), which classed them `v` - the result was compared in NEITHER register (glprog _pow_10: its f1 was never checked; #257). The corpus is the declaration of
+# what the rebuilt function returns, so a double/float there makes the row class `d` (f1 compared, harness mode 1). A stock function that really returned an integer
+# would then show as a DIFF in f1 and be investigated, not hidden.
+FPRET = set()
+for _pf in sorted(glob.glob(os.path.join(link, 'part_*.c'))):
+    for _m in re.finditer(r'(?m)^/\* (\S+) @ \S+ \(\d+ bytes\) \*/\n(?:static\s+|extern\s+)?(?:double|float)\s+\**\w+\(', open(_pf).read()):
+        FPRET.add(_m.group(1))
 # the function names of the CORPUS, by stock address: the dump (and the Sept ledgers) name functions FUN_<addr>, the renamed corpus has real names, and CTYPES / IMPLICIT / the asm labels
 # are all keyed by the corpus name (without this, a renamed corpus left GA 29 and VA 3 candidates of 33 and 11)
 BYADDR = {}
@@ -322,7 +330,7 @@ while _ch:
             _cl = reg_letters(_l).get(_j)
             if _cl == 'p' or _j in PTRP.get(_t, ()):
                 if not _ks <= PTRP[_e]: PTRP[_e] |= _ks; _ch = True
-NFLIP = 0
+NFLIP = 0; NFPRET = 0
 rows = []
 # FNFUZZ_ALL=1: not a fuzz ledger - one row (id name stock-address rebuilt-address size - v) for EVERY function that has a rebuilt symbol, whatever its hazards, for the static
 # audits that need the whole function list (flop_audit.py: single- vs double-precision operation counts, stock vs rebuilt)
@@ -377,6 +385,7 @@ for ent, (nm, rs) in sorted(fns.items()):
         WHY.append((ent, nm, 'no-rebuilt-symbol')); continue
     rc = sg[1]
     if rc == 'v' and ent in RETUSED: rc = 'i'
+    if rc in ('v', 'i') and nm in FPRET: rc = 'd'; NFPRET += 1
     rows.append((ent, nm, size, roff, sg[0], rc, ind_chains(ctxops) if CTX else None))
 with open(out, 'w') as f:
     f.write('#anchor\t%s\t%x\t%x\n' % (anchor, S[anchor], R[anchor]))
@@ -389,3 +398,4 @@ if True:
     with open(out + '.why', 'w') as f:
         for e_, n_, w_ in WHY: f.write('%x\t%s\t%s\n' % (e_, n_, w_))
 print('%s: %d parameters promoted n -> p (pointer-used by the stock code)' % (key, NFLIP))
+print('%s: %d rows classed d (the corpus declares a double/float return)' % (key, NFPRET))
