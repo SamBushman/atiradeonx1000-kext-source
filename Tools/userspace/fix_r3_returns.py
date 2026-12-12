@@ -250,4 +250,19 @@ if NEEDINT and not dry:
             dt2 = re.sub(r'^(extern\s+)void(\s+\**\s*)(\w+)(\s*\()', lambda m: m.group(1) + 'int' + m.group(2) + m.group(3) + m.group(4) if m.group(3) in NEEDINT else m.group(0), dt, flags=re.M)
             if dt2 != dt: open(dp, 'w').write(dt2)
     print('callees converted void->int for their callers:', len(NEEDINT), file=sys.stderr)
+# a prototype that changed void->int must not leave a `((void (*)())name)(...)` call-site cast behind: gcc then sees a
+# conflicting-type call and (measured on _InterpreterEmulateOp) drops the call and the code after it. Rewrite the casts.
+CHG = set(NEEDINT) | set(voided)
+if CHG and not dry:
+    pat = re.compile(r'\(\s*\(\s*void(\s*\(\s*\*\s*\)\s*\([^)]*\)\s*\)\s*)(\w+)\s*\)')
+    nrw = 0
+    for p in sorted(glob.glob(os.path.join(parts, 'part_*.c'))):
+        t = open(p, errors='replace').read()
+        def rw(m):
+            global nrw
+            if m.group(2) in CHG: nrw += 1; return '((int' + m.group(1) + m.group(2) + ')'
+            return m.group(0)
+        t2 = pat.sub(rw, t)
+        if t2 != t: open(p, 'w').write(t2)
+    print('void-typed call casts of converted callees rewritten to int:', nrw, file=sys.stderr)
 print(stats, file=sys.stderr)
