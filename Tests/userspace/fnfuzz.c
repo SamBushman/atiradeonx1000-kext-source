@@ -394,7 +394,7 @@ typedef struct { unsigned off; int kind; unsigned a, b, c; int n; unsigned v[8];
 typedef struct { char name[32]; unsigned size; int nf; gfield_t f[GMAXF]; int share; unsigned inst; } gtype_t;   /* `type NAME SIZE [share]`: a `share` type is built once per function (every pointer to it, in any object or argument, is the same instance: the one compiler object every block of a graph points to) */
 typedef struct { int n; int kind; unsigned a, b; int pct; unsigned v[64]; int nv; char tname[32]; char text[96]; } garg_t;
 typedef struct { char name[96]; int na; garg_t a[16]; } gfunc_t;
-enum { GF_PTR = 1, GF_LIST, GF_U8, GF_U16, GF_U32, GF_RAND, GF_SET, GF_PICK, GF_BITS, GF_STR, GF_HASH, GF_PARR, GF_FN, GF_RANDFILL, GF_OBJFILL, GF_FND, GF_ISTR, GF_WARR, GF_RLIST, GF_FNREC, GF_FNRECV, GF_FNRECW, GF_FNRECP, GF_FNREC1, GF_FNREC3, GF_PADD, GF_SELF, GF_FNREC3A, GF_FNRECA, GF_FFILL, GF_DPTR, GF_FNQ, GF_FNQP, GF_DVAL, GF_DADDR };
+enum { GF_PTR = 1, GF_LIST, GF_U8, GF_U16, GF_U32, GF_RAND, GF_SET, GF_PICK, GF_BITS, GF_STR, GF_HASH, GF_PARR, GF_FN, GF_RANDFILL, GF_OBJFILL, GF_FND, GF_ISTR, GF_WARR, GF_RLIST, GF_FNREC, GF_FNRECV, GF_FNRECW, GF_FNRECP, GF_FNREC1, GF_FNREC3, GF_PADD, GF_SELF, GF_FNREC3A, GF_FNRECA, GF_FFILL, GF_DPTR, GF_FNQ, GF_FNQP, GF_DVAL, GF_DADDR, GF_SLOTREC };
 enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL };
 static unsigned g_names[64]; static int g_nnames;
 typedef struct { char name[48]; char tname[32]; unsigned v[8]; int nv; char func[96]; int pct; } gret_t;
@@ -404,7 +404,7 @@ typedef struct { char func[96]; int kind; char name[48]; char tname[32]; unsigne
 enum { GG_COPY = 1, GG_PTR, GG_SET, GG_WATCH, GG_ENV, GG_SCANDIR, GG_CFSTR };
 static char cfstr_pool[32][96]; static int ncfstr;   /* CF string stand-ins: a CFStringRef is a pointer to the characters here */
 static gret_t grets[160]; static int ngrets;
-static gtype_t gtypes[160]; static int ngtypes; static gfunc_t gfuncs[320]; static int ngfuncs; static unsigned gb_next;
+static gtype_t gtypes[160]; static int ngtypes; static gfunc_t gfuncs[1100]; static int ngfuncs; static unsigned gb_next;
 static int gs_nop(int a);
 static unsigned gs_rec_hash, gs_rec_n;   /* `fnrec`: a callback slot that records its four integer arguments; the record is part of the arena digest (what a tail call through a slot hands on is the whole behaviour of such a function) */
 static unsigned rec_c(unsigned v) { return (v >= 0xb0000000u && v < 0xc0000000u) ? 0x1A6E0004u : v; }   /* a stack address handed to a callback (the address of a local) depends on the caller's frame size, which differs between two compilations of the same function: not part of the record */
@@ -419,6 +419,33 @@ static int (*const gs_qtab[16])(int) = { gs_q0, gs_q1, gs_q2, gs_q3, gs_q4, gs_q
 static int gs_rec3(int a, int b, int c) { gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)a); gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)b); gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)c); gs_rec_n++; return 0; }   /* fnrec3: r3, r4, r5 */
 static int gs_rec3a(int a, int b, int c) { gs_rec3(a, b, c); return a; }   /* fnrec3a: r3, r4, r5 recorded, r3 returned (a slot whose result the function tests: r3 is a field the spec controls) */
 static int gs_rec(int a, int b, int c, int d) { gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)a); gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)b); gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)c); gs_rec_hash = (gs_rec_hash * 1000003u) ^ rec_c((unsigned)d); gs_rec_n++; return 0; }
+/* Dec 12, #257 libGL imp rung: `slotrec` (spec). Every word j of a fake dispatch table points at a 32-byte trampoline `li r11,j ; lis/ori r12,gs_slotcommon ; mtctr ; bctr` in an RWX block of the harness
+   (the same address in every child); gs_slotcommon saves r11 in gs_slot_last and tail-branches to gs_slotrec_c, which folds the slot index, the eight integer argument registers and f1..f13 into the
+   recorded hash: a stub that tail-calls through ctx[slot] is compared by WHICH slot it used and by every register it forwards. The block is registered with the indirect-branch guard (guard_prepare). */
+#define GS_NSLOT 0x400
+unsigned gs_slot_last; static unsigned *gs_slot_tr; static unsigned *gs_shm;
+int gs_slotrec_c(int a, int b, int c, int d, int e, int f, int g, int h, double d1, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9, double d10, double d11, double d12, double d13) {
+    double dd[13] = { d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13 }; int ii[8] = { a, b, c, d, e, f, g, h };
+    if (getenv("FNFUZZ_RECDUMP")) { fprintf(stderr, "  [%s slotrec slot %u r3..r10 %08x %08x %08x %08x %08x %08x %08x %08x f1 %g f2 %g f3 %g f13 %g | in %08x %08x %08x %08x %08x %08x %08x %08x]\n", cur_img ? "R" : "S", gs_slot_last, a, b, c, d, e, f, g, h, d1, d2, d3, d13, cur_args[0], cur_args[1], cur_args[2], cur_args[3], cur_args[4], cur_args[5], cur_args[6], cur_args[7]); }
+    gs_rec_hash = (gs_rec_hash * 1000003u) ^ (0x51000000u + gs_slot_last);
+    /* which registers are ARGUMENTS: the spec gives the integer arguments the distinct values 0x1001.., the context word is 0x7a7a7a7a. The STOCK run decides (shared page): a register that holds one of those values
+       after the stock stub is a forwarded argument and is recorded by value in both images; a register the stock stub itself overwrote (its thread-marker test result, a scratch) is not an argument and is recorded as a
+       constant in both. The mask is rewritten by every stock run of the trial (the stock runs first), the rebuilt run only reads it. */
+    unsigned m = 0; for (int k = 0; k < 8; k++) { unsigned v = (unsigned)ii[k]; if (v == 0x7a7a7a7au || (v >= 0x1001 && v <= 0x1008)) m |= 1u << k; }
+    if (gs_shm) { if (!cur_img) gs_shm[0] = m; else m = gs_shm[0]; }
+    for (int k = 0; k < 8; k++) gs_rec_hash = (gs_rec_hash * 1000003u) ^ ((m >> k) & 1 ? rec_c((unsigned)ii[k]) : 0xdead0000u + (unsigned)k);
+    for (int k = 0; k < 13; k++) { unsigned long long u; memcpy(&u, &dd[k], 8); if ((u & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (u & 0xfffffffffffffULL)) u = 0x7ff8000000000000ULL; gs_rec_hash = (gs_rec_hash * 1000003u) ^ (unsigned)(u >> 32); gs_rec_hash = (gs_rec_hash * 1000003u) ^ (unsigned)u; }
+    if (getenv("FNFUZZ_RECDUMP")) { fprintf(stderr, "  [%s slotrec hash=%08x dd:", cur_img ? "R" : "S", gs_rec_hash); for (int k = 0; k < 13; k++) { unsigned long long u; memcpy(&u, &dd[k], 8); fprintf(stderr, " %016llx", u); } fprintf(stderr, "]\n"); }
+    gs_rec_n++; return 0; }
+static void gs_slot_init(void) {
+    if (gs_slot_tr) return;
+    gs_shm = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_ANON | MAP_SHARED, -1, 0); if (gs_shm == (unsigned *)MAP_FAILED) gs_shm = NULL;
+    gs_slot_tr = mmap(NULL, GS_NSLOT * 32, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_ANON | MAP_PRIVATE, -1, 0); if (gs_slot_tr == (unsigned *)MAP_FAILED) { gs_slot_tr = NULL; return; }
+    unsigned tgt = (unsigned)(uintptr_t)gs_slotrec_c, la = (unsigned)(uintptr_t)&gs_slot_last, ha = (la + 0x8000u) >> 16;
+    for (unsigned j = 0; j < GS_NSLOT; j++) { unsigned *w = gs_slot_tr + 8 * j; w[0] = 0x39600000u | j; w[1] = 0x3d800000u | ha; w[2] = 0x916c0000u | (la & 0xffff); w[3] = 0x3d800000u | (tgt >> 16); w[4] = 0x618c0000u | (tgt & 0xffff); w[5] = 0x7d8903a6u; w[6] = 0x4e800420u; w[7] = 0x60000000u; }   /* li r11,j ; lis r12,ha(&gs_slot_last) ; stw r11,lo(r12) ; lis r12,hi(rec) ; ori r12,r12,lo(rec) ; mtctr r12 ; bctr (no asm in the harness text: dyld on Tiger rejects ha16/lo16 external relocations) */
+    { char *pp = (char *)gs_slot_tr; for (unsigned o = 0; o < GS_NSLOT * 32; o += 32) __asm__ volatile("dcbst 0,%0" : : "r"(pp + o) : "memory"); __asm__ volatile("sync" : : : "memory");
+      for (unsigned o = 0; o < GS_NSLOT * 32; o += 32) __asm__ volatile("icbi 0,%0" : : "r"(pp + o) : "memory"); __asm__ volatile("sync\n\tisync" : : : "memory"); }   /* no libkern/OSCacheControl.h on Tiger */
+}
 /* FNFUZZ_VT=1 (with FNFUZZ_PROFILE=graph): generic virtual-call support for functions that call through `**(obj + K)` on objects of a pointer-dense arena. A read-only page at VT_BASE holds VT_WORDS
    words, each the address of gs_vtcb; about one in four of the pointer words the arena is filled with points into that page, so `*obj` is a "vtable" whose every slot is the callback. gs_vtcb records its object
    argument (r3) into the arena digest (what a function hands to a virtual method is part of its behaviour) and answers from the child's PRNG (0, a small count, or an arena pointer): the answers are the same
@@ -451,7 +478,7 @@ static void load_graphspec(const char *path) {
         if (!strcmp(tok[0], "retpick") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); snprintf(g->name, sizeof g->name, "%s", tok[1]); for (int i = 2; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
         if (!strcmp(tok[0], "out") && nt >= 4 && ngouts < 160) { gout_t *g = &gouts[ngouts++]; memset(g, 0, sizeof *g); snprintf(g->name, sizeof g->name, "%s", tok[1]); g->arg = atoi(tok[2]); for (int i = 3; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
         { int gk = !strcmp(tok[0], "gcopy") ? GG_COPY : !strcmp(tok[0], "gptr") ? GG_PTR : !strcmp(tok[0], "gset") ? GG_SET : !strcmp(tok[0], "gwatch") ? GG_WATCH : !strcmp(tok[0], "env") ? GG_ENV : !strcmp(tok[0], "scandirout") ? GG_SCANDIR : !strcmp(tok[0], "retcfstr") ? GG_CFSTR : 0;
-          if (gk && cf && nt >= 2 && nglobs < 64) { gglob_t *g = &gglobs[nglobs++]; memset(g, 0, sizeof *g); g->kind = gk; g->pct = 100; snprintf(g->func, sizeof g->func, "%s", cf->name);
+          if (gk && nt >= 2 && nglobs < 64) { gglob_t *g = &gglobs[nglobs++]; memset(g, 0, sizeof *g); g->kind = gk; g->pct = 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name);   /* Dec 12: a directive before the first `func` line (no cf) has an empty func = applies to every function */
               if (gk == GG_SCANDIR) { snprintf(g->text, sizeof g->text, "%s", tok[1]); g->a = nt >= 3 ? gnum(tok[2]) : 3; }
               else if (gk == GG_CFSTR) { snprintf(g->name, sizeof g->name, "%s", tok[1]); snprintf(g->text, sizeof g->text, "%s", nt >= 3 ? tok[2] : "-"); }
               else { snprintf(g->name, sizeof g->name, "%s", tok[1]);
@@ -490,6 +517,7 @@ static void load_graphspec(const char *path) {
             else if (!strcmp(tok[0], "dptr") && nt >= 3) { g->kind = GF_DPTR; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); }   /* dptr OFF NAME: +OFF = the address of the FNFUZZ_DATA symbol NAME in the image under test (a vtable pointer: the object's class vtable lives in the image data, at a different address in each image) */
             else if (!strcmp(tok[0], "fn")) g->kind = GF_FN;
             else if (!strcmp(tok[0], "fnd")) g->kind = GF_FND;
+            else if (!strcmp(tok[0], "slotrec") && nt >= 4) { g->kind = GF_SLOTREC; g->a = gnum(tok[2]); g->b = gnum(tok[3]); }   /* slotrec OFF FIRST LAST: +OFF+4*j (j = FIRST..LAST) = trampoline j: a call through the word records the slot index j, r3..r10 and f1..f13 (a libGL dispatch table) */
             else if (!strcmp(tok[0], "fnrec")) g->kind = GF_FNREC;
             else if (!strcmp(tok[0], "fnrecv")) g->kind = GF_FNRECV;
             else if (!strcmp(tok[0], "fnrecw")) g->kind = GF_FNRECW;
@@ -548,6 +576,7 @@ static unsigned gb_build(gtype_t *t, int depth) {
         case GF_DPTR: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gaddr(g->tname); break;
         case GF_FND: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_nopd; break;
         case GF_FNREC: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_rec; break;
+        case GF_SLOTREC: for (unsigned j = g->a; j <= g->b && j < GS_NSLOT; j++) *(unsigned *)(b + g->off + 4 * j) = (unsigned)(uintptr_t)gs_slot_tr + 32 * j; break;
         case GF_FNRECV: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_recv; break;
         case GF_FNRECW: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_recw; break;
         case GF_FNRECP: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_recp; break;
@@ -599,7 +628,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GA_NAME: *slot = (g_nnames && rnd32() % 100 < (unsigned)a->pct) ? g_names[rnd32() % g_nnames] : 1 + rnd32() % 40; break;
             } }
         ncur_watch = 0; ncfstr = 0;
-        for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (strcmp(g->func, name)) continue;
+        for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->func[0] && strcmp(g->func, name)) continue;
             switch (g->kind) {
             case GG_COPY: { gtype_t *t = gfind_type(g->tname); unsigned src = gb_build(t, 0); memcpy(gaddr(g->name), (void *)src, t->size); break; }
             case GG_PTR: *gaddr(g->name) = (rnd32() % 100 < g->pct) ? gb_build(gfind_type(g->tname), 0) : 0; break;
@@ -627,7 +656,7 @@ static int gs_semantic(const char *nm, unsigned *a, unsigned *r) {
         if (grets[i].pct > 0 && grets[i].pct < 100 && rnd32() % 100 >= (unsigned)grets[i].pct) { *r = 0; return 1; }   /* `ret IMPORT TYPE PCT`: the object only PCT percent of the calls, else NULL */
         *r = gb_build(gfind_type(grets[i].tname), 0); return 1; }
     if (outdone) return 1;
-    for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (strcmp(g->func, gs_curfunc)) continue;
+    for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->func[0] && strcmp(g->func, gs_curfunc)) continue;
         if (g->kind == GG_CFSTR && !strcmp(g->name, nm)) {   /* a CF property whose value is a string: a pointer to the characters in a harness pool (or NULL) */
             char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
             int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
@@ -729,6 +758,7 @@ static void guard_prepare(void) {
             if (lc->cmd == LC_SEGMENT) { const struct segment_command *sg = (const struct segment_command *)lc;
                 if (!strcmp(sg->segname, "__TEXT")) { gcode_lo[ngcode] = sg->vmaddr; gcode_hi[ngcode] = sg->vmaddr + sg->vmsize; gcode_x[ngcode] = 0; ngcode++; } } } }
     gcode_lo[ngcode] = 0xffff8000u; gcode_hi[ngcode] = 0xffffffffu; ngcode++;   /* the comm page */
+    gs_slot_init(); if (gs_slot_tr && ngcode < 2048) { gcode_lo[ngcode] = (unsigned)(uintptr_t)gs_slot_tr; gcode_hi[ngcode] = (unsigned)(uintptr_t)gs_slot_tr + GS_NSLOT * 32; gcode_x[ngcode] = 0; ngcode++; }   /* the slotrec trampolines */
     for (int im = 0; im < 2; im++) {
         const struct mach_header *mh = img_hdr[im]; if (!mh) continue;
         const struct load_command *lc = (const struct load_command *)(mh + 1); unsigned tv = 0; int haveT = 0;
@@ -888,6 +918,7 @@ static void trial_log(const cand_t *c, unsigned seed, int mode, int img) {
 }
 static int run_one(void *fn, const cand_t *c, unsigned seed, int mode, int img, result_t *out) {
     trial_log(c, seed, mode, img);
+    gs_slot_init();
     if (!guard_state) guard_prepare();
     int fd[2]; if (pipe(fd)) return -1;
     fflush(stdout);   /* a child that calls exit() would flush the parent's pending lines a second time */

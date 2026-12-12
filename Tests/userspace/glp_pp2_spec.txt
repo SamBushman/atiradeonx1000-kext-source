@@ -1,0 +1,89 @@
+# glp_pp2_spec.txt - libGLProgrammability globals the 'uninformative' rz rows read (fork F, Dec 12, #257/#264): the global pool allocator cell, the preprocessor state `_cpp`, the flex scanner state `_yy_*`, `_CurrentScope`.
+# Data symbols (FNFUZZ_DATA, e4k/data_glp2_k325.tsv): _gPollAllocThreadData _cpp _yy_current_buffer _yy_c_buf_p _yy_hold_char _yy_n_chars _yyin _yytext _CurrentScope ptrTo_eofScan_a7b7b010 stringTerminalPtr_a7b7baa4.
+type P2POOLPAGE 0x9000
+type P2POOL 0x40
+  set 0x04 0x8000
+  set 0x0c 0xf
+  set 0x10 0x8
+  set 0x14 0x10
+  ptr 0x1c P2POOLPAGE
+type P2HOLDER 0x10
+  ptr 0x00 P2POOL
+# characters: non-NUL ASCII words (a scanner stops at a NUL)
+type P2CHARS 0x80
+  pick 0x00 0x41424344 0x61626364 0x30313233
+  pick 0x04 0x41424344 0x61626364 0x30313233
+  pick 0x08 0x41424344 0x61626364 0x30313233
+  pick 0x0c 0x41424344 0x61626364 0x30313233
+  set 0x10 0x20202020
+  set 0x14 0x20202020
+  set 0x18 0x20202020
+  set 0x1c 0x20202020
+# a std::string representation (length, capacity, refcount, chars) and its object (one word = pointer to the chars, 12 bytes after the header)
+type P2STRREP 0x80
+  u32 0x00 1 0x30
+  set 0x04 0x40
+  set 0x08 0
+  randfill 0x0c 0x40 128
+# preprocessor input source: +0 next, +4 scan pointer (== the eof marker for the pop branch)
+type P2INSRC 0x10
+  dval 0x04 ptrTo_eofScan_a7b7b010
+type P2PCTX 0x80
+  ptr 0x58 P2STRREP
+  padd 0x5c 0x58 0xc
+type P2CPP 0x200
+  ptr 0x20 P2INSRC
+  ptr 0x2c P2PCTX
+  u32 0x138 0 0x3f
+  u32 0x38 0 1
+  u32 0x3c 0 1
+  u32 0x40 0 1
+  u32 0x44 0 1
+  u32 0x48 0 1
+  rand 0x154
+type P2YYBUF 0x40
+  rand 0x00
+  ptr 0x04 P2CHARS
+  ptr 0x08 P2CHARS
+  u32 0x10 1 0x40
+# ---- the rows
+func GetGlobalPoolAllocator
+  gptr _gPollAllocThreadData P2HOLDER
+func SetGlobalPoolAllocatorPtr
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr P2POOL
+func _PopEofSrc
+  gptr _cpp P2CPP
+func _ChkCorrectElseNesting
+  gptr _cpp P2CPP
+func _ResetPreprocessor
+  gptr _cpp P2CPP
+func _GetStrfromTStr
+  gptr _cpp P2CPP
+  gptr stringTerminalPtr_a7b7baa4 P2CHARS
+func yy_load_buffer_state
+  gptr _yy_current_buffer P2YYBUF
+func yy_scan_bytes
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr P2CHARS
+  arg 1 int 1 0x40
+func yyinput
+  gset _yy_hold_char 0x41000000
+  gset _yy_n_chars 0x40000000
+  gptr _yy_current_buffer P2YYBUF
+  gptr _yy_c_buf_p P2CHARS
+  gptr _yytext P2CHARS
+type P2MPOOL 0x20
+  ptr 0x04 P2POOLPAGE
+  padd 0x08 0x04 0x8000
+  set 0x0c 0x1000
+  set 0x10 7
+type P2SCOPE 0x40
+  ptr 0x10 P2MPOOL
+  set 0x14 0
+func _AddSymbol
+  gptr _CurrentScope P2SCOPE
+  arg 0 ptr P2CHARS
+  arg 1 ptr P2SCOPE
+  arg 2 ptr P2CHARS
+  arg 3 int 0 5

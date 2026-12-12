@@ -1,0 +1,58 @@
+# glp_str2_spec.txt - the std::string members the glprog rz ledger lists under their MANGLED names (the unmangled twins are in glp_std_spec.txt, same SOBJ / STRREP / CHARS types, which this file reuses:
+# load glp_std_spec.txt first and this one after it through one concatenated file). Iterators are char* into the string (word 0 of the object + 0..8); const char* arguments point into CHARS.
+# insert/erase return an iterator by value through a hidden struct-return pointer: r3 = sret, r4 = this, r5.. = the declared arguments (gdb at 0x97c15160: r3=0x50001000 sret, r4=0x5000101d iterator... see EVIDENCE)
+func __ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc
+  arg 0 ptr SCRATCH
+  arg 1 ptr SOBJ
+  arg 2 rel 1 deref 0 1 2 3 4
+  arg 3 int 0x20 0x7e
+func __ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE
+  arg 0 ptr SCRATCH
+  arg 1 ptr SOBJ
+  arg 2 rel 1 deref 0 1 2 3 4
+func __ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_
+  arg 0 ptr SCRATCH
+  arg 1 ptr SOBJ
+  arg 2 rel 1 deref 0 1 2 3 4
+  arg 3 rel 1 deref 4 5 6 7 8
+func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr CHARS
+  arg 4 int 0 16
+func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr SOBJ
+func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr CHARS
+  arg 4 rel 3 val 0 1 2 5 9 16
+func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr CHARS
+  arg 4 rel 3 val 0 1 2 5 9 16
+func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr CHARS
+  arg 4 rel 3 val 0 1 2 5 9 16
+func __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
+  arg 0 ptr SOBJ
+  arg 1 rel 0 deref 0 1 2 3 4
+  arg 2 rel 0 deref 4 5 6 7 8
+  arg 3 ptr CHARS
+  arg 4 rel 3 val 0 1 2 5 9 16
+type SARR 0x40
+  ptr 0x10 STRREP
+  padd 0x00 0x10 0xc
+func __ZSt13__destroy_auxIPSsEvT_S1_12__false_type
+  arg 0 ptr SARR
+  arg 1 rel 0 val 0 4
