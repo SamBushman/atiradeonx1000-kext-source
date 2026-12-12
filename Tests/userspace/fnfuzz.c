@@ -268,6 +268,12 @@ static void load_nargs(void) {
     fclose(f);
     for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free")) nargs_tab[i] = 1; else if (!strcmp(nm, "calloc") || !strcmp(nm, "realloc")) nargs_tab[i] = 2; }
     fprintf(stderr, "interposer: argument counts for %d of %d imports\n", got, nstub);
+    {   /* name every stubbed import with the count it ended up with and where that count comes from (Dec 12: "2 of 6" must be explainable name by name) */
+        fprintf(stderr, "interposer: imports:");
+        for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; int sp = !strcmp(nm, "malloc") || !strcmp(nm, "free") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc");
+            fprintf(stderr, " %s=%d%s", nm, nargs_tab[i], sp ? "(builtin)" : ""); }
+        fprintf(stderr, "\n");
+    }
     {   /* an import without a row hashes all eight argument registers, dead ones included (images do not leave dead registers alike: Dec 12 glDrawPixels_impl, glgConvertType 8 vs 4): name them */
         char miss[600] = ""; int nm_ = 0;
         for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc")) continue;
