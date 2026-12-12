@@ -1,0 +1,4 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+__ZN17TPPStreamCompiler26removeOrphanedCompilerTempEP18_PPStreamOperationP12ParseOperand	FRAME	148	148	+or.1 -cmpwi1
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	MOVES	24	20	-or1
+_glpWriteSourceOperandType	MOVES	488	488	
