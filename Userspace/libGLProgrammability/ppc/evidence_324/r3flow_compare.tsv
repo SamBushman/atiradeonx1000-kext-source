@@ -1,0 +1,439 @@
+_PPParserMacroSetSearchString	0x97b7bf28	CALL	CALL	SAME	
+_PPParserMacroSetParamStringsCount	0x97b7bf9c	CALL	CALL	SAME	
+_PPParserMacroSetParamString	0x97b7bfd8	CALL	CALL	SAME	
+_PPParserScopeAddMacro	0x97b7ce10	ENTRY	ENTRY	SAME	
+_PPParserAddScope	0x97b7ce44	ENTRY	ENTRY	SAME	
+_PPParserAttachString	0x97b7ce84	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPParserAttachStream	0x97b7d00c	CALL	CALL	SAME	
+_PPParserScopeAttachStream	0x97b7d070	ENTRY	ENTRY	SAME	
+_PPStreamChunkListAddChunk	0x97b7d924	ENTRY	ENTRY	SAME	
+_PPStreamChunkListGetStream	0x97b822e0	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPStreamChunkGetStream	0x97b823f4	ENTRY	ENTRY	SAME	
+_PPStreamChunkListSort	0x97b82668	ENTRY	ENTRY	SAME	
+_PPStreamAttachOperationsChunkList	0x97b82704	CALL	CALL	SAME	
+_PPStreamAttachParamBindingsChunkList	0x97b82808	CALL	CALL	SAME	
+_PPStreamAttachParamBindingArraysChunkList	0x97b82840	CALL	CALL	SAME	
+_PPStreamGetStream	0x97b82878	CALL	CALL	SAME	
+_PPEmulatorProgramInitialiseHandleBanks	0x97b82dc4	CALL	CALL	SAME	
+_PPEmulatorProgramConvertFromPPStream	0x97b82ee4	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPParserMacroSetReplaceString	0x97b84ed8	CALL	CALL	SAME	
+___initialize_Cplusplus	0x97b85418	CALL	CALL	SAME	
+_FreeHashTable	0x97b85734	CALL	CALL	SAME	
+_SetAtomValue	0x97b85934	ENTRY	ENTRY	SAME	
+_PrintAtomTable	0x97b85f10	CALL	CALL	SAME	
+_FreeAtomTable	0x97b85ff8	CALL	CALL	SAME	
+_str_ungetch_body_97b88a90	0x97b88a90	TAILCALL	ENTRY+TAILCALL	OTHER	_DecLineNumber
+_unlinkScope__body	0x97b89f04	ENTRY	none	SUB	
+_PushScope	0x97b89fe4	ENTRY	ENTRY	SAME	
+_lAddToTree	0x97b8a11c	CALL+ENTRY	CALL+ENTRY+TAILCALL	OTHER	_CPPErrorToInfoLog
+_lAddByte	0x97b8a4b0	CALL+ENTRY	CALL+ENTRY	SAME	
+_DeleteTokenStream	0x97b8a5e0	ENTRY+TAILCALL	ENTRY+TAILCALL	SAME	_free
+_RecordToken	0x97b8a654	CALL	CALL+TAILCALL	OTHER	_lAddByte
+_RewindTokenStream	0x97b8a778	ENTRY	ENTRY	SAME	
+_UngetToken	0x97b8ad14	CALL	CALL	SAME	
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable	0x97b8b11c	CALL	CALL	SAME	
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource	0x97b8c5c0	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN13TInfoSinkBase6appendEPKc	0x97b8c834	CALL+ENTRY+TAILCALL	CALL+ENTRY+TAILCALL	SAME	_fprintf
+__ZN13TInfoSinkBase6appendEic	0x97b8c8f8	CALL+ENTRY+TAILCALL	CALL+ENTRY+TAILCALL	SAME	_fprintf
+__ZN13TInfoSinkBase6appendERKSs	0x97b8c9ac	CALL+ENTRY+TAILCALL	CALL+ENTRY+TAILCALL	SAME	_fprintf
+__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	0x97b8ca78	CALL+ENTRY+TAILCALL	CALL+ENTRY+TAILCALL	SAME	_fprintf
+TIntermediate__remove	0x97b90438	TAILCALL	-	AMBIG	__ZN13TIntermediate6removeEP11TIntermNode;__ZN13TIntermediat
+__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	0x97b964e8	CALL+ENTRY	CALL+ENTRY	SAME	
+OutputTreeText	0x97b96ee4	CALL	CALL	SAME	
+OutputConstantUnion	0x97b97654	CALL	CALL	SAME	
+TIntermediate__outputTree	0x97b97c5c	CALL+ENTRY	CALL+ENTRY	SAME	
+TIntermSymbol__traverse	0x97b97d40	ENTRY	ENTRY	SAME	
+TIntermConstantUnion__traverse	0x97b97d54	ENTRY	ENTRY	SAME	
+TIntermBinary__traverse	0x97b97d68	CALL	CALL	SAME	
+TIntermUnary__traverse	0x97b97eac	CALL	CALL	SAME	
+TIntermAggregate__traverse	0x97b97f9c	CALL	CALL+ENTRY	OTHER	
+TIntermSelection__traverse	0x97b980c0	CALL	CALL	SAME	
+TIntermLoop__traverse	0x97b98244	CALL	CALL	SAME	
+TIntermBranch__traverse	0x97b983c8	CALL	CALL+ENTRY	OTHER	
+ParseSymbol	0x97b984a0	CALL	CALL	SAME	
+ParseConstantUnion	0x97b999c0	CALL+ENTRY	CALL+ENTRY	SAME	
+TParseContext__recover	0x97b9a7b8	ENTRY	ENTRY	SAME	
+TParseContext__error__tail	0x97b9a844	CALL	CALL	SAME	
+TParseContext__initializeExtensionBehavior	0x97b9fcd8	CALL	CALL	SAME	
+SetGlobalPoolAllocatorPtr	0x97b9ff74	ENTRY	ENTRY	SAME	
+__ZN14TPoolAllocatorC4Ebii	0x97b9ffbc	ENTRY	ENTRY	SAME	
+__ZN14TPoolAllocatorD4Ev	0x97ba0064	CALL	TAILCALL	OTHER	__ZNSt24__default_alloc_templateILb1ELi0EE10deallo
+TPoolAllocator__push	0x97ba0120	CALL	CALL+ENTRY	OTHER	
+TPoolAllocator__pop	0x97ba01a8	ENTRY	ENTRY	SAME	
+TPoolAllocator__popAll	0x97ba0248	CALL+ENTRY	CALL+ENTRY	SAME	
+TAllocation__checkAllocList	0x97ba03dc	CALL+ENTRY	ENTRY	SUB	
+AliveSymbol	0x97ba0514	CALL	CALL	SAME	
+TType__buildMangledName	0x97ba2670	CALL	CALL	SAME	
+TSymbolTableLevel__dump	0x97ba2b10	CALL+ENTRY	CALL+ENTRY	SAME	
+TSymbolTable__dump	0x97ba2b80	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN9TFunctionD4Ev	0x97ba2ca4	CALL	CALL	SAME	
+__ZN17TSymbolTableLevelD4Ev	0x97ba2da0	CALL+ENTRY	CALL+ENTRY	SAME	
+TSymbolTableLevel__relateToOperator	0x97ba2e58	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN7TSymbolC4ERKS_	0x97ba2f08	CALL	CALL	SAME	
+__ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba2fb4	CALL	CALL	SAME	
+__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba31b8	CALL	CALL	SAME	
+yy_switch_to_buffer	0x97bad968	CALL+ENTRY	CALL+ENTRY	SAME	
+yy_load_buffer_state	0x97bad9fc	ENTRY	-	NOTFOUND	
+yy_delete_buffer	0x97badae0	ENTRY	ENTRY+TAILCALL	OTHER	__Z12yy_flex_freePv
+yy_init_buffer	0x97badb5c	CALL	CALL	SAME	
+yyerror	0x97badfa0	TAILCALL	TAILCALL	SAME	__ZN13TParseContext7recoverEv
+_CPPWarningToInfoLog	0x97bae2e8	CALL	CALL	SAME	
+_SetLineNumber	0x97bae534	ENTRY	ENTRY	SAME	
+_IncLineNumber	0x97bae5cc	ENTRY	ENTRY	SAME	
+_DecLineNumber	0x97bae600	ENTRY	ENTRY	SAME	
+_HandlePragma	0x97bae634	CALL	CALL+TAILCALL	OTHER	_CPPShInfoLogMsg
+_updateExtensionBehavior	0x97baed64	CALL	CALL	SAME	
+setInitialState	0x97baf364	ENTRY	-	NOTFOUND	
+handleDigit	0x97baf3b8	CALL+ENTRY	CALL+ENTRY	SAME	
+Binding__ClearName	0x97bafe10	CALL	CALL	SAME	
+__ZN7BindingC4Ev	0x97bafe60	ENTRY	ENTRY	SAME	
+__ZN7BindingC4ERKS_	0x97bafec8	CALL	CALL	SAME	
+Binding__CatName	0x97bb00e8	CALL+ENTRY	ENTRY	SUB	
+Binding__SetName	0x97bb01b8	CALL	CALL	SAME	
+Binding__RemoveNameBackToChar	0x97bb03a8	ENTRY	ENTRY	SAME	
+Binding__SetClientRequest	0x97bb0448	ENTRY	ENTRY	SAME	
+Binding__SetBuiltIn	0x97bb0458	ENTRY	ENTRY	SAME	
+Binding__SetLocation	0x97bb0468	ENTRY	ENTRY	SAME	
+Binding__SetActiveIndex	0x97bb0478	ENTRY	ENTRY	SAME	
+Binding__SetOpenGLType	0x97bb0480	ENTRY	ENTRY	SAME	
+Binding__SetDecSize	0x97bb04a0	ENTRY	ENTRY	SAME	
+Binding__SetActualSize	0x97bb04a8	ENTRY	ENTRY	SAME	
+Binding__SetNextBinding	0x97bb04d0	ENTRY	ENTRY	SAME	
+Binding__SetNextBindingInHash	0x97bb04d8	ENTRY	ENTRY	SAME	
+__ZN12BindingTableC4Ej	0x97bb05e8	CALL	CALL	SAME	
+BindingTable__ClearInternalBindings	0x97bb07ac	CALL+ENTRY	CALL+ENTRY	SAME	
+BindingTable__AddSingleUniformReference	0x97bb12b4	CALL	none	SUB	
+DeleteLinker	0x97bb1eb8	ENTRY	ENTRY	SAME	
+TGenericLinker__RemoveUnreachableFunctions	0x97bb33bc	CALL+ENTRY	none	SUB	
+TGenericLinker__RenumberLabels	0x97bb37fc	ENTRY	ENTRY	SAME	
+TGenericLinker__RemoveUnusedRegisters	0x97bb3824	CALL	CALL	SAME	
+TGenericLinker__RemoveExtraVertexOutputs	0x97bb3b58	CALL	CALL	SAME	
+TGenericLinker__FixOutputReads	0x97bb3d14	CALL+ENTRY	CALL+ENTRY	SAME	
+TGenericLinker__OptimizeFunctionIO	0x97bb419c	CALL+ENTRY	CALL	SUB	
+__ZN14TGenericLinkerC4Ei	0x97bb8124	CALL	CALL	SAME	
+__ZN14TGenericLinkerD4Ev	0x97bb8248	CALL	CALL	SAME	
+TGenericLinker__reset	0x97bb86a0	CALL	CALL	SAME	
+__ZN20AddressTempAllocatorC4Ev	0x97bb9d0c	ENTRY	ENTRY	SAME	
+__ZN20AddressTempAllocatorD4Ev	0x97bb9d2c	TAILCALL	TAILCALL	SAME	_free
+AddressTempAllocator__releaseTemporary	0x97bb9e78	ENTRY	ENTRY	SAME	
+__ZN18TemporaryAllocatorD4Ev	0x97bb9ec4	CALL	CALL	SAME	
+TemporaryAllocator__releaseTemporary	0x97bba0a4	ENTRY	ENTRY	SAME	
+ParseSymbol__ClearName	0x97bba108	CALL	CALL	SAME	
+ParseSymbol__ClearDirectIndex	0x97bba150	CALL	CALL	SAME	
+__ZN11ParseSymbolC4Ev	0x97bba19c	ENTRY	ENTRY	SAME	
+__ZN11ParseSymbolD4Ev	0x97bba228	CALL+TAILCALL	CALL+TAILCALL	SAME	_free
+__ZN11ParseSymbolC4ERKS_	0x97bba2a4	CALL	CALL	SAME	
+ParseSymbol__ResolveOpenGLType	0x97bba5a8	CALL	CALL	SAME	
+ParseSymbol__SetParseTreeType	0x97bba850	ENTRY	ENTRY+TAILCALL	OTHER	__ZN11ParseSymbol17ResolveOpenGLTypeEv
+ParseSymbol__SetChunk	0x97bba8c8	CALL	CALL	SAME	
+ParseSymbol__SetArrayPositionFromLastIndex	0x97bba91c	CALL	CALL	SAME	
+ParseSymbol__CatName	0x97bba954	CALL+ENTRY	ENTRY	SUB	
+ParseSymbol__SetName	0x97bbaa24	CALL	CALL	SAME	
+ParseSymbol__RemoveNameBackToChar	0x97bbaac0	ENTRY	ENTRY	SAME	
+ParseSymbol__ChangeArrayNameForArrayIndex	0x97bbab44	CALL	CALL	SAME	
+ParseSymbol__TrimNameToBase	0x97bbad10	ENTRY	none	SUB	
+ParseSymbol__PopDirectIndex	0x97bbae70	ENTRY	ENTRY	SAME	
+ParseSymbol__RemoveDirectIndex	0x97bbaeb0	ENTRY	ENTRY	SAME	
+ParseOperand__ClearDirectIndex	0x97bbb1a4	CALL	CALL	SAME	
+__ZN12ParseOperandC4Ev	0x97bbb1f0	ENTRY	ENTRY	SAME	
+__ZN12ParseOperandC4ERKS_	0x97bbb230	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN12ParseOperandD4Ev	0x97bbb328	TAILCALL	TAILCALL	SAME	_free
+ParseOperand__Clear	0x97bbb634	CALL	CALL	SAME	
+ParseOperand__PopDirectIndex	0x97bbb750	ENTRY	ENTRY	SAME	
+ParseOperand__RemoveDirectIndex	0x97bbb790	ENTRY	ENTRY	SAME	
+ParseOperand__RemoveSwizzle	0x97bbbfb0	ENTRY	ENTRY	SAME	
+ParseOperand__ClearSwizzles	0x97bbbfcc	CALL	CALL	SAME	
+__ZN16ParseSymbolTableC4Ej	0x97bbc260	CALL	CALL	SAME	
+ParseSymbolTable__processOperand	0x97bbc384	CALL+ENTRY	CALL+ENTRY+TAILCALL	OTHER	__ZN12ParseOperand10AddSwizzleEh
+ParseSymbolTable__AddSymbol	0x97bbc480	ENTRY	ENTRY	SAME	
+ParseSymbolTable__FinishArrayAddition	0x97bbcaec	ENTRY	ENTRY	SAME	
+ParseSymbolTable__RemoveSymbol	0x97bbda94	CALL	CALL	SAME	
+ParseSymbolTable__Dump	0x97bbe138	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN22ConstantAllocationListC4Ev	0x97bc3704	ENTRY	ENTRY	SAME	
+__ZN22ConstantAllocationListD4Ev	0x97bc3724	TAILCALL	TAILCALL	SAME	_free
+ConstantAllocationList__clear	0x97bc3734	CALL	CALL	SAME	
+ConstantAllocationList__addConstant	0x97bc3778	CALL+ENTRY	none	SUB	
+ConstantAllocationList__updateConstant	0x97bc38b8	ENTRY	ENTRY	SAME	
+newQueue	0x97bc39bc	ENTRY	ENTRY	SAME	
+store	0x97bc39d8	CALL	CALL	SAME	
+__ZN19ParseWhileLoopStackC4Ev	0x97bc3ab0	ENTRY	ENTRY	SAME	
+ParseWhileLoopStack__push	0x97bc3acc	CALL	CALL	SAME	
+ParseWhileLoopStack__pop	0x97bc3b18	CALL	CALL	SAME	
+__ZN18ParseFunctionStackC4Ev	0x97bc3b98	ENTRY	ENTRY	SAME	
+ParseFunctionStack__push	0x97bc3bb4	CALL	CALL	SAME	
+TPPStreamCompiler__assignOperands	0x97bc5b60	CALL	CALL	SAME	
+TPPStreamCompiler__FinishScalerSelect	0x97bc7b04	CALL+ENTRY	CALL+ENTRY	SAME	
+TPPStreamCompiler__AddOperation	0x97bc7cf8	CALL	CALL+TAILCALL	OTHER	__ZN17TPPStreamCompiler18FinishScalerSelectEPP12Pa
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	0x97bc7d5c	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_	0x97bc8114	CALL	CALL	SAME	
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_	0x97bc816c	CALL	CALL	SAME	
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	0x97bc81d8	CALL	CALL	SAME	
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	0x97bc8258	CALL	CALL	SAME	
+TPPStreamCompiler__removeOrphanedCompilerTemp	0x97bc8cec	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN17TPPStreamCompilerC4E11EShLanguagei	0x97bc96b8	CALL	CALL	SAME	
+__ZN17TPPStreamCompilerD4Ev	0x97bc97ec	CALL	CALL	SAME	
+TPPStreamCompiler__error	0x97bc9a04	CALL	CALL	SAME	
+TPPStreamCompiler__dumpSymbolTableInfo	0x97bc9d20	CALL+TAILCALL	CALL+TAILCALL	SAME	_free
+TPPStreamCompiler__reset	0x97bc9e00	CALL	CALL	SAME	
+DeleteCompiler	0x97bca2b0	ENTRY	ENTRY	SAME	
+__ZN13FunctionTableC4Ev	0x97bcc944	ENTRY	ENTRY	SAME	
+FunctionTable__clear	0x97bcc968	CALL	CALL	SAME	
+FunctionTable__removeFunction	0x97bccafc	CALL	CALL	SAME	
+FunctionTable__setReturnVal	0x97bccba4	ENTRY	ENTRY	SAME	
+FunctionTable__setEmpty	0x97bccbb8	ENTRY	ENTRY	SAME	
+FunctionTable__setNumParams	0x97bccbcc	ENTRY	ENTRY	SAME	
+FunctionTable__setFirstOp	0x97bccbe0	ENTRY	ENTRY	SAME	
+FunctionTable__setLastOp	0x97bccbf4	ENTRY	ENTRY	SAME	
+FunctionTable__updateForRemovingChunk	0x97bccc08	ENTRY	ENTRY	SAME	
+_InterpreterPackPixel	0x97bcce74	CALL+ENTRY	CALL+ENTRY	SAME	
+_InterpreterUnpackPixel	0x97bcd32c	CALL+ENTRY	CALL+ENTRY	SAME	
+_InterpreterWriteDestination	0x97bcd4d8	CALL	CALL	SAME	
+_InterpreterLoadSource	0x97bcd924	ENTRY	none	SUB	
+_InterpreterWriteFinalFragmentToBuffer	0x97bd3068	CALL	CALL	SAME	
+_InterpreterRun	0x97bd31e0	TAILCALL	TAILCALL	SAME	_restf20
+_InterpreterTextureSamplerInitialise	0x97bd35e8	ENTRY+TAILCALL	ENTRY	SUB	
+_InterpreterTextureSamplerAttachGLDContext	0x97bd35fc	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerSetProjectionEnabled	0x97bd3604	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerSetLodBiasEnabled	0x97bd360c	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerAttachDerivatives	0x97bd3614	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerSampleTexel1D	0x97bd3620	CALL	none	SUB	
+_InterpreterTextureSamplerSampleTexel2D	0x97bd3820	CALL	none	SUB	
+_InterpreterTextureSamplerSampleTexel3D	0x97bd3a20	CALL	none	SUB	
+_InterpreterTextureSamplerWrapCoordinate	0x97bd3c28	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerLoadTexel1D	0x97bd5530	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerLoadTexel2D	0x97bd55dc	ENTRY	ENTRY	SAME	
+_InterpreterTextureSamplerLoadTexel3D	0x97bd5698	ENTRY	ENTRY	SAME	
+_InterpreterNoiseGeneratorSmoothHermiteCurve	0x97bd58bc	ENTRY	ENTRY	SAME	
+_InterpreterNoiseGeneratorInterpolate	0x97bd5958	ENTRY	ENTRY	SAME	
+_InterpreterNoiseGeneratorCalculate1D	0x97bd60c8	CALL	none	SUB	
+_InterpreterNoiseGeneratorCalculate2D	0x97bd61b8	CALL	none	SUB	
+_InterpreterNoiseGeneratorCalculate3D	0x97bd62b0	CALL	none	SUB	
+_InterpreterRasterOpMachineInitialise	0x97bd63f0	ENTRY+TAILCALL	ENTRY	SUB	
+_InterpreterRasterOpMachineAttachEmulatorContext	0x97bd6404	ENTRY	ENTRY	SAME	
+_InterpreterRasterOpMachineAttachRuntimeCompiler	0x97bd640c	ENTRY	ENTRY	SAME	
+_InterpreterRasterOpMachine_Blending	0x97bd6e88	CALL	CALL	SAME	
+_InterpreterRasterOpMachine_BufferMask	0x97bd7874	ENTRY	ENTRY	SAME	
+_InterpreterRasterOpMachineCalculateBlendingFactors	0x97bd78f4	ENTRY	ENTRY	SAME	
+_InterpreterRasterOpMachineUpdateStencilBuffer	0x97bd7bc8	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerInitialiseRegisterAllocator	0x97bd7d90	CALL	CALL	SAME	
+_PPCRuntimeCompilerInitialiseVariableInfo	0x97bd7e2c	CALL	CALL	SAME	
+_PPCRuntimeCompilerAttachEmulatorProgram	0x97bd7f6c	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerSetOptionFlags	0x97bd7f74	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerCalculateIndirectAddress	0x97bd7f84	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerLoadRegister	0x97bd8064	CALL	CALL	SAME	
+_PPCRuntimeCompilerBackupRegister	0x97bd8b14	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerSaveAllTemporariesToMemory	0x97bd9374	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerSaveRegisterToMemory	0x97bd93ec	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerDirtyRegister	0x97bd9964	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerDirtyRegistersWithData	0x97bd99d4	CALL	CALL	SAME	
+_PPCRuntimeCompilerDirtyRegistersWithIndirectData	0x97bd9b88	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes	0x97bd9c10	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerDirtyRegistersContainingTemps	0x97bd9c98	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerDirtyRegistersContainingParams	0x97bd9d20	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerSetRegister	0x97bd9da8	CALL	CALL	SAME	
+_PPCRuntimeCompilerBuildTransferSwizzle	0x97bda0d4	ENTRY	none	SUB	
+_PPCRuntimeCompilerSwizzleRegisterAV	0x97bda13c	ENTRY	none	SUB	
+_PPCRuntimeCompilerLoadSourceNO	0x97bdab20	CALL	CALL	SAME	
+_PPCRuntimeCompilerLoadSourceAV	0x97bdac7c	CALL	CALL	SAME	
+_PPCRuntimeCompilerWriteDestinationNO	0x97bdad88	CALL	CALL	SAME	
+_PPCRuntimeCompilerWriteDestinationAV	0x97bdaef8	CALL	CALL	SAME	
+_PPCRuntimeCompilerTestConditionRegisterAV	0x97bdb1e4	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPCRuntimeCompilerWriteFinalFragmentToBuffer	0x97bdb444	CALL	CALL	SAME	
+_PPCRuntimeCompilerWriteEpilogNO	0x97bdb9b8	ENTRY	none	SUB	
+_PPCRuntimeCompilerWritePrologAV	0x97bdbb18	CALL	CALL	SAME	
+_PPCRuntimeCompilerStride	0x97bdc0b4	ENTRY	ENTRY	SAME	
+_PPCRuntimeCompilerLoop	0x97bdc2d8	ENTRY	ENTRY	SAME	
+_PPCTextureSamplerInitialise	0x97be1bf4	ENTRY+TAILCALL	ENTRY	SUB	
+_PPCTextureSamplerAttachGLDContext	0x97be1c08	ENTRY	ENTRY	SAME	
+_PPCTextureSamplerSetProjectionEnabled	0x97be1c10	ENTRY	ENTRY	SAME	
+_PPCTextureSamplerSetLodBiasEnabled	0x97be1c18	ENTRY	ENTRY	SAME	
+_PPCTextureSamplerAttachDerivatives	0x97be1c20	ENTRY	ENTRY	SAME	
+_PPCRasterOpMachineInitialise	0x97be43a8	ENTRY+TAILCALL	ENTRY	SUB	
+_PPCRasterOpMachineAttachEmulatorContext	0x97be43bc	ENTRY	ENTRY	SAME	
+_PPCRasterOpMachineAttachRuntimeCompiler	0x97be43c4	ENTRY	ENTRY	SAME	
+_PPEmulatorAttachProgram	0x97be5bac	ENTRY	ENTRY	SAME	
+_PPEmulatorEmulateSingleOp	0x97be5be4	TAILCALL	TAILCALL	SAME	_InterpreterEmulateOp
+_PPEmulatorVariableSwizzleFromMask	0x97be5ea8	ENTRY	ENTRY	SAME	
+_PPEmulatorVariableMaskFromSwizzle	0x97be5f14	ENTRY	none	SUB	
+_glpDisassemble1Op	0x97be8778	CALL+ENTRY	CALL	SUB	
+_handleDigit_97bf0d2c	0x97bf0d2c	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPStreamChunkListInsertChunkBeforeChunk	0x97bf0f14	ENTRY	ENTRY+TAILCALL	OTHER	_PPStreamChunkListAddChunk
+_PPStreamChunkListInsertChunkAfterChunk	0x97bf0f68	ENTRY	ENTRY	SAME	
+_PPStreamChunkListRemoveChunkNoFree	0x97bf0fdc	ENTRY	ENTRY	SAME	
+_PPStreamRemoveLabelsAtOperationIndex	0x97bf16cc	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPStreamRenumberOperandIndices	0x97bf1d8c	ENTRY	ENTRY	SAME	
+_PPStreamPackIndices	0x97bf20fc	CALL+ENTRY	CALL+ENTRY	SAME	
+_glpFreePPShaderToProgram	0x97c0597c	ENTRY+TAILCALL	ENTRY+TAILCALL	SAME	_free
+_glpUniformsToFloats	0x97c05ae0	CALL+ENTRY	CALL+ENTRY	SAME	
+_handleDigit_97c05b70	0x97c05b70	CALL+ENTRY	CALL+ENTRY	SAME	
+_clearFuncInfoList	0x97c05be0	ENTRY	ENTRY	SAME	
+_ClearJumpTable	0x97c05d64	CALL+ENTRY	CALL+ENTRY	SAME	
+_AddOpToJumpTable	0x97c05dc0	CALL+ENTRY	CALL+ENTRY	SAME	
+_UpdateFunctionTable	0x97c05fd0	ENTRY	ENTRY	SAME	
+_AddToAvailableCopyTable	0x97c06960	CALL+ENTRY	CALL+ENTRY	SAME	
+_CheckRemoveAvailableCopyTable	0x97c06f3c	CALL+ENTRY	CALL	SUB	
+_RemoveFromAvailableCopyTable	0x97c07474	CALL+ENTRY	CALL	SUB	
+_EmbedSamplerParamIndices	0x97c076cc	ENTRY	ENTRY	SAME	
+_LinearizeFixOutputReads	0x97c0775c	CALL+ENTRY	CALL+ENTRY	SAME	
+_glpFreePPShaderLinearize	0x97c07ccc	ENTRY+TAILCALL	ENTRY+TAILCALL	SAME	_free
+_BitSetSetRangeEqualsInternal	0x97c07f18	ENTRY	ENTRY	SAME	
+_GetRegisterIndicies	0x97c08ee4	CALL	CALL	SAME	
+_BuildGenKill	0x97c09040	CALL+ENTRY	CALL+ENTRY	SAME	
+_BuildLiveOut	0x97c091ac	CALL+ENTRY	CALL+ENTRY	SAME	
+_BuildInterferenceSets	0x97c0929c	CALL+ENTRY	CALL+ENTRY	SAME	
+_RegistersMerge	0x97c09450	CALL	CALL	SAME	
+_DeadCodeEliminationSimple	0x97c096b4	CALL+ENTRY	CALL+ENTRY	SAME	
+_RegistersReInterfere	0x97c0986c	CALL	CALL	SAME	
+_RegistersReplace	0x97c098f8	CALL+ENTRY	CALL+ENTRY	SAME	
+_RegistersCleanup	0x97c09b30	CALL+ENTRY	CALL+ENTRY	SAME	
+_RegisterFree	0x97c0a094	TAILCALL	TAILCALL	SAME	_BitSetFree
+_InstructionFree	0x97c0a65c	TAILCALL	TAILCALL	SAME	_free
+_BlockFree	0x97c0a754	TAILCALL	TAILCALL	SAME	_BitSetFree
+_RegistersFree	0x97c0aa50	TAILCALL	TAILCALL	SAME	_free
+_GetOrAddBlock	0x97c0aacc	CALL+ENTRY	CALL+ENTRY	SAME	
+_Blockify	0x97c0abd8	CALL	CALL	SAME	
+_BlockAddSuccessor	0x97c0b054	ENTRY	CALL+ENTRY	OTHER	
+_BlocksFree	0x97c0b0f4	TAILCALL	TAILCALL	SAME	_free
+_FlattenIfs	0x97c0b254	CALL+ENTRY	CALL+ENTRY	SAME	
+_GetRegisterTypeInfo	0x97c0b704	CALL+ENTRY	CALL+ENTRY	SAME	
+_FlattenIf	0x97c0b938	CALL	CALL	SAME	
+_ClearDestedOpRegisters	0x97c0c740	CALL+ENTRY	CALL+ENTRY	SAME	
+_ClearDestedRegisters	0x97c0c81c	CALL+ENTRY	CALL+ENTRY	SAME	
+_ClearRegisterState	0x97c0c878	CALL	CALL	SAME	
+_EmulateOp	0x97c0c8dc	CALL	CALL	SAME	
+_UpdateScope	0x97c0efd8	ENTRY	ENTRY	SAME	
+_GetOpRegs	0x97c0f094	CALL	CALL+TAILCALL	OTHER	_GetRegisterTypeInfo
+_DetectConstantLoopsSimple	0x97c0f184	CALL+ENTRY	CALL+ENTRY	SAME	
+_UnrollConstantLoopsSimple	0x97c0fb5c	CALL	CALL	SAME	
+_UnrollConstantLoopSimple	0x97c102f4	CALL+ENTRY	CALL+ENTRY	SAME	
+_PPParserInherit	0x97c10c18	ENTRY	ENTRY	SAME	
+_PPParserBuildErrorString	0x97c11fdc	CALL	CALL	SAME	
+__ZNKSs9_M_ibeginEv	0x97c13278	ENTRY	ENTRY	SAME	
+__ZNKSs7_M_iendEv	0x97c13290	ENTRY	ENTRY	SAME	
+__ZNSs7_M_leakEv	0x97c132b0	ENTRY	ENTRY+TAILCALL	OTHER	__ZNSs12_M_leak_hardEv
+__ZNSs4_Rep15_M_set_sharableEv	0x97c13478	ENTRY	ENTRY	SAME	
+__ZNSs9_M_mutateEmmm	0x97c13484	CALL	CALL	SAME	
+__ZNSs4_Rep13_M_set_leakedEv	0x97c135dc	ENTRY	ENTRY	SAME	
+std__string___M_leak_hard	0x97c135e8	CALL+ENTRY	-	NOTFOUND	
+__ZNSs12_Alloc_hiderC4EPcRKSaIcE	0x97c13668	ENTRY	ENTRY	SAME	
+__ZNSsD4Ev	0x97c13a3c	CALL	CALL	SAME	
+__ZNKSs5beginEv	0x97c13eb0	ENTRY	ENTRY	SAME	
+__ZNKSs3endEv	0x97c13f04	ENTRY	ENTRY	SAME	
+__ZNSs7replaceEmmPKcm	0x97c14014	CALL	CALL	SAME	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	0x97c14150	CALL	CALL	SAME	
+__ZNSs5eraseEmm	0x97c142a8	CALL	CALL	SAME	
+__ZNSs6resizeEmc	0x97c14420	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZNSs7reserveEm	0x97c145e8	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	0x97c15618	CALL	CALL	SAME	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	0x97c15678	CALL	CALL	SAME	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	0x97c156d8	CALL	CALL	SAME	
+__ZNSs4swapERSs	0x97c15848	CALL	CALL	SAME	
+__ZNSs4_Rep10_M_destroyERKSaIcE	0x97c165cc	CALL	-	NOTFOUND	
+std____default_alloc_template_true_0___deallocate	0x97c1766c	CALL	-	NOTFOUND	
+std__allocator_char___deallocate	0x97c176f4	CALL	-	NOTFOUND	
+__ZNSaIcE9constructEPcRKc	0x97c17780	ENTRY	ENTRY	SAME	
+__ZNSaIwE9constructEPwRKw	0x97c17844	ENTRY	ENTRY	SAME	
+__ZNSt11logic_errorD4Ev	0x97c17be4	CALL	CALL	SAME	
+__ZNSt12domain_errorC4ERKSs	0x97c17ca4	CALL	CALL	SAME	
+__ZNSt16invalid_argumentC4ERKSs	0x97c17cf0	CALL	CALL	SAME	
+__ZNSt12length_errorC4ERKSs	0x97c17d3c	CALL	CALL	SAME	
+__ZNSt12out_of_rangeC4ERKSs	0x97c17d88	CALL	CALL	SAME	
+__ZNSt13runtime_errorD4Ev	0x97c17e4c	CALL	CALL	SAME	
+__ZNSt11range_errorC4ERKSs	0x97c17f0c	CALL	CALL	SAME	
+__ZNSt14overflow_errorC4ERKSs	0x97c17f58	CALL	CALL	SAME	
+__ZNSt15underflow_errorC4ERKSs	0x97c17fa4	CALL	CALL	SAME	
+__ZNSt9type_infoD4Ev	0x97c18000	ENTRY+TAILCALL	ENTRY+TAILCALL	SAME	__ZdlPv
+__ZNSt8bad_castD4Ev	0x97c18044	CALL	CALL+TAILCALL	OTHER	__ZdlPv
+__ZNSt10bad_typeidD4Ev	0x97c180b4	CALL	CALL+TAILCALL	OTHER	__ZdlPv
+__ZN10__cxxabiv117__class_type_infoD4Ev	0x97c1818c	CALL+TAILCALL	CALL+TAILCALL	SAME	__ZdlPv
+__ZN10__cxxabiv120__si_class_type_infoD4Ev	0x97c1820c	CALL+TAILCALL	CALL+TAILCALL	SAME	__ZdlPv
+__ZN10__cxxabiv121__vmi_class_type_infoD4Ev	0x97c1828c	CALL+TAILCALL	CALL+TAILCALL	SAME	__ZdlPv
+__ZNSt9exceptionD4Ev	0x97c18f88	CALL+ENTRY	ENTRY+TAILCALL	OTHER	__ZdlPv
+__ZNSt13bad_exceptionD4Ev	0x97c18fe8	CALL	CALL+TAILCALL	OTHER	__ZdlPv
+__ZNSt9bad_allocD4Ev	0x97c190dc	CALL	CALL+TAILCALL	OTHER	__ZdlPv
+___cxa_free_exception	0x97c19218	TAILCALL	TAILCALL	SAME	_free;_pthread_mutex_unlock
+__Z21get_globals_init_oncev	0x97c1a0a8	ENTRY	ENTRY	SAME	
+_restf20	0x97c1a28c	ENTRY	ENTRY	SAME	
+_execute_cfa_program	0x97c1aee8	CALL+ENTRY	CALL+ENTRY	SAME	
+_uw_update_context	0x97c1b758	CALL	CALL	SAME	
+_uw_init_context_1	0x97c1b79c	CALL	CALL	SAME	
+__Unwind_SetGR	0x97c1bedc	ENTRY	ENTRY	SAME	
+__Unwind_SetIP	0x97c1bef4	ENTRY	ENTRY	SAME	
+_init_dwarf_reg_size_table	0x97c1befc	ENTRY	ENTRY	SAME	
+___register_frame_info_bases	0x97c1c604	ENTRY	ENTRY	SAME	
+___register_frame	0x97c1c668	ENTRY	ENTRY+TAILCALL	OTHER	___register_frame_info
+___register_frame_info_table_bases	0x97c1c6c0	ENTRY	ENTRY	SAME	
+_frame_heapsort	0x97c1cb40	CALL+ENTRY	CALL+ENTRY	SAME	
+_add_fdes	0x97c1ceac	CALL	CALL	SAME	
+_live_image_destructor	0x97c1d52c	CALL+ENTRY	CALL+ENTRY	SAME	
+_fde_split	0x97c1dbd8	CALL+ENTRY	CALL+ENTRY	SAME	
+save_world	0x97c1dd00	ENTRY	-	NOTFOUND	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	0x97c30ae4	CALL	CALL	SAME	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	0x97c30b4c	CALL	CALL	SAME	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	0x97c30d64	ENTRY	ENTRY	SAME	
+std___Rb_tree_base_iterator___M_decrement	0x97c310d8	ENTRY	-	NOTFOUND	
+std___Rb_tree_rebalance	0x97c31168	CALL+ENTRY	-	NOTFOUND	
+__ZN5TTypeD1Ev	0x97c312b8	ENTRY	ENTRY	SAME	
+__ZN5TTypeD0Ev	0x97c312dc	ENTRY	ENTRY	SAME	
+__ZN5TType7setTypeE10TBasicTypeibbi	0x97c31368	ENTRY	ENTRY	SAME	
+__ZN5TType7setTypeE10TBasicTypeibPS_	0x97c31388	ENTRY	ENTRY	SAME	
+TType__setTypeName	0x97c313b0	CALL	CALL	SAME	
+TType__setFieldName	0x97c31434	CALL	CALL	SAME	
+TType__changeQualifier	0x97c314d8	ENTRY	ENTRY	SAME	
+std___Rb_tree_rotate_left	0x97c314f8	ENTRY	-	NOTFOUND	
+std___Rb_tree_rotate_right	0x97c31554	ENTRY	-	NOTFOUND	
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	0x97c31678	CALL	-	NOTFOUND	
+TIntermNode__setLine	0x97c31d68	ENTRY	ENTRY	SAME	
+TIntermTyped__getType	0x97c31e34	ENTRY	ENTRY	SAME	
+__ZN12TIntermTypedD1Ev	0x97c31f8c	ENTRY	ENTRY	SAME	
+__ZN12TIntermTypedD0Ev	0x97c31fc0	ENTRY	ENTRY	SAME	
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string______M_erase	0x97c31ff4	CALL+ENTRY	-	NOTFOUND	
+__ZN11TIntermNodeD1Ev	0x97c320bc	ENTRY	ENTRY	SAME	
+__ZN11TIntermNodeD0Ev	0x97c320e0	ENTRY	ENTRY	SAME	
+TIntermBinary__setLeft	0x97c323a4	ENTRY	ENTRY	SAME	
+TIntermBinary__setRight	0x97c323ac	ENTRY	ENTRY	SAME	
+TIntermUnary__setOperand	0x97c323c8	ENTRY	ENTRY	SAME	
+__ZN16TIntermAggregateD1Ev	0x97c323d8	CALL	CALL	SAME	
+__ZN16TIntermAggregateD0Ev	0x97c32488	CALL	CALL	SAME	
+TIntermAggregate__setOperator	0x97c3253c	ENTRY	ENTRY	SAME	
+TIntermAggregate__setUserDefined	0x97c3255c	ENTRY	ENTRY	SAME	
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____clear	0x97c32594	CALL+ENTRY	-	NOTFOUND	
+__ZN13TIntermBranchD1Ev	0x97c325f4	ENTRY	ENTRY	SAME	
+__ZN13TIntermBranchD0Ev	0x97c32618	ENTRY	ENTRY	SAME	
+__ZN11TIntermLoopD1Ev	0x97c3263c	ENTRY	ENTRY	SAME	
+__ZN11TIntermLoopD0Ev	0x97c32660	ENTRY	ENTRY	SAME	
+__ZN16TIntermSelectionD1Ev	0x97c32684	ENTRY	ENTRY	SAME	
+__ZN16TIntermSelectionD0Ev	0x97c326b8	ENTRY	ENTRY	SAME	
+__ZN12TIntermUnaryD1Ev	0x97c326ec	ENTRY	ENTRY	SAME	
+__ZN12TIntermUnaryD0Ev	0x97c32720	ENTRY	ENTRY	SAME	
+__ZN13TIntermBinaryD1Ev	0x97c32754	ENTRY	ENTRY	SAME	
+__ZN13TIntermBinaryD0Ev	0x97c32788	ENTRY	ENTRY	SAME	
+__ZN20TIntermConstantUnionD1Ev	0x97c327bc	ENTRY	ENTRY	SAME	
+__ZN20TIntermConstantUnionD0Ev	0x97c327f0	ENTRY	ENTRY	SAME	
+__ZN13TIntermSymbolD1Ev	0x97c32824	CALL	CALL	SAME	
+__ZN13TIntermSymbolD0Ev	0x97c328b8	CALL	CALL	SAME	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	0x97c32a64	CALL	CALL	SAME	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	0x97c33158	CALL	CALL+ENTRY	OTHER	
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	0x97c33850	CALL	CALL	SAME	
+std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux	0x97c3389c	CALL	-	NOTFOUND	
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState______gnu_cxx____normal_iterator_TPoolAllocator__tAllocState__std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState____	0x97c33b1c	ENTRY	-	NOTFOUND	
+std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase	0x97c33b78	CALL+ENTRY	-	NOTFOUND	
+std__vector_TSymbolTableLevel__std__allocator_TSymbolTableLevel______M_insert_aux	0x97c33bf8	CALL	-	NOTFOUND	
+std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase	0x97c33e68	CALL+ENTRY	-	NOTFOUND	
+std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	0x97c33ee8	CALL	-	NOTFOUND	
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine________M_erase	0x97c34068	CALL+ENTRY	-	NOTFOUND	
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	0x97c34160	ENTRY	-	NOTFOUND	
+std___Rb_tree_base_iterator___M_increment	0x97c341bc	ENTRY	-	NOTFOUND	
+TType__copyType	0x97c34234	CALL+ENTRY	CALL+ENTRY	SAME	
+__ZN7TSymbolD1Ev	0x97c34554	ENTRY	ENTRY	SAME	
+__ZN7TSymbolD0Ev	0x97c34578	ENTRY	ENTRY	SAME	
+__ZN9TVariableD1Ev	0x97c345b4	ENTRY	ENTRY	SAME	
+__ZN9TVariableD0Ev	0x97c345e8	ENTRY	ENTRY	SAME	
+std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	0x97c34634	ENTRY	-	NOTFOUND	
+std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	0x97c346a0	CALL	-	NOTFOUND	
+std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	0x97c34820	ENTRY	-	NOTFOUND	
+std__vector_int_pool_allocator_int_____M_insert_aux	0x97c348bc	CALL	-	NOTFOUND	
+__ZN13TShHandleBaseD1Ev	0x97c34ad8	ENTRY	ENTRY	SAME	
+__ZN9TCompilerD1Ev	0x97c34b34	CALL	CALL	SAME	
+TPPStreamCompiler__setOpimizationLevel	0x97c34c68	ENTRY	ENTRY	SAME	
+TPPStreamCompiler__setDebugOptions	0x97c34c70	ENTRY	ENTRY	SAME	
