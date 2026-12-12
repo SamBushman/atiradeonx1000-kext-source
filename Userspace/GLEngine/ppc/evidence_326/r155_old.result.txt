@@ -1,0 +1,3 @@
+DIFF _gleUpdateLightRGBASums                  2f270 (npn->v, 100 trials: 1 differ, 99 agree) trial 10 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=75394812 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=75394812 | args fffffff2 500775d0 b fffffff7 fffffffd | dargs 36a0000000000000 fff0000000000000 bff0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000
+fnfuzz: 1 functions, 100 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

@@ -1,0 +1,6 @@
+DIFF _PPParserParseParamBinding               97b7ebac (-->v, 60 trials: 5 differ, 55 agree) trial 14 mode 0: stock st=0 r3=0000002d f1=0000000000000000 dg=a551d0da | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=a551d0da | args 1fffff fffffff4 2 fffffffe f | dargs 3f264840e1719f7f 00000000000000
+DIFF _PPParserParseOperation                  97b813c8 (-->v, 60 trials: 4 differ, 56 agree) trial 12 mode 0: stock st=0 r3=0000002d f1=0000000000000000 dg=aa56c50f | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=aa56c50f | args 50004eac cf4 5 0 5000c3e8 | dargs bff0000000000000 3fe0000000000000 
+DIFF _LinearizeFixOutputReads                 97c0775c (-->v, 60 trials: 2 differ, 58 agree) trial 2 mode 0: stock st=0 r3=5001ac0c f1=0000000000000000 dg=3edf2385 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=3edf2385 | args 5001ac0c 3 fffffff3 fffffff0 41f986c9 | dargs 4025300000000000 bff000
+DIFF TGenericLinker__AllocateTextureUnitsForVaryings 97bb56d4 (-->v, 60 trials: 8 differ, 52 agree) trial 7 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=6379f1da | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=6379f1da | args 2000000 52544a83 53e 4000 fffffff2 | dargs 3f3f75104d551d68 00
+fnfuzz: 15 functions, 900 trials (each: stock twice + rebuilt); 4 differ, 6 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

@@ -1,0 +1,9 @@
+UNINF _StoreStr                                97bae874 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _updateExtensionBehavior                 97baed64 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _InterpreterWriteFinalFragmentToBuffer   97bd3068 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _AddTempRegister                         97c0b4d0 (-->v) every one of 60 trials ended in a signal in both images
+UNINF _AddConstantParam                        97c0b550 (-->v) every one of 60 trials ended in a signal in both images
+UNINF TParseContext__insertBuiltInArrayAtGlobalLevel 97b9be9c (-->v) every one of 60 trials ended in a signal in both images
+UNINF TSymbolTableLevel__clone                 97ba33f0 (-->v) every one of 60 trials ended in a signal in both images
+fnfuzz: 15 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 7 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS

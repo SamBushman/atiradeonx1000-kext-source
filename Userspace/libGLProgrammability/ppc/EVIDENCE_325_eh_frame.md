@@ -21,3 +21,13 @@ Checks (all on k325 sbs vs the stock):
 6. glsl_test 141 shaders: pre-#325 build (us_f323) vs k325: identical logs and 281 of 282 output files; the one different pair is v_longident (both the stock and the rebuilt die; signal 10 vs 11 between runs, the stock reference file differs the same way).
 7. image_function_diff (pre-#325 f323 vs k325, `lbl_Leh_*` constants normalised to their values): 106 functions differ; 735 differing instructions are immediates of data accesses (layout shift), 28 functions have real instruction differences, all of them the raw-linked functions (the 34 blobs / 16 extras), none outside that set.
 8. No new undefined symbol: nm -U of k325 sbs == g325 sbs.
+
+## Dec 11 rerun of the fnfuzz differential on the current harness (criterion 2, "fnfuzz differential unchanged")
+Harness `fnfuzz_gs85r` (md5 05fe0658dedd1192c1952b6020db624f; the earlier k325 runs used the Nov 10 build `fnfuzz_gs26`, which is not used as evidence). Ledger `led_glprog_k325.tsv` (15 functions, 60 trials each = 900), stock `/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib`, new = k325 sbs `1bde4a10…`, env `FNFUZZ_STACKFILL=0 FNFUZZ_NANCANON=1` (+ `FNFUZZ_RUNINIT=1 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_LISTUNINF=1` for runinit). Script and raw outputs: `evidence_325_dec11/` (`chain_n.sh`, `n_*.out`).
+| run | result |
+|---|---|
+| k325 plain | 0 differ, 6 uninformative, 0 nondeterministic: RESULT PASS |
+| k325 runinit | 0 differ, 6 UNINF rows (_StoreStr, _updateExtensionBehavior, _InterpreterWriteFinalFragmentToBuffer, _AddTempRegister, TParseContext__insertBuiltInArrayAtGlobalLevel, TSymbolTableLevel__clone: every trial ended in a signal in both images, i.e. not informative, no "REBUILT READS UNINITIALISED STACK" row): PASS |
+| known-bad (`bad.dylib`, patch in `patch.txt`) | 4 differ (_PPParserParseParamBinding 5/60, _PPParserParseOperation 4/60, _LinearizeFixOutputReads 2/60, TGenericLinker__AllocateTextureUnitsForVaryings 8/60): RESULT FAIL = the control sees the defect |
+| stock-copy control (`oom/stock.dylib`, `led_sc.tsv`) | 0 differ, 7 uninformative: PASS |
+Every DIFF row is from the known-bad control only (intended); the real image has none and no UNINIT row. The same k325 runinit job on the Nov 10 `gs26` build (`res_k325_runinit.out`, run as a panic-repro attempt, not evidence) also gives 0 differ (7 UNINF).

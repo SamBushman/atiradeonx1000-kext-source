@@ -1,0 +1,10 @@
+file	function	float_local	context	count	example
+part_001.c	_gleVectorNormalizeNO	lengthSquaredThenOutputZ	int-compare/bitop	1	reciprocalSqrtEstimate = (double)GH_U2F((unsigned int)((0x5f375a00 - ((uint)GH_F2U(lengthS
+part_044.c	_gleGetHistogram	componentTemp1	int-compare/bitop	8	componentTemp1 = GH_U2F((unsigned int)(((uint)GH_F2U(componentTemp1) >> 0x18 | (uint)GH_F2
+part_044.c	_gleGetHistogram	componentTemp2	int-compare/bitop	8	componentTemp2 = GH_U2F((unsigned int)(((uint)GH_F2U(componentTemp2) >> 0x18 | (uint)GH_F2
+part_044.c	_gleGetHistogram	componentTemp3	int-compare/bitop	8	componentTemp3 = GH_U2F((unsigned int)(((uint)GH_F2U(componentTemp3) >> 0x18 | (uint)GH_F2
+part_044.c	_gleGetHistogram	componentTemp4	int-compare/bitop	8	componentTemp4 = GH_U2F((unsigned int)(((uint)GH_F2U(componentTemp4) >> 0x18 | (uint)GH_F2
+part_053.c	_gleSphereGenST	dotThenDoubledThenReflectZPlusOneThenLengthSquared	int-compare/bitop	1	inverseLength = (double)GH_U2F((unsigned int)((0x5f375a00 - ((uint)GH_F2U(dotThenDoubledTh
+part_054.c	_gleHalfFloatFilter1	average	int-compare/bitop	5	floatExponentBits = (uint)GH_F2U(average) & 0x7f800000;
+part_054.c	_gleHalfFloatFilter2	filteredValue	int-compare/bitop	5	floatExponentBits = (uint)GH_F2U(filteredValue) & 0x7f800000;
+part_054.c	_gleHalfFloatFilter3	filteredValue	int-compare/bitop	5	floatExponentBits = (uint)GH_F2U(filteredValue) & 0x7f800000;
