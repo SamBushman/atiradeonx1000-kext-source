@@ -23,6 +23,8 @@ glpFreePPShaderToProgram	1
 glpPPShaderLinearize	2
 glpPPShaderToProgram	3
 glpUniformToFloat	4
+pclose	1
+popen	2
 pthread_mutex_destroy	1
 pthread_mutex_init	2
 pthread_mutex_lock	1

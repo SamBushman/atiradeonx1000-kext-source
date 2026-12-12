@@ -8,7 +8,7 @@ d = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else None
 cnt = collections.defaultdict(collections.Counter)
 names = set()
 for f in glob.glob(d + '/decls.h'):
-    for m in re.finditer(r'extern\s+[\w\s\*]+?\b_?((?:Sh|PP|glg|glp|NS|CF|IO|host_|mach_|sysctl|scandir|pthread_mutex_)\w*)\s*\(', open(f, errors='replace').read()): names.add(m.group(1))
+    for m in re.finditer(r'extern\s+[\w\s\*]+?\b_?((?:Sh|PP|glg|glp|NS|CF|IO|host_|mach_|sysctl|scandir|pthread_mutex_|popen|pclose)\w*)\s*\(', open(f, errors='replace').read()): names.add(m.group(1))
 def split_args(s):
     depth = 0; n = 0; cur = ''
     for ch in s:
