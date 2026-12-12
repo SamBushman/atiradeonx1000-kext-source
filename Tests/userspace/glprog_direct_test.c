@@ -94,6 +94,23 @@ static void run(const char *lib) {
     { int (*fin)(void) = SYM("ShFinalize"); if (fin) fin(); }
     fprintf(out, "END\n");
 }
+/* Expected stock-vs-rebuilt differences: intentional OpenGL2 backport behaviour (the rebuilt image keeps it by mandate). Each line is the exact `diff stock rebuilt` line.
+ * G1 (#23 d1d95cb8 call result copied to a temporary + #26 d9e9a761 caller/callee temporaries no longer share slots; jointly - control images ctl_c1/c2/c3 each lack it): extra CompilerTemp1.
+ * G2 (#15 157e1347 + #24 a61388b1 members of uniform structures are uniforms; control image ctl_c4 = c1 + that reverted gives DIRECT identical): u.a becomes a PP_BIND_PARAM_PROGRAM_LOCAL param, u.* temp listing renumbered.
+ * Any diff line not in this list FAILS the test. Proof: Userspace/libGLProgrammability/ppc/evidence_324/direct_test_explained.md */
+static const char *const expected_diff[] = {
+    "> 22:  (\"gl__CompilerTemp1_GL_FLOAT\" Id: 1 Type: GL_FLOAT)",                                  /* G1 */
+    "> 19:  (\"gl__CompilerTemp1_GL_FLOAT\" Id: 1 Type: GL_FLOAT)",                                  /* G1 */
+    "> 0: PP_BIND_PARAM_PROGRAM_LOCAL:0",                                                          /* G2 */
+    ">     (\"u.a\" Id: 361 Type: GL_FLOAT_VEC3_ARB)",                                              /* G2 */
+    "< 15:  (\"u.a\" Id: 361 Type: GL_FLOAT_VEC3_ARB)",                                            /* G2 */
+    "< 16:  (\"u.b[0]\" Id: 361 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)",   /* G2 */
+    "< 17:  (\"u.b[1]\" Id: 361 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)",   /* G2 */
+    "< 18:  (\"u.m\" Id: 361 Type: GL_FLOAT_MAT2_ARB)",                                            /* G2 */
+    "> 15:  (\"u.b[0]\" Id: 361 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)",   /* G2 */
+    "> 16:  (\"u.b[1]\" Id: 361 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)",   /* G2 */
+    "> 17:  (\"u.m\" Id: 361 Type: GL_FLOAT_MAT2_ARB)",                                            /* G2 */
+};
 int main(int argc, char **argv) {
     if (argc == 3 && !strcmp(argv[1], "--one")) { out = stdout; run(argv[2]); return 0; }
     if (argc < 4) { fprintf(stderr, "usage: glprog_direct_test STOCK REBUILT OUT_DIR | --one LIB\n"); return 2; }
@@ -101,7 +118,13 @@ int main(int argc, char **argv) {
     for (int k = 0; k < 2; k++) { snprintf(p[k], sizeof p[k], "%s/%s.txt", argv[3], tag[k]); pid_t pid = fork();
         if (pid == 0) { alarm(120); out = fopen(p[k], "w"); setvbuf(out, NULL, _IOFBF, 1 << 16); run(argv[1 + k]); fflush(out); fclose(out); _exit(0); }
         waitpid(pid, &st[k], 0); if (WIFSIGNALED(st[k])) { FILE *f = fopen(p[k], "a"); fprintf(f, "CRASHED signal %d\n", WTERMSIG(st[k])); fclose(f); } }
-    char cmd[2300]; snprintf(cmd, sizeof cmd, "cmp -s %s %s", p[0], p[1]); int same = system(cmd) == 0 && st[0] == st[1];
-    printf("DIRECT: %s (stock %s %d, rebuilt %s %d)\nRESULT: %s\n", same ? "identical" : "DIFFERENT", WIFSIGNALED(st[0]) ? "signal" : "exit", WIFSIGNALED(st[0]) ? WTERMSIG(st[0]) : WEXITSTATUS(st[0]), WIFSIGNALED(st[1]) ? "signal" : "exit", WIFSIGNALED(st[1]) ? WTERMSIG(st[1]) : WEXITSTATUS(st[1]), same ? "PASS" : "FAIL");
+    char cmd[2300]; snprintf(cmd, sizeof cmd, "cmp -s %s %s", p[0], p[1]); int ident = system(cmd) == 0, sameexit = st[0] == st[1], nexp = 0, nunexp = 0;
+    if (!ident) { snprintf(cmd, sizeof cmd, "diff %s %s", p[0], p[1]); FILE *d = popen(cmd, "r"); char ln[1024];
+        while (d && fgets(ln, sizeof ln, d)) { if (ln[0] != '<' && ln[0] != '>') continue; ln[strcspn(ln, "\n")] = 0; int ok = 0;
+            for (unsigned e = 0; e < sizeof expected_diff / sizeof *expected_diff; e++) if (!strcmp(ln, expected_diff[e])) ok = 1;
+            if (ok) nexp++; else { nunexp++; printf("UNEXPECTED DIFF LINE: %s\n", ln); } }
+        if (d) pclose(d); }
+    int pass = sameexit && nunexp == 0;
+    printf("DIRECT: %s (stock %s %d, rebuilt %s %d; %d expected-backport diff lines, %d unexpected)\nRESULT: %s\n", ident ? "identical" : pass ? "PASS-with-expected-diffs" : "DIFFERENT", WIFSIGNALED(st[0]) ? "signal" : "exit", WIFSIGNALED(st[0]) ? WTERMSIG(st[0]) : WEXITSTATUS(st[0]), WIFSIGNALED(st[1]) ? "signal" : "exit", WIFSIGNALED(st[1]) ? WTERMSIG(st[1]) : WEXITSTATUS(st[1]), nexp, nunexp, pass ? "PASS" : "FAIL");
     return 0;
 }
