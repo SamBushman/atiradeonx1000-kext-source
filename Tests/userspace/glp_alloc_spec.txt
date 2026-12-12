@@ -1,0 +1,53 @@
+# glp_alloc_spec.txt - libGLProgrammability rows whose size/count argument feeds malloc/realloc/calloc (fork F, Dec 12, #257/#264; NOT YET RUN: written while the G5 was down).
+# Why they flagged "REBUILT READS UNINITIALISED STACK" in the ctx/imp sweeps: with a random 32-bit count the allocator + init loop runs for seconds (or fails and the init loop walks off the block), so one of the two stack-fill runs hits the 0.3 s alarm (st 14) and the other does not. The harness documents the same effect for FNFUZZ_ALARM_US (#282). In-domain sizes make every run finish well inside the alarm.
+type BITSET 0x10
+  u32 0x00 1 4096
+  set 0x04 0x40
+  set 0x08 0
+type JUMPTAB 0x20
+  set 0x08 0
+  set 0x0c 0
+  set 0x10 0
+  set 0x14 0
+type HTAB 0x80
+  randfill 0x00 0x80 65536
+type PROG 0x40
+  u32 0x0c 0 0x40
+  set 0x10 0
+type INSTR 0x20
+  set 0x04 0
+  set 0x0c 0
+type PPBANKS 0x100
+  set 0x80 0
+  set 0x8c 0
+  set 0x98 0
+  set 0xa4 0
+type PSTAB 0x40
+  randfill 0x00 0x40 65536
+func _BitSetNew
+  arg 0 int 1 4096
+func _BitSetSetSizeEquals
+  arg 0 ptr BITSET
+  arg 1 int 1 4096
+func _ClearJumpTable
+  arg 0 ptr JUMPTAB
+func _InitHashTable
+  arg 0 ptr HTAB
+  arg 1 int 1 64
+func _RegisterAdd
+  arg 0 ptr PROG
+  arg 2 int 0 4
+  arg 3 int 0 16
+  arg 4 int 0 8
+  arg 5 int 0 7
+func _InstructionFree
+  arg 0 ptr INSTR
+func _PPEmulatorProgramInitialiseHandleBanks
+  arg 0 ptr PPBANKS
+  arg 1 int 0 0x1000
+  arg 2 int 0 0x1000
+  arg 3 int 0 0x1000
+  arg 4 int 0 0x1000
+func __ZN16ParseSymbolTableC4Ej
+  arg 0 ptr PSTAB
+  arg 1 int 1 64
