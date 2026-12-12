@@ -135,19 +135,35 @@ def join_stmts(body):
     if acc is not None: out.append(acc)
     return '\n'.join(out)
 
+WIDE = {'ulonglong', 'longlong', 'undefined8', 'double', 'float', 'uint64', 'int64', 'u64', 'i64'}
+def wide_vars(body):
+    """locals/params declared with a type wider than a 32-bit word (or floating point): `x = f(...)` with such an lhs must keep the full
+    r3:r4 / f1 result, which `rr_ = (int)f(...); x = rr_` would truncate or convert (TIntermediate::removeChildNode: a ulonglong pool-allocator result whose high half is used)"""
+    w = set()
+    for m in re.finditer(r'^\s*(?:unsigned\s+|signed\s+|long\s+)*([A-Za-z_]\w*(?:\s+long)?)\s+\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*[;,=]', body, re.M):
+        if m.group(1) in WIDE or m.group(1).endswith('long long') or m.group(1) == 'long long': w.add(m.group(2))
+    return w
+
 def track_body(body):
-    new = []
+    new = []; lhs_used = set()
+    wide = wide_vars(body)
     for ln in join_stmts(body).split('\n'):
         st = ln.strip(); kind, lhs, call = classify(st)
         ind = re.match(r'\s*', ln).group(0)
         if kind == 'ret': new.append(ind + 'return rr_;')
         elif kind == 'call': new.append('%srr_ = %s;' % (ind, rcall(call)))
         elif kind == 'assigncall':
+            lm = re.match(r'^\W*([A-Za-z_]\w*)', lhs)
+            if lm and lm.group(1) in wide: return None
+            if lm: lhs_used.add(lm.group(1))
             cs = call.strip(); core = strip_casts(cs); pre = cs[:len(cs) - len(core)]       # `x = (double)f(...)`: the conversion stays on the assignment (an `(int)(double)` round trip adds float code)
             new.append('%srr_ = %s;' % (ind, rcall(core))); new.append('%s%s = %srr_;' % (ind, lhs, pre))
         else:
             if kind != 'valret' and has_other_call(st): return None
             new.append(ln)
+    for nm in lhs_used:       # a call result later used as a 64-bit / float value: the callee returns more than r3 (r3:r4 pair, f1)
+        q = re.escape(nm)
+        if re.search(r'\((?:ulonglong|longlong|undefined8|double|float)\)\s*\(?\s*%s\b|SUB84\(\s*%s\b|SUB48\(\s*%s\b|\bCONCAT44\([^;]*\b%s\b|\b%s\s*>>\s*(?:0x20|32)\b|\(\s*\*\s*\(?\s*(?:double|float)\s*\*' % (q, q, q, q, q), body): return None
     t = len(new) - 1
     while t >= 0 and new[t].strip() == '': t -= 1
     if not (t >= 0 and new[t].strip().startswith('return')): new.insert(t + 1, '  return rr_;')
