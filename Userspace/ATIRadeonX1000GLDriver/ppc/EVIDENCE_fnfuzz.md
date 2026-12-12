@@ -139,3 +139,19 @@ Captured with gdb (`FNFUZZ_ONE=S|R:16`, breakpoint `$r3`-relative at the lwzx; s
 | rebuilt | 0xffa189bc | 0x32f2698 | 0x2d0b054 | yes (value 0) |
 
 Both images compute the identical wild index (same float from the object at +0x2c); each reads table_base + index. Only the image layout differs, so the address is unmapped in the stock process and mapped in the rebuilt one. The compiled code is equivalent (fcmpu/cror/fsub/fctiwz/addis 0x8000/rlwinm 2,0,29/lwzx). Classification: wild table-read through an out-of-range float→int index, same class as the index-255 uploadTextureLevel row; difference = process layout, not a code divergence. (A control with the in-range index agrees: the other 297 trials of the row.)
+
+## Import argument-count audit, all corpora (Dec 12, fork F)
+
+Method: each `fnf_F/nargs_<corpus>.tsv` was compared with (a) `Tools/userspace/import_nargs.py` output including each corpus's `nargs_override.tsv`, and (b) the integer registers (r3..r10) the STOCK sets in straight-line code before every `bl` to an import stub (otool of the stock images).
+
+Files that differed from tool+override (all fixed; canonical tables now in `Tests/userspace/nargs/`, checked by `Tools/userspace/check_nargs.py`, `fnfuzz.c` warns on imports with no row):
+| corpus | import | run file | correct | effect |
+|---|---|---|---|---|
+| GLDriver | glgConvertType | 8 | 4 | dead registers hashed/written through: glDrawPixels_impl, arbEmit rows DIFF (resolved) |
+| GLDriver | glgPixelCenters | 0 | 1 | same |
+| glprog | PPCRuntimeCompilerOutputAllRegisters, PPParserInit | 0 | 1 | no stock call sites: nothing to rerun |
+| VA | IOServiceOpen, IOServiceClose | no row (default 8) | 4, 1 | full VA imp rerun, old vs new counts: 0 differ, 15 uninformative in both (RESULT: PASS both) |
+| GA, libGL | — | identical | | |
+
+New glprog overrides from the stock call sites: `glp_dtostr` 0 (value passed in f1/f2, only r5/r6/r8 set), `PPEmulatorVariableSwizzleFromMask` 1. Rerun of its caller `_PPCRuntimeCompilerWriteDestinationAV` (plain+NaN, old vs new count): uninformative in all four runs (the count was not the cause).
+Not changed, listed for the record (the prefix scheme cannot skip dead leading registers and the stock-register scan cannot tell live-but-unpassed registers from arguments): CFUUIDGetConstantUUIDWithBytes (file 17, stock sets ≤8), CFUUIDCreateFromUUIDBytes (file 5, stock 1), IOConnectMapMemory (6 vs 8), glgProcessPixels (2 vs 7 set), glprog PPStream*/PPEmulatorFramebufferFormat/pthread_mutex_* (file count below registers set). Any DIFF/uninformative row whose function calls one of these needs a per-row check before it is trusted.
