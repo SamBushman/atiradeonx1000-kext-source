@@ -1,0 +1,118 @@
+# function	class	source edit	old_insns	new_insns	mnemonic delta	reason
+_Blockify	FRAME	edited by fixer (TRACK)	316	324	+b1 +cmpwi1 +or3 -or.1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +b1 +cmpwi1 +or3 -or.1
+_GetOrAddBlock	FRAME	edited by fixer (TRACK)	44	48	+addi1 +b1 +blt1 -bge1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +addi1 +b1 +blt1 -bge1
+_RegistersMerge	FRAME	edited by fixer (TRACK)	168	176	+b2 +bdz1 +li1 +or3 -bdnz1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +b2 +bdz1 +li1 +or3 -bdnz1
+__Z12DeleteLinkerP13TShHandleBase	FRAME	edited by fixer (ENTRY)	8	20	+addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__Z14DeleteCompilerP9TCompiler	FRAME	edited by fixer (ENTRY)	8	20	+addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__ZN13TIntermSymbol8traverseEP16TIntermTraverser	FRAME	edited by fixer (ENTRY)	8	20	+addi1 +bctrl1 +beq1 +blr1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +addi1 +bctrl1 +beq1 +blr1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__ZN16ParseSymbolTable12RemoveSymbolEP11ParseSymbol	FRAME	edited by fixer (TRACK)	184	184	+cmpwi1 +or1 -or.1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +cmpwi1 +or1 -or.1
+__ZN16ParseSymbolTable19FinishArrayAdditionEv	FRAME	edited by fixer (ENTRY)	64	64	+b1 +beqlr1 -blr1 -bne1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +b1 +beqlr1 -blr1 -bne1
+__ZN5TType11setTypeNameERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	FRAME	edited by fixer (TRACK)	36	40	+cmpwi1 +or4 -or.1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +cmpwi1 +or4 -or.1
+__ZN5TType12setFieldNameERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	FRAME	edited by fixer (TRACK)	36	40	+cmpwi1 +or4 -or.1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +cmpwi1 +or4 -or.1
+__ZN7TSymbolC4ERKS_	FRAME	edited by fixer (TRACK)	44	48	+cmpwi1 +or4 -or.1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +cmpwi1 +or4 -or.1
+__ZNK12TIntermTyped7getTypeEv	FRAME	edited by fixer (TRACK)	60	64	+lwz1 +stw1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +lwz1 +stw1
+__ZNSs4_Rep10_M_disposeERKSaIcE	FRAME	edited by fixer (TRACK)	12	16	+bgt1 +blr1 +or1 -bgtlr1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +bgt1 +blr1 +or1 -bgtlr1
+__ZNSs6resizeEmc	FRAME	edited by fixer (TRACK)	120	128	+bge1 +lis1 +or6 +ori1 -blt1	calls and float mix unchanged; delta adds stack/frame traffic (rr_ held across calls, one more saved register / slot): +bge1 +lis1 +or6 +ori1 -blt1
+_BuildGenKill	MOVES	edited by fixer (TRACK)	112	112	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_BuildLiveOut	MOVES	edited by fixer (TRACK)	68	72	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_ClearDestedOpRegisters	MOVES	edited by fixer (TRACK)	64	64	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_ClearRegisterState	MOVES	edited by fixer (TRACK)	32	32	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_GetOpRegs	MOVES	edited by fixer (TRACK)	72	76	+b1 +bgt1 +or3 -ble1	calls and float mix unchanged; delta is register copies / branch layout only: +b1 +bgt1 +or3 -ble1
+_InitCPP	MOVES	not a fixer row under this name	228	228		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+_InterpreterLoadSource	MOVES	edited by fixer (ENTRY)	240	240	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_InterpreterPackPixel	MOVES	edited by fixer (TRACK)	332	332		calls and float mix unchanged; delta is register copies / branch layout only: 
+_InterpreterTextureSamplerSampleTexel3DFromLevel	MOVES	not a fixer row under this name	512	512		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+_InterpreterUnpackPixel	MOVES	edited by fixer (TRACK)	148	152	+or5	calls and float mix unchanged; delta is register copies / branch layout only: +or5
+_PPCRuntimeCompilerBuildTransferSwizzle	MOVES	edited by fixer (TRACK)	36	36	+or2	calls and float mix unchanged; delta is register copies / branch layout only: +or2
+_PPCRuntimeCompilerDirtyRegister	MOVES	edited by fixer (ENTRY)	28	28	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes	MOVES	edited by fixer (TRACK)	40	40	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPCRuntimeCompilerDirtyRegistersContainingParams	MOVES	edited by fixer (TRACK)	40	40	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPCRuntimeCompilerDirtyRegistersContainingTemps	MOVES	edited by fixer (TRACK)	40	40	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPCRuntimeCompilerDirtyRegistersWithIndirectData	MOVES	edited by fixer (TRACK)	40	40	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPCRuntimeCompilerLoadSourceAV	MOVES	edited by fixer (TRACK)	64	64	+or4	calls and float mix unchanged; delta is register copies / branch layout only: +or4
+_PPCRuntimeCompilerLoadSourceNO	MOVES	edited by fixer (TRACK)	100	104	+or4	calls and float mix unchanged; delta is register copies / branch layout only: +or4
+_PPCRuntimeCompilerSwizzleRegisterAV	MOVES	edited by fixer (ENTRY)	620	620	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPEmulatorVariableMaskFromSwizzle	MOVES	edited by fixer (ENTRY)	20	20		calls and float mix unchanged; delta is register copies / branch layout only: 
+_PPParserAddScope	MOVES	edited by fixer (ENTRY)	16	16	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPParserAttachString	MOVES	edited by fixer (TRACK)	68	68	+or4	calls and float mix unchanged; delta is register copies / branch layout only: +or4
+_PPParserScopeAddMacro	MOVES	edited by fixer (ENTRY)	16	16	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPStreamChunkListAddChunk	MOVES	edited by fixer (TRACK)	20	20	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_PPStreamChunkListInsertChunkAfterChunk	MOVES	edited by fixer (TRACK)	32	40	+or2	calls and float mix unchanged; delta is register copies / branch layout only: +or2
+_PPStreamChunkListRemoveChunkNoFree	MOVES	edited by fixer (TRACK)	28	32	+or2	calls and float mix unchanged; delta is register copies / branch layout only: +or2
+_PPStreamRemoveLabelsAtOperationIndex	MOVES	edited by fixer (TRACK)	32	32	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_PushScope	MOVES	edited by fixer (ENTRY)	52	52	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+__Unwind_RaiseException	MOVES	edited by fixer (TRACK)	132	132	+b1	calls and float mix unchanged; delta is register copies / branch layout only: +b1
+__Z11handleDigitPPci	MOVES	edited by fixer (TRACK)	32	32	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+__Z16yy_try_NUL_transi	MOVES	not a fixer row under this name	52	52		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__Z20yy_load_buffer_statev	MOVES	edited by fixer (ENTRY)	28	28		calls and float mix unchanged; delta is register copies / branch layout only: 
+__Z21yy_get_previous_statev	MOVES	not a fixer row under this name	72	72		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN11ParseSymbol14TrimNameToBaseEv	MOVES	edited by fixer (ENTRY)	68	68		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZN11ParseSymbol20RemoveNameBackToCharEc	MOVES	edited by fixer (ENTRY)	44	44		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc	MOVES	not a fixer row under this name	144	144		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN12TIntermUnary8traverseEP16TIntermTraverser	MOVES	edited by fixer (TRACK)	60	60	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+__ZN13TParseContext14voidErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEERK11TPublicType	MOVES	not a fixer row under this name	36	36		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TVectorFieldsi	MOVES	not a fixer row under this name	180	180		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN14TGenericLinker5resetEv	MOVES	edited by fixer (TRACK)	124	124		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZN16ParseSymbolTable9AddSymbolEP11ParseSymbol	MOVES	edited by fixer (TRACK)	40	40	+or2	calls and float mix unchanged; delta is register copies / branch layout only: +or2
+__ZN17TPPStreamCompiler14newReturnValueEP5TTypePKc	MOVES	not a fixer row under this name	104	104		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN17TPPStreamCompiler18FinishScalerSelectEPP12ParseOperand	MOVES	edited by fixer (TRACK)	140	148	+or5	calls and float mix unchanged; delta is register copies / branch layout only: +or5
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	MOVES	edited by fixer (TRACK)	272	272	+b1 +or1	calls and float mix unchanged; delta is register copies / branch layout only: +b1 +or1
+__ZN17TPPStreamCompiler26removeOrphanedCompilerTempEP18_PPStreamOperationP12ParseOperand	MOVES	edited by fixer (TRACK)	140	148	+or4	calls and float mix unchanged; delta is register copies / branch layout only: +or4
+__ZN18TemporaryAllocator16releaseTemporaryEtj	MOVES	edited by fixer (ENTRY)	32	36	+b1	calls and float mix unchanged; delta is register copies / branch layout only: +b1
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb	MOVES	not a fixer row under this name	4052	4052		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN22ConstantAllocationList14updateConstantEiPbt	MOVES	edited by fixer (ENTRY)	48	44		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZN7Binding20RemoveNameBackToCharEc	MOVES	edited by fixer (ENTRY)	44	44		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	MOVES	edited by fixer (TRACK)	136	140	+blt1 +or2 -bgt1	calls and float mix unchanged; delta is register copies / branch layout only: +blt1 +or2 -bgt1
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	MOVES	edited by fixer (TRACK)	48	48		calls and float mix unchanged; delta is register copies / branch layout only: 
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_	MOVES	edited by fixer (TRACK)	20	24	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+__ZNSs12_M_leak_hardEv	MOVES	not a fixer row under this name	28	28	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3 [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZNSs5eraseEmm	MOVES	edited by fixer (TRACK)	100	104	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	MOVES	edited by fixer (TRACK)	88	92	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+__ZNSs7replaceEmmPKcm	MOVES	edited by fixer (TRACK)	84	88	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+__ZNSt8_Rb_treeIP7TVectorI9TTypeLineESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE4findERS5_	MOVES	not a fixer row under this name	36	36	+ble1 -bge1	calls and float mix unchanged; delta is register copies / branch layout only: +ble1 -bge1 [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZSt18_Rb_tree_rebalancePSt18_Rb_tree_node_baseRS0_	MOVES	edited by fixer (TRACK)	96	100	+or4	calls and float mix unchanged; delta is register copies / branch layout only: +or4
+___cxa_free_exception	MOVES	edited by fixer (TRACK)	48	48	+ble1 -bge1	calls and float mix unchanged; delta is register copies / branch layout only: +ble1 -bge1
+___register_frame_info_table_bases	MOVES	edited by fixer (TRACK)	20	20		calls and float mix unchanged; delta is register copies / branch layout only: 
+_clearFuncInfoList	MOVES	edited by fixer (ENTRY)	20	20	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_fde_split	MOVES	edited by fixer (TRACK)	88	88	+or1	calls and float mix unchanged; delta is register copies / branch layout only: +or1
+_frame_heapsort	MOVES	edited by fixer (TRACK)	148	152	+b1 +bgt1 -ble1	calls and float mix unchanged; delta is register copies / branch layout only: +b1 +bgt1 -ble1
+_glpUniformsToFloats	MOVES	edited by fixer (TRACK)	40	48	+b1 +or2	calls and float mix unchanged; delta is register copies / branch layout only: +b1 +or2
+_glpWriteSourceOperandType	MOVES	not a fixer row under this name	488	488		calls and float mix unchanged; delta is register copies / branch layout only:  [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+_handleDigit_97bf0d2c	MOVES	edited by fixer (TRACK)	32	32	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_handleDigit_97c05b70	MOVES	edited by fixer (TRACK)	32	32	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_lAddByte	MOVES	edited by fixer (TRACK)	32	32	+or3	calls and float mix unchanged; delta is register copies / branch layout only: +or3
+_live_image_destructor	MOVES	edited by fixer (TRACK)	60	64	+b1 +bne1 -beq1	calls and float mix unchanged; delta is register copies / branch layout only: +b1 +bne1 -beq1
+_DeadCodeEliminationSimple	REGALLOC	edited by fixer (TRACK)	140	140		operands identical after masking register numbers: only register assignment changed
+_InterpreterTextureSamplerWrapCoordinate	REGALLOC	edited by fixer (ENTRY)	152	152		operands identical after masking register numbers: only register assignment changed
+_PPCRuntimeCompilerCalculateIndirectAddress	REGALLOC	edited by fixer (ENTRY)	48	48		operands identical after masking register numbers: only register assignment changed
+_PPCRuntimeCompilerWriteEpilogNO	REGALLOC	edited by fixer (ENTRY)	108	108		operands identical after masking register numbers: only register assignment changed
+_PPParserInherit	REGALLOC	edited by fixer (ENTRY)	12	12		operands identical after masking register numbers: only register assignment changed
+_RecordToken	REGALLOC	edited by fixer (TRACK)	84	84		operands identical after masking register numbers: only register assignment changed
+_SetAtomValue	REGALLOC	edited by fixer (ENTRY)	12	12		operands identical after masking register numbers: only register assignment changed
+_UpdateFunctionTable	REGALLOC	edited by fixer (ENTRY)	16	16		operands identical after masking register numbers: only register assignment changed
+__Z5yylexP7YYSTYPEPv	REGALLOC	not a fixer row under this name	1116	1116		operands identical after masking register numbers: only register assignment changed [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN11ParseSymbol14PopDirectIndexEv	REGALLOC	edited by fixer (ENTRY)	20	20		operands identical after masking register numbers: only register assignment changed
+__ZN12BindingTable25AddSingleUniformReferenceEP7Bindingi	REGALLOC	edited by fixer (TRACK)	52	52		operands identical after masking register numbers: only register assignment changed
+__ZN12ParseOperand14PopDirectIndexEv	REGALLOC	edited by fixer (ENTRY)	20	20		operands identical after masking register numbers: only register assignment changed
+__ZN12TIntermTypedD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN12TIntermTypedD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN12TIntermUnaryD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN12TIntermUnaryD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN13TIntermBinaryD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN13TIntermBinaryD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN16TIntermSelectionD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN16TIntermSelectionD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN18ParseFunctionStack4pushEPKc	REGALLOC	edited by fixer (TRACK)	24	24		operands identical after masking register numbers: only register assignment changed
+__ZN20TIntermConstantUnionD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN20TIntermConstantUnionD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN9TVariableD0Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZN9TVariableD1Ev	REGALLOC	edited by fixer (TRACK)	12	12		operands identical after masking register numbers: only register assignment changed
+__ZNK12TSymbolTable4dumpER9TInfoSink	REGALLOC	edited by fixer (TRACK)	76	76		operands identical after masking register numbers: only register assignment changed
+__ZNSt6vectorIP11TIntermNode14pool_allocatorIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S4_EERKS1_	REGALLOC	not a fixer row under this name	76	76		operands identical after masking register numbers: only register assignment changed [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZNSt6vectorIi14pool_allocatorIiEE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPiS2_EERKi	REGALLOC	not a fixer row under this name	76	76		operands identical after masking register numbers: only register assignment changed [function itself not edited: shift from an edit elsewhere in the TU or a changed callee type; not individually proven]
+__ZN13TInfoSinkBase6appendEPKc	SEMANTIC	edited by fixer (TRACK)	56	60	+addi1 +or2 | width:  lost lwz+4x1	One `lwz` at +4 off the entry r3 is replaced by an `addi r28,r3,4` address register (delta +addi1 +or2 -lwz+4x1): address CSE of this+4, not a narrowed load. Calls and FP unchanged. Not run-proven.
+__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	SEMANTIC	edited by fixer (TRACK)	72	72	+addi1 +or2 | width:  lost lwz+4x1	Same as TInfoSinkBase::append(const char*): +addi1 (this+4 kept in a register) replaces one lwz +4; calls and FP unchanged.
+__ZN13TInfoSinkBase6appendERKSs	SEMANTIC	edited by fixer (TRACK)	60	60	+addi1 +or2 | width:  lost lwz+4x1	Same as above (+addi1 +or2, one lwz +4 replaced by this+4 register).
+__ZN13TInfoSinkBase6appendEic	SEMANTIC	edited by fixer (TRACK)	52	56	+addi1 +or2 | width:  lost lwz+4x1	Same as above (+addi1 +or2, one lwz +4 replaced by this+4 register).
+__ZNK11TAllocation14checkAllocListEv	SEMANTIC	edited by fixer (TRACK)	8	40	+add2 +addi2 +addis2 +bcl1 +beq1 +bl1 +extsb1 +lbz3 +lfd1 +lfs1 +lmw1 +lwz4 +mfspr2 +mtspr1 +or3 +stfd1 +stfs1 +stmw1 +stw1 +stwu1 -beqlr1 | calls 0->1 | fp +1lfd +1lfs +1stfd +1stfs	See checkAllocList_v12_proof.md: stock checkGuardBlock is a single `blr`; stock calls it twice per node, v16 once (dead-result call dropped by gcc, last call kept because its result is the returned r3); r3 on every path equals stock's; no memory write differs.
+_unlinkScope__body	SEMANTIC	edited by fixer (ENTRY)	20	20	+addi1 | width:  lost lwz+4x1	Delta +addi1 and one lwz +4 replaced by an `addi r2,r3,4` address register (this+4 CSE); 20 insns both; calls/FP unchanged.
