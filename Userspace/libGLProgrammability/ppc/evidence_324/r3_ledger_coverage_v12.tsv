@@ -23,8 +23,8 @@ _FreeHashTable	0x97b85734	False	False	ctx,imp	i 9/150
 _SetAtomValue	0x97b85934	False	False	plain,rz	i 149/150	
 _PrintAtomTable	0x97b85f10	True	False	ctx,imp	i 78/150	
 _FreeAtomTable	0x97b85ff8	True	True	ctx,imp	i 3/150	
-_str_ungetch_body_97b88a90	0x97b88a90	False	False	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
-_unlinkScope__body	0x97b89f04	False	False	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
+_str_ungetch_body_97b88a90	0x97b88a90	False	False	NONE	not in census	branch-target body piece of a parent function (uses r2/r10 as inputs, not the C ABI): not callable as a function by fnfuzz/unicorn; reached only through its parent, whose rows cover it; stock r3 structure OTHER
+_unlinkScope__body	0x97b89f04	False	False	NONE	not in census	branch-target body piece of _unlinkScope (r2/r9 inputs, not the C ABI): covered through its parent; rebuilt r3 structure SUB
 _PushScope	0x97b89fe4	True	False	plain,rz	i 150/150	
 _lAddToTree	0x97b8a11c	False	False	ctx,imp	i 149/150	
 _lAddByte	0x97b8a4b0	False	False	plain,rz	i 149/150	
@@ -354,12 +354,12 @@ __ZNSt13bad_exceptionD4Ev	0x97c18fe8	False	False	ctx,imp	i 91/150
 __ZNSt9bad_allocD4Ev	0x97c190dc	False	False	ctx,imp	i 22/150	
 ___cxa_free_exception	0x97c19218	False	True	ctx,imp	i 150/150	
 __Z21get_globals_init_oncev	0x97c1a0a8	False	False	plain,rz	i 150/150	
-_restf20	0x97c1a28c	False	False	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
+_restf20	0x97c1a28c	False	False	NONE	not in census	register-restore millicode (restores f20-f31 from the caller frame, never touches r3, custom return): not callable standalone; not an r3 producer
 _execute_cfa_program	0x97c1aee8	False	False	imp	i 70/150	
 _uw_update_context	0x97c1b758	False	False	plain,rz	i 149/150	
 _uw_init_context_1	0x97c1b79c	False	False	imp	i 5/150	
-__Unwind_SetGR	0x97c1bedc	False	True	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
-__Unwind_SetIP	0x97c1bef4	False	True	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
+__Unwind_SetGR	0x97c1bedc	False	True	NONE	not in census	ledger rows ADDED (plain+rz, v12 ledgers: pnn,i) on Dec 12; not yet run
+__Unwind_SetIP	0x97c1bef4	False	True	NONE	not in census	ledger rows ADDED (plain+rz, v12 ledgers: pn,i) on Dec 12; not yet run
 _init_dwarf_reg_size_table	0x97c1befc	False	True	plain,rz	i 0/150	
 ___register_frame_info_bases	0x97c1c604	False	False	plain,rz	i 19/150	
 ___register_frame	0x97c1c668	False	False	ctx,imp	i 18/150	
@@ -368,7 +368,7 @@ _frame_heapsort	0x97c1cb40	False	False	ctx	i 133/150
 _add_fdes	0x97c1ceac	False	False	plain,rz	i 145/150	
 _live_image_destructor	0x97c1d52c	False	True	ctx,imp	i 150/150	
 _fde_split	0x97c1dbd8	False	False	ctx	i 123/150	
-save_world	0x97c1dd00	False	False	NONE	not in census	not established per row (needs ledger generator/graph-spec check); NOT covered by census either
+save_world	0x97c1dd00	False	False	NONE	not in census	assembly helper saving the full register set (custom convention): not callable standalone; r3 structure NOTFOUND (stock consumer not visible)
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	0x97c30ae4	False	True	plain,rz	i 50/150	
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	0x97c30b4c	False	True	NONE	i 150/150	not established per row (needs ledger generator/graph-spec check); covered by unicorn census only
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	0x97c30d64	False	True	NONE	i 0/150	not established per row (needs ledger generator/graph-spec check); covered by unicorn census only
