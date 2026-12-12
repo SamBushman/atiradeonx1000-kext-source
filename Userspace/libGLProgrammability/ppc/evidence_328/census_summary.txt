@@ -1,0 +1,5 @@
+census: fnfuzz_E4 (guard also on the stock via vm_protect COPY), ctx ledger led_ctx.k325.tsv, 12 trials/fn, stopped at ledger id ~346 (load>7); child processes seen: 5902
+stock-side guarded wild branches: 124 in 31 functions; distinct targets 75
+  null page (<0x1000): 65 ; harness arena 0x50000000-0x50100000: 46 ; other (heap/stack/garbage): 13
+every stock wild target also occurs in the rebuilt run: True
+guard install failures (mprotect failed) in this run: 0

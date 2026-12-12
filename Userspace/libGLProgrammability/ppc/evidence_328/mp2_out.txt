@@ -1,0 +1,19 @@
+/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib: mh=0x97b7b000 text 97b7bc5c-97c1df18
+  region 90000000-a0000000 prot r1 w0 x0  max r1 w0 x0  shared=0 reserved=1
+mprotect RWX whole: r=-1 errno=13 (Permission denied)
+page-by-page RWX: failing 163 of 163, first failing 97b7b000 errno 13
+vm_protect(max=0,RWX) kr=2
+vm_protect(RW|COPY) kr=0
+  region 97b7b000-97c1e000 prot r1 w1 x0  max r1 w1 x0  shared=0 reserved=1
+---
+/Users/bushmas/rung3/fnf_E/oom/stock.dylib: mh=0x97b7b000 text 97b7bc5c-97c1df18
+  region 90000000-a0000000 prot r1 w0 x0  max r1 w0 x0  shared=0 reserved=1
+mprotect RWX whole: r=-1 errno=13 (Permission denied)
+page-by-page RWX: failing 163 of 163, first failing 97b7b000 errno 13
+vm_protect(max=0,RWX) kr=2
+vm_protect(RW|COPY) kr=0
+  region 97b7b000-97c1e000 prot r1 w1 x0  max r1 w1 x0  shared=0 reserved=1
+---
+total 36360
+drwxr-xr-x   13 root  admin      442 Dec  8 22:08 .
+drwxr-xr-x    7 root  admin      238 Dec  8 22:08 ..

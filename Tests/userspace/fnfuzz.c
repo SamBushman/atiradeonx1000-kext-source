@@ -770,7 +770,11 @@ static void guard_install(int img) {
     if (guard_state <= 0 || !gsites[img]) return;
     struct sigaction sa; memset(&sa, 0, sizeof sa); sa.sa_sigaction = on_guard; sa.sa_flags = SA_SIGINFO; sigemptyset(&sa.sa_mask); sigaction(SIGTRAP, &sa, NULL);
     unsigned lo = gtext_lo[img] & ~0xfffu, hi = (gtext_hi[img] + 0xfffu) & ~0xfffu;
-    if (mprotect((void *)lo, hi - lo, PROT_READ | PROT_WRITE | PROT_EXEC)) { bc("T guard mprotect failed"); return; }
+    if (mprotect((void *)lo, hi - lo, PROT_READ | PROT_WRITE | PROT_EXEC)) {
+        /* #328: the stock dylibs sit at their prebound addresses inside dyld's shared region (0x90000000-0xa0000000, reported r-- / max r--): mprotect gives EACCES and vm_protect(RWX) KERN_PROTECTION_FAILURE.
+           vm_protect(VM_PROT_COPY | RW) makes a private copy-on-write mapping (max prot rw-, no x bit; Tiger/PPC does not enforce NX, nxtest.c), which is enough to patch the guard sites in the child. */
+        kern_return_t kr = vm_protect(mach_task_self(), lo, hi - lo, 0, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+        if (kr != KERN_SUCCESS) { bc("T guard mprotect failed, vm_protect copy kr %d", (int)kr); return; } }
     for (int i = 0; i < ngsites[img]; i++) { unsigned *p = (unsigned *)gsites[img][i].addr; *p = 0x7fe00008u; __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(p) : "memory"); }
     __asm__ volatile("sync\n\tisync" : : : "memory");
 }
