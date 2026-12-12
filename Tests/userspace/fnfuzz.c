@@ -268,6 +268,13 @@ static void load_nargs(void) {
     fclose(f);
     for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free")) nargs_tab[i] = 1; else if (!strcmp(nm, "calloc") || !strcmp(nm, "realloc")) nargs_tab[i] = 2; }
     fprintf(stderr, "interposer: argument counts for %d of %d imports\n", got, nstub);
+    {   /* an import without a row hashes all eight argument registers, dead ones included (images do not leave dead registers alike: Dec 12 glDrawPixels_impl, glgConvertType 8 vs 4): name them */
+        char miss[600] = ""; int nm_ = 0;
+        for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc")) continue;
+            int have = 0; FILE *g = fopen(fn, "r"); char l2[160], n2[96]; int k2; while (g && fgets(l2, sizeof l2, g)) if (sscanf(l2, "%95s %d", n2, &k2) == 2 && !strcmp(n2, nm)) have = 1; if (g) fclose(g);
+            if (!have) { nm_++; if (strlen(miss) + strlen(nm) + 2 < sizeof miss) { strcat(miss, " "); strcat(miss, nm); } } }
+        if (nm_) fprintf(stderr, "interposer: WARNING %d imports have NO argument count in %s (default 8, dead registers hashed):%s\n", nm_, fn, miss);
+    }
 }
 static void init_retblk(void) { unsigned *w = (unsigned *)retblk; unsigned long long x = 88172645463325252ULL; for (unsigned i = 0; i < sizeof retblk / 4; i++) { x ^= x << 13; x ^= x >> 7; x ^= x << 17; unsigned k = (unsigned)(x >> 32) % 8; w[i] = k < 2 ? 0 : k < 6 ? (unsigned)(x >> 40) % 64 : (unsigned)(uintptr_t)(retblk + (((unsigned)(x >> 36) % 0x1ff0) & ~3u)); } }
 

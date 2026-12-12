@@ -1,0 +1,17 @@
+CFEqual	2
+CFPlugInAddInstanceForFactory	1
+CFPlugInRemoveInstanceForFactory	1
+CFRelease	1
+CFRetain	1
+CFUUIDCreateFromUUIDBytes	5
+CFUUIDGetConstantUUIDWithBytes	17
+IOAccelFindAccelerator	3
+IOConnectMapMemory	6
+IOObjectConformsTo	2
+IOObjectGetClass	2
+IOObjectRelease	1
+IOServiceClose	1
+IOServiceOpen	4
+NSAddressOfSymbol	1
+NSIsSymbolNameDefinedWithHint	2
+NSLookupAndBindSymbolWithHint	2
