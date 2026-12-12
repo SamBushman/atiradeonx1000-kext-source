@@ -211,7 +211,8 @@ def track_body(body, blk=''):
             new.append(ln)
     for nm in lhs_used:       # a call result later used as a 64-bit / float value: the callee returns more than r3 (r3:r4 pair, f1)
         q = re.escape(nm)
-        if re.search(r'\((?:ulonglong|longlong|undefined8|double|float)\)\s*\(?\s*%s\b|SUB84\(\s*%s\b|SUB48\(\s*%s\b|\bCONCAT44\([^;]*\b%s\b|\b%s\s*>>\s*(?:0x20|32)\b|\(\s*\*\s*\(?\s*(?:double|float)\s*\*' % (q, q, q, q, q), body): return None
+        body2 = re.sub(r'\(\s*%s\s*[-+]\s*(?:0x[0-9a-fA-F]+|\d+)\s*\)' % q, '(PTROFF)', body)       # `*(uint *)(name + 0x18)`: name is an ADDRESS here, a 32-bit use (only a wide VALUE use of the call result matters)
+        if re.search(r'\((?:ulonglong|longlong|undefined8|double|float)\)\s*\(?\s*%s\b|SUB84\(\s*%s\b|SUB48\(\s*%s\b|\bCONCAT44\([^;]*\b%s\b|\b%s\s*>>\s*(?:0x20|32)\b|\(\s*\*\s*\(?\s*(?:double|float)\s*\*' % (q, q, q, q, q), body2): return None
     t = len(new) - 1
     while t >= 0 and new[t].strip() == '': t -= 1
     if not (t >= 0 and new[t].strip().startswith('return')): new.insert(t + 1, '  return rr_;')
