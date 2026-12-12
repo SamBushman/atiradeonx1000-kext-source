@@ -1,0 +1,21 @@
+1 59817.615982 p10087 START rows /Users/bushmas/rung3/fnf_E/ic/led_self.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/fnf_E/oom/stock.dylib trials 1
+2 59817.618793 p10087 IMAGES stock mh 97b7b000 rebuilt mh 9ff14000
+3 59817.619056 p10087 ROW id 32 ___initialize_Cplusplus
+4 59817.619076 p10087 T id 32 seed 2654689169 mode 0 img S
+5 59817.624309 p10090 C id 32 img S
+6 59817.624575 p10090 T guard mprotect failed
+7 59817.637076 p10090 W status 0
+5 59817.639613 p10087 R got 140 bytes after 16777 us
+6 59817.639809 p10087 E child 10090 status 0 exit 0 sig 0 result full after 16973 us utime 0.010768 stime 0.002481 maxrss 0 minflt 0 majflt 0
+7 59817.639839 p10087 T id 32 seed 2654689169 mode 0 img S
+8 59817.642199 p10096 C id 32 img S
+9 59817.642580 p10096 T guard mprotect failed
+10 59817.654155 p10096 W status 0
+8 59817.654887 p10087 R got 140 bytes after 14861 us
+9 59817.654988 p10087 E child 10096 status 0 exit 0 sig 0 result full after 14962 us utime 0.010624 stime 0.001995 maxrss 0 minflt 0 majflt 0
+10 59817.655013 p10087 T id 32 seed 2654689169 mode 0 img R
+11 59817.656122 p10100 C id 32 img R
+12 59817.656405 p10100 T guard mprotect failed
+13 59817.670790 p10100 W status 0
+11 59817.671630 p10087 R got 140 bytes after 16377 us
+12 59817.671992 p10087 E child 10100 status 0 exit 0 sig 0 result full after 16738 us utime 0.010704 stime 0.002905 maxrss 0 minflt 0 majflt 0

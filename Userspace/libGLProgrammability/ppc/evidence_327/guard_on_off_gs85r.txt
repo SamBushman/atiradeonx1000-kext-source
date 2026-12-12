@@ -1,0 +1,5 @@
+DIFF ___initialize_Cplusplus                  97b85418 (-->v, 3 trials: 3 differ, 0 agree) trial 0 mode 0: stock st=0 r3=1a6e0002 f1=0000000000000000 dg=85c3b37f | rebuilt st=31 r3=8fe01008 f1=0000000000000000 dg=85c3b37f | args 0 74900b6d 0 0 380ee83c | dargs
+fnfuzz: 1 functions, 3 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
+fnfuzz: 1 functions, 3 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS

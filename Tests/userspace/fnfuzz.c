@@ -719,6 +719,15 @@ static void guard_prepare(void) {
             if (lc->cmd == LC_SEGMENT) { const struct segment_command *sg = (const struct segment_command *)lc;
                 if (!strcmp(sg->segname, "__TEXT") && ngcode < 2048) { gcode_lo[ngcode] = sg->vmaddr + (unsigned)sl; gcode_hi[ngcode] = sg->vmaddr + (unsigned)sl + sg->vmsize; gcode_x[ngcode] = i == 0; ngcode++; } }
     }
+    /* dyld itself (/usr/lib/dyld, mapped at 0x8fe00000 on Tiger/PPC) is not in the _dyld_image list, yet every image's `__dyld_func_lookup` stub is `bctr` to its _dyld_func_lookup (0x8fe01008) and the
+       dyld runtime API (__dyld_call_module_initializers_for_dylib ...) is called through it: without this range the guard ended the rebuilt libGLProgrammability's ___initialize_Cplusplus trials with
+       status 31 while the stock (whose text the guard cannot mprotect, see #327) ran them unguarded. #327. */
+    { const struct mach_header *dh = (const struct mach_header *)0x8fe00000u;
+      if (dh->magic == MH_MAGIC && dh->filetype == MH_DYLINKER && ngcode < 2047) {
+        const struct load_command *lc = (const struct load_command *)(dh + 1);
+        for (unsigned k = 0; k < dh->ncmds; k++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize))
+            if (lc->cmd == LC_SEGMENT) { const struct segment_command *sg = (const struct segment_command *)lc;
+                if (!strcmp(sg->segname, "__TEXT")) { gcode_lo[ngcode] = sg->vmaddr; gcode_hi[ngcode] = sg->vmaddr + sg->vmsize; gcode_x[ngcode] = 0; ngcode++; } } } }
     gcode_lo[ngcode] = 0xffff8000u; gcode_hi[ngcode] = 0xffffffffu; ngcode++;   /* the comm page */
     for (int im = 0; im < 2; im++) {
         const struct mach_header *mh = img_hdr[im]; if (!mh) continue;

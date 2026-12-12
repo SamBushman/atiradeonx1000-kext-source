@@ -1,0 +1,27 @@
+1 59774.857517 p28165 START rows /Users/bushmas/rung3/fnf_E/led_ic.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_7851ee80/sbs/libGLProgrammability.dylib trials 1
+2 59774.862374 p28165 IMAGES stock mh 97b7b000 rebuilt mh 02008000
+3 59774.862491 p28165 ROW id 32 ___initialize_Cplusplus
+4 59774.862507 p28165 T id 32 seed 2654689169 mode 0 img S
+5 59774.865300 p28170 C id 32 img S
+6 59774.865602 p28170 T guard mprotect failed
+7 59774.883203 p28170 W status 0
+5 59774.883381 p28165 R got 140 bytes after 19256 us
+6 59774.885298 p28165 E child 28170 status 0 exit 0 sig 0 result full after 21172 us utime 0.011724 stime 0.003401 maxrss 0 minflt 0 majflt 0
+7 59774.885364 p28165 T id 32 seed 2654689169 mode 0 img R
+8 59774.886198 p28177 C id 32 img R
+9 59774.898326 p28177 W wild branch to 8fe01008 at pc 2008884 (cur_img 1)
+10 59774.904578 p28177 W status 31
+8 59774.905172 p28165 R got 140 bytes after 19601 us
+9 59774.906703 p28165 E child 28177 status 31 exit 0 sig 0 result full after 21133 us utime 0.012352 stime 0.006682 maxrss 0 minflt 0 majflt 0
+10 59774.906771 p28165 T id 32 seed 2654689169 mode 0 img R
+11 59774.908836 p28184 C id 32 img R
+12 59774.922605 p28184 W wild branch to 8fe01008 at pc 2008884 (cur_img 1)
+13 59774.928781 p28184 W status 31
+11 59774.929706 p28165 R got 140 bytes after 22594 us
+12 59774.930558 p28165 E child 28184 status 31 exit 0 sig 0 result full after 23446 us utime 0.012290 stime 0.007075 maxrss 0 minflt 0 majflt 0
+13 59774.930639 p28165 T id 32 seed 2654689169 mode 0 img S
+14 59774.931583 p28189 C id 32 img S
+15 59774.931937 p28189 T guard mprotect failed
+16 59774.944630 p28189 W status 0
+14 59774.946801 p28165 R got 140 bytes after 15930 us
+15 59774.946944 p28165 E child 28189 status 0 exit 0 sig 0 result full after 16073 us utime 0.011689 stime 0.001933 maxrss 0 minflt 0 majflt 0
