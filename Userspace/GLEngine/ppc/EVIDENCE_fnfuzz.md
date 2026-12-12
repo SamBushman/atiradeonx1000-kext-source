@@ -1153,3 +1153,17 @@ Verification (G5, graph profile, spec `Tests/userspace/gleng_lightsums_spec.txt`
 | stock copy with `beq` at 0x2f2b0 inverted (byte-patched known-bad) | `_gleUpdateLightRGBASums` 14/100 differ, FAIL |
 | stock vs new image 602133372b3040fe69277a7668ffc913 | 0 differ, PASS (plain + NaN) |
 image_function_diff 6fce4f61 -> 60213337: 3557 functions each, instruction sequence differs only in `_gleUpdateLightRGBASums` (register allocation) and `_gleSetAttrib` (counter reg). Wall/frame/int-global audits unchanged vs HEAD.
+
+## `_pow_10` trial 62 and `_gleFeedbackQuadStrip` trial 63: long-alarm proof (Dec 12 14:37, fork F)
+
+The rz NaN-run DIFFs ("REBUILT READS UNINITIALISED STACK", `st 0/14`) came from the 0.3 s watchdog: both functions loop for a count taken from the random argument (`_pow_10` exponent 0x28419ed9, `_gleFeedbackQuadStrip` count 0x7e660096), so which run reaches the alarm depends on machine load, not on the code.
+Proof (`Tests/userspace/fnfuzz.c` FNFUZZ_ONE=S:t FNFUZZ_ONERUN=1, fnfuzz_F7, same env as the g_rz_nan run, NANMODE=1, both stack-fill words; script `e4k/alarm_proof.sh`, log `~/g5logs/dec12_f/alarm_proof.log`):
+
+| row | ALARM_US | stock | rebuilt |
+|---|---|---|---|
+| _pow_10 t62, STACKFILL 0 and 1 | 300000 (default) | st 14, digest 64310425 | st 14, digest 64310425 |
+| _pow_10 t62, STACKFILL 0 and 1 | 600000000 | st 0, r3 0, digest 64310425 | st 0, r3 0, digest 64310425 |
+| _gleFeedbackQuadStrip t63, STACKFILL 0 and 1 | 300000 | st 14, digest 4bbc131a | st 14, digest 4bbc131a |
+| _gleFeedbackQuadStrip t63, STACKFILL 0 and 1 | 600000000 | st 0, r3 0, digest 4bbc131a | st 0, r3 0, digest 4bbc131a |
+
+With the default alarm both images time out identically; with a 600 s alarm both finish (1-5 s) with identical status, r3 and digest at both fill words. Classification: watchdog artefact (load-dependent), no code divergence; the two rows agree. (The earlier r3 00000008 vs 0 was the status-14 run's partial state.)
