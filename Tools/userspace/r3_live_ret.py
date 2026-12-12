@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""r3_live_ret.py DIS INDEX PARTS_DIR - stock functions whose r3 at a `blr` is the value of a CALL or the function's ENTRY r3 (the function returns a callee's result / its own argument),
+"""r3_live_ret.py DIS INDEX PARTS_DIR  (last output column = every r3 definition kind reaching a blr; OTHER = some exit returns a value the function loaded/computed itself, which a plain entry-arg / call-result return would get wrong: #324 regression found by the forced-r3 fnfuzz) - stock functions whose r3 at a `blr` is the value of a CALL or the function's ENTRY r3 (the function returns a callee's result / its own argument),
 that the corpus writes with a bare `return;` somewhere or declares void-like (no `return expr` at all). Such a function works only while nothing between the call and the return writes r3 (-O0 luck);
 the COVERAGE=1 image's __cyg_profile_func_exit hook does (#181 criterion 4)."""
 import sys,re,glob
@@ -50,7 +50,10 @@ for a,sz,name in fn:
                 if a<=t<end: succ=[t]
                 elif 'stub for' in ins_txt.get(pc,'') or t in fnstart:   # `b` to an import stub / another function = tail call: the callee's r3 is returned to OUR caller (#324: previously dropped)
                     rets|={'TAILCALL'}; tails.add(re.sub(r'.*stub for: ','',ins_txt.get(pc,'')) if 'stub for' in ins_txt.get(pc,'') else hex(t)); continue
-                else: continue
+                else:       # a `b` out of the function to code that is not an INDEX entry (a C++ method outside the ledger, a shared tail): still a tail call, the callee's r3 is returned (#324: yy_delete_buffer tail-calls yy_flex_free)
+                    rets|={'TAILCALL'}; tails.add(hex(t)); continue
+            else:       # `b _symbol`: otool prints the target of a tail call to a named function (`b __Z12yy_flex_freePv`) by name, which BR (0x...) does not match: the function was treated as having no such exit
+                rets|={'TAILCALL'}; tails.add(op.strip()[:40]); continue
         elif mn.startswith('b') and mn not in('bl','bctrl','blrl') :
             m=re.search(r'0x([0-9a-f]+)',op)
             if mn.endswith('lr') :   # conditional return: beqlr etc
@@ -90,9 +93,9 @@ for a,sz,name in fn:
                 if m:
                     t=int(m.group(1),16)
                     if a<=t<end: succ=[t]
-                    elif 'stub for' in ins_txt.get(pc,'') or t in fnstart:
+                    else:
                         rets|={'TAILCALL'}; tails.add(re.sub(r'.*stub for: ','',ins_txt.get(pc,'')) if 'stub for' in ins_txt.get(pc,'') else hex(t)); continue
-                    else: continue
+                else: rets|={'TAILCALL'}; tails.add(op.strip()[:40]); continue
             elif mn.startswith('b') and mn not in('bl','bctrl','blrl'):
                 m=re.search(r'0x([0-9a-f]+)',op)
                 if mn.endswith('lr'): rets|=cur; succ=[pc+4]
@@ -109,6 +112,6 @@ for a,sz,name in fn:
     bare=len(re.findall(r'^\s+return;',b,re.M))
     valret=len(re.findall(r'^\s+return\s+[^;]',b,re.M))
     if hdr.startswith(('void ','int ','undefined4 ')) and (bare>0 or valret==0):
-        res.append((f,nm,hex(a),sz,'+'.join(sorted(live)),bare,valret,','.join(sorted(tails))[:60]))
+        res.append((f,nm,hex(a),sz,'+'.join(sorted(live)),bare,valret,','.join(sorted(tails))[:60],'+'.join(sorted(rets))))
 for r in res: print('\t'.join(map(str,r)))
 print(len(res),file=sys.stderr)

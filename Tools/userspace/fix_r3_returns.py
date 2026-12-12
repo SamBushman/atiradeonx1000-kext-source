@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""fix_r3_returns.py PARTS_DIR r3_live_ret_candidates.tsv [--dry] [--track] - make the corpus return what the stock returns in r3 (issue #324, criterion 1 "fixed").
+
+Rows are the stock functions whose r3 at `blr` is a CALL result / the ENTRY r3 / a TAILCALL while the C has a bare `return;` or no value return (r3_live_ret.py).
+At -O0 such C works by register luck (nothing between the last call and the return writes r3); the COVERAGE=1 (-finstrument-functions) image breaks it.
+
+Default mode rewrites only what is unambiguous in the C text:
+  ENTRY only      : the first parameter is never assigned / address-taken -> each bare `return;` (and a fall-off-the-end) returns `(int)<p0>`;
+                    a function without parameters gains a K&R `arg0` (as fix_identity_ret.py).
+  CALL / TAILCALL : EVERY exit is immediately preceded by a plain call statement -> that call becomes `return (int)<call>;`.
+--track additionally handles the remaining rows (mixed sources, exits not directly after a call, reassigned parameter) by carrying r3 in a local `rr_`:
+  `int rr_ = (int)<p0>;` first (arg0 for no parameter); a statement-level call `f(..);` becomes `rr_ = (int)f(..);`; `lhs = f(..);` becomes `rr_ = (int)f(..); lhs = rr_;`;
+  each bare `return;` (and the closing brace) returns `rr_`. A function with a call-looking token anywhere else (condition, nested argument, for-header, call through a
+  cast) is LEFT ALONE, as is anything else not understood; skipped rows are printed as `SKIP<TAB>reason<TAB>part<TAB>name<TAB>addr`.
+Edits part_*.c in place (--dry only lists). Prints `FIX<TAB>kind<TAB>part<TAB>name<TAB>addr`; stderr: counters."""
+import sys, re, glob, os
+parts, cands = sys.argv[1:3]; dry = '--dry' in sys.argv; trk = '--track' in sys.argv
+VOID = set(); NEEDINT = set()
+for _dn in ('decls.h', 'extra_decls.h'):
+    _dp = os.path.join(parts, _dn)
+    if os.path.exists(_dp):
+        for _m in re.finditer(r'^extern\s+void\s+\**\s*(\w+)\s*\(', open(_dp, errors='replace').read(), re.M): VOID.add(_m.group(1))
+FPRET = set('sqrt pow exp exp2 log log2 log10 sin cos tan atan atan2 asin acos floor ceil fabs fmod ldexp frexp modf trunc sqrtf powf'.split()) | {'_' + x for x in 'sqrt pow exp exp2 log log2 log10 sin cos tan atan atan2 asin acos floor ceil fabs fmod ldexp frexp modf trunc sqrtf powf'.split()}
+for _dn in ('decls.h', 'extra_decls.h'):
+    _dp = os.path.join(parts, _dn)
+    if os.path.exists(_dp):
+        for _m in re.finditer(r'^extern\s+(?:double|float)\s+\**\s*(\w+)\s*\(', open(_dp, errors='replace').read(), re.M): FPRET.add(_m.group(1))
+def callee_name(call):
+    m = re.match(r'^(?:\([^)]*\)\s*)*\(?\s*(?:\([^)]*\)\s*)?([A-Za-z_]\w*)', call.strip())
+    return m.group(1) if m else None
+def rcall(call):
+    """`(int)call`, except a callee the corpus declares void: `(int)voidcall()` does not compile, so it is called through an int-returning function-pointer type (the value is whatever r3 the callee leaves, as in the stock)"""
+    c = call.strip(); c2 = strip_casts(c)
+    c = re.sub(r'\(\s*\(\s*void\s*\(\s*\*\s*\)', '((int (*)', c, count=1)       # `((void (*)())f)(args)`: a callee the decompile typed void through a cast
+    mp = re.match(r'^\(\s*\(\s*int\s*\(\s*\*\s*\)\s*\([^)]*\)\s*\)\s*(\w+)\s*\)\s*\(', c)
+    if mp and mp.group(1) in VOID: NEEDINT.add(mp.group(1))      # the corpus already calls it through a function-pointer cast (the link step unwraps it): the callee must be int
+    m = re.match(r'^([A-Za-z_]\w*)\s*\((.*)\)$', c2, re.S)
+    if m and m.group(1) in VOID:
+        NEEDINT.add(m.group(1)); return '((int (*)())%s)(%s)' % (m.group(1), m.group(2))     # the link step unwraps this cast to a direct call, so the callee itself becomes int (its bare `return;` is unchanged)
+    return '(int)' + c
+
+CONTROL_KW = ('if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'return', 'break', 'continue', 'goto')
+NOTCALL = set(CONTROL_KW) | {'sizeof', 'defined'}
+
+def balanced_end(s, i):
+    d = 0
+    for k in range(i, len(s)):
+        if s[k] == '(': d += 1
+        elif s[k] == ')':
+            d -= 1
+            if d == 0: return k
+    return -1
+
+def split_assign(st):
+    d = 0
+    for i, c in enumerate(st):
+        if c in '([': d += 1
+        elif c in ')]': d -= 1
+        elif c == '=' and d == 0:
+            prev = st[i-1] if i else ''; nxt = st[i+1] if i+1 < len(st) else ''
+            if nxt == '=' or prev in '=!<>+-*/%&|^': return None
+            return st[:i].strip(), st[i+1:].strip().rstrip(';').strip()
+    return None
+
+def strip_casts(expr):
+    while True:
+        m = re.match(r'^\(\s*(?:const\s+)?[A-Za-z_][\w\s\*]*\)\s*(?=[\w(])', expr)
+        if not m: return expr
+        expr = expr[m.end():]
+
+def is_single_call(expr):
+    e = strip_casts(expr.strip())
+    m = re.match(r'^[A-Za-z_]\w*\s*\(', e)
+    if m: return balanced_end(e, m.end() - 1) == len(e) - 1
+    if e.startswith('('):                      # call through a parenthesised callee: ((int (*)())fn)(args)
+        c = balanced_end(e, 0)
+        if c > 0 and e[c+1:c+2] == '(': return balanced_end(e, c + 1) == len(e) - 1
+    return False
+
+NOTCALL_PFX = ('STACKARG', 'GH_', '__builtin', 'CONCAT', 'SUB', 'ZEXT', 'SEXT', 'sizeof', '__attribute__')
+NOTCALL_TYPES = {'int', 'uint', 'char', 'short', 'long', 'unsigned', 'void', 'float', 'double', 'struct', 'byte', 'bool', 'ushort', 'undefined', 'undefined1', 'undefined2', 'undefined4', 'undefined8', 'code', 'const'}
+def has_other_call(text):
+    st = text.strip()
+    if st.startswith(('/*', '*', '//', '#', 'struct ', 'typedef ', '} ', '};')): return False
+    for mm in re.finditer(r'\b([A-Za-z_]\w*)\s*\(', st):
+        n = mm.group(1)
+        if n in NOTCALL or n in NOTCALL_TYPES or n.startswith(NOTCALL_PFX): continue
+        return True
+    return bool(re.search(r'\(\s*\*\s*\)\s*\(', st))
+
+def fp_cast_call(call):
+    return bool(re.search(r'\(\s*(?:double|float)\s*\(\s*\*\s*\)', call))     # ((double (*)())f)(args): the callee is typed float/double through a cast
+
+def helper_name(call):
+    n = callee_name(call)
+    return bool(n) and (n.startswith(NOTCALL_PFX) or re.match(r'^_?(?:rest|save)[fgv]\d*$', n) is not None)       # + the register save/restore millicode (never writes r3)       # GH_U2F / CONCAT / SUB / ... : a Ghidra helper that is an expression, not a call
+
+def classify(st):
+    if st == 'return;': return ('ret', None, None)
+    if re.match(r'^return\b', st): return ('valret', None, None)
+    if not st.endswith(';') or '{' in st or '}' in st: return ('other', None, None)
+    if re.match(r'^(?:%s)\b' % '|'.join(CONTROL_KW), st): return ('other', None, None)
+    body = st[:-1].strip()
+    if is_single_call(body):
+        if callee_name(body) in FPRET or helper_name(body) or fp_cast_call(body): return ('other', None, None)       # a callee that returns in f1: its r3 is not a result, `(int)` of it would convert the float
+        if re.match(r'^(?:\([^)]*\)\s*)*__builtin', body.strip()): return ('other', None, None)       # __builtin_eh_return & co: void, no r3
+        return ('call', None, body)
+    a = split_assign(body)
+    if a and is_single_call(a[1]) and callee_name(a[1]) not in FPRET and not helper_name(a[1]) and not fp_cast_call(a[1]) and not re.match(r'^(?:\([^)]*\)\s*)*__builtin', a[1].strip()): return ('assigncall', a[0], a[1])
+    return ('other', None, None)
+
+def join_stmts(body):
+    """merge a statement that continues on following lines (a call whose argument list wraps) into one line, so it is classified as ONE statement (a wrapped call used to look like a non-call and its result never reached rr_).
+    A trailing `/* ... */` comment is ignored when deciding whether a line is complete, a line inside a multi-line comment is never joined, and a continuation is only attempted for a line that
+    holds an open parenthesis (a wrapped argument list); anything else is copied unchanged (the first version joined struct member lines that end in `/* -0x3b0 */` and swallowed code into the comment: the glprog image crashed)"""
+    out = []; acc = None; incom = False; depth = 0
+    for ln in body.split('\n'):
+        st = ln.strip()
+        if incom:
+            out.append(ln)
+            if '*/' in st: incom = False
+            continue
+        if acc is None and st.startswith('/*') and '*/' not in st:
+            incom = True; out.append(ln); continue
+        code = re.sub(r'/\*.*?\*/', '', st).strip()
+        if acc is not None:
+            acc += ' ' + code; depth += code.count('(') - code.count(')')
+            if depth <= 0 and code.endswith((';', '{', '}')): out.append(acc); acc = None; depth = 0
+            continue
+        d = code.count('(') - code.count(')')
+        if code and d > 0 and not code.endswith((';', '{', '}', ':')) and not code.startswith(('#', '//', '/*')):
+            acc = ln.rstrip(); depth = d; continue
+        out.append(ln)
+    if acc is not None: out.append(acc)
+    return '\n'.join(out)
+
+def track_body(body):
+    new = []
+    for ln in join_stmts(body).split('\n'):
+        st = ln.strip(); kind, lhs, call = classify(st)
+        ind = re.match(r'\s*', ln).group(0)
+        if kind == 'ret': new.append(ind + 'return rr_;')
+        elif kind == 'call': new.append('%srr_ = %s;' % (ind, rcall(call)))
+        elif kind == 'assigncall':
+            cs = call.strip(); core = strip_casts(cs); pre = cs[:len(cs) - len(core)]       # `x = (double)f(...)`: the conversion stays on the assignment (an `(int)(double)` round trip adds float code)
+            new.append('%srr_ = %s;' % (ind, rcall(core))); new.append('%s%s = %srr_;' % (ind, lhs, pre))
+        else:
+            if kind != 'valret' and has_other_call(st): return None
+            new.append(ln)
+    t = len(new) - 1
+    while t >= 0 and new[t].strip() == '': t -= 1
+    if not (t >= 0 and new[t].strip().startswith('return')): new.insert(t + 1, '  return rr_;')
+    return new
+
+def exits_after_calls(body):
+    lines = join_stmts(body).split('\n')
+    idx = [j for j, ln in enumerate(lines) if ln.strip() == 'return;']
+    tail = len(lines) - 1
+    while tail >= 0 and lines[tail].strip() == '': tail -= 1
+    exits = idx[:]
+    if not (idx and idx[-1] == tail): exits.append(tail + 1)
+    rep = {}
+    for e in exits:
+        j = e - 1
+        while j >= 0 and lines[j].strip() == '': j -= 1
+        if j < 0 or classify(lines[j].strip())[0] != 'call': return None
+        rep[j] = e
+    nl = lines[:]
+    for j, e in sorted(rep.items(), reverse=True):
+        nl[j] = '%sreturn %s;' % (re.match(r'\s*', lines[j]).group(0), rcall(lines[j].strip().rstrip(';')))
+        if e < len(nl) and nl[e].strip() == 'return;': nl[e] = None
+    return [x for x in nl if x is not None]
+
+want = {}
+for l in open(cands):
+    f = l.rstrip('\n').split('\t')
+    if len(f) >= 5 and f[2].startswith('0x'): want[int(f[2], 16)] = (f[1], set(f[4].split('+')), len(f) >= 9 and 'OTHER' in f[8].split('+'))
+stats = {}; voided = []
+def count(k): stats[k] = stats.get(k, 0) + 1
+for p in sorted(glob.glob(os.path.join(parts, 'part_*.c'))):
+    t = open(p, errors='replace').read(); edits = []
+    ms = list(re.finditer(r'^/\* (\S+) @ (0x[0-9a-f]+) \((\d+) bytes\) \*/\n', t, re.M))
+    for i, m in enumerate(ms):
+        a = int(m.group(2), 16); end = ms[i+1].start() if i+1 < len(ms) else len(t)
+        if a not in want: continue
+        name, live, mixed = want[a]; blk = t[m.end():end]
+        def skip(why):
+            count('SKIP ' + why); print('SKIP\t%s\t%s\t%s\t%s' % (why, os.path.basename(p), name, m.group(2)))
+        if mixed: skip('OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling'); continue
+        hm = re.match(r'((?:int|void) ([\w]+))\(([^)]*)\)\n((?:  [^\n]*;\n)*)\{\n', blk)
+        if not hm: skip('unparsed header'); continue
+        body_start = hm.end(); close = blk.rstrip().rfind('}')
+        if close < body_start: skip('no closing brace'); continue
+        if re.search(r'/\* -0x[0-9a-f]+ \*/', blk[:close]) or 'The stock frame r1+' in blk[:close]:
+            skip('frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)'); continue
+        body = blk[body_start:close]; params = hm.group(3).strip(); first = params.split(',')[0].strip() if params else ''
+        if first and not re.fullmatch(r'\w+', first):
+            mf = re.search(r'(\w+)\s*$', first); first = mf.group(1) if mf else ''
+        src = set(live) - {'OTHER'}; new = None; kind = None
+        assigned = bool(first) and bool(re.search(r'(?<![\w.])%s\s*(=[^=]|\+\+|--|[-+*/|&^]=)|&\s*%s\b|\+\+\s*%s\b|--\s*%s\b' % ((re.escape(first),) * 4), body))
+        val0 = '(int)%s' % first if first else 'arg0'
+        def with_arg0(head):
+            if first: return head
+            return head.replace('%s()' % hm.group(2), '%s(arg0)' % hm.group(2), 1).replace('\n{\n', '\n  int arg0;\n{\n', 1)
+        if src == {'ENTRY'} and not assigned:
+            if re.search(r'^\s+return\s+[^;\s]', body, re.M): skip('ENTRY: has value returns'); continue
+            nb = re.sub(r'^(\s+)return;', r'\1return %s;' % val0, body, flags=re.M)
+            if nb == body: nb = body + '  return %s;\n' % val0
+            new = with_arg0(blk[:body_start]) + nb + blk[close:]; kind = 'ENTRY'
+        elif src and src <= {'CALL', 'TAILCALL'}:
+            nl = exits_after_calls(body)
+            if nl is not None:
+                new = blk[:body_start] + '\n'.join(nl) + blk[close:]; kind = 'CALL'
+        if new is None and trk:
+            nl = track_body(body)
+            if nl is None: skip('track: call-looking token outside a statement-level call'); continue
+            head = with_arg0(blk[:body_start])
+            # `int rr_;` joins the locals and `rr_ = <entry r3>;` goes after the declaration block (the first blank line): an initialised declaration in front of the other locals
+            # breaks the link step's frame-mirroring rewrite (duplicate locals in GLEngine)
+            blank = next((j for j, x in enumerate(nl) if x.strip() == ''), -1)
+            nl.insert(blank + 1, '  rr_ = %s;' % val0)
+            head = head[:-2] + '{\n  int rr_;\n' if head.endswith('{\n') else head
+            new = head + '\n'.join(nl) + blk[close:]; kind = 'TRACK'
+        if new is None: skip('not mechanical without --track (%s)' % '+'.join(sorted(live))); continue
+        if blk.startswith('void '):
+            new = 'int ' + new[5:]; voided.append(hm.group(2)); kind += '+void'
+        count(kind); print('FIX\t%s\t%s\t%s\t%s' % (kind, os.path.basename(p), name, m.group(2)))
+        edits.append((m.end(), end, new))
+    if edits and not dry:
+        res = []; last = 0
+        for s, e, nw in edits: res.append(t[last:s]); res.append(nw); last = e
+        res.append(t[last:]); open(p, 'w').write(''.join(res))
+if voided and not dry:
+    for dn in ('decls.h', 'extra_decls.h'):
+        dp = os.path.join(parts, dn)
+        if not os.path.exists(dp): continue
+        dt = open(dp, errors='replace').read(); vs = set(voided)
+        dt2 = re.sub(r'^(extern\s+)void(\s+\**\s*)(\w+)(\s*\()', lambda m: m.group(1) + 'int' + m.group(2) + m.group(3) + m.group(4) if m.group(3) in vs else m.group(0), dt, flags=re.M)
+        if dt2 != dt: open(dp, 'w').write(dt2)
+if NEEDINT and not dry:
+    vs = set(voided)
+    for p in sorted(glob.glob(os.path.join(parts, 'part_*.c'))):
+        t = open(p, errors='replace').read()
+        t2 = re.sub(r'^void (\w+)\(', lambda m: 'int %s(' % m.group(1) if m.group(1) in NEEDINT else m.group(0), t, flags=re.M)
+        if t2 != t: open(p, 'w').write(t2)
+    for dn in ('decls.h', 'extra_decls.h'):
+        dp = os.path.join(parts, dn)
+        if os.path.exists(dp):
+            dt = open(dp, errors='replace').read()
+            dt2 = re.sub(r'^(extern\s+)void(\s+\**\s*)(\w+)(\s*\()', lambda m: m.group(1) + 'int' + m.group(2) + m.group(3) + m.group(4) if m.group(3) in NEEDINT else m.group(0), dt, flags=re.M)
+            if dt2 != dt: open(dp, 'w').write(dt2)
+    print('callees converted void->int for their callers:', len(NEEDINT), file=sys.stderr)
+print(stats, file=sys.stderr)
