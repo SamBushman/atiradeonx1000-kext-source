@@ -86,10 +86,11 @@ def has_other_call(text):
         n = mm.group(1)
         if n in NOTCALL or n in NOTCALL_TYPES or n.startswith(NOTCALL_PFX): continue
         return True
-    return bool(re.search(r'\(\s*\*\s*\)\s*\(', st))
+    if re.search(r'\(\s*\*+\s*\)\s*\(', st): return True
+    return bool(re.search(r'\(\s*\*\*', st) and re.search(r'\w\s*\)\s*\(', st))     # `(**(T ( **)(args))fnptr)(...)`: a call through a pointer-to-function-pointer
 
 def fp_cast_call(call):
-    return bool(re.search(r'\(\s*(?:double|float)\s*\(\s*\*\s*\)', call))     # ((double (*)())f)(args): the callee is typed float/double through a cast
+    return bool(re.search(r'\(\s*(?:double|float)\s*\(\s*\*+\s*\)', call)) or bool(re.match(r'^\s*\(\s*(?:double|float)\s*\)', call))     # ((double (*)())f)(args): the callee is typed float/double through a cast
 
 def helper_name(call):
     n = callee_name(call)
