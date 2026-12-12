@@ -66,7 +66,10 @@ def memsig(insns):
         mm = MEMRE.match(parts[1])
         if not mm or mm.group(2) == 'r1': continue
         d = mm.group(1)
-        disp = int(d, 16) if d and d.startswith('0x') else (int(d) if d else 0)
+        if d is None:       # a symbolic displacement: only the header symbols stand for a true 0 (any other symbol is a relocated global address, which moves with the data layout)
+            if re.match(r'__mh_(?:dylib|bundle)_header', parts[1]): c[(m, 0)] += 1
+            continue
+        disp = int(d, 16) if d.startswith('0x') else int(d)
         if disp in (0, 4): c[(m, disp)] += 1
     return c
 
