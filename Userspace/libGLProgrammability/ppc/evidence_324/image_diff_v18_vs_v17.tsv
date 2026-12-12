@@ -1,0 +1,20 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+__ZN17TPPStreamCompiler26removeOrphanedCompilerTempEP18_PPStreamOperationP12ParseOperand	FRAME	148	152	+cmpwi1 +li1 +or1 -or.1
+__ZNSs4swapERSs	FRAME	36	40	+addi2 +or2
+_ClearDestedOpRegisters	MOVES	64	64	+or1
+_InterpreterTextureSamplerSampleTexel3DFromLevel	MOVES	512	512	
+_PPCRuntimeCompilerLoadSourceAV	MOVES	64	64	-or4
+_PPCRuntimeCompilerLoadSourceNO	MOVES	104	100	-or4
+__Z16yy_try_NUL_transi	MOVES	52	52	
+__ZN12TIntermUnary8traverseEP16TIntermTraverser	MOVES	60	60	-or3
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb	MOVES	4052	4052	
+__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	MOVES	140	136	-or2
+__ZNSs5eraseEmm	MOVES	104	100	-or3
+__ZNSs6resizeEmc	MOVES	128	124	-or6
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	MOVES	92	88	-or3
+__ZNSs7replaceEmmPKcm	MOVES	88	84	-or3
+___register_frame_info_table_bases	MOVES	20	20	
+_fde_split	MOVES	88	88	-or1
+_glpWriteSourceOperandType	MOVES	488	488	
+__ZN11ParseSymbolC4Ev	REGALLOC	32	32	
+__ZN7BindingC4Ev	REGALLOC	20	20	

@@ -50,3 +50,14 @@ Baseline 9 rows / v17 10 rows (v17 = baseline minus `_PPParserCreate` plus resiz
 * `TGenericLinker::RemoveUnreachableFunctions`, `OptimizeFunctionIO`, `TPoolAllocator::push`, `ConstantAllocationList::addConstant`, `Binding::CatName`, `ParseSymbol::CatName/SetName`: r3 only, same counts in baseline and v17 (pre-existing OTHER-exit rows).
 
 ## 5. Rows NOT meeting criterion 1 stay listed in the blocker table (OTHER exits): the "void-by-evidence" above is a static no-reader finding, not a proof for indirect callers.
+
+## 6. 300-trial controls (Dec 12 13:35-13:51, `fnfuzz_n`, one process, mini ledgers of the 19 rows; `tr17/*300_*.out`)
+
+| run | plain (2 rows, 600 trials) | rz (8 rows, 2400) | ctx (11 rows, 3300) |
+|---|---|---|---|
+| stock-copy self-control (same dylib both sides, ledger col4 = col3) | 0 differ | 0 differ | 0 differ |
+| baseline `us_54110ae8` vs stock | 2 differ (123 trials) | 8 differ (422 trials) | 10 differ (684 trials) |
+
+* Every differing baseline trial differs in r3 ONLY (status, digest, f1 equal): the 18 rows are pre-existing and are not caused by #324; the harness is noise-free (self-control 0/6300).
+* Per-row baseline trial counts (of 300): CheckRemoveAvailableCopyTable 101 (plain)/104 (rz), swap 22/26, SwizzleFromMask 114, RemoveFromAvailableCopyTable 25, AggregateD0 20, SymbolD1 55, SymbolD0 59, reserve 19, InitialiseHandleBanks 4, glpDisassemble1Op 6, BlockAddSuccessor 2, Branch::traverse 38, TPoolAllocator::push 172, Binding::CatName 102, ParseSymbol::CatName 105, SetName 118, ChangeArrayNameForArrayIndex 53, addConstant 85.
+* `___initialize_Cplusplus` is the only row that differs in v17 and not in baseline: harness artefact (section 1), absent with `fnfuzz_n`.

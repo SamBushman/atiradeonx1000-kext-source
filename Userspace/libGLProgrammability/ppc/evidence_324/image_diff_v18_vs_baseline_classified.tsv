@@ -1,0 +1,114 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+_Blockify	FRAME	316	324	+b1 +cmpwi1 +or3 -or.1
+_GetOrAddBlock	FRAME	44	48	+addi1 +b1 +blt1 -bge1
+_RegistersMerge	FRAME	168	176	+b2 +bdz1 +li1 +or3 -bdnz1
+__Z12DeleteLinkerP13TShHandleBase	FRAME	8	20	+addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__Z14DeleteCompilerP9TCompiler	FRAME	8	20	+addi1 +bctrl1 +beq1 +blr1 +li1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__ZN13TIntermSymbol8traverseEP16TIntermTraverser	FRAME	8	20	+addi1 +bctrl1 +beq1 +blr1 +lmw1 +lwz1 +mfspr1 +mtspr1 +or2 +stmw1 +stw1 +stwu1 -bctr1 -beqlr1
+__ZN16ParseSymbolTable12RemoveSymbolEP11ParseSymbol	FRAME	184	184	+cmpwi1 +or1 -or.1
+__ZN16ParseSymbolTable19FinishArrayAdditionEv	FRAME	64	64	+b1 +beqlr1 -blr1 -bne1
+__ZN17TPPStreamCompiler26removeOrphanedCompilerTempEP18_PPStreamOperationP12ParseOperand	FRAME	140	152	+li1 +or5
+__ZN5TType11setTypeNameERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	FRAME	36	40	+cmpwi1 +or4 -or.1
+__ZN5TType12setFieldNameERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	FRAME	36	40	+cmpwi1 +or4 -or.1
+__ZN7TSymbolC4ERKS_	FRAME	44	48	+cmpwi1 +or4 -or.1
+__ZNK12TIntermTyped7getTypeEv	FRAME	60	64	+lwz1 +stw1
+__ZNSs4_Rep10_M_disposeERKSaIcE	FRAME	12	16	+bgt1 +blr1 +or1 -bgtlr1
+__ZNSs4swapERSs	FRAME	36	40	+addi2 +or2
+__ZNSs6resizeEmc	FRAME	120	124	+bge1 +lis1 +ori1 -blt1
+_BuildGenKill	MOVES	112	112	+or1
+_BuildLiveOut	MOVES	68	72	+or3
+_ClearDestedOpRegisters	MOVES	64	64	+or4
+_ClearRegisterState	MOVES	32	32	+or1
+_GetOpRegs	MOVES	72	76	+b1 +bgt1 +or3 -ble1
+_InitCPP	MOVES	228	228	
+_InterpreterLoadSource	MOVES	240	240	+or1
+_InterpreterPackPixel	MOVES	332	332	
+_InterpreterTextureSamplerSampleTexel3DFromLevel	MOVES	512	512	
+_InterpreterUnpackPixel	MOVES	148	152	+or5
+_PPCRuntimeCompilerBuildTransferSwizzle	MOVES	36	36	+or2
+_PPCRuntimeCompilerDirtyRegister	MOVES	28	28	+or1
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes	MOVES	40	40	+or1
+_PPCRuntimeCompilerDirtyRegistersContainingParams	MOVES	40	40	+or1
+_PPCRuntimeCompilerDirtyRegistersContainingTemps	MOVES	40	40	+or1
+_PPCRuntimeCompilerDirtyRegistersWithIndirectData	MOVES	40	40	+or1
+_PPCRuntimeCompilerSwizzleRegisterAV	MOVES	620	620	+or1
+_PPEmulatorVariableMaskFromSwizzle	MOVES	20	20	
+_PPParserAddScope	MOVES	16	16	+or1
+_PPParserAttachString	MOVES	68	68	+or4
+_PPParserScopeAddMacro	MOVES	16	16	+or1
+_PPStreamChunkListAddChunk	MOVES	20	20	+or1
+_PPStreamChunkListInsertChunkAfterChunk	MOVES	32	40	+or2
+_PPStreamChunkListRemoveChunkNoFree	MOVES	28	32	+or2
+_PPStreamRemoveLabelsAtOperationIndex	MOVES	32	32	+or3
+_PushScope	MOVES	52	52	+or1
+__Unwind_RaiseException	MOVES	132	132	+b1
+__Z11handleDigitPPci	MOVES	32	32	+or3
+__Z16yy_try_NUL_transi	MOVES	52	52	
+__Z20yy_load_buffer_statev	MOVES	28	28	
+__Z21yy_get_previous_statev	MOVES	72	72	
+__ZN11ParseSymbol14TrimNameToBaseEv	MOVES	68	68	
+__ZN11ParseSymbol20RemoveNameBackToCharEc	MOVES	44	44	
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc	MOVES	144	144	
+__ZN12TIntermUnary8traverseEP16TIntermTraverser	MOVES	60	60	
+__ZN13TParseContext14voidErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEERK11TPublicType	MOVES	36	36	
+__ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TVectorFieldsi	MOVES	180	180	
+__ZN14TGenericLinker5resetEv	MOVES	124	124	
+__ZN16ParseSymbolTable9AddSymbolEP11ParseSymbol	MOVES	40	40	+or2
+__ZN17TPPStreamCompiler14newReturnValueEP5TTypePKc	MOVES	104	104	
+__ZN17TPPStreamCompiler18FinishScalerSelectEPP12ParseOperand	MOVES	140	148	+or5
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi	MOVES	272	272	+b1 +or1
+__ZN18TemporaryAllocator16releaseTemporaryEtj	MOVES	32	36	+b1
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb	MOVES	4052	4052	
+__ZN22ConstantAllocationList14updateConstantEiPbt	MOVES	48	44	
+__ZN7Binding20RemoveNameBackToCharEc	MOVES	44	44	
+__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	MOVES	136	136	+blt1 -bgt1
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	MOVES	48	48	
+__ZNSs12_M_leak_hardEv	MOVES	28	28	+or3
+__ZNSt8_Rb_treeIP7TVectorI9TTypeLineESt4pairIKS3_S3_ESt10_Select1stIS6_ESt4lessIS3_ESaIS6_EE4findERS5_	MOVES	36	36	+ble1 -bge1
+__ZSt18_Rb_tree_rebalancePSt18_Rb_tree_node_baseRS0_	MOVES	96	100	+or4
+___cxa_free_exception	MOVES	48	48	+ble1 -bge1
+_clearFuncInfoList	MOVES	20	20	+or1
+_fde_split	MOVES	88	88	
+_frame_heapsort	MOVES	148	152	+b1 +bgt1 -ble1
+_glpUniformsToFloats	MOVES	40	48	+b1 +or2
+_glpWriteSourceOperandType	MOVES	488	488	
+_handleDigit_97bf0d2c	MOVES	32	32	+or3
+_handleDigit_97c05b70	MOVES	32	32	+or3
+_lAddByte	MOVES	32	32	+or3
+_live_image_destructor	MOVES	60	64	+b1 +bne1 -beq1
+_DeadCodeEliminationSimple	REGALLOC	140	140	
+_InterpreterTextureSamplerWrapCoordinate	REGALLOC	152	152	
+_PPCRuntimeCompilerCalculateIndirectAddress	REGALLOC	48	48	
+_PPCRuntimeCompilerWriteEpilogNO	REGALLOC	108	108	
+_PPParserInherit	REGALLOC	12	12	
+_RecordToken	REGALLOC	84	84	
+_SetAtomValue	REGALLOC	12	12	
+_UpdateFunctionTable	REGALLOC	16	16	
+__Z5yylexP7YYSTYPEPv	REGALLOC	1116	1116	
+__ZN11ParseSymbol14PopDirectIndexEv	REGALLOC	20	20	
+__ZN11ParseSymbolC4Ev	REGALLOC	32	32	
+__ZN12BindingTable25AddSingleUniformReferenceEP7Bindingi	REGALLOC	52	52	
+__ZN12ParseOperand14PopDirectIndexEv	REGALLOC	20	20	
+__ZN12TIntermTypedD0Ev	REGALLOC	12	12	
+__ZN12TIntermTypedD1Ev	REGALLOC	12	12	
+__ZN12TIntermUnaryD0Ev	REGALLOC	12	12	
+__ZN12TIntermUnaryD1Ev	REGALLOC	12	12	
+__ZN13TIntermBinaryD0Ev	REGALLOC	12	12	
+__ZN13TIntermBinaryD1Ev	REGALLOC	12	12	
+__ZN16TIntermSelectionD0Ev	REGALLOC	12	12	
+__ZN16TIntermSelectionD1Ev	REGALLOC	12	12	
+__ZN18ParseFunctionStack4pushEPKc	REGALLOC	24	24	
+__ZN20TIntermConstantUnionD0Ev	REGALLOC	12	12	
+__ZN20TIntermConstantUnionD1Ev	REGALLOC	12	12	
+__ZN7BindingC4Ev	REGALLOC	20	20	
+__ZN9TVariableD0Ev	REGALLOC	12	12	
+__ZN9TVariableD1Ev	REGALLOC	12	12	
+__ZNK12TSymbolTable4dumpER9TInfoSink	REGALLOC	76	76	
+__ZNSt6vectorIP11TIntermNode14pool_allocatorIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S4_EERKS1_	REGALLOC	76	76	
+__ZNSt6vectorIi14pool_allocatorIiEE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPiS2_EERKi	REGALLOC	76	76	
+__ZN13TInfoSinkBase6appendEPKc	SEMANTIC	56	60	+addi1 +or2 | width:  lost lwz+4x1
+__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	SEMANTIC	72	72	+addi1 +or2 | width:  lost lwz+4x1
+__ZN13TInfoSinkBase6appendERKSs	SEMANTIC	60	60	+addi1 +or2 | width:  lost lwz+4x1
+__ZN13TInfoSinkBase6appendEic	SEMANTIC	52	56	+addi1 +or2 | width:  lost lwz+4x1
+__ZNK11TAllocation14checkAllocListEv	SEMANTIC	8	40	+add2 +addi2 +addis2 +bcl1 +beq1 +bl1 +extsb1 +lbz3 +lfd1 +lfs1 +lmw1 +lwz4 +mfspr2 +mtspr1 +or3 +stfd1 +stfs1 +stmw1 +stw1 +stwu1 -beqlr1 | calls 0->1 | fp +1lfd +1lfs +1stfd +1stfs
+_unlinkScope__body	SEMANTIC	20	20	+addi1 | width:  lost lwz+4x1

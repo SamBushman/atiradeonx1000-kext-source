@@ -1,0 +1,918 @@
+fnfuzz_n(9590) malloc: ***  Deallocation of a pointer not malloced: 0x32; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9590) malloc: ***  Deallocation of a pointer not malloced: 0x50007234; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9594) malloc: ***  Deallocation of a pointer not malloced: 0x32; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9594) malloc: ***  Deallocation of a pointer not malloced: 0x50007234; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9598) malloc: ***  Deallocation of a pointer not malloced: 0x32; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9598) malloc: ***  Deallocation of a pointer not malloced: 0x50007234; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9602) malloc: ***  Deallocation of a pointer not malloced: 0x97b87407; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9602) malloc: ***  Deallocation of a pointer not malloced: 0x5007a5d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9606) malloc: ***  Deallocation of a pointer not malloced: 0x97b87407; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9606) malloc: ***  Deallocation of a pointer not malloced: 0x5007a5d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9610) malloc: ***  Deallocation of a pointer not malloced: 0x97b87407; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9610) malloc: ***  Deallocation of a pointer not malloced: 0x5007a5d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9649) malloc: ***  Deallocation of a pointer not malloced: 0x50027e24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9654) malloc: ***  Deallocation of a pointer not malloced: 0x50027e24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9656) malloc: ***  Deallocation of a pointer not malloced: 0x50027e24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9661) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9661) malloc: ***  Deallocation of a pointer not malloced: 0x500164b0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9665) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9665) malloc: ***  Deallocation of a pointer not malloced: 0x500164b0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9669) malloc: ***  Deallocation of a pointer not malloced: 0xe; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(9669) malloc: ***  Deallocation of a pointer not malloced: 0x500164b0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10017) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10017) malloc: ***  Deallocation of a pointer not malloced: 0x50005818; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10021) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10021) malloc: ***  Deallocation of a pointer not malloced: 0x50005818; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10025) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10025) malloc: ***  Deallocation of a pointer not malloced: 0x50005818; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10041) malloc: ***  Deallocation of a pointer not malloced: 0x5001db5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10045) malloc: ***  Deallocation of a pointer not malloced: 0x5001db5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10050) malloc: ***  Deallocation of a pointer not malloced: 0x5001db5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10089) malloc: ***  Deallocation of a pointer not malloced: 0x50045dac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10093) malloc: ***  Deallocation of a pointer not malloced: 0x50045dac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10097) malloc: ***  Deallocation of a pointer not malloced: 0x50045dac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10125) malloc: ***  Deallocation of a pointer not malloced: 0x5007715c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10130) malloc: ***  Deallocation of a pointer not malloced: 0x5007715c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10134) malloc: ***  Deallocation of a pointer not malloced: 0x5007715c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10243) malloc: ***  Deallocation of a pointer not malloced: 0x20000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10243) malloc: ***  Deallocation of a pointer not malloced: 0x2000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10246) malloc: ***  Deallocation of a pointer not malloced: 0x20000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10246) malloc: ***  Deallocation of a pointer not malloced: 0x2000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10251) malloc: ***  Deallocation of a pointer not malloced: 0x20000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10251) malloc: ***  Deallocation of a pointer not malloced: 0x2000000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10303) malloc: ***  Deallocation of a pointer not malloced: 0x500537ac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10307) malloc: ***  Deallocation of a pointer not malloced: 0x500537ac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10310) malloc: ***  Deallocation of a pointer not malloced: 0x500537ac; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10326) malloc: ***  Deallocation of a pointer not malloced: 0x8991824d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10326) malloc: ***  Deallocation of a pointer not malloced: 0x50055260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10328) malloc: ***  Deallocation of a pointer not malloced: 0x8991824d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10328) malloc: ***  Deallocation of a pointer not malloced: 0x50055260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10334) malloc: ***  Deallocation of a pointer not malloced: 0x8991824d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10334) malloc: ***  Deallocation of a pointer not malloced: 0x50055260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10337) malloc: ***  Deallocation of a pointer not malloced: 0x5003fdf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10337) malloc: ***  Deallocation of a pointer not malloced: 0x50041c18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10341) malloc: ***  Deallocation of a pointer not malloced: 0x5003fdf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10341) malloc: ***  Deallocation of a pointer not malloced: 0x50041c18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10345) malloc: ***  Deallocation of a pointer not malloced: 0x5003fdf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10345) malloc: ***  Deallocation of a pointer not malloced: 0x50041c18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10348) malloc: ***  Deallocation of a pointer not malloced: 0x2f820000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10352) malloc: ***  Deallocation of a pointer not malloced: 0x2f820000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10355) malloc: ***  Deallocation of a pointer not malloced: 0x2f820000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10359) malloc: ***  Deallocation of a pointer not malloced: 0x14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10359) malloc: ***  Deallocation of a pointer not malloced: 0x5002d9c0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10363) malloc: ***  Deallocation of a pointer not malloced: 0x14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10363) malloc: ***  Deallocation of a pointer not malloced: 0x5002d9c0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10367) malloc: ***  Deallocation of a pointer not malloced: 0x14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10367) malloc: ***  Deallocation of a pointer not malloced: 0x5002d9c0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10393) malloc: ***  Deallocation of a pointer not malloced: 0x50010cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10393) malloc: ***  Deallocation of a pointer not malloced: 0x50054594; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10397) malloc: ***  Deallocation of a pointer not malloced: 0x50010cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10397) malloc: ***  Deallocation of a pointer not malloced: 0x50054594; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10401) malloc: ***  Deallocation of a pointer not malloced: 0x50010cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(10401) malloc: ***  Deallocation of a pointer not malloced: 0x50054594; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11111) malloc: ***  Deallocation of a pointer not malloced: 0x419e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11111) malloc: ***  Deallocation of a pointer not malloced: 0x942b8000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11118) malloc: ***  Deallocation of a pointer not malloced: 0x419e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11118) malloc: ***  Deallocation of a pointer not malloced: 0x942b8000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11123) malloc: ***  Deallocation of a pointer not malloced: 0x419e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(11123) malloc: ***  Deallocation of a pointer not malloced: 0x942b8000; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18581) malloc: ***  Deallocation of a pointer not malloced: 0xf5b66e2d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18584) malloc: ***  Deallocation of a pointer not malloced: 0xf5b66e2d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18587) malloc: ***  Deallocation of a pointer not malloced: 0xf5b66e2d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18591) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18594) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18595) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18599) malloc: ***  Deallocation of a pointer not malloced: 0x24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18602) malloc: ***  Deallocation of a pointer not malloced: 0x24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18604) malloc: ***  Deallocation of a pointer not malloced: 0x24; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18608) malloc: ***  Deallocation of a pointer not malloced: 0x5002ac30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18612) malloc: ***  Deallocation of a pointer not malloced: 0x5002ac30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18620) malloc: ***  Deallocation of a pointer not malloced: 0x5002ac30; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18627) malloc: ***  Deallocation of a pointer not malloced: 0x1b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18636) malloc: ***  Deallocation of a pointer not malloced: 0x1b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18644) malloc: ***  Deallocation of a pointer not malloced: 0x1b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18655) malloc: ***  Deallocation of a pointer not malloced: 0x86fdbded; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18664) malloc: ***  Deallocation of a pointer not malloced: 0x86fdbded; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18670) malloc: ***  Deallocation of a pointer not malloced: 0x86fdbded; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18686) malloc: ***  Deallocation of a pointer not malloced: 0x50058ba4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18690) malloc: ***  Deallocation of a pointer not malloced: 0x50058ba4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18693) malloc: ***  Deallocation of a pointer not malloced: 0x50058ba4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18713) malloc: ***  Deallocation of a pointer not malloced: 0x1ad0475b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18717) malloc: ***  Deallocation of a pointer not malloced: 0x1ad0475b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18719) malloc: ***  Deallocation of a pointer not malloced: 0x1ad0475b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18722) malloc: ***  Deallocation of a pointer not malloced: 0x50067e84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18725) malloc: ***  Deallocation of a pointer not malloced: 0x50067e84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(18728) malloc: ***  Deallocation of a pointer not malloced: 0x50067e84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19950) malloc: ***  Deallocation of a pointer not malloced: 0x21; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19955) malloc: ***  Deallocation of a pointer not malloced: 0x21; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19958) malloc: ***  Deallocation of a pointer not malloced: 0x21; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19960) malloc: ***  Deallocation of a pointer not malloced: 0x5006774c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19963) malloc: ***  Deallocation of a pointer not malloced: 0x5006774c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19967) malloc: ***  Deallocation of a pointer not malloced: 0x5006774c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19978) malloc: ***  Deallocation of a pointer not malloced: 0x3d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19981) malloc: ***  Deallocation of a pointer not malloced: 0x3d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(19985) malloc: ***  Deallocation of a pointer not malloced: 0x3d; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20008) malloc: ***  Deallocation of a pointer not malloced: 0x25; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20011) malloc: ***  Deallocation of a pointer not malloced: 0x25; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20014) malloc: ***  Deallocation of a pointer not malloced: 0x25; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20017) malloc: ***  Deallocation of a pointer not malloced: 0x18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20020) malloc: ***  Deallocation of a pointer not malloced: 0x18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20024) malloc: ***  Deallocation of a pointer not malloced: 0x18; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20027) malloc: ***  Deallocation of a pointer not malloced: 0x50051e44; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20030) malloc: ***  Deallocation of a pointer not malloced: 0x50051e44; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20033) malloc: ***  Deallocation of a pointer not malloced: 0x50051e44; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20037) malloc: ***  Deallocation of a pointer not malloced: 0xdb6106d8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20040) malloc: ***  Deallocation of a pointer not malloced: 0xdb6106d8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20043) malloc: ***  Deallocation of a pointer not malloced: 0xdb6106d8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20056) malloc: ***  Deallocation of a pointer not malloced: 0x12; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20058) malloc: ***  Deallocation of a pointer not malloced: 0x12; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20062) malloc: ***  Deallocation of a pointer not malloced: 0x12; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20694) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20694) malloc: ***  Deallocation of a pointer not malloced: 0x5000bab4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20697) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20697) malloc: ***  Deallocation of a pointer not malloced: 0x5000bab4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20700) malloc: ***  Deallocation of a pointer not malloced: 0x17; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20700) malloc: ***  Deallocation of a pointer not malloced: 0x5000bab4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20703) malloc: ***  Deallocation of a pointer not malloced: 0x5001683c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20706) malloc: ***  Deallocation of a pointer not malloced: 0x5001683c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20710) malloc: ***  Deallocation of a pointer not malloced: 0x5001683c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20723) malloc: ***  Deallocation of a pointer not malloced: 0x2b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20723) malloc: ***  Deallocation of a pointer not malloced: 0x5006b5e4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20727) malloc: ***  Deallocation of a pointer not malloced: 0x2b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20727) malloc: ***  Deallocation of a pointer not malloced: 0x5006b5e4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20729) malloc: ***  Deallocation of a pointer not malloced: 0x2b; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20729) malloc: ***  Deallocation of a pointer not malloced: 0x5006b5e4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20732) malloc: ***  Deallocation of a pointer not malloced: 0x500720e0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20732) malloc: ***  Deallocation of a pointer not malloced: 0x500624e8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20735) malloc: ***  Deallocation of a pointer not malloced: 0x500720e0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20735) malloc: ***  Deallocation of a pointer not malloced: 0x500624e8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20738) malloc: ***  Deallocation of a pointer not malloced: 0x500720e0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(20738) malloc: ***  Deallocation of a pointer not malloced: 0x500624e8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+DT _CheckRemoveAvailableCopyTable           trial 4 mode 0: stock st=0 r3=3199c9c8 dg=6c2d53ec | rebuilt st=0 r3=ffffffff dg=6c2d53ec | args 3199c9c8 0 6 92d10453 5004e534
+DT _CheckRemoveAvailableCopyTable           trial 6 mode 0: stock st=0 r3=00000002 dg=e205c918 | rebuilt st=0 r3=ffffffff dg=e205c918 | args 2 e 42b 0 5002ddb8
+DT _CheckRemoveAvailableCopyTable           trial 9 mode 0: stock st=0 r3=00010000 dg=170055c5 | rebuilt st=0 r3=ffffffff dg=170055c5 | args 10000 0 63b5edc3 800000 500759e4
+DT _CheckRemoveAvailableCopyTable           trial 10 mode 0: stock st=0 r3=2d9e0641 dg=e2d18dff | rebuilt st=0 r3=ffffffff dg=e2d18dff | args 2d9e0641 0 2000 1fffffff 5002d2d0
+DT _CheckRemoveAvailableCopyTable           trial 11 mode 0: stock st=0 r3=0000000c dg=69092ad7 | rebuilt st=0 r3=ffffffff dg=69092ad7 | args c 0 40000 87d0bc3e 50056b7c
+DIFF _CheckRemoveAvailableCopyTable           97c06f3c (nnnnpi->i, 12 trials: 5 differ, 7 agree) trial 4 mode 0: stock st=0 r3=3199c9c8 f1=0000000000000000 dg=6c2d53ec | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=6c2d53ec | args 3199c9c8 0 6 92d10453 5004e534 | dargs 3fe0000000000000 0000000000000000 0000000000000000 c029b80000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz_n(11253) malloc: *** error for object 0x3c5f0020: pointer being reallocated was not allocated
+fnfuzz_n(11253) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11258) malloc: *** error for object 0x3c5f0020: pointer being reallocated was not allocated
+fnfuzz_n(11258) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11262) malloc: *** error for object 0x3c5f0020: pointer being reallocated was not allocated
+fnfuzz_n(11262) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11803) malloc: *** error for object 0x500454e4: pointer being reallocated was not allocated
+fnfuzz_n(11803) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11810) malloc: *** error for object 0x500454e4: pointer being reallocated was not allocated
+fnfuzz_n(11810) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11813) malloc: *** error for object 0x500454e4: pointer being reallocated was not allocated
+fnfuzz_n(11813) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(11991) malloc: *** error for object 0xf: pointer being reallocated was not allocated
+fnfuzz_n(11991) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12036) malloc: *** error for object 0xf: pointer being reallocated was not allocated
+fnfuzz_n(12036) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12077) malloc: *** error for object 0xf: pointer being reallocated was not allocated
+fnfuzz_n(12077) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12155) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(12155) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12160) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(12160) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12164) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(12164) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12168) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(12168) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12171) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(12171) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12176) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(12176) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12326) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12326) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12330) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12330) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12334) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12334) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12337) malloc: *** error for object 0x2f: pointer being reallocated was not allocated
+fnfuzz_n(12337) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12340) malloc: *** error for object 0x2f: pointer being reallocated was not allocated
+fnfuzz_n(12340) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12345) malloc: *** error for object 0x2f: pointer being reallocated was not allocated
+fnfuzz_n(12345) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12350) malloc: *** error for object 0x30: pointer being reallocated was not allocated
+fnfuzz_n(12350) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12353) malloc: *** error for object 0x30: pointer being reallocated was not allocated
+fnfuzz_n(12353) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12358) malloc: *** error for object 0x30: pointer being reallocated was not allocated
+fnfuzz_n(12358) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12362) malloc: *** error for object 0x500395f8: pointer being reallocated was not allocated
+fnfuzz_n(12362) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12364) malloc: *** error for object 0x500395f8: pointer being reallocated was not allocated
+fnfuzz_n(12364) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12369) malloc: *** error for object 0x500395f8: pointer being reallocated was not allocated
+fnfuzz_n(12369) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12373) malloc: *** error for object 0x50052080: pointer being reallocated was not allocated
+fnfuzz_n(12373) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12377) malloc: *** error for object 0x50052080: pointer being reallocated was not allocated
+fnfuzz_n(12377) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12381) malloc: *** error for object 0x50052080: pointer being reallocated was not allocated
+fnfuzz_n(12381) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12515) malloc: *** error for object 0x5006b39c: pointer being reallocated was not allocated
+fnfuzz_n(12515) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12520) malloc: *** error for object 0x5006b39c: pointer being reallocated was not allocated
+fnfuzz_n(12520) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12523) malloc: *** error for object 0x5006b39c: pointer being reallocated was not allocated
+fnfuzz_n(12523) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12540) malloc: *** error for object 0x5005e574: pointer being reallocated was not allocated
+fnfuzz_n(12540) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12544) malloc: *** error for object 0x5005e574: pointer being reallocated was not allocated
+fnfuzz_n(12544) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12547) malloc: *** error for object 0x5005e574: pointer being reallocated was not allocated
+fnfuzz_n(12547) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12563) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12563) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12567) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12567) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12577) malloc: *** error for object 0x3a: pointer being reallocated was not allocated
+fnfuzz_n(12577) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12583) malloc: *** error for object 0x1a: pointer being reallocated was not allocated
+fnfuzz_n(12583) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12592) malloc: *** error for object 0x1a: pointer being reallocated was not allocated
+fnfuzz_n(12592) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12599) malloc: *** error for object 0x1a: pointer being reallocated was not allocated
+fnfuzz_n(12599) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12608) malloc: *** error for object 0x50045bf8: pointer being reallocated was not allocated
+fnfuzz_n(12608) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12615) malloc: *** error for object 0x50045bf8: pointer being reallocated was not allocated
+fnfuzz_n(12615) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12623) malloc: *** error for object 0x50045bf8: pointer being reallocated was not allocated
+fnfuzz_n(12623) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12785) malloc: *** error for object 0x31: pointer being reallocated was not allocated
+fnfuzz_n(12785) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12788) malloc: *** error for object 0x31: pointer being reallocated was not allocated
+fnfuzz_n(12788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12792) malloc: *** error for object 0x31: pointer being reallocated was not allocated
+fnfuzz_n(12792) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12795) malloc: *** error for object 0x1: pointer being reallocated was not allocated
+fnfuzz_n(12795) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12798) malloc: *** error for object 0x1: pointer being reallocated was not allocated
+fnfuzz_n(12798) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12806) malloc: *** error for object 0x1: pointer being reallocated was not allocated
+fnfuzz_n(12806) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12808) malloc: *** error for object 0x21: pointer being reallocated was not allocated
+fnfuzz_n(12808) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12812) malloc: *** error for object 0x21: pointer being reallocated was not allocated
+fnfuzz_n(12812) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12815) malloc: *** error for object 0x21: pointer being reallocated was not allocated
+fnfuzz_n(12815) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12899) malloc: *** error for object 0x34: pointer being reallocated was not allocated
+fnfuzz_n(12899) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12903) malloc: *** error for object 0x34: pointer being reallocated was not allocated
+fnfuzz_n(12903) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(12907) malloc: *** error for object 0x34: pointer being reallocated was not allocated
+fnfuzz_n(12907) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13043) malloc: *** error for object 0x1e: pointer being reallocated was not allocated
+fnfuzz_n(13043) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13045) malloc: *** error for object 0x1e: pointer being reallocated was not allocated
+fnfuzz_n(13045) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13051) malloc: *** error for object 0x1e: pointer being reallocated was not allocated
+fnfuzz_n(13051) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13055) malloc: *** error for object 0xe0c2cd34: pointer being reallocated was not allocated
+fnfuzz_n(13055) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13058) malloc: *** error for object 0xe0c2cd34: pointer being reallocated was not allocated
+fnfuzz_n(13058) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13062) malloc: *** error for object 0xe0c2cd34: pointer being reallocated was not allocated
+fnfuzz_n(13062) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13067) malloc: *** error for object 0x50006c44: pointer being reallocated was not allocated
+fnfuzz_n(13067) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13071) malloc: *** error for object 0x50006c44: pointer being reallocated was not allocated
+fnfuzz_n(13071) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13074) malloc: *** error for object 0x50006c44: pointer being reallocated was not allocated
+fnfuzz_n(13074) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13079) malloc: *** error for object 0x5005a980: pointer being reallocated was not allocated
+fnfuzz_n(13079) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13082) malloc: *** error for object 0x5005a980: pointer being reallocated was not allocated
+fnfuzz_n(13082) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13086) malloc: *** error for object 0x5005a980: pointer being reallocated was not allocated
+fnfuzz_n(13086) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13091) malloc: *** error for object 0x23: pointer being reallocated was not allocated
+fnfuzz_n(13091) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13096) malloc: *** error for object 0x23: pointer being reallocated was not allocated
+fnfuzz_n(13096) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13098) malloc: *** error for object 0x23: pointer being reallocated was not allocated
+fnfuzz_n(13098) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13103) malloc: *** error for object 0x5e620292: pointer being reallocated was not allocated
+fnfuzz_n(13103) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13107) malloc: *** error for object 0x5e620292: pointer being reallocated was not allocated
+fnfuzz_n(13107) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13111) malloc: *** error for object 0x5e620292: pointer being reallocated was not allocated
+fnfuzz_n(13111) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13115) malloc: *** error for object 0x5000d9b4: pointer being reallocated was not allocated
+fnfuzz_n(13115) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13118) malloc: *** error for object 0x5000d9b4: pointer being reallocated was not allocated
+fnfuzz_n(13118) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13122) malloc: *** error for object 0x5000d9b4: pointer being reallocated was not allocated
+fnfuzz_n(13122) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13250) malloc: *** error for object 0x50057e7c: pointer being reallocated was not allocated
+fnfuzz_n(13250) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13253) malloc: *** error for object 0x50057e7c: pointer being reallocated was not allocated
+fnfuzz_n(13253) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13256) malloc: *** error for object 0x50057e7c: pointer being reallocated was not allocated
+fnfuzz_n(13256) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13261) malloc: *** error for object 0x8dc111d3: pointer being reallocated was not allocated
+fnfuzz_n(13261) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13265) malloc: *** error for object 0x8dc111d3: pointer being reallocated was not allocated
+fnfuzz_n(13265) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13269) malloc: *** error for object 0x8dc111d3: pointer being reallocated was not allocated
+fnfuzz_n(13269) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13441) malloc: *** error for object 0xa: pointer being reallocated was not allocated
+fnfuzz_n(13441) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13445) malloc: *** error for object 0xa: pointer being reallocated was not allocated
+fnfuzz_n(13445) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13449) malloc: *** error for object 0xa: pointer being reallocated was not allocated
+fnfuzz_n(13449) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13451) malloc: *** error for object 0x13: pointer being reallocated was not allocated
+fnfuzz_n(13451) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13455) malloc: *** error for object 0x13: pointer being reallocated was not allocated
+fnfuzz_n(13455) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13459) malloc: *** error for object 0x13: pointer being reallocated was not allocated
+fnfuzz_n(13459) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13473) malloc: *** error for object 0x409866b8: pointer being reallocated was not allocated
+fnfuzz_n(13473) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13477) malloc: *** error for object 0x409866b8: pointer being reallocated was not allocated
+fnfuzz_n(13477) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13482) malloc: *** error for object 0x409866b8: pointer being reallocated was not allocated
+fnfuzz_n(13482) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13486) malloc: *** error for object 0x15bc7eb7: pointer being reallocated was not allocated
+fnfuzz_n(13486) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13490) malloc: *** error for object 0x15bc7eb7: pointer being reallocated was not allocated
+fnfuzz_n(13490) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13492) malloc: *** error for object 0x15bc7eb7: pointer being reallocated was not allocated
+fnfuzz_n(13492) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13788) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13792) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13792) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13796) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13796) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13800) malloc: *** error for object 0xa1390bec: pointer being reallocated was not allocated
+fnfuzz_n(13800) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13804) malloc: *** error for object 0xa1390bec: pointer being reallocated was not allocated
+fnfuzz_n(13804) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13808) malloc: *** error for object 0xa1390bec: pointer being reallocated was not allocated
+fnfuzz_n(13808) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13949) malloc: *** error for object 0x4af4e6c7: pointer being reallocated was not allocated
+fnfuzz_n(13949) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13953) malloc: *** error for object 0x4af4e6c7: pointer being reallocated was not allocated
+fnfuzz_n(13953) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13958) malloc: *** error for object 0x4af4e6c7: pointer being reallocated was not allocated
+fnfuzz_n(13958) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13961) malloc: *** error for object 0x5003696c: pointer being reallocated was not allocated
+fnfuzz_n(13961) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13966) malloc: *** error for object 0x5003696c: pointer being reallocated was not allocated
+fnfuzz_n(13966) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13971) malloc: *** error for object 0x5003696c: pointer being reallocated was not allocated
+fnfuzz_n(13971) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13973) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13973) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13978) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13978) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13983) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(13983) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13986) malloc: *** error for object 0xd793d30e: pointer being reallocated was not allocated
+fnfuzz_n(13986) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13990) malloc: *** error for object 0xd793d30e: pointer being reallocated was not allocated
+fnfuzz_n(13990) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(13995) malloc: *** error for object 0xd793d30e: pointer being reallocated was not allocated
+fnfuzz_n(13995) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14184) malloc: *** error for object 0x5004d858: pointer being reallocated was not allocated
+fnfuzz_n(14184) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14189) malloc: *** error for object 0x5004d858: pointer being reallocated was not allocated
+fnfuzz_n(14189) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14193) malloc: *** error for object 0x5004d858: pointer being reallocated was not allocated
+fnfuzz_n(14193) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14197) malloc: *** error for object 0x3007646c: pointer being reallocated was not allocated
+fnfuzz_n(14197) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14201) malloc: *** error for object 0x3007646c: pointer being reallocated was not allocated
+fnfuzz_n(14201) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14204) malloc: *** error for object 0x3007646c: pointer being reallocated was not allocated
+fnfuzz_n(14204) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14220) malloc: *** error for object 0xda277833: pointer being reallocated was not allocated
+fnfuzz_n(14220) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14225) malloc: *** error for object 0xda277833: pointer being reallocated was not allocated
+fnfuzz_n(14225) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14230) malloc: *** error for object 0xda277833: pointer being reallocated was not allocated
+fnfuzz_n(14230) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14358) malloc: *** error for object 0x5000a118: pointer being reallocated was not allocated
+fnfuzz_n(14358) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14363) malloc: *** error for object 0x5000a118: pointer being reallocated was not allocated
+fnfuzz_n(14363) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14368) malloc: *** error for object 0x5000a118: pointer being reallocated was not allocated
+fnfuzz_n(14368) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14370) malloc: *** error for object 0x19: pointer being reallocated was not allocated
+fnfuzz_n(14370) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14374) malloc: *** error for object 0x19: pointer being reallocated was not allocated
+fnfuzz_n(14374) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14379) malloc: *** error for object 0x19: pointer being reallocated was not allocated
+fnfuzz_n(14379) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14383) malloc: *** error for object 0xccc17b7c: pointer being reallocated was not allocated
+fnfuzz_n(14383) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14387) malloc: *** error for object 0xccc17b7c: pointer being reallocated was not allocated
+fnfuzz_n(14387) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14392) malloc: *** error for object 0xccc17b7c: pointer being reallocated was not allocated
+fnfuzz_n(14392) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14394) malloc: *** error for object 0x50040010: pointer being reallocated was not allocated
+fnfuzz_n(14394) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14399) malloc: *** error for object 0x50040010: pointer being reallocated was not allocated
+fnfuzz_n(14399) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14404) malloc: *** error for object 0x50040010: pointer being reallocated was not allocated
+fnfuzz_n(14404) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14419) malloc: *** error for object 0x50038424: pointer being reallocated was not allocated
+fnfuzz_n(14419) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14424) malloc: *** error for object 0x50038424: pointer being reallocated was not allocated
+fnfuzz_n(14424) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14428) malloc: *** error for object 0x50038424: pointer being reallocated was not allocated
+fnfuzz_n(14428) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14431) malloc: *** error for object 0x500416a0: pointer being reallocated was not allocated
+fnfuzz_n(14431) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14435) malloc: *** error for object 0x500416a0: pointer being reallocated was not allocated
+fnfuzz_n(14435) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14439) malloc: *** error for object 0x500416a0: pointer being reallocated was not allocated
+fnfuzz_n(14439) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14444) malloc: *** error for object 0x37: pointer being reallocated was not allocated
+fnfuzz_n(14444) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14447) malloc: *** error for object 0x37: pointer being reallocated was not allocated
+fnfuzz_n(14447) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14451) malloc: *** error for object 0x37: pointer being reallocated was not allocated
+fnfuzz_n(14451) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14455) malloc: *** error for object 0x14: pointer being reallocated was not allocated
+fnfuzz_n(14455) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14459) malloc: *** error for object 0x14: pointer being reallocated was not allocated
+fnfuzz_n(14459) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14462) malloc: *** error for object 0x14: pointer being reallocated was not allocated
+fnfuzz_n(14462) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14465) malloc: *** error for object 0x6e729635: pointer being reallocated was not allocated
+fnfuzz_n(14465) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14469) malloc: *** error for object 0x6e729635: pointer being reallocated was not allocated
+fnfuzz_n(14469) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14473) malloc: *** error for object 0x6e729635: pointer being reallocated was not allocated
+fnfuzz_n(14473) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14694) malloc: *** error for object 0x3e: pointer being reallocated was not allocated
+fnfuzz_n(14694) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14699) malloc: *** error for object 0x3e: pointer being reallocated was not allocated
+fnfuzz_n(14699) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14702) malloc: *** error for object 0x3e: pointer being reallocated was not allocated
+fnfuzz_n(14702) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14707) malloc: *** error for object 0xd0fab5fa: pointer being reallocated was not allocated
+fnfuzz_n(14707) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14710) malloc: *** error for object 0xd0fab5fa: pointer being reallocated was not allocated
+fnfuzz_n(14710) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14714) malloc: *** error for object 0xd0fab5fa: pointer being reallocated was not allocated
+fnfuzz_n(14714) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14718) malloc: *** error for object 0x50039410: pointer being reallocated was not allocated
+fnfuzz_n(14718) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14722) malloc: *** error for object 0x50039410: pointer being reallocated was not allocated
+fnfuzz_n(14722) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14725) malloc: *** error for object 0x50039410: pointer being reallocated was not allocated
+fnfuzz_n(14725) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14901) malloc: *** error for object 0x5006610c: pointer being reallocated was not allocated
+fnfuzz_n(14901) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14905) malloc: *** error for object 0x5006610c: pointer being reallocated was not allocated
+fnfuzz_n(14905) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14909) malloc: *** error for object 0x5006610c: pointer being reallocated was not allocated
+fnfuzz_n(14909) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14913) malloc: *** error for object 0x9: pointer being reallocated was not allocated
+fnfuzz_n(14913) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14916) malloc: *** error for object 0x9: pointer being reallocated was not allocated
+fnfuzz_n(14916) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(14921) malloc: *** error for object 0x9: pointer being reallocated was not allocated
+fnfuzz_n(14921) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15065) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(15065) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15069) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(15069) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15073) malloc: *** error for object 0x1c: pointer being reallocated was not allocated
+fnfuzz_n(15073) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15076) malloc: *** error for object 0x27: pointer being reallocated was not allocated
+fnfuzz_n(15076) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15079) malloc: *** error for object 0x27: pointer being reallocated was not allocated
+fnfuzz_n(15079) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15083) malloc: *** error for object 0x27: pointer being reallocated was not allocated
+fnfuzz_n(15083) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15087) malloc: *** error for object 0x3658a14d: pointer being reallocated was not allocated
+fnfuzz_n(15087) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15091) malloc: *** error for object 0x3658a14d: pointer being reallocated was not allocated
+fnfuzz_n(15091) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15095) malloc: *** error for object 0x3658a14d: pointer being reallocated was not allocated
+fnfuzz_n(15095) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15247) malloc: *** error for object 0x5001fad4: pointer being reallocated was not allocated
+fnfuzz_n(15247) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15251) malloc: *** error for object 0x5001fad4: pointer being reallocated was not allocated
+fnfuzz_n(15251) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15256) malloc: *** error for object 0x5001fad4: pointer being reallocated was not allocated
+fnfuzz_n(15256) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15259) malloc: *** error for object 0x50044b74: pointer being reallocated was not allocated
+fnfuzz_n(15259) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15263) malloc: *** error for object 0x50044b74: pointer being reallocated was not allocated
+fnfuzz_n(15263) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15268) malloc: *** error for object 0x50044b74: pointer being reallocated was not allocated
+fnfuzz_n(15268) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15271) malloc: *** error for object 0x5001a998: pointer being reallocated was not allocated
+fnfuzz_n(15271) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15274) malloc: *** error for object 0x5001a998: pointer being reallocated was not allocated
+fnfuzz_n(15274) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15278) malloc: *** error for object 0x5001a998: pointer being reallocated was not allocated
+fnfuzz_n(15278) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15412) malloc: *** error for object 0x8: pointer being reallocated was not allocated
+fnfuzz_n(15412) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15416) malloc: *** error for object 0x8: pointer being reallocated was not allocated
+fnfuzz_n(15416) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15418) malloc: *** error for object 0x8: pointer being reallocated was not allocated
+fnfuzz_n(15418) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15422) malloc: *** error for object 0x3d: pointer being reallocated was not allocated
+fnfuzz_n(15422) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15427) malloc: *** error for object 0x3d: pointer being reallocated was not allocated
+fnfuzz_n(15427) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15431) malloc: *** error for object 0x3d: pointer being reallocated was not allocated
+fnfuzz_n(15431) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15435) malloc: *** error for object 0x33: pointer being reallocated was not allocated
+fnfuzz_n(15435) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15437) malloc: *** error for object 0x33: pointer being reallocated was not allocated
+fnfuzz_n(15437) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15442) malloc: *** error for object 0x33: pointer being reallocated was not allocated
+fnfuzz_n(15442) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15617) malloc: *** error for object 0x500507e0: pointer being reallocated was not allocated
+fnfuzz_n(15617) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15621) malloc: *** error for object 0x500507e0: pointer being reallocated was not allocated
+fnfuzz_n(15621) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15627) malloc: *** error for object 0x500507e0: pointer being reallocated was not allocated
+fnfuzz_n(15627) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15630) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(15630) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15634) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(15634) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15638) malloc: *** error for object 0x38: pointer being reallocated was not allocated
+fnfuzz_n(15638) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15642) malloc: *** error for object 0x50018bb0: pointer being reallocated was not allocated
+fnfuzz_n(15642) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15646) malloc: *** error for object 0x50018bb0: pointer being reallocated was not allocated
+fnfuzz_n(15646) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15650) malloc: *** error for object 0x50018bb0: pointer being reallocated was not allocated
+fnfuzz_n(15650) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15666) malloc: *** error for object 0x500476f0: pointer being reallocated was not allocated
+fnfuzz_n(15666) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15668) malloc: *** error for object 0x500476f0: pointer being reallocated was not allocated
+fnfuzz_n(15668) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15674) malloc: *** error for object 0x500476f0: pointer being reallocated was not allocated
+fnfuzz_n(15674) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15691) malloc: *** error for object 0x4: pointer being reallocated was not allocated
+fnfuzz_n(15691) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15695) malloc: *** error for object 0x4: pointer being reallocated was not allocated
+fnfuzz_n(15695) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15697) malloc: *** error for object 0x4: pointer being reallocated was not allocated
+fnfuzz_n(15697) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15703) malloc: *** error for object 0x50072f90: pointer being reallocated was not allocated
+fnfuzz_n(15703) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15707) malloc: *** error for object 0x50072f90: pointer being reallocated was not allocated
+fnfuzz_n(15707) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15709) malloc: *** error for object 0x50072f90: pointer being reallocated was not allocated
+fnfuzz_n(15709) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15714) malloc: *** error for object 0x50029894: pointer being reallocated was not allocated
+fnfuzz_n(15714) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15717) malloc: *** error for object 0x50029894: pointer being reallocated was not allocated
+fnfuzz_n(15717) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15721) malloc: *** error for object 0x50029894: pointer being reallocated was not allocated
+fnfuzz_n(15721) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15753) malloc: *** error for object 0x50069118: pointer being reallocated was not allocated
+fnfuzz_n(15753) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15757) malloc: *** error for object 0x50069118: pointer being reallocated was not allocated
+fnfuzz_n(15757) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15761) malloc: *** error for object 0x50069118: pointer being reallocated was not allocated
+fnfuzz_n(15761) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15904) malloc: *** error for object 0x50010d70: pointer being reallocated was not allocated
+fnfuzz_n(15904) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15908) malloc: *** error for object 0x50010d70: pointer being reallocated was not allocated
+fnfuzz_n(15908) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15911) malloc: *** error for object 0x50010d70: pointer being reallocated was not allocated
+fnfuzz_n(15911) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16040) malloc: *** error for object 0x50079c30: pointer being reallocated was not allocated
+fnfuzz_n(16040) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16044) malloc: *** error for object 0x50079c30: pointer being reallocated was not allocated
+fnfuzz_n(16044) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16049) malloc: *** error for object 0x50079c30: pointer being reallocated was not allocated
+fnfuzz_n(16049) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16197) malloc: *** error for object 0x5002fa78: pointer being reallocated was not allocated
+fnfuzz_n(16197) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16201) malloc: *** error for object 0x5002fa78: pointer being reallocated was not allocated
+fnfuzz_n(16201) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16205) malloc: *** error for object 0x5002fa78: pointer being reallocated was not allocated
+fnfuzz_n(16205) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16208) malloc: *** error for object 0x50036510: pointer being reallocated was not allocated
+fnfuzz_n(16208) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16212) malloc: *** error for object 0x50036510: pointer being reallocated was not allocated
+fnfuzz_n(16212) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16216) malloc: *** error for object 0x50036510: pointer being reallocated was not allocated
+fnfuzz_n(16216) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16220) malloc: *** error for object 0x5007dfc0: pointer being reallocated was not allocated
+fnfuzz_n(16220) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16223) malloc: *** error for object 0x5007dfc0: pointer being reallocated was not allocated
+fnfuzz_n(16223) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16228) malloc: *** error for object 0x5007dfc0: pointer being reallocated was not allocated
+fnfuzz_n(16228) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16232) malloc: *** error for object 0xc: pointer being reallocated was not allocated
+fnfuzz_n(16232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16236) malloc: *** error for object 0xc: pointer being reallocated was not allocated
+fnfuzz_n(16236) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16238) malloc: *** error for object 0xc: pointer being reallocated was not allocated
+fnfuzz_n(16238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16409) malloc: *** error for object 0x1d: pointer being reallocated was not allocated
+fnfuzz_n(16409) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16414) malloc: *** error for object 0x1d: pointer being reallocated was not allocated
+fnfuzz_n(16414) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16418) malloc: *** error for object 0x1d: pointer being reallocated was not allocated
+fnfuzz_n(16418) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16422) malloc: *** error for object 0x36: pointer being reallocated was not allocated
+fnfuzz_n(16422) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16426) malloc: *** error for object 0x36: pointer being reallocated was not allocated
+fnfuzz_n(16426) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16429) malloc: *** error for object 0x36: pointer being reallocated was not allocated
+fnfuzz_n(16429) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16433) malloc: *** error for object 0x50073860: pointer being reallocated was not allocated
+fnfuzz_n(16433) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16436) malloc: *** error for object 0x50073860: pointer being reallocated was not allocated
+fnfuzz_n(16436) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16439) malloc: *** error for object 0x50073860: pointer being reallocated was not allocated
+fnfuzz_n(16439) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16444) malloc: *** error for object 0x84008cad: pointer being reallocated was not allocated
+fnfuzz_n(16444) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16447) malloc: *** error for object 0x84008cad: pointer being reallocated was not allocated
+fnfuzz_n(16447) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(16451) malloc: *** error for object 0x84008cad: pointer being reallocated was not allocated
+fnfuzz_n(16451) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18906) malloc: *** error for object 0x11: pointer being reallocated was not allocated
+fnfuzz_n(18906) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18909) malloc: *** error for object 0x11: pointer being reallocated was not allocated
+fnfuzz_n(18909) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18914) malloc: *** error for object 0x11: pointer being reallocated was not allocated
+fnfuzz_n(18914) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18973) malloc: *** error for object 0x10: pointer being reallocated was not allocated
+fnfuzz_n(18973) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18977) malloc: *** error for object 0x10: pointer being reallocated was not allocated
+fnfuzz_n(18977) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18983) malloc: *** error for object 0x10: pointer being reallocated was not allocated
+fnfuzz_n(18983) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18989) malloc: *** error for object 0x5007ed78: pointer being reallocated was not allocated
+fnfuzz_n(18989) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18993) malloc: *** error for object 0x5007ed78: pointer being reallocated was not allocated
+fnfuzz_n(18993) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(18998) malloc: *** error for object 0x5007ed78: pointer being reallocated was not allocated
+fnfuzz_n(18998) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(19013) malloc: *** vm_allocate(size=3228749824) failed (error code=3)
+fnfuzz_n(19013) malloc: *** error: can't allocate region
+fnfuzz_n(19013) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(19017) malloc: *** vm_allocate(size=3228749824) failed (error code=3)
+fnfuzz_n(19017) malloc: *** error: can't allocate region
+fnfuzz_n(19017) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(19021) malloc: *** vm_allocate(size=3228749824) failed (error code=3)
+fnfuzz_n(19021) malloc: *** error: can't allocate region
+fnfuzz_n(19021) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(15549) malloc: ***  Deallocation of a pointer not malloced: 0x500067d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(15552) malloc: ***  Deallocation of a pointer not malloced: 0x500067d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(15556) malloc: ***  Deallocation of a pointer not malloced: 0x500067d0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17459) malloc: ***  Deallocation of a pointer not malloced: 0x50054410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17462) malloc: ***  Deallocation of a pointer not malloced: 0x50054410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17465) malloc: ***  Deallocation of a pointer not malloced: 0x50054410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17478) malloc: ***  Deallocation of a pointer not malloced: 0x5006d488; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17482) malloc: ***  Deallocation of a pointer not malloced: 0x5006d488; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17485) malloc: ***  Deallocation of a pointer not malloced: 0x5006d488; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17498) malloc: ***  Deallocation of a pointer not malloced: 0x50007b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17501) malloc: ***  Deallocation of a pointer not malloced: 0x50007b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17504) malloc: ***  Deallocation of a pointer not malloced: 0x50007b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17518) malloc: ***  Deallocation of a pointer not malloced: 0x5004aa84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17521) malloc: ***  Deallocation of a pointer not malloced: 0x5004aa84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17524) malloc: ***  Deallocation of a pointer not malloced: 0x5004aa84; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17656) malloc: ***  Deallocation of a pointer not malloced: 0x5001f0f0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17659) malloc: ***  Deallocation of a pointer not malloced: 0x5001f0f0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17662) malloc: ***  Deallocation of a pointer not malloced: 0x5001f0f0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17675) malloc: ***  Deallocation of a pointer not malloced: 0x5000351c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17679) malloc: ***  Deallocation of a pointer not malloced: 0x5000351c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17682) malloc: ***  Deallocation of a pointer not malloced: 0x5000351c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17685) malloc: ***  Deallocation of a pointer not malloced: 0x5005eab0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17689) malloc: ***  Deallocation of a pointer not malloced: 0x5005eab0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17694) malloc: ***  Deallocation of a pointer not malloced: 0x5005eab0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17697) malloc: ***  Deallocation of a pointer not malloced: 0x500201f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17701) malloc: ***  Deallocation of a pointer not malloced: 0x500201f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17704) malloc: ***  Deallocation of a pointer not malloced: 0x500201f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17794) malloc: ***  Deallocation of a pointer not malloced: 0x5004996c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17796) malloc: ***  Deallocation of a pointer not malloced: 0x5004996c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17799) malloc: ***  Deallocation of a pointer not malloced: 0x5004996c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17803) malloc: ***  Deallocation of a pointer not malloced: 0x5006af98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17805) malloc: ***  Deallocation of a pointer not malloced: 0x5006af98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17808) malloc: ***  Deallocation of a pointer not malloced: 0x5006af98; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17874) malloc: ***  Deallocation of a pointer not malloced: 0x500367d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17879) malloc: ***  Deallocation of a pointer not malloced: 0x500367d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17882) malloc: ***  Deallocation of a pointer not malloced: 0x500367d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17942) malloc: ***  Deallocation of a pointer not malloced: 0x5005f998; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17945) malloc: ***  Deallocation of a pointer not malloced: 0x5005f998; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(17948) malloc: ***  Deallocation of a pointer not malloced: 0x5005f998; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(24717) malloc: *** vm_allocate(size=2125004800) failed (error code=3)
+fnfuzz_n(24717) malloc: *** error: can't allocate region
+fnfuzz_n(24717) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(24758) malloc: *** vm_allocate(size=2125004800) failed (error code=3)
+fnfuzz_n(24758) malloc: *** error: can't allocate region
+fnfuzz_n(24758) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(24814) malloc: *** vm_allocate(size=2125004800) failed (error code=3)
+fnfuzz_n(24814) malloc: *** error: can't allocate region
+fnfuzz_n(24814) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25179) malloc: *** vm_allocate(size=1401737216) failed (error code=3)
+fnfuzz_n(25179) malloc: *** error: can't allocate region
+fnfuzz_n(25179) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25221) malloc: *** vm_allocate(size=1401737216) failed (error code=3)
+fnfuzz_n(25221) malloc: *** error: can't allocate region
+fnfuzz_n(25221) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25262) malloc: *** vm_allocate(size=1401737216) failed (error code=3)
+fnfuzz_n(25262) malloc: *** error: can't allocate region
+fnfuzz_n(25262) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25448) malloc: *** vm_allocate(size=1342316544) failed (error code=3)
+fnfuzz_n(25448) malloc: *** error: can't allocate region
+fnfuzz_n(25448) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25492) malloc: *** vm_allocate(size=1342316544) failed (error code=3)
+fnfuzz_n(25492) malloc: *** error: can't allocate region
+fnfuzz_n(25492) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(25537) malloc: *** vm_allocate(size=1342316544) failed (error code=3)
+fnfuzz_n(25537) malloc: *** error: can't allocate region
+fnfuzz_n(25537) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(28982) malloc: *** vm_allocate(size=2326769664) failed (error code=3)
+fnfuzz_n(28982) malloc: *** error: can't allocate region
+fnfuzz_n(28982) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(29010) malloc: *** vm_allocate(size=2326769664) failed (error code=3)
+fnfuzz_n(29010) malloc: *** error: can't allocate region
+fnfuzz_n(29010) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(29046) malloc: *** vm_allocate(size=2326769664) failed (error code=3)
+fnfuzz_n(29046) malloc: *** error: can't allocate region
+fnfuzz_n(29046) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_n(1981) malloc: ***  Deallocation of a pointer not malloced: 0x50053114; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(1985) malloc: ***  Deallocation of a pointer not malloced: 0x50053114; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(1987) malloc: ***  Deallocation of a pointer not malloced: 0x50053114; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(1993) malloc: ***  Deallocation of a pointer not malloced: 0x500531a0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(1996) malloc: ***  Deallocation of a pointer not malloced: 0x500531a0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(1999) malloc: ***  Deallocation of a pointer not malloced: 0x500531a0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2003) malloc: ***  Deallocation of a pointer not malloced: 0x5003ae9c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2008) malloc: ***  Deallocation of a pointer not malloced: 0x5003ae9c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2011) malloc: ***  Deallocation of a pointer not malloced: 0x5003ae9c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2014) malloc: ***  Deallocation of a pointer not malloced: 0x5005733c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2019) malloc: ***  Deallocation of a pointer not malloced: 0x5005733c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2023) malloc: ***  Deallocation of a pointer not malloced: 0x5005733c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2027) malloc: ***  Deallocation of a pointer not malloced: 0x5000ad64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2030) malloc: ***  Deallocation of a pointer not malloced: 0x5000ad64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2034) malloc: ***  Deallocation of a pointer not malloced: 0x5000ad64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2038) malloc: ***  Deallocation of a pointer not malloced: 0x500669d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2040) malloc: ***  Deallocation of a pointer not malloced: 0x500669d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2046) malloc: ***  Deallocation of a pointer not malloced: 0x500669d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2049) malloc: ***  Deallocation of a pointer not malloced: 0x50067b20; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2052) malloc: ***  Deallocation of a pointer not malloced: 0x50067b20; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2056) malloc: ***  Deallocation of a pointer not malloced: 0x50067b20; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2060) malloc: ***  Deallocation of a pointer not malloced: 0x50078be4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2065) malloc: ***  Deallocation of a pointer not malloced: 0x50078be4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2068) malloc: ***  Deallocation of a pointer not malloced: 0x50078be4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2072) malloc: ***  Deallocation of a pointer not malloced: 0x500528dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2077) malloc: ***  Deallocation of a pointer not malloced: 0x500528dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2080) malloc: ***  Deallocation of a pointer not malloced: 0x500528dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2086) malloc: ***  Deallocation of a pointer not malloced: 0x50001e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2089) malloc: ***  Deallocation of a pointer not malloced: 0x50001e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2093) malloc: ***  Deallocation of a pointer not malloced: 0x50001e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2097) malloc: ***  Deallocation of a pointer not malloced: 0x5002aa64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2100) malloc: ***  Deallocation of a pointer not malloced: 0x5002aa64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2103) malloc: ***  Deallocation of a pointer not malloced: 0x5002aa64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2106) malloc: ***  Deallocation of a pointer not malloced: 0x50072e54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2109) malloc: ***  Deallocation of a pointer not malloced: 0x50072e54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2112) malloc: ***  Deallocation of a pointer not malloced: 0x50072e54; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2115) malloc: ***  Deallocation of a pointer not malloced: 0x50048a7c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2115) malloc: ***  Deallocation of a pointer not malloced: 0x5006a38c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2119) malloc: ***  Deallocation of a pointer not malloced: 0x50048a7c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2119) malloc: ***  Deallocation of a pointer not malloced: 0x5006a38c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2123) malloc: ***  Deallocation of a pointer not malloced: 0x50048a7c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2123) malloc: ***  Deallocation of a pointer not malloced: 0x5006a38c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2431) malloc: ***  Deallocation of a pointer not malloced: 0x5007a7dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2434) malloc: ***  Deallocation of a pointer not malloced: 0x5007a7dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2439) malloc: ***  Deallocation of a pointer not malloced: 0x5007a7dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2442) malloc: ***  Deallocation of a pointer not malloced: 0x500283c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2487) malloc: ***  Deallocation of a pointer not malloced: 0x500283c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2530) malloc: ***  Deallocation of a pointer not malloced: 0x500283c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2574) malloc: ***  Deallocation of a pointer not malloced: 0x50053cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2619) malloc: ***  Deallocation of a pointer not malloced: 0x50053cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2720) malloc: ***  Deallocation of a pointer not malloced: 0x50053cf0; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2894) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2898) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(2903) malloc: ***  Deallocation of a pointer not malloced: 0x5002ca38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3075) malloc: ***  Deallocation of a pointer not malloced: 0x5004adf4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3075) malloc: ***  Deallocation of a pointer not malloced: 0x5006fb04; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3117) malloc: ***  Deallocation of a pointer not malloced: 0x5004adf4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3117) malloc: ***  Deallocation of a pointer not malloced: 0x5006fb04; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3159) malloc: ***  Deallocation of a pointer not malloced: 0x5004adf4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3159) malloc: ***  Deallocation of a pointer not malloced: 0x5006fb04; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3212) malloc: ***  Deallocation of a pointer not malloced: 0x50009590; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3215) malloc: ***  Deallocation of a pointer not malloced: 0x50009590; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3219) malloc: ***  Deallocation of a pointer not malloced: 0x50009590; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3235) malloc: ***  Deallocation of a pointer not malloced: 0x50026e5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3238) malloc: ***  Deallocation of a pointer not malloced: 0x50026e5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3241) malloc: ***  Deallocation of a pointer not malloced: 0x50026e5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3316) malloc: ***  Deallocation of a pointer not malloced: 0x5005239c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3319) malloc: ***  Deallocation of a pointer not malloced: 0x5005239c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3325) malloc: ***  Deallocation of a pointer not malloced: 0x5005239c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3341) malloc: ***  Deallocation of a pointer not malloced: 0x50066b48; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3343) malloc: ***  Deallocation of a pointer not malloced: 0x50066b48; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3347) malloc: ***  Deallocation of a pointer not malloced: 0x50066b48; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3374) malloc: ***  Deallocation of a pointer not malloced: 0x50005e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3374) malloc: ***  Deallocation of a pointer not malloced: 0x500501dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3378) malloc: ***  Deallocation of a pointer not malloced: 0x50005e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3378) malloc: ***  Deallocation of a pointer not malloced: 0x500501dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3382) malloc: ***  Deallocation of a pointer not malloced: 0x50005e00; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3382) malloc: ***  Deallocation of a pointer not malloced: 0x500501dc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3386) malloc: ***  Deallocation of a pointer not malloced: 0x5002d260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3390) malloc: ***  Deallocation of a pointer not malloced: 0x5002d260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3393) malloc: ***  Deallocation of a pointer not malloced: 0x5002d260; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3396) malloc: ***  Deallocation of a pointer not malloced: 0x50072a38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3396) malloc: ***  Deallocation of a pointer not malloced: 0x500677d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3400) malloc: ***  Deallocation of a pointer not malloced: 0x50072a38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3400) malloc: ***  Deallocation of a pointer not malloced: 0x500677d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3405) malloc: ***  Deallocation of a pointer not malloced: 0x50072a38; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3405) malloc: ***  Deallocation of a pointer not malloced: 0x500677d4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3419) malloc: ***  Deallocation of a pointer not malloced: 0x500763a8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3423) malloc: ***  Deallocation of a pointer not malloced: 0x500763a8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3426) malloc: ***  Deallocation of a pointer not malloced: 0x500763a8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3455) malloc: ***  Deallocation of a pointer not malloced: 0x50047b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3459) malloc: ***  Deallocation of a pointer not malloced: 0x50047b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3463) malloc: ***  Deallocation of a pointer not malloced: 0x50047b60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3498) malloc: ***  Deallocation of a pointer not malloced: 0x50015f3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3505) malloc: ***  Deallocation of a pointer not malloced: 0x50015f3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3513) malloc: ***  Deallocation of a pointer not malloced: 0x50015f3c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3572) malloc: ***  Deallocation of a pointer not malloced: 0x50075b5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3572) malloc: ***  Deallocation of a pointer not malloced: 0x5002ee60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3579) malloc: ***  Deallocation of a pointer not malloced: 0x50075b5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3579) malloc: ***  Deallocation of a pointer not malloced: 0x5002ee60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3587) malloc: ***  Deallocation of a pointer not malloced: 0x50075b5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3587) malloc: ***  Deallocation of a pointer not malloced: 0x5002ee60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3656) malloc: ***  Deallocation of a pointer not malloced: 0x5006cde4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3660) malloc: ***  Deallocation of a pointer not malloced: 0x5006cde4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3664) malloc: ***  Deallocation of a pointer not malloced: 0x5006cde4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3668) malloc: ***  Deallocation of a pointer not malloced: 0x50022350; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3671) malloc: ***  Deallocation of a pointer not malloced: 0x50022350; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3675) malloc: ***  Deallocation of a pointer not malloced: 0x50022350; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3680) malloc: ***  Deallocation of a pointer not malloced: 0x500400c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3680) malloc: ***  Deallocation of a pointer not malloced: 0x5006a378; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3683) malloc: ***  Deallocation of a pointer not malloced: 0x500400c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3683) malloc: ***  Deallocation of a pointer not malloced: 0x5006a378; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3688) malloc: ***  Deallocation of a pointer not malloced: 0x500400c8; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3688) malloc: ***  Deallocation of a pointer not malloced: 0x5006a378; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3739) malloc: ***  Deallocation of a pointer not malloced: 0x50072ca4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3742) malloc: ***  Deallocation of a pointer not malloced: 0x50072ca4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3746) malloc: ***  Deallocation of a pointer not malloced: 0x50072ca4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3820) malloc: ***  Deallocation of a pointer not malloced: 0x5002d250; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3824) malloc: ***  Deallocation of a pointer not malloced: 0x5002d250; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3828) malloc: ***  Deallocation of a pointer not malloced: 0x5002d250; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3878) malloc: ***  Deallocation of a pointer not malloced: 0x5004a2cc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3883) malloc: ***  Deallocation of a pointer not malloced: 0x5004a2cc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3887) malloc: ***  Deallocation of a pointer not malloced: 0x5004a2cc; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3901) malloc: ***  Deallocation of a pointer not malloced: 0x5003de14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3905) malloc: ***  Deallocation of a pointer not malloced: 0x5003de14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3909) malloc: ***  Deallocation of a pointer not malloced: 0x5003de14; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3937) malloc: ***  Deallocation of a pointer not malloced: 0x50041ed4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3942) malloc: ***  Deallocation of a pointer not malloced: 0x50041ed4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3945) malloc: ***  Deallocation of a pointer not malloced: 0x50041ed4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3989) malloc: ***  Deallocation of a pointer not malloced: 0x50045504; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3992) malloc: ***  Deallocation of a pointer not malloced: 0x50045504; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(3997) malloc: ***  Deallocation of a pointer not malloced: 0x50045504; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4001) malloc: ***  Deallocation of a pointer not malloced: 0x50056b74; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4001) malloc: ***  Deallocation of a pointer not malloced: 0x50029d5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4004) malloc: ***  Deallocation of a pointer not malloced: 0x50056b74; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4004) malloc: ***  Deallocation of a pointer not malloced: 0x50029d5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4006) malloc: ***  Deallocation of a pointer not malloced: 0x50056b74; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4006) malloc: ***  Deallocation of a pointer not malloced: 0x50029d5c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4011) malloc: ***  Deallocation of a pointer not malloced: 0x50037e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4015) malloc: ***  Deallocation of a pointer not malloced: 0x50037e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4018) malloc: ***  Deallocation of a pointer not malloced: 0x50037e50; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4068) malloc: ***  Deallocation of a pointer not malloced: 0x50007d08; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4072) malloc: ***  Deallocation of a pointer not malloced: 0x50007d08; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4077) malloc: ***  Deallocation of a pointer not malloced: 0x50007d08; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4107) malloc: ***  Deallocation of a pointer not malloced: 0x5002c410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4111) malloc: ***  Deallocation of a pointer not malloced: 0x5002c410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4115) malloc: ***  Deallocation of a pointer not malloced: 0x5002c410; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4144) malloc: ***  Deallocation of a pointer not malloced: 0x50003728; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4148) malloc: ***  Deallocation of a pointer not malloced: 0x50003728; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4151) malloc: ***  Deallocation of a pointer not malloced: 0x50003728; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4155) malloc: ***  Deallocation of a pointer not malloced: 0x500547f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4155) malloc: ***  Deallocation of a pointer not malloced: 0x5001ad10; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4159) malloc: ***  Deallocation of a pointer not malloced: 0x500547f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4159) malloc: ***  Deallocation of a pointer not malloced: 0x5001ad10; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4162) malloc: ***  Deallocation of a pointer not malloced: 0x500547f4; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4162) malloc: ***  Deallocation of a pointer not malloced: 0x5001ad10; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4214) malloc: ***  Deallocation of a pointer not malloced: 0x50029094; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4218) malloc: ***  Deallocation of a pointer not malloced: 0x50029094; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4221) malloc: ***  Deallocation of a pointer not malloced: 0x50029094; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4237) malloc: ***  Deallocation of a pointer not malloced: 0x50055a60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4240) malloc: ***  Deallocation of a pointer not malloced: 0x50055a60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4244) malloc: ***  Deallocation of a pointer not malloced: 0x50055a60; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4315) malloc: ***  Deallocation of a pointer not malloced: 0x5003670c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4319) malloc: ***  Deallocation of a pointer not malloced: 0x5003670c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+fnfuzz_n(4323) malloc: ***  Deallocation of a pointer not malloced: 0x5003670c; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
+lazystock2: 5671 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 473 functions, 5676 trials (each: stock twice + rebuilt); 1 differ, 154 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
