@@ -1,0 +1,2 @@
+noise generator: 3349 result lines: 3349 identical, 0 within 1e-4 (fused multiply-add rounding: max 0 ulp, max relative 0), 0 out of tolerance, 0 state/table differences
+RESULT: PASS

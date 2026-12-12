@@ -1,0 +1,31 @@
+20:35:02 start covlv
+20:36:34 covlv done
+20:36:34 start prog
+20:36:54 prog done
+20:36:54 start direct
+20:36:54 direct rc=0
+20:36:56 COV_K_DONE
+L3 head_vs_cov newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+L3 head_vs_cov 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+L3 head_vs_cov 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+L2 head_vs_cov newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+L2 head_vs_cov 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+L2 head_vs_cov 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+DONE
+L3 stock_head: GLSL-PROG: 30 sets, 26 identical, 4 different, 0 crashed
+L3 stock_rev: GLSL-PROG: 30 sets, 29 identical, 1 different, 0 crashed
+L3 head_cov: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L3 stock_stock: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L2 stock_head: GLSL-PROG: 30 sets, 25 identical, 5 different, 0 crashed
+L2 stock_rev: GLSL-PROG: 30 sets, 29 identical, 1 different, 0 crashed
+L2 head_cov: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L2 stock_stock: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L1 stock_head: GLSL-PROG: 30 sets, 24 identical, 6 different, 0 crashed
+L1 stock_rev: GLSL-PROG: 30 sets, 29 identical, 1 different, 0 crashed
+L1 head_cov: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L1 stock_stock: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L0 stock_head: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L0 stock_rev: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L0 head_cov: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+L0 stock_stock: GLSL-PROG: 30 sets, 30 identical, 0 different, 0 crashed
+DONE

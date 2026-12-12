@@ -1,0 +1,42 @@
+19:17:59 glsl stock_head newsh: GLSL: 79 shaders, 75 identical, 4 different, 0 crashed
+19:18:03 glsl stock_rev newsh: GLSL: 79 shaders, 77 identical, 2 different, 0 crashed
+19:18:07 glsl head_cov newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+19:18:14 glsl stock_head 141: GLSL: 141 shaders, 136 identical, 5 different, 0 crashed
+19:18:20 glsl stock_rev 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+19:18:28 glsl head_cov 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+19:18:56 glsl stock_head 403: GLSL: 403 shaders, 216 identical, 187 different, 0 crashed
+19:19:22 glsl stock_rev 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+19:20:01 glsl head_cov 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+19:20:04 glsl ctl stock/stock newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+19:20:04 start glprog_test
+19:20:05 glprog_test rc=0
+19:20:05 start interp_emulator
+19:20:05 interp_emulator rc=0
+19:20:05 start interp_noise
+19:20:05 interp_noise rc=0
+19:20:05 GLSL_STAGE_DONE
+19:20:43 start head_rz
+19:29:49 head_rz rc=0 RESULT: PASS
+19:29:49 start head_plain
+19:38:41 head_plain rc=0 RESULT: PASS
+19:38:41 start head_ctx
+19:43:39 head_ctx rc=0 RESULT: FAIL
+19:43:39 start head_imp
+19:48:49 head_imp rc=0 RESULT: FAIL
+19:48:49 start self_rz
+19:53:18 self_rz rc=0 RESULT: PASS
+19:53:18 start self_plain
+19:57:34 self_plain rc=0 RESULT: PASS
+19:57:34 start self_ctx
+20:00:16 self_ctx rc=0 RESULT: PASS
+20:00:16 start self_imp
+20:03:06 self_imp rc=0 RESULT: PASS
+20:03:06 start bad_rz
+20:12:22 bad_rz rc=0 RESULT: FAIL
+20:12:22 start bad_plain
+20:21:26 bad_plain rc=0 RESULT: PASS
+20:21:26 start bad_ctx
+20:26:32 bad_ctx rc=0 RESULT: FAIL
+20:26:32 start bad_imp
+20:31:47 bad_imp rc=0 RESULT: FAIL
+20:31:47 FNFUZZ_DONE

@@ -1,0 +1,4 @@
+DIFF qual_invariant.vert
+DIFF ty_array_unsized.vert
+GLSL: 79 shaders, 77 identical, 2 different, 0 crashed
+RESULT: FAIL

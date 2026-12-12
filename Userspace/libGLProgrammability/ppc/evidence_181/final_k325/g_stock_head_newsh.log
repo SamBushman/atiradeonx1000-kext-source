@@ -1,0 +1,6 @@
+DIFF fn_params.vert
+DIFF fn_recursion_mutual.vert
+DIFF qual_invariant.vert
+DIFF ty_array_unsized.vert
+GLSL: 79 shaders, 75 identical, 4 different, 0 crashed
+RESULT: FAIL

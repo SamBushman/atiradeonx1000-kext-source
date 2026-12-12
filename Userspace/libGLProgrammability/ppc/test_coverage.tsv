@@ -285,7 +285,7 @@
 0x97b9a04c	ParseBranch__errorReportTail	248	yes	
 0x97b9a170	TIntermediate__parseConstTree	428	yes	
 0x97b9a31c	TParseContext__parseVectorFields	612	yes	
-0x97b9a5e8	TParseContext__parseMatrixFields	464	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97b9a5e8	TParseContext__parseMatrixFields	464	yes	
 0x97b9a7b8	TParseContext__recover	12	yes	
 0x97b9a7c4	TParseContext__error	104	yes	
 0x97b9a844	TParseContext__error__tail	324	yes	
@@ -335,9 +335,9 @@
 0x97ba011c	TAllocation__checkGuardBlock	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97ba0120	TPoolAllocator__push	136	yes	
 0x97ba01a8	TPoolAllocator__pop	160	yes	
-0x97ba0248	TPoolAllocator__popAll	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97ba0248	TPoolAllocator__popAll	76	yes	
 0x97ba0294	TPoolAllocator__allocate	328	yes	
-0x97ba03dc	TAllocation__checkAllocList	156	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97ba03dc	TAllocation__checkAllocList	156	yes	
 0x97ba0478	QualifierWritten	156	no	indirect call (driver context / vtable / callback)
 0x97ba0514	AliveSymbol	76	no	indirect call (driver context / vtable / callback)
 0x97ba0560	AliveSelection	16	no	tiny (16 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -400,31 +400,31 @@
 0x97ba2f04	__ZN7TSymbolC1ERKS_	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97ba2f08	__ZN7TSymbolC4ERKS_	164	yes	
 0x97ba2fac	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97ba2fb0	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
+0x97ba2fb0	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	yes	
 0x97ba2fb4	__ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	432	yes	
-0x97ba3164	TVariable__clone	76	no	calls an import (Z22GetGlobalPoolAllocatorv); calls an import (ZN14TPoolAllocator8allocateEm)
+0x97ba3164	TVariable__clone	76	yes	
 0x97ba31b0	__ZN9TFunctionC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97ba31b4	__ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
+0x97ba31b4	__ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	4	yes	
 0x97ba31b8	__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	492	yes	
-0x97ba33a4	TFunction__clone	76	no	calls an import (Z22GetGlobalPoolAllocatorv); calls an import (ZN14TPoolAllocator8allocateEm)
-0x97ba33f0	TSymbolTableLevel__clone	352	no	atomic / cache / barrier instruction; calls an import (Z22GetGlobalPoolAllocatorv); calls an import (ZN14TPoolAllocator8allocateEm)
-0x97ba3550	TSymbolTable__copyTable	492	no	atomic / cache / barrier instruction; calls an import (ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvm); calls an import (ZNSt24__default_alloc_templateILb1ELi0EE9_S_refillEm)
+0x97ba33a4	TFunction__clone	76	yes	
+0x97ba33f0	TSymbolTableLevel__clone	352	yes	
+0x97ba3550	TSymbolTable__copyTable	492	yes	
 0x97ba373c	yyparse	34436	yes	
 0x97bac120	yylex	4128	yes	
 0x97bad390	yy_get_next_buffer	656	yes	
 0x97bad620	yy_get_previous_state	280	yes	
 0x97bad738	yy_try_NUL_trans	184	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bad7f0	yyinput	272	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bad7f0	yyinput	272	yes	
 0x97bad900	yyrestart	104	yes	
-0x97bad968	yy_switch_to_buffer	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bad968	yy_switch_to_buffer	148	yes	
 0x97bad9fc	yy_load_buffer_state	88	yes	
 0x97bada54	yy_create_buffer	140	yes	
 0x97badae0	yy_delete_buffer	124	yes	
 0x97badb5c	yy_init_buffer	68	yes	
 0x97badba0	yy_flush_buffer	88	yes	
-0x97badbf8	yy_scan_buffer	192	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97badcb8	yy_scan_string	44	no	tiny (44 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97badce4	yy_scan_bytes	176	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97badbf8	yy_scan_buffer	192	yes	
+0x97badcb8	yy_scan_string	44	yes	
+0x97badce4	yy_scan_bytes	176	yes	
 0x97badd94	yy_fatal_error	60	no	calls an import (exit); calls an import (fprintf)
 0x97baddd0	yy_flex_alloc	4	yes	
 0x97baddd4	yy_flex_realloc	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -433,7 +433,7 @@
 0x97badfa0	yyerror	184	yes	
 0x97bae058	PaReservedWord	108	yes	
 0x97bae0c4	PaIdentOrType	228	yes	
-0x97bae1a8	PaParseComment	228	no	calls an import (ZN13TParseContext5errorEiPKcS1_S1_z); calls an import (ZN13TParseContext7recoverEv)
+0x97bae1a8	PaParseComment	228	yes	
 0x97bae28c	_CPPDebugLogMsg	92	yes	
 0x97bae2e8	_CPPWarningToInfoLog	316	yes	
 0x97bae468	_CPPShInfoLogMsg	100	yes	
@@ -451,13 +451,13 @@
 0x97baeb80	_GetBehavior	484	yes	
 0x97baed64	_updateExtensionBehavior	1252	yes	
 0x97baf364	setInitialState	32	yes	
-0x97baf384	scpy	52	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97baf3b8	handleDigit	112	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97baf428	ncpy	88	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97baf480	PrintAttribute	456	no	calls an import (malloc)
-0x97baf68c	PrintParam	1228	no	calls an import (malloc)
-0x97bafbf4	PrintOutput	420	no	calls an import (malloc)
-0x97bafdc4	PrintTemp	76	no	calls an import (malloc)
+0x97baf384	scpy	52	yes	
+0x97baf3b8	handleDigit	112	yes	
+0x97baf428	ncpy	88	yes	
+0x97baf480	PrintAttribute	456	yes	
+0x97baf68c	PrintParam	1228	yes	
+0x97bafbf4	PrintOutput	420	yes	
+0x97bafdc4	PrintTemp	76	yes	
 0x97bafe10	Binding__ClearName	72	yes	
 0x97bafe58	__ZN7BindingC2Ev	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bafe5c	__ZN7BindingC1Ev	4	yes	
@@ -468,7 +468,7 @@
 0x97bafec0	__ZN7BindingC2ERKS_	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bafec4	__ZN7BindingC1ERKS_	4	yes	
 0x97bafec8	__ZN7BindingC4ERKS_	224	yes	
-0x97baffa8	Binding__operator_	232	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97baffa8	Binding__operator_	232	yes	
 0x97bb0090	__ZeqRK7BindingS1_	88	yes	
 0x97bb00e8	Binding__CatName	208	yes	
 0x97bb01b8	Binding__SetName	164	yes	
@@ -512,10 +512,10 @@
 0x97bb0ecc	BindingTable__NextAttribBinding	24	yes	
 0x97bb0ee4	BindingTable__FindAttribBinding	116	yes	
 0x97bb0f58	BindingTable__FindAttribBindingLocationByName	228	yes	
-0x97bb103c	BindingTable__GetAttribBindingNameByLocation	92	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bb103c	BindingTable__GetAttribBindingNameByLocation	92	yes	
 0x97bb1098	BindingTable__GetAttribBindingByIndex	88	yes	
 0x97bb10f0	BindingTable__InsertSingleUniform	452	yes	
-0x97bb12b4	BindingTable__AddSingleUniformReference	184	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bb12b4	BindingTable__AddSingleUniformReference	184	yes	
 0x97bb136c	BindingTable__InsertUniformArray	944	yes	
 0x97bb171c	BindingTable__NextUniformBinding	24	yes	
 0x97bb1734	BindingTable__FindUniformBinding	116	yes	
@@ -537,16 +537,16 @@
 0x97bb1a74	BindingTable__GetString	1028	yes	
 0x97bb1e78	ConstructLinker	64	yes	
 0x97bb1eb8	DeleteLinker	24	yes	
-0x97bb1ed0	UpdateOperations	504	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bb20c8	TGenericLinker__FindChunkDelta	156	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bb21dc	TGenericLinker__MergeCompilers	3076	no	calls an import (PPStreamAddConstant); calls an import (PPStreamChunkCreateFromChunk); calls an import (PPStreamChunkListAddChunk)
+0x97bb1ed0	UpdateOperations	504	yes	
+0x97bb20c8	TGenericLinker__FindChunkDelta	156	yes	
+0x97bb21dc	TGenericLinker__MergeCompilers	3076	yes	
 0x97bb2ff0	TGenericLinker__CreateFromStreamWithSymbolTableUpdate	844	yes	
-0x97bb33bc	TGenericLinker__RemoveUnreachableFunctions	840	no	calls an import (PPStreamChunkListRemoveChunk); calls an import (PPStreamRemoveLabelsAtOperationIndex); calls an import (ZN13FunctionTable10getFirstOpEi)
+0x97bb33bc	TGenericLinker__RemoveUnreachableFunctions	840	yes	
 0x97bb37fc	TGenericLinker__RenumberLabels	40	no	tiny (40 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97bb3824	TGenericLinker__RemoveUnusedRegisters	820	no	calls an import (PPStreamChunkListRemoveChunk); calls an import (Z15GetVec4sForTypet); calls an import (ZN11ParseSymbolD1Ev)
+0x97bb3824	TGenericLinker__RemoveUnusedRegisters	820	yes	
 0x97bb3b58	TGenericLinker__RemoveExtraVertexOutputs	320	yes	
 0x97bb3d14	TGenericLinker__FixOutputReads	1160	yes	
-0x97bb419c	TGenericLinker__OptimizeFunctionIO	1248	no	calls an import (PPStreamRemoveOperation); calls an import (Z15GetVec4sForTypet); calls an import (ZN13FunctionTable10getFirstOpEi)
+0x97bb419c	TGenericLinker__OptimizeFunctionIO	1248	yes	
 0x97bb46f8	TGenericLinker__GetRemapTableString	412	yes	
 0x97bb4894	TGenericLinker__GetBindingTableString	384	yes	
 0x97bb4a14	TGenericLinker__GetFullTableString	152	yes	
@@ -585,7 +585,7 @@
 0x97bb935c	TGenericLinker__getShaderToProgramString	768	yes	
 0x97bb965c	TGenericLinker__getTableString	68	yes	
 0x97bb96a0	GetGLStringForType	168	yes	
-0x97bb9748	GetShaderStringForType	168	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bb9748	GetShaderStringForType	168	yes	
 0x97bb97f0	GetVec4sForType	136	yes	
 0x97bb9878	GetPPStreamTypeForGLType	164	yes	
 0x97bb991c	GetScalerWidthForType	260	yes	
@@ -628,13 +628,13 @@
 0x97bbaac0	ParseSymbol__RemoveNameBackToChar	132	yes	
 0x97bbab44	ParseSymbol__ChangeArrayNameForArrayIndex	424	no	calls an import (free); calls an import (malloc); calls an import (sprintf)
 0x97bbacec	ParseSymbol__RemoveArrayIndex	36	yes	
-0x97bbad10	ParseSymbol__TrimNameToBase	156	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbad10	ParseSymbol__TrimNameToBase	156	yes	
 0x97bbadac	ParseSymbol__AddDirectIndex	196	yes	
-0x97bbae70	ParseSymbol__PopDirectIndex	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbae70	ParseSymbol__PopDirectIndex	64	yes	
 0x97bbaeb0	ParseSymbol__RemoveDirectIndex	16	no	tiny (16 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bbaec0	ParseSymbol__GetDirectIndex	16	yes	
-0x97bbaed0	ParseSymbol__GetString	724	no	calls an import (Z10PrintParam14_PPStreamToken); calls an import (Z11PrintOutput14_PPStreamToken); calls an import (Z14PrintAttribute14_PPStreamToken)
-0x97bbb1a4	ParseOperand__ClearDirectIndex	68	no	calls an import (free)
+0x97bbaed0	ParseSymbol__GetString	724	yes	
+0x97bbb1a4	ParseOperand__ClearDirectIndex	68	yes	
 0x97bbb1e8	__ZN12ParseOperandC2Ev	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bbb1ec	__ZN12ParseOperandC1Ev	4	yes	
 0x97bbb1f0	__ZN12ParseOperandC4Ev	56	yes	
@@ -644,11 +644,11 @@
 0x97bbb318	__ZN12ParseOperandD2Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bbb320	__ZN12ParseOperandD1Ev	8	yes	
 0x97bbb328	__ZN12ParseOperandD4Ev	232	yes	
-0x97bbb410	ParseOperand__operator_	220	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbb410	ParseOperand__operator_	220	yes	
 0x97bbb4ec	__ZeqRK12ParseOperandS1_	328	yes	
-0x97bbb634	ParseOperand__Clear	88	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbb634	ParseOperand__Clear	88	yes	
 0x97bbb68c	ParseOperand__AddDirectIndex	196	yes	
-0x97bbb750	ParseOperand__PopDirectIndex	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbb750	ParseOperand__PopDirectIndex	64	yes	
 0x97bbb790	ParseOperand__RemoveDirectIndex	16	yes	
 0x97bbb7a0	ParseOperand__GetDirectIndex	16	yes	
 0x97bbb7b0	ParseOperand__GetAsDestVar	716	yes	
@@ -673,7 +673,7 @@
 0x97bbc50c	ParseSymbolTable__InsertSingleSymbol	1504	yes	
 0x97bbcaec	ParseSymbolTable__FinishArrayAddition	216	yes	
 0x97bbcbc4	ParseSymbolTable__AddTempFromOutput	324	no	calls an import (PPStreamChunkCreateFromChunk); calls an import (PPStreamChunkCreateWithType); calls an import (PPStreamChunkListAddChunk)
-0x97bbcd08	ParseSymbolTable__AddFromExternalSymbol	1028	no	calls an import (PPStreamAddParamBindingArray); calls an import (PPStreamAddTempUsageArray); calls an import (PPStreamChunkCreateFromChunk)
+0x97bbcd08	ParseSymbolTable__AddFromExternalSymbol	1028	yes	
 0x97bbd10c	ParseSymbolTable__InsertSymbol	952	yes	
 0x97bbd4c4	ParseSymbolTable__FindFirstElement	624	yes	
 0x97bbd734	ParseSymbolTable__FindSymbol	120	yes	
@@ -682,14 +682,14 @@
 0x97bbd7d8	ParseSymbolTable__FirstSymbolInHash	32	no	tiny (32 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bbd7f8	ParseSymbolTable__FindGlobalSymbolByName	244	yes	
 0x97bbd8ec	ParseSymbolTable__FindSymbolByName	232	yes	
-0x97bbd9d4	ParseSymbolTable__FindNextParamSymbolByName	192	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bbda94	ParseSymbolTable__RemoveSymbol	600	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bbdcec	ParseSymbolTable__RemoveEndSymbol	704	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bbd9d4	ParseSymbolTable__FindNextParamSymbolByName	192	yes	
+0x97bbda94	ParseSymbolTable__RemoveSymbol	600	yes	
+0x97bbdcec	ParseSymbolTable__RemoveEndSymbol	704	yes	
 0x97bbdfac	ParseSymbolTable__CopySymbolTable	228	yes	
 0x97bbe090	ParseSymbolTable__ChangeChunk	128	yes	
 0x97bbe110	ParseSymbolTable__ClearCompilerTempData	40	yes	
 0x97bbe138	ParseSymbolTable__Dump	84	no	calls an import (fflush)
-0x97bbe18c	ParseSymbolTable__GetString	992	no	calls an import (free); calls an import (malloc); calls an import (sprintf)
+0x97bbe18c	ParseSymbolTable__GetString	992	yes	
 0x97bbe56c	TIntermSymbol__compileNode	304	yes	
 0x97bbe69c	TIntermConstantUnion__compileNode	340	yes	
 0x97bbe7f0	TIntermBinary__compileNode	3444	yes	
@@ -713,9 +713,9 @@
 0x97bc371c	__ZN22ConstantAllocationListD1Ev	8	yes	
 0x97bc3724	__ZN22ConstantAllocationListD4Ev	16	yes	
 0x97bc3734	ConstantAllocationList__clear	68	yes	
-0x97bc3778	ConstantAllocationList__addConstant	320	no	calls an import (free); calls an import (malloc)
-0x97bc38b8	ConstantAllocationList__updateConstant	128	no	no static blocker: a test could reach it (needs arguments / state no test builds)
-0x97bc3938	ConstantAllocationList__getConstantUsage	132	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bc3778	ConstantAllocationList__addConstant	320	yes	
+0x97bc38b8	ConstantAllocationList__updateConstant	128	yes	
+0x97bc3938	ConstantAllocationList__getConstantUsage	132	yes	
 0x97bc39bc	newQueue	20	yes	
 0x97bc39d0	size	8	yes	
 0x97bc39d8	store	108	no	calls an import (malloc)
@@ -772,8 +772,8 @@
 0x97bc89fc	TPPStreamCompiler__generateAddressLoad	256	yes	
 0x97bc8afc	TPPStreamCompiler__getOperandAsDestVar	76	yes	
 0x97bc8b48	TPPStreamCompiler__getOperandAsSourceVar	420	yes	
-0x97bc8cec	TPPStreamCompiler__removeOrphanedCompilerTemp	544	no	calls an import (PPStreamChunkListRemoveChunk); calls an import (ZN11ParseSymbolD1Ev); calls an import (ZN16ParseSymbolTable15RemoveEndSymbolEP11ParseSymbol)
-0x97bc8f0c	TPPStreamCompiler__copyPropagateCompilerTemp	1476	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bc8cec	TPPStreamCompiler__removeOrphanedCompilerTemp	544	yes	
+0x97bc8f0c	TPPStreamCompiler__copyPropagateCompilerTemp	1476	yes	
 0x97bc94d0	TPPStreamCompiler__parseIntermediateTree	480	yes	
 0x97bc96b0	__ZN17TPPStreamCompilerC2E11EShLanguagei	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bc96b4	__ZN17TPPStreamCompilerC1E11EShLanguagei	4	yes	
@@ -784,7 +784,7 @@
 0x97bc97ec	__ZN17TPPStreamCompilerD4Ev	536	yes	
 0x97bc9a04	TPPStreamCompiler__error	304	no	calls an import (ZN13TInfoSinkBase6appendEPKc); calls an import (free); calls an import (malloc)
 0x97bc9b34	TPPStreamCompiler__warning	296	no	calls an import (ZN13TInfoSinkBase6appendEPKc); calls an import (free); calls an import (malloc)
-0x97bc9c5c	TPPStreamCompiler__getSymbolTableString	196	no	calls an import (ZN16ParseSymbolTable9GetStringEi); calls an import (free); calls an import (malloc)
+0x97bc9c5c	TPPStreamCompiler__getSymbolTableString	196	yes	
 0x97bc9d20	TPPStreamCompiler__dumpSymbolTableInfo	220	no	calls an import (ZN13TInfoSinkBase6appendEPKc); calls an import (ZN16ParseSymbolTable9GetStringEi)
 0x97bc9dfc	TPPStreamCompiler__reportStats	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97bc9e00	TPPStreamCompiler__reset	324	yes	
@@ -792,7 +792,7 @@
 0x97bca090	TPPStreamCompiler__getStatsString	108	no	calls an import (malloc)
 0x97bca0fc	TPPStreamCompiler__getPPStreamString	144	no	calls an import (glpPPDisassemble); calls an import (malloc)
 0x97bca18c	TPPStreamCompiler__getShaderToProgramString	148	yes	
-0x97bca220	TPPStreamCompiler__getTableString	72	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bca220	TPPStreamCompiler__getTableString	72	yes	
 0x97bca268	ConstructCompiler	72	yes	
 0x97bca2b0	DeleteCompiler	24	yes	
 0x97bca2c8	GetBuiltInInitialSwizzle	748	yes	
@@ -806,13 +806,13 @@
 0x97bcc964	__ZN13FunctionTableD4Ev	4	yes	
 0x97bcc968	FunctionTable__clear	120	yes	
 0x97bcc9e0	FunctionTable__addFunction	284	yes	
-0x97bccafc	FunctionTable__removeFunction	168	no	calls an import (free)
+0x97bccafc	FunctionTable__removeFunction	168	yes	
 0x97bccba4	FunctionTable__setReturnVal	20	yes	
 0x97bccbb8	FunctionTable__setEmpty	20	yes	
 0x97bccbcc	FunctionTable__setNumParams	20	yes	
 0x97bccbe0	FunctionTable__setFirstOp	20	yes	
 0x97bccbf4	FunctionTable__setLastOp	20	yes	
-0x97bccc08	FunctionTable__updateForRemovingChunk	168	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97bccc08	FunctionTable__updateForRemovingChunk	168	yes	
 0x97bcccb0	FunctionTable__findFunction	132	yes	
 0x97bccd34	FunctionTable__getFunctionName	16	yes	
 0x97bccd44	FunctionTable__getReturnVal	20	yes	
@@ -1186,8 +1186,8 @@
 0x97c12d90	std____throw_logic_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
 0x97c12e18	std____throw_domain_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
 0x97c12ea0	std____throw_invalid_argument	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
-0x97c12f28	std____throw_length_error	132	yes	
-0x97c12fb0	std____throw_out_of_range	132	yes	
+0x97c12f28	std____throw_length_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
+0x97c12fb0	std____throw_out_of_range	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
 0x97c13038	std____throw_runtime_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
 0x97c130c0	std____throw_range_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
 0x97c13148	std____throw_overflow_error	132	no	atomic / cache / barrier instruction; calls an import (ZNSs4_Rep10_M_destroyERKSaIcE); calls an import (ZNSsC1EPKcRKSaIcE)
@@ -1212,7 +1212,7 @@
 0x97c13450	__ZNSs4_Rep10_M_refdataEv	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c13458	__ZNSs4_Rep10_M_disposeERKSaIcE	32	no	atomic / cache / barrier instruction
 0x97c13478	__ZNSs4_Rep15_M_set_sharableEv	12	no	tiny (12 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c13484	__ZNSs9_M_mutateEmmm	340	yes	
+0x97c13484	__ZNSs9_M_mutateEmmm	340	no	atomic / cache / barrier instruction
 0x97c135dc	__ZNSs4_Rep13_M_set_leakedEv	12	no	tiny (12 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c135e8	std__string___M_leak_hard	84	yes	
 0x97c1363c	__ZNSs12_S_empty_repEv	28	yes	
@@ -1232,7 +1232,7 @@
 0x97c1376c	__ZNSsC4ERKSs	152	no	atomic / cache / barrier instruction
 0x97c13808	__ZNSsC2ERKSsmm	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c1380c	__ZNSsC1ERKSsmm	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c13810	__ZNSsC4ERKSsmm	120	yes	
+0x97c13810	__ZNSsC4ERKSsmm	120	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c1388c	__ZNSsC2ERKSsmmRKSaIcE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c13890	__ZNSsC1ERKSsmmRKSaIcE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c13894	__ZNSsC4ERKSsmmRKSaIcE	124	yes	
@@ -1269,7 +1269,7 @@
 0x97c142a8	__ZNSs5eraseEmm	376	yes	
 0x97c14420	__ZNSs6resizeEmc	448	yes	
 0x97c145e0	__ZNSs6resizeEm	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c145e8	__ZNSs7reserveEm	224	yes	
+0x97c145e8	__ZNSs7reserveEm	224	no	atomic / cache / barrier instruction; calls an import (ZSt20__throw_length_errorPKc)
 0x97c146cc	__ZNSs5clearEv	20	yes	
 0x97c146e0	__ZNKSs5emptyEv	20	yes	
 0x97c146f4	__ZNKSsixEm	12	no	tiny (12 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1344,12 +1344,12 @@
 0x97c1628c	__ZNKSs7compareEmmPKc	188	yes	
 0x97c16348	__ZNKSs7compareEmmPKcm	220	yes	
 0x97c16424	__ZNSs4_RepixEm	12	no	tiny (12 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c16430	__ZNSs4_Rep9_S_createEmRKSaIcE	384	yes	
-0x97c165cc	__ZNSs4_Rep10_M_destroyERKSaIcE	152	yes	
+0x97c16430	__ZNSs4_Rep9_S_createEmRKSaIcE	384	no	atomic / cache / barrier instruction; calls an import (ZNSt24__default_alloc_templateILb1ELi0EE9_S_refillEm); calls an import (ZSt17__throw_bad_allocv)
+0x97c165cc	__ZNSs4_Rep10_M_destroyERKSaIcE	152	no	calls an import (ZdlPv); calls an import (pthread_mutex_lock); calls an import (pthread_mutex_unlock)
 0x97c16674	__ZNSs4_Rep8_M_cloneERKSaIcEm	148	yes	
-0x97c16708	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	164	yes	
-0x97c167c4	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	108	yes	
-0x97c16848	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	68	yes	
+0x97c16708	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	164	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c167c4	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	108	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c16848	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	68	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c168a4	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	24	yes	
 0x97c168bc	__ZN9__gnu_cxxeqIPKcSsEEbRKNS_17__normal_iteratorIT_T0_EES8_	24	yes	
 0x97c168d4	__ZNSsC2IPcEET_S1_RKSaIcE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1364,13 +1364,13 @@
 0x97c169dc	__ZNSsC2IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c169e0	__ZNSsC1IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c169e4	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	80	yes	
-0x97c16a34	std__string___M_replace___gnu_cxx____normal_iterator_char__std__string__	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c16a34	std__string___M_replace<__gnu_cxx____normal_iterator<char*,std__string>>	148	not a C function of the rebuilt image	
 0x97c16ab8	FUN_97c16ab8	44	not a C function of the rebuilt image	
-0x97c16ae4	std__string___M_replace___gnu_cxx____normal_iterator_char_const__std__string__	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c16ae4	std__string___M_replace<__gnu_cxx____normal_iterator<char_const*,std__string>>	148	not a C function of the rebuilt image	
 0x97c16b68	FUN_97c16b68	44	not a C function of the rebuilt image	
-0x97c16b94	std__string___M_replace_char__	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c16b94	std__string___M_replace<char*>	148	not a C function of the rebuilt image	
 0x97c16c18	FUN_97c16c18	44	not a C function of the rebuilt image	
-0x97c16c44	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	148	yes	
+0x97c16c44	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c16cc8	FUN_97c16cc8	44	not a C function of the rebuilt image	
 0x97c16cf4	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	168	yes	
 0x97c16d9c	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	168	no	calls an import (ZSt20__throw_length_errorPKc)
@@ -1381,7 +1381,7 @@
 0x97c170bc	std__string___S_construct_char__	176	yes	
 0x97c1716c	__ZNSs12_S_constructIPKcEEPcT_S3_RKSaIcESt20forward_iterator_tag	176	yes	
 0x97c1721c	__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	76	yes	
-0x97c17268	operator_new	164	yes	
+0x97c17268	operator.new	164	not a C function of the rebuilt image	
 0x97c1731c	___cxa_pure_virtual	48	yes	
 0x97c1734c	__ZdlPv	40	yes	
 0x97c17374	__ZNSaIcEC2Ev	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1404,8 +1404,8 @@
 0x97c173f4	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD1Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c173fc	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev	28	yes	
 0x97c17418	__ZNSt24__default_alloc_templateILb1ELi0EE11_S_round_upEm	12	no	tiny (12 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c17424	std____default_alloc_template_true_0___allocate	264	no	atomic / cache / barrier instruction; calls an import (ZSt17__throw_bad_allocv); calls an import (Znwm)
-0x97c17544	std__allocator_char___allocate	272	no	atomic / cache / barrier instruction; calls an import (ZSt17__throw_bad_allocv); calls an import (Znwm)
+0x97c17424	std____default_alloc_template<true,0>__allocate	264	not a C function of the rebuilt image	
+0x97c17544	std__allocator<char>__allocate	272	not a C function of the rebuilt image	
 0x97c1766c	std____default_alloc_template_true_0___deallocate	136	yes	
 0x97c176f4	std__allocator_char___deallocate	140	no	calls an import (ZdlPv)
 0x97c17780	__ZNSaIcE9constructEPcRKc	20	yes	
@@ -1430,10 +1430,10 @@
 0x97c178f4	std____default_alloc_template_true_0____S_chunk_alloc	368	yes	
 0x97c17a64	std____default_alloc_template_true_0___reallocate	172	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c17b10	__ZdaPv	32	yes	
-0x97c17b30	operator_new__	36	yes	
+0x97c17b30	operator.new[]	36	not a C function of the rebuilt image	
 0x97c17b64	__ZNSt11logic_errorC2ERKSs	4	yes	
-0x97c17b68	__ZNSt11logic_errorC1ERKSs	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c17b6c	__ZNSt11logic_errorC4ERKSs	76	yes	
+0x97c17b68	__ZNSt11logic_errorC1ERKSs	4	yes	
+0x97c17b6c	__ZNSt11logic_errorC4ERKSs	76	no	calls an import (ZNSsC1ERKSs)
 0x97c17bcc	__ZNSt11logic_errorD2Ev	8	yes	
 0x97c17bd4	__ZNSt11logic_errorD1Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c17bdc	__ZNSt11logic_errorD0Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1453,7 +1453,7 @@
 0x97c17d88	__ZNSt12out_of_rangeC4ERKSs	68	yes	
 0x97c17dcc	__ZNSt13runtime_errorC2ERKSs	4	yes	
 0x97c17dd0	__ZNSt13runtime_errorC1ERKSs	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c17dd4	__ZNSt13runtime_errorC4ERKSs	76	yes	
+0x97c17dd4	__ZNSt13runtime_errorC4ERKSs	76	no	calls an import (ZNSsC1ERKSs)
 0x97c17e34	__ZNSt13runtime_errorD2Ev	8	yes	
 0x97c17e3c	__ZNSt13runtime_errorD1Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c17e44	__ZNSt13runtime_errorD0Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1481,7 +1481,7 @@
 0x97c180ac	__ZNSt10bad_typeidD0Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c180b4	__ZNSt10bad_typeidD4Ev	88	yes	
 0x97c1810c	__ZNKSt9type_infoeqERKS_	76	yes	
-0x97c18158	__ZNKSt9type_info14__is_pointer_pEv	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
+0x97c18158	__ZNKSt9type_info14__is_pointer_pEv	8	yes	
 0x97c18160	__ZNKSt9type_info15__is_function_pEv	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c18168	__ZNKSt9type_info10__do_catchEPKS_PPvj	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c1816c	__ZNKSt9type_info11__do_upcastEPKN10__cxxabiv117__class_type_infoEPPv	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1506,7 +1506,7 @@
 0x97c185fc	__ZNK10__cxxabiv120__si_class_type_info12__do_dyncastEiNS_17__class_type_info10__sub_kindEPKS1_PKvS4_S6_RNS1_16__dyncast_resultE	244	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c186f0	__cxxabiv1____vmi_class_type_info____do_dyncast	1092	no	indirect call (driver context / vtable / callback)
 0x97c18b34	__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PKvRNS0_15__upcast_resultE	84	yes	
-0x97c18b88	__ZNK10__cxxabiv120__si_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE	116	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c18b88	__ZNK10__cxxabiv120__si_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE	116	yes	
 0x97c18bfc	__cxxabiv1____vmi_class_type_info____do_upcast	556	no	indirect call (driver context / vtable / callback)
 0x97c18e28	___dynamic_cast	328	yes	
 0x97c18f70	__ZNSt9exceptionD2Ev	8	yes	
@@ -1523,7 +1523,7 @@
 0x97c190cc	__ZNSt9bad_allocD1Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c190d4	__ZNSt9bad_allocD0Ev	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c190dc	__ZNSt9bad_allocD4Ev	88	yes	
-0x97c1913c	___cxa_allocate_exception_97c1913c	220	yes	
+0x97c1913c	FUN_97c1913c	220	not a C function of the rebuilt image	
 0x97c19218	___cxa_free_exception	152	yes	
 0x97c192b0	__gxx_exception_cleanup	88	no	calls an import (ZN10__cxxabiv111__terminateEPFvvE); indirect call (driver context / vtable / callback)
 0x97c19308	___cxa_throw	216	yes	
@@ -1532,14 +1532,14 @@
 0x97c19504	__Z12read_uleb128PKhPj	48	yes	
 0x97c19534	__Z12read_sleb128PKhPi	76	yes	
 0x97c19580	__Z28read_encoded_value_with_basehjPKhPj	312	yes	
-0x97c196ec	parse_lsda_header	216	no	calls an import (Unwind_GetRegionStart)
+0x97c196ec	parse_lsda_header	216	yes	
 0x97c197c4	__Z15get_ttype_entryP16lsda_header_infoj	84	yes	
-0x97c19818	get_adjusted_ptr	152	no	indirect call (driver context / vtable / callback)
-0x97c198b0	check_exception_spec	124	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c19818	get_adjusted_ptr	152	yes	
+0x97c198b0	check_exception_spec	124	yes	
 0x97c19934	FUN_97c19934	968	not a C function of the rebuilt image	
-0x97c19d00	___cxa_call_unexpected_97c19d00	232	yes	
-0x97c19de8	__cxxabiv1____terminate	32	yes	
-0x97c19e0c	std__terminate	56	yes	
+0x97c19d00	FUN_97c19d00	232	not a C function of the rebuilt image	
+0x97c19de8	__cxxabiv1____terminate	32	no	calls an import (abort); indirect call (driver context / vtable / callback)
+0x97c19e0c	std__terminate	56	no	calls an import (keymgr_get_per_thread_data)
 0x97c19e44	__cxxabiv1____unexpected	28	no	indirect call (driver context / vtable / callback)
 0x97c19e60	std__unexpected	56	no	calls an import (keymgr_get_per_thread_data)
 0x97c19e98	std__set_terminate	100	no	calls an import (keymgr_get_per_thread_data); calls an import (keymgr_set_per_thread_data)
@@ -1561,7 +1561,7 @@
 0x97c1a3ec	_read_uleb128_97c1a3ec	48	yes	
 0x97c1a41c	_read_sleb128_97c1a41c	76	yes	
 0x97c1a468	_read_encoded_value_with_base_97c1a468	312	yes	
-0x97c1a5d4	__Unwind_GetLanguageSpecificData	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
+0x97c1a5d4	__Unwind_GetLanguageSpecificData	8	yes	
 0x97c1a5dc	__Unwind_GetRegionStart	8	yes	
 0x97c1a5e4	__Unwind_FindEnclosingFunction	56	no	calls an import (Unwind_Find_FDE)
 0x97c1a61c	__Unwind_GetDataRelBase	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
@@ -1575,16 +1575,16 @@
 0x97c1b758	_uw_update_context	68	yes	
 0x97c1b79c	_uw_init_context_1	132	yes	
 0x97c1b820	_uw_install_context_1	652	yes	
-0x97c1baac	__Unwind_RaiseException_Phase2	192	no	calls an import (abort); indirect call (driver context / vtable / callback)
+0x97c1baac	__Unwind_RaiseException_Phase2	192	yes	
 0x97c1bb6c	__Unwind_RaiseException	284	yes	
 0x97c1bc88	__Unwind_ForcedUnwind_Phase2	260	no	indirect call (driver context / vtable / callback)
 0x97c1bd8c	__Unwind_ForcedUnwind	148	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c1be20	__Unwind_Resume	152	no	calls an import (abort)
 0x97c1beb8	__Unwind_DeleteException	20	no	tiny (20 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c1becc	__Unwind_GetGR	16	no	tiny (16 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c1bedc	__Unwind_SetGR	16	no	tiny (16 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c1beec	__Unwind_GetIP	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c1bef4	__Unwind_SetIP	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
+0x97c1bedc	__Unwind_SetGR	16	yes	
+0x97c1beec	__Unwind_GetIP	8	yes	
+0x97c1bef4	__Unwind_SetIP	8	yes	
 0x97c1befc	_init_dwarf_reg_size_table	1192	yes	
 0x97c1c3a4	_size_of_encoded_value_97c1c3a4	120	yes	
 0x97c1c41c	_read_uleb128_97c1c41c	48	yes	
@@ -1750,7 +1750,7 @@
 0x97c340c0	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	160	yes	
 0x97c34160	std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter______gnu_cxx____normal_iterator_TParameter__std__vector_TParameter_pool_allocator_TParameter____	92	yes	
 0x97c341bc	std___Rb_tree_base_iterator___M_increment	120	yes	
-0x97c34234	TType__copyType	800	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34234	TType__copyType	800	yes	
 0x97c34554	__ZN7TSymbolD1Ev	36	yes	
 0x97c34578	__ZN7TSymbolD0Ev	36	yes	
 0x97c3459c	TSymbol__getMangledName	8	yes	
@@ -1761,7 +1761,7 @@
 0x97c3461c	TVariable__isVariable	8	yes	
 0x97c34624	TFunction__isFunction	8	yes	
 0x97c3462c	TFunction__getMangledName	8	yes	
-0x97c34634	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	108	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34634	std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector_TTypeLine____std___Select1st_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_____std__less_TVector_TTypeLine____std__allocator_std__pair_TVector_TTypeLine__const_TVector_TTypeLine_______find	108	yes	
 0x97c346a0	std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux	384	yes	
 0x97c34820	std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine______gnu_cxx____normal_iterator_TTypeLine__std__vector_TTypeLine_pool_allocator_TTypeLine____	92	yes	
 0x97c3487c	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	64	yes	
@@ -1784,24 +1784,24 @@
 0x97c34c1c	TCompiler__getTableString	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c34c24	TCompiler__setOpimizationLevel	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
 0x97c34c28	TCompiler__setDebugOptions	4	no	tiny (4 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c34c2c	TCompiler__getNewCompilationAllocator	60	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34c2c	TCompiler__getNewCompilationAllocator	60	yes	
 0x97c34c68	TPPStreamCompiler__setOpimizationLevel	8	yes	
 0x97c34c70	TPPStreamCompiler__setDebugOptions	8	yes	
 0x97c34c78	TPPStreamCompiler__getPPStream	8	no	tiny (8 bytes) crt / thunk fragment: reached only through a caller no test exercises
-0x97c34c80	__ZNSt12domain_errorD1Ev	64	yes	
-0x97c34cc0	__ZNSt16invalid_argumentD1Ev	64	yes	
-0x97c34d00	__ZNSt12length_errorD1Ev	64	yes	
-0x97c34d40	__ZNSt12out_of_rangeD1Ev	64	yes	
-0x97c34d80	__ZNSt11range_errorD1Ev	64	yes	
-0x97c34dc0	__ZNSt14overflow_errorD1Ev	64	yes	
-0x97c34e00	__ZNSt15underflow_errorD1Ev	64	yes	
-0x97c34e40	__ZNSt12domain_errorD0Ev	76	yes	
-0x97c34e8c	__ZNSt16invalid_argumentD0Ev	76	yes	
-0x97c34ed8	__ZNSt12length_errorD0Ev	76	yes	
-0x97c34f24	__ZNSt12out_of_rangeD0Ev	76	yes	
-0x97c34f70	__ZNSt11range_errorD0Ev	76	yes	
-0x97c34fbc	__ZNSt14overflow_errorD0Ev	76	yes	
-0x97c35008	__ZNSt15underflow_errorD0Ev	76	yes	
+0x97c34c80	__ZNSt12domain_errorD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34cc0	__ZNSt16invalid_argumentD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34d00	__ZNSt12length_errorD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34d40	__ZNSt12out_of_rangeD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34d80	__ZNSt11range_errorD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34dc0	__ZNSt14overflow_errorD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34e00	__ZNSt15underflow_errorD1Ev	64	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34e40	__ZNSt12domain_errorD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34e8c	__ZNSt16invalid_argumentD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34ed8	__ZNSt12length_errorD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34f24	__ZNSt12out_of_rangeD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34f70	__ZNSt11range_errorD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c34fbc	__ZNSt14overflow_errorD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
+0x97c35008	__ZNSt15underflow_errorD0Ev	76	no	no static blocker: a test could reach it (needs arguments / state no test builds)
 0x97c3aff8	_ZNSt12domain_errorD1Ev.eh	1	not a C function of the rebuilt image	
 0x97c3b020	_ZNSt16invalid_argumentD1Ev.eh	1	not a C function of the rebuilt image	
 0x97c3b048	_ZNSt12length_errorD1Ev.eh	1	not a C function of the rebuilt image	

@@ -503,7 +503,7 @@ millicode, clipped entries and dropped toolchain code are not instrumented):
 |---|---|---|---|---|---|---|---|
 | libGL | 897 | 890 | 7 | 0 | 1 | 0 | 4 (+3 dyld / crt) |
 | GLDriver | 3994 | 2823 | 1171 | 304 | 801 | 28 | 233 |
-| libGLProgrammability (regenerated 2026-12-11, #181) | 1794 | 1405 | 389 | 247 (multi-count) | 24 | 25 | 291 (246 of them tiny <=48-byte alias/accessor entries; list + reasons in `libGLProgrammability/ppc/coverage_unreached.tsv`) |
+| libGLProgrammability (regenerated 2026-12-11 on the final #325/#326 image k325, #181) | 1785 | 1439 | 346 | 165 (multi-count) | 22 | 26 | 264 (237 of them tiny <=48-byte alias/accessor entries; list + reasons in `libGLProgrammability/ppc/coverage_unreached.tsv`) |
 | GA | 40 | 9 | 31 | 46 (multi-count: every IOConnect* / CF* call) | 1 | 0 | 7 |
 | VA | 80 | 36 | 44 | 52 (multi-count) | 2 | 2 | 11 |
 **glprog's row was regenerated for #181 (2026-12-11).** The instrumented-image crash in `TParseContext::executeInitializer` was not a hook artefact: it was a set of C functions returning r3 only by -O0 register luck (fixed, see `libGLProgrammability/ppc/EVIDENCE_glsl_differential.md`; the remaining class is #324). The instrumented image now matches the non-instrumented one on 141/141, 403/403 and 79/79 shaders. The earlier "310 no static blocker" counted tiny thunks and mis-mapped C++ names as non-C; `test_coverage.py` now maps by stock address.

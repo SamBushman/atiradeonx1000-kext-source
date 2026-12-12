@@ -1,0 +1,3 @@
+stock dlopen ok, rebuilt dlopen ok
+total programs: 39, parsed+run: 31, with differences: 0, runtime failures: 0
+RESULT: PASS
