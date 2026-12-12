@@ -1,0 +1,9 @@
+# #324: `TAllocation::checkAllocList` — why v12's 1 call (stock 2, baseline 0) is observably equal to stock
+
+Static codegen equivalence (evidence-ladder rung 5; stock dis `stock_glprog_full.dis`, v12 image `us_82811522`).
+
+* Stock `__ZNK11TAllocation15checkGuardBlockEPhhPc @ 0x97ba011c` is a single instruction: `blr`. It reads and writes nothing; its only effect is that r3 (arg0 = `this`) is returned unchanged and caller-saved registers are not preserved by contract. The v12 image has the same one-instruction body (`blr` at 0x27a90).
+* Stock `checkAllocList`: `or. r30,r3,r3 ; beq exit` — NULL list: r3 untouched, returns the entry argument. Otherwise per node: `lwz r29,4(r30)`, `bl checkGuardBlock(r3=node,...)`, `lwz r4,0(r30)`, `bl checkGuardBlock(r3=node,...)`, `lwz r30,8(r30)`, loop. Returned r3 = r3 after the last `bl` = the last node pointer.
+* v12 (`__ZNK11TAllocation14checkAllocListEv`): `cmpwi r3,0 ; beq exit` — same NULL path (r3 = entry argument). Per node it loads the same fields (`lbz 7(r30)`/`lwz 0(r30)` = the size/offset words, `lwz 8(r30)` next), makes ONE `bl checkGuardBlock` with `r3 = node` and loops. The first call of each pair is the one gcc drops: its result was dead in the decompiled C and the callee is the empty `blr`. Returned r3 = r3 after the last `bl` = the last node pointer, exit path for an empty list = entry argument.
+* Observable behaviour (r3 on every path, memory writes, loads that can fault): identical. The dropped call has no side effect (callee = `blr`), the per-node node-field reads are the same words, v12 writes only to its own stack slot (guard float spill). Baseline (`return;` and no used result) dropped BOTH calls and returned an indeterminate r3 — the defect this issue fixes.
+* Residual difference: stock executes two `bl blr` per node, v12 one (dead no-op call). Not observable.
