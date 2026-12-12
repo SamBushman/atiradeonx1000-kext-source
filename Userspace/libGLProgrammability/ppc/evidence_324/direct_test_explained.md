@@ -22,3 +22,15 @@ Negative test: same source with one expected line removed (`> 17: u.m`) -> `UNEX
 ## Criterion statement (issue #324 "Success criteria" item 3, literal)
 "3. A COVERAGE=1 image of each corpus runs its differential suite with the same outputs as the non-instrumented image."
 glprog's differential suite includes the direct test. Met for glprog when the COVERAGE twin (us_aa28d05f) gives the same direct output as the non-instrumented image (cov15/direct byte-identical to baseline output) and both differ from stock only by the expected list above (0 unexpected). The expectation list exists in the test.
+
+## Criterion 3 per corpus (11:07)
+New binary on the v15 COVERAGE twin us_aa28d05f: PASS-with-expected-diffs (11 expected, 0 unexpected); rebuilt output byte-identical (`cmp`) to the non-instrumented v15 output.
+| corpus | COVERAGE=1 image | differential result |
+|---|---|---|
+| glprog | yes (us_aa28d05f) | suite/covlv/prog results as reported for v15; direct test PASS (above) |
+| GLEngine | not built for v16 | not run |
+| GLDriver | not built | not run |
+| GA | not built | not run |
+| VA | not built | not run |
+| libGL | not built | not run |
+Criterion 3 is therefore met for glprog only.
