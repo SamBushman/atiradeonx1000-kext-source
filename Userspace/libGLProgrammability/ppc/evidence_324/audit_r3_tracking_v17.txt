@@ -1,0 +1,40 @@
+UNTRACKED	assign	part_003.c	_RecordToken	0x97b8a654	loopSetTextCursor: rr_ = (int)_GetAtomString(*(undefined4 *)PTR__atable_a7b7c0ac,yylvalpp[2]);
+UNTRACKED	bare	part_004.c	TIntermediate__outputTree	0x97b97c5c	__ZN13TInfoSinkBase6appendEPKc ((void *)(infoSink + 8),"\nIntermediate Parse Tree\n========================\n");
+UNTRACKED	cond	part_004.c	TIntermUnary__traverse	0x97b97eac	if (((*(int *)(intermTraverser + 0x24) == 0) || (*(code **)(intermTraverser + 0xc) == (code *)0x0)) || (visit = (**(code **)(intermTraverser + 0xc))(1,this,inte
+UNTRACKED	bare	part_006.c	TSymbolTableLevel__dump	0x97ba2b10	(**(code **)(**(int **)(iter[0] + 0x18) + 0x14)) (*(int **)(iter[0] + 0x18),infoSink,staleR5,staleR6,staleR7,staleR8,treeEnd);
+UNTRACKED	bare	part_006.c	TSymbolTable__dump	0x97ba2b80	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_ (&levelNumStrAlloc,levelText,(unsigned char *)ctorAlloc);
+UNTRACKED	bare	part_006.c	TSymbolTable__dump	0x97ba2b80	__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE (sinkBase,(unsigned char *)&levelNumStrAlloc);
+UNTRACKED	bare	part_006.c	TSymbolTable__dump	0x97ba2b80	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_ ((unsigned char *)(levelNumStrData + -0xc),destroyAlloc);
+UNTRACKED	bare	part_006.c	__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba31b8	std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux ((unsigned char *)((int)this + 0xc), *(undefined4 *)((int)this + 0x14),&emptyParamName);
+UNTRACKED	bare	part_006.c	__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba31b8	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_ (nameStrMem,nameText,(unsigned char *)nameCtorAlloc);
+UNTRACKED	bare	part_006.c	__ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba31b8	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_ ((void *)((int)this + 0x44),(unsigned char *)(function + 0x44));
+UNTRACKED	cond	part_010.c	ParseSymbol__RemoveArrayIndex	0x97bbacec	if (*(char *)(*(int *)(this + 0x14) + *(int *)(this + 0x20) + -1) != ']') { return rr_; } return RemoveNameBackToChar(this,0x5b); rr_ = (int)this;
+UNTRACKED	bare	part_012.c	TPPStreamCompiler__removeOrphanedCompilerTemp	0x97bc8cec	TemporaryAllocator__releaseTemporary (*(unsigned char **)(this + 0x60),(uint)*(ushort *)(symbol + 0xb),symbol[10]);
+UNTRACKED	assign	part_013.c	TPPStreamCompiler__dumpSymbolTableInfo	0x97bc9d20	setString: rr_ = (int)ParseSymbolTable__GetString(*(unsigned char **)(this + 0x68),style);
+SOURCE-NOT-TRACKED	part_013.c	_InterpreterTextureSamplerInitialise	0x97bd35e8
+SOURCE-NOT-TRACKED	part_014.c	_InterpreterRasterOpMachineInitialise	0x97bd63f0
+UNTRACKED	bare	part_015.c	_PPCRuntimeCompilerLoadSourceNO	0x97bdab20	_PPCRuntimeCompilerLoadRegister (compiler,firstRegister + loopIndex2,opOffsetsCopy,opBankCopy,opSwizzleCopy,opIndexInfoCopy, opStorageCopy,opFlags5Copy,opTypeCo
+UNTRACKED	bare	part_015.c	_PPCRuntimeCompilerLoadSourceAV	0x97bdac7c	_PPCRuntimeCompilerLoadRegister (compiler,sourceSlot,opOffsetsElement,opBankCopy,opSwizzleCopy,opIndexInfoCopy, opStorageCopy,opFlags5Copy,opTypeCopy,opWord7,op
+SOURCE-NOT-TRACKED	part_015.c	_PPCTextureSamplerInitialise	0x97be1bf4
+SOURCE-NOT-TRACKED	part_015.c	_PPCRasterOpMachineInitialise	0x97be43a8
+UNTRACKED	assign	part_018.c	_RegistersMerge	0x97c09450	loopSetRegisterVectorCanMergeResult: rr_ = (int)((int (*)())_RegisterVectorCanMerge)(keptVector,candidateVector);
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x4b: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x5a: case 0x5b: case 0x69: case 0x6a: case 0x6b: rr_ = (int)((int (*)())_GetOrAddBlock)(
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x4b: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x5a: case 0x5b: case 0x69: case 0x6a: case 0x6b: rr_ = (int)((int (*)())_GetBlockFrom)(p
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x4b: case 0x54: case 0x58: case 0x69: rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x4d: rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	default: rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x55: case 0x56: case 0x57: case 0x5a: case 0x5b: case 0x6a: case 0x6b: rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+UNTRACKED	assign	part_018.c	_Blockify	0x97c0abd8	case 0x59: rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+UNTRACKED	bare	part_019.c	_ClearDestedOpRegisters	0x97c0c740	_GetRegisterIndicies (stream,&firstIndex,lastIndex,destWord >> 0x11 & 7,*(uint *)(operationChunk + 0x18) & 0xffff, *(uint *)(operationChunk + 0x18) >> 0x1f,dest
+UNTRACKED	bare	part_021.c	__ZNSs7replaceEmmPKcm	0x97c14014	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + pos1,(char *)(ibeginIterB[0] + pos1 + n1),str
+UNTRACKED	bare	part_021.c	__ZNSs7replaceEmmPKcm	0x97c14014	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + pos1,ibeginIterA + pos1 + n1,str,str + n2);
+UNTRACKED	bare	part_021.c	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	0x97c14150	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff +
+UNTRACKED	bare	part_021.c	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	0x97c14150	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + len1,k1,k1 + len2);
+UNTRACKED	bare	part_021.c	__ZNSs5eraseEmm	0x97c142a8	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff +
+UNTRACKED	bare	part_021.c	__ZNSs5eraseEmm	0x97c142a8	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ ((void *)this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,dat
+UNTRACKED	bare	part_021.c	__ZNSs6resizeEmc	0x97c14420	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff +
+UNTRACKED	bare	part_021.c	__ZNSs6resizeEmc	0x97c14420	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,data);
+SOURCE-NOT-TRACKED	part_026.c	_frame_heapsort	0x97c1cb40
+SOURCE-NOT-TRACKED	part_026.c	_fde_split	0x97c1dbd8
+UNTRACKED	bare	part_026.c	eh_rest_world_r10	0x97c1de10	(**(code **)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + 8)) (*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) 
+SUMMARY {'functions': 205, 'tracked': 503, 'untracked': 33, 'nested': 31, 'explained': 19, 'rows_call_source': 137, 'rows_call_source_fixed': 137, 'rows_call_source_not_tracked': 6} untracked-by-form {'assign': 10, 'bare': 21, 'cond': 2}

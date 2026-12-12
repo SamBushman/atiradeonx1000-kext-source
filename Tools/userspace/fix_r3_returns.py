@@ -14,8 +14,10 @@ Default mode rewrites only what is unambiguous in the C text:
   cast) is LEFT ALONE, as is anything else not understood; skipped rows are printed as `SKIP<TAB>reason<TAB>part<TAB>name<TAB>addr`.
 Edits part_*.c in place (--dry only lists). Prints `FIX<TAB>kind<TAB>part<TAB>name<TAB>addr`; stderr: counters."""
 import sys, re, glob, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audit_r3_tracking as AUD
 parts, cands = sys.argv[1:3]; dry = '--dry' in sys.argv; trk = '--track' in sys.argv
-VOID = set(); NEEDINT = set()
+VOID = set(); NEEDINT = set(); AUD.load_fpret(parts)
 for _dn in ('decls.h', 'extra_decls.h'):
     _dp = os.path.join(parts, _dn)
     if os.path.exists(_dp):
@@ -74,7 +76,7 @@ def is_single_call(expr):
     if m: return balanced_end(e, m.end() - 1) == len(e) - 1
     if e.startswith('('):                      # call through a parenthesised callee: ((int (*)())fn)(args)
         c = balanced_end(e, 0)
-        if c > 0 and e[c+1:c+2] == '(': return balanced_end(e, c + 1) == len(e) - 1
+        if c > 0 and e[c+1:].lstrip()[:1] == '(': return balanced_end(e, len(e) - len(e[c+1:].lstrip())) == len(e) - 1       # `(**(code **)(p)) (args)`: Ghidra puts a space before the argument list
     return False
 
 NOTCALL_PFX = ('STACKARG', 'GH_', '__builtin', 'CONCAT', 'SUB', 'ZEXT', 'SEXT', 'sizeof', '__attribute__')
@@ -132,7 +134,7 @@ def join_stmts(body):
         d = code.count('(') - code.count(')')
         if code and d > 0 and not code.endswith((';', '{', '}', ':')) and not code.startswith(('#', '//', '/*')):
             acc = ln.rstrip(); depth = d; continue
-        if code and d == 0 and re.search(r'[\w\]]$', code) and not code.startswith(('#', '//', '/*')) and code.split()[0] not in ('else', 'do'):   # `[x =] CALLNAME` with the argument list on the next line(s): `(first,last,...);` (a wrapped call statement or assignment)
+        if code and d == 0 and not code.endswith((';', '{', '}', ':', ',')) and not code.startswith(('#', '//', '/*')) and code.split()[0] not in ('if', 'while', 'for', 'switch', 'else', 'do', 'case', 'default'):   # `[x =] CALLNAME` or `(*fp)` / `(**(code **)(...))` with the argument list on the next line(s): `(first,last,...);` (a wrapped call statement or assignment)
             k = idx + 1
             while k < len(lines) and not lines[k].strip(): k += 1
             if k < len(lines) and lines[k].strip().startswith('('):
@@ -283,10 +285,15 @@ for p in sorted(glob.glob(os.path.join(parts, 'part_*.c'))):
             head = with_arg0(blk[:body_start])
             # `int rr_;` joins the locals and `rr_ = <entry r3>;` goes after the declaration block (the first blank line): an initialised declaration in front of the other locals
             # breaks the link step's frame-mirroring rewrite (duplicate locals in GLEngine)
-            blank = next((j for j, x in enumerate(nl) if x.strip() == ''), -1)
-            nl.insert(blank + 1, '  rr_ = %s;' % val0)
+            DECL = re.compile(r'^\s+(?:unsigned\s+|signed\s+|struct\s+|const\s+)*[A-Za-z_]\w*[\s\*]+\**\w+(?:\s*\[[^\]]*\])*\s*;\s*$')
+            pos = next((j for j, x in enumerate(nl) if x.strip() != '' and not DECL.match(x)), len(nl))       # before the FIRST statement (the old "after the first blank line" put it after a `return` in a body with no declarations: rr_ returned uninitialised)
+            while pos < len(nl) and nl[pos].strip() == '': pos += 1
+            nl.insert(pos, '  rr_ = %s;' % val0)
             head = head[:-2] + '{\n  int rr_;\n' if head.endswith('{\n') else head
             new = head + '\n'.join(nl) + blk[close:]; kind = 'TRACK'
+            nb = new[new.find('{\n') + 1:new.rstrip().rfind('}')]
+            ntr_, bad_, init_ok_ = AUD.audit_body(nb)        # the independent whole-statement audit: a function with a call statement that is not tracked (any textual form) or an rr_ used before it is set is NOT rewritten
+            if bad_ or not init_ok_: skip('audit: %s' % ('rr_ used before set' if not init_ok_ else 'untracked %s call: %s' % (bad_[0][0], bad_[0][1][:60]))); continue
         if new is None: skip('not mechanical without --track (%s)' % '+'.join(sorted(live))); continue
         if blk.startswith('void '):
             new = 'int ' + new[5:]; voided.append(hm.group(2)); kind += '+void'
