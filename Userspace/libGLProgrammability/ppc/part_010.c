@@ -177,14 +177,14 @@ int TemporaryAllocator__releaseTemporary(this, glType, slotIdx)
       classIdx = 0x17;
       if (glType != 0x7ffe) {
         if (glType != 0x7fff) {
-          return;
+          return (int)this;
         }
         classIdx = 0x18;
       }
     }
   }
   *(undefined4 *)(slotIdx * 4 + *(int *)(this + classIdx * 4)) = 0;
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__ClearName @ 0x97bba108 (72 bytes) */
@@ -839,9 +839,9 @@ int ParseSymbol__SetParseTreeType(this, type)
     }
     *(undefined2 *)(this + 0x2e) = arraySize;
     ((int (*)())ParseSymbol__ResolveOpenGLType)(this);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__SetChunk @ 0x97bba8c8 (84 bytes) */
@@ -970,9 +970,9 @@ int ParseSymbol__RemoveNameBackToChar(this, stopChar)
       *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + (int)*chPtr;
       newLen = newLen + -1;
     } while (newLen != 0);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__ChangeArrayNameForArrayIndex @ 0x97bbab44 (424 bytes) */
@@ -1085,7 +1085,7 @@ int ParseSymbol__TrimNameToBase(this)
   hashIdx = 0;
   *(undefined4 *)(this + 0x1c) = 0;
   if (nameLen < 1) {
-    return;
+    return (int)this;
   }
   do {
     name = (char *)(*(int *)(this + 0x14) + hashIdx);
@@ -1093,7 +1093,7 @@ int ParseSymbol__TrimNameToBase(this)
     *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + (int)*name;
     nameLen = nameLen + -1;
   } while (nameLen != 0);
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__AddDirectIndex @ 0x97bbadac (196 bytes) */
@@ -1153,9 +1153,9 @@ int ParseSymbol__PopDirectIndex(this)
       *(undefined4 *)(byteOffset + *(int *)(this + 0x18)) =
            *(undefined4 *)(byteOffset + *(int *)(this + 0x18) + 4);
     } while (loopIndex < *(uint *)(this + 0x24));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__RemoveDirectIndex @ 0x97bbaeb0 (16 bytes) */
@@ -1163,7 +1163,7 @@ int ParseSymbol__RemoveDirectIndex(this)
   unsigned char * this;
 {
   *(int *)(this + 0x24) = *(int *)(this + 0x24) + -1;
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__GetDirectIndex @ 0x97bbaec0 (16 bytes) */
@@ -1673,9 +1673,9 @@ int ParseOperand__PopDirectIndex(this)
       *(undefined4 *)(byteOffset + *(int *)(this + 0x1c)) =
            *(undefined4 *)(byteOffset + *(int *)(this + 0x1c) + 4);
     } while (loopIndex < *(uint *)(this + 0x20));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseOperand__RemoveDirectIndex @ 0x97bbb790 (16 bytes) */
@@ -1683,7 +1683,7 @@ int ParseOperand__RemoveDirectIndex(this)
   unsigned char * this;
 {
   *(int *)(this + 0x20) = *(int *)(this + 0x20) + -1;
-  return;
+  return (int)this;
 }
 
 /* ParseOperand__GetDirectIndex @ 0x97bbb7a0 (16 bytes) */
@@ -2120,6 +2120,6 @@ int ParseOperand__RemoveSwizzle(this)
   unsigned char * this;
 {
   *(int *)(this + 0x14) = *(int *)(this + 0x14) + -1;
-  return;
+  return (int)this;
 }
 

@@ -158,7 +158,7 @@ int _PPEmulatorAttachProgram(emulator, programInfo)
   undefined4 programInfo;
 {
   *(undefined4 *)(emulator + 0xd80) = programInfo;
-  return;
+  return (int)emulator;
 }
 
 /* _PPEmulatorGetEmulationLevel @ 0x97be5bb4 (24 bytes) */
@@ -364,7 +364,7 @@ int _PPEmulatorVariableSwizzleFromMask(emulator, unusedArg2, unusedArg3, unusedA
     *(undefined1 *)(emulator + 0xb) = 3;
     *(undefined1 *)(emulator + 10) = 2;
     *(undefined1 *)(emulator + 9) = 1;
-    return;
+    return (int)emulator;
   }
   componentsLeft = 4;
   swizzleByte = (undefined1 *)(emulator + 8);
@@ -380,7 +380,7 @@ int _PPEmulatorVariableSwizzleFromMask(emulator, unusedArg2, unusedArg3, unusedA
     swizzleByte = swizzleByte + 1;
     componentsLeft = componentsLeft + -1;
   } while (componentsLeft != 0);
-  return;
+  return (int)emulator;
 }
 
 /* _PPEmulatorVariableMaskFromSwizzle @ 0x97be5f14 (68 bytes) */
@@ -402,7 +402,7 @@ int _PPEmulatorVariableMaskFromSwizzle(emulator)
     }
     componentsLeft = componentsLeft + -1;
   } while (componentsLeft != 0);
-  return;
+  return (int)emulator;
 }
 
 /* _ncpy_97be5f58 @ 0x97be5f58 (144 bytes) */
@@ -7943,7 +7943,7 @@ int _PPStreamRenumberOperandIndices(stream, declChunk, newIndex)
   
   opChunk = **(int **)(stream + 0x20);
   if (opChunk == 0) {
-    return;
+    return (int)stream;
   }
   do {
     opWord0 = *(uint *)(opChunk + 0xc);
@@ -8006,7 +8006,7 @@ setLoopIndex:
     }
     opChunk = *(int *)(opChunk + 8);
     if (opChunk == 0) {
-      return;
+      return (int)stream;
     }
   } while( true );
 }

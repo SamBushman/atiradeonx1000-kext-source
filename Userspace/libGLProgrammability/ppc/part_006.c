@@ -9194,14 +9194,15 @@ int yy_switch_to_buffer(yy_buffer_state)
 }
 
 /* yy_load_buffer_state @ 0x97bad9fc (88 bytes) */
-int yy_load_buffer_state()
+int yy_load_buffer_state(arg0)
+  int arg0;
 {
   _yy_n_chars = (unsigned char *)*(unsigned int *)(_yy_current_buffer + 0x10);
   _yy_c_buf_p = (undefined1 *)*(unsigned int *)(_yy_current_buffer + 8);
   _yytext = _yy_c_buf_p;
   _yyin = *(void **)_yy_current_buffer;
   _yy_hold_char = *_yy_c_buf_p;
-  return;
+  return arg0;
 }
 
 /* yy_create_buffer @ 0x97bada54 (140 bytes) */

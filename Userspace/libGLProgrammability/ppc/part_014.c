@@ -333,7 +333,7 @@ checkWrapModeR:
   }
   if (wrapModeR < 0x2902) {
     if (wrapModeR != 0x2900) {
-      return;
+      return (int)sampler;
     }
 loopSetWrappedR:
     wrappedR = texelCoord[2];
@@ -342,15 +342,15 @@ loopSetWrappedR:
 loopCheckClampLimitR:
       if (clampLimitR < wrappedR) {
         texelCoord[2] = clampLimitR;
-        return;
+        return (int)sampler;
       }
-      return;
+      return (int)sampler;
     }
   }
   else {
     if (wrapModeR == 0x812d) goto loopSetWrappedR;
     if (wrapModeR != 0x812f) {
-      return;
+      return (int)sampler;
     }
     wrappedR = texelCoord[2];
     if (-1 < (int)wrappedR) {
@@ -361,7 +361,7 @@ loopCheckClampLimitR:
   wrappedR = 0;
 storeTexelCoord:
   texelCoord[2] = wrappedR;
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerCalculateLambda1D @ 0x97bd3e38 (276 bytes) */
@@ -1273,30 +1273,30 @@ int _InterpreterTextureSamplerLoadTexel1D(sampler, texelData, unusedLevelRecord,
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)(texelData + *texelCoord * 0x10);
@@ -1304,7 +1304,7 @@ int _InterpreterTextureSamplerLoadTexel1D(sampler, texelData, unusedLevelRecord,
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerLoadTexel2D @ 0x97bd55dc (188 bytes) */
@@ -1321,30 +1321,30 @@ int _InterpreterTextureSamplerLoadTexel2D(sampler, texelData, levelRecord, texel
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)(texelData + (texelCoord[1] * *levelRecord + *texelCoord) * 0x10);
@@ -1352,7 +1352,7 @@ int _InterpreterTextureSamplerLoadTexel2D(sampler, texelData, levelRecord, texel
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerLoadTexel3D @ 0x97bd5698 (204 bytes) */
@@ -1369,30 +1369,30 @@ int _InterpreterTextureSamplerLoadTexel3D(sampler, texelData, levelRecord, texel
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)
@@ -1401,7 +1401,7 @@ int _InterpreterTextureSamplerLoadTexel3D(sampler, texelData, levelRecord, texel
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterNoiseGeneratorCreate @ 0x97bd5764 (60 bytes) */
@@ -1487,7 +1487,7 @@ int _InterpreterNoiseGeneratorSmoothHermiteCurve(noise, fraction, curve)
   fractionD = (double)fraction[3];
   twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
   curve[3] = (float)((double)(float)(fractionD * fractionD) * (threeConst - twiceD));
-  return;
+  return (int)noise;
 }
 
 /* _InterpreterNoiseGeneratorInterpolate @ 0x97bd5958 (100 bytes) */
@@ -1502,7 +1502,7 @@ int _InterpreterNoiseGeneratorInterpolate(noise, vecA, vecB, weight, result)
   result[1] = weight[1] * (vecB[1] - vecA[1]) + vecA[1];
   result[2] = weight[2] * (vecB[2] - vecA[2]) + vecA[2];
   result[3] = weight[3] * (vecB[3] - vecA[3]) + vecA[3];
-  return;
+  return (int)noise;
 }
 
 /* _InterpreterNoiseGeneratorInterpolatedNoise1D @ 0x97bd59bc (476 bytes) */
@@ -1904,7 +1904,7 @@ int _InterpreterRasterOpMachineAttachRuntimeCompiler(rasterOp, compiler)
   undefined4 compiler;
 {
   *(undefined4 *)(rasterOp + 4) = compiler;
-  return;
+  return (int)rasterOp;
 }
 
 /* _InterpreterRasterOpMachine_DepthTest @ 0x97bd6414 (236 bytes) */
@@ -2693,7 +2693,7 @@ int _InterpreterRasterOpMachine_BufferMask(machine, newColor, oldColor, outColor
     selectedChannel = newColor[3];
   }
   outColor[3] = selectedChannel;
-  return;
+  return (int)machine;
 }
 
 /* _InterpreterRasterOpMachineCalculateBlendingFactors @ 0x97bd78f4 (664 bytes) */
@@ -2720,7 +2720,7 @@ storeFactorOut:
     *factorOut = factorValue;
     factorOut[1] = factorValue;
     factorOut[2] = factorValue;
-    return;
+    return (int)factorMode;
   case 2:
     *factorOut = *srcColor;
     factorOut[1] = srcColor[1];
@@ -2745,7 +2745,7 @@ storeFactorOut2:
     alphaForComplement = (double)srcColor[3];
 loopStoreFactorOut:
     factorOut[3] = (float)(oneConst - alphaForComplement);
-    return;
+    return (int)factorMode;
   case 6:
     *factorOut = dstColor[3];
     factorOut[1] = dstColor[3];
@@ -2807,15 +2807,15 @@ storeFactorOut6:
     factorOut[3] = 1.0;
     *factorOut = factorValue;
     factorOut[1] = factorValue;
-    return;
+    return (int)factorMode;
   default:
-    return;
+    return (int)factorMode;
   }
   factorOut[2] = factorValue;
   factorValue = srcColor[3];
 storeFactorOut7:
   factorOut[3] = factorValue;
-  return;
+  return (int)factorMode;
 }
 
 /* _InterpreterRasterOpMachineUpdateStencilBuffer @ 0x97bd7bc8 (212 bytes) */
@@ -2833,7 +2833,7 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     newValue = *stencilPtr & ~(byte)writeMask;
     goto storeStencilPtr2;
   case 1:
-    return;
+    return (int)stencilOp;
   case 2:
     newValue = *stencilPtr & ~(byte)writeMask;
     goto setNewValue;
@@ -2853,7 +2853,7 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     break;
   case 5:
     *stencilPtr = *stencilPtr & ~(byte)writeMask | (byte)writeMask & ~*stencilPtr;
-    return;
+    return (int)stencilOp;
   case 6:
     newValue = *stencilPtr;
     wrappedValue = newValue + 1;
@@ -2863,16 +2863,16 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     wrappedValue = newValue - 1;
 storeStencilPtr:
     *stencilPtr = newValue & ~(byte)writeMask | wrappedValue & (byte)writeMask;
-    return;
+    return (int)stencilOp;
   default:
-    return;
+    return (int)stencilOp;
   }
   newValue = newValue & ~(byte)writeMask;
 setNewValue:
   newValue = newValue | (byte)referenceValue & (byte)writeMask;
 storeStencilPtr2:
   *stencilPtr = newValue;
-  return;
+  return (int)stencilOp;
 }
 
 /* _glpRTCAddAChunk_97bd7cbc @ 0x97bd7cbc (48 bytes) */
@@ -3049,7 +3049,7 @@ int _PPCRuntimeCompilerAttachEmulatorProgram(compiler, program)
   undefined4 program;
 {
   *(undefined4 *)(compiler + 0xe24) = program;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerSetOptionFlags @ 0x97bd7f74 (16 bytes) */
@@ -3058,7 +3058,7 @@ int _PPCRuntimeCompilerSetOptionFlags(compiler, optionFlags)
   uint optionFlags;
 {
   *(uint *)(compiler + 0xe50) = *(uint *)(compiler + 0xe50) | optionFlags;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerCalculateIndirectAddress @ 0x97bd7f84 (224 bytes) */
@@ -3090,7 +3090,7 @@ int _PPCRuntimeCompilerCalculateIndirectAddress(compiler, elementAddress, bankIn
   codeCursor[4] = *(ushort *)(bankIndex * 0xc + *(int *)(compiler + 0xe24) + 0x82) | 0x62f70000;
   codeCursor[5] = 0x7defba14;
   *(uint **)(compiler + 0xe30) = codeCursor + 6;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerLoadRegister @ 0x97bd8064 (2736 bytes) */
@@ -3967,7 +3967,7 @@ int _PPCRuntimeCompilerDirtyRegister(compiler, regIndex)
   *(undefined1 *)(record + 0x11) = 0xff;
   *(undefined1 *)(record + 0x12) = 0xff;
   *(undefined4 *)(record + 0x30) = 0;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerDirtyRegistersWithData @ 0x97bd99d4 (436 bytes) */

@@ -853,7 +853,7 @@ int TPPStreamCompiler__setOpimizationLevel(this, optimizationLevel)
   undefined4 optimizationLevel;
 {
   *(undefined4 *)(this + 0xc4) = optimizationLevel;
-  return;
+  return (int)this;
 }
 
 /* TPPStreamCompiler__setDebugOptions @ 0x97c34c70 (8 bytes) */
@@ -862,7 +862,7 @@ int TPPStreamCompiler__setDebugOptions(this, debugOptions)
   undefined4 debugOptions;
 {
   *(undefined4 *)(this + 0xc0) = debugOptions;
-  return;
+  return (int)this;
 }
 
 /* TPPStreamCompiler__getPPStream @ 0x97c34c78 (8 bytes) */

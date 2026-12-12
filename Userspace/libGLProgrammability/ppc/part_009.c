@@ -736,9 +736,9 @@ int TGenericLinker__RenumberLabels(this, chunk, oldLabel, newLabel)
       }
       chunk = *(unsigned char **)(chunk + 8);
     } while (chunk != (unsigned char *)0x0);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* TGenericLinker__RemoveUnusedRegisters @ 0x97bb3824 (820 bytes) */
@@ -4865,7 +4865,7 @@ int AddressTempAllocator__releaseTemporary(this, tempIndex)
   uint tempIndex;
 {
   *(undefined4 *)(tempIndex * 4 + *(int *)this) = 0;
-  return;
+  return (int)this;
 }
 
 /* __ZN18TemporaryAllocatorC2Ev @ 0x97bb9e8c (4 bytes) */

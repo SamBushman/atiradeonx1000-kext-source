@@ -2028,7 +2028,7 @@ int _UpdateScope(operationChunk, scopeDepth)
   case 0x57:
   case 0x6a:
     *scopeDepth = *scopeDepth + 1;
-    return;
+    return (int)operationChunk;
   case 0x58:
   case 0x5c:
   case 0x5d:
@@ -2051,9 +2051,9 @@ int _UpdateScope(operationChunk, scopeDepth)
   case 0x6b:
     *scopeDepth = *scopeDepth + -1;
 operationChunkCase58:
-    return;
+    return (int)operationChunk;
   default:
-    return;
+    return (int)operationChunk;
   }
 }
 
@@ -3385,7 +3385,7 @@ int _PPParserInherit(parser, sourceParser)
   *(undefined4 *)(parser + 0x20) = inheritedWord20;
   *(undefined4 *)(parser + 0x24) = inheritedWord24;
   *(undefined4 *)(parser + 0x28) = inheritedWord28;
-  return;
+  return (int)parser;
 }
 
 /* _PPParserDeclareNVAddressRegisters @ 0x97c10c44 (92 bytes) */

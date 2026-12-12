@@ -2320,7 +2320,7 @@ int _BlockAddSuccessor(fromBlock, toBlock)
     *(int *)(fromBlock + 0x14) = grownList;
     *(int *)(grownList + *(int *)(fromBlock + 0x10) * 4 + -4) = toBlock;
   }
-  return;
+  return (int)fromBlock;
 }
 
 /* _BlockAddPredecessor @ 0x97c0b0e4 (16 bytes) */

@@ -639,7 +639,7 @@ int _PPParserScopeAddMacro(scope, macro)
     *(undefined4 *)(macro + 0x18) = *(undefined4 *)(scope + 0xc);
   }
   *(int *)(scope + 0xc) = macro;
-  return;
+  return (int)scope;
 }
 
 /* _PPParserAddScope @ 0x97b7ce44 (60 bytes) */
@@ -660,7 +660,7 @@ int _PPParserAddScope(parser, scope)
   }
   *(int *)(parser + 0x44c) = scope;
   *(undefined4 *)(scope + 0x18) = *(undefined4 *)(parser + 0x1c);
-  return;
+  return (int)parser;
 }
 
 /* _PPParserInit @ 0x97b7ce80 (4 bytes) */
@@ -792,9 +792,9 @@ int _PPParserScopeAttachStream(scope, stream)
       *(int *)(identifier + 0x18) = stream;
       identifier = *(int *)(identifier + 0x20);
     } while (identifier != 0);
-    return;
+    return (int)scope;
   }
-  return;
+  return (int)scope;
 }
 
 /* _PPParserParse @ 0x97b7d094 (296 bytes) */

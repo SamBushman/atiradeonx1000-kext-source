@@ -878,8 +878,7 @@ int _uw_update_context(context, fs)
 {
   ((int (*)())_uw_update_context_1)(context,fs);
   *(undefined4 *)(context + 0x1c0) =
-       **(undefined4 **)(context + (uint)*(byte *)(fs + 0x39c) * 4);
-  return;
+       return (int)**(undefined4 **)(context + (uint)*(byte *)(fs + 0x39c) * 4);
 }
 
 /* _uw_init_context_1 @ 0x97c1b79c (132 bytes) */
@@ -1224,7 +1223,7 @@ int __Unwind_SetGR(context, index, new_value)
   uint new_value;
 {
   **(uint **)(context + index * 4) = new_value;
-  return;
+  return (int)context;
 }
 
 /* __Unwind_GetIP @ 0x97c1beec (8 bytes) */
@@ -1240,11 +1239,12 @@ int __Unwind_SetIP(context, new_value)
   uint new_value;
 {
   *(uint *)(context + 0x1c0) = new_value;
-  return;
+  return (int)context;
 }
 
 /* _init_dwarf_reg_size_table @ 0x97c1befc (1192 bytes) */
-int _init_dwarf_reg_size_table()
+int _init_dwarf_reg_size_table(arg0)
+  int arg0;
 {
   _dwarf_reg_size_table = 4;
   dwarfRegSizeTableEntry1_a7b7ea7d = 4;
@@ -1356,7 +1356,7 @@ int _init_dwarf_reg_size_table()
   dwarfRegSizeTableEntry107_a7b7eae7 = 0x10;
   dwarfRegSizeTableEntry108_a7b7eae8 = 0x10;
   dwarfRegSizeTableEntry109_a7b7eae9 = 4;
-  return;
+  return arg0;
 }
 
 /* _size_of_encoded_value_97c1c3a4 @ 0x97c1c3a4 (120 bytes) */
@@ -1511,7 +1511,7 @@ int ___register_frame_info_bases(fde, ob, tb, db)
   void *db;
 {
   if (*(int *)fde == 0) {
-    return;
+    return (int)fde;
   }
   *(undefined4 *)ob = 0xffffffff;
   *(void **)((int)ob + 4) = tb;
@@ -1521,7 +1521,7 @@ int ___register_frame_info_bases(fde, ob, tb, db)
   *(undefined4 *)((int)ob + 0x14) = 0;
   *(void **)((int)ob + 0x18) = _unseen_objects;
   _unseen_objects = ob;
-  return;
+  return (int)fde;
 }
 
 /* ___register_frame_info @ 0x97c1c65c (12 bytes) */
@@ -1541,9 +1541,9 @@ int ___register_frame(fde)
   if (*(int *)fde != 0) {
     ob = (void *)_malloc(0x1c);
     ((int (*)())___register_frame_info)(fde,ob);
-    return;
+    return (int)fde;
   }
-  return;
+  return (int)fde;
 }
 
 /* ___register_frame_info_table_bases @ 0x97c1c6c0 (68 bytes) */
@@ -1560,7 +1560,7 @@ int ___register_frame_info_table_bases(fde, ob, tb, db)
   *(undefined4 *)((int)ob + 0x10) = 0x5fe00000;
   *(void **)((int)ob + 0x18) = _unseen_objects;
   _unseen_objects = ob;
-  return;
+  return (int)fde;
 }
 
 /* ___register_frame_table @ 0x97c1c710 (68 bytes) */
@@ -2603,7 +2603,8 @@ int _fde_split(ob, fdeCompare, linear, erratic)
 }
 
 /* save_world @ 0x97c1dd00 (252 bytes) */
-int save_world()
+int save_world(arg0)
+  int arg0;
 {
   int r11In;
   int globalWord;
@@ -2611,9 +2612,9 @@ int save_world()
   globalWord = *(int *)PTR___cpu_has_altivec_a7b7c100;
   *(unsigned char **)(&STACKARG(0x0) + r11In) = ((unsigned int)__builtin_frame_address(0));
   if (globalWord == 0) {
-    return;
+    return arg0;
   }
-  return;
+  return arg0;
 }
 
 /* eh_rest_world_r10 @ 0x97c1de10 (264 bytes) */
@@ -2803,7 +2804,7 @@ int __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_(this, 
   unsigned char * this;
   undefined4 pool_allocator;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag @ 0x97c30d70 (196 bytes) */

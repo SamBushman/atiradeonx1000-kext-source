@@ -166,12 +166,12 @@ checkEqualRun:
     *codeCursor = vectorReg << 0x15 | (selectors >> (equalRunStart * -4 + 0x1c & 0x3f) & 0xf) << 0x10 | vectorReg << 0xb
               | 0x1000028c;
     *(uint **)(compiler + 0xe30) = codeCursor + 1;
-    return;
+    return (int)compiler;
   }
   if (ascendingRun == 4) {
     runStart = (swizzleWord & 0x3000000) >> 0x18;
     if (runStart == 0) {
-      return;
+      return (int)compiler;
     }
     registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
     runStart = runStart << 8;
@@ -199,7 +199,7 @@ loopStoreCodeWritePtr:
       codeWritePtr = codeCursor + 1;
       *(uint **)(compiler + 0xe30) = codeWritePtr;
       if (equalRunStart == 0) {
-        return;
+        return (int)compiler;
       }
       registerFields = vectorReg << 0x15 | vectorReg << 0x10 | registerFields;
       runStart = equalRunStart;
@@ -257,7 +257,7 @@ loopStoreCodeCursor2:
           }
           *(uint **)(compiler + 0xe30) = nextCursor;
           if (equalRunStart == 0) {
-            return;
+            return (int)compiler;
           }
           registerFields = vectorReg << 0x15 | vectorReg << 0x10 | registerFields;
           runStart = equalRunStart;
@@ -324,7 +324,7 @@ loopStoreCompiler:
             *(uint **)(compiler + 0xe30) = codeCursor + 1;
           }
           if (runStart == 0) {
-            return;
+            return (int)compiler;
           }
           registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
           goto loopSetRunStart;
@@ -390,14 +390,14 @@ loopStoreCompiler:
       codeWritePtr = codeCursor + 1;
       *(uint **)(compiler + 0xe30) = codeWritePtr;
       if (runStart == 0) {
-        return;
+        return (int)compiler;
       }
       registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
     }
     *codeWritePtr = registerFields | (4 - runStart) * 0x100 & 0x300 | 0x1000002c;
   }
   *(uint **)(compiler + 0xe30) = codeWritePtr + 1;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerFindVariableInfo @ 0x97bdaac8 (88 bytes) */
@@ -1090,7 +1090,7 @@ int _PPCRuntimeCompilerWriteEpilogNO(compiler)
   *codeCursor = 0x7ca32b78;
   codeCursor[1] = 0x4e800020;
   *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerWritePrologAV @ 0x97bdbb18 (1132 bytes) */
@@ -1368,7 +1368,7 @@ checkProgramInfo:
     codeCursor[1] = immediateHalf | 0x39ef0000;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 3;
   }
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerLoop @ 0x97bdc2d8 (92 bytes) */
@@ -1383,12 +1383,12 @@ int _PPCRuntimeCompilerLoop(compiler)
   if (wordsBack < 0x1fff) {
     *codeCursor = wordsBack * -4 & 0xfffc | 0x42000000;
     *(uint **)(compiler + 0xe30) = codeCursor + 1;
-    return;
+    return (int)compiler;
   }
   *codeCursor = 0x42400008;
   codeCursor[1] = (~wordsBack & 0xffffff) << 2 | 0x48000000;
   *(uint **)(compiler + 0xe30) = codeCursor + 2;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerCompileNO @ 0x97bdc334 (5348 bytes) */
@@ -4860,7 +4860,7 @@ int _PPCTextureSamplerSetProjectionEnabled(sampler, projectionEnabled)
   undefined4 projectionEnabled;
 {
   *(undefined4 *)(sampler + 0x20) = projectionEnabled;
-  return;
+  return (int)sampler;
 }
 
 /* _PPCTextureSamplerSetLodBiasEnabled @ 0x97be1c18 (8 bytes) */
@@ -4869,7 +4869,7 @@ int _PPCTextureSamplerSetLodBiasEnabled(sampler, lodBiasEnabled)
   undefined4 lodBiasEnabled;
 {
   *(undefined4 *)(sampler + 0x24) = lodBiasEnabled;
-  return;
+  return (int)sampler;
 }
 
 /* _PPCTextureSamplerAttachDerivatives @ 0x97be1c20 (12 bytes) */
@@ -6381,7 +6381,7 @@ int _PPCRasterOpMachineAttachRuntimeCompiler(machine, runtimeCompiler)
   undefined4 runtimeCompiler;
 {
   *(undefined4 *)(machine + 4) = runtimeCompiler;
-  return;
+  return (int)machine;
 }
 
 /* _PPCRasterOpMachine_DepthTestRTCAV @ 0x97be43cc (272 bytes) */

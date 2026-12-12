@@ -2227,7 +2227,7 @@ int _SetAtomValue(atable, atom, hashSlot)
   *(undefined4 *)(atom * 4 + *(int *)(atable + 0x28)) =
        *(undefined4 *)(hashSlot * 8 + *(int *)(atable + 0xc));
   *(int *)(hashSlot * 8 + *(int *)(atable + 0xc) + 4) = atom;
-  return;
+  return (int)atable;
 }
 
 /* _FindHashLoc @ 0x97b8595c (264 bytes) */

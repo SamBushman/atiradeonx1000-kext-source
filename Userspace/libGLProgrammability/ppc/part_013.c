@@ -494,12 +494,12 @@ int DeleteCompiler(compiler)
   unsigned char * compiler;
 {
   if (compiler == (unsigned char *)0x0) {
-    return;
+    return (int)compiler;
   }
                     
                     
   (**(code **)(*(int *)compiler + 4))(compiler);
-  return;
+  return (int)compiler;
 }
 
 /* GetBuiltInInitialSwizzle @ 0x97bca2c8 (748 bytes) */
@@ -2366,7 +2366,7 @@ int FunctionTable__setReturnVal(this, functionIndex, value)
   undefined4 value;
 {
   *(undefined4 *)(functionIndex * 0x18 + *(int *)this + 4) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setEmpty @ 0x97bccbb8 (20 bytes) */
@@ -2376,7 +2376,7 @@ int FunctionTable__setEmpty(this, functionIndex, value)
   undefined4 value;
 {
   *(undefined4 *)(functionIndex * 0x18 + *(int *)this + 8) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setNumParams @ 0x97bccbcc (20 bytes) */
@@ -2386,7 +2386,7 @@ int FunctionTable__setNumParams(this, functionIndex, value)
   int value;
 {
   *(int *)(functionIndex * 0x18 + *(int *)this + 0xc) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setFirstOp @ 0x97bccbe0 (20 bytes) */
@@ -2396,7 +2396,7 @@ int FunctionTable__setFirstOp(this, functionIndex, value)
   uint value;
 {
   *(uint *)(functionIndex * 0x18 + *(int *)this + 0x10) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setLastOp @ 0x97bccbf4 (20 bytes) */
@@ -2406,7 +2406,7 @@ int FunctionTable__setLastOp(this, functionIndex, value)
   uint value;
 {
   *(uint *)(functionIndex * 0x18 + *(int *)this + 0x14) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__updateForRemovingChunk @ 0x97bccc08 (168 bytes) */
@@ -2440,9 +2440,9 @@ int FunctionTable__updateForRemovingChunk(this, _PPStreamChunk)
       loopIndex = loopIndex + 1;
       entryOffset = entryOffset + 0x18;
     } while (loopIndex < *(int *)(this + 4));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__findFunction @ 0x97bcccb0 (132 bytes) */
@@ -3101,7 +3101,7 @@ setNegate:
     result[2] = -result[2];
     result[3] = -result[3];
   }
-  return;
+  return (int)machine;
 }
 
 /* _InterpreterTestCR @ 0x97bcdc40 (240 bytes) */
@@ -5752,7 +5752,7 @@ int _InterpreterTextureSamplerSetProjectionEnabled(sampler, enabled)
   undefined4 enabled;
 {
   *(undefined4 *)(sampler + 0x20) = enabled;
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerSetLodBiasEnabled @ 0x97bd360c (8 bytes) */
@@ -5761,6 +5761,6 @@ int _InterpreterTextureSamplerSetLodBiasEnabled(sampler, enabled)
   undefined4 enabled;
 {
   *(undefined4 *)(sampler + 0x24) = enabled;
-  return;
+  return (int)sampler;
 }
 

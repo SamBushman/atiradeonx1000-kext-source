@@ -3784,12 +3784,12 @@ int TIntermSymbol__traverse(this, intermTraverser)
   unsigned char * intermTraverser;
 {
   if (*(code **)intermTraverser == (code *)0x0) {
-    return;
+    return (int)this;
   }
                     
                     
   (**(code **)intermTraverser)(this,intermTraverser);
-  return;
+  return (int)this;
 }
 
 /* TIntermConstantUnion__traverse @ 0x97b97d54 (20 bytes) */
@@ -5440,7 +5440,7 @@ int TParseContext__recover(this)
   unsigned char * this;
 {
   *(undefined4 *)(this + 0x14) = 1;
-  return;
+  return (int)this;
 }
 
 /* TParseContext__error @ 0x97b9a7c4 (104 bytes) */

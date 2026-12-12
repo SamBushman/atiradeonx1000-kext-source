@@ -285,7 +285,7 @@ int __ZN5TType7setTypeE10TBasicTypeibbi(this, basicType, nominalSize, matrixFlag
        (matrixFlag & 1) << 10 |
        (nominalSize & 0xff) << 0xb | (basicType & 0x3f) << 0x13 | *(uint *)((int)this + 0x24) & 0xfe0001ff
   ;
-  return;
+  return (int)this;
 }
 
 /* __ZN5TType7setTypeE10TBasicTypeibPS_ @ 0x97c31388 (40 bytes) */
@@ -301,10 +301,10 @@ int __ZN5TType7setTypeE10TBasicTypeibPS_(this, basicType, nominalSize, matrixFla
        (nominalSize & 0xff) << 0xb | (basicType & 0x3f) << 0x13 | *(uint *)((int)this + 0x24) & 0xfe0003ff
   ;
   if (type == 0) {
-    return;
+    return (int)this;
   }
   *(undefined4 *)((int)this + 8) = *(undefined4 *)(type + 8);
-  return;
+  return (int)this;
 }
 
 /* TType__setTypeName @ 0x97c313b0 (132 bytes) */
@@ -384,7 +384,7 @@ int TType__changeQualifier(this, qualifier)
   int qualifier;
 {
   *(uint *)(this + 0x24) = qualifier << 0x19 | *(uint *)(this + 0x24) & 0x1ffffff;
-  return;
+  return (int)this;
 }
 
 /* TType__getNominalSize @ 0x97c314e8 (16 bytes) */
@@ -424,7 +424,7 @@ int std___Rb_tree_rotate_left(x, root)
   }
   *(unsigned char **)(x + 4) = y;
   *(unsigned char **)(y + 8) = x;
-  return;
+  return (int)x;
 }
 
 /* std___Rb_tree_rotate_right @ 0x97c31554 (92 bytes) */
@@ -457,7 +457,7 @@ int std___Rb_tree_rotate_right(x, root)
   }
   *(unsigned char **)(x + 4) = y;
   *(unsigned char **)(y + 0xc) = x;
-  return;
+  return (int)x;
 }
 
 /* __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_ @ 0x97c315b0 (200 bytes) */
@@ -832,7 +832,7 @@ int TIntermNode__setLine(this, line)
   int line;
 {
   *(int *)(this + 4) = line;
-  return;
+  return (int)this;
 }
 
 /* TIntermNode__getAsConstantUnion @ 0x97c31d70 (8 bytes) */

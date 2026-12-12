@@ -286,10 +286,10 @@ int __ZNSaIcE9constructEPcRKc(this, slot, value)
   char *value;
 {
   if (slot == (char *)0x0) {
-    return;
+    return (int)this;
   }
   *slot = *value;
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIcE7destroyEPc @ 0x97c17794 (4 bytes) */
@@ -419,10 +419,10 @@ int __ZNSaIwE9constructEPwRKw(this, p, val)
   unsigned char * val;
 {
   if (p == (unsigned char *)0x0) {
-    return;
+    return (int)this;
   }
   *(undefined4 *)p = *(undefined4 *)val;
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwE7destroyEPw @ 0x97c17858 (4 bytes) */

@@ -133,7 +133,7 @@ int __ZNSs4_Rep15_M_set_sharableEv(this)
   void *this;
 {
   *(undefined4 *)((int)this + 8) = 0;
-  return;
+  return (int)this;
 }
 
 /* __ZNSs9_M_mutateEmmm @ 0x97c13484 (260 bytes) */
@@ -202,7 +202,7 @@ int __ZNSs4_Rep13_M_set_leakedEv(this)
   void *this;
 {
   *(undefined4 *)((int)this + 8) = 0xffffffff;
-  return;
+  return (int)this;
 }
 
 /* std__string___M_leak_hard @ 0x97c135e8 (84 bytes) */

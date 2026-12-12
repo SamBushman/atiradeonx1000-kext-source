@@ -10489,9 +10489,9 @@ int _clearFuncInfoList(funcInfos, count)
       *(undefined4 *)(record + 0x10) = 0;
       count = count + -1;
     } while (count != 0);
-    return;
+    return (int)funcInfos;
   }
-  return;
+  return (int)funcInfos;
 }
 
 /* _UpdateFunctionIndex @ 0x97c05c24 (60 bytes) */
@@ -10687,9 +10687,9 @@ int _UpdateFunctionTable(oldKey, newKey0, newKey1, funcInfos, count)
       recordIndex = recordIndex + 1;
       count = count + -1;
     } while (count != 0);
-    return;
+    return (int)oldKey;
   }
-  return;
+  return (int)oldKey;
 }
 
 /* _FindFunctionIndex @ 0x97c06014 (48 bytes) */
@@ -11771,7 +11771,7 @@ int _EmbedSamplerParamIndices(stream)
   
   opChunk = **(int **)(stream + 0x20);
   if (opChunk == 0) {
-    return;
+    return (int)stream;
   }
   do {
     opcode = *(uint *)(opChunk + 0xc) >> 0x12 & 0xff;
@@ -11794,7 +11794,7 @@ int _EmbedSamplerParamIndices(stream)
 setOpChunk:
     opChunk = *(int *)(opChunk + 8);
     if (opChunk == 0) {
-      return;
+      return (int)stream;
     }
   } while( true );
 }
@@ -12188,7 +12188,7 @@ int _BitSetSetRangeEqualsInternal(bitSet, firstBit, endBit, value)
   uint wordByteOffset;
   
   if (endBit <= firstBit) {
-    return;
+    return (int)bitSet;
   }
   bitsLeft = endBit - firstBit;
   do {
@@ -12205,7 +12205,7 @@ int _BitSetSetRangeEqualsInternal(bitSet, firstBit, endBit, value)
     firstBit = firstBit + 1;
     bitsLeft = bitsLeft + -1;
   } while (bitsLeft != 0);
-  return;
+  return (int)bitSet;
 }
 
 /* _BitSetExpandEquals @ 0x97c07f7c (60 bytes) */
