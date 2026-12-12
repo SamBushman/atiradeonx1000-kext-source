@@ -115,7 +115,8 @@ def join_stmts(body):
     A trailing `/* ... */` comment is ignored when deciding whether a line is complete, a line inside a multi-line comment is never joined, and a continuation is only attempted for a line that
     holds an open parenthesis (a wrapped argument list); anything else is copied unchanged (the first version joined struct member lines that end in `/* -0x3b0 */` and swallowed code into the comment: the glprog image crashed)"""
     out = []; acc = None; incom = False; depth = 0
-    for ln in body.split('\n'):
+    lines = body.split('\n')
+    for idx, ln in enumerate(lines):
         st = ln.strip()
         if incom:
             out.append(ln)
@@ -131,6 +132,11 @@ def join_stmts(body):
         d = code.count('(') - code.count(')')
         if code and d > 0 and not code.endswith((';', '{', '}', ':')) and not code.startswith(('#', '//', '/*')):
             acc = ln.rstrip(); depth = d; continue
+        if code and d == 0 and re.search(r'[\w\]]$', code) and not code.startswith(('#', '//', '/*', 'return')) and (code.startswith('if') is False):   # `x = CALLNAME` with the argument list on the next line(s): `(first,last,...);`
+            k = idx + 1
+            while k < len(lines) and not lines[k].strip(): k += 1
+            if k < len(lines) and lines[k].strip().startswith('(') and '=' in code:
+                acc = ln.rstrip(); depth = 0; continue
         out.append(ln)
     if acc is not None: out.append(acc)
     return '\n'.join(out)
