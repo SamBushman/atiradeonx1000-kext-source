@@ -1,0 +1,1192 @@
+__DATA,__data	+0x1f0	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x1f4	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x1f8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x1fc	0x00080000	UNOWNED	-
+__DATA,__data	+0x200	0x00100000	UNOWNED	-
+__DATA,__data	+0x264	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__data	+0x268	0x00004000	UNOWNED	-
+__DATA,__data	+0x26c	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__data	+0xdd8	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0xddc	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0xde0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0xde4	0x00080000	UNOWNED	-
+__DATA,__data	+0xde8	0x00100000	UNOWNED	-
+__DATA,__data	+0xe4c	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__data	+0xe50	0x00004000	UNOWNED	-
+__DATA,__data	+0xe54	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__data	+0xfb4	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x1220	0x0000fd88	MID	arbProgramIrToText	@0xf620+0x768
+__DATA,__data	+0x12f8	0x0000f088	MID	arbIrPrintSourceOperand	@0xe1f0+0xe98
+__DATA,__data	+0x13d0	0x0000fc08	MID	arbProgramIrToText	@0xf620+0x5e8
+__DATA,__data	+0x163c	0x000087d8	MID	_gldChoosePixelFormat	@0x80b0+0x728
+__DATA,__data	+0x164c	0x000087dc	MID	_gldChoosePixelFormat	@0x80b0+0x72c
+__DATA,__data	+0x1684	0x000110f8	MID	arbProgramIrToText	@0xf620+0x1ad8
+__DATA,__data	+0x1690	0x00031080	MID	gld_getTextureFormatInfo	@0x30f60+0x120
+__DATA,__data	+0x16cc	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x16e4	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x1700	0x00011004	MID	arbProgramIrToText	@0xf620+0x19e4
+__DATA,__data	+0x1738	0x0001c000	MID	dxt5EncodeAlphaBlock	@0x1be50+0x1b0
+__DATA,__data	+0x1850	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x1860	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x18c0	0x0000a600	MID	gldPixelUnitBytes	@0xa3f0+0x210
+__DATA,__data	+0x1920	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x193c	0x00011004	MID	arbProgramIrToText	@0xf620+0x19e4
+__DATA,__data	+0x1974	0x0001c000	MID	dxt5EncodeAlphaBlock	@0x1be50+0x1b0
+__DATA,__data	+0x1b1c	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x1b2c	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x1bac	0x0000a600	MID	gldPixelUnitBytes	@0xa3f0+0x210
+__DATA,__data	+0x1bd0	0x000110f8	MID	arbProgramIrToText	@0xf620+0x1ad8
+__DATA,__data	+0x1cfc	0x00040aa0	UNOWNED	-
+__DATA,__data	+0x1d0c	0x00040aa0	UNOWNED	-
+__DATA,__data	+0x1f58	0x00100000	UNOWNED	-
+__DATA,__data	+0x1f68	0x00180000	UNOWNED	-
+__DATA,__data	+0x1fbc	0x00040ac0	UNOWNED	-
+__DATA,__data	+0x2188	0x00180000	UNOWNED	-
+__DATA,__data	+0x21a8	0x00080000	UNOWNED	-
+__DATA,__data	+0x22d8	0x00080000	UNOWNED	-
+__DATA,__data	+0x23dc	0x00005000	UNOWNED	-
+__DATA,__data	+0x23e0	0x00004320	UNOWNED	-
+__DATA,__data	+0x2400	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2404	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2424	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2428	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x2490	0x00005000	UNOWNED	-
+__DATA,__data	+0x2494	0x00004320	UNOWNED	-
+__DATA,__data	+0x24b4	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x24b8	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x24d8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x24dc	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x2524	0x00003200	UNOWNED	-
+__DATA,__data	+0x2544	0x00005000	UNOWNED	-
+__DATA,__data	+0x2548	0x00004320	UNOWNED	-
+__DATA,__data	+0x2568	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x256c	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x258c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2590	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x25f8	0x00005000	UNOWNED	-
+__DATA,__data	+0x25fc	0x00004320	UNOWNED	-
+__DATA,__data	+0x261c	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2620	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2640	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2644	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x26ac	0x00005000	UNOWNED	-
+__DATA,__data	+0x26b0	0x00004320	UNOWNED	-
+__DATA,__data	+0x26d0	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x26d4	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x26f4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x26f8	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x2760	0x00005000	UNOWNED	-
+__DATA,__data	+0x2764	0x00004320	UNOWNED	-
+__DATA,__data	+0x2784	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2788	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x27a8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x27ac	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x27f4	0x00003200	UNOWNED	-
+__DATA,__data	+0x2814	0x00005000	UNOWNED	-
+__DATA,__data	+0x2818	0x00004320	UNOWNED	-
+__DATA,__data	+0x2838	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x283c	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x285c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2860	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x28c8	0x00005000	UNOWNED	-
+__DATA,__data	+0x28cc	0x00004320	UNOWNED	-
+__DATA,__data	+0x28ec	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x28f0	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2910	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2914	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x295c	0x00005000	UNOWNED	-
+__DATA,__data	+0x2960	0x00004320	UNOWNED	-
+__DATA,__data	+0x2970	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2974	0x00043200	MID	fragmentTranslateRfr	@0x42e00+0x400
+__DATA,__data	+0x2984	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2988	0x00032000	MID	gld_uploadTextureLevel	@0x31940+0x6c0
+__DATA,__data	+0x29a4	0x000087d8	MID	_gldChoosePixelFormat	@0x80b0+0x728
+__DATA,__data	+0x2a44	0x000308c8	MID	gld_emitBoundUnitObjects	@0x308c0+0x8
+__DATA,__data	+0x2a48	0x000308cc	MID	gld_emitBoundUnitObjects	@0x308c0+0xc
+__DATA,__data	+0x2a4c	0x000308d0	MID	gld_emitBoundUnitObjects	@0x308c0+0x10
+__DATA,__data	+0x2a50	0x000308d4	MID	gld_emitBoundUnitObjects	@0x308c0+0x14
+__DATA,__data	+0x2a54	0x000308d8	MID	gld_emitBoundUnitObjects	@0x308c0+0x18
+__DATA,__data	+0x2a58	0x000308dc	MID	gld_emitBoundUnitObjects	@0x308c0+0x1c
+__DATA,__data	+0x2a5c	0x000308e0	MID	gld_emitBoundUnitObjects	@0x308c0+0x20
+__DATA,__data	+0x2a60	0x000308e4	MID	gld_emitBoundUnitObjects	@0x308c0+0x24
+__DATA,__data	+0x2a64	0x000308e8	MID	gld_emitBoundUnitObjects	@0x308c0+0x28
+__DATA,__data	+0x2a68	0x000308ec	MID	gld_emitBoundUnitObjects	@0x308c0+0x2c
+__DATA,__data	+0x2a6c	0x000308f0	MID	gld_emitBoundUnitObjects	@0x308c0+0x30
+__DATA,__data	+0x2a70	0x000308f4	MID	gld_emitBoundUnitObjects	@0x308c0+0x34
+__DATA,__data	+0x2a74	0x000308f8	MID	gld_emitBoundUnitObjects	@0x308c0+0x38
+__DATA,__data	+0x2a78	0x000308fc	MID	gld_emitBoundUnitObjects	@0x308c0+0x3c
+__DATA,__data	+0x2a7c	0x00030900	MID	gld_emitBoundUnitObjects	@0x308c0+0x40
+__DATA,__data	+0x2a80	0x00030904	MID	gld_emitBoundUnitObjects	@0x308c0+0x44
+__DATA,__data	+0x2a8c	0x00030910	MID	gld_emitBoundUnitObjects	@0x308c0+0x50
+__DATA,__data	+0x2ae8	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__data	+0x2aec	0x00004000	UNOWNED	-
+__DATA,__data	+0x2af0	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__data	+0x2af4	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__data	+0x2af8	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__data	+0x2afc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__data	+0x2b00	0x00080000	UNOWNED	-
+__DATA,__data	+0x2b04	0x00100000	UNOWNED	-
+__DATA,__data	+0x2fb8	0x0003060c	MID	gld_compressAlphaBlock	@0x305b0+0x5c
+__DATA,__data	+0x309c	0x000d0000	MID	vsDisassembleLine	@0xcff30+0xd0
+__DATA,__data	+0x30a8	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x30c8	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x30cc	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x30d0	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x30d4	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x3170	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x3180	0x000d0000	MID	vsDisassembleLine	@0xcff30+0xd0
+__DATA,__data	+0x3184	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x3188	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x318c	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x3190	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x3194	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__data	+0x4784	0x0000200c	MID	run_routines	@0x1f70+0x9c
+__DATA,__data	+0x47bc	0x0000200c	MID	run_routines	@0x1f70+0x9c
+__DATA,__data	+0x5974	0x00002008	MID	run_routines	@0x1f70+0x98
+__DATA,__data	+0x8de8	0x00030000	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x540
+__DATA,__data	+0xadf8	0x00030000	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x540
+__DATA,__data	+0xdb84	0x00030000	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x540
+__DATA,__nl_symbol_ptr	+0x60	0x0002bbc0	UNOWNED	-
+__DATA,__nl_symbol_ptr	+0x128	0x000627e0	UNOWNED	-
+__DATA,__nl_symbol_ptr	+0x130	0x000772f0	UNOWNED	-
+__DATA,__nl_symbol_ptr	+0x240	0x0004c550	UNOWNED	-
+__DATA,__const	+0x97c	0x000e2ac4	UNOWNED	-
+__DATA,__const	+0xaac	0x000e2950	UNOWNED	-
+__DATA,__const	+0xb04	0x000e2974	UNOWNED	-
+__DATA,__const	+0xb08	0x000e86ec	UNOWNED	-
+__DATA,__const	+0xb5c	0x000e2998	UNOWNED	-
+__DATA,__const	+0xb60	0x000e86e8	UNOWNED	-
+__DATA,__const	+0xbb4	0x000e2884	UNOWNED	-
+__DATA,__const	+0xbb8	0x000e86e4	UNOWNED	-
+__DATA,__const	+0xc0c	0x000e28cc	UNOWNED	-
+__DATA,__const	+0xc10	0x000e86e0	UNOWNED	-
+__DATA,__const	+0xc64	0x000e28a8	UNOWNED	-
+__DATA,__const	+0xc68	0x000e86dc	UNOWNED	-
+__DATA,__const	+0xcc0	0x000e86d8	UNOWNED	-
+__DATA,__const	+0xd14	0x000e29bc	UNOWNED	-
+__DATA,__const	+0xd18	0x000e86d4	UNOWNED	-
+__DATA,__const	+0xd6c	0x000e29e0	UNOWNED	-
+__DATA,__const	+0xd70	0x000e86d0	UNOWNED	-
+__DATA,__const	+0xdc8	0x000e87dc	UNOWNED	-
+__DATA,__const	+0xe20	0x000e87e0	UNOWNED	-
+__DATA,__const	+0xfd0	0x00106800	UNOWNED	-
+__DATA,__const	+0x1320	0x0010451c	UNOWNED	-
+__DATA,__const	+0x14ac	0x0010dcfc	UNOWNED	-
+__DATA,__const	+0x15d4	0x0010dd4c	UNOWNED	-
+__DATA,__const	+0x1a48	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__const	+0x1a58	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__const	+0x1b58	0x00010000	MID	arbProgramIrToText	@0xf620+0x9e0
+__DATA,__const	+0x1c84	0x0010dcfc	UNOWNED	-
+__DATA,__const	+0x1cc8	0x001281e8	UNOWNED	-
+__DATA,__const	+0x1ccc	0x001281ec	UNOWNED	-
+__DATA,__const	+0x1d38	0x00189764	UNOWNED	-
+__DATA,__const	+0x1d44	0x00187588	UNOWNED	-
+__DATA,__const	+0x1d48	0x0012dd50	UNOWNED	-
+__DATA,__const	+0x1d4c	0x0012ab70	UNOWNED	-
+__DATA,__const	+0x1d90	0x0012841c	UNOWNED	-
+__DATA,__const	+0x1dac	0x0010dd4c	UNOWNED	-
+__DATA,__const	+0x1e10	0x0010ddf4	UNOWNED	-
+__DATA,__const	+0x1e1c	0x0010def8	UNOWNED	-
+__DATA,__const	+0x1e60	0x00129670	UNOWNED	-
+__DATA,__const	+0x1e64	0x00129674	UNOWNED	-
+__DATA,__const	+0x1ee0	0x0012dd48	UNOWNED	-
+__DATA,__const	+0x1ee4	0x0012ab78	UNOWNED	-
+__DATA,__const	+0x1f08	0x00129400	UNOWNED	-
+__DATA,__const	+0x1f28	0x00129ea0	UNOWNED	-
+__DATA,__const	+0x1f44	0x0010dd4c	UNOWNED	-
+__DATA,__const	+0x1fb0	0x0010ddf4	UNOWNED	-
+__DATA,__const	+0x1fbc	0x0010def8	UNOWNED	-
+__DATA,__const	+0x2000	0x00129670	UNOWNED	-
+__DATA,__const	+0x2004	0x00129674	UNOWNED	-
+__DATA,__const	+0x20a8	0x00129400	UNOWNED	-
+__DATA,__const	+0x20c8	0x00129ea0	UNOWNED	-
+__DATA,__const	+0x20e4	0x0010dd4c	UNOWNED	-
+__DATA,__const	+0x234c	0x0010dcfc	UNOWNED	-
+__DATA,__const	+0x2390	0x001281e8	UNOWNED	-
+__DATA,__const	+0x2394	0x001281ec	UNOWNED	-
+__DATA,__const	+0x240c	0x00187588	UNOWNED	-
+__DATA,__const	+0x2438	0x00191708	UNOWNED	-
+__DATA,__const	+0x2458	0x0012841c	UNOWNED	-
+__DATA,__const	+0x245c	0x0010f388	UNOWNED	-
+__DATA,__const	+0x2474	0x0010dd4c	UNOWNED	-
+__DATA,__const	+0x256c	0x00195470	UNOWNED	-
+__DATA,__const	+0x25b4	0x001961b0	UNOWNED	-
+__DATA,__const	+0x2604	0x00195644	UNOWNED	-
+__DATA,__const	+0x2608	0x00195648	UNOWNED	-
+__DATA,__const	+0x26e8	0x0019a468	UNOWNED	-
+__DATA,__const	+0x2708	0x0019a8cc	UNOWNED	-
+__DATA,__const	+0x270c	0x0019a8d0	UNOWNED	-
+__DATA,__const	+0x2710	0x0019aca8	UNOWNED	-
+__DATA,__const	+0x2714	0x0019acac	UNOWNED	-
+__DATA,__const	+0x2734	0x0019aad8	UNOWNED	-
+__DATA,__const	+0x2738	0x0019ab58	UNOWNED	-
+__DATA,__const	+0x273c	0x0019ab5c	UNOWNED	-
+__DATA,__const	+0x2744	0x000e2ac4	UNOWNED	-
+__DATA,__const	+0x2748	0x0019ac28	UNOWNED	-
+__DATA,__const	+0x27d8	0x0019a8cc	UNOWNED	-
+__DATA,__const	+0x27dc	0x0019a8d0	UNOWNED	-
+__DATA,__const	+0x27e0	0x0019aca8	UNOWNED	-
+__DATA,__const	+0x27e4	0x0019acac	UNOWNED	-
+__DATA,__const	+0x2814	0x000e2ac4	UNOWNED	-
+__DATA,__const	+0x2818	0x0019ac28	UNOWNED	-
+__DATA,__const	+0x2874	0x00195470	UNOWNED	-
+__DATA,__const	+0x28e4	0x0019fcc4	UNOWNED	-
+__DATA,__const	+0x290c	0x00195644	UNOWNED	-
+__DATA,__const	+0x2910	0x00195648	UNOWNED	-
+__DATA,__gcc_except_tab	+0x30	0x00003400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x38	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x60	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x6c	0x00003400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x74	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x9c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xa4	0x0000c000	MID	textPrintDoubleShortest	@0xbfa0+0x60
+__DATA,__gcc_except_tab	+0xa8	0x0001f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0xe0	0x0000b800	MID	gld_updateCurrentVertexArray	@0xb750+0xb0
+__DATA,__gcc_except_tab	+0x110	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x118	0x0000e000	MID	arbIrPrintSizeTypeSuffix	@0xdf50+0xb0
+__DATA,__gcc_except_tab	+0x120	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x148	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x150	0x00008c00	MID	_gldGetRendererInfo	@0x8a50+0x1b0
+__DATA,__gcc_except_tab	+0x188	0x0000f000	MID	arbIrPrintSourceOperand	@0xe1f0+0xe10
+__DATA,__gcc_except_tab	+0x190	0x00012400	MID	arbProgramIrToText	@0xf620+0x2de0
+__DATA,__gcc_except_tab	+0x1c0	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x1ec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1f4	0x0000d400	MID	arbIrPrintDestinationOperand	@0xd380+0x80
+__DATA,__gcc_except_tab	+0x220	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x22c	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x258	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x260	0x0000d400	MID	arbIrPrintDestinationOperand	@0xd380+0x80
+__DATA,__gcc_except_tab	+0x28c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x298	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2c4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2d0	0x00009800	MID	gld_decodeProgramOperandOffset_frag_000097fc	@0x97fc+0x4
+__DATA,__gcc_except_tab	+0x2d4	0x00067c00	MID	arbEmitIlMad	@0x67ac0+0x140
+__DATA,__gcc_except_tab	+0x2fc	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x330	0x00028400	MID	gld_readPixelsViaBlit	@0x28350+0xb0
+__DATA,__gcc_except_tab	+0x338	0x00030400	MID	gldCompressedImageBytes	@0x303d0+0x30
+__DATA,__gcc_except_tab	+0x35c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x364	0x0002fc00	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x140
+__DATA,__gcc_except_tab	+0x390	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x3c4	0x00028400	MID	gld_readPixelsViaBlit	@0x28350+0xb0
+__DATA,__gcc_except_tab	+0x3cc	0x00030400	MID	gldCompressedImageBytes	@0x303d0+0x30
+__DATA,__gcc_except_tab	+0x3f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3f8	0x0002fc00	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x140
+__DATA,__gcc_except_tab	+0x428	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x430	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x438	0x00008400	MID	_gldChoosePixelFormat	@0x80b0+0x350
+__DATA,__gcc_except_tab	+0x45c	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x488	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x490	0x00008800	MID	_gldChoosePixelFormat	@0x80b0+0x750
+__DATA,__gcc_except_tab	+0x498	0x00011800	MID	arbProgramIrToText	@0xf620+0x21e0
+__DATA,__gcc_except_tab	+0x4bc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4c4	0x00011000	MID	arbProgramIrToText	@0xf620+0x19e0
+__DATA,__gcc_except_tab	+0x4cc	0x00018400	MID	glCopyPixels_impl	@0x18120+0x2e0
+__DATA,__gcc_except_tab	+0x4f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4fc	0x00005000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x504	0x00011000	MID	arbProgramIrToText	@0xf620+0x19e0
+__DATA,__gcc_except_tab	+0x52c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x534	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x53c	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x564	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x56c	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x59c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5a8	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x5b0	0x00011800	MID	arbProgramIrToText	@0xf620+0x21e0
+__DATA,__gcc_except_tab	+0x5e0	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x610	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x618	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x648	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x650	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x680	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x688	0x00008400	MID	_gldChoosePixelFormat	@0x80b0+0x350
+__DATA,__gcc_except_tab	+0x690	0x0000a800	MID	gld_computePixelStoreLayout	@0xa6e0+0x120
+__DATA,__gcc_except_tab	+0x6b8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x6c0	0x00007400	MID	_gldAttachDrawable	@0x70d0+0x330
+__DATA,__gcc_except_tab	+0x6c8	0x00008c00	MID	_gldGetRendererInfo	@0x8a50+0x1b0
+__DATA,__gcc_except_tab	+0x6f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x6f8	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x700	0x00014400	MID	arbProgramIrToText	@0xf620+0x4de0
+__DATA,__gcc_except_tab	+0x724	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x72c	0x0000f800	MID	arbProgramIrToText	@0xf620+0x1e0
+__DATA,__gcc_except_tab	+0x734	0x00012800	MID	arbProgramIrToText	@0xf620+0x31e0
+__DATA,__gcc_except_tab	+0x750	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x758	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x760	0x00029800	MID	glReadPixels_impl	@0x29294+0x56c
+__DATA,__gcc_except_tab	+0x784	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x78c	0x00010800	MID	arbProgramIrToText	@0xf620+0x11e0
+__DATA,__gcc_except_tab	+0x794	0x00029800	MID	glReadPixels_impl	@0x29294+0x56c
+__DATA,__gcc_except_tab	+0x7b8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x7c0	0x0001ac00	MID	gld_swapBuffersImpl	@0x1a9d0+0x230
+__DATA,__gcc_except_tab	+0x7c4	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x7c8	0x00029800	MID	glReadPixels_impl	@0x29294+0x56c
+__DATA,__gcc_except_tab	+0x7f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x7f8	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x828	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x834	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x864	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x86c	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x874	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x89c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x8a4	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x8d4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x900	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x908	0x0000b000	MID	gld_ensureTextureAgpRefBacking	@0xaef4+0x10c
+__DATA,__gcc_except_tab	+0x910	0x00029800	MID	glReadPixels_impl	@0x29294+0x56c
+__DATA,__gcc_except_tab	+0x934	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x93c	0x00015800	MID	arbProgramIrToText	@0xf620+0x61e0
+__DATA,__gcc_except_tab	+0x944	0x00017000	MID	gld_bufferEnumToIndex	@0x16fc0+0x40
+__DATA,__gcc_except_tab	+0x968	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x974	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x9a0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x9a8	0x0000d000	MID	arbIrPrintDeclSizeSuffix	@0xce90+0x170
+__DATA,__gcc_except_tab	+0x9b0	0x00014400	MID	arbProgramIrToText	@0xf620+0x4de0
+__DATA,__gcc_except_tab	+0x9d8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x9e0	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x9e8	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0xa10	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xa18	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0xa48	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xa50	0x0000e400	MID	arbIrPrintSourceOperand	@0xe1f0+0x210
+__DATA,__gcc_except_tab	+0xa80	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xa88	0x0000e400	MID	arbIrPrintSourceOperand	@0xe1f0+0x210
+__DATA,__gcc_except_tab	+0xac4	0x00013c00	MID	arbProgramIrToText	@0xf620+0x45e0
+__DATA,__gcc_except_tab	+0xac8	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0xaf4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xb00	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0xb30	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xb38	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0xb40	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0xb68	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xb70	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0xb78	0x00008c00	MID	_gldGetRendererInfo	@0x8a50+0x1b0
+__DATA,__gcc_except_tab	+0xba8	0x00014c00	MID	arbProgramIrToText	@0xf620+0x55e0
+__DATA,__gcc_except_tab	+0xbe4	0x0002c800	MID	gld_initContextHardwareState	@0x2c790+0x70
+__DATA,__gcc_except_tab	+0xbec	0x00035400	MID	glCopyTexSubImage_impl	@0x353a0+0x60
+__DATA,__gcc_except_tab	+0xc14	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xc1c	0x00034800	MID	glGenerateMipmap_impl	@0x34200+0x600
+__DATA,__gcc_except_tab	+0xc24	0x0004e400	MID	gldValidateTextureUnits	@0x4def0+0x510
+__DATA,__gcc_except_tab	+0xc48	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xc50	0x00045400	MID	fragmentTranslateDsl	@0x44c90+0x770
+__DATA,__gcc_except_tab	+0xc58	0x0004e400	MID	gldValidateTextureUnits	@0x4def0+0x510
+__DATA,__gcc_except_tab	+0xc80	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xc88	0x00034800	MID	glGenerateMipmap_impl	@0x34200+0x600
+__DATA,__gcc_except_tab	+0xc90	0x0004e400	MID	gldValidateTextureUnits	@0x4def0+0x510
+__DATA,__gcc_except_tab	+0xcb4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xcbc	0x00045400	MID	fragmentTranslateDsl	@0x44c90+0x770
+__DATA,__gcc_except_tab	+0xcc4	0x0004e400	MID	gldValidateTextureUnits	@0x4def0+0x510
+__DATA,__gcc_except_tab	+0xcec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xcf4	0x00006400	MID	_gldReclaimBuffer	@0x6340+0xc0
+__DATA,__gcc_except_tab	+0xcfc	0x00009000	MID	_gldGetTextureLevelInfo	@0x8f60+0xa0
+__DATA,__gcc_except_tab	+0xd24	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xd2c	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0xd30	0x00005000	UNOWNED	-
+__DATA,__gcc_except_tab	+0xd5c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xd64	0x0001a400	MID	glFlush_impl	@0x1a280+0x180
+__DATA,__gcc_except_tab	+0xd68	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0xd94	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xd9c	0x0002d400	MID	gldPackColorForSurfaceFormat	@0x2d2b0+0x150
+__DATA,__gcc_except_tab	+0xda0	0x00001800	MID	cxa_atexit_check_1	@0x17b8+0x48
+__DATA,__gcc_except_tab	+0xdd4	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0xe00	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xe08	0x0000dc00	MID	arbIrPrintDestinationOperand	@0xd380+0x880
+__DATA,__gcc_except_tab	+0xe38	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xe40	0x00008400	MID	_gldChoosePixelFormat	@0x80b0+0x350
+__DATA,__gcc_except_tab	+0xe48	0x0000bc00	MID	_gldReclaimVertexArray	@0xbb40+0xc0
+__DATA,__gcc_except_tab	+0xe78	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0xe7c	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0xeb0	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0xeb4	0x00012000	MID	arbProgramIrToText	@0xf620+0x29e0
+__DATA,__gcc_except_tab	+0xedc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xee4	0x0001f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0xf14	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xf1c	0x00007400	MID	_gldAttachDrawable	@0x70d0+0x330
+__DATA,__gcc_except_tab	+0xf40	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xf48	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0xf50	0x000c3c00	MID	psnDecTryRebindAddressWithRollback	@0xc38a0+0x360
+__DATA,__gcc_except_tab	+0xf7c	0x000ba400	MID	extvsOptimizeProgram	@0xb9f10+0x4f0
+__DATA,__gcc_except_tab	+0xf84	0x000be400	MID	psnDecDecodeFragmentProgram	@0xbde70+0x590
+__DATA,__gcc_except_tab	+0xfa8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xfb0	0x000c2400	MID	psnDecEncodeHwWords	@0xc1f80+0x480
+__DATA,__gcc_except_tab	+0xfe0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0xfe8	0x00017c00	MID	gld_postDisplayNotification	@0x17b20+0xe0
+__DATA,__gcc_except_tab	+0xfec	0x0000d800	MID	arbIrPrintDestinationOperand	@0xd380+0x480
+__DATA,__gcc_except_tab	+0x1018	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1020	0x00026800	MID	gld_bindProgramObject	@0x26650+0x1b0
+__DATA,__gcc_except_tab	+0x1024	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1058	0x00010800	MID	arbProgramIrToText	@0xf620+0x11e0
+__DATA,__gcc_except_tab	+0x105c	0x00014400	MID	arbProgramIrToText	@0xf620+0x4de0
+__DATA,__gcc_except_tab	+0x1094	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x10ec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x10f4	0x00015800	MID	arbProgramIrToText	@0xf620+0x61e0
+__DATA,__gcc_except_tab	+0x10f8	0x00013000	MID	arbProgramIrToText	@0xf620+0x39e0
+__DATA,__gcc_except_tab	+0x1128	0x00035000	MID	glGenerateMipmap_impl	@0x34200+0xe00
+__DATA,__gcc_except_tab	+0x1130	0x00039400	MID	gldPrimInlineLineStrip	@0x39330+0xd0
+__DATA,__gcc_except_tab	+0x1154	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x115c	0x00044c00	MID	fragmentTranslateWhile	@0x44ac0+0x140
+__DATA,__gcc_except_tab	+0x1160	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x1180	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1188	0x00073800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x118c	0x00007400	MID	_gldAttachDrawable	@0x70d0+0x330
+__DATA,__gcc_except_tab	+0x11bc	0x0009a800	MID	ffvpEmitFogDistance	@0x9a590+0x270
+__DATA,__gcc_except_tab	+0x11c4	0x000a0400	MID	glBindProgramARB_impl	@0xa0380+0x80
+__DATA,__gcc_except_tab	+0x11f0	0x000b0800	MID	gld_compileFragmentProgram	@0xafe40+0x9c0
+__DATA,__gcc_except_tab	+0x11f4	0x0003c800	MID	extvsTranslateShaderObject	@0x3c400+0x400
+__DATA,__gcc_except_tab	+0x1228	0x00010c00	MID	arbProgramIrToText	@0xf620+0x15e0
+__DATA,__gcc_except_tab	+0x122c	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x124c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1254	0x00016c00	MID	glBitmap_impl	@0x16670+0x590
+__DATA,__gcc_except_tab	+0x1258	0x0000e400	MID	arbIrPrintSourceOperand	@0xe1f0+0x210
+__DATA,__gcc_except_tab	+0x1280	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1288	0x00032400	MID	gldTextureMakeResident	@0x32100+0x300
+__DATA,__gcc_except_tab	+0x128c	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__gcc_except_tab	+0x12b4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x12bc	0x00070000	MID	evsAllocLocalConstantRegisters	@0x6fdd0+0x230
+__DATA,__gcc_except_tab	+0x12c0	0x0000a800	MID	gld_computePixelStoreLayout	@0xa6e0+0x120
+__DATA,__gcc_except_tab	+0x1314	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x131c	0x00015000	MID	arbProgramIrToText	@0xf620+0x59e0
+__DATA,__gcc_except_tab	+0x1324	0x0001fc00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1348	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1350	0x0001f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1358	0x0002e400	MID	gld_buildTextureHardwareState	@0x2ddf0+0x610
+__DATA,__gcc_except_tab	+0x137c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1384	0x0002dc00	MID	gldPackColorForSurfaceFormat	@0x2d2b0+0x950
+__DATA,__gcc_except_tab	+0x138c	0x00035000	MID	glGenerateMipmap_impl	@0x34200+0xe00
+__DATA,__gcc_except_tab	+0x13b8	0x0008e000	MID	arbfpProgramString	@0x8df50+0xb0
+__DATA,__gcc_except_tab	+0x13c0	0x0008f400	MID	arbfpFetchParameterValue	@0x8ebb0+0x850
+__DATA,__gcc_except_tab	+0x13cc	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x13ec	0x0012d400	MID	pass_flatten_ifs	@0x12d2f0+0x110
+__DATA,__gcc_except_tab	+0x13f4	0x0012e800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1400	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1420	0x00141400	MID	PostPack__buildLaneMap	@0x1411dc+0x224
+__DATA,__gcc_except_tab	+0x1428	0x00142800	MID	PostPack__getNeededLaneMask	@0x1427a4+0x5c
+__DATA,__gcc_except_tab	+0x1434	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1454	0x00159800	MID	Inst__normalizeCompareOpcode	@0x159794+0x6c
+__DATA,__gcc_except_tab	+0x145c	0x0015b000	MID	Inst__takeOutCommonFactor	@0x15a68c+0x974
+__DATA,__gcc_except_tab	+0x1468	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x148c	0x00001800	MID	cxa_atexit_check_1	@0x17b8+0x48
+__DATA,__gcc_except_tab	+0x1494	0x00002280	MID	__keymgr_get_and_lock_processwide_ptr_stub_0000226c	@0x226c+0x14
+__DATA,__gcc_except_tab	+0x149c	0x0000229c	MID	our_atexit	@0x228c+0x10
+__DATA,__gcc_except_tab	+0x14b4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x14c8	0x00002764	MID	atexit	@0x2748+0x1c
+__DATA,__gcc_except_tab	+0x14d0	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x14fc	0x00002e38	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1504	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1530	0x000051a0	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1538	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1564	0x000054a8	UNOWNED	-
+__DATA,__gcc_except_tab	+0x156c	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1584	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1590	0x00014000	MID	arbProgramIrToText	@0xf620+0x49e0
+__DATA,__gcc_except_tab	+0x1598	0x00005688	MID	_gldSetInteger	@0x5630+0x58
+__DATA,__gcc_except_tab	+0x15a0	0x00005694	MID	_gldSetInteger	@0x5630+0x64
+__DATA,__gcc_except_tab	+0x15b8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x15c4	0x0000d000	MID	arbIrPrintDeclSizeSuffix	@0xce90+0x170
+__DATA,__gcc_except_tab	+0x15cc	0x000057d4	MID	_gldSetInteger	@0x5630+0x1a4
+__DATA,__gcc_except_tab	+0x15d4	0x000057dc	MID	_gldSetInteger	@0x5630+0x1ac
+__DATA,__gcc_except_tab	+0x15ec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x15f8	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x1600	0x0000597c	MID	_gldSetInteger	@0x5630+0x34c
+__DATA,__gcc_except_tab	+0x1608	0x00005984	MID	_gldSetInteger	@0x5630+0x354
+__DATA,__gcc_except_tab	+0x1620	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1634	0x00005a70	MID	_gldSetInteger	@0x5630+0x440
+__DATA,__gcc_except_tab	+0x163c	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1654	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1660	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x1668	0x00005cfc	MID	_gldGetInteger	@0x5aa0+0x25c
+__DATA,__gcc_except_tab	+0x1670	0x00005d24	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1688	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x169c	0x00005e74	MID	gld_waitBufferStamp	@0x5db0+0xc4
+__DATA,__gcc_except_tab	+0x16a4	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x16d0	0x0000604c	MID	_gldGetMemoryPluginData	@0x6020+0x2c
+__DATA,__gcc_except_tab	+0x16d8	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x16f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1704	0x000061f8	MID	_gldTestMemoryPluginData	@0x61b0+0x48
+__DATA,__gcc_except_tab	+0x170c	0x00006724	MID	_gldCreateContext	@0x6700+0x24
+__DATA,__gcc_except_tab	+0x1730	0x00012800	MID	arbProgramIrToText	@0xf620+0x31e0
+__DATA,__gcc_except_tab	+0x1738	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x1760	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1768	0x00016c00	MID	glBitmap_impl	@0x16670+0x590
+__DATA,__gcc_except_tab	+0x17a4	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x17d4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x17dc	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x17e4	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x180c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1814	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1844	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1850	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x1880	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1888	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1890	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x18b8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x18c0	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x18f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x18fc	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x192c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1934	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x193c	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1964	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x196c	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x199c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x19a8	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x19d8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x19e0	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x19e8	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1a10	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1a18	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0x1a48	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1a54	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1a84	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1a8c	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1a94	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1abc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1ac4	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1af4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1b00	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1b30	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1b38	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1b40	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1b68	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1b70	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1ba0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1bac	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1bdc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1be4	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1bec	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x1c14	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1c1c	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0x1c4c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1c58	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1c88	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1c90	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1c98	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1cc0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1cc8	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x1cf8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1d04	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1d34	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1d3c	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1d44	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1d6c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1d74	0x00009000	MID	_gldGetTextureLevelInfo	@0x8f60+0xa0
+__DATA,__gcc_except_tab	+0x1da4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1db0	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0x1de0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1de8	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1df0	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1e18	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1e20	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x1e50	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1e5c	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x1e8c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1e94	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1e9c	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1ec4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1ecc	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1efc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1f08	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x1f38	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1f40	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1f48	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x1f70	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1f78	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x1fa8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1fb4	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x1fe4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x1fec	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x1ff4	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x201c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2024	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x2054	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2060	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x2090	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2098	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x20a0	0x00006400	MID	_gldReclaimBuffer	@0x6340+0xc0
+__DATA,__gcc_except_tab	+0x20c8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x20d0	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x210c	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2110	0x00006400	MID	_gldReclaimBuffer	@0x6340+0xc0
+__DATA,__gcc_except_tab	+0x2144	0x0000f400	MID	arbIrPrintTextureOperand	@0xf250+0x1b0
+__DATA,__gcc_except_tab	+0x214c	0x00014c00	MID	arbProgramIrToText	@0xf620+0x55e0
+__DATA,__gcc_except_tab	+0x217c	0x0001c400	MID	dxtCompressImage	@0x1c380+0x80
+__DATA,__gcc_except_tab	+0x2184	0x00025800	MID	gld_gatherProgramConstants	@0x24fe0+0x820
+__DATA,__gcc_except_tab	+0x21ac	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x21b4	0x00017c00	MID	gld_postDisplayNotification	@0x17b20+0xe0
+__DATA,__gcc_except_tab	+0x21b8	0x00006c00	MID	_gldCreateContext	@0x6700+0x500
+__DATA,__gcc_except_tab	+0x21f0	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x21f4	0x0000d800	MID	arbIrPrintDestinationOperand	@0xd380+0x480
+__DATA,__gcc_except_tab	+0x221c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2224	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__gcc_except_tab	+0x2228	0x00015400	MID	arbProgramIrToText	@0xf620+0x5de0
+__DATA,__gcc_except_tab	+0x2254	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x225c	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x2264	0x0000b000	MID	gld_ensureTextureAgpRefBacking	@0xaef4+0x10c
+__DATA,__gcc_except_tab	+0x228c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2294	0x00007800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x229c	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x22c4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x22cc	0x00006c00	MID	_gldCreateContext	@0x6700+0x500
+__DATA,__gcc_except_tab	+0x22d4	0x00008400	MID	_gldChoosePixelFormat	@0x80b0+0x350
+__DATA,__gcc_except_tab	+0x22f8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2304	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x230c	0x0000b800	MID	gld_updateCurrentVertexArray	@0xb750+0xb0
+__DATA,__gcc_except_tab	+0x2330	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2338	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x2368	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2370	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x2374	0x0001b000	MID	gld_expandPixelFormatVariants	@0x1ae20+0x1e0
+__DATA,__gcc_except_tab	+0x2394	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x239c	0x0000ec00	MID	arbIrPrintSourceOperand	@0xe1f0+0xa10
+__DATA,__gcc_except_tab	+0x23a0	0x00083800	MID	gldEmitVertexRoutingPackets	@0x837b0+0x50
+__DATA,__gcc_except_tab	+0x23c8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x23d0	0x000b1800	MID	atifsEmitFinalColorClamp	@0xb1690+0x170
+__DATA,__gcc_except_tab	+0x23fc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2404	0x000c8000	MID	ilEmitShadowStateTokens	@0xc7930+0x6d0
+__DATA,__gcc_except_tab	+0x2408	0x000a0c00	MID	arbProgramEntryFree	@0xa0ba0+0x60
+__DATA,__gcc_except_tab	+0x2438	0x00194800	MID	HashTable__remove	@0x194720+0xe0
+__DATA,__gcc_except_tab	+0x2440	0x0019ac00	MID	R300VMachineAssembler__vslot28_assembleChildOrFail	@0x19abc4+0x3c
+__DATA,__gcc_except_tab	+0x2444	0x000019c8	MID	find_atexit_10_3	@0x18fc+0xcc
+__DATA,__gcc_except_tab	+0x2468	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2470	0x00008c00	MID	_gldGetRendererInfo	@0x8a50+0x1b0
+__DATA,__gcc_except_tab	+0x24a4	0x0005cc00	MID	extvsEmitMmul	@0x5c600+0x600
+__DATA,__gcc_except_tab	+0x24ac	0x00060c00	MID	extvsPrepareHardwareProgram	@0x5f810+0x13f0
+__DATA,__gcc_except_tab	+0x24d4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x24dc	0x00027800	MID	gld_reserveDrawSpace	@0x273a0+0x460
+__DATA,__gcc_except_tab	+0x24e0	0x00001800	MID	cxa_atexit_check_1	@0x17b8+0x48
+__DATA,__gcc_except_tab	+0x2514	0x00026000	MID	gld_bindFragmentProgramRecord	@0x25ec0+0x140
+__DATA,__gcc_except_tab	+0x2544	0x00100000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2570	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2578	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x2580	0x00014000	MID	arbProgramIrToText	@0xf620+0x49e0
+__DATA,__gcc_except_tab	+0x25a4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x25ac	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x25b4	0x0001d400	MID	dxtDecompressImage	@0x1d1e0+0x220
+__DATA,__gcc_except_tab	+0x25e4	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2610	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2618	0x0004b000	MID	gldUploadProgramState	@0x4ac90+0x370
+__DATA,__gcc_except_tab	+0x263c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2644	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x2648	0x00006800	MID	_gldCreateContext	@0x6700+0x100
+__DATA,__gcc_except_tab	+0x264c	0x0018d400	MID	ConstantSlots__tryAssignSingle	@0x18d388+0x78
+__DATA,__gcc_except_tab	+0x2670	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2678	0x00017c00	MID	gld_postDisplayNotification	@0x17b20+0xe0
+__DATA,__gcc_except_tab	+0x2680	0x0018d400	MID	ConstantSlots__tryAssignSingle	@0x18d388+0x78
+__DATA,__gcc_except_tab	+0x26a4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x26ac	0x0002a400	MID	gld_drawPixelsFromClientSurface	@0x2a3d0+0x30
+__DATA,__gcc_except_tab	+0x26b4	0x0018d400	MID	ConstantSlots__tryAssignSingle	@0x18d388+0x78
+__DATA,__gcc_except_tab	+0x26d8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x26e0	0x0003cc00	MID	extvsTranslateShaderObject	@0x3c400+0x800
+__DATA,__gcc_except_tab	+0x26e4	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x26e8	0x0018d400	MID	ConstantSlots__tryAssignSingle	@0x18d388+0x78
+__DATA,__gcc_except_tab	+0x26f4	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x270c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2714	0x00054800	MID	glSetLocalConstantEXT_impl	@0x547f0+0x10
+__DATA,__gcc_except_tab	+0x271c	0x00059c00	MID	extvsEmitFrc	@0x59b80+0x80
+__DATA,__gcc_except_tab	+0x2728	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x2740	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2748	0x0005e000	MID	extvsEmitMova	@0x5dfa0+0x60
+__DATA,__gcc_except_tab	+0x2750	0x00061c00	MID	extvsPrepareHardwareProgram	@0x5f810+0x23f0
+__DATA,__gcc_except_tab	+0x275c	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x2774	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x277c	0x00069400	MID	arbEmitIlMulMaxMin2Src	@0x69330+0xd0
+__DATA,__gcc_except_tab	+0x2784	0x0006e800	MID	arbEmitIlOp4e	@0x6e460+0x3a0
+__DATA,__gcc_except_tab	+0x2790	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x27a8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x27b0	0x00072c00	MID	evsAssignVertexInputs	@0x71bc0+0x1040
+__DATA,__gcc_except_tab	+0x27b8	0x00076000	MID	evsEmitFrc	@0x75fd0+0x30
+__DATA,__gcc_except_tab	+0x27c4	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x27e4	0x0008ec00	MID	arbfpFetchParameterValue	@0x8ebb0+0x50
+__DATA,__gcc_except_tab	+0x27ec	0x00092c00	MID	ffvpCreateBuilder	@0x92bf0+0x10
+__DATA,__gcc_except_tab	+0x27f8	0x000018d4	MID	check_cxa_atexit	@0x1830+0xa4
+__DATA,__gcc_except_tab	+0x2810	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2818	0x000a6400	MID	gld_resetRasterStateForInternalDraw	@0xa6140+0x2c0
+__DATA,__gcc_except_tab	+0x281c	0x00016000	MID	arbProgramIrToText	@0xf620+0x69e0
+__DATA,__gcc_except_tab	+0x2820	0x0018d400	MID	ConstantSlots__tryAssignSingle	@0x18d388+0x78
+__DATA,__gcc_except_tab	+0x2844	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x284c	0x0018e800	MID	R300SchedModel__legalizeInstruction	@0x18e1a8+0x658
+__DATA,__gcc_except_tab	+0x287c	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x2884	0x00010c00	MID	arbProgramIrToText	@0xf620+0x15e0
+__DATA,__gcc_except_tab	+0x288c	0x00012800	MID	arbProgramIrToText	@0xf620+0x31e0
+__DATA,__gcc_except_tab	+0x28bc	0x00007800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x28c4	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x28ec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x28f4	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x28fc	0x00010c00	MID	arbProgramIrToText	@0xf620+0x15e0
+__DATA,__gcc_except_tab	+0x2920	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2928	0x00010400	MID	arbProgramIrToText	@0xf620+0xde0
+__DATA,__gcc_except_tab	+0x2930	0x00012c00	MID	arbProgramIrToText	@0xf620+0x35e0
+__DATA,__gcc_except_tab	+0x2958	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2960	0x0000ac00	MID	gld_isTextureBackingIdle	@0xabf0+0x10
+__DATA,__gcc_except_tab	+0x298c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2994	0x00014800	MID	arbProgramIrToText	@0xf620+0x51e0
+__DATA,__gcc_except_tab	+0x29cc	0x00014400	MID	arbProgramIrToText	@0xf620+0x4de0
+__DATA,__gcc_except_tab	+0x29f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x29f8	0x00016c00	MID	glBitmap_impl	@0x16670+0x590
+__DATA,__gcc_except_tab	+0x29fc	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x2a24	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2a2c	0x00029400	MID	glReadPixels_impl	@0x29294+0x16c
+__DATA,__gcc_except_tab	+0x2a30	0x00011400	MID	arbProgramIrToText	@0xf620+0x1de0
+__DATA,__gcc_except_tab	+0x2a64	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2a68	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2a9c	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2ac8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2ad0	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x2b00	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2b08	0x00005000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2b40	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x2b6c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2b74	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x2bac	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x2bb4	0x00011000	MID	arbProgramIrToText	@0xf620+0x19e0
+__DATA,__gcc_except_tab	+0x2bd8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2be4	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x2c10	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2c18	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x2c20	0x00014c00	MID	arbProgramIrToText	@0xf620+0x55e0
+__DATA,__gcc_except_tab	+0x2c50	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x2c58	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x2c7c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2c88	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x2cb4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2cbc	0x0000c800	MID	parseDecimalDouble	@0xc500+0x300
+__DATA,__gcc_except_tab	+0x2cc0	0x00006400	MID	_gldReclaimBuffer	@0x6340+0xc0
+__DATA,__gcc_except_tab	+0x2cc4	0x00013000	MID	arbProgramIrToText	@0xf620+0x39e0
+__DATA,__gcc_except_tab	+0x2cec	0x00180000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2cf4	0x00008c00	MID	_gldGetRendererInfo	@0x8a50+0x1b0
+__DATA,__gcc_except_tab	+0x2cfc	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x2d20	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2d2c	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x2d58	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2d60	0x0000a800	MID	gld_computePixelStoreLayout	@0xa6e0+0x120
+__DATA,__gcc_except_tab	+0x2d64	0x00014800	MID	arbProgramIrToText	@0xf620+0x51e0
+__DATA,__gcc_except_tab	+0x2d68	0x00024400	MID	gldPrimWrapperTriangleFan_23a24	@0x243f0+0x10
+__DATA,__gcc_except_tab	+0x2d90	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2d98	0x00006800	MID	_gldCreateContext	@0x6700+0x100
+__DATA,__gcc_except_tab	+0x2da0	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x2dc4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2df0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2df8	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x2e00	0x00043000	MID	fragmentTranslateRfr	@0x42e00+0x200
+__DATA,__gcc_except_tab	+0x2e24	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2e2c	0x00017c00	MID	gld_postDisplayNotification	@0x17b20+0xe0
+__DATA,__gcc_except_tab	+0x2e30	0x0000f000	MID	arbIrPrintSourceOperand	@0xe1f0+0xe10
+__DATA,__gcc_except_tab	+0x2e34	0x00043000	MID	fragmentTranslateRfr	@0x42e00+0x200
+__DATA,__gcc_except_tab	+0x2e60	0x00044800	MID	fragmentTranslateRfl	@0x44500+0x300
+__DATA,__gcc_except_tab	+0x2e8c	0x0000a400	MID	gldPixelUnitBytes	@0xa3f0+0x10
+__DATA,__gcc_except_tab	+0x2e94	0x0000cc00	MID	textPrintDecimalDigits	@0xcb90+0x70
+__DATA,__gcc_except_tab	+0x2eb8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2ec0	0x00014c00	MID	arbProgramIrToText	@0xf620+0x55e0
+__DATA,__gcc_except_tab	+0x2ec8	0x00043000	MID	fragmentTranslateRfr	@0x42e00+0x200
+__DATA,__gcc_except_tab	+0x2eec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2ef4	0x0002bc00	MID	gld_emitStampFencePacket	@0x2bbc4+0x3c
+__DATA,__gcc_except_tab	+0x2ef8	0x00016800	MID	glBitmap_impl	@0x16670+0x190
+__DATA,__gcc_except_tab	+0x2efc	0x00043000	MID	fragmentTranslateRfr	@0x42e00+0x200
+__DATA,__gcc_except_tab	+0x2f24	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2f2c	0x00007800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2f5c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2f68	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0x2f94	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2f9c	0x0000dc00	MID	arbIrPrintDestinationOperand	@0xd380+0x880
+__DATA,__gcc_except_tab	+0x2fa0	0x00006800	MID	_gldCreateContext	@0x6700+0x100
+__DATA,__gcc_except_tab	+0x2fa4	0x00014800	MID	arbProgramIrToText	@0xf620+0x51e0
+__DATA,__gcc_except_tab	+0x2fcc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x2fd4	0x00007800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x2fdc	0x00009c00	MID	gld_waitQueryStamp	@0x9bd0+0x30
+__DATA,__gcc_except_tab	+0x3000	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x300c	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x3038	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3040	0x0000c000	MID	textPrintDoubleShortest	@0xbfa0+0x60
+__DATA,__gcc_except_tab	+0x3044	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x3048	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x3070	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3078	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x30a8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x30b4	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x30e4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x30ec	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x30f4	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x311c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3124	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x3154	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3160	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3190	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3198	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x31a0	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x31c8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x31d0	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x3200	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x320c	0x00003400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x323c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3244	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x324c	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3274	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x327c	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x32ac	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x32b8	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x32e8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x32f0	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x32f8	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3320	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3328	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x3358	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3384	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x338c	0x00014800	MID	arbProgramIrToText	@0xf620+0x51e0
+__DATA,__gcc_except_tab	+0x3394	0x0001bc00	MID	gld_emitFramebufferState	@0x1bac0+0x140
+__DATA,__gcc_except_tab	+0x33b8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x33c0	0x00027000	MID	gld_reserveVertexBufferSpace	@0x26f80+0x80
+__DATA,__gcc_except_tab	+0x33c8	0x0002e400	MID	gld_buildTextureHardwareState	@0x2ddf0+0x610
+__DATA,__gcc_except_tab	+0x33ec	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x33f4	0x00035400	MID	glCopyTexSubImage_impl	@0x353a0+0x60
+__DATA,__gcc_except_tab	+0x33fc	0x0003e400	MID	gld_bindFragmentShaderSlot	@0x3e3a0+0x60
+__DATA,__gcc_except_tab	+0x3420	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3428	0x0003dc00	MID	gld_emitProgramConstantUpdates	@0x3d590+0x670
+__DATA,__gcc_except_tab	+0x3430	0x00043400	MID	fragmentTranslateRfr	@0x42e00+0x600
+__DATA,__gcc_except_tab	+0x3454	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3460	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x3490	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3498	0x00009c00	MID	gld_waitQueryStamp	@0x9bd0+0x30
+__DATA,__gcc_except_tab	+0x349c	0x00009800	MID	gld_decodeProgramOperandOffset_frag_000097fc	@0x97fc+0x4
+__DATA,__gcc_except_tab	+0x34a0	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x34d0	0x00014800	MID	arbProgramIrToText	@0xf620+0x51e0
+__DATA,__gcc_except_tab	+0x350c	0x0000d400	MID	arbIrPrintDestinationOperand	@0xd380+0x80
+__DATA,__gcc_except_tab	+0x3510	0x00010800	MID	arbProgramIrToText	@0xf620+0x11e0
+__DATA,__gcc_except_tab	+0x353c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3544	0x00005c00	MID	_gldGetInteger	@0x5aa0+0x160
+__DATA,__gcc_except_tab	+0x354c	0x0000b000	MID	gld_ensureTextureAgpRefBacking	@0xaef4+0x10c
+__DATA,__gcc_except_tab	+0x357c	0x00013000	MID	arbProgramIrToText	@0xf620+0x39e0
+__DATA,__gcc_except_tab	+0x35ac	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x35b8	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x35e8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x35f0	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x35f4	0x00001800	MID	cxa_atexit_check_1	@0x17b8+0x48
+__DATA,__gcc_except_tab	+0x35f8	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0x3620	0x000c0000	MID	psnEncodeHwProgram	@0xbfed0+0x130
+__DATA,__gcc_except_tab	+0x3628	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x3658	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3660	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x3698	0x00057400	MID	extvsEncodeSourceSwizzle	@0x57340+0xc0
+__DATA,__gcc_except_tab	+0x36a0	0x00012800	MID	arbProgramIrToText	@0xf620+0x31e0
+__DATA,__gcc_except_tab	+0x36c8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x36d0	0x00034800	MID	glGenerateMipmap_impl	@0x34200+0x600
+__DATA,__gcc_except_tab	+0x370c	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x373c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3744	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x3748	0x00040800	MID	fragmentTranslateScalarMathBody	@0x40374+0x48c
+__DATA,__gcc_except_tab	+0x374c	0x0004c000	MID	gldLookupProgramVariant	@0x4bbf0+0x410
+__DATA,__gcc_except_tab	+0x3774	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x377c	0x00008400	MID	_gldChoosePixelFormat	@0x80b0+0x350
+__DATA,__gcc_except_tab	+0x3780	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x37a8	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x37b0	0x0000ec00	MID	arbIrPrintSourceOperand	@0xe1f0+0xa10
+__DATA,__gcc_except_tab	+0x37dc	0x00015800	MID	arbProgramIrToText	@0xf620+0x61e0
+__DATA,__gcc_except_tab	+0x37e4	0x0001ac00	MID	gld_swapBuffersImpl	@0x1a9d0+0x230
+__DATA,__gcc_except_tab	+0x3808	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3810	0x0001f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3818	0x00024000	MID	gld_emitPrimitiveVertices	@0x23a24+0x5dc
+__DATA,__gcc_except_tab	+0x3844	0x00033c00	MID	gldTextureMakeResident	@0x32100+0x1b00
+__DATA,__gcc_except_tab	+0x387c	0x00019800	MID	glDrawPixels_impl	@0x18a40+0xdc0
+__DATA,__gcc_except_tab	+0x3884	0x0001d000	MID	dxtCompressImage	@0x1c380+0xc80
+__DATA,__gcc_except_tab	+0x38a8	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x38dc	0x00035c00	MID	glCopyTexSubImage_impl	@0x353a0+0x860
+__DATA,__gcc_except_tab	+0x38e4	0x0003f800	MID	fpilTranslateDestination	@0x3f750+0xb0
+__DATA,__gcc_except_tab	+0x3908	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3910	0x00045400	MID	fragmentTranslateDsl	@0x44c90+0x770
+__DATA,__gcc_except_tab	+0x393c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3944	0x0004f000	MID	gldValidatePointSize	@0x4ed90+0x270
+__DATA,__gcc_except_tab	+0x3948	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x3974	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x397c	0x00030c00	MID	gldTextureHasNonPowerOfTwoSize	@0x30b50+0xb0
+__DATA,__gcc_except_tab	+0x3980	0x0009b800	MID	ffvpPrepareFogExp	@0x9b790+0x70
+__DATA,__gcc_except_tab	+0x39a8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x39b4	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0x39b8	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x39e4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x39ec	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x39f4	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3a1c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3a24	0x00006400	MID	_gldReclaimBuffer	@0x6340+0xc0
+__DATA,__gcc_except_tab	+0x3a28	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x3a60	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3a64	0x00009800	MID	gld_decodeProgramOperandOffset_frag_000097fc	@0x97fc+0x4
+__DATA,__gcc_except_tab	+0x3a90	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3a98	0x0000c800	MID	parseDecimalDouble	@0xc500+0x300
+__DATA,__gcc_except_tab	+0x3aa0	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x3ac8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3ad0	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x3ad8	0x0001a000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3b00	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3b08	0x00006c00	MID	_gldCreateContext	@0x6700+0x500
+__DATA,__gcc_except_tab	+0x3b0c	0x000c9800	MID	ilAssembleProgram	@0xc8e50+0x9b0
+__DATA,__gcc_except_tab	+0x3b10	0x000d1400	MID	psDisasmFormatRgbSource	@0xd13a4+0x5c
+__DATA,__gcc_except_tab	+0x3b34	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3b3c	0x000da000	MID	CompileInput__readFloatConst	@0xd9fe0+0x20
+__DATA,__gcc_except_tab	+0x3b44	0x000d1400	MID	psDisasmFormatRgbSource	@0xd13a4+0x5c
+__DATA,__gcc_except_tab	+0x3b78	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x3b7c	0x0001f000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3bb0	0x00005000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3be0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3be8	0x00007400	MID	_gldAttachDrawable	@0x70d0+0x330
+__DATA,__gcc_except_tab	+0x3bf0	0x00009400	MID	_gldReclaimTexture	@0x9290+0x170
+__DATA,__gcc_except_tab	+0x3c18	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3c20	0x00019400	MID	glDrawPixels_impl	@0x18a40+0x9c0
+__DATA,__gcc_except_tab	+0x3c58	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3c5c	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x3c84	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3c8c	0x00010400	MID	arbProgramIrToText	@0xf620+0xde0
+__DATA,__gcc_except_tab	+0x3c90	0x00018800	MID	glCopyPixels_impl	@0x18120+0x6e0
+__DATA,__gcc_except_tab	+0x3cbc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3cc4	0x0000d000	MID	arbIrPrintDeclSizeSuffix	@0xce90+0x170
+__DATA,__gcc_except_tab	+0x3ccc	0x0000e800	MID	arbIrPrintSourceOperand	@0xe1f0+0x610
+__DATA,__gcc_except_tab	+0x3cf4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3cfc	0x0001c800	MID	dxtCompressImage	@0x1c380+0x480
+__DATA,__gcc_except_tab	+0x3d00	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3d38	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3d64	0x00002c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3d68	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x3d90	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3d98	0x0002ec00	MID	gld_applyAnisotropyOverride	@0x2ebc0+0x40
+__DATA,__gcc_except_tab	+0x3d9c	0x00011400	MID	arbProgramIrToText	@0xf620+0x1de0
+__DATA,__gcc_except_tab	+0x3dcc	0x0005bc00	MID	extvsEmitSub	@0x5bbc0+0x40
+__DATA,__gcc_except_tab	+0x3dd0	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x3e04	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x3e08	0x0000d400	MID	arbIrPrintDestinationOperand	@0xd380+0x80
+__DATA,__gcc_except_tab	+0x3e3c	0x0000cc00	MID	textPrintDecimalDigits	@0xcb90+0x70
+__DATA,__gcc_except_tab	+0x3e44	0x0003d800	MID	gld_emitProgramConstantUpdates	@0x3d590+0x270
+__DATA,__gcc_except_tab	+0x3e68	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3e70	0x0003ec00	MID	atifsReplayProgram	@0x3eb70+0x90
+__DATA,__gcc_except_tab	+0x3ea0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3ea8	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x3eac	0x0002f800	MID	gldTextureFormatCodeFromFormatType	@0x2f7c0+0x40
+__DATA,__gcc_except_tab	+0x3eb0	0x00043c00	MID	fragmentTranslateRfr	@0x42e00+0xe00
+__DATA,__gcc_except_tab	+0x3ed4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3ee0	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x3ee4	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x3f40	0x00020c00	MID	gld_emitCopyRectPacket	@0x20b30+0xd0
+__DATA,__gcc_except_tab	+0x3f44	0x00009000	MID	_gldGetTextureLevelInfo	@0x8f60+0xa0
+__DATA,__gcc_except_tab	+0x3f48	0x0002fc00	MID	gld_selectTextureHardwareFormat	@0x2fac0+0x140
+__DATA,__gcc_except_tab	+0x3f6c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3f74	0x00032400	MID	gldTextureMakeResident	@0x32100+0x300
+__DATA,__gcc_except_tab	+0x3f78	0x0000b400	MID	gld_ensureTextureSurfaceBacking	@0xb3a0+0x60
+__DATA,__gcc_except_tab	+0x3f7c	0x00198000	MID	R300MachineAssembler__setTempDestination	@0x197fb4+0x4c
+__DATA,__gcc_except_tab	+0x3fa0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3fa8	0x000dc800	MID	ildisPrintInputPrimitive	@0xdc71c+0xe4
+__DATA,__gcc_except_tab	+0x3fac	0x00055800	MID	extvsCreateSymbol	@0x55610+0x1f0
+__DATA,__gcc_except_tab	+0x3fb0	0x00198000	MID	R300MachineAssembler__setTempDestination	@0x197fb4+0x4c
+__DATA,__gcc_except_tab	+0x3fd4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x3fdc	0x0013c000	MID	Program__eliminateDeadInstsAndRecountUses	@0x13bd68+0x298
+__DATA,__gcc_except_tab	+0x3fe0	0x00058c00	MID	extvsEmitMul	@0x58b10+0xf0
+__DATA,__gcc_except_tab	+0x3fe4	0x00198000	MID	R300MachineAssembler__setTempDestination	@0x197fb4+0x4c
+__DATA,__gcc_except_tab	+0x3fe8	0x00001960	MID	find_atexit_10_3	@0x18fc+0x64
+__DATA,__gcc_except_tab	+0x4008	0x00003400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x400c	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x4034	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x403c	0x0000c800	MID	parseDecimalDouble	@0xc500+0x300
+__DATA,__gcc_except_tab	+0x4068	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4078	0x0011c400	MID	Compiler__initStaticLocals	@0x115fa0+0x6460
+__DATA,__gcc_except_tab	+0x409c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x40a4	0x00122000	MID	pass_ssa_build	@0x1214fc+0xb04
+__DATA,__gcc_except_tab	+0x40d4	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x40e0	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x410c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x414c	0x000ef000	MID	Program__expandSpecialDestinations	@0xeee4c+0x1b4
+__DATA,__gcc_except_tab	+0x417c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4184	0x00007000	MID	_gldReclaimContext	@0x6f90+0x70
+__DATA,__gcc_except_tab	+0x41c0	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x41c4	0x00027c00	MID	gld_buildVertexStreamCache	@0x27990+0x270
+__DATA,__gcc_except_tab	+0x41f8	0x0004c800	MID	gldValidateVertexStreams	@0x4c720+0xe0
+__DATA,__gcc_except_tab	+0x4200	0x0005d000	MID	extvsEmitSwizzle	@0x5cd60+0x2a0
+__DATA,__gcc_except_tab	+0x4230	0x00003400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4234	0x0002f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4268	0x0004f000	MID	gldValidatePointSize	@0x4ed90+0x270
+__DATA,__gcc_except_tab	+0x4270	0x00052000	MID	gldValidateBlend	@0x51420+0xbe0
+__DATA,__gcc_except_tab	+0x4298	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x42a0	0x0008c000	MID	arbParseProgramText	@0x8b9f0+0x610
+__DATA,__gcc_except_tab	+0x42a4	0x0000fc00	MID	arbProgramIrToText	@0xf620+0x5e0
+__DATA,__gcc_except_tab	+0x42d0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x42d8	0x0002b400	MID	gld_sumQueryCounters	@0x2b3c0+0x40
+__DATA,__gcc_except_tab	+0x42dc	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4314	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4318	0x00061800	MID	extvsPrepareHardwareProgram	@0x5f810+0x1ff0
+__DATA,__gcc_except_tab	+0x434c	0x00059000	MID	extvsEmitAdd	@0x58e50+0x1b0
+__DATA,__gcc_except_tab	+0x4354	0x00067000	MID	arbEmitIlMul	@0x66b80+0x480
+__DATA,__gcc_except_tab	+0x437c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4384	0x00112c00	MID	KhanVs__vslot88_assignOutputBindings	@0x1128a0+0x360
+__DATA,__gcc_except_tab	+0x4388	0x0001f800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x43c0	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x43c4	0x00031800	MID	gld_readbackTextureLevel	@0x31340+0x4c0
+__DATA,__gcc_except_tab	+0x43f8	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x43fc	0x00018400	MID	glCopyPixels_impl	@0x18120+0x2e0
+__DATA,__gcc_except_tab	+0x4424	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x442c	0x00080c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4430	0x000a2400	MID	atifsUnshareShaderTable	@0xa23c0+0x40
+__DATA,__gcc_except_tab	+0x4464	0x00052400	MID	gldEmitDirtyStatePackets	@0x52280+0x180
+__DATA,__gcc_except_tab	+0x4468	0x00075000	MID	evsEmitOp879d	@0x74ed0+0x130
+__DATA,__gcc_except_tab	+0x446c	0x000e0000	MID	ildisPrintInstruction	@0xddbcc+0x2434
+__DATA,__gcc_except_tab	+0x4490	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4498	0x000e1400	MID	Compiler__resetPerStageState	@0xe13b4+0x4c
+__DATA,__gcc_except_tab	+0x44d4	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x450c	0x0004d000	MID	gldValidateHyperZ	@0x4ce30+0x1d0
+__DATA,__gcc_except_tab	+0x4514	0x0005a800	MID	extvsEmitSetLessThan	@0x5a670+0x190
+__DATA,__gcc_except_tab	+0x4544	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4548	0x00015400	MID	arbProgramIrToText	@0xf620+0x5de0
+__DATA,__gcc_except_tab	+0x4570	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4578	0x00020800	MID	gldDisplayNotificationCallback	@0x20420+0x3e0
+__DATA,__gcc_except_tab	+0x457c	0x00018400	MID	glCopyPixels_impl	@0x18120+0x2e0
+__DATA,__gcc_except_tab	+0x45b4	0x00005400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x45b8	0x00020c00	MID	gld_emitCopyRectPacket	@0x20b30+0xd0
+__DATA,__gcc_except_tab	+0x45e0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x45e8	0x00060c00	MID	extvsPrepareHardwareProgram	@0x5f810+0x13f0
+__DATA,__gcc_except_tab	+0x45ec	0x0001e000	MID	gld_startPacket	@0x1dff0+0x10
+__DATA,__gcc_except_tab	+0x4620	0x0009a800	MID	ffvpEmitFogDistance	@0x9a590+0x270
+__DATA,__gcc_except_tab	+0x4628	0x000a1000	MID	atifsInit	@0xa0f90+0x70
+__DATA,__gcc_except_tab	+0x4650	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4658	0x00066000	MID	arbEmitIlDp4	@0x65ea0+0x160
+__DATA,__gcc_except_tab	+0x465c	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x4684	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x468c	0x0007a000	MID	recordFindScheduleConflict	@0x79e70+0x190
+__DATA,__gcc_except_tab	+0x4690	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x46c8	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x46cc	0x0000e400	MID	arbIrPrintSourceOperand	@0xe1f0+0x210
+__DATA,__gcc_except_tab	+0x46f4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x46fc	0x0001f400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x472c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4734	0x00023000	MID	gld_emitDirtyStatePackets	@0x22eb0+0x150
+__DATA,__gcc_except_tab	+0x4760	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4794	0x0002e400	MID	gld_buildTextureHardwareState	@0x2ddf0+0x610
+__DATA,__gcc_except_tab	+0x479c	0x00037800	MID	glTexSubImage_impl	@0x369f0+0xe10
+__DATA,__gcc_except_tab	+0x47c8	0x0005f400	MID	extvsAssignVertexInputs	@0x5e7f0+0xc10
+__DATA,__gcc_except_tab	+0x47d0	0x00063800	MID	extvsBuildStreamDescriptors	@0x62af0+0xd10
+__DATA,__gcc_except_tab	+0x4800	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x4838	0x0000a800	MID	gld_computePixelStoreLayout	@0xa6e0+0x120
+__DATA,__gcc_except_tab	+0x483c	0x00020000	MID	gld_buildVertexStreamLayout	@0x1fd00+0x300
+__DATA,__gcc_except_tab	+0x4840	0x0017e000	MID	ValueKey__evaluateLaneConstants	@0x17dbdc+0x424
+__DATA,__gcc_except_tab	+0x4864	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x486c	0x00036000	MID	glCopyTexSubImage_impl	@0x353a0+0xc60
+__DATA,__gcc_except_tab	+0x4870	0x0007a000	MID	recordFindScheduleConflict	@0x79e70+0x190
+__DATA,__gcc_except_tab	+0x4874	0x0017e000	MID	ValueKey__evaluateLaneConstants	@0x17dbdc+0x424
+__DATA,__gcc_except_tab	+0x4898	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x48a4	0x00004800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x48d0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x48dc	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x48e0	0x00012c00	MID	arbProgramIrToText	@0xf620+0x35e0
+__DATA,__gcc_except_tab	+0x4908	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4914	0x00006c00	MID	_gldCreateContext	@0x6700+0x500
+__DATA,__gcc_except_tab	+0x4918	0x0000ec00	MID	arbIrPrintSourceOperand	@0xe1f0+0xa10
+__DATA,__gcc_except_tab	+0x4948	0x000a5000	MID	gld_buildSmoothPointMask	@0xa4980+0x680
+__DATA,__gcc_except_tab	+0x4950	0x000a7800	MID	gld_initContextDispatch	@0xa7050+0x7b0
+__DATA,__gcc_except_tab	+0x4974	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4980	0x00001800	MID	cxa_atexit_check_1	@0x17b8+0x48
+__DATA,__gcc_except_tab	+0x4984	0x00044000	MID	fragmentTranslateDst	@0x43f60+0xa0
+__DATA,__gcc_except_tab	+0x49ac	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x49b8	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x49bc	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x49e4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x49ec	0x0000d800	MID	arbIrPrintDestinationOperand	@0xd380+0x480
+__DATA,__gcc_except_tab	+0x4a24	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0x4a50	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4a58	0x00004000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4a60	0x0000ec00	MID	arbIrPrintSourceOperand	@0xe1f0+0xa10
+__DATA,__gcc_except_tab	+0x4a8c	0x00016400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4abc	0x000c0000	MID	psnEncodeHwProgram	@0xbfed0+0x130
+__DATA,__gcc_except_tab	+0x4ac8	0x00002000	MID	run_routines	@0x1f70+0x90
+__DATA,__gcc_except_tab	+0x4acc	0x0000a400	MID	gldPixelUnitBytes	@0xa3f0+0x10
+__DATA,__gcc_except_tab	+0x4b00	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4b04	0x00009800	MID	gld_decodeProgramOperandOffset_frag_000097fc	@0x97fc+0x4
+__DATA,__gcc_except_tab	+0x4b2c	0x00140000	MID	Program__combineInstPairs_0013fc38	@0x13fc38+0x3c8
+__DATA,__gcc_except_tab	+0x4b38	0x00004c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4b70	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4b74	0x00003c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4ba8	0x0000ec00	MID	arbIrPrintSourceOperand	@0xe1f0+0xa10
+__DATA,__gcc_except_tab	+0x4bb0	0x00016400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4bd8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4be0	0x0000c000	MID	textPrintDoubleShortest	@0xbfa0+0x60
+__DATA,__gcc_except_tab	+0x4be4	0x00011000	MID	arbProgramIrToText	@0xf620+0x19e0
+__DATA,__gcc_except_tab	+0x4c18	0x00010c00	MID	arbProgramIrToText	@0xf620+0x15e0
+__DATA,__gcc_except_tab	+0x4c20	0x00017400	MID	gld_setIntegerEngineParam	@0x17310+0xf0
+__DATA,__gcc_except_tab	+0x4c48	0x00180000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4c50	0x0000a000	MID	_gldCreateQuery	@0x9e70+0x190
+__DATA,__gcc_except_tab	+0x4c58	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x4c80	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4c88	0x0000f800	MID	arbProgramIrToText	@0xf620+0x1e0
+__DATA,__gcc_except_tab	+0x4c8c	0x0000d000	MID	arbIrPrintDeclSizeSuffix	@0xce90+0x170
+__DATA,__gcc_except_tab	+0x4cc4	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4cc8	0x0000cc00	MID	textPrintDecimalDigits	@0xcb90+0x70
+__DATA,__gcc_except_tab	+0x4cfc	0x0000e000	MID	arbIrPrintSizeTypeSuffix	@0xdf50+0xb0
+__DATA,__gcc_except_tab	+0x4d04	0x00013000	MID	arbProgramIrToText	@0xf620+0x39e0
+__DATA,__gcc_except_tab	+0x4d30	0x00021c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4d34	0x00009c00	MID	gld_waitQueryStamp	@0x9bd0+0x30
+__DATA,__gcc_except_tab	+0x4d6c	0x0000d000	MID	arbIrPrintDeclSizeSuffix	@0xce90+0x170
+__DATA,__gcc_except_tab	+0x4d70	0x00086400	MID	arbEmitRecord2Src_op45	@0x862b0+0x150
+__DATA,__gcc_except_tab	+0x4dc4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4dcc	0x00009c00	MID	gld_waitQueryStamp	@0x9bd0+0x30
+__DATA,__gcc_except_tab	+0x4dd4	0x00011000	MID	arbProgramIrToText	@0xf620+0x19e0
+__DATA,__gcc_except_tab	+0x4df8	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4e00	0x00015c00	MID	arbProgramIrToText	@0xf620+0x65e0
+__DATA,__gcc_except_tab	+0x4e04	0x00042c00	MID	fragmentTranslateAtn	@0x41c00+0x1000
+__DATA,__gcc_except_tab	+0x4e14	0x00001b98	MID	get_globals	@0x1b34+0x64
+__DATA,__gcc_except_tab	+0x4e38	0x00006c00	MID	_gldCreateContext	@0x6700+0x500
+__DATA,__gcc_except_tab	+0x4e40	0x00009000	MID	_gldGetTextureLevelInfo	@0x8f60+0xa0
+__DATA,__gcc_except_tab	+0x4e68	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4e70	0x00008000	MID	gldColorBitsToFormatMask	@0x7fc0+0x40
+__DATA,__gcc_except_tab	+0x4e9c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4ea4	0x00013800	MID	arbProgramIrToText	@0xf620+0x41e0
+__DATA,__gcc_except_tab	+0x4ed4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4edc	0x0008a400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4ee0	0x0001d000	MID	dxtCompressImage	@0x1c380+0xc80
+__DATA,__gcc_except_tab	+0x4f18	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x4f44	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4f4c	0x00024c00	MID	gld_drawElementsImmediate	@0x24970+0x290
+__DATA,__gcc_except_tab	+0x4f50	0x00063400	MID	extvsBuildStreamDescriptors	@0x62af0+0x910
+__DATA,__gcc_except_tab	+0x4f7c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4f84	0x00021c00	UNOWNED	-
+__DATA,__gcc_except_tab	+0x4f88	0x00043400	MID	fragmentTranslateRfr	@0x42e00+0x600
+__DATA,__gcc_except_tab	+0x4f8c	0x00068000	MID	arbEmitIlMad	@0x67ac0+0x540
+__DATA,__gcc_except_tab	+0x4fb0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4fb8	0x0006cc00	MID	arbEmitIlRcp	@0x6c7c0+0x440
+__DATA,__gcc_except_tab	+0x4fdc	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x4fe4	0x0000c800	MID	parseDecimalDouble	@0xc500+0x300
+__DATA,__gcc_except_tab	+0x4fe8	0x00057000	MID	extvsEncodeSourceOperand	@0x56f20+0xe0
+__DATA,__gcc_except_tab	+0x4fec	0x0006ac00	MID	arbEmitIlMax	@0x6aba0+0x60
+__DATA,__gcc_except_tab	+0x5010	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5018	0x0006e400	MID	arbEmitIlPow	@0x6dcc0+0x740
+__DATA,__gcc_except_tab	+0x501c	0x00097800	MID	ffvpEmitDirectionalLight	@0x97440+0x3c0
+__DATA,__gcc_except_tab	+0x5050	0x00004400	UNOWNED	-
+__DATA,__gcc_except_tab	+0x5054	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5080	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5088	0x00006000	MID	_gldFlushBuffer	@0x5f70+0x90
+__DATA,__gcc_except_tab	+0x5090	0x0000c400	MID	textPrintDoubleShortest	@0xbfa0+0x460
+__DATA,__gcc_except_tab	+0x50c0	0x0001e000	MID	gld_startPacket	@0x1dff0+0x10
+__DATA,__gcc_except_tab	+0x50f0	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x50fc	0x00020400	MID	gld_clearBuffers	@0x20330+0xd0
+__DATA,__gcc_except_tab	+0x5100	0x0001e400	MID	gld_prepareBufferBacking	@0x1e280+0x180
+__DATA,__gcc_except_tab	+0x513c	0x0009d000	MID	ffvpBuildBlendKey	@0x9cff0+0x10
+__DATA,__gcc_except_tab	+0x5164	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x516c	0x00006800	MID	_gldCreateContext	@0x6700+0x100
+__DATA,__gcc_except_tab	+0x519c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x51a8	0x00002800	MID	gld_clearSoftwareColorBuffer	@0x27d0+0x30
+__DATA,__gcc_except_tab	+0x51ac	0x00005800	MID	_gldSetInteger	@0x5630+0x1d0
+__DATA,__gcc_except_tab	+0x51d4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x51dc	0x00013c00	MID	arbProgramIrToText	@0xf620+0x45e0
+__DATA,__gcc_except_tab	+0x51e0	0x00011c00	MID	arbProgramIrToText	@0xf620+0x25e0
+__DATA,__gcc_except_tab	+0x520c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5214	0x0000d400	MID	arbIrPrintDestinationOperand	@0xd380+0x80
+__DATA,__gcc_except_tab	+0x5244	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x524c	0x0000dc00	MID	arbIrPrintDestinationOperand	@0xd380+0x880
+__DATA,__gcc_except_tab	+0x5254	0x00012000	MID	arbProgramIrToText	@0xf620+0x29e0
+__DATA,__gcc_except_tab	+0x527c	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x5284	0x0000ac00	MID	gld_isTextureBackingIdle	@0xabf0+0x10
+__DATA,__gcc_except_tab	+0x52b4	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x52c0	0x00003800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x52c4	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x52c8	0x00007c00	MID	_gldFinishObject	@0x7b30+0xd0
+__DATA,__gcc_except_tab	+0x52fc	0x00003000	UNOWNED	-
+__DATA,__gcc_except_tab	+0x5300	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x5334	0x00007800	UNOWNED	-
+__DATA,__gcc_except_tab	+0x5364	0x00040000	MID	fragmentTranslateRep	@0x3ff40+0xc0
+__DATA,__gcc_except_tab	+0x536c	0x00007400	MID	_gldAttachDrawable	@0x70d0+0x330
+__DATA,__gcc_except_tab	+0x53a4	0x00008800	MID	_gldChoosePixelFormat	@0x80b0+0x750
+__DATA,__gcc_except_tab	+0x53a8	0x00001c00	MID	get_globals	@0x1b34+0xcc
+__DATA,__gcc_except_tab	+0x53e0	0x00022000	MID	gld_emitCopyBlitPacket	@0x21c70+0x390
+__DATA,__gcc_except_tab	+0x53e4	0x00002400	MID	atexit_common	@0x23a8+0x58
+__DATA,__gcc_except_tab	+0x53e8	0x0002cc00	MID	gldContextFreeResources	@0x2cb40+0xc0
+__DATA,__const_coal	+0x798	0x00106800	UNOWNED	-
+__DATA,__const_coal	+0x850	0x00106800	UNOWNED	-
