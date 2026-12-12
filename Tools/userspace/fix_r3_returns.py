@@ -132,10 +132,10 @@ def join_stmts(body):
         d = code.count('(') - code.count(')')
         if code and d > 0 and not code.endswith((';', '{', '}', ':')) and not code.startswith(('#', '//', '/*')):
             acc = ln.rstrip(); depth = d; continue
-        if code and d == 0 and re.search(r'[\w\]]$', code) and not code.startswith(('#', '//', '/*', 'return')) and (code.startswith('if') is False):   # `x = CALLNAME` with the argument list on the next line(s): `(first,last,...);`
+        if code and d == 0 and re.search(r'[\w\]]$', code) and not code.startswith(('#', '//', '/*')) and code.split()[0] not in ('else', 'do'):   # `[x =] CALLNAME` with the argument list on the next line(s): `(first,last,...);` (a wrapped call statement or assignment)
             k = idx + 1
             while k < len(lines) and not lines[k].strip(): k += 1
-            if k < len(lines) and lines[k].strip().startswith('(') and '=' in code:
+            if k < len(lines) and lines[k].strip().startswith('('):
                 acc = ln.rstrip(); depth = 0; continue
         out.append(ln)
     if acc is not None: out.append(acc)
