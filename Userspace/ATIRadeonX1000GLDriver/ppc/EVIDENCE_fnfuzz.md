@@ -127,3 +127,15 @@ Image `gld_c282b` (HEAD 98f34b98); the no-clamp image is `gld_c282c_noclamp` (HE
 - Remaining imp DIFF rows with the override counts: gld_initContextHardwareState (#330, fixed, see EVIDENCE_330_khan_vslot.md), gld_createInternalTexture and gld_uploadTextureLevel (textureFormatTable index 255, below), gldTextureMakeResident (#16 sRGB backport above, plus the NaN trial below).
 - gld_uploadTextureLevel NaN trial 39: gdb at the gldTextureFormatLookup call: format index `*(byte*)(texture+0x38)` = 255 in both images, past the 95-entry textureFormatTable (stock and rebuilt data differ beyond entry 94). In-domain control (gdb, trial 39, byte rewritten at entry, words arena+0x16260/0x16264/0x16294 at exit): index 0, 10, 57, 94, 95, 96, 200 give identical stock and rebuilt results (3c0 20 5000002x; index 95 e0/40/50000001 in both); only index 255 differs (stock 3c0 20 50000020, rebuilt 3e0 40 50000001), so the harness-visible difference is that index. Not stack dependent (stackfill 0/5a5a5a5a/12345678/deadbeef give the same digests).
 - gldTextureMakeResident NaN trial 16 (stock st 11, rebuilt st 0): the stock faults at `lwzx r0,r2,r0` (stock 0x2e61c) with r0 = 0xffa189bc and r2 = 0x26c7510, i.e. a wild index derived from a float -> int conversion of NaN-mode input, read address 0x665ecc unmapped. Same wild table-read class as the flagBit0 rows (image-layout dependent); the rebuilt side's index and address were not captured, so "same class" is not proven for this row.
+
+## gldTextureMakeResident NaN trial 16 — rebuilt side captured (Dec 12, fork F)
+
+Row: `gldTextureMakeResident` imp NaN-mode trial 16, stock st=11 (SIGSEGV), rebuilt st=0 r3=1. The faulting load is in the inlined `gld_buildTextureHardwareState` (stock 0x2e61c `lwzx r0,r2,r0`, rebuilt 0x38994 `lwzx r2,r9,r2`): `samplerAnisotropyBitsTable[(int)maxAnisotropyFloat]`.
+Captured with gdb (`FNFUZZ_ONE=S|R:16`, breakpoint `$r3`-relative at the lwzx; script `~/g5logs/dec12_f/mr16b.sh`, same ledger/nargs/env as the failing run):
+
+| side | index*4 (r0/r9) | table base (r2) | effective address | readable? |
+|---|---|---|---|---|
+| stock | 0xffa189bc | 0x26c7510 | 0x20dfecc | NO — `Cannot access memory` (SIGSEGV) |
+| rebuilt | 0xffa189bc | 0x32f2698 | 0x2d0b054 | yes (value 0) |
+
+Both images compute the identical wild index (same float from the object at +0x2c); each reads table_base + index. Only the image layout differs, so the address is unmapped in the stock process and mapped in the rebuilt one. The compiled code is equivalent (fcmpu/cror/fsub/fctiwz/addis 0x8000/rlwinm 2,0,29/lwzx). Classification: wild table-read through an out-of-range float→int index, same class as the index-255 uploadTextureLevel row; difference = process layout, not a code divergence. (A control with the in-range index agrees: the other 297 trials of the row.)
