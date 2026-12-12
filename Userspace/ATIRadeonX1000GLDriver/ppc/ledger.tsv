@@ -2341,7 +2341,8 @@
 0x127ecc	24	KhanPs__vslot78_getLimit_0x20Or0x40	part_038	converted
 0x127ee4	64	KhanPs__vslot76_getBindingLimit	part_039	converted
 0x127f24	180	KhanPs__createSchedModels	part_039	converted
-0x127fd8	32	LandingPad__resume_127fd8	part_039	converted
+0x127fd8	16	LandingPad__resume_127fd8	part_039	converted
+0x127fe8	16	KhanChip__vslot2_setField2cTo0x100	part_039	converted
 0x127ff8	36	KhanPs__vslot62_lookupTableEntry	part_039	converted
 0x12801c	20	KhanPs__vslot90_isProgramKind1	part_039	converted
 0x128030	28	KhanPs__getOpcodeTraits	part_039	converted

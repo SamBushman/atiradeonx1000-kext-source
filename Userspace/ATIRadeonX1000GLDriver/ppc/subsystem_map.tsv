@@ -2336,7 +2336,8 @@ address	name	size	subsystem	basis
 0x127ecc	KhanPs__vslot78	24	compiler-r500-backend	name
 0x127ee4	KhanPs__vslot76	64	compiler-r500-backend	name
 0x127f24	KhanPs__vslot6	180	compiler-r500-backend	name
-0x127fd8	FUN_00127fd8	32	unclassified	
+0x127fd8	FUN_00127fd8	16	unclassified	
+0x127fe8	KhanChip__vslot2_setField2cTo0x100	16	compiler-r500-backend	name
 0x127ff8	KhanPs__vslot62	36	compiler-r500-backend	name
 0x12801c	KhanPs__vslot90	20	compiler-r500-backend	name
 0x128030	KhanPs__getOpcodeTraits	28	compiler-r500-backend	name

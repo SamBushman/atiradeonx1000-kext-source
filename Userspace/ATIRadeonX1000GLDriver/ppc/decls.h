@@ -2554,6 +2554,7 @@ extern int KhanPs__vslot78_getLimit_0x20Or0x40();
 extern int KhanPs__vslot76_getBindingLimit();
 extern int KhanPs__createSchedModels();
 extern int LandingPad__resume_127fd8();
+extern int KhanChip__vslot2_setField2cTo0x100();
 extern int KhanPs__vslot62_lookupTableEntry();
 extern int KhanPs__vslot90_isProgramKind1();
 extern int KhanPs__getOpcodeTraits();
