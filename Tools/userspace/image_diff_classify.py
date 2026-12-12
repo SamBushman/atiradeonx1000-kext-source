@@ -9,7 +9,8 @@ Each differing function is put in exactly one class:
             (nop padding removed) is only register copies (or/mr) and branch layout (b, bne...)
   FRAME     calls and FP unchanged; the delta includes stack/spill/frame traffic (stw/lwz/stmw/lmw/addi/mfspr/mtspr/stwu):
             consistent with the r3-tracking local (rr_) or a changed frame, no call and no FP operation changed
-  SEMANTIC  the ordered list of call targets or the floating-point mnemonic multiset changed: needs a source-level explanation
+  SEMANTIC  also any width-sensitive instruction (rlwinm/srawi/ext*/...) added or removed, or a lost word load/store at +0/+4 off a non-stack base (64-bit truncation);
+            or the ordered list of call targets or the floating-point mnemonic multiset changed: needs a source-level explanation
 The delta column prints the exact multiset delta so each row's reason can be checked."""
 import re, sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +20,7 @@ NUM = re.compile(r'0x[0-9a-f]{3,}|[0-9]{4,}')
 SYM = re.compile(r'\b(?!r\d+\b|cr\d\b|lr\b|ctr\b|xer\b)[A-Za-z_][A-Za-z_0-9.$]*')
 REG = re.compile(r'\b(?:r|f|cr|v)\d+\b')
 MOVEOPS = {'or', 'mr', 'ori', 'b', 'beq', 'bne', 'blt', 'bgt', 'ble', 'bge', 'cmpwi', 'cmplwi', 'cmpw', 'cmplw', 'mtcrf', 'mtocrf', 'crxor', 'cror'}
+WIDTHOPS = {'rlwinm', 'rlwimi', 'rlwnm', 'clrlwi', 'clrrwi', 'srawi', 'sraw', 'extsh', 'extsb', 'extsw', 'slwi', 'srwi', 'rotlwi', 'andi.', 'andis.', 'addze', 'subfze', 'mulhw', 'mulhwu'}
 FRAMEOPS = {'stw', 'lwz', 'stmw', 'lmw', 'addi', 'mfspr', 'mtspr', 'stwu', 'addis', 'stb', 'lbz', 'li', 'lis'}
 
 
@@ -50,6 +52,25 @@ def calls(insns, res):
     return out
 
 
+MEMRE = re.compile(r'^(?:(0x[0-9a-f]+|-?\d+)|[A-Za-z_][\w.$]*)\((r\d+)\)$')
+
+
+def memsig(insns):
+    """counts of word loads/stores at displacement 0 (printed as a symbol by otool when the value is 0) and 4 off a non-stack base register:
+    a lost lwz/stw pair at +0/+4 is how a 64-bit value (r3:r4 pair) is truncated"""
+    c = collections.Counter()
+    for _, m, o in insns:
+        if m not in ('lwz', 'stw'): continue
+        parts = o.replace(' ', '').split(',', 1)
+        if len(parts) < 2: continue
+        mm = MEMRE.match(parts[1])
+        if not mm or mm.group(2) == 'r1': continue
+        d = mm.group(1)
+        disp = int(d, 16) if d and d.startswith('0x') else (int(d) if d else 0)
+        if disp in (0, 4): c[(m, disp)] += 1
+    return c
+
+
 def isfp(m):
     return m.startswith('f') or m.startswith('lf') or m.startswith('stf') or m in ('mtfsf', 'mffs')
 
@@ -77,6 +98,9 @@ def main():
         else:
             ms = set(plus) | set(minus)
             cls = 'MOVES' if ms <= MOVEOPS else 'FRAME'
+            lost = memsig(old[k]) - memsig(new[k])
+            if ms & WIDTHOPS or lost:
+                cls = 'SEMANTIC'; delta += ' | width: ' + ' '.join(sorted(ms & WIDTHOPS)) + (' lost ' + ' '.join('%s+%d' % kv[0] + 'x%d' % kv[1] for kv in lost.items()) if lost else '')
         rows.append((k, cls, len(old[k]), len(new[k]), delta))
     cnt = collections.Counter(r[1] for r in rows)
     out = open(a[2], 'w') if len(a) > 2 else sys.stdout

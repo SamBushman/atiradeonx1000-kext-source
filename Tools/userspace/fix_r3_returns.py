@@ -135,16 +135,56 @@ def join_stmts(body):
     if acc is not None: out.append(acc)
     return '\n'.join(out)
 
+SAFE32 = {'int', 'uint', 'undefined4', 'undefined', 'long', 'ulong', 'unsigned int', 'unsigned', 'signed int', 'unsigned long', 'dword', 'size_t', 'uintptr_t', 'intptr_t', 'code', 'void', 'int32_t', 'uint32_t', 'u32', 'i32'}
+track_why = ['']
+def decl_type(name, text):
+    """declared type of `name` (local, K&R parameter or ANSI parameter) -> (base, nstars) or None if no declaration is found"""
+    q = re.escape(name)
+    m = re.search(r'^[ \t]*((?:unsigned\s+|signed\s+|const\s+|struct\s+|union\s+|enum\s+)*[A-Za-z_]\w*)\s*(\**)\s*%s\s*(\[[^\]]*\])?\s*[;,=]' % q, text, re.M) \
+        or re.search(r'[(,]\s*((?:unsigned\s+|signed\s+|const\s+|struct\s+|union\s+|enum\s+)*[A-Za-z_]\w*)\s*(\**)\s*%s\s*(\[[^\]]*\])?\s*[,)]' % q, text)
+    if not m: return None
+    return (re.sub(r'\s+', ' ', m.group(1)).strip(), len(m.group(2)) + (1 if m.group(3) else 0))
+
+def lhs_is_32bit(lhs, pre, text):
+    """source-level gate: the receiver of the call result must be exactly int/pointer/32-bit and every cast on the way must not narrow. -> (ok, description)"""
+    for c in re.findall(r'\(([^()]*)\)', pre):
+        c = c.strip()
+        if '*' in c or c in SAFE32: continue
+        return False, 'cast (%s) on the call result' % c
+    l = lhs.strip()
+    if re.fullmatch(r'[A-Za-z_]\w*', l):
+        t = decl_type(l, text)
+        if t is None: return False, '%s: declaration not found' % l
+        b, n = t
+        if n > 0 or b in SAFE32: return True, '%s %s' % (b, '*' * n)
+        return False, '%s: %s' % (l, b)
+    ma = re.fullmatch(r'([A-Za-z_]\w*)\s*\[[^\]]*\]', l)       # name[idx] = call: the element type of the array
+    if ma:
+        t = decl_type(ma.group(1), text)
+        if t is None: return False, '%s: declaration not found' % l
+        b, n = t
+        return (True, '%s[] of %s %s' % (ma.group(1), b, '*' * max(n - 1, 0))) if (n > 1 or b in SAFE32) else (False, '%s[]: %s' % (ma.group(1), b))
+    m = re.match(r'^\*\s*\(\s*((?:unsigned\s+)?[A-Za-z_][\w ]*?)\s*(\**)\s*\)', l)       # *(T *)(...) = call
+    if m:
+        b, st = m.group(1).strip(), m.group(2)
+        if len(st) >= 2 or (len(st) == 1 and b in SAFE32): return True, 'store through (%s %s)' % (b, st)
+        return False, 'store through (%s %s)' % (b, st)
+    return False, 'lhs form not analysed: %s' % l[:50]
+
 WIDE = {'ulonglong', 'longlong', 'undefined8', 'double', 'float', 'uint64', 'int64', 'u64', 'i64'}
 def wide_vars(body):
     """locals/params declared with a type wider than a 32-bit word (or floating point): `x = f(...)` with such an lhs must keep the full
     r3:r4 / f1 result, which `rr_ = (int)f(...); x = rr_` would truncate or convert (TIntermediate::removeChildNode: a ulonglong pool-allocator result whose high half is used)"""
     w = set()
-    for m in re.finditer(r'^\s*(?:unsigned\s+|signed\s+|long\s+)*([A-Za-z_]\w*(?:\s+long)?)\s+\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*[;,=]', body, re.M):
-        if m.group(1) in WIDE or m.group(1).endswith('long long') or m.group(1) == 'long long': w.add(m.group(2))
+    for m in re.finditer(r'^\s*(?:unsigned\s+|signed\s+|long\s+)*([A-Za-z_]\w*(?:\s+long)?)\s+(\**)\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*[;,=]', body, re.M):
+        if m.group(2): continue          # a pointer to a wide type is a 32-bit pointer
+        if m.group(1) in WIDE or m.group(1).endswith('long long') or m.group(1) == 'long long': w.add(m.group(3))
     return w
 
-def track_body(body):
+def pre_of(call):
+    cs = call.strip(); return cs[:len(cs) - len(strip_casts(cs))]
+
+def track_body(body, blk=''):
     new = []; lhs_used = set()
     wide = wide_vars(body)
     for ln in join_stmts(body).split('\n'):
@@ -154,8 +194,10 @@ def track_body(body):
         elif kind == 'call': new.append('%srr_ = %s;' % (ind, rcall(call)))
         elif kind == 'assigncall':
             lm = re.match(r'^\W*([A-Za-z_]\w*)', lhs)
-            if lm and lm.group(1) in wide: return None
+            if lm and lm.group(1) in wide: track_why[0] = 'lhs type wide: ' + lm.group(1); return None
             if lm: lhs_used.add(lm.group(1))
+            ok32, why32 = lhs_is_32bit(lhs, pre_of(call), blk or body)
+            if not ok32: track_why[0] = 'lhs type: ' + why32; return None
             cs = call.strip(); core = strip_casts(cs); pre = cs[:len(cs) - len(core)]       # `x = (double)f(...)`: the conversion stays on the assignment (an `(int)(double)` round trip adds float code)
             new.append('%srr_ = %s;' % (ind, rcall(core))); new.append('%s%s = %srr_;' % (ind, lhs, pre))
         else:
@@ -229,8 +271,9 @@ for p in sorted(glob.glob(os.path.join(parts, 'part_*.c'))):
             if nl is not None:
                 new = blk[:body_start] + '\n'.join(nl) + blk[close:]; kind = 'CALL'
         if new is None and trk:
-            nl = track_body(body)
-            if nl is None: skip('track: call-looking token outside a statement-level call'); continue
+            track_why[0] = ''; nl = track_body(body, blk)
+            if nl is None:
+                skip(('track: ' + track_why[0]) if track_why[0] else 'track: call-looking token outside a statement-level call'); continue
             head = with_arg0(blk[:body_start])
             # `int rr_;` joins the locals and `rr_ = <entry r3>;` goes after the declaration block (the first blank line): an initialised declaration in front of the other locals
             # breaks the link step's frame-mirroring rewrite (duplicate locals in GLEngine)
