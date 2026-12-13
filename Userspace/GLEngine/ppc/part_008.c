@@ -1435,17 +1435,19 @@ endQuadClipLoop: ;
 }
 
 /* _gleSetProjectionFuncAll @ 0x50e04 (104 bytes) */
-void _gleSetProjectionFuncAll(glContext, forwardedArg2, forwardedArg3)
+int _gleSetProjectionFuncAll(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
 {
+  int rr_;
   code *projectionFunc;
   
   projectionFunc = (code *)(*_gleBuildProjectionTransformFunc)(glContext,0,forwardedArg3);
   *(code **)(glContext + 0x5060) = projectionFunc;
-  (*projectionFunc)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  /* stock 0x50e54 `bctrl` then the frame teardown and `blr`: the generated projection function's r3 is this function's return value (a caller through the dispatch pointer reads it: the GLEngine COVERAGE twin returned 0 feedback entries, gl_feature_feedback_test, because the instrumentation exit hook clobbers r3) */
+  rr_ = (int)((int (*)())projectionFunc)(glContext,forwardedArg2,forwardedArg3);
+  return rr_;
 }
 
 /* _gleBuildProjectionTransformFuncAV @ 0x50e6c (1208 bytes) */

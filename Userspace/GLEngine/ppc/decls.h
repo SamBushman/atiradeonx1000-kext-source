@@ -507,7 +507,7 @@ extern int _glRenderMode_Exec();
 extern void _gleFeedbackToken(int param_1,float fparam_1);
 extern void _gleBeginQuadsSelectFeedback();
 extern void _gleFeedbackQuadsFunc_body();
-extern void _gleSetProjectionFuncAll();
+extern int _gleSetProjectionFuncAll();
 extern int _gleBuildProjectionTransformFuncAV();
 extern int _gleRTCAddAChunk_51324();
 extern int _gleRTCBuildABranch_51354();
