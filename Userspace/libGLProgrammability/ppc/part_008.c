@@ -772,15 +772,46 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
       char columnName [128];
       int cols;
       int col;
-      int columnLocation;
-      for (col = 0; col < 4; col = col + 1) {
-        for (cols = 2; cols <= 4; cols = cols + 1) {
-          gl2_attribColumnName(columnName,cols,str,col);
-          columnLocation = BindingTable__FindAttribBindingLocationByName(this,columnName);
-          if (columnLocation != -1) {
-            return columnLocation;
+      int ci;
+      int hash;
+      unsigned char * columnProbe;
+      /* #338: the 12 column names _bka<C>_str_<J> (J outer 0..3, C inner 2..4, as before) are looked up with ONE probe Binding that points at the column name buffer, instead of the
+       * recursive call per column (operator_new + SetName malloc + free + delete each: 12 of them per miss, 12x the stock's time). The names, the order and the stop at the first hit
+       * are unchanged; the probe's name pointer (+8), hash word (+0xc: sum of the name's chars) and length (+0x10) are what Binding__GetHash / operator== read. The recursion's own column search never ran (a column name starts _bka), so it is not repeated. */
+      columnProbe = operator_new(0x38);
+      __ZN7BindingC1Ev(columnProbe);
+      if (columnProbe != (unsigned char *)0x0) {
+        for (col = 0; col < 4; col = col + 1) {
+          for (cols = 2; cols <= 4; cols = cols + 1) {
+            gl2_attribColumnName(columnName,cols,str,col);
+            hash = 0;
+            for (ci = 0; columnName[ci] != 0; ci = ci + 1) {
+              hash = hash + (int)columnName[ci];
+            }
+            *(char **)(columnProbe + 8) = columnName;
+            *(int *)(columnProbe + 0xc) = hash;
+            *(int *)(columnProbe + 0x10) = ci;
+            found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x10));
+            while ((found != (unsigned char *)0x0 && (isEqual = __ZeqRK7BindingS1_(found,columnProbe), isEqual != 1))) {
+              found = (unsigned char *)((int (*)())Binding__GetNextBindingInHash)(found);
+            }
+            if (found != (unsigned char *)0x0) {
+              location = ((int (*)())Binding__GetLocation)(found);
+              /* the name is the stack buffer, not the probe's own: detach it before the destructor frees the name */
+              *(int *)(columnProbe + 8) = 0;
+              *(int *)(columnProbe + 0xc) = 0;
+              *(int *)(columnProbe + 0x10) = 0;
+              __ZN7BindingD1Ev(columnProbe);
+              __ZdlPv(columnProbe);
+              return location;
+            }
           }
         }
+        *(int *)(columnProbe + 8) = 0;
+        *(int *)(columnProbe + 0xc) = 0;
+        *(int *)(columnProbe + 0x10) = 0;
+        __ZN7BindingD1Ev(columnProbe);
+        __ZdlPv(columnProbe);
       }
     }
   }
