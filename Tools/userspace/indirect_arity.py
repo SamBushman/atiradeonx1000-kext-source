@@ -48,13 +48,14 @@ def stock_sites(a, size):
             off = lastlwz.get(ctr)
             sites.append((x, off, set(wrote), rcv))
         if is_call(w): wrote = set(); lastlwz = {}; rcv = None; continue
-        r = writes(w)
+        r = writes(w); lastlwz_prev = dict(lastlwz)
         if r is not None:
             if r == 3: rcv = ((w & 0xffff) ^ 0x8000) - 0x8000 if (w >> 26) == 32 else None       # displacement of `lwz r3,D(rX)`: the receiver
             if 4 <= r <= 10: wrote.add(r)
             lastlwz.pop(r, None)
+            if (w >> 26) == 31 and ((w >> 1) & 0x3ff) == 444 and ((w >> 21) & 31) == ((w >> 11) & 31) and ((w >> 21) & 31) in lastlwz_prev: lastlwz[r] = lastlwz_prev[(w >> 21) & 31]       # `or rD,rS,rS` copies the loaded target (or r12,r0,r0 ; mtspr ctr,r12)
             if (w >> 26) == 32: lastlwz[r] = w & 0xffff if (w & 0x8000) == 0 else (w & 0xffff) - 0x10000
-        if ((w >> 26) == 18 and not (w & 1)) or w in (0x4e800020, 0x4e800420): wrote = set(); lastlwz = {}; rcv = None       # an unconditional branch / blr / bctr ends the straight-line path: what follows is another path (glprog executeInitializer 0x97b9e3e0 block)
+        if ((w >> 26) == 18 and not (w & 1)) or w in (0x4e800020, 0x4e800420): wrote = set(); rcv = None       # (the target-load tracking `lastlwz` survives: the vtable load may sit in a predecessor block) an unconditional branch / blr / bctr ends the straight-line path: what follows is another path (glprog executeInitializer 0x97b9e3e0 block)
     return sites
 
 def balanced(s, i):
