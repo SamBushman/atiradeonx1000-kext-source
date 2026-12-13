@@ -4760,9 +4760,10 @@ int scDumpShaderToStringImpl(sinkArg, shaderState, sinkFn, argR6, argR7, argR8)
 }
 
 /* noop_cdc20 @ 0xcdc20 (4 bytes) */
-int noop_cdc20()
+int noop_cdc20(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* scShaderStateFlag @ 0xcdc24 (24 bytes) */

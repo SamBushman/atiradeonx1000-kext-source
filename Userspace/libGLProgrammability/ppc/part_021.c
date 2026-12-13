@@ -63,36 +63,35 @@ int __ZNSs7replaceEmmPKcm(this, pos1, n1, str, n2)
   char *str;
   ulong n2;
 {
+  int rr_;
   char *data;
   uint strSize;
   int ibeginIterA;
   int ibeginIterB [4];
   
+  rr_ = (int)this;
   strSize = *(uint *)(*(int *)this + -0xc);
   if (strSize < pos1) {
-    std____throw_out_of_range("basic_string::replace");
+    rr_ = (int)std____throw_out_of_range("basic_string::replace");
   }
   if (strSize - pos1 <= n1) {
     n1 = strSize - pos1;
   }
   if (0x3ffffffc - n2 < strSize - n1) {
-    std____throw_length_error("basic_string::replace");
+    rr_ = (int)std____throw_length_error("basic_string::replace");
   }
   data = *(char **)this;
   if (((*(int *)(data + -4) < 1) && (data <= str)) && (str <= data + strSize)) {
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
-              (this,ibeginIterA + pos1,(char *)(ibeginIterB[0] + pos1 + n1),str,
-               str + n2,0);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + pos1,(char *)(ibeginIterB[0] + pos1 + n1),str, str + n2,0);
   }
   else {
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_
-              (this,ibeginIterB[0] + pos1,ibeginIterA + pos1 + n1,str,str + n2);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + pos1,ibeginIterA + pos1 + n1,str,str + n2);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_ @ 0x97c14150 (344 bytes) */
@@ -103,6 +102,7 @@ int __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_(this, i1, i2, 
   char *k1;
   int k2;
 {
+  int rr_;
   char *data;
   uint startOff;
   uint len1;
@@ -112,35 +112,33 @@ int __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_(this, i1, i2, 
   int ibeginIterA;
   int ibeginIterB [2];
   
-  __ZNKSs9_M_ibeginEv(&ibeginIter,this);
+  rr_ = (int)this;
+  rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIter,this);
   len2 = k2 - (int)k1;
   strSize = *(uint *)(*(int *)this + -0xc);
   startOff = i1 - ibeginIter;
   if (strSize < startOff) {
-    std____throw_out_of_range("basic_string::replace");
+    rr_ = (int)std____throw_out_of_range("basic_string::replace");
   }
   len1 = i2 - i1;
   if (strSize - startOff <= (uint)(i2 - i1)) {
     len1 = strSize - startOff;
   }
   if (0x3ffffffcU - len2 < strSize - len1) {
-    std____throw_length_error("basic_string::replace");
+    rr_ = (int)std____throw_length_error("basic_string::replace");
   }
   data = *(char **)this;
   if (((*(int *)(data + -4) < 1) && (data <= k1)) && (k1 <= data + strSize)) {
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
-              (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + len1),k1,k1 + len2,0
-              );
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + len1),k1,k1 + len2,0 );
   }
   else {
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_
-              (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + len1,k1,k1 + len2);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + len1,k1,k1 + len2);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSs5eraseEmm @ 0x97c142a8 (376 bytes) */
@@ -149,6 +147,7 @@ int __ZNSs5eraseEmm(this, pos, n)
   ulong pos;
   undefined4 n;
 {
+  int rr_;
   char *curData;
   char *data;
   uint startOff;
@@ -160,36 +159,35 @@ int __ZNSs5eraseEmm(this, pos, n)
   int ibeginIterA;
   int ibeginIterB [5];
   
-  std__string___M_check((ulong)&posIter,this,pos);
-  __ZNKSs7_M_foldEmm((ulong)&endIter,this,pos,n);
+  rr_ = (int)this;
+  rr_ = (int)std__string___M_check((ulong)&posIter,this,pos);
+  rr_ = (int)__ZNKSs7_M_foldEmm((ulong)&endIter,this,pos,n);
   data = *(char **)this;
-  __ZNKSs9_M_ibeginEv(&ibeginIter,this);
+  rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIter,this);
   strSize = *(uint *)(*(int *)this + -0xc);
   startOff = posIter - ibeginIter;
   if (strSize < startOff) {
-    std____throw_out_of_range("basic_string::replace");
+    rr_ = (int)std____throw_out_of_range("basic_string::replace");
   }
   eraseLen = endIter - posIter;
   if (strSize - startOff <= (uint)(endIter - posIter)) {
     eraseLen = strSize - startOff;
   }
   if (0x3ffffffc < strSize - eraseLen) {
-    std____throw_length_error("basic_string::replace");
+    rr_ = (int)std____throw_length_error("basic_string::replace");
   }
   curData = *(char **)this;
   if (((*(int *)(curData + -4) < 1) && (curData <= data)) && (data <= curData + strSize)) {
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
-              (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + eraseLen),data,data,0);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + eraseLen),data,data,0);
   }
   else {
-    __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-    __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-    __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_
-              ((void *)this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,data);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+    rr_ = (int)__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ ((void *)this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,data);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSs6resizeEmc @ 0x97c14420 (448 bytes) */
@@ -198,6 +196,7 @@ int __ZNSs6resizeEmc(this, n, c)
   ulong n;
   int c;
 {
+  int rr_;
   uint startOff;
   uint origSize;
   char *data2;
@@ -210,45 +209,44 @@ int __ZNSs6resizeEmc(this, n, c)
   int ibeginIterA;
   int ibeginIterB [5];
   
+  rr_ = (int)this;
   if (0x3ffffffc < n) {
-    std____throw_length_error("basic_string::resize");
+    rr_ = (int)std____throw_length_error("basic_string::resize");
   }
   origSize = *(uint *)(*(int *)this + -0xc);
   if (origSize < n) {
-    ((int (*)())__ZNSs6appendEmc)(this,n - origSize,c);
+    rr_ = (int)((int (*)())__ZNSs6appendEmc)(this,n - origSize,c);
   }
   else if (n < origSize) {
-    std__string___M_check((ulong)&posIter,this,n);
-    __ZNKSs7_M_foldEmm((ulong)&endIter,(ulong)this,n,0xffffffff);
+    rr_ = (int)std__string___M_check((ulong)&posIter,this,n);
+    rr_ = (int)__ZNKSs7_M_foldEmm((ulong)&endIter,(ulong)this,n,0xffffffff);
     data = *(char **)this;
-    __ZNKSs9_M_ibeginEv(&ibeginIter,this);
+    rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIter,this);
     strSize = *(uint *)(*(int *)this + -0xc);
     startOff = posIter - ibeginIter;
     if (strSize < startOff) {
-      std____throw_out_of_range("basic_string::replace");
+      rr_ = (int)std____throw_out_of_range("basic_string::replace");
     }
     eraseLen = endIter - posIter;
     if (strSize - startOff <= (uint)(endIter - posIter)) {
       eraseLen = strSize - startOff;
     }
     if (0x3ffffffc < strSize - eraseLen) {
-      std____throw_length_error("basic_string::replace");
+      rr_ = (int)std____throw_length_error("basic_string::replace");
     }
     data2 = *(char **)this;
     if (((*(int *)(data2 + -4) < 1) && (data2 <= data)) && (data <= data2 + strSize)) {
-      __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-      __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-      __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
-                (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + eraseLen),data,data,0);
+      rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+      rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+      rr_ = (int)__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag (this,ibeginIterA + startOff,(char *)(ibeginIterB[0] + startOff + eraseLen),data,data,0);
     }
     else {
-      __ZNKSs9_M_ibeginEv(&ibeginIterA,this);
-      __ZNKSs9_M_ibeginEv(ibeginIterB,this);
-      __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_
-                (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,data);
+      rr_ = (int)__ZNKSs9_M_ibeginEv(&ibeginIterA,this);
+      rr_ = (int)__ZNKSs9_M_ibeginEv(ibeginIterB,this);
+      rr_ = (int)__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_ (this,ibeginIterB[0] + startOff,ibeginIterA + startOff + eraseLen,data,data);
     }
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSs6resizeEm @ 0x97c145e0 (8 bytes) */
@@ -1034,20 +1032,24 @@ int __ZNSs4swapERSs(this, text)
   void *this;
   unsigned char * text;
 {
+  int rr_;
   undefined4 data;
+  unsigned char allocTmpThis [16];
+  unsigned char allocTmpText [16];
   
+  rr_ = (int)this;
   if (*(int *)(*(int *)this + -4) < 0) {
     *(undefined4 *)(*(int *)this + -4) = 0;
   }
   if (*(int *)(*(int *)text + -4) < 0) {
     *(undefined4 *)(*(int *)text + -4) = 0;
   }
-  __ZNKSs13get_allocatorEv();
-  __ZNKSs13get_allocatorEv();
+  rr_ = (int)((int (*)())__ZNKSs13get_allocatorEv)(allocTmpThis,this);
+  rr_ = (int)((int (*)())__ZNKSs13get_allocatorEv)(allocTmpText,text);
   data = *(undefined4 *)this;
   *(undefined4 *)this = *(undefined4 *)text;
   *(undefined4 *)text = data;
-  return;
+  return rr_;
 }
 
 /* __ZNKSs5c_strEv @ 0x97c158d4 (48 bytes) */

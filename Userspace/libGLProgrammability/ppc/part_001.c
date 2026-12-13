@@ -39,19 +39,21 @@ int _GetChunkAllocationSize(chunkKind, extraSize)
 int _PPStreamChunkListSort(chunkList)
   int *chunkList;
 {
+  int rr_;
   bool swapped;
   int next;
   int prevOfCurrent;
   int current;
   
+  rr_ = (int)chunkList;
   next = *chunkList;
   if (next == 0) {
-    return;
+    return rr_;
   }
   while( true ) {
     swapped = false;
     if (next == 0) {
-      return;
+      return rr_;
     }
     while (current = next, next = *(int *)(current + 8), next != 0) {
       if (*(ushort *)(next + 0x12) < *(ushort *)(current + 0x12)) {
@@ -79,7 +81,7 @@ int _PPStreamChunkListSort(chunkList)
     if (!swapped) break;
     next = *chunkList;
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamAttachOperationsChunkList @ 0x97b82704 (56 bytes) */
@@ -87,10 +89,12 @@ int _PPStreamAttachOperationsChunkList(stream, chunkList)
   int stream;
   undefined4 chunkList;
 {
-  ((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x20));
+  int rr_;
+  rr_ = (int)((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x20));
   *(undefined4 *)(stream + 0x20) = chunkList;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)stream;}
 
 /* _PPStreamChunkListFree @ 0x97b8273c (84 bytes) */
 int _PPStreamChunkListFree(chunkList)
@@ -145,20 +149,24 @@ int _PPStreamAttachParamBindingsChunkList(stream, chunkList)
   int stream;
   undefined4 chunkList;
 {
-  ((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x10));
+  int rr_;
+  rr_ = (int)((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x10));
   *(undefined4 *)(stream + 0x10) = chunkList;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)stream;}
 
 /* _PPStreamAttachParamBindingArraysChunkList @ 0x97b82840 (56 bytes) */
 int _PPStreamAttachParamBindingArraysChunkList(stream, chunkList)
   int stream;
   undefined4 chunkList;
 {
-  ((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x14));
+  int rr_;
+  rr_ = (int)((int (*)())_PPStreamChunkListFree)(*(undefined4 *)(stream + 0x14));
   *(undefined4 *)(stream + 0x14) = chunkList;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)stream;}
 
 /* _PPStreamGetStream @ 0x97b82878 (964 bytes) */
 int _PPStreamGetStream(stream, packed, entryCountOut)
@@ -166,77 +174,80 @@ int _PPStreamGetStream(stream, packed, entryCountOut)
   undefined4 *packed;
   int *entryCountOut;
 {
+  int rr_;
   int maxIndex;
   undefined4 chunkCount;
   int entryPos;
   uint endPos;
   int listEntryCount [7];
   
-  _PPStreamChunkListGetStream(stream[1],0,listEntryCount,stream);
+  rr_ = (int)stream;
+  rr_ = (int)_PPStreamChunkListGetStream(stream[1],0,listEntryCount,stream);
   entryPos = listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[6],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[6],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[4],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[4],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[7],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[7],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[5],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[5],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[2],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[2],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[0xc],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[0xc],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[8],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[8],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[10],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[10],0,listEntryCount,stream);
   entryPos = entryPos + listEntryCount[0];
-  _PPStreamChunkListGetStream(stream[0xb],0,listEntryCount,stream);
+  rr_ = (int)_PPStreamChunkListGetStream(stream[0xb],0,listEntryCount,stream);
   entryPos = (entryPos - (entryPos + 0xeU & 1)) + 0x10 + listEntryCount[0];
   *entryCountOut = entryPos;
   if (packed != (undefined4 *)0x0) {
-    _memset(packed,0,entryPos * 8);
+    rr_ = (int)_memset(packed,0,entryPos * 8);
     *packed = *stream;
     packed[2] = *entryCountOut;
     if (*(int *)(stream[3] + 8) == 0) {
       packed[6] = 0;
     }
     else {
-      maxIndex = ((int (*)())_PPStreamChunkListGetMaxIndex)(stream[3]);
+      rr_ = (int)((int (*)())_PPStreamChunkListGetMaxIndex)(stream[3]);
+      maxIndex = rr_;
       packed[6] = maxIndex + 1;
     }
     chunkCount = *(undefined4 *)(stream[1] + 8);
     packed[5] = 0xe;
     packed[4] = chunkCount;
-    _PPStreamChunkListGetStream(stream[1],packed + 0x1c,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[1],packed + 0x1c,listEntryCount,stream);
     entryPos = listEntryCount[0] + 0xe;
     packed[8] = *(undefined4 *)(stream[6] + 8);
     packed[9] = entryPos;
-    _PPStreamChunkListGetStream(stream[6],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[6],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     packed[10] = *(undefined4 *)(stream[4] + 8);
     packed[0xb] = entryPos;
-    _PPStreamChunkListGetStream(stream[4],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[4],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     packed[0xc] = *(undefined4 *)(stream[7] + 8);
     packed[0xd] = entryPos;
-    _PPStreamChunkListGetStream(stream[7],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[7],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     packed[0xe] = *(undefined4 *)(stream[5] + 8);
     packed[0xf] = entryPos;
-    _PPStreamChunkListGetStream(stream[5],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[5],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     packed[0x10] = *(undefined4 *)(stream[2] + 8);
     packed[0x11] = entryPos;
-    _PPStreamChunkListGetStream(stream[2],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[2],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     packed[0x12] = *(undefined4 *)(stream[0xc] + 8);
     packed[0x13] = entryPos;
-    _PPStreamChunkListGetStream(stream[0xc],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[0xc],packed + entryPos * 2,listEntryCount,stream);
     chunkCount = *(undefined4 *)(stream[8] + 8);
     entryPos = entryPos + listEntryCount[0];
     packed[0x15] = entryPos;
     packed[0x14] = chunkCount;
-    _PPStreamChunkListGetStream(stream[8],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[8],packed + entryPos * 2,listEntryCount,stream);
     entryPos = entryPos + listEntryCount[0];
     if (listEntryCount[0] != 0) {
       packed[entryPos * 2] =
@@ -246,16 +257,16 @@ int _PPStreamGetStream(stream, packed, entryCountOut)
     chunkCount = *(undefined4 *)(stream[10] + 8);
     packed[0x19] = entryPos;
     packed[0x18] = chunkCount;
-    _PPStreamChunkListGetStream(stream[10],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[10],packed + entryPos * 2,listEntryCount,stream);
     endPos = entryPos + listEntryCount[0];
     packed[0x16] = 0;
     packed[0x17] = endPos;
     entryPos = (endPos - (endPos & 1)) + 2;
     packed[0x1a] = *(undefined4 *)(stream[0xb] + 8);
     packed[0x1b] = entryPos;
-    _PPStreamChunkListGetStream(stream[0xb],packed + entryPos * 2,listEntryCount,stream);
+    rr_ = (int)_PPStreamChunkListGetStream(stream[0xb],packed + entryPos * 2,listEntryCount,stream);
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkListGetMaxIndex @ 0x97b82c3c (164 bytes) */
@@ -1961,15 +1972,18 @@ int __dyld_func_lookup()
 }
 
 /* ___initialize_Cplusplus @ 0x97b85418 (88 bytes) */
-int ___initialize_Cplusplus()
+int ___initialize_Cplusplus(arg0)
+  int arg0;
 {
+  int rr_;
   undefined4 initializerFn;
   
-  ((int (*)())__dyld_func_lookup)();
+  rr_ = arg0;
+  rr_ = (int)((int (*)())__dyld_func_lookup)();
   if ((void *)initializerFn != (void *)0) {
-    ((int (*)())initializerFn)(PTR___mh_dylib_header_a7b7c0a0);
+    rr_ = (int)((int (*)())initializerFn)(PTR___mh_dylib_header_a7b7c0a0);
   }
-  return;
+  return rr_;
 }
 
 /* _dyld_func_lookup_call_97b85470 @ 0x97b85470 (32 bytes) */
@@ -2227,7 +2241,7 @@ int _SetAtomValue(atable, atom, hashSlot)
   *(undefined4 *)(atom * 4 + *(int *)(atable + 0x28)) =
        *(undefined4 *)(hashSlot * 8 + *(int *)(atable + 0xc));
   *(int *)(hashSlot * 8 + *(int *)(atable + 0xc) + 4) = atom;
-  return;
+  return (int)atable;
 }
 
 /* _FindHashLoc @ 0x97b8595c (264 bytes) */

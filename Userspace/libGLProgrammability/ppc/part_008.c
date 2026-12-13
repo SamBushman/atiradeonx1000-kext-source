@@ -13,7 +13,7 @@ int Binding__SetLocation(this, location)
   int location;
 {
   *(int *)(this + 0x14) = location;
-  return;
+  return (int)this;
 }
 
 /* Binding__GetActiveIndex @ 0x97bb0470 (8 bytes) */
@@ -29,7 +29,7 @@ int Binding__SetActiveIndex(this, activeIndex)
   int activeIndex;
 {
   *(int *)(this + 0x20) = activeIndex;
-  return;
+  return (int)this;
 }
 
 /* Binding__SetOpenGLType @ 0x97bb0480 (8 bytes) */
@@ -38,7 +38,7 @@ int Binding__SetOpenGLType(this, glType)
   int glType;
 {
   *(ushort *)(this + 0x24) = glType;
-  return;
+  return (int)this;
 }
 
 /* Binding__GetOpenGLType @ 0x97bb0488 (8 bytes) */
@@ -74,7 +74,7 @@ int Binding__SetDecSize(this, decSize)
   ulong decSize;
 {
   *(ulong *)(this + 0x18) = decSize;
-  return;
+  return (int)this;
 }
 
 /* Binding__SetActualSize @ 0x97bb04a8 (8 bytes) */
@@ -83,7 +83,7 @@ int Binding__SetActualSize(this, actualSize)
   ulong actualSize;
 {
   *(ulong *)(this + 0x1c) = actualSize;
-  return;
+  return (int)this;
 }
 
 /* Binding__GetDecSize @ 0x97bb04b0 (8 bytes) */
@@ -119,8 +119,11 @@ int Binding__SetNextBinding(this, binding)
   unsigned char * this;
   unsigned char * binding;
 {
+  int rr_;
+  rr_ = (int)this;
   *(unsigned char **)this = binding;
-  return;
+  return rr_;
+
 }
 
 /* Binding__SetNextBindingInHash @ 0x97bb04d8 (8 bytes) */
@@ -129,7 +132,7 @@ int Binding__SetNextBindingInHash(this, binding)
   unsigned char * binding;
 {
   *(unsigned char **)(this + 4) = binding;
-  return;
+  return (int)this;
 }
 
 /* Binding__GetString @ 0x97bb04e0 (256 bytes) */
@@ -259,14 +262,17 @@ int __ZN12BindingTableC4Ej(this, numBuckets)
   void *this;
   uint numBuckets;
 {
+  int rr_;
   uint loopIndex2;
   int byteOffset;
   uint bucketCount;
   void *allocation;
   uint loopIndex;
   
+  rr_ = (int)this;
   *(uint *)this = numBuckets;
-  allocation = operator_new__(numBuckets << 2);
+  rr_ = (int)operator_new__(numBuckets << 2);
+  allocation = rr_;
   loopIndex = 0;
   *(void **)((int)this + 8) = allocation;
   *(undefined4 *)((int)this + 4) = 0;
@@ -279,7 +285,8 @@ int __ZN12BindingTableC4Ej(this, numBuckets)
       bucketCount = *(uint *)this;
     } while (loopIndex < bucketCount);
   }
-  allocation = operator_new__(bucketCount << 2);
+  rr_ = (int)operator_new__(bucketCount << 2);
+  allocation = rr_;
   loopIndex = 0;
   *(void **)((int)this + 0x10) = allocation;
   *(undefined4 *)((int)this + 0xc) = 0;
@@ -292,7 +299,8 @@ int __ZN12BindingTableC4Ej(this, numBuckets)
       bucketCount = *(uint *)this;
     } while (loopIndex < bucketCount);
   }
-  allocation = operator_new__(bucketCount << 2);
+  rr_ = (int)operator_new__(bucketCount << 2);
+  allocation = rr_;
   loopIndex2 = 0;
   *(void **)((int)this + 0x18) = allocation;
   *(undefined4 *)((int)this + 0x14) = 0;
@@ -314,7 +322,7 @@ int __ZN12BindingTableC4Ej(this, numBuckets)
   *(undefined4 *)((int)this + 0x38) = 0;
   *(undefined4 *)((int)this + 0x3c) = 0;
   *(undefined4 *)((int)this + 0x44) = 0;
-  return;
+  return rr_;
 }
 
 /* __ZN12BindingTableD2Ev @ 0x97bb0708 (8 bytes) */
@@ -363,6 +371,7 @@ int __ZN12BindingTableD4Ev(this)
 int BindingTable__ClearInternalBindings(this)
   unsigned char * this;
 {
+  int rr_;
   bool nodeIsNull;
   int byteOffset;
   uint bucketCount;
@@ -370,6 +379,7 @@ int BindingTable__ClearInternalBindings(this)
   uint bucketIdx;
   unsigned char * binding;
   
+  rr_ = (int)this;
   binding = *(unsigned char **)(this + 0xc);
   *(undefined4 *)(this + 0x40) = 0;
   nodeIsNull = binding == (unsigned char *)0x0;
@@ -385,10 +395,11 @@ int BindingTable__ClearInternalBindings(this)
   *(undefined4 *)(this + 0x44) = 0;
   if (!nodeIsNull) {
     while( true ) {
-      nextBinding = (unsigned char *)((int (*)())Binding__GetNextBinding)(binding);
+      rr_ = (int)((int (*)())Binding__GetNextBinding)(binding);
+      nextBinding = (unsigned char *)rr_;
       if (!nodeIsNull) {
-        __ZN7BindingD1Ev(binding);
-        __ZdlPv(binding);
+        rr_ = (int)__ZN7BindingD1Ev(binding);
+        rr_ = (int)__ZdlPv(binding);
       }
       if (nextBinding == (unsigned char *)0x0) break;
       nodeIsNull = false;
@@ -400,10 +411,11 @@ int BindingTable__ClearInternalBindings(this)
   nodeIsNull = binding == (unsigned char *)0x0;
   if (!nodeIsNull) {
     while( true ) {
-      nextBinding = (unsigned char *)((int (*)())Binding__GetNextBinding)(binding);
+      rr_ = (int)((int (*)())Binding__GetNextBinding)(binding);
+      nextBinding = (unsigned char *)rr_;
       if (!nodeIsNull) {
-        __ZN7BindingD1Ev(binding);
-        __ZdlPv(binding);
+        rr_ = (int)__ZN7BindingD1Ev(binding);
+        rr_ = (int)__ZdlPv(binding);
       }
       if (nextBinding == (unsigned char *)0x0) break;
       nodeIsNull = false;
@@ -429,7 +441,7 @@ int BindingTable__ClearInternalBindings(this)
       *(undefined4 *)(byteOffset + *(int *)(this + 0x18)) = 0;
     } while (bucketIdx < *(uint *)this);
   }
-  return;
+  return rr_;
 }
 
 /* BindingTable__InsertAttribRequestBinding @ 0x97bb08fc (244 bytes) */
@@ -949,20 +961,25 @@ int BindingTable__AddSingleUniformReference(this, binding, isFragment)
   unsigned char * binding;
   int isFragment;
 {
+  int rr_;
   int slotCount;
   uint glType;
   
+  rr_ = (int)this;
   if (isFragment != 0) {
     binding[0x35] = 0x1;
-    slotCount = ((int (*)())Binding__GetBindingSlots)(binding);
+    rr_ = (int)((int (*)())Binding__GetBindingSlots)(binding);
+    slotCount = rr_;
     *(int *)(this + 0x30) = *(int *)(this + 0x30) + slotCount;
   }
   else {
     binding[0x34] = 0x1;
-    slotCount = ((int (*)())Binding__GetBindingSlots)(binding);
+    rr_ = (int)((int (*)())Binding__GetBindingSlots)(binding);
+    slotCount = rr_;
     *(int *)(this + 0x2c) = *(int *)(this + 0x2c) + slotCount;
   }
-  glType = ((int (*)())Binding__GetOpenGLType)(binding);
+  rr_ = (int)((int (*)())Binding__GetOpenGLType)(binding);
+  glType = rr_;
   if ((0x8b5c < glType) && (glType < 0x8b65)) {
     if (isFragment != 0) {
       *(int *)(this + 0x44) = *(int *)(this + 0x44) + 1;
@@ -971,7 +988,7 @@ int BindingTable__AddSingleUniformReference(this, binding, isFragment)
       *(int *)(this + 0x40) = *(int *)(this + 0x40) + 1;
     }
   }
-  return;
+  return rr_;
 }
 
 /* BindingTable__InsertUniformArray @ 0x97bb136c (944 bytes) */
@@ -1627,12 +1644,12 @@ int DeleteLinker(shHandleBase)
   unsigned char * shHandleBase;
 {
   if (shHandleBase == (unsigned char *)0x0) {
-    return;
+    return (int)shHandleBase;
   }
                     
                     
   (**(code **)(*(int *)shHandleBase + 4))(shHandleBase);
-  return;
+  return (int)shHandleBase;
 }
 
 /* UpdateOperations @ 0x97bb1ed0 (504 bytes) */

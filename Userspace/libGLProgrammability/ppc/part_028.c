@@ -13,7 +13,7 @@ int TIntermBinary__setLeft(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x34) = intermTyped;
-  return;
+  return (int)this;
 }
 
 /* TIntermBinary__setRight @ 0x97c323ac (8 bytes) */
@@ -22,7 +22,7 @@ int TIntermBinary__setRight(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x38) = intermTyped;
-  return;
+  return (int)this;
 }
 
 /* TIntermBinary__getLeft @ 0x97c323b4 (8 bytes) */
@@ -52,7 +52,7 @@ int TIntermUnary__setOperand(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x34) = intermTyped;
-  return;
+  return (int)this;
 }
 
 /* TIntermUnary__getOperand @ 0x97c323d0 (8 bytes) */
@@ -139,7 +139,7 @@ int TIntermAggregate__setOperator(this, op)
   undefined4 op;
 {
   *(undefined4 *)(this + 0x30) = op;
-  return;
+  return (int)this;
 }
 
 /* TIntermAggregate__getSequence @ 0x97c32544 (8 bytes) */
@@ -169,7 +169,7 @@ int TIntermAggregate__setUserDefined(this)
   unsigned char * this;
 {
   *(undefined4 *)(this + 0x5c) = 1;
-  return;
+  return (int)this;
 }
 
 /* TIntermAggregate__isUserDefined @ 0x97c32568 (8 bytes) */
@@ -233,104 +233,140 @@ int std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Sel
 int __ZN13TIntermBranchD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13TIntermBranchD0Ev @ 0x97c32618 (36 bytes) */
 int __ZN13TIntermBranchD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
-  return;
+  return rr_;
+
 }
 
 /* __ZN11TIntermLoopD1Ev @ 0x97c3263c (36 bytes) */
 int __ZN11TIntermLoopD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
-  return;
+  return rr_;
+
 }
 
 /* __ZN11TIntermLoopD0Ev @ 0x97c32660 (36 bytes) */
 int __ZN11TIntermLoopD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
-  return;
+  return rr_;
+
 }
 
 /* __ZN16TIntermSelectionD1Ev @ 0x97c32684 (52 bytes) */
 int __ZN16TIntermSelectionD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN16TIntermSelectionD0Ev @ 0x97c326b8 (52 bytes) */
 int __ZN16TIntermSelectionD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN12TIntermUnaryD1Ev @ 0x97c326ec (52 bytes) */
 int __ZN12TIntermUnaryD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN12TIntermUnaryD0Ev @ 0x97c32720 (52 bytes) */
 int __ZN12TIntermUnaryD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13TIntermBinaryD1Ev @ 0x97c32754 (52 bytes) */
 int __ZN13TIntermBinaryD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13TIntermBinaryD0Ev @ 0x97c32788 (52 bytes) */
 int __ZN13TIntermBinaryD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN20TIntermConstantUnionD1Ev @ 0x97c327bc (52 bytes) */
 int __ZN20TIntermConstantUnionD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN20TIntermConstantUnionD0Ev @ 0x97c327f0 (52 bytes) */
 int __ZN20TIntermConstantUnionD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR_getLine_a7b7d400;
   *(undefined ***)((int)this + 8) = &PTR___ZN5TTypeD1Ev_a7b7d440;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13TIntermSymbolD1Ev @ 0x97c32824 (148 bytes) */
@@ -468,27 +504,32 @@ int __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm(this, str, pos, n)
   ulong pos;
   ulong n;
 {
+  int rr_;
   uint remaining;
   int strData;
   char *data;
   undefined4 poolAllocator;
   undefined4 allocatorArg [11];
   
+  rr_ = (int)this;
   strData = *(int *)(str + 4);
   if (*(uint *)(strData + -0xc) < pos) {
-    std____throw_out_of_range("basic_string::_M_check");
+    rr_ = (int)std____throw_out_of_range("basic_string::_M_check");
     strData = *(int *)(str + 4);
   }
   remaining = *(int *)(strData + -0xc) - pos;
   if (remaining <= n) {
     n = remaining;
   }
-  allocatorArg[0] = GetGlobalPoolAllocator();
-  data = ((int (*)())__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag)(strData + pos,strData + pos + n,(unsigned char *)allocatorArg,0);
-  poolAllocator = GetGlobalPoolAllocator();
+  rr_ = (int)GetGlobalPoolAllocator();
+  allocatorArg[0] = rr_;
+  rr_ = (int)((int (*)())__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag)(strData + pos,strData + pos + n,(unsigned char *)allocatorArg,0);
+  data = rr_;
+  rr_ = (int)GetGlobalPoolAllocator();
+  poolAllocator = rr_;
   *(undefined4 *)this = poolAllocator;
   *(char **)((int)this + 4) = data;
-  return;
+  return rr_;
 }
 
 /* __ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc @ 0x97c32b18 (112 bytes) */
@@ -1137,15 +1178,17 @@ int __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4IPKcEET_S7_RKS2_(this, first
   char *last;
   unsigned char * alloc;
 {
+  int rr_;
   undefined4 allocatorArg;
   char *data;
   
-  data = __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag
-                     (first,last,alloc,0);
+  rr_ = (int)this;
+  rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag (first,last,alloc,0);
+  data = rr_;
   allocatorArg = *(undefined4 *)alloc;
   *(char **)((int)this + 4) = data;
   *(undefined4 *)this = allocatorArg;
-  return;
+  return rr_;
 }
 
 /* std__vector_TPoolAllocator__tAllocState_std__allocator_TPoolAllocator__tAllocState_____M_insert_aux @ 0x97c3389c (640 bytes) */
@@ -1273,10 +1316,12 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__t
   undefined4 *last;
   int result;
 {
+  int rr_;
   undefined4 elemWord0;
   undefined4 *dest;
   int nextDest;
   
+  rr_ = (int)resultSlot;
   *resultSlot = result;
   if (first != last) {
     do {
@@ -1291,9 +1336,9 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TPoolAllocator__t
       first = first + 2;
       *resultSlot = nextDest + 8;
     } while (first != last);
-    return;
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior______M_erase @ 0x97c33b78 (128 bytes) */

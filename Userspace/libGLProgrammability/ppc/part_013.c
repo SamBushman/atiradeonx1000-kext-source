@@ -109,6 +109,7 @@ int TPPStreamCompiler__error(this, formatSelect, locationText, format, vaArg1, v
   undefined4 vaArg3;
   undefined4 vaArg4;
 {
+  int rr_;
   unsigned int ghidra_home[8] = { this, formatSelect, locationText, format, vaArg1, vaArg2, vaArg3, vaArg4 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
   char *formatWithLocation;
   char *formatPlain;
@@ -117,17 +118,21 @@ int TPPStreamCompiler__error(this, formatSelect, locationText, format, vaArg1, v
   int locationLength;
   char message [264];
   
+  rr_ = (int)this;
   locationLength = 0;
   (*(unsigned int *)((unsigned char *)ghidra_home + 16)) = vaArg1;
   (*(unsigned int *)((unsigned char *)ghidra_home + 20)) = vaArg2;
   (*(unsigned int *)((unsigned char *)ghidra_home + 24)) = vaArg3;
   (*(unsigned int *)((unsigned char *)ghidra_home + 28)) = vaArg4;
-  _vsprintf(message,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)));
+  rr_ = (int)_vsprintf(message,format,&(*(unsigned int *)((unsigned char *)ghidra_home + 16)));
   if (locationText != (char *)0x0) {
-    locationLength = _strlen(locationText);
+    rr_ = (int)_strlen(locationText);
+    locationLength = rr_;
   }
-  messageLength = _strlen(message);
-  lineBuffer = (char *)_malloc(messageLength + locationLength + 0x28);
+  rr_ = (int)_strlen(message);
+  messageLength = rr_;
+  rr_ = (int)_malloc(messageLength + locationLength + 0x28);
+  lineBuffer = (char *)rr_;
   formatWithLocation = errorWithLocationFmtPtr_a7b7bd20;
   formatPlain = errorPlainFmtPtr_a7b7bd24;
   if (formatSelect != (char *)0x0) {
@@ -135,16 +140,16 @@ int TPPStreamCompiler__error(this, formatSelect, locationText, format, vaArg1, v
     formatPlain = errorPlainInternalFmtPtr_a7b7bd1c;
   }
   if (locationText == (char *)0x0) {
-    _sprintf(lineBuffer,formatPlain,*(undefined4 *)(this + 0x90),message);
+    rr_ = (int)_sprintf(lineBuffer,formatPlain,*(undefined4 *)(this + 0x90),message);
   }
   else {
-    _sprintf(lineBuffer,formatWithLocation,*(undefined4 *)(this + 0x90),locationText,message);
+    rr_ = (int)_sprintf(lineBuffer,formatWithLocation,*(undefined4 *)(this + 0x90),locationText,message);
   }
-  __ZN13TInfoSinkBase6appendEPKc((void *)(this + 0xb0),lineBuffer);
-  __ZN13TInfoSinkBase6appendEPKc((void *)(this + 0xb0),"\n");
-  _free(lineBuffer);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc((void *)(this + 0xb0),lineBuffer);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc((void *)(this + 0xb0),"\n");
+  rr_ = (int)_free(lineBuffer);
   *(undefined4 *)(this + 0xa0) = 1;
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__warning @ 0x97bc9b34 (296 bytes) */
@@ -233,9 +238,11 @@ int TPPStreamCompiler__dumpSymbolTableInfo(this, style)
   unsigned char * this;
   int style;
 {
+  int rr_;
   char *string;
   char *headerFormat;
   
+  rr_ = (int)this;
   headerFormat = symbolTableByHashStrPtr_a7b7bd70;
   if (style != 1) {
     if (style < 2) {
@@ -247,16 +254,17 @@ int TPPStreamCompiler__dumpSymbolTableInfo(this, style)
       if (style != 2) goto setString;
     }
   }
-  __ZN13TInfoSinkBase6appendEPKc(this + 0xb0,headerFormat);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(this + 0xb0,headerFormat);
 setString:
-  string = (char *)ParseSymbolTable__GetString(*(unsigned char **)(this + 0x68),style);
+  rr_ = (int)ParseSymbolTable__GetString(*(unsigned char **)(this + 0x68),style);
+  string = (char *)rr_;
   if (string == (char *)0x0) {
-    return;
+    return rr_;
   }
-  __ZN13TInfoSinkBase6appendEPKc(this + 0xb0,string);
-  __ZN13TInfoSinkBase6appendEPKc(this + 0xb0,newlineNewlineStrPtr_a7b7bd78);
-  _free(string);
-  return;
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(this + 0xb0,string);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(this + 0xb0,newlineNewlineStrPtr_a7b7bd78);
+  rr_ = (int)_free(string);
+  return rr_;
 }
 
 /* TPPStreamCompiler__reportStats @ 0x97bc9dfc (4 bytes) */
@@ -270,6 +278,7 @@ int TPPStreamCompiler__reportStats(arg0)
 int TPPStreamCompiler__reset(this)
   unsigned char * this;
 {
+  int rr_;
   undefined4 ppStreamCreateResult;
   void *allocation;
   undefined4 *ppStream;
@@ -277,44 +286,48 @@ int TPPStreamCompiler__reset(this)
   int stage;
   void *owned;
   
+  rr_ = (int)this;
   *(undefined4 *)(this + 0xc) = 0;
   if (*(int *)(this + 0x78) != 0) {
-    _free(*(int *)(this + 0x78));
+    rr_ = (int)_free(*(int *)(this + 0x78));
   }
   *(undefined4 *)(this + 0x78) = 0;
   if (*(int *)(this + 0x7c) != 0) {
-    _free(*(int *)(this + 0x7c));
+    rr_ = (int)_free(*(int *)(this + 0x7c));
   }
   *(undefined4 *)(this + 0x7c) = 0;
   if (*(int *)(this + 0x80) != 0) {
-    _free(*(int *)(this + 0x80));
+    rr_ = (int)_free(*(int *)(this + 0x80));
   }
   *(undefined4 *)(this + 0x80) = 0;
   if (*(int *)(this + 0x84) != 0) {
-    _free(*(int *)(this + 0x84));
+    rr_ = (int)_free(*(int *)(this + 0x84));
   }
   owned = *(void **)(this + 0x68);
   *(undefined4 *)(this + 0x84) = 0;
   if (owned != (void *)0x0) {
-    __ZN16ParseSymbolTableD1Ev(owned);
-    __ZdlPv(owned);
+    rr_ = (int)__ZN16ParseSymbolTableD1Ev(owned);
+    rr_ = (int)__ZdlPv(owned);
   }
-  allocation = operator_new(0x54);
-  __ZN16ParseSymbolTableC1Ej(allocation,0x80);
+  rr_ = (int)operator_new(0x54);
+  allocation = rr_;
+  rr_ = (int)__ZN16ParseSymbolTableC1Ej(allocation,0x80);
   *(void **)(this + 0x68) = allocation;
   *(undefined4 *)((int)allocation + 0x3c) = *(undefined4 *)(this + 8);
   owned = *(void **)(this + 0x6c);
   if (owned != (void *)0x0) {
-    ((int (*)())__ZN13FunctionTableD1Ev)(owned);
-    __ZdlPv(owned);
+    rr_ = (int)((int (*)())__ZN13FunctionTableD1Ev)(owned);
+    rr_ = (int)__ZdlPv(owned);
   }
-  allocation = operator_new(8);
-  ((int (*)())__ZN13FunctionTableC1Ev)(allocation);
+  rr_ = (int)operator_new(8);
+  allocation = rr_;
+  rr_ = (int)((int (*)())__ZN13FunctionTableC1Ev)(allocation);
   *(void **)(this + 0x6c) = allocation;
   if (*(int *)(this + 0x70) != 0) {
-    _PPStreamFree(*(int *)(this + 0x70));
+    rr_ = (int)_PPStreamFree(*(int *)(this + 0x70));
   }
-  ppStreamCreateResult = _PPStreamCreate();
+  rr_ = (int)_PPStreamCreate();
+  ppStreamCreateResult = rr_;
   *(undefined4 *)(this + 0x70) = ppStreamCreateResult;
   *(undefined4 *)(*(int *)(this + 0x68) + 0xc) = ppStreamCreateResult;
   stage = *(int *)(this + 8);
@@ -324,14 +337,14 @@ int TPPStreamCompiler__reset(this)
   }
   else {
     if (stage != 1) {
-      return;
+      return rr_;
     }
     ppStream = *(undefined4 **)(this + 0x70);
     shaderEnum = 0x8b30;
   }
   *ppStream = shaderEnum;
   *(int *)(this + 0xa4) = stage;
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__compile @ 0x97bc9f44 (332 bytes) */
@@ -494,12 +507,12 @@ int DeleteCompiler(compiler)
   unsigned char * compiler;
 {
   if (compiler == (unsigned char *)0x0) {
-    return;
+    return (int)compiler;
   }
                     
                     
   (**(code **)(*(int *)compiler + 4))(compiler);
-  return;
+  return (int)compiler;
 }
 
 /* GetBuiltInInitialSwizzle @ 0x97bca2c8 (748 bytes) */
@@ -2207,9 +2220,12 @@ int __ZN13FunctionTableC1Ev(this)
 int __ZN13FunctionTableC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 4) = 0;
   *(undefined4 *)this = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13FunctionTableD2Ev @ 0x97bcc954 (8 bytes) */
@@ -2329,14 +2345,16 @@ int FunctionTable__removeFunction(this, functionIndex)
   unsigned char * this;
   int functionIndex;
 {
+  int rr_;
   int entry;
   undefined4 nextWord3;
   undefined4 nextWord2;
   undefined4 nextWord1;
   int entryOffset;
   
+  rr_ = (int)this;
   entryOffset = functionIndex * 0x18;
-  _free(*(undefined4 *)(entryOffset + *(int *)this));
+  rr_ = (int)_free(*(undefined4 *)(entryOffset + *(int *)this));
   entry = *(int *)(this + 4);
   if (functionIndex < entry) {
     do {
@@ -2356,7 +2374,7 @@ int FunctionTable__removeFunction(this, functionIndex)
     } while (functionIndex < entry);
   }
   *(int *)(this + 4) = entry + -1;
-  return;
+  return rr_;
 }
 
 /* FunctionTable__setReturnVal @ 0x97bccba4 (20 bytes) */
@@ -2366,7 +2384,7 @@ int FunctionTable__setReturnVal(this, functionIndex, value)
   undefined4 value;
 {
   *(undefined4 *)(functionIndex * 0x18 + *(int *)this + 4) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setEmpty @ 0x97bccbb8 (20 bytes) */
@@ -2376,7 +2394,7 @@ int FunctionTable__setEmpty(this, functionIndex, value)
   undefined4 value;
 {
   *(undefined4 *)(functionIndex * 0x18 + *(int *)this + 8) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setNumParams @ 0x97bccbcc (20 bytes) */
@@ -2386,7 +2404,7 @@ int FunctionTable__setNumParams(this, functionIndex, value)
   int value;
 {
   *(int *)(functionIndex * 0x18 + *(int *)this + 0xc) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setFirstOp @ 0x97bccbe0 (20 bytes) */
@@ -2396,7 +2414,7 @@ int FunctionTable__setFirstOp(this, functionIndex, value)
   uint value;
 {
   *(uint *)(functionIndex * 0x18 + *(int *)this + 0x10) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__setLastOp @ 0x97bccbf4 (20 bytes) */
@@ -2406,7 +2424,7 @@ int FunctionTable__setLastOp(this, functionIndex, value)
   uint value;
 {
   *(uint *)(functionIndex * 0x18 + *(int *)this + 0x14) = value;
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__updateForRemovingChunk @ 0x97bccc08 (168 bytes) */
@@ -2440,9 +2458,9 @@ int FunctionTable__updateForRemovingChunk(this, _PPStreamChunk)
       loopIndex = loopIndex + 1;
       entryOffset = entryOffset + 0x18;
     } while (loopIndex < *(int *)(this + 4));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* FunctionTable__findFunction @ 0x97bcccb0 (132 bytes) */
@@ -2591,6 +2609,7 @@ int _InterpreterPackPixel(machine, color, pixelOut)
   float *color;
   float *pixelOut;
 {
+  int rr_;
   float greenOut;
   float redOut;
   float blueOut;
@@ -2622,19 +2641,23 @@ int _InterpreterPackPixel(machine, color, pixelOut)
   double redDouble;
   double convertThreshold;
   
+  rr_ = (int)machine;
   emulator = *machine;
   if (*(int *)(emulator + 0xd9c) != 0) {
-    framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+    rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+    framebufferFormat = rr_;
     if ((framebufferFormat & 0x8000000) == 0) {
-      framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+      rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+      framebufferFormat = rr_;
       roundOffset8 = FLOAT_97c3acc0;
       scale255 = FLOAT_97c3acbc;
       if ((framebufferFormat & 0x8000) == 0) {
-        framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+        rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+        framebufferFormat = rr_;
         scale31 = FLOAT_97c3acc4;
         roundOffset5 = FLOAT_97c3acc0;
         if ((framebufferFormat & 0x400) == 0) {
-          return;
+          return rr_;
         }
         redScaled = *color * FLOAT_97c3acc4 + FLOAT_97c3acc0;
         greenScaled = color[1] * FLOAT_97c3acc4 + FLOAT_97c3acc0;
@@ -2797,7 +2820,7 @@ int _InterpreterPackPixel(machine, color, pixelOut)
       pixelOut[2] = blueOut;
     }
   }
-  return;
+  return rr_;
 }
 
 /* _InterpreterUnpackPixel @ 0x97bcd32c (428 bytes) */
@@ -2806,6 +2829,7 @@ int _InterpreterUnpackPixel(machine, color, pixelIn)
   float *color;
   float *pixelIn;
 {
+  int rr_;
   float channelScale;
   float alpha;
   float red;
@@ -2814,15 +2838,19 @@ int _InterpreterUnpackPixel(machine, color, pixelIn)
   float blue;
   int emulator;
   
+  rr_ = (int)machine;
   emulator = *machine;
   if (*(int *)(emulator + 0xd9c) != 0) {
-    framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+    rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+    framebufferFormat = rr_;
     if ((framebufferFormat & 0x8000000) == 0) {
-      framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+      rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+      framebufferFormat = rr_;
       if ((framebufferFormat & 0x8000) == 0) {
-        framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+        rr_ = (int)_PPEmulatorFramebufferFormat(emulator);
+        framebufferFormat = rr_;
         if ((framebufferFormat & 0x400) == 0) {
-          return;
+          return rr_;
         }
         blue = *pixelIn;
         red = (float)((double)CONCAT44(0x43300000,(uint)GH_F2U(blue) >> 10 & 0x1f) - DOUBLE_97c30a68) -
@@ -2858,7 +2886,7 @@ int _InterpreterUnpackPixel(machine, color, pixelIn)
       color[2] = blue;
     }
   }
-  return;
+  return rr_;
 }
 
 /* _InterpreterWriteDestination @ 0x97bcd4d8 (1100 bytes) */
@@ -3101,7 +3129,7 @@ setNegate:
     result[2] = -result[2];
     result[3] = -result[3];
   }
-  return;
+  return (int)machine;
 }
 
 /* _InterpreterTestCR @ 0x97bcdc40 (240 bytes) */
@@ -4917,7 +4945,7 @@ storeOpVec6:
         }
         ((int (*)())_InterpreterTextureSamplerSetProjectionEnabled)(machine[0x28b],destElement);
         ((int (*)())_InterpreterTextureSamplerSetLodBiasEnabled)(machine[0x28b],(uint)(opcode == 0x44 || opcode - 0x44U == 1));
-        ((void (*)())_InterpreterTextureSamplerAttachDerivatives)(machine[0x28b],*(undefined4 *)(emulator + 0xda4),(double)GH_U2F((unsigned int)(machine[0x28f])));
+        ((int (*)())_InterpreterTextureSamplerAttachDerivatives)(machine[0x28b],*(undefined4 *)(emulator + 0xda4),(double)GH_U2F((unsigned int)(machine[0x28f])));
         sourceComponentW = opVec[7];
         operandComponent = 0.0;
         if (opcode - 0x44U < 2) {
@@ -5732,9 +5760,12 @@ int _InterpreterTextureSamplerCreate()
 int _InterpreterTextureSamplerInitialise(sampler)
   int sampler;
 {
+  int rr_;
+  rr_ = (int)sampler;
   *(undefined4 *)(sampler + 0x18) = 0xffffffff;
   *(undefined4 *)(sampler + 0x14) = 0xffffffff;
-  return;
+  return rr_;
+
 }
 
 /* _InterpreterTextureSamplerAttachGLDContext @ 0x97bd35fc (8 bytes) */
@@ -5742,8 +5773,11 @@ int _InterpreterTextureSamplerAttachGLDContext(sampler, gldContext)
   undefined4 *sampler;
   undefined4 gldContext;
 {
+  int rr_;
+  rr_ = (int)sampler;
   *sampler = gldContext;
-  return;
+  return rr_;
+
 }
 
 /* _InterpreterTextureSamplerSetProjectionEnabled @ 0x97bd3604 (8 bytes) */
@@ -5752,7 +5786,7 @@ int _InterpreterTextureSamplerSetProjectionEnabled(sampler, enabled)
   undefined4 enabled;
 {
   *(undefined4 *)(sampler + 0x20) = enabled;
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerSetLodBiasEnabled @ 0x97bd360c (8 bytes) */
@@ -5761,6 +5795,6 @@ int _InterpreterTextureSamplerSetLodBiasEnabled(sampler, enabled)
   undefined4 enabled;
 {
   *(undefined4 *)(sampler + 0x24) = enabled;
-  return;
+  return (int)sampler;
 }
 

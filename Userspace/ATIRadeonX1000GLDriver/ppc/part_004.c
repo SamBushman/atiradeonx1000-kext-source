@@ -484,15 +484,17 @@ int gld_initListHead(listOwner)
 }
 
 /* noop_24fc0 @ 0x24fc0 (4 bytes) */
-int noop_24fc0()
+int noop_24fc0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* noop_24fd0 @ 0x24fd0 (4 bytes) */
-int noop_24fd0()
+int noop_24fd0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_gatherProgramConstants @ 0x24fe0 (2908 bytes) */
@@ -5579,9 +5581,10 @@ int gld_getStreamCurrent(stream)
 }
 
 /* noop_2be80 @ 0x2be80 (4 bytes) */
-int noop_2be80()
+int noop_2be80(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_forwardToStream @ 0x2be90 (12 bytes) */

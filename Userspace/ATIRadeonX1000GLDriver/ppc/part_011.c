@@ -63,9 +63,10 @@ callDrawStateCallback:
 }
 
 /* noop_76e60 @ 0x76e60 (4 bytes) */
-int noop_76e60()
+int noop_76e60(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* vpStateFree @ 0x76e70 (356 bytes) */

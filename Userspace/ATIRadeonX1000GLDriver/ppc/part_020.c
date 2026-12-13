@@ -3555,9 +3555,10 @@ int Compiler__clearOutputChunks(compiler)
 }
 
 /* noop_e0e9c @ 0xe0e9c (4 bytes) */
-int noop_e0e9c()
+int noop_e0e9c(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* noop_e0ea0 @ 0xe0ea0 (28 bytes) */
@@ -3777,9 +3778,10 @@ int Compiler__setOption(compiler, optionName, value)
 }
 
 /* noop_e1388 @ 0xe1388 (4 bytes) */
-int noop_e1388()
+int noop_e1388(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* noop_e138c @ 0xe138c (28 bytes) */

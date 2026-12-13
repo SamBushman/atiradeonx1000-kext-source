@@ -813,10 +813,10 @@ int _unlinkScope__body(scope)
   }
   if ((undefined4 *)scope[1] != (undefined4 *)0x0) {
     *(undefined4 *)scope[1] = *scope;
-    return;
+    return (int)scope;
   }
   _ScopeList = *scope;
-  return;
+  return (int)scope;
 }
 
 /* _NewScopeInPool @ 0x97b89f4c (152 bytes) */
@@ -872,7 +872,7 @@ int _PushScope(scope)
   }
   scope[2] = (int)_CurrentScope;
   _CurrentScope = scope;
-  return;
+  return (int)scope;
 }
 
 /* _PopScope @ 0x97b8a078 (48 bytes) */
@@ -1125,18 +1125,21 @@ int _lAddByte(ts, byteValue)
   int ts;
   undefined4 byteValue;
 {
+  int rr_;
   int writeIndex;
   int block;
   
+  rr_ = (int)ts;
   block = *(int *)(ts + 0xc);
   writeIndex = *(int *)(block + 8);
   if (*(int *)(block + 0xc) <= writeIndex) {
-    block = ((int (*)())_lNewBlock)(ts,0);
+    rr_ = (int)((int (*)())_lNewBlock)(ts,0);
+    block = rr_;
     writeIndex = *(int *)(block + 8);
   }
   *(undefined1 *)(*(int *)(block + 0x10) + writeIndex) = (undefined1)byteValue;
   *(int *)(block + 8) = writeIndex + 1;
-  return;
+  return rr_;
 }
 
 /* _lReadByte @ 0x97b8a50c (88 bytes) */
@@ -1194,23 +1197,25 @@ int _NewTokenStream(name, pool)
 int _DeleteTokenStream(ts)
   int ts;
 {
+  int rr_;
   int *block;
   int nextBlock;
   
+  rr_ = (int)ts;
   if (ts == 0) {
-    return;
+    return rr_;
   }
   block = (int *)*(int *)(ts + 8);
   while (block != (int *)0x0) {
     nextBlock = *block;
-    _free(block);
+    rr_ = (int)_free(block);
     block = (int *)nextBlock;
   }
   if (*(int *)(ts + 4) != 0) {
-    _free(*(int *)(ts + 4));
+    rr_ = (int)_free(*(int *)(ts + 4));
   }
-  _free(ts);
-  return;
+  rr_ = (int)_free(ts);
+  return rr_;
 }
 
 /* _RecordToken @ 0x97b8a654 (292 bytes) */
@@ -1219,23 +1224,26 @@ int _RecordToken(ts, token, yylvalpp)
   uint token;
   int *yylvalpp;
 {
+  int rr_;
   byte ch;
   uint tokenByte;
   byte *textCursor;
   
+  rr_ = (int)ts;
   if ((int)token < 0x101) {
     tokenByte = token & 0x7f;
   }
   else {
     tokenByte = (token & 0x7f) - 0x80 & 0xff;
   }
-  ((int (*)())_lAddByte)(ts,tokenByte);
+  rr_ = (int)((int (*)())_lAddByte)(ts,tokenByte);
   if (token == 0x10e) {
 loopSetTextCursor:
-    textCursor = (byte *)_GetAtomString(*(undefined4 *)PTR__atable_a7b7c0ac,yylvalpp[2]);
+    rr_ = (int)_GetAtomString(*(undefined4 *)PTR__atable_a7b7c0ac,yylvalpp[2]);
+    textCursor = (byte *)rr_;
     ch = *textCursor;
     while (ch != 0) {
-      ((int (*)())_lAddByte)(ts,(uint)ch);
+      rr_ = (int)((int (*)())_lAddByte)(ts,(uint)ch);
       textCursor = textCursor + 1;
       ch = *textCursor;
     }
@@ -1243,29 +1251,29 @@ loopSetTextCursor:
   else {
     if ((int)token < 0x10f) {
       if (token == 0x28) {
-        ((int (*)())_lAddByte)(ts,(uint)(*yylvalpp != 0));
-        return;
+        rr_ = (int)((int (*)())_lAddByte)(ts,(uint)(*yylvalpp != 0));
+        return rr_;
       }
       if (token != 0x10b) {
-        return;
+        return rr_;
       }
     }
     else if (token != 0x10f) {
       if (1 < token - 0x116) {
-        return;
+        return rr_;
       }
       goto loopSetTextCursor;
     }
     textCursor = (byte *)(yylvalpp + 3);
     ch = *(byte *)(yylvalpp + 3);
     while (ch != 0) {
-      ((int (*)())_lAddByte)(ts,(uint)ch);
+      rr_ = (int)((int (*)())_lAddByte)(ts,(uint)ch);
       textCursor = textCursor + 1;
       ch = *textCursor;
     }
   }
-  ((int (*)())_lAddByte)(ts,0);
-  return;
+  rr_ = (int)((int (*)())_lAddByte)(ts,0);
+  return rr_;
 }
 
 /* _RewindTokenStream @ 0x97b8a778 (28 bytes) */
@@ -1276,11 +1284,11 @@ int _RewindTokenStream(ts)
   
   head = *(int *)(ts + 8);
   if (head == 0) {
-    return;
+    return (int)ts;
   }
   *(int *)(ts + 0xc) = head;
   *(undefined4 *)(head + 4) = 0;
-  return;
+  return (int)ts;
 }
 
 /* _ReadToken @ 0x97b8a794 (888 bytes) */
@@ -1518,20 +1526,23 @@ int _UngetToken(token, yylvalpp)
   undefined4 token;
   undefined4 yylvalpp;
 {
+  int rr_;
   undefined4 *allocation;
   int cppState;
   
-  allocation = (undefined4 *)_malloc(0xac);
-  _memset(allocation,0,0xac);
+  rr_ = (int)token;
+  rr_ = (int)_malloc(0xac);
+  allocation = (undefined4 *)rr_;
+  rr_ = (int)_memset(allocation,0,0xac);
   allocation[6] = token;
-  _memcpy(allocation + 7,yylvalpp,0x90);
+  rr_ = (int)_memcpy(allocation + 7,yylvalpp,0x90);
   cppState = *(int *)PTR__cpp_a7b7c0a4;
   allocation[1] = ptrTo_regetToken_a7b7b04c;
   *allocation = *(undefined4 *)(cppState + 0x20);
   allocation[4] = *(undefined4 *)(*(int *)(cppState + 0x20) + 0x10);
   allocation[5] = *(undefined4 *)(*(int *)(cppState + 0x20) + 0x14);
   *(undefined4 **)(cppState + 0x20) = allocation;
-  return;
+  return rr_;
 }
 
 /* _DumpTokenStream @ 0x97b8adb0 (240 bytes) */
@@ -2990,27 +3001,31 @@ int __ZN13TInfoSinkBase6appendEPKc(this, str)
   void *this;
   char *str;
 {
+  int rr_;
   uint targetFlags;
   uint capacity;
   int length;
   ulong length2;
   
+  rr_ = (int)this;
   targetFlags = *(uint *)((int)this + 4);
   if ((targetFlags & 4) != 0) {
-    length = _strlen(str);
+    rr_ = (int)_strlen(str);
+    length = rr_;
     capacity = *(uint *)(*(int *)this + -8);
     if (capacity < *(int *)(*(int *)this + -0xc) + length + 2U) {
-      __ZNSs7reserveEm(this,capacity + (capacity >> 1));
+      rr_ = (int)__ZNSs7reserveEm(this,capacity + (capacity >> 1));
     }
-    length2 = _strlen(str);
-    __ZNSs6appendEPKcm(this,str,length2);
+    rr_ = (int)_strlen(str);
+    length2 = rr_;
+    rr_ = (int)__ZNSs6appendEPKcm(this,str,length2);
     targetFlags = *(uint *)((int)this + 4);
   }
   if ((targetFlags & 2) != 0) {
-    _fprintf((FILE *)(PTR____sF_a7b7c0bc + 0x58),"%s",str);
-    return;
+    rr_ = (int)_fprintf((FILE *)(PTR____sF_a7b7c0bc + 0x58),"%s",str);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* __ZN13TInfoSinkBase6appendEic @ 0x97b8c8f8 (180 bytes) */
@@ -3019,23 +3034,25 @@ int __ZN13TInfoSinkBase6appendEic(this, count, ch)
   int count;
   undefined4 ch;
 {
+  int rr_;
   uint targetFlags;
   uint capacity;
   
+  rr_ = (int)this;
   targetFlags = *(uint *)((int)this + 4);
   if ((targetFlags & 4) != 0) {
     capacity = *(uint *)(*(int *)this + -8);
     if (capacity < *(int *)(*(int *)this + -0xc) + count + 2U) {
-      __ZNSs7reserveEm(this,capacity + (capacity >> 1));
+      rr_ = (int)__ZNSs7reserveEm(this,capacity + (capacity >> 1));
     }
-    __ZNSs6appendEmc(this,count,ch);
+    rr_ = (int)__ZNSs6appendEmc(this,count,ch);
     targetFlags = *(uint *)((int)this + 4);
   }
   if ((targetFlags & 2) != 0) {
-    _fprintf((FILE *)(PTR____sF_a7b7c0bc + 0x58),"%c",ch);
-    return;
+    rr_ = (int)_fprintf((FILE *)(PTR____sF_a7b7c0bc + 0x58),"%c",ch);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* __ZN13TInfoSinkBase6appendERKSs @ 0x97b8c9ac (204 bytes) */
@@ -3043,26 +3060,28 @@ int __ZN13TInfoSinkBase6appendERKSs(this, text)
   void *this;
   unsigned char * text;
 {
+  int rr_;
   uint targetFlags;
   undefined *stdFiles;
   uint capacity;
   
+  rr_ = (int)this;
   targetFlags = *(uint *)((int)this + 4);
   if ((targetFlags & 4) != 0) {
     capacity = *(uint *)(*(int *)this + -8);
     if (capacity < *(int *)(*(int *)this + -0xc) + *(int *)(*(int *)text + -0xc) + 2U) {
-      __ZNSs7reserveEm(this,capacity + (capacity >> 1));
+      rr_ = (int)__ZNSs7reserveEm(this,capacity + (capacity >> 1));
     }
-    __ZNSs6appendERKSs(this,text);
+    rr_ = (int)__ZNSs6appendERKSs(this,text);
     targetFlags = *(uint *)((int)this + 4);
   }
   stdFiles = PTR____sF_a7b7c0bc;
   if ((targetFlags & 2) != 0) {
     *(undefined *)(*(int *)text + *(int *)(*(int *)text + -0xc)) = *PTR__S_terminal_a7b7c0b8;
-    _fprintf((FILE *)(stdFiles + 0x58),"%s",*(undefined4 *)text);
-    return;
+    rr_ = (int)_fprintf((FILE *)(stdFiles + 0x58),"%s",*(undefined4 *)text);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* __ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE @ 0x97b8ca78 (244 bytes) */
@@ -3070,6 +3089,7 @@ int __ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE(this
   void *this;
   unsigned char * text;
 {
+  int rr_;
   uint targetFlags;
   undefined *stdFiles;
   uint capacity;
@@ -3077,27 +3097,29 @@ int __ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE(this
   int textChars;
   char *textPtr;
   
+  rr_ = (int)this;
   targetFlags = *(uint *)((int)this + 4);
   if ((targetFlags & 4) != 0) {
     textChars = *(int *)(text + 4);
     capacity = *(uint *)(*(int *)this + -8);
     if (capacity < *(int *)(*(int *)this + -0xc) + *(int *)(textChars + -0xc) + 2U) {
-      __ZNSs7reserveEm(this,capacity + (capacity >> 1));
+      rr_ = (int)__ZNSs7reserveEm(this,capacity + (capacity >> 1));
       textChars = *(int *)(text + 4);
     }
     *(undefined1 *)(textChars + *(int *)(textChars + -0xc)) = *stringTerminalPtr_a7b7b720;
     textPtr = *(char **)(text + 4);
-    length = _strlen(textPtr);
-    __ZNSs6appendEPKcm(this,textPtr,length);
+    rr_ = (int)_strlen(textPtr);
+    length = rr_;
+    rr_ = (int)__ZNSs6appendEPKcm(this,textPtr,length);
     targetFlags = *(uint *)((int)this + 4);
   }
   stdFiles = PTR____sF_a7b7c0bc;
   if ((targetFlags & 2) != 0) {
     *(undefined1 *)(*(int *)(text + 4) + *(int *)(*(int *)(text + 4) + -0xc)) = *stringTerminalPtr_a7b7b720;
-    _fprintf((FILE *)(stdFiles + 0x58),"%s",*(undefined4 *)(text + 4));
-    return;
+    rr_ = (int)_fprintf((FILE *)(stdFiles + 0x58),"%s",*(undefined4 *)(text + 4));
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* TIntermediate__addSymbol @ 0x97b8cb6c (376 bytes) */

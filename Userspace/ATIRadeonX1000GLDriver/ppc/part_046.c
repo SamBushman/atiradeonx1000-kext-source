@@ -2095,9 +2095,10 @@ int ValueKey__callTargetHook12c(inst, compiler)
 }
 
 /* noop_1762bc @ 0x1762bc (4 bytes) */
-int noop_1762bc()
+int noop_1762bc(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* Compiler__internLaneExprs1to3 @ 0x1762c0 (68 bytes) */

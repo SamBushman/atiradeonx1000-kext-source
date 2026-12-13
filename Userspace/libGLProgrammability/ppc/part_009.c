@@ -736,9 +736,9 @@ int TGenericLinker__RenumberLabels(this, chunk, oldLabel, newLabel)
       }
       chunk = *(unsigned char **)(chunk + 8);
     } while (chunk != (unsigned char *)0x0);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* TGenericLinker__RemoveUnusedRegisters @ 0x97bb3824 (820 bytes) */
@@ -3576,28 +3576,32 @@ int __ZN14TGenericLinkerC4Ei(this, debugOptions)
   void *this;
   int debugOptions;
 {
+  int rr_;
   undefined *emptyRep;
   int *emptyRepRefCount;
   undefined4 *allocation;
   void *bindingTable;
   int lastStageSlot;
   
+  rr_ = (int)this;
   *(int *)this = TGenericLinkerVtablePtr_a7b7bba0 + 8;
   *(int *)((int)this + 0x7c) = debugOptions;
-  allocation = operator_new(0x10);
+  rr_ = (int)operator_new(0x10);
+  allocation = rr_;
   emptyRep = PTR__S_empty_rep_storage_a7b7c0f0;
   emptyRepRefCount = (int *)(PTR__S_empty_rep_storage_a7b7c0f0 + 8);
-  atomicAddWord(emptyRepRefCount,1);
+  rr_ = (int)atomicAddWord(emptyRepRefCount,1);
   allocation[1] = 4;
   *allocation = emptyRep + 0xc;
-  atomicAddWord(emptyRepRefCount,1);
+  rr_ = (int)atomicAddWord(emptyRepRefCount,1);
   allocation[2] = emptyRep + 0xc;
   allocation[3] = 4;
   *(undefined4 *)((int)this + 0x80) = 1;
   *(undefined4 **)((int)this + 0x84) = allocation;
   *(int *)((int)this + 0x7c) = debugOptions;
-  bindingTable = operator_new(0x48);
-  __ZN12BindingTableC1Ej(bindingTable,0x80);
+  rr_ = (int)operator_new(0x48);
+  bindingTable = rr_;
+  rr_ = (int)__ZN12BindingTableC1Ej(bindingTable,0x80);
   *(void **)((int)this + 4) = bindingTable;
   lastStageSlot = (int)this + 4;
   *(undefined4 *)((int)this + 0x5c) = 0;
@@ -3616,7 +3620,7 @@ int __ZN14TGenericLinkerC4Ei(this, debugOptions)
     *(undefined4 *)((int)this + 0x48) = 0;
     this = (void *)((int)this + 4);
   } while ((int)this <= lastStageSlot);
-  return;
+  return rr_;
 }
 
 /* __ZN14TGenericLinkerD2Ev @ 0x97bb8230 (8 bytes) */
@@ -3645,6 +3649,7 @@ int __ZN14TGenericLinkerD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   int firstData;
   int *refCountPtr;
   int oldRefCount;
@@ -3653,34 +3658,37 @@ int __ZN14TGenericLinkerD4Ev(this, deleteFlag)
   void *bindingTable;
   undefined1 allocScratch [28];
   
+  rr_ = (int)this;
   *(int *)this = TGenericLinkerVtablePtr_a7b7bba0 + 8;
-  ((int (*)())TGenericLinker__reset)(this);
+  rr_ = (int)((int (*)())TGenericLinker__reset)(this);
   infoSinkData = *(int **)((int)this + 0x84);
   if (infoSinkData != (int *)0x0) {
     secondData = infoSinkData[2];
     refCountPtr = (int *)(secondData + -4);
-    oldRefCount = atomicAddWord(refCountPtr,-1);
+    rr_ = (int)atomicAddWord(refCountPtr,-1);
+    oldRefCount = rr_;
     if (oldRefCount < 1) {
-      __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(secondData + -0xc),allocScratch);
+      rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(secondData + -0xc),allocScratch);
     }
     firstData = *infoSinkData;
     refCountPtr = (int *)(firstData + -4);
-    oldRefCount = atomicAddWord(refCountPtr,-1);
+    rr_ = (int)atomicAddWord(refCountPtr,-1);
+    oldRefCount = rr_;
     if (oldRefCount < 1) {
-      __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(firstData + -0xc),allocScratch);
+      rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(firstData + -0xc),allocScratch);
     }
-    __ZdlPv(infoSinkData);
+    rr_ = (int)__ZdlPv(infoSinkData);
   }
   bindingTable = *(void **)((int)this + 4);
   if (bindingTable != (void *)0x0) {
-    __ZN12BindingTableD1Ev(bindingTable);
-    __ZdlPv(bindingTable);
+    rr_ = (int)__ZN12BindingTableD1Ev(bindingTable);
+    rr_ = (int)__ZdlPv(bindingTable);
   }
   *(undefined ***)this = &PTR___ZN13TShHandleBaseD1Ev_a7b7d700;
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
+  return rr_;
 }
 
 /* TGenericLinker__getShaderLocalParamRemapTable @ 0x97bb833c (40 bytes) */
@@ -3927,41 +3935,43 @@ int TGenericLinker__getPPStreamManager(this, language)
 int TGenericLinker__reset(this)
   unsigned char * this;
 {
+  int rr_;
   void *stageObject;
   unsigned char * stageSlot;
   
+  rr_ = (int)this;
   if (*(int *)(this + 0x50) != 0) {
-    _free(*(int *)(this + 0x50));
+    rr_ = (int)_free(*(int *)(this + 0x50));
   }
   *(undefined4 *)(this + 0x50) = 0;
   if (*(int *)(this + 0x5c) != 0) {
-    _free(*(int *)(this + 0x5c));
+    rr_ = (int)_free(*(int *)(this + 0x5c));
   }
   *(undefined4 *)(this + 0x5c) = 0;
   if (*(int *)(this + 0x54) != 0) {
-    _free(*(int *)(this + 0x54));
+    rr_ = (int)_free(*(int *)(this + 0x54));
   }
   *(undefined4 *)(this + 0x54) = 0;
   if (*(int *)(this + 0x58) != 0) {
-    _free(*(int *)(this + 0x58));
+    rr_ = (int)_free(*(int *)(this + 0x58));
   }
   *(undefined4 *)(this + 0x58) = 0;
   stageSlot = this;
   do {
     if (*(int *)(stageSlot + 0x30) != 0) {
-      _PPStreamFree(*(int *)(stageSlot + 0x30));
+      rr_ = (int)_PPStreamFree(*(int *)(stageSlot + 0x30));
     }
     stageObject = *(void **)(stageSlot + 0x28);
     *(undefined4 *)(stageSlot + 0x30) = 0;
     if (stageObject != (void *)0x0) {
-      __ZN16ParseSymbolTableD1Ev(stageObject);
-      __ZdlPv(stageObject);
+      rr_ = (int)__ZN16ParseSymbolTableD1Ev(stageObject);
+      rr_ = (int)__ZdlPv(stageObject);
     }
     stageObject = *(void **)(stageSlot + 0x38);
     *(undefined4 *)(stageSlot + 0x28) = 0;
     if (stageObject != (void *)0x0) {
-      __ZN13FunctionTableD1Ev(stageObject);
-      __ZdlPv(stageObject);
+      rr_ = (int)__ZN13FunctionTableD1Ev(stageObject);
+      rr_ = (int)__ZdlPv(stageObject);
     }
     *(undefined4 *)(stageSlot + 0x38) = 0;
     stageSlot = stageSlot + 4;
@@ -3969,15 +3979,15 @@ int TGenericLinker__reset(this)
   stageSlot = this;
   do {
     if (*(int *)(stageSlot + 8) != 0) {
-      _free(*(int *)(stageSlot + 8));
+      rr_ = (int)_free(*(int *)(stageSlot + 8));
     }
     *(undefined4 *)(stageSlot + 8) = 0;
     if (*(int *)(stageSlot + 0x10) != 0) {
-      _free(*(int *)(stageSlot + 0x10));
+      rr_ = (int)_free(*(int *)(stageSlot + 0x10));
     }
     *(undefined4 *)(stageSlot + 0x10) = 0;
     if (*(int *)(stageSlot + 0x18) != 0) {
-      _free(*(int *)(stageSlot + 0x18));
+      rr_ = (int)_free(*(int *)(stageSlot + 0x18));
     }
     *(undefined4 *)(stageSlot + 0x20) = 0;
     *(undefined4 *)(stageSlot + 0x18) = 0;
@@ -3986,13 +3996,13 @@ int TGenericLinker__reset(this)
   stageSlot = this;
   do {
     if (*(int *)(stageSlot + 0x40) != 0) {
-      _free(*(int *)(stageSlot + 0x40));
+      rr_ = (int)_free(*(int *)(stageSlot + 0x40));
     }
     *(undefined4 *)(stageSlot + 0x40) = 0;
     *(undefined4 *)(stageSlot + 0x48) = 0;
     stageSlot = stageSlot + 4;
   } while ((int)stageSlot <= (int)(this + 4));
-  BindingTable__ClearInternalBindings(*(unsigned char **)(this + 4));
+  rr_ = (int)BindingTable__ClearInternalBindings(*(unsigned char **)(this + 4));
   *(undefined4 *)(this + 0x78) = 0;
   *(undefined4 *)(this + 0x74) = 0xffffffff;
   *(undefined4 *)(this + 0x60) = 0;
@@ -4000,7 +4010,7 @@ int TGenericLinker__reset(this)
   *(undefined4 *)(this + 0x68) = 0;
   *(undefined4 *)(this + 0x6c) = 0;
   *(undefined4 *)(this + 0x70) = 0;
-  return;
+  return rr_;
 }
 
 /* TGenericLinker__link @ 0x97bb883c (372 bytes) */
@@ -4760,9 +4770,12 @@ int __ZN20AddressTempAllocatorC1Ev(this)
 int __ZN20AddressTempAllocatorC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 4) = 0;
   *(undefined4 *)this = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN20AddressTempAllocatorD2Ev @ 0x97bb9d1c (8 bytes) */
@@ -4865,7 +4878,7 @@ int AddressTempAllocator__releaseTemporary(this, tempIndex)
   uint tempIndex;
 {
   *(undefined4 *)(tempIndex * 4 + *(int *)this) = 0;
-  return;
+  return (int)this;
 }
 
 /* __ZN18TemporaryAllocatorC2Ev @ 0x97bb9e8c (4 bytes) */

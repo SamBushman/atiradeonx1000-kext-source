@@ -3336,7 +3336,7 @@ int SetGlobalPoolAllocatorPtr(poolAllocator)
   unsigned char * poolAllocator;
 {
   *_gPollAllocThreadData = poolAllocator;
-  return;
+  return (int)poolAllocator;
 }
 
 /* GetCompilerPoolAllocator @ 0x97b9ff94 (32 bytes) */
@@ -3430,8 +3430,10 @@ int __ZN14TPoolAllocatorC4Ebii(this, global, growthIncrement, allocationAlignmen
   int growthIncrement;
   int allocationAlignment;
 {
+  int rr_;
   uint alignment;
   
+  rr_ = (int)this;
   *(undefined4 *)this = global;
   *(int *)((int)this + 8) = allocationAlignment;
   *(undefined4 *)((int)this + 0x20) = 0;
@@ -3459,7 +3461,7 @@ int __ZN14TPoolAllocatorC4Ebii(this, global, growthIncrement, allocationAlignmen
   *(uint *)((int)this + 8) = alignment;
   *(uint *)((int)this + 0x10) = alignment + 7 & ~(alignment - 1);
   *(uint *)((int)this + 0xc) = alignment - 1;
-  return;
+  return rr_;
 }
 
 /* __ZN14TPoolAllocatorD2Ev @ 0x97ba0054 (8 bytes) */
@@ -3584,11 +3586,13 @@ int TPoolAllocator__pop(this)
 int TPoolAllocator__popAll(this)
   unsigned char * this;
 {
+  int rr_;
   while ((uint)(*(int *)(this + 0x24) - *(int *)(this + 0x20)) >> 3 != 0) {
-    pop(this);
+    rr_ = (int)pop(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* TPoolAllocator__allocate @ 0x97ba0294 (328 bytes) */
 int TPoolAllocator__allocate(this, numBytes)
@@ -3658,21 +3662,22 @@ int TPoolAllocator__allocate(this, numBytes)
 int TAllocation__checkAllocList(this)
   unsigned char * this;
 {
+  int rr_;
   byte beginVal;
   byte endVal;
   float guardBlockSizeF;
   undefined4 allocationSize;
   
+  rr_ = (int)this;
   guardBlockSizeF = guardBlockSize;
   endVal = guardBlockEndVal;
   beginVal = guardBlockBeginVal;
   for (; this != (unsigned char *)0x0; this = *(unsigned char **)(this + 8)) {
     allocationSize = *(undefined4 *)(this + 4);
-    ((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize,(char *)(uint)beginVal);
-    ((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize + SUB41(guardBlockSizeF,0) + (char)*(undefined4 *)this,
-                    (char *)(uint)endVal);
+    rr_ = (int)((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize,(char *)(uint)beginVal);
+    rr_ = (int)((int (*)())TAllocation__checkGuardBlock)((uchar *)this,(uchar)allocationSize + SUB41(guardBlockSizeF,0) + (char)*(undefined4 *)this, (char *)(uint)endVal);
   }
-  return;
+  return rr_;
 }
 
 /* QualifierWritten @ 0x97ba0478 (156 bytes) */
@@ -3727,13 +3732,16 @@ int AliveSymbol(intermSymbol, intermTraverser)
   unsigned char * intermSymbol;
   unsigned char * intermTraverser;
 {
+  int rr_;
   int symbolQualifier;
   
-  symbolQualifier = (**(code **)(*(int *)intermSymbol + 0x44))(intermSymbol);
+  rr_ = (int)intermSymbol;
+  rr_ = (int)(**(code **)(*(int *)intermSymbol + 0x44))(intermSymbol);
+  symbolQualifier = rr_;
   if (symbolQualifier == *(int *)(intermTraverser + 0x34)) {
     *(undefined4 *)(intermTraverser + 0x30) = 1;
   }
-  return;
+  return rr_;
 }
 
 /* AliveSelection @ 0x97ba0560 (16 bytes) */

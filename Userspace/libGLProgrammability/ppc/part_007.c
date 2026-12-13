@@ -4,30 +4,34 @@
 int yy_delete_buffer(yy_buffer_state)
   unsigned char * yy_buffer_state;
 {
+  int rr_;
   if (yy_buffer_state != (unsigned char *)0x0) {
     if (yy_buffer_state == _yy_current_buffer) {
       _yy_current_buffer = (unsigned char *)0x0;
     }
     if (*(int *)(yy_buffer_state + 0x14) != 0) {
-      ((int (*)())yy_flex_free)(*(void **)(yy_buffer_state + 4));
+      rr_ = (int)((int (*)())yy_flex_free)(*(void **)(yy_buffer_state + 4));
     }
-    ((int (*)())yy_flex_free)(yy_buffer_state);
-    return;
+    rr_ = (int)((int (*)())yy_flex_free)(yy_buffer_state);
+    return rr_;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)yy_buffer_state;}
 
 /* yy_init_buffer @ 0x97badb5c (68 bytes) */
 int yy_init_buffer(yy_buffer_state, file)
   unsigned char * yy_buffer_state;
   unsigned char * file;
 {
-  ((int (*)())yy_flush_buffer)(yy_buffer_state);
+  int rr_;
+  rr_ = (int)((int (*)())yy_flush_buffer)(yy_buffer_state);
   *(undefined4 *)(yy_buffer_state + 0x18) = 0;
   *(undefined4 *)(yy_buffer_state + 0x20) = 1;
   *(unsigned char **)yy_buffer_state = file;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)yy_buffer_state;}
 
 /* yy_flush_buffer @ 0x97badba0 (88 bytes) */
 int yy_flush_buffer(yy_buffer_state)
@@ -417,8 +421,7 @@ int _CPPWarningToInfoLog(str)
   }
   __ZN13TInfoSinkBase6appendEPKc(this,": ");
   __ZN13TInfoSinkBase6appendEPKc(this,str);
-  __ZN13TInfoSinkBase6appendEPKc(this,"\n");
-  return;
+  return (int)__ZN13TInfoSinkBase6appendEPKc(this,"\n");
 }
 
 /* _CPPShInfoLogMsg @ 0x97bae468 (100 bytes) */
@@ -465,7 +468,7 @@ int _SetLineNumber(lineNumber)
   uint lineNumber;
 {
   _yylineno = _yylineno & 0xffff0000 | lineNumber;
-  return;
+  return (int)lineNumber;
 }
 
 /* _SetStringNumber @ 0x97bae560 (44 bytes) */
@@ -489,23 +492,25 @@ int _GetLineNumber()
 }
 
 /* _IncLineNumber @ 0x97bae5cc (52 bytes) */
-int _IncLineNumber()
+int _IncLineNumber(arg0)
+  int arg0;
 {
   if (0xffff < (_yylineno & 0xffff)) {
-    return;
+    return arg0;
   }
   _yylineno = _yylineno + 1;
-  return;
+  return arg0;
 }
 
 /* _DecLineNumber @ 0x97bae600 (52 bytes) */
-int _DecLineNumber()
+int _DecLineNumber(arg0)
+  int arg0;
 {
   if ((_yylineno & 0xffff) == 0) {
-    return;
+    return arg0;
   }
   _yylineno = _yylineno - 1;
-  return;
+  return arg0;
 }
 
 /* _HandlePragma @ 0x97bae634 (576 bytes) */
@@ -1178,10 +1183,11 @@ code_r0x97baf34c:
 #undef msgDestroyAllocErr
 
 /* setInitialState @ 0x97baf364 (32 bytes) */
-int setInitialState()
+int setInitialState(arg0)
+  int arg0;
 {
   _yy_start = 1;
-  return;
+  return arg0;
 }
 
 /* scpy @ 0x97baf384 (52 bytes) */
@@ -1210,15 +1216,17 @@ int handleDigit(outPtr, value)
   char **outPtr;
   int value;
 {
+  int rr_;
   int quotient;
   
+  rr_ = (int)outPtr;
   quotient = value / 10;
   if (quotient != 0) {
-    ((int (*)())handleDigit)(outPtr,quotient);
+    rr_ = (int)((int (*)())handleDigit)(outPtr,quotient);
   }
   **outPtr = (char)value + (char)quotient * -10 + '0';
   *outPtr = *outPtr + 1;
-  return;
+  return rr_;
 }
 
 /* ncpy @ 0x97baf428 (88 bytes) */
@@ -1735,6 +1743,8 @@ int __ZN7BindingC1Ev(this)
 int __ZN7BindingC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined1 *)((int)this + 0x35) = 0;
   *(undefined4 *)((int)this + 0x20) = 0xffffffff;
   *(undefined4 *)((int)this + 0x1c) = 1;
@@ -1749,7 +1759,8 @@ int __ZN7BindingC4Ev(this)
   *(undefined2 *)((int)this + 0x24) = 0;
   *(undefined4 *)this = 0;
   *(undefined1 *)((int)this + 0x34) = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN7BindingD2Ev @ 0x97bafeac (8 bytes) */
@@ -2121,9 +2132,9 @@ int Binding__RemoveNameBackToChar(this, stopChar)
       *(int *)(this + 0xc) = *(int *)(this + 0xc) + (int)*chPtr;
       newLen = newLen + -1;
     } while (newLen != 0);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* Binding__GetHash @ 0x97bb042c (20 bytes) */
@@ -2147,7 +2158,7 @@ int Binding__SetClientRequest(this, isClientRequest)
   undefined4 isClientRequest;
 {
   *(undefined4 *)(this + 0x2c) = isClientRequest;
-  return;
+  return (int)this;
 }
 
 /* Binding__IsBuiltIn @ 0x97bb0450 (8 bytes) */
@@ -2163,6 +2174,6 @@ int Binding__SetBuiltIn(this, isBuiltIn)
   undefined4 isBuiltIn;
 {
   *(undefined4 *)(this + 0x30) = isBuiltIn;
-  return;
+  return (int)this;
 }
 

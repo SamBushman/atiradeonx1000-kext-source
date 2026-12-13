@@ -597,6 +597,7 @@ int TSymbolTableLevel__dump(this, infoSink)
   unsigned char * this;
   unsigned char * infoSink;
 {
+  int rr_;
   undefined4 staleR5;
   undefined4 staleR6;
   undefined4 staleR7;
@@ -604,15 +605,16 @@ int TSymbolTableLevel__dump(this, infoSink)
   int treeEnd;
   int iter [4];
   
+  rr_ = (int)this;
   treeEnd = *(int *)(this + 4);
   iter[0] = *(int *)(treeEnd + 8);
   while (iter[0] != treeEnd) {
-    (**(code **)(**(int **)(iter[0] + 0x18) + 0x14))
+    rr_ = (int)(**(code **)(**(int **)(iter[0] + 0x18) + 0x14))
               (*(int **)(iter[0] + 0x18),infoSink,staleR5,staleR6,staleR7,staleR8,treeEnd);
-    std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
+    rr_ = (int)std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
     treeEnd = *(int *)(this + 4);
   }
-  return;
+  return rr_;
 }
 
 /* TSymbolTable__dump @ 0x97ba2b80 (268 bytes) */
@@ -620,6 +622,7 @@ int TSymbolTable__dump(this, infoSink)
   unsigned char * this;
   unsigned char * infoSink;
 {
+  int rr_;
   int *refCountPtr;
   int oldRefCount;
   unsigned char * sinkBase;
@@ -630,30 +633,30 @@ int TSymbolTable__dump(this, infoSink)
   undefined4 ctorAlloc [4];
   undefined4 destroyAlloc [6];
   
+  rr_ = (int)this;
   levelIdx = (*(int *)(this + 4) - *(int *)this >> 2) + -1;
   if (-1 < levelIdx) {
     sinkBase = infoSink + 8;
     do {
-      __ZN13TInfoSinkBase6appendEPKc(sinkBase,"LEVEL ");
-      _sprintf(levelText,"%d",levelIdx);
-      ctorAlloc[0] = GetGlobalPoolAllocator();
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-                (&levelNumStrAlloc,levelText,(unsigned char *)ctorAlloc);
-      __ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE
-                (sinkBase,(unsigned char *)&levelNumStrAlloc);
+      rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(sinkBase,"LEVEL ");
+      rr_ = (int)_sprintf(levelText,"%d",levelIdx);
+      rr_ = (int)GetGlobalPoolAllocator();
+      ctorAlloc[0] = rr_;
+      rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_ (&levelNumStrAlloc,levelText,(unsigned char *)ctorAlloc);
+      rr_ = (int)__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE (sinkBase,(unsigned char *)&levelNumStrAlloc);
       refCountPtr = (int *)(levelNumStrData + -4);
       destroyAlloc[0] = levelNumStrAlloc;
-      oldRefCount = atomicAddWord(refCountPtr,-1);
+      rr_ = (int)atomicAddWord(refCountPtr,-1);
+      oldRefCount = rr_;
       if (oldRefCount < 1) {
-        __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_
-                  ((unsigned char *)(levelNumStrData + -0xc),destroyAlloc);
+        rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_ ((unsigned char *)(levelNumStrData + -0xc),destroyAlloc);
       }
-      __ZN13TInfoSinkBase6appendEPKc(sinkBase,"\n");
-      ((int (*)())TSymbolTableLevel__dump)(*(unsigned char **)(*(int *)this + levelIdx * 4),infoSink);
+      rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(sinkBase,"\n");
+      rr_ = (int)((int (*)())TSymbolTableLevel__dump)(*(unsigned char **)(*(int *)this + levelIdx * 4),infoSink);
       levelIdx = levelIdx + -1;
     } while (-1 < levelIdx);
   }
-  return;
+  return rr_;
 }
 
 /* __ZN9TFunctionD2Ev @ 0x97ba2c8c (8 bytes) */
@@ -733,6 +736,7 @@ int __ZN17TSymbolTableLevelD4Ev(this, staleR4)
   void *this;
   undefined4 staleR4;
 {
+  int rr_;
   int *symbol;
   undefined4 r4Out0;
   undefined4 staleR5;
@@ -742,27 +746,28 @@ int __ZN17TSymbolTableLevelD4Ev(this, staleR4)
   int iter [4];
   int treeEnd;
   
+  rr_ = (int)this;
   treeEnd = *(int *)((int)this + 4);
   iter[0] = *(int *)(treeEnd + 8);
   if (iter[0] != treeEnd) {
     do {
       symbol = *(int **)(iter[0] + 0x18);
       if (symbol != (int *)0x0) {
-        (**(code **)(*symbol + 4))(symbol,staleR4,staleR5,staleR6,staleR7,staleR8,treeEnd);
+        rr_ = (int)(**(code **)(*symbol + 4))(symbol,staleR4,staleR5,staleR6,staleR7,staleR8,treeEnd);
       }
-      std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
+      rr_ = (int)std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
       treeEnd = *(int *)((int)this + 4);
       staleR4 = r4Out0;
     } while (iter[0] != treeEnd);
   }
   if (*(int *)((int)this + 8) != 0) {
-    std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase(this,*(unsigned char **)(treeEnd + 4));
+    rr_ = (int)std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol_______M_erase(this,*(unsigned char **)(treeEnd + 4));
     *(int *)(*(int *)((int)this + 4) + 8) = *(int *)((int)this + 4);
     *(undefined4 *)(*(int *)((int)this + 4) + 4) = 0;
     *(int *)(*(int *)((int)this + 4) + 0xc) = *(int *)((int)this + 4);
     *(undefined4 *)((int)this + 8) = 0;
   }
-  return;
+  return rr_;
 }
 
 /* TSymbolTableLevel__relateToOperator @ 0x97ba2e58 (168 bytes) */
@@ -771,30 +776,33 @@ int TSymbolTableLevel__relateToOperator(this, str, op)
   char *str;
   undefined4 op;
 {
+  int rr_;
   int nameCompare;
   int isFunction;
   int symbol;
   int iter [4];
   int treeEnd;
   
+  rr_ = (int)this;
   treeEnd = *(int *)(this + 4);
   iter[0] = *(int *)(treeEnd + 8);
   if (iter[0] != treeEnd) {
     do {
-      isFunction = (**(code **)(**(int **)(iter[0] + 0x18) + 0xc))(*(int **)(iter[0] + 0x18));
+      rr_ = (int)(**(code **)(**(int **)(iter[0] + 0x18) + 0xc))(*(int **)(iter[0] + 0x18));
+      isFunction = rr_;
       if (isFunction != 0) {
         symbol = *(int *)(iter[0] + 0x18);
-        nameCompare = __ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc
-                          (*(void **)(symbol + 4),str);
+        rr_ = (int)__ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc (*(void **)(symbol + 4),str);
+        nameCompare = rr_;
         if (nameCompare == 0) {
           *(undefined4 *)(symbol + 0x4c) = op;
         }
       }
-      std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
+      rr_ = (int)std___Rb_tree_base_iterator___M_increment((unsigned char *)iter);
       treeEnd = *(int *)(this + 4);
     } while (iter[0] != treeEnd);
   }
-  return;
+  return rr_;
 }
 
 /* __ZN7TSymbolC2ERKS_ @ 0x97ba2f00 (4 bytes) */
@@ -870,6 +878,7 @@ int __ZN7TSymbolC4ERKS_(this, symbol)
   void *this;
   unsigned char * symbol;
 {
+  int rr_;
   undefined4 uniqueId;
   void *newName;
   unsigned char * poolAllocator;
@@ -879,23 +888,27 @@ int __ZN7TSymbolC4ERKS_(this, symbol)
   char *nameText;
   undefined4 ctorAlloc [7];
   
+  rr_ = (int)this;
   srcName = *(int *)(symbol + 4);
   *(undefined ***)this = &PTR___ZN7TSymbolD1Ev_a7b7d568;
   srcNameData = *(int *)(srcName + 4);
   *(undefined1 *)(srcNameData + *(int *)(srcNameData + -0xc)) = *stringTerminalPtr_a7b7ba80;
   nameText = *(char **)(srcName + 4);
-  poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
-  nameMem = (void *)TPoolAllocator__allocate(poolAllocator,8);
+  rr_ = (int)GetGlobalPoolAllocator();
+  poolAllocator = (unsigned char *)rr_;
+  rr_ = (int)TPoolAllocator__allocate(poolAllocator,8);
+  nameMem = (void *)rr_;
   newName = (void *)0x0;
   if (nameMem != (void *)0x0) {
-    ctorAlloc[0] = GetGlobalPoolAllocator();
-    __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(nameMem,nameText,(unsigned char *)ctorAlloc);
+    rr_ = (int)GetGlobalPoolAllocator();
+    ctorAlloc[0] = rr_;
+    rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_(nameMem,nameText,(unsigned char *)ctorAlloc);
     newName = nameMem;
   }
   uniqueId = *(undefined4 *)(symbol + 8);
   *(void **)((int)this + 4) = newName;
   *(undefined4 *)((int)this + 8) = uniqueId;
-  return;
+  return rr_;
 }
 
 /* __ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE @ 0x97ba2fac (4 bytes) */
@@ -1337,6 +1350,7 @@ int __ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
   unsigned char * function;
   unsigned char * map;
 {
+  int rr_;
   int finishPtr;
   int newFinish;
   undefined4 poolAllocator2;
@@ -1359,9 +1373,11 @@ int __ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
   undefined4 emptyParamType;
   undefined4 nameCtorAlloc [4];
   
-  ((int (*)())__ZN7TSymbolC2ERKS_)(this,(unsigned char *)function);
+  rr_ = (int)this;
+  rr_ = (int)((int (*)())__ZN7TSymbolC2ERKS_)(this,(unsigned char *)function);
   *(int *)this = TFunctionVtablePtr_a7b7ba7c + 8;
-  poolAllocator2 = GetGlobalPoolAllocator();
+  rr_ = (int)GetGlobalPoolAllocator();
+  poolAllocator2 = rr_;
   *(undefined4 *)((int)this + 0xc) = poolAllocator2;
   emptyRep = emptyStringRepPtr_a7b7ba74;
   *(undefined4 *)((int)this + 0x18) = 0;
@@ -1369,8 +1385,9 @@ int __ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
   *(undefined4 *)((int)this + 0x14) = 0;
   emptyRepRefCount = (int *)(emptyRep + 8);
   *(undefined ***)((int)this + 0x1c) = &PTR___ZN5TTypeD1Ev_a7b7d590;
-  atomicAddWord(emptyRepRefCount,1);
-  poolAllocator2 = GetGlobalPoolAllocator();
+  rr_ = (int)atomicAddWord(emptyRepRefCount,1);
+  rr_ = (int)GetGlobalPoolAllocator();
+  poolAllocator2 = rr_;
   *(undefined4 *)((int)this + 0x44) = poolAllocator2;
   *(int *)((int)this + 0x48) = emptyRep + 0xc;
   nulCharPtr = stringTerminalPtr_a7b7ba80;
@@ -1378,9 +1395,7 @@ int __ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
       paramIdx = paramIdx + 1) {
     paramFinish = *(undefined4 **)((int)this + 0x14);
     if (paramFinish == *(undefined4 **)((int)this + 0x18)) {
-      std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux
-                ((unsigned char *)((int)this + 0xc),
-                 *(undefined4 *)((int)this + 0x14),&emptyParamName);
+      rr_ = (int)std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux ((unsigned char *)((int)this + 0xc), *(undefined4 *)((int)this + 0x14),&emptyParamName);
     }
     else {
       newFinish = 0;
@@ -1397,30 +1412,33 @@ int __ZN9TFunctionC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
     srcNameData = *(int *)(srcParamName + 4);
     *(undefined1 *)(srcNameData + *(int *)(srcNameData + -0xc)) = *nulCharPtr;
     nameText = *(char **)(srcParamName + 4);
-    poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
-    nameStrMem = (void *)TPoolAllocator__allocate(poolAllocator,8);
+    rr_ = (int)GetGlobalPoolAllocator();
+    poolAllocator = (unsigned char *)rr_;
+    rr_ = (int)TPoolAllocator__allocate(poolAllocator,8);
+    nameStrMem = (void *)rr_;
     nameString = (void *)0x0;
     if (nameStrMem != (void *)0x0) {
-      nameCtorAlloc[0] = GetGlobalPoolAllocator();
-      __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_
-                (nameStrMem,nameText,(unsigned char *)nameCtorAlloc);
+      rr_ = (int)GetGlobalPoolAllocator();
+      nameCtorAlloc[0] = rr_;
+      rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_ (nameStrMem,nameText,(unsigned char *)nameCtorAlloc);
       nameString = nameStrMem;
     }
     *(void **)(finishPtr + -8) = nameString;
     srcParamType = *(unsigned char **)(srcParams + paramIdx * 8 + 4);
-    poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
-    paramType = (unsigned char *)TPoolAllocator__allocate(poolAllocator,0x28);
+    rr_ = (int)GetGlobalPoolAllocator();
+    poolAllocator = (unsigned char *)rr_;
+    rr_ = (int)TPoolAllocator__allocate(poolAllocator,0x28);
+    paramType = (unsigned char *)rr_;
     *(undefined ***)paramType = &PTR___ZN5TTypeD1Ev_a7b7d590;
-    TType__copyType(paramType,srcParamType,map);
+    rr_ = (int)TType__copyType(paramType,srcParamType,map);
     *(unsigned char **)(finishPtr + -4) = paramType;
   }
-  TType__copyType((unsigned char *)((int)this + 0x1c),(unsigned char *)(function + 0x1c),map);
-  __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_
-            ((void *)((int)this + 0x44),(unsigned char *)(function + 0x44));
+  rr_ = (int)TType__copyType((unsigned char *)((int)this + 0x1c),(unsigned char *)(function + 0x1c),map);
+  rr_ = (int)__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6assignERKS3_ ((void *)((int)this + 0x44),(unsigned char *)(function + 0x44));
   field4c = *(undefined4 *)(function + 0x4c);
   *(undefined4 *)((int)this + 0x50) = *(undefined4 *)(function + 0x50);
   *(undefined4 *)((int)this + 0x4c) = field4c;
-  return;
+  return rr_;
 }
 
 /* TFunction__clone @ 0x97ba33a4 (76 bytes) */
@@ -9180,6 +9198,7 @@ int yyrestart(inputFile)
 int yy_switch_to_buffer(yy_buffer_state)
   unsigned char * yy_buffer_state;
 {
+  int rr_;
   if (_yy_current_buffer != yy_buffer_state) {
     if (_yy_current_buffer != (unsigned char *)0x0) {
       *_yy_c_buf_p = _yy_hold_char;
@@ -9187,21 +9206,23 @@ int yy_switch_to_buffer(yy_buffer_state)
       *(undefined4 *)(_yy_current_buffer + 0x10) = _yy_n_chars;
     }
     _yy_current_buffer = yy_buffer_state;
-    ((int (*)())yy_load_buffer_state)();
+    rr_ = (int)((int (*)())yy_load_buffer_state)();
     _yy_did_buffer_switch_on_eof = 1;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)yy_buffer_state;}
 
 /* yy_load_buffer_state @ 0x97bad9fc (88 bytes) */
-int yy_load_buffer_state()
+int yy_load_buffer_state(arg0)
+  int arg0;
 {
   _yy_n_chars = (unsigned char *)*(unsigned int *)(_yy_current_buffer + 0x10);
   _yy_c_buf_p = (undefined1 *)*(unsigned int *)(_yy_current_buffer + 8);
   _yytext = _yy_c_buf_p;
   _yyin = *(void **)_yy_current_buffer;
   _yy_hold_char = *_yy_c_buf_p;
-  return;
+  return arg0;
 }
 
 /* yy_create_buffer @ 0x97bada54 (140 bytes) */

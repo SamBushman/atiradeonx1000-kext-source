@@ -4336,15 +4336,17 @@ int ValueKey__initResultLaneValues(key)
 }
 
 /* noop_172fb0 @ 0x172fb0 (4 bytes) */
-int noop_172fb0()
+int noop_172fb0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* noop_172fb4 @ 0x172fb4 (4 bytes) */
-int noop_172fb4()
+int noop_172fb4(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ValueKey__producerIsOpcode2aFlagged @ 0x172fb8 (96 bytes) */

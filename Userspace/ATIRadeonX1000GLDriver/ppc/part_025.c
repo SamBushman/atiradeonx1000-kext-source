@@ -1756,9 +1756,10 @@ int BitSet__findFirstSet(bitWords, wordCount)
 }
 
 /* noop_f4c44 @ 0xf4c44 (4 bytes) */
-int noop_f4c44()
+int noop_f4c44(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ConstKey__compareOrdered @ 0xf4c48 (268 bytes) */

@@ -641,15 +641,17 @@ storeCtx:
 }
 
 /* ava_noop_49f0 @ 0x49f0 (4 bytes) */
-int ava_noop_49f0()
+int ava_noop_49f0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ava_noop_4a00 @ 0x4a00 (4 bytes) */
-int ava_noop_4a00()
+int ava_noop_4a00(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ava_queue_display @ 0x4a10 (296 bytes) */
@@ -1271,9 +1273,10 @@ int ava_init_context_state(ctx)
 }
 
 /* ava_noop_5d60 @ 0x5d60 (4 bytes) */
-int ava_noop_5d60()
+int ava_noop_5d60(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ava_build_block_grid @ 0x5d70 (600 bytes) */
@@ -3170,9 +3173,10 @@ int ava_get_driver_name()
 }
 
 /* ava_noop_9690 @ 0x9690 (4 bytes) */
-int ava_noop_9690()
+int ava_noop_9690(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ava_emit_state_preamble @ 0x96a0 (96 bytes) */

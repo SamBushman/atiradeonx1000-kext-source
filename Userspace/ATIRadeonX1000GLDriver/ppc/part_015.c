@@ -3697,9 +3697,10 @@ int gld_callocBytes(byteCount)
 }
 
 /* noop_a6f80 @ 0xa6f80 (4 bytes) */
-int noop_a6f80()
+int noop_a6f80(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_normalizeVec3 @ 0xa6f90 (168 bytes) */

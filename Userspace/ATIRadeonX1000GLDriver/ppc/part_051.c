@@ -55,9 +55,10 @@ int R300MachineAssembler__vslot12_assembleNodeAndMarkChildren(this, node)
 }
 
 /* R300MachineAssembler__vslot6_noOp @ 0x195574 (4 bytes) */
-int R300MachineAssembler__vslot6_noOp()
+int R300MachineAssembler__vslot6_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot8_returnsTrue @ 0x195578 (8 bytes) */
@@ -67,9 +68,10 @@ int R300MachineAssembler__vslot8_returnsTrue()
 }
 
 /* R300MachineAssembler__vslot3_noOp @ 0x195580 (4 bytes) */
-int R300MachineAssembler__vslot3_noOp()
+int R300MachineAssembler__vslot3_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot9_getRecordBufferWords @ 0x195584 (12 bytes) */
@@ -143,51 +145,59 @@ int R300MachineAssembler__vslot38_returnsFalse()
 }
 
 /* R300MachineAssembler__vslot36_noOp @ 0x195624 (4 bytes) */
-int R300MachineAssembler__vslot36_noOp()
+int R300MachineAssembler__vslot36_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot39_noOp @ 0x195628 (4 bytes) */
-int R300MachineAssembler__vslot39_noOp()
+int R300MachineAssembler__vslot39_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot40_noOp @ 0x19562c (4 bytes) */
-int R300MachineAssembler__vslot40_noOp()
+int R300MachineAssembler__vslot40_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot41_noOp @ 0x195630 (4 bytes) */
-int R300MachineAssembler__vslot41_noOp()
+int R300MachineAssembler__vslot41_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot42_noOp @ 0x195634 (4 bytes) */
-int R300MachineAssembler__vslot42_noOp()
+int R300MachineAssembler__vslot42_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot29_noOp @ 0x195638 (4 bytes) */
-int R300MachineAssembler__vslot29_noOp()
+int R300MachineAssembler__vslot29_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot43_noOp @ 0x19563c (4 bytes) */
-int R300MachineAssembler__vslot43_noOp()
+int R300MachineAssembler__vslot43_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot44_noOp @ 0x195640 (4 bytes) */
-int R300MachineAssembler__vslot44_noOp()
+int R300MachineAssembler__vslot44_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* opcodeInfoRgbHwOpcode @ 0x195650 (76 bytes) */
@@ -234,33 +244,38 @@ int R300MachineAssembler__callSlot14(this)
 }
 
 /* R300MachineAssembler__vslot16_noOp @ 0x1956f8 (4 bytes) */
-int R300MachineAssembler__vslot16_noOp()
+int R300MachineAssembler__vslot16_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot19_noOp @ 0x1956fc (4 bytes) */
-int R300MachineAssembler__vslot19_noOp()
+int R300MachineAssembler__vslot19_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot20_noOp @ 0x195700 (4 bytes) */
-int R300MachineAssembler__vslot20_noOp()
+int R300MachineAssembler__vslot20_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot21_noOp @ 0x195704 (4 bytes) */
-int R300MachineAssembler__vslot21_noOp()
+int R300MachineAssembler__vslot21_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot22_noOp @ 0x195708 (4 bytes) */
-int R300MachineAssembler__vslot22_noOp()
+int R300MachineAssembler__vslot22_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__initNopAluRecord @ 0x19570c (136 bytes) */

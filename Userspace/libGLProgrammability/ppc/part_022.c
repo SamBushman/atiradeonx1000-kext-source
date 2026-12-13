@@ -641,23 +641,25 @@ int __ZNSs4_Rep10_M_destroyERKSaIcE(rep, alloc)
   unsigned char * rep;
   uint alloc;
 {
+  int rr_;
   undefined *lockPtr;
   undefined *freeList;
   int freeListIndex;
   
+  rr_ = (int)rep;
   freeList = PTR__S_free_list_a7b7c0e4;
   lockPtr = PTR__S_node_allocator_lock_a7b7c0e0;
   if ((*(int *)(rep + 4) + 0xdU < 0x81) && (*(int *)PTR__S_force_new_a7b7c0e8 < 1)) {
     freeListIndex = (*(int *)(rep + 4) + 0x14U >> 1 & 0x7ffffffc) - 4;
-    _pthread_mutex_lock(PTR__S_node_allocator_lock_a7b7c0e0);
+    rr_ = (int)_pthread_mutex_lock(PTR__S_node_allocator_lock_a7b7c0e0);
     *(undefined4 *)rep = *(undefined4 *)(freeList + freeListIndex);
     *(unsigned char **)(freeList + freeListIndex) = rep;
-    _pthread_mutex_unlock(lockPtr);
+    rr_ = (int)_pthread_mutex_unlock(lockPtr);
   }
   else {
-    __ZdlPv(rep);
+    rr_ = (int)__ZdlPv(rep);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSs4_Rep8_M_cloneERKSaIcEm @ 0x97c16674 (148 bytes) */

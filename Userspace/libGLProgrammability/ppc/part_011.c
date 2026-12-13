@@ -223,12 +223,15 @@ int __ZN16ParseSymbolTableC4Ej(this, bucketCount)
   void *this;
   uint bucketCount;
 {
+  int rr_;
   int bucketOffset;
   void *allocation;
   uint loopIndex;
   
+  rr_ = (int)this;
   *(uint *)((int)this + 0x10) = bucketCount;
-  allocation = operator_new__(bucketCount << 2);
+  rr_ = (int)operator_new__(bucketCount << 2);
+  allocation = rr_;
   loopIndex = 0;
   *(void **)((int)this + 8) = allocation;
   *(undefined4 *)((int)this + 4) = 0;
@@ -256,7 +259,7 @@ int __ZN16ParseSymbolTableC4Ej(this, bucketCount)
   *(undefined4 *)((int)this + 0x48) = 0;
   *(undefined4 *)((int)this + 0x4c) = 0;
   *(undefined4 *)((int)this + 0x50) = 0;
-  return;
+  return rr_;
 }
 
 /* __ZN16ParseSymbolTableD2Ev @ 0x97bbc318 (8 bytes) */
@@ -333,22 +336,22 @@ int ParseSymbolTable__AddSymbol(this, parseSymbol)
   unsigned char * this;
   unsigned char * parseSymbol;
 {
+  int rr_;
   int lastInBucket;
   int bucketOffset;
   int chainNext;
   int buckets;
   
+  rr_ = (int)this;
   if (*(int *)(this + 4) == 0) {
     *(unsigned char **)this = parseSymbol;
     buckets = *(int *)(this + 8);
-    bucketOffset = (*(uint *)(parseSymbol + 0x1c) -
-            (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4;
+    bucketOffset = (*(uint *)(parseSymbol + 0x1c) - (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4;
   }
   else {
     *(unsigned char **)(*(int *)(this + 4) + 8) = parseSymbol;
     buckets = *(int *)(this + 8);
-    bucketOffset = (*(uint *)(parseSymbol + 0x1c) -
-            (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4;
+    bucketOffset = (*(uint *)(parseSymbol + 0x1c) - (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4;
     chainNext = *(int *)(bucketOffset + buckets);
     if (*(int *)(bucketOffset + buckets) != 0) {
       do {
@@ -363,7 +366,7 @@ int ParseSymbolTable__AddSymbol(this, parseSymbol)
 storeThis:
   *(unsigned char **)(this + 4) = parseSymbol;
   *(int *)(this + 0x14) = *(int *)(this + 0x14) + 1;
-  return;
+  return rr_;
 }
 
 /* ParseSymbolTable__InsertSingleSymbol @ 0x97bbc50c (1504 bytes) */
@@ -634,10 +637,10 @@ int ParseSymbolTable__FinishArrayAddition(this)
   arrayTrackingMode = *(int *)(this + 0x50);
   if (((arrayTrackingMode == 0) || (*(int *)(this + 0x40) != 0)) || (*(int *)(this + 0x44) == 0)) {
     if (arrayTrackingMode != 0) {
-      return;
+      return (int)this;
     }
     if (*(int *)(this + 0x44) == 0) {
-      return;
+      return (int)this;
     }
   }
   chunkKind = **(byte **)(this + 0x48);
@@ -661,10 +664,10 @@ checkArrayTrackingMode:
   if (arrayTrackingMode == 0) {
     *(undefined4 *)(this + 0x44) = 0;
     *(undefined4 *)(this + 0x40) = 0;
-    return;
+    return (int)this;
   }
   *(undefined4 *)(this + 0x44) = *(undefined4 *)(this + 0x40);
-  return;
+  return (int)this;
 }
 
 /* ParseSymbolTable__AddTempFromOutput @ 0x97bbcbc4 (324 bytes) */
@@ -1297,6 +1300,7 @@ int ParseSymbolTable__RemoveSymbol(this, parseSymbol)
   unsigned char * this;
   unsigned char * parseSymbol;
 {
+  int rr_;
   byte chunkKind;
   unsigned char *prevSymbol;
   unsigned char *cursorSymbol;
@@ -1306,8 +1310,10 @@ int ParseSymbolTable__RemoveSymbol(this, parseSymbol)
   uint vec4Index;
   byte *chunk;
   
+  rr_ = (int)this;
   vec4Index = 0;
-  vec4Count = GetVec4sForType((uint)*(ushort *)(parseSymbol + 0x2c));
+  rr_ = (int)GetVec4sForType((uint)*(ushort *)(parseSymbol + 0x2c));
+  vec4Count = rr_;
   chunk = *(byte **)parseSymbol;
   if (vec4Count != 0) {
     do {
@@ -1317,7 +1323,8 @@ loopStoreThis:
         *(int *)(this + 0x18) = *(int *)(this + 0x18) + -1;
         if ((*(uint *)(chunk + 0xc) & 0xf0000) == 0x90000) {
           *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + -1;
-          scalerWidth = GetScalerWidthForType((uint)*(ushort *)(parseSymbol + 0x2c));
+          rr_ = (int)GetScalerWidthForType((uint)*(ushort *)(parseSymbol + 0x2c));
+          scalerWidth = rr_;
           *(int *)(this + 0x20) = *(int *)(this + 0x20) - scalerWidth;
         }
       }
@@ -1330,7 +1337,8 @@ loopStoreThis:
           }
           else {
             *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + -1;
-            scalerWidth = GetScalerWidthForType((uint)*(ushort *)(parseSymbol + 0x2c));
+            rr_ = (int)GetScalerWidthForType((uint)*(ushort *)(parseSymbol + 0x2c));
+            scalerWidth = rr_;
             *(int *)(this + 0x20) = *(int *)(this + 0x20) - scalerWidth;
           }
           *(int *)(this + 0x38) = *(int *)(this + 0x38) + -1;
@@ -1354,17 +1362,11 @@ loopStoreThis:
   }
   *(int *)(this + 0x14) = *(int *)(this + 0x14) + -1;
   prevSymbol = (unsigned char *)0x0;
-  for (cursorSymbol = *(unsigned char **)
-                 ((*(uint *)(parseSymbol + 0x1c) -
-                  (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4
-                 + *(int *)(this + 8)); cursorSymbol != (unsigned char *)0x0;
-      cursorSymbol = *(unsigned char **)(cursorSymbol + 4)) {
+  for (cursorSymbol = *(unsigned char **) ((*(uint *)(parseSymbol + 0x1c) - (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4 + *(int *)(this + 8)); cursorSymbol != (unsigned char *)0x0; cursorSymbol = *(unsigned char **)(cursorSymbol + 4)) {
     if (cursorSymbol == parseSymbol) {
       if (prevSymbol == (unsigned char *)0x0) {
         *(undefined4 *)
-         ((*(uint *)(parseSymbol + 0x1c) -
-          (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4 +
-         *(int *)(this + 8)) = *(undefined4 *)(parseSymbol + 4);
+         ((*(uint *)(parseSymbol + 0x1c) - (*(uint *)(parseSymbol + 0x1c) / *(uint *)(this + 0x10)) * *(uint *)(this + 0x10)) * 4 + *(int *)(this + 8)) = *(undefined4 *)(parseSymbol + 4);
       }
       else {
         *(undefined4 *)(prevSymbol + 4) = *(undefined4 *)(parseSymbol + 4);
@@ -1379,7 +1381,7 @@ loopStoreThis:
     if (curSymbol == (unsigned char *)0x0) {
 loopStoreParseSymbol:
       *(undefined4 *)(parseSymbol + 0x50) = 0;
-      return;
+      return rr_;
     }
     if (curSymbol == parseSymbol) {
       if (prevSymbol == (unsigned char *)0x0) {
@@ -1396,6 +1398,7 @@ loopStoreParseSymbol:
     cursorSymbol = *(unsigned char **)(curSymbol + 8);
     prevSymbol = curSymbol;
   } while( true );
+  return rr_;
 }
 
 /* ParseSymbolTable__RemoveEndSymbol @ 0x97bbdcec (704 bytes) */
@@ -1621,14 +1624,16 @@ int ParseSymbolTable__ClearCompilerTempData(this)
 int ParseSymbolTable__Dump(this)
   unsigned char * this;
 {
+  int rr_;
   undefined *fileTable;
   int symbolCursor;
   
+  rr_ = (int)this;
   fileTable = PTR____sF_a7b7c0bc;
   for (symbolCursor = *(int *)this; symbolCursor != 0; symbolCursor = *(int *)(symbolCursor + 8)) {
-    _fflush(fileTable + 0x58);
+    rr_ = (int)_fflush(fileTable + 0x58);
   }
-  return;
+  return rr_;
 }
 
 /* ParseSymbolTable__GetString @ 0x97bbe18c (992 bytes) */
@@ -5264,9 +5269,12 @@ int __ZN22ConstantAllocationListC1Ev(this)
 int __ZN22ConstantAllocationListC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 4) = 0;
   *(undefined4 *)this = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN22ConstantAllocationListD2Ev @ 0x97bc3714 (8 bytes) */
@@ -5404,7 +5412,7 @@ int ConstantAllocationList__updateConstant(this, constantId, newValues, expected
     } while (loopIndex < entryCount);
   }
   if (entryCount <= loopIndex) {
-    return;
+    return (int)this;
   }
   entries = *(int *)this;
   loopIndex2 = 0;
@@ -5416,9 +5424,9 @@ int ConstantAllocationList__updateConstant(this, constantId, newValues, expected
       if (3 < loopIndex2) break;
       entries = *(int *)this;
     }
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ConstantAllocationList__getConstantUsage @ 0x97bc3938 (132 bytes) */
@@ -5466,10 +5474,13 @@ int ConstantAllocationList__getConstantUsage(this, constantId, outValues, outUsa
 int newQueue(q)
   unsigned char * q;
 {
+  int rr_;
+  rr_ = (int)q;
   *(undefined4 *)(q + 8) = 0;
   *(undefined4 *)q = 0;
   *(undefined4 *)(q + 4) = 0;
-  return;
+  return rr_;
+
 }
 
 /* size @ 0x97bc39d0 (8 bytes) */
@@ -5484,10 +5495,13 @@ int store(q, item)
   unsigned char * q;
   void *item;
 {
+  int rr_;
   int oldSize;
   undefined4 *allocation;
   
-  allocation = (undefined4 *)_malloc(8);
+  rr_ = (int)q;
+  rr_ = (int)_malloc(8);
+  allocation = (undefined4 *)rr_;
   oldSize = *(int *)(q + 8);
   *allocation = item;
   allocation[1] = 0;
@@ -5501,6 +5515,6 @@ int store(q, item)
   }
   *(undefined4 **)(q + 4) = allocation;
   *(int *)(q + 8) = oldSize + 1;
-  return;
+  return rr_;
 }
 

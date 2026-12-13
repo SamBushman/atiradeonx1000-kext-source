@@ -241,20 +241,22 @@ int std____default_alloc_template_true_0___deallocate(p, n)
   void *p;
   ulong n;
 {
+  int rr_;
   uint freeListOffset;
   undefined1 lock [28];
   
+  rr_ = (int)p;
   if ((n < 0x81) && (_S_force_new < 1)) {
     freeListOffset = n + 7 >> 1 & 0x7ffffffc;
-    ((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev)(lock);
+    rr_ = (int)((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev)(lock);
     *(undefined4 *)p = *(undefined4 *)(&emptyStringRepData_freeListBase_a7b7bf90 + freeListOffset);
     *(void **)(&emptyStringRepData_freeListBase_a7b7bf90 + freeListOffset) = p;
-    ((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)(lock);
+    rr_ = (int)((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)(lock);
   }
   else {
-    ((int (*)())__ZdlPv)(p);
+    rr_ = (int)((int (*)())__ZdlPv)(p);
   }
-  return;
+  return rr_;
 }
 
 /* std__allocator_char___deallocate @ 0x97c176f4 (140 bytes) */
@@ -263,20 +265,22 @@ int std__allocator_char___deallocate(alloc, p, n)
   char *p;
   ulong n;
 {
+  int rr_;
   uint freeListOffset;
   undefined1 lock [28];
   
+  rr_ = (int)alloc;
   if ((n < 0x81) && (__default_alloc_template_true_0____S_force_new < 1)) {
     freeListOffset = n + 7 >> 1 & 0x7ffffffc;
-    ((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev)(lock);
+    rr_ = (int)((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev)(lock);
     *(undefined4 *)p = *(undefined4 *)(&emptyStringRepData_freeListBase_a7b7bf90 + freeListOffset);
     *(char **)(&emptyStringRepData_freeListBase_a7b7bf90 + freeListOffset) = p;
-    ((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)(lock);
+    rr_ = (int)((int (*)())__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev)(lock);
   }
   else {
-    ((int (*)())__ZdlPv)(p);
+    rr_ = (int)((int (*)())__ZdlPv)(p);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNSaIcE9constructEPcRKc @ 0x97c17780 (20 bytes) */
@@ -286,10 +290,10 @@ int __ZNSaIcE9constructEPcRKc(this, slot, value)
   char *value;
 {
   if (slot == (char *)0x0) {
-    return;
+    return (int)this;
   }
   *slot = *value;
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIcE7destroyEPc @ 0x97c17794 (4 bytes) */
@@ -419,10 +423,10 @@ int __ZNSaIwE9constructEPwRKw(this, p, val)
   unsigned char * val;
 {
   if (p == (unsigned char *)0x0) {
-    return;
+    return (int)this;
   }
   *(undefined4 *)p = *(undefined4 *)val;
-  return;
+  return (int)this;
 }
 
 /* __ZNSaIwE7destroyEPw @ 0x97c17858 (4 bytes) */
@@ -613,23 +617,26 @@ int __ZNSt11logic_errorD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   int *refCountPtr;
   int oldRefCount;
   int stringData;
   undefined1 allocScratch [20];
   
+  rr_ = (int)this;
   stringData = *(int *)((int)this + 4);
   *(int *)this = logicErrorVtablePtr_a7b7c014 + 8;
   refCountPtr = (int *)(stringData + -4);
-  oldRefCount = atomicAddWord(refCountPtr,-1);
+  rr_ = (int)atomicAddWord(refCountPtr,-1);
+  oldRefCount = rr_;
   if (oldRefCount < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(stringData + -0xc),allocScratch);
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(stringData + -0xc),allocScratch);
   }
-  __ZNSt9exceptionD2Ev(this);
+  rr_ = (int)__ZNSt9exceptionD2Ev(this);
   if ((deleteFlag & 1) != 0) {
-    ((int (*)())__ZdlPv)(this);
+    rr_ = (int)((int (*)())__ZdlPv)(this);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNKSt11logic_error4whatEv @ 0x97c17c6c (48 bytes) */
@@ -662,10 +669,12 @@ int __ZNSt12domain_errorC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  ((int (*)())__ZNSt11logic_errorC2ERKSs)(this,text);
+  int rr_;
+  rr_ = (int)((int (*)())__ZNSt11logic_errorC2ERKSs)(this,text);
   *(undefined ***)this = &PTR___ZNSt12domain_errorD1Ev_a7b7ded8;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt16invalid_argumentC2ERKSs @ 0x97c17ce8 (4 bytes) */
 int __ZNSt16invalid_argumentC2ERKSs(this, text)

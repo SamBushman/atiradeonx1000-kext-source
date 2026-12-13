@@ -110,30 +110,32 @@ int _InitAtomTable(atable, hashSize)
 int _PrintAtomTable(atable)
   int *atable;
 {
+  int rr_;
   int loopIndex;
   int *collisionCount;
   int counterIndex;
   char msgBuf [212];
   
+  rr_ = (int)atable;
   loopIndex = 0;
   if (0 < atable[0xc]) {
     do {
-      _sprintf(msgBuf,"%d: \"%s\"",loopIndex,*atable + *(int *)(loopIndex * 4 + atable[10]));
-      _CPPDebugLogMsg(msgBuf);
+      rr_ = (int)_sprintf(msgBuf,"%d: \"%s\"",loopIndex,*atable + *(int *)(loopIndex * 4 + atable[10]));
+      rr_ = (int)_CPPDebugLogMsg(msgBuf);
       loopIndex = loopIndex + 1;
     } while (loopIndex < atable[0xc]);
   }
   collisionCount = atable + 6;
-  _sprintf(msgBuf,"Hash table: size=%d, entries=%d, collisions=",atable[4],atable[5]);
-  _CPPDebugLogMsg(msgBuf);
+  rr_ = (int)_sprintf(msgBuf,"Hash table: size=%d, entries=%d, collisions=",atable[4],atable[5]);
+  rr_ = (int)_CPPDebugLogMsg(msgBuf);
   counterIndex = 2;
   do {
-    _sprintf(msgBuf," %d",*collisionCount);
-    _CPPDebugLogMsg(msgBuf);
+    rr_ = (int)_sprintf(msgBuf," %d",*collisionCount);
+    rr_ = (int)_CPPDebugLogMsg(msgBuf);
     counterIndex = counterIndex + -1;
     collisionCount = collisionCount + 1;
   } while (-1 < counterIndex);
-  return;
+  return rr_;
 }
 
 /* _GetStringOfAtom @ 0x97b85fe0 (24 bytes) */
@@ -2127,8 +2129,10 @@ int _str_ungetch_body_97b88a90(stringSrc, ch)
   int stringSrc;
   int ch;
 {
+  int rr_;
   undefined1 *cursor = *(undefined1 **)(stringSrc + 0x18);   /* set by the entry _str_ungetch: lwz r2,0x18(r3) */
   
+  rr_ = (int)stringSrc;
   if ((char)cursor[-1] == ch) {
     *(undefined1 **)(stringSrc + 0x18) = cursor + -1;
   }
@@ -2137,7 +2141,7 @@ int _str_ungetch_body_97b88a90(stringSrc, ch)
     *(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x144) = *(int *)(*(int *)PTR__cpp_a7b7c0a4 + 0x144) + -1;
   }
   if (ch != 10) {
-    return;
+    return rr_;
   }
   *(int *)(stringSrc + 0x14) = *(int *)(stringSrc + 0x14) + -1;
   return _DecLineNumber();

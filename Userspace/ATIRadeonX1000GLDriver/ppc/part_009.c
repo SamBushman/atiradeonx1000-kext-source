@@ -4257,9 +4257,10 @@ int extvsUploadSingleConstant(glContext, shader, symbol)
 }
 
 /* noop_62a60 @ 0x62a60 (4 bytes) */
-int noop_62a60()
+int noop_62a60(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* extvsStateCacheInsert @ 0x62a70 (116 bytes) */
@@ -5909,9 +5910,10 @@ int ffvpUploadVariantConstants(glContext, variant)
 }
 
 /* noop_65c80 @ 0x65c80 (4 bytes) */
-int noop_65c80()
+int noop_65c80(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* arbEmitIlHeader @ 0x65c90 (328 bytes) */

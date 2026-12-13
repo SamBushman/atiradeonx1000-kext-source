@@ -158,10 +158,12 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__
   undefined4 *last;
   int result;
 {
+  int rr_;
   undefined4 elemWord0;
   undefined4 *dest;
   int nextDest;
   
+  rr_ = (int)resultSlot;
   *resultSlot = result;
   if (first != last) {
     do {
@@ -176,20 +178,22 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TParameter__std__
       first = first + 2;
       *resultSlot = nextDest + 8;
     } while (first != last);
-    return;
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* std___Rb_tree_base_iterator___M_increment @ 0x97c341bc (120 bytes) */
 int std___Rb_tree_base_iterator___M_increment(this)
   unsigned char * this;
 {
+  int rr_;
   int parent;
   int leftmost;
   int right;
   int node;
   
+  rr_ = (int)this;
   node = *(int *)this;
   right = *(int *)(node + 0xc);
   if (right != 0) {
@@ -199,9 +203,9 @@ int std___Rb_tree_base_iterator___M_increment(this)
         leftmost = *(int *)(*(int *)this + 8);
         *(int *)this = leftmost;
       } while (*(int *)(leftmost + 8) != 0);
-      return;
+      return rr_;
     }
-    return;
+    return rr_;
   }
   parent = *(int *)(node + 4);
   if (node == *(int *)(parent + 0xc)) {
@@ -213,9 +217,9 @@ int std___Rb_tree_base_iterator___M_increment(this)
   }
   if (*(int *)(node + 0xc) != parent) {
     *(int *)this = parent;
-    return;
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* TType__copyType @ 0x97c34234 (800 bytes) */
@@ -379,16 +383,22 @@ int TType__copyType(this, copyOf, remapper)
 int __ZN7TSymbolD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR___ZN7TSymbolD1Ev_a7b7d568;
-  return;
+  return rr_;
+
 }
 
 /* __ZN7TSymbolD0Ev @ 0x97c34578 (36 bytes) */
 int __ZN7TSymbolD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR___ZN7TSymbolD1Ev_a7b7d568;
-  return;
+  return rr_;
+
 }
 
 /* TSymbol__getMangledName @ 0x97c3459c (8 bytes) */
@@ -414,18 +424,24 @@ int TSymbol__isVariable()
 int __ZN9TVariableD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR___ZN7TSymbolD1Ev_a7b7d568;
   *(undefined ***)((int)this + 0xc) = &PTR___ZN5TTypeD1Ev_a7b7d590;
-  return;
+  return rr_;
+
 }
 
 /* __ZN9TVariableD0Ev @ 0x97c345e8 (52 bytes) */
 int __ZN9TVariableD0Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR___ZN7TSymbolD1Ev_a7b7d568;
   *(undefined ***)((int)this + 0xc) = &PTR___ZN5TTypeD1Ev_a7b7d590;
-  return;
+  return rr_;
+
 }
 
 /* TVariable__isVariable @ 0x97c3461c (8 bytes) */
@@ -453,11 +469,13 @@ int std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector
   undefined4 *tree;
   uint *key;
 {
+  int rr_;
   unsigned char *node;
   unsigned char *nextNode;
   unsigned char *header;
   unsigned char *candidate;
   
+  rr_ = (int)this;
   header = (unsigned char *)*tree;
   candidate = header;
   if (*(unsigned char **)(header + 4) != (unsigned char *)0x0) {
@@ -475,10 +493,10 @@ int std___Rb_tree_TVector_TTypeLine___std__pair_TVector_TTypeLine__const_TVector
   }
   if ((candidate != header) && (*(uint *)(candidate + 0x10) <= *key)) {
     *this = candidate;
-    return;
+    return rr_;
   }
   *this = header;
-  return;
+  return rr_;
 }
 
 /* std__vector_TTypeLine_pool_allocator_TTypeLine_____M_insert_aux @ 0x97c346a0 (384 bytes) */
@@ -556,10 +574,12 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__v
   undefined4 *last;
   int result;
 {
+  int rr_;
   undefined4 elemWord0;
   undefined4 *dest;
   int nextDest;
   
+  rr_ = (int)resultSlot;
   *resultSlot = result;
   if (first != last) {
     do {
@@ -574,9 +594,9 @@ int std____uninitialized_copy_aux___gnu_cxx____normal_iterator_TTypeLine__std__v
       first = first + 2;
       *resultSlot = nextDest + 8;
     } while (first != last);
-    return;
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* __ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_ @ 0x97c3487c (64 bytes) */
@@ -596,6 +616,7 @@ int std__vector_int_pool_allocator_int_____M_insert_aux(this, position, intValue
   undefined4 *position;
   undefined4 *intValue;
 {
+  int rr_;
   int finishCursor;
   int oldFinish;
   uint moveBytes;
@@ -607,6 +628,7 @@ int std__vector_int_pool_allocator_int_____M_insert_aux(this, position, intValue
   undefined4 xValue;
   size_t frontBytes;
   
+  rr_ = (int)this;
   finish = *(undefined4 **)(this + 8);
   if (finish == *(undefined4 **)(this + 0xc)) {
     len = 1;
@@ -614,15 +636,16 @@ int std__vector_int_pool_allocator_int_____M_insert_aux(this, position, intValue
     if (oldSize != 0) {
       len = oldSize << 1;
     }
-    newStart = (void *)TPoolAllocator__allocate(*(unsigned char **)this,len * 4);
+    rr_ = (int)TPoolAllocator__allocate(*(unsigned char **)this,len * 4);
+    newStart = (void *)rr_;
     frontBytes = (int)position - (int)*(void **)(this + 4);
-    _memmove(newStart,*(void **)(this + 4),frontBytes);
+    rr_ = (int)_memmove(newStart,*(void **)(this + 4),frontBytes);
     if ((int)newStart + frontBytes != 0) {
       *(undefined4 *)((int)newStart + frontBytes) = *intValue;
     }
     oldFinish = *(int *)(this + 8);
     backStart = (void *)((int)newStart + frontBytes + 4);
-    _memmove(backStart,position,oldFinish - (int)position);
+    rr_ = (int)_memmove(backStart,position,oldFinish - (int)position);
     *(void **)(this + 0xc) = (void *)((int)newStart + len * 4);
     *(int *)(this + 8) = (int)backStart + (oldFinish - (int)position);
     *(void **)(this + 4) = newStart;
@@ -636,10 +659,10 @@ int std__vector_int_pool_allocator_int_____M_insert_aux(this, position, intValue
     *(int *)(this + 8) = finishCursor + 4;
     moveBytes = (finishCursor + -4) - (int)position & 0xfffffffc;
     xValue = *intValue;
-    _memmove((void *)(finishCursor - moveBytes),position,moveBytes);
+    rr_ = (int)_memmove((void *)(finishCursor - moveBytes),position,moveBytes);
     *position = xValue;
   }
-  return;
+  return rr_;
 }
 
 /* std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Select1st_std__pair_std__string_const_TBehavior___std__less_std__string__pool_allocator_std__pair_std__string_const_TBehavior_____find @ 0x97c349b8 (288 bytes) */
@@ -719,8 +742,11 @@ int std___Rb_tree_std__string_std__pair_std__string_const_TBehavior__std___Selec
 int __ZN13TShHandleBaseD1Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined ***)this = &PTR___ZN13TShHandleBaseD1Ev_a7b7d700;
-  return;
+  return rr_;
+
 }
 
 /* __ZN13TShHandleBaseD0Ev @ 0x97c34afc (36 bytes) */
@@ -754,11 +780,13 @@ int TGenericLinker__getAsLinker(arg0)
 int __ZN9TCompilerD1Ev(this)
   void *this;
 {
+  int rr_;
   *(undefined ***)this = &PTR___ZN9TCompilerD1Ev_a7b7d850;
-  __ZN14TPoolAllocatorD1Ev((void *)((int)this + 0x10));
+  rr_ = (int)__ZN14TPoolAllocatorD1Ev((void *)((int)this + 0x10));
   *(undefined ***)this = &PTR___ZN13TShHandleBaseD1Ev_a7b7d898;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZN9TCompilerD0Ev @ 0x97c34b8c (92 bytes) */
 int __ZN9TCompilerD0Ev(this)
@@ -853,7 +881,7 @@ int TPPStreamCompiler__setOpimizationLevel(this, optimizationLevel)
   undefined4 optimizationLevel;
 {
   *(undefined4 *)(this + 0xc4) = optimizationLevel;
-  return;
+  return (int)this;
 }
 
 /* TPPStreamCompiler__setDebugOptions @ 0x97c34c70 (8 bytes) */
@@ -862,7 +890,7 @@ int TPPStreamCompiler__setDebugOptions(this, debugOptions)
   undefined4 debugOptions;
 {
   *(undefined4 *)(this + 0xc0) = debugOptions;
-  return;
+  return (int)this;
 }
 
 /* TPPStreamCompiler__getPPStream @ 0x97c34c78 (8 bytes) */

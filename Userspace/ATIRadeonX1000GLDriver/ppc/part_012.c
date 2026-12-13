@@ -1,9 +1,10 @@
 #include "decls.h"
 
 /* noop_83100 @ 0x83100 (4 bytes) */
-int noop_83100()
+int noop_83100(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ffvpSetupVertexOutputRouting @ 0x83110 (856 bytes) */
@@ -3782,9 +3783,10 @@ int arbfpInitResourceLimits(ctx)
 }
 
 /* noop_879e0 @ 0x879e0 (4 bytes) */
-int noop_879e0()
+int noop_879e0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* arbfpInitUnitState @ 0x879f0 (732 bytes) */

@@ -182,9 +182,10 @@ int gldEmitProgramStatePacket(cmdCursor, programObj, stageSelect)
 }
 
 /* noop_4c540 @ 0x4c540 (4 bytes) */
-int noop_4c540()
+int noop_4c540(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gldSetCurrentProgramObject @ 0x4c560 (440 bytes) */

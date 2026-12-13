@@ -10353,10 +10353,13 @@ int _glpPPShaderToProgram(shader, printOptions, printFlags)
 int _glpFreePPShaderToProgram(program)
   int program;
 {
+  int rr_;
+  rr_ = (int)program;
   if (program == 0) {
-    return;
+    return rr_;
   }
   return _free(program);
+
 }
 
 /* _glpUniformToFloat @ 0x97c05988 (344 bytes) */
@@ -10426,12 +10429,14 @@ int _glpUniformsToFloats(shader, uniformValues, floatsOut)
   int uniformValues;
   int floatsOut;
 {
+  int rr_;
   int registerByteOffset;
   int paramOffset;
   uint entryWord0;
   int paramCount;
   int entryIndex;
   
+  rr_ = (int)shader;
   if (shader != 0) {
     paramCount = *(int *)(shader + 0x28);
     paramOffset = *(int *)(shader + 0x2c);
@@ -10441,13 +10446,13 @@ int _glpUniformsToFloats(shader, uniformValues, floatsOut)
         if ((entryWord0 >> 0x10 & 0x1f) == 1) {
           entryWord0 = entryWord0 & 0xffff;
           registerByteOffset = entryWord0 * 0x10;
-          ((int (*)())_glpUniformToFloat)(shader,entryWord0,uniformValues + registerByteOffset,floatsOut + registerByteOffset);
+          rr_ = (int)((int (*)())_glpUniformToFloat)(shader,entryWord0,uniformValues + registerByteOffset,floatsOut + registerByteOffset);
         }
         entryIndex = entryIndex + 1;
       } while (entryIndex < paramCount);
     }
   }
-  return;
+  return rr_;
 }
 
 /* _handleDigit_97c05b70 @ 0x97c05b70 (112 bytes) */
@@ -10455,15 +10460,17 @@ int _handleDigit_97c05b70(writeCursorPtr, value)
   int *writeCursorPtr;
   int value;
 {
+  int rr_;
   int leadingValue;
   
+  rr_ = (int)writeCursorPtr;
   leadingValue = value / 10;
   if (leadingValue != 0) {
-    ((int (*)())_handleDigit_97c05b70)(writeCursorPtr,leadingValue);
+    rr_ = (int)((int (*)())_handleDigit_97c05b70)(writeCursorPtr,leadingValue);
   }
   *(char *)*writeCursorPtr = (char)value + (char)leadingValue * -10 + '0';
   *writeCursorPtr = *writeCursorPtr + 1;
-  return;
+  return rr_;
 }
 
 /* _clearFuncInfoList @ 0x97c05be0 (68 bytes) */
@@ -10489,9 +10496,9 @@ int _clearFuncInfoList(funcInfos, count)
       *(undefined4 *)(record + 0x10) = 0;
       count = count + -1;
     } while (count != 0);
-    return;
+    return (int)funcInfos;
   }
-  return;
+  return (int)funcInfos;
 }
 
 /* _UpdateFunctionIndex @ 0x97c05c24 (60 bytes) */
@@ -10578,16 +10585,18 @@ int _RecordFunctionEdge(currentIndex, key, edgeValue, funcInfos, count)
 int _ClearJumpTable(jumpTable)
   int jumpTable;
 {
+  int rr_;
   if (*(int *)(jumpTable + 0xc) != 0) {
-    _free(*(undefined4 *)(jumpTable + 0x10));
-    _free(*(undefined4 *)(jumpTable + 0x14));
+    rr_ = (int)_free(*(undefined4 *)(jumpTable + 0x10));
+    rr_ = (int)_free(*(undefined4 *)(jumpTable + 0x14));
     *(undefined4 *)(jumpTable + 0xc) = 0;
     *(undefined4 *)(jumpTable + 0x10) = 0;
     *(undefined4 *)(jumpTable + 0x14) = 0;
   }
   *(undefined4 *)(jumpTable + 8) = 0;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)jumpTable;}
 
 /* _AddOpToJumpTable @ 0x97c05dc0 (396 bytes) */
 int _AddOpToJumpTable(inst, jumpTable)
@@ -10687,9 +10696,9 @@ int _UpdateFunctionTable(oldKey, newKey0, newKey1, funcInfos, count)
       recordIndex = recordIndex + 1;
       count = count + -1;
     } while (count != 0);
-    return;
+    return (int)oldKey;
   }
-  return;
+  return (int)oldKey;
 }
 
 /* _FindFunctionIndex @ 0x97c06014 (48 bytes) */
@@ -11671,27 +11680,28 @@ int _RemoveFromAvailableCopyTable(op, copyTable, stream)
   undefined4 copyTable;
   undefined4 stream;
 {
+  int rr_;
   uint destWord0;
   int elementCount;
   int element;
   int nextElement;
   
+  rr_ = (int)op;
   destWord0 = *(uint *)(op + 8);
   elementCount = 1;
   if ((destWord0 & 0x1000) != 0) {
     elementCount = (destWord0 >> 10 & 3) + 1;
-    ((int (*)())_CheckRemoveAvailableCopyTable)(destWord0,*(undefined4 *)(op + 0xc),0,1,copyTable,stream);
+    rr_ = (int)((int (*)())_CheckRemoveAvailableCopyTable)(destWord0,*(undefined4 *)(op + 0xc),0,1,copyTable,stream);
   }
   element = 0;
   if (elementCount != 0) {
     do {
       nextElement = element + 1;
-      ((int (*)())_CheckRemoveAvailableCopyTable)(*(undefined4 *)(op + 8),*(undefined4 *)(op + 0xc),element,0,copyTable,stream
-                );
+      rr_ = (int)((int (*)())_CheckRemoveAvailableCopyTable)(*(undefined4 *)(op + 8),*(undefined4 *)(op + 0xc),element,0,copyTable,stream );
       element = nextElement;
     } while (nextElement < elementCount);
   }
-  return;
+  return rr_;
 }
 
 /* _CopyPropagateOperation @ 0x97c0750c (80 bytes) */
@@ -11771,7 +11781,7 @@ int _EmbedSamplerParamIndices(stream)
   
   opChunk = **(int **)(stream + 0x20);
   if (opChunk == 0) {
-    return;
+    return (int)stream;
   }
   do {
     opcode = *(uint *)(opChunk + 0xc) >> 0x12 & 0xff;
@@ -11794,7 +11804,7 @@ int _EmbedSamplerParamIndices(stream)
 setOpChunk:
     opChunk = *(int *)(opChunk + 8);
     if (opChunk == 0) {
-      return;
+      return (int)stream;
     }
   } while( true );
 }
@@ -12075,10 +12085,13 @@ int _glpPPShaderLinearize(program, passFlags)
 int _glpFreePPShaderLinearize(program)
   int program;
 {
+  int rr_;
+  rr_ = (int)program;
   if (program == 0) {
-    return;
+    return rr_;
   }
   return _free(program);
+
 }
 
 /* _BitSetNew @ 0x97c07cd8 (104 bytes) */
@@ -12188,7 +12201,7 @@ int _BitSetSetRangeEqualsInternal(bitSet, firstBit, endBit, value)
   uint wordByteOffset;
   
   if (endBit <= firstBit) {
-    return;
+    return (int)bitSet;
   }
   bitsLeft = endBit - firstBit;
   do {
@@ -12205,7 +12218,7 @@ int _BitSetSetRangeEqualsInternal(bitSet, firstBit, endBit, value)
     firstBit = firstBit + 1;
     bitsLeft = bitsLeft + -1;
   } while (bitsLeft != 0);
-  return;
+  return (int)bitSet;
 }
 
 /* _BitSetExpandEquals @ 0x97c07f7c (60 bytes) */

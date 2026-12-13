@@ -2656,15 +2656,17 @@ int evsOperandUsesTempSlot(operand, usageRecord)
 }
 
 /* noop_70c50 @ 0x70c50 (4 bytes) */
-int noop_70c50()
+int noop_70c50(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* noop_70c60 @ 0x70c60 (4 bytes) */
-int noop_70c60()
+int noop_70c60(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* evsFindFreeOutputRegister @ 0x70c70 (84 bytes) */
@@ -5786,9 +5788,10 @@ int vpStateCacheInsert(ctx, shader)
 }
 
 /* noop_76c00 @ 0x76c00 (4 bytes) */
-int noop_76c00()
+int noop_76c00(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* vpStateCacheLookup @ 0x76c10 (72 bytes) */

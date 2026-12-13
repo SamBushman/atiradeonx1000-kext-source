@@ -876,11 +876,13 @@ int _uw_update_context(context, fs)
   int context;
   int fs;
 {
-  ((int (*)())_uw_update_context_1)(context,fs);
+  int rr_;
+  rr_ = (int)((int (*)())_uw_update_context_1)(context,fs);
   *(undefined4 *)(context + 0x1c0) =
        **(undefined4 **)(context + (uint)*(byte *)(fs + 0x39c) * 4);
-  return;
-}
+  return rr_;
+
+  rr_ = (int)context;}
 
 /* _uw_init_context_1 @ 0x97c1b79c (132 bytes) */
 int _uw_init_context_1(context, outerCfa, outerRa)
@@ -888,26 +890,29 @@ int _uw_init_context_1(context, outerCfa, outerRa)
   undefined4 outerCfa;
   undefined4 outerRa;
 {
+  int rr_;
   undefined4 entryReturnAddress;
   undefined1 fs [892];
   int fsCfaOffset;
   int fsCfaReg;
   undefined4 fsCfaHow;
   
-  _memset(context,0,0x1d8);
+  rr_ = (int)context;
+  rr_ = (int)_memset(context,0,0x1d8);
   entryReturnAddress = (undefined4)__builtin_return_address(0);
   *(undefined4 *)(context + 0x1c0) = entryReturnAddress;
-  fsCfaOffset = ((int (*)())_uw_frame_state_for)(context,fs);
+  rr_ = (int)((int (*)())_uw_frame_state_for)(context,fs);
+  fsCfaOffset = rr_;
   if (fsCfaOffset != 0) {
                     
-    _abort();
+    rr_ = (int)_abort();
   }
   *(undefined4 *)(context + 0x1bc) = outerCfa;
   fsCfaHow = 1;
   fsCfaReg = fsCfaOffset;
-  ((int (*)())_uw_update_context_1)(context,fs);
+  rr_ = (int)((int (*)())_uw_update_context_1)(context,fs);
   *(undefined4 *)(context + 0x1c0) = outerRa;
-  return;
+  return rr_;
 }
 
 /* _uw_install_context_1 @ 0x97c1b820 (652 bytes) */
@@ -1081,34 +1086,41 @@ int __Unwind_RaiseException_Phase2(exc, context)
 int __Unwind_RaiseException(exception_object)
   _Unwind_Exception *exception_object;
 {
+  int rr_;
   double this_context[0x1d8 / 8], cur_context[0x1d8 / 8];
   double fs[0x3d0 / 8];
   long offset;
   int code;
   __builtin_unwind_init();
-  ((int (*)())_uw_init_context_1)(this_context, __builtin_dwarf_cfa(), __builtin_return_address(0));
-  _memcpy(cur_context, this_context, 0x1d8);
+  rr_ = (int)((int (*)())_uw_init_context_1)(this_context, __builtin_dwarf_cfa(), __builtin_return_address(0));
+  rr_ = (int)_memcpy(cur_context, this_context, 0x1d8);
   while (1) {
     void *pers;
-    code = ((int (*)())_uw_frame_state_for)(cur_context, fs);
+    rr_ = (int)((int (*)())_uw_frame_state_for)(cur_context, fs);
+    code = rr_;
     if (code == 5) return 5;
     if (code != 0) return 3;
     pers = *(void **)((char *)fs + 0x390);
     if (pers != 0) {
-      code = ((int (*)(int, int, unsigned long long, void *, void *))pers)(1, 1, exception_object->exception_class, exception_object, cur_context);
+      rr_ = (int)((int (*)(int, int, unsigned long long, void *, void *))pers)(1, 1, exception_object->exception_class, exception_object, cur_context);
+      code = rr_;
       if (code == 6) break;
       if (code != 8) return 3;
     }
-    ((int (*)())_uw_update_context)(cur_context, fs);
+    rr_ = (int)((int (*)())_uw_update_context)(cur_context, fs);
   }
   exception_object->private_1 = 0;
   exception_object->private_2 = *(unsigned long *)((char *)cur_context + 0x1c0);
-  _memcpy(cur_context, this_context, 0x1d8);
-  code = ((int (*)())__Unwind_RaiseException_Phase2)(exception_object, cur_context);
+  rr_ = (int)_memcpy(cur_context, this_context, 0x1d8);
+  rr_ = (int)((int (*)())__Unwind_RaiseException_Phase2)(exception_object, cur_context);
+  code = rr_;
   if (code != 7) return code;
-  offset = ((int (*)())_uw_install_context_1)(this_context, cur_context);
+  rr_ = (int)((int (*)())_uw_install_context_1)(this_context, cur_context);
+  offset = rr_;
   __builtin_eh_return(offset, __builtin_frob_return_addr(*(void **)((char *)cur_context + 0x1c0)));
-}
+  return rr_;
+
+  rr_ = (int)exception_object;}
 
 /* __Unwind_ForcedUnwind_Phase2 @ 0x97c1bc88 (260 bytes) */
 int __Unwind_ForcedUnwind_Phase2(exc, context)
@@ -1164,20 +1176,25 @@ int __Unwind_ForcedUnwind(exception_object, stop, stop_parameter, unusedArg4, un
   undefined4 unusedArg6;
   undefined4 unusedArg7;
 {
+  int rr_;
   double this_context[0x1d8 / 8], cur_context[0x1d8 / 8];
   double fs[0x3d0 / 8];
   long offset;
   int code;
   __builtin_unwind_init();
-  ((int (*)())_uw_init_context_1)(this_context, __builtin_dwarf_cfa(), __builtin_return_address(0));
-  _memcpy(cur_context, this_context, 0x1d8);
+  rr_ = (int)((int (*)())_uw_init_context_1)(this_context, __builtin_dwarf_cfa(), __builtin_return_address(0));
+  rr_ = (int)_memcpy(cur_context, this_context, 0x1d8);
   exception_object->private_1 = (unsigned long)stop;
   exception_object->private_2 = (unsigned long)stop_parameter;
-  code = ((int (*)())__Unwind_ForcedUnwind_Phase2)(exception_object, cur_context);
+  rr_ = (int)((int (*)())__Unwind_ForcedUnwind_Phase2)(exception_object, cur_context);
+  code = rr_;
   if (code != 7) return code;
-  offset = ((int (*)())_uw_install_context_1)(this_context, cur_context);
+  rr_ = (int)((int (*)())_uw_install_context_1)(this_context, cur_context);
+  offset = rr_;
   __builtin_eh_return(offset, __builtin_frob_return_addr(*(void **)((char *)cur_context + 0x1c0)));
-}
+  return rr_;
+
+  rr_ = (int)exception_object;}
 
 /* __Unwind_Resume @ 0x97c1be20 (152 bytes) */
 int __Unwind_Resume(exception_object)
@@ -1224,7 +1241,7 @@ int __Unwind_SetGR(context, index, new_value)
   uint new_value;
 {
   **(uint **)(context + index * 4) = new_value;
-  return;
+  return (int)context;
 }
 
 /* __Unwind_GetIP @ 0x97c1beec (8 bytes) */
@@ -1240,11 +1257,12 @@ int __Unwind_SetIP(context, new_value)
   uint new_value;
 {
   *(uint *)(context + 0x1c0) = new_value;
-  return;
+  return (int)context;
 }
 
 /* _init_dwarf_reg_size_table @ 0x97c1befc (1192 bytes) */
-int _init_dwarf_reg_size_table()
+int _init_dwarf_reg_size_table(arg0)
+  int arg0;
 {
   _dwarf_reg_size_table = 4;
   dwarfRegSizeTableEntry1_a7b7ea7d = 4;
@@ -1356,7 +1374,7 @@ int _init_dwarf_reg_size_table()
   dwarfRegSizeTableEntry107_a7b7eae7 = 0x10;
   dwarfRegSizeTableEntry108_a7b7eae8 = 0x10;
   dwarfRegSizeTableEntry109_a7b7eae9 = 4;
-  return;
+  return arg0;
 }
 
 /* _size_of_encoded_value_97c1c3a4 @ 0x97c1c3a4 (120 bytes) */
@@ -1511,7 +1529,7 @@ int ___register_frame_info_bases(fde, ob, tb, db)
   void *db;
 {
   if (*(int *)fde == 0) {
-    return;
+    return (int)fde;
   }
   *(undefined4 *)ob = 0xffffffff;
   *(void **)((int)ob + 4) = tb;
@@ -1521,7 +1539,7 @@ int ___register_frame_info_bases(fde, ob, tb, db)
   *(undefined4 *)((int)ob + 0x14) = 0;
   *(void **)((int)ob + 0x18) = _unseen_objects;
   _unseen_objects = ob;
-  return;
+  return (int)fde;
 }
 
 /* ___register_frame_info @ 0x97c1c65c (12 bytes) */
@@ -1536,14 +1554,17 @@ int ___register_frame_info(fde, ob)
 int ___register_frame(fde)
   void *fde;
 {
+  int rr_;
   void *ob;
   
+  rr_ = (int)fde;
   if (*(int *)fde != 0) {
-    ob = (void *)_malloc(0x1c);
-    ((int (*)())___register_frame_info)(fde,ob);
-    return;
+    rr_ = (int)_malloc(0x1c);
+    ob = (void *)rr_;
+    rr_ = (int)((int (*)())___register_frame_info)(fde,ob);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* ___register_frame_info_table_bases @ 0x97c1c6c0 (68 bytes) */
@@ -1553,6 +1574,8 @@ int ___register_frame_info_table_bases(fde, ob, tb, db)
   void *tb;
   void *db;
 {
+  int rr_;
+  rr_ = (int)fde;
   *(undefined4 *)ob = 0xffffffff;
   *(void **)((int)ob + 4) = tb;
   *(void **)((int)ob + 8) = db;
@@ -1560,7 +1583,8 @@ int ___register_frame_info_table_bases(fde, ob, tb, db)
   *(undefined4 *)((int)ob + 0x10) = 0x5fe00000;
   *(void **)((int)ob + 0x18) = _unseen_objects;
   _unseen_objects = ob;
-  return;
+  return rr_;
+
 }
 
 /* ___register_frame_table @ 0x97c1c710 (68 bytes) */
@@ -1571,8 +1595,7 @@ int ___register_frame_table(fde, unusedArg)
   void *ob;
   
   ob = (void *)_malloc(0x1c);
-  ((int (*)())___register_frame_info_table_bases)(fde,ob,(void *)0x0,(void *)0x0);
-  return;
+  return (int)((int (*)())___register_frame_info_table_bases)(fde,ob,(void *)0x0,(void *)0x0);
 }
 
 /* ___deregister_frame_info_bases @ 0x97c1c748 (240 bytes) */
@@ -1775,6 +1798,7 @@ int _frame_heapsort(ob, fdeCompare, erratic)
   code *fdeCompare;
   int erratic;
 {
+  int rr_;
   undefined4 tmp;
   undefined4 tmp2;
   int compareResult;
@@ -1789,6 +1813,7 @@ int _frame_heapsort(ob, fdeCompare, erratic)
   int byteOffsetOfI2;
   uint heapBuildIndex;
   
+  rr_ = (int)ob;
   n = *(uint *)(erratic + 4);
   a = (undefined4 *)(erratic + 8);
   heapBuildIndex = n;
@@ -1797,7 +1822,7 @@ joined_r0x97c1cb68:
     do {
       do {
         if (n < 2) {
-          return;
+          return rr_;
         }
         n = n - 1;
         tmp = *a;
@@ -1810,14 +1835,15 @@ joined_r0x97c1cb68:
         i = leftChildIndexMinus1 + 2;
         if (i < n) {
           byteOffsetOfI2 = heapBuildIndex * 8;
-          compareResult = (*fdeCompare)(ob,a[heapBuildIndex * 2 + 2],a[heapBuildIndex * 2 + 1],r6Fwd,r7Fwd,r8Fwd
-                             ,tmp);
+          rr_ = (int)(*fdeCompare)(ob,a[heapBuildIndex * 2 + 2],a[heapBuildIndex * 2 + 1],r6Fwd,r7Fwd,r8Fwd ,tmp);
+          compareResult = rr_;
           if (compareResult < 1) {
             compareResult = heapBuildIndex << 2;
             goto setCompareResult2;
           }
           compareResult = heapBuildIndex * 4;
-          compareResult2 = (*fdeCompare)(ob,a[heapBuildIndex * 2 + 2],a[heapBuildIndex]);
+          rr_ = (int)(*fdeCompare)(ob,a[heapBuildIndex * 2 + 2],a[heapBuildIndex]);
+          compareResult2 = rr_;
           if (compareResult2 < 1) goto setCompareResult2;
           tmp2 = a[heapBuildIndex];
           a[heapBuildIndex] = a[heapBuildIndex * 2 + 2];
@@ -1827,8 +1853,8 @@ joined_r0x97c1cb68:
           compareResult = heapBuildIndex << 2;
           byteOffsetOfI2 = heapBuildIndex << 3;
 setCompareResult2:
-          compareResult2 = (*fdeCompare)(ob,*(undefined4 *)((int)a + byteOffsetOfI2 + 4),
-                             *(undefined4 *)(compareResult + (int)a));
+          rr_ = (int)(*fdeCompare)(ob,*(undefined4 *)((int)a + byteOffsetOfI2 + 4), *(undefined4 *)(compareResult + (int)a));
+          compareResult2 = rr_;
           if (compareResult2 < 1) break;
           tmp2 = *(undefined4 *)(compareResult + (int)a);
           i = leftChildIndexMinus1 + 1;
@@ -1848,13 +1874,15 @@ joined_r0x97c1cb84:
     if (n <= leftChildIndexMinus1 + 1U) goto joined_r0x97c1cb68;
     if (leftChildIndexMinus1 + 2U < n) {
       byteOffsetOfI2 = i * 8;
-      compareResult = (*fdeCompare)(ob,a[i * 2 + 2],a[i * 2 + 1]);
+      rr_ = (int)(*fdeCompare)(ob,a[i * 2 + 2],a[i * 2 + 1]);
+      compareResult = rr_;
       if (compareResult < 1) {
         compareResult = i << 2;
       }
       else {
         compareResult = i * 4;
-        compareResult2 = (*fdeCompare)(ob,a[i * 2 + 2],a[i]);
+        rr_ = (int)(*fdeCompare)(ob,a[i * 2 + 2],a[i]);
+        compareResult2 = rr_;
         if (0 < compareResult2) {
           tmp = a[i];
           a[i] = a[i * 2 + 2];
@@ -1868,14 +1896,15 @@ joined_r0x97c1cb84:
       compareResult = i << 2;
       byteOffsetOfI2 = i << 3;
     }
-    compareResult2 = (*fdeCompare)(ob,*(undefined4 *)((int)a + byteOffsetOfI2 + 4),
-                       *(undefined4 *)(compareResult + (int)a));
+    rr_ = (int)(*fdeCompare)(ob,*(undefined4 *)((int)a + byteOffsetOfI2 + 4), *(undefined4 *)(compareResult + (int)a));
+    compareResult2 = rr_;
     if (compareResult2 < 1) goto joined_r0x97c1cb68;
     tmp = *(undefined4 *)(compareResult + (int)a);
     i = leftChildIndexMinus1 + 1;
     *(undefined4 *)(compareResult + (int)a) = *(undefined4 *)((int)a + byteOffsetOfI2 + 4);
     *(undefined4 *)((int)a + byteOffsetOfI2 + 4) = tmp;
   } while( true );
+  return rr_;
 }
 
 /* _classify_object_over_fdes @ 0x97c1cd78 (308 bytes) */
@@ -2239,28 +2268,31 @@ storeBases:
 int _live_image_destructor(image)
   int image;
 {
+  int rr_;
   undefined4 *objectState;
   
+  rr_ = (int)image;
   if (*(int *)(image + 0x1c) != 0) {
-    objectState = (undefined4 *)__keymgr_get_and_lock_processwide_ptr(0x12e);
+    rr_ = (int)__keymgr_get_and_lock_processwide_ptr(0x12e);
+    objectState = (undefined4 *)rr_;
     if (objectState != (undefined4 *)0x0) {
       _seen_objects = *objectState;
       _unseen_objects = objectState[1];
-      ((int (*)())___deregister_frame_info_bases)(*(void **)(image + 0x18));
+      rr_ = (int)((int (*)())___deregister_frame_info_bases)(*(void **)(image + 0x18));
       *objectState = _seen_objects;
       objectState[1] = _unseen_objects;
     }
-    __keymgr_set_and_unlock_processwide_ptr(0x12e,objectState);
-    _free(*(undefined4 *)(image + 0x1c));
+    rr_ = (int)__keymgr_set_and_unlock_processwide_ptr(0x12e,objectState);
+    rr_ = (int)_free(*(undefined4 *)(image + 0x1c));
     *(undefined4 *)(image + 0x1c) = 0;
     if ((*(uint *)(image + 0x14) & 2) != 0) {
-      _free(*(undefined4 *)(image + 0x18));
+      rr_ = (int)_free(*(undefined4 *)(image + 0x18));
     }
     *(undefined4 *)(image + 0x18) = 0;
   }
   *(undefined4 *)(image + 0xc) = 0;
   *(undefined4 *)(image + 0x14) = 0;
-  return;
+  return rr_;
 }
 
 /* __Unwind_Find_FDE @ 0x97c1d5f0 (224 bytes) */
@@ -2537,6 +2569,7 @@ int _fde_split(ob, fdeCompare, linear, erratic)
   int linear;
   int erratic;
 {
+  int rr_;
   int markerValue;
   int erraticCount;
   int *src;
@@ -2551,6 +2584,7 @@ int _fde_split(ob, fdeCompare, linear, erratic)
   undefined4 *markerElement;
   int linearCount;
   
+  rr_ = (int)ob;
   loopIndex = 0;
   n = *(uint *)(linear + 4);
   if (n != 0) {
@@ -2559,7 +2593,7 @@ int _fde_split(ob, fdeCompare, linear, erratic)
     chain = &_marker_0;
     linearCount = linear;
     do {
-      while ((chain != &_marker_0 && (erraticCount = (*fdeCompare)(ob,*linearElement,*chain), erraticCount < 0)))
+      while ((chain != &_marker_0 && (erraticCount = (rr_ = (int)(*fdeCompare)(ob,*linearElement,*chain)), erraticCount < 0)))
       {
         prevLink = *(undefined4 **)((int)chain + (erratic - linear));
         *(undefined4 *)((int)chain + (erratic - linear)) = 0;
@@ -2599,21 +2633,24 @@ int _fde_split(ob, fdeCompare, linear, erratic)
   }
   *(int *)(linear + 4) = linearCount;
   *(int *)(erratic + 4) = erraticCount;
-  return;
+  return rr_;
 }
 
 /* save_world @ 0x97c1dd00 (252 bytes) */
-int save_world()
+int save_world(arg0)
+  int arg0;
 {
+  int rr_;
   int r11In;
   int globalWord;
   
+  rr_ = arg0;
   globalWord = *(int *)PTR___cpu_has_altivec_a7b7c100;
   *(unsigned char **)(&STACKARG(0x0) + r11In) = ((unsigned int)__builtin_frame_address(0));
   if (globalWord == 0) {
-    return;
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* eh_rest_world_r10 @ 0x97c1de10 (264 bytes) */
@@ -2627,15 +2664,14 @@ int eh_rest_world_r10(r3In, r4In, r5In, r6In, r7In, r8In, r9In, r10In)
   undefined4 r9In;
   undefined4 r10In;
 {
+  int rr_;
   
+  rr_ = (int)r3In;
                     
                     
-  (**(code **)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + 8))
-            (*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1b0),*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1ac)
-             ,*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1a8),
-             *(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1a4),r10In,*(code **)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + 8),
-             r9In,r10In);
-  return;
+  rr_ = (int)(**(code **)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + 8))
+            (*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1b0),*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1ac) ,*(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1a8), *(undefined4 *)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + -0x1a4),r10In,*(code **)((*(int *)(*(unsigned int *)__builtin_frame_address(0) + 0x0)) + 8), r9In,r10In);
+  return rr_;
 }
 
 /* __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_ @ 0x97c30ae0 (4 bytes) */
@@ -2653,23 +2689,27 @@ int __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_(this, str, alloc)
   char *str;
   unsigned char * alloc;
 {
+  int rr_;
   char *newData;
   undefined4 poolAlloc;
   size_t length;
   char *endPtr;
   
+  rr_ = (int)this;
   if (str == (char *)0x0) {
     endPtr = (char *)0xffffffff;
   }
   else {
-    length = _strlen(str);
+    rr_ = (int)_strlen(str);
+    length = rr_;
     endPtr = str + length;
   }
-  newData = ((int (*)())__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag)(str,endPtr,alloc,0);
+  rr_ = (int)((int (*)())__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag)(str,endPtr,alloc,0);
+  newData = rr_;
   poolAlloc = *(undefined4 *)alloc;
   *(char **)((int)this + 4) = newData;
   *(undefined4 *)this = poolAlloc;
-  return;
+  return rr_;
 }
 
 /* __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_ @ 0x97c30b48 (4 bytes) */
@@ -2803,7 +2843,7 @@ int __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_(this, 
   unsigned char * this;
   undefined4 pool_allocator;
 {
-  return;
+  return (int)this;
 }
 
 /* __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag @ 0x97c30d70 (196 bytes) */

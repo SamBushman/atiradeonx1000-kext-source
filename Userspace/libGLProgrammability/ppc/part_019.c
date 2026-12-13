@@ -618,6 +618,7 @@ int _ClearDestedOpRegisters(stream, hashSet, operationChunk, removeEntry)
   int operationChunk;
   int removeEntry;
 {
+  int rr_;
   int knownRegister;
   uint destWord;
   int registerNumber;
@@ -626,31 +627,31 @@ int _ClearDestedOpRegisters(stream, hashSet, operationChunk, removeEntry)
   int firstIndex;
   int lastIndex [5];
   
+  rr_ = (int)stream;
   if ((*(uint *)(operationChunk + 0x14) & 0x1e000) != 0) {
     destWord = *(uint *)(operationChunk + 0x14);
-    _GetRegisterIndicies
-              (stream,&firstIndex,lastIndex,destWord >> 0x11 & 7,*(uint *)(operationChunk + 0x18) & 0xffff,
-               *(uint *)(operationChunk + 0x18) >> 0x1f,destWord >> 0xc & 1,destWord >> 10 & 3);
+    rr_ = (int)_GetRegisterIndicies (stream,&firstIndex,lastIndex,destWord >> 0x11 & 7,*(uint *)(operationChunk + 0x18) & 0xffff, *(uint *)(operationChunk + 0x18) >> 0x1f,destWord >> 0xc & 1,destWord >> 10 & 3);
     if (firstIndex <= lastIndex[0]) {
       registerNumber = firstIndex;
       do {
         lookupKeyBank = *(uint *)(operationChunk + 0x14) >> 0x11 & 7;
         lookupKeyRegister = registerNumber;
-        knownRegister = _HashSetGet(hashSet,&lookupKeyRegister);
+        rr_ = (int)_HashSetGet(hashSet,&lookupKeyRegister);
+        knownRegister = rr_;
         if (knownRegister != 0) {
           if (removeEntry == 0) {
             *(undefined4 *)(knownRegister + 0x14) = 0;
           }
           else {
-            _HashSetRemove(hashSet,knownRegister);
-            _free(knownRegister);
+            rr_ = (int)_HashSetRemove(hashSet,knownRegister);
+            rr_ = (int)_free(knownRegister);
           }
         }
         registerNumber = registerNumber + 1;
       } while (registerNumber <= lastIndex[0]);
     }
   }
-  return;
+  return rr_;
 }
 
 /* _ClearDestedRegisters @ 0x97c0c81c (92 bytes) */
@@ -660,27 +661,33 @@ int _ClearDestedRegisters(stream, hashSet, firstOperation, endOperation)
   int firstOperation;
   int endOperation;
 {
+  int rr_;
   for (; firstOperation != endOperation; firstOperation = *(int *)(firstOperation + 8)) {
-    ((int (*)())_ClearDestedOpRegisters)(stream,hashSet,firstOperation,1);
+    rr_ = (int)((int (*)())_ClearDestedOpRegisters)(stream,hashSet,firstOperation,1);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)stream;}
 
 /* _ClearRegisterState @ 0x97c0c878 (100 bytes) */
 int _ClearRegisterState(hashSet)
   undefined4 hashSet;
 {
+  int rr_;
   int knownRegister;
   undefined1 setIterator [20];
   
-  _HashSetIteratorSetup(hashSet,setIterator);
-  knownRegister = _HashSetIteratorNext(setIterator);
+  rr_ = (int)hashSet;
+  rr_ = (int)_HashSetIteratorSetup(hashSet,setIterator);
+  rr_ = (int)_HashSetIteratorNext(setIterator);
+  knownRegister = rr_;
   while (knownRegister != 0) {
-    _HashSetRemove(hashSet,knownRegister);
-    _free(knownRegister);
-    knownRegister = _HashSetIteratorNext(setIterator);
+    rr_ = (int)_HashSetRemove(hashSet,knownRegister);
+    rr_ = (int)_free(knownRegister);
+    rr_ = (int)_HashSetIteratorNext(setIterator);
+    knownRegister = rr_;
   }
-  return;
+  return rr_;
 }
 
 /* _EmulateOp @ 0x97c0c8dc (8892 bytes) */
@@ -2064,6 +2071,7 @@ int _GetOpRegs(stream, operationChunk, sourceInfos, destInfo)
   uint *sourceInfos;
   uint *destInfo;
 {
+  int rr_;
   int nextPadIndex;
   ushort *registerNumberPtr;
   int validArgs;
@@ -2072,8 +2080,10 @@ int _GetOpRegs(stream, operationChunk, sourceInfos, destInfo)
   int paddedCount;
   uint *sourceInfo;
   
+  rr_ = (int)stream;
   operandCursor = operationChunk + 0xc;
-  validArgs = _GetValidArgs(operationChunk);
+  rr_ = (int)_GetValidArgs(operationChunk);
+  validArgs = rr_;
   paddedCount = 0;
   sourcesLeft = validArgs;
   sourceInfo = sourceInfos;
@@ -2083,7 +2093,7 @@ int _GetOpRegs(stream, operationChunk, sourceInfos, destInfo)
       registerNumberPtr = (ushort *)(operandCursor + 0x16);
       operandCursor = operandCursor + 8;
       *sourceInfo = (uint)*registerNumberPtr;
-      ((int (*)())_GetRegisterTypeInfo)(stream,sourceInfo);
+      rr_ = (int)((int (*)())_GetRegisterTypeInfo)(stream,sourceInfo);
       sourcesLeft = sourcesLeft + -1;
       sourceInfo = sourceInfo + 10;
     } while (sourcesLeft != 0);
@@ -2098,12 +2108,12 @@ int _GetOpRegs(stream, operationChunk, sourceInfos, destInfo)
 checkOperationChunk:
   if ((*(uint *)(operationChunk + 0x14) & 0x1e000) == 0) {
     destInfo[1] = 500;
-    return;
+    return rr_;
   }
   destInfo[1] = *(uint *)(operationChunk + 0x14) >> 0x11 & 7;
   *destInfo = (uint)*(ushort *)(operationChunk + 0x1a);
-  ((int (*)())_GetRegisterTypeInfo)(stream,destInfo);
-  return;
+  rr_ = (int)((int (*)())_GetRegisterTypeInfo)(stream,destInfo);
+  return rr_;
 }
 
 #define stepInfoType_IDX 3
@@ -3385,7 +3395,7 @@ int _PPParserInherit(parser, sourceParser)
   *(undefined4 *)(parser + 0x20) = inheritedWord20;
   *(undefined4 *)(parser + 0x24) = inheritedWord24;
   *(undefined4 *)(parser + 0x28) = inheritedWord28;
-  return;
+  return (int)parser;
 }
 
 /* _PPParserDeclareNVAddressRegisters @ 0x97c10c44 (92 bytes) */
@@ -4251,11 +4261,13 @@ int _PPParserBuildErrorString(parser, errorCode, macroName)
   undefined4 errorCode;
   int macroName;
 {
+  int rr_;
   char *message;
   int lineNumber;
   undefined1 characterState [16];
   undefined1 hintToken [264];
   
+  rr_ = (int)parser;
   switch(errorCode) {
   default:
     message = "";
@@ -4432,20 +4444,18 @@ int _PPParserBuildErrorString(parser, errorCode, macroName)
   case 0x3d:
     message = "vertex attribute limit exceeded";
   }
-  _PPParserReturnPart(parser);
-  _PPParserGetPart(parser,hintToken,0);
-  _PPParserReturnCharacter(parser,characterState);
+  rr_ = (int)_PPParserReturnPart(parser);
+  rr_ = (int)_PPParserGetPart(parser,hintToken,0);
+  rr_ = (int)_PPParserReturnCharacter(parser,characterState);
   lineNumber = *(int *)(parser + 0x10) + 1;
-  _PPParserGetCharacter(parser,characterState);
+  rr_ = (int)_PPParserGetCharacter(parser,characterState);
   if (macroName == 0) {
-    _sprintf((char *)(parser + 0x3c),"Error on line %u: %s (hint: \'%s\')",lineNumber,message,hintToken
-            );
+    rr_ = (int)_sprintf((char *)(parser + 0x3c),"Error on line %u: %s (hint: \'%s\')",lineNumber,message,hintToken );
   }
   else {
-    _sprintf((char *)(parser + 0x3c),"Error in macro %s on line %u: %s (hint: \'%s\')",macroName,
-             lineNumber,message,hintToken);
+    rr_ = (int)_sprintf((char *)(parser + 0x3c),"Error in macro %s on line %u: %s (hint: \'%s\')",macroName, lineNumber,message,hintToken);
   }
-  return;
+  return rr_;
 }
 
 /* _pow_10 @ 0x97c12464 (156 bytes) */
@@ -5081,8 +5091,11 @@ int __ZNKSs9_M_ibeginEv(this, stringObject)
   undefined4 *this;
   undefined4 *stringObject;
 {
+  int rr_;
+  rr_ = (int)this;
   *this = *stringObject;
-  return;
+  return rr_;
+
 }
 
 /* __ZNKSs4sizeEv @ 0x97c13284 (12 bytes) */
@@ -5097,8 +5110,11 @@ int __ZNKSs7_M_iendEv(this, stringObject)
   int *this;
   int *stringObject;
 {
+  int rr_;
+  rr_ = (int)this;
   *this = *stringObject + *(int *)(*stringObject + -0xc);
-  return;
+  return rr_;
+
 }
 
 /* __ZNKSs4_Rep12_M_is_leakedEv @ 0x97c132a4 (12 bytes) */

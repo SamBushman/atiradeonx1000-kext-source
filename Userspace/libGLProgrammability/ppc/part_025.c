@@ -477,12 +477,14 @@ int __ZNSt9exceptionD4Ev(this, deleteFlags)
   void *this;
   uint deleteFlags;
 {
+  int rr_;
   *(int *)this = exceptionVtablePtr_a7b7c034 + 8;
   if ((deleteFlags & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt13bad_exceptionD2Ev @ 0x97c18fd0 (8 bytes) */
 int __ZNSt13bad_exceptionD2Ev(this)
@@ -510,13 +512,15 @@ int __ZNSt13bad_exceptionD4Ev(this, deleteFlags)
   void *this;
   uint deleteFlags;
 {
+  int rr_;
   *(int *)this = badExceptionVtablePtr_a7b7c030 + 8;
-  ((int (*)())__ZNSt9exceptionD2Ev)(this);
+  rr_ = (int)((int (*)())__ZNSt9exceptionD2Ev)(this);
   if ((deleteFlags & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNKSt9exception4whatEv @ 0x97c19040 (16 bytes) */
 int __ZNKSt9exception4whatEv(this)
@@ -566,13 +570,15 @@ int __ZNSt9bad_allocD4Ev(this, deleteFlags)
   void *this;
   uint deleteFlags;
 {
+  int rr_;
   *(int *)this = badAllocVtablePtr_a7b7c03c + 8;
-  ((int (*)())__ZNSt9exceptionD2Ev)(this);
+  rr_ = (int)((int (*)())__ZNSt9exceptionD2Ev)(this);
   if ((deleteFlags & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* ___cxa_allocate_exception_97c1913c @ 0x97c1913c (220 bytes) */
 int ___cxa_allocate_exception_97c1913c(thrownSize)
@@ -614,14 +620,16 @@ int ___cxa_allocate_exception_97c1913c(thrownSize)
 int ___cxa_free_exception(thrownObject)
   undefined4 *thrownObject;
 {
+  int rr_;
   uint emergencySlot;
   
+  rr_ = (int)thrownObject;
   if (((undefined4 *)0xa7b7e86f < thrownObject) && (thrownObject < &_emergency_used)) {
-    _pthread_mutex_lock(&_emergency_mutex);
+    rr_ = (int)_pthread_mutex_lock(&_emergency_mutex);
     emergencySlot = (uint)(thrownObject + 0x161205e4) >> 8 & 0x1f;
     _emergency_used = _emergency_used & (-2 << emergencySlot | 0xfffffffeU >> 0x20 - emergencySlot);
-    _pthread_mutex_unlock(&_emergency_mutex);
-    return;
+    rr_ = (int)_pthread_mutex_unlock(&_emergency_mutex);
+    return rr_;
   }
   return _free(thrownObject + -0x14);
 }
@@ -1389,10 +1397,11 @@ int __ZSt18uncaught_exceptionv()
 }
 
 /* __Z21get_globals_init_oncev @ 0x97c1a0a8 (32 bytes) */
-int __Z21get_globals_init_oncev()
+int __Z21get_globals_init_oncev(arg0)
+  int arg0;
 {
   _use_thread_key = 1;
-  return;
+  return arg0;
 }
 
 /* ___cxa_get_globals_fast @ 0x97c1a0c8 (52 bytes) */
@@ -1484,9 +1493,10 @@ int _savef28()
 }
 
 /* _restf20 @ 0x97c1a28c (60 bytes) */
-int _restf20()
+int _restf20(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _size_of_encoded_value_97c1a2c8 @ 0x97c1a2c8 (120 bytes) */

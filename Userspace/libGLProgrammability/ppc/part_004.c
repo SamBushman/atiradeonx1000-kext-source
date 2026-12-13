@@ -3741,6 +3741,7 @@ int TIntermediate__outputTree(this, intermNode)
   unsigned char * this;
   unsigned char * intermNode;
 {
+  int rr_;
   undefined4 visitSymbolFn;
   undefined4 visitConstantUnionFn;
   undefined4 visitBinaryFn;
@@ -3755,6 +3756,7 @@ int TIntermediate__outputTree(this, intermNode)
   undefined4 rightToLeft;
   int infoSink;
   
+  rr_ = (int)this;
   if (intermNode != (unsigned char *)0x0) {
     infoSink = *(int *)this;
     visitAggregateFn = ptrTo_OutputAggregate_a7b7b9dc;
@@ -3769,13 +3771,12 @@ int TIntermediate__outputTree(this, intermNode)
     depth = 0;
     preVisit = 1;
     postVisit = 0;
-    __ZN13TInfoSinkBase6appendEPKc
-              ((void *)(infoSink + 8),"\nIntermediate Parse Tree\n========================\n");
+    rr_ = (int)__ZN13TInfoSinkBase6appendEPKc ((void *)(infoSink + 8),"\nIntermediate Parse Tree\n========================\n");
     postVisit = 1;
     preVisit = 1;
-    (**(code **)(*(int *)intermNode + 8))(intermNode,&visitSymbolFn);
+    rr_ = (int)(**(code **)(*(int *)intermNode + 8))(intermNode,&visitSymbolFn);
   }
-  return;
+  return rr_;
 }
 
 /* TIntermSymbol__traverse @ 0x97b97d40 (20 bytes) */
@@ -3784,12 +3785,12 @@ int TIntermSymbol__traverse(this, intermTraverser)
   unsigned char * intermTraverser;
 {
   if (*(code **)intermTraverser == (code *)0x0) {
-    return;
+    return (int)this;
   }
                     
                     
   (**(code **)intermTraverser)(this,intermTraverser);
-  return;
+  return (int)this;
 }
 
 /* TIntermConstantUnion__traverse @ 0x97b97d54 (20 bytes) */
@@ -3854,21 +3855,22 @@ int TIntermUnary__traverse(this, intermTraverser)
   unsigned char * this;
   unsigned char * intermTraverser;
 {
+  int rr_;
   int visit;
   
-  if (((*(int *)(intermTraverser + 0x24) == 0) || (*(code **)(intermTraverser + 0xc) == (code *)0x0)) ||
-     (visit = (**(code **)(intermTraverser + 0xc))(1,this,intermTraverser), visit != 0)) {
+  rr_ = (int)this;
+  if (((*(int *)(intermTraverser + 0x24) == 0) || (*(code **)(intermTraverser + 0xc) == (code *)0x0)) || (visit = (rr_ = (int)(**(code **)(intermTraverser + 0xc))(1,this,intermTraverser)), visit != 0)) {
     *(int *)(intermTraverser + 0x20) = *(int *)(intermTraverser + 0x20) + 1;
-    (**(code **)(**(int **)(this + 0x34) + 8))(*(int **)(this + 0x34),intermTraverser);
+    rr_ = (int)(**(code **)(**(int **)(this + 0x34) + 8))(*(int **)(this + 0x34),intermTraverser);
     *(int *)(intermTraverser + 0x20) = *(int *)(intermTraverser + 0x20) + -1;
     if ((*(int *)(intermTraverser + 0x28) != 0) && (*(code **)(intermTraverser + 0xc) != (code *)0x0)) {
                     
                     
-      (**(code **)(intermTraverser + 0xc))(0,this,intermTraverser);
-      return;
+      rr_ = (int)(**(code **)(intermTraverser + 0xc))(0,this,intermTraverser);
+      return rr_;
     }
   }
-  return;
+  return rr_;
 }
 
 /* TIntermAggregate__traverse @ 0x97b97f9c (292 bytes) */
@@ -5440,7 +5442,7 @@ int TParseContext__recover(this)
   unsigned char * this;
 {
   *(undefined4 *)(this + 0x14) = 1;
-  return;
+  return (int)this;
 }
 
 /* TParseContext__error @ 0x97b9a7c4 (104 bytes) */
@@ -5502,6 +5504,7 @@ int TParseContext__error(this, sourceLoc, reason, str, extraInfoFormat, varArg1,
 int TParseContext__error__tail(infoSink)
   void *infoSink;
 {
+  int rr_;
   bool columnIsZero;
   int *refCountPtr;
   int oldRefCount;
@@ -5513,35 +5516,37 @@ int TParseContext__error__tail(infoSink)
   int picBase;
   byte cr0Flags;
   
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,(char *)(picBase + 0x8dfd0));
+  rr_ = (int)infoSink;
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,(char *)(picBase + 0x8dfd0));
   infoSink2 = *(void **)(parseContext + 8);
   columnIsZero = (sourceLoc & 0xffff) == 0;
   cr0Flags = columnIsZero << 1;
   if (columnIsZero) {
-    _sprintf(&STACKARG(0x1e0),(char *)(picBase + 0x8e018),(int)sourceLoc >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(picBase + 0x8e018),(int)sourceLoc >> 0x10);
   }
   else {
-    _sprintf(&STACKARG(0x1e0),(char *)(picBase + 0x8e010),(int)sourceLoc >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(picBase + 0x8e010),(int)sourceLoc >> 0x10);
   }
-  __ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
+  rr_ = (int)__ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
   (*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0))[*(int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc)] = **(char **)(picBase + 0xffe18e4);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
   refCountPtr = (int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -4);
-  oldRefCount = atomicAddWord(refCountPtr,-1);
+  rr_ = (int)atomicAddWord(refCountPtr,-1);
+  oldRefCount = rr_;
   if (oldRefCount < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
   }
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e020));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e020));
   infoSink2 = *(void **)(parseContext + 8);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9e0));
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,token);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9e4));
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,reason);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9ec));
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,&STACKARG(0x40));
-  __ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8c464));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9e0));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,token);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9e4));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,reason);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8e9ec));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,&STACKARG(0x40));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink2,(char *)(picBase + 0x8c464));
   *(int *)(parseContext + 0x18) = *(int *)(parseContext + 0x18) + 1;
-  return;
+  return rr_;
 }
 
 /* TParseContext__assignError @ 0x97b9a9b4 (96 bytes) */

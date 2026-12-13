@@ -1284,15 +1284,17 @@ int R300VMachineAssembler__copyControlFlowToOutput(this)
 }
 
 /* R300VMachineAssembler__vslot_noOp_19a508 @ 0x19a508 (4 bytes) */
-int R300VMachineAssembler__vslot_noOp_19a508()
+int R300VMachineAssembler__vslot_noOp_19a508(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300VMachineAssembler__vslot_noOp_19a50c @ 0x19a50c (4 bytes) */
-int R300VMachineAssembler__vslot_noOp_19a50c()
+int R300VMachineAssembler__vslot_noOp_19a50c(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300VMachineAssembler__clearCurrentInstruction @ 0x19a510 (40 bytes) */
@@ -1463,9 +1465,10 @@ int R300VMachineAssembler__vslot15_assembleUnlessConstantMove(this, inst, extra1
 }
 
 /* R300VMachineAssembler__vslot16_noOp @ 0x19a8a8 (4 bytes) */
-int R300VMachineAssembler__vslot16_noOp()
+int R300VMachineAssembler__vslot16_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300VMachineAssembler__vslot18_callSlot14 @ 0x19a8ac (16 bytes) */
@@ -1650,9 +1653,10 @@ int R300VMachineAssembler__vslot38_appendCallEntry(this, entryField0, entryField
 }
 
 /* R300VMachineAssembler__vslot42_noOp @ 0x19aca4 (4 bytes) */
-int R300VMachineAssembler__vslot42_noOp()
+int R300VMachineAssembler__vslot42_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300VMachineAssembler__init @ 0x19acb0 (328 bytes) */
@@ -3251,9 +3255,10 @@ int R300VMachineAssembler__getOrAllocateScratchRegister(this, registerAllocator)
 }
 
 /* R520VMachineAssembler__vslot33_noOp @ 0x19d474 (4 bytes) */
-int R520VMachineAssembler__vslot33_noOp()
+int R520VMachineAssembler__vslot33_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520VMachineAssembler__vslot12_visitNode @ 0x19d478 (140 bytes) */

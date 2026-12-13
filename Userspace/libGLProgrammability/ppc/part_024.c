@@ -13,10 +13,12 @@ int __ZNSt16invalid_argumentC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  __ZNSt11logic_errorC2ERKSs(this,text);
+  int rr_;
+  rr_ = (int)__ZNSt11logic_errorC2ERKSs(this,text);
   *(undefined ***)this = &PTR___ZNSt16invalid_argumentD1Ev_a7b7dec0;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt12length_errorC2ERKSs @ 0x97c17d34 (4 bytes) */
 int __ZNSt12length_errorC2ERKSs(this, text)
@@ -39,10 +41,12 @@ int __ZNSt12length_errorC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  __ZNSt11logic_errorC2ERKSs(this,text);
+  int rr_;
+  rr_ = (int)__ZNSt11logic_errorC2ERKSs(this,text);
   *(undefined ***)this = &PTR___ZNSt12length_errorD1Ev_a7b7dea8;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt12out_of_rangeC2ERKSs @ 0x97c17d80 (4 bytes) */
 int __ZNSt12out_of_rangeC2ERKSs(this, text)
@@ -65,10 +69,12 @@ int __ZNSt12out_of_rangeC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  __ZNSt11logic_errorC2ERKSs(this,text);
+  int rr_;
+  rr_ = (int)__ZNSt11logic_errorC2ERKSs(this,text);
   *(undefined ***)this = &PTR___ZNSt12out_of_rangeD1Ev_a7b7de90;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt13runtime_errorC2ERKSs @ 0x97c17dcc (4 bytes) */
 int __ZNSt13runtime_errorC2ERKSs(this, text)
@@ -122,23 +128,26 @@ int __ZNSt13runtime_errorD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   int *refCountPtr;
   int oldRefCount;
   int stringData;
   undefined1 allocScratch [20];
   
+  rr_ = (int)this;
   stringData = *(int *)((int)this + 4);
   *(int *)this = runtimeErrorVtablePtr_a7b7c010 + 8;
   refCountPtr = (int *)(stringData + -4);
-  oldRefCount = atomicAddWord(refCountPtr,-1);
+  rr_ = (int)atomicAddWord(refCountPtr,-1);
+  oldRefCount = rr_;
   if (oldRefCount < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(stringData + -0xc),allocScratch);
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(stringData + -0xc),allocScratch);
   }
-  __ZNSt9exceptionD2Ev(this);
+  rr_ = (int)__ZNSt9exceptionD2Ev(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
+  return rr_;
 }
 
 /* __ZNKSt13runtime_error4whatEv @ 0x97c17ed4 (48 bytes) */
@@ -171,10 +180,12 @@ int __ZNSt11range_errorC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  ((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
+  int rr_;
+  rr_ = (int)((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
   *(undefined ***)this = &PTR___ZNSt11range_errorD1Ev_a7b7de78;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt14overflow_errorC2ERKSs @ 0x97c17f50 (4 bytes) */
 int __ZNSt14overflow_errorC2ERKSs(this, text)
@@ -197,10 +208,12 @@ int __ZNSt14overflow_errorC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  ((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
+  int rr_;
+  rr_ = (int)((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
   *(undefined ***)this = &PTR___ZNSt14overflow_errorD1Ev_a7b7de60;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt15underflow_errorC2ERKSs @ 0x97c17f9c (4 bytes) */
 int __ZNSt15underflow_errorC2ERKSs(this, text)
@@ -223,10 +236,12 @@ int __ZNSt15underflow_errorC4ERKSs(this, text)
   void *this;
   unsigned char * text;
 {
-  ((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
+  int rr_;
+  rr_ = (int)((int (*)())__ZNSt13runtime_errorC2ERKSs)(this,text);
   *(undefined ***)this = &PTR___ZNSt15underflow_errorD1Ev_a7b7de48;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt9type_infoD2Ev @ 0x97c17fe8 (8 bytes) */
 int __ZNSt9type_infoD2Ev(this)
@@ -254,11 +269,14 @@ int __ZNSt9type_infoD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
+  rr_ = (int)this;
   *(int *)this = typeInfoVtablePtr_a7b7c02c + 8;
   if ((deleteFlag & 1) == 0) {
-    return;
+    return rr_;
   }
   return __ZdlPv(this);
+
 }
 
 /* __ZNSt8bad_castD2Ev @ 0x97c1802c (8 bytes) */
@@ -287,13 +305,15 @@ int __ZNSt8bad_castD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   *(int *)this = badCastVtablePtr_a7b7c028 + 8;
-  __ZNSt9exceptionD2Ev(this);
+  rr_ = (int)__ZNSt9exceptionD2Ev(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNSt10bad_typeidD2Ev @ 0x97c1809c (8 bytes) */
 int __ZNSt10bad_typeidD2Ev(this)
@@ -321,13 +341,15 @@ int __ZNSt10bad_typeidD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   *(int *)this = badTypeidVtablePtr_a7b7c024 + 8;
-  __ZNSt9exceptionD2Ev(this);
+  rr_ = (int)__ZNSt9exceptionD2Ev(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNKSt9type_infoeqERKS_ @ 0x97c1810c (76 bytes) */
 int __ZNKSt9type_infoeqERKS_(this, other)
@@ -400,14 +422,16 @@ int __ZN10__cxxabiv117__class_type_infoD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   *(int *)this = classTypeInfoVtablePtr_a7b7c020 + 8;
-  ((int (*)())__ZNSt9type_infoD2Ev)(this);
+  rr_ = (int)((int (*)())__ZNSt9type_infoD2Ev)(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
-    return;
+    rr_ = (int)__ZdlPv(this);
+    return rr_;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZN10__cxxabiv120__si_class_type_infoD2Ev @ 0x97c181f4 (8 bytes) */
 int __ZN10__cxxabiv120__si_class_type_infoD2Ev(this)
@@ -435,14 +459,16 @@ int __ZN10__cxxabiv120__si_class_type_infoD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   *(int *)this = siClassTypeInfoVtablePtr_a7b7c01c + 8;
-  ((int (*)())__ZN10__cxxabiv117__class_type_infoD2Ev)(this);
+  rr_ = (int)((int (*)())__ZN10__cxxabiv117__class_type_infoD2Ev)(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
-    return;
+    rr_ = (int)__ZdlPv(this);
+    return rr_;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZN10__cxxabiv121__vmi_class_type_infoD2Ev @ 0x97c18274 (8 bytes) */
 int __ZN10__cxxabiv121__vmi_class_type_infoD2Ev(this)
@@ -470,14 +496,16 @@ int __ZN10__cxxabiv121__vmi_class_type_infoD4Ev(this, deleteFlag)
   void *this;
   uint deleteFlag;
 {
+  int rr_;
   *(int *)this = vmiClassTypeInfoVtablePtr_a7b7c018 + 8;
-  ((int (*)())__ZN10__cxxabiv117__class_type_infoD2Ev)(this);
+  rr_ = (int)((int (*)())__ZN10__cxxabiv117__class_type_infoD2Ev)(this);
   if ((deleteFlag & 1) != 0) {
-    __ZdlPv(this);
-    return;
+    rr_ = (int)__ZdlPv(this);
+    return rr_;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZNK10__cxxabiv117__class_type_info10__do_catchEPKSt9type_infoPPvj @ 0x97c182f4 (124 bytes) */
 int __ZNK10__cxxabiv117__class_type_info10__do_catchEPKSt9type_infoPPvj(this, thrType, thrObj, outer)

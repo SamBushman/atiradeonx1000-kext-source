@@ -42,23 +42,17 @@ int KhanPs__createSchedModels(this, compiler)
   return;
 }
 
-/* LandingPad__resume_127fd8 @ 0x127fd8 (16 bytes) */
+/* LandingPad__resume_127fd8 @ 0x127fd8 (32 bytes) */
 int LandingPad__resume_127fd8(exceptionObject)
   undefined4 exceptionObject;
 {
+  int deadReturnR3;
   int savedR27;
   int *savedR30;
   
   *savedR30 = *(int *)(((unsigned char *)0x000011d0U) + savedR27) + 8;
   __Unwind_Resume(exceptionObject);
-  return;
-}
-
-/* KhanChip__vslot2_setField2cTo0x100 @ 0x127fe8 (16 bytes) */
-int KhanChip__vslot2_setField2cTo0x100(this)
-  int this;
-{
-  *(undefined4 *)(*(int *)(this + 8) + 0x2c) = 0x100;
+  *(undefined4 *)(*(int *)(deadReturnR3 + 8) + 0x2c) = 0x100;
   return;
 }
 
@@ -864,9 +858,10 @@ undefined4 KhanVs__vslot60_isZeroOrOne(double value)
 }
 
 /* KhanVs__vslot73_noOp @ 0x129444 (4 bytes) */
-int KhanVs__vslot73_noOp()
+int KhanVs__vslot73_noOp(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanVs__vslot99_matchesRegisterMapEntry @ 0x129448 (48 bytes) */

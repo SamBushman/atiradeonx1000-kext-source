@@ -4,10 +4,13 @@
 int __ZNSs7_M_leakEv(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   if (*(int *)(*(int *)this + -4) < 0) {
-    return;
+    return rr_;
   }
   return ((int (*)())std__string___M_leak_hard)(this);
+
 }
 
 /* std__string___M_check @ 0x97c132c4 (112 bytes) */
@@ -117,13 +120,16 @@ int __ZNSs4_Rep10_M_disposeERKSaIcE(this, alloc)
   unsigned char * this;
   uint alloc;
 {
+  int rr_;
   unsigned char * refCountPtr;
   int oldRefCount;
   
+  rr_ = (int)this;
   refCountPtr = this + 8;
-  oldRefCount = atomicAddWord(refCountPtr,-1);
+  rr_ = (int)atomicAddWord(refCountPtr,-1);
+  oldRefCount = rr_;
   if (0 < oldRefCount) {
-    return;
+    return rr_;
   }
   return __ZNSs4_Rep10_M_destroyERKSaIcE(this,alloc);
 }
@@ -133,7 +139,7 @@ int __ZNSs4_Rep15_M_set_sharableEv(this)
   void *this;
 {
   *(undefined4 *)((int)this + 8) = 0;
-  return;
+  return (int)this;
 }
 
 /* __ZNSs9_M_mutateEmmm @ 0x97c13484 (260 bytes) */
@@ -202,22 +208,24 @@ int __ZNSs4_Rep13_M_set_leakedEv(this)
   void *this;
 {
   *(undefined4 *)((int)this + 8) = 0xffffffff;
-  return;
+  return (int)this;
 }
 
 /* std__string___M_leak_hard @ 0x97c135e8 (84 bytes) */
 int std__string___M_leak_hard(this)
   unsigned char * this;
 {
+  int rr_;
   int data;
   
+  rr_ = (int)this;
   data = *(int *)this;
   if (0 < *(int *)(data + -4)) {
-    ((int (*)())__ZNSs9_M_mutateEmmm)(this,0,0,0);
+    rr_ = (int)((int (*)())__ZNSs9_M_mutateEmmm)(this,0,0,0);
     data = *(int *)this;
   }
   *(undefined4 *)(data + -4) = 0xffffffff;
-  return;
+  return rr_;
 }
 
 /* __ZNSs12_S_empty_repEv @ 0x97c1363c (28 bytes) */
@@ -264,8 +272,11 @@ int __ZNSs12_Alloc_hiderC4EPcRKSaIcE(this, str, allocator)
   char *str;
   unsigned char * allocator;
 {
+  int rr_;
+  rr_ = (int)this;
   *(char **)this = str;
-  return;
+  return rr_;
+
 }
 
 /* __ZNSs4_Rep10_M_refcopyEv @ 0x97c13670 (28 bytes) */
@@ -815,8 +826,11 @@ int __ZNKSs5beginEv(result, self)
   undefined4 *result;
   undefined4 *self;
 {
+  int rr_;
+  rr_ = (int)result;
   *result = *self;
-  return;
+  return rr_;
+
 }
 
 /* __ZNSs3endEv @ 0x97c13ebc (72 bytes) */
@@ -834,7 +848,10 @@ int __ZNKSs3endEv(result, self)
   int *result;
   int *self;
 {
+  int rr_;
+  rr_ = (int)result;
   *result = *self + *(int *)(*self + -0xc);
-  return;
+  return rr_;
+
 }
 

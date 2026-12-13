@@ -800,6 +800,7 @@ int _GetRegister(program, bank, registerIndex, component)
 int _BuildGenKill(program)
   int program;
 {
+  int rr_;
   int instructionOffset;
   int blockInstructionCount;
   uint bitSetNewResult;
@@ -815,6 +816,7 @@ int _BuildGenKill(program)
   undefined4 *reg;
   uint destIndex;
   
+  rr_ = (int)program;
   blockIndex = 0;
   if (*(int *)(program + 4) != 0) {
     blockOffset = 0;
@@ -822,11 +824,14 @@ int _BuildGenKill(program)
       blocks = *(int *)(program + 8);
       instructionIndex = 0;
       block = (uint *)(blocks + blockOffset);
-      bitSetNewResult = _BitSetNew(*(undefined4 *)(program + 0xc));
+      rr_ = (int)_BitSetNew(*(undefined4 *)(program + 0xc));
+      bitSetNewResult = rr_;
       block[9] = bitSetNewResult;
-      bitSetNewResult = _BitSetNew(*(undefined4 *)(program + 0xc));
+      rr_ = (int)_BitSetNew(*(undefined4 *)(program + 0xc));
+      bitSetNewResult = rr_;
       block[10] = bitSetNewResult;
-      bitSetNewResult = _BitSetNew(*(undefined4 *)(program + 0xc));
+      rr_ = (int)_BitSetNew(*(undefined4 *)(program + 0xc));
+      bitSetNewResult = rr_;
       blockInstructionCount = *(int *)(blocks + blockOffset);
       block[6] = bitSetNewResult;
       if (blockInstructionCount != 0) {
@@ -839,9 +844,10 @@ int _BuildGenKill(program)
               do {
                 reg = *(undefined4 **)(sourceIndex * 4 + instruction[1]);
                 if (reg[6] == 0) {
-                  isKilled = _BitSetGetEquals(block[10],*reg);
+                  rr_ = (int)_BitSetGetEquals(block[10],*reg);
+                  isKilled = rr_;
                   if (isKilled == 0) {
-                    _BitSetSetEquals(block[9],*reg);
+                    rr_ = (int)_BitSetSetEquals(block[9],*reg);
                   }
                   reg[9] = reg[9] + 1;
                 }
@@ -854,7 +860,7 @@ int _BuildGenKill(program)
               do {
                 reg = *(undefined4 **)(destIndex * 4 + instruction[3]);
                 if (reg[6] == 0) {
-                  _BitSetSetEquals(block[10],*reg);
+                  rr_ = (int)_BitSetSetEquals(block[10],*reg);
                   reg[9] = reg[9] + 1;
                   destCount = instruction[2];
                 }
@@ -870,13 +876,14 @@ int _BuildGenKill(program)
       blockOffset = blockOffset + 0x2c;
     } while (blockIndex < *(uint *)(program + 4));
   }
-  return;
+  return rr_;
 }
 
 /* _BuildLiveOut @ 0x97c091ac (240 bytes) */
 int _BuildLiveOut(program)
   int program;
 {
+  int rr_;
   int successor;
   int liveOutUnchanged;
   uint successorIndex;
@@ -889,6 +896,7 @@ int _BuildLiveOut(program)
   int successorOffset;
   int block;
   
+  rr_ = (int)program;
   blockCount = *(uint *)(program + 4);
   do {
     anyChanged = false;
@@ -898,29 +906,32 @@ int _BuildLiveOut(program)
       do {
         successorIndex = 0;
         block = *(int *)(program + 8) + blockOffset;
-        oldLiveOut = _BitSetClone(*(undefined4 *)(block + 0x18));
+        rr_ = (int)_BitSetClone(*(undefined4 *)(block + 0x18));
+        oldLiveOut = rr_;
         if (*(int *)(block + 0x10) != 0) {
           do {
             successorOffset = successorIndex * 4;
             successorIndex = successorIndex + 1;
             successor = *(int *)(successorOffset + *(int *)(block + 0x14));
-            successorLive = _BitSetClone(*(undefined4 *)(successor + 0x18));
-            _BitSetAndNotEquals(successorLive,*(undefined4 *)(successor + 0x28));
-            _BitSetOrEquals(successorLive,*(undefined4 *)(successor + 0x24));
-            _BitSetOrEquals(*(undefined4 *)(block + 0x18),successorLive);
-            _BitSetFree(successorLive);
+            rr_ = (int)_BitSetClone(*(undefined4 *)(successor + 0x18));
+            successorLive = rr_;
+            rr_ = (int)_BitSetAndNotEquals(successorLive,*(undefined4 *)(successor + 0x28));
+            rr_ = (int)_BitSetOrEquals(successorLive,*(undefined4 *)(successor + 0x24));
+            rr_ = (int)_BitSetOrEquals(*(undefined4 *)(block + 0x18),successorLive);
+            rr_ = (int)_BitSetFree(successorLive);
           } while (successorIndex < *(uint *)(block + 0x10));
         }
         blockIndex = blockIndex + 1;
         blockOffset = blockOffset + 0x2c;
-        liveOutUnchanged = ((int (*)())_BitSetEqualsTest)(oldLiveOut,*(undefined4 *)(block + 0x18));
+        rr_ = (int)((int (*)())_BitSetEqualsTest)(oldLiveOut,*(undefined4 *)(block + 0x18));
+        liveOutUnchanged = rr_;
         anyChanged = (bool)(anyChanged | liveOutUnchanged == 0);
-        _BitSetFree(oldLiveOut);
+        rr_ = (int)_BitSetFree(oldLiveOut);
         blockCount = *(uint *)(program + 4);
       } while (blockIndex < blockCount);
     }
   } while (anyChanged);
-  return;
+  return rr_;
 }
 
 /* _BuildInterferenceSets @ 0x97c0929c (436 bytes) */
@@ -1015,6 +1026,7 @@ int _BuildInterferenceSets(program)
 int _RegistersMerge(program)
   int program;
 {
+  int rr_;
   int copyOffset;
   int keptChunk;
   int candidateRecordAddress;
@@ -1043,10 +1055,14 @@ int _RegistersMerge(program)
   int componentsRemaining;
   int candidateVector [6];
   
-  replacements = _malloc(8);
+  rr_ = (int)program;
+  rr_ = (int)_malloc(8);
+  replacements = rr_;
   replacementCount = 0;
-  firstVectorStorage = _malloc(0x10);
-  keptVectors = (int *)_realloc(firstVectorStorage,0x10);
+  rr_ = (int)_malloc(0x10);
+  firstVectorStorage = rr_;
+  rr_ = (int)_realloc(firstVectorStorage,0x10);
+  keptVectors = (int *)rr_;
   componentsRemaining = 4;
   keptVectorCount = 1;
   recordOffset = 0;
@@ -1072,27 +1088,28 @@ int _RegistersMerge(program)
         componentsLeft = componentsLeft + -1;
       } while (componentsLeft != 0);
       merged = false;
-      registerVectorIsFixedResult = ((int (*)())_RegisterVectorIsFixed)(candidateVector);
+      rr_ = (int)((int (*)())_RegisterVectorIsFixed)(candidateVector);
+      registerVectorIsFixedResult = rr_;
       if (registerVectorIsFixedResult == 0) {
         keptVectorIndex = 0;
         keptVector = keptVectors;
         if (keptVectorCount != 0) {
 loopSetRegisterVectorCanMergeResult:
-          registerVectorCanMergeResult = ((int (*)())_RegisterVectorCanMerge)(keptVector,candidateVector);
+          rr_ = (int)((int (*)())_RegisterVectorCanMerge)(keptVector,candidateVector);
+          registerVectorCanMergeResult = rr_;
           if (registerVectorCanMergeResult == 0) goto setKeptVectorIndex;
           componentOffset = 0;
           componentsRemaining = 3;
           do {
             replacementCount = replacementCount + 1;
-            _BitSetOrEquals(*(undefined4 *)(*(int *)(componentOffset + (int)keptVector) + 8),
-                            *(undefined4 *)(*(int *)(componentOffset + (int)candidateVector) + 8));
+            rr_ = (int)_BitSetOrEquals(*(undefined4 *)(*(int *)(componentOffset + (int)keptVector) + 8), *(undefined4 *)(*(int *)(componentOffset + (int)candidateVector) + 8));
             *(int *)(*(int *)(componentOffset + (int)keptVector) + 0x24) =
                  *(int *)(*(int *)(componentOffset + (int)keptVector) + 0x24) +
                  *(int *)(*(int *)(componentOffset + (int)candidateVector) + 0x24);
             *(undefined4 *)(*(int *)(componentOffset + (int)candidateVector) + 0x18) = 1;
-            ((int (*)())_RegistersReInterfere)(program,*(undefined4 *)(componentOffset + (int)candidateVector),
-                       *(undefined4 *)(componentOffset + (int)keptVector));
-            replacements = _realloc(replacements,replacementCount * 8);
+            rr_ = (int)((int (*)())_RegistersReInterfere)(program,*(undefined4 *)(componentOffset + (int)candidateVector), *(undefined4 *)(componentOffset + (int)keptVector));
+            rr_ = (int)_realloc(replacements,replacementCount * 8);
+            replacements = rr_;
             replacementsEnd = replacements + replacementCount * 8;
             componentsRemaining = componentsRemaining + -1;
             *(undefined4 *)(replacementsEnd + -8) = *(undefined4 *)(componentOffset + (int)candidateVector);
@@ -1118,7 +1135,8 @@ loopCheckMerged:
       else {
 setKeptVectorCount:
         keptVectorCount = keptVectorCount + 1;
-        keptVectors = (int *)_realloc(keptVectors,keptVectorCount * 0x10);
+        rr_ = (int)_realloc(keptVectors,keptVectorCount * 0x10);
+        keptVectors = (int *)rr_;
         componentsLeft = 4;
         copyOffset = 0;
         do {
@@ -1133,24 +1151,26 @@ setKeptVectorCount:
     } while (recordIndex < *(uint *)(program + 0xc));
   }
   if (keptVectors != (int *)0x0) {
-    _free(keptVectors);
+    rr_ = (int)_free(keptVectors);
   }
-  ((int (*)())_RegistersReplace)(program,replacementCount,replacements);
+  rr_ = (int)((int (*)())_RegistersReplace)(program,replacementCount,replacements);
   if (replacements != 0) {
-    _free(replacements);
+    rr_ = (int)_free(replacements);
   }
-  return;
+  return rr_;
 setKeptVectorIndex:
   keptVectorIndex = keptVectorIndex + 1;
   keptVector = keptVector + 4;
   if (keptVectorCount <= keptVectorIndex) goto loopCheckMerged;
   goto loopSetRegisterVectorCanMergeResult;
+  return rr_;
 }
 
 /* _DeadCodeEliminationSimple @ 0x97c096b4 (440 bytes) */
 int _DeadCodeEliminationSimple(program)
   undefined4 *program;
 {
+  int rr_;
   uint sourceCount;
   int instructionIndex;
   uint registerIndex;
@@ -1167,13 +1187,15 @@ int _DeadCodeEliminationSimple(program)
   uint destIndex;
   uint *instruction;
   
+  rr_ = (int)program;
   blockIndex = 0;
   if (program[1] != 0) {
     blockOffset = 0;
     do {
       blocks = program[2];
       block = blocks + blockOffset;
-      liveSet = _BitSetClone(*(undefined4 *)(block + 0x18));
+      rr_ = (int)_BitSetClone(*(undefined4 *)(block + 0x18));
+      liveSet = rr_;
       instructionIndex = *(int *)(blocks + blockOffset) + -1;
       if (-1 < instructionIndex) {
         instructionOffset = instructionIndex * 0x1c;
@@ -1186,7 +1208,7 @@ int _DeadCodeEliminationSimple(program)
               isDead = instruction[4] == 0;
 loopCheckIsDead:
               if (isDead) {
-                _PPStreamRemoveOperation(*program,instruction[6]);
+                rr_ = (int)_PPStreamRemoveOperation(*program,instruction[6]);
                 instruction[5] = 1;
                 goto setInstructionIndex;
               }
@@ -1197,7 +1219,8 @@ loopCheckIsDead:
                 do {
                   reg = *(undefined4 **)(destIndex * 4 + instruction[3]);
                   if (reg[6] == 0) {
-                    isLive = _BitSetGetEquals(liveSet,*reg);
+                    rr_ = (int)_BitSetGetEquals(liveSet,*reg);
+                    isLive = rr_;
                     if (isLive != 0) {
                       isDead = false;
                     }
@@ -1213,7 +1236,7 @@ loopCheckIsDead:
               do {
                 reg = *(undefined4 **)(registerIndex * 4 + instruction[3]);
                 if (reg[6] == 0) {
-                  _BitSetClearEquals(liveSet,*reg);
+                  rr_ = (int)_BitSetClearEquals(liveSet,*reg);
                   destCount = instruction[2];
                 }
                 registerIndex = registerIndex + 1;
@@ -1225,7 +1248,7 @@ loopCheckIsDead:
               do {
                 reg = *(undefined4 **)(registerIndex * 4 + instruction[1]);
                 if (reg[6] == 0) {
-                  _BitSetSetEquals(liveSet,*reg);
+                  rr_ = (int)_BitSetSetEquals(liveSet,*reg);
                   sourceCount = *instruction;
                 }
                 registerIndex = registerIndex + 1;
@@ -1238,11 +1261,11 @@ setInstructionIndex:
         } while (-1 < instructionIndex);
       }
       blockIndex = blockIndex + 1;
-      _BitSetFree(liveSet);
+      rr_ = (int)_BitSetFree(liveSet);
       blockOffset = blockOffset + 0x2c;
     } while (blockIndex < (uint)program[1]);
   }
-  return;
+  return rr_;
 }
 
 /* _RegistersReInterfere @ 0x97c0986c (140 bytes) */
@@ -2095,22 +2118,26 @@ int _GetOrAddBlock(program, labelIndex)
   int program;
   int labelIndex;
 {
+  int rr_;
   int slotOffset;
   int grownBlockByLabel;
   undefined4 blockAddResult;
   
+  rr_ = (int)program;
   slotOffset = labelIndex * 4;
   if (*(uint *)(program + 0x14) < labelIndex + 1U) {
-    grownBlockByLabel = _realloc(*(undefined4 *)(program + 0x18),slotOffset + 4);
+    rr_ = (int)_realloc(*(undefined4 *)(program + 0x18),slotOffset + 4);
+    grownBlockByLabel = rr_;
     *(int *)(program + 0x18) = grownBlockByLabel;
-    _memset(*(int *)(program + 0x14) * 4 + grownBlockByLabel,0,(labelIndex - *(int *)(program + 0x14)) * 4 + 4);
+    rr_ = (int)_memset(*(int *)(program + 0x14) * 4 + grownBlockByLabel,0,(labelIndex - *(int *)(program + 0x14)) * 4 + 4);
     *(uint *)(program + 0x14) = labelIndex + 1U;
   }
   if (*(int *)(slotOffset + *(int *)(program + 0x18)) == 0) {
-    blockAddResult = ((int (*)())_BlockAdd)(program);
+    rr_ = (int)((int (*)())_BlockAdd)(program);
+    blockAddResult = rr_;
     *(undefined4 *)(slotOffset + *(int *)(program + 0x18)) = blockAddResult;
   }
-  return;
+  return rr_;
 }
 
 /* _GetBlockFrom @ 0x97c0ab60 (84 bytes) */
@@ -2150,6 +2177,7 @@ int _GetBlock(program, labelIndex)
 int _Blockify(program)
   int *program;
 {
+  int rr_;
   uint operationLabel;
   int ownerBlock;
   int stream;
@@ -2163,8 +2191,9 @@ int _Blockify(program)
   int operationChunk;
   undefined4 nextBlockIndex [6];
   
-  _memset(program[6],0,program[5] << 2);
-  ((int (*)())_GetOrAddBlock)(program,0);
+  rr_ = (int)program;
+  rr_ = (int)_memset(program[6],0,program[5] << 2);
+  rr_ = (int)((int (*)())_GetOrAddBlock)(program,0);
   operationChunk = **(int **)(*program + 0x20);
   while (operationChunk != 0) {
     nextOperation = *(int *)(operationChunk + 8);
@@ -2185,7 +2214,7 @@ int _Blockify(program)
     case 0x69:
     case 0x6a:
     case 0x6b:
-      ((int (*)())_GetOrAddBlock)(program,blockLabel);
+      rr_ = (int)((int (*)())_GetOrAddBlock)(program,blockLabel);
     case 0x4c:
       blockLabel = *(uint *)(operationChunk + 0x10) & 0x3ffff;
       break;
@@ -2195,14 +2224,14 @@ int _Blockify(program)
     default:
       goto operationChunkCase4e;
     }
-    ((int (*)())_GetOrAddBlock)(program,blockLabel);
+    rr_ = (int)((int (*)())_GetOrAddBlock)(program,blockLabel);
     nextOperation = *(int *)(operationChunk + 8);
 operationChunkCase4e:
     operationChunk = nextOperation;
   }
-  _memset(program[6],0,program[5] << 2);
+  rr_ = (int)_memset(program[6],0,program[5] << 2);
   nextBlockIndex[0] = 0;
-  ((int (*)())_GetBlockFrom)(program,0,nextBlockIndex);
+  rr_ = (int)((int (*)())_GetBlockFrom)(program,0,nextBlockIndex);
   stream = *program;
   operationChunk = **(int **)(stream + 0x20);
   if (**(int **)(stream + 0x20) != 0) {
@@ -2225,7 +2254,7 @@ operationChunkCase4e:
       case 0x69:
       case 0x6a:
       case 0x6b:
-        ((int (*)())_GetBlockFrom)(program,blockLabel,nextBlockIndex);
+        rr_ = (int)((int (*)())_GetBlockFrom)(program,blockLabel,nextBlockIndex);
       case 0x4c:
         blockLabel = *(uint *)(operationChunk + 0x10) & 0x3ffff;
         break;
@@ -2235,46 +2264,52 @@ operationChunkCase4e:
       default:
         goto operationChunkCase4e2;
       }
-      ((int (*)())_GetBlockFrom)(program,blockLabel,nextBlockIndex);
+      rr_ = (int)((int (*)())_GetBlockFrom)(program,blockLabel,nextBlockIndex);
       nextOperation = *(int *)(operationChunk + 8);
 operationChunkCase4e2:
       operationChunk = nextOperation;
     } while (nextOperation != 0);
     stream = *program;
   }
-  currentBlock = ((int (*)())_GetBlock)(program,0);
+  rr_ = (int)((int (*)())_GetBlock)(program,0);
+  currentBlock = rr_;
   operationChunk = **(int **)(stream + 0x20);
   do {
     if (operationChunk == 0) {
-      return;
+      return rr_;
     }
     operationLabel = *(uint *)(operationChunk + 0xc) & 0x3ffff;
     nextOperationLabel = operationLabel;
     if (*(int *)(operationChunk + 8) != 0) {
       nextOperationLabel = *(uint *)(*(int *)(operationChunk + 8) + 0xc) & 0x3ffff;
     }
-    operationBlock = ((int (*)())_GetBlock)(program,operationLabel);
+    rr_ = (int)((int (*)())_GetBlock)(program,operationLabel);
+    operationBlock = rr_;
     ownerBlock = currentBlock;
     if (operationBlock != 0) {
       ownerBlock = operationBlock;
     }
-    ((int (*)())_InstructionAdd)(program,ownerBlock,operationChunk);
+    rr_ = (int)((int (*)())_InstructionAdd)(program,ownerBlock,operationChunk);
     currentBlock = ownerBlock;
     switch(*(uint *)(operationChunk + 0xc) >> 0x12 & 0xff) {
     case 0x4b:
     case 0x54:
     case 0x58:
     case 0x69:
-      fallthroughBlock = ((int (*)())_GetBlock)(program,nextOperationLabel);
-      edgeTargetBlock = ((int (*)())_GetBlock)(program,*(uint *)(operationChunk + 0x10) & 0x3ffff);
+      rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+      fallthroughBlock = rr_;
+      rr_ = (int)((int (*)())_GetBlock)(program,*(uint *)(operationChunk + 0x10) & 0x3ffff);
+      edgeTargetBlock = rr_;
       goto setCurrentBlock;
     case 0x4c:
       break;
     case 0x4d:
-      currentBlock = ((int (*)())_GetBlock)(program,nextOperationLabel);
+      rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+      currentBlock = rr_;
       break;
     default:
-      edgeTargetBlock = ((int (*)())_GetBlock)(program,nextOperationLabel);
+      rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+      edgeTargetBlock = rr_;
       fallthroughBlock = edgeTargetBlock;
       if (edgeTargetBlock != 0) goto setCurrentBlock;
       break;
@@ -2285,19 +2320,23 @@ operationChunkCase4e2:
     case 0x5b:
     case 0x6a:
     case 0x6b:
-      fallthroughBlock = ((int (*)())_GetBlock)(program,nextOperationLabel);
-      edgeTargetBlock = ((int (*)())_GetBlock)(program,*(uint *)(operationChunk + 0x10) & 0x3ffff);
-      ((int (*)())_BlockAddSuccessor)(ownerBlock,fallthroughBlock);
+      rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+      fallthroughBlock = rr_;
+      rr_ = (int)((int (*)())_GetBlock)(program,*(uint *)(operationChunk + 0x10) & 0x3ffff);
+      edgeTargetBlock = rr_;
+      rr_ = (int)((int (*)())_BlockAddSuccessor)(ownerBlock,fallthroughBlock);
       goto setCurrentBlock;
     case 0x59:
-      edgeTargetBlock = ((int (*)())_GetBlock)(program,nextOperationLabel);
+      rr_ = (int)((int (*)())_GetBlock)(program,nextOperationLabel);
+      edgeTargetBlock = rr_;
       fallthroughBlock = edgeTargetBlock;
 setCurrentBlock:
       currentBlock = fallthroughBlock;
-      ((int (*)())_BlockAddSuccessor)(ownerBlock,edgeTargetBlock);
+      rr_ = (int)((int (*)())_BlockAddSuccessor)(ownerBlock,edgeTargetBlock);
     }
     operationChunk = *(int *)(operationChunk + 8);
   } while( true );
+  return rr_;
 }
 
 /* _BlockAddSuccessor @ 0x97c0b054 (144 bytes) */

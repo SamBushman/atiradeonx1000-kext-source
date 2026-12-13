@@ -158,7 +158,7 @@ int _PPEmulatorAttachProgram(emulator, programInfo)
   undefined4 programInfo;
 {
   *(undefined4 *)(emulator + 0xd80) = programInfo;
-  return;
+  return (int)emulator;
 }
 
 /* _PPEmulatorGetEmulationLevel @ 0x97be5bb4 (24 bytes) */
@@ -182,11 +182,9 @@ int _PPEmulatorFramebufferFormat(emulator)
 }
 
 /* _PPEmulatorEmulateSingleOp @ 0x97be5be4 (8 bytes) */
-void _PPEmulatorEmulateSingleOp(int emulator,undefined4 inst,double scratchF1,double scratchF2,double scratchF3,double scratchF4,double scratchF5,double scratchF6,double scratchF7,double scratchF8,double scratchF9,double scratchF10,double scratchF11,double scratchF12,double scratchF13)
+int _PPEmulatorEmulateSingleOp(int emulator,undefined4 inst,double scratchF1,double scratchF2,double scratchF3,double scratchF4,double scratchF5,double scratchF6,double scratchF7,double scratchF8,double scratchF9,double scratchF10,double scratchF11,double scratchF12,double scratchF13)
 {
-  ((int * (*)())_InterpreterEmulateOp)(*(undefined4 *)(emulator + 0xdf0),inst,scratchF1,scratchF2,scratchF3,scratchF4,scratchF5,
-             scratchF6,scratchF7,scratchF8,scratchF9,scratchF10,scratchF11,scratchF12,scratchF13);
-  return;
+  return (int)((int * (*)())_InterpreterEmulateOp)(*(undefined4 *)(emulator + 0xdf0),inst,scratchF1,scratchF2,scratchF3,scratchF4,scratchF5, scratchF6,scratchF7,scratchF8,scratchF9,scratchF10,scratchF11,scratchF12,scratchF13);
 }
 
 /* _PPEmulatorRun @ 0x97be5bec (116 bytes) */
@@ -402,7 +400,7 @@ int _PPEmulatorVariableMaskFromSwizzle(emulator)
     }
     componentsLeft = componentsLeft + -1;
   } while (componentsLeft != 0);
-  return;
+  return (int)emulator;
 }
 
 /* _ncpy_97be5f58 @ 0x97be5f58 (144 bytes) */
@@ -7214,15 +7212,17 @@ int _handleDigit_97bf0d2c(writeCursorPtr, value)
   int *writeCursorPtr;
   int value;
 {
+  int rr_;
   int leadingValue;
   
+  rr_ = (int)writeCursorPtr;
   leadingValue = value / 10;
   if (leadingValue != 0) {
-    ((int (*)())_handleDigit_97bf0d2c)(writeCursorPtr,leadingValue);
+    rr_ = (int)((int (*)())_handleDigit_97bf0d2c)(writeCursorPtr,leadingValue);
   }
   *(char *)*writeCursorPtr = (char)value + (char)leadingValue * -10 + '0';
   *writeCursorPtr = *writeCursorPtr + 1;
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkCreateWithType @ 0x97bf0d9c (116 bytes) */
@@ -7298,11 +7298,13 @@ int _PPStreamChunkListInsertChunkBeforeChunk(chunkList, newChunk, beforeChunk)
   int newChunk;
   int beforeChunk;
 {
+  int rr_;
   undefined4 previousChunk;
   
+  rr_ = (int)chunkList;
   if (beforeChunk == 0) {
-    _PPStreamChunkListAddChunk(chunkList,newChunk);
-    return;
+    rr_ = (int)_PPStreamChunkListAddChunk(chunkList,newChunk);
+    return rr_;
   }
   previousChunk = *(undefined4 *)(beforeChunk + 4);
   *(int *)(newChunk + 8) = beforeChunk;
@@ -7315,7 +7317,7 @@ int _PPStreamChunkListInsertChunkBeforeChunk(chunkList, newChunk, beforeChunk)
     *chunkList = newChunk;
   }
   chunkList[2] = chunkList[2] + 1;
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkListInsertChunkAfterChunk @ 0x97bf0f68 (116 bytes) */
@@ -7324,8 +7326,10 @@ int _PPStreamChunkListInsertChunkAfterChunk(chunkList, newChunk, afterChunk)
   int newChunk;
   int afterChunk;
 {
+  int rr_;
   undefined4 nextChunk;
   
+  rr_ = (int)chunkList;
   if (afterChunk == 0) {
     *(undefined4 *)(newChunk + 4) = 0;
     if (*chunkList == 0) {
@@ -7350,7 +7354,7 @@ int _PPStreamChunkListInsertChunkAfterChunk(chunkList, newChunk, afterChunk)
     }
   }
   chunkList[2] = chunkList[2] + 1;
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkListRemoveChunkNoFree @ 0x97bf0fdc (88 bytes) */
@@ -7358,8 +7362,10 @@ int _PPStreamChunkListRemoveChunkNoFree(chunkList, chunk)
   undefined4 *chunkList;
   int chunk;
 {
+  int rr_;
   int previousChunk;
   
+  rr_ = (int)chunkList;
   previousChunk = *(int *)(chunk + 4);
   if (previousChunk == 0) {
     *chunkList = *(undefined4 *)(chunk + 8);
@@ -7377,7 +7383,7 @@ int _PPStreamChunkListRemoveChunkNoFree(chunkList, chunk)
   *(undefined4 *)(chunk + 8) = 0;
   *(undefined4 *)(chunk + 4) = 0;
   chunkList[2] = chunkList[2] + -1;
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkListCompare @ 0x97bf1034 (132 bytes) */
@@ -7639,17 +7645,19 @@ int _PPStreamRemoveLabelsAtOperationIndex(stream, operationIndex)
   int stream;
   int operationIndex;
 {
+  int rr_;
   int label;
   int nextLabel;
   
+  rr_ = (int)stream;
   nextLabel = **(int **)(stream + 0x24);
   while (label = nextLabel, label != 0) {
     nextLabel = *(int *)(label + 8);
     if (*(int *)(label + 0xc) == operationIndex) {
-      _PPStreamChunkListRemoveChunk(*(undefined4 *)(stream + 0x24),label);
+      rr_ = (int)_PPStreamChunkListRemoveChunk(*(undefined4 *)(stream + 0x24),label);
     }
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamAddRasterOp @ 0x97bf172c (92 bytes) */
@@ -7943,7 +7951,7 @@ int _PPStreamRenumberOperandIndices(stream, declChunk, newIndex)
   
   opChunk = **(int **)(stream + 0x20);
   if (opChunk == 0) {
-    return;
+    return (int)stream;
   }
   do {
     opWord0 = *(uint *)(opChunk + 0xc);
@@ -8006,7 +8014,7 @@ setLoopIndex:
     }
     opChunk = *(int *)(opChunk + 8);
     if (opChunk == 0) {
-      return;
+      return (int)stream;
     }
   } while( true );
 }
@@ -8127,6 +8135,7 @@ int _PPStreamChangeBranchTargets(stream, oldTarget, newTarget)
 int _PPStreamPackIndices(stream)
   int stream;
 {
+  int rr_;
   int renumberOpChunk;
   int labelChunk;
   int opChunk;
@@ -8139,11 +8148,12 @@ int _PPStreamPackIndices(stream)
   int tempChunk;
   int addressChunk;
   
+  rr_ = (int)stream;
   loopIndex = 0;
   for (tempChunk = **(int **)(stream + 4); tempChunk != 0; tempChunk = *(int *)(tempChunk + 8)) {
     if (*(ushort *)(tempChunk + 0x12) != loopIndex) {
-      ((int (*)())_PPStreamRenumberOperandIndices)(stream,tempChunk,loopIndex);
-      ((int (*)())_renumberTempArrayIndices)(**(undefined4 **)(stream + 8),(uint)*(ushort *)(tempChunk + 0x12),loopIndex);
+      rr_ = (int)((int (*)())_PPStreamRenumberOperandIndices)(stream,tempChunk,loopIndex);
+      rr_ = (int)((int (*)())_renumberTempArrayIndices)(**(undefined4 **)(stream + 8),(uint)*(ushort *)(tempChunk + 0x12),loopIndex);
       *(short *)(tempChunk + 0x12) = (short)loopIndex;
     }
     loopIndex = loopIndex + 1;
@@ -8151,7 +8161,7 @@ int _PPStreamPackIndices(stream)
   loopIndex2 = 0;
   for (addressChunk = **(int **)(stream + 0xc); addressChunk != 0; addressChunk = *(int *)(addressChunk + 8)) {
     if (*(int *)(addressChunk + 0xc) != loopIndex2) {
-      ((int (*)())_PPStreamRenumberOperandIndices)(stream,addressChunk,loopIndex2);
+      rr_ = (int)((int (*)())_PPStreamRenumberOperandIndices)(stream,addressChunk,loopIndex2);
       *(int *)(addressChunk + 0xc) = loopIndex2;
     }
     loopIndex2 = loopIndex2 + 1;
@@ -8159,8 +8169,8 @@ int _PPStreamPackIndices(stream)
   loopIndex = 0;
   for (paramChunk = **(int **)(stream + 0x10); paramChunk != 0; paramChunk = *(int *)(paramChunk + 8)) {
     if (*(ushort *)(paramChunk + 0x12) != loopIndex) {
-      ((int (*)())_PPStreamRenumberOperandIndices)(stream,paramChunk,loopIndex);
-      ((int (*)())_renumberParamArrayIndices)(**(undefined4 **)(stream + 0x14),(uint)*(ushort *)(paramChunk + 0x12),loopIndex);
+      rr_ = (int)((int (*)())_PPStreamRenumberOperandIndices)(stream,paramChunk,loopIndex);
+      rr_ = (int)((int (*)())_renumberParamArrayIndices)(**(undefined4 **)(stream + 0x14),(uint)*(ushort *)(paramChunk + 0x12),loopIndex);
       *(short *)(paramChunk + 0x12) = (short)loopIndex;
     }
     loopIndex = loopIndex + 1;
@@ -8168,7 +8178,7 @@ int _PPStreamPackIndices(stream)
   loopIndex = 0;
   for (attributeChunk = **(int **)(stream + 0x18); attributeChunk != 0; attributeChunk = *(int *)(attributeChunk + 8)) {
     if (*(ushort *)(attributeChunk + 0x12) != loopIndex) {
-      ((int (*)())_PPStreamRenumberOperandIndices)(stream,attributeChunk,loopIndex);
+      rr_ = (int)((int (*)())_PPStreamRenumberOperandIndices)(stream,attributeChunk,loopIndex);
       *(short *)(attributeChunk + 0x12) = (short)loopIndex;
     }
     loopIndex = loopIndex + 1;
@@ -8176,7 +8186,7 @@ int _PPStreamPackIndices(stream)
   loopIndex = 0;
   for (outputChunk = **(int **)(stream + 0x1c); outputChunk != 0; outputChunk = *(int *)(outputChunk + 8)) {
     if (*(ushort *)(outputChunk + 0x12) != loopIndex) {
-      ((int (*)())_PPStreamRenumberOperandIndices)(stream,outputChunk,loopIndex);
+      rr_ = (int)((int (*)())_PPStreamRenumberOperandIndices)(stream,outputChunk,loopIndex);
       *(short *)(outputChunk + 0x12) = (short)loopIndex;
     }
     loopIndex = loopIndex + 1;
@@ -8191,13 +8201,13 @@ int _PPStreamPackIndices(stream)
   for (renumberOpChunk = **(int **)(stream + 0x20); renumberOpChunk != 0; renumberOpChunk = *(int *)(renumberOpChunk + 8)) {
     oldOpIndex = *(uint *)(renumberOpChunk + 0xc) & 0x3ffff;
     if ((oldOpIndex != 0) && (oldOpIndex != loopIndex)) {
-      ((int (*)())_renumberLabels)(**(undefined4 **)(stream + 0x24),oldOpIndex,loopIndex,1);
-      ((int (*)())_renumberTargets)(**(undefined4 **)(stream + 0x20),*(uint *)(renumberOpChunk + 0xc) & 0x3ffff,loopIndex,1);
+      rr_ = (int)((int (*)())_renumberLabels)(**(undefined4 **)(stream + 0x24),oldOpIndex,loopIndex,1);
+      rr_ = (int)((int (*)())_renumberTargets)(**(undefined4 **)(stream + 0x20),*(uint *)(renumberOpChunk + 0xc) & 0x3ffff,loopIndex,1);
       *(uint *)(renumberOpChunk + 0xc) = loopIndex & 0x3ffff | *(uint *)(renumberOpChunk + 0xc) & 0xfffc0000;
     }
     loopIndex = loopIndex + 1;
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamSortParamConstants @ 0x97bf2360 (168 bytes) */

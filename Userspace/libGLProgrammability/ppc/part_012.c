@@ -43,8 +43,11 @@ int __ZN19ParseWhileLoopStackC1Ev(this)
 int __ZN19ParseWhileLoopStackC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)this = 0;
-  return;
+  return rr_;
+
 }
 
 /* ParseWhileLoopStack__empty @ 0x97bc3abc (16 bytes) */
@@ -60,16 +63,19 @@ int ParseWhileLoopStack__push(this, continueLabel, breakLabel)
   char *continueLabel;
   char *breakLabel;
 {
+  int rr_;
   undefined4 previousTop;
   undefined4 *allocation;
   
-  allocation = operator_new(0xc);
+  rr_ = (int)this;
+  rr_ = (int)operator_new(0xc);
+  allocation = rr_;
   previousTop = *(undefined4 *)this;
   *allocation = continueLabel;
   allocation[1] = breakLabel;
   allocation[2] = previousTop;
   *(undefined4 **)this = allocation;
-  return;
+  return rr_;
 }
 
 /* ParseWhileLoopStack__pop @ 0x97bc3b18 (64 bytes) */
@@ -134,8 +140,11 @@ int __ZN18ParseFunctionStackC1Ev(this)
 int __ZN18ParseFunctionStackC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)this = 0;
-  return;
+  return rr_;
+
 }
 
 /* ParseFunctionStack__empty @ 0x97bc3ba4 (16 bytes) */
@@ -150,10 +159,13 @@ int ParseFunctionStack__push(this, functionName)
   unsigned char * this;
   char *functionName;
 {
+  int rr_;
   undefined4 *allocation;
   undefined4 previousTop;
   
-  allocation = operator_new(0x14);
+  rr_ = (int)this;
+  rr_ = (int)operator_new(0x14);
+  allocation = rr_;
   previousTop = *(undefined4 *)this;
   *allocation = functionName;
   allocation[2] = 0xffffffff;
@@ -161,7 +173,7 @@ int ParseFunctionStack__push(this, functionName)
   allocation[3] = 0;
   allocation[1] = 0;
   *(undefined4 **)this = allocation;
-  return;
+  return rr_;
 }
 
 /* ParseFunctionStack__pop @ 0x97bc3c0c (80 bytes) */
@@ -3253,6 +3265,7 @@ int TPPStreamCompiler__FinishScalerSelect(this, destOperandPtr)
   unsigned char * this;
   unsigned char ** destOperandPtr;
 {
+  int rr_;
   int pendingLogicalSize;
   int pendingSymbol;
   ushort pendingGlType;
@@ -3282,6 +3295,7 @@ int TPPStreamCompiler__FinishScalerSelect(this, destOperandPtr)
   undefined4 operandDescB;
   unsigned char * pendingIndexSlots [4];
   
+  rr_ = (int)this;
   pendingOperand = *(int *)(this + 0x88);
   if (pendingOperand != 0) {
     pendingIndexSlots[0] = *(unsigned char **)(pendingOperand + 0xc);
@@ -3302,17 +3316,16 @@ int TPPStreamCompiler__FinishScalerSelect(this, destOperandPtr)
     opAuxA = 0;
     opAuxB = 0;
     opLine = recordLine;
-    ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_)(this,(unsigned char **)(this + 0x88),destOperandPtr,pendingIndexSlotPtr);
+    rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_)(this,(unsigned char **)(this + 0x88),destOperandPtr,pendingIndexSlotPtr);
     opHeader = opHeader & 0xfc03ffff | 0x1b40000;
-    ParseOperand__RemoveDirectIndex(*(unsigned char **)(this + 0x88));
-    ((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)&operandDescA,this,*(undefined4 *)(this + 0x88),pendingIndexSlotPtr,leftoverR7,
-                        leftoverR8);
+    rr_ = (int)ParseOperand__RemoveDirectIndex(*(unsigned char **)(this + 0x88));
+    rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)&operandDescA,this,*(undefined4 *)(this + 0x88),pendingIndexSlotPtr,leftoverR7, leftoverR8);
     opDest0 = operandDescA;
     opDest1 = operandDescB;
-    ((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,*destOperandPtr,pendingIndexSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
+    rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,*destOperandPtr,pendingIndexSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
     opSrc0A = operandDescA;
     opSrc0B = operandDescB;
-    ((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,pendingIndexSlots[0],pendingIndexSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
+    rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,pendingIndexSlots[0],pendingIndexSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
     opFlags = (opDest0 >> 0xc & 1) << 0x1c | opFlags & 0xefffffff;
     opSrc1A = operandDescA;
     opSrc1B = operandDescB;
@@ -3323,25 +3336,27 @@ int TPPStreamCompiler__FinishScalerSelect(this, destOperandPtr)
     else {
       pendingGlType = *(ushort *)(pendingSymbol + 0x2c);
     }
-    streamType = GetPPStreamTypeForGLType((uint)pendingGlType);
+    rr_ = (int)GetPPStreamTypeForGLType((uint)pendingGlType);
+    streamType = rr_;
     opFlags = (streamType & 7) << 0x17 | opFlags & 0xfc7fffff;
-    pendingLogicalSize = ParseOperand__GetLogicalSize(*(unsigned char **)(this + 0x88));
+    rr_ = (int)ParseOperand__GetLogicalSize(*(unsigned char **)(this + 0x88));
+    pendingLogicalSize = rr_;
     opFlags = (pendingLogicalSize + -1) * 0x4000000 & 0xc000000U | opFlags & 0xf3f3ffff;
-    _PPStreamAddOperation(*(undefined4 *)(this + 0x70),&opHeader,0,0);
+    rr_ = (int)_PPStreamAddOperation(*(undefined4 *)(this + 0x70),&opHeader,0,0);
     operandToFree = *destOperandPtr;
     if (operandToFree != (unsigned char *)0x0) {
-      __ZN12ParseOperandD1Ev(operandToFree);
-      __ZdlPv(operandToFree);
+      rr_ = (int)__ZN12ParseOperandD1Ev(operandToFree);
+      rr_ = (int)__ZdlPv(operandToFree);
     }
     operandToFree = pendingIndexSlots[0];
     if (pendingIndexSlots[0] != (unsigned char *)0x0) {
-      __ZN12ParseOperandD1Ev(pendingIndexSlots[0]);
-      __ZdlPv(operandToFree);
+      rr_ = (int)__ZN12ParseOperandD1Ev(pendingIndexSlots[0]);
+      rr_ = (int)__ZdlPv(operandToFree);
     }
     *destOperandPtr = *(unsigned char **)(this + 0x88);
     *(undefined4 *)(this + 0x88) = 0;
   }
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__LastOperationIndex @ 0x97bc7cd4 (36 bytes) */
@@ -3365,13 +3380,15 @@ int TPPStreamCompiler__AddOperation(this, destOperandPtr, operation, labelText, 
   char *labelText;
   uint labelLength;
 {
-  _PPStreamAddOperation(*(undefined4 *)(this + 0x70),operation,labelText,labelLength);
+  int rr_;
+  rr_ = (int)_PPStreamAddOperation(*(undefined4 *)(this + 0x70),operation,labelText,labelLength);
   if (destOperandPtr != (unsigned char **)0x0) {
-    ((int (*)())TPPStreamCompiler__FinishScalerSelect)(this,destOperandPtr);
-    return;
+    rr_ = (int)((int (*)())TPPStreamCompiler__FinishScalerSelect)(this,destOperandPtr);
+    return rr_;
   }
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi @ 0x97bc7d5c (952 bytes) */
 int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, operands, operandCount)
@@ -3379,6 +3396,7 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, oper
   unsigned char ** operands;
   int operandCount;
 {
+  int rr_;
   int aliasScanRemaining;
   int firstIndirectScanIndex;
   int aliasScanIndex;
@@ -3421,11 +3439,14 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, oper
   unsigned char * offsetOperand;
   unsigned char * tempOperandSlot [5];
   
+  rr_ = (int)this;
   firstOperand = *operands;
   if ((firstOperand != (unsigned char *)0x0) && (*(int *)(firstOperand + 0xc) != 0)) {
     *(unsigned char **)((int)this + 0x88) = firstOperand;
-    operandType = (unsigned char *)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,*operands);
-    firstOperandTemp = (unsigned char *)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+    rr_ = (int)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,*operands);
+    operandType = (unsigned char *)rr_;
+    rr_ = (int)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+    firstOperandTemp = (unsigned char *)rr_;
     *operands = firstOperandTemp;
   }
   operandIndex = 1;
@@ -3450,19 +3471,21 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, oper
         opWord13 = 0;
         opLine = recordLine;
         offsetOperand = offsetOperandOrig;
-        operandType = (unsigned char *)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,operands[operandIndex]);
-        tempOperand = (unsigned char *)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+        rr_ = (int)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,operands[operandIndex]);
+        operandType = (unsigned char *)rr_;
+        rr_ = (int)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+        tempOperand = (unsigned char *)rr_;
         offsetOperandSlotPtr = &offsetOperand;
-        ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_)(this,&tempOperand,operands + operandIndex,offsetOperandSlotPtr);
+        rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_)(this,&tempOperand,operands + operandIndex,offsetOperandSlotPtr);
         opHeader = opHeader & 0xfc03ffff | 0xe40000;
-        ((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)&operandDescA,this,tempOperand,offsetOperandSlotPtr,leftoverR7,leftoverR8);
+        rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsDestVar)((unsigned char *)&operandDescA,this,tempOperand,offsetOperandSlotPtr,leftoverR7,leftoverR8);
         opDest0 = operandDescA;
         opDest1 = operandDescB;
-        ParseOperand__RemoveDirectIndex(operands[operandIndex]);
-        ((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,operands[operandIndex],offsetOperandSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
+        rr_ = (int)ParseOperand__RemoveDirectIndex(operands[operandIndex]);
+        rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,operands[operandIndex],offsetOperandSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
         opSrc0A = operandDescA;
         opSrc0B = operandDescB;
-        ((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,offsetOperand,offsetOperandSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
+        rr_ = (int)((int (*)())TPPStreamCompiler__getOperandAsSourceVar)((unsigned char *)&operandDescA,this,offsetOperand,offsetOperandSlotPtr,leftoverR7,leftoverR8,recordLine,leftoverR10);
         opFlags = (opDest0 >> 0xc & 1) << 0x1c | opFlags & 0xefffffff;
         opSrc1A = operandDescA;
         opSrc1B = operandDescB;
@@ -3472,11 +3495,13 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, oper
         else {
           tempGlType = *(ushort *)(*(int *)tempOperand + 0x2c);
         }
-        tempStreamType = GetPPStreamTypeForGLType((uint)tempGlType);
+        rr_ = (int)GetPPStreamTypeForGLType((uint)tempGlType);
+        tempStreamType = rr_;
         opFlags = (tempStreamType & 7) << 0x17 | opFlags & 0xfc7fffff;
-        tempLogicalSize = ParseOperand__GetLogicalSize(tempOperand);
+        rr_ = (int)ParseOperand__GetLogicalSize(tempOperand);
+        tempLogicalSize = rr_;
         opFlags = (tempLogicalSize + -1) * 0x4000000 & 0xc000000U | opFlags & 0xf3f3ffff;
-        _PPStreamAddOperation(*(undefined4 *)((int)this + 0x70),&opHeader,0,0);
+        rr_ = (int)_PPStreamAddOperation(*(undefined4 *)((int)this + 0x70),&opHeader,0,0);
         aliasScanIndex = 0;
         aliasScanCursor = operands;
         if (0 < operandCount) {
@@ -3491,13 +3516,13 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi(this, oper
         }
         operandToFree = operands[operandIndex];
         if (operandToFree != (unsigned char *)0x0) {
-          __ZN12ParseOperandD1Ev(operandToFree);
-          __ZdlPv(operandToFree);
+          rr_ = (int)__ZN12ParseOperandD1Ev(operandToFree);
+          rr_ = (int)__ZdlPv(operandToFree);
         }
         operandToFree = offsetOperand;
         if (offsetOperand != (unsigned char *)0x0) {
-          __ZN12ParseOperandD1Ev(offsetOperand);
-          __ZdlPv(operandToFree);
+          rr_ = (int)__ZN12ParseOperandD1Ev(offsetOperand);
+          rr_ = (int)__ZdlPv(operandToFree);
         }
 storeOperands:
         operands[operandIndex] = tempOperand;
@@ -3520,13 +3545,15 @@ storeOperands:
   indirectOperandIndex = indirectOperandIndex + *(int *)((int)this + 0x9c);
   do {
     if (operandCount <= indirectOperandIndex) {
-      return;
+      return rr_;
     }
     if (*(int *)(operands[indirectOperandIndex] + 8) != 0) {
-      operandType = (unsigned char *)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,operands[indirectOperandIndex]);
-      tempOperandSlot[0] = (unsigned char *)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+      rr_ = (int)((int (*)())TPPStreamCompiler__newNodeFromOperand)(this,operands[indirectOperandIndex]);
+      operandType = (unsigned char *)rr_;
+      rr_ = (int)((int (*)())TPPStreamCompiler__newTemporary)(this,operandType);
+      tempOperandSlot[0] = (unsigned char *)rr_;
       operandAliased = false;
-      ((int (*)())TPPStreamCompiler__assignOperands)(this,tempOperandSlot,operands + indirectOperandIndex,0);
+      rr_ = (int)((int (*)())TPPStreamCompiler__assignOperands)(this,tempOperandSlot,operands + indirectOperandIndex,0);
       aliasScanIndex2 = 0;
       aliasScanCursor = operands;
       aliasScanRemaining = operandCount;
@@ -3534,8 +3561,8 @@ storeOperands:
 loopSetOperandToFree:
         operandToFree = operands[indirectOperandIndex];
         if (operandToFree != (unsigned char *)0x0) {
-          __ZN12ParseOperandD1Ev(operandToFree);
-          __ZdlPv(operandToFree);
+          rr_ = (int)__ZN12ParseOperandD1Ev(operandToFree);
+          rr_ = (int)__ZdlPv(operandToFree);
         }
       }
       else {
@@ -3553,6 +3580,7 @@ loopSetOperandToFree:
     }
     indirectOperandIndex = indirectOperandIndex + 1;
   } while( true );
+  return rr_;
 }
 
 /* __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_ @ 0x97bc8114 (88 bytes) */
@@ -3561,15 +3589,17 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_(this, op
   unsigned char ** operandAPtr;
   unsigned char ** operandBPtr;
 {
+  int rr_;
   unsigned char * operandCopy0;
   unsigned char * operandCopy1;
   
+  rr_ = (int)this;
   operandCopy0 = *operandAPtr;
   operandCopy1 = *operandBPtr;
-  ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,2);
+  rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,2);
   *operandAPtr = operandCopy0;
   *operandBPtr = operandCopy1;
-  return;
+  return rr_;
 }
 
 /* __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_ @ 0x97bc816c (108 bytes) */
@@ -3579,18 +3609,20 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_(this,
   unsigned char ** parseOperand2;
   unsigned char ** parseOperand3;
 {
+  int rr_;
   unsigned char * operandCopy0;
   unsigned char * operandCopy1;
   unsigned char * operandCopy2;
   
+  rr_ = (int)this;
   operandCopy0 = *parseOperand1;
   operandCopy1 = *parseOperand2;
   operandCopy2 = *parseOperand3;
-  ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,3);
+  rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,3);
   *parseOperand1 = operandCopy0;
   *parseOperand2 = operandCopy1;
   *parseOperand3 = operandCopy2;
-  return;
+  return rr_;
 }
 
 /* __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_ @ 0x97bc81d8 (128 bytes) */
@@ -3601,21 +3633,23 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_(th
   unsigned char ** parseOperand3;
   unsigned char ** parseOperand4;
 {
+  int rr_;
   unsigned char * operandCopy0;
   unsigned char * operandCopy1;
   unsigned char * operandCopy2;
   unsigned char * operandCopy3;
   
+  rr_ = (int)this;
   operandCopy0 = *parseOperand1;
   operandCopy1 = *parseOperand2;
   operandCopy2 = *parseOperand3;
   operandCopy3 = *parseOperand4;
-  ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,4);
+  rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,&operandCopy0,4);
   *parseOperand1 = operandCopy0;
   *parseOperand2 = operandCopy1;
   *parseOperand3 = operandCopy2;
   *parseOperand4 = operandCopy3;
-  return;
+  return rr_;
 }
 
 /* __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i @ 0x97bc8258 (188 bytes) */
@@ -3625,6 +3659,7 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i(this, p
   unsigned char ** parseOperand2;
   int extraOperandCount;
 {
+  int rr_;
   int remainingCount;
   unsigned char ** copyCursor;
   int allocaAdjust;
@@ -3632,6 +3667,7 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i(this, p
   unsigned char ** operandCopies;
   unsigned char * allocaBase [2];
   
+  rr_ = (int)this;
   allocaAdjust = -(extraOperandCount * 4 + 0x22U & 0xfffffff0);
   *(unsigned char **)(&STACKARG(0xffffffa0) + allocaAdjust) = ((unsigned int)__builtin_frame_address(0));
   operandCopies = (unsigned char **)((int)allocaBase + allocaAdjust);
@@ -3647,7 +3683,7 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i(this, p
       copyCursor = copyCursor + 1;
     } while (remainingCount != 0);
   }
-  ((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,operandCopies,extraOperandCount + 1);
+  rr_ = (int)((int (*)())__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandi)(this,operandCopies,extraOperandCount + 1);
   *parseOperand1 = *operandCopies;
   if (0 < extraOperandCount) {
     do {
@@ -3657,7 +3693,7 @@ int __ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i(this, p
       extraOperandCount = extraOperandCount + -1;
     } while (extraOperandCount != 0);
   }
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__getNewConstantSourceVar @ 0x97bc8314 (472 bytes) */
@@ -4120,6 +4156,7 @@ int TPPStreamCompiler__removeOrphanedCompilerTemp(this, operation, tempOperand)
   unsigned char * operation;
   unsigned char * tempOperand;
 {
+  int rr_;
   uint removedCount;
   uint chunkCount;
   int chunkList;
@@ -4136,6 +4173,7 @@ int TPPStreamCompiler__removeOrphanedCompilerTemp(this, operation, tempOperand)
   byte *nextChunk;
   uint srcOperandCount;
   
+  rr_ = (int)this;
   stillReferenced = false;
   opChunkCursor = **(int **)(*(int *)(this + 0x70) + 0x20);
   if (opChunkCursor != 0) {
@@ -4145,32 +4183,30 @@ int TPPStreamCompiler__removeOrphanedCompilerTemp(this, operation, tempOperand)
       if (srcOperandCount != 0) {
         srcSlotCursor = opChunkCursor + 0x10;
         do {
-          if (((*(uint *)(srcSlotCursor + 0xc) >> 0x17 & 7) == srcStreamType) &&
-             (*(short *)(srcSlotCursor + 0x12) == *(short *)(operation + 0x16))) {
+          if (((*(uint *)(srcSlotCursor + 0xc) >> 0x17 & 7) == srcStreamType) && (*(short *)(srcSlotCursor + 0x12) == *(short *)(operation + 0x16))) {
             stillReferenced = true;
           }
           srcSlotCursor = srcSlotCursor + 8;
           srcOperandCount = srcOperandCount - 1;
         } while (srcOperandCount != 0);
       }
-      if (((*(uint *)(opChunkCursor + 0x14) >> 0x11 & 7) == srcStreamType) &&
-         (*(short *)(opChunkCursor + 0x1a) == *(short *)(operation + 0x16))) {
+      if (((*(uint *)(opChunkCursor + 0x14) >> 0x11 & 7) == srcStreamType) && (*(short *)(opChunkCursor + 0x1a) == *(short *)(operation + 0x16))) {
         stillReferenced = true;
       }
       opChunkCursor = *(int *)(opChunkCursor + 8);
       if (opChunkCursor == 0) break;
       if (stillReferenced) {
-        return;
+        return rr_;
       }
     }
   }
   if (stillReferenced) {
-    return;
+    return rr_;
   }
-  removeResult = ParseSymbolTable__RemoveEndSymbol
-                    (*(unsigned char **)(this + 0x68),*(unsigned char **)tempOperand);
+  rr_ = (int)ParseSymbolTable__RemoveEndSymbol (*(unsigned char **)(this + 0x68),*(unsigned char **)tempOperand);
+  removeResult = rr_;
   if (removeResult == 0) {
-    return;
+    return rr_;
   }
   symbol = *(undefined4 **)tempOperand;
   chunkCount = 3;
@@ -4190,13 +4226,12 @@ int TPPStreamCompiler__removeOrphanedCompilerTemp(this, operation, tempOperand)
     }
   }
   if (symbol[0xf] != 0) {
-    TemporaryAllocator__releaseTemporary
-              (*(unsigned char **)(this + 0x60),(uint)*(ushort *)(symbol + 0xb),symbol[10]);
+    rr_ = (int)TemporaryAllocator__releaseTemporary (*(unsigned char **)(this + 0x60),(uint)*(ushort *)(symbol + 0xb),symbol[10]);
     symbol = *(undefined4 **)tempOperand;
   }
   if (symbol != (undefined4 *)0x0) {
-    __ZN11ParseSymbolD1Ev(symbol);
-    __ZdlPv(symbol);
+    rr_ = (int)__ZN11ParseSymbolD1Ev(symbol);
+    rr_ = (int)__ZdlPv(symbol);
   }
   *(undefined4 *)tempOperand = 0;
   chunkKind = *chunk;
@@ -4226,14 +4261,14 @@ checkChunkList:
     do {
       nextChunk = *(byte **)(chunk + 8);
       if (chunk == (byte *)0x0) {
-        return;
+        return rr_;
       }
       removedCount = removedCount + 1;
-      _PPStreamChunkListRemoveChunk(chunkList,chunk);
+      rr_ = (int)_PPStreamChunkListRemoveChunk(chunkList,chunk);
       chunk = nextChunk;
     } while (removedCount < chunkCount);
   }
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__copyPropagateCompilerTemp @ 0x97bc8f0c (1476 bytes) */
@@ -4656,28 +4691,30 @@ int __ZN17TPPStreamCompilerC4E11EShLanguagei(this, language, debugOptions)
   undefined4 language;
   undefined4 debugOptions;
 {
+  int rr_;
   undefined *emptyRepStorage;
   int *emptyRepRefcount;
   
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 8) = language;
   *(undefined ***)this = &PTR___ZN9TCompilerD1Ev_a7b7d850;
   *(int *)((int)this + 4) = (int)this + 0xb0;
   *(undefined4 *)((int)this + 0xc) = 0;
-  __ZN14TPoolAllocatorC1Ebii((void *)((int)this + 0x10),0,0x2000,0x10);
+  rr_ = (int)__ZN14TPoolAllocatorC1Ebii((void *)((int)this + 0x10),0,0x2000,0x10);
   *(int *)this = TPPStreamCompilerVtablePtr_a7b7bd98 + 8;
-  __ZN22ConstantAllocationListC1Ev((void *)((int)this + 0x44));
-  ((int (*)())__ZN18ParseFunctionStackC1Ev)((void *)((int)this + 0x58));
-  ((int (*)())__ZN19ParseWhileLoopStackC1Ev)((void *)((int)this + 0x5c));
+  rr_ = (int)__ZN22ConstantAllocationListC1Ev((void *)((int)this + 0x44));
+  rr_ = (int)((int (*)())__ZN18ParseFunctionStackC1Ev)((void *)((int)this + 0x58));
+  rr_ = (int)((int (*)())__ZN19ParseWhileLoopStackC1Ev)((void *)((int)this + 0x5c));
   emptyRepStorage = PTR__S_empty_rep_storage_a7b7c0f0;
   emptyRepRefcount = (int *)(PTR__S_empty_rep_storage_a7b7c0f0 + 8);
-  atomicAddWord(emptyRepRefcount,1);
+  rr_ = (int)atomicAddWord(emptyRepRefcount,1);
   *(undefined4 *)((int)this + 0xb4) = 4;
   *(undefined **)((int)this + 0xb0) = emptyRepStorage + 0xc;
-  atomicAddWord(emptyRepRefcount,1);
+  rr_ = (int)atomicAddWord(emptyRepRefcount,1);
   *(undefined4 *)((int)this + 0xbc) = 4;
   *(undefined **)((int)this + 0xb8) = emptyRepStorage + 0xc;
   *(undefined4 *)((int)this + 0xc0) = debugOptions;
-  newQueue((unsigned char *)((int)this + 0x4c));
+  rr_ = (int)newQueue((unsigned char *)((int)this + 0x4c));
   *(undefined4 *)((int)this + 0x88) = 0;
   *(undefined4 *)((int)this + 0x9c) = 1;
   *(undefined4 *)((int)this + 0x68) = 0;
@@ -4690,7 +4727,7 @@ int __ZN17TPPStreamCompilerC4E11EShLanguagei(this, language, debugOptions)
   *(undefined4 *)((int)this + 0x84) = 0;
   *(undefined4 *)((int)this + 0x60) = 0;
   *(undefined4 *)((int)this + 100) = 0;
-  return;
+  return rr_;
 }
 
 /* __ZN17TPPStreamCompilerD2Ev @ 0x97bc97d4 (8 bytes) */

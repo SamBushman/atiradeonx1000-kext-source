@@ -8184,9 +8184,10 @@ int arbProgramTableInit(context)
 }
 
 /* noop_a0f80 @ 0xa0f80 (4 bytes) */
-int noop_a0f80()
+int noop_a0f80(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* atifsInit @ 0xa0f90 (152 bytes) */

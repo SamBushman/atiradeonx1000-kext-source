@@ -128,12 +128,15 @@ int _PPParserMacroSetParamStringsCount(macro, count)
   int macro;
   undefined4 count;
 {
+  int rr_;
   undefined4 paramArray;
   
-  paramArray = _calloc(4,count);
+  rr_ = (int)macro;
+  rr_ = (int)_calloc(4,count);
+  paramArray = rr_;
   *(undefined4 *)(macro + 0xc) = paramArray;
   *(undefined4 *)(macro + 8) = count;
-  return;
+  return rr_;
 }
 
 /* _PPParserMacroSetParamString @ 0x97b7bfd8 (116 bytes) */
@@ -142,19 +145,23 @@ int _PPParserMacroSetParamString(macro, index, paramString)
   int index;
   undefined4 paramString;
 {
+  int rr_;
   int slotOffset;
   int length;
   undefined4 paramCopy;
   int paramArray;
   
-  length = _strlen(paramString);
+  rr_ = (int)macro;
+  rr_ = (int)_strlen(paramString);
+  length = rr_;
   paramArray = *(int *)(macro + 0xc);
-  paramCopy = _malloc(length + 1);
+  rr_ = (int)_malloc(length + 1);
+  paramCopy = rr_;
   slotOffset = index * 4;
   *(undefined4 *)(slotOffset + paramArray) = paramCopy;
-  _memmove(*(undefined4 *)(slotOffset + *(int *)(macro + 0xc)),paramString,length);
+  rr_ = (int)_memmove(*(undefined4 *)(slotOffset + *(int *)(macro + 0xc)),paramString,length);
   *(undefined1 *)(*(int *)(slotOffset + *(int *)(macro + 0xc)) + length) = 0;
-  return;
+  return rr_;
 }
 
 /* _PPParserPreprocessString @ 0x97b7c04c (2588 bytes) */
@@ -639,7 +646,7 @@ int _PPParserScopeAddMacro(scope, macro)
     *(undefined4 *)(macro + 0x18) = *(undefined4 *)(scope + 0xc);
   }
   *(int *)(scope + 0xc) = macro;
-  return;
+  return (int)scope;
 }
 
 /* _PPParserAddScope @ 0x97b7ce44 (60 bytes) */
@@ -660,7 +667,7 @@ int _PPParserAddScope(parser, scope)
   }
   *(int *)(parser + 0x44c) = scope;
   *(undefined4 *)(scope + 0x18) = *(undefined4 *)(parser + 0x1c);
-  return;
+  return (int)parser;
 }
 
 /* _PPParserInit @ 0x97b7ce80 (4 bytes) */
@@ -676,25 +683,31 @@ int _PPParserAttachString(parser, text, preprocess)
   int text;
   int preprocess;
 {
+  int rr_;
   int preprocessedText;
   int copy;
   int length;
   int charsLeft;
   int scanIndex;
   
+  rr_ = (int)parser;
   if (*parser == 0) {
     if (text != 0) {
       if (preprocess == 0) {
-        length = _strlen(text);
-        copy = _calloc(length + 1,1);
+        rr_ = (int)_strlen(text);
+        length = rr_;
+        rr_ = (int)_calloc(length + 1,1);
+        copy = rr_;
         *parser = copy;
-        _memmove(copy,text,length);
+        rr_ = (int)_memmove(copy,text,length);
       }
       else {
-        preprocessedText = ((int (*)())_PPParserPreprocessString)(parser,text,1);
+        rr_ = (int)((int (*)())_PPParserPreprocessString)(parser,text,1);
+        preprocessedText = rr_;
         *parser = preprocessedText;
       }
-      charsLeft = _strlen(*parser);
+      rr_ = (int)_strlen(*parser);
+      charsLeft = rr_;
       scanIndex = 0;
       parser[2] = 0;
       parser[1] = charsLeft;
@@ -710,11 +723,11 @@ int _PPParserAttachString(parser, text, preprocess)
     }
   }
   else {
-    _free(*parser);
+    rr_ = (int)_free(*parser);
     parser[1] = 0;
     *parser = 0;
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamCreate @ 0x97b7cf68 (152 bytes) */
@@ -792,9 +805,9 @@ int _PPParserScopeAttachStream(scope, stream)
       *(int *)(identifier + 0x18) = stream;
       identifier = *(int *)(identifier + 0x20);
     } while (identifier != 0);
-    return;
+    return (int)scope;
   }
-  return;
+  return (int)scope;
 }
 
 /* _PPParserParse @ 0x97b7d094 (296 bytes) */
@@ -1171,6 +1184,8 @@ int _PPStreamChunkListAddChunk(chunkList, chunk)
   int *chunkList;
   int chunk;
 {
+  int rr_;
+  rr_ = (int)chunkList;
   if (*chunkList == 0) {
     *chunkList = chunk;
     *(undefined4 *)(chunk + 4) = 0;
@@ -1182,7 +1197,8 @@ int _PPStreamChunkListAddChunk(chunkList, chunk)
   *(undefined4 *)(chunk + 8) = 0;
   chunkList[1] = chunk;
   chunkList[2] = chunkList[2] + 1;
-  return;
+  return rr_;
+
 }
 
 /* _PPStreamAddAttribBinding @ 0x97b7d96c (92 bytes) */
@@ -4365,6 +4381,7 @@ int _PPStreamChunkListGetStream(chunkList, entries, entryCount, context)
   int *entryCount;
   undefined4 context;
 {
+  int rr_;
   int entryIndex;
   int chunk;
   uint loopIndex;
@@ -4373,16 +4390,17 @@ int _PPStreamChunkListGetStream(chunkList, entries, entryCount, context)
   uint chunkEntryCount;
   undefined1 extraEntry [16];
   
+  rr_ = (int)chunkList;
   entryIndex = 0;
   chunk = *chunkList;
   *entryCount = 0;
   for (; chunk != 0; chunk = *(int *)(chunk + 8)) {
-    ((int (*)())_PPStreamChunkGetStream)(countOnlyEntry,chunk,context,&chunkEntryCount,0);
+    rr_ = (int)((int (*)())_PPStreamChunkGetStream)(countOnlyEntry,chunk,context,&chunkEntryCount,0);
     *entryCount = *entryCount + chunkEntryCount;
   }
   if (entries != 0) {
     for (chunk = *chunkList; chunk != 0; chunk = *(int *)(chunk + 8)) {
-      ((int (*)())_PPStreamChunkGetStream)(entryIndex * 8 + entries,chunk,context,&chunkEntryCount,0);
+      rr_ = (int)((int (*)())_PPStreamChunkGetStream)(entryIndex * 8 + entries,chunk,context,&chunkEntryCount,0);
       entryIndex = entryIndex + 1;
       if (1 < chunkEntryCount) {
         chunkEntryCount = chunkEntryCount - 1;
@@ -4391,7 +4409,7 @@ int _PPStreamChunkListGetStream(chunkList, entries, entryCount, context)
           entryPtr = entryIndex * 8 + entries;
           do {
             loopIndex = loopIndex + 1;
-            ((int (*)())_PPStreamChunkGetStream)(entryPtr,chunk,context,extraEntry,loopIndex);
+            rr_ = (int)((int (*)())_PPStreamChunkGetStream)(entryPtr,chunk,context,extraEntry,loopIndex);
             entryIndex = entryIndex + 1;
             entryPtr = entryPtr + 8;
           } while (loopIndex < chunkEntryCount);
@@ -4399,7 +4417,7 @@ int _PPStreamChunkListGetStream(chunkList, entries, entryCount, context)
       }
     }
   }
-  return;
+  return rr_;
 }
 
 /* _PPStreamChunkGetStream @ 0x97b823f4 (184 bytes) */

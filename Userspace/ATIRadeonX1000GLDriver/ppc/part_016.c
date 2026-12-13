@@ -110,9 +110,10 @@ int gld_clearStateBit28MarkDirty(glContext)
 }
 
 /* noop_a7ed0 @ 0xa7ed0 (4 bytes) */
-int noop_a7ed0()
+int noop_a7ed0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_updateTextureUnitState @ 0xa7ee0 (980 bytes) */
@@ -7616,9 +7617,10 @@ callSetConstantFn:
 }
 
 /* noop_b43f0 @ 0xb43f0 (4 bytes) */
-int noop_b43f0()
+int noop_b43f0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_compileILProgram @ 0xb4400 (2136 bytes) */
@@ -8228,9 +8230,10 @@ int gld_emitTextureUnitScaleParams(glContext, engineState, slotRecord)
 }
 
 /* noop_b5190 @ 0xb5190 (4 bytes) */
-int noop_b5190()
+int noop_b5190(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_emitSlotViewportTransforms @ 0xb51a0 (376 bytes) */
@@ -8316,9 +8319,10 @@ int gld_emitSlotTransformParams(glContext, engineState, slotRecord)
 }
 
 /* noop_b53f0 @ 0xb53f0 (4 bytes) */
-int noop_b53f0()
+int noop_b53f0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* gld_emitProgramStatePackets @ 0xb5400 (928 bytes) */

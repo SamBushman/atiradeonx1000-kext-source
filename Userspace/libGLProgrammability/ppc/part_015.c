@@ -27,10 +27,12 @@ int _PPCRuntimeCompilerBuildTransferSwizzle(swizzleOut, sourceComponents, reques
   int sourceComponents;
   char *requestedComponents;
 {
+  int rr_;
   char wantedComponent;
   uint loopIndex;
   undefined1 *swizzleLast;
   
+  rr_ = (int)swizzleOut;
   *swizzleOut = 0;
   swizzleOut[1] = 1;
   swizzleOut[2] = 2;
@@ -49,9 +51,10 @@ int _PPCRuntimeCompilerBuildTransferSwizzle(swizzleOut, sourceComponents, reques
     } while (loopIndex < 4);
     swizzleOut = swizzleOut + 1;
     if (swizzleLast < swizzleOut) {
-      return;
+      return rr_;
     }
   } while( true );
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerSwizzleRegisterAV @ 0x97bda13c (2444 bytes) */
@@ -166,12 +169,12 @@ checkEqualRun:
     *codeCursor = vectorReg << 0x15 | (selectors >> (equalRunStart * -4 + 0x1c & 0x3f) & 0xf) << 0x10 | vectorReg << 0xb
               | 0x1000028c;
     *(uint **)(compiler + 0xe30) = codeCursor + 1;
-    return;
+    return (int)compiler;
   }
   if (ascendingRun == 4) {
     runStart = (swizzleWord & 0x3000000) >> 0x18;
     if (runStart == 0) {
-      return;
+      return (int)compiler;
     }
     registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
     runStart = runStart << 8;
@@ -199,7 +202,7 @@ loopStoreCodeWritePtr:
       codeWritePtr = codeCursor + 1;
       *(uint **)(compiler + 0xe30) = codeWritePtr;
       if (equalRunStart == 0) {
-        return;
+        return (int)compiler;
       }
       registerFields = vectorReg << 0x15 | vectorReg << 0x10 | registerFields;
       runStart = equalRunStart;
@@ -257,7 +260,7 @@ loopStoreCodeCursor2:
           }
           *(uint **)(compiler + 0xe30) = nextCursor;
           if (equalRunStart == 0) {
-            return;
+            return (int)compiler;
           }
           registerFields = vectorReg << 0x15 | vectorReg << 0x10 | registerFields;
           runStart = equalRunStart;
@@ -324,7 +327,7 @@ loopStoreCompiler:
             *(uint **)(compiler + 0xe30) = codeCursor + 1;
           }
           if (runStart == 0) {
-            return;
+            return (int)compiler;
           }
           registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
           goto loopSetRunStart;
@@ -390,14 +393,14 @@ loopStoreCompiler:
       codeWritePtr = codeCursor + 1;
       *(uint **)(compiler + 0xe30) = codeWritePtr;
       if (runStart == 0) {
-        return;
+        return (int)compiler;
       }
       registerFields = vectorReg << 0x15 | vectorReg << 0x10 | vectorReg << 0xb;
     }
     *codeWritePtr = registerFields | (4 - runStart) * 0x100 & 0x300 | 0x1000002c;
   }
   *(uint **)(compiler + 0xe30) = codeWritePtr + 1;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerFindVariableInfo @ 0x97bdaac8 (88 bytes) */
@@ -443,6 +446,7 @@ int _PPCRuntimeCompilerLoadSourceNO(compiler, opOffsets, opBank, opSwizzle, opIn
   undefined4 element;
   int sourceSlot;
 {
+  int rr_;
   int chunkIndex;
   uint loopIndex;
   int firstRegister;
@@ -459,6 +463,7 @@ int _PPCRuntimeCompilerLoadSourceNO(compiler, opOffsets, opBank, opSwizzle, opIn
   undefined4 opFlags5Copy;
   undefined4 opTypeCopy;
   
+  rr_ = (int)compiler;
   firstRegister = sourceSlot * 4;
   opOffsetsCopy = opOffsets;
   opBankCopy = opBank;
@@ -471,21 +476,19 @@ int _PPCRuntimeCompilerLoadSourceNO(compiler, opOffsets, opBank, opSwizzle, opIn
     loopIndex = 0;
     do {
       registerIndex = firstRegister + loopIndex;
-      _PPCRuntimeCompilerBackupRegister(compiler,registerIndex);
+      rr_ = (int)_PPCRuntimeCompilerBackupRegister(compiler,registerIndex);
       loopIndex = loopIndex + 1;
-      _PPCRuntimeCompilerDirtyRegister(compiler,registerIndex);
+      rr_ = (int)_PPCRuntimeCompilerDirtyRegister(compiler,registerIndex);
     } while (loopIndex < 4);
   }
   loopIndex2 = 0;
   do {
     nextElement = loopIndex2 + 1;
-    _PPCRuntimeCompilerLoadRegister
-              (compiler,firstRegister + loopIndex2,opOffsetsCopy,opBankCopy,opSwizzleCopy,opIndexInfoCopy,
-               opStorageCopy,opFlags5Copy,opTypeCopy,opWord7,opWord8,loopIndex2);
+    rr_ = (int)_PPCRuntimeCompilerLoadRegister (compiler,firstRegister + loopIndex2,opOffsetsCopy,opBankCopy,opSwizzleCopy,opIndexInfoCopy, opStorageCopy,opFlags5Copy,opTypeCopy,opWord7,opWord8,loopIndex2);
     loopIndex2 = nextElement;
   } while (nextElement < 4);
   if ((*(unsigned char *)((unsigned char *)&(opStorageCopy) + 2)) == '\0') {
-    return;
+    return rr_;
   }
   if (sourceSlot == 0) {
     codeCursor = *(undefined4 *)(compiler + 0xe30);
@@ -500,16 +503,17 @@ int _PPCRuntimeCompilerLoadSourceNO(compiler, opOffsets, opBank, opSwizzle, opIn
     codeCursor = *(undefined4 *)(compiler + 0xe30);
     negateTemplate = &_glpNegateSourceCRTC;
   }
-  chunkIndex = _glpRTCAddAChunk_97bd7cbc(negateTemplate,codeCursor);
+  rr_ = (int)_glpRTCAddAChunk_97bd7cbc(negateTemplate,codeCursor);
+  chunkIndex = rr_;
   *(int *)(compiler + 0xe30) = *(int *)(compiler + 0xe30) + chunkIndex * 4;
 setLoopIndex:
   loopIndex = 0;
   do {
     registerIndex = firstRegister + loopIndex;
     loopIndex = loopIndex + 1;
-    _PPCRuntimeCompilerDirtyRegister(compiler,registerIndex);
+    rr_ = (int)_PPCRuntimeCompilerDirtyRegister(compiler,registerIndex);
   } while (loopIndex < 4);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerLoadSourceAV @ 0x97bdac7c (268 bytes) */
@@ -527,6 +531,7 @@ int _PPCRuntimeCompilerLoadSourceAV(compiler, opOffsets, opBank, opSwizzle, opIn
   int element;
   int sourceSlot;
 {
+  int rr_;
   uint *codeCursor;
   int opOffsetsElement;
   undefined4 opBankCopy;
@@ -536,6 +541,7 @@ int _PPCRuntimeCompilerLoadSourceAV(compiler, opOffsets, opBank, opSwizzle, opIn
   undefined4 opFlags5Copy;
   undefined4 opTypeCopy;
   
+  rr_ = (int)compiler;
   opOffsetsElement = opOffsets;
   opBankCopy = opBank;
   opSwizzleCopy = opSwizzle;
@@ -544,21 +550,19 @@ int _PPCRuntimeCompilerLoadSourceAV(compiler, opOffsets, opBank, opSwizzle, opIn
   opFlags5Copy = opFlags5;
   opTypeCopy = opType;
   if ((*(uint *)(compiler + 0xe50) & 4) != 0) {
-    _PPCRuntimeCompilerBackupRegister(compiler,sourceSlot);
-    _PPCRuntimeCompilerDirtyRegister(compiler,sourceSlot);
+    rr_ = (int)_PPCRuntimeCompilerBackupRegister(compiler,sourceSlot);
+    rr_ = (int)_PPCRuntimeCompilerDirtyRegister(compiler,sourceSlot);
   }
   opOffsetsElement = opOffsetsElement + element * 0x10;
-  _PPCRuntimeCompilerLoadRegister
-            (compiler,sourceSlot,opOffsetsElement,opBankCopy,opSwizzleCopy,opIndexInfoCopy,
-             opStorageCopy,opFlags5Copy,opTypeCopy,opWord7,opWord8,0);
+  rr_ = (int)_PPCRuntimeCompilerLoadRegister (compiler,sourceSlot,opOffsetsElement,opBankCopy,opSwizzleCopy,opIndexInfoCopy, opStorageCopy,opFlags5Copy,opTypeCopy,opWord7,opWord8,0);
   if ((*(unsigned char *)((unsigned char *)&(opStorageCopy) + 2)) != '\0') {
     codeCursor = *(uint **)(compiler + 0xe30);
     *codeCursor = sourceSlot << 0x15 | sourceSlot << 0x10 | 0x10003cc4;
     *(uint **)(compiler + 0xe30) = codeCursor + 1;
-    _PPCRuntimeCompilerDirtyRegister(compiler,sourceSlot);
-    return;
+    rr_ = (int)_PPCRuntimeCompilerDirtyRegister(compiler,sourceSlot);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerWriteDestinationNO @ 0x97bdad88 (368 bytes) */
@@ -1090,7 +1094,7 @@ int _PPCRuntimeCompilerWriteEpilogNO(compiler)
   *codeCursor = 0x7ca32b78;
   codeCursor[1] = 0x4e800020;
   *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerWritePrologAV @ 0x97bdbb18 (1132 bytes) */
@@ -1368,7 +1372,7 @@ checkProgramInfo:
     codeCursor[1] = immediateHalf | 0x39ef0000;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 3;
   }
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerLoop @ 0x97bdc2d8 (92 bytes) */
@@ -1383,12 +1387,12 @@ int _PPCRuntimeCompilerLoop(compiler)
   if (wordsBack < 0x1fff) {
     *codeCursor = wordsBack * -4 & 0xfffc | 0x42000000;
     *(uint **)(compiler + 0xe30) = codeCursor + 1;
-    return;
+    return (int)compiler;
   }
   *codeCursor = 0x42400008;
   codeCursor[1] = (~wordsBack & 0xffffff) << 2 | 0x48000000;
   *(uint **)(compiler + 0xe30) = codeCursor + 2;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerCompileNO @ 0x97bdc334 (5348 bytes) */
@@ -4840,9 +4844,12 @@ int _PPCTextureSamplerCreate()
 int _PPCTextureSamplerInitialise(sampler)
   int sampler;
 {
+  int rr_;
+  rr_ = (int)sampler;
   *(undefined4 *)(sampler + 0x18) = 0xffffffff;
   *(undefined4 *)(sampler + 0x14) = 0xffffffff;
-  return;
+  return rr_;
+
 }
 
 /* _PPCTextureSamplerAttachGLDContext @ 0x97be1c08 (8 bytes) */
@@ -4850,8 +4857,11 @@ int _PPCTextureSamplerAttachGLDContext(sampler, gldContext)
   undefined4 *sampler;
   undefined4 gldContext;
 {
+  int rr_;
+  rr_ = (int)sampler;
   *sampler = gldContext;
-  return;
+  return rr_;
+
 }
 
 /* _PPCTextureSamplerSetProjectionEnabled @ 0x97be1c10 (8 bytes) */
@@ -4860,7 +4870,7 @@ int _PPCTextureSamplerSetProjectionEnabled(sampler, projectionEnabled)
   undefined4 projectionEnabled;
 {
   *(undefined4 *)(sampler + 0x20) = projectionEnabled;
-  return;
+  return (int)sampler;
 }
 
 /* _PPCTextureSamplerSetLodBiasEnabled @ 0x97be1c18 (8 bytes) */
@@ -4869,15 +4879,15 @@ int _PPCTextureSamplerSetLodBiasEnabled(sampler, lodBiasEnabled)
   undefined4 lodBiasEnabled;
 {
   *(undefined4 *)(sampler + 0x24) = lodBiasEnabled;
-  return;
+  return (int)sampler;
 }
 
 /* _PPCTextureSamplerAttachDerivatives @ 0x97be1c20 (12 bytes) */
-void _PPCTextureSamplerAttachDerivatives(int sampler,undefined4 derivatives,double derivativeScale)
+int _PPCTextureSamplerAttachDerivatives(int sampler,undefined4 derivatives,double derivativeScale)
 {
   *(float *)(sampler + 0x10) = (float)derivativeScale;
   *(undefined4 *)(sampler + 0xc) = derivatives;
-  return;
+  return (int)sampler;
 }
 
 /* _glpRTCAddAChunk_97be1c2c @ 0x97be1c2c (48 bytes) */
@@ -6361,9 +6371,12 @@ int _PPCRasterOpMachineCreate()
 int _PPCRasterOpMachineInitialise(machine)
   undefined4 *machine;
 {
+  int rr_;
+  rr_ = (int)machine;
   machine[1] = 0;
   *machine = 0;
-  return;
+  return rr_;
+
 }
 
 /* _PPCRasterOpMachineAttachEmulatorContext @ 0x97be43bc (8 bytes) */
@@ -6371,8 +6384,11 @@ int _PPCRasterOpMachineAttachEmulatorContext(machine, emulatorContext)
   undefined4 *machine;
   undefined4 emulatorContext;
 {
+  int rr_;
+  rr_ = (int)machine;
   *machine = emulatorContext;
-  return;
+  return rr_;
+
 }
 
 /* _PPCRasterOpMachineAttachRuntimeCompiler @ 0x97be43c4 (8 bytes) */
@@ -6381,7 +6397,7 @@ int _PPCRasterOpMachineAttachRuntimeCompiler(machine, runtimeCompiler)
   undefined4 runtimeCompiler;
 {
   *(undefined4 *)(machine + 4) = runtimeCompiler;
-  return;
+  return (int)machine;
 }
 
 /* _PPCRasterOpMachine_DepthTestRTCAV @ 0x97be43cc (272 bytes) */

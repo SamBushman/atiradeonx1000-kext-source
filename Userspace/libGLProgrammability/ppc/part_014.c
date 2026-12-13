@@ -1,11 +1,11 @@
 #include "decls.h"
 
 /* _InterpreterTextureSamplerAttachDerivatives @ 0x97bd3614 (12 bytes) */
-void _InterpreterTextureSamplerAttachDerivatives(int sampler,undefined4 derivatives,double derivativeScale)
+int _InterpreterTextureSamplerAttachDerivatives(int sampler,undefined4 derivatives,double derivativeScale)
 {
   *(float *)(sampler + 0x10) = (float)derivativeScale;
   *(undefined4 *)(sampler + 0xc) = derivatives;
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerSampleTexel1D @ 0x97bd3620 (512 bytes) */
@@ -333,7 +333,7 @@ checkWrapModeR:
   }
   if (wrapModeR < 0x2902) {
     if (wrapModeR != 0x2900) {
-      return;
+      return (int)sampler;
     }
 loopSetWrappedR:
     wrappedR = texelCoord[2];
@@ -342,15 +342,15 @@ loopSetWrappedR:
 loopCheckClampLimitR:
       if (clampLimitR < wrappedR) {
         texelCoord[2] = clampLimitR;
-        return;
+        return (int)sampler;
       }
-      return;
+      return (int)sampler;
     }
   }
   else {
     if (wrapModeR == 0x812d) goto loopSetWrappedR;
     if (wrapModeR != 0x812f) {
-      return;
+      return (int)sampler;
     }
     wrappedR = texelCoord[2];
     if (-1 < (int)wrappedR) {
@@ -361,7 +361,7 @@ loopCheckClampLimitR:
   wrappedR = 0;
 storeTexelCoord:
   texelCoord[2] = wrappedR;
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerCalculateLambda1D @ 0x97bd3e38 (276 bytes) */
@@ -1273,30 +1273,30 @@ int _InterpreterTextureSamplerLoadTexel1D(sampler, texelData, unusedLevelRecord,
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)(texelData + *texelCoord * 0x10);
@@ -1304,7 +1304,7 @@ int _InterpreterTextureSamplerLoadTexel1D(sampler, texelData, unusedLevelRecord,
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerLoadTexel2D @ 0x97bd55dc (188 bytes) */
@@ -1321,30 +1321,30 @@ int _InterpreterTextureSamplerLoadTexel2D(sampler, texelData, levelRecord, texel
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)(texelData + (texelCoord[1] * *levelRecord + *texelCoord) * 0x10);
@@ -1352,7 +1352,7 @@ int _InterpreterTextureSamplerLoadTexel2D(sampler, texelData, levelRecord, texel
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterTextureSamplerLoadTexel3D @ 0x97bd5698 (204 bytes) */
@@ -1369,30 +1369,30 @@ int _InterpreterTextureSamplerLoadTexel3D(sampler, texelData, levelRecord, texel
   texelType = *(uint *)(*(int *)(sampler + 4) + 0xae4);
   if (texelType < 0x8368) {
     if (0x8365 < texelType) {
-      return;
+      return (int)sampler;
     }
     if (texelType != 0x1406) {
       if (texelType < 0x1407) {
         if (texelType == 0x1401) {
-          return;
+          return (int)sampler;
         }
       }
       else {
         if (texelType == 0x8033) {
-          return;
+          return (int)sampler;
         }
         if (texelType == 0x8363) {
-          return;
+          return (int)sampler;
         }
       }
     }
   }
   else {
     if (texelType == 0x8815) {
-      return;
+      return (int)sampler;
     }
     if ((0x8815 < texelType) && (texelType - 0x881a < 2)) {
-      return;
+      return (int)sampler;
     }
   }
   texelPtr = (undefined4 *)
@@ -1401,7 +1401,7 @@ int _InterpreterTextureSamplerLoadTexel3D(sampler, texelData, levelRecord, texel
   texelOut[1] = texelPtr[1];
   texelOut[2] = texelPtr[2];
   texelOut[3] = texelPtr[3];
-  return;
+  return (int)sampler;
 }
 
 /* _InterpreterNoiseGeneratorCreate @ 0x97bd5764 (60 bytes) */
@@ -1487,7 +1487,7 @@ int _InterpreterNoiseGeneratorSmoothHermiteCurve(noise, fraction, curve)
   fractionD = (double)fraction[3];
   twiceD = fractionD + fractionD; GH_NOFUSE(twiceD);
   curve[3] = (float)((double)(float)(fractionD * fractionD) * (threeConst - twiceD));
-  return;
+  return (int)noise;
 }
 
 /* _InterpreterNoiseGeneratorInterpolate @ 0x97bd5958 (100 bytes) */
@@ -1502,7 +1502,7 @@ int _InterpreterNoiseGeneratorInterpolate(noise, vecA, vecB, weight, result)
   result[1] = weight[1] * (vecB[1] - vecA[1]) + vecA[1];
   result[2] = weight[2] * (vecB[2] - vecA[2]) + vecA[2];
   result[3] = weight[3] * (vecB[3] - vecA[3]) + vecA[3];
-  return;
+  return (int)noise;
 }
 
 /* _InterpreterNoiseGeneratorInterpolatedNoise1D @ 0x97bd59bc (476 bytes) */
@@ -1884,9 +1884,12 @@ int _InterpreterRasterOpMachineCreate()
 int _InterpreterRasterOpMachineInitialise(rasterOp)
   undefined4 *rasterOp;
 {
+  int rr_;
+  rr_ = (int)rasterOp;
   rasterOp[1] = 0;
   *rasterOp = 0;
-  return;
+  return rr_;
+
 }
 
 /* _InterpreterRasterOpMachineAttachEmulatorContext @ 0x97bd6404 (8 bytes) */
@@ -1894,8 +1897,11 @@ int _InterpreterRasterOpMachineAttachEmulatorContext(rasterOp, emulator)
   undefined4 *rasterOp;
   undefined4 emulator;
 {
+  int rr_;
+  rr_ = (int)rasterOp;
   *rasterOp = emulator;
-  return;
+  return rr_;
+
 }
 
 /* _InterpreterRasterOpMachineAttachRuntimeCompiler @ 0x97bd640c (8 bytes) */
@@ -1904,7 +1910,7 @@ int _InterpreterRasterOpMachineAttachRuntimeCompiler(rasterOp, compiler)
   undefined4 compiler;
 {
   *(undefined4 *)(rasterOp + 4) = compiler;
-  return;
+  return (int)rasterOp;
 }
 
 /* _InterpreterRasterOpMachine_DepthTest @ 0x97bd6414 (236 bytes) */
@@ -2693,7 +2699,7 @@ int _InterpreterRasterOpMachine_BufferMask(machine, newColor, oldColor, outColor
     selectedChannel = newColor[3];
   }
   outColor[3] = selectedChannel;
-  return;
+  return (int)machine;
 }
 
 /* _InterpreterRasterOpMachineCalculateBlendingFactors @ 0x97bd78f4 (664 bytes) */
@@ -3049,7 +3055,7 @@ int _PPCRuntimeCompilerAttachEmulatorProgram(compiler, program)
   undefined4 program;
 {
   *(undefined4 *)(compiler + 0xe24) = program;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerSetOptionFlags @ 0x97bd7f74 (16 bytes) */
@@ -3058,7 +3064,7 @@ int _PPCRuntimeCompilerSetOptionFlags(compiler, optionFlags)
   uint optionFlags;
 {
   *(uint *)(compiler + 0xe50) = *(uint *)(compiler + 0xe50) | optionFlags;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerCalculateIndirectAddress @ 0x97bd7f84 (224 bytes) */
@@ -3090,7 +3096,7 @@ int _PPCRuntimeCompilerCalculateIndirectAddress(compiler, elementAddress, bankIn
   codeCursor[4] = *(ushort *)(bankIndex * 0xc + *(int *)(compiler + 0xe24) + 0x82) | 0x62f70000;
   codeCursor[5] = 0x7defba14;
   *(uint **)(compiler + 0xe30) = codeCursor + 6;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerLoadRegister @ 0x97bd8064 (2736 bytes) */
@@ -3720,9 +3726,11 @@ setCodeCursor2:
 int _PPCRuntimeCompilerSaveAllTemporariesToMemory(compiler)
   int compiler;
 {
+  int rr_;
   uint recordIndex;
   uint loopIndex;
   
+  rr_ = (int)compiler;
   loopIndex = 0;
   do {
     recordIndex = loopIndex;
@@ -3730,12 +3738,12 @@ int _PPCRuntimeCompilerSaveAllTemporariesToMemory(compiler)
       recordIndex = loopIndex + 0x20;
     }
     if (*(short *)(recordIndex * 0x38 + compiler + 0x18) == 0) {
-      ((int (*)())_PPCRuntimeCompilerSaveRegisterToMemory)(compiler,loopIndex);
-      ((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerSaveRegisterToMemory)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
     }
     loopIndex = loopIndex + 1;
   } while (loopIndex < 0x20);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerSaveRegisterToMemory @ 0x97bd93ec (1400 bytes) */
@@ -3967,7 +3975,7 @@ int _PPCRuntimeCompilerDirtyRegister(compiler, regIndex)
   *(undefined1 *)(record + 0x11) = 0xff;
   *(undefined1 *)(record + 0x12) = 0xff;
   *(undefined4 *)(record + 0x30) = 0;
-  return;
+  return (int)compiler;
 }
 
 /* _PPCRuntimeCompilerDirtyRegistersWithData @ 0x97bd99d4 (436 bytes) */
@@ -4054,10 +4062,12 @@ int _PPCRuntimeCompilerDirtyRegistersWithData(compiler, opOffsets, opBank, opSwi
 int _PPCRuntimeCompilerDirtyRegistersWithIndirectData(compiler)
   int compiler;
 {
+  int rr_;
   int recordOffset;
   uint loopIndex;
   char *indirectFlag;
   
+  rr_ = (int)compiler;
   recordOffset = 0;
   if (*(int *)(compiler + 0xe4c) != 0) {
     recordOffset = 0x20;
@@ -4067,23 +4077,25 @@ int _PPCRuntimeCompilerDirtyRegistersWithIndirectData(compiler)
   indirectFlag = (char *)(recordOffset + compiler + 0x1b);
   do {
     if ((*(int *)(recordOffset + compiler) == 0) && (*indirectFlag != '\0')) {
-      ((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
     }
     loopIndex = loopIndex + 1;
     recordOffset = recordOffset + 0x38;
     indirectFlag = indirectFlag + 0x38;
   } while (loopIndex < 0x20);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerDirtyRegistersContainingAttributes @ 0x97bd9c10 (136 bytes) */
 int _PPCRuntimeCompilerDirtyRegistersContainingAttributes(compiler)
   int compiler;
 {
+  int rr_;
   int recordOffset;
   uint loopIndex;
   short *storageClass;
   
+  rr_ = (int)compiler;
   recordOffset = 0;
   if (*(int *)(compiler + 0xe4c) != 0) {
     recordOffset = 0x20;
@@ -4093,23 +4105,25 @@ int _PPCRuntimeCompilerDirtyRegistersContainingAttributes(compiler)
   storageClass = (short *)(recordOffset + compiler + 0x18);
   do {
     if ((*(int *)(recordOffset + compiler) == 0) && (*storageClass == 2)) {
-      ((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
     }
     loopIndex = loopIndex + 1;
     recordOffset = recordOffset + 0x38;
     storageClass = storageClass + 0x1c;
   } while (loopIndex < 0x20);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerDirtyRegistersContainingTemps @ 0x97bd9c98 (136 bytes) */
 int _PPCRuntimeCompilerDirtyRegistersContainingTemps(compiler)
   int compiler;
 {
+  int rr_;
   int recordOffset;
   uint loopIndex;
   short *storageClass;
   
+  rr_ = (int)compiler;
   recordOffset = 0;
   if (*(int *)(compiler + 0xe4c) != 0) {
     recordOffset = 0x20;
@@ -4119,23 +4133,25 @@ int _PPCRuntimeCompilerDirtyRegistersContainingTemps(compiler)
   storageClass = (short *)(recordOffset + compiler + 0x18);
   do {
     if ((*(int *)(recordOffset + compiler) == 0) && (*storageClass == 0)) {
-      ((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
     }
     loopIndex = loopIndex + 1;
     recordOffset = recordOffset + 0x38;
     storageClass = storageClass + 0x1c;
   } while (loopIndex < 0x20);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerDirtyRegistersContainingParams @ 0x97bd9d20 (136 bytes) */
 int _PPCRuntimeCompilerDirtyRegistersContainingParams(compiler)
   int compiler;
 {
+  int rr_;
   int firstRegister;
   uint loopIndex;
   int *record;
   
+  rr_ = (int)compiler;
   firstRegister = 0;
   if (*(int *)(compiler + 0xe4c) != 0) {
     firstRegister = 0x20;
@@ -4144,12 +4160,12 @@ int _PPCRuntimeCompilerDirtyRegistersContainingParams(compiler)
   record = (int *)(firstRegister * 0x38 + compiler);
   do {
     if (((*record == 0) && (record[3] == 3)) && (record[0xd] == 0)) {
-      ((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
+      rr_ = (int)((int (*)())_PPCRuntimeCompilerDirtyRegister)(compiler,loopIndex);
     }
     loopIndex = loopIndex + 1;
     record = record + 0xe;
   } while (loopIndex < 0x20);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerSetRegister @ 0x97bd9da8 (148 bytes) */
@@ -4168,10 +4184,12 @@ int _PPCRuntimeCompilerSetRegister(compiler, regIndex, opOffsets, opBank, opSwiz
   undefined4 recordFlag;
   undefined4 element;
 {
+  int rr_;
   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots), FOLLOWED BY the three stack arguments opType / opWord7 / opWord8 (entry-sp + 0x38..0x40): the stock copies nine contiguous words from opOffsets with one _memcpy, so the block must be nine words long (#258: an eight-word array made the copy read three words of whatever the rebuilt frame holds behind it) */
   unsigned int ghidra_home[11] = { compiler, regIndex, opOffsets, opBank, opSwizzle, opIndexInfo, opStorage, opFlags5, opType, opWord7, opWord8 };
   int record;
   
+  rr_ = (int)compiler;
   if (*(int *)(compiler + 0xe4c) != 0) {
     regIndex = regIndex + 0x20;
   }
@@ -4184,11 +4202,11 @@ int _PPCRuntimeCompilerSetRegister(compiler, regIndex, opOffsets, opBank, opSwiz
   (*(unsigned int *)((unsigned char *)ghidra_home + 20)) = opIndexInfo;
   (*(unsigned int *)((unsigned char *)ghidra_home + 24)) = opStorage;
   (*(unsigned int *)((unsigned char *)ghidra_home + 28)) = opFlags5;
-  _memcpy(record + 8,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),0x24);
+  rr_ = (int)_memcpy(record + 8,&(*(unsigned int *)((unsigned char *)ghidra_home + 8)),0x24);
   *(undefined4 *)(record + 0x34) = recordFlag;
   *(undefined4 *)(record + 0x30) = *(undefined4 *)(compiler + 0xe44);
   *(int *)(compiler + 0xe44) = *(int *)(compiler + 0xe44) + 1;
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerRegisterContainsData @ 0x97bd9e3c (560 bytes) */

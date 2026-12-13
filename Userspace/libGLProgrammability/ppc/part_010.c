@@ -177,14 +177,14 @@ int TemporaryAllocator__releaseTemporary(this, glType, slotIdx)
       classIdx = 0x17;
       if (glType != 0x7ffe) {
         if (glType != 0x7fff) {
-          return;
+          return (int)this;
         }
         classIdx = 0x18;
       }
     }
   }
   *(undefined4 *)(slotIdx * 4 + *(int *)(this + classIdx * 4)) = 0;
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__ClearName @ 0x97bba108 (72 bytes) */
@@ -282,6 +282,8 @@ int __ZN11ParseSymbolC1Ev(this)
 int __ZN11ParseSymbolC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 8) = 0;
   *(undefined2 *)((int)this + 0x2c) = 0;
   *(undefined4 *)((int)this + 0x28) = 0xffffffff;
@@ -308,7 +310,8 @@ int __ZN11ParseSymbolC4Ev(this)
   *(undefined4 *)((int)this + 0x58) = 0;
   *(undefined4 *)((int)this + 0x54) = 0;
   *(undefined4 *)((int)this + 4) = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN11ParseSymbolD2Ev @ 0x97bba218 (8 bytes) */
@@ -501,6 +504,7 @@ int __ZN11ParseSymbolC4ERKS_(this, parseSymbol)
   void *this;
   unsigned char * parseSymbol;
 {
+  int rr_;
   undefined4 field54;
   undefined4 field34;
   undefined4 field48;
@@ -519,6 +523,7 @@ int __ZN11ParseSymbolC4ERKS_(this, parseSymbol)
   undefined4 field3c;
   uint loopIdx;
   
+  rr_ = (int)this;
   openGLType = *(undefined2 *)(parseSymbol + 0x2c);
   field28 = *(undefined4 *)(parseSymbol + 0x28);
   loopIdx = 0;
@@ -536,11 +541,11 @@ int __ZN11ParseSymbolC4ERKS_(this, parseSymbol)
   *(undefined4 *)((int)this + 4) = 0;
   *(undefined4 *)((int)this + 8) = 0;
   *(undefined4 *)((int)this + 0x50) = 0;
-  ((int (*)())ParseSymbol__SetParseTreeType)(this,parseTreeType);
+  rr_ = (int)((int (*)())ParseSymbol__SetParseTreeType)(this,parseTreeType);
   field48 = *(undefined4 *)(parseSymbol + 0x48);
   *(undefined4 *)((int)this + 0x10) = *(undefined4 *)(parseSymbol + 0x10);
   *(undefined4 *)((int)this + 0x48) = field48;
-  ((int (*)())ParseSymbol__ResolveOpenGLType)(this);
+  rr_ = (int)((int (*)())ParseSymbol__ResolveOpenGLType)(this);
   field34 = *(undefined4 *)(parseSymbol + 0x34);
   field38 = *(undefined4 *)(parseSymbol + 0x38);
   field3c = *(undefined4 *)(parseSymbol + 0x3c);
@@ -557,7 +562,7 @@ int __ZN11ParseSymbolC4ERKS_(this, parseSymbol)
   *(undefined4 *)((int)this + 0x5c) = field5c;
   *(undefined4 *)((int)this + 0x58) = field58;
   *(undefined4 *)((int)this + 0x40) = field40;
-  ((int (*)())ParseSymbol__SetName)(this,name);
+  rr_ = (int)((int (*)())ParseSymbol__SetName)(this,name);
   *(undefined4 *)((int)this + 0x24) = 0;
   directIndexCount = *(int *)(parseSymbol + 0x24);
   field54 = *(undefined4 *)(parseSymbol + 0x54);
@@ -565,12 +570,13 @@ int __ZN11ParseSymbolC4ERKS_(this, parseSymbol)
   *(undefined4 *)((int)this + 0x54) = field54;
   if (directIndexCount != 0) {
     do {
-      directIndex = ((int (*)())ParseSymbol__GetDirectIndex)(parseSymbol,loopIdx);
+      rr_ = (int)((int (*)())ParseSymbol__GetDirectIndex)(parseSymbol,loopIdx);
+      directIndex = rr_;
       loopIdx = loopIdx + 1;
-      ((int (*)())ParseSymbol__AddDirectIndex)(this,directIndex);
+      rr_ = (int)((int (*)())ParseSymbol__AddDirectIndex)(this,directIndex);
     } while (loopIdx < *(uint *)(parseSymbol + 0x24));
   }
-  return;
+  return rr_;
 }
 
 /* ParseSymbol__operator_ @ 0x97bba3cc (328 bytes) */
@@ -827,21 +833,24 @@ int ParseSymbol__SetParseTreeType(this, type)
   unsigned char * this;
   unsigned char * type;
 {
+  int rr_;
   undefined2 arraySize;
   int typeIsArray;
   
+  rr_ = (int)this;
   *(unsigned char **)(this + 0xc) = type;
   if (type != (unsigned char *)0x0) {
-    typeIsArray = (**(code **)(*(int *)type + 0x38))(type);
+    rr_ = (int)(**(code **)(*(int *)type + 0x38))(type);
+    typeIsArray = rr_;
     arraySize = 1;
     if (typeIsArray != 0) {
       arraySize = *(undefined2 *)(type + 6);
     }
     *(undefined2 *)(this + 0x2e) = arraySize;
-    ((int (*)())ParseSymbol__ResolveOpenGLType)(this);
-    return;
+    rr_ = (int)((int (*)())ParseSymbol__ResolveOpenGLType)(this);
+    return rr_;
   }
-  return;
+  return rr_;
 }
 
 /* ParseSymbol__SetChunk @ 0x97bba8c8 (84 bytes) */
@@ -970,9 +979,9 @@ int ParseSymbol__RemoveNameBackToChar(this, stopChar)
       *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + (int)*chPtr;
       newLen = newLen + -1;
     } while (newLen != 0);
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__ChangeArrayNameForArrayIndex @ 0x97bbab44 (424 bytes) */
@@ -1055,10 +1064,13 @@ int ParseSymbol__ChangeArrayNameForArrayIndex(this, bracketLevel, newIndex)
 int ParseSymbol__RemoveArrayIndex(this)
   unsigned char * this;
 {
+  int rr_;
+  rr_ = (int)this;
   if (*(char *)(*(int *)(this + 0x14) + *(int *)(this + 0x20) + -1) != ']') {
-    return;
+    return rr_;
   }
   return RemoveNameBackToChar(this,0x5b);
+
 }
 
 /* ParseSymbol__TrimNameToBase @ 0x97bbad10 (156 bytes) */
@@ -1085,7 +1097,7 @@ int ParseSymbol__TrimNameToBase(this)
   hashIdx = 0;
   *(undefined4 *)(this + 0x1c) = 0;
   if (nameLen < 1) {
-    return;
+    return (int)this;
   }
   do {
     name = (char *)(*(int *)(this + 0x14) + hashIdx);
@@ -1093,7 +1105,7 @@ int ParseSymbol__TrimNameToBase(this)
     *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + (int)*name;
     nameLen = nameLen + -1;
   } while (nameLen != 0);
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__AddDirectIndex @ 0x97bbadac (196 bytes) */
@@ -1153,9 +1165,9 @@ int ParseSymbol__PopDirectIndex(this)
       *(undefined4 *)(byteOffset + *(int *)(this + 0x18)) =
            *(undefined4 *)(byteOffset + *(int *)(this + 0x18) + 4);
     } while (loopIndex < *(uint *)(this + 0x24));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__RemoveDirectIndex @ 0x97bbaeb0 (16 bytes) */
@@ -1163,7 +1175,7 @@ int ParseSymbol__RemoveDirectIndex(this)
   unsigned char * this;
 {
   *(int *)(this + 0x24) = *(int *)(this + 0x24) + -1;
-  return;
+  return (int)this;
 }
 
 /* ParseSymbol__GetDirectIndex @ 0x97bbaec0 (16 bytes) */
@@ -1326,6 +1338,8 @@ int __ZN12ParseOperandC1Ev(this)
 int __ZN12ParseOperandC4Ev(this)
   void *this;
 {
+  int rr_;
+  rr_ = (int)this;
   *(undefined4 *)((int)this + 0x2c) = 0;
   *(undefined4 *)this = 0;
   *(undefined4 *)((int)this + 4) = 0;
@@ -1338,7 +1352,8 @@ int __ZN12ParseOperandC4Ev(this)
   *(undefined4 *)((int)this + 0x10) = 0;
   *(undefined4 *)((int)this + 0x14) = 0;
   *(undefined4 *)((int)this + 0x28) = 0;
-  return;
+  return rr_;
+
 }
 
 /* __ZN12ParseOperandC2ERKS_ @ 0x97bbb228 (4 bytes) */
@@ -1603,18 +1618,20 @@ int __ZeqRK12ParseOperandS1_(parseOperand1, parseOperand2)
 int ParseOperand__Clear(this)
   unsigned char * this;
 {
+  int rr_;
   *(undefined4 *)this = 0;
   *(undefined4 *)(this + 4) = 0;
   *(undefined4 *)(this + 8) = 0;
   *(undefined4 *)(this + 0xc) = 0;
   *(undefined2 *)(this + 0x18) = 0;
   *(undefined4 *)(this + 0x24) = 0;
-  ClearDirectIndex(this);
-  ParseOperand__ClearSwizzles(this);
+  rr_ = (int)ClearDirectIndex(this);
+  rr_ = (int)ParseOperand__ClearSwizzles(this);
   *(undefined4 *)(this + 0x2c) = 0;
   *(undefined4 *)(this + 0x28) = 0;
-  return;
-}
+  return rr_;
+
+  rr_ = (int)this;}
 
 /* ParseOperand__AddDirectIndex @ 0x97bbb68c (196 bytes) */
 int ParseOperand__AddDirectIndex(this, directIndex)
@@ -1673,9 +1690,9 @@ int ParseOperand__PopDirectIndex(this)
       *(undefined4 *)(byteOffset + *(int *)(this + 0x1c)) =
            *(undefined4 *)(byteOffset + *(int *)(this + 0x1c) + 4);
     } while (loopIndex < *(uint *)(this + 0x20));
-    return;
+    return (int)this;
   }
-  return;
+  return (int)this;
 }
 
 /* ParseOperand__RemoveDirectIndex @ 0x97bbb790 (16 bytes) */
@@ -1683,7 +1700,7 @@ int ParseOperand__RemoveDirectIndex(this)
   unsigned char * this;
 {
   *(int *)(this + 0x20) = *(int *)(this + 0x20) + -1;
-  return;
+  return (int)this;
 }
 
 /* ParseOperand__GetDirectIndex @ 0x97bbb7a0 (16 bytes) */
@@ -2120,6 +2137,6 @@ int ParseOperand__RemoveSwizzle(this)
   unsigned char * this;
 {
   *(int *)(this + 0x14) = *(int *)(this + 0x14) + -1;
-  return;
+  return (int)this;
 }
 

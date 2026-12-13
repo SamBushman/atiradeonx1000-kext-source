@@ -803,9 +803,10 @@ int _gldFreeVertexBuffer(ctx, vertexBuffer)
 }
 
 /* _gldCompleteVertexBuffer @ 0x1b1d0 (4 bytes) */
-int _gldCompleteVertexBuffer()
+int _gldCompleteVertexBuffer(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gldAllocVertexBuffer @ 0x1b1e0 (676 bytes) */
@@ -950,9 +951,10 @@ int gld_updateYInvertedFlag(ctx)
 }
 
 /* noop_1b4f0 @ 0x1b4f0 (4 bytes) */
-int noop_1b4f0()
+int noop_1b4f0(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* returnOne_1b500 @ 0x1b500 (8 bytes) */
@@ -5138,9 +5140,10 @@ int gld_emitCopyBlitPacket(ctx, srcX, srcY, width, height, destX, destY, destEnd
 }
 
 /* noop_22280 @ 0x22280 (4 bytes) */
-int noop_22280()
+int noop_22280(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gldUpdateDispatch @ 0x22290 (2632 bytes) */

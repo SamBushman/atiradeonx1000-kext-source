@@ -540,9 +540,10 @@ int _gldCreateFramebuffer(ctx, framebufferOut, initialWord0, initialWord1)
 }
 
 /* _gldReclaimFramebuffer @ 0x7ce0 (4 bytes) */
-int _gldReclaimFramebuffer()
+int _gldReclaimFramebuffer(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gldDestroyFramebuffer @ 0x7cf0 (96 bytes) */
