@@ -1,0 +1,21 @@
+interposer: argument counts for 2 of 6 imports
+interposer: imports: realloc=2(builtin) free=1(builtin) malloc=1(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 calloc=2(builtin)
+interposer: 6 stock slots, 6 rebuilt slots, 6 distinct imports
+arena of trial 0 written to d_f_r1/f13/g336/dump118.S / .R
+DT BindingTable__FindClientUniformBindingLocationByName trial 0 mode 0: stock st=0 r3=ffffffff dg=c643c518 | rebuilt st=0 r3=ffffffff dg=9be2307d | args 50001000 50001320 d c8923ca4 2aef1086
+   arena+762f0: stock 50028e24 rebuilt 00000081
+   arena+76300: stock 00000000 rebuilt 61616161
+   arena+76304: stock 5003a0c0 rebuilt 61616161
+   arena+76308: stock 0000002a rebuilt 61616161
+   arena+7630c: stock 00000016 rebuilt 61616161
+   arena+76310: stock 00000000 rebuilt 61616161
+   arena+76314: stock c7fa8760 rebuilt 61616161
+   arena+76318: stock 00000038 rebuilt 61616161
+   arena+7631c: stock 50016bdc rebuilt 61616161
+   arena+76320: stock 50063edc rebuilt 61616161
+IMP BindingTable__FindClientUniformBindingLocationByName live 1/1 trials (0 ended in a fault in both images), 6 calls, imports: free malloc
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 1 trials: 1 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff f1=0000000000000000 dg=c643c518 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=9be2307d | args 50001000 50001320 d c8923ca4 2aef1086 | dargs 3ffc000000000000 0000000000000000 40b9a24924924925 4009000000000000 | calls 6/8 trace 7f935e8d/11897fed mask 0000000000000006/0000000000000006
+lazystock2: 0 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 1 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

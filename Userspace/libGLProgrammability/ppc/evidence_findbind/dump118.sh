@@ -1,0 +1,4 @@
+cd $HOME/rung3/fnf_F || exit 1
+FZ=$PWD/fnfuzz_F21; S=/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib; NEW=$HOME/rung3/us_63bc1942/sbs/libGLProgrammability.dylib; P=d_f_r1/f13; O=$P/g336
+export FNFUZZ_ALARM_US=30000000 FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_RUNINIT=1 FNFUZZ_NANCANON=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_LAZYSTOCK2=1 FNFUZZ_LISTDIFFS=1 FNFUZZ_INTERPOSE=1 FNFUZZ_IMPORT_NARGS=$PWD/nargs_glprog.tsv FNFUZZ_ARENA_KB=512
+for L in 117 118; do FNFUZZ_VERBOSE=1 FNFUZZ_DUMPTRIAL=0 FNFUZZ_DUMPARENA=$O/dump$L FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_long$L.txt $FZ $P/ctl3/ub_one.tsv $S $NEW 1 > $O/dump$L.log 2>&1; done; ls -l $O/dump*; echo DDONE

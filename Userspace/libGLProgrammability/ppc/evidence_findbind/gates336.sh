@@ -18,10 +18,9 @@ grep -a "^UTABCLS img R" $O/utab_new.full | awk '{print $5, $9}' | sort -u > $O/
 awk 'NR==FNR{t[$1]=$2;next} {print t[$1], $2}' $P/ctl3/seedmap.txt $O/cls_new.txt > $O/tcls_new.txt
 awk 'NR==FNR{d[$1]=1;next} {n[$2]++; if(d[$1]) k[$2]++} END{for(c in n) print c, "differ", k[c]+0, "of", n[c]}' $O/dt_new.txt $O/tcls_new.txt
 echo "== weak spec no-match, stock vs new, 600"; FNFUZZ_GRAPHSPEC=$P/glp_findbind_spec.txt $FZ $UB $S $NEW 600 2>&1 | flt
-echo "== controls on utab with new: stock-copy"; FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_spec.txt $FZ $UB $S $O/stock_copy.dylib 600 2>&1 | flt
 awk -F'\t' -v a=BindingTable__FindClientUniformBindingLocationByName -v b=BindingTable__FindUniformBindingByName '/^#/{print;next} $2==a||$2==b' full/full_glprogk325_imp.tsv > $O/ub2.tsv
 awk -F'\t' 'BEGIN{OFS="\t"}{if(/^#anchor/){$4=$3}else if(!/^#/){$4=$3};print}' $O/ub2.tsv > $O/ub2_copy.tsv
 awk -F'\t' 'BEGIN{OFS="\t"} /^#/{h=h $0 "\n";next} {n++; row[n]=$0; rb[n]=$4} END{printf "%s", h; for(i=1;i<=n;i++){split(row[i],f,"\t"); j=(i==1)?2:1; f[4]=rb[j]; print f[1]"\t"f[2]"\t"f[3]"\t"f[4]"\t"f[5]"\t"f[6]"\t"f[7]}}' $O/ub2.tsv > $O/ub2_mis.tsv
 echo "== mismatch (rebuilt addr of the other row):"; FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_spec.txt $FZ $O/ub2_mis.tsv $S $NEW 600 2>&1 | flt
-for L in 116 117 118 200; do for K in old new; do I=$OLD; [ $K = new ] && I=$NEW; echo "== long name $L stock vs $K"; FNFUZZ_RLOG=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_long$L.txt $FZ $UB $S $I 200 > $O/long${L}_$K.full 2>&1; flt < $O/long${L}_$K.full; grep -a "^RLOG img R" $O/long${L}_$K.full | awk '{print $7}' | sort | uniq -c | tr '\n' ' '; echo; done; done
+for L in 116 117 118 200 501 502; do for K in old new; do I=$OLD; [ $K = new ] && I=$NEW; echo "== long name $L stock vs $K"; FNFUZZ_RLOG=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_long$L.txt $FZ $UB $S $I 200 > $O/long${L}_$K.full 2>&1; flt < $O/long${L}_$K.full; grep -a "^RLOG img R" $O/long${L}_$K.full | awk '{print $7}' | sort | uniq -c | tr '\n' ' '; echo; done; done
 echo G336DONE
