@@ -1185,8 +1185,6 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
            * its location is that of the first active column. libGL's glUniformMatrix{2x3,..}fv finds the other columns by name */
           int column;
           char suffix [8];
-          char stackName [512];
-          char *nameBuf;
           int baseLen;
           int nameLen;
           int hash;
@@ -1194,62 +1192,42 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           int ci;
           /* tried in column order, so the first active column wins; the column count of the matrix is not known from the name */
           /* the second 12 are the first element of an array of matrices: "m" means "m[0]" */
-          /* #336: the probe name str[ + "[0]"] + suffix is built in one bounded buffer (stack, or one heap block for a name over the bound) and the probe Binding points at it for each
-           * column, instead of a SetName / CatName malloc + free per column (63 malloc/free per miss, 17x the stock's time). The names, the order, the "[0]" repeat and the stop at the first hit are unchanged;
-           * the probe's hash word (+0xc: sum of the name's chars), length (+0x10) and name pointer (+8) are what BindingTable__FindUniformBinding / operator== read. */
+          /* #336 v6: the column name str[ + "[0]"] + suffix is never built. Its hash word (sum of the chars), its length and the entry comparison are computed piecewise: the name is
+           * str, then "[0]" for the second 12, then the 7-char suffix, so strncmp(entry name, column name, entry length) is three strncmp calls on those pieces (str and the suffix contain no NUL,
+           * so this is the same test, with the same result for every entry). No buffer, no probe rewrite, no heap block whatever the length of str: the allocation sequence of a miss is the stock's
+           * (probe, SetName, CatName). The column order, the names, the "[0]" repeat and the stop at the first hit are unchanged; the chain walk is BindingTable__FindUniformBinding's with
+           * operator=='s three tests (hash word, length, name) inline and an empty bucket as a null first entry. */
           baseLen = _strlen(str);
-          if (baseLen + 3 + 7 + 1 <= 512) {
-            nameBuf = stackName;
+          baseHash = 0;
+          for (ci = 0; ci < baseLen; ci = ci + 1) {
+            baseHash = baseHash + (int)str[ci];
           }
-          else {
-            nameBuf = (char *)_malloc(baseLen + 3 + 7 + 1);
-          }
-          if (nameBuf != (char *)0x0) {
-            Binding__ClearName(probe);
-            _strncpy(nameBuf,str,baseLen + 1);
-            baseHash = 0;
-            for (ci = 0; ci < baseLen; ci = ci + 1) {
-              baseHash = baseHash + (int)nameBuf[ci];
+          nameLen = baseLen;
+          for (column = 0; (column < 24) && (location == 0xffffffff); column = column + 1) {
+            suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
+            suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + (column % 12) / 3); suffix[7] = 0;
+            if (column == 12) {
+              /* the second 12 are the array form: name[0] + suffix */
+              if (str[baseLen - 1] == ']') {
+                break;
+              }
+              nameLen = baseLen + 3;
+              baseHash = baseHash + (int)'[' + (int)'0' + (int)']';
             }
-            nameLen = baseLen;
-            for (column = 0; (column < 24) && (location == 0xffffffff); column = column + 1) {
-              suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
-              suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + (column % 12) / 3); suffix[7] = 0;
-              if (column == 12) {
-                /* the second 12 are the array form: name[0] + suffix (built once, the base name carries the "[0]" from here on) */
-                if (str[baseLen - 1] == ']') {
-                  break;
-                }
-                _strncpy(nameBuf + baseLen,"[0]",4);
-                nameLen = baseLen + 3;
-                baseHash = baseHash + (int)nameBuf[baseLen] + (int)nameBuf[baseLen + 1] + (int)nameBuf[baseLen + 2];
-              }
-              _strncpy(nameBuf + nameLen,suffix,8);
-              hash = baseHash;
-              for (ci = 0; ci < 7; ci = ci + 1) {
-                hash = hash + (int)suffix[ci];
-              }
-              *(char **)(probe + 8) = nameBuf;
-              *(int *)(probe + 0xc) = hash;
-              *(int *)(probe + 0x10) = nameLen + 7;
-              /* #336 v5: the chain walk of BindingTable__FindUniformBinding with operator=='s own test inlined (hash word, length, then strncmp of the entry's length: the same three tests in the
-               * same order, so the same entry is found); an empty bucket is a null first entry. Saves the FindUniformBinding, Binding__GetHash and operator== calls of each of the 24 columns. */
-              found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18));
-              while ((found != (unsigned char *)0x0) &&
-                     !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == nameLen + 7) &&
-                       (_strncmp(*(char **)(found + 8),nameBuf,*(int *)(found + 0x10)) == 0))) {
-                found = (unsigned char *)((int (*)())Binding__GetNextBindingInHash)(found);
-              }
-              if (found != (unsigned char *)0x0) {
-                location = ((int (*)())Binding__GetLocation)(found);
-              }
+            hash = baseHash;
+            for (ci = 0; ci < 7; ci = ci + 1) {
+              hash = hash + (int)suffix[ci];
             }
-            /* the name block is not the probe's own: detach it before the destructor frees the name */
-            *(int *)(probe + 8) = 0;
-            *(int *)(probe + 0xc) = 0;
-            *(int *)(probe + 0x10) = 0;
-            if (nameBuf != stackName) {
-              _free(nameBuf);
+            found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18));
+            while ((found != (unsigned char *)0x0) &&
+                   !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == nameLen + 7) &&
+                     (_strncmp(*(char **)(found + 8),str,baseLen) == 0) &&
+                     ((nameLen == baseLen) || (_strncmp(*(char **)(found + 8) + baseLen,"[0]",3) == 0)) &&
+                     (_strncmp(*(char **)(found + 8) + nameLen,suffix,7) == 0))) {
+              found = *(unsigned char **)(found + 4);
+            }
+            if (found != (unsigned char *)0x0) {
+              location = ((int (*)())Binding__GetLocation)(found);
             }
           }
         }
