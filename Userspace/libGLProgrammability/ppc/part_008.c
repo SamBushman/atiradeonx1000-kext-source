@@ -1185,7 +1185,7 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
            * its location is that of the first active column. libGL's glUniformMatrix{2x3,..}fv finds the other columns by name */
           int column;
           char suffix [8];
-          char stackName [128];
+          char stackName [512];
           char *nameBuf;
           int baseLen;
           int nameLen;
@@ -1198,7 +1198,7 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
            * column, instead of a SetName / CatName malloc + free per column (63 malloc/free per miss, 17x the stock's time). The names, the order, the "[0]" repeat and the stop at the first hit are unchanged;
            * the probe's hash word (+0xc: sum of the name's chars), length (+0x10) and name pointer (+8) are what BindingTable__FindUniformBinding / operator== read. */
           baseLen = _strlen(str);
-          if (baseLen + 3 + 7 + 1 <= 128) {
+          if (baseLen + 3 + 7 + 1 <= 512) {
             nameBuf = stackName;
           }
           else {
