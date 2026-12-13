@@ -904,7 +904,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     else { double r = ((fd_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); unsigned long long b; memcpy(&b, &r, 8); report(0, 0, 0, b); }
 }
 
-static unsigned *last_arena[3]; int nd_have_saved; static unsigned *nd_saved_ptr;
+static unsigned *last_arena[3]; static int nd_have_saved; static unsigned *nd_saved_ptr;
 
 /* FNFUZZ_BREADCRUMB=host:port (Nov 13, #273): one small UDP datagram per event - run start, each row, each trial start (`T`), each child's first instruction (`C`, sent by the child), each trial end (`E`: how the child ended, how long it ran, whether the watchdog killed it) - with a microsecond timestamp, a sequence number and the pid. Datagrams that left the machine before a kernel panic survive it, and sending one is ~20 us with no disk I/O, so unlike FNFUZZ_TRIALLOG's fsync per fork (which dropped the fork rate from ~180/s to ~7/s and hid the Nov 12 crash) it does not change the timing of the thing being studied.
    FNFUZZ_BREADCRUMB_NOCHILD=1 leaves out the child's `C` datagram. */
@@ -1057,7 +1057,7 @@ int main(int argc, char **argv) {
                 ncur_patch = 0; memset(cur_apatch, 0, sizeof cur_apatch); unsigned last_pc = 0, last_ra = 0;
                 if (getenv("FNFUZZ_REPAIR")) repair_loop(fn[0], c, seed, mode);
                 run_one(fn[0], c, seed, mode, 0, &a);
-                { static unsigned saved_a[ARENA_MAX / 4]; extern int nd_have_saved; if (getenv("FNFUZZ_VERBOSE") && last_arena[0]) { memcpy(saved_a, last_arena[0], ARENA_SIZE); nd_have_saved = 1; } nd_saved_ptr = saved_a; }
+                { if (getenv("FNFUZZ_VERBOSE") && last_arena[0]) { if (!nd_saved_ptr) nd_saved_ptr = malloc(ARENA_MAX);   /* heap, only under VERBOSE: a static array here shifted the default process layout (Dec 12, G: layout-dependent r3-pointer rows flipped) */ if (nd_saved_ptr) { memcpy(nd_saved_ptr, last_arena[0], ARENA_SIZE); nd_have_saved = 1; } } }
                 if (!lazy2) { use_fill2 = 1; run_one(fn[0], c, seed, mode, 0, &a2); use_fill2 = 0; }
                 run_one(fn[1], c, seed, mode, 1, &b);
                 int ru = 0;   /* FNFUZZ_RUNINIT=1 (with FNFUZZ_STACKFILL2): the rebuilt image runs a second time with the second fill word; a result that changes with the stack fill means the rebuilt code reads an uninitialised stack slot (two locals read across each other, a struct whose neighbour the compiler moved): a defect of the corpus even when the stock happens to agree */
