@@ -1,0 +1,8 @@
+== stock-GA two-level, dlclose then exit, 25 runs
+rc!=0 in 0 of 25
+== rebuilt-GA two-level, dlclose then exit, 25 runs
+rc!=0 in 0 of 25
+== stock-VA two-level, dlclose then exit, 25 runs
+rc!=0 in 0 of 25
+== rebuilt-VA two-level, dlclose then exit, 25 runs
+rc!=0 in 0 of 25

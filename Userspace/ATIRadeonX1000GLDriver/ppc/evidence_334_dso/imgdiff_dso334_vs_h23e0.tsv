@@ -1,0 +1,4 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+arbProgramIrToText	MOVES	7524	7524	
+gld_buildHardwareStateBuffer	MOVES	56	56	
+_gld_atexit_shim	SEMANTIC	4	32	+addi2 +beq1 +bl2 +blr1 +bne1 +cmpwi2 +lis1 +lmw1 +lwz4 +mfspr1 +mtspr1 +or2 +stmw1 +stw2 +stwu1 -b1 | calls 0->2

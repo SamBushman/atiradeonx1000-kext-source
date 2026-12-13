@@ -1,0 +1,64 @@
+== stock-GA (flat namespace, no shim call)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+images before dlclose: 13
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 12
+exiting
+handler 0x0 called at exit
+rc=0
+-- two-level
+first registered function mapped before dlclose: yes
+images before dlclose: 13
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 12
+exiting
+rc=0
+== rebuilt-GA (flat namespace, no shim call)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+images before dlclose: 13
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 12
+exiting
+handler 0x0 called at exit
+rc=0
+-- two-level
+first registered function mapped before dlclose: yes
+images before dlclose: 13
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 12
+exiting
+rc=0
+== stock-VA (flat namespace, no shim call)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+images before dlclose: 55
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 54
+exiting
+handler 0x0 called at exit
+rc=0
+-- two-level
+first registered function mapped before dlclose: yes
+images before dlclose: 55
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 54
+exiting
+rc=0
+== rebuilt-VA (flat namespace, no shim call)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+images before dlclose: 55
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 54
+exiting
+handler 0x0 called at exit
+rc=0
+-- two-level
+first registered function mapped before dlclose: yes
+images before dlclose: 55
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 54
+exiting
+rc=0

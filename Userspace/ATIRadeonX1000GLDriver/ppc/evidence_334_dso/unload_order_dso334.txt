@@ -1,0 +1,27 @@
+== unload_test dso334 shim route
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+shim returned 0
+images before dlclose: 15
+registered handler ran during dlclose
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 14
+exiting
+handler 0x0 called at exit
+rc=0
+== order close
+registered 4 handlers
+H3 (image shim) ran during dlclose
+H1 (image shim) ran during dlclose
+exiting (close)
+H4 (libSystem atexit) ran at exit
+H2 (libSystem atexit) ran at exit
+rc=0
+== order exit
+registered 4 handlers
+exiting (exit)
+H4 (libSystem atexit) ran at exit
+H3 (image shim) ran at exit
+H2 (libSystem atexit) ran at exit
+H1 (image shim) ran at exit
+rc=0
