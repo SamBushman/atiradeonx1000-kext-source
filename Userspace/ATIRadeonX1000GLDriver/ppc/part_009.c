@@ -5605,7 +5605,7 @@ callVariantSelectCallback:
   *(int *)(glContext + 0x14c) = variant;
   (**(code **)(((unsigned char *)0x000012c4) + glContext))(glContext,variant);
   if (*(int *)(variant + 0x54) + 0x750 == *(int *)(((unsigned char *)0x0000148c) + glContext)) {
-    (**(code **)((int)((unsigned char *)0x000012a0) + glContext))(glContext);
+    (**(code **)((int)((unsigned char *)0x000012a0) + glContext))(glContext,*(int *)(variant + 0x54) + 0x750);
     staleArgR4 = calleeStaleR4;
   }
   else {

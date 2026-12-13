@@ -1009,6 +1009,7 @@ int atifsFreeShader(ctx, shader)
   int programTable;
   int shaderTable;
   uint loopIndex;
+  int programEntry;
   
   if (*(int *)(shader + 0x10) != 0) {
     (**(code **)(ctx + 0x18))(*(int *)(shader + 0x10));
@@ -1040,9 +1041,10 @@ int atifsFreeShader(ctx, shader)
     loopIndex = 0;
     if (*(int *)(shaderTable + 0x8c) != 0) {
       do {
-        if (*(int *)(loopIndex * 4 + programTable) != 0) {
+        programEntry = *(int *)(loopIndex * 4 + programTable);
+        if (programEntry != 0) {
           *(undefined4 *)(loopIndex * 4 + programTable) = 0;
-          (**(code **)(((unsigned char *)0x00001158) + ctx))(ctx);
+          (**(code **)(((unsigned char *)0x00001158) + ctx))(ctx,programEntry);
           programTable = *(int *)(shader + 0x70);
           shaderTable = *(int *)(((unsigned char *)0x00001154) + ctx);
         }

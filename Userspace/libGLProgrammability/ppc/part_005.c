@@ -665,7 +665,7 @@ int TParseContext__arrayErrorCheck(parseContext, line, text, publicType, intermT
         newVariable[2] = uniqueId + 1;
         symbolTableLevel = *(undefined4 *)(*symbolTable + ((symbolTable[1] - *symbolTable & 0xfffffffcU) - 4));
         stackTypeArraySize = (char *)0x0;
-        variableNameString = (unsigned char *)(**(code **)(*newVariable + 8))(newVariable,passThroughR4,fwdR5,fwdR6,scratchR8,ptSize,symbolTable);
+        variableNameString = (unsigned char *)(**(code **)(*newVariable + 8))(newVariable,passThroughR4,fwdR5,fwdR6,scratchR8,ptSize,symbolTable,0);
         __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_(&nameCopy,variableNameString);
         variableForInsert = newVariable;
         std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique((unsigned char *)&stackTypeTypeNameOverlay,symbolTableLevel,&nameCopy);

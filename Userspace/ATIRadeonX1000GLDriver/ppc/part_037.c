@@ -4140,7 +4140,7 @@ int ExportValue__ctor_124e68(this, indexValue, interpolatorKind, baseCtorArg4, c
   if (interpolatorKind == 8) {
     operandRecord = IRInst__getOperandRecord(exportInst,1);
     *(undefined4 *)(operandRecord + 0x10) = colorConstantWord;
-    (**(code **)(**(int **)(compiler + COMP_target) + 0x118))(defaultWordsOut);
+    (**(code **)(**(int **)(compiler + COMP_target) + 0x118))(defaultWordsOut,*(undefined4 *)(compiler + COMP_target));
     allocation[0x28] = defaultWordsOut[0];
     *(undefined4 **)(program + 0x34c) = exportInst;
   }
@@ -4220,7 +4220,7 @@ int ExportValue__ctor_1250dc(this, indexValue, interpolatorKind, baseCtorArg4, c
   if (interpolatorKind == 8) {
     operandRecord = IRInst__getOperandRecord(exportInst,1);
     *(undefined4 *)(operandRecord + 0x10) = colorConstantWord;
-    (**(code **)(**(int **)(compiler + COMP_target) + 0x118))(defaultWordsOut);
+    (**(code **)(**(int **)(compiler + COMP_target) + 0x118))(defaultWordsOut,*(undefined4 *)(compiler + COMP_target));
     allocation[0x28] = defaultWordsOut[0];
     *(undefined4 **)(program + 0x34c) = exportInst;
   }

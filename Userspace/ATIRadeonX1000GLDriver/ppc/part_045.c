@@ -1776,7 +1776,7 @@ loopSetSchedulerAllocRegEnabled:
           if ((*(uint *)(*(int *)(*scheduler + 0x30c) + 8) & 0x200) == 0) {
             canAdd = (**(code **)(*(int *)scheduler[2] + 0xc))((int *)scheduler[2],nodeInst);
             if (canAdd != 0) goto callDList_unlink;
-            bundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2]);
+            bundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2],nodeInst);
             if (bundleEmpty != 0) {
               insertedCopy = Scheduler__insertOperandCopy(scheduler,node);
               if (insertedCopy != 0) {
@@ -2199,7 +2199,7 @@ setCurrentListEmpty:
   do {
     if (*(int *)(candidate + 8) == 0) {
 loopSetBundleEmpty:
-      bundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2]);
+      bundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2],*(undefined4 *)(candidate + 0x38));
       if (bundleEmpty != 0) {
         (**(code **)(*(int *)scheduler[2] + 0x7c))((int *)scheduler[2]);
       }
@@ -2211,7 +2211,7 @@ loopSetBundleEmpty:
     candidateCanAdd = (**(code **)(*(int *)scheduler[2] + 0xc))
                        ((int *)scheduler[2],*(undefined4 *)(candidate + 0x38));
     if (candidateCanAdd == 0) {
-      candidateBundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2]);
+      candidateBundleEmpty = (**(code **)(*(int *)scheduler[2] + 0x24))((int *)scheduler[2],*(undefined4 *)(candidate + 0x38));
       if (candidateBundleEmpty != 0) {
         candidateCopy = Scheduler__insertOperandCopy(scheduler,candidate);
         if (candidateCopy != 0) {
