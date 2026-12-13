@@ -1081,6 +1081,7 @@ int main(int argc, char **argv) {
     for (int i = first; i < nc && i < first + count; i++) {
         cand_t *c = &cs[i]; if (flt && flt[0] != '@' && !strstr(c->name, flt)) continue;
         void *fn[2] = { (void *)(ap[0] + (c->stock_addr - a_stock)), (void *)(ap[1] + (c->reb_off - a_reb)) };
+        if (ngfuncs) { int nb = 0; for (int q = 0; q < ngfuncs; q++) if (!strcmp(gfuncs[q].name, c->name)) nb++; fprintf(stderr, "SPEC %s: %s\n", c->name, nb ? "graph spec APPLIED" : "NO func block in the graph spec: RANDOM ARENA (not in-domain)"); }   /* Dec 13: a row the spec does not name silently ran with the random arena (glp_binding_spec vs FindAttrib / getActive*) */
         cur_addrdep = 0; { const char *ad = getenv("FNFUZZ_ADDRDEP"); if (ad) { char bb[512]; snprintf(bb, sizeof bb, ",%s,", ad); char nn[160]; snprintf(nn, sizeof nn, ",%s,", c->name); cur_addrdep = strstr(bb, nn) != NULL; } }
         int diffs = 0, good = 0, crash2 = 0, nd = 0, live = 0, nrun_ok = 0, npatched = 0; unsigned lmask[5] = { 0, 0, 0, 0, 0 }, lcalls = 0; char why[360] = "";
         for (int t = 0; t < trials; t++) {
