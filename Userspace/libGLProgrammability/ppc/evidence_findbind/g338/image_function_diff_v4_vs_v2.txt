@@ -1,0 +1,30 @@
+functions: old 1930, new 1930, only in old 0, only in new 0, instruction sequence differs in 8
+  _InitCPP
+      addis r4,r31,0xc   ->   addis r4,r31,0xd
+      addis r4,r31,0xc   ->   addis r4,r31,0xd
+      addis r4,r31,0xc   ->   addis r4,r31,0xd
+  __ZN13TParseContext17parseVectorFieldsERKSbIcSt11char_traitsIcE14pool_allocatorIcEEiR13TVectorFieldsi
+      addis r2,r31,0xc   ->   addis r2,r31,0xd
+      addis r2,r31,0xc   ->   addis r2,r31,0xd
+  __ZN13TParseContext14voidErrorCheckEiRKSbIcSt11char_traitsIcE14pool_allocatorIcEERK11TPublicType
+      addis r5,r31,0xb   ->   addis r5,r31,0xc
+  __ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+  __ZN13TParseContext14addConstStructERSbIcSt11char_traitsIcE14pool_allocatorIcEEP12TIntermTypedi
+      lwz r0,0xcc(r13)   ->   lwz r0,0x1dc(r13)
+      lwz r0,0xcc(r13)   ->   lwz r0,0x1dc(r13)
+      lwz r0,0xcc(r13)   ->   lwz r0,0x1dc(r13)
+  __Z21yy_get_previous_statev
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r9,r31,0xb   ->   addis r9,r31,0xc
+  __Z16yy_try_NUL_transi
+      addis r2,r5,0xb   ->   addis r2,r5,0xc
+      addis r2,r5,0xb   ->   addis r2,r5,0xc
+      addis r2,r5,0xb   ->   addis r2,r5,0xc
+  __ZN12BindingTable31FindAttribBindingLocationByNameEPKc
+      stmw r26,0xffe8(r1)   ->   stmw r17,0xffc4(r1)
+      or. r27,r4,r4   ->   or. r28,r4,r4
+      or r28,r3,r3   ->   or r30,r3,r3

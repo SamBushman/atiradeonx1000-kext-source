@@ -1,0 +1,27 @@
+# glp_findattrib_hit__bka2_n_0 - #338: BindingTable__FindAttribBindingLocationByName on a one-bucket attribute table holding the column binding _bka2_n_0 (hash 795, length 9); lookups n|m|zz|color|q
+type FHNAME 0x40
+  istr 0x00 _bka2_n_0
+type FHIND 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 0 0
+  u32 0x04 0 0
+  ptr 0x08 FHNAME
+  u32 0x0c 795 795
+  u32 0x10 9 9
+  u32 0x2c 0 1
+type FHKT 0x40
+  randfill 0x00 0x40 65536
+  ptr 0x00 FHIND
+  ptr 0x04 FHIND
+  ptr 0x08 FHIND
+  ptr 0x0c FHIND
+type FHTAB 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 1 1
+  ptr 0x10 FHKT
+  ptr 0x18 FHKT
+type FHLOOK 0x40
+  istr 0x00 n|m|zz|color|q
+func BindingTable__FindAttribBindingLocationByName
+  arg 0 ptr FHTAB
+  arg 1 ptr FHLOOK
