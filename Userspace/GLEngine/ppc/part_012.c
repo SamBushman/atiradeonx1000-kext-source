@@ -141,9 +141,10 @@ void _glColor4usv_CompExec(glContext, v)
 }
 
 /* _gleLightMaterialChangeNoop @ 0x5d56c (4 bytes) */
-void _gleLightMaterialChangeNoop()
+int _gleLightMaterialChangeNoop(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _glIndex_ListExec @ 0x5d570 (16 bytes) */

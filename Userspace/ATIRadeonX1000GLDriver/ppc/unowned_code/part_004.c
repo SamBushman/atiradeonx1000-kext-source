@@ -1,27 +1,31 @@
 #include "decls.h"
 
 /* HwLimits__vslot21 @ 0x1d0048 (4 bytes) */
-int HwLimits__vslot21()
+int HwLimits__vslot21(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot22 @ 0x1d004c (4 bytes) */
-int HwLimits__vslot22()
+int HwLimits__vslot22(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot23 @ 0x1d0050 (4 bytes) */
-int HwLimits__vslot23()
+int HwLimits__vslot23(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot25 @ 0x1d0054 (4 bytes) */
-int HwLimits__vslot25()
+int HwLimits__vslot25(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot33 @ 0x1d0058 (8 bytes) */
@@ -127,9 +131,10 @@ int HwLimits__vslot55()
 }
 
 /* HwLimits__vslot56 @ 0x1d0100 (4 bytes) */
-int HwLimits__vslot56()
+int HwLimits__vslot56(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot57 @ 0x1d0104 (8 bytes) */
@@ -162,9 +167,10 @@ int HwLimits__vslot63_supportsResultScale(param_1, param_2)
 }
 
 /* HwLimits__flattenIfs @ 0x1d0140 (4 bytes) */
-int HwLimits__flattenIfs()
+int HwLimits__flattenIfs(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot69 @ 0x1d0144 (8 bytes) */
@@ -198,9 +204,10 @@ int HwLimits__vslot80()
 }
 
 /* HwLimits__vslot83 @ 0x1d018c (4 bytes) */
-int HwLimits__vslot83()
+int HwLimits__vslot83(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot84 @ 0x1d0190 (8 bytes) */
@@ -210,9 +217,10 @@ int HwLimits__vslot84()
 }
 
 /* HwLimits__vslot92 @ 0x1d0198 (4 bytes) */
-int HwLimits__vslot92()
+int HwLimits__vslot92(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot94 @ 0x1d019c (8 bytes) */
@@ -222,27 +230,31 @@ int HwLimits__vslot94()
 }
 
 /* HwLimits__vslot95 @ 0x1d01a4 (4 bytes) */
-int HwLimits__vslot95()
+int HwLimits__vslot95(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot97 @ 0x1d01a8 (4 bytes) */
-int HwLimits__vslot97()
+int HwLimits__vslot97(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot98 @ 0x1d01ac (4 bytes) */
-int HwLimits__vslot98()
+int HwLimits__vslot98(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* OpcodeInfo__init @ 0x1d01f8 (4 bytes) */
-int OpcodeInfo__init()
+int OpcodeInfo__init(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* OpcodeInfo__fold @ 0x1d01fc (8 bytes) */
@@ -252,9 +264,10 @@ int OpcodeInfo__fold()
 }
 
 /* OpcodeInfo__foldVector @ 0x1d0204 (4 bytes) */
-int OpcodeInfo__foldVector()
+int OpcodeInfo__foldVector(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* OpcodeInfo__vslot5_getValueKeyTransformLevel @ 0x1d0250 (8 bytes) */

@@ -4797,7 +4797,7 @@ int ffvpResolveFixedSource(programBuilder, sourceKind, fileOut, regOut, selectOu
 int noop_914c0(unusedArg1)
   undefined4 unusedArg1;
 {
-  return;
+  return (int)unusedArg1;
 }
 
 /* ffvpEmitEyePositionMad @ 0x914e0 (492 bytes) */

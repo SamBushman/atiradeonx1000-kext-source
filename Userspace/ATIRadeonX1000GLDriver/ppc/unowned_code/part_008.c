@@ -1,9 +1,10 @@
 #include "decls.h"
 
 /* R300VMachineAssembler__vslot41 @ 0x1d8e0c (4 bytes) */
-int R300VMachineAssembler__vslot41()
+int R300VMachineAssembler__vslot41(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520MachineAssembler__vslot51 @ 0x1d8e10 (20 bytes) */
@@ -62,9 +63,10 @@ int R520MachineAssembler__vslot58(param_1, param_2)
 }
 
 /* R520MachineAssembler__vslot78 @ 0x1d8e8c (4 bytes) */
-int R520MachineAssembler__vslot78()
+int R520MachineAssembler__vslot78(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520MachineAssembler__vslot68 @ 0x1d8e90 (60 bytes) */
@@ -113,14 +115,16 @@ int R520MachineAssembler__vslot83(param_1)
 }
 
 /* R520MachineAssembler__vslot85 @ 0x1d8f50 (4 bytes) */
-int R520MachineAssembler__vslot85()
+int R520MachineAssembler__vslot85(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520MachineAssembler__visitContinue @ 0x1d8f54 (4 bytes) */
-int R520MachineAssembler__visitContinue()
+int R520MachineAssembler__visitContinue(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 

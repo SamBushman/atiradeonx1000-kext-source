@@ -3530,7 +3530,7 @@ int Compiler__logf(unusedArg1, unusedArg2, unusedArg3, unusedArg4, unusedArg5)
   undefined4 unusedArg4;
   undefined4 unusedArg5;
 {
-  return;
+  return (int)unusedArg1;
 }
 
 /* Compiler__clearOutputChunks @ 0xe0e28 (116 bytes) */
@@ -3565,7 +3565,7 @@ int noop_e0e9c(arg0)
 int noop_e0ea0(unusedArg1)
   undefined4 unusedArg1;
 {
-  return;
+  return (int)unusedArg1;
 }
 
 /* isWhitespaceChar @ 0xe0ebc (44 bytes) */
@@ -3788,7 +3788,7 @@ int noop_e1388(arg0)
 int noop_e138c(unusedArg1)
   undefined4 unusedArg1;
 {
-  return;
+  return (int)unusedArg1;
 }
 
 /* Compiler__setFlag31c @ 0xe13a8 (12 bytes) */

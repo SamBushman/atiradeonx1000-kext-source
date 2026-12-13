@@ -566,8 +566,9 @@ int LoopIndexedSet__vslot9(param_1)
 }
 
 /* KhanPs__vslot29 @ 0x1d82c4 (4 bytes) */
-int KhanPs__vslot29()
+int KhanPs__vslot29(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 

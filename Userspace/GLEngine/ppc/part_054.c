@@ -137,21 +137,24 @@ void _gleTextureSubImageCopy(glContext, textureLevel, xoffset, yoffset, zoffset,
 }
 
 /* _gleNoopFilter1 @ 0xf7670 (4 bytes) */
-void _gleNoopFilter1()
+int _gleNoopFilter1(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleNoopFilter2 @ 0xf7674 (4 bytes) */
-void _gleNoopFilter2()
+int _gleNoopFilter2(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleNoopFilter3 @ 0xf7678 (4 bytes) */
-void _gleNoopFilter3()
+int _gleNoopFilter3(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleByteFilter1 @ 0xf767c (60 bytes) */

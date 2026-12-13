@@ -820,9 +820,10 @@ void _glSampleCoverage_Exec(int glContext,undefined4 valueShadow,int invert,floa
 }
 
 /* _glSamplePass_Exec @ 0x85f10 (4 bytes) */
-void _glSamplePass_Exec()
+int _glSamplePass_Exec(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _glSampleCoverage_CompExec @ 0x85f14 (72 bytes) */

@@ -5908,15 +5908,17 @@ void _gleFlushPolygonTCLRDirtyFunc(int glContext,double floatArg1,double floatAr
 }
 
 /* _gleInitPrimitiveData @ 0xf34c0 (4 bytes) */
-void _gleInitPrimitiveData()
+int _gleInitPrimitiveData(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleRenderNoop @ 0xf34c4 (4 bytes) */
-void _gleRenderNoop()
+int _gleRenderNoop(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleFlushNoop @ 0xf34c8 (12 bytes) */

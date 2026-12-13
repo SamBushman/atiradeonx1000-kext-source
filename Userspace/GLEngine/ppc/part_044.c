@@ -1775,9 +1775,10 @@ void _gleTransformLightDirection(int glContext,int lightIndex,double unusedFloat
 }
 
 /* _gleAddVertexMaterialNoop @ 0xd425c (4 bytes) */
-void _gleAddVertexMaterialNoop()
+int _gleAddVertexMaterialNoop(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleAddVertexMaterial @ 0xd4260 (132 bytes) */

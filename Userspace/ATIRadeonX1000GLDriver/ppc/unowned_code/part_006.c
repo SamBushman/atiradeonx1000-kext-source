@@ -37,15 +37,17 @@ int KhanPs__vslot38()
 }
 
 /* KhanPs__vslot88 @ 0x1d82f8 (4 bytes) */
-int KhanPs__vslot88()
+int KhanPs__vslot88(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanPs__vslot89 @ 0x1d82fc (4 bytes) */
-int KhanPs__vslot89()
+int KhanPs__vslot89(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanPs__vslot60 @ 0x1d8300 (8 bytes) */
@@ -61,15 +63,17 @@ int KhanPs__vslot61()
 }
 
 /* KhanChip__vslot3 @ 0x1d8310 (4 bytes) */
-int KhanChip__vslot3()
+int KhanChip__vslot3(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanChip__vslot4 @ 0x1d8314 (4 bytes) */
-int KhanChip__vslot4()
+int KhanChip__vslot4(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanVs__vslot31 @ 0x1d83e8 (8 bytes) */
@@ -166,9 +170,10 @@ int KhanVs__vslot54()
 }
 
 /* KhanVs__vslot87 @ 0x1d8470 (4 bytes) */
-int KhanVs__vslot87()
+int KhanVs__vslot87(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* KhanVs__vslot90 @ 0x1d8474 (8 bytes) */
@@ -178,9 +183,10 @@ int KhanVs__vslot90()
 }
 
 /* FudoVs__vslot87 @ 0x1d847c (4 bytes) */
-int FudoVs__vslot87()
+int FudoVs__vslot87(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* FudoVs__vslot32_supportsResultSaturate @ 0x1d8480 (8 bytes) */
@@ -208,9 +214,10 @@ int FudoVs__vslot90()
 }
 
 /* FudoVs__flattenIfs @ 0x1d84a0 (4 bytes) */
-int FudoVs__flattenIfs()
+int FudoVs__flattenIfs(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* FudoVs__vslot69 @ 0x1d84a4 (8 bytes) */
@@ -249,9 +256,10 @@ int ResourceModel__vslot6()
 }
 
 /* ResourceModel__vslot7 @ 0x1d8704 (4 bytes) */
-int ResourceModel__vslot7()
+int ResourceModel__vslot7(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ResourceModel__vslot8 @ 0x1d8708 (8 bytes) */
@@ -288,9 +296,10 @@ int ResourceModel__vslot13()
 }
 
 /* ResourceModel__vslot14 @ 0x1d8744 (4 bytes) */
-int ResourceModel__vslot14()
+int ResourceModel__vslot14(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ResourceModel__vslot15 @ 0x1d8748 (8 bytes) */
@@ -306,15 +315,17 @@ int ResourceModel__vslot16()
 }
 
 /* ResourceModel__vslot17 @ 0x1d8758 (4 bytes) */
-int ResourceModel__vslot17()
+int ResourceModel__vslot17(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ResourceModel__vslot18 @ 0x1d875c (4 bytes) */
-int ResourceModel__vslot18()
+int ResourceModel__vslot18(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ResourceModel__vslot19 @ 0x1d8760 (8 bytes) */
@@ -351,9 +362,10 @@ int ResourceModel__vslot27()
 }
 
 /* ResourceModel__vslot28 @ 0x1d878c (4 bytes) */
-int ResourceModel__vslot28()
+int ResourceModel__vslot28(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ResourceModel__vslot30 @ 0x1d8790 (8 bytes) */

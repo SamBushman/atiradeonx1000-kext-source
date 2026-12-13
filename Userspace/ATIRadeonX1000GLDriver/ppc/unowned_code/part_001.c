@@ -247,21 +247,24 @@ int MachineAssembler__deleting_dtor(param_1)
 }
 
 /* MachineAssembler__visitMemLoad @ 0x1cd69c (4 bytes) */
-int MachineAssembler__visitMemLoad()
+int MachineAssembler__visitMemLoad(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* MachineAssembler__visitMemStore @ 0x1cd6a0 (4 bytes) */
-int MachineAssembler__visitMemStore()
+int MachineAssembler__visitMemStore(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* MachineAssembler__visitGeomExport @ 0x1cd6a4 (4 bytes) */
-int MachineAssembler__visitGeomExport()
+int MachineAssembler__visitGeomExport(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRInst__getNumDests @ 0x1cd6a8 (8 bytes) */
@@ -272,9 +275,10 @@ int IRInst__getNumDests(param_1)
 }
 
 /* IRInst__acceptCallPseudo @ 0x1cd6b0 (4 bytes) */
-int IRInst__acceptCallPseudo()
+int IRInst__acceptCallPseudo(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRInst__isAlu @ 0x1cd6b4 (44 bytes) */
@@ -445,9 +449,10 @@ int IRPseudo__getNumSources()
 }
 
 /* IRPseudo__accept @ 0x1cd7b8 (4 bytes) */
-int IRPseudo__accept()
+int IRPseudo__accept(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRInst__vslot34_setSourceSelect @ 0x1cd7d8 (20 bytes) */
@@ -462,9 +467,10 @@ int IRInst__vslot34_setSourceSelect(param_1, param_2, param_3, param_4)
 }
 
 /* Block__insertInstruction @ 0x1cdbf8 (4 bytes) */
-int Block__insertInstruction()
+int Block__insertInstruction(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* Block__isFuncEnd @ 0x1cdbfc (8 bytes) */

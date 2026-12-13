@@ -545,9 +545,10 @@ void _glePreInitVectorTOC()
 }
 
 /* _glePreInitNormalize @ 0x2030 (4 bytes) */
-void _glePreInitNormalize()
+int _glePreInitNormalize(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _glePreInitProjectionTransformFunc @ 0x2034 (68 bytes) */

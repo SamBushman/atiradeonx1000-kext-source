@@ -8,15 +8,17 @@ int IRPhiNode__getNumSources(param_1)
 }
 
 /* IRPhiNode__vslot33 @ 0x1ce980 (4 bytes) */
-int IRPhiNode__vslot33()
+int IRPhiNode__vslot33(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPhiNode__appendSource @ 0x1ce984 (4 bytes) */
-int IRPhiNode__appendSource()
+int IRPhiNode__appendSource(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPhiNode__vslot37 @ 0x1ce988 (8 bytes) */
@@ -275,9 +277,10 @@ int IRCmp2__getNumSources()
 }
 
 /* IRCmp1S__accept @ 0x1cebd0 (4 bytes) */
-int IRCmp1S__accept()
+int IRCmp1S__accept(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRCmp1S__getNumDests @ 0x1cebd4 (8 bytes) */
@@ -376,21 +379,24 @@ int HwLimits__vslot2()
 }
 
 /* HwLimits__vslot3 @ 0x1cfff4 (4 bytes) */
-int HwLimits__vslot3()
+int HwLimits__vslot3(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot4 @ 0x1cfff8 (4 bytes) */
-int HwLimits__vslot4()
+int HwLimits__vslot4(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot5 @ 0x1cfffc (4 bytes) */
-int HwLimits__vslot5()
+int HwLimits__vslot5(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot11 @ 0x1d0020 (8 bytes) */
@@ -414,15 +420,17 @@ int HwLimits__vslot13()
 }
 
 /* HwLimits__vslot14 @ 0x1d0038 (4 bytes) */
-int HwLimits__vslot14()
+int HwLimits__vslot14(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot15 @ 0x1d003c (4 bytes) */
-int HwLimits__vslot15()
+int HwLimits__vslot15(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* HwLimits__vslot18 @ 0x1d0040 (8 bytes) */

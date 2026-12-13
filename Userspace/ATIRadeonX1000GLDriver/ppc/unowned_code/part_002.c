@@ -121,9 +121,10 @@ int ContinueBlock__isContinue()
 }
 
 /* FuncEndBlock__isFuncEnd @ 0x1cde14 (4 bytes) */
-int FuncEndBlock__isFuncEnd()
+int FuncEndBlock__isFuncEnd(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRInst__accept @ 0x1ce61c (116 bytes) */
@@ -237,9 +238,10 @@ int IRLoadInterp__isLoadInterp()
 }
 
 /* IRLoadInterp__vslot32 @ 0x1ce7f4 (4 bytes) */
-int IRLoadInterp__vslot32()
+int IRLoadInterp__vslot32(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRUndefined__isUndefined @ 0x1ce7f8 (8 bytes) */
@@ -304,15 +306,17 @@ int IRPresub1__isPresub()
 }
 
 /* IRPresub1__vslot33 @ 0x1ce8b8 (4 bytes) */
-int IRPresub1__vslot33()
+int IRPresub1__vslot33(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPresub1__appendSource @ 0x1ce8bc (4 bytes) */
-int IRPresub1__appendSource()
+int IRPresub1__appendSource(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPresub1__vslot37 @ 0x1ce8c0 (8 bytes) */
@@ -340,15 +344,17 @@ int IRPresub2__isPresub()
 }
 
 /* IRPresub2__vslot33 @ 0x1ce8fc (4 bytes) */
-int IRPresub2__vslot33()
+int IRPresub2__vslot33(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPresub2__appendSource @ 0x1ce900 (4 bytes) */
-int IRPresub2__appendSource()
+int IRPresub2__appendSource(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRPresub2__vslot37 @ 0x1ce904 (8 bytes) */
@@ -377,15 +383,17 @@ int IRMix__isMix()
 }
 
 /* IRMix__vslot33 @ 0x1ce940 (4 bytes) */
-int IRMix__vslot33()
+int IRMix__vslot33(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRMix__appendSource @ 0x1ce944 (4 bytes) */
-int IRMix__appendSource()
+int IRMix__appendSource(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* IRMix__vslot37 @ 0x1ce948 (8 bytes) */
@@ -401,8 +409,9 @@ int IRMix__vslot35()
 }
 
 /* IRPhiNode__isPhi @ 0x1ce958 (4 bytes) */
-int IRPhiNode__isPhi()
+int IRPhiNode__isPhi(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 

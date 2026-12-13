@@ -2809,9 +2809,10 @@ void _gleUpdateFramebufferOperationFuncs(glContext)
 }
 
 /* _gleReclaimDisplayListResources @ 0xc9150 (4 bytes) */
-void _gleReclaimDisplayListResources()
+int _gleReclaimDisplayListResources(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* _gleQuickOptimizeDisplayList @ 0xc9154 (1292 bytes) */

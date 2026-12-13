@@ -7,9 +7,10 @@ int ThreadModel__vslot3()
 }
 
 /* ThreadModel__vslot5 @ 0x1d87fc (4 bytes) */
-int ThreadModel__vslot5()
+int ThreadModel__vslot5(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* ThreadModel__vslot6 @ 0x1d8800 (8 bytes) */
@@ -203,9 +204,10 @@ int FudoPs__vslot55()
 }
 
 /* FudoPs__vslot88 @ 0x1d8ad0 (4 bytes) */
-int FudoPs__vslot88()
+int FudoPs__vslot88(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* FudoPs__vslot61 @ 0x1d8ad4 (8 bytes) */
@@ -227,15 +229,17 @@ int FudoPs__vslot90()
 }
 
 /* FudoChip__vslot3 @ 0x1d8aec (4 bytes) */
-int FudoChip__vslot3()
+int FudoChip__vslot3(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* FudoChip__vslot4 @ 0x1d8af0 (4 bytes) */
-int FudoChip__vslot4()
+int FudoChip__vslot4(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520SchedModel__vslot34 @ 0x1d8c04 (8 bytes) */
@@ -245,9 +249,10 @@ int R520SchedModel__vslot34()
 }
 
 /* R520SchedModel__vslot26 @ 0x1d8c0c (4 bytes) */
-int R520SchedModel__vslot26()
+int R520SchedModel__vslot26(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R520SchedModel__vslot31 @ 0x1d8c10 (8 bytes) */
@@ -257,57 +262,66 @@ int R520SchedModel__vslot31()
 }
 
 /* R300MachineAssembler__visitLoopHeader @ 0x1d8cb4 (4 bytes) */
-int R300MachineAssembler__visitLoopHeader()
+int R300MachineAssembler__visitLoopHeader(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot27 @ 0x1d8cb8 (4 bytes) */
-int R300MachineAssembler__vslot27()
+int R300MachineAssembler__vslot27(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__visitIfFooter @ 0x1d8cbc (4 bytes) */
-int R300MachineAssembler__visitIfFooter()
+int R300MachineAssembler__visitIfFooter(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__visitLoopFooter @ 0x1d8cc0 (4 bytes) */
-int R300MachineAssembler__visitLoopFooter()
+int R300MachineAssembler__visitLoopFooter(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__visitPostLoopFooter @ 0x1d8cc4 (4 bytes) */
-int R300MachineAssembler__visitPostLoopFooter()
+int R300MachineAssembler__visitPostLoopFooter(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__visitBreak @ 0x1d8cc8 (4 bytes) */
-int R300MachineAssembler__visitBreak()
+int R300MachineAssembler__visitBreak(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__visitContinue @ 0x1d8ccc (4 bytes) */
-int R300MachineAssembler__visitContinue()
+int R300MachineAssembler__visitContinue(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot37 @ 0x1d8cd0 (4 bytes) */
-int R300MachineAssembler__vslot37()
+int R300MachineAssembler__vslot37(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot47 @ 0x1d8cd4 (4 bytes) */
-int R300MachineAssembler__vslot47()
+int R300MachineAssembler__vslot47(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot51 @ 0x1d8cd8 (20 bytes) */
@@ -363,15 +377,17 @@ int R300MachineAssembler__vslot58(param_1, param_2)
 }
 
 /* R300MachineAssembler__vslot66 @ 0x1d8d44 (4 bytes) */
-int R300MachineAssembler__vslot66()
+int R300MachineAssembler__vslot66(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot67 @ 0x1d8d48 (4 bytes) */
-int R300MachineAssembler__vslot67()
+int R300MachineAssembler__vslot67(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot68 @ 0x1d8d4c (60 bytes) */
@@ -403,33 +419,38 @@ int R300MachineAssembler__vslot69(param_1)
 }
 
 /* R300MachineAssembler__vslot74 @ 0x1d8dc0 (4 bytes) */
-int R300MachineAssembler__vslot74()
+int R300MachineAssembler__vslot74(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot79 @ 0x1d8dc4 (4 bytes) */
-int R300MachineAssembler__vslot79()
+int R300MachineAssembler__vslot79(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot80 @ 0x1d8dc8 (4 bytes) */
-int R300MachineAssembler__vslot80()
+int R300MachineAssembler__vslot80(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot82 @ 0x1d8dcc (4 bytes) */
-int R300MachineAssembler__vslot82()
+int R300MachineAssembler__vslot82(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot83 @ 0x1d8dd0 (4 bytes) */
-int R300MachineAssembler__vslot83()
+int R300MachineAssembler__vslot83(arg0)
+  int arg0;
 {
-  return;
+  return arg0;
 }
 
 /* R300MachineAssembler__vslot84 @ 0x1d8dd4 (24 bytes) */
@@ -449,8 +470,10 @@ int R300VMachineAssembler__vslot8(param_1)
 }
 
 /* R300VMachineAssembler__vslot3 @ 0x1d8df8 (24 bytes) */
-int R300VMachineAssembler__vslot3()
+int R300VMachineAssembler__vslot3(arg0)
+  int arg0;
 {
-  return;
+  /* stock: loads r7/r4/r5/r6 then `b 0x19ef4c`, and 0x19ef4c is a lone `blr` (padding): a no-op that returns r3 (= this) unchanged (#324 identity class) */
+  return arg0;
 }
 

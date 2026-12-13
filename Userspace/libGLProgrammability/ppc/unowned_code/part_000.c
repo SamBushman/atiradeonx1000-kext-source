@@ -3,8 +3,7 @@
 /* _PPParserParseSwizzleCode__trailingDyldStubBindingHelperCall_97b853f0 @ 0x97b853f0 (8 bytes) */
 int _PPParserParseSwizzleCode__trailingDyldStubBindingHelperCall_97b853f0()
 {
-  dyld_stub_binding_helper();
-  return;
+  return (int)dyld_stub_binding_helper();
 }
 
 /* _op_shr @ 0x97b86c5c (8 bytes) */
@@ -599,6 +598,7 @@ int ParseBranch__errorReportTail__prefixNoteEntry_97b9a07c()
 int TParseContext__error__tail__prefixInternalErrorEntry_97b9a85c(param_1)
   void *param_1;
 {
+  int rr_;
   bool bVar1;
   int *piVar3;
   int iVar4;
@@ -610,41 +610,44 @@ int TParseContext__error__tail__prefixInternalErrorEntry_97b9a85c(param_1)
   int unaff_r31;
   byte bVar6;
   
-  __ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8dfe4));
+  rr_ = (int)param_1;
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8dfe4));
   pvVar5 = *(void **)(unaff_r30 + 8);
   bVar1 = (unaff_r28 & 0xffff) == 0;
   bVar6 = bVar1 << 1;
   if (bVar1) {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
   }
   else {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
   }
-  __ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
+  rr_ = (int)__ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
   (*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0))[*(int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc)] = **(char **)(unaff_r31 + 0xffe18e4);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
   piVar3 = (int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -4);
-  iVar4 = atomicAddWord(piVar3,-1);
+  rr_ = (int)atomicAddWord(piVar3,-1);
+  iVar4 = rr_;
   if (iVar4 < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
   }
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
   pvVar5 = *(void **)(unaff_r30 + 8);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
   *(int *)(unaff_r30 + 0x18) = *(int *)(unaff_r30 + 0x18) + 1;
-  return;
+  return rr_;
 }
 
 /* TParseContext__error__tail__prefixUnimplementedEntry_97b9a868 @ 0x97b9a868 (324 bytes) */
 int TParseContext__error__tail__prefixUnimplementedEntry_97b9a868(param_1)
   void *param_1;
 {
+  int rr_;
   bool bVar1;
   int *piVar3;
   int iVar4;
@@ -656,41 +659,44 @@ int TParseContext__error__tail__prefixUnimplementedEntry_97b9a868(param_1)
   int unaff_r31;
   byte bVar6;
   
-  __ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8dff8));
+  rr_ = (int)param_1;
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8dff8));
   pvVar5 = *(void **)(unaff_r30 + 8);
   bVar1 = (unaff_r28 & 0xffff) == 0;
   bVar6 = bVar1 << 1;
   if (bVar1) {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
   }
   else {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
   }
-  __ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
+  rr_ = (int)__ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
   (*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0))[*(int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc)] = **(char **)(unaff_r31 + 0xffe18e4);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
   piVar3 = (int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -4);
-  iVar4 = atomicAddWord(piVar3,-1);
+  rr_ = (int)atomicAddWord(piVar3,-1);
+  iVar4 = rr_;
   if (iVar4 < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
   }
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
   pvVar5 = *(void **)(unaff_r30 + 8);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
   *(int *)(unaff_r30 + 0x18) = *(int *)(unaff_r30 + 0x18) + 1;
-  return;
+  return rr_;
 }
 
 /* TParseContext__error__tail__prefixNoteEntry_97b9a874 @ 0x97b9a874 (320 bytes) */
 int TParseContext__error__tail__prefixNoteEntry_97b9a874(param_1)
   void *param_1;
 {
+  int rr_;
   bool bVar1;
   int *piVar3;
   int iVar4;
@@ -702,35 +708,37 @@ int TParseContext__error__tail__prefixNoteEntry_97b9a874(param_1)
   int unaff_r31;
   byte bVar6;
   
-  __ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8e008));
+  rr_ = (int)param_1;
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(param_1,(char *)(unaff_r31 + 0x8e008));
   pvVar5 = *(void **)(unaff_r30 + 8);
   bVar1 = (unaff_r28 & 0xffff) == 0;
   bVar6 = bVar1 << 1;
   if (bVar1) {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e018),(int)unaff_r28 >> 0x10);
   }
   else {
-    _sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
+    rr_ = (int)_sprintf(&STACKARG(0x1e0),(char *)(unaff_r31 + 0x8e010),(int)unaff_r28 >> 0x10);
   }
-  __ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
+  rr_ = (int)__ZNSsC1EPKcRKSaIcE(&STACKARG(0x1d0),&STACKARG(0x1e0),(unsigned char *)&STACKARG(0x220));
   (*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0))[*(int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc)] = **(char **)(unaff_r31 + 0xffe18e4);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)));
   piVar3 = (int *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -4);
-  iVar4 = atomicAddWord(piVar3,-1);
+  rr_ = (int)atomicAddWord(piVar3,-1);
+  iVar4 = rr_;
   if (iVar4 < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)((*(char * *)(*(unsigned int *)__builtin_frame_address(0) + 0x1d0)) + -0xc));
   }
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e020));
   pvVar5 = *(void **)(unaff_r30 + 8);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
-  __ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e0));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r27);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9e4));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,unaff_r26);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8e9ec));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,&STACKARG(0x40));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(pvVar5,(char *)(unaff_r31 + 0x8c464));
   *(int *)(unaff_r30 + 0x18) = *(int *)(unaff_r30 + 0x18) + 1;
-  return;
+  return rr_;
 }
 
 /* _CPPWarningToInfoLog__prefixErrorEntry_97bae35c @ 0x97bae35c (236 bytes) */
@@ -764,8 +772,7 @@ int _CPPWarningToInfoLog__prefixErrorEntry_97bae35c()
   }
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x7a504));
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,unaff_r28);
-  __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
-  return;
+  return (int)__ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
 }
 
 /* _CPPWarningToInfoLog__prefixInternalErrorEntry_97bae368 @ 0x97bae368 (236 bytes) */
@@ -799,8 +806,7 @@ int _CPPWarningToInfoLog__prefixInternalErrorEntry_97bae368()
   }
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x7a504));
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,unaff_r28);
-  __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
-  return;
+  return (int)__ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
 }
 
 /* _CPPWarningToInfoLog__prefixUnimplementedEntry_97bae374 @ 0x97bae374 (236 bytes) */
@@ -834,8 +840,7 @@ int _CPPWarningToInfoLog__prefixUnimplementedEntry_97bae374()
   }
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x7a504));
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,unaff_r28);
-  __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
-  return;
+  return (int)__ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
 }
 
 /* _CPPWarningToInfoLog__prefixNoteEntry_97bae380 @ 0x97bae380 (232 bytes) */
@@ -869,8 +874,7 @@ int _CPPWarningToInfoLog__prefixNoteEntry_97bae380()
   }
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x7a504));
   __ZN13TInfoSinkBase6appendEPKc(unaff_r29,unaff_r28);
-  __ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
-  return;
+  return (int)__ZN13TInfoSinkBase6appendEPKc(unaff_r29,(char *)(unaff_r31 + 0x78948));
 }
 
 /* _InterpreterTextureSamplerSampleTexelRECT @ 0x97bd3c20 (8 bytes) */
@@ -881,16 +885,14 @@ int _InterpreterTextureSamplerSampleTexelRECT(param_1, param_2, param_3, param_4
   undefined4 param_4;
   undefined4 param_5;
 {
-  _InterpreterTextureSamplerSampleTexelRECTFromLevel(param_1,param_2,0,param_4,param_5);
-  return;
+  return (int)_InterpreterTextureSamplerSampleTexelRECTFromLevel(param_1,param_2,0,param_4,param_5);
 }
 
 /* _BitSetFirstSetBit @ 0x97c08028 (8 bytes) */
 int _BitSetFirstSetBit(param_1)
   undefined4 param_1;
 {
-  _BitSetNextSetBit(param_1,0xffffffff);
-  return;
+  return (int)_BitSetNextSetBit(param_1,0xffffffff);
 }
 
 /* _instructionIndexEqualsFunction @ 0x97c102ec (8 bytes) */
