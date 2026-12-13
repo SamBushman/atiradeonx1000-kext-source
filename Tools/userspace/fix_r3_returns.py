@@ -27,6 +27,9 @@ for _dn in ('decls.h', 'extra_decls.h'):
     _dp = os.path.join(parts, _dn)
     if os.path.exists(_dp):
         for _m in re.finditer(r'^extern\s+(?:double|float)\s+\**\s*(\w+)\s*\(', open(_dp, errors='replace').read(), re.M): FPRET.add(_m.group(1))
+ASMMAC = set()       # ghidra_c.h macros that expand to __asm__ statements (dataCacheBlockTouch ...): an instruction, not a call - never wrapped in `rr_ = (int)`, never a call for tracking (x23 experiment: "parse error before 'asm'")
+for _gh in glob.glob(os.path.join(parts, '**', 'ghidra_c.h'), recursive=True):
+    for _m in re.finditer(r'^#define\s+(\w+)\([^)]*\)\s+__asm__', open(_gh, errors='replace').read(), re.M): ASMMAC.add(_m.group(1))
 def callee_name(call):
     m = re.match(r'^(?:\([^)]*\)\s*)*\(?\s*(?:\([^)]*\)\s*)?([A-Za-z_]\w*)', call.strip())
     return m.group(1) if m else None
@@ -104,6 +107,7 @@ def classify(st):
     if not st.endswith(';') or '{' in st or '}' in st: return ('other', None, None)
     if re.match(r'^(?:%s)\b' % '|'.join(CONTROL_KW), st): return ('other', None, None)
     body = st[:-1].strip()
+    if callee_name(body) in ASMMAC and is_single_call(body): return ('asmstmt', None, None)
     if is_single_call(body):
         if callee_name(body) in FPRET or helper_name(body) or fp_cast_call(body): return ('other', None, None)       # a callee that returns in f1: its r3 is not a result, `(int)` of it would convert the float
         if re.match(r'^(?:\([^)]*\)\s*)*__builtin', body.strip()): return ('other', None, None)       # __builtin_eh_return & co: void, no r3
@@ -198,7 +202,8 @@ def track_body(body, blk=''):
     for ln in join_stmts(body).split('\n'):
         st = ln.strip(); kind, lhs, call = classify(st)
         ind = re.match(r'\s*', ln).group(0)
-        if kind == 'ret': new.append(ind + 'return rr_;')
+        if kind == 'asmstmt': new.append(ln)
+        elif kind == 'ret': new.append(ind + 'return rr_;')
         elif kind == 'call': new.append('%srr_ = %s;' % (ind, rcall(call)))
         elif kind == 'assigncall':
             lm = re.match(r'^\W*([A-Za-z_]\w*)', lhs)

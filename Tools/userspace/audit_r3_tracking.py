@@ -19,7 +19,10 @@ TYPES = {'int', 'uint', 'char', 'short', 'long', 'unsigned', 'void', 'float', 'd
 HELPER_PFX = ('STACKARG', 'GH_', '__builtin', 'CONCAT', 'SUB', 'ZEXT', 'SEXT', '__attribute__')
 FPRET = set('sqrt pow exp exp2 log log2 log10 sin cos tan atan atan2 asin acos floor ceil fabs fmod ldexp frexp modf trunc sqrtf powf'.split())
 FPRET |= {'_' + x for x in list(FPRET)}
+ASMMAC = set()
 def load_fpret(parts):
+    for gh in glob.glob(os.path.join(parts, '**', 'ghidra_c.h'), recursive=True):
+        ASMMAC.update(m.group(1) for m in re.finditer(r'^#define\s+(\w+)\([^)]*\)\s+__asm__', open(gh, errors='replace').read(), re.M))
     for dn in ('decls.h', 'extra_decls.h'):
         dp = os.path.join(parts, dn)
         if os.path.exists(dp):
@@ -99,7 +102,7 @@ def classify_stmt(st):
     if not top: return None, nested, st
     st0 = st.rstrip(';').strip()
     names = [n for (_, _, n) in top]
-    if all(n in FPRET or n.startswith(HELPER_PFX) for n in names): return ('explained', 'f1 callee / helper'), nested, st
+    if all(n in FPRET or n.startswith(HELPER_PFX) or n in ASMMAC for n in names): return ('explained', 'f1 callee / helper / asm intrinsic'), nested, st
     def all_to_rr(): return all(re.search(r'\brr_\s*=\s*(?:\([^()]*\)\s*)*\(?\s*$', st0[:c0]) for (c0, _, _) in top)       # every top-level call is `rr_ = [casts]call(...)` (also inside a condition)
     if re.match(r'^(?:if|while|for|switch)\b', st0): return (('tracked', 'in condition') if all_to_rr() else ('UNTRACKED', 'cond')), nested, st
     if len(top) > 1: return (('tracked', 'multi') if all_to_rr() else ('UNTRACKED', 'multi')), nested, st
