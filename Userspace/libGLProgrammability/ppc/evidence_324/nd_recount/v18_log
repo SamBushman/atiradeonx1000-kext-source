@@ -1,0 +1,9 @@
+18:06:15 start plain
+18:15:27 plain rc=0 fnfuzz: 473 functions, 5676 trials (each: stock twice + rebuilt); 1 differ, 159 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itse | ND lines: 0 | RESULT: FAIL
+18:15:27 start rz
+18:25:22 rz rc=0 fnfuzz: 556 functions, 6672 trials (each: stock twice + rebuilt); 7 differ, 117 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itse | ND lines: 0 | RESULT: FAIL
+18:25:22 start ctx
+18:31:01 ctx rc=0 fnfuzz: 320 functions, 3840 trials (each: stock twice + rebuilt); 10 differ, 152 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with its | ND lines: 0 | RESULT: FAIL
+18:31:02 start imp
+18:36:54 imp rc=0 fnfuzz: 337 functions, 4056 trials (each: stock twice + rebuilt); 8 differ, 148 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itse | ND lines: 0 | RESULT: FAIL
+DONE

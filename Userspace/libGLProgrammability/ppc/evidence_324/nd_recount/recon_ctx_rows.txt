@@ -1,0 +1,39 @@
+== _BlockAddSuccessor fnfuzz_F12 run1 load  5.87 4.65 4.32
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _BlockAddSuccessor fnfuzz_F12 run2 load  5.87 4.65 4.32
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _BlockAddSuccessor fnfuzz_F12 run3 load  5.87 4.65 4.32
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _BlockAddSuccessor fnfuzz_n run1 load  5.87 4.65 4.32
+DIFF _BlockAddSuccessor                       97c0b054 (nn->i, 12 trials: 1 differ, 11 agree) trial 0 mode 0: stock st=0 r3=025002d4 f1=0000000000000000 dg=41933852 | rebuilt st=0 r3=025002d0 f1=0000000000000000 dg=41933852 | args 2000000 100000 c 0 f | dargs 4011000000000000 bff0000000000000 bff0000000000000 3ff4000000000000 | 
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== _BlockAddSuccessor fnfuzz_n run2 load  6.04 4.71 4.34
+DIFF _BlockAddSuccessor                       97c0b054 (nn->i, 12 trials: 1 differ, 11 agree) trial 0 mode 0: stock st=0 r3=025002d4 f1=0000000000000000 dg=41933852 | rebuilt st=0 r3=025002d0 f1=0000000000000000 dg=41933852 | args 2000000 100000 c 0 f | dargs 4011000000000000 bff0000000000000 bff0000000000000 3ff4000000000000 | 
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== _BlockAddSuccessor fnfuzz_n run3 load  6.04 4.71 4.34
+DIFF _BlockAddSuccessor                       97c0b054 (nn->i, 12 trials: 1 differ, 11 agree) trial 0 mode 0: stock st=0 r3=025002d4 f1=0000000000000000 dg=41933852 | rebuilt st=0 r3=025002d0 f1=0000000000000000 dg=41933852 | args 2000000 100000 c 0 f | dargs 4011000000000000 bff0000000000000 bff0000000000000 3ff4000000000000 | 
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== _mem_Alloc fnfuzz_F12 run1 load  6.04 4.71 4.34
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _mem_Alloc fnfuzz_F12 run2 load  6.20 4.76 4.36
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _mem_Alloc fnfuzz_F12 run3 load  6.20 4.76 4.36
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== _mem_Alloc fnfuzz_n run1 load  6.20 4.76 4.36
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== _mem_Alloc fnfuzz_n run2 load  6.34 4.81 4.38
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== _mem_Alloc fnfuzz_n run3 load  6.34 4.81 4.38
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== ClearSwizzles fnfuzz_F12 run1 load  6.34 4.81 4.38
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== ClearSwizzles fnfuzz_F12 run2 load  6.47 4.87 4.40
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== ClearSwizzles fnfuzz_F12 run3 load  6.47 4.87 4.40
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== ClearSwizzles fnfuzz_n run1 load  6.47 4.87 4.40
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== ClearSwizzles fnfuzz_n run2 load  6.11 4.82 4.39
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+== ClearSwizzles fnfuzz_n run3 load  6.11 4.82 4.39
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock

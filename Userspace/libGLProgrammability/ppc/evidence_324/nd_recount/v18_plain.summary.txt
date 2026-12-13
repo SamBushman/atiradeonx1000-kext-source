@@ -1,0 +1,8 @@
+DT _CheckRemoveAvailableCopyTable           trial 4 mode 0: stock st=0 r3=3199c9c8 dg=086141cb | rebuilt st=0 r3=ffffffff dg=086141cb | args 3199c9c8 0 6 92d10453 5004e534
+DT _CheckRemoveAvailableCopyTable           trial 6 mode 0: stock st=0 r3=00000002 dg=c5545f0f | rebuilt st=0 r3=ffffffff dg=c5545f0f | args 2 e 42b 0 5002ddb8
+DT _CheckRemoveAvailableCopyTable           trial 9 mode 0: stock st=0 r3=00010000 dg=e1f3657d | rebuilt st=0 r3=ffffffff dg=e1f3657d | args 10000 0 63b5edc3 800000 500759e4
+DT _CheckRemoveAvailableCopyTable           trial 10 mode 0: stock st=0 r3=2d9e0641 dg=44ca9e31 | rebuilt st=0 r3=ffffffff dg=44ca9e31 | args 2d9e0641 0 2000 1fffffff 5002d2d0
+DT _CheckRemoveAvailableCopyTable           trial 11 mode 0: stock st=0 r3=0000000c dg=fa8796a9 | rebuilt st=0 r3=ffffffff dg=fa8796a9 | args c 0 40000 87d0bc3e 50056b7c
+DIFF _CheckRemoveAvailableCopyTable           97c06f3c (nnnnpi->i, 12 trials: 5 differ, 7 agree) trial 4 mode 0: stock st=0 r3=3199c9c8 f1=0000000000000000 dg=086141cb | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=086141cb | args 3199c9c8 0 6 92d10453 5004e534 | dargs 3fe0000000000000 0000000000000000 0000000000000000 c029b80000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 473 functions, 5676 trials (each: stock twice + rebuilt); 1 differ, 159 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
