@@ -1,0 +1,8 @@
+UNINF TParseContext__addConstStruct            97b9f988 (pppnii->v) every one of 300 trials ended in a signal in both images
+UNINF _ShDestruct                              97ba09a4 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShLink                                  97ba1a6c (ppnii->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetInfoLog                            97ba1c6c (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetPPStream                           97ba1d60 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetShaderLocalParamRemapTable         97ba1dc0 (pi->v) every one of 300 trials ended in a signal in both images
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 0 differ, 6 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

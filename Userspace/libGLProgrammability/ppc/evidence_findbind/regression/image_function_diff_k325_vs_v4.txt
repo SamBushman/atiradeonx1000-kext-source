@@ -1,0 +1,16 @@
+functions: old 1930, new 1930, only in old 0, only in new 0, instruction sequence differs in 5
+  __ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+  __ZN13TParseContext14addConstStructERSbIcSt11char_traitsIcE14pool_allocatorIcEEP12TIntermTypedi
+      lwz r0,0xff9c(r13)   ->   lwz r0,0xcc(r13)
+      lwz r0,0xff9c(r13)   ->   lwz r0,0xcc(r13)
+  __Z20yy_load_buffer_statev
+      addis r2,r8,0xb   ->   addis r2,r8,0xc
+      addis r9,r8,0xb   ->   addis r9,r8,0xc
+  __Z21yy_get_previous_statev
+      addis r9,r31,0xb   ->   addis r9,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+  __ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc
+      stmw r21,0xffd4(r1)   ->   stmw r18,0xffc8(r1)
+      or. r27,r4,r4   ->   or. r24,r4,r4

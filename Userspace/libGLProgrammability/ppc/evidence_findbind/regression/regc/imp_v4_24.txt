@@ -1,0 +1,3 @@
+DIFF TGenericLinker__GetBindingTableString    97bb4894 (p->i, 300 trials: 1 differ, 299 agree) trial 144 mode 0: stock st=10 r3=00000000 dg=87525dce | rebuilt st=0 r3=02802600 f1=0000000000000000 dg=87525dce
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

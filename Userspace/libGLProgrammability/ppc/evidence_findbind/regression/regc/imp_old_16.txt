@@ -1,0 +1,3 @@
+UNINF TGenericLinker__CreateFromStreamWithSymbolTableUpdate 97bb2ff0 (ppp->i) every one of 300 trials ended in a signal in both images
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

@@ -1,0 +1,4 @@
+DIFF TGenericLinker__getActiveUniform         97bb8450 (pnnpppp->v, 300 trials: 33 differ, 267 agree) trial 5 mode 0: stock st=10 r3=00000000 dg=098bf40c | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=098bf40c
+DIFF TGenericLinker__getActiveAttrib          97bb85bc (pnnpppp->v, 300 trials: 41 differ, 259 agree) trial 10 mode 0: stock st=0 r3=00000000 dg=e6799c1f | rebuilt st=14 r3=00000000 f1=0000000000000000 dg=e6799c1f
+fnfuzz: 7 functions, 2100 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
