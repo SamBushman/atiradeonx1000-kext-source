@@ -1288,7 +1288,7 @@ int _RegistersReInterfere(program, mergedRegister, keptRegister)
       _BitSetSetEquals(*(undefined4 *)(interferingRegister + 8),*keptRegister);
     }
   }
-  return;
+  return interferingId;
 }
 
 /* _RegistersReplace @ 0x97c098f8 (568 bytes) */

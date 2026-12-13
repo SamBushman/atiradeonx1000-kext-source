@@ -924,17 +924,18 @@ int ParseSymbol__SetName(this, str)
   unsigned char * this;
   char *str;
 {
+  int rr_;
   char *allocation;
   int nameLen;
   char *chPtr;
   int charIdx;
   
-  ClearName(this);
-  if ((str != (char *)0x0) && (nameLen = _strlen(str), 0 < nameLen)) {
+  rr_ = (int)ClearName(this);
+  if ((str != (char *)0x0) && (nameLen = (rr_ = (int)_strlen(str)), 0 < nameLen)) {
     *(int *)(this + 0x20) = nameLen;
     allocation = (char *)_malloc(nameLen + 1);
     *(char **)(this + 0x14) = allocation;
-    _strncpy(allocation,str,*(int *)(this + 0x20) + 1);
+    rr_ = (int)_strncpy(allocation,str,*(int *)(this + 0x20) + 1);
     nameLen = *(int *)(this + 0x20);
     charIdx = 0;
     if (nameLen != 0) {
@@ -946,7 +947,7 @@ int ParseSymbol__SetName(this, str)
       } while (nameLen != 0);
     }
   }
-  return;
+  return rr_;
 }
 
 /* ParseSymbol__RemoveNameBackToChar @ 0x97bbaac0 (132 bytes) */

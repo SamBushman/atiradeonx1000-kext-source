@@ -2012,17 +2012,18 @@ int Binding__SetName(this, str)
   unsigned char * this;
   char *str;
 {
+  int rr_;
   char *allocation;
   int nameLen;
   char *chPtr;
   int charIdx;
   
-  ClearName(this);
-  if ((str != (char *)0x0) && (nameLen = _strlen(str), 0 < nameLen)) {
+  rr_ = (int)ClearName(this);
+  if ((str != (char *)0x0) && (nameLen = (rr_ = (int)_strlen(str)), 0 < nameLen)) {
     *(int *)(this + 0x10) = nameLen;
     allocation = (char *)_malloc(nameLen + 1);
     *(char **)(this + 8) = allocation;
-    _strncpy(allocation,str,*(int *)(this + 0x10) + 1);
+    rr_ = (int)_strncpy(allocation,str,*(int *)(this + 0x10) + 1);
     nameLen = *(int *)(this + 0x10);
     charIdx = 0;
     *(undefined4 *)(this + 0xc) = 0;
@@ -2035,7 +2036,7 @@ int Binding__SetName(this, str)
       } while (nameLen != 0);
     }
   }
-  return;
+  return rr_;
 }
 
 /* Binding__SetNameFromArrayName @ 0x97bb025c (332 bytes) */
