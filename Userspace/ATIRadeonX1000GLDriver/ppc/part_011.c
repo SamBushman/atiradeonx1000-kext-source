@@ -109,8 +109,7 @@ int vpStateFree(ctx, state)
   }
                     
                     
-  (**(code **)(ctx + 0x18))(state);
-  return;
+  return (int)(**(code **)(ctx + 0x18))(state);
 }
 
 /* ctxTempListCreate @ 0x76fe0 (76 bytes) */
@@ -123,8 +122,7 @@ int ctxTempListCreate(ctx)
   *(undefined4 *)(((unsigned char *)0x000011b4) + ctx) = holder;
                     
                     
-  (**(code **)(((unsigned char *)0x000011b0) + ctx))(ctx);
-  return;
+  return (int)(**(code **)(((unsigned char *)0x000011b0) + ctx))(ctx);
 }
 
 /* ctxTempListFree @ 0x77030 (84 bytes) */

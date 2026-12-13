@@ -2569,8 +2569,7 @@ int gldCallHook1278(ctx)
 {
                     
                     
-  (**(code **)(((unsigned char *)0x00001278) + ctx))();
-  return;
+  return (int)(**(code **)(((unsigned char *)0x00001278) + ctx))();
 }
 
 /* arbfpProgramObjectInit @ 0x8dc50 (336 bytes) */
@@ -3612,8 +3611,7 @@ int arbfpGrowInstanceTable(context, programObject)
   _memcpy(newTable,oldTable,*(int *)(stateHolder + 0x10) * 4 + -4);
                     
                     
-  (**(code **)(context + 0x18))(oldTable);
-  return;
+  return (int)(**(code **)(context + 0x18))(oldTable);
 }
 
 /* arbfpLoadDefaultProgram @ 0x8f760 (144 bytes) */
@@ -4312,8 +4310,7 @@ int gldEmitTclModeRegs(ctx)
   *(int *)(0x00002748 + ctx + 4) = *(int *)(0x00002748 + ctx + 4) + 0x10;
                     
                     
-  (*streamSetCurrent)(ctx,*(int *)(0x00002748 + ctx + 4));
-  return;
+  return (int)(*streamSetCurrent)(ctx,*(int *)(0x00002748 + ctx + 4));
 }
 
 /* gldClearHwTclFlag @ 0x90960 (48 bytes) */

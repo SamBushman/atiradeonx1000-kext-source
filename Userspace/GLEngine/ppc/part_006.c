@@ -27,7 +27,7 @@ void _glNormal3f_Exec(int glContext,float nx,float ny,float nz)
 void _glVertex3f_CompExec(undefined4 glContext,float x,float y,float z)
 {
   ((float * (*)())_glVertex3f_Comp)(glContext,x,y,z);
-  ((void (*)())_glVertex3f_Exec)(glContext,x,y,z);
+  ((int (*)())_glVertex3f_Exec)(glContext,x,y,z);
   return;
 }
 
@@ -46,7 +46,7 @@ float * _glVertex3f_Comp(undefined4 glContext,float x,float y,float z)
 }
 
 /* _glVertex3f_Exec @ 0x3aa24 (40 bytes) */
-void _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
+int _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -56,8 +56,7 @@ void _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,z,(double)*(float *)(glContext + 0x24));
-  return;
+  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,z,(double)*(float *)(glContext + 0x24));
 }
 
 /* _glPushMatrix_CompExec @ 0x3aa74 (48 bytes) */
@@ -159,7 +158,7 @@ void _gleBeginLineLoopRenderTCL(glContext)
 }
 
 /* _gleRenderLineLoopTCLFunc @ 0x3acf8 (180 bytes) */
-void _gleRenderLineLoopTCLFunc(glContext)
+int _gleRenderLineLoopTCLFunc(glContext)
   int glContext;
 {
   int byteOffset;
@@ -213,8 +212,7 @@ void _gleRenderLineLoopTCLFunc(glContext)
   }
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContextWord4688,glContextWord4854,vertexCount,renderAsLoop);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContextWord4688,glContextWord4854,vertexCount,renderAsLoop);
 }
 
 /* _glEndList_Exec @ 0x3adac (40 bytes) */

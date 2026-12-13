@@ -8612,7 +8612,7 @@ int _gleRTCAddAChunk_c44b8(srcCursor, dstCursor)
 }
 
 /* _gleSetModelviewFuncAll @ 0xc44e8 (100 bytes) */
-void _gleSetModelviewFuncAll(glContext, forwardedArg2, forwardedArg3)
+int _gleSetModelviewFuncAll(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -8623,12 +8623,11 @@ void _gleSetModelviewFuncAll(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x5064) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleSetModelviewFuncW1 @ 0xc454c (100 bytes) */
-void _gleSetModelviewFuncW1(glContext, forwardedArg2, forwardedArg3)
+int _gleSetModelviewFuncW1(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -8639,12 +8638,11 @@ void _gleSetModelviewFuncW1(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x5064) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleSetModelviewFuncZ0W1 @ 0xc45b0 (100 bytes) */
-void _gleSetModelviewFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
+int _gleSetModelviewFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -8655,8 +8653,7 @@ void _gleSetModelviewFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x5064) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleTransformModelviewBlend @ 0xc4614 (76 bytes) */

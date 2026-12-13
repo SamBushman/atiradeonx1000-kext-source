@@ -1388,8 +1388,7 @@ int R300VMachineAssembler__vslot48_declareAndAssemble(this, node)
   ConstRecord__emitStores(node,this,this[3]);
                     
                     
-  (**(code **)(*this + 0x88))(this,node);
-  return;
+  return (int)(**(code **)(*this + 0x88))(this,node);
 }
 
 /* vsSourceSelectForConstant @ 0x19a6f0 (192 bytes) */
@@ -1755,8 +1754,7 @@ int R300VMachineAssembler__vslot24_assembleWithTarget(this, node, block)
   nodeHandle = Block__getLoopFooterRegister(node);
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(this,nodeHandle,*(undefined4 *)(node + 0x134));
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(this,nodeHandle,*(undefined4 *)(node + 0x134));
 }
 
 /* R300VMachineAssembler__vslot30_assembleBlockThenSlot40 @ 0x19aee8 (88 bytes) */
@@ -1768,8 +1766,7 @@ int R300VMachineAssembler__vslot30_assembleBlockThenSlot40(this, node, block)
   (**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
                     
                     
-  (**(code **)(*this + 0xa0))(this,0);
-  return;
+  return (int)(**(code **)(*this + 0xa0))(this,0);
 }
 
 /* R300VMachineAssembler__vslot37_patchControlFlowTarget @ 0x19af40 (252 bytes) */
@@ -3415,8 +3412,7 @@ int R520VMachineAssembler__vslot32_assembleWithPredicateClear(this, node, block,
   }
                     
                     
-  (**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
-  return;
+  return (int)(**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
 }
 
 

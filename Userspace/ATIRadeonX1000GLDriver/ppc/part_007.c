@@ -1236,8 +1236,7 @@ int gldEmitConstantFlushPacket(glContext)
   *(int *)(0x00002748 + glContext + 4) = *(int *)(0x00002748 + glContext + 4) + 8;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,*(int *)(0x00002748 + glContext + 4));
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,*(int *)(0x00002748 + glContext + 4));
 }
 
 /* gldSetUnitScaleConstants @ 0x4de30 (180 bytes) */

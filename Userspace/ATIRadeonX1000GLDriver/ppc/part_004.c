@@ -4336,8 +4336,7 @@ int gld_enterPointDrawState(ring, drawStateSave)
   *(undefined4 **)(0x00002748 + ring + 4) = packet + 0xc;
                     
                     
-  (**(code **)(ring + 0x275c))(ring,packet + 0xc);
-  return;
+  return (int)(**(code **)(ring + 0x275c))(ring,packet + 0xc);
 }
 
 /* gld_drawPixelsFromClientSurface @ 0x2a3d0 (3968 bytes) */
@@ -6301,8 +6300,7 @@ int gld_emitUnitObjectPackets(stream, unitMaskRecord)
   glContext = *(int *)(stream + 4);
   scratchInt6 = glContext;
   for (scratchUint7 = (uint)*(ushort *)(unitMaskRecord + 6); scratchUint7 != 0; scratchUint7 = scratchUint7 >> 1) {
-    if (((((scratchUint7 & 1) != 0) && (scratchInt4 = *(int *)(scratchInt6 + 0x18c), scratchInt4 != 0)) &&
-        (*(ushort *)(*(int *)(scratchInt4 + 0x30) + 2) == 0x1902)) && (*(char *)(scratchInt4 + 200) == '\x01')) {
+    if (((((scratchUint7 & 1) != 0) && (scratchInt4 = *(int *)(scratchInt6 + 0x18c), scratchInt4 != 0)) && (*(ushort *)(*(int *)(scratchInt4 + 0x30) + 2) == 0x1902)) && (*(char *)(scratchInt4 + 200) == '\x01')) {
       packet = (undefined4 *)(**(code **)(stream + 0x2758))(stream,0x3fa);
       *(undefined4 **)(0x00002748 + stream + 4) = packet;
       packetEnd = packet + 0x3f8;
@@ -6347,8 +6345,7 @@ int gld_emitUnitObjectPackets(stream, unitMaskRecord)
   *(undefined4 *)(0x00002748 + stream + 4) = streamCursor;
                     
                     
-  (**(code **)(stream + 0x275c))(stream,streamCursor);
-  return;
+  return (int)(**(code **)(stream + 0x275c))(stream,streamCursor);
 }
 
 /* gld_setSamplerMinFilter @ 0x2d030 (456 bytes) */

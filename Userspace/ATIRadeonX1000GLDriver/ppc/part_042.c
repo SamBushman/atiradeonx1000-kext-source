@@ -5270,8 +5270,7 @@ int PostPack__replaceUsesAndRemove(packCtx, inst, newSource)
   *(int *)(packCtx[1] + 0x1b4) = *(int *)(packCtx[1] + 0x1b4) + 1;
                     
                     
-  (**(code **)(*inst + 0xc))(inst,1,*packCtx);
-  return;
+  return (int)(**(code **)(*inst + 0xc))(inst,1,*packCtx);
 }
 
 /* PostPack__orderingAllowsPair @ 0x1416b4 (508 bytes) */

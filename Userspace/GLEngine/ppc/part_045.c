@@ -1783,7 +1783,7 @@ storeEdgeVertexIndex:
 }
 
 /* _gleFlushIndexStack @ 0xda43c (92 bytes) */
-void _gleFlushIndexStack(glContext)
+int _gleFlushIndexStack(glContext)
   int glContext;
 {
   int *indexLimit;
@@ -1806,8 +1806,7 @@ void _gleFlushIndexStack(glContext)
   }
                     
                     
-  (**(code **)(glContext + 0x47b8))(*(undefined4 *)(glContext + 0x4688));
-  return;
+  return (int)(**(code **)(glContext + 0x47b8))(*(undefined4 *)(glContext + 0x4688));
 }
 
 /* _gleCompileTCLVertexArray @ 0xda498 (1052 bytes) */
@@ -2502,7 +2501,7 @@ storeErrorAndReturn:
           clipVertexIndices[0] = vertexIndexB;
           clipVertexIndices[1] = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
-            ((void (*)())_gleFlushIndexStack)(glContext);
+            ((int (*)())_gleFlushIndexStack)(glContext);
           }
           indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,clipVertexIndices);
           if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2545,7 +2544,7 @@ storeErrorAndReturn:
             clipVertexIndices[0] = vertexIndexC;
             clipVertexIndices[1] = vertexIndexA;
             if (flushThreshold <= glContext[0x1267]) {
-              ((void (*)())_gleFlushIndexStack)(glContext);
+              ((int (*)())_gleFlushIndexStack)(glContext);
             }
             indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,clipVertexIndices);
             if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2610,7 +2609,7 @@ storeErrorAndReturn:
           clipVertexIndices[0] = vertexIndexA;
           clipVertexIndices[1] = vertexIndexB;
           if (flushThreshold <= glContext[0x1267]) {
-            ((void (*)())_gleFlushIndexStack)(glContext);
+            ((int (*)())_gleFlushIndexStack)(glContext);
           }
           indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipLine)(glContext,vertexDataBias,clipFlagTable,clipVertexIndices);
           if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2659,7 +2658,7 @@ storeErrorAndReturn:
             clipVertexIndices[1] = vertexIndexB;
             clipVertexIndices[2] = vertexIndexA;
             if (flushThreshold <= glContext[0x1267]) {
-              ((void (*)())_gleFlushIndexStack)(glContext);
+              ((int (*)())_gleFlushIndexStack)(glContext);
             }
             indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,clipVertexIndices);
             if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2698,7 +2697,7 @@ storeErrorAndReturn:
             clipVertexIndices[1] = indexCursor[1];
             clipVertexIndices[2] = indexCursor[2];
             if (flushThreshold <= glContext[0x1267]) {
-              ((void (*)())_gleFlushIndexStack)(glContext);
+              ((int (*)())_gleFlushIndexStack)(glContext);
             }
             indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,clipVertexIndices);
             if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2750,7 +2749,7 @@ storeErrorAndReturn:
           clipVertexIndices[1] = vertexIndexD;
           clipVertexIndices[2] = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
-            ((void (*)())_gleFlushIndexStack)(glContext);
+            ((int (*)())_gleFlushIndexStack)(glContext);
           }
           indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,clipVertexIndices);
           if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2845,7 +2844,7 @@ drawClippedPolygonHook:
             clipVertexIndices[1] = vertexIndexC;
             clipVertexIndices[2] = vertexIndexD;
             if (flushThreshold <= glContext[0x1267]) {
-              ((void (*)())_gleFlushIndexStack)(glContext);
+              ((int (*)())_gleFlushIndexStack)(glContext);
             }
             indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,clipVertexIndices);
             moreVertices = runLength < iStack00000024;
@@ -2898,7 +2897,7 @@ drawClippedPolygonHook:
           clipVertexIndices[2] = vertexIndexB;
           clipVertexIndices[3] = vertexIndexA;
           if (flushThreshold <= glContext[0x1267]) {
-            ((void (*)())_gleFlushIndexStack)(glContext);
+            ((int (*)())_gleFlushIndexStack)(glContext);
           }
           indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,4,clipVertexIndices);
           if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -2946,7 +2945,7 @@ drawClippedPolygonHook:
           clipVertexIndices[2] = vertexIndexC;
           clipVertexIndices[3] = vertexIndexD;
           if (flushThreshold <= glContext[0x1267]) {
-            ((void (*)())_gleFlushIndexStack)(glContext);
+            ((int (*)())_gleFlushIndexStack)(glContext);
           }
           indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,4,clipVertexIndices);
           if (indexBufferThenDrawHookResult != (dword *)0x0) {
@@ -3046,7 +3045,7 @@ drawClippedPolygonHookAlt:
             clipVertexIndices[1] = vertexIndexC;
             clipVertexIndices[2] = vertexIndexD;
             if (flushThreshold <= glContext[0x1267]) {
-              ((void (*)())_gleFlushIndexStack)(glContext);
+              ((int (*)())_gleFlushIndexStack)(glContext);
             }
             indexBufferThenDrawHookResult = (dword *)((int (*)())_gleVAClipPoly)(glContext,vertexDataBias,clipFlagTable,3,clipVertexIndices);
             moreVertices = runLength < iStack00000024;

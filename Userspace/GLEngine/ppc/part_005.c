@@ -287,7 +287,7 @@ double _gleModelMatInvert(int glContext)
 }
 
 /* _gleSetupInvertMatrix @ 0x33570 (80 bytes) */
-void _gleSetupInvertMatrix()
+int _gleSetupInvertMatrix()
 {
   _gleInvertMatrix = PTR__gleInvertMatrix_601_00110e80;
   if ((*(uint *)PTR__gle_processor_0011204c & 0x10) != 0) {
@@ -295,8 +295,7 @@ void _gleSetupInvertMatrix()
   }
                     
                     
-  (*(code *)_gleInvertMatrix)();
-  return;
+  return (int)(*(code *)_gleInvertMatrix)();
 }
 
 /* _glPopMatrix_Exec @ 0x33830 (276 bytes) */
@@ -2766,7 +2765,7 @@ void _glColor4f_CompExec(int glContext,float red,float green,float blue,float al
 {
   ((void (*)())_glColor4f_Comp)(glContext,red,green,blue,alpha);
   if (*(char *)(glContext + 0x4df8) != '\0') {
-    ((void (*)())_glColor4f_ColorMat_Exec)(glContext,red,green,blue,alpha);
+    ((int (*)())_glColor4f_ColorMat_Exec)(glContext,red,green,blue,alpha);
     return;
   }
   ((void (*)())_glColor4f_NoColorMat_Exec)(glContext,red,green,blue,alpha);
@@ -2857,7 +2856,7 @@ void _gleBeginLineStripRenderTCL(glContext)
 void _glVertex3d_CompExec(undefined4 glContext,double x,double y,double z)
 {
   ((float * (*)())_glVertex3d_Comp)(glContext,x,y,z);
-  ((void (*)())_glVertex3d_Exec)(glContext,x,y,z);
+  ((int (*)())_glVertex3d_Exec)(glContext,x,y,z);
   return;
 }
 
@@ -2876,7 +2875,7 @@ float * _glVertex3d_Comp(undefined4 glContext,double x,double y,double z)
 }
 
 /* _glVertex3d_Exec @ 0x39ad8 (52 bytes) */
-void _glVertex3d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
+int _glVertex3d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2886,8 +2885,7 @@ void _glVertex3d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)*(float *)(glContext + 0x24));
-  return;
+  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)*(float *)(glContext + 0x24));
 }
 
 /* _gleSetFuncOutputDesc @ 0x39b0c (1348 bytes) */

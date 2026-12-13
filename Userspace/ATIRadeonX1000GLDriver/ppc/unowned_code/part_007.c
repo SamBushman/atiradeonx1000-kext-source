@@ -34,8 +34,7 @@ int ThreadModel__vslot8(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x28))(param_2);
-  return;
+  return (int)(**(code **)(*param_2 + 0x28))(param_2);
 }
 
 /* ThreadModel__vslot9 @ 0x1d8838 (8 bytes) */
@@ -193,8 +192,7 @@ int FudoPs__vslot65(param_1, param_2, param_3, param_4)
 {
                     
                     
-  (**(code **)(*param_1 + 0x100))(param_1,param_4);
-  return;
+  return (int)(**(code **)(*param_1 + 0x100))(param_1,param_4);
 }
 
 /* FudoPs__vslot55 @ 0x1d8ac8 (8 bytes) */

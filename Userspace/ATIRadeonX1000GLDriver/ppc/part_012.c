@@ -39,29 +39,25 @@ int ffvpSetupVertexOutputRouting(ctx)
     colorSlot = 2;
     secondarySlot = 3;
     *(uint *)(ctx + 0x1ca0) = *(uint *)(ctx + 0x1ca0) | 0x40000;
-    *(uint *)(ctx + 0x1ca4) =
-         (*(uint *)(ctx + 0x1ca4) & 0x7f) + 1 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
+    *(uint *)(ctx + 0x1ca4) = (*(uint *)(ctx + 0x1ca4) & 0x7f) + 1 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
     ffvpSetOutputRoute(ctx,1,0,0,1,0,0,0);
     *(uint *)(ctx + 0x1b9c) = *(uint *)(ctx + 0x1b9c) | 0x10000;
   }
   *(uint *)(ctx + 0x1ca0) = *(uint *)(ctx + 0x1ca0) | 4;
-  *(uint *)(ctx + 0x1ca4) =
-       (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
+  *(uint *)(ctx + 0x1ca4) = (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
   ffvpSetOutputRoute(ctx,colorSlot,3,0,colorSlot,0,0,0);
   *(uint *)(ctx + 0x1b9c) = *(uint *)(ctx + 0x1b9c) | 2;
   slotCursor = secondarySlot;
   if ((outputMask & 1) != 0) {
     slotCursor = colorSlot + 2;
     *(uint *)(ctx + 0x1ca0) = *(uint *)(ctx + 0x1ca0) | 8;
-    *(uint *)(ctx + 0x1ca4) =
-         (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
+    *(uint *)(ctx + 0x1ca4) = (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
     ffvpSetOutputRoute(ctx,secondarySlot,3,0,secondarySlot,0,0,0);
     *(uint *)(ctx + 0x1b9c) = *(uint *)(ctx + 0x1b9c) | 4;
   }
   if ((outputMask & 8) != 0) {
     *(uint *)(ctx + 0x1ca0) = *(uint *)(ctx + 0x1ca0) | 0x30;
-    *(uint *)(ctx + 0x1ca4) =
-         (*(uint *)(ctx + 0x1ca4) & 0x7f) + 7 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
+    *(uint *)(ctx + 0x1ca4) = (*(uint *)(ctx + 0x1ca4) & 0x7f) + 7 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
     ffvpSetOutputRoute(ctx,slotCursor,3,0,slotCursor,0,0,0);
     nextSlot = slotCursor + 1;
     slotCursor = slotCursor + 2;
@@ -79,9 +75,7 @@ int ffvpSetupVertexOutputRouting(ctx)
       ctxCursor = ctxCursor + 4;
       *(uint *)(ctx + 0x1ca0) = 0x400 << (texRouteWord & 0x3f) | *(uint *)(ctx + 0x1ca0);
       texRouteWord = 4 << (texRouteWord * 3 & 0x3f);
-      *(uint *)(ctx + 0x1ca4) =
-           (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f |
-           *(uint *)(ctx + 0x1ca4) & 0xffffff80;
+      *(uint *)(ctx + 0x1ca4) = (*(uint *)(ctx + 0x1ca4) & 0x7f) + 4 & 0x7f | *(uint *)(ctx + 0x1ca4) & 0xffffff80;
       ffvpSetOutputRoute(ctx,nextSlot,3,0,nextSlot,0,0,0);
       *(uint *)(ctx + 0x1bb0) = texRouteWord | *(uint *)(ctx + 0x1bb0);
       *(uint *)(ctx + 0x1ba0) = texRouteWord | *(uint *)(ctx + 0x1ba0);
@@ -108,8 +102,7 @@ int ffvpSetupVertexOutputRouting(ctx)
   (*commitFn)(ctx,1);
                     
                     
-  (**(code **)(((unsigned char *)0x00001330) + ctx))(ctx,0xc0100000);
-  return;
+  return (int)(**(code **)(((unsigned char *)0x00001330) + ctx))(ctx,0xc0100000);
 }
 
 /* ffvpBuildPassThroughProgram @ 0x83470 (828 bytes) */
@@ -3323,28 +3316,16 @@ int gldEnterInternalDrawState(glContext, resetReg1af4, modeBitsB, modeBitsA, sav
   if (*(int *)(glContext + 8) == 0xc) {
     oldReg1b10 = *(uint *)(glContext + 0x1b10);
     *(uint *)(glContext + 7000) = *(uint *)(glContext + 7000) & 0xfc000000;
-    scaledXField = (int)((float)((double)CONCAT44(0x43300000,
-                                           *(uint *)(*(int *)(glContext + 4) + 0x15c) ^ 0x80000000) -
-                         4503601774854144.0) * *(float *)(glContext + 0x2814) + 0.0) & 0x1fff;
+    scaledXField = (int)((float)((double)CONCAT44(0x43300000, *(uint *)(*(int *)(glContext + 4) + 0x15c) ^ 0x80000000) - 4503601774854144.0) * *(float *)(glContext + 0x2814) + 0.0) & 0x1fff;
     *(uint *)(glContext + 0x1b10) = scaledXField | oldReg1b10 & 0xffffe000;
-    *(uint *)(glContext + 0x1b10) =
-         ((int)((float)((double)CONCAT44(0x43300000,
-                                         *(uint *)(*(int *)(glContext + 4) + 0x160) ^ 0x80000000) -
-                       4503601774854144.0) * *(float *)(glContext + 0x2818) + 0.0) & 0x1fffU) << 0xd |
-         scaledXField | oldReg1b10 & 0xfc000000;
+    *(uint *)(glContext + 0x1b10) = ((int)((float)((double)CONCAT44(0x43300000, *(uint *)(*(int *)(glContext + 4) + 0x160) ^ 0x80000000) - 4503601774854144.0) * *(float *)(glContext + 0x2818) + 0.0) & 0x1fffU) << 0xd | scaledXField | oldReg1b10 & 0xfc000000;
   }
   else {
     oldReg1b10 = *(uint *)(glContext + 0x1b10);
     *(uint *)(glContext + 7000) = *(uint *)(glContext + 7000) & 0xfc000000;
-    scaledXField = (int)((float)((double)CONCAT44(0x43300000,
-                                           *(uint *)(*(int *)(glContext + 4) + 0x15c) ^ 0x80000000) -
-                         4503601774854144.0) * *(float *)(glContext + 0x2814) + 0.0) & 0x1fff;
+    scaledXField = (int)((float)((double)CONCAT44(0x43300000, *(uint *)(*(int *)(glContext + 4) + 0x15c) ^ 0x80000000) - 4503601774854144.0) * *(float *)(glContext + 0x2814) + 0.0) & 0x1fff;
     *(uint *)(glContext + 0x1b10) = scaledXField | oldReg1b10 & 0xffffe000;
-    *(uint *)(glContext + 0x1b10) =
-         ((int)((float)((double)CONCAT44(0x43300000,
-                                         *(uint *)(*(int *)(glContext + 4) + 0x160) ^ 0x80000000) -
-                       4503601774854144.0) * *(float *)(glContext + 0x2818) + 0.0) & 0x1fffU) << 0xd |
-         scaledXField | oldReg1b10 & 0xfc000000;
+    *(uint *)(glContext + 0x1b10) = ((int)((float)((double)CONCAT44(0x43300000, *(uint *)(*(int *)(glContext + 4) + 0x160) ^ 0x80000000) - 4503601774854144.0) * *(float *)(glContext + 0x2818) + 0.0) & 0x1fffU) << 0xd | scaledXField | oldReg1b10 & 0xfc000000;
   }
   *(undefined4 *)(glContext + 0x1b9c) = 3;
   *(undefined4 *)(glContext + 0x1b30) = 0;
@@ -3471,8 +3452,7 @@ int gldEnterInternalDrawState(glContext, resetReg1af4, modeBitsB, modeBitsA, sav
   *(undefined4 **)(0x00002748 + glContext + 4) = packetTail + 4;
                     
                     
-  (**(code **)(glContext + 0x275c))(glContext,packetTail + 4);
-  return;
+  return (int)(**(code **)(glContext + 0x275c))(glContext,packetTail + 4);
 }
 
 /* gldLeaveInternalDrawState @ 0x872e0 (1296 bytes) */

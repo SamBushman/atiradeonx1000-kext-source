@@ -5311,10 +5311,10 @@ void _glRectd_Exec(int glContext,double x1,double y1,double x2,double y2,double 
     return;
   }
   ((void (*)())_glBegin_Exec)(glContext,9,x1,y1,x2,y2,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
-  ((void (*)())_glVertex2d_Exec)(glContext,x1,y1);
-  ((void (*)())_glVertex2d_Exec)(glContext,x2,y1);
-  ((void (*)())_glVertex2d_Exec)(glContext,x2,y2);
-  ((void (*)())_glVertex2d_Exec)(glContext,x1,y2);
+  ((int (*)())_glVertex2d_Exec)(glContext,x1,y1);
+  ((int (*)())_glVertex2d_Exec)(glContext,x2,y1);
+  ((int (*)())_glVertex2d_Exec)(glContext,x2,y2);
+  ((int (*)())_glVertex2d_Exec)(glContext,x1,y2);
   _glEnd_Exec(glContext);
   return;
 }
@@ -5336,7 +5336,7 @@ void _gleBeginPolygonRenderTCL(glContext)
 }
 
 /* _glVertex2d_Exec @ 0x4ca78 (52 bytes) */
-void _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
+int _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -5346,8 +5346,7 @@ void _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
-  return;
+  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
 }
 
 /* _glColorPointer_Exec @ 0x4cad4 (868 bytes) */
@@ -6970,14 +6969,13 @@ void _gleFlushAtomicTCLFunc(glContext)
 }
 
 /* _gleFlushAndSubmit @ 0x4eec8 (116 bytes) */
-void _gleFlushAndSubmit(int glContext,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4)
+int _gleFlushAndSubmit(int glContext,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4)
 {
   (**(code **)(glContext + 0x4a0c))(glContext);
                     
                     
   /* stock `lwz r8,0x4858(r3)` before the tail call: the vertex cursor is the implicit r8 argument of the vertex-submit function (#311) */
-  (**(void ( **)(int,int,int,int,int,int,double,double,double,double))(glContext + 0x4884))(glContext, 0, 0, 0, 0, *(int *)(glContext + 0x4858), forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
-  return;
+  return (int)(**(void ( **)(int,int,int,int,int,int,double,double,double,double))(glContext + 0x4884))(glContext, 0, 0, 0, 0, *(int *)(glContext + 0x4858), forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
 }
 
 /* _glVertexArrayRangeEXT_Exec @ 0x4ef3c (188 bytes) */

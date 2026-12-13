@@ -3040,9 +3040,7 @@ int gld_emitClearColorPacket(glContext)
     clearGreenByte = (int)clearGreenScaled;
   }
   *(uint *)(glContext + 0x1a94) = clearBlueByte | clearAlphaByte << 0x18 | clearRedByte << 0x10 | clearGreenByte << 8;
-  packet = (undefined4 *)
-           (**(code **)(glContext + 0x2758))
-                     (glContext,0xd,staleArgR5,staleArgR6,staleArgR7,staleArgR8,*(code **)(glContext + 0x2758));
+  packet = (undefined4 *) (**(code **)(glContext + 0x2758)) (glContext,0xd,staleArgR5,staleArgR6,staleArgR7,staleArgR8,*(code **)(glContext + 0x2758));
   glContextPtr4 = *(int *)(glContext + 4);
   *(undefined4 **)(0x00002748 + glContext + 4) = packet;
   prevPacketLink = *(uint **)(glContextPtr4 + 0x1d8);
@@ -3063,8 +3061,7 @@ int gld_emitClearColorPacket(glContext)
   *(undefined4 **)(0x00002748 + glContext + 4) = packet + 0xd;
                     
                     
-  (**(code **)(glContext + 0x275c))(glContext,packet + 0xd);
-  return;
+  return (int)(**(code **)(glContext + 0x275c))(glContext,packet + 0xd);
 }
 
 /* gld_updateSampleCoverage @ 0xa5ec0 (620 bytes) */
@@ -3275,8 +3272,7 @@ int gld_resetRasterStateForInternalDraw(ring, resetFlags, saveArg)
   *(undefined4 **)(0x00002748 + ring + 4) = packetCursor + 4;
                     
                     
-  (**(code **)(ring + 0x275c))(ring,packetCursor + 4);
-  return;
+  return (int)(**(code **)(ring + 0x275c))(ring,packetCursor + 4);
 }
 
 /* gld_markFastClearFlag @ 0xa64d0 (36 bytes) */
@@ -3608,9 +3604,7 @@ int gld_clearStreamBuffers(glContext, clearMask)
   glContextPtr4 = *(int *)(glContext + 4);
   scissorActive = ((unsigned char *)0x00003190)[*(int *)(glContextPtr4 + 0x10)];
   if (scissorActive != '\0') {
-    if ((((*(int *)(glContext + 0x440) == 0) && (*(int *)(glContext + 0x444) == 0)) &&
-        (*(int *)(glContextPtr4 + 0x160) == *(int *)(glContext + 0x44c))) &&
-       (*(int *)(glContextPtr4 + 0x15c) == *(int *)(glContext + 0x448))) {
+    if ((((*(int *)(glContext + 0x440) == 0) && (*(int *)(glContext + 0x444) == 0)) && (*(int *)(glContextPtr4 + 0x160) == *(int *)(glContext + 0x44c))) && (*(int *)(glContextPtr4 + 0x15c) == *(int *)(glContext + 0x448))) {
       scissorActive = '\0';
     }
   }
@@ -3629,8 +3623,7 @@ loopCheckScissorActive:
         if (colorClearNotRequested) {
           useFastClear = 0;
         }
-        else if (((*(char *)(glContext + 0x247c) == '\0') || ((surfaceFlags & 0x40) == 0)) ||
-                (((surfaceFlags & 0x30000) == 0x10000 && ((surfaceFlags & 0x1000) != 0)))) {
+        else if (((*(char *)(glContext + 0x247c) == '\0') || ((surfaceFlags & 0x40) == 0)) || (((surfaceFlags & 0x30000) == 0x10000 && ((surfaceFlags & 0x1000) != 0)))) {
           useFastClear = 0;
           *(undefined1 *)(surfaceRecord + 0xc5) = 1;
         }
@@ -3685,8 +3678,7 @@ checkDepthClearBit:
   *(undefined4 **)(0x00002748 + glContext + 4) = trailerPacket + 5;
                     
                     
-  (**(code **)(glContext + 0x275c))(glContext,trailerPacket + 5);
-  return;
+  return (int)(**(code **)(glContext + 0x275c))(glContext,trailerPacket + 5);
 }
 
 /* gld_callocBytes @ 0xa6f70 (8 bytes) */

@@ -681,7 +681,7 @@ void _glColor4dv_CompExec(glContext, v)
 }
 
 /* _glColor4f_ColorMat_Exec @ 0x5c238 (32 bytes) */
-void _glColor4f_ColorMat_Exec(int glContext,float red,float green,float blue,float alpha)
+int _glColor4f_ColorMat_Exec(int glContext,float red,float green,float blue,float alpha)
 {
   *(float *)(glContext + 0x2a0) = (float)red;
   *(float *)(glContext + 0x2a4) = (float)green;
@@ -689,8 +689,7 @@ void _glColor4f_ColorMat_Exec(int glContext,float red,float green,float blue,flo
   *(float *)(glContext + 0x2ac) = (float)alpha;
                     
                     
-  (**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
-  return;
+  return (int)(**(code **)(glContext + 0x4de0))(glContext,glContext + 0x2a0);
 }
 
 /* _glColor4fv_Comp @ 0x5c258 (104 bytes) */

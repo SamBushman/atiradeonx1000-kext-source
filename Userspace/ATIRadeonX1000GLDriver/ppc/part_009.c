@@ -4252,8 +4252,7 @@ int extvsUploadSingleConstant(glContext, shader, symbol)
   *(int *)(0x00002748 + glContext + 4) = *(int *)(0x00002748 + glContext + 4) + 0x24;
                     
                     
-  (*commitCallback)(glContext,*(int *)(0x00002748 + glContext + 4));
-  return;
+  return (int)(*commitCallback)(glContext,*(int *)(0x00002748 + glContext + 4));
 }
 
 /* noop_62a60 @ 0x62a60 (4 bytes) */

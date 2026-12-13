@@ -146,8 +146,7 @@ int R520VMachineAssembler__vslot30_assembleBlockThenSlot40(this, node, block)
   nodeHandle = Block__getLoopFooterRegister(*(undefined4 *)(node + 300));
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(this,nodeHandle);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(this,nodeHandle);
 }
 
 /* R520VMachineAssembler__deleting_dtor @ 0x19dcb0 (156 bytes) */
@@ -333,8 +332,7 @@ int R520VMachineAssembler__vslot28_assembleIfEnd(this, node, block, compiler)
   }
                     
                     
-  (**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
-  return;
+  return (int)(**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
 }
 
 /* R520VMachineAssembler__vslot31_assembleWithPredicateRestore @ 0x19e11c (508 bytes) */
@@ -359,9 +357,7 @@ int R520VMachineAssembler__vslot31_assembleWithPredicateRestore(this, node, bloc
   int *program;
   
   program = *(int **)(node + 0xac);
-  if (((0 < *(int *)(*(int *)(node + 300) + 0x138)) ||
-      (*(int *)(*(int *)(node + 300) + 0x13c) != 0)) &&
-     (Vector__removeAt(this[0x25],*(int *)(this[0x25] + 4) + -1), *program == 0)) {
+  if (((0 < *(int *)(*(int *)(node + 300) + 0x138)) || (*(int *)(*(int *)(node + 300) + 0x13c) != 0)) && (Vector__removeAt(this[0x25],*(int *)(this[0x25] + 4) + -1), *program == 0)) {
     topKindSlot = (undefined4 *)0x0;
     predKindCount = *(uint *)(this[0x25] + 4);
     topKindIndex = predKindCount - 1;
@@ -399,8 +395,7 @@ int R520VMachineAssembler__vslot31_assembleWithPredicateRestore(this, node, bloc
   }
                     
                     
-  (**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
-  return;
+  return (int)(**(code **)(*this + 0x34))(this,block,*(undefined4 *)(node + 0xdc));
 }
 
 /* R520VMachineAssembler__vslot25_assembleConditionalBlock @ 0x19e318 (840 bytes) */
@@ -676,8 +671,7 @@ int R520VMachineAssembler__vslot24_assembleWithPredicateSet(this, node, block, c
   nodeHandle = Block__getLoopFooterRegister(node);
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(this,nodeHandle,*(undefined4 *)(node + 0x134));
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(this,nodeHandle,*(undefined4 *)(node + 0x134));
 }
 
 /* psnPackedLaneComponent @ 0x19e990 (108 bytes) */
@@ -1680,16 +1674,14 @@ int R520MachineAssembler__vslot4_finishProgram(this)
   if (callResult != 0) {
     lastIndex = callResult + -1;
   }
-  if ((*(int *)(this[0x18] * 0x48 + this[0x2a] + -0x48) != 3) ||
-     (this[0x2d] == (this[0x18] - this[0x1d]) + -1)) {
+  if ((*(int *)(this[0x18] * 0x48 + this[0x2a] + -0x48) != 3) || (this[0x2d] == (this[0x18] - this[0x1d]) + -1)) {
     (**(code **)(*this + 0xbc))(this);
     (**(code **)(*this + 0xc0))(this);
     (**(code **)(*this + 0x15c))(this);
   }
                     
                     
-  (**(code **)(*this + 0x144))(this,this[0x1e],lastIndex);
-  return;
+  return (int)(**(code **)(*this + 0x144))(this,this[0x1e],lastIndex);
 }
 
 /* R520MachineAssembler__vslot79_setTexCompareFlags @ 0x19fdf0 (316 bytes) */

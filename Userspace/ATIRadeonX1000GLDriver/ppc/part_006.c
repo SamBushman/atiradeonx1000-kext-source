@@ -7972,14 +7972,12 @@ int gldReselectProgramStream(glContext)
                     
       /* stock: r4 still holds *(glContext + 0x1e70) (loaded for the test above) when it tail-calls the slot, so the callee (gldSetCurrentProgramObject) gets that
        * program object; Ghidra dropped the argument, and the rebuilt call passed a stale r4 (crash: gl_feature_arbprogram_test, 0xc0100000) */
-      (**(code **)(glContext + 0x294c))(glContext,*(undefined4 *)(glContext + 0x1e70));
-      return;
+      return (int)(**(code **)(glContext + 0x294c))(glContext,*(undefined4 *)(glContext + 0x1e70));
     }
   }
                     
                     
-  (**(code **)(glContext + 0x294c))(glContext,*(undefined4 *)(glContext + 0x1e5c));
-  return;
+  return (int)(**(code **)(glContext + 0x294c))(glContext,*(undefined4 *)(glContext + 0x1e5c));
 }
 
 /* gldRebindCurrentProgram @ 0x4a8f0 (140 bytes) */

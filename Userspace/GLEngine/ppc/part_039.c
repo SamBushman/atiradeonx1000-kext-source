@@ -751,7 +751,7 @@ int _gleArrayElemAddPrimitiveFlushFuncCall(codeCursor, addiImmediate)
 }
 
 /* _gleSetVertexEval1Func @ 0xb5140 (100 bytes) */
-void _gleSetVertexEval1Func(glContext, forwardedArg2, forwardedArg3)
+int _gleSetVertexEval1Func(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -764,12 +764,11 @@ void _gleSetVertexEval1Func(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x4898) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleSetVertexEval2Func @ 0xb51a4 (100 bytes) */
-void _gleSetVertexEval2Func(glContext, forwardedArg2, forwardedArg3)
+int _gleSetVertexEval2Func(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -782,8 +781,7 @@ void _gleSetVertexEval2Func(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x489c) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleGetVertexElemFunc @ 0xb5208 (68 bytes) */

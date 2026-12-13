@@ -361,8 +361,7 @@ int _gleSubmitVertexCopy(glContext, sourceData)
   *(int *)(glContext + 0x4858) = vertexWriteCursor + copyByteCount;
                     
                     
-  (**(code **)(glContext + 0x4de4))(glContext);
-  return;
+  return (int)(**(code **)(glContext + 0x4de4))(glContext);
 }
 
 /* _gleForceToSoftwareTCL @ 0x103b38 (1520 bytes) */

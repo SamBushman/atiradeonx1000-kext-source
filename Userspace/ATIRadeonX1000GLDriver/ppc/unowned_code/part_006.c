@@ -135,8 +135,7 @@ int KhanVs__vslot65(param_1, param_2, param_3, param_4)
 {
                     
                     
-  (**(code **)(*param_1 + 0x100))(param_1,param_4);
-  return;
+  return (int)(**(code **)(*param_1 + 0x100))(param_1,param_4);
 }
 
 /* KhanVs__vslot66 @ 0x1d8448 (8 bytes) */

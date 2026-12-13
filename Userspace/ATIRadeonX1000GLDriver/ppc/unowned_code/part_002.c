@@ -132,28 +132,30 @@ int IRInst__accept(param_1, param_2)
   int param_1;
   int *param_2;
 {
+  int rr_;
   int iVar1;
   
+  rr_ = (int)param_1;
   iVar1 = *(int *)(*(int *)(param_1 + 0x88) + 4);
   if (iVar1 == 7) {
                     
                     
-    (**(code **)(*param_2 + 0x50))(param_2,param_1);
-    return;
+    rr_ = (int)(**(code **)(*param_2 + 0x50))(param_2,param_1);
+    return rr_;
   }
   if (iVar1 != 9) {
     if (iVar1 != 6) {
-      return;
+      return rr_;
     }
                     
                     
-    (**(code **)(*param_2 + 0x4c))(param_2,param_1);
-    return;
+    rr_ = (int)(**(code **)(*param_2 + 0x4c))(param_2,param_1);
+    return rr_;
   }
                     
                     
-  (**(code **)(*param_2 + 0x38))(param_2,param_1);
-  return;
+  rr_ = (int)(**(code **)(*param_2 + 0x38))(param_2,param_1);
+  return rr_;
 }
 
 /* orph_1ce648 @ 0x1ce648 (24 bytes) */
@@ -165,8 +167,7 @@ int orph_1ce648(param_1, param_2)
   
                     
                     
-  (**(code **)(*param_2 + 0x38))(param_1,in_r9);
-  return;
+  return (int)(**(code **)(*param_2 + 0x38))(param_1,in_r9);
 }
 
 /* orph_1ce660 @ 0x1ce660 (24 bytes) */
@@ -178,8 +179,7 @@ int orph_1ce660(param_1, param_2)
   
                     
                     
-  (**(code **)(*param_2 + 0x50))(param_1,in_r9);
-  return;
+  return (int)(**(code **)(*param_2 + 0x50))(param_1,in_r9);
 }
 
 /* orph_1ce678 @ 0x1ce678 (24 bytes) */
@@ -191,8 +191,7 @@ int orph_1ce678(param_1, param_2)
   
                     
                     
-  (**(code **)(*param_2 + 0x4c))(param_1,in_r9);
-  return;
+  return (int)(**(code **)(*param_2 + 0x4c))(param_1,in_r9);
 }
 
 /* IRInst__getKindName @ 0x1ce690 (28 bytes) */

@@ -2090,8 +2090,7 @@ int ValueKey__callTargetHook12c(inst, compiler)
 {
                     
                     
-  (**(code **)(**(int **)(compiler + 0x30c) + 300))(*(int **)(compiler + 0x30c),inst,compiler);
-  return;
+  return (int)(**(code **)(**(int **)(compiler + 0x30c) + 300))(*(int **)(compiler + 0x30c),inst,compiler);
 }
 
 /* noop_1762bc @ 0x1762bc (4 bytes) */

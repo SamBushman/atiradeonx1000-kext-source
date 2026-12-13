@@ -2514,9 +2514,7 @@ int Program__appendInst(program, inst, block)
   int instRegisterFile;
   
   splitQuery = (**(code **)(*inst + 0x30))(inst,inst,block);
-  if ((splitQuery != 0) &&
-     (hardwareInfo = *(int **)(*(int *)(program + 8) + 0x30c),
-     splitQuery = (**(code **)(*hardwareInfo + 0x168))(hardwareInfo,program,inst), splitQuery != 0)) {
+  if ((splitQuery != 0) && (hardwareInfo = *(int **)(*(int *)(program + 8) + 0x30c), splitQuery = (**(code **)(*hardwareInfo + 0x168))(hardwareInfo,program,inst), splitQuery != 0)) {
     inst2 = IRInst__create(0x13,*(undefined4 *)(program + 8));
     newTempIndex = *(int *)(*(int *)(program + 8) + 0x3ac) + -1;
     *(int *)(*(int *)(program + 8) + 0x3ac) = newTempIndex;
@@ -2524,8 +2522,7 @@ int Program__appendInst(program, inst, block)
     *(undefined4 *)(operandRecord + 0xc) = 0;
     *(int *)(operandRecord + 8) = newTempIndex;
     instField0x134 = inst[0x4d];
-    ((int (*)())IRInst__makeLiteralVec4Int)(inst2,program,1,instField0x134 & 0xffff | 0x60000,instField0x134 & 0xffff | 0x70000,
-                 instField0x134 & 0xffff | 0x70000,instField0x134 & 0xffff | 0x70000);
+    ((int (*)())IRInst__makeLiteralVec4Int)(inst2,program,1,instField0x134 & 0xffff | 0x60000,instField0x134 & 0xffff | 0x70000, instField0x134 & 0xffff | 0x70000,instField0x134 & 0xffff | 0x70000);
     sourceRegNumber = inst[0x2b];
     sourceRegFile = inst[0x2c];
     operandRecord = IRInst__getOperandRecord(inst2,2);
@@ -2551,8 +2548,7 @@ int Program__appendInst(program, inst, block)
   IRInst__bindOperandRegisters(program,inst);
                     
                     
-  (**(code **)(*inst + 8))(inst,*(undefined4 *)(program + 8));
-  return;
+  return (int)(**(code **)(*inst + 8))(inst,*(undefined4 *)(program + 8));
 }
 
 /* Program__emitInputMerge @ 0xf94dc (968 bytes) */

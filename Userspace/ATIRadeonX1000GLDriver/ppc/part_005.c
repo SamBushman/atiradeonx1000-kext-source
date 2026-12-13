@@ -1889,8 +1889,7 @@ int gld_bindUnitObject(stream, unitObject, unitIndex)
   *(undefined4 *)(glContext + 0x298c) = streamCursor;
                     
                     
-  (**(code **)(glContext + 0x299c))(stream,streamCursor);
-  return;
+  return (int)(**(code **)(glContext + 0x299c))(stream,streamCursor);
 }
 
 /* gld_deleteTextureForStream @ 0x30a50 (8 bytes) */

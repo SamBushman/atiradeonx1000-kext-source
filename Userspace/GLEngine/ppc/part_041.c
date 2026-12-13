@@ -29,7 +29,7 @@ int _gleRTCAddAChunk_c5280(srcCursor, dstCursor)
 }
 
 /* _gleSetNormalFunc @ 0xc52b0 (96 bytes) */
-void _gleSetNormalFunc(glContext, forwardedArg2, forwardedArg3)
+int _gleSetNormalFunc(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -40,8 +40,7 @@ void _gleSetNormalFunc(glContext, forwardedArg2, forwardedArg3)
   *(code **)(glContext + 0x5068) = UNRECOVERED_JUMPTABLE;
                     
                     
-  (*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  return (int)(*UNRECOVERED_JUMPTABLE)(glContext,forwardedArg2,forwardedArg3);
 }
 
 /* _gleTransformNormalBlend @ 0xc5310 (468 bytes) */
@@ -2168,7 +2167,7 @@ double _gleRecoverySaveState(glContext, recoveryStateBuffer)
 }
 
 /* _gleRecoveryRestoreState @ 0xc81ec (276 bytes) */
-void _gleRecoveryRestoreState(int glContext,int *savedState,double forwardedFloatArg1ThenCalleeResult,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
+int _gleRecoveryRestoreState(int glContext,int *savedState,double forwardedFloatArg1ThenCalleeResult,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
 {
   int savedUnitValue;
   int rendererInfo;
@@ -2210,14 +2209,11 @@ void _gleRecoveryRestoreState(int glContext,int *savedState,double forwardedFloa
     }
   }
   if (savedState[0x11] != 0) {
-    ((void (*)())_glUseProgramObjectARB_Exec)(glContext,savedState[0x11],forwardedFloatArg1ThenCalleeResult,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,
-               floatArg8);
+    ((void (*)())_glUseProgramObjectARB_Exec)(glContext,savedState[0x11],forwardedFloatArg1ThenCalleeResult,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7, floatArg8);
   }
                     
                     
-  (**(code **)(glContext + 0x4788))
-            (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
-  return;
+  return (int)(**(code **)(glContext + 0x4788)) (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
 }
 
 /* _gleToggleScissorEnableState @ 0xc8300 (88 bytes) */
@@ -2300,7 +2296,7 @@ void _gleSwitchRenderersReadBuffers(glContext, rendererIndex, copyContextData)
     *(undefined4 *)(glContext + 0x31c4) = savedWord5;
     *(undefined4 *)(glContext + 0x31c8) = savedWord6;
     *(uint *)(glContext + 0x310) = dirtyBitsAfterRead | 0x200000;
-    ((void (*)())_gleRecoveryRestoreState)(glContext,recoveryStateBuffer,f1AfterHookCall,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    ((int (*)())_gleRecoveryRestoreState)(glContext,recoveryStateBuffer,f1AfterHookCall,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
   }
   return;
 }
@@ -2390,7 +2386,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
     *(undefined4 *)(glContext + 0x31e0) = savedWord5;
     *(undefined4 *)(glContext + 0x31e4) = savedWord6;
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x200000;
-    ((void (*)())_gleRecoveryRestoreState)(glContext,recoveryStateBuffer,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,viewportOffsetY);
+    ((int (*)())_gleRecoveryRestoreState)(glContext,recoveryStateBuffer,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,viewportOffsetY);
   }
   return;
 }

@@ -822,8 +822,7 @@ int MachineCodeWriter__accumulateStats(writer, encoderState)
   writer[0xaa] = writer[0xaa] + *(int *)(encoderState + 0x1c);
                     
                     
-  (**(code **)(**(int **)(encoderState + 0x20) + 0x1c))(*(int **)(encoderState + 0x20),*writer);
-  return;
+  return (int)(**(code **)(**(int **)(encoderState + 0x20) + 0x1c))(*(int **)(encoderState + 0x20),*writer);
 }
 
 /* MachineCodeWriter__encodeBlockViaSink @ 0xe280c (44 bytes) */
@@ -834,10 +833,7 @@ int MachineCodeWriter__encodeBlockViaSink(block, encoder, sinkArg)
 {
                     
                     
-  (**(code **)(**(int **)(encoder + 0x20) + 0x6c))
-            (*(int **)(encoder + 0x20),block,block + 0x90,sinkArg,encoder,
-             *(undefined4 *)(block + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(encoder + 0x20) + 0x6c)) (*(int **)(encoder + 0x20),block,block + 0x90,sinkArg,encoder, *(undefined4 *)(block + 0xa8));
 }
 
 /* EncoderState__emitBlock @ 0xe2838 (20 bytes) */
@@ -848,8 +844,7 @@ int EncoderState__emitBlock(encoder, block, sinkArg)
 {
                     
                     
-  (**(code **)(**(int **)(encoder + 0x20) + 0x30))(*(int **)(encoder + 0x20),block,sinkArg);
-  return;
+  return (int)(**(code **)(**(int **)(encoder + 0x20) + 0x30))(*(int **)(encoder + 0x20),block,sinkArg);
 }
 
 /* EncoderState__sinkIsOverflowed @ 0xe284c (20 bytes) */
@@ -871,9 +866,7 @@ int Block__accept(this, traversal)
 {
                     
                     
-  (**(code **)(**(int **)(traversal + 0x20) + 0x34))
-            (*(int **)(traversal + 0x20),this + 0x90,*(undefined4 *)(this + 0xdc));
-  return;
+  return (int)(**(code **)(**(int **)(traversal + 0x20) + 0x34)) (*(int **)(traversal + 0x20),this + 0x90,*(undefined4 *)(this + 0xdc));
 }
 
 /* IfFooterStatic__accept @ 0xe28f0 (96 bytes) */
@@ -887,8 +880,7 @@ int IfFooterStatic__accept(this, traversal)
   (**(code **)(**(int **)(traversal + 0x20) + 0x74))(*(int **)(traversal + 0x20),traversal);
                     
                     
-  (**(code **)(**(int **)(traversal + 0x20) + 0x34))(*(int **)(traversal + 0x20),this + 0x90,footerWord);
-  return;
+  return (int)(**(code **)(**(int **)(traversal + 0x20) + 0x34))(*(int **)(traversal + 0x20),this + 0x90,footerWord);
 }
 
 /* Block__getOrAllocSlotId @ 0xe2a04 (64 bytes) */
@@ -928,8 +920,7 @@ int IRStartCallRoutine__acceptCallPseudo(this, visitor)
 {
                     
                     
-  (**(code **)(*visitor + 0xac))(visitor,this);
-  return;
+  return (int)(**(code **)(*visitor + 0xac))(visitor,this);
 }
 
 /* IREndCallRoutine__acceptCallPseudo @ 0xe2a70 (28 bytes) */
@@ -939,8 +930,7 @@ int IREndCallRoutine__acceptCallPseudo(this, visitor)
 {
                     
                     
-  (**(code **)(*visitor + 0xb0))(visitor,this);
-  return;
+  return (int)(**(code **)(*visitor + 0xb0))(visitor,this);
 }
 
 /* IRStartMakeCall__acceptCallPseudo @ 0xe2a8c (28 bytes) */
@@ -950,8 +940,7 @@ int IRStartMakeCall__acceptCallPseudo(this, visitor)
 {
                     
                     
-  (**(code **)(*visitor + 0xb4))(visitor,this);
-  return;
+  return (int)(**(code **)(*visitor + 0xb4))(visitor,this);
 }
 
 /* IREndMakeCall__acceptCallPseudo @ 0xe2aa8 (28 bytes) */
@@ -1163,8 +1152,7 @@ int EncoderState__emitInstruction(encoder, inst)
 {
                     
                     
-  (**(code **)(*(int *)encoder[8] + 0x94))((int *)encoder[8],inst,inst + 0x90,*encoder);
-  return;
+  return (int)(**(code **)(*(int *)encoder[8] + 0x94))((int *)encoder[8],inst,inst + 0x90,*encoder);
 }
 
 /* IRInst__redirectDestThroughNewMov @ 0xe2f04 (136 bytes) */

@@ -59,7 +59,7 @@ int KhanChip__vslot2_setField2cTo0x100(this)
   int this;
 {
   *(undefined4 *)(*(int *)(this + 8) + 0x2c) = 0x100;
-  return;
+  return (int)this;
 }
 
 /* KhanPs__vslot62_lookupTableEntry @ 0x127ff8 (36 bytes) */

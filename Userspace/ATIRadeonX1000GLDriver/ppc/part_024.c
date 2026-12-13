@@ -95,8 +95,7 @@ int callTargetSlot25(program)
   hardwareInfo = *(int **)(*(int *)(program + 8) + 0x30c);
                     
                     
-  (**(code **)(*hardwareInfo + 100))(hardwareInfo,program);
-  return;
+  return (int)(**(code **)(*hardwareInfo + 100))(hardwareInfo,program);
 }
 
 /* Program__registerFileOfIlType @ 0xec208 (80 bytes) */

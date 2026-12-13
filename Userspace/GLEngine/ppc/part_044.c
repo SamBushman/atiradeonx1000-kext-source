@@ -1874,7 +1874,7 @@ void _gleAddVertexMaterial2Sided(glContext, vertex)
 }
 
 /* _gleSetAddVertexMaterialFunc @ 0xd4384 (136 bytes) */
-void _gleSetAddVertexMaterialFunc(glContext)
+int _gleSetAddVertexMaterialFunc(glContext)
   int glContext;
 {
   char useTwoSidedFlag;
@@ -1898,8 +1898,7 @@ storeMaterialFunc:
   *(undefined **)(glContext + 0x4de4) = materialFunc;
                     
                     
-  (**(int ( **)(int))(glContext + 0x4de4))(glContext);
-  return;
+  return (int)(**(int ( **)(int))(glContext + 0x4de4))(glContext);
 }
 
 /* _glePopMaterials @ 0xd440c (124 bytes) */

@@ -1382,8 +1382,7 @@ int orph_7a174(param_1, param_2)
 {
                     
                     
-  (**(code **)(param_1 + 0xc))(param_2);
-  return;
+  return (int)(**(code **)(param_1 + 0xc))(param_2);
 }
 
 /* orph_7a190 @ 0x7a190 (16 bytes) */
@@ -1393,8 +1392,7 @@ int orph_7a190(param_1, param_2)
 {
                     
                     
-  (**(code **)(param_1 + 0x18))(param_2);
-  return;
+  return (int)(**(code **)(param_1 + 0x18))(param_2);
 }
 
 /* orph_c6e40 @ 0xc6e40 (12 bytes) */
@@ -1737,9 +1735,7 @@ int IfHeader__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 100))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 100)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* IfFooter__accept @ 0xe28a8 (36 bytes) */
@@ -1749,9 +1745,7 @@ int IfFooter__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x70))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x70)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* IfHeaderStatic__accept @ 0xe28cc (36 bytes) */
@@ -1761,9 +1755,7 @@ int IfHeaderStatic__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x68))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x68)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* LoopHeader__accept @ 0xe2950 (36 bytes) */
@@ -1773,9 +1765,7 @@ int LoopHeader__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x60))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x60)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* LoopFooter__accept @ 0xe2974 (36 bytes) */
@@ -1785,9 +1775,7 @@ int LoopFooter__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x78))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x78)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* PostLoopFooter__accept @ 0xe2998 (36 bytes) */
@@ -1797,8 +1785,6 @@ int PostLoopFooter__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x7c))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x7c)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 

@@ -87,10 +87,10 @@ void _glRectdv_Exec(int glContext,double *v1,double *v2,double forwardedFloatArg
     return;
   }
   ((void (*)())_glBegin_Exec)(glContext,9,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
-  ((void (*)())_glVertex2d_Exec)(glContext,*v1,v1[1]);
-  ((void (*)())_glVertex2d_Exec)(glContext,*v2,v1[1]);
-  ((void (*)())_glVertex2d_Exec)(glContext,*v2,v2[1]);
-  ((void (*)())_glVertex2d_Exec)(glContext,*v1,v2[1]);
+  ((int (*)())_glVertex2d_Exec)(glContext,*v1,v1[1]);
+  ((int (*)())_glVertex2d_Exec)(glContext,*v2,v1[1]);
+  ((int (*)())_glVertex2d_Exec)(glContext,*v2,v2[1]);
+  ((int (*)())_glVertex2d_Exec)(glContext,*v1,v2[1]);
   _glEnd_Exec(glContext);
   return;
 }
@@ -142,10 +142,10 @@ void _glRectfv_Exec(int glContext,undefined4 v1,undefined4 v2,double forwardedFl
     return;
   }
   ((void (*)())_glBegin_Exec)(glContext,9,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
-  ((void (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v1,(double)((float *)v1)[1]);
-  ((void (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v2,(double)((float *)v1)[1]);
-  ((void (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v2,(double)((float *)v2)[1]);
-  ((void (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v1,(double)((float *)v2)[1]);
+  ((int (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v1,(double)((float *)v1)[1]);
+  ((int (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v2,(double)((float *)v1)[1]);
+  ((int (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v2,(double)((float *)v2)[1]);
+  ((int (*)())_glVertex2f_Exec)(glContext,(double)*(float *)v1,(double)((float *)v2)[1]);
   _glEnd_Exec(glContext);
   return;
 }

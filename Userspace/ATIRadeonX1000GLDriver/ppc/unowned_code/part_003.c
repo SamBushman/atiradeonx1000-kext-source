@@ -34,8 +34,7 @@ int IRAlu__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x38))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x38))(param_2,param_1);
 }
 
 /* IRAlu__isAlu @ 0x1ce9ac (8 bytes) */
@@ -63,8 +62,7 @@ int IRMov__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x48))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x48))(param_2,param_1);
 }
 
 /* IRMov__isMov @ 0x1ce9fc (8 bytes) */
@@ -110,8 +108,7 @@ int IRVertexFetch__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x58))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x58))(param_2,param_1);
 }
 
 /* IRTextureFetch__isTextureFetch @ 0x1cea64 (8 bytes) */
@@ -127,8 +124,7 @@ int IRTextureFetch__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x5c))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x5c))(param_2,param_1);
 }
 
 /* IRTextureFetchGradients__getNumSources @ 0x1cea88 (8 bytes) */
@@ -156,8 +152,7 @@ int IRMemLoad__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x28))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x28))(param_2,param_1);
 }
 
 /* IRMemStore__isMemStore @ 0x1ceabc (8 bytes) */
@@ -179,8 +174,7 @@ int IRMemStore__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x2c))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x2c))(param_2,param_1);
 }
 
 /* IRExport__getNumDests @ 0x1ceae8 (8 bytes) */
@@ -202,8 +196,7 @@ int IRExport__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x3c))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x3c))(param_2,param_1);
 }
 
 /* IRExport__getKindName @ 0x1ceb14 (28 bytes) */
@@ -237,8 +230,7 @@ int IRExportColorAndFog__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x40))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x40))(param_2,param_1);
 }
 
 /* IRExportColorAndFog__getKindName @ 0x1ceb64 (28 bytes) */
@@ -254,8 +246,7 @@ int IRGeomExport__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x44))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x44))(param_2,param_1);
 }
 
 /* IRGeomExport__isGeomExport @ 0x1ceb9c (8 bytes) */
@@ -308,8 +299,7 @@ int IRKill2__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_2 + 0x54))(param_2,param_1);
-  return;
+  return (int)(**(code **)(*param_2 + 0x54))(param_2,param_1);
 }
 
 /* IRKill2__getKindName @ 0x1cec24 (28 bytes) */

@@ -107,8 +107,7 @@ int R300MachineAssembler__callSlot65(this, node, compiler)
 {
                     
                     
-  (**(code **)(*this + 0x104))(this,node,compiler);
-  return;
+  return (int)(**(code **)(*this + 0x104))(this,node,compiler);
 }
 
 /* R300MachineAssembler__declareNodeRegistersThunk @ 0x1955d0 (12 bytes) */
@@ -783,8 +782,7 @@ int R300MachineAssembler__vslot4_finishProgram(this)
   }
                     
                     
-  (**(code **)(*this + 0x144))(this,this[0x1e],lastIndex);
-  return;
+  return (int)(**(code **)(*this + 0x144))(this,this[0x1e],lastIndex);
 }
 
 /* R300MachineAssembler__assembleAsOpcodeInfo31 @ 0x1962f0 (128 bytes) */
@@ -824,8 +822,7 @@ int R300MachineAssembler__trackMaxLevelAndAssemble(this, registerIndex, node)
   }
                     
                     
-  (**(code **)(*this + 0x88))(this,node);
-  return;
+  return (int)(**(code **)(*this + 0x88))(this,node);
 }
 
 /* R300MachineAssembler__vslot5_beginProgram @ 0x1963b0 (236 bytes) */

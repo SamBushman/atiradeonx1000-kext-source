@@ -7,9 +7,7 @@ int BreakBlock__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x80))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x80)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* ContinueBlock__accept @ 0xe29e0 (36 bytes) */
@@ -19,9 +17,7 @@ int ContinueBlock__accept(param_1, param_2)
 {
                     
                     
-  (**(code **)(**(int **)(param_2 + 0x20) + 0x84))
-            (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
-  return;
+  return (int)(**(code **)(**(int **)(param_2 + 0x20) + 0x84)) (*(int **)(param_2 + 0x20),param_1,param_1 + 0x90,*(undefined4 *)(param_1 + 0xa8));
 }
 
 /* orph_e7650 @ 0xe7650 (8 bytes) */
@@ -54,9 +50,7 @@ int IRLoadConst__removeFromList(param_1, param_2)
 {
                     
                     
-  (**(code **)(*param_1 + 0xc))
-            (param_1,*(uint *)(*(int *)(param_2 + 0x6c4) + 0x30) >> 7 & 1,param_2);
-  return;
+  return (int)(**(code **)(*param_1 + 0xc)) (param_1,*(uint *)(*(int *)(param_2 + 0x6c4) + 0x30) >> 7 & 1,param_2);
 }
 
 /* HwLimits__vslot19 @ 0x10dcfc (12 bytes) */
@@ -222,8 +216,7 @@ int R300VMachineAssembler__visitPostLoopFooter(param_1, param_2, param_3)
 {
                     
                     
-  (**(code **)(*param_1 + 0x34))(param_1,param_3,*(undefined4 *)(param_2 + 0xdc));
-  return;
+  return (int)(**(code **)(*param_1 + 0x34))(param_1,param_3,*(undefined4 *)(param_2 + 0xdc));
 }
 
 /* MachineAssembler__deleting_dtor @ 0x1cd664 (56 bytes) */

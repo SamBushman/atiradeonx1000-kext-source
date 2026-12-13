@@ -2855,8 +2855,7 @@ int gld_startPacket(ctx)
    * call) got installed as the ring buffer's current write pointer, corrupting it for every
    * subsequent allocation through this object - root cause of the post-gldCreateContext GLDriver
    * crash tracked in issue #64. */
-  (**(code **)(ctx + GLD_streamSetCurrent))(ctx + GLD_commandStream,packet + 1);
-  return;
+  return (int)(**(code **)(ctx + GLD_streamSetCurrent))(ctx + GLD_commandStream,packet + 1);
 }
 
 /* _gldPageoffBuffer @ 0x1e080 (480 bytes) */
@@ -6395,11 +6394,7 @@ int gld_emitImmediateVertexList(ctx, primitiveType, vertexAttribs, vertexCount, 
   undefined4 scratchUint5;
   
   scratchUint5 = *(undefined4 *)(ctx + 4);
-  packetCursor = (undefined4 *)
-           (**(code **)(ctx + 0x2758))
-                     (ctx,(*(int *)(ctx + 0x243c) + 1U & 0xfffffffe) +
-                              *(int *)(ctx + 0x243c) * vertexCount * 5 + vertexCount * 2 + 0x16,vertexAttribs,
-                      vertexCount,passThroughArg5,staleArgR8,*(code **)(ctx + 0x2758));
+  packetCursor = (undefined4 *) (**(code **)(ctx + 0x2758)) (ctx,(*(int *)(ctx + 0x243c) + 1U & 0xfffffffe) + *(int *)(ctx + 0x243c) * vertexCount * 5 + vertexCount * 2 + 0x16,vertexAttribs, vertexCount,passThroughArg5,staleArgR8,*(code **)(ctx + 0x2758));
   oldStreamControl = *(int *)(ctx + 0x2440);
   *(undefined4 **)(0x00002748 + ctx + 4) = packetCursor;
   if (oldStreamControl != ctx + 0x1be4) {
@@ -6436,8 +6431,7 @@ int gld_emitImmediateVertexList(ctx, primitiveType, vertexAttribs, vertexCount, 
   *(undefined4 **)(0x00002748 + ctx + 4) = vertexCursor + 4;
   /* dropped 2nd arg, same defect class as gld_startPacket (issue #64) - stock stores the just-advanced
    * pointer to +0x274c then loads it right back into r4 before the bctr tail-jump. */
-  (**(code **)(ctx + 0x275c))(ctx,vertexCursor + 4);
-  return;
+  return (int)(**(code **)(ctx + 0x275c))(ctx,vertexCursor + 4);
 }
 
 /* gldPrimWrapperTriangles_23a24: same duplicated-body defect as #77: the real 116-byte wrapper had been overwritten with

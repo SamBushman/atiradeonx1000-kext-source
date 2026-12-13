@@ -2566,7 +2566,7 @@ double _glMultiTexCoord4fv_Exec(glContext, target, v)
 }
 
 /* _glVertex4fv_Exec @ 0x225f0 (48 bytes) */
-void _glVertex4fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+int _glVertex4fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2576,8 +2576,7 @@ void _glVertex4fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double
   }
                     
                     
-  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)v[3]);
-  return;
+  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)v[3]);
 }
 
 /* _glGenProgramsARB_Exec @ 0x22620 (236 bytes) */

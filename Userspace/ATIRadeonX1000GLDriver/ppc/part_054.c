@@ -4,12 +4,14 @@
 int R520MachineAssembler__terminateOpenBranches(this)
   int *this;
 {
+  int rr_;
   int *pendingSlot;
   int stackVector;
   uint pendingCount;
   short previousTarget;
   int branchRecord;
   
+  rr_ = (int)this;
   do {
     stackVector = *(int *)(this[4] + 0x28);
     pendingCount = *(uint *)(stackVector + 4);
@@ -23,15 +25,15 @@ loopStoreThis:
       *(short *)(this[0x18] * 0x48 + this[0x2a] + 0xc) = previousTarget - (short)this[0x1d];
                     
                     
-      (**(code **)(*this + 0x15c))(this);
-      return;
+      rr_ = (int)(**(code **)(*this + 0x15c))(this);
+      return rr_;
     }
     pendingSlot = (int *)0x0;
     if (pendingCount - 1 < pendingCount) {
       pendingSlot = (int *)((pendingCount - 1) * 4 + *(int *)(stackVector + 8));
     }
     branchRecord = *pendingSlot;
-    Vector__removeAt(stackVector,pendingCount - 1);
+    rr_ = (int)Vector__removeAt(stackVector,pendingCount - 1);
     if ((*(char *)(branchRecord + 0xe) == '\x03') || (*(char *)(branchRecord + 0xe) == '\x01')) {
       previousTarget = *(short *)(branchRecord + 0xc);
       *(short *)(branchRecord + 0xc) = (short)this[0x18] - (short)this[0x1d];
@@ -39,6 +41,7 @@ loopStoreThis:
     }
     *(short *)(branchRecord + 0xc) = (short)this[0x18] - (short)this[0x1d];
   } while( true );
+  return rr_;
 }
 
 /* R520MachineAssembler__vslot30_assembleThenTerminate @ 0x1a14d0 (188 bytes) */
@@ -1086,8 +1089,7 @@ int printf_LDBLStub_1a337c(format, variadicArg2, variadicArg3, variadicArg4, var
   }
                     
                     
-  (*resolvedPrintf_001fc1d8)(format,variadicArg2,variadicArg3,variadicArg4,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
-  return;
+  return (int)(*resolvedPrintf_001fc1d8)(format,variadicArg2,variadicArg3,variadicArg4,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
 }
 
 /* printf_LDBLStub_1a3428 @ 0x1a3428 (172 bytes) */
@@ -1106,8 +1108,7 @@ int printf_LDBLStub_1a3428(buffer, bufferSize, format, argList, variadicArg5, va
   }
                     
                     
-  (*resolvedVsnprintf_001fc1dc)(buffer,bufferSize,format,argList,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
-  return;
+  return (int)(*resolvedVsnprintf_001fc1dc)(buffer,bufferSize,format,argList,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
 }
 
 /* printf_LDBLStub_1a34d4 @ 0x1a34d4 (172 bytes) */
@@ -1126,8 +1127,7 @@ int printf_LDBLStub_1a34d4(buffer, format, argList, variadicArg4, variadicArg5, 
   }
                     
                     
-  (*resolvedVsprintf_001fc1e0)(buffer,format,argList,variadicArg4,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
-  return;
+  return (int)(*resolvedVsprintf_001fc1e0)(buffer,format,argList,variadicArg4,variadicArg5,variadicArg6,variadicArg7,variadicArg8);
 }
 
 /* stub_getrealaddr @ 0x1a3580 (164 bytes) */
