@@ -589,6 +589,7 @@ int TGenericLinker__CreateFromStreamWithSymbolTableUpdate(this, sourceStream, pa
 int TGenericLinker__RemoveUnreachableFunctions(this)
   unsigned char * this;
 {
+  int rr_ = (int)this;
   int shaderStringLen;
   int nameLen;
   int nextChunk2;
@@ -621,13 +622,13 @@ code_r0x97bb33e8:
   if ((*(int *)(this + stageOffset + 0x38) != 0) && (0 < *(int *)(*(int *)(this + stageOffset + 0x38) + 4))) {
 code_r0x97bb3410:
     functionName = FunctionTable__getFunctionName(*(unsigned char **)(this + stageOffset + 0x38),fnIdx);
-    compareResult = _memcmp(functionName,"main(",6);
+    compareResult = (rr_ = (int)_memcmp(functionName,"main(",6));
     fnIdxBase = fnIdx;
     if (compareResult != 0) {
       for (callChunk = **(int **)(*(int *)(this + stageOffset + 0x30) + 0x20); callChunk != 0;
           callChunk = *(int *)(callChunk + 8)) {
         if ((((*(uint *)(callChunk + 0xc) & 0x3fc0000) == 0x1300000) && (*(int *)(callChunk + 0x40) != 0))
-           && (callNameCompare = _strcmp(callChunk + 0x44,functionName), callNameCompare == 0)) goto setFnIdx;
+           && (callNameCompare = (rr_ = (int)_strcmp(callChunk + 0x44,functionName)), callNameCompare == 0)) goto setFnIdx;
       }
       for (opChunk = **(int **)(*(int *)(this + stageOffset + 0x30) + 0x20); opChunk != 0;
           opChunk = *(int *)(opChunk + 8)) {
@@ -705,7 +706,7 @@ setChunkHeader:
 code_r0x97bb3790:
   fnIdxBase = fnIdx + -1;
   removedAny = true;
-  FunctionTable__removeFunction(*(unsigned char **)(this + stageOffset + 0x38),fnIdx);
+  rr_ = (int)FunctionTable__removeFunction(*(unsigned char **)(this + stageOffset + 0x38),fnIdx);
 setFnIdx:
   fnIdx = fnIdxBase + 1;
   if ((*(int *)(this + stageOffset + 0x38) == 0) ||
@@ -717,7 +718,7 @@ code_r0x97bb37cc:
 setStage:
   stage = stage + 1;
   if (1 < stage) {
-    return;
+    return rr_;
   }
   goto code_r0x97bb33e4;
 }
@@ -998,6 +999,7 @@ joined_r0x97bb3b94:
 int TGenericLinker__FixOutputReads(this)
   unsigned char * this;
 {
+  int rr_ = (int)this;
   int insertedOp;
   uint componentCount;
   uint chunkHeader;
@@ -1074,7 +1076,7 @@ int TGenericLinker__FixOutputReads(this)
             tempUsageFlags = (*(uint *)(outputSymbol + 0xc) >> 0x18 & 3) << 0x18 |
                        (*(uint *)(outputSymbol + 0xc) >> 0x1a & 7) << 0x1a |
                        *(uint *)(outputSymbol + 0xc) & 0xe0000000 | tempUsageFlags & 0xffffff;
-            _PPStreamAddTempUsage(*(undefined4 *)(stageEntry + 0x30),&tempUsageFlags);
+            rr_ = (int)_PPStreamAddTempUsage(*(undefined4 *)(stageEntry + 0x30),&tempUsageFlags);
             for (opChunk = **(int **)(*(int *)(stageEntry + 0x30) + 0x20); opChunk != 0;
                 opChunk = *(int *)(opChunk + 8)) {
               if (((*(uint *)(opChunk + 0x14) & 0xe0000) == 0x60000) &&
@@ -1104,9 +1106,9 @@ int TGenericLinker__FixOutputReads(this)
             if ((*(int *)(stageEntry + 0x38) != 0) && (*(int *)(*(int *)(stageEntry + 0x38) + 4) != 0)) {
               do {
                 functionName = FunctionTable__getFunctionName(*(unsigned char **)(stageEntry + 0x38),fnIdx);
-                compareResult = _memcmp(functionName,"main(",6);
+                compareResult = (rr_ = (int)_memcmp(functionName,"main(",6));
                 if (compareResult == 0) {
-                  mainLastOp = FunctionTable__getLastOp(*(unsigned char **)(stageEntry + 0x38),fnIdx);
+                  mainLastOp = (rr_ = (int)FunctionTable__getLastOp(*(unsigned char **)(stageEntry + 0x38),fnIdx));
                 }
                 fnIdx = fnIdx + 1;
               } while ((*(int *)(stageEntry + 0x38) != 0) &&
@@ -1158,7 +1160,7 @@ loopSetOpDest03:
                 insertedOp = _PPStreamInsertOperationAfterChunk
                                   (*(undefined4 *)(this + stageOffset + 0x30),opRecord,0,0,
                                    *(undefined4 *)(opChunk + 4));
-                _PPStreamChangeBranchTargets
+                rr_ = (int)_PPStreamChangeBranchTargets
                           (*(undefined4 *)(this + stageOffset + 0x30),*(uint *)(opChunk + 0xc) & 0x3ffff,
                            *(uint *)(insertedOp + 0xc) & 0x3ffff);
                 chunkHeader = *(uint *)(opChunk + 0xc);
@@ -1173,7 +1175,7 @@ loopSetOpDest03:
     stageOffset = stageOffset + 4;
     stageEntry = stageEntry + 4;
     if (1 < stage) {
-      return;
+      return rr_;
     }
   } while( true );
 }

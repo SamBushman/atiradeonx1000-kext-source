@@ -1075,6 +1075,7 @@ int __ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
   unsigned char * variable;
   unsigned char * map;
 {
+  int rr_;
   int nominalSize;
   int srcUnionArray;
   uint copyScratch;
@@ -1087,7 +1088,7 @@ int __ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
   ((int (*)())__ZN7TSymbolC2ERKS_)(this,(unsigned char *)variable);
   *(int *)this = TVariableVtablePtr_a7b7ba78 + 8;
   *(undefined ***)((int)this + 0xc) = &PTR___ZN5TTypeD1Ev_a7b7d590;
-  TType__copyType((unsigned char *)((int)this + 0xc),(unsigned char *)(variable + 0xc),map);
+  rr_ = (int)TType__copyType((unsigned char *)((int)this + 0xc),(unsigned char *)(variable + 0xc),map);
   arrayInformationType = *(int *)(variable + 0x3c);
   copyScratch = *(uint *)(variable + 0x34);
   *(uint *)((int)this + 0x34) = copyScratch;
@@ -1108,18 +1109,18 @@ int __ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairI
       }
       if (copyScratch == 1) {
         poolAllocator = (unsigned char *)GetGlobalPoolAllocator();
-        unionArray = (undefined4 *)TPoolAllocator__allocate(poolAllocator,4);
+        unionArray = (undefined4 *)(rr_ = (int)TPoolAllocator__allocate(poolAllocator,4));
         *(undefined4 **)((int)this + 0x38) = unionArray;
         copyScratch = *(uint *)((int)this + 0x30) >> 0x13 & 0x3f;
         if (copyScratch == 2) {
 loopStoreUnionArray:
           *unionArray = **(undefined4 **)(variable + 0x38);
-          return;
+          return rr_;
         }
         if (copyScratch < 3) {
           if (copyScratch == 1) {
             *unionArray = **(undefined4 **)(variable + 0x38);
-            return;
+            return rr_;
           }
         }
         else if (copyScratch == 3) goto loopStoreUnionArray;
@@ -1140,12 +1141,12 @@ loopStoreUnionArray:
     assertText = "copyOf.arrayInformationType == 0";
     assertLine = 0xad;
   }
-  ___eprintf("%s:%u: failed assertion `%s\'\n",
+  rr_ = (int)___eprintf("%s:%u: failed assertion `%s\'\n",
              "/SourceCache/OpenGL/OpenGL-4.7.14/GLProgrammability/glslang/MachineIndependent/SymbolTable.cpp"
              ,assertLine,assertText);
 storeThis:
   *(uint *)((int)this + 0x38) = copyScratch;
-  return;
+  return rr_;
 }
 
 /* TVariable__clone @ 0x97ba3164 (76 bytes) */

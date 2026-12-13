@@ -2264,6 +2264,7 @@ int _InterpreterRasterOpMachine_Blending(machine, srcColor, dstColor, result)
   float *dstColor;
   float *result;
 {
+  int rr_;
   float selectedFactorB;
   float clampLowerLimitB;
   float clampUpperLimitA;
@@ -2293,7 +2294,7 @@ int _InterpreterRasterOpMachine_Blending(machine, srcColor, dstColor, result)
   emulator = *machine;
   blendState = *(uint *)(*(int *)(emulator + 0xd80) + 0x58);
   blendConstant = *(int *)(*(int *)(emulator + 0xd9c) + 0xd8) + 0x2d70;
-  framebufferFormat = _PPEmulatorFramebufferFormat(emulator);
+  framebufferFormat = (rr_ = (int)_PPEmulatorFramebufferFormat(emulator));
   clampLimit1 = FLOAT_97c3acd8;
   if ((framebufferFormat & 0x8000000) == 0) {
     srcComponent2 = *srcColor;
@@ -2370,13 +2371,13 @@ int _InterpreterRasterOpMachine_Blending(machine, srcColor, dstColor, result)
   if ((1 < (blendState >> 0x10 & 7) - 3) || (1 < (blendState >> 0x13 & 7) - 3)) {
     ((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState & 0xf,srcColor,dstColor,blendConstant,&srcFactorR)
     ;
-    ((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 8 & 0xf,srcColor,dstColor,blendConstant,&dstFactorR);
+    rr_ = (int)((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 8 & 0xf,srcColor,dstColor,blendConstant,&dstFactorR);
     if ((blendState & 0xf) != (blendState >> 4 & 0xf)) {
-      ((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 4 & 0xf,srcColor,dstColor,blendConstant,factorScratchRGB);
+      rr_ = (int)((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 4 & 0xf,srcColor,dstColor,blendConstant,factorScratchRGB);
       srcFactorA = factorAlphaScratch;
     }
     if ((blendState >> 8 & 0xf) != (blendState >> 0xc & 0xf)) {
-      ((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 0xc & 0xf,srcColor,dstColor,blendConstant,factorScratchRGB);
+      rr_ = (int)((int (*)())_InterpreterRasterOpMachineCalculateBlendingFactors)(blendState >> 0xc & 0xf,srcColor,dstColor,blendConstant,factorScratchRGB);
       dstFactorA = factorAlphaScratch;
     }
   }
@@ -2476,7 +2477,7 @@ storeResult3:
 storeResult4:
   result[3] = clampLimit2;
 blendStateDefault2:
-  return;
+  return rr_;
 }
 
 /* _InterpreterRasterOpMachine_LogicOp @ 0x97bd7394 (1208 bytes) */
@@ -2707,6 +2708,7 @@ int _InterpreterRasterOpMachineCalculateBlendingFactors(factorMode, srcColor, ds
   float *constantColor;
   float *factorOut;
 {
+  int rr_ = (int)factorMode;
   double oneConst;
   float factorValue;
   double alphaForComplement;
@@ -2723,7 +2725,7 @@ storeFactorOut:
     *factorOut = factorValue;
     factorOut[1] = factorValue;
     factorOut[2] = factorValue;
-    return;
+    return rr_;
   case 2:
     *factorOut = *srcColor;
     factorOut[1] = srcColor[1];
@@ -2748,7 +2750,7 @@ storeFactorOut2:
     alphaForComplement = (double)srcColor[3];
 loopStoreFactorOut:
     factorOut[3] = (float)(oneConst - alphaForComplement);
-    return;
+    return rr_;
   case 6:
     *factorOut = dstColor[3];
     factorOut[1] = dstColor[3];
@@ -2810,15 +2812,15 @@ storeFactorOut6:
     factorOut[3] = 1.0;
     *factorOut = factorValue;
     factorOut[1] = factorValue;
-    return;
+    return rr_;
   default:
-    return;
+    return rr_;
   }
   factorOut[2] = factorValue;
   factorValue = srcColor[3];
 storeFactorOut7:
   factorOut[3] = factorValue;
-  return;
+  return rr_;
 }
 
 /* _InterpreterRasterOpMachineUpdateStencilBuffer @ 0x97bd7bc8 (212 bytes) */
@@ -2828,6 +2830,7 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
   byte *stencilPtr;
   undefined4 writeMask;
 {
+  int rr_ = (int)stencilOp;
   byte wrappedValue;
   byte newValue;
   
@@ -2836,7 +2839,7 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     newValue = *stencilPtr & ~(byte)writeMask;
     goto storeStencilPtr2;
   case 1:
-    return;
+    return rr_;
   case 2:
     newValue = *stencilPtr & ~(byte)writeMask;
     goto setNewValue;
@@ -2856,7 +2859,7 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     break;
   case 5:
     *stencilPtr = *stencilPtr & ~(byte)writeMask | (byte)writeMask & ~*stencilPtr;
-    return;
+    return rr_;
   case 6:
     newValue = *stencilPtr;
     wrappedValue = newValue + 1;
@@ -2866,16 +2869,16 @@ int _InterpreterRasterOpMachineUpdateStencilBuffer(stencilOp, referenceValue, st
     wrappedValue = newValue - 1;
 storeStencilPtr:
     *stencilPtr = newValue & ~(byte)writeMask | wrappedValue & (byte)writeMask;
-    return;
+    return rr_;
   default:
-    return;
+    return rr_;
   }
   newValue = newValue & ~(byte)writeMask;
 setNewValue:
   newValue = newValue | (byte)referenceValue & (byte)writeMask;
 storeStencilPtr2:
   *stencilPtr = newValue;
-  return;
+  return rr_;
 }
 
 /* _glpRTCAddAChunk_97bd7cbc @ 0x97bd7cbc (48 bytes) */
@@ -3748,6 +3751,7 @@ int _PPCRuntimeCompilerSaveRegisterToMemory(compiler, regIndex)
   int compiler;
   int regIndex;
 {
+  int rr_ = (int)compiler;
   uint fieldInstWord2;
   int fieldInstWord;
   uint *codeCursor2;
@@ -3783,7 +3787,7 @@ int _PPCRuntimeCompilerSaveRegisterToMemory(compiler, regIndex)
   if (*(int *)(compiler + 0xe4c) == 0) {
     scalarRecord = regIndex * 0x38 + compiler;
     if (*(int *)(compiler + regIndex * 0x38) != 0) {
-      return;
+      return rr_;
     }
     codeWritePtr = *(uint **)(compiler + 0xe30);
     vectorInstWord = regIndex << 0x15 | (*(ushort *)(scalarRecord + 0x18) + 5) * 0x10000 |
@@ -3795,19 +3799,19 @@ loopStoreCodeWritePtr:
   else {
     fieldInstWord = regIndex * 0x38 + compiler;
     if (*(int *)(fieldInstWord + 0x700) != 0) {
-      return;
+      return rr_;
     }
     _memcpy(&descOffsets,fieldInstWord + 0x708,0x24);
     offsetTable = descOffsets;
     fieldInstWord = *(ushort *)(fieldInstWord + 0x718) + 5;
-    _PPEmulatorVariableMaskFromSwizzle(&descOffsets);
+    rr_ = (int)_PPEmulatorVariableMaskFromSwizzle(&descOffsets);
     if ((*(unsigned char *)((unsigned char *)&(descWriteMask) + 0)) == '\x0f') {
       programTarget = *(int *)(*(int *)(compiler + 0xe24) + 0x38);
       if ((((programTarget == 0x8804) || (programTarget == 0x8b30)) && ((*(unsigned short *)((unsigned char *)&(descStorage) + 0)) == 1)) && (*offsetTable == 0)) {
         codeCursor2 = *(uint **)(compiler + 0xe30);
         *codeCursor2 = regIndex << 0x10 | regIndex << 0xb | 0x12600484;
         *(uint **)(compiler + 0xe30) = codeCursor2 + 1;
-        return;
+        return rr_;
       }
       if ((char)descStorage == '\0') {
         if (*offsetTable == 0) {
@@ -3820,7 +3824,7 @@ loopStoreCodeWritePtr:
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c0079ce;
       }
       else {
-        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
+        rr_ = (int)((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
         ppcInstWord = 0x82ef0000;
         codeCursor2 = *(uint **)(compiler + 0xe30);
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00b9ce;
@@ -3892,14 +3896,14 @@ loopStoreCodeWritePtr:
           *(uint **)(compiler + 0xe30) = codeCursor2 + 2;
         }
         if ((descWriteMask & 0x8000000) == 0) {
-          return;
+          return rr_;
         }
         codeCursor2 = *(uint **)(compiler + 0xe30);
         ppcInstWord = *(ushort *)((int)offsetTable + 0xe) | 0x39e00000;
         fieldInstWord2 = regIndex << 0x15 | fieldInstWord * 0x10000 | 0x7c00798e;
       }
       else {
-        ((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
+        rr_ = (int)((int (*)())_PPCRuntimeCompilerCalculateIndirectAddress)(compiler,descOffsets,descBank,descSwizzle,descIndexInfo,descStorage,descFlags5,descType);
         if ((descWriteMask & 0x1000000) != 0) {
           codeCursor = *(undefined4 **)(compiler + 0xe30);
           *codeCursor = 0x82ef0000;
@@ -3919,7 +3923,7 @@ loopStoreCodeWritePtr:
           *(undefined4 **)(compiler + 0xe30) = codeCursor + 2;
         }
         if ((descWriteMask & 0x8000000) == 0) {
-          return;
+          return rr_;
         }
         codeCursor2 = *(uint **)(compiler + 0xe30);
         ppcInstWord = 0x82ef000c;
@@ -3933,7 +3937,7 @@ loopStoreCodeWritePtr:
   codeWritePtr = codeWritePtr + 1;
 storeCompiler:
   *(uint **)(compiler + 0xe30) = codeWritePtr;
-  return;
+  return rr_;
 }
 #undef descOffsets
 #undef descBank

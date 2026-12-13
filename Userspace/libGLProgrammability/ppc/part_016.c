@@ -10,14 +10,15 @@ int _PPCConstantsAndScratchCreate()
   undefined4 allocation;
   
   allocation = _malloc(0xd80);
-  ((void (*)())_PPCConstantsAndScratchInitialise)(allocation);
+  _PPCConstantsAndScratchInitialise(allocation);
   return allocation;
 }
 
 /* _PPCConstantsAndScratchInitialise @ 0x97be5700 (1196 bytes) */
-void _PPCConstantsAndScratchInitialise(undefined4 *constants)
+int _PPCConstantsAndScratchInitialise(undefined4 *constants)
 {
   double log2Result;
+  int rr_;
   
   _memset(constants,0,0xd80);
   *constants = 0x1a;
@@ -147,8 +148,8 @@ void _PPCConstantsAndScratchInitialise(undefined4 *constants)
   constants[0x7c] = 0x43300000;
   constants[0x7d] = 0;
   constants[0x73] = (float)(1.0 / log2Result);
-  _PPCNoiseGeneratorInitialise(constants + 0xd8);
-  return;
+  rr_ = (int)_PPCNoiseGeneratorInitialise(constants + 0xd8);
+  return rr_;
 }
 
 /* _PPEmulatorAttachProgram @ 0x97be5bac (8 bytes) */
@@ -2022,6 +2023,7 @@ int _glpDisassemble1Op(inst, outText, outWordCount, outTextLength, paramNumbers,
   int *indentDepth;
   uint printOptions;
 {
+  int rr_ = (int)inst;
   int lastSourceIndex;
   char *lineEnd;
   int sprintfLength;
@@ -2663,7 +2665,7 @@ setTextPtr3:
   }
   *outWordCount = operandsPrinted;
   *outTextLength = (int)(lineEnd + (copyIndex - outText));
-  return;
+  return rr_;
 }
 
 /* _isTempArrayStart @ 0x97be9b20 (96 bytes) */

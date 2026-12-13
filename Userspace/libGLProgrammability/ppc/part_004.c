@@ -3798,8 +3798,9 @@ int TIntermConstantUnion__traverse(this, intermTraverser)
   unsigned char * this;
   unsigned char * intermTraverser;
 {
+  int rr_ = (int)this;
   if (*(code **)(intermTraverser + 4) == (code *)0x0) {
-    return;
+    return rr_;
   }
                     
                     

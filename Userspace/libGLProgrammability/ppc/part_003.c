@@ -920,6 +920,7 @@ int _lAddToTree(treeRoot, newSymbol)
   int *treeRoot;
   int newSymbol;
 {
+  int rr_ = (int)treeRoot;
   undefined *atomTableSlot;
   int *child;
   int reversedAtom;
@@ -940,31 +941,31 @@ int _lAddToTree(treeRoot, newSymbol)
   else {
     reversedAtom = _GetReversedAtom(*(undefined4 *)PTR__atable_a7b7c0ac,*(undefined4 *)(newSymbol + 0xc));
     do {
-      reversedAtom2 = _GetReversedAtom(*(undefined4 *)atomTableSlot,node[3]);
+      reversedAtom2 = (rr_ = (int)_GetReversedAtom(*(undefined4 *)atomTableSlot,node[3]));
       nodeReversedAtom = (int)((ulonglong)reversedAtom2 >> 0x20);
       if (nodeReversedAtom == reversedAtom) {
-        _CPPErrorToInfoLog("GetAtomString(atable, fSymb->name)",(int)reversedAtom2,scratchR5,scratchR6,scratchR7,scratchR8,
+        rr_ = (int)_CPPErrorToInfoLog("GetAtomString(atable, fSymb->name)",(int)reversedAtom2,scratchR5,scratchR6,scratchR7,scratchR8,
                            scratchR9);
-        return;
+        return rr_;
       }
       if (reversedAtom < nodeReversedAtom) {
         child = (int *)*node;
         if (child == (int *)0x0) {
           *node = newSymbol;
-          return;
+          return rr_;
         }
       }
       else {
         child = (int *)node[1];
         if (child == (int *)0x0) {
           node[1] = newSymbol;
-          return;
+          return rr_;
         }
       }
       node = child;
     } while (child != (int *)0x0);
   }
-  return;
+  return rr_;
 }
 
 /* _AddSymbol @ 0x97b8a1d8 (88 bytes) */
@@ -1760,6 +1761,7 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
   int language;
   int *symbolTable;
 {
+  int rr_;
   int oldRefCount;
   uint oldVariableBits2;
   undefined4 passThroughR4;
@@ -2716,7 +2718,7 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
             (*(unsigned char **)*symbolTable,*(char **)(operatorStrings + 0x284),0xa1);
   TSymbolTableLevel__relateToOperator
             (*(unsigned char **)*symbolTable,*(char **)(operatorStrings + 0x288),0xa2);
-  TSymbolTableLevel__relateToOperator
+  rr_ = (int)TSymbolTableLevel__relateToOperator
             (*(unsigned char **)*symbolTable,*(char **)(operatorStrings + 0x28c),0xa3);
   if (language == 0) {
     levelArrayBegin = (undefined4 *)*symbolTable;
@@ -2725,7 +2727,7 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
   }
   else {
     if (language != 1) {
-      return;
+      return rr_;
     }
     TSymbolTableLevel__relateToOperator
               (*(unsigned char **)*symbolTable,*(char **)(operatorStrings + 0x14c),0x53);
@@ -2735,8 +2737,8 @@ int __Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable(language, symbolTable)
     operatorName = *(char **)(operatorStrings + 0x154);
     operatorCode = 0x55;
   }
-  TSymbolTableLevel__relateToOperator((unsigned char *)*levelArrayBegin,operatorName,operatorCode);
-  return;
+  rr_ = (int)TSymbolTableLevel__relateToOperator((unsigned char *)*levelArrayBegin,operatorName,operatorCode);
+  return rr_;
 }
 #undef poolAllocatorArg
 #undef stackType

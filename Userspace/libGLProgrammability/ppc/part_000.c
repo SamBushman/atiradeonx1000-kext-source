@@ -31,7 +31,7 @@ int _PPEmulatorInit(emulator)
   sharedState = _malloc(0x1010);
   *(undefined4 *)(emulator + 0xd84) = sharedState;
   _memset(sharedState,0,0x1010);
-  ((void (*)())_PPCConstantsAndScratchInitialise)(emulator);
+  _PPCConstantsAndScratchInitialise(emulator);
   interpreterCreateResult = _InterpreterCreate();
   *(undefined4 *)(emulator + 0xdf0) = interpreterCreateResult;
   return _InterpreterAttachEmulatorContext(interpreterCreateResult,emulator);
@@ -4428,6 +4428,7 @@ int _PPStreamChunkGetStream(outEntry, chunk, context, entryCountOut, entryIndex)
   int *entryCountOut;
   int entryIndex;
 {
+  int rr_ = (int)outEntry;
   undefined4 entryWord1;
   undefined4 entryWord0;
   
@@ -4462,7 +4463,7 @@ chunkCase0:
 storeOutEntry:
     outEntry[1] = entryWord1;
     *outEntry = entryWord0;
-    return;
+    return rr_;
   case 10:
     *entryCountOut = 2;
 setEntryWord1:
@@ -4471,7 +4472,7 @@ setEntryWord1:
 storeOutEntry2:
     outEntry[1] = entryWord1;
     *outEntry = entryWord0;
-    return;
+    return rr_;
   }
 }
 

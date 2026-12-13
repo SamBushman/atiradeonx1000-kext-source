@@ -5,6 +5,7 @@ int _GetRegisterTypeInfo(stream, regInfo)
   int stream;
   undefined4 *regInfo;
 {
+  int rr_ = (int)stream;
   uint constantX;
   int chunk;
   uint chunkWord;
@@ -76,7 +77,7 @@ setChunk:
     regInfo[2] = 0;
     regInfo[4] = 0;
   }
-  return;
+  return rr_;
 }
 
 /* _FlattenIf @ 0x97c0b938 (3384 bytes) */
@@ -86,6 +87,7 @@ int _FlattenIf(stream, ifChunk, elseChunk, endifChunk)
   int elseChunk;
   int endifChunk;
 {
+  int rr_;
   int *modifiedPair;
   int *anlSizesBase;
   undefined4 *freedPair;
@@ -471,8 +473,8 @@ setPairOpDest0:
         loopIndex = loopIndex + 1;
         loopByteOffset = loopByteOffset + 4;
       } while (loopIndex < 2);
-      _HashSetFree(fr.selectScratchSlot[2]);
-      return;
+      rr_ = (int)_HashSetFree(fr.selectScratchSlot[2]);
+      return rr_;
     }
     fr.selectScratchSlot[0] = 0;
     fr.selectScratchSlot[1] = 0;
@@ -696,6 +698,7 @@ int _EmulateOp(compileContext, inst, hashSet)
   int inst;
   undefined4 hashSet;
 {
+  int rr_;
   float refractEta2;
   double refractOneMinusDot2;
   float accumF;   /* #243: single-precision accumulator (stock: fmadds; the double accumulator rounded twice) */
@@ -836,7 +839,7 @@ int _EmulateOp(compileContext, inst, hashSet)
     src2 = (float *)0x0;
   }
   foldFailed = true;
-  isBadUsage = ((int (*)())_IsBadUsage)(inst);
+  isBadUsage = (rr_ = (int)((int (*)())_IsBadUsage)(inst));
   destValue = (float *)(destInfo + 0x18);
   resultKnown = false;
   if (isBadUsage != 0) goto checkResultKnown;
@@ -1982,7 +1985,7 @@ checkNoDestination:
     }
   }
   else if (!noDestination) {
-    ((int (*)())_ClearDestedOpRegisters)(compileContext,hashSet,inst,0);
+    rr_ = (int)((int (*)())_ClearDestedOpRegisters)(compileContext,hashSet,inst,0);
   }
   switch(*instWords >> 0x12 & 0xff) {
   case 0x4b:
@@ -1994,7 +1997,7 @@ checkNoDestination:
   case 0x59:
   case 0x69:
     ((int (*)())_ClearRegisterState)(hashSet);
-    return;
+    return rr_;
   default:
     goto instWordsCase4e;
   case 0x56:
@@ -2013,7 +2016,7 @@ checkNoDestination:
   }
   ((int (*)())_ClearDestedRegisters)(compileContext,hashSet,currentInst,destInfo);
 instWordsCase4e:
-  return;
+  return rr_;
 instWordsCase0:
   *destValue = *src0;
   *(float *)(destInfo + 0x1c) = src0[1];
@@ -2029,13 +2032,14 @@ int _UpdateScope(operationChunk, scopeDepth)
   int operationChunk;
   int *scopeDepth;
 {
+  int rr_ = (int)operationChunk;
   switch(*(uint *)(operationChunk + 0xc) >> 0x12 & 0xff) {
   case 0x55:
   case 0x56:
   case 0x57:
   case 0x6a:
     *scopeDepth = *scopeDepth + 1;
-    return;
+    return rr_;
   case 0x58:
   case 0x5c:
   case 0x5d:
@@ -2058,9 +2062,9 @@ int _UpdateScope(operationChunk, scopeDepth)
   case 0x6b:
     *scopeDepth = *scopeDepth + -1;
 operationChunkCase58:
-    return;
+    return rr_;
   default:
-    return;
+    return rr_;
   }
 }
 
@@ -2953,6 +2957,7 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   int loopEnd;
   int iterationCount;
 {
+  int rr_ = (int)stream;
   int endOfCopies;
   int operationAfterEnd;
   int nextOperation;
@@ -3045,7 +3050,7 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
       }
       iterationCount = iterationCount + -1;
     } while (0 < iterationCount);
-    _HashTableFree(labelMap);
+    rr_ = (int)_HashTableFree(labelMap);
   }
   operationAfterEnd = *(int *)(loopEnd + 8);
   endOfCopies = *(int *)(insertionPoint + 8);
@@ -3053,15 +3058,15 @@ int _UnrollConstantLoopSimple(stream, loopStart, loopEnd, iterationCount)
   while (removeCursor = nextOperation, removeCursor != endOfCopies) {
     nextOperation = *(int *)(removeCursor + 8);
     if ((*(uint *)(removeCursor + 0xc) >> 0x12 & 0xff) == 0x6e) {
-      _PPStreamRemoveOperation(stream,removeCursor);
+      rr_ = (int)_PPStreamRemoveOperation(stream,removeCursor);
     }
   }
   while (loopStart != operationAfterEnd) {
     nextOperation = *(int *)(loopStart + 8);
-    _PPStreamRemoveOperation(stream,loopStart);
+    rr_ = (int)_PPStreamRemoveOperation(stream,loopStart);
     loopStart = nextOperation;
   }
-  return;
+  return rr_;
 }
 #undef opHeader
 #undef opFlags

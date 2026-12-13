@@ -10603,6 +10603,7 @@ int _AddOpToJumpTable(inst, jumpTable)
   uint *inst;
   int jumpTable;
 {
+  int rr_ = (int)inst;
   int targetByteOffset;
   uint branchCountCopy;
   uint loopIndex;
@@ -10669,7 +10670,7 @@ int _AddOpToJumpTable(inst, jumpTable)
     *(uint *)(*(int *)(jumpTable + 0xc) * 4 + *(int *)(jumpTable + 0x14)) = inst[1] & 0x3ffff;
     *(int *)(jumpTable + 0xc) = *(int *)(jumpTable + 0xc) + 1;
   }
-  return;
+  return rr_;
 }
 
 /* _UpdateFunctionTable @ 0x97c05fd0 (68 bytes) */
@@ -11117,6 +11118,7 @@ int _AddToAvailableCopyTable(movInst, copyTable, stream)
   uint *copyTable;
   undefined4 stream;
 {
+  int rr_ = (int)movInst;
   int slotsLeft;
   int flagSlot;
   int newEntryAddr;
@@ -11278,7 +11280,7 @@ loopStoreFlagSlot:
         do {
           updateACUsingAvailableCopyTableResult = ((int (*)())_UpdateACUsingAvailableCopyTable)(entry,copyTable,stream);
         } while (updateACUsingAvailableCopyTableResult != 0);
-        findMatchingAvailableCopyResult = ((int (*)())_FindMatchingAvailableCopy)(entry,copyTable);
+        findMatchingAvailableCopyResult = (rr_ = (int)((int (*)())_FindMatchingAvailableCopy)(entry,copyTable));
         if (findMatchingAvailableCopyResult == 0) {
           entryCount = *copyTable;
           if ((entryCount & 7) == 0) {
@@ -11301,7 +11303,7 @@ loopStoreFlagSlot:
             }
             copyTable[1] = grownTable;
           }
-          _memcpy(entryCount * 0x48 + copyTable[1],entry,0x48);
+          rr_ = (int)_memcpy(entryCount * 0x48 + copyTable[1],entry,0x48);
           *copyTable = *copyTable + 1;
         }
         else {
@@ -11328,7 +11330,7 @@ loopStoreFlagSlot2:
         }
         loopIndex2 = loopIndex2 + 1;
         if (elementCount <= loopIndex2) {
-          return;
+          return rr_;
         }
         destWord1 = movInst[3];
         srcWord0 = movInst[4];
@@ -11337,7 +11339,7 @@ loopStoreFlagSlot2:
       } while( true );
     }
   }
-  return;
+  return rr_;
 }
 
 /* _FindInAvailableCopyTableSource @ 0x97c06e0c (304 bytes) */
@@ -11404,6 +11406,7 @@ int _CheckRemoveAvailableCopyTable(destWord0, destWord1, registerOffset, relativ
   uint *copyTable;
   undefined4 stream;
 {
+  int rr_ = (int)destWord0;
   bool overlaps;
   int flagSlot;
   uint writeMaskBit;
@@ -11427,7 +11430,7 @@ int _CheckRemoveAvailableCopyTable(destWord0, destWord1, registerOffset, relativ
   destWord0Copy = destWord0;
   destWord1Copy = destWord1;
   if ((int)destWord1 < 0) {
-    destArrayIndex = ((int (*)())_GetStreamArray_97c06668)(destWord0 >> 0x11 & 7,(destWord1 & 0xffff) + registerOffset,stream);
+    destArrayIndex = (rr_ = (int)((int (*)())_GetStreamArray_97c06668)(destWord0 >> 0x11 & 7,(destWord1 & 0xffff) + registerOffset,stream));
   }
   entryCount = *copyTable;
   loopIndex2 = 0;
@@ -11539,7 +11542,7 @@ storeEntryOffset2:
       entryOffset = entryOffset + 0x48;
     } while (loopIndex2 < entryCount);
   }
-  return;
+  return rr_;
 }
 
 /* _ReplaceUsingAvailableCopyTable @ 0x97c07230 (580 bytes) */
@@ -11813,6 +11816,7 @@ setOpChunk:
 int _LinearizeFixOutputReads(stream)
   int stream;
 {
+  int rr_ = (int)stream;
   uint tempSizeMinusOne;
   int movChunk;
   int opChunk;
@@ -11871,7 +11875,7 @@ int _LinearizeFixOutputReads(stream)
   outputChunk = **(int **)(stream + 0x1c);
   do {
     if (outputChunk == 0) {
-      return;
+      return rr_;
     }
     readsOutput = false;
     outputIndex = *(ushort *)(outputChunk + 0x12);
@@ -11906,7 +11910,7 @@ int _LinearizeFixOutputReads(stream)
         tempDeclWord0 = (*(uint *)(outputChunk + 0xc) >> 0x18 & 3) << 0x18 |
                    (*(uint *)(outputChunk + 0xc) >> 0x1a & 7) << 0x1a |
                    *(uint *)(outputChunk + 0xc) & 0xe0000000 | tempDeclWord0 & 0xffffff;
-        _PPStreamAddTempUsage(stream,&tempDeclWord0);
+        rr_ = (int)_PPStreamAddTempUsage(stream,&tempDeclWord0);
         opList = *(int **)(stream + 0x20);
         opChunk = *opList;
         if (opChunk != 0) {
@@ -11975,7 +11979,7 @@ setTempSizeMinusOne:
             movDest1 = (uint)outputIndex;
             movChunk = _PPStreamInsertOperationAfterChunk
                               (stream,&movHeader,0,0,*(undefined4 *)(opChunk + 4));
-            _PPStreamChangeBranchTargets
+            rr_ = (int)_PPStreamChangeBranchTargets
                       (stream,*(uint *)(opChunk + 0xc) & 0x3ffff,*(uint *)(movChunk + 0xc) & 0x3ffff);
           }
         }

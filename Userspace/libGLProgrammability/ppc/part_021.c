@@ -942,11 +942,12 @@ int __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_(this, i1, i2, 
   int k2;
 {
   int ibeginIter [5];
+  int rr_;
   
   __ZNKSs9_M_ibeginEv(ibeginIter,this);
-  ((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
+  rr_ = (int)((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
   ;
-  return;
+  return rr_;
 }
 
 /* __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_ @ 0x97c15678 (96 bytes) */
@@ -958,11 +959,12 @@ int __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_(this, i1, i2, 
   int k2;
 {
   int ibeginIter [5];
+  int rr_;
   
   __ZNKSs9_M_ibeginEv(ibeginIter,this);
-  ((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
+  rr_ = (int)((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
   ;
-  return;
+  return rr_;
 }
 
 /* __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_ @ 0x97c156d8 (96 bytes) */
@@ -974,11 +976,12 @@ int __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_(this,
   int k2;
 {
   int ibeginIter [5];
+  int rr_;
   
   __ZNKSs9_M_ibeginEv(ibeginIter,this);
-  ((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
+  rr_ = (int)((int (*)())__ZNSs7replaceEmmPKcm)(this,i1 - ibeginIter[0],i2 - i1,k1,k2 - (int)k1)
   ;
-  return;
+  return rr_;
 }
 
 /* std__string___S_construct @ 0x97c15738 (140 bytes) */

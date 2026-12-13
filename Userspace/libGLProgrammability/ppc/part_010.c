@@ -871,10 +871,12 @@ int ParseSymbol__SetArrayPositionFromLastIndex(this)
   unsigned char * this;
 {
   undefined2 directIndex;
+  int rr_;
   
-  directIndex = GetDirectIndex(this,*(int *)(this + 0x24) - 1);
+  rr_ = (int)GetDirectIndex(this,*(int *)(this + 0x24) - 1);
+  directIndex = (undefined2)rr_;
   *(undefined2 *)(this + 0x30) = directIndex;
-  return;
+  return rr_;
 }
 
 /* ParseSymbol__CatName @ 0x97bba954 (208 bytes) */
@@ -882,6 +884,7 @@ int ParseSymbol__CatName(this, str)
   unsigned char * this;
   char *str;
 {
+  int rr_ = (int)this;
   int length;
   char *chPtr;
   int hashSum;
@@ -891,13 +894,13 @@ int ParseSymbol__CatName(this, str)
   
   if (str != (char *)0x0) {
     length = _strlen(str);
-    allocation = (char *)_malloc(length + *(int *)(this + 0x20) + 1);
+    allocation = (char *)(rr_ = (int)_malloc(length + *(int *)(this + 0x20) + 1));
     if (*(char **)(this + 0x14) != (char *)0x0) {
       _strncpy(allocation,*(char **)(this + 0x14),*(int *)(this + 0x20) + 1);
     }
     _strncpy(allocation + *(int *)(this + 0x20),str,length + 1);
     *(int *)(this + 0x20) = *(int *)(this + 0x20) + length;
-    _free(*(undefined4 *)(this + 0x14));
+    rr_ = (int)_free(*(undefined4 *)(this + 0x14));
     nameLen = *(int *)(this + 0x20);
     charIdx = 0;
     *(undefined4 *)(this + 0x1c) = 0;
@@ -913,7 +916,7 @@ int ParseSymbol__CatName(this, str)
       *(int *)(this + 0x1c) = hashSum;
     }
   }
-  return;
+  return rr_;
 }
 
 /* ParseSymbol__SetName @ 0x97bbaa24 (156 bytes) */
@@ -1419,6 +1422,7 @@ int __ZN12ParseOperandC4ERKS_(this, parseOperand)
   void *this;
   unsigned char * parseOperand;
 {
+  int rr_ = (int)this;
   undefined4 field28;
   undefined2 field18;
   int directIndexCount;
@@ -1446,7 +1450,7 @@ int __ZN12ParseOperandC4ERKS_(this, parseOperand)
   if (directIndexCount != 0) {
     do {
       directIndex = ((int (*)())ParseOperand__GetDirectIndex)(parseOperand,loopIndex);
-      ((int (*)())ParseOperand__AddDirectIndex)(this,directIndex);
+      rr_ = (int)((int (*)())ParseOperand__AddDirectIndex)(this,directIndex);
       loopIndex = loopIndex + 1;
     } while (loopIndex < *(uint *)(parseOperand + 0x20));
   }
@@ -1454,14 +1458,14 @@ int __ZN12ParseOperandC4ERKS_(this, parseOperand)
   if (*(int *)(parseOperand + 0x14) != 0) {
     do {
       swizzle = ParseOperand__GetSwizzle(parseOperand,loopIndex);
-      ((int (*)())ParseOperand__AddSwizzle)(this,swizzle);
+      rr_ = (int)((int (*)())ParseOperand__AddSwizzle)(this,swizzle);
       loopIndex = loopIndex + 1;
     } while (loopIndex < *(uint *)(parseOperand + 0x14));
   }
   field28 = *(undefined4 *)(parseOperand + 0x28);
   *(undefined4 *)((int)this + 0x2c) = *(undefined4 *)(parseOperand + 0x2c);
   *(undefined4 *)((int)this + 0x28) = field28;
-  return;
+  return rr_;
 }
 
 /* __ZN12ParseOperandD2Ev @ 0x97bbb318 (8 bytes) */

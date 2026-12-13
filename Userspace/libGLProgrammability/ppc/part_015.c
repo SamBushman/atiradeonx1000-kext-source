@@ -570,6 +570,7 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
   int compiler;
   int destIndex;
 {
+  int rr_;
   uint *codeCursor;
   uint storeRsField;
   uint loopIndex;
@@ -580,7 +581,7 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
   _PPCRuntimeCompilerDirtyRegister(compiler,0x10);
   _PPCRuntimeCompilerDirtyRegister(compiler,0x11);
   _PPCRuntimeCompilerDirtyRegister(compiler,0x12);
-  _PPCRuntimeCompilerDirtyRegister(compiler,0x13);
+  rr_ = (int)_PPCRuntimeCompilerDirtyRegister(compiler,0x13);
   loopIndex = 0;
   do {
     if (((*(unsigned char *)((unsigned char *)&(destDesc[7]) + 0)) >> (loopIndex & 0x3f) & 1) != 0) {
@@ -594,7 +595,7 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
         _PPCRuntimeCompilerDirtyRegistersWithData
                   (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
                    destDesc[8],loopIndex);
-        _PPCRuntimeCompilerSetRegister
+        rr_ = (int)_PPCRuntimeCompilerSetRegister
                   (compiler,loopIndex + 0x10,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],
                    destDesc[6],destDesc[7],destDesc[8],0,loopIndex);
       }
@@ -602,7 +603,7 @@ int _PPCRuntimeCompilerWriteDestinationNO(compiler, destIndex)
     loopIndex = loopIndex + 1;
     storeRsField = storeRsField + 0x200000;
   } while (loopIndex < 4);
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerWriteDestinationAV @ 0x97bdaef8 (748 bytes) */
@@ -610,6 +611,7 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
   int compiler;
   int destIndex;
 {
+  int rr_;
   undefined4 *codeWritePtr;
   undefined4 *codeCursor;
   int instruction;
@@ -685,7 +687,7 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
               (compiler,2,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
                destDesc[8],0,0);
     _PPCRuntimeCompilerSaveRegisterToMemory(compiler,2);
-    _PPCRuntimeCompilerDirtyRegistersWithData
+    rr_ = (int)_PPCRuntimeCompilerDirtyRegistersWithData
               (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
                destDesc[8],0);
   }
@@ -693,11 +695,11 @@ int _PPCRuntimeCompilerWriteDestinationAV(compiler, destIndex)
     _PPCRuntimeCompilerDirtyRegistersWithData
               (compiler,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
                destDesc[8],0);
-    _PPCRuntimeCompilerSetRegister
+    rr_ = (int)_PPCRuntimeCompilerSetRegister
               (compiler,2,destDesc[0],destDesc[1],destDesc[2],destDesc[3],destDesc[4],destDesc[5],destDesc[6],destDesc[7],
                destDesc[8],0,0);
   }
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerTestConditionRegisterAV @ 0x97bdb1e4 (576 bytes) */
@@ -712,6 +714,7 @@ int _PPCRuntimeCompilerTestConditionRegisterAV(compiler, condDescWord0, condDesc
   undefined4 condDescWord6;
   uint conditionWord;
 {
+  int rr_ = (int)compiler;
   uint *codeCursor2;
   uint testWord;
   undefined4 *codeCursor;
@@ -774,7 +777,7 @@ storeCodeCursor:
     codeCursor[3] = 0x10852086;
     codeCursor[4] = 0x10632484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 5;
-    return;
+    return rr_;
   case 5:
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
@@ -811,7 +814,7 @@ setCodeWritePtr:
 storeCompiler:
   *(uint **)(compiler + 0xe30) = codeWritePtr;
 conditionWordDefault:
-  return;
+  return rr_;
 }
 
 /* _PPCRuntimeCompilerWriteFinalFragmentToBuffer @ 0x97bdb444 (568 bytes) */

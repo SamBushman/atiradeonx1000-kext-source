@@ -736,11 +736,13 @@ int _GetRegisterIndicies(stream, outFirstIndex, outLastIndex, listKind, register
   int arrayExtent;
 {
   int lastIndex;
+  int rr_;
   
   *outFirstIndex = 0;
   *outLastIndex = -1;
+  rr_ = (int)listKind;
   if (isIndirect != 0) {
-    ((int (*)())_GetStreamArray_97c08e40)(listKind,registerNumber,stream,outFirstIndex,outLastIndex);
+    rr_ = (int)((int (*)())_GetStreamArray_97c08e40)(listKind,registerNumber,stream,outFirstIndex,outLastIndex);
   }
   lastIndex = *outLastIndex;
   if (((lastIndex == -1) && (isArray != 0)) && (1 < arrayExtent + 1)) {
@@ -752,7 +754,7 @@ int _GetRegisterIndicies(stream, outFirstIndex, outLastIndex, listKind, register
     *outFirstIndex = registerNumber;
     *outLastIndex = registerNumber;
   }
-  return;
+  return rr_;
 }
 
 /* _GetRegister @ 0x97c08f8c (160 bytes) */
@@ -938,6 +940,7 @@ int _BuildLiveOut(program)
 int _BuildInterferenceSets(program)
   int program;
 {
+  int rr_ = (int)program;
   uint sourceCount;
   int instructionIndex;
   undefined4 liveSet;
@@ -1015,11 +1018,11 @@ int _BuildInterferenceSets(program)
         } while (-1 < instructionIndex);
       }
       blockIndex = blockIndex + 1;
-      _BitSetFree(liveSet);
+      rr_ = (int)_BitSetFree(liveSet);
       blockOffset = blockOffset + 0x2c;
     } while (blockIndex < *(uint *)(program + 4));
   }
-  return;
+  return rr_;
 }
 
 /* _RegistersMerge @ 0x97c09450 (612 bytes) */

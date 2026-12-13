@@ -19,6 +19,7 @@ int __ZN17TPPStreamCompilerD4Ev(this, deleteFlags)
   void *this;
   uint deleteFlags;
 {
+  int rr_;
   int stringRep;
   int *refCountPtr;
   int oldRefCount;
@@ -90,12 +91,12 @@ int __ZN17TPPStreamCompilerD4Ev(this, deleteFlags)
   }
   __ZN22ConstantAllocationListD1Ev((unsigned char *)((int)this + 0x44));
   *(undefined ***)this = &PTR___ZN9TCompilerD1Ev_a7b7d850;
-  __ZN14TPoolAllocatorD1Ev((void *)((int)this + 0x10));
+  rr_ = (int)__ZN14TPoolAllocatorD1Ev((void *)((int)this + 0x10));
   *(undefined ***)this = &PTR___ZN13TShHandleBaseD1Ev_a7b7d898;
   if ((deleteFlags & 1) != 0) {
-    __ZdlPv(this);
+    rr_ = (int)__ZdlPv(this);
   }
-  return;
+  return rr_;
 }
 
 /* TPPStreamCompiler__error @ 0x97bc9a04 (304 bytes) */
@@ -5468,6 +5469,7 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
   undefined4 operandWord5;
   undefined4 viewportScaleBias;
 {
+  int rr_;
   int programInfo;
   int emulator;
   int *fragmentColor;
@@ -5490,16 +5492,16 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
   emulator = *machine;
   programInfo = *(int *)(emulator + 0xd80);
   if ((*(uint *)(programInfo + 0x3c) & 1) != 0) {
-    programInfo = _InterpreterRasterOpMachine_AlphaTest(machine + 0x289,fragmentColor);
+    programInfo = (rr_ = (int)_InterpreterRasterOpMachine_AlphaTest(machine + 0x289,fragmentColor));
     if (programInfo != 0) {
-      return;
+      return rr_;
     }
     programInfo = *(int *)(emulator + 0xd80);
   }
   if ((*(uint *)(programInfo + 0x3c) & 6) != 0) {
-    programInfo = _InterpreterRasterOpMachine_DepthAndStencilTest(machine + 0x289);
+    programInfo = (rr_ = (int)_InterpreterRasterOpMachine_DepthAndStencilTest(machine + 0x289));
     if (programInfo != 0) {
-      return;
+      return rr_;
     }
     programInfo = *(int *)(emulator + 0xd80);
   }
@@ -5532,8 +5534,8 @@ int _InterpreterWriteFinalFragmentToBuffer(machine, operandWord1, operandWord2, 
   else {
     _InterpreterRasterOpMachine_BufferMask(machine + 0x289,fragmentColor,destinationColor,&resultR);
   }
-  ((int (*)())_InterpreterPackPixel)(machine,&resultR,*(undefined4 *)(emulator + 0xd88));
-  return;
+  rr_ = (int)((int (*)())_InterpreterPackPixel)(machine,&resultR,*(undefined4 *)(emulator + 0xd88));
+  return rr_;
 }
 #undef destinationColor
 #undef resultR

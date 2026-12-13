@@ -518,6 +518,7 @@ int _HandlePragma(tokens, tokenCount)
   undefined4 *tokens;
   int tokenCount;
 {
+  int rr_;
   undefined4 staleR4;
   undefined4 onOffText;
   int compareResult;
@@ -563,9 +564,9 @@ int _HandlePragma(tokens, tokenCount)
           *(undefined4 *)(*(int *)(cppState + 0x2c) + 0x40) = 0;
         }
         cmpLen = 2;
-        compareResult = _memcmp(tokens[3],")",2);
+        compareResult = (rr_ = (int)_memcmp(tokens[3],")",2));
         if (compareResult == 0) {
-          return;
+          return rr_;
         }
         message = "\")\" expected to end \'optimize\' pragma";
         staleR4 = r4Out3;
@@ -582,9 +583,9 @@ int _HandlePragma(tokens, tokenCount)
   }
   else {
     cmpLen = 6;
-    compareResult = _memcmp(pragmaName,"debug",6);
+    compareResult = (rr_ = (int)_memcmp(pragmaName,"debug",6));
     if (compareResult != 0) {
-      return;
+      return rr_;
     }
     if (tokenCount == 4) {
       cmpLen = 2;
@@ -608,9 +609,9 @@ int _HandlePragma(tokens, tokenCount)
           *(undefined4 *)(*(int *)(cppState + 0x2c) + 0x44) = 0;
         }
         cmpLen = 2;
-        compareResult = _memcmp(tokens[3],")",2);
+        compareResult = (rr_ = (int)_memcmp(tokens[3],")",2));
         if (compareResult == 0) {
-          return;
+          return rr_;
         }
         message = "\")\" expected to end \'debug\' pragma";
         staleR4 = r4Out7;
@@ -627,7 +628,7 @@ int _HandlePragma(tokens, tokenCount)
   }
 callCPPShInfoLogMsg:
   ((int (*)())_CPPShInfoLogMsg)(message,staleR4,cmpLen,staleR6,staleR7,staleR8,cppState);
-  return;
+  return rr_;
 }
 
 /* _StoreStr @ 0x97bae874 (448 bytes) */
@@ -1883,6 +1884,7 @@ int __ZN7BindingC4ERKS_(this, binding)
   ushort openGLType;
   ulong decSize;
   char *name;
+  int rr_;
   
   *(undefined4 *)((int)this + 8) = 0;
   name = *(char **)(binding + 8);
@@ -1902,12 +1904,12 @@ int __ZN7BindingC4ERKS_(this, binding)
   decSize = Binding__GetDecSize(binding);
   Binding__SetDecSize(this,decSize);
   actualSize = Binding__GetActualSize(binding);
-  Binding__SetActualSize(this,actualSize);
+  rr_ = (int)Binding__SetActualSize(this,actualSize);
   *(undefined1 *)((int)this + 0x35) = 0;
   *(undefined4 *)this = 0;
   *(undefined4 *)((int)this + 4) = 0;
   *(undefined1 *)((int)this + 0x34) = 0;
-  return;
+  return rr_;
 }
 
 /* Binding__operator_ @ 0x97baffa8 (232 bytes) */
@@ -1970,6 +1972,7 @@ int Binding__CatName(this, str)
   unsigned char * this;
   char *str;
 {
+  int rr_ = (int)this;
   int length;
   char *chPtr;
   int hashSum;
@@ -1979,13 +1982,13 @@ int Binding__CatName(this, str)
   
   if (str != (char *)0x0) {
     length = _strlen(str);
-    allocation = (char *)_malloc(length + *(int *)(this + 0x10) + 1);
+    allocation = (char *)(rr_ = (int)_malloc(length + *(int *)(this + 0x10) + 1));
     if (*(char **)(this + 8) != (char *)0x0) {
       _strncpy(allocation,*(char **)(this + 8),*(int *)(this + 0x10) + 1);
     }
     _strncpy(allocation + *(int *)(this + 0x10),str,length + 1);
     *(int *)(this + 0x10) = *(int *)(this + 0x10) + length;
-    _free(*(undefined4 *)(this + 8));
+    rr_ = (int)_free(*(undefined4 *)(this + 8));
     nameLen = *(int *)(this + 0x10);
     charIdx = 0;
     *(undefined4 *)(this + 0xc) = 0;
@@ -2001,7 +2004,7 @@ int Binding__CatName(this, str)
       *(int *)(this + 0xc) = hashSum;
     }
   }
-  return;
+  return rr_;
 }
 
 /* Binding__SetName @ 0x97bb01b8 (164 bytes) */
