@@ -43,11 +43,11 @@ int KhanPs__createSchedModels(this, compiler)
 }
 
 /* LandingPad__resume_127fd8 @ 0x127fd8 (16 bytes) */
-int LandingPad__resume_127fd8(exceptionObject)
+__attribute__((no_instrument_function)) int LandingPad__resume_127fd8(exceptionObject)
   undefined4 exceptionObject;
 {
   /* stock 0x127fd8 (16 bytes): a landing-pad FRAGMENT of KhanPs__createSchedModels, entered with the enclosing function's frame: r27 = the bundle base, r30 = the exception-object slot pointer, r3 = the exception object.
-     Written as the stock words (the C version used undefined locals, which compiled to r2-relative operands and `b __Unwind_Resume`: stock is `lwz r2,0x11d0(r27); addi r2,r2,8; stw r2,0(r30); bl 0x1a3f20`). The call never returns (gcc's trailing blr after the asm is dead). */
+     Written as the stock words (the C version used undefined locals, which compiled to r2-relative operands and `b __Unwind_Resume`: stock is `lwz r2,0x11d0(r27); addi r2,r2,8; stw r2,0(r30); bl 0x1a3f20`). The call never returns (gcc's trailing blr after the asm is dead). no_instrument_function: under COVERAGE the entry hook would clobber r3 (the exception object) before the asm runs. */
   __asm__ volatile("lwz r2,0x11d0(r27)\n\taddi r2,r2,8\n\tstw r2,0(r30)\n\tbl __Unwind_Resume");
 }
 
