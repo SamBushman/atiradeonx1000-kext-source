@@ -779,7 +779,7 @@ int _glSamplePass_ListExec(glContext, listRecord)
   undefined4 glContext;
   undefined4 *listRecord;
 {
-  ((void (*)())_glSamplePass_Exec)(glContext,*listRecord);
+  ((int (*)())_glSamplePass_Exec)(glContext,*listRecord);
   return 4;
 }
 
@@ -842,7 +842,7 @@ void _glSamplePass_CompExec(glContext, pass)
   undefined4 pass;
 {
   ((int (*)())_glSamplePass_Comp)(glContext,pass);
-  ((void (*)())_glSamplePass_Exec)(glContext,pass);
+  ((int (*)())_glSamplePass_Exec)(glContext,pass);
   return;
 }
 

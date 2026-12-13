@@ -45,4 +45,17 @@ if voided and not dry:
             s = open(dh, errors='replace').read(); s0 = s
             for nm in voided: s = re.sub(r'\bextern void %s\(' % re.escape(nm), 'extern int %s(' % nm, s)
             if s != s0: open(dh, 'w').write(s)
+# a prototype that changed void->int must not leave a `((void (*)())name)(...)` call-site cast behind: gcc (-O2) then sees a conflicting-type call
+# and emits a trap instead of the call (found by the GLEngine image diff: _glSamplePass_ListExec/_CompExec, _gleReclaimContextResources, _gliGetVersion).
+if voided and not dry:
+    cpat = re.compile(r'\(\s*\(\s*void(\s*\(\s*\*\s*\)\s*\([^)]*\)\s*\)\s*)(\w+)\s*\)'); nrw = 0
+    for p in sorted(glob.glob(os.path.join(parts_dir, 'part_*.c'))):
+        t = open(p, errors='replace').read()
+        def rw(m):
+            global nrw
+            if m.group(2) in voided: nrw += 1; return '((int' + m.group(1) + m.group(2) + ')'
+            return m.group(0)
+        t2 = cpat.sub(rw, t)
+        if t2 != t: open(p, 'w').write(t2)
+    print('void-typed call casts of converted functions rewritten to int: %d' % nrw, file=sys.stderr)
 print('%d function(s) %s' % (n, 'would be rewritten' if dry else 'rewritten'), file=sys.stderr)

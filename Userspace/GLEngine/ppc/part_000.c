@@ -72,7 +72,7 @@ addBaseProcessorFlag:
 afterProcessorDetect:
   ((void (*)())_glePreInitGlobals)(sysctlStatusThenPluginResult);
   ((int (*)())_glePreInitTOC)();
-  ((void (*)())_glePreInitNormalize)();
+  ((int (*)())_glePreInitNormalize)();
   ((void (*)())_glePreInitProjectionTransformFunc)();
   ((void (*)())_glePreInitModelviewTransformFunc)();
   ((void (*)())_glePreInitNormalTransformFunc)();

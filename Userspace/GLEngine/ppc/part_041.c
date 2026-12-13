@@ -2468,7 +2468,7 @@ void _gleReclaimContextResources(glContext)
   if (*(char *)(*(int *)(glContext + 0x5148) + 0x8024) != '\0') {
     _pthread_mutex_lock(*(int *)(glContext + 0x5148) + 0x8028);
   }
-  ((void (*)())_gleReclaimDisplayListResources)(glContext);
+  ((int (*)())_gleReclaimDisplayListResources)(glContext);
   _gleReclaimTextureObjectResources(glContext);
   ((void (*)())_gleReclaimBufferObjectResources)(glContext);
   _gleReclaimVertexArrayResources(glContext);
