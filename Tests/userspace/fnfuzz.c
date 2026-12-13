@@ -348,9 +348,16 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
         p = b + need; }
     return 0;
 }
+/* FNFUZZ_MASKPID=1 (Dec 12, #330/#332 ND classification): every arena word (digest and dump) and r3 that EQUALS the running child's own getpid() reads as 0x1A6E0004. For a function that stores getpid()
+   (gld_postDisplayNotification: `pid = _getpid()`, written through an argument-derived address so no fixed FNFUZZ_MASKWORDS offset fits; gld_initContextHardwareState at arena+0xc2c8) the stock's own two runs
+   never share a digest. Every run of every trial is a separate forked child, each masks ITS pid; a word that equals the pid by accident is masked the same way in both images. A run with the mask must be
+   paired with one without. */
+static int g_maskpid = -1; static unsigned g_pid;
 static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) {
     unsigned *w = (unsigned *)ARENA_BASE; unsigned long long h = 1469598103934665603ULL;
-    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
+    if (g_maskpid < 0) { g_maskpid = getenv("FNFUZZ_MASKPID") != NULL; g_pid = (unsigned)getpid(); }
+    if (g_maskpid && r3 == g_pid) r3 = 0x1A6E0004;
+    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
     for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (getenv("FNFUZZ_WATCHDUMP")) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
     if (gs_rec_n && getenv("FNFUZZ_RECDUMP")) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
     if (gs_rec_n) { h = fnv((unsigned char *)&gs_rec_hash, 4, h); h = fnv((unsigned char *)&gs_rec_n, 4, h); }
@@ -360,7 +367,7 @@ static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) 
     if (bc_child) bc("W status %d", status);
     (void)!write(wfd, &r, sizeof r);
     if (getenv("FNFUZZ_VERBOSE")) { static unsigned dumpbuf[ARENA_MAX / 4]; ualarm(0, 0);   /* Nov 14: 131072 four-byte writes took longer than the 300 ms alarm, so SIGALRM's handler (report) wrote a SECOND result block into the middle of the dump; one buffer, one write, alarm off */
-        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
+        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
         { const char *pp = (const char *)dumpbuf; size_t left = ARENA_SIZE; while (left) { ssize_t k = write(wfd, pp, left); if (k <= 0) break; pp += k; left -= (size_t)k; } } }
     _exit(0);
 }
