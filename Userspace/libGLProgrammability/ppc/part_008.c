@@ -1190,6 +1190,7 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           int baseLen;
           int nameLen;
           int hash;
+          int baseHash;
           int ci;
           /* tried in column order, so the first active column wins; the column count of the matrix is not known from the name */
           /* the second 12 are the first element of an array of matrices: "m" means "m[0]" */
@@ -1205,27 +1206,32 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           }
           if (nameBuf != (char *)0x0) {
             Binding__ClearName(probe);
+            _strncpy(nameBuf,str,baseLen + 1);
+            baseHash = 0;
+            for (ci = 0; ci < baseLen; ci = ci + 1) {
+              baseHash = baseHash + (int)nameBuf[ci];
+            }
+            nameLen = baseLen;
             for (column = 0; (column < 24) && (location == 0xffffffff); column = column + 1) {
               suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
               suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + (column % 12) / 3); suffix[7] = 0;
-              _strncpy(nameBuf,str,baseLen + 1);
-              nameLen = baseLen;
-              if (column >= 12) {
+              if (column == 12) {
+                /* the second 12 are the array form: name[0] + suffix (built once, the base name carries the "[0]" from here on) */
                 if (str[baseLen - 1] == ']') {
                   break;
                 }
-                _strncpy(nameBuf + nameLen,"[0]",4);
-                nameLen = nameLen + 3;
+                _strncpy(nameBuf + baseLen,"[0]",4);
+                nameLen = baseLen + 3;
+                baseHash = baseHash + (int)nameBuf[baseLen] + (int)nameBuf[baseLen + 1] + (int)nameBuf[baseLen + 2];
               }
               _strncpy(nameBuf + nameLen,suffix,8);
-              nameLen = nameLen + 7;
-              hash = 0;
-              for (ci = 0; ci < nameLen; ci = ci + 1) {
-                hash = hash + (int)nameBuf[ci];
+              hash = baseHash;
+              for (ci = 0; ci < 7; ci = ci + 1) {
+                hash = hash + (int)suffix[ci];
               }
               *(char **)(probe + 8) = nameBuf;
               *(int *)(probe + 0xc) = hash;
-              *(int *)(probe + 0x10) = nameLen;
+              *(int *)(probe + 0x10) = nameLen + 7;
               found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
               if (found != (unsigned char *)0x0) {
                 location = ((int (*)())Binding__GetLocation)(found);
