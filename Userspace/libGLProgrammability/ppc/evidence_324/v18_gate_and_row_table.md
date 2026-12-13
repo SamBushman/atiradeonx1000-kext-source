@@ -65,4 +65,6 @@ The v17 runs used the pre-#327 `./fnfuzz`: its guard rejected the dyld branch ta
 
 ## 5. Long-alarm rerun of the full ctx ledger (coordinator 14:50)
 * First attempt `FNFUZZ_ALARM_US=600000000` was 600 s per trial: row 145 `TPoolAllocator::~TPoolAllocator` has a data-dependent endless loop in BOTH images (stock disassembly: `addi r3,r3,8; cmpw r3,r0; bne`; the stuck rebuilt child had begin 0x6fab82d0, end 0x25: different alignment, never equal). Real long-running path, same in stock: the run never finishes. Killed by PID; output kept as `ctxalarm/ctx600s_killed.out`.
-* Rerun with `FNFUZZ_ALARM_US=5000000` (5 s, 16x the default): started 15:50 (`ctxalarm/ctx5s.out`); result to be added.
+* Rerun with `FNFUZZ_ALARM_US=5000000` (5 s, 16x the default): 15:50-16:29 (`ctxalarm/ctx5s.out`, 39 min under kstress): **320 functions, 3840 trials, 10 differ, 153 uninformative (same signal on both sides), 0 nondeterministic, 0 status-14 lines; RESULT: FAIL** (the failing rows are exactly the 10 r3-only ctx rows of section 3).
+  `ParseOperand::ClearSwizzles` **agrees** in the full-ledger context with the 5 s alarm (its status 14 at 0.3 s did not recur; still "cause not established": not reproduced in 5 x 12, 300, 300 (600 s alarm) and this run).
+  `TPoolAllocator::~TPoolAllocator` (id 145) is not a DIFF row: both images take the same endless-loop path (uninformative = same signal), as the 600 s attempt showed.
