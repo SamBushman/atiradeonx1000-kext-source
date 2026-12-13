@@ -46,7 +46,7 @@ float * _glVertex3f_Comp(undefined4 glContext,float x,float y,float z)
 }
 
 /* _glVertex3f_Exec @ 0x3aa24 (40 bytes) */
-int _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
+void _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -56,7 +56,8 @@ int _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,d
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,z,(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,z,(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _glPushMatrix_CompExec @ 0x3aa74 (48 bytes) */

@@ -4798,7 +4798,7 @@ void _glMultiTexCoord2f_Exec(int glContext,uint target,float sCoord,float tCoord
 }
 
 /* _glVertex2f_Exec @ 0x1d20c (44 bytes) */
-int _glVertex2f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -4808,11 +4808,12 @@ int _glVertex2f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,d
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),x,y,(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _gleSetVertexSubmitFunc @ 0x1d238 (156 bytes) */
-int _gleSetVertexSubmitFunc(int glContext,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,undefined4 unusedArg6,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4)
+void _gleSetVertexSubmitFunc(int glContext,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,undefined4 unusedArg6,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4)
 {
   undefined4 *vertexFuncSlot;
   code *UNRECOVERED_JUMPTABLE;
@@ -4826,7 +4827,8 @@ int _gleSetVertexSubmitFunc(int glContext,undefined4 unusedArg2,undefined4 unuse
                     
                     
   /* void cast: with the int return type gcc 4.0.1 stored the incoming doubles into the caller parameter area (0xc8..0xd8(r1)), which corrupts a caller whose frameless tail-call stub reserved 8 words only (#313); stock forwards them in FPRs only */
-  return (int)(*((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, unusedArg2, unusedArg3, unusedArg4, unusedArg5, unusedArg6, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
+  (*((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE))(glContext, unusedArg2, unusedArg3, unusedArg4, unusedArg5, unusedArg6, forwardedFloatArg1, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4);
+  return;
 }
 
 /* _gleBuildVertexFuncNO @ 0x1d2d4 (2472 bytes) */

@@ -2501,7 +2501,7 @@ void _glVertex2d_CompExec(undefined4 glContext,double x,double y)
 }
 
 /* _glVertex2dv_Exec @ 0xa1d2c (60 bytes) */
-int _glVertex2dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2511,7 +2511,8 @@ int _glVertex2dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _glVertex2dv_Comp @ 0xa1d68 (96 bytes) */
@@ -2540,7 +2541,7 @@ void _glVertex2dv_CompExec(glContext, v)
 }
 
 /* _glVertex3dv_Exec @ 0xa1e00 (64 bytes) */
-int _glVertex3dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex3dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2550,7 +2551,8 @@ int _glVertex3dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _glVertex3dv_Comp @ 0xa1e40 (108 bytes) */
@@ -2580,7 +2582,7 @@ void _glVertex3dv_CompExec(glContext, v)
 }
 
 /* _glVertex4d_Exec @ 0xa1ee4 (48 bytes) */
-int _glVertex4d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double w)
+void _glVertex4d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z,double w)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2590,7 +2592,8 @@ int _glVertex4d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,d
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)(float)w);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,a4,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)x,(double)(float)y,(double)(float)z,(double)(float)w);
+  return;
 }
 
 /* _glVertex4d_Comp @ 0xa1f14 (108 bytes) */
@@ -2617,7 +2620,7 @@ void _glVertex4d_CompExec(undefined4 glContext,double x,double y,double z,double
 }
 
 /* _glVertex4dv_Exec @ 0xa1fe0 (64 bytes) */
-int _glVertex4dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex4dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2627,7 +2630,8 @@ int _glVertex4dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)(float)v[3]);
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)(float)*v,(double)(float)v[1],(double)(float)v[2],(double)(float)v[3]);
+  return;
 }
 
 /* _glVertex4dv_Comp @ 0xa2020 (120 bytes) */
@@ -2679,7 +2683,7 @@ void _glVertex2f_CompExec(undefined4 glContext,float x,float y)
 }
 
 /* _glVertex2fv_Exec @ 0xa2184 (52 bytes) */
-int _glVertex2fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2689,7 +2693,8 @@ int _glVertex2fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double 
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)*(float *)(glContext + 0x20),(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _glVertex2fv_Comp @ 0xa21b8 (88 bytes) */
@@ -2718,7 +2723,7 @@ void _glVertex2fv_CompExec(glContext, v)
 }
 
 /* _glVertex3fv_Exec @ 0xa2248 (52 bytes) */
-int _glVertex3fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex3fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
 {
   code *UNRECOVERED_JUMPTABLE;
   
@@ -2728,7 +2733,8 @@ int _glVertex3fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double 
   }
                     
                     
-  return (int)((int (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)*(float *)(glContext + 0x24));
+  ((void (*)(int,int,int,int,int,int,double,double,double,double))UNRECOVERED_JUMPTABLE)(glContext,v,a5,a6,a7,*(int *)(glContext + 0x4858),(double)*v,(double)v[1],(double)v[2],(double)*(float *)(glContext + 0x24));
+  return;
 }
 
 /* _glVertex3fv_Comp @ 0xa227c (96 bytes) */
