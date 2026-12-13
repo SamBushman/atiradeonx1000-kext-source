@@ -1,0 +1,10 @@
+NONE_READ	_glePreInitNormalize	0x2030	calls=1 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_gleLightMaterialChangeNoop	0x5d56c	calls=0 reads=0 tail_branches=0 data_refs=1
+NONE_READ+TAILCALLERS	_glSamplePass_Exec	0x85f10	calls=1 reads=0 tail_branches=1 data_refs=2
+NONE_READ	_gleReclaimDisplayListResources	0xc9150	calls=1 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_gleAddVertexMaterialNoop	0xd425c	calls=0 reads=0 tail_branches=0 data_refs=2
+INDIRECT_ONLY	_gleInitPrimitiveData	0xf34c0	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_gleRenderNoop	0xf34c4	calls=0 reads=0 tail_branches=0 data_refs=2
+INDIRECT_ONLY	_gleNoopFilter1	0xf7670	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_gleNoopFilter2	0xf7674	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_gleNoopFilter3	0xf7678	calls=0 reads=0 tail_branches=0 data_refs=1

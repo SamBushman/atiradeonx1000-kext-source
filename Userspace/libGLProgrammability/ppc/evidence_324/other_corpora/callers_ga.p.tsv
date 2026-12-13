@@ -1,0 +1,6 @@
+INDIRECT_ONLY	_cxa_atexit_check_2	0x650	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_cxa_atexit_check_1	0x678	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_cxa_atexit_wrapper	0xfb4	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	_our_atexit	0x114c	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	__GetBeamPosition	0x2200	calls=0 reads=0 tail_branches=0 data_refs=2
+NONE_READ	_savef25	0xc974	calls=1 reads=0 tail_branches=0 data_refs=0

@@ -1,0 +1,7 @@
+disposition	name	addr	stock_r3	caller_class	reason
+FIX	_cxa_atexit_check_2	0x650	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	_cxa_atexit_check_1	0x678	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	_cxa_atexit_wrapper	0xfb4	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	_our_atexit	0x114c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	__GetBeamPosition	0x2200	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	_savef25	0xc974	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling

@@ -1,0 +1,1494 @@
+disposition	name	addr	stock_r3	caller_class	reason
+FIX	cxa_atexit_check_2	0x1790	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	cxa_atexit_check_1	0x17b8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	cxa_atexit_wrapper	0x20f4	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	our_atexit	0x228c	CALL	UNREFERENCED	fixer applies (kind CALL)
+SKIP	gld_clearSoftwareColorBuffer	0x27d0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	glAccum_impl	0x2ae0	ENTRY+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_waitBufferStamp	0x5db0	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	_gldFlushBuffer	0x5f70	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	_gldGetMemoryPluginData	0x6020	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	_gldSetMemoryPluginData	0x6060	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	_gldFinishMemoryPluginData	0x60d0	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	_gldDestroyMemoryPluginData	0x6260	ENTRY+TAILCALL	INDIRECT_ONLY	fixer applies (kind ENTRY+TAILCALL)
+FIX	_gldReclaimBuffer	0x6340	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	_gldReclaimContext	0x6f90	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_detachDrawable	0x7020	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	gld_latchValue178	0x7810	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_bindCurrentFramebuffer	0x7d50	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	_gldTerminateLibrary	0x8d10	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	_gldReclaimTexture	0x9290	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gld_resolveProgramSlots	0x95e0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_decodeProgramOperandOffset	0x96b0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_0000973c	0x973c	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_00009750	0x9750	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_0000979c	0x979c	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097ac	0x97ac	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097bc	0x97bc	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097cc	0x97cc	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097dc	0x97dc	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097ec	0x97ec	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000097fc	0x97fc	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_00009810	0x9810	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_00009880	0x9880	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_decodeProgramOperandOffset_frag_000098c8	0x98c8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_waitQueryStamp	0x9bd0	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+SKIP	gld_computePixelStoreLayout	0xa6e0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_resolveBoundTextures	0xa820	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_waitTextureStamp	0xaaf0	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	gldFlushDataCacheRange	0xb620	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	gldFlushDataCacheRangeSync	0xb670	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	gld_updateCurrentVertexArray	0xb750	CALL+ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_waitVertexArrayStamp	0xb880	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	_gldReclaimVertexArray	0xbb40	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	textPrintDecimalDigits	0xcb90	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	glBitmap_impl	0x16670	TAILCALL	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+FIX	gld_applyPbufferToRenderFlags	0x17160	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	gld_encodePixelFormatFlags	0x17a40	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_postDisplayNotification	0x17b20	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldRemoveDisplayNotificationObserver	0x17e10	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+FIX	gld_printApplicationPath	0x17ee0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	glCopyPixels_impl	0x18120	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	glDrawPixels_impl	0x18a40	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_drawPixelsAtRasterPos	0x198b0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gld_selectSampleCount	0x199f0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	gld_selectSampleGrid	0x19ad0	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_updateSampleConfig	0x19c50	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glFlush_impl	0x1a280	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	_gldFlush	0x1a5c0	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	_gldFinish	0x1a5e0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gld_signalFence	0x1a670	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	glFinish_impl	0x1a750	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gld_swapBuffersImpl	0x1a9d0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gld_fillMaxPixelFormat	0x1b150	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	_gldFreeVertexBuffer	0x1b1b0	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+SKIP	gld_updateYInvertedFlag	0x1b4b0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_emitFramebufferState	0x1bac0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	dxt1DecodeColorIndex	0x1c1c0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	dxtCompressImage	0x1c380	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	dxtDecompressImage	0x1d1e0	CALL+ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	_gldPageoffBuffer	0x1e080	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	copyIndices16Swapped_prefetch	0x1e8a0	ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_buildVertexStreamLayout	0x1fd00	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_updateScissorRect	0x20210	CALL+ENTRY	NONE_READ	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+SKIP	gld_clearBuffers	0x20330	CALL+ENTRY+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldDisplayNotificationCallback	0x20420	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperTriangles_23a24	0x242f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperTriangleStrip_23a24	0x24370	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperTriangleFan_23a24	0x243f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperQuads_23a24	0x24470	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperQuadStrip_23a24	0x244f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperPolygon_23a24	0x24570	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperPolygon_24190	0x245f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperPoints_23a24	0x24670	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperPoints_24190	0x246f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperLines_23a24	0x24770	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperLines_24190	0x247f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperLineLoop_23a24	0x24870	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPrimWrapperLineStrip_23a24	0x248f0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_drawElementsImmediate	0x24970	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gld_initListHead	0x24fb0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	gld_releaseProgramObject	0x25bf0	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	gld_deleteContextProgramObjects	0x25da0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	gld_getProgramParameter	0x269a0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	gld_drawArraysDirect	0x26bf0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_drawArraysStream	0x27150	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	gld_buildVertexStreamCache	0x27990	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_beginQuerySlot	0x2b740	TAILCALL	INDIRECT_ONLY	fixer applies (kind TAILCALL)
+FIX	gld_emitStampFencePacket	0x2bbc4	TAILCALL	UNREFERENCED	fixer applies (kind TAILCALL)
+FIX	gld_setStreamCursor	0x2be60	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	gld_revalidateStreamProgram	0x2c020	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gld_validateStreamState	0x2c230	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_buildHardwareStateBuffer	0x2c6c0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	gld_initContextHardwareState	0x2c790	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	gldContextFreeResources	0x2cb40	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_submitRingIfNeeded	0x2cc10	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+SKIP	gld_setSamplerMinFilter	0x2d030	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_setSamplerMagFilter	0x2d210	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldPackColorForSurfaceFormat	0x2d2b0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_buildTextureHardwareState	0x2ddf0	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	gld_applyAnisotropyOverride	0x2ebc0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_updateTextureSamplerState	0x2ee30	CALL+ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_selectTextureHardwareFormat	0x2fac0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_getTextureFormatInfo	0x30f60	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldPrimInlineLineStrip	0x39330	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineTriangleFan	0x39610	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineTriangles	0x39a60	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineTriangleStrip	0x39d40	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineQuads	0x3a020	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineQuadStrip	0x3a300	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlinePolygon	0x3a5e0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlinePoints	0x3a8c0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineLines	0x3aba0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldPrimInlineLineLoop	0x3ae80	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	extvsDeclareProgramVariables	0x3b280	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_uploadProgramStateConstants	0x3b870	TAILCALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	gld_emitProgramConstantUpdates	0x3d590	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	gldUpdateTextureTargetDirtyMask	0x3e1d0	ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_updateUnitKindTable	0x3e250	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	gld_setFragmentShaderConstants	0x3e420	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	atifsReplayTextureOps	0x3e4d0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	atifsReplayColorAlphaOps	0x3e600	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	fpilSetComponentSelect	0x3ee30	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	freeIfNonNull	0x3f5d0	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+SKIP	fpilDestroyTranslator	0x3f5e0	CALL+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldRebindCurrentProgram	0x4a8f0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	gldResetProgramEntry	0x4a990	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gldResetProgramEntryDefaults	0x4aa90	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	gldUploadProgramState	0x4ac90	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldSetProgramStreamMode	0x4b190	CALL+ENTRY+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldClearBoundSlot	0x4b480	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	gldRemoveProgramFromList	0x4b520	ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldReleaseProgramEntry	0x4b5d0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gldFlushProgramCache	0x4b710	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	gldMarkAllProgramsDirty	0x4b7d0	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldGrowProgramHashTable	0x4b980	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	gldCopyProgramStreamState	0x4c100	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldSetCurrentProgramObject	0x4c560	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	gldValidateVertexStreams	0x4c720	ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	freeAndNullField	0x4cde0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateHyperZ	0x4ce30	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateAlphaBlendEarlyZ	0x4d100	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldMarkProgramsDirtyByFlag	0x4d620	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+FIX	gldValidateViewportPolygonOffset	0x4d770	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	gldValidateDepthTest	0x4dac0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldValidateVertexOutputRouting	0x4dbe0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	gldValidateTexEnvColor	0x4dc30	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	gldSetUnitScaleConstants	0x4de30	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldEmitRegisterPairPacket	0x4e880	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldValidatePolygonOffset	0x4eba0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gldValidatePointSize	0x4ed90	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	gldValidateCullFace	0x4f080	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateFog	0x4f2e0	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	gldValidateScissor	0x4f550	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffvpSetOutputRoute	0x4fc80	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	extvsUpdateVertexAttributeConstants	0x4fd80	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+SKIP	gldValidateAlphaTest	0x4ff70	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateColorMask	0x50140	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldEmitHardwareState	0x50300	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gldSetVertexPacketLimits	0x50ef0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	gldValidateStencil	0x51010	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateBlend	0x51420	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldEmitDirtyStatePackets	0x52280	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	extvsMarkStateDirty	0x53000	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	extvsClearConstantsDirty	0x530a0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	extvsGetSymbolStorageInfo	0x530c0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	extvsCreateVectorSymbolChain	0x534c0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	extvsShaderOp1Explicit	0x53610	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	extvsShaderOp2Explicit	0x536a0	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	extvsShaderOp3Explicit	0x53730	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	glSwizzleEXT_impl	0x537c0	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	extvsBeginShader	0x538e0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	extvsEndShader	0x53990	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	extvsBindShader	0x53b60	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsDeleteShaderObject	0x53de0	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	glDeleteVertexShaderEXT_impl	0x53ef0	ENTRY+TAILCALL	TAILCALLED_ONLY	fixer applies (kind ENTRY+TAILCALL)
+FIX	glShaderOp1EXT_impl	0x53f00	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glShaderOp2EXT_impl	0x53f80	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glShaderOp3EXT_impl	0x54000	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	extvsEmitSwizzleInstruction	0x54080	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glWriteMaskEXT_impl	0x541a0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glInsertComponentEXT_impl	0x54270	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	glExtractComponentEXT_impl	0x543b0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	extvsMakeShaderCurrent	0x546d0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	glSetLocalConstantEXT_impl	0x547f0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	extvsFreeAllShaders	0x54980	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	extvsReleaseState	0x54a90	CALL+OTHER+TAILCALL	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	extvsInitState	0x54b20	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	extvsAttachSharedState	0x54c10	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+SKIP	extvsFreeSymbolData	0x551f0	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	extvsInitSymbolListWithMVP	0x55a60	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	extvsInitShaderObject	0x55b50	CALL	NONE_READ	audit: untracked assign call: allocatedArray = (**(code **)(ctx + 0x10))(*(undefined4 *)(*
+FIX	extvsRefreshBoundVertexPrograms	0x55d00	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	extvsAllocConstantRegisters	0x55da0	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsAllocTempRegisters	0x564c0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsFreeDeadTempSlots	0x56be0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsAssignVertexInputs	0x5e7f0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsRewriteHardwareInstructions	0x5f540	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	vpUploadConstantArray	0x61dc0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	vpUploadConstantsWithFog	0x61eb0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldAllocListNode	0x62410	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	gldFreeListNodes	0x62490	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	gldDestroyListObject	0x62510	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	extvsStateCacheCreate	0x62570	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsStateCacheFreeAll	0x627e4	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsBuildStreamBlock	0x64230	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldCopyRouteRegisters	0x64720	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	extvsApplyStreamDescriptors	0x64850	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	extvsUploadProgramConstants	0x64a10	ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsValidateProgramState	0x64f40	CALL+ENTRY+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	extvsFlushConstantUploads	0x651e0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	ffvpSelectLitProgramVariant	0x65370	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ffvpInitBuilderOutputSlots	0x65610	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ffvpSelectPassThroughVariant	0x656b0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	vpFillConstantBank	0x659d0	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	ffvpUploadVariantConstants	0x65c40	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+SKIP	arbEmitIlHeader	0x65c90	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	arbEmitIlEnd	0x65de0	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	arbEmitIlDp4	0x65ea0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlMov	0x66640	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlMul	0x66b80	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlAdd	0x67320	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlMad	0x67ac0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlAddMad3Src	0x684c0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	arbEmitIlMulMaxMin2Src	0x69330	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	arbEmitIlMin	0x6a400	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlMax	0x6aba0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlSetCompare5	0x6b340	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlSetCompare2	0x6bae0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlRnd	0x6c280	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlRcp	0x6c7c0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlRsq	0x6cd00	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlExp	0x6d240	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlExn	0x6d780	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlPow	0x6dcc0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitIlOp4e	0x6e460	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	arbEmitIlMovMadMov	0x6ec10	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	evsTokenBufPush	0x6fd10	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	evsAllocLocalRegisters	0x70630	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	evsEmitFogOutput	0x70d80	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	vpStateUpdateFogConstants	0x76770	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	vpStateApplyParameters	0x768e0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	vpStateSelectForDraw	0x76c60	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ctxTempListFree	0x77030	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	vpStateCacheCreate	0x77090	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	vpStateCacheFreeAll	0x772f4	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	vpStateSetConstantVector	0x77430	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	recordCollectDependencies	0x77560	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	depListRemove	0x77650	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arrayRemoveAt	0x77760	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	recordCountSourceRegisterFiles	0x78a10	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	recordRetargetDestination	0x78b80	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	regBindingClear	0x78db0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	recordSetWriteMask	0x798f0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	recordSetSourceSelect	0x79a90	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	recordLinkSourceToDefinition	0x79bd0	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	chunkArenaResetCursor	0x7a060	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	recordAllocFree	0x7a110	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	recordRemapComponents	0x7a1a0	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ctxTempListPush	0x7dcd0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	evsFoldConstantMoves	0x7dde0	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldAllocAndUploadConstants	0x82900	ENTRY+TAILCALL	INDIRECT_ONLY	fixer applies (kind ENTRY+TAILCALL)
+SKIP	gldEmitProgramConstants	0x82c50	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	interpolatorMapInit	0x82f60	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	ffvpBuildPassThroughProgram	0x83470	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffvpValidateProgram	0x83870	CALL+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ffvpValidateProgramForced	0x83c80	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	arbEmitRecord3Src_op44	0x83e10	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op01	0x840d0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op02	0x84300	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op02	0x844e0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op03	0x84710	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord3Src_op04	0x84940	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord3Src_op0b	0x84c00	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord3Src_op0c	0x84ec0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op08	0x85180	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op07	0x853b0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op0a	0x855e0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op09	0x85810	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op0e	0x85a40	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op47	0x85bf0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op49	0x85da0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op4b	0x85f50	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord1Src_op43	0x86100	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op45	0x862b0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbEmitRecord2Src_op4f	0x864e0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldSyncClipPlaneEnables	0x867b0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	gldUploadClipPlanes	0x86840	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gldUpdateLodBiasField	0x86a10	CALL	NONE_READ	track: lhs type: lodFixed: undefined2
+FIX	gldSaveRasterState	0x86a80	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	arbfpUpdateConstantsFp24	0x87800	CALL+ENTRY	UNREFERENCED	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+SKIP	arbfpUnbindWorkAreaChecked	0x87cd0	CALL+ENTRY+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbfpUnbindWorkArea	0x87da0	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbfpLookupKeyword	0x88480	ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbLexNumber	0x885b0	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbNextToken	0x88920	ENTRY+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	arbSetError	0x88e70	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	arbExpectToken	0x89160	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+SKIP	arbParseResultBinding	0x895b0	CALL+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbParseParamBinding	0x8aa40	CALL+TAILCALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+FIX	arbParseFragmentAttribBinding	0x8ace0	CALL+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+TAILCALL)
+SKIP	arbParseSourceRegister	0x8b160	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbParseDestRegister	0x8b4b0	CALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	arbParseSwizzleSuffix	0x8b6d0	CALL+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+TAILCALL)
+FIX	arbfpParseScalarSourceOperand	0x8b960	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	arbValidateProgram	0x8c590	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	arbfpUpdateStateForProgram	0x8d470	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	arbfpBindProgram	0x8dbd0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	arbfpProgramObjectInit	0x8dc50	CALL	NONE_READ+TAILCALLERS	audit: untracked assign call: instanceTable = (**(code **)(context + 0x10))(*(undefined4 *
+SKIP	arbfpProgramObjectFree	0x8dda0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbfpProgramString	0x8df50	CALL+ENTRY	NONE_READ+TAILCALLERS	audit: untracked cond call: if ((*(int *)(currentProgram + 0x74) != 0) && (newProgram = 
+SKIP	arbfpFetchParameterValue	0x8ebb0	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	gldDrawInternalRect	0x8f7f0	CALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	gldFlushProgramStateForDraw	0x8fb70	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	ffvpAssignOutputSlots	0x8fc70	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffvpComputeOutputMasks	0x900a0	CALL+ENTRY+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gldValidateState	0x90470	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+FIX	gldClearHwTclFlag	0x90960	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	gldUpdateHwTclState	0x90990	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ffvpFreeTempRegister	0x911a0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	noop_914c0	0x914c0	ENTRY	UNREFERENCED	ENTRY: has value returns
+FIX	vec4StoreAtIndex	0x9bbf0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	ffvpInitContextState	0x9bd60	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ffvpAnalyzeLightState	0x9be00	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	fpVariantCacheFlush	0x9c700	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	ffvpBuildLightKey	0x9cc30	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ffvpBuildFogKey	0x9cf10	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ffvpBuildBlendKey	0x9cff0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ffvpUpdateLightModelFlags	0x9d080	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ffvpRunStateHook	0x9d2e0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldValidateVertexProgramState	0x9d3b0	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	fpVariantCacheGrow	0x9eb90	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	programFillStateConstants	0x9f0b0	TAILCALL	NONE_READ	track: lhs type wide: scratchProduct
+FIX	glProgramStringARB_impl	0xa0300	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	arbProgramEntryInit	0xa0350	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	glBindProgramARB_impl	0xa0380	CALL+ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	glGenProgramsARB_impl	0xa0570	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	glGetProgramivARB_impl	0xa05f0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbProgramEntryFree	0xa0ba0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	arbProgramTableRelease	0xa0c60	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	glDeleteProgramsARB_impl	0xa0d70	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	gld_setUnitTargetBits	0xa1090	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	glBindFragmentShaderATI_impl	0xa12f0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	glDeleteFragmentShaderATI_impl	0xa1570	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	glBeginFragmentShaderATI_impl	0xa16b0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glEndFragmentShaderATI_impl	0xa1750	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glPassTexCoordATI_impl	0xa1a60	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	glSampleMapATI_impl	0xa1bc0	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	glColorFragmentOp1ATI_impl	0xa1d20	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glColorFragmentOp2ATI_impl	0xa1dc0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glColorFragmentOp3ATI_impl	0xa1e70	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glAlphaFragmentOp1ATI_impl	0xa1f20	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glAlphaFragmentOp2ATI_impl	0xa1fb0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	glAlphaFragmentOp3ATI_impl	0xa2050	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	glSetFragmentShaderConstantATI_impl	0xa2100	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+FIX	atifsResetState	0xa21d0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	atifsFreeShaderTable	0xa2240	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	atifsReleaseShaderTable	0xa2330	ENTRY+OTHER+TAILCALL	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	atifsUnshareShaderTable	0xa23c0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	atifsCreateShaderTable	0xa2530	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	atifsSetShaderValid	0xa2910	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	atifsFreeShader	0xa2bb0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_buildCoverageByteTable	0xa3790	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_buildCoverageRampTable	0xa3a60	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	gld_setPrimitiveInputRegisters	0xa3be0	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_freePointMaskCache	0xa43f0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gld_invalidateCachedPointMasks	0xa4490	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_markBoundObjectsDirty	0xa4550	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	gld_updateSampleCoverage	0xa5ec0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_markFastClearFlag	0xa64d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	gld_emitInternalViewportPacket	0xa6860	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+SKIP	gld_normalizeVec3	0xa6f90	CALL+ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_initContextDispatch	0xa7050	CALL	NONE_READ	track: lhs type wide: allocResult90
+SKIP	gldFreeEngineState	0xa7970	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_updateDrawBufferConfig	0xa7a60	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gldMarkAllStateDirty	0xa7c60	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+SKIP	gld_buildActiveUnitList	0xa7d10	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_markDirty10	0xa7e80	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	gld_clearStateBit28MarkDirty	0xa7ea0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	gld_updateTextureUnitState	0xa7ee0	CALL+ENTRY	NONE_READ	audit: untracked other call: *(uint *)(unitRegBase8Bound + 0x18ac) = (texField68 & 1) << 
+FIX	gld_dropStaleTextureShadow	0xa82c0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	gld_clearPacketSlot	0xa8320	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+SKIP	gld_copyTexCombinerSources	0xa8340	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_updatePolygonModeFlags	0xa8d70	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	gld_updateLightingFlags	0xa8e20	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_commitTexEnvUnits	0xa9070	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gld_validateDirtyState	0xa9ac0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_selectProgramCallback	0xab900	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_convertDestOperand	0xab940	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_classifyOperand	0xab9b0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_uploadParamConstants	0xabab0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	gld_emitUnitSelectTokens	0xac540	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_emitFormatConvertTokens	0xac720	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	gld_emitInstructionTokens	0xaec40	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ilTokenBufPush	0xb15d0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitFinalColorClamp	0xb1690	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitAddSecondaryColor	0xb1870	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitMoveWithWriteMask	0xb1b90	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitTextureOps	0xb25a0	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitClearTemp0	0xb2e60	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	atifsEmitInputDeclarations	0xb30e0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_storeConstantVec4	0xb4f50	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	gld_emitSlotParamIfDirty	0xb5010	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	gld_emitTextureUnitScaleParams	0xb50a0	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	gld_emitSlotViewportTransforms	0xb51a0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	gld_emitSlotTransformParams	0xb5320	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	gld_emitProgramStatePackets	0xb5400	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	gld_emitProgramConstants	0xb5a60	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	gld_destroyUnitCmdLists	0xb5fb0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	gld_buildUnitSetupCmdList	0xb6020	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsBuildProgram	0xb6580	CALL	NONE_READ+TAILCALLERS	track: lhs type wide: allocPair
+SKIP	extvsInstReadsTempComponents	0xb72d0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	extvsOptimizeProgram	0xb9f10	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	gld_emitLightingStatePacket	0xbd9a0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	gld_updateTexCombinerState	0xbda40	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnEncodeHwProgramPhased	0xbe460	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnPlanPhases	0xbf400	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ilRemapSwizzleTriple	0xbf910	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ilRemapSwizzleSingle	0xbfcc0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnDecCanonicalizeEntry	0xc0fd0	OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnDecDecodeHwInstruction	0xc1780	CALL+OTHER+TAILCALL	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnDecEncodeHwWords	0xc1f80	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	psnDecSwapAddressSlotsInSources	0xc37c0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	psnProgramToDecoded	0xc42f0	CALL+ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnDecodedToProgram	0xc4ce0	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnAccumulateRgbSelectRead	0xc5460	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnAccumulateAlphaSelectRead	0xc57b0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnRaReleaseUse	0xc59c0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnRaAssignDefinition	0xc5c50	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	psnAnalyzeProgram	0xc5e60	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	scCreateForContext	0xc6ff0	CALL	NONE_READ+TAILCALLERS	audit: untracked multi call: #define optionsVersion (*(undefined4 *)(scCreateOptionsRecor
+SKIP	ilFreeRecordList	0xc71e0	ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ilRecordInputSemantic	0xc7270	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	ilRecordDefinedConstantPrimary	0xc7290	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	ilRecordDefinedConstantSecondary	0xc72f0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	ilRecordRegisterUse	0xc8600	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ilRemapSourceOperandRegister	0xc8760	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	ilMarkOperandRegisterUsed	0xc87d0	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ilStoreFloat4Constant	0xc8e30	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	scDisassembleILImpl	0xcd388	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+SKIP	scDumpSrcShaderImpl	0xcd404	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+FIX	scDumpShaderImpl	0xcdba4	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	scDumpShaderToStringImpl	0xcdbe4	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	vsdisClearSinkRecord	0xce020	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	vsdisClearSinkRecord2	0xce038	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	scDisasmPrintf	0xce050	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	vsdisPrintInputDx	0xce4e4	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	vsdisPrintOutputMapping	0xce514	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	vsdisPrintFlowInstruction	0xcfd24	ENTRY+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	psnReportError	0xd03b4	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	psnFormatRegister	0xd0450	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+FIX	psnFormatRgbSource	0xd0488	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	psnFormatAlphaSource	0xd0888	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	psnNormalizeProgram	0xd0b68	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	psDisasmFormatRgbSource	0xd13a4	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	psDisasmFormatAlphaSource	0xd1624	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	psnDumpPixelShader	0xd183c	CALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	psnClearSinkRecord	0xd4de8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	psnClearSinkRecord2	0xd4df8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ffpsBuildRgbSourceOperand	0xd4ef0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsBuildAlphaSourceOperand	0xd51a0	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitColorOutputMovs	0xd5390	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitFogTokens	0xd55c0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitDeclarations	0xd5900	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitTexEnvCombine	0xd6340	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitTexEnvLegacy	0xd7520	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ffpsEmitTextureSamples	0xd8450	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Compiler__createFromRequest_da0c0	0xda0c0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Object__setThreeWords	0xda438	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	Compiler__createFromRequest	0xda4b8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ildisSkipToken	0xda8d0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ildisSetIndent	0xda8e0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	ildisAppendf	0xda904	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ildisFlushLine	0xda984	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	ildisAppendIndentedf	0xda9fc	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ildisPrintNegateComponents	0xdaab0	ENTRY+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintSwizzle	0xdad30	CALL	NONE_READ	track: lhs type: swizzleChar0: char
+FIX	ildisPrintResultModifiers	0xdae5c	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	ildisPrintElementFormat	0xdaf7c	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ildisPrintFormatXyzw	0xdb048	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintDestinationWriteMask	0xdb1c4	CALL+ENTRY	NONE_READ+TAILCALLERS	track: lhs type: modifierChars[]: char
+SKIP	ildisPrintCmpVal	0xdb350	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintUsage	0xdb458	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintFixedPoint	0xdb574	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ildisPrintTexelOffsets	0xdb6d4	TAILCALL	TAILCALLED_ONLY	track: call-looking token outside a statement-level call
+SKIP	ildisPrintAddressOffsetImmediate	0xdb81c	ENTRY+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintAnisoMode	0xdb938	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintMipFilter	0xdba6c	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintFilterName	0xdbb44	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ildisPrintFilterModes	0xdbbc0	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintShadowMode	0xdbcdc	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintBoundComponent	0xdbd9c	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ildisPrintDclvoutOperands	0xdbe18	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintDclpinOperands	0xdbf34	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintDclvOperands	0xdc098	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintDclpiOperands	0xdc1ac	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintResourceType	0xdc2c4	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	ildisPrintDcldefComponent	0xdc454	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ildisPrintDcldefComponents	0xdc4bc	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintZeroOp	0xdc57c	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintInputPrimitive	0xdc71c	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ildisPrintTexldmsModifiers	0xdc88c	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintNormalizeFlag	0xdc9d0	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	ildisPrintRoundFlag	0xdc9f4	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	ildisPrintSampleFlag	0xdca18	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	ildisPrintCentroidFlag	0xdca3c	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	ildisPrintSampleModifiers	0xdca60	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+FIX	ildisPrintLoadModifiers	0xdcb34	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+SKIP	ildisPrintMatrixMode	0xdcbcc	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ildisPrintRelop	0xdccd4	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintRegisterType	0xdcef4	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ildisPrintSourceOperand	0xdd1f8	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+FIX	ildisPrintDestinationOperand	0xdd6bc	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ildisRun	0xe0640	CALL+ENTRY	TAILCALLED_ONLY	track: lhs type wide: printResult
+FIX	ildisDisassembleTokens	0xe06d8	CALL+ENTRY	TAILCALLED_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	Compiler__setOptionBit	0xe0794	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	Compiler__clearOptionBit	0xe07b8	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	Compiler__setDefaultOptions	0xe0850	CALL	TAILCALLED_ONLY	fixer applies (kind CALL)
+SKIP	Compiler__resetOutputBufferState	0xe0ca8	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Compiler__applyRequestFlags	0xe0cd0	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Compiler__logf	0xe0e0c	ENTRY	NONE_READ+TAILCALLERS	ENTRY: has value returns
+FIX	Compiler__clearOutputChunks	0xe0e28	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	noop_e0ea0	0xe0ea0	ENTRY	UNREFERENCED	ENTRY: has value returns
+SKIP	Compiler__setOption	0xe0ee8	CALL+TAILCALL	UNREFERENCED	track: call-looking token outside a statement-level call
+SKIP	noop_e138c	0xe138c	ENTRY	UNREFERENCED	ENTRY: has value returns
+FIX	Compiler__setFlag31c	0xe13a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	Compiler__resetPerStageState	0xe13b4	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Compiler__setSamplerCaps	0xe144c	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	Compiler__releaseOutputBuffer	0xe1484	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	Compiler__setTableEntry534	0xe14d4	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	Compiler__propagateFlag5a1Bit1	0xe15b8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	Compiler__setBitInSelectedBlockB8	0xe1704	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Compiler__setBitInSelectedBlockD8	0xe175c	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Compiler__setBitInSelectedBlock98	0xe17b4	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Compiler__getOrCreateSlotObject	0xe180c	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	Compiler__init_e1920	0xe1920	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Compiler__init_e1a48	0xe1a48	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Compiler__setHardwareFamily	0xe1b70	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	Program__forwardMulOperandToUsers	0xe1c50	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Compiler__releaseChipAndPools	0xe1fe4	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Compiler__compileStages	0xe2094	CALL	NONE_READ	track: lhs type wide: deleteComputationsThatCouldBeVsEnabled
+FIX	IRInst__foldConstantSourceSwizzle	0xe2b68	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Block__callVtable84OnInstsExceptOpcode57	0xe2bf4	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	ConstRecord__emitStores	0xe2c78	CALL+ENTRY	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	MachineAssembler__vslot34_declareDestinationLanesByClass	0xe2fd8	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	MachineAssembler__visitIfHeaderStatic	0xe3140	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	EncoderState__destroy_e3244	0xe3244	CALL+OTHER+TAILCALL	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	EncoderState__destroy_e3308	0xe3308	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__dropAppendedSources	0xe3af4	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	setWord30	0xe4400	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ILReader__appendIntConst	0xe4450	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ILReader__appendBoolConst	0xe4724	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ILReader__appendFloatConst	0xe4780	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+FIX	ILReader__dtor_e4830	0xe4830	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ILReader__dtor_e4934	0xe4934	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ILReader__beginRewrittenReplay_e5384	0xe5384	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ILReader__beginRewrittenReplay_e547c	0xe547c	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Block__appendInst	0xe7688	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__prependInst	0xe76c4	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__insertInstBefore	0xe7700	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__insertInstAfter	0xe7738	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Scope__setBreakTarget	0xe77f4	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	EntryBlock__insertInstruction	0xe7cf0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	Block__insertAtStart	0xe8424	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	Block__createEntryExitInsts	0xe8938	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Block__initVectors	0xe8a08	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Block__addDominatedChild	0xe8ce4	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__appendPredecessor	0xe8d5c	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__appendSuccessor	0xe8dd4	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Block__connect	0xe8e4c	CALL+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+TAILCALL)
+SKIP	Block__replaceRegionEdges	0xe8eac	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__addDominanceFrontier	0xe910c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__splitOutgoingEdge	0xe977c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__splitIncomingEdge	0xe9948	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Block__ctor_e9d68	0xe9d68	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__ctor_e9f00	0xe9f00	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Block__ctor_ea020	0xea020	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__ctor_ea148	0xea148	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Block__dtor_ea270	0xea270	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	AnyBlock__ctor_ea3c0	0xea3c0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	AnyBlock__ctor_ea478	0xea478	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfHeader__ctor_ea6d0	0xea6d0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	PostLoopFooter__ctor_ea828	0xea828	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ExitBlock__ctor_eaae8	0xeaae8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ExitBlock__ctor_eab2c	0xeab2c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	EntryBlock__ctor_eab70	0xeab70	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	EntryBlock__ctor_eabbc	0xeabbc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	BreakOrContinueBlock__ctor_eac08	0xeac08	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	BreakOrContinueBlock__ctor_eac60	0xeac60	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	PostLoopFooter__ctor_eacb8	0xeacb8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	PostLoopFooter__ctor_ead80	0xead80	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LoopFooter__ctor_eadd0	0xeadd0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopFooter__ctor_eae98	0xeae98	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LoopHeader__ctor_eaee8	0xeaee8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopHeader__ctor_eafe4	0xeafe4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfFooter__ctor_eb068	0xeb068	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IfFooter__ctor_eb124	0xeb124	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IfHeader__ctor_eb168	0xeb168	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IfHeader__ctor_eb248	0xeb248	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	FuncEndBlock__ctor_eb2b0	0xeb2b0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	FuncEndBlock__ctor_eb378	0xeb378	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	PostLoopFooter__ctor_eb3c8	0xeb3c8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfHeader__ctor_eb688	0xeb688	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfFooterStatic__ctor_eb7e0	0xeb7e0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfFooterStatic__ctor_eb824	0xeb824	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IfHeaderStatic__ctor_eb8e0	0xeb8e0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfHeaderStatic__ctor_eb924	0xeb924	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IfHeaderStatic__ctor_eb9e0	0xeb9e0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IfHeaderStatic__ctor_ebac8	0xebac8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Block__dtor	0xebbb0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	Block__deleting_dtor	0xebd00	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	BreakBlock__ctor_ebe70	0xebe70	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	BreakBlock__ctor_ebeb4	0xebeb4	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ContinueBlock__ctor_ebf70	0xebf70	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ContinueBlock__ctor_ebfb4	0xebfb4	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	BreakBlock__ctor_ec070	0xec070	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	BreakBlock__ctor_ec0c8	0xec0c8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ContinueBlock__ctor_ec120	0xec120	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ContinueBlock__ctor_ec178	0xec178	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__ensureVRegType13	0xec1d0	TAILCALL	UNREFERENCED	fixer applies (kind TAILCALL)
+FIX	Program__freeWorkArrays	0xec2e8	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	Program__storeDominatorOrder	0xec468	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__splitMixedSourceKinds	0xec728	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	Program__freezeVRegs	0xec8e4	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__propagateBlockFlagsFromSuccessors	0xec920	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__insertMovAfter	0xecd28	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+FIX	Program__dtor_ecfac	0xecfac	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__dtor_ed124	0xed124	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	HwLimits__vslot43_prependDefaultMov	0xed29c	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	IRInst__bindOperandRegisters	0xed63c	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	Program__groupLoadsIntoProjections	0xed89c	CALL+ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__ctor_edd98	0xedd98	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Program__ctor_ee29c	0xee29c	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Program__addInst	0xee9ac	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__pinInputRegisters	0xeea24	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__emitDepthExportScale	0xeec50	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY+TAILCALL)
+SKIP	Program__expandSpecialDestinations	0xeee4c	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__splitExports	0xef204	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__appendToVector3c8	0xef8f8	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__removeInst	0xef970	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__orderBlocksByDfs	0xefa4c	CALL	UNREFERENCED	fixer applies (kind CALL)
+SKIP	Program__insertExitMarkerAndFlagBlocks	0xefde4	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__trimOutputChain	0xf019c	CALL+ENTRY+TAILCALL	TAILCALLED_ONLY	fixer applies (kind CALL+ENTRY+TAILCALL)
+SKIP	Program__forwardMovIntoConsumers	0xf07a8	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Program__foldKind6IntoKind7Inst	0xf14f8	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Program__propagateMovThroughUses	0xf1d7c	CALL	NONE_READ+TAILCALLERS	track: lhs type: vec4Data: declaration not found
+FIX	SelectWord__compose	0xf2bdc	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	SelectWord__selectWhereMasked	0xf31f8	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	SelectWord__clearReadComponents	0xf3258	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	SelectWord__clearReferencedLanes	0xf32cc	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	SelectWord__maskUnused	0xf3340	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	SelectWord__fillUnusedWithFirstUsed	0xf33f8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	IRInst__clearSourceSelectsOfUnwrittenComponents	0xf35c4	CALL	NONE_READ+TAILCALLERS	audit: untracked cond call: for (; sourceCount = (**(code **)(*inst + 0x14))(inst), sour
+FIX	WriteMask__fromUsedComponents	0xf366c	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	WriteMask__fromUsedLanes	0xf36b8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	LaneBytes__buildSelectWordOfZeroLanes	0xf370c	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	laneBytes__clearSetLanes	0xf3764	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	laneMask__fromSelectBytes	0xf388c	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	WriteMask__fromSelectWord	0xf3908	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	laneBytes__selectWhereFirstIsOne	0xf3968	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	laneMask__fromUsedLanes	0xf39d0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__maskUnusedLanesOfOperand	0xf4698	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRInst__storeInvertedDestMask	0xf472c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRInst__mergeDestMasksIntoFirst	0xf47a8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ConstRecords__fillFloat4	0xf4a24	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ConstRecord__insertSwizzleVariants	0xf4ddc	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	IRInst__setConstantOperand	0xf6d14	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__makeLiteralVec4Float	0xf79c4	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	DominatorTree__ctor_f7bf4	0xf7bf4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	DominatorTree__ctor_f7cd8	0xf7cd8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	DominatorTree__computeDominanceFrontiers	0xf7dbc	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	DominatorTree__free_f7f1c	0xf7f1c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	DominatorTree__free	0xf8044	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	DominatorTree__dfsNumber	0xf816c	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+SKIP	DominatorTree__compress	0xf83cc	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	DominatorTree__compute	0xf85d0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__computeDominators	0xf88b4	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+SKIP	Program__applySourceTokenToOperand	0xf8aa0	CALL	NONE_READ+TAILCALLERS	track: lhs type: laneSources[]: char
+FIX	IRInst__applyDescriptorSwizzle	0xf8f88	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__emitInputMerge	0xf94dc	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Program__lowerDestinationToken	0xf9a58	CALL	NONE_READ	audit: untracked cond call: if ((!useExportInst) && (hardwareInfo = *(int **)(*(int *)(p
+SKIP	Program__createConstantVReg	0xfafa4	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__loadDefaultConstants	0xfb230	CALL	NONE_READ+TAILCALLERS	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+SKIP	Program__translateILInstruction	0xfb3d4	TAILCALL	NONE_READ	track: lhs type wide: movTableElementRefA
+SKIP	Program__translateILStream	0xfd5c8	CALL	NONE_READ	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+FIX	IROperand__setModifierBits	0x103d50	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	setSelectedConstantWord	0x103e84	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__saveCounters	0x103f18	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__restoreCounters	0x103f44	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	IRInst__unlinkAndClearFlag0	0x10401c	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRLoadInterp__setLaneKindAndIndex	0x104104	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRLoadInterp__setLane	0x1041d0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	IRVertexFetch__initSemantics	0x104330	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	Vslot__outDefaults_0_0_4	0x104364	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__replaceExtraData	0x1044e0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRInst__setOperandRef	0x1046c8	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	IROperand__copyFrom	0x104730	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IROperand__copyModifiersAndSelect	0x1047a8	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	IRInst__setExtraFixed3_4_1048d4	0x1048d4	CALL	NONE_READ+TAILCALLERS	track: lhs type: fixedValue: undefined2
+SKIP	IRInst__setExtraFixed3_4_10490c	0x10490c	CALL	NONE_READ+TAILCALLERS	track: lhs type: fixedValue: undefined2
+SKIP	IRInst__setExtraFixed3_4_104944	0x104944	CALL	UNREFERENCED	track: lhs type: fixedValue: undefined2
+SKIP	IRInst__appendSource	0x1049e8	CALL	NONE_READ+TAILCALLERS	audit: untracked cond call: if (((0 < inst[0x20]) && (operandRef == inst[0x23])) && (vir
+FIX	IROperand__init	0x104bbc	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	IRInst__resetFields	0x104bf8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRInst__readLastOperand	0x104d3c	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	IRInst__applyChannelMask	0x104d68	CALL+ENTRY	UNREFERENCED	audit: untracked cond call: for (operandIndex = 1; operandCount = (**(code **)(*inst + 0
+FIX	IRLoadConst__removeFromListEx	0x104e20	CALL+ENTRY+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	IRInst__switchOpcodeVariant	0x104f34	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	IRInst__ctor_10502c	0x10502c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRInst__ctor_1051b0	0x1051b0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	IRInst__setOperandSourceRaw	0x105334	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__decrementSourceUseCounts	0x1058a8	CALL+ENTRY	TAILCALLED_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	IRInst__removeFromSourceUserLists	0x105930	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__detachWhenTracking	0x105b24	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+FIX	IRInst__addToUseLists	0x105f04	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	IRInst__setOperandSource	0x106004	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__replaceOperandsReferencing	0x1061b0	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	IRInst__getOrCreateOperandRecord	0x1062c0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	IRInst__setExtraOperandSource	0x106804	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IRInst__setLastOperandFromRecord	0x106b48	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRFetch__ctor_106ffc	0x106ffc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRFetch__ctor_10704c	0x10704c	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRPseudo__ctor_10709c	0x10709c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRPseudo__ctor	0x1070f8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRAlu__ctor_107154	0x107154	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRAlu__ctor_1071a8	0x1071a8	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRMemStore__ctor_1071fc	0x1071fc	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRVertexFetch__ctor_1073dc	0x1073dc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRVertexFetch__ctor_107420	0x107420	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRTextureFetch__ctor_1074e0	0x1074e0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRTextureFetchGradients__ctor_107600	0x107600	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRTextureFetch__ctor_10764c	0x10764c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRTextureFetchGradients__ctor_107864	0x107864	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRMemLoad__ctor_10792c	0x10792c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRMemLoad__ctor_107980	0x107980	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRMemStore__ctor_1079d4	0x1079d4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRZeroary__ctor_107a28	0x107a28	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRNop__ctor_107a74	0x107a74	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRNop__ctor_107b4c	0x107b4c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRZeroary__ctor_107ba8	0x107ba8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRUnary__ctor_107cec	0x107cec	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRMov__ctor_107d38	0x107d38	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRInst__reinitAsUnary	0x107da8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRBinary__ctor_107eec	0x107eec	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRInst__reinitAsBinary	0x108174	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRTrinary__ctor_1082b8	0x1082b8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRInst__reinitAsTrinary	0x108304	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRInst__reinitAsMov	0x108448	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRExport__ctor_1085b0	0x1085b0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRGeomExport__ctor_1086e8	0x1086e8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRGeomExport__ctor_108770	0x108770	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRGeomExport__ctor_1087f0	0x1087f0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRExportColorAndFog__ctor_108870	0x108870	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRExportColorAndFog__ctor_1088c4	0x1088c4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRExport__ctor_108918	0x108918	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRGeomExport__ctor_108a50	0x108a50	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRHeader__ctor_108c68	0x108c68	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRHeader__ctor_108cbc	0x108cbc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREntry__ctor_108d10	0x108d10	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREntry__ctor_108d5c	0x108d5c	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRExit__ctor_108da8	0x108da8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRExit__ctor_108df4	0x108df4	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRLoad__ctor_108e40	0x108e40	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRUndefined__ctor_108e8c	0x108e8c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRUndefined__ctor_108f5c	0x108f5c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRUndefined__ctor_108fb0	0x108fb0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRUndefined__ctor_10900c	0x10900c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadMemBufferIndex__ctor_109068	0x109068	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadMemBufferIndex__ctor_1090b4	0x1090b4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadMemBuffer__ctor_109100	0x109100	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadMemBuffer__ctor_10914c	0x10914c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_109348	0x109348	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_1093b8	0x1093b8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_109428	0x109428	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_1094fc	0x1094fc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_109554	0x109554	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRLoadTemp__ctor_1095b4	0x1095b4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoadVertex__ctor_109764	0x109764	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRLoadVertex__ctor_10988c	0x10988c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRLoad__ctor_109a80	0x109a80	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRImmedConstBuff__ctor_109acc	0x109acc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRImmedConstBuff__ctor_109b20	0x109b20	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRMerge__ctor_109bf0	0x109bf0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRMerge__ctor_109c4c	0x109c4c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRMerge__ctor_109ca8	0x109ca8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRMerge__ctor_109cfc	0x109cfc	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRProjection__ctor_109dcc	0x109dcc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRProjection__ctor_109e28	0x109e28	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRPresub1__ctor_109f00	0x109f00	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRPresub1__ctor_109f50	0x109f50	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRPresub2__ctor_10a01c	0x10a01c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRPresub2__ctor_10a070	0x10a070	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRMix__ctor_10a140	0x10a140	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRMix__ctor_10a1c0	0x10a1c0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	IRPhiNode__ctor_10a2bc	0x10a2bc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRPhiNode__ctor_10a398	0x10a398	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	IRStartMakeCall__ctor_10a7d4	0x10a7d4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRStartMakeCall__ctor_10a83c	0x10a83c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRStartCallRoutine__ctor_10a8a4	0x10a8a4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRStartCallRoutine__ctor_10a90c	0x10a90c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREndMakeCall__ctor_10a974	0x10a974	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREndMakeCall__ctor_10a9cc	0x10a9cc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREndCallRoutine__ctor_10aa24	0x10aa24	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IREndCallRoutine__ctor_10aa7c	0x10aa7c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	IRInst__swapOperands	0x10ac38	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	IRInst__clampOutputValue	0x10b118	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__applyNegateModifier	0x10b284	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__applyAbsModifier	0x10b2dc	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__setCompareCondition	0x10b914	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	IRInst__retargetOpcode	0x10bb9c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	IRInst__setLiteralOperandAndSource	0x10bd50	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	IRInst__removeDefaultSelectOperands	0x10c37c	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	IRInst__foldConstantSourcesIntoClone	0x10c670	CALL	NONE_READ	track: lhs type wide: allHwConstantsResult
+FIX	IRInst__canonicalizeCommutativeOperands	0x10d358	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	IRInst__convertCompareToBinaryAlu	0x10d4cc	CALL	NONE_READ	track: lhs type wide: blockQuery
+FIX	IRInst__foldConstantFactor	0x10d730	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+FIX	HwLimits__dtor_10dad8	0x10dad8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	HwLimits__dtor_10db58	0x10db58	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	BitSet__setBit	0x10dbd8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	BitSet__clearBit	0x10dbfc	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	BitSet__initDefault	0x10dc20	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	HwLimits__vslot77_getBindingLimitsDefault	0x10dcb8	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	HwLimits__vslot20_createInstWithOwner	0x10dd08	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	HwLimits__installDefaults	0x10dd54	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ChipShaders__release	0x10defc	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	KhanChip__ctor_10e050	0x10e050	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	KhanChip__ctor_10e114	0x10e114	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	FudoChip__ctor_10e1d8	0x10e1d8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	FudoChip__ctor_10e2a0	0x10e2a0	CALL	UNREFERENCED	fixer applies (kind CALL)
+SKIP	Program__assignHwRegsToVertexLoads	0x10e56c	CALL+ENTRY	UNREFERENCED	track: call-looking token outside a statement-level call
+FIX	LaneInfo__ctor_10e7b8	0x10e7b8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LaneInfo__ctor_10e814	0x10e814	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Program__callBackendFinish	0x10ea30	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	PsBackend__bindExportRegisters	0x10ead4	CALL+ENTRY	UNREFERENCED	track: call-looking token outside a statement-level call
+SKIP	KhanPs__vslot87_assignInterpolatorBindings	0x10ed4c	CALL+ENTRY	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	PsBackend__assignInterpolatorRegisters	0x10ef68	CALL+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	PackEntry__lanesFitVector	0x10f38c	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__renumberExportInsts	0x10f87c	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__bindLinkRecordsToSlots	0x10fa24	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	PackEntry__bindToVectorRegister	0x10ff24	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__collectExportEntry	0x110020	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__packInterpolatorEntries	0x1102e0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__packPsInputs	0x1121b4	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	OpcodeSetup__mode9	0x11358c	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	OpcodeSetup__mode6	0x1135a8	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	OpcodeSetup__mode1	0x1135c0	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	OpcodeSetup__mode7	0x1135ec	CALL	TAILCALLED_ONLY	fixer applies (kind CALL)
+FIX	OpcodeSetup__mode8	0x11363c	CALL	TAILCALLED_ONLY	fixer applies (kind CALL)
+FIX	OpcodeSetup__mode5	0x113690	CALL	TAILCALLED_ONLY	fixer applies (kind CALL)
+FIX	OpcodeSetup__mode3	0x1136e4	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	OpcodeSetup__mode2	0x11370c	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)
+FIX	IrRecipSqrtClamp__opcodeInfo_atexit_dtor_op65	0x113818	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipSqrtFF__opcodeInfo_atexit_dtor_op66	0x113840	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipSqrtIEEE__opcodeInfo_atexit_dtor_op67	0x113868	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipClamp__opcodeInfo_atexit_dtor_op62	0x113890	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipFF__opcodeInfo_atexit_dtor_op63	0x1138b8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipIEEE__opcodeInfo_atexit_dtor_op64	0x1138e0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulFloat__opcodeInfo_atexit_dtor_op19	0x113908	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMul__opcodeInfo_atexit_dtor_op54	0x113930	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLogClamp__opcodeInfo_atexit_dtor_op58	0x113958	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLogIEEE__opcodeInfo_atexit_dtor_op59	0x113980	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoopStart__opcodeInfo_atexit_dtor_001fb478	0x1139a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoopStart__opcodeInfo_atexit_dtor_op129	0x1139d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot2Add__opcodeInfo_atexit_dtor_op30	0x1139f8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAdd__opcodeInfo_atexit_dtor_op52	0x113a20	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrOpDp__opcodeInfo_atexit_dtor_op151	0x113a48	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAllocInterp__opcodeInfo_atexit_dtor_op150	0x113a70	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAllocColor__opcodeInfo_atexit_dtor_op149	0x113a98	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAllocMem__opcodeInfo_atexit_dtor_op148	0x113ac0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAllocPos__opcodeInfo_atexit_dtor_op147	0x113ae8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEndMakeCall__opcodeInfo_atexit_dtor_op146	0x113b10	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEndCall__opcodeInfo_atexit_dtor_op145	0x113b38	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrStartMakeCall__opcodeInfo_atexit_dtor_op144	0x113b60	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrStartCallRoutine__opcodeInfo_atexit_dtor_op143	0x113b88	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPhi__opcodeInfo_atexit_dtor_op142	0x113bb0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmp1S__opcodeInfo_atexit_dtor_op141	0x113bd8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmp1D__opcodeInfo_atexit_dtor_op140	0x113c00	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmp2__opcodeInfo_atexit_dtor_op139	0x113c28	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEpilog__opcodeInfo_atexit_dtor_op138	0x113c50	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrProlog__opcodeInfo_atexit_dtor_op137	0x113c78	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrExit__opcodeInfo_atexit_dtor_op136	0x113ca0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEntry__opcodeInfo_atexit_dtor_op135	0x113cc8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrHeader__opcodeInfo_atexit_dtor_op134	0x113cf0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrUndefined__opcodeInfo_atexit_dtor_op133	0x113d18	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrProjection__opcodeInfo_atexit_dtor_op132	0x113d40	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMerge__opcodeInfo_atexit_dtor_op131	0x113d68	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPixelLoopFetch__opcodeInfo_atexit_dtor_op128	0x113d90	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrVertexLoopFetch__opcodeInfo_atexit_dtor_op127	0x113db8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadInterp__opcodeInfo_atexit_dtor_op126	0x113de0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadTempDefault__opcodeInfo_atexit_dtor_op125	0x113e08	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadAbstractState__opcodeInfo_atexit_dtor_op124	0x113e30	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadPhysical__opcodeInfo_atexit_dtor_op123	0x113e58	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadTemp__opcodeInfo_atexit_dtor_op122	0x113e80	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoadConst__opcodeInfo_atexit_dtor_op121	0x113ea8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaFloorInt__opcodeInfo_atexit_dtor_op193	0x113ed0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaFloorGprInt__opcodeInfo_atexit_dtor_op192	0x113ef8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaFloorFloat__opcodeInfo_atexit_dtor_op191	0x113f20	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaFlr__opcodeInfo_atexit_dtor_op166	0x113f48	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaFloor__opcodeInfo_atexit_dtor_op100	0x113f70	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSubPrev__opcodeInfo_atexit_dtor_op98	0x113f98	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulPrev2__opcodeInfo_atexit_dtor_op97	0x113fc0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulPrev__opcodeInfo_atexit_dtor_op96	0x113fe8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAddPrev__opcodeInfo_atexit_dtor_op95	0x114010	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetRst__opcodeInfo_atexit_dtor_op90	0x114038	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetClr__opcodeInfo_atexit_dtor_op89	0x114060	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetPop__opcodeInfo_atexit_dtor_op88	0x114088	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetInv__opcodeInfo_atexit_dtor_op87	0x1140b0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGEInt__opcodeInfo_atexit_dtor_op212	0x1140d8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGE__opcodeInfo_atexit_dtor_op86	0x114100	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetLEInt__opcodeInfo_atexit_dtor_op215	0x114128	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetLTInt__opcodeInfo_atexit_dtor_op214	0x114150	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGTInt__opcodeInfo_atexit_dtor_op211	0x114178	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGT__opcodeInfo_atexit_dtor_op85	0x1141a0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetNEInt__opcodeInfo_atexit_dtor_op213	0x1141c8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetNE__opcodeInfo_atexit_dtor_op84	0x1141f0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetEInt__opcodeInfo_atexit_dtor_op210	0x114218	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetE__opcodeInfo_atexit_dtor_op83	0x114240	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillOne__opcodeInfo_atexit_dtor_op82	0x114268	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCos__opcodeInfo_atexit_dtor_op77	0x114290	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSin__opcodeInfo_atexit_dtor_op76	0x1142b8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSubConst1__opcodeInfo_atexit_dtor_op75	0x1142e0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulConst1__opcodeInfo_atexit_dtor_op74	0x114308	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAddConst1__opcodeInfo_atexit_dtor_op73	0x114330	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSubConst0__opcodeInfo_atexit_dtor_op72	0x114358	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulConst0__opcodeInfo_atexit_dtor_op71	0x114380	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAddConst0__opcodeInfo_atexit_dtor_op70	0x1143a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureMapGradients__opcodeInfo_atexit_dtor_op120	0x1143d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureMapKill__opcodeInfo_atexit_dtor_op119	0x1143f8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGE_Dx10__opcodeInfo_atexit_dtor_op187	0x114420	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetE_Dx10__opcodeInfo_atexit_dtor_op185	0x114448	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchShaderCall__opcodeInfo_atexit_dtor_op181	0x114470	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrScatter__opcodeInfo_atexit_dtor_op180	0x114498	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmovNE__opcodeInfo_atexit_dtor_op179	0x1144c0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmovGT__opcodeInfo_atexit_dtor_op178	0x1144e8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmovGE__opcodeInfo_atexit_dtor_op177	0x114510	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCmovEQ__opcodeInfo_atexit_dtor_op176	0x114538	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureUncached__opcodeInfo_atexit_dtor_op175	0x114560	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureLOD__opcodeInfo_atexit_dtor_op174	0x114588	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGEInt__opcodeInfo_atexit_dtor_op238	0x1145b0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGE1__opcodeInfo_atexit_dtor_op172	0x1145d8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGE__opcodeInfo_atexit_dtor_op244	0x114600	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGEFloat__opcodeInfo_atexit_dtor_op37	0x114628	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMad__opcodeInfo_atexit_dtor_op170	0x114650	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrR300ExpBaseE__opcodeInfo_atexit_dtor_op169	0x114678	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDxLogp__opcodeInfo_atexit_dtor_op168	0x1146a0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrR300Expp__opcodeInfo_atexit_dtor_op167	0x1146c8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPow__opcodeInfo_atexit_dtor_op165	0x1146f0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLoad__opcodeInfo_atexit_dtor_op164	0x114718	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDp3Add__opcodeInfo_atexit_dtor_op163	0x114740	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMix__opcodeInfo_atexit_dtor_op162	0x114768	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDsy1__opcodeInfo_atexit_dtor_op161	0x114790	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDsy__opcodeInfo_atexit_dtor_op160	0x1147b8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDsx1__opcodeInfo_atexit_dtor_op159	0x1147e0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDsx__opcodeInfo_atexit_dtor_op158	0x114808	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCnd05__opcodeInfo_atexit_dtor_op157	0x114830	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPresubInvert__opcodeInfo_atexit_dtor_op156	0x114858	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPresubAdd__opcodeInfo_atexit_dtor_op155	0x114880	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPresubSub__opcodeInfo_atexit_dtor_op154	0x1148a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPresubBX2Neg__opcodeInfo_atexit_dtor_op153	0x1148d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrOpSop__opcodeInfo_atexit_dtor_op152	0x1148f8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMinDx10__opcodeInfo_atexit_dtor_op184	0x114920	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMinUInt__opcodeInfo_atexit_dtor_op202	0x114948	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMinInt__opcodeInfo_atexit_dtor_op200	0x114970	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMin__opcodeInfo_atexit_dtor_op61	0x114998	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMinFloat__opcodeInfo_atexit_dtor_op25	0x1149c0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMax4__opcodeInfo_atexit_dtor_op24	0x1149e8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMaxDx10__opcodeInfo_atexit_dtor_op183	0x114a10	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMax__opcodeInfo_atexit_dtor_op60	0x114a38	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMaxUInt__opcodeInfo_atexit_dtor_op201	0x114a60	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMaxInt__opcodeInfo_atexit_dtor_op199	0x114a88	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMaxFloat__opcodeInfo_atexit_dtor_op23	0x114ab0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFract__opcodeInfo_atexit_dtor_op57	0x114ad8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFractFloat__opcodeInfo_atexit_dtor_op22	0x114b00	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAddInt__opcodeInfo_atexit_dtor_op198	0x114b28	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAlloc__opcodeInfo_atexit_dtor_op17	0x114b50	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCondJmp__opcodeInfo_atexit_dtor_op16	0x114b78	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMul__opcodeInfo_001fc10c_atexit_dtor	0x114ba0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRet__opcodeInfo_atexit_dtor_op15	0x114bc8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFloor__opcodeInfo_atexit_dtor_op56	0x114bf0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFloorFloat__opcodeInfo_atexit_dtor_op21	0x114c18	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulAddIEEE__opcodeInfo_atexit_dtor_op240	0x114c40	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulAdd__opcodeInfo_atexit_dtor_op241	0x114c68	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulAddFloat__opcodeInfo_atexit_dtor_op20	0x114c90	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSubInt__opcodeInfo_atexit_dtor_op203	0x114cb8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureMapBias__opcodeInfo_atexit_dtor_op118	0x114ce0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureMapProj__opcodeInfo_atexit_dtor_op117	0x114d08	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetFilter4Weights__opcodeInfo_atexit_dtor_op116	0x114d30	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGradientsV__opcodeInfo_atexit_dtor_op115	0x114d58	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGradientsH__opcodeInfo_atexit_dtor_op114	0x114d80	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetTexLod__opcodeInfo_atexit_dtor_op113	0x114da8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrGetWeights__opcodeInfo_atexit_dtor_op112	0x114dd0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrGetGradients__opcodeInfo_atexit_dtor_op111	0x114df8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrGetCompTexLod__opcodeInfo_atexit_dtor_op110	0x114e20	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrGetBorderColorFraction__opcodeInfo_atexit_dtor_op109	0x114e48	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchMultiSample__opcodeInfo_atexit_dtor_op108	0x114e70	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchShadowMap__opcodeInfo_atexit_dtor_op107	0x114e98	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetch3DNoiseMap__opcodeInfo_atexit_dtor_op106	0x114ec0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchTextureMap__opcodeInfo_atexit_dtor_op105	0x114ee8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchVertex__opcodeInfo_atexit_dtor_op104	0x114f10	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSqrt__opcodeInfo_atexit_dtor_op68	0x114f38	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrExp__opcodeInfo_atexit_dtor_op55	0x114f60	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSub__opcodeInfo_atexit_dtor_op53	0x114f88	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrNop1__opcodeInfo_atexit_dtor_op103	0x114fb0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrNop__opcodeInfo_atexit_dtor_op51	0x114fd8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLit__opcodeInfo_atexit_dtor_op50	0x115000	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMov__opcodeInfo_atexit_dtor_op102	0x115028	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovFloat__opcodeInfo_atexit_dtor_op49	0x115050	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrExportRing__opcodeInfo_atexit_dtor_op249	0x115078	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrExport__opcodeInfo_atexit_dtor_op101	0x1150a0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrExportFloat__opcodeInfo_atexit_dtor_op48	0x1150c8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGEPushInt__opcodeInfo_atexit_dtor_op219	0x1150f0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGEPush__opcodeInfo_atexit_dtor_op47	0x115118	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGTPushInt__opcodeInfo_atexit_dtor_op218	0x115140	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetGTPush__opcodeInfo_atexit_dtor_op46	0x115168	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetNEPushInt__opcodeInfo_atexit_dtor_op217	0x115190	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetNEPush__opcodeInfo_atexit_dtor_op45	0x1151b8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetLEPushInt__opcodeInfo_atexit_dtor_op221	0x1151e0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetLTPushInt__opcodeInfo_atexit_dtor_op220	0x115208	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetEPushInt__opcodeInfo_atexit_dtor_op216	0x115230	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPredSetEPush__opcodeInfo_atexit_dtor_op44	0x115258	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaRound__opcodeInfo_atexit_dtor_op99	0x115280	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMovaRoundFloat__opcodeInfo_atexit_dtor_op43	0x1152a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetNEInt__opcodeInfo_atexit_dtor_op209	0x1152d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetNE__opcodeInfo_atexit_dtor_op94	0x1152f8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetNEFloat__opcodeInfo_atexit_dtor_op42	0x115320	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGE_uint__opcodeInfo_atexit_dtor_op208	0x115348	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGEInt__opcodeInfo_atexit_dtor_op206	0x115370	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGE__opcodeInfo_atexit_dtor_op93	0x115398	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGEFloat__opcodeInfo_atexit_dtor_op41	0x1153c0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGTUint__opcodeInfo_atexit_dtor_op207	0x1153e8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGTInt__opcodeInfo_atexit_dtor_op205	0x115410	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGTDx10__opcodeInfo_atexit_dtor_op186	0x115438	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGT__opcodeInfo_atexit_dtor_op92	0x115460	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetGTFloat__opcodeInfo_atexit_dtor_op40	0x115488	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetEInt__opcodeInfo_atexit_dtor_op204	0x1154b0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetE__opcodeInfo_atexit_dtor_op91	0x1154d8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetEFloat__opcodeInfo_atexit_dtor_op39	0x115500	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGT1__opcodeInfo_atexit_dtor_op173	0x115528	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGTInt__opcodeInfo_atexit_dtor_op237	0x115550	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGT__opcodeInfo_atexit_dtor_op243	0x115578	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndGTFloat__opcodeInfo_atexit_dtor_op38	0x1155a0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndE1__opcodeInfo_atexit_dtor_op171	0x1155c8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndEInt__opcodeInfo_atexit_dtor_op236	0x1155f0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndE__opcodeInfo_atexit_dtor_op242	0x115618	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCndEFloat__opcodeInfo_atexit_dtor_op36	0x115640	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillNE__opcodeInfo_atexit_dtor_op81	0x115668	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillNEFloat__opcodeInfo_atexit_dtor_op35	0x115690	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillGE__opcodeInfo_atexit_dtor_op80	0x1156b8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillGEFloat__opcodeInfo_atexit_dtor_op34	0x1156e0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillGT__opcodeInfo_atexit_dtor_op79	0x115708	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillGTFloat__opcodeInfo_atexit_dtor_op33	0x115730	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillE__opcodeInfo_atexit_dtor_op78	0x115758	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrKillEFloat__opcodeInfo_atexit_dtor_op32	0x115780	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDst__opcodeInfo_atexit_dtor_op31	0x1157a8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot4IEEE__opcodeInfo_atexit_dtor_op222	0x1157d0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot4__opcodeInfo_atexit_dtor_op29	0x1157f8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulHiUInt__opcodeInfo_atexit_dtor_op233	0x115820	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulLowUInt__opcodeInfo_atexit_dtor_op232	0x115848	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulHiInt__opcodeInfo_atexit_dtor_op231	0x115870	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulLowInt__opcodeInfo_atexit_dtor_op230	0x115898	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLshlInt__opcodeInfo_atexit_dtor_op229	0x1158c0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLshrInt__opcodeInfo_atexit_dtor_op228	0x1158e8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAshrInt__opcodeInfo_atexit_dtor_op227	0x115910	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrUInt2F__opcodeInfo_atexit_dtor_op226	0x115938	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrInt2F__opcodeInfo_atexit_dtor_op225	0x115960	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrF2UInt__opcodeInfo_atexit_dtor_op264	0x115988	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrF2Int__opcodeInfo_atexit_dtor_op224	0x1159b0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot3IEEE__opcodeInfo_atexit_dtor_op223	0x1159d8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot3__opcodeInfo_atexit_dtor_op28	0x115a00	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCube__opcodeInfo_atexit_dtor_op27	0x115a28	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrTrunc__opcodeInfo_atexit_dtor_op69	0x115a50	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrTruncFloat__opcodeInfo_atexit_dtor_op26	0x115a78	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipUInt__opcodeInfo_atexit_dtor_op235	0x115aa0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRecipInt__opcodeInfo_atexit_dtor_op234	0x115ac8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCbLoad__opcodeInfo_atexit_dtor_op254	0x115af0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrWhileStart__opcodeInfo_atexit_dtor_op253	0x115b18	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrScratchStore__opcodeInfo_atexit_dtor_op252	0x115b40	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrScratchLoad__opcodeInfo_atexit_dtor_op251	0x115b68	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMemInit__opcodeInfo_atexit_dtor_op250	0x115b90	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDyamicReturn__opcodeInfo_atexit_dtor_op248	0x115bb8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEmit__opcodeInfo_atexit_dtor_op247	0x115be0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrPsColorFog__opcodeInfo_atexit_dtor_op246	0x115c08	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrMulLit__opcodeInfo_atexit_dtor_op245	0x115c30	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrNotInt__opcodeInfo_atexit_dtor_op197	0x115c58	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrXorInt__opcodeInfo_atexit_dtor_op196	0x115c80	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrOrInt__opcodeInfo_atexit_dtor_op195	0x115ca8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAndInt__opcodeInfo_atexit_dtor_op194	0x115cd0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrRoundNearestEven__opcodeInfo_atexit_dtor_op190	0x115cf8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCeil__opcodeInfo_atexit_dtor_op189	0x115d20	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSetNE_Dx10__opcodeInfo_atexit_dtor_op188	0x115d48	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDyamicReturnSwitch__opcodeInfo_atexit_dtor_op262	0x115d70	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrCut__opcodeInfo_atexit_dtor_op261	0x115d98	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrLdBuffer__opcodeInfo_atexit_dtor_op260	0x115dc0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSampleG__opcodeInfo_atexit_dtor_op259	0x115de8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSampleCLZ__opcodeInfo_atexit_dtor_op258	0x115e10	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSampleL__opcodeInfo_atexit_dtor_op257	0x115e38	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrSampleC__opcodeInfo_atexit_dtor_op256	0x115e60	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrFetchLoad__opcodeInfo_atexit_dtor_op255	0x115e88	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrImmedConstLoad__opcodeInfo_atexit_dtor_op267	0x115eb0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrImmedConstBuffer__opcodeInfo_atexit_dtor_op266	0x115ed8	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrGetResource__opcodeInfo_atexit_dtor_op265	0x115f00	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrEmitThenCut__opcodeInfo_atexit_dtor_op263	0x115f28	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrDot2Add__opcodeInfo_atexit_dtor_001fbdc4	0x115f50	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	IrAddFloat__opcodeInfo_atexit_dtor_op18	0x115f78	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	Compiler__initStaticLocals	0x115fa0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ValueKey__loadSourceDefinitions	0x11e988	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Program__insertPhiNodes	0x11eaa0	CALL	NONE_READ	audit: untracked other call: #define iteratorCurrent (*(int *)(iteratorState + 0x10)) blo
+SKIP	ValueKey__foldMovSources	0x11eec8	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Program__computeHoistWeights	0x11f578	CALL	NONE_READ	track: lhs type: workData: declaration not found
+SKIP	Block__appendCopyForDest	0x11f8a0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__foldUselessPhis	0x11fb94	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Program__sequentializeParallelCopies	0x11ff7c	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__eliminatePhiCopies	0x120cd4	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Program__hoistInstructions	0x121000	CALL	NONE_READ	track: lhs type: vecData: declaration not found
+SKIP	pass_ssa_build	0x1214fc	CALL	NONE_READ	track: lhs type: blockStackData: declaration not found
+FIX	IRInst__bindSourceFromValue	0x122f28	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+SKIP	VReg__appendUser	0x12306c	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	VReg__setTopDefinition	0x123398	CALL+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	VReg__pushDefinition	0x123424	CALL+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Owner__removeVectorEntry	0x1234d8	OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Owner__replaceVectorEntry	0x1235b8	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	VReg__addUse	0x1236e4	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	VRegInfo__ctor_12379c	0x12379c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	VRegInfo__ctor_1238e8	0x1238e8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	FixedValue__ctor_1245a8	0x1245a8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	FixedValue__ctor_124724	0x124724	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	VertexRegister__ctor_1248a0	0x1248a0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	VertexRegister__ctor_1248ec	0x1248ec	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	TempValue__ctor_124938	0x124938	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	PrimitiveIndex__ctor_12499c	0x12499c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	StandardIndex__ctor_124b24	0x124b24	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	StandardIndex__ctor_124c94	0x124c94	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	TempValue__ctor_124e04	0x124e04	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ExportValue__ctor_124e68	0x124e68	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ExportValue__ctor_1250dc	0x1250dc	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Interpolator__ctor_125350	0x125350	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Interpolator__ctor_1257b0	0x1257b0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Physical__ctor_125c10	0x125c10	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Physical__ctor_125c8c	0x125c8c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Resource__ctor_125d08	0x125d08	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Resource__ctor_125d60	0x125d60	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	PrimitiveIndex__ctor_125db8	0x125db8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	AddrIndexedSet__ctor_125f40	0x125f40	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	AddrIndexedSet__ctor_125f94	0x125f94	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopRegister__ctor_125fe8	0x125fe8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LoopRegister__ctor_126034	0x126034	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopIndexedOutputSet__ctor_126080	0x126080	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ExportAddress__ctor_1260f4	0x1260f4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ExportAddress__ctor_12614c	0x12614c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ImmedConstBuffer__ctor_1261a4	0x1261a4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ImmedConstBuffer__ctor_1261e8	0x1261e8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ExportSlot__ctor_12622c	0x12622c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ExportSlot__ctor_126378	0x126378	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopIndexedConstSet__ctor_1264c4	0x1264c4	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LoopIndexedConstSet__ctor_126538	0x126538	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopIndexedInputSet__ctor_1265ac	0x1265ac	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	LoopIndexedInputSet__ctor_126620	0x126620	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	LoopIndexedOutputSet__ctor_126694	0x126694	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	Object__setWord0	0x1272cc	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	VRegPool__canonicalizeKey	0x1272d4	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	VRegPool__dtor_127470	0x127470	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+FIX	VRegPool__dtor_1278d0	0x1278d0	CALL+TAILCALL	UNREFERENCED	fixer applies (kind CALL+TAILCALL)
+FIX	VRegInfo__new_127994	0x127994	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	KhanPs__vslot21_appendRegisterBinding	0x127e48	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	KhanPs__vslot76_getBindingLimit	0x127ee4	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	KhanPs__createSchedModels	0x127f24	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	KhanPs__vslot73_seedValueNumbers	0x128348	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	KhanPs__vslot74_seedConstantValueNumbers	0x12839c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	KhanPs__vslot5_materializeSpecialRegister	0x128ad4	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	KhanPs__vslot75_registerConstantMultiples	0x128d7c	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	KhanPs__ctor_128fd0	0x128fd0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	KhanPs__ctor_129130	0x129130	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	FudoVs__createSchedModels	0x129290	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	KhanVs__vslot76_getBindingLimits	0x129350	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	KhanVs__vslot77_getBindingLimits	0x1293b0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	0x1296cc	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	KhanVs__vslot21_appendRegisterBinding	0x129748	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	KhanVs__vslot100_appendIdentityRegisterBinding	0x1297e4	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	KhanVs__vslot74	0x12998c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	KhanVs__vslot89_assignLoadBindings	0x12a260	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	KhanVs__vslot75_registerConstantMultiples	0x12a3c0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	KhanVs__createSchedModels	0x12a4b8	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	KhanVs__ctor_12a578	0x12a578	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	KhanVs__ctor_12a6c0	0x12a6c0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	FudoVs__ctor_12a808	0x12a808	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	FudoVs__ctor_12a8bc	0x12a8bc	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	KhanVs__vslot96_installHardwareTables	0x12a970	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	FudoVs__vslot96_installHardwareTables	0x12a9e4	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	KhanPs__vslot96_installHardwareTables	0x12aa58	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	Compiler__noteUnrollCount	0x12aae0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	IRInst__swapCompareOperands	0x12b3f8	ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY+TAILCALL)
+SKIP	Program__removeUnreachableBlocks	0x12b520	CALL+ENTRY	NONE_READ	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+SKIP	Program__rebaseInstRegisters	0x12c3d0	CALL+TAILCALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	pass_flatten_ifs	0x12d2f0	CALL+ENTRY	TAILCALLED_ONLY	track: call-looking token outside a statement-level call
+FIX	FudoPs__flattenIfs	0x12dcf0	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	IfFooter__ctor_12e56c	0x12e56c	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+SKIP	Program__splitCriticalEdges	0x12e8c0	CALL+ENTRY	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Program__predicatePendingIfs	0x12eacc	ENTRY+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	Program__markHwRegUsed	0x130444	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	BitSet__setBit42c	0x13056c	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+SKIP	RegAlloc__markReloadModifiers	0x130abc	CALL	NONE_READ	track: lhs type wide: reloadPair
+FIX	RegAlloc__clearBit430	0x130bd4	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	RegAlloc__emitSpillStore	0x1312f4	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	RegAlloc__insertCopyBefore	0x1315f8	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	RegAlloc__setSpillSlotValue	0x131c74	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	HwLimits__buildInterferenceGraph	0x1322a8	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	InterferenceGraph__addEdgesForInst	0x1330f4	CALL	UNREFERENCED	track: call-looking token outside a statement-level call
+SKIP	RegAlloc__addDefinitionNodes	0x134400	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	RegAlloc__run	0x134658	CALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	InterferenceNode__setSpillSlot	0x134aa8	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	NeighbourList__locateAppendSlot	0x134ab8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	NeighbourList__removeResolvedNode	0x134c18	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	NeighbourList__reserveAppendSlot	0x134ef4	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	storeAfterLocate	0x134fc0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	NeighbourList__free_135010	0x135010	CALL+ENTRY+TAILCALL	UNREFERENCED	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	NeighbourList__free_135090	0x135090	CALL+ENTRY+TAILCALL	NONE_READ	fixer applies (kind CALL+ENTRY+TAILCALL)
+FIX	InterferenceNode__ctor_135110	0x135110	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	InterferenceNode__ctor_1351c4	0x1351c4	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	InterferenceState__clearNodeWord4	0x135278	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	InterferenceGraph__addEdge	0x135334	CALL+ENTRY	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	InterferenceGraph__appendToNodeList	0x135684	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	InterferenceGraph__mergeNeighbourLists	0x135a2c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ColorGraph__removeNodeUpdateDegrees	0x135d24	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	InterferenceGraph__ctor_136ec4	0x136ec4	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	InterferenceGraph__ctor_13719c	0x13719c	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	InterferenceGraph__growNodeArray	0x137474	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	InterferenceGraph__addNodes	0x137694	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	RegAlloc__accumulateUseWeights	0x1378e8	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Liveness__applyInstEffect	0x137f14	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Program__freeBlockBitsets	0x138080	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	Liveness__allocLiveTable	0x138130	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	Liveness__markUsedBits	0x138390	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	HwLimits__computeBlockLiveness	0x138694	CALL	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+FIX	Program__moveInterpFetchesOutOfIfs	0x1394b0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	IRInst__markOpcode13After12	0x1396a0	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	Rewrite__tryPeepholesOnInst	0x139c78	ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY+TAILCALL)
+SKIP	Block__scanBranchConeForFetchAndInterp	0x139f84	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__hoistFetchInsts	0x13b3f0	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__runPeepholeRewrite	0x13c210	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Program__scanUsevectorChains	0x13c60c	CALL	NONE_READ	track: lhs type: vecData: declaration not found
+SKIP	IfHeader__convertInnerIfToCmov	0x13caf4	CALL	NONE_READ	track: lhs type wide: isStatic
+SKIP	pass_rewrite	0x13d160	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Program__cloneProducersPerBlock_0013d3b8	0x13d3b8	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__swizzleThroughProducer_0013d820	0x13d820	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Program__rewriteAttribShaderInsts_0013da3c	0x13da3c	CALL	NONE_READ	track: lhs type: vec2Data: declaration not found
+SKIP	Program__combineInstPairs_0013fc38	0x13fc38	CALL	NONE_READ	track: lhs type: vecData: declaration not found
+FIX	PostPack__initContext	0x140e5c	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	PostPack__getReadMask	0x140e70	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	PostPack__buildLaneMap	0x1411dc	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	PostPack__swapInstLanes	0x141458	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	PostPack__remapRootUsers_0014375c	0x14375c	CALL	NONE_READ	track: lhs type: vecData: declaration not found
+SKIP	PostPack__rewriteLaneGroup	0x1440e4	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+FIX	pass_post_pack_insts	0x145670	TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind TAILCALL)
+SKIP	Inst__hoistToOperandBlock	0x1474c8	CALL+ENTRY+TAILCALL	NONE_READ+TAILCALLERS	track: lhs type wide: operandVReg
+SKIP	Inst__deleteMergedSources	0x147704	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Inst__foldOutputScaleChain	0x1479f8	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Inst__forwardSelectToProducer_0014846c	0x14846c	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__forwardSelectToProducer_001486e8	0x1486e8	CALL+ENTRY+OTHER	TAILCALLED_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__cloneSplatProducer_00148980	0x148980	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	Inst__mergeSelectsFrom	0x14c9d0	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	Inst__replaceDuplicateInst	0x14e2dc	CALL+TAILCALL	NONE_READ	fixer applies (kind CALL+TAILCALL)
+SKIP	Inst__reassociate_14e6e4	0x14e6e4	CALL+ENTRY	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Inst__reassociateUsePair	0x1506d0	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Inst__findReassociatePair	0x1507d0	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__distributeSplatOperand_00157b78	0x157b78	CALL+TAILCALL	NONE_READ+TAILCALLERS	audit: untracked cond call: if ((vcall48Or4cResult != 0) || (vcall48Or4cResult = (**(cod
+SKIP	Inst__shiftTargetField	0x158988	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Inst__shiftTargetFieldFromProducer	0x158b78	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Inst__foldMovIntoProducer	0x15b4a4	CALL+ENTRY+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__updateFetchBatchMode	0x164a74	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Scheduler__computeBlockRegisterSets	0x165014	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Inst__rewriteSourceSelects_00165788	0x165788	CALL	NONE_READ	audit: untracked cond call: if ((checkResult == 0) && (checkResult = (**(code **)(*opera
+SKIP	Scheduler__assignFreshVirtualRegister	0x1659fc	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__addDataDependencyEdge	0x165b7c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__copyFetchInEdge	0x166844	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Scheduler__freeNodes	0x166cfc	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	Scheduler__addOperandDependencyEdges	0x168468	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__packDotProductCandidates	0x169b70	CALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Scheduler__buildDependencyGraph	0x16a568	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__assignTempRegisters	0x16c1fc	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__allocateRegisterForNode	0x16c970	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__releaseOperandsOfIssuedNode	0x16cdc4	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__issueNode	0x16d3b0	CALL	NONE_READ+TAILCALLERS	audit: untracked cond call: if (((cycleOrCheck != 0) || (cycleOrCheck = (**(code **)(*(i
+SKIP	Scheduler__enqueueReadyNode	0x16df8c	TAILCALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Scheduler__splitAddressRegisterUses	0x16e1a4	CALL+ENTRY	NONE_READ	audit: untracked cond call: for (; operandCountOrNode = (**(code **)(**(int **)(edgeTarg
+SKIP	Scheduler__onNodeReady	0x16ee90	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__updateSuccessorsAfterIssue	0x170bcc	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Scheduler__issueDeadNode	0x170da0	CALL	TAILCALLED_ONLY	audit: untracked cond call: if (((checkResult != 0) || (checkResult = (**(code **)(**(in
+SKIP	Scheduler__run	0x171e68	CALL	NONE_READ	audit: untracked multi call: #define schedulerObj (auStack_1e68_combined + 0x0) #define s
+FIX	SchedModel__resetCounters	0x172000	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	SchedModel__countIssuedNode	0x172078	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	SchedModel__uncountNode	0x17212c	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	SchedModel__countNodeResources	0x172204	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ResourceModel__vslot29	0x1723d8	ENTRY+TAILCALL	INDIRECT_ONLY	fixer applies (kind ENTRY+TAILCALL)
+SKIP	ThreadModel__vslot4	0x17281c	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__maybeRefineSources	0x172a28	CALL+TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	Compiler__resetValueNumbers	0x172f0c	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ValueKey__markRegisterLiveInBlock	0x17343c	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ValueKey__fillSourceLaneUsage	0x17386c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	ValueKey__laneFlagsAllowDest	0x173af8	CALL+ENTRY	NONE_READ	track: call-looking token outside a statement-level call
+SKIP	ValueKey__fill	0x173f1c	CALL	NONE_READ+TAILCALLERS	track: lhs type wide: vcall14Result
+FIX	ValueKey__markUsesBetweenBlocks	0x174b04	CALL	UNREFERENCED	fixer applies (kind CALL)
+SKIP	ValueKey__computeLaneFlags	0x174e0c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__initSourceLaneKinds	0x175b40	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	IROperand__copyRegisterAndSelect	0x176280	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	Compiler__internLaneExprs1to3	0x1762c0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ValueKey__setRowLiteral	0x1765a4	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ValueKey__markUnsetLanesUnknown	0x17662c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__computeLaneRangeClasses	0x1771b0	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__computeLaneCompareCodes	0x17729c	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__flagZeroSelectLanes	0x177548	OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__createLaneRecordsKind20	0x1775d8	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__canonicalizeCompareCondition	0x177748	CALL+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__createLaneRecordsForScaledOutput	0x1778e0	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__createLaneRecordsKind28	0x1779f0	CALL+OTHER	UNREFERENCED	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__classifyLaneRangeClass	0x178338	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__classifyLaneCompareClass	0x178648	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ValueKey__setLiteralOperandsForOpcode	0x17a294	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ValueKey__rewriteAsMovOfOperandWithScale	0x17e02c	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	ValueKey__rewriteAsBinaryOfOperands	0x17e3f4	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	ValueKey__rewriteAsAdd	0x17ebb0	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ValueKey__splitDestinationToTemp	0x17f5a4	CALL+TAILCALL	TAILCALLED_ONLY	track: call-looking token outside a statement-level call
+SKIP	ValueKey__splitDestinationIfEligible	0x17f78c	CALL+ENTRY+TAILCALL	TAILCALLED_ONLY	track: call-looking token outside a statement-level call
+FIX	ValueKey__createLaneRecordsByOpcode	0x180154	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+SKIP	Pass__recordFlaggedInstructions	0x181ab0	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	RebuildState__computeNodeLevels	0x181b80	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ObjectVector__freeAllElements	0x183ac8	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Block__moveProducersBefore	0x18413c	CALL+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__splitAndMerge	0x184d7c	CALL+ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__tryDp3Add	0x1859bc	CALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+SKIP	Inst__foldSelectIntoUsers	0x187ad8	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__r300Peephole_1882a4	0x1882a4	CALL+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	Inst__movAndShiftUseVector	0x18896c	CALL+ENTRY	TAILCALLED_ONLY	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+SKIP	KhanPs__vslot27_optimizeInstruction	0x188e24	CALL+ENTRY+TAILCALL	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	KhanVs__vslot29_swapIfArmsWhenNotFlattenable	0x188f24	CALL+ENTRY	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	KhanVs__vslot27_optimizeInstruction	0x1894ec	CALL+ENTRY+TAILCALL	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	SchedModel__assignConstantSelectors	0x1899ac	CALL+ENTRY	NONE_READ	audit: untracked cond call: for (; operandIndex = (**(code **)(*inst + 0x14))(inst), ope
+FIX	R300SchedModel__vslot26	0x18a1ec	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+SKIP	R300SchedModel__vslot28	0x18a440	CALL+ENTRY	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	PackNode__clearSlotRangeAndReassign	0x18b1bc	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R520SchedModel__vslot4_addInstruction	0x18f42c	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VSchedModel__vslot2_reset	0x18f824	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	R300VSchedModel__vslot28	0x18f984	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VSchedModel__vslot14	0x18fbd8	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R300VSchedModel__vslot17	0x18fd34	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R300VSchedModel__vslot4_addInstruction	0x1904b8	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	FudoChip__vslot2	0x191c6c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	FudoPs__createSchedModels	0x191e28	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	FudoPs__ctor_191efc	0x191efc	TAILCALL	UNREFERENCED	track: call-looking token outside a statement-level call
+SKIP	FudoPs__ctor_1920e0	0x1920e0	TAILCALL	NONE_READ	track: call-looking token outside a statement-level call
+FIX	FudoPs__vslot29_convertInnerIfsToPredicates	0x193a00	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	TypedValueArray__init_193a8c	0x193a8c	CALL+ENTRY	UNREFERENCED	fixer applies (kind CALL+ENTRY)
+FIX	TypedValueArray__init	0x193ae4	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	ArenaObject__freeBuffer	0x193be8	ENTRY+TAILCALL	NONE_READ	fixer applies (kind ENTRY+TAILCALL)
+SKIP	List__freeAllNodes	0x193d18	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Arena__grow	0x193d98	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	DList__insertBefore	0x193f44	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	DList__insertAfter	0x193f74	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	DList__initSentinel	0x193fa4	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	DList__unlink	0x19401c	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	DListNode__ctor_194060	0x194060	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	DListNode__init	0x1940a8	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	Vector__shellSort	0x1940f0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	Vector__removeAt	0x194208	ENTRY+TAILCALL	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY+TAILCALL)
+SKIP	HashTable__remove	0x194720	CALL+OTHER+TAILCALL	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	HashTableIterator__advance	0x194938	CALL+ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	HashTable__grow	0x194aa8	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	HashTable__insert	0x194d44	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+SKIP	HashTable__grow_194e44	0x194e44	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	HashTable__insert_1950e0	0x1950e0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	storeIndexedWord	0x195330	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+SKIP	R300MachineAssembler__vslot12_assembleNodeAndMarkChildren	0x195474	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R300MachineAssembler__vslot9_getRecordBufferWords	0x195584	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__initNopAluRecord	0x19570c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__setRsColorFields	0x195794	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__setRsTexCoordFields	0x1957d8	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__rgbSelectForSrcpSwizzle	0x19581c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__alphaSelectForSrcpComponent	0x195920	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__rgbSelectForAlphaSource	0x19598c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__rgbSelectForSourceSwizzle	0x1959fc	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__alphaSelectForAlphaSource	0x195b4c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__alphaSelectForColorComponent	0x195b5c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__setAluSourceAddresses	0x195bb0	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+SKIP	R300MachineAssembler__setAlphaOpcode	0x195cec	CALL	INDIRECT_ONLY	track: lhs type: alphaOpcode: undefined1
+FIX	R300MachineAssembler__setAlphaTempWriteEnable	0x195f70	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__closeTextureIndirectionLevel	0x195f8c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__writeHeaderRecord	0x195fd8	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__beginNextRecord	0x196070	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300MachineAssembler__assembleAsOpcodeInfo31	0x1962f0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__vslot5_beginProgram	0x1963b0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__noteFetchTextureUnit	0x19649c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__emitFetchRecord	0x19651c	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	R300MachineAssembler__resolveSourceRegister	0x19679c	CALL+TAILCALL	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	R300MachineAssembler__setAluSourceSelectsAndModifiers	0x196858	CALL	INDIRECT_ONLY	track: lhs type: modifierBits: undefined1
+SKIP	R300MachineAssembler__setRgbOpcode	0x196ad8	CALL	INDIRECT_ONLY	track: lhs type: rgbOpcode: undefined1
+FIX	R300MachineAssembler__dtor_196dbc	0x196dbc	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	R300MachineAssembler__dtor	0x196dfc	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	MachineAssembler__dtor_196e3c	0x196e3c	ENTRY+TAILCALL	INDIRECT_ONLY	fixer applies (kind ENTRY+TAILCALL)
+SKIP	R300MachineAssembler__assembleBlock	0x1971f8	CALL+ENTRY	INDIRECT_ONLY	track: call-looking token outside a statement-level call
+SKIP	R300MachineAssembler__emitTexRecord	0x197b30	CALL	INDIRECT_ONLY	track: lhs type: sourceRegister: undefined2
+FIX	R300MachineAssembler__rgbSelectForLiteralFloat	0x197de4	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300MachineAssembler__alphaSelectForLiteralFloat	0x197ecc	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R300MachineAssembler__setTempDestination	0x197fb4	CALL+ENTRY	INDIRECT_ONLY	track: lhs type: writeMask: undefined1
+SKIP	R300MachineAssembler__setOutputDestination	0x198084	CALL+ENTRY	INDIRECT_ONLY	track: lhs type: writeMask: undefined1
+SKIP	R300MachineAssembler__assembleAluInstruction	0x1981ac	CALL	INDIRECT_ONLY	frame object: the body declares its stack frame as ONE object at stock offsets; a new local would move it relative to the caller-visible stack args (glprog IdentifyBuiltIns: std::string copy of a null)
+FIX	R300VMachineAssembler__finishProgram	0x19a2f0	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__clearInstructionByte3	0x19a368	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__nextInstruction	0x19a384	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	R300VMachineAssembler__logStatistics	0x19a3bc	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	R300VMachineAssembler__copyControlFlowToOutput	0x19a484	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__clearCurrentInstruction	0x19a510	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__transitionState	0x19a568	CALL+ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind CALL+ENTRY)
+FIX	R300VMachineAssembler__vslot49_advanceInstruction	0x19a690	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	copyLaneWord	0x19a7b0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__vslot15_assembleUnlessConstantMove	0x19a80c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300VMachineAssembler__vslot43_beginLoop	0x19a8d4	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VMachineAssembler__vslot44_endLoopBody	0x19a954	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VMachineAssembler__appendControlFlowEntry	0x19a9b0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	R300VMachineAssembler__vslot45_endLoop	0x19a9dc	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VMachineAssembler__vslot46_leaveLoop	0x19aa7c	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+SKIP	R300VMachineAssembler__vslot27_assembleOrFail	0x19aaf4	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R300VMachineAssembler__vslot25_assembleOrFail	0x19ab60	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+SKIP	R300VMachineAssembler__vslot28_assembleChildOrFail	0x19abc4	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R300VMachineAssembler__init	0x19acb0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	R300VMachineAssembler__vslot6_setLoopStack	0x19adf8	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+SKIP	R300VMachineAssembler__vslot37_patchControlFlowTarget	0x19af40	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R300VMachineAssembler__assembleBlock	0x19b3c8	CALL+ENTRY	INDIRECT_ONLY	fixer applies (kind CALL+ENTRY)
+FIX	R300VMachineAssembler__vslot40_endControlFlowBlock	0x19b6a0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R300VMachineAssembler__vslot39_appendBranchEntry	0x19b748	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	MachineAssembler__dtor_19b91c	0x19b91c	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	MachineAssembler__dtor_19b9ac	0x19b9ac	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R300VMachineAssembler__deleting_dtor	0x19ba3c	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	R300VMachineAssembler__encodeDestinationWord	0x19baf4	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	R300VMachineAssembler__encodeSourceOperand	0x19c130	CALL	NONE_READ+TAILCALLERS	track: lhs type wide: swizzlePair
+SKIP	R300VMachineAssembler__encodeDualMathOperands	0x19ca78	CALL	NONE_READ+TAILCALLERS	track: lhs type wide: srcOffsetPair
+FIX	R300VMachineAssembler__vslot14_assembleInstruction	0x19d1f4	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R520VMachineAssembler__vslot12_visitNode	0x19d478	TAILCALL	INDIRECT_ONLY	fixer applies (kind TAILCALL)
+SKIP	R520VMachineAssembler__vslot37_closeConditional	0x19d590	CALL+OTHER+TAILCALL	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R520VMachineAssembler__deleting_dtor	0x19dcb0	CALL+TAILCALL	INDIRECT_ONLY	fixer applies (kind CALL+TAILCALL)
+FIX	R520VMachineAssembler__init	0x19dd7c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	MachineAssembler__dtor_19deb0	0x19deb0	TAILCALL	UNREFERENCED	fixer applies (kind TAILCALL)
+FIX	MachineAssembler__dtor_19df54	0x19df54	TAILCALL	INDIRECT_ONLY	fixer applies (kind TAILCALL)
+SKIP	R520VMachineAssembler__vslot25_assembleConditionalBlock	0x19e318	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520VMachineAssembler__vslot6_setLoopStack	0x19e660	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	Compiler__selectLimitsForShaderKind	0x19ee74	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	FudoPs__vslot96_installHardwareTables	0x19ef2c	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R520MachineAssembler__vslot5_beginProgram	0x19ef50	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R520MachineAssembler__setRsColorFields	0x19f094	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__setRsTexCoordFields	0x19f0cc	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__initNopAluRecord	0x19f138	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot59_selectForSrcpSwizzle	0x19f1fc	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot60_selectForSrcpComponent	0x19f22c	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot61_selectForAlphaSource	0x19f244	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot62_selectForSourceSwizzle	0x19f298	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot64_selectForColorComponent	0x19f2c4	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot63_selectForAlphaComponent	0x19f2ec	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__setAluSourceAddresses	0x19f310	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+SKIP	R520MachineAssembler__setAlphaOpcode	0x19f43c	CALL	INDIRECT_ONLY	track: lhs type: alphaOpcode: undefined1
+FIX	R520MachineAssembler__vslot77_setRecordByteB	0x19f778	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__writeHeaderRecord	0x19f7a4	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot9_getRecordWordsUsed	0x19f860	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot80_setRecordByte9	0x19f970	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+SKIP	R520MachineAssembler__vslot67_selectForConstantLanes	0x19fa58	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520MachineAssembler__beginNextRecord	0x19fb84	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R520MachineAssembler__vslot79_setTexCompareFlags	0x19fdf0	ENTRY	INDIRECT_ONLY	fixer applies (kind ENTRY)
+FIX	R520MachineAssembler__vslot31_assembleChildrenAndMark	0x19ff2c	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R520MachineAssembler__vslot24_assembleWithTarget	0x19ffdc	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R520MachineAssembler__setRgbOpcode	0x1a00b4	CALL	INDIRECT_ONLY	track: lhs type: rgbOpcode: undefined1
+FIX	R520MachineAssembler__vslot54_selectBitsForAlphaLiteral	0x1a08f0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R520MachineAssembler__vslot66_selectBitsForLiteralLanes	0x1a09d0	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520MachineAssembler__vslot71_setAluSourceSelectsAndModifiers	0x1a0b3c	CALL	INDIRECT_ONLY	track: lhs type: modifierBits: undefined1
+FIX	R520MachineAssembler__vslot29_patchBranchTarget	0x1a1160	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R520MachineAssembler__vslot26_assembleThenAppendRecord	0x1a11f0	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	R520MachineAssembler__vslot30_assembleThenTerminate	0x1a14d0	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+SKIP	R520MachineAssembler__vslot72_setTempDestination	0x1a184c	CALL+ENTRY	INDIRECT_ONLY	track: lhs type: writeMask: undefined1
+SKIP	R520MachineAssembler__vslot74_setPredicateSetDestination	0x1a191c	CALL	INDIRECT_ONLY	track: lhs type: invertBit: byte
+SKIP	R520MachineAssembler__vslot73_setOutputDestination	0x1a1b64	CALL+ENTRY+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520MachineAssembler__vslot23_emitTexRecord	0x1a1d24	CALL	INDIRECT_ONLY	track: lhs type: sourceRegister16: undefined2
+FIX	R520MachineAssembler__emitCompareToPredicate	0x1a25a8	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	R520MachineAssembler__vslot39_appendLoopStartRecord	0x1a2878	CALL+OTHER	INDIRECT_ONLY	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520MachineAssembler__appendBranchEndRecord	0x1a2994	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	R520MachineAssembler__emitConditionalBranch	0x1a2b10	CALL	TAILCALLED_ONLY	track: call-looking token outside a statement-level call
+FIX	R520MachineAssembler__vslot32_assembleBranchEnd	0x1a2d10	CALL	INDIRECT_ONLY	fixer applies (kind CALL)
+FIX	R520MachineAssembler__appendLoopRecord	0x1a2db0	CALL	TAILCALLED_ONLY	fixer applies (kind CALL)
+FIX	_savef28	0x1a3264	ENTRY	READ	fixer applies (kind ENTRY)
+FIX	_restf14	0x1a327c	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)

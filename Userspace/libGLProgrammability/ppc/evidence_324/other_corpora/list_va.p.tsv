@@ -1,0 +1,32 @@
+disposition	name	addr	stock_r3	caller_class	reason
+FIX	_cxa_atexit_check_2	0x10c0	ENTRY	UNREFERENCED	fixer applies (kind ENTRY)
+FIX	_cxa_atexit_check_1	0x10e8	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	_cxa_atexit_wrapper	0x1a24	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	_our_atexit	0x1bbc	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ava_delete_image	0x2930	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	ava_release_image	0x29c0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ava_acquire_image	0x3cd0	CALL	NONE_READ	fixer applies (kind CALL)
+SKIP	ava_render_slot	0x4740	CALL+ENTRY	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+FIX	ava_display_refresh	0x4b40	TAILCALL	INDIRECT_ONLY	fixer applies (kind TAILCALL)
+FIX	ava_init_context_state	0x58b0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ava_build_block_grid	0x5d70	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	ava_build_stage_programs	0x6d90	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+SKIP	ava_emit_picture_setup_packet	0x7850	CALL+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+FIX	ava_pad_command_lists	0x7de0	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+SKIP	ava_end_picture	0x7f80	CALL+ENTRY+OTHER+TAILCALL	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ava_emit_macroblock	0x8510	ENTRY+OTHER	NONE_READ+TAILCALLERS	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ava_emit_mb_motion_vectors	0x8820	ENTRY+OTHER	NONE_READ	OTHER exits: the stock returns a value the function loaded/computed on some exit (r3 is neither the entry argument nor a call result there); needs per-exit modelling
+SKIP	ava_render_hue_saturation_pass	0x9c80	TAILCALL	NONE_READ+TAILCALLERS	track: call-looking token outside a statement-level call
+FIX	ava_render_brightness_contrast_pass	0xa110	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ava_render_convert_frame	0xa4e0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ava_render_convert_frame_yuv2	0xaa00	CALL	NONE_READ+TAILCALLERS	fixer applies (kind CALL)
+FIX	ava_render_scale_pass	0xae80	TAILCALL	NONE_READ	fixer applies (kind TAILCALL)
+FIX	ava_render_pass_47	0xbbc0	CALL	UNREFERENCED	fixer applies (kind CALL)
+FIX	ava_dcache_flush_range	0xbf20	ENTRY	NONE_READ+TAILCALLERS	fixer applies (kind ENTRY)
+FIX	ava_dcache_flush_range_sync	0xbf70	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	ava_emit_deint_enable_packet	0xbfc0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ava_render_deinterlace_pass	0xc4b0	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	ava_deinterlace_frame	0xcaa0	CALL+ENTRY	NONE_READ	fixer applies (kind CALL+ENTRY)
+FIX	ava_render_subpicture_pass	0xcb00	CALL	NONE_READ	fixer applies (kind CALL)
+FIX	_savef28	0xcfa8	ENTRY	NONE_READ	fixer applies (kind ENTRY)
+FIX	_restf24	0xcfe8	ENTRY	TAILCALLED_ONLY	fixer applies (kind ENTRY)

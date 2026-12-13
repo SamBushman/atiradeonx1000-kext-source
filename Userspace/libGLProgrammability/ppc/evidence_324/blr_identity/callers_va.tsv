@@ -1,0 +1,4 @@
+INDIRECT_ONLY	ava_noop_49f0	0x49f0	calls=0 reads=0 tail_branches=0 data_refs=1
+INDIRECT_ONLY	ava_noop_4a00	0x4a00	calls=0 reads=0 tail_branches=0 data_refs=1
+UNREFERENCED	ava_noop_5d60	0x5d60	calls=0 reads=0 tail_branches=0 data_refs=0
+NONE_READ	ava_noop_9690	0x9690	calls=1 reads=0 tail_branches=0 data_refs=0
