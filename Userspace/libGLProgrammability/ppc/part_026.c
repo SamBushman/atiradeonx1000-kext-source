@@ -1222,7 +1222,7 @@ int __Unwind_DeleteException(exception_object)
 {
                     
                     
-  return (int)(*exception_object->exception_cleanup)(1,exception_object);
+  return ((int (*)())exception_object->exception_cleanup)(1,exception_object);       /* the field is typed void (*)(): the stock tail-calls it and returns its r3 */
 }
 
 /* __Unwind_GetGR @ 0x97c1becc (16 bytes) */
