@@ -1837,7 +1837,7 @@ int _glePolyClipCode(glContext, vertexList, vertexCount)
 }
 
 /* _gleSetClipInterpFunc @ 0x51648 (100 bytes) */
-void _gleSetClipInterpFunc(glContext, forwardedArg2, forwardedArg3, forwardedArg4, forwardedArg5, forwardedArg6, forwardedArg7, forwardedArg8)
+int _gleSetClipInterpFunc(glContext, forwardedArg2, forwardedArg3, forwardedArg4, forwardedArg5, forwardedArg6, forwardedArg7, forwardedArg8)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
@@ -1847,12 +1847,14 @@ void _gleSetClipInterpFunc(glContext, forwardedArg2, forwardedArg3, forwardedArg
   undefined4 forwardedArg7;
   undefined4 forwardedArg8;
 {
+  int rr_;
   code *interpolateFunc;
   
   interpolateFunc = (code *)((int (*)())_gleBuildInterpolateFunc)(glContext,1,forwardedArg3,forwardedArg4,forwardedArg5,forwardedArg6,forwardedArg7,forwardedArg8);
   *(code **)(glContext + 0x49cc) = interpolateFunc;
-  (*interpolateFunc)(glContext,forwardedArg2,forwardedArg3,forwardedArg4,forwardedArg5);
-  return;
+  /* stock bctrl on the generated interpolation function, then blr: its r3 is returned (readers: _gleClipLines through the ctx+0x49cc slot) */
+  rr_ = (int)((int (*)())interpolateFunc)(glContext,forwardedArg2,forwardedArg3,forwardedArg4,forwardedArg5);
+  return rr_;
 }
 
 /* _gleBuildInterpolateFunc @ 0x516ac (1776 bytes) */

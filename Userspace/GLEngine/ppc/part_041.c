@@ -510,31 +510,33 @@ int _gleRTCAddAChunk_c5ddc(srcCursor, dstCursor)
 }
 
 /* _gleSetProjectionFuncW1 @ 0xc5e0c (104 bytes) */
-void _gleSetProjectionFuncW1(glContext, forwardedArg2, forwardedArg3)
+int _gleSetProjectionFuncW1(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
 {
+  int rr_;
   code *projectionFunc;
   
   projectionFunc = (code *)(*_gleBuildProjectionTransformFunc)(glContext,1,forwardedArg3);
   *(code **)(glContext + 0x5060) = projectionFunc;
-  (*projectionFunc)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  rr_ = (int)((int (*)())projectionFunc)(glContext,forwardedArg2,forwardedArg3);
+  return rr_;
 }
 
 /* _gleSetProjectionFuncZ0W1 @ 0xc5e74 (104 bytes) */
-void _gleSetProjectionFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
+int _gleSetProjectionFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
   int glContext;
   undefined4 forwardedArg2;
   undefined4 forwardedArg3;
 {
+  int rr_;
   code *projectionFunc;
   
   projectionFunc = (code *)(*_gleBuildProjectionTransformFunc)(glContext,3,forwardedArg3);
   *(code **)(glContext + 0x5060) = projectionFunc;
-  (*projectionFunc)(glContext,forwardedArg2,forwardedArg3);
-  return;
+  rr_ = (int)((int (*)())projectionFunc)(glContext,forwardedArg2,forwardedArg3);
+  return rr_;
 }
 
 /* _gleTransformProjectionBlend @ 0xc5edc (1264 bytes) */
