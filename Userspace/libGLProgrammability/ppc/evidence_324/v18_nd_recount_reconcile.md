@@ -79,3 +79,14 @@ F13 ctx 11 differing names: `_BlockAddSuccessor` `_glpDisassemble1Op` `_PPEmulat
 Classification: watchdog (status 14) trials; in every ND trial the completed stock run and the rebuilt run agree in status, r3 and digest, so nothing real is hidden; the 5 s alarm removes all of them. One open detail: the single `_PPParserScopeCreate` trial where both stock runs completed but returned heap pointers 0x40 apart (r3 023002f0 vs 02300330, equal digest) is a stock self-disagreement of a heap-pointer r3 that did not recur under the 5 s alarm; the rebuilt image returns the first value, and the same pointer-layout caveat as `_BlockAddSuccessor` applies (criterion-1 status of that row is unaffected: it is a DIFF/ND-only row).
 
 `_PPParserCreate` (F13 ctx DIFF, new vs F12): trial 8 "st 0/14", r3 02801600, equal digest; default-alarm reruns alternate between DIFF/ND on that trial, **the stock-copy control reproduces the same DIFF on trial 8**, and the 5 s alarm gives 0 differ in 2 rebuilt runs and in the stock-copy control: watchdog artefact (note: the plain-ledger row was a known "baseline reads uninitialised stack" fix).
+
+## Baseline (54110ae8) F13 recount and v18-vs-baseline name sets (both fnfuzz_F13, same ledgers retargeted per image)
+
+| ledger | baseline | v18 | baseline-only names (rows #324 v18 fixed: now agree with stock) | v18-only names |
+|---|---|---|---|---|
+| plain | 473f/5676t, 4 differ, 1 ndtrial | 2 differ, 0 | `_clearFuncInfoList` `_PPCRuntimeCompilerBuildTransferSwizzle` `Std::string swap` (`__ZNSs4swapERSs`) | `_pow_10` (watchdog artefact, see above) |
+| rz | 556f/6672t, 16 differ, 0 | 7 differ, 0 | `_clearFuncInfoList` `_PPCRuntimeCompilerBuildTransferSwizzle` `_PPCRuntimeCompilerSwizzleRegisterAV` `_PPEmulatorVariableMaskFromSwizzle` `ParseSymbol::TrimNameToBase` `BindingTable::AddSingleUniformReference` `ParseOperand::PopDirectIndex` `TAllocation::checkAllocList` `swap` (9 rows) | none |
+| ctx | 320f/3840t, 10 differ, 0 | 11 differ, 4 ndtrials (classified above) | none | `_PPParserCreate` (watchdog artefact: stock-copy control reproduces it, 5 s alarm 0 differ) |
+| imp | 337f/4056t, 8 differ, 0 | 8 differ, 0 | none | none |
+
+Baseline plain NDSUM row: `__ZNSs6assignEmc` trial 0 (n = 0x4000000): stock run1 st=14, run2 st=0 r3=5007dbb8, rebuilt st=0 r3=5007dbb8, digests equal in all three: the 0.3 s alarm on the 64 MiB fill; classified as a watchdog artefact (long-alarm rerun, section above: 0 differ/0 ndtrials at 0.3 s and 5 s). Nothing is hidden. All other baseline rows remain differing in v18 (r3-only rows with no stock reader, OTHER-exit rows); the ctx/imp sets are unchanged by v18 apart from the artefact. Net effect of v18 on the forced-r3 ledgers: 3 plain + 9 rz rows removed, no row added except harness artefacts.
