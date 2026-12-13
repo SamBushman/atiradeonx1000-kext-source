@@ -1,0 +1,37 @@
+DT TGenericLinker__getActiveUniform         trial 5 mode 0: stock st=10 r3=00000000 dg=098bf40c | rebuilt st=0 r3=00000000 dg=098bf40c | args 50014f44 6 3ffff 5000ab8c 5001a838
+DT TGenericLinker__getActiveUniform         trial 19 mode 0: stock st=10 r3=00000000 dg=56e5b80f | rebuilt st=0 r3=00000000 dg=56e5b80f | args 5001ab24 0 7 5001e004 5001ee44
+DT TGenericLinker__getActiveUniform         trial 25 mode 0: stock st=0 r3=00000000 dg=1e8a7588 | rebuilt st=14 r3=00000000 dg=1e8a7588 | args 50005c14 bdaa8e3f 10 50011f14 50007864
+DT TGenericLinker__getActiveUniform         trial 34 mode 0: stock st=0 r3=00000000 dg=81181158 | rebuilt st=14 r3=00000000 dg=81181158 | args 50009790 c d 500080f0 5000164c
+DT TGenericLinker__getActiveUniform         trial 35 mode 0: stock st=0 r3=00000000 dg=f77f71ed | rebuilt st=14 r3=00000000 dg=f77f71ed | args 50001430 374d5bf6 0 500140d0 5001cae8
+DT TGenericLinker__getActiveUniform         trial 41 mode 0: stock st=0 r3=00000000 dg=85a9da74 | rebuilt st=14 r3=00000000 dg=85a9da74 | args 5000c8cc 7 3b1e94fb 5001e8e8 5000e670
+DT TGenericLinker__getActiveUniform         trial 56 mode 0: stock st=11 r3=00000000 dg=de15c96e | rebuilt st=0 r3=00000000 dg=de15c96e | args 5001d86c 0 6 500141a4 500109e0
+DT TGenericLinker__getActiveUniform         trial 58 mode 0: stock st=10 r3=00000000 dg=8be6abab | rebuilt st=0 r3=00000000 dg=8be6abab | args 5000eda0 fffffff2 e95a2781 50017608 500111dc
+DT TGenericLinker__getActiveUniform         trial 76 mode 0: stock st=0 r3=00000000 dg=d452f66c | rebuilt st=14 r3=00000000 dg=d452f66c | args 5001aee0 e 0 500114c4 5000cbf8
+DT TGenericLinker__getActiveUniform         trial 83 mode 0: stock st=0 r3=00000000 dg=0ccfa3c4 | rebuilt st=14 r3=00000000 dg=0ccfa3c4 | args 5000c7f8 b1979ddc 2 5000bddc 5001a6ac
+DT TGenericLinker__getActiveUniform         trial 90 mode 0: stock st=0 r3=00000000 dg=fdc5153c | rebuilt st=14 r3=00000000 dg=fdc5153c | args 5000705c 0 4000 5000f954 5000c510
+DT TGenericLinker__getActiveUniform         trial 112 mode 0: stock st=11 r3=00000000 dg=e2ed506d | rebuilt st=0 r3=00000000 dg=e2ed506d | args 5000ae24 c cbf3dcc9 5000287c 50015ec4
+DT TGenericLinker__getActiveUniform         trial 115 mode 0: stock st=0 r3=00000000 dg=58d1ac41 | rebuilt st=14 r3=00000000 dg=58d1ac41 | args 5001d468 0 f0401291 500139ec 5000e680
+DT TGenericLinker__getActiveUniform         trial 122 mode 0: stock st=10 r3=00000000 dg=0387d400 | rebuilt st=0 r3=00000000 dg=0387d400 | args 500100bc fffffffa fffffffa 50012c30 50004c68
+DT TGenericLinker__getActiveUniform         trial 135 mode 0: stock st=10 r3=00000000 dg=e46d5af7 | rebuilt st=0 r3=00000000 dg=e46d5af7 | args 50012b64 0 0 5001d6b8 50006a80
+DT TGenericLinker__getActiveUniform         trial 136 mode 0: stock st=0 r3=00000000 dg=f1a18757 | rebuilt st=11 r3=00000000 dg=f1a18757 | args 50018954 0 f 500011b0 5000770c
+DT TGenericLinker__getActiveUniform         trial 143 mode 0: stock st=0 r3=00000000 dg=e7cfe979 | rebuilt st=14 r3=00000000 dg=e7cfe979 | args 500112e8 af52ca5b 2 50018050 5001aa80
+DT TGenericLinker__getActiveUniform         trial 146 mode 0: stock st=10 r3=00000000 dg=1b23bbb3 | rebuilt st=0 r3=00000000 dg=1b23bbb3 | args 5000fddc 0 136e7a67 50012a44 50005548
+DT TGenericLinker__getActiveUniform         trial 157 mode 0: stock st=11 r3=00000000 dg=9996c460 | rebuilt st=0 r3=00000000 dg=9996c460 | args 5001e5ec 0 2000 50007770 50012984
+DT TGenericLinker__getActiveUniform         trial 196 mode 0: stock st=0 r3=00000000 dg=8bf3e751 | rebuilt st=14 r3=00000000 dg=8bf3e751 | args 500147a8 0 0 50009a9c 50001124
+DT TGenericLinker__getActiveUniform         trial 201 mode 0: stock st=10 r3=00000000 dg=a1911cfd | rebuilt st=0 r3=00000000 dg=a1911cfd | args 50004880 7e1 0 5000eafc 5000ba74
+DT TGenericLinker__getActiveUniform         trial 205 mode 0: stock st=10 r3=00000000 dg=090a0443 | rebuilt st=0 r3=00000000 dg=090a0443 | args 50013624 4000 b46 5000a548 5001a194
+DT TGenericLinker__getActiveUniform         trial 213 mode 0: stock st=0 r3=00000000 dg=e6708361 | rebuilt st=14 r3=00000000 dg=e6708361 | args 50008f20 d6d699bf 40 50010160 5001784c
+DT TGenericLinker__getActiveUniform         trial 217 mode 0: stock st=10 r3=00000000 dg=618069ce | rebuilt st=0 r3=00000000 dg=618069ce | args 5000bf64 821ea7ab 776 5001acf4 50001634
+DT TGenericLinker__getActiveUniform         trial 218 mode 0: stock st=0 r3=00000000 dg=88c6ac9c | rebuilt st=14 r3=00000000 dg=88c6ac9c | args 50010ed0 b 0 5000b594 5000ddf0
+DT TGenericLinker__getActiveUniform         trial 231 mode 0: stock st=11 r3=00000000 dg=82c60898 | rebuilt st=0 r3=00000000 dg=82c60898 | args 5001b360 85dd5cea 0 50001108 50003044
+DT TGenericLinker__getActiveUniform         trial 240 mode 0: stock st=11 r3=00000000 dg=ce659137 | rebuilt st=0 r3=00000000 dg=ce659137 | args 50015488 fffffff5 d 5000dc88 5000f4dc
+DT TGenericLinker__getActiveUniform         trial 242 mode 0: stock st=0 r3=00000000 dg=4dfd6d06 | rebuilt st=14 r3=00000000 dg=4dfd6d06 | args 50012090 800000 0 500015fc 50015da8
+DT TGenericLinker__getActiveUniform         trial 243 mode 0: stock st=10 r3=00000000 dg=71ece7a4 | rebuilt st=0 r3=00000000 dg=71ece7a4 | args 50016b94 0 ffffffff 50019358 5001bbd4
+DT TGenericLinker__getActiveUniform         trial 273 mode 0: stock st=0 r3=00000001 dg=c953cc04 | rebuilt st=0 r3=00000000 dg=d5cf39ff | args 5000ba94 0 0 50014f4c 50006930
+DT TGenericLinker__getActiveUniform         trial 274 mode 0: stock st=0 r3=00000000 dg=21eb82b9 | rebuilt st=11 r3=00000000 dg=21eb82b9 | args 50007a50 0 ffffffff 50019ccc 500134c0
+DT TGenericLinker__getActiveUniform         trial 294 mode 0: stock st=10 r3=00000000 dg=6eac2922 | rebuilt st=0 r3=00000000 dg=6eac2922 | args 5001947c 7fff 592 50007518 50001274
+DT TGenericLinker__getActiveUniform         trial 296 mode 0: stock st=11 r3=00000000 dg=ea858184 | rebuilt st=0 r3=00000000 dg=ea858184 | args 50006358 fffffffb 0 500147d0 500101d0
+DIFF TGenericLinker__getActiveUniform         97bb8450 (pnnpppp->v, 300 trials: 33 differ, 267 agree) trial 5 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=098bf40c | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=098bf40c | args 50014f44 6 3ffff 5000ab8c 5001a838 | dargs 3fe0000000000000 3ffc800000000000 bff0000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 267 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

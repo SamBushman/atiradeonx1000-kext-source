@@ -1,0 +1,10 @@
+UNINF _ShGetUniformTypeInfo                    97ba216c (pnppp->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetActiveAttrib                       97ba21e0 (pnnpppp->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetAttribLocation                     97ba2264 (pp->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetUniformLocation                    97ba22d4 (pp->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetPPStreamManager                    97ba2344 (pi->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetLinkerStats                        97ba23a0 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetCompilerStats                      97ba23f4 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetLinkerPPStream                     97ba2454 (p->v) every one of 300 trials ended in a signal in both images
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 0 differ, 8 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
