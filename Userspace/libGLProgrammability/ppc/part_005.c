@@ -3336,7 +3336,7 @@ int SetGlobalPoolAllocatorPtr(poolAllocator)
   unsigned char * poolAllocator;
 {
   *_gPollAllocThreadData = poolAllocator;
-  return (int)poolAllocator;
+  return;
 }
 
 /* GetCompilerPoolAllocator @ 0x97b9ff94 (32 bytes) */
@@ -3577,7 +3577,7 @@ int TPoolAllocator__pop(this)
     }
     *(int *)(this + 0x24) = *(int *)(this + 0x24) + -8;
   }
-  return (int)this;
+  return;
 }
 
 /* TPoolAllocator__popAll @ 0x97ba0248 (76 bytes) */

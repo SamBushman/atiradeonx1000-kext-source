@@ -13,7 +13,7 @@ int TIntermBinary__setLeft(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x34) = intermTyped;
-  return (int)this;
+  return;
 }
 
 /* TIntermBinary__setRight @ 0x97c323ac (8 bytes) */
@@ -22,7 +22,7 @@ int TIntermBinary__setRight(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x38) = intermTyped;
-  return (int)this;
+  return;
 }
 
 /* TIntermBinary__getLeft @ 0x97c323b4 (8 bytes) */
@@ -52,7 +52,7 @@ int TIntermUnary__setOperand(this, intermTyped)
   unsigned char * intermTyped;
 {
   *(unsigned char **)(this + 0x34) = intermTyped;
-  return (int)this;
+  return;
 }
 
 /* TIntermUnary__getOperand @ 0x97c323d0 (8 bytes) */
@@ -139,7 +139,7 @@ int TIntermAggregate__setOperator(this, op)
   undefined4 op;
 {
   *(undefined4 *)(this + 0x30) = op;
-  return (int)this;
+  return;
 }
 
 /* TIntermAggregate__getSequence @ 0x97c32544 (8 bytes) */
@@ -169,7 +169,7 @@ int TIntermAggregate__setUserDefined(this)
   unsigned char * this;
 {
   *(undefined4 *)(this + 0x5c) = 1;
-  return (int)this;
+  return;
 }
 
 /* TIntermAggregate__isUserDefined @ 0x97c32568 (8 bytes) */

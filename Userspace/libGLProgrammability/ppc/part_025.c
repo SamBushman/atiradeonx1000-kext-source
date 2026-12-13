@@ -1389,11 +1389,10 @@ int __ZSt18uncaught_exceptionv()
 }
 
 /* __Z21get_globals_init_oncev @ 0x97c1a0a8 (32 bytes) */
-int __Z21get_globals_init_oncev(arg0)
-  int arg0;
+int __Z21get_globals_init_oncev()
 {
   _use_thread_key = 1;
-  return arg0;
+  return;
 }
 
 /* ___cxa_get_globals_fast @ 0x97c1a0c8 (52 bytes) */
@@ -1485,10 +1484,9 @@ int _savef28()
 }
 
 /* _restf20 @ 0x97c1a28c (60 bytes) */
-int _restf20(arg0)
-  int arg0;
+int _restf20()
 {
-  return arg0;
+  return;
 }
 
 /* _size_of_encoded_value_97c1a2c8 @ 0x97c1a2c8 (120 bytes) */

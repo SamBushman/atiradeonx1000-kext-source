@@ -12,9 +12,9 @@ int yy_delete_buffer(yy_buffer_state)
       ((int (*)())yy_flex_free)(*(void **)(yy_buffer_state + 4));
     }
     ((int (*)())yy_flex_free)(yy_buffer_state);
-    return (int)yy_buffer_state;
+    return;
   }
-  return (int)yy_buffer_state;
+  return;
 }
 
 /* yy_init_buffer @ 0x97badb5c (68 bytes) */
@@ -417,7 +417,8 @@ int _CPPWarningToInfoLog(str)
   }
   __ZN13TInfoSinkBase6appendEPKc(this,": ");
   __ZN13TInfoSinkBase6appendEPKc(this,str);
-  return (int)__ZN13TInfoSinkBase6appendEPKc(this,"\n");
+  __ZN13TInfoSinkBase6appendEPKc(this,"\n");
+  return;
 }
 
 /* _CPPShInfoLogMsg @ 0x97bae468 (100 bytes) */
@@ -464,7 +465,7 @@ int _SetLineNumber(lineNumber)
   uint lineNumber;
 {
   _yylineno = _yylineno & 0xffff0000 | lineNumber;
-  return (int)lineNumber;
+  return;
 }
 
 /* _SetStringNumber @ 0x97bae560 (44 bytes) */
@@ -488,25 +489,23 @@ int _GetLineNumber()
 }
 
 /* _IncLineNumber @ 0x97bae5cc (52 bytes) */
-int _IncLineNumber(arg0)
-  int arg0;
+int _IncLineNumber()
 {
   if (0xffff < (_yylineno & 0xffff)) {
-    return arg0;
+    return;
   }
   _yylineno = _yylineno + 1;
-  return arg0;
+  return;
 }
 
 /* _DecLineNumber @ 0x97bae600 (52 bytes) */
-int _DecLineNumber(arg0)
-  int arg0;
+int _DecLineNumber()
 {
   if ((_yylineno & 0xffff) == 0) {
-    return arg0;
+    return;
   }
   _yylineno = _yylineno - 1;
-  return arg0;
+  return;
 }
 
 /* _HandlePragma @ 0x97bae634 (576 bytes) */
@@ -1179,11 +1178,10 @@ code_r0x97baf34c:
 #undef msgDestroyAllocErr
 
 /* setInitialState @ 0x97baf364 (32 bytes) */
-int setInitialState(arg0)
-  int arg0;
+int setInitialState()
 {
   _yy_start = 1;
-  return arg0;
+  return;
 }
 
 /* scpy @ 0x97baf384 (52 bytes) */
@@ -2123,9 +2121,9 @@ int Binding__RemoveNameBackToChar(this, stopChar)
       *(int *)(this + 0xc) = *(int *)(this + 0xc) + (int)*chPtr;
       newLen = newLen + -1;
     } while (newLen != 0);
-    return (int)this;
+    return;
   }
-  return (int)this;
+  return;
 }
 
 /* Binding__GetHash @ 0x97bb042c (20 bytes) */
@@ -2149,7 +2147,7 @@ int Binding__SetClientRequest(this, isClientRequest)
   undefined4 isClientRequest;
 {
   *(undefined4 *)(this + 0x2c) = isClientRequest;
-  return (int)this;
+  return;
 }
 
 /* Binding__IsBuiltIn @ 0x97bb0450 (8 bytes) */
@@ -2165,6 +2163,6 @@ int Binding__SetBuiltIn(this, isBuiltIn)
   undefined4 isBuiltIn;
 {
   *(undefined4 *)(this + 0x30) = isBuiltIn;
-  return (int)this;
+  return;
 }
 

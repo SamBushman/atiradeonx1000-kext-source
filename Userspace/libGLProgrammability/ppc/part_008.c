@@ -13,7 +13,7 @@ int Binding__SetLocation(this, location)
   int location;
 {
   *(int *)(this + 0x14) = location;
-  return (int)this;
+  return;
 }
 
 /* Binding__GetActiveIndex @ 0x97bb0470 (8 bytes) */
@@ -29,7 +29,7 @@ int Binding__SetActiveIndex(this, activeIndex)
   int activeIndex;
 {
   *(int *)(this + 0x20) = activeIndex;
-  return (int)this;
+  return;
 }
 
 /* Binding__SetOpenGLType @ 0x97bb0480 (8 bytes) */
@@ -38,7 +38,7 @@ int Binding__SetOpenGLType(this, glType)
   int glType;
 {
   *(ushort *)(this + 0x24) = glType;
-  return (int)this;
+  return;
 }
 
 /* Binding__GetOpenGLType @ 0x97bb0488 (8 bytes) */
@@ -74,7 +74,7 @@ int Binding__SetDecSize(this, decSize)
   ulong decSize;
 {
   *(ulong *)(this + 0x18) = decSize;
-  return (int)this;
+  return;
 }
 
 /* Binding__SetActualSize @ 0x97bb04a8 (8 bytes) */
@@ -83,7 +83,7 @@ int Binding__SetActualSize(this, actualSize)
   ulong actualSize;
 {
   *(ulong *)(this + 0x1c) = actualSize;
-  return (int)this;
+  return;
 }
 
 /* Binding__GetDecSize @ 0x97bb04b0 (8 bytes) */
@@ -129,7 +129,7 @@ int Binding__SetNextBindingInHash(this, binding)
   unsigned char * binding;
 {
   *(unsigned char **)(this + 4) = binding;
-  return (int)this;
+  return;
 }
 
 /* Binding__GetString @ 0x97bb04e0 (256 bytes) */
@@ -1566,12 +1566,12 @@ int DeleteLinker(shHandleBase)
   unsigned char * shHandleBase;
 {
   if (shHandleBase == (unsigned char *)0x0) {
-    return (int)shHandleBase;
+    return;
   }
                     
                     
   (**(code **)(*(int *)shHandleBase + 4))(shHandleBase);
-  return (int)shHandleBase;
+  return;
 }
 
 /* UpdateOperations @ 0x97bb1ed0 (504 bytes) */

@@ -813,10 +813,10 @@ int _unlinkScope__body(scope)
   }
   if ((undefined4 *)scope[1] != (undefined4 *)0x0) {
     *(undefined4 *)scope[1] = *scope;
-    return (int)scope;
+    return;
   }
   _ScopeList = *scope;
-  return (int)scope;
+  return;
 }
 
 /* _NewScopeInPool @ 0x97b89f4c (152 bytes) */
@@ -872,7 +872,7 @@ int _PushScope(scope)
   }
   scope[2] = (int)_CurrentScope;
   _CurrentScope = scope;
-  return (int)scope;
+  return;
 }
 
 /* _PopScope @ 0x97b8a078 (48 bytes) */
@@ -1276,11 +1276,11 @@ int _RewindTokenStream(ts)
   
   head = *(int *)(ts + 8);
   if (head == 0) {
-    return (int)ts;
+    return;
   }
   *(int *)(ts + 0xc) = head;
   *(undefined4 *)(head + 4) = 0;
-  return (int)ts;
+  return;
 }
 
 /* _ReadToken @ 0x97b8a794 (888 bytes) */

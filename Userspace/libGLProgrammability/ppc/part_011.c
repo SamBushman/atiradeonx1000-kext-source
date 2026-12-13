@@ -634,10 +634,10 @@ int ParseSymbolTable__FinishArrayAddition(this)
   arrayTrackingMode = *(int *)(this + 0x50);
   if (((arrayTrackingMode == 0) || (*(int *)(this + 0x40) != 0)) || (*(int *)(this + 0x44) == 0)) {
     if (arrayTrackingMode != 0) {
-      return (int)this;
+      return;
     }
     if (*(int *)(this + 0x44) == 0) {
-      return (int)this;
+      return;
     }
   }
   chunkKind = **(byte **)(this + 0x48);
@@ -661,10 +661,10 @@ checkArrayTrackingMode:
   if (arrayTrackingMode == 0) {
     *(undefined4 *)(this + 0x44) = 0;
     *(undefined4 *)(this + 0x40) = 0;
-    return (int)this;
+    return;
   }
   *(undefined4 *)(this + 0x44) = *(undefined4 *)(this + 0x40);
-  return (int)this;
+  return;
 }
 
 /* ParseSymbolTable__AddTempFromOutput @ 0x97bbcbc4 (324 bytes) */
@@ -5404,7 +5404,7 @@ int ConstantAllocationList__updateConstant(this, constantId, newValues, expected
     } while (loopIndex < entryCount);
   }
   if (entryCount <= loopIndex) {
-    return (int)this;
+    return;
   }
   entries = *(int *)this;
   loopIndex2 = 0;
@@ -5416,9 +5416,9 @@ int ConstantAllocationList__updateConstant(this, constantId, newValues, expected
       if (3 < loopIndex2) break;
       entries = *(int *)this;
     }
-    return (int)this;
+    return;
   }
-  return (int)this;
+  return;
 }
 
 /* ConstantAllocationList__getConstantUsage @ 0x97bc3938 (132 bytes) */
