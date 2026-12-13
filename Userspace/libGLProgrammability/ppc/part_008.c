@@ -1232,7 +1232,13 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
               *(char **)(probe + 8) = nameBuf;
               *(int *)(probe + 0xc) = hash;
               *(int *)(probe + 0x10) = nameLen + 7;
-              found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
+              /* an empty bucket cannot hold the name: skip the lookup call (BindingTable__FindUniformBinding returns 0 for it, the same bucket word it reads) */
+              if (*(int *)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18)) == 0) {
+                found = (unsigned char *)0x0;
+              }
+              else {
+                found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
+              }
               if (found != (unsigned char *)0x0) {
                 location = ((int (*)())Binding__GetLocation)(found);
               }
