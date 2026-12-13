@@ -11406,6 +11406,7 @@ int _CheckRemoveAvailableCopyTable(destWord0, destWord1, registerOffset, relativ
   uint *copyTable;
   undefined4 stream;
 {
+  int rr_ = (int)destWord0;
   bool overlaps;
   int flagSlot;
   uint writeMaskBit;
@@ -11429,7 +11430,7 @@ int _CheckRemoveAvailableCopyTable(destWord0, destWord1, registerOffset, relativ
   destWord0Copy = destWord0;
   destWord1Copy = destWord1;
   if ((int)destWord1 < 0) {
-    destArrayIndex = ((int (*)())_GetStreamArray_97c06668)(destWord0 >> 0x11 & 7,(destWord1 & 0xffff) + registerOffset,stream);
+    destArrayIndex = (rr_ = (int)((int (*)())_GetStreamArray_97c06668)(destWord0 >> 0x11 & 7,(destWord1 & 0xffff) + registerOffset,stream));
   }
   entryCount = *copyTable;
   loopIndex2 = 0;
@@ -11440,6 +11441,7 @@ int _CheckRemoveAvailableCopyTable(destWord0, destWord1, registerOffset, relativ
       if (*(int *)(entryOffset + tableBase) != 0) {
         overlaps = false;
         if ((destArrayIndex < 0) || (destArrayIndex != *(int *)(entryOffset + tableBase + 0x40))) {
+          rr_ = (int)destWord0Copy;
           entryAddr = entryOffset + tableBase;
           if ((*(int *)(entryAddr + 0x3c) != 0) &&
              (*(uint *)(entryAddr + 4) == (destWord0Copy >> 0x11 & 7))) {
@@ -11489,6 +11491,7 @@ storeEntryOffset:
         }
         overlapsSource = false;
         if ((destArrayIndex < 0) || (destArrayIndex != *(int *)(entryOffset + tableBase + 0x44))) {
+          rr_ = (int)destWord0Copy;
           entryAddr = entryOffset + tableBase;
           if ((*(int *)(entryAddr + 0x3c) != 0) &&
              (*(uint *)(entryAddr + 0xc) == (destWord0Copy >> 0x11 & 7))) {
@@ -11541,7 +11544,7 @@ storeEntryOffset2:
       entryOffset = entryOffset + 0x48;
     } while (loopIndex2 < entryCount);
   }
-  return;
+  return rr_;
 }
 
 /* _ReplaceUsingAvailableCopyTable @ 0x97c07230 (580 bytes) */
