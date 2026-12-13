@@ -188,6 +188,8 @@ static int gs_semantic(const char *nm, unsigned *a, unsigned *r);
 /* FNFUZZ_STACKREC=IMPORT:ARG:WORDS[,...]: the import takes a record by pointer (glgProcessPixels(&record, ...)); when that argument points into the stack the WORDS words behind it enter the call trace
    (stack and image addresses normalised), so the words the function stored into its frame record are compared, not only the pointer. */
 static struct { int idx, arg, words; } stackrec[16]; static int nstackrec;
+static int g_maskpid = -1; static unsigned g_pid;   /* FNFUZZ_MASKPID, see report(); the child's own getpid(), read once per forked child */
+static void maskpid_init(void) { if (g_maskpid < 0) { g_maskpid = getenv("FNFUZZ_MASKPID") != NULL; g_pid = (unsigned)getpid(); } }
 static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsigned long long` is returned in r3:r4 (high word in r3), so the callers read 0 from r3 */
     unsigned h = trace_c ? trace_c : 2166136261u; h = (h ^ (unsigned)idx) * 16777619u;
     ncalls_c++; mask_c[idx >> 5] |= 1u << (idx & 31);
@@ -196,7 +198,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
     { static int dump = -1; if (dump < 0) dump = getenv("FNFUZZ_IMPDUMP") != NULL; if (dump) { fprintf(stderr, "  [%s call %u] %s(%x %x %x %x %x %x %x %x)\n", cur_img ? "rebuilt" : "stock", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]); } }
     for (int i = 0; i < nargs_tab[idx]; i++) {
         unsigned v = a[i];
-        if (v >= ARENA_BASE && v <= ARENA_BASE + ARENA_SIZE - 16) { h = (h ^ 0xA7E4A000u) * 16777619u; if (((unsigned)v & 3) == 0) { for (int k = 0; k < 4; k++) { unsigned w4 = ((unsigned *)v)[k]; if (in_image(w4)) w4 = 0x1A6E0001; for (int kb = 0; kb < 4; kb++) h = (h ^ ((w4 >> (8 * kb)) & 0xff)) * 16777619u; } } else for (int k = 0; k < 16; k++) h = (h ^ ((unsigned char *)v)[k]) * 16777619u; }   /* Dec 10 (#322): a word-aligned block is hashed word by word with an image pointer (a callback slot such as a hash table's hash/equals function) normalised: the two images place the same function at different addresses */
+        if (v >= ARENA_BASE && v <= ARENA_BASE + ARENA_SIZE - 16) { h = (h ^ 0xA7E4A000u) * 16777619u; if (((unsigned)v & 3) == 0) { for (int k = 0; k < 4; k++) { unsigned w4 = ((unsigned *)v)[k]; if (in_image(w4)) w4 = 0x1A6E0001; maskpid_init(); if (g_maskpid && w4 == g_pid) w4 = 0x1A6E0004; for (int kb = 0; kb < 4; kb++) h = (h ^ ((w4 >> (8 * kb)) & 0xff)) * 16777619u; } } else for (int k = 0; k < 16; k++) h = (h ^ ((unsigned char *)v)[k]) * 16777619u; }   /* Dec 10 (#322): a word-aligned block is hashed word by word with an image pointer (a callback slot such as a hash table's hash/equals function) normalised: the two images place the same function at different addresses */
         else { int sr = -1; for (int q = 0; q < nstackrec; q++) if (stackrec[q].idx == idx && stackrec[q].arg == i) sr = stackrec[q].words;
                if (sr > 0 && v >= 0xbf000000u && v < 0xbffffff0u && (v & 3) == 0) { h = (h ^ 0x57ACEC00u) * 16777619u; for (int k = 0; k < sr; k++) { unsigned w = ((unsigned *)v)[k]; if (in_image(w)) w = 0x1A6E0001; h = (h ^ w) * 16777619u; if (getenv("FNFUZZ_RECDUMP")) { if (k % 8 == 0) fprintf(stderr, "\n   %s rec+%02x:", cur_img ? "R" : "S", k * 4); fprintf(stderr, " %08x", w); } } }
                else { if (in_image(v)) v = 0x1A6E0001; else if (v >= 0xbf000000u && v < 0xc0000000u) v = 0x57AC0001;   /* a stack address differs with the frame layout of the two images */
@@ -352,10 +354,9 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
    (gld_postDisplayNotification: `pid = _getpid()`, written through an argument-derived address so no fixed FNFUZZ_MASKWORDS offset fits; gld_initContextHardwareState at arena+0xc2c8) the stock's own two runs
    never share a digest. Every run of every trial is a separate forked child, each masks ITS pid; a word that equals the pid by accident is masked the same way in both images. A run with the mask must be
    paired with one without. */
-static int g_maskpid = -1; static unsigned g_pid;
 static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) {
     unsigned *w = (unsigned *)ARENA_BASE; unsigned long long h = 1469598103934665603ULL;
-    if (g_maskpid < 0) { g_maskpid = getenv("FNFUZZ_MASKPID") != NULL; g_pid = (unsigned)getpid(); }
+    maskpid_init();
     if (g_maskpid && r3 == g_pid) r3 = 0x1A6E0004;
     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
     for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (getenv("FNFUZZ_WATCHDUMP")) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
@@ -1074,7 +1075,7 @@ int main(int argc, char **argv) {
                 if (lazy2) { if (ru || !same(&a, &b, mode ? 'd' : (c->rc == 'd' ? 'v' : c->rc))) { use_fill2 = 1; run_one(fn[0], c, seed, mode, 0, &a2); use_fill2 = 0; } else { a2 = a; nlazy_skipped++; } }
                 ntrials++; if (!a.status && !b.status) nrun_ok++; if (ncur_patch || cur_apatch[0] || cur_apatch[1] || cur_apatch[2] || cur_apatch[3]) npatched++;
                 if (!same(&a, &a2, c->rc)) { nd++;
-                    if (getenv("FNFUZZ_LISTDIFFS")) printf("ND %-40s trial %d mode %d: stock run1 st=%d r3=%08x dg=%08x | run2 (second stock run%s) st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x\n", c->name, t, mode, a.status, a.r3, a.digest, getenv("FNFUZZ_STACKFILL2") ? " with fill word 2" : "", a2.status, a2.r3, a2.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4]);
+                    if (getenv("FNFUZZ_LISTDIFFS")) printf("ND %-40s trial %d mode %d: stock run1 st=%d r3=%08x dg=%08x | run2 (second stock run%s) st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x | stock run1/run2 calls %u/%u trace %08x/%08x mask %08x%08x/%08x%08x (what `same` also compares when interposed: ncalls, trace, mask; a field that differs here is the reason of the ND when st/r3/dg are equal)\n", c->name, t, mode, a.status, a.r3, a.digest, getenv("FNFUZZ_STACKFILL2") ? " with fill word 2" : "", a2.status, a2.r3, a2.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4], a.ncalls, a2.ncalls, a.trace, a2.trace, a.mask[0], a.mask[1], a2.mask[0], a2.mask[1]);
                     if (getenv("FNFUZZ_VERBOSE") && nd_have_saved && nd_saved_ptr && last_arena[0]) { int k = 0; for (unsigned q = 0; q < ARENA_SIZE / 4 && k < 24; q++) if (nd_saved_ptr[q] != last_arena[0][q]) { printf("   ND arena+%05x: stock run1 %08x run2 %08x\n", q * 4, nd_saved_ptr[q], last_arena[0][q]); k++; } if (!k) printf("   ND arena: identical (digest covers more than the arena)\n"); }
                     continue; }
                 if ((a.status == 14) != (b.status == 14)) {   /* a hang on one side only: the -O0 rebuild is several times slower than the -O2 stock on a long loop (`_pow_10(0x5000ec80)`), and machine load adds to it - rerun both with a 6 s limit before blaming the code */
