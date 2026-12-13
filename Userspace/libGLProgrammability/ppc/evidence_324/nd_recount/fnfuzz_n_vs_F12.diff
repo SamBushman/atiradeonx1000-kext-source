@@ -1,0 +1,55 @@
+270a271,276
+>     {   /* name every stubbed import with the count it ended up with and where that count comes from (Dec 12: "2 of 6" must be explainable name by name) */
+>         fprintf(stderr, "interposer: imports:");
+>         for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; int sp = !strcmp(nm, "malloc") || !strcmp(nm, "free") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc");
+>             fprintf(stderr, " %s=%d%s", nm, nargs_tab[i], sp ? "(builtin)" : ""); }
+>         fprintf(stderr, "\n");
+>     }
+328c334
+< static unsigned mh_size[8], mh_off[8]; static int mh_n = -1;
+---
+> static unsigned mh_size[8], mh_off[8]; static int mh_n = -1, mh_hasw;
+330c336,342
+<     if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } }
+---
+>     if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } if (!mh_n && getenv("FNFUZZ_MASKWORDS")) mh_n = 0; mh_hasw = getenv("FNFUZZ_MASKWORDS") != NULL; }
+>     if (!mh_n && !mh_hasw) return 0;
+>     /* FNFUZZ_MASKWORDS=OFF[,OFF..] (hex byte offsets from ARENA_BASE, Dec 12, #330): these arena words count as 0 in the digest and the dump. For a word that holds per-process noise the stock itself
+>        writes (a pid: gld_initContextHardwareState stores the child's getpid() at arena+0xc2c8, so two stock runs of one trial never share a digest and the harness discards the trial as nondeterministic).
+>        A mask is data, evidenced per use; a run with the mask must be paired with one without (same rule as FNFUZZ_MASKHEAP). */
+>     { static unsigned mw[8]; static int mw_n = -1; if (mw_n < 0) { mw_n = 0; const char *e = getenv("FNFUZZ_MASKWORDS"); while (e && *e && mw_n < 8) { char *end; mw[mw_n++] = (unsigned)strtoul(e, &end, 16); e = *end == ',' ? end + 1 : end; } }
+>       for (int k = 0; k < mw_n; k++) if (wi * 4 == mw[k]) return 1; }
+341c353
+<     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if (mh_n != 0 && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
+---
+>     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
+351c363
+<         for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (mh_n != 0 && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
+---
+>         for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
+895c907
+< static unsigned *last_arena[3];
+---
+> static unsigned *last_arena[3]; int nd_have_saved; static unsigned *nd_saved_ptr;
+1034c1046
+<     int nlive = 0, ncomp = 0, ndiff = 0, nuninf = 0, nnondet = 0, ntrials = 0, nboth_crash = 0, nlazy_skipped = 0, lazy2 = getenv("FNFUZZ_LAZYSTOCK2") != NULL;
+---
+>     int nlive = 0, ncomp = 0, ndiff = 0, nuninf = 0, nnondet = 0, nd_total = 0, ntrials = 0, nboth_crash = 0, nlazy_skipped = 0, lazy2 = getenv("FNFUZZ_LAZYSTOCK2") != NULL;
+1047a1060
+>                 { static unsigned saved_a[ARENA_MAX / 4]; extern int nd_have_saved; if (getenv("FNFUZZ_VERBOSE") && last_arena[0]) { memcpy(saved_a, last_arena[0], ARENA_SIZE); nd_have_saved = 1; } nd_saved_ptr = saved_a; }
+1056c1069,1072
+<                 if (!same(&a, &a2, c->rc)) { nd++; continue; }
+---
+>                 if (!same(&a, &a2, c->rc)) { nd++;
+>                     if (getenv("FNFUZZ_LISTDIFFS")) printf("ND %-40s trial %d mode %d: stock run1 st=%d r3=%08x dg=%08x | run2 (second stock run%s) st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x\n", c->name, t, mode, a.status, a.r3, a.digest, getenv("FNFUZZ_STACKFILL2") ? " with fill word 2" : "", a2.status, a2.r3, a2.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4]);
+>                     if (getenv("FNFUZZ_VERBOSE") && nd_have_saved && nd_saved_ptr && last_arena[0]) { int k = 0; for (unsigned q = 0; q < ARENA_SIZE / 4 && k < 24; q++) if (nd_saved_ptr[q] != last_arena[0][q]) { printf("   ND arena+%05x: stock run1 %08x run2 %08x\n", q * 4, nd_saved_ptr[q], last_arena[0][q]); k++; } if (!k) printf("   ND arena: identical (digest covers more than the arena)\n"); }
+>                     continue; }
+1085a1102
+>         if (nd) { nd_total += nd; printf("NDSUM %-40s %d of %d trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words\n", c->name, nd, trials * (c->rc == 'd' ? 2 : 1)); }
+1093,1094c1110,1112
+<     printf("fnfuzz: %d functions, %d trials (each: stock twice + rebuilt); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock\nRESULT: %s\n",
+<            ncomp, ntrials, ndiff, nuninf, nnondet, ndiff == 0 ? "PASS" : "FAIL");
+---
+>     if (nd_total) printf("WARNING: %d trials were discarded as nondeterministic in the stock (NDSUM lines above): this PASS/FAIL does not cover them\n", nd_total);
+>     printf("fnfuzz: %d functions, %d trials (each: stock twice + rebuilt); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock, %d ndtrials discarded (stock disagreed with itself)\nRESULT: %s\n",
+>            ncomp, ntrials, ndiff, nuninf, nnondet, nd_total, ndiff == 0 ? "PASS" : "FAIL");
