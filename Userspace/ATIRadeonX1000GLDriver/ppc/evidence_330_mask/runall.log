@@ -1,0 +1,32 @@
+== copy_B mask=c2c8,abc0,abd0,ac5c,acc4
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== mismatch_B mask=c2c8,abc0,abd0,ac5c,acc4
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 31 differ, 269 agree) trial 8 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=04ecc03c | rebuilt st=0 r3=50003448 f1=0000000000000000 dg=24742ec5 | args 50003208 50007c90 
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== unfixed_c2c8 mask=c2c8
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=9a8bd093 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=155fc4ea | args 50009868 50015554
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== unfixed_B mask=c2c8,abc0,abd0,ac5c,acc4
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=7f9c5d89 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=155fc4ea | args 50009868 50015554
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== dso_wo_abc0 mask=c2c8,abd0,ac5c,acc4
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=17450e6d | rebuilt st=0 r3=50009aa8 f1=0000000000000000 dg=49227205 | args 50009868 50015554 
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== dso_wo_abd0 mask=c2c8,abc0,ac5c,acc4
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=a3af4391 | rebuilt st=0 r3=50009aa8 f1=0000000000000000 dg=f428b433 | args 50009868 50015554 
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== dso_wo_ac5c mask=c2c8,abc0,abd0,acc4
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=f87fe52d | rebuilt st=0 r3=50009aa8 f1=0000000000000000 dg=ce0e2091 | args 50009868 50015554 
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== dso_wo_acc4 mask=c2c8,abc0,abd0,ac5c
+DIFF gld_initContextHardwareState             2c790 (pp->v, 300 trials: 1 differ, 299 agree) trial 150 mode 0: stock st=0 r3=50009aa8 f1=0000000000000000 dg=701d1a19 | rebuilt st=0 r3=50009aa8 f1=0000000000000000 dg=998f7369 | args 50009868 50015554 
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ALLDONE

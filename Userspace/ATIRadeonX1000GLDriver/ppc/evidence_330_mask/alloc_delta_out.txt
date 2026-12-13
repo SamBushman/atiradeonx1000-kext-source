@@ -1,0 +1,10 @@
+stock events 792, stock-only 255 (m 0x3c x1, calloc 0x14 x1, m 0xc x253 = 253 chunks of 16 B -> 0x40+0x20+0xfd0 = 0x1030), remaining 537, rebuilt 537
+remaining (op,size) sequences identical: True
+('after', '-0x90') 1
+('after', '0x0') 65
+('after', '0x1030') 31
+('after', '0x90') 1
+('before', '0x0') 250
+events whose delta is neither 0 nor +0x1030:
+  #483 c size 0x18 stock 2301450 rebuilt 23013c0 delta +0x90
+  #485 c size 0x14 stock 23013c0 rebuilt 2301450 delta -0x90

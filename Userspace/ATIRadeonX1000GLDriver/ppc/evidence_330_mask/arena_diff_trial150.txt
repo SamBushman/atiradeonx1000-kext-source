@@ -1,0 +1,5 @@
+arena+0abc0 stock 02301390 rebuilt 02301420 delta -0x90
+arena+0abd0 stock 02302800 rebuilt 023017d0 delta +0x1030
+arena+0ac5c stock 02302cd0 rebuilt 02301ca0 delta +0x1030
+arena+0acc4 stock 02302810 rebuilt 023017e0 delta +0x1030
+differing words (c2c8 masked in the run, VERBOSE layout): 4
