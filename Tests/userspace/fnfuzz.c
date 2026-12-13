@@ -1059,7 +1059,9 @@ int main(int argc, char **argv) {
                 /* FNFUZZ_LAZYSTOCK2=1 (Nov 14): the second stock run (stack fill word 2: it exposes a stock result that reads uninitialised stack and discards the trial as `nondeterministic in the stock`) only matters for a trial that would otherwise be reported - a differing result, or a result that changes with the rebuilt's own second fill. A trial where stock and rebuilt agree (and, under RUNINIT, the rebuilt is fill-independent) is counted as agreeing without it. Verdicts (DIFF rows, REBUILT READS UNINITIALISED STACK rows, RESULT line) are identical to the default; only the "nondeterministic in the stock" count can be lower and the agree count higher, and one stock run per agreeing trial is saved */
                 if (lazy2) { if (ru || !same(&a, &b, mode ? 'd' : (c->rc == 'd' ? 'v' : c->rc))) { use_fill2 = 1; run_one(fn[0], c, seed, mode, 0, &a2); use_fill2 = 0; } else { a2 = a; nlazy_skipped++; } }
                 ntrials++; if (!a.status && !b.status) nrun_ok++; if (ncur_patch || cur_apatch[0] || cur_apatch[1] || cur_apatch[2] || cur_apatch[3]) npatched++;
-                if (!same(&a, &a2, c->rc)) { nd++; continue; }
+                if (!same(&a, &a2, c->rc)) { nd++;
+                    if (getenv("FNFUZZ_LISTDIFFS")) printf("ND %-40s trial %d mode %d: stock run1 st=%d r3=%08x dg=%08x | run2 (second stock run%s) st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x\n", c->name, t, mode, a.status, a.r3, a.digest, getenv("FNFUZZ_STACKFILL2") ? " with fill word 2" : "", a2.status, a2.r3, a2.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4]);
+                    continue; }
                 if ((a.status == 14) != (b.status == 14)) {   /* a hang on one side only: the -O0 rebuild is several times slower than the -O2 stock on a long loop (`_pow_10(0x5000ec80)`), and machine load adds to it - rerun both with a 6 s limit before blaming the code */
                     alarm_us = 6000000; run_one(fn[0], c, seed, mode, 0, &a); run_one(fn[1], c, seed, mode, 1, &b); alarm_us = alarm_base();
                 }
