@@ -1,0 +1,48 @@
+== stock mode=close
+registered 4 handlers
+H3 (image shim) ran during dlclose
+H1 (image shim) ran during dlclose
+exiting (close)
+H4 (libSystem atexit) ran at exit
+H2 (libSystem atexit) ran at exit
+rc=0
+== head mode=close
+registered 4 handlers
+exiting (close)
+H4 (libSystem atexit) ran at exit
+H3 (image shim) ran at exit
+H2 (libSystem atexit) ran at exit
+H1 (image shim) ran at exit
+rc=0
+== inst mode=close
+registered 4 handlers
+H3 (image shim) ran during dlclose
+H1 (image shim) ran during dlclose
+exiting (close)
+H4 (libSystem atexit) ran at exit
+H2 (libSystem atexit) ran at exit
+rc=0
+== stock mode=exit
+registered 4 handlers
+exiting (exit)
+H4 (libSystem atexit) ran at exit
+H3 (image shim) ran at exit
+H2 (libSystem atexit) ran at exit
+H1 (image shim) ran at exit
+rc=0
+== head mode=exit
+registered 4 handlers
+exiting (exit)
+H4 (libSystem atexit) ran at exit
+H3 (image shim) ran at exit
+H2 (libSystem atexit) ran at exit
+H1 (image shim) ran at exit
+rc=0
+== inst mode=exit
+registered 4 handlers
+exiting (exit)
+H4 (libSystem atexit) ran at exit
+H3 (image shim) ran at exit
+H2 (libSystem atexit) ran at exit
+H1 (image shim) ran at exit
+rc=0

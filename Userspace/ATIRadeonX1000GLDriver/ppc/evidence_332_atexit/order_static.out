@@ -1,0 +1,5 @@
+stock sites 253 rebuilt atexit calls 253
+first 5 stock ['IrRet__opcodeInfo_atexit_dtor_op15', 'IrCondJmp__opcodeInfo_atexit_dtor_op16', 'IrAlloc__opcodeInfo_atexit_dtor_op17', 'IrAddFloat__opcodeInfo_atexit_dtor_op18', 'IrAdd__opcodeInfo_atexit_dtor_op52']
+first 5 reb ['IrRet__opcodeInfo_atexit_dtor_op15', 'IrCondJmp__opcodeInfo_atexit_dtor_op16', 'IrAlloc__opcodeInfo_atexit_dtor_op17', 'IrAddFloat__opcodeInfo_atexit_dtor_op18', 'IrAdd__opcodeInfo_atexit_dtor_op52']
+positionwise equal 253 of 253
+same set True

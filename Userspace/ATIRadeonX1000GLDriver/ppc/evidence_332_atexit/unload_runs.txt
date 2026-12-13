@@ -1,0 +1,44 @@
+== unload_test stock (shim FUN_00002748 = anchor gldAttachDrawable 0x70d0 - 0x4988)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+shim returned 0
+images before dlclose: 15
+registered handler ran during dlclose
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 14
+exiting
+handler 0x0 called at exit
+rc=0
+== unload_test rebuilt HEAD h23e0 (_gld_atexit_shim at anchor+0x1be580)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+shim returned 0
+images before dlclose: 15
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 14
+exiting
+registered handler ran at exit
+handler 0x0 called at exit
+rc=0
+== unload_test rebuilt HEAD h23e0, dso mode with the real header (__cxa_atexit(fn,0,header) contract)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+header magic feedface
+images before dlclose: 15
+__cxa_atexit(fn, 0, dso) handler ran during dlclose
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 14
+exiting
+handler 0x0 called at exit
+rc=0
+== unload_test rebuilt installed Nov 8 image (_gld_atexit_shim at anchor+0x1c0280)
+atexit registrations during dlopen: 1
+first registered function mapped before dlclose: yes
+shim returned 0
+images before dlclose: 15
+registered handler ran during dlclose
+first registered function mapped after dlclose: yes
+dlclose -> 0, images after: 14
+exiting
+handler 0x0 called at exit
+rc=0

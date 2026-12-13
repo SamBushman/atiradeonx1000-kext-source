@@ -1,0 +1,5 @@
+_gld_atexit_shim:
+001c6a30	lis	r5,0x1e
+001c6a34	li	r4,__mh_bundle_header
+001c6a38	lwz	r5,0xb438(r5)
+001c6a3c	b	0x1cb648	; symbol stub for: ___cxa_atexit
