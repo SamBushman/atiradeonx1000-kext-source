@@ -906,6 +906,7 @@ int ParseSymbol__CatName(this, str)
     *(undefined4 *)(this + 0x1c) = 0;
     *(char **)(this + 0x14) = allocation;
     if (nameLen != 0) {
+      rr_ = (int)allocation;
       hashSum = 0;
       do {
         chPtr = allocation + charIdx;

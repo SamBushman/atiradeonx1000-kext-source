@@ -627,8 +627,7 @@ int _HandlePragma(tokens, tokenCount)
     }
   }
 callCPPShInfoLogMsg:
-  ((int (*)())_CPPShInfoLogMsg)(message,staleR4,cmpLen,staleR6,staleR7,staleR8,cppState);
-  return rr_;
+  return ((int (*)())_CPPShInfoLogMsg)(message,staleR4,cmpLen,staleR6,staleR7,staleR8,cppState);
 }
 
 /* _StoreStr @ 0x97bae874 (448 bytes) */
@@ -1994,6 +1993,7 @@ int Binding__CatName(this, str)
     *(undefined4 *)(this + 0xc) = 0;
     *(char **)(this + 8) = allocation;
     if (nameLen != 0) {
+      rr_ = (int)allocation;
       hashSum = 0;
       do {
         chPtr = allocation + charIdx;

@@ -2023,7 +2023,6 @@ int _glpDisassemble1Op(inst, outText, outWordCount, outTextLength, paramNumbers,
   int *indentDepth;
   uint printOptions;
 {
-  int rr_ = (int)inst;
   int lastSourceIndex;
   char *lineEnd;
   int sprintfLength;
@@ -2665,7 +2664,7 @@ setTextPtr3:
   }
   *outWordCount = operandsPrinted;
   *outTextLength = (int)(lineEnd + (copyIndex - outText));
-  return rr_;
+  return;
 }
 
 /* _isTempArrayStart @ 0x97be9b20 (96 bytes) */
