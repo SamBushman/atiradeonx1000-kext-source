@@ -1,0 +1,6 @@
+DIFF Binding__GetString                       97bb04e0 (p->i, 300 trials: 56 differ, 244 agree) trial 3 mode 0: stock st=10 r3=00000000 dg=05acadfa | rebuilt st=0 r3=023002f0 f1=0000000000000000 dg=05acadfa
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 300 trials: 38 differ, 262 agree) trial 2 mode 0: stock st=0 r3=ffffffff dg=c09330c9 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=c09330c9
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

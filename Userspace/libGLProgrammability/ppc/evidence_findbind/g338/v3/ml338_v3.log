@@ -1,0 +1,10 @@
+== class miss, image old (stock = img S)
+== class hit, image old (stock = img S)
+== class bka, image old (stock = img S)
+== class miss, image v2 (stock = img S)
+== class hit, image v2 (stock = img S)
+== class bka, image v2 (stock = img S)
+== class miss, image v3 (stock = img S)
+== class hit, image v3 (stock = img S)
+== class bka, image v3 (stock = img S)
+ML338DONE

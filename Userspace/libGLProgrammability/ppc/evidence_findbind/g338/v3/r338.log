@@ -1,0 +1,12 @@
+== glp_findbind_spec: rebuilt-v2 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  600 ffffffff 
+== glp_findattrib_hit_m: rebuilt-v2 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  472 ffffffff    1 fd73    1 fcdc    1 fc8 
+== glp_findattrib_hit_n: rebuilt-v2 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  472 ffffffff    1 fd73    1 fcdc    1 fc8 
+== hit bench run 1 image old
+== hit bench run 1 image v2
+== hit bench run 2 image old
+== hit bench run 2 image v2
+14:05  up 1 day,  1:09, 1 user, load averages: 3.18 2.69 2.68
+R338DONE

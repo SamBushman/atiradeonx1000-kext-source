@@ -1,0 +1,19 @@
+15:06  up 1 day,  2:10, 1 user, load averages: 1.93 2.97 3.13
+ml_attr_direct run 1 image old BENCH img S name _bka3_m_1 calls 3000 us/call 0.572 r3 1005f9e0
+ml_attr_direct run 1 image old BENCH img R name _bka3_m_1 calls 3000 us/call 0.466 r3 1005f9e0
+ml_attr_hit run 1 image old BENCH img S name m calls 3000 us/call 0.470 r3 1005f9e0
+ml_attr_hit run 1 image old BENCH img R name m calls 3000 us/call 2.943 r3 1005f9e0
+ml_attr_direct run 1 image v3 BENCH img S name _bka3_m_1 calls 3000 us/call 0.583 r3 1005f9e0
+ml_attr_direct run 1 image v3 BENCH img R name _bka3_m_1 calls 3000 us/call 0.486 r3 1005f9e0
+ml_attr_hit run 1 image v3 BENCH img S name m calls 3000 us/call 0.485 r3 1005f9e0
+ml_attr_hit run 1 image v3 BENCH img R name m calls 3000 us/call 0.882 r3 1005f9e0
+ml_attr_direct run 2 image old BENCH img S name _bka3_m_1 calls 3000 us/call 0.575 r3 1005f9e0
+ml_attr_direct run 2 image old BENCH img R name _bka3_m_1 calls 3000 us/call 0.473 r3 1005f9e0
+ml_attr_hit run 2 image old BENCH img S name m calls 3000 us/call 0.492 r3 1005f9e0
+ml_attr_hit run 2 image old BENCH img R name m calls 3000 us/call 2.958 r3 1005f9e0
+ml_attr_direct run 2 image v3 BENCH img S name _bka3_m_1 calls 3000 us/call 0.593 r3 1005f9e0
+ml_attr_direct run 2 image v3 BENCH img R name _bka3_m_1 calls 3000 us/call 0.488 r3 1005f9e0
+ml_attr_hit run 2 image v3 BENCH img S name m calls 3000 us/call 0.496 r3 1005f9e0
+ml_attr_hit run 2 image v3 BENCH img R name m calls 3000 us/call 0.895 r3 1005f9e0
+15:06  up 1 day,  2:10, 1 user, load averages: 1.93 2.97 3.13
+R338DONE

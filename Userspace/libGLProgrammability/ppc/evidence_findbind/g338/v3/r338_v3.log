@@ -1,0 +1,25 @@
+== glp_findbind_spec: rebuilt-v3 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  600 ffffffff 
+== glp_findattrib_hit_m: rebuilt-v3 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  472 ffffffff    1 fd73    1 fcdc    1 fc8 
+== glp_findattrib_hit_n: rebuilt-v3 vs rebuilt-old r3 per trial:      600 /      600 distinct (seed,r3); differing seeds: 0 of 600
+   r3 values (count):  472 ffffffff    1 fd73    1 fcdc    1 fc8 
+15:04  up 1 day,  2:08, 1 user, load averages: 4.09 3.63 3.36
+ml_attr_direct run 1 image old BENCH img S name _bka3_m_1 calls 3000 us/call 0.583 r3 1005f9e0
+ml_attr_direct run 1 image old BENCH img R name _bka3_m_1 calls 3000 us/call 0.484 r3 1005f9e0
+ml_attr_hit run 1 image old BENCH img S name m calls 3000 us/call 0.495 r3 1005f9e0
+ml_attr_hit run 1 image old BENCH img R name m calls 3000 us/call 2.977 r3 1005f9e0
+ml_attr_direct run 1 image v3 BENCH img S name _bka3_m_1 calls 3000 us/call 0.584 r3 1005f9e0
+ml_attr_direct run 1 image v3 BENCH img R name _bka3_m_1 calls 3000 us/call 0.485 r3 1005f9e0
+ml_attr_hit run 1 image v3 BENCH img S name m calls 3000 us/call 0.490 r3 1005f9e0
+ml_attr_hit run 1 image v3 BENCH img R name m calls 3000 us/call 0.872 r3 1005f9e0
+ml_attr_direct run 2 image old BENCH img S name _bka3_m_1 calls 3000 us/call 0.601 r3 1005f9e0
+ml_attr_direct run 2 image old BENCH img R name _bka3_m_1 calls 3000 us/call 0.467 r3 1005f9e0
+ml_attr_hit run 2 image old BENCH img S name m calls 3000 us/call 0.499 r3 1005f9e0
+ml_attr_hit run 2 image old BENCH img R name m calls 3000 us/call 2.941 r3 1005f9e0
+ml_attr_direct run 2 image v3 BENCH img S name _bka3_m_1 calls 3000 us/call 0.584 r3 1005f9e0
+ml_attr_direct run 2 image v3 BENCH img R name _bka3_m_1 calls 3000 us/call 0.477 r3 1005f9e0
+ml_attr_hit run 2 image v3 BENCH img S name m calls 3000 us/call 0.487 r3 1005f9e0
+ml_attr_hit run 2 image v3 BENCH img R name m calls 3000 us/call 0.874 r3 1005f9e0
+15:04  up 1 day,  2:08, 1 user, load averages: 4.09 3.63 3.36
+R338DONE

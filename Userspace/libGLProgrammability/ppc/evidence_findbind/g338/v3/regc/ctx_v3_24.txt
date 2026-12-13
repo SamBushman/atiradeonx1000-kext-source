@@ -1,0 +1,8 @@
+UNINF _ShGetCompilerPPStream                   97ba24a8 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetLinkerShaderToProgramString        97ba2508 (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetCompilerShaderToProgramString      97ba255c (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetLinkerBindingTable                 97ba25bc (p->v) every one of 300 trials ended in a signal in both images
+UNINF _ShGetCompilerSymbolTable                97ba2610 (p->v) every one of 300 trials ended in a signal in both images
+ND Binding__CatName                         trial 231 mode 0: stock run1 st=0 r3=031a4000 dg=90e63b0b | run2 (second stock run with fill word 2) st=14 r3=00000000 dg=907bdfcc | rebuilt st=14 r3=00000000 dg=907bdfcc
+fnfuzz: 8 functions, 2400 trials (each: stock twice + rebuilt); 0 differ, 5 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

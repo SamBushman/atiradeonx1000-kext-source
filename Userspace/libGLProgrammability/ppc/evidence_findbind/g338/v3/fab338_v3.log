@@ -1,0 +1,21 @@
+14:20  up 1 day,  1:24, 1 user, load averages: 1.80 1.97 2.27
+== run 1 image old
+BENCH img S name zzz calls 3000 us/call 0.451 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 5.993 r3 1005f9e0
+== run 1 image v2
+BENCH img S name zzz calls 3000 us/call 0.468 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 1.381 r3 1005f9e0
+== run 1 image v3
+BENCH img S name zzz calls 3000 us/call 0.454 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 1.168 r3 1005f9e0
+== run 2 image old
+BENCH img S name zzz calls 3000 us/call 0.451 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 6.013 r3 1005f9e0
+== run 2 image v2
+BENCH img S name zzz calls 3000 us/call 0.470 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 1.382 r3 1005f9e0
+== run 2 image v3
+BENCH img S name zzz calls 3000 us/call 0.471 r3 1005f9e0
+BENCH img R name zzz calls 3000 us/call 1.165 r3 1005f9e0
+14:20  up 1 day,  1:24, 1 user, load averages: 1.80 1.97 2.27
+FAB338DONE

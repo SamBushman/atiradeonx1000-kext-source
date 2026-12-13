@@ -1,0 +1,16 @@
+functions: old 1930, new 1930, only in old 0, only in new 0, instruction sequence differs in 5
+  _InitCPP
+      addis r4,r31,0xc   ->   addis r4,r31,0xd
+      addis r4,r31,0xc   ->   addis r4,r31,0xd
+  __ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+  __Z16yy_try_NUL_transi
+      addis r9,r5,0xb   ->   addis r9,r5,0xc
+      addis r9,r5,0xb   ->   addis r9,r5,0xc
+  __ZN12BindingTable31FindAttribBindingLocationByNameEPKc
+      stmw r17,0xffc4(r1)   ->   stmw r15,0xffbc(r1)
+      or. r28,r4,r4   ->   or. r27,r4,r4
+  __ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc
+      stmw r18,0xffc8(r1)   ->   stmw r13,0xffb4(r1)
+      or r23,r3,r3   ->   or r19,r3,r3
