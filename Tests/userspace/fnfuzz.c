@@ -221,6 +221,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
        scribbling a random word over both, and a predicate (`...IsEqual`) writes nothing through its arguments */
     { const char *nm = stub_names[idx];
       if (gs_malloc && (!strcmp(nm, "malloc") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc") || !strcmp(nm, "free"))) {
+          { static int ml = -1; if (ml < 0) ml = getenv("FNFUZZ_MALLOCLOG") != NULL; if (ml) { unsigned hs = (!strcmp(nm, "free") || !strcmp(nm, "realloc")) && a[0] >= GM_LO + 16 && a[0] < GM_HI ? *(unsigned *)(uintptr_t)(a[0] - 16) : 0; fprintf(stderr, "MLOG %c %s a0 %u a1 %u hdrsize %u\n", cur_img ? 'R' : 'S', nm, a[0], a[1], hs); } }
           if (!strcmp(nm, "free")) return 0;
           unsigned sz = !strcmp(nm, "calloc") ? a[0] * a[1] : !strcmp(nm, "realloc") ? a[1] : a[0], old = 0; unsigned char *op = NULL;
           if (!strcmp(nm, "realloc") && a[0] >= GM_LO + 16 && a[0] < GM_HI) { op = (unsigned char *)a[0]; old = *(unsigned *)(op - 16); }
@@ -422,7 +423,7 @@ typedef struct { char name[32]; unsigned size; int nf; gfield_t f[GMAXF]; int sh
 typedef struct { int n; int kind; unsigned a, b; int pct; unsigned v[64]; int nv; char tname[32]; char text[96]; } garg_t;
 typedef struct { char name[96]; int na; garg_t a[16]; } gfunc_t;
 enum { GF_PTR = 1, GF_LIST, GF_U8, GF_U16, GF_U32, GF_RAND, GF_SET, GF_PICK, GF_BITS, GF_STR, GF_HASH, GF_PARR, GF_FN, GF_RANDFILL, GF_OBJFILL, GF_FND, GF_ISTR, GF_WARR, GF_RLIST, GF_FNREC, GF_FNRECV, GF_FNRECW, GF_FNRECP, GF_FNREC1, GF_FNREC3, GF_PADD, GF_SELF, GF_FNREC3A, GF_FNRECA, GF_FFILL, GF_DPTR, GF_FNQ, GF_FNQP, GF_DVAL, GF_DADDR, GF_SLOTREC };
-enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL };
+enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL, GA_UTAB };
 static unsigned g_names[64]; static int g_nnames;
 typedef struct { char name[48]; char tname[32]; unsigned v[8]; int nv; char func[96]; int pct; } gret_t;
 typedef struct { char name[48]; char func[96]; int arg; unsigned v[8]; int nv; } gout_t; static gout_t gouts[160]; static int ngouts;   /* `out IMPORT ARG V1 V2 ..`: after the stubbed import the word its ARG-th argument points to holds one of the values (an out-parameter the library fills: a type enum) */
@@ -524,6 +525,7 @@ static void load_graphspec(const char *path) {
             else if (!strcmp(tok[2], "rand")) a->kind = GA_RAND; else if (!strcmp(tok[2], "null")) a->kind = GA_NULL;
             else if (!strcmp(tok[2], "str") && nt >= 4) { a->kind = GA_STR; snprintf(a->text, sizeof a->text, "%s", tok[3]); }
             else if (!strcmp(tok[2], "rel") && nt >= 6) { a->kind = GA_REL; a->b = (unsigned)atoi(tok[3]); a->a = !strcmp(tok[4], "deref"); for (int i = 5; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }   /* arg N rel M val|deref D1 [D2..]: the value of argument M (val) or the word it points to (deref) plus one of the deltas (an iterator / pointer into an object another argument holds); M must be an earlier line */
+            else if (!strcmp(tok[2], "utab") && nt >= 10) { a->kind = GA_UTAB; a->a = gnum(tok[3]); for (int i = 0; i < 4; i++) a->v[i] = gnum(tok[4 + i]); a->pct = atoi(tok[8]); snprintf(a->text, sizeof a->text, "%s", tok[9]); }   /* arg N utab NBUCKETS TABCTOR BINDCTOR SETNAME INSERT PCT name|name..: see apply_graph */
             else if (!strcmp(tok[2], "name")) { a->kind = GA_NAME; if (nt >= 4) a->pct = atoi(tok[3]); }
             continue;
         }
@@ -636,6 +638,7 @@ static unsigned gb_build(gtype_t *t, int depth) {
     return a;
 }
 /* build the graph for function `name` and store the declared arguments into ia[]; returns 1 when the function has a spec */
+static unsigned gs_seed; static char gs_utab[24][40]; static int ngs_utab, gs_utab_on;
 static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg N` with N = 8..15 sets the caller-stack word N-8 (the 9th.. integer parameter) */
     int nalt = 0, alt[16]; for (int i = 0; i < ngfuncs && nalt < 16; i++) if (!strcmp(gfuncs[i].name, name)) alt[nalt++] = i;   /* several `func` blocks of one name are alternatives, one is drawn per trial */
     snprintf(gs_curfunc, sizeof gs_curfunc, "%s", name);
@@ -651,9 +654,29 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GA_STR: { char txt[96]; snprintf(txt, sizeof txt, "%s", a->text); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
                 int pick = rnd32() % na; char *s0 = txt; for (int q = 0; q < pick; q++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
                 unsigned sa = gb_alloc((unsigned)strlen(s0) + 1); memcpy((void *)sa, s0, strlen(s0) + 1); *slot = sa; break; }
+            case GA_UTAB: {   /* Dec 13, #264: a BindingTable built by the STOCK's own code (BindingTable ctor, Binding ctor, Binding__SetName, BindingTable__InsertSingleUniform), identically in both images' children: spec `arg N utab NBUCKETS TABCTOR BINDCTOR SETNAME INSERT PCT n1|n2|..` (stock file vaddrs;
+                each name is inserted with PCT percent). The stock functions run on the stock image in BOTH children (the rebuilt child installs the stock image's import stubs too, so malloc is the arena heap there as well); their import trace is discarded afterwards. FNFUZZ_UTABCLS=1 prints the lookup class of the first `str` argument. */
+                unsigned tab = gb_alloc(0x48); memset((void *)tab, 0, 0x48); if (getenv("FNFUZZ_MALLOCLOG")) fprintf(stderr, "MLOGBEGIN %c\n", cur_img ? 'R' : 'S');
+                if (interpose && cur_img == 1) install_stubs(0);
+                typedef int (*f2_t)(unsigned, unsigned); typedef int (*f3_t)(unsigned, unsigned, unsigned);
+                unsigned long b0 = g_ap[0] - g_astock; f2_t tctor = (f2_t)(b0 + a->v[0]), bctor = (f2_t)(b0 + a->v[1]), setn = (f2_t)(b0 + a->v[2]); f3_t ins = (f3_t)(b0 + a->v[3]);
+                tctor(tab, a->a); ngs_utab = 0;
+                char txt[96]; snprintf(txt, sizeof txt, "%s", a->text);
+                for (char *s0 = txt; s0 && *s0 && ngs_utab < 24; ) { char *e = strchr(s0, '|'); if (e) *e = 0;
+                    if (rnd32() % 100 < (unsigned)a->pct) { unsigned o = gb_alloc(0x40), nb = gb_alloc((unsigned)strlen(s0) + 1); memset((void *)o, 0, 0x40); memcpy((void *)nb, s0, strlen(s0) + 1);
+                        bctor(o, 0); setn(o, nb); ins(tab, o, 0); snprintf(gs_utab[ngs_utab++], 40, "%s", s0); }
+                    s0 = e ? e + 1 : NULL; }
+                *slot = tab;
+                if (getenv("FNFUZZ_MALLOCLOG")) fprintf(stderr, "MLOGSTART %c seed %u\n", cur_img ? 'R' : 'S', gs_seed);
+                if (interpose) { ncalls_c = 0; trace_c = 0; memset(mask_c, 0, sizeof mask_c); ret_state = (unsigned long long)0x5bd1e995ULL * (unsigned)tab + 1; }   /* same in both children */
+                gs_utab_on = 1; break; }
             case GA_REL: { unsigned *ms = a->b < 8 ? &ia[a->b] : &sa[a->b - 8]; unsigned base = a->a ? *(unsigned *)(uintptr_t)*ms : *ms; *slot = base + a->v[rnd32() % a->nv]; break; }
             case GA_NAME: *slot = (g_nnames && rnd32() % 100 < (unsigned)a->pct) ? g_names[rnd32() % g_nnames] : 1 + rnd32() % 40; break;
             } }
+        if (gs_utab_on && getenv("FNFUZZ_UTABCLS")) for (int k = 0; k < f->na; k++) if (f->a[k].kind == GA_STR) { const char *nm = (const char *)(uintptr_t)(f->a[k].n < 8 ? ia[f->a[k].n] : sa[f->a[k].n - 8]); char t[64]; const char *cl = "miss"; int sfx = 0, ret = 0, mat = 0;
+            for (int q = 0; q < ngs_utab; q++) { if (!strcmp(gs_utab[q], nm)) mat = 1; snprintf(t, sizeof t, "%s[0]", nm); if (!strcmp(gs_utab[q], t)) ret = 1; snprintf(t, sizeof t, "%s._bk", nm); if (!strncmp(gs_utab[q], t, strlen(t))) sfx = 1; snprintf(t, sizeof t, "%s[0]._bk", nm); if (!strncmp(gs_utab[q], t, strlen(t))) sfx = 1; }
+            cl = mat ? "match" : ret ? "retry" : sfx ? "suffix" : "miss"; fprintf(stderr, "UTABCLS img %c seed %u name %s class %s n %d\n", cur_img ? 'R' : 'S', gs_seed, nm, cl, ngs_utab); break; }
+        gs_utab_on = 0;
         ncur_watch = 0; ncfstr = 0;
         for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->func[0] && strcmp(g->func, name)) continue;
             switch (g->kind) {
@@ -858,7 +881,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
        happened to place a block after the arena in that child (psnDumpPixelShader: stock SIGSEGV, rebuilt a normal return with the identical arena digest, Nov 12). */
     mmap((void *)(ARENA_BASE + ARENA_SIZE), 0x10000, PROT_NONE, MAP_FIXED | MAP_ANON | MAP_PRIVATE, -1, 0);
     mmap((void *)(ARENA_BASE - 0x10000), 0x10000, PROT_NONE, MAP_FIXED | MAP_ANON | MAP_PRIVATE, -1, 0);
-    rng_state = (unsigned long long)seed * 2862933555777941757ULL + c->id;
+    rng_state = (unsigned long long)seed * 2862933555777941757ULL + c->id; gs_seed = seed;
     if (vtmode) {
         /* the callback is reached through a trampoline whose leading words are data that is harmless if a stray double dereference reads them as a pointer or a function address: word 0 = `b +0x40`
            (0x48000040: unmapped), words 1..15 = 0 (NULL), the code starts at +0x40 (lis/ori/mtctr/bctr to gs_vtcb: the words 0x3d80xxxx, 0x618cxxxx, 0x7d8903a6, 0x4e800420 are unmapped addresses too).

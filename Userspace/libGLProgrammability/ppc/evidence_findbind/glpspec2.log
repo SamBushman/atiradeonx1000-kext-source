@@ -1,0 +1,26 @@
+== (weaker) glp_findbind_spec.txt = NO-MATCH PATH ONLY (hand-built table)
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 600 trials: 600 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=0aabbfd7 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=883303f6
+fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== _glpDisassemble1Op glp_d1op_spec.txt opcode word0>>18&0xff = 0..0x70 (113 entries)
+fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== utab (stock-built BindingTable) real
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 600 trials: 333 differ, 267 agree) trial 1 mode 0: stock st=0 r3=ffffffff dg=95d62def | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=3cb01c1b
+fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+classes (rebuilt runs, one per trial):
+  class 1200
+== utab (stock-built BindingTable) copy
+fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+classes (rebuilt runs, one per trial):
+  class 1200
+== utab (stock-built BindingTable) mismatch
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 600 trials: 75 differ, 525 agree) trial 0 mode 0: stock st=0 r3=00000000 dg=e160c9f0 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=e160c9f0
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 600 trials: 471 differ, 129 agree) trial 1 mode 0: stock st=0 r3=ffffffff dg=95d62def | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=587c0ef0
+fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+classes (rebuilt runs, one per trial):
+  class 1200
+SPEC2DONE

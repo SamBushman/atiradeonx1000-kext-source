@@ -1,0 +1,18 @@
+== weak spec trial 0 VERBOSE (arena words that differ)
+DT BindingTable__FindClientUniformBindingLocationByName trial 0 mode 0: stock st=0 r3=ffffffff dg=0aabbfd7 | rebuilt st=0 r3=ffffffff dg=883303f6 | args 50001000 500014c0 d c8923ca4 2aef1086
+   arena+76090: stock 50010c8c rebuilt 00000005
+   arena+760a0: stock 5003df24 rebuilt 74657830
+   arena+760a4: stock 5006b4ac rebuilt 0006b4ac
+   arena+760b0: stock 40185aa5 rebuilt 0000000c
+   arena+760c0: stock 00000008 rebuilt 74657830
+   arena+760c4: stock cd7e0771 rebuilt 2e5f626b
+   arena+760c8: stock 500186d8 rebuilt 32633000
+   arena+760d0: stock 0000003f rebuilt 00000005
+   arena+760e0: stock 00000038 rebuilt 74657830
+   arena+760e4: stock 50036960 rebuilt 00036960
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 1 trials: 1 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff f1=0000000000000000 dg=0aabbfd7 | rebuilt st=0 r3=fffffff
+lazystock2: 0 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 1 functions, 1 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== utab real with seeds
+UBVDONE

@@ -1,0 +1,11 @@
+# glp_findbind_utab_spec.txt - BindingTable__FindClientUniformBindingLocationByName on a BindingTable BUILT BY THE STOCK'S OWN CODE (Dec 13, #264; the harness directive `utab`).
+# Per trial the stock's BindingTable ctor (0x97bb05e4, 4 buckets: chains of several entries), Binding ctor (0x97bafe5c), Binding__SetName (0x97bb01b8) and BindingTable__InsertSingleUniform
+# (0x97bb10f0) insert each of the names below with probability 70% (in the STOCK image, in both children; the result is byte-identical state for both images). The looked-up name is one of the second list:
+#   match   : a name in the table                           (color tex0 mvp)               -> both images return its location
+#   retry   : name absent, name[0] present                   (arr)                         -> the stock's own "[0]" retry finds it
+#   suffix  : name absent, a #15 matrix-column variant name._bk<C>c<J> / name[0]._bk.. present (m4, ar2)  -> the rebuilt (#15 backport) returns that column's location, the stock returns -1: an INTENDED difference
+#   miss    : nothing found (zzz, gl_x, mvp2, tex1)
+# The harness prints the class of each trial with FNFUZZ_UTABCLS=1.
+func BindingTable__FindClientUniformBindingLocationByName
+  arg 0 utab 4 0x97bb05e4 0x97bafe5c 0x97bb01b8 0x97bb10f0 70 color|tex0|mvp|mvp._bk2c0|arr[0]|m4._bk3c1|ar2[0]._bk2c0|m4._bk2c0|tex1[0]
+  arg 1 str color|tex0|mvp|arr|m4|ar2|zzz|gl_x|mvp2|tex1
