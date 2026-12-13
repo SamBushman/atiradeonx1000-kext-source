@@ -1043,7 +1043,7 @@ int main(int argc, char **argv) {
             printf("%s %s at %p trial %d\n", img ? "rebuilt" : "stock", c->name, fnp, t); fflush(stdout);
             child(fnp, c, 0x9e3779b1u * (t + 1) + c->id * 7919u, c->rc == 'd'); return 0; }
     }
-    int nlive = 0, ncomp = 0, ndiff = 0, nuninf = 0, nnondet = 0, ntrials = 0, nboth_crash = 0, nlazy_skipped = 0, lazy2 = getenv("FNFUZZ_LAZYSTOCK2") != NULL;
+    int nlive = 0, ncomp = 0, ndiff = 0, nuninf = 0, nnondet = 0, nd_total = 0, ntrials = 0, nboth_crash = 0, nlazy_skipped = 0, lazy2 = getenv("FNFUZZ_LAZYSTOCK2") != NULL;
     for (int i = first; i < nc && i < first + count; i++) {
         cand_t *c = &cs[i]; if (flt && flt[0] != '@' && !strstr(c->name, flt)) continue;
         void *fn[2] = { (void *)(ap[0] + (c->stock_addr - a_stock)), (void *)(ap[1] + (c->reb_off - a_reb)) };
@@ -1099,6 +1099,7 @@ int main(int argc, char **argv) {
         if (getenv("FNFUZZ_REPAIR") && getenv("FNFUZZ_LISTUNINF")) printf("RUN %-40s %d/%d trials ran to the end in both images (%d trials needed patches)\n", c->name, nrun_ok, trials * (c->rc == 'd' ? 2 : 1), npatched);
         if (interpose) { char nm[1200] = ""; for (int q = 0; q < nstub; q++) if (lmask[q >> 5] & (1u << (q & 31))) { if (strlen(nm) + 60 < sizeof nm) { strcat(nm, " "); strcat(nm, stub_names[q]); } }
             printf("IMP %-40s live %d/%d trials (%d ended in a fault in both images), %u calls, imports:%s\n", c->name, live, trials, crash2, lcalls, nm[0] ? nm : " -"); if (live) nlive++; }
+        if (nd) { nd_total += nd; printf("NDSUM %-40s %d of %d trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words\n", c->name, nd, trials * (c->rc == 'd' ? 2 : 1)); }
         if (nd == trials * (c->rc == 'd' ? 2 : 1)) { nnondet++; continue; }
         if (diffs) { ndiff++; printf("DIFF %-40s %x (%s->%c, %d trials: %d differ, %d agree) %s\n", c->name, c->stock_addr, c->pc, c->rc, trials, diffs, good, why); }
         else if (crash2 && good == crash2) { nuninf++; if (getenv("FNFUZZ_LISTUNINF")) printf("UNINF %-40s %x (%s->%c) every one of %d trials ended in a signal in both images\n", c->name, c->stock_addr, c->pc, c->rc, trials); }
@@ -1106,7 +1107,8 @@ int main(int argc, char **argv) {
     }
     if (lazy2) printf("lazystock2: %d second stock runs skipped (trials where stock and rebuilt agreed)\n", nlazy_skipped);
     if (interpose) printf("interposer: %d of %d functions reached at least one stubbed import in a trial that ended normally in both images\n", nlive, ncomp);
-    printf("fnfuzz: %d functions, %d trials (each: stock twice + rebuilt); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock\nRESULT: %s\n",
-           ncomp, ntrials, ndiff, nuninf, nnondet, ndiff == 0 ? "PASS" : "FAIL");
+    if (nd_total) printf("WARNING: %d trials were discarded as nondeterministic in the stock (NDSUM lines above): this PASS/FAIL does not cover them\n", nd_total);
+    printf("fnfuzz: %d functions, %d trials (each: stock twice + rebuilt); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock, %d ndtrials discarded (stock disagreed with itself)\nRESULT: %s\n",
+           ncomp, ntrials, ndiff, nuninf, nnondet, nd_total, ndiff == 0 ? "PASS" : "FAIL");
     return 0;
 }

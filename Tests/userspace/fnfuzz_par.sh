@@ -101,8 +101,8 @@ cat "$OUT".c*.full | grep -v '^RESULT: ' | grep -v '^fnfuzz: [0-9]* functions' >
 cat "$OUT".c*.full | grep '^fnfuzz: [0-9]* functions' | awk '
   { for (i = 2; i <= NF; i++) {
       if ($i == "functions,") f += $(i-1); else if ($i == "trials") t += $(i-1); else if ($i == "differ,") d += $(i-1);
-      else if ($i == "uninformative") u += $(i-1); else if ($i == "nondeterministic") n += $(i-1); } }
-  END { printf "fnfuzz: %d functions, %d trials (each: stock twice + rebuilt; merged from chunks); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock\n", f, t, d, u, n; print (d == 0 ? "RESULT: PASS" : "RESULT: FAIL") }' > "$OUT.sum"
+      else if ($i == "uninformative") u += $(i-1); else if ($i == "nondeterministic") n += $(i-1); else if ($i == "ndtrials") q += $(i-1); } }
+  END { printf "fnfuzz: %d functions, %d trials (each: stock twice + rebuilt; merged from chunks); %d differ, %d uninformative (always the same signal), %d nondeterministic in the stock, %d ndtrials discarded (stock disagreed with itself)\n", f, t, d, u, n, q; if (q) print "WARNING: " q " trials were discarded as nondeterministic in the stock (NDSUM lines): this result does not cover them"; print (d == 0 ? "RESULT: PASS" : "RESULT: FAIL") }' > "$OUT.sum"
 if [ $MFOK = 1 ]; then echo "manifest: start == end (harness `grep '^file harness ' "$OUT.manifest" | awk '{print $3}'`, stock `grep '^file stock ' "$OUT.manifest" | awk '{print $3}'`, rebuilt `grep '^file rebuilt ' "$OUT.manifest" | awk '{print $3}'`, ledger `grep '^file ledger ' "$OUT.manifest" | awk '{print $3}'`); full list in $OUT.manifest${RESUMED:+; chunks kept from an earlier invocation with an identical manifest:$RESUMED}; per-chunk record $OUT.chunks" >> "$OUT.full"
 else echo "manifest: CHANGED DURING THE RUN (see $OUT.manifest.diff)" >> "$OUT.full"; fi
 if [ -z "$BAD" ] && [ $MFOK = 1 ]; then
