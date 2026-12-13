@@ -43,7 +43,7 @@ for a,sz,name in fn:
         succ=[]
         if mn=='blr': rets|=cur; continue
         if mn=='bctr':       # a `bctr` that is the LAST real instruction of the function is an indirect tail call (vtable/function-pointer jump: the callee's r3 is returned to our caller; #324 ThreadModel__vslot8); a mid-function bctr is jump-table dispatch (skipped)
-            if all(ins.get(q,('nop',''))[0]=='nop' for q in range(pc+4,end,4)): rets|={'TAILCALL'}; tails.add('bctr')
+            if (pc+4>=a+sz or all(q in ins and ins[q][0]=='nop' for q in range(pc+4,a+sz,4))): rets|={'TAILCALL'}; tails.add('bctr')
             continue
         if mn=='b':
             m=BR.match(op)
@@ -90,7 +90,7 @@ for a,sz,name in fn:
             succ=[]
             if mn=='blr': rets|=cur; continue
             if mn=='bctr':
-                if all(ins.get(q,('nop',''))[0]=='nop' for q in range(pc+4,end,4)): rets|={'TAILCALL'}; tails.add('bctr')
+                if (pc+4>=a+sz or all(q in ins and ins[q][0]=='nop' for q in range(pc+4,a+sz,4))): rets|={'TAILCALL'}; tails.add('bctr')
                 continue
             if mn=='b':
                 m=BR.match(op)

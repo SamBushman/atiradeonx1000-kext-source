@@ -1401,8 +1401,7 @@ int EncoderState__init_e33cc(encoder, program, sinkArg)
   encoder[8] = (int)sinkObject;
                     
                     
-  (**(code **)(*sinkObject + 0x14))(sinkObject,encoder,sinkArg,*encoder);
-  return;
+  return (int)(**(code **)(*sinkObject + 0x14))(sinkObject,encoder,sinkArg,*encoder);
 }
 
 /* EncoderState__init @ 0xe3544 (340 bytes) */
@@ -1460,8 +1459,7 @@ int EncoderState__init(encoder, program, sinkArg)
   encoder[8] = (int)sinkObject;
                     
                     
-  (**(code **)(*sinkObject + 0x14))(sinkObject,encoder,sinkArg,*encoder);
-  return;
+  return (int)(**(code **)(*sinkObject + 0x14))(sinkObject,encoder,sinkArg,*encoder);
 }
 
 /* MachineCodeWriter__encodeProgram @ 0xe36bc (652 bytes) */

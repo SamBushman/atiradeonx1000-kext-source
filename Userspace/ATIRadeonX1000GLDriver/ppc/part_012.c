@@ -3074,8 +3074,7 @@ int gldEmitPacket_reg880(ctx)
   *(int *)(0x00002748 + ctx + 4) = *(int *)(0x00002748 + ctx + 4) + 0x1c;
                     
                     
-  (*streamSetCurrent)(ctx,*(int *)(0x00002748 + ctx + 4));
-  return;
+  return (int)(*streamSetCurrent)(ctx,*(int *)(0x00002748 + ctx + 4));
 }
 
 /* gldSyncClipPlaneEnables @ 0x867b0 (140 bytes) */
@@ -3515,8 +3514,7 @@ int gldLeaveInternalDrawState(glContext, savedState)
   regValue = savedState[0x22];
   *(undefined4 *)(glContext + 0x1bb0) = regValue;
   (*hookFn)(glContext,0,staleArg5,staleArg6,staleArg7,staleArg8,regValue,drawStateWords);
-  if (((*(uint *)(glContext + 0x44) & 0x20000) != 0) &&
-     (drawStateWords = *(undefined4 **)(glContext + 0x1e70), drawStateWords != (undefined4 *)0x0)) {
+  if (((*(uint *)(glContext + 0x44) & 0x20000) != 0) && (drawStateWords = *(undefined4 **)(glContext + 0x1e70), drawStateWords != (undefined4 *)0x0)) {
     if ((*(uint *)(glContext + 0x44) & 0x2000) == 0) {
       enableFlagByte = ((unsigned char *)0x00001136)[glContext];
     }
@@ -3539,9 +3537,7 @@ storeDrawStateWords:
   ((void (*)())gldRebindCurrentProgram)(glContext,retR4,staleArg5,staleArg6);
   (**(code **)(((unsigned char *)0x00001330) + glContext))(glContext,0xc0100000);
   *(uint *)(glContext + 0x1930) = *(uint *)(glContext + 0x1930) & 0x3fefffff;
-  packet = (undefined4 *)
-           (**(code **)(glContext + 0x2758))
-                     (glContext,0x55,staleArg5,staleArg6,staleArg7,staleArg8,*(code **)(glContext + 0x2758));
+  packet = (undefined4 *) (**(code **)(glContext + 0x2758)) (glContext,0x55,staleArg5,staleArg6,staleArg7,staleArg8,*(code **)(glContext + 0x2758));
   *(undefined4 **)(0x00002748 + glContext + 4) = packet;
   *packet = 0x887;
   flagTable = ptrTo_textureFormatTable_001e88c8;
@@ -3663,8 +3659,7 @@ storeDrawStateWords:
   *(undefined4 **)(0x00002748 + glContext + 4) = packet + 0xf;
                     
                     
-  (**(code **)(glContext + 0x275c))(glContext,packet + 0xf);
-  return;
+  return (int)(**(code **)(glContext + 0x275c))(glContext,packet + 0xf);
 }
 
 /* arbfpUpdateConstantsFp24 @ 0x87800 (344 bytes) */

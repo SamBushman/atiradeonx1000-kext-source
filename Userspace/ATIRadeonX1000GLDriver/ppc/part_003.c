@@ -4911,9 +4911,7 @@ int gld_emitCopyBlitPacket(ctx, srcX, srcY, width, height, destX, destY, destEnd
   widthForward = width;
   heightForward = height;
   destXForward = destX;
-  packetAlloc = (undefined4 *)
-           (**(code **)(ctx + 0x2998))(commandStream,0x406,srcY,width,height,destX,destY,destEndY)
-  ;
+  packetAlloc = (undefined4 *) (**(code **)(ctx + 0x2998))(commandStream,0x406,srcY,width,height,destX,destY,destEndY) ;
   *(undefined4 **)(ctx + 0x298c) = packetAlloc;
   packetBody = packetAlloc;
   if (*(char *)(ctx + 0x2a42) == '\0') {
@@ -5134,8 +5132,7 @@ int gld_emitCopyBlitPacket(ctx, srcX, srcY, width, height, destX, destY, destEnd
   *(undefined4 **)(ctx + 0x298c) = packetBody + 0xbf;
                     
                     
-  (**(code **)(ctx + 0x299c))(commandStream,packetBody + 0xbf);
-  return;
+  return (int)(**(code **)(ctx + 0x299c))(commandStream,packetBody + 0xbf);
 }
 
 /* noop_22280 @ 0x22280 (4 bytes) */

@@ -5456,6 +5456,8 @@ int TParseContext__error(this, sourceLoc, reason, str, extraInfoFormat, varArg1,
   undefined4 varArg2;
   undefined4 varArg3;
 {
+  int rr_;
+  rr_ = (int)this;
   unsigned int ghidra_home[8] = { this, sourceLoc, reason, str, extraInfoFormat, varArg1, varArg2, varArg3 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
   int *refCountPtr;
   int oldRefCount;
@@ -5469,35 +5471,36 @@ int TParseContext__error(this, sourceLoc, reason, str, extraInfoFormat, varArg1,
   (*(unsigned int *)((unsigned char *)ghidra_home + 20)) = varArg1;
   (*(unsigned int *)((unsigned char *)ghidra_home + 24)) = varArg2;
   (*(unsigned int *)((unsigned char *)ghidra_home + 28)) = varArg3;
-  _vsnprintf(formattedInfoBuf,400,extraInfoFormat,&(*(unsigned int *)((unsigned char *)ghidra_home + 20)));
-  __ZN13TInfoSinkBase6appendEPKc(*(void **)(this + 8),"ERROR: ");
+  rr_ = (int)_vsnprintf(formattedInfoBuf,400,extraInfoFormat,&(*(unsigned int *)((unsigned char *)ghidra_home + 20)));
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(*(void **)(this + 8),"ERROR: ");
   infoSink = *(void **)(this + 8);
   sourceLine = (uint)sourceLoc & 0xffff;
   if (sourceLine == 0) {
-    _sprintf(locTextBuf,"%d:? ",(int)sourceLoc >> 0x10);
+    rr_ = (int)_sprintf(locTextBuf,"%d:? ",(int)sourceLoc >> 0x10);
   }
   else {
-    _sprintf(locTextBuf,"%d:%d",(int)sourceLoc >> 0x10,sourceLine);
+    rr_ = (int)_sprintf(locTextBuf,"%d:%d",(int)sourceLoc >> 0x10,sourceLine);
   }
-  __ZNSsC1EPKcRKSaIcE(locString,locTextBuf,allocatorDummy);
+  rr_ = (int)__ZNSsC1EPKcRKSaIcE(locString,locTextBuf,allocatorDummy);
   locString[0][*(int *)(locString[0] + -0xc)] = *PTR__S_terminal_a7b7c0b8;
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,locString[0]);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,locString[0]);
   refCountPtr = (int *)(locString[0] + -4);
-  oldRefCount = atomicAddWord(refCountPtr,-1);
+  rr_ = (int)atomicAddWord(refCountPtr,-1);
+  oldRefCount = rr_;
   if (oldRefCount < 1) {
-    __ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(locString[0] + -0xc));
+    rr_ = (int)__ZNSs4_Rep10_M_destroyERKSaIcE((unsigned char *)(locString[0] + -0xc));
   }
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,": ");
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,": ");
   infoSink = *(void **)(this + 8);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,"\'");
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,str);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,"\' : ");
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,reason);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink," ");
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,formattedInfoBuf);
-  __ZN13TInfoSinkBase6appendEPKc(infoSink,"\n");
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,"\'");
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,str);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,"\' : ");
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,reason);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink," ");
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,formattedInfoBuf);
+  rr_ = (int)__ZN13TInfoSinkBase6appendEPKc(infoSink,"\n");
   *(int *)(this + 0x18) = *(int *)(this + 0x18) + 1;
-  return;
+  return rr_;
 }
 
 /* TParseContext__error__tail @ 0x97b9a844 (12 bytes) */

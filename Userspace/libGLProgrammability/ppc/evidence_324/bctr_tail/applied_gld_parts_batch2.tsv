@@ -1,0 +1,7 @@
+part_003.c	gld_emitCopyBlitPacket	0x21c70	1540	TAILCALL	1	0	bctr	TAILCALL
+part_012.c	gldEmitPacket_reg880	0x86710	152	TAILCALL	1	0	bctr	TAILCALL
+part_012.c	gldLeaveInternalDrawState	0x872e0	1296	TAILCALL	1	0	bctr	TAILCALL
+part_015.c	gld_emitClearFillPacket	0xa6500	828	TAILCALL	1	0	bctr	TAILCALL
+part_021.c	IREndMakeCall__acceptCallPseudo	0xe2aa8	28	TAILCALL	1	0	bctr	OTHER+TAILCALL
+part_021.c	EncoderState__init_e33cc	0xe33cc	340	TAILCALL	1	0	bctr	TAILCALL
+part_021.c	EncoderState__init	0xe3544	340	TAILCALL	1	0	bctr	TAILCALL

@@ -1222,8 +1222,7 @@ int __Unwind_DeleteException(exception_object)
 {
                     
                     
-  (*exception_object->exception_cleanup)(1,exception_object);
-  return;
+  return (int)(*exception_object->exception_cleanup)(1,exception_object);
 }
 
 /* __Unwind_GetGR @ 0x97c1becc (16 bytes) */

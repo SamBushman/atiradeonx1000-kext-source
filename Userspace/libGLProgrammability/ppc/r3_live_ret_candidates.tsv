@@ -437,3 +437,7 @@ part_029.c	__ZN13TShHandleBaseD1Ev	0x97c34ad8	36	ENTRY	1	0		NODIRECT	0
 part_029.c	__ZN9TCompilerD1Ev	0x97c34b34	88	CALL	1	0		NODIRECT	0
 part_029.c	TPPStreamCompiler__setOpimizationLevel	0x97c34c68	8	ENTRY	1	0		NODIRECT	0
 part_029.c	TPPStreamCompiler__setDebugOptions	0x97c34c70	8	ENTRY	1	0		NODIRECT	0
+part_004.c	TParseContext__error	0x97b9a7c4	104	TAILCALL	1	0		NOTREAD	38
+part_015.c	_PPCRuntimeCompilerCompileNO	0x97bdc334	5348	TAILCALL	1	0		NODIRECT	0
+part_015.c	_PPCRuntimeCompilerCompileAV	0x97bdda38	15728	TAILCALL	1	0		NODIRECT	0
+part_026.c	__Unwind_DeleteException	0x97c1beb8	20	TAILCALL	1	0		NODIRECT	0

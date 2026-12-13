@@ -1,0 +1,8 @@
+{'FNPTR': 4, 'VTABLE': 3}
+gld_emitCopyBlitPacket	0x21c70	FNPTR	0x22270	r3-writes-after-mtctr:none
+gldEmitPacket_reg880	0x86710	FNPTR	0x867a4	r3-writes-after-mtctr:none
+gldLeaveInternalDrawState	0x872e0	FNPTR	0x877f8+beyond-size	r3-writes-after-mtctr:none
+gld_emitClearFillPacket	0xa6500	FNPTR	0xa6838	r3-writes-after-mtctr:none
+IREndMakeCall__acceptCallPseudo	0xe2aa8	VTABLE	0xe2ac0	r3-writes-after-mtctr:none
+EncoderState__init_e33cc	0xe33cc	VTABLE	0xe3520+beyond-size	r3-writes-after-mtctr:none
+EncoderState__init	0xe3544	VTABLE	0xe3698+beyond-size	r3-writes-after-mtctr:none

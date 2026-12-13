@@ -3383,8 +3383,7 @@ setSurfaceModeWord:
           clearValue = clearValue * 2;
           fieldMask = loopIndex;
         }
-        fillPattern = (clearValue & ~((1 << (fieldMask & 0x3f)) + -1 << (channelBits - fieldMask & 0x3f))) >>
-                ((fieldWidth + (channelBits - fieldMask)) - 8 & 0x3f) | fieldMask << (8 - fieldWidth & 0x3f);
+        fillPattern = (clearValue & ~((1 << (fieldMask & 0x3f)) + -1 << (channelBits - fieldMask & 0x3f))) >> ((fieldWidth + (channelBits - fieldMask)) - 8 & 0x3f) | fieldMask << (8 - fieldWidth & 0x3f);
         clearByte = fillPattern & 0xff;
         fillPattern = clearByte | clearByte << 8 | clearByte << 0x10 | fillPattern << 0x18;
       }
@@ -3419,8 +3418,7 @@ setSurfaceModeWord:
   *(undefined4 **)(0x00002748 + glContext + 4) = writeCursor + 2;
                     
                     
-  (**(code **)(glContext + 0x275c))(glContext,writeCursor + 2);
-  return;
+  return (int)(**(code **)(glContext + 0x275c))(glContext,writeCursor + 2);
 }
 
 /* gld_emitInternalViewportPacket @ 0xa6860 (1096 bytes) */

@@ -1,0 +1,4 @@
+part_004.c	TParseContext__error	0x97b9a7c4	104	TAILCALL	1	0	bctr	TAILCALL
+part_015.c	_PPCRuntimeCompilerCompileNO	0x97bdc334	5348	TAILCALL	1	0	bctr	TAILCALL
+part_015.c	_PPCRuntimeCompilerCompileAV	0x97bdda38	15728	TAILCALL	1	0	bctr	TAILCALL
+part_026.c	__Unwind_DeleteException	0x97c1beb8	20	TAILCALL	1	0	bctr	TAILCALL

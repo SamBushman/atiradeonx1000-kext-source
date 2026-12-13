@@ -1,0 +1,27 @@
+_glVertex2f_Exec	0x1d20c	FNPTR	0x1d234	r3-writes-after-mtctr:none
+_gleSetVertexSubmitFunc	0x1d238	NO-MTCTR		
+_glVertex4fv_Exec	0x225f0	FNPTR	0x2261c	r3-writes-after-mtctr:none
+_glVertex4f_Exec	0x31200	FNPTR	0x3121c	r3-writes-after-mtctr:none
+_gleSetupInvertMatrix	0x33570	FNPTR	0x335bc	r3-writes-after-mtctr:none
+_glVertex3d_Exec	0x39ad8	FNPTR	0x39b08	r3-writes-after-mtctr:none
+_glVertex3f_Exec	0x3aa24	FNPTR	0x3aa70+beyond-size	r3-writes-after-mtctr:none
+_gleRenderLineLoopTCLFunc	0x3acf8	FNPTR	0x3ada8	r3-writes-after-mtctr:none
+_glVertex2d_Exec	0x4ca78	FNPTR	0x4cad0+beyond-size	r3-writes-after-mtctr:none
+_gleFlushAndSubmit	0x4eec8	FNPTR	0x4ef38	r3-writes-after-mtctr:['0x4ef1c']
+_glColor4f_ColorMat_Exec	0x5c238	FNPTR	0x5c254	r3-writes-after-mtctr:none
+_glVertex2dv_Exec	0xa1d2c	FNPTR	0xa1d64	r3-writes-after-mtctr:none
+_glVertex3dv_Exec	0xa1e00	FNPTR	0xa1e3c	r3-writes-after-mtctr:none
+_glVertex4d_Exec	0xa1ee4	FNPTR	0xa1f10	r3-writes-after-mtctr:none
+_glVertex4dv_Exec	0xa1fe0	FNPTR	0xa201c	r3-writes-after-mtctr:none
+_glVertex2fv_Exec	0xa2184	FNPTR	0xa21b4	r3-writes-after-mtctr:none
+_glVertex3fv_Exec	0xa2248	FNPTR	0xa2278	r3-writes-after-mtctr:none
+_gleSetVertexEval1Func	0xb5140	FNPTR	0xb51a0	r3-writes-after-mtctr:none
+_gleSetVertexEval2Func	0xb51a4	FNPTR	0xb5204	r3-writes-after-mtctr:none
+_gleSetModelviewFuncAll	0xc44e8	CTRREG	0xc4548	r3-writes-after-mtctr:['0xc4538']
+_gleSetModelviewFuncW1	0xc454c	CTRREG	0xc45ac	r3-writes-after-mtctr:['0xc459c']
+_gleSetModelviewFuncZ0W1	0xc45b0	CTRREG	0xc4610	r3-writes-after-mtctr:['0xc4600']
+_gleSetNormalFunc	0xc52b0	CTRREG	0xc530c	r3-writes-after-mtctr:['0xc52fc']
+_gleRecoveryRestoreState	0xc81ec	FNPTR	0xc82fc	r3-writes-after-mtctr:none
+_gleSetAddVertexMaterialFunc	0xd4384	FNPTR	0xd4408	r3-writes-after-mtctr:none
+_gleFlushIndexStack	0xda43c	FNPTR	0xda494	r3-writes-after-mtctr:none
+_gleSubmitVertexCopy	0x103ae0	FNPTR	0x103b34	r3-writes-after-mtctr:none
