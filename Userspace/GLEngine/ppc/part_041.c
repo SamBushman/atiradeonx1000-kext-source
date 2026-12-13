@@ -2645,7 +2645,7 @@ double _gleUpdateDispatchCodeChange(glContext, dispatchModeBits)
         rendererRecord = rendererIndex * 0x2e0 + glContext;
         dispatchBit4ThenRendererQueryResultThenChangeWord3ThenDispatchFlagsThenInvertedBit3 = (**(code **)(*(int *)(rendererRecord + 0x8884) + 0x138))
                           (*(undefined4 *)(rendererRecord + 0x85ac),*(undefined4 *)(glContext + 0x484c),
-                           *(undefined4 *)(glContext + 0x4848));
+                           *(undefined4 *)(glContext + 0x4848),a3);
         if ((dispatchBit4ThenRendererQueryResultThenChangeWord3ThenDispatchFlagsThenInvertedBit3 < 5) && (rendererIndex != *(byte *)(glContext + 0x85a8))) {
           _gleSynchronizePluginTextures(glContext);
           ((void (*)())_gleSynchronizePluginBuffers)(glContext);

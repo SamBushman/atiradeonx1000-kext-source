@@ -9376,7 +9376,7 @@ loopSetNeighbourNode:
       maxHeight = maxHeight + 4;
       bucketsLeft = bucketsLeft + -1;
     } while (bucketsLeft != 0);
-    largestBucket = (**(code **)(*(int *)scheduler[2] + 0x58))((int *)scheduler[2],largestBucket,maxDepth);
+    largestBucket = (**(code **)(*(int *)scheduler[2] + 0x58))((int *)scheduler[2],largestBucket,maxDepth,targetDepth);
     scheduler[8] = largestBucket;
     goto checkUsedFetchSlots;
   }
