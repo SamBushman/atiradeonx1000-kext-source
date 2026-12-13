@@ -5296,7 +5296,7 @@ int __ZN22ConstantAllocationListD4Ev(this)
   void *this;
 {
   if (*(int *)this == 0) {
-    return;
+    return 0;
   }
   return _free(*(int *)this);
 }

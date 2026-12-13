@@ -1660,7 +1660,7 @@ int _RegisterFree(reg)
   int reg;
 {
   if (*(int *)(reg + 8) == 0) {
-    return;
+    return 0;
   }
   return _BitSetFree(*(int *)(reg + 8));
 }

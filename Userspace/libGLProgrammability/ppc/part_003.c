@@ -5188,7 +5188,7 @@ int TIntermediate__remove(this, intermNode)
   unsigned char * intermNode;
 {
   if (intermNode == (unsigned char *)0x0) {
-    return;
+    return 0;
   }
   return RemoveAllTreeNodes(intermNode);
 }
