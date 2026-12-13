@@ -10,15 +10,14 @@ int _PPCConstantsAndScratchCreate()
   undefined4 allocation;
   
   allocation = _malloc(0xd80);
-  ((double (*)())_PPCConstantsAndScratchInitialise)(allocation);
+  ((void (*)())_PPCConstantsAndScratchInitialise)(allocation);
   return allocation;
 }
 
 /* _PPCConstantsAndScratchInitialise @ 0x97be5700 (1196 bytes) */
-double _PPCConstantsAndScratchInitialise(undefined4 *constants)
+void _PPCConstantsAndScratchInitialise(undefined4 *constants)
 {
   double log2Result;
-  double f1AfterNoiseInit;
   
   _memset(constants,0,0xd80);
   *constants = 0x1a;
@@ -149,7 +148,7 @@ double _PPCConstantsAndScratchInitialise(undefined4 *constants)
   constants[0x7d] = 0;
   constants[0x73] = (float)(1.0 / log2Result);
   _PPCNoiseGeneratorInitialise(constants + 0xd8);
-  return f1AfterNoiseInit;
+  return;
 }
 
 /* _PPEmulatorAttachProgram @ 0x97be5bac (8 bytes) */

@@ -521,7 +521,6 @@ double _InterpreterTextureSamplerSampleTexel1DFromLevel(int *sampler,uint textur
   int linearRecordIndex;
   int linearTexelData;
   int nearestRecordIndex;
-  double loadTexelResult;
   double oneConst;
   float weightL;
   double floorResult;
@@ -589,8 +588,8 @@ loopCheckTextureState:
     texelCoordT = 0;
     texelCoordR = 0;
     ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&texelCoordS);
-    loadTexelResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel1D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
-    return loadTexelResult;
+    ((int (*)())_InterpreterTextureSamplerLoadTexel1D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
+    return scratchF1;
   }
   if (minFilter < 0x2701) {
     if (minFilter == 0x2600) goto loopCheckTextureState;
@@ -649,12 +648,12 @@ setCoordS:
   sampleCoordT = texelCoordT;
   sampleCoordR = texelCoordR;
   ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&sampleCoordS);
-  loadTexelResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel1D)(sampler,linearTexelData,textureObject + linearRecordIndex,&sampleCoordS,&texelLr);
+  ((int (*)())_InterpreterTextureSamplerLoadTexel1D)(sampler,linearTexelData,textureObject + linearRecordIndex,&sampleCoordS,&texelLr);
   *texelOut = GH_FMADDS((float)fracS,texelHr,weightL * texelLr);   /* #244: stock fmuls + fmadds */
   texelOut[3] = GH_FMADDS((float)fracS,texelHa,weightL * texelLa);   /* #244: stock fmuls + fmadds */
   texelOut[1] = GH_FMADDS((float)fracS,texelHg,weightL * texelLg);   /* #244: stock fmuls + fmadds */
   texelOut[2] = GH_FMADDS((float)fracS,texelHb,weightL * texelLb);   /* #244: stock fmuls + fmadds */
-  return loadTexelResult;
+  return floorResult;
 }
 
 /* _InterpreterTextureSamplerSampleTexel2DFromLevel @ 0x97bd457c (1196 bytes) */
@@ -663,7 +662,6 @@ double _InterpreterTextureSamplerSampleTexel2DFromLevel(int *sampler,uint textur
   int linearRecordIndex;
   int linearTexelData;
   int nearestRecordIndex;
-  double loadTexelResult;
   float linearWidthF;
   float nearestWidthF;
   float weightHH;
@@ -750,8 +748,8 @@ loopCheckTextureState:
     intCastScratch = 0;
     texelCoordR = 0;
     ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&texelCoordS);
-    loadTexelResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel2D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
-    return loadTexelResult;
+    ((int (*)())_InterpreterTextureSamplerLoadTexel2D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
+    return scratchF1;
   }
   if (minFilter < 0x2701) {
     if (minFilter == 0x2600) goto loopCheckTextureState;
@@ -828,12 +826,12 @@ setTextureObject:
   sampleCoordT = texelCoordT;
   sampleCoordR = texelCoordR;
   ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&sampleCoordS);
-  loadTexelResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel2D)(sampler,linearTexelData,textureObject,&sampleCoordS,&texelLHr);
+  ((int (*)())_InterpreterTextureSamplerLoadTexel2D)(sampler,linearTexelData,textureObject,&sampleCoordS,&texelLHr);
   *texelOut = weightLL * texelLLr + (weightLH * texelLHr + (weightHH * texelHHr + weightHL * texelHLr));
   texelOut[3] = weightLL * texelLLa + (weightLH * texelLHa + (weightHH * texelHHa + weightHL * texelHLa));
   texelOut[1] = weightLL * texelLLg + (weightLH * texelLHg + (weightHH * texelHHg + weightHL * texelHLg));
   texelOut[2] = weightLL * texelLLb + (weightLH * texelLHb + (weightHH * texelHHb + weightHL * texelHLb));
-  return loadTexelResult;
+  return floorResult2;
 }
 
 /* _InterpreterTextureSamplerSampleTexel3DFromLevel @ 0x97bd4a28 (1768 bytes) */
@@ -866,7 +864,6 @@ double _InterpreterTextureSamplerSampleTexel3DFromLevel(int *sampler,uint textur
   int *textureObject;
   float *levelInfo;
   int nearestTexelData;
-  double interpreterTextureSamplerLoadTexel3DResult;
   double fracT;
   double weight2dLH;
   double fracS;
@@ -963,8 +960,8 @@ loopCheckTextureState:
     texelCoordR = (uint)(int)(coordR * nearestDepthF);
     intCastScratch = (longlong)(int)texelCoordR;
     ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&texelCoordS);
-    interpreterTextureSamplerLoadTexel3DResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel3D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
-    return interpreterTextureSamplerLoadTexel3DResult;
+    ((int (*)())_InterpreterTextureSamplerLoadTexel3D)(sampler,nearestTexelData,textureObject + nearestRecordIndex,&texelCoordS,texelOut);
+    return scratchF1;
   }
   if (minFilter < 0x2701) {
     if (minFilter == 0x2600) goto loopCheckTextureState;
@@ -1075,7 +1072,7 @@ setTextureObject:
   sampleCoordR = texelCoordR - 1;
   sampleCoordT = texelCoordT;
   ((int (*)())_InterpreterTextureSamplerWrapCoordinate)(sampler,&sampleCoordS);
-  interpreterTextureSamplerLoadTexel3DResult = (double)((int (*)())_InterpreterTextureSamplerLoadTexel3D)(sampler,linearTexelData,textureObject,&sampleCoordS,&texelLHLr)
+  ((int (*)())_InterpreterTextureSamplerLoadTexel3D)(sampler,linearTexelData,textureObject,&sampleCoordS,&texelLHLr)
   ;
   *texelOut = weightLLL * texelLLLr +
              (weightLHL * texelLHLr +
@@ -1097,7 +1094,7 @@ setTextureObject:
                (weightHLL * texelHLLa +
                (weightHHL * texelHHLa +
                (weightLLH * texelLLHa + (weightLHH * texelLHHa + (weightHHH * texelHHHa + weightHLH * texelHLHa))))));
-  return interpreterTextureSamplerLoadTexel3DResult;
+  return floorResult;
 }
 
 /* _InterpreterTextureSamplerSampleTexelRECTFromLevel @ 0x97bd5110 (1056 bytes) */

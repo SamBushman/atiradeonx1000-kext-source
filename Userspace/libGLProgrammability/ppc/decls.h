@@ -961,7 +961,7 @@ extern int _PPCRasterOpMachine_BufferMaskRTCAV();
 extern int _PPCRasterOpMachineCalculateBlendingFactorsRTCAV();
 extern int _PPCRasterOpMachineUpdateStencilBufferRTCAV();
 extern int _PPCConstantsAndScratchCreate();
-extern double _PPCConstantsAndScratchInitialise(undefined4 *param_1);
+extern void _PPCConstantsAndScratchInitialise(undefined4 *param_1);
 extern int _PPEmulatorAttachProgram();
 extern int _PPEmulatorGetEmulationLevel();
 extern int _PPEmulatorFramebufferFormat();

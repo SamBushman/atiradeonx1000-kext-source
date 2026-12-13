@@ -31,7 +31,7 @@ int _PPEmulatorInit(emulator)
   sharedState = _malloc(0x1010);
   *(undefined4 *)(emulator + 0xd84) = sharedState;
   _memset(sharedState,0,0x1010);
-  ((double (*)())_PPCConstantsAndScratchInitialise)(emulator);
+  ((void (*)())_PPCConstantsAndScratchInitialise)(emulator);
   interpreterCreateResult = _InterpreterCreate();
   *(undefined4 *)(emulator + 0xdf0) = interpreterCreateResult;
   return _InterpreterAttachEmulatorContext(interpreterCreateResult,emulator);
