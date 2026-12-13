@@ -795,7 +795,10 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
             *(int *)(probe + 0xc) = hash;
             *(int *)(probe + 0x10) = ci;
             found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x10));
-            while ((found != (unsigned char *)0x0 && (isEqual = __ZeqRK7BindingS1_(found,probe), isEqual != 1))) {
+            /* #338 v3: operator=='s three tests (hash word, length, strncmp of the entry's length) inline, in the same order, instead of a call per chain entry */
+            while ((found != (unsigned char *)0x0) &&
+                   !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == ci) &&
+                     (_strncmp(*(char **)(found + 8),columnName,*(int *)(found + 0x10)) == 0))) {
               found = (unsigned char *)((int (*)())Binding__GetNextBindingInHash)(found);
             }
             if (found != (unsigned char *)0x0) {
