@@ -59,3 +59,23 @@ Row 2 = `_pow_10` (i->v): trial 2 args `5005ec84 0 5001bdf4 a227323c 312`: "REBU
 | 300 trials rebuilt, ALARM_US=5000000 | **0 differ, 0 ndtrials** |
 
 Classification: **0.3 s watchdog under load, not a rebuilt difference and not a layout-dependent pointer.** The stock-vs-stock control reproduces the row at the same layout; with a 5 s alarm 300/300 trials agree and no trial is discarded. (Side effect worth noting for every recount: at load 7-8 `_pow_10` has a ~7% chance per trial of exceeding 0.3 s, so rows flagged only by status 14 under this load need the control/long-alarm pair before they count.)
+
+## TABLE OF RECORD, v18 (514feb7f) = fnfuzz_F13 (original layout); F12 sets kept as the pairing
+
+| ledger | F13 (record) | F12 (pairing) | names F13 vs F12 |
+|---|---|---|---|
+| plain | 473f/5676t, 2 differ, 0 ndtrials | 1 differ | + `_pow_10`: watchdog artefact (stock-copy control + 5 s alarm, section above) |
+| rz | 556f/6672t, 7 differ, 0 ndtrials | 7 | identical names |
+| ctx | 320f/3840t, 11 differ, **4 ndtrials in 2 NDSUM functions** | 10 differ, 0 ndtrials | F13 = 9 common + `_BlockAddSuccessor` (layout-sensitive r3 pointer, hidden by F12's layout) + `_PPParserCreate` (watchdog, below); F12 had `_mem_Alloc` (watchdog) instead |
+| imp | 337f/4056t, 8 differ, 0 ndtrials | 8 | identical names |
+
+F13 ctx 11 differing names: `_BlockAddSuccessor` `_glpDisassemble1Op` `_PPEmulatorProgramInitialiseHandleBanks` `_PPParserCreate` `ParseSymbol::ChangeArrayNameForArrayIndex` `ParseSymbol::CatName` `ParseSymbol::SetName` `TIntermBranch::traverse` `TPoolAllocator::push` `ConstantAllocationList::addConstant` `Binding::CatName`.
+
+### ctx NDSUM rows (F13 run 19:2x; reruns 19:5x at load 4.0-5.1, `ctx_ndsum_classification_runs.txt`; "stock-copy" = stock vs byte copy of stock at the same layout)
+| function | discarded trials (stock run1 / run2 / rebuilt) | long-alarm / control |
+|---|---|---|
+| `_PPParserScopeCreate` (3 of 12) | trial 6: st=14 / st=0 r3=02300330 / rebuilt st=14; trial 9: st=14 / st=0 r3=02300330 / rebuilt st=0 r3=02300330; trial 10: st=14 / st=0 / rebuilt st=14. dg equal in all (status and r3 differ only, no arena word differs) | default alarm reruns still show 1 ND trial per run (status 14, and once r3 023002f0 vs 02300330 with both stock runs st=0, rebuilt = run1 value: heap pointer 0x40 apart between the two stock runs); stock-copy default also has a ND trial (st=14). **ALARM_US=5 s: 0 differ, 0 ndtrials in 2 runs of the rebuilt image and in the stock-copy control** |
+| `BindingTable::BindingTable(unsigned)` (1 of 12) | trial 5: stock run1 st=14 dg=8fea76ae / run2 st=0 r3=041a4000 dg=a54fb968 / rebuilt st=0 r3=041a4000 dg=a54fb968 (run1 was cut off by the alarm so its digest is partial; rebuilt equals the completed stock run2) | 6 reruns (default x2, 5 s x2, stock-copy x2): 0 differ, 0 ndtrials |
+Classification: watchdog (status 14) trials; in every ND trial the completed stock run and the rebuilt run agree in status, r3 and digest, so nothing real is hidden; the 5 s alarm removes all of them. One open detail: the single `_PPParserScopeCreate` trial where both stock runs completed but returned heap pointers 0x40 apart (r3 023002f0 vs 02300330, equal digest) is a stock self-disagreement of a heap-pointer r3 that did not recur under the 5 s alarm; the rebuilt image returns the first value, and the same pointer-layout caveat as `_BlockAddSuccessor` applies (criterion-1 status of that row is unaffected: it is a DIFF/ND-only row).
+
+`_PPParserCreate` (F13 ctx DIFF, new vs F12): trial 8 "st 0/14", r3 02801600, equal digest; default-alarm reruns alternate between DIFF/ND on that trial, **the stock-copy control reproduces the same DIFF on trial 8**, and the 5 s alarm gives 0 differ in 2 rebuilt runs and in the stock-copy control: watchdog artefact (note: the plain-ledger row was a known "baseline reads uninitialised stack" fix).

@@ -1,0 +1,50 @@
+######## _PPParserScopeCreate
+== 12t default run1 load  4.25 4.19 5.09
+ND _PPParserScopeCreate                     trial 2 mode 0: stock run1 st=0 r3=023002f0 dg=b001742a | run2 (second stock run with fill word 2) st=0 r3=02300330 dg=b001742a | rebuilt st=0 r3=023002f0 dg=b001742a | args 5004e0f0 0 50046784 0 fffffff0
+NDSUM _PPParserScopeCreate                     1 of 12 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+DIFF _PPParserScopeCreate                     97b7bd84 (i->i, 12 trials: 1 differ, 10 agree) trial 2 mode 0: REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 0/14 r3 023002f0/00000000 dg b001742a/b001742a | stock st=0 r3=023002f0 dg=b001742a | args 5004e0f0 0 50046784 0 fffffff0
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+== 12t default run2 load  4.31 4.20 5.09
+ND _PPParserScopeCreate                     trial 4 mode 0: stock run1 st=0 r3=023002f0 dg=983f4054 | run2 (second stock run with fill word 2) st=0 r3=02300330 dg=983f4054 | rebuilt st=14 r3=00000000 dg=983f4054 | args 50017278 748 0 4 0
+NDSUM _PPParserScopeCreate                     1 of 12 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run1 load  4.36 4.21 5.09
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run2 load  4.36 4.21 5.09
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t default load  4.17 4.18 5.07
+ND _PPParserScopeCreate                     trial 6 mode 0: stock run1 st=0 r3=02300290 dg=f0837bc4 | run2 (second stock run with fill word 2) st=14 r3=00000000 dg=f0837bc4 | rebuilt st=14 r3=00000000 dg=f0837bc4 | args 7e0ded81 100000 9 0 0
+NDSUM _PPParserScopeCreate                     1 of 12 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t ALARM5s load  4.16 4.17 5.06
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+######## __ZN12BindingTableC4Ej
+== 12t default run1 load  4.07 4.15 5.05
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t default run2 load  4.07 4.15 5.05
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run1 load  3.98 4.13 5.04
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run2 load  4.18 4.16 4.99
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t default load  4.43 4.23 4.98
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t ALARM5s load  4.47 4.24 4.98
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+######## _PPParserCreate
+== 12t default run1 load  4.51 4.27 4.96
+ND _PPParserCreate                          trial 8 mode 0: stock run1 st=14 r3=00000000 dg=07c49525 | run2 (second stock run with fill word 2) st=0 r3=02801600 dg=07c49525 | rebuilt st=0 r3=02801600 dg=07c49525 | args 0 500060ec 2feb8bc9 20000 77790ab8
+NDSUM _PPParserCreate                          1 of 12 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+== 12t default run2 load  4.87 4.35 4.99
+DIFF _PPParserCreate                          97b7bd24 (i->v, 12 trials: 1 differ, 11 agree) trial 8 mode 0: REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 14/0 r3 00000000/02801600 dg 07c49525/07c49525 | stock st=0 r3=02801600 dg=07c49525 | args 0 500060ec 2feb8bc9 20000 77790ab8
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run1 load  4.87 4.35 4.99
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== 12t ALARM5s run2 load  5.12 4.41 5.01
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t default load  5.12 4.41 5.01
+DIFF _PPParserCreate                          97b7bd24 (i->v, 12 trials: 1 differ, 11 agree) trial 8 mode 0: REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 0/14 r3 02801600/00000000 dg c5db66a4/c5db66a4 | stock st=0 r3=02801600 dg=c5db66a4 | args 0 500060ec 2feb8bc9 20000 77790ab8
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== stock-copy 12t ALARM5s load  5.03 4.40 5.00
+fnfuzz: 1 functions, 12 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)

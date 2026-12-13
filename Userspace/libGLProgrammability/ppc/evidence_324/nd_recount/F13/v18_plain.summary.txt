@@ -1,0 +1,12 @@
+DT _CheckRemoveAvailableCopyTable           trial 4 mode 0: stock st=0 r3=3199c9c8 dg=2bd2fae8 | rebuilt st=0 r3=ffffffff dg=2bd2fae8 | args 3199c9c8 0 6 92d10453 5004e534
+DT _CheckRemoveAvailableCopyTable           trial 6 mode 0: stock st=0 r3=00000002 dg=2fd4f514 | rebuilt st=0 r3=ffffffff dg=2fd4f514 | args 2 e 42b 0 5002ddb8
+DT _CheckRemoveAvailableCopyTable           trial 9 mode 0: stock st=0 r3=00010000 dg=693231ba | rebuilt st=0 r3=ffffffff dg=693231ba | args 10000 0 63b5edc3 800000 500759e4
+DT _CheckRemoveAvailableCopyTable           trial 10 mode 0: stock st=0 r3=2d9e0641 dg=e971cf0a | rebuilt st=0 r3=ffffffff dg=e971cf0a | args 2d9e0641 0 2000 1fffffff 5002d2d0
+DT _CheckRemoveAvailableCopyTable           trial 11 mode 0: stock st=0 r3=0000000c dg=9e35c364 | rebuilt st=0 r3=ffffffff dg=9e35c364 | args c 0 40000 87d0bc3e 50056b7c
+DIFF _CheckRemoveAvailableCopyTable           97c06f3c (nnnnpi->i, 12 trials: 5 differ, 7 agree) trial 4 mode 0: stock st=0 r3=3199c9c8 f1=0000000000000000 dg=2bd2fae8 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=2bd2fae8 | args 3199c9c8 0 6 92d10453 5004e534 | dargs 3fe0000000000000 0000000000000000 0000000000000000 c029b80000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT _pow_10                                  trial 2 mode 0 RUNINIT: stock st=14 r3=00000000 dg=196239be | rebuilt st=14 r3=00000000 dg=196239be | args 5005ec84 0 5001bdf4 a227323c 312
+DT _pow_10                                  trial 4 mode 0 RUNINIT: stock st=14 r3=00000000 dg=0428bfb6 | rebuilt st=14 r3=00000000 dg=0428bfb6 | args 50048188 e 9 3 80
+DT _pow_10                                  trial 7 mode 0 RUNINIT: stock st=0 r3=00000008 dg=f44afa89 | rebuilt st=0 r3=00000008 dg=f44afa89 | args 50043e48 b0369f3a 0 8 0
+DIFF _pow_10                                  97c12464 (i->v, 12 trials: 3 differ, 9 agree) trial 2 mode 0: REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 14/0 r3 00000000/00000004 dg 196239be/196239be | stock st=14 r3=00000000 dg=196239be | args 5005ec84 0 5001bdf4 a227323c 312
+fnfuzz: 473 functions, 5676 trials (each: stock twice + rebuilt); 2 differ, 157 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
