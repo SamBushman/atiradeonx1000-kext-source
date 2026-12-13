@@ -1,0 +1,8 @@
+# dso334 vs h23e0 (old=h23e0, new=dso334), allowed constant shifts: 0, -0x90 (text before the shim), -0x20 (text after the shim), +0x90 (pc-relative reach into data that did not move)
+functions compared 4469 (those with any raw line difference: 2542), lines 466986, differing lines 50329, explained by the constant shift 50329, unexplained 0; functions only in one image: ['<image> '<image>
+
+arbProgramIrToText               lines  7524  differing 1118  explained by shift -144: 1118  unexplained: 0
+gld_buildHardwareStateBuffer     lines    56  differing    8  explained by shift -144:    5  unexplained: 3
+   UNEXPLAINED ('00029ce8', 'lis r2,0x3', 'lis r2,0x2', [-1])
+   UNEXPLAINED ('00029cec', 'lis r9,0x3', 'lis r9,0x2', [-1])
+   UNEXPLAINED ('00029d5c', 'lis r2,0x3', 'lis r2,0x2', [-1])

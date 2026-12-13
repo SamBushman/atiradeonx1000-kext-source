@@ -1,0 +1,7 @@
+# h23e0 (new) vs hbase (old): allowed shifts 0, +0x20, -0x20; ilRewriteForTextureState (the semantic change) skipped
+functions compared 4469 (those with any raw line difference: 952), lines 464606, differing lines 24592, explained by the constant shift 24592, unexplained 0; functions only in one image: ['../gld_h23e0/gld_link/ATIRadeonX1000GLDriver_renamed', '../gld_hbase/gld_link/ATIRadeonX1000GLDriver_renamed']
+
+arbProgramIrToText               lines  7524  differing 1117  explained by shift +32: 1117  unexplained: 0
+gld_buildHardwareStateBuffer     lines    56  differing    7  explained by shift +32:    5  unexplained: 2
+   UNEXPLAINED ('00029cc8', 'lis r2,0x2', 'lis r2,0x3', [1])
+   UNEXPLAINED ('00029d3c', 'lis r2,0x2', 'lis r2,0x3', [1])
