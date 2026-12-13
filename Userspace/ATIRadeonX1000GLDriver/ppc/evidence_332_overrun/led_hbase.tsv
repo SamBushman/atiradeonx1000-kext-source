@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b8a0
+131	gld_compileILProgram	b4400	ba4f0	2028	ppppp	i
+137	ilRewriteForTextureState	cae90	d4480	944	ppppp	i

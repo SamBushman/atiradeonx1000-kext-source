@@ -1,0 +1,29 @@
+== unmasked h23e0
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== unmasked hbase
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== unmasked copy
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== unmasked mismatch
+DIFF gld_compileILProgram                     b4400 (ppppp->i, 300 trials: 29 differ, 271 agree) trial 2 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=54416469 | rebuilt st=0 r3=5000902c f1=0000000000000000 dg=2a36a821 | args 50008dec 50013f44 500084e0 5000e080 50008d48 | dargs 4028f8000000
+DIFF ilRewriteForTextureState                 cae90 (ppppp->i, 300 trials: 24 differ, 276 agree) trial 54 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=80d1fc89 | rebuilt st=0 r3=50019bd8 f1=0000000000000000 dg=d2d72443 | args 50019998 5001e4dc 5000ef70 5000cf84 5000e340 | dargs bff00000000
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== masked h23e0
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== masked hbase
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== masked copy
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== masked mismatch
+DIFF gld_compileILProgram                     b4400 (ppppp->i, 300 trials: 29 differ, 271 agree) trial 2 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=6c2ff9b6 | rebuilt st=0 r3=5000902c f1=0000000000000000 dg=363a7e28 | args 50008dec 50013f44 500084e0 5000e080 50008d48 | dargs 4028f8000000
+DIFF ilRewriteForTextureState                 cae90 (ppppp->i, 300 trials: 24 differ, 276 agree) trial 54 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=80d1fc89 | rebuilt st=0 r3=50019bd8 f1=0000000000000000 dg=d2d72443 | args 50019998 5001e4dc 5000ef70 5000cf84 5000e340 | dargs bff00000000
+fnfuzz: 2 functions, 600 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+FZDONE

@@ -31,3 +31,10 @@ Control for the detector: it compares writeCursorNext to base+size at every toke
 
 ## 6. Change in this commit
 part_018.c: removed `case 0x28: extraOutputWords += 110` and merged 0x28 back into the single-word group (as in stock). Not yet built as a main-head image; verification above is on F's trial tree (same code except the removal). Unpushed.
+
+## 7. Follow-up gates (Dec 12 23:20; all in evidence_332_overrun/)
+- The 1-word excess of the three stipple compiles: ilEmitPrologue emits the 0x21d0 block twice (3+3 words) against the sizing tail's +0x14 (5 words); stock 0xc8110 has the same two blocks (0xc8248, 0xc8574) and the same budget. budget_model2.py (ilEmit + ilEmitPrologue, 81920 states): max(emission - budget) = 1 word <= the malloc's 4-word slack. Per-token write ring: patch_ov4.py.
+- Positive controls for the detector (images built from the diagnostic tree): per-slot sizing terms zeroed -> H_OVER in 3 programs (used 0x5c, size 0x44); sizing reduced by 0x14 -> H_OVER in 74 programs.
+- Image from the commit (gld_h23e0, build.rc 0, md5 ec5a20983296e58b763b7bdfd4d4ca0f) vs an image of unmodified main (gld_hbase): imgdiff_h23e0_vs_hbase.tsv = ilRewriteForTextureState SEMANTIC + arbProgramIrToText/gld_buildHardwareStateBuffer MOVES (uniform +0x20 address shift). 86-program suite on the new image: 0 fail-lines.
+- fnfuzz_F13 imp rows gld_compileILProgram/ilRewriteForTextureState (run_fz.log, ledgers led_*.tsv): new image / baseline / stock-copy 0 differ, mismatch control 2 differ; the baseline also passes, so these rows do not exercise the removed bonus.
+- Crash #3 cause: not established (commit history in the #332 comment: 7461e51a, a3d2fab0, 52e77e1f, 7e96bffa).

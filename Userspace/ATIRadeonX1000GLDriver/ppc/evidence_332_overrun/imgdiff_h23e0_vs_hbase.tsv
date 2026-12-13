@@ -1,0 +1,4 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+arbProgramIrToText	MOVES	7524	7524	
+gld_buildHardwareStateBuffer	MOVES	56	56	
+ilRewriteForTextureState	SEMANTIC	2392	2384	-addi2 -addis2 -b1 -lwz1 -stw2 | width:  lost stw+0x1
