@@ -1232,12 +1232,13 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
               *(char **)(probe + 8) = nameBuf;
               *(int *)(probe + 0xc) = hash;
               *(int *)(probe + 0x10) = nameLen + 7;
-              /* an empty bucket cannot hold the name: skip the lookup call (BindingTable__FindUniformBinding returns 0 for it, the same bucket word it reads) */
-              if (*(int *)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18)) == 0) {
-                found = (unsigned char *)0x0;
-              }
-              else {
-                found = (unsigned char *)((int (*)())BindingTable__FindUniformBinding)(this,probe);
+              /* #336 v5: the chain walk of BindingTable__FindUniformBinding with operator=='s own test inlined (hash word, length, then strncmp of the entry's length: the same three tests in the
+               * same order, so the same entry is found); an empty bucket is a null first entry. Saves the FindUniformBinding, Binding__GetHash and operator== calls of each of the 24 columns. */
+              found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18));
+              while ((found != (unsigned char *)0x0) &&
+                     !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == nameLen + 7) &&
+                       (_strncmp(*(char **)(found + 8),nameBuf,*(int *)(found + 0x10)) == 0))) {
+                found = (unsigned char *)((int (*)())Binding__GetNextBindingInHash)(found);
               }
               if (found != (unsigned char *)0x0) {
                 location = ((int (*)())Binding__GetLocation)(found);
