@@ -42,17 +42,23 @@ int KhanPs__createSchedModels(this, compiler)
   return;
 }
 
-/* LandingPad__resume_127fd8 @ 0x127fd8 (32 bytes) */
+/* LandingPad__resume_127fd8 @ 0x127fd8 (16 bytes) */
 int LandingPad__resume_127fd8(exceptionObject)
   undefined4 exceptionObject;
 {
-  int deadReturnR3;
   int savedR27;
   int *savedR30;
   
   *savedR30 = *(int *)(((unsigned char *)0x000011d0U) + savedR27) + 8;
   __Unwind_Resume(exceptionObject);
-  *(undefined4 *)(*(int *)(deadReturnR3 + 8) + 0x2c) = 0x100;
+  return;
+}
+
+/* KhanChip__vslot2_setField2cTo0x100 @ 0x127fe8 (16 bytes) */
+int KhanChip__vslot2_setField2cTo0x100(this)
+  int this;
+{
+  *(undefined4 *)(*(int *)(this + 8) + 0x2c) = 0x100;
   return;
 }
 
