@@ -1,0 +1,11 @@
+== lookup zzz: per image, per trial malloc / free(non-null) / bytes malloc'd / bytes freed (after table build)
+img R: trials 200  malloc 600 (3.00/trial) free 600 (3.00/trial)  bytes malloc 13400 freed 13400 live 0 (0.0/trial)
+img S: trials 100  malloc 300 (3.00/trial) free 300 (3.00/trial)  bytes malloc 6700 freed 6700 live 0 (0.0/trial)
+== lookup gl_x: per image, per trial malloc / free(non-null) / bytes malloc'd / bytes freed (after table build)
+== lookup mvp: per image, per trial malloc / free(non-null) / bytes malloc'd / bytes freed (after table build)
+img R: trials 200  malloc 458 (2.29/trial) free 458 (2.29/trial)  bytes malloc 12406 freed 12406 live 0 (0.0/trial)
+img S: trials 100  malloc 229 (2.29/trial) free 229 (2.29/trial)  bytes malloc 6203 freed 6203 live 0 (0.0/trial)
+== lookup br: per image, per trial malloc / free(non-null) / bytes malloc'd / bytes freed (after table build)
+img R: trials 200  malloc 400 (2.00/trial) free 400 (2.00/trial)  bytes malloc 12400 freed 12400 live 0 (0.0/trial)
+img S: trials 100  malloc 200 (2.00/trial) free 200 (2.00/trial)  bytes malloc 6200 freed 6200 live 0 (0.0/trial)
+MLDONE

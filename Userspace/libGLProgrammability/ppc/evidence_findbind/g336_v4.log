@@ -1,0 +1,78 @@
+== new image: /Users/bushmas/rung3/us_72825302/sbs/libGLProgrammability.dylib
+as  1165216 Dec 13 09:24 /Users/bushmas/rung3/us_72825302/sbs
+== utab spec, stock vs old: 
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 600 trials: 333 differ, 267 agree) trial 1 mode 0: stock st=0 r3=ffffffff dg=95d62def | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=3cb01c1b
+fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+     600
+== utab spec, stock vs new: 
+fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+     600
+== rebuilt-new vs rebuilt-old r3 per trial (600 trials): differing seeds:
+0 of 600
+== class split of new vs stock differing trials (seed->trial map from ctl3/seedmap.txt)
+== weak spec no-match, stock vs new, 600
+fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== mismatch (rebuilt addr of the other row):
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 600 trials: 75 differ, 525 agree) trial 0 mode 0: stock st=0 r3=00000000 dg=e160c9f0 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=e160c9f0
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 600 trials: 471 differ, 129 agree) trial 1 mode 0: stock st=0 r3=ffffffff dg=95d62def | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=587c0ef0
+fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== long name 116 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=bce4843f | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=c212e4d2
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 116 stock vs new
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+ 400 ffffffff 
+== long name 117 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=b6e0e0cb | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=a352a342
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 117 stock vs new
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+ 400 ffffffff 
+== long name 118 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=c643c518 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=df1d3c8b
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 118 stock vs new
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+ 400 ffffffff 
+== long name 200 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=cfd31d28 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=51ea06b9
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 200 stock vs new
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+ 400 ffffffff 
+== long name 501 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=fdaaaac9 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=4ad71773
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 501 stock vs new
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+ 400 ffffffff 
+== long name 502 stock vs old
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=0e103b52 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=7c19b758
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+== long name 502 stock vs new
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=0e103b52 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=a27b2608
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+ 400 ffffffff 
+G336DONE
