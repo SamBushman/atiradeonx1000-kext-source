@@ -331,9 +331,15 @@ static void on_sig_info(int s, siginfo_t *si, void *ucv) {
 /* FNFUZZ_MASKHEAP=SIZE:OFF[,SIZE:OFF..] (hex, Dec 10, #322): in the graph-spec heap (blocks {+0 size word, data at +16}, allocated back to back from GM_LO) the word at byte OFF of every block of exactly SIZE bytes counts as 0 in the arena
    digest and the verbose dump.  For a word that is UNINITIALISED STACK RESIDUE IN THE STOCK TOO (so the two images can only differ there by residue): e.g. 1c:18 = usage word 3 that _AddTempRegister's caller-owned 4-word local
    leaves undefined (stock 0x97c0b4d0 writes frame words 0x40/0x44/0x48 only; _PPStreamAddTempUsage copies four words).  A mask is data, evidenced per use; a run with the mask must be paired with one without. */
-static unsigned mh_size[8], mh_off[8]; static int mh_n = -1;
+static unsigned mh_size[8], mh_off[8]; static int mh_n = -1, mh_hasw;
 static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
-    if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } }
+    if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } if (!mh_n && getenv("FNFUZZ_MASKWORDS")) mh_n = 0; mh_hasw = getenv("FNFUZZ_MASKWORDS") != NULL; }
+    if (!mh_n && !mh_hasw) return 0;
+    /* FNFUZZ_MASKWORDS=OFF[,OFF..] (hex byte offsets from ARENA_BASE, Dec 12, #330): these arena words count as 0 in the digest and the dump. For a word that holds per-process noise the stock itself
+       writes (a pid: gld_initContextHardwareState stores the child's getpid() at arena+0xc2c8, so two stock runs of one trial never share a digest and the harness discards the trial as nondeterministic).
+       A mask is data, evidenced per use; a run with the mask must be paired with one without (same rule as FNFUZZ_MASKHEAP). */
+    { static unsigned mw[8]; static int mw_n = -1; if (mw_n < 0) { mw_n = 0; const char *e = getenv("FNFUZZ_MASKWORDS"); while (e && *e && mw_n < 8) { char *end; mw[mw_n++] = (unsigned)strtoul(e, &end, 16); e = *end == ',' ? end + 1 : end; } }
+      for (int k = 0; k < mw_n; k++) if (wi * 4 == mw[k]) return 1; }
     if (!mh_n) return 0;
     unsigned addr = ARENA_BASE + wi * 4; if (addr < GM_LO || addr >= GM_HI) return 0;
     unsigned p = GM_LO;
@@ -344,7 +350,7 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
 }
 static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) {
     unsigned *w = (unsigned *)ARENA_BASE; unsigned long long h = 1469598103934665603ULL;
-    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if (mh_n != 0 && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
+    for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
     for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (getenv("FNFUZZ_WATCHDUMP")) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
     if (gs_rec_n && getenv("FNFUZZ_RECDUMP")) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
     if (gs_rec_n) { h = fnv((unsigned char *)&gs_rec_hash, 4, h); h = fnv((unsigned char *)&gs_rec_n, 4, h); }
@@ -354,7 +360,7 @@ static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) 
     if (bc_child) bc("W status %d", status);
     (void)!write(wfd, &r, sizeof r);
     if (getenv("FNFUZZ_VERBOSE")) { static unsigned dumpbuf[ARENA_MAX / 4]; ualarm(0, 0);   /* Nov 14: 131072 four-byte writes took longer than the 300 ms alarm, so SIGALRM's handler (report) wrote a SECOND result block into the middle of the dump; one buffer, one write, alarm off */
-        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (mh_n != 0 && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
+        for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
         { const char *pp = (const char *)dumpbuf; size_t left = ARENA_SIZE; while (left) { ssize_t k = write(wfd, pp, left); if (k <= 0) break; pp += k; left -= (size_t)k; } } }
     _exit(0);
 }
@@ -898,7 +904,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     else { double r = ((fd_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); unsigned long long b; memcpy(&b, &r, 8); report(0, 0, 0, b); }
 }
 
-static unsigned *last_arena[3];
+static unsigned *last_arena[3]; int nd_have_saved; static unsigned *nd_saved_ptr;
 
 /* FNFUZZ_BREADCRUMB=host:port (Nov 13, #273): one small UDP datagram per event - run start, each row, each trial start (`T`), each child's first instruction (`C`, sent by the child), each trial end (`E`: how the child ended, how long it ran, whether the watchdog killed it) - with a microsecond timestamp, a sequence number and the pid. Datagrams that left the machine before a kernel panic survive it, and sending one is ~20 us with no disk I/O, so unlike FNFUZZ_TRIALLOG's fsync per fork (which dropped the fork rate from ~180/s to ~7/s and hid the Nov 12 crash) it does not change the timing of the thing being studied.
    FNFUZZ_BREADCRUMB_NOCHILD=1 leaves out the child's `C` datagram. */
@@ -1051,6 +1057,7 @@ int main(int argc, char **argv) {
                 ncur_patch = 0; memset(cur_apatch, 0, sizeof cur_apatch); unsigned last_pc = 0, last_ra = 0;
                 if (getenv("FNFUZZ_REPAIR")) repair_loop(fn[0], c, seed, mode);
                 run_one(fn[0], c, seed, mode, 0, &a);
+                { static unsigned saved_a[ARENA_MAX / 4]; extern int nd_have_saved; if (getenv("FNFUZZ_VERBOSE") && last_arena[0]) { memcpy(saved_a, last_arena[0], ARENA_SIZE); nd_have_saved = 1; } nd_saved_ptr = saved_a; }
                 if (!lazy2) { use_fill2 = 1; run_one(fn[0], c, seed, mode, 0, &a2); use_fill2 = 0; }
                 run_one(fn[1], c, seed, mode, 1, &b);
                 int ru = 0;   /* FNFUZZ_RUNINIT=1 (with FNFUZZ_STACKFILL2): the rebuilt image runs a second time with the second fill word; a result that changes with the stack fill means the rebuilt code reads an uninitialised stack slot (two locals read across each other, a struct whose neighbour the compiler moved): a defect of the corpus even when the stock happens to agree */
@@ -1061,6 +1068,7 @@ int main(int argc, char **argv) {
                 ntrials++; if (!a.status && !b.status) nrun_ok++; if (ncur_patch || cur_apatch[0] || cur_apatch[1] || cur_apatch[2] || cur_apatch[3]) npatched++;
                 if (!same(&a, &a2, c->rc)) { nd++;
                     if (getenv("FNFUZZ_LISTDIFFS")) printf("ND %-40s trial %d mode %d: stock run1 st=%d r3=%08x dg=%08x | run2 (second stock run%s) st=%d r3=%08x dg=%08x | rebuilt st=%d r3=%08x dg=%08x | args %x %x %x %x %x\n", c->name, t, mode, a.status, a.r3, a.digest, getenv("FNFUZZ_STACKFILL2") ? " with fill word 2" : "", a2.status, a2.r3, a2.digest, b.status, b.r3, b.digest, a.args[0], a.args[1], a.args[2], a.args[3], a.args[4]);
+                    if (getenv("FNFUZZ_VERBOSE") && nd_have_saved && nd_saved_ptr && last_arena[0]) { int k = 0; for (unsigned q = 0; q < ARENA_SIZE / 4 && k < 24; q++) if (nd_saved_ptr[q] != last_arena[0][q]) { printf("   ND arena+%05x: stock run1 %08x run2 %08x\n", q * 4, nd_saved_ptr[q], last_arena[0][q]); k++; } if (!k) printf("   ND arena: identical (digest covers more than the arena)\n"); }
                     continue; }
                 if ((a.status == 14) != (b.status == 14)) {   /* a hang on one side only: the -O0 rebuild is several times slower than the -O2 stock on a long loop (`_pow_10(0x5000ec80)`), and machine load adds to it - rerun both with a 6 s limit before blaming the code */
                     alarm_us = 6000000; run_one(fn[0], c, seed, mode, 0, &a); run_one(fn[1], c, seed, mode, 1, &b); alarm_us = alarm_base();
