@@ -1,0 +1,16 @@
+glGetString: 5a5a0001
+glGenLists: 5a5a0001
+glGetError: 5a5a0001
+glRenderMode: 5a5a0001
+glMapBuffer: 5a5a0001
+glCreateShader: 5a5a0001
+glCreateProgram: 5a5a0001
+glGetUniformLocation: 5a5a0001
+glGetAttribLocation: 5a5a0001
+glMapBufferARB: 5a5a0001
+glGetHandleARB: 5a5a0001
+glCreateShaderObjectARB: 5a5a0001
+glCreateProgramObjectARB: 5a5a0001
+glGetUniformLocationARB: 5a5a0001
+glGetAttribLocationARB: 5a5a0001
+glCheckFramebufferStatusEXT: 5a5a0001

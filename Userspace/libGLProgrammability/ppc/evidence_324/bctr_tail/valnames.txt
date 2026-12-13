@@ -1,0 +1,16 @@
+glGetString
+glGenLists
+glGetError
+glRenderMode
+glMapBuffer
+glCreateShader
+glCreateProgram
+glGetUniformLocation
+glGetAttribLocation
+glMapBufferARB
+glGetHandleARB
+glCreateShaderObjectARB
+glCreateProgramObjectARB
+glGetUniformLocationARB
+glGetAttribLocationARB
+glCheckFramebufferStatusEXT

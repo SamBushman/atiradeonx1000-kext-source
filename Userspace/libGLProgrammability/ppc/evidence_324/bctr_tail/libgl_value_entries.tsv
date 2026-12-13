@@ -1,0 +1,16 @@
+_glGetString	const GLubyte *
+_glGenLists	GLuint
+_glGetError	GLenum
+_glRenderMode	GLint
+_glMapBuffer	GLvoid *
+_glCreateShader	GLuint
+_glCreateProgram	GLuint
+_glGetUniformLocation	GLint
+_glGetAttribLocation	GLint
+_glMapBufferARB	GLvoid *
+_glGetHandleARB	GLhandleARB
+_glCreateShaderObjectARB	GLhandleARB
+_glCreateProgramObjectARB	GLhandleARB
+_glGetUniformLocationARB	GLint
+_glGetAttribLocationARB	GLint
+_glCheckFramebufferStatusEXT	GLenum

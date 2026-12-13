@@ -2257,8 +2257,7 @@ setComponentIndex:
       *(undefined4 *)(compiler + 0xe2c) = glpDCBReallocResult;
                     
                     
-      (*_glpPushInstructions)(codeWordCount,glpDCBReallocResult,argReg5,srcDescWord2,srcDescWord3,argReg8,argReg9,argReg10);
-      return;
+      return (int)(*_glpPushInstructions)(codeWordCount,glpDCBReallocResult,argReg5,srcDescWord2,srcDescWord3,argReg8,argReg9,argReg10);
     }
   } while( true );
 }
@@ -4818,8 +4817,7 @@ loopSetPassIndex:
       *(undefined4 *)(compiler + 0xe2c) = grownCodeBuffer;
                     
                     
-      (*_glpPushInstructions)(codeWordCount,grownCodeBuffer,srcBankWord,srcSwizzleWord,srcIndexWord,srcStorageWord,inst,srcTypeWord);
-      return;
+      return (int)(*_glpPushInstructions)(codeWordCount,grownCodeBuffer,srcBankWord,srcSwizzleWord,srcIndexWord,srcStorageWord,inst,srcTypeWord);
     }
   } while( true );
 }
