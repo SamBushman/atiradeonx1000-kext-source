@@ -296,9 +296,10 @@ checkArgCount:
 }
 
 /* atifsReplayProgram @ 0x3eb70 (296 bytes) */
-int atifsReplayProgram(ctx, shader)
+int atifsReplayProgram(ctx, shader, slotRecord)
   int ctx;
   uint *shader;
+  int slotRecord;
 {
   ushort constDataBaseWords;
   uint constWord;
@@ -324,10 +325,10 @@ int atifsReplayProgram(ctx, shader)
       loopIndex = loopIndex + 1;
     } while (constCount != loopIndex);
   }
-  ((int (*)())atifsReplayTextureOps)(ctx,0,shader[1] >> 0x10 & 0xff,shader + (shader[1] & 0xffff));
-  ((int (*)())atifsReplayColorAlphaOps)(ctx,0,shader[2] >> 0x10 & 0xff,shader + (shader[2] & 0xffff));
-  ((int (*)())atifsReplayTextureOps)(ctx,0,shader[3] >> 0x10 & 0xff,shader + (shader[3] & 0xffff));
-  ((int (*)())atifsReplayColorAlphaOps)(ctx,0,shader[4] >> 0x10 & 0xff,shader + (shader[4] & 0xffff));
+  ((int (*)())atifsReplayTextureOps)(ctx,slotRecord,shader[1] >> 0x10 & 0xff,shader + (shader[1] & 0xffff));
+  ((int (*)())atifsReplayColorAlphaOps)(ctx,slotRecord,shader[2] >> 0x10 & 0xff,shader + (shader[2] & 0xffff));
+  ((int (*)())atifsReplayTextureOps)(ctx,slotRecord,shader[3] >> 0x10 & 0xff,shader + (shader[3] & 0xffff));
+  ((int (*)())atifsReplayColorAlphaOps)(ctx,slotRecord,shader[4] >> 0x10 & 0xff,shader + (shader[4] & 0xffff));
   glEndFragmentShaderATI_impl(ctx);
   compiledProgram = gld_getFragmentShaderKind(ctx);
   *(undefined4 *)(ctx + 0x27b8) = compiledProgram;

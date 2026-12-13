@@ -1538,7 +1538,7 @@ loopSetContextRecord:
       if (scratchInt4 != 0) {
         if (contextRecord[3] != programObject[5]) {
           contextRecord[3] = programObject[5];
-          scratchInt4 = atifsReplayProgram(ctx + 0x240,*(undefined4 *)(*programObject + 4));
+          scratchInt4 = atifsReplayProgram(ctx + 0x240,*(undefined4 *)(*programObject + 4),contextRecord + 5);
           if (scratchInt4 == 0) {
             return 0;
           }
