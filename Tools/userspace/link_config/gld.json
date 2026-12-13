@@ -22,11 +22,15 @@
  "extra_c": [
   "/* The stock's crt atexit shim (FUN_00002748 -> FUN_000023a8: the statically linked libgcc registry, keymgr key 14) registers every function-static destructor with the image itself as",
   "   owner, so dlclose runs them (Tests/userspace/unload_test.c: the stock runs a handler registered through it DURING dlclose; libSystem's atexit(fn) runs it at process exit,",
-  "   after the image is unmapped). __cxa_atexit(fn, 0, header) is the same contract: dyld runs __cxa_finalize(header) on dlclose. issue #69 criterion 3 */",
+  "   after the image is unmapped). __cxa_atexit(fn, 0, header) is the same contract: dyld runs __cxa_finalize(header) on dlclose. issue #69 criterion 3.",
+  "   The header is taken at run time with dladdr (the image's own mach header = dli_fbase): a link-time &__mh_bundle_header is an absolute 0 under the static code model of #315",
+  "   (-fno-pic -mno-dynamic-no-pic, nothing slides it) and registered every destructor with owner 0 (#334). */",
   "extern int __cxa_atexit(void (*)(void *), void *, void *);",
-  "extern char gld_mach_header asm(\"__mh_bundle_header\");",
+  "typedef struct { const char *dli_fname; void *dli_fbase; const char *dli_sname; void *dli_saddr; } gld_dl_info;",
+  "extern int dladdr(const void *, gld_dl_info *);",
+  "static void *gld_dso_handle;",
   "int gld_atexit_shim(void (*f)(void)) asm(\"_gld_atexit_shim\");",
-  "int gld_atexit_shim(void (*f)(void)) { return __cxa_atexit((void (*)(void *))f, 0, &gld_mach_header); }"
+  "int gld_atexit_shim(void (*f)(void)) { if (!gld_dso_handle) { gld_dl_info d; if (dladdr((const void *)gld_atexit_shim, &d)) gld_dso_handle = d.dli_fbase; } return __cxa_atexit((void (*)(void *))f, 0, gld_dso_handle); }"
  ],
  "frame_blocks": {
   "gld_readbackTextureLevel": {
