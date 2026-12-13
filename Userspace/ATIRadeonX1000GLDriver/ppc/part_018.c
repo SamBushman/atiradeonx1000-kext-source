@@ -3117,37 +3117,22 @@ code_r0x000cb214:
   case 0x5b:
     calleeArg = 1;
     goto setCompileRecordAlias;
+  /* Opcode 0x28 (the end-of-program shadow-state marker; every IL producer appends exactly one) is a plain
+   * single-word opcode in the stock sizing pass too (stock jump table 0xcb240, entry 0x28 -> 0xcb9f8, the same
+   * target as 0x27/0x29/0x2a/0x2b). The state-dependent output of ilEmitShadowStateTokens, written for this token
+   * by the write pass, is budgeted by the stock sizing tail below from the same ilUsageState fields it reads
+   * (featureSelector, perOutputFlags, isFragmentProgram, neverSetFlagA..F/I, oneWord). A former rebuilt-only
+   * `extraOutputWords += 110` here (issue #64 "crash #3") double-counted that budget; removed, see
+   * EVIDENCE_332_overrun.md. */
   case 6:
   case 0x10:
   case 0x27:
+  case 0x28:
   case 0x29:
   case 0x2a:
   case 0x2b:
   case 0x4b:
   case 0x53:
-    readCursor = scanCursor + 1;
-    readCursorB = readCursor;
-    goto nextToken;
-  /* issue #64 live-repro (crash #3, use-after-free): opcode 0x28 was lumped in with the
-   * trivial single-word opcodes above in THIS sizing pass, contributing nothing extra to
-   * extraOutputWords (the buffer's extra-output-words budget). But the WRITE pass's real case 0x28
-   * (below, `constRecordPtr = ilEmitShadowStateTokens(...); *constRecordPtr = tokenWord;`) calls ilEmitShadowStateTokens,
-   * which - depending on live per-context state read from ilUsageState/compileOutput - can emit far
-   * more than one output word: tallying every conditional block in ilEmitShadowStateTokens (part_018.c),
-   * its worst case is 110 words (60 from the first *(compileOutput+0x22fc)!=0 block's three
-   * sub-loops, 24 from the *(compileOutput+0x21d0)!=0 loop, 12 from the unconditional third loop,
-   * 5 from the 0x220c/0x2204/0x2234 block, 9 from the final 0x2218/0x2220/0x2234 block),
-   * plus the caller's own extra `*constRecordPtr = tokenWord` word already covered by this
-   * opcode's baseline 1-word allowance. Live-verified on real hardware: with a watchpoint on
-   * the corrupted freed heap block, `info locals` inside ilRewriteForTextureState at the exact fault
-   * showed constRecordPtr (the write's destination pointer, i.e. ilEmitShadowStateTokens's real return value)
-   * equal to the corrupted address, and tokenWord (the value written) equal to 0x28 - the
-   * opcode number itself, confirming this exact call site. Splitting 0x28 out and adding its
-   * real worst-case bonus here (matching the existing extraOutputWords/shadowExtraWords bonus pattern used by
-   * cases 0x24/0x5d/0x5e above) so the command buffer is sized for what this opcode can
-   * actually emit. */
-  case 0x28:
-    extraOutputWords = extraOutputWords + 110;
     readCursor = scanCursor + 1;
     readCursorB = readCursor;
     goto nextToken;
