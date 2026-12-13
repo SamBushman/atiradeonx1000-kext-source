@@ -5311,10 +5311,10 @@ void _glRectd_Exec(int glContext,double x1,double y1,double x2,double y2,double 
     return;
   }
   ((void (*)())_glBegin_Exec)(glContext,9,x1,y1,x2,y2,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
-  ((int (*)())_glVertex2d_Exec)(glContext,x1,y1);
-  ((int (*)())_glVertex2d_Exec)(glContext,x2,y1);
-  ((int (*)())_glVertex2d_Exec)(glContext,x2,y2);
-  ((int (*)())_glVertex2d_Exec)(glContext,x1,y2);
+  ((void (*)())_glVertex2d_Exec)(glContext,x1,y1);
+  ((void (*)())_glVertex2d_Exec)(glContext,x2,y1);
+  ((void (*)())_glVertex2d_Exec)(glContext,x2,y2);
+  ((void (*)())_glVertex2d_Exec)(glContext,x1,y2);
   _glEnd_Exec(glContext);
   return;
 }

@@ -2496,7 +2496,7 @@ float * _glVertex2d_Comp(undefined4 glContext,double x,double y)
 void _glVertex2d_CompExec(undefined4 glContext,double x,double y)
 {
   ((float * (*)())_glVertex2d_Comp)(glContext,x,y);
-  ((int (*)())_glVertex2d_Exec)(glContext,x,y);
+  ((void (*)())_glVertex2d_Exec)(glContext,x,y);
   return;
 }
 
@@ -2536,7 +2536,7 @@ void _glVertex2dv_CompExec(glContext, v)
   undefined4 v;
 {
   ((int (*)())_glVertex2dv_Comp)(glContext,v);
-  ((int (*)())_glVertex2dv_Exec)(glContext,v);
+  ((void (*)())_glVertex2dv_Exec)(glContext,v);
   return;
 }
 
@@ -2577,7 +2577,7 @@ void _glVertex3dv_CompExec(glContext, v)
   undefined4 v;
 {
   ((int (*)())_glVertex3dv_Comp)(glContext,v);
-  ((int (*)())_glVertex3dv_Exec)(glContext,v);
+  ((void (*)())_glVertex3dv_Exec)(glContext,v);
   return;
 }
 
@@ -2615,7 +2615,7 @@ void _glVertex4d_Comp(undefined4 glContext,double x,double y,double z,double w)
 void _glVertex4d_CompExec(undefined4 glContext,double x,double y,double z,double w)
 {
   ((void (*)())_glVertex4d_Comp)(glContext,x,y,z,w);
-  ((int (*)())_glVertex4d_Exec)(glContext,x,y,z,w);
+  ((void (*)())_glVertex4d_Exec)(glContext,x,y,z,w);
   return;
 }
 
@@ -2657,7 +2657,7 @@ void _glVertex4dv_CompExec(glContext, v)
   undefined4 v;
 {
   ((int (*)())_glVertex4dv_Comp)(glContext,v);
-  ((int (*)())_glVertex4dv_Exec)(glContext,v);
+  ((void (*)())_glVertex4dv_Exec)(glContext,v);
   return;
 }
 
@@ -2678,7 +2678,7 @@ float * _glVertex2f_Comp(undefined4 glContext,float x,float y)
 void _glVertex2f_CompExec(undefined4 glContext,float x,float y)
 {
   ((float * (*)())_glVertex2f_Comp)(glContext,x,y);
-  ((int (*)())_glVertex2f_Exec)(glContext,x,y);
+  ((void (*)())_glVertex2f_Exec)(glContext,x,y);
   return;
 }
 
@@ -2718,7 +2718,7 @@ void _glVertex2fv_CompExec(glContext, v)
   undefined4 v;
 {
   ((int (*)())_glVertex2fv_Comp)(glContext,v);
-  ((int (*)())_glVertex2fv_Exec)(glContext,v);
+  ((void (*)())_glVertex2fv_Exec)(glContext,v);
   return;
 }
 
@@ -2759,7 +2759,7 @@ void _glVertex3fv_CompExec(glContext, v)
   undefined4 v;
 {
   ((int (*)())_glVertex3fv_Comp)(glContext,v);
-  ((int (*)())_glVertex3fv_Exec)(glContext,v);
+  ((void (*)())_glVertex3fv_Exec)(glContext,v);
   return;
 }
 

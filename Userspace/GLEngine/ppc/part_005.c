@@ -2856,7 +2856,7 @@ void _gleBeginLineStripRenderTCL(glContext)
 void _glVertex3d_CompExec(undefined4 glContext,double x,double y,double z)
 {
   ((float * (*)())_glVertex3d_Comp)(glContext,x,y,z);
-  ((int (*)())_glVertex3d_Exec)(glContext,x,y,z);
+  ((void (*)())_glVertex3d_Exec)(glContext,x,y,z);
   return;
 }
 

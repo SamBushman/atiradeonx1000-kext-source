@@ -27,7 +27,7 @@ void _glNormal3f_Exec(int glContext,float nx,float ny,float nz)
 void _glVertex3f_CompExec(undefined4 glContext,float x,float y,float z)
 {
   ((float * (*)())_glVertex3f_Comp)(glContext,x,y,z);
-  ((int (*)())_glVertex3f_Exec)(glContext,x,y,z);
+  ((void (*)())_glVertex3f_Exec)(glContext,x,y,z);
   return;
 }
 
