@@ -44,3 +44,18 @@ So the only change that turns the difference into agreement is the extra static 
 
 ## Addendum: baseline `__ZNSs6assignEmc` long-alarm rerun (`assign_long_alarm.txt`)
 Single-function run with the baseline plain ledger: ALARM_US=300000 (load 7.7): 0 differ, 0 ndtrials; ALARM_US=5000000 twice: 0 differ, 0 ndtrials. The discarded trial of the full run does not recur in isolation, and with a 5 s alarm trial 0 (n=64 MiB) agrees stock vs rebuilt: no hidden difference.
+
+## Addendum: F13 v18 plain, second differing row `_pow_10` (F13 plain: 473f/5676t, 2 differ, 0 ndtrials)
+
+Row 2 = `_pow_10` (i->v): trial 2 args `5005ec84 0 5001bdf4 a227323c 312`: "REBUILT READS UNINITIALISED STACK ... st 14/0 r3 00000000/00000004 dg 196239be/196239be", stock st=14. Digest and the arena are equal; the only difference is status 14 (SIGALRM, the 0.3 s watchdog) in ONE of the runs. F12 recount and the original gate: not a DIFF row (the status-14 trial happens at random). Runs (F13, G5 load 6.7-8.7; `pow10_classification_runs.txt`):
+
+| run | result |
+|---|---|
+| 12 trials, default alarm, 3 runs | run1: 1 differ (trial 2 as above) + 1 ndtrial; run2: 0 differ; run3: 1 differ (trial 11, stock st=14, rebuilt st=0). The failing trial changes from run to run |
+| 12 trials, ALARM_US=5000000, 2 runs | 0 differ, 0 ndtrials both |
+| stock-copy control (stock vs a byte copy of stock, col4=col3), 12 trials | 1 differ (trial 1: stock st=14, "rebuilt" st=0): the same signature with identical code on both sides |
+| 300 trials rebuilt, default alarm | 1 function differs (26 of 300 trials), 21 ndtrials discarded; every ND/DIFF trial is st=14 against st=0 with equal r3 and digest on the completed side, in either image, in either run order |
+| 300 trials stock-copy control, default alarm | 1 differs (16 of 300), 20 ndtrials, identical pattern |
+| 300 trials rebuilt, ALARM_US=5000000 | **0 differ, 0 ndtrials** |
+
+Classification: **0.3 s watchdog under load, not a rebuilt difference and not a layout-dependent pointer.** The stock-vs-stock control reproduces the row at the same layout; with a 5 s alarm 300/300 trials agree and no trial is discarded. (Side effect worth noting for every recount: at load 7-8 `_pow_10` has a ~7% chance per trial of exceeding 0.3 s, so rows flagged only by status 14 under this load need the control/long-alarm pair before they count.)
