@@ -8846,7 +8846,8 @@ loopSetIsReady:
           if ((((edge[2] == 0) &&
                (checkOrProducerEdge = *edge,
                *(int *)(*(int *)(checkOrProducerEdge + 0x38) + 0x158) == *(int *)(scheduler + 0x10))) &&
-              (producerIsFetchClass = (**(code **)(**(int **)(scheduler + 0xc) + 0x20))(*(int **)(scheduler + 0xc)),
+              (producerIsFetchClass = (**(code **)(**(int **)(scheduler + 0xc) + 0x20))
+                                    (*(int **)(scheduler + 0xc),*(undefined4 *)(checkOrProducerEdge + 0x38)),
               producerIsFetchClass != 0)) &&
              ((edge[7] != 0 && (*(int *)(scheduler + 0x124) <= *(int *)(checkOrProducerEdge + 0x2c)))))
           goto loopSetIsReady;
