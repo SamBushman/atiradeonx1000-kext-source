@@ -1,0 +1,17 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+38	gld_fillCapsBlock	17750	17750	748	ipp	v
+75	gld_texelBytes	30f00	30f00	88	ip	i
+76	gld_getTextureFormatInfo	30f60	30f60	492	ipnnp	v
+77	gldTextureFormatLookup	31170	31170	164	nippppppp	v
+79	gld_makeTextureResidentOrDelete	341a0	341a0	92	piiiii	i
+106	gldValidatePointSize	4ed90	4ed90	692	p	v
+249	arbfpFetchParameterValue	8ebb0	8ebb0	4284	pppi	i
+297	gld_updateSampleCoverage	a5ec0	a5ec0	620	p	v
+303	gld_updateTextureUnitState	a7ee0	a7ee0	980	pn	v
+524	ConstRecord__insertSwizzleVariants	f4ddc	f4ddc	512	pnp	v
+548	IRInst__unlinkAndClearFlag0	10401c	10401c	56	p	v
+632	IRInst__scaleByOutputScale	10aee8	10aee8	80	ppi	v
+760	BitSet__setBit42c	13056c	13056c	40	pn	v
+1024	R300VMachineAssembler__transitionState	19a568	19a568	176	pn	v
+1028	R300VMachineAssembler__vslot43_beginLoop	19a8d4	19a8d4	128	pp	v
+1051	R520MachineAssembler__setRsTexCoordFields	19f0cc	19f0cc	68	pniiii	v

@@ -1,0 +1,16 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+1	_gldDestroyFence	79f0	79f0	76	pp	v	-
+3	_gldDestroyFramebuffer	7cf0	7cf0	96	pn	v	-
+11	gld_emitDirtyStatePackets	22eb0	22eb0	536	pp	v	-
+20	gld_createInternalTexture	30c50	30c50	684	pnnniiin	i	-
+191	arbEmitRecord1Src_op47	85bf0	85bf0	424	pnnpnnpp	v	-
+345	ConstRecord__insertSwizzleVariants	f4ddc	f4ddc	512	pnp	v	0:8
+513	Inst__foldChainedDest_001494dc	1494dc	1494dc	2168	ppp	i	0:0:64,0:0:14,0:0:50,0:80,0:14
+562	Scheduler__assignFreshVirtualRegister	1659fc	1659fc	384	pp	v	1:38:0:50,1:38:80,1:38:14,1:38
+659	PackState__placeSourcesRecursive	18bc94	18bc94	1332	pnpp	i	2:0:0:50,2:0:80,2:0:14
+660	ConstantSlots__tryAddToRow	18c7f4	18c7f4	396	ppn	i	1:0:50,1:80,1:14
+661	ConstantSlots__tryAssignSourceToBothHalves	18c980	18c980	1112	ppp	i	0:18:0:50,0:18:80,0:18:14,1:0:50,1:80,1:14,0:24:0:50,0:24:80,0:24:14,2:0:50,2:80,2:14
+662	ConstantSlots__tryAssignPair	18cdd8	18cdd8	1456	pppn	i	1:0:50,1:80,1:14,2:0:50,2:80,2:14
+663	ConstantSlots__tryAssignSingle	18d388	18d388	300	ppn	i	1:0:50,1:80,1:14
+668	R300SchedModel__vslot12	18f674	18f674	432	pp	v	1:0:50,1:80,1:14,1:0:5c,1:0:28
+671	R300VSchedModel__vslot17	18fd34	18fd34	972	pp	v	1:38:0:50,1:38:80,1:38:14,1:38:0:88,1:38:0:14,0:0:4c
