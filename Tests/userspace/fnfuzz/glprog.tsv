@@ -153,9 +153,9 @@
 151	_InterpreterTextureSamplerLoadTexel3D	97bd5698	dc3b8	204	nnppp	v
 152	_InterpreterNoiseGeneratorSmoothHermiteCurve	97bd58bc	dc848	156	ipp	v
 153	_InterpreterNoiseGeneratorInterpolate	97bd5958	dc9dc	100	ipppp	v
-154	_InterpreterNoiseGeneratorInterpolatedNoise1D	97bd59bc	dcb14	476	ii	v
-155	_InterpreterNoiseGeneratorInterpolatedNoise2D	97bd5b98	dd02c	544	ii	v
-156	_InterpreterNoiseGeneratorInterpolatedNoise3D	97bd5db8	dd684	784	ii	v
+154	_InterpreterNoiseGeneratorInterpolatedNoise1D	97bd59bc	dcb14	476	ii	d
+155	_InterpreterNoiseGeneratorInterpolatedNoise2D	97bd5b98	dd02c	544	ii	d
+156	_InterpreterNoiseGeneratorInterpolatedNoise3D	97bd5db8	dd684	784	ii	d
 157	_InterpreterRasterOpMachineInitialise	97bd63f0	de8f4	16	p	v
 158	_InterpreterRasterOpMachine_DepthTest	97bd6414	de98c	236	p	v
 159	_InterpreterRasterOpMachineCalculateBlendingFactors	97bd78f4	e1590	664	ipppp	v
@@ -325,7 +325,7 @@
 323	_PPParserParseAddressDestination	97c114c0	161b28	348	np	v
 324	_PPParserParseBranchCondition	97c1161c	161e28	972	npn	v
 325	_PPParserParseAddressSourceVar	97c119e8	162578	140	np	v
-326	_pow_10	97c12464	163778	156	i	v
+326	_pow_10	97c12464	163778	156	i	d
 327	__ZNKSs7_M_iendEv	97c13290	16567c	20	pp	v
 328	__ZNSs7_M_leakEv	97c132b0	1656f8	20	p	v
 329	__ZNKSs7_M_foldEmm	97c13334	165804	100	nnnn	v
