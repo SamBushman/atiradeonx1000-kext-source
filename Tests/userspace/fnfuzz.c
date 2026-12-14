@@ -14,6 +14,7 @@
  * the stock disagrees with itself (uninitialised stack, time, heap addresses) is dropped as nondeterministic.
  * Output: one line per function with a difference, a summary, RESULT. A function whose every trial ended in a signal in both images is reported as uninformative. */
 #include "safe_fork.h"
+#include "triallog_sync.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -968,15 +969,16 @@ static void bc(const char *fmt, ...) {
 static void trial_log(const cand_t *c, unsigned seed, int mode, int img) {
     { static int last_id = -12345; if (c->id != last_id) { last_id = c->id; bc("ROW id %d %s", c->id, c->name); } bc("T id %d seed %u mode %d img %c", c->id, seed, mode, img ? 'R' : 'S'); }
     /* FNFUZZ_TRIALLOG=file: append (and flush to disk) one line BEFORE each child is forked, so a kernel panic that takes the machine down leaves the trial, image and seed that was running as the last line */
-    static int lfd = -2; static unsigned long nrun;
+    static int lfd = -2, every = -1; static unsigned long nrun;   /* FNFUZZ_TRIALLOG_EVERY=N: fsync only every Nth trial (default 1: before every fork) */
+    if (every < 0) every = triallog_every(getenv("FNFUZZ_TRIALLOG_EVERY"));
     if (lfd == -2) { const char *f = getenv("FNFUZZ_TRIALLOG"); lfd = f ? open(f, O_WRONLY | O_CREAT | O_APPEND, 0644) : -1; }
     if (lfd < 0) return;
     char b[160]; int n = snprintf(b, sizeof b, "RUN %lu id %d seed %u mode %d img %c fill2 %d alarm %u\n", ++nrun, c->id, seed, mode, img ? 'R' : 'S', use_fill2, alarm_us);
     (void)!write(lfd, b, n);
 #ifdef F_FULLFSYNC
-    if (getenv("FNFUZZ_TRIALLOG_FULL")) fcntl(lfd, F_FULLFSYNC, 0);   /* the default is plain fsync: cheap, and the line still reaches the disk before the fork */
+    if (triallog_sync_now(nrun, every) && getenv("FNFUZZ_TRIALLOG_FULL")) fcntl(lfd, F_FULLFSYNC, 0);   /* the default is plain fsync: cheap, and the line still reaches the disk before the fork */
 #endif
-    fsync(lfd);
+    if (triallog_sync_now(nrun, every)) fsync(lfd);
 }
 static int run_one(void *fn, const cand_t *c, unsigned seed, int mode, int img, result_t *out) {
     trial_log(c, seed, mode, img);
