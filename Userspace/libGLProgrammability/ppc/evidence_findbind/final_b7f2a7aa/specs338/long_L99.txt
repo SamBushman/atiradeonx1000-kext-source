@@ -1,0 +1,27 @@
+# glp_findattrib_long_L99 - #338 v4: one-bucket attribute table holding the entry '_bka3_r26846p7q9m2i0hz2uep1enthjxjqi3ogz5kok16zv0mwufxbv932byv7s6ehogfqrclri1qzj865ufrdl1erbfqfoeqh3av90r_1'; lookup name of length 99
+type FHNAME 0x200
+  istr 0x00 _bka3_r26846p7q9m2i0hz2uep1enthjxjqi3ogz5kok16zv0mwufxbv932byv7s6ehogfqrclri1qzj865ufrdl1erbfqfoeqh3av90r_1
+type FHIND 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 0 0
+  u32 0x04 0 0
+  ptr 0x08 FHNAME
+  u32 0x0c 9871 9871
+  u32 0x10 107 107
+  u32 0x2c 0 1
+type FHKT 0x40
+  randfill 0x00 0x40 65536
+  ptr 0x00 FHIND
+  ptr 0x04 FHIND
+  ptr 0x08 FHIND
+  ptr 0x0c FHIND
+type FHTAB 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 1 1
+  ptr 0x10 FHKT
+  ptr 0x18 FHKT
+type FHLOOK 0x200
+  istr 0x00 r26846p7q9m2i0hz2uep1enthjxjqi3ogz5kok16zv0mwufxbv932byv7s6ehogfqrclri1qzj865ufrdl1erbfqfoeqh3av90r
+func BindingTable__FindAttribBindingLocationByName
+  arg 0 ptr FHTAB
+  arg 1 ptr FHLOOK

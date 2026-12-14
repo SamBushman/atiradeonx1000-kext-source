@@ -1,0 +1,27 @@
+# glp_findattrib_long_L2 - #338 v4: one-bucket attribute table holding the entry '_bka3_jz_1'; lookup name of length 2
+type FHNAME 0x200
+  istr 0x00 _bka3_jz_1
+type FHIND 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 0 0
+  u32 0x04 0 0
+  ptr 0x08 FHNAME
+  u32 0x0c 915 915
+  u32 0x10 10 10
+  u32 0x2c 0 1
+type FHKT 0x40
+  randfill 0x00 0x40 65536
+  ptr 0x00 FHIND
+  ptr 0x04 FHIND
+  ptr 0x08 FHIND
+  ptr 0x0c FHIND
+type FHTAB 0x40
+  randfill 0x00 0x40 65536
+  u32 0x00 1 1
+  ptr 0x10 FHKT
+  ptr 0x18 FHKT
+type FHLOOK 0x200
+  istr 0x00 jz
+func BindingTable__FindAttribBindingLocationByName
+  arg 0 ptr FHTAB
+  arg 1 ptr FHLOOK

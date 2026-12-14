@@ -1,0 +1,9 @@
+== class miss (stock = img S, 200 calls; rebuilt = img R, 200 calls)
+img R: per call malloc 2.00 free 2.00
+img S: per call malloc 2.00 free 2.00
+== class hit (stock = img S, 200 calls; rebuilt = img R, 200 calls)
+img R: per call malloc 2.00 free 2.00
+img S: per call malloc 2.00 free 2.00
+== class bka (stock = img S, 200 calls; rebuilt = img R, 200 calls)
+img R: per call malloc 2.00 free 2.00
+img S: per call malloc 2.00 free 2.00

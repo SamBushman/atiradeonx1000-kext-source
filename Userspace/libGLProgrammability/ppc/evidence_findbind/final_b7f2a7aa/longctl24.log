@@ -1,0 +1,333 @@
+== #336 L=116 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=116 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=116 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=42f17294 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=38091752
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=116 MALLOCLOG name-buffer malloc sizes (R) [expect 117 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 117;  40 120;
+   SIZEPROOF L=116: OK (40 mallocs of 117)
+== #336 L=117 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=117 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=117 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=c2c443a9 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=adf95a83
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=117 MALLOCLOG name-buffer malloc sizes (R) [expect 118 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 118;  40 121;
+   SIZEPROOF L=117: OK (40 mallocs of 118)
+== #336 L=118 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=118 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=118 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=4bc0283e | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=c38bd3c5
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=118 MALLOCLOG name-buffer malloc sizes (R) [expect 119 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 119;  40 122;
+   SIZEPROOF L=118: OK (40 mallocs of 119)
+== #336 L=200 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=200 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=200 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=4bbf8a81 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=f843a035
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=200 MALLOCLOG name-buffer malloc sizes (R) [expect 201 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 201;  40 204;
+   SIZEPROOF L=200: OK (40 mallocs of 201)
+== #336 L=501 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=501 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=501 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=406bcf64 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=4761143c
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=501 MALLOCLOG name-buffer malloc sizes (R) [expect 502 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 502;  40 505;
+   SIZEPROOF L=501: OK (40 mallocs of 502)
+== #336 L=502 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=502 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=502 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=7b875eef | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=aedd2d21
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=502 MALLOCLOG name-buffer malloc sizes (R) [expect 503 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 503;  40 506;
+   SIZEPROOF L=502: OK (40 mallocs of 503)
+== #336 L=600 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=600 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=600 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=588b3795 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=a0a318c5
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=600 MALLOCLOG name-buffer malloc sizes (R) [expect 601 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 601;  40 604;
+   SIZEPROOF L=600: OK (40 mallocs of 601)
+== #336 L=1000 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=1000 stock-copy control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #336 L=1000 mismatch control
+SPEC BindingTable__FindUniformBindingByName: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindUniformBindingByName   97bb17a8 (pp->v, 200 trials: 31 differ, 169 agree) trial 17 mode 0: stock st=0 r3=00000000 dg=4bd23128 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=07c5f1f8
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=129fc7d7 | rebuilt st=11 r3=00000000 f1=0000000000000000 dg=f5000482
+fnfuzz: 2 functions, 400 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+== #336 L=1000 MALLOCLOG name-buffer malloc sizes (R) [expect 1001 present]
+  40 4;  40 5;  40 6;  40 7;  40 8;  80 10;  40 11;  40 14; 120 16;  40 56;  40 1001;  40 1004;
+   SIZEPROOF L=1000: OK (40 mallocs of 1001)
+== #338 long_C2J0_L100 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_C2J0_L100 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=c4ffb3b6 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=47c7bf0b
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_C2J0_L100:   40 56;  40 101;  (name length from spec: 100)
+== #338 long_C2J0_L5 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_C2J0_L5 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=47457bb0 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=167f8fbb
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_C2J0_L5:   40 6;  40 56;  (name length from spec: 5)
+== #338 long_C4J3_L7 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_C4J3_L7 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=4a35f9d2 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=c51f829d
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_C4J3_L7:   40 8;  40 56;  (name length from spec: 7)
+== #338 long_L1 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L1 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=6082606c | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=8359da64
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L1:   40 2;  40 56;  (name length from spec: 1)
+== #338 long_L100 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L100 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=f348ec17 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=a801bbd4
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L100:   40 56;  40 101;  (name length from spec: 100)
+== #338 long_L101 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L101 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=1abf7f16 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=ede421b8
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L101:   40 56;  40 102;  (name length from spec: 101)
+== #338 long_L102 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L102 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=3c0bdc10 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=f4beacb7
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L102:   40 56;  40 103;  (name length from spec: 102)
+== #338 long_L130 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L130 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=11ffe9d7 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=84278e20
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L130:   40 56;  40 131;  (name length from spec: 130)
+== #338 long_L2 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L2 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=ff680b45 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=e8d9242c
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L2:   40 3;  40 56;  (name length from spec: 2)
+== #338 long_L50 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L50 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=7c53ab09 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=5cf67e2c
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L50:   40 51;  40 56;  (name length from spec: 50)
+== #338 long_L91 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L91 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=d5b19546 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=d9e03a96
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L91:   40 56;  40 92;  (name length from spec: 91)
+== #338 long_L92 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L92 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=1cf717da | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=0d990423
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L92:   40 56;  40 93;  (name length from spec: 92)
+== #338 long_L93 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L93 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=db4dc104 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=588e33f2
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L93:   40 56;  40 94;  (name length from spec: 93)
+== #338 long_L99 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_L99 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=a6d550d5 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=b902feb2
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_L99:   40 56;  40 100;  (name length from spec: 99)
+== #338 long_coll130 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_coll130 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=76855eb5 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=ae565d07
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_coll130:   40 56;  40 131;  (name length from spec: 130)
+== #338 long_coll5 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_coll5 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=ae99d0e7 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=4837d3d3
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_coll5:   40 6;  40 56;  (name length from spec: 5)
+== #338 long_coll50 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_coll50 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=851821d2 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=44e0c680
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_coll50:   40 51;  40 56;  (name length from spec: 50)
+== #338 long_coll99 stock-copy control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
+== #338 long_coll99 mismatch control
+SPEC BindingTable__FindAttribBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=132bac43 | rebuilt st=0 r3=ffffffff f1=0000000000000000 dg=eab08101
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+   SIZEPROOF long_coll99:   40 56;  40 100;  (name length from spec: 99)
+LONGCTLDONE

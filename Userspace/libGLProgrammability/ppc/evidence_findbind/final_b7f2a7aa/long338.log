@@ -1,0 +1,29 @@
+  40 long_L130 R malloc size 56
+  40 long_L130 R malloc size 131
+  40 long_L100 R malloc size 56
+  40 long_L100 R malloc size 101
+long_C2J0_L100: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_C2J0_L5: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_C4J3_L7: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L1: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L100: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L101: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L102: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L130: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L2: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L50: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L91: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L92: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L93: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_L99: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 600 seeds, stock in 0
+long_coll130: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 0 seeds, stock in 0
+long_coll5: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 0 seeds, stock in 0
+long_coll50: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 0 seeds, stock in 0
+long_coll99: new vs old k325 differing seeds: 0 of 600; new vs 119bd566: 0 of 600; new returns hit(!=ffffffff) in 0 seeds, stock in 0
+mismatch control long_L130: DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff 
+mismatch control long_L130: RESULT: FAIL
+mismatch control long_L101: DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff 
+mismatch control long_L101: RESULT: FAIL
+mismatch control long_L100: DIFF BindingTable__FindAttribBindingLocationByName 97bb0f58 (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff 
+mismatch control long_L100: RESULT: FAIL
+LONGDONE
