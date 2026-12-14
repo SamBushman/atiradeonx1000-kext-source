@@ -7,21 +7,21 @@ Source of the tables: `r1tally/exit_values_jt_full.py` (stock disassembly; follo
 | function | arms (table entries) | distinct arm targets | result |
 |---|---|---|---|
 | _AddOpToJumpTable | 33 | 2 | REVERTED to open: arms to 0x97c05ea0 may end with ARG3, the call at 0x97c05f78 or a loaded word (LOAD): not a call/arg-only source set |
-| _Blockify | 66 | 8 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
+| _Blockify | 66 | 8 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
 | _EmulateOp | 239 | 71 | REVERTED to open: 71 arm targets, 37 distinct call sources, each arm followed by 10-36 possible shared tail calls; r3 at exit = last call executed, not expressible by a hand edit with a frame-neutral gate |
 | _GetRegisterTypeInfo | 5 | 5 | FIXED: arms 0-3 return the chunk call result (4 call sites tracked in rr_), arm 4 and default return the entry arg |
-| _InterpreterRasterOpMachine_Blending | 10 | 10 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
+| _InterpreterRasterOpMachine_Blending | 10 | 10 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
 | _PPCRuntimeCompilerTestConditionRegisterAV | 8 | 8 | FIXED: arms 1-6 each end in one SwizzleRegisterAV call whose result is the exit r3 (6 sites tracked), arms 0/7/default entry arg |
-| _PPStreamChunkGetStream | 12 | 4 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| DeleteLinker | 0 | 0 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| DeleteCompiler | 0 | 0 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| TIntermUnary__traverse | 0 | 0 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| TIntermSymbol__traverse | 0 | 0 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| TGenericLinker__RemoveUnreachableFunctions | 6 | 6 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| TIntermConstantUnion__traverse | 0 | 0 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| _InterpreterRasterOpMachineCalculateBlendingFactors | 15 | 15 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| _InterpreterRasterOpMachineUpdateStencilBuffer | 8 | 8 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
-| _UpdateScope | 23 | 3 | no per-arm difference between the stock exit sources and the C (C tracks every call that can be the exit r3) / entry-arg only |
+| _PPStreamChunkGetStream | 12 | 4 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| DeleteLinker | 0 | 0 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| DeleteCompiler | 0 | 0 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| TIntermUnary__traverse | 0 | 0 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| TIntermSymbol__traverse | 0 | 0 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| TGenericLinker__RemoveUnreachableFunctions | 6 | 6 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| TIntermConstantUnion__traverse | 0 | 0 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| _InterpreterRasterOpMachineCalculateBlendingFactors | 15 | 15 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| _InterpreterRasterOpMachineUpdateStencilBuffer | 8 | 8 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
+| _UpdateScope | 23 | 3 | count-level match only: the C assigns rr_ at at least as many call sites as the stock has call sources (per-site mapping read, not machine-checked); arm sources are entry arg / the same call set for every arm |
 | _UnrollConstantLoopsSimple | 31 | 3 | reverted earlier (class C) |
 | yylex | 148 | 145 | not my edit (yylex returns token) |
 
