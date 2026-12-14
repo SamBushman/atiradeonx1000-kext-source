@@ -6,8 +6,8 @@ export FNFUZZ_ALARM_US=30000000 FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FN
 UB=$P/ctl3/ub_one.tsv
 flt() { grep -a "^DIFF\|^fnfuzz:\|^RESULT" | sed -e "s/ f1=[0-9a-f]*//" -e "s/ | args.*//" | cut -c1-300; }
 echo "== new image: $NEW"; ls -l $NEW | cut -c30-90
-for K in old new; do I=$OLD; [ $K = new ] && I=$NEW
-  FNFUZZ_RLOG=1 FNFUZZ_UTABCLS=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_spec.txt $FZ $UB $S $I 600 > $O/utab_$K.full 2>&1
+for K in old new; do I=$OLD; UBI=$P/ctl3/ub_one_k325.tsv; [ $K = new ] && { I=$NEW; UBI=$UB; }
+  FNFUZZ_RLOG=1 FNFUZZ_UTABCLS=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_spec.txt $FZ $UBI $S $I 600 > $O/utab_$K.full 2>&1
   echo "== utab spec, stock vs $K: "; flt < $O/utab_$K.full
   grep -a "^RLOG img R" $O/utab_$K.full | awk '{print $5, $7}' | sort -u > $O/r3_$K.txt; wc -l < $O/r3_$K.txt
 done
@@ -22,5 +22,5 @@ awk -F'\t' -v a=BindingTable__FindClientUniformBindingLocationByName -v b=Bindin
 awk -F'\t' 'BEGIN{OFS="\t"}{if(/^#anchor/){$4=$3}else if(!/^#/){$4=$3};print}' $O/ub2.tsv > $O/ub2_copy.tsv
 awk -F'\t' 'BEGIN{OFS="\t"} /^#/{h=h $0 "\n";next} {n++; row[n]=$0; rb[n]=$4} END{printf "%s", h; for(i=1;i<=n;i++){split(row[i],f,"\t"); j=(i==1)?2:1; f[4]=rb[j]; print f[1]"\t"f[2]"\t"f[3]"\t"f[4]"\t"f[5]"\t"f[6]"\t"f[7]}}' $O/ub2.tsv > $O/ub2_mis.tsv
 echo "== mismatch (rebuilt addr of the other row):"; FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_spec.txt $FZ $O/ub2_mis.tsv $S $NEW 600 2>&1 | flt
-for L in 116 117 118 200 501 502 600 1000; do for K in old new; do I=$OLD; [ $K = new ] && I=$NEW; echo "== long name $L stock vs $K"; FNFUZZ_RLOG=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_long$L.txt $FZ $UB $S $I 200 > $O/long${L}_$K.full 2>&1; flt < $O/long${L}_$K.full; grep -a "^RLOG img R" $O/long${L}_$K.full | awk '{print $7}' | sort | uniq -c | tr '\n' ' '; echo; done; done
+for L in 116 117 118 200 501 502 600 1000; do for K in old new; do I=$OLD; UBI=$P/ctl3/ub_one_k325.tsv; [ $K = new ] && { I=$NEW; UBI=$UB; }; echo "== long name $L stock vs $K"; FNFUZZ_RLOG=1 FNFUZZ_GRAPHSPEC=$P/glp_findbind_utab_long$L.txt $FZ $UBI $S $I 200 > $O/long${L}_$K.full 2>&1; flt < $O/long${L}_$K.full; grep -a "^RLOG img R" $O/long${L}_$K.full | awk '{print $7}' | sort | uniq -c | tr '\n' ' '; echo; done; done
 echo G336DONE
