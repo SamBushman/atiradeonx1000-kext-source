@@ -1859,6 +1859,25 @@ for c_, nm_, cur_, comp_ in m.dylibs:
     if f_ not in auto_flags:
         auto_flags.append(f_)
 if os.environ.get('COVERAGE'):      # function coverage of the rebuilt image (issue #65): every C function appends its image offset to $COV_FILE the first time a process enters it.
+    # #324 criterion 3 (Dec 2026): a function with a parameter named like a forwarded register (fwd*, passThrough*, forwarded*, stale*: the stock passes that incoming register on without
+    # using it) must not be instrumented: the entry hook call clobbers the volatile r5..r10 / f1..f13 before the forward and replaces a tail call by a call (libGL: 797 of 888 dispatch
+    # stubs differed between head and twin). Selection by the corpus's own parameter names (Tools/userspace/fwd_params_scan.py), listed in x_cov_excluded.txt.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fwd_params_scan as _fps
+    _excl = {}
+    for _pf in sorted(glob.glob(os.path.join(sys.argv[1], 'part_*.c')) + glob.glob(os.path.join(sys.argv[1], 'unowned_code', 'part_*.c'))):
+        for _n, _h in _fps.scan(open(_pf, errors='replace').read()): _excl[_n] = _h
+    _nmark = 0
+    for _lp in sorted(glob.glob(os.path.join(out, 'part_*.c'))):
+        _t = open(_lp, errors='replace').read(); _chg = [0]
+        def _mark(mm):
+            if mm.group(1) in _excl and 'no_instrument_function' not in mm.group(2):
+                _chg[0] += 1; return mm.group(0)[:mm.start(2) - mm.start(0)] + '__attribute__((no_instrument_function)) ' + mm.group(2)
+            return mm.group(0)
+        _t2 = re.sub(r'(?m)^/\* (\S+) @ 0x[0-9a-f]+ \(\d+ bytes\) \*/\n([^\n]*)', _mark, _t)
+        if _chg[0]: open(_lp, 'w').write(_t2); _nmark += _chg[0]
+    open(os.path.join(out, 'x_cov_excluded.txt'), 'w').write('# %d functions of the corpus not instrumented (forwarded-register parameters)\n' % len(_excl) + ''.join('%s\t%s\n' % (k, ','.join(v)) for k, v in sorted(_excl.items())))
+    print('COVERAGE: %d corpus functions with forwarded-register parameters, %d definitions marked no_instrument_function' % (len(_excl), _nmark))
     # (#181, 2026-12-11) The old crash of 3/141 glsl_test shaders in TParseContext::executeInitializer on this image was real C defects, fixed in the corpus:
     # functions that return r3 / forward r4 unchanged in stock were written with bare returns or dropped arguments and worked only by -O0 register luck,
     # which the hook calls break (they leave the function address in r3). Root cause list: Userspace/libGLProgrammability/ppc/EVIDENCE_glsl_differential.md;
