@@ -1,2 +1,2 @@
 grep -c '<TAB>trap' on otool -tV of the sbs image: b7f2a7aa=0 119bd566=0
-nm -u symbol lists (path header line excluded): identical, 65 undefined symbols
+nm -u symbol lists (path header line excluded): identical, 64 undefined symbols
