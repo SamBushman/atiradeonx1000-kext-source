@@ -26,15 +26,15 @@ static void onsig(int s) { longjmp(jb, s); }
 static int SEED; static int IARR[128]; static double DARR[64];
 extern void dsp_clear(void);
 /* (#324) argument-independent stack: the recorder's 24 stack words reach past the call's real stack arguments into words nothing wrote, i.e. residue of earlier calls; an instrumented
- * image leaves different residue (its entry hook calls dladdr/write), which would show as a difference without any argument having changed. Fill the stack below call_deep with a constant first. */
-static void __attribute__((noinline)) scrub_stack(void) { volatile unsigned buf[4096]; for (int i = 0; i < 4096; i++) buf[i] = 0xa5a5a5a5; }
+ * image leaves different residue (its entry hook calls dladdr/write), which would show as a difference without any argument having changed. Fill the stack below call_deep with a constant first (DSP_SCRUB=<hex word>; a second, different constant shows which words are residue). */
+static void __attribute__((noinline)) scrub_stack(unsigned c) { volatile unsigned buf[4096]; for (int i = 0; i < 4096; i++) buf[i] = c; }
 static void call_deep(dsp_entry *e, void *f, void **cc) {
     volatile char *pad = alloca(64);
     unsigned sp = (unsigned)&pad;
     if ((sp & 0xfff) < 0xa00) { call_deep(e, f, cc); return; }              /* keep the stub's frame in the same 4K page as the tag we store */
     ctx[0xab0 / 4] = sp - 0x100; *cc = ctx;
     dsp_clear();
-    if (getenv("DSP_SCRUB")) scrub_stack();
+    if (getenv("DSP_SCRUB")) scrub_stack((unsigned)strtoul(getenv("DSP_SCRUB"), 0, 16));
     e->call(f, IARR, DARR);
 }
 
