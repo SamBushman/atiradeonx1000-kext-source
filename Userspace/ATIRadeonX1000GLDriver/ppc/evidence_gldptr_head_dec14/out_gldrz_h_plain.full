@@ -1,0 +1,163 @@
+DT psnProgramToDecoded                      trial 104 mode 0: stock st=0 r3=500120d8 dg=2c1a836a | rebuilt st=0 r3=5000b8c2 dg=c522d6cc | args 50009664 5000b284 a58cc619 8 0
+DIFF psnProgramToDecoded                      c42f0 (pp->v, 150 trials: 1 differ, 149 agree) trial 104 mode 0: stock st=0 r3=500120d8 f1=0000000000000000 dg=2c1a836a | rebuilt st=0 r3=5000b8c2 f1=0000000000000000 dg=c522d6cc | args 50009664 5000b284 a58cc619 8 0 | dargs 4023d80000000000 400e000000000000 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT psnDumpPixelShader                       trial 7 mode 0: stock st=10 r3=00000000 dg=a3f955b9 | rebuilt st=0 r3=00000000 dg=a3f955b9 | args 50002ca0 0 5000c4e8 500151cc 38cccbb3
+DT psnDumpPixelShader                       trial 51 mode 0: stock st=10 r3=00000000 dg=20117d3e | rebuilt st=0 r3=00000000 dg=20117d3e | args 50008934 400000 5001bbc4 5000695c 0
+DT psnDumpPixelShader                       trial 110 mode 0 RUNINIT: stock st=0 r3=00000000 dg=2c8c9555 | rebuilt st=11 r3=00000000 dg=2c8c9555 | args 500114a0 100 50011300 500155fc 0
+DT psnDumpPixelShader                       trial 113 mode 0: stock st=10 r3=00000000 dg=b2f6964f | rebuilt st=0 r3=00000000 dg=b2f6964f | args 5000cd30 fffff 50018eb4 500185cc 8e4464f5
+DIFF psnDumpPixelShader                       d183c (pnppnppp->v, 150 trials: 4 differ, 146 agree) trial 7 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=a3f955b9 | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=a3f955b9 | args 50002ca0 0 5000c4e8 500151cc 38cccbb3 | dargs 3ff0000000000000 3ff0000000000000 c01d700000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Program__interpSlotOfIlType              trial 22 mode 0: stock st=0 r3=808326a0 dg=f22f683e | rebuilt st=0 r3=00000000 dg=f22f683e | args 50006e70 80000 fffffff6 c fffff
+DT Program__interpSlotOfIlType              trial 25 mode 0: stock st=0 r3=38639454 dg=05daf4ba | rebuilt st=0 r3=0012d934 dg=05daf4ba | args 50014784 10000 0 7 0
+DT Program__interpSlotOfIlType              trial 28 mode 0: stock st=0 r3=7fc9f378 dg=f756e31b | rebuilt st=0 r3=00000041 dg=f756e31b | args 50004530 ffff 500057c4 0 0
+DT Program__interpSlotOfIlType              trial 36 mode 0: stock st=0 r3=00000000 dg=b5cb4334 | rebuilt st=11 r3=00000000 dg=b5cb4334 | args 0 3fffff 0 fc3 0
+DT Program__interpSlotOfIlType              trial 41 mode 0: stock st=0 r3=7fc58670 dg=9d19be95 | rebuilt st=0 r3=00000000 dg=9d19be95 | args 5000f204 40000 4000000 2 fffffffb
+DT Program__interpSlotOfIlType              trial 62 mode 0: stock st=0 r3=00000000 dg=c425077b | rebuilt st=0 r3=00055b28 dg=c425077b | args df183549 8000 0 0 13651fe2
+DT Program__interpSlotOfIlType              trial 80 mode 0: stock st=11 r3=00000000 dg=cb386959 | rebuilt st=0 r3=00000000 dg=cb386959 | args 5000a96c 100000 0 8 2
+DT Program__interpSlotOfIlType              trial 107 mode 0: stock st=0 r3=38639454 dg=1b40813c | rebuilt st=0 r3=0012d934 dg=1b40813c | args fffffff4 10000 a 0 fffffff5
+DT Program__interpSlotOfIlType              trial 131 mode 0: stock st=0 r3=7fc58670 dg=8800dd40 | rebuilt st=0 r3=00000000 dg=8800dd40 | args 500099f0 40000 7b0cabf7 fffffff6 0
+DT Program__interpSlotOfIlType              trial 140 mode 0: stock st=0 r3=7fc58670 dg=6813b466 | rebuilt st=0 r3=00000000 dg=6813b466 | args 5001e4e4 40000 1 c4f1eeeb c
+DT Program__interpSlotOfIlType              trial 143 mode 0: stock st=0 r3=00000000 dg=1f531680 | rebuilt st=11 r3=00000000 dg=1f531680 | args a 400000 fffffff0 e2e 3
+DIFF Program__interpSlotOfIlType              ec258 (in->i, 150 trials: 11 differ, 139 agree) trial 22 mode 0: stock st=0 r3=808326a0 f1=0000000000000000 dg=f22f683e | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=f22f683e | args 50006e70 80000 fffffff6 c fffff | dargs 3fe0000000000000 40b48b6db6db6db7 bfd0000000000000 bff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Program__laneKindOfIlType                trial 3 mode 0: stock st=0 r3=00000000 dg=eb064691 | rebuilt st=0 r3=0009ff6c dg=eb064691 | args 500013ec ffff d7551bb6 e0d4bfd6 0
+DT Program__laneKindOfIlType                trial 4 mode 0: stock st=0 r3=7e000000 dg=cc13bebf | rebuilt st=0 r3=00000038 dg=cc13bebf | args 50018908 8000 3fffffff fffffff8 40000
+DT Program__laneKindOfIlType                trial 62 mode 0: stock st=0 r3=0400032d dg=11358974 | rebuilt st=0 r3=00000000 dg=11358974 | args f 4000 0 dc3706eb 4e658f6
+DT Program__laneKindOfIlType                trial 63 mode 0: stock st=0 r3=1a6e0002 dg=a55aac6e | rebuilt st=0 r3=00000946 dg=a55aac6e | args a 10000 5000d6c4 5000a8b8 3
+DT Program__laneKindOfIlType                trial 127 mode 0: stock st=0 r3=9181004c dg=e0589a6b | rebuilt st=0 r3=ff8a4000 dg=e0589a6b | args 500051c8 a4093275 40000000 fffffffc a64b1074
+DT Program__laneKindOfIlType                trial 145 mode 0: stock st=0 r3=409effe0 dg=912ea4a1 | rebuilt st=11 r3=00000000 dg=912ea4a1 | args 5000ba94 40000 7fffffff ec1c7bc8 38b8afe7
+DIFF Program__laneKindOfIlType                ec27c (in->i, 150 trials: 6 differ, 144 agree) trial 3 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=eb064691 | rebuilt st=0 r3=0009ff6c f1=0000000000000000 dg=eb064691 | args 500013ec ffff d7551bb6 e0d4bfd6 0 | dargs c0bad86db6db6db7 0000000000000000 c009e00000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Program__laneKindOfInterpSlot            trial 18 mode 0: stock st=0 r3=80430000 dg=bb320912 | rebuilt st=0 r3=0e010000 dg=bb320912 | args 1 20000 0 0 8
+DT Program__laneKindOfInterpSlot            trial 19 mode 0: stock st=0 r3=0400032d dg=88b2b48a | rebuilt st=0 r3=1a6e0002 dg=88b2b48a | args 5001d1d0 4000 50019e5c c 7ffff
+DT Program__laneKindOfInterpSlot            trial 25 mode 0: stock st=0 r3=75726365 dg=910c98e0 | rebuilt st=0 r3=00000000 dg=910c98e0 | args 500062f4 100000 40 868dc97e 0
+DT Program__laneKindOfInterpSlot            trial 26 mode 0: stock st=0 r3=9e029d03 dg=96bfc768 | rebuilt st=0 r3=00000031 dg=96bfc768 | args 5000abd0 8000 500048c8 fffffffb fffffff4
+DT Program__laneKindOfInterpSlot            trial 35 mode 0: stock st=0 r3=80430000 dg=56a3bf88 | rebuilt st=0 r3=0e010000 dg=56a3bf88 | args 8 20000 0 9415cbda 5000a26c
+DT Program__laneKindOfInterpSlot            trial 38 mode 0: stock st=0 r3=000000a8 dg=5b628c4b | rebuilt st=0 r3=00000000 dg=5b628c4b | args 50012238 3fff ccbcf6 5 0
+DT Program__laneKindOfInterpSlot            trial 43 mode 0: stock st=0 r3=4bff25f9 dg=dd218f76 | rebuilt st=0 r3=4800022c dg=dd218f76 | args 5001d0c4 a39129ac 4c4 f4c3f13 fffffff6
+DT Program__laneKindOfInterpSlot            trial 53 mode 0: stock st=0 r3=1a6e0002 dg=48d7db55 | rebuilt st=0 r3=0000001e dg=48d7db55 | args 5000c7dc ffff 5 9 100000
+DT Program__laneKindOfInterpSlot            trial 70 mode 0: stock st=0 r3=00000103 dg=7ed1d594 | rebuilt st=0 r3=00000041 dg=7ed1d594 | args 80 10000 223 fffffffa cb0
+DT Program__laneKindOfInterpSlot            trial 73 mode 0: stock st=0 r3=75726365 dg=077894f6 | rebuilt st=0 r3=00000000 dg=077894f6 | args 0 100000 1000 2 f7e4d705
+DT Program__laneKindOfInterpSlot            trial 80 mode 0: stock st=0 r3=80e10128 dg=6085ccb1 | rebuilt st=0 r3=00000000 dg=6085ccb1 | args 500182b8 80000 0 4 1000000
+DT Program__laneKindOfInterpSlot            trial 93 mode 0: stock st=0 r3=38420001 dg=dd59ce56 | rebuilt st=11 r3=00000000 dg=dd59ce56 | args 50001bd0 40000 33c18259 5001b9f4 fffffffe
+DT Program__laneKindOfInterpSlot            trial 95 mode 0: stock st=0 r3=000000a8 dg=92dca886 | rebuilt st=0 r3=00000000 dg=92dca886 | args fffffff2 3fff 0 0 8
+DT Program__laneKindOfInterpSlot            trial 103 mode 0: stock st=0 r3=75726365 dg=d8839946 | rebuilt st=0 r3=00000000 dg=d8839946 | args 50013024 100000 0 80000 aadb8b15
+DT Program__laneKindOfInterpSlot            trial 104 mode 0: stock st=0 r3=0400032d dg=4740ab4c | rebuilt st=0 r3=1a6e0002 dg=4740ab4c | args 5000aec0 4000 5001b1c4 c 0
+DIFF Program__laneKindOfInterpSlot            ec2a0 (in->i, 150 trials: 15 differ, 135 agree) trial 18 mode 0: stock st=0 r3=80430000 f1=0000000000000000 dg=bb320912 | rebuilt st=0 r3=0e010000 f1=0000000000000000 dg=bb320912 | args 1 20000 0 0 8 | dargs 402e900000000000 3fe0000000000000 c0bcd39249249249 c0c6481249249249 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Table__interpolatorKindToCode            trial 9 mode 0: stock st=0 r3=417e0000 dg=a003f7f8 | rebuilt st=0 r3=1a6e0002 dg=a003f7f8 | args 50018148 3fff 0 d5fc177f 10
+DT Table__interpolatorKindToCode            trial 97 mode 0: stock st=0 r3=fffcaf40 dg=ef110da3 | rebuilt st=0 r3=00000000 dg=ef110da3 | args 40000 7fff eb8832b0 0 0
+DT Table__interpolatorKindToCode            trial 104 mode 0: stock st=0 r3=1a6e0002 dg=7d404e37 | rebuilt st=0 r3=00000a45 dg=7d404e37 | args 0 ffff 5 ff 373d9f7
+DT Table__interpolatorKindToCode            trial 113 mode 0: stock st=0 r3=39400000 dg=231ec376 | rebuilt st=11 r3=00000000 dg=231ec376 | args 50017f90 40000 1 ffff fffffff0
+DT Table__interpolatorKindToCode            trial 134 mode 0: stock st=0 r3=65736f75 dg=9a4dfb0b | rebuilt st=0 r3=00000000 dg=9a4dfb0b | args 3fffffff fffff 4ea3f850 0 5000a9ac
+DT Table__interpolatorKindToCode            trial 138 mode 0: stock st=0 r3=39400000 dg=e62a7537 | rebuilt st=11 r3=00000000 dg=e62a7537 | args 5cd18936 40000 8000 50010640 4
+DT Table__interpolatorKindToCode            trial 139 mode 0: stock st=0 r3=39400000 dg=6e37bdef | rebuilt st=11 r3=00000000 dg=6e37bdef | args 500110ac 40000 800000 5c7b8a35 500173c0
+DT Table__interpolatorKindToCode            trial 149 mode 0: stock st=11 r3=00000000 dg=1eab583a | rebuilt st=0 r3=00000000 dg=1eab583a | args 5001773c c050108d 2 ea531c8 e1b13b62
+DIFF Table__interpolatorKindToCode            ec2c4 (in->i, 150 trials: 8 differ, 142 agree) trial 9 mode 0: stock st=0 r3=417e0000 f1=0000000000000000 dg=a003f7f8 | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=a003f7f8 | args 50018148 3fff 0 d5fc177f 10 | dargs 4019900000000000 3ff0000000000000 bff4000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__vectorWidthKind                 trial 16 mode 0: stock st=0 r3=00000015 dg=a3679c5d | rebuilt st=0 r3=00000016 dg=a3679c5d | args fffffffa 800000 fdf0516d 0 245e2aaf
+DT RegKind__vectorWidthKind                 trial 26 mode 0: stock st=0 r3=00000a3b dg=bb00e4f5 | rebuilt st=0 r3=00000016 dg=bb00e4f5 | args a3b 5000a38c 4fb7c438 1 d19
+DT RegKind__vectorWidthKind                 trial 33 mode 0: stock st=0 r3=00000015 dg=ae09f31c | rebuilt st=0 r3=00000016 dg=ae09f31c | args 1fffffff 8000 fffffffb 0 40000000
+DT RegKind__vectorWidthKind                 trial 34 mode 0: stock st=0 r3=00000015 dg=4083da3a | rebuilt st=0 r3=00000016 dg=4083da3a | args ffffffff ba977510 2 10000 fffffffc
+DT RegKind__vectorWidthKind                 trial 38 mode 0: stock st=0 r3=000fffff dg=90b4303e | rebuilt st=11 r3=00000000 dg=90b4303e | args fffff 0 0 0 0
+DT RegKind__vectorWidthKind                 trial 39 mode 0: stock st=0 r3=000fffff dg=abfbe937 | rebuilt st=11 r3=00000000 dg=abfbe937 | args fffff 100 df1c3136 1f 2c664e3
+DT RegKind__vectorWidthKind                 trial 47 mode 0: stock st=0 r3=00000015 dg=f3bae248 | rebuilt st=0 r3=00000016 dg=f3bae248 | args fffffff1 0 b 10 b9d
+DT RegKind__vectorWidthKind                 trial 57 mode 0: stock st=0 r3=00000016 dg=071a46b1 | rebuilt st=0 r3=00010000 dg=071a46b1 | args 10000 50013dd4 80000 3ffff 800000
+DT RegKind__vectorWidthKind                 trial 59 mode 0: stock st=0 r3=00000015 dg=2008cfc1 | rebuilt st=0 r3=00000016 dg=2008cfc1 | args fffffff 0 0 7f 0
+DT RegKind__vectorWidthKind                 trial 78 mode 0: stock st=0 r3=00000016 dg=fa17ec6c | rebuilt st=0 r3=00000400 dg=fa17ec6c | args 400 0 36a3bb17 0 3
+DT RegKind__vectorWidthKind                 trial 81 mode 0: stock st=0 r3=00000015 dg=91280cfc | rebuilt st=0 r3=00000016 dg=91280cfc | args fffffff4 40 f 40000 19b9b4de
+DT RegKind__vectorWidthKind                 trial 83 mode 0: stock st=0 r3=00000015 dg=4f8fe9be | rebuilt st=0 r3=00000016 dg=4f8fe9be | args fffffff7 b b0b36e3 1ffff 5
+DT RegKind__vectorWidthKind                 trial 89 mode 0: stock st=0 r3=00000016 dg=03ddebec | rebuilt st=0 r3=000007ff dg=03ddebec | args 7ff 0 4 0 0
+DT RegKind__vectorWidthKind                 trial 97 mode 0: stock st=0 r3=00000015 dg=e39e347a | rebuilt st=0 r3=00000016 dg=e39e347a | args fffffff3 5 50008fc8 be167f42 1
+DT RegKind__vectorWidthKind                 trial 98 mode 0: stock st=0 r3=00000015 dg=b8736625 | rebuilt st=0 r3=fffffffd dg=b8736625 | args fffffffd ffffffff 10000000 7fffff 1000000
+DT RegKind__vectorWidthKind                 trial 105 mode 0: stock st=0 r3=00000015 dg=475ef26a | rebuilt st=0 r3=00000016 dg=475ef26a | args fffffffa 1fffff b 200000 b58e430b
+DT RegKind__vectorWidthKind                 trial 119 mode 0: stock st=0 r3=00000015 dg=fd833564 | rebuilt st=0 r3=00000016 dg=fd833564 | args fffffff7 d50d1a33 6fde2ec6 15d1f086 fff
+DT RegKind__vectorWidthKind                 trial 121 mode 0: stock st=0 r3=000000ff dg=e22f205a | rebuilt st=0 r3=00000016 dg=e22f205a | args ff cc160a41 7 e 2
+DT RegKind__vectorWidthKind                 trial 137 mode 0: stock st=0 r3=00000016 dg=79239ff6 | rebuilt st=0 r3=f8f35c63 dg=79239ff6 | args f8f35c63 0 0 100 5000c58c
+DT RegKind__vectorWidthKind                 trial 141 mode 0: stock st=0 r3=00000015 dg=d578fc1f | rebuilt st=0 r3=00000016 dg=d578fc1f | args fffffff0 0 0 5 50016bf8
+DIFF RegKind__vectorWidthKind                 10406c (n->i, 150 trials: 20 differ, 130 agree) trial 16 mode 0: stock st=0 r3=00000015 f1=0000000000000000 dg=a3679c5d | rebuilt st=0 r3=00000016 f1=0000000000000000 dg=a3679c5d | args fffffffa 800000 fdf0516d 0 245e2aaf | dargs 3fe0000000000000 401a000000000000 0000000000000000 c008000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__laneSourceCount                 trial 15 mode 0: stock st=0 r3=00000001 dg=24a877b6 | rebuilt st=0 r3=00000002 dg=24a877b6 | args fffffff4 9 0 0 0
+DT RegKind__laneSourceCount                 trial 16 mode 0: stock st=11 r3=00000000 dg=2f6bc24f | rebuilt st=0 r3=00000000 dg=2f6bc24f | args 5fdc0dda 50010544 0 fffffff1 0
+DT RegKind__laneSourceCount                 trial 22 mode 0: stock st=0 r3=00000001 dg=e6a0d13a | rebuilt st=0 r3=00000002 dg=e6a0d13a | args fffffff5 5001a888 1ffffff fffffff7 2
+DT RegKind__laneSourceCount                 trial 29 mode 0: stock st=0 r3=00000001 dg=33fa8835 | rebuilt st=0 r3=00000002 dg=33fa8835 | args ffffffff bf45c77d 0 9 6
+DT RegKind__laneSourceCount                 trial 37 mode 0: stock st=0 r3=00000001 dg=4cec33d5 | rebuilt st=0 r3=00000002 dg=4cec33d5 | args fffffff0 50019d5c 5e04b27c 7 0
+DT RegKind__laneSourceCount                 trial 48 mode 0: stock st=0 r3=00000001 dg=c8817fc1 | rebuilt st=0 r3=00000002 dg=c8817fc1 | args ffffffff fffffff6 3 a910db02 5000213c
+DT RegKind__laneSourceCount                 trial 53 mode 0: stock st=0 r3=00000001 dg=7b71cfff | rebuilt st=0 r3=00000002 dg=7b71cfff | args fffffffb 0 0 0 0
+DT RegKind__laneSourceCount                 trial 64 mode 0: stock st=0 r3=00000001 dg=77a7342c | rebuilt st=0 r3=00000002 dg=77a7342c | args fffffffe 0 f 0 3
+DT RegKind__laneSourceCount                 trial 66 mode 0: stock st=0 r3=00000001 dg=17425d89 | rebuilt st=0 r3=00000002 dg=17425d89 | args fffffff5 0 0 50013200 0
+DT RegKind__laneSourceCount                 trial 70 mode 0: stock st=0 r3=00000001 dg=7f10ce25 | rebuilt st=0 r3=00000002 dg=7f10ce25 | args fffffff7 4 3 fffffff5 0
+DT RegKind__laneSourceCount                 trial 73 mode 0: stock st=0 r3=00000000 dg=544e9e1a | rebuilt st=0 r3=00000001 dg=544e9e1a | args 8000 fffffffb 0 5001ce14 2f8127ac
+DT RegKind__laneSourceCount                 trial 74 mode 0: stock st=0 r3=00000001 dg=d2d68533 | rebuilt st=0 r3=00000002 dg=d2d68533 | args 7fffffff fffffff1 c 3fffffff fffffffb
+DT RegKind__laneSourceCount                 trial 98 mode 0: stock st=0 r3=00000001 dg=d32d719e | rebuilt st=0 r3=00000002 dg=d32d719e | args fffffff8 0 fffffffc 0 8
+DT RegKind__laneSourceCount                 trial 123 mode 0: stock st=0 r3=00000001 dg=31c510ab | rebuilt st=0 r3=00000000 dg=31c510ab | args 80 5001750c fffffff4 0 1f
+DT RegKind__laneSourceCount                 trial 131 mode 0: stock st=0 r3=00000001 dg=ef0b85fb | rebuilt st=0 r3=00000002 dg=ef0b85fb | args fffffffa ab62a97d 2abc7f2d 500014d0 fffffff6
+DT RegKind__laneSourceCount                 trial 138 mode 0: stock st=0 r3=00000001 dg=ffd90aec | rebuilt st=0 r3=00000002 dg=ffd90aec | args fffffff4 5001e37c 20000 20 d
+DIFF RegKind__laneSourceCount                 10e368 (n->i, 150 trials: 16 differ, 134 agree) trial 15 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=24a877b6 | rebuilt st=0 r3=00000002 f1=0000000000000000 dg=24a877b6 | args fffffff4 9 0 0 0 | dargs c01b100000000000 3fe0000000000000 3fe0000000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__flagBit7                        trial 9 mode 0: stock st=0 r3=00000001 dg=5caab49c | rebuilt st=0 r3=00000000 dg=5caab49c | args fffffff5 fffffff4 fffffffb 0 10
+DT RegKind__flagBit7                        trial 21 mode 0: stock st=0 r3=00000001 dg=4f34955c | rebuilt st=0 r3=00000000 dg=4f34955c | args fffffff8 7fffffff 24 1000000 1f
+DT RegKind__flagBit7                        trial 24 mode 0: stock st=0 r3=00000001 dg=6928523f | rebuilt st=0 r3=00000000 dg=6928523f | args fffffffd 100 e fffffffa 2
+DT RegKind__flagBit7                        trial 25 mode 0: stock st=0 r3=00000001 dg=bfcbe0d7 | rebuilt st=0 r3=00000000 dg=bfcbe0d7 | args fffffffc 0 1e1 0 50014388
+DT RegKind__flagBit7                        trial 40 mode 0: stock st=0 r3=00000001 dg=ab6dc89b | rebuilt st=0 r3=00000000 dg=ab6dc89b | args fffffffd 68abe881 0 fffffffa eae
+DT RegKind__flagBit7                        trial 44 mode 0: stock st=0 r3=00000001 dg=ac713b1b | rebuilt st=0 r3=00000000 dg=ac713b1b | args fffffffc fffffffa 0 0 0
+DT RegKind__flagBit7                        trial 45 mode 0: stock st=0 r3=00000000 dg=5c26524c | rebuilt st=0 r3=00000001 dg=5c26524c | args 80 1f 1 e42 2
+DT RegKind__flagBit7                        trial 48 mode 0: stock st=0 r3=00000001 dg=cee2005f | rebuilt st=0 r3=00000000 dg=cee2005f | args 24a 3 d9fe491d fffffff2 800000
+DT RegKind__flagBit7                        trial 56 mode 0: stock st=0 r3=00000001 dg=f064b90b | rebuilt st=0 r3=00000000 dg=f064b90b | args fffffffd 1 40000 200000 0
+DT RegKind__flagBit7                        trial 59 mode 0: stock st=0 r3=00000001 dg=2ecd4f5b | rebuilt st=0 r3=00000000 dg=2ecd4f5b | args fffffff6 d 500104d4 d45 fcc
+DT RegKind__flagBit7                        trial 69 mode 0: stock st=0 r3=00000001 dg=cdf87a7c | rebuilt st=0 r3=00000000 dg=cdf87a7c | args fffffff1 7 0 fffffff1 f
+DT RegKind__flagBit7                        trial 74 mode 0: stock st=0 r3=00000000 dg=24a4558c | rebuilt st=0 r3=00000001 dg=24a4558c | args f31 0 50012644 0 0
+DT RegKind__flagBit7                        trial 76 mode 0: stock st=0 r3=00000000 dg=057972c2 | rebuilt st=0 r3=00000001 dg=057972c2 | args 15d 891 0 c197e360 ebcd83b0
+DT RegKind__flagBit7                        trial 77 mode 0: stock st=0 r3=00000001 dg=4018082c | rebuilt st=0 r3=00000000 dg=4018082c | args 7fffffff 0 0 0 f882e38b
+DT RegKind__flagBit7                        trial 84 mode 0: stock st=0 r3=00000000 dg=491d1dd5 | rebuilt st=0 r3=00000001 dg=491d1dd5 | args 7fff 10 ffffffff 3ff 4000
+DT RegKind__flagBit7                        trial 89 mode 0: stock st=0 r3=00000001 dg=fb9aaa75 | rebuilt st=0 r3=00000000 dg=fb9aaa75 | args 800 57a 50018dcc f 0
+DT RegKind__flagBit7                        trial 100 mode 0: stock st=0 r3=00000001 dg=d0367af5 | rebuilt st=0 r3=00000000 dg=d0367af5 | args ffffffff 0 5 536ba50f b9
+DT RegKind__flagBit7                        trial 103 mode 0: stock st=0 r3=00000001 dg=b40c63c1 | rebuilt st=0 r3=00000000 dg=b40c63c1 | args fffffff 9 f 0 9f9213c5
+DT RegKind__flagBit7                        trial 113 mode 0: stock st=0 r3=00000001 dg=1c56adfc | rebuilt st=0 r3=00000000 dg=1c56adfc | args 7fffffff 0 4 10000000 f
+DT RegKind__flagBit7                        trial 121 mode 0: stock st=0 r3=00000001 dg=77aca8f3 | rebuilt st=0 r3=00000000 dg=77aca8f3 | args fffffff8 86233fe0 200 5001b760 a
+DT RegKind__flagBit7                        trial 125 mode 0: stock st=0 r3=00000001 dg=efabc241 | rebuilt st=0 r3=00000000 dg=efabc241 | args 800 500167a0 6de28d87 c4a 0
+DT RegKind__flagBit7                        trial 126 mode 0: stock st=0 r3=00000001 dg=e307ccc7 | rebuilt st=0 r3=00000000 dg=e307ccc7 | args fffffff1 ca0232a1 fffffff3 20 4
+DIFF RegKind__flagBit7                        126708 (n->i, 150 trials: 22 differ, 128 agree) trial 9 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=5caab49c | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=5caab49c | args fffffff5 fffffff4 fffffffb 0 10 | dargs 0000000000000000 bff0000000000000 c012000000000000 bfe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__flagBit8                        trial 9 mode 0: stock st=0 r3=00000000 dg=1d84da01 | rebuilt st=0 r3=00000001 dg=1d84da01 | args fffffff8 d7bbd271 0 5001d910 10
+DT RegKind__flagBit8                        trial 12 mode 0: stock st=0 r3=00000001 dg=0844e6ea | rebuilt st=0 r3=00000000 dg=0844e6ea | args fffffff2 1 100000 f 4
+DT RegKind__flagBit8                        trial 17 mode 0: stock st=0 r3=00000000 dg=33fc975f | rebuilt st=0 r3=00000001 dg=33fc975f | args fffffff1 545fa234 fffffff2 fffffff0 5ea
+DT RegKind__flagBit8                        trial 19 mode 0: stock st=0 r3=00000000 dg=2beb7027 | rebuilt st=0 r3=00000001 dg=2beb7027 | args 8000 6fda791a 50008b6c 0 800000
+DT RegKind__flagBit8                        trial 36 mode 0: stock st=0 r3=00000001 dg=1189bf74 | rebuilt st=0 r3=00000000 dg=1189bf74 | args 800 0 0 b1543565 50002288
+DT RegKind__flagBit8                        trial 40 mode 0: stock st=0 r3=00000000 dg=d9bb4e4f | rebuilt st=0 r3=00000001 dg=d9bb4e4f | args fffffffc 0 3 1755d824 0
+DT RegKind__flagBit8                        trial 57 mode 0: stock st=0 r3=00000000 dg=475d6e20 | rebuilt st=0 r3=00000001 dg=475d6e20 | args 7fff c6aa5546 0 fffffff1 0
+DT RegKind__flagBit8                        trial 59 mode 0: stock st=0 r3=00000000 dg=96907d59 | rebuilt st=0 r3=00000001 dg=96907d59 | args fffffff5 924258c3 7ff 0 fffffff9
+DT RegKind__flagBit8                        trial 64 mode 0: stock st=11 r3=00000000 dg=5a75e804 | rebuilt st=0 r3=00000000 dg=5a75e804 | args 40000 8000000 fffffff6 10 f
+DT RegKind__flagBit8                        trial 77 mode 0: stock st=0 r3=00000001 dg=8730bb46 | rebuilt st=0 r3=00000000 dg=8730bb46 | args fffffff2 0 0 fffffff1 10
+DT RegKind__flagBit8                        trial 78 mode 0: stock st=0 r3=00000000 dg=b3dcdac7 | rebuilt st=0 r3=00000001 dg=b3dcdac7 | args fffffff8 3678e075 10 fffffff8 500072b0
+DT RegKind__flagBit8                        trial 95 mode 0: stock st=0 r3=00000000 dg=47d2940e | rebuilt st=0 r3=00000001 dg=47d2940e | args 3fffffff fffffff9 40 fffffff9 7ffffff
+DT RegKind__flagBit8                        trial 101 mode 0: stock st=0 r3=00000000 dg=dab1b5da | rebuilt st=0 r3=00000001 dg=dab1b5da | args 2f8 4 0 50003810 0
+DT RegKind__flagBit8                        trial 102 mode 0: stock st=0 r3=00000000 dg=e48892c4 | rebuilt st=11 r3=00000000 dg=e48892c4 | args 100000 10 8 2 0
+DT RegKind__flagBit8                        trial 122 mode 0: stock st=0 r3=00000001 dg=e0861d78 | rebuilt st=0 r3=00000000 dg=e0861d78 | args 9e2 9414f67a b 0 cd4f0cce
+DT RegKind__flagBit8                        trial 123 mode 0: stock st=0 r3=00000000 dg=bb684276 | rebuilt st=11 r3=00000000 dg=bb684276 | args 100000 a40c5084 fffffff5 100000 fffffff0
+DT RegKind__flagBit8                        trial 124 mode 0: stock st=0 r3=00000000 dg=b8b61b3d | rebuilt st=0 r3=00000001 dg=b8b61b3d | args fffffff1 8 8 5 400
+DT RegKind__flagBit8                        trial 143 mode 0: stock st=0 r3=00000001 dg=a76639e2 | rebuilt st=0 r3=00000000 dg=a76639e2 | args fffffff6 0 1fffffff e 8
+DIFF RegKind__flagBit8                        126734 (n->i, 150 trials: 18 differ, 132 agree) trial 9 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=1d84da01 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=1d84da01 | args fffffff8 d7bbd271 0 5001d910 10 | dargs 0000000000000000 c015000000000000 4010300000000000 c014c00000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__flagBit0                        trial 56 mode 0: stock st=11 r3=00000000 dg=20c11718 | rebuilt st=0 r3=00000000 dg=20c11718 | args 3ffff 50002adc 0 4738e91c b2f0b591
+DT RegKind__flagBit0                        trial 64 mode 0: stock st=0 r3=00000000 dg=8a1a6c72 | rebuilt st=0 r3=00000001 dg=8a1a6c72 | args f4b 2 0 0 2000
+DT RegKind__flagBit0                        trial 74 mode 0: stock st=0 r3=00000000 dg=24297736 | rebuilt st=0 r3=00000001 dg=24297736 | args 787 7ffff 7ffff 1fffffff 4
+DT RegKind__flagBit0                        trial 78 mode 0: stock st=0 r3=00000001 dg=c0257821 | rebuilt st=0 r3=00000000 dg=c0257821 | args 336 0 500032f4 0 2
+DT RegKind__flagBit0                        trial 126 mode 0: stock st=11 r3=00000000 dg=30422e69 | rebuilt st=0 r3=00000000 dg=30422e69 | args 28d9395c 0 fffffffe 0 fa93f52b
+DT RegKind__flagBit0                        trial 140 mode 0: stock st=0 r3=00000000 dg=d477332b | rebuilt st=0 r3=00000001 dg=d477332b | args 98e4f9da 0 b 0 7
+DIFF RegKind__flagBit0                        126760 (n->i, 150 trials: 6 differ, 144 agree) trial 56 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=20c11718 | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=20c11718 | args 3ffff 50002adc 0 4738e91c b2f0b591 | dargs 3fe0000000000000 3f341e9af5ba2be0 3fe0000000000000 3fe0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT RegKind__flagBit6                        trial 10 mode 0: stock st=0 r3=00000000 dg=fb162771 | rebuilt st=0 r3=00000001 dg=fb162771 | args da 1 0 0 50019878
+DT RegKind__flagBit6                        trial 48 mode 0: stock st=0 r3=00000001 dg=7d1f91ea | rebuilt st=0 r3=00000000 dg=7d1f91ea | args fffffff8 2a85aaa2 719 5bc 1000
+DT RegKind__flagBit6                        trial 50 mode 0: stock st=0 r3=00000000 dg=1fbe6765 | rebuilt st=0 r3=00000001 dg=1fbe6765 | args ffa 5bf fffffff0 fffffffe 0
+DT RegKind__flagBit6                        trial 54 mode 0: stock st=11 r3=00000000 dg=e91c1955 | rebuilt st=0 r3=00000000 dg=e91c1955 | args 3ffff c 12513eec 0 0
+DT RegKind__flagBit6                        trial 71 mode 0: stock st=0 r3=00000001 dg=35022121 | rebuilt st=0 r3=00000000 dg=35022121 | args fffffff8 15ee64c0 5000ecd4 0 0
+DT RegKind__flagBit6                        trial 84 mode 0: stock st=0 r3=00000001 dg=5ab26510 | rebuilt st=0 r3=00000000 dg=5ab26510 | args fffffff1 0 0 3fff 40000000
+DT RegKind__flagBit6                        trial 115 mode 0: stock st=0 r3=00000000 dg=c16300e0 | rebuilt st=0 r3=00000001 dg=c16300e0 | args 4000 35f12425 100000 fffffffe 8
+DT RegKind__flagBit6                        trial 119 mode 0: stock st=0 r3=00000001 dg=74aa3325 | rebuilt st=0 r3=00000000 dg=74aa3325 | args 975 0 fffffff7 fffffff7 8000000
+DT RegKind__flagBit6                        trial 133 mode 0: stock st=0 r3=00000000 dg=ae4c16bd | rebuilt st=0 r3=00000001 dg=ae4c16bd | args 5a7 3 9a72abf7 10000000 1
+DIFF RegKind__flagBit6                        12678c (n->i, 150 trials: 9 differ, 141 agree) trial 10 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=fb162771 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=fb162771 | args da 1 0 0 50019878 | dargs 3fe0000000000000 3f456e264e48626f 4024080000000000 4009c00000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+DT Table1ea904__hasFlag0x11                 trial 15 mode 0: stock st=0 r3=00000000 dg=d98358ba | rebuilt st=0 r3=00000001 dg=d98358ba | args 6dc fffffff6 50018024 3f ffffffff
+DT Table1ea904__hasFlag0x11                 trial 24 mode 0: stock st=0 r3=00000001 dg=7d586dbd | rebuilt st=0 r3=00000000 dg=7d586dbd | args 664 0 7f 2a0569e 50014e24
+DT Table1ea904__hasFlag0x11                 trial 32 mode 0: stock st=0 r3=00000001 dg=1004f3e8 | rebuilt st=0 r3=00000000 dg=1004f3e8 | args 10000 5001c758 50001098 fffffffb fffffffd
+DT Table1ea904__hasFlag0x11                 trial 44 mode 0: stock st=0 r3=00000001 dg=155466b3 | rebuilt st=0 r3=00000000 dg=155466b3 | args fffffff6 fffffff0 229d3440 3 5001076c
+DT Table1ea904__hasFlag0x11                 trial 48 mode 0: stock st=0 r3=00000000 dg=a28040d0 | rebuilt st=0 r3=00000001 dg=a28040d0 | args 730 fe11be02 f 6f29ee09 20
+DT Table1ea904__hasFlag0x11                 trial 56 mode 0: stock st=0 r3=00000000 dg=81f0e4f1 | rebuilt st=0 r3=00000001 dg=81f0e4f1 | args f1f e 0 5 ffff
+DT Table1ea904__hasFlag0x11                 trial 64 mode 0: stock st=0 r3=00000000 dg=f5d45c72 | rebuilt st=11 r3=00000000 dg=f5d45c72 | args 100000 0 10 8 fffffff4
+DT Table1ea904__hasFlag0x11                 trial 91 mode 0: stock st=0 r3=00000001 dg=9f9aabfe | rebuilt st=0 r3=00000000 dg=9f9aabfe | args 800 0 f028446c d6e45b72 fa726a15
+DT Table1ea904__hasFlag0x11                 trial 131 mode 0: stock st=0 r3=00000000 dg=4f41dc78 | rebuilt st=0 r3=00000001 dg=4f41dc78 | args 44a a40e059a 4 529 0
+DT Table1ea904__hasFlag0x11                 trial 140 mode 0: stock st=0 r3=00000001 dg=fdc3c142 | rebuilt st=0 r3=00000000 dg=fdc3c142 | args 11f 8 220 1000 0
+DT Table1ea904__hasFlag0x11                 trial 147 mode 0: stock st=0 r3=00000000 dg=d45d0701 | rebuilt st=0 r3=00000001 dg=d45d0701 | args 4000 0 e8c10ff8 3ff ffed41b5
+DIFF Table1ea904__hasFlag0x11                 1267b8 (n->i, 150 trials: 11 differ, 139 agree) trial 15 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=d98358ba | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=d98358ba | args 6dc fffffff6 50018024 3f ffffffff | dargs 3fe0000000000000 bff0000000000000 3ff0000000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 1953 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 14 functions, 2100 trials (each: stock twice + rebuilt); 13 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL

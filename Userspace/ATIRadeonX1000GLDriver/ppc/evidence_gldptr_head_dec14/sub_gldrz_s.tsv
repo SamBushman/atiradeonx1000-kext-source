@@ -1,0 +1,15 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+520	psnProgramToDecoded	c42f0	c42f0	2444	pp	v
+588	psnDumpPixelShader	d183c	d183c	13160	pnppnppp	v
+591	scDumpPixelProgramPsn	d4e08	d4e08	92	ppiiiiii	v
+833	Program__interpSlotOfIlType	ec258	ec258	36	in	i
+834	Program__laneKindOfIlType	ec27c	ec27c	36	in	i
+835	Program__laneKindOfInterpSlot	ec2a0	ec2a0	36	in	i
+836	Table__interpolatorKindToCode	ec2c4	ec2c4	36	in	i
+965	RegKind__vectorWidthKind	10406c	10406c	68	n	i
+1183	RegKind__laneSourceCount	10e368	10e368	76	n	i
+1508	RegKind__flagBit7	126708	126708	44	n	i
+1509	RegKind__flagBit8	126734	126734	44	n	i
+1510	RegKind__flagBit0	126760	126760	44	n	i
+1511	RegKind__flagBit6	12678c	12678c	44	n	i
+1512	Table1ea904__hasFlag0x11	1267b8	1267b8	52	n	i
