@@ -1,0 +1,3 @@
+DIFF _gldCreateBuffer                         5d50 (ipii->v, 12 trials: 1 differ, 11 agree) trial 0 mode 0: REBUILT READS UNINITIALISED STACK (result changes with the stack fill word): st 14/0 r3 00000000/00000000 dg 00000000/9a35939d | stock st=0 r3=00000000 dg=9a35939d | args 0 0 0 0 0
+fnfuzz: 144 functions, 1728 trials (each: stock twice + rebuilt); 1 differ, 33 uninformative (always the same signal), 1 nondeterministic in the stock, 13 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
