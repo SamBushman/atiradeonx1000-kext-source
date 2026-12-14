@@ -1867,6 +1867,11 @@ if os.environ.get('COVERAGE'):      # function coverage of the rebuilt image (is
     _excl = {}
     for _pf in sorted(glob.glob(os.path.join(sys.argv[1], 'part_*.c')) + glob.glob(os.path.join(sys.argv[1], 'unowned_code', 'part_*.c'))):
         for _n, _h in _fps.scan(open(_pf, errors='replace').read()): _excl[_n] = _h
+    if os.path.basename(os.path.dirname(os.path.abspath(sys.argv[1]))) == 'libGL':
+        # libGL (#324): every one of its functions is an entry stub that forwards to the context's dispatch function with a tail call; an instrumented stub calls it (bctrl), so the callee runs
+        # 0x50 below the caller's frame and its view of the stack differs (133 stack words in 94 stubs on the dispatch test). The twin does not instrument libGL at all: its coverage is the head's.
+        for _pf in sorted(glob.glob(os.path.join(sys.argv[1], 'part_*.c')) + glob.glob(os.path.join(sys.argv[1], 'unowned_code', 'part_*.c'))):
+            for _m in _fps.HDR.finditer(open(_pf, errors='replace').read()): _excl.setdefault(_m.group(1), ['(libGL: every function)'])
     _nmark = 0
     for _lp in sorted(glob.glob(os.path.join(out, 'part_*.c'))):
         _t = open(_lp, errors='replace').read(); _chg = [0]
