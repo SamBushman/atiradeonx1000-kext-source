@@ -1,0 +1,2 @@
+stock BindingTable__InsertUniformArray at 0x97bb136c trial 0
+fnfuzz_F(11777) malloc: ***  Deallocation of a pointer not malloced: 0x50006f64; This could be a double free(), or free() called with the middle of an allocated block; Try setting environment variable MallocHelp to see tools to help debug
