@@ -743,7 +743,7 @@ int _PPCRuntimeCompilerTestConditionRegisterAV(compiler, condDescWord0, condDesc
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor2 = *(uint **)(compiler + 0xe30);
     testWord = 0x10600000;
     break;
@@ -751,7 +751,7 @@ int _PPCRuntimeCompilerTestConditionRegisterAV(compiler, condDescWord0, condDesc
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     testWord = 0x10810000;
     goto storeCodeCursor;
@@ -759,7 +759,7 @@ int _PPCRuntimeCompilerTestConditionRegisterAV(compiler, condDescWord0, condDesc
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor2 = *(uint **)(compiler + 0xe30);
     testWord = 0x10610000;
     break;
@@ -767,7 +767,7 @@ int _PPCRuntimeCompilerTestConditionRegisterAV(compiler, condDescWord0, condDesc
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     testWord = 0x10820000;
 storeCodeCursor:
@@ -782,7 +782,7 @@ storeCodeCursor:
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor2 = *(uint **)(compiler + 0xe30);
     testWord = 0x10620000;
     break;
@@ -790,7 +790,7 @@ storeCodeCursor:
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x10b4a484;
     *(undefined4 **)(compiler + 0xe30) = codeCursor + 1;
-    ((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
+    rr_ = (int)((int (*)())_PPCRuntimeCompilerSwizzleRegisterAV)(compiler,5,(int)&conditionWord + 2);
     codeCursor = *(undefined4 **)(compiler + 0xe30);
     *codeCursor = 0x1060038c;
     codeCursor[1] = 0x10651886;

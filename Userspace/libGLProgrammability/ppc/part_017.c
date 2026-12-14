@@ -10603,7 +10603,6 @@ int _AddOpToJumpTable(inst, jumpTable)
   uint *inst;
   int jumpTable;
 {
-  int rr_ = (int)inst;
   int targetByteOffset;
   uint branchCountCopy;
   uint loopIndex;
@@ -10670,7 +10669,7 @@ int _AddOpToJumpTable(inst, jumpTable)
     *(uint *)(*(int *)(jumpTable + 0xc) * 4 + *(int *)(jumpTable + 0x14)) = inst[1] & 0x3ffff;
     *(int *)(jumpTable + 0xc) = *(int *)(jumpTable + 0xc) + 1;
   }
-  return rr_;
+  return;
 }
 
 /* _UpdateFunctionTable @ 0x97c05fd0 (68 bytes) */

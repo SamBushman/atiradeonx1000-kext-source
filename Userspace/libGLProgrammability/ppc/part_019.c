@@ -19,7 +19,8 @@ int _GetRegisterTypeInfo(stream, regInfo)
   
   switch(regInfo[1]) {
   case 0:
-    chunk = _PPStreamChunkListChunkAtIndex(*(undefined4 *)(stream + 0x18),*regInfo);
+    rr_ = (int)_PPStreamChunkListChunkAtIndex(*(undefined4 *)(stream + 0x18),*regInfo);
+    chunk = rr_;
     if (chunk != 0) {
       regInfo[2] = *(uint *)(chunk + 0xc) >> 0x1d;
       regInfo[3] = *(uint *)(chunk + 0xc) >> 0x1a & 7;
@@ -31,7 +32,8 @@ int _GetRegisterTypeInfo(stream, regInfo)
     usageList = *(undefined4 *)(stream + 4);
     goto setChunk;
   case 2:
-    chunk = _PPStreamChunkListChunkAtIndex(*(undefined4 *)(stream + 0x10),*regInfo);
+    rr_ = (int)_PPStreamChunkListChunkAtIndex(*(undefined4 *)(stream + 0x10),*regInfo);
+    chunk = rr_;
     regInfo[2] = *(uint *)(chunk + 0xc) >> 0x1d;
     regInfo[3] = *(uint *)(chunk + 0xc) >> 0x1a & 7;
     chunkWord = *(uint *)(chunk + 0xc);
@@ -39,8 +41,8 @@ int _GetRegisterTypeInfo(stream, regInfo)
     regInfo[4] = chunkWord >> 0x18 & 3;
     if ((*(uint *)(chunk + 0xc) >> 0x10 & 0x1f) == 0x11) {
       regInfo[5] = 1;
-      constantChunk = _PPStreamChunkListChunkAtIndex
-                        (*(undefined4 *)(stream + 0x2c),(uint)*(ushort *)(chunk + 0xe));
+      constantChunk = (rr_ = (int)_PPStreamChunkListChunkAtIndex
+                        (*(undefined4 *)(stream + 0x2c),(uint)*(ushort *)(chunk + 0xe)));
       constantY = *(uint *)(constantChunk + 0x10);
       constantX = *(uint *)(constantChunk + 0xc);
       constantZ = *(uint *)(constantChunk + 0x14);
@@ -64,7 +66,8 @@ int _GetRegisterTypeInfo(stream, regInfo)
   case 3:
     usageList = *(undefined4 *)(stream + 0x1c);
 setChunk:
-    chunk = _PPStreamChunkListChunkAtIndex(usageList,*regInfo);
+    rr_ = (int)_PPStreamChunkListChunkAtIndex(usageList,*regInfo);
+    chunk = rr_;
     regInfo[2] = *(uint *)(chunk + 0xc) >> 0x1d;
     regInfo[3] = *(uint *)(chunk + 0xc) >> 0x1a & 7;
     chunkWord = *(uint *)(chunk + 0xc);
@@ -698,7 +701,6 @@ int _EmulateOp(compileContext, inst, hashSet)
   int inst;
   undefined4 hashSet;
 {
-  int rr_;
   float refractEta2;
   double refractOneMinusDot2;
   float accumF;   /* #243: single-precision accumulator (stock: fmadds; the double accumulator rounded twice) */
@@ -839,7 +841,7 @@ int _EmulateOp(compileContext, inst, hashSet)
     src2 = (float *)0x0;
   }
   foldFailed = true;
-  isBadUsage = (rr_ = (int)((int (*)())_IsBadUsage)(inst));
+  isBadUsage = ((int (*)())_IsBadUsage)(inst);
   destValue = (float *)(destInfo + 0x18);
   resultKnown = false;
   if (isBadUsage != 0) goto checkResultKnown;
@@ -1985,7 +1987,7 @@ checkNoDestination:
     }
   }
   else if (!noDestination) {
-    rr_ = (int)((int (*)())_ClearDestedOpRegisters)(compileContext,hashSet,inst,0);
+    ((int (*)())_ClearDestedOpRegisters)(compileContext,hashSet,inst,0);
   }
   switch(*instWords >> 0x12 & 0xff) {
   case 0x4b:
@@ -1997,7 +1999,7 @@ checkNoDestination:
   case 0x59:
   case 0x69:
     ((int (*)())_ClearRegisterState)(hashSet);
-    return rr_;
+    return;
   default:
     goto instWordsCase4e;
   case 0x56:
@@ -2016,7 +2018,7 @@ checkNoDestination:
   }
   ((int (*)())_ClearDestedRegisters)(compileContext,hashSet,currentInst,destInfo);
 instWordsCase4e:
-  return rr_;
+  return;
 instWordsCase0:
   *destValue = *src0;
   *(float *)(destInfo + 0x1c) = src0[1];
