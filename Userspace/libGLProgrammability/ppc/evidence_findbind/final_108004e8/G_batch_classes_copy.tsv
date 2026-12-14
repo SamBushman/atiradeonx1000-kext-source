@@ -1,0 +1,48 @@
+function	stock_addr	class	b3_vs_stock_F13	mutant_differ_per_trials	old_vs_new_v18	bctr_in_stock_fn	static_exits	note
+_PPEmulatorInit	0x97b7bcc4	B (static only)	imp:0 differ	-	-	no	n/a	caller adaptation only (void cast removed, no r3 consumed); not mutated; ledger row imp 0 differ
+_PPStreamChunkGetStream	0x97b823f4	A	plain:0 differ; rz:0 differ	plain:624/1000,rz:196/300	-	yes	RESOLVED 97b82430:TAIL;97b824bc:ARG3	
+_lAddToTree	0x97b8a11c	A	ctx:0 differ; imp:0 differ	ctx:87/300,imp:80/300	-	no	RESOLVED 97b8a1d4:ARG3|CALL@97b8a168|CALL@97b8a1b8	
+__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable	0x97b8b11c	B (static only)	imp:U	-	-	no	RESOLVED 97b8c5bc:CALL@97b8c544|CALL@97b8c5a0	
+TIntermediate__remove	0x97b90438	B (no ledger row, static only)	-	-	-	no	RESOLVED 97b9043c:ZERO;97b90440:TAIL	12 bytes, below the 16-byte minimum of fnfuzz_gen: no ledger row; static-sound (ZERO + TAIL exits mapped)
+TIntermConstantUnion__traverse	0x97b97d54	A	rz:0 differ; ctx:0 differ	rz:94/300,ctx:80/300	-	yes	RESOLVED 97b97d5c:ARG3;97b97d64:TAIL	
+__ZN9TVariableC4ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	0x97ba2fb4	B (static only)	ctx:U; imp:U	-	-	no	RESOLVED 97ba3160:CALL@97ba3010|CALL@97ba30d8|CALL@97ba3148	
+_HandlePragma	0x97bae634	A	plain:0 differ; rz:0 differ	plain:303/1000,rz:93/300	-	no	RESOLVED 97bae85c:TAIL;97bae870:CALL@97bae73c|CALL@97bae764|CALL@97ba	
+__ZN7BindingC4ERKS_	0x97bafec8	A	plain:0 differ; rz:0 differ	plain:569/1000,rz:195/300	-	no	RESOLVED 97baffa4:CALL@97baff80	
+Binding__CatName	0x97bb00e8	A	ctx:0 differ; imp:0 differ	ctx:102/300,imp:112/300	ctx:102,imp:112	no	RESOLVED 97bb01b4:ARG3|CALL@97bb011c|CALL@97bb0160	
+Binding__SetName	0x97bb01b8	A	ctx:0 differ; imp:0 differ	ctx:300/300,imp:300/300	-	no	RESOLVED 97bb0258:CALL@97bb01d0|CALL@97bb01e0|CALL@97bb0208	
+TGenericLinker__RemoveUnreachableFunctions	0x97bb33bc	A	imp:0 differ	imp:50/300	imp:50	yes	RESOLVED 97bb3598:TAIL;97bb3710:TAIL;97bb37f8:ARG3|CALL@97bb342c|CALL	
+TGenericLinker__FixOutputReads	0x97bb3d14	A	imp:0 differ	imp:34/300	-	no	RESOLVED 97bb4198:ARG3|CALL@97bb3e78|CALL@97bb3f74|CALL@97bb3f88|CALL	
+__ZN20AddressTempAllocatorD4Ev	0x97bb9d2c	A	plain:0 differ; rz:0 differ	plain:312/1000,rz:87/300	-	no	RESOLVED 97bb9d34:ZERO;97bb9d38:TAIL	
+ParseSymbol__SetArrayPositionFromLastIndex	0x97bba91c	A	rz:0 differ	rz:83/300	-	no	RESOLVED 97bba950:CALL@97bba938	
+ParseSymbol__CatName	0x97bba954	A	ctx:0 differ; imp:0 differ	ctx:105/300,imp:118/300	ctx:105,imp:118	no	RESOLVED 97bbaa20:ARG3|CALL@97bba988|CALL@97bba9cc	
+ParseSymbol__SetName	0x97bbaa24	A	ctx:0 differ; imp:0 differ	ctx:300/300,imp:300/300	-	no	RESOLVED 97bbaabc:CALL@97bbaa3c|CALL@97bbaa4c|CALL@97bbaa74	
+__ZN12ParseOperandC4ERKS_	0x97bbb230	A	plain:0 differ; rz:0 differ	plain:165/1000,rz:45/300	-	no	RESOLVED 97bbb314:ARG3|CALL@97bbb2a8|CALL@97bbb2e0	
+__ZN22ConstantAllocationListD4Ev	0x97bc3724	A	plain:0 differ; rz:0 differ	plain:288/1000,rz:87/300	-	no	RESOLVED 97bc372c:ZERO;97bc3730:TAIL	
+__ZN17TPPStreamCompilerD4Ev	0x97bc97ec	B (static only)	imp:U	-	-	no	RESOLVED 97bc9a00:CALL@97bc99cc|CALL@97bc99ec	
+_InterpreterWriteFinalFragmentToBuffer	0x97bd3068	A	ctx:0 differ; imp:0 differ	ctx:7/300,imp:6/300	-	no	RESOLVED 97bd31dc:CALL@97bd309c|CALL@97bd30bc|CALL@97bd31c8	
+_InterpreterRasterOpMachine_Blending	0x97bd6e88	A	imp:0 differ	imp:6/300	imp:1	yes	RESOLVED 97bd7128:TAIL;97bd72e8:TAIL;97bd7390:CALL@97bd6ed8|CALL@97bd	
+_InterpreterRasterOpMachineCalculateBlendingFactors	0x97bd78f4	A	plain:0 differ; rz:0 differ	plain:1000/1000,rz:300/300	-	yes	RESOLVED 97bd7908:ARG3;97bd7924:TAIL	
+_InterpreterRasterOpMachineUpdateStencilBuffer	0x97bd7bc8	A	plain:0 differ; rz:0 differ	plain:999/1000,rz:300/300	-	yes	RESOLVED 97bd7bdc:ARG3;97bd7bf8:TAIL	
+_PPCRuntimeCompilerSaveRegisterToMemory	0x97bd93ec	A	imp:0 differ	imp:6/300	-	no	RESOLVED 97bd9960:ARG3|CALL@97bd9448|CALL@97bd9500|CALL@97bd9728	
+_PPCRuntimeCompilerWriteDestinationNO	0x97bdad88	A	plain:U; rz:0 differ	rz:96/300	-	no	RESOLVED 97bdaef4:CALL@97bdadec|CALL@97bdaed0	
+_PPCRuntimeCompilerWriteDestinationAV	0x97bdaef8	B (static only)	imp:U	-	-	no	RESOLVED 97bdb1e0:CALL@97bdb14c|CALL@97bdb1cc	
+_PPCRuntimeCompilerTestConditionRegisterAV	0x97bdb1e4	A	plain:0 differ; rz:0 differ	plain:84/1000,rz:91/300	rz:16	yes	RESOLVED 97bdb240:TAIL;97bdb440:ARG3	
+_PPCConstantsAndScratchCreate	0x97be56c4	B (static only)	ctx:0 differ; imp:0 differ	-	-	no	n/a	caller adaptation only (void cast removed, no r3 consumed); not mutated; ledger rows ctx/imp 0 differ
+_PPCConstantsAndScratchInitialise	0x97be5700	A	imp:0 differ	-	imp:124	no	RESOLVED 97be5ba8:CALL@97be5b8c	
+_AddOpToJumpTable	0x97c05dc0	A	ctx:0 differ; imp:0 differ	ctx:18/300,imp:21/300	-	yes	RESOLVED 97c05e18:TAIL;97c05fcc:ARG3	
+_AddToAvailableCopyTable	0x97c06960	A	ctx:0 differ; imp:0 differ	ctx:178/300,imp:179/300	-	no	RESOLVED 97c06e08:ARG3|CALL@97c06cd4|CALL@97c06ddc	
+_CheckRemoveAvailableCopyTable	0x97c06f3c	A	plain:0 differ; rz:0 differ	plain:370/1000,rz:121/300	plain:101,rz:104	no	RESOLVED 97c0722c:ARG3|CALL@97c06f7c	
+_LinearizeFixOutputReads	0x97c0775c	B (static only)	imp:U	-	-	no	RESOLVED 97c07aec:ARG3|CALL@97c07888|CALL@97c07ac0	
+_GetRegisterIndicies	0x97c08ee4	A	plain:0 differ; rz:0 differ	plain:982/1000,rz:293/300	-	no	RESOLVED 97c08f88:ARG6|CALL@97c08f34	
+_BuildInterferenceSets	0x97c0929c	A	ctx:0 differ; imp:0 differ	ctx:16/300,imp:16/300	-	no	RESOLVED 97c0944c:ARG3|CALL@97c09428	
+_RegistersReInterfere	0x97c0986c	A	ctx:0 differ; imp:0 differ	ctx:31/300,imp:29/300	-	no	RESOLVED 97c098f4:CALL@97c0988c|CALL@97c098d4	
+_RegisterFree	0x97c0a094	A	plain:0 differ; rz:0 differ	plain:56/1000,rz:94/300	-	no	RESOLVED 97c0a09c:ZERO;97c0a0a0:TAIL	
+_GetRegisterTypeInfo	0x97c0b704	A	imp:0 differ	imp:213/300	-	yes	RESOLVED 97c0b748:TAIL;97c0b934:ARG3	
+_FlattenIf	0x97c0b938	B (static only)	imp:U	-	-	no	RESOLVED 97c0c66c:CALL@97c0c650	not mutated in the mutation image; imp row uninformative (signal in both images)
+_EmulateOp	0x97c0c8dc	A	imp:0 differ	imp:19/300	-	yes	RESOLVED 97c0cae8:TAIL;97c0d884:TAIL;97c0e7d8:TAIL;97c0eee4:TAIL;97c0	
+_UpdateScope	0x97c0efd8	A	plain:0 differ; rz:0 differ	plain:88/1000,rz:300/300	-	yes	RESOLVED 97c0eff8:ARG3;97c0f014:TAIL	
+_UnrollConstantLoopsSimple	0x97c0fb5c	C (reverted to open)	imp:U	-	-	yes	RESOLVED 97c0fc88:TAIL;97c102e4:CALL@97c102c8	class C: reverted to pre-batch text in 108004e8; stock exits are a bctr switch dispatch the exit analysis does not follow; harness uninformative on every trial; reverted text compiles to identical instructions (no image change vs b3)
+_UnrollConstantLoopSimple	0x97c102f4	A	imp:0 differ	imp:2/300	-	no	RESOLVED 97c10544:ARG3|CALL@97c104c8|CALL@97c104f8|CALL@97c1051c	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	0x97c15618	B (static only)	plain:U; rz:U	-	-	no	RESOLVED 97c15674:CALL@97c15660	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	0x97c15678	B (static only)	plain:U; rz:U	-	-	no	RESOLVED 97c156d4:CALL@97c156c0	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	0x97c156d8	B (static only)	plain:U; rz:U	-	-	no	RESOLVED 97c15734:CALL@97c15720	
