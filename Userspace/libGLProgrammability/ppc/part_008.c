@@ -765,9 +765,9 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
   int col;
   int ci;
   int hash;
-  char *ownName;
   int ownHash;
   int ownLen;
+  int built;
   
   if (str != (char *)0x0) {
     probe = operator_new(0x38);
@@ -788,29 +788,42 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
       }
       if ((str[0] != '_') || (str[1] != 'b') || (str[2] != 'k') || (str[3] != 'a')) {
         /* OpenGL 2 backport (#15): a non-square matrix attribute m is the attribute columns _bka<C>_m_<J>; its location is that of the first active one */
-        /* #338: the 12 column names _bka<C>_str_<J> (J outer 0..3, C inner 2..4, as before) are looked up with the SAME probe Binding (the one that held str), pointed at the column name
-         * buffer, instead of a recursive call per column (operator_new + SetName malloc each: 12 per miss, 12x the stock's time, and 13 extra heap blocks the stock never allocates).
-         * The names, the order and the stop at the first hit are unchanged; the probe's name pointer (+8), hash word (+0xc: sum of the name's chars) and length (+0x10) are what
-         * Binding__GetHash / operator== read. The recursion's own column search never ran (a column name starts _bka), so it is not repeated. */
-        ownName = *(char **)(probe + 8);
+        /* #338: the 12 column names _bka<C>_str_<J> (J outer 0..3, C inner 2..4, as before) are looked up in the table directly, instead of a recursive call per column
+         * (operator_new + SetName malloc each: 12 per miss, 12x the stock's time, and 13 extra heap blocks the stock never allocates). The names, the order and the stop at the first hit
+         * are unchanged; the probe Binding is not modified (its hash word +0xc is the sum of the name's chars, its length +0x10). The recursion's own column search never ran
+         * (a column name starts _bka), so it is not repeated. */
         ownHash = *(int *)(probe + 0xc);
         ownLen = *(int *)(probe + 0x10);
+        /* #338 v4: the column name _bka<C>_str_<J> is not built for every column. Its hash word is the sum of its chars (Binding__SetName: plain signed char sum), so it is
+         * hash("_bka") + ('0'+C) + '_' + ownHash + '_' + ('0'+J), and its length is ownLen + 8: both arithmetic, no buffer, no loop. The name is built (gl2_attribColumnName) only for a chain
+         * entry whose hash word AND length equal them, for the strncmp. A name longer than 100 chars is truncated by gl2_attribColumnName (its hash is then not arithmetic): ownLen > 100 builds
+         * and sums every column name as in v3. Order (J outer, C inner), the stop at the first hit and operator=='s three tests are unchanged. */
         location = 0xffffffff;
         for (col = 0; (col < 4) && (location == 0xffffffff); col = col + 1) {
           for (cols = 2; (cols <= 4) && (location == 0xffffffff); cols = cols + 1) {
-            gl2_attribColumnName(columnName,cols,str,col);
-            hash = 0;
-            for (ci = 0; columnName[ci] != 0; ci = ci + 1) {
-              hash = hash + (int)columnName[ci];
+            built = 0;
+            if (ownLen > 100) {
+              gl2_attribColumnName(columnName,cols,str,col);
+              built = 1;
+              hash = 0;
+              for (ci = 0; columnName[ci] != 0; ci = ci + 1) {
+                hash = hash + (int)columnName[ci];
+              }
+            } else {
+              hash = 95 + 98 + 107 + 97 + (int)'0' + cols + 95 + ownHash + 95 + (int)'0' + col;
+              ci = ownLen + 8;
             }
-            *(char **)(probe + 8) = columnName;
-            *(int *)(probe + 0xc) = hash;
-            *(int *)(probe + 0x10) = ci;
             found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x10));
-            /* #338 v3: operator=='s three tests (hash word, length, strncmp of the entry's length) inline, in the same order, instead of a call per chain entry */
-            while ((found != (unsigned char *)0x0) &&
-                   !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == ci) &&
-                     (_strncmp(*(char **)(found + 8),columnName,*(int *)(found + 0x10)) == 0))) {
+            while (found != (unsigned char *)0x0) {
+              if ((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == ci)) {
+                if (built == 0) {
+                  gl2_attribColumnName(columnName,cols,str,col);
+                  built = 1;
+                }
+                if (_strncmp(*(char **)(found + 8),columnName,*(int *)(found + 0x10)) == 0) {
+                  break;
+                }
+              }
               found = (unsigned char *)((int (*)())Binding__GetNextBindingInHash)(found);
             }
             if (found != (unsigned char *)0x0) {
@@ -818,10 +831,6 @@ int BindingTable__FindAttribBindingLocationByName(this, str)
             }
           }
         }
-        /* the probe's own name block goes back before the destructor frees it */
-        *(char **)(probe + 8) = ownName;
-        *(int *)(probe + 0xc) = ownHash;
-        *(int *)(probe + 0x10) = ownLen;
         __ZN7BindingD1Ev(probe);
         __ZdlPv(probe);
         return location;
@@ -1255,8 +1264,6 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
           }
           nameLen = baseLen;
           for (column = 0; (column < 24) && (location == 0xffffffff); column = column + 1) {
-            suffix[0] = '.'; suffix[1] = '_'; suffix[2] = 'b'; suffix[3] = 'k';
-            suffix[4] = (char)('2' + column % 3); suffix[5] = 'c'; suffix[6] = (char)('0' + (column % 12) / 3); suffix[7] = 0;
             if (column == 12) {
               /* the second 12 are the array form: name[0] + suffix */
               if (str[baseLen - 1] == ']') {
@@ -1265,16 +1272,16 @@ int BindingTable__FindClientUniformBindingLocationByName(this, str)
               nameLen = baseLen + 3;
               baseHash = baseHash + (int)'[' + (int)'0' + (int)']';
             }
-            hash = baseHash;
-            for (ci = 0; ci < 7; ci = ci + 1) {
-              hash = hash + (int)suffix[ci];
-            }
+            /* #336 v7: the suffix's hash word is arithmetic: '.' + '_' + 'b' + 'k' + ('2' + column % 3) + 'c' + ('0' + (column % 12) / 3) = 543 + column % 3 + (column % 12) / 3
+             * (checked for all 24 columns in equiv_v4.c); the suffix text is stored only when a chain entry's hash word and length equal this column's (before the strncmp calls that read it) */
+            hash = baseHash + 543 + column % 3 + (column % 12) / 3;
             found = *(unsigned char **)(((uint)hash % *(uint *)this) * 4 + *(int *)(this + 0x18));
             while ((found != (unsigned char *)0x0) &&
                    !((*(int *)(found + 0xc) == hash) && (*(int *)(found + 0x10) == nameLen + 7) &&
                      (_strncmp(*(char **)(found + 8),str,baseLen) == 0) &&
                      ((nameLen == baseLen) || (_strncmp(*(char **)(found + 8) + baseLen,"[0]",3) == 0)) &&
-                     (_strncmp(*(char **)(found + 8) + nameLen,suffix,7) == 0))) {
+                     (suffix[0] = '.', suffix[1] = '_', suffix[2] = 'b', suffix[3] = 'k', suffix[4] = (char)('2' + column % 3), suffix[5] = 'c',
+                      suffix[6] = (char)('0' + (column % 12) / 3), suffix[7] = 0, _strncmp(*(char **)(found + 8) + nameLen,suffix,7) == 0))) {
               found = *(unsigned char **)(found + 4);
             }
             if (found != (unsigned char *)0x0) {
