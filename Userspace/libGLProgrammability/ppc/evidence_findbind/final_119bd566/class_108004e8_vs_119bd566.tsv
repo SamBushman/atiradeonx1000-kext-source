@@ -1,0 +1,7 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+_EmulateOp	FRAME	3104	3104	-b1 -li2 -or2 -or.1
+_GetRegisterTypeInfo	FRAME	172	176	+or5 +or.1 -cmpwi1
+_PPCRuntimeCompilerTestConditionRegisterAV	FRAME	156	164	+or8 +stw1
+_AddOpToJumpTable	MOVES	160	160	-or1
+__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi	MOVES	264	264	
+__ZN17TPPStreamCompiler8newParamEP5TTypePKci	MOVES	120	120	
