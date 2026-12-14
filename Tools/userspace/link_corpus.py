@@ -1879,7 +1879,8 @@ void __cyg_profile_func_enter(void *fn, void *site) {
     /* #324 (Dec 2026): under the static code model of #315 (GLDriver) &cov_hdr is an absolute 0 (the same defect #334 fixed in _gld_atexit_shim), so
        fn - &cov_hdr was the relocated runtime address, never below the table size: the hook recorded NOTHING. Take the image's own mach header from
        dladdr when the link-time header symbol is 0. */
-    if (!cov_based) { cov_based = 1; cov_base = (unsigned)&cov_hdr; if (!cov_base) { cov_dl_info d; if (dladdr((const void *)__cyg_profile_func_enter, &d)) cov_base = (unsigned)d.fbase; } }
+    if (!cov_based) { cov_based = 1; cov_base = (unsigned)&cov_hdr; __asm__ volatile ("" : "+r"(cov_base));   /* gcc assumes the address of an extern object is never 0 and would drop the test below */
+        if (!cov_base) { cov_dl_info d; if (dladdr((const void *)__cyg_profile_func_enter, &d)) cov_base = (unsigned)d.fbase; } }
     unsigned off = (unsigned)fn - cov_base, i = off >> 2;
     if (i >= 8u * sizeof cov_seen || (cov_seen[i >> 3] & (1 << (i & 7)))) return;
     cov_seen[i >> 3] |= 1 << (i & 7);
