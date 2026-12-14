@@ -1,0 +1,2 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+_lAddToTree	SEMANTIC	68	72	+li2 -srawi1 | width: srawi
