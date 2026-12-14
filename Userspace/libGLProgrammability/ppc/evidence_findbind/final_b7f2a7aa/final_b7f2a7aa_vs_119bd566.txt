@@ -1,0 +1,25 @@
+functions: old 1930, new 1930, only in old 0, only in new 0, instruction sequence differs in 7
+  _CPPpragma
+      addis r3,r31,0xc   ->   addis r3,r31,0xd
+      addis r3,r31,0xc   ->   addis r3,r31,0xd
+  _eval
+      addis r2,r31,0xd   ->   addis r2,r31,0xe
+  __ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi
+      lwz r2,0x6c(r21)   ->   lwz r2,0xbc(r21)
+      lwz r9,0x6c(r21)   ->   lwz r9,0xbc(r21)
+      lwz r29,0x6c(r21)   ->   lwz r29,0xbc(r21)
+  __Z18yy_get_next_bufferv
+      addis r23,r31,0xb   ->   addis r23,r31,0xc
+      addis r25,r31,0xb   ->   addis r25,r31,0xc
+      addis r2,r31,0xb   ->   addis r2,r31,0xc
+  __Z7yyparsePv
+      addis r2,r31,0xa   ->   addis r2,r31,0xb
+      addis r9,r31,0xa   ->   addis r9,r31,0xb
+  __ZN12BindingTable31FindAttribBindingLocationByNameEPKc
+      mfspr r0,lr   ->   mfcr r2
+      stmw r15,0xffbc(r1)   ->   mfspr r0,lr
+      or. r27,r4,r4   ->   stmw r17,0xffc4(r1)
+  __ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc
+      stmw r17,0xffc4(r1)   ->   stmw r13,0xffb4(r1)
+      or r21,r3,r3   ->   or r20,r3,r3
+      or r3,r21,r21   ->   or r3,r20,r20
