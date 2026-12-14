@@ -1872,8 +1872,15 @@ extern char cov_hdr asm("%s");
 static unsigned char cov_seen[0x180000 / 8]; static int cov_fd; static char cov_opened;   /* zero-init only: an initialised static would land in __DATA,__data and shift the stock section layout that data.s reproduces */
 void __cyg_profile_func_enter(void *fn, void *site) __attribute__((no_instrument_function));
 void __cyg_profile_func_exit(void *fn, void *site) __attribute__((no_instrument_function));
+typedef struct { const char *fname; void *fbase; const char *sname; void *saddr; } cov_dl_info;
+extern int dladdr(const void *, cov_dl_info *);
+static unsigned cov_base; static char cov_based;
 void __cyg_profile_func_enter(void *fn, void *site) {
-    unsigned off = (unsigned)fn - (unsigned)&cov_hdr, i = off >> 2;
+    /* #324 (Dec 2026): under the static code model of #315 (GLDriver) &cov_hdr is an absolute 0 (the same defect #334 fixed in _gld_atexit_shim), so
+       fn - &cov_hdr was the relocated runtime address, never below the table size: the hook recorded NOTHING. Take the image's own mach header from
+       dladdr when the link-time header symbol is 0. */
+    if (!cov_based) { cov_based = 1; cov_base = (unsigned)&cov_hdr; if (!cov_base) { cov_dl_info d; if (dladdr((const void *)__cyg_profile_func_enter, &d)) cov_base = (unsigned)d.fbase; } }
+    unsigned off = (unsigned)fn - cov_base, i = off >> 2;
     if (i >= 8u * sizeof cov_seen || (cov_seen[i >> 3] & (1 << (i & 7)))) return;
     cov_seen[i >> 3] |= 1 << (i & 7);
     if (!cov_opened) { const char *p = getenv("COV_FILE"); cov_opened = 1; cov_fd = open(p ? p : "/tmp/cov_default.bin", O_WRONLY | O_APPEND | O_CREAT, 0666); }
