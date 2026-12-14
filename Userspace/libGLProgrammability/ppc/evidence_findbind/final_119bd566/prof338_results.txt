@@ -1,0 +1,22 @@
+A name build x12            : 0.434 us per 12 columns (0.0362/col)
+B hash loop x12             : 0.443 us per 12 (0.0369/col)
+C mod+bucket+chain x12      : 0.061 us per 12 (0.0051/col)
+D full column x12           : 0.930 us per 12 (0.0775/col)
+E probe malloc/free pair (0x38 + name) : 0.301 us
+F arithmetic hash+len, name built only on hash/len match x12: 0.105 us per 12 (0.0087/col)
+
+A name build x12            : 0.435 us per 12 columns (0.0362/col)
+B hash loop x12             : 0.443 us per 12 (0.0369/col)
+C mod+bucket+chain x12      : 0.061 us per 12 (0.0051/col)
+D full column x12           : 0.928 us per 12 (0.0774/col)
+E probe malloc/free pair (0x38 + name) : 0.301 us
+F arithmetic hash+len, name built only on hash/len match x12: 0.108 us per 12 (0.0090/col)
+
+A name build x12            : 0.435 us per 12 columns (0.0362/col)
+B hash loop x12             : 0.443 us per 12 (0.0369/col)
+C mod+bucket+chain x12      : 0.061 us per 12 (0.0051/col)
+D full column x12           : 0.928 us per 12 (0.0773/col)
+E probe malloc/free pair (0x38 + name) : 0.300 us
+F arithmetic hash+len, name built only on hash/len match x12: 0.105 us per 12 (0.0087/col)
+
+18:30  up 1 day,  5:35, 1 user, load averages: 2.23 2.65 3.33
