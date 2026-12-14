@@ -417,10 +417,17 @@ static void __attribute__((noinline)) fill_stack(void) { volatile unsigned buf[8
        arg N rel M val|deref D1 [D2 ..]   (after the line of argument M) the value of argument M, or the word it points to, plus one of the deltas: a pointer into an object another argument holds
        arg N ptr TYPE [PCT] | arg N int LO HI | arg N pick V1 V2 ... | arg N rand | arg N null | arg N str TEXT (a NUL-terminated copy of one of the `|`-separated alternatives) | arg N name [PCT]   (name: one of the recorded hash names, else a random small one)
    Numbers are decimal or 0x hex. */
-typedef struct { unsigned off; int kind; unsigned a, b, c; int n; unsigned v[8]; char tname[32]; char text[96]; } gfield_t;
+/* Issue #340: a graph-spec string (istr/str/env/cfstr/scandir, names) was copied with snprintf into a 96-byte buffer and silently CUT to 95 characters, so every spec string longer than that
+   (the 600/1000-character name specs, the 174-character path list of gleng_graph_spec.txt:471) ran as a different input in both images with no message. Strings are now heap copies (no limit) and
+   every fixed buffer a string is copied into is checked: a string that does not fit ABORTS the spec load loudly (exit 2) instead of truncating. */
+#define GTXT 4096
+static char *gdup(const char *s) { char *d = strdup(s); if (!d) { fprintf(stderr, "graph spec: out of memory\n"); exit(2); } return d; }
+static char *gdupt(const char *s) { if (strlen(s) >= GTXT) { fprintf(stderr, "graph spec: a string of %u characters exceeds the %u-character limit of a spec string (would have been truncated): `%.60s...` - spec REJECTED\n", (unsigned)strlen(s), GTXT - 1, s); exit(2); } return gdup(s); }
+static void gcopy(char *dst, size_t sz, const char *src, const char *what) { if (strlen(src) >= sz) { fprintf(stderr, "graph spec: %s of %u characters does not fit the %u-byte buffer (would have been truncated): `%.60s...` - spec REJECTED\n", what, (unsigned)strlen(src), (unsigned)sz, src); exit(2); } memcpy(dst, src, strlen(src) + 1); }
+typedef struct { unsigned off; int kind; unsigned a, b, c; int n; unsigned v[8]; char tname[32]; char *text; } gfield_t;
 #define GMAXF 512
 typedef struct { char name[32]; unsigned size; int nf; gfield_t f[GMAXF]; int share; unsigned inst; } gtype_t;   /* `type NAME SIZE [share]`: a `share` type is built once per function (every pointer to it, in any object or argument, is the same instance: the one compiler object every block of a graph points to) */
-typedef struct { int n; int kind; unsigned a, b; int pct; unsigned v[64]; int nv; char tname[32]; char text[96]; } garg_t;
+typedef struct { int n; int kind; unsigned a, b; int pct; unsigned v[64]; int nv; char tname[32]; char *text; } garg_t;
 typedef struct { char name[96]; int na; garg_t a[16]; } gfunc_t;
 enum { GF_PTR = 1, GF_LIST, GF_U8, GF_U16, GF_U32, GF_RAND, GF_SET, GF_PICK, GF_BITS, GF_STR, GF_HASH, GF_PARR, GF_FN, GF_RANDFILL, GF_OBJFILL, GF_FND, GF_ISTR, GF_WARR, GF_RLIST, GF_FNREC, GF_FNRECV, GF_FNRECW, GF_FNRECP, GF_FNREC1, GF_FNREC3, GF_PADD, GF_SELF, GF_FNREC3A, GF_FNRECA, GF_FFILL, GF_DPTR, GF_FNQ, GF_FNQP, GF_DVAL, GF_DADDR, GF_SLOTREC };
 enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL, GA_UTAB };
@@ -428,7 +435,7 @@ static unsigned g_names[64]; static int g_nnames;
 typedef struct { char name[48]; char tname[32]; unsigned v[8]; int nv; char func[96]; int pct; } gret_t;
 typedef struct { char name[48]; char func[96]; int arg; unsigned v[8]; int nv; } gout_t; static gout_t gouts[160]; static int ngouts;   /* `out IMPORT ARG V1 V2 ..`: after the stubbed import the word its ARG-th argument points to holds one of the values (an out-parameter the library fills: a type enum) */
 static char gs_curfunc[96]; static unsigned gs_first_cnt, gs_lg_n = 0xffffffffu, gs_lg_c, gs_lg_o;
-typedef struct { char func[96]; int kind; char name[48]; char tname[32]; unsigned a, pct; char text[96]; } gglob_t; static gglob_t gglobs[64]; static int nglobs;   /* gcopy NAME TYPE | gptr NAME TYPE PCT | gset NAME VAL | gwatch NAME WORDS | env NAME a|b|- | scandirout a|b MAXN | retcfstr IMPORT a|b|- (all function-scoped) */
+typedef struct { char func[96]; int kind; char name[48]; char tname[32]; unsigned a, pct; char *text; } gglob_t; static gglob_t gglobs[64]; static int nglobs;   /* gcopy NAME TYPE | gptr NAME TYPE PCT | gset NAME VAL | gwatch NAME WORDS | env NAME a|b|- | scandirout a|b MAXN | retcfstr IMPORT a|b|- (all function-scoped) */
 enum { GG_COPY = 1, GG_PTR, GG_SET, GG_WATCH, GG_ENV, GG_SCANDIR, GG_CFSTR };
 static char cfstr_pool[32][96]; static int ncfstr;   /* CF string stand-ins: a CFStringRef is a pointer to the characters here */
 static gret_t grets[160]; static int ngrets;
@@ -496,54 +503,55 @@ static int gs_out3(int a) { gs_recp(a, 0); if (((unsigned)a & 3) == 0 && (unsign
 static unsigned gnum(const char *s) { if (!strcmp(s, "fnout3")) return (unsigned)(uintptr_t)gs_out3; if (!strcmp(s, "fn")) return (unsigned)(uintptr_t)gs_nop; if (!strcmp(s, "fnd")) return (unsigned)(uintptr_t)gs_nopd; if (!strcmp(s, "fnrec")) return (unsigned)(uintptr_t)gs_rec; if (!strcmp(s, "fnrecv")) return (unsigned)(uintptr_t)gs_recv; if (!strcmp(s, "fnrecw")) return (unsigned)(uintptr_t)gs_recw; if (!strcmp(s, "fnrecp")) return (unsigned)(uintptr_t)gs_recp; if (!strcmp(s, "fnrec1")) return (unsigned)(uintptr_t)gs_rec1; if (!strcmp(s, "fnrec3")) return (unsigned)(uintptr_t)gs_rec3; if (!strcmp(s, "fnrec3a")) return (unsigned)(uintptr_t)gs_rec3a; if (!strcmp(s, "fnreca")) return (unsigned)(uintptr_t)gs_reca; return (unsigned)strtoul(s, NULL, 0); }   /* `fn` / `fnd`: the address of the harmless harness function (the same in both images) */
 static void load_graphspec(const char *path) {
     FILE *f = fopen(path, "r"); if (!f) { perror(path); exit(2); }
-    char line[1024]; gtype_t *ct = NULL; gfunc_t *cf = NULL;
+    char line[8192]; gtype_t *ct = NULL; gfunc_t *cf = NULL;
     while (fgets(line, sizeof line, f)) {
+        if (!strchr(line, '\n') && !feof(f)) { fprintf(stderr, "graph spec: a line longer than %u bytes would be cut (`%.40s...`) - spec REJECTED\n", (unsigned)sizeof line - 1, line); exit(2); }
         char *tok[80]; int nt = 0; char *h = strchr(line, '#'); if (h) *h = 0;
         for (char *p = strtok(line, " \t\r\n"); p && nt < 80; p = strtok(NULL, " \t\r\n")) tok[nt++] = p;
         if (!nt) continue;
-        if (!strcmp(tok[0], "type") && nt >= 3) { if (ngtypes >= (int)(sizeof gtypes / sizeof *gtypes)) { fprintf(stderr, "graph spec: too many types\n"); exit(2); } ct = &gtypes[ngtypes++]; memset(ct, 0, sizeof *ct); snprintf(ct->name, sizeof ct->name, "%s", tok[1]); ct->size = gnum(tok[2]); ct->share = nt >= 4 && !strcmp(tok[3], "share"); cf = NULL; continue; }
-        if (!strcmp(tok[0], "ret") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); snprintf(g->name, sizeof g->name, "%s", tok[1]); snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->pct = nt >= 4 ? atoi(tok[3]) : 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
-        if (!strcmp(tok[0], "retpick") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); snprintf(g->name, sizeof g->name, "%s", tok[1]); for (int i = 2; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
-        if (!strcmp(tok[0], "out") && nt >= 4 && ngouts < 160) { gout_t *g = &gouts[ngouts++]; memset(g, 0, sizeof *g); snprintf(g->name, sizeof g->name, "%s", tok[1]); g->arg = atoi(tok[2]); for (int i = 3; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
+        if (!strcmp(tok[0], "type") && nt >= 3) { if (ngtypes >= (int)(sizeof gtypes / sizeof *gtypes)) { fprintf(stderr, "graph spec: too many types\n"); exit(2); } ct = &gtypes[ngtypes++]; memset(ct, 0, sizeof *ct); gcopy(ct->name, sizeof ct->name, tok[1], "name"); ct->size = gnum(tok[2]); ct->share = nt >= 4 && !strcmp(tok[3], "share"); cf = NULL; continue; }
+        if (!strcmp(tok[0], "ret") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->pct = nt >= 4 ? atoi(tok[3]) : 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
+        if (!strcmp(tok[0], "retpick") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); for (int i = 2; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
+        if (!strcmp(tok[0], "out") && nt >= 4 && ngouts < 160) { gout_t *g = &gouts[ngouts++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); g->arg = atoi(tok[2]); for (int i = 3; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
         { int gk = !strcmp(tok[0], "gcopy") ? GG_COPY : !strcmp(tok[0], "gptr") ? GG_PTR : !strcmp(tok[0], "gset") ? GG_SET : !strcmp(tok[0], "gwatch") ? GG_WATCH : !strcmp(tok[0], "env") ? GG_ENV : !strcmp(tok[0], "scandirout") ? GG_SCANDIR : !strcmp(tok[0], "retcfstr") ? GG_CFSTR : 0;
           if (gk && nt >= 2 && nglobs < 64) { gglob_t *g = &gglobs[nglobs++]; memset(g, 0, sizeof *g); g->kind = gk; g->pct = 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name);   /* Dec 12: a directive before the first `func` line (no cf) has an empty func = applies to every function */
-              if (gk == GG_SCANDIR) { snprintf(g->text, sizeof g->text, "%s", tok[1]); g->a = nt >= 3 ? gnum(tok[2]) : 3; }
-              else if (gk == GG_CFSTR) { snprintf(g->name, sizeof g->name, "%s", tok[1]); snprintf(g->text, sizeof g->text, "%s", nt >= 3 ? tok[2] : "-"); }
-              else { snprintf(g->name, sizeof g->name, "%s", tok[1]);
-                  if (gk == GG_COPY && nt >= 3) snprintf(g->tname, sizeof g->tname, "%s", tok[2]);
-                  if (gk == GG_PTR && nt >= 3) { snprintf(g->tname, sizeof g->tname, "%s", tok[2]); if (nt >= 4) g->pct = (unsigned)atoi(tok[3]); }
+              if (gk == GG_SCANDIR) { g->text = gdupt(tok[1]); g->a = nt >= 3 ? gnum(tok[2]) : 3; }
+              else if (gk == GG_CFSTR) { gcopy(g->name, sizeof g->name, tok[1], "name"); g->text = gdupt(nt >= 3 ? tok[2] : "-"); }
+              else { gcopy(g->name, sizeof g->name, tok[1], "name");
+                  if (gk == GG_COPY && nt >= 3) gcopy(g->tname, sizeof g->tname, tok[2], "tname");
+                  if (gk == GG_PTR && nt >= 3) { gcopy(g->tname, sizeof g->tname, tok[2], "tname"); if (nt >= 4) g->pct = (unsigned)atoi(tok[3]); }
                   if (gk == GG_SET && nt >= 3) g->a = gnum(tok[2]);
                   if (gk == GG_WATCH && nt >= 3) g->a = gnum(tok[2]);
-                  if (gk == GG_ENV && nt >= 3) snprintf(g->text, sizeof g->text, "%s", tok[2]); }
+                  if (gk == GG_ENV && nt >= 3) g->text = gdupt(tok[2]); }
               ct = NULL; continue; } }
-        if (!strcmp(tok[0], "func") && nt >= 2) { if (ngfuncs >= (int)(sizeof gfuncs / sizeof *gfuncs)) { fprintf(stderr, "graph spec: too many funcs\n"); exit(2); } cf = &gfuncs[ngfuncs++]; memset(cf, 0, sizeof *cf); snprintf(cf->name, sizeof cf->name, "%s", tok[1]); ct = NULL; continue; }
+        if (!strcmp(tok[0], "func") && nt >= 2) { if (ngfuncs >= (int)(sizeof gfuncs / sizeof *gfuncs)) { fprintf(stderr, "graph spec: too many funcs\n"); exit(2); } cf = &gfuncs[ngfuncs++]; memset(cf, 0, sizeof *cf); gcopy(cf->name, sizeof cf->name, tok[1], "name"); ct = NULL; continue; }
         if (cf && !strcmp(tok[0], "arg") && nt >= 3) {
             garg_t *a = &cf->a[cf->na++]; memset(a, 0, sizeof *a); a->n = atoi(tok[1]); a->pct = 100;
-            if (!strcmp(tok[2], "ptr") && nt >= 4) { a->kind = GA_PTR; snprintf(a->tname, sizeof a->tname, "%s", tok[3]); if (nt >= 5) a->pct = atoi(tok[4]); }
+            if (!strcmp(tok[2], "ptr") && nt >= 4) { a->kind = GA_PTR; gcopy(a->tname, sizeof a->tname, tok[3], "tname"); if (nt >= 5) a->pct = atoi(tok[4]); }
             else if (!strcmp(tok[2], "int") && nt >= 5) { a->kind = GA_INT; a->a = gnum(tok[3]); a->b = gnum(tok[4]); }
             else if (!strcmp(tok[2], "pick")) { a->kind = GA_PICK; for (int i = 3; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }
             else if (!strcmp(tok[2], "rand")) a->kind = GA_RAND; else if (!strcmp(tok[2], "null")) a->kind = GA_NULL;
-            else if (!strcmp(tok[2], "str") && nt >= 4) { a->kind = GA_STR; snprintf(a->text, sizeof a->text, "%s", tok[3]); }
+            else if (!strcmp(tok[2], "str") && nt >= 4) { a->kind = GA_STR; a->text = gdupt(tok[3]); }
             else if (!strcmp(tok[2], "rel") && nt >= 6) { a->kind = GA_REL; a->b = (unsigned)atoi(tok[3]); a->a = !strcmp(tok[4], "deref"); for (int i = 5; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }   /* arg N rel M val|deref D1 [D2..]: the value of argument M (val) or the word it points to (deref) plus one of the deltas (an iterator / pointer into an object another argument holds); M must be an earlier line */
-            else if (!strcmp(tok[2], "utab") && nt >= 10) { a->kind = GA_UTAB; a->a = gnum(tok[3]); for (int i = 0; i < 4; i++) a->v[i] = gnum(tok[4 + i]); a->pct = atoi(tok[8]); snprintf(a->text, sizeof a->text, "%s", tok[9]); }   /* arg N utab NBUCKETS TABCTOR BINDCTOR SETNAME INSERT PCT name|name..: see apply_graph */
+            else if (!strcmp(tok[2], "utab") && nt >= 10) { a->kind = GA_UTAB; a->a = gnum(tok[3]); for (int i = 0; i < 4; i++) a->v[i] = gnum(tok[4 + i]); a->pct = atoi(tok[8]); a->text = gdupt(tok[9]); }   /* arg N utab NBUCKETS TABCTOR BINDCTOR SETNAME INSERT PCT name|name..: see apply_graph */
             else if (!strcmp(tok[2], "name")) { a->kind = GA_NAME; if (nt >= 4) a->pct = atoi(tok[3]); }
             continue;
         }
         if (ct && nt >= 2 && ct->nf >= GMAXF) { fprintf(stderr, "graph spec: type %s has more than %d fields (the rest would be silently dropped)\n", ct->name, GMAXF); exit(2); }   /* Nov 13: the cap was 96 and silent - OPFLAGS (268 class words) and the 128-slot vtable types lost their tails */
         if (ct && nt >= 2) {
             gfield_t *g = &ct->f[ct->nf]; memset(g, 0, sizeof *g); g->off = gnum(tok[1]); g->a = 0; g->b = 0; g->c = 100;
-            if (!strcmp(tok[0], "ptr") && nt >= 3) { g->kind = GF_PTR; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); if (nt >= 4) g->c = gnum(tok[3]); if (nt >= 5) g->a = gnum(tok[4]); }   /* ptr OFF TYPE [PCT [DELTA]]: DELTA is added to the built object's address (a pointer to the element inside an allocation that has a header word) */
+            if (!strcmp(tok[0], "ptr") && nt >= 3) { g->kind = GF_PTR; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); if (nt >= 4) g->c = gnum(tok[3]); if (nt >= 5) g->a = gnum(tok[4]); }   /* ptr OFF TYPE [PCT [DELTA]]: DELTA is added to the built object's address (a pointer to the element inside an allocation that has a header word) */
             else if (!strcmp(tok[0], "rlist") && nt >= 4) { g->kind = GF_RLIST; g->a = gnum(tok[2]); g->b = gnum(tok[3]); }
-            else if (!strcmp(tok[0], "list") && nt >= 6) { g->kind = GF_LIST; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->a = gnum(tok[3]); g->b = gnum(tok[4]); g->c = gnum(tok[5]); }
+            else if (!strcmp(tok[0], "list") && nt >= 6) { g->kind = GF_LIST; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->a = gnum(tok[3]); g->b = gnum(tok[4]); g->c = gnum(tok[5]); }
             else if ((!strcmp(tok[0], "u8") || !strcmp(tok[0], "u16") || !strcmp(tok[0], "u32")) && nt >= 4) { g->kind = tok[0][1] == '8' ? GF_U8 : tok[0][1] == '1' ? GF_U16 : GF_U32; g->a = gnum(tok[2]); g->b = gnum(tok[3]); }
             else if (!strcmp(tok[0], "rand")) g->kind = GF_RAND;
             else if (!strcmp(tok[0], "set") && nt >= 3) { g->kind = GF_SET; g->a = gnum(tok[2]); }
             else if (!strcmp(tok[0], "self") && nt >= 3) { g->kind = GF_SELF; g->a = gnum(tok[2]); }   /* self DST DELTA: word at DST = this object's own address + DELTA (an intrusive list head pointing at its own sentinel) */
             else if (!strcmp(tok[0], "padd") && nt >= 4) { g->kind = GF_PADD; g->a = gnum(tok[2]); for (int i = 3; i < nt && g->n < 8; i++) g->v[g->n++] = gnum(tok[i]); }   /* padd DST SRC D1 [D2..]: word at DST = word at SRC + one of the deltas (a pointer into the same buffer, e.g. an end pointer a whole number of records past the start) */
             else if (!strcmp(tok[0], "pick")) { g->kind = GF_PICK; for (int i = 2; i < nt && g->n < 8; i++) g->v[g->n++] = gnum(tok[i]); }
-            else if (!strcmp(tok[0], "hash") && nt >= 7) { g->kind = GF_HASH; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->a = gnum(tok[3]); g->b = gnum(tok[4]); g->c = gnum(tok[5]); g->n = (int)gnum(tok[6]); }
-            else if (!strcmp(tok[0], "parr") && nt >= 6) { g->kind = GF_PARR; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->c = gnum(tok[3]); g->a = gnum(tok[4]); g->b = gnum(tok[5]); }
-            else if (!strcmp(tok[0], "dptr") && nt >= 3) { g->kind = GF_DPTR; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); }   /* dptr OFF NAME: +OFF = the address of the FNFUZZ_DATA symbol NAME in the image under test (a vtable pointer: the object's class vtable lives in the image data, at a different address in each image) */
+            else if (!strcmp(tok[0], "hash") && nt >= 7) { g->kind = GF_HASH; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->a = gnum(tok[3]); g->b = gnum(tok[4]); g->c = gnum(tok[5]); g->n = (int)gnum(tok[6]); }
+            else if (!strcmp(tok[0], "parr") && nt >= 6) { g->kind = GF_PARR; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->c = gnum(tok[3]); g->a = gnum(tok[4]); g->b = gnum(tok[5]); }
+            else if (!strcmp(tok[0], "dptr") && nt >= 3) { g->kind = GF_DPTR; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); }   /* dptr OFF NAME: +OFF = the address of the FNFUZZ_DATA symbol NAME in the image under test (a vtable pointer: the object's class vtable lives in the image data, at a different address in each image) */
             else if (!strcmp(tok[0], "fn")) g->kind = GF_FN;
             else if (!strcmp(tok[0], "fnd")) g->kind = GF_FND;
             else if (!strcmp(tok[0], "slotrec") && nt >= 4) { g->kind = GF_SLOTREC; g->a = gnum(tok[2]); g->b = gnum(tok[3]); }   /* slotrec OFF FIRST LAST: +OFF+4*j (j = FIRST..LAST) = trampoline j: a call through the word records the slot index j, r3..r10 and f1..f13 (a libGL dispatch table) */
@@ -552,20 +560,20 @@ static void load_graphspec(const char *path) {
             else if (!strcmp(tok[0], "fnrecw")) g->kind = GF_FNRECW;
             else if (!strcmp(tok[0], "fnrecp")) g->kind = GF_FNRECP;
             else if (!strcmp(tok[0], "fnrec1")) g->kind = GF_FNREC1;
-            else if (!strcmp(tok[0], "daddr") && nt >= 3) { g->kind = GF_DADDR; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->a = nt >= 4 ? gnum(tok[3]) : 0; }   /* daddr OFF NAME [DELTA]: +OFF = the ADDRESS of the FNFUZZ_DATA symbol NAME in the image under test plus DELTA (a vtable that is itself the data symbol, e.g. `*this = &ptrTo_Block__dtor_*`) */
-            else if (!strcmp(tok[0], "dval") && nt >= 3) { g->kind = GF_DVAL; snprintf(g->tname, sizeof g->tname, "%s", tok[2]); g->a = nt >= 4 ? gnum(tok[3]) : 0; }   /* dval OFF NAME [DELTA]: +OFF = the word stored at the FNFUZZ_DATA symbol NAME of the image under test, plus DELTA (the class vtable address a `PTR_vtable_*` cell holds; an object's +0 is that + 8) */
+            else if (!strcmp(tok[0], "daddr") && nt >= 3) { g->kind = GF_DADDR; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->a = nt >= 4 ? gnum(tok[3]) : 0; }   /* daddr OFF NAME [DELTA]: +OFF = the ADDRESS of the FNFUZZ_DATA symbol NAME in the image under test plus DELTA (a vtable that is itself the data symbol, e.g. `*this = &ptrTo_Block__dtor_*`) */
+            else if (!strcmp(tok[0], "dval") && nt >= 3) { g->kind = GF_DVAL; gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->a = nt >= 4 ? gnum(tok[3]) : 0; }   /* dval OFF NAME [DELTA]: +OFF = the word stored at the FNFUZZ_DATA symbol NAME of the image under test, plus DELTA (the class vtable address a `PTR_vtable_*` cell holds; an object's +0 is that + 8) */
             else if (!strcmp(tok[0], "fnq") && nt >= 4) { g->kind = GF_FNQ; g->c = gnum(tok[2]); for (int i = 3; i < nt && g->n < 8; i++) g->v[g->n++] = gnum(tok[i]); }   /* fnq OFF IDX V1 [V2..]: +OFF = callback number IDX (0..15; records r3, returns one of the values: a virtual method that returns a qualifier, a basic type, a count) */
-            else if (!strcmp(tok[0], "fnqp") && nt >= 4) { g->kind = GF_FNQP; g->c = gnum(tok[2]); snprintf(g->tname, sizeof g->tname, "%s", tok[3]); g->a = nt >= 5 ? gnum(tok[4]) : 100; }   /* fnqp OFF IDX TYPE [PCT]: same, the callback returns a pointer to a fresh TYPE node (a virtual method that returns a child / a type object), NULL in 100-PCT percent */
+            else if (!strcmp(tok[0], "fnqp") && nt >= 4) { g->kind = GF_FNQP; g->c = gnum(tok[2]); gcopy(g->tname, sizeof g->tname, tok[3], "tname"); g->a = nt >= 5 ? gnum(tok[4]) : 100; }   /* fnqp OFF IDX TYPE [PCT]: same, the callback returns a pointer to a fresh TYPE node (a virtual method that returns a child / a type object), NULL in 100-PCT percent */
             else if (!strcmp(tok[0], "fnrec3")) g->kind = GF_FNREC3;
             else if (!strcmp(tok[0], "fnrec3a")) g->kind = GF_FNREC3A;
             else if (!strcmp(tok[0], "fnreca")) g->kind = GF_FNRECA;
             else if (!strcmp(tok[0], "ffill") && nt >= 5) { g->kind = GF_FFILL; g->a = gnum(tok[2]); float lo = (float)atof(tok[3]), hi = (float)atof(tok[4]); memcpy(&g->v[0], &lo, 4); memcpy(&g->v[1], &hi, 4); }   /* ffill OFF LEN LO HI: LEN bytes of random floats in LO..HI (1 in 16 is NaN / +-inf / -0) */
             else if (!strcmp(tok[0], "objfill") && nt >= 3) { g->kind = GF_OBJFILL; g->a = gnum(tok[2]); }   /* objfill OFF LEN: LEN bytes of obj-profile words (pointers to 0x40-aligned arena slots, vtable-page pointers every 16th word, else zero / small): a field block whose pointers must be dereferenceable */
             else if (!strcmp(tok[0], "randfill") && nt >= 3) { g->kind = GF_RANDFILL; g->a = gnum(tok[2]); g->b = nt >= 4 ? gnum(tok[3]) : 4096; }
-            else if (!strcmp(tok[0], "istr") && nt >= 3) { g->kind = GF_ISTR; snprintf(g->text, sizeof g->text, "%s", tok[2]); }   /* the characters inline at OFF (one of a|b|c) */
+            else if (!strcmp(tok[0], "istr") && nt >= 3) { g->kind = GF_ISTR; g->text = gdupt(tok[2]); }   /* the characters inline at OFF (one of a|b|c) */
             else if (!strcmp(tok[0], "warr") && nt >= 6) { g->kind = GF_WARR; g->c = gnum(tok[2]); g->a = gnum(tok[3]); g->b = gnum(tok[4]); for (int i = 5; i < nt && g->n < 8; i++) g->v[g->n++] = gnum(tok[i]); }   /* warr OFF COUNTOFF MIN MAX v..: OFF = pointer to an array of count words drawn from v, COUNTOFF = the count word */
             else if (!strcmp(tok[0], "bits") && nt >= 3) { g->kind = GF_BITS; g->a = gnum(tok[2]); }
-            else if (!strcmp(tok[0], "str") && nt >= 3) { g->kind = GF_STR; snprintf(g->text, sizeof g->text, "%s", tok[2]); }
+            else if (!strcmp(tok[0], "str") && nt >= 3) { g->kind = GF_STR; g->text = gdupt(tok[2]); }
             else continue;
             ct->nf++;
         }
@@ -597,7 +605,7 @@ static unsigned gb_build(gtype_t *t, int depth) {
         case GF_PARR: { unsigned nn = grange(g->a, g->b); unsigned arr = gb_alloc(nn * 4 + 4);
             for (unsigned k = 0; k < nn; k++) *(unsigned *)(arr + k * 4) = gb_build(gfind_type(g->tname), depth + 1);
             *(unsigned *)(b + g->off) = arr; *(unsigned *)(b + g->c) = nn; break; }
-        case GF_ISTR: { char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
+        case GF_ISTR: { char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
             int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0; memcpy(b + g->off, s0, strlen(s0) + 1); break; }
         case GF_WARR: { unsigned nn = grange(g->a, g->b); unsigned arr = gb_alloc(nn * 4 + 4); for (unsigned k = 0; k < nn; k++) *(unsigned *)(arr + k * 4) = g->v[rnd32() % g->n];
             *(unsigned *)(b + g->off) = arr; if (g->c != 0xffffffffu) *(unsigned *)(b + g->c) = nn; break; }
@@ -629,7 +637,7 @@ static unsigned gb_build(gtype_t *t, int depth) {
         case GF_FNREC3A: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_rec3a; break;
         case GF_FNRECA: *(unsigned *)(b + g->off) = (unsigned)(uintptr_t)gs_reca; break;
         case GF_BITS: *(unsigned *)(b + g->off) = rnd32() & g->a; break;
-        case GF_STR: { char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
+        case GF_STR: { char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
             int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) { s0 = strchr(s0, '|') + 1; } char *e = strchr(s0, '|'); if (e) *e = 0;
             { char *w = s0; for (char *r = s0; *r; r++) { if (r[0] == '\\' && r[1] == 'r') { *w++ = '\r'; r++; } else if (r[0] == '\\' && r[1] == 'n') { *w++ = '\n'; r++; } else *w++ = *r; } *w = 0; }   /* \r and \n in the text are the control characters */
             unsigned sa = gb_alloc((unsigned)strlen(s0) + 1); memcpy((void *)sa, s0, strlen(s0) + 1); *(unsigned *)(b + g->off) = sa; break; }
@@ -651,7 +659,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GA_PICK: *slot = a->v[rnd32() % a->nv]; break;
             case GA_RAND: *slot = rnd32(); break;
             case GA_NULL: *slot = 0; break;
-            case GA_STR: { char txt[96]; snprintf(txt, sizeof txt, "%s", a->text); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
+            case GA_STR: { char txt[GTXT]; gcopy(txt, sizeof txt, a->text, "spec string"); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
                 int pick = rnd32() % na; char *s0 = txt; for (int q = 0; q < pick; q++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
                 unsigned sa = gb_alloc((unsigned)strlen(s0) + 1); memcpy((void *)sa, s0, strlen(s0) + 1); *slot = sa; break; }
             case GA_UTAB: {   /* Dec 13, #264: a BindingTable built by the STOCK's own code (BindingTable ctor, Binding ctor, Binding__SetName, BindingTable__InsertSingleUniform), identically in both images' children: spec `arg N utab NBUCKETS TABCTOR BINDCTOR SETNAME INSERT PCT n1|n2|..` (stock file vaddrs;
@@ -661,7 +669,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
                 typedef int (*f2_t)(unsigned, unsigned); typedef int (*f3_t)(unsigned, unsigned, unsigned);
                 unsigned long b0 = g_ap[0] - g_astock; f2_t tctor = (f2_t)(b0 + a->v[0]), bctor = (f2_t)(b0 + a->v[1]), setn = (f2_t)(b0 + a->v[2]); f3_t ins = (f3_t)(b0 + a->v[3]);
                 tctor(tab, a->a); ngs_utab = 0;
-                char txt[96]; snprintf(txt, sizeof txt, "%s", a->text);
+                char txt[GTXT]; gcopy(txt, sizeof txt, a->text, "spec string");
                 for (char *s0 = txt; s0 && *s0 && ngs_utab < 24; ) { char *e = strchr(s0, '|'); if (e) *e = 0;
                     if (rnd32() % 100 < (unsigned)a->pct) { unsigned o = gb_alloc(0x40), nb = gb_alloc((unsigned)strlen(s0) + 1); memset((void *)o, 0, 0x40); memcpy((void *)nb, s0, strlen(s0) + 1);
                         bctor(o, 0); setn(o, nb); ins(tab, o, 0); snprintf(gs_utab[ngs_utab++], 40, "%s", s0); }
@@ -684,7 +692,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GG_PTR: *gaddr(g->name) = (rnd32() % 100 < g->pct) ? gb_build(gfind_type(g->tname), 0) : 0; break;
             case GG_SET: *gaddr(g->name) = g->a; break;
             case GG_WATCH: if (ncur_watch < 8) { cur_watch[ncur_watch].p = gaddr(g->name); cur_watch[ncur_watch].words = (int)g->a; ncur_watch++; } break;
-            case GG_ENV: { char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
+            case GG_ENV: { char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
                 int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
                 if (!strcmp(s0, "-")) unsetenv(g->name); else setenv(g->name, s0, 1); break; }
             default: break; } }
@@ -708,12 +716,12 @@ static int gs_semantic(const char *nm, unsigned *a, unsigned *r) {
     if (outdone) return 1;
     for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->func[0] && strcmp(g->func, gs_curfunc)) continue;
         if (g->kind == GG_CFSTR && !strcmp(g->name, nm)) {   /* a CF property whose value is a string: a pointer to the characters in a harness pool (or NULL) */
-            char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
+            char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
             int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
             if (!strcmp(s0, "-") || ncfstr >= 32) { *r = 0; return 1; }
             snprintf(cfstr_pool[ncfstr], sizeof cfstr_pool[0], "%s", s0); *r = (unsigned)(uintptr_t)cfstr_pool[ncfstr++]; return 1; }
         if (g->kind == GG_SCANDIR && !strcmp(nm, "scandir")) {   /* scandir(dir, &list, ...): n entries (struct dirent: d_name at +8), the array and the entries allocated on the heap the code frees */
-            char txt[96]; snprintf(txt, sizeof txt, "%s", g->text); char *nmz[16]; int nn = 0; for (char *p2 = strtok(txt, "|"); p2 && nn < 16; p2 = strtok(NULL, "|")) nmz[nn++] = p2;
+            char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); char *nmz[16]; int nn = 0; for (char *p2 = strtok(txt, "|"); p2 && nn < 16; p2 = strtok(NULL, "|")) nmz[nn++] = p2;
             int n = (int)(rnd32() % (g->a + 1)); unsigned *lp = (unsigned *)a[1];
             if (gm_next < GM_LO) gm_next = GM_LO; if (!n || gm_next + 16 + 0x10 * 4 + (unsigned)n * 0x120 > GM_HI) { if (INARENA((unsigned)lp)) *lp = 0; *r = 0; return 1; }
             unsigned arr = gm_next + 16; gm_next += 16 + ((unsigned)n * 4 + 15 & ~15u); *(unsigned *)(arr - 16) = (unsigned)n * 4;
