@@ -43,3 +43,7 @@ m4 and `m` are the intended-difference classes: stock returns -1, the rebuilt im
 
 ## Other gates (complete, short names)
 `g336.log`, `g336_controls.log`: utab spec stock vs new 0 differ / 600 (old k325: 333 differ = 227 digest + 106 r3, as before); new vs old r3 0/600; no-match spec 0 differ; stock-copy 0 differ / 1200 trials; mismatch control differs (79/600 and 600/600). `g338.log`, `returns338.log`: glp_findbind_spec, hit_m, hit_n 0 differ vs stock, copy 0 differ, mismatch differs, new vs old r3 0/600 each. MALLOCLOG (`mlog.log`, `mlog338*.log/txt`): zzz 3.00/3.00, mvp 2.29/2.29, br 2.00/2.00, gl_x 0.00/0.00 (no probe before the gl_ return), live 0; #338 miss 2.00/2.00 12000 B malloc = 12000 B freed, hit 11600/11600, _bka 13200/13200, live 0 B, rebuilt == stock.
+
+## Note (Dec 13, from coordinator)
+us_b7f2a7aa also contains a separate defect in _lAddToTree (G's batch, see issue to be filed by G); findbind results above concern only these two functions; fixed final image sha to follow
+The glprog rz/imp/ctx reruns on this image (d_b7 on the G5) are labelled "image us_b7f2a7aa incl. _lAddToTree defect".
