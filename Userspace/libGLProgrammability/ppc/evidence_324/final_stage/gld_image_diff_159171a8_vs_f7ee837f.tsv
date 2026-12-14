@@ -1,0 +1,16 @@
+# function	class	old_insns	new_insns	mnemonic multiset delta (nops excluded)
+KhanPs__createSchedModels	FRAME	59	46	-addi1 -li1 -lwz3 -mfspr1 -mtspr1 -stw3 -stwu1
+Scheduler__selectNextNode	FRAME	1643	1648	+addi1 +lwz2 +or2
+atifsReplayProgram	FRAME	80	80	+or5 -li4
+FudoPs__vslot69_shouldFlattenIf	MOVES	130	131	
+IRInst__accept	MOVES	32	32	+or2
+R300VMachineAssembler__vslot14_assembleInstruction	MOVES	142	141	
+arbProgramIrToText	MOVES	7524	7524	
+ffvpSelectLitProgramVariant	MOVES	187	187	
+gld_bindProgramObject	MOVES	188	192	+or2
+ExportValue__ctor_124e68	REGALLOC	148	148	
+ExportValue__ctor_1250dc	REGALLOC	148	148	
+Scheduler__isNodeReady	REGALLOC	89	89	
+atifsFreeShader	REGALLOC	120	120	
+_gld_atexit_shim	SEMANTIC	4	32	+addi2 +beq1 +bl2 +blr1 +bne1 +cmpwi2 +lis1 +lmw1 +lwz4 +mfspr1 +mtspr1 +or2 +stmw1 +stw2 +stwu1 -b1 | calls 0->2
+ilRewriteForTextureState	SEMANTIC	2392	2384	-addi2 -addis2 -b1 -lwz1 -stw2 | width:  lost stw+0x1

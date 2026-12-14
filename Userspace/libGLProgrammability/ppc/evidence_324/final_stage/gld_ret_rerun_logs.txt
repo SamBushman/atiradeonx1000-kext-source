@@ -1,0 +1,14 @@
+## ret.log
+00:05:18 arbfpFetchParameterValue h: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:05:49 arbfpFetchParameterValue c: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:06:47 gld_updateInverseMatrix h: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:07:45 gld_updateInverseMatrix c: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:08:12 ildisPrintDestinationOperand h: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:08:42 ildisPrintDestinationOperand c: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:09:36 outputScaleFromExponent h: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+00:10:33 outputScaleFromExponent c: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the
+DONE
+## os/one_R10_c.out
+repair: 0 patches: apatch: 0 0 0 0 0 0 0 0
+stock trial 10: status 0 r3 00000000 digest 3cb854b0 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+rebuilt trial 10: status 11 r3 00000000 digest 3cb854b0 fault_pc 0313eea0 ra 02000000 disp 0 word@pc 7ffd142e

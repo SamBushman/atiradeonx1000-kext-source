@@ -1,0 +1,64 @@
+## suite.log
+22:04:43 glsl stock_head newsh: GLSL: 79 shaders, 75 identical, 4 different, 0 crashed
+22:04:49 glsl head_cov newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+22:04:58 glsl stock_head 141: GLSL: 141 shaders, 135 identical, 5 different, 1 crashed
+22:05:08 glsl head_cov 141: GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+22:05:38 glsl stock_head 403: GLSL: 403 shaders, 216 identical, 187 different, 0 crashed
+22:06:33 glsl head_cov 403: GLSL: 403 shaders, 403 identical, 0 different, 0 crashed
+22:06:37 glsl ctl stock/stock newsh: GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+22:06:37 start glprog_test_head
+22:06:37 glprog_test_head rc=0
+22:06:37 start interp_emulator_head
+22:06:37 interp_emulator_head rc=0
+22:06:37 start interp_noise_head
+22:06:37 interp_noise_head rc=0
+22:06:37 start glprog_test_cov
+22:06:37 glprog_test_cov rc=0
+22:06:37 start interp_emulator_cov
+22:06:37 interp_emulator_cov rc=0
+22:06:37 start interp_noise_cov
+22:06:37 interp_noise_cov rc=0
+22:06:37 start fnfuzz_rz_head
+22:20:01 fnfuzz_rz_head rc=0
+22:20:01 start fnfuzz_rz_cov
+22:33:46 fnfuzz_rz_cov rc=0
+22:33:46 start fnfuzz_plain_head
+22:45:10 fnfuzz_plain_head rc=0
+22:45:10 start fnfuzz_plain_cov
+22:55:05 fnfuzz_plain_cov rc=0
+22:55:05 start fnfuzz_ctx_head
+23:00:26 fnfuzz_ctx_head rc=0
+23:00:26 start fnfuzz_ctx_cov
+23:05:55 fnfuzz_ctx_cov rc=0
+23:05:55 start fnfuzz_imp_head
+23:11:31 fnfuzz_imp_head rc=0
+23:11:31 start fnfuzz_imp_cov
+23:17:14 fnfuzz_imp_cov rc=0
+23:17:14 SUITE_DONE
+## dd.log
+23:36:13 rz h: fnfuzz: 11 functions, 6600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:43:40 rz c: fnfuzz: 11 functions, 6600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:48:47 plain h: fnfuzz: 7 functions, 4200 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock
+23:54:05 plain c: fnfuzz: 7 functions, 4200 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock
+23:54:42 ctx h: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:55:21 ctx c: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:56:11 imp h: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:57:02 imp c: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+DONE
+## pow2.log
+start 23:57:10
+23:59:16 cov: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+00:01:23 head: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+00:03:22 stockcopy: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+DONE
+## flake.log
+23:19:00 rz head _pow_10: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:20:22 rz cov _pow_10: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:20:37 plain head __ZN22ConstantAllocationListD4Ev: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+23:20:53 plain cov __ZN22ConstantAllocationListD4Ev: fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+DONE
+## pow_d.log
+head: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+cov: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+stockctl: fnfuzz: 1 functions, 600 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+DONE
