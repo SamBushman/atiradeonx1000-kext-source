@@ -1,0 +1,3 @@
+stock trial 143: status 0 r3 00000000 digest e7cfe979 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+rebuilt trial 143: status 0 r3 00000000 digest e7cfe979 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+took 6 s (stock+rebuilt)

@@ -1,0 +1,27 @@
+== long name 600 stock vs old
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 
+RESULT: FAIL
+== long name 600 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 
+RESULT: PASS
+== long name 1000 stock vs old
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+DIFF BindingTable__FindClientUniformBindingLocationByName 97bb181c (pp->v, 200 trials: 200 differ, 0 agree) trial 0 mode 0: stock st=0 r3=ffffffff dg=
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 
+RESULT: FAIL
+== long name 1000 stock vs new
+SPEC BindingTable__FindClientUniformBindingLocationByName: graph spec APPLIED
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 
+RESULT: PASS
+== name length 600: per image (after table build)
+img R: trials 200  malloc 3.00/trial free 3.00/trial live bytes 0
+img S: trials 100  malloc 3.00/trial free 3.00/trial live bytes 0
+== name length 1000: per image (after table build)
+img R: trials 200  malloc 3.00/trial free 3.00/trial live bytes 0
+img S: trials 100  malloc 3.00/trial free 3.00/trial live bytes 0
+LONG2DONE
+
+[exited with code 0]

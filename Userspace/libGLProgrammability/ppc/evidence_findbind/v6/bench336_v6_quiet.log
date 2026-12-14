@@ -1,0 +1,31 @@
+== run 1 name mvp
+BENCH img S name mvp calls 3000 us/call 0.599 r3 100ee960
+BENCH img R name mvp calls 3000 us/call 0.480 r3 100ee960
+== run 1 name arr
+BENCH img S name arr calls 3000 us/call 1.012 r3 100ee960
+BENCH img R name arr calls 3000 us/call 0.919 r3 100ee960
+== run 1 name m4
+BENCH img S name m4 calls 3000 us/call 0.936 r3 100ee960
+BENCH img R name m4 calls 3000 us/call 1.003 r3 100ee960
+== run 1 name zzz
+BENCH img S name zzz calls 3000 us/call 0.961 r3 100ee960
+BENCH img R name zzz calls 3000 us/call 2.229 r3 100ee960
+== run 1 name gl_x
+BENCH img S name gl_x calls 3000 us/call 0.033 r3 14402b96
+BENCH img R name gl_x calls 3000 us/call 0.034 r3 43f27c86
+== run 2 name mvp
+BENCH img S name mvp calls 3000 us/call 0.554 r3 100ee960
+BENCH img R name mvp calls 3000 us/call 0.481 r3 100ee960
+== run 2 name arr
+BENCH img S name arr calls 3000 us/call 0.993 r3 100ee960
+BENCH img R name arr calls 3000 us/call 0.923 r3 100ee960
+== run 2 name m4
+BENCH img S name m4 calls 3000 us/call 0.957 r3 100ee960
+BENCH img R name m4 calls 3000 us/call 1.011 r3 100ee960
+== run 2 name zzz
+BENCH img S name zzz calls 3000 us/call 0.975 r3 100ee960
+BENCH img R name zzz calls 3000 us/call 2.233 r3 100ee960
+== run 2 name gl_x
+BENCH img S name gl_x calls 3000 us/call 0.033 r3 14402b96
+BENCH img R name gl_x calls 3000 us/call 0.034 r3 43f27c86
+BENCHDONE
