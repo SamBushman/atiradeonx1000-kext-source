@@ -1,0 +1,20 @@
+  load-before S run 1: 2.47 3.21 3.69
+128-bucket miss zzz run 1 BENCH img S name zzz calls 3000 us/call 0.463 r3 1005f9e0
+ml_attr_direct run 1 BENCH img S name _bka3_m_1 calls 3000 us/call 0.574 r3 1005f9e0
+ml_attr_hit run 1 BENCH img S name m calls 3000 us/call 0.484 r3 1005f9e0
+  load-after S run 1: 2.47 3.21 3.69
+  load-before R run 1: 2.47 3.21 3.69
+128-bucket miss zzz run 1 BENCH img R name zzz calls 3000 us/call 1.381 r3 1005f9e0
+ml_attr_direct run 1 BENCH img R name _bka3_m_1 calls 3000 us/call 0.485 r3 1005f9e0
+ml_attr_hit run 1 BENCH img R name m calls 3000 us/call 0.955 r3 1005f9e0
+  load-after R run 1: 2.47 3.21 3.69
+  load-before S run 2: 2.47 3.21 3.69
+128-bucket miss zzz run 2 BENCH img S name zzz calls 3000 us/call 0.461 r3 1005f9e0
+ml_attr_direct run 2 BENCH img S name _bka3_m_1 calls 3000 us/call 0.573 r3 1005f9e0
+ml_attr_hit run 2 BENCH img S name m calls 3000 us/call 0.490 r3 1005f9e0
+  load-after S run 2: 2.47 3.21 3.69
+  load-before R run 2: 2.47 3.21 3.69
+128-bucket miss zzz run 2 BENCH img R name zzz calls 3000 us/call 1.391 r3 1005f9e0
+ml_attr_direct run 2 BENCH img R name _bka3_m_1 calls 3000 us/call 0.481 r3 1005f9e0
+ml_attr_hit run 2 BENCH img R name m calls 3000 us/call 0.976 r3 1005f9e0
+  load-after R run 2: 2.47 3.21 3.69

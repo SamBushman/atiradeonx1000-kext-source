@@ -1,0 +1,41 @@
+== run 1 name mvp  load-before: 2.47 3.21 3.69
+BENCH img S name mvp calls 3000 us/call 0.594 r3 100ee960
+BENCH img R name mvp calls 3000 us/call 0.476 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 1 name arr  load-before: 2.47 3.21 3.69
+BENCH img S name arr calls 3000 us/call 1.045 r3 100ee960
+BENCH img R name arr calls 3000 us/call 0.919 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 1 name m4  load-before: 2.47 3.21 3.69
+BENCH img S name m4 calls 3000 us/call 0.945 r3 100ee960
+BENCH img R name m4 calls 3000 us/call 0.987 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 1 name zzz  load-before: 2.47 3.21 3.69
+BENCH img S name zzz calls 3000 us/call 0.971 r3 100ee960
+BENCH img R name zzz calls 3000 us/call 2.199 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 1 name gl_x  load-before: 2.47 3.21 3.69
+BENCH img S name gl_x calls 3000 us/call 0.033 r3 14402b96
+BENCH img R name gl_x calls 3000 us/call 0.034 r3 44b11c86
+   load-after: 2.47 3.21 3.69
+== run 2 name mvp  load-before: 2.47 3.21 3.69
+BENCH img S name mvp calls 3000 us/call 0.556 r3 100ee960
+BENCH img R name mvp calls 3000 us/call 0.477 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 2 name arr  load-before: 2.47 3.21 3.69
+BENCH img S name arr calls 3000 us/call 1.048 r3 100ee960
+BENCH img R name arr calls 3000 us/call 0.941 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 2 name m4  load-before: 2.47 3.21 3.69
+BENCH img S name m4 calls 3000 us/call 0.944 r3 100ee960
+BENCH img R name m4 calls 3000 us/call 0.980 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 2 name zzz  load-before: 2.47 3.21 3.69
+BENCH img S name zzz calls 3000 us/call 0.960 r3 100ee960
+BENCH img R name zzz calls 3000 us/call 2.211 r3 100ee960
+   load-after: 2.47 3.21 3.69
+== run 2 name gl_x  load-before: 2.47 3.21 3.69
+BENCH img S name gl_x calls 3000 us/call 0.033 r3 14402b96
+BENCH img R name gl_x calls 3000 us/call 0.034 r3 44b11c86
+   load-after: 2.47 3.21 3.69
+BENCHDONE
