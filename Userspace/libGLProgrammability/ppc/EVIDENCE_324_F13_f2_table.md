@@ -41,7 +41,7 @@ Machine code, all 13 stock instructions vs 14 rebuilt (52 vs 56 bytes): identica
 
 Cause chain (every step measured, `~/rung3/g181/f13_b1/out9_psm`, `out11_psm`):
 1. `FNFUZZ_ONE=R:118` and `S:118` under gdb-696 (no handlers): BOTH images fault at `stw r4,0x1c(r2)` with r2=0x97bdadef, r4=0x50048808: KERN_PROTECTION_FAILURE at 0x97bdae0b = inside the STOCK image's text (PPCRuntimeCompilerWriteDestinationNO+131). The arena word is the same for both images.
-2. Forked path (`ONERUN`): stock st=0, rebuilt st=10. `guard_install` (default on) does `mprotect(RWX)` over the text of the image it guards, so in the stock child the stock text is writable and the wild store succeeds (corrupting stock code bytes in that child only); in the rebuilt child the stock text stays read-only.
+2. Forked path (`ONERUN`): stock st=0, rebuilt st=10. `guard_install` (default on) makes the text of the image it guards writable in that child: for the rebuilt image `mprotect(RWX)`; for the stock image, whose prebound text sits in dyld's shared region (`r-- max r--`, so mprotect fails, #328), the fallback `vm_protect(RW|VM_PROT_COPY)` (private copy-on-write). So in the stock child the stock text is writable and the wild store succeeds (corrupting stock code bytes in that child only); in the rebuilt child the stock text stays read-only.
 3. `FNFUZZ_GUARD=0` (guard off): forked stock st=10 AND rebuilt st=10, digests equal (de90da4a); 300-trial row: 0 differ, PASS.
 4. `FNFUZZ_MAPZERO=97bdae0b` (page at the target made writable in both): stock and rebuilt st=0, r3 5004ac24, digests equal (881a50e3).
 5. Stock-copy ledger, same trial, forked: st=0 / st=0, digests equal. Pinned fills a5a5a5a5 and 3c3c3c3c (300 trials): trial 118 still differs identically (not stack-fill dependent).
