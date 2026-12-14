@@ -941,8 +941,9 @@ int _lAddToTree(treeRoot, newSymbol)
   else {
     reversedAtom = _GetReversedAtom(*(undefined4 *)PTR__atable_a7b7c0ac,*(undefined4 *)(newSymbol + 0xc));
     do {
-      reversedAtom2 = (rr_ = (int)_GetReversedAtom(*(undefined4 *)atomTableSlot,node[3]));
+      reversedAtom2 = _GetReversedAtom(*(undefined4 *)atomTableSlot,node[3]);
       nodeReversedAtom = (int)((ulonglong)reversedAtom2 >> 0x20);
+      rr_ = nodeReversedAtom;
       if (nodeReversedAtom == reversedAtom) {
         rr_ = (int)_CPPErrorToInfoLog("GetAtomString(atable, fSymb->name)",(int)reversedAtom2,scratchR5,scratchR6,scratchR7,scratchR8,
                            scratchR9);
