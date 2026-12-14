@@ -1,0 +1,16 @@
+# Final glprog image us_108004e8 (g324-glprog-r3 108004e8 = integ-glprog-336-338 55a4b49e + G's batch): image-diff classification (Dec 13, fork F)
+
+Tools: `Tools/userspace/image_diff_classify.py` (REGALLOC/MOVES/FRAME/SEMANTIC; masks numbers of 3+ digits, so address shifts hide) and the new `Tools/userspace/image_shift_classify.py`
+(pairs functions by label and instruction lines by position; a differing line is *explained* only if mnemonic, registers and symbol names are equal and every numeric operand moved by
+the function's own text shift Dt, by a data shift of the nm outputs (non-text symbols: 0x0, 0x1000, 0x1008) minus Dt, or by one page +-0x40 minus Dt (local data between named symbols, e.g. 0xff8/0x1004), or a bl/b target resolves to the same function name; otool prints a number as a symbol name when it equals a symbol address, so symbol tokens are read as their nm addresses).
+Class SHIFT = every differing line explained (0 unexplained); OTHER = at least one line or the length differs (real code difference). Per-function tables: `reconcile_*_vs_108004e8.tsv`.
+
+| old image | functions in both | differ (classifier) | SHIFT, 0 unexplained lines | OTHER (real code) | OTHER by class |
+|---|---|---|---|---|---|
+| us_a42e8658 (#336 v6 only) | 1930 | 151 | 16 of the 151 (+1239 more that the coarse masking hides) | 135 | MOVES 60, REGALLOC 32, FRAME 30, SEMANTIC 13 |
+| us_bea55b33 (#336 v5 + #338 v3) | 1930 | 145 | 10 of the 145 | 135 | same counts |
+| us_ce5aa0b2 (G's b3) | 1930 | 9 | 7 of the 9 (+519 more) | 2 | SEMANTIC 2 |
+
+* The 2 real-code functions of final vs b3 are exactly `BindingTable::FindAttribBindingLocationByName` (#338 v3, 84 -> 156 insns) and `BindingTable::FindClientUniformBindingLocationByName` (#336 v6, 144 -> 200 insns); the other 7 functions of G's 9 (`_InitCPP`, `_PrescanMacroArg`, `yy_switch_to_buffer`, `yyparse`, `yyrestart`, `addConstMatrixNode`, ...) are SHIFT with 0 unexplained lines (the addis hi half of the PIC data offset moved by 1).
+* FindAttrib in the final image is identical (instruction sequence, unmasked) to the #338 v3 image us_bea55b33 (not in the final-vs-bea55b33 OTHER set); FindClientUniform is identical to us_a42e8658 (#336 v6): classifier and shift tool both list it only as SHIFT (2 addis lines + addresses; 200 instructions both).
+* 135 real-code functions vs a42e8658 / bea55b33: 125 contain a source hunk in `git diff integ-glprog-336-338 origin/g324-glprog-r3` (`g324_vs_integ_hunk_functions.txt` = hunk function names from git's hunk headers) -> G's batch. 10 do not have a hunk of their own: 2 are the #336/#338 functions above (a42 lacks #338, bea has #336 v5), 8 are `_InterpreterLoadSource` (MOVES +or1, leaf), `_InterpreterTextureSamplerWrapCoordinate` (REGALLOC), `_PPCRuntimeCompilerSwizzleRegisterAV` (MOVES +or1), `yylex` (REGALLOC), `std::string::_M_leak_hard` (MOVES +or3), `TFunction::TFunction(const TFunction&, map&)` (MOVES), `vector<TIntermNode*>::_M_insert_aux`, `vector<int>::_M_insert_aux` (REGALLOC), `_Rb_tree<TTypeLine...>::find` (MOVES). They are identical between b3 (ce5aa0b2) and the final image, so they come from G's batch before b3, not from #336/#338; their cause (no source hunk in the function itself) is NOT established here.

@@ -5,5 +5,4 @@ sh e4k/ctl336.sh $SHA > $L/g336_controls.log 2>&1          # stock-copy control 
 sh e4k/long2_v6.sh $SHA > $L/long2.log 2>&1                # 600 / 1000-byte names + MALLOCLOG for them
 sh e4k/mlogLong.sh $SHA > $L/mlogLong.log 2>&1             # MALLOCLOG per length 116..502
 sed "s/us_0b49b253/us_$SHA/" e4k/mlog336_v5.sh > e4k/mlog336_$SHA.sh; sh e4k/mlog336_$SHA.sh > $L/mlog.log 2>&1   # MALLOCLOG zzz/mvp/br/gl_x
-uptime > $L/load.txt; SHA=$SHA sh e4k/bench336_v5.sh > $L/bench4.log 2>&1; SHA=$SHA sh e4k/bench128_v5.sh > $L/bench128.log 2>&1; uptime >> $L/load.txt
 echo FINAL336DONE > $L/done

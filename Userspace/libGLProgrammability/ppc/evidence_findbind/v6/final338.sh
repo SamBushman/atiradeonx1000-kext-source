@@ -16,7 +16,4 @@ for SP in glp_findbind_spec glp_findattrib_hit_m glp_findattrib_hit_n; do
   FNFUZZ_GRAPHSPEC=d_f_r1/f13/$SP.txt $FZ $O/ml_$SHA.tsv $S $I 600 2>&1 | grep -a "^RLOG img R" | awk '{print $5, $7}' | sort -u > $L/rl_new.txt
   echo "== $SP: new vs old r3 differing seeds: $(awk 'NR==FNR{o[$1]=$2;next} {t++; if(o[$1]!=$2) n++} END{print n+0, "of", t}' $L/rl_old.txt $L/rl_new.txt)" >> $L/returns338.log
 done
-unset FNFUZZ_RLOG FNFUZZ_INTERPOSE FNFUZZ_IMPORT_NARGS; export FNFUZZ_ALARM_US=60000000 FNFUZZ_RUNINIT=0 FNFUZZ_BENCH=3000 FNFUZZ_ARENA_KB=512; uptime > $L/load338.txt
-for r in 1 2; do for i in S R; do echo "128-bucket miss zzz run $r $(FNFUZZ_ONE=$i:0 FNFUZZ_GRAPHSPEC=d_f_r1/f13/fabench128.txt $FZ $O/ml_$SHA.tsv $S $I 1 2>&1 | grep -a "^BENCH" | cut -c1-90)" >> $L/bench338.log
-  for SPEC in ml_attr_direct ml_attr_hit; do echo "$SPEC run $r $(FNFUZZ_ONE=$i:0 FNFUZZ_GRAPHSPEC=$O/$SPEC.txt $FZ $O/ml_$SHA.tsv $S $I 1 2>&1 | grep -a "^BENCH" | cut -c1-90)" >> $L/bench338.log; done; done; done
-uptime >> $L/load338.txt; echo FINAL338DONE > $L/done338
+echo FINAL338DONE > $L/done338
