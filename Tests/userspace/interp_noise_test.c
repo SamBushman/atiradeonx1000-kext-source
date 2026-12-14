@@ -5,6 +5,7 @@
  * Each image runs in its own forked child with the libc PRNG seeded identically (the generator's tables come from random()): it creates the generator,
  * dumps its 0xa20-byte state, then evaluates Calculate1D..4D, InterpolatedNoise1D..3D, SmoothHermiteCurve and Interpolate on the same 300 input vectors
  * and writes every result as raw bits. The parent compares the two dumps word for word. */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -52,7 +53,7 @@ static void run(const char *lib, const char *out) {
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: interp_noise_test STOCK REBUILT\n"); return 2; }
     const char *tag[2] = { "/tmp/noise_stock.txt", "/tmp/noise_rebuilt.txt" }; int st[2];
-    for (int k = 0; k < 2; k++) { pid_t p = fork(); if (p == 0) run(argv[1 + k], tag[k]); waitpid(p, &st[k], 0); }
+    for (int k = 0; k < 2; k++) { pid_t p = fnf_fork(__FILE__, __LINE__, 0, 0); if (p == 0) run(argv[1 + k], tag[k]); waitpid(p, &st[k], 0); }
     for (int k = 0; k < 2; k++) if (!WIFEXITED(st[k]) || WEXITSTATUS(st[k])) printf("%s: %s %d\n", k ? "rebuilt" : "stock", WIFSIGNALED(st[k]) ? "signal" : "exit", WIFSIGNALED(st[k]) ? WTERMSIG(st[k]) : WEXITSTATUS(st[k]));
     /* the generator's tables must match exactly; the arithmetic may differ in the last bits: the stock (gcc 3.3 -O2) fuses `a*b+c` into fmadds (one rounding), the
        recompile at -O0 rounds twice. Results are compared with a relative tolerance of 1e-4 and the exact-match / ulp statistics are reported. */

@@ -12,6 +12,7 @@
  *   The hook stored in the _glePushInstructions variable records (nwords, code); what is compared is: the return value, the recorded nwords + every generated
  *   code word, and every byte of the context and the +0x468c block afterwards (heap pointers agree because both children allocate identically).
  * Liveness: the report says how many trials produced code (the builder returned a code pointer) and how many DISTINCT generated blocks there were. */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -74,7 +75,7 @@ static void child_run(int wfd, img_t *I, unsigned key, unsigned seed) {
 }
 static int run_one(img_t *I, unsigned key, unsigned seed, res_t *out) {
     int fd[2]; pipe(fd); fflush(stdout);
-    pid_t p = fork();
+    pid_t p = fnf_fork(__FILE__, __LINE__, 0, 0);
     if (p == 0) { close(fd[0]); alarm(5); child_run(fd[1], I, key, seed); _exit(9); }
     close(fd[1]);
     size_t got = 0; ssize_t k; char *dst = (char *)out; int st = 0;

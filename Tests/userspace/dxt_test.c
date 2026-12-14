@@ -8,6 +8,7 @@
  * blocks is seen too. One line per case with an FNV digest of the destination (DXT_HEX=1 adds the first 32 bytes); run on both images and `cmp` the outputs. Every case runs in a forked child
  * (codes the function does not know may fault - that must then happen in both images). The function is not exported: its address is the nm offset rebased on
  * dlsym(EXPORT). Build: gcc -arch ppc -o dxt_test dxt_test.c */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,7 +51,7 @@ int main(int argc, char **argv) {
                         src[i] = pattern ? (unsigned char)((i / 4) * 255 / (w * h) + (i & 3) * 16) : (unsigned char)(rand() >> 7);
                     memset(dst, 0xAA, dstsize + 16);
                     fflush(stdout);
-                    pid = fork();
+                    pid = fnf_fork(__FILE__, __LINE__, 0, 0);
                     if (pid == 0) {
                         f(w, h, fmts[k], code, src, dst);
                         printf("%2dx%-2d fmt %04x code %2x %s: dst %016llx tail %s\n", w, h, fmts[k], code, pattern ? "gradient" : "random  ", fnv(dst, dstsize),

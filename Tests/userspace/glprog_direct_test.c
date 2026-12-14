@@ -9,6 +9,7 @@
  * handleDigit helpers), the flex buffer API yy_scan_string / yy_scan_bytes / yy_scan_buffer / yy_switch_to_buffer / yy_delete_buffer and PaParseComment (yyinput),
  * TSymbolTable::copyTable on a real compiled symbol table (TSymbolTableLevel::clone -> TVariable/TFunction copy constructors -> TType::copyType, rb-tree find/erase/copy),
  * TPPStreamCompiler::getTableString through the compiler. */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -115,7 +116,7 @@ int main(int argc, char **argv) {
     if (argc == 3 && !strcmp(argv[1], "--one")) { out = stdout; run(argv[2]); return 0; }
     if (argc < 4) { fprintf(stderr, "usage: glprog_direct_test STOCK REBUILT OUT_DIR | --one LIB\n"); return 2; }
     mkdir(argv[3], 0755); const char *tag[2] = { "stock", "rebuilt" }; int st[2]; char p[2][1100];
-    for (int k = 0; k < 2; k++) { snprintf(p[k], sizeof p[k], "%s/%s.txt", argv[3], tag[k]); pid_t pid = fork();
+    for (int k = 0; k < 2; k++) { snprintf(p[k], sizeof p[k], "%s/%s.txt", argv[3], tag[k]); pid_t pid = fnf_fork(__FILE__, __LINE__, 0, 0);
         if (pid == 0) { alarm(120); out = fopen(p[k], "w"); setvbuf(out, NULL, _IOFBF, 1 << 16); run(argv[1 + k]); fflush(out); fclose(out); _exit(0); }
         waitpid(pid, &st[k], 0); if (WIFSIGNALED(st[k])) { FILE *f = fopen(p[k], "a"); fprintf(f, "CRASHED signal %d\n", WTERMSIG(st[k])); fclose(f); } }
     char cmd[2300]; snprintf(cmd, sizeof cmd, "cmp -s %s %s", p[0], p[1]); int ident = system(cmd) == 0, sameexit = st[0] == st[1], nexp = 0, nunexp = 0;

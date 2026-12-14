@@ -21,6 +21,7 @@
  * point into the image itself are replaced by a marker first (the two images have different layouts). The stock image is run twice per trial: a trial in which
  * the stock disagrees with itself (uninitialised stack, time, heap addresses) is dropped as nondeterministic.
  * Output: one line per function with a difference, a summary, RESULT. A function whose every trial ended in a signal in both images is reported as uninformative. */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -206,13 +207,13 @@ static unsigned *last_arena[3];
 static int run_one(void *fn, const cand_t *c, unsigned seed, int mode, int img, result_t *out) {
     int fd[2]; if (pipe(fd)) return -1;
     fflush(stdout);   /* a child that calls exit() would flush the parent's pending lines a second time */
-    pid_t p = fork();
+    pid_t p = fnf_fork(__FILE__, __LINE__, (long)c->id, (long)seed);
     if (p == 0) { close(fd[0]); wfd = fd[1]; nrng = 0; image_ranges(img_hdr[0]); image_ranges(img_hdr[1]); child(fn, c, seed, mode); _exit(8); }
     close(fd[1]);
     int st = 0; ssize_t n;
     {   /* watchdog: a child stuck where signals cannot reach it (a mutex the random arena left locked) is killed and counted as a hang */
         fd_set rs; FD_ZERO(&rs); FD_SET(fd[0], &rs); struct timeval tv = { 1 + alarm_us / 1000000, 0 };
-        if (select(fd[0] + 1, &rs, NULL, NULL, &tv) <= 0) { kill(p, SIGKILL); waitpid(p, &st, 0); close(fd[0]); memset(out, 0, sizeof *out); out->status = 14; return 0; }
+        if (select(fd[0] + 1, &rs, NULL, NULL, &tv) <= 0) { fnf_kill(p, SIGKILL); waitpid(p, &st, 0); close(fd[0]); memset(out, 0, sizeof *out); out->status = 14; return 0; }
     }
     n = read(fd[0], out, sizeof *out);
     if (getenv("FNFUZZ_VERBOSE") && n == (ssize_t)sizeof *out) { static unsigned buf[3][ARENA_SIZE / 4]; unsigned *dst = buf[img]; size_t got = 0; ssize_t k; while (got < ARENA_SIZE && (k = read(fd[0], (char *)dst + got, ARENA_SIZE - got)) > 0) got += k; last_arena[img] = dst; }

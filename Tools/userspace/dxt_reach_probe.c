@@ -2,6 +2,7 @@
  * patched to exit(77): bytes 38 00 00 01 38 60 00 4d 44 00 00 02 (li r0,1; li r3,77; sc) at the nm offset (file offset == vm address in this image), through gld_redirect
  * (GLD_REDIRECT_FROM/TO, DYLD_INSERT_LIBRARIES). It prints a REACHED line per variant that exits 77. Positive control: patch gldTextureMakeResident the same way (85 lines).
  * Result of Nov 6 (issue #226): dxtCompressImage is reached by none of the ~300 variants. Build: gcc -arch ppc -w -std=gnu99 -o dxt_reach_probe dxt_reach_probe.c -framework OpenGL -framework ApplicationServices */
+#include "../../Tests/userspace/safe_fork.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -23,7 +24,7 @@ int main(void){
    const char*md[]={"TexImage","TexImage+mip(GENERATE_MIPMAP)","TexImage+draw","TexSubImage","CopyTexImage"};
    pid_t p; int s;
    if((mode>=1&&mode<=2&&c>0)||(mode>=3&&(b>0||c>0))) continue;
-   fflush(stdout); p=fork();
+   fflush(stdout); p=fnf_fork(__FILE__, __LINE__, 0, 0);
    if(p==0){
      CGLPixelFormatObj pf; GLint n; CGLContextObj ctx; CGLPBufferObj pb; GLuint t;
      CGLPixelFormatAttribute at[]={kCGLPFAPBuffer,kCGLPFAAccelerated,kCGLPFANoRecovery,kCGLPFAColorSize,32,0};

@@ -9,6 +9,7 @@
  *   variant C  ShCompile(handle, src, 1, 1, 0)  code gen only                    -> return code, info log, generated ARB program text
  * and writes OUT_DIR/<stock|rebuilt>_NAME.txt. The parent then compares the two files for every shader and prints DIFF / CRASH lines.
  * The EShLanguage argument is 0 for .vert, 1 for .frag. */
+#include "safe_fork.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -124,7 +125,7 @@ int main(int argc, char **argv) {
         int status[2] = { 0, 0 };
         for (int k = 0; k < 2; k++) {
             char op[1100]; snprintf(op, sizeof op, "%s/%s_%s.txt", outdir, tag[k], names[i]);
-            pid_t p = fork();
+            pid_t p = fnf_fork(__FILE__, __LINE__, 0, 0);
             if (p == 0) run_child(libs[k], src, lang, op);
             int st = 0; waitpid(p, &st, 0); status[k] = st;
             if (WIFSIGNALED(st)) { FILE *f = fopen(op, "a"); if (f) { fprintf(f, "CRASHED signal %d\n", WTERMSIG(st)); fclose(f); } }
