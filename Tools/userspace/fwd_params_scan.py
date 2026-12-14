@@ -4,7 +4,7 @@ Such a parameter is declared because the stock function passes that incoming reg
 (-finstrument-functions) build loses it across the entry-hook call (it clobbers the volatile r5..r10 / f1..f13): link_corpus.py marks these no_instrument_function.
 Prints `name<TAB>params`; the count goes to stderr."""
 import sys, re, glob, os
-PAT = re.compile(r'^(fwd\w*|passThrough\w*|forwarded\w*|stale\w*)$')
+PAT = re.compile(r'^(fwd\w*|passThrough\w*|forwarded\w*|stale\w*|\w*Shadow\w*)$')
 HDR = re.compile(r'(?m)^/\* (\S+) @ 0x[0-9a-f]+ \(\d+ bytes\) \*/\n([^\n]*\()([^\n]*)\)?[^\n]*\n')
 def scan(text):
     out = []
