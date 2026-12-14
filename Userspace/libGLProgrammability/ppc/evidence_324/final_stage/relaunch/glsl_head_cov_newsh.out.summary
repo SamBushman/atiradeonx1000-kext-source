@@ -1,0 +1,7 @@
+## glsl_head_cov_newsh  (14:35:06 r1 glsl_head_cov_newsh rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+GLSL: 79 shaders, 79 identical, 0 different, 0 crashed
+RESULT: PASS

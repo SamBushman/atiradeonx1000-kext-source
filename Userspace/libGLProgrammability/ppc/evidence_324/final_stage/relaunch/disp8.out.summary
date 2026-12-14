@@ -1,0 +1,4 @@
+## disp8  (12:43:53 lane3 disp8 rc=0 fatal=0)
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --

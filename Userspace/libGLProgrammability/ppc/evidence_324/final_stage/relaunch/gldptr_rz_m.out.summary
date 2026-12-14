@@ -1,0 +1,10 @@
+## gldptr_rz_m  (14:53:05 s1 gldptr_rz_m rc=0 fatal=0)
+fnfuzz: 1077 functions, 12924 trials (each: stock twice + rebuilt); 5 differ, 391 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=5 NONDET=0
+DIFF gld_applyPbufferToRenderFlags            17160 (ppp->v, 12 trials: 1 differ, 11 agree) trial 1 mode 0: stock st=0 r3=50021468 f1=0000000000000000 dg=d1b56ca5 | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=4240065d | args 50021468 5007b72c 50034260 0 50
+DIFF gld_fillCapsBlock                        17750 (ipp->v, 12 trials: 10 differ, 2 agree) trial 1 mode 0: stock st=0 r3=000083f0 f1=0000000000000000 dg=f82bd999 | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=d66098d4 | args 3 500050a4 50034960 0 e61 | dar
+DIFF gldTextureFormatLookup                   31170 (nippppppp->v, 12 trials: 1 differ, 11 agree) trial 1 mode 0: stock st=0 r3=1a6e0002 f1=0000000000000000 dg=c2c3c6e9 | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=c1d68ead | args ffffffff 2 50031758 50056
+DIFF arbfpFetchParameterValue                 8ebb0 (pppi->i, 12 trials: 3 differ, 9 agree) trial 4 mode 0: stock st=0 r3=500526fc f1=0000000000000000 dg=97d8e5d3 | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=97d8e5d3 | args 500526fc 500488f8 50005f28 0 ff
+DIFF gld_updateSampleCoverage                 a5ec0 (p->v, 12 trials: 4 differ, 8 agree) trial 0 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=aea0977b | rebuilt st=0 r3=1a6e0002 f1=0000000000000000 dg=3969500b | args 5002ca6c 20 7ffffff 0 0 | dargs c

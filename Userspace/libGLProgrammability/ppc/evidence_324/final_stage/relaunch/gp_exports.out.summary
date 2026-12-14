@@ -1,0 +1,5 @@
+## gp_exports  (14:55:41 s1 gp_exports rc=0 fatal=0)
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+    2271

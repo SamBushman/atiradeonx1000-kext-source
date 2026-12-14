@@ -1,0 +1,13 @@
+## va_create_test_h  (14:21:48 r1 va_create_test_h rc=0 fatal=0)
+RESULT: PASS (compare the two blocks above by eye - handle/sub addresses will legitimately differ, everything else should match exactly)
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+dlopen stock=ok rebuilt=ok
+stock  : CreateRenderer rc=0 info[1..5]=1,2863311615,2,4,2 str="ATIVADriver " handle[1]=1 handle[0xc]=0 sub[1]=6
+stock  : CreateRendererDisplayExt rc=0 handle=non-null
+stock  : CreateRendererDVDExt rc=0 handle=non-null
+rebuilt: CreateRenderer rc=0 info[1..5]=1,2863311615,2,4,2 str="ATIVADriver " handle[1]=1 handle[0xc]=0 sub[1]=6
+rebuilt: CreateRendererDisplayExt rc=0 handle=non-null
+rebuilt: CreateRendererDVDExt rc=0 handle=non-null
+RESULT: PASS (compare the two blocks above by eye - handle/sub addresses will legitimately differ, everything else should match exactly)

@@ -1,0 +1,15 @@
+## glsl_stock_head_newsh  (14:31:47 r1 glsl_stock_head_newsh rc=0 fatal=0)
+RESULT: FAIL
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=4 NONDET=0
+DIFF fn_params.vert
+DIFF fn_recursion_mutual.vert
+DIFF qual_invariant.vert
+DIFF ty_array_unsized.vert
+-- tail --
+DIFF fn_params.vert
+DIFF fn_recursion_mutual.vert
+DIFF qual_invariant.vert
+DIFF ty_array_unsized.vert
+GLSL: 79 shaders, 75 identical, 4 different, 0 crashed
+RESULT: FAIL

@@ -1,0 +1,64 @@
+12:43:53 lane3 disp8 rc=0 fatal=0
+12:43:56 lane1 gldret_imp_h rc=0 fatal=0
+12:43:57 lane2 gldret_imp_m rc=0 fatal=0
+12:44:02 lane3 libgl_rz_h rc=0 fatal=0
+12:44:11 lane3 libgl_rz_m rc=0 fatal=0
+12:44:21 lane3 libgl_ctx_h rc=0 fatal=0
+12:44:30 lane3 libgl_ctx_m rc=0 fatal=0
+12:45:45 lane1 gldret_ctx_h rc=0 fatal=0
+12:45:45 lane2 gldret_ctx_m rc=0 fatal=0
+12:54:59 lane1 gldret_rz_h rc=0 fatal=0
+12:55:00 lane1 LANE_DONE
+12:55:15 lane2 gldret_rz_m rc=0 fatal=0
+12:55:15 lane2 LANE_DONE
+12:55:39 ctl_libgl_mis_rz rc=0 fatal=0
+12:55:54 ctl_libgl_mis_ctx rc=0 fatal=0
+12:56:08 ctl_libgl_stk_rz rc=0 fatal=0
+12:56:20 ctl_libgl_stk_ctx rc=0 fatal=0
+12:56:21 CTL_LIBGL_DONE
+13:23:53 q5 gldptr_imp_h rc=0 fatal=0
+13:23:54 q5 LANE_DONE
+13:28:05 q1 gld_imp_h rc=0 fatal=0
+13:28:06 q1 LANE_DONE
+13:29:05 q2 gld_imp_m rc=0 fatal=0
+13:29:06 q2 LANE_DONE
+13:30:57 r1 gldptr_imp_m rc=0 fatal=0
+13:55:34 r2 gldptr_ctx_h rc=0 fatal=0
+14:12:18 r3 gldptr_ctx_m rc=0 fatal=0
+14:17:56 r1 gldptr_rz_h rc=0 fatal=0
+14:17:59 r1 ga_test_h rc=0 fatal=0
+14:18:02 r1 ga_test_m rc=0 fatal=0
+14:18:04 r1 ga_probe_test_h rc=0 fatal=0
+14:18:06 r1 ga_probe_test_m rc=0 fatal=0
+14:18:27 r1 ga_rz_h rc=0 fatal=0
+14:18:54 r1 ga_rz_m rc=0 fatal=0
+14:19:18 r1 ga_ctx_h rc=0 fatal=0
+14:19:59 r1 ga_ctx_m rc=0 fatal=0
+14:20:36 r1 ga_imp_h rc=0 fatal=0
+14:21:42 r1 ga_imp_m rc=0 fatal=0
+14:21:45 r1 va_test_h rc=0 fatal=0
+14:21:47 r1 va_test_m rc=0 fatal=0
+14:21:48 r1 va_create_test_h rc=0 fatal=0
+14:21:50 r1 va_create_test_m rc=0 fatal=0
+14:23:00 r1 va_rz_h rc=0 fatal=0
+14:24:41 r1 va_rz_m rc=0 fatal=0
+14:25:02 r1 va_ctx_h rc=0 fatal=0
+14:25:42 r1 va_ctx_m rc=0 fatal=0
+14:26:49 r1 va_imp_h rc=0 fatal=0
+14:28:46 r1 va_imp_m rc=0 fatal=0
+14:31:47 r1 glsl_stock_head_newsh rc=0 fatal=0
+14:35:06 r1 glsl_head_cov_newsh rc=0 fatal=0
+14:37:17 r3 libgl_imp_m rc=0 fatal=0
+14:40:10 r1 glsl_stock_head_141 rc=0 fatal=0
+14:42:07 r3 glsl_head_cov_141 rc=0 fatal=0
+14:53:05 s1 gldptr_rz_m rc=0 fatal=0
+14:55:37 s1 glsl_ctl_newsh rc=0 fatal=0
+14:55:41 s1 gp_exports rc=0 fatal=0
+14:55:43 s1 glprog_test_head rc=0 fatal=0
+14:55:45 s1 interp_emulator_head rc=0 fatal=0
+14:55:47 s1 interp_noise_head rc=0 fatal=0
+14:55:48 s1 glprog_test_cov rc=0 fatal=0
+14:55:50 s1 interp_emulator_cov rc=0 fatal=0
+14:55:52 s1 interp_noise_cov rc=0 fatal=0
+14:59:23 r1 glsl_stock_head_403 rc=0 fatal=0
+15:01:46 r3 glsl_head_cov_403 rc=0 fatal=0

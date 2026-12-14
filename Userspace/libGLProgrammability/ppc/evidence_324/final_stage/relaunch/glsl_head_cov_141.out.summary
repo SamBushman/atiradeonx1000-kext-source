@@ -1,0 +1,8 @@
+## glsl_head_cov_141  (14:42:07 r3 glsl_head_cov_141 rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+SAME-CRASH v_longident.vert: both images die with signal 11 after identical output (the stock's own bug, reproduced)
+GLSL: 141 shaders, 141 identical, 0 different, 0 crashed
+RESULT: PASS

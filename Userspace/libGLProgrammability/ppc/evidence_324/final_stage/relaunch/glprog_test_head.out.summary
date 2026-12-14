@@ -1,0 +1,13 @@
+## glprog_test_head  (14:55:43 s1 glprog_test_head rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+  kind 1 prog 33: rc=0, 28 stream words (both)
+  kind 1 prog 34: rc=0, 24 stream words (both)
+  kind 1 prog 35: rc=0, 24 stream words (both)
+  kind 1 prog 36: rc=0, 20 stream words (both)
+  kind 1 prog 37: rc=0, 24 stream words (both)
+  kind 1 prog 38: rc=0, 24 stream words (both)
+PPParser: 78 parses compared (status, stream size and stream bytes), 0 differences
+RESULT: PASS

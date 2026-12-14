@@ -113,3 +113,19 @@ libGL fnfuzz controls (F344, rc=0): mismatch ledgers on the head image MUST diff
 libGL dispatch (head us_f7ee837fall vs twin us_75008275all, 12:43 G5): 888 functions, 888 records on both; live positions 3783 (unscrubbed), 3817 (scrub a5a5a5a5), 3817 (scrub c3c3c3c3); differing in the twin 0 in all three; the two scrubbed differing sets identical (empty). WHAT IT DOES NOT SHOW: the twin has no instrumentation at all in libGL (all 897 functions excluded), so head-vs-twin is a near-self-comparison: it shows the hook/build did not change libGL's dispatch interface, not that instrumentation works on libGL. libGL COVERAGE comes entirely from the head dispatch run (888/888 entry points called), none from the twin.
 
 Pre-exclusion reason (kept): twin 5916002aall with the fwd*/stale* rule only, unscrubbed 116 stack positions in 97 functions, scrubbed 133 in 94 functions, 0 gpr/fpr, differing set identical under two scrub constants; cause (static, not tested): the instrumented stub calls the dispatch function with bctrl instead of the head's tail call, so the callee runs 0x50 lower and sees a different frame; declared stack arguments are identical (glCombinerOutputNV stack words 3c 40 44 in head and twin).
+
+## Stage 4 (G5 15:20-15:40, Dec 14): jobs finished since ca5cdd65
+
+Per-job summaries (fnfuzz line, RESULT, IMP exercised counts, every DIFF line) are in `evidence_324/final_stage/relaunch/*.summary`; job list with rc/FATAL in `relaunch_log_1520.txt` (all rc=0, fatal=0).
+
+### vsdisFormatFloat trial 10 (gld_imp/gldret_imp/gldret_rz, head and twin): PROVEN harness artifact, not a rebuilt defect
+- Wild arg: outText (3rd arg, r5) = 0x01eb7b33. Rebuilt faults at vsdisFormatFloat+136 `stbx r2,r22,r10` (first-digit store to outText), protection failure at 0x01eb7b33 (gdb-696, FNFUZZ_ONE=R:10, `gdb_vsdis_head.txt`).
+- Stock executes the same store: gdb FNFUZZ_ONE=S:10 faults at stock 0xcdcd0 `stbx r2,r25,r10` (r25=outText), same address 0x01eb7b33. No stock guard/bound exists in the disassembly of 0xcdc3c..: the code paths are instruction-for-instruction the same up to the store.
+- Why the forked harness shows stock st=0: 0x01eb7b33 lies inside stock's own __TEXT (stock image at 0x1d1e000..); `guard_install` (fnfuzz.c:849-857) vm_protect(COPY|RW)s stock text, so the store succeeds. The rebuilt image sits at 0x2922000, address unmapped.
+- A/B by run (`vsdis_guard_ab.txt`, G5 15:17, ONERUN trial 10): FNFUZZ_GUARD=1: stock st=0 r3=1a6e0002 / rebuilt st=10. FNFUZZ_GUARD=0: stock st=10 / rebuilt st=10 (agree).
+- NOT established: what bounds the real callers' outText (not needed for the verdict; the stock faults identically).
+
+### Not yet classified (listed, NOT claimed as parity)
+- gldptr rz/ctx head and twin DIFF rows: gld_emitDirtyStatePackets, ConstantSlots__tryAssignPair, gld_applyPbufferToRenderFlags, gld_fillCapsBlock (10/12), gldTextureFormatLookup, gld_updateSampleCoverage (4/12), arbfpFetchParameterValue. The same rows appear on head and twin (identity), but stock-vs-rebuilt classification is pending: "not established".
+- glsl_stock_head newsh (4 DIFF), 141 (5), 403 (~190 .vert files): stock-vs-head GLSL output differences; classification pending: "not established". The glsl_head_cov (twin) runs are separate rows.
+- libgl_imp_m: 890 functions, 0 differ, 0 rows with a live trial (all 12 trials fault in both images): PASS proves nothing about behaviour: "not established". libgl_imp_h still running at this push.

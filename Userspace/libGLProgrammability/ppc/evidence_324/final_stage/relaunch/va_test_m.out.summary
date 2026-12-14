@@ -1,0 +1,13 @@
+## va_test_m  (14:21:47 r1 va_test_m rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+stock dlopen ok, rebuilt dlopen ok
+  AVACreateRenderer              stock=yes rebuilt=yes
+  AVACreateRendererDisplayExt    stock=yes rebuilt=yes
+  AVACreateRendererDVDExt        stock=yes rebuilt=yes
+  AVAGetRendererInfo             stock=yes rebuilt=yes
+AVAGetRendererInfo: stock -> 0, rebuilt -> 0, buffers identical
+stock buffer head: 01 02 00 00 aa aa aa aa aa aa aa ff 00 00 00 02 00 00 00 04 00 00 00 02 41 54 49 56 41 44 72 69 76 65 72 20 00 aa aa aa aa aa aa aa aa aa aa aa
+RESULT: PASS

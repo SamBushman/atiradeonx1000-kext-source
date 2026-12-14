@@ -1,0 +1,7 @@
+## gldptr_ctx_h  (13:55:34 r2 gldptr_ctx_h rc=0 fatal=0)
+fnfuzz: 718 functions, 8616 trials (each: stock twice + rebuilt); 2 differ, 429 uninformative (always the same signal), 1 nondeterministic in the stock, 12 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=2 NONDET=0
+DIFF gld_emitDirtyStatePackets                22eb0 (pp->v, 12 trials: 1 differ, 11 agree) trial 7 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=ccebdcc1 | rebuilt st=0 r3=50026350 f1=0000000000000000 dg=a850b572 | args 50075114 500262ec 0 3 713 | dar
+DIFF ConstantSlots__tryAssignPair             18cdd8 (pppn->i, 12 trials: 1 differ, 11 agree) trial 5 mode 0: stock st=11 r3=00000000 f1=0000000000000000 dg=e681393f | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=e681393f | args 50062b80 5007bc14 50020110 f

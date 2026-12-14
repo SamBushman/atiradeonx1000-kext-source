@@ -1,0 +1,13 @@
+## ga_test_m  (14:18:02 r1 ga_test_m rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+  _SetSurface                  stock=yes rebuilt=yes
+  _SwapSurface                 stock=yes rebuilt=yes
+  _UnlockSurface               stock=yes rebuilt=yes
+  ati_format_info_table        stock=yes rebuilt=yes
+  window_mode_to_ati_format    stock=yes rebuilt=yes
+window_mode_to_ati_format: 2162688 inputs, 0 differences
+ati_format_info_table (1344 bytes): identical (48 pointer words compared by what they point at)
+RESULT: PASS

@@ -1,0 +1,9 @@
+## ga_probe_test_h  (14:18:04 r1 ga_probe_test_h rc=0 fatal=0)
+RESULT: PASS
+exercised-row lines (IMP/DIFF counts):
+ IMP live0=0 IMP total=0 DIFF=0 NONDET=0
+-- tail --
+dlopen stock=ok rebuilt=ok
+stock  : _Probe(0,0,0,&order) = 0, order = 2000
+rebuilt: _Probe(0,0,0,&order) = 0, order = 2000
+RESULT: PASS
