@@ -1,0 +1,5 @@
+char signed: yes ((int)(char)0x80 = -128)
+len 0..100: C 2..4 x J 0..3 x 400 random names per length: equal 484800, different 0
+len 101..130 (truncated to 100 by gl2_attribColumnName): 144000 cases, arithmetic WOULD differ in 144000 (=> fallback gate ownLen>100 needed and used)
+empty name: built "_bka2__0" hash 685 len 8, arithmetic hash 685 len 8
+#336 7-char suffix sum == 543 + col%3 + (col%12)/3 for col 0..23: all 24 equal
