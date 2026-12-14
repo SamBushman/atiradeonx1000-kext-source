@@ -31,6 +31,7 @@ def val(t):
 
 
 NM = {'o': {}, 'n': {}}
+NOWIN = bool(os.environ.get('SHIFT_NO_WINDOW'))
 
 
 def split(o, side='o'):
@@ -89,7 +90,7 @@ def main():
     print('Ds (mod 0x10000, most frequent delta+Dt): 0x%x  (top: %s)' % (Ds, ', '.join('0x%x:%d' % kv for kv in hist.most_common(4))))
     LAY = sorted(v for v, fs in fhist.items() if len(fs) >= 2)
     print('layout shifts (delta+Dt mod 0x10000) seen in >=2 functions: %d values; top by function count: %s' % (len(LAY), ', '.join('0x%x:%d' % (v, len(fhist[v])) for v in sorted(LAY, key=lambda v: -len(fhist[v]))[:8])))
-    res = []
+    res = []; WIN = []
     nshift = nother = 0; lines_total = lines_expl = 0
     for k in old:
         if k not in new: continue
@@ -103,32 +104,41 @@ def main():
         for (ao, mo, oo, an, mn, on) in lines:
             lines_total += 1
             so, no = split(oo, 'o'); sn, nn = split(on, 'n')
-            ok = (mo == mn and so == sn and len(no) == len(nn))
+            ok = (mo == mn and so == sn and len(no) == len(nn)); wonly = False
             if ok:
                 for x, y in zip(no, nn):
                     if x == y: continue
                     d = y - x
-                    bases = [Dt, Ds, Ds - Dt] + [0x1000 + e - Dt for e in range(-0x40, 0x41, 4)] + DSET + [x - Dt for x in DSET]
-                    c = {b & 0xffff for b in bases}
-                    his = set()
-                    for base in bases:
-                        his.add((base >> 16) & 0xffff); his.add(((base >> 16) + 1) & 0xffff); his.add(((base >> 16) - 1) & 0xffff)
-                    if (d & 0xffff) in c or (d & 0xffff) in his or d in bases:
-                        continue
+                    sbases = [Dt, Ds, Ds - Dt] + DSET + [x - Dt for x in DSET]
+                    wbases = [] if NOWIN else [0x1000 + e - Dt for e in range(-8, 9, 4)]
+                    def hit(bases):
+                        c = {b & 0xffff for b in bases}
+                        his = set()
+                        for base in bases:
+                            his.add((base >> 16) & 0xffff); his.add(((base >> 16) + 1) & 0xffff); his.add(((base >> 16) - 1) & 0xffff)
+                        return (d & 0xffff) in c or (d & 0xffff) in his or d in bases
+                    if hit(sbases): continue
+                    if hit(sbases + wbases):
+                        wonly = True; continue
                     # bl/b to a function: same resolved name
                     if mo in ('bl', 'b') and ro.get(x) is not None and ro.get(x) == rn.get(y): continue
                     ok = False; break
             if not ok and mo in ('bl', 'b') and mn == mo:
                 tx = re.findall(r'0x[0-9a-f]+', oo); ty = re.findall(r'0x[0-9a-f]+', on)
                 if tx and ty and ro.get(int(tx[0], 16)) is not None and ro.get(int(tx[0], 16)) == rn.get(int(ty[0], 16)): ok = True
-            if ok: lines_expl += 1
+            if ok:
+                lines_expl += 1
+                if wonly: WIN.append((k, '%s %s -> %s %s (Dt=0x%x, delta+Dt=%s)' % (mo, oo, mn, on, Dt, ','.join('0x%x' % ((b - a + Dt) & 0xffff) for a, b in zip(no, nn) if a != b))))
             else: bad.append('%s %s -> %s %s' % (mo, oo, mn, on))
         if bad:
             res.append((k, 'OTHER', '%d of %d lines unexplained; first: %s' % (len(bad), len(lines), '; '.join(bad[:3])))); nother += 1
         else:
             res.append((k, 'SHIFT', '%d lines, 0 unexplained, Dt=%d' % (len(lines), Dt))); nshift += 1
     print('differing functions: SHIFT %d (0 unexplained lines), OTHER %d; differing lines %d, explained %d, unexplained %d' % (nshift, nother, lines_total, lines_expl, lines_total - lines_expl))
+    print('lines explained ONLY by the +-8 page window: %d lines in %d functions' % (len(WIN), len({w[0] for w in WIN})))
     if out:
+        with open(out + '.window_only', 'w') as f:
+            for w in WIN: f.write('%s\t%s\n' % w)
         with open(out, 'w') as f:
             f.write('function\tclass\tdetail\n')
             for r in res: f.write('\t'.join(r) + '\n')
