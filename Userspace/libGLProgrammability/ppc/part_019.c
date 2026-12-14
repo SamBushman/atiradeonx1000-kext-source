@@ -2657,7 +2657,6 @@ int _UnrollConstantLoopsSimple(stream, allowRepify)
   int stream;
   int allowRepify;
 {
-  int rr_;
   uint newOp;
   int patchesLeft;
   int tableByteOffset;
@@ -2735,8 +2734,8 @@ int _UnrollConstantLoopsSimple(stream, allowRepify)
     while( true ) {
       if (operationChunk == 0) {
         ((int (*)())_ClearRegisterState)(knownRegisters);
-        rr_ = (int)_HashSetFree(knownRegisters);
-        return rr_;
+        _HashSetFree(knownRegisters);
+        return;
       }
       if ((*(uint *)(operationChunk + 0xc) >> 0x12 & 0xff) == 0x57) break;
 loopCallEmulateOp:
