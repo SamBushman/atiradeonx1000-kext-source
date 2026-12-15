@@ -187,3 +187,43 @@ Glued-line check (coordinator, 15:30): for every pulled .out the anchored `^DIFF
 | libGL us_75008275all | 897 | 0 (all 897 excluded) | 897 | n/a | 0%; the head dispatch run records 888 of 888 entry points (head coverage by call, not by hook) |
 | GLEngine | not built | - | - | UNCOVERED | UNCOVERED |
 Entered addresses not in `nm`: GLDriver 7, VA 1 (hook/thunk addresses, not classified).
+
+## Stage 7 (Dec 14, G5 16:35 decisions): criterion 2 status from the repo, criterion 1 PLAN (no new rows classified)
+
+### Criterion 2 - true status per corpus (read-only; difftest NOT run, order to be agreed)
+Check: `python3 Tools/userspace/fix_identity_ret.py Userspace/<corpus>/ppc <stock binary> --dry` at f7ee837f -> "0 function(s) would be rewritten" for all six corpora (GLEngine, GLDriver, GA, VA, libGL, libGLProgrammability). So the tool has nothing left to apply anywhere; it has been applied (git log):
+| corpus | applied by | what |
+|---|---|---|
+| GLDriver | 30de3b93/aa04025b (50 parts functions), 02992613 (74 unowned_code, void->int via stock words), 8c61773b (re-applied after the #330 split) | applied |
+| VA | aa04025b | 4 functions |
+| GLEngine | 02992613 (10), e82eb173/5ac995ac (3 void->int identity functions called through casts: gcc -O2 emitted `trap`, found by the n19 image diff) | applied (COMMENT_DRAFT.md "GLEngine 0" is superseded) |
+| libGLProgrammability | 02992613 (unowned_code identity rows) | applied |
+| GA, libGL | - | 0 functions match (nothing to rewrite) |
+fnfuzz/ctxfuzz "0 new differences" per corpus at f7ee837f: GLDriver, VA, GA, libGL, glprog = this evidence file (Stages 1-6, valid-run rule); GLEngine = **not run on f7ee837f yet** (build and sweep in progress).
+difftest pass count: `Tools/difftest/difftest.py` tests single functions of the stock vs rebuilt KEXT (Unicorn, MH_OBJECT kext images); it has no userspace mode (EVIDENCE_flattenif_322.md "difftest"). Last recorded counts: **987 cases, 930 PASS, 57 FAIL** - Nov 6 at c0f3a6da (Tools/difftest/README.md), re-confirmed "same as recorded" Dec 7 (Tests/evidence/live_eval_dec07.md, image set 2593a8cd). Not re-run for f7ee837f. The kext sources are not touched by this branch, so a difftest run would test unchanged code; whether the literal wording needs it is the coordinator's call.
+
+### Criterion 1 - PLAN (counts from the repo; nothing re-classified)
+Sources: `evidence_324/other_corpora/SUMMARY.md` (dry-run `fix_r3_returns.py --track`, wt_all19 44f4a8be + v18), `classification_all439.tsv`, `r3_ledger_coverage_v12.tsv`, `EVIDENCE_324_perexit_mutant.md` (class A = every exit ID observed by a differing mutant AND image passed F13 in every ledger; class B = static-sound source set).
+Classes: A live-tested, B static-sound, U unclassified. A/B exist ONLY for the glprog functions the tool fixed (47 A + 25 B + 2 not mine = 74 functions in the perexit table); every other row below is U.
+| corpus | candidate rows (dry-run) | tool would FIX | SKIP | A | B | U |
+|---|---|---|---|---|---|---|
+| glprog part_*.c | 443 (tsv); 205 functions carry rr_ (v18 audit); 125 SKIP; remaining 113 not tabulated here | 0 | 125 | 47 | 25 | 125 SKIP + 113 untabulated |
+| glprog unowned_code | 11 | 10 | 1 | 0 | 0 | 11 |
+| GLDriver parts | 1493 | 997 | 496 | 0 | 0 | 1493 |
+| GLDriver unowned_code | 47 | 45 | 2 | 0 | 0 | 47 |
+| GLEngine | 2070 | 1544 | 526 | 0 | 0 | 2070 |
+| VA | 31 | 25 | 6 | 0 | 0 | 31 |
+| GA | 6 | 5 | 1 | 0 | 0 | 6 |
+| libGL | 25 | 23 | 2 | 0 | 0 | 25 |
+(The tool's FIX column is what it WOULD apply; applying it is a separate agreed step, not done.)
+
+The 125 glprog SKIP rows, joined with classification_all439 (121 rows; 4 rows are not in that file) and ledger coverage (121/125 are in a forced-r3 ledger, v12 table; 4 are not):
+| group (caller class / exported / data word / chain) | rows | can be closed by static reading? |
+|---|---|---|
+| NONE_READ, not exported, no data word, UNUSED (+1 with tail callers) | 12 | **yes**: literal void-by-evidence (no stock caller reads r3, not an exported entry) after a per-row read of the call sites |
+| NONE_READ[+TAILCALLERS], exported, UNUSED | 24+9+17+4 = 54 (the last 17+4 also have a data word) | only if the coordinator accepts "exported function's stock r3 shown incidental" from: callers overwrite r3/f1 (static) + no import by the 5 stock binaries (ext_callers.tsv, 0 readers). Static for direct callers; external readers never excluded absolutely |
+| NONE_READ(+TAILCALLERS), UNKNOWN chain | 4 | no: chain ends at a function with no direct caller -> needs a run or an indirect-caller argument |
+| INDIRECT_ONLY (vtable/table references only) | 36 | no by reading alone: callers are virtual/table call sites; needs a forced-r3 run (ctx/imp ledger, per-exit mutant) or a vtable-slot call-site scan |
+| TAILCALLED_ONLY | 14 | static: follow the tail call to the callee's exit (chain), then as above |
+| not in classification_all439 | 4 | static only (no ledger row) |
+Needs-run total (INDIRECT_ONLY 36 + UNKNOWN 4) = 40; static-closable = 12 outright, up to 54+14 more if the exported-incidental wording is accepted; 4 unlisted rows to classify first. Order proposed: (1) the 12 + 14 by reading, (2) the 54 under the agreed wording, (3) the 40 by run after the GLEngine builds are done. Other corpora: first step is to run `identity_callers.py`-style classification per corpus (SUMMARY.md has the caller classes already; the numbers there: GLEngine INDIRECT_ONLY 1232, NONE_READ 527, TAILCALLED 248; GLDriver parts NONE_READ 786, INDIRECT 240; GLDriver 1 and GLEngine 1 direct-READ rows must be FIXED, not voided). Nothing in the other corpora is classified A or B today.

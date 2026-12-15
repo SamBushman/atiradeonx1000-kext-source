@@ -21,6 +21,18 @@ scDumpPixelProgramPsn trial 6:
   rebuilt : fill 0 / ffffffff: normal; fill 5a5a5a5a / 12345678 / a5a5a5a5: EXC_BAD_ACCESS at 0x50080004, pc 0x2a02660 = psnDumpPixelShader+9408 `lbz r0,28(r27)`
 ```
 
+## Exact input and record counts (reproducer)
+
+- Ledger `gldF/gld_rz.h.tsv` (GLDriver plain ledger retargeted to `gld_f7ee837f`), harness `fnfuzz_F344`, stock vs rebuilt `ATIRadeonX1000GLDriver_renamed`. One trial in-process: `FNFUZZ_ONE=S:3` (stock) / `FNFUZZ_ONE=R:3` (rebuilt) for `psnDumpPixelShader`, `FNFUZZ_ONE=S:6` / `R:6` for `scDumpPixelProgramPsn`; `FNFUZZ_STACKFILL` = 0, 5a5a5a5a, ffffffff, 12345678, a5a5a5a5.
+- psnDumpPixelShader trial 3 args: `50012144 0 500162a8 5004f504 0` (arena 0x50000000-0x50080000). Stock walks 6254 records of stride 0x48 and faults at 0x50080008 (arena end) in every fill; rebuilt stops after 1874 records (r27 = 0x50033054) and exits normally in every fill; the first 1874 iterations are identical (same r27, same psnReportError/printf/memcpy sequence).
+- scDumpPixelProgramPsn trial 6: stock exits normally in every fill; rebuilt faults at 0x50080004 (pc psnDumpPixelShader+9408, `lbz r0,28(r27)`) in fills 5a5a5a5a / 12345678 / a5a5a5a5 and exits normally in fills 0 / ffffffff.
+- Status: **candidate defect, root cause not established**. Proven: the static difference below and the record-count divergence; NOT proven: that the static difference is the cause of the divergence at record 1875, or that a live caller can reach the input (the record count / record pointer come from the caller; no live caller bound has been shown).
+
+## Static difference found (stock vs rebuilt disassembly)
+
+- compares: stock `cmpwi r0,0; ble+` (count <= 0 skips) and signed `cmpw` loop tests; rebuilt `cmpwi r0,0; beq` and unsigned `cmplw` at 0xde704 / 0xde754 / 0xdfc90 (signed vs unsigned).
+- continuation: stock continues after the error report only if `[r29]==1` (`cmpwi r0,1; bne -> exit`); rebuilt after `bl psnReportError` (0xde748) has no `[r29]==1` check (`beq`-style / `cmplw` exit test only).
+
 ## Data collected from prior investigation
 
 - Both faults are the record-walk loop `lbz r0,0x1c(r27)` (r27 = record pointer, stride 0x48) running off the end of the 512 KB arena. For trial 3 stock walks 6254 records and faults; the rebuilt loop stops after record 1874 (r27=0x50033054); the first 1874 iterations are identical (same r27 sequence), the same record words and the same psnReportError / printf / memcpy call sequence in the first 900 stepped instructions of record 1874.
