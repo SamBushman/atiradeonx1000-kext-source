@@ -185,7 +185,13 @@ def main():
                     f['notes'].append('hand-typed row (signature iiiiiiii->i, not generator-made)')
                 if nm in covd:
                     q = covd[nm]
-                    f['cov'] = (int(q[2]), int(q[3]), q[4], q[5])
+                    nc = (int(q[2]), int(q[3]), q[4], q[5]); oc = f.get('cov')
+                    if oc and oc[0] == nc[0]:           # same block map: a block counts as hit when ANY run hit it
+                        uo = set(oc[2].split(',')) - {'-'}; un = set(nc[2].split(',')) - {'-'}; u = uo & un
+                        nc = (nc[0], nc[0] - len(u), ','.join(sorted(u)) or '-', nc[3])
+                    elif oc and oc[1] / max(oc[0], 1) > nc[1] / max(nc[0], 1) and not (nc[0] > oc[0]):
+                        nc = oc
+                    f['cov'] = nc
 
     # ---- evidence-text tags (UNCOVERED / not established) from the given refs and the working tree
     names_ok = {n for (c, n) in fn if len(n) >= 6}
