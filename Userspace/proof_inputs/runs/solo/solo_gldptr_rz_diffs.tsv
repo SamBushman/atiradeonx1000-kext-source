@@ -209,7 +209,7 @@ ROTDIFF	solo_gldptr_rz	recordCountSourceRegisterFiles
 DIFF	solo_gldptr_rz	recordRetargetDestination
 ROTDIFF	solo_gldptr_rz	recordRetargetDestination
 ROTDIFF	solo_gldptr_rz	regBindingClear
-DIFF	solo_gldptr_rz	recordRetireBindings
+DIFF-INRUN-HARNESS	solo_gldptr_rz	recordRetireBindings
 ROTDIFF	solo_gldptr_rz	recordRetireBindings
 ROTDIFF	solo_gldptr_rz	recordAddTransitiveDependencies
 ROTDIFF	solo_gldptr_rz	recordLinkSourceToDefinition
@@ -278,7 +278,7 @@ ROTDIFF	solo_gldptr_rz	glAlphaFragmentOp3ATI_impl
 ROTDIFF	solo_gldptr_rz	glSetFragmentShaderConstantATI_impl
 ROTDIFF	solo_gldptr_rz	atifsPackArgument
 ROTDIFF	solo_gldptr_rz	atifsCountPassOps
-DIFF	solo_gldptr_rz	atifsAddTextureOp
+DIFF-INRUN-HARNESS	solo_gldptr_rz	atifsAddTextureOp
 ROTDIFF	solo_gldptr_rz	atifsAddTextureOp
 ROTDIFF	solo_gldptr_rz	atifsSetConstant
 ROTDIFF	solo_gldptr_rz	gld_isPointAttenuationActive
@@ -571,7 +571,7 @@ ROTDIFF	solo_gldptr_rz	IRLoadConst__vslot77
 DIFF	solo_gldptr_rz	IRKill2__ctor_108b54
 ROTDIFF	solo_gldptr_rz	IRKill2__ctor_108b54
 ROTDIFF	solo_gldptr_rz	IRLoadConst__vslot63
-DIFF	solo_gldptr_rz	IRLoadTemp__ctor_1093b8
+DIFF-INRUN-HARNESS	solo_gldptr_rz	IRLoadTemp__ctor_1093b8
 ROTDIFF	solo_gldptr_rz	IRLoadTemp__ctor_1093b8
 ROTDIFF	solo_gldptr_rz	IRLoadTemp__new_109480
 ROTDIFF	solo_gldptr_rz	IRLoadConst__ctor_1096bc
@@ -615,7 +615,7 @@ ROTDIFF	solo_gldptr_rz	Program__collectExportEntry
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode9
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode6
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode1
-DIFF	solo_gldptr_rz	OpcodeSetup__mode7
+DIFF-INRUN-HARNESS	solo_gldptr_rz	OpcodeSetup__mode7
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode7
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode8
 ROTDIFF	solo_gldptr_rz	OpcodeSetup__mode5
@@ -666,7 +666,7 @@ ROTDIFF	solo_gldptr_rz	VRegPool__dtor_127470
 ROTDIFF	solo_gldptr_rz	VRegPool__find
 ROTDIFF	solo_gldptr_rz	keyEqualsThreeWords
 ROTDIFF	solo_gldptr_rz	VRegPool__dtor_1278d0
-DIFF	solo_gldptr_rz	KhanPs__vslot21_appendRegisterBinding
+DIFF-INRUN-HARNESS	solo_gldptr_rz	KhanPs__vslot21_appendRegisterBinding
 ROTDIFF	solo_gldptr_rz	KhanPs__vslot21_appendRegisterBinding
 ROTDIFF	solo_gldptr_rz	KhanPs__vslot78_getLimit_0x20Or0x40
 ROTDIFF	solo_gldptr_rz	KhanPs__createSchedModels
@@ -692,7 +692,7 @@ ROTDIFF	solo_gldptr_rz	IfHeader__swapArms
 ROTDIFF	solo_gldptr_rz	Program__emitMovFromField8c
 ROTDIFF	solo_gldptr_rz	Program__emitMovFromFieldA4
 ROTDIFF	solo_gldptr_rz	IRInst__swapCompareOperands
-DIFF	solo_gldptr_rz	Program__removeUnreachableBlocks
+DIFF-INRUN-HARNESS	solo_gldptr_rz	Program__removeUnreachableBlocks
 ROTDIFF	solo_gldptr_rz	Program__removeUnreachableBlocks
 ROTDIFF	solo_gldptr_rz	Program__hasKillTexture
 ROTDIFF	solo_gldptr_rz	FudoPs__flattenIfs
@@ -733,7 +733,7 @@ ROTDIFF	solo_gldptr_rz	NeighbourList__reserveAppendSlot
 ROTDIFF	solo_gldptr_rz	NeighbourList__free_135090
 ROTDIFF	solo_gldptr_rz	InterferenceNode__ctor_1351c4
 ROTDIFF	solo_gldptr_rz	InterferenceState__clearNodeWord4
-DIFF	solo_gldptr_rz	InterferenceGraph__addEdge
+DIFF-INRUN-HARNESS	solo_gldptr_rz	InterferenceGraph__addEdge
 ROTDIFF	solo_gldptr_rz	InterferenceGraph__addEdge
 ROTDIFF	solo_gldptr_rz	InterferenceGraph__addNeighbour
 ROTDIFF	solo_gldptr_rz	InterferenceGraph__appendToNodeList

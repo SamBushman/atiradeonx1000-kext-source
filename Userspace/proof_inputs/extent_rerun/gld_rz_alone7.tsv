@@ -1,0 +1,8 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b810
+216	recordRetireBindings	78f80	7ddb0	2340	pnpni	i
+290	atifsAddTextureOp	a2d60	abfb0	276	ppnnnin	i
+610	IRLoadTemp__ctor_1093b8	1093b8	11d5b0	112	ppi	v
+663	OpcodeSetup__mode7	1135ec	128290	80	ppp	v
+726	KhanPs__vslot21_appendRegisterBinding	127e48	13d480	132	piiiiniiii	v
+751	Program__removeUnreachableBlocks	12b520	140c30	276	p	v
+794	InterferenceGraph__addEdge	135334	148c30	552	pnn	v
