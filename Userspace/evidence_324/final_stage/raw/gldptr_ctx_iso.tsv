@@ -1,0 +1,45 @@
+1	_gldDestroyFence	0 0 150 None
+8	gld_validateFramebuffer	2 0 150 (40, ('10', '00000000', 'c750427e'), ('11', '00000000', 'c750427e'))
+11	gld_emitDirtyStatePackets	4 0 150 (22, ('0', '5000edb4', 'f29cfbfa'), ('0', '5000edb4', 'faeff6dc'))
+20	gld_createInternalTexture	3 0 150 (41, ('0', '01b00fc0', '29fd49ea'), ('0', '00000000', '29fd49ea'))
+26	fpilReserveTokens	1 19 150 (98, ('0', '00000000', '73f1852e'), ('0', '00000000', 'f1168724'))
+29	fpilEmitInstruction	1 11 150 (20, ('11', '00000000', '1246a502'), ('11', '00000000', '3484910e'))
+31	fragmentTranslateTrig	1 1 150 (38, ('11', '00000000', '0aa5c589'), ('11', '00000000', '39fb2666'))
+34	fragmentTranslateDst	1 2 150 (35, ('11', '00000000', '40bd2ba9'), ('11', '00000000', '97d88fd3'))
+95	extvsEmitRsq	1 0 150 (119, ('11', '00000000', '9e5ba9f0'), ('10', '00000000', '9e5ba9f0'))
+132	arbEmitIlMul	2 0 150 (50, ('10', '00000000', '0015b0ea'), ('11', '00000000', '0015b0ea'))
+133	arbEmitIlAdd	2 0 150 (124, ('10', '00000000', '09f343de'), ('11', '00000000', '09f343de'))
+134	arbEmitIlMad	2 0 150 (65, ('10', '00000000', 'e8faa65d'), ('11', '00000000', 'e8faa65d'))
+137	arbEmitIlMin	3 0 150 (30, ('10', '00000000', '972835c4'), ('11', '00000000', '972835c4'))
+138	arbEmitIlMax	2 0 150 (35, ('10', '00000000', '18a47cbb'), ('11', '00000000', '18a47cbb'))
+139	arbEmitIlSetCompare5	2 0 150 (12, ('10', '00000000', 'f548e0df'), ('11', '00000000', 'f548e0df'))
+140	arbEmitIlSetCompare2	1 0 150 (112, ('10', '00000000', '995d0ae1'), ('11', '00000000', '995d0ae1'))
+146	arbEmitIlPow	1 0 150 (12, ('10', '00000000', 'd9eb063b'), ('11', '00000000', 'd9eb063b'))
+159	vpStateUpdateFogConstants	0 0 150 None
+175	ffvpSetupVertexOutputRouting	1 0 150 (40, ('10', '00000000', '7315e0e2'), ('10', '00000000', 'aad1432d'))
+224	ffvpEmitFogPassThrough	4 0 150 (87, ('11', '00000000', 'fd19c2d9'), ('10', '00000000', 'fd19c2d9'))
+229	ffvpEmitTexCoordGen	1 0 150 (67, ('11', '00000000', '8e35ad5e'), ('10', '00000000', '8e35ad5e'))
+230	ffvpEmitDirectionalLight	25 0 150 (1, ('11', '00000000', '71b7cdf5'), ('10', '00000000', '71b7cdf5'))
+236	ffvpEmitFogTexCoord	8 0 150 (1, ('10', '00000000', 'c9d759a4'), ('11', '00000000', 'c9d759a4'))
+256	atifsFreeShader	0 0 150 None
+262	gld_emitClearFillPacket	3 0 150 (31, ('10', '00000000', '204e4fb0'), ('10', '00000000', '94b19616'))
+289	ffpsEmitTextureSamples	1 0 150 (107, ('10', '00000000', '0dfe43d9'), ('10', '00000000', 'd9c96605'))
+299	Compiler__compileWithRetry	41 0 150 (0, ('31', '0000001c', '4a048d3d'), ('31', '0000001c', '54220d85'))
+300	Compiler__compile	47 0 150 (2, ('10', '00000000', '17a553da'), ('10', '00000000', '6a57e51f'))
+345	ConstRecord__insertSwizzleVariants	2 0 150 (53, ('10', '00000000', 'b0fb2fc8'), ('0', '1a6e0002', 'c4fb1bf8'))
+361	IRInst__ctor_1051b0	16 0 150 (4, ('31', '5001081c', 'ea09fa95'), ('31', '5001081c', '25e3d7b1'))
+386	Program__collectExportEntry	0 0 150 None
+438	VRegPool__countEntriesWithQuery18	0 2 150 None
+498	PostPack__matchOperandLanes	10 1 150 (1, ('10', '00000000', '789084b4'), ('11', '00000000', '789084b4'))
+513	Inst__foldChainedDest_001494dc	13 0 150 (12, ('11', '00000000', 'fb7620d1'), ('0', '00000000', 'fb7620d1'))
+534	Inst__canShiftTargetField	0 0 150 None
+562	Scheduler__assignFreshVirtualRegister	2 0 150 (37, ('10', '00000000', 'da734992'), ('11', '00000000', 'da734992'))
+578	Scheduler__scheduleCycle	5 0 150 (7, ('11', '00000000', '650e7174'), ('10', '00000000', '650e7174'))
+596	ValueKey__fill	1 0 150 (126, ('11', '00000000', 'a21767ab'), ('31', '00000038', 'a21767ab'))
+613	ValueKey__refreshExprRecordForOperand	0 0 150 None
+618	ValueKey__foldDotPowerOfTwoIntoOutputScale	0 0 150 None
+660	ConstantSlots__tryAddToRow	6 0 150 (26, ('11', '00000000', '59a3b053'), ('0', '00000001', 'e3d78abb'))
+661	ConstantSlots__tryAssignSourceToBothHalves	8 0 150 (77, ('11', '00000000', 'aa747874'), ('11', '00000000', '4af01cd4'))
+662	ConstantSlots__tryAssignPair	5 0 150 (10, ('11', '00000000', '7b643736'), ('0', '00000000', '7b643736'))
+663	ConstantSlots__tryAssignSingle	4 0 150 (59, ('11', '00000000', 'b8f35633'), ('0', '00000000', 'b8f35633'))
+668	R300SchedModel__vslot12	8 0 150 (1, ('11', '00000000', '12a2176a'), ('0', '00000000', '12a2176a'))
