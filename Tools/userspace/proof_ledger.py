@@ -136,6 +136,10 @@ def main():
                 if not ok_count:
                     f['notes'].append('run %s: slice has %d rows but the summary says %s functions: membership not credited' % (run_id, len(names), sfun))
                     continue
+                if rotd is not None and nm in sameD and nm not in diffs:
+                    f['tags'].add('UNCOVERED')
+                    f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
+                    f['evid'].append(ref)
                 if nm in diffs:
                     f['runs'].append((run_id, 'DIFF'))
                 elif nm in uninf:
@@ -198,9 +202,9 @@ def main():
                 if f is None or p[4] == 'yes':
                     continue
                 kind = p[6]
-                if f['static'] == 'NO-HEAD' and TOOLCH.search(p[1]):
+                if TOOLCH.search(p[1]) and (f['static'] == 'NO-HEAD' or re.search(r'^_?(save|rest)[fg]\d+|dyld_stub_binding_helper|dyld_func_lookup', p[1])):
                     f['tags'].add('UNCOVERED')
-                    f['notes'].append('stock-only linker/toolchain code (%s): no counterpart symbol in the rebuilt image; generator rules would admit it (%s) but there is nothing to compare' % (p[1], kind))
+                    f['notes'].append('linker/toolchain code (%s): stock-only (no counterpart symbol) or register-save millicode / dyld stub with a non-standard calling convention; no generic run is meaningful (%s)' % (p[1], kind))
                     f['evid'].append('Userspace/proof_inputs/reasons/%s.tsv' % p[0])
                     f['ctl'].append('n/a')
                     nreason += 1
