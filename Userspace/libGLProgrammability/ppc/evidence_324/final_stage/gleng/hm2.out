@@ -1,0 +1,8 @@
+   arena+02220: stock cedeb7e2 rebuilt ce800067
+   arena+09758: stock 4e3d98de rebuilt ce800067
+DIFF _glGetHistogramParameterfv_Exec          6a9d8 (iiip->v, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=064be5af | rebuilt st=0 r3=3fffcca0 f1=0000000000000000 dg=8034ad99 | args 0 0 5a4 50002220 0 | dargs 3f495464dc22ab25 3ff4000000000000 c0c457edb6db6db7 c025900000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+   arena+03474: stock 4e3d98de rebuilt ce800067
+   arena+033bc: stock 4e3d98de rebuilt ce800067
+DIFF _glGetMinmaxParameterfv_Exec             6aca8 (iiip->v, 12 trials: 12 differ, 0 agree) trial 0 mode 0: stock st=0 r3=50001000 f1=0000000000000000 dg=5f6ecf53 | rebuilt st=0 r3=3fffcca0 f1=0000000000000000 dg=79bfcfae | args 8000000 7fff 0 50003474 fffffff7 | dargs 0000000000000000 bff0000000000000 3fe0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/000
+fnfuzz: 2 functions, 24 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

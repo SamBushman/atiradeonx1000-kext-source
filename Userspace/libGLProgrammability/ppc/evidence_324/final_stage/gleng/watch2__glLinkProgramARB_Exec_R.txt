@@ -1,0 +1,23 @@
+Old value = 54
+New value = 0
+HIT pc=ffff8680 lr=3d0c
+0xffff8668 <___bzero+104>:	bns-    cr6,0xffff8678 <___bzero+120>
+0xffff866c <___bzero+108>:	std     r0,0(r9)
+0xffff8670 <___bzero+112>:	std     r0,8(r9)
+0xffff8674 <___bzero+116>:	addi    r9,r9,16
+0xffff8678 <___bzero+120>:	bne-    cr6,0xffff8690 <___bzero+144>
+0xffff867c <___bzero+124>:	std     r0,0(r9)
+0xffff8680 <___bzero+128>:	std     r0,8(r9)
+0xffff8684 <___bzero+132>:	std     r0,16(r9)
+Old value = 0
+New value = 1342249184
+HIT pc=282ea90 lr=282ea80
+0x282ea78 <PPEmulatorProgramSetupHandlesFromPPStream+792>:	addi    r7,r1,84
+0x282ea7c <PPEmulatorProgramSetupHandlesFromPPStream+796>:	bl      0x282e330 <gleVPGetParameterPtr>
+0x282ea80 <PPEmulatorProgramSetupHandlesFromPPStream+800>:	lhz     r2,18(r31)
+0x282ea84 <PPEmulatorProgramSetupHandlesFromPPStream+804>:	lwz     r0,76(r1)
+0x282ea88 <PPEmulatorProgramSetupHandlesFromPPStream+808>:	rlwinm  r2,r2,4,0,27
+0x282ea8c <PPEmulatorProgramSetupHandlesFromPPStream+812>:	stwx    r0,r2,r30
+0x282ea90 <PPEmulatorProgramSetupHandlesFromPPStream+816>:	lhz     r9,18(r31)
+0x282ea94 <PPEmulatorProgramSetupHandlesFromPPStream+820>:	lwz     r2,84(r1)
+Program exited normally.

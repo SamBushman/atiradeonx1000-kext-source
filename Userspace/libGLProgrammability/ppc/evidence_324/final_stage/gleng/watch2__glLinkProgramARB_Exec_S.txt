@@ -1,0 +1,12 @@
+Old value = 54
+New value = 0
+HIT pc=ffff8680 lr=3d0c
+0xffff8668 <___bzero+104>:	bns-    cr6,0xffff8678 <___bzero+120>
+0xffff866c <___bzero+108>:	std     r0,0(r9)
+0xffff8670 <___bzero+112>:	std     r0,8(r9)
+0xffff8674 <___bzero+116>:	addi    r9,r9,16
+0xffff8678 <___bzero+120>:	bne-    cr6,0xffff8690 <___bzero+144>
+0xffff867c <___bzero+124>:	std     r0,0(r9)
+0xffff8680 <___bzero+128>:	std     r0,8(r9)
+0xffff8684 <___bzero+132>:	std     r0,16(r9)
+Program exited normally.

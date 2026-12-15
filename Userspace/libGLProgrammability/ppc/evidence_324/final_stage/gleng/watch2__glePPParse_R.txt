@@ -1,0 +1,12 @@
+Old value = 0
+New value = 1342247712
+HIT pc=282ea90 lr=282ea80
+0x282ea78 <PPEmulatorProgramSetupHandlesFromPPStream+792>:	addi    r7,r1,84
+0x282ea7c <PPEmulatorProgramSetupHandlesFromPPStream+796>:	bl      0x282e330 <gleVPGetParameterPtr>
+0x282ea80 <PPEmulatorProgramSetupHandlesFromPPStream+800>:	lhz     r2,18(r31)
+0x282ea84 <PPEmulatorProgramSetupHandlesFromPPStream+804>:	lwz     r0,76(r1)
+0x282ea88 <PPEmulatorProgramSetupHandlesFromPPStream+808>:	rlwinm  r2,r2,4,0,27
+0x282ea8c <PPEmulatorProgramSetupHandlesFromPPStream+812>:	stwx    r0,r2,r30
+0x282ea90 <PPEmulatorProgramSetupHandlesFromPPStream+816>:	lhz     r9,18(r31)
+0x282ea94 <PPEmulatorProgramSetupHandlesFromPPStream+820>:	lwz     r2,84(r1)
+Program exited normally.
