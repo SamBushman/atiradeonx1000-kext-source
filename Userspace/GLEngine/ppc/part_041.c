@@ -3098,12 +3098,12 @@ void _CopySourceSubImageToTexture(int glContext,undefined4 srcWidth,undefined4 s
   srcYByteOffset = srcYOffset * packRowBytes;
   srcRowBytes = packRowBytes;
   srcImagePtr = srcXOffset * packPixelBytes + srcYByteOffset + srcPixels + packStartOffsetWords[0];
-  _glgConvertType(srcFormat,srcType,srcConvertDescA,srcConvertDescB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
+  _glgConvertType(srcFormat,srcType,srcConvertDescA,srcConvertDescB);
   dstConvertDescPtrA = dstConvertDescA;
   dstConvertDescPtrB = dstConvertDescB;
   dstImagePtr = dstPixels;
   descriptorDstRowBytes = dstRowBytes;
-  _glgConvertType(dstFormat,dstType,dstConvertDescPtrA,dstConvertDescPtrB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
+  _glgConvertType(dstFormat,dstType,dstConvertDescPtrA,dstConvertDescPtrB);
   zoomY = (double)*(float *)(glContext + 0x31ac);
   unitCount = 2;
   copyFlags = 0;

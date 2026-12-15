@@ -1605,10 +1605,10 @@ readCompressedLevelData:
       rowBytes = _gleRowBytes((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),
                            (uint)*(ushort *)(levelRecord + 0xd0));
       _glgConvertType((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),&srcConvertDescAOut,
-                      &srcConvertDescBOut,faceIndexThenHeight,packSettings,forwardedArg7,forwardedArg8);
+                      &srcConvertDescBOut);
       dstConvertDescPtrA = &dstConvertDescAOut;
       dstConvertDescPtrB = dstConvertDescBOut;
-      _glgConvertType((uint)*(ushort *)(textureObject + 0x78),0,dstConvertDescPtrA,dstConvertDescPtrB,faceIndexThenHeight,packSettings,forwardedArg7,forwardedArg8);
+      _glgConvertType((uint)*(ushort *)(textureObject + 0x78),0,dstConvertDescPtrA,dstConvertDescPtrB);
       srcConvertDescA = srcConvertDescAOut;
       srcConvertDescB = srcConvertDescBOut;
       dstRowBytes = packedRowBytes;

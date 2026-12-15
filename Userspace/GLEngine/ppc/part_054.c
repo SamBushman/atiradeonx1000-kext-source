@@ -1413,11 +1413,10 @@ useOneBytePerPixel:
             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(sourceImage + 4));
             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(sourceImage + 0x10),0,
                                   (uint)*(ushort *)(sourceImage + 0xc));
-            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,decodeSrcConvertDescA,decodeSrcConvertDescB,lastLevelThenLevelArg,
-                            incomingR8,convertTypeArg7,incomingR10);
+            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,decodeSrcConvertDescA,decodeSrcConvertDescB);
             dstConvertDescPtrA = decodeDstConvertDescA;
             dstConvertDescPtrB = decodeDstConvertDescB;
-            _glgConvertType(0x1908,0x8035,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,convertTypeArg7,incomingR10);
+            _glgConvertType(0x1908,0x8035,dstConvertDescPtrA,dstConvertDescPtrB);
             decodeUnitCount = 2;
             decodeImageWidth = (uint)*(ushort *)(sourceImage + 4);
             decodeImageHeight = (uint)*(ushort *)(sourceImage + 6);
@@ -1694,11 +1693,10 @@ finishFormatSelection:
             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 4));
             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 0xc)
                                  );
-            _glgConvertType(0x1908,0x8035,encodeSrcConvertDescA,encodeSrcConvertDescB,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
+            _glgConvertType(0x1908,0x8035,encodeSrcConvertDescA,encodeSrcConvertDescB);
             dstConvertDescPtrA = encodeDstConvertDescA;
             dstConvertDescPtrB = encodeDstConvertDescB;
-            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,encodeDstConvertDescA,encodeDstConvertDescB,lastLevelThenLevelArg,incomingR8
-                            ,savedGlContext,incomingR10);
+            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,encodeDstConvertDescA,encodeDstConvertDescB);
             encodeCopyFlags = 0;
             encodeUnitCount = 2;
             encodePixelOpFlags = 0;

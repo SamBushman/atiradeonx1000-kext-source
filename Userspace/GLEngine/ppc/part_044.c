@@ -716,10 +716,10 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
   _glePixelPackSettings
             (glContext,internalformat,type,width,height,unpackStore,pixelBytesOutPtr,startOffsetOutPtr,&rowBytes,rowPadding,
              imageBytes,imagePadding);
-  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB);
   dstConvertDescPtrA = dstConvertDescA;
   dstConvertDescPtrB = dstConvertDescB;
-  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
+  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB);
   srcImagePtr = image + startOffset[0];
   dstPixelOpFlags = 5;
   srcRowBytes = rowBytes;
@@ -787,10 +787,10 @@ void _gleImagingPackData(glContext, rowWidth, height, format, type, dstFormat, d
   _glePixelPackSettings
             (glContext,format,type,rowWidth,height,packState,pixelBytesOutPtr,packOffsets,&packRowBytes,rowPaddingOut,
              imageBytesOut,imagePaddingOut);
-  _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,heightArg,packState,pixelBytesOutPtr,packOffsets);
+  _glgConvertType(format,type,procSrcConvertA,procSrcConvertB);
   dstConvertAPtr = procDstConvertA;
   dstConvertBPtr = procDstConvertB;
-  _glgConvertType(dstFormat,dstType,dstConvertAPtr,dstConvertBPtr,heightArg,packState,pixelBytesOutPtr,packOffsets);
+  _glgConvertType(dstFormat,dstType,dstConvertAPtr,dstConvertBPtr);
   procSrcAddress = filterData;
   procSrcRowBytes = _glePixelBytes(format,type);
   procSrcRowBytes = rowWidth * procSrcRowBytes;

@@ -5672,7 +5672,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
        ) || ((type == 0x140b || (type == 0x1406)))) ||
      ((dstTypeCompare = *(short *)(textureLevel + 0x12), dstTypeCompare == 0x140b ||
       (((dstTypeCompare == 0x1406 || (dstTypeCompare == 0)) || ((dstTypeCompare == 0x1403 || (type == 0x1a00)))))))) {
-    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,widthOrTypeForwardedArg,heightOrPixelsForwardedArg,depthOrAllocatedBlockForwardedArg);
+    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB);
     srcOffsetPtr = &srcOffset;
     rowsLeft = height;
     forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = pixelStoreState;
@@ -5729,7 +5729,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
     procWidth = width;
     procHeight = height;
     _glgConvertType((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),procDstConvertA,
-                    procDstConvertBPtr,rowsLeft,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,pixelTransferBits,srcOffsetPtr);
+                    procDstConvertBPtr);
     pixelBytes = _glePixelBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12));
     levelWidth = (uint)*(ushort *)(textureLevel + 0xc);
     procDstRowBytes = _gleRowBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),

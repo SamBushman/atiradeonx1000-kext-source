@@ -428,10 +428,10 @@ readBackLevelFromPlugin:
         rowBytes = _gleRowBytes((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),
                              (uint)*(ushort *)(levelRecord + 0xd0));
         _glgConvertType((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),&srcConvertDescAOut,
-                        &srcConvertDescBOut,faceIndexThenHeight,glContextByte31c8,forwardedArg7,forwardedArg8);
+                        &srcConvertDescBOut);
         dstConvertDescPtrA = &dstConvertDescAOut;
         dstConvertDescPtrB = dstConvertDescBOut;
-        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB,faceIndexThenHeight,glContextByte31c8,forwardedArg7,forwardedArg8);
+        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB);
         levelHeight = *(ushort *)(levelRecord + 0xca);
         pixelOpFlags = 0x68002;
         srcConvertDescA = srcConvertDescAOut;

@@ -1735,10 +1735,10 @@ readTableFromColorTable:
             rowBytes = _gleRowBytes((uint)*(ushort *)(colorTable + 0xbc),(uint)*(ushort *)(colorTable + 0xbe),
                                  (uint)*(ushort *)(colorTable + 0xb8));
             _glgConvertType((uint)*(ushort *)(colorTable + 0xbc),(uint)*(ushort *)(colorTable + 0xbe),
-                            &tableConvertA,&tableConvertB,tableHeight,glContextByte31c8,pixelBytesPtr,packOffsetPtr);
+                            &tableConvertA,&tableConvertB);
             userConvertAPtr = &userConvertA;
             userConvertBPtr = userConvertB;
-            _glgConvertType(format,type,userConvertAPtr,userConvertBPtr,tableHeight,glContextByte31c8,pixelBytesPtr,packOffsetPtr);
+            _glgConvertType(format,type,userConvertAPtr,userConvertBPtr);
             procSrcConvertA = tableConvertA;
             procSrcConvertB = tableConvertB;
             procDstRowBytes = packRowBytes;
