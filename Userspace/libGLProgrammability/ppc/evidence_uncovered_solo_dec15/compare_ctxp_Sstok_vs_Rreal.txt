@@ -1,0 +1,11 @@
+DIFF ConstRecord__insertSwizzleVariants           2 differ / 150 trials; first trial 53 mode 0: S st=10 r3=00000000 dg=19199580 | R st=0 r3=1a6e0002 dg=92d45750
+DIFF ConstantSlots__tryAddToRow                   5 differ / 150 trials; first trial 26 mode 0: S st=31 r3=00000000 dg=286c7fe1 | R st=0 r3=00000001 dg=e0753236
+DIFF ConstantSlots__tryAssignPair                 2 differ / 150 trials; first trial 21 mode 0: S st=11 r3=00000000 dg=e7cfd60b | R st=0 r3=00000001 dg=87cd8a4f
+DIFF ConstantSlots__tryAssignSingle               3 differ / 150 trials; first trial 44 mode 0: S st=0 r3=00000000 dg=33e9393e | R st=10 r3=00000000 dg=33e9393e
+DIFF ConstantSlots__tryAssignSourceToBothHalves   5 differ / 150 trials; first trial 90 mode 0: S st=0 r3=00000001 dg=bc34180f | R st=10 r3=00000000 dg=bc34180f
+DIFF Inst__foldChainedDest_001494dc               15 differ / 150 trials; first trial 8 mode 0: S st=10 r3=00000000 dg=551affb8 | R st=0 r3=00000000 dg=551affb8
+DIFF R300SchedModel__vslot12                      6 differ / 150 trials; first trial 5 mode 0: S st=0 r3=00000000 dg=f9c5a73e | R st=31 r3=00000034 dg=f9c5a73e
+DIFF Scheduler__assignFreshVirtualRegister        4 differ / 150 trials; first trial 33 mode 0: S st=10 r3=00000000 dg=d392f620 | R st=0 r3=00000000 dg=d392f620
+DIFF gld_createInternalTexture                    3 differ / 150 trials; first trial 41 mode 0: S st=0 r3=01d00f80 dg=d335ddd8 | R st=0 r3=00000000 dg=d335ddd8
+DIFF gld_emitDirtyStatePackets                    1 differ / 150 trials; first trial 37 mode 0: S st=0 r3=500189cc dg=ce8db1d1 | R st=0 r3=500189cc dg=7732ce89
+solo compare: 12 functions, 1800 trial records, 0 unmatched records, 10 functions differ

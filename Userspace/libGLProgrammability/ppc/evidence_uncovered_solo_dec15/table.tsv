@@ -1,0 +1,39 @@
+stage	function	trials	stock_vs_copy_differ	mismatch_differ	stock_vs_rebuilt_differ	state
+rzp	gld_fillCapsBlock	150	0	150	122	COVERED
+rzp	gld_getTextureFormatInfo	150	0	95	2	COVERED
+rzp	gldTextureFormatLookup	150	0	150	5	COVERED
+rzp	gld_makeTextureResidentOrDelete	150	0	136	1	COVERED
+rzp	gldValidatePointSize	150	0	145	48	COVERED
+rzp	arbParseExtendedSwizzleSelector	150	0	133	0	COVERED
+rzp	arbfpFetchParameterValue	150	0	147	41	COVERED
+rzp	gld_updateSampleCoverage	150	0	148	2	COVERED
+rzp	gld_updateTextureUnitState	150	0	144	14	COVERED
+rzp	ConstRecord__insertSwizzleVariants	150	0	132	5	COVERED
+rzp	Program__markHwRegUsed	150	0	112	0	COVERED
+rzp	R300VMachineAssembler__transitionState	150	1	102	6	UNCOVERED(control differs)
+rzp	R520MachineAssembler__vslot61_selectForAlphaSource	150	0	129	0	COVERED
+rzn	gld_fillCapsBlock	50	0	50	34	COVERED
+rzn	gld_applyAnisotropyOverride	50	0	24	0	COVERED
+rzn	gld_texelBytes	50	0	50	1	COVERED
+rzn	gldTextureFormatLookup	50	0	50	1	COVERED
+rzn	gldValidatePointSize	50	0	46	15	COVERED
+rzn	recordRetargetDestination	50	0	25	0	COVERED
+rzn	arbfpFetchParameterValue	50	0	47	9	COVERED
+rzn	gld_updateSampleCoverage	50	0	50	1	COVERED
+rzn	gld_updateTextureUnitState	50	0	47	6	COVERED
+rzn	IRInst__setOperandSourceRaw	50	0	36	0	COVERED
+rzn	IRInst__scaleByOutputScale	50	0	24	0	COVERED
+rzn	R300VMachineAssembler__transitionState	50	0	39	2	COVERED
+rzn	R300VMachineAssembler__vslot46_leaveLoop	50	0	49	0	COVERED
+ctxp	gld_emitDirtyStatePackets	150	0	150	1	COVERED
+ctxp	gld_createInternalTexture	150	0	150	3	COVERED
+ctxp	extvsEmitDot4	150	0	84	0	COVERED
+ctxp	ConstRecord__insertSwizzleVariants	150	0	134	2	COVERED
+ctxp	Inst__foldChainedDest_001494dc	150	2	117	15	UNCOVERED(control differs)
+ctxp	Scheduler__assignFreshVirtualRegister	150	0	64	4	COVERED
+ctxp	PackState__placeSourcesRecursive	150	0	116	0	COVERED
+ctxp	ConstantSlots__tryAddToRow	150	2	139	5	UNCOVERED(control differs)
+ctxp	ConstantSlots__tryAssignSourceToBothHalves	150	1	122	5	UNCOVERED(control differs)
+ctxp	ConstantSlots__tryAssignPair	150	2	103	2	UNCOVERED(control differs)
+ctxp	ConstantSlots__tryAssignSingle	150	1	96	3	UNCOVERED(control differs)
+ctxp	R300SchedModel__vslot12	150	1	147	6	UNCOVERED(control differs)

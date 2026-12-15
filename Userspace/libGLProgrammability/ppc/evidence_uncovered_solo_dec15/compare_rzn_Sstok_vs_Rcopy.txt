@@ -1,0 +1,1 @@
+solo compare: 13 functions, 650 trial records, 0 unmatched records, 0 functions differ

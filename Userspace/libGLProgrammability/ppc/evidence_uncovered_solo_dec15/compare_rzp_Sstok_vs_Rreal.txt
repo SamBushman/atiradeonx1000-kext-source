@@ -1,0 +1,11 @@
+DIFF ConstRecord__insertSwizzleVariants           5 differ / 150 trials; first trial 0 mode 0: S st=10 r3=00000000 dg=2c6e2b33 | R st=0 r3=1a6e0002 dg=683a0f13
+DIFF R300VMachineAssembler__transitionState       6 differ / 150 trials; first trial 9 mode 0: S st=10 r3=00000000 dg=cbb40164 | R st=0 r3=5001bc68 dg=c1b696fc
+DIFF arbfpFetchParameterValue                     41 differ / 150 trials; first trial 3 mode 0: S st=0 r3=5001b7f4 dg=89d4011d | R st=0 r3=1a6e0002 dg=89d4011d
+DIFF gldTextureFormatLookup                       5 differ / 150 trials; first trial 22 mode 0: S st=0 r3=1a6e0002 dg=e6cd860f | R st=0 r3=000023dc dg=c3860d1d
+DIFF gldValidatePointSize                         48 differ / 150 trials; first trial 7 mode 0: S st=11 r3=00000000 dg=28d58db5 | R st=11 r3=00000000 dg=d6fae26d
+DIFF gld_fillCapsBlock                            122 differ / 150 trials; first trial 0 mode 0: S st=0 r3=000083f0 dg=1f0e7458 | R st=0 r3=00008837 dg=1569ed1a
+DIFF gld_getTextureFormatInfo                     2 differ / 150 trials; first trial 110 mode 0: S st=11 r3=00000000 dg=344bf853 | R st=0 r3=e7896608 dg=2f0313f4
+DIFF gld_makeTextureResidentOrDelete              1 differ / 150 trials; first trial 76 mode 0: S st=0 r3=00000001 dg=93ba3c63 | R st=0 r3=00000001 dg=15dd3c26
+DIFF gld_updateSampleCoverage                     2 differ / 150 trials; first trial 45 mode 0: S st=0 r3=5000e098 dg=2f4a7000 | R st=0 r3=c800eb89 dg=6c739eca
+DIFF gld_updateTextureUnitState                   14 differ / 150 trials; first trial 21 mode 0: S st=11 r3=00000000 dg=bd65aaca | R st=11 r3=00000000 dg=f0379a66
+solo compare: 13 functions, 1950 trial records, 0 unmatched records, 10 functions differ

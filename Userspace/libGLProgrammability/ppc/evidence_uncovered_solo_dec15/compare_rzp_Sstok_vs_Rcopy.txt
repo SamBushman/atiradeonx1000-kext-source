@@ -1,0 +1,2 @@
+DIFF R300VMachineAssembler__transitionState       1 differ / 150 trials; first trial 109 mode 0: S st=11 r3=00000000 dg=0b64c5a0 | R st=11 r3=00000000 dg=9c3ee4a3
+solo compare: 13 functions, 1950 trial records, 0 unmatched records, 1 functions differ

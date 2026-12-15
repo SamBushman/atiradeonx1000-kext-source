@@ -1,0 +1,14 @@
+DIFF IRInst__scaleByOutputScale                   24 differ / 50 trials; first trial 0 mode 0: S st=0 r3=50001af8 dg=eba1734d | R st=11 r3=00000000 dg=90eaf9ef
+DIFF IRInst__setOperandSourceRaw                  36 differ / 50 trials; first trial 1 mode 0: S st=11 r3=00000000 dg=0f3a784d | R st=10 r3=00000000 dg=0f3a784d
+DIFF R300VMachineAssembler__transitionState       39 differ / 50 trials; first trial 0 mode 0: S st=0 r3=5000554c dg=3b48307a | R st=0 r3=5000554c dg=bc92837c
+DIFF R300VMachineAssembler__vslot46_leaveLoop     49 differ / 50 trials; first trial 0 mode 0: S st=11 r3=00000000 dg=9cf63a69 | R st=10 r3=00000000 dg=81f7dd19
+DIFF arbfpFetchParameterValue                     47 differ / 50 trials; first trial 0 mode 0: S st=10 r3=00000000 dg=8366a0d7 | R st=0 r3=500157a4 dg=13d8760e
+DIFF gldTextureFormatLookup                       50 differ / 50 trials; first trial 0 mode 0: S st=0 r3=1a6e0002 dg=daa7e9cc | R st=10 r3=00000000 dg=39082564
+DIFF gldValidatePointSize                         46 differ / 50 trials; first trial 0 mode 0: S st=11 r3=00000000 dg=196ff620 | R st=10 r3=00000000 dg=c8c212b9
+DIFF gld_applyAnisotropyOverride                  24 differ / 50 trials; first trial 0 mode 0: S st=10 r3=00000000 dg=2b8aefcd | R st=0 r3=00000001 dg=2b8aefcd
+DIFF gld_fillCapsBlock                            50 differ / 50 trials; first trial 0 mode 0: S st=0 r3=000083f0 dg=581c8852 | R st=11 r3=00000000 dg=2e647ae9
+DIFF gld_texelBytes                               50 differ / 50 trials; first trial 0 mode 0: S st=0 r3=00000001 dg=d7594166 | R st=10 r3=00000000 dg=d7594166
+DIFF gld_updateSampleCoverage                     50 differ / 50 trials; first trial 0 mode 0: S st=11 r3=00000000 dg=a8086769 | R st=11 r3=00000000 dg=aee3b52e
+DIFF gld_updateTextureUnitState                   47 differ / 50 trials; first trial 0 mode 0: S st=10 r3=00000000 dg=5c904e71 | R st=11 r3=00000000 dg=74e1eaa6
+DIFF recordRetargetDestination                    25 differ / 50 trials; first trial 0 mode 0: S st=11 r3=00000000 dg=944f7f5a | R st=10 r3=00000000 dg=944f7f5a
+solo compare: 13 functions, 650 trial records, 0 unmatched records, 13 functions differ

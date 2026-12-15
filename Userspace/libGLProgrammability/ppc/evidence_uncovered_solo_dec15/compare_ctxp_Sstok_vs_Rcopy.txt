@@ -1,0 +1,7 @@
+DIFF ConstantSlots__tryAddToRow                   2 differ / 150 trials; first trial 26 mode 0: S st=31 r3=00000000 dg=286c7fe1 | R st=0 r3=00000001 dg=e0753236
+DIFF ConstantSlots__tryAssignPair                 2 differ / 150 trials; first trial 21 mode 0: S st=11 r3=00000000 dg=e7cfd60b | R st=0 r3=00000001 dg=87cd8a4f
+DIFF ConstantSlots__tryAssignSingle               1 differ / 150 trials; first trial 65 mode 0: S st=0 r3=00000000 dg=972eaf13 | R st=10 r3=00000000 dg=972eaf13
+DIFF ConstantSlots__tryAssignSourceToBothHalves   1 differ / 150 trials; first trial 106 mode 0: S st=10 r3=00000000 dg=95d29c56 | R st=11 r3=00000000 dg=3b41f61a
+DIFF Inst__foldChainedDest_001494dc               2 differ / 150 trials; first trial 77 mode 0: S st=0 r3=00000000 dg=da7a4a3c | R st=31 r3=00000000 dg=da7a4a3c
+DIFF R300SchedModel__vslot12                      1 differ / 150 trials; first trial 6 mode 0: S st=11 r3=00000000 dg=444eb4ea | R st=0 r3=00000000 dg=444eb4ea
+solo compare: 12 functions, 1800 trial records, 0 unmatched records, 6 functions differ

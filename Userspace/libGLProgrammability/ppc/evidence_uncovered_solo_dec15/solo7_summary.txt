@@ -1,0 +1,15 @@
+rzn_Sstok rc 0 fnfuzz: 13 functions, 650 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sig
+rzn_Rreal rc 0 fnfuzz: 13 functions, 650 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sig
+rzn_Rcopy rc 0 fnfuzz: 13 functions, 650 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sig
+ctxp_Sstok rc 0 fnfuzz: 12 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+rzp_Sstok rc 0 fnfuzz: 13 functions, 1950 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+rzn_Rrot_ rc 0 fnfuzz: 13 functions, 650 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the same sig
+rzn DONE Tue Dec 15 08:40:41 PST 2026
+ctxp_Rreal rc 0 fnfuzz: 12 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+rzp_Rreal rc 0 fnfuzz: 13 functions, 1950 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+ctxp_Rcopy rc 0 fnfuzz: 12 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+rzp_Rcopy rc 0 fnfuzz: 13 functions, 1950 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same si
+ctxp_Rrot_ rc 0 fnfuzz: 12 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the same si
+ctxp DONE Tue Dec 15 08:45:54 PST 2026
+rzp_Rrot_ rc 0 fnfuzz: 13 functions, 1950 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the same si
+rzp DONE Tue Dec 15 08:46:30 PST 2026
