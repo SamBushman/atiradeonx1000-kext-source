@@ -1,0 +1,82 @@
+## st14b/summary.txt
+impplain14 rows 56
+impplain14 rc 0 : fnfuzz: 56 functions, 16800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself
+rz rows 6
+rz rows 4
+rzplain14 rc 0 : fnfuzz: 6 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+rznan14 rc 0 : fnfuzz: 4 functions, 200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+ST14B DONE Tue Dec 15 00:06:07 PST 2026
+## gcopy/summary.txt
+stock md5 5d63b5e3d86e770daa6aee657bc784c2 copy md5 5d63b5e3d86e770daa6aee657bc784c2
+gldptr_rz_h_plain rows 13 rc 0: fnfuzz: 13 functions, 1950 trials (each: stock twice + rebuilt); 8 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+DIFF gld_getTextureFormatInfo                 30f60 (ipnnp->v, 150 trials: 1 differ, 149 agree) trial 128 mode 0: stock 
+DIFF gldTextureFormatLookup                   31170 (nippppppp->v, 150 trials: 5 differ, 145 agree) trial 22 mode 0: sto
+DIFF arbParseExtendedSwizzleSelector          8b300 (pp->i, 150 trials: 1 differ, 149 agree) trial 92 mode 0: stock st=1
+DIFF gld_updateSampleCoverage                 a5ec0 (p->v, 150 trials: 13 differ, 137 agree) trial 30 mode 0: stock st=1
+DIFF ConstRecord__insertSwizzleVariants       f4ddc (pnp->v, 150 trials: 2 differ, 148 agree) trial 79 mode 0: stock st=
+DIFF Program__markHwRegUsed                   130444 (pn->v, 150 trials: 1 differ, 149 agree) trial 32 mode 0: stock st=
+DIFF R300VMachineAssembler__transitionState   19a568 (pn->v, 150 trials: 2 differ, 148 agree) trial 99 mode 0: stock st=
+DIFF R520MachineAssembler__vslot61_selectForAlphaSource 19f244 (inppin->v, 150 trials: 1 differ, 149 agree) trial 8 mode
+gldptr_rz_h_nan rows 13 rc 0: fnfuzz: 13 functions, 650 trials (each: stock twice + rebuilt); 7 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+DIFF gld_applyAnisotropyOverride              2ebc0 (pn->v, 50 trials: 2 differ, 48 agree) trial 43 mode 0: stock st=0 r
+DIFF gldTextureFormatLookup                   31170 (nippppppp->v, 50 trials: 1 differ, 49 agree) trial 36 mode 0: stock
+DIFF recordRetargetDestination                78b80 (pnn->v, 50 trials: 1 differ, 49 agree) trial 15 mode 0: stock st=0 
+DIFF gld_updateSampleCoverage                 a5ec0 (p->v, 50 trials: 2 differ, 48 agree) trial 4 mode 0: stock st=0 r3=
+DIFF IRInst__setOperandSourceRaw              105334 (pnip->v, 50 trials: 1 differ, 49 agree) trial 22 mode 0: stock st=
+DIFF IRInst__scaleByOutputScale               10aee8 (ppi->v, 50 trials: 1 differ, 49 agree) trial 26 mode 0: stock st=0
+DIFF R300VMachineAssembler__vslot46_leaveLoop 19aa7c (p->v, 50 trials: 1 differ, 49 agree) trial 20 mode 0: stock st=11 
+gldptr_ctx_h_plain rows 12 rc 0: fnfuzz: 12 functions, 1800 trials (each: stock twice + rebuilt); 11 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+DIFF gld_emitDirtyStatePackets                22eb0 (pp->v, 150 trials: 7 differ, 143 agree) trial 6 mode 0: stock st=11
+DIFF extvsEmitDot4                            587d0 (ppp->v, 150 trials: 1 differ, 149 agree) trial 128 mode 0: stock st
+DIFF ConstRecord__insertSwizzleVariants       f4ddc (pnp->v, 150 trials: 1 differ, 149 agree) trial 80 mode 0: stock st=
+DIFF Inst__foldChainedDest_001494dc           1494dc (ppp->i, 150 trials: 16 differ, 134 agree) trial 12 mode 0: stock s
+DIFF Scheduler__assignFreshVirtualRegister    1659fc (pp->v, 150 trials: 2 differ, 148 agree) trial 108 mode 0: stock st
+DIFF PackState__placeSourcesRecursive         18bc94 (pnpp->i, 150 trials: 2 differ, 148 agree) trial 56 mode 0: stock s
+DIFF ConstantSlots__tryAddToRow               18c7f4 (ppn->i, 150 trials: 8 differ, 142 agree) trial 26 mode 0: stock st
+DIFF ConstantSlots__tryAssignSourceToBothHalves 18c980 (ppp->i, 150 trials: 2 differ, 148 agree) trial 116 mode 0: stock
+DIFF ConstantSlots__tryAssignPair             18cdd8 (pppn->i, 150 trials: 6 differ, 144 agree) trial 10 mode 0: stock s
+DIFF ConstantSlots__tryAssignSingle           18d388 (ppn->i, 150 trials: 5 differ, 145 agree) trial 18 mode 0: stock st
+DIFF R300SchedModel__vslot12                  18f674 (pp->v, 150 trials: 9 differ, 141 agree) trial 1 mode 0: stock st=1
+GCOPY DONE
+## rowdiag standalone first-pair per row
+# gldptr_rz_h_plain
+gld_fillCapsBlock                            t0    S[st0 r3 000083f0 dg c4b77b82] R[st0 r3 00008837 dg c4b77b82]
+gld_getTextureFormatInfo                     t110  S[st10 r3 00000000 dg 50468825] R[st10 r3 00000000 dg 50468825]
+gldTextureFormatLookup                       t22   S[st10 r3 00000000 dg c3a079af] R[st10 r3 00000000 dg c3a079af]
+gld_makeTextureResidentOrDelete              t76   S[st10 r3 00000000 dg 94d753ef] R[st10 r3 00000000 dg 94d753ef]
+gldValidatePointSize                         t8    S[st10 r3 00000000 dg ace5d69a] R[st10 r3 00000000 dg 79ea2989]
+arbParseExtendedSwizzleSelector              t92   S[st10 r3 00000000 dg 34a9adfe] R[st10 r3 00000000 dg 34a9adfe]
+arbfpFetchParameterValue                     t3    S[st10 r3 00000000 dg de13b939] R[st10 r3 00000000 dg de13b939]
+gld_updateSampleCoverage                     t3    S[st11 r3 00000000 dg 70efc49e] R[st11 r3 00000000 dg 70efc49e]
+gld_updateTextureUnitState                   t42   S[st11 r3 00000000 dg b4498445] R[st11 r3 00000000 dg b4498445]
+ConstRecord__insertSwizzleVariants           t0    S[st11 r3 00000000 dg 1c90e7b0] R[st11 r3 00000000 dg 1c90e7b0]
+Program__markHwRegUsed                       t32   S[st10 r3 00000000 dg 7cbd306b] R[st10 r3 00000000 dg 7cbd306b]
+R300VMachineAssembler__transitionState       t9    S[st0 r3 5001835c dg 656b9b23] R[st0 r3 500183a0 dg 656b9b23]
+R520MachineAssembler__vslot61_selectForAlphaSource t8    S[st0 r3 fffffff2 dg 8cbfaf05] R[st0 r3 fffffff2 dg 8cbfaf05]
+# gldptr_rz_h_nan
+gld_fillCapsBlock                            t0    S[st0 r3 000083f0 dg 4afc7270] R[st0 r3 00008837 dg 3e937f98]
+gld_applyAnisotropyOverride                  t43   S[st10 r3 00000000 dg 0d40bdfe] R[st10 r3 00000000 dg 0d40bdfe]
+gld_texelBytes                               t31   S[st0 r3 00000001 dg 75cf5a48] R[st0 r3 00000001 dg 75cf5a48]
+gldTextureFormatLookup                       t36   S[st0 r3 1a6e0002 dg 8d61479c] R[st0 r3 00001290 dg 8d61479c]
+gldValidatePointSize                         t26   S[st10 r3 00000000 dg 97de9faf] R[st10 r3 00000000 dg 97de9faf]
+recordRetargetDestination                    t15   S[st10 r3 00000000 dg 56fcb56f] R[st10 r3 00000000 dg 56fcb56f]
+arbfpFetchParameterValue                     t6    S[st0 r3 50067790 dg 37664d65] R[st0 r3 1a6e0002 dg 37664d65]
+gld_updateSampleCoverage                     t4    S[st11 r3 00000000 dg abb064d2] R[st11 r3 00000000 dg abb064d2]
+gld_updateTextureUnitState                   t2    S[st0 r3 5006132c dg 8351044e] R[st0 r3 5006132c dg 8351044e]
+IRInst__setOperandSourceRaw                  t22   S[st0 r3 50003398 dg 5f3a47df] R[st0 r3 50003398 dg 5f3a47df]
+IRInst__scaleByOutputScale                   t26   S[st0 r3 500789c4 dg 63e82b34] R[st0 r3 500789c4 dg 63e82b34]
+R300VMachineAssembler__transitionState       t12   S[st0 r3 50040754 dg 878a19de] R[st0 r3 50040754 dg 878a19de]
+R300VMachineAssembler__vslot46_leaveLoop     t20   S[st0 r3 50062488 dg 1e3c57c9] R[st0 r3 50062488 dg 1e3c57c9]
+# gldptr_ctx_h_plain
+gld_emitDirtyStatePackets                    t24   S[st11 r3 00000000 dg edb2486b] R[st11 r3 00000000 dg edb2486b]
+gld_createInternalTexture                    t41   S[st0 r3 01b00fe0 dg 99bb4671] R[st0 r3 01b00fe0 dg 99bb4671]
+extvsEmitDot4                                t128  S[st10 r3 00000000 dg 7981cf79] R[st10 r3 00000000 dg 7981cf79]
+ConstRecord__insertSwizzleVariants           t53   S[st0 r3 1a6e0002 dg 43fdee3d] R[st0 r3 1a6e0002 dg 43fdee3d]
+Inst__foldChainedDest_001494dc               t12   S[st0 r3 00000000 dg e4736bc7] R[st0 r3 00000000 dg e4736bc7]
+Scheduler__assignFreshVirtualRegister        t108  S[st10 r3 00000000 dg 9d91dcb8] R[st10 r3 00000000 dg 9d91dcb8]
+PackState__placeSourcesRecursive             t56   S[st11 r3 00000000 dg 4dc7320f] R[st11 r3 00000000 dg 4dc7320f]
+ConstantSlots__tryAddToRow                   t26   S[st11 r3 00000000 dg ba867f40] R[st0 r3 00000000 dg ba867f40]
+ConstantSlots__tryAssignSourceToBothHalves   t116  S[st10 r3 00000000 dg 3c7481c6] R[st10 r3 00000000 dg 3c7481c6]
+ConstantSlots__tryAssignPair                 t10   S[st11 r3 00000000 dg f8bb3776] R[st11 r3 00000000 dg f8bb3776]
+ConstantSlots__tryAssignSingle               t18   S[st11 r3 00000000 dg 61046f4f] R[st11 r3 00000000 dg 61046f4f]
+R300SchedModel__vslot12                      t1    S[st11 r3 00000000 dg fd70e939] R[st11 r3 00000000 dg fd70e939]
