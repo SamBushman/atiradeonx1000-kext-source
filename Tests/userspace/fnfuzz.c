@@ -357,23 +357,37 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
    (gld_postDisplayNotification: `pid = _getpid()`, written through an argument-derived address so no fixed FNFUZZ_MASKWORDS offset fits; gld_initContextHardwareState at arena+0xc2c8) the stock's own two runs
    never share a digest. Every run of every trial is a separate forked child, each masks ITS pid; a word that equals the pid by accident is masked the same way in both images. A run with the mask must be
    paired with one without. */
+/* #343: report() is the SIGALRM / fault handler. It must not reach dyld: on Tiger the first call of an imported function goes through a lazy stub into dyld's binder, and a SIGALRM that
+   arrives while the interrupted code is already inside that binder re-enters it from the handler (gdb on the G5: on_sig -> report -> getenv -> dyld lookup -> hung until killed, rows
+   BindingTable__InsertUniformArray and _evaluateImageUnits). So (1) every environment variable report() looks at is read ONCE in report_cfg_init(), before the first fork; (2) report() calls
+   libc only through g_sf, whose addresses are static-initialiser data relocations that dyld binds at load time (no lazy stub); (3) the per-child pid for FNFUZZ_MASKPID is read in child() before the
+   alarm is armed. The debug dumps (WATCHDUMP, RECDUMP, RETDUMP, VERBOSE) still call stdio / ualarm from the handler: they are opt-in debugging aids, not async-signal-safe. */
+static struct { int watchdump, recdump, retdump, verbose; char retdump_path[300]; } g_rcfg;
+static struct { ssize_t (*wr)(int, const void *, size_t); void (*ex)(int); void *(*ms)(void *, int, size_t); void *(*mc)(void *, const void *, size_t); } g_sf = { write, _exit, memset, memcpy };
+static int heap_masked(unsigned wi);
+static void report_cfg_init(void) {
+    const char *e;
+    g_rcfg.watchdump = getenv("FNFUZZ_WATCHDUMP") != NULL; g_rcfg.recdump = getenv("FNFUZZ_RECDUMP") != NULL; g_rcfg.verbose = getenv("FNFUZZ_VERBOSE") != NULL;
+    e = getenv("FNFUZZ_RETDUMP"); g_rcfg.retdump = e != NULL; if (e) { strncpy(g_rcfg.retdump_path, e, sizeof g_rcfg.retdump_path - 1); g_rcfg.retdump_path[sizeof g_rcfg.retdump_path - 1] = 0; }
+    (void)heap_masked(0);   /* its FNFUZZ_MASKHEAP / FNFUZZ_MASKWORDS parsing is lazy: run it now, not in the handler */
+}
 static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) {
     unsigned *w = (unsigned *)ARENA_BASE; unsigned long long h = 1469598103934665603ULL;
     maskpid_init();
     if (g_maskpid && r3 == g_pid) r3 = 0x1A6E0004;
     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
-    for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (getenv("FNFUZZ_WATCHDUMP")) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
-    if (gs_rec_n && getenv("FNFUZZ_RECDUMP")) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
+    for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (g_rcfg.watchdump) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
+    if (gs_rec_n && g_rcfg.recdump) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
     if (gs_rec_n) { h = fnv((unsigned char *)&gs_rec_hash, 4, h); h = fnv((unsigned char *)&gs_rec_n, 4, h); }
-    if (interpose && getenv("FNFUZZ_RETDUMP")) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c", getenv("FNFUZZ_RETDUMP"), cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite(retblk, 1, sizeof retblk, df); fclose(df); } }   /* debugging: the return-block words that enter the digest */
+    if (interpose && g_rcfg.retdump) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c", g_rcfg.retdump_path, cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite(retblk, 1, sizeof retblk, df); fclose(df); } }   /* debugging: the return-block words that enter the digest */
     if (interpose) for (unsigned i = 0; i < sizeof retblk / 4; i++) { unsigned v = ((unsigned *)retblk)[i]; if (v >= (unsigned)(uintptr_t)retblk && v < (unsigned)(uintptr_t)retblk + sizeof retblk) v = 0x1A6E0003; h = fnv((unsigned char *)&v, 4, h); }
-    result_t r; memset(&r, 0, sizeof r); r.ncalls = ncalls_c; r.trace = trace_c; memcpy(r.mask, mask_c, sizeof r.mask); r.fix_valid = g_fix_valid; r.fix_src = g_fix_src; r.fix_disp = g_fix_disp; r.fix_arg = g_fix_arg; r.fault_pc = g_fault_pc; r.fault_ra = g_fault_ra; r.status = status; r.r3 = in_image(r3) ? 0x1A6E0002 : r3; r.r4 = r4; if (nancanon && (f1 & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (f1 & 0xfffffffffffffULL)) f1 = 0x7ff8000000000000ULL; r.f1 = f1; r.digest = (unsigned)(h ^ (h >> 32)); memcpy(r.args, cur_args, sizeof r.args); memcpy(r.dargs, cur_dargs, sizeof r.dargs);
+    result_t r; g_sf.ms(&r, 0, sizeof r); r.ncalls = ncalls_c; r.trace = trace_c; g_sf.mc(r.mask, mask_c, sizeof r.mask); r.fix_valid = g_fix_valid; r.fix_src = g_fix_src; r.fix_disp = g_fix_disp; r.fix_arg = g_fix_arg; r.fault_pc = g_fault_pc; r.fault_ra = g_fault_ra; r.status = status; r.r3 = in_image(r3) ? 0x1A6E0002 : r3; r.r4 = r4; if (nancanon && (f1 & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (f1 & 0xfffffffffffffULL)) f1 = 0x7ff8000000000000ULL; r.f1 = f1; r.digest = (unsigned)(h ^ (h >> 32)); memcpy(r.args, cur_args, sizeof r.args); memcpy(r.dargs, cur_dargs, sizeof r.dargs);
     if (bc_child) bc("W status %d", status);
-    (void)!write(wfd, &r, sizeof r);
-    if (getenv("FNFUZZ_VERBOSE")) { static unsigned dumpbuf[ARENA_MAX / 4]; ualarm(0, 0);   /* Nov 14: 131072 four-byte writes took longer than the 300 ms alarm, so SIGALRM's handler (report) wrote a SECOND result block into the middle of the dump; one buffer, one write, alarm off */
+    (void)!g_sf.wr(wfd, &r, sizeof r);
+    if (g_rcfg.verbose) { static unsigned dumpbuf[ARENA_MAX / 4]; ualarm(0, 0);   /* Nov 14: 131072 four-byte writes took longer than the 300 ms alarm, so SIGALRM's handler (report) wrote a SECOND result block into the middle of the dump; one buffer, one write, alarm off */
         for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; dumpbuf[i] = nan_canon_w(v); }
-        { const char *pp = (const char *)dumpbuf; size_t left = ARENA_SIZE; while (left) { ssize_t k = write(wfd, pp, left); if (k <= 0) break; pp += k; left -= (size_t)k; } } }
-    _exit(0);
+        { const char *pp = (const char *)dumpbuf; size_t left = ARENA_SIZE; while (left) { ssize_t k = g_sf.wr(wfd, pp, left); if (k <= 0) break; pp += k; left -= (size_t)k; } } }
+    g_sf.ex(0);
 }
 static void on_sig(int s) { report(s, 0, 0, 0); }
 
@@ -871,6 +885,7 @@ static void guard_install(int img) {
 static int nohandlers;
 static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     if (!nohandlers) {
+        maskpid_init();   /* #343: the child's getenv / getpid happen here, not in the handler */
         ualarm(alarm_us, 0);   /* a pure function finishes in microseconds; anything longer is a hang (both images are treated alike) */
         if (getenv("FNFUZZ_REPAIR")) { struct sigaction sa; memset(&sa, 0, sizeof sa); sa.sa_sigaction = on_sig_info; sa.sa_flags = SA_SIGINFO; sigemptyset(&sa.sa_mask); sigaction(SIGSEGV, &sa, NULL); sigaction(SIGBUS, &sa, NULL); sigaction(SIGILL, &sa, NULL); } else { signal(SIGSEGV, on_sig); signal(SIGBUS, on_sig); signal(SIGILL, on_sig); } signal(SIGFPE, on_sig); signal(SIGTRAP, on_sig); signal(SIGABRT, on_sig); signal(SIGALRM, on_sig); signal(SIGSYS, on_sig);
     }
