@@ -1,0 +1,110 @@
+#corpus	function	verdict	seconds	detail
+GLEngine	_gleMakeIdentityMatrix	INCONCLUSIVE	0.03	data-address dependent (lis/PIC): end=('ret',)/('ret',) []
+GLEngine	_gleInitShaderState	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gleInitDrawPixelsObject	DIFFERENT	0.01	end=('ret',)/('ret',) []
+GLEngine	_gleUpdateLightFast	DIFFERENT	0.03	end=('ret',)/('ret',) [r4 = 281552,  r3 = 0,  M0 = Store(Store(K(BitVec(32), 0), 12449, 1), 30426777, 2)]
+GLEngine	_gleUpdateMatrixMode	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 4), 20468, 0),                   20469,                   0),             20470,             0)]
+GLEngine	_glViewport_Exec	DIFFERENT	0.17	end=('tail', '_gleUpdateViewScissorData', 0)/('tail', '_gleUpdateViewScissorData', 0) [r3 = 4294948208,  r6 = 1,  r7 = 1,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                 
+GLEngine	_glDepthMask_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 128), 18961, 0)]
+GLEngine	_glActiveTexture_Exec	INCONCLUSIVE	0.15	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r3 = 4294946818,  r4 = 33984,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),        
+GLEngine	_gleAddHashObject	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 2618196224,  r3 = 80,  r1 = 473862112,  probe = 2618196483,  M0 = Store(Store(K(BitVec(32), 0), 2618196483, 1),             2618196231,             13)]
+GLEngine	_glColorMask_Exec	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	DIFFERENT	0.04	end=('tail', '_gleUpdateTextureParams', 0)/('tail', '_gleUpdateTextureParams', 0) [r3 = 4294945832,  r5 = 4210753,  M0 = Store(K(BitVec(32), 0), 4294967295, 3)]
+GLEngine	_glEndNoMat_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLEngine	_gleCheckTexSubImageRange	DIFFERENT	0.05	end=('ret',)/('ret',) [r3 = 4294942744,  r6 = 0,  r5 = 33554432,  r4 = 4294934514,  r7 = 33554431,  M0 = K(BitVec(32), 0)]
+GLEngine	_gleCreateSurfaceLevel	DIFFERENT	0.05	end=('ret',)/('ret',) [r7 = 32770,  probe = 2,  r8 = 33280,  r4 = 4294967280,  r6 = 64,  r5 = 0,  r1 = 4294967250,  M0 = Store(Store(Store(K(BitVec(32), 0), 4294967284, 4),                   429496728
+GLEngine	_glFlushRender_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLEngine	_glStencilMask_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 128), 18961, 0)]
+GLEngine	_glDepthFunc_Exec	DIFFERENT	0.04	end=('ret',)/('ret',) [r4 = 504, r3 = 0, M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294957042]
+GLEngine	_glLoadName_Exec	DIFFERENT	0.08	end=('ret',)/('ret',) [r3 = 4294947284,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 255),                                         4294966245,                                         0),   
+GLEngine	___ashldi3	EQUIVALENT-EXCEPT-R3R4	0.66	
+GLEngine	_gleSetEnable_STENCIL_TEST	DIFFERENT	0.06	end=('ret',)/('ret',) [r5 = 16,  r3 = 0,  M0 = Store(Store(K(BitVec(32), 0), 13600, 8), 30083, 27)]
+GLEngine	_glEndList_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_gleSetEnable_NORMALIZE	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294957043]
+GLEngine	_gleSetEnable_TEXTURE_2D	DIFFERENT	0.04	end=('tail', '_gleUpdateTextureParams', 0)/('tail', '_gleUpdateTextureParams', 0) [r3 = 2143263785, r5 = 2105377, M0 = K(BitVec(32), 0)]
+GLEngine	_glEnableClientState_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawArrays_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLEngine	_glClientActiveTexture_Exec	INCONCLUSIVE	0.09	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r3 = 4294949218,  r4 = 33984,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 255),                                     4294967281,          
+GLEngine	_glDisableClientState_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_gleSetEnable_TEXTURE_3D	DIFFERENT	0.04	end=('tail', '_gleUpdateTextureParams', 0)/('tail', '_gleUpdateTextureParams', 0) [r3 = 4294945833,  r5 = 8421505,  M0 = Store(K(BitVec(32), 0), 0, 4)]
+GLEngine	_glFrontFace_Exec	DIFFERENT	0.02	end=('tail', '_gleUpdatePolyMode', 0)/('tail', '_gleUpdatePolyMode', 0) [r4 = 2302,  r3 = 0,  M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_glBlendEquation_Exec	INCONCLUSIVE	0.19	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r4 = 32776,  r3 = 0,  M0 = Store(K(BitVec(32), 128), 18961, 0)]
+GLEngine	_glClearStencil_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_glColor3fv_NoColorMat_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) []
+GLEngine	_glListBase_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_glFinishFenceAPPLE_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_CheckInternalFormat	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLEngine	_glUnlockArraysEXT_Exec	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 255),                                     18961,                                     0),                               
+GLEngine	_glLogicOp_Exec	DIFFERENT	0.07	end=('ret',)/('ret',) [r4 = 5376,  r3 = 0,  M0 = Store(K(BitVec(32), 0), 18960, 128)]
+GLEngine	_glIndexMask_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0, M0 = Store(K(BitVec(32), 128), 18961, 0)]
+GLEngine	_glStencilMaskSeparate_Exec	INCONCLUSIVE	0.01	unsupported: loop
+GLEngine	_glSelectBuffer_Exec	DIFFERENT	0.12	end=('ret',)/('ret',) [r4 = 0,  r3 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 253),                                     18961,                                     0),                      
+GLEngine	_glInitNames_Exec	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 128),                                     18961,                                     0),                               
+GLEngine	_glPushName_Exec	DIFFERENT	0.12	end=('ret',)/('ret',) [r3 = 4294947242,  r4 = 524288,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     361,                                     1),            
+GLEngine	_glPopName_Exec	DIFFERENT	0.12	end=('ret',)/('ret',) [r3 = 4294947284,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 255),                                         4294966244,                                         128), 
+GLEngine	_glGetHandleARB_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_glActiveStencilFace_ListExec	DIFFERENT	0.08	end=('ret',)/('ret',) [r4 = 671089165,  r3 = 4290772984,  M0 = Store(K(BitVec(32), 0), 4290791944, 128)]
+GLEngine	_glActiveStencilFace_Exec	DIFFERENT	0.07	end=('ret',)/('ret',) [r4 = 1028,  r3 = 0,  M0 = Store(K(BitVec(32), 128), 18961, 0)]
+GLEngine	_glLineStipple_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 4294948334,  r5 = 32768,  M0 = Store(Store(Store(Store(K(BitVec(32), 0), 11107, 2),                         11109,                         1),                   11108,     
+GLEngine	_glCompressedTexImage1D_Comp	DIFFERENT	0.04	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r6 = 34871]
+GLEngine	_glCompressedTexSubImage1D_Comp	DIFFERENT	0.04	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r8 = 34871]
+GLEngine	_glCompressedTexImage1D_Exec	DIFFERENT	0.04	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r6 = 34871]
+GLEngine	_glCompressedTexSubImage1D_Exec	DIFFERENT	0.04	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r8 = 34871]
+GLEngine	_glDrawArrays_Comp	DIFFERENT	0.01	end=('tail', '_gleDrawArraysOrElements_Comp', 0)/('tail', '_gleDrawArraysOrElements_Comp', 0) [r3 = 0,  M0 = Store(Store(K(BitVec(32), 255), 18652, 0), 18654, 20)]
+GLEngine	_glDrawArrays_STD_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLEngine	_glDrawElements_Comp	DIFFERENT	0.07	end=('ret',)/('ret',) [r6 = 0, M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawElements_IMM_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glDrawElements_VBO_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glDrawElements_VAR_Exec	DIFFERENT	0.09	end=('ret',)/('ret',) [r6 = 4098, M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawElements_CVA_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glDrawElements_STD_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glDrawElements_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glDrawRangeElements_Comp	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 1, r6 = 0, M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawRangeElementArrayAPPLE_Comp	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 1, r6 = 0, M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawRangeElementArrayAPPLE_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 1, r6 = 0, M0 = K(BitVec(32), 0)]
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 1, r6 = 0, M0 = K(BitVec(32), 0)]
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [r6 = 0, r5 = 1, M0 = K(BitVec(32), 0)]
+GLEngine	_glDrawElementArrayAPPLE_Comp	DIFFERENT	0.02	end=('tail', '_gleDrawArraysOrElements_Comp', 0)/('tail', '_gleDrawArraysOrElements_Comp', 0) [r3 = 4294948640,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Stor
+GLEngine	_glDrawElementArrayAPPLE_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLEngine	_glIsVertexAttribEnabledARB_Exec	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_glGetVertexAttribPointervARB_Exec	DIFFERENT	0.06	end=('ret',)/('ret',) [r4 = 0, r5 = 34373]
+GLEngine	_glWindowPos3f_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0)]
+GLEngine	_gleArrayElemAddPrimitiveFlushFuncCall	INCONCLUSIVE	0.00	unsupported: op 37
+GLEngine	_gleDrawPixelsFastPickTextureType	EQUIVALENT	0.06	
+GLEngine	_gleSetEnable_TEXTURE_1D	DIFFERENT	0.04	end=('tail', '_gleUpdateTextureParams', 0)/('tail', '_gleUpdateTextureParams', 0) [r3 = 4294945832,  r5 = 1052689,  M0 = Store(K(BitVec(32), 0), 4294967295, 4)]
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	DIFFERENT	0.04	end=('tail', '_gleUpdateTextureParams', 0)/('tail', '_gleUpdateTextureParams', 0) [r3 = 4294945833,  r5 = 16843009,  M0 = Store(K(BitVec(32), 0), 0, 4)]
+GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	DIFFERENT	0.06	end=('ret',)/('ret',) [r3 = 3746506825,  r5 = 1048832,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               3746520191,                               2),                      
+GLEngine	_gleSetEnable_COLOR_TABLE	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r5 = 4294967295, r3 = 4294953965]
+GLEngine	_gleSetEnable_POST_COLOR_MATRIX_COLOR_TABLE	DIFFERENT	0.02	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294953965]
+GLEngine	_gleSetEnable_POST_CONVOLUTION_COLOR_TABLE	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r5 = 4294967295, r3 = 4294953965]
+GLEngine	_gleSetEnable_HISTOGRAM	DIFFERENT	0.02	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294953965]
+GLEngine	_gleSetEnable_MINMAX	DIFFERENT	0.02	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294953965]
+GLEngine	_gleSetEnable_CONVOLUTION_1D	DIFFERENT	0.02	end=('ret',)/('ret',) [r5 = 0, r3 = 0, M0 = Store(K(BitVec(32), 0), 13331, 1)]
+GLEngine	_gleSetEnable_CONVOLUTION_2D	DIFFERENT	0.02	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r5 = 4294967295, r3 = 4294953965]
+GLEngine	_gleSetEnable_SEPARABLE_2D	DIFFERENT	0.02	end=('ret',)/('ret',) [r5 = 4294967295, M0 = K(BitVec(32), 0), r3 = 4294953965]
+GLEngine	_LFSParserCheckForNewline	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLEngine	_gleAddVertexMaterial	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r4 = 0, r3 = 4294956000]
+GLEngine	_glePipelineProgramTargetExtactor	EQUIVALENT-EXCEPT-R3R4	0.03	
+GLEngine	_gleExtractPixel_Index_Ubyte	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gleExtractPixel_Index_Ushort	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gleExtractPixel_Index_Int	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gleExtractPixel_Index_Uint	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gleUpdateScissorData	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(Store(K(BitVec(32), 255), 12687, 0),                         12684,                         0),                   12685,                   0),   
+GLEngine	_gleCheckCompressedTexSubImageRange	DIFFERENT	0.05	end=('ret',)/('ret',) [r7 = 2147483648,  r6 = 1086324736,  r3 = 4294940692,  r5 = 1061158912,  r8 = 3233808383,  r4 = 4294934514,  M0 = K(BitVec(32), 0)]
+GLEngine	_gle332Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gle332Filter2	INCONCLUSIVE	0.00	unsupported: op 47
+GLEngine	_gle233RevFilter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gle233RevFilter2	INCONCLUSIVE	0.00	unsupported: op 47
+GLEngine	_gle565Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gle565Filter2	INCONCLUSIVE	0.00	unsupported: op 47
+GLEngine	_gle4444Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gles8s8Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gles8s8Filter2	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gles16s16Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gles16s16Filter2	DIFFERENT	0.01	end=('ret',)/('ret',) []
+GLEngine	_gle1616Filter1	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLEngine	_gle1616Filter2	DIFFERENT	0.01	end=('ret',)/('ret',) []
+GLEngine	_gleLookUpTexture1D	EQUIVALENT-MODULO-LOADS	0.03	
+GLEngine	_gleLookUpNonProxyTexture1D	EQUIVALENT-MODULO-LOADS	0.01	
+GLEngine	_gleCreateGlobalLevel	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 256,  probe = 1073741826,  r4 = 2147483912,  r6 = 256,  r5 = 33554432,  r1 = 1073741538,  r8 = 0,  M0 = Store(Store(K(BitVec(32), 4), 1073741573, 0),             1073741572

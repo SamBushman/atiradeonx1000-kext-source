@@ -57,7 +57,7 @@ def main():
                 fn[k]['dups'] += 1
                 continue
             fn[k] = dict(corpus=key, name=p[2], addr=p[0], size=p[1], shape='?', static='-', head='-', state='NO-EVIDENCE', evid=[], ctl=[], notes=[],
-                         diffev='NONE', tags=set(), dups=0, runs=[])
+                         diffev='NONE', tags=set(), dups=0, runs=[], smt='-')
             byname[p[2]].append(key)
 
     # ---- static tier
@@ -74,6 +74,19 @@ def main():
                 f['tags'].add('PROVEN-STATIC')
                 f['evid'].append('Userspace/proof_inputs/static/%s.tsv' % key)
                 f['notes'].append('static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)')
+
+    # ---- semantic tier pilot (proof_smt.py): recorded as a column + scoreboard section, NOT counted as closed (not one of the agreed states)
+    smt = {}
+    sd = os.path.join(PI, 'smt')
+    if os.path.isdir(sd):
+        for fnm in sorted(os.listdir(sd)):
+            if fnm.endswith('.tsv'):
+                for p in read_tsv(os.path.join(sd, fnm)):
+                    if len(p) >= 3:
+                        smt[(p[0], p[1])] = p[2]
+    for k, v in smt.items():
+        if k in fn:
+            fn[k]['smt'] = v
 
     # ---- run ingestion (manifest = Userspace/proof_inputs/runs.tsv)
     runs_path = os.path.join(PI, 'runs.tsv')
@@ -183,11 +196,11 @@ def main():
 
     # ---- write ledger
     with open(os.path.join(R, a.out), 'w') as o:
-        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\n')
+        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\n')
         for f in fn.values():
             ev = ';'.join(dict.fromkeys(f['evid']))[:600]
             o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:500],
-                               f['diffev'], f['static'], f['head']]) + '\n')
+                               f['diffev'], f['static'], f['head'], f['smt']]) + '\n')
 
     # ---- scoreboard
     total = len(fn)
@@ -216,6 +229,17 @@ def main():
     L.append('Static tier (stock vs head code, proof_static.py): ' + '; '.join(
         '%s: %s' % (k, ' '.join('%s=%d' % (c2, sc[(k, c2)]) for c2 in ('IDENT', 'IDENT-DATAREF', 'DIFF', 'DIFF-LEN', 'NO-HEAD') if sc[(k, c2)])) for k, _ in CORPORA))
     L.append('')
+    sm = collections.Counter((f['corpus'], f['smt']) for f in fn.values() if f['smt'] != '-')
+    if sm:
+        L.append('## Semantic tier pilot (Tools/userspace/proof_smt.py; bounded z3 equivalence of leaf, loop-free, call-free integer code; NOT counted in the headline)\n')
+        vs = sorted({v for (_, v) in sm})
+        L.append('| corpus | tried | ' + ' | '.join(vs) + ' |')
+        L.append('|---|---:|' + '---:|' * len(vs))
+        for k, _ in CORPORA:
+            t = sum(sm[(k, v)] for v in vs)
+            if t:
+                L.append('| %s | %d | %s |' % (k, t, ' | '.join(str(sm[(k, v)]) for v in vs)))
+        L.append('')
     L.append('## Largest not-closed classes and what would close them\n')
     cls = collections.Counter()
     for f in fn.values():

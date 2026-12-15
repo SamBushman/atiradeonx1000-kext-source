@@ -1,0 +1,11 @@
+#corpus	function	verdict	seconds	detail
+VA	ava_get_property	INCONCLUSIVE	0.01	unsupported: op 47
+VA	ava_get_attribute	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_new_handle	INCONCLUSIVE	0.00	unsupported: op31 xo 11
+VA	ava_noop_49f0	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_noop_4a00	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_noop_5d60	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_clear_list_marker	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_noop_9690	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_emit_state_preamble	INCONCLUSIVE	0.00	unsupported: op 47
+VA	ava_emit_us_vector_data	INCONCLUSIVE	0.00	unsupported: op31 xo 339

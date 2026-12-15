@@ -1,0 +1,6 @@
+#corpus	function	verdict	seconds	detail
+GA	__SetDestination	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GA	__Probe	INCONCLUSIVE	0.00	unsupported: op 47
+GA	__AddRef	INCONCLUSIVE	0.00	unsupported: op 47
+GA	__Synchronize	INCONCLUSIVE	0.00	unsupported: op 47
+GA	__WaitSurface	INCONCLUSIVE	0.00	unsupported: unresolved tail target

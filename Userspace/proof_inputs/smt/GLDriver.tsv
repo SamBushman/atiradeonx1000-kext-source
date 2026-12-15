@@ -1,0 +1,232 @@
+#corpus	function	verdict	seconds	detail
+GLDriver	_gldGetMemoryPluginData	EQUIVALENT	0.05	
+GLDriver	_gldCreateTextureLevel	EQUIVALENT	0.05	
+GLDriver	_gldRelatePipelineProgram	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	gld_decodeProgramOperandOffset_frag_0000973c	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294955006,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     4294955009,                                     16),                  
+GLDriver	gld_decodeProgramOperandOffset_frag_00009750	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	gld_decodeProgramOperandOffset_frag_0000979c	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 22019815,  r5 = 4286566399,  M0 = Store(K(BitVec(32), 0), 4286566400, 32),  probe = 4286566400,  r2 = 33423797,  r1 = 4286578685]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097ac	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 25165741,  r5 = 3758092289,  M0 = Store(K(BitVec(32), 0), 3758092290, 255),  probe = 3758092290,  r2 = 33488797,  r1 = 4294967295]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097bc	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 16776630,  r5 = 3212832768,  M0 = K(BitVec(32), 0),  probe = 3212832768,  r2 = 33554357,  r1 = 4286578685]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097cc	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 33025548,  r5 = 4018073859,  M0 = Store(K(BitVec(32), 0), 4018073862, 112),  probe = 4018073862,  r2 = 33554343,  r1 = 4026466303]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097dc	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 33553226,  r5 = 2944397312,  M0 = Store(K(BitVec(32), 0), 2944397314, 16),  probe = 2944397314,  r2 = 33553846,  r1 = 3212836863]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097ec	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 16777141,  r5 = 3996119040,  M0 = K(BitVec(32), 0),  probe = 3996119040,  r2 = 33554354,  r1 = 4264558589]
+GLDriver	gld_decodeProgramOperandOffset_frag_000097fc	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 3144044,  r5 = 3946295296,  M0 = K(BitVec(32), 0),  probe = 3946295296,  r2 = 32112562,  r1 = 4214734845]
+GLDriver	gld_decodeProgramOperandOffset_frag_00009810	DIFFERENT	0.00	end=('ret',)/('ret',) [r1 = 0, M0 = Store(K(BitVec(32), 2), 4294967274, 6)]
+GLDriver	gld_decodeProgramOperandOffset_frag_00009880	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	gld_decodeProgramOperandOffset_frag_000098c8	DIFFERENT	0.01	end=('ret',)/('ret',) [r11 = 22107344,  r5 = 3989819394,  M0 = Store(K(BitVec(32), 0), 3989819395, 255),  probe = 3989819395,  r2 = 52195764,  r1 = 4258258944]
+GLDriver	gld_isStampRetired	INCONCLUSIVE	0.00	unsupported: op31 xo 534
+GLDriver	gld_fillMaxPixelFormat	EQUIVALENT	0.02	
+GLDriver	gld_updateYInvertedFlag	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	copyIndices16Swapped_prefetch_entry	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLDriver	copyIndices16Swapped_dcbz_entry	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLDriver	gld_resetNotificationSettings	EQUIVALENT-EXCEPT-R3R4	0.01	
+GLDriver	gld_initListHead	EQUIVALENT	0.00	
+GLDriver	glReadPixels_entry	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	gldTrimVertexCountToPrimitive	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	gld_setSamplerMagFilter	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	gldCompressedImageBytes	EQUIVALENT	0.04	
+GLDriver	fpilBuildDestinationToken	EQUIVALENT-DATAREF	0.06	
+GLDriver	fpilSetComponentSelect	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	fragmentTranslateScalarMath	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	gldReselectProgramStream	INCONCLUSIVE	0.00	unsupported: unresolved tail target
+GLDriver	extvsMarkStateDirty	EQUIVALENT	0.02	
+GLDriver	extvsOperandUsesTempSlot	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	extvsOperandsConflictInBank	EQUIVALENT-DATAREF	0.60	
+GLDriver	extvsInitLimits	EQUIVALENT-EXCEPT-R3R4	0.01	
+GLDriver	evsOperandUsesTempSlot	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	regBindingClear	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.02	
+GLDriver	recordGetWriteEnable	INCONCLUSIVE	0.00	unsupported: unresolved tail target
+GLDriver	recordSetWriteMask	EQUIVALENT-EXCEPT-R3R4	0.00	
+GLDriver	recordGetSourceSelect	INCONCLUSIVE	0.00	unsupported: unresolved tail target
+GLDriver	recordSetSourceSelect	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	chunkArenaResetCursor	EQUIVALENT	0.00	
+GLDriver	arbfpInitResourceLimits	EQUIVALENT-EXCEPT-R3R4	0.04	
+GLDriver	noop_914c0	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLDriver	ffvpEmitSphereMapCoordChecked	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	ffvpPrepareRescaledNormal	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	ffvpEmitInverseEyeDistance_955a0	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	ffvpEmitEyeVector_955c0	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	ffvpEmitEyePosition	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	ffvpPrepareEyeNormal	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	ffvpBuildBlendKey	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	gldValidateVertexProgramState	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	arbProgramEntryInit	EQUIVALENT	0.01	
+GLDriver	arbProgramIsValid	EQUIVALENT	0.04	
+GLDriver	gld_getShaderTexUnitMask	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	gld_getFragmentShaderKind	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	glGenFragmentShadersATI_impl	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	gld_clearStateBit28MarkDirty	EQUIVALENT	0.01	
+GLDriver	gld_convertDestOperand	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	gld_getBoundProgramId	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	psnMaskIsSingleComponent	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 3]
+GLDriver	psnDecMaskCoveredByDests	EQUIVALENT	0.05	
+GLDriver	psnDecDestMatchesRegMask	INCONCLUSIVE	0.00	unsupported: falls off the end
+GLDriver	ilSelectorOneToThreeOrZero	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	ilRecordInputSemantic	EQUIVALENT	0.03	
+GLDriver	ilRecordDefinedConstantSecondary	EQUIVALENT-EXCEPT-R3R4	0.07	
+GLDriver	ilRemapSourceOperandRegister	EQUIVALENT-MODULO-LOADS-DATAREF	0.06	
+GLDriver	scSetCallbackTablesChecked	EQUIVALENT	0.00	
+GLDriver	scCheckHandle	EQUIVALENT	0.01	
+GLDriver	scDumpShaderImpl	EQUIVALENT	0.06	
+GLDriver	scDumpShaderToStringImpl	EQUIVALENT	0.05	
+GLDriver	vsdisClearSinkRecord	EQUIVALENT	0.01	
+GLDriver	vsdisClearSinkRecord2	EQUIVALENT	0.01	
+GLDriver	psnSwizzleIsAlphaSourceForm	EQUIVALENT	0.03	
+GLDriver	psnClearSinkRecord	EQUIVALENT	0.00	
+GLDriver	psnClearSinkRecord2	EQUIVALENT	0.00	
+GLDriver	scStoreIntConstantComponent	EQUIVALENT	0.03	
+GLDriver	ConstBank__addMappedEntry	DIFFERENT	0.07	end=('ret',)/('ret',) [r7 = 0,  r4 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                 
+GLDriver	CompileInput__lacksFlag0x200000	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	CompileInput__getFloatConstCount	EQUIVALENT	0.01	
+GLDriver	CompileInput__getIntConstCount	EQUIVALENT	0.01	
+GLDriver	CompileInput__getBoolConstCount	EQUIVALENT	0.01	
+GLDriver	CompileInput__readIntConst	EQUIVALENT	0.04	
+GLDriver	CompileInput__readBoolConst	EQUIVALENT	0.02	
+GLDriver	Compiler__bumpStatsCounter100	EQUIVALENT	0.01	
+GLDriver	scSetCallbackTables	EQUIVALENT	0.02	
+GLDriver	Object__setThreeWords	EQUIVALENT	0.01	
+GLDriver	ildisInitContext	EQUIVALENT	0.01	
+GLDriver	ildisSetIndent	EQUIVALENT	0.01	
+GLDriver	Compiler__setOptionBit	EQUIVALENT	0.00	
+GLDriver	Compiler__clearOptionBit	EQUIVALENT-EXCEPT-R3R4	0.01	
+GLDriver	Compiler__resetOutputBufferState	EQUIVALENT	0.01	
+GLDriver	Compiler__logf	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLDriver	noop_e0ea0	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLDriver	isWhitespaceChar	EQUIVALENT	0.04	
+GLDriver	noop_e138c	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLDriver	Compiler__setSamplerCaps	EQUIVALENT	0.01	
+GLDriver	Compiler__selectEntry534ByProgramFlags	EQUIVALENT	0.05	
+GLDriver	Compiler__selectBlockByProgramFlags	EQUIVALENT	0.06	
+GLDriver	MachineCodeWriter__accumulateStats	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	MachineCodeWriter__encodeBlockViaSink	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	Block__accept	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	moduloDifference	EQUIVALENT	0.01	
+GLDriver	EncoderState__emitInstruction	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	OpcodeRecord__getOperandByteB	EQUIVALENT-EXCEPT-R3R4	0.00	
+GLDriver	ILReader__topScopeOpcode	EQUIVALENT	1.05	
+GLDriver	Block__detach	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.03	
+GLDriver	Program__ensureVRegType13	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLDriver	callTargetSlot25	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	SelectWord__compose	INCONCLUSIVE	0.00	unsupported: op31 xo 534
+GLDriver	SelectWord__areCompatible	INCONCLUSIVE	0.01	unsupported: conditional branch out of range / backward
+GLDriver	SelectWord__matches	EQUIVALENT	1.75	
+GLDriver	SelectWord__hasNonzeroLaneBytes	EQUIVALENT	0.08	
+GLDriver	IRInst__writesAllLanes	EQUIVALENT	0.08	
+GLDriver	SelectWord__selectWhereMasked	EQUIVALENT	0.86	
+GLDriver	SelectWord__maskUnused	EQUIVALENT	0.56	
+GLDriver	SelectWord__readMask	INCONCLUSIVE	0.00	unsupported: op31 xo 662
+GLDriver	IRInst__destIsSingleComponent	EQUIVALENT	0.00	
+GLDriver	WriteMask__fromSelectWord	INCONCLUSIVE	0.00	unsupported: op31 xo 662
+GLDriver	ConstRecords__fillFloat4	EQUIVALENT	0.01	
+GLDriver	RegisterMap__nextTempIndex	EQUIVALENT	0.00	
+GLDriver	OpcodeRecord__getOperandByte	EQUIVALENT-EXCEPT-R3R4	0.00	
+GLDriver	remapSelect1To0	EQUIVALENT	0.01	
+GLDriver	remapSelectSmall	EQUIVALENT	0.01	
+GLDriver	IROperand__setModifierBits	EQUIVALENT	0.01	
+GLDriver	IRInst__restoreCounters	EQUIVALENT	0.07	
+GLDriver	operandsHaveSameConstant	EQUIVALENT	0.04	
+GLDriver	IRInst__useCount	EQUIVALENT	0.01	
+GLDriver	IRLoadInterp__setLaneKindAndIndex	EQUIVALENT	0.06	
+GLDriver	IRLoadInterp__laneIndex_104180	EQUIVALENT	0.08	
+GLDriver	IRLoadInterp__setLane	EQUIVALENT	0.07	
+GLDriver	IRLoadInterp__laneIndex	EQUIVALENT	0.08	
+GLDriver	IRInst__setHardwareRegisterAndAdd	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.01	
+GLDriver	IRInst__hasSingleUse	EQUIVALENT	0.01	
+GLDriver	IRInst__hasTwoUses	EQUIVALENT	0.01	
+GLDriver	IRInst__hasNoUses	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	IRLoadInterp__laneUsed	EQUIVALENT	0.08	
+GLDriver	IRLoadInterp__laneKind	EQUIVALENT	0.08	
+GLDriver	IROperand__init	EQUIVALENT	0.01	
+GLDriver	IRLoadInterp__laneKind_104ee4	EQUIVALENT	0.08	
+GLDriver	IRInst__setCompareCondition	EQUIVALENT	0.03	
+GLDriver	BitSet__setBit	EQUIVALENT	0.00	
+GLDriver	BitSet__clearBit	EQUIVALENT-EXCEPT-R3R4	0.01	
+GLDriver	Index__scaleForMode	EQUIVALENT	0.02	
+GLDriver	Compare__descendingByField140	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	OpcodeSetup__mode9	EQUIVALENT	0.00	
+GLDriver	OpcodeSetup__mode6	EQUIVALENT	0.00	
+GLDriver	OpcodeSetup__mode1	EQUIVALENT	0.01	
+GLDriver	OpcodeSetup__mode3	EQUIVALENT	0.01	
+GLDriver	OpcodeSetup__mode2	EQUIVALENT	0.01	
+GLDriver	Value__lowHalfword	DIFFERENT	0.00	end=('ret',)/('ret',) []
+GLDriver	ConstKey__lanes4	EQUIVALENT	0.01	
+GLDriver	VRegPool__canonicalizeKey	EQUIVALENT	0.07	
+GLDriver	ConstKey__compare1	EQUIVALENT	0.03	
+GLDriver	ConstKey__compare2	EQUIVALENT	0.12	
+GLDriver	ConstKey__compare3	EQUIVALENT	0.28	
+GLDriver	ConstKey__compare4	EQUIVALENT	0.57	
+GLDriver	keyEqualsThreeWords	EQUIVALENT	0.08	
+GLDriver	KhanPs__vslot21_appendRegisterBinding	INCONCLUSIVE	0.00	unsupported: op 47
+GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	EQUIVALENT	0.01	
+GLDriver	KhanVs__vslot21_appendRegisterBinding	DIFFERENT	0.68	end=('ret',)/('ret',) [r3 = 1070854856,  r6 = 67712,  r1 = 4294967244,  probe = 13,  r8 = 469762052,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                          
+GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	EQUIVALENT	0.33	
+GLDriver	Program__markHwRegUsed	EQUIVALENT-EXCEPT-R3R4	0.03	
+GLDriver	RegAlloc__testBit42c	EQUIVALENT	0.01	
+GLDriver	BitSet__setBit42c	EQUIVALENT	0.00	
+GLDriver	Program__isHwRegAllowed	EQUIVALENT	0.01	
+GLDriver	RegAlloc__clearBit430	EQUIVALENT-EXCEPT-R3R4	0.01	
+GLDriver	pairIndex	EQUIVALENT-EXCEPT-R3R4	0.18	
+GLDriver	InterferenceGraph__resolveNode	EQUIVALENT	0.01	
+GLDriver	BitSet__testRegisterLane	EQUIVALENT	0.00	
+GLDriver	Node__isNotAmong3	EQUIVALENT	0.04	
+GLDriver	PostPack__initContext	EQUIVALENT	0.00	
+GLDriver	IRInst__getOperandSourceOrDefault	EQUIVALENT	0.00	
+GLDriver	Inst__sameSaturateAndScale	EQUIVALENT	0.04	
+GLDriver	VRegKey__equals	EQUIVALENT	0.04	
+GLDriver	IRInst__writesTrackedRegister	EQUIVALENT	0.18	
+GLDriver	SchedModel__resetCounters	EQUIVALENT	0.00	
+GLDriver	ResourceModel__vslot23	EQUIVALENT	0.11	
+GLDriver	ResourceModel__vslot24	EQUIVALENT	0.05	
+GLDriver	ResourceModel__vslot22	EQUIVALENT	0.08	
+GLDriver	ValueKey__swapSources12	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.01	
+GLDriver	KeyLaneTable__hashByOpcode	INCONCLUSIVE	0.00	unsupported: op31 xo 11
+GLDriver	returnZero_172dfc	EQUIVALENT	0.00	
+GLDriver	Ptr__equalNonNull	EQUIVALENT	0.01	
+GLDriver	ValueKey__callTargetHook12c	INCONCLUSIVE	0.00	unsupported: op31 xo 467
+GLDriver	signToCompareCode	EQUIVALENT	0.03	
+GLDriver	ValueKey__compareValueNumbers	EQUIVALENT	0.05	
+GLDriver	FudoPs__vslot11_isNotType2Or5	EQUIVALENT	0.01	
+GLDriver	ValueKey__lanesAreUnset	EQUIVALENT	2.73	
+GLDriver	compareIntsAscending	EQUIVALENT	0.01	
+GLDriver	R520SchedModel__vslot2_reset	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
+GLDriver	KhanPs__vslot66_callHelper189788	INCONCLUSIVE	0.00	unsupported: op31 xo 339
+GLDriver	R300SchedModel__vslot15	EQUIVALENT	0.06	
+GLDriver	R300VSchedModel__vslot2_reset	EQUIVALENT	0.01	
+GLDriver	R520SchedModel__vslot22	EQUIVALENT	0.08	
+GLDriver	ArenaObject__freeBuffer	EQUIVALENT	0.01	
+GLDriver	DList__pushBack	DIFFERENT	0.00	different ending ('tail', 'DList__insertBefore', 0) vs ('ret',)
+GLDriver	DList__pushFront	DIFFERENT	0.00	different ending ('tail', 'DList__insertAfter', 0) vs ('ret',)
+GLDriver	Vector__removeAt	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.01	
+GLDriver	HashTableIterator__begin	EQUIVALENT	0.00	
+GLDriver	psnOutputScaleCode	EQUIVALENT	0.01	
+GLDriver	anyEnabledLaneSelectsW	EQUIVALENT	1.78	
+GLDriver	anyEnabledLaneSelectsXyz	EQUIVALENT	1.93	
+GLDriver	packSourceModifier	EQUIVALENT	0.00	
+GLDriver	psnLiteralAddressFromRegisterWord	EQUIVALENT	0.02	
+GLDriver	R300MachineAssembler__vslot65_declareNodeRegisters	DIFFERENT	0.00	different ending ('tail', 'R300MachineAssembler__declareNodeRegistersThunk', 0) vs ('tail', 'ConstRecord__emitStores', 0)
+GLDriver	R300MachineAssembler__vslot2_exceedsInstructionLimit	INCONCLUSIVE	0.00	unsupported: op31 xo 19
+GLDriver	R300MachineAssembler__initNopAluRecord	EQUIVALENT	0.09	
+GLDriver	R300MachineAssembler__setRsColorFields	DIFFERENT	0.14	end=('ret',)/('ret',) [r7 = 16773124,  r3 = 4294966106,  r6 = 0,  r5 = 0,  probe = 4278255528,  r8 = 0,  r4 = 417333247,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4
+GLDriver	R300MachineAssembler__setRsTexCoordFields	DIFFERENT	0.15	end=('ret',)/('ret',) [r7 = 1808917204,  r3 = 4292993100,  probe = 4293003170,  r5 = 209,  r4 = 213458120,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4292993191,    
+GLDriver	R300MachineAssembler__alphaSelectForSrcpComponent	EQUIVALENT	0.08	
+GLDriver	R300MachineAssembler__alphaSelectForColorComponent	EQUIVALENT	0.04	
+GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	EQUIVALENT	0.00	
+GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	EQUIVALENT	0.07	
+GLDriver	R300MachineAssembler__writeHeaderRecord	DIFFERENT	2.47	end=('ret',)/('ret',) [r3 = 4160749530,  r4 = 3187146752,  r5 = 956432384,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                  
+GLDriver	maxSigned	EQUIVALENT	0.01	
+GLDriver	R300VMachineAssembler__clearInstructionByte3	EQUIVALENT	0.00	
+GLDriver	R300VMachineAssembler__clearCurrentInstruction	EQUIVALENT	0.01	
+GLDriver	copyLaneWord	EQUIVALENT	0.64	
+GLDriver	R300VMachineAssembler__appendControlFlowEntry	EQUIVALENT	0.02	
+GLDriver	psnPackedNegateMask	EQUIVALENT	0.01	
+GLDriver	ilInstructionHeaderWordCount	EQUIVALENT-MODULO-LOADS	0.16	
+GLDriver	R520MachineAssembler__setRsColorFields	DIFFERENT	0.13	end=('ret',)/('ret',) [r3 = 4160249767,  r7 = 2428510208,  probe = 2281701488,  r4 = 143543304,  r1 = 4121,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4160249938,   
+GLDriver	R520MachineAssembler__setRsTexCoordFields	DIFFERENT	0.13	end=('ret',)/('ret',) [r3 = 4292423510,  r6 = 128,  r7 = 1288251782,  probe = 4279240321,  r8 = 0,  r4 = 399638551,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               429242
+GLDriver	R520MachineAssembler__clearCurrentRecord	EQUIVALENT	0.00	
+GLDriver	R520MachineAssembler__vslot65_declareNodeRegisters	DIFFERENT	0.00	different ending ('tail', 'R300MachineAssembler__declareNodeRegistersThunk', 0) vs ('tail', 'ConstRecord__emitStores', 0)
+GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	EQUIVALENT	0.00	
+GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	EQUIVALENT	0.22	
+GLDriver	R520MachineAssembler__vslot62_selectForSourceSwizzle	EQUIVALENT	0.00	
+GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	EQUIVALENT	0.01	
+GLDriver	R520MachineAssembler__vslot9_getRecordWordsUsed	EQUIVALENT	0.00	
+GLDriver	R520MachineAssembler__vslot80_setRecordByte9	EQUIVALENT	0.00	
