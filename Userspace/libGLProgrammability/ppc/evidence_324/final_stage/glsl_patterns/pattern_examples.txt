@@ -1,0 +1,75 @@
+##### 004d728b10a4f71786c7470fe0deff31.vert (raw diff, TEMP lines removed)
+---
+<     MOV:1F tmp8.x:1, tmp11.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.x:1;
+<     MOV:1F tmp8.x:1, tmp10.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.x:1;
+<   MOV:1F tmp16.x__:3, tmp8.x:1;
+---
+>   MOV:1F tmp16.x__:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.y:1;
+<     MOV:1F tmp8.x:1, tmp10.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.y:1;
+<   MOV:1F tmp16._x_:3, tmp8.x:1;
+---
+>   MOV:1F tmp16._x_:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.z:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.z:1;
+<     MOV:1F tmp8.x:1, tmp10.z:1;
+---
+##### 3ec3752f2f8cca40ff5bb98e1cc2eaf9.vert (raw diff, TEMP lines removed)
+---
+<     MOV:1F tmp8.x:1, tmp11.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.x:1;
+<     MOV:1F tmp8.x:1, tmp10.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.x:1;
+<   MOV:1F tmp16.x__:3, tmp8.x:1;
+---
+>   MOV:1F tmp16.x__:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.y:1;
+<     MOV:1F tmp8.x:1, tmp10.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.y:1;
+<   MOV:1F tmp16._x_:3, tmp8.x:1;
+---
+>   MOV:1F tmp16._x_:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.z:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.z:1;
+<     MOV:1F tmp8.x:1, tmp10.z:1;
+---
+##### 05e096e258a53e60f77c1351f86dca9f.vert (raw diff, TEMP lines removed)
+---
+<     MOV:1F tmp8.x:1, tmp11.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.x:1;
+<     MOV:1F tmp8.x:1, tmp10.x:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.x:1;
+<   MOV:1F tmp16.x__:3, tmp8.x:1;
+---
+>   MOV:1F tmp16.x__:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.y:1;
+<     MOV:1F tmp8.x:1, tmp10.y:1;
+---
+>     MOV:1F tmp17.x:1, tmp10.y:1;
+<   MOV:1F tmp16._x_:3, tmp8.x:1;
+---
+>   MOV:1F tmp16._x_:3, tmp17.x:1;
+<     MOV:1F tmp8.x:1, tmp11.z:1;
+---
+>     MOV:1F tmp17.x:1, tmp11.z:1;
+<     MOV:1F tmp8.x:1, tmp10.z:1;
+---
