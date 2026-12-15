@@ -1,0 +1,6 @@
+GL_ARB_point_sprite: AVAILABLE
+POINT_SPRITE+COORD_REPLACE corners: (0,0,255) (255,255,0) (255,0,0) (0,255,0) - texcoord varies = YES (want YES)
+POINT_SIZE_MAX clamp (requested 50, max 8): lit pixel count = 2500 (want 36..100) = MISMATCH (clamp not applied: stock quirk 19 / #132)
+POINT_SIZE_MIN clamp (requested 1, min 20): lit pixel count = 1 (want 300..500) = MISMATCH (clamp not applied: stock quirk 19 / #132)
+RESULT: FAIL (2 mismatches)
+rc=1

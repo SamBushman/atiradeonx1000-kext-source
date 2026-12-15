@@ -1,0 +1,30 @@
+tag	A	B	discriminating	A_text	B_text
+mat2x3	-	FAIL	YES		build failed
+mat2x3-array	-	FAIL	YES		build failed
+mat2x3-array-set	PASS	-	YES	pixel 213,43,191 expect 213,43,191 OK (glGetError 0x0000)	
+mat2x3-attrib-auto	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK (glGetError 0x0000)	VS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+mat2x3-attrib-bound	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK (glGetError 0x0000)	VS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+mat2x3-reported-type	PASS	-	YES	OK (want 0x8b65, 2 active uniform(s))	
+mat2x3-set	PASS	-	YES	pixel 43,213,255 expect 43,213,255 OK (glGetError 0x0000)	
+mat2x3-transpose	PASS	-	YES	pixel 43,213,255 expect 43,213,255 OK (glGetError 0x0000)	
+mat2x4	-	FAIL	YES		build failed
+mat2x4-reported-type	PASS	-	YES	OK (want 0x8b66, 2 active uniform(s))	
+mat2x4-set	PASS	-	YES	pixel 32,191,223 expect 32,191,223 OK (glGetError 0x0000)	
+mat2x4-transpose	PASS	-	YES	pixel 32,191,223 expect 32,191,223 OK (glGetError 0x0000)	
+mat3x2	-	FAIL	YES		build failed
+mat3x2-reported-type	PASS	-	YES	OK (want 0x8b67, 2 active uniform(s))	
+mat3x2-set	PASS	-	YES	pixel 43,170,255 expect 43,170,255 OK (glGetError 0x0000)	
+mat3x2-transpose	PASS	-	YES	pixel 43,170,255 expect 43,170,255 OK (glGetError 0x0000)	
+mat3x4	-	FAIL	YES		build failed
+mat3x4-reported-type	PASS	-	YES	OK (want 0x8b68, 2 active uniform(s))	
+mat3x4-set	PASS	-	YES	pixel 21,128,234 expect 21,128,234 OK (glGetError 0x0000)	
+mat3x4-transpose	PASS	-	YES	pixel 21,128,234 expect 21,128,234 OK (glGetError 0x0000)	
+mat4x2	-	FAIL	YES		build failed
+mat4x2-reported-type	PASS	-	YES	OK (want 0x8b69, 2 active uniform(s))	
+mat4x2-set	PASS	-	YES	pixel 32,128,255 expect 32,128,255 OK (glGetError 0x0000)	
+mat4x2-transpose	PASS	-	YES	pixel 32,128,255 expect 32,128,255 OK (glGetError 0x0000)	
+mat4x3	-	FAIL	YES		build failed
+mat4x3-reported-type	PASS	-	YES	OK (want 0x8b6a, 2 active uniform(s))	
+mat4x3-set	PASS	-	YES	pixel 21,106,255 expect 21,106,255 OK (glGetError 0x0000)	
+mat4x3-transpose	PASS	-	YES	pixel 21,106,255 expect 21,106,255 OK (glGetError 0x0000)	
+struct-uniform-set	PASS	-	YES	pixel 128,64,255 expect 128,64,255 OK (glGetError 0x0000)	

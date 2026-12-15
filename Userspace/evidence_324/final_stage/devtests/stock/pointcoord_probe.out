@@ -1,0 +1,10 @@
+  compile log: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'gl_PointCoord' : undeclared identifier 
+ERROR: 0:2: 'constructor' : not enough data provided for construction 
+
+  compile log: ERROR: 0:1: 'gl_PointCoord' : undeclared identifier 
+ERROR: 0:1: 'constructor' : not enough data provided for construction 
+
+  RESULT gl_PointCoord-110-rejected: OK
+  RESULT build: WRONG (120 ok=0 ref ok=1)
+rc=1

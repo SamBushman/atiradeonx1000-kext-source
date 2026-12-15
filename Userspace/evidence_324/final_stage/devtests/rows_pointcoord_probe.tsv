@@ -1,0 +1,8 @@
+tag	A	B	discriminating	A_text	B_text
+build	-	FAIL	YES		WRONG (120 ok=0 ref ok=1)
+gl_PointCoord-110-rejected	PASS	PASS		OK	OK
+pointcoord-bottom	PASS	-	YES	got 131,219 expect(ref) 131,219 OK	
+pointcoord-left	PASS	-	YES	got 36,124 expect(ref) 36,124 OK	
+pointcoord-right	PASS	-	YES	got 227,124 expect(ref) 227,124 OK	
+pointcoord-top	PASS	-	YES	got 131,28 expect(ref) 131,28 OK	
+pointcoord-varies-across-sprite	PASS	-	YES	OK	

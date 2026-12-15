@@ -1,0 +1,32 @@
+GL_EXT_texture_sRGB advertised: no
+  RESULT control-RGBA8 v=64: got 64,64,64 expect 64 glerr=0x0 OK
+  RESULT control-RGBA8 v=128: got 128,128,128 expect 128 glerr=0x0 OK
+  RESULT control-RGBA8 v=200: got 200,200,200 expect 200 glerr=0x0 OK
+  RESULT SRGB8_ALPHA8-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT SRGB8_ALPHA8-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT SRGB8_ALPHA8-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT SRGB8-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT SRGB8-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT SRGB8-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT SRGB8_ALPHA8-linear v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT SRGB8_ALPHA8-linear v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT SRGB8_ALPHA8-linear v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT SLUMINANCE8-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT SLUMINANCE8-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT SLUMINANCE8-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT SLUMINANCE8_ALPHA8-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT SLUMINANCE8_ALPHA8-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT SLUMINANCE8_ALPHA8-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB_ALPHA-nearest v=64: got 255,255,255 expect 13 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB_ALPHA-nearest v=128: got 255,255,255 expect 55 glerr=0x500 WRONG
+  RESULT COMPRESSED_SRGB_ALPHA-nearest v=200: got 255,255,255 expect 147 glerr=0x500 WRONG
+  RESULT glsl-SRGB8_ALPHA8 v=64: got 0,0,0 expect 13 WRONG
+  RESULT glsl-SRGB8_ALPHA8 v=128: got 0,0,0 expect 55 WRONG
+  RESULT glsl-SRGB8_ALPHA8 v=200: got 0,0,0 expect 147 WRONG
+  RESULT glsl-control-RGBA8 v=128: got 128,128,128 expect 128 OK
+  RESULT control-RGBA8-after v=128: got 128,128,128 expect 128 glerr=0x0 OK
+SUMMARY srgb_probe: 29 checks, 24 wrong
+rc=1

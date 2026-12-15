@@ -1,0 +1,16 @@
+entry	probe	rows	rebuilt_set_PASS	stock_FAIL	stock_PASS	stock_failing_rows
+D08	glsl_probe	5	5	1	4	version-120
+D09	glsl_probe	11	11	4	7	nested-ifdef-C,skip-nested-else-after,skip-nested-endif,skip-three-deep
+D10	glsl_probe	14	14	12	2	mat2-from-mat3-values,mat2-from-mat4-values,mat3-from-const-mat4,mat3-from-mat2-padding,mat3-from-mat3-same-120,mat3-from-mat4-120,mat3-from-mat4-corner,mat3-from-mat4-function-param,mat3-from-mat4-values,mat4-from-mat2-padding,mat4-from-mat3-120,mat4-from-mat3-padding-values
+D11	glsl_probe	18	18	13	5	arr-int-120,arr-int-literal-dup-120,arr-int-literal-dup2-120,arr-int-literal-to-float-120,builtin-max-int-120,builtin-pow-int-120,ctl-elem-assign-int-120,fn-exact-float-120,fn-int-to-float-second-120,fn-overload-exact-wins-120,fn-two-arg-mixed-120,implicit-int-arg-120,implicit-int-to-float-120
+D12	glsl_probe	41	41	35	6	arr-bool-120,arr-comma-decl-120,arr-const-global-120,arr-conv-a-120,arr-conv-b-120,arr-conv-c-120,arr-conv-d-120,arr-conv-e-120,arr-conv-f-120,arr-conv-g-120,arr-conv-h-120,arr-conv-i-120,arr-dyn-index-120,arr-f01-120,arr-f10-120,arr-f10-var-120,arr-f10b-120,arr-global-120,arr-i01-both-120,arr-i10-b
+D13	glsl_probe	6	6	6	0	centroid-varying-120,invariant-120,invariant-centroid-varying-120,invariant-gl_Position-vs-120,invariant-list-vs-110,invariant-varying-110
+D14	glsl_probe	11	11	10	1	ns-compmult-120,op3-inline-110,op3-user-110,op3-vec-110,outerProduct-120,outerProduct-vec3-120,outerProduct-vec4-120,transpose-120,transpose-mat3-120,transpose-mat4-120
+D15	glsl_probe	91	91	91	0	ctl-global-arr-direct-110,ctl-global-arr-fn-110,ctl-local-arr-fn-110,hc-chain4,hc-ctor,hc-index,hc-matvec,hc-once,hc-out,hc-transpose,hc-twice,mat3x4-type-120,nd-compound-add,nd-compound-mul,nd-write,nd-write-4x3,nd-write-loop,nd-write-other-column-kept,nd-write-value,ndx-add-float,ndx-binary,ndx-co
+D18	glsl_probe	22	22	10	12	q23-k-generic-param,q23-k3-float-param,q23-k4-int-mul,q23-l-array-local-fn,q23-m-arr-fnparam-float,q23-n-two-calls,q23-p1-optoff,q23-p2-opton,q23-p3-sum,q23-p4-twice-sep-vec
+D19	glsl_probe	9	9	9	0	q23-k3-float-param,q23-k4-int-mul,q23-p1-optoff,q23-p2-opton,q23-p3-sum,q23-p4-twice-sep-vec,trv-B-locals,trv-C-swz,trx-c2
+D26	glsl_probe	5	5	5	0	q318-e11-cy,q318-f10-zyx,q318-f2-aax,q318-f6-zxy,q318-r38-pow2
+D03	mrt_probe	19	19	3	16	fixed-function-4buf target 2,fixed-function-4buf target 3,glsl-FragColor-3buf-untouched target 3
+D05	srgb_probe	29	29	24	5	COMPRESSED_SRGB-nearest v=128,COMPRESSED_SRGB-nearest v=200,COMPRESSED_SRGB-nearest v=64,COMPRESSED_SRGB_ALPHA-nearest v=128,COMPRESSED_SRGB_ALPHA-nearest v=200,COMPRESSED_SRGB_ALPHA-nearest v=64,SLUMINANCE8-nearest v=128,SLUMINANCE8-nearest v=200,SLUMINANCE8-nearest v=64,SLUMINANCE8_ALPHA8-nearest 
+D06	pointcoord_probe	7	6	1	1	build
+D15	nsu_probe	29	22	9	0	mat2x3,mat2x3-array,mat2x3-attrib-auto,mat2x3-attrib-bound,mat2x4,mat3x2,mat3x4,mat4x2,mat4x3

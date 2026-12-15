@@ -1,0 +1,256 @@
+tag	A	B	discriminating	A_text	B_text
+110-baseline	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+arr-110-must-fail	PASS	PASS		compile failed	compile failed
+arr-bool-120	PASS	FAIL	YES	pixel 255,0,128 expect 255,0,128 OK  (glGetError 0x0000)	compile failed
+arr-comma-decl-120	PASS	FAIL	YES	pixel 128,64,191 expect 128,64,191 OK  (glGetError 0x0000)	compile failed
+arr-const-global-120	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	compile failed
+arr-conv-a-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-b-120	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-c-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-d-120	PASS	FAIL	YES	pixel 255,255,128 expect 255,255,128 OK  (glGetError 0x0000)	compile failed
+arr-conv-e-120	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-f-120	PASS	FAIL	YES	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-g-120	PASS	FAIL	YES	pixel 255,0,255 expect 255,0,255 OK  (glGetError 0x0000)	compile failed
+arr-conv-h-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-conv-i-120	PASS	FAIL	YES	pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)	compile failed
+arr-count-mismatch-must-fail	PASS	PASS		compile failed	compile failed
+arr-dyn-index-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-f01-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-f10-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-f10-var-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-f10-vec-110	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+arr-f10b-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-global-120	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	compile failed
+arr-i01-both-120	PASS	FAIL	YES	pixel 0,255,128 expect 0,255,128 OK  (glGetError 0x0000)	compile failed
+arr-i10-both-120	PASS	FAIL	YES	pixel 255,0,128 expect 255,0,128 OK  (glGetError 0x0000)	compile failed
+arr-i10-g-120	PASS	FAIL	YES	pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)	compile failed
+arr-i10-r-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-i21-120	PASS	FAIL	YES	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	compile failed
+arr-int-120	PASS	FAIL	YES	pixel 64,128,255 expect 64,128,255 OK  (glGetError 0x0000)	compile failed
+arr-int-literal-dup-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-int-literal-dup2-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-int-literal-to-float-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-loop-sum-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+arr-mat2-120	PASS	FAIL	YES	pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)	compile failed
+arr-nonconst-elements-120	PASS	FAIL	YES	pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)	compile failed
+arr-not-ctor-must-fail	PASS	PASS		compile failed	compile failed
+arr-size-mismatch-must-fail	PASS	PASS		compile failed	compile failed
+arr-type-mismatch-must-fail	PASS	PASS		compile failed	compile failed
+arr-unsized-120	PASS	FAIL	YES	pixel 255,128,128 expect 255,128,128 OK  (glGetError 0x0000)	compile failed
+arr-vec3-120	PASS	FAIL	YES	pixel 255,64,128 expect 255,64,128 OK  (glGetError 0x0000)	compile failed
+array-ctor-120	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	compile failed
+array-length-120	PASS	FAIL	YES	pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)	compile failed
+builtin-max-int-110-must-fail	PASS	PASS		compile failed	compile failed
+builtin-max-int-120	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+builtin-pow-int-120	PASS	FAIL	YES	pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)	compile failed
+centroid-varying-120	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+const-array-init-120	PASS	FAIL	YES	pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)	compile failed
+ctl-after-dyn-110	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 0,0,0 expect 255,0,0 WRONG  (glGetError 0x0000)
+ctl-after-dyn2-110	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+ctl-dyn-110	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+ctl-elem-assign-int-110-must-fail	PASS	PASS		compile failed	compile failed
+ctl-elem-assign-int-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+ctl-global-arr-direct-110	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 0,0,0 expect 64,128,191 WRONG  (glGetError 0x0000)
+ctl-global-arr-fn-110	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+ctl-local-arr-fn-110	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+elif-chain	PASS	PASS		pixel 128,64,191 expect 128,64,191 OK  (glGetError 0x0000)	pixel 128,64,191 expect 128,64,191 OK  (glGetError 0x0000)
+else-after-else-stock-accepts	PASS	PASS		pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)	pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)
+endif-without-if-must-fail	PASS	PASS		compile failed	compile failed
+fn-exact-float-110	PASS	PASS		pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+fn-exact-float-120	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+fn-int-arg-110-must-fail	PASS	PASS		compile failed	compile failed
+fn-int-to-float-second-120	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+fn-overload-exact-wins-120	PASS	FAIL	YES	pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)	compile failed
+fn-two-arg-mixed-120	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+hc-chain4	PASS	FAIL	YES	pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)	compile failed
+hc-ctor	PASS	FAIL	YES	pixel 255,128,128 expect 255,128,128 OK  (glGetError 0x0000)	compile failed
+hc-index	PASS	FAIL	YES	pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)	compile failed
+hc-matvec	PASS	FAIL	YES	pixel 191,64,0 expect 191,64,0 OK  (glGetError 0x0000)	compile failed
+hc-once	PASS	FAIL	YES	pixel 255,64,0 expect 255,64,0 OK  (glGetError 0x0000)	compile failed
+hc-out	PASS	FAIL	YES	pixel 255,128,128 expect 255,128,128 OK  (glGetError 0x0000)	compile failed
+hc-transpose	PASS	FAIL	YES	pixel 255,64,128 expect 255,64,128 OK  (glGetError 0x0000)	compile failed
+hc-twice	PASS	FAIL	YES	pixel 191,128,0 expect 191,128,0 OK  (glGetError 0x0000)	compile failed
+implicit-int-110-must-fail	PASS	PASS		compile failed	compile failed
+implicit-int-arg-120	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+implicit-int-to-float-120	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+invariant-120	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+invariant-centroid-varying-120	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+invariant-gl_Position-vs-120	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	compile failed
+invariant-list-vs-110	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+invariant-varying-110	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+length-nonarray-must-fail	PASS	PASS		compile failed	compile failed
+lowp-ignored-no	PASS	PASS		pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)	pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)
+mat2-from-mat3-values	PASS	FAIL	YES	pixel 102,51,128 expect 102,51,128 OK  (glGetError 0x0000)	compile failed
+mat2-from-mat4-values	PASS	FAIL	YES	pixel 128,51,153 expect 128,51,153 OK  (glGetError 0x0000)	compile failed
+mat3-from-const-mat4	PASS	FAIL	YES	pixel 128,0,128 expect 128,0,128 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat2-padding	PASS	FAIL	YES	pixel 77,255,0 expect 77,255,0 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat3-same-120	PASS	FAIL	YES	pixel 102,204,230 expect 102,204,230 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat4-110-must-fail	PASS	PASS		compile failed	compile failed
+mat3-from-mat4-120	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat4-corner	PASS	FAIL	YES	pixel 89,26,179 expect 89,26,179 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat4-function-param	PASS	FAIL	YES	pixel 128,51,64 expect 128,51,64 OK  (glGetError 0x0000)	compile failed
+mat3-from-mat4-values	PASS	FAIL	YES	pixel 128,51,64 expect 128,51,64 OK  (glGetError 0x0000)	compile failed
+mat3-two-args-must-fail-120	PASS	PASS		compile failed	compile failed
+mat3x4-type-120	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+mat4-from-mat2-padding	PASS	FAIL	YES	pixel 51,77,128 expect 51,77,128 OK  (glGetError 0x0000)	compile failed
+mat4-from-mat3-120	PASS	FAIL	YES	pixel 128,255,64 expect 128,255,64 OK  (glGetError 0x0000)	compile failed
+mat4-from-mat3-padding-values	PASS	FAIL	YES	pixel 204,255,0 expect 204,255,0 OK  (glGetError 0x0000)	compile failed
+nd-compound-add	PASS	FAIL	YES	pixel 191,128,128 expect 191,128,128 OK  (glGetError 0x0000)	compile failed
+nd-compound-mul	PASS	FAIL	YES	pixel 128,64,255 expect 128,64,255 OK  (glGetError 0x0000)	compile failed
+nd-write	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nd-write-4x3	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nd-write-loop	PASS	FAIL	YES	pixel 128,255,0 expect 128,255,0 OK  (glGetError 0x0000)	compile failed
+nd-write-other-column-kept	PASS	FAIL	YES	pixel 64,255,128 expect 64,255,128 OK  (glGetError 0x0000)	compile failed
+nd-write-value	PASS	FAIL	YES	pixel 128,64,255 expect 128,64,255 OK  (glGetError 0x0000)	compile failed
+ndx-add-float	PASS	FAIL	YES	pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)	compile failed
+ndx-binary	PASS	FAIL	YES	pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)	compile failed
+ndx-conv	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+ndx-loop-const	PASS	FAIL	YES	pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)	compile failed
+ndy-a	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+ndy-b	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+ndy-c	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+nested-if-expr	PASS	PASS		pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+nested-ifdef-A	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+nested-ifdef-B	PASS	PASS		pixel 0,255,255 expect 0,255,255 OK  (glGetError 0x0000)	pixel 0,255,255 expect 0,255,255 OK  (glGetError 0x0000)
+nested-ifdef-C	PASS	FAIL	YES	pixel 255,0,255 expect 255,0,255 OK  (glGetError 0x0000)	compile failed
+no-version	PASS	PASS		pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+ns-compmult-120	PASS	FAIL	YES	pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)	compile failed
+ns-ctor-columns-120	PASS	FAIL	YES	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	compile failed
+ns-decl-global-120	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+ns-eq-120	PASS	FAIL	YES	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	compile failed
+ns-outer-120	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+ns-same-as-square-120	PASS	FAIL	YES	pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)	compile failed
+ns-transpose-120	PASS	FAIL	YES	pixel 255,0,255 expect 255,0,255 OK  (glGetError 0x0000)	compile failed
+ns2-add	PASS	FAIL	YES	pixel 128,128,255 expect 128,128,255 OK  (glGetError 0x0000)	compile failed
+ns2-compound	PASS	FAIL	YES	pixel 191,64,128 expect 191,64,128 OK  (glGetError 0x0000)	compile failed
+ns2-ctor-diag	PASS	FAIL	YES	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	compile failed
+ns2-ctor-from-mat	PASS	FAIL	YES	pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)	compile failed
+ns2-ctor-ints	PASS	FAIL	YES	pixel 255,255,255 expect 255,255,255 OK  (glGetError 0x0000)	compile failed
+ns2-ctor-mixed	PASS	FAIL	YES	pixel 128,64,255 expect 128,64,255 OK  (glGetError 0x0000)	compile failed
+ns2-ctor-scalars	PASS	FAIL	YES	pixel 255,128,255 expect 255,128,255 OK  (glGetError 0x0000)	compile failed
+ns2-div-scalar	PASS	FAIL	YES	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	compile failed
+ns2-index-const	PASS	FAIL	YES	pixel 255,128,255 expect 255,128,255 OK  (glGetError 0x0000)	compile failed
+ns2-index-dyn	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+ns2-index-elem	PASS	FAIL	YES	pixel 64,255,128 expect 64,255,128 OK  (glGetError 0x0000)	compile failed
+ns2-mat-mat	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+ns2-mat-mat-ns	PASS	FAIL	YES	pixel 255,64,32 expect 255,64,32 OK  (glGetError 0x0000)	compile failed
+ns2-mul-scalar	PASS	FAIL	YES	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	compile failed
+ns2-mul-vec	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+ns2-param-return	PASS	FAIL	YES	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	compile failed
+ns2-scalar-mul	PASS	FAIL	YES	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	compile failed
+ns2-sub	PASS	FAIL	YES	pixel 128,128,128 expect 128,128,128 OK  (glGetError 0x0000)	compile failed
+ns2-vec-mul	PASS	FAIL	YES	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	compile failed
+ns2-vec-mul-b	PASS	FAIL	YES	pixel 191,255,0 expect 191,255,0 OK  (glGetError 0x0000)	compile failed
+ns3-dyn-simple	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+ns3-sel-field	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+ns3-sel-vec	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	compile failed
+ns4-call-operand	PASS	FAIL	YES	pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-ctor-vars	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-neg-ctor-m	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-neg-ctor-plain	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-nested-call	PASS	FAIL	YES	pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-outer-times	PASS	FAIL	YES	pixel 255,191,0 expect 255,191,0 OK  (glGetError 0x0000)	compile failed
+ns4-transpose-operand	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-unary-const	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-unary-neg-const	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-unary-var	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4-unary-vec-operand	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4x-mat3-neg-const	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4x-plain-mul-neg-const	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4x-plain-neg-const	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+ns4x-stock-index-const	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+ns4x-stock-index-neg-const	PASS	FAIL	YES	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	compile failed
+nv-attribute-compile	PASS	FAIL	YES	pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)	compile failed
+nv-varying-4x3	PASS	FAIL	YES	pixel 64,128,64 expect 64,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-array	PASS	FAIL	YES	pixel 255,128,255 expect 255,128,255 OK  (glGetError 0x0000)	compile failed
+nv-varying-array-matmul	PASS	FAIL	YES	pixel 255,191,64 expect 255,191,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-assign	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-centroid	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-index-assign	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-invariant	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-invariant-centroid	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-line-numbers	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-matmul	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nv-varying-two-decl	PASS	FAIL	YES	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	compile failed
+nw-call-index	PASS	FAIL	YES	pixel 128,64,64 expect 128,64,64 OK  (glGetError 0x0000)	compile failed
+nw-call-index-comp	PASS	FAIL	YES	pixel 255,64,64 expect 255,64,64 OK  (glGetError 0x0000)	compile failed
+nw-component	PASS	FAIL	YES	pixel 128,64,64 expect 128,64,64 OK  (glGetError 0x0000)	compile failed
+nw-compound	PASS	FAIL	YES	pixel 191,64,64 expect 191,64,64 OK  (glGetError 0x0000)	compile failed
+nw-index2	PASS	FAIL	YES	pixel 191,64,64 expect 191,64,64 OK  (glGetError 0x0000)	compile failed
+nw-swizzle	PASS	FAIL	YES	pixel 255,64,128 expect 255,64,128 OK  (glGetError 0x0000)	compile failed
+nw-value	PASS	FAIL	YES	pixel 128,128,64 expect 128,128,64 OK  (glGetError 0x0000)	compile failed
+op3-inline-110	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+op3-user-110	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+op3-vec-110	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+outerProduct-120	PASS	FAIL	YES	pixel 32,64,128 expect 32,64,128 OK  (glGetError 0x0000)	compile failed
+outerProduct-vec3-120	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	compile failed
+outerProduct-vec4-120	PASS	FAIL	YES	pixel 128,8,64 expect 128,8,64 OK  (glGetError 0x0000)	compile failed
+pointcoord-120	PASS	FAIL	YES	pixel 129,126,0 expect 128,128,0 OK  (glGetError 0x0000)	compile failed
+q1-float-s	PASS	PASS		pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)	pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+q2-idx0-only	PASS	PASS		pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)	pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+q23-a-f0	PASS	PASS		pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)	pixel 64,0,0 expect 64,0,0 OK  (glGetError 0x0000)
+q23-b-f1	PASS	PASS		pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+q23-c-f2	PASS	PASS		pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)	pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)
+q23-d-seq	PASS	PASS		pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+q23-e-var	PASS	PASS		pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+q23-f-f1-then-f0	PASS	PASS		pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)	pixel 128,64,0 expect 128,64,0 OK  (glGetError 0x0000)
+q23-g-colorindex	PASS	PASS		pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)	pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)
+q23-h-oneexpr-vars	PASS	PASS		pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+q23-i-sum-vars	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+q23-j-two	PASS	PASS		pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)	pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)
+q23-k-generic-param	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 0,0,0 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-k1-single	PASS	PASS		pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)	pixel 128,0,0 expect 128,0,0 OK  (glGetError 0x0000)
+q23-k2-seq	PASS	PASS		pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)
+q23-k3-float-param	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-k4-int-mul	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-l-array-local-fn	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-m-arr-fnparam-float	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-n-two-calls	PASS	FAIL	YES	pixel 64,191,0 expect 64,191,0 OK  (glGetError 0x0000)	pixel 191,191,0 expect 64,191,0 WRONG  (glGetError 0x0000)
+q23-p1-optoff	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-p2-opton	PASS	FAIL	YES	pixel 64,128,191 expect 64,128,191 OK  (glGetError 0x0000)	pixel 191,191,191 expect 64,128,191 WRONG  (glGetError 0x0000)
+q23-p3-sum	PASS	FAIL	YES	pixel 191,0,0 expect 191,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 191,0,0 WRONG  (glGetError 0x0000)
+q23-p4-twice-sep-vec	PASS	FAIL	YES	pixel 64,128,0 expect 64,128,0 OK  (glGetError 0x0000)	pixel 128,128,0 expect 64,128,0 WRONG  (glGetError 0x0000)
+q3-idx1-only	PASS	PASS		pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)
+q318-e11-cy	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+q318-f10-zyx	PASS	FAIL	YES	pixel 32,128,128 expect 32,128,128 OK  (glGetError 0x0000)	pixel 0,128,128 expect 32,128,128 WRONG  (glGetError 0x0000)
+q318-f2-aax	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+q318-f6-zxy	PASS	FAIL	YES	pixel 32,128,128 expect 32,128,128 OK  (glGetError 0x0000)	pixel 0,128,128 expect 32,128,128 WRONG  (glGetError 0x0000)
+q318-r38-pow2	PASS	FAIL	YES	pixel 64,16,255 expect 64,16,255 OK  (glGetError 0x0000)	pixel 0,0,143 expect 64,16,255 WRONG  (glGetError 0x0000)
+q320-r7	PASS	PASS		pixel 0,38,77 expect 0,38,77 OK  (glGetError 0x0000)	pixel 0,38,77 expect 0,38,77 OK  (glGetError 0x0000)
+q4-two-vecs	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+q5-two-idx	PASS	PASS		pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)	pixel 128,64,128 expect 128,64,128 OK  (glGetError 0x0000)
+q6-dyn-c	PASS	PASS		pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)
+q7-dyn-all	PASS	PASS		pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)
+q8-xy	PASS	FAIL	YES	pixel 128,128,32 expect 128,128,32 OK  (glGetError 0x0000)	pixel 64,64,32 expect 128,128,32 WRONG  (glGetError 0x0000)
+q9-two-only	PASS	PASS		pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)	pixel 128,128,0 expect 128,128,0 OK  (glGetError 0x0000)
+sampler-textureprojlod-120	PASS	FAIL	YES	pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)	compile failed
+skip-nested-else-after	PASS	FAIL	YES	pixel 255,128,0 expect 255,128,0 OK  (glGetError 0x0000)	compile failed
+skip-nested-endif	PASS	FAIL	YES	pixel 0,128,255 expect 0,128,255 OK  (glGetError 0x0000)	compile failed
+skip-then-reuse-depth	PASS	PASS		pixel 128,255,128 expect 128,255,128 OK  (glGetError 0x0000)	pixel 128,255,128 expect 128,255,128 OK  (glGetError 0x0000)
+skip-three-deep	PASS	FAIL	YES	pixel 64,64,128 expect 64,64,128 OK  (glGetError 0x0000)	compile failed
+st-array	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+st-assign	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+st-ctor-field	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+st-eq	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+st-param-return	PASS	PASS		pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 255,255,0 OK  (glGetError 0x0000)
+st-select	PASS	PASS		pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+transpose-110-must-fail	PASS	PASS		compile failed	compile failed
+transpose-120	PASS	FAIL	YES	pixel 191,128,0 expect 191,128,0 OK  (glGetError 0x0000)	compile failed
+transpose-mat3-120	PASS	FAIL	YES	pixel 128,96,255 expect 128,96,255 OK  (glGetError 0x0000)	compile failed
+transpose-mat4-120	PASS	FAIL	YES	pixel 128,64,255 expect 128,64,255 OK  (glGetError 0x0000)	compile failed
+trv-A-members	PASS	PASS		pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+trv-B-locals	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 0,255,0 WRONG  (glGetError 0x0000)
+trv-C-swz	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 0,255,0 WRONG  (glGetError 0x0000)
+trv-D-inline	PASS	PASS		pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+trv-E-vec-only	PASS	PASS		pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)
+trx-c0	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)
+trx-c1	PASS	PASS		pixel 64,128,0 expect 64,128,0 OK  (glGetError 0x0000)	pixel 64,128,0 expect 64,128,0 OK  (glGetError 0x0000)
+trx-c2	PASS	FAIL	YES	pixel 0,255,0 expect 0,255,0 OK  (glGetError 0x0000)	pixel 255,255,0 expect 0,255,0 WRONG  (glGetError 0x0000)
+uniform-init-110	PASS	PASS		pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)	pixel 0,0,0 expect 0,0,0 OK  (glGetError 0x0000)
+v3-mul	PASS	PASS		pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)	pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+v3-rx	PASS	PASS		pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)	pixel 128,64,32 expect 128,64,32 OK  (glGetError 0x0000)
+v3-xyz-id	PASS	PASS		pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)	pixel 255,128,64 expect 255,128,64 OK  (glGetError 0x0000)
+version-100-must-fail	PASS	PASS		compile failed	compile failed
+version-120	PASS	FAIL	YES	pixel 0,0,255 expect 0,0,255 OK  (glGetError 0x0000)	compile failed
+version-130-must-fail	PASS	PASS		compile failed	compile failed
+warmup-after-dyn-index	PASS	PASS		pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)	pixel 255,0,0 expect 255,0,0 OK  (glGetError 0x0000)

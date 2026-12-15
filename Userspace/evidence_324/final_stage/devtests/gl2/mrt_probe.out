@@ -1,0 +1,23 @@
+ARB_draw_buffers advertised: yes
+FBO status 0x8cd5
+  RESULT fixed-function-2buf target 0: 255,0,0 expect 255,0,0 OK
+  RESULT fixed-function-2buf target 1: 255,0,0 expect 255,0,0 OK
+  RESULT fixed-function-4buf target 0: 0,255,0 expect 0,255,0 OK
+  RESULT fixed-function-4buf target 1: 0,255,0 expect 0,255,0 OK
+  RESULT fixed-function-4buf target 2: 0,255,0 expect 0,255,0 OK
+  RESULT fixed-function-4buf target 3: 0,255,0 expect 0,255,0 OK
+  RESULT glsl-FragColor-3buf target 0: 0,0,255 expect 0,0,255 OK
+  RESULT glsl-FragColor-3buf target 1: 0,0,255 expect 0,0,255 OK
+  RESULT glsl-FragColor-3buf target 2: 0,0,255 expect 0,0,255 OK
+  RESULT glsl-FragColor-3buf-untouched target 3: 0,255,0 expect 0,255,0 OK
+  RESULT clear-2buf target 0: 255,255,0 expect 255,255,0 OK
+  RESULT clear-2buf target 1: 255,255,0 expect 255,255,0 OK
+  RESULT clear-2buf-untouched target 2: 0,0,255 expect 0,0,255 OK
+  RESULT blend-2buf target 0: 127,0,128 expect 128,0,128 OK
+  RESULT blend-2buf target 1: 0,127,128 expect 0,128,128 OK
+  RESULT colormask-2buf target 0: 255,0,0 expect 255,0,0 OK
+  RESULT colormask-2buf target 1: 255,0,0 expect 255,0,0 OK
+  RESULT sparse-list-fixed target 0: 255,128,0 expect 255,128,0 OK
+  RESULT sparse-list-fixed-skipped target 1: 0,0,0 expect 0,0,0 OK
+RESULT: PASS (0 wrong of 19 checks)
+rc=0

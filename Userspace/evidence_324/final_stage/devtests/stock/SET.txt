@@ -1,0 +1,8 @@
+Tue Dec 15 13:54:13 PST 2026
+5d63b5e3d86e770daa6aee657bc784c2 /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+85ade3fd0bfa09e24e26bb12482dcf25 /System/Library/Extensions/ATIRadeonX1000GA.plugin/Contents/MacOS/ATIRadeonX1000GA
+26e2e0281b7b9f77bf9d52911ec335b9 /System/Library/Extensions/ATIRadeonX1000VADriver.bundle/Contents/MacOS/ATIRadeonX1000VADriver
+7f9f4e4e29e7ec66dac4748872863b4b /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+ac62ab01d8fe244b25d3e35e9908f3c9 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+02f4a2854a95be1f2853baeb99ae22b3 /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+9c7a9fff5ee767ed5280e58d55df92cd /System/Library/Extensions/ATIRadeonX1000.kext/Contents/MacOS/ATIRadeonX1000

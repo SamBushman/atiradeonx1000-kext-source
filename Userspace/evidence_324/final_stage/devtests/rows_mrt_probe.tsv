@@ -1,0 +1,20 @@
+tag	A	B	discriminating	A_text	B_text
+blend-2buf target 0	PASS	PASS		127,0,128 expect 128,0,128 OK	127,0,128 expect 128,0,128 OK
+blend-2buf target 1	PASS	PASS		0,127,128 expect 0,128,128 OK	0,127,128 expect 0,128,128 OK
+clear-2buf target 0	PASS	PASS		255,255,0 expect 255,255,0 OK	255,255,0 expect 255,255,0 OK
+clear-2buf target 1	PASS	PASS		255,255,0 expect 255,255,0 OK	255,255,0 expect 255,255,0 OK
+clear-2buf-untouched target 2	PASS	PASS		0,0,255 expect 0,0,255 OK	0,0,255 expect 0,0,255 OK
+colormask-2buf target 0	PASS	PASS		255,0,0 expect 255,0,0 OK	255,0,0 expect 255,0,0 OK
+colormask-2buf target 1	PASS	PASS		255,0,0 expect 255,0,0 OK	255,0,0 expect 255,0,0 OK
+fixed-function-2buf target 0	PASS	PASS		255,0,0 expect 255,0,0 OK	255,0,0 expect 255,0,0 OK
+fixed-function-2buf target 1	PASS	PASS		255,0,0 expect 255,0,0 OK	255,0,0 expect 255,0,0 OK
+fixed-function-4buf target 0	PASS	PASS		0,255,0 expect 0,255,0 OK	0,255,0 expect 0,255,0 OK
+fixed-function-4buf target 1	PASS	PASS		0,255,0 expect 0,255,0 OK	0,255,0 expect 0,255,0 OK
+fixed-function-4buf target 2	PASS	FAIL	YES	0,255,0 expect 0,255,0 OK	0,0,0 expect 0,255,0 WRONG
+fixed-function-4buf target 3	PASS	FAIL	YES	0,255,0 expect 0,255,0 OK	96,80,128 expect 0,255,0 WRONG
+glsl-FragColor-3buf target 0	PASS	PASS		0,0,255 expect 0,0,255 OK	0,0,255 expect 0,0,255 OK
+glsl-FragColor-3buf target 1	PASS	PASS		0,0,255 expect 0,0,255 OK	0,0,255 expect 0,0,255 OK
+glsl-FragColor-3buf target 2	PASS	PASS		0,0,255 expect 0,0,255 OK	0,0,255 expect 0,0,255 OK
+glsl-FragColor-3buf-untouched target 3	PASS	FAIL	YES	0,255,0 expect 0,255,0 OK	96,80,128 expect 0,255,0 WRONG
+sparse-list-fixed target 0	PASS	PASS		255,128,0 expect 255,128,0 OK	255,128,0 expect 255,128,0 OK
+sparse-list-fixed-skipped target 1	PASS	PASS		0,0,0 expect 0,0,0 OK	0,0,0 expect 0,0,0 OK

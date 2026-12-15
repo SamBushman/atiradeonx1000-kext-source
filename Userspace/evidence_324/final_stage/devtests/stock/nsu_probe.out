@@ -1,0 +1,70 @@
+GL_VERSION 1.5 ATI-1.4.19 | RENDERER ATI Radeon X1900 OpenGL Engine
+[plain-uniform-control]
+  active uniforms: 4
+    #0 'v' size 1 type 0x8b51 location 0
+    #1 'f[0]' size 2 type 0x1406 location 1
+    #2 'q' size 1 type 0x8b5b location 3
+    #3 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[struct-uniform-control-2]
+  active uniforms: 2
+    #0 'v' size 1 type 0x8b51 location 0
+    #1 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[struct-array-control]
+  active uniforms: 1
+    #0 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+[mat2x3-array]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat2x3' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat2x3-array: build failed
+[struct-uniform-control]
+  active uniforms: 1
+    #0 'gl_ModelViewProjectionMatrix' size 1 type 0x8b5c location -1
+  m = -1, m._bk3c0 = -1, m._bk3c1 = -1
+  RESULT mat2x3-attrib-bound: VS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat2x3' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat2x3-attrib-auto: VS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat2x3' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+[mat2x3]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat2x3' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat2x3: build failed
+[mat3x2]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat3x2' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat3x2: build failed
+[mat2x4]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat2x4' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat2x4: build failed
+[mat4x2]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat4x2' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat4x2: build failed
+[mat3x4]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat3x4' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat3x4: build failed
+[mat4x3]
+  FS compile FAILED: ERROR: 0:1: '' :  Version number not supported by GL2
+ERROR: 0:2: 'mat4x3' : syntax error parse error
+ERROR: Parser found no code to compile in source strings.
+
+  RESULT mat4x3: build failed
+DONE
+rc=0
