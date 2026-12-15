@@ -223,14 +223,14 @@ def main():
                         nunk += 1
 
     # ---- deviations register (filled by fork G): Userspace/DEVIATIONS.tsv  function<TAB>corpus<TAB>test<TAB>status
-    dev = os.path.join(U, 'DEVIATIONS.tsv')
+    dev = os.path.join(PI, 'deviations_credited.tsv')      # rows credited by fork H after checking the register on origin/g324-fix-lAddToTree (full register snapshot: deviations_register_g324_snapshot.tsv)
     ndev = 0
     if os.path.exists(dev):
         for p in read_tsv(dev):
             if len(p) >= 3 and p[2].strip() and p[2].strip().upper() != 'MISSING':
                 f = fn.get((p[1], p[0]))
                 if f is not None:
-                    f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/DEVIATIONS.tsv'); f['ctl'].append(p[2]); ndev += 1
+                    f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/proof_inputs/deviations_credited.tsv'); f['ctl'].append(p[2]); ndev += 1
 
     # ---- why-not-in-ledger reasons (proof_reasons.py output) -> notes and UNCOVERED for stock-only toolchain code
     TOOLCH = re.compile(r'(cxa_atexit|check_cxa|find_atexit|get_globals|_island|pic_jump|dyld_stub_binding|dyld_func_lookup|keymgr|^_?(save|rest)[fg]\d+|add_routine|our_atexit|__stub_getrealaddr|_strcmp_stub)')
