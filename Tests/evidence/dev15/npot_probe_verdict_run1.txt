@@ -1,0 +1,4 @@
+cases 33, failures 0, level lines skipped (expected outside 0..255 or draw 1 texel wide/high: probe limits) 11
+RESULT: PASS
+cases 33, failures 19, level lines skipped (expected outside 0..255 or draw 1 texel wide/high: probe limits) 11
+RESULT: FAIL
