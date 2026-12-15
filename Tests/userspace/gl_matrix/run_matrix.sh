@@ -10,6 +10,9 @@ OUT=${1:?usage: run_matrix.sh [-b] [-n PATTERN] OUTDIR}
 HERE=`cd \`dirname $0\` && pwd`; CC=${GM_CC:-gcc}; TO=${GM_TIMEOUT:-30}; JOBS=${GM_JOBS:-2}
 mkdir -p $OUT/bin $OUT/log; : > $OUT/build.err
 list=`ls $HERE/gm_*.c | sed 's|.*/||; s|\.c$||'`
+# one source of truth: the program list is programs.tsv (header + one line per program); tool_*.c (decode tools) are not matrix programs
+exp=`awk 'NR>1' $HERE/programs.tsv | wc -l | tr -d ' '`; got=`echo "$list" | wc -l | tr -d ' '`
+[ "$exp" = "$got" ] || { echo "run_matrix: $got gm_*.c but programs.tsv lists $exp - regenerate (gen_matrix.py) or fix the tree" >&2; exit 2; }
 [ -n "$PAT" ] && list=`echo "$list" | grep -F "$PAT"`
 # build, at most JOBS compiles at a time
 n=0
