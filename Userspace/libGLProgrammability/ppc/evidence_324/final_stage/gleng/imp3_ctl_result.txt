@@ -1,0 +1,4 @@
+ctl rows: 16
+00:50:07 ctl rc=0 DIFF=0
+00:50:07 start real16
+00:52:30 real16 rc=0 DIFF=16
