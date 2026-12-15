@@ -1,0 +1,13 @@
+#branch	sha	function	how_determined
+g349-uniformmatrix-size-overflow	6553074a	_glUniformMatrix4fvARB_Comp	image diff head 39c99603 vs 6c78c0d6 728d9ee4 (final_set/g349_imgdiff.tsv): the only function whose length/words change; all other 3,554 text functions equal modulo a uniform -80 byte layout shift
+g324-gleng-convert-4args	8998cb83	_gleTextureImagePut_Slow	source diff vs f7ee837f (enclosing function of each hunk; no image built yet)
+g324-gleng-convert-4args	8998cb83	_glGetTexImage_Exec	source diff
+g324-gleng-convert-4args	8998cb83	_glGetColorTable_Exec	source diff
+g324-gleng-convert-4args	8998cb83	_glDrawPixels_Comp	source diff
+g324-gleng-convert-4args	8998cb83	_glGetCompressedTexImage_Exec	source diff
+g324-gleng-convert-4args	8998cb83	_CopySourceSubImageToTexture	source diff
+g324-gleng-convert-4args	8998cb83	_gleImagingUnpackData	source diff
+g324-gleng-convert-4args	8998cb83	_gleImagingPackData	source diff
+g324-gleng-convert-4args	8998cb83	_gleGenerateMipmapData	source diff
+g324-gleng-fpr-ladders-r3	aeaff83f	fprStoreLadder_from_f28	source diff vs 8998cb83 (branch stacked on convert-4args)
+g324-gleng-fpr-ladders-r3	aeaff83f	fprRestoreMillicodeFromF28	source diff

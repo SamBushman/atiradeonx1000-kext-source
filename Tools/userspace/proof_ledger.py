@@ -353,7 +353,7 @@ def main():
         o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\n')
         for f in fn.values():
             ev = ';'.join(dict.fromkeys(f['evid']))[:600]
-            o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:500],
+            o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:1400],
                                f['diffev'], f['static'], f['head'], f['smt'], f['trace']]) + '\n')
 
     # ---- scoreboard
@@ -433,6 +433,20 @@ def main():
         L.append('| %d | %s | %s | %s | %s | %s |' % (n, st, c, shp, sta, closes(st, shp, sta)))
     L.append('')
     L.append('Counts above are over the master lists (%d functions; %d duplicate-name rows ignored).' % (total, sum(f['dups'] for f in fn.values())))
+    # final image set: pending fix branches and the ledger rows each touches (fork H, Dec 15)
+    fsp = os.path.join(R, 'Userspace/proof_inputs/final_set/affected.tsv')
+    if os.path.exists(fsp):
+        stl = {(f['corpus'], f['name']): f['state'] for f in fn.values()}
+        L.append('\n## Final image set (pending fix branches)\n')
+        L.append('The ledger measures the HEAD set (GLEngine 39c99603, GLDriver bb5744bd, ...). Head is not final: the branches below change GLEngine code. '
+                 'Rows whose function words are byte-identical between head and the final image (modulo the uniform layout shift, see `proof_imgdiff.py`) keep their evidence; '
+                 'the rows listed here must be re-measured on the final set. `_glUniformMatrix4fvARB_Comp` is closed on image 6c78c0d6 only (see its note).\n')
+        L.append('| branch | sha | function | state on head | how determined |\n|---|---|---|---|---|')
+        for ln in open(fsp):
+            if ln.startswith('#') or not ln.strip(): continue
+            b, sh, fn, how = ln.rstrip('\n').split('\t')
+            L.append('| %s | %s | `%s` | %s | %s |' % (b, sh, fn, stl.get(('GLEngine', fn), '?'), how))
+        L.append('\nBehavioural callers (direct bl in the head image, `final_set/callers_of_changed.tsv`): closed rows whose callee changes are `_glDrawPixels_CompExec` and `_gleGetSeparableFilter` (VERIFIED-DIFFERENTIAL, both call changed functions of g324-gleng-convert-4args); they keep their own bytes but their runs exercised the head callee and are flagged for a rerun on the final set.\n')
     open(os.path.join(R, a.scoreboard), 'w').write('\n'.join(L) + '\n')
     sys.stderr.write('%d functions, %d closed (%.1f%%); tags from text: %d lines; deviations credited: %d\n' % (total, closed, 100.0 * closed / total, nunk, ndev))
 

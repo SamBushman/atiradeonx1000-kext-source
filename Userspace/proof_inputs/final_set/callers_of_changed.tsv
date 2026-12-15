@@ -1,0 +1,12 @@
+#branch	caller	caller_state	callee_changed
+g349	_glUniformMatrix4fvARB_CompExec	NOT-ESTABLISHED
+convert-4args	_glDrawPixels_CompExec	VERIFIED-DIFFERENTIAL
+convert-4args	_gleColorSubTable	NOT-ESTABLISHED
+convert-4args	_gleColorTable	NOT-ESTABLISHED
+convert-4args	_gleConvolutionFilter1D	NOT-ESTABLISHED
+convert-4args	_gleConvolutionFilter2D	NOT-ESTABLISHED
+convert-4args	_gleDrawPixelsFast	NOT-ESTABLISHED
+convert-4args	_gleGenMipmapsToLevel	NOT-ESTABLISHED
+convert-4args	_gleGetConvolutionFilter	NOT-ESTABLISHED
+convert-4args	_gleGetSeparableFilter	VERIFIED-DIFFERENTIAL
+convert-4args	_gleSeparableFilter2D	NOT-ESTABLISHED
