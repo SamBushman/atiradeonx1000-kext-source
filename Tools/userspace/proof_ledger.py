@@ -29,8 +29,15 @@ import argparse, collections, csv, os, re, subprocess, sys
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
 MINTRIALS = 50     # DEFINITIONS.md: VERIFIED-DIFFERENTIAL needs >= 50 informative trials per row (coordinator, Dec 15)
+SHORT = set()
+def _load_short(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'extent_reach.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) > 6 and not l.startswith('#') and q[6].startswith('REACHES-BEYOND'): SHORT.add((q[0], int(q[1], 16)))
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-LOW-TRIALS', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -49,6 +56,7 @@ def main():
     ap.add_argument('--scoreboard', default='Userspace/PROOF_SCOREBOARD.md')
     a = ap.parse_args()
     R = a.repo
+    _load_short(R)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -278,6 +286,9 @@ def main():
             f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))
             f['evid'].append('Userspace/proof_inputs/trace/trace_rows.tsv')
             st = 'TRACE-EQUIVALENT'
+        if st == 'VERIFIED-DIFFERENTIAL' and (f['corpus'], int(f['addr'], 16)) in SHORT:
+            f['notes'].append('ledger size %s < stock gap to next symbol: code reachable beyond the ledger extent (extent_reach.tsv); coverage/block map did not include it: COVERED-SHORT-EXTENT until rerun with the true extent' % f['size'])
+            st = 'COVERED-SHORT-EXTENT'
         f['state'] = st
 
     # ---- write ledger
@@ -298,7 +309,8 @@ def main():
     L.append('Repo HEAD %s; evidence refs: %s\n' % (sha, ', '.join('%s@%s' % (r, git(R, 'rev-parse', '--short', r).strip()) for r in refs) or 'working tree only'))
     L.append('## Headline\n')
     nlow = sum(1 for f in fn.values() if f['state'] == 'COVERED-LOW-TRIALS')
-    L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total))
+    nshort = sum(1 for f in fn.values() if f['state'] == 'COVERED-SHORT-EXTENT')
+    L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
     L.append('|---|---:|' + '---:|' * (len(STATES) + 1))

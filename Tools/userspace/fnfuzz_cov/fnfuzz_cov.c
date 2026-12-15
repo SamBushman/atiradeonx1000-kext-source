@@ -1004,12 +1004,13 @@ static void bc(const char *fmt, ...) {
         if (e && sscanf(e, "%63[^:]:%d", h, &pt) == 2) { bc_fd = socket(AF_INET, SOCK_DGRAM, 0); memset(&bc_dst, 0, sizeof bc_dst); bc_dst.sin_family = AF_INET; bc_dst.sin_port = htons((unsigned short)pt); bc_dst.sin_addr.s_addr = inet_addr(h); }
         if (getenv("FNFUZZ_BREADCRUMB_NOCHILD")) bc_child = 0;
     }
-    if (bc_fd < 0) return;
+    if (bc_fd < 0 && !getenv("FNFUZZ_BCFILE")) return;
     char b[300]; struct timeval tv; gettimeofday(&tv, NULL);
     int n = snprintf(b, sizeof b, "%lu %ld.%06d p%d ", ++bc_seq, (long)(tv.tv_sec % 100000), (int)tv.tv_usec, (int)getpid());
     va_list ap; va_start(ap, fmt); n += vsnprintf(b + n, sizeof b - n, fmt, ap); va_end(ap);
     if (n > (int)sizeof b - 1) n = (int)sizeof b - 1;
-    sendto(bc_fd, b, n, 0, (struct sockaddr *)&bc_dst, sizeof bc_dst);
+    { const char *bf = getenv("FNFUZZ_BCFILE"); if (bf) { int fd = open(bf, O_WRONLY | O_APPEND | O_CREAT, 0644); if (fd >= 0) { write(fd, b, n); write(fd, "\n", 1); close(fd); } } }   /* fork H: FNFUZZ_BCFILE=file also appends every breadcrumb to a file (no UDP listener needed) */
+    if (bc_fd >= 0) sendto(bc_fd, b, n, 0, (struct sockaddr *)&bc_dst, sizeof bc_dst);
 }
 static void trial_log(const cand_t *c, unsigned seed, int mode, int img) {
     { static int last_id = -12345; if (c->id != last_id) { last_id = c->id; bc("ROW id %d %s", c->id, c->name); } bc("T id %d seed %u mode %d img %c", c->id, seed, mode, img ? 'R' : 'S'); }
