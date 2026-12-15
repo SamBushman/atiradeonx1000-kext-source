@@ -157,6 +157,8 @@ def main():
                     inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1] and (rotd is None or (nm in rotd and nm not in sameD))
                     f['runs'].append((run_id, 'AGREE-CTL' if inctl else 'AGREE'))
                 f['evid'].append(ref)
+                if kind == 'hand' and 'hand-typed row' not in f['notes']:
+                    f['notes'].append('hand-typed row (signature iiiiiiii->i, not generator-made)')
                 if nm in covd:
                     q = covd[nm]
                     f['cov'] = (int(q[2]), int(q[3]), q[4], q[5])
