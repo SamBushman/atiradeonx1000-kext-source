@@ -1,0 +1,35 @@
+38	gld_fillCapsBlock	122 0 150 (0, ('0', '000083f0', 'eb74f9e8'), ('0', '00008837', 'f53484fa'))
+47	gld_validateFramebuffer	3 0 150 (68, ('11', '00000000', '3b234b40'), ('10', '00000000', '3b234b40'))
+76	gld_getTextureFormatInfo	2 0 150 (110, ('11', '00000000', 'fd1e6ecc'), ('0', 'e7896608', '28498acd'))
+77	gldTextureFormatLookup	5 0 150 (22, ('0', '1a6e0002', 'a4b9d75f'), ('0', '000023dc', '99ac4c2c'))
+79	gld_makeTextureResidentOrDelete	1 0 150 (76, ('0', '00000001', '782089ce'), ('0', '00000001', '201601df'))
+106	gldValidatePointSize	48 0 150 (7, ('11', '00000000', '3adb5453'), ('11', '00000000', '4a2f55b2'))
+110	gldInitStateDefaults	4 0 150 (17, ('10', '00000000', '4e62b7a4'), ('10', '00000000', '5c347cbb'))
+124	extvsCreateVectorSymbolChain	1 0 150 (12, ('31', '00000018', '8850f943'), ('31', '00000018', '25b1c420'))
+214	recordRetargetDestination	1 0 150 (107, ('11', '00000000', '52e9dda1'), ('11', '00000000', '69051fab'))
+216	recordRetireBindings	0 0 150 None
+221	recordRemapComponents	11 0 150 (20, ('10', '00000000', 'ffbcebfd'), ('11', '00000000', 'ffbcebfd'))
+232	arbfpUnbindWorkArea	1 0 150 (71, ('4', '00000000', 'edd3a20f'), ('11', '00000000', 'edd3a20f'))
+233	arbfpCompileFragmentProgram	2 2 150 (77, ('10', '00000000', 'b2262934'), ('11', '00000000', 'b2262934'))
+249	arbfpFetchParameterValue	40 0 150 (3, ('0', '5001b7f4', 'c0c63ffb'), ('0', '1a6e0002', 'c0c63ffb'))
+290	atifsAddTextureOp	0 0 150 None
+297	gld_updateSampleCoverage	10 0 150 (17, ('0', '50018fa0', '54ecac8d'), ('11', '00000000', '668b011c'))
+299	gldMarkAllStateDirty	1 0 150 (102, ('10', '00000000', '263d95e2'), ('10', '00000000', 'b20fad41'))
+303	gld_updateTextureUnitState	14 0 150 (21, ('11', '00000000', 'dfd3feb1'), ('11', '00000000', '991f3e91'))
+309	gld_updateLightingFlags	1 0 150 (139, ('10', '00000000', '335d8c53'), ('10', '00000000', 'f7fa01bf'))
+372	scSetCallbackTables	12 0 150 (16, ('31', '0000000c', 'c8933807'), ('31', '0000000c', '246d5585'))
+523	ConstRecord__findInTable	54 0 150 (0, ('10', '00000000', '40b46bd7'), ('31', '00000000', '40b46bd7'))
+524	ConstRecord__insertSwizzleVariants	5 0 150 (0, ('10', '00000000', '0ff9ade3'), ('0', '1a6e0002', '8ca4cd0e'))
+537	Template__bindOperand	3 0 150 (1, ('10', '00000000', 'bf571e25'), ('11', '00000000', 'bf571e25'))
+586	IRTextureFetch__ctor_10764c	16 0 150 (0, ('10', '00000000', '98efded9'), ('10', '00000000', '04ccb970'))
+594	IRLoadConst__vslot43	1 0 150 (124, ('11', '00000000', 'c7f18980'), ('11', '00000000', '96705850'))
+595	IRKill2__ctor_107f38	13 0 150 (6, ('10', '00000000', '0e7b7d83'), ('10', '00000000', 'd235b018'))
+606	IRKill2__ctor_108b54	14 0 150 (3, ('10', '00000000', 'aadee5ab'), ('10', '00000000', 'df781222'))
+610	IRLoadTemp__ctor_1093b8	0 0 150 None
+622	IRLoadConst__vslot73	1 0 150 (126, ('11', '00000000', '4a802dc2'), ('10', '00000000', '28044e5f'))
+663	OpcodeSetup__mode7	0 3 150 None
+726	KhanPs__vslot21_appendRegisterBinding	0 0 150 None
+751	Program__removeUnreachableBlocks	0 0 150 None
+794	InterferenceGraph__addEdge	0 2 150 None
+814	PostPack__laneSourcesMatch	6 0 150 (42, ('10', '00000000', '60a88c5b'), ('11', '00000000', '60a88c5b'))
+1024	R300VMachineAssembler__transitionState	6 1 150 (9, ('10', '00000000', 'ca6f5c50'), ('0', '5001bc68', 'c52b8eb5'))
