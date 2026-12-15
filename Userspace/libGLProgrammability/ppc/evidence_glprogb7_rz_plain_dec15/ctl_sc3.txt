@@ -1,0 +1,4 @@
+ND _PPCRuntimeCompilerGetOffsetInRegister   trial 212 mode 0: stock run1 st=0 r3=0000002f dg=242dbc76 | run2 (second stock run with fill word 2) st=0 r3=00000000 dg=242dbc76 | rebuilt st=0 r3=0000002f dg=242dbc76 | args 50006e58 0 0 fffffff4 fffffffa | stock run1/run2 calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000 (what `same` also compares when interposed: ncalls, trace, mask; a field that differs here is the reason of the ND when st/r3/dg are equal)
+NDSUM _PPCRuntimeCompilerGetOffsetInRegister   1 of 300 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+fnfuzz: 3 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

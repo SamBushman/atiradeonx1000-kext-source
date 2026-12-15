@@ -1,0 +1,18 @@
+# glprog b7 rz plain (lane 2b, G5, Dec 14-15 2026): triage of the 5 DIFF rows
+
+Run: `fnfuzz_F344b`, ledger `full_glprogb7_rz_no221.tsv` (row 221 excluded, UNCOVERED, #343), stock `/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib` (md5 7f9f4e4e29e7ec66dac4748872863b4b = md5.txt), rebuilt `us_b7f2a7aa/sbs/libGLProgrammability.dylib` (md5 b3f46dfb...), 300 trials, ulimit -u 280, `FNFUZZ_ALARM_US=3000000`, rc 0, no FATAL.
+Result line: 677 functions, 206400 trials, **5 differ**, 44 uninformative, 0 nondeterministic in the stock, RESULT: FAIL (`diff_lines.txt`).
+
+Triage runs (same env, `FNFUZZ_ALARM_US=30000000`, 300 trials): `ctl_alone.txt` (the 5 rows alone), `ctl_sc3.txt` (stock vs its byte copy, 3 rows; copy md5 = stock md5, ledger reb_off = stock_addr incl. anchor), `ctl_rot3.txt` (mismatch control: rebuilt offsets rotated by one row), `ctl_yy_sc.txt` (stock vs copy, yy row alone). A first controls job was killed by PID after the alone run (coordinator order) and replaced by per-row jobs; `summaries.txt` has the run lines.
+
+| row | at 3 s | alone at 30 s | stock-vs-copy (30 s) | mismatch control | classification |
+|---|---|---|---|---|---|
+| `_BitSetSetEquals` | DIFF, trial 202, **st 14 on the stock side** | not a DIFF; ND trial 105 (stock disagrees with itself, st=14) | not run (not reproduced) | - | status-14 artefact of the 3 s alarm; **not a result** |
+| `yy_try_NUL_trans` | DIFF 7/300, first trial 12, rebuilt st=14 | 7/300 again; st=14 on the rebuilt side (trials 12,33) AND on the stock side (57,156) | 0 differ / 300 | - | **not established**. Runs that long are timing-dependent in both images; the control shows no stock-vs-copy difference, so it is not a stock layout effect, and it is not an alarm artefact either (30 s still times out). Earlier evidence (EVIDENCE_fnfuzz.md l.64) calls it out of domain (glp_yy_spec 0/1000); that was another image, not re-run here |
+| `_PPCRuntimeCompilerGetOffsetInRegister` | DIFF 2/300, first trial 4: r3 stock 0 vs rebuilt 8d19318d, digest equal | 2/300 (trials 4, 93) | **0 differ** | 3 differ | same function as #321 (closed (a): the stock reads its own unchecked index past the 36-byte copy, frame content differs between the images; d4dd8fd6 aligned the copy). Same 2/300 as the E4 run. **Not shown here:** the index value of trials 4/93 and what each image read; label "consistent with #321, per-trial read not established". The copy control being 0 differ does NOT mark it layout-sensitive (the earlier E4 control did) |
+| `std____default_alloc_template_true_0____S_refill` | DIFF 218/300, trial 0: stock st=11, rebuilt st=0 | 218/300; **all 218 have n (arg0) outside 1..128** (0, negative, or >=0x3fff; checked from `ctl_alone.txt` args) | **0 differ** | 3 differ | deliberate deviation: #225 (stock writes past the 16-entry free-list table for n>128), cited as in EVIDENCE_fnfuzz.md l.64. 218/218 outside the table domain; the 82 agreeing trials were not inspected |
+| `__ZNSt11range_errorC4ERKSs` | DIFF 1/300, trial 255, digest only, r3 equal | 1/300, same trial/args (this=5000b8ec) | **0 differ** | 3 differ | same trial, args and r3 as the 5000-trial measurement in EVIDENCE_fnfuzz.md l.75 (word this+4: stock vptr high bit set -> clone, rebuilt -> share), mechanism measured there for `length_error`. **Not re-measured here** for range_error on this image |
+
+Mismatch control: 3 of 3 rows differ (the harness can see a deliberately wrong pairing).
+
+Not established: yy_try_NUL_trans; the per-trial reads of GetOffsetInRegister; whether the 82 agreeing S_refill trials are all in 1..128; range_error mechanism on this image; behaviour outside the random-arg domain. Nothing here is claimed as passed.
