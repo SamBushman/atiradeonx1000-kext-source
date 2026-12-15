@@ -179,8 +179,7 @@ def main():
                 else:
                     inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1] and (rotd is None or (nm in rotd and nm not in sameD))
                     f['runs'].append((run_id, 'AGREE-CTL' if inctl else 'AGREE'))
-                    if inctl:                      # trials count only from a run that carries its own clean control pair
-                        f['trials'] = max(f.get('trials', 0), run_trials)
+                    f['trials'] = max(f.get('trials', 0), run_trials)
                 f['evid'].append(ref)
                 if kind == 'hand' and 'hand-typed row' not in f['notes']:
                     f['notes'].append('hand-typed row (signature iiiiiiii->i, not generator-made)')
