@@ -40,7 +40,7 @@ Existing specs (`Tests/userspace/glp_binding_spec.txt`, `glp_activeq_spec.txt`, 
 | findbind (`FindAttribBindingLocationByName`, `FindClientUniformBindingLocationByName`) | 3 | 0 / 1800 | 0 | 3 differ |
 | d1op (`_glpDisassemble1Op`) | 2 | 0 / 1200 | 0 | 2 differ |
 
-With typed in-domain arguments all eight rows agree, so their random-ledger ctx/imp DIFFs are garbage-context artefacts (a table index or a boolean outside its domain, deliberate #15 lookups), as recorded in the Dec 12 k325 evidence, now re-proved on the head image. The ctx NaN non-status-14 rows are `GetSymbolTable`, `Binding__GetString`, `BindingTable__FindAttribBindingLocationByName`, `BindingTable__FindClientUniformBindingLocationByName`, `TGenericLinker__getActiveUniform`, `TGenericLinker__getActiveAttrib`, `_glpDisassemble1Op`; imp NaN adds `BindingTable__GetString`. No gdb was needed. What the typed specs do not show: any behaviour outside the typed domains.
+With typed in-domain arguments all eight rows agree, so their random-ledger ctx/imp DIFFs are garbage-context artefacts (a table index or a boolean outside its domain, deliberate #15 lookups), as recorded in the Dec 12 k325 evidence, now re-proved on the head image. The ctx NaN non-status-14 rows are `GetSymbolTable`, `Binding__GetString`, `BindingTable__FindAttribBindingLocationByName`, `BindingTable__FindClientUniformBindingLocationByName`, `TGenericLinker__getActiveUniform`, `TGenericLinker__getActiveAttrib`, `_glpDisassemble1Op`; imp NaN adds `BindingTable__GetString`. No gdb was needed. This shows agreement on in-domain inputs only. Whether real callers stay in those domains is NOT established (unchanged class statement); the typed specs show nothing about behaviour outside the typed domains.
 
 ## Accounting
 
