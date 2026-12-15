@@ -4777,90 +4777,78 @@ libGLProgrammability	yy_switch_to_buffer	pre-head	Userspace/libGLProgrammability
 libGLProgrammability	yyerror	pre-head	Userspace/libGLProgrammability/ppc/trace_diff_census_ptrgraph_fo_gseed_fuzz30.tsv	37 trials: 36 IDENTICAL + 1 REORDERED, 29 returned in both images
 libGLProgrammability	yyinput	pre-head	Userspace/libGLProgrammability/ppc/trace_diff_census_ptrgraph_fo_gseed_fuzz30.tsv	30 trials: 30 IDENTICAL + 0 REORDERED, 12 returned in both images
 libGLProgrammability	yyrestart	pre-head	Userspace/libGLProgrammability/ppc/trace_diff_census_ea_emu_fuzz150.tsv	150 trials: 0 IDENTICAL + 150 REORDERED, 150 returned in both images
-GA	_ATIRadeonX1000GAFactory	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 0 IDENTICAL + 150 REORDERED, 150 returned in both images
-GA	__AddRef	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	168 trials: 168 IDENTICAL + 0 REORDERED, 149 returned in both images
-GA	__AllocateSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	164 trials: 125 IDENTICAL + 39 REORDERED, 150 returned in both images
-GA	__DecodePixelFormat	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	176 trials: 176 IDENTICAL + 0 REORDERED, 150 returned in both images
-GA	__FreeSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	422 trials: 114 IDENTICAL + 308 REORDERED, 144 returned in both images
-GA	__GetBlitter	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	206 trials: 191 IDENTICAL + 15 REORDERED, 150 returned in both images
-GA	__GetCapabilities	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-GA	__LockSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	289 trials: 31 IDENTICAL + 258 REORDERED, 148 returned in both images
-GA	__Probe	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	173 trials: 173 IDENTICAL + 0 REORDERED, 150 returned in both images
-GA	__QueryInterface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	342 trials: 342 IDENTICAL + 0 REORDERED, 61 returned in both images
-GA	__Release	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	166 trials: 166 IDENTICAL + 0 REORDERED, 149 returned in both images
-GA	__Reset	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	266 trials: 5 IDENTICAL + 261 REORDERED, 150 returned in both images
-GA	__SetDestination	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	386 trials: 346 IDENTICAL + 40 REORDERED, 132 returned in both images
-GA	__SetSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 76 IDENTICAL + 74 REORDERED, 87 returned in both images
-GA	__Start	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-GA	__SwapSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	320 trials: 320 IDENTICAL + 0 REORDERED, 149 returned in both images
-GA	__Synchronize	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-GA	__WaitComplete	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 5 IDENTICAL + 145 REORDERED, 50 returned in both images
-GA	__WaitSurface	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 7 IDENTICAL + 143 REORDERED, 61 returned in both images
-GA	_createOffscreenBuffer	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	164 trials: 16 IDENTICAL + 148 REORDERED, 149 returned in both images
-GA	_createTextureBuffer	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	154 trials: 1 IDENTICAL + 153 REORDERED, 150 returned in both images
-GA	_radeon3DFillSetup	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	160 trials: 160 IDENTICAL + 0 REORDERED, 112 returned in both images
-GA	_radeonCopyRegionBody	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 17 returned in both images
-GA	_radeonFill	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	466 trials: 364 IDENTICAL + 102 REORDERED, 134 returned in both images
-GA	_radeonHighlight	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ptrgraph_fuzz60.tsv	93 trials: 40 IDENTICAL + 53 REORDERED, 59 returned in both images
-GA	_radeonSolidScanlines	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	374 trials: 250 IDENTICAL + 124 REORDERED, 148 returned in both images
-GA	_window_mode_to_ati_format	pre-head	Userspace/ATIRadeonX1000GA/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	_AVACreateRenderer	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	194 trials: 9 IDENTICAL + 185 REORDERED, 150 returned in both images
-VA	_AVACreateRendererDVDExt	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	172 trials: 172 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	_AVACreateRendererDisplayExt	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	173 trials: 0 IDENTICAL + 173 REORDERED, 150 returned in both images
-VA	_AVAGetRendererInfo	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	156 trials: 156 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_begin_reservation	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	163 trials: 163 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_build_stage_program	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	188 trials: 188 IDENTICAL + 0 REORDERED, 32 returned in both images
-VA	ava_clear_list_marker	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	204 trials: 204 IDENTICAL + 0 REORDERED, 46 returned in both images
-VA	ava_create_context	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	219 trials: 192 IDENTICAL + 27 REORDERED, 149 returned in both images
-VA	ava_dcache_flush_range	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 7 returned in both images
-VA	ava_declare_image	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_declare_surface_images	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	152 trials: 152 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_decode_picture	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	379 trials: 152 IDENTICAL + 227 REORDERED, 128 returned in both images
-VA	ava_deinterlace_frame	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	619 trials: 29 IDENTICAL + 590 REORDERED, 46 returned in both images
-VA	ava_delete_image	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	239 trials: 29 IDENTICAL + 210 REORDERED, 150 returned in both images
-VA	ava_destroy_context	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	965 trials: 52 IDENTICAL + 913 REORDERED, 84 returned in both images
-VA	ava_destroy_renderer	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	269 trials: 269 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_display_refresh	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 107 IDENTICAL + 43 REORDERED, 2 returned in both images
-VA	ava_display_subpicture	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	439 trials: 123 IDENTICAL + 316 REORDERED, 128 returned in both images
-VA	ava_emit_deint_enable_packet	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	432 trials: 134 IDENTICAL + 298 REORDERED, 150 returned in both images
-VA	ava_emit_deint_field_quad	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	179 trials: 179 IDENTICAL + 0 REORDERED, 149 returned in both images
-VA	ava_emit_macroblock	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	417 trials: 75 IDENTICAL + 342 REORDERED, 46 returned in both images
-VA	ava_emit_state_preamble	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	177 trials: 177 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_emit_textured_quad	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	168 trials: 12 IDENTICAL + 156 REORDERED, 150 returned in both images
-VA	ava_get_attribute	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	196 trials: 196 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_get_driver_name	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_get_frame	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	176 trials: 176 IDENTICAL + 0 REORDERED, 149 returned in both images
-VA	ava_get_image_descs	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_fuzz150.tsv	150 trials: 126 IDENTICAL + 24 REORDERED, 4 returned in both images
-VA	ava_get_property	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	208 trials: 208 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_init_context_state	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	554 trials: 130 IDENTICAL + 424 REORDERED, 144 returned in both images
-VA	ava_new_handle	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	153 trials: 153 IDENTICAL + 0 REORDERED, 86 returned in both images
-VA	ava_noop_49f0	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_noop_4a00	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_noop_5d60	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_noop_9690	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_pad_command_lists	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	308 trials: 308 IDENTICAL + 0 REORDERED, 27 returned in both images
-VA	ava_push_reservation_word	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	177 trials: 119 IDENTICAL + 58 REORDERED, 150 returned in both images
-VA	ava_queue_display	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_fuzz150.tsv	150 trials: 131 IDENTICAL + 19 REORDERED, 17 returned in both images
-VA	ava_release_image	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	425 trials: 174 IDENTICAL + 251 REORDERED, 148 returned in both images
-VA	ava_release_subpicture	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	1626 trials: 146 IDENTICAL + 1480 REORDERED, 30 returned in both images
-VA	ava_render_brightness_contrast_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ptrgraph_fuzz60.tsv	144 trials: 0 IDENTICAL + 144 REORDERED, 60 returned in both images
-VA	ava_render_convert_frame	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	442 trials: 184 IDENTICAL + 258 REORDERED, 46 returned in both images
-VA	ava_render_convert_frame_yuv2	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	429 trials: 17 IDENTICAL + 412 REORDERED, 40 returned in both images
-VA	ava_render_deinterlace_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	442 trials: 119 IDENTICAL + 323 REORDERED, 147 returned in both images
-VA	ava_render_hue_saturation_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ptrgraph_fuzz60.tsv	139 trials: 2 IDENTICAL + 137 REORDERED, 60 returned in both images
-VA	ava_render_pass_47	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	505 trials: 163 IDENTICAL + 342 REORDERED, 149 returned in both images
-VA	ava_render_scale_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	269 trials: 84 IDENTICAL + 185 REORDERED, 139 returned in both images
-VA	ava_render_slot	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_emu_fuzz150.tsv	150 trials: 107 IDENTICAL + 43 REORDERED, 95 returned in both images
-VA	ava_render_source_rect_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	411 trials: 142 IDENTICAL + 269 REORDERED, 148 returned in both images
-VA	ava_render_subpicture_pass	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	524 trials: 8 IDENTICAL + 516 REORDERED, 150 returned in both images
-VA	ava_set_attribute	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	160 trials: 160 IDENTICAL + 0 REORDERED, 149 returned in both images
-VA	ava_set_macrovision	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	153 trials: 153 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_set_property	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	151 trials: 151 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_setup_decode	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	155 trials: 155 IDENTICAL + 0 REORDERED, 150 returned in both images
-VA	ava_setup_subpicture	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	161 trials: 68 IDENTICAL + 93 REORDERED, 150 returned in both images
-VA	ava_slot20_enqueue	pre-head	Userspace/ATIRadeonX1000VADriver/ppc/trace_diff_census_ea_heap_fuzz150.tsv	470 trials: 171 IDENTICAL + 299 REORDERED, 118 returned in both images
 libGL	_CGLGetCurrentContext	pre-head	Userspace/libGL/ppc/trace_diff_census_ea_heap_fuzz150.tsv	150 trials: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
 libGL	_CGLSetCurrentContext	pre-head	Userspace/libGL/ppc/trace_diff_census_ea_heap_fuzz150.tsv	187 trials: 187 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	_ATIRadeonX1000GAFactory	head	Userspace/proof_inputs/trace/census_head_ga.tsv	150 trials on the HEAD image: 0 IDENTICAL + 150 REORDERED, 150 returned in both images
+GA	__AddRef	head	Userspace/proof_inputs/trace/census_head_ga.tsv	168 trials on the HEAD image: 168 IDENTICAL + 0 REORDERED, 149 returned in both images
+GA	__AllocateSurface	head	Userspace/proof_inputs/trace/census_head_ga.tsv	164 trials on the HEAD image: 125 IDENTICAL + 39 REORDERED, 150 returned in both images
+GA	__DecodePixelFormat	head	Userspace/proof_inputs/trace/census_head_ga.tsv	176 trials on the HEAD image: 176 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	__FreeSurface	head	Userspace/proof_inputs/trace/census_head_ga.tsv	422 trials on the HEAD image: 114 IDENTICAL + 308 REORDERED, 144 returned in both images
+GA	__GetBlitter	head	Userspace/proof_inputs/trace/census_head_ga.tsv	206 trials on the HEAD image: 191 IDENTICAL + 15 REORDERED, 150 returned in both images
+GA	__GetCapabilities	head	Userspace/proof_inputs/trace/census_head_ga.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	__LockSurface	head	Userspace/proof_inputs/trace/census_head_ga.tsv	289 trials on the HEAD image: 31 IDENTICAL + 258 REORDERED, 148 returned in both images
+GA	__Probe	head	Userspace/proof_inputs/trace/census_head_ga.tsv	173 trials on the HEAD image: 173 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	__QueryInterface	head	Userspace/proof_inputs/trace/census_head_ga.tsv	342 trials on the HEAD image: 342 IDENTICAL + 0 REORDERED, 61 returned in both images
+GA	__Release	head	Userspace/proof_inputs/trace/census_head_ga.tsv	166 trials on the HEAD image: 166 IDENTICAL + 0 REORDERED, 149 returned in both images
+GA	__Reset	head	Userspace/proof_inputs/trace/census_head_ga.tsv	266 trials on the HEAD image: 5 IDENTICAL + 261 REORDERED, 150 returned in both images
+GA	__SetDestination	head	Userspace/proof_inputs/trace/census_head_ga.tsv	386 trials on the HEAD image: 346 IDENTICAL + 40 REORDERED, 132 returned in both images
+GA	__Start	head	Userspace/proof_inputs/trace/census_head_ga.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	__SwapSurface	head	Userspace/proof_inputs/trace/census_head_ga.tsv	320 trials on the HEAD image: 320 IDENTICAL + 0 REORDERED, 149 returned in both images
+GA	__Synchronize	head	Userspace/proof_inputs/trace/census_head_ga.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+GA	_createOffscreenBuffer	head	Userspace/proof_inputs/trace/census_head_ga.tsv	164 trials on the HEAD image: 16 IDENTICAL + 148 REORDERED, 149 returned in both images
+GA	_createTextureBuffer	head	Userspace/proof_inputs/trace/census_head_ga.tsv	154 trials on the HEAD image: 0 IDENTICAL + 154 REORDERED, 150 returned in both images
+GA	_radeon3DFillSetup	head	Userspace/proof_inputs/trace/census_head_ga.tsv	160 trials on the HEAD image: 160 IDENTICAL + 0 REORDERED, 112 returned in both images
+GA	_radeonFill	head	Userspace/proof_inputs/trace/census_head_ga.tsv	466 trials on the HEAD image: 364 IDENTICAL + 102 REORDERED, 134 returned in both images
+GA	_radeonSolidScanlines	head	Userspace/proof_inputs/trace/census_head_ga.tsv	374 trials on the HEAD image: 250 IDENTICAL + 124 REORDERED, 148 returned in both images
+GA	_window_mode_to_ati_format	head	Userspace/proof_inputs/trace/census_head_ga.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	_AVACreateRenderer	head	Userspace/proof_inputs/trace/census_head_va.tsv	194 trials on the HEAD image: 9 IDENTICAL + 185 REORDERED, 150 returned in both images
+VA	_AVACreateRendererDVDExt	head	Userspace/proof_inputs/trace/census_head_va.tsv	172 trials on the HEAD image: 172 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	_AVACreateRendererDisplayExt	head	Userspace/proof_inputs/trace/census_head_va.tsv	173 trials on the HEAD image: 0 IDENTICAL + 173 REORDERED, 150 returned in both images
+VA	_AVAGetRendererInfo	head	Userspace/proof_inputs/trace/census_head_va.tsv	156 trials on the HEAD image: 156 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_begin_reservation	head	Userspace/proof_inputs/trace/census_head_va.tsv	163 trials on the HEAD image: 163 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_build_stage_program	head	Userspace/proof_inputs/trace/census_head_va.tsv	188 trials on the HEAD image: 188 IDENTICAL + 0 REORDERED, 32 returned in both images
+VA	ava_clear_list_marker	head	Userspace/proof_inputs/trace/census_head_va.tsv	204 trials on the HEAD image: 204 IDENTICAL + 0 REORDERED, 46 returned in both images
+VA	ava_create_context	head	Userspace/proof_inputs/trace/census_head_va.tsv	219 trials on the HEAD image: 192 IDENTICAL + 27 REORDERED, 149 returned in both images
+VA	ava_declare_image	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_declare_surface_images	head	Userspace/proof_inputs/trace/census_head_va.tsv	152 trials on the HEAD image: 152 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_decode_picture	head	Userspace/proof_inputs/trace/census_head_va.tsv	379 trials on the HEAD image: 152 IDENTICAL + 227 REORDERED, 128 returned in both images
+VA	ava_deinterlace_frame	head	Userspace/proof_inputs/trace/census_head_va.tsv	619 trials on the HEAD image: 29 IDENTICAL + 590 REORDERED, 46 returned in both images
+VA	ava_delete_image	head	Userspace/proof_inputs/trace/census_head_va.tsv	239 trials on the HEAD image: 29 IDENTICAL + 210 REORDERED, 150 returned in both images
+VA	ava_destroy_context	head	Userspace/proof_inputs/trace/census_head_va.tsv	965 trials on the HEAD image: 52 IDENTICAL + 913 REORDERED, 84 returned in both images
+VA	ava_destroy_renderer	head	Userspace/proof_inputs/trace/census_head_va.tsv	269 trials on the HEAD image: 269 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_display_subpicture	head	Userspace/proof_inputs/trace/census_head_va.tsv	439 trials on the HEAD image: 123 IDENTICAL + 316 REORDERED, 128 returned in both images
+VA	ava_emit_deint_enable_packet	head	Userspace/proof_inputs/trace/census_head_va.tsv	432 trials on the HEAD image: 134 IDENTICAL + 298 REORDERED, 150 returned in both images
+VA	ava_emit_deint_field_quad	head	Userspace/proof_inputs/trace/census_head_va.tsv	179 trials on the HEAD image: 179 IDENTICAL + 0 REORDERED, 149 returned in both images
+VA	ava_emit_macroblock	head	Userspace/proof_inputs/trace/census_head_va.tsv	417 trials on the HEAD image: 75 IDENTICAL + 342 REORDERED, 46 returned in both images
+VA	ava_emit_state_preamble	head	Userspace/proof_inputs/trace/census_head_va.tsv	177 trials on the HEAD image: 177 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_emit_textured_quad	head	Userspace/proof_inputs/trace/census_head_va.tsv	168 trials on the HEAD image: 12 IDENTICAL + 156 REORDERED, 150 returned in both images
+VA	ava_get_attribute	head	Userspace/proof_inputs/trace/census_head_va.tsv	196 trials on the HEAD image: 196 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_get_driver_name	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_get_frame	head	Userspace/proof_inputs/trace/census_head_va.tsv	176 trials on the HEAD image: 176 IDENTICAL + 0 REORDERED, 149 returned in both images
+VA	ava_get_property	head	Userspace/proof_inputs/trace/census_head_va.tsv	208 trials on the HEAD image: 208 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_init_context_state	head	Userspace/proof_inputs/trace/census_head_va.tsv	554 trials on the HEAD image: 130 IDENTICAL + 424 REORDERED, 144 returned in both images
+VA	ava_new_handle	head	Userspace/proof_inputs/trace/census_head_va.tsv	153 trials on the HEAD image: 153 IDENTICAL + 0 REORDERED, 86 returned in both images
+VA	ava_noop_49f0	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_noop_4a00	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_noop_5d60	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_noop_9690	head	Userspace/proof_inputs/trace/census_head_va.tsv	150 trials on the HEAD image: 150 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_pad_command_lists	head	Userspace/proof_inputs/trace/census_head_va.tsv	308 trials on the HEAD image: 308 IDENTICAL + 0 REORDERED, 27 returned in both images
+VA	ava_push_reservation_word	head	Userspace/proof_inputs/trace/census_head_va.tsv	177 trials on the HEAD image: 119 IDENTICAL + 58 REORDERED, 150 returned in both images
+VA	ava_release_image	head	Userspace/proof_inputs/trace/census_head_va.tsv	425 trials on the HEAD image: 174 IDENTICAL + 251 REORDERED, 148 returned in both images
+VA	ava_release_subpicture	head	Userspace/proof_inputs/trace/census_head_va.tsv	1626 trials on the HEAD image: 146 IDENTICAL + 1480 REORDERED, 30 returned in both images
+VA	ava_render_convert_frame	head	Userspace/proof_inputs/trace/census_head_va.tsv	442 trials on the HEAD image: 184 IDENTICAL + 258 REORDERED, 46 returned in both images
+VA	ava_render_convert_frame_yuv2	head	Userspace/proof_inputs/trace/census_head_va.tsv	429 trials on the HEAD image: 17 IDENTICAL + 412 REORDERED, 40 returned in both images
+VA	ava_render_deinterlace_pass	head	Userspace/proof_inputs/trace/census_head_va.tsv	442 trials on the HEAD image: 119 IDENTICAL + 323 REORDERED, 147 returned in both images
+VA	ava_render_pass_47	head	Userspace/proof_inputs/trace/census_head_va.tsv	505 trials on the HEAD image: 163 IDENTICAL + 342 REORDERED, 149 returned in both images
+VA	ava_render_scale_pass	head	Userspace/proof_inputs/trace/census_head_va.tsv	269 trials on the HEAD image: 84 IDENTICAL + 185 REORDERED, 139 returned in both images
+VA	ava_render_source_rect_pass	head	Userspace/proof_inputs/trace/census_head_va.tsv	411 trials on the HEAD image: 142 IDENTICAL + 269 REORDERED, 148 returned in both images
+VA	ava_render_subpicture_pass	head	Userspace/proof_inputs/trace/census_head_va.tsv	524 trials on the HEAD image: 8 IDENTICAL + 516 REORDERED, 150 returned in both images
+VA	ava_set_attribute	head	Userspace/proof_inputs/trace/census_head_va.tsv	160 trials on the HEAD image: 160 IDENTICAL + 0 REORDERED, 149 returned in both images
+VA	ava_set_macrovision	head	Userspace/proof_inputs/trace/census_head_va.tsv	153 trials on the HEAD image: 153 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_set_property	head	Userspace/proof_inputs/trace/census_head_va.tsv	151 trials on the HEAD image: 151 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_setup_decode	head	Userspace/proof_inputs/trace/census_head_va.tsv	155 trials on the HEAD image: 155 IDENTICAL + 0 REORDERED, 150 returned in both images
+VA	ava_setup_subpicture	head	Userspace/proof_inputs/trace/census_head_va.tsv	161 trials on the HEAD image: 68 IDENTICAL + 93 REORDERED, 150 returned in both images
+VA	ava_slot20_enqueue	head	Userspace/proof_inputs/trace/census_head_va.tsv	470 trials on the HEAD image: 171 IDENTICAL + 299 REORDERED, 118 returned in both images
 libGL	_glGetIntegerv	head	Userspace/proof_inputs/trace/libgl_stubcheck_head.txt	stub tail-calls the same dispatch slot with the same forwarded registers in stock and head image; mismatch control 0/890 identical
 libGL	_glGetBooleanv	head	Userspace/proof_inputs/trace/libgl_stubcheck_head.txt	stub tail-calls the same dispatch slot with the same forwarded registers in stock and head image; mismatch control 0/890 identical
 libGL	_glGetString	head	Userspace/proof_inputs/trace/libgl_stubcheck_head.txt	stub tail-calls the same dispatch slot with the same forwarded registers in stock and head image; mismatch control 0/890 identical

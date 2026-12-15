@@ -42,19 +42,20 @@ def main():
             if nm in bad: continue
             rows.append((key, nm, 'pre-head', 'Userspace/%s/ppc/%s' % (d, fn_), '%d trials: %d IDENTICAL + %d REORDERED, %d returned in both images' % (n, i, ro, ret)))
     seen = {(r[0], r[1]) for r in rows}
-    hb = collections.defaultdict(set); hg = {}
+    hb = collections.defaultdict(set); hg = {}; hall = set()
     for spec in a.head_census:
         key, f = spec.split(':', 1); hdr = None
         for l in open(os.path.join(a.repo, f)):
             p = l.rstrip('\n').split('\t')
             if l.startswith('#id'): hdr = p; hdr[0] = 'id'; continue
             if hdr is None or len(p) < len(hdr) - 4: continue
-            r = dict(zip(hdr, p))
+            r = dict(zip(hdr, p)); hall.add((key, r['name']))
             try: n = int(r['runs']); ident = int(r['IDENTICAL']); reo = int(r['REORDERED']); fm = int(r['FAULT_MISMATCH']); ef = int(r['EFFECTS'])
             except (KeyError, ValueError): continue
             if fm or ef: hb[key].add(r['name'])
             ret = sum(int(x.split(':')[1]) for x in r.get('end_states', '').split(',') if x.startswith('RET/RET:'))
             if n > 0 and ident + reo == n and ret > 0: hg[(key, r['name'])] = (n, ident, reo, ret, f)
+    rows = [x for x in rows if not (x[2] == 'pre-head' and (x[0], x[1]) in hall)]      # a row re-run on the head image: the stale result no longer counts, whatever the new one is
     for (key, nm), (n, i, ro, ret, f) in sorted(hg.items()):
         if nm in hb[key]: continue
         rows = [x for x in rows if not (x[0] == key and x[1] == nm and x[2] == 'pre-head')]
