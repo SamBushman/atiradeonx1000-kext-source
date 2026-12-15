@@ -1,0 +1,18 @@
+#corpus	function	note
+GLEngine	_glRotateY_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glRotateX_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glPopMatrix_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glDepthMask_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glScale_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glColorMaterial_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glColorTableParameterfv_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glDepthBoundsEXT_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glFogfv_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glHint_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glResetMinmax_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glLoadIdentity_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glLoadTransposeMatrixf_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glPixelTransferf_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glPNTrianglesiATIX_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_glRotateZ_ListExec	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
+GLEngine	_pixelCenters	rotated control with a new partner (>=100 ledger positions away, different arity, 60 trials, runs/GLEngine_head/rot217.out) shows no difference: no control pair
