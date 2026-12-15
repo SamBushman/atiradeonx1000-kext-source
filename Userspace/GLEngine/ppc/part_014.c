@@ -1313,7 +1313,7 @@ packPixelsAfterBufferOffset:
       else {
         dstConvertDescPtrA = &convertDescAOut;
         dstConvertDescPtrB = convertDescBOut;
-        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedArg5,unpackSettings,packPixelBytesPtr,packOffsetPtr);
+        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB);
         srcRowBytes = packedRowBytes;
         dstConvertDescA = convertDescAOut;
         dstConvertDescB = convertDescBOut[0];
