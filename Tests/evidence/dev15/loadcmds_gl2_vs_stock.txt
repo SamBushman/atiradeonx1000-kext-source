@@ -1,0 +1,7 @@
+OK    libGL.dylib: rebuilt commands = LC_DYSYMTAB LC_ID_DYLIB LC_LOAD_DYLIB LC_SEGMENT LC_SYMTAB 
+OK    libGLProgrammability.dylib: rebuilt commands = LC_DYSYMTAB LC_ID_DYLIB LC_LOAD_DYLIB LC_SEGMENT LC_SYMTAB 
+WRONG gleng_GLEngine: rebuilt has extra load commands: LC_UUID 
+WRONG gld_ATIRadeonX1000GLDriver: rebuilt has extra load commands: LC_UUID 
+OK    ga_ATIRadeonX1000GA: rebuilt commands = LC_DYSYMTAB LC_LOAD_DYLIB LC_SEGMENT LC_SYMTAB 
+OK    va_ATIRadeonX1000VADriver: rebuilt commands = LC_DYSYMTAB LC_LOAD_DYLIB LC_SEGMENT LC_SYMTAB 
+RESULT: FAIL (2 wrong of 6 images)
