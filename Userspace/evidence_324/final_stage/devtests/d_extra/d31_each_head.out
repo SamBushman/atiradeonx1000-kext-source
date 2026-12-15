@@ -1,0 +1,20 @@
+RESULT const-mat4-mul-fragcoord: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 c
+cand 0 rc=0
+RESULT const-mat4-var: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components 
+cand 1 rc=0
+RESULT const-mat3-mul: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components 
+cand 2 rc=0
+RESULT const-mat4-to-func: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 compone
+cand 3 rc=0
+RESULT const-mat4-vec4-vec4: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 compo
+cand 4 rc=0
+RESULT const-array-index-dyn: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+cand 5 rc=0
+RESULT const-array-ctor-120: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+cand 6 rc=0
+RESULT const-vec4-array: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+cand 7 rc=0
+RESULT const-mat4-passed-ret: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 comp
+cand 8 rc=0
+RESULT const-mat2-mul: compile=OK reach307=no log=''
+cand 9 rc=0

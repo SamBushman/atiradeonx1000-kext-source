@@ -5,3 +5,5 @@ Control used for stock-bug fixes AND backports: the stock set is a different dri
 
 ## HEAD set (added 14:15 request)
 `head/` = same tests on the head images (swap_head.sh head; GLDriver bb5744bd, GA 82bb0231, VA 76ef8913, libGLProgrammability db55ce75, libGL 6b3df3d6, GLEngine 39c99603; kext stock 9c7a9fff; see head/SET.txt). Result: every test PASSES on head with identical row verdicts to gl2 (cmp_head_gl2_*.tsv: 0 differing rows over glsl_probe 255, nsu 29, srgb 29, pointcoord 7, mrt 19; the 6 CGL tests + renderer_switch + npot_probe identical). No gl2-vs-head finding. Rolled back to gl2 and verified (GLDriver e949dab5, GLEngine 60213337).
+
+d_extra/: head/stock/gl2 outputs for D16 (d16_timing_*.out, d16_summary.tsv), D31 (d31_each_*.out), D27 (d27_*.txt), D25 (d25_check.out, d25_ae_rows.pkl), glprog_direct (D17, incl. MUTATED and stock_vs_stock controls), refill (D28), renderer_switch_pre27 (D20 control). Tests added: gl_d16_lookup_timing_test.c, gl_d27_ctxstate_test.c, gl_d31_reach_test.c, d25_check.py, probe_rows.py; refill_test.c got the '@OFF' form.

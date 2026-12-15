@@ -1,0 +1,4 @@
+UNEXPECTED DIFF LINE: > 0: PP_BIND_PARAM_PROGRAM_LOCAL:0
+DIRECT: DIFFERENT (stock exit 0, rebuilt exit 0; 10 expected-backport diff lines, 1 unexpected)
+RESULT: FAIL
+rc=0

@@ -1,0 +1,3 @@
+DIRECT: PASS-with-expected-diffs (stock exit 0, rebuilt exit 0; 11 expected-backport diff lines, 0 unexpected)
+RESULT: PASS
+rc=0

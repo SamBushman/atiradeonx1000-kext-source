@@ -1,0 +1,378 @@
+init=1
+trim 'a.b' -> 'a' hash=97 len=1
+trim 'arr[3]' -> 'arr' hash=325 len=3
+trim 'plain' -> 'plain' hash=532 len=5
+trim 'x[1].y' -> 'x' hash=120 len=1
+trim '[' -> '' hash=0 len=0
+trim '.' -> '' hash=0 len=0
+trim 'long_name_with_many_characters.field[7].z' -> 'long_name_with_many_characters' hash=3166 len=30
+popdirect n=1 before: 10 | count=0 after: 10
+popdirect n=3 before: 10 20 30 | count=2 after: 20 30 30
+popdirect n=5 before: 10 20 30 40 50 | count=4 after: 20 30 40 50 50
+operand src: 3 5 0 0 P 4 P P 4 7 9 b 0 0
+operand after pop: 3 5 0 0 P 4 P P 3 7 9 b 0 0
+idx0=101
+assign returns this=1
+operand dst: 3 5 0 0 P 4 P P 3 7 9 b 0 0
+dst idx0=101 cnt=3
+operand self-assign: 3 5 0 0 P 4 P P 3 7 9 b 0 0
+operand cleared: 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+binding src: 0 0 P 4db c 4 3 5 2 P 0 1 1 P
+name=binding_name
+assign returns this=1
+binding dst: 0 0 P 4db c 4 3 5 2 P 0 1 1 P
+name=binding_name
+binding self: 0 0 P 4db c 4 3 5 2 P 0 1 1 P
+insert pos -> 1
+insert col -> 1
+insert tex0 -> 1
+attrib name at location -1: (null)
+attrib name at location 0: (null)
+attrib name at location 1: pos
+attrib name at location 2: col
+attrib name at location 3: tex0
+attrib name at location 4: (null)
+attrib name at location 5: (null)
+attrib name at location 6: (null)
+checkAllocList(NULL) returned
+PrintAttribute(cls 0 ord 0) = 0: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 7) = 7: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 10) = 10: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 99) = 99: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 123) = 123: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 1000) = 1000: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 65535) = 65535: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 0 ord 70000) = 4464: PP_BIND_ATTRIB_NONE
+PrintAttribute(cls 1 ord 0) = 0: PP_BIND_ATTRIB_POSITION
+PrintAttribute(cls 1 ord 99) = 99: PP_BIND_ATTRIB_POSITION
+PrintAttribute(cls 1 ord 65535) = 65535: PP_BIND_ATTRIB_POSITION
+PrintAttribute(cls 2 ord 0) = 0: PP_BIND_ATTRIB_COLOR
+PrintAttribute(cls 2 ord 99) = 99: PP_BIND_ATTRIB_COLOR
+PrintAttribute(cls 2 ord 65535) = 65535: PP_BIND_ATTRIB_COLOR
+PrintAttribute(cls 3 ord 0) = 0: PP_BIND_ATTRIB_SEC_COLOR
+PrintAttribute(cls 3 ord 99) = 99: PP_BIND_ATTRIB_SEC_COLOR
+PrintAttribute(cls 3 ord 65535) = 65535: PP_BIND_ATTRIB_SEC_COLOR
+PrintAttribute(cls 4 ord 0) = 0: PP_BIND_ATTRIB_NORMAL
+PrintAttribute(cls 4 ord 99) = 99: PP_BIND_ATTRIB_NORMAL
+PrintAttribute(cls 4 ord 65535) = 65535: PP_BIND_ATTRIB_NORMAL
+PrintAttribute(cls 5 ord 0) = 0: PP_BIND_ATTRIB_FOG_COORD
+PrintAttribute(cls 5 ord 99) = 99: PP_BIND_ATTRIB_FOG_COORD
+PrintAttribute(cls 5 ord 65535) = 65535: PP_BIND_ATTRIB_FOG_COORD
+PrintAttribute(cls 6 ord 0) = 0: PP_BIND_ATTRIB_WEIGHT:30
+PrintAttribute(cls 6 ord 99) = 99: PP_BIND_ATTRIB_WEIGHT:30
+PrintAttribute(cls 6 ord 65535) = 65535: PP_BIND_ATTRIB_WEIGHT:30
+PrintAttribute(cls 7 ord 0) = 0: PP_BIND_ATTRIB_TEX_COORD:3
+PrintAttribute(cls 7 ord 99) = 99: PP_BIND_ATTRIB_TEX_COORD:3
+PrintAttribute(cls 7 ord 65535) = 65535: PP_BIND_ATTRIB_TEX_COORD:3
+PrintAttribute(cls 8 ord 0) = 0: PP_BIND_ATTRIB_MATRIX_INDICES:8
+PrintAttribute(cls 8 ord 99) = 99: PP_BIND_ATTRIB_MATRIX_INDICES:8
+PrintAttribute(cls 8 ord 65535) = 65535: PP_BIND_ATTRIB_MATRIX_INDICES:8
+PrintAttribute(cls 9 ord 0) = 0: PP_BIND_ATTRIB_ATTRIB:13
+PrintAttribute(cls 9 ord 99) = 99: PP_BIND_ATTRIB_ATTRIB:13
+PrintAttribute(cls 9 ord 65535) = 65535: PP_BIND_ATTRIB_ATTRIB:13
+PrintAttribute(cls 10 ord 0) = 0PP_BIND_ATTRIB_MATERIAL:PP_ATTRIB_MATERIAL_AMBIENT:0
+PrintAttribute(cls 10 ord 99) = 99PP_BIND_ATTRIB_MATERIAL:PP_ATTRIB_MATERIAL_AMBIENT:0
+PrintAttribute(cls 10 ord 65535) = 65535PP_BIND_ATTRIB_MATERIAL:PP_ATTRIB_MATERIAL_AMBIENT:0
+PrintAttribute(cls 11 ord 0) = 0: PP_BIND_ATTRIB_FRONT_FACING
+PrintAttribute(cls 11 ord 99) = 99: PP_BIND_ATTRIB_FRONT_FACING
+PrintAttribute(cls 11 ord 65535) = 65535: PP_BIND_ATTRIB_FRONT_FACING
+PrintAttribute(cls 12 ord 0) = 0
+PrintAttribute(cls 12 ord 99) = 99
+PrintAttribute(cls 12 ord 65535) = 65535
+PrintAttribute(cls 13 ord 0) = 0
+PrintAttribute(cls 13 ord 99) = 99
+PrintAttribute(cls 13 ord 65535) = 65535
+PrintAttribute(cls 14 ord 0) = 0
+PrintAttribute(cls 14 ord 99) = 99
+PrintAttribute(cls 14 ord 65535) = 65535
+PrintAttribute(cls 15 ord 0) = 0
+PrintAttribute(cls 15 ord 7) = 7
+PrintAttribute(cls 15 ord 10) = 10
+PrintAttribute(cls 15 ord 99) = 99
+PrintAttribute(cls 15 ord 123) = 123
+PrintAttribute(cls 15 ord 1000) = 1000
+PrintAttribute(cls 15 ord 65535) = 65535
+PrintAttribute(cls 15 ord 70000) = 4464
+PrintParam(cls 0 ord 0) = 0: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 7) = 7: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 10) = 10: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 99) = 99: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 123) = 123: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 1000) = 1000: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 65535) = 65535: PP_BIND_PARAM_NONE:0
+PrintParam(cls 0 ord 70000) = 4464: PP_BIND_PARAM_NONE:0
+PrintParam(cls 1 ord 0) = 0: PP_BIND_PARAM_PROGRAM_LOCAL:37
+PrintParam(cls 1 ord 99) = 99: PP_BIND_PARAM_PROGRAM_LOCAL:37
+PrintParam(cls 1 ord 65535) = 65535: PP_BIND_PARAM_PROGRAM_LOCAL:37
+PrintParam(cls 2 ord 0) = 0: PP_BIND_PARAM_PROGRAM_ENV:74
+PrintParam(cls 2 ord 99) = 99: PP_BIND_PARAM_PROGRAM_ENV:74
+PrintParam(cls 2 ord 65535) = 65535: PP_BIND_PARAM_PROGRAM_ENV:74
+PrintParam(cls 3 ord 0) = 0: PP_BIND_PARAM_LIGHT:111:PP_PARAM_LIGHT_AMBIENT
+PrintParam(cls 3 ord 99) = 99: PP_BIND_PARAM_LIGHT:111:PP_PARAM_LIGHT_AMBIENT
+PrintParam(cls 3 ord 65535) = 65535: PP_BIND_PARAM_LIGHT:111:PP_PARAM_LIGHT_AMBIENT
+PrintParam(cls 4 ord 0) = 0: PP_BIND_PARAM_LIGHT_PROD:148:0:PP_PARAM_LIGHT_PROD_AMBIENT
+PrintParam(cls 4 ord 99) = 99: PP_BIND_PARAM_LIGHT_PROD:148:0:PP_PARAM_LIGHT_PROD_AMBIENT
+PrintParam(cls 4 ord 65535) = 65535: PP_BIND_PARAM_LIGHT_PROD:148:0:PP_PARAM_LIGHT_PROD_AMBIENT
+PrintParam(cls 5 ord 0) = 0: PP_BIND_PARAM_MATERIAL:1:PP_PARAM_MATERIAL_SHININESS
+PrintParam(cls 5 ord 99) = 99: PP_BIND_PARAM_MATERIAL:1:PP_PARAM_MATERIAL_SHININESS
+PrintParam(cls 5 ord 65535) = 65535: PP_BIND_PARAM_MATERIAL:1:PP_PARAM_MATERIAL_SHININESS
+PrintParam(cls 6 ord 0) = 0: PP_BIND_PARAM_LIGHT_MODEL
+PrintParam(cls 6 ord 99) = 99: PP_BIND_PARAM_LIGHT_MODEL
+PrintParam(cls 6 ord 65535) = 65535: PP_BIND_PARAM_LIGHT_MODEL
+PrintParam(cls 7 ord 0) = 0: PP_BIND_PARAM_TEX_GEN_EYE_PLANE:PP_PARAM_TEX_GEN_COORD_S:3
+PrintParam(cls 7 ord 99) = 99: PP_BIND_PARAM_TEX_GEN_EYE_PLANE:PP_PARAM_TEX_GEN_COORD_S:3
+PrintParam(cls 7 ord 65535) = 65535: PP_BIND_PARAM_TEX_GEN_EYE_PLANE:PP_PARAM_TEX_GEN_COORD_S:3
+PrintParam(cls 8 ord 0) = 0: PP_BIND_PARAM_TEX_GEN_OBJECT_PLANE:PP_PARAM_TEX_GEN_COORD_T:8
+PrintParam(cls 8 ord 99) = 99: PP_BIND_PARAM_TEX_GEN_OBJECT_PLANE:PP_PARAM_TEX_GEN_COORD_T:8
+PrintParam(cls 8 ord 65535) = 65535: PP_BIND_PARAM_TEX_GEN_OBJECT_PLANE:PP_PARAM_TEX_GEN_COORD_T:8
+PrintParam(cls 9 ord 0) = 0: Error, binding not found.
+PrintParam(cls 9 ord 99) = 99: Error, binding not found.
+PrintParam(cls 9 ord 65535) = 65535: Error, binding not found.
+PrintParam(cls 10 ord 0) = 0: PP_BIND_PARAM_CLIP_PLANE:114
+PrintParam(cls 10 ord 99) = 99: PP_BIND_PARAM_CLIP_PLANE:114
+PrintParam(cls 10 ord 65535) = 65535: PP_BIND_PARAM_CLIP_PLANE:114
+PrintParam(cls 11 ord 0) = 0: PP_BIND_PARAM_FOG_COLOR
+PrintParam(cls 11 ord 99) = 99: PP_BIND_PARAM_FOG_COLOR
+PrintParam(cls 11 ord 65535) = 65535: PP_BIND_PARAM_FOG_COLOR
+PrintParam(cls 12 ord 0) = 0: PP_BIND_PARAM_FOG_PARAMETERS
+PrintParam(cls 12 ord 99) = 99: PP_BIND_PARAM_FOG_PARAMETERS
+PrintParam(cls 12 ord 65535) = 65535: PP_BIND_PARAM_FOG_PARAMETERS
+PrintParam(cls 13 ord 0) = 0: PP_BIND_PARAM_POINT_PARAMETERS
+PrintParam(cls 13 ord 99) = 99: PP_BIND_PARAM_POINT_PARAMETERS
+PrintParam(cls 13 ord 65535) = 65535: PP_BIND_PARAM_POINT_PARAMETERS
+PrintParam(cls 14 ord 0) = 0: PP_BIND_PARAM_POINT_ATTENUATION
+PrintParam(cls 14 ord 99) = 99: PP_BIND_PARAM_POINT_ATTENUATION
+PrintParam(cls 14 ord 65535) = 65535: PP_BIND_PARAM_POINT_ATTENUATION
+PrintParam(cls 15 ord 0) = 0: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 7) = 7: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 10) = 10: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 99) = 99: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 123) = 123: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 1000) = 1000: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 65535) = 65535: PP_BIND_PARAM_DEPTH_RANGE
+PrintParam(cls 15 ord 70000) = 4464: PP_BIND_PARAM_DEPTH_RANGE
+PrintOutput(cls 0 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 0 ord 7) = 7: Error, binding not found.
+PrintOutput(cls 0 ord 10) = 10: Error, binding not found.
+PrintOutput(cls 0 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 0 ord 123) = 123: Error, binding not found.
+PrintOutput(cls 0 ord 1000) = 1000: Error, binding not found.
+PrintOutput(cls 0 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 0 ord 70000) = 4464: Error, binding not found.
+PrintOutput(cls 1 ord 0) = 0: PP_BIND_OUTPUT_RESULT_POSITION
+PrintOutput(cls 1 ord 99) = 99: PP_BIND_OUTPUT_RESULT_POSITION
+PrintOutput(cls 1 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_POSITION
+PrintOutput(cls 2 ord 0) = 0: PP_BIND_OUTPUT_RESULT_FOG_COORD
+PrintOutput(cls 2 ord 99) = 99: PP_BIND_OUTPUT_RESULT_FOG_COORD
+PrintOutput(cls 2 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_FOG_COORD
+PrintOutput(cls 3 ord 0) = 0: PP_BIND_OUTPUT_RESULT_POINT_SIZE
+PrintOutput(cls 3 ord 99) = 99: PP_BIND_OUTPUT_RESULT_POINT_SIZE
+PrintOutput(cls 3 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_POINT_SIZE
+PrintOutput(cls 4 ord 0) = 0: PP_BIND_OUTPUT_RESULT_COLOR:PP_FACE_FRONT:2
+PrintOutput(cls 4 ord 99) = 99: PP_BIND_OUTPUT_RESULT_COLOR:PP_FACE_FRONT:2
+PrintOutput(cls 4 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_COLOR:PP_FACE_FRONT:2
+PrintOutput(cls 5 ord 0) = 0: PP_BIND_OUTPUT_RESULT_SEC_COLOR:PP_FACE_BACK
+PrintOutput(cls 5 ord 99) = 99: PP_BIND_OUTPUT_RESULT_SEC_COLOR:PP_FACE_BACK
+PrintOutput(cls 5 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_SEC_COLOR:PP_FACE_BACK
+PrintOutput(cls 6 ord 0) = 0: PP_BIND_OUTPUT_RESULT_TEX_COORD:30
+PrintOutput(cls 6 ord 99) = 99: PP_BIND_OUTPUT_RESULT_TEX_COORD:30
+PrintOutput(cls 6 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_TEX_COORD:30
+PrintOutput(cls 7 ord 0) = 0: PP_BIND_OUTPUT_RESULT_DEPTH
+PrintOutput(cls 7 ord 99) = 99: PP_BIND_OUTPUT_RESULT_DEPTH
+PrintOutput(cls 7 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_DEPTH
+PrintOutput(cls 8 ord 0) = 0: PP_BIND_OUTPUT_RESULT_EYE_POSITION
+PrintOutput(cls 8 ord 99) = 99: PP_BIND_OUTPUT_RESULT_EYE_POSITION
+PrintOutput(cls 8 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_EYE_POSITION
+PrintOutput(cls 9 ord 0) = 0: PP_BIND_OUTPUT_RESULT_CLIP_VERTEX
+PrintOutput(cls 9 ord 99) = 99: PP_BIND_OUTPUT_RESULT_CLIP_VERTEX
+PrintOutput(cls 9 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_CLIP_VERTEX
+PrintOutput(cls 10 ord 0) = 0: PP_BIND_OUTPUT_RESULT_ATTRIB:18
+PrintOutput(cls 10 ord 99) = 99: PP_BIND_OUTPUT_RESULT_ATTRIB:18
+PrintOutput(cls 10 ord 65535) = 65535: PP_BIND_OUTPUT_RESULT_ATTRIB:18
+PrintOutput(cls 11 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 11 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 11 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 12 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 12 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 12 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 13 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 13 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 13 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 14 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 14 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 14 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 15 ord 0) = 0: Error, binding not found.
+PrintOutput(cls 15 ord 7) = 7: Error, binding not found.
+PrintOutput(cls 15 ord 10) = 10: Error, binding not found.
+PrintOutput(cls 15 ord 99) = 99: Error, binding not found.
+PrintOutput(cls 15 ord 123) = 123: Error, binding not found.
+PrintOutput(cls 15 ord 1000) = 1000: Error, binding not found.
+PrintOutput(cls 15 ord 65535) = 65535: Error, binding not found.
+PrintOutput(cls 15 ord 70000) = 4464: Error, binding not found.
+PrintTemp(cls 0 ord 0) = 0
+PrintTemp(cls 0 ord 7) = 7
+PrintTemp(cls 0 ord 10) = 10
+PrintTemp(cls 0 ord 99) = 99
+PrintTemp(cls 0 ord 123) = 123
+PrintTemp(cls 0 ord 1000) = 1000
+PrintTemp(cls 0 ord 65535) = 65535
+PrintTemp(cls 0 ord 70000) = 4464
+PrintTemp(cls 1 ord 0) = 0
+PrintTemp(cls 1 ord 99) = 99
+PrintTemp(cls 1 ord 65535) = 65535
+PrintTemp(cls 2 ord 0) = 0
+PrintTemp(cls 2 ord 99) = 99
+PrintTemp(cls 2 ord 65535) = 65535
+PrintTemp(cls 3 ord 0) = 0
+PrintTemp(cls 3 ord 99) = 99
+PrintTemp(cls 3 ord 65535) = 65535
+PrintTemp(cls 4 ord 0) = 0
+PrintTemp(cls 4 ord 99) = 99
+PrintTemp(cls 4 ord 65535) = 65535
+PrintTemp(cls 5 ord 0) = 0
+PrintTemp(cls 5 ord 99) = 99
+PrintTemp(cls 5 ord 65535) = 65535
+PrintTemp(cls 6 ord 0) = 0
+PrintTemp(cls 6 ord 99) = 99
+PrintTemp(cls 6 ord 65535) = 65535
+PrintTemp(cls 7 ord 0) = 0
+PrintTemp(cls 7 ord 99) = 99
+PrintTemp(cls 7 ord 65535) = 65535
+PrintTemp(cls 8 ord 0) = 0
+PrintTemp(cls 8 ord 99) = 99
+PrintTemp(cls 8 ord 65535) = 65535
+PrintTemp(cls 9 ord 0) = 0
+PrintTemp(cls 9 ord 99) = 99
+PrintTemp(cls 9 ord 65535) = 65535
+PrintTemp(cls 10 ord 0) = 0
+PrintTemp(cls 10 ord 99) = 99
+PrintTemp(cls 10 ord 65535) = 65535
+PrintTemp(cls 11 ord 0) = 0
+PrintTemp(cls 11 ord 99) = 99
+PrintTemp(cls 11 ord 65535) = 65535
+PrintTemp(cls 12 ord 0) = 0
+PrintTemp(cls 12 ord 99) = 99
+PrintTemp(cls 12 ord 65535) = 65535
+PrintTemp(cls 13 ord 0) = 0
+PrintTemp(cls 13 ord 99) = 99
+PrintTemp(cls 13 ord 65535) = 65535
+PrintTemp(cls 14 ord 0) = 0
+PrintTemp(cls 14 ord 99) = 99
+PrintTemp(cls 14 ord 65535) = 65535
+PrintTemp(cls 15 ord 0) = 0
+PrintTemp(cls 15 ord 7) = 7
+PrintTemp(cls 15 ord 10) = 10
+PrintTemp(cls 15 ord 99) = 99
+PrintTemp(cls 15 ord 123) = 123
+PrintTemp(cls 15 ord 1000) = 1000
+PrintTemp(cls 15 ord 65535) = 65535
+PrintTemp(cls 15 ord 70000) = 4464
+buffer 1: size=16 n_chars=16 own=1 interactive=0 bol=1 fill=0 status=0 chars='float x; /* '
+buffer 2: size=6 n_chars=6 own=1 interactive=0 bol=1 fill=0 status=0 chars='abcdef'
+buffer 3: size=6 n_chars=6 own=0 interactive=0 bol=1 fill=0 status=0 chars='int y;'
+after flush: n_chars=0
+PaParseComment('text
+more **/ rest') = 1 lines=1
+PaParseComment('x*/y') = 1 lines=0
+PaParseComment('a**b*/') = 1 lines=0
+PaParseComment('
+
+*/') = 1 lines=2
+flex buffers deleted
+compile source 0 level 0 rc=1
+symbol table present
+copyTable: levels=1 nextId=358 src nextId=358
+getTableString: Symbol Table by type:
+Attribs:
+
+Params:
+
+Outputs:
+
+Temps:
+
+getNewCompilationAllocator -> this+0x10: 1
+compile source 0 level 3 rc=1
+symbol table present
+copyTable: levels=1 nextId=358 src nextId=358
+getTableString: Symbol Table by type:
+Attribs:
+
+Params:
+0: PP_BIND_PARAM_PROGRAM_LOCAL:0
+    ("ua" Id: 361 Type: GL_FLOAT_VEC3_ARB)
+
+Outputs:
+0: PP_BIND_OUTPUT_RESULT_POSITION
+    ("gl_Position" Id: -1 Type: GL_FLOAT_VEC4_ARB)
+
+Temps:
+0:  ("f(f1;struct-S-vf3-f1[2]-mf21;" Id: -1 Type: GL_FLOAT)
+1:  ("x" Id: 364 Type: GL_FLOAT)
+2:  ("s.a" Id: 365 Type: GL_FLOAT_VEC3_ARB)
+3:  ("s.b[0]" Id: 365 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+4:  ("s.b[1]" Id: 365 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+5:  ("s.m" Id: 365 Type: GL_FLOAT_MAT2_ARB)
+7:  ("f(f1;struct-S-vf3-f1[2]-mf21;_0" Id: -1 Type: GL_FLOAT)
+8:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.a" Id: -1 Type: GL_FLOAT_VEC3_ARB)
+9:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.b[0]" Id: -1 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+10:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.b[1]" Id: -1 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+11:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.m" Id: -1 Type: GL_FLOAT_MAT2_ARB)
+13:  ("gl__CompilerTemp0_GL_FLOAT" Id: 0 Type: GL_FLOAT)
+14:  ("s.a" Id: 367 Type: GL_FLOAT_VEC3_ARB)
+15:  ("s.b[0]" Id: 367 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+16:  ("s.b[1]" Id: 367 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+17:  ("s.m" Id: 367 Type: GL_FLOAT_MAT2_ARB)
+19:  ("gl__CompilerTemp0_GL_FLOAT_MAT2_ARB" Id: 0 Type: GL_FLOAT_MAT2_ARB)
+21:  ("v" Id: 362 Type: GL_FLOAT_VEC4_ARB)
+22:  ("gl__CompilerTemp1_GL_FLOAT" Id: 1 Type: GL_FLOAT)
+
+getNewCompilationAllocator -> this+0x10: 1
+compile source 1 level 0 rc=1
+symbol table present
+copyTable: levels=1 nextId=358 src nextId=358
+getTableString: Symbol Table by type:
+Attribs:
+
+Params:
+
+Outputs:
+
+Temps:
+
+getNewCompilationAllocator -> this+0x10: 1
+compile source 1 level 3 rc=1
+symbol table present
+copyTable: levels=1 nextId=358 src nextId=358
+getTableString: Symbol Table by type:
+Attribs:
+
+Params:
+0: PP_BIND_PARAM_PROGRAM_LOCAL:0
+    ("u.a" Id: 361 Type: GL_FLOAT_VEC3_ARB)
+
+Outputs:
+0: PP_BIND_OUTPUT_RESULT_POSITION
+    ("gl_Position" Id: -1 Type: GL_FLOAT_VEC4_ARB)
+
+Temps:
+0:  ("f(f1;struct-S-vf3-f1[2]-mf21;" Id: -1 Type: GL_FLOAT)
+1:  ("x" Id: 364 Type: GL_FLOAT)
+2:  ("s.a" Id: 365 Type: GL_FLOAT_VEC3_ARB)
+3:  ("s.b[0]" Id: 365 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+4:  ("s.b[1]" Id: 365 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+5:  ("s.m" Id: 365 Type: GL_FLOAT_MAT2_ARB)
+7:  ("f(f1;struct-S-vf3-f1[2]-mf21;_0" Id: -1 Type: GL_FLOAT)
+8:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.a" Id: -1 Type: GL_FLOAT_VEC3_ARB)
+9:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.b[0]" Id: -1 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+10:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.b[1]" Id: -1 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+11:  ("f(f1;struct-S-vf3-f1[2]-mf21;_1.m" Id: -1 Type: GL_FLOAT_MAT2_ARB)
+13:  ("gl__CompilerTemp0_GL_FLOAT" Id: 0 Type: GL_FLOAT)
+14:  ("v" Id: 362 Type: GL_FLOAT_VEC4_ARB)
+15:  ("u.b[0]" Id: 361 Type: GL_FLOAT Array position: 0 (declared size: 2), Indices:0)
+16:  ("u.b[1]" Id: 361 Type: GL_FLOAT Array position: 1 (declared size: 2), Indices:1)
+17:  ("u.m" Id: 361 Type: GL_FLOAT_MAT2_ARB)
+19:  ("gl__CompilerTemp1_GL_FLOAT" Id: 1 Type: GL_FLOAT)
+
+getNewCompilationAllocator -> this+0x10: 1
+END

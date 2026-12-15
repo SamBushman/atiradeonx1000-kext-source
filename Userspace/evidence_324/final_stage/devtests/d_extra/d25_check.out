@@ -1,0 +1,7 @@
+85 ('FAULT_MISMATCH', 'stock_write_fault', 'rebuilt_other')
+24 ('FAULT_PARTIAL', 'stock_other', 'rebuilt_other')
+532 ('IDENTICAL', 'stock_other', 'rebuilt_other')
+413 ('REORDERED', 'stock_other', 'rebuilt_other')
+15 ('TIMEOUT', 'stock_other', 'rebuilt_other')
+FAULT_MISMATCH rows: 85  violations: 0
+RESULT: PASS

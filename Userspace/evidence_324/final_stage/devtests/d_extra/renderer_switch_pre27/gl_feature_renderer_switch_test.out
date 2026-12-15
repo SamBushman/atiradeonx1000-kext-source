@@ -1,0 +1,11 @@
+GL_VERSION 2.1 ATI-1.4.19
+control (plain first): first draw                    got 255,  0,  0 want 255,  0,  0 OK
+control (plain first): green after clear             got   0,255,  0 want   0,255,  0 OK
+dyn first: first draw                                got 255,  0,  0 want 255,  0,  0 OK
+dyn first: green after clear                         got   0,  0,  0 want   0,255,  0 MISMATCH
+dyn first: first draw                                got 255,  0,  0 want 255,  0,  0 OK
+dyn first: green after clear + glViewport            got   0,255,  0 want   0,255,  0 OK
+dyn first, repeated: first draw                      got 255,  0,  0 want 255,  0,  0 OK
+dyn first, repeated: green after clear               got   0,  0,  0 want   0,255,  0 MISMATCH
+RESULT: FAIL (2 mismatches)
+rc=1

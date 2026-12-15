@@ -1,0 +1,16 @@
+GL_VERSION 2.1 ATI-1.4.19
+RESULT uniform 'nothere' ret=-1 ns_per_call=11247
+RESULT uniform 'm[9]' ret=-1 ns_per_call=3649
+RESULT uniform 'm[1].x' ret=-1 ns_per_call=10691
+RESULT uniform 'u0.nope' ret=-1 ns_per_call=6030
+RESULT uniform 'f[40]' ret=-1 ns_per_call=6190
+RESULT uniform 'n[1][2]x' ret=-1 ns_per_call=7125
+RESULT uniform 'zz_long_name_not_present_in_program_0123456789' ret=-1 ns_per_call=13308
+RESULT attrib  'nothere' ret=-1 ns_per_call=5419
+RESULT attrib  'm[9]' ret=-1 ns_per_call=3814
+RESULT attrib  'm[1].x' ret=-1 ns_per_call=2733
+RESULT attrib  'u0.nope' ret=-1 ns_per_call=4530
+RESULT attrib  'f[40]' ret=-1 ns_per_call=2607
+RESULT attrib  'n[1][2]x' ret=-1 ns_per_call=5716
+RESULT attrib  'zz_long_name_not_present_in_program_0123456789' ret=-1 ns_per_call=6258
+rc=0

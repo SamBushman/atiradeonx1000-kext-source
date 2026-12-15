@@ -33,7 +33,8 @@ int main(int argc, char **argv) {
         base = (char *)a - strtoul(argv[2], 0, 16);
     }
     refill = (refill_t)(base + strtoul(argv[3], 0, 16));
-    list = (char **)(base + strtoul(argv[4], 0, 16));
+    if (argv[4][0] == '@') list = *(char ***)(base + strtoul(argv[4] + 1, 0, 16));   /* '@OFF': OFF is a pointer slot (head image: PTR__S_free_list_a7b7c0e4) that holds the table address */
+    else list = (char **)(base + strtoul(argv[4], 0, 16));
     if (argc > 6 && strcmp(argv[5], "bench") == 0) {      /* cost of the call itself (the guard of #225 sits on this path): COUNT calls of refill(8), ns per call */
         long i, cnt = atol(argv[6]);
         struct timeval t0, t1;

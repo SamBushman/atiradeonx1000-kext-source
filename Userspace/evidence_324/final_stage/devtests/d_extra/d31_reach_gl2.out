@@ -1,0 +1,13 @@
+GL_VERSION 2.1 ATI-1.4.19 | GLSL 1.20
+RESULT const-mat4-mul-fragcoord: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-mat4-var: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-mat3-mul: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-mat4-to-func: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-mat4-vec4-vec4: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-array-index-dyn: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+RESULT const-array-ctor-120: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+RESULT const-vec4-array: compile=FAILED reach307=no log='ERROR: 0:1: '[' :  this syntax requires #version 120 '
+RESULT const-mat4-passed-ret: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components is not handled c'
+RESULT const-mat2-mul: compile=OK reach307=no log=''
+REACH307 candidates=10 hit=6
+rc=0

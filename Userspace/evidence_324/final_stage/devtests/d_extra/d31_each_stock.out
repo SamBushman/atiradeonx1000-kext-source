@@ -1,0 +1,15 @@
+cand 0 rc=138
+cand 1 rc=138
+RESULT const-mat3-mul: compile=FAILED reach307=YES log='ERROR: 0:1: TPPStreamCompiler::getOperandAsSourceVar: constant array larger than 4 components 
+cand 2 rc=0
+cand 3 rc=138
+cand 4 rc=138
+RESULT const-array-index-dyn: compile=FAILED reach307=no log='ERROR: 0:1: 'const float' : cannot declare arrays of this type '
+cand 5 rc=0
+RESULT const-array-ctor-120: compile=FAILED reach307=no log='ERROR: 0:1: 'const float' : cannot declare arrays of this type '
+cand 6 rc=0
+RESULT const-vec4-array: compile=FAILED reach307=no log='ERROR: 0:1: 'const 4-component vector of float' : cannot declare arrays of this type '
+cand 7 rc=0
+cand 8 rc=138
+RESULT const-mat2-mul: compile=OK reach307=no log=''
+cand 9 rc=0
