@@ -139,6 +139,9 @@ def main():
                 f = fn.get((corpus, nm))
                 if f is None:
                     continue
+                if on_head.startswith('provisional'):
+                    f['notes'].append('run %s: %s - not credited until the rerun' % (run_id, on_head))
+                    continue
                 if on_head != 'yes':
                     f['notes'].append('run %s on a different image: not counted' % run_id)
                     continue
@@ -262,7 +265,7 @@ def main():
             else:
                 st = 'NO-EVIDENCE'
         f['trace'] = trc.get((f['corpus'], f['name']), '-')
-        if f['trace'] != '-' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
+        if f['trace'] == 'head' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
             f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))
             f['evid'].append('Userspace/proof_inputs/trace/trace_rows.tsv')
             st = 'TRACE-EQUIVALENT'
@@ -295,6 +298,8 @@ def main():
     L.append('| **all** | %d | %s | %d |' % (total, ' | '.join(str(sum(cnt[(k, s)] for k, _ in CORPORA)) for s in STATES), closed))
     L.append('')
     tr = collections.Counter((f['corpus'], f['trace']) for f in fn.values() if f['trace'] != '-')
+    ntr = sum(v for (k_, im), v in tr.items() if im == 'pre-head')
+    L.append('**%d rows trace-equivalent on a STALE image (3c4e11b1, not the head), not a state and not in the table above; %d libGL rows are TRACE-EQUIVALENT on the head image.**\n' % (ntr, tr[('libGL', 'head')]))
     L.append('## TRACE-EQUIVALENT (not closed; coordinator decides)\n')
     L.append('Rows with an agreeing unicorn trace-differential (Tools/userspace/proof_trace.py). `head` = re-executed on the head image (libGL stub check, mismatch control 0/890); `pre-head` = F censuses on the 3c4e11b1 image, stale. Rows that are also closed or hold an open DIFF are listed in the overlay column only.\n')
     L.append('| corpus | rows with trace evidence (head) | (pre-head) | of which state TRACE-EQUIVALENT |')
