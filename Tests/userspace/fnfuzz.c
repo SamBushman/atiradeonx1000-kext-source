@@ -363,10 +363,12 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
    libc only through g_sf, whose addresses are static-initialiser data relocations that dyld binds at load time (no lazy stub); (3) the per-child pid for FNFUZZ_MASKPID is read in child() before the
    alarm is armed. The debug dumps (WATCHDUMP, RECDUMP, RETDUMP, VERBOSE) still call stdio / ualarm from the handler: they are opt-in debugging aids, not async-signal-safe. */
 static struct { int watchdump, recdump, retdump, verbose; char retdump_path[300]; } g_rcfg;
-static struct { ssize_t (*wr)(int, const void *, size_t); void (*ex)(int); void *(*ms)(void *, int, size_t); void *(*mc)(void *, const void *, size_t); } g_sf = { write, _exit, memset, memcpy };
+static struct { ssize_t (*wr)(int, const void *, size_t); void (*ex)(int); void *(*ms)(void *, int, size_t); void *(*mc)(void *, const void *, size_t); } g_sf;   /* set in report_cfg_init from dlsym: the real function addresses, NOT the lazy stubs (gcc folds a static initialiser of function addresses back into direct calls to the stubs: checked with otool on the G5 build) */
 static int heap_masked(unsigned wi);
 static void report_cfg_init(void) {
     const char *e;
+    g_sf.wr = (ssize_t (*)(int, const void *, size_t))dlsym(RTLD_DEFAULT, "write"); g_sf.ex = (void (*)(int))dlsym(RTLD_DEFAULT, "_exit"); g_sf.ms = (void *(*)(void *, int, size_t))dlsym(RTLD_DEFAULT, "memset"); g_sf.mc = (void *(*)(void *, const void *, size_t))dlsym(RTLD_DEFAULT, "memcpy");
+    if (!g_sf.wr || !g_sf.ex || !g_sf.ms || !g_sf.mc) { fprintf(stderr, "FATAL report_cfg_init: dlsym failed\n"); _exit(2); }
     g_rcfg.watchdump = getenv("FNFUZZ_WATCHDUMP") != NULL; g_rcfg.recdump = getenv("FNFUZZ_RECDUMP") != NULL; g_rcfg.verbose = getenv("FNFUZZ_VERBOSE") != NULL;
     e = getenv("FNFUZZ_RETDUMP"); g_rcfg.retdump = e != NULL; if (e) { strncpy(g_rcfg.retdump_path, e, sizeof g_rcfg.retdump_path - 1); g_rcfg.retdump_path[sizeof g_rcfg.retdump_path - 1] = 0; }
     (void)heap_masked(0);   /* its FNFUZZ_MASKHEAP / FNFUZZ_MASKWORDS parsing is lazy: run it now, not in the handler */
