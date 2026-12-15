@@ -781,8 +781,16 @@ int _glUniformMatrix4fvARB_Comp(glContext, location, count, transpose, value)
      0x30 apart, the #310 overlap bug); that product reaches 2^32 only at count 0x5555556, so for count 0x4000000 / 0x8000000 the stock asks _gleAddListItem for
      ~3 GB, the realloc fails and it returns without writing. count * 0x40 + 8 reaches 2^32 already at count 0x4000000 (0x40 * 0x4000000 = 2^32): it wrapped to 8, the allocation succeeded
      with a tiny record and the copy loop wrote count * 64 bytes (heap overrun, SIGBUS). A size that does not fit in 32 bits can never be allocated: take the stock's
-     failed-allocation path (return 0, nothing written). Every count whose size fits is unchanged (the allocation itself may still fail, as in the stock). */
+     failed-allocation path: ask _gleAddListItem for the stock's 0xc0000008 bytes (the realloc fails, which sets GL_OUT_OF_MEMORY and returns 0 exactly as in the
+     stock; a 32-bit process can never get 3 GB), then return without writing. If it ever did succeed the record is left as an empty one (count 0). Sizes that fit
+     are unchanged (the allocation itself may still fail, as in the stock). */
   if ((uint)count > 0x3ffffff) {
+    listRecordThenWriteCursor = (undefined4 *)
+             _gleAddListItem(glContext,PTR__glUniformMatrix4fvARB_ListExec_001102b8,0xc0000008);
+    if (listRecordThenWriteCursor != (undefined4 *)0x0) {
+      listRecordThenWriteCursor[1] = 0;
+      *listRecordThenWriteCursor = location;
+    }
     return 0;
   }
   listRecordThenWriteCursor = (undefined4 *)
