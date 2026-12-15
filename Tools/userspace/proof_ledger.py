@@ -14,6 +14,8 @@ STATES (only these; nothing is upgraded on inference - a function with no demons
                          AND block coverage recorded for this function (runs.tsv column cov). No coverage exists anywhere yet, so none can reach this state.
   DOCUMENTED-DEVIATION   listed in Userspace/DEVIATIONS.tsv with a TEST that is not MISSING
   INTEGRATION-COVERED    exercised by a whole-stack suite with a COVERAGE=1 twin (Userspace/proof_inputs/integration.tsv)
+  TRACE-EQUIVALENT       NOT CLOSED (coordinator decides): F's unicorn trace-differential agrees on every trial incl. normal returns (Tools/userspace/proof_trace.py,
+                         Userspace/proof_inputs/trace/); image column says 'head' (re-executed on the head image) or 'pre-head' (3c4e11b1 image, stale). Replaces NO-EVIDENCE/UNCOVERED and agreement-only NOT-ESTABLISHED (never an open DIFF or an evidence-stated 'not established').
   UNCOVERED              an evidence file says the stock-copy control differs for this row (the test cannot see a rebuilt defect there)
   NOT-ESTABLISHED        evidence exists but does not close it: an unclassified or open DIFF, an evidence line saying 'not established', or agreement in a run that has no
                          per-function control and no coverage
@@ -27,7 +29,7 @@ import argparse, collections, csv, os, re, subprocess, sys
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -86,6 +88,13 @@ def main():
                 for p in read_tsv(os.path.join(sd, fnm)):
                     if len(p) >= 3:
                         smt[(p[0], p[1])] = p[2]
+    trc = {}
+    tf = os.path.join(PI, 'trace', 'trace_rows.tsv')
+    if os.path.exists(tf):
+        for p in read_tsv(tf):
+            if len(p) >= 3 and not p[0].startswith('#'):
+                if (p[0], p[1]) not in trc or p[2] == 'head':
+                    trc[(p[0], p[1])] = p[2]
     for k, v in smt.items():
         if k in fn:
             fn[k]['smt'] = v
@@ -250,15 +259,20 @@ def main():
                     f['notes'].append('agreement only: no block coverage, no per-function control proof, uninformative trials not separated')
             else:
                 st = 'NO-EVIDENCE'
+        f['trace'] = trc.get((f['corpus'], f['name']), '-')
+        if f['trace'] != '-' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
+            f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))
+            f['evid'].append('Userspace/proof_inputs/trace/trace_rows.tsv')
+            st = 'TRACE-EQUIVALENT'
         f['state'] = st
 
     # ---- write ledger
     with open(os.path.join(R, a.out), 'w') as o:
-        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\n')
+        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\n')
         for f in fn.values():
             ev = ';'.join(dict.fromkeys(f['evid']))[:600]
             o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:500],
-                               f['diffev'], f['static'], f['head'], f['smt']]) + '\n')
+                               f['diffev'], f['static'], f['head'], f['smt'], f['trace']]) + '\n')
 
     # ---- scoreboard
     total = len(fn)
@@ -277,6 +291,14 @@ def main():
         c = sum(cnt[(key, s)] for s in CLOSED)
         L.append('| %s | %d | %s | %d |' % (key, n, ' | '.join(str(cnt[(key, s)]) for s in STATES), c))
     L.append('| **all** | %d | %s | %d |' % (total, ' | '.join(str(sum(cnt[(k, s)] for k, _ in CORPORA)) for s in STATES), closed))
+    L.append('')
+    tr = collections.Counter((f['corpus'], f['trace']) for f in fn.values() if f['trace'] != '-')
+    L.append('## TRACE-EQUIVALENT (not closed; coordinator decides)\n')
+    L.append('Rows with an agreeing unicorn trace-differential (Tools/userspace/proof_trace.py). `head` = re-executed on the head image (libGL stub check, mismatch control 0/890); `pre-head` = F censuses on the 3c4e11b1 image, stale. Rows that are also closed or hold an open DIFF are listed in the overlay column only.\n')
+    L.append('| corpus | rows with trace evidence (head) | (pre-head) | of which state TRACE-EQUIVALENT |')
+    L.append('|---|---:|---:|---:|')
+    for k, _ in CORPORA:
+        L.append('| %s | %d | %d | %d |' % (k, tr[(k, 'head')], tr[(k, 'pre-head')], cnt[(k, 'TRACE-EQUIVALENT')]))
     L.append('')
     L.append('## Evidence classes behind the not-closed states\n')
     de = collections.Counter((f['corpus'], f['diffev']) for f in fn.values())

@@ -1,0 +1,4 @@
+NOCELL _CGLSetCurrentContext stock rebuilt
+NOCALL _CGLGetCurrentContext ('FAULT', [('C', '_pthread_getspecific', (0, 4098, 4099, 4100, 4101, 4102, 4103, 4104))], 4609434218613702656, -96, [('F', 'write', 31479)]) | ('FAULT', [('C', '_pthread_getspecific', (0, 4098, 4099, 4100, 4101, 4102, 4103, 4104))], 4609434218613702656, -96, [('F', 'write', 31479)])
+distinct slots reached (stock): 682
+stubs 890, identical tail-call records 888, no cell/other 2
