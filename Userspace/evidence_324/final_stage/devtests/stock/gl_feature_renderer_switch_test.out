@@ -1,1 +1,4 @@
+GL_VERSION 1.5 ATI-1.4.19
+SKIP: run-time array indexing needs the GLSL 1.20 backport
+RESULT: PASS (skipped)
 rc=0

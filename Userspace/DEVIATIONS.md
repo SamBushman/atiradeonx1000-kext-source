@@ -62,3 +62,22 @@ Test status codes: **SELF** = test has expected values and prints OK/WRONG or RE
 ## Gaps found while writing this register (next: tests)
 - D01/D02/D07/D29/D30/D31: test written Dec 15 (`gl_deviation_test`), PASS on the rebuilt stack, controls for the extension list FAIL as they must.
 - D16, D25, D27, D32: no automated test yet (see status column).
+
+## Recorded results on two userspace sets (fork G, Dec 15)
+Raw outputs, row verdicts and the set md5s: `Userspace/evidence_324/final_stage/devtests/` (README.md, SUMMARY_cgl_tests.tsv, SUMMARY_probes.tsv, rows_*.tsv, gl2/, stock/). Ledger function names per entry: `Userspace/evidence_324/final_stage/deviation_ledger_names.tsv`. Sets: `gl2` = installed rebuilt set (NOT the newest head images; head bb5744bd GLDriver etc. differ, not tested here), `stock` = the stock userspace, same stock kext in both.
+
+| entry | test | rebuilt (gl2) | stock (control) | credit |
+|---|---|---|---|---|
+| D01 D02 D07 | gl_deviation_test | PASS 0 wrong of 18 | FAIL 6 wrong of 18 | yes (stock differs) |
+| D21 | issue310_uniformmatrix4_list_test | PASS 576/576 | FAIL (mismatches) | yes |
+| D22 | gl_feature_accum_test | PASS | FAIL 2 of 3 (252, 62/62/60) | yes |
+| D23 | gl_feature_texturelod_range_test | PASS | FAIL | yes |
+| D24 | gl_feature_pointsprite_test | PASS | FAIL 2 mismatches | yes |
+| D03 | mrt_probe (19 rows) | 19 PASS | 3 FAIL | yes; no negative control for rejecting the 4th attachment on stock beyond these 3 rows |
+| D05 | srgb_probe (29 rows) | 29 PASS | 24 FAIL | yes |
+| D06 | pointcoord_probe (7 rows) | 6 PASS | 1 FAIL + 5 not run (stock fails to build the program) | yes |
+| D15 (part) | nsu_probe (29 rows) | 22 PASS | 9 FAIL (build failed) + rest not run | yes for the non-square matrix types; other D15 functions via glsl_probe rows |
+| D08 D09 D10 D11 D12 D13 D14 D15 D18 D19 D26 | glsl_probe (255 rows, row groups in SUMMARY_probes.tsv) | all PASS | 190 of 255 FAIL (per-group counts in SUMMARY_probes.tsv) | yes where stock-FAIL count > 0 for the group; D09 4 of 11, D08 1 of 5 (weak) |
+| D20 | gl_feature_renderer_switch_test | PASS 0 mismatches | SKIP (stock cannot run dyn-index program) | NOT credited: no stock FAIL, the test skips on stock |
+| D29 D30 D31 | gl_deviation_test | PASS | PASS (same) | NOT credited: the test does not discriminate; D30/D31 shader reach still not established |
+| D16 D25 D27 D28 D17 | no test run yet | | | still missing |
