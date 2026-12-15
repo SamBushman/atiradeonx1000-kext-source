@@ -1,0 +1,2 @@
+#corpus	function	note
+GLEngine	_glUniformMatrix4fvARB_CompExec	DIFF classified (Dec 15): 14/300 trials differ (copy control 0); in 9 of the 14 the display-list cursor at arena 0x6400 differs by exactly count*0x10 = the 0x40 vs 0x30 per-matrix stride of D21/#310 in the callee _glUniformMatrix4fvARB_Comp; the other 5 have count >= 0x200 (allocation/flush path). Inherits D21 through its callee; not credited (register names only Comp) - evidence/GLEngine_CompExec/cursor_delta.tsv

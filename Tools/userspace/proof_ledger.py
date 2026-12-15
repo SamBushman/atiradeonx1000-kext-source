@@ -32,6 +32,13 @@ MINTRIALS = 50     # DEFINITIONS.md: VERIFIED-DIFFERENTIAL needs >= 50 informati
 SHORT = set()
 EXCL = {}
 NOCTL = {}
+NOTES = {}
+def _load_notes(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'notes_extra.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 3 and not l.startswith('#'): NOTES[(q[0], q[1])] = q[2]
 def _load_noctl(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'no_control_pair.tsv')
     if os.path.exists(p):
@@ -75,6 +82,7 @@ def main():
     _load_short(R)
     _load_excl(R)
     _load_noctl(R)
+    _load_notes(R)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -315,6 +323,7 @@ def main():
             st = 'COVERED-SHORT-EXTENT'
         if st == 'VERIFIED-DIFFERENTIAL' and (f['corpus'], f['name']) in NOCTL:
             f['notes'].append(NOCTL[(f['corpus'], f['name'])]); st = 'NOT-ESTABLISHED'
+        if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in EXCL:
             q = EXCL[(f['corpus'], f['name'])]
             f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]

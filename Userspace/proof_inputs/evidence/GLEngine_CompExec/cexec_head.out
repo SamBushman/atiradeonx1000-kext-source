@@ -1,0 +1,1175 @@
+AT _glUniformMatrix4fvARB_CompExec          trial 0 mode 0: stock st=11 r3=00000000 dg=3c54fec4 | rebuilt st=11 r3=00000000 dg=d196d656 | args 0 5000d290 7 87bf5e9b 7bf67f4f
+AT _glUniformMatrix4fvARB_CompExec          trial 1 mode 0: stock st=10 r3=00000000 dg=a5278226 | rebuilt st=10 r3=00000000 dg=a5278226 | args 46a09b21 f 0 8000000 0
+fnfuzz_F344b(21178) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21178) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21187) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21187) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21201) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21201) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 2 mode 0: stock st=0 r3=50001000 dg=9963a081 | rebuilt st=0 r3=50001000 dg=9963a081 | args 5001001c 0 845 6be4ddac 0
+AT _glUniformMatrix4fvARB_CompExec          trial 3 mode 0: stock st=11 r3=00000000 dg=e984a140 | rebuilt st=11 r3=00000000 dg=9ea7a51e | args 0 2000 c 4 5d228f96
+fnfuzz_F344b(21245) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21245) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21269) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21269) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21285) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21285) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 4 mode 0: stock st=0 r3=50001000 dg=b308c6a3 | rebuilt st=0 r3=50001000 dg=b308c6a3 | args 9 1000000 800000 0 fffffff5
+fnfuzz_F344b(21298) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21298) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21311) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21311) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21330) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21330) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 5 mode 0: stock st=0 r3=50001000 dg=4d1c67a2 | rebuilt st=0 r3=50001000 dg=4d1c67a2 | args 50009eb0 50009910 3ff ef2 7
+fnfuzz_F344b(21335) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21335) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21345) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21345) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21350) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21350) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 6 mode 0: stock st=0 r3=50001000 dg=d56651d7 | rebuilt st=0 r3=50001000 dg=d56651d7 | args 5001d8dc 5000807c c970f77e 5000bf44 0
+fnfuzz_F344b(21353) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21353) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21359) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21359) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21365) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21365) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 7 mode 0: stock st=0 r3=50001000 dg=14fabd69 | rebuilt st=0 r3=50001000 dg=14fabd69 | args fffffffe fffffffd 20eb83f8 5000a600 8059abbd
+AT _glUniformMatrix4fvARB_CompExec          trial 8 mode 0: stock st=10 r3=00000000 dg=f0d4aa7c | rebuilt st=10 r3=00000000 dg=f0d4aa7c | args 2 d491d238 0 e f
+AT _glUniformMatrix4fvARB_CompExec          trial 9 mode 0: stock st=10 r3=00000000 dg=8a260df2 | rebuilt st=10 r3=00000000 dg=8a260df2 | args 9fca6bf9 4 0 f11af2cb 0
+AT _glUniformMatrix4fvARB_CompExec          trial 10 mode 0: stock st=10 r3=00000000 dg=c028c86e | rebuilt st=10 r3=00000000 dg=c028c86e | args 5001bcf0 119ce8a7 0 2 7
+AT _glUniformMatrix4fvARB_CompExec          trial 11 mode 0: stock st=10 r3=00000000 dg=b327a2f2 | rebuilt st=10 r3=00000000 dg=6e1098e4 | args 10 0 1 1fff 0
+fnfuzz_F344b(21460) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21460) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21469) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21469) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21477) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21477) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 12 mode 0: stock st=0 r3=50001000 dg=58c14d32 | rebuilt st=0 r3=50001000 dg=58c14d32 | args 500154d8 fffffff5 b3043b31 e 8
+fnfuzz_F344b(21492) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21492) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21503) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21503) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21513) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21513) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 13 mode 0: stock st=0 r3=50001000 dg=28a19528 | rebuilt st=0 r3=50001000 dg=28a19528 | args fffffff6 1000 52a65000 fffffff0 6
+fnfuzz_F344b(21528) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21528) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21536) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21536) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21545) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21545) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 14 mode 0: stock st=0 r3=50001000 dg=4f1644a6 | rebuilt st=0 r3=50001000 dg=4f1644a6 | args 50009d28 2 fffffff0 caa45cb7 0
+AT _glUniformMatrix4fvARB_CompExec          trial 15 mode 0: stock st=11 r3=00000000 dg=4e3a833f | rebuilt st=11 r3=00000000 dg=e1049f6d | args 0 3 10 c172598 4000000
+AT _glUniformMatrix4fvARB_CompExec          trial 16 mode 0: stock st=10 r3=00000000 dg=a3de1af0 | rebuilt st=10 r3=00000000 dg=2734664f | args 50019e88 1 6 8000 4
+AT _glUniformMatrix4fvARB_CompExec          trial 17 mode 0: stock st=10 r3=00000000 dg=29eabca5 | rebuilt st=10 r3=00000000 dg=29eabca5 | args 50008868 10000000 0 0 7
+fnfuzz_F344b(21629) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21629) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21634) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21634) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21638) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21638) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 18 mode 0: stock st=0 r3=50001000 dg=b0cf1ac0 | rebuilt st=0 r3=50001000 dg=b0cf1ac0 | args fffffff8 fffffffa 53474853 8ad524f6 1fff
+AT _glUniformMatrix4fvARB_CompExec          trial 19 mode 0: stock st=10 r3=00000000 dg=40475858 | rebuilt st=10 r3=00000000 dg=40475858 | args 5000e1c8 ea97dc25 0 c 0
+fnfuzz_F344b(21669) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21669) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21676) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21676) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21683) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21683) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 20 mode 0: stock st=0 r3=50001000 dg=e93495e8 | rebuilt st=0 r3=50001000 dg=e93495e8 | args 5000a304 1ff ed93100b fffffffa 3ffff
+fnfuzz_F344b(21705) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21705) malloc: *** set a breakpoint in szone_error to debug
+DT _glUniformMatrix4fvARB_CompExec          trial 21 mode 0: stock st=10 r3=00000000 dg=cc2866b0 | rebuilt st=0 r3=50001000 dg=6f566d84 | args 4 eb6 200 3fffffff 6
+AT _glUniformMatrix4fvARB_CompExec          trial 22 mode 0: stock st=11 r3=00000000 dg=5d57bbbb | rebuilt st=11 r3=00000000 dg=68aad9e2 | args af6 fffffff4 b a 5c0bf2ed
+fnfuzz_F344b(21747) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21747) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21753) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21753) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21757) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21757) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 23 mode 0: stock st=0 r3=50001000 dg=06a9dc84 | rebuilt st=0 r3=50001000 dg=06a9dc84 | args 0 2 fffffff5 5 50015f10
+fnfuzz_F344b(21766) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21766) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21769) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21769) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21779) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21779) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 24 mode 0: stock st=0 r3=50001000 dg=675054e4 | rebuilt st=0 r3=50001000 dg=675054e4 | args 4 fffffff5 c43 6c8 fffffffa
+fnfuzz_F344b(21788) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21794) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21794) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21805) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21805) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 25 mode 0: stock st=0 r3=50001000 dg=fcc43cf9 | rebuilt st=0 r3=50001000 dg=fcc43cf9 | args ff37d18d fffffffa 50014808 1aeaf9f6 20000000
+fnfuzz_F344b(21816) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21816) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21829) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21829) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21831) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21831) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 26 mode 0: stock st=0 r3=50001000 dg=54e832bc | rebuilt st=0 r3=50001000 dg=54e832bc | args 6d 3 a42ff3f2 3ac53793 6
+fnfuzz_F344b(21839) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21839) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21842) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21842) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21848) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21848) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 27 mode 0: stock st=0 r3=50001000 dg=7f11f5d0 | rebuilt st=0 r3=50001000 dg=7f11f5d0 | args 5c6663b1 50017908 358be4e9 10000000 0
+AT _glUniformMatrix4fvARB_CompExec          trial 28 mode 0: stock st=10 r3=00000000 dg=913db1b6 | rebuilt st=10 r3=00000000 dg=1488c233 | args 0 c 7 ab4 2c5
+fnfuzz_F344b(21886) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21886) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21898) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21898) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21908) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21908) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 29 mode 0: stock st=0 r3=50001000 dg=3b719d77 | rebuilt st=0 r3=50001000 dg=3b719d77 | args 0 fdcd8999 9684e61f 8 759b852d
+fnfuzz_F344b(21916) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21916) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21926) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21926) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21930) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21930) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 30 mode 0: stock st=0 r3=50001000 dg=696a766c | rebuilt st=0 r3=50001000 dg=696a766c | args 500141e4 0 1d00d796 400000 d
+AT _glUniformMatrix4fvARB_CompExec          trial 31 mode 0: stock st=10 r3=00000000 dg=ba69ef10 | rebuilt st=10 r3=00000000 dg=ba69ef10 | args 3 fffffff0 0 4 0
+AT _glUniformMatrix4fvARB_CompExec          trial 32 mode 0: stock st=10 r3=00000000 dg=e68bb689 | rebuilt st=10 r3=00000000 dg=f89e146d | args fffffff7 c b 1000 5
+fnfuzz_F344b(21987) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21987) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(21993) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(21993) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22006) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22006) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 33 mode 0: stock st=0 r3=50001000 dg=47847664 | rebuilt st=0 r3=50001000 dg=47847664 | args 500039e4 0 5001ed98 10000 7fffffff
+fnfuzz_F344b(22012) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22012) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22019) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22019) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22025) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22025) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 34 mode 0: stock st=0 r3=50001000 dg=cb04e956 | rebuilt st=0 r3=50001000 dg=cb04e956 | args 5000daa4 9 400000 50009414 fffffffe
+AT _glUniformMatrix4fvARB_CompExec          trial 35 mode 0: stock st=10 r3=00000000 dg=9bdc80cb | rebuilt st=10 r3=00000000 dg=6f209348 | args fffffffd 500089dc 3 0 10
+fnfuzz_F344b(22052) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22052) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22058) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22058) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22064) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22064) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 36 mode 0: stock st=0 r3=50001000 dg=057ddf98 | rebuilt st=0 r3=50001000 dg=057ddf98 | args 500039f4 0 9fc 20000000 0
+fnfuzz_F344b(22093) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22093) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22099) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22099) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22104) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22104) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 37 mode 0: stock st=0 r3=50001000 dg=7978dc52 | rebuilt st=0 r3=50001000 dg=7978dc52 | args 1000000 1 10000 39597910 9f4383d4
+fnfuzz_F344b(22134) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22134) malloc: *** set a breakpoint in szone_error to debug
+DT _glUniformMatrix4fvARB_CompExec          trial 38 mode 0: stock st=0 r3=50001000 dg=d4989e24 | rebuilt st=0 r3=50001000 dg=8f10ac29 | args 1 e 200 4c5def5d 800000
+AT _glUniformMatrix4fvARB_CompExec          trial 39 mode 0: stock st=10 r3=00000000 dg=f6b8d596 | rebuilt st=10 r3=00000000 dg=f6b8d596 | args 5000a454 e05 0 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 40 mode 0: stock st=10 r3=00000000 dg=a6f2a62e | rebuilt st=10 r3=00000000 dg=a6f2a62e | args d9c0aa7c 400 0 61b0fbb9 0
+AT _glUniformMatrix4fvARB_CompExec          trial 41 mode 0: stock st=11 r3=00000000 dg=90aa2e2a | rebuilt st=11 r3=00000000 dg=90aa2e2a | args 50008a90 a 0 d1cb212f fffffffb
+AT _glUniformMatrix4fvARB_CompExec          trial 42 mode 0: stock st=11 r3=00000000 dg=e31bf238 | rebuilt st=11 r3=00000000 dg=0f9e5a89 | args 7fff fffffff0 2 b 3d08efd9
+fnfuzz_F344b(22232) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22237) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22237) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22250) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22250) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 43 mode 0: stock st=0 r3=50001000 dg=0853296a | rebuilt st=0 r3=50001000 dg=0853296a | args 676faa17 0 fffffff8 4 10
+AT _glUniformMatrix4fvARB_CompExec          trial 44 mode 0: stock st=11 r3=00000000 dg=c0eadc42 | rebuilt st=11 r3=00000000 dg=c0eadc42 | args 50015f28 0 0 f 10000000
+fnfuzz_F344b(22273) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22273) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22278) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22278) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22284) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22284) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 45 mode 0: stock st=0 r3=50001000 dg=5164ec88 | rebuilt st=0 r3=50001000 dg=5164ec88 | args 5001cf20 10 2000 0 9997db63
+fnfuzz_F344b(22292) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22292) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22300) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22300) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22312) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22312) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 46 mode 0: stock st=0 r3=50001000 dg=9f4c6a54 | rebuilt st=0 r3=50001000 dg=9f4c6a54 | args 500183f8 90d6043f 1000000 e96839fb fffffffb
+fnfuzz_F344b(22317) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22317) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22330) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22330) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22341) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22341) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 47 mode 0: stock st=0 r3=50001000 dg=073984b1 | rebuilt st=0 r3=50001000 dg=073984b1 | args 5000d070 0 e230a394 1b19b01a 10000
+AT _glUniformMatrix4fvARB_CompExec          trial 48 mode 0: stock st=10 r3=00000000 dg=30ddf7e5 | rebuilt st=10 r3=00000000 dg=1b9e7657 | args 6 f 4 40000 7
+fnfuzz_F344b(22369) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22369) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22383) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22383) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22386) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22386) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 49 mode 0: stock st=0 r3=50001000 dg=fc61318f | rebuilt st=0 r3=50001000 dg=fc61318f | args 0 0 fffffffd 50014cac 0
+fnfuzz_F344b(22395) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22395) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22402) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22402) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22405) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22405) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 50 mode 0: stock st=0 r3=50001000 dg=5d74b256 | rebuilt st=0 r3=50001000 dg=5d74b256 | args 0 45c9a636 fffffff7 800000 fffffffd
+fnfuzz_F344b(22415) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22415) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22422) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22422) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22426) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22426) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 51 mode 0: stock st=0 r3=50001000 dg=2a50e3a8 | rebuilt st=0 r3=50001000 dg=2a50e3a8 | args 80000 fffffff3 5001a3f8 4bd0c5db 0
+AT _glUniformMatrix4fvARB_CompExec          trial 52 mode 0: stock st=10 r3=00000000 dg=424de5ba | rebuilt st=10 r3=00000000 dg=424de5ba | args 1000 10 0 8000 0
+AT _glUniformMatrix4fvARB_CompExec          trial 53 mode 0: stock st=10 r3=00000000 dg=1813dd7c | rebuilt st=10 r3=00000000 dg=4dbcb911 | args 50008c94 ffffffff 0 fffffff5 5001d3f0
+AT _glUniformMatrix4fvARB_CompExec          trial 54 mode 0: stock st=10 r3=00000000 dg=f52156c5 | rebuilt st=10 r3=00000000 dg=4a5a9d29 | args 50003e40 50011f4c 8 8000 0
+DT _glUniformMatrix4fvARB_CompExec          trial 55 mode 0: stock st=0 r3=50001000 dg=3c86ce61 | rebuilt st=0 r3=50001000 dg=8cad4ec0 | args 50015adc 0 4 9 500105bc
+fnfuzz_F344b(22521) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22521) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22532) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22532) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22539) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22539) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 56 mode 0: stock st=0 r3=50001000 dg=d98765ee | rebuilt st=0 r3=50001000 dg=d98765ee | args 0 d 3fffffff d 0
+fnfuzz_F344b(22540) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22540) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22548) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22548) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22559) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22559) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 57 mode 0: stock st=0 r3=50001000 dg=e80cc6de | rebuilt st=0 r3=50001000 dg=e80cc6de | args c 0 7fff 8ad38267 0
+fnfuzz_F344b(22568) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22568) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22572) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22572) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22586) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22586) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 58 mode 0: stock st=0 r3=50001000 dg=6e82d12e | rebuilt st=0 r3=50001000 dg=6e82d12e | args 5000aa24 729c2a91 fffffffe 165 1000
+AT _glUniformMatrix4fvARB_CompExec          trial 59 mode 0: stock st=10 r3=00000000 dg=717f011e | rebuilt st=10 r3=00000000 dg=da1d5841 | args 725af9c5 d81b8a96 c 6e681294 0
+AT _glUniformMatrix4fvARB_CompExec          trial 60 mode 0: stock st=10 r3=00000000 dg=0d8ccba2 | rebuilt st=10 r3=00000000 dg=0d8ccba2 | args 50009d74 5439cd24 0 527ddea3 0
+AT _glUniformMatrix4fvARB_CompExec          trial 61 mode 0: stock st=10 r3=00000000 dg=ce34fc51 | rebuilt st=10 r3=00000000 dg=ce34fc51 | args 0 3ff 0 20000000 8
+fnfuzz_F344b(22687) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22687) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22691) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22691) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22697) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22697) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 62 mode 0: stock st=0 r3=50001000 dg=81f3266e | rebuilt st=0 r3=50001000 dg=81f3266e | args 5000720c 0 50014c48 a8e3eae8 100
+AT _glUniformMatrix4fvARB_CompExec          trial 63 mode 0: stock st=10 r3=00000000 dg=d7fe177a | rebuilt st=10 r3=00000000 dg=2fe9ad8e | args 7ffff 68bf307a 4 1 0
+fnfuzz_F344b(22726) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22726) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22740) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22740) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22746) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22746) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 64 mode 0: stock st=0 r3=50001000 dg=ce3f6cc3 | rebuilt st=0 r3=50001000 dg=ce3f6cc3 | args e 800000 169002e5 9 9
+fnfuzz_F344b(22753) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22753) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22763) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22763) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22771) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22771) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 65 mode 0: stock st=0 r3=50001000 dg=ad292142 | rebuilt st=0 r3=50001000 dg=ad292142 | args 7 3 fffffff5 5001d2f8 0
+fnfuzz_F344b(22777) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22777) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22791) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22791) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22805) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22805) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 66 mode 0: stock st=0 r3=50001000 dg=09513fb5 | rebuilt st=0 r3=50001000 dg=09513fb5 | args 6 1000 2000000 6 45b0f38f
+fnfuzz_F344b(22823) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22823) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22828) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22828) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22835) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22835) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 67 mode 0: stock st=0 r3=50001000 dg=097de480 | rebuilt st=0 r3=50001000 dg=097de480 | args 100000 5001c32c 186fe70c 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 68 mode 0: stock st=11 r3=00000000 dg=aeeb9815 | rebuilt st=11 r3=00000000 dg=0cea85c8 | args 335 0 15c b 2580c8a9
+AT _glUniformMatrix4fvARB_CompExec          trial 69 mode 0: stock st=10 r3=00000000 dg=344ee96d | rebuilt st=10 r3=00000000 dg=344ee96d | args 7f8ee915 5001c694 0 4 0
+AT _glUniformMatrix4fvARB_CompExec          trial 70 mode 0: stock st=10 r3=00000000 dg=535aee98 | rebuilt st=10 r3=00000000 dg=aee5d433 | args 5000d9d4 0 8 80000 0
+fnfuzz_F344b(22911) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22911) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22919) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22919) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22924) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22924) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 71 mode 0: stock st=0 r3=50001000 dg=56065950 | rebuilt st=0 r3=50001000 dg=56065950 | args 0 7 1000000 3fffff 1000
+fnfuzz_F344b(22932) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22932) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22937) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22937) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22941) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22941) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 72 mode 0: stock st=0 r3=50001000 dg=00bbd1ed | rebuilt st=0 r3=50001000 dg=00bbd1ed | args f 0 500043ec d8948c32 fffffffc
+fnfuzz_F344b(22953) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22953) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22963) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22963) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22968) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(22968) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 73 mode 0: stock st=0 r3=50001000 dg=02c197ed | rebuilt st=0 r3=50001000 dg=02c197ed | args fffffff6 c 4000 fffff fffffffe
+AT _glUniformMatrix4fvARB_CompExec          trial 74 mode 0: stock st=10 r3=00000000 dg=667ba6b3 | rebuilt st=10 r3=00000000 dg=729d8d3a | args 50015d78 0 0 7bf9e705 50007aa4
+fnfuzz_F344b(23001) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23001) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23009) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23009) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23016) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23016) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 75 mode 0: stock st=0 r3=50001000 dg=a4e29dde | rebuilt st=0 r3=50001000 dg=a4e29dde | args 50009658 fffffff2 d5f 683181c a
+AT _glUniformMatrix4fvARB_CompExec          trial 76 mode 0: stock st=10 r3=00000000 dg=0c227118 | rebuilt st=10 r3=00000000 dg=89431833 | args fffffff9 5000f17c c 0 f91
+fnfuzz_F344b(23044) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23044) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23056) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23056) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23067) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23067) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 77 mode 0: stock st=0 r3=50001000 dg=3f461da0 | rebuilt st=0 r3=50001000 dg=3f461da0 | args 50013958 796a2383 2d5 3 5
+fnfuzz_F344b(23076) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23076) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23085) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23085) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23096) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23096) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 78 mode 0: stock st=0 r3=50001000 dg=823d04fb | rebuilt st=0 r3=50001000 dg=823d04fb | args 50002c88 f4a17a04 5000fa80 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 79 mode 0: stock st=10 r3=00000000 dg=6f35b993 | rebuilt st=10 r3=00000000 dg=6f35b993 | args fffffff1 fffffffa 0 20000 a
+fnfuzz_F344b(23126) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23126) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23132) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23132) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23144) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23144) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 80 mode 0: stock st=0 r3=50001000 dg=9d48c52f | rebuilt st=0 r3=50001000 dg=9d48c52f | args 1ffffff b2294388 94adf19d d 85831566
+AT _glUniformMatrix4fvARB_CompExec          trial 81 mode 0: stock st=11 r3=00000000 dg=639c67f4 | rebuilt st=11 r3=00000000 dg=bb0e6267 | args eeb02d60 0 4 fffffff9 20000000
+AT _glUniformMatrix4fvARB_CompExec          trial 82 mode 0: stock st=10 r3=00000000 dg=ff671379 | rebuilt st=10 r3=00000000 dg=ff671379 | args 0 50010d34 0 5000ca18 0
+fnfuzz_F344b(23193) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23193) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23196) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23196) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23203) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23203) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 83 mode 0: stock st=0 r3=50001000 dg=db1693a9 | rebuilt st=0 r3=50001000 dg=db1693a9 | args b 5001d68c 12dd6e92 0 fffffffe
+AT _glUniformMatrix4fvARB_CompExec          trial 84 mode 0: stock st=10 r3=00000000 dg=611d6b7a | rebuilt st=10 r3=00000000 dg=611d6b7a | args 1 e 0 40a 0
+fnfuzz_F344b(23238) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23242) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23242) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23245) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23245) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 85 mode 0: stock st=0 r3=50001000 dg=cb73ae8f | rebuilt st=0 r3=50001000 dg=cb73ae8f | args 6 8 e34a8986 50006668 200000
+AT _glUniformMatrix4fvARB_CompExec          trial 86 mode 0: stock st=10 r3=00000000 dg=611c6322 | rebuilt st=10 r3=00000000 dg=611c6322 | args 0 fffffff0 0 0 b
+fnfuzz_F344b(23310) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23310) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23318) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23318) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23325) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23325) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 87 mode 0: stock st=0 r3=50001000 dg=871d6527 | rebuilt st=0 r3=50001000 dg=871d6527 | args 500131d8 0 fffffff2 50006d00 539
+fnfuzz_F344b(23329) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23329) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23332) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23332) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23340) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23340) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 88 mode 0: stock st=0 r3=50001000 dg=0471398d | rebuilt st=0 r3=50001000 dg=0471398d | args 0 9 ffffffff c 0
+fnfuzz_F344b(23350) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23350) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23361) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23361) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23363) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23363) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 89 mode 0: stock st=0 r3=50001000 dg=2a210523 | rebuilt st=0 r3=50001000 dg=2a210523 | args 500095ac 8 790 6 3ffff
+fnfuzz_F344b(23380) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23380) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23391) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23391) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23398) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23398) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 90 mode 0: stock st=0 r3=50001000 dg=71b3b70f | rebuilt st=0 r3=50001000 dg=71b3b70f | args d 0 5000dd1c fa530165 0
+fnfuzz_F344b(23405) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23405) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23414) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23414) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23425) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23425) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 91 mode 0: stock st=0 r3=50001000 dg=19631bf4 | rebuilt st=0 r3=50001000 dg=19631bf4 | args 50016008 38f fffffff5 616f3904 0
+fnfuzz_F344b(23434) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23434) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23442) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23442) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23447) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23447) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 92 mode 0: stock st=0 r3=50001000 dg=b9216600 | rebuilt st=0 r3=50001000 dg=b9216600 | args 5000dc60 0 6bd 0 ffffffff
+AT _glUniformMatrix4fvARB_CompExec          trial 93 mode 0: stock st=11 r3=00000000 dg=49c9b4b6 | rebuilt st=11 r3=00000000 dg=aceaf60d | args fffffff7 20000 10 5001c688 a18d792
+DT _glUniformMatrix4fvARB_CompExec          trial 94 mode 0: stock st=0 r3=50001000 dg=58a60613 | rebuilt st=0 r3=50001000 dg=c40ed98e | args 3 0 f 3ff 50011444
+AT _glUniformMatrix4fvARB_CompExec          trial 95 mode 0: stock st=10 r3=00000000 dg=0ff9bb91 | rebuilt st=10 r3=00000000 dg=0ff9bb91 | args 50002e08 0 0 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 96 mode 0: stock st=11 r3=00000000 dg=798cf8ee | rebuilt st=11 r3=00000000 dg=0a829ac4 | args fffffff9 d03cf501 80 f b01827a9
+AT _glUniformMatrix4fvARB_CompExec          trial 97 mode 0: stock st=10 r3=00000000 dg=1bd2a65c | rebuilt st=10 r3=00000000 dg=1bd2a65c | args 5001cbe4 50012ca4 0 0 5d0
+AT _glUniformMatrix4fvARB_CompExec          trial 98 mode 0: stock st=10 r3=00000000 dg=5a1e1ac2 | rebuilt st=10 r3=00000000 dg=5a1e1ac2 | args 0 4000000 0 db562ff0 5
+fnfuzz_F344b(23612) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23612) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23624) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23624) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23626) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23626) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 99 mode 0: stock st=0 r3=50001000 dg=0cc1c221 | rebuilt st=0 r3=50001000 dg=0cc1c221 | args 0 fffffffe fffffff2 40 0
+fnfuzz_F344b(23642) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23642) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23649) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23649) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23660) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23660) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 100 mode 0: stock st=0 r3=50001000 dg=387850c5 | rebuilt st=0 r3=50001000 dg=387850c5 | args 5000346c 0 ce7be4e5 500090c8 3
+fnfuzz_F344b(23667) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23667) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23673) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23673) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23682) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23682) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 101 mode 0: stock st=0 r3=50001000 dg=6d185b27 | rebuilt st=0 r3=50001000 dg=6d185b27 | args 50004414 50009e8c 500199a8 33b 88474abf
+fnfuzz_F344b(23688) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23688) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23692) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23692) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23703) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23703) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 102 mode 0: stock st=0 r3=50001000 dg=d15eebc5 | rebuilt st=0 r3=50001000 dg=d15eebc5 | args 500045bc ff fffffff0 fffffff6 0
+AT _glUniformMatrix4fvARB_CompExec          trial 103 mode 0: stock st=10 r3=00000000 dg=25d72fe1 | rebuilt st=10 r3=00000000 dg=25d72fe1 | args fffffff3 0 0 0 d
+fnfuzz_F344b(23743) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23743) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23756) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23756) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23762) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23762) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 104 mode 0: stock st=0 r3=50001000 dg=5a75c241 | rebuilt st=0 r3=50001000 dg=5a75c241 | args 0 10 77b1396f da46e84 0
+AT _glUniformMatrix4fvARB_CompExec          trial 105 mode 0: stock st=10 r3=00000000 dg=2aff1450 | rebuilt st=10 r3=00000000 dg=6e3f0d3f | args ca0487ad 40000000 e 3f3 0
+fnfuzz_F344b(23787) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23787) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23794) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23794) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23803) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23803) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 106 mode 0: stock st=0 r3=50001000 dg=a6cb923e | rebuilt st=0 r3=50001000 dg=a6cb923e | args 50009cb8 50016e34 1000000 fffffff5 8
+AT _glUniformMatrix4fvARB_CompExec          trial 107 mode 0: stock st=10 r3=00000000 dg=27b73112 | rebuilt st=10 r3=00000000 dg=27b73112 | args 0 fffffffa 0 740ba0d5 0
+fnfuzz_F344b(23843) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23843) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23850) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23850) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23865) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23865) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 108 mode 0: stock st=0 r3=50001000 dg=3b1e3b96 | rebuilt st=0 r3=50001000 dg=3b1e3b96 | args 50010bb4 0 500120a8 0 8
+fnfuzz_F344b(23870) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23870) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23877) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23877) malloc: *** set a breakpoint in szone_error to debug
+DT _glUniformMatrix4fvARB_CompExec          trial 109 mode 0: stock st=0 r3=50001000 dg=2a4b6da3 | rebuilt st=10 r3=00000000 dg=3e6b367f | args 50011758 4000000 4000000 f86 0
+DT _glUniformMatrix4fvARB_CompExec          trial 110 mode 0: stock st=0 r3=50001000 dg=11644374 | rebuilt st=0 r3=50001000 dg=878b2d7a | args 5000d824 726146c3 10 0 50012d38
+AT _glUniformMatrix4fvARB_CompExec          trial 111 mode 0: stock st=10 r3=00000000 dg=6684e10c | rebuilt st=10 r3=00000000 dg=6684e10c | args 50018738 80000000 0 859 d
+AT _glUniformMatrix4fvARB_CompExec          trial 112 mode 0: stock st=10 r3=00000000 dg=60141cd7 | rebuilt st=10 r3=00000000 dg=60141cd7 | args 725dcdb9 5dea1021 0 20000000 2
+AT _glUniformMatrix4fvARB_CompExec          trial 113 mode 0: stock st=10 r3=00000000 dg=0898ca4b | rebuilt st=10 r3=00000000 dg=10274241 | args 0 0 3 3ff 0
+fnfuzz_F344b(23992) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(23992) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24005) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24005) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24011) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24011) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 114 mode 0: stock st=0 r3=50001000 dg=a8a74e27 | rebuilt st=0 r3=50001000 dg=a8a74e27 | args 0 fffffff 5001ade8 400 27b73ec3
+DT _glUniformMatrix4fvARB_CompExec          trial 115 mode 0: stock st=0 r3=50001000 dg=15d9e9e9 | rebuilt st=0 r3=50001000 dg=44143723 | args 50011dac 800 c 50018238 7fffff
+AT _glUniformMatrix4fvARB_CompExec          trial 116 mode 0: stock st=10 r3=00000000 dg=4bd2bcdc | rebuilt st=10 r3=00000000 dg=6814361d | args 81e3d22a 94344376 7 53c 0
+DT _glUniformMatrix4fvARB_CompExec          trial 117 mode 0: stock st=0 r3=50001000 dg=209e0d72 | rebuilt st=0 r3=50001000 dg=21e1f5bf | args 50012914 ffffffff 7 1e8224f2 5001c42c
+AT _glUniformMatrix4fvARB_CompExec          trial 118 mode 0: stock st=11 r3=00000000 dg=1c43c941 | rebuilt st=11 r3=00000000 dg=b317bb67 | args 8 0 9 0 fffffff4
+AT _glUniformMatrix4fvARB_CompExec          trial 119 mode 0: stock st=11 r3=00000000 dg=0be89912 | rebuilt st=11 r3=00000000 dg=0be89912 | args 50015420 6 0 fffffffd e2e8f0a6
+fnfuzz_F344b(24145) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24145) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24146) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24146) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24155) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24155) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 120 mode 0: stock st=0 r3=50001000 dg=b2eed99f | rebuilt st=0 r3=50001000 dg=b2eed99f | args c 0 50005ae0 fffffffc 0
+AT _glUniformMatrix4fvARB_CompExec          trial 121 mode 0: stock st=10 r3=00000000 dg=b087dad0 | rebuilt st=10 r3=00000000 dg=6a8dc36d | args 7fffffff c a 0 8
+fnfuzz_F344b(24191) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24191) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24194) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24194) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24198) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24198) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 122 mode 0: stock st=0 r3=50001000 dg=0bc41eeb | rebuilt st=0 r3=50001000 dg=0bc41eeb | args 50008df4 0 8af9a81b fffffff1 0
+AT _glUniformMatrix4fvARB_CompExec          trial 123 mode 0: stock st=11 r3=00000000 dg=fc2849a7 | rebuilt st=11 r3=00000000 dg=fd5350fb | args 5000c7ec 1f 2 0 fffffff3
+AT _glUniformMatrix4fvARB_CompExec          trial 124 mode 0: stock st=11 r3=00000000 dg=e61d6ed1 | rebuilt st=11 r3=00000000 dg=e61d6ed1 | args fffffff5 0 0 20000000 fffffff2
+fnfuzz_F344b(24263) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24263) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24273) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24273) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24278) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24278) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 125 mode 0: stock st=0 r3=50001000 dg=3d58cd70 | rebuilt st=0 r3=50001000 dg=3d58cd70 | args 5000a88c 95046580 fffffff6 4 fffffffd
+DT _glUniformMatrix4fvARB_CompExec          trial 126 mode 0: stock st=0 r3=50001000 dg=c33594af | rebuilt st=0 r3=50001000 dg=ec525fa1 | args d835f369 6 ff 2 fffff
+AT _glUniformMatrix4fvARB_CompExec          trial 127 mode 0: stock st=11 r3=00000000 dg=d9fa8eb6 | rebuilt st=11 r3=00000000 dg=d9fa8eb6 | args 5001dec8 a3f 0 9 fffffff7
+fnfuzz_F344b(24333) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24333) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24337) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24337) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24345) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24345) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 128 mode 0: stock st=0 r3=50001000 dg=cd13b66f | rebuilt st=0 r3=50001000 dg=cd13b66f | args e54 0 fffffff5 ff b49
+fnfuzz_F344b(24348) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24348) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24355) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24355) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24362) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24362) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 129 mode 0: stock st=0 r3=50001000 dg=0e215f8f | rebuilt st=0 r3=50001000 dg=0e215f8f | args c 4e9cf78b 400000 400 1
+fnfuzz_F344b(24366) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24366) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24372) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24372) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24378) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24378) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 130 mode 0: stock st=0 r3=50001000 dg=b625fb48 | rebuilt st=0 r3=50001000 dg=b625fb48 | args 5000d788 0 7fff 0 5001272c
+AT _glUniformMatrix4fvARB_CompExec          trial 131 mode 0: stock st=11 r3=00000000 dg=f5d69236 | rebuilt st=11 r3=00000000 dg=d065b749 | args 50008940 ffffffff 2 0 ffffffff
+fnfuzz_F344b(24410) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24410) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24415) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24415) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24426) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24426) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 132 mode 0: stock st=0 r3=50001000 dg=8c612624 | rebuilt st=0 r3=50001000 dg=8c612624 | args 0 8000 1000 b fffffffe
+AT _glUniformMatrix4fvARB_CompExec          trial 133 mode 0: stock st=10 r3=00000000 dg=2076f52d | rebuilt st=10 r3=00000000 dg=2076f52d | args 500099cc 25ba758f 0 5000f494 1
+fnfuzz_F344b(24466) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24466) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24470) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24470) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24474) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24474) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 134 mode 0: stock st=0 r3=50001000 dg=be0d95e4 | rebuilt st=0 r3=50001000 dg=be0d95e4 | args fffffff1 0 d88 500120f4 1000000
+AT _glUniformMatrix4fvARB_CompExec          trial 135 mode 0: stock st=11 r3=00000000 dg=36b897d7 | rebuilt st=11 r3=00000000 dg=36b897d7 | args 50006e44 fffffffe 10000000 0 fffffff4
+fnfuzz_F344b(24501) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24501) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24515) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24515) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24525) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24525) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 136 mode 0: stock st=0 r3=50001000 dg=b6dc88b0 | rebuilt st=0 r3=50001000 dg=b6dc88b0 | args 0 f43201e e9ecab49 483ad929 8fc82139
+fnfuzz_F344b(24530) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24530) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24534) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24534) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24539) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24539) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 137 mode 0: stock st=0 r3=50001000 dg=8bd97792 | rebuilt st=0 r3=50001000 dg=8bd97792 | args 500187dc 28623283 bcfd6984 3 0
+AT _glUniformMatrix4fvARB_CompExec          trial 138 mode 0: stock st=10 r3=00000000 dg=879fc275 | rebuilt st=10 r3=00000000 dg=f8571fd1 | args 1ffffff fffffff6 0 7 20000
+fnfuzz_F344b(24599) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24599) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24605) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24605) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24616) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24616) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 139 mode 0: stock st=0 r3=50001000 dg=e432c42a | rebuilt st=0 r3=50001000 dg=e432c42a | args 0 50015cf8 1000 d 5
+AT _glUniformMatrix4fvARB_CompExec          trial 140 mode 0: stock st=11 r3=00000000 dg=8a14dc4a | rebuilt st=11 r3=00000000 dg=bc01cb20 | args 5001574c fffffffa e 0 fffffffe
+fnfuzz_F344b(24652) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24652) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24663) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24663) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24668) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24668) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 141 mode 0: stock st=0 r3=50001000 dg=4995ae9d | rebuilt st=0 r3=50001000 dg=4995ae9d | args fff e38bc3e7 4d6fae84 b82 0
+fnfuzz_F344b(24684) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24684) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24695) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24695) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24706) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24706) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 142 mode 0: stock st=0 r3=50001000 dg=27ac5d95 | rebuilt st=0 r3=50001000 dg=27ac5d95 | args 0 1000000 5000c874 5001bd3c 9327a101
+fnfuzz_F344b(24710) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24710) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24717) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24717) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24726) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24726) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 143 mode 0: stock st=0 r3=50001000 dg=a79d89f0 | rebuilt st=0 r3=50001000 dg=a79d89f0 | args 7 0 d9be8b73 0 10
+AT _glUniformMatrix4fvARB_CompExec          trial 144 mode 0: stock st=10 r3=00000000 dg=e650f4b2 | rebuilt st=10 r3=00000000 dg=e650f4b2 | args 5000be14 fffffff4 0 fffffff1 e
+AT _glUniformMatrix4fvARB_CompExec          trial 145 mode 0: stock st=10 r3=00000000 dg=a32ef74c | rebuilt st=10 r3=00000000 dg=a32ef74c | args dfc20375 4 0 0 b
+fnfuzz_F344b(24784) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24784) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24793) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24793) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24802) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24802) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 146 mode 0: stock st=0 r3=50001000 dg=c0d9931e | rebuilt st=0 r3=50001000 dg=c0d9931e | args 500072cc 2 fffffff6 8 e6843c31
+fnfuzz_F344b(24811) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24811) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24818) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24818) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24831) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24831) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 147 mode 0: stock st=0 r3=50001000 dg=53cb8e20 | rebuilt st=0 r3=50001000 dg=53cb8e20 | args 0 63c224a2 5000eeec ebbf0515 0
+AT _glUniformMatrix4fvARB_CompExec          trial 148 mode 0: stock st=11 r3=00000000 dg=1ced4a82 | rebuilt st=11 r3=00000000 dg=88d387bc | args 8000000 0 8 9 fffffffb
+fnfuzz_F344b(24862) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24862) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24874) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24874) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24882) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(24882) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 149 mode 0: stock st=0 r3=50001000 dg=a42bef31 | rebuilt st=0 r3=50001000 dg=a42bef31 | args 50018a7c 4 500147cc e 0
+AT _glUniformMatrix4fvARB_CompExec          trial 150 mode 0: stock st=11 r3=00000000 dg=f812c9fd | rebuilt st=11 r3=00000000 dg=f812c9fd | args 500150cc 1000 0 50003cc4 3d88ebb2
+AT _glUniformMatrix4fvARB_CompExec          trial 151 mode 0: stock st=11 r3=00000000 dg=ed9594c5 | rebuilt st=11 r3=00000000 dg=ed9594c5 | args f 0 0 10000000 621d22c0
+AT _glUniformMatrix4fvARB_CompExec          trial 152 mode 0: stock st=11 r3=00000000 dg=8535320a | rebuilt st=11 r3=00000000 dg=15c8d6cf | args 50012610 713 f 8 80000000
+AT _glUniformMatrix4fvARB_CompExec          trial 153 mode 0: stock st=11 r3=00000000 dg=10256f99 | rebuilt st=11 r3=00000000 dg=8b3f7202 | args 500077b8 fffffffe e 0 fffffff8
+AT _glUniformMatrix4fvARB_CompExec          trial 154 mode 0: stock st=10 r3=00000000 dg=800919e4 | rebuilt st=10 r3=00000000 dg=31f6e81b | args bbb 85fa57bb 3 581c00ac 0
+AT _glUniformMatrix4fvARB_CompExec          trial 155 mode 0: stock st=11 r3=00000000 dg=cd26ec05 | rebuilt st=11 r3=00000000 dg=cd26ec05 | args 0 0 0 3a0 fffffffe
+AT _glUniformMatrix4fvARB_CompExec          trial 156 mode 0: stock st=11 r3=00000000 dg=f1954519 | rebuilt st=11 r3=00000000 dg=f1954519 | args 500016a4 faa 0 5 fffffff5
+AT _glUniformMatrix4fvARB_CompExec          trial 157 mode 0: stock st=10 r3=00000000 dg=1a473207 | rebuilt st=10 r3=00000000 dg=277952df | args 50018cf4 9 d 0 b
+fnfuzz_F344b(25114) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25114) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25127) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25127) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25133) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25133) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 158 mode 0: stock st=0 r3=50001000 dg=77d8c3c8 | rebuilt st=0 r3=50001000 dg=77d8c3c8 | args 0 0 50009864 5001d880 eb6
+AT _glUniformMatrix4fvARB_CompExec          trial 159 mode 0: stock st=10 r3=00000000 dg=261c6494 | rebuilt st=10 r3=00000000 dg=8e389c40 | args e9f 50009184 0 4 9317439f
+fnfuzz_F344b(25171) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25171) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25181) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25181) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25190) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25190) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 160 mode 0: stock st=0 r3=50001000 dg=38f1124b | rebuilt st=0 r3=50001000 dg=38f1124b | args d f fffffffa fffffff0 50012378
+fnfuzz_F344b(25194) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25194) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25203) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25203) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25209) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25209) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 161 mode 0: stock st=0 r3=50001000 dg=71237705 | rebuilt st=0 r3=50001000 dg=71237705 | args 4 6 fffffff0 0 500036b4
+fnfuzz_F344b(25214) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25214) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25223) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25223) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25241) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25241) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 162 mode 0: stock st=0 r3=50001000 dg=96fc6c2f | rebuilt st=0 r3=50001000 dg=96fc6c2f | args 0 fffffff2 b9ab90fe 20 0
+fnfuzz_F344b(25247) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25247) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25259) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25259) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25265) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25265) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 163 mode 0: stock st=0 r3=50001000 dg=3b162bae | rebuilt st=0 r3=50001000 dg=3b162bae | args 5000fda0 0 fffffff3 b 5001abb0
+fnfuzz_F344b(25272) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25272) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25278) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25278) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25292) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25292) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 164 mode 0: stock st=0 r3=50001000 dg=68628fe3 | rebuilt st=0 r3=50001000 dg=68628fe3 | args 5000ed94 a 91f3271b 2 0
+fnfuzz_F344b(25297) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25297) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25309) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25309) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25322) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25322) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 165 mode 0: stock st=0 r3=50001000 dg=2e6d72b3 | rebuilt st=0 r3=50001000 dg=2e6d72b3 | args 100 fffffff5 3ff12870 e024b6cf 3f
+fnfuzz_F344b(25331) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25331) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25341) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25341) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25358) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25358) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 166 mode 0: stock st=0 r3=50001000 dg=2ce57a19 | rebuilt st=0 r3=50001000 dg=2ce57a19 | args 5000803c 0 ca6f8be dfddeb8f a
+fnfuzz_F344b(25364) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25364) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25372) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25372) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25377) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25377) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 167 mode 0: stock st=0 r3=50001000 dg=256d4441 | rebuilt st=0 r3=50001000 dg=256d4441 | args 5001d744 0 ec9961b1 0 5000b35c
+fnfuzz_F344b(25382) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25382) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25392) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25392) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25404) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25404) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 168 mode 0: stock st=0 r3=50001000 dg=7e1e1987 | rebuilt st=0 r3=50001000 dg=7e1e1987 | args 0 c76fca5f 400 10000000 0
+AT _glUniformMatrix4fvARB_CompExec          trial 169 mode 0: stock st=10 r3=00000000 dg=9d3f2b4e | rebuilt st=10 r3=00000000 dg=9d3f2b4e | args 0 fffffffc 0 0 0
+fnfuzz_F344b(25438) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25438) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25454) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25454) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25458) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25458) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 170 mode 0: stock st=0 r3=50001000 dg=6bc87587 | rebuilt st=0 r3=50001000 dg=6bc87587 | args 50017ecc 0 fffffff6 0 fffffffb
+AT _glUniformMatrix4fvARB_CompExec          trial 171 mode 0: stock st=10 r3=00000000 dg=09fedc3c | rebuilt st=10 r3=00000000 dg=1ff090ab | args 80000000 1 7 d 400
+fnfuzz_F344b(25480) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25480) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25487) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25487) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25499) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25499) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 172 mode 0: stock st=0 r3=50001000 dg=02b7de32 | rebuilt st=0 r3=50001000 dg=02b7de32 | args 5000b1f4 0 1000000 0 cfabbd89
+AT _glUniformMatrix4fvARB_CompExec          trial 173 mode 0: stock st=11 r3=00000000 dg=fc17874d | rebuilt st=11 r3=00000000 dg=3f6b0b5e | args fffffff9 98805c38 4 7 ffffffff
+fnfuzz_F344b(25537) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25537) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25545) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25545) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25551) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25551) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 174 mode 0: stock st=0 r3=50001000 dg=9c74ea59 | rebuilt st=0 r3=50001000 dg=9c74ea59 | args 50003f40 b fffffffd fc6fffd3 b
+AT _glUniformMatrix4fvARB_CompExec          trial 175 mode 0: stock st=10 r3=00000000 dg=15308c50 | rebuilt st=10 r3=00000000 dg=15308c50 | args 5000928c 6aed8140 40000000 e 2de
+fnfuzz_F344b(25574) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25574) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25581) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25581) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25589) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25589) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 176 mode 0: stock st=0 r3=50001000 dg=beb020e9 | rebuilt st=0 r3=50001000 dg=beb020e9 | args 50015298 0 b8c fffffff7 50018bd4
+fnfuzz_F344b(25601) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25601) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25605) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25605) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25616) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25616) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 177 mode 0: stock st=0 r3=50001000 dg=32682a7a | rebuilt st=0 r3=50001000 dg=32682a7a | args 5000d29c 200 68b2ce28 382ea81a fffffff2
+AT _glUniformMatrix4fvARB_CompExec          trial 178 mode 0: stock st=10 r3=00000000 dg=eac0b1c3 | rebuilt st=10 r3=00000000 dg=eac0b1c3 | args 50001230 1 0 6 9
+DT _glUniformMatrix4fvARB_CompExec          trial 179 mode 0: stock st=0 r3=50001000 dg=20f2f6e4 | rebuilt st=0 r3=50001000 dg=89aa2565 | args 609ff8cc 5001d884 c fffffff5 50016060
+AT _glUniformMatrix4fvARB_CompExec          trial 180 mode 0: stock st=10 r3=00000000 dg=2d408a99 | rebuilt st=10 r3=00000000 dg=a2433cd8 | args 5001ca8c 0 d d 0
+fnfuzz_F344b(25705) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25705) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25712) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25712) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25724) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25724) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 181 mode 0: stock st=0 r3=50001000 dg=84e3e771 | rebuilt st=0 r3=50001000 dg=84e3e771 | args 8ca 2 5000a2ec 100 a
+fnfuzz_F344b(25732) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25732) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25750) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25750) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25755) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25755) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 182 mode 0: stock st=0 r3=50001000 dg=adfa0fe3 | rebuilt st=0 r3=50001000 dg=adfa0fe3 | args fffffffc 9 800000 0 1
+fnfuzz_F344b(25765) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25765) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25773) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25773) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25790) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25790) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 183 mode 0: stock st=0 r3=50001000 dg=a5f99ed5 | rebuilt st=0 r3=50001000 dg=a5f99ed5 | args 10 e 8558df0b c 3
+AT _glUniformMatrix4fvARB_CompExec          trial 184 mode 0: stock st=11 r3=00000000 dg=584e9a0a | rebuilt st=11 r3=00000000 dg=4ddc8f9b | args 7 0 8 0 fffffffe
+fnfuzz_F344b(25829) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25829) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25840) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25840) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25850) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25850) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 185 mode 0: stock st=0 r3=50001000 dg=f5955a1f | rebuilt st=0 r3=50001000 dg=f5955a1f | args 0 0 149909b5 22bc16db 8
+fnfuzz_F344b(25856) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25856) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25866) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25866) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25874) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25874) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 186 mode 0: stock st=0 r3=50001000 dg=b371e6c7 | rebuilt st=0 r3=50001000 dg=b371e6c7 | args 500061d0 fffffff5 5001dc78 f 50016f54
+fnfuzz_F344b(25887) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25887) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25895) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25895) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25904) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25904) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 187 mode 0: stock st=0 r3=50001000 dg=18e86ba1 | rebuilt st=0 r3=50001000 dg=18e86ba1 | args 10 fffffff7 fffffff8 847 a
+fnfuzz_F344b(25919) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25919) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25934) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25934) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25940) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25940) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 188 mode 0: stock st=0 r3=50001000 dg=9c7622bb | rebuilt st=0 r3=50001000 dg=9c7622bb | args 50018150 fffffffc f19047f2 0 2
+AT _glUniformMatrix4fvARB_CompExec          trial 189 mode 0: stock st=10 r3=00000000 dg=59ee1abf | rebuilt st=10 r3=00000000 dg=59ee1abf | args 0 0 0 7fff e
+fnfuzz_F344b(25974) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25974) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25982) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25982) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25991) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(25991) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 190 mode 0: stock st=0 r3=50001000 dg=fb6bd6f4 | rebuilt st=0 r3=50001000 dg=fb6bd6f4 | args 50012090 4 4000 fffffff 44d25378
+AT _glUniformMatrix4fvARB_CompExec          trial 191 mode 0: stock st=10 r3=00000000 dg=7f4d475d | rebuilt st=10 r3=00000000 dg=a714acb8 | args 50016c74 fffffff5 0 c8a 5001a448
+AT _glUniformMatrix4fvARB_CompExec          trial 192 mode 0: stock st=10 r3=00000000 dg=52c04c11 | rebuilt st=10 r3=00000000 dg=6bd6ae5e | args fffffff5 0 d 0 1
+AT _glUniformMatrix4fvARB_CompExec          trial 193 mode 0: stock st=10 r3=00000000 dg=826e9909 | rebuilt st=10 r3=00000000 dg=826e9909 | args fffffff6 2e3 0 fffffffb 0
+fnfuzz_F344b(26061) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26061) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26065) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26065) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26090) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26090) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 194 mode 0: stock st=0 r3=50001000 dg=1f39ca9a | rebuilt st=0 r3=50001000 dg=1f39ca9a | args 800 ff e0d873dc 5 0
+AT _glUniformMatrix4fvARB_CompExec          trial 195 mode 0: stock st=10 r3=00000000 dg=784c4a3c | rebuilt st=10 r3=00000000 dg=838390e6 | args 50017f54 2000000 4 80 0
+AT _glUniformMatrix4fvARB_CompExec          trial 196 mode 0: stock st=10 r3=00000000 dg=62acc747 | rebuilt st=10 r3=00000000 dg=62da2060 | args fffffff4 0 6 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 197 mode 0: stock st=11 r3=00000000 dg=53b638d8 | rebuilt st=11 r3=00000000 dg=53b638d8 | args 50013e04 9f5 0 2000000 fffffff6
+fnfuzz_F344b(26180) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26180) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26186) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26186) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26192) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26192) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 198 mode 0: stock st=0 r3=50001000 dg=b555b37e | rebuilt st=0 r3=50001000 dg=b555b37e | args 50006960 20000 fffffffa 0 fffffff7
+fnfuzz_F344b(26198) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26198) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26211) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26211) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26218) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26218) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 199 mode 0: stock st=0 r3=50001000 dg=1668abd8 | rebuilt st=0 r3=50001000 dg=1668abd8 | args 50002ec8 0 454 0 d
+fnfuzz_F344b(26231) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26231) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26238) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26238) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26246) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26246) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 200 mode 0: stock st=0 r3=50001000 dg=0c1113e5 | rebuilt st=0 r3=50001000 dg=0c1113e5 | args afeeb952 0 df0 100 5000b7f4
+AT _glUniformMatrix4fvARB_CompExec          trial 201 mode 0: stock st=10 r3=00000000 dg=d8d68bd5 | rebuilt st=10 r3=00000000 dg=d8d68bd5 | args 5001decc 5000d8d0 0 a 0
+fnfuzz_F344b(26288) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26288) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26297) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26297) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26307) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26307) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 202 mode 0: stock st=0 r3=50001000 dg=81ec676e | rebuilt st=0 r3=50001000 dg=81ec676e | args f 0 50001ce0 bc71278b 6
+AT _glUniformMatrix4fvARB_CompExec          trial 203 mode 0: stock st=10 r3=00000000 dg=d60d72fc | rebuilt st=10 r3=00000000 dg=d60d72fc | args 50017cb8 fffffffc 0 b e61
+fnfuzz_F344b(26345) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26345) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26355) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26355) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26363) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26363) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 204 mode 0: stock st=0 r3=50001000 dg=51415dc8 | rebuilt st=0 r3=50001000 dg=51415dc8 | args 1 5001503c fffffff6 494ad01 0
+AT _glUniformMatrix4fvARB_CompExec          trial 205 mode 0: stock st=10 r3=00000000 dg=6f343623 | rebuilt st=10 r3=00000000 dg=6f343623 | args 0 e9584892 0 fffffff2 9
+AT _glUniformMatrix4fvARB_CompExec          trial 206 mode 0: stock st=11 r3=00000000 dg=498bb43d | rebuilt st=11 r3=00000000 dg=498bb43d | args 0 e 0 3 8e69676a
+fnfuzz_F344b(26425) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26425) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26432) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26432) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26433) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26433) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 207 mode 0: stock st=0 r3=50001000 dg=07cc454a | rebuilt st=0 r3=50001000 dg=07cc454a | args 5000706c 1000000 fff fffffffd e
+DT _glUniformMatrix4fvARB_CompExec          trial 208 mode 0: stock st=0 r3=50001000 dg=f4603ed1 | rebuilt st=0 r3=50001000 dg=0d8ee8d9 | args 4 10 8 0 50014388
+fnfuzz_F344b(26471) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26471) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26474) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26474) malloc: *** set a breakpoint in szone_error to debug
+DT _glUniformMatrix4fvARB_CompExec          trial 209 mode 0: stock st=0 r3=50001000 dg=f4a0b935 | rebuilt st=10 r3=00000000 dg=63800799 | args 50017b58 cd067807 4000000 9 f
+AT _glUniformMatrix4fvARB_CompExec          trial 210 mode 0: stock st=10 r3=00000000 dg=8c3bdbd8 | rebuilt st=10 r3=00000000 dg=366b5137 | args e388f35d 9 9 0 c
+AT _glUniformMatrix4fvARB_CompExec          trial 211 mode 0: stock st=10 r3=00000000 dg=4553b792 | rebuilt st=10 r3=00000000 dg=3ba2ca51 | args 0 5000bcf8 7 a 0
+AT _glUniformMatrix4fvARB_CompExec          trial 212 mode 0: stock st=11 r3=00000000 dg=5bbf9068 | rebuilt st=11 r3=00000000 dg=5bbf9068 | args 778d4c90 500175a4 0 3f678d9f 57bb9f36
+AT _glUniformMatrix4fvARB_CompExec          trial 213 mode 0: stock st=10 r3=00000000 dg=3cd91d40 | rebuilt st=10 r3=00000000 dg=3cd91d40 | args 5000e778 50014e34 0 a e
+fnfuzz_F344b(26598) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26598) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26605) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26605) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26619) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26619) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 214 mode 0: stock st=0 r3=50001000 dg=c3f761e8 | rebuilt st=0 r3=50001000 dg=c3f761e8 | args 8eee6dda 0 d6fac3bc 57588f6c e
+AT _glUniformMatrix4fvARB_CompExec          trial 215 mode 0: stock st=10 r3=00000000 dg=c18fb538 | rebuilt st=10 r3=00000000 dg=c18fb538 | args 50009580 5000d578 0 10 0
+fnfuzz_F344b(26651) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26651) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26662) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26662) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26671) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26671) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 216 mode 0: stock st=0 r3=50001000 dg=d640a146 | rebuilt st=0 r3=50001000 dg=d640a146 | args 5001b830 87a208ff 3ff 0 7e6580dd
+fnfuzz_F344b(26687) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26687) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26695) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26695) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26704) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26704) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 217 mode 0: stock st=0 r3=50001000 dg=8a33bbc8 | rebuilt st=0 r3=50001000 dg=8a33bbc8 | args 2 0 fffffffd 20000 2
+fnfuzz_F344b(26712) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26712) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26725) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26725) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26731) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26731) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 218 mode 0: stock st=0 r3=50001000 dg=f616dbab | rebuilt st=0 r3=50001000 dg=f616dbab | args 4eae2ba5 0 d0f80ee4 fffffff1 fffffff4
+AT _glUniformMatrix4fvARB_CompExec          trial 219 mode 0: stock st=10 r3=00000000 dg=1f144307 | rebuilt st=10 r3=00000000 dg=1f144307 | args fffffffc fffffffa 0 91fcc059 0
+fnfuzz_F344b(26762) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26762) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26770) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26770) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26777) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26777) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 220 mode 0: stock st=0 r3=50001000 dg=21f5ebb9 | rebuilt st=0 r3=50001000 dg=21f5ebb9 | args 50007934 0 1000 ffffffff fffffff4
+AT _glUniformMatrix4fvARB_CompExec          trial 221 mode 0: stock st=10 r3=00000000 dg=d00a2d6e | rebuilt st=10 r3=00000000 dg=36d3340b | args 10 5001e760 59 0 3
+AT _glUniformMatrix4fvARB_CompExec          trial 222 mode 0: stock st=10 r3=00000000 dg=feb50f89 | rebuilt st=10 r3=00000000 dg=02f06d6a | args c 2 a 0 cb5
+AT _glUniformMatrix4fvARB_CompExec          trial 223 mode 0: stock st=11 r3=00000000 dg=d37a54d5 | rebuilt st=11 r3=00000000 dg=d37a54d5 | args fffffff7 d6f 0 0 fffffff4
+fnfuzz_F344b(26864) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26864) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26871) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26871) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26877) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26877) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 224 mode 0: stock st=0 r3=50001000 dg=a35bf532 | rebuilt st=0 r3=50001000 dg=a35bf532 | args 0 0 50004408 0 fef183f4
+fnfuzz_F344b(26882) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26882) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26890) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26890) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26895) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(26895) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 225 mode 0: stock st=0 r3=50001000 dg=1b9d792a | rebuilt st=0 r3=50001000 dg=1b9d792a | args 50016960 14ab08df 466cc960 80 1
+AT _glUniformMatrix4fvARB_CompExec          trial 226 mode 0: stock st=11 r3=00000000 dg=f59dd217 | rebuilt st=11 r3=00000000 dg=ac3d280e | args 50007040 d86b992d 3 fffffff9 771d1135
+AT _glUniformMatrix4fvARB_CompExec          trial 227 mode 0: stock st=10 r3=00000000 dg=b39a256c | rebuilt st=10 r3=00000000 dg=b39a256c | args 50014c9c 0 0 fffffffa 0
+AT _glUniformMatrix4fvARB_CompExec          trial 228 mode 0: stock st=10 r3=00000000 dg=3542a4a5 | rebuilt st=10 r3=00000000 dg=3542a4a5 | args 0 ce759da0 0 20000000 0
+AT _glUniformMatrix4fvARB_CompExec          trial 229 mode 0: stock st=10 r3=00000000 dg=60a95fe7 | rebuilt st=10 r3=00000000 dg=4d78c580 | args 5001b348 4 1 0 4
+fnfuzz_F344b(27015) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27015) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27024) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27024) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27037) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27037) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 230 mode 0: stock st=0 r3=50001000 dg=5e0011c5 | rebuilt st=0 r3=50001000 dg=5e0011c5 | args 50005ac4 0 94037153 ffffffff e9cee1e1
+fnfuzz_F344b(27045) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27045) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27056) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27056) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27061) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27061) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 231 mode 0: stock st=0 r3=50001000 dg=5a57026b | rebuilt st=0 r3=50001000 dg=5a57026b | args a94972d0 de7 5001bfa4 fffffffd 200
+fnfuzz_F344b(27066) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27066) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27072) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27072) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27083) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27083) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 232 mode 0: stock st=0 r3=50001000 dg=c05285ef | rebuilt st=0 r3=50001000 dg=c05285ef | args 4e1a2796 b71 c2c5cae7 3 50013d8c
+fnfuzz_F344b(27091) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27091) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27103) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27103) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27108) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27108) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 233 mode 0: stock st=0 r3=50001000 dg=12c2ad66 | rebuilt st=0 r3=50001000 dg=12c2ad66 | args 50018240 f 2f95a433 fffffff9 ee2c9097
+fnfuzz_F344b(27114) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27114) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27119) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27119) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27126) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27126) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 234 mode 0: stock st=0 r3=50001000 dg=f98b075c | rebuilt st=0 r3=50001000 dg=f98b075c | args 20 6 fffffffc 5ae1cffb 1ff
+AT _glUniformMatrix4fvARB_CompExec          trial 235 mode 0: stock st=11 r3=00000000 dg=70d5faa0 | rebuilt st=11 r3=00000000 dg=70d5faa0 | args 500176c0 0 0 0 fffffff5
+AT _glUniformMatrix4fvARB_CompExec          trial 236 mode 0: stock st=10 r3=00000000 dg=4e2b0d53 | rebuilt st=10 r3=00000000 dg=22423914 | args 2000000 3fffffff b 0 6
+AT _glUniformMatrix4fvARB_CompExec          trial 237 mode 0: stock st=10 r3=00000000 dg=e39b1058 | rebuilt st=10 r3=00000000 dg=c25fb54b | args d 100 40 10 0
+fnfuzz_F344b(27231) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27231) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27241) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27241) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27247) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27247) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 238 mode 0: stock st=0 r3=50001000 dg=14d2a943 | rebuilt st=0 r3=50001000 dg=14d2a943 | args 5001c544 0 7ffffff 0 9
+AT _glUniformMatrix4fvARB_CompExec          trial 239 mode 0: stock st=11 r3=00000000 dg=8e1addd4 | rebuilt st=11 r3=00000000 dg=8e1addd4 | args 50010d4c a 0 0 2a585ae8
+AT _glUniformMatrix4fvARB_CompExec          trial 240 mode 0: stock st=11 r3=00000000 dg=f8762b6a | rebuilt st=11 r3=00000000 dg=f8762b6a | args 50006e38 0 0 90ee0564 b4499c89
+fnfuzz_F344b(27295) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27295) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27307) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27307) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27314) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27314) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 241 mode 0: stock st=0 r3=50001000 dg=0f591936 | rebuilt st=0 r3=50001000 dg=0f591936 | args 5000b158 8000 8c470fd9 e 80
+DT _glUniformMatrix4fvARB_CompExec          trial 242 mode 0: stock st=0 r3=50001000 dg=1f5a258b | rebuilt st=0 r3=50001000 dg=f7fda601 | args 0 0 3 fffffff0 4000
+AT _glUniformMatrix4fvARB_CompExec          trial 243 mode 0: stock st=10 r3=00000000 dg=c32153fd | rebuilt st=10 r3=00000000 dg=c32153fd | args 467290fe 9152c352 0 0 0
+fnfuzz_F344b(27377) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27377) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27383) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27383) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27388) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27388) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 244 mode 0: stock st=0 r3=50001000 dg=007373c6 | rebuilt st=0 r3=50001000 dg=007373c6 | args 8fcd6638 20000 20cd89fa 2042a3a1 500033a0
+fnfuzz_F344b(27398) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27398) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27406) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27406) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27413) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27413) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 245 mode 0: stock st=0 r3=50001000 dg=d3202055 | rebuilt st=0 r3=50001000 dg=d3202055 | args 20000000 d fff 5000fa94 0
+AT _glUniformMatrix4fvARB_CompExec          trial 246 mode 0: stock st=11 r3=00000000 dg=4f6b58b1 | rebuilt st=11 r3=00000000 dg=1c4fb428 | args 5000bc24 0 1 fffffff6 4000000
+fnfuzz_F344b(27451) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27451) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27457) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27457) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27467) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27467) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 247 mode 0: stock st=0 r3=50001000 dg=f6e1caa4 | rebuilt st=0 r3=50001000 dg=f6e1caa4 | args eaba940a fe920631 cdd2dab9 50014d44 a5130da9
+fnfuzz_F344b(27487) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27487) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27494) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27494) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27503) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27503) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 248 mode 0: stock st=0 r3=50001000 dg=2d035cf1 | rebuilt st=0 r3=50001000 dg=2d035cf1 | args 14864c26 3 490afcda 5001b50c 8
+AT _glUniformMatrix4fvARB_CompExec          trial 249 mode 0: stock st=10 r3=00000000 dg=060c3f01 | rebuilt st=10 r3=00000000 dg=62ec04d8 | args 2 80000 c 3 3
+fnfuzz_F344b(27538) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27538) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27548) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27548) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27556) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27556) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 250 mode 0: stock st=0 r3=50001000 dg=a04ad452 | rebuilt st=0 r3=50001000 dg=a04ad452 | args 4 fffffffc b37fec1a 4 fffffffa
+AT _glUniformMatrix4fvARB_CompExec          trial 251 mode 0: stock st=10 r3=00000000 dg=d4a5cced | rebuilt st=10 r3=00000000 dg=5eb58fe4 | args 10000 778 a e01d9329 0
+AT _glUniformMatrix4fvARB_CompExec          trial 252 mode 0: stock st=10 r3=00000000 dg=d9717245 | rebuilt st=10 r3=00000000 dg=d9717245 | args 50014e3c 3ff 0 5 7
+fnfuzz_F344b(27629) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27629) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27638) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27638) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27646) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27646) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 253 mode 0: stock st=0 r3=50001000 dg=1036a0f9 | rebuilt st=0 r3=50001000 dg=1036a0f9 | args b 10000 fffffffa 800000 10
+fnfuzz_F344b(27657) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27657) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27666) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27666) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27678) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27678) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 254 mode 0: stock st=0 r3=50001000 dg=02240b59 | rebuilt st=0 r3=50001000 dg=02240b59 | args 5000e1d8 0 fffffff7 0 5
+fnfuzz_F344b(27687) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27687) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27695) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27695) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27703) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27703) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 255 mode 0: stock st=0 r3=50001000 dg=0a3b3d7f | rebuilt st=0 r3=50001000 dg=0a3b3d7f | args 64ee000c 1 99305ef0 fffffffd 9bbf2f6a
+AT _glUniformMatrix4fvARB_CompExec          trial 256 mode 0: stock st=10 r3=00000000 dg=f7e751f0 | rebuilt st=10 r3=00000000 dg=f7e751f0 | args 8 0 0 fffffff1 7
+AT _glUniformMatrix4fvARB_CompExec          trial 257 mode 0: stock st=10 r3=00000000 dg=9fa096cd | rebuilt st=10 r3=00000000 dg=9fa096cd | args cbaf70cd e32b6f97 0 80000000 f
+fnfuzz_F344b(27758) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27758) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27766) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27766) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27773) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27773) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 258 mode 0: stock st=0 r3=50001000 dg=95dbd2b8 | rebuilt st=0 r3=50001000 dg=95dbd2b8 | args 50009220 b355364b fffffffc fffffff9 6c8
+AT _glUniformMatrix4fvARB_CompExec          trial 259 mode 0: stock st=10 r3=00000000 dg=7f743289 | rebuilt st=10 r3=00000000 dg=a5579a74 | args 0 f 0 e 5001d8e8
+fnfuzz_F344b(27812) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27812) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27818) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27818) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27837) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27837) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 260 mode 0: stock st=0 r3=50001000 dg=7476b756 | rebuilt st=0 r3=50001000 dg=7476b756 | args 800 e fffffff2 5000a148 50012828
+AT _glUniformMatrix4fvARB_CompExec          trial 261 mode 0: stock st=10 r3=00000000 dg=3c7d155d | rebuilt st=10 r3=00000000 dg=3c7d155d | args 50005d54 3 0 d 2
+fnfuzz_F344b(27880) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27880) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27891) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27891) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27902) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27902) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 262 mode 0: stock st=0 r3=50001000 dg=358fc15d | rebuilt st=0 r3=50001000 dg=358fc15d | args 0 500157cc 10000 50010a28 2f0
+AT _glUniformMatrix4fvARB_CompExec          trial 263 mode 0: stock st=11 r3=00000000 dg=7f72b799 | rebuilt st=11 r3=00000000 dg=7f72b799 | args 40000 0 0 0 fffffff2
+AT _glUniformMatrix4fvARB_CompExec          trial 264 mode 0: stock st=10 r3=00000000 dg=0decdb06 | rebuilt st=10 r3=00000000 dg=4692c1a6 | args 0 500059a0 7f fffffff5 5
+AT _glUniformMatrix4fvARB_CompExec          trial 265 mode 0: stock st=10 r3=00000000 dg=c2fa111f | rebuilt st=10 r3=00000000 dg=92ba05fd | args 5001b05c d 0 9987466c 500130c8
+fnfuzz_F344b(27998) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(27998) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28003) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28003) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28005) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28005) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 266 mode 0: stock st=0 r3=50001000 dg=a840f9ca | rebuilt st=0 r3=50001000 dg=a840f9ca | args fffffff2 0 50011a40 5 a85fcb80
+AT _glUniformMatrix4fvARB_CompExec          trial 267 mode 0: stock st=10 r3=00000000 dg=d63ec942 | rebuilt st=10 r3=00000000 dg=d63ec942 | args 0 8 0 8322baeb 0
+AT _glUniformMatrix4fvARB_CompExec          trial 268 mode 0: stock st=10 r3=00000000 dg=67369b51 | rebuilt st=10 r3=00000000 dg=4adf622a | args 5000d7cc 67183956 c 2 d
+fnfuzz_F344b(28063) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28063) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28090) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28090) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28095) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28095) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 269 mode 0: stock st=0 r3=50001000 dg=0656438c | rebuilt st=0 r3=50001000 dg=0656438c | args e 9de66cba 400 0 0
+fnfuzz_F344b(28115) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28115) malloc: *** set a breakpoint in szone_error to debug
+DT _glUniformMatrix4fvARB_CompExec          trial 270 mode 0: stock st=11 r3=00000000 dg=22652a68 | rebuilt st=0 r3=50001000 dg=53c31d3f | args 40000000 0 200 20 3fffffff
+AT _glUniformMatrix4fvARB_CompExec          trial 271 mode 0: stock st=10 r3=00000000 dg=fc9be442 | rebuilt st=10 r3=00000000 dg=fc9be442 | args 0 b8b87b20 0 0 0
+AT _glUniformMatrix4fvARB_CompExec          trial 272 mode 0: stock st=11 r3=00000000 dg=cef8cfa8 | rebuilt st=11 r3=00000000 dg=cef8cfa8 | args 50010f6c 764fd7e4 0 87dca70 b3c57bb2
+fnfuzz_F344b(28179) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28179) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28187) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28187) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28191) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28191) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 273 mode 0: stock st=0 r3=50001000 dg=cbf0d1c3 | rebuilt st=0 r3=50001000 dg=cbf0d1c3 | args d2e5084c fffffff8 b4a9ad7b 20000000 ed1eff10
+fnfuzz_F344b(28199) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28199) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28215) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28215) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28223) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28223) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 274 mode 0: stock st=0 r3=50001000 dg=f78324fb | rebuilt st=0 r3=50001000 dg=f78324fb | args 0 fffffffd 8b607e30 6f4e95e fffffffb
+AT _glUniformMatrix4fvARB_CompExec          trial 275 mode 0: stock st=10 r3=00000000 dg=2e0bc1fe | rebuilt st=10 r3=00000000 dg=8bb045b1 | args fffffff5 a c 200 0
+fnfuzz_F344b(28244) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28244) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28257) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28257) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28271) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28271) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 276 mode 0: stock st=0 r3=50001000 dg=e653ad45 | rebuilt st=0 r3=50001000 dg=e653ad45 | args 500144d8 0 a3d fffffffb 0
+AT _glUniformMatrix4fvARB_CompExec          trial 277 mode 0: stock st=10 r3=00000000 dg=1ff536bd | rebuilt st=10 r3=00000000 dg=8c9bfbf6 | args 50013784 0 ff 50013110 1
+AT _glUniformMatrix4fvARB_CompExec          trial 278 mode 0: stock st=11 r3=00000000 dg=96baf0b9 | rebuilt st=11 r3=00000000 dg=96baf0b9 | args fffffff7 50762030 0 2 fffffff2
+AT _glUniformMatrix4fvARB_CompExec          trial 279 mode 0: stock st=10 r3=00000000 dg=d1acd4f4 | rebuilt st=10 r3=00000000 dg=d1acd4f4 | args 0 8000 0 1e890b02 0
+AT _glUniformMatrix4fvARB_CompExec          trial 280 mode 0: stock st=10 r3=00000000 dg=f75582a8 | rebuilt st=10 r3=00000000 dg=f75582a8 | args fffffffe 6 0 0 913
+AT _glUniformMatrix4fvARB_CompExec          trial 281 mode 0: stock st=11 r3=00000000 dg=d68bb20d | rebuilt st=11 r3=00000000 dg=d68bb20d | args 0 6 0 fffffff5 5d71cd10
+fnfuzz_F344b(28411) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28411) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28418) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28418) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28443) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28443) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 282 mode 0: stock st=0 r3=50001000 dg=28d101fd | rebuilt st=0 r3=50001000 dg=28d101fd | args b231fae8 5 a0333f7 10000000 0
+AT _glUniformMatrix4fvARB_CompExec          trial 283 mode 0: stock st=10 r3=00000000 dg=682a6b65 | rebuilt st=10 r3=00000000 dg=4a763710 | args 1 5 10 0 10
+AT _glUniformMatrix4fvARB_CompExec          trial 284 mode 0: stock st=11 r3=00000000 dg=3c9ac1a8 | rebuilt st=11 r3=00000000 dg=3c9ac1a8 | args 5000be88 4000000 0 5000f514 fffffff4
+fnfuzz_F344b(28492) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28492) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28501) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28501) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28508) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28508) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 285 mode 0: stock st=0 r3=50001000 dg=b9abefee | rebuilt st=0 r3=50001000 dg=b9abefee | args 4 0 59e99f66 e2305e63 0
+fnfuzz_F344b(28514) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28514) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28527) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28527) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28539) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28539) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 286 mode 0: stock st=0 r3=50001000 dg=7b670265 | rebuilt st=0 r3=50001000 dg=7b670265 | args 2 b 612c40a7 5 8e723e75
+AT _glUniformMatrix4fvARB_CompExec          trial 287 mode 0: stock st=10 r3=00000000 dg=73228b3a | rebuilt st=10 r3=00000000 dg=73228b3a | args 2 fffffffa 0 2000 5
+AT _glUniformMatrix4fvARB_CompExec          trial 288 mode 0: stock st=10 r3=00000000 dg=b1821ab3 | rebuilt st=10 r3=00000000 dg=8cbf00cb | args 0 0 0 34c35dac 50015128
+AT _glUniformMatrix4fvARB_CompExec          trial 289 mode 0: stock st=10 r3=00000000 dg=c7a9c2da | rebuilt st=10 r3=00000000 dg=c7a9c2da | args fffffffd fffffff3 0 2a38fda0 9
+AT _glUniformMatrix4fvARB_CompExec          trial 290 mode 0: stock st=10 r3=00000000 dg=d9210773 | rebuilt st=10 r3=00000000 dg=88d48bbf | args 4ac51d57 4 b 940 d
+AT _glUniformMatrix4fvARB_CompExec          trial 291 mode 0: stock st=11 r3=00000000 dg=f89c08f3 | rebuilt st=11 r3=00000000 dg=f89c08f3 | args 0 0 0 0 c0410700
+fnfuzz_F344b(28662) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28662) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28672) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28672) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28676) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28676) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 292 mode 0: stock st=0 r3=50001000 dg=81ff1f9d | rebuilt st=0 r3=50001000 dg=81ff1f9d | args 5001a06c 97a7e2e1 1000000 2 3c9
+AT _glUniformMatrix4fvARB_CompExec          trial 293 mode 0: stock st=10 r3=00000000 dg=c24c2408 | rebuilt st=10 r3=00000000 dg=31ae3763 | args 0 0 10 8 0
+AT _glUniformMatrix4fvARB_CompExec          trial 294 mode 0: stock st=10 r3=00000000 dg=ffc5f88a | rebuilt st=10 r3=00000000 dg=ffc5f88a | args 5001c364 9 0 10 e
+fnfuzz_F344b(28736) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28736) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28746) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28746) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28752) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28752) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 295 mode 0: stock st=0 r3=50001000 dg=91c21665 | rebuilt st=0 r3=50001000 dg=91c21665 | args 1 d473f4ef 500109d4 800 0
+AT _glUniformMatrix4fvARB_CompExec          trial 296 mode 0: stock st=11 r3=00000000 dg=efa92d09 | rebuilt st=11 r3=00000000 dg=ff5f7c5e | args 500078f8 0 89 5001479c c8545b0c
+fnfuzz_F344b(28779) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28779) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28789) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28789) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28798) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28798) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 297 mode 0: stock st=0 r3=50001000 dg=e4547ab9 | rebuilt st=0 r3=50001000 dg=e4547ab9 | args 0 5000b994 50010188 1000000 0
+fnfuzz_F344b(28810) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28810) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28820) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28820) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28826) malloc: *** error for object 0x5000a000: pointer being reallocated was not allocated
+fnfuzz_F344b(28826) malloc: *** set a breakpoint in szone_error to debug
+AT _glUniformMatrix4fvARB_CompExec          trial 298 mode 0: stock st=0 r3=50001000 dg=d9f646ca | rebuilt st=0 r3=50001000 dg=d9f646ca | args 3 a75 3856cb40 b 0
+AT _glUniformMatrix4fvARB_CompExec          trial 299 mode 0: stock st=10 r3=00000000 dg=7b0f835e | rebuilt st=10 r3=00000000 dg=5083ba87 | args 0 d78e456e a 1 b
+DIFF _glUniformMatrix4fvARB_CompExec          8ddb0 (iiiii->v, 300 trials: 14 differ, 286 agree) trial 21 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=cc2866b0 | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=6f566d84 | args 4 eb6 200 3fffffff 6 | dargs 3fe0000000000000 3f465907d912556d 3ff0000000000000 40c2adedb6db6db7 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
