@@ -1,0 +1,417 @@
+name	category	devs	depth	stencil	accum
+gm_blend_src_zero	blend	none	0	0	0
+gm_blend_src_one	blend	none	0	0	0
+gm_blend_src_dst_color	blend	none	0	0	0
+gm_blend_src_one_minus_dst_color	blend	none	0	0	0
+gm_blend_src_src_alpha	blend	none	0	0	0
+gm_blend_src_one_minus_src_alpha	blend	none	0	0	0
+gm_blend_src_dst_alpha	blend	none	0	0	0
+gm_blend_src_one_minus_dst_alpha	blend	none	0	0	0
+gm_blend_src_src_alpha_saturate	blend	none	0	0	0
+gm_blend_src_constant_color	blend	none	0	0	0
+gm_blend_src_one_minus_constant_color	blend	none	0	0	0
+gm_blend_src_constant_alpha	blend	none	0	0	0
+gm_blend_src_one_minus_constant_alpha	blend	none	0	0	0
+gm_blend_dst_zero	blend	none	0	0	0
+gm_blend_dst_one	blend	none	0	0	0
+gm_blend_dst_src_color	blend	none	0	0	0
+gm_blend_dst_one_minus_src_color	blend	none	0	0	0
+gm_blend_dst_dst_color	blend	none	0	0	0
+gm_blend_dst_one_minus_dst_color	blend	none	0	0	0
+gm_blend_dst_src_alpha	blend	none	0	0	0
+gm_blend_dst_one_minus_src_alpha	blend	none	0	0	0
+gm_blend_dst_dst_alpha	blend	none	0	0	0
+gm_blend_dst_one_minus_dst_alpha	blend	none	0	0	0
+gm_blend_dst_constant_color	blend	none	0	0	0
+gm_blend_dst_one_minus_constant_color	blend	none	0	0	0
+gm_blend_dst_constant_alpha	blend	none	0	0	0
+gm_blend_dst_one_minus_constant_alpha	blend	none	0	0	0
+gm_blend_eq_func_add	blend	none	0	0	0
+gm_blend_eq_func_subtract	blend	none	0	0	0
+gm_blend_eq_func_reverse_subtract	blend	none	0	0	0
+gm_blend_eq_min	blend	none	0	0	0
+gm_blend_eq_max	blend	none	0	0	0
+gm_blend_separate_func	blend	none	0	0	0
+gm_blend_separate_eq	blend	none	0	0	0
+gm_depth_func_never	depth	none	1	0	0
+gm_depth_func_less	depth	none	1	0	0
+gm_depth_func_equal	depth	none	1	0	0
+gm_depth_func_lequal	depth	none	1	0	0
+gm_depth_func_greater	depth	none	1	0	0
+gm_depth_func_notequal	depth	none	1	0	0
+gm_depth_func_gequal	depth	none	1	0	0
+gm_depth_func_always	depth	none	1	0	0
+gm_depth_mask_off	depth	none	1	0	0
+gm_depth_range_half	depth	none	1	0	0
+gm_depth_range_reversed	depth	none	1	0	0
+gm_depth_clear_value	depth	none	1	0	0
+gm_depth_test_off_order	depth	none	1	0	0
+gm_depth_poly_offset_0	depth	none	1	0	0
+gm_depth_poly_offset_1	depth	none	1	0	0
+gm_depth_poly_offset_2	depth	none	1	0	0
+gm_depth_poly_offset_3	depth	none	1	0	0
+gm_stencil_func_never	stencil	none	0	1	0
+gm_stencil_func_less	stencil	none	0	1	0
+gm_stencil_func_equal	stencil	none	0	1	0
+gm_stencil_func_lequal	stencil	none	0	1	0
+gm_stencil_func_greater	stencil	none	0	1	0
+gm_stencil_func_notequal	stencil	none	0	1	0
+gm_stencil_func_gequal	stencil	none	0	1	0
+gm_stencil_func_always	stencil	none	0	1	0
+gm_stencil_zpass_keep	stencil	none	0	1	0
+gm_stencil_zpass_zero	stencil	none	0	1	0
+gm_stencil_zpass_replace	stencil	none	0	1	0
+gm_stencil_zpass_incr	stencil	none	0	1	0
+gm_stencil_zpass_decr	stencil	none	0	1	0
+gm_stencil_zpass_invert	stencil	none	0	1	0
+gm_stencil_zpass_incr_wrap	stencil	none	0	1	0
+gm_stencil_zpass_decr_wrap	stencil	none	0	1	0
+gm_stencil_sfail_zero	stencil	none	0	1	0
+gm_stencil_sfail_replace	stencil	none	0	1	0
+gm_stencil_sfail_invert	stencil	none	0	1	0
+gm_stencil_zfail_incr	stencil	none	1	1	0
+gm_stencil_mask_write	stencil	none	0	1	0
+gm_stencil_two_sided_ext	stencil	none	0	1	0
+gm_alphatest_func_never	alphatest	none	0	0	0
+gm_alphatest_func_less	alphatest	none	0	0	0
+gm_alphatest_func_equal	alphatest	none	0	0	0
+gm_alphatest_func_lequal	alphatest	none	0	0	0
+gm_alphatest_func_greater	alphatest	none	0	0	0
+gm_alphatest_func_notequal	alphatest	none	0	0	0
+gm_alphatest_func_gequal	alphatest	none	0	0	0
+gm_alphatest_func_always	alphatest	none	0	0	0
+gm_alphatest_ref_zero	alphatest	none	0	0	0
+gm_cull_front_ccw	cull	none	0	0	0
+gm_cull_front_cw	cull	none	0	0	0
+gm_cull_back_ccw	cull	none	0	0	0
+gm_cull_back_cw	cull	none	0	0	0
+gm_cull_front_and_back_ccw	cull	none	0	0	0
+gm_cull_front_and_back_cw	cull	none	0	0	0
+gm_cull_disabled	cull	none	0	0	0
+gm_polymode_front_line	polymode	none	0	0	0
+gm_polymode_front_point	polymode	none	0	0	0
+gm_polymode_back_line	polymode	none	0	0	0
+gm_polymode_back_point	polymode	none	0	0	0
+gm_polymode_front_and_back_fill	polymode	none	0	0	0
+gm_polymode_front_and_back_line	polymode	none	0	0	0
+gm_polymode_front_and_back_point	polymode	none	0	0	0
+gm_polyoffset_enable_fill	polyoffset	none	1	0	0
+gm_polyoffset_enable_line	polyoffset	none	1	0	0
+gm_polyoffset_enable_point	polyoffset	none	1	0	0
+gm_scissor_rect_0	scissor	none	0	0	0
+gm_scissor_rect_1	scissor	none	0	0	0
+gm_scissor_rect_2	scissor	none	0	0	0
+gm_scissor_rect_3	scissor	none	0	0	0
+gm_scissor_rect_4	scissor	none	0	0	0
+gm_viewport_rect_0	viewport	none	0	0	0
+gm_viewport_rect_1	viewport	none	0	0	0
+gm_viewport_rect_2	viewport	none	0	0	0
+gm_viewport_rect_3	viewport	none	0	0	0
+gm_viewport_rect_4	viewport	none	0	0	0
+gm_viewport_clear_ignores	viewport	none	0	0	0
+gm_fog_mode_linear	fog	none	0	0	0
+gm_fog_mode_exp	fog	none	0	0	0
+gm_fog_mode_exp2	fog	none	0	0	0
+gm_fog_density_high_exp2	fog	none	0	0	0
+gm_fog_coord_source	fog	none	0	0	0
+gm_fog_hint_nicest	fog	none	0	0	0
+gm_colormask_mask_0	colormask	none	0	0	0
+gm_colormask_mask_1	colormask	none	0	0	0
+gm_colormask_mask_2	colormask	none	0	0	0
+gm_colormask_mask_3	colormask	none	0	0	0
+gm_colormask_mask_4	colormask	none	0	0	0
+gm_colormask_mask_5	colormask	none	0	0	0
+gm_colormask_mask_6	colormask	none	0	0	0
+gm_logicop_op_clear	logicop	none	0	0	0
+gm_logicop_op_and	logicop	none	0	0	0
+gm_logicop_op_and_reverse	logicop	none	0	0	0
+gm_logicop_op_copy	logicop	none	0	0	0
+gm_logicop_op_and_inverted	logicop	none	0	0	0
+gm_logicop_op_noop	logicop	none	0	0	0
+gm_logicop_op_xor	logicop	none	0	0	0
+gm_logicop_op_or	logicop	none	0	0	0
+gm_logicop_op_nor	logicop	none	0	0	0
+gm_logicop_op_equiv	logicop	none	0	0	0
+gm_logicop_op_invert	logicop	none	0	0	0
+gm_logicop_op_or_reverse	logicop	none	0	0	0
+gm_logicop_op_copy_inverted	logicop	none	0	0	0
+gm_logicop_op_or_inverted	logicop	none	0	0	0
+gm_logicop_op_nand	logicop	none	0	0	0
+gm_logicop_op_set	logicop	none	0	0	0
+gm_clear_color_value	clear	none	0	0	0
+gm_clear_color_masked	clear	none	0	0	0
+gm_clear_scissored	clear	none	0	0	0
+gm_clear_depth_stencil	clear	none	1	1	0
+gm_clear_stencil_masked	clear	none	0	1	0
+gm_clear_depth_mask_off	clear	none	1	0	0
+gm_clear_all_scissored_depth	clear	none	1	1	0
+gm_clear_accum	clear	#129/#192 (accum 8-bit path)	0	0	1
+gm_accum_load_add_return	accum	#129/#192 accumulation saturation	0	0	1
+gm_accum_load_accum_return	accum	#129/#192 accumulation saturation	0	0	1
+gm_accum_load_mult_return	accum	#129/#192 accumulation saturation	0	0	1
+gm_accum_accum_two_frames	accum	#129/#192 accumulation saturation	0	0	1
+gm_point_size_1	point	none	0	0	0
+gm_point_size_2	point	none	0	0	0
+gm_point_size_5	point	none	0	0	0
+gm_point_size_16	point	none	0	0	0
+gm_point_smooth	point	none	0	0	0
+gm_point_param_min_max	point	#132 point size min/max	0	0	0
+gm_point_param_min_max_big	point	#132 point size min/max	0	0	0
+gm_point_smooth_min_max	point	#132 point size min/max	0	0	0
+gm_point_attenuation	point	#216/#132 attenuated point size	0	0	0
+gm_point_sprite	point	none	0	0	0
+gm_line_width_1	line	none	0	0	0
+gm_line_width_3	line	none	0	0	0
+gm_line_smooth	line	none	0	0	0
+gm_line_stipple	line	none	0	0	0
+gm_polygon_stipple	polygon	none	0	0	0
+gm_prim_immediate_points	prim	none	0	0	0
+gm_array_drawarrays_points	array	none	0	0	0
+gm_prim_immediate_lines	prim	none	0	0	0
+gm_array_drawarrays_lines	array	none	0	0	0
+gm_prim_immediate_line_strip	prim	none	0	0	0
+gm_array_drawarrays_line_strip	array	none	0	0	0
+gm_prim_immediate_line_loop	prim	none	0	0	0
+gm_array_drawarrays_line_loop	array	none	0	0	0
+gm_prim_immediate_triangles	prim	none	0	0	0
+gm_array_drawarrays_triangles	array	none	0	0	0
+gm_prim_immediate_triangle_strip	prim	none	0	0	0
+gm_array_drawarrays_triangle_strip	array	none	0	0	0
+gm_prim_immediate_triangle_fan	prim	none	0	0	0
+gm_array_drawarrays_triangle_fan	array	none	0	0	0
+gm_prim_immediate_quads	prim	none	0	0	0
+gm_array_drawarrays_quads	array	none	0	0	0
+gm_prim_immediate_quad_strip	prim	none	0	0	0
+gm_array_drawarrays_quad_strip	array	none	0	0	0
+gm_prim_immediate_polygon	prim	none	0	0	0
+gm_array_drawarrays_polygon	array	none	0	0	0
+gm_array_drawelements	array	none	0	0	0
+gm_array_drawelements_uint	array	none	0	0	0
+gm_array_rangeelements	array	none	0	0	0
+gm_array_multidraw	array	none	0	0	0
+gm_array_color_array	array	none	0	0	0
+gm_array_interleaved	array	none	0	0	0
+gm_array_vbo	array	none	0	0	0
+gm_array_vbo_index	array	none	0	0	0
+gm_array_vbo_subdata	array	none	0	0	0
+gm_array_compiled_vertex	array	none	0	0	0
+gm_dlist_compile_only	dlist	none	0	0	0
+gm_dlist_compile_call	dlist	none	0	0	0
+gm_dlist_compile_and_execute	dlist	none	0	0	0
+gm_dlist_state_inside	dlist	none	0	0	0
+gm_dlist_nested	dlist	none	0	0	0
+gm_dlist_calllists	dlist	none	0	0	0
+gm_dlist_array_in_list	dlist	none	0	0	0
+gm_dlist_matrix_in_list	dlist	none	0	0	0
+gm_dlist_texture_in_list	dlist	none	0	0	0
+gm_light_directional	light	none	0	0	0
+gm_light_positional	light	none	0	0	0
+gm_light_spot	light	none	0	0	0
+gm_light_attenuated	light	none	0	0	0
+gm_light_two_side	light	none	0	0	0
+gm_light_colormaterial	light	none	0	0	0
+gm_light_specular	light	none	0	0	0
+gm_light_normalize_scaled	light	none	0	0	0
+gm_light_shade_flat	light	none	0	0	0
+gm_light_shade_smooth	light	none	0	0	0
+gm_clipplane_one	clipplane	none	0	0	0
+gm_clipplane_two	clipplane	none	0	0	0
+gm_clipplane_diagonal_tri	clipplane	none	0	0	0
+gm_pixels_drawpixels_rgba	pixels	none	0	0	0
+gm_pixels_drawpixels_rgb	pixels	none	0	0	0
+gm_pixels_drawpixels_bgra	pixels	none	0	0	0
+gm_pixels_drawpixels_lum	pixels	none	0	0	0
+gm_pixels_drawpixels_float	pixels	none	0	0	0
+gm_pixels_drawpixels_565	pixels	none	0	0	0
+gm_pixels_zoom	pixels	none	0	0	0
+gm_pixels_zoom_negative	pixels	none	0	0	0
+gm_pixels_transfer_scale_bias	pixels	none	0	0	0
+gm_pixels_pixelmap	pixels	none	0	0	0
+gm_pixels_color_matrix	pixels	#137 (colour matrix double application: tests documents it as stock behaviour)	0	0	0
+gm_pixels_copypixels	pixels	none	0	0	0
+gm_pixels_copypixels_scissored	pixels	none	0	0	0
+gm_pixels_copypixels_depth	pixels	none	1	0	0
+gm_pixels_drawpixels_depth	pixels	none	1	0	0
+gm_pixels_drawpixels_stencil	pixels	none	0	1	0
+gm_pixels_bitmap	pixels	none	0	0	0
+gm_pixels_readpixels_bgra_roundtrip	pixels	none	0	0	0
+gm_pixels_packing_alignment	pixels	none	0	0	0
+gm_pixels_unpack_row_length	pixels	none	0	0	0
+gm_pixels_pbo_unpack	pixels	none	0	0	0
+gm_texfmt_alpha8	texfmt	none	0	0	0
+gm_texfmt_lum8	texfmt	none	0	0	0
+gm_texfmt_lum8a8	texfmt	none	0	0	0
+gm_texfmt_intensity8	texfmt	none	0	0	0
+gm_texfmt_rgb8	texfmt	none	0	0	0
+gm_texfmt_rgba8	texfmt	none	0	0	0
+gm_texfmt_rgb5	texfmt	none	0	0	0
+gm_texfmt_rgba4	texfmt	none	0	0	0
+gm_texfmt_rgb5a1	texfmt	none	0	0	0
+gm_texfmt_rgb10a2	texfmt	none	0	0	0
+gm_texfmt_rgba16	texfmt	none	0	0	0
+gm_texfmt_rgba_float	texfmt	none	0	0	0
+gm_texfmt_rgba32f	texfmt	none	0	0	0
+gm_texfmt_lum16	texfmt	none	0	0	0
+gm_texfmt_dxt1	texfmt	none	0	0	0
+gm_texfmt_dxt3	texfmt	none	0	0	0
+gm_texfmt_dxt5	texfmt	none	0	0	0
+gm_texfmt_srgb8	texfmt	#16 sRGB (documented new behaviour)	0	0	0
+gm_texfmt_srgb8a8	texfmt	#16 sRGB (documented new behaviour)	0	0	0
+gm_texfmt_generic_compressed	texfmt	none	0	0	0
+gm_texfmt_depth24	texfmt	none	0	0	0
+gm_texfilter_min_nearest_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_nearest_mag_linear	texfilter	none	0	0	0
+gm_texfilter_min_linear_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_linear_mag_linear	texfilter	none	0	0	0
+gm_texfilter_min_nearest_mipmap_nearest_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_nearest_mipmap_nearest_mag_linear	texfilter	none	0	0	0
+gm_texfilter_min_linear_mipmap_nearest_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_linear_mipmap_nearest_mag_linear	texfilter	none	0	0	0
+gm_texfilter_min_nearest_mipmap_linear_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_nearest_mipmap_linear_mag_linear	texfilter	none	0	0	0
+gm_texfilter_min_linear_mipmap_linear_mag_nearest	texfilter	none	0	0	0
+gm_texfilter_min_linear_mipmap_linear_mag_linear	texfilter	none	0	0	0
+gm_texfilter_minified_nearest_mipmap_nearest	texfilter	none	0	0	0
+gm_texfilter_minified_linear_mipmap_linear	texfilter	none	0	0	0
+gm_texwrap_pot_repeat	texwrap	none	0	0	0
+gm_texwrap_npot_repeat	texwrap	#9 NPOT 2D (stock rejects NPOT: texture stays non-resident)	0	0	0
+gm_texwrap_pot_clamp	texwrap	none	0	0	0
+gm_texwrap_npot_clamp	texwrap	#9 NPOT 2D (stock rejects NPOT: texture stays non-resident)	0	0	0
+gm_texwrap_pot_clamp_to_edge	texwrap	none	0	0	0
+gm_texwrap_npot_clamp_to_edge	texwrap	#9 NPOT 2D (stock rejects NPOT: texture stays non-resident)	0	0	0
+gm_texwrap_pot_clamp_to_border	texwrap	none	0	0	0
+gm_texwrap_npot_clamp_to_border	texwrap	#9 NPOT 2D (stock rejects NPOT: texture stays non-resident)	0	0	0
+gm_texwrap_pot_mirrored_repeat	texwrap	none	0	0	0
+gm_texwrap_npot_mirrored_repeat	texwrap	#9 NPOT 2D (stock rejects NPOT: texture stays non-resident)	0	0	0
+gm_texnpot_mipmap_linear	texnpot	#9 NPOT mipmaps	0	0	0
+gm_texnpot_linear_repeat	texnpot	#9 NPOT REPEAT emulation	0	0	0
+gm_textarget_1d	textarget	none	0	0	0
+gm_textarget_3d	textarget	none	0	0	0
+gm_textarget_3d_linear	textarget	none	0	0	0
+gm_textarget_cube	textarget	none	0	0	0
+gm_textarget_cube_faces	textarget	none	0	0	0
+gm_textarget_rect	textarget	none	0	0	0
+gm_textarget_rect_linear	textarget	none	0	0	0
+gm_texmip_generate_mipmap_param	texmip	none	0	0	0
+gm_texmip_generate_mipmap_ext	texmip	none	0	0	0
+gm_texmip_base_max_level	texmip	none	0	0	0
+gm_texmip_max_lod_clamp	texmip	#139 TEXTURE_MAX_LOD	0	0	0
+gm_texmip_min_lod_clamp	texmip	#139 TEXTURE_MIN_LOD default (-1000) handling	0	0	0
+gm_texmip_lod_bias	texmip	none	0	0	0
+gm_texmip_subimage	texmip	none	0	0	0
+gm_texmip_copyteximage	texmip	none	0	0	0
+gm_texmip_copytexsubimage	texmip	none	0	0	0
+gm_texmip_anisotropic	texmip	none	0	0	0
+gm_texenv_mode_modulate	texenv	none	0	0	0
+gm_texenv_mode_decal	texenv	none	0	0	0
+gm_texenv_mode_blend	texenv	none	0	0	0
+gm_texenv_mode_replace	texenv	none	0	0	0
+gm_texenv_mode_add	texenv	none	0	0	0
+gm_texcombine_rgb_replace	texcombine	none	0	0	0
+gm_texcombine_rgb_modulate	texcombine	none	0	0	0
+gm_texcombine_rgb_add	texcombine	none	0	0	0
+gm_texcombine_rgb_add_signed	texcombine	none	0	0	0
+gm_texcombine_rgb_interpolate	texcombine	none	0	0	0
+gm_texcombine_rgb_subtract	texcombine	none	0	0	0
+gm_texcombine_rgb_dot3_rgb	texcombine	none	0	0	0
+gm_texcombine_rgb_dot3_rgba	texcombine	none	0	0	0
+gm_texcombine_alpha_replace	texcombine	none	0	0	0
+gm_texcombine_alpha_modulate	texcombine	none	0	0	0
+gm_texcombine_alpha_add	texcombine	none	0	0	0
+gm_texcombine_alpha_add_signed	texcombine	none	0	0	0
+gm_texcombine_alpha_interpolate	texcombine	none	0	0	0
+gm_texcombine_alpha_subtract	texcombine	none	0	0	0
+gm_texcombine_scale_1	texcombine	none	0	0	0
+gm_texcombine_scale_2	texcombine	none	0	0	0
+gm_texcombine_scale_4	texcombine	none	0	0	0
+gm_texenv_multitex_two_units	texenv	none	0	0	0
+gm_texenv_texgen_sphere	texenv	#216 GL_SPHERE_MAP texgen	0	0	0
+gm_texenv_texgen_object_linear	texenv	none	0	0	0
+gm_texenv_texgen_eye_linear	texenv	none	0	0	0
+gm_texenv_texgen_reflection_map	texenv	none	0	0	0
+gm_texenv_texgen_normal_map	texenv	none	0	0	0
+gm_texenv_texmatrix	texenv	none	0	0	0
+gm_texenv_bind_switch	texenv	none	0	0	0
+gm_xform_rotate_ortho	xform	none	0	0	0
+gm_xform_perspective	xform	none	0	0	0
+gm_xform_push_pop	xform	none	0	0	0
+gm_xform_loadmatrix_transpose	xform	none	0	0	0
+gm_xform_user_matrix_mult	xform	none	0	0	0
+gm_xform_depth_perspective	xform	none	1	0	0
+gm_xform_clip_near_far	xform	none	0	0	0
+gm_misc_dither_off	misc	none	0	0	0
+gm_misc_multisample_enable	misc	none	0	0	0
+gm_misc_sample_alpha_to_coverage	misc	none	0	0	0
+gm_misc_normalize_flat	misc	none	0	0	0
+gm_misc_hint_perspective	misc	none	0	0	0
+gm_misc_feedback_buffer	misc	none	0	0	0
+gm_misc_occlusion_query	misc	none	0	0	0
+gm_misc_accum_nothing	misc	none	0	0	0
+gm_misc_draw_buffers_back	misc	none	0	0	0
+gm_misc_draw_buffer_none	misc	none	0	0	0
+gm_misc_fbo_color	misc	none	0	0	0
+gm_misc_fbo_mrt_four	misc	#8 4th draw buffer (stock rejects)	0	0	0
+gm_glsl_const_red	glsl	none	0	0	0
+gm_glsl_varying_color	glsl	none	0	0	0
+gm_glsl_texcoord_as_color	glsl	none	0	0	0
+gm_glsl_math_trig	glsl	none	0	0	0
+gm_glsl_math_pow_exp	glsl	none	0	0	0
+gm_glsl_math_sqrt_rsqrt	glsl	none	0	0	0
+gm_glsl_math_floor_fract	glsl	none	0	0	0
+gm_glsl_math_mod_clamp_mix	glsl	none	0	0	0
+gm_glsl_math_step_smooth	glsl	none	0	0	0
+gm_glsl_geom_len_dot_cross	glsl	none	0	0	0
+gm_glsl_geom_normalize_reflect	glsl	none	0	0	0
+gm_glsl_geom_distance_faceforward	glsl	none	0	0	0
+gm_glsl_loop_const	glsl	none	0	0	0
+gm_glsl_loop_nested	glsl	none	0	0	0
+gm_glsl_branch_if_else	glsl	none	0	0	0
+gm_glsl_discard	glsl	none	0	0	0
+gm_glsl_func_call	glsl	none	0	0	0
+gm_glsl_func_out_param	glsl	none	0	0	0
+gm_glsl_struct_local	glsl	none	0	0	0
+gm_glsl_matrix_mul	glsl	none	0	0	0
+gm_glsl_matrix4_const_index	glsl	#306/#307 (stock reads/overruns; documented result)	0	0	0
+gm_glsl_swizzle_write	glsl	none	0	0	0
+gm_glsl_builtin_fragcoord	glsl	none	0	0	0
+gm_glsl_builtin_frontfacing	glsl	none	0	0	0
+gm_glsl_builtin_fragdepth	glsl	none	0	0	0
+gm_glsl_uniform_float	glsl	none	0	0	0
+gm_glsl_uniform_set	glsl	none	0	0	0
+gm_glsl_uniform_matrix4	glsl	none	0	0	0
+gm_glsl_uniform_array	glsl	none	0	0	0
+gm_glsl_sampler2d	glsl	none	0	0	0
+gm_glsl_sampler2d_bias_proj	glsl	none	0	0	0
+gm_glsl_samplercube	glsl	none	0	0	0
+gm_glsl_vertex_attrib_varying	glsl	none	0	0	0
+gm_glsl_vertex_displace	glsl	none	0	0	0
+gm_glsl_vertex_lighting	glsl	none	0	0	0
+gm_glsl_dfdx_dfdy	glsl	none	0	0	0
+gm_glsl_fog_builtin	glsl	none	0	0	0
+gm_glsl_two_programs_switch	glsl	none	0	0	0
+gm_glsl_clear_between_programs	glsl	#27 (GLEngine mode flag order) - controls: first program plain	0	0	0
+gm_glsl_mrt_fragdata	glsl	#8 MRT (stock: draws only 3 targets / rejects 4th)	0	0	0
+gm_glsl_v120_basic	glsl	#12 #version 120 (stock rejects)	0	0	0
+gm_glsl_v120_nested_ifdef	glsl	#10 nested #if in skipped regions	0	0	0
+gm_glsl_v120_nested_ifdef_skip	glsl	#10 nested #if in skipped regions	0	0	0
+gm_glsl_v120_matN_matM	glsl	#13 matN(matM)	0	0	0
+gm_glsl_v120_int_float	glsl	#20 implicit int->float	0	0	0
+gm_glsl_v120_array_ctor	glsl	#20 array constructors	0	0	0
+gm_glsl_v120_array_length	glsl	#20 .length()	0	0	0
+gm_glsl_v120_invariant	glsl	#21 invariant	0	0	0
+gm_glsl_v120_transpose	glsl	#22 transpose	0	0	0
+gm_glsl_v120_outer_product	glsl	#22 outerProduct	0	0	0
+gm_glsl_v120_nonsquare_mat	glsl	#15 non-square matrices	0	0	0
+gm_glsl_v120_pointcoord	glsl	#14 gl_PointCoord	0	0	0
+gm_glsl_call_in_expr	glsl	#23/#26 calls in one expression (stock: all return last)	0	0	0
+gm_glsl_call_param_twice	glsl	#23/#26 calls in one expression	0	0	0
+gm_glsl_array_dyn_index	glsl	#23 defect 1 (stock: black next draw; #27 fix applies)	0	0	0
+gm_glsl_long_define	glsl	#305 long macro text (stock overruns >= 260 bytes)	0	0	0
+gm_glsl_merged_mad	glsl	#318 merged MAD constant lanes	0	0	0
+gm_glsl_sampler_srgb	glsl	#16 sRGB	0	0	0
+gm_glsl_sampler_npot_repeat	glsl	#9 NPOT	0	0	0
+gm_arbprog_fp_passthrough	arbprog	none	0	0	0
+gm_arbprog_fp_math	arbprog	none	0	0	0
+gm_arbprog_fp_tex	arbprog	none	0	0	0
+gm_arbprog_vp_transform	arbprog	none	0	0	0
+gm_arbprog_fp_kil	arbprog	none	0	0	0

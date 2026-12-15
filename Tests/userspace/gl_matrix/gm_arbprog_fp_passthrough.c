@@ -1,0 +1,5 @@
+/* gm_arbprog_fp_passthrough.c - GL state matrix, category arbprog. Expected to differ stock vs rebuilt on deviation: none */
+#include "gm_common.h"
+GM_BEGIN("gm_arbprog_fp_passthrough", "none")
+    {const char *fp="!!ARBfp1.0\nMOV result.color, fragment.color;\nEND"; GLuint p; glGenProgramsARB(1,&p); glBindProgramARB(GL_FRAGMENT_PROGRAM_ARB,p); glProgramStringARB(GL_FRAGMENT_PROGRAM_ARB,GL_PROGRAM_FORMAT_ASCII_ARB,(GLsizei)strlen(fp),fp); glEnable(GL_FRAGMENT_PROGRAM_ARB);} gm_glsl_fullquad();
+GM_END(0, 0)

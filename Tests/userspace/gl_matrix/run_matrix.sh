@@ -1,0 +1,43 @@
+#!/bin/sh
+# run_matrix.sh [-b] [-n PATTERN] OUTDIR   - build (once, into OUTDIR/bin) and run every gm_*.c, write OUTDIR/results.tsv
+#   results.tsv columns: name, hash (color[:depth][:stencil]:err:glsl as printed by the program), rc   (rc 0 = ran; 3 = context/pbuffer failure; 124 = watchdog; 139/138 = crash)
+#   -b  build only; -n PATTERN  only programs whose name contains PATTERN (default all).  Env: GM_TIMEOUT seconds (default 30), GM_CC (default gcc), GM_JOBS (compile jobs, default 2, max 3).
+# Rules: runs one program at a time (GL on the shared X1900); watchdog kills by PID only; ulimit -u 280.
+ulimit -u 280
+BUILD_ONLY=0; PAT=""
+while [ $# -gt 1 ]; do case $1 in -b) BUILD_ONLY=1; shift;; -n) PAT=$2; shift 2;; *) break;; esac; done
+OUT=${1:?usage: run_matrix.sh [-b] [-n PATTERN] OUTDIR}
+HERE=`cd \`dirname $0\` && pwd`; CC=${GM_CC:-gcc}; TO=${GM_TIMEOUT:-30}; JOBS=${GM_JOBS:-2}
+mkdir -p $OUT/bin $OUT/log; : > $OUT/build.err
+list=`ls $HERE/gm_*.c | sed 's|.*/||; s|\.c$||'`
+[ -n "$PAT" ] && list=`echo "$list" | grep -F "$PAT"`
+# build, at most JOBS compiles at a time
+n=0
+for p in $list; do
+  if [ ! -x $OUT/bin/$p ] || [ $HERE/$p.c -nt $OUT/bin/$p ] || [ $HERE/gm_common.h -nt $OUT/bin/$p ]; then
+    ( $CC -std=gnu99 -I$HERE -o $OUT/bin/$p $HERE/$p.c -framework OpenGL > $OUT/log/$p.build 2>&1 || echo "BUILDFAIL $p" >> $OUT/build.err ) &
+    n=`expr $n + 1`; if [ $n -ge $JOBS ]; then wait; n=0; fi
+  fi
+done
+wait
+if [ -s $OUT/build.err ]; then echo "build failures:"; cat $OUT/build.err; fi
+[ $BUILD_ONLY = 1 ] && exit 0
+: > $OUT/results.tsv.new; echo "# name	hash	rc	(host `uname -n`, `date '+%Y-%m-%d %H:%M:%S'`)" >> $OUT/results.tsv.new
+for p in $list; do
+  if [ ! -x $OUT/bin/$p ]; then printf '%s\t%s\t%s\n' $p NOBUILD 127 >> $OUT/results.tsv.new; continue; fi
+  ( $OUT/bin/$p > $OUT/log/$p.out 2> $OUT/log/$p.err; echo $? > $OUT/log/$p.rc ) &
+  pid=$!; t=0
+  while kill -0 $pid 2>/dev/null; do
+    if [ $t -ge $TO ]; then kill $pid 2>/dev/null; sleep 1; kill -9 $pid 2>/dev/null; echo 124 > $OUT/log/$p.rc; break; fi
+    sleep 1; t=`expr $t + 1`
+  done
+  wait $pid 2>/dev/null
+  rc=`cat $OUT/log/$p.rc 2>/dev/null`; [ -z "$rc" ] && rc=999
+  line=`grep '^GMRESULT' $OUT/log/$p.out | head -1`
+  if [ -n "$line" ]; then
+    hash=`echo "$line" | awk '{ h=""; for (i=3;i<=NF;i++) { if ($i ~ /^devs=/) break; sub(/^[a-z]+=/,"",$i); h = h (h==""?"":":") $i } print h }'`
+  else hash=NORESULT; fi
+  printf '%s\t%s\t%s\n' $p "$hash" $rc >> $OUT/results.tsv.new
+done
+mv $OUT/results.tsv.new $OUT/results.tsv
+echo "done: `grep -vc '^#' $OUT/results.tsv` programs, `awk -F'\t' '$3!=0' $OUT/results.tsv | grep -vc '^#'` with rc != 0 (see $OUT/results.tsv)"

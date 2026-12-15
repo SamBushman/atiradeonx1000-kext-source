@@ -1,0 +1,5 @@
+/* gm_misc_fbo_mrt_four.c - GL state matrix, category misc. Expected to differ stock vs rebuilt on deviation: #8 4th draw buffer (stock rejects) */
+#include "gm_common.h"
+GM_BEGIN("gm_misc_fbo_mrt_four", "#8 4th draw buffer (stock rejects)")
+    {GLuint fb,t[4]; int i; GLenum bufs[4]={GL_COLOR_ATTACHMENT0_EXT,GL_COLOR_ATTACHMENT1_EXT,GL_COLOR_ATTACHMENT2_EXT,GL_COLOR_ATTACHMENT3_EXT}; glGenFramebuffersEXT(1,&fb); glGenTextures(4,t); glBindFramebufferEXT(GL_FRAMEBUFFER_EXT,fb); for(i=0;i<4;i++){ glBindTexture(GL_TEXTURE_2D,t[i]); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,16,16,0,GL_RGBA,GL_UNSIGNED_BYTE,0); glFramebufferTexture2DEXT(GL_FRAMEBUFFER_EXT,bufs[i],GL_TEXTURE_2D,t[i],0);} glDrawBuffers(4,bufs); glViewport(0,0,16,16); glClearColor(0.3f,0.6f,0.9f,1); glClear(GL_COLOR_BUFFER_BIT); glBindFramebufferEXT(GL_FRAMEBUFFER_EXT,0); glViewport(0,0,64,64); glClearColor(0,0,0,1); glClear(GL_COLOR_BUFFER_BIT); glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D,t[3]); glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_REPLACE); gm_texquad(0.0f,1.0f);}
+GM_END(0, 0)

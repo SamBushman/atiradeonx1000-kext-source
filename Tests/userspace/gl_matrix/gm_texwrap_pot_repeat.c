@@ -1,0 +1,5 @@
+/* gm_texwrap_pot_repeat.c - GL state matrix, category texwrap. Expected to differ stock vs rebuilt on deviation: none */
+#include "gm_common.h"
+GM_BEGIN("gm_texwrap_pot_repeat", "none")
+    {unsigned char *d=gm_pattern(8,8); GLfloat bc[4]={1,0,1,1}; GLuint t; glGenTextures(1,&t); glBindTexture(GL_TEXTURE_2D,t); glTexParameterfv(GL_TEXTURE_2D,GL_TEXTURE_BORDER_COLOR,bc); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_REPEAT); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_REPEAT); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,8,8,0,GL_RGBA,GL_UNSIGNED_BYTE,d); glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_REPLACE); glBegin(GL_QUADS); glTexCoord2f(-0.5f,-0.5f); glVertex2f(-0.9f,-0.9f); glTexCoord2f(1.5f,-0.5f); glVertex2f(0.9f,-0.9f); glTexCoord2f(1.5f,1.5f); glVertex2f(0.9f,0.9f); glTexCoord2f(-0.5f,1.5f); glVertex2f(-0.9f,0.9f); glEnd();}
+GM_END(0, 0)

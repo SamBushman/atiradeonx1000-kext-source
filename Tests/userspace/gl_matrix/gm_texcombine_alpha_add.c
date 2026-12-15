@@ -1,0 +1,5 @@
+/* gm_texcombine_alpha_add.c - GL state matrix, category texcombine. Expected to differ stock vs rebuilt on deviation: none */
+#include "gm_common.h"
+GM_BEGIN("gm_texcombine_alpha_add", "none")
+    {unsigned char *d=gm_pattern(8,8); GLfloat ec[4]={0.9f,0.5f,0.1f,0.5f}; GLuint t; glGenTextures(1,&t); glBindTexture(GL_TEXTURE_2D,t); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST); glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST); glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,8,8,0,GL_RGBA,GL_UNSIGNED_BYTE,d); glEnable(GL_TEXTURE_2D); glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA); gm_dst(); glTexEnvfv(GL_TEXTURE_ENV,GL_TEXTURE_ENV_COLOR,ec); glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_COMBINE); glTexEnvi(GL_TEXTURE_ENV,GL_COMBINE_ALPHA,GL_ADD); glTexEnvi(GL_TEXTURE_ENV,GL_SOURCE0_ALPHA,GL_TEXTURE); glTexEnvi(GL_TEXTURE_ENV,GL_SOURCE1_ALPHA,GL_PRIMARY_COLOR); glTexEnvi(GL_TEXTURE_ENV,GL_SOURCE2_ALPHA,GL_CONSTANT); glColor4f(0.7f,0.8f,0.9f,0.6f); gm_texquad(0.0f,1.0f);}
+GM_END(0, 0)
