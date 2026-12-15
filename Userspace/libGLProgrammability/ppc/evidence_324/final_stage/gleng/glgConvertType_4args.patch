@@ -1,0 +1,191 @@
+From 8998cb83c1946f1bb6a2ba9be45fc8e7a8333ead Mon Sep 17 00:00:00 2001
+From: Sam Bushman <sbushman@gmail.com>
+Date: Tue, 15 Dec 2026 00:56:26 -0800
+Subject: [PATCH] GLEngine: _glgConvertType called with the stock's 4 arguments
+ (r3-r6); 19 call sites passed 4 dead-register residue arguments (r7-r10) as
+ well
+
+The stock call sites set r3..r6 only and the callee takes 4 (Tests/userspace gleng_import_nargs2.tsv, GLDriver import record). The extra arguments were leftover register values (decompiler ExtendParams residue), which made the rebuilt code pass different r7-r10 than the stock.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ Userspace/GLEngine/ppc/part_003.c |  4 ++--
+ Userspace/GLEngine/ppc/part_009.c |  4 ++--
+ Userspace/GLEngine/ppc/part_013.c |  4 ++--
+ Userspace/GLEngine/ppc/part_014.c |  2 +-
+ Userspace/GLEngine/ppc/part_027.c |  4 ++--
+ Userspace/GLEngine/ppc/part_041.c |  4 ++--
+ Userspace/GLEngine/ppc/part_044.c |  8 ++++----
+ Userspace/GLEngine/ppc/part_054.c | 10 ++++------
+ 8 files changed, 19 insertions(+), 21 deletions(-)
+
+diff --git a/Userspace/GLEngine/ppc/part_003.c b/Userspace/GLEngine/ppc/part_003.c
+index a08dc5ef..42b04724 100644
+--- a/Userspace/GLEngine/ppc/part_003.c
++++ b/Userspace/GLEngine/ppc/part_003.c
+@@ -5672,7 +5672,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
+        ) || ((type == 0x140b || (type == 0x1406)))) ||
+      ((dstTypeCompare = *(short *)(textureLevel + 0x12), dstTypeCompare == 0x140b ||
+       (((dstTypeCompare == 0x1406 || (dstTypeCompare == 0)) || ((dstTypeCompare == 0x1403 || (type == 0x1a00)))))))) {
+-    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,widthOrTypeForwardedArg,heightOrPixelsForwardedArg,depthOrAllocatedBlockForwardedArg);
++    _glgConvertType(format,type,procSrcConvertA,procSrcConvertB);
+     srcOffsetPtr = &srcOffset;
+     rowsLeft = height;
+     forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2 = pixelStoreState;
+@@ -5729,7 +5729,7 @@ void _gleTextureImagePut_Slow(glContext, textureLevel, xoffset, yoffset, zoffset
+     procWidth = width;
+     procHeight = height;
+     _glgConvertType((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),procDstConvertA,
+-                    procDstConvertBPtr,rowsLeft,forwardedArgOrCountThenImageSizeThenStrideThenColumnsLeft2,pixelTransferBits,srcOffsetPtr);
++                    procDstConvertBPtr);
+     pixelBytes = _glePixelBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12));
+     levelWidth = (uint)*(ushort *)(textureLevel + 0xc);
+     procDstRowBytes = _gleRowBytes((uint)*(ushort *)(textureLevel + 0x10),(uint)*(ushort *)(textureLevel + 0x12),
+diff --git a/Userspace/GLEngine/ppc/part_009.c b/Userspace/GLEngine/ppc/part_009.c
+index a05e2c20..c356fa48 100644
+--- a/Userspace/GLEngine/ppc/part_009.c
++++ b/Userspace/GLEngine/ppc/part_009.c
+@@ -428,10 +428,10 @@ readBackLevelFromPlugin:
+         rowBytes = _gleRowBytes((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),
+                              (uint)*(ushort *)(levelRecord + 0xd0));
+         _glgConvertType((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),&srcConvertDescAOut,
+-                        &srcConvertDescBOut,faceIndexThenHeight,glContextByte31c8,forwardedArg7,forwardedArg8);
++                        &srcConvertDescBOut);
+         dstConvertDescPtrA = &dstConvertDescAOut;
+         dstConvertDescPtrB = dstConvertDescBOut;
+-        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB,faceIndexThenHeight,glContextByte31c8,forwardedArg7,forwardedArg8);
++        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB);
+         levelHeight = *(ushort *)(levelRecord + 0xca);
+         pixelOpFlags = 0x68002;
+         srcConvertDescA = srcConvertDescAOut;
+diff --git a/Userspace/GLEngine/ppc/part_013.c b/Userspace/GLEngine/ppc/part_013.c
+index b3e6534a..dd881f2b 100644
+--- a/Userspace/GLEngine/ppc/part_013.c
++++ b/Userspace/GLEngine/ppc/part_013.c
+@@ -1735,10 +1735,10 @@ readTableFromColorTable:
+             rowBytes = _gleRowBytes((uint)*(ushort *)(colorTable + 0xbc),(uint)*(ushort *)(colorTable + 0xbe),
+                                  (uint)*(ushort *)(colorTable + 0xb8));
+             _glgConvertType((uint)*(ushort *)(colorTable + 0xbc),(uint)*(ushort *)(colorTable + 0xbe),
+-                            &tableConvertA,&tableConvertB,tableHeight,glContextByte31c8,pixelBytesPtr,packOffsetPtr);
++                            &tableConvertA,&tableConvertB);
+             userConvertAPtr = &userConvertA;
+             userConvertBPtr = userConvertB;
+-            _glgConvertType(format,type,userConvertAPtr,userConvertBPtr,tableHeight,glContextByte31c8,pixelBytesPtr,packOffsetPtr);
++            _glgConvertType(format,type,userConvertAPtr,userConvertBPtr);
+             procSrcConvertA = tableConvertA;
+             procSrcConvertB = tableConvertB;
+             procDstRowBytes = packRowBytes;
+diff --git a/Userspace/GLEngine/ppc/part_014.c b/Userspace/GLEngine/ppc/part_014.c
+index 77bf2090..1fff4c47 100644
+--- a/Userspace/GLEngine/ppc/part_014.c
++++ b/Userspace/GLEngine/ppc/part_014.c
+@@ -1313,7 +1313,7 @@ packPixelsAfterBufferOffset:
+       else {
+         dstConvertDescPtrA = &convertDescAOut;
+         dstConvertDescPtrB = convertDescBOut;
+-        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedArg5,unpackSettings,packPixelBytesPtr,packOffsetPtr);
++        _glgConvertType(format,type,dstConvertDescPtrA,dstConvertDescPtrB);
+         srcRowBytes = packedRowBytes;
+         dstConvertDescA = convertDescAOut;
+         dstConvertDescB = convertDescBOut[0];
+diff --git a/Userspace/GLEngine/ppc/part_027.c b/Userspace/GLEngine/ppc/part_027.c
+index df138eb9..47694bf7 100644
+--- a/Userspace/GLEngine/ppc/part_027.c
++++ b/Userspace/GLEngine/ppc/part_027.c
+@@ -1605,10 +1605,10 @@ readCompressedLevelData:
+       rowBytes = _gleRowBytes((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),
+                            (uint)*(ushort *)(levelRecord + 0xd0));
+       _glgConvertType((uint)*(ushort *)(levelRecord + 0xd4),(uint)*(ushort *)(levelRecord + 0xd6),&srcConvertDescAOut,
+-                      &srcConvertDescBOut,faceIndexThenHeight,packSettings,forwardedArg7,forwardedArg8);
++                      &srcConvertDescBOut);
+       dstConvertDescPtrA = &dstConvertDescAOut;
+       dstConvertDescPtrB = dstConvertDescBOut;
+-      _glgConvertType((uint)*(ushort *)(textureObject + 0x78),0,dstConvertDescPtrA,dstConvertDescPtrB,faceIndexThenHeight,packSettings,forwardedArg7,forwardedArg8);
++      _glgConvertType((uint)*(ushort *)(textureObject + 0x78),0,dstConvertDescPtrA,dstConvertDescPtrB);
+       srcConvertDescA = srcConvertDescAOut;
+       srcConvertDescB = srcConvertDescBOut;
+       dstRowBytes = packedRowBytes;
+diff --git a/Userspace/GLEngine/ppc/part_041.c b/Userspace/GLEngine/ppc/part_041.c
+index 319b96a9..2fb5dbc5 100644
+--- a/Userspace/GLEngine/ppc/part_041.c
++++ b/Userspace/GLEngine/ppc/part_041.c
+@@ -3098,12 +3098,12 @@ void _CopySourceSubImageToTexture(int glContext,undefined4 srcWidth,undefined4 s
+   srcYByteOffset = srcYOffset * packRowBytes;
+   srcRowBytes = packRowBytes;
+   srcImagePtr = srcXOffset * packPixelBytes + srcYByteOffset + srcPixels + packStartOffsetWords[0];
+-  _glgConvertType(srcFormat,srcType,srcConvertDescA,srcConvertDescB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
++  _glgConvertType(srcFormat,srcType,srcConvertDescA,srcConvertDescB);
+   dstConvertDescPtrA = dstConvertDescA;
+   dstConvertDescPtrB = dstConvertDescB;
+   dstImagePtr = dstPixels;
+   descriptorDstRowBytes = dstRowBytes;
+-  _glgConvertType(dstFormat,dstType,dstConvertDescPtrA,dstConvertDescPtrB,srcHeight,pixelTransferStateCopy,srcYByteOffset,packStartOffsetPtr);
++  _glgConvertType(dstFormat,dstType,dstConvertDescPtrA,dstConvertDescPtrB);
+   zoomY = (double)*(float *)(glContext + 0x31ac);
+   unitCount = 2;
+   copyFlags = 0;
+diff --git a/Userspace/GLEngine/ppc/part_044.c b/Userspace/GLEngine/ppc/part_044.c
+index ead41623..18f8f459 100644
+--- a/Userspace/GLEngine/ppc/part_044.c
++++ b/Userspace/GLEngine/ppc/part_044.c
+@@ -716,10 +716,10 @@ void _gleImagingUnpackData(glContext, width, height, format, sourceType, interna
+   _glePixelPackSettings
+             (glContext,internalformat,type,width,height,unpackStore,pixelBytesOutPtr,startOffsetOutPtr,&rowBytes,rowPadding,
+              imageBytes,imagePadding);
+-  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
++  _glgConvertType(format,sourceType,srcConvertDescA,srcConvertDescB);
+   dstConvertDescPtrA = dstConvertDescA;
+   dstConvertDescPtrB = dstConvertDescB;
+-  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB,forwardedHeight,unpackStore,pixelBytesOutPtr,startOffsetOutPtr);
++  _glgConvertType(internalformat,type,dstConvertDescPtrA,dstConvertDescPtrB);
+   srcImagePtr = image + startOffset[0];
+   dstPixelOpFlags = 5;
+   srcRowBytes = rowBytes;
+@@ -787,10 +787,10 @@ void _gleImagingPackData(glContext, rowWidth, height, format, type, dstFormat, d
+   _glePixelPackSettings
+             (glContext,format,type,rowWidth,height,packState,pixelBytesOutPtr,packOffsets,&packRowBytes,rowPaddingOut,
+              imageBytesOut,imagePaddingOut);
+-  _glgConvertType(format,type,procSrcConvertA,procSrcConvertB,heightArg,packState,pixelBytesOutPtr,packOffsets);
++  _glgConvertType(format,type,procSrcConvertA,procSrcConvertB);
+   dstConvertAPtr = procDstConvertA;
+   dstConvertBPtr = procDstConvertB;
+-  _glgConvertType(dstFormat,dstType,dstConvertAPtr,dstConvertBPtr,heightArg,packState,pixelBytesOutPtr,packOffsets);
++  _glgConvertType(dstFormat,dstType,dstConvertAPtr,dstConvertBPtr);
+   procSrcAddress = filterData;
+   procSrcRowBytes = _glePixelBytes(format,type);
+   procSrcRowBytes = rowWidth * procSrcRowBytes;
+diff --git a/Userspace/GLEngine/ppc/part_054.c b/Userspace/GLEngine/ppc/part_054.c
+index 04c86c5e..921fce27 100644
+--- a/Userspace/GLEngine/ppc/part_054.c
++++ b/Userspace/GLEngine/ppc/part_054.c
+@@ -1413,11 +1413,10 @@ useOneBytePerPixel:
+             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(sourceImage + 4));
+             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(sourceImage + 0x10),0,
+                                   (uint)*(ushort *)(sourceImage + 0xc));
+-            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,decodeSrcConvertDescA,decodeSrcConvertDescB,lastLevelThenLevelArg,
+-                            incomingR8,convertTypeArg7,incomingR10);
++            _glgConvertType((uint)*(ushort *)(sourceImage + 0x10),0,decodeSrcConvertDescA,decodeSrcConvertDescB);
+             dstConvertDescPtrA = decodeDstConvertDescA;
+             dstConvertDescPtrB = decodeDstConvertDescB;
+-            _glgConvertType(0x1908,0x8035,dstConvertDescPtrA,dstConvertDescPtrB,lastLevelThenLevelArg,incomingR8,convertTypeArg7,incomingR10);
++            _glgConvertType(0x1908,0x8035,dstConvertDescPtrA,dstConvertDescPtrB);
+             decodeUnitCount = 2;
+             decodeImageWidth = (uint)*(ushort *)(sourceImage + 4);
+             decodeImageHeight = (uint)*(ushort *)(sourceImage + 6);
+@@ -1694,11 +1693,10 @@ finishFormatSelection:
+             rgbaRowBytes = _gleRowBytes(0x1908,0x8035,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 4));
+             compressedRowBytes = _gleRowBytes((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,(uint)*(ushort *)(srcCursorLevelImageOrOffset + 0xc)
+                                  );
+-            _glgConvertType(0x1908,0x8035,encodeSrcConvertDescA,encodeSrcConvertDescB,lastLevelThenLevelArg,incomingR8,savedGlContext,incomingR10);
++            _glgConvertType(0x1908,0x8035,encodeSrcConvertDescA,encodeSrcConvertDescB);
+             dstConvertDescPtrA = encodeDstConvertDescA;
+             dstConvertDescPtrB = encodeDstConvertDescB;
+-            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,encodeDstConvertDescA,encodeDstConvertDescB,lastLevelThenLevelArg,incomingR8
+-                            ,savedGlContext,incomingR10);
++            _glgConvertType((uint)*(ushort *)(srcCursorLevelImageOrOffset + 0x10),0,encodeDstConvertDescA,encodeDstConvertDescB);
+             encodeCopyFlags = 0;
+             encodeUnitCount = 2;
+             encodePixelOpFlags = 0;
+-- 
+2.47.3
+

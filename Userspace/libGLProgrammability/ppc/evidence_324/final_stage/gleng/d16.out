@@ -1,0 +1,19 @@
+IMP _glUniform4fvARB_Exec                    live 1/200 trials (70 ended in a fault in both images), 1 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3fvARB_Exec                    live 1/200 trials (91 ended in a fault in both images), 1 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform2fvARB_Exec                    live 3/200 trials (67 ended in a fault in both images), 3 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform4ivARB_Exec                    live 3/200 trials (59 ended in a fault in both images), 3 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform3ivARB_Exec                    live 1/200 trials (69 ended in a fault in both images), 1 calls, imports: ShGetUniformTypeInfo
+IMP _glUniform1ivARB_Exec                    live 2/200 trials (67 ended in a fault in both images), 2 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix2fvARB_Exec              live 5/200 trials (173 ended in a fault in both images), 5 calls, imports: ShGetUniformTypeInfo
+IMP _glUniformMatrix4fvARB_Exec              live 9/200 trials (169 ended in a fault in both images), 9 calls, imports: ShGetUniformTypeInfo
+IMP _glGetProgramiv_Exec                     live 1/200 trials (84 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _CopySourceSubImageToTexture             live 32/200 trials (368 ended in a fault in both images), 96 calls, imports: glgProcessPixels glgConvertType
+IMP _gleImagingUnpackData                    live 163/200 trials (37 ended in a fault in both images), 489 calls, imports: glgProcessPixels glgConvertType
+IMP _gleImagingPackData                      live 159/200 trials (41 ended in a fault in both images), 477 calls, imports: glgProcessPixels glgConvertType
+IMP _gleConvolutionFilter1D                  live 12/200 trials (188 ended in a fault in both images), 36 calls, imports: glgProcessPixels glgConvertType
+IMP _gleConvolutionFilter2D                  live 5/200 trials (189 ended in a fault in both images), 15 calls, imports: glgProcessPixels glgConvertType
+IMP _gleSeparableFilter2D                    live 9/200 trials (184 ended in a fault in both images), 54 calls, imports: glgProcessPixels glgConvertType
+IMP _gleGenerateMipmapData                   live 11/200 trials (186 ended in a fault in both images), 33 calls, imports: glgProcessPixels glgConvertType
+interposer: 16 of 16 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 16 functions, 3400 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

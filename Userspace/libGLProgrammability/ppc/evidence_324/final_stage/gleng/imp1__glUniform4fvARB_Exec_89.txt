@@ -1,0 +1,6 @@
+  [stock call 1] ShGetUniformTypeInfo(0 fffffff0 bfffccf0 bfffccf4 bfffccf8 40000 0 f)
+      -> ed195c
+stock trial 89: status 0 r3 00ed195c digest e12a22bf fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+  [rebuilt call 1] ShGetUniformTypeInfo(0 fffffff0 bfffcca8 bfffccac bfffccb0 40000 fffffff3 f)
+      -> ed195c
+rebuilt trial 89: status 0 r3 00ed195c digest e12a22bf fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000

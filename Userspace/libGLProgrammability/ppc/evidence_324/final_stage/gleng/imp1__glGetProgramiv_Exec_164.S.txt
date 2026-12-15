@@ -1,0 +1,10 @@
+  [stock call 1] pthread_mutex_lock(c0c6 0 0 50006bc0 1 0 50012da0 5001623c)
+      -> ed23d4
+  [stock call 2] pthread_mutex_unlock(c0c6 0 5001fffc 1 4c957f2d a0b6 9fc 0)
+      -> ed1af0
+stock trial 164: status 0 r3 00ed1af0 digest 8853f373 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+  [rebuilt call 1] pthread_mutex_lock(c0c6 0 0 50006bc0 1 0 50012da0 5001623c)
+      -> ed23d4
+  [rebuilt call 2] pthread_mutex_unlock(c0c6 0 5001fffc 1 4c957f2d bfffc158 9fc 3c9041)
+      -> ed1af0
+rebuilt trial 164: status 0 r3 00007a86 digest 8853f373 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000

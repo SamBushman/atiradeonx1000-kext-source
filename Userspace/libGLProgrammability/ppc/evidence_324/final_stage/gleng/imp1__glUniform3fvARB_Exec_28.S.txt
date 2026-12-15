@@ -1,0 +1,6 @@
+  [stock call 1] ShGetUniformTypeInfo(3c9f002f 3 bfffcc70 bfffcc74 bfffcc78 0 0 c)
+      -> 0
+stock trial 28: status 0 r3 00000000 digest 8659ca64 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+  [rebuilt call 1] ShGetUniformTypeInfo(3c9f002f 3 bfffcc28 bfffcc2c bfffcc30 0 5001e800 c)
+      -> 0
+rebuilt trial 28: status 0 r3 00000000 digest 04608ad8 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000

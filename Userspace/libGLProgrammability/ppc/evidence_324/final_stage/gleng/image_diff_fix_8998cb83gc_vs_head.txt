@@ -1,0 +1,21 @@
+functions: old 3558, new 3558, only in old 1, only in new 1, instruction sequence differs in 9
+  _gleTextureImagePut_Slow
+      or r17,r5,r5   ->   or r18,r5,r5
+  _glGetTexImage_Exec
+      lhz r20,0xca(r26)   ->   lhz r16,0xca(r26)
+  _glGetColorTable_Exec
+      stmw r14,0xffb8(r1)   ->   stmw r15,0xffbc(r1)
+  _glDrawPixels_Comp
+      stmw r19,0xffcc(r1)   ->   stmw r21,0xffd4(r1)
+  _glGetCompressedTexImage_Exec
+      stmw r15,0xffbc(r1)   ->   stmw r16,0xffc0(r1)
+  _CopySourceSubImageToTexture
+      or r23,r5,r5   ->   or r29,r7,r7
+  _gleImagingUnpackData
+      or r30,r5,r5   ->   or r28,r8,r8
+  _gleImagingPackData
+      stmw r19,0xffcc(r1)   ->   stmw r20,0xffd0(r1)
+  _gleGenerateMipmapData
+      lis r29,0x13   ->   addi r29,r1,0x60
+  only in old: gleng_f7ee837fgh/gleng_link/GLEngine_rebuilt
+  only in new: gleng_8998cb83gc/gleng_link/GLEngine_rebuilt
