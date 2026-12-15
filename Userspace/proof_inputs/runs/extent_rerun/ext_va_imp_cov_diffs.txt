@@ -1,0 +1,8 @@
+UNINF ava_acquire_image                        3cd0 (pn->v) every one of 100 trials ended in a signal in both images
+UNINF ava_display_refresh                      4b40 (p->v) every one of 100 trials ended in a signal in both images
+UNINF ava_submit_idct_list_and_remap           6120 (pn->i) every one of 100 trials ended in a signal in both images
+UNINF ava_end_picture                          7f80 (p->v) every one of 100 trials ended in a signal in both images
+UNINF ava_render_convert_frame                 a4e0 (pnp->v) every one of 100 trials ended in a signal in both images
+UNINF ava_emit_deint_enable_packet             bfc0 (p->v) every one of 100 trials ended in a signal in both images
+UNINF ava_render_deinterlace_pass              c4b0 (ppii->v) every one of 100 trials ended in a signal in both images
+fnfuzz: 16 functions, 1600 trials (each: stock twice + rebuilt); 0 differ, 7 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)

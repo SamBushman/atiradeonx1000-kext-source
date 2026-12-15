@@ -1,0 +1,12 @@
+UNINF _gldDestroyContext                       6dd0 (p->v) every one of 150 trials ended in a signal in both images
+UNINF gld_postDisplayNotification              17b20 (p->v) every one of 150 trials ended in a signal in both images
+UNINF gld_deleteContextProgramObjects          25da0 (p->v) every one of 150 trials ended in a signal in both images
+UNINF gld_bindFragmentProgramRecord            25ec0 (pp->i) every one of 150 trials ended in a signal in both images
+UNINF gld_bindProgramRecord                    26440 (pp->i) every one of 150 trials ended in a signal in both images
+UNINF gld_buildHardwareStateBuffer             2c6c0 (p->v) every one of 150 trials ended in a signal in both images
+UNINF gld_initContextHardwareState             2c790 (pp->v) every one of 150 trials ended in a signal in both images
+UNINF gld_uploadProgramStateConstants          3b870 (piipn->v) every one of 150 trials ended in a signal in both images
+UNINF gldMarkAllProgramsDirty                  4b7d0 (p->v) every one of 150 trials ended in a signal in both images
+UNINF gldLookupProgramVariant                  4bbf0 (p->i) every one of 150 trials ended in a signal in both images
+UNINF ilAssembleProgram                        c8e50 (ppp->i) every one of 150 trials ended in a signal in both images
+fnfuzz: 46 functions, 6900 trials (each: stock twice + rebuilt); 0 differ, 11 uninformative (always the same signal), 0 nondeterministic in the stock, 141 ndtrials discarded (stock disagreed with itself)

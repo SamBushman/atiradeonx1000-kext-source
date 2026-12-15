@@ -1,0 +1,14 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	__SetSurface	12	0	1690,16b0,16bc,16c8,16e0,16ec,1710,1718,1724,1730,1734,173c	-
+1	__LockSurface	8	7	17f0	-
+2	__UnlockSurface	7	0	1820,1848,1860,1870,1898,18a0,18a8	-
+3	__SwapSurface	6	0	18c0,18e8,1900,1928,1930,1938	-
+4	__QueryInterface	11	0	1a20,1a50,1ab4,1ac0,1ac8,1b14,1b20,1b28,1b40,1b4c,1b60	-
+5	__GetBeamPosition	2	0	2200,2248	-
+6	_ATIRadeonX1000GAFactory	11	0	22d0,22e0,234c,2358,2364,23b4,23c4,23dc,23e4,23f0,23fc	-
+7	__Release	6	0	2420,244c,2454,245c,2464,246c	-
+8	__AllocateSurface	52	14	27b0,27b8,27ec,27f4,2800,2808,282c,2834,2888,2890,2920,2988,2990,29cc,2a24,2a30,2a40,2a7c,2a84,2ab4,2ac0,2ad8,2adc,2ae4,2afc,2b00,2b5c,2b60,2b68,2b90,2b94,2c2c,2c30,2c48,2c54,2c60,2c6c,2cd0	-
+9	__WaitComplete	7	0	3ea0,3ec8,3ed4,3ee0,3ef0,3efc,3f18	-
+10	__FreeSurface	15	0	3f30,3f58,3f70,3f78,3f84,3f8c,3f90,3fa8,3fb8,3fc0,3fd0,3fe8,3ff0,4000,4004	-
+11	_createTextureBuffer	29	13	4080,4088,409c,40a0,40bc,40d4,40ec,4110,411c,4128,4130,4150,4160,4184,418c,4260	-
+12	_createOffscreenBuffer	29	13	42c8,42d0,42e4,42f0,430c,4328,4344,4368,4374,4380,4390,43a0,43b0,43cc,43d4,44d0	-

@@ -38,11 +38,13 @@ def _load_excl(R):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 5: EXCL[(q[0], q[1])] = q
 def _load_short(R):
-    p = os.path.join(R, 'Userspace', 'proof_inputs', 'extent_reach.tsv')
+    # SHORT = rows with code beyond the ledger size whose coverage has NOT yet been taken over the true-extent map (extent_rerun/short_pending.tsv: corpus, addr). After a true-extent rerun is ingested the
+    # coverage table row is replaced; a row whose true-extent leader set equals the ledger-size leader set needs no rerun (the tail is straight-line code of the last block).
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'extent_rerun', 'short_pending.tsv')
     if os.path.exists(p):
         for l in open(p):
             q = l.rstrip('\n').split('\t')
-            if len(q) > 6 and not l.startswith('#') and q[6].startswith('REACHES-BEYOND'): SHORT.add((q[0], int(q[1], 16)))
+            if len(q) >= 2 and not l.startswith('#'): SHORT.add((q[0], int(q[1], 16)))
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
 STATES = CLOSED + ('COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 

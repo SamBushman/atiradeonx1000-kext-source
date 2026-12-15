@@ -1,0 +1,12 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+0	__dyld_func_lookup	2	0	630,638	TAILCALL-PTR
+1	__Probe	1	0	1950	-
+2	_window_mode_to_ati_format	14	13	19c8	SWITCH
+3	__AddRef	1	0	1b80	-
+4	__DecodePixelFormat	35	30	1c08,1c40,1ca0,1ce0,1d58	-
+5	_fillTextureWithPattern	33	8	1db8,1e1c,1e60,1e6c,1e70,1ea0,1eb0,1eb8,1ed0,1ed4,1ee0,1ee4,1f14,1f20,1f28,1fa0,1fb0,1fb8,1fd0,1fd4,1fe0,1fe4,2014,2020,2028	-
+6	__GetCapabilities	10	5	2080,2088,2094,20b0,20d0	-
+7	__GetBlitter	24	19	2160,2184,2198,21a0,21c0	-
+8	__WaitSurface	5	5	-	-
+9	_radeon3DCopySetup	29	0	2d10,2d20,2d5c,2d64,2d70,2d78,2d90,2da0,2db0,32a0,32c0,32d0,33f0,33f4,341c,3430,343c,3444,3450,345c,3484,3490,3494,34cc,34e0,34ec,34f4,3500,350c	-
+10	_radeon3DFillSetup	5	0	3540,3550,3900,39d0,3a94	-
