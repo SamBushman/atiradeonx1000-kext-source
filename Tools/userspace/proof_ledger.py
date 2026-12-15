@@ -33,6 +33,13 @@ SHORT = set()
 EXCL = {}
 NOCTL = {}
 NOTES = {}
+EXPLAINED = {}
+def _load_explained(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'deviation_explained.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 4 and not l.startswith('#'): EXPLAINED[(q[0], q[1])] = q
 def _load_notes(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'notes_extra.tsv')
     if os.path.exists(p):
@@ -60,7 +67,7 @@ def _load_short(R):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 2 and not l.startswith('#'): SHORT.add((q[0], int(q[1], 16)))
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('DEVIATION-TESTED', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -83,6 +90,7 @@ def main():
     _load_excl(R)
     _load_noctl(R)
     _load_notes(R)
+    _load_explained(R)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -295,6 +303,8 @@ def main():
             f['notes'].append('control pair + 0 DIFF + %d/%d blocks hit' % (c[1], c[0]))
         elif c and f['diffev'] in ('AGREE-CTL-NOCOV', 'AGREE-NOCOV'):
             f['notes'].append('blocks hit %d/%d%s; uncovered: %s' % (c[1], c[0], ' (INDIRECT)' if 'INDIRECT' in c[3] else '', c[2][:200]))
+        devtag = 'DOCUMENTED-DEVIATION' in t
+        t.discard('DOCUMENTED-DEVIATION')
         st = None
         for s in CLOSED:
             if s in t:
@@ -313,6 +323,15 @@ def main():
                     f['notes'].append('agreement only: no block coverage, no per-function control proof, uninformative trials not separated')
             else:
                 st = 'NO-EVIDENCE'
+        if devtag:
+            kk = (f['corpus'], f['name'])
+            if st in ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL'):
+                f['notes'].append('deviation test PASS on head (entry notes) AND the rest of the function is established (%s); the differential shows 0 DIFF, i.e. the fuzz does not exercise the deviation' % st)
+            elif kk in EXPLAINED:
+                st = 'DOCUMENTED-DEVIATION'; f['notes'].append('deviation test PASS AND every DIFF explained by the deviation: ' + EXPLAINED[kk][2]); f['evid'].extend(x for x in EXPLAINED[kk][3].split(';') if x)
+            else:
+                f['notes'].append('DEVIATION-TESTED: the deviation test passes, but no differential/static evidence for the non-deviated part (was %s)' % st)
+                st = 'DEVIATION-TESTED'
         f['trace'] = trc.get((f['corpus'], f['name']), '-')
         if f['trace'] == 'head' and (st in ('NO-EVIDENCE', 'UNCOVERED') or (st == 'NOT-ESTABLISHED' and f['diffev'] != 'DIFF' and 'NOT-ESTABLISHED' not in t)):
             f['notes'].append('was %s; unicorn trace-differential agrees (%s image): not closed' % (st, f['trace']))
@@ -348,7 +367,8 @@ def main():
     L.append('## Headline\n')
     nlow = sum(1 for f in fn.values() if f['state'] == 'COVERED-LOW-TRIALS')
     nshort = sum(1 for f in fn.values() if f['state'] == 'COVERED-SHORT-EXTENT')
-    L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort))
+    ndt = sum(1 for f in fn.values() if f['state'] == 'DEVIATION-TESTED')
+    L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
     L.append('|---|---:|' + '---:|' * (len(STATES) + 1))
