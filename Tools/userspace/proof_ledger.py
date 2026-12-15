@@ -338,6 +338,9 @@ def main():
             if t:
                 L.append('| %s | %d | %s |' % (k, t, ' | '.join(str(sm[(k, v)]) for v in vs)))
         L.append('')
+    ap_ = os.path.join(PI, 'audit', 'AUDIT.md')
+    if os.path.exists(ap_):
+        L.append(open(ap_).read())
     L.append('## Largest not-closed classes and what would close them\n')
     cls = collections.Counter()
     for f in fn.values():

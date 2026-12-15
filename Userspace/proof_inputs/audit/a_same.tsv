@@ -1,0 +1,21 @@
+#anchor	_gliAttachDrawable	107ad8	107ad8
+893	_glStencilMask_Comp	76030	76030	76	ii	i
+709	_glFogi_ListExec	6771c	6771c	44	ip	v
+1719	_glVertexAttrib4NubARB_CompExec	ad4d0	ad4d0	88	iiiiii	v
+1261	_glPolygonStipple_CompExec	90d48	90d48	56	ii	v
+1831	_glWindowPos2f_CompExec	b1da0	b1da0	80	idd	v
+1864	_glWindowPos3sv_CompExec	b2c50	b2c50	56	ii	v
+294	_gleSetEnable_FOG	489d8	489d8	128	nin	v
+564	_glSecondaryColor3dv_Comp	5ec78	5ec78	108	ip	i
+248	_gleBeginLineLoopRenderTCL	3acbc	3acbc	60	n	v
+2017	_gleSetEnable_CLIP_PLANE	cb284	cb284	108	nnni	v
+513	_glIndexfv_Exec	5d830	5d830	40	np	v
+1474	_glMultiTexCoord4s_CompExec	97a60	97a60	88	iiiiii	v
+1889	_glCombinerStageParameterfvNV_CompExec	b42e0	b42e0	72	iiii	v
+2263	_gleExtractPixel_BGRA_EXT_Byte	e2cfc	e2cfc	188	np	v
+1032	_glPixelZoom_ListExec	7dfe8	7dfe8	44	ip	v
+640	_glDrawBuffersARB_CompExec	635cc	635cc	64	iii	v
+189	_gleCopyMatrix	33470	33470	68	pp	v
+241	_glPushMatrix_Comp	3aaa4	3aaa4	32	i	i
+476	_glColor4dv_CompExec	5c200	5c200	56	ii	v
+1037	_glPNTrianglesiATIX_Comp	7e190	7e190	84	iii	i
