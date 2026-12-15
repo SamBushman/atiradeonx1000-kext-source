@@ -13,6 +13,53 @@ import machoutil
 from proof_static import decode_branch
 
 
+def switch_targets(words, start, pc):
+    """targets of a PIC jump-table `bctr` (Darwin gcc): `cmplwi crN,rI,N; bgt default; ...; addis rT,rBase,hi; slwi; addi rT,rT,lo; lwzx rX,rA,rT; add rX,rX,rT; mtctr rX; bctr`
+    with rBase = the pc-base register (`bl .+4` / `bdnzl .+4`; `mflr rBase`), table at base+hi*65536+lo holding 32-bit offsets relative to the table. Returns a list of addresses, or None."""
+    end = start + 4 * len(words)
+    def W(a): return words[(a - start) // 4]
+    i = (pc - start) // 4
+    if i < 3: return None
+    if (W(pc - 4) >> 26) != 31 or ((W(pc - 4) >> 1) & 0x3ff) != 467: return None            # mtctr
+    add_ = W(pc - 8)
+    if (add_ >> 26) != 31 or ((add_ >> 1) & 0x1ff) != 266: return None                         # add rX,rX,rT
+    rT = (add_ >> 11) & 31
+    lo = hi = None; rB = None; N = None
+    for k in range(3, 40):
+        if i - k < 0: break
+        w = W(pc - 4 * k); op = w >> 26
+        if op == 14 and ((w >> 21) & 31) == rT and ((w >> 16) & 31) == rT and lo is None:       # addi rT,rT,lo
+            lo = (w & 0xffff) - 0x10000 if w & 0x8000 else (w & 0xffff)
+        elif op == 15 and ((w >> 21) & 31) == rT and lo is not None and hi is None:             # addis rT,rBase,hi
+            rB = (w >> 16) & 31; hi = (w & 0xffff) - 0x10000 if w & 0x8000 else (w & 0xffff)
+        elif op == 10 and N is None and hi is not None:                                         # cmplwi cr,rI,N
+            N = w & 0xffff
+        if hi is not None and N is not None: break
+    if lo is None or hi is None or N is None or rB is None: return None
+    base = None
+    for j in range(0, i):
+        w = W(start + 4 * j)
+        if (w >> 26) == 31 and ((w >> 1) & 0x3ff) == 339 and ((w >> 21) & 31) == rB and j >= 1:   # mflr rB
+            for q in range(1, 9):
+                if j - q < 0: break
+                b = W(start + 4 * (j - q))
+                kind = decode_branch(b, start + 4 * (j - q))
+                if kind and (b & 1) and kind[1] == start + 4 * (j - q) + 4:
+                    base = start + 4 * (j - q) + 4
+    if base is None: return None
+    tbl = base + hi * 65536 + lo
+    if N > 512: return None
+    out = []
+    for k in range(N + 1):
+        a = tbl + 4 * k
+        if not (start <= a < end): return None
+        off = W(a); off = off - (1 << 32) if off & 0x80000000 else off
+        t = (tbl + off) & 0xffffffff
+        if not (start <= t < end) or t & 3: return None
+        out.append(t)
+    return out
+
+
 def cfg(words, start, want_seen=False):
     n = len(words); end = start + 4 * n
     leaders = {start}; seen = set(); work = [start]; flags = set()
@@ -36,9 +83,23 @@ def cfg(words, start, want_seen=False):
                 if xo in (16, 528):
                     bo = (w >> 21) & 31
                     if xo == 528 and not (w & 1):
-                        flags.add('INDIRECT'); break
-                    if xo == 528:
-                        flags.add('INDIRECT')       # bcctrl: a call through ctr; the callee returns here: fall through
+                        sw = switch_targets(words, start, pc)
+                        if sw is None:
+                            i_ = (pc - start) // 4
+                            prev = words[i_ - 1] if i_ >= 1 else 0
+                            prod = words[i_ - 2] if i_ >= 2 else 0
+                            rX = (prev >> 21) & 31
+                            is_mtctr = (prev >> 26) == 31 and ((prev >> 1) & 0x3ff) == 467
+                            loaded = ((prod >> 26) == 32 and ((prod >> 21) & 31) == rX) or ((prod >> 26) == 31 and ((prod >> 1) & 0x3ff) == 23 and ((prod >> 21) & 31) == rX)
+                            if is_mtctr and loaded:
+                                flags.add('TAILCALL-PTR')        # `lwz rX,off(rA); mtctr rX; bctr`: a tail call through a code pointer loaded from memory: leaves the function
+                                break
+                            flags.add('INDIRECT'); break
+                        flags.add('SWITCH')
+                        for t in sw:
+                            leaders.add(t); work.append(t)
+                        break
+                    # bcctrl / blrl: a call through a register; the callee returns here, so the block structure is unaffected: fall through
                     if xo == 16 and not (w & 1) and bo & 20 == 20:
                         break                   # blr
                     if pc + 4 < end: leaders.add(pc + 4)
