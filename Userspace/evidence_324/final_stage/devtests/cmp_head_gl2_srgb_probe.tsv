@@ -1,0 +1,30 @@
+tag	A	B	discriminating	A_text	B_text
+COMPRESSED_SRGB-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+COMPRESSED_SRGB-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+COMPRESSED_SRGB-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+COMPRESSED_SRGB_ALPHA-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+COMPRESSED_SRGB_ALPHA-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+COMPRESSED_SRGB_ALPHA-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+SLUMINANCE8-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+SLUMINANCE8-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+SLUMINANCE8-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+SLUMINANCE8_ALPHA8-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+SLUMINANCE8_ALPHA8-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+SLUMINANCE8_ALPHA8-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+SRGB8-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+SRGB8-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+SRGB8-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+SRGB8_ALPHA8-linear v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+SRGB8_ALPHA8-linear v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+SRGB8_ALPHA8-linear v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+SRGB8_ALPHA8-nearest v=128	PASS	PASS		got 55,55,55 expect 55 glerr=0x0 OK	got 55,55,55 expect 55 glerr=0x0 OK
+SRGB8_ALPHA8-nearest v=200	PASS	PASS		got 147,147,147 expect 147 glerr=0x0 OK	got 147,147,147 expect 147 glerr=0x0 OK
+SRGB8_ALPHA8-nearest v=64	PASS	PASS		got 13,13,13 expect 13 glerr=0x0 OK	got 13,13,13 expect 13 glerr=0x0 OK
+control-RGBA8 v=128	PASS	PASS		got 128,128,128 expect 128 glerr=0x0 OK	got 128,128,128 expect 128 glerr=0x0 OK
+control-RGBA8 v=200	PASS	PASS		got 200,200,200 expect 200 glerr=0x0 OK	got 200,200,200 expect 200 glerr=0x0 OK
+control-RGBA8 v=64	PASS	PASS		got 64,64,64 expect 64 glerr=0x0 OK	got 64,64,64 expect 64 glerr=0x0 OK
+control-RGBA8-after v=128	PASS	PASS		got 128,128,128 expect 128 glerr=0x0 OK	got 128,128,128 expect 128 glerr=0x0 OK
+glsl-SRGB8_ALPHA8 v=128	PASS	PASS		got 55,55,55 expect 55 OK	got 55,55,55 expect 55 OK
+glsl-SRGB8_ALPHA8 v=200	PASS	PASS		got 147,147,147 expect 147 OK	got 147,147,147 expect 147 OK
+glsl-SRGB8_ALPHA8 v=64	PASS	PASS		got 13,13,13 expect 13 OK	got 13,13,13 expect 13 OK
+glsl-control-RGBA8 v=128	PASS	PASS		got 128,128,128 expect 128 OK	got 128,128,128 expect 128 OK

@@ -1,0 +1,24 @@
+[D07 version strings]
+  OK    GL_VERSION '2.1 ATI-1.4.19' expect '2.1 ATI-1.4.19'
+  OK    GL_SHADING_LANGUAGE_VERSION '1.20' expect '1.20'
+[D01/D02 GL_EXTENSIONS]
+  OK    expected-list names missing=0 extra=0
+  OK    GL_ARB_texture_non_power_of_two advertised
+  OK    GL_ARB_draw_buffers advertised
+  OK    GL_EXT_texture_sRGB advertised
+[D29 #305 long #define replacement text]
+  OK    macro-len-250: got 255,0,0 expect 255,0,0
+  OK    macro-len-258: got 255,0,0 expect 255,0,0
+  OK    macro-len-259: got 255,0,0 expect 255,0,0
+  OK    macro-len-260: got 255,0,0 expect 255,0,0
+  OK    macro-len-261: got 255,0,0 expect 255,0,0
+  OK    macro-len-270: got 255,0,0 expect 255,0,0
+  OK    macro-len-300: got 255,0,0 expect 255,0,0
+  OK    macro-len-400: got 255,0,0 expect 255,0,0
+  OK    macro-len-1000: got 255,0,0 expect 255,0,0
+[D30/D31 #306/#307 constant matrix and array operands (path reach NOT established)]
+  OK    const-mat4-index: got 255,128,0 expect 255,128,0
+  OK    const-mat3-mul: got 255,128,64 expect 255,128,64
+  OK    const-vec4-lanes: got 255,128,64 expect 255,128,64
+RESULT: PASS (0 wrong of 18 checks)
+rc=0

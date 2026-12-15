@@ -1,0 +1,4 @@
+tiny footprint, no LOD clamp: got 0,255,0 (expected green, confirming a small level would normally be picked)
+TEXTURE_MAX_LOD=0, same tiny footprint: got 255,0,0 - want 255,0,0 (level 0) OK
+RESULT: PASS
+rc=0

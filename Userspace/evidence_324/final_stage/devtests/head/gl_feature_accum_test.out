@@ -1,0 +1,6 @@
+GL_ACCUM_RED_BITS=8
+LOAD+ACCUM+RETURN  got 255,0,0 want 255,0,0 OK
+LOAD+MULT+RETURN   got 0,127,0 want 0,128,0 OK
+LOAD+ADD+RETURN    got 64,64,255 want 64,64,255 OK
+RESULT: PASS (0 mismatches of 3 cases)
+rc=0

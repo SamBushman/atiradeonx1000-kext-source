@@ -1,0 +1,193 @@
+NPOT advertised: yes
+[D] D3 NPOT 128x48 level1 128x48 decode memory offset read for level 1 (needs NPOT_FILL=1)
+  level 1 texel(0,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(1,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(0,1): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(63,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(0,23): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(63,23): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(32,12): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(33,12): rgba 0,0,0,0 -> byte offset 0
+[D] D4 NPOT 128x48 level2 128x48 decode memory offset read for level 2 (needs NPOT_FILL=1)
+  level 2 texel(0,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(1,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(0,1): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(31,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(0,11): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(31,11): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(16,6): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(17,6): rgba 0,0,0,0 -> byte offset 0
+[D] D0 NPOT 100x60 level0 100x60 decode memory offset read for level 0 (needs NPOT_FILL=1)
+  level 0 texel(0,0): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(1,0): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(0,1): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(99,0): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(0,59): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(99,59): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(50,30): rgba 0,0,0,0 -> byte offset 0
+  level 0 texel(51,30): rgba 0,0,0,0 -> byte offset 0
+[D] D1 NPOT 100x60 level1 100x60 decode memory offset read for level 1 (needs NPOT_FILL=1)
+  level 1 texel(0,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(1,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(0,1): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(49,0): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(0,29): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(49,29): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(25,15): rgba 0,0,0,0 -> byte offset 0
+  level 1 texel(26,15): rgba 0,0,0,0 -> byte offset 0
+[D] D2 NPOT 100x60 level2 100x60 decode memory offset read for level 2 (needs NPOT_FILL=1)
+  level 2 texel(0,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(1,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(0,1): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(24,0): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(0,14): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(24,14): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(12,7): rgba 0,0,0,0 -> byte offset 0
+  level 2 texel(13,7): rgba 0,0,0,0 -> byte offset 0
+[L] L1 POT 128x64 128x64 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 128x64): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 64x32): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 32x16): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 16x8): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 8x4): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 4x2): got 220,55,100 expect 220,55,100 OK
+  level 6 (draw 2x1): got 4,15,100 expect 260,15,100 MISMATCH
+  level 7 (draw 1x1): got 44,231,100 expect 300,-25,100 MISMATCH
+  levels wrong: 2 of 8 (renderer: ATI Radeon X1900 OpenGL Engine)
+[L] L2 NPOT 100x60 100x60 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 100x60): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 50x30): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 25x15): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 12x7): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 6x3): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 3x1): got 4,15,100 expect 220,55,100 MISMATCH
+  level 6 (draw 1x1): got 4,15,100 expect 260,15,100 MISMATCH
+  levels wrong: 2 of 7 (renderer: ATI Radeon X1900 OpenGL Engine)
+[L] L3 NPOT 101x61 101x61 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 101x61): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 50x30): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 25x15): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 12x7): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 6x3): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 3x1): got 4,15,100 expect 220,55,100 MISMATCH
+  level 6 (draw 1x1): got 4,15,100 expect 260,15,100 MISMATCH
+  levels wrong: 2 of 7 (renderer: ATI Radeon X1900 OpenGL Engine)
+[L] L4 NPOT 96x64 (width only) 96x64 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 96x64): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 48x32): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 24x16): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 12x8): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 6x4): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 3x2): got 220,55,100 expect 220,55,100 OK
+  level 6 (draw 1x1): got 4,15,100 expect 260,15,100 MISMATCH
+  levels wrong: 1 of 7 (renderer: ATI Radeon X1900 OpenGL Engine)
+[L] L5 NPOT 128x48 (height only) 128x48 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 128x48): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 64x24): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 32x12): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 16x6): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 8x3): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 4x1): got 4,15,100 expect 220,55,100 MISMATCH
+  level 6 (draw 2x1): got 4,15,100 expect 260,15,100 MISMATCH
+  level 7 (draw 1x1): got 44,231,100 expect 300,-25,100 MISMATCH
+  levels wrong: 3 of 8 (renderer: ATI Radeon X1900 OpenGL Engine)
+[L] L6 NPOT 64x96 (height only, tall) 64x96 explicit levels, solid colour per level, NEAREST_MIPMAP_NEAREST
+  (no GL error after glTexImage2D levels)
+  level 0 (draw 64x96): got 20,255,100 expect 20,255,100 OK
+  level 1 (draw 32x48): got 60,215,100 expect 60,215,100 OK
+  level 2 (draw 16x24): got 100,175,100 expect 100,175,100 OK
+  level 3 (draw 8x12): got 140,135,100 expect 140,135,100 OK
+  level 4 (draw 4x6): got 180,95,100 expect 180,95,100 OK
+  level 5 (draw 2x3): got 220,55,100 expect 220,55,100 OK
+  level 6 (draw 1x1): got 4,15,100 expect 260,15,100 MISMATCH
+  levels wrong: 1 of 7 (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M1 POT 128x64 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP control 128x64 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 196 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M2 NPOT 100x60 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP CLAMP 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 196 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M3 NPOT 100x60 LINEAR_MIPMAP_NEAREST glGenerateMipmapEXT CLAMP 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  (no GL error after glGenerateMipmapEXT)
+  tolerance check: 0 of 196 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M4 NPOT 100x60 LINEAR_MIPMAP_LINEAR GENERATE_MIPMAP REPEAT x2 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 196 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M5 POT 128x64 LINEAR_MIPMAP_LINEAR minified to 32x32 128x64 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 225 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M6 NPOT 100x60 LINEAR_MIPMAP_LINEAR CLAMP minified to 32x32 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 225 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[M] M7 NPOT 100x60 LINEAR_MIPMAP_LINEAR REPEAT x2 minified to 64x64 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  tolerance check: 0 of 256 sample points outside tolerance (renderer: ATI Radeon X1900 OpenGL Engine)
+[C] pattern R1 NPOT 100x60 NEAREST/REPEAT (first textured draw) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R2 NPOT 100x60 NEAREST/CLAMP after REPEAT 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R3 NPOT 100x60 NEAREST/REPEAT again 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R4 NPOT 100x60 LINEAR/REPEAT (values not checked) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 0 sample points mismatch
+  (non-nearest filter: values not checked, centre = 1,0,128)
+[C] pattern R5 POT 64x64 NEAREST/REPEAT control 64x64 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R6 NPOT 100x60 NEAREST/MIRRORED_REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R7 NPOT 100x60 NEAREST/REPEAT after MIRRORED 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R8 NPOT 100x60 NEAREST/MIRRORED_REPEAT x3 100x60 texcoord range 0..3
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern R9 POT 64x64 NEAREST/MIRRORED_REPEAT control 64x64 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern Ra NPOT 100x60 NEAREST/CLAMP x2 (must clamp, not wrap) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+  (no GL error after glProgramStringARB)
+[C] pattern P1 ARBfp TEX NPOT 100x60 NEAREST/REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P2 ARBfp TEX NPOT 100x60 NEAREST/CLAMP after REPEAT 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P3 ARBfp TEX NPOT 100x60 NEAREST/REPEAT again 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P4 ARBfp TEX POT 64x64 NEAREST/REPEAT control 64x64 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P5 ARBfp TEX NPOT 100x60 NEAREST/MIRRORED_REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P6 ARBfp TEX NPOT 100x60 NEAREST/CLAMP after MIRRORED 100x60 texcoord range 0..1
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P7 ARBfp TEX NPOT 100x60 NEAREST/CLAMP x2 (must clamp, not wrap) 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P8 ARBfp TEX NPOT 100x60 NEAREST/REPEAT after CLAMP x2 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern P9 ARBfp TEX NPOT 100x60 NEAREST/MIRRORED after REPEAT 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+[C] pattern Pa ARBfp TEX NPOT 100x60 NEAREST/CLAMP x2 after MIRRORED 100x60 texcoord range 0..2
+  (no GL error after glTexImage2D)
+  nearest-sample check: 0 of 225 sample points mismatch
+rc=0
