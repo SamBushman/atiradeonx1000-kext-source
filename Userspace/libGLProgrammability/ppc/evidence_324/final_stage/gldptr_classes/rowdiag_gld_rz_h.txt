@@ -1,0 +1,60 @@
+ROW gld_getTextureFormatInfo trial 8  S[st=0 r3=00000000 dg=25c726dc] R[st=0 r3=00000000 dg=ca3139fc]  stockfn=0x1d4df60 rebuiltfn=0x2953bf0
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        3 first offsets: 45bff:25/26 45c03:71/41 45c07:21/23 
+ROW gld_updateSampleCoverage trial 1  S[st=0 r3=5001e3e8 dg=c854565c] R[st=0 r3=5001e3e8 dg=d16c385b]  stockfn=0x1dc2ec0 rebuiltfn=0x29d3d30
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        7 first offsets: 1fe4b:5/1 1fe50:201/140 1fe51:43/0 1fe54:174/110 1fe55:175/0 1fe56:33/203 1fe57:170/250 
+ROW psnProgramToDecoded trial 7  S[st=0 r3=50023054 dg=64ab0c10] R[st=0 r3=5005b07e dg=e98ca5d4]  stockfn=0x1de12f0 rebuiltfn=0x29f1f90
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        8 first offsets: 2291e:20/0 22920:1/2 22921:354/256 22922:54/314 22923:334/45 22929:5/1 22949:40/0 2294b:100/0 
+ROW psnDumpPixelShader trial 3  S[st=10 r3=00000000 dg=de4c2a8f] R[st=0 r3=00000000 dg=de4c2a8f]  stockfn=0x1dee83c rebuiltfn=0x2a001a0
+  S fault: Reason: KERN_PROTECTION_FAILURE at address: 0x50080008 pc=0x1deebf8 off_from_base=0xd1bf8 
+  R: exited normally
+ROW scDumpPixelProgramPsn trial 6  S[st=0 r3=00000001 dg=dc11f764] R[st=0 r3=00000001 dg=dc11f764]  stockfn=0x1df1e08 rebuiltfn=0x2a04eb0
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        0 first offsets: 
+ROW Program__allocateBitSetIndex trial 2  S[st=0 r3=00000000 dg=1226f2fc] R[st=10 r3=00000000 dg=1226f2fc]  stockfn=0x1e05124 rebuiltfn=0x2a1c230
+  S fault: Reason: KERN_PROTECTION_FAILURE at address: 0x01e5ccfc pc=0x1e053a8 off_from_base=0xe83a8 
+  R fault: Reason: KERN_PROTECTION_FAILURE at address: 0x01e5ccfc pc=0x2a1c4b4 off_from_base=0xfa4b4 
+ROW Program__interpSlotOfIlType trial 3  S[st=0 r3=018c0000 dg=07364137] R[st=0 r3=00000000 dg=07364137]  stockfn=0x1e09258 rebuiltfn=0x2a21a5c
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        0 first offsets: 
+ROW Program__laneKindOfIlType trial 11  S[st=0 r3=1a6e0002 dg=be47e6d2] R[st=0 r3=00000946 dg=be47e6d2]  stockfn=0x1e0927c rebuiltfn=0x2a21a70
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        0 first offsets: 
+ROW Program__laneKindOfInterpSlot trial 8  S[st=0 r3=92be0014 dg=6b4c2dc5] R[st=0 r3=9e029d03 dg=6b4c2dc5]  stockfn=0x1e092a0 rebuiltfn=0x2a21a84
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        0 first offsets: 
+ROW OpcodeTemplate__tableOffsetForIlOpcode trial 9  S[st=0 r3=00000000 dg=5519f3b0] R[st=11 r3=00000000 dg=5519f3b0]  stockfn=0x1e15c88 rebuiltfn=0x2a2d4e0
+  S: exited normally
+  R fault: Reason: KERN_INVALID_ADDRESS at address: 0x032f299c pc=0x2a2d50c off_from_base=0x10b50c 
+ROW RegKind__vectorWidthKind trial 3  S[st=11 r3=00000000 dg=e5f690c4] R[st=0 r3=00000016 dg=e5f690c4]  stockfn=0x1e2106c rebuiltfn=0x2a39f30
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x8fb8d014 pc=0x1e2108c off_from_base=0x10408c 
+  R: exited normally
+ROW RegKind__laneCount trial 0  S[st=11 r3=00000000 dg=0d31ce8a] R[st=0 r3=00000001 dg=0d31ce8a]  stockfn=0x1e210b0 rebuiltfn=0x2a39f70
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x01f478f4 pc=0x1e210d8 off_from_base=0x1040d8 
+  R: exited normally
+ROW RegKind__laneSourceCount trial 0  S[st=11 r3=00000000 dg=0af7f90f] R[st=0 r3=00000001 dg=0af7f90f]  stockfn=0x1e2b368 rebuiltfn=0x2a44510
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x01f87904 pc=0x1e2108c off_from_base=0x10408c 
+  R: exited normally
+ROW RegKind__flagBit7 trial 7  S[st=0 r3=00000001 dg=d36af616] R[st=0 r3=00000000 dg=d36af616]  stockfn=0x1e43708 rebuiltfn=0x2a5ded0
+  S: exited normally
+  R: exited normally
+  arena S-vs-R post differing bytes:        0 first offsets: 
+ROW RegKind__flagBit6 trial 11  S[st=11 r3=00000000 dg=294bc78a] R[st=0 r3=00000001 dg=294bc78a]  stockfn=0x1e4378c rebuiltfn=0x2a5df30
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x01f47904 pc=0x1e437ac off_from_base=0x1267ac 
+  R: exited normally
+ROW Table1ea904__hasFlag0x11 trial 3  S[st=11 r3=00000000 dg=0a13ca9d] R[st=0 r3=00000001 dg=0a13ca9d]  stockfn=0x1e437b8 rebuiltfn=0x2a5df50
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x8f507624 pc=0x1e437d8 off_from_base=0x1267d8 
+  R: exited normally
+ROW SelectWord__isDefaultAfterCanonicalise trial 10  S[st=11 r3=00000000 dg=b425789c] R[st=0 r3=00000000 dg=b425789c]  stockfn=0x1ea66f8 rebuiltfn=0x2ac34f4
+  S fault: Reason: KERN_INVALID_ADDRESS at address: 0x01f68804 pc=0x1ea6748 off_from_base=0x189748 
+  R: exited normally
+ROWDONE

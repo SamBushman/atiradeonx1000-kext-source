@@ -151,3 +151,39 @@ Tools: `evidence_324/final_stage/gldptr_classes/` (one.sh ONERUN S/R + guard A/B
 - gld_emitDirtyStatePackets (st 11 vs 0, 1/12): NOT established. In isolation (ONERUN, gdb) both images fault at the same gld_updateSampleCoverage `lwzx`; fnfuzz restricted to this function gives 0 differ twice; the DIFF occurs only inside the full gldptr_ctx sweep, so it depends on process state left by earlier rows. Mechanism not shown.
 - arbfpFetchParameterValue: r3 differs (stock returns arg0, rebuilt 0x1a6e0002), digests equal: same row as the gldret row accepted at 13:50.
 - status-14 rows: none among these.
+
+## Stage 6 (G5 16:30, Dec 14)
+
+### status-14 rows rerun alone at a 30 s alarm (`relaunch/s14.sh`; fnfuzz_F344b, ulimit 280, rc=0, no FATAL; outputs `relaunch/s14_*.out`)
+All 4 rows with st=14 in my outputs: `_gldCreateBuffer` (gld_imp twin), `_InsertLabel` (gpfz_plain twin), `_examine_objects` (gpfz_ctx twin, gpfz_imp head). At 30 s: 0 differ in all four. They are not DIFFs and are not counted (the 2 s watchdog under load produced the st=14 and the "READS UNINITIALISED STACK" label).
+
+### libgl_imp_h / libgl_imp_m
+890 functions, 10680 trials, 0 differ, 888 uninformative, **0 of 890 rows with a live trial** on both head and twin: PASS proves nothing about libGL behaviour (exercised rows: 0). Not established.
+
+### New DIFF rows from jobs finished since Stage 5 (`relaunch/*.summary`, `gldptr_classes/rowdiag_gld_rz_h.txt` = per-row ONERUN statuses, gdb fault pc/address, arena byte diffs)
+| row (ledger, trial) | class | evidence |
+|---|---|---|
+| RegKind__laneCount, laneSourceCount, flagBit6, vectorWidthKind, Table1ea904__hasFlag0x11, SelectWord__isDefaultAfterCanonicalise (gld_rz, head+twin) | wild table index, image layout | stock faults (st=11) at a table load with an address past its image / in the unpopulated shared region (0x01f478f4, 0x01f87904, 0x01f47904, 0x8fb8d014, 0x8f507624, 0x01f68804); rebuilt reads mapped memory (bigger LINKEDIT). Same code shape (`rlwinm idx*4/16; lwz/lwzx table`). Not run with the mapping proof of vsdisFormatFloat. |
+| OpcodeTemplate__tableOffsetForIlOpcode | same class, reversed | rebuilt faults at 0x032f299c (past its image), stock reads mapped memory |
+| Program__interpSlotOfIlType, laneKindOfIlType, laneKindOfInterpSlot, RegKind__flagBit7 | wild table index, r3 only | `lwzx r3,r4*4,table` returns table[wild]: stock 0x018c0000 / 0x1a6e0002 / 0x92be0014, rebuilt 0 / 0x946 / 0x9e029d03; arena digests equal; 0 arena byte differences |
+| Program__allocateBitSetIndex | harness artifact (guard) | gdb without guard: both images fault at 0x01e5ccfc (stock text store) |
+| gld_getTextureFormatInfo | address-dependent | index 102 in both; table entry 102's +0x10 word is an image pointer (0x01d5e510 stock / 0x02965 8530 rebuilt); stored value is `word & 0x3f` (0x15 vs 0x16) |
+| R300SchedModel__vslot12 (gld_ctx head) | wild table read, rebuilt faults | read at 0x032abe14, `RegKind__flagBit0`-style table load in the rebuilt image |
+| gld_emitDirtyStatePackets (gld_ctx head+twin) | not established | see Stage 5 |
+| psnDumpPixelShader trial 3 (gld_rz) and scDumpPixelProgramPsn trial 6 | **candidate rebuilt-kext-defect: issue #347** | stock runs 6254 records and faults at the arena end in every stack fill, rebuilt stops after record 1874; scDumpPixelProgramPsn: rebuilt faults for fills 5a5a5a5a/12345678/a5a5a5a5 at psnDumpPixelShader+9408, stock never; stock uses signed compares (`cmpwi/ble+`, `cmpw`) and a `[r29]==1` continuation, rebuilt `cmplw` and `beq`. Root cause not isolated; body `issue_347_body.md` |
+| gld_updateSampleCoverage trial 1, psnProgramToDecoded (gld_rz) | not established | both st=0, arena differs in 7 / 8 bytes (offsets in rowdiag file); mechanism not traced |
+| gpfz_imp head+twin (`TInfoSinkBase::append` x2, `Ss::assign` x3, `Ss::operator=`, `reserve`, `insert` x2, `_Rep::_S_create`, `_Rep::_M_destroy`) | not established | identical names head and twin, r3 and digest equal, only the import-call trace hash differs (imports: pthread_mutex_lock/unlock); F13's libstdc++ stack-fill class; the traced argument was not read |
+| gpfz_rz twin `_pow_10` | known #324 class | ledger typed `i`; twin differs 12/12 (hook clobbers r3), head 0 |
+| arbfpFetchParameterValue, gld_updateInverseMatrix, outputScaleFromExponent, ildisPrintDestinationOperand | as accepted 13:50 | r3/f1 dead |
+Glued-line check (coordinator, 15:30): for every pulled .out the anchored `^DIFF ` count equals the `fnfuzz:` differ count; the extra matches of an unanchored `DIFF ` are `NDSUM` prose lines; 0 glued DIFF lines.
+
+### Coverage (hook-entered functions of the twin, merged over the finished jobs; `coverage_final/cov.py`)
+| corpus (twin) | functions in twin `nm` | entered | excluded from instrumentation | % of instrumented set | % of whole set (excluded counted not covered) |
+|---|---|---|---|---|---|
+| GLDriver gld_5916002aall | 4473 | 2558 | 121 | 58.8% (of 4352) | 57.2% |
+| glprog us_5916002aall | 1933 | 942 | 6 | 48.9% (of 1927) | 48.7% (**gpfz fnfuzz jobs only; GLSL / glprog_test / interp suite runs wrote no COV_FILE: suite coverage of this twin NOT MEASURED, UNCOVERED**) |
+| GA | 46 | 34 | 0 | 73.9% | 73.9% |
+| VA | 88 | 74 | 0 | 84.1% | 84.1% |
+| libGL us_75008275all | 897 | 0 (all 897 excluded) | 897 | n/a | 0%; the head dispatch run records 888 of 888 entry points (head coverage by call, not by hook) |
+| GLEngine | not built | - | - | UNCOVERED | UNCOVERED |
+Entered addresses not in `nm`: GLDriver 7, VA 1 (hook/thunk addresses, not classified).
