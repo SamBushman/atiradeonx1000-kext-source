@@ -1070,7 +1070,13 @@ int main(int argc, char **argv) {
         if (sscanf(line, "%d\t%95s\t%x\t%x\t%d\t%23s\t%3s", &id, c->name, &c->stock_addr, &c->reb_off, &c->size, c->pc, rc) == 7) { c->id = id; c->rc = rc[0]; nc++; }
     }
     fclose(f);
-    void *L[2] = { dlopen(argv[2], RTLD_NOW | RTLD_LOCAL), dlopen(argv[3], RTLD_NOW | RTLD_LOCAL) };
+    /* FNFUZZ_SOLO=S|R (Dec 15, UNCOVERED rows): load ONLY the stock (argv[2]) or ONLY the rebuilt/copy (argv[3]) image, so it sits at the address dyld gives a lone image (the same for a stock and its byte copy), and
+       run every trial on it in BOTH slots (ledger columns folded onto the one image). Nothing then differs between the slots; the output is the per-trial record (use FNFUZZ_LISTDIFFS=2: one `AT` line per trial with
+       status, r3, digest) of one image in a process whose neighbourhood does not depend on the other image. Two solo runs (S and R) are compared offline by Tools/userspace/fnfuzz_solo_compare.py. */
+    const char *solo = getenv("FNFUZZ_SOLO");
+    if (solo && (solo[0] == 'R' || solo[0] == 'S')) { if (solo[0] == 'R') { a_stock = a_reb; for (int i = 0; i < nc; i++) cs[i].stock_addr = cs[i].reb_off; } else { a_reb = a_stock; for (int i = 0; i < nc; i++) cs[i].reb_off = cs[i].stock_addr; } }
+    void *L[2] = { dlopen(solo && solo[0] == 'R' ? argv[3] : argv[2], RTLD_NOW | RTLD_LOCAL), 0 };
+    L[1] = (solo && (solo[0] == 'R' || solo[0] == 'S')) ? L[0] : dlopen(argv[3], RTLD_NOW | RTLD_LOCAL);
     if (!L[0] || !L[1]) { fprintf(stderr, "dlopen: %s\n", dlerror()); return 2; }
     const char *an = anchor[0] == '_' ? anchor + 1 : anchor;
     unsigned long ap[2] = { (unsigned long)dlsym(L[0], an), (unsigned long)dlsym(L[1], an) };
