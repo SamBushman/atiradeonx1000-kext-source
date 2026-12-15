@@ -1,0 +1,8 @@
+entry	ledger_functions	test	head_side_result	stock_side_result	control	evidence_under_devtests
+D01	gld_fillCapsBlock	gl_deviation_test	gl2 PASS 18/18	stock FAIL 6 wrong of 18 (3 extension names missing: ARB_texture_non_power_of_two, ARB_draw_buffers, EXT_texture_sRGB)	stock side differs; mutated expected list FAILS (Tests/evidence/dev15)	gl2/gl_deviation_test.out stock/gl_deviation_test.out
+D02	gld_fillCapsBlock,_glGetString_Exec	gl_deviation_test	gl2 PASS (names missing=0 extra=0)	stock: expected-list names missing=3	same run as D01	gl2/ stock/ gl_deviation_test.out
+D07	_gldGetString,_glGetString_Exec	gl_deviation_test	gl2 GL_VERSION 2.1 ATI-1.4.19, GLSL 1.20 OK	stock WRONG: GL_VERSION 1.5 ATI-1.4.19, GLSL 1.10	stock side differs (driver control)	gl2/ stock/ gl_deviation_test.out
+D21	_glUniformMatrix4fvARB_Comp	issue310_uniformmatrix4_list_test	gl2 PASS 576/576	stock FAIL (136 mismatches, e.g. m[1][3][0] got 0 want 116)	stock-bug fix: stock result differs	gl2/ stock/ issue310_uniformmatrix4_list_test.out
+D22	glAccum_impl,_gldCreateContext	gl_feature_accum_test	gl2 PASS 3/3 (LOAD+ACCUM+RETURN 255,0,0)	stock FAIL 2 of 3 (252,0,0 want 255,0,0; 62,62,60 want 64,64,255)	stock-bug fix: stock result differs	gl2/ stock/ gl_feature_accum_test.out
+D23	gld_buildTextureHardwareState	gl_feature_texturelod_range_test	gl2 PASS (TEXTURE_MAX_LOD=0 selects level 0)	stock FAIL (clamp not applied)	stock-bug fix: stock result differs	gl2/ stock/ gl_feature_texturelod_range_test.out
+D24	gldValidatePointSize	gl_feature_pointsprite_test	gl2 PASS (max clamp 64 lit px, min clamp 400)	stock FAIL 2 mismatches (2500 lit px, 1 lit px: clamps not applied)	stock-bug fix: stock result differs	gl2/ stock/ gl_feature_pointsprite_test.out
