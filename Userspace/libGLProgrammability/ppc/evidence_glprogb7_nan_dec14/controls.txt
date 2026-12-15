@@ -1,0 +1,36 @@
+sc_F344b: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 7 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 35 ndtrials discarded (stock disagreed with itself)
+reb_F344b: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 12 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 27 ndtrials discarded (stock disagreed with itself)
+rot_F344b: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 12 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 48 ndtrials discarded (stock disagreed with itself)
+reb_F344: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 10 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 22 ndtrials discarded (stock disagreed with itself)
+reb_F13: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 10 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 6 ndtrials discarded (stock disagreed with itself)
+reb_E4: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 6 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+sc_alarm3000000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+scb_alarm300000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+scb_alarm3000000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+ctxsc_a300000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+ctxsc_a30000000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+ctx14_a30000000: fnfuzz: 68 functions, 6800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+ctxfp_a30: fnfuzz: 1 functions, 100 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+reb_alarm3000000: fnfuzz: 12 functions, 1200 trials (each: stock twice + rebuilt); 4 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+imp14_a30000000: fnfuzz: 70 functions, 7000 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+
+== binding rows 5
+binding real rc 0 : fnfuzz: 5 functions, 3000 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+binding copy rc 0 : fnfuzz: 5 functions, 3000 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+binding mismatch rc 0 : fnfuzz: 5 functions, 3000 trials (each: stock twice + rebuilt); 5 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== activeq rows 3
+activeq real rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+activeq copy rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+activeq mismatch rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== findbind rows 3
+findbind real rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+findbind copy rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+findbind mismatch rc 0 : fnfuzz: 3 functions, 1800 trials (each: stock twice + rebuilt); 3 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+== d1op rows 2
+d1op real rc 0 : fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+d1op copy rc 0 : fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+d1op mismatch rc 0 : fnfuzz: 2 functions, 1200 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+TYPED DONE Mon Dec 14 17:59:12 PST 2026
+
+ctx non-14 rows:
+GetSymbolTable Binding__GetString BindingTable__FindAttribBindingLocationByName BindingTable__FindClientUniformBindingLocationByName TGenericLinker__getActiveUniform TGenericLinker__getActiveAttrib _glpDisassemble1Op 
