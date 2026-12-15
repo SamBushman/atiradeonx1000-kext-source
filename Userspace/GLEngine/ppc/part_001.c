@@ -1346,9 +1346,11 @@ void fprSaveLadderFrom_f27()
 }
 
 /* fprStoreLadder_from_f28 @ 0x87d4 (24 bytes) */
-void fprStoreLadder_from_f28()
+int fprStoreLadder_from_f28(arg0)
+  int arg0;
 {
-  return;
+  /* stock: register save/restore millicode, never writes r3 (its callers read their own r3 after the call, e.g. 0x397f4 `bl 0x87d4; or r30,r3,r3`): r3 passes through */
+  return arg0;
 }
 
 /* _gleMultMatrix @ 0x87ec (836 bytes) */
@@ -1400,9 +1402,11 @@ void restFP()
 }
 
 /* fprRestoreMillicodeFromF28 @ 0x8b68 (28 bytes) */
-void fprRestoreMillicodeFromF28()
+int fprRestoreMillicodeFromF28(arg0)
+  int arg0;
 {
-  return;
+  /* stock: register save/restore millicode, never writes r3 (its callers read their own r3 after the call, e.g. 0x397f4 `bl 0x87d4; or r30,r3,r3`): r3 passes through */
+  return arg0;
 }
 
 /* _gleUpdateTextureTransform @ 0x8b84 (272 bytes) */
