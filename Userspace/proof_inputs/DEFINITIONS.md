@@ -13,3 +13,10 @@ Block-coverage options (not started, needs agreement): (a) PT_STEP single-step o
 VERIFIED-DIFFERENTIAL additionally needs >= 50 informative trials per row on stock-vs-head (informative = not UNINF, not status 14), on top of: clean stock-copy control, differing rotated/wrong-address control, zero unexplained DIFF, 100% of stock-reachable blocks.
 A row that meets everything else but has fewer trials is COVERED-LOW-TRIALS: not closed, not in the headline, reported on a second line ("including COVERED-LOW-TRIALS"). The runs manifest (runs.tsv column 18) records the trials per row of each run; the ledger uses the maximum over the run's AGREE entries as an upper bound of informative trials (UNINF rows are already excluded per row).
 Run lengths: GLEngine plain27 12, ctx30 24, GA/VA coverage runs 100, hand rows 100, gldptr_imp/ctx solo 150.
+
+## Extent rule (coordinator, Dec 15)
+"Stock-reachable blocks" means every basic block reachable from the function entry by the CFG walk (`proof_cov.cfg`), over the TRUE extent of the stock function, not over the ledger `size`.
+The ledger size is the Ghidra body size and can end before out-of-line blocks that the entry reaches (static audit Dec 15: 865 GLDriver, 150 libGLProgrammability, 85 GLEngine, 23 GA, 28 VA rows;
+`Userspace/proof_inputs/extent_check.tsv`, `extent_reach.tsv`). The true extent is the distance to the next function start (ledger rows plus Mach-O symbols of `__text`); only blocks the CFG reaches become leaders, so padding,
+jump tables and literal pools in the tail are not counted. Block maps are built with `proof_cov.py blocks --extent extent_check.tsv --corpus <C>`.
+A coverage run whose block map used the ledger size on a row with REACHES-BEYOND does not count: the row is COVERED-SHORT-EXTENT (not closed) until it is rerun with the true-extent map.

@@ -112,10 +112,15 @@ def cfg(words, start, want_seen=False):
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd')
-    b = sp.add_parser('blocks'); b.add_argument('--ledger', required=True); b.add_argument('--stock', required=True); b.add_argument('--out', required=True); b.add_argument('--rows')
+    b = sp.add_parser('blocks'); b.add_argument('--ledger', required=True); b.add_argument('--stock', required=True); b.add_argument('--out', required=True); b.add_argument('--rows'); b.add_argument('--extent', help='extent_check.tsv: use the stock gap to the next function start as the extent (true extent = CFG-reachable blocks from the entry, not the ledger size)'); b.add_argument('--corpus')
     m = sp.add_parser('merge'); m.add_argument('--meta', required=True); m.add_argument('--blocks', required=True); m.add_argument('--hits', required=True); m.add_argument('--out', required=True)
     a = ap.parse_args()
     if a.cmd == 'blocks':
+        gaps = {}
+        if a.extent:
+            for l in open(a.extent):
+                q = l.rstrip('\n').split('\t')
+                if not l.startswith('#') and q[0] == a.corpus and q[5] in ('TRUNCATED', 'PAD'): gaps[int(q[1], 16)] = int(q[4])
         img = machoutil.load(a.stock); want = set(a.rows.split(',')) if a.rows else None
         out = open(a.out, 'w'); meta = open(os.path.splitext(a.out)[0] + '_meta.tsv', 'w'); meta.write('#id\tname\tstock_addr\tsize\tnblocks\tflags\n')
         for ln in open(a.ledger):
@@ -123,6 +128,7 @@ def main():
             if ln.startswith('#') or len(p) < 5: continue
             if want and p[0] not in want: continue
             ad, sz = int(p[2], 16), int(p[4])
+            sz = max(sz, gaps.get(ad, 0))        # TRUE extent: walk the CFG over the whole gap; only blocks reachable from the entry become leaders
             raw = img.read(ad, sz)
             if raw is None or len(raw) < sz:
                 meta.write('%s\t%s\t%x\t%d\t0\tNOBYTES\n' % (p[0], p[1], ad, sz)); continue
