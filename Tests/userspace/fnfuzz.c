@@ -211,7 +211,8 @@ static struct { int idx, arg, words; } stackrec[16]; static int nstackrec;
 static int g_maskpid = -1; static unsigned g_pid;   /* FNFUZZ_MASKPID, see report(); the child's own getpid(), read once per forked child */
 static void maskpid_init(void) { if (g_maskpid < 0) { g_maskpid = getenv("FNFUZZ_MASKPID") != NULL; g_pid = (unsigned)getpid(); } }
 static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsigned long long` is returned in r3:r4 (high word in r3), so the callers read 0 from r3 */
-    unsigned h = trace_c ? trace_c : 2166136261u; h = (h ^ (unsigned)idx) * 16777619u;
+    unsigned h = trace_c ? trace_c : 2166136261u; static int nid = -1; if (nid < 0) nid = getenv("FNFUZZ_NAMEID") != NULL; unsigned sid = (unsigned)idx; if (nid) { sid = 2166136261u; for (const char *q = stub_names[idx]; *q; q++) sid = (sid ^ (unsigned char)*q) * 16777619u; }   /* Dec 15 (fork G, #324 triage): FNFUZZ_NAMEID - the import's number in the PRNG/trace comes from its NAME, not from its first-seen index (solo mode loads one image, so stock and rebuilt number the same import differently) */
+    h = (h ^ sid) * 16777619u;
     ncalls_c++; mask_c[idx >> 5] |= 1u << (idx & 31);
     { static int bi = -1; if (bi < 0) bi = getenv("FNFUZZ_BCIMP") != NULL; if (bi) bc("I %u %s(%x %x %x %x) idx %d ra %x", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], idx, (unsigned)__builtin_return_address(1)); }   /* FNFUZZ_BCIMP=1 (#273): every import call of the child as a UDP breadcrumb, so the last one before a hang is known */
     { static unsigned wa = 1; if (wa == 1) wa = getenv("FNFUZZ_WATCHADDR") ? (unsigned)strtoul(getenv("FNFUZZ_WATCHADDR"), 0, 16) : 0; if (wa) fprintf(stderr, "  [%s watch @%u %s: %08x %08x]\n", cur_img ? "R" : "S", ncalls_c, stub_names[idx], *(unsigned *)wa, *(unsigned *)(wa + 4)); }
@@ -225,7 +226,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
                h = (h ^ v) * 16777619u; } }
     }
     trace_c = h;
-    ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL + (unsigned)idx * 2654435761u + ncalls_c;
+    ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL + sid * 2654435761u + ncalls_c;
     unsigned k = (unsigned)(ret_state >> 40) % 20, r;
     if (k < 5) r = 0; else if (k < 7) r = 1; else if (k < 9) r = 2 + (unsigned)(ret_state >> 20) % 15; else if (k < 10) r = (unsigned)-1; else r = (unsigned)(uintptr_t)(retblk + (((unsigned)(ret_state >> 16) % 0x1000) & ~3u));
     if (strstr(stub_names[idx], "InfoLog")) r = (unsigned)(uintptr_t)(retblk + (((unsigned)(ret_state >> 16) % 0x1000) & ~3u));   /* a log string: callers strlen/strncpy it */
