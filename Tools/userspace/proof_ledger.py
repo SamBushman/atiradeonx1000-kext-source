@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""proof_ledger.py - one row per function of every rebuilt Userspace corpus, with an evidence-backed proof state, plus the scoreboard.
+
+  proof_ledger.py [--repo DIR] [--refs REF[,REF...]] [--out Userspace/PROOF_LEDGER.tsv] [--scoreboard Userspace/PROOF_SCOREBOARD.md]
+
+Master list: Userspace/<C>/ppc/ledger.tsv (stock address, size, name) for GLEngine, ATIRadeonX1000GLDriver, libGLProgrammability, ATIRadeonX1000GA,
+ATIRadeonX1000VADriver, libGL.  Target image = the head images named in Userspace/proof_inputs/IMAGES.md.
+
+STATES (only these; nothing is upgraded on inference - a function with no demonstrable evidence in a file is NO-EVIDENCE):
+  PROVEN-STATIC          proof_static.py: same instruction words/registers/immediates/control flow/callee names, no data-address formation (static_class IDENT)
+  VERIFIED-DIFFERENTIAL  a differential run of THE HEAD IMAGE with: stock-copy control clean AND mismatch control differing on this function, zero unexplained DIFF,
+                         AND block coverage recorded for this function (runs.tsv column cov). No coverage exists anywhere yet, so none can reach this state.
+  DOCUMENTED-DEVIATION   listed in Userspace/DEVIATIONS.tsv with a TEST that is not MISSING
+  INTEGRATION-COVERED    exercised by a whole-stack suite with a COVERAGE=1 twin (Userspace/proof_inputs/integration.tsv)
+  UNCOVERED              an evidence file says the stock-copy control differs for this row (the test cannot see a rebuilt defect there)
+  NOT-ESTABLISHED        evidence exists but does not close it: an unclassified or open DIFF, an evidence line saying 'not established', or agreement in a run that has no
+                         per-function control and no coverage
+  NO-EVIDENCE            nothing in any ingested file
+
+Extra columns (after notes): diff_evidence (NONE | AGREE-NOCOV | AGREE-CTL-NOCOV | DIFF), static_class, head_addr.
+Evidence text is read from `git show REF:path` for each ref given (so other forks' branches are read, never checked out).
+"""
+import argparse, collections, csv, os, re, subprocess, sys
+
+CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
+           ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
+CLOSED = ('PROVEN-STATIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
+STATES = CLOSED + ('UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+
+
+def git(repo, *a):
+    return subprocess.run(['git', '-C', repo] + list(a), capture_output=True, text=True, errors='replace').stdout
+
+
+def read_tsv(path):
+    return [ln.rstrip('\n').split('\t') for ln in open(path, errors='replace') if ln.strip() and not ln.startswith('#')]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--repo', default=os.getcwd())
+    ap.add_argument('--refs', default='')
+    ap.add_argument('--out', default='Userspace/PROOF_LEDGER.tsv')
+    ap.add_argument('--scoreboard', default='Userspace/PROOF_SCOREBOARD.md')
+    a = ap.parse_args()
+    R = a.repo
+    U = os.path.join(R, 'Userspace')
+    PI = os.path.join(U, 'proof_inputs')
+
+    # ---- master list
+    fn = collections.OrderedDict()            # (corpus,name) -> dict
+    byname = collections.defaultdict(list)
+    for key, d in CORPORA:
+        for p in read_tsv(os.path.join(U, d, 'ppc', 'ledger.tsv')):
+            k = (key, p[2])
+            if k in fn:                       # duplicate names inside one corpus: keep the first, count the rest
+                fn[k]['dups'] += 1
+                continue
+            fn[k] = dict(corpus=key, name=p[2], addr=p[0], size=p[1], shape='?', static='-', head='-', state='NO-EVIDENCE', evid=[], ctl=[], notes=[],
+                         diffev='NONE', tags=set(), dups=0, runs=[])
+            byname[p[2]].append(key)
+
+    # ---- static tier
+    for key, _ in CORPORA:
+        sp = os.path.join(PI, 'static', key + '.tsv')
+        if not os.path.exists(sp):
+            continue
+        for p in read_tsv(sp):
+            f = fn.get((key, p[1]))
+            if f is None:
+                continue
+            f['shape'], f['static'], f['head'] = p[6], p[7], p[4]
+            if p[7] == 'IDENT':
+                f['tags'].add('PROVEN-STATIC')
+                f['evid'].append('Userspace/proof_inputs/static/%s.tsv' % key)
+                f['notes'].append('static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)')
+
+    # ---- run ingestion (manifest = Userspace/proof_inputs/runs.tsv)
+    runs_path = os.path.join(PI, 'runs.tsv')
+    if os.path.exists(runs_path):
+        rows = [ln.rstrip('\n').split('\t') for ln in open(runs_path) if ln.strip() and not ln.startswith('#')]
+        for r in rows:
+            (run_id, corpus, ledger, first, count, kind, sfun, sdiff, diffkey, diffsrc, on_head, ctl_slice, cov, ref, note) = r[:15]
+            lrows = read_tsv(os.path.join(PI, 'runs', ledger))
+            lrows = [x for x in lrows if len(x) > 1]
+            first, count = int(first), int(count)
+            sl = lrows[first:first + count] if count > 0 else lrows[first:]
+            names = [x[1] for x in sl]
+            diffs = set()
+            for ln in open(os.path.join(PI, 'runs', diffsrc)):
+                q = ln.rstrip('\n').split('\t')
+                if len(q) >= 3 and q[0] == 'DIFF' and q[1] == diffkey:
+                    diffs.add(q[2])
+            ok_count = (len(names) == int(sfun))
+            cs = None
+            if ctl_slice != '-':
+                cs = tuple(int(x) for x in ctl_slice.split(':'))     # first:count positions within the ledger slice list
+            for pos, nm in enumerate(names):
+                f = fn.get((corpus, nm))
+                if f is None:
+                    continue
+                if on_head != 'yes':
+                    f['notes'].append('run %s on a different image: not counted' % run_id)
+                    continue
+                if not ok_count:
+                    f['notes'].append('run %s: slice has %d rows but the summary says %s functions: membership not credited' % (run_id, len(names), sfun))
+                    continue
+                if nm in diffs:
+                    f['runs'].append((run_id, 'DIFF'))
+                else:
+                    inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1]
+                    f['runs'].append((run_id, 'AGREE-CTL' if inctl else 'AGREE'))
+                f['evid'].append(ref)
+
+    # ---- evidence-text tags (UNCOVERED / not established) from the given refs and the working tree
+    names_ok = {n for (c, n) in fn if len(n) >= 6}
+    amb = {n for n in names_ok if len(set(byname[n])) > 1}
+    tagsrc = []
+    refs = [x for x in a.refs.split(',') if x]
+    for ref in refs:
+        for path in git(R, 'ls-tree', '-r', '--name-only', ref, '--', 'Userspace', 'Tests/evidence').split():
+            if path.endswith('.md') and 'EVIDENCE' in path.upper() or '/evidence_' in path and path.endswith('.md'):
+                tagsrc.append((ref, path))
+    TOK = re.compile(r'`([^`]+)`')
+    ID = re.compile(r'[A-Za-z_][A-Za-z0-9_]{5,}')
+    nunk = 0
+    for ref, path in sorted(set(tagsrc)):
+        txt = git(R, 'show', '%s:%s' % (ref, path))
+        for i, ln in enumerate(txt.splitlines(), 1):
+            low = ln.lower()
+            tag = 'UNCOVERED' if ('uncovered' in low or 'control-limited' in low) else ('NOT-ESTABLISHED' if 'not established' in low else None)
+            if not tag:
+                continue
+            for tk in TOK.findall(ln):
+                for nm in ID.findall(tk):
+                    if nm in amb or nm not in names_ok:
+                        continue
+                    f = fn.get((byname[nm][0], nm))
+                    if f is not None:
+                        f['tags'].add(tag)
+                        f['evid'].append('%s:%s:%d' % (ref.replace('origin/', ''), path, i))
+                        nunk += 1
+
+    # ---- deviations register (filled by fork G): Userspace/DEVIATIONS.tsv  function<TAB>corpus<TAB>test<TAB>status
+    dev = os.path.join(U, 'DEVIATIONS.tsv')
+    ndev = 0
+    if os.path.exists(dev):
+        for p in read_tsv(dev):
+            if len(p) >= 3 and p[2].strip() and p[2].strip().upper() != 'MISSING':
+                f = fn.get((p[1], p[0]))
+                if f is not None:
+                    f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/DEVIATIONS.tsv'); f['ctl'].append(p[2]); ndev += 1
+
+    # ---- decide states
+    for f in fn.values():
+        runs = f['runs']
+        if runs:
+            if any(s == 'DIFF' for _, s in runs):
+                f['diffev'] = 'DIFF'
+            elif any(s == 'AGREE-CTL' for _, s in runs):
+                f['diffev'] = 'AGREE-CTL-NOCOV'
+            else:
+                f['diffev'] = 'AGREE-NOCOV'
+            f['notes'].append('runs: ' + ','.join('%s=%s' % x for x in runs))
+        t = f['tags']
+        st = None
+        for s in CLOSED:
+            if s in t:
+                st = s
+                break
+        if st is None:
+            if 'UNCOVERED' in t:
+                st = 'UNCOVERED'
+            elif 'NOT-ESTABLISHED' in t or f['diffev'] in ('DIFF', 'AGREE-NOCOV', 'AGREE-CTL-NOCOV'):
+                st = 'NOT-ESTABLISHED'
+                if f['diffev'] == 'DIFF' and 'NOT-ESTABLISHED' not in t:
+                    f['notes'].append('DIFF in a head-image run with no classification found in the ingested evidence')
+                if f['diffev'] in ('AGREE-NOCOV', 'AGREE-CTL-NOCOV') and 'NOT-ESTABLISHED' not in t:
+                    f['notes'].append('agreement only: no block coverage, no per-function control proof, uninformative trials not separated')
+            else:
+                st = 'NO-EVIDENCE'
+        f['state'] = st
+
+    # ---- write ledger
+    with open(os.path.join(R, a.out), 'w') as o:
+        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\n')
+        for f in fn.values():
+            ev = ';'.join(dict.fromkeys(f['evid']))[:600]
+            o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:500],
+                               f['diffev'], f['static'], f['head']]) + '\n')
+
+    # ---- scoreboard
+    total = len(fn)
+    cnt = collections.Counter((f['corpus'], f['state']) for f in fn.values())
+    closed = sum(1 for f in fn.values() if f['state'] in CLOSED)
+    sha = git(R, 'rev-parse', '--short', 'HEAD').strip()
+    L = []
+    L.append('# Proof scoreboard (generated by Tools/userspace/proof_ledger.py - do not edit)\n')
+    L.append('Repo HEAD %s; evidence refs: %s\n' % (sha, ', '.join('%s@%s' % (r, git(R, 'rev-parse', '--short', r).strip()) for r in refs) or 'working tree only'))
+    L.append('## Headline\n')
+    L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
+    L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
+    L.append('|---|---:|' + '---:|' * (len(STATES) + 1))
+    for key, _ in CORPORA:
+        n = sum(1 for f in fn.values() if f['corpus'] == key)
+        c = sum(cnt[(key, s)] for s in CLOSED)
+        L.append('| %s | %d | %s | %d |' % (key, n, ' | '.join(str(cnt[(key, s)]) for s in STATES), c))
+    L.append('| **all** | %d | %s | %d |' % (total, ' | '.join(str(sum(cnt[(k, s)] for k, _ in CORPORA)) for s in STATES), closed))
+    L.append('')
+    L.append('## Evidence classes behind the not-closed states\n')
+    de = collections.Counter((f['corpus'], f['diffev']) for f in fn.values())
+    L.append('Head-image differential runs ingested (Userspace/proof_inputs/runs.tsv): ' +
+             ', '.join('%s: %d AGREE-CTL / %d AGREE / %d DIFF' % (k, de[(k, 'AGREE-CTL-NOCOV')], de[(k, 'AGREE-NOCOV')], de[(k, 'DIFF')]) for k, _ in CORPORA if sum(de[(k, x)] for x in ('AGREE-CTL-NOCOV', 'AGREE-NOCOV', 'DIFF'))) or 'none')
+    L.append('')
+    sc = collections.Counter((f['corpus'], f['static']) for f in fn.values())
+    L.append('Static tier (stock vs head code, proof_static.py): ' + '; '.join(
+        '%s: %s' % (k, ' '.join('%s=%d' % (c2, sc[(k, c2)]) for c2 in ('IDENT', 'IDENT-DATAREF', 'DIFF', 'DIFF-LEN', 'NO-HEAD') if sc[(k, c2)])) for k, _ in CORPORA))
+    L.append('')
+    L.append('## Largest not-closed classes and what would close them\n')
+    cls = collections.Counter()
+    for f in fn.values():
+        if f['state'] in CLOSED:
+            continue
+        cls[(f['state'], f['corpus'], f['shape'], f['static'])] += 1
+    L.append('| count | state | corpus | shape | static tier | what closes it |')
+    L.append('|---:|---|---|---|---|---|')
+    def closes(st, shape, static):
+        if st == 'UNCOVERED':
+            return 'address-identical harness (stock and copy agree), then rerun with controls and coverage'
+        if st == 'NOT-ESTABLISHED':
+            return 'classify the open DIFF (root cause / deliberate-deviation test) or add per-function control + block coverage'
+        if shape == 'leaf':
+            return 'semantic (SMT) tier on stock vs rebuilt code; else a differential run with controls and coverage'
+        if static == 'NO-HEAD':
+            return 'name has no counterpart in the rebuilt image (renamed/inlined/split): map it first'
+        return 'put it in a head-image differential ledger with controls and block coverage; deviation test if deliberate'
+    for (st, c, shp, sta), n in cls.most_common(18):
+        L.append('| %d | %s | %s | %s | %s | %s |' % (n, st, c, shp, sta, closes(st, shp, sta)))
+    L.append('')
+    L.append('Counts above are over the master lists (%d functions; %d duplicate-name rows ignored).' % (total, sum(f['dups'] for f in fn.values())))
+    open(os.path.join(R, a.scoreboard), 'w').write('\n'.join(L) + '\n')
+    sys.stderr.write('%d functions, %d closed (%.1f%%); tags from text: %d lines; deviations credited: %d\n' % (total, closed, 100.0 * closed / total, nunk, ndev))
+
+
+if __name__ == '__main__':
+    main()
