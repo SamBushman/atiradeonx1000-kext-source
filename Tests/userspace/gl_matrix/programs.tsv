@@ -415,3 +415,19 @@ gm_arbprog_fp_math	arbprog	none	0	0	0
 gm_arbprog_fp_tex	arbprog	none	0	0	0
 gm_arbprog_vp_transform	arbprog	none	0	0	0
 gm_arbprog_fp_kil	arbprog	none	0	0	0
+gm_caps_version_strings	caps	#17/#18 version strings	0	0	0
+gm_caps_extensions_string	caps	#19 extension advertisement (#8 #9 #16)	0	0	0
+gm_caps_extension_flags	caps	#8 #9 #16 advertisement	0	0	0
+gm_caps_integer_limits	caps	#8 (MAX_DRAW_BUFFERS) others expected equal	0	0	0
+gm_caps_npot_accept_error	caps	#9 NPOT accepted	0	0	0
+gm_caps_drawbuffers_four_status	caps	#8 4 draw buffers accepted (stock: error)	0	0	0
+gm_caps_srgb_internalformat_accept	caps	#16 sRGB accepted	0	0	0
+gm_caps_glsl_version_directive_status	caps	#12 #version 120 (stock rejects)	0	0	0
+gm_caps_glsl_compile_matN_matM	caps	#13 matN(matM)	0	0	0
+gm_caps_glsl_compile_array_ctor	caps	#20 array constructor	0	0	0
+gm_caps_glsl_compile_array_length	caps	#20 length()	0	0	0
+gm_caps_glsl_compile_invariant	caps	#21 invariant	0	0	0
+gm_caps_glsl_compile_transpose	caps	#22 transpose	0	0	0
+gm_caps_glsl_compile_nonsquare	caps	#15 non-square	0	0	0
+gm_caps_glsl_compile_pointcoord	caps	#14 gl_PointCoord	0	0	0
+gm_caps_glsl_compile_int_to_float_arg	caps	#20 implicit int->float	0	0	0

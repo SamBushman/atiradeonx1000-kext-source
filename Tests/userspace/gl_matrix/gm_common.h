@@ -29,6 +29,11 @@ static void gm_die(const char *what) { printf("GMFAIL %s %s\n", gm_name, what); 
 static void gm_err(void) { GLenum e; int n = 0; while ((e = glGetError()) != GL_NO_ERROR && n++ < 16) gm_glerr |= 1u << (e & 15); }
 static unsigned gm_fnv(const unsigned char *p, int n) { unsigned h = 2166136261u; int i; for (i = 0; i < n; i++) { h ^= p[i]; h *= 16777619u; } return h; }
 static CGLContextObj gm_ctx;
+static unsigned gm_aux = 0; static int gm_aux_used = 0;   /* gm_mix(): folds values that are not pixels (strings, error codes, limits) into the printed aux= hash */
+static void gm_mix_bytes(const void *p, int n) { const unsigned char *q = (const unsigned char *)p; int i; if (!gm_aux_used) { gm_aux = 2166136261u; gm_aux_used = 1; } for (i = 0; i < n; i++) { gm_aux ^= q[i]; gm_aux *= 16777619u; } }
+static void gm_mix_str(const char *s) { gm_mix_bytes(s ? s : "(null)", s ? (int)strlen(s) + 1 : 7); }
+static void gm_mix_int(int v) { gm_mix_bytes(&v, sizeof v); }
+static unsigned char gm_zero[64 * 64 * 4];   /* defined (zero) initial texture data: never pass NULL where the result is read back */
 static void gm_init(const char *name, const char *devs) {
     CGLPixelFormatObj pf; GLint npix = 0; CGLPBufferObj pbuf = NULL; CGLError err;
     CGLPixelFormatAttribute attrs[] = { kCGLPFAPBuffer, kCGLPFAAccelerated, kCGLPFANoRecovery, kCGLPFAColorSize, (CGLPixelFormatAttribute)32,
@@ -81,6 +86,7 @@ static void gm_report(int want_depth, int want_stencil) {
     memset(px, 0x5a, sizeof px); glReadPixels(0, 0, GM_W, GM_H, GL_RGBA, GL_UNSIGNED_BYTE, px); c = gm_fnv(px, sizeof px);
     if (want_depth) { glReadPixels(0, 0, GM_W, GM_H, GL_DEPTH_COMPONENT, GL_FLOAT, dp); sprintf(extra + strlen(extra), " depth=%08x", gm_fnv((unsigned char *)dp, sizeof dp)); }
     if (want_stencil) { glReadPixels(0, 0, GM_W, GM_H, GL_STENCIL_INDEX, GL_UNSIGNED_BYTE, st); sprintf(extra + strlen(extra), " stencil=%08x", gm_fnv(st, sizeof st)); }
+    if (gm_aux_used) sprintf(extra + strlen(extra), " aux=%08x", gm_aux);
     gm_err();
     printf("GMRESULT %s color=%08x%s err=%04x glsl=%d devs=%s\n", gm_name, c, extra, gm_glerr, gm_glsl_ok, gm_devs);
 }
