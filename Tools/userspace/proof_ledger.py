@@ -105,6 +105,10 @@ def main():
                 if len(q) >= 3 and q[0] == 'DIFF' and q[1] == diffkey:
                     diffs.add(q[2])
             ok_count = (len(names) == int(sfun))
+            rotd = None
+            if len(r) > 15 and r[15] != '-':
+                rotd = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_rot\t')}
+                sameD = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_same\t')}
             cs = None
             if ctl_slice != '-':
                 cs = tuple(int(x) for x in ctl_slice.split(':'))     # first:count positions within the ledger slice list
@@ -121,7 +125,7 @@ def main():
                 if nm in diffs:
                     f['runs'].append((run_id, 'DIFF'))
                 else:
-                    inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1]
+                    inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1] and (rotd is None or (nm in rotd and nm not in sameD))
                     f['runs'].append((run_id, 'AGREE-CTL' if inctl else 'AGREE'))
                 f['evid'].append(ref)
 
