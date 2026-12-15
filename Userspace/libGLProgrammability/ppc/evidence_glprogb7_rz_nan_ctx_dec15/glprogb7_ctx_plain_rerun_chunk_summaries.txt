@@ -1,0 +1,8 @@
+glprogb7_ctx_plain_rerun.c?.full: glprogb7_ctx_plain_rerun.c0.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 0 differ, 16 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c1.full:fnfuzz: 60 functions, 18300 trials (each: stock twice + rebuilt); 0 differ, 28 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c2.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 1 differ, 42 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c3.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 3 differ, 24 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c4.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 2 differ, 14 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c5.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 1 differ, 15 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c6.full:fnfuzz: 60 functions, 18000 trials (each: stock twice + rebuilt); 1 differ, 14 uninformative (always the same signal), 0 nondet
+glprogb7_ctx_plain_rerun.c7.full:fnfuzz: 58 functions, 17400 trials (each: stock twice + rebuilt); 0 differ, 13 uninformative (always the same signal), 0 nondet
