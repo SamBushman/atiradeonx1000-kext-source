@@ -1142,7 +1142,7 @@ int main(int argc, char **argv) {
         cur_addrdep = 0; { const char *ad = getenv("FNFUZZ_ADDRDEP"); if (ad) { char bb[512]; snprintf(bb, sizeof bb, ",%s,", ad); char nn[160]; snprintf(nn, sizeof nn, ",%s,", c->name); cur_addrdep = strstr(bb, nn) != NULL; } }
         int diffs = 0, good = 0, crash2 = 0, nd = 0, live = 0, nrun_ok = 0, npatched = 0; unsigned lmask[5] = { 0, 0, 0, 0, 0 }, lcalls = 0; char why[360] = "";
         for (int t = 0; t < trials; t++) {
-            unsigned seed = 0x9e3779b1u * (t + 1) + c->id * 7919u;
+            unsigned seed = 0x9e3779b1u * (t + 1 + (unsigned)(getenv("FNFUZZ_SEEDOFF") ? atoi(getenv("FNFUZZ_SEEDOFF")) : 0)) + c->id * 7919u;   /* FNFUZZ_SEEDOFF=n (fork H audit, Dec 15): trials n+1.. instead of 1.. : a second, disjoint seed set */
             result_t a, a2, b;
             for (int mode = 0; mode < (c->rc == 'd' ? 2 : 1); mode++) {
                 if (c->rc == 'd' && mode == 0) { /* the digest is checked in the integer-return run, f1 in the second */ }
