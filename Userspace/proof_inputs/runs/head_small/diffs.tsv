@@ -1021,3 +1021,9 @@ ROTDIFF	libgl_imp_head	_CGLGetCurrentContext
 ROTDIFF	libgl_imp_head	_glGetCombinerStageParameterfvNV
 ROTDIFF	ga_hand_head	__SetDestination
 ROTDIFF	ga_hand_head	__Synchronize
+UNINF	head_ga_rz_cov	__dyld_func_lookup
+UNINF	head_ga_rz_cov	_fillTextureWithPattern
+DIFF	head_ga_rz_cov	_radeon3DCopySetup
+UNINF	head_ga_ctx_cov	__WaitComplete
+UNINF	head_ga_imp_cov	_radeonCopyRegionBody
+

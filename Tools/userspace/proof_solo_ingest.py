@@ -20,11 +20,35 @@ def diffs(path):
     return out, funcs
 
 
+def from_verdicts(a):
+    """F's per-row verdict tsv (Userspace/evidence_solo_dec15/<ledger>.tsv): id name verdict trials n14 control_differ mismatch_differ real_differ."""
+    os.makedirs(a.outdir, exist_ok=True)
+    rows = [l.rstrip('\n').split('\t') for l in open(a.verdicts) if l.strip() and not l.startswith('id\t')]
+    led = os.path.join(a.outdir, a.run_id + '_ledger.tsv')
+    with open(led, 'w') as o:
+        for r in rows: o.write('\t'.join([r[0], r[1], '-', '-', '-', '-', '-']) + '\n')
+    dpath = os.path.join(a.outdir, a.run_id + '_diffs.tsv'); nd = 0
+    with open(dpath, 'w') as o:
+        for r in rows:
+            v, ctl, mm, real = r[2], int(r[5]), int(r[6]), int(r[7])
+            if v == 'DIFF': o.write('DIFF\t%s\t%s\n' % (a.run_id, r[1])); nd += 1
+            if v.startswith('UNCOVERED-status14'): o.write('UNINF\t%s\t%s\n' % (a.run_id, r[1]))
+            if ctl > 0 or v == 'UNCOVERED-control-differs': o.write('SAMEDIFF\t%s\t%s\n' % (a.run_id, r[1]))
+            if mm > 0: o.write('ROTDIFF\t%s\t%s\n' % (a.run_id, r[1]))
+    rel = lambda p: os.path.relpath(p, os.path.join(os.path.dirname(a.manifest), 'runs'))
+    with open(a.manifest, 'a') as m:
+        m.write('\t'.join([a.run_id, a.corpus, rel(led), '0', '0', 'solo', str(len(rows)), str(nd), a.run_id, rel(dpath), 'yes', '0:%d' % len(rows), a.coverage, a.ref,
+                           'F solo-mode verdicts (one image per process); AGREE+clean control+differing mismatch', rel(dpath), a.run_id]) + '\n')
+    print('%s: %d rows, DIFF %d' % (a.run_id, len(rows), nd))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    for k in ('run-id', 'corpus', 'ledger', 'head', 'copy', 'rot', 'outdir', 'manifest', 'ref'): ap.add_argument('--' + k, required=True)
+    for k in ('run-id', 'corpus', 'outdir', 'manifest', 'ref'): ap.add_argument('--' + k, required=True)
+    for k in ('ledger', 'head', 'copy', 'rot', 'verdicts'): ap.add_argument('--' + k)
     ap.add_argument('--trials', default='150'); ap.add_argument('--coverage', default='none')
     a = ap.parse_args()
+    if a.verdicts: return from_verdicts(a)
     os.makedirs(a.outdir, exist_ok=True)
     led = os.path.join(a.outdir, os.path.basename(a.ledger)); shutil.copy(a.ledger, led)
     rows = [l.split('\t')[1] for l in open(a.ledger) if l.strip() and not l.startswith('#') and len(l.split('\t')) > 5]
