@@ -37,7 +37,8 @@ int main(void) {
     int bad = 0, o = run_case(0), n = run_case(1);
     printf("old handler: %s\n", o == 1 ? "HUNG (killed by test watchdog after 2 s) - the #343 mechanism reproduced" : o == 0 ? "finished (mechanism NOT reproduced)" : "unexpected");
     printf("new handler: %s\n", n == 0 ? "finished, result written, exit 0" : n == 1 ? "HUNG" : "unexpected");
-    if (o != 1) bad++; if (n != 0) bad++;
+    if (o != 1) bad++;
+    if (n != 0) bad++;
     printf(bad ? "handler_reentry_test: %d FAILED\n" : "handler_reentry_test: PASS\n", bad);
     return bad != 0;
 }
