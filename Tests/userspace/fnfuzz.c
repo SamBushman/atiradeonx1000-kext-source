@@ -105,6 +105,24 @@ static void image_ranges(const struct mach_header *mh) {   /* every segment of a
         if (lc->cmd == LC_SEGMENT) { const struct segment_command *sg = (const struct segment_command *)lc; if (sg->vmsize && strcmp(sg->segname, "__PAGEZERO")) { rng_lo[nrng] = sg->vmaddr + slide; rng_hi[nrng] = sg->vmaddr + slide + sg->vmsize; nrng++; } }
 }
 
+/* FNFUZZ_SOLO: the other image is not loaded, so its segment ranges are read from its FILE (fat or thin Mach-O, ppc slice) and placed as if it had been loaded at the lone image's address `base`
+   (mh of the loaded one): then S-solo and R-solo normalise exactly the same address set (the union of both images' segments at one base), as the two-image sweep does. Without it a random arena word that
+   lies between the stock's and the rebuilt's end is an image address for one run and a plain number for the other. */
+static void image_ranges_from_file(const char *path, unsigned base) {
+    FILE *f = fopen(path, "rb"); if (!f) return; unsigned char hb[8192]; size_t n = fread(hb, 1, sizeof hb, f); if (n < 64) { fclose(f); return; }
+    unsigned off = 0; if (*(unsigned *)hb == 0xcafebabeu) { unsigned na = *(unsigned *)(hb + 4); for (unsigned i = 0; i < na && i < 8; i++) { unsigned *fa = (unsigned *)(hb + 8 + 20 * i); if (fa[0] == 18) off = fa[2]; } if (!off) { fclose(f); return; } fseek(f, off, SEEK_SET); n = fread(hb, 1, sizeof hb, f); }
+    const struct mach_header *mh = (const struct mach_header *)hb; unsigned tv = 0;
+    const struct load_command *lc = (const struct load_command *)(mh + 1);
+    for (unsigned i = 0; i < mh->ncmds && (const unsigned char *)lc < hb + n - 8; i++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize))
+        if (lc->cmd == LC_SEGMENT && !strcmp(((const struct segment_command *)lc)->segname, "__TEXT")) tv = ((const struct segment_command *)lc)->vmaddr;
+    lc = (const struct load_command *)(mh + 1);
+    for (unsigned i = 0; i < mh->ncmds && nrng < 16 && (const unsigned char *)lc < hb + n - 8; i++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize))
+        if (lc->cmd == LC_SEGMENT) { const struct segment_command *sg = (const struct segment_command *)lc; if (sg->vmsize && strcmp(sg->segname, "__PAGEZERO")) { rng_lo[nrng] = base + (sg->vmaddr - tv); rng_hi[nrng] = base + (sg->vmaddr - tv) + sg->vmsize; nrng++; } }
+    fclose(f);
+}
+
+static int g_solo_on; static const char *g_solo_other;   /* FNFUZZ_SOLO active; FNFUZZ_SOLO_OTHER = comma list of image FILES whose segment ranges join the normalised set (give the stock AND the rebuilt for every solo run of a pair) */
+static void set_image_ranges(void) { nrng = 0; image_ranges(img_hdr[0]); if (!g_solo_on) image_ranges(img_hdr[1]); else if (g_solo_other) { char pb[1024]; const char *q = g_solo_other; while (*q) { size_t l = strcspn(q, ","); if (l && l < sizeof pb) { memcpy(pb, q, l); pb[l] = 0; image_ranges_from_file(pb, (unsigned)img_hdr[0]); } q += l; if (*q == ',') q++; } } }
 /* ---- import interposer (FNFUZZ_INTERPOSE=1) -------------------------------------------------------------------------------------------------------------------------------
    The ledger of fnfuzz_gen.py FNFUZZ_IMPORTS=1 lists the functions the plain ledger had to leave out because they call an import. Here the library imports (Sh*, PP*, glg*, glp*, NS*, CF*, IO*, host_*,
    mach_*, sysctl, scandir, pthread_mutex_*) are replaced, in the child that runs the function, by recording stubs: every call is folded into a trace hash (import identity, the eight register
@@ -1005,7 +1023,7 @@ static int run_one(void *fn, const cand_t *c, unsigned seed, int mode, int img, 
     fflush(stdout);   /* a child that calls exit() would flush the parent's pending lines a second time */
     struct timeval bt0; gettimeofday(&bt0, NULL);
     pid_t p = fnf_fork(__FILE__, __LINE__, (long)c->id, (long)seed);
-    if (p == 0) { close(fd[0]); wfd = fd[1]; cur_img = img; if (bc_child) bc("C id %d img %c", c->id, img ? 'R' : 'S'); nrng = 0; image_ranges(img_hdr[0]); image_ranges(img_hdr[1]); if (getenv("FNFUZZ_RANGES")) { for (int q = 0; q < nrng; q++) fprintf(stderr, "range %08x-%08x\n", rng_lo[q], rng_hi[q]); } child(fn, c, seed, mode); _exit(8); }
+    if (p == 0) { close(fd[0]); wfd = fd[1]; cur_img = img; if (bc_child) bc("C id %d img %c", c->id, img ? 'R' : 'S'); set_image_ranges(); if (getenv("FNFUZZ_RANGES")) { for (int q = 0; q < nrng; q++) fprintf(stderr, "range %08x-%08x\n", rng_lo[q], rng_hi[q]); } child(fn, c, seed, mode); _exit(8); }
     close(fd[1]);
     int st = 0; ssize_t n;
     {   /* watchdog: a child stuck where signals cannot reach it (a mutex the random arena left locked) is killed and counted as a hang */
@@ -1074,6 +1092,7 @@ int main(int argc, char **argv) {
        run every trial on it in BOTH slots (ledger columns folded onto the one image). Nothing then differs between the slots; the output is the per-trial record (use FNFUZZ_LISTDIFFS=2: one `AT` line per trial with
        status, r3, digest) of one image in a process whose neighbourhood does not depend on the other image. Two solo runs (S and R) are compared offline by Tools/userspace/fnfuzz_solo_compare.py. */
     const char *solo = getenv("FNFUZZ_SOLO");
+    g_solo_on = solo && (solo[0] == 'R' || solo[0] == 'S'); g_solo_other = getenv("FNFUZZ_SOLO_OTHER");
     if (solo && (solo[0] == 'R' || solo[0] == 'S')) { if (solo[0] == 'R') { a_stock = a_reb; for (int i = 0; i < nc; i++) cs[i].stock_addr = cs[i].reb_off; } else { a_reb = a_stock; for (int i = 0; i < nc; i++) cs[i].reb_off = cs[i].stock_addr; } }
     void *L[2] = { dlopen(solo && solo[0] == 'R' ? argv[3] : argv[2], RTLD_NOW | RTLD_LOCAL), 0 };
     L[1] = (solo && (solo[0] == 'R' || solo[0] == 'S')) ? L[0] : dlopen(argv[3], RTLD_NOW | RTLD_LOCAL);
@@ -1093,7 +1112,7 @@ int main(int argc, char **argv) {
         int img = getenv("FNFUZZ_ONE")[0] == 'R', t = atoi(getenv("FNFUZZ_ONE") + 2);
         for (int i = first; i < nc; i++) { cand_t *c = &cs[i]; if (flt && flt[0] != '@' && !strstr(c->name, flt)) continue;
             void *fnp = (void *)(ap[img] + ((img ? c->reb_off : c->stock_addr) - (img ? a_reb : a_stock)));
-            cur_img = img; nrng = 0; image_ranges(img_hdr[0]); image_ranges(img_hdr[1]);
+            cur_img = img; set_image_ranges();
             { unsigned sd = 0x9e3779b1u * (t + 1) + c->id * 7919u; if (getenv("FNFUZZ_REPAIR") || getenv("FNFUZZ_PATCHES") || getenv("FNFUZZ_APATCHES")) { cur_addrdep = 0; 
                 /* under gdb the forked repair children inherit gdb's Mach exception ports (their faults never reach the SIGSEGV handler), so the repair loop finds nothing there: run once WITHOUT gdb to print
                    "patches: a=v,... apatch: ..." and give them back with FNFUZZ_PATCHES / FNFUZZ_APATCHES (hex, a:v,a:v / v,v,..) */
