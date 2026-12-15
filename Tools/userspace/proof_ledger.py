@@ -187,6 +187,28 @@ def main():
                 if f is not None:
                     f['tags'].add('DOCUMENTED-DEVIATION'); f['evid'].append('Userspace/DEVIATIONS.tsv'); f['ctl'].append(p[2]); ndev += 1
 
+    # ---- why-not-in-ledger reasons (proof_reasons.py output) -> notes and UNCOVERED for stock-only toolchain code
+    TOOLCH = re.compile(r'(cxa_atexit|check_cxa|find_atexit|get_globals|_island|pic_jump|dyld_stub_binding|dyld_func_lookup|keymgr|^_?(save|rest)[fg]\d+|add_routine|our_atexit|__stub_getrealaddr|_strcmp_stub)')
+    rdir = os.path.join(PI, 'reasons')
+    nreason = 0
+    if os.path.isdir(rdir):
+        for fnm in sorted(os.listdir(rdir)):
+            for p in read_tsv(os.path.join(rdir, fnm)):
+                f = fn.get((p[0], p[1]))
+                if f is None or p[4] == 'yes':
+                    continue
+                kind = p[6]
+                if f['static'] == 'NO-HEAD' and TOOLCH.search(p[1]):
+                    f['tags'].add('UNCOVERED')
+                    f['notes'].append('stock-only linker/toolchain code (%s): no counterpart symbol in the rebuilt image; generator rules would admit it (%s) but there is nothing to compare' % (p[1], kind))
+                    f['evid'].append('Userspace/proof_inputs/reasons/%s.tsv' % p[0])
+                    f['ctl'].append('n/a')
+                    nreason += 1
+                elif kind.startswith('ELIGIBLE-NOT-IN-LEDGER'):
+                    f['notes'].append('generator gap: %s by fnfuzz_gen rules, absent from every ledger' % kind)
+                elif kind.startswith('EXCLUDED'):
+                    f['notes'].append('excluded by generator: %s' % p[5])
+
     # ---- decide states
     for f in fn.values():
         runs = f['runs']
