@@ -1,0 +1,103 @@
+IMP _gliGetVersion                           live 200/200 trials (0 ended in a fault in both images), 600 calls, imports: mach_port_deallocate host_info mach_host_self
+IMP _glepLoadRenderers                       live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glepAddPlugin                           live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glepPluginConnect                       live 0/200 trials (187 ended in a fault in both images), 0 calls, imports: -
+IMP _glepValidatePlugin                      live 0/200 trials (191 ended in a fault in both images), 0 calls, imports: -
+IMP _gleOptimizeDisplayListCreateHashTable   live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gliGetInteger                           live 0/200 trials (29 ended in a fault in both images), 0 calls, imports: -
+IMP _gliQueryRendererInfo                    live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gliDestroyRendererInfo                  live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleDCBAlloc                             live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateSharedState                    live 26/200 trials (174 ended in a fault in both images), 26 calls, imports: pthread_mutex_init
+IMP _gleCreateEnableHashTable                live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddEnableHashFunc                    live 0/200 trials (187 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateTextureObject                  live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleInitPipelineProgramState             live 18/200 trials (182 ended in a fault in both images), 36 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glePPEmulatorInitialize                 live 10/200 trials (190 ended in a fault in both images), 10 calls, imports: PPEmulatorCreate
+IMP _gleGenHashNames                         live 0/200 trials (140 ended in a fault in both images), 0 calls, imports: -
+IMP _gleDCBRealloc                           live 0/200 trials (135 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenTextures_Exec                      live 0/200 trials (70 ended in a fault in both images), 0 calls, imports: -
+IMP _glBindTexture_Exec                      live 0/200 trials (35 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddHashName                          live 0/200 trials (187 ended in a fault in both images), 0 calls, imports: -
+IMP _gleBuildVertexFuncNO                    live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _gleShareSharedState                     live 13/200 trials (187 ended in a fault in both images), 26 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glGenProgramsARB_Exec                   live 0/200 trials (71 ended in a fault in both images), 0 calls, imports: -
+IMP _glBindProgramARB_Exec                   live 0/200 trials (39 ended in a fault in both images), 0 calls, imports: -
+IMP _glProgramStringARB_Exec                 live 0/200 trials (32 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPParse                              live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPPruneParamArrays                   live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPPruneAttribs                       live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPPruneOutputs                       live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPPruneLocals                        live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glePPPruneParams                        live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _PPEmulatorProgramSetupHandlesFromPPStream live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _gleTextureImagePut_Slow                 live 2/200 trials (198 ended in a fault in both images), 15 calls, imports: glgProcessPixels glgConvertType
+IMP _gleFreeVertexMachine                    live 0/200 trials (191 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePixelMap                         live 0/200 trials (189 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeAllAttrib                        live 0/200 trials (189 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeVertexArrays                     live 0/200 trials (192 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeVertexArrayState                 live 0/200 trials (191 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeShaderState                      live 0/200 trials (190 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreePipelineProgramState             live 0/200 trials (190 ended in a fault in both images), 0 calls, imports: -
+IMP _gleClearPipelineProgram                 live 42/200 trials (140 ended in a fault in both images), 46 calls, imports: PPStreamFree PPEmulatorProgramFree
+DIFF _gleClearPipelineProgram                 305b0 (ip->v, 200 trials: 1 differ, 199 agree) trial 9 mode 0: stock st=0 r3=00000017 f1=0000000000000000 dg=4dab8f5b | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=29ab94d7 | args 50004b0c 5001ba30 0 f4153f67 f | dargs c014000000000000 c02a900000000000 c0bc77b6db6db6db 3ff0000000000000 | calls 1/1 trace 13f7cff5/13f7cff5 mask 0000000000000400/0000000000000400
+IMP _gleFreeTextureState                     live 0/200 trials (188 ended in a fault in both images), 0 calls, imports: -
+IMP _gleReleaseSharedState                   live 6/200 trials (194 ended in a fault in both images), 12 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glDeleteProgramsARB_Exec                live 0/200 trials (68 ended in a fault in both images), 0 calls, imports: -
+IMP _gleRemoveHashName                       live 0/200 trials (154 ended in a fault in both images), 0 calls, imports: -
+IMP _gleDestroyEnableHashTable               live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenLists_Exec                         live 0/200 trials (56 ended in a fault in both images), 0 calls, imports: -
+IMP _gleNewList                              live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddListItem                          live 0/200 trials (194 ended in a fault in both images), 0 calls, imports: -
+IMP _gleEndList                              live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _gleOptimizeDisplayList                  live 0/200 trials (183 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteLists_Exec                      live 0/200 trials (51 ended in a fault in both images), 0 calls, imports: -
+IMP _CloseCurrentVAR                         live 0/200 trials (200 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAllocateTextureLevel                 live 0/200 trials (188 ended in a fault in both images), 0 calls, imports: -
+IMP _gleAddAttribElem                        live 0/200 trials (189 ended in a fault in both images), 0 calls, imports: -
+IMP _gleSetAttrib                            live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _gleFreeTextureLevel                     live 0/200 trials (194 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCreateFenceObject                    live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glPrioritizeTextures_Exec               live 0/200 trials (50 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCopyPixelMapi                        live 0/200 trials (6 ended in a fault in both images), 0 calls, imports: -
+IMP _gleCopyPixelMapf                        live 0/200 trials (7 ended in a fault in both images), 0 calls, imports: -
+IMP _gleBuildInterpolateFunc                 live 0/200 trials (194 ended in a fault in both images), 0 calls, imports: -
+IMP _glepPluginDisconnect                    live 0/200 trials (183 ended in a fault in both images), 0 calls, imports: -
+IMP _glepUnloadRenderers                     live 0/200 trials (0 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetTexImage_Exec                      live 0/200 trials (40 ended in a fault in both images), 0 calls, imports: -
+IMP _glBindBuffer_Exec                       live 0/200 trials (43 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteBuffers_Exec                    live 0/200 trials (72 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsBuffer_Exec                         live 0/200 trials (75 ended in a fault in both images), 0 calls, imports: -
+IMP _glBufferSubData_Exec                    live 0/200 trials (32 ended in a fault in both images), 0 calls, imports: -
+IMP _glMapBuffer_Exec                        live 0/200 trials (37 ended in a fault in both images), 0 calls, imports: -
+IMP _glGetColorTable_Exec                    live 0/200 trials (50 ended in a fault in both images), 0 calls, imports: -
+IMP _glDrawPixels_Comp                       live 0/200 trials (176 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenRenderbuffersEXT_Exec              live 1/200 trials (71 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glBindRenderbufferEXT_Exec              live 0/200 trials (36 ended in a fault in both images), 0 calls, imports: -
+IMP _glRenderbufferStorageEXT_Exec           live 0/200 trials (34 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsRenderbufferEXT_Exec                live 0/200 trials (74 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenFramebuffersEXT_Exec               live 0/200 trials (65 ended in a fault in both images), 0 calls, imports: -
+IMP _glDeleteFramebuffersEXT_Exec            live 0/200 trials (76 ended in a fault in both images), 0 calls, imports: -
+IMP _glBindFramebufferEXT_Exec               live 0/200 trials (44 ended in a fault in both images), 0 calls, imports: -
+IMP _glFramebufferTexture1DEXT_Exec          live 0/200 trials (40 ended in a fault in both images), 0 calls, imports: -
+IMP _glFramebufferTexture2DEXT_Exec          live 0/200 trials (36 ended in a fault in both images), 0 calls, imports: -
+IMP _glFramebufferTexture3DEXT_Exec          live 0/200 trials (40 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsFramebufferEXT_Exec                 live 1/200 trials (75 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCheckFramebufferStatusEXT_Exec        live 0/200 trials (38 ended in a fault in both images), 0 calls, imports: -
+IMP _glGenerateMipmapEXT_Exec                live 0/200 trials (40 ended in a fault in both images), 0 calls, imports: -
+IMP _glHistogram_Exec                        live 0/200 trials (41 ended in a fault in both images), 0 calls, imports: -
+IMP _glLockArraysEXT_Exec                    live 0/200 trials (35 ended in a fault in both images), 0 calls, imports: -
+IMP _glIsProgramARB_Exec                     live 0/200 trials (69 ended in a fault in both images), 0 calls, imports: -
+IMP _glPixelMapfv_Exec                       live 0/200 trials (42 ended in a fault in both images), 0 calls, imports: -
+IMP _glPixelMapuiv_Exec                      live 0/200 trials (44 ended in a fault in both images), 0 calls, imports: -
+IMP _glPixelMapusv_Exec                      live 0/200 trials (54 ended in a fault in both images), 0 calls, imports: -
+IMP _glUseProgramObjectARB_Exec              live 1/200 trials (64 ended in a fault in both images), 2 calls, imports: pthread_mutex_unlock pthread_mutex_lock
+IMP _glCreateShaderObjectARB_Exec            live 0/200 trials (36 ended in a fault in both images), 0 calls, imports: -
+IMP _glCreateProgramObjectARB_Exec           live 1/200 trials (70 ended in a fault in both images), 2 calls, imports: ShConstructLinker ShInitialize
+IMP _glDeleteObjectARB_Exec                  live 0/200 trials (53 ended in a fault in both images), 0 calls, imports: -
+IMP _glAttachObjectARB_Exec                  live 0/200 trials (81 ended in a fault in both images), 0 calls, imports: -
+IMP _glDetachObjectARB_Exec                  live 0/200 trials (73 ended in a fault in both images), 0 calls, imports: -
+IMP _glCompileShaderARB_Exec                 live 0/200 trials (62 ended in a fault in both images), 0 calls, imports: -
+interposer: 12 of 99 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 99 functions, 19800 trials (each: stock twice + rebuilt); 1 differ, 12 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

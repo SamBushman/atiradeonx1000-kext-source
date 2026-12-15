@@ -1,0 +1,2 @@
+02:18:26 c4_d rc=0 DIFF=1 fnfuzz: 4 functions, 800 trials (each: stock twice + rebuilt); 1 differ, 1 uninformative (always the same sign
+02:19:21 c4_g rc=0 DIFF=1 fnfuzz: 4 functions, 800 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same sign
