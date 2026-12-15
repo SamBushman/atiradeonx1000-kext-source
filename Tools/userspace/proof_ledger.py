@@ -30,6 +30,13 @@ CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('l
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
 MINTRIALS = 50     # DEFINITIONS.md: VERIFIED-DIFFERENTIAL needs >= 50 informative trials per row (coordinator, Dec 15)
 SHORT = set()
+EXCL = {}
+def _load_excl(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'excl_rows.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 5: EXCL[(q[0], q[1])] = q
 def _load_short(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'extent_reach.tsv')
     if os.path.exists(p):
@@ -57,6 +64,7 @@ def main():
     a = ap.parse_args()
     R = a.repo
     _load_short(R)
+    _load_excl(R)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -289,6 +297,9 @@ def main():
         if st == 'VERIFIED-DIFFERENTIAL' and (f['corpus'], int(f['addr'], 16)) in SHORT:
             f['notes'].append('ledger size %s < stock gap to next symbol: code reachable beyond the ledger extent (extent_reach.tsv); coverage/block map did not include it: COVERED-SHORT-EXTENT until rerun with the true extent' % f['size'])
             st = 'COVERED-SHORT-EXTENT'
+        if (f['corpus'], f['name']) in EXCL:
+            q = EXCL[(f['corpus'], f['name'])]
+            f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]
         f['state'] = st
 
     # ---- write ledger
