@@ -1,0 +1,2 @@
+  extra GL_ARB_draw_buffers|  WRONG expected-list names missing=0 extra=1|RESULT: FAIL (1 wrong of 18 checks)|
+  missing GL_FAKE_ext|  WRONG expected-list names missing=1 extra=0|RESULT: FAIL (1 wrong of 18 checks)|

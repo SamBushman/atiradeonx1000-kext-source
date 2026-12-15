@@ -1,2 +1,5 @@
 #function	corpus	test	note
 _glUniformMatrix4fvARB_Comp	GLEngine	Tests/userspace/issue310_uniformmatrix4_list_test.c	D21 (register on origin/g324-fix-lAddToTree, snapshot deviations_register_g324_snapshot.tsv): STOCK-BUG FIX #310, test 576 checks PASS on the rebuilt GLEngine, 136 mismatches on stock
+gld_fillCapsBlock	GLDriver	Userspace/proof_inputs/evidence/dev15_gl_deviation_test_run2.out;Userspace/proof_inputs/evidence/dev15_gl_deviation_test_controls.txt	D01 BACKPORT (NPOT + draw_buffers caps bits): head PASS 18/18 (Dec 15), mutated expected list FAILS (control); stock side not independently listed (backport, not a fix)
+gldTextureMakeResident	GLDriver	Userspace/proof_inputs/evidence/dev15_npot_probe_verdict_run1.txt	D04 BACKPORT (NPOT 2D): verdict script PASS 33 cases/0 failures on the rebuilt stack; mutated outputs FAIL 19 (parser control); not run on stock (no install)
+ilRewriteForTextureState	GLDriver	Userspace/proof_inputs/evidence/dev15_npot_probe_verdict_run1.txt	D04 BACKPORT (NPOT 2D): same test and control as gldTextureMakeResident

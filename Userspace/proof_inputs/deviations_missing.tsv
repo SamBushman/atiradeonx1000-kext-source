@@ -1,0 +1,22 @@
+#entry	ledger functions the entry names (exact)	missing for DOCUMENTED-DEVIATION
+D02	none (caps index 0x4f; no function named)	name the GLDriver/GLEngine functions; recorded stock-side result
+D03	GLEngine _glDrawBuffersARB_Exec	mrt_probe PASS 19/19 recorded (Tests/evidence/dec07_ogl2_probe/mrt_probe_db_64fe7bdf.txt) but no mutated/negative control run and no stock-side result (stock rejects the 4th attachment: recorded run missing)
+D05	none	function names; recorded PASS + control
+D06	none	function names; recorded PASS + control
+D07	none (strings)	function names; recorded PASS exists (gl_deviation_test run2) but no function is named
+D08-D15,D17	none (parser/table/feature names only)	exact libGLProgrammability/libGL function names per entry; recorded PASS output of glsl_probe/nsu_probe/glprog_direct_test on the head set; controls
+D09	libGLProgrammability _CPPelse	recorded glsl_probe rows for #10 on head + stock (stock-bug fix: stock result must differ)
+D16	FindClientUniformBindingLocationByName, FindAttribBindingLocationByName (not in ledger under these names - check)	timing test (MISSING in the register), image not built
+D18	none (TIntermAggregate::compileNode: not a ledger name)	exact ledger name; q23 rows on head and stock
+D19	libGLProgrammability TemporaryAllocator__getTemporary	recorded q23-k3/k4/p1-p4/trx rows on head and on stock
+D20	GLEngine _gleSwitchToNonRevertRenderer	recorded run of gl_feature_renderer_switch_test on head (PASS) and stock (fail/black draw)
+D22	none (accumulation paths: no function named)	function names; recorded stock FAIL (LOAD0.5+ACCUM0.5=252) and head PASS
+D23	GLDriver gld_buildTextureHardwareState	recorded gl_feature_texturelod_range_test result on head and stock
+D24	GLDriver gldValidatePointSize (+ unnamed callers)	recorded gl_feature_pointsprite_test result on head and stock; name the callers
+D25	GLDriver Program__assignExportSlotsByKind (assignOutputExportSlots, assignSharedExportSlots not found as ledger names)	no automated expected-difference check (register says EVID only)
+D26	Inst__mergeSplatSourceInsts: five ledger variants (_00151370 _00151a74 _001524b8 _00161748 _001621c8); evidence names only stock 0x1621c8	name the exact variant(s); recorded stock/pre-fix probe output (EVIDENCE.md quotes 'were 64,64,32' but no stock run file)
+D27	GLDriver gldCreateContext (not credited: DELIBERATE)	assertion test that stock-initialised fields are identical when stock memory is zero-filled (MISSING in register)
+D28	libGLProgrammability _S_refill (ledger name check needed)	recorded refill_test output (stock vs rebuilt compare + oob)
+D29	libGLProgrammability _PPParserGetPart	PASS recorded on head (Dec 15) but the stock control (>=260-byte replacement text fails/crashes) not run
+D30,D31	getConstantAsSourceVar / getOperandAsSourceVar (not found as ledger names)	stock control; whether the shaders reach the fixed lines is NOT established
+D32,D33	none (build/link flags)	not ledger functions; out of scope
