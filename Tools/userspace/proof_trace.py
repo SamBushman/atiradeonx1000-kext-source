@@ -15,7 +15,7 @@ import argparse, collections, csv, glob, os, re
 CORP = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'), ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--repo', default='.'); ap.add_argument('--out', required=True); ap.add_argument('--head-stubcheck'); ap.add_argument('--head-ledger')
+    ap = argparse.ArgumentParser(); ap.add_argument('--repo', default='.'); ap.add_argument('--out', required=True); ap.add_argument('--head-stubcheck'); ap.add_argument('--head-ledger'); ap.add_argument('--head-census', action='append', default=[], help='CORPUS:FILE census re-run on the head image (Userspace/proof_inputs/trace/census_head_*.tsv)')
     a = ap.parse_args()
     rows = []
     for key, d in CORP:
@@ -41,6 +41,24 @@ def main():
         for nm, (n, i, ro, ret, fn_) in sorted(good.items()):
             if nm in bad: continue
             rows.append((key, nm, 'pre-head', 'Userspace/%s/ppc/%s' % (d, fn_), '%d trials: %d IDENTICAL + %d REORDERED, %d returned in both images' % (n, i, ro, ret)))
+    seen = {(r[0], r[1]) for r in rows}
+    hb = collections.defaultdict(set); hg = {}
+    for spec in a.head_census:
+        key, f = spec.split(':', 1); hdr = None
+        for l in open(os.path.join(a.repo, f)):
+            p = l.rstrip('\n').split('\t')
+            if l.startswith('#id'): hdr = p; hdr[0] = 'id'; continue
+            if hdr is None or len(p) < len(hdr) - 4: continue
+            r = dict(zip(hdr, p))
+            try: n = int(r['runs']); ident = int(r['IDENTICAL']); reo = int(r['REORDERED']); fm = int(r['FAULT_MISMATCH']); ef = int(r['EFFECTS'])
+            except (KeyError, ValueError): continue
+            if fm or ef: hb[key].add(r['name'])
+            ret = sum(int(x.split(':')[1]) for x in r.get('end_states', '').split(',') if x.startswith('RET/RET:'))
+            if n > 0 and ident + reo == n and ret > 0: hg[(key, r['name'])] = (n, ident, reo, ret, f)
+    for (key, nm), (n, i, ro, ret, f) in sorted(hg.items()):
+        if nm in hb[key]: continue
+        rows = [x for x in rows if not (x[0] == key and x[1] == nm and x[2] == 'pre-head')]
+        rows.append((key, nm, 'head', f, '%d trials on the HEAD image: %d IDENTICAL + %d REORDERED, %d returned in both images' % (n, i, ro, ret)))
     if a.head_stubcheck:
         bad = set(); 
         for l in open(a.head_stubcheck):

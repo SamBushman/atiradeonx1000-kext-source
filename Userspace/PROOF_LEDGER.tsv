@@ -3423,8 +3423,8 @@ GLDriver	atexit	0x2748	92	calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-
 GLDriver	atexit_common_stub_000027a4	0x27a4	32	calls	NO-EVIDENCE				NONE	NO-HEAD	0x0	-	-
 GLDriver	gld_clearSoftwareColorBuffer	0x27d0	776	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1380	-	pre-head
 GLDriver	glAccum_impl	0x2ae0	88	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x3060	-	pre-head
-GLDriver	_gldSetInteger	0x5630	1116	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1740	-	pre-head
-GLDriver	_gldGetInteger	0x5aa0	616	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1b80	-	pre-head
+GLDriver	_gldSetInteger	0x5630	1116	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-NOCOV	DIFF-LEN	0x1740	-	pre-head
+GLDriver	_gldGetInteger	0x5aa0	616	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x1b80	-	pre-head
 GLDriver	_gldCreateBuffer	0x5d50	96	calls	NO-EVIDENCE				NONE	DIFF	0x1e40	-	pre-head
 GLDriver	gld_waitBufferStamp	0x5db0	244	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1ea0	-	pre-head
 GLDriver	gld_isBufferBackingIdle	0x5eb0	184	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1fb0	-	pre-head
@@ -3436,24 +3436,24 @@ GLDriver	_gldTestMemoryPluginData	0x61b0	156	calls	NO-EVIDENCE				NONE	DIFF-LEN	
 GLDriver	_gldDestroyMemoryPluginData	0x6260	212	loops+calls	NO-EVIDENCE				NONE	DIFF	0x2360	-	pre-head
 GLDriver	_gldReclaimBuffer	0x6340	236	loops+calls	NO-EVIDENCE				NONE	DIFF	0x2440	-	pre-head
 GLDriver	_gldDestroyBuffer	0x6430	56	calls	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x2530	-	pre-head
-GLDriver	gld_setBufferAgpRefBacking	0x6470	312	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2570	-	pre-head
-GLDriver	gld_setBufferNewTextureBacking	0x65b0	328	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x26c0	-	pre-head
-GLDriver	_gldCreateContext	0x6700	1696	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2820	-	pre-head
-GLDriver	_gldDestroyContext	0x6dd0	216	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2ef0	-	-
+GLDriver	gld_setBufferAgpRefBacking	0x6470	312	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2570	-	pre-head
+GLDriver	gld_setBufferNewTextureBacking	0x65b0	328	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x26c0	-	pre-head
+GLDriver	_gldCreateContext	0x6700	1696	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2820	-	pre-head
+GLDriver	_gldDestroyContext	0x6dd0	216	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2ef0	-	-
 GLDriver	_gldCreateShared	0x6ec0	128	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x2fd0	-	pre-head
 GLDriver	_gldDestroyShared	0x6f40	76	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x6270	-	pre-head
-GLDriver	_gldReclaimContext	0x6f90	128	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x62c0	-	pre-head
+GLDriver	_gldReclaimContext	0x6f90	128	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x62c0	-	pre-head
 GLDriver	gld_detachDrawable	0x7020	164	calls	NO-EVIDENCE				NONE	DIFF	0x6350	-	-
 GLDriver	_gldAttachDrawable	0x70d0	1804	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x6400	-	-
 GLDriver	gld_latchValue178	0x7810	20	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x6b70	-	pre-head
 GLDriver	_gldGetError	0x7830	20	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x6b90	-	pre-head
-GLDriver	_gldCreateFence	0x7850	408	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x6bb0	-	pre-head
-GLDriver	_gldDestroyFence	0x79f0	76	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x6d70	-	-
+GLDriver	_gldCreateFence	0x7850	408	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x6bb0	-	pre-head
+GLDriver	_gldDestroyFence	0x79f0	76	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x6d70	-	-
 GLDriver	_gldTestObject	0x7a40	232	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x6dd0	-	pre-head
-GLDriver	_gldFinishObject	0x7b30	300	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x6ef0	-	pre-head
+GLDriver	_gldFinishObject	0x7b30	300	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x6ef0	-	pre-head
 GLDriver	_gldCreateFramebuffer	0x7c70	104	loops+calls	NO-EVIDENCE				NONE	DIFF	0x7020	-	pre-head
 GLDriver	_gldReclaimFramebuffer	0x7ce0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x7090	-	pre-head
-GLDriver	_gldDestroyFramebuffer	0x7cf0	96	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x70a0	-	pre-head
+GLDriver	_gldDestroyFramebuffer	0x7cf0	96	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x70a0	-	pre-head
 GLDriver	gld_bindCurrentFramebuffer	0x7d50	368	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x7100	-	-
 GLDriver	gldDepthBitsToFormatMask	0x7ec0	256	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x7280	-	pre-head
 GLDriver	gldColorBitsToFormatMask	0x7fc0	112	leaf	NO-EVIDENCE				NONE	IDENT-DATAREF	0x7390	-	pre-head
@@ -3476,7 +3476,7 @@ GLDriver	_gldCreatePipelineProgram	0x9460	80	calls	PROVEN-STATIC	Userspace/proof
 GLDriver	_gldModifyPipelineProgram	0x94b0	48	calls	NO-EVIDENCE				NONE	DIFF	0x8830	-	pre-head
 GLDriver	_gldRelatePipelineProgram	0x94e0	84	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x8860	INCONCLUSIVE	pre-head
 GLDriver	_gldGetPipelineProgramInfo	0x9540	36	calls	NO-EVIDENCE				NONE	DIFF	0x88c0	-	pre-head
-GLDriver	_gldDestroyPipelineProgram	0x9570	104	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x88f0	-	pre-head
+GLDriver	_gldDestroyPipelineProgram	0x9570	104	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x88f0	-	pre-head
 GLDriver	gld_resolveProgramSlots	0x95e0	192	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x8960	-	pre-head
 GLDriver	gld_decodeProgramOperandOffset	0x96b0	72	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x8a40	-	pre-head
 GLDriver	gld_decodeProgramOperandOffset_frag_0000973c	0x973c	20	leaf	NO-EVIDENCE				NONE	DIFF	0x8ea0	DIFFERENT	-
@@ -3491,12 +3491,12 @@ GLDriver	gld_decodeProgramOperandOffset_frag_000097fc	0x97fc	16	leaf	NO-EVIDENCE
 GLDriver	gld_decodeProgramOperandOffset_frag_00009810	0x9810	112	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x9050	DIFFERENT	-
 GLDriver	gld_decodeProgramOperandOffset_frag_00009880	0x9880	48	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x90d0	INCONCLUSIVE	-
 GLDriver	gld_decodeProgramOperandOffset_frag_000098c8	0x98c8	16	leaf	NO-EVIDENCE				NONE	DIFF	0x9100	DIFFERENT	-
-GLDriver	gldAllocQueryRecord	0x9b70	88	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x9110	-	pre-head
+GLDriver	gldAllocQueryRecord	0x9b70	88	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x9110	-	pre-head
 GLDriver	gld_waitQueryStamp	0x9bd0	164	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x9170	-	-
-GLDriver	_gldDestroyQuery	0x9c80	76	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x9230	-	pre-head
+GLDriver	_gldDestroyQuery	0x9c80	76	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x9230	-	pre-head
 GLDriver	gld_releaseQueryMemory	0x9cd0	152	loops+calls	NO-EVIDENCE				NONE	DIFF	0x9290	-	-
-GLDriver	gld_setQueryAgpRefBacking	0x9d70	248	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x9330	-	pre-head
-GLDriver	_gldCreateQuery	0x9e70	532	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x9430	-	-
+GLDriver	gld_setQueryAgpRefBacking	0x9d70	248	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x9330	-	pre-head
+GLDriver	_gldCreateQuery	0x9e70	532	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x9430	-	-
 GLDriver	gldFormatBitsPerPixel	0xa0a0	68	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x9680	-	pre-head
 GLDriver	gld_bitsFromRenderFlags	0xa0f0	48	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x96d0	-	pre-head
 GLDriver	gldFormatAlphaBits	0xa120	92	leaf	NO-EVIDENCE				NONE	IDENT-DATAREF	0x9700	-	pre-head
@@ -3509,10 +3509,10 @@ GLDriver	gld_resolveBoundTextures	0xa820	452	loops+calls	NO-EVIDENCE				NONE	DIF
 GLDriver	gld_textureMemoryBytes	0xa9f0	244	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xa020	-	-
 GLDriver	gld_waitTextureStamp	0xaaf0	244	calls	NO-EVIDENCE				NONE	DIFF	0xa120	-	pre-head
 GLDriver	gld_isTextureBackingIdle	0xabf0	184	calls	NO-EVIDENCE				NONE	DIFF	0xa220	-	pre-head
-GLDriver	gld_ensureTextureBackingSized2	0xacb0	568	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xa2e0	-	-
-GLDriver	gld_ensureTextureAgpRefBacking	0xaef4	580	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xa550	-	pre-head
-GLDriver	gld_setTextureAgpRefBacking	0xb150	280	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0xa7e0	-	pre-head
-GLDriver	gld_setTextureNewTextureBacking	0xb270	296	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0xa900	-	pre-head
+GLDriver	gld_ensureTextureBackingSized2	0xacb0	568	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xa2e0	-	-
+GLDriver	gld_ensureTextureAgpRefBacking	0xaef4	580	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xa550	-	pre-head
+GLDriver	gld_setTextureAgpRefBacking	0xb150	280	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0xa7e0	-	pre-head
+GLDriver	gld_setTextureNewTextureBacking	0xb270	296	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0xa900	-	pre-head
 GLDriver	gld_ensureTextureSurfaceBacking	0xb3a0	332	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xaa30	-	pre-head
 GLDriver	gld_ensureTextureGlobalBacking	0xb4f0	292	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xabc0	-	-
 GLDriver	gldFlushDataCacheRange	0xb620	72	loops	NO-EVIDENCE				NONE	DIFF-LEN	0xad20	-	pre-head
@@ -3522,11 +3522,11 @@ GLDriver	_gldFlushVertexArray	0xb710	56	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xae5
 GLDriver	gld_updateCurrentVertexArray	0xb750	276	calls	NO-EVIDENCE				NONE	DIFF	0xae90	-	-
 GLDriver	gld_waitVertexArrayStamp	0xb880	244	calls	NO-EVIDENCE				NONE	DIFF	0xafb0	-	pre-head
 GLDriver	gld_isVertexArrayBackingIdle	0xb980	184	calls	NO-EVIDENCE				NONE	DIFF	0xb0b0	-	pre-head
-GLDriver	_gldModifyVertexArray	0xba40	248	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xb170	-	-
+GLDriver	_gldModifyVertexArray	0xba40	248	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xb170	-	-
 GLDriver	_gldReclaimVertexArray	0xbb40	220	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xb260	-	pre-head
 GLDriver	_gldDestroyVertexArray	0xbc20	56	calls	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0xb350	-	-
-GLDriver	gld_setVertexArrayAgpRefBacking	0xbc60	248	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xb390	-	pre-head
-GLDriver	gld_setVertexArrayNewTextureBacking	0xbd60	264	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xb4a0	-	pre-head
+GLDriver	gld_setVertexArrayAgpRefBacking	0xbc60	248	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xb390	-	pre-head
+GLDriver	gld_setVertexArrayNewTextureBacking	0xbd60	264	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xb4a0	-	pre-head
 GLDriver	powerOfTenDouble	0xbe70	272	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xb5c0	-	-
 GLDriver	textPrintDoubleShortest	0xbfa0	1332	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf700	-	-
 GLDriver	parseDecimalDouble	0xc500	892	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x172c0	-	pre-head
@@ -3547,16 +3547,16 @@ GLDriver	gld_bufferEnumToIndex	0x16fc0	272	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x
 GLDriver	gld_setContextParameter	0x17100	84	loops	NO-EVIDENCE				NONE	DIFF-LEN	0xe400	-	pre-head
 GLDriver	gld_applyPbufferToRenderFlags	0x17160	236	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0xe470	-	pre-head
 GLDriver	gld_updateColorFormatIndex	0x17260	168	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xe560	-	-
-GLDriver	gld_setIntegerEngineParam	0x17310	1008	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xe620	-	pre-head
+GLDriver	gld_setIntegerEngineParam	0x17310	1008	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xe620	-	pre-head
 GLDriver	gld_rendererStatusFlags	0x17720	36	calls	NO-EVIDENCE				NONE	DIFF	0xea70	-	-
 GLDriver	gld_fillCapsBlock	0x17750	748	calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:29			NONE	DIFF	0xeaa0	-	pre-head
 GLDriver	gld_encodePixelFormatFlags	0x17a40	200	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0xed90	-	pre-head
-GLDriver	gld_postDisplayNotification	0x17b20	740	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xee70	-	pre-head
+GLDriver	gld_postDisplayNotification	0x17b20	740	calls	UNCOVERED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		run solo_gldptr_imp_nameid: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here | runs: solo_gldptr_imp_nameid=AGREE	AGREE-NOCOV	DIFF-LEN	0xee70	-	pre-head
 GLDriver	gldRemoveDisplayNotificationObserver	0x17e10	204	calls	NO-EVIDENCE				NONE	DIFF	0xf170	-	pre-head
 GLDriver	gld_printApplicationPath	0x17ee0	432	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:659;g324-fix-lAddToTree:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:659			NONE	DIFF-LEN	0xf240	-	-
 GLDriver	gld_classifyTextureVariant	0x18090	100	loops	NO-EVIDENCE				NONE	DIFF-LEN	0xf440	-	pre-head
-GLDriver	glCopyPixels_impl	0x18120	6016	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x188a0	-	pre-head
-GLDriver	glDrawPixels_impl	0x18a40	3636	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109		run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x17630	-	-
+GLDriver	glCopyPixels_impl	0x18120	6016	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x188a0	-	pre-head
+GLDriver	glDrawPixels_impl	0x18a40	3636	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv;fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109		runs: solo_gldptr_imp_nameid=AGREE-CTL	AGREE-CTL-NOCOV	DIFF-LEN	0x17630	-	-
 GLDriver	gld_drawPixelsAtRasterPos	0x198b0	228	calls	NO-EVIDENCE				NONE	DIFF	0x187b0	-	-
 GLDriver	gld_drawPixelsDispatch	0x199a0	68	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x18760	-	pre-head
 GLDriver	gld_selectSampleCount	0x199f0	212	calls	NO-EVIDENCE				NONE	DIFF	0xf4c0	-	pre-head
@@ -3565,11 +3565,11 @@ GLDriver	gld_updateSampleConfig	0x19c50	308	calls	NO-EVIDENCE				NONE	DIFF-LEN	0
 GLDriver	gld_applySampleConfiguration	0x19db0	544	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x225b0	-	-
 GLDriver	gld_needsMultisampleResolve	0x1a010	176	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1ae50	-	pre-head
 GLDriver	gld_isStampRetired	0x1a0d0	32	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x1af10	INCONCLUSIVE	-
-GLDriver	gld_submitRing	0x1a0f0	388	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1af50	-	-
+GLDriver	gld_submitRing	0x1a0f0	388	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x1af50	-	-
 GLDriver	glFlush_impl	0x1a280	588	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x23a70	-	-
-GLDriver	glFlush_impl_withSurfaceUpdate	0x1a4e0	212	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x23cf0	-	-
+GLDriver	glFlush_impl_withSurfaceUpdate	0x1a4e0	212	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x23cf0	-	-
 GLDriver	_gldFlush	0x1a5c0	28	leaf	NO-EVIDENCE				NONE	IDENT-DATAREF	0x1b0c0	-	pre-head
-GLDriver	_gldFinish	0x1a5e0	136	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x1b0e0	-	pre-head
+GLDriver	_gldFinish	0x1a5e0	136	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x1b0e0	-	pre-head
 GLDriver	gld_signalFence	0x1a670	216	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1b170	-	pre-head
 GLDriver	glFinish_impl	0x1a750	636	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x237d0	-	-
 GLDriver	gld_swapBuffersImpl	0x1a9d0	588	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x22860	-	-
@@ -3578,7 +3578,7 @@ GLDriver	gld_expandPixelFormatVariants	0x1ae20	768	loops+calls	NO-EVIDENCE				NO
 GLDriver	gld_fillMaxPixelFormat	0x1b150	88	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs/smt/GLDriver.tsv		SMT strict EQUIVALENT (+ unicorn oracle 300 trials)	NONE	DIFF-LEN	0x1b780	EQUIVALENT	pre-head
 GLDriver	_gldFreeVertexBuffer	0x1b1b0	20	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x1b7e0	-	pre-head
 GLDriver	_gldCompleteVertexBuffer	0x1b1d0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x1b800	-	pre-head
-GLDriver	_gldAllocVertexBuffer	0x1b1e0	676	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1b810	-	pre-head
+GLDriver	_gldAllocVertexBuffer	0x1b1e0	676	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x1b810	-	pre-head
 GLDriver	gld_updateYInvertedFlag	0x1b4b0	44	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x1bb40	INCONCLUSIVE	pre-head
 GLDriver	noop_1b4f0	0x1b4f0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x1bb80	-	pre-head
 GLDriver	returnOne_1b500	0x1b500	8	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x1bb90	-	pre-head
@@ -3593,7 +3593,7 @@ GLDriver	gld_validateVertexArrayStreams	0x1d880	704	loops+calls	NO-EVIDENCE				N
 GLDriver	gldComputeVertexChunking	0x1db50	180	leaf	NO-EVIDENCE				NONE	DIFF	0x1e460	-	pre-head
 GLDriver	gld_prepareVertexArrayBacking	0x1dc10	976	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1e520	-	-
 GLDriver	gld_startPacket	0x1dff0	140	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1e930	-	-
-GLDriver	_gldPageoffBuffer	0x1e080	480	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1e9c0	-	-
+GLDriver	_gldPageoffBuffer	0x1e080	480	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x1e9c0	-	-
 GLDriver	returnZero_1e270	0x1e270	8	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x1ebb0	-	pre-head
 GLDriver	gld_prepareBufferBacking	0x1e280	1184	loops+calls	NO-EVIDENCE				NONE	DIFF	0x1ebc0	-	pre-head
 GLDriver	gld_prepareVertexArrayBuffers	0x1e730	332	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1f060	-	-
@@ -3605,7 +3605,7 @@ GLDriver	gld_drawVertexArray	0x1ecd0	696	loops+calls	NO-EVIDENCE				NONE	DIFF-LE
 GLDriver	gld_buildVertexStreamLayout	0x1fd00	1208	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1f1c0	-	-
 GLDriver	gld_updateScissorRect	0x20210	280	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1f6b0	-	pre-head
 GLDriver	gld_clearBuffers	0x20330	216	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x1f850	-	-
-GLDriver	gldDisplayNotificationCallback	0x20420	1716	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x1f950	-	pre-head
+GLDriver	gldDisplayNotificationCallback	0x20420	1716	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x1f950	-	pre-head
 GLDriver	gld_resetNotificationSettings	0x20b00	40	leaf	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:646;g324-fix-lAddToTree:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:646			NONE	DIFF-LEN	0x200e0	EQUIVALENT-EXCEPT-R3R4	-
 GLDriver	gld_emitCopyRectPacket	0x20b30	620	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x20100	-	pre-head
 GLDriver	gld_emitCopyBlitPacket	0x21c70	1540	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x20960	-	-
@@ -3637,26 +3637,26 @@ GLDriver	gld_initListHead	0x24fb0	16	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs
 GLDriver	noop_24fc0	0x24fc0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x25030	-	pre-head
 GLDriver	noop_24fd0	0x24fd0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x25040	-	pre-head
 GLDriver	gld_gatherProgramConstants	0x24fe0	2908	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x2a5f0	-	-
-GLDriver	gld_releaseProgramObject	0x25bf0	408	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25050	-	pre-head
-GLDriver	gld_deleteContextProgramObjects	0x25da0	264	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25240	-	-
-GLDriver	gld_bindFragmentProgramRecord	0x25ec0	1372	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25370	-	-
-GLDriver	gld_bindProgramRecord	0x26440	500	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25910	-	-
-GLDriver	gld_bindProgramObject	0x26650	792	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25b10	-	pre-head
-GLDriver	gld_getProgramParameter	0x269a0	516	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x25e10	-	pre-head
+GLDriver	gld_releaseProgramObject	0x25bf0	408	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x25050	-	pre-head
+GLDriver	gld_deleteContextProgramObjects	0x25da0	264	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x25240	-	-
+GLDriver	gld_bindFragmentProgramRecord	0x25ec0	1372	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-NOCOV	DIFF-LEN	0x25370	-	-
+GLDriver	gld_bindProgramRecord	0x26440	500	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x25910	-	-
+GLDriver	gld_bindProgramObject	0x26650	792	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x25b10	-	pre-head
+GLDriver	gld_getProgramParameter	0x269a0	516	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x25e10	-	pre-head
 GLDriver	gld_drawArraysDirect	0x26bf0	876	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x26310	-	pre-head
 GLDriver	gld_reserveVertexBufferSpace	0x26f80	460	calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:631;g324-fix-lAddToTree:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:631			NONE	DIFF-LEN	0x293a0	-	-
 GLDriver	gld_drawArraysStream	0x27150	564	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x266d0	-	pre-head
 GLDriver	gld_reserveDrawSpace	0x273a0	1484	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219			NONE	DIFF-LEN	0x28d70	-	-
 GLDriver	gld_buildVertexStreamCache	0x27990	2360	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x26920	-	pre-head
-GLDriver	gld_readPixelsViaBlit	0x28350	3820	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2b370	-	pre-head
+GLDriver	gld_readPixelsViaBlit	0x28350	3820	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2b370	-	pre-head
 GLDriver	glReadPixels_entry	0x29290	4	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x2d030	INCONCLUSIVE	pre-head
-GLDriver	glReadPixels_impl	0x29294	2376	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2c590	-	pre-head
+GLDriver	glReadPixels_impl	0x29294	2376	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2c590	-	pre-head
 GLDriver	gld_drawPixelsAsPoints	0x29c00	1624	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:109			NONE	DIFF-LEN	0x2f4b0	-	-
 GLDriver	gld_enterPointDrawState	0x2a260	356	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x2a490	-	pre-head
-GLDriver	gld_drawPixelsFromClientSurface	0x2a3d0	3968	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2da30	-	pre-head
+GLDriver	gld_drawPixelsFromClientSurface	0x2a3d0	3968	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2da30	-	pre-head
 GLDriver	noop_2b3b0	0x2b3b0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x27440	-	pre-head
 GLDriver	gld_sumQueryCounters	0x2b3c0	464	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x27450	-	pre-head
-GLDriver	_gldGetQueryInfo	0x2b5a0	404	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x27680	-	-
+GLDriver	_gldGetQueryInfo	0x2b5a0	404	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x27680	-	-
 GLDriver	gld_beginQuerySlot	0x2b740	172	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x27840	-	-
 GLDriver	gld_emitQueryBeginPacket	0x2b7f0	968	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x27910	-	-
 GLDriver	gld_emitStampFencePacket	0x2bbc4	564	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219			NONE	DIFF-LEN	0x27c90	-	-
@@ -3671,9 +3671,9 @@ GLDriver	gld_revalidateStreamProgram	0x2c020	148	calls	NO-EVIDENCE				NONE	DIFF-
 GLDriver	gld_emitVapStreamControl	0x2c0c0	180	loops	NO-EVIDENCE				NONE	DIFF	0x261a0	-	pre-head
 GLDriver	gld_emitStreamAddressRegisters	0x2c180	164	loops	NO-EVIDENCE				NONE	DIFF	0x26260	-	pre-head
 GLDriver	gld_validateStreamState	0x2c230	1144	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x297c0	-	-
-GLDriver	gld_buildHardwareStateBuffer	0x2c6c0	184	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x29c40	-	-
-GLDriver	gld_initContextHardwareState	0x2c790	932	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x29d20	-	-
-GLDriver	gldContextFreeResources	0x2cb40	200	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x2a110	-	-
+GLDriver	gld_buildHardwareStateBuffer	0x2c6c0	184	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x29c40	-	-
+GLDriver	gld_initContextHardwareState	0x2c790	932	loops+calls	UNCOVERED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		run solo_gldptr_imp_nameid: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here | runs: solo_gldptr_imp_nameid=AGREE	AGREE-NOCOV	DIFF-LEN	0x29d20	-	-
+GLDriver	gldContextFreeResources	0x2cb40	200	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x2a110	-	-
 GLDriver	gld_submitRingIfNeeded	0x2cc10	28	leaf	NO-EVIDENCE				NONE	IDENT-DATAREF	0x2a1f0	-	pre-head
 GLDriver	gld_prepareDrawCount	0x2cc30	276	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x28050	-	-
 GLDriver	gld_emitUnitObjectPacket	0x2cd50	236	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x27350	-	pre-head
@@ -3688,7 +3688,7 @@ GLDriver	gld_updateTextureSamplerState	0x2ee30	1476	calls	NO-EVIDENCE				NONE	DI
 GLDriver	window_mode_to_ati_format	0x2f410	148	calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/evidence_gldptr_head_dec14/RESULTS.md:12			NONE	DIFF-LEN	0x30110	-	pre-head
 GLDriver	gldTextureFormatCodeMatchesType	0x2f4d0	708	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x301d0	-	pre-head
 GLDriver	gldTextureFormatCodeFromFormatType	0x2f7c0	716	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x30480	-	pre-head
-GLDriver	gld_selectTextureHardwareFormat	0x2fac0	2252	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x30750	-	pre-head
+GLDriver	gld_selectTextureHardwareFormat	0x2fac0	2252	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x30750	-	pre-head
 GLDriver	gldCompressedImageBytes	0x303d0	68	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs/smt/GLDriver.tsv		SMT strict EQUIVALENT (+ unicorn oracle 300 trials)	NONE	DIFF-LEN	0x310e0	EQUIVALENT	pre-head
 GLDriver	gld_buildTextureStatePacket	0x30420	392	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x39660	-	-
 GLDriver	gld_compressAlphaBlock	0x305b0	492	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x31120	-	pre-head
@@ -3700,19 +3700,19 @@ GLDriver	gld_bindUnitObject	0x309c0	136	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x315
 GLDriver	gld_deleteTextureForStream	0x30a50	8	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x315d0	-	-
 GLDriver	gld_emitRenderTargetPacket	0x30a60	240	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x315e0	-	pre-head
 GLDriver	gldTextureHasNonPowerOfTwoSize	0x30b50	236	loops	NO-EVIDENCE				NONE	DIFF	0x31680	-	pre-head
-GLDriver	gld_createInternalTexture	0x30c50	684	calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:30;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:24		run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x318f0	-	pre-head
+GLDriver	gld_createInternalTexture	0x30c50	684	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:30;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:24		runs: solo_gldptr_imp_nameid=DIFF	DIFF	DIFF-LEN	0x318f0	-	pre-head
 GLDriver	gld_texelBytes	0x30f00	88	calls	UNCOVERED	fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:30;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:32;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:23			NONE	DIFF-LEN	0x31bb0	-	pre-head
 GLDriver	gld_getTextureFormatInfo	0x30f60	492	calls	UNCOVERED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:56;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:23;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:29;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_fnfuzz.md:56			NONE	DIFF-LEN	0x31bf0	-	pre-head
 GLDriver	gldTextureFormatLookup	0x31170	164	calls	UNCOVERED	fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:23;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:24;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:25			NONE	DIFF-LEN	0x31e00	-	-
 GLDriver	gldTextureFormatEntryForLevel	0x31220	280	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x31ec0	-	pre-head
 GLDriver	gld_readbackTextureLevel	0x31340	1352	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x32000	-	pre-head
-GLDriver	_gldGetTextureLevel	0x31890	176	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x325d0	-	pre-head
-GLDriver	gld_uploadTextureLevel	0x31940	1972	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x39830	-	-
+GLDriver	_gldGetTextureLevel	0x31890	176	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x325d0	-	pre-head
+GLDriver	gld_uploadTextureLevel	0x31940	1972	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x39830	-	-
 GLDriver	gldTextureMakeResident	0x32100	8252	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Tests/evidence/ogl2_probe_stock_dec07.md:100;g324-fix-lAddToTree:Tests/evidence/ogl2_probe_stock_dec07.md:100			NONE	DIFF-LEN	0x3a210	-	pre-head
 GLDriver	gld_makeTextureResidentOrDelete	0x341a0	92	calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_glprogb7_plain_gldptr_dec15/RESULTS.md:30;fix-336-338-final-evidence:Userspace/libGLProgrammability/ppc/evidence_uncovered_solo_dec15/RESULTS.md:28			NONE	DIFF-LEN	0x3cfd0	-	pre-head
 GLDriver	glGenerateMipmap_impl	0x34200	4472	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x3d030	-	pre-head
 GLDriver	glCopyTexSubImage_impl	0x353a0	5656	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x3e430	-	pre-head
-GLDriver	glTexSubImage_impl	0x369f0	9972	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x3ff20	-	pre-head
+GLDriver	glTexSubImage_impl	0x369f0	9972	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x3ff20	-	pre-head
 GLDriver	gld_testRendererAvailable	0x39100	188	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x32680	-	-
 GLDriver	gldRendererFamilyString	0x391d0	28	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x32740	-	pre-head
 GLDriver	_gldGetVersion	0x391f0	84	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x32750	-	pre-head
@@ -3731,7 +3731,7 @@ GLDriver	gld_updateProgramConstantsForDirtyBits	0x3b160	284	calls	NO-EVIDENCE			
 GLDriver	extvsDeclareProgramVariables	0x3b280	772	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x34770	-	-
 GLDriver	gld_bindVertexShaderSlot	0x3b5b0	100	calls	NO-EVIDENCE				NONE	DIFF	0x34a60	-	pre-head
 GLDriver	extvsBuildProgramSymbolEntries	0x3b620	592	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x34ad0	-	pre-head
-GLDriver	gld_uploadProgramStateConstants	0x3b870	2500	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x34d40	-	-
+GLDriver	gld_uploadProgramStateConstants	0x3b870	2500	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x34d40	-	-
 GLDriver	gldDeleteVertexShaderObject	0x3c310	236	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x359b0	-	pre-head
 GLDriver	extvsTranslateShaderObject	0x3c400	4136	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x35ac0	-	-
 GLDriver	gld_emitProgramConstantUpdates	0x3d590	2944	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x36f70	-	-
@@ -3749,33 +3749,33 @@ GLDriver	fpilClassifyDestination	0x3ed50	60	leaf	PROVEN-STATIC	Userspace/proof_i
 GLDriver	fpilBuildDestinationToken	0x3ed90	160	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x43740	EQUIVALENT-DATAREF	pre-head
 GLDriver	fpilSetComponentSelect	0x3ee30	88	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x437e0	INCONCLUSIVE	pre-head
 GLDriver	fpilEmitScalarConstant	0x3eea0	168	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x43860	-	pre-head
-GLDriver	fpilReserveTokens	0x3ef50	240	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x43910	-	-
+GLDriver	fpilReserveTokens	0x3ef50	240	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0x43910	-	-
 GLDriver	fpilMapConstantRegister	0x3f050	336	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x43a10	-	pre-head
 GLDriver	fpilTranslateSource	0x3f1c0	700	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x43b50	-	pre-head
 GLDriver	fpilTranslateSourceWithSwizzle	0x3f4e0	232	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x43ea0	-	pre-head
 GLDriver	freeIfNonNull	0x3f5d0	12	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x43fb0	-	pre-head
-GLDriver	fpilDestroyTranslator	0x3f5e0	112	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x43fc0	-	pre-head
+GLDriver	fpilDestroyTranslator	0x3f5e0	112	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x43fc0	-	pre-head
 GLDriver	fpilCreateTranslator	0x3f660	220	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x44040	-	-
 GLDriver	fpilTranslateDestination	0x3f750	232	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x440f0	-	pre-head
-GLDriver	fpilEmitEmptyProgram	0x3f850	396	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x441e0	-	-
+GLDriver	fpilEmitEmptyProgram	0x3f850	396	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x441e0	-	-
 GLDriver	fpilEmitMoveFromTemp	0x3f9f0	472	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x44320	-	-
-GLDriver	fpilEmitInstruction	0x3fbf0	392	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x444e0	-	-
+GLDriver	fpilEmitInstruction	0x3fbf0	392	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0x444e0	-	-
 GLDriver	fragmentTranslateSimpleOp	0x3fd80	440	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x44650	-	pre-head
 GLDriver	fragmentTranslateRep	0x3ff40	592	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x447e0	-	-
-GLDriver	fragmentTranslateDdy	0x401b0	420	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x44a50	-	-
+GLDriver	fragmentTranslateDdy	0x401b0	420	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x44a50	-	-
 GLDriver	fragmentTranslateScalarMath	0x40370	4	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0x44bf0	INCONCLUSIVE	-
 GLDriver	fragmentTranslateScalarMathBody	0x40374	1800	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x45320	-	pre-head
 GLDriver	fragmentTranslateScalarMath2Src	0x40ac4	2096	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x45a50	-	pre-head
-GLDriver	fragmentTranslateTrig	0x41310	488	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x46360	-	pre-head
+GLDriver	fragmentTranslateTrig	0x41310	488	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x46360	-	pre-head
 GLDriver	fragmentTranslateAngleConvert	0x41510	548	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x46530	-	-
-GLDriver	fragmentTranslateMod	0x41750	1160	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x46700	-	-
+GLDriver	fragmentTranslateMod	0x41750	1160	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x46700	-	-
 GLDriver	fragmentTranslateAtn	0x41c00	4544	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x46b70	-	-
 GLDriver	fragmentTranslateRfr	0x42e00	4024	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x47a10	-	-
-GLDriver	fragmentTranslateFfw	0x43df0	352	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x48780	-	-
-GLDriver	fragmentTranslateDst	0x43f60	996	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x488e0	-	-
-GLDriver	fragmentTranslateIf	0x44360	388	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x48ca0	-	-
-GLDriver	fragmentTranslateRfl	0x44500	1432	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x48e00	-	-
-GLDriver	fragmentTranslateWhile	0x44ac0	440	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x49360	-	pre-head
+GLDriver	fragmentTranslateFfw	0x43df0	352	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x48780	-	-
+GLDriver	fragmentTranslateDst	0x43f60	996	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0x488e0	-	-
+GLDriver	fragmentTranslateIf	0x44360	388	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0x48ca0	-	-
+GLDriver	fragmentTranslateRfl	0x44500	1432	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x48e00	-	-
+GLDriver	fragmentTranslateWhile	0x44ac0	440	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x49360	-	pre-head
 GLDriver	fragmentTranslateDsl	0x44c90	2856	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x494f0	-	-
 GLDriver	fragmentTranslateSel	0x457f0	2412	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x49de0	-	-
 GLDriver	fragmentTranslateAll	0x46180	1528	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4a650	-	-
@@ -3796,16 +3796,16 @@ GLDriver	gldSetProgramStreamMode	0x4b190	700	calls	NO-EVIDENCE				NONE	DIFF-LEN	
 GLDriver	gldClearBoundSlot	0x4b480	148	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4d850	-	pre-head
 GLDriver	gldRemoveProgramFromList	0x4b520	160	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x4d910	-	-
 GLDriver	gldReleaseProgramEntry	0x4b5d0	296	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4d9e0	-	-
-GLDriver	gldFlushProgramCache	0x4b710	188	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x4db40	-	-
-GLDriver	gldMarkAllProgramsDirty	0x4b7d0	392	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x4dc00	-	-
+GLDriver	gldFlushProgramCache	0x4b710	188	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x4db40	-	-
+GLDriver	gldMarkAllProgramsDirty	0x4b7d0	392	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x4dc00	-	-
 GLDriver	gldGrowProgramHashTable	0x4b980	616	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x4ddb0	-	-
-GLDriver	gldLookupProgramVariant	0x4bbf0	1244	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x4e040	-	-
+GLDriver	gldLookupProgramVariant	0x4bbf0	1244	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x4e040	-	-
 GLDriver	gldCopyProgramStreamState	0x4c100	336	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x4e540	-	pre-head
 GLDriver	gldEmitProgramStatePacket	0x4c260	732	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x50290	-	pre-head
 GLDriver	noop_4c540	0x4c540	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x50560	-	pre-head
 GLDriver	gldSetCurrentProgramObject	0x4c560	440	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x50650	-	-
 GLDriver	gldValidateVertexStreams	0x4c720	1632	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x50820	-	-
-GLDriver	freeAndNullField	0x4cde0	72	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0x51030	-	pre-head
+GLDriver	freeAndNullField	0x4cde0	72	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0x51030	-	pre-head
 GLDriver	gldValidateHyperZ	0x4ce30	680	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x51080	-	pre-head
 GLDriver	gldValidateAlphaBlendEarlyZ	0x4d100	1264	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x51320	-	-
 GLDriver	gldMarkProgramsDirtyByFlag	0x4d620	328	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x51860	-	-
@@ -4108,25 +4108,25 @@ GLDriver	gldEmitVertexRoutingPackets	0x837b0	188	calls	NO-EVIDENCE				NONE	DIFF-
 GLDriver	ffvpValidateProgram	0x83870	1012	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219;g324-fix-lAddToTree:Userspace/ATIRadeonX1000GLDriver/ppc/EVIDENCE_trace_diff.md:219			NONE	DIFF-LEN	0x88ef0	-	-
 GLDriver	ffvpValidateProgramForced	0x83c80	12	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0x89360	-	-
 GLDriver	gldEmitInternalDrawSetupPackets	0x83c90	372	calls	NO-EVIDENCE				NONE	DIFF-LEN	0x89370	-	pre-head
-GLDriver	arbEmitRecord3Src_op44	0x83e10	692	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x89500	-	-
-GLDriver	arbEmitRecord2Src_op01	0x840d0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x89b20	-	pre-head
-GLDriver	arbEmitRecord1Src_op02	0x84300	472	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x89fc0	-	-
-GLDriver	arbEmitRecord2Src_op02	0x844e0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8a2f0	-	pre-head
-GLDriver	arbEmitRecord2Src_op03	0x84710	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8a790	-	pre-head
-GLDriver	arbEmitRecord3Src_op04	0x84940	692	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8ac30	-	-
-GLDriver	arbEmitRecord3Src_op0b	0x84c00	692	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8b250	-	pre-head
-GLDriver	arbEmitRecord3Src_op0c	0x84ec0	692	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8b870	-	-
-GLDriver	arbEmitRecord2Src_op08	0x85180	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8be90	-	pre-head
-GLDriver	arbEmitRecord2Src_op07	0x853b0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8c330	-	pre-head
-GLDriver	arbEmitRecord2Src_op0a	0x855e0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8c7d0	-	pre-head
-GLDriver	arbEmitRecord2Src_op09	0x85810	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8cc70	-	-
-GLDriver	arbEmitRecord1Src_op0e	0x85a40	424	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8d110	-	pre-head
-GLDriver	arbEmitRecord1Src_op47	0x85bf0	424	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8d430	-	pre-head
-GLDriver	arbEmitRecord1Src_op49	0x85da0	424	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8d750	-	pre-head
-GLDriver	arbEmitRecord1Src_op4b	0x85f50	424	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8da70	-	pre-head
-GLDriver	arbEmitRecord1Src_op43	0x86100	424	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8dd90	-	pre-head
-GLDriver	arbEmitRecord2Src_op45	0x862b0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8e0b0	-	-
-GLDriver	arbEmitRecord2Src_op4f	0x864e0	548	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0x8e550	-	pre-head
+GLDriver	arbEmitRecord3Src_op44	0x83e10	692	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x89500	-	-
+GLDriver	arbEmitRecord2Src_op01	0x840d0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x89b20	-	pre-head
+GLDriver	arbEmitRecord1Src_op02	0x84300	472	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x89fc0	-	-
+GLDriver	arbEmitRecord2Src_op02	0x844e0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8a2f0	-	pre-head
+GLDriver	arbEmitRecord2Src_op03	0x84710	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8a790	-	pre-head
+GLDriver	arbEmitRecord3Src_op04	0x84940	692	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8ac30	-	-
+GLDriver	arbEmitRecord3Src_op0b	0x84c00	692	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8b250	-	pre-head
+GLDriver	arbEmitRecord3Src_op0c	0x84ec0	692	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8b870	-	-
+GLDriver	arbEmitRecord2Src_op08	0x85180	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8be90	-	pre-head
+GLDriver	arbEmitRecord2Src_op07	0x853b0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8c330	-	pre-head
+GLDriver	arbEmitRecord2Src_op0a	0x855e0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8c7d0	-	pre-head
+GLDriver	arbEmitRecord2Src_op09	0x85810	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8cc70	-	-
+GLDriver	arbEmitRecord1Src_op0e	0x85a40	424	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8d110	-	pre-head
+GLDriver	arbEmitRecord1Src_op47	0x85bf0	424	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8d430	-	pre-head
+GLDriver	arbEmitRecord1Src_op49	0x85da0	424	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8d750	-	pre-head
+GLDriver	arbEmitRecord1Src_op4b	0x85f50	424	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8da70	-	pre-head
+GLDriver	arbEmitRecord1Src_op43	0x86100	424	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8dd90	-	pre-head
+GLDriver	arbEmitRecord2Src_op45	0x862b0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8e0b0	-	-
+GLDriver	arbEmitRecord2Src_op4f	0x864e0	548	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0x8e550	-	pre-head
 GLDriver	gldEmitPacket_reg880	0x86710	152	calls	NO-EVIDENCE				NONE	IDENT-DATAREF	0x8e9f0	-	pre-head
 GLDriver	gldSyncClipPlaneEnables	0x867b0	140	loops	NO-EVIDENCE				NONE	DIFF-LEN	0x8ea90	-	-
 GLDriver	gldUploadClipPlanes	0x86840	228	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0x8eb30	-	-
@@ -4379,7 +4379,7 @@ GLDriver	atifsEmitClearTemp0	0xb2e60	636	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xb9
 GLDriver	atifsEmitInputDeclarations	0xb30e0	1352	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xb92c0	-	-
 GLDriver	atifsCompileCurrentShader	0xb3630	3316	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xb9820	-	-
 GLDriver	noop_b43f0	0xb43f0	4	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0xba460	-	pre-head
-GLDriver	gld_compileILProgram	0xb4400	2136	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xba470	-	-
+GLDriver	gld_compileILProgram	0xb4400	2136	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0xba470	-	-
 GLDriver	gld_decodeProgramInterface	0xb4cd0	608	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbad30	-	-
 GLDriver	gld_storeConstantVec4	0xb4f50	180	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbaf80	-	-
 GLDriver	gld_emitSlotParamIfDirty	0xb5010	132	calls	NO-EVIDENCE				NONE	DIFF	0xbb030	-	pre-head
@@ -4395,7 +4395,7 @@ GLDriver	gld_emitProgramStateAndConstants	0xb5b60	64	calls	PROVEN-STATIC	Userspa
 GLDriver	gld_emitProgramStateOnly	0xb5ba0	36	calls	NO-EVIDENCE				NONE	DIFF	0xbbad0	-	-
 GLDriver	gld_emitProgramConstantsOnly	0xb5bd0	36	calls	NO-EVIDENCE				NONE	DIFF	0xbbb00	-	pre-head
 GLDriver	gld_bindProgramStateAndEmit	0xb5c00	828	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbbb30	-	pre-head
-GLDriver	gld_freeProgramImage	0xb5f40	100	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0xbbe80	-	-
+GLDriver	gld_freeProgramImage	0xb5f40	100	calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF	0xbbe80	-	-
 GLDriver	gld_destroyUnitCmdLists	0xb5fb0	100	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbbef0	-	pre-head
 GLDriver	gld_buildUnitSetupCmdList	0xb6020	1360	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbbf60	-	pre-head
 GLDriver	ffpsBuildProgram	0xb6580	2448	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xbc4e0	-	-
@@ -4474,8 +4474,8 @@ GLDriver	ilMarkInstructionRegistersUsed	0xc8910	400	calls	NO-EVIDENCE				NONE	DI
 GLDriver	ilCopyInstructionRemapped	0xc8aa0	780	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xd3c40	-	pre-head
 GLDriver	ilPushDclRecord	0xc8de0	76	calls	NO-EVIDENCE				NONE	DIFF	0xd3f80	-	pre-head
 GLDriver	ilStoreFloat4Constant	0xc8e30	28	leaf	NO-EVIDENCE				NONE	DIFF	0xd3fd0	-	-
-GLDriver	ilAssembleProgram	0xc8e50	7396	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xd6940	-	-
-GLDriver	ilRewriteForTextureState	0xcae90	7760	loops+calls	NOT-ESTABLISHED	fix-336-338-final-evidence:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:1014;g324-fix-lAddToTree:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:1014		run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xd4400	-	-
+GLDriver	ilAssembleProgram	0xc8e50	7396	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=AGREE-CTL | agreement only: no block coverage, no per-function control proof, uninformative trials not separated	AGREE-CTL-NOCOV	DIFF-LEN	0xd6940	-	-
+GLDriver	ilRewriteForTextureState	0xcae90	7760	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv;fix-336-338-final-evidence:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:1014;g324-fix-lAddToTree:Userspace/GLEngine/ppc/EVIDENCE_fnfuzz.md:1014		runs: solo_gldptr_imp_nameid=DIFF	DIFF	DIFF-LEN	0xd4400	-	-
 GLDriver	scCreate	0xcd05c	176	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xd4280	-	pre-head
 GLDriver	scDestroy	0xcd154	92	calls	NO-EVIDENCE				NONE	DIFF	0xd4380	-	pre-head
 GLDriver	scSetCallbackTablesChecked	0xcd1b0	20	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs/smt/GLDriver.tsv		SMT strict EQUIVALENT (+ unicorn oracle 300 trials)	NONE	DIFF-LEN	0xd43e0	EQUIVALENT	pre-head
@@ -4640,7 +4640,7 @@ GLDriver	Compiler__timerOutputFileName	0xe1464	28	calls	NO-EVIDENCE				NONE	DIFF
 GLDriver	Compiler__releaseOutputBuffer	0xe1484	80	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf4630	-	pre-head
 GLDriver	Compiler__setTableEntry534	0xe14d4	16	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0xf4690	-	pre-head
 GLDriver	Compiler__setQueriedTableEntry4d4	0xe14e4	80	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf46a0	-	pre-head
-GLDriver	Compiler__fail	0xe1534	48	calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF	0xf4700	-	-
+GLDriver	Compiler__fail	0xe1534	48	calls	UNCOVERED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		run solo_gldptr_imp_nameid: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here | runs: solo_gldptr_imp_nameid=AGREE	AGREE-NOCOV	DIFF	0xf4700	-	-
 GLDriver	Compiler__allocateOrFail	0xe1564	84	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf4730	-	pre-head
 GLDriver	Compiler__propagateFlag5a1Bit1	0xe15b8	36	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0xf4790	-	-
 GLDriver	Compiler__selectEntry534ByProgramFlags	0xe15dc	64	leaf	PROVEN-SEMANTIC	Userspace/proof_inputs/smt/GLDriver.tsv		SMT strict EQUIVALENT (+ unicorn oracle 300 trials)	NONE	DIFF-LEN	0xf47c0	EQUIVALENT	pre-head
@@ -4657,8 +4657,8 @@ GLDriver	Compiler__setHardwareFamily	0xe1b70	172	calls	NO-EVIDENCE				NONE	DIFF-
 GLDriver	Program__forwardMulOperandToUsers	0xe1c50	916	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf4f60	-	pre-head
 GLDriver	Compiler__releaseChipAndPools	0xe1fe4	160	loops+calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf5350	-	pre-head
 GLDriver	Compiler__compileStages	0xe2094	292	calls	NO-EVIDENCE				NONE	DIFF-LEN	0xf64a0	-	pre-head
-GLDriver	Compiler__compileWithRetry	0xe2524	324	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xf6af0	-	pre-head
-GLDriver	Compiler__compile	0xe2668	280	loops+calls	NO-EVIDENCE			run solo_gldptr_imp: provisional-nameid - not credited until the rerun	NONE	DIFF-LEN	0xf6960	-	pre-head
+GLDriver	Compiler__compileWithRetry	0xe2524	324	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0xf6af0	-	pre-head
+GLDriver	Compiler__compile	0xe2668	280	loops+calls	NOT-ESTABLISHED	origin/fnfuzz-solo-nameid:Userspace/evidence_324/final_stage/gldptr_imp_nameid_verdicts.tsv		runs: solo_gldptr_imp_nameid=DIFF | DIFF in a head-image run with no classification found in the ingested evidence	DIFF	DIFF-LEN	0xf6960	-	pre-head
 GLDriver	MachineCodeWriter__accumulateStats	0xe2780	140	leaf	NO-EVIDENCE				NONE	DIFF	0xf5540	INCONCLUSIVE	-
 GLDriver	MachineCodeWriter__encodeBlockViaSink	0xe280c	44	leaf	NO-EVIDENCE				NONE	DIFF-LEN	0xf55d0	INCONCLUSIVE	-
 GLDriver	EncoderState__emitBlock	0xe2838	20	leaf	PROVEN-STATIC	Userspace/proof_inputs/static/GLDriver.tsv		static IDENT: same words/regs/imms/control flow/callees (proof_static.py; positive+mutation control: Userspace/proof_inputs/static/CONTROLS.md)	NONE	IDENT	0xf5600	-	-
