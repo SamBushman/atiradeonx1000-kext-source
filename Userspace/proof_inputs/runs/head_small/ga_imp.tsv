@@ -1,0 +1,23 @@
+#anchor	_ATIRadeonX1000GAFactory	22d0	2a28
+0	__SetSurface	1690	121c	184	pnp	v
+1	__LockSurface	1760	1434	160	nnpp	v
+2	__UnlockSurface	1820	1590	144	pipp	v
+3	__SwapSurface	18c0	16b4	128	nipp	v
+4	__QueryInterface	1a20	1910	340	piiiip	v
+5	__GetBeamPosition	2200	288c	104	pip	v
+6	_ATIRadeonX1000GAFactory	22d0	2a28	324	ii	v
+7	__Release	2420	2be0	100	p	v
+8	__Reset	2490	2c84	360	p	i
+9	__Start	2610	2fcc	140	piiiiiii	v
+10	__AllocateSurface	2750	3268	396	pnpi	i
+11	__Flush	3d30	6004	288	pn	v
+12	__WaitComplete	3ea0	6350	140	pi	v
+13	__FreeSurface	3f30	648c	224	pnp	v
+14	_createTextureBuffer	4020	6644	260	pnnn	i
+15	_createOffscreenBuffer	4290	6a04	236	ppn	i
+16	__Stop	4500	6e04	248	p	v
+17	_radeonCopy	4600	6fc0	1700	piiin	v
+18	_radeonCopyRegionBody	55a4	99b0	776	iiiiiidddddddd	v
+19	_radeonFill	8260	11a90	1048	ninnpi	v
+20	_radeonHighlight	a5a0	17728	860	piiipn	v
+21	_radeonSolidScanlines	ba90	1a670	3560	niinpi	v

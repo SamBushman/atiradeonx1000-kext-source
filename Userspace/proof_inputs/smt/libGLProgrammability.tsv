@@ -1,24 +1,24 @@
 #corpus	function	verdict	seconds	detail
-libGLProgrammability	_PPParserScopeAddMacro	EQUIVALENT	0.08	
-libGLProgrammability	_PPParserAddScope	EQUIVALENT	0.10	
-libGLProgrammability	_PPStreamChunkListAddChunk	EQUIVALENT	0.12	
-libGLProgrammability	_PPParserRemoveScope	EQUIVALENT	0.08	
-libGLProgrammability	_PPParserScopeRemoveIdentifier	EQUIVALENT	0.08	
-libGLProgrammability	_PPParserScopeRemoveMacro	EQUIVALENT	0.08	
-libGLProgrammability	___lshrdi3	EQUIVALENT	0.65	
-libGLProgrammability	___ashldi3	EQUIVALENT	0.63	
-libGLProgrammability	_SetAtomValue	EQUIVALENT	0.01	
-libGLProgrammability	_GetReversedAtom	EQUIVALENT	0.02	
-libGLProgrammability	_GetStringOfAtom	EQUIVALENT	0.00	
-libGLProgrammability	_op_logor	EQUIVALENT	0.01	
-libGLProgrammability	_op_logand	EQUIVALENT	0.01	
+libGLProgrammability	_PPParserScopeAddMacro	EQUIVALENT	0.77	
+libGLProgrammability	_PPParserAddScope	EQUIVALENT	0.80	
+libGLProgrammability	_PPStreamChunkListAddChunk	EQUIVALENT	0.80	
+libGLProgrammability	_PPParserRemoveScope	EQUIVALENT	0.78	
+libGLProgrammability	_PPParserScopeRemoveIdentifier	EQUIVALENT	0.79	
+libGLProgrammability	_PPParserScopeRemoveMacro	EQUIVALENT	0.80	
+libGLProgrammability	___lshrdi3	EQUIVALENT	1.07	
+libGLProgrammability	___ashldi3	EQUIVALENT	1.13	
+libGLProgrammability	_SetAtomValue	EQUIVALENT	0.68	
+libGLProgrammability	_GetReversedAtom	EQUIVALENT	0.42	
+libGLProgrammability	_GetStringOfAtom	EQUIVALENT	0.55	
+libGLProgrammability	_op_logor	EQUIVALENT	0.33	
+libGLProgrammability	_op_logand	EQUIVALENT	0.32	
 libGLProgrammability	_op_ge	INCONCLUSIVE	0.00	unsupported: op19 xo 33
 libGLProgrammability	_op_le	INCONCLUSIVE	0.00	unsupported: op19 xo 33
 libGLProgrammability	_op_gt	INCONCLUSIVE	0.00	unsupported: op31 xo 19
 libGLProgrammability	_op_lt	INCONCLUSIVE	0.00	unsupported: op31 xo 19
 libGLProgrammability	_op_shl	EQUIVALENT-EXCEPT-R3R4	0.00	
-libGLProgrammability	_FreeMacro	EQUIVALENT	0.00	
-libGLProgrammability	_lReadByte	EQUIVALENT	0.27	
+libGLProgrammability	_FreeMacro	EQUIVALENT	0.54	
+libGLProgrammability	_lReadByte	EQUIVALENT	1.04	
 libGLProgrammability	ParseBinary__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 libGLProgrammability	ParseUnary__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 libGLProgrammability	ParseSelection__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
@@ -27,8 +27,8 @@ libGLProgrammability	ParseBranch__errorReportTail	INCONCLUSIVE	0.00	unsupported:
 libGLProgrammability	TParseContext__error__tail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 libGLProgrammability	__ZN14TPoolAllocatorC2Ebii	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 libGLProgrammability	__ZN14TPoolAllocatorC1Ebii	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
-libGLProgrammability	__ZN14TPoolAllocatorD2Ev	DIFFERENT	0.00	end=('tail', '__ZN14TPoolAllocatorD4Ev', 0)/('tail', '__ZN14TPoolAllocatorD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN14TPoolAllocatorD1Ev	DIFFERENT	0.00	end=('tail', '__ZN14TPoolAllocatorD4Ev', 0)/('tail', '__ZN14TPoolAllocatorD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN14TPoolAllocatorD2Ev	EQUIVALENT	0.30	
+libGLProgrammability	__ZN14TPoolAllocatorD1Ev	EQUIVALENT	0.30	
 libGLProgrammability	__ZN9TFunctionD2Ev	DIFFERENT	0.00	end=('tail', '__ZN9TFunctionD4Ev', 0)/('tail', '__ZN9TFunctionD4Ev', 0) [r4 = 4294967295]
 libGLProgrammability	__ZN9TFunctionD1Ev	DIFFERENT	0.00	end=('tail', '__ZN9TFunctionD4Ev', 0)/('tail', '__ZN9TFunctionD4Ev', 0) [r4 = 4294967293]
 libGLProgrammability	__ZN9TFunctionD0Ev	DIFFERENT	0.00	end=('tail', '__ZN9TFunctionD4Ev', 0)/('tail', '__ZN9TFunctionD4Ev', 0) [r4 = 4294967292]
@@ -40,9 +40,9 @@ libGLProgrammability	__ZN9TFunctionC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4les
 libGLProgrammability	__ZN9TFunctionC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN7BindingC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN7BindingC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN7BindingC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN7BindingC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN7BindingC4Ev	EQUIVALENT	0.03	
-libGLProgrammability	__ZN7BindingD2Ev	DIFFERENT	0.00	end=('tail', '__ZN7BindingD4Ev', 0)/('tail', '__ZN7BindingD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN7BindingD1Ev	DIFFERENT	0.00	end=('tail', '__ZN7BindingD4Ev', 0)/('tail', '__ZN7BindingD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN7BindingC4Ev	EQUIVALENT	0.52	
+libGLProgrammability	__ZN7BindingD2Ev	EQUIVALENT	0.31	
+libGLProgrammability	__ZN7BindingD1Ev	EQUIVALENT	0.30	
 libGLProgrammability	__ZN7BindingD4Ev	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN7BindingC2ERKS_	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN7BindingC1ERKS_	INCONCLUSIVE	0.00	unsupported: op31 xo 339
@@ -52,36 +52,36 @@ libGLProgrammability	__ZN12BindingTableD1Ev	DIFFERENT	0.00	end=('tail', '__ZN12B
 libGLProgrammability	__ZN14TGenericLinkerC2Ei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN14TGenericLinkerC1Ei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN20AddressTempAllocatorC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN20AddressTempAllocatorC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	EQUIVALENT	0.00	
-libGLProgrammability	__ZN20AddressTempAllocatorD2Ev	DIFFERENT	0.00	end=('tail', '__ZN20AddressTempAllocatorD4Ev', 0)/('tail', '__ZN20AddressTempAllocatorD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN20AddressTempAllocatorD1Ev	DIFFERENT	0.00	end=('tail', '__ZN20AddressTempAllocatorD4Ev', 0)/('tail', '__ZN20AddressTempAllocatorD4Ev', 0) [r4 = 4294967293]
-libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	EQUIVALENT	0.01	
+libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	EQUIVALENT	0.44	
+libGLProgrammability	__ZN20AddressTempAllocatorD2Ev	EQUIVALENT	0.30	
+libGLProgrammability	__ZN20AddressTempAllocatorD1Ev	EQUIVALENT	0.30	
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	EQUIVALENT	0.55	
 libGLProgrammability	__ZN18TemporaryAllocatorC2Ev	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-libGLProgrammability	__ZN18TemporaryAllocatorD2Ev	DIFFERENT	0.00	end=('tail', '__ZN18TemporaryAllocatorD4Ev', 0)/('tail', '__ZN18TemporaryAllocatorD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN18TemporaryAllocatorD1Ev	DIFFERENT	0.00	end=('tail', '__ZN18TemporaryAllocatorD4Ev', 0)/('tail', '__ZN18TemporaryAllocatorD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN18TemporaryAllocatorD2Ev	EQUIVALENT	0.28	
+libGLProgrammability	__ZN18TemporaryAllocatorD1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZN11ParseSymbolC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN11ParseSymbolC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN11ParseSymbolC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN11ParseSymbolC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN11ParseSymbolC4Ev	EQUIVALENT	0.07	
-libGLProgrammability	__ZN11ParseSymbolD2Ev	DIFFERENT	0.00	end=('tail', '__ZN11ParseSymbolD4Ev', 0)/('tail', '__ZN11ParseSymbolD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN11ParseSymbolD1Ev	DIFFERENT	0.00	end=('tail', '__ZN11ParseSymbolD4Ev', 0)/('tail', '__ZN11ParseSymbolD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN11ParseSymbolC4Ev	EQUIVALENT	0.58	
+libGLProgrammability	__ZN11ParseSymbolD2Ev	EQUIVALENT	0.28	
+libGLProgrammability	__ZN11ParseSymbolD1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZN11ParseSymbolC2ERKS_	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN11ParseSymbolC1ERKS_	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN12ParseOperandC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN12ParseOperandC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN12ParseOperandC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN12ParseOperandC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN12ParseOperandC4Ev	EQUIVALENT	0.02	
+libGLProgrammability	__ZN12ParseOperandC4Ev	EQUIVALENT	0.48	
 libGLProgrammability	__ZN12ParseOperandC2ERKS_	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN12ParseOperandD2Ev	DIFFERENT	0.00	end=('tail', '__ZN12ParseOperandD4Ev', 0)/('tail', '__ZN12ParseOperandD4Ev', 0) [r4 = 4294967295]
 libGLProgrammability	__ZN12ParseOperandD1Ev	DIFFERENT	0.00	end=('tail', '__ZN12ParseOperandD4Ev', 0)/('tail', '__ZN12ParseOperandD4Ev', 0) [r4 = 4294967293]
 libGLProgrammability	__ZN16ParseSymbolTableC2Ej	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN16ParseSymbolTableC1Ej	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-libGLProgrammability	__ZN16ParseSymbolTableD2Ev	DIFFERENT	0.00	end=('tail', '__ZN16ParseSymbolTableD4Ev', 0)/('tail', '__ZN16ParseSymbolTableD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN16ParseSymbolTableD1Ev	DIFFERENT	0.00	end=('tail', '__ZN16ParseSymbolTableD4Ev', 0)/('tail', '__ZN16ParseSymbolTableD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN16ParseSymbolTableD2Ev	EQUIVALENT	0.28	
+libGLProgrammability	__ZN16ParseSymbolTableD1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZN22ConstantAllocationListC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN22ConstantAllocationListC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN22ConstantAllocationListC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN22ConstantAllocationListC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN22ConstantAllocationListC4Ev	EQUIVALENT	0.00	
-libGLProgrammability	__ZN22ConstantAllocationListD2Ev	DIFFERENT	0.00	end=('tail', '__ZN22ConstantAllocationListD4Ev', 0)/('tail', '__ZN22ConstantAllocationListD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN22ConstantAllocationListD1Ev	DIFFERENT	0.00	end=('tail', '__ZN22ConstantAllocationListD4Ev', 0)/('tail', '__ZN22ConstantAllocationListD4Ev', 0) [r4 = 4294967293]
-libGLProgrammability	__ZN22ConstantAllocationListD4Ev	EQUIVALENT	0.01	
+libGLProgrammability	__ZN22ConstantAllocationListC4Ev	EQUIVALENT	0.44	
+libGLProgrammability	__ZN22ConstantAllocationListD2Ev	EQUIVALENT	0.28	
+libGLProgrammability	__ZN22ConstantAllocationListD1Ev	EQUIVALENT	0.29	
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	EQUIVALENT	0.55	
 libGLProgrammability	__ZN19ParseWhileLoopStackC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN19ParseWhileLoopStackC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN19ParseWhileLoopStackC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN19ParseWhileLoopStackC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN18ParseFunctionStackC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN18ParseFunctionStackC4Ev', 0) vs ('ret',)
@@ -89,47 +89,47 @@ libGLProgrammability	__ZN18ParseFunctionStackC1Ev	DIFFERENT	0.00	different endin
 libGLProgrammability	__ZN17TPPStreamCompilerC2E11EShLanguagei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN17TPPStreamCompilerC1E11EShLanguagei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN13FunctionTableC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN13FunctionTableC4Ev', 0) vs ('ret',)
-libGLProgrammability	__ZN13FunctionTableC4Ev	EQUIVALENT	0.00	
-libGLProgrammability	__ZN13FunctionTableD2Ev	DIFFERENT	0.00	end=('tail', '__ZN13FunctionTableD4Ev', 0)/('tail', '__ZN13FunctionTableD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZN13FunctionTableD1Ev	DIFFERENT	0.00	end=('tail', '__ZN13FunctionTableD4Ev', 0)/('tail', '__ZN13FunctionTableD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZN13FunctionTableC4Ev	EQUIVALENT	0.44	
+libGLProgrammability	__ZN13FunctionTableD2Ev	EQUIVALENT	0.28	
+libGLProgrammability	__ZN13FunctionTableD1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZN13FunctionTableD4Ev	DIFFERENT	0.00	different ending ('tail', 'FunctionTable__clear', 0) vs ('tail', '__ZN13FunctionTable5clearEv', 0)
-libGLProgrammability	_InterpreterShutdown	EQUIVALENT	0.00	
-libGLProgrammability	_InterpreterAttachEmulatorContext	EQUIVALENT	0.00	
-libGLProgrammability	_InterpreterTextureSamplerInitialise	EQUIVALENT	0.00	
-libGLProgrammability	_InterpreterRasterOpMachineInitialise	EQUIVALENT	0.00	
-libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	EQUIVALENT	0.00	
+libGLProgrammability	_InterpreterShutdown	EQUIVALENT	0.54	
+libGLProgrammability	_InterpreterAttachEmulatorContext	EQUIVALENT	0.54	
+libGLProgrammability	_InterpreterTextureSamplerInitialise	EQUIVALENT	0.43	
+libGLProgrammability	_InterpreterRasterOpMachineInitialise	EQUIVALENT	0.43	
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	EQUIVALENT	0.55	
 libGLProgrammability	_PPCRuntimeCompilerSetOptionFlags	EQUIVALENT-EXCEPT-R3R4	0.01	
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	EQUIVALENT	0.23	
-libGLProgrammability	_PPCRuntimeCompilerLoop	EQUIVALENT-DATAREF	0.03	
-libGLProgrammability	_PPCTextureSamplerInitialise	EQUIVALENT	0.00	
-libGLProgrammability	_PPCRasterOpMachineInitialise	EQUIVALENT	0.00	
-libGLProgrammability	_PPEmulatorEmulateSingleOp	EQUIVALENT	0.00	
-libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	EQUIVALENT	0.14	
-libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	EQUIVALENT	0.24	
-libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	EQUIVALENT	0.13	
-libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT	0.59	
-libGLProgrammability	_HashSetIteratorSetup	EQUIVALENT	0.00	
-libGLProgrammability	_GetValidArgs	EQUIVALENT	0.01	
-libGLProgrammability	_RegisterIsMergeable	EQUIVALENT	0.03	
-libGLProgrammability	_RegisterIsFixed	EQUIVALENT	0.03	
-libGLProgrammability	_RegisterFree	EQUIVALENT	0.01	
-libGLProgrammability	_GetBlockFrom	EQUIVALENT	0.05	
-libGLProgrammability	_GetBlock	EQUIVALENT	0.01	
-libGLProgrammability	_regEqualsFunction	EQUIVALENT	0.02	
-libGLProgrammability	_PPParserInherit	EQUIVALENT	0.01	
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	EQUIVALENT	0.80	
+libGLProgrammability	_PPCRuntimeCompilerLoop	EQUIVALENT-DATAREF	0.61	
+libGLProgrammability	_PPCTextureSamplerInitialise	EQUIVALENT	0.43	
+libGLProgrammability	_PPCRasterOpMachineInitialise	EQUIVALENT	0.44	
+libGLProgrammability	_PPEmulatorEmulateSingleOp	EQUIVALENT	0.55	
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	EQUIVALENT	0.92	
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	EQUIVALENT	1.01	
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	EQUIVALENT	0.94	
+libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT	1.07	
+libGLProgrammability	_HashSetIteratorSetup	EQUIVALENT	0.44	
+libGLProgrammability	_GetValidArgs	EQUIVALENT	0.44	
+libGLProgrammability	_RegisterIsMergeable	EQUIVALENT	0.45	
+libGLProgrammability	_RegisterIsFixed	EQUIVALENT	0.45	
+libGLProgrammability	_RegisterFree	EQUIVALENT	0.57	
+libGLProgrammability	_GetBlockFrom	EQUIVALENT	0.55	
+libGLProgrammability	_GetBlock	EQUIVALENT	0.52	
+libGLProgrammability	_regEqualsFunction	EQUIVALENT	0.54	
+libGLProgrammability	_PPParserInherit	EQUIVALENT	0.55	
 libGLProgrammability	__ZNSs7_M_leakEv	DIFFERENT	0.01	different ending ('tail', 'std__string___M_leak_hard', 0) vs ('tail', '__ZNSs12_M_leak_hardEv', 0)
-libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT	0.01	
+libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT	0.43	
 libGLProgrammability	__ZNSsC2ERKSs	DIFFERENT	0.00	different ending ('tail', '__ZNSsC4ERKSs', 0) vs ('tail', '_raw_entry_97c1376c', 0)
 libGLProgrammability	__ZNSsC1ERKSs	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC2ERKSsmm	DIFFERENT	0.00	different ending ('tail', '__ZNSsC4ERKSsmm', 0) vs ('tail', '_raw_entry_97c13810', 0)
 libGLProgrammability	__ZNSsC1ERKSsmm	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC2EPKcRKSaIcE	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC1EPKcRKSaIcE	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-libGLProgrammability	__ZNSsD2Ev	DIFFERENT	0.00	end=('tail', '__ZNSsD4Ev', 0)/('tail', '__ZNSsD4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZNSsD1Ev	DIFFERENT	0.00	end=('tail', '__ZNSsD4Ev', 0)/('tail', '__ZNSsD4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZNSsD2Ev	EQUIVALENT	0.29	
+libGLProgrammability	__ZNSsD1Ev	EQUIVALENT	0.29	
 libGLProgrammability	__ZNSsaSERKSs	DIFFERENT	0.00	different ending ('tail', '__ZNSs6assignERKSs', 0) vs ('tail', '_raw_entry_97c14b60', 0)
 libGLProgrammability	__ZNSs5clearEv	DIFFERENT	0.00	different ending ('tail', '__ZNSs9_M_mutateEmmm', 0) vs ('tail', '_raw_entry_97c13484', 0)
-libGLProgrammability	__ZNKSsixEm	EQUIVALENT	0.00	
+libGLProgrammability	__ZNKSsixEm	EQUIVALENT	0.42	
 libGLProgrammability	__ZNSs4_RepixEm	EQUIVALENT-EXCEPT-R3R4	0.00	
 libGLProgrammability	__ZNSsC1IPcEET_S1_RKSaIcE	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC1IPKcEET_S2_RKSaIcE	INCONCLUSIVE	0.00	unsupported: op31 xo 339
@@ -139,29 +139,29 @@ libGLProgrammability	__ZNSaIcEC2Ev	DIFFERENT	0.00	different ending ('tail', '__Z
 libGLProgrammability	__ZNSaIcEC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZNSaIcEC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZNSaIcEC2ERKS_	DIFFERENT	0.00	different ending ('tail', '__ZNSaIcEC4ERKS_', 0) vs ('ret',)
 libGLProgrammability	__ZNSaIcEC1ERKS_	DIFFERENT	0.00	different ending ('tail', '__ZNSaIcEC4ERKS_', 0) vs ('ret',)
-libGLProgrammability	__ZNSaIcED2Ev	DIFFERENT	0.00	end=('tail', '__ZNSaIcED4Ev', 0)/('tail', '__ZNSaIcED4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZNSaIcED1Ev	DIFFERENT	0.00	end=('tail', '__ZNSaIcED4Ev', 0)/('tail', '__ZNSaIcED4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZNSaIcED2Ev	EQUIVALENT	0.29	
+libGLProgrammability	__ZNSaIcED1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD2Ev	DIFFERENT	0.00	end=('tail', '__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev', 0)/('tail', '__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev', 0) [r4 = 4294967295]
 libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD1Ev	DIFFERENT	0.00	end=('tail', '__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev', 0)/('tail', '__ZNSt24__default_alloc_templateILb1ELi0EE5_LockD4Ev', 0) [r4 = 4294967293]
-libGLProgrammability	__ZNSaIcE9constructEPcRKc	EQUIVALENT	0.01	
+libGLProgrammability	__ZNSaIcE9constructEPcRKc	EQUIVALENT	0.53	
 libGLProgrammability	__ZNSaIwEC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZNSaIwEC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZNSaIwEC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZNSaIwEC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZNSaIwEC2ERKS_	DIFFERENT	0.00	different ending ('tail', '__ZNSaIwEC4ERKS_', 0) vs ('ret',)
 libGLProgrammability	__ZNSaIwEC1ERKS_	DIFFERENT	0.00	different ending ('tail', '__ZNSaIwEC4ERKS_', 0) vs ('ret',)
-libGLProgrammability	__ZNSaIwED2Ev	DIFFERENT	0.00	end=('tail', '__ZNSaIwED4Ev', 0)/('tail', '__ZNSaIwED4Ev', 0) [r4 = 4294967295]
-libGLProgrammability	__ZNSaIwED1Ev	DIFFERENT	0.00	end=('tail', '__ZNSaIwED4Ev', 0)/('tail', '__ZNSaIwED4Ev', 0) [r4 = 4294967293]
+libGLProgrammability	__ZNSaIwED2Ev	EQUIVALENT	0.29	
+libGLProgrammability	__ZNSaIwED1Ev	EQUIVALENT	0.28	
 libGLProgrammability	__ZNSaIwE10deallocateEPwm	DIFFERENT	0.00	different ending ('tail', 'std____default_alloc_template_true_0___deallocate', 0) vs ('tail', '__ZNSt24__default_alloc_templateILb1ELi0EE10deallocateEPvm', 0)
-libGLProgrammability	__ZNSaIwE9constructEPwRKw	EQUIVALENT	0.01	
+libGLProgrammability	__ZNSaIwE9constructEPwRKw	EQUIVALENT	0.53	
 libGLProgrammability	__ZNSt11logic_errorC2ERKSs	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSt11logic_errorC1ERKSs	DIFFERENT	0.00	different ending ('tail', '__ZNSt11logic_errorC4ERKSs', 0) vs ('tail', '_raw_entry_97c17b6c', 0)
 libGLProgrammability	__ZNSt13runtime_errorC2ERKSs	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSt13runtime_errorC1ERKSs	DIFFERENT	0.00	different ending ('tail', '__ZNSt13runtime_errorC4ERKSs', 0) vs ('tail', '_raw_entry_97c17dd4', 0)
 libGLProgrammability	__Unwind_DeleteException	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-libGLProgrammability	_fde_unencoded_compare	EQUIVALENT	0.02	
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	EQUIVALENT	0.00	
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	EQUIVALENT	0.00	
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	EQUIVALENT-MODULO-LOADS	0.03	
+libGLProgrammability	_fde_unencoded_compare	EQUIVALENT	0.55	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1EPKcRKS2_	EQUIVALENT	0.35	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	EQUIVALENT	0.35	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	EQUIVALENT-MODULO-LOADS	0.44	
 libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibbi	EQUIVALENT-EXCEPT-R3R4	0.01	
 libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibPS_	EQUIVALENT-EXCEPT-R3R4	0.02	
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	EQUIVALENT	0.00	
-libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	EQUIVALENT	0.00	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_mm	EQUIVALENT	0.36	
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1IPKcEET_S7_RKS2_	EQUIVALENT	0.36	

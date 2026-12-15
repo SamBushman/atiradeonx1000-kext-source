@@ -1,120 +1,120 @@
 #corpus	function	verdict	seconds	detail
-GLEngine	_gleMakeIdentityMatrix	EQUIVALENT-DATAREF	0.04	
-GLEngine	_gleInitShaderState	EQUIVALENT	0.00	
-GLEngine	_gleInitDrawPixelsObject	EQUIVALENT	0.01	
-GLEngine	_gleUpdateLightFast	EQUIVALENT-EXCEPT-R3R4	1.46	
-GLEngine	_gleUpdateMatrixMode	EQUIVALENT	0.03	
-GLEngine	_glViewport_Exec	EQUIVALENT-EXCEPT-R3R4	0.34	
-GLEngine	_glDepthMask_Exec	EQUIVALENT	0.03	
-GLEngine	_glActiveTexture_Exec	INCONCLUSIVE	0.19	data-address dependent (lis/PIC): end=('tail', '_gleUpdateMatrixMode', 0)/('tail', '_gleUpdateMatrixMode', 0) [r3 = 4294946818,  r4 = 33984,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32
-GLEngine	_gleAddHashObject	EQUIVALENT	0.00	
-GLEngine	_glColorMask_Exec	EQUIVALENT	0.03	
-GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.05	
+GLEngine	_gleMakeIdentityMatrix	EQUIVALENT-DATAREF	0.55	
+GLEngine	_gleInitShaderState	EQUIVALENT	0.48	
+GLEngine	_gleInitDrawPixelsObject	EQUIVALENT	0.51	
+GLEngine	_gleUpdateLightFast	EQUIVALENT-EXCEPT-R3R4	1.93	
+GLEngine	_gleUpdateMatrixMode	EQUIVALENT	0.51	
+GLEngine	_glViewport_Exec	EQUIVALENT-EXCEPT-R3R4	0.35	
+GLEngine	_glDepthMask_Exec	EQUIVALENT	0.66	
+GLEngine	_glActiveTexture_Exec	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.32	
+GLEngine	_gleAddHashObject	EQUIVALENT	0.54	
+GLEngine	_glColorMask_Exec	EQUIVALENT	0.66	
+GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.63	
 GLEngine	_glEndNoMat_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-GLEngine	_gleCheckTexSubImageRange	EQUIVALENT-EXCEPT-R3R4	0.16	
-GLEngine	_gleCreateSurfaceLevel	DIFFERENT	0.04	end=('ret',)/('ret',) [r7 = 1026,  probe = 2147483688,  r8 = 32768,  r4 = 2147483670,  r6 = 0,  r5 = 0,  r1 = 2147483640,  M0 = Store(K(BitVec(32), 128), 2147483688, 1)]
+GLEngine	_gleCheckTexSubImageRange	EQUIVALENT-EXCEPT-R3R4	0.19	
+GLEngine	_gleCreateSurfaceLevel	DIFFERENT	0.06	end=('ret',)/('ret',) [r7 = 256,  probe = 536870914,  r8 = 0,  r4 = 2147483648,  r6 = 0,  r5 = 0,  r1 = 536870872,  M0 = K(BitVec(32), 8)]
 GLEngine	_glFlushRender_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-GLEngine	_glStencilMask_Exec	EQUIVALENT	0.03	
-GLEngine	_gleLookUpTexture3D	EQUIVALENT-MODULO-LOADS	0.02	
+GLEngine	_glStencilMask_Exec	EQUIVALENT	0.73	
+GLEngine	_gleLookUpTexture3D	EQUIVALENT-MODULO-LOADS	0.45	
 GLEngine	_glVertex4f_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-GLEngine	_glDepthFunc_Exec	EQUIVALENT	0.09	
-GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	EQUIVALENT	0.01	
-GLEngine	_glLoadName_Exec	EQUIVALENT	0.12	
-GLEngine	___ashldi3	EQUIVALENT	0.69	
-GLEngine	_gleSetEnable_STENCIL_TEST	EQUIVALENT	0.06	
-GLEngine	_glEndList_Exec	EQUIVALENT	0.02	
-GLEngine	_gleSetEnable_NORMALIZE	EQUIVALENT	0.01	
-GLEngine	_gleSetEnable_TEXTURE_2D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.04	
-GLEngine	_glEnableClientState_Exec	EQUIVALENT	0.02	
+GLEngine	_glDepthFunc_Exec	EQUIVALENT	0.83	
+GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	EQUIVALENT	0.74	
+GLEngine	_glLoadName_Exec	EQUIVALENT	0.65	
+GLEngine	___ashldi3	EQUIVALENT	1.10	
+GLEngine	_gleSetEnable_STENCIL_TEST	EQUIVALENT	0.74	
+GLEngine	_glEndList_Exec	EQUIVALENT	0.55	
+GLEngine	_gleSetEnable_NORMALIZE	EQUIVALENT	0.71	
+GLEngine	_gleSetEnable_TEXTURE_2D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.61	
+GLEngine	_glEnableClientState_Exec	EQUIVALENT	0.58	
 GLEngine	_glDrawArrays_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-GLEngine	_glClientActiveTexture_Exec	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.10	
-GLEngine	_glDisableClientState_Exec	EQUIVALENT	0.02	
-GLEngine	_gleSetEnable_TEXTURE_3D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.04	
+GLEngine	_glClientActiveTexture_Exec	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.11	
+GLEngine	_glDisableClientState_Exec	EQUIVALENT	0.58	
+GLEngine	_gleSetEnable_TEXTURE_3D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.63	
 GLEngine	_gleRTCBuildABranch_51354	EQUIVALENT-EXCEPT-R3R4	0.00	
-GLEngine	_glFrontFace_Exec	EQUIVALENT	0.05	
-GLEngine	_glBlendEquation_Exec	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.38	
-GLEngine	_glClearStencil_Exec	EQUIVALENT	0.03	
-GLEngine	_glColor3fv_NoColorMat_Exec	EQUIVALENT	0.01	
-GLEngine	_glListBase_Exec	EQUIVALENT	0.03	
-GLEngine	_glFinishFenceAPPLE_Exec	EQUIVALENT	0.02	
+GLEngine	_glFrontFace_Exec	EQUIVALENT	0.73	
+GLEngine	_glBlendEquation_Exec	EQUIVALENT-EXCEPT-R3R4-DATAREF	0.49	
+GLEngine	_glClearStencil_Exec	EQUIVALENT	0.63	
+GLEngine	_glColor3fv_NoColorMat_Exec	EQUIVALENT	0.55	
+GLEngine	_glListBase_Exec	EQUIVALENT	0.56	
+GLEngine	_glFinishFenceAPPLE_Exec	EQUIVALENT	0.56	
 GLEngine	_CheckInternalFormat	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
-GLEngine	_glUnlockArraysEXT_Exec	EQUIVALENT	0.08	
-GLEngine	_glLogicOp_Exec	EQUIVALENT-EXCEPT-R3R4	0.08	
-GLEngine	_glIndexMask_Exec	EQUIVALENT	0.03	
+GLEngine	_glUnlockArraysEXT_Exec	EQUIVALENT	0.60	
+GLEngine	_glLogicOp_Exec	EQUIVALENT-EXCEPT-R3R4	0.09	
+GLEngine	_glIndexMask_Exec	EQUIVALENT	0.64	
 GLEngine	_glStencilMaskSeparate_Exec	INCONCLUSIVE	0.01	unsupported: loop
-GLEngine	_glSelectBuffer_Exec	EQUIVALENT-EXCEPT-R3R4	0.18	
-GLEngine	_glInitNames_Exec	EQUIVALENT	0.05	
-GLEngine	_glPushName_Exec	EQUIVALENT-EXCEPT-R3R4	0.13	
-GLEngine	_glPopName_Exec	EQUIVALENT-EXCEPT-R3R4	0.13	
-GLEngine	_glGetHandleARB_Exec	EQUIVALENT	0.11	
-GLEngine	_glActiveStencilFace_ListExec	EQUIVALENT-MODULO-LOADS	0.09	
+GLEngine	_glSelectBuffer_Exec	EQUIVALENT-EXCEPT-R3R4	0.19	
+GLEngine	_glInitNames_Exec	EQUIVALENT	0.55	
+GLEngine	_glPushName_Exec	EQUIVALENT-EXCEPT-R3R4	0.14	
+GLEngine	_glPopName_Exec	EQUIVALENT-EXCEPT-R3R4	0.14	
+GLEngine	_glGetHandleARB_Exec	EQUIVALENT	0.70	
+GLEngine	_glActiveStencilFace_ListExec	EQUIVALENT-EXCEPT-R3R4	0.13	
 GLEngine	_glActiveStencilFace_Exec	EQUIVALENT-EXCEPT-R3R4	0.08	
-GLEngine	_glLineStipple_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 4294948334,  r4 = 0,  r5 = 32768,  M0 = Store(Store(Store(Store(K(BitVec(32), 0), 11107, 16),                         11108,                         1),                   1
-GLEngine	_glCompressedTexImage1D_Comp	EQUIVALENT-EXCEPT-R3R4	0.21	
+GLEngine	_glLineStipple_Exec	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 4294948334,  r5 = 32768,  M0 = Store(Store(Store(Store(K(BitVec(32), 0), 11107, 4),                         11108,                         1),                   11109,     
+GLEngine	_glCompressedTexImage1D_Comp	EQUIVALENT-EXCEPT-R3R4	0.22	
 GLEngine	_glCompressedTexSubImage1D_Comp	EQUIVALENT-EXCEPT-R3R4	0.21	
-GLEngine	_glCompressedTexImage1D_Exec	EQUIVALENT-EXCEPT-R3R4	0.21	
-GLEngine	_glCompressedTexSubImage1D_Exec	EQUIVALENT-EXCEPT-R3R4	0.21	
-GLEngine	_glDrawArrays_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.02	
+GLEngine	_glCompressedTexImage1D_Exec	EQUIVALENT-EXCEPT-R3R4	0.22	
+GLEngine	_glCompressedTexSubImage1D_Exec	EQUIVALENT-EXCEPT-R3R4	0.22	
+GLEngine	_glDrawArrays_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.62	
 GLEngine	_glDrawArrays_STD_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-GLEngine	_glDrawElements_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	1.06	
+GLEngine	_glDrawElements_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	1.54	
 GLEngine	_glDrawElements_IMM_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
 GLEngine	_glDrawElements_VBO_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
-GLEngine	_glDrawElements_VAR_Exec	EQUIVALENT-MODULO-LOADS	1.10	
+GLEngine	_glDrawElements_VAR_Exec	EQUIVALENT-MODULO-LOADS	1.64	
 GLEngine	_glDrawElements_CVA_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
 GLEngine	_glDrawElements_STD_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
 GLEngine	_glDrawElements_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
-GLEngine	_glDrawRangeElements_Comp	EQUIVALENT	0.02	
-GLEngine	_glDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	0.01	
-GLEngine	_glDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.01	
-GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	0.01	
-GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.01	
-GLEngine	_glDrawElementArrayAPPLE_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.16	
-GLEngine	_glDrawElementArrayAPPLE_Exec	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-GLEngine	_glIsVertexAttribEnabledARB_Exec	EQUIVALENT	0.19	
+GLEngine	_glDrawRangeElements_Comp	EQUIVALENT	0.41	
+GLEngine	_glDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	0.43	
+GLEngine	_glDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.38	
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	EQUIVALENT	0.45	
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	EQUIVALENT	0.41	
+GLEngine	_glDrawElementArrayAPPLE_Comp	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	1.03	
+GLEngine	_glDrawElementArrayAPPLE_Exec	INCONCLUSIVE	0.01	unsupported: op31 xo 339
+GLEngine	_glIsVertexAttribEnabledARB_Exec	EQUIVALENT	0.75	
 GLEngine	_glGetVertexAttribPointervARB_Exec	EQUIVALENT-EXCEPT-R3R4	0.07	
-GLEngine	_glWindowPos3f_Exec	EQUIVALENT	0.02	
+GLEngine	_glWindowPos3f_Exec	EQUIVALENT	0.58	
 GLEngine	_gleArrayElemAddPrimitiveFlushFuncCall	INCONCLUSIVE	0.00	unsupported: op 37
 GLEngine	_gleRTCBuildABranch_c244c	EQUIVALENT-EXCEPT-R3R4	0.00	
 GLEngine	_gleRTCBuildABranch_c3068	EQUIVALENT-EXCEPT-R3R4	0.00	
 GLEngine	_gleRTCBuildABranch_c44ac	EQUIVALENT-EXCEPT-R3R4	0.00	
 GLEngine	_gleRTCBuildABranch_c5274	EQUIVALENT-EXCEPT-R3R4	0.00	
 GLEngine	_gleRTCBuildABranch_c5dd0	EQUIVALENT-EXCEPT-R3R4	0.00	
-GLEngine	_gleOffsetLimitImage	EQUIVALENT	0.00	
-GLEngine	_gleDrawPixelsFastPickTextureType	EQUIVALENT	0.06	
-GLEngine	_gleSetEnable_TEXTURE_1D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.04	
-GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.04	
-GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	EQUIVALENT	0.06	
-GLEngine	_gleSetEnable_COLOR_TABLE	EQUIVALENT	0.05	
-GLEngine	_gleSetEnable_POST_COLOR_MATRIX_COLOR_TABLE	EQUIVALENT	0.05	
-GLEngine	_gleSetEnable_POST_CONVOLUTION_COLOR_TABLE	EQUIVALENT	0.05	
-GLEngine	_gleSetEnable_HISTOGRAM	EQUIVALENT	0.04	
-GLEngine	_gleSetEnable_MINMAX	EQUIVALENT	0.04	
-GLEngine	_gleSetEnable_CONVOLUTION_1D	EQUIVALENT	0.01	
-GLEngine	_gleSetEnable_CONVOLUTION_2D	EQUIVALENT	0.04	
-GLEngine	_gleSetEnable_SEPARABLE_2D	EQUIVALENT	0.04	
+GLEngine	_gleOffsetLimitImage	EQUIVALENT	0.31	
+GLEngine	_gleDrawPixelsFastPickTextureType	EQUIVALENT	0.38	
+GLEngine	_gleSetEnable_TEXTURE_1D	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.60	
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	EQUIVALENT-EXCEPT-TAILARGS-R6-R10	0.61	
+GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	EQUIVALENT	0.64	
+GLEngine	_gleSetEnable_COLOR_TABLE	EQUIVALENT	0.56	
+GLEngine	_gleSetEnable_POST_COLOR_MATRIX_COLOR_TABLE	EQUIVALENT	0.57	
+GLEngine	_gleSetEnable_POST_CONVOLUTION_COLOR_TABLE	EQUIVALENT	0.56	
+GLEngine	_gleSetEnable_HISTOGRAM	EQUIVALENT	0.48	
+GLEngine	_gleSetEnable_MINMAX	EQUIVALENT	0.48	
+GLEngine	_gleSetEnable_CONVOLUTION_1D	EQUIVALENT	0.45	
+GLEngine	_gleSetEnable_CONVOLUTION_2D	EQUIVALENT	0.48	
+GLEngine	_gleSetEnable_SEPARABLE_2D	EQUIVALENT	0.48	
 GLEngine	_LFSParserCheckForNewline	INCONCLUSIVE	0.00	unsupported: op31 xo 19
-GLEngine	_gleAddVertexMaterial	EQUIVALENT-EXCEPT-R3R4	1.43	
-GLEngine	_glePipelineProgramTargetExtactor	EQUIVALENT	0.03	
-GLEngine	_gleExtractPixel_Index_Ubyte	EQUIVALENT	0.00	
-GLEngine	_gleExtractPixel_Index_Ushort	EQUIVALENT	0.00	
-GLEngine	_gleExtractPixel_Index_Int	EQUIVALENT	0.00	
-GLEngine	_gleExtractPixel_Index_Uint	EQUIVALENT	0.00	
-GLEngine	_gleUpdateScissorData	EQUIVALENT	0.05	
-GLEngine	_gleCheckCompressedTexSubImageRange	EQUIVALENT	0.33	
-GLEngine	_gle332Filter1	EQUIVALENT	0.00	
+GLEngine	_gleAddVertexMaterial	EQUIVALENT-EXCEPT-R3R4	1.38	
+GLEngine	_glePipelineProgramTargetExtactor	EQUIVALENT	0.47	
+GLEngine	_gleExtractPixel_Index_Ubyte	EQUIVALENT	0.53	
+GLEngine	_gleExtractPixel_Index_Ushort	EQUIVALENT	0.55	
+GLEngine	_gleExtractPixel_Index_Int	EQUIVALENT	0.56	
+GLEngine	_gleExtractPixel_Index_Uint	EQUIVALENT	0.55	
+GLEngine	_gleUpdateScissorData	EQUIVALENT	0.50	
+GLEngine	_gleCheckCompressedTexSubImageRange	EQUIVALENT	0.85	
+GLEngine	_gle332Filter1	EQUIVALENT	0.63	
 GLEngine	_gle332Filter2	INCONCLUSIVE	0.00	unsupported: op 47
-GLEngine	_gle233RevFilter1	EQUIVALENT	0.00	
+GLEngine	_gle233RevFilter1	EQUIVALENT	0.63	
 GLEngine	_gle233RevFilter2	INCONCLUSIVE	0.00	unsupported: op 47
-GLEngine	_gle565Filter1	EQUIVALENT	0.00	
+GLEngine	_gle565Filter1	EQUIVALENT	0.65	
 GLEngine	_gle565Filter2	INCONCLUSIVE	0.00	unsupported: op 47
-GLEngine	_gle4444Filter1	EQUIVALENT	0.00	
-GLEngine	_gles8s8Filter1	EQUIVALENT	0.00	
+GLEngine	_gle4444Filter1	EQUIVALENT	0.64	
+GLEngine	_gles8s8Filter1	EQUIVALENT	0.62	
 GLEngine	_gles8s8Filter2	EQUIVALENT-EXCEPT-R3R4	0.01	
-GLEngine	_gles16s16Filter1	EQUIVALENT	0.00	
+GLEngine	_gles16s16Filter1	EQUIVALENT	0.63	
 GLEngine	_gles16s16Filter2	EQUIVALENT-EXCEPT-R3R4	0.01	
-GLEngine	_gle1616Filter1	EQUIVALENT	0.00	
+GLEngine	_gle1616Filter1	EQUIVALENT	0.62	
 GLEngine	_gle1616Filter2	EQUIVALENT-EXCEPT-R3R4	0.01	
-GLEngine	_gleLookUpTexture1D	EQUIVALENT-MODULO-LOADS	0.02	
-GLEngine	_gleLookUpNonProxyTexture1D	EQUIVALENT-MODULO-LOADS	0.01	
-GLEngine	_gleLookUpNonProxyTexture3D	EQUIVALENT-MODULO-LOADS	0.01	
-GLEngine	_gleCreateGlobalLevel	DIFFERENT	0.04	end=('ret',)/('ret',) [r7 = 256,  probe = 2281701393,  r8 = 0,  r4 = 2147483657,  r6 = 256,  r5 = 3221225728,  r1 = 2281701361,  M0 = K(BitVec(32), 224)]
+GLEngine	_gleLookUpTexture1D	EQUIVALENT-MODULO-LOADS	0.38	
+GLEngine	_gleLookUpNonProxyTexture1D	EQUIVALENT-MODULO-LOADS	0.36	
+GLEngine	_gleLookUpNonProxyTexture3D	EQUIVALENT-MODULO-LOADS	0.37	
+GLEngine	_gleCreateGlobalLevel	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 256,  probe = 4,  r4 = 4294967292,  r6 = 0,  r5 = 0,  r1 = 4294967266,  M0 = K(BitVec(32), 130),  r8 = 0]

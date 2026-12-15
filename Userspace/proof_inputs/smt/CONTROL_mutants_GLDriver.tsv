@@ -23,14 +23,14 @@ GLDriver	gld_initListHead	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	glReadPixels_entry	INCONCLUSIVE	0.00	unsupported: op31 xo 19
 GLDriver	gldTrimVertexCountToPrimitive	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	gld_setSamplerMagFilter	INCONCLUSIVE	0.00	unsupported: falls off the end
-GLDriver	gldCompressedImageBytes	EQUIVALENT-EXCEPT-R3R4	0.06	
+GLDriver	gldCompressedImageBytes	EQUIVALENT-EXCEPT-R3R4	0.58	
 GLDriver	fpilBuildDestinationToken	INCONCLUSIVE	0.05	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r7 = 12060224,  r3 = 4294967020,  probe = 17,  r4 = 3219635896,  r6 = 4093640712,  r5 = 4261413884,  M0 = Store(Store(Store(Store(Store(Store(S
 GLDriver	fpilSetComponentSelect	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	fragmentTranslateScalarMath	INCONCLUSIVE	0.00	unsupported: op31 xo 19
 GLDriver	gldReselectProgramStream	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 GLDriver	extvsMarkStateDirty	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 0]
 GLDriver	extvsOperandUsesTempSlot	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
-GLDriver	extvsOperandsConflictInBank	EQUIVALENT-MODULO-LOADS-DATAREF	0.70	
+GLDriver	extvsOperandsConflictInBank	EQUIVALENT-EXCEPT-R3R4-DATAREF	1.45	
 GLDriver	extvsInitLimits	DIFFERENT	0.01	end=('ret',)/('ret',) []
 GLDriver	evsOperandUsesTempSlot	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	regBindingClear	INCONCLUSIVE	0.00	data-address dependent (lis/PIC): end=('ret',)/('ret',) []
@@ -49,138 +49,135 @@ GLDriver	ffvpPrepareEyeNormal	INCONCLUSIVE	0.00	unsupported: conditional branch 
 GLDriver	ffvpBuildBlendKey	INCONCLUSIVE	0.00	unsupported: falls off the end
 GLDriver	gldValidateVertexProgramState	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	arbProgramEntryInit	DIFFERENT	0.01	end=('ret',)/('ret',) []
-GLDriver	arbProgramIsValid	EQUIVALENT-MODULO-LOADS	0.05	
+GLDriver	arbProgramIsValid	EQUIVALENT-EXCEPT-R3R4	0.97	
 GLDriver	gld_getShaderTexUnitMask	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	gld_getFragmentShaderKind	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	glGenFragmentShadersATI_impl	INCONCLUSIVE	0.00	unsupported: falls off the end
 GLDriver	gld_clearStateBit28MarkDirty	DIFFERENT	0.01	end=('ret',)/('ret',) []
 GLDriver	gld_convertDestOperand	INCONCLUSIVE	0.00	unsupported: falls off the end
 GLDriver	gld_getBoundProgramId	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
-GLDriver	psnMaskIsSingleComponent	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 10, M0 = K(BitVec(32), 12), r1 = 4294967269]
+GLDriver	psnMaskIsSingleComponent	DIFFERENT	0.01	end=('ret',)/('ret',) [M0 = K(BitVec(32), 0), r3 = 6, r1 = 4294967269]
 GLDriver	psnDecDestMatchesRegMask	INCONCLUSIVE	0.00	unsupported: falls off the end
 GLDriver	ilSelectorOneToThreeOrZero	INCONCLUSIVE	0.00	unsupported: op31 xo 19
 GLDriver	ilRecordInputSemantic	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	ilRecordDefinedConstantSecondary	DIFFERENT	0.12	end=('ret',)/('ret',) [r4 = 2147618816,  r3 = 2147486208,  r5 = 2149653186,  r1 = 67189108,  probe = 12312,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                               
+GLDriver	ilRecordDefinedConstantSecondary	DIFFERENT	0.06	end=('ret',)/('ret',) [r4 = 2147483776,  r3 = 639631380,  r5 = 639637976,  r1 = 2149713789,  probe = 268435498,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),               
 GLDriver	ilRemapSourceOperandRegister	INCONCLUSIVE	0.01	data-address dependent (lis/PIC): end=('ret',)/('ret',) [M0 = K(BitVec(32), 22), r3 = 4294967295]
-GLDriver	scSetCallbackTablesChecked	DIFFERENT	0.00	different ending ('tail', 'scSetCallbackTables', 0) vs ('ret',)
+GLDriver	scSetCallbackTablesChecked	DIFFERENT	0.05	different ending ('tail', 'scSetCallbackTables', 0) vs ('ret',)
 GLDriver	scCheckHandle	EQUIVALENT-EXCEPT-R3R4	0.01	
 GLDriver	scDumpShaderImpl	DIFFERENT	0.03	different ending ('ret',) vs ('tail', 'vsDisassembleVertexProgram', 0)
 GLDriver	scDumpShaderToStringImpl	DIFFERENT	0.03	different ending ('ret',) vs ('tail', 'vsDisassembleToString', 0)
 GLDriver	vsdisClearSinkRecord	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	vsdisClearSinkRecord2	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	psnSwizzleIsAlphaSourceForm	EQUIVALENT-EXCEPT-R3R4	0.03	
+GLDriver	psnSwizzleIsAlphaSourceForm	EQUIVALENT-EXCEPT-R3R4	0.06	
 GLDriver	psnClearSinkRecord	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	psnClearSinkRecord2	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	scStoreIntConstantComponent	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 0,  probe = 4294965674,  r8 = 4294965334,  r4 = 0,  r6 = 0,  r5 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),            
-GLDriver	ConstBank__addMappedEntry	DIFFERENT	0.18	end=('ret',)/('ret',) [r7 = 2701328895,  r4 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),    
+GLDriver	scStoreIntConstantComponent	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 0,  probe = 4294967142,  r8 = 4294966802,  r4 = 0,  r6 = 0,  r5 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),            
+GLDriver	ConstBank__addMappedEntry	DIFFERENT	0.15	end=('ret',)/('ret',) [r7 = 33686018,  r4 = 65792,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                      
 GLDriver	CompileInput__lacksFlag0x200000	INCONCLUSIVE	0.00	unsupported: op31 xo 19
-GLDriver	CompileInput__getFloatConstCount	EQUIVALENT-MODULO-LOADS	0.03	
-GLDriver	CompileInput__getIntConstCount	EQUIVALENT-MODULO-LOADS	0.03	
-GLDriver	CompileInput__getBoolConstCount	EQUIVALENT-MODULO-LOADS	0.03	
+GLDriver	CompileInput__getFloatConstCount	EQUIVALENT-EXCEPT-R3R4	0.06	
+GLDriver	CompileInput__getIntConstCount	EQUIVALENT-EXCEPT-R3R4	0.06	
+GLDriver	CompileInput__getBoolConstCount	EQUIVALENT-EXCEPT-R3R4	0.06	
 GLDriver	CompileInput__readIntConst	DIFFERENT	0.02	end=('ret',)/('ret',) [r4 = 4294967295]
 GLDriver	CompileInput__readBoolConst	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 4294967295]
 GLDriver	Compiler__bumpStatsCounter100	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 4294967295]
-GLDriver	scSetCallbackTables	DIFFERENT	0.01	end=('tail', 'Compiler__compileWithRetry', 0)/('tail', 'Compiler__compileWithRetry', 0) [r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 9, 0), 8, 0),             11,             0)]
+GLDriver	scSetCallbackTables	DIFFERENT	0.01	end=('tail', 'Compiler__compileWithRetry', 0)/('tail', 'Compiler__compileWithRetry', 0) [r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 11, 0), 9, 0),             8,             0)]
 GLDriver	Object__setThreeWords	DIFFERENT	0.01	end=('ret',)/('ret',) []
-GLDriver	ildisInitContext	DIFFERENT	0.01	end=('tail', 'stub:_memset', 0)/('tail', 'stub:_memset', 0) []
+GLDriver	ildisInitContext	DIFFERENT	0.01	end=('tail', '_memset', 0)/('tail', '_memset', 0) []
 GLDriver	ildisSetIndent	DIFFERENT	0.00	end=('ret',)/('ret',) [r4 = 4294967295]
 GLDriver	Compiler__setOptionBit	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	Compiler__clearOptionBit	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	Compiler__resetOutputBufferState	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	isWhitespaceChar	EQUIVALENT-EXCEPT-R3R4	0.04	
+GLDriver	isWhitespaceChar	EQUIVALENT-EXCEPT-R3R4	0.06	
 GLDriver	Compiler__setSamplerCaps	DIFFERENT	0.01	end=('ret',)/('ret',) []
 GLDriver	MachineCodeWriter__accumulateStats	INCONCLUSIVE	0.00	unsupported: op31 xo 467
-GLDriver	ILReader__topScopeOpcode	EQUIVALENT-MODULO-LOADS	1.37	
+GLDriver	ILReader__topScopeOpcode	EQUIVALENT-EXCEPT-R3R4	2.80	
 GLDriver	Block__detach	DIFFERENT	0.01	end=('tail', 'DListNode__unlinkAndDelete', 0)/('tail', 'DListNode__unlinkAndDelete', 0) []
 GLDriver	Program__ensureVRegType13	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 GLDriver	SelectWord__compose	INCONCLUSIVE	0.00	unsupported: op31 xo 534
 GLDriver	SelectWord__areCompatible	INCONCLUSIVE	0.01	unsupported: conditional branch out of range / backward
-GLDriver	SelectWord__matches	EQUIVALENT-EXCEPT-R3R4	1.72	
-GLDriver	SelectWord__hasNonzeroLaneBytes	EQUIVALENT	0.08	
-GLDriver	IRInst__writesAllLanes	EQUIVALENT-MODULO-LOADS	0.08	
-GLDriver	SelectWord__selectWhereMasked	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294967035]
+GLDriver	SelectWord__matches	EQUIVALENT-EXCEPT-R3R4	2.25	
+GLDriver	SelectWord__hasNonzeroLaneBytes	EQUIVALENT-EXCEPT-R3R4	0.60	
+GLDriver	IRInst__writesAllLanes	EQUIVALENT-EXCEPT-R3R4	0.29	
+GLDriver	SelectWord__selectWhereMasked	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294967279]
 GLDriver	SelectWord__maskUnused	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 0]
 GLDriver	SelectWord__readMask	INCONCLUSIVE	0.00	unsupported: op31 xo 662
-GLDriver	IRInst__destIsSingleComponent	EQUIVALENT	0.00	
 GLDriver	WriteMask__fromSelectWord	INCONCLUSIVE	0.00	unsupported: op31 xo 662
 GLDriver	ConstRecords__fillFloat4	DIFFERENT	0.01	end=('ret',)/('ret',) []
 GLDriver	RegisterMap__nextTempIndex	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	remapSelect1To0	EQUIVALENT-EXCEPT-R3R4	0.01	
-GLDriver	remapSelectSmall	EQUIVALENT-EXCEPT-R3R4	0.02	
-GLDriver	IROperand__setModifierBits	DIFFERENT	0.00	end=('ret',)/('ret',) [r5 = 4294967295]
-GLDriver	IRInst__restoreCounters	DIFFERENT	0.05	end=('ret',)/('ret',) [r4 = 3757449312,  r3 = 3757449225,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     3757449315,                                     3), 
+GLDriver	remapSelect1To0	EQUIVALENT-EXCEPT-R3R4	0.09	
+GLDriver	remapSelectSmall	EQUIVALENT-EXCEPT-R3R4	0.10	
+GLDriver	IROperand__setModifierBits	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 4294967295]
+GLDriver	IRInst__restoreCounters	DIFFERENT	0.03	end=('ret',)/('ret',) [r4 = 2624290830,  r3 = 2624290484,  M0 = Store(Store(Store(K(BitVec(32), 0), 2624290833, 3),                   2624290836,                   2),             2624290816,         
 GLDriver	IRLoadInterp__setLaneKindAndIndex	DIFFERENT	0.06	end=('ret',)/('ret',) [r4 = 1]
-GLDriver	IRLoadInterp__laneIndex_104180	EQUIVALENT-MODULO-LOADS	0.09	
+GLDriver	IRLoadInterp__laneIndex_104180	EQUIVALENT-EXCEPT-R3R4	0.10	
 GLDriver	IRLoadInterp__setLane	DIFFERENT	0.06	end=('ret',)/('ret',) [r4 = 1]
-GLDriver	IRLoadInterp__laneIndex	EQUIVALENT-MODULO-LOADS	0.09	
+GLDriver	IRLoadInterp__laneIndex	EQUIVALENT-EXCEPT-R3R4	0.10	
 GLDriver	IRInst__setHardwareRegisterAndAdd	DIFFERENT	0.01	end=('tail', 'Program__addInst', 0)/('tail', 'Program__addInst', 0) []
-GLDriver	IRLoadInterp__laneUsed	EQUIVALENT-MODULO-LOADS	0.09	
-GLDriver	IRLoadInterp__laneKind	EQUIVALENT-MODULO-LOADS	0.09	
+GLDriver	IRLoadInterp__laneUsed	EQUIVALENT-EXCEPT-R3R4	0.10	
+GLDriver	IRLoadInterp__laneKind	EQUIVALENT-EXCEPT-R3R4	0.09	
 GLDriver	IROperand__init	DIFFERENT	0.01	end=('ret',)/('ret',) []
-GLDriver	IRLoadInterp__laneKind_104ee4	EQUIVALENT-MODULO-LOADS	0.09	
+GLDriver	IRLoadInterp__laneKind_104ee4	EQUIVALENT-EXCEPT-R3R4	0.10	
 GLDriver	IRInst__setCompareCondition	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 4294967152,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     4294967288,                                     255),                 
 GLDriver	BitSet__setBit	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	BitSet__clearBit	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	Index__scaleForMode	EQUIVALENT-EXCEPT-R3R4	0.02	
-GLDriver	OpcodeSetup__mode9	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 2147483764,  r4 = 4294966908,  probe = 4294967295,  r1 = 2147483648,  M0 = K(BitVec(32), 2)]
-GLDriver	OpcodeSetup__mode6	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 4294966908,  r3 = 8388872,  r1 = 4294959232,  probe = 4294967295,  M0 = K(BitVec(32), 2)]
-GLDriver	OpcodeSetup__mode1	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 134225645,  r3 = 2147483680,  r1 = 2281713656,  probe = 134225946,  M0 = Store(K(BitVec(32), 0), 134225946, 6)]
-GLDriver	OpcodeSetup__mode3	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 2147483768,  r4 = 3093966469,  probe = 3093966856,  M0 = Store(Store(Store(K(BitVec(32), 4), 3093966491, 0),                   3093966490,                   0),            
-GLDriver	OpcodeSetup__mode2	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 4293425920,  r3 = 67108984,  r1 = 2146009087,  probe = 4293426050,  M0 = Store(K(BitVec(32), 0), 4293426050, 1)]
+GLDriver	Index__scaleForMode	EQUIVALENT-EXCEPT-R3R4	0.53	
+GLDriver	OpcodeSetup__mode9	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 2147483768,  r4 = 1216352000,  probe = 1216352128,  M0 = Store(K(BitVec(32), 0), 1216352128, 1),  r1 = 1753223167]
+GLDriver	OpcodeSetup__mode6	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 4294966908,  r3 = 2147483768,  probe = 4294967295,  r1 = 2147483648,  M0 = K(BitVec(32), 2)]
+GLDriver	OpcodeSetup__mode1	DIFFERENT	0.02	end=('ret',)/('ret',) [r4 = 611389440,  r3 = 611389561,  probe = 611389568,  M0 = K(BitVec(32), 0),  r1 = 2763488247]
+GLDriver	OpcodeSetup__mode3	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 2750992013,  r3 = 1048692,  probe = 2750992400,  M0 = Store(Store(Store(K(BitVec(32), 2), 2750992035, 0),                   2750992034,                   0),             27
+GLDriver	OpcodeSetup__mode2	DIFFERENT	0.01	end=('ret',)/('ret',) [r4 = 2962456961,  r3 = 33554552,  probe = 2962457089,  M0 = Store(K(BitVec(32), 0), 2962457089, 1),  r1 = 4036202495]
 GLDriver	Value__lowHalfword	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	VRegPool__canonicalizeKey	DIFFERENT	0.03	end=('ret',)/('ret',) [r4 = 4294967036,  r3 = 4294967225,  r5 = 4294967275,  M0 = Store(Store(K(BitVec(32), 0), 4294967039, 36),             4294967292,             1),  r1 = 1687907775,  probe = 4294
+GLDriver	VRegPool__canonicalizeKey	DIFFERENT	0.03	end=('ret',)/('ret',) [r4 = 4290772732,  r3 = 4294967224,  r5 = 2147483903,  M0 = Store(Store(K(BitVec(32), 0), 4290772735, 36),             4290772990,             32),  probe = 4290772990,  r1 = 320
 GLDriver	KhanPs__vslot21_appendRegisterBinding	INCONCLUSIVE	0.00	unsupported: op 47
-GLDriver	KhanVs__vslot21_appendRegisterBinding	DIFFERENT	0.42	end=('ret',)/('ret',) [r3 = 4294742958,  r6 = 16809984,  r4 = 3,  probe = 4294950810,  r8 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                          
-GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	DIFFERENT	0.05	end=('ret',)/('ret',) [r3 = 4226799618,  r5 = 0,  r4 = 2,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     8257,                                     8),       
-GLDriver	Program__markHwRegUsed	DIFFERENT	0.02	end=('ret',)/('ret',) [r4 = 3576490777,  r3 = 3556769366,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                         
+GLDriver	KhanVs__vslot21_appendRegisterBinding	DIFFERENT	0.51	end=('ret',)/('ret',) [r3 = 30670470,  r4 = 2,  r6 = 1141653508,  probe = 3556775808,  r8 = 4031348736,  r1 = 27266179,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),             
+GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 3493896389,  r4 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     3493902323,                                     39),         
+GLDriver	Program__markHwRegUsed	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 1073692570,  r4 = 1191444572,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                                     
 GLDriver	BitSet__setBit42c	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	RegAlloc__clearBit430	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	pairIndex	EQUIVALENT-EXCEPT-R3R4	0.25	
-GLDriver	InterferenceGraph__resolveNode	DIFFERENT	0.00	different ending ('tail', 'disjointSetFindRoot', 0) vs ('ret',)
-GLDriver	BitSet__testRegisterLane	EQUIVALENT	0.00	
+GLDriver	pairIndex	EQUIVALENT-EXCEPT-R3R4	0.22	
+GLDriver	InterferenceGraph__resolveNode	DIFFERENT	0.01	different ending ('tail', 'disjointSetFindRoot', 0) vs ('ret',)
 GLDriver	PostPack__initContext	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	IRInst__getOperandSourceOrDefault	DIFFERENT	0.00	different ending ('tail', 'IRInst__getOperandSource', 0) vs ('ret',)
-GLDriver	IRInst__writesTrackedRegister	EQUIVALENT-MODULO-LOADS	0.21	
+GLDriver	IRInst__writesTrackedRegister	EQUIVALENT-EXCEPT-R3R4	1.07	
 GLDriver	SchedModel__resetCounters	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	ResourceModel__vslot23	EQUIVALENT-EXCEPT-R3R4	0.13	
-GLDriver	ResourceModel__vslot22	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4294967280,  r4 = 15,  r5 = 16,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4294967291,                               68),                
+GLDriver	ResourceModel__vslot23	EQUIVALENT-EXCEPT-R3R4	0.88	
+GLDriver	ResourceModel__vslot22	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4294967280,  r6 = 65,  r4 = 15,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4294967291,                               68),                
 GLDriver	ValueKey__swapSources12	DIFFERENT	0.00	end=('tail', 'IRInst__swapOperands', 0)/('tail', 'IRInst__swapOperands', 0) []
-GLDriver	returnZero_172dfc	EQUIVALENT	0.00	
-GLDriver	Ptr__equalNonNull	EQUIVALENT-EXCEPT-R3R4	0.02	
-GLDriver	signToCompareCode	EQUIVALENT-EXCEPT-R3R4	0.03	
-GLDriver	ValueKey__compareValueNumbers	EQUIVALENT-EXCEPT-R3R4	0.06	
-GLDriver	FudoPs__vslot11_isNotType2Or5	EQUIVALENT-EXCEPT-R3R4	0.02	
-GLDriver	ValueKey__lanesAreUnset	EQUIVALENT-MODULO-LOADS	2.76	
+GLDriver	Ptr__equalNonNull	EQUIVALENT-EXCEPT-R3R4	0.53	
+GLDriver	signToCompareCode	EQUIVALENT-EXCEPT-R3R4	0.04	
+GLDriver	ValueKey__compareValueNumbers	EQUIVALENT-EXCEPT-R3R4	0.98	
+GLDriver	FudoPs__vslot11_isNotType2Or5	EQUIVALENT-EXCEPT-R3R4	0.04	
+GLDriver	ValueKey__lanesAreUnset	EQUIVALENT-EXCEPT-R3R4	3.13	
 GLDriver	R520SchedModel__vslot2_reset	INCONCLUSIVE	0.00	unsupported: conditional branch out of range / backward
 GLDriver	KhanPs__vslot66_callHelper189788	INCONCLUSIVE	0.00	unsupported: op31 xo 339
-GLDriver	R300SchedModel__vslot15	EQUIVALENT-EXCEPT-R3R4	0.07	
+GLDriver	R300SchedModel__vslot15	EQUIVALENT-EXCEPT-R3R4	1.02	
 GLDriver	R300VSchedModel__vslot2_reset	DIFFERENT	0.01	end=('ret',)/('ret',) []
-GLDriver	R520SchedModel__vslot22	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4294967280,  r5 = 16,  r4 = 23,  r6 = 65,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4294967291,                               68),      
-GLDriver	ArenaObject__freeBuffer	EQUIVALENT	0.01	
+GLDriver	R520SchedModel__vslot22	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4294967280,  r5 = 16,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4294967291,                               68),                         4
+GLDriver	ArenaObject__freeBuffer	DIFFERENT	0.00	different ending ('ret',) vs ('tail', 'Arena__free', 0)
 GLDriver	DList__pushBack	DIFFERENT	0.00	different ending ('tail', 'DList__insertBefore', 0) vs ('ret',)
 GLDriver	DList__pushFront	DIFFERENT	0.00	different ending ('tail', 'DList__insertAfter', 0) vs ('ret',)
-GLDriver	Vector__removeAt	DIFFERENT	0.01	end=('tail', 'stub:_memcpy', 0)/('tail', 'stub:_memcpy', 0) [r4 = 65279,  r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 5, 0), 7, 0),             4,             0)]
+GLDriver	Vector__removeAt	DIFFERENT	0.01	end=('tail', '_memcpy', 0)/('tail', '_memcpy', 0) [r4 = 4278190079,  r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 6, 0), 5, 0),             7,             0)]
 GLDriver	HashTableIterator__begin	DIFFERENT	0.00	end=('tail', 'HashTableIterator__advance', 0)/('tail', 'HashTableIterator__advance', 0) []
-GLDriver	psnOutputScaleCode	EQUIVALENT-EXCEPT-R3R4	0.01	
-GLDriver	anyEnabledLaneSelectsW	EQUIVALENT-EXCEPT-R3R4	1.72	
-GLDriver	anyEnabledLaneSelectsXyz	EQUIVALENT-EXCEPT-R3R4	1.87	
-GLDriver	psnLiteralAddressFromRegisterWord	EQUIVALENT-EXCEPT-R3R4	0.02	
+GLDriver	psnOutputScaleCode	EQUIVALENT-EXCEPT-R3R4	0.02	
+GLDriver	anyEnabledLaneSelectsW	EQUIVALENT-EXCEPT-R3R4	2.26	
+GLDriver	anyEnabledLaneSelectsXyz	EQUIVALENT-EXCEPT-R3R4	1.88	
+GLDriver	psnLiteralAddressFromRegisterWord	EQUIVALENT-EXCEPT-R3R4	0.29	
 GLDriver	R300MachineAssembler__initNopAluRecord	DIFFERENT	0.03	end=('ret',)/('ret',) []
-GLDriver	R300MachineAssembler__setRsColorFields	DIFFERENT	0.19	end=('ret',)/('ret',) [r3 = 318834301,  r7 = 4026552320,  r6 = 0,  probe = 2466250752,  r8 = 0,  r4 = 358380888,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                  
-GLDriver	R300MachineAssembler__setRsTexCoordFields	DIFFERENT	0.15	end=('ret',)/('ret',) [r7 = 1998651392,  r3 = 4294966210,  probe = 4236247076,  r8 = 0,  r4 = 140843720,  r5 = 33,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 0),                          
+GLDriver	R300MachineAssembler__setRsColorFields	DIFFERENT	0.14	end=('ret',)/('ret',) [r7 = 537135104,  r3 = 3210739636,  r5 = 0,  probe = 3210739728,  r4 = 535710265,  r6 = 20,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 0),                           
+GLDriver	R300MachineAssembler__setRsTexCoordFields	DIFFERENT	0.14	end=('ret',)/('ret',) [r7 = 4221895450,  r3 = 4293329668,  r5 = 0,  r6 = 0,  probe = 1721861136,  r8 = 0,  r4 = 418558408,  M0 = Store(Store(Store(K(BitVec(32), 0), 4293329759, 202),                  
 GLDriver	R300MachineAssembler__alphaSelectForSrcpComponent	DIFFERENT	0.01	end=('ret',)/('ret',) [r7 = 0]
 GLDriver	R300MachineAssembler__alphaSelectForColorComponent	DIFFERENT	0.01	end=('ret',)/('ret',) [r8 = 0]
 GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	DIFFERENT	0.00	end=('ret',)/('ret',) []
-GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	DIFFERENT	0.01	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         255),              
-GLDriver	R300MachineAssembler__writeHeaderRecord	DIFFERENT	3.17	end=('ret',)/('ret',) [r3 = 2147483904,  r4 = 2250244212,  r5 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                              
+GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         255),              
+GLDriver	R300MachineAssembler__writeHeaderRecord	DIFFERENT	4.70	end=('ret',)/('ret',) [r3 = 536870946,  r4 = 1476428000,  r5 = 3229491200,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store
 GLDriver	R300VMachineAssembler__clearInstructionByte3	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	R300VMachineAssembler__clearCurrentInstruction	DIFFERENT	0.01	end=('ret',)/('ret',) []
 GLDriver	copyLaneWord	DIFFERENT	0.01	end=('ret',)/('ret',) [r5 = 1, r4 = 1]
-GLDriver	R300VMachineAssembler__appendControlFlowEntry	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 4294966947,  r4 = 0,  r5 = 0,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                               
-GLDriver	ilInstructionHeaderWordCount	EQUIVALENT-MODULO-LOADS	0.16	
-GLDriver	R520MachineAssembler__setRsColorFields	DIFFERENT	0.06	end=('ret',)/('ret',) [r7 = 29,  r3 = 4293914692,  probe = 1906414713,  r4 = 382526878,  r5 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     4293914863,  
-GLDriver	R520MachineAssembler__setRsTexCoordFields	DIFFERENT	0.12	end=('ret',)/('ret',) [r7 = 3657477632,  r3 = 1572864,  probe = 4280417897,  r5 = 194,  r4 = 398023788,  r8 = 0,  r6 = 2,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                         
-GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 263236,  r6 = 4101236321,  probe = 4118800392,  r8 = 50528256,  r4 = 4391017,  r5 = 101122,  M0 = K(BitVec(32), 0),  r1 = 1971318783]
-GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	DIFFERENT	0.02	end=('ret',)/('ret',) [r7 = 69632,  probe = 4294967083,  r8 = 3,  r4 = 500956614,  r6 = 2291140623,  r5 = 2291140624,  r1 = 4294897534,  M0 = Store(Store(Store(K(BitVec(32), 16), 4294967081, 0),      
+GLDriver	R300VMachineAssembler__appendControlFlowEntry	DIFFERENT	0.02	end=('ret',)/('ret',) [r3 = 4294966786,  r4 = 0,  r5 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     4294966850,                                     16),
+GLDriver	ilInstructionHeaderWordCount	EQUIVALENT-EXCEPT-R3R4	0.96	
+GLDriver	R520MachineAssembler__setRsColorFields	DIFFERENT	0.09	end=('ret',)/('ret',) [r3 = 4294886816,  r7 = 134163648,  probe = 4294886977,  r5 = 153,  r4 = 475354089,  r1 = 4294886688,  r6 = 0,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),              
+GLDriver	R520MachineAssembler__setRsTexCoordFields	DIFFERENT	0.09	end=('ret',)/('ret',) [r7 = 1290273279,  r3 = 3549064264,  probe = 3414818829,  r8 = 0,  r5 = 255,  r6 = 180,  r4 = 345689657,  M0 = Store(Store(Store(K(BitVec(32), 0), 3549064432, 8),                
+GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	DIFFERENT	0.03	end=('ret',)/('ret',) [r7 = 33796,  r4 = 50336651,  r6 = 1041277395,  probe = 1242624002,  r8 = 50528256,  r5 = 1946136978,  M0 = K(BitVec(32), 0),  r1 = 1593368575]
+GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	DIFFERENT	0.02	end=('ret',)/('ret',) [r7 = 8320,  probe = 4294966938,  r8 = 3,  r6 = 383089155,  r5 = 383087096,  r1 = 1925,  r4 = 977969445,  M0 = Store(Store(K(BitVec(32), 128), 4294966938, 0),             4294966
 GLDriver	R520MachineAssembler__vslot9_getRecordWordsUsed	DIFFERENT	0.00	end=('ret',)/('ret',) []
 GLDriver	R520MachineAssembler__vslot80_setRecordByte9	DIFFERENT	0.00	end=('ret',)/('ret',) []

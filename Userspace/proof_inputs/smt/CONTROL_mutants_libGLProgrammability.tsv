@@ -2,16 +2,16 @@
 libGLProgrammability	_PPParserScopeAddMacro	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4026512679,  r4 = 4278190592,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4026512693,                               181),                 
 libGLProgrammability	_PPParserAddScope	DIFFERENT	0.08	end=('ret',)/('ret',) [r3 = 3221224608,  r4 = 3221224608,  M0 = Store(Store(Store(Store(Store(K(BitVec(32), 0),                                     3221225711,                                     157)
 libGLProgrammability	_PPStreamChunkListAddChunk	DIFFERENT	0.15	end=('ret',)/('ret',) [r3 = 4294942970,  r4 = 4294942976,  M0 = Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                                     
-libGLProgrammability	_PPParserRemoveScope	DIFFERENT	0.06	end=('tail', '_PPParserScopeFree', 0)/('tail', '_PPParserScopeFree', 0) [r4 = 2147485000,  r3 = 2147483681,  M0 = Store(K(BitVec(32), 0), 2147485035, 1)]
-libGLProgrammability	_PPParserScopeRemoveIdentifier	DIFFERENT	0.06	end=('tail', '_PPParserIdentifierFree', 0)/('tail', '_PPParserIdentifierFree', 0) [r4 = 2019882734,  r3 = 2019882512,  M0 = Store(Store(K(BitVec(32), 0), 2019882768, 32),             2019882769,      
-libGLProgrammability	_PPParserScopeRemoveMacro	DIFFERENT	0.07	end=('tail', '_PPParserMacroFree', 0)/('tail', '_PPParserMacroFree', 0) [r4 = 4160733665,  r3 = 4160733431,  M0 = Store(Store(K(BitVec(32), 0), 4160733695, 64),             4160733696,             2)]
-libGLProgrammability	___lshrdi3	EQUIVALENT-EXCEPT-R3R4	0.63	
-libGLProgrammability	___ashldi3	EQUIVALENT-EXCEPT-R3R4	0.65	
-libGLProgrammability	_SetAtomValue	DIFFERENT	0.03	end=('ret',)/('ret',) [r3 = 4161010035,  r4 = 520224512,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),        
-libGLProgrammability	_GetReversedAtom	EQUIVALENT-MODULO-LOADS	0.03	
-libGLProgrammability	_op_logor	EQUIVALENT-EXCEPT-R3R4	0.02	
+libGLProgrammability	_PPParserRemoveScope	DIFFERENT	0.05	end=('tail', '_PPParserScopeFree', 0)/('tail', '_PPParserScopeFree', 0) [r4 = 4294950925,  r3 = 4294949608,  M0 = Store(K(BitVec(32), 0), 4294950960, 128)]
+libGLProgrammability	_PPParserScopeRemoveIdentifier	DIFFERENT	0.07	end=('tail', '_PPParserIdentifierFree', 0)/('tail', '_PPParserIdentifierFree', 0) [r4 = 1073743594,  r3 = 1073743372,  M0 = Store(K(BitVec(32), 0), 1073743628, 8)]
+libGLProgrammability	_PPParserScopeRemoveMacro	DIFFERENT	0.07	end=('tail', '_PPParserMacroFree', 0)/('tail', '_PPParserMacroFree', 0) [r4 = 4294966994,  r3 = 4294966760,  M0 = Store(K(BitVec(32), 0), 4294967024, 1)]
+libGLProgrammability	___lshrdi3	EQUIVALENT-EXCEPT-R3R4	0.69	
+libGLProgrammability	___ashldi3	EQUIVALENT-EXCEPT-R3R4	0.67	
+libGLProgrammability	_SetAtomValue	DIFFERENT	0.02	end=('ret',)/('ret',) [r4 = 86765791,  r3 = 1090535285,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                     
+libGLProgrammability	_GetReversedAtom	EQUIVALENT-EXCEPT-R3R4	0.03	
+libGLProgrammability	_op_logor	EQUIVALENT-EXCEPT-R3R4	0.50	
 libGLProgrammability	_op_logand	EQUIVALENT-EXCEPT-R3R4	0.02	
-libGLProgrammability	_lReadByte	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 3874488275,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),             
+libGLProgrammability	_lReadByte	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 540538368,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),                    
 libGLProgrammability	ParseBinary__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 libGLProgrammability	ParseUnary__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
 libGLProgrammability	ParseSelection__errorReportTail	INCONCLUSIVE	0.00	unsupported: unresolved tail target
@@ -37,7 +37,7 @@ libGLProgrammability	__ZN14TGenericLinkerC2Ei	INCONCLUSIVE	0.00	unsupported: op3
 libGLProgrammability	__ZN14TGenericLinkerC1Ei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN20AddressTempAllocatorC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN20AddressTempAllocatorC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN20AddressTempAllocatorC4Ev	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	DIFFERENT	0.00	different ending ('ret',) vs ('tail', 'stub:_free', 0)
+libGLProgrammability	__ZN20AddressTempAllocatorD4Ev	DIFFERENT	0.00	different ending ('ret',) vs ('tail', '_free', 0)
 libGLProgrammability	__ZN18TemporaryAllocatorC2Ev	INCONCLUSIVE	0.00	unsupported: op31 xo 467
 libGLProgrammability	__ZN11ParseSymbolC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN11ParseSymbolC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN11ParseSymbolC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN11ParseSymbolC4Ev', 0) vs ('ret',)
@@ -53,7 +53,7 @@ libGLProgrammability	__ZN16ParseSymbolTableC1Ej	INCONCLUSIVE	0.00	unsupported: o
 libGLProgrammability	__ZN22ConstantAllocationListC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN22ConstantAllocationListC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN22ConstantAllocationListC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN22ConstantAllocationListC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN22ConstantAllocationListC4Ev	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	__ZN22ConstantAllocationListD4Ev	DIFFERENT	0.00	different ending ('ret',) vs ('tail', 'stub:_free', 0)
+libGLProgrammability	__ZN22ConstantAllocationListD4Ev	DIFFERENT	0.00	different ending ('ret',) vs ('tail', '_free', 0)
 libGLProgrammability	__ZN19ParseWhileLoopStackC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN19ParseWhileLoopStackC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN19ParseWhileLoopStackC1Ev	DIFFERENT	0.00	different ending ('tail', '__ZN19ParseWhileLoopStackC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN18ParseFunctionStackC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN18ParseFunctionStackC4Ev', 0) vs ('ret',)
@@ -62,28 +62,28 @@ libGLProgrammability	__ZN17TPPStreamCompilerC2E11EShLanguagei	INCONCLUSIVE	0.00	
 libGLProgrammability	__ZN17TPPStreamCompilerC1E11EShLanguagei	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZN13FunctionTableC2Ev	DIFFERENT	0.00	different ending ('tail', '__ZN13FunctionTableC4Ev', 0) vs ('ret',)
 libGLProgrammability	__ZN13FunctionTableC4Ev	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	_InterpreterAttachEmulatorContext	DIFFERENT	0.00	different ending ('tail', 'stub:_InterpreterRasterOpMachineAttachEmulatorContext', 0) vs ('tail', '_InterpreterRasterOpMachineAttachEmulatorContext', 0)
+libGLProgrammability	_InterpreterAttachEmulatorContext	DIFFERENT	0.00	end=('tail', '_InterpreterRasterOpMachineAttachEmulatorContext', 0)/('tail', '_InterpreterRasterOpMachineAttachEmulatorContext', 0) []
 libGLProgrammability	_InterpreterTextureSamplerInitialise	DIFFERENT	0.00	end=('ret',)/('ret',) []
 libGLProgrammability	_InterpreterRasterOpMachineInitialise	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	DIFFERENT	0.00	different ending ('tail', 'stub:_PPCRasterOpMachineAttachEmulatorContext', 0) vs ('tail', '_PPCRasterOpMachineAttachEmulatorContext', 0)
+libGLProgrammability	_PPCRuntimeCompilerAttachEmulatorContext	DIFFERENT	0.00	end=('tail', '_PPCRasterOpMachineAttachEmulatorContext', 0)/('tail', '_PPCRasterOpMachineAttachEmulatorContext', 0) []
 libGLProgrammability	_PPCRuntimeCompilerSetOptionFlags	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 3660, 0),                   3663,                   0),             3662,             0)]
-libGLProgrammability	_PPCRuntimeCompilerLoop	INCONCLUSIVE	0.02	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r3 = 1073739799,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 0),                                         1073743434,               
+libGLProgrammability	_PPCRuntimeCompilerDirtyRegister	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 0,  M0 = Store(Store(Store(K(BitVec(32), 255), 3662, 0),                   3663,                   0),             3660,             0)]
+libGLProgrammability	_PPCRuntimeCompilerLoop	INCONCLUSIVE	0.01	data-address dependent (lis/PIC): end=('ret',)/('ret',) [r3 = 4294963858,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                         0),               
 libGLProgrammability	_PPCTextureSamplerInitialise	DIFFERENT	0.00	end=('ret',)/('ret',) []
 libGLProgrammability	_PPCRasterOpMachineInitialise	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	DIFFERENT	0.14	end=('ret',)/('ret',) [r4 = 2673868828,  r3 = 4026527733,  r5 = 2673868832,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                       
-libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	DIFFERENT	0.21	end=('ret',)/('ret',) [r4 = 4294967010,  r3 = 4294967272,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               4294967283,                               253),                 
-libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	DIFFERENT	0.11	end=('ret',)/('ret',) [r4 = 3221226522,  r3 = 3221226272,  M0 = Store(Store(K(BitVec(32), 0), 3221226530, 8),             3221226280,             128),  r1 = 1174635261,  probe = 3221226272]
-libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT-EXCEPT-R3R4	0.60	
+libGLProgrammability	_PPStreamChunkListInsertChunkBeforeChunk	DIFFERENT	0.48	end=('ret',)/('ret',) [r4 = 16512864,  r3 = 4294959116,  r5 = 16512869,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                     
+libGLProgrammability	_PPStreamChunkListInsertChunkAfterChunk	DIFFERENT	0.03	end=('ret',)/('ret',) [r4 = 2147483648,  r3 = 2147483908,  M0 = Store(Store(Store(Store(Store(Store(K(BitVec(32), 0),                                         2147483910,                               
+libGLProgrammability	_PPStreamChunkListRemoveChunkNoFree	DIFFERENT	0.16	end=('ret',)/('ret',) [r4 = 2147483904,  r3 = 2147483658,  M0 = Store(Store(Store(Store(K(BitVec(32), 0),                               2147483915,                               4),                   
+libGLProgrammability	_EndLocalAvailableCopyList	EQUIVALENT-EXCEPT-R3R4	1.09	
 libGLProgrammability	_HashSetIteratorSetup	DIFFERENT	0.00	end=('ret',)/('ret',) []
-libGLProgrammability	_GetValidArgs	EQUIVALENT-EXCEPT-R3R4	0.02	
-libGLProgrammability	_RegisterIsMergeable	EQUIVALENT-MODULO-LOADS	0.03	
-libGLProgrammability	_RegisterIsFixed	EQUIVALENT-MODULO-LOADS	0.03	
+libGLProgrammability	_GetValidArgs	EQUIVALENT-EXCEPT-R3R4	0.03	
+libGLProgrammability	_RegisterIsMergeable	EQUIVALENT-EXCEPT-R3R4	0.73	
+libGLProgrammability	_RegisterIsFixed	EQUIVALENT-EXCEPT-R3R4	0.74	
 libGLProgrammability	_RegisterFree	DIFFERENT	0.00	different ending ('ret',) vs ('tail', '_BitSetFree', 0)
-libGLProgrammability	_GetBlockFrom	DIFFERENT	0.05	end=('ret',)/('ret',) [r3 = 1073741795,  r4 = 333331997,  r5 = 3312616069,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                      
+libGLProgrammability	_GetBlockFrom	DIFFERENT	0.04	end=('ret',)/('ret',) [r3 = 3084910328,  r4 = 536870967,  r5 = 2449489661,  M0 = Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(Store(K(BitVec(32),                                        
 libGLProgrammability	_PPParserInherit	DIFFERENT	0.01	end=('ret',)/('ret',) []
 libGLProgrammability	__ZNSs7_M_leakEv	DIFFERENT	0.01	different ending ('tail', 'std__string___M_leak_hard', 0) vs ('ret',)
-libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT-EXCEPT-R3R4	0.01	
+libGLProgrammability	__ZNKSs4_Rep12_M_is_sharedEv	EQUIVALENT-EXCEPT-R3R4	0.72	
 libGLProgrammability	__ZNSsC1ERKSs	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC1ERKSsmm	INCONCLUSIVE	0.00	unsupported: op31 xo 339
 libGLProgrammability	__ZNSsC2EPKcRKSaIcE	INCONCLUSIVE	0.00	unsupported: op31 xo 339

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""proof_cov.py - block coverage plumbing for fnfuzz_cov (one-shot breakpoints on the stock side).
+
+  proof_cov.py blocks --ledger FNFUZZ_LEDGER.tsv --stock STOCK_MACHO --out blocks.tsv [--rows ID,ID..]
+      static CFG of every ledger row's stock function: reachable basic-block leaders -> `ID<TAB>hex,hex,...` (the FNFUZZ_COVBLOCKS file) and blocks_meta.tsv (id name size nblocks flags).
+      flags: INDIRECT (bctr/bcctr inside: jump-table targets are not recovered, so the function can never claim 100%), NOBYTES.
+  proof_cov.py merge --ledger L --meta blocks_meta.tsv --blocks blocks.tsv --hits covout.txt --out coverage.tsv
+      per row: blocks_total, blocks_hit, uncovered block addresses (hex list), flags.
+Block = maximal straight-line run starting at a leader (entry, branch target, instruction after a branch). Only blocks reachable from the entry by static successors are counted."""
+import argparse, collections, os, struct, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import machoutil
+from proof_static import decode_branch
+
+
+def cfg(words, start, want_seen=False):
+    n = len(words); end = start + 4 * n
+    leaders = {start}; seen = set(); work = [start]; flags = set()
+    while work:
+        pc = work.pop()
+        while start <= pc < end and pc not in seen:
+            seen.add(pc)
+            w = words[(pc - start) // 4]
+            op = w >> 26
+            if op in (16, 18):
+                kind, tgt, lk = decode_branch(w, pc)
+                if not lk and start <= tgt < end:
+                    leaders.add(tgt); work.append(tgt)
+                if op == 18 and not lk:
+                    if pc + 4 < end: leaders.add(pc + 4)
+                    break                       # unconditional: no fallthrough
+                if pc + 4 < end: leaders.add(pc + 4)
+                pc += 4; continue
+            if op == 19:
+                xo = (w >> 1) & 0x3ff
+                if xo in (16, 528):
+                    bo = (w >> 21) & 31
+                    if xo == 528 and not (w & 1):
+                        flags.add('INDIRECT'); break
+                    if xo == 528:
+                        flags.add('INDIRECT')       # bcctrl: a call through ctr; the callee returns here: fall through
+                    if xo == 16 and not (w & 1) and bo & 20 == 20:
+                        break                   # blr
+                    if pc + 4 < end: leaders.add(pc + 4)
+                    pc += 4; continue
+            pc += 4
+    if want_seen:
+        return sorted(l for l in leaders if l in seen), flags, seen
+    return sorted(l for l in leaders if l in seen), flags
+
+
+def main():
+    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd')
+    b = sp.add_parser('blocks'); b.add_argument('--ledger', required=True); b.add_argument('--stock', required=True); b.add_argument('--out', required=True); b.add_argument('--rows')
+    m = sp.add_parser('merge'); m.add_argument('--meta', required=True); m.add_argument('--blocks', required=True); m.add_argument('--hits', required=True); m.add_argument('--out', required=True)
+    a = ap.parse_args()
+    if a.cmd == 'blocks':
+        img = machoutil.load(a.stock); want = set(a.rows.split(',')) if a.rows else None
+        out = open(a.out, 'w'); meta = open(os.path.splitext(a.out)[0] + '_meta.tsv', 'w'); meta.write('#id\tname\tstock_addr\tsize\tnblocks\tflags\n')
+        for ln in open(a.ledger):
+            p = ln.rstrip('\n').split('\t')
+            if ln.startswith('#') or len(p) < 5: continue
+            if want and p[0] not in want: continue
+            ad, sz = int(p[2], 16), int(p[4])
+            raw = img.read(ad, sz)
+            if raw is None or len(raw) < sz:
+                meta.write('%s\t%s\t%x\t%d\t0\tNOBYTES\n' % (p[0], p[1], ad, sz)); continue
+            ws = struct.unpack('>%dI' % (sz // 4), raw[:sz - sz % 4])
+            while ws and ws[-1] == 0x60000000: ws = ws[:-1]
+            L, fl = cfg(ws, ad)
+            out.write('%s\t%s\n' % (p[0], ','.join('%x' % x for x in L)))
+            meta.write('%s\t%s\t%x\t%d\t%d\t%s\n' % (p[0], p[1], ad, sz, len(L), ','.join(sorted(fl)) or '-'))
+    elif a.cmd == 'merge':
+        blocks = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1].split(',') for l in open(a.blocks)}
+        hits = collections.defaultdict(set)
+        for l in open(a.hits):
+            q = l.split()
+            if len(q) == 4: hits[q[0]].add(q[3])
+        out = open(a.out, 'w'); out.write('#id\tname\tblocks_total\tblocks_hit\tuncovered\tflags\n')
+        for l in open(a.meta):
+            if l.startswith('#'): continue
+            p = l.rstrip('\n').split('\t'); i = p[0]
+            bl = blocks.get(i, []); h = hits.get(i, set())
+            unc = [x for x in bl if x not in h]
+            out.write('%s\t%s\t%d\t%d\t%s\t%s\n' % (i, p[1], len(bl), len(bl) - len(unc), ','.join(unc) or '-', p[5]))
+
+
+if __name__ == '__main__':
+    main()

@@ -20,11 +20,34 @@ import argparse, os, struct, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proof_static as ps  # noqa: E402
+import proof_oracle as po  # noqa: E402
 import z3  # noqa: E402
 
 M32 = 0xffffffff
+ARITY = None
 DEAD = {}      # callee name -> set of arg regs (3..10) that the callee provably overwrites before reading (straight-line prefix), both images
 _cs = None
+
+
+def dead_for(name):
+    """arg regs r3..r10 that the tail callee `name` provably never reads (before writing) in BOTH images (proof_arity.py); empty when unknown"""
+    if ARITY is None:
+        return set()
+    if name in DEAD:
+        return DEAD[name]
+    sa, ha, pa = ARITY
+    rs = []
+    for im, ar in ((sa.img, sa), (ha.img, ha)):
+        f = next((f for f in im.funcs if f[2] == name), None)
+        if f is not None:
+            rs.append(ar.reads(f[0]))
+        elif ('_' + name) in pa.KNOWN or name in pa.KNOWN:
+            k = pa.KNOWN.get(name, pa.KNOWN.get('_' + name))
+            rs.append(set(range(3, 3 + k)))
+        else:
+            rs.append(set(range(3, 11)))
+    DEAD[name] = set(range(3, 11)) - rs[0] - rs[1]
+    return DEAD[name]
 
 
 def dead_args(img, addr, size):
@@ -376,12 +399,13 @@ def check_pair(a, b, oa, ob, timeout_ms=8000):
     for i in range(8, 20):
         core.append(a.cr[i] != b.cr[i])
     if oa[0] == 'tail':
-        dd = DEAD.get(oa[1], set())
+        dd = dead_for(oa[1])
         for i in range(3, 6):
             if i not in dd:
                 core.append(a.r[i] != b.r[i])
     probe = z3.BitVec('probe', 32)
     core.append(z3.And(z3.Select(a.M, probe) != z3.Select(b.M, probe), z3.UGE(probe - (r1 - 0x1000), bv(0x1000))))
+    loads_differ = False
     slv = z3.Solver(); slv.set('timeout', timeout_ms)
     slv.add(*a.cond, *b.cond, z3.Or(*core))
     r = slv.check()
@@ -389,14 +413,14 @@ def check_pair(a, b, oa, ob, timeout_ms=8000):
         slv2 = z3.Solver(); slv2.set('timeout', timeout_ms)
         slv2.add(*a.cond, *b.cond, z3.Or(*loadcl))
         if slv2.check() == z3.sat:
-            return 'EQ-LOADS'
+            loads_differ = True
     if r == z3.sat:
         return ('DIFF', 'end=%s/%s ' % (oa, ob) + str(slv.model())[:200])
     if r != z3.unsat:
         return ('INC', 'solver unknown')
     if oa[0] == 'tail':
         slv = z3.Solver(); slv.set('timeout', timeout_ms)
-        slv.add(*a.cond, *b.cond, z3.Or(*[a.r[i] != b.r[i] for i in range(6, 11) if i not in DEAD.get(oa[1], set())] or [z3.BoolVal(False)]))
+        slv.add(*a.cond, *b.cond, z3.Or(*[a.r[i] != b.r[i] for i in range(6, 11) if i not in dead_for(oa[1])] or [z3.BoolVal(False)]))
         r = slv.check()
         if r == z3.sat:
             return 'EQ-TAILARGS'
@@ -410,7 +434,7 @@ def check_pair(a, b, oa, ob, timeout_ms=8000):
             return 'EQ-R3R4'
         if r != z3.unsat:
             return ('INC', 'solver unknown (r3/r4)')
-    return 'EQ'
+    return 'EQ-LOADS' if loads_differ else 'EQ'
 
 
 def equiv(sw, sa, simg, hw, ha, himg):
@@ -429,7 +453,8 @@ def equiv(sw, sa, simg, hw, ha, himg):
             if r == 'EQ':
                 continue
             if r in ('EQ-R3R4', 'EQ-LOADS', 'EQ-TAILARGS'):
-                verdict = r if verdict == 'EQ' else ('EQ-LOADS' if 'EQ-LOADS' in (r, verdict) else verdict)
+                rank = {'EQ': 0, 'EQ-LOADS': 1, 'EQ-TAILARGS': 2, 'EQ-R3R4': 3}
+                verdict = r if rank[r] > rank.get(verdict, 9) else verdict
                 continue
             if r[0] == 'DIFF':
                 return 'DIFFERENT', r[1]
@@ -450,6 +475,7 @@ def main():
     ap.add_argument('--list')
     ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--mutate', action='store_true')
+    ap.add_argument('--oracle', type=int, default=0, help='concrete unicorn trials cross-checking every EQUIVALENT verdict')
     ap.add_argument('--out')
     a = ap.parse_args()
     rows = {}
@@ -470,13 +496,9 @@ def main():
             hfun.setdefault(name, ad)
     head.set_funcs([(ad, nxt[ad], name) for name, ad in hfun.items()])
     stock.set_funcs([(ad, ad + sz, name) for name, (ad, sz) in rows.items()])
-    for name in list(hfun):
-        if name in rows:
-            sa_, ssz_ = rows[name]
-            ha_ = hfun[name]
-            ds = dead_args(stock, sa_, ssz_)
-            dh = dead_args(head, ha_, nxt[ha_] - ha_)
-            DEAD[name] = ds & dh
+    global ARITY
+    import proof_arity as pa
+    ARITY = (pa.Arity(stock, None), pa.Arity(head, None), pa)
     want = a.only or ([l.split()[0] for l in open(a.list)] if a.list else order)
     out = open(a.out, 'w') if a.out else sys.stdout
     out.write('#corpus\tfunction\tverdict\tseconds\tdetail\n')
@@ -491,15 +513,16 @@ def main():
         hw = ps.strip_nops(head.words(ha, nxt[ha] - ha) or [])
         if a.mutate and hw:
             # behaviour-changing mutation only: a store displacement (+0x100), else a compare immediate; functions with neither are skipped
-            idx = next((j for j, w in enumerate(hw) if (w >> 26) in (36, 38, 44, 37)), None)
+            import proof_cov as pc
             hw = list(hw)
-            if idx is not None:
-                hw[idx] ^= 0x0100
-            else:
-                idx = next((j for j, w in enumerate(hw) if (w >> 26) in (10, 11)), None)
-                if idx is None:
-                    continue
-                hw[idx] ^= 0x0100
+            _, _, reach = pc.cfg(hw, ha, True)           # mutate only code reachable from the entry (earlier mutants landed in dead bytes after a blr)
+            ok = [j for j in range(len(hw)) if (ha + 4 * j) in reach]
+            idx = next((j for j in ok if (hw[j] >> 26) in (36, 38, 44, 37)), None)
+            if idx is None:
+                idx = next((j for j in ok if (hw[j] >> 26) in (10, 11)), None)
+            if idx is None:
+                continue
+            hw[idx] ^= 0x0100
         t0 = time.time()
         try:
             v, why = equiv(sw, sa, stock, hw, ha, head)
@@ -507,6 +530,18 @@ def main():
             v, why = 'INCONCLUSIVE', 'unsupported: %s' % e
         except Exception as e:      # never let a tool error become a verdict
             v, why = 'INCONCLUSIVE', 'tool error: %r' % (e,)
+        if v.startswith('EQUIVALENT') and a.oracle:
+            try:
+                def tn(img):
+                    def f(ad):
+                        r = img.resolve(ad)
+                        return None if r is None else (r[0][5:] if r[0].startswith('stub:') else r[0], r[1])
+                    return f
+                od = po.compare(sw, sa, hw, ha, n=a.oracle, tn_s=tn(stock), tn_h=tn(head), dead_for=dead_for)
+            except Exception as e:
+                od = 'oracle error %r' % (e,)
+            if od and not (od.startswith('R3R4') and 'R3R4' in v):
+                v, why = 'ORACLE-DIFF', 'symbolic said %s but concrete run differs: %s' % (v, od)
         if ps.refs_data(sw):
             if v == 'DIFFERENT':
                 v, why = 'INCONCLUSIVE', 'data-address dependent (lis/PIC): ' + why

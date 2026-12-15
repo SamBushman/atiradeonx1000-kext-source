@@ -8,6 +8,8 @@ ATIRadeonX1000VADriver, libGL.  Target image = the head images named in Userspac
 
 STATES (only these; nothing is upgraded on inference - a function with no demonstrable evidence in a file is NO-EVIDENCE):
   PROVEN-STATIC          proof_static.py: same instruction words/registers/immediates/control flow/callee names, no data-address formation (static_class IDENT)
+  PROVEN-SEMANTIC        proof_smt.py verdict EXACTLY 'EQUIVALENT' (z3 bounded symbolic equivalence of leaf, loop-free integer code incl. dead-callee-argument analysis) cross-checked by the unicorn oracle,
+                         and the mutation control of that verdict class has no unexplained survivor (Userspace/proof_inputs/smt/README.md). Added Dec 15 on the coordinator's instruction.
   VERIFIED-DIFFERENTIAL  a differential run of THE HEAD IMAGE with: stock-copy control clean AND mismatch control differing on this function, zero unexplained DIFF,
                          AND block coverage recorded for this function (runs.tsv column cov). No coverage exists anywhere yet, so none can reach this state.
   DOCUMENTED-DEVIATION   listed in Userspace/DEVIATIONS.tsv with a TEST that is not MISSING
@@ -24,7 +26,7 @@ import argparse, collections, csv, os, re, subprocess, sys
 
 CORPORA = [('GLEngine', 'GLEngine'), ('GLDriver', 'ATIRadeonX1000GLDriver'), ('libGLProgrammability', 'libGLProgrammability'),
            ('GA', 'ATIRadeonX1000GA'), ('VA', 'ATIRadeonX1000VADriver'), ('libGL', 'libGL')]
-CLOSED = ('PROVEN-STATIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
+CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
 STATES = CLOSED + ('UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
@@ -57,7 +59,7 @@ def main():
                 fn[k]['dups'] += 1
                 continue
             fn[k] = dict(corpus=key, name=p[2], addr=p[0], size=p[1], shape='?', static='-', head='-', state='NO-EVIDENCE', evid=[], ctl=[], notes=[],
-                         diffev='NONE', tags=set(), dups=0, runs=[], smt='-')
+                         diffev='NONE', tags=set(), dups=0, runs=[], smt='-', cov=None)
             byname[p[2]].append(key)
 
     # ---- static tier
@@ -87,6 +89,10 @@ def main():
     for k, v in smt.items():
         if k in fn:
             fn[k]['smt'] = v
+            if v == 'EQUIVALENT':
+                fn[k]['tags'].add('PROVEN-SEMANTIC')
+                fn[k]['evid'].append('Userspace/proof_inputs/smt/%s.tsv' % k[0])
+                fn[k]['notes'].append('SMT strict EQUIVALENT (+ unicorn oracle 300 trials)')
 
     # ---- run ingestion (manifest = Userspace/proof_inputs/runs.tsv)
     runs_path = os.path.join(PI, 'runs.tsv')
@@ -100,15 +106,23 @@ def main():
             sl = lrows[first:first + count] if count > 0 else lrows[first:]
             names = [x[1] for x in sl]
             diffs = set()
+            uninf = set()
             for ln in open(os.path.join(PI, 'runs', diffsrc)):
                 q = ln.rstrip('\n').split('\t')
                 if len(q) >= 3 and q[0] == 'DIFF' and q[1] == diffkey:
                     diffs.add(q[2])
+                if len(q) >= 3 and q[0] == 'UNINF' and q[1] == diffkey:
+                    uninf.add(q[2])
             ok_count = (len(names) == int(sfun))
             rotd = None
             if len(r) > 15 and r[15] != '-':
-                rotd = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_rot\t')}
-                sameD = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_same\t')}
+                ck = r[16] if len(r) > 16 else ''
+                rotd = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_rot\t') or (ck and q.startswith('ROTDIFF\t%s\t' % ck))}
+                sameD = {q.split('\t')[2].rstrip('\n') for q in open(os.path.join(PI, 'runs', r[15])) if q.startswith('DIFF\tctl_same\t') or (ck and q.startswith('SAMEDIFF\t%s\t' % ck))}
+            covd = {}
+            if cov != 'none':
+                for q in read_tsv(os.path.join(PI, 'runs', cov)):
+                    covd[q[1]] = q
             cs = None
             if ctl_slice != '-':
                 cs = tuple(int(x) for x in ctl_slice.split(':'))     # first:count positions within the ledger slice list
@@ -124,10 +138,15 @@ def main():
                     continue
                 if nm in diffs:
                     f['runs'].append((run_id, 'DIFF'))
+                elif nm in uninf:
+                    f['runs'].append((run_id, 'UNINF'))
                 else:
                     inctl = cs is not None and cs[0] <= (first + pos) < cs[0] + cs[1] and (rotd is None or (nm in rotd and nm not in sameD))
                     f['runs'].append((run_id, 'AGREE-CTL' if inctl else 'AGREE'))
                 f['evid'].append(ref)
+                if nm in covd:
+                    q = covd[nm]
+                    f['cov'] = (int(q[2]), int(q[3]), q[4], q[5])
 
     # ---- evidence-text tags (UNCOVERED / not established) from the given refs and the working tree
     names_ok = {n for (c, n) in fn if len(n) >= 6}
@@ -174,12 +193,21 @@ def main():
         if runs:
             if any(s == 'DIFF' for _, s in runs):
                 f['diffev'] = 'DIFF'
+            elif all(s == 'UNINF' for _, s in runs):
+                f['diffev'] = 'UNINFORMATIVE'
             elif any(s == 'AGREE-CTL' for _, s in runs):
                 f['diffev'] = 'AGREE-CTL-NOCOV'
             else:
                 f['diffev'] = 'AGREE-NOCOV'
             f['notes'].append('runs: ' + ','.join('%s=%s' % x for x in runs))
         t = f['tags']
+        c = f['cov']
+        if f['diffev'] == 'AGREE-CTL-NOCOV' and c and c[0] > 0 and c[0] == c[1] and 'INDIRECT' not in c[3]:
+            t.add('VERIFIED-DIFFERENTIAL')
+            f['evid'].append('Userspace/proof_inputs/runs/GLEngine_head/cov_coverage.tsv')
+            f['notes'].append('control pair + 0 DIFF + %d/%d blocks hit' % (c[1], c[0]))
+        elif c and f['diffev'] in ('AGREE-CTL-NOCOV', 'AGREE-NOCOV'):
+            f['notes'].append('blocks hit %d/%d%s; uncovered: %s' % (c[1], c[0], ' (INDIRECT)' if 'INDIRECT' in c[3] else '', c[2][:200]))
         st = None
         for s in CLOSED:
             if s in t:
@@ -188,7 +216,7 @@ def main():
         if st is None:
             if 'UNCOVERED' in t:
                 st = 'UNCOVERED'
-            elif 'NOT-ESTABLISHED' in t or f['diffev'] in ('DIFF', 'AGREE-NOCOV', 'AGREE-CTL-NOCOV'):
+            elif 'NOT-ESTABLISHED' in t or f['diffev'] in ('DIFF', 'AGREE-NOCOV', 'AGREE-CTL-NOCOV', 'UNINFORMATIVE'):
                 st = 'NOT-ESTABLISHED'
                 if f['diffev'] == 'DIFF' and 'NOT-ESTABLISHED' not in t:
                     f['notes'].append('DIFF in a head-image run with no classification found in the ingested evidence')
@@ -215,7 +243,7 @@ def main():
     L.append('# Proof scoreboard (generated by Tools/userspace/proof_ledger.py - do not edit)\n')
     L.append('Repo HEAD %s; evidence refs: %s\n' % (sha, ', '.join('%s@%s' % (r, git(R, 'rev-parse', '--short', r).strip()) for r in refs) or 'working tree only'))
     L.append('## Headline\n')
-    L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
+    L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
     L.append('|---|---:|' + '---:|' * (len(STATES) + 1))
     for key, _ in CORPORA:
@@ -235,7 +263,7 @@ def main():
     L.append('')
     sm = collections.Counter((f['corpus'], f['smt']) for f in fn.values() if f['smt'] != '-')
     if sm:
-        L.append('## Semantic tier pilot (Tools/userspace/proof_smt.py; bounded z3 equivalence of leaf, loop-free, call-free integer code; NOT counted in the headline)\n')
+        L.append('## Semantic tier pilot (Tools/userspace/proof_smt.py; bounded z3 equivalence of leaf, loop-free, call-free integer code; strict EQUIVALENT counted as PROVEN-SEMANTIC, every other verdict not counted)\n')
         vs = sorted({v for (_, v) in sm})
         L.append('| corpus | tried | ' + ' | '.join(vs) + ' |')
         L.append('|---|---:|' + '---:|' * len(vs))
