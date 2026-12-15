@@ -1,0 +1,4 @@
+# gldptr_imp solo rerun with FNFUZZ_NAMEID=1 (fork G, Dec 15)
+Binary fnfuzz_Gnid4 md5 81feb061cbe29bc094ecf1a6249a2a88 (source = Tests/userspace/fnfuzz.c on this branch), F's solofull.sh unchanged except binary + FNFUZZ_NAMEID=1, 150 trials, same ledger and images as Userspace/evidence_solo_dec15/gldptr_imp.tsv. Rrot_ ran after the other three (<=3 jobs).
+Result (solo_verdicts.py): AGREE 80, DIFF 9, UNCOVERED-control-differs 3 (rows 24, 44, 91: stock vs byte-copy differ, so not judged), UNCOVERED-mismatch-no-effect 2 (rows 0, 35). Without NAMEID: AGREE 63, DIFF 26, UNCOVERED 5.
+Control: Sstok vs Rcopy differ in 0 trials for 91 of 94 rows (the 3 exceptions above are excluded from AGREE/DIFF by the script). Proven cause of the 17 rows that left DIFF: first-seen import numbering (see commit message). Cause of the 3 new control-differs rows: not established.
