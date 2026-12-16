@@ -18,7 +18,7 @@ rows=[]
 for ln in open(sys.argv[1]):
     f=ln.rstrip("\n").split("\t")
     if ln.startswith("#") or len(f)<7: continue
-    rows.append((f[0],f[1],f[6].strip()[:1]=="v"))
+    rows.append((f[0],f[1],f[6].strip()[:1] in ("v","d")))
 R,C,M=load(sys.argv[2]),load(sys.argv[3]),load(sys.argv[4])
 skip=set(l.strip() for l in open(sys.argv[5])) if len(sys.argv)>5 else set()
 idx={}

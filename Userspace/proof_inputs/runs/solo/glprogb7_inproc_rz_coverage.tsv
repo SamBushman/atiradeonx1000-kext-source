@@ -540,3 +540,5 @@
 691	__ZN9TCompilerD0Ev	3	3	-	-
 692	TCompiler__getNewCompilationAllocator	3	3	-	-
 706	__ZNSt15underflow_errorD0Ev	4	4	-	-
+509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	3	2	97c15724	-
+513	__ZNKSs4findEPKcm	2	2	-	-

@@ -85,6 +85,7 @@
 87	_DumpTokenStream	-	-	-	-	-
 88	__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable	-	-	-	-	-
 89	__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource	-	-	-	-	-
+90	__ZN13TInfoSinkBase6appendEPKc	-	-	-	-	-
 91	__ZN13TInfoSinkBase6appendEic	-	-	-	-	-
 92	__ZN13TInfoSinkBase6appendERKSs	-	-	-	-	-
 93	__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	-	-	-	-	-
@@ -322,6 +323,7 @@
 362	_HashSetFree	-	-	-	-	-
 363	_HashTableNew	-	-	-	-	-
 364	_HashTableFree	-	-	-	-	-
+366	_BuildLiveOut	-	-	-	-	-
 367	_BuildInterferenceSets	-	-	-	-	-
 368	_RegistersMerge	-	-	-	-	-
 369	_DeadCodeEliminationSimple	-	-	-	-	-

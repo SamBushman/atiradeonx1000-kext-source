@@ -350,3 +350,6 @@
 431	__ZNKSs17find_first_not_ofEPKcmm	6	6	-	-
 432	__ZNKSs16find_last_not_ofEPKcmm	9	9	-	-
 433	std__string__substr	5	2	97c15fd8,97c15fe4,97c15ff8	-
+73	_lBuildFloatValue	16	16	-	-
+92	__ZN13TInfoSinkBase6appendEPKc	11	11	-	-
+436	__ZNKSs7compareEmmPKc	13	12	97c162d0	-

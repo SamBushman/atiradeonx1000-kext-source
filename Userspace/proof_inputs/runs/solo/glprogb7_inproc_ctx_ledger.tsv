@@ -74,6 +74,7 @@
 89	_reget_token__body	-	-	-	-	-
 90	_UngetToken	-	-	-	-	-
 91	_DumpTokenStream	-	-	-	-	-
+92	__ZN13TInfoSinkBase6appendEPKc	-	-	-	-	-
 93	__ZN13TInfoSinkBase6appendEic	-	-	-	-	-
 94	__ZN13TInfoSinkBase6appendERKSs	-	-	-	-	-
 95	__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	-	-	-	-	-
@@ -325,6 +326,7 @@
 433	std__string__substr	-	-	-	-	-
 434	__ZNKSs7compareEmmRKSs	-	-	-	-	-
 435	__ZNKSs7compareEmmRKSsmm	-	-	-	-	-
+436	__ZNKSs7compareEmmPKc	-	-	-	-	-
 438	__ZNSs4_Rep10_M_destroyERKSaIcE	-	-	-	-	-
 443	__ZdlPv	-	-	-	-	-
 444	std____default_alloc_template_true_0___deallocate	-	-	-	-	-

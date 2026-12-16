@@ -213,7 +213,6 @@
 249	_InterpreterTextureSamplerInitialise	-	-	-	-	-
 252	_InterpreterTextureSamplerSampleTexel3D	-	-	-	-	-
 253	_InterpreterTextureSamplerWrapCoordinate	-	-	-	-	-
-254	_InterpreterTextureSamplerCalculateLambda1D	-	-	-	-	-
 256	_InterpreterTextureSamplerCalculateLambda3D	-	-	-	-	-
 259	_InterpreterTextureSamplerSampleTexel3DFromLevel	-	-	-	-	-
 260	_InterpreterTextureSamplerSampleTexelRECTFromLevel	-	-	-	-	-
@@ -433,9 +432,11 @@
 496	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	-	-	-	-	-
 505	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	-	-	-	-	-
 506	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	-	-	-	-	-
+509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	-	-	-	-	-
 510	__ZNSs4swapERSs	-	-	-	-	-
 511	__ZNKSs5c_strEv	-	-	-	-	-
 512	__ZNKSs4findEPKcmm	-	-	-	-	-
+513	__ZNKSs4findEPKcm	-	-	-	-	-
 514	__ZNKSs5rfindEPKcmm	-	-	-	-	-
 515	__ZNKSs5rfindEPKcm	-	-	-	-	-
 516	__ZNKSs5rfindEcm	-	-	-	-	-
