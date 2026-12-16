@@ -1,0 +1,152 @@
+#corpus	function	block	class	detail
+GLEngine	_glepAddPlugin	19e4	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glepGetPlugin	2cf4	MEM-LOAD	cmp r2 vs imm 0x0 -> block reached when (r2 ==) is FALSE; cmp r2 vs imm 0x0 -> block reached when (r2 ==) is FALSE
+GLEngine	_glepGetPlugin	2d04	AFTER-CALL	cmp r9 vs r r0 -> block reached when (r9 ==) is FALSE
+GLEngine	_gleDCBAlloc	3194	UNKNOWN	no compare for cr0.eq before 3190
+GLEngine	_gleAddEnableHashFunc	3c40	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleAddEnableHashFunc	3c48	DEAD-NO-PRED	
+GLEngine	_gleInitConstants	44b4	BIT-TEST	andi. r0 vs imm 0x10 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleCreateTextureObject	5a34	BIT-TEST	andi. r3 vs imm 0xf -> block reached when (r3 ==) is FALSE
+GLEngine	_gleCreatePluginTexture	5e3c	UNKNOWN	no compare for cr0.lt before 5e38
+GLEngine	_gleInitVertexArrayState	63ec	ARG-COMPARE	cmp r11 vs r r0 -> block reached when (r11 <) is TRUE
+GLEngine	_gleInitVertexArrayState	63f4	FALLTHRU-ONLY	falls in from 63f0; cmp r11 vs r r2 -> block reached when (r11 <) is TRUE
+GLEngine	_gleCreatePluginVertexArray	6644	UNKNOWN	no compare for cr0.lt before 6640
+GLEngine	_gleUpdateLightModelFunc	7854	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs r r2 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleUpdateLightModelFunc	7890	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleUpdateLightDirection	794c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleUpdateClipPlane	7dcc	UNKNOWN	no compare for cr0.eq before 7dc8
+GLEngine	_gleUpdateClipPlane	7df4	MEM-LOAD	cmp r0 vs r r7 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleResetVertexArrays	12858	AFTER-CALL	cmp r29 vs imm 0x0 -> block reached when (r29 ==) is FALSE
+GLEngine	_gleResetVertexArrays	1286c	UNKNOWN	no compare for cr0.lt before 12868
+GLEngine	_gleRowBytes	199e0	COMPUTED	cmp r0 vs imm 0x1a00 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleRowBytes	199e4	DEAD-NO-PRED	
+GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	1ca88	MEM-LOAD	cmpl r4 vs imm 0x7 -> block reached when (r4 >) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	1ca94	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleSetFunctionIDFromCurrent	1de84	LOOP-EXIT/BACK	bdnz/bdz at 1de80
+GLEngine	_gleDeletePluginTexture	204f4	UNKNOWN	no compare for cr0.lt before 204f0
+GLEngine	_glIsEnabled_Exec	21964	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_gleModifyPluginPipelineProgram	262ac	UNKNOWN	no compare for cr0.lt before 262a8
+GLEngine	_gleLookUpTexture3D	27420	ARG-COMPARE	cmp r4 vs r r0 -> block reached when (r4 ==) is TRUE
+GLEngine	_gleLookUpTexture3D	27434	ARG-COMPARE	cmp r4 vs r r0 -> block reached when (r4 ==) is TRUE
+GLEngine	_gleDestroyPluginVertexArray	30318	UNKNOWN	no compare for cr0.lt before 30314
+GLEngine	_gleDestroyPluginPipelineProgram	3076c	UNKNOWN	no compare for cr0.lt before 30768
+GLEngine	_gleDestroySharedState	30bd8	UNKNOWN	no compare for cr0.lt before 30bd4
+GLEngine	_gleFreeEnableHashObject	311e4	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLEngine	_gleSetEnable_LIGHT	31c90	DEAD-NO-PRED	
+GLEngine	_gleSetEnable_LIGHT	31c98	DEAD-NO-PRED	
+GLEngine	_gleSetEnable_LIGHTING	31d18	AFTER-CALL	cmp r5 vs imm 0x0 -> block reached when (r5 ==) is TRUE
+GLEngine	_glBegin_CompExec	3993c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glBegin_CompExec	39940	DEAD-NO-PRED	
+GLEngine	_gleFreeDisplayListObject	43734	MEM-LOAD	cmp r12 vs imm 0x0 -> block reached when (r12 ==) is FALSE
+GLEngine	_gleFreeDisplayListObject	43754	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLEngine	_glColor4_ListExec	43fe0	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glBegin_ListExec	44034	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleSetEnable_TEXTURE_2D	48824	MEM-LOAD	cmpl r4 vs imm 0x7 -> block reached when (r4 >) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_2D	48830	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleModifyPluginVertexArray	4f084	UNKNOWN	no compare for cr0.lt before 4f080
+GLEngine	_gleSetEnable_TEXTURE_3D	4f268	MEM-LOAD	cmpl r4 vs imm 0x7 -> block reached when (r4 >) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_3D	4f274	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleCreatePluginFence	4ff24	UNKNOWN	no compare for cr0.lt before 4ff20
+GLEngine	_gleCopyPixelMapf	504c8	CALL-RESULT	cmp r3 vs r r0 -> block reached when (r3 ==) is TRUE
+GLEngine	_gleDestroyPluginFence	505b8	UNKNOWN	no compare for cr0.lt before 505b4
+GLEngine	_gleFeedbackToken	508a0	MEM-LOAD	cmpl r9 vs r r2 -> block reached when (r9 <) is TRUE
+GLEngine	_gleBeginQuadsSelectFeedback	508d8	MEM-LOAD	cmp r0 vs imm 0x1c02 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleRTCAddAChunk_51324	51334	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleMultiTextureMatTransPtr	521ec	BIT-TEST	andi. r0 vs imm 0x1 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleMultiTextureMatTransPtr	52208	AFTER-CALL	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; andi. r0 vs imm 0x1 -> block reached when (r0 <) is TRUE
+GLEngine	_gleFogLinear	531d0	AFTER-CALL	fcmp r1 vs r r12 -> block reached when (r1 >) is TRUE
+GLEngine	_gleFogLinear	531e0	AFTER-CALL	fcmp r1 vs r r11 -> block reached when (r1 <) is TRUE
+GLEngine	_gliDestroyAllContexts	55944	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE; cmp r29 vs imm 0x0 -> block reached when (r29 ==) is FALSE
+GLEngine	_gliDestroyAllContexts	55950	DEAD-NO-PRED	
+GLEngine	_glClearIndex_Exec	59ec8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glColor3_ListExec	5a378	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3b_Exec	5a508	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3bv_Exec	5a708	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3f_CompExec	5aa58	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3fv_CompExec	5ab94	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3i_Exec	5ad38	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3iv_Exec	5af20	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3s_Exec	5b0e8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3sv_Exec	5b2d0	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3ui_Exec	5b688	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3uiv_Exec	5b848	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3us_Exec	5b9f8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor3usv_Exec	5bbc8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4b_Exec	5bdc8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4bv_Exec	5c014	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4fv_CompExec	5c318	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4i_Exec	5c4f4	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4iv_Exec	5c720	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4s_Exec	5c920	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4sv_Exec	5cb4c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4ui_Exec	5cf18	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4uiv_Exec	5d114	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4us_Exec	5d2fc	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColor4usv_Exec	5d510	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_glColorTableParameterfv_Comp	615c0	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glColorTableParameteriv_Comp	617e0	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glIsList_Exec	62ecc	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glIsFenceAPPLE_Exec	65a50	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glFrustum_ListExec	68048	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glFrustum_ListExec	6806c	MEM-LOAD	cmp r0 vs imm 0x17 -> block reached when (r0 >) is FALSE
+GLEngine	_glIsQuery_Exec	7903c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glOrtho_ListExec	79408	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glOrtho_ListExec	7942c	MEM-LOAD	cmp r0 vs imm 0x17 -> block reached when (r0 >) is FALSE
+GLEngine	_glPolygonOffset_Exec	7f320	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glSetRasterPos_ListExec	7f3b8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glGetVertexAttribPointervARB_Exec	b17a0	ARG-COMPARE	cmp r5 vs r r0 -> block reached when (r5 ==) is TRUE
+GLEngine	_glWindowPos2d_Exec	b194c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2dv_Exec	b1a50	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3d_Exec	b1b28	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3dv_Exec	b1c3c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2f_Exec	b1d30	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2fv_Exec	b1e24	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3fv_Exec	b1fe8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2i_Exec	b20cc	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2iv_Exec	b2230	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3i_Exec	b2398	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3iv_Exec	b2530	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2s_Exec	b26c8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos2sv_Exec	b282c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3s_Exec	b2994	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glWindowPos3sv_Exec	b2b2c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 <) is TRUE
+GLEngine	_glCombinerParameterfNV_Exec	b3074	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glCombinerParameterfNV_Exec	b307c	DEAD-NO-PRED	
+GLEngine	_glCombinerParameteriNV_Exec	b3314	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glCombinerParameteriNV_Exec	b331c	DEAD-NO-PRED	
+GLEngine	_glCombinerParameterfvNV_Comp	b3f24	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glCombinerStageParameterfvNV_Comp	b3fb8	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_glCombinerParameterivNV_Comp	b40a0	ARG-COMPARE	cmpl r2 vs imm 0x1 -> block reached when (r2 >) is FALSE
+GLEngine	_gleRTCAddAChunk_b50a8	b50b8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleShrinkFuncCache	c207c	DEAD-NO-PRED	
+GLEngine	_gleRTCAddAChunk_c3074	c3084	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleRTCAddAChunk_c44b8	c44c8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleRTCAddAChunk_c5ddc	c5dec	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleCreatePluginBuffer	c7140	UNKNOWN	no compare for cr0.lt before c713c
+GLEngine	_gleFreeBufferObject	c71bc	UNKNOWN	no compare for cr0.lt before c71b8
+GLEngine	_gleSetEnable_TEXTURE_1D	cb110	MEM-LOAD	cmpl r4 vs imm 0x7 -> block reached when (r4 >) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_1D	cb11c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	cb160	MEM-LOAD	cmpl r4 vs imm 0x7 -> block reached when (r4 >) is TRUE
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	cb16c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleDestroyPluginFramebuffer	cd904	UNKNOWN	no compare for cr0.lt before cd900
+GLEngine	_LFSParserAttachStream	cf0f4	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLEngine	_LFSParserCheckForNewline	cf128	MEM-LOAD	cmp r9 vs imm 0xd -> block reached when (r9 ==) is TRUE
+GLEngine	_LFSParserCheckForNewline	cf13c	COMPUTED	cmp r0 vs imm 0xa -> block reached when (r0 ==) is TRUE
+GLEngine	_LFSStreamChunkListFree	d18e0	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_LFSStreamChunkListFree	d18ec	DEAD-NO-PRED	
+GLEngine	_LFSStreamChunkListOutputDebugInfo	d1bac	MEM-LOAD	cmp r30 vs imm 0x0 -> block reached when (r30 ==) is FALSE; cmp r30 vs imm 0x0 -> block reached when (r30 ==) is FALSE
+GLEngine	_LFSStreamChunkListOutputDebugInfo	d1bb4	DEAD-NO-PRED	
+GLEngine	_gleBeginLineLoopSelectFeedback	d7b70	MEM-LOAD	cmp r0 vs imm 0x1c02 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleCreateQueryObject	e14f4	UNKNOWN	no compare for cr0.lt before e14f0
+GLEngine	_gleInsertPixel_R_Uint	e9eb4	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleInsertPixel_G_Uint	ea024	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleInsertPixel_B_Uint	ea194	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleInsertPixel_A_Uint	ea304	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleInsertPixel_L_Uint	ea474	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleInsertPixel_Depth_Uint	ea8cc	COMPUTED	fcmp r0 vs r r12 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleBeginPointsSelectFeedback	ea9c0	MEM-LOAD	cmp r0 vs imm 0x1c02 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleBeginPolygonSelectFeedback	eb8f8	MEM-LOAD	cmp r0 vs imm 0x1c02 -> block reached when (r0 ==) is TRUE
+GLEngine	_gleMultiVtxTextureCoordGenWrapEye	f6858	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleSynchronizePluginTextures	1036dc	MEM-LOAD	cmp r4 vs imm 0x0 -> block reached when (r4 ==) is FALSE
+GLEngine	_gleMultiTextureMatTrans	103aa8	BIT-TEST	andi. r0 vs imm 0x1 -> block reached when (r0 ==) is FALSE
+GLEngine	_gleMultiTextureMatTrans	103ac4	AFTER-CALL	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE; andi. r0 vs imm 0x1 -> block reached when (r0 <) is TRUE

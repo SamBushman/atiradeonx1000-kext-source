@@ -1,0 +1,196 @@
+#corpus	function	block	class	detail
+GLDriver	_gldReclaimContext	6ff0	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is TRUE; falls in from 6fec
+GLDriver	_gldDestroyPipelineProgram	959c	UNKNOWN	cmp r30 vs r r0 -> block reached when (r30 ==) is TRUE
+GLDriver	gld_computePixelStoreLayout	a764	AFTER-CALL	cmp r27 vs imm 0x1a00 -> block reached when (r27 ==) is TRUE
+GLDriver	gld_computePixelStoreLayout	a7c8	AFTER-CALL	cmp r27 vs imm 0x1a00 -> block reached when (r27 ==) is TRUE
+GLDriver	arbIrPrintSizeTypeSuffix	df94	AFTER-CALL	cmp r30 vs imm 0x0 -> block reached when (r30 ==) is TRUE
+GLDriver	arbIrPrintSizeTypeSuffix	e1b4	UNKNOWN	no compare for cr4.eq before e1b0
+GLDriver	gld_drawPixelsAtRasterPos	19900	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gld_isStampRetired	1a0e8	UNKNOWN	no compare for cr0.gt before 1a0e4
+GLDriver	gld_submitRing	1a228	UNKNOWN	no compare for cr4.eq before 1a224
+GLDriver	gld_submitRing	1a240	UNKNOWN	no compare for cr4.eq before 1a224; falls in from 1a23c
+GLDriver	glFlush_impl_withSurfaceUpdate	1a5a0	DEAD-NO-PRED	
+GLDriver	_gldFlush	1a5d4	MEM-LOAD	cmpl r0 vs r r2 -> block reached when (r0 >) is TRUE
+GLDriver	_gldFinish	1a618	DEAD-NO-PRED	
+GLDriver	gld_signalFence	1a6a8	DEAD-NO-PRED	
+GLDriver	gld_signalFence	1a6ac	ARG-COMPARE	cmpl r2 vs r r0 -> block reached when (r2 <) is TRUE; falls in from 1a6a8
+GLDriver	gld_updateYInvertedFlag	1b4bc	UNKNOWN	no compare for cr0.eq before 1b4b8
+GLDriver	_gldInitDispatch	22e14	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	_gldInitDispatch	22e94	DEAD-NO-PRED	
+GLDriver	gld_submitRingIfNeeded	2cc24	MEM-LOAD	cmpl r0 vs r r2 -> block reached when (r0 >) is TRUE
+GLDriver	gld_emitUnitClearPacket	307e4	DEAD-NO-PRED	
+GLDriver	gld_emitUnitClearPacket	307e8	ARG-COMPARE	cmpl r0 vs r r9 -> block reached when (r0 <) is TRUE; falls in from 307e4
+GLDriver	gld_emitSingleUnitBinding	3087c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gld_emitSingleUnitBinding	3088c	DEAD-NO-PRED	
+GLDriver	gldUpdateTextureTargetDirtyMask	3e200	MEM-LOAD	cmp r2 vs imm 0x0 -> block reached when (r2 ==) is FALSE
+GLDriver	gldUpdateTextureTargetDirtyMask	3e230	BIT-TEST	cmp r9 vs r r0 -> block reached when (r9 ==) is TRUE; falls in from 3e22c
+GLDriver	gld_updateFragmentProgramState	3e34c	AFTER-CALL	cmp r30 vs imm 0x0 -> block reached when (r30 ==) is FALSE
+GLDriver	fpilEmitScalarConstant	3eeb4	BIT-TEST	cmp r0 vs imm 0x1f -> block reached when (r0 >) is TRUE
+GLDriver	fpilEmitScalarConstant	3eec0	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is TRUE
+GLDriver	fpilDestroyTranslator	3f640	AFTER-CALL	cmp r30 vs imm 0x0 -> block reached when (r30 ==) is TRUE; falls in from 3f63c
+GLDriver	fpilEmitEmptyProgram	3f9ac	ARG-COMPARE	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLDriver	fragmentTranslateDdy	4032c	ARG-COMPARE	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLDriver	fragmentTranslateWhile	44c5c	ARG-COMPARE	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLDriver	gldResetProgramEntry	4a9dc	AFTER-CALL	cmp r30 vs r r0 -> block reached when (r30 ==) is TRUE
+GLDriver	gldResetProgramEntryDefaults	4aa9c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 >) is TRUE
+GLDriver	gldResetProgramEntryDefaults	4aac0	FALLTHRU-ONLY	falls in from 4aabc; cmp r0 vs r r11 -> block reached when (r0 >) is TRUE
+GLDriver	gldClearBoundSlot	4b4d0	UNKNOWN	no compare for cr0.lt before 4b4cc
+GLDriver	gldClearBoundSlot	4b4fc	UNKNOWN	no compare for cr0.lt before 4b4f8
+GLDriver	gldFlushProgramCache	4b778	AFTER-CALL	cmp r28 vs r r0 -> block reached when (r28 <) is FALSE
+GLDriver	gldValidateVertexOutputRouting	4dc08	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gldSetUnitScaleConstants	4de44	ARG-COMPARE	cmp r4 vs imm 0x0 -> block reached when (r4 ==) is FALSE
+GLDriver	ffvpSetOutputRoute	4fc98	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gldSetVertexPacketLimits	50fb0	UNKNOWN	no compare for cr0.lt before 50fac
+GLDriver	gldSetVertexPacketLimits	50ff4	UNKNOWN	no compare for cr0.lt before 50ff0
+GLDriver	extvsSetStreamAndValidate	52e98	MEM-LOAD	cmp r2 vs imm 0x0 -> block reached when (r2 ==) is FALSE
+GLDriver	extvsSetStreamAndValidate	52ea8	UNKNOWN	no compare for cr0.lt before 52ea4
+GLDriver	extvsShaderOp3Explicit	5376c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	glShaderOp3EXT_impl	54038	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gldAllocListNode	62438	UNKNOWN	no compare for cr0.lt before 62434
+GLDriver	extvsStateCacheInsert	62aa4	DEAD-NO-PRED	
+GLDriver	vpStateCacheInsert	76bb4	DEAD-NO-PRED	
+GLDriver	ctxTempListFree	77058	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	ctxTempListFree	77068	UNKNOWN	no compare for cr0.lt before 77064
+GLDriver	regBindingSet	77bfc	ARG-COMPARE	cmp r4 vs r r0 -> block reached when (r4 ==) is FALSE
+GLDriver	regBindingSet	77c00	ARG-COMPARE	cmp r7 vs imm 0x0 -> block reached when (r7 ==) is FALSE
+GLDriver	gldUpdateLodBiasField	86a34	ARG-COMPARE	cmp r5 vs imm 0x0 -> block reached when (r5 ==) is TRUE
+GLDriver	gldUpdateLodBiasField	86a44	DEAD-NO-PRED	
+GLDriver	arbAllocBindingEntry	892c4	DEAD-NO-PRED	
+GLDriver	arbfpInternParameter	8c4f4	ARG-COMPARE	cmp r11 vs imm 0x0 -> block reached when (r11 <) is TRUE
+GLDriver	arbfpInternParameter	8c538	DEAD-NO-PRED	
+GLDriver	arbfpLoadDefaultProgram	8f7d4	DEAD-NO-PRED	
+GLDriver	fpVariantProgramFree	9a9e0	UNKNOWN	no compare for cr0.lt before 9a9dc
+GLDriver	mat4StoreAtIndex	9bcb0	ARG-COMPARE	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is TRUE; falls in from 9bcac
+GLDriver	paramListCreate	9bd34	UNKNOWN	no compare for cr0.lt before 9bd30
+GLDriver	arbProgramTableInit	a0f34	UNKNOWN	no compare for cr0.lt before a0f30
+GLDriver	arbProgramTableInit	a0f50	UNKNOWN	no compare for cr0.lt before a0f4c
+GLDriver	glAlphaFragmentOp3ATI_impl	a208c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	atifsResetState	a21f8	UNKNOWN	no compare for cr0.lt before a21f4
+GLDriver	gld_isPointAttenuationActive	a367c	UNKNOWN	no compare for cr0.eq before a3678
+GLDriver	gld_isPointAttenuationActive	a369c	BIT-TEST	andi. r0 vs imm 0x80 -> block reached when (r0 ==) is FALSE; andi. r0 vs imm 0x1 -> block reached when (r0 ==) is FALSE
+GLDriver	gld_refreshActivePointMask	a46f8	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gld_refreshActivePointMask	a4710	DEAD-NO-PRED	
+GLDriver	gld_transformClipPlanes	a8a90	COMPUTED	fcmp r7 vs r r6 -> block reached when (r7 ==) is TRUE
+GLDriver	gld_commitTexEnvUnits	a9140	MEM-LOAD	cmp r5 vs imm 0x0 -> block reached when (r5 ==) is FALSE
+GLDriver	gld_commitTexEnvUnits	a91b4	MEM-LOAD	cmp r5 vs imm 0x0 -> block reached when (r5 ==) is FALSE
+GLDriver	gld_selectProgramCallback	ab91c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	gld_emitProgramConstants	b5abc	BIT-TEST	rlwinm. r29 vs imm 0x0 -> block reached when (r29 <) is TRUE
+GLDriver	gld_emitProgramConstants	b5b0c	DEAD-NO-PRED	
+GLDriver	gld_destroyUnitCmdLists	b5fdc	MEM-LOAD	cmp r4 vs imm 0x0 -> block reached when (r4 ==) is FALSE
+GLDriver	psnDecTrySwapAddressSlots	c1e48	COMPUTED	cmp r6 vs r r0 -> block reached when (r6 ==) is TRUE
+GLDriver	scCreateForContext	c7110	MEM-LOAD	cmp r3 vs imm 0x71c0 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71c2 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71c6 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71ce -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71d2 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71de -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71c4 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x71c5 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7140 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7142 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7146 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x714e -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7152 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x715e -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7144 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7145 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7148 -> block reached when (r3 ==) is TRUE; cmp r3 vs imm 0x7149 -> block reached when (r3 ==) is TRUE; falls in from c710c
+GLDriver	ilRemapSourceOperandRegister	c8774	BIT-TEST	cmp r0 vs r r2 -> block reached when (r0 ==) is TRUE
+GLDriver	ilRemapSourceOperandRegister	c87b0	BIT-TEST	cmp r0 vs r r2 -> block reached when (r0 ==) is TRUE
+GLDriver	scCompile	cd1d0	ARG-COMPARE	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is TRUE
+GLDriver	CompileInput__lacksFlag0x200000	d9f60	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	CompileInput__lacksFlag0x200000	d9f70	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is TRUE; falls in from d9f6c
+GLDriver	CompileInput__readFloatConst	d9ffc	UNCOND-JUMP	b from d9ff0; falls in from d9ff8
+GLDriver	ildisPrintUnsigned	db330	DEAD-NO-PRED	
+GLDriver	ildisPrintUnsigned	db33c	DEAD-NO-PRED	
+GLDriver	ildisPrintSampleModifiers	dcad8	DEAD-NO-PRED	
+GLDriver	ildisPrintSampleModifiers	dcae0	UNKNOWN	no compare for cr0.eq before dcadc
+GLDriver	ildisRun	e0670	MEM-LOAD	cmpl r2 vs r r0 -> block reached when (r2 <) is TRUE
+GLDriver	ildisRun	e0678	DEAD-NO-PRED	
+GLDriver	Compiler__isOptionEnabled	e0808	BIT-TEST	andi. r0 vs imm 0x1 -> block reached when (r0 ==) is FALSE
+GLDriver	Compiler__isOptionEnabled	e0810	DEAD-NO-PRED	
+GLDriver	Compiler__releaseOutputBuffer	e14a4	MEM-LOAD	cmp r4 vs imm 0x0 -> block reached when (r4 ==) is FALSE
+GLDriver	Compiler__releaseOutputBuffer	e14b8	UNKNOWN	no compare for cr0.lt before e14b4
+GLDriver	Compiler__setQueriedTableEntry4d4	e151c	UNKNOWN	no compare for cr0.lt before e1518
+GLDriver	Block__getOrAllocSlotId	e2a24	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 <) is TRUE
+GLDriver	Block__getOrAllocSlotId	e2a2c	DEAD-NO-PRED	
+GLDriver	IRInst__lastSourceKeyEquals	e2fb8	DEAD-NO-PRED	
+GLDriver	Block__appendInst	e76ac	DEAD-NO-PRED	
+GLDriver	Block__prependInst	e76e8	DEAD-NO-PRED	
+GLDriver	Block__isAncestorOf	e7914	ARG-COMPARE	cmp r4 vs r r3 -> block reached when (r4 ==) is TRUE; cmp r3 vs r r4 -> block reached when (r3 ==) is TRUE
+GLDriver	Block__nearestCommonAncestor	e7970	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	BreakOrContinueBlock__ctor_eac60	eac84	DEAD-NO-PRED	
+GLDriver	IfHeader__ctor_eb168	eb18c	DEAD-NO-PRED	
+GLDriver	FuncEndBlock__ctor_eb2b0	eb2d4	DEAD-NO-PRED	
+GLDriver	FuncEndBlock__ctor_eb378	eb39c	DEAD-NO-PRED	
+GLDriver	Program__registerFileOfIlType	ec238	MEM-LOAD	cmp r30 vs imm -0x1 -> block reached when (r30 ==) is TRUE
+GLDriver	Program__registerFileOfIlType	ec240	MEM-LOAD	cmp r30 vs imm -0x1 -> block reached when (r30 ==) is FALSE
+GLDriver	Program__freezeVRegs	ec900	DEAD-NO-PRED	
+GLDriver	IRInst__mergeDestMasksIntoFirst	f4814	MEM-LOAD	cmp r0 vs imm 0x1 -> block reached when (r0 ==) is TRUE; cmp r0 vs imm 0x1 -> block reached when (r0 ==) is TRUE
+GLDriver	DominatorTree__eval	f85b0	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	DominatorTree__eval	f85b4	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is TRUE
+GLDriver	IRInst__setOperandRef	104718	UNKNOWN	no compare for cr0.lt before 104714
+GLDriver	Inst__isBeforeOrSame	104830	UNKNOWN	cmp r2 vs r r4 -> block reached when (r2 ==) is TRUE; cmp r2 vs r r4 -> block reached when (r2 ==) is TRUE
+GLDriver	Inst__nearestCommonAncestorBlock	104894	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	Inst__nearestCommonAncestorBlock	1048bc	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE; b from 104898
+GLDriver	IRInst__appendOperandRef	105ecc	BIT-TEST	andi. r0 vs imm 0x200 -> block reached when (r0 ==) is FALSE
+GLDriver	IRInst__appendOperandRef	105ed8	DEAD-NO-PRED	
+GLDriver	IRInst__setLastOperandFromRecord	106b78	MEM-LOAD	cmp r4 vs imm 0x0 -> block reached when (r4 ==) is TRUE
+GLDriver	IRLoadConst__vslot75	1074a4	DEAD-NO-PRED	
+GLDriver	IRLoadConst__vslot75	1074c8	UNCOND-JUMP	b from 1074a4
+GLDriver	IRLoadConst__vslot55	1080a4	DEAD-NO-PRED	
+GLDriver	IRLoadConst__vslot55	1080c8	UNCOND-JUMP	b from 1080a4
+GLDriver	IRLoadConst__vslot77	108b18	DEAD-NO-PRED	
+GLDriver	IRLoadConst__vslot77	108b3c	UNCOND-JUMP	b from 108b18
+GLDriver	IRLoadConst__vslot63	108f20	DEAD-NO-PRED	
+GLDriver	IRLoadConst__vslot63	108f44	UNCOND-JUMP	b from 108f20
+GLDriver	IRLoadTemp__new_109480	1094c0	DEAD-NO-PRED	
+GLDriver	IRLoadTemp__new_109480	1094e4	UNCOND-JUMP	b from 1094c0
+GLDriver	IRLoadVertex__new_109810	109850	DEAD-NO-PRED	
+GLDriver	IRLoadVertex__new_109810	109874	UNCOND-JUMP	b from 109850
+GLDriver	IRLoadConst__vslot65	10a5e4	DEAD-NO-PRED	
+GLDriver	IRLoadConst__vslot65	10a608	UNCOND-JUMP	b from 10a5e4
+GLDriver	OpcodeTraits__flagBit0	112fa8	UNKNOWN	no compare for cr0.lt before 112fa4
+GLDriver	OpcodeTraits__getField34	113450	UNKNOWN	no compare for cr0.lt before 11344c
+GLDriver	OpcodeTraits__instFlagBit2	113494	UNKNOWN	no compare for cr0.lt before 113490
+GLDriver	Program__isPreassignedHwReg	11e968	DEAD-NO-PRED	
+GLDriver	Physical__ctor_125c8c	125cd0	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot23	126a60	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot23	126a84	UNCOND-JUMP	b from 126a60
+GLDriver	ImmedConstBuffer__vslot67	126b78	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot67	126b9c	UNCOND-JUMP	b from 126b78
+GLDriver	ImmedConstBuffer__vslot71	126c04	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot71	126c28	UNCOND-JUMP	b from 126c04
+GLDriver	ImmedConstBuffer__vslot79	12719c	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot79	1271c0	UNCOND-JUMP	b from 12719c
+GLDriver	ImmedConstBuffer__vslot39	127228	DEAD-NO-PRED	
+GLDriver	ImmedConstBuffer__vslot39	12724c	UNCOND-JUMP	b from 127228
+GLDriver	VRegPool__find	12758c	DEAD-NO-PRED	
+GLDriver	KhanVs__vslot35_publishLimitsAndBindingTables	129504	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	KhanVs__vslot35_publishLimitsAndBindingTables	12950c	FALLTHRU-ONLY	falls in from 129508; cmpl r10 vs r r0 -> block reached when (r10 <) is TRUE
+GLDriver	pass_optimize_control_flow	12abb8	UNKNOWN	no compare for cr0.lt before 12abb4
+GLDriver	Array4__contains	13040c	MEM-LOAD	cmp r0 vs r r3 -> block reached when (r0 ==) is TRUE
+GLDriver	BitSet__testAnyLane	1309a4	BIT-TEST	andi. r0 vs imm 0x1 -> block reached when (r0 ==) is FALSE
+GLDriver	IRInst__findSameClassNode	130a8c	BIT-TEST	andi. r9 vs imm 0x1 -> block reached when (r9 ==) is FALSE
+GLDriver	IRInst__findSameClassNode	130aac	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	InterferenceNode__ctor_1351c4	135218	DEAD-NO-PRED	
+GLDriver	InterferenceNode__ctor_1351c4	13523c	DEAD-NO-PRED	
+GLDriver	IRInst__chainContainsOperandSource	137ef4	AFTER-CALL	cmp r5 vs r r3 -> block reached when (r5 ==) is TRUE
+GLDriver	Program__finishUsevectorChain	138fec	UNKNOWN	no compare for cr0.lt before 138fe8
+GLDriver	Inst__extraSelectCoversDest	14a8ec	MEM-LOAD	cmp r0 vs imm 0x4 -> block reached when (r0 ==) is TRUE
+GLDriver	SwizzleTable__hashKey	172ea4	COMPUTED	cmp r0 vs r r9 -> block reached when (r0 >) is TRUE
+GLDriver	ValueKey__computeSwizzleTo	1731f0	COMPUTED	cmp r28 vs imm 0x3 -> block reached when (r28 ==) is TRUE
+GLDriver	ValueKey__computeSwizzleTo	173208	UNCOND-JUMP	b from 1731f0
+GLDriver	Compiler__findInPtrSet	173350	DEAD-NO-PRED	
+GLDriver	Compiler__exprRecordForValueNumber	173390	DEAD-NO-PRED	
+GLDriver	ValueKey__rebuild	1745d8	DEAD-NO-PRED	
+GLDriver	ValueKey__setRowLiteral	1765cc	DEAD-NO-PRED	
+GLDriver	ValueKey__rangeClassForValueNumber	176f30	DEAD-NO-PRED	
+GLDriver	ValueKey__commonLaneValue_17af58	17afe8	MEM-LOAD	cmp r4 vs imm 0x0 -> block reached when (r4 <) is TRUE
+GLDriver	ValueKey__commonLaneValue_17af58	17aff0	DEAD-NO-PRED	
+GLDriver	KhanVs__vslot27_optimizeInstruction	189524	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	KhanVs__vslot27_optimizeInstruction	189530	DEAD-NO-PRED	
+GLDriver	TypedValueArray__createForType	193c70	DEAD-NO-PRED	
+GLDriver	TypedValueArray__createForType	193c94	UNCOND-JUMP	b from 193c70
+GLDriver	DList__count	194058	MEM-LOAD	cmp r2 vs r r3 -> block reached when (r2 ==) is TRUE; cmp r2 vs r r3 -> block reached when (r2 ==) is TRUE
+GLDriver	R300MachineAssembler__rgbSelectForAlphaSource	1959cc	CALL-RESULT	cmp r3 vs imm 0x0 -> block reached when (r3 ==) is FALSE
+GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	19635c	MEM-LOAD	cmp r0 vs imm 0x2c -> block reached when (r0 ==) is TRUE
+GLDriver	R300MachineAssembler__vslot5_beginProgram	1963e8	DEAD-NO-PRED	
+GLDriver	R300MachineAssembler__vslot5_beginProgram	1963fc	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__nextInstruction	19a39c	DEAD-NO-PRED	
+GLDriver	vsSourceSelectForConstant	19a790	AFTER-CALL	fcmp r13 vs r r0 -> block reached when (r13 ==) is TRUE
+GLDriver	R300VMachineAssembler__vslot44_endLoopBody	19a974	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	R300VMachineAssembler__vslot44_endLoopBody	19a97c	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__vslot45_endLoop	19aa38	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__vslot45_endLoop	19aa60	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	19aa9c	MEM-LOAD	cmp r0 vs imm 0x0 -> block reached when (r0 ==) is FALSE
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	19aaa4	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__vslot38_appendCallEntry	19ac50	DEAD-NO-PRED	
+GLDriver	R300VMachineAssembler__getOrAllocateScratchRegister	19d450	MEM-LOAD	cmp r3 vs imm 0x0 -> block reached when (r3 <) is TRUE
+GLDriver	R300VMachineAssembler__getOrAllocateScratchRegister	19d45c	DEAD-NO-PRED	
+GLDriver	R520MachineAssembler__vslot5_beginProgram	19ef90	DEAD-NO-PRED	
+GLDriver	R520MachineAssembler__vslot5_beginProgram	19efa4	DEAD-NO-PRED	
