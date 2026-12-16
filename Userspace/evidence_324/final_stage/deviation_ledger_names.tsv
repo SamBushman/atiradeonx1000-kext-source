@@ -110,7 +110,7 @@ D28	libGLProgrammability	std____default_alloc_template_true_0____S_refill	0x97c1
 D29	libGLProgrammability	_PPParserGetPart	0x97b7d288	NO-EVIDENCE	
 D30	libGLProgrammability	TPPStreamCompiler__getConstantAsSourceVar	0x97bc84ec	NO-EVIDENCE	
 D31	libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	0x97bc8b48	NO-EVIDENCE	
-D26	GLDriver	Inst__mergeSplatSourceInsts_00151370		(not in the commit's diff; to be classified by the stock-side run)	ledger variant
-D26	GLDriver	Inst__mergeSplatSourceInsts_00151a74		(not in the commit's diff; to be classified by the stock-side run)	ledger variant
-D26	GLDriver	Inst__mergeSplatSourceInsts_001524b8		(not in the commit's diff; to be classified by the stock-side run)	ledger variant
-D26	GLDriver	Inst__mergeSplatSourceInsts_00161748		(not in the commit's diff; to be classified by the stock-side run)	ledger variant
+D26	GLDriver	Inst__mergeSplatSourceInsts_00151370		(not in the #318 diff: not a deviation; same-bug question not established, see DEVIATIONS.md 'D26 variants')	ledger variant
+D26	GLDriver	Inst__mergeSplatSourceInsts_00151a74		(not in the #318 diff: not a deviation; same-bug question not established, see DEVIATIONS.md 'D26 variants')	ledger variant
+D26	GLDriver	Inst__mergeSplatSourceInsts_001524b8		(not in the #318 diff: not a deviation; same-bug question not established, see DEVIATIONS.md 'D26 variants')	ledger variant
+D26	GLDriver	Inst__mergeSplatSourceInsts_00161748		(not in the #318 diff: not a deviation; same-bug question not established, see DEVIATIONS.md 'D26 variants')	ledger variant
