@@ -1,0 +1,32 @@
+#function	block	kind	detail
+fpilDestroyTranslator	3f640	SKIP	branch/call between load and compare
+fpilEmitEmptyProgram	3f9ac	SKIP	branch/call between load and compare
+fragmentTranslateDdy	4032c	SKIP	branch/call between load and compare
+fragmentTranslateWhile	44c5c	SKIP	branch/call between load and compare
+gldClearBoundSlot	4b4d0	SKIP	not a single conditional predecessor (0)
+gldClearBoundSlot	4b4fc	SKIP	not a single conditional predecessor (0)
+gldFlushProgramCache	4b778	SKIP	compare is cmp/reg
+gldSetVertexPacketLimits	50fb0	SKIP	not a single conditional predecessor (0)
+gldSetVertexPacketLimits	50ff4	SKIP	not a single conditional predecessor (0)
+extvsSetStreamAndValidate	52e98	PATCH	0x50002868=0x1 w1 load8 l? r3+0x1868 cmp cmp 0 rel 2 want False
+extvsSetStreamAndValidate	52ea8	SKIP	not a single conditional predecessor (0)
+gldAllocListNode	62438	SKIP	not a single conditional predecessor (0)
+ctxTempListFree	77058	SKIP	load base r30 (not the ctx r3)
+ctxTempListFree	77068	SKIP	not a single conditional predecessor (0)
+fpVariantProgramFree	9a9e0	SKIP	not a single conditional predecessor (0)
+paramListCreate	9bd34	SKIP	not a single conditional predecessor (0)
+arbProgramTableInit	a0f34	SKIP	not a single conditional predecessor (0)
+arbProgramTableInit	a0f50	SKIP	not a single conditional predecessor (0)
+atifsResetState	a21f8	SKIP	not a single conditional predecessor (0)
+gld_emitProgramConstants	b5abc	SKIP	not a single conditional predecessor (0)
+gld_emitProgramConstants	b5b0c	SKIP	not a single conditional predecessor (0)
+gld_destroyUnitCmdLists	b5fdc	SKIP	load base r30 (not the ctx r3)
+Compiler__releaseOutputBuffer	e14a4	PATCH	0x50001584=0x1 w4 load32 lwz r3+0x584 cmp cmp 0 rel 2 want False
+Compiler__releaseOutputBuffer	e14b8	SKIP	not a single conditional predecessor (0)
+Compiler__setQueriedTableEntry4d4	e151c	SKIP	not a single conditional predecessor (0)
+IRInst__setOperandRef	104718	SKIP	not a single conditional predecessor (0)
+OpcodeTraits__flagBit0	112fa8	SKIP	not a single conditional predecessor (0)
+OpcodeTraits__getField34	113450	SKIP	not a single conditional predecessor (0)
+OpcodeTraits__instFlagBit2	113494	SKIP	not a single conditional predecessor (0)
+pass_optimize_control_flow	12abb8	SKIP	not a single conditional predecessor (0)
+Program__finishUsevectorChain	138fec	SKIP	not a single conditional predecessor (0)

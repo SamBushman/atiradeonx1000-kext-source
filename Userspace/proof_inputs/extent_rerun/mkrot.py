@@ -9,12 +9,12 @@ n = len(rows); out = []
 for i, r in enumerate(rows):
     if want is not None and r[1] not in want: continue
     best = None
-    for d in range(100, n):
+    for d in range(min(100, n // 2), n):
         for j in ((i + d) % n, (i - d) % n):
             if rows[j][5] != r[5] and rows[j][1] != r[1]: best = j; break
         if best is not None: break
     if best is None:
-        for d in range(100, n):
+        for d in range(min(100, n // 2), n):
             j = (i + d) % n
             if rows[j][1] != r[1]: best = j; break
     q = list(r); q[3] = rows[best][3]; out.append('\t'.join(q) + '\n')

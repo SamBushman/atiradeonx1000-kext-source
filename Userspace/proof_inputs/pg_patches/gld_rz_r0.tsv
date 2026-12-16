@@ -1,0 +1,17 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b810
+39	gld_drawPixelsAtRasterPos	198b0	187b0	228	pnniiii	v
+89	fpilEmitScalarConstant	3eea0	43860	168	pip	v
+93	gldResetProgramEntryDefaults	4aa90	4d320	196	pp	v
+100	gldValidateVertexOutputRouting	4dbe0	51b00	76	p	v
+111	ffvpSetOutputRoute	4fc80	528d0	252	pnnnnnnn	v
+127	extvsShaderOp3Explicit	53730	563f0	132	piiiiiiiii	v
+136	glShaderOp3EXT_impl	54000	5f5c0	128	piiiii	v
+286	glAlphaFragmentOp3ATI_impl	a2050	ad040	168	piiiiiiiiiiii	v
+296	gld_refreshActivePointMask	a46d0	ae410	144	p	v
+311	gld_selectProgramCallback	ab900	b3cc0	60	p	v
+411	Block__getOrAllocSlotId	e2a04	f56d0	64	pi	i
+574	IRInst__appendOperandRef	105e9c	11a1b0	104	pi	v
+769	IRInst__findSameClassNode	130a78	145854	68	pp	i
+1029	R300VMachineAssembler__vslot44_endLoopBody	19a954	1b7624	92	p	v
+1032	R300VMachineAssembler__vslot46_leaveLoop	19aa7c	1b75c0	92	p	v
+1040	R300VMachineAssembler__getOrAllocateScratchRegister	19d430	1b47c8	68	pi	i

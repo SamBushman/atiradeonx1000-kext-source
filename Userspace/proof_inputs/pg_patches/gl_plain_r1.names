@@ -1,0 +1,7 @@
+_gleSetEnable_TEXTURE_RECTANGLE_EXT
+_gleSetEnable_TEXTURE_2D
+_gleSetEnable_TEXTURE_3D
+_glFrustum_ListExec
+_glOrtho_ListExec
+_gleSetEnable_TEXTURE_1D
+_gleSetEnable_TEXTURE_CUBE_MAP

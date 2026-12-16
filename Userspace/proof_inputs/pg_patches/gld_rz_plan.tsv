@@ -1,0 +1,153 @@
+#function	block	kind	detail
+gld_computePixelStoreLayout	a764	SKIP	branch/call between load and compare
+gld_computePixelStoreLayout	a7c8	SKIP	branch/call between load and compare
+arbIrPrintSizeTypeSuffix	df94	SKIP	branch/call between load and compare
+arbIrPrintSizeTypeSuffix	e1b4	SKIP	no compare
+gld_drawPixelsAtRasterPos	19900	PATCH	0x50003b7c=0x1 w1 load8 l? r3+0x2b7c cmp cmp 0 rel 2 want False
+gld_isStampRetired	1a0e8	SKIP	no compare
+_gldFlush	1a5d4	SKIP	compare is cmpl/reg
+gld_signalFence	1a6a8	SKIP	not a single conditional predecessor (0)
+gld_signalFence	1a6ac	SKIP	compare is cmpl/reg
+gld_updateYInvertedFlag	1b4bc	SKIP	no compare
+_gldInitDispatch	22e14	SKIP	load base r28 (not the ctx r3)
+_gldInitDispatch	22e94	SKIP	not a single conditional predecessor (0)
+gld_submitRingIfNeeded	2cc24	SKIP	compare is cmpl/reg
+gld_emitUnitClearPacket	307e4	SKIP	not a single conditional predecessor (0)
+gld_emitUnitClearPacket	307e8	SKIP	compare is cmpl/reg
+gld_emitSingleUnitBinding	3087c	SKIP	load base r30 (not the ctx r3)
+gld_emitSingleUnitBinding	3088c	SKIP	not a single conditional predecessor (0)
+gldUpdateTextureTargetDirtyMask	3e200	SKIP	load base r11 (not the ctx r3)
+gldUpdateTextureTargetDirtyMask	3e230	SKIP	compare is cmp/reg
+gld_updateFragmentProgramState	3e34c	SKIP	branch/call between load and compare
+fpilEmitScalarConstant	3eeb4	PATCH	0x50001014=0x20 w4 load32 lwz r3+0x14 cmp cmp 31 rel 1 want True
+fpilEmitScalarConstant	3eec0	PATCH	0x50001024=0x0 w4 load32 lwz r3+0x24 cmp cmp 0 rel 2 want True
+gldResetProgramEntry	4a9dc	SKIP	compare is cmp/reg
+gldResetProgramEntryDefaults	4aa9c	PATCH	0x500023b2=0x1 w1 load8 l? r3+0x13b2 cmp cmp 0 rel 1 want True
+gldResetProgramEntryDefaults	4aac0	SKIP	compare is cmp/reg
+gldValidateVertexOutputRouting	4dc08	PATCH	0x50001124=0x1 w1 load8 l? r3+0x124 cmp cmp 0 rel 2 want False
+gldSetUnitScaleConstants	4de44	SKIP	value of r4 not a plain load before compare
+ffvpSetOutputRoute	4fc98	PATCH	0x50002868=0x1 w1 load8 l? r3+0x1868 cmp cmp 0 rel 2 want False
+extvsShaderOp3Explicit	5376c	PATCH	0x50002170=0x1 w1 load8 l? r3+0x1170 cmp cmp 0 rel 2 want False
+glShaderOp3EXT_impl	54038	PATCH	0x50002170=0x1 w1 load8 l? r3+0x1170 cmp cmp 0 rel 2 want False
+extvsStateCacheInsert	62aa4	SKIP	not a single conditional predecessor (0)
+vpStateCacheInsert	76bb4	SKIP	not a single conditional predecessor (0)
+regBindingSet	77bfc	SKIP	compare is cmp/reg
+regBindingSet	77c00	SKIP	value of r7 not a plain load before compare
+gldUpdateLodBiasField	86a34	SKIP	value of r5 not a plain load before compare
+gldUpdateLodBiasField	86a44	SKIP	not a single conditional predecessor (0)
+arbAllocBindingEntry	892c4	SKIP	not a single conditional predecessor (0)
+arbfpInternParameter	8c4f4	SKIP	branch/call between load and compare
+arbfpInternParameter	8c538	SKIP	not a single conditional predecessor (0)
+arbfpLoadDefaultProgram	8f7d4	SKIP	not a single conditional predecessor (0)
+mat4StoreAtIndex	9bcb0	SKIP	value of r3 not a plain load before compare
+glAlphaFragmentOp3ATI_impl	a208c	PATCH	0x50002134=0x1 w1 load8 l? r3+0x1134 cmp cmp 0 rel 2 want False
+gld_isPointAttenuationActive	a367c	SKIP	no compare
+gld_isPointAttenuationActive	a369c	SKIP	not a single conditional predecessor (2)
+gld_refreshActivePointMask	a46f8	PATCH	0x50003768=0x1 w4 load32 lwz r3+0x2768 cmp cmp 0 rel 2 want False
+gld_refreshActivePointMask	a4710	SKIP	not a single conditional predecessor (0)
+gld_transformClipPlanes	a8a90	SKIP	compare is fcmp/reg
+gld_commitTexEnvUnits	a9140	SKIP	load base r28 (not the ctx r3)
+gld_commitTexEnvUnits	a91b4	SKIP	branch/call between load and compare
+gld_selectProgramCallback	ab91c	PATCH	0x50002868=0x1 w1 load8 l? r3+0x1868 cmp cmp 0 rel 2 want False
+psnDecTrySwapAddressSlots	c1e48	SKIP	compare is cmp/reg
+scCreateForContext	c7110	SKIP	not a single conditional predecessor (18)
+ilRemapSourceOperandRegister	c8774	SKIP	compare is cmp/reg
+ilRemapSourceOperandRegister	c87b0	SKIP	compare is cmp/reg
+scCompile	cd1d0	SKIP	value of r3 not a plain load before compare
+CompileInput__lacksFlag0x200000	d9f60	SKIP	r3 may be modified before the load
+CompileInput__lacksFlag0x200000	d9f70	SKIP	r3 may be modified before the load
+CompileInput__readFloatConst	d9ffc	SKIP	not a single conditional predecessor (0)
+ildisPrintUnsigned	db330	SKIP	not a single conditional predecessor (0)
+ildisPrintUnsigned	db33c	SKIP	not a single conditional predecessor (0)
+ildisPrintSampleModifiers	dcad8	SKIP	not a single conditional predecessor (0)
+ildisPrintSampleModifiers	dcae0	SKIP	no compare
+ildisRun	e0670	SKIP	compare is cmpl/reg
+ildisRun	e0678	SKIP	not a single conditional predecessor (0)
+Compiler__isOptionEnabled	e0808	SKIP	load base r2 (not the ctx r3)
+Compiler__isOptionEnabled	e0810	SKIP	not a single conditional predecessor (0)
+Block__getOrAllocSlotId	e2a24	PATCH	0x50001030=0xffffffff w4 load32 lwz r3+0x30 cmp cmp 0 rel 0 want True
+Block__getOrAllocSlotId	e2a2c	SKIP	not a single conditional predecessor (0)
+IRInst__lastSourceKeyEquals	e2fb8	SKIP	not a single conditional predecessor (0)
+Block__appendInst	e76ac	SKIP	not a single conditional predecessor (0)
+Block__prependInst	e76e8	SKIP	not a single conditional predecessor (0)
+Block__isAncestorOf	e7914	SKIP	not a single conditional predecessor (2)
+Block__nearestCommonAncestor	e7970	SKIP	branch/call between load and compare
+BreakOrContinueBlock__ctor_eac60	eac84	SKIP	not a single conditional predecessor (0)
+IfHeader__ctor_eb168	eb18c	SKIP	not a single conditional predecessor (0)
+FuncEndBlock__ctor_eb2b0	eb2d4	SKIP	not a single conditional predecessor (0)
+FuncEndBlock__ctor_eb378	eb39c	SKIP	not a single conditional predecessor (0)
+Program__registerFileOfIlType	ec238	SKIP	load base r4 (not the ctx r3)
+Program__registerFileOfIlType	ec240	SKIP	load base r4 (not the ctx r3)
+Program__freezeVRegs	ec900	SKIP	not a single conditional predecessor (0)
+IRInst__mergeDestMasksIntoFirst	f4814	SKIP	not a single conditional predecessor (2)
+DominatorTree__eval	f85b0	SKIP	value of r0 not a plain load before compare
+DominatorTree__eval	f85b4	SKIP	value of r0 not a plain load before compare
+Inst__isBeforeOrSame	104830	SKIP	not a single conditional predecessor (2)
+Inst__nearestCommonAncestorBlock	104894	SKIP	branch/call between load and compare
+Inst__nearestCommonAncestorBlock	1048bc	SKIP	branch/call between load and compare
+IRInst__appendOperandRef	105ecc	PATCH	0x50001014=0x200 w4 load32 lwz r3+0x14 cmp andi. 512 rel 2 want False
+IRInst__appendOperandRef	105ed8	SKIP	not a single conditional predecessor (0)
+IRInst__setLastOperandFromRecord	106b78	SKIP	load base r30 (not the ctx r3)
+IRLoadConst__vslot75	1074a4	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot75	1074c8	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot55	1080a4	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot55	1080c8	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot77	108b18	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot77	108b3c	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot63	108f20	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot63	108f44	SKIP	not a single conditional predecessor (0)
+IRLoadTemp__new_109480	1094c0	SKIP	not a single conditional predecessor (0)
+IRLoadTemp__new_109480	1094e4	SKIP	not a single conditional predecessor (0)
+IRLoadVertex__new_109810	109850	SKIP	not a single conditional predecessor (0)
+IRLoadVertex__new_109810	109874	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot65	10a5e4	SKIP	not a single conditional predecessor (0)
+IRLoadConst__vslot65	10a608	SKIP	not a single conditional predecessor (0)
+Program__isPreassignedHwReg	11e968	SKIP	not a single conditional predecessor (0)
+Physical__ctor_125c8c	125cd0	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot23	126a60	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot23	126a84	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot67	126b78	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot67	126b9c	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot71	126c04	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot71	126c28	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot79	12719c	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot79	1271c0	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot39	127228	SKIP	not a single conditional predecessor (0)
+ImmedConstBuffer__vslot39	12724c	SKIP	not a single conditional predecessor (0)
+VRegPool__find	12758c	SKIP	not a single conditional predecessor (0)
+KhanVs__vslot35_publishLimitsAndBindingTables	129504	SKIP	load base r27 (not the ctx r3)
+KhanVs__vslot35_publishLimitsAndBindingTables	12950c	SKIP	compare is cmpl/reg
+Array4__contains	13040c	SKIP	compare is cmp/reg
+BitSet__testAnyLane	1309a4	SKIP	load base r2 (not the ctx r3)
+IRInst__findSameClassNode	130a8c	PATCH	0x50001014=0x1 w4 load32 lwz r3+0x14 cmp andi. 1 rel 2 want False
+IRInst__findSameClassNode	130aac	PATCH	0x50001008=0x1 w4 load32 lwz r3+0x8 cmp cmp 0 rel 2 want False
+InterferenceNode__ctor_1351c4	13523c	SKIP	not a single conditional predecessor (0)
+IRInst__chainContainsOperandSource	137ef4	SKIP	compare is cmp/reg
+Inst__extraSelectCoversDest	14a8ec	SKIP	branch/call between load and compare
+SwizzleTable__hashKey	172ea4	SKIP	compare is cmp/reg
+Compiler__findInPtrSet	173350	SKIP	not a single conditional predecessor (0)
+Compiler__exprRecordForValueNumber	173390	SKIP	not a single conditional predecessor (0)
+ValueKey__rebuild	1745d8	SKIP	not a single conditional predecessor (0)
+ValueKey__setRowLiteral	1765cc	SKIP	not a single conditional predecessor (0)
+ValueKey__rangeClassForValueNumber	176f30	SKIP	not a single conditional predecessor (0)
+ValueKey__commonLaneValue_17af58	17afe8	SKIP	load base r29 (not the ctx r3)
+ValueKey__commonLaneValue_17af58	17aff0	SKIP	not a single conditional predecessor (0)
+KhanVs__vslot27_optimizeInstruction	189524	SKIP	branch/call between load and compare
+KhanVs__vslot27_optimizeInstruction	189530	SKIP	not a single conditional predecessor (0)
+DList__count	194058	SKIP	not a single conditional predecessor (2)
+R300MachineAssembler__rgbSelectForAlphaSource	1959cc	SKIP	branch/call between load and compare
+R300MachineAssembler__vslot5_beginProgram	1963e8	SKIP	not a single conditional predecessor (0)
+R300MachineAssembler__vslot5_beginProgram	1963fc	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__nextInstruction	19a39c	SKIP	not a single conditional predecessor (0)
+vsSourceSelectForConstant	19a790	SKIP	compare is fcmp/reg
+R300VMachineAssembler__vslot44_endLoopBody	19a974	PATCH	0x50001064=0x1 w4 load32 lwz r3+0x64 cmp cmp 0 rel 2 want False
+R300VMachineAssembler__vslot44_endLoopBody	19a97c	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__vslot45_endLoop	19aa38	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__vslot45_endLoop	19aa60	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__vslot46_leaveLoop	19aa9c	PATCH	0x50001064=0x1 w4 load32 lwz r3+0x64 cmp cmp 0 rel 2 want False
+R300VMachineAssembler__vslot46_leaveLoop	19aaa4	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__vslot38_appendCallEntry	19ac50	SKIP	not a single conditional predecessor (0)
+R300VMachineAssembler__getOrAllocateScratchRegister	19d450	PATCH	0x5000108c=0xffffffff w4 load32 lwz r3+0x8c cmp cmp 0 rel 0 want True
+R300VMachineAssembler__getOrAllocateScratchRegister	19d45c	SKIP	not a single conditional predecessor (0)
+R520MachineAssembler__vslot5_beginProgram	19ef90	SKIP	not a single conditional predecessor (0)
+R520MachineAssembler__vslot5_beginProgram	19efa4	SKIP	not a single conditional predecessor (0)

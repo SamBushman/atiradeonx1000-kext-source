@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b810
+55	extvsSetStreamAndValidate	52e60	55b80	112	pin	v	0:11cc,0:44
+292	Compiler__releaseOutputBuffer	e1484	f4630	80	p	v	0:34c

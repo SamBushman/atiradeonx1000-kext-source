@@ -1,0 +1,23 @@
+#anchor	_gliAttachDrawable	107ad8	12e420
+104	_glColor4_ListExec	43fa8	475e0	92	np	v	0:4de0
+171	_glColor3_ListExec	5a340	63f50	92	np	v	0:4de0
+172	_glColor3b_Exec	5a468	64540	196	nnnn	v	0:4de0
+173	_glColor3bv_Exec	5a650	64770	220	np	v	0:4de0
+178	_glColor3i_Exec	5ac98	64990	196	nnnn	v	0:4de0
+179	_glColor3iv_Exec	5ae74	64ba0	208	np	v	0:4de0
+180	_glColor3s_Exec	5b048	65510	196	nnnn	v	0:4de0
+181	_glColor3sv_Exec	5b224	65730	208	np	v	0:4de0
+184	_glColor3ui_Exec	5b5fc	65930	176	niii	v	0:4de0
+185	_glColor3uiv_Exec	5b7b0	65b10	188	np	v	0:4de0
+186	_glColor3us_Exec	5b964	66fa0	184	iiiiddddddddddddd	v	0:4de0
+187	_glColor3usv_Exec	5bb28	671c0	196	iiddddddddddddd	v	0:4de0
+188	_glColor4b_Exec	5bd14	65d30	216	nnnnn	v	0:4de0
+189	_glColor4bv_Exec	5bf40	65fc0	248	np	v	0:4de0
+193	_glColor4i_Exec	5c440	66240	216	nnnnn	v	0:4de0
+194	_glColor4iv_Exec	5c65c	664a0	232	np	v	0:4de0
+195	_glColor4s_Exec	5c86c	66710	216	nnnnn	v	0:4de0
+196	_glColor4sv_Exec	5ca88	66990	232	np	v	0:4de0
+198	_glColor4ui_Exec	5ce7c	66be0	192	niiii	v	0:4de0
+199	_glColor4uiv_Exec	5d068	66e10	208	np	v	0:4de0
+200	_glColor4us_Exec	5d254	68b00	204	iiiiiddddddddddddd	v	0:4de0
+201	_glColor4usv_Exec	5d458	68d60	220	iiddddddddddddd	v	0:4de0

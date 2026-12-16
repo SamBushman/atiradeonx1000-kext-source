@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b810
+89	fpilEmitScalarConstant	3eea0	43860	168	pip	v
+769	IRInst__findSameClassNode	130a78	145854	68	pp	i

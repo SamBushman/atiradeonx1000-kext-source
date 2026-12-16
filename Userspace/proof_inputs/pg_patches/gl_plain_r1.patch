@@ -1,0 +1,7 @@
+_gleSetEnable_TEXTURE_RECTANGLE_EXT	*	0x50008574	0	4
+_gleSetEnable_TEXTURE_2D	*	0x50008574	0	4
+_gleSetEnable_TEXTURE_3D	*	0x50008574	0	4
+_glFrustum_ListExec	*	0x50005ff4	17	4
+_glOrtho_ListExec	*	0x50005ff4	17	4
+_gleSetEnable_TEXTURE_1D	*	0x50008574	0	4
+_gleSetEnable_TEXTURE_CUBE_MAP	*	0x50008574	0	4

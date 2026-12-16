@@ -1,0 +1,100 @@
+#function	block	kind	detail
+_glepGetPlugin	2cf4	SKIP	not a single conditional predecessor (2)
+_glepGetPlugin	2d04	SKIP	compare is cmp/reg
+_gleInitConstants	44b4	SKIP	load base r2 (not the ctx r3)
+_gleInitVertexArrayState	63ec	SKIP	compare is cmp/reg
+_gleInitVertexArrayState	63f4	SKIP	compare is cmp/reg
+_gleUpdateLightModelFunc	7854	SKIP	not a single conditional predecessor (2)
+_gleUpdateLightModelFunc	7890	PATCH	0x50005ddc=0x1 w4 load32 lwz r3+0x4ddc cmp cmp 0 rel 2 want False
+_gleUpdateClipPlane	7dcc	SKIP	no compare
+_gleUpdateClipPlane	7df4	SKIP	compare is cmp/reg
+_gleRowBytes	199e0	SKIP	branch/call between load and compare
+_gleRowBytes	199e4	SKIP	not a single conditional predecessor (0)
+_gleSetEnable_TEXTURE_RECTANGLE_EXT	1ca88	PATCH	0x500063d4=0x8 w4 load32 lwz r3+0x53d4 cmp cmpl 7 rel 1 want True
+_gleSetEnable_TEXTURE_RECTANGLE_EXT	1ca94	PATCH	0x50008574=0x0 w4 load32 lwz r3+0x7574 cmp cmp 0 rel 2 want True
+_gleSetFunctionIDFromCurrent	1de84	SKIP	counter branch
+_glIsEnabled_Exec	21964	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_gleLookUpTexture3D	27420	SKIP	compare is cmp/reg
+_gleLookUpTexture3D	27434	SKIP	compare is cmp/reg
+_gleFreeEnableHashObject	311e4	PATCH	0x50001008=0x1 w4 load32 lwz r3+0x8 cmp cmp 0 rel 2 want False
+_gleSetEnable_LIGHT	31c90	SKIP	not a single conditional predecessor (0)
+_gleSetEnable_LIGHT	31c98	SKIP	not a single conditional predecessor (0)
+_gleSetEnable_LIGHTING	31d18	SKIP	branch/call between load and compare
+_glBegin_CompExec	3993c	PATCH	0x5000859c=0x1 w1 load8 l? r3+0x759c cmp cmp 0 rel 2 want False
+_glBegin_CompExec	39940	SKIP	not a single conditional predecessor (0)
+_glBegin_ListExec	44034	PATCH	0x5000859c=0x1 w1 load8 l? r3+0x759c cmp cmp 0 rel 2 want False
+_gleSetEnable_TEXTURE_2D	48824	PATCH	0x500063d4=0x8 w4 load32 lwz r3+0x53d4 cmp cmpl 7 rel 1 want True
+_gleSetEnable_TEXTURE_2D	48830	PATCH	0x50008574=0x0 w4 load32 lwz r3+0x7574 cmp cmp 0 rel 2 want True
+_gleSetEnable_TEXTURE_3D	4f268	PATCH	0x500063d4=0x8 w4 load32 lwz r3+0x53d4 cmp cmpl 7 rel 1 want True
+_gleSetEnable_TEXTURE_3D	4f274	PATCH	0x50008574=0x0 w4 load32 lwz r3+0x7574 cmp cmp 0 rel 2 want True
+_gleFeedbackToken	508a0	SKIP	compare is cmpl/reg
+_gleBeginQuadsSelectFeedback	508d8	PATCH	0x50005e1c=0x1c02 w4 load32 lwz r3+0x4e1c cmp cmp 7170 rel 2 want True
+_gleRTCAddAChunk_51324	51334	SKIP	not a single conditional predecessor (2)
+_gleFogLinear	531d0	SKIP	compare is fcmp/reg
+_gleFogLinear	531e0	SKIP	compare is fcmp/reg
+_gliDestroyAllContexts	55944	SKIP	not a single conditional predecessor (2)
+_gliDestroyAllContexts	55950	SKIP	not a single conditional predecessor (0)
+_glClearIndex_Exec	59ec8	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glColor3f_CompExec	5aa58	SKIP	load base r30 (not the ctx r3)
+_glColor3fv_CompExec	5ab94	SKIP	load base r30 (not the ctx r3)
+_glColor4fv_CompExec	5c318	SKIP	load base r30 (not the ctx r3)
+_glColorTableParameterfv_Comp	615c0	SKIP	branch/call between load and compare
+_glColorTableParameteriv_Comp	617e0	SKIP	branch/call between load and compare
+_glIsList_Exec	62ecc	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glIsFenceAPPLE_Exec	65a50	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glFrustum_ListExec	68048	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glFrustum_ListExec	6806c	PATCH	0x50005ff4=0x17 w4 load32 lwz r3+0x4ff4 cmp cmp 23 rel 1 want False
+_glIsQuery_Exec	7903c	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glOrtho_ListExec	79408	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glOrtho_ListExec	7942c	PATCH	0x50005ff4=0x17 w4 load32 lwz r3+0x4ff4 cmp cmp 23 rel 1 want False
+_glPolygonOffset_Exec	7f320	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glSetRasterPos_ListExec	7f3b8	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glGetVertexAttribPointervARB_Exec	b17a0	SKIP	compare is cmp/reg
+_glWindowPos2d_Exec	b194c	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2dv_Exec	b1a50	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3d_Exec	b1b28	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3dv_Exec	b1c3c	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2f_Exec	b1d30	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2fv_Exec	b1e24	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3fv_Exec	b1fe8	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2i_Exec	b20cc	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2iv_Exec	b2230	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3i_Exec	b2398	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3iv_Exec	b2530	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2s_Exec	b26c8	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos2sv_Exec	b282c	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3s_Exec	b2994	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glWindowPos3sv_Exec	b2b2c	PATCH	0x50005a10=0xffff w2 load16 l? r3+0x4a10 cmp cmp 0 rel 0 want True
+_glCombinerParameterfNV_Exec	b3074	SKIP	value of r2 not a plain load before compare
+_glCombinerParameterfNV_Exec	b307c	SKIP	not a single conditional predecessor (0)
+_glCombinerParameteriNV_Exec	b3314	SKIP	value of r2 not a plain load before compare
+_glCombinerParameteriNV_Exec	b331c	SKIP	not a single conditional predecessor (0)
+_glCombinerParameterfvNV_Comp	b3f24	SKIP	branch/call between load and compare
+_glCombinerStageParameterfvNV_Comp	b3fb8	SKIP	branch/call between load and compare
+_glCombinerParameterivNV_Comp	b40a0	SKIP	branch/call between load and compare
+_gleRTCAddAChunk_b50a8	b50b8	SKIP	not a single conditional predecessor (2)
+_gleShrinkFuncCache	c207c	SKIP	not a single conditional predecessor (0)
+_gleRTCAddAChunk_c3074	c3084	SKIP	not a single conditional predecessor (2)
+_gleRTCAddAChunk_c44b8	c44c8	SKIP	not a single conditional predecessor (2)
+_gleRTCAddAChunk_c5ddc	c5dec	SKIP	not a single conditional predecessor (2)
+_gleSetEnable_TEXTURE_1D	cb110	PATCH	0x500063d4=0x8 w4 load32 lwz r3+0x53d4 cmp cmpl 7 rel 1 want True
+_gleSetEnable_TEXTURE_1D	cb11c	PATCH	0x50008574=0x0 w4 load32 lwz r3+0x7574 cmp cmp 0 rel 2 want True
+_gleSetEnable_TEXTURE_CUBE_MAP	cb160	PATCH	0x500063d4=0x8 w4 load32 lwz r3+0x53d4 cmp cmpl 7 rel 1 want True
+_gleSetEnable_TEXTURE_CUBE_MAP	cb16c	PATCH	0x50008574=0x0 w4 load32 lwz r3+0x7574 cmp cmp 0 rel 2 want True
+_LFSParserAttachStream	cf0f4	PATCH	0x50001014=0x1 w4 load32 lwz r3+0x14 cmp cmp 0 rel 2 want False
+_LFSParserCheckForNewline	cf128	SKIP	branch/call between load and compare
+_LFSParserCheckForNewline	cf13c	SKIP	load base r2 (not the ctx r3)
+_LFSStreamChunkListFree	d18e0	SKIP	not a single conditional predecessor (2)
+_LFSStreamChunkListFree	d18ec	SKIP	not a single conditional predecessor (0)
+_LFSStreamChunkListOutputDebugInfo	d1bac	SKIP	not a single conditional predecessor (2)
+_LFSStreamChunkListOutputDebugInfo	d1bb4	SKIP	not a single conditional predecessor (0)
+_gleBeginLineLoopSelectFeedback	d7b70	PATCH	0x50005e1c=0x1c02 w4 load32 lwz r3+0x4e1c cmp cmp 7170 rel 2 want True
+_gleInsertPixel_R_Uint	e9eb4	SKIP	compare is fcmp/reg
+_gleInsertPixel_G_Uint	ea024	SKIP	compare is fcmp/reg
+_gleInsertPixel_B_Uint	ea194	SKIP	compare is fcmp/reg
+_gleInsertPixel_A_Uint	ea304	SKIP	compare is fcmp/reg
+_gleInsertPixel_L_Uint	ea474	SKIP	compare is fcmp/reg
+_gleInsertPixel_Depth_Uint	ea8cc	SKIP	compare is fcmp/reg
+_gleBeginPointsSelectFeedback	ea9c0	PATCH	0x50005e1c=0x1c02 w4 load32 lwz r3+0x4e1c cmp cmp 7170 rel 2 want True
+_gleBeginPolygonSelectFeedback	eb8f8	PATCH	0x50005e1c=0x1c02 w4 load32 lwz r3+0x4e1c cmp cmp 7170 rel 2 want True
+_gleSynchronizePluginTextures	1036dc	SKIP	load base r30 (not the ctx r3)

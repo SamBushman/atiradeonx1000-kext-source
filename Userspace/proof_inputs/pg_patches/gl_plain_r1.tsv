@@ -1,0 +1,8 @@
+#anchor	_gliAttachDrawable	107ad8	12e420
+104	_gleSetEnable_TEXTURE_RECTANGLE_EXT	1ca7c	1e2f0	80	nin	v
+292	_gleSetEnable_TEXTURE_2D	48818	4f800	80	nin	v
+329	_gleSetEnable_TEXTURE_3D	4f25c	572b0	80	nin	v
+729	_glFrustum_ListExec	68030	73b40	360	iiddddddddddd	v
+980	_glOrtho_ListExec	793f0	891b0	360	iidddddddddd	v
+2010	_gleSetEnable_TEXTURE_1D	cb104	e5240	80	nin	v
+2011	_gleSetEnable_TEXTURE_CUBE_MAP	cb154	e52a0	76	nin	v

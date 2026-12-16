@@ -1,0 +1,53 @@
+#function	block	kind	detail
+_glepAddPlugin	19e4	SKIP	not a single conditional predecessor (2)
+_gleDCBAlloc	3194	SKIP	no compare
+_gleAddEnableHashFunc	3c40	SKIP	value of r0 not a plain load before compare
+_gleAddEnableHashFunc	3c48	SKIP	not a single conditional predecessor (0)
+_gleCreateTextureObject	5a34	SKIP	branch/call between load and compare
+_gleCreatePluginTexture	5e3c	SKIP	not a single conditional predecessor (0)
+_gleCreatePluginVertexArray	6644	SKIP	not a single conditional predecessor (0)
+_gleUpdateLightDirection	794c	SKIP	load base r30 (not the ctx r3)
+_gleResetVertexArrays	12858	SKIP	branch/call between load and compare
+_gleResetVertexArrays	1286c	SKIP	not a single conditional predecessor (0)
+_gleDeletePluginTexture	204f4	SKIP	not a single conditional predecessor (0)
+_gleModifyPluginPipelineProgram	262ac	SKIP	not a single conditional predecessor (0)
+_gleDestroyPluginVertexArray	30318	SKIP	not a single conditional predecessor (0)
+_gleDestroyPluginPipelineProgram	3076c	SKIP	not a single conditional predecessor (0)
+_gleDestroySharedState	30bd8	SKIP	not a single conditional predecessor (0)
+_gleFreeDisplayListObject	43734	SKIP	load base r30 (not the ctx r3)
+_gleFreeDisplayListObject	43754	SKIP	load base r29 (not the ctx r3)
+_glColor4_ListExec	43fe0	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_gleModifyPluginVertexArray	4f084	SKIP	not a single conditional predecessor (0)
+_gleCreatePluginFence	4ff24	SKIP	not a single conditional predecessor (0)
+_gleCopyPixelMapf	504c8	SKIP	compare is cmp/reg
+_gleDestroyPluginFence	505b8	SKIP	not a single conditional predecessor (0)
+_gleMultiTextureMatTransPtr	521ec	SKIP	branch/call between load and compare
+_gleMultiTextureMatTransPtr	52208	SKIP	branch/call between load and compare
+_glColor3_ListExec	5a378	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3b_Exec	5a508	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3bv_Exec	5a708	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3i_Exec	5ad38	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3iv_Exec	5af20	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3s_Exec	5b0e8	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3sv_Exec	5b2d0	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3ui_Exec	5b688	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3uiv_Exec	5b848	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3us_Exec	5b9f8	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor3usv_Exec	5bbc8	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4b_Exec	5bdc8	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4bv_Exec	5c014	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4i_Exec	5c4f4	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4iv_Exec	5c720	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4s_Exec	5c920	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4sv_Exec	5cb4c	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4ui_Exec	5cf18	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4uiv_Exec	5d114	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4us_Exec	5d2fc	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_glColor4usv_Exec	5d510	PATCH	0x50005df8=0x1 w1 load8 l? r3+0x4df8 cmp cmp 0 rel 2 want False
+_gleCreatePluginBuffer	c7140	SKIP	not a single conditional predecessor (0)
+_gleFreeBufferObject	c71bc	SKIP	not a single conditional predecessor (0)
+_gleDestroyPluginFramebuffer	cd904	SKIP	not a single conditional predecessor (0)
+_gleCreateQueryObject	e14f4	SKIP	not a single conditional predecessor (0)
+_gleMultiVtxTextureCoordGenWrapEye	f6858	SKIP	load base r30 (not the ctx r3)
+_gleMultiTextureMatTrans	103aa8	SKIP	branch/call between load and compare
+_gleMultiTextureMatTrans	103ac4	SKIP	branch/call between load and compare
