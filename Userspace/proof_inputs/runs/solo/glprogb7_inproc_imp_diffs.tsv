@@ -361,5 +361,3 @@ ROTDIFF	glprogb7_inproc_imp	_ClearDestedOpRegisters
 ROTDIFF	glprogb7_inproc_imp	_ClearRegisterState
 ROTDIFF	glprogb7_inproc_imp	_EmulateOp
 ROTDIFF	glprogb7_inproc_imp	_DetectConstantLoopsSimple
-ROTDIFF	glprogb7_inproc_imp	_UnrollConstantLoopsSimple
-ROTDIFF	glprogb7_inproc_imp	_UnrollConstantLoopSimple

@@ -28,6 +28,9 @@ def from_verdicts(a):
     rows = [r for r in allr if r[0] != 'id']
     # in-process format has columns id name verdict common informative n14_excluded control_differ mismatch_differ real_differ (9); older has 8 (control at 5)
     sh = 1 if (hdr and len(hdr) >= 9) else 0
+    if sh:   # in-process verdicts: only AGREE / DIFF rows are evidence; AGREE with < 50 common trials and every UNCOVERED-*/NO-ROT-CONTROL-* row is left out of the run
+        rows = [r for r in rows if r[2] == 'DIFF' or (r[2] == 'AGREE' and int(r[3]) >= 50)]
+        a.trials = str(min([int(r[3]) for r in rows if r[2] == 'AGREE'] + [150]))
     led = os.path.join(a.outdir, a.run_id + '_ledger.tsv')
     with open(led, 'w') as o:
         for r in rows: o.write('\t'.join([r[0], r[1], '-', '-', '-', '-', '-']) + '\n')
@@ -42,7 +45,7 @@ def from_verdicts(a):
     rel = lambda p: os.path.relpath(p, os.path.join(os.path.dirname(a.manifest), 'runs'))
     with open(a.manifest, 'a') as m:
         m.write('\t'.join([a.run_id, a.corpus, rel(led), '0', '0', 'solo', str(len(rows)), str(nd), a.run_id, rel(dpath), 'yes', '0:%d' % len(rows), a.coverage, a.ref,
-                           'F solo-mode verdicts (one image per process); AGREE+clean control+differing mismatch', rel(dpath), a.run_id]) + '\n')
+                           'F solo-mode verdicts (one image per process); AGREE+clean control+differing mismatch', rel(dpath), a.run_id, a.trials]) + '\n')
     print('%s: %d rows, DIFF %d' % (a.run_id, len(rows), nd))
 
 

@@ -286,13 +286,10 @@ ROTDIFF	glprogb7_inproc_ctx	_RecordFunctionCall
 ROTDIFF	glprogb7_inproc_ctx	_ClearJumpTable
 ROTDIFF	glprogb7_inproc_ctx	_AddOpToJumpTable
 ROTDIFF	glprogb7_inproc_ctx	_AddToAvailableCopyTable
-UNINF	glprogb7_inproc_ctx	_LocalCopyPropagator
 ROTDIFF	glprogb7_inproc_ctx	_BitSetNew
 ROTDIFF	glprogb7_inproc_ctx	_BitSetFree
 ROTDIFF	glprogb7_inproc_ctx	_BitSetSetSizeEquals
 ROTDIFF	glprogb7_inproc_ctx	_BitSetAndEquals
-SAMEDIFF	glprogb7_inproc_ctx	_BitSetAndNotEquals
-ROTDIFF	glprogb7_inproc_ctx	_BitSetAndNotEquals
 ROTDIFF	glprogb7_inproc_ctx	_BitSetOrEquals
 ROTDIFF	glprogb7_inproc_ctx	_BitSetXorEquals
 ROTDIFF	glprogb7_inproc_ctx	_BitSetCopyEquals
@@ -330,7 +327,6 @@ ROTDIFF	glprogb7_inproc_ctx	_PPParserExpandMacro
 ROTDIFF	glprogb7_inproc_ctx	_PPParserBuildErrorString
 ROTDIFF	glprogb7_inproc_ctx	_glp_dtostr
 ROTDIFF	glprogb7_inproc_ctx	std__string___M_check
-UNINF	glprogb7_inproc_ctx	__ZNSs6assignEPKcm
 ROTDIFF	glprogb7_inproc_ctx	__ZNSsaSEPKc
 ROTDIFF	glprogb7_inproc_ctx	__ZNSs7replaceEmmPKcm
 ROTDIFF	glprogb7_inproc_ctx	__ZNSs5eraseEmm
