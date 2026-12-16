@@ -44,6 +44,7 @@ Test status codes: **SELF** = test has expected values and prints OK/WRONG or RE
 
 ## Known non-deviations kept on purpose (listed so nobody 'fixes' them)
 - #339: stock libGLProgrammability hangs in glLinkProgram on mutually recursive GLSL functions; the rebuilt image reproduces the hang (faithful).
+- D15/D16: faults on garbage (stock returns -1). `FindAttribBindingLocationByName` / `FindClientUniformBindingLocationByName` (4 fnfuzz rows glprog ctx 220/223, imp 181/184): after the stock lookup misses, the head's added column search walks the hash chains of the other buckets (`found+0xc` hash word). On the harness' random arenas the bucket words are small integers or random words (all 39 differing trials fault at `lwz r0,12(r29/r30)`, EA-12 = 0x1..0x4d or random 32-bit) where the stock returns 0xffffffff. Not reachable with a real table: `BindingTable` ctor zeroes every bucket of the +0x10 table, `Binding` ctor zeroes the next-in-hash word, the insert paths set it to NULL or a Binding, and bucket count/slots are fixed at construction. Documented, no code change (evidence: Userspace/evidence_324/final_stage/glprog_cand, rows glprog_ctx:220 etc.).
 - #321: `_PPCRuntimeCompilerGetOffsetInRegister` reads past its 36-byte copy in both images (stock bug, not fixed; labelled stock-driver-bug).
 - #23 defect 1 pre-#27 note: the black-draw root cause was GLEngine (D20), not the scheduler.
 - #73 (open): exception handling beyond stock's abort-only behaviour: not implemented.
