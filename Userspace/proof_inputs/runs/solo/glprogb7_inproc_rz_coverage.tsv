@@ -370,7 +370,7 @@
 426	_GetRegisterIndicies	9	9	-	-
 427	_GetRegister	10	8	97c08ff8,97c09004	SWITCH
 428	_RegistersReplace	36	11	97c09970,97c09980,97c099a4,97c099b4,97c099b8,97c099bc,97c099d0,97c099e0,97c09a00,97c09a44,97c09a48,97c09a5c,97c09a64,97c09a6c,97c09a7c,97c09a94,97c09aa0,97c09aac,97c09abc,97c09ad4,97c09ae0,97c09aec,97c09af4,97c09b08,97c09b0c	-
-429	_RegisterIsMergeable	4	2	97c09dc8,97c09dd4	-
+429	_RegisterIsMergeable	4	4	-	-
 430	_RegisterIsFixed	4	4	-	-
 432	_RegisterVectorIsFixed	10	5	97c09f68,97c09f70,97c09f78,97c09f80,97c09f88	-
 433	_RegisterFree	2	2	-	-

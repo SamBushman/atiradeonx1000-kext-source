@@ -1,0 +1,93 @@
+#function	block	kind	detail
+_PPParserScopeFindIdentifier	97b7eb7c	SKIP	not a single conditional predecessor (0)
+_PPParserScopeFindMacro	97b802ec	SKIP	not a single conditional predecessor (0)
+_PPStreamChunkGetStream	97b82488	SKIP	branch/call between load and compare
+_PPStreamChunkGetStream	97b8249c	SKIP	not a single conditional predecessor (0)
+_GetChunkAllocationSize	97b82634	SKIP	value of r4 not a plain load before compare
+_PPStreamGetTexOperationCount	97b84bd8	SKIP	load base r9 (not the ctx r3)
+_LookUpAddStringHash	97b85b58	SKIP	not a single conditional predecessor (0)
+_GetAtomString	97b85c64	SKIP	compare is cmp/reg
+_PopScope	97b8a09c	SKIP	load base r2 (not the ctx r3)
+_AddSymbol	97b8a208	SKIP	not a single conditional predecessor (0)
+_AddSymbol	97b8a218	SKIP	not a single conditional predecessor (0)
+__ZN13TParseContext14boolErrorCheckEiRK11TPublicType	97b9bb88	SKIP	load base r5 (not the ctx r3)
+yy_switch_to_buffer	97bad99c	SKIP	branch/call between load and compare
+yy_create_buffer	97bada84	SKIP	no compare
+yy_delete_buffer	97badb14	SKIP	compare is cmp/reg
+yy_delete_buffer	97badb48	SKIP	no compare
+yy_flush_buffer	97badbf4	SKIP	compare is cmp/reg
+yy_scan_buffer	97badc5c	SKIP	no compare
+_DecLineNumber	97bae628	SKIP	branch/call between load and compare
+__ZeqRK7BindingS1_	97bb00bc	SKIP	compare is cmp/reg
+__ZeqRK7BindingS1_	97bb00c8	SKIP	not a single conditional predecessor (0)
+BindingTable__NextAttribRequestBinding	97bb0a00	SKIP	no compare
+BindingTable__NextAttribBinding	97bb0edc	SKIP	no compare
+BindingTable__NextUniformBinding	97bb172c	SKIP	no compare
+TGenericLinker__getTableString	97bb9680	SKIP	not a single conditional predecessor (0)
+TemporaryAllocator__releaseTemporary	97bba0ec	SKIP	branch/call between load and compare
+ParseSymbol__RemoveArrayIndex	97bbad08	SKIP	load base r2 (not the ctx r3)
+ParseOperand__GetLogicalSize	97bbbdd0	SKIP	not a single conditional predecessor (0)
+ParseSymbolTable__NextSymbol	97bbd7bc	SKIP	no compare
+ParseSymbolTable__FindNextParamSymbolByName	97bbda14	SKIP	branch/call between load and compare
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_S2_	97bc8224	SKIP	not a single conditional predecessor (0)
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	97bc82e0	SKIP	branch/call between load and compare
+__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	97bc82ec	SKIP	counter branch
+FunctionTable__findFunction	97bccd08	SKIP	compare is cmp/reg
+_PPCRuntimeCompilerSaveAllTemporariesToMemory	97bd93d8	SKIP	branch/call between load and compare
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes	97bd9c64	SKIP	load base r29 (not the ctx r3)
+_PPCRuntimeCompilerWriteDestinationNO	97bdae90	SKIP	not a single conditional predecessor (0)
+_PPCRasterOpMachineUpdateStencilBufferRTCAV	97be5550	SKIP	not a single conditional predecessor (0)
+_PPCRasterOpMachineUpdateStencilBufferRTCAV	97be5674	SKIP	not a single conditional predecessor (0)
+_glpWriteSizeTypePrecision	97be6250	SKIP	branch/call between load and compare
+_glpWriteSizeTypePrecision	97be626c	SKIP	not a single conditional predecessor (2)
+_glpWriteSourceOperandExtendedSwizzle	97be7bcc	SKIP	branch/call between load and compare
+_glpWriteSourceOperandExtendedSwizzle	97be7be0	SKIP	branch/call between load and compare
+_PPStreamChunkListInsertChunkBeforeChunk	97bf0f54	SKIP	compare is cmp/reg
+_PPStreamChunkListInsertChunkAfterChunk	97bf0fc8	SKIP	compare is cmp/reg
+_renumberLabels	97bf1f78	SKIP	branch/call between load and compare
+_glpSourceComponents	97bf2f20	SKIP	branch/call between load and compare
+_glpWriteDestinationOperand_97bf3658	97bf371c	SKIP	branch/call between load and compare
+_glpWriteDestinationOperand_97bf3658	97bf3738	SKIP	not a single conditional predecessor (2)
+_glpUniformsToFloats	97c05b38	SKIP	branch/call between load and compare
+_glpUniformsToFloats	97c05b50	SKIP	branch/call between load and compare
+_UpdateACUsingAvailableCopyTable	97c06894	SKIP	load base r30 (not the ctx r3)
+_UpdateACUsingAvailableCopyTable	97c068e4	SKIP	load base r11 (not the ctx r3)
+_EndLocalAvailableCopyList	97c075d8	SKIP	not a single conditional predecessor (14)
+_HashSetIteratorNext	97c08a38	SKIP	not a single conditional predecessor (2)
+_GetValidArgs	97c08e38	SKIP	value of r2 not a plain load before compare
+_GetRegister	97c08ff8	SKIP	not a single conditional predecessor (0)
+_GetRegister	97c09004	SKIP	not a single conditional predecessor (0)
+_RegisterIsMergeable	97c09dc8	PATCH	0x50001014=0x1 w4 load32 lwz r3+0x14 cmp cmp 1 rel 2 want True
+_RegisterIsMergeable	97c09dd4	PATCH	0x50001018=0x0 w4 load32 lwz r3+0x18 cmp cmp 0 rel 2 want True
+_UpdateScope	97c0f074	SKIP	not a single conditional predecessor (0)
+_UpdateScope	97c0f084	SKIP	not a single conditional predecessor (0)
+_PPParserParseAddressSourceVar	97c11a40	SKIP	r3 may be modified before the load
+__ZNKSs7_M_foldEmm	97c13364	SKIP	compare is cmpl/reg
+__ZNSs6appendERKSsmm	97c149e8	SKIP	not a single conditional predecessor (0)
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	SKIP	not a single conditional predecessor (0)
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	SKIP	not a single conditional predecessor (0)
+__ZNKSs17find_first_not_ofEcm	97c15e5c	SKIP	compare is cmp/reg
+__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	97c16870	SKIP	not a single conditional predecessor (0)
+__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	97c1688c	SKIP	not a single conditional predecessor (0)
+__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	97c17254	SKIP	not a single conditional predecessor (2)
+check_exception_spec	97c1990c	SKIP	not a single conditional predecessor (0)
+check_exception_spec	97c19914	SKIP	branch/call between load and compare
+___cxa_get_globals_fast	97c1a0f0	SKIP	load base r2 (not the ctx r3)
+_uw_update_context	97c1b774	SKIP	not a single conditional predecessor (0)
+___deregister_frame	97c1c85c	SKIP	not a single conditional predecessor (0)
+_classify_object_over_fdes	97c1ce00	SKIP	branch/call between load and compare
+_classify_object_over_fdes	97c1ce3c	SKIP	branch/call between load and compare
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	97c30b14	SKIP	no compare
+std___Rb_tree_base_iterator___M_decrement	97c310f8	SKIP	compare is cmp/reg
+std___Rb_tree_base_iterator___M_decrement	97c31148	SKIP	not a single conditional predecessor (2)
+std___Rb_tree_rotate_left	97c31524	SKIP	compare is cmp/reg
+std___Rb_tree_rotate_left	97c3153c	SKIP	compare is cmp/reg
+std___Rb_tree_rotate_right	97c31580	SKIP	compare is cmp/reg
+std___Rb_tree_rotate_right	97c31598	SKIP	compare is cmp/reg
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317ac	SKIP	not a single conditional predecessor (0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317b0	SKIP	compare is cmp/reg
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendEPKcm	97c33000	SKIP	not a single conditional predecessor (0)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	97c331b4	SKIP	not a single conditional predecessor (0)
+std___Rb_tree_base_iterator___M_increment	97c34208	SKIP	not a single conditional predecessor (2)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	SKIP	not a single conditional predecessor (0)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	SKIP	not a single conditional predecessor (0)
