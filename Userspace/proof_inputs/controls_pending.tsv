@@ -1,4 +1,1 @@
 #corpus	function	note
-GLDriver	ValueKey__computeSwizzleTo	COVERED-CONTROLS-PENDING: closed on the 1,000-trial dir300 rz run (seed offset 5000); its controls are from F solo run on different inputs; closed again when dir300_g3 (same inputs) gives stock-copy 0 differ and rotated differs
-GLDriver	TypedValueArray__createForType	COVERED-CONTROLS-PENDING: closed on the 1,000-trial dir300 rz run (seed offset 5000); its controls are from F solo run on different inputs; closed again when dir300_g3 (same inputs) gives stock-copy 0 differ and rotated differs
-GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	COVERED-CONTROLS-PENDING: closed on the 1,000-trial dir300 rz run (seed offset 5000); its controls are from F solo run on different inputs; closed again when dir300_g3 (same inputs) gives stock-copy 0 differ and rotated differs
