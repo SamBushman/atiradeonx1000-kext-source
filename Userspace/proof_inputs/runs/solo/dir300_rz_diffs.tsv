@@ -4,7 +4,7 @@ UNINF	dir300_rz	_gldInitDispatch
 UNINF	dir300_rz	gld_emitUnitClearPacket
 UNINF	dir300_rz	gld_emitSingleUnitBinding
 UNINF	dir300_rz	fpilEmitScalarConstant
-DIFF	dir300_rz	ffvpSetOutputRoute
+DIFF-INRUN-HARNESS	dir300_rz	ffvpSetOutputRoute
 UNINF	dir300_rz	extvsStateCacheInsert
 UNINF	dir300_rz	vpStateCacheInsert
 UNINF	dir300_rz	arbfpLoadDefaultProgram
@@ -41,7 +41,7 @@ UNINF	dir300_rz	Compiler__exprRecordForValueNumber
 UNINF	dir300_rz	ValueKey__rebuild
 UNINF	dir300_rz	ValueKey__setRowLiteral
 UNINF	dir300_rz	DList__count
-DIFF	dir300_rz	R300MachineAssembler__rgbSelectForAlphaSource
+DIFF-INRUN-HARNESS	dir300_rz	R300MachineAssembler__rgbSelectForAlphaSource
 UNINF	dir300_rz	R300MachineAssembler__vslot5_beginProgram
 UNINF	dir300_rz	R300VMachineAssembler__nextInstruction
 UNINF	dir300_rz	R300VMachineAssembler__vslot38_appendCallEntry
