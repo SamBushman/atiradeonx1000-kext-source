@@ -1,0 +1,6 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+IMP _glLinkProgramARB_Exec                   live 112/150 trials (1 ended in a fault in both images), 3756 calls, imports: pthread_mutex_unlock pthread_mutex_lock free malloc ShGetInfoLog ShGetAttribLocation ShGetActiveAttrib ShGetUniformLocation ShGetActiveUniform PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate glpPPShaderLinearizeStreamMgr PPStreamDuplicate PPStreamGetStream ShGetPPStreamManager ShGetNumShaderLocalParams ShGetShaderLocalParamRemapTable ShGetActiveUserUniformsSize ShGetMaxAttributeLength ShGetNumActiveAttributes ShGetMaxUniformLength ShGetNumActiveUniforms ShLink PPEmulatorProgramFree ShGetUniformTypeInfo PPStreamChunkListGetMaxIndex PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: PASS
