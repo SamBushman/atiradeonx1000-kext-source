@@ -1,0 +1,31 @@
+_FinalCPP	{'10': 150}
+_CPPdefine	{'10': 150}
+_CPPundef	{'10': 150}
+_CPPelse	{'10': 150}
+_eval	{'10': 150}
+_CPPif	{'10': 150}
+_CPPifdef	{'10': 150}
+_CPPline	{'10': 150}
+_CPPerror	{'10': 150}
+_CPPpragma	{'10': 150}
+_CPPversion	{'10': 150}
+_CPPextension	{'10': 150}
+_readCPPline	{'10': 150}
+TIntermediate__addAssign	{'10': 150}
+TIntermediate__addConstantUnion	{'10': 150}
+TIntermediate__addLoop	{'10': 150}
+__ZN7TSymbolC4ERKS_	{'10': 105, '11': 45}
+TVariable__clone	{'10': 150}
+TFunction__clone	{'10': 150}
+PaParseStrings	{'10': 150}
+yyerror	{'10': 150}
+PaParseComment	{'10': 150}
+_CPPDebugLogMsg	{'10': 150}
+_CPPShInfoLogMsg	{'10': 150}
+_CPPErrorToInfoLog	{'10': 150}
+TPPStreamCompiler__getVertex	{'10': 150}
+TPPStreamCompiler__getPosition	{'10': 150}
+TPPStreamCompiler__newTemporary	{'10': 150}
+TPPStreamCompiler__newAddressTemp	{'10': 150}
+TPPStreamCompiler__newReturnValue	{'10': 150}
+TPPStreamCompiler__constructReplicate	{'11': 59, '10': 91}
