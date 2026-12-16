@@ -1,0 +1,1418 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+  [stock call 1] PPEmulatorProgramFree(50013880 9 a 0 50012e14 5000f818 500139b0 24)
+      -> ffffffff
+  [stock call 2] free(50013970 5001fffc f767814f 4c957f2d bb1282f8 bfffdad8 9fc 0)
+      -> 0
+  [stock call 3] free(50013930 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d51c
+  [stock call 4] free(500138f0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 9
+  [stock call 5] free(500138c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129db14
+  [stock call 6] PPEmulatorProgramFree(50013ef0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] free(50014020 5001fffc f767814f 4c957f2d c4badae2 bfffdad8 9fc 0)
+      -> 129d300
+  [stock call 8] free(50013f60 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] free(50013fa0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 1
+  [stock call 10] free(50013fe0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc28
+  [stock call 11] free(50013f30 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 12] malloc(4 fb04 fefefeff 80808080 0 bfffdad8 500140a4 0)
+      -> 0
+  [stock call 13] ShLink(50014060 50016010 1 2226a1ea f84a5fc0 bfffdad8 500140b0 0)
+      -> e
+  [stock call 14] free(50016010 5001fffc f767814f 4c957f2d ed53ae61 bfffdad8 9fc 0)
+      -> 0
+  [stock call 15] ShGetNumActiveUniforms(50014060 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetMaxUniformLength(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 17] ShGetNumActiveAttributes(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 3
+  [stock call 18] ShGetMaxAttributeLength(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 19] ShGetActiveUserUniformsSize(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 20] ShGetShaderLocalParamRemapTable(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d410
+  [stock call 21] ShGetShaderLocalParamRemapTable(50014060 1 f767814f 4c957f2d 3f6b198a bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] malloc(20 5001fffc f767814f 4c957f2d 8fc88dde bfffdad8 9fc 0)
+      -> 3
+  [stock call 23] ShGetNumShaderLocalParams(50014060 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 24] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129cfac
+  [stock call 25] ShGetNumShaderLocalParams(50014060 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 26] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 27] ShGetPPStreamManager(50014060 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500151c0
+  [stock call 28] PPStreamGetStream(500151c0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 29] malloc(50 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 5
+  [stock call 30] PPStreamGetStream(500151c0 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 31] PPStreamDuplicate(500151c0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50015200
+  [stock call 32] glpPPShaderLinearizeStreamMgr(50015200 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> ffffffff
+  [stock call 33] PPEmulatorProgramCreate(ffffffff 5001fffc f767814f 4c957f2d 9d785933 bfffdad8 9fc 0)
+      -> 500155a0
+  [stock call 34] PPStreamChunkListGetMaxIndex(50015240 50001000 50015200 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 35] PPEmulatorProgramInitialiseHandleBanks(500155a0 4 5 1 0 bfffda58 50015430 0)
+      -> 0
+  [stock call 36] PPStreamChunkGetStream(bfffe530 500152a0 50015200 bfffe540 0 bfffda58 500158d0 5001550c)
+      -> 10
+  [stock call 37] PPStreamChunkGetStream(bfffe530 500152e0 50015200 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 38] PPStreamChunkGetStream(bfffe530 50015320 50015200 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 39] PPEmulatorProgramConvertFromPPStream(500155a0 50015200 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 40] PPStreamFree(50015200 5001fffc f767814f 4c957f2d d5cdb84f bfffdad8 9fc 0)
+      -> 129dd58
+  [stock call 41] ShGetPPStreamManager(50014060 1 22f9454 1 8fd8079a 500160f8 50013340 1)
+      -> 0
+  [stock call 42] ShGetUniformTypeInfo(50014060 0 0 bfffe510 bfffe514 bfffe4d0 50013a30 bfffe510)
+      -> 129d5dc
+  [stock call 43] ShGetUniformTypeInfo(50014060 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 1
+  [stock call 44] ShGetInfoLog(50014060 5001fffc 1 4c957f2d db8459cb 8b30 0 8b31)
+      -> 129dea4
+  [stock call 45] free(50013300 80808000 480 80808080 0 9 129dea4 0)
+      -> 0
+  [stock call 1] PPEmulatorProgramFree(50013880 9 a 0 50012e14 5000f818 500139b0 24)
+      -> ffffffff
+  [stock call 2] free(50013970 5001fffc f767814f 4c957f2d bb1282f8 bfffdad8 9fc 0)
+      -> 0
+  [stock call 3] free(50013930 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d51c
+  [stock call 4] free(500138f0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 9
+  [stock call 5] free(500138c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129db14
+  [stock call 6] PPEmulatorProgramFree(50013ef0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] free(50014020 5001fffc f767814f 4c957f2d c4badae2 bfffdad8 9fc 0)
+      -> 129d300
+  [stock call 8] free(50013f60 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] free(50013fa0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 1
+  [stock call 10] free(50013fe0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc28
+  [stock call 11] free(50013f30 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 12] malloc(4 fb04 fefefeff 80808080 0 bfffdad8 500140a4 0)
+      -> 0
+  [stock call 13] ShLink(50014060 50016010 1 2226a1ea f84a5fc0 bfffdad8 500140b0 0)
+      -> e
+  [stock call 14] free(50016010 5001fffc f767814f 4c957f2d ed53ae61 bfffdad8 9fc 0)
+      -> 0
+  [stock call 15] ShGetNumActiveUniforms(50014060 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetMaxUniformLength(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 17] ShGetNumActiveAttributes(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 3
+  [stock call 18] ShGetMaxAttributeLength(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 19] ShGetActiveUserUniformsSize(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 20] ShGetShaderLocalParamRemapTable(50014060 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d410
+  [stock call 21] ShGetShaderLocalParamRemapTable(50014060 1 f767814f 4c957f2d 3f6b198a bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] malloc(20 5001fffc f767814f 4c957f2d 8fc88dde bfffdad8 9fc 0)
+      -> 3
+  [stock call 23] ShGetNumShaderLocalParams(50014060 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 24] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129cfac
+  [stock call 25] ShGetNumShaderLocalParams(50014060 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 26] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 27] ShGetPPStreamManager(50014060 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500151c0
+  [stock call 28] PPStreamGetStream(500151c0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 29] malloc(50 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 5
+  [stock call 30] PPStreamGetStream(500151c0 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 31] PPStreamDuplicate(500151c0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50015200
+  [stock call 32] glpPPShaderLinearizeStreamMgr(50015200 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> ffffffff
+  [stock call 33] PPEmulatorProgramCreate(ffffffff 5001fffc f767814f 4c957f2d 9d785933 bfffdad8 9fc 0)
+      -> 500155a0
+  [stock call 34] PPStreamChunkListGetMaxIndex(50015240 50001000 50015200 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 35] PPEmulatorProgramInitialiseHandleBanks(500155a0 4 5 1 0 bfffda58 50015430 0)
+      -> 0
+  [stock call 36] PPStreamChunkGetStream(bfffe530 500152a0 50015200 bfffe540 0 bfffda58 500158d0 5001550c)
+      -> 10
+  [stock call 37] PPStreamChunkGetStream(bfffe530 500152e0 50015200 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 38] PPStreamChunkGetStream(bfffe530 50015320 50015200 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 39] PPEmulatorProgramConvertFromPPStream(500155a0 50015200 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 40] PPStreamFree(50015200 5001fffc f767814f 4c957f2d d5cdb84f bfffdad8 9fc 0)
+      -> 129dd58
+  [stock call 41] ShGetPPStreamManager(50014060 1 22f9454 1 8fd8079a 500160f8 50013340 1)
+      -> 0
+  [stock call 42] ShGetUniformTypeInfo(50014060 0 0 bfffe510 bfffe514 bfffe4d0 50013a30 bfffe510)
+      -> 129d5dc
+  [stock call 43] ShGetUniformTypeInfo(50014060 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 1
+  [stock call 44] ShGetInfoLog(50014060 5001fffc 1 4c957f2d db8459cb 8b30 0 8b31)
+      -> 129dea4
+  [stock call 45] free(50013300 80808000 480 80808080 0 9 129dea4 0)
+      -> 0
+  [rebuilt call 1] PPEmulatorProgramFree(50013880 9 a 0 50012e14 4 9 500132a0)
+      -> ffffffff
+  [rebuilt call 2] free(50013970 5001fffc f767814f 4c957f2d bb1282f8 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 3] free(50013930 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d51c
+  [rebuilt call 4] free(500138f0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 9
+  [rebuilt call 5] free(500138c0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129db14
+  [rebuilt call 6] PPEmulatorProgramFree(50013ef0 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 0
+  [rebuilt call 7] free(50014020 5001fffc f767814f 4c957f2d c4badae2 bfffda08 9fc 0)
+      -> 129d300
+  [rebuilt call 8] free(50013f60 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 9] free(50013fa0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 10] free(50013fe0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dc28
+  [rebuilt call 11] free(50013f30 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 12] malloc(4 fb04 fefefeff 80808080 0 bfffda08 500140a4 0)
+      -> 0
+  [rebuilt call 13] ShLink(50014060 50016010 1 2226a1ea f84a5fc0 500132e4 500140a0 1)
+      -> e
+  [rebuilt call 14] free(50016010 5001fffc f767814f 4c957f2d ed53ae61 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 15] ShGetNumActiveUniforms(50014060 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 16] ShGetMaxUniformLength(50014060 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 8
+  [rebuilt call 17] ShGetNumActiveAttributes(50014060 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 18] ShGetMaxAttributeLength(50014060 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 4
+  [rebuilt call 19] ShGetActiveUserUniformsSize(50014060 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 20] ShGetShaderLocalParamRemapTable(50014060 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d410
+  [rebuilt call 21] ShGetShaderLocalParamRemapTable(50014060 1 f767814f 4c957f2d 3f6b198a bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 22] malloc(20 5001fffc f767814f 4c957f2d 8fc88dde bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 23] ShGetNumShaderLocalParams(50014060 0 fefefeff 80808080 6d bfffda08 2 0)
+      -> 2
+  [rebuilt call 24] malloc(20 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129cfac
+  [rebuilt call 25] ShGetNumShaderLocalParams(50014060 1 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 26] malloc(20 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 27] ShGetPPStreamManager(50014060 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 500151c0
+  [rebuilt call 28] PPStreamGetStream(500151c0 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 29] malloc(50 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 5
+  [rebuilt call 30] PPStreamGetStream(500151c0 500160c0 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 31] PPStreamDuplicate(500151c0 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 50015200
+  [rebuilt call 32] glpPPShaderLinearizeStreamMgr(50015200 f9 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> ffffffff
+  [rebuilt call 33] PPEmulatorProgramCreate(ffffffff 5001fffc f767814f 4c957f2d 9d785933 bfffda08 9fc 0)
+      -> 500155a0
+  [rebuilt call 34] PPStreamChunkListGetMaxIndex(50015240 50001000 50015200 80808080 50 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 35] PPEmulatorProgramInitialiseHandleBanks(500155a0 4 5 1 0 bfffd928 50015430 0)
+      -> 0
+  [rebuilt call 36] PPStreamChunkGetStream(bfffe3f8 500152a0 50015200 bfffe408 0 500158a0 500158d0 0)
+      -> 10
+  [rebuilt call 37] PPStreamChunkGetStream(bfffe3f8 500152e0 50015200 bfffe408 0 bfffd928 500159c0 0)
+      -> 0
+  [rebuilt call 38] PPStreamChunkGetStream(bfffe3f8 50015320 50015200 bfffe408 0 bfffd928 500159b0 0)
+      -> 0
+  [rebuilt call 39] PPEmulatorProgramConvertFromPPStream(500155a0 50015200 0 bfffe40c bfffe414 bfffd928 500159b0 0)
+      -> 0
+  [rebuilt call 40] PPStreamFree(50015200 5001fffc f767814f 4c957f2d d5cdb84f bfffda08 9fc 0)
+      -> 129dd58
+  [rebuilt call 41] ShGetPPStreamManager(50014060 1 f767814f 1 0 50016100 50013340 0)
+      -> 0
+  [rebuilt call 42] ShGetUniformTypeInfo(50014060 0 0 bfffe3f8 bfffe3fc 0 500132de bfffe3b8)
+      -> 129d5dc
+  [rebuilt call 43] ShGetUniformTypeInfo(50014060 1 0 bfffe3f8 bfffe3fc bfffd868 9fc 0)
+      -> 1
+  [rebuilt call 44] ShGetInfoLog(50014060 bfffe524 500132e4 8b30 8b31 1 0 1)
+      -> 129dea4
+  [rebuilt call 45] free(50013300 80808000 480 80808080 0 9 129dea4 0)
+      -> 0
+  [stock call 1] pthread_mutex_lock(50011828 7 ffffffff fffffffb 0 12896030 50006830 b393b20a)
+      -> 0
+  [stock call 2] free(500146b0 7 f767814f 4c957f2d 232007f6 5000f818 9fc 1c)
+      -> 129d8c8
+  [stock call 3] PPEmulatorProgramFree(50013c60 fb04 fefefeff 80808080 0 bfffdad8 50013d90 0)
+      -> 129db28
+  [stock call 4] free(50013d50 5001fffc f767814f 4c957f2d 3badb89 bfffdad8 9fc 0)
+      -> 0
+  [stock call 5] free(50013cd0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dd58
+  [stock call 6] free(50013d10 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] free(50013ca0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d324
+  [stock call 8] PPEmulatorProgramFree(500142d0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129da30
+  [stock call 9] free(50014340 5001fffc f767814f 4c957f2d 2780a99d bfffdad8 9fc 0)
+      -> 0
+  [stock call 10] free(50014380 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d8bc
+  [stock call 11] free(50014310 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dbfc
+  [stock call 12] free(500136e0 8080 5000000 80808080 2 640a0000 230dfcc 0)
+      -> 129d094
+  [stock call 13] malloc(3f fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d4b4
+  [stock call 14] pthread_mutex_unlock(50011828 230dfce 0 fefefeff 80808080 a 5001604e 6f686b64)
+      -> 4
+  [stock call 1] pthread_mutex_lock(50011828 7 ffffffff fffffffb 0 12896030 50006830 b393b20a)
+      -> 0
+  [stock call 2] free(500146b0 7 f767814f 4c957f2d 232007f6 5000f818 9fc 1c)
+      -> 129d8c8
+  [stock call 3] PPEmulatorProgramFree(50013c60 fb04 fefefeff 80808080 0 bfffdad8 50013d90 0)
+      -> 129db28
+  [stock call 4] free(50013d50 5001fffc f767814f 4c957f2d 3badb89 bfffdad8 9fc 0)
+      -> 0
+  [stock call 5] free(50013cd0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dd58
+  [stock call 6] free(50013d10 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] free(50013ca0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d324
+  [stock call 8] PPEmulatorProgramFree(500142d0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129da30
+  [stock call 9] free(50014340 5001fffc f767814f 4c957f2d 2780a99d bfffdad8 9fc 0)
+      -> 0
+  [stock call 10] free(50014380 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d8bc
+  [stock call 11] free(50014310 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dbfc
+  [stock call 12] free(500136e0 8080 5000000 80808080 2 640a0000 230dfcc 0)
+      -> 129d094
+  [stock call 13] malloc(3f fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d4b4
+  [stock call 14] pthread_mutex_unlock(50011828 230dfce 0 fefefeff 80808080 a 5001604e 6f686b64)
+      -> 4
+  [rebuilt call 1] pthread_mutex_lock(50011828 7 ffffffff fffffffb 0 12896030 50006830 b393b20a)
+      -> 0
+  [rebuilt call 2] free(500146b0 7 f767814f 4c957f2d 232007f6 bfffda08 500136b8 50013680)
+      -> 129d8c8
+  [rebuilt call 3] PPEmulatorProgramFree(50013c60 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129db28
+  [rebuilt call 4] free(50013d50 5001fffc f767814f 4c957f2d 3badb89 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 5] free(50013cd0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dd58
+  [rebuilt call 6] free(50013d10 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 7] free(50013ca0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d324
+  [rebuilt call 8] PPEmulatorProgramFree(500142d0 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129da30
+  [rebuilt call 9] free(50014340 5001fffc f767814f 4c957f2d 2780a99d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 10] free(50014380 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d8bc
+  [rebuilt call 11] free(50014310 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dbfc
+  [rebuilt call 12] free(500136e0 8080 5000000 80808080 2 640a0000 2593568 0)
+      -> 129d094
+  [rebuilt call 13] malloc(3f fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d4b4
+  [rebuilt call 14] pthread_mutex_unlock(50011828 259356a 0 fefefeff 80808080 a 50006148 6f686b64)
+      -> 4
+  [stock call 1] free(500128b0 1 6 7ffffff 0 5000f818 5 4)
+      -> 1
+  [stock call 2] PPEmulatorProgramFree(50011e20 fb04 fefefeff 80808080 0 bfffdad8 50011fd0 0)
+      -> 129d82c
+  [stock call 3] free(50011e60 5001fffc f767814f 4c957f2d d50d6dc0 bfffdad8 9fc 0)
+      -> 129db94
+  [stock call 4] free(50011f90 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 5] free(50011f50 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc8c
+  [stock call 6] free(50011ed0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc58
+  [stock call 7] free(50011f10 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d934
+  [stock call 8] free(50011ea0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d1e4
+  [stock call 9] free(50012510 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d750
+  [stock call 10] free(50012580 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> a
+  [stock call 11] free(500125c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d1f8
+  [stock call 12] free(50012550 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129daec
+  [stock call 13] malloc(c fb04 fefefeff 80808080 0 bfffdad8 5001264c 0)
+      -> 129d5ec
+  [stock call 14] ShLink(50012600 50016010 3 8d48f8 428b3dfc bfffdad8 50012810 0)
+      -> 129d77c
+  [stock call 15] free(50016010 5001fffc f767814f 4c957f2d 825abeeb bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetNumActiveUniforms(50012600 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 17] ShGetMaxUniformLength(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 18] ShGetNumActiveAttributes(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 3
+  [stock call 19] ShGetMaxAttributeLength(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> c
+  [stock call 20] ShGetActiveUserUniformsSize(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 21] ShGetShaderLocalParamRemapTable(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129cfc0
+  [stock call 22] ShGetShaderLocalParamRemapTable(50012600 1 f767814f 4c957f2d 61be122b bfffdad8 9fc 0)
+      -> 129d1f4
+  [stock call 23] malloc(20 5001fffc f767814f 4c957f2d aed62494 bfffdad8 9fc 0)
+      -> 1
+  [stock call 24] ShGetNumShaderLocalParams(50012600 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 25] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d9b0
+  [stock call 26] ShGetNumShaderLocalParams(50012600 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 27] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 28] ShGetPPStreamManager(50012600 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500128f0
+  [stock call 29] PPStreamGetStream(500128f0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 30] malloc(50 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129dbe8
+  [stock call 31] PPStreamGetStream(500128f0 500160a0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 32] PPStreamDuplicate(500128f0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50012930
+  [stock call 33] glpPPShaderLinearizeStreamMgr(50012930 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 34] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 6073586c bfffdad8 9fc 0)
+      -> 50012c90
+  [stock call 35] PPStreamChunkListGetMaxIndex(50012970 50001000 50012930 80808080 50 bfffdad8 9fc 0)
+      -> 1
+  [stock call 36] PPEmulatorProgramInitialiseHandleBanks(50012c90 2 2 1 5 bfffda58 50012ae0 0)
+      -> 129d944
+  [stock call 37] PPStreamChunkGetStream(bfffe530 50012bc0 50012930 bfffe540 0 bfffda58 1c 2)
+      -> 0
+  [stock call 38] PPStreamChunkGetStream(bfffe530 50012c00 50012930 bfffe540 0 bfffda58 50012e90 222a574)
+      -> 0
+  [stock call 39] PPStreamChunkGetStream(bfffe530 500129d0 50012930 bfffe540 0 bfffda58 50012fa0 50012b7c)
+      -> 129cfc8
+  [stock call 40] PPStreamChunkGetStream(bfffe530 50012a10 50012930 bfffe540 0 222a664 4 0)
+      -> 1
+  [stock call 41] PPStreamChunkGetStream(bfffe530 50012a50 50012930 bfffe540 0 222a664 4 0)
+      -> 129d860
+  [stock call 42] PPStreamChunkGetStream(bfffe530 50012a90 50012930 bfffe540 0 222a664 4 0)
+      -> 129d35c
+  [stock call 43] PPEmulatorProgramConvertFromPPStream(50012c90 50012930 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 44] PPStreamFree(50012930 5001fffc f767814f 4c957f2d b2b8c43f bfffdad8 9fc 0)
+      -> 0
+  [stock call 45] ShGetPPStreamManager(50012600 1 22f9454 2 463d11be 500160d0 500118e0 2)
+      -> 0
+  [stock call 46] ShGetUniformTypeInfo(50012600 0 0 bfffe510 bfffe514 bfffe4d0 50012050 bfffe510)
+      -> 129d238
+  [stock call 47] ShGetUniformTypeInfo(50012600 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 129deb8
+  [stock call 48] ShGetInfoLog(50012600 5001fffc 3 4c957f2d c0afa0 bfffd978 9fc 0)
+      -> 129d9cc
+  [stock call 49] free(500118a0 80808000 e80 80808080 0 1d 129d9cc 0)
+      -> 0
+  [stock call 1] free(500128b0 1 6 7ffffff 0 5000f818 5 4)
+      -> 1
+  [stock call 2] PPEmulatorProgramFree(50011e20 fb04 fefefeff 80808080 0 bfffdad8 50011fd0 0)
+      -> 129d82c
+  [stock call 3] free(50011e60 5001fffc f767814f 4c957f2d d50d6dc0 bfffdad8 9fc 0)
+      -> 129db94
+  [stock call 4] free(50011f90 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 5] free(50011f50 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc8c
+  [stock call 6] free(50011ed0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dc58
+  [stock call 7] free(50011f10 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d934
+  [stock call 8] free(50011ea0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d1e4
+  [stock call 9] free(50012510 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d750
+  [stock call 10] free(50012580 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> a
+  [stock call 11] free(500125c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d1f8
+  [stock call 12] free(50012550 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129daec
+  [stock call 13] malloc(c fb04 fefefeff 80808080 0 bfffdad8 5001264c 0)
+      -> 129d5ec
+  [stock call 14] ShLink(50012600 50016010 3 8d48f8 428b3dfc bfffdad8 50012810 0)
+      -> 129d77c
+  [stock call 15] free(50016010 5001fffc f767814f 4c957f2d 825abeeb bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetNumActiveUniforms(50012600 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 17] ShGetMaxUniformLength(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 18] ShGetNumActiveAttributes(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 3
+  [stock call 19] ShGetMaxAttributeLength(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> c
+  [stock call 20] ShGetActiveUserUniformsSize(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 21] ShGetShaderLocalParamRemapTable(50012600 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129cfc0
+  [stock call 22] ShGetShaderLocalParamRemapTable(50012600 1 f767814f 4c957f2d 61be122b bfffdad8 9fc 0)
+      -> 129d1f4
+  [stock call 23] malloc(20 5001fffc f767814f 4c957f2d aed62494 bfffdad8 9fc 0)
+      -> 1
+  [stock call 24] ShGetNumShaderLocalParams(50012600 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 25] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d9b0
+  [stock call 26] ShGetNumShaderLocalParams(50012600 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 27] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 28] ShGetPPStreamManager(50012600 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500128f0
+  [stock call 29] PPStreamGetStream(500128f0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 30] malloc(50 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129dbe8
+  [stock call 31] PPStreamGetStream(500128f0 500160a0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 32] PPStreamDuplicate(500128f0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50012930
+  [stock call 33] glpPPShaderLinearizeStreamMgr(50012930 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 34] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 6073586c bfffdad8 9fc 0)
+      -> 50012c90
+  [stock call 35] PPStreamChunkListGetMaxIndex(50012970 50001000 50012930 80808080 50 bfffdad8 9fc 0)
+      -> 1
+  [stock call 36] PPEmulatorProgramInitialiseHandleBanks(50012c90 2 2 1 5 bfffda58 50012ae0 0)
+      -> 129d944
+  [stock call 37] PPStreamChunkGetStream(bfffe530 50012bc0 50012930 bfffe540 0 bfffda58 1c 2)
+      -> 0
+  [stock call 38] PPStreamChunkGetStream(bfffe530 50012c00 50012930 bfffe540 0 bfffda58 50012e90 222a574)
+      -> 0
+  [stock call 39] PPStreamChunkGetStream(bfffe530 500129d0 50012930 bfffe540 0 bfffda58 50012fa0 50012b7c)
+      -> 129cfc8
+  [stock call 40] PPStreamChunkGetStream(bfffe530 50012a10 50012930 bfffe540 0 222a664 4 0)
+      -> 1
+  [stock call 41] PPStreamChunkGetStream(bfffe530 50012a50 50012930 bfffe540 0 222a664 4 0)
+      -> 129d860
+  [stock call 42] PPStreamChunkGetStream(bfffe530 50012a90 50012930 bfffe540 0 222a664 4 0)
+      -> 129d35c
+  [stock call 43] PPEmulatorProgramConvertFromPPStream(50012c90 50012930 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 44] PPStreamFree(50012930 5001fffc f767814f 4c957f2d b2b8c43f bfffdad8 9fc 0)
+      -> 0
+  [stock call 45] ShGetPPStreamManager(50012600 1 22f9454 2 463d11be 500160d0 500118e0 2)
+      -> 0
+  [stock call 46] ShGetUniformTypeInfo(50012600 0 0 bfffe510 bfffe514 bfffe4d0 50012050 bfffe510)
+      -> 129d238
+  [stock call 47] ShGetUniformTypeInfo(50012600 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 129deb8
+  [stock call 48] ShGetInfoLog(50012600 5001fffc 3 4c957f2d c0afa0 bfffd978 9fc 0)
+      -> 129d9cc
+  [stock call 49] free(500118a0 80808000 e80 80808080 0 1d 129d9cc 0)
+      -> 0
+  [rebuilt call 1] free(500128b0 1 6 7ffffff 0 41b8a1dd 50011878 50011840)
+      -> 1
+  [rebuilt call 2] PPEmulatorProgramFree(50011e20 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129d82c
+  [rebuilt call 3] free(50011e60 5001fffc f767814f 4c957f2d d50d6dc0 bfffda08 9fc 0)
+      -> 129db94
+  [rebuilt call 4] free(50011f90 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 5] free(50011f50 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dc8c
+  [rebuilt call 6] free(50011ed0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dc58
+  [rebuilt call 7] free(50011f10 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d934
+  [rebuilt call 8] free(50011ea0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d1e4
+  [rebuilt call 9] free(50012510 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129d750
+  [rebuilt call 10] free(50012580 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> a
+  [rebuilt call 11] free(500125c0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d1f8
+  [rebuilt call 12] free(50012550 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129daec
+  [rebuilt call 13] malloc(c fb04 fefefeff 80808080 0 bfffda08 5001264c 0)
+      -> 129d5ec
+  [rebuilt call 14] ShLink(50012600 50016010 3 8d48f8 428b3dfc 50011884 50012640 3)
+      -> 129d77c
+  [rebuilt call 15] free(50016010 5001fffc f767814f 4c957f2d 825abeeb bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 16] ShGetNumActiveUniforms(50012600 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 17] ShGetMaxUniformLength(50012600 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 4
+  [rebuilt call 18] ShGetNumActiveAttributes(50012600 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 19] ShGetMaxAttributeLength(50012600 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> c
+  [rebuilt call 20] ShGetActiveUserUniformsSize(50012600 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 21] ShGetShaderLocalParamRemapTable(50012600 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129cfc0
+  [rebuilt call 22] ShGetShaderLocalParamRemapTable(50012600 1 f767814f 4c957f2d 61be122b bfffda08 9fc 0)
+      -> 129d1f4
+  [rebuilt call 23] malloc(20 5001fffc f767814f 4c957f2d aed62494 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 24] ShGetNumShaderLocalParams(50012600 0 fefefeff 80808080 6d bfffda08 2 0)
+      -> 1
+  [rebuilt call 25] malloc(10 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d9b0
+  [rebuilt call 26] ShGetNumShaderLocalParams(50012600 1 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 27] malloc(10 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 28] ShGetPPStreamManager(50012600 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 500128f0
+  [rebuilt call 29] PPStreamGetStream(500128f0 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 30] malloc(50 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 129dbe8
+  [rebuilt call 31] PPStreamGetStream(500128f0 500160a0 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 32] PPStreamDuplicate(500128f0 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 50012930
+  [rebuilt call 33] glpPPShaderLinearizeStreamMgr(50012930 f9 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 34] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 6073586c bfffda08 9fc 0)
+      -> 50012c90
+  [rebuilt call 35] PPStreamChunkListGetMaxIndex(50012970 50001000 50012930 80808080 50 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 36] PPEmulatorProgramInitialiseHandleBanks(50012c90 2 2 1 5 bfffd928 50012ae0 0)
+      -> 129d944
+  [rebuilt call 37] PPStreamChunkGetStream(bfffe3f8 50012bc0 50012930 bfffe408 0 bfffe40c 1c 20)
+      -> 0
+  [rebuilt call 38] PPStreamChunkGetStream(bfffe3f8 50012c00 50012930 bfffe408 0 bfffd928 50012e90 0)
+      -> 0
+  [rebuilt call 39] PPStreamChunkGetStream(bfffe3f8 500129d0 50012930 bfffe408 0 50012f90 50012fa0 0)
+      -> 129cfc8
+  [rebuilt call 40] PPStreamChunkGetStream(bfffe3f8 50012a10 50012930 bfffe408 0 bfffd928 500130b0 0)
+      -> 1
+  [rebuilt call 41] PPStreamChunkGetStream(bfffe3f8 50012a50 50012930 bfffe408 0 bfffd928 500130c0 0)
+      -> 129d860
+  [rebuilt call 42] PPStreamChunkGetStream(bfffe3f8 50012a90 50012930 bfffe408 0 bfffd928 500130b0 0)
+      -> 129d35c
+  [rebuilt call 43] PPEmulatorProgramConvertFromPPStream(50012c90 50012930 0 bfffe40c bfffe414 bfffd928 500130a0 0)
+      -> 0
+  [rebuilt call 44] PPStreamFree(50012930 5001fffc f767814f 4c957f2d b2b8c43f bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 45] ShGetPPStreamManager(50012600 1 f767814f 2 0 500160e0 500118e0 1)
+      -> 0
+  [rebuilt call 46] ShGetUniformTypeInfo(50012600 0 0 bfffe3f8 bfffe3fc 0 5001187e bfffe3b8)
+      -> 129d238
+  [rebuilt call 47] ShGetUniformTypeInfo(50012600 1 0 bfffe3f8 bfffe3fc bfffd868 9fc 0)
+      -> 129deb8
+  [rebuilt call 48] ShGetInfoLog(50012600 bfffe524 f767814f 4c957f2d c0afa0 bfffd868 50011860 3)
+      -> 129d9cc
+  [rebuilt call 49] free(500118a0 80808000 e80 80808080 0 1d 129d9cc 0)
+      -> 0
+  [stock call 1] free(50012e80 6 eb4b8238 a175e544 a6f2ea1e 5000f818 50012ec0 18)
+      -> 129d0ac
+  [stock call 2] free(50012e00 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 3] free(50012e40 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dcc8
+  [stock call 4] free(50012dd0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d0e8
+  [stock call 5] PPEmulatorProgramFree(50013400 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 6] malloc(c 5001fffc f767814f 4c957f2d ad81365 bfffdad8 5001348c 0)
+      -> 129dba0
+  [stock call 7] ShLink(50013440 50016010 3 ce4ac58b ec978f63 bfffdad8 50013610 0)
+      -> 129dca8
+  [stock call 8] free(50016010 5001fffc f767814f 4c957f2d caf34e87 bfffdad8 9fc 0)
+      -> 129d754
+  [stock call 9] ShGetNumActiveUniforms(50013440 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 3
+  [stock call 10] ShGetMaxUniformLength(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 11] ShGetNumActiveAttributes(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 1
+  [stock call 12] ShGetMaxAttributeLength(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> c
+  [stock call 13] ShGetActiveUserUniformsSize(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 14] ShGetShaderLocalParamRemapTable(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 10
+  [stock call 15] ShGetShaderLocalParamRemapTable(50013440 1 f767814f 4c957f2d b5340f66 bfffdad8 9fc 0)
+      -> 129dda8
+  [stock call 16] malloc(0 5001fffc f767814f 4c957f2d f839040c bfffdad8 9fc 0)
+      -> 129d244
+  [stock call 17] ShGetNumShaderLocalParams(50013440 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 18] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d18c
+  [stock call 19] ShGetNumShaderLocalParams(50013440 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 20] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d9e8
+  [stock call 21] ShGetPPStreamManager(50013440 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 50015280
+  [stock call 22] PPStreamGetStream(50015280 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 23] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129d558
+  [stock call 24] PPStreamGetStream(50015280 50016090 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 25] PPStreamDuplicate(50015280 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 500152c0
+  [stock call 26] glpPPShaderLinearizeStreamMgr(500152c0 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 27] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 32d6dbaf bfffdad8 9fc 0)
+      -> 500156e0
+  [stock call 28] PPStreamChunkListGetMaxIndex(50015300 50001000 500152c0 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 29] PPEmulatorProgramInitialiseHandleBanks(500156e0 4 3 4 3 bfffda58 500155b0 0)
+      -> 0
+  [stock call 30] PPStreamChunkGetStream(bfffe530 500153e0 500152c0 bfffe540 0 bfffda58 3c 4)
+      -> 129d75c
+  [stock call 31] PPStreamChunkGetStream(bfffe530 50015420 500152c0 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 32] PPStreamChunkGetStream(bfffe530 50015460 500152c0 bfffe540 0 222a664 4 0)
+      -> 129da50
+  [stock call 33] PPEmulatorProgramConvertFromPPStream(500156e0 500152c0 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 129df0c
+  [stock call 34] PPStreamFree(500152c0 5001fffc f767814f 4c957f2d d6d83691 bfffdad8 9fc 0)
+      -> 129d53c
+  [stock call 35] ShGetPPStreamManager(50013440 1 22f9454 0 9714909e 500160c0 9fc 0)
+      -> 129db60
+  [stock call 36] PPStreamGetStream(129db60 0 bfffe5b0 4c957f2d 3c8f014e bfffdad8 9fc 0)
+      -> 0
+  [stock call 37] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 38] PPStreamGetStream(129db60 500160e0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 39] ShGetInfoLog(50013440 500127f0 22f9454 bfffe450 0 bfffe4d0 50012f40 bfffe510)
+      -> 129d750
+  [stock call 40] free(50012850 80808080 0 80808080 0 0 129d750 0)
+      -> 0
+  [stock call 1] free(50012e80 6 eb4b8238 a175e544 a6f2ea1e 5000f818 50012ec0 18)
+      -> 129d0ac
+  [stock call 2] free(50012e00 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 3] free(50012e40 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129dcc8
+  [stock call 4] free(50012dd0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d0e8
+  [stock call 5] PPEmulatorProgramFree(50013400 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 6] malloc(c 5001fffc f767814f 4c957f2d ad81365 bfffdad8 5001348c 0)
+      -> 129dba0
+  [stock call 7] ShLink(50013440 50016010 3 ce4ac58b ec978f63 bfffdad8 50013610 0)
+      -> 129dca8
+  [stock call 8] free(50016010 5001fffc f767814f 4c957f2d caf34e87 bfffdad8 9fc 0)
+      -> 129d754
+  [stock call 9] ShGetNumActiveUniforms(50013440 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 3
+  [stock call 10] ShGetMaxUniformLength(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 11] ShGetNumActiveAttributes(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 1
+  [stock call 12] ShGetMaxAttributeLength(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> c
+  [stock call 13] ShGetActiveUserUniformsSize(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 14] ShGetShaderLocalParamRemapTable(50013440 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 10
+  [stock call 15] ShGetShaderLocalParamRemapTable(50013440 1 f767814f 4c957f2d b5340f66 bfffdad8 9fc 0)
+      -> 129dda8
+  [stock call 16] malloc(0 5001fffc f767814f 4c957f2d f839040c bfffdad8 9fc 0)
+      -> 129d244
+  [stock call 17] ShGetNumShaderLocalParams(50013440 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 18] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d18c
+  [stock call 19] ShGetNumShaderLocalParams(50013440 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 20] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d9e8
+  [stock call 21] ShGetPPStreamManager(50013440 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 50015280
+  [stock call 22] PPStreamGetStream(50015280 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 23] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129d558
+  [stock call 24] PPStreamGetStream(50015280 50016090 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 25] PPStreamDuplicate(50015280 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 500152c0
+  [stock call 26] glpPPShaderLinearizeStreamMgr(500152c0 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 27] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 32d6dbaf bfffdad8 9fc 0)
+      -> 500156e0
+  [stock call 28] PPStreamChunkListGetMaxIndex(50015300 50001000 500152c0 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 29] PPEmulatorProgramInitialiseHandleBanks(500156e0 4 3 4 3 bfffda58 500155b0 0)
+      -> 0
+  [stock call 30] PPStreamChunkGetStream(bfffe530 500153e0 500152c0 bfffe540 0 bfffda58 3c 4)
+      -> 129d75c
+  [stock call 31] PPStreamChunkGetStream(bfffe530 50015420 500152c0 bfffe540 0 222a664 4 0)
+      -> 0
+  [stock call 32] PPStreamChunkGetStream(bfffe530 50015460 500152c0 bfffe540 0 222a664 4 0)
+      -> 129da50
+  [stock call 33] PPEmulatorProgramConvertFromPPStream(500156e0 500152c0 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 129df0c
+  [stock call 34] PPStreamFree(500152c0 5001fffc f767814f 4c957f2d d6d83691 bfffdad8 9fc 0)
+      -> 129d53c
+  [stock call 35] ShGetPPStreamManager(50013440 1 22f9454 0 9714909e 500160c0 9fc 0)
+      -> 129db60
+  [stock call 36] PPStreamGetStream(129db60 0 bfffe5b0 4c957f2d 3c8f014e bfffdad8 9fc 0)
+      -> 0
+  [stock call 37] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 38] PPStreamGetStream(129db60 500160e0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 39] ShGetInfoLog(50013440 500127f0 22f9454 bfffe450 0 bfffe4d0 50012f40 bfffe510)
+      -> 129d750
+  [stock call 40] free(50012850 80808080 0 80808080 0 0 129d750 0)
+      -> 0
+  [rebuilt call 1] free(50012e80 6 eb4b8238 a175e544 a6f2ea1e f 9 500127f0)
+      -> 129d0ac
+  [rebuilt call 2] free(50012e00 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 3] free(50012e40 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129dcc8
+  [rebuilt call 4] free(50012dd0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129d0e8
+  [rebuilt call 5] PPEmulatorProgramFree(50013400 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 0
+  [rebuilt call 6] malloc(c 5001fffc f767814f 4c957f2d ad81365 bfffda08 5001348c 0)
+      -> 129dba0
+  [rebuilt call 7] ShLink(50013440 50016010 3 ce4ac58b ec978f63 50012834 50013480 3)
+      -> 129dca8
+  [rebuilt call 8] free(50016010 5001fffc f767814f 4c957f2d caf34e87 bfffda08 9fc 0)
+      -> 129d754
+  [rebuilt call 9] ShGetNumActiveUniforms(50013440 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 10] ShGetMaxUniformLength(50013440 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 4
+  [rebuilt call 11] ShGetNumActiveAttributes(50013440 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 12] ShGetMaxAttributeLength(50013440 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> c
+  [rebuilt call 13] ShGetActiveUserUniformsSize(50013440 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 14] ShGetShaderLocalParamRemapTable(50013440 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 10
+  [rebuilt call 15] ShGetShaderLocalParamRemapTable(50013440 1 f767814f 4c957f2d b5340f66 bfffda08 9fc 0)
+      -> 129dda8
+  [rebuilt call 16] malloc(0 5001fffc f767814f 4c957f2d f839040c bfffda08 9fc 0)
+      -> 129d244
+  [rebuilt call 17] ShGetNumShaderLocalParams(50013440 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 18] malloc(10 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d18c
+  [rebuilt call 19] ShGetNumShaderLocalParams(50013440 1 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 20] malloc(20 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d9e8
+  [rebuilt call 21] ShGetPPStreamManager(50013440 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 50015280
+  [rebuilt call 22] PPStreamGetStream(50015280 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 23] malloc(40 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 129d558
+  [rebuilt call 24] PPStreamGetStream(50015280 50016090 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 25] PPStreamDuplicate(50015280 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 500152c0
+  [rebuilt call 26] glpPPShaderLinearizeStreamMgr(500152c0 f9 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 27] PPEmulatorProgramCreate(0 5001fffc f767814f 4c957f2d 32d6dbaf bfffda08 9fc 0)
+      -> 500156e0
+  [rebuilt call 28] PPStreamChunkListGetMaxIndex(50015300 50001000 500152c0 80808080 50 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 29] PPEmulatorProgramInitialiseHandleBanks(500156e0 4 3 4 3 bfffd928 500155b0 0)
+      -> 0
+  [rebuilt call 30] PPStreamChunkGetStream(bfffe3f8 500153e0 500152c0 bfffe408 0 500159e0 3c 0)
+      -> 129d75c
+  [rebuilt call 31] PPStreamChunkGetStream(bfffe3f8 50015420 500152c0 bfffe408 0 bfffd928 50015af0 0)
+      -> 0
+  [rebuilt call 32] PPStreamChunkGetStream(bfffe3f8 50015460 500152c0 bfffe408 0 bfffd928 50015ae0 0)
+      -> 129da50
+  [rebuilt call 33] PPEmulatorProgramConvertFromPPStream(500156e0 500152c0 0 bfffe40c bfffe414 bfffd928 50015b10 0)
+      -> 129df0c
+  [rebuilt call 34] PPStreamFree(500152c0 5001fffc f767814f 4c957f2d d6d83691 bfffda08 9fc 0)
+      -> 129d53c
+  [rebuilt call 35] ShGetPPStreamManager(50013440 1 f767814f 4c957f2d 9714909e bfffda08 0 0)
+      -> 129db60
+  [rebuilt call 36] PPStreamGetStream(129db60 0 bfffe518 4c957f2d 3c8f014e bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 37] malloc(40 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 38] PPStreamGetStream(129db60 500160e0 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 39] ShGetInfoLog(50013440 bfffe378 bfffe3f8 bfffe3b8 2 0 50012810 bfffe3b8)
+      -> 129d750
+  [rebuilt call 40] free(50012850 80808080 0 80808080 0 0 129d750 0)
+      -> 0
+  [stock call 1] pthread_mutex_lock(50011828 23 b 50002980 ffffffff b 0 3f)
+      -> 129d404
+  [stock call 2] pthread_mutex_unlock(50011828 23 f767814f 4c957f2d 2e9bac2a 5000f818 9fc 8c)
+      -> 129df28
+  [stock call 1] pthread_mutex_lock(50011828 23 b 50002980 ffffffff b 0 3f)
+      -> 129d404
+  [stock call 2] pthread_mutex_unlock(50011828 23 f767814f 4c957f2d 2e9bac2a 5000f818 9fc 8c)
+      -> 129df28
+  [rebuilt call 1] pthread_mutex_lock(50011828 23 b 50002980 ffffffff b 0 3f)
+      -> 129d404
+  [rebuilt call 2] pthread_mutex_unlock(50011828 23 f767814f 4c957f2d 2e9bac2a bfffda08 9fc 0)
+      -> 129df28
+  [stock call 1] free(500126f0 2 0 96599102 0 5000f818 0 8)
+      -> ffffffff
+  [stock call 2] free(50011de0 fb04 fefefeff 80808080 0 bfffdad8 50011ed0 0)
+      -> 129df88
+  [stock call 3] free(50011e90 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 3
+  [stock call 4] free(50011e50 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129df70
+  [stock call 5] free(50011e20 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129df04
+  [stock call 6] PPEmulatorProgramFree(50012410 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d070
+  [stock call 7] free(50012580 5001fffc f767814f 4c957f2d aedaff6f bfffdad8 9fc 0)
+      -> 129ded8
+  [stock call 8] free(50012480 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] free(500124c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 8
+  [stock call 10] free(50012500 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 11] free(50012540 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129db34
+  [stock call 12] free(50012450 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129decc
+  [stock call 13] malloc(4 fb04 fefefeff 80808080 0 bfffdad8 50012604 0)
+      -> 129db74
+  [stock call 14] ShLink(500125c0 50016010 1 8e81cd33 9a67deee bfffdad8 50012610 0)
+      -> 129ded8
+  [stock call 15] free(50016010 5001fffc f767814f 4c957f2d 1bc359a8 bfffdad8 9fc 0)
+      -> 129d7a0
+  [stock call 16] ShGetNumActiveUniforms(500125c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 1
+  [stock call 17] ShGetMaxUniformLength(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 18] ShGetNumActiveAttributes(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 19] ShGetMaxAttributeLength(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 20] ShGetActiveUserUniformsSize(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 21] ShGetShaderLocalParamRemapTable(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] ShGetShaderLocalParamRemapTable(500125c0 1 f767814f 4c957f2d b7160d88 bfffdad8 9fc 0)
+      -> 129d13c
+  [stock call 23] malloc(20 5001fffc f767814f 4c957f2d 96bac539 bfffdad8 9fc 0)
+      -> 129d918
+  [stock call 24] ShGetNumShaderLocalParams(500125c0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 3
+  [stock call 25] malloc(30 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d270
+  [stock call 26] ShGetNumShaderLocalParams(500125c0 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 27] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d460
+  [stock call 28] ShGetPPStreamManager(500125c0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500135f0
+  [stock call 29] PPStreamGetStream(500135f0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 30] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129dc8c
+  [stock call 31] PPStreamGetStream(500135f0 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 32] PPStreamDuplicate(500135f0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50013630
+  [stock call 33] glpPPShaderLinearizeStreamMgr(50013630 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 2
+  [stock call 34] PPEmulatorProgramCreate(2 5001fffc f767814f 4c957f2d 4ac9f901 bfffdad8 9fc 0)
+      -> 500138d0
+  [stock call 35] PPStreamChunkListGetMaxIndex(50013670 50001000 50013630 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 36] PPEmulatorProgramInitialiseHandleBanks(500138d0 4 0 3 2 bfffda58 50013820 0)
+      -> 0
+  [stock call 37] PPStreamChunkGetStream(bfffe530 50013840 50013630 bfffe540 0 bfffda58 3c 4)
+      -> 129d628
+  [stock call 38] PPEmulatorProgramConvertFromPPStream(500138d0 50013630 0 bfffe544 bfffe548 bfffda58 50013ae0 222a574)
+      -> 0
+  [stock call 39] PPStreamFree(50013630 5001fffc f767814f 4c957f2d 9273187d bfffdad8 9fc 0)
+      -> 129d3e4
+  [stock call 40] ShGetPPStreamManager(500125c0 1 22f9454 1 9f78284b 500160f8 24 1)
+      -> 50013dd0
+  [stock call 41] PPStreamGetStream(50013dd0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 42] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 43] PPStreamGetStream(50013dd0 50016110 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 44] ShGetUniformTypeInfo(500125c0 0 0 bfffe510 bfffe514 bfffe4d0 50011f50 bfffe510)
+      -> 129dea4
+  [stock call 45] ShGetUniformTypeInfo(500125c0 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 1
+  [stock call 46] malloc(30 5001fffc 1 4c957f2d cd0ab7d 8b30 0 8b31)
+      -> 1
+  [stock call 47] malloc(10 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> ffffffff
+  [stock call 48] malloc(10 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 129de90
+  [stock call 49] ShGetActiveUniform(500125c0 0 4 bfffe5c0 bfffe5c4 bfffe5c8 500161a0 0)
+      -> 1
+  [stock call 50] ShGetUniformLocation(500125c0 500161a0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 51] ShGetInfoLog(500125c0 0 fefefeff 80808080 53 bfffdad8 500161c0 0)
+      -> 129dd38
+  [stock call 52] malloc(9 80808080 0 80808080 0 0 129dd40 0)
+      -> 0
+  [stock call 53] ShGetInfoLog(500125c0 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 129cfec
+  [stock call 1] free(500126f0 2 0 96599102 0 5000f818 0 8)
+      -> ffffffff
+  [stock call 2] free(50011de0 fb04 fefefeff 80808080 0 bfffdad8 50011ed0 0)
+      -> 129df88
+  [stock call 3] free(50011e90 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 3
+  [stock call 4] free(50011e50 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129df70
+  [stock call 5] free(50011e20 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129df04
+  [stock call 6] PPEmulatorProgramFree(50012410 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129d070
+  [stock call 7] free(50012580 5001fffc f767814f 4c957f2d aedaff6f bfffdad8 9fc 0)
+      -> 129ded8
+  [stock call 8] free(50012480 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] free(500124c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 8
+  [stock call 10] free(50012500 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 11] free(50012540 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129db34
+  [stock call 12] free(50012450 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 129decc
+  [stock call 13] malloc(4 fb04 fefefeff 80808080 0 bfffdad8 50012604 0)
+      -> 129db74
+  [stock call 14] ShLink(500125c0 50016010 1 8e81cd33 9a67deee bfffdad8 50012610 0)
+      -> 129ded8
+  [stock call 15] free(50016010 5001fffc f767814f 4c957f2d 1bc359a8 bfffdad8 9fc 0)
+      -> 129d7a0
+  [stock call 16] ShGetNumActiveUniforms(500125c0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 1
+  [stock call 17] ShGetMaxUniformLength(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 18] ShGetNumActiveAttributes(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 19] ShGetMaxAttributeLength(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 4
+  [stock call 20] ShGetActiveUserUniformsSize(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 2
+  [stock call 21] ShGetShaderLocalParamRemapTable(500125c0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] ShGetShaderLocalParamRemapTable(500125c0 1 f767814f 4c957f2d b7160d88 bfffdad8 9fc 0)
+      -> 129d13c
+  [stock call 23] malloc(20 5001fffc f767814f 4c957f2d 96bac539 bfffdad8 9fc 0)
+      -> 129d918
+  [stock call 24] ShGetNumShaderLocalParams(500125c0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 3
+  [stock call 25] malloc(30 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d270
+  [stock call 26] ShGetNumShaderLocalParams(500125c0 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 1
+  [stock call 27] malloc(10 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 129d460
+  [stock call 28] ShGetPPStreamManager(500125c0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 500135f0
+  [stock call 29] PPStreamGetStream(500135f0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 30] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129dc8c
+  [stock call 31] PPStreamGetStream(500135f0 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 32] PPStreamDuplicate(500135f0 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50013630
+  [stock call 33] glpPPShaderLinearizeStreamMgr(50013630 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 2
+  [stock call 34] PPEmulatorProgramCreate(2 5001fffc f767814f 4c957f2d 4ac9f901 bfffdad8 9fc 0)
+      -> 500138d0
+  [stock call 35] PPStreamChunkListGetMaxIndex(50013670 50001000 50013630 80808080 50 bfffdad8 9fc 0)
+      -> 3
+  [stock call 36] PPEmulatorProgramInitialiseHandleBanks(500138d0 4 0 3 2 bfffda58 50013820 0)
+      -> 0
+  [stock call 37] PPStreamChunkGetStream(bfffe530 50013840 50013630 bfffe540 0 bfffda58 3c 4)
+      -> 129d628
+  [stock call 38] PPEmulatorProgramConvertFromPPStream(500138d0 50013630 0 bfffe544 bfffe548 bfffda58 50013ae0 222a574)
+      -> 0
+  [stock call 39] PPStreamFree(50013630 5001fffc f767814f 4c957f2d 9273187d bfffdad8 9fc 0)
+      -> 129d3e4
+  [stock call 40] ShGetPPStreamManager(500125c0 1 22f9454 1 9f78284b 500160f8 24 1)
+      -> 50013dd0
+  [stock call 41] PPStreamGetStream(50013dd0 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 42] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 43] PPStreamGetStream(50013dd0 50016110 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 44] ShGetUniformTypeInfo(500125c0 0 0 bfffe510 bfffe514 bfffe4d0 50011f50 bfffe510)
+      -> 129dea4
+  [stock call 45] ShGetUniformTypeInfo(500125c0 1 0 bfffe510 bfffe514 bfffd978 9fc 0)
+      -> 1
+  [stock call 46] malloc(30 5001fffc 1 4c957f2d cd0ab7d 8b30 0 8b31)
+      -> 1
+  [stock call 47] malloc(10 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> ffffffff
+  [stock call 48] malloc(10 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 129de90
+  [stock call 49] ShGetActiveUniform(500125c0 0 4 bfffe5c0 bfffe5c4 bfffe5c8 500161a0 0)
+      -> 1
+  [stock call 50] ShGetUniformLocation(500125c0 500161a0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 51] ShGetInfoLog(500125c0 0 fefefeff 80808080 53 bfffdad8 500161c0 0)
+      -> 129dd38
+  [stock call 52] malloc(9 80808080 0 80808080 0 0 129dd40 0)
+      -> 0
+  [stock call 53] ShGetInfoLog(500125c0 faf0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 129cfec
+  [rebuilt call 1] free(500126f0 2 0 96599102 0 fffffff0 50011878 50011840)
+      -> ffffffff
+  [rebuilt call 2] free(50011de0 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129df88
+  [rebuilt call 3] free(50011e90 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 4] free(50011e50 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129df70
+  [rebuilt call 5] free(50011e20 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129df04
+  [rebuilt call 6] PPEmulatorProgramFree(50012410 fb04 fefefeff 80808080 0 bfffda08 9 0)
+      -> 129d070
+  [rebuilt call 7] free(50012580 5001fffc f767814f 4c957f2d aedaff6f bfffda08 9fc 0)
+      -> 129ded8
+  [rebuilt call 8] free(50012480 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 9] free(500124c0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 8
+  [rebuilt call 10] free(50012500 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 11] free(50012540 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129db34
+  [rebuilt call 12] free(50012450 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 129decc
+  [rebuilt call 13] malloc(4 fb04 fefefeff 80808080 0 bfffda08 50012604 0)
+      -> 129db74
+  [rebuilt call 14] ShLink(500125c0 50016010 1 8e81cd33 9a67deee 50011884 50012600 1)
+      -> 129ded8
+  [rebuilt call 15] free(50016010 5001fffc f767814f 4c957f2d 1bc359a8 bfffda08 9fc 0)
+      -> 129d7a0
+  [rebuilt call 16] ShGetNumActiveUniforms(500125c0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 17] ShGetMaxUniformLength(500125c0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 4
+  [rebuilt call 18] ShGetNumActiveAttributes(500125c0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 19] ShGetMaxAttributeLength(500125c0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 4
+  [rebuilt call 20] ShGetActiveUserUniformsSize(500125c0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 21] ShGetShaderLocalParamRemapTable(500125c0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 22] ShGetShaderLocalParamRemapTable(500125c0 1 f767814f 4c957f2d b7160d88 bfffda08 9fc 0)
+      -> 129d13c
+  [rebuilt call 23] malloc(20 5001fffc f767814f 4c957f2d 96bac539 bfffda08 9fc 0)
+      -> 129d918
+  [rebuilt call 24] ShGetNumShaderLocalParams(500125c0 0 fefefeff 80808080 6d bfffda08 2 0)
+      -> 3
+  [rebuilt call 25] malloc(30 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d270
+  [rebuilt call 26] ShGetNumShaderLocalParams(500125c0 1 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 27] malloc(10 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 129d460
+  [rebuilt call 28] ShGetPPStreamManager(500125c0 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 500135f0
+  [rebuilt call 29] PPStreamGetStream(500135f0 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 30] malloc(40 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 129dc8c
+  [rebuilt call 31] PPStreamGetStream(500135f0 500160c0 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 32] PPStreamDuplicate(500135f0 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 50013630
+  [rebuilt call 33] glpPPShaderLinearizeStreamMgr(50013630 f9 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 2
+  [rebuilt call 34] PPEmulatorProgramCreate(2 5001fffc f767814f 4c957f2d 4ac9f901 bfffda08 9fc 0)
+      -> 500138d0
+  [rebuilt call 35] PPStreamChunkListGetMaxIndex(50013670 50001000 50013630 80808080 50 bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 36] PPEmulatorProgramInitialiseHandleBanks(500138d0 4 0 3 2 bfffd928 50013820 0)
+      -> 0
+  [rebuilt call 37] PPStreamChunkGetStream(bfffe3f8 50013840 50013630 bfffe408 0 bfffe40c 3c 40)
+      -> 129d628
+  [rebuilt call 38] PPEmulatorProgramConvertFromPPStream(500138d0 50013630 0 bfffe40c bfffe410 50013bd0 50013ae0 0)
+      -> 0
+  [rebuilt call 39] PPStreamFree(50013630 5001fffc f767814f 4c957f2d 9273187d bfffda08 9fc 0)
+      -> 129d3e4
+  [rebuilt call 40] ShGetPPStreamManager(500125c0 1 f767814f 1 0 50016100 24 0)
+      -> 50013dd0
+  [rebuilt call 41] PPStreamGetStream(50013dd0 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 42] malloc(40 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 43] PPStreamGetStream(50013dd0 50016110 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 44] ShGetUniformTypeInfo(500125c0 0 0 bfffe3f8 bfffe3fc 0 5001187e bfffe3b8)
+      -> 129dea4
+  [rebuilt call 45] ShGetUniformTypeInfo(500125c0 1 0 bfffe3f8 bfffe3fc bfffd868 9fc 0)
+      -> 1
+  [rebuilt call 46] malloc(30 bfffe524 50011884 8b30 8b31 1 0 1)
+      -> 1
+  [rebuilt call 47] malloc(10 faf0 fefefeff 80808080 6d bfffda08 5001186c 0)
+      -> ffffffff
+  [rebuilt call 48] malloc(10 faf0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 129de90
+  [rebuilt call 49] ShGetActiveUniform(500125c0 0 4 bfffe528 bfffe52c bfffe530 500161a0 0)
+      -> 1
+  [rebuilt call 50] ShGetUniformLocation(500125c0 500161a0 fefefeff 80808080 53 bfffda08 50016168 0)
+      -> 0
+  [rebuilt call 51] ShGetInfoLog(500125c0 0 fefefeff 80808080 53 bfffda08 50016174 0)
+      -> 129dd38
+  [rebuilt call 52] malloc(9 80808080 0 80808080 0 0 129dd40 0)
+      -> 0
+  [rebuilt call 53] ShGetInfoLog(500125c0 faf0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 129cfec
+  [stock call 1] free(50011de0 3 2c88bd5a e595b0ce 0 5000f818 50011e60 c)
+      -> 0
+  [stock call 2] free(50011e20 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 6
+  [stock call 3] malloc(c fb04 fefefeff 80808080 0 bfffdad8 500123ec 0)
+      -> 1
+  [stock call 4] ShLink(500123a0 50016010 3 5a0dfc53 e94db874 bfffdad8 500125b0 0)
+      -> 129d8fc
+  [stock call 5] free(50016010 5001fffc f767814f 4c957f2d d9a0ea34 bfffdad8 9fc 0)
+      -> 129d3c4
+  [stock call 6] ShGetNumActiveUniforms(500123a0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] ShGetMaxUniformLength(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 8] ShGetNumActiveAttributes(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] ShGetMaxAttributeLength(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 10] ShGetActiveUserUniformsSize(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 1
+  [stock call 11] ShGetShaderLocalParamRemapTable(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 12] ShGetShaderLocalParamRemapTable(500123a0 1 f767814f 4c957f2d c74d7b2e bfffdad8 9fc 0)
+      -> d
+  [stock call 13] malloc(10 5001fffc f767814f 4c957f2d b629c78d bfffdad8 9fc 0)
+      -> 129dca8
+  [stock call 14] ShGetNumShaderLocalParams(500123a0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 15] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetNumShaderLocalParams(500123a0 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 3
+  [stock call 17] malloc(30 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 18] ShGetPPStreamManager(500123a0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 50012650
+  [stock call 19] PPStreamGetStream(50012650 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 20] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 21] PPStreamGetStream(50012650 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] PPStreamDuplicate(50012650 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50012690
+  [stock call 23] glpPPShaderLinearizeStreamMgr(50012690 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129d0f0
+  [stock call 24] PPEmulatorProgramCreate(129d0f0 5001fffc f767814f 4c957f2d 82cc9b37 bfffdad8 9fc 0)
+      -> 50012a30
+  [stock call 25] PPEmulatorProgramInitialiseHandleBanks(50012a30 0 6 2 6 bfffdad8 50012880 0)
+      -> 129d1fc
+  [stock call 26] PPStreamChunkGetStream(bfffe530 50012960 50012690 bfffe540 0 bfffda58 9fc 0)
+      -> 129de08
+  [stock call 27] PPStreamChunkGetStream(bfffe530 500129a0 50012690 bfffe540 0 bfffda58 50012c50 222a574)
+      -> 129d5bc
+  [stock call 28] PPStreamChunkGetStream(bfffe530 500127b0 50012690 bfffe540 0 bfffda58 50012d40 5001291c)
+      -> ffffffff
+  [stock call 29] PPEmulatorProgramConvertFromPPStream(50012a30 50012690 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 30] PPStreamFree(50012690 5001fffc f767814f 4c957f2d c65e8ceb bfffdad8 9fc 0)
+      -> 0
+  [stock call 31] ShGetPPStreamManager(500123a0 1 22f9454 1 c4a3fdd4 500160f0 500118a0 1)
+      -> 0
+  [stock call 32] ShGetUniformTypeInfo(500123a0 0 0 bfffe510 bfffe514 bfffe4d0 50011ee0 bfffe510)
+      -> ffffffff
+  [stock call 33] ShGetInfoLog(500123a0 5001fffc 3 4c957f2d 4109d0ea bfffd978 9fc 0)
+      -> 129d63c
+  [stock call 1] free(50011de0 3 2c88bd5a e595b0ce 0 5000f818 50011e60 c)
+      -> 0
+  [stock call 2] free(50011e20 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 6
+  [stock call 3] malloc(c fb04 fefefeff 80808080 0 bfffdad8 500123ec 0)
+      -> 1
+  [stock call 4] ShLink(500123a0 50016010 3 5a0dfc53 e94db874 bfffdad8 500125b0 0)
+      -> 129d8fc
+  [stock call 5] free(50016010 5001fffc f767814f 4c957f2d d9a0ea34 bfffdad8 9fc 0)
+      -> 129d3c4
+  [stock call 6] ShGetNumActiveUniforms(500123a0 fb04 fefefeff 80808080 0 bfffdad8 9fc 0)
+      -> 0
+  [stock call 7] ShGetMaxUniformLength(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 8] ShGetNumActiveAttributes(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 9] ShGetMaxAttributeLength(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 8
+  [stock call 10] ShGetActiveUserUniformsSize(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 1
+  [stock call 11] ShGetShaderLocalParamRemapTable(500123a0 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 12] ShGetShaderLocalParamRemapTable(500123a0 1 f767814f 4c957f2d c74d7b2e bfffdad8 9fc 0)
+      -> d
+  [stock call 13] malloc(10 5001fffc f767814f 4c957f2d b629c78d bfffdad8 9fc 0)
+      -> 129dca8
+  [stock call 14] ShGetNumShaderLocalParams(500123a0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 2
+  [stock call 15] malloc(20 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 16] ShGetNumShaderLocalParams(500123a0 1 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 3
+  [stock call 17] malloc(30 0 fefefeff 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 18] ShGetPPStreamManager(500123a0 0 fefefeff 80808080 6d bfffdad8 9fc 0)
+      -> 50012650
+  [stock call 19] PPStreamGetStream(50012650 0 bfffe5b0 80808080 53 bfffdad8 9fc 0)
+      -> 0
+  [stock call 20] malloc(40 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 0
+  [stock call 21] PPStreamGetStream(50012650 500160c0 bfffe5b0 80808080 6d bfffdad8 9fc 0)
+      -> 0
+  [stock call 22] PPStreamDuplicate(50012650 0 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 50012690
+  [stock call 23] glpPPShaderLinearizeStreamMgr(50012690 f9 fefefeff 80808080 50 bfffdad8 9fc 0)
+      -> 129d0f0
+  [stock call 24] PPEmulatorProgramCreate(129d0f0 5001fffc f767814f 4c957f2d 82cc9b37 bfffdad8 9fc 0)
+      -> 50012a30
+  [stock call 25] PPEmulatorProgramInitialiseHandleBanks(50012a30 0 6 2 6 bfffdad8 50012880 0)
+      -> 129d1fc
+  [stock call 26] PPStreamChunkGetStream(bfffe530 50012960 50012690 bfffe540 0 bfffda58 9fc 0)
+      -> 129de08
+  [stock call 27] PPStreamChunkGetStream(bfffe530 500129a0 50012690 bfffe540 0 bfffda58 50012c50 222a574)
+      -> 129d5bc
+  [stock call 28] PPStreamChunkGetStream(bfffe530 500127b0 50012690 bfffe540 0 bfffda58 50012d40 5001291c)
+      -> ffffffff
+  [stock call 29] PPEmulatorProgramConvertFromPPStream(50012a30 50012690 0 bfffe544 bfffe54c 222a664 4 0)
+      -> 0
+  [stock call 30] PPStreamFree(50012690 5001fffc f767814f 4c957f2d c65e8ceb bfffdad8 9fc 0)
+      -> 0
+  [stock call 31] ShGetPPStreamManager(500123a0 1 22f9454 1 c4a3fdd4 500160f0 500118a0 1)
+      -> 0
+  [stock call 32] ShGetUniformTypeInfo(500123a0 0 0 bfffe510 bfffe514 bfffe4d0 50011ee0 bfffe510)
+      -> ffffffff
+  [stock call 33] ShGetInfoLog(500123a0 5001fffc 3 4c957f2d 4109d0ea bfffd978 9fc 0)
+      -> 129d63c
+  [rebuilt call 1] free(50011de0 3 2c88bd5a e595b0ce 0 4 9 50011840)
+      -> 0
+  [rebuilt call 2] free(50011e20 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 6
+  [rebuilt call 3] malloc(c fb04 fefefeff 80808080 0 bfffda08 500123ec 0)
+      -> 1
+  [rebuilt call 4] ShLink(500123a0 50016010 3 5a0dfc53 e94db874 50011884 500123e0 3)
+      -> 129d8fc
+  [rebuilt call 5] free(50016010 5001fffc f767814f 4c957f2d d9a0ea34 bfffda08 9fc 0)
+      -> 129d3c4
+  [rebuilt call 6] ShGetNumActiveUniforms(500123a0 fb04 fefefeff 80808080 0 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 7] ShGetMaxUniformLength(500123a0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 8
+  [rebuilt call 8] ShGetNumActiveAttributes(500123a0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 9] ShGetMaxAttributeLength(500123a0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 8
+  [rebuilt call 10] ShGetActiveUserUniformsSize(500123a0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 1
+  [rebuilt call 11] ShGetShaderLocalParamRemapTable(500123a0 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 12] ShGetShaderLocalParamRemapTable(500123a0 1 f767814f 4c957f2d c74d7b2e bfffda08 9fc 0)
+      -> d
+  [rebuilt call 13] malloc(10 5001fffc f767814f 4c957f2d b629c78d bfffda08 9fc 0)
+      -> 129dca8
+  [rebuilt call 14] ShGetNumShaderLocalParams(500123a0 0 fefefeff 80808080 6d bfffda08 1 0)
+      -> 2
+  [rebuilt call 15] malloc(20 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 16] ShGetNumShaderLocalParams(500123a0 1 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 3
+  [rebuilt call 17] malloc(30 0 fefefeff 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 18] ShGetPPStreamManager(500123a0 0 fefefeff 80808080 6d bfffda08 9fc 0)
+      -> 50012650
+  [rebuilt call 19] PPStreamGetStream(50012650 0 bfffe518 80808080 53 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 20] malloc(40 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 21] PPStreamGetStream(50012650 500160c0 bfffe518 80808080 6d bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 22] PPStreamDuplicate(50012650 0 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 50012690
+  [rebuilt call 23] glpPPShaderLinearizeStreamMgr(50012690 f9 fefefeff 80808080 50 bfffda08 9fc 0)
+      -> 129d0f0
+  [rebuilt call 24] PPEmulatorProgramCreate(129d0f0 5001fffc f767814f 4c957f2d 82cc9b37 bfffda08 9fc 0)
+      -> 50012a30
+  [rebuilt call 25] PPEmulatorProgramInitialiseHandleBanks(50012a30 0 6 2 6 bfffda08 50012880 0)
+      -> 129d1fc
+  [rebuilt call 26] PPStreamChunkGetStream(bfffe3f8 50012960 50012690 bfffe408 0 bfffd928 9fc 0)
+      -> 129de08
+  [rebuilt call 27] PPStreamChunkGetStream(bfffe3f8 500129a0 50012690 bfffe408 0 bfffd928 50012c50 0)
+      -> 129d5bc
+  [rebuilt call 28] PPStreamChunkGetStream(bfffe3f8 500127b0 50012690 bfffe408 0 50012d30 50012d40 0)
+      -> ffffffff
+  [rebuilt call 29] PPEmulatorProgramConvertFromPPStream(50012a30 50012690 0 bfffe40c bfffe414 bfffd928 50012e60 0)
+      -> 0
+  [rebuilt call 30] PPStreamFree(50012690 5001fffc f767814f 4c957f2d c65e8ceb bfffda08 9fc 0)
+      -> 0
+  [rebuilt call 31] ShGetPPStreamManager(500123a0 1 f767814f 1 0 500160f8 500118a0 0)
+      -> 0
+  [rebuilt call 32] ShGetUniformTypeInfo(500123a0 0 0 bfffe3f8 bfffe3fc 0 5001187e bfffe3b8)
+      -> ffffffff
+  [rebuilt call 33] ShGetInfoLog(500123a0 bfffe524 f767814f 4c957f2d 4109d0ea bfffd868 50011860 3)
+      -> 129d63c

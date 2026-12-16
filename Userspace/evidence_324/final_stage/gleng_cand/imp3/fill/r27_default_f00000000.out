@@ -1,0 +1,19 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+arena of trial 53 written to /Users/bushmas/rung3/gleng_cand/imp3/fill/r27_default_f00000000.S / .R
+DT _glePPParse                              trial 53 mode 0: stock st=0 r3=0129d69c dg=91732d47 | rebuilt st=0 r3=0129d69c dg=f51278a9 | args 50001000 50010d40 0 fffffff7 0
+   arena+15ca8: stock 50010d40 rebuilt 50011360
+   arena+15cac: stock 50010d44 rebuilt 50011364
+   arena+15cb0: stock 50010d48 rebuilt 50011368
+   arena+15cb4: stock 50010d4c rebuilt 5001136c
+DT _glePPParse                              trial 95 mode 0: stock st=0 r3=00000000 dg=e25e92f4 | rebuilt st=0 r3=00000000 dg=3e34cb5a | args 50001000 50010d40 0 40000 348a3f0c
+   arena+01344: stock 50010d40 rebuilt 50011320
+   arena+01348: stock 50010d44 rebuilt 50011324
+   arena+0134c: stock 50010d48 rebuilt 50011328
+   arena+01350: stock 50010d4c rebuilt 5001132c
+DT _glePPParse                              trial 122 mode 0: stock st=0 r3=0129dd8c dg=19fa9903 | rebuilt st=0 r3=0129dd8c dg=151a5de3 | args 50001000 50010d40 0 50008e6c a
+IMP _glePPParse                              live 148/200 trials (52 ended in a fault in both images), 4981 calls, imports: pthread_mutex_unlock pthread_mutex_lock calloc free malloc PPStreamFree PPEmulatorProgramConvertFromPPStream PPEmulatorProgramCreate PPStreamGetStream PPEmulatorProgramFree PPStreamParamBindingIsEqual PPStreamOutputBindingIsEqual PPStreamAttribBindingIsEqual PPStreamChunkListRemoveChunk PPParserFree PPStreamAddTempUsage PPStreamAddOperation PPStreamAddParamBinding PPStreamAddOutputBinding PPStreamChunkListGetMaxIndex PPStreamGetTexOperationCount PPStreamAttachParamBindingArraysChunkList PPStreamAttachParamBindingsChunkList PPStreamAttachOperationsChunkList PPStreamChunkCreateFromChunk PPStreamChunkListAddChunk PPStreamChunkListCreate PPStreamChunkListSort PPStreamChunkListCreateFromChunkList PPStreamChunkListGetStream PPParserBuildErrorString PPParserParse PPParserAttachStream PPStreamCreate PPParserAttachString PPParserInit PPParserCreate PPStreamChunkGetStream PPEmulatorProgramInitialiseHandleBanks
+DIFF _glePPParse                              22dc0 (npn->v, 200 trials: 3 differ, 197 agree) trial 53 mode 0: stock st=0 r3=0129d69c f1=0000000000000000 dg=91732d47 | rebuilt st=0 r3=0129d69c f1=0000000000000000 dg=f51278a9 | args 50001000 50010d40 0 fffffff7 0 | dargs 3ff0000000000000 bffc000000000000 4028180000000000 0000000000000000 | calls 49/49 trace d459b370/d459b370 mask 3f7fc0c81004c073/3f7fc0c81004c073
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
