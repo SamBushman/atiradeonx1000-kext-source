@@ -1,0 +1,3 @@
+DIFF _gleImagingUnpackData                    d2724 (nniiiiini->v, 60 trials: 7 differ, 53 agree) trial 13 mode 0: stock st=14 r3=00000000 f1=0000000000000000 dg=ccb8cd61 | rebuilt st=0 r3=00000500 f1=0000000000000000 dg=ccb8cd61 | args 1fff 8d29ee21 3 8 0 | dargs 3fe0000000000000 0000000000000000 3fe0000000000000 c01e000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

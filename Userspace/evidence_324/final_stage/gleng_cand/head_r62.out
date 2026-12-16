@@ -1,0 +1,3 @@
+DIFF _gleTextureImagePut_Slow                 27448 (nnnnnnnnnninn->v, 60 trials: 1 differ, 59 agree) trial 25 mode 0: stock st=0 r3=00000500 f1=0000000000000000 dg=43c0f4a0 | rebuilt st=14 r3=00000000 f1=0000000000000000 dg=43c0f4a0 | args d 100000 0 0 8 | dargs c019000000000000 0000000000000000 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

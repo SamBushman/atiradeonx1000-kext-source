@@ -1,0 +1,137 @@
+fnfuzz_F344b(6617) malloc: *** vm_allocate(size=3848585216) failed (error code=3)
+fnfuzz_F344b(6617) malloc: *** error: can't allocate region
+fnfuzz_F344b(6617) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(7155) malloc: *** vm_allocate(size=3848585216) failed (error code=3)
+fnfuzz_F344b(7155) malloc: *** error: can't allocate region
+fnfuzz_F344b(7155) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(7726) malloc: *** vm_allocate(size=3848585216) failed (error code=3)
+fnfuzz_F344b(7726) malloc: *** error: can't allocate region
+fnfuzz_F344b(7726) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(9998) malloc: *** vm_allocate(size=1432289280) failed (error code=3)
+fnfuzz_F344b(9998) malloc: *** error: can't allocate region
+fnfuzz_F344b(9998) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(10587) malloc: *** vm_allocate(size=1432289280) failed (error code=3)
+fnfuzz_F344b(10587) malloc: *** error: can't allocate region
+fnfuzz_F344b(10587) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(11144) malloc: *** vm_allocate(size=1432289280) failed (error code=3)
+fnfuzz_F344b(11144) malloc: *** error: can't allocate region
+fnfuzz_F344b(11144) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(11609) malloc: *** vm_allocate(size=2028007424) failed (error code=3)
+fnfuzz_F344b(11609) malloc: *** error: can't allocate region
+fnfuzz_F344b(11609) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(12036) malloc: *** vm_allocate(size=2028007424) failed (error code=3)
+fnfuzz_F344b(12036) malloc: *** error: can't allocate region
+fnfuzz_F344b(12036) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(12487) malloc: *** vm_allocate(size=2028007424) failed (error code=3)
+fnfuzz_F344b(12487) malloc: *** error: can't allocate region
+fnfuzz_F344b(12487) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(13024) malloc: *** vm_allocate(size=4134744064) failed (error code=3)
+fnfuzz_F344b(13024) malloc: *** error: can't allocate region
+fnfuzz_F344b(13024) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(13478) malloc: *** vm_allocate(size=4134744064) failed (error code=3)
+fnfuzz_F344b(13478) malloc: *** error: can't allocate region
+fnfuzz_F344b(13478) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(13934) malloc: *** vm_allocate(size=4134744064) failed (error code=3)
+fnfuzz_F344b(13934) malloc: *** error: can't allocate region
+fnfuzz_F344b(13934) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(19269) malloc: *** vm_allocate(size=2572324864) failed (error code=3)
+fnfuzz_F344b(19269) malloc: *** error: can't allocate region
+fnfuzz_F344b(19269) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(19739) malloc: *** vm_allocate(size=2572324864) failed (error code=3)
+fnfuzz_F344b(19739) malloc: *** error: can't allocate region
+fnfuzz_F344b(19739) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(20256) malloc: *** vm_allocate(size=2572324864) failed (error code=3)
+fnfuzz_F344b(20256) malloc: *** error: can't allocate region
+fnfuzz_F344b(20256) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22143) malloc: *** vm_allocate(size=3483435008) failed (error code=3)
+fnfuzz_F344b(22143) malloc: *** error: can't allocate region
+fnfuzz_F344b(22143) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22555) malloc: *** vm_allocate(size=3483435008) failed (error code=3)
+fnfuzz_F344b(22555) malloc: *** error: can't allocate region
+fnfuzz_F344b(22555) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(22983) malloc: *** vm_allocate(size=3483435008) failed (error code=3)
+fnfuzz_F344b(22983) malloc: *** error: can't allocate region
+fnfuzz_F344b(22983) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23443) malloc: *** vm_allocate(size=1775833088) failed (error code=3)
+fnfuzz_F344b(23443) malloc: *** error: can't allocate region
+fnfuzz_F344b(23443) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23448) malloc: *** vm_allocate(size=1775833088) failed (error code=3)
+fnfuzz_F344b(23448) malloc: *** error: can't allocate region
+fnfuzz_F344b(23448) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23457) malloc: *** vm_allocate(size=1775833088) failed (error code=3)
+fnfuzz_F344b(23457) malloc: *** error: can't allocate region
+fnfuzz_F344b(23457) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23462) malloc: *** vm_allocate(size=2897047552) failed (error code=3)
+fnfuzz_F344b(23462) malloc: *** error: can't allocate region
+fnfuzz_F344b(23462) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23534) malloc: *** vm_allocate(size=2897047552) failed (error code=3)
+fnfuzz_F344b(23534) malloc: *** error: can't allocate region
+fnfuzz_F344b(23534) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23575) malloc: *** vm_allocate(size=2897047552) failed (error code=3)
+fnfuzz_F344b(23575) malloc: *** error: can't allocate region
+fnfuzz_F344b(23575) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23610) malloc: *** vm_allocate(size=2147487744) failed (error code=3)
+fnfuzz_F344b(23610) malloc: *** error: can't allocate region
+fnfuzz_F344b(23610) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23798) malloc: *** vm_allocate(size=2147487744) failed (error code=3)
+fnfuzz_F344b(23798) malloc: *** error: can't allocate region
+fnfuzz_F344b(23798) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(23926) malloc: *** vm_allocate(size=2147487744) failed (error code=3)
+fnfuzz_F344b(23926) malloc: *** error: can't allocate region
+fnfuzz_F344b(23926) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24268) malloc: *** vm_allocate(size=3250376704) failed (error code=3)
+fnfuzz_F344b(24268) malloc: *** error: can't allocate region
+fnfuzz_F344b(24268) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(24611) malloc: *** vm_allocate(size=3250376704) failed (error code=3)
+fnfuzz_F344b(24611) malloc: *** error: can't allocate region
+fnfuzz_F344b(24611) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25067) malloc: *** vm_allocate(size=3250376704) failed (error code=3)
+fnfuzz_F344b(25067) malloc: *** error: can't allocate region
+fnfuzz_F344b(25067) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25452) malloc: *** vm_allocate(size=2798776320) failed (error code=3)
+fnfuzz_F344b(25452) malloc: *** error: can't allocate region
+fnfuzz_F344b(25452) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(25915) malloc: *** vm_allocate(size=2798776320) failed (error code=3)
+fnfuzz_F344b(25915) malloc: *** error: can't allocate region
+fnfuzz_F344b(25915) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26343) malloc: *** vm_allocate(size=2798776320) failed (error code=3)
+fnfuzz_F344b(26343) malloc: *** error: can't allocate region
+fnfuzz_F344b(26343) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(26859) malloc: *** vm_allocate(size=3586207744) failed (error code=3)
+fnfuzz_F344b(26859) malloc: *** error: can't allocate region
+fnfuzz_F344b(26859) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27219) malloc: *** vm_allocate(size=3586207744) failed (error code=3)
+fnfuzz_F344b(27219) malloc: *** error: can't allocate region
+fnfuzz_F344b(27219) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(27631) malloc: *** vm_allocate(size=3586207744) failed (error code=3)
+fnfuzz_F344b(27631) malloc: *** error: can't allocate region
+fnfuzz_F344b(27631) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28130) malloc: *** vm_allocate(size=4292108288) failed (error code=3)
+fnfuzz_F344b(28130) malloc: *** error: can't allocate region
+fnfuzz_F344b(28130) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28569) malloc: *** vm_allocate(size=4292108288) failed (error code=3)
+fnfuzz_F344b(28569) malloc: *** error: can't allocate region
+fnfuzz_F344b(28569) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(28963) malloc: *** vm_allocate(size=4292108288) failed (error code=3)
+fnfuzz_F344b(28963) malloc: *** error: can't allocate region
+fnfuzz_F344b(28963) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(884) malloc: *** vm_allocate(size=2497847296) failed (error code=3)
+fnfuzz_F344b(884) malloc: *** error: can't allocate region
+fnfuzz_F344b(884) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(1352) malloc: *** vm_allocate(size=2497847296) failed (error code=3)
+fnfuzz_F344b(1352) malloc: *** error: can't allocate region
+fnfuzz_F344b(1352) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(1797) malloc: *** vm_allocate(size=2497847296) failed (error code=3)
+fnfuzz_F344b(1797) malloc: *** error: can't allocate region
+fnfuzz_F344b(1797) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(2279) malloc: *** vm_allocate(size=2098589696) failed (error code=3)
+fnfuzz_F344b(2279) malloc: *** error: can't allocate region
+fnfuzz_F344b(2279) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(2717) malloc: *** vm_allocate(size=2098589696) failed (error code=3)
+fnfuzz_F344b(2717) malloc: *** error: can't allocate region
+fnfuzz_F344b(2717) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_F344b(3171) malloc: *** vm_allocate(size=2098589696) failed (error code=3)
+fnfuzz_F344b(3171) malloc: *** error: can't allocate region
+fnfuzz_F344b(3171) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

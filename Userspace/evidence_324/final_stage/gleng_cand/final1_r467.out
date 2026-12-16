@@ -1,0 +1,138 @@
+fnfuzz_cov(10282) malloc: *** vm_allocate(size=2228871168) failed (error code=3)
+fnfuzz_cov(10282) malloc: *** error: can't allocate region
+fnfuzz_cov(10282) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(10924) malloc: *** vm_allocate(size=2228871168) failed (error code=3)
+fnfuzz_cov(10924) malloc: *** error: can't allocate region
+fnfuzz_cov(10924) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11542) malloc: *** vm_allocate(size=2228871168) failed (error code=3)
+fnfuzz_cov(11542) malloc: *** error: can't allocate region
+fnfuzz_cov(11542) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(11553) malloc: *** vm_allocate(size=2228871168) failed (error code=3)
+fnfuzz_cov(11553) malloc: *** error: can't allocate region
+fnfuzz_cov(11553) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12756) malloc: *** vm_allocate(size=2228871168) failed (error code=3)
+fnfuzz_cov(12756) malloc: *** error: can't allocate region
+fnfuzz_cov(12756) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(12795) malloc: *** vm_allocate(size=3897622528) failed (error code=3)
+fnfuzz_cov(12795) malloc: *** error: can't allocate region
+fnfuzz_cov(12795) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13394) malloc: *** vm_allocate(size=3897622528) failed (error code=3)
+fnfuzz_cov(13394) malloc: *** error: can't allocate region
+fnfuzz_cov(13394) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(13973) malloc: *** vm_allocate(size=3897622528) failed (error code=3)
+fnfuzz_cov(13973) malloc: *** error: can't allocate region
+fnfuzz_cov(13973) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14595) malloc: *** vm_allocate(size=1449533440) failed (error code=3)
+fnfuzz_cov(14595) malloc: *** error: can't allocate region
+fnfuzz_cov(14595) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15232) malloc: *** vm_allocate(size=1449533440) failed (error code=3)
+fnfuzz_cov(15232) malloc: *** error: can't allocate region
+fnfuzz_cov(15232) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15788) malloc: *** vm_allocate(size=1449533440) failed (error code=3)
+fnfuzz_cov(15788) malloc: *** error: can't allocate region
+fnfuzz_cov(15788) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15794) malloc: *** vm_allocate(size=1449533440) failed (error code=3)
+fnfuzz_cov(15794) malloc: *** error: can't allocate region
+fnfuzz_cov(15794) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(16915) malloc: *** vm_allocate(size=1449533440) failed (error code=3)
+fnfuzz_cov(16915) malloc: *** error: can't allocate region
+fnfuzz_cov(16915) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(19301) malloc: *** vm_allocate(size=3283632128) failed (error code=3)
+fnfuzz_cov(19301) malloc: *** error: can't allocate region
+fnfuzz_cov(19301) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(19850) malloc: *** vm_allocate(size=3283632128) failed (error code=3)
+fnfuzz_cov(19850) malloc: *** error: can't allocate region
+fnfuzz_cov(19850) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20405) malloc: *** vm_allocate(size=3283632128) failed (error code=3)
+fnfuzz_cov(20405) malloc: *** error: can't allocate region
+fnfuzz_cov(20405) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(20411) malloc: *** vm_allocate(size=3283632128) failed (error code=3)
+fnfuzz_cov(20411) malloc: *** error: can't allocate region
+fnfuzz_cov(20411) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21755) malloc: *** vm_allocate(size=3283632128) failed (error code=3)
+fnfuzz_cov(21755) malloc: *** error: can't allocate region
+fnfuzz_cov(21755) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(21761) malloc: *** vm_allocate(size=3597258752) failed (error code=3)
+fnfuzz_cov(21761) malloc: *** error: can't allocate region
+fnfuzz_cov(21761) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(22381) malloc: *** vm_allocate(size=3597258752) failed (error code=3)
+fnfuzz_cov(22381) malloc: *** error: can't allocate region
+fnfuzz_cov(22381) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(23062) malloc: *** vm_allocate(size=3597258752) failed (error code=3)
+fnfuzz_cov(23062) malloc: *** error: can't allocate region
+fnfuzz_cov(23062) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(23727) malloc: *** vm_allocate(size=3471114240) failed (error code=3)
+fnfuzz_cov(23727) malloc: *** error: can't allocate region
+fnfuzz_cov(23727) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(24312) malloc: *** vm_allocate(size=3471114240) failed (error code=3)
+fnfuzz_cov(24312) malloc: *** error: can't allocate region
+fnfuzz_cov(24312) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(24924) malloc: *** vm_allocate(size=3471114240) failed (error code=3)
+fnfuzz_cov(24924) malloc: *** error: can't allocate region
+fnfuzz_cov(24924) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(28441) malloc: *** vm_allocate(size=2203131904) failed (error code=3)
+fnfuzz_cov(28441) malloc: *** error: can't allocate region
+fnfuzz_cov(28441) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(29125) malloc: *** vm_allocate(size=2203131904) failed (error code=3)
+fnfuzz_cov(29125) malloc: *** error: can't allocate region
+fnfuzz_cov(29125) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(29817) malloc: *** vm_allocate(size=2203131904) failed (error code=3)
+fnfuzz_cov(29817) malloc: *** error: can't allocate region
+fnfuzz_cov(29817) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(436) malloc: *** vm_allocate(size=2203131904) failed (error code=3)
+fnfuzz_cov(436) malloc: *** error: can't allocate region
+fnfuzz_cov(436) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(1701) malloc: *** vm_allocate(size=2203131904) failed (error code=3)
+fnfuzz_cov(1701) malloc: *** error: can't allocate region
+fnfuzz_cov(1701) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(2136) malloc: *** vm_allocate(size=2478137344) failed (error code=3)
+fnfuzz_cov(2136) malloc: *** error: can't allocate region
+fnfuzz_cov(2136) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(2849) malloc: *** vm_allocate(size=2478137344) failed (error code=3)
+fnfuzz_cov(2849) malloc: *** error: can't allocate region
+fnfuzz_cov(2849) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(3563) malloc: *** vm_allocate(size=2478137344) failed (error code=3)
+fnfuzz_cov(3563) malloc: *** error: can't allocate region
+fnfuzz_cov(3563) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(3572) malloc: *** vm_allocate(size=2478137344) failed (error code=3)
+fnfuzz_cov(3572) malloc: *** error: can't allocate region
+fnfuzz_cov(3572) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(4819) malloc: *** vm_allocate(size=2478137344) failed (error code=3)
+fnfuzz_cov(4819) malloc: *** error: can't allocate region
+fnfuzz_cov(4819) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(14631) malloc: *** vm_allocate(size=2147483648) failed (error code=3)
+fnfuzz_cov(14631) malloc: *** error: can't allocate region
+fnfuzz_cov(14631) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15220) malloc: *** vm_allocate(size=2147483648) failed (error code=3)
+fnfuzz_cov(15220) malloc: *** error: can't allocate region
+fnfuzz_cov(15220) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(15913) malloc: *** vm_allocate(size=2147483648) failed (error code=3)
+fnfuzz_cov(15913) malloc: *** error: can't allocate region
+fnfuzz_cov(15913) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(16246) malloc: *** vm_allocate(size=2147483648) failed (error code=3)
+fnfuzz_cov(16246) malloc: *** error: can't allocate region
+fnfuzz_cov(16246) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(17478) malloc: *** vm_allocate(size=2147483648) failed (error code=3)
+fnfuzz_cov(17478) malloc: *** error: can't allocate region
+fnfuzz_cov(17478) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(26335) malloc: *** vm_allocate(size=3879591936) failed (error code=3)
+fnfuzz_cov(26335) malloc: *** error: can't allocate region
+fnfuzz_cov(26335) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(26979) malloc: *** vm_allocate(size=3879591936) failed (error code=3)
+fnfuzz_cov(26979) malloc: *** error: can't allocate region
+fnfuzz_cov(26979) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(27615) malloc: *** vm_allocate(size=3879591936) failed (error code=3)
+fnfuzz_cov(27615) malloc: *** error: can't allocate region
+fnfuzz_cov(27615) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(3283) malloc: *** vm_allocate(size=1824923648) failed (error code=3)
+fnfuzz_cov(3283) malloc: *** error: can't allocate region
+fnfuzz_cov(3283) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(3858) malloc: *** vm_allocate(size=1824923648) failed (error code=3)
+fnfuzz_cov(3858) malloc: *** error: can't allocate region
+fnfuzz_cov(3858) malloc: *** set a breakpoint in szone_error to debug
+fnfuzz_cov(4427) malloc: *** vm_allocate(size=1824923648) failed (error code=3)
+fnfuzz_cov(4427) malloc: *** error: can't allocate region
+fnfuzz_cov(4427) malloc: *** set a breakpoint in szone_error to debug
+DIFF _gleConvolutionFilter1D                  d3be8 (niiniii->v, 60 trials: 13 differ, 47 agree) trial 0 mode 0: stock st=14 r3=00000000 f1=0000000000000000 dg=4f68389b | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=4f68389b | args 331 0 fffffffe e84d9d21 5000c910 | dargs 0000000000000000 4004600000000000 3fe0000000000000 c025300000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

@@ -1,0 +1,8 @@
+62 60 trials: 1 differ | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+152 60 trials: 60 differ | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+463 60 trials: 60 differ | control: 60 trials: 7 differ | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+464 60 trials: 59 differ | control: 60 trials: 7 differ | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+467 60 trials: 13 differ | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+468 60 trials: 13 differ | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+469 60 trials: 10 differ | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signa
+526  | control:  | fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signa
