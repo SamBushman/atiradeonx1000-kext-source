@@ -32,6 +32,7 @@ MINTRIALS = 50     # DEFINITIONS.md: VERIFIED-DIFFERENTIAL needs >= 50 informati
 SHORT = set()
 EXCL = {}
 NOCTL = {}
+CTLPEND = {}   # controls_pending.tsv: corpus function note - closed only once controls on the SAME inputs pass; listed rows are demoted to COVERED-CONTROLS-PENDING
 NOTES = {}
 EXPLAINED = {}
 def _load_explained(R):
@@ -52,6 +53,12 @@ def _load_noctl(R):
         for l in open(p):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): NOCTL[(q[0], q[1])] = q[2]
+def _load_ctlpend(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'controls_pending.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 3 and not l.startswith('#'): CTLPEND[(q[0], q[1])] = q[2]
 def _load_excl(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'excl_rows.tsv')
     if os.path.exists(p):
@@ -67,7 +74,7 @@ def _load_short(R):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 2 and not l.startswith('#'): SHORT.add((q[0], int(q[1], 16)))
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('DEVIATION-TESTED', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -87,7 +94,7 @@ def main():
     a = ap.parse_args()
     R = a.repo
     _load_short(R)
-    _load_excl(R)
+    _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R)
     _load_explained(R)
@@ -346,6 +353,8 @@ def main():
         if (f['corpus'], f['name']) in EXCL:
             q = EXCL[(f['corpus'], f['name'])]
             f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]
+        if st in CLOSED and (f['corpus'], f['name']) in CTLPEND:
+            f['notes'].append(CTLPEND[(f['corpus'], f['name'])]); st = 'COVERED-CONTROLS-PENDING'
         f['state'] = st
 
     # ---- write ledger
