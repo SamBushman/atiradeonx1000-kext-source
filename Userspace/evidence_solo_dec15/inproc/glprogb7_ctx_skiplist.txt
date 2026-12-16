@@ -1,0 +1,6 @@
+___cxa_throw
+__cxxabiv1____unexpected
+std____throw_bad_cast
+std____throw_bad_exception
+std____throw_bad_typeid
+std__unexpected
