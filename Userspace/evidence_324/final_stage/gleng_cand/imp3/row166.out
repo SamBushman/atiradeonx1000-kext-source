@@ -1,0 +1,8 @@
+interposer: argument counts for 85 of 89 imports
+interposer: 89 stock slots, 89 rebuilt slots, 89 distinct imports
+DT _LFSParserBuildErrorString               trial 12 mode 0: stock st=10 r3=00000000 dg=311e573e | rebuilt st=0 r3=00000000 dg=311e573e | args 24bf8ac 5a267653 1 1ffff b
+IMP _LFSParserBuildErrorString               live 0/200 trials (185 ended in a fault in both images), 0 calls, imports: -
+DIFF _LFSParserBuildErrorString               d1080 (ni->v, 200 trials: 1 differ, 199 agree) trial 12 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=311e573e | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=311e573e | args 24bf8ac 5a267653 1 1ffff b | dargs 0000000000000000 3ff0000000000000 3ff0000000000000 c027300000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 200 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock
+RESULT: FAIL
