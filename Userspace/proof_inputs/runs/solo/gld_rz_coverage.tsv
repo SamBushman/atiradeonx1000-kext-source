@@ -34,7 +34,7 @@
 35	gld_setContextParameter	7	3	17120,1712c,17140,1714c	-
 36	gld_applyPbufferToRenderFlags	16	10	17184,171a0,171c0,17200,17238,17250	-
 37	gld_updateColorFormatIndex	10	4	17288,172a0,172ac,172c8,172d0,172d4	-
-39	gld_drawPixelsAtRasterPos	6	5	19900	-
+39	gld_drawPixelsAtRasterPos	6	6	-	-
 40	gld_isStampRetired	2	1	1a0e8	-
 41	_gldFlush	2	1	1a5d4	-
 42	gld_signalFence	4	2	1a6a8,1a6ac	-
@@ -84,14 +84,14 @@
 90	fpilTranslateSourceWithSwizzle	6	6	-	-
 91	gldResetProgramEntry	6	5	4a9dc	-
 92	arbfpRebindIfOverLimit	9	3	4aa2c,4aa38,4aa44,4aa4c,4aa5c,4aa60	-
-93	gldResetProgramEntryDefaults	4	2	4aa9c,4aac0	-
+93	gldResetProgramEntryDefaults	4	4	-	-
 94	gldInitProgramCacheEntry	11	2	4aba4,4abd0,4abf4,4ac00,4ac2c,4ac40,4ac50,4ac70,4ac7c	-
 95	gldRemoveProgramFromList	16	3	4b540,4b550,4b560,4b564,4b570,4b574,4b594,4b598,4b5a0,4b5a8,4b5b0,4b5c4,4b5c8	-
 96	gldCopyProgramStreamState	9	9	-	-
 97	gldEmitProgramStatePacket	35	35	-	-
 98	gldValidateHyperZ	47	2	4ce64,4ce68,4ce74,4ce80,4ce88,4ce90,4cea4,4ceb0,4ceb8,4cec0,4ced0,4cee0,4ceec,4cef0,4cefc,4cf08,4cf44,4cf50,4cf5c,4cf70,4cf7c,4cf88,4cf94,4cfa0,4cfac,4cfc0,4cfcc,4cfd8,4cfe4,4cff0,4cffc,4d004,4d00c,4d028,4d030,4d04c,4d06c,4d080,4d090,4d0b0,4d0c0,4d0d0,4d0d8,4d0e4,4d0f0	SWITCH
 99	gldValidateDepthTest	17	2	4dae4,4daf0,4db10,4db18,4db2c,4db38,4db50,4db5c,4db84,4db90,4db98,4dba0,4dbb0,4dbc4,4dbd0	-
-100	gldValidateVertexOutputRouting	3	2	4dc08	-
+100	gldValidateVertexOutputRouting	3	3	-	-
 101	gldValidateTexEnvColor	10	5	4dc58,4dc70,4dc9c,4dcac,4dcec	-
 102	gldEmitScissorRegs	1	1	-	-
 103	gldEmitViewportAndGuardBand	1	1	-	-
@@ -100,7 +100,7 @@
 107	gldValidateCullFace	17	1	4f094,4f0a0,4f0b0,4f0bc,4f0c0,4f0d0,4f0dc,4f0e8,4f0f4,4f0fc,4f104,4f110,4f120,4f130,4f140,4f148	-
 108	gldFogColorChannelByte	16	2	4f180,4f188,4f190,4f1a0,4f1c4,4f1dc,4f200,4f224,4f23c,4f260,4f284,4f29c,4f2c0,4f2c8	-
 109	gldValidateScissor	20	14	4f650,4f680,4f690,4f6a0,4f6a4,4f6b0	-
-111	ffvpSetOutputRoute	7	6	4fc98	-
+111	ffvpSetOutputRoute	7	7	-	-
 112	gldValidateAlphaTest	21	2	4ffa0,4ffb0,4ffe8,50000,5000c,50018,50024,50030,5003c,50048,50050,50088,5008c,500b4,500e0,500e8,500f0,50110,5011c	SWITCH
 113	gldValidateStencil	68	2	51038,51044,51074,5107c,51088,51094,510a0,510a8,510bc,510d0,510d8,510e0,510f0,510f8,51104,51110,5111c,51124,51138,5114c,51154,51160,51170,51178,51184,51190,5119c,511a4,511b8,511cc,511d4,511e0,51218,51220,5122c,51238,51244,5124c,51260,51274,5127c,51280,51290,51298,512a4,512b0,512bc,512c4,512d8,512ec,512f4,51300,51310,51318,51324,51330,5133c,51344,51358,5136c,51374,51380,513cc,513dc,513f0,51404	-
 114	gldValidateBlend	222	2	51468,51474,51488,51494,514a0,514ac,514b8,514c0,514d4,514dc,514ec,514f8,51508,51518,5151c,51528,51534,51540,51550,51564,5156c,5157c,51588,51598,515a8,515ac,515b8,515c4,515d0,515e0,515ec,515f4,515fc,51604,5160c,51614,51620,51628,51630,5163c,5164c,51654,5165c,51664,5166c,51670,51680,51688,51698,516a4,516b0,516c0,516d0,516dc,516ec,516fc,5170c,51718,51724,51730,5173c,51750,51760,51768,51770,5177c,51784,51790,5179c,517a4,517b0,517bc,517c0,517d4,517dc,517e4,517ec,517f4,517f8,5180c,51818,5182c,51830,5183c,51848,51854,51860,51870,5187c,51884,5188c,51894,5189c,518a4,518b0,518b8,518c0,518d0,518e0,518e8,518f0,518f8,518fc,5190c,51914,51924,51934,51944,51954,51964,51974,51984,51994,519a4,519b4,519c4,519d4,519e0,519f0,519f8,51a00,51a08,51a10,51a18,51a20,51a28,51a30,51a38,51a44,51a54,51a5c,51a64,51a6c,51a70,51a80,51a88,51a98,51aa4,51ab0,51abc,51ac8,51ad4,51ae0,51aec,51af8,51b04,51b10,51b1c,51b30,51b40,51b50,51b60,51b70,51b78,51b80,51b90,51ba0,51bb0,51bc0,51bc4,51bd4,51be8,51bf8,51c00,51c08,51c10,51c20,51c34,51c40,51c44,51c94,51cac,51cd0,51cf4,51d0c,51d30,51d58,51d70,51d90,51db8,51dd0,51df0,51e1c,51ea8,51eb0,51ebc,51ec8,51ed4,51ee0,51eec,51f00,51f20,51f34,51f40,51f4c,51f5c,51fb8,51fc0,51fc8,51fd0,51fd8,51fe0,51fe8,51ff0,51ff8,52000,52008,52010,52018,52020,52028,52030,52040,52060,5206c,52080,5208c,52094,520a0,520ac	SWITCH
@@ -113,14 +113,14 @@
 121	extvsGetSymbolStorageInfo	13	2	530d0,530dc,530e0,53120,53130,53134,53138,53144,53148,53150,5317c	-
 122	extvsEnabledInputMask	11	3	531b0,531bc,531c8,531d4,531e0,531ec,53204,53210	-
 123	glGenSymbolsEXT_impl	25	3	5337c,5338c,5339c,533ac,533b4,533bc,533c4,533d0,533e0,533f0,533f8,53400,53408,53410,53420,53424,5342c,53450,5345c,53460,53488,53490	-
-127	extvsShaderOp3Explicit	3	2	5376c	-
+127	extvsShaderOp3Explicit	3	3	-	-
 128	glSwizzleEXT_impl	14	3	53804,53814,5381c,53824,5382c,53834,5383c,53844,53894,5389c,538ac	-
 129	extvsBeginShader	6	2	5391c,53928,53948,53970	-
 130	extvsFindShaderIndex	9	3	53aa0,53ab0,53ab8,53ad0,53ae4,53af4	-
 131	extvsGetShaderById	4	1	53b24,53b30,53b3c	-
 132	extvsReserveSymbolIds	1	1	-	-
 133	extvsDeleteShaderObject	16	1	53e10,53e18,53e30,53e44,53e50,53e58,53e60,53e64,53e68,53e6c,53e84,53e8c,53eac,53ec4,53edc	-
-136	glShaderOp3EXT_impl	4	3	54038	-
+136	glShaderOp3EXT_impl	4	4	-	-
 138	glWriteMaskEXT_impl	8	3	541e4,541ec,541f4,541fc,54204	-
 140	glExtractComponentEXT_impl	7	3	543dc,543e4,54424,5442c	-
 141	extvsCompactSymbolEntries	13	5	5460c,54640,5464c,54660,5466c,54680,54690,5469c	-
@@ -247,7 +247,7 @@
 277	glDeleteFragmentShaderATI_impl	17	4	a15c4,a15cc,a15e0,a15f0,a1600,a1608,a1610,a1614,a1618,a161c,a1630,a1654,a166c	-
 278	glBeginFragmentShaderATI_impl	6	2	a16e8,a16f4,a1710,a1730	-
 280	glSampleMapATI_impl	19	2	a1bf4,a1c14,a1c24,a1c34,a1c44,a1c50,a1c60,a1c6c,a1c74,a1c84,a1c94,a1ca0,a1cb4,a1cbc,a1cc0,a1cdc,a1ce8	-
-286	glAlphaFragmentOp3ATI_impl	3	2	a208c	-
+286	glAlphaFragmentOp3ATI_impl	3	3	-	-
 287	glSetFragmentShaderConstantATI_impl	7	2	a2150,a2160,a217c,a2188,a21b0	-
 288	atifsPackArgument	34	22	a26ac,a26dc,a271c,a2724,a272c,a2764,a2768,a2774,a2784,a278c,a279c,a27d4	-
 289	atifsCountPassOps	16	7	a2830,a283c,a2840,a2858,a2870,a287c,a2880,a2898,a28e4	-
@@ -256,7 +256,7 @@
 293	gld_scalePointSizeToPixels	7	2	a36d4,a3720,a372c,a3740,a3748	-
 294	gld_invalidateCachedPointMasks	8	2	a44b8,a44c0,a44cc,a44d8,a44e4,a44f0	-
 295	gld_markBoundObjectsDirty	14	1	a457c,a4590,a45b0,a45b8,a45c8,a45d8,a45f0,a4604,a4620,a4630,a4640,a464c,a4674	-
-296	gld_refreshActivePointMask	4	2	a46f8,a4710	-
+296	gld_refreshActivePointMask	4	3	a4710	-
 298	gld_markFastClearFlag	3	1	a64e4,a64e8	-
 300	gld_buildActiveUnitList	30	1	a7d24,a7d38,a7d44,a7d48,a7d50,a7d54,a7d5c,a7d68,a7d70,a7d74,a7d7c,a7d8c,a7d90,a7da0,a7db0,a7db8,a7dc0,a7dcc,a7ddc,a7de8,a7df0,a7df4,a7e00,a7e1c,a7e2c,a7e40,a7e4c,a7e5c,a7e6c	-
 301	gld_markDirty10	1	1	-	-
@@ -267,7 +267,7 @@
 307	gld_transformClipPlanes	10	9	a8a90	-
 308	gld_updatePolygonModeFlags	9	3	a8dc4,a8dd0,a8ddc,a8de8,a8df0,a8df4	-
 310	gld_commitTexEnvUnits	57	55	a9140,a91b4	-
-311	gld_selectProgramCallback	4	3	ab91c	-
+311	gld_selectProgramCallback	4	4	-	-
 312	gld_getBoundProgramId	7	2	abb74,abb84,abba4,abba8,abbb0	-
 313	gld_scanOperandRegisterCount	23	13	abbf4,abc08,abc30,abc44,abc5c,abc80,abc94,abcac,abce8,abd00	-
 314	gld_decodeProgramInterface	25	5	b4d98,b4e00,b4e10,b4e24,b4e2c,b4e50,b4e5c,b4e7c,b4e84,b4e8c,b4e90,b4e98,b4ea0,b4eb0,b4ec4,b4ec8,b4ee0,b4ef0,b4f00,b4f18	-
@@ -360,7 +360,7 @@
 407	MachineCodeWriter__encodeBlockViaSink	1	1	-	TAILCALL-PTR
 409	EncoderState__sinkIsOverflowed	1	1	-	TAILCALL-PTR
 410	Block__accept	1	1	-	TAILCALL-PTR
-411	Block__getOrAllocSlotId	4	2	e2a24,e2a2c	-
+411	Block__getOrAllocSlotId	4	3	e2a2c	-
 412	IRInst__lastSourceKeyEquals	3	2	e2fb8	-
 413	MachineAssembler__vslot34_declareDestinationLanesByClass	27	7	e3004,e3018,e301c,e3028,e3038,e304c,e305c,e3074,e3078,e3084,e3094,e30a8,e30b8,e30c4,e30d8,e30dc,e30e8,e30f8,e310c,e311c	-
 414	ILReader__atFirstInst	1	1	-	-
@@ -500,7 +500,7 @@
 570	IRInst__decrementSourceUseCounts	10	4	1058cc,1058d8,1058e0,1058ec,1058f8,105908	-
 572	IRInst__detachWhenTracking	4	4	-	-
 573	IRInst__getDefiningField128	9	9	-	TAILCALL-PTR
-574	IRInst__appendOperandRef	5	3	105ecc,105ed8	-
+574	IRInst__appendOperandRef	5	5	-	-
 575	IRInst__addToUseLists	17	4	105f2c,105f38,105f40,105f4c,105f60,105f78,105f8c,105f98,105fa8,105fb8,105fc4,105fcc,105fdc	-
 576	IRInst__setOperandSource	28	11	106060,106064,106070,106078,106098,1060a0,1060b0,1060bc,1060c8,10610c,106124,106138,106144,106150,10616c,106180,10618c	-
 577	IRInst__replaceOperandsReferencing	7	2	1061dc,1061e4,1061f0,106208,10620c	-
@@ -638,7 +638,7 @@
 766	BitSet__testAnyLane	5	4	1309a4	-
 767	RegAlloc__testBit24	1	1	-	-
 768	Program__isHwRegAllowed	2	2	-	-
-769	IRInst__findSameClassNode	6	4	130a8c,130aac	-
+769	IRInst__findSameClassNode	6	6	-	-
 770	RegAlloc__clearBit430	1	1	-	-
 771	RegAlloc__classOfInst	12	1	130c18,130c24,130c2c,130c3c,130c40,130c48,130c54,130c60,130c6c,130c78,130c84	-
 772	RegAlloc__cloneSourceDefAfter	8	2	130ddc,130dec,130df4,130dfc,130e0c,130e30	-
@@ -869,10 +869,10 @@
 1026	vsSourceSelectForConstant	10	9	19a790	-
 1027	copyLaneWord	9	9	-	-
 1028	R300VMachineAssembler__vslot43_beginLoop	5	5	-	-
-1029	R300VMachineAssembler__vslot44_endLoopBody	4	2	19a974,19a97c	-
+1029	R300VMachineAssembler__vslot44_endLoopBody	4	4	-	-
 1030	R300VMachineAssembler__appendControlFlowEntry	1	1	-	-
 1031	R300VMachineAssembler__vslot45_endLoop	6	4	19aa38,19aa60	-
-1032	R300VMachineAssembler__vslot46_leaveLoop	4	2	19aa9c,19aaa4	-
+1032	R300VMachineAssembler__vslot46_leaveLoop	4	4	-	-
 1033	R300VMachineAssembler__vslot38_appendCallEntry	2	1	19ac50	-
 1034	R300VMachineAssembler__init	9	4	19ad28,19ad38,19ad50,19ad64,19ad74	-
 1035	R300VMachineAssembler__vslot6_setLoopStack	8	3	19ae30,19ae3c,19ae58,19ae68,19ae6c	-
@@ -880,7 +880,7 @@
 1037	R300VMachineAssembler__vslot39_appendBranchEntry	6	1	19b76c,19b7b8,19b7d0,19b7e4,19b7f0	-
 1038	R300VMachineAssembler__vslot29_endIfBlock	11	1	19b838,19b844,19b850,19b864,19b870,19b874,19b880,19b88c,19b898,19b8a0	-
 1039	R300VMachineAssembler__create	3	3	-	-
-1040	R300VMachineAssembler__getOrAllocateScratchRegister	4	2	19d450,19d45c	-
+1040	R300VMachineAssembler__getOrAllocateScratchRegister	4	3	19d45c	-
 1041	R520VMachineAssembler__getOrCreateConstantZeroInst	6	2	19d51c,19d534,19d548,19d57c	-
 1042	R520VMachineAssembler__init	6	1	19dda0,19ddbc,19dddc,19ddf4,19de14	-
 1043	R520VMachineAssembler__create	3	3	-	-
