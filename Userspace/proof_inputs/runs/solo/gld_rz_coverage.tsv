@@ -658,7 +658,7 @@
 787	ColorGraph__countSameClassNeighbors	12	2	134cfc,134d08,134d24,134d30,134d34,134d74,134d78,134d80,134d84,134d90	-
 788	NeighbourList__reserveAppendSlot	9	2	134f2c,134f40,134f50,134f6c,134f78,134f88,134fa4	-
 790	NeighbourList__free_135090	7	4	1350a8,1350d4,1350e0	-
-792	InterferenceNode__ctor_1351c4	3	1	135218,13523c	-
+792	InterferenceNode__ctor_1351c4	3	2	13523c	-
 793	InterferenceState__clearNodeWord4	11	2	135298,1352a0,1352b0,1352c0,1352e0,1352e8,1352f8,135304,135308	-
 795	InterferenceGraph__addNeighbour	18	1	135588,135594,1355b4,1355bc,1355cc,1355d8,1355f0,1355fc,135608,135610,135624,135630,135640,135648,13565c,13566c,135670	-
 796	InterferenceGraph__appendToNodeList	19	1	1356b4,1356c0,1356e0,1356ec,1356fc,135704,135708,13571c,135728,135748,135750,135760,13576c,135770,135780,135798,1357ac,1357b8	-
@@ -724,7 +724,7 @@
 864	Compiler__resetValueNumbers	1	1	-	-
 865	ValueKey__initResultLaneValues	9	3	172f6c,172f74,172f78,172f84,172f8c,172f9c	-
 866	ValueKey__rewriteDuplicateLanesAsMov	22	2	173064,173074,173078,173080,173084,173094,173098,1730ac,1730b4,1730bc,1730c8,1730cc,1730d4,1730e4,1730f0,173104,173118,173128,17313c,17314c	-
-867	ValueKey__computeSwizzleTo	13	11	1731f0,173208	-
+867	ValueKey__computeSwizzleTo	13	13	-	-
 868	Compiler__findInPtrSet	2	1	173350	-
 869	Compiler__exprRecordForValueNumber	2	1	173390	-
 870	ValueKey__canonicalizeCommutativeOperands	11	1	1733c8,1733d0,1733e0,1733ec,1733fc,173400,173410,173418,173424,173428	-
@@ -822,7 +822,7 @@
 976	R520SchedModel__vslot22	7	1	1939c8,1939d0,1939d8,1939e4,1939f0,1939f8	-
 978	TypedValueArray__init	5	5	-	-
 979	TypedValueArray__createWrapping	4	1	193b68,193b84,193ba8	-
-980	TypedValueArray__createForType	7	5	193c70,193c94	-
+980	TypedValueArray__createForType	7	7	-	-
 981	Arena__free	5	2	193ce0,193cec,193cfc	-
 982	Arena__alloc	3	3	-	-
 983	Arena__bytesInUse	4	1	193ecc,193eec,193f00	-
@@ -851,7 +851,7 @@
 1006	R300MachineAssembler__setAlphaTempWriteEnable	1	1	-	-
 1007	R300MachineAssembler__closeTextureIndirectionLevel	5	3	195fb8,195fc8	-
 1008	R300MachineAssembler__writeHeaderRecord	5	1	196008,196018,196028,19602c	-
-1009	R300MachineAssembler__assembleAsOpcodeInfo31	4	3	19635c	TAILCALL-PTR
+1009	R300MachineAssembler__assembleAsOpcodeInfo31	4	4	-	TAILCALL-PTR
 1010	R300MachineAssembler__trackMaxLevelAndAssemble	6	3	196384,196390,196394	INDIRECT
 1011	R300MachineAssembler__vslot5_beginProgram	3	1	1963e8,1963fc	-
 1012	R300MachineAssembler__setRgbOpcode	25	1	196b08,196b10,196b14,196b1c,196b24,196b2c,196b30,196b38,196b3c,196b44,196b48,196b50,196b58,196b60,196b80,196bf8,196c30,196c34,196ce8,196cf0,196cf4,196d14,196d2c,196d44	-
