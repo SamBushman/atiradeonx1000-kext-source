@@ -9,3 +9,6 @@ In-process import numbering is one name table for both images (stub_index), so F
 ## Update (rz, rot17): columns rot1_differ / rot17_differ added
 `mismatch_differ` = differing trials of the one-row rotation (rot1) or, when rot1 showed none, of the 17-row rotation (rot17, N=60, only run for rows with rot1 = 0). A row closes if either rotation differs; the two columns say which. rz: rot17 closed 112 rows (AGREE 526 -> 638 of 707).
 `glprogb7_rz_d300_diff_classes.tsv`: the 12 DIFF rows at 300 trials: harness_DT = the harness's own DIFF line; signal_flip_10v11_equal_digest = both images fault, SIGBUS vs SIGSEGV, equal digest (the harness lists these as agreeing, my verdict script is stricter); status_differs_other = other status difference.
+
+## Update (ctx, imp: rot17 second rotation)
+Same rule as rz: mismatch control = rot1, or rot17 (N=60) where rot1 showed none. ctx: AGREE 425/479, DIFF 15. imp: AGREE 441/487, DIFF 14. Imp rot17 output was written by two concurrent launches (03:48, 03:51); a clean repeat (rot17r) is byte-identical after sorting, so the file is valid. few-informative rows (ctx 15, imp 20) are being rerun at N=400 (fi400), not yet merged.
