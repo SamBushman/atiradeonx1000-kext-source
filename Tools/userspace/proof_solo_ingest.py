@@ -23,14 +23,18 @@ def diffs(path):
 def from_verdicts(a):
     """F's per-row verdict tsv (Userspace/evidence_solo_dec15/<ledger>.tsv): id name verdict trials n14 control_differ mismatch_differ real_differ."""
     os.makedirs(a.outdir, exist_ok=True)
-    rows = [l.rstrip('\n').split('\t') for l in open(a.verdicts) if l.strip() and not l.startswith('id\t')]
+    allr = [l.rstrip('\n').split('\t') for l in open(a.verdicts) if l.strip() and not l.startswith('#')]
+    hdr = next((r for r in allr if r[0] == 'id'), None)
+    rows = [r for r in allr if r[0] != 'id']
+    # in-process format has columns id name verdict common informative n14_excluded control_differ mismatch_differ real_differ (9); older has 8 (control at 5)
+    sh = 1 if (hdr and len(hdr) >= 9) else 0
     led = os.path.join(a.outdir, a.run_id + '_ledger.tsv')
     with open(led, 'w') as o:
         for r in rows: o.write('\t'.join([r[0], r[1], '-', '-', '-', '-', '-']) + '\n')
     dpath = os.path.join(a.outdir, a.run_id + '_diffs.tsv'); nd = 0
     with open(dpath, 'w') as o:
         for r in rows:
-            v, ctl, mm, real = r[2], int(r[5]), int(r[6]), int(r[7])
+            v, ctl, mm, real = r[2], int(r[5 + sh]), int(r[6 + sh]), int(r[7 + sh])
             if v == 'DIFF': o.write('DIFF\t%s\t%s\n' % (a.run_id, r[1])); nd += 1
             if v.startswith('UNCOVERED-status14'): o.write('UNINF\t%s\t%s\n' % (a.run_id, r[1]))
             if ctl > 0 or v == 'UNCOVERED-control-differs': o.write('SAMEDIFF\t%s\t%s\n' % (a.run_id, r[1]))
