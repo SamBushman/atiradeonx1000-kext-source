@@ -15,6 +15,7 @@ def diffs(f):
         if m: d[m[1]] = int(m[3])
     return d
 D, S, R = diffs(a.covout), diffs(a.same), diffs(a.rot)
+U = {m[1] for m in (re.match(r'^UNINF +(\S+)', l) for l in open(a.covout, errors='replace')) if m}
 patched = {}
 for l in open(a.patch):
     q = l.rstrip('\n').split('\t')
@@ -36,6 +37,7 @@ for l in open(a.cov):
         reasons = []
         if D.get(p[1], 0): reasons.append('patched head differential has %d DIFF trials' % D[p[1]])
         if S.get(p[1], 0): reasons.append('stock-copy control under the patch differs %d' % S[p[1]])
+        if p[1] in U: reasons.append('all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared')
         if R.get(p[1], 0) == 0: reasons.append('rotated control under the patch does not differ')
         notes.append('GLDriver' if a.corpus == 'GLDriver' else 'GLEngine')
         txt = 'directed coverage (%s): %d new block(s) from FNFUZZ_PATCHFILE %s, 50 trials; patched controls: DIFF %d, stock-copy %d, rotated %d' % (a.tag, now - b[0], ';'.join(patched[p[1]]), D.get(p[1], 0), S.get(p[1], 0), R.get(p[1], 0))

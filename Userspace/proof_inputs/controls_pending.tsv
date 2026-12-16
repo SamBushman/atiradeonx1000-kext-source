@@ -1,1 +1,24 @@
 #corpus	function	note
+GLEngine	_gleSetEnable_TEXTURE_RECTANGLE_EXT	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
+GLEngine	_glIsEnabled_Exec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
+GLEngine	_glFrustum_ListExec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
+GLEngine	_glWindowPos3d_Exec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
+GLEngine	_glWindowPos2f_Exec	COVERED-CONTROLS-PENDING: coverage from directed patch but rotated control under the patch does not differ (class to be named by G if a harness effect)
+GLEngine	_glWindowPos3iv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos3i_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2fv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glOrtho_ListExec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2dv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2s_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_LFSParserAttachStream	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glIsList_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_gleFreeEnableHashObject	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2sv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glSetRasterPos_ListExec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2iv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos3dv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2d_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos3s_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos2i_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos3fv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
+GLEngine	_glWindowPos3sv_Exec	COVERED-CONTROLS-PENDING: coverage from a directed patch but all 50 patched trials end in a signal in both images (uninformative): the block is hit but the patched outcome is not compared
