@@ -1,0 +1,54 @@
+DT ffvpSetOutputRoute                       trial 0 mode 0: stock st=10 r3=00000000 dg=b939fe1d | rebuilt st=0 r3=50001000 dg=1fdf682e | args 50004a9c 0 0 0 b
+DT ffvpSetOutputRoute                       trial 1 mode 0: stock st=10 r3=00000000 dg=9f5efed8 | rebuilt st=0 r3=50001000 dg=889792e2 | args 50003740 1fb718b7 1ab 27de8bee 338
+DT ffvpSetOutputRoute                       trial 2 mode 0: stock st=11 r3=00000000 dg=ea0dae10 | rebuilt st=0 r3=50001000 dg=28b1c2f8 | args 50013be8 fffffff3 a6a718ab cdd3ce27 fffffff1
+DT ffvpSetOutputRoute                       trial 3 mode 0: stock st=10 r3=00000000 dg=a5ea4ef8 | rebuilt st=0 r3=50001000 dg=84a9db24 | args 500090dc 0 b 0 b
+DT ffvpSetOutputRoute                       trial 4 mode 0: stock st=11 r3=00000000 dg=40cf7922 | rebuilt st=0 r3=50001000 dg=366d3869 | args 50007648 e 0 d d7a22287
+DT ffvpSetOutputRoute                       trial 5 mode 0: stock st=10 r3=00000000 dg=f66b4c51 | rebuilt st=0 r3=50001000 dg=0c9c6b2d | args 50016a18 200 30333398 10 0
+DT ffvpSetOutputRoute                       trial 6 mode 0: stock st=11 r3=00000000 dg=929e5224 | rebuilt st=0 r3=50001000 dg=66c693e5 | args 5001407c 1965559 4 e ba6
+DT ffvpSetOutputRoute                       trial 7 mode 0: stock st=11 r3=00000000 dg=2b0aa44a | rebuilt st=0 r3=50001000 dg=8644f09b | args 500098f8 2 0 9 7dbce6c8
+DT ffvpSetOutputRoute                       trial 8 mode 0: stock st=11 r3=00000000 dg=97709f60 | rebuilt st=0 r3=50001000 dg=ae4d1ef2 | args 50003dc4 0 a 85842498 fffffff6
+DT ffvpSetOutputRoute                       trial 9 mode 0: stock st=10 r3=00000000 dg=ddf535c2 | rebuilt st=0 r3=50001000 dg=986503cd | args 50017174 1 cd8 2 4
+DT ffvpSetOutputRoute                       trial 10 mode 0: stock st=10 r3=00000000 dg=87f3053c | rebuilt st=0 r3=50001000 dg=bd44e7ef | args 5000b15c d 0 8 80000000
+DT ffvpSetOutputRoute                       trial 11 mode 0: stock st=0 r3=50001000 dg=a4732481 | rebuilt st=0 r3=50001000 dg=258a7606 | args 50011060 fffffffb 1ffff 100 800000
+DT ffvpSetOutputRoute                       trial 12 mode 0: stock st=0 r3=50001000 dg=92c87180 | rebuilt st=0 r3=50001000 dg=94e63f81 | args 5001285c a 7 2eb05c41 767
+DT ffvpSetOutputRoute                       trial 13 mode 0: stock st=10 r3=00000000 dg=db299f70 | rebuilt st=0 r3=50001000 dg=02386fd5 | args 50010cf0 0 1 0 6
+DT ffvpSetOutputRoute                       trial 14 mode 0: stock st=11 r3=00000000 dg=9945272e | rebuilt st=0 r3=50001000 dg=2d58fc89 | args 50017c4c 0 b fffffffb 820eaa22
+DT ffvpSetOutputRoute                       trial 15 mode 0: stock st=11 r3=00000000 dg=ab24d4d6 | rebuilt st=0 r3=50001000 dg=c6d709b7 | args 5000101c f38c0f16 e97d167 778 4fec88b0
+DT ffvpSetOutputRoute                       trial 16 mode 0: stock st=11 r3=00000000 dg=edc7bb17 | rebuilt st=0 r3=50001000 dg=4f6d751e | args 500059d0 65f293d2 fffffffa 8 457692be
+DT ffvpSetOutputRoute                       trial 17 mode 0: stock st=10 r3=00000000 dg=822b2623 | rebuilt st=0 r3=50001000 dg=2fc7b1c1 | args 5000d294 8 d31 aad f
+DT ffvpSetOutputRoute                       trial 18 mode 0: stock st=11 r3=00000000 dg=8a2b6b03 | rebuilt st=0 r3=50001000 dg=f12bbbac | args 500134b8 10 fffffffc 0 14a41f7e
+DT ffvpSetOutputRoute                       trial 19 mode 0: stock st=10 r3=00000000 dg=9a50cd80 | rebuilt st=0 r3=50001000 dg=3db15fbf | args 50010b80 fc893f60 10 0 8
+DT ffvpSetOutputRoute                       trial 20 mode 0: stock st=0 r3=50001000 dg=2fc73420 | rebuilt st=0 r3=50001000 dg=ffadad19 | args 5000d310 7 7fff 0 8000
+DT ffvpSetOutputRoute                       trial 21 mode 0: stock st=11 r3=00000000 dg=fba742ae | rebuilt st=0 r3=50001000 dg=c74a00b3 | args 5000ca9c 0 f fffffff5 6bc8112b
+DT ffvpSetOutputRoute                       trial 22 mode 0: stock st=0 r3=50001000 dg=845a51bc | rebuilt st=0 r3=50001000 dg=d77ab3bc | args 5001cd34 1 6a44727b fffffff3 2000
+DT ffvpSetOutputRoute                       trial 23 mode 0: stock st=10 r3=00000000 dg=a54efcd7 | rebuilt st=0 r3=50001000 dg=d99e7846 | args 5001c8cc fffffffa 0 fffffff0 7f
+DT ffvpSetOutputRoute                       trial 24 mode 0: stock st=10 r3=00000000 dg=536be3da | rebuilt st=0 r3=50001000 dg=20d5fd9a | args 500144a4 0 0 f 0
+DT ffvpSetOutputRoute                       trial 25 mode 0: stock st=10 r3=00000000 dg=9542d6a5 | rebuilt st=0 r3=50001000 dg=f448d0c3 | args 50014624 569c09d5 c2ae42f5 1c1aea4e 0
+DT ffvpSetOutputRoute                       trial 26 mode 0: stock st=10 r3=00000000 dg=360a2dbd | rebuilt st=0 r3=50001000 dg=d71f2c11 | args 5000e388 952f7789 0 4 15a
+DT ffvpSetOutputRoute                       trial 27 mode 0: stock st=10 r3=00000000 dg=0bf4dcb2 | rebuilt st=0 r3=50001000 dg=60328935 | args 5001dfb0 0 800000 b10e66d6 0
+DT ffvpSetOutputRoute                       trial 28 mode 0: stock st=10 r3=00000000 dg=3dabb3ca | rebuilt st=0 r3=50001000 dg=d7fba574 | args 50013140 0 3 7fff 4
+DT ffvpSetOutputRoute                       trial 29 mode 0: stock st=0 r3=50001000 dg=3672ac02 | rebuilt st=0 r3=50001000 dg=341fbec6 | args 50005108 0 94f62862 40 400000
+DT ffvpSetOutputRoute                       trial 30 mode 0: stock st=10 r3=00000000 dg=302d1876 | rebuilt st=0 r3=50001000 dg=12253934 | args 50006f48 0 7f 0 0
+DT ffvpSetOutputRoute                       trial 31 mode 0: stock st=11 r3=00000000 dg=ba8af919 | rebuilt st=0 r3=50001000 dg=ed14ebfc | args 5001bae4 f98e1a4b 0 9 31512df7
+DT ffvpSetOutputRoute                       trial 32 mode 0: stock st=10 r3=00000000 dg=711de901 | rebuilt st=0 r3=50001000 dg=334afd51 | args 5000c5d8 7fffff f 9 0
+DT ffvpSetOutputRoute                       trial 33 mode 0: stock st=11 r3=00000000 dg=8ba99475 | rebuilt st=0 r3=50001000 dg=15ac5591 | args 50011a9c 72b306f3 1fffff a 87a0afa5
+DT ffvpSetOutputRoute                       trial 34 mode 0: stock st=11 r3=00000000 dg=baaed539 | rebuilt st=0 r3=50001000 dg=1fcfc013 | args 5000dbb8 6 21f2a8c7 0 1000000
+DT ffvpSetOutputRoute                       trial 35 mode 0: stock st=0 r3=50001000 dg=5ac34aec | rebuilt st=0 r3=50001000 dg=e68452b0 | args 50013534 0 0 ffffff 7ff
+DT ffvpSetOutputRoute                       trial 36 mode 0: stock st=11 r3=00000000 dg=077ce341 | rebuilt st=0 r3=50001000 dg=e2bdcfeb | args 50012164 10 6 0 20000000
+DT ffvpSetOutputRoute                       trial 37 mode 0: stock st=10 r3=00000000 dg=daf1eb99 | rebuilt st=0 r3=50001000 dg=4e67f62c | args 5000a2d8 0 8b64fcda 8 0
+DT ffvpSetOutputRoute                       trial 38 mode 0: stock st=11 r3=00000000 dg=6219ee9d | rebuilt st=0 r3=50001000 dg=389afa2f | args 50013890 9 0 a e7dfa413
+DT ffvpSetOutputRoute                       trial 39 mode 0: stock st=11 r3=00000000 dg=b5ed2af8 | rebuilt st=0 r3=50001000 dg=fb2bb245 | args 50018d90 fffffff8 9984881f 3fff 29d3beb9
+DT ffvpSetOutputRoute                       trial 40 mode 0: stock st=11 r3=00000000 dg=2191b837 | rebuilt st=0 r3=50001000 dg=d6b97675 | args 5000ac64 9f91901e 0 729eee5d c15a68d8
+DT ffvpSetOutputRoute                       trial 41 mode 0: stock st=11 r3=00000000 dg=ac66654d | rebuilt st=0 r3=50001000 dg=3aad4873 | args 50009224 0 2 8f3ece95 fffffffa
+DT ffvpSetOutputRoute                       trial 42 mode 0: stock st=10 r3=00000000 dg=e548b130 | rebuilt st=0 r3=50001000 dg=8adaf3ff | args 50016918 3fffff 9 a12db7e0 0
+DT ffvpSetOutputRoute                       trial 43 mode 0: stock st=10 r3=00000000 dg=e7bc2cd1 | rebuilt st=0 r3=50001000 dg=aaa7b532 | args 5000f3c8 345a91a5 ffff 8 1
+DT ffvpSetOutputRoute                       trial 44 mode 0: stock st=10 r3=00000000 dg=717098b6 | rebuilt st=0 r3=50001000 dg=d458b0b3 | args 5000cd6c 80 0 fffffffd 0
+DT ffvpSetOutputRoute                       trial 45 mode 0: stock st=10 r3=00000000 dg=6af7847a | rebuilt st=0 r3=50001000 dg=937b4738 | args 500185a0 10bd538a 0 c 8
+DT ffvpSetOutputRoute                       trial 46 mode 0: stock st=11 r3=00000000 dg=02b3802d | rebuilt st=0 r3=50001000 dg=20543277 | args 5000acd4 4 0 c57 20000000
+DT ffvpSetOutputRoute                       trial 47 mode 0: stock st=11 r3=00000000 dg=ee6ff3d7 | rebuilt st=0 r3=50001000 dg=7bc8672e | args 500027d8 fffffff3 0 0 fffffffa
+DT ffvpSetOutputRoute                       trial 48 mode 0: stock st=10 r3=00000000 dg=1f861142 | rebuilt st=0 r3=50001000 dg=b8d2fe7f | args 5000d090 0 fffffffe e 7
+DT ffvpSetOutputRoute                       trial 49 mode 0: stock st=10 r3=00000000 dg=e44b3aa5 | rebuilt st=0 r3=50001000 dg=320b0fc3 | args 50004c30 e 0 7ea3f88c 1
+DIFF ffvpSetOutputRoute                       4fc80 (pnnnnnnn->v, 50 trials: 50 differ, 0 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=b939fe1d | rebuilt st=0 r3=50001000 f1=0000000000000000 dg=1fdf682e | args 50004a9c 0 0 0 b | dargs 3ff0000000000000 0000000000000000 3ff0000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 0 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 1 functions, 50 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

@@ -913,6 +913,36 @@ static void cov_install(const cand_t *c, unsigned seed, int mode) {
     __asm__ volatile("sync\n\tisync" : : : "memory");
 }
 static int nohandlers;
+
+/* FNFUZZ_PATCHFILE=<tsv> (fork G, Dec 15, branch fnfuzz-patchfile): directed state for a trial. One line per patch, tab-separated:
+     function <TAB> trial_or_* <TAB> arena_addr <TAB> value <TAB> width        ('#' lines and blank lines are ignored)
+   function = the ledger name (exact); trial = the trial index as printed in the DIFF/DT lines (0-based, before FNFUZZ_SEEDOFF), or * for every trial; arena_addr = an absolute address in the arena
+   (0x5000xxxx) or an offset from the arena base (< 0x80000); value = hex (0x prefix optional), stored big-endian; width = 1, 2 or 4 (default 4).
+   The patches are written into the arena in the child, after the random fill, FNFUZZ_LISTCTX and FNFUZZ_PATCHES/APATCHES and before the stack fill and the call, so the stock and the rebuilt image
+   see the SAME bytes (a patch is never applied to one side only). Every applied patch is appended to the trial log (FNFUZZ_TRIALLOG: line "PATCH ...") and to stderr when FNFUZZ_VERBOSE is set;
+   an address outside the arena or a bad width is a fatal setup error (the child exits 9). The coverage binary counts the block hits of the directed trial like any other trial. */
+static int g_trial = -1;
+static int patchfile_apply(const char *fname, int trial, int log_only, int fd_log, int img) {
+    const char *pf = getenv("FNFUZZ_PATCHFILE"); if (!pf) return 0;
+    FILE *f = fopen(pf, "r"); if (!f) { if (!log_only) _exit(9); return 0; }
+    char ln[512]; int napplied = 0;
+    while (fgets(ln, sizeof ln, f)) {
+        if (ln[0] == '#' || ln[0] == '\n' || ln[0] == 0) continue;
+        char *fld[5] = { 0, 0, 0, 0, 0 }; int nf = 0; char *s = ln;
+        while (nf < 5) { fld[nf++] = s; char *tb = strchr(s, '\t'); if (!tb) break; *tb = 0; s = tb + 1; }
+        if (nf < 4) continue;
+        { char *e = fld[nf - 1] + strlen(fld[nf - 1]); while (e > fld[nf - 1] && (e[-1] == '\n' || e[-1] == '\r')) *--e = 0; }
+        if (strcmp(fld[0], fname)) continue;
+        if (strcmp(fld[1], "*") && atoi(fld[1]) != trial) continue;
+        unsigned long a = strtoul(fld[2], NULL, 16), v = strtoul(fld[3], NULL, 16); int w = nf >= 5 ? atoi(fld[4]) : 4;
+        if (a < 0x80000UL) a += ARENA_BASE;
+        if ((w != 1 && w != 2 && w != 4) || a < ARENA_BASE || a + w > (unsigned long)ARENA_BASE + ARENA_SIZE) { if (!log_only) { fprintf(stderr, "fnfuzz: FNFUZZ_PATCHFILE: bad patch for %s (addr %lx width %d, arena %x..%x)\n", fname, a, w, ARENA_BASE, ARENA_BASE + (unsigned)ARENA_SIZE); _exit(9); } continue; }
+        if (!log_only) { for (int q = 0; q < w; q++) ((unsigned char *)a)[q] = (unsigned char)(v >> (8 * (w - 1 - q))); if (getenv("FNFUZZ_VERBOSE")) fprintf(stderr, "patchfile: %s trial %d img %c %08lx = %lx (w%d)\n", fname, trial, img ? 'R' : 'S', a, v, w); }
+        else if (fd_log >= 0) { char b[200]; int n = snprintf(b, sizeof b, "PATCH %s trial %d img %c addr %08lx value %lx width %d\n", fname, trial, img ? 'R' : 'S', a, v, w); (void)!write(fd_log, b, n); }
+        napplied++;
+    }
+    fclose(f); return napplied;
+}
 static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     if (!nohandlers) {
         ualarm(alarm_us, 0);   /* a pure function finishes in microseconds; anything longer is a hang (both images are treated alike) */
@@ -983,6 +1013,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     }
     for (int q = 0; q < ncur_patch; q++) *(unsigned *)cur_patch[q].addr = cur_patch[q].val;
     for (int q = 0; q < 8; q++) if (cur_apatch[q]) { ia[q] = cur_apatch[q]; cur_args[q] = ia[q]; }
+    patchfile_apply(c->name, g_trial, 0, -1, cur_img);   /* FNFUZZ_PATCHFILE: directed arena bytes, identical for both images */
     { const char *sf = getenv("FNFUZZ_STACKFILL"); if (use_fill2 && getenv("FNFUZZ_STACKFILL2")) sf = getenv("FNFUZZ_STACKFILL2"); if (sf) { stackfill_word = (unsigned)strtoul(sf, NULL, 16); fill_stack(); } }
     if (getenv("FNFUZZ_PREDUMP")) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c.pre", getenv("FNFUZZ_PREDUMP"), cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite((void *)ARENA_BASE, 1, ARENA_SIZE, df); fclose(df); } }   /* debugging: the arena as the function is called */
     if (getenv("FNFUZZ_BCIMP")) bc("F fn %p args %x %x %x %x %x %x %x %x npatch %d", fn, ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], ncur_patch);
@@ -1018,6 +1049,7 @@ static void trial_log(const cand_t *c, unsigned seed, int mode, int img) {
     static int lfd = -2, every = -1; static unsigned long nrun;   /* FNFUZZ_TRIALLOG_EVERY=N: fsync only every Nth trial (default 1: before every fork) */
     if (every < 0) every = triallog_every(getenv("FNFUZZ_TRIALLOG_EVERY"));
     if (lfd == -2) { const char *f = getenv("FNFUZZ_TRIALLOG"); lfd = f ? open(f, O_WRONLY | O_CREAT | O_APPEND, 0644) : -1; }
+    if (lfd >= 0) patchfile_apply(c->name, g_trial, 1, lfd, img);   /* the PATCH lines of this trial precede its RUN line */
     if (lfd < 0) return;
     char b[160]; int n = snprintf(b, sizeof b, "RUN %lu id %d seed %u mode %d img %c fill2 %d alarm %u\n", ++nrun, c->id, seed, mode, img ? 'R' : 'S', use_fill2, alarm_us);
     (void)!write(lfd, b, n);
@@ -1113,7 +1145,7 @@ int main(int argc, char **argv) {
     if (interpose) { init_retblk(); collect_slots(0, img_hdr[0]); collect_slots(1, img_hdr[1]); load_nargs(); load_stackrec(); fprintf(stderr, "interposer: %d stock slots, %d rebuilt slots, %d distinct imports\n", nslots[0], nslots[1], nstub); }
     int first = 0, count = nc; if (flt && flt[0] == '@') sscanf(flt + 1, "%d,%d", &first, &count);
     if (getenv("FNFUZZ_ONE")) {   /* FNFUZZ_ONE=S|R:trial - run the first matching function in THIS process (no handlers): for gdb. e.g. FNFUZZ_ONE=R:3 gdb --args fnfuzz ... name */
-        int img = getenv("FNFUZZ_ONE")[0] == 'R', t = atoi(getenv("FNFUZZ_ONE") + 2);
+        int img = getenv("FNFUZZ_ONE")[0] == 'R', t = atoi(getenv("FNFUZZ_ONE") + 2); g_trial = t;
         for (int i = first; i < nc; i++) { cand_t *c = &cs[i]; if (flt && flt[0] != '@' && !strstr(c->name, flt)) continue;
             void *fnp = (void *)(ap[img] + ((img ? c->reb_off : c->stock_addr) - (img ? a_reb : a_stock)));
             cur_img = img; nrng = 0; image_ranges(img_hdr[0]); image_ranges(img_hdr[1]);
@@ -1142,7 +1174,7 @@ int main(int argc, char **argv) {
         if (ngfuncs) { int nb = 0; for (int q = 0; q < ngfuncs; q++) if (!strcmp(gfuncs[q].name, c->name)) nb++; fprintf(stderr, "SPEC %s: %s\n", c->name, nb ? "graph spec APPLIED" : "NO func block in the graph spec: RANDOM ARENA (not in-domain)"); }   /* Dec 13: a row the spec does not name silently ran with the random arena (glp_binding_spec vs FindAttrib / getActive*) */
         cur_addrdep = 0; { const char *ad = getenv("FNFUZZ_ADDRDEP"); if (ad) { char bb[512]; snprintf(bb, sizeof bb, ",%s,", ad); char nn[160]; snprintf(nn, sizeof nn, ",%s,", c->name); cur_addrdep = strstr(bb, nn) != NULL; } }
         int diffs = 0, good = 0, crash2 = 0, nd = 0, live = 0, nrun_ok = 0, npatched = 0; unsigned lmask[5] = { 0, 0, 0, 0, 0 }, lcalls = 0; char why[360] = "";
-        for (int t = 0; t < trials; t++) {
+        for (int t = 0; t < trials; t++) { g_trial = t;
             unsigned seed = 0x9e3779b1u * (t + 1 + (unsigned)(getenv("FNFUZZ_SEEDOFF") ? atoi(getenv("FNFUZZ_SEEDOFF")) : 0)) + c->id * 7919u;   /* FNFUZZ_SEEDOFF=n (fork H audit, Dec 15): trials n+1.. instead of 1.. : a second, disjoint seed set */
             result_t a, a2, b;
             for (int mode = 0; mode < (c->rc == 'd' ? 2 : 1); mode++) {
