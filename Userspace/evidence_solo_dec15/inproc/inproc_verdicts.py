@@ -35,7 +35,6 @@ for rid,fn,void in rows:
         if m is not None: common+=1
         else: common2+=1
         if any(x[0]==14 or x[3]==14 for x in trio): n14+=1; continue
-        n+=1
         def df(x): return (x[0],x[2])!=(x[3],x[5]) or (not void and x[1]!=x[4])
         if m is None: n2+=1; cd2+=df(c); rd2+=df(a); continue
         n+=1; cd+=df(c); md+=df(m); rd+=df(a)
