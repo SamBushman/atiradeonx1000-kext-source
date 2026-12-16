@@ -1767,3 +1767,4 @@ VA	0xc4b0	ava_render_deinterlace_pass	1508	1520	TRUNCATED
 VA	0xcaa0	ava_deinterlace_frame	92	96	PAD
 VA	0xcb00	ava_render_subpicture_pass	1136	1176	TRUNCATED
 VA	0xcfa8	_savef28	24	64	TRUNCATED
+libGLProgrammability	0x97c32104	getQualifierString	280	360	TRUNCATED
