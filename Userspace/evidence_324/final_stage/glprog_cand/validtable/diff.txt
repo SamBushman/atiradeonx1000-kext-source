@@ -1,0 +1,78 @@
+35c35
+< N=1 attr   'm' = -1
+---
+> N=1 attr   'm' = 7
+63,65c63,65
+< N=1 uniform 'm' = -1
+< N=1 uniform 'n' = -1
+< N=1 uniform 'p' = -1
+---
+> N=1 uniform 'm' = 5
+> N=1 uniform 'n' = 7
+> N=1 uniform 'p' = 8
+89c89
+< N=1 getActiveAttrib 7 r=1 len=9 size=1 type=8b52 name='_bka2_m_0'
+---
+> N=1 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+97,100c97,100
+< N=1 getActiveUniform 5 r=1 len=8 size=1 type=8b52 name='m._bk2c0'
+< N=1 getActiveUniform 6 r=1 len=8 size=1 type=8b52 name='m._bk2c1'
+< N=1 getActiveUniform 7 r=1 len=8 size=1 type=8b52 name='n._bk2c1'
+< N=1 getActiveUniform 8 r=1 len=11 size=1 type=8b52 name='p[0]._bk3c0'
+---
+> N=1 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+> N=1 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+> N=1 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+> N=1 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'
+134c134
+< N=4 attr   'm' = -1
+---
+> N=4 attr   'm' = 7
+162,164c162,164
+< N=4 uniform 'm' = -1
+< N=4 uniform 'n' = -1
+< N=4 uniform 'p' = -1
+---
+> N=4 uniform 'm' = 5
+> N=4 uniform 'n' = 7
+> N=4 uniform 'p' = 8
+188c188
+< N=4 getActiveAttrib 7 r=1 len=9 size=1 type=8b52 name='_bka2_m_0'
+---
+> N=4 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+196,199c196,199
+< N=4 getActiveUniform 5 r=1 len=8 size=1 type=8b52 name='m._bk2c0'
+< N=4 getActiveUniform 6 r=1 len=8 size=1 type=8b52 name='m._bk2c1'
+< N=4 getActiveUniform 7 r=1 len=8 size=1 type=8b52 name='n._bk2c1'
+< N=4 getActiveUniform 8 r=1 len=11 size=1 type=8b52 name='p[0]._bk3c0'
+---
+> N=4 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+> N=4 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+> N=4 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+> N=4 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'
+233c233
+< N=64 attr   'm' = -1
+---
+> N=64 attr   'm' = 7
+261,263c261,263
+< N=64 uniform 'm' = -1
+< N=64 uniform 'n' = -1
+< N=64 uniform 'p' = -1
+---
+> N=64 uniform 'm' = 5
+> N=64 uniform 'n' = 7
+> N=64 uniform 'p' = 8
+287c287
+< N=64 getActiveAttrib 7 r=1 len=9 size=1 type=8b52 name='_bka2_m_0'
+---
+> N=64 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+295,298c295,298
+< N=64 getActiveUniform 5 r=1 len=8 size=1 type=8b52 name='m._bk2c0'
+< N=64 getActiveUniform 6 r=1 len=8 size=1 type=8b52 name='m._bk2c1'
+< N=64 getActiveUniform 7 r=1 len=8 size=1 type=8b52 name='n._bk2c1'
+< N=64 getActiveUniform 8 r=1 len=11 size=1 type=8b52 name='p[0]._bk3c0'
+---
+> N=64 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+> N=64 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+> N=64 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+> N=64 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'

@@ -1,0 +1,298 @@
+init=1
+N=1 insA pos client=0 -> 1
+N=1 insA ab client=1 -> 1
+N=1 insA ba client=0 -> 1
+N=1 insA color client=1 -> 1
+N=1 insA abc client=0 -> 1
+N=1 insA bca client=1 -> 1
+N=1 insA tex0 client=0 -> 1
+N=1 insA _bka2_m_0 client=1 -> 1
+N=1 insA m_0 client=0 -> 1
+N=1 insA x client=1 -> 1
+N=1 insU u -> 1
+N=1 insU ab -> 1
+N=1 insU ba -> 1
+N=1 insU arr[0] -> 1
+N=1 insU arr[1] -> 1
+N=1 insU m._bk2c0 -> 1
+N=1 insU m._bk2c1 -> 1
+N=1 insU n._bk2c1 -> 1
+N=1 insU p[0]._bk3c0 -> 1
+N=1 insU p[0]._bk3c1 -> 1
+N=1 insU abc -> 1
+N=1 insU cab -> 1
+N=1 insU s.f -> 1
+N=1 attr   'pos' = 1
+N=1 attr   'ab' = 1
+N=1 attr   'ba' = 2
+N=1 attr   'color' = 3
+N=1 attr   'abc' = 4
+N=1 attr   'bca' = 5
+N=1 attr   'cab' = -1
+N=1 attr   'tex0' = 6
+N=1 attr   'tex1' = -1
+N=1 attr   'm_0' = 8
+N=1 attr   'm' = 7
+N=1 attr   'n' = -1
+N=1 attr   'p' = -1
+N=1 attr   'x' = 9
+N=1 attr   'y' = -1
+N=1 attr   'u' = -1
+N=1 attr   'arr' = -1
+N=1 attr   'arr[0]' = -1
+N=1 attr   'arr[1]' = -1
+N=1 attr   'arr[2]' = -1
+N=1 attr   'm._bk2c0' = -1
+N=1 attr   'm._bk2c1' = -1
+N=1 attr   'n._bk2c1' = -1
+N=1 attr   's.f' = -1
+N=1 attr   's' = -1
+N=1 attr   'gl_Vertex' = -1
+N=1 attr   'zz' = -1
+N=1 attr   'u[0]' = -1
+N=1 uniform 'pos' = -1
+N=1 uniform 'ab' = 1
+N=1 uniform 'ba' = 2
+N=1 uniform 'color' = -1
+N=1 uniform 'abc' = 10
+N=1 uniform 'bca' = -1
+N=1 uniform 'cab' = 11
+N=1 uniform 'tex0' = -1
+N=1 uniform 'tex1' = -1
+N=1 uniform 'm_0' = -1
+N=1 uniform 'm' = 5
+N=1 uniform 'n' = 7
+N=1 uniform 'p' = 8
+N=1 uniform 'x' = -1
+N=1 uniform 'y' = -1
+N=1 uniform 'u' = 0
+N=1 uniform 'arr' = 3
+N=1 uniform 'arr[0]' = 3
+N=1 uniform 'arr[1]' = 4
+N=1 uniform 'arr[2]' = -1
+N=1 uniform 'm._bk2c0' = 5
+N=1 uniform 'm._bk2c1' = 6
+N=1 uniform 'n._bk2c1' = 7
+N=1 uniform 's.f' = 12
+N=1 uniform 's' = -1
+N=1 uniform 'gl_Vertex' = -1
+N=1 uniform 'zz' = -1
+N=1 uniform 'u[0]' = -1
+N=1 getActiveAttrib -1 r=0 len=-7 size=-7 type=dead name=''
+N=1 getActiveAttrib 0 r=1 len=3 size=1 type=8b52 name='pos'
+N=1 getActiveAttrib 1 r=1 len=2 size=1 type=8b52 name='ab'
+N=1 getActiveAttrib 2 r=1 len=2 size=1 type=8b52 name='ba'
+N=1 getActiveAttrib 3 r=1 len=5 size=1 type=8b52 name='color'
+N=1 getActiveAttrib 4 r=1 len=3 size=1 type=8b52 name='abc'
+N=1 getActiveAttrib 5 r=1 len=3 size=1 type=8b52 name='bca'
+N=1 getActiveAttrib 6 r=1 len=4 size=1 type=8b52 name='tex0'
+N=1 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+N=1 getActiveAttrib 8 r=1 len=3 size=1 type=8b52 name='m_0'
+N=1 getActiveUniform -1 r=0 len=-7 size=-7 type=dead name=''
+N=1 getActiveUniform 0 r=1 len=1 size=1 type=1406 name='u'
+N=1 getActiveUniform 1 r=1 len=2 size=1 type=1406 name='ab'
+N=1 getActiveUniform 2 r=1 len=2 size=1 type=1406 name='ba'
+N=1 getActiveUniform 3 r=1 len=6 size=1 type=1406 name='arr[0]'
+N=1 getActiveUniform 4 r=1 len=6 size=1 type=1406 name='arr[1]'
+N=1 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+N=1 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+N=1 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+N=1 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'
+N=4 insA pos client=0 -> 1
+N=4 insA ab client=1 -> 1
+N=4 insA ba client=0 -> 1
+N=4 insA color client=1 -> 1
+N=4 insA abc client=0 -> 1
+N=4 insA bca client=1 -> 1
+N=4 insA tex0 client=0 -> 1
+N=4 insA _bka2_m_0 client=1 -> 1
+N=4 insA m_0 client=0 -> 1
+N=4 insA x client=1 -> 1
+N=4 insU u -> 1
+N=4 insU ab -> 1
+N=4 insU ba -> 1
+N=4 insU arr[0] -> 1
+N=4 insU arr[1] -> 1
+N=4 insU m._bk2c0 -> 1
+N=4 insU m._bk2c1 -> 1
+N=4 insU n._bk2c1 -> 1
+N=4 insU p[0]._bk3c0 -> 1
+N=4 insU p[0]._bk3c1 -> 1
+N=4 insU abc -> 1
+N=4 insU cab -> 1
+N=4 insU s.f -> 1
+N=4 attr   'pos' = 1
+N=4 attr   'ab' = 1
+N=4 attr   'ba' = 2
+N=4 attr   'color' = 3
+N=4 attr   'abc' = 4
+N=4 attr   'bca' = 5
+N=4 attr   'cab' = -1
+N=4 attr   'tex0' = 6
+N=4 attr   'tex1' = -1
+N=4 attr   'm_0' = 8
+N=4 attr   'm' = 7
+N=4 attr   'n' = -1
+N=4 attr   'p' = -1
+N=4 attr   'x' = 9
+N=4 attr   'y' = -1
+N=4 attr   'u' = -1
+N=4 attr   'arr' = -1
+N=4 attr   'arr[0]' = -1
+N=4 attr   'arr[1]' = -1
+N=4 attr   'arr[2]' = -1
+N=4 attr   'm._bk2c0' = -1
+N=4 attr   'm._bk2c1' = -1
+N=4 attr   'n._bk2c1' = -1
+N=4 attr   's.f' = -1
+N=4 attr   's' = -1
+N=4 attr   'gl_Vertex' = -1
+N=4 attr   'zz' = -1
+N=4 attr   'u[0]' = -1
+N=4 uniform 'pos' = -1
+N=4 uniform 'ab' = 1
+N=4 uniform 'ba' = 2
+N=4 uniform 'color' = -1
+N=4 uniform 'abc' = 10
+N=4 uniform 'bca' = -1
+N=4 uniform 'cab' = 11
+N=4 uniform 'tex0' = -1
+N=4 uniform 'tex1' = -1
+N=4 uniform 'm_0' = -1
+N=4 uniform 'm' = 5
+N=4 uniform 'n' = 7
+N=4 uniform 'p' = 8
+N=4 uniform 'x' = -1
+N=4 uniform 'y' = -1
+N=4 uniform 'u' = 0
+N=4 uniform 'arr' = 3
+N=4 uniform 'arr[0]' = 3
+N=4 uniform 'arr[1]' = 4
+N=4 uniform 'arr[2]' = -1
+N=4 uniform 'm._bk2c0' = 5
+N=4 uniform 'm._bk2c1' = 6
+N=4 uniform 'n._bk2c1' = 7
+N=4 uniform 's.f' = 12
+N=4 uniform 's' = -1
+N=4 uniform 'gl_Vertex' = -1
+N=4 uniform 'zz' = -1
+N=4 uniform 'u[0]' = -1
+N=4 getActiveAttrib -1 r=0 len=-7 size=-7 type=dead name=''
+N=4 getActiveAttrib 0 r=1 len=3 size=1 type=8b52 name='pos'
+N=4 getActiveAttrib 1 r=1 len=2 size=1 type=8b52 name='ab'
+N=4 getActiveAttrib 2 r=1 len=2 size=1 type=8b52 name='ba'
+N=4 getActiveAttrib 3 r=1 len=5 size=1 type=8b52 name='color'
+N=4 getActiveAttrib 4 r=1 len=3 size=1 type=8b52 name='abc'
+N=4 getActiveAttrib 5 r=1 len=3 size=1 type=8b52 name='bca'
+N=4 getActiveAttrib 6 r=1 len=4 size=1 type=8b52 name='tex0'
+N=4 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+N=4 getActiveAttrib 8 r=1 len=3 size=1 type=8b52 name='m_0'
+N=4 getActiveUniform -1 r=0 len=-7 size=-7 type=dead name=''
+N=4 getActiveUniform 0 r=1 len=1 size=1 type=1406 name='u'
+N=4 getActiveUniform 1 r=1 len=2 size=1 type=1406 name='ab'
+N=4 getActiveUniform 2 r=1 len=2 size=1 type=1406 name='ba'
+N=4 getActiveUniform 3 r=1 len=6 size=1 type=1406 name='arr[0]'
+N=4 getActiveUniform 4 r=1 len=6 size=1 type=1406 name='arr[1]'
+N=4 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+N=4 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+N=4 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+N=4 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'
+N=64 insA pos client=0 -> 1
+N=64 insA ab client=1 -> 1
+N=64 insA ba client=0 -> 1
+N=64 insA color client=1 -> 1
+N=64 insA abc client=0 -> 1
+N=64 insA bca client=1 -> 1
+N=64 insA tex0 client=0 -> 1
+N=64 insA _bka2_m_0 client=1 -> 1
+N=64 insA m_0 client=0 -> 1
+N=64 insA x client=1 -> 1
+N=64 insU u -> 1
+N=64 insU ab -> 1
+N=64 insU ba -> 1
+N=64 insU arr[0] -> 1
+N=64 insU arr[1] -> 1
+N=64 insU m._bk2c0 -> 1
+N=64 insU m._bk2c1 -> 1
+N=64 insU n._bk2c1 -> 1
+N=64 insU p[0]._bk3c0 -> 1
+N=64 insU p[0]._bk3c1 -> 1
+N=64 insU abc -> 1
+N=64 insU cab -> 1
+N=64 insU s.f -> 1
+N=64 attr   'pos' = 1
+N=64 attr   'ab' = 1
+N=64 attr   'ba' = 2
+N=64 attr   'color' = 3
+N=64 attr   'abc' = 4
+N=64 attr   'bca' = 5
+N=64 attr   'cab' = -1
+N=64 attr   'tex0' = 6
+N=64 attr   'tex1' = -1
+N=64 attr   'm_0' = 8
+N=64 attr   'm' = 7
+N=64 attr   'n' = -1
+N=64 attr   'p' = -1
+N=64 attr   'x' = 9
+N=64 attr   'y' = -1
+N=64 attr   'u' = -1
+N=64 attr   'arr' = -1
+N=64 attr   'arr[0]' = -1
+N=64 attr   'arr[1]' = -1
+N=64 attr   'arr[2]' = -1
+N=64 attr   'm._bk2c0' = -1
+N=64 attr   'm._bk2c1' = -1
+N=64 attr   'n._bk2c1' = -1
+N=64 attr   's.f' = -1
+N=64 attr   's' = -1
+N=64 attr   'gl_Vertex' = -1
+N=64 attr   'zz' = -1
+N=64 attr   'u[0]' = -1
+N=64 uniform 'pos' = -1
+N=64 uniform 'ab' = 1
+N=64 uniform 'ba' = 2
+N=64 uniform 'color' = -1
+N=64 uniform 'abc' = 10
+N=64 uniform 'bca' = -1
+N=64 uniform 'cab' = 11
+N=64 uniform 'tex0' = -1
+N=64 uniform 'tex1' = -1
+N=64 uniform 'm_0' = -1
+N=64 uniform 'm' = 5
+N=64 uniform 'n' = 7
+N=64 uniform 'p' = 8
+N=64 uniform 'x' = -1
+N=64 uniform 'y' = -1
+N=64 uniform 'u' = 0
+N=64 uniform 'arr' = 3
+N=64 uniform 'arr[0]' = 3
+N=64 uniform 'arr[1]' = 4
+N=64 uniform 'arr[2]' = -1
+N=64 uniform 'm._bk2c0' = 5
+N=64 uniform 'm._bk2c1' = 6
+N=64 uniform 'n._bk2c1' = 7
+N=64 uniform 's.f' = 12
+N=64 uniform 's' = -1
+N=64 uniform 'gl_Vertex' = -1
+N=64 uniform 'zz' = -1
+N=64 uniform 'u[0]' = -1
+N=64 getActiveAttrib -1 r=0 len=-7 size=-7 type=dead name=''
+N=64 getActiveAttrib 0 r=1 len=3 size=1 type=8b52 name='pos'
+N=64 getActiveAttrib 1 r=1 len=2 size=1 type=8b52 name='ab'
+N=64 getActiveAttrib 2 r=1 len=2 size=1 type=8b52 name='ba'
+N=64 getActiveAttrib 3 r=1 len=5 size=1 type=8b52 name='color'
+N=64 getActiveAttrib 4 r=1 len=3 size=1 type=8b52 name='abc'
+N=64 getActiveAttrib 5 r=1 len=3 size=1 type=8b52 name='bca'
+N=64 getActiveAttrib 6 r=1 len=4 size=1 type=8b52 name='tex0'
+N=64 getActiveAttrib 7 r=1 len=1 size=1 type=8b66 name='m'
+N=64 getActiveAttrib 8 r=1 len=3 size=1 type=8b52 name='m_0'
+N=64 getActiveUniform -1 r=0 len=-7 size=-7 type=dead name=''
+N=64 getActiveUniform 0 r=1 len=1 size=1 type=1406 name='u'
+N=64 getActiveUniform 1 r=1 len=2 size=1 type=1406 name='ab'
+N=64 getActiveUniform 2 r=1 len=2 size=1 type=1406 name='ba'
+N=64 getActiveUniform 3 r=1 len=6 size=1 type=1406 name='arr[0]'
+N=64 getActiveUniform 4 r=1 len=6 size=1 type=1406 name='arr[1]'
+N=64 getActiveUniform 5 r=1 len=1 size=1 type=8b66 name='m'
+N=64 getActiveUniform 6 r=1 len=1 size=1 type=8b66 name='n'
+N=64 getActiveUniform 7 r=1 len=4 size=1 type=8b68 name='p[0]'
+N=64 getActiveUniform 8 r=1 len=3 size=1 type=1406 name='abc'
