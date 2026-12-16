@@ -101,6 +101,18 @@ def main():
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
+    # ---- extent gate (Dec 16 audit): every master row must have an entry in extent_all.tsv (written by proof_extent.py --all-out over EVERY code section); there is no fallback to the ledger size
+    EXTALL = {}
+    _pa = os.path.join(PI, 'extent_all.tsv')
+    if not os.path.exists(_pa): sys.exit('proof_ledger: %s missing: run Tools/userspace/proof_extent.py --all-out (no ledger-size fallback)' % _pa)
+    for l in open(_pa):
+        q = l.rstrip('\n').split('\t')
+        if not l.startswith('#') and len(q) >= 6: EXTALL[(q[0], int(q[1], 16))] = q[5]
+    _miss = []
+    for key, d in CORPORA:
+        for p in read_tsv(os.path.join(U, d, 'ppc', 'ledger.tsv')):
+            if (key, int(p[0], 16)) not in EXTALL: _miss.append('%s %s %s' % (key, p[0], p[2]))
+    if _miss: sys.exit('proof_ledger: %d master rows have NO extent entry (first: %s): regenerate extent_all.tsv; refusing the ledger-size fallback' % (len(_miss), _miss[0]))
     # ---- master list
     fn = collections.OrderedDict()            # (corpus,name) -> dict
     byname = collections.defaultdict(list)

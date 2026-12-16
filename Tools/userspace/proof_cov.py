@@ -116,11 +116,13 @@ def main():
     m = sp.add_parser('merge'); m.add_argument('--meta', required=True); m.add_argument('--blocks', required=True); m.add_argument('--hits', required=True); m.add_argument('--out', required=True)
     a = ap.parse_args()
     if a.cmd == 'blocks':
-        gaps = {}
+        gaps = {}; known = set()
         if a.extent:
             for l in open(a.extent):
                 q = l.rstrip('\n').split('\t')
-                if not l.startswith('#') and q[0] == a.corpus and q[5] in ('TRUNCATED', 'PAD'): gaps[int(q[1], 16)] = int(q[4])
+                if not l.startswith('#') and q[0] == a.corpus:
+                    known.add(int(q[1], 16))
+                    if q[5] in ('TRUNCATED', 'PAD'): gaps[int(q[1], 16)] = int(q[4])
         img = machoutil.load(a.stock); want = set(a.rows.split(',')) if a.rows else None
         out = open(a.out, 'w'); meta = open(os.path.splitext(a.out)[0] + '_meta.tsv', 'w'); meta.write('#id\tname\tstock_addr\tsize\tnblocks\tflags\n')
         for ln in open(a.ledger):
@@ -128,6 +130,7 @@ def main():
             if ln.startswith('#') or len(p) < 5: continue
             if want and p[0] not in want: continue
             ad, sz = int(p[2], 16), int(p[4])
+            if a.extent and ad not in known: sys.exit('proof_cov blocks: row %s (%s %x) has NO entry in %s: refusing the ledger-size fallback (Dec 16 audit); regenerate it with proof_extent.py --all-out' % (p[0], p[1], ad))
             sz = max(sz, gaps.get(ad, 0))        # TRUE extent: walk the CFG over the whole gap; only blocks reachable from the entry become leaders
             raw = img.read(ad, sz)
             if raw is None or len(raw) < sz:
