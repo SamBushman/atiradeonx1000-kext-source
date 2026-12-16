@@ -1,0 +1,8 @@
+_PopEofSrc	{'10': 150}
+_ChkCorrectElseNesting	{'10': 150}
+GetGlobalPoolAllocator	{'10': 150}
+_InterpreterTextureSamplerSampleTexel2D	{'11': 60, '10': 90}
+_InterpreterTextureSamplerCalculateLambda2D	{'10': 200, '11': 100}
+_InterpreterRasterOpMachine_DepthTest	{'11': 20, '10': 130}
+_PPCTextureSamplerWrapCoordinates2DRTCAV	{'11': 26, '10': 124}
+TType__setTypeName	{'10': 77, '11': 73}
