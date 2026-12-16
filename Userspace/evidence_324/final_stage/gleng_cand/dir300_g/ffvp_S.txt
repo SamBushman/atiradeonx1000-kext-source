@@ -1,0 +1,67 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .. done
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries ............ done
+Reading symbols for shared libraries . done
+stock ffvpSetOutputRoute at 0x1d6cc80 trial 296
+
+Program received signal SIGTRAP, Trace/breakpoint trap.
+0x01d6cc80 in gldGetString ()
+r1             0xbfffe760	3221219168
+r3             0x50001000	1342181376
+r4             0x5953c4c4	1498662084
+r5             0xce62b5d2	3462575570
+r6             0x1fffff	2097151
+r7             0xb340caf6	3007367926
+r8             0x0	0
+r9             0x10000000	268435456
+r10            0x8000000	134217728
+pc             0x1d6cc80	30854272
+lr             0x12c2c	76844
+0x1d6cc80 <gldGetString+92720>:	trap
+0x1d6cc84 <gldGetString+92724>:	stmw    r29,-12(r1)
+Region from 0x0 to 0x1000 (---, max ---; copy, private, not-reserved)
+   ... from 0x1000 to 0x19000 (r-x, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x19000 to 0xee6000 (rw-, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0xee6000 to 0xeea000 (r--, max rwx; copy, private, not-reserved)
+   ... from 0x1000000 to 0x1808000 (rw-, max rwx; copy, private, not-reserved)
+   ... from 0x1900000 to 0x1a05000 (rw-, max rwx; copy, private, not-reserved) (4 sub-regions)
+   ... from 0x1b00000 to 0x1d1d000 (rw-, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x1d1d000 to 0x1d6c000 (r-x, max rwx; copy, private, not-reserved) (4 sub-regions)
+   ... from 0x1d6c000 to 0x1d6d000 (rwx, max rwx; copy, private, not-reserved)
+   ... from 0x1d6d000 to 0x1ef6000 (r-x, max rwx; copy, private, not-reserved)
+   ... from 0x1ef6000 to 0x1f1a000 (rw-, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x1f1a000 to 0x1f2c000 (r--, max rwx; copy, private, not-reserved)
+   ... from 0x2000000 to 0x2808000 (rw-, max rwx; copy, private, not-reserved)
+   ... from 0x2808000 to 0x28ed000 (r-x, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x28ed000 to 0x28f7000 (rw-, max rwx; copy, private, not-reserved)
+   ... from 0x28f7000 to 0x2922000 (r--, max rwx; copy, private, not-reserved)
+   ... from 0x2922000 to 0x2afb000 (r-x, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x2afb000 to 0x2b21000 (rw-, max rwx; copy, private, not-reserved) (2 sub-regions)
+   ... from 0x2b21000 to 0x2bbd000 (r--, max rwx; copy, private, not-reserved)
+   ... from 0x4fff0000 to 0x50000000 (---, max rwx; copy, private, not-reserved)
+   ... from 0x50000000 to 0x50020000 (rw-, max rwx; copy, private, not-reserved)
+   ... from 0x50020000 to 0x50030000 (---, max rwx; copy, private, not-reserved)
+   ... from 0x8fe00000 to 0x8fe53000 (r-x, max rwx; copy, private, not-reserved) (3 sub-regions)
+   ... from 0x8fe53000 to 0x8fe5d000 (rw-, max rwx; copy, private, not-reserved) (3 sub-regions)
+   ... from 0x8fe5d000 to 0x8fe71000 (r--, max rwx; copy, private, not-reserved)
+   ... from 0x90000000 to 0xa0000000 (r--, max r--; share, private, reserved)
+   ... from 0xa0000000 to 0xa0012000 (rw-, max rw-; copy, private, not-reserved) (2 sub-regions)
+   ... from 0xa0012000 to 0xa07bb000 (r--, max r--; share, private, reserved)
+   ... from 0xa07bb000 to 0xa07c5000 (rw-, max rw-; copy, private, not-reserved)
+   ... from 0xa07c5000 to 0xa0a3c000 (r--, max r--; share, private, reserved)
+   ... from 0xa0a3c000 to 0xa0a52000 (rw-, max rw-; copy, private, not-reserved) (2 sub-regions)
+   ... from 0xa0a52000 to 0xa0b72000 (r--, max r--; share, private, reserved)
+   ... from 0xa0b72000 to 0xa0b73000 (rw-, max rw-; copy, private, not-reserved)
+   ... from 0xa0b73000 to 0xa1434000 (r--, max r--; share, private, reserved)
+   ... from 0xa1434000 to 0xa1435000 (rw-, max rw-; copy, private, not-reserved)
+   ... from 0xa1435000 to 0xa4c1d000 (r--, max r--; share, private, reserved)
+   ... from 0xa4c1d000 to 0xa4c2d000 (rw-, max rw-; copy, private, not-reserved) (2 sub-regions)
+   ... from 0xa4c2d000 to 0xb0000000 (r--, max r--; share, private, reserved)
+   ... from 0xbf800000 to 0xc0000000 (rw-, max rwx; copy, private, not-reserved) (3 sub-regions)
+   ... from 0xfffec000 to 0xfffef000 (---, max rwx; copy, private, not-reserved)
+   ... from 0xfffef000 to 0xffff0000 (r-x, max rwx; copy, private, not-reserved)
+   ... from 0xffff8000 to 0xfffff000 (r--, max r--; share, private, reserved)
+0x50002868:	0x00
+0x50002864:	0x00000000

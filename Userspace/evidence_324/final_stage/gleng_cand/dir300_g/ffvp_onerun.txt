@@ -1,0 +1,2 @@
+stock trial 296: status 10 r3 00000000 digest 76916ff4 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
+rebuilt trial 296: status 0 r3 50001000 digest 76916ff4 fault_pc 00000000 ra 00000000 disp 0 word@pc 00000000
