@@ -1,0 +1,20 @@
+== ctx 344 _glpDisassemble1Op trial 38: 5 differing arena words (arena base 0x50000000, stock S vs head R, post-call)
+  50009af4 S=3b0ae5b5 R=1a6e0001
+  50009af8 S=5001362c R=1a6e0001
+  50009afc S=00000022 R=1a6e0001
+  50009b00 S=6dd59c8c R=0ad59c8c
+  500181b8 S=00000002 R=0000000d
+== imp 333 _glpDisassemble1Op trial 43: 5 differing arena words (arena base 0x50000000, stock S vs head R, post-call)
+  50009b08 S=00000002 R=0000000d
+  50010914 S=3b0a0000 R=1a6e0001
+  50010918 S=e15761cd R=1a6e0001
+  5001091c S=00000000 R=1a6e0001
+  50010920 S=00000030 R=0a000030
+== imp 214 getActiveAttrib trial 61: 3 differing arena words (arena base 0x50000000, stock S vs head R, post-call)
+  50002958 S=00000000 R=5000f8f4
+  500104f4 S=00000000 R=7f800000
+  50018430 S=00007fa0 R=007fffff
+== imp 214 getActiveAttrib trial 79: 3 differing arena words (arena base 0x50000000, stock S vs head R, post-call)
+  5000b460 S=00000006 R=00000000
+  5001384c S=50015424 R=50009940
+  50015414 S=5000de84 R=00000000
