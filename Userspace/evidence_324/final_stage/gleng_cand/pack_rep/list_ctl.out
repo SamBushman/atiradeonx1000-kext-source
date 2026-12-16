@@ -1,0 +1,6 @@
+DT _gleImagingPackData                      trial 10 mode 0: stock st=0 r3=00000000 dg=dff21b53 | rebuilt st=10 r3=00000000 dg=2e705f33 | args c1076f84 6 80000 e 3f
+DT _gleImagingPackData                      trial 11 mode 0: stock st=0 r3=00000000 dg=e493cda9 | rebuilt st=10 r3=00000000 dg=efbde462 | args 3 f ffff 1 6948b73f
+DT _gleImagingPackData                      trial 20 mode 0: stock st=0 r3=00000000 dg=870cc8a9 | rebuilt st=10 r3=00000000 dg=35eddaab | args 400000 1000 916 fff 5001953c
+DIFF _gleImagingPackData                      d2860 (nniiiiiin->v, 60 trials: 3 differ, 57 agree) trial 10 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=dff21b53 | rebuilt st=10 r3=00000000 f1=0000000000000000 dg=2e705f33 | args c1076f84 6 80000 e 3f | dargs 4006000000000000 bff0000000000000 0000000000000000 0000000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

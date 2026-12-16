@@ -1,0 +1,64 @@
+DT _gleImagingPackData                      trial 0 mode 0: stock st=10 r3=00000000 dg=de3d37a2 | rebuilt st=0 r3=00000500 dg=366668fc | args 9 fffffff4 0 d aa9
+DT _gleImagingPackData                      trial 1 mode 0: stock st=10 r3=00000000 dg=ac0cc45a | rebuilt st=0 r3=00000500 dg=ac0cc45a | args 6 8 3ffff 8 0
+DT _gleImagingPackData                      trial 2 mode 0: stock st=10 r3=00000000 dg=5ca3384c | rebuilt st=0 r3=00000500 dg=2ce68cec | args 3 fffffff8 fffffff7 a 9
+DT _gleImagingPackData                      trial 3 mode 0: stock st=11 r3=00000000 dg=e962ba4e | rebuilt st=0 r3=00000500 dg=e962ba4e | args 7 2 4b3f9fd0 1 a
+DT _gleImagingPackData                      trial 4 mode 0: stock st=10 r3=00000000 dg=06b250f2 | rebuilt st=0 r3=00000500 dg=23005b14 | args fffffffc 0 0 d0cab78f 8dc
+DT _gleImagingPackData                      trial 5 mode 0: stock st=10 r3=00000000 dg=b8812d78 | rebuilt st=0 r3=00000500 dg=4d6de5c2 | args 0 0 e 682b060a 5000d61c
+DT _gleImagingPackData                      trial 6 mode 0: stock st=10 r3=00000000 dg=58fd7901 | rebuilt st=0 r3=00000500 dg=58fd7901 | args 0 0 0 d 0
+DT _gleImagingPackData                      trial 8 mode 0: stock st=10 r3=00000000 dg=ac4397ec | rebuilt st=0 r3=00000500 dg=fb753a78 | args fffffff9 0 1 fffffffb 1e5
+DT _gleImagingPackData                      trial 9 mode 0: stock st=10 r3=00000000 dg=60393556 | rebuilt st=0 r3=00000500 dg=60393556 | args 3 e3d6bd57 fffffff1 500158a4 0
+DT _gleImagingPackData                      trial 10 mode 0: stock st=0 r3=00000000 dg=dff21b53 | rebuilt st=0 r3=00000500 dg=2e705f33 | args c1076f84 6 80000 e 3f
+DT _gleImagingPackData                      trial 11 mode 0: stock st=0 r3=00000000 dg=e493cda9 | rebuilt st=0 r3=00000500 dg=efbde462 | args 3 f ffff 1 6948b73f
+DT _gleImagingPackData                      trial 12 mode 0: stock st=10 r3=00000000 dg=a772d19d | rebuilt st=0 r3=00000500 dg=a1fd311b | args 92435c80 0 5001e3b8 cc 6
+DT _gleImagingPackData                      trial 13 mode 0: stock st=10 r3=00000000 dg=a7e7a920 | rebuilt st=0 r3=00000500 dg=a7e7a920 | args 0 16a5769 8 ffffffff ffffffff
+DT _gleImagingPackData                      trial 14 mode 0: stock st=10 r3=00000000 dg=4386577d | rebuilt st=0 r3=00000500 dg=4386577d | args fffffff6 20 24fee9d6 0 0
+DT _gleImagingPackData                      trial 15 mode 0: stock st=11 r3=00000000 dg=b12a0643 | rebuilt st=0 r3=00000500 dg=b12a0643 | args f fffffffe 74d860f0 0 0
+DT _gleImagingPackData                      trial 16 mode 0: stock st=10 r3=00000000 dg=b3549548 | rebuilt st=0 r3=00000500 dg=b3549548 | args b 3 0 5000e980 f9b2de22
+DT _gleImagingPackData                      trial 17 mode 0: stock st=10 r3=00000000 dg=ed106f65 | rebuilt st=0 r3=00000500 dg=9a26b204 | args fffffffd 80000000 a 0 8000
+DT _gleImagingPackData                      trial 18 mode 0: stock st=14 r3=00000000 dg=435bf87b | rebuilt st=0 r3=00000500 dg=ee95b1b8 | args 5b1306ec 9 fffffff7 e 4
+DT _gleImagingPackData                      trial 19 mode 0: stock st=10 r3=00000000 dg=0a811b71 | rebuilt st=0 r3=00000500 dg=0a811b71 | args 0 7f0c3f73 a5f27263 a fcb47e8e
+ND _gleImagingPackData                      trial 20 mode 0: stock run1 st=0 r3=00000000 dg=870cc8a9 | run2 (second stock run) st=14 r3=00000000 dg=870cc8a9 | rebuilt st=0 r3=00000500 dg=35eddaab | args 400000 1000 916 fff 5001953c | stock run1/run2 calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000 (what `same` also compares when interposed: ncalls, trace, mask; a field that differs here is the reason of the ND when st/r3/dg are equal)
+DT _gleImagingPackData                      trial 21 mode 0: stock st=11 r3=00000000 dg=7fc48bd9 | rebuilt st=0 r3=00000500 dg=7fc48bd9 | args fffffff3 8000000 10000 0 0
+DT _gleImagingPackData                      trial 22 mode 0: stock st=10 r3=00000000 dg=8e3cba4a | rebuilt st=0 r3=00000500 dg=8e3cba4a | args 7bfb1b4a 0 0 90cfaa85 1fffff
+DT _gleImagingPackData                      trial 23 mode 0: stock st=10 r3=00000000 dg=e9f4fd80 | rebuilt st=0 r3=00000500 dg=e9f4fd80 | args 0 2 0 2 0
+DT _gleImagingPackData                      trial 24 mode 0: stock st=10 r3=00000000 dg=9d78d37a | rebuilt st=0 r3=00000500 dg=9d78d37a | args 102 0 ffffffff f fffffff0
+DT _gleImagingPackData                      trial 25 mode 0: stock st=10 r3=00000000 dg=9dbb0216 | rebuilt st=0 r3=00000500 dg=70eeb57a | args 7 400000 e fffffff2 1000
+DT _gleImagingPackData                      trial 26 mode 0: stock st=10 r3=00000000 dg=b00fa58f | rebuilt st=0 r3=00000500 dg=00f78d48 | args 0 100000 fa8 4000000 0
+DT _gleImagingPackData                      trial 27 mode 0: stock st=14 r3=00000000 dg=e1fd21b4 | rebuilt st=0 r3=00000500 dg=5572b187 | args e 23a 0 100000 fffffffc
+DT _gleImagingPackData                      trial 28 mode 0: stock st=10 r3=00000000 dg=b992c9e8 | rebuilt st=0 r3=00000500 dg=b992c9e8 | args c 3fffff fffffffa fffffffe 0
+DT _gleImagingPackData                      trial 29 mode 0: stock st=14 r3=00000000 dg=ddf39f24 | rebuilt st=0 r3=00000500 dg=e4cfa422 | args 0 a b586c23c e130c5cd fffffffe
+DT _gleImagingPackData                      trial 30 mode 0: stock st=10 r3=00000000 dg=3b1122b5 | rebuilt st=0 r3=00000500 dg=3b1122b5 | args d49cfc5b 0 96d83ade fffffff5 20
+DT _gleImagingPackData                      trial 31 mode 0: stock st=11 r3=00000000 dg=eb4816ff | rebuilt st=0 r3=00000500 dg=eb4816ff | args d 1f a 10 10
+DT _gleImagingPackData                      trial 32 mode 0: stock st=10 r3=00000000 dg=484f8900 | rebuilt st=0 r3=00000500 dg=484f8900 | args 0 7a560bde cac3e9f4 0 7
+DT _gleImagingPackData                      trial 33 mode 0: stock st=10 r3=00000000 dg=9ddfbb67 | rebuilt st=0 r3=00000500 dg=b25610c1 | args 0 3b6a3b61 fffffffd 6afbb537 b87245c2
+DT _gleImagingPackData                      trial 34 mode 0: stock st=10 r3=00000000 dg=9ecad443 | rebuilt st=0 r3=00000500 dg=b34e1b31 | args 96247d54 0 0 40000 0
+DT _gleImagingPackData                      trial 35 mode 0: stock st=10 r3=00000000 dg=4a35ce00 | rebuilt st=0 r3=00000500 dg=4a35ce00 | args c fffffffb 2 2 0
+DT _gleImagingPackData                      trial 36 mode 0: stock st=14 r3=00000000 dg=d6f4d5bd | rebuilt st=0 r3=00000500 dg=c6254f54 | args 20000 1 fffffffd fffffff4 5000b438
+DT _gleImagingPackData                      trial 37 mode 0: stock st=10 r3=00000000 dg=87ee1f7b | rebuilt st=0 r3=00000500 dg=8ff79544 | args 100 0 b 200 8000000
+DT _gleImagingPackData                      trial 38 mode 0: stock st=11 r3=00000000 dg=6cbfecaa | rebuilt st=0 r3=00000500 dg=6cbfecaa | args 3fffff 6 e9a19a4 fffffff8 48b4980
+DT _gleImagingPackData                      trial 39 mode 0: stock st=14 r3=00000000 dg=f9dd2bf6 | rebuilt st=0 r3=00000500 dg=328dc89f | args 10 377 fffffffb 8f3092df 5001b270
+DT _gleImagingPackData                      trial 40 mode 0: stock st=14 r3=00000000 dg=c27b799d | rebuilt st=0 r3=00000500 dg=c28aaf1c | args 0 162 0 d6f9c73c 9a922caf
+DT _gleImagingPackData                      trial 41 mode 0: stock st=10 r3=00000000 dg=2dfe6f27 | rebuilt st=0 r3=00000500 dg=2dfe6f27 | args fffffff2 bf6 55023754 b1c 5
+DT _gleImagingPackData                      trial 42 mode 0: stock st=10 r3=00000000 dg=8ad56c84 | rebuilt st=0 r3=00000500 dg=8ad56c84 | args 0 fffffffd 0 2f86aaa5 0
+DT _gleImagingPackData                      trial 43 mode 0: stock st=10 r3=00000000 dg=2d1dc97e | rebuilt st=0 r3=00000500 dg=2d1dc97e | args 0 f 4000000 651 6d76d643
+DT _gleImagingPackData                      trial 44 mode 0: stock st=10 r3=00000000 dg=30c3c757 | rebuilt st=0 r3=00000500 dg=30c3c757 | args a6bb7dee e3dfcc49 b170dd95 fffffff2 fbd3b93d
+DT _gleImagingPackData                      trial 45 mode 0: stock st=10 r3=00000000 dg=e0dcafb5 | rebuilt st=0 r3=00000500 dg=e0dcafb5 | args b 20000 100 d0e57996 0
+DT _gleImagingPackData                      trial 46 mode 0: stock st=10 r3=00000000 dg=060c97a0 | rebuilt st=0 r3=00000500 dg=2cca9ee2 | args 0 8000000 fffffffa 0 ec5494f8
+DT _gleImagingPackData                      trial 47 mode 0: stock st=10 r3=00000000 dg=6a862b36 | rebuilt st=0 r3=00000500 dg=3c8a0236 | args fffffff5 655439df 1000000 100 0
+DT _gleImagingPackData                      trial 48 mode 0: stock st=10 r3=00000000 dg=734d2c26 | rebuilt st=0 r3=00000500 dg=734d2c26 | args d 80 f 0 fffffff4
+DT _gleImagingPackData                      trial 49 mode 0: stock st=10 r3=00000000 dg=a0917ebb | rebuilt st=0 r3=00000500 dg=a0917ebb | args 7a9 0 50018378 1fff 0
+DT _gleImagingPackData                      trial 50 mode 0: stock st=10 r3=00000000 dg=a5577a7a | rebuilt st=0 r3=00000500 dg=a5577a7a | args d f f25 0 fffffff2
+DT _gleImagingPackData                      trial 51 mode 0: stock st=10 r3=00000000 dg=678a4ae1 | rebuilt st=0 r3=00000500 dg=678a4ae1 | args c 1ff fff 0 bc989fae
+DT _gleImagingPackData                      trial 52 mode 0: stock st=10 r3=00000000 dg=77050d0f | rebuilt st=0 r3=00000500 dg=77050d0f | args fffffff0 3ff 6 0 fffffffb
+DT _gleImagingPackData                      trial 53 mode 0: stock st=10 r3=00000000 dg=6912d283 | rebuilt st=0 r3=00000500 dg=79e2e1a9 | args c4cd4118 0 39c57e6d 0 0
+DT _gleImagingPackData                      trial 54 mode 0: stock st=14 r3=00000000 dg=2f114fc9 | rebuilt st=0 r3=00000500 dg=fc945bdb | args 0 9e0 5000ee2c e ffd
+DT _gleImagingPackData                      trial 55 mode 0: stock st=10 r3=00000000 dg=8338cc43 | rebuilt st=0 r3=00000500 dg=8338cc43 | args fffffff7 e 3bfef87a 195 ba9522a1
+DT _gleImagingPackData                      trial 56 mode 0: stock st=10 r3=00000000 dg=91b63628 | rebuilt st=0 r3=00000500 dg=13a84596 | args 5 fffffff7 fffffff1 a6f1424a fffffff6
+DT _gleImagingPackData                      trial 57 mode 0: stock st=10 r3=00000000 dg=2b8229b5 | rebuilt st=0 r3=00000500 dg=4a4a94b5 | args eaf00376 1e06a9fc 0 fffffff4 8
+DT _gleImagingPackData                      trial 58 mode 0: stock st=10 r3=00000000 dg=b29b7404 | rebuilt st=0 r3=00000500 dg=b29b7404 | args 0 0 0 b 80000
+DT _gleImagingPackData                      trial 59 mode 0: stock st=10 r3=00000000 dg=67f6ab19 | rebuilt st=0 r3=00000500 dg=67f6ab19 | args 0 0 400 0 9
+NDSUM _gleImagingPackData                      1 of 60 trials discarded: the stock's two runs of the trial disagreed (status, r3 or arena digest); a real DIFF on such a trial is invisible. FNFUZZ_LISTDIFFS=1 lists them, FNFUZZ_VERBOSE adds the differing arena words
+DIFF _gleImagingPackData                      d2860 (nniiiiiin->v, 60 trials: 58 differ, 1 agree) trial 0 mode 0: stock st=10 r3=00000000 f1=0000000000000000 dg=de3d37a2 | rebuilt st=0 r3=00000500 f1=0000000000000000 dg=366668fc | args 9 fffffff4 0 d aa9 | dargs 3fe0000000000000 bff0000000000000 c010200000000000 c029380000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+WARNING: 1 trials were discarded as nondeterministic in the stock (NDSUM lines above): this PASS/FAIL does not cover them
+fnfuzz: 1 functions, 60 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 1 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
