@@ -70,7 +70,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 68	_InitScanner	AGREE	150	150	0	0	131	0
 69	_str_getch	AGREE	150	150	0	0	31	0
 70	_ScanFromString	AGREE	150	150	0	0	93	0
-71	_lBuildFloatValue	DIFF	300	298	2	0	208	15
+71	_lBuildFloatValue	AGREE	300	298	2	0	136	0
 72	_check_EOF	AGREE	150	150	0	0	150	0
 73	_NewScopeInPool	AGREE	150	150	0	0	55	0
 74	_NewSymbol	AGREE	150	150	0	0	89	0
@@ -89,7 +89,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 87	_DumpTokenStream	AGREE	150	150	0	0	28	0
 88	__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTable	AGREE	150	150	0	0	149	0
 89	__Z16IdentifyBuiltIns11EShLanguageR12TSymbolTableRK16TBuiltInResource	AGREE	150	150	0	0	136	0
-90	__ZN13TInfoSinkBase6appendEPKc	UNCOVERED-mismatch-no-effect	150	137	13	0	0	0
+90	__ZN13TInfoSinkBase6appendEPKc	AGREE	150	146	4	0	9	0
 91	__ZN13TInfoSinkBase6appendEic	AGREE	150	141	9	0	33	0
 92	__ZN13TInfoSinkBase6appendERKSs	AGREE	150	146	4	0	26	0
 93	__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	DIFF	150	150	0	0	133	15
@@ -364,7 +364,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 363	_HashTableNew	AGREE	150	146	4	0	91	0
 364	_HashTableFree	AGREE	150	101	49	0	61	0
 365	_BuildGenKill	UNCOVERED-few-informative	60	40	40	0	5	0
-366	_BuildLiveOut	UNCOVERED-mismatch-no-effect	60	58	7	0	0	0
+366	_BuildLiveOut	AGREE	150	143	7	0	2	0
 367	_BuildInterferenceSets	AGREE	60	57	3	0	28	0
 368	_RegistersMerge	AGREE	60	59	2	0	29	0
 369	_DeadCodeEliminationSimple	AGREE	60	58	6	0	34	0
@@ -408,10 +408,10 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 407	std____throw_bad_typeid	UNCOVERED-alarm-stub	0	0	24	0	0	0
 408	std__string___M_check	UNCOVERED-few-informative	60	47	28	0	24	0
 409	__ZNSs6assignEPKcm	UNCOVERED-status14	60	0	150	0	0	0
-410	__ZNSs6assignEPKc	UNCOVERED-mismatch-no-effect	60	60	0	0	0	0
+410	__ZNSs6assignEPKc	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0
 411	__ZNSsaSEPKc	AGREE	60	53	7	0	8	0
 412	__ZNSs7replaceEmmPKcm	UNCOVERED-few-informative	60	44	33	0	2	0
-413	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	UNCOVERED-few-informative	60	43	54	0	0	0
+413	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	UNCOVERED-mismatch-no-effect	150	96	54	0	0	0
 414	__ZNSs5eraseEmm	AGREE	60	51	9	0	5	0
 415	__ZNSs6resizeEmc	UNCOVERED-few-informative	59	40	36	0	7	0
 416	__ZNSs7reserveEm	UNCOVERED-few-informative	60	49	20	0	8	0
@@ -432,12 +432,12 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 431	std__string__substr	AGREE	60	60	0	0	28	0
 432	__ZNKSs7compareEmmRKSs	DIFF	60	57	7	0	15	15
 433	__ZNKSs7compareEmmRKSsmm	UNCOVERED-few-informative	60	49	15	0	14	13
-434	__ZNKSs7compareEmmPKc	UNCOVERED-mismatch-no-effect	60	52	18	0	0	0
+434	__ZNKSs7compareEmmPKc	UNCOVERED-mismatch-no-effect	150	132	18	0	0	0
 435	__ZNKSs7compareEmmPKcm	UNCOVERED-few-informative	60	24	47	0	24	0
 436	__ZNSs4_Rep9_S_createEmRKSaIcE	AGREE	60	51	13	0	51	0
 437	__ZNSs4_Rep10_M_destroyERKSaIcE	UNCOVERED-few-informative	60	28	32	0	28	0
-438	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	UNCOVERED-few-informative	60	21	59	0	0	0
-439	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	UNCOVERED-few-informative	60	28	43	0	0	0
+438	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	UNCOVERED-mismatch-no-effect	150	130	20	0	0	0
+439	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	UNCOVERED-mismatch-no-effect	124	84	40	0	0	0
 440	std__string___M_replace_safe_char__	UNCOVERED-few-informative	60	24	42	0	0	0
 441	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	UNCOVERED-few-informative	60	34	49	0	21	0
 442	___cxa_pure_virtual	AGREE	60	60	0	0	60	0
