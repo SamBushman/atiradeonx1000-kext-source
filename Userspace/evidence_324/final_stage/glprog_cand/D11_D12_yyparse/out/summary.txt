@@ -1,0 +1,35 @@
+CASE 0   %version~120^float~f~=~1;^                       rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 1   %version~110^float~f~=~1;^                       rows-differing=- stock/head r3=('00000000', '00000000') 
+CASE 2   %version~120^float~f~=~1.0;^                     rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 3   %version~120^float~a[2]~=~float[2](1.0,2.0);^    rows-differing=yyparse stock/head r3=('00000001', '00000000') 
+CASE 4   %version~110^float~a[2]~=~float[2](1.0,2.0);^    rows-differing=yyparse stock/head r3=('00000001', '00000000') 
+CASE 5   %version~120^int~i~=~1;^                         rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 6   %version~120^float~f;^                           rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 7   %version~120^void~g(float~x){}~void~h(){g(1);}^  rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 8   %version~110^void~g(float~x){}~void~h(){g(1);}^  rows-differing=- stock/head r3=('00000000', '00000000') 
+ALL real rows differing: ['yyparse'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 3 uninformative (always the
+ALL sc rows differing: - fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the
+ALL rot rows differing: ['yyparse'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 3 uninformative (always the
+
+== g0
+   arena+01030: stock 00000000 rebuilt 5000f480
+   arena+01034: stock 00000001 rebuilt 00000000
+   arena+01038: stock 00000001 rebuilt 00000000
+   arena+0f2b4: stock 00000190 rebuilt 00000220
+   arena+0f2cc: stock 0000000a rebuilt 0000000c
+   arena+0f2d0: stock 00000132 rebuilt 000001b2
+   arena+0f414: stock 00000000 rebuilt 5000f3a0
+   arena+0f418: stock 00000000 rebuilt 5000f440
+   arena+0f430: stock 00000009 rebuilt 3f800000
+   arena+0f434: stock 00000009 rebuilt 00000000
+== g2
+   arena+182f4: stock 00000001 rebuilt 00000000
+   arena+182f8: stock 00000001 rebuilt 00000000
+   arena+51060: stock 000003c0 rebuilt 00000010
+   arena+51070: stock 50051088 rebuilt 5003011c
+   arena+51074: stock 00000004 rebuilt 00000001
+   arena+51078: stock 7fc00000 rebuilt 00000000
+   arena+5107c: stock 303a3f20 rebuilt 00000000
+   arena+51080: stock 000198c8 rebuilt 500198c8
+   arena+51088: stock 500510a0 rebuilt 500279d8
+   arena+510a0: stock 500510b8 rebuilt 0000003c
