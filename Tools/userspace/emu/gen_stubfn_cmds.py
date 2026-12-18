@@ -50,8 +50,14 @@ for k, line in sorted(cmds.items()):
     if why: st[why[:45]] += 1; out.append(p[:5] + ['STUBFN-NOT-FORCEABLE: ' + why]); continue
     st['ok'] += 1
     argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
-    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov4' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
-    cmd = p[4]; typ = p[2]
+    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov5' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
+    cmd = p[4]; typ = p[2]; poke = ''
+    sm = re.search(r'# STACK-DEPENDENT.*?entry\): (.*?) - a real run', '\n'.join(txt))
+    if sm:                                                      # caller-frame bytes (+offsets above the entry SP): FNFUZZ_STACKPOKE (G, cov5); bytes below SP are callee-written locals (CALLOUT) or unexplained
+        pb = [(int(x.split('=')[0], 16), x.split('=')[1]) for x in sm.group(1).split()]
+        if any(o < 0 for o, _ in pb): st['stack bytes below SP unattributed'] += 1; out.append(p[:5] + ['STACK-BELOW-SP-NOT-FORCEABLE: needs attribution to a callee out-parameter']); continue
+        if len(pb) > 32 or any(o < 24 or o > 0x400 for o, _ in pb): st['stack poke out of range'] += 1; out.append(p[:5] + ['STACKPOKE-NOT-FORCEABLE: %d bytes (limit 32, offsets 24..0x400)' % len(pb)]); continue
+        poke = 'FNFUZZ_STACKPOKE=%s ' % ','.join('+0x%x:%s' % (o, b) for o, b in pb)
     if impouts:
         fm = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd); fl = fm.group(1).split(',') if fm else []
         for (nm_, on), ol in impouts.items():
@@ -64,5 +70,5 @@ for k, line in sorted(cmds.items()):
         fe_ = stock.func_of(int(p[1], 16)); iname = impl.get('%x' % fe_[0]) if fe_ else None
         if iname is None: st['FAULT row: no imp ledger row'] += 1; out.append(p[:5] + ['FAULT-NO-IMP-LEDGER-ROW: needs a different method']); continue
         cmd = re.sub(r'(solver_run\.sh )\S+ \S+ ', lambda m_: m_.group(1) + iname + ' imp ', cmd, 1); p = p[:2] + ['imp', iname] + p[4:]
-    out.append(p[:4] + [pre + cmd, 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
+    out.append(p[:4] + [pre + poke + cmd, 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
 open(D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))

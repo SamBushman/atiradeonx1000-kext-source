@@ -84,6 +84,10 @@ def run(spec, cmd, img, entry, target, datafile):
     if m:
         for it in m.group(1).split(','):
             nm_, n_, v_ = it.rsplit(':', 2); fo_ = v_.split('/')[1:]; v_ = v_.split('/')[0]; faultout.setdefault(('_' + nm_ if not nm_.startswith('_') else nm_, int(n_)), []).extend(fo_); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), v_ if v_[0]=='*' else int(v_, 16)))
+    mp_ = re.search(r'FNFUZZ_STACKPOKE=(\S+)', cmd)
+    if mp_:
+        for it in mp_.group(1).split(','):
+            o_, b_ = it.split(':'); uc.mem_write(sr.STACK_TOP + int(o_, 16), bytes([int(b_, 16)]))
     imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1
@@ -123,6 +127,8 @@ def run(spec, cmd, img, entry, target, datafile):
                 first.append((u.reg_read(pc_.UC_PPC_REG_PC), a - sr.STACK_TOP, sz))
         uc.hook_add(UC_HOOK_MEM_WRITE, mw); uc.hook_add(UC_HOOK_MEM_READ, mr); st['first'] = first
     for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
+    try: uc.reg_write(pc_.UC_PPC_REG_MSR, uc.reg_read(pc_.UC_PPC_REG_MSR) | 0x2000)      # FP available (lfs/stfs would raise an exception in the emulator otherwise)
+    except Exception: pass
     uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
     try: uc.emu_start(entry, 0xdead0000, count=400000)
     except Exception as e:
