@@ -12,3 +12,7 @@ In-process import numbering is one name table for both images (stub_index), so F
 
 ## Update (ctx, imp: rot17 second rotation)
 Same rule as rz: mismatch control = rot1, or rot17 (N=60) where rot1 showed none. ctx: AGREE 425/479, DIFF 15. imp: AGREE 441/487, DIFF 14. Imp rot17 output was written by two concurrent launches (03:48, 03:51); a clean repeat (rot17r) is byte-identical after sorting, so the file is valid. few-informative rows (ctx 15, imp 20) are being rerun at N=400 (fi400), not yet merged.
+
+## Update (fi400 merged; CORRECTION: always-signal rows no longer AGREE)
+fi400 (few-informative rows rerun at N=400, same seeds) merged into real/sc/rot for rz, ctx, imp. Correction: the earlier pushes (2a54c981, 0129b7d5) counted always-signal rows (rz 8, ctx 30, imp 25) as AGREE once rot17 differed; every trial of those rows ends in a signal in both images, so they are now UNCOVERED-always-signal (rule: never AGREE). Result: rz AGREE 648/707, ctx 410/479, imp 435/487. New DIFF: imp row 433 (std::string compare, few-informative at N=60, differs at N=400): not yet classified.
+Unclosed by cause (rz/ctx/imp): no-trials 30/1/0, always-signal 8/31/27, alarm-stub 0/6/5, status14 0/2/1, mismatch-no-effect 8/13/4, control-differs 1/1/0.
