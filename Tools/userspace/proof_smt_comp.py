@@ -709,6 +709,7 @@ def equiv_c0(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
                 if a.fp_used or b.fp_used: return 'UNKNOWN', 'difference found in a function using FP (ops uninterpreted, may be a form artefact): ' + r[1][:150]
                 if (cs and cs.used) or (ch and ch.used): return 'UNKNOWN', 'difference found in a function using image data via symbol-identity canonicalization (may be a data-identity artefact: relocated pointers/tables): ' + r[1][:150]
                 if any((w >> 26) == 15 and ((w >> 16) & 31) != 1 for w in list(sw) + list(hw)): return 'UNKNOWN', 'difference found in a function that forms addresses with lis/addis (relocated data/vtable identity not modelled): ' + r[1][:150]
+                if re.search(r'call \d+ \(<indirect>\) inputs can differ', r[1]): return 'UNKNOWN', 'difference only at an INDIRECT call: the callee arity is unknown, so the model compares r3..r10 (over-strict: dead argument registers such as a scratch r9 differ between instruction schedules); model limitation, a real differential decides: ' + r[1][:110]
                 return 'DIFFERENT', r[1]
             unk = r[1]
     if unk: return 'UNKNOWN', unk

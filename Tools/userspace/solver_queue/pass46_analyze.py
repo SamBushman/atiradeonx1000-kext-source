@@ -15,6 +15,7 @@ for sub,cv in (('out4','cov4'),('out6','cov6'),('out7','cov7'),('out8','cov8')):
         hit_c=os.path.exists(cf) and any(l.split()[-1]==a for l in open(cf) if l.strip())
         idt=open(idf).read().splitlines(); b=idt[0].split()[3][:8]
         if real is None: v='SCREEN-HIT' if hit_s and scr and scr[0]==0 else ('SCREEN-DIFF' if scr and scr[0]>0 else 'FAILED-SPEC(not hit)')
+        elif sc is None or rot is None or sc[1]<100 or rot[1]<100: v='CONTROL-INCOMPLETE'
         elif sc[0]>0: v='CONTROL-FAIL'
         elif real[1]<100: v='LOW-TRIALS(%d)'%real[1]
         elif not hit_c: v='CONFIRM-NOT-HIT'

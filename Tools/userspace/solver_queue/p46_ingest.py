@@ -16,7 +16,9 @@ for sub in ('out4','out6','out7','out8'):
         base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s')
         P=f'{D}{sub}/{base}'
         real=cnt(P+'.real.out'); sc=cnt(P+'.sc.out'); rot=cnt(P+'.rot.out')
-        if real is None or real[1]<100: continue
+        if real is None or real[1]<100 or sc is None or rot is None: continue
+        if sc[1]<100 or (rot[1]<100 and not glob.glob(P+'.rot[0-9]*.out') and not glob.glob(P+'.rotP.out')): continue
+        if os.path.exists(D+'killed.log') and any((row in k and ('.'+'real' in k or True)) for k in open(D+'killed.log')): continue
         sc2=cnt(P+'.sc2.out')
         if sc2 is not None and sc2[1]>=100 and sc[0]>0: sc=sc2
         rotx=None
