@@ -81,6 +81,20 @@ type G2FUN 0x100
   u32 0x4c 0 9
   u32 0x50 0 9
 type G2MAP 0x40
+# addConstantUnion(this, constUnion, type, line) / addSwizzle(this, vectorFields {fields +0..+0xc, count +0x10}, line)
+type G2TT 0x28
+  u32 0x04 0 3
+  u32 0x14 0 8
+  u32 0x18 0 8
+  u32 0x1c 0 8
+  u32 0x20 0 8
+  rand 0x24
+type G2VF 0x40
+  u32 0x00 0 3
+  u32 0x04 0 3
+  u32 0x08 0 3
+  u32 0x0c 0 3
+  u32 0x10 0 4
 # ---- the rows
 func GetGlobalPoolAllocator
 
@@ -88,13 +102,7 @@ func GetGlobalPoolAllocator
 func TIntermediate__addAssign
 
   gptr _gPollAllocThreadData P2HOLDER
-func TIntermediate__addConstantUnion
-
-  gptr _gPollAllocThreadData P2HOLDER
 func TIntermediate__addLoop
-
-  gptr _gPollAllocThreadData P2HOLDER
-func TIntermediate__addSwizzle
 
   gptr _gPollAllocThreadData P2HOLDER
 func TIntermediate__addSymbol
@@ -139,3 +147,14 @@ func TFunction__clone
   gptr _gPollAllocThreadData P2HOLDER
   arg 0 ptr G2FUN
   arg 1 ptr G2MAP
+func TIntermediate__addConstantUnion
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr G2DST
+  arg 1 ptr G2UNION
+  arg 2 ptr G2TT
+  arg 3 pick 0 0x10003 0x20007
+func TIntermediate__addSwizzle
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr G2DST
+  arg 1 ptr G2VF
+  arg 2 pick 0 0x10003 0x20007

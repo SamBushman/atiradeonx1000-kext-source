@@ -1,0 +1,4 @@
+cuctx real rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+cuctx sc rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+cuctx rot rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+cuctx DONE Thu Dec 17 20:35:16 PST 2026

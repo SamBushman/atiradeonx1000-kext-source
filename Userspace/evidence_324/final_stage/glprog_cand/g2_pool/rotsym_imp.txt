@@ -1,0 +1,3 @@
+TSymbol vs head TVariable__clone: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 non | 1 DIFF rows
+TSymbol vs head TFunction__clone: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 non | 1 DIFF rows
+ROT DONE

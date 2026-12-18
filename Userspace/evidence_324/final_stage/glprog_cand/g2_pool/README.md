@@ -7,3 +7,7 @@ Results (150 trials per row):
 Not built (need deeper object graphs): TVariable__clone, TFunction__clone (ctx+imp), yyparse (imp), TIntermediate addConstantUnion (ctx+imp), addSwizzle (imp).
 ## TVariable__clone / TFunction__clone (ctx+imp, 4 rows), glp_g2_spec.txt G2VAR/G2FUN (Dec 17)
 A TSymbol (name object + id) followed by an embedded TType with no structure and no type/field/mangled name strings (so the copy needs no map); TFunction: empty parameter vector, mangled-name string object (+0x44/+0x48) pointing at a std::string rep. Same cells for both images. clctx/climp (150 trials): real 0 differ, sc 0 differ, rot 2/2 differ both -> the 4 rows CLOSED. (Struct-typed variables, parameter lists and the copy through a populated map are not covered: this is the no-struct environment.)
+## TSymbol copy ctor, addConstantUnion, addSwizzle (Dec 17, glp_g2_spec.txt G2TT/G2VF)
+- __ZN7TSymbolC4ERKS_ ctx+imp: real 0 differ, sc 0; the one-step rotation had no effect, but head offsets of TVariable__clone and TFunction__clone (rotsym_{ctx,imp}.txt, 150 trials) both DIFF in ctx and imp -> CLOSED.
+- TIntermediate__addConstantUnion ctx (cuctx): real 0 differ, sc 0; the one-row ledger rotates onto itself (rot 0 differ is not a control); head offsets of TVariable__clone / TFunction__clone (rotcu_ctx.txt) both DIFF -> CLOSED. imp (cuimp: addConstantUnion + addSwizzle): real 0 differ, sc 0, rot 2/2 differ -> both CLOSED.
+- yyparse (imp): NOT built (needs the scanner state _yy_*, the parse tables and a token stream).
