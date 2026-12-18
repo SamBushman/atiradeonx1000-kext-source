@@ -1,0 +1,12 @@
+## stock
+/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib
+rc=134
+## gl2
+/Library/ATIRadeonX1000-Rebuilt/gl2/libGLProgrammability.dylib
+rc=134
+## head
+/Users/bushmas/rung3/swap_head/head/libGLProgrammability.dylib
+rc=134
+## head352
+/Users/bushmas/rung3/swap_head/head352/libGLProgrammability.dylib
+rc=134
