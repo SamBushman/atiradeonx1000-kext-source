@@ -8,6 +8,7 @@
  *             and -O1 -> repro_gcc7_O1; control: /usr/bin/gcc -arch ppc -std=gnu99 -w -O0 -o repro_gcc40_O0 ... -framework OpenGL
  * Run: ./repro_gcc7_O0 (prints GL_RENDERER + IMAGE lines first, then one RESULT line per case; exit 3 if any case is not CLEAN). Needs a CGL pbuffer context (no window server UI). */
 #include "perf_p2_common.h"
+#include <string.h>
 #ifndef PACK
 #define PACK 1
 #endif
@@ -21,20 +22,22 @@ static int run_case(int w, int h, GLenum fmt, GLenum typ, const char *name) {
     for (i = 0; i < GUARD; i++) raw[i] = raw[GUARD + sz + i] = 0x5A; memset(buf, 0xEE, sz);
     /* pattern the stack window, skipping word 0 (back chain) and the words holding our own live variables is not possible portably, so instead we snapshot AFTER the pattern is
        written only the dead words: words that are not any live local are the ones the pattern overwrites; live locals are re-written below. */
-    { volatile unsigned *q = sp + 1; unsigned save_a = canary_a, save_b = canary_b; (void)q; (void)save_a; (void)save_b; }
-    for (i = 0; i < FRAMEWIN; i++) before[i] = sp[i];                                 /* snapshot of the real frame content (live locals included) */
+    /* EXACT RULE v3 (Dec 18): both snapshots are taken by memcpy of the whole window, one immediately BEFORE and one immediately AFTER the single glReadPixels call, so nothing of this function's
+       own code runs in between (its loop counters etc. cannot show up as changes). The window arrays before[]/after[] are themselves frame words and are skipped. A callee may write the caller's
+       linkage words (sp+4 CR, sp+8 LR) and the register-argument homes sp+24..sp+55 (r3..r10): printed ABI-OK, NOT counted. A changed word at sp+56.. (caller locals / arg words 9+) is a clobber. */
+    unsigned after[FRAMEWIN];
+    memcpy(before, (const void *)sp, sizeof before);
     glPixelStorei(GL_PACK_ALIGNMENT, PACK);
+    memcpy(before, (const void *)sp, sizeof before);                                   /* (re-snapshot: the glPixelStorei call itself may spill into the homes) */
     glReadPixels(0, 0, w, h, fmt, typ, buf);
-    /* EXACT RULE (Dec 18, after the first G5 run flagged ABI-legal words): a callee may write the caller's linkage words (sp+4 CR, sp+8 LR) and the register-argument homes sp+24..sp+55 (r3..r10);
-       those are printed as ABI-OK and NOT counted. Words at sp+56.. (arg words 9+ / caller locals) that change are counted (nchg), except the words that hold this function's OWN live locals
-       (loop counter i, nchg, gchg, raw, buf, sz: addresses taken below) which this function itself updates. */
-    { volatile unsigned *own[6] = { (volatile unsigned *)&i, (volatile unsigned *)&nchg, (volatile unsigned *)&gchg, (volatile unsigned *)&raw, (volatile unsigned *)&buf, (volatile unsigned *)&sz }; int k, nabi = 0;
-      for (i = 1; i < FRAMEWIN; i++) if (sp[i] != before[i] && &sp[i] != (volatile unsigned *)&before[0] && !((volatile unsigned *)&sp[i] >= (volatile unsigned *)before && (volatile unsigned *)&sp[i] < (volatile unsigned *)before + FRAMEWIN)) {
-        int isown = 0; for (k = 0; k < 6; k++) if (&sp[i] == own[k]) isown = 1;
-        if (isown) continue;
-        if (i * 4 < 56) { printf("  ABI-OK sp+%u: %08x -> %08x (linkage/arg-home word, a callee may write it)\n", (unsigned)(i * 4), before[i], sp[i]); nabi++; continue; }
-        printf("  FRAMEWORD sp+%u: %08x -> %08x%s\n", (unsigned)(i * 4), before[i], sp[i], (volatile unsigned *)&sp[i] == &canary_a ? " (canary_a)" : (volatile unsigned *)&sp[i] == &canary_b ? " (canary_b)" : ""); nchg++; }
-      (void)nabi; }
+    memcpy(after, (const void *)sp, sizeof after);
+    for (i = 1; i < FRAMEWIN; i++) {
+        volatile unsigned *wp = sp + i;
+        if (before[i] == after[i]) continue;
+        if ((volatile unsigned *)wp >= (volatile unsigned *)before && (volatile unsigned *)wp < (volatile unsigned *)before + FRAMEWIN) continue;
+        if ((volatile unsigned *)wp >= (volatile unsigned *)after && (volatile unsigned *)wp < (volatile unsigned *)after + FRAMEWIN) continue;
+        if (i * 4 < 56) { printf("  ABI-OK sp+%u: %08x -> %08x (linkage/arg-home word, a callee may write it)\n", (unsigned)(i * 4), before[i], after[i]); continue; }
+        printf("  FRAMEWORD sp+%u: %08x -> %08x%s\n", (unsigned)(i * 4), before[i], after[i], (volatile unsigned *)wp == &canary_a ? " (canary_a)" : (volatile unsigned *)wp == &canary_b ? " (canary_b)" : ""); nchg++; }
     for (i = 0; i < GUARD; i++) { if (raw[i] != 0x5A) { printf("  GUARD before-buffer byte -%u = %02x\n", (unsigned)(GUARD - i), raw[i]); gchg++; } if (raw[GUARD + sz + i] != 0x5A) { printf("  GUARD after-buffer byte +%u = %02x\n", (unsigned)i, raw[GUARD + sz + i]); gchg++; } }
     if (canary_a != 0xC0FFEE01 || canary_b != 0xC0FFEE02) { printf("  CANARY changed a=%08x b=%08x\n", canary_a, canary_b); nchg++; }
     printf("RESULT %-28s %s  frame_words_changed=%d guard_bytes_changed=%d  (sp=%p buf=%p..%p pack=%d)\n", name, gchg ? "GUARD_OVERRUN" : nchg ? "FRAME_CLOBBER" : "CLEAN", nchg, gchg, (void *)sp, (void *)buf, (void *)(buf + sz), PACK);
