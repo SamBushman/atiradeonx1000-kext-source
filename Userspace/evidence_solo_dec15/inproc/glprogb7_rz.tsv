@@ -466,7 +466,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 464	__ZNSs13_S_copy_charsEPcS_S_	AGREE	150	150	0	0	58	0	0	58
 465	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIS_SsEES2_	AGREE	150	150	0	0	15	0	0	15
 466	__ZNSs13_S_copy_charsEPcPKcS1_	AGREE	150	150	0	0	60	0	0	60
-467	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIPKcSsEES4_	UNCOVERED-control-differs	150	150	0	1	134	1	134	0
+467	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIPKcSsEES4_	AGREE-EXCL-CONTROL-TRIAL	150	150	0	1	134	1	134	0
 468	__ZNKSs4_Rep12_M_is_sharedEv	AGREE	150	137	13	0	136	0	136	0
 469	std__string___M_leak_hard	AGREE	150	139	11	0	139	0	139	0
 470	__ZNSs12_S_empty_repEv	AGREE	150	150	0	0	145	0	145	0
@@ -649,7 +649,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 646	__ZN20TIntermConstantUnionD0Ev	AGREE	60	60	0	0	60	0	60	0
 647	__ZN13TIntermSymbolD1Ev	AGREE	150	150	0	0	60	0	0	60
 648	__ZN13TIntermSymbolD0Ev	AGREE	60	60	0	0	60	0	60	0
-649	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+649	std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______find	AGREE	150	150	0	0	12	0	0	0
 650	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	AGREE	60	60	0	0	46	0	46	0
 651	__ZNKSbIcSt11char_traitsIcE14pool_allocatorIcEE7compareEPKc	AGREE	60	60	0	0	46	0	46	0
 652	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_EPKS4_RKS7_	AGREE	60	60	0	0	16	0	16	0

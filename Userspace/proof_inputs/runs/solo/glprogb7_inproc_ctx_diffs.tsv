@@ -132,6 +132,7 @@ ROTDIFF	glprogb7_inproc_ctx	__ZN14TPoolAllocatorD4Ev
 ROTDIFF	glprogb7_inproc_ctx	TPoolAllocator__push
 ROTDIFF	glprogb7_inproc_ctx	TPoolAllocator__pop
 ROTDIFF	glprogb7_inproc_ctx	TPoolAllocator__allocate
+ROTDIFF	glprogb7_inproc_ctx	QualifierWritten
 ROTDIFF	glprogb7_inproc_ctx	AliveSymbol
 ROTDIFF	glprogb7_inproc_ctx	RemoveBinary
 ROTDIFF	glprogb7_inproc_ctx	RemoveUnary

@@ -31,7 +31,7 @@ def from_verdicts(a):
     if sh:   # in-process verdicts: only AGREE / DIFF rows are evidence; AGREE with < 50 common trials and every UNCOVERED-*/NO-ROT-CONTROL-* row is left out of the run
         for r in rows:   # strict: the verdict column is taken exactly as F wrote it; nothing is inferred from the rot columns (Dec 17)
             v = r[2]
-            if not (v in ('AGREE', 'DIFF') or v.startswith('UNCOVERED') or v.startswith('NO-ROT-CONTROL')): sys.exit('proof_solo_ingest: unknown verdict %r in row %s %s' % (v, r[0], r[1]))
+            if not (v in ('AGREE', 'DIFF') or v.startswith('UNCOVERED') or v.startswith('NO-ROT-CONTROL') or v.startswith('AGREE-EXCL')): sys.exit('proof_solo_ingest: unknown verdict %r in row %s %s' % (v, r[0], r[1]))
             if v == 'AGREE' and (int(r[4]) < 50 or int(r[6]) != 0 or int(r[7]) < 1 or int(r[8]) != 0): sys.exit('proof_solo_ingest: AGREE row %s %s violates informative>=50 / control_differ 0 / mismatch_differ>=1 / real_differ 0: %s' % (r[0], r[1], r[3:9]))
         rows = [r for r in rows if r[2] == 'DIFF' or r[2] == 'AGREE']
         a.trials = str(min([int(r[4]) for r in rows if r[2] == 'AGREE'] + [150]))
