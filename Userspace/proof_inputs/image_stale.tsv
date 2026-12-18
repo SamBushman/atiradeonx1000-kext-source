@@ -1,1 +1,2 @@
 #corpus	name	reason
+libGLProgrammability	_InitCPPStruct	D08 (preprocessor version table, part_002.c): deviation path not exercised - the differential ran at the default #version 110, so the row is demoted (coordinator 22:20 audit); its D08 deviation needs a directed test (G) before it can close
