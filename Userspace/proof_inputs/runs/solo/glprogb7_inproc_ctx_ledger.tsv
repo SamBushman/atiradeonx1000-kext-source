@@ -83,6 +83,7 @@
 95	__ZN13TInfoSinkBase6appendERKSbIcSt11char_traitsIcE14pool_allocatorIcEE	-	-	-	-	-
 96	TIntermediate__addBinaryMath	-	-	-	-	-
 98	TIntermediate__addIndex	-	-	-	-	-
+99	__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	-	-	-	-	-
 100	TIntermediate__addComma	-	-	-	-	-
 101	__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i	-	-	-	-	-
 104	__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	-	-	-	-	-
@@ -91,6 +92,7 @@
 107	compareStructure	-	-	-	-	-
 108	TIntermediate__changeAggrToTempConst	-	-	-	-	-
 109	TIntermediate__copyConstUnion	-	-	-	-	-
+110	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	-	-	-	-	-
 111	__ZN13TIntermediate15removeChildNodeEP12TIntermTypedP5TTypeP16TIntermAggregate	-	-	-	-	-
 112	TIntermediate__removeMatrixConstNode	-	-	-	-	-
 113	TIntermAggregate__addToPragmaTable	-	-	-	-	-
@@ -140,6 +142,15 @@
 158	_ShDestruct	-	-	-	-	-
 159	_ShFinalize	-	-	-	-	-
 160	generateBuiltInSymbolTable	-	-	-	-	-
+161	_ShLink	-	-	-	-	-
+162	_ShGetInfoLog	-	-	-	-	-
+163	_ShGetPPStream	-	-	-	-	-
+164	_ShGetShaderLocalParamRemapTable	-	-	-	-	-
+165	_ShGetNumShaderLocalParams	-	-	-	-	-
+166	_ShAttributeBindingRequest	-	-	-	-	-
+167	_ShGetNumActiveAttributes	-	-	-	-	-
+168	_ShGetNumActiveUniforms	-	-	-	-	-
+169	_ShGetActiveUserUniformsSize	-	-	-	-	-
 170	_ShGetMaxAttributeLength	-	-	-	-	-
 171	_ShGetMaxUniformLength	-	-	-	-	-
 172	_ShGetActiveUniform	-	-	-	-	-
@@ -169,6 +180,7 @@
 205	_ResetTString	-	-	-	-	-
 206	PrintAttribute	-	-	-	-	-
 207	PrintParam	-	-	-	-	-
+208	PrintOutput	-	-	-	-	-
 209	PrintTemp	-	-	-	-	-
 210	Binding__ClearName	-	-	-	-	-
 211	Binding__CatName	-	-	-	-	-
@@ -415,6 +427,7 @@
 465	get_adjusted_ptr	-	-	-	-	-
 466	___gxx_personality_v0	-	-	-	-	-
 469	___cxa_begin_catch	-	-	-	-	-
+470	__ZSt18uncaught_exceptionv	-	-	-	-	-
 471	___cxa_get_globals	-	-	-	-	-
 472	_uw_frame_state_for	-	-	-	-	-
 473	___register_frame	-	-	-	-	-

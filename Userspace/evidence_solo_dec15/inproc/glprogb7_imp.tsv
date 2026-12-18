@@ -44,7 +44,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 42	_PPEmulatorProgramFree	AGREE	150	150	0	0	102	0	102	0
 43	_PPParserParseAliasDeclaration	AGREE	150	150	0	0	104	0	104	0
 44	_PPParserMacroSetReplaceString	AGREE	150	150	0	0	138	0	138	0
-45	InitProcess	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+45	InitProcess	AGREE	150	150	0	0	60	0	0	60
 46	DetachProcess	AGREE	150	150	0	0	144	0	144	0
 47	_InitStringTable	AGREE	150	150	0	0	150	0	150	0
 48	_FreeStringTable	AGREE	150	150	0	0	150	0	150	0
@@ -167,7 +167,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 165	_ResetTString	AGREE	150	150	0	0	38	0	38	0
 166	_GetBehavior	AGREE	150	150	0	0	150	0	150	0
 167	PrintAttribute	AGREE	150	150	0	0	47	0	0	47
-168	PrintParam	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+168	PrintParam	AGREE	150	150	0	0	60	0	0	60
 169	PrintOutput	AGREE	150	150	0	0	60	0	0	60
 170	PrintTemp	AGREE	150	150	0	0	143	0	143	0
 171	Binding__ClearName	AGREE	150	150	0	0	150	0	150	0
@@ -411,7 +411,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 410	__ZNSs6assignEPKc	AGREE	150	150	0	0	29	0	0	29
 411	__ZNSsaSEPKc	AGREE	60	53	7	0	8	0	8	0
 412	__ZNSs7replaceEmmPKcm	AGREE	400	389	11	0	26	0	26	0
-413	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	UNCOVERED-mismatch-no-effect	150	96	54	0	0	0	0	0
+413	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	AGREE	150	96	54	0	43	0	0	43
 414	__ZNSs5eraseEmm	AGREE	60	51	9	0	5	0	5	0
 415	__ZNSs6resizeEmc	AGREE	400	400	0	0	118	0	118	0
 416	__ZNSs7reserveEm	AGREE	400	400	0	0	83	0	83	0
@@ -420,7 +420,8 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 419	__ZNSs6assignERKSsmm	AGREE	400	400	0	0	238	0	238	0
 420	__ZNSs6insertEmPKcm	AGREE	60	50	23	0	23	0	23	0
 421	__ZNSs6insertEmRKSsmm	AGREE	400	400	0	0	146	0	146	0
-422	__ZNSs6insertEmRKSs	AGREE	60	56	6	0	35	0	35	0
+422	__ZNSs6insertEmRKSs	AGREE	60	56	6	0	35	0	35	0total 487 rows: AGREE 464, DIFF 15, UNCOVERED-alarm-stub 5, UNCOVERED-mismatch-no-effect 2, UNCOVERED-status14 1
+
 423	__ZNSs7replaceEmmRKSsmm	AGREE	60	50	22	0	19	0	19	0
 424	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	AGREE	400	399	1	0	84	0	84	0
 425	std__string__copy	AGREE	400	400	0	0	95	0	95	0
@@ -438,7 +439,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 437	__ZNSs4_Rep10_M_destroyERKSaIcE	AGREE	400	400	0	0	400	0	400	0
 438	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	AGREE	150	130	20	0	60	0	0	60
 439	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	AGREE	150	110	40	0	31	0	0	31
-440	std__string___M_replace_safe_char__	UNCOVERED-mismatch-no-effect	400	348	52	0	0	0	0	0
+440	std__string___M_replace_safe_char__	AGREE	400	348	52	0	28	0	0	28
 441	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	AGREE	400	400	0	0	165	0	165	0
 442	___cxa_pure_virtual	AGREE	60	60	0	0	60	0	60	0
 443	__ZdlPv	AGREE	60	60	0	0	22	0	22	0

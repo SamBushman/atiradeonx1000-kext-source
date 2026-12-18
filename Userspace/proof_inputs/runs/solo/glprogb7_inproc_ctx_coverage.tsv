@@ -439,3 +439,16 @@
 458	__ZNSt9exceptionD4Ev	4	4	-	-
 459	__ZNSt13bad_exceptionD4Ev	5	5	-	-
 473	___register_frame	4	4	-	-
+99	__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	16	2	97b8f918,97b8f920,97b8f934,97b8f944,97b8f94c,97b8f960,97b8f970,97b8f980,97b8f988,97b8f990,97b8f994,97b8f99c,97b8fac8,97b8facc	-
+110	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	29	3	97b96544,97b96570,97b9658c,97b96594,97b965c4,97b965c8,97b965d0,97b965f0,97b96600,97b96608,97b96624,97b9663c,97b96704,97b96718,97b96740,97b96758,97b96764,97b96774,97b9677c,97b96788,97b9678c,97b96798,97b9679c,97b967b0,97b967ec,97b9680c	-
+161	_ShLink	21	3	97ba1ab0,97ba1ab8,97ba1ad0,97ba1aec,97ba1af8,97ba1b00,97ba1b10,97ba1b4c,97ba1b5c,97ba1b64,97ba1b74,97ba1b7c,97ba1c18,97ba1c24,97ba1c2c,97ba1c44,97ba1c4c,97ba1c50	INDIRECT
+162	_ShGetInfoLog	15	3	97ba1ca0,97ba1ca8,97ba1cbc,97ba1ccc,97ba1cd4,97ba1ce8,97ba1cf0,97ba1d04,97ba1d08,97ba1d10,97ba1d34,97ba1d48	-
+163	_ShGetPPStream	6	2	97ba1d8c,97ba1d94,97ba1da4,97ba1da8	-
+164	_ShGetShaderLocalParamRemapTable	6	2	97ba1df0,97ba1df8,97ba1e00,97ba1e04	-
+165	_ShGetNumShaderLocalParams	6	2	97ba1e4c,97ba1e54,97ba1e5c,97ba1e60	-
+166	_ShAttributeBindingRequest	5	2	97ba1ea8,97ba1eb0,97ba1ecc	-
+167	_ShGetNumActiveAttributes	8	2	97ba1f0c,97ba1f14,97ba1f24,97ba1f28,97ba1f2c,97ba1f30	-
+168	_ShGetNumActiveUniforms	8	2	97ba1f74,97ba1f7c,97ba1f8c,97ba1f90,97ba1f94,97ba1f98	-
+169	_ShGetActiveUserUniformsSize	8	2	97ba1fdc,97ba1fe4,97ba1ff4,97ba1ff8,97ba1ffc,97ba2000	-
+208	PrintOutput	30	24	97bafcc8,97bafcfc,97bafd0c,97bafd1c,97bafd28,97bafd58	SWITCH
+470	__ZSt18uncaught_exceptionv	2	2	-	-

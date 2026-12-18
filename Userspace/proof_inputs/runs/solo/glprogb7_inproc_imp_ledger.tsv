@@ -43,6 +43,7 @@
 42	_PPEmulatorProgramFree	-	-	-	-	-
 43	_PPParserParseAliasDeclaration	-	-	-	-	-
 44	_PPParserMacroSetReplaceString	-	-	-	-	-
+45	InitProcess	-	-	-	-	-
 46	DetachProcess	-	-	-	-	-
 47	_InitStringTable	-	-	-	-	-
 48	_FreeStringTable	-	-	-	-	-
@@ -145,6 +146,7 @@
 165	_ResetTString	-	-	-	-	-
 166	_GetBehavior	-	-	-	-	-
 167	PrintAttribute	-	-	-	-	-
+168	PrintParam	-	-	-	-	-
 169	PrintOutput	-	-	-	-	-
 170	PrintTemp	-	-	-	-	-
 171	Binding__ClearName	-	-	-	-	-
@@ -377,6 +379,7 @@
 410	__ZNSs6assignEPKc	-	-	-	-	-
 411	__ZNSsaSEPKc	-	-	-	-	-
 412	__ZNSs7replaceEmmPKcm	-	-	-	-	-
+413	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	-	-	-	-	-
 414	__ZNSs5eraseEmm	-	-	-	-	-
 415	__ZNSs6resizeEmc	-	-	-	-	-
 416	__ZNSs7reserveEm	-	-	-	-	-
@@ -403,6 +406,7 @@
 437	__ZNSs4_Rep10_M_destroyERKSaIcE	-	-	-	-	-
 438	__ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_	-	-	-	-	-
 439	std__string___M_replace_safe___gnu_cxx____normal_iterator_char_const__std__string__	-	-	-	-	-
+440	std__string___M_replace_safe_char__	-	-	-	-	-
 441	__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	-	-	-	-	-
 442	___cxa_pure_virtual	-	-	-	-	-
 443	__ZdlPv	-	-	-	-	-
