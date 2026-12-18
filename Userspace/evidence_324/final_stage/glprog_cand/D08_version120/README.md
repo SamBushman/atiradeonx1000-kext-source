@@ -55,3 +55,17 @@ Controls (60 trials, the 8 inputs as `|` alternatives): real: yylex differs; **s
   difference in what stock writes; the builtin-macro branch of `_MacroExpand` is a D08 hunk site (`yylvalpp[3] = ...`), but
   `__LINE__`/`__FILE__` take the same `_UngetToken(0x10f)` exit. Needs a trace diff (unicorn trace-diff tool) of
   stock vs head for input `__LINE__^` at a stack-clean start.
+
+## Update 00:20: two-fill test settles the 172-byte-block difference (stack residue, #350 class; not a head defect)
+Input `__LINE__^` (same for `__FILE__`, `__VERSION__`), yylex row, STACKFILL=STACKFILL2 = 0 / 5a5a5a5a / ffffffff, one trial each:
+* stock: the nonzero words in the `_UngetToken` record (yylvalpp copy, arena+0x510d4..0x5111c) **track the fill word** (words
+  510f0, 510f8, 510fc, 51100.. = 00000000 / 5a5a5a5a / 7fc00000(NaN-canon of ffffffff) with the fill); the rest (00ee02a2 a0001b94
+  00004000 5004d010 1a6e0001 x3 00004eac) are residue of earlier frames of the same call and do not change with the fill.
+  The stock second run disagreeing with the first (ND) is the same observation.
+* head: those words are 0 under every fill (head copies a deterministic, zeroed region).
+* Source: `_yylex_CPP` (part_003.c:604) keeps the token value in locals `tokenValueWords[8]`, `tokenAtom`, `tokenTextBuf[136]` (8+4+136 =
+  148 >= 0x90 bytes) and `_UngetToken` (part_003.c:1526) memcpy's 0x90 bytes from the yylvalpp pointer: the stock struct is one 0x90-byte
+  stack local whose unwritten fields (text after the NUL) are leaked stack; the head's separate locals are laid out differently.
+So stock reads/copies leaked stack words (the same class as #350); the head does not. The words are the unused tail of the token text
+buffer, not a field the compiler reads. Document, not a defect. Consequence for the D-row tests: builtin-macro inputs differ in the
+digest by this residue only; r3 equal. (A trace diff would only re-show this; not run.)
