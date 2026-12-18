@@ -1,0 +1,4 @@
+rzpop real rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+rzpop sc rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+rzpop rot rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same sign
+rzpop DONE Thu Dec 17 20:31:03 PST 2026
