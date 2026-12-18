@@ -624,7 +624,7 @@
 622	TIntermTyped__getNominalSize	1	1	-	-
 623	TIntermTyped__getSize	3	3	-	-
 628	__ZN11TIntermNodeD1Ev	2	2	-	-
-630	getQualifierString	3	3	-	INDIRECT
+630	getQualifierString	22	22	-	SWITCH
 632	__ZN16TIntermAggregateD1Ev	9	9	-	-
 635	__ZN13TIntermBranchD1Ev	2	2	-	-
 636	__ZN13TIntermBranchD0Ev	2	2	-	-
