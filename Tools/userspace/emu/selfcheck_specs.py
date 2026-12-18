@@ -37,7 +37,7 @@ def run(spec, cmd, img, entry, target, datafile):
         except Exception: pass
         uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
-    uc.mem_write(sr.STACK_TOP - 0x10000, bytes([0x5a]) * 0x10000)
+    uc.mem_write(sr.STACK_TOP - 0x10000, bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000)
     nxt = [ARENA]; fnq = {}                                     # idx -> value list
     def alloc(n):
         a = nxt[0]; nxt[0] = (a + max(n, 0x40) + 0x3f) & ~0x3f; return a
@@ -117,7 +117,7 @@ def run(spec, cmd, img, entry, target, datafile):
         def mw(u, acc, a, sz, val, ud):
             for i in range(sz): wr_.add(a + i)
         def mr(u, acc, a, sz, val, ud):
-            if sr.STACK_TOP - 0x400 <= a < sr.STACK_TOP and not first and any((a + i) not in wr_ for i in range(sz)):
+            if sr.STACK_TOP - 0x400 <= a < sr.STACK_TOP + 0x400 and not first and any((a + i) not in wr_ for i in range(sz)):
                 first.append((u.reg_read(pc_.UC_PPC_REG_PC), a - sr.STACK_TOP, sz))
         uc.hook_add(UC_HOOK_MEM_WRITE, mw); uc.hook_add(UC_HOOK_MEM_READ, mr); st['first'] = first
     for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
@@ -125,7 +125,7 @@ def run(spec, cmd, img, entry, target, datafile):
     try: uc.emu_start(entry, 0xdead0000, count=400000)
     except Exception as e:
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
-    if st.get('first') is not None: sys.stderr.write('STACKREAD %s\n' % (('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
+    if st.get('first') is not None: sys.stderr.write('STACKREAD %s %s\n' % (spec.split('/')[-1], ('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 
 def main():

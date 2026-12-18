@@ -1,0 +1,72 @@
+#func	block	bytes(+above SP/-below)	first_unwritten_read	selfcheck(fill 5a)	class	emulator hit across fills 00/5a/a5/ff
+_AddConstantParam	97c0b648	+16/-0 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)	caller-frame (+)	none
+_AddConstantParam	97c0b664	+16/-0 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)	caller-frame (+)	none
+_AddConstantParam	97c0b654	+16/-0 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)	caller-frame (+)	none
+_AddConstantParam	97c0b5dc	+16/-0 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)	caller-frame (+)	none
+_AddConstantParam	97c0b63c	+16/-0 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)	caller-frame (+)	none
+check_exception_spec	97c1990c	+0/-4 bytes	pc=97c198e4 off=-0x20 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+check_exception_spec	97c19914	+0/-4 bytes	pc=97c198e4 off=-0x20 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_examine_objects	97c1db94	+0/-16 bytes	pc=97c1da58 off=-0x40 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_examine_objects	97c1db70	+0/-16 bytes	pc=97c1da58 off=-0x40 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_examine_objects	97c1db80	+0/-16 bytes	pc=97c1da58 off=-0x40 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_examine_objects	97c1db60	+0/-4 bytes	pc=97c1da58 off=-0x40 size=4	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_InterpreterLoadSource	97bcd988	+8/-0 bytes	pc=97bcd964 off=+0x40 size=4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bcd968)	caller-frame (+)	none
+_examine_objects	97c1db40	+0/-4 bytes	pc=97c1da58 off=-0x40 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_InterpreterLoadSource	97bcd994	+10/-0 bytes	pc=97bcd964 off=+0x40 size=4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bcd968)	caller-frame (+)	none
+_InterpreterTestCR	97bcdd34	+5/-0 bytes	pc=97bcdc50 off=+0x39 size=1	SELF-MISS(returned without reaching the block)	caller-frame (+)	none
+_InterpreterTestCR	97bcdcf4	+5/-0 bytes	pc=97bcdc50 off=+0x39 size=1	SELF-MISS(returned without reaching the block)	caller-frame (+)	none
+_InterpreterTestCR	97bcdd40	+5/-0 bytes	pc=97bcdc50 off=+0x39 size=1	SELF-MISS(returned without reaching the block)	caller-frame (+)	none
+_PPCRuntimeCompilerWriteDestinationAV	97bdb150	+0/-36 bytes	pc=97bdaf34 off=-0x50 size=4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bdaf64)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPCRuntimeCompilerWriteDestinationAV	97bdb1d0	+0/-36 bytes	pc=97bdaf34 off=-0x50 size=4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bdaf64)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPCRuntimeCompilerWriteDestinationAV	97bdb18c	+0/-36 bytes	pc=97bdaf34 off=-0x50 size=4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bdaf64)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPCRuntimeCompilerWriteDestinationNO	97bdae90	+0/-36 bytes	pc=97bdadf4 off=-0x34 size=1	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bdae30)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPParserParseArray	97b80374	+0/-1 bytes	pc=97b8034c off=-0x110 size=1	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPCRuntimeCompilerLoadSourceNO	97bdac14	+40/-0 bytes	pc=97bdab40 off=+0x44 size=4	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bd7ccc)	caller-frame (+)	none
+_PPParserParseArray	97b803a0	+0/-1 bytes	pc=97b8034c off=-0x110 size=1	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPParserParseArray	97b80394	+0/-1 bytes	pc=97b8034c off=-0x110 size=1	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPParserParseArray	97b80384	+0/-1 bytes	pc=97b8034c off=-0x110 size=1	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	none
+_PPCRuntimeCompilerLoadSourceNO	97bdac2c	+40/-0 bytes	pc=97bdab40 off=+0x44 size=4	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bd7ccc)	caller-frame (+)	none
+_PPParserGetInteger	97b80424	+0/-4 bytes	pc=97b80408 off=-0x20 size=4	SELF-MISS(returned without reaching the block)	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(00)
+_PPStreamChunkListGetStream	97b82388	+0/-4 bytes	pc=97b82330 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_PPStreamChunkListGetStream	97b8239c	+0/-4 bytes	pc=97b82330 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_PPStreamChunkListGetStream	97b823a4	+0/-4 bytes	pc=97b82330 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+_PPStreamChunkListGetStream	97b823c0	+0/-4 bytes	pc=97b82330 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	fill-dependent(5a,a5,ff)
+std__string___M_replace_safe_char__	97c16ebc	+0/-4 bytes	not-run	?	other: neg bytes listed, no unwritten read seen (not-run)	not-run
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	97c319f4	+0/-4 bytes	none	SELF-HIT	other: neg bytes listed, no unwritten read seen (none)	all4
+TIntermediate__parseConstTree	97b9a2e8	+0/-4 bytes	pc=97b9a1b0 off=-0x50 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+TIntermediate__parseConstTree	97b9a300	+0/-8 bytes	pc=97b9a1b0 off=-0x50 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+TPPStreamCompiler__generateAddressLoad	97bc8ad0	+0/-16 bytes	pc=97bc8a9c off=-0x2c size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+TPPStreamCompiler__generateAddressLoad	97bc8ad8	+0/-16 bytes	pc=97bc8a9c off=-0x2c size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+TPPStreamCompiler__generateAddressLoad	97bc8ae0	+0/-16 bytes	pc=97bc8a9c off=-0x2c size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+TPPStreamCompiler__getNewConstantSourceVar	97bc8400	+0/-8 bytes	none	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc833c)	other: neg bytes listed, no unwritten read seen (none)	none
+TPPStreamCompiler__getNewConstantSourceVar	97bc841c	+0/-8 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)	other: neg bytes listed, no unwritten read seen (none)	none
+TPPStreamCompiler__getNewConstantSourceVar	97bc842c	+0/-8 bytes	none	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)	other: neg bytes listed, no unwritten read seen (none)	none
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	+0/-8 bytes	none	SELF-HIT	other: neg bytes listed, no unwritten read seen (none)	all4
+TPPStreamCompiler__getNewConstantSourceVar	97bc845c	+0/-8 bytes	none	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)	other: neg bytes listed, no unwritten read seen (none)	none
+TSymbolTableLevel__dump	97ba2b54	+0/-4 bytes	none	SELF-HIT	other: neg bytes listed, no unwritten read seen (none)	all4
+TSymbolTableLevel__dump	97ba2b6c	+0/-4 bytes	none	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97ba2b44)	other: neg bytes listed, no unwritten read seen (none)	none
+TSymbolTableLevel__dump	97ba2b5c	+0/-4 bytes	none	SELF-HIT	other: neg bytes listed, no unwritten read seen (none)	all4
+_uw_init_context_1	97c1b7e8	+4/-4 bytes	none	SELF-HIT	mixed +/-	all4
+_uw_init_context_1	97c1b808	+4/-4 bytes	none	SELF-HIT	mixed +/-	all4
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183d4	+0/-4 bytes	none	SELF-HIT	other: neg bytes listed, no unwritten read seen (none)	all4
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	+0/-8 bytes	pc=97c16c88 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16ccc	+0/-8 bytes	pc=97c16c88 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	+0/-8 bytes	pc=97c16c88 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f58	+0/-4 bytes	not-run	?	other: neg bytes listed, no unwritten read seen (not-run)	not-run
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f60	+0/-4 bytes	not-run	?	other: neg bytes listed, no unwritten read seen (not-run)	not-run
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f74	+0/-4 bytes	not-run	?	other: neg bytes listed, no unwritten read seen (not-run)	not-run
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15238	+0/-4 bytes	pc=97c1521c off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15250	+0/-4 bytes	pc=97c1521c off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152bc	+0/-4 bytes	pc=97c152a4 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152d4	+0/-4 bytes	pc=97c152a4 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	+0/-4 bytes	pc=97c15188 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	+0/-4 bytes	pc=97c15188 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs6resizeEmc	97c144e4	+0/-12 bytes	none	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c165ac)	other: neg bytes listed, no unwritten read seen (none)	none
+__ZNSs6resizeEmc	97c14514	+0/-12 bytes	none	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c165ac)	other: neg bytes listed, no unwritten read seen (none)	none
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	+0/-4 bytes	pc=97c15708 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	+0/-4 bytes	pc=97c15484 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	+0/-4 bytes	pc=97c15648 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	+0/-4 bytes	pc=97c154e4 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	+0/-12 bytes	pc=97c14190 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	+0/-12 bytes	pc=97c14190 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	+0/-4 bytes	pc=97c156a8 off=-0x30 size=4	SELF-HIT	neg-offset, first unwritten read at neg off (callee-written local? not verified)	all4
