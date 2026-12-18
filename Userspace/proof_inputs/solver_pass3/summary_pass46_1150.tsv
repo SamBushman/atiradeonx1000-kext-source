@@ -1,0 +1,77 @@
+pass	function	target	sc(DT,N)	rot(DT,N)	real(DT,N)	target_hit	binary	verdict
+out4	AliveSymbol	97ba0544	(0, 100)	(100, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out4	AliveSymbol	97ba054c	(0, 100)	(100, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out4	GetVec4sForType	97bb9834	(0, 100)	(100, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out4	GetVec4sForType	97bb9860	(0, 100)	(100, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out4	GetVec4sForType	97bb9868	(0, 100)	(100, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out4	TIntermBranch__indirectNode	97bc36d8	None	None	None	False	5c8ee2f3	FAILED-SPEC(not hit)
+out4	TIntermBranch__indirectNode	97bc36dc	None	None	None	False	5c8ee2f3	FAILED-SPEC(not hit)
+out4	TParseContext__constErrorCheck	97b9af1c	(0, 100)	(31, 100)	(0, 100)	True	5c8ee2f3	CLOSURE-QUALIFIED
+out6	AliveSymbol	97ba0538	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	AliveSymbol	97ba0544	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	AliveSymbol	97ba054c	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	BindingTable__AddSingleUniformReference	97bb1330	(100, 100)	(100, 100)	(0, 100)	True	f90e4416	CONTROL-FAIL
+out6	BindingTable__AddSingleUniformReference	97bb1344	(100, 100)	(100, 100)	(0, 100)	True	f90e4416	CONTROL-FAIL
+out6	BindingTable__InsertSingleUniform	97bb125c	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	BindingTable__InsertSingleUniform	97bb1270	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	BindingTable__NextAttribBinding	97bb0edc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	BindingTable__NextAttribRequestBinding	97bb0a00	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	BindingTable__NextUniformBinding	97bb172c	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	GetGLStringForType	97bb96b8	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetGLStringForType	97bb96cc	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetGLStringForType	97bb96ec	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetGLStringForType	97bb9710	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetShaderStringForType	97bb9760	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetShaderStringForType	97bb9774	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetShaderStringForType	97bb97b8	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	GetVec4sForType	97bb9834	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	GetVec4sForType	97bb9860	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	GetVec4sForType	97bb9868	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	InitializeGlobalPools	97b9fed0	(76, 100)	(100, 100)	(0, 100)	True	f90e4416	CONTROL-FAIL
+out6	ParseOperand__GetAsDestVar	97bbba1c	(100, 100)	(100, 100)	(0, 100)	True	f90e4416	CONTROL-FAIL
+out6	ParseOperand__isWriteable	97bbbe60	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseOperand__isWriteable	97bbbe68	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseOperand__isWriteable	97bbbed4	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseOperand__isWriteable	97bbbedc	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseSymbolTable__ChangeChunk	97bbe0d0	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	ParseSymbolTable__ChangeChunk	97bbe0dc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	ParseSymbolTable__FindNextParamSymbolByName	97bbda14	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	ParseSymbolTable__FinishArrayAddition	97bbcb44	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseSymbolTable__FinishArrayAddition	97bbcb78	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	ParseSymbolTable__FinishArrayAddition	97bbcb94	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseSymbolTable__NextSymbol	97bbd7bc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	ParseSymbol__SetParseTreeType	97bba888	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseSymbol__SetParseTreeType	97bba894	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	ParseSymbol__SetParseTreeType	97bba8b4	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	QualifierWritten	97ba04fc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	RemoveAggregate	97ba061c	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	RemoveAllTreeNodes	97ba0714	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	RemoveBinary	97ba05ac	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	RemoveSelection	97ba0654	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	RemoveUnary	97ba05e4	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TBuiltIns__getNumStrings	97b8b0b8	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	TBuiltIns__getStringArray	97b8af1c	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	TBuiltIns__getStringSizeArray	97b8aff8	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	TBuiltIns__getStringSizeArray	97b8b008	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	TBuiltIns__getStringSizeArray	97b8b018	(0, 100)	(0, 100)	(0, 100)	True	f90e4416	NO-ROT-DISCRIMINATION
+out6	TFunction__dump	97ba2acc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TGenericLinker__reset	97bb8808	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TIntermAggregate__addToPragmaTable	97b96d74	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TIntermBranch__indirectNode	97bc36d0	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	TIntermBranch__indirectNode	97bc36d8	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	TIntermBranch__indirectNode	97bc36dc	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TIntermUnary__indirectNode	97bc33fc	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	TIntermediate__outputTree	97b97d2c	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TIntermediate__parseConstTree	97b9a2e8	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	TIntermediate__parseConstTree	97b9a300	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out6	TIntermediate__parseConstTree	97b9a308	None	None	None	False	f90e4416	FAILED-SPEC(not hit)
+out6	TIntermediate__postProcess	97b903fc	(0, 100)	(100, 100)	(0, 100)	True	f90e4416	CLOSURE-QUALIFIED
+out7	GetVec4sForType	97bb9818	(0, 100)	(0, 100)	(0, 100)	True	d7aefd8b	NO-ROT-DISCRIMINATION
+out7	GetVec4sForType	97bb9820	(0, 100)	(0, 100)	(0, 100)	True	d7aefd8b	NO-ROT-DISCRIMINATION
+out7	GetVec4sForType	97bb9870	(0, 100)	(0, 100)	(0, 100)	True	d7aefd8b	NO-ROT-DISCRIMINATION
+out7	ParseSymbolTable__FinishArrayAddition	97bbcafc	(0, 100)	(100, 100)	(0, 100)	True	d7aefd8b	CLOSURE-QUALIFIED
+out7	ParseSymbolTable__FinishArrayAddition	97bbcb08	(0, 100)	(100, 100)	(0, 100)	True	d7aefd8b	CLOSURE-QUALIFIED
+out7	ParseSymbolTable__FinishArrayAddition	97bbcb50	(0, 100)	(100, 100)	(0, 100)	True	d7aefd8b	CLOSURE-QUALIFIED
+out7	ParseSymbolTable__FinishArrayAddition	97bbcb54	(0, 100)	(0, 100)	(0, 100)	True	d7aefd8b	NO-ROT-DISCRIMINATION
+out7	ParseSymbolTable__FinishArrayAddition	97bbcb70	(0, 100)	(100, 100)	(0, 100)	True	d7aefd8b	CLOSURE-QUALIFIED
+out7	ParseSymbol__SetParseTreeType	97bba8b4	(0, 100)	(100, 100)	(0, 100)	True	d7aefd8b	CLOSURE-QUALIFIED

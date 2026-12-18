@@ -1,7 +1,7 @@
 import os,re,sys,glob,collections
 D=sys.argv[1]
 res=[]
-for sub,cv in (('out4','cov4'),('out6','cov6')):
+for sub,cv in (('out4','cov4'),('out6','cov6'),('out7','cov7')):
     for idf in sorted(glob.glob(f'{D}/{sub}/*.id')):
         base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s')
         def cnt(m):

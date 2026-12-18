@@ -1,3 +1,6 @@
 150	AliveSymbol	-	-	-	-	-
-128	TParseContext__constErrorCheck	-	-	-	-	-
+163	GetVec4sForType	-	-	-	-	-
 266	ParseOperand__isWriteable	-	-	-	-	-
+256	ParseSymbol__SetParseTreeType	-	-	-	-	-
+155	RemoveAllTreeNodes	-	-	-	-	-
+128	TParseContext__constErrorCheck	-	-	-	-	-

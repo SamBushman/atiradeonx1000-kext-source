@@ -15,6 +15,7 @@ export FNFUZZ_GRAPHSPEC=$SPECDIR/$SP FNFUZZ_ARENA_KB=512
 [ "$DF" != "-" ] && export FNFUZZ_DATA=$SPECDIR/$DF
 [ $T = imp ] && export FNFUZZ_NANMODE=1 FNFUZZ_INTERPOSE=1 FNFUZZ_IMPORT_NARGS=$PWD/nargs_glprog.tsv
 [ "$M" = sc ] && [ -n "$FNFUZZ_STUBFN" ] && FNFUZZ_STUBFN=$(echo "$FNFUZZ_STUBFN" | sed 's/\([0-9a-fA-F][0-9a-fA-F]*\)=[0-9a-fA-F][0-9a-fA-F]*:/\1=\1:/g') && export FNFUZZ_STUBFN   # sc control: the copy lives at stock offsets, so RADDR := SADDR (fork H fix: head RADDR left the copy un-stubbed and the control differed 100/100)
+[ "$M" = sc ] && [ "$DF" != "-" ] && awk -F"\t" 'BEGIN{OFS="\t"}{print $1,$2,$2}' $SPECDIR/$DF > $O/$N.sc.data && export FNFUZZ_DATA=$PWD/$O/$N.sc.data   # sc control: data cell of the copy = stock cell (copy lives at stock offsets); head rb address left the copy uninitialised and the control differed (InitializeGlobalPools)
 grep '^#' $L > $O/$N.$M.tsv
 case $M in
  rot) (grep '^#anchor' $L; awk -F'\t' -v n=$N -v K=${ROTK:-1} 'BEGIN{OFS="\t"} /^#/{next} {k++; r[k]=$0; nme[k]=$2; ad[k]=$4} END{for(i=1;i<=k;i++) if(nme[i]==n){j=((i+K-1)%k)+1; m=split(r[i],a,"\t"); a[4]=ad[j]; s=a[1]; for(c=2;c<=m;c++) s=s"\t"a[c]; print s}}' $L) >> $O/$N.$M.tsv; img=$GB;;
