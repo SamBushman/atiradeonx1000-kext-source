@@ -1,0 +1,28 @@
+#corpus	function	reason	needs
+GLDriver	gld_rendererStatusFlags	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLDriver	_gldGetPipelineProgramInfo	SMT EQUIVALENT, no real run recorded	real stock-vs-head differential with controls
+GLDriver	gld_emitProgramConstantsOnly	SMT EQUIVALENT, no real run recorded	real stock-vs-head differential with controls
+GLDriver	IRInst__chainEndNext	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLDriver	gld_emitProgramStateOnly	SMT EQUIVALENT, no real run recorded	real stock-vs-head differential with controls
+GLEngine	_glepGetPlugins	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLEngine	_glTexParameteri_Exec	SMT DIFFERENT counterexample: different call sequence: ['_glTexParameterI_Exec']('ret',) vs ['_glTexParameterI_Exec']('r	run counterexample on real code (G5)
+GLEngine	_glMapGrid2_ListExec	BATTERY-FAIL: const:0/1 SURVIVORS const@29:UNKNOWN	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLEngine	_gliTerminateLibrary	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLEngine	_glEnd_CompExec	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+GLEngine	_glEvalCoord2f_ListExec_body	SMT EQUIVALENT, no real run recorded	real stock-vs-head differential with controls
+GLEngine	_glEvalCoord1d_ListExec_body	SMT EQUIVALENT, no real run recorded	real stock-vs-head differential with controls
+GLEngine	_glConvolutionParameterf_Exec	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	___cxa_end_catch	SMT DIFFERENT counterexample: call 1 (__Unwind_DeleteException) inputs can differ: [r30 = 0,  probe = 536870900,  ev0_r3	run counterexample on real code (G5)
+libGLProgrammability	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	SMT DIFFERENT counterexample: different call sequence: ['__ZNKSs9_M_ibeginEv', 'std__string___M_check', '__ZNSs7replaceE	run counterexample on real code (G5)
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	SMT DIFFERENT counterexample: call 0 (__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm) inputs can differ: [r3 =	run counterexample on real code (G5)
+libGLProgrammability	__Z28read_encoded_value_with_basehjPKhPj	SMT DIFFERENT counterexample: different call sequence: ['_abort']('ret',) vs ['_abort', '__Z12read_sleb128PKhPi']('ret',	run counterexample on real code (G5)
+libGLProgrammability	__ZNSs13_S_copy_charsEPcN9__gnu_cxx17__normal_iteratorIPKcSsEES4_	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	BATTERY-FAIL: const:0/1 swap:1/1 SURVIVORS const@35:EQUIVALENT	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	_read_encoded_value_with_base_97c1a468	SMT DIFFERENT counterexample: different call sequence: ['_abort']('ret',) vs ['_abort', '_read_sleb128_97c1a41c']('ret',	run counterexample on real code (G5)
+libGLProgrammability	__Z21base_of_encoded_valuehP15_Unwind_Context	BATTERY-FAIL: branch:3/3 const:2/3 SURVIVORS const@16:EQUIVALENT	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	_PPStreamFree	BATTERY-FAIL: no applicable mutants	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	_base_of_encoded_value	BATTERY-FAIL: branch:3/3 const:2/3 SURVIVORS const@16:EQUIVALENT	tiny: real differential with controls or symbol-normalised instruction-stream review; survivor: stronger mutant
+libGLProgrammability	__ZNSs6appendERKSs	SMT DIFFERENT counterexample: different call sequence: ['__ZNSs7reserveEm', '__ZNKSs7_M_iendEv', '__ZNKSs7_M_iendEv', '_	run counterexample on real code (G5)
+GLEngine	_glTexParameteri_Exec	head zeroes own-frame words 0x48-0x54 next to escaped arg array (0x44); stock leaves them unset	G5 differential with solver counterexample; static: initialised local array [arg,0,0,0,0] passed as params ptr, benign iff _glTexParameterI_Exec reads only params[0] for pnames reachable from the scalar entry
+libGLProgrammability	_PPEmulatorProgramInitialiseHandleBanks	s7 digest-only diffs (see s7_digest_classification.tsv)	replay seeds ctx 109/600/963/1030/1038 imp 1201/1237 with arena word dump
+libGLProgrammability	_PPParserMacroSetSearchString	s7 imp trial 664 digest diff	replay with arena word dump
