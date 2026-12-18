@@ -139,6 +139,9 @@ class Solver:
             return
         # stack accesses: r1 is the constant STACK_TOP, so `r1+c` simplifies to a value; anything else must lie in the arena
         st.cons.append(z3.And(z3.ULE(BV(ARENA_LO), ea), z3.ULT(ea, BV(ARENA_LO + ARENA_SZ - 16))))
+        if os.environ.get('SR_ALIGN', '1') == '1' and z3.is_app(e) and e.decl().kind() == z3.z3consts.Z3_OP_BADD:      # a base+displacement access: the BASE pointer must itself lie in the arena (the spec builds nodes AT bases, a base below the arena cannot be expressed)
+            cs_ = [a for a in e.children() if z3.is_bv_value(a)]
+            if cs_ and 0 < cs_[0].as_long() < 0x10000: st.cons.append(z3.ULE(BV(ARENA_LO), e - cs_[0]))
     def load(self, st, ea, n):
         e = z3.simplify(ea)
         if z3.is_bv_value(e):
@@ -632,7 +635,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     emitted_ = set()
     for i, b in enumerate(bl):
         if b & 3: ln.append('# UNALIGNED-BASE 0x%x: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state' % b)
-        end = bl[i+1] if i + 1 < len(bl) else b + 0x40
+        end = bl[i+1] if i + 1 < len(bl) else b + 0x400      # the LAST node may be accessed far beyond 0x40 bytes (it used to be cut at 0x40 and its pointer fields silently dropped)
         size = max(8, min(end - b, 0x400)); fl = []
         for w in sorted(words):
             if b <= w < b + size:

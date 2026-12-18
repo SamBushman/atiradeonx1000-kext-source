@@ -84,6 +84,7 @@ def run(spec, cmd, img, entry, target, datafile):
     imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1
+        if os.environ.get('SC_TRACE'): sys.stderr.write('%x\n' % addr)
         if addr == target: st['hit'] = True; u.emu_stop(); return
         if addr == 0xdead0000: u.emu_stop(); return
         if st['n'] > 300000: st['why'] = 'instruction budget'; u.emu_stop(); return
