@@ -1,0 +1,13 @@
+_InterpreterRasterOpMachine_DepthTest ret=i real AT=150 DT=0 st14=0 fault=0
+_InterpreterRasterOpMachine_DepthTest ret=i sc AT=150 DT=0 st14=0 fault=0
+_InterpreterRasterOpMachine_DepthTest ret=i rot AT=0 DT=150 st14=0 fault=0
+_PPCTextureSamplerWrapCoordinates2DRTCAV ret=i real AT=150 DT=0 st14=0 fault=0
+_PPCTextureSamplerWrapCoordinates2DRTCAV ret=i sc AT=150 DT=0 st14=0 fault=0
+_PPCTextureSamplerWrapCoordinates2DRTCAV ret=i rot AT=72 DT=78 st14=0 fault=0
+_InterpreterTextureSamplerCalculateLambda2D ret=d real AT=300 DT=0 st14=0 fault=0
+_InterpreterTextureSamplerCalculateLambda2D ret=d sc AT=300 DT=0 st14=0 fault=0
+_InterpreterTextureSamplerCalculateLambda2D ret=d rot AT=179 DT=121 st14=0 fault=0
+_InterpreterTextureSamplerSampleTexel2D ret=v real AT=150 DT=0 st14=0 fault=0
+_InterpreterTextureSamplerSampleTexel2D ret=v sc AT=150 DT=0 st14=0 fault=0
+_InterpreterTextureSamplerSampleTexel2D ret=v rot AT=101 DT=49 st14=0 fault=0
+DONE

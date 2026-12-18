@@ -1,0 +1,4 @@
+ROTDIFF	glprog_g3_rz	_InterpreterRasterOpMachine_DepthTest
+ROTDIFF	glprog_g3_rz	_PPCTextureSamplerWrapCoordinates2DRTCAV
+ROTDIFF	glprog_g3_rz	_InterpreterTextureSamplerCalculateLambda2D
+ROTDIFF	glprog_g3_rz	_InterpreterTextureSamplerSampleTexel2D

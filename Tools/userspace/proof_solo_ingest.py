@@ -53,12 +53,47 @@ def from_verdicts(a):
     print('%s: %d rows, DIFF %d' % (a.run_id, len(rows), nd))
 
 
+def from_g3(a):
+    """F's G3 graph-spec verdicts (g3_verdicts.tsv: kind id name verdict trials informative control_differ mismatch_differ real_differ note).
+    AGREE-GRAPHSPEC is accepted ONLY for the rz row ids listed in the g3 README table (a.g3_readme), never generally; every other verdict is dropped."""
+    allowed = set()
+    for l in open(a.g3_readme):
+        m = re.match(r'\|\s*(\d+)\s+(\S+)\s*\|', l)
+        if m: allowed.add((m.group(1), m.group(2)))
+    if not allowed: sys.exit('proof_solo_ingest: no rows found in %s' % a.g3_readme)
+    os.makedirs(a.outdir, exist_ok=True)
+    first = lambda x: int(re.match(r'\s*(\d+)', x).group(1))
+    rows = []
+    for l in open(a.verdicts):
+        r = l.rstrip('\n').split('\t')
+        if len(r) < 9 or r[0] in ('kind', '') or r[0].startswith('#'): continue
+        if r[3] != 'AGREE-GRAPHSPEC': continue
+        if r[0] != 'rz' or (r[1], r[2]) not in allowed: sys.exit('proof_solo_ingest: AGREE-GRAPHSPEC row %s %s is not in the g3 README list' % (r[1], r[2]))
+        if first(r[5]) < 50 or first(r[6]) != 0 or first(r[7]) < 1 or first(r[8]) != 0: sys.exit('proof_solo_ingest: g3 row %s %s violates informative>=50 / control 0 / mismatch>=1 / real 0: %s' % (r[1], r[2], r[4:9]))
+        rows.append(r)
+    if {(r[1], r[2]) for r in rows} != allowed: sys.exit('proof_solo_ingest: g3 verdicts do not cover exactly the README rows')
+    led = os.path.join(a.outdir, a.run_id + '_ledger.tsv')
+    with open(led, 'w') as o:
+        for r in rows: o.write('\t'.join([r[1], r[2], '-', '-', '-', '-', '-']) + '\n')
+    dpath = os.path.join(a.outdir, a.run_id + '_diffs.tsv')
+    with open(dpath, 'w') as o:
+        for r in rows: o.write('ROTDIFF\t%s\t%s\n' % (a.run_id, r[2]))
+    trials = min(first(r[5]) for r in rows)
+    rel = lambda p: os.path.relpath(p, os.path.join(os.path.dirname(a.manifest), 'runs'))
+    with open(a.manifest, 'a') as m:
+        m.write('\t'.join([a.run_id, a.corpus, rel(led), '0', '0', 'solo', str(len(rows)), '0', a.run_id, rel(dpath), 'yes', '0:%d' % len(rows), a.coverage, a.ref,
+                           'F graph-spec verdicts AGREE-GRAPHSPEC (spec glp_g3): clean control + differing rot; closure holds only under the spec', rel(dpath), a.run_id, str(trials)]) + '\n')
+    print('%s: %d AGREE-GRAPHSPEC rows, trials %d' % (a.run_id, len(rows), trials))
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ('run-id', 'corpus', 'outdir', 'manifest', 'ref'): ap.add_argument('--' + k, required=True)
     for k in ('ledger', 'head', 'copy', 'rot', 'verdicts'): ap.add_argument('--' + k)
     ap.add_argument('--trials', default='150'); ap.add_argument('--coverage', default='none')
+    ap.add_argument('--g3-readme')
     a = ap.parse_args()
+    if a.g3_readme: return from_g3(a)
     if a.verdicts: return from_verdicts(a)
     os.makedirs(a.outdir, exist_ok=True)
     led = os.path.join(a.outdir, os.path.basename(a.ledger)); shutil.copy(a.ledger, led)

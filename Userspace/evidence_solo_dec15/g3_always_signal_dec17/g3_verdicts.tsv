@@ -1,0 +1,9 @@
+kind	id	name	verdict	trials	informative	control_differ	mismatch_differ	real_differ	note
+rz	273	_InterpreterRasterOpMachine_DepthTest	AGREE-GRAPHSPEC	150	150	0	150	0	graph spec G3_DT_*; ledger ret v overridden to i (r3 compared); all 8 compare modes; rot partner row 272
+rz	313	_PPCTextureSamplerWrapCoordinates2DRTCAV	AGREE-GRAPHSPEC	150	150	0	78	0	graph spec G3_WC_*; arg1 = writable 0x40-byte buffer the in-image helper copies the table into; rot partner row 312
+rz	255	_InterpreterTextureSamplerCalculateLambda2D	AGREE-GRAPHSPEC	150	300 (2 modes)	0	121 of 300	0	graph spec G3_IT_M/S/D/RB/C; ret d (f1 compared in mode 1); rot partner row 254
+rz	251	_InterpreterTextureSamplerSampleTexel2D	AGREE-GRAPHSPEC	150	150	0	49	0	graph spec G3_IT_M2/S2/TEXEL/OUT; texture object with 5 level records; descriptor enums 0x2700-0x2704 and wrap words 0x812d/0x2900/0x2901; rot partner row 250
+ctx	309	TPPStreamCompiler__constructReplicate	NOT-ESTABLISHED	-	-	-	-	-	first fault IndirectAddressHandler: *(ParseOperand*) of a garbage operand; needs ParseOperand graph + compiler object + pool allocator (see README)
+imp	273	TPPStreamCompiler__constructReplicate	NOT-ESTABLISHED	-	-	-	-	-	same as ctx 309
+imp	115	ParseSelection__errorReportTail	HARNESS-ARTEFACT	-	-	-	-	-	interior fragment of ParseSelection, not a function; see README
+imp	116	ParseLoop__errorReportTail	HARNESS-ARTEFACT	-	-	-	-	-	interior fragment of ParseLoop, not a function; see README

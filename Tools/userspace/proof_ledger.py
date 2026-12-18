@@ -74,6 +74,7 @@ def _load_short(R):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 2 and not l.startswith('#'): SHORT.add((q[0], int(q[1], 16)))
 SIMTIER = {}
+SPECCL = {}
 EXCT = {}
 def _load_two(R, fn, dst):
     p = os.path.join(R, 'Userspace', 'proof_inputs', fn)
@@ -105,7 +106,7 @@ def main():
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R)
-    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT)
+    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -371,6 +372,7 @@ def main():
             f['notes'].append(NOCTL[(f['corpus'], f['name'])]); st = 'NOT-ESTABLISHED'
         if (f['corpus'], f['name']) in SIMTIER: f['notes'].append(SIMTIER[(f['corpus'], f['name'])]); f['sim'] = True
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
+        if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in EXCL:
             q = EXCL[(f['corpus'], f['name'])]
@@ -400,6 +402,10 @@ def main():
     nshort = sum(1 for f in fn.values() if f['state'] == 'COVERED-SHORT-EXTENT')
     nexct = sum(1 for f in fn.values() if f['state'] == 'COVERED-CONTROL-TRIAL-EXCLUDED'); nsim = sum(1 for f in fn.values() if f.get('sim'))
     ndt = sum(1 for f in fn.values() if f['state'] == 'DEVIATION-TESTED')
+    nspec = {}
+    for f in fn.values():
+        if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
+    L.append('**Of which closed under a graph spec (included in the strict count; closure holds only under that spec): %d (%s).**\n' % (sum(nspec.values()), ', '.join('%s %d' % kv for kv in sorted(nspec.items())) or 'none'))
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
