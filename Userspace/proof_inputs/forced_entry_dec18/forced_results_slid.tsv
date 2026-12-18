@@ -1,0 +1,23 @@
+_base_of_encoded_value	97c1a388	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	1	6	0	2.4s
+BindingTable__AddSingleUniformReference	97bb1334	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 3/3; hard-memory-constraints]	1	4	2	3.1s
+_InitAtomTable	97b85ed4	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	8	3	3.1s
+_InitAtomTable	97b85ee8	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	8	3	2.8s
+_InitAtomTable	97b85ef8	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	8	3	3.1s
+_InterpreterRasterOpMachine_LogicOp	97bd73fc	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/2; hard-memory-constraints]	1	4	0	2.8s
+_InterpreterRasterOpMachine_LogicOp	97bd7410	INCONCLUSIVE	run ended early: fault: Unhandled CPU exception (UC_ERR_EXCEPTION) / fault: Unhandled CPU exception (UC_ERR_EXCEPTION) (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/2; hard-memory-constraints]	1	5	0	3.3s
+_InterpreterRasterOpMachine_LogicOp	97bd77d4	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/2; hard-memory-constraints]	1	5	0	2.8s
+_PPCRuntimeCompilerWritePrologNO	97bdb8c0	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	14	1	3.1s
+_PPCRuntimeCompilerWritePrologNO	97bdb8cc	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	15	1	3.2s
+_PPCRuntimeCompilerWritePrologNO	97bdb98c	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 2/3; hard-memory-constraints]	4	17	1	4.6s
+_PPParserParseArray	97b803b4	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	1	6	1	2.4s
+TIntermediate__addAssign	97b8d7e0	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 1/3; memory-constraints-dropped]	0	2	6	31.4s
+TIntermediate__addAssign	97b8d7f4	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 1/3; memory-constraints-dropped]	0	2	6	31.4s
+TIntermediate__makeAggregate	97b8f854	NOT-RUN	time budget	0	0	0	90.2s
+TIntermediate__makeAggregate	97b8f85c	NOT-RUN	time budget	0	0	0	90.2s
+TIntermediate__makeAggregate	97b8f868	NOT-RUN	time budget	0	0	0	90.2s
+TIntermediate__parseConstTree	97b9a2f4	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 1/3; hard-memory-constraints]	1	2	1	9.1s
+yylex	97bac2a8	INCONCLUSIVE	run ended early: instruction budget / instruction budget (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/3; soft-memory-constraints]	0	4	0	4.3s
+yylex	97bad36c	INCONCLUSIVE	run ended early: instruction budget / instruction budget (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/3; soft-memory-constraints]	0	6	0	5.9s
+yylex	97bad378	INCONCLUSIVE	run ended early: instruction budget / instruction budget (ledger: void, r3 not compared) [copy=0diff mutant=SAME(weak) 0/3; soft-memory-constraints]	0	6	0	5.6s
+__Z21base_of_encoded_valuehP15_Unwind_Context	97c194a0	SAME	identical r3/regs/calls/arena-writes [copy=0diff mutant=differs 2/3; hard-memory-constraints]	1	6	0	2.3s
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183c8	SAME	identical r3/regs/calls/arena-writes (ledger: void, r3 not compared) [copy=0diff mutant=differs 2/3; hard-memory-constraints]	1	1	1	2.6s

@@ -60,13 +60,31 @@ def nl_pointer_cells(path):
             idx = r1 + k
             if idx >= nind: break
             si = struct.unpack('>I', d[indoff + 4 * idx: indoff + 4 * idx + 4])[0]
+            if si & 0x80000000: out.append((addr + 4 * k, None)); continue          # INDIRECT_SYMBOL_LOCAL: dyld just slides the cell
             if si >= nsyms: continue
             strx = struct.unpack('>I', d[symoff + 12 * si: symoff + 12 * si + 4])[0]
             out.append((addr + 4 * k, d[stroff + strx: d.index(b'\0', stroff + strx)].decode('latin1')))
     return out
 
+def extern_relocs(path):
+    """external relocations (dyld binds them at load: weak-definition/vtable cells etc.): [(cell_addr, symbol_name)]"""
+    img = sr.Image(path); d = img.d; nc = struct.unpack('>I', d[16:20])[0]; p = 28; symoff = stroff = 0; seg0 = None; ext = None
+    for _ in range(nc):
+        cmd, cs = struct.unpack('>II', d[p:p+8])
+        if cmd == 1 and seg0 is None: seg0 = struct.unpack('>I', d[p+24:p+28])[0]
+        elif cmd == 2: symoff = struct.unpack('>I', d[p+8:p+12])[0]; stroff = struct.unpack('>I', d[p+16:p+20])[0]
+        elif cmd == 0xb: f = struct.unpack('>18I', d[p+8:p+80]); ext = (f[14], f[15])
+        p += cs
+    out = []
+    for i in range(ext[1] if ext else 0):
+        w0, w1 = struct.unpack('>II', d[ext[0]+8*i:ext[0]+8*i+8])
+        if w0 & 0x80000000: continue
+        if (w1 & 0xf) == 0 and ((w1 >> 5) & 3) == 2 and (w1 >> 4) & 1:
+            si = w1 >> 8; strx = struct.unpack('>I', d[symoff+12*si:symoff+12*si+4])[0]; out.append((w0 + (seg0 or 0), d[stroff+strx:d.index(b'\0', stroff+strx)].decode('latin1')))
+    return out
+
 class Side:
-    def __init__(self, path, mutate=None, slide=0):
+    def __init__(self, path, mutate=None, slide=0, mutate_const=None):
         self.img = sr.Image(path); self.mutated = None; self.slide = slide; self.unslid_relocs = 0
         if slide:
             rl, self.unslid_relocs, hl = local_relocs(path)
@@ -98,19 +116,38 @@ class Side:
             for a_, n_ in im.syms.items(): byname.setdefault(n_, []).append(a_ + slide)
             for cell, nme in nl_pointer_cells(path):
                 c2 = cell + slide
+                if nme is None:
+                    w_ = rd32(c2)
+                    if w_: wr32(c2, (w_ + slide) & 0xffffffff); self.bound += 1
+                    continue
                 if len(byname.get(nme, [])) == 1: wr32(c2, byname[nme][0]); self.bound += 1      # dyld would bind this cell to the image's own definition (weak-def vtables etc.)
                 else: self.unbound.append(nme)
+            self.ext_bound = 0
+            for cell, nme in extern_relocs(path):
+                if len(byname.get(nme, [])) == 1: wr32(cell + slide, (rd32(cell + slide) + byname[nme][0]) & 0xffffffff); self.ext_bound += 1
+                else: self.unbound.append(nme)
             im.syms = {a + slide: n for a, n in im.syms.items()}; im.addrs = sorted(im.syms)
-        if mutate: self.mutate_first_cond_branch(mutate[0], mutate[1])
+        if mutate: self.mutate_first_cond_branch(mutate[0], mutate[1], last=(len(mutate) > 2 and mutate[2]))
+        if mutate_const: self.mutate_const_li(mutate_const)
         self.stubs = {a + slide: n for a, n in import_stubs(self.img).items()}; self.sorted = sorted(self.img.syms.items()); self.names = {n: a for a, n in self.sorted}
-    def mutate_first_cond_branch(self, fn, pcs=None):
+    def mutate_const_li(self, pcs):
+        """control: change the immediate of the first EXECUTED `li rD,imm` (addi rD,0,imm) by xor 1 in this private copy"""
+        im = self.img
+        for a in pcs:
+            for vm, vs, fo, fs, _n in im.segs:
+                if vm <= a < vm + fs - 3:
+                    o = fo + a - vm; w = int.from_bytes(im.d[o:o+4], 'big')
+                    if (w >> 26) == 14 and ((w >> 16) & 31) != 0 and ((w >> 11) & 31) == 0 and (w & 0xffff) not in (0,):      # addi rD,0,imm (li) with a nonzero imm
+                        w ^= 1; im.d = im.d[:o] + w.to_bytes(4, 'big') + im.d[o+4:]; self.mutated = '%x:li' % a; return
+                    break
+    def mutate_first_cond_branch(self, fn, pcs=None, last=False):
         """control: invert the first conditional branch of function fn in this (private, in-memory) copy of the image: beq<->bne style BO flip, so the mutant must behave differently"""
         a = self.names.get(fn) if hasattr(self, 'names') else None
         if a is None: self.names = {n: x for x, n in sorted(self.img.syms.items())}; a = self.names.get(fn)
         if a is None: return
         e = self.img.func_of(a)[1]
         insns = self.img.insns(a, e)
-        order = [insns[x] for x in pcs if x in insns] if pcs else list(insns.values())     # prefer the first conditional branch the run actually EXECUTED
+        order = [insns[x] for x in (list(dict.fromkeys(reversed(pcs))) if last else pcs) if x in insns] if pcs else list(insns.values())     # prefer the first conditional branch the run actually EXECUTED
         for i in order:
             if i.mnemonic.startswith('b') and i.mnemonic not in ('b', 'bl', 'blr', 'bctr', 'bctrl', 'bla', 'ba', 'blrl') and not i.mnemonic.endswith('lr') and re.search(r'0x[0-9a-f]+$', i.op_str):
                 for vm, vs, fo, fs, _n in self.img.segs:
@@ -306,8 +343,12 @@ def main():
                     df = compare(a, b, void) if not inc else []
                     if os.environ.get('FE_CONTROLS', '1') == '1':
                         a2 = run_side(Side(stockp), entry, conc['regs'], conc['mem'], rets); cc = compare(a, a2)            # control 1: stock vs a fresh copy of stock: must be identical
-                        hm = Side(headp, mutate=(hname, b['pcs'])); bm = run_side(hm, hentry, conc['regs'], hmem, rets) if hm.mutated else None; cm = compare(b, bm) if bm else None   # control 2: head with its first conditional branch inverted: must differ
-                        ctl = 'copy=%s mutant=%s' % ('0diff' if not cc else 'FAIL(%s)' % cc[0][:40], 'n/a' if cm is None else ('differs' if cm else 'SAME(weak)'))
+                        cms = []                                                                                                # control 2 (strengthened): head mutants must differ: (a) first executed cond branch inverted, (b) the LAST executed one (nearest the target block), (c) an executed li constant changed
+                        for mk in (dict(mutate=(hname, b['pcs'], False)), dict(mutate=(hname, b['pcs'], True)), dict(mutate_const=b['pcs'])):
+                            hm = Side(headp, slide=SLIDE, **mk)
+                            if hm.mutated: bm = run_side(hm, hentry, hregs, hmem, rets); cms.append(bool(compare(b, bm)) or bm['why'] != b['why'])
+                        cm = None if not cms else [c for c in cms]
+                        ctl = 'copy=%s mutant=%s' % ('0diff' if not cc else 'FAIL(%s)' % cc[0][:40], 'n/a' if cm is None else ('differs %d/%d' % (sum(cm), len(cm)) if any(cm) else 'SAME(weak) 0/%d' % len(cm)))
                     else: ctl = 'controls-off'
                     json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, rets=rets, stock=a, head=b, violated=viol, soft=tot), open(os.path.join(outd, 'forced_%s_%x.json' % (fn, blk)), 'w'), default=str)
                     out = (fn, '%x' % blk, ('INCONCLUSIVE' if inc else 'SAME') if not df else ('DIFF-WEAK' if all(x.startswith('WEAK') for x in df) else ('DIFF-HEAD-INDIRECT' if any("head ('addr:" in x for x in df) else 'DIFF')), (('; '.join(df)[:300] or ('run ended early: ' + ' / '.join(inc)[:120] if inc else 'identical r3/regs/calls/arena-writes')) + ('' if not void else ' (ledger: void, r3 not compared)')) + ' [' + ctl + '; ' + level + ']', viol, tot, len(a['calls']))
