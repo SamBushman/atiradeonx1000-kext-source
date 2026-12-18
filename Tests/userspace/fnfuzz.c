@@ -270,7 +270,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
           if (!strcmp(nm, "malloc")) return (unsigned)(uintptr_t)malloc(a[0]);
           if (!strcmp(nm, "calloc")) return (unsigned)(uintptr_t)calloc(a[0], a[1]);
           return (unsigned)(uintptr_t)realloc((void *)(uintptr_t)a[0], a[1]); }
-      if (!gs_malloc && fault_for(idx, cnt_stub[idx], &fv, &fnull)) { fault_hits++; for (int q = 0; q < noutbuf; q++) (void)q; return fv; } }
+      if (fault_for(idx, cnt_stub[idx], &fv, &fnull)) { if (getenv("FNFUZZ_FAULTLOG")) fprintf(stderr, "FAULTHIT %s call %u -> %x img %d\n", nm, cnt_stub[idx], fv, cur_img);   /* also in graph-spec mode (fork G, Dec 18: it was skipped there, so FNFUZZ_FAULT never applied under FNFUZZ_GRAPHSPEC): the faulted call returns the value/NULL before the arena-heap stub */ fault_hits++; for (int q = 0; q < noutbuf; q++) (void)q; return fv; } }
     ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL + (unsigned)idx * 2654435761u + ncalls_c;
     unsigned k = (unsigned)(ret_state >> 40) % 20, r;
     if (k < 5) r = 0; else if (k < 7) r = 1; else if (k < 9) r = 2 + (unsigned)(ret_state >> 20) % 15; else if (k < 10) r = (unsigned)-1; else r = (unsigned)(uintptr_t)(retblk + (((unsigned)(ret_state >> 16) % 0x1000) & ~3u));
