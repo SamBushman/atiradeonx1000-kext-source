@@ -542,3 +542,21 @@ libGLProgrammability	TCompiler__getNewCompilationAllocator	__ZN9TCompiler26getNe
 libGLProgrammability	TPPStreamCompiler__setOpimizationLevel	__ZN17TPPStreamCompiler19setOpimizationLevelE20EShOptimizationLevel	0xcd580	G nohead_classified.tsv EXACT (mock_harness, d014ef9e); stock mangled C++ name paired by demangled identity
 libGLProgrammability	TPPStreamCompiler__setDebugOptions	__ZN17TPPStreamCompiler15setDebugOptionsE13TDebugOptions	0xcd590	G nohead_classified.tsv EXACT (mock_harness, d014ef9e); stock mangled C++ name paired by demangled identity
 libGLProgrammability	TPPStreamCompiler__getPPStream	__ZN17TPPStreamCompiler11getPPStreamEv	0xcd5a0	G nohead_classified.tsv EXACT (mock_harness, d014ef9e); stock mangled C++ name paired by demangled identity
+GLDriver	LoopHeader__getKindName	anon_head_piece	0xf9760	G gld59 pair_check tier A-MATCH (commit 62b8025e)
+GLDriver	laneBytes__mapTwoThreeToOne	anon_head_piece	0x106510	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	laneMask__fromSelectBytes	anon_head_piece	0x107200	G gld59 pair_check tier A-MATCH (commit 62b8025e)
+GLDriver	laneMask__fromUsedLanes	anon_head_piece	0x107360	G gld59 pair_check tier A-MATCH (commit 62b8025e)
+GLDriver	LaneStack__topFitsLaneCount	anon_head_piece	0x14f480	G gld59 pair_check tier A-MATCH (commit 62b8025e)
+GLDriver	LoopFooter__getKindName	anon_head_piece	0x1be480	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopHeader__dtor	anon_head_piece	0x1be610	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopFooter__dtor	anon_head_piece	0x1be660	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopRegister__dtor	anon_head_piece	0x1c4240	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopRegister__deleting_dtor	anon_head_piece	0x1c4260	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedSet__dtor	anon_head_piece	0x1c4280	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedSet__deleting_dtor	anon_head_piece	0x1c42a0	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedConstSet__dtor	anon_head_piece	0x1c44e0	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedConstSet__deleting_dtor	anon_head_piece	0x1c4510	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedInputSet__dtor	anon_head_piece	0x1c4540	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedInputSet__deleting_dtor	anon_head_piece	0x1c4570	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedOutputSet__dtor	anon_head_piece	0x1c45a0	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
+GLDriver	LoopIndexedOutputSet__deleting_dtor	anon_head_piece	0x1c45d0	G gld59 pair_check tier B-STRUCT (commit 62b8025e)
