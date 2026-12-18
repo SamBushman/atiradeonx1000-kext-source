@@ -140,6 +140,21 @@ def main():
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
     MISPAIR = {}
+    # ---- head identity (Dec 18, issue #353): optional inputs; absent files change nothing.
+    #  head_identity.tsv : corpus  current_head_md5  legacy_run_head_md5   (legacy = head the on_head=yes runs were done on)
+    #  run_heads.tsv     : run_id  head_md5                                (per-run override)
+    #  head_stream_diff.tsv : corpus old_md5 new_md5 function changed(0|1) (G image_stream_diff; only pairs listed here are decided)
+    CURHEAD = {}; LEGACY = {}; RUNHEAD = {}; SDIFF = {}
+    for _n, _f in (('head_identity.tsv', lambda q: (CURHEAD.__setitem__(q[0], q[1]), LEGACY.__setitem__(q[0], q[2] if len(q) > 2 else q[1]))),
+                   ('run_heads.tsv', lambda q: RUNHEAD.__setitem__(q[0], q[1])),
+                   ('head_stream_diff.tsv', lambda q: SDIFF.__setitem__((q[0], q[1], q[2], q[3]), q[4]))):
+        _pp = os.path.join(PI, _n)
+        if os.path.exists(_pp):
+            for _l in open(_pp):
+                _q = _l.rstrip('\n').split('\t')
+                if len(_q) >= 2 and not _l.startswith('#'):
+                    try: _f(_q)
+                    except IndexError: pass
     _mp = os.path.join(PI, 'pairing_mispairs.tsv')
     if os.path.exists(_mp):
         for _l in open(_mp):
@@ -265,6 +280,7 @@ def main():
                 if not ok_count:
                     f['notes'].append('run %s: slice has %d rows but the summary says %s functions: membership not credited' % (run_id, len(names), sfun))
                     continue
+                f.setdefault('evh', set()).add(RUNHEAD.get(run_id, LEGACY.get(corpus, '?')))
                 if rotd is not None and nm in sameD and nm not in diffs:
                     f['tags'].add('UNCOVERED')
                     f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
@@ -427,6 +443,17 @@ def main():
         if st in CLOSED and f['corpus'] == 'libGLProgrammability':
             f['notes'].append(('closed on glprog image d230ada0 (%s)' % IMG2[kk]) if kk in IMG2 else 'proved on image b7f2a7aa; identical instruction stream on d230ada0 (G diff c4eed96b: only _PopEofSrc and _yylex_CPP differ)')
         if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
+        # generic head-identity rule (closed rows only)
+        f['hstat'] = '-'
+        if st in CLOSED:
+            _cur = CURHEAD.get(f['corpus']); _eh = f.get('evh') or set()
+            if not _cur or not _eh: f['hstat'] = 'unknown'
+            elif _cur in _eh: f['hstat'] = 'current'
+            else:
+                _ch = [SDIFF.get((f['corpus'], h, _cur, f['name'])) for h in sorted(_eh)]
+                if '0' in _ch: f['hstat'] = 'identical'; f['notes'].append('proved on %s; stream-identical on the current head %s (head_stream_diff); rerun pending' % (','.join(x[:8] for x in sorted(_eh)), _cur[:8]))
+                elif '1' in _ch: f['hstat'] = 'changed'; f['notes'].append('closure was on head %s; function CHANGED on the current head %s and not re-established there: demoted' % (','.join(x[:8] for x in sorted(_eh)), _cur[:8])); st = 'NOT-ESTABLISHED'; f['hstat'] = 'demoted'
+                else: f['hstat'] = 'undiffed'
         if (f['corpus'], f['name']) in DIRN: f['notes'].append(DIRN[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in EXCL:
@@ -515,11 +542,11 @@ def main():
 
     # ---- write ledger
     with open(os.path.join(R, a.out), 'w') as o:
-        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\n')
+        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\thead_evidence\n')
         for f in fn.values():
             ev = ';'.join(dict.fromkeys(f['evid']))[:600]
             o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:1400],
-                               f['diffev'], f['static'], f['head'], f['smt'], f['trace']]) + '\n')
+                               f['diffev'], f['static'], f['head'], f['smt'], f['trace'], ','.join(sorted(x[:8] for x in f.get('evh', ())))]) + '\n')
 
     # ---- scoreboard
     total = len(fn)
@@ -550,6 +577,9 @@ def main():
     L.append('**GLDriver rows closed through anonymous head pairings (gld59): %d A-MATCH + %d B-STRUCT; pairing basis = structure + behavioural differential (equal results over 100 trials, informative rotated control, full stock-block coverage); a later mispair demotes the row (pairing_mispairs.tsv).**\n' % (_ga, _gb))
     _nh = sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))
     L.append('**Two numbers until the GLEngine rerun on head 11fe9981 is ingested: %d closed (any image identity); %d closed with evidence on the current head** (%d GLEngine rows are proved on the old head ea5fcb98 only, stream-identical on 11fe9981, rerun pending).\n' % (closed, closed - _nh, _nh))
+    _hc = collections.Counter((f['corpus'], f.get('hstat', '-')) for f in fn.values() if f['state'] in CLOSED or f.get('hstat') == 'demoted')
+    if CURHEAD:
+        L.append('**Head identity of closed rows (issue #353; current head per corpus from head_identity.tsv):** ' + '; '.join('%s: %s' % (k, ', '.join('%s %d' % (st_, n) for (c_, st_), n in sorted(_hc.items()) if c_ == k)) for k in sorted(CURHEAD)) + '. current = evidence on the current head; identical = proved on an older head, instruction stream identical, rerun pending; undiffed = no stream diff for that pair yet; demoted = function changed.\n')
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
     L.append('|---|---:|' + '---:|' * (len(STATES) + 1))
     for key, _ in CORPORA:

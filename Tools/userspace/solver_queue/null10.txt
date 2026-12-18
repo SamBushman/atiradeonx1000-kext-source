@@ -1,0 +1,10 @@
+_LookUpSymbol rz
+TAllocation__checkAllocList rz
+RemoveSymbol rz
+RemoveConstantUnion rz
+DeleteLinker rz
+DeleteCompiler rz
+_mem_CreatePool imp
+_DeleteTokenStream imp
+_BlockAddSuccessor imp
+__ZdlPv imp
