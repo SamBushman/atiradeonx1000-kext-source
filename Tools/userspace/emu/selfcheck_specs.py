@@ -79,11 +79,11 @@ def run(spec, cmd, img, entry, target, datafile):
             if not mm: return 'SELF-UNSUPPORTED(stubfn item %s)' % it
             stub.setdefault(int(mm.group(1), 16), []).append((int(mm.group(3) or 0), mm.group(4) if mm.group(4)[0]=='*' else int(mm.group(4), 0)))
             for o_ in outs_: stubout.setdefault((int(mm.group(1), 16), int(mm.group(3) or 0)), []).append(o_)
-    faults = {}
+    faults = {}; faultout = {}
     m = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd)
     if m:
         for it in m.group(1).split(','):
-            nm_, n_, v_ = it.rsplit(':', 2); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), v_ if v_[0]=='*' else int(v_, 16)))
+            nm_, n_, v_ = it.rsplit(':', 2); fo_ = v_.split('/')[1:]; v_ = v_.split('/')[0]; faultout.setdefault(('_' + nm_ if not nm_.startswith('_') else nm_, int(n_)), []).extend(fo_); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), v_ if v_[0]=='*' else int(v_, 16)))
     imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1
@@ -100,6 +100,8 @@ def run(spec, cmd, img, entry, target, datafile):
                 val = next((v for n, v in sch if n == cnt[addr]), sch[-1][1])
         elif addr in imps:
             nm = imps[addr]; cnt[addr] = cnt.get(addr, 0) + 1; val = 0
+            for o_ in faultout.get((nm, cnt[addr]), []) + faultout.get((nm, 0), []):
+                mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
             for n, v in faults.get(nm, faults.get('_' + nm.lstrip('_'), [])):
                 if n == 0 or n == cnt[addr]: val = v
         elif 0xe0000000 <= addr < 0xe0000100 and addr % 16 == 0:

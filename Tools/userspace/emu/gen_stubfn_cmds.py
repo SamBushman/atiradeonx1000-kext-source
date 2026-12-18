@@ -17,7 +17,7 @@ for k, line in sorted(cmds.items()):
     pass
     spec = D + '/' + re.search(r'solver_run\.sh \S+ \S+ (\S+\.spec)', p[4]).group(1); txt = open(spec).read().split('\n'); why = None
     if any(x.startswith('# INDIRECT-CALL-SLOT-NOT-FORCEABLE') for x in txt): why = 'indirect call slot not resolvable in the model'
-    seq = collections.OrderedDict(); items = []
+    seq = collections.OrderedDict(); items = []; impouts = {}
     if not why:
         for x in txt:
             m = re.match(r'# INTERNAL-CALLEE (0x[0-9a-f]+) (\S+) returns (0x[0-9a-f]+|\*\w+)', x)
@@ -29,8 +29,12 @@ for k, line in sorted(cmds.items()):
         for x in txt:
             mo = re.match(r'# CALLOUT (0x[0-9a-f]+) (\d+) (r\d+\+0x[0-9a-f]+=0x[0-9a-f]+)', x)
             if mo: outs[(int(mo.group(1), 16), int(mo.group(2)))].append(mo.group(3))
-        for (oa, on), _o in outs.items():
-            if oa not in seq: why = 'CALLOUT callee %x is not a stubbed internal callee (import out-params unsupported)' % oa
+        impouts = {}                                                # import callee out-params ride on FNFUZZ_FAULT items: name:N:VAL/rK+OFF=HEX
+        for (oa, on), ol in outs.items():
+            if oa not in seq:
+                nm_ = sr.import_stubs(stock).get(oa)
+                if nm_ is None: why = 'CALLOUT callee %x is neither a stubbed internal callee nor an import' % oa
+                else: impouts[((nm_[1:] if nm_.startswith('_') else nm_), on)] = ol
         for a, vals in seq.items():
             if why: break
             n = stock.syms.get(a)
@@ -48,6 +52,14 @@ for k, line in sorted(cmds.items()):
     argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
     pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov4' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
     cmd = p[4]; typ = p[2]
+    if impouts:
+        fm = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd); fl = fm.group(1).split(',') if fm else []
+        for (nm_, on), ol in impouts.items():
+            hit_ = [i for i, it in enumerate(fl) if it.startswith('%s:%d:' % (nm_, on))]
+            if hit_: fl[hit_[0]] += ''.join('/' + o for o in ol)
+            else: fl.append('%s:%d:0x0%s' % (nm_, on, ''.join('/' + o for o in ol)))
+        newf = "FNFUZZ_FAULT='%s'" % ','.join(fl)
+        cmd = cmd.replace(fm.group(0), newf, 1) if fm else newf + ' ' + cmd
     if 'FNFUZZ_FAULT=' in cmd and typ != 'imp':        # a FAULT only takes effect when imports are interposed: the row must run on the imp ledger
         fe_ = stock.func_of(int(p[1], 16)); iname = impl.get('%x' % fe_[0]) if fe_ else None
         if iname is None: st['FAULT row: no imp ledger row'] += 1; out.append(p[:5] + ['FAULT-NO-IMP-LEDGER-ROW: needs a different method']); continue

@@ -83,11 +83,11 @@ TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	SELF-HIT
 TPPStreamCompiler__generateAddressLoad	97bc8ad0	SELF-HIT
 TPPStreamCompiler__generateAddressLoad	97bc8ad8	SELF-HIT
 TPPStreamCompiler__generateAddressLoad	97bc8ae0	SELF-HIT
-TPPStreamCompiler__getNewConstantSourceVar	97bc8400	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc833c)
+TPPStreamCompiler__getNewConstantSourceVar	97bc8400	SELF-HIT
 TPPStreamCompiler__getNewConstantSourceVar	97bc841c	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)
-TPPStreamCompiler__getNewConstantSourceVar	97bc842c	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)
-TPPStreamCompiler__getNewConstantSourceVar	97bc8448	SELF-HIT
-TPPStreamCompiler__getNewConstantSourceVar	97bc845c	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)
+TPPStreamCompiler__getNewConstantSourceVar	97bc842c	SELF-HIT
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)
+TPPStreamCompiler__getNewConstantSourceVar	97bc845c	SELF-HIT
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	SELF-HIT
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	SELF-HIT
 TParseContext__constErrorCheck	97b9aefc	SELF-HIT
@@ -109,8 +109,8 @@ _AddConstantParam	97c0b63c	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c
 _AddConstantParam	97c0b648	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)
 _AddConstantParam	97c0b654	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)
 _AddConstantParam	97c0b664	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)
-_AddOpToJumpTable	97c05ee0	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c05f94)
-_AddOpToJumpTable	97c05f4c	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c05fac)
+_AddOpToJumpTable	97c05ee0	SELF-MISS(returned without reaching the block)
+_AddOpToJumpTable	97c05f4c	SELF-HIT
 _AddSymbol	97b8a208	SELF-HIT
 _AddSymbol	97b8a218	SELF-HIT
 _BuildLiveOut	97c09214	SELF-HIT
@@ -179,7 +179,7 @@ _PPCTextureSamplerWrapCoordinates1DRTCAV	97be20e4	SELF-MISS(FAULT Invalid memory
 _PPEmulatorRun	97be5c2c	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97be5c00)
 _PPParserAttachString	97b7cf40	SELF-MISS(instruction budget)
 _PPParserGetCharacter	97b7d454	SELF-MISS(returned without reaching the block)
-_PPParserGetInteger	97b80424	SELF-MISS(returned without reaching the block)
+_PPParserGetInteger	97b80424	SELF-HIT
 _PPParserMacroGetReplaceString	97b84fb0	SELF-MISS(returned without reaching the block)
 _PPParserMacroGetReplaceString	97b84fc4	SELF-MISS(returned without reaching the block)
 _PPParserMacroGetReplaceString	97b85000	SELF-MISS(returned without reaching the block)
@@ -187,8 +187,8 @@ _PPParserMacroGetReplaceString	97b8500c	SELF-MISS(returned without reaching the 
 _PPParserMacroGetReplaceString	97b85014	SELF-MISS(returned without reaching the block)
 _PPParserMacroSetSearchString	97b7bf7c	SELF-HIT
 _PPParserParseAddressSourceVar	97c11a40	SELF-HIT
-_PPParserParseArray	97b80374	SELF-MISS(returned without reaching the block)
-_PPParserParseArray	97b80384	SELF-MISS(returned without reaching the block)
+_PPParserParseArray	97b80374	SELF-HIT
+_PPParserParseArray	97b80384	SELF-HIT
 _PPParserParseArray	97b80394	SELF-MISS(returned without reaching the block)
 _PPParserParseArray	97b803a0	SELF-MISS(returned without reaching the block)
 _PPParserParseEnd	97b821a4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b7d2a0)
@@ -296,7 +296,7 @@ _ShGetUniformTypeInfo	97ba21b0	SELF-HIT
 _ShGetUniformTypeInfo	97ba21c4	SELF-HIT
 _ShGetUniformTypeInfo	97ba21c8	SELF-HIT
 __Z28read_encoded_value_with_basehjPKhPj	97c195b4	SELF-HIT
-__ZN12ParseOperandD4Ev	97bbb370	SELF-MISS(returned without reaching the block)
+__ZN12ParseOperandD4Ev	97bbb370	SELF-HIT
 __ZN12ParseOperandD4Ev	97bbb37c	SELF-HIT
 __ZN12ParseOperandD4Ev	97bbb39c	SELF-HIT
 __ZN12ParseOperandD4Ev	97bbb3a4	SELF-HIT

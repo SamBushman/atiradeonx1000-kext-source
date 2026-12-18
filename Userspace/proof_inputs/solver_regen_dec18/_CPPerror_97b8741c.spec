@@ -1,9 +1,8 @@
 # _CPPerror block 97b8741c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR__CPPerror_97b8741c_N0 0x400
   fnq 0x4 0 0x10b
-type SR__CPPerror_97b8741c_N1 0x400
   ptr 0x20 SR__CPPerror_97b8741c_N0
-# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97b87448 cell 0x40000084
+# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97b87448 cell 0x40004084
 func _CPPerror
   arg 0 pick 0x0
 gset SRD_a7b7c0a4 0x4000b014

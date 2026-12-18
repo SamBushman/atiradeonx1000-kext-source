@@ -1,6 +1,6 @@
 # _InterpreterWriteFinalFragmentToBuffer block 97bd30c8: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR265527b3_N0 0x400
-  set 0x3c 0x92929202
+  set 0x3c 0xa0a0a002
 type SR265527b3_N1 0x400
   ptr 0x0 SR265527b3_N2
 type SR265527b3_N2 0x400

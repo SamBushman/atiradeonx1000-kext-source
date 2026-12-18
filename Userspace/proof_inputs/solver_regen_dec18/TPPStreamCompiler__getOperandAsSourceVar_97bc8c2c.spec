@@ -10,5 +10,5 @@ func TPPStreamCompiler__getOperandAsSourceVar
   arg 5 pick 0x0
   arg 6 pick 0x0
   arg 7 pick 0x0
-# CALLRET at 0x97bc8c5c returns 0x8000000 (stubbed in the stock replay; the real callee decides in the differential)
-# FNFUZZ_FAULT=_ZNK12ParseOperand14GetLogicalSizeEv:1:0x8000000   (import callees: force these returns in an interposed (imp) run)
+# CALLRET at 0x97bc8c5c returns 0x4000 (stubbed in the stock replay; the real callee decides in the differential)
+# FNFUZZ_FAULT=_ZNK12ParseOperand14GetLogicalSizeEv:1:0x4000   (import callees: force these returns in an interposed (imp) run)

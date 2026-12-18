@@ -3,8 +3,8 @@ type SR4b3be57a_N0 0x400
 type SR4b3be57a_N1 0x400
 func _PPCRuntimeCompilerWriteDestinationAV
   arg 0 ptr SR4b3be57a_N1
-  arg 1 pick 0x8802445
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x50=80 -0x4f=00 -0x4e=00 -0x4d=04 -0x4c=80 -0x4b=80 -0x4a=80 -0x49=80 -0x48=80 -0x47=80 -0x46=80 -0x45=80 -0x44=80 -0x43=80 -0x42=80 -0x41=80 -0x40=01 -0x3f=00 -0x3e=80 -0x3d=00 -0x3c=80 -0x3b=80 -0x3a=80 -0x39=80 -0x38=80 -0x37=80 -0x36=80 -0x35=80 -0x34=80 -0x33=80 -0x32=80 -0x31=80 -0x30=80 -0x2f=80 -0x2e=80 -0x2d=80 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+  arg 1 pick 0x8000105
+# CALLOUT 0x97c22740 1 r3+0x0=0x800104048080808080808080808080800100800080808080808080808080808080808080   (call #1 to 0x97c22740 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # INTERNAL-CALLEE 0x97bd9964 _PPCRuntimeCompilerDirtyRegister returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97bda13c _PPCRuntimeCompilerSwizzleRegisterAV returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97bd99d4 _PPCRuntimeCompilerDirtyRegistersWithData returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

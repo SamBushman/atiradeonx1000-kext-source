@@ -2,7 +2,7 @@
 func _PPParserParseArray
   arg 0 pick 0x0
   arg 1 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x110=5b - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLOUT 0x97b7d288 1 r4+0x0=0x5b   (call #1 to 0x97b7d288 stores these bytes at r4+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # CALLRET at 0x97b8033c returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b80368 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x97b7d288 _PPParserGetPart returns 0x1: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

@@ -10,7 +10,7 @@ func _examine_objects
   arg 0 pick 0x0
   arg 1 ptr SR__examine_objects_97c1db94_N2
   arg 2 pick 0x1
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x5c=00 -0x5b=00 -0x5a=00 -0x59=00 -0x58=00 -0x57=00 -0x56=00 -0x55=00 -0x50=00 -0x4f=00 -0x4e=00 -0x4d=00 -0x40=bf -0x3f=80 -0x3e=00 -0x3d=80 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLOUT 0x97c1c884 1 r4+0x4=0x00000000000000000000000000000000000000000000000000000000bf800080   (call #1 to 0x97c1c884 stores these bytes at r4+0x4: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # CALLRET at 0x97c1d9dc returns 0x40009f80 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97c1da1c returns 0xf0000940 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97c1dad4 returns 0x40 (stubbed in the stock replay; the real callee decides in the differential)

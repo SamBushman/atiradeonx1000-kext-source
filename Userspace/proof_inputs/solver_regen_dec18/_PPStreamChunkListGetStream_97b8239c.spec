@@ -1,15 +1,17 @@
 # _PPStreamChunkListGetStream block 97b8239c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SRf0e79320_N0 0x100
-  ptr 0x0 SRf0e79320_N1
-type SRf0e79320_N1 0x400
-  ptr 0x8 SRf0e79320_N2
+type SRf0e79320_N0 0x14
+  ptr 0x8 SRf0e79320_N3
+type SRf0e79320_N1 0x74
+  ptr 0x0 SRf0e79320_N0
 type SRf0e79320_N2 0x400
+  set 0x0 0xa0a0a0a
+type SRf0e79320_N3 0x400
 func _PPStreamChunkListGetStream
-  arg 0 ptr SRf0e79320_N0
-  arg 1 pick 0x100
-  arg 2 ptr SRf0e79320_N0
+  arg 0 ptr SRf0e79320_N1
+  arg 1 pick 0x80000000
+  arg 2 ptr SRf0e79320_N2
   arg 3 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x30=40 -0x2f=00 -0x2e=00 -0x2d=40 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLOUT 0x97b823f4 3 r6+0x0=0x40080000   (call #3 to 0x97b823f4 stores these bytes at r6+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # INTERNAL-CALLEE 0x97b823f4 _PPStreamChunkGetStream returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97b823f4 _PPStreamChunkGetStream returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97b823f4 _PPStreamChunkGetStream returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

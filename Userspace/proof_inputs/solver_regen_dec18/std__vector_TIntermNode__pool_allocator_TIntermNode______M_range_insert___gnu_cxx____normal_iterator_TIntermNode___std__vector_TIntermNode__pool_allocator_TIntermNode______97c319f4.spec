@@ -8,4 +8,4 @@ func std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___g
   arg 1 pick 0x0
   arg 2 pick 0xfcf510fe
   arg 3 pick 0xac90820c
-# STACK-BYTES-NOT-NEEDED: the solver listed stack bytes it read, but the path replays and hits in the emulator under stack fills 00/5a/a5/ff with no unwritten-stack read: the bytes do not matter on this path
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x3c=80 -0x3b=80 -0x3a=80 -0x39=80 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

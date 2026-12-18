@@ -1,7 +1,7 @@
 # _CPPversion block 97b87708: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR__CPPversion_97b87708_N0 0x400
+type SR__CPPversion_97b87708_N0 0x8c
   ptr 0x20 SR__CPPversion_97b87708_N1
-  set 0x28 0x1000000
+  set 0x28 0x1110100
 type SR__CPPversion_97b87708_N1 0x400
   fnq 0x4 0 0xa
 func _CPPversion

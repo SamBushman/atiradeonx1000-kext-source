@@ -8,7 +8,9 @@ func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_
   arg 2 pick 0x24010808
   arg 3 pick 0x8d70b348
   arg 4 pick 0xdff0be6e
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x30=40 -0x2f=9e -0x2e=00 -0x2d=00 -0x2c=00 -0x2b=00 -0x2a=00 -0x29=00 -0x28=00 -0x27=00 -0x26=00 -0x25=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLOUT 0x97c13278 1 r3+0x0=0x409e0000   (call #1 to 0x97c13278 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
+# CALLOUT 0x97c13278 2 r3+0x0=0x00000000   (call #2 to 0x97c13278 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
+# CALLOUT 0x97c13278 3 r3+0x0=0x00000000   (call #3 to 0x97c13278 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # INTERNAL-CALLEE 0x97c13278 __ZNKSs9_M_ibeginEv returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97c13278 __ZNKSs9_M_ibeginEv returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97c13278 __ZNKSs9_M_ibeginEv returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

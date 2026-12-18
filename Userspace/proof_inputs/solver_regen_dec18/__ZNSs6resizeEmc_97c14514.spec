@@ -6,7 +6,9 @@ func __ZNSs6resizeEmc
   arg 0 ptr SR___ZNSs6resizeEmc_97c14514_N1
   arg 1 pick 0x2014000
   arg 2 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x40=a0 -0x3f=fe -0x3e=ff -0x3d=f8 -0x3c=d2 -0x3b=10 -0x3a=38 -0x39=a0 -0x38=7d -0x37=ff -0x36=ff -0x35=f1 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLOUT 0x97c132c4 1 r3+0x0=0xa0fefff8   (call #1 to 0x97c132c4 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
+# CALLOUT 0x97c13334 1 r3+0x0=0xd21038a0   (call #1 to 0x97c13334 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
+# CALLOUT 0x97c13278 1 r3+0x0=0x7dfffff1   (call #1 to 0x97c13278 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
 # INTERNAL-CALLEE 0x97c132c4 __ZNKSs8_M_checkEm returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97c13334 __ZNKSs7_M_foldEmm returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
 # INTERNAL-CALLEE 0x97c13278 __ZNKSs9_M_ibeginEv returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

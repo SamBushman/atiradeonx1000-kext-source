@@ -12,4 +12,4 @@ type SRee251729_N4 0x400
 func TSymbolTableLevel__dump
   arg 0 ptr SRee251729_N1
   arg 1 pick 0x0
-# STACK-BYTES-NOT-NEEDED: the solver listed stack bytes it read, but the path replays and hits in the emulator under stack fills 00/5a/a5/ff with no unwritten-stack read: the bytes do not matter on this path
+# CALLOUT 0x97c1fc40 1 r3+0x0=0x08080808   (call #1 to 0x97c1fc40 stores these bytes at r3+0x0: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)

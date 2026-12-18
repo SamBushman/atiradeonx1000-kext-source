@@ -1,11 +1,11 @@
 # _InterpreterWriteFinalFragmentToBuffer block 97bd30a8: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR14634531_N0 0x400
-  ptr 0x0 SR14634531_N1
-type SR14634531_N1 0x2a4
+  set 0x3c 0x92929241
+type SR14634531_N1 0x400
+  ptr 0x0 SR14634531_N2
 type SR14634531_N2 0x400
-  set 0x3c 0x92929201
 func _InterpreterWriteFinalFragmentToBuffer
-  arg 0 ptr SR14634531_N0
+  arg 0 ptr SR14634531_N1
   arg 1 pick 0x0
   arg 2 pick 0x0
   arg 3 pick 0x0
