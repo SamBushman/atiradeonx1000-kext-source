@@ -44,5 +44,5 @@ Findings:
   accepts the `#version 120` line, stock takes the rejection path, so the block is stock's rejection-path allocation (D08). Its content is not text (no message
   string in the arena; two-fill test: identical in 0/5a5a5a5a/ffffffff, so not stack residue). I did not read what the node chain is (info-log structure presumed, not proven).
   Two more words differ (arena+0x18334/0x18338: stock 1, head 0; presumably error flags set by the rejection, not proven) and are left unmasked.
-  `FNFUZZ_MASKRANGE=51050:3e0` (harness 4b5... new push, "MASKRANGE") masks that block in both images; with it the only remaining diff on that input is
+  `FNFUZZ_MASKRANGE=51050:3e0` (harness 560a7934, FNFUZZ_MASKRANGE) masks that block in both images; with it the only remaining diff on that input is
   the two words above.
