@@ -1,0 +1,24 @@
+CASE 0   %version~120^mat2~m~=~mat2(mat3(1.0));^          rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 1   %version~110^mat2~m~=~mat2(mat3(1.0));^          rows-differing=- stock/head r3=('00000000', '00000000') 
+CASE 2   %version~120^mat3~m~=~mat3(mat4(1.0));^          rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 3   %version~120^mat4~m~=~mat4(mat2(1.0));^          rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 4   %version~120^mat2~m~=~mat2(1.0);^                rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+CASE 5   %version~120^mat2~m~=~mat2(vec2(1.0),vec2(2.0)); rows-differing=yyparse stock/head r3=('00000000', '00000000') 
+ALL real rows differing: ['yyparse'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 3 uninformative (always the
+ALL sc rows differing: - fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the
+ALL rot rows differing: ['yyparse'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 3 uninformative (always the
+== diff words case0 (mat2(mat3)) vs control case4 (mat2(1.0)), both #version 120, masks: maskheap+MASKRANGE 51050:3e0+MASKWORDS 18334,18338 (ctx flags in the D11 spec; D10 spec ctx at 0x182f0 so its flag words are 18304/18308)
+== q0
+   arena+01040: stock 5000f730 rebuilt 5000f740
+   arena+01044: stock 00000001 rebuilt 00000000
+   arena+01048: stock 00000001 rebuilt 00000000
+   arena+011e8: stock 5000f670 rebuilt 5000f680
+   arena+0f2c4: stock 000004c0 rebuilt 000004d0
+   arena+0f2dc: stock 0000001d rebuilt 0000001e
+   arena+0f2e0: stock 000003f6 rebuilt 000003fa
+   arena+0f638: stock 00000000 rebuilt 5000f670
+   arena+0f63c: stock 00000000 rebuilt 5000f674
+   arena+0f640: stock 00000000 rebuilt 5000f674
+== q4
+   arena+18304: stock 00000001 rebuilt 00000000
+   arena+18308: stock 00000001 rebuilt 00000000

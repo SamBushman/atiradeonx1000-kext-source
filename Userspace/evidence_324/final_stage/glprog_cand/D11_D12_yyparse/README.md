@@ -46,3 +46,13 @@ Findings:
   Two more words differ (arena+0x18334/0x18338: stock 1, head 0; presumably error flags set by the rejection, not proven) and are left unmasked.
   `FNFUZZ_MASKRANGE=51050:3e0` (harness 560a7934, FNFUZZ_MASKRANGE) masks that block in both images; with it the only remaining diff on that input is
   the two words above.
+
+## Update 02:30: static + dump proof of the stock `#version 120` rejection residue
+* The extra 960-byte block's word `303a3f20` is the ASCII `0:? ` that `TParseContext__error` (part_004.c:5450) formats with `_sprintf(locTextBuf,"%d:? ",..)` when
+  the source line is 0 before appending `ERROR: ` + location + message to the info sink: it is the info-sink text path of stock's rejection error (`_CPPShInfoLogMsg` ->
+  `TParseContext__error` + `TParseContext__recover`, part_007.c:428, part_004.c:5442).
+* arena+0x18334/0x18338 are parse-context +0x14 and +0x18: the arena dump (ctx at arena+0x18320: +0 YINTER, +4 symbol table, +8 sink, then 1,1 in stock / 0,0 in head)
+  matches `TParseContext__recover` (`this+0x14 = 1`) and the `this+0x18 += 1` error counter at the end of `TParseContext__error` (part_004.c:5503).
+* With FNFUZZ_MASKHEAP + FNFUZZ_MASKRANGE=51050:3e0 + FNFUZZ_MASKWORDS=18334,18338 no arena word differs for `#version 120 / varying vec2 v;`; the digest still differs
+  because it also covers the import-call trace: stock 7 calls, head 2 (the error formatting calls: vsnprintf/sprintf/append...). So the whole 120-input digest difference is stock's
+  logged rejection of the `#version 120` line (D08), now explained and masked except the call trace.
