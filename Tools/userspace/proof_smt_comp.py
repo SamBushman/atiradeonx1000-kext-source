@@ -595,6 +595,9 @@ def run_battery(sw, sa, stock, hw, ha, head, K, cs, ch, timed):
     return (not fails and bool(res)), summ + ((' SURVIVORS ' + ','.join(fails[:4])) if fails else '')
 
 
+PAIR_INV = {}
+
+
 def callees(words, start, img):
     out = []
     for i, w in enumerate(words):
@@ -603,7 +606,8 @@ def callees(words, start, img):
             _, t, _ = ps.decode_branch(w, pc)
             if t != pc + 4:
                 r = img.resolve(t)
-                out.append((r[0][5:] if r and r[0].startswith('stub:') else (r[0] if r else '%x' % t), bool(r and r[0].startswith('stub:'))))
+                nm_ = r[0][5:] if r and r[0].startswith('stub:') else (r[0] if r else '%x' % t)
+                out.append((PAIR_INV.get(nm_, nm_), bool(r and r[0].startswith('stub:'))))
         elif (w >> 26) == 19 and ((w >> 1) & 0x3ff) == 528 and (w & 1): out.append(('<indirect>', False))
     return out
 
@@ -612,7 +616,7 @@ def main():
     ap = argparse.ArgumentParser()
     for x in ('corpus', 'ledger', 'stock', 'head', 'nm'): ap.add_argument('--' + x, required=True)
     ap.add_argument('--only', nargs='*'); ap.add_argument('--list'); ap.add_argument('--k', type=int, default=3)
-    ap.add_argument('--row-timeout', type=int, default=240); ap.add_argument('--battery', action='store_true'); ap.add_argument('--mutate', action='store_true'); ap.add_argument('--out'); ap.add_argument('--states')
+    ap.add_argument('--row-timeout', type=int, default=240); ap.add_argument('--battery', action='store_true'); ap.add_argument('--mutate', action='store_true'); ap.add_argument('--pairing', default=None); ap.add_argument('--out'); ap.add_argument('--states')
     ap.add_argument('--extent', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Userspace', 'proof_inputs', 'extent_all.tsv'))
     a = ap.parse_args()
     rows = {}; order = []; states = {}
@@ -635,7 +639,15 @@ def main():
     for ad, ty, name in nm:
         if ty in ('t', 'T') and hlo <= ad < hhi: hfun.setdefault(name, ad)
     head.set_funcs([(ad, nxt[ad], name) for name, ad in hfun.items()])
-    stock.set_funcs([(ad, ad + sz, name) for name, (ad, sz) in rows.items()])
+    PAIR = {}
+    _pp = a.pairing or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Userspace', 'proof_inputs', 'head_pairing.tsv')
+    if os.path.exists(_pp):
+        for l in open(_pp):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) >= 3 and q[0] == a.corpus and q[1] in rows and q[2] in hfun: PAIR[q[1]] = q[2]
+    global PAIR_INV
+    PAIR_INV = {v: k for k, v in PAIR.items()}
+    stock.set_funcs([(ad, ad + sz, PAIR.get(name, name)) for name, (ad, sz) in rows.items()])      # a paired stock function is known by its head symbol so callee identity matches
     import proof_arity as pa
     CS, CH = Canon(a.stock, stock), Canon(a.head, head)
     S.ARITY = (pa.Arity(stock, None), pa.Arity(head, None), pa)
@@ -645,8 +657,9 @@ def main():
     if not _ex: out.write('#corpus\tfunction\tverdict\tseconds\tcallees\tcallee_condition\tdetail\tbattery\n')
     cnt = collections.Counter()
     for name in want:
-        if name not in rows or name not in hfun: continue
-        sa, ssz = rows[name]; ha = hfun[name]
+        hn = PAIR.get(name, name)
+        if name not in rows or hn not in hfun: continue
+        sa, ssz = rows[name]; ha = hfun[hn]
         sw = ps.strip_nops(stock.words(sa, ssz) or []); hw = ps.strip_nops(head.words(ha, nxt[ha] - ha) or [])
         if a.mutate:
             import proof_cov as pc

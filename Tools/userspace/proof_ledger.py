@@ -415,6 +415,13 @@ def main():
         if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st
 
+    # head pairing by mangled C++ name (G nohead_classified.tsv EXACT, Dec 18): a row whose static tier had no head address is an unfinished mapping, not 'no head'
+    _hp = os.path.join(PI, 'head_pairing.tsv')
+    if os.path.exists(_hp):
+        for q in read_tsv(_hp):
+            if q[0].startswith('#') or len(q) < 4 or not q[3]: continue
+            f = fn.get((q[0], q[1]))
+            if f is not None and f['head'] in ('-', '0x0', ''): f['head'] = q[3]; f['notes'].append('head paired by mangled name %s (G nohead_classified.tsv EXACT); static tier compared without demangling' % q[2])
     # ---- compositional semantic tier (Tools/userspace/proof_smt_comp.py, Userspace/proof_inputs/smt_comp/results_*.tsv): a strict EQUIVALENT row is PROVEN-SEMANTIC
     # only when every internal callee is in a closed state (fixpoint, bottom-up) or is an import bound to the same symbol on both sides; the callee condition is recorded
     comp = {}
