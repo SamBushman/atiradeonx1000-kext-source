@@ -1,0 +1,15 @@
+#corpus	function	result	detail
+GLEngine	_gliDestroyRendererInfo	HEAD-KEEPS-TEST	0x3ee0 beq cr7,0x3f00 @0x3ef4
+GLDriver	arbfpInitUnitState	HEAD-KEEPS-TEST	0x8f5a0 beq 0x8f5d4 @0x8f5cc
+GLDriver	IRInst__findSameClassNode	HEAD-KEEPS-TEST	0x145854 beq cr7,0x14588c @0x14585c
+libGLProgrammability	_mem_CreatePool	HEAD-KEEPS-TEST	0xed20 bne cr7,0xed60 @0xed58
+libGLProgrammability	_LookUpSymbol	HEAD-KEEPS-TEST	0x13660 bne 0x136a0 @0x1368c
+libGLProgrammability	_DeleteTokenStream	HEAD-KEEPS-TEST	0x13a50 beq 0x13ac8 @0x13a64
+libGLProgrammability	TAllocation__checkAllocList	HEAD-KEEPS-TEST	head addr from ledger; test present within 16 insns
+libGLProgrammability	RemoveSymbol	HEAD-KEEPS-TEST	head addr from ledger; test present within 16 insns
+libGLProgrammability	RemoveConstantUnion	HEAD-KEEPS-TEST	head addr from ledger; test present within 16 insns
+libGLProgrammability	DeleteLinker	HEAD-KEEPS-TEST	head addr from ledger; test present within 16 insns
+libGLProgrammability	DeleteCompiler	HEAD-KEEPS-TEST	head addr from ledger; test present within 16 insns
+libGLProgrammability	_BlockAddSuccessor	HEAD-KEEPS-TEST	0xad2a0 beq 0xad320 @0xad2b8
+libGLProgrammability	__ZdlPv	HEAD-KEEPS-TEST	0xba7e0 beqlr cr7 @0xba7e4
+VA	ava_destroy_renderer	HEAD-KEEPS-TEST	VA head spills r3 to the frame (stw r3,0x78(r30)) then lwz/cmpwi/beq at 0x1968..0x1970: test kept (unoptimised build)
