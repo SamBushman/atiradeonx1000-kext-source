@@ -425,6 +425,7 @@ def main():
     # ---- compositional semantic tier (Tools/userspace/proof_smt_comp.py, Userspace/proof_inputs/smt_comp/results_*.tsv): a strict EQUIVALENT row is PROVEN-SEMANTIC
     # only when every internal callee is in a closed state (fixpoint, bottom-up) or is an import bound to the same symbol on both sides; the callee condition is recorded
     comp = {}
+    IMGID = {'libGLProgrammability': 'proved on head glprog images md5 730e72556a72 (us_f7ee837fall/sbs) AND md5 d485e1f5bd84 (us_d230ada0/glprog = d230ada0 head), both EQUIVALENT with full mutant battery (smt_comp/d230ada0_20rows_result.tsv)'}
     cd = os.path.join(PI, 'smt_comp')
     if os.path.isdir(cd):
         for fnm in sorted(os.listdir(cd)):
@@ -456,7 +457,7 @@ def main():
                 f['state'] = 'PROVEN-SEMANTIC'; f['smt'] = 'EQUIVALENT-COMPOSITIONAL'
                 f['evid'].append('Userspace/proof_inputs/smt_comp/results_%s.tsv' % k[0])
                 f['notes'] = [n_ for n_ in f['notes'] if not n_.startswith('UNREACHED-NOT-RUN')]   # the SMT proof covers every path, run or not
-                f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order; EQUIVALENT = equal on all inputs where neither side faults, fault order and which wild access faults first NOT compared; %s; mutant battery %s); closed GIVEN callees: %s%s' % (wit, bat, cond or 'none (leaf)', '; real-run DIFF accepted as faulting-access-order only (diff_accepted.tsv)' if k in acc else ''))
+                f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order; EQUIVALENT = equal on all inputs where neither side faults, fault order and which wild access faults first NOT compared; %s; mutant battery %s); closed GIVEN callees (per-row callee condition): %s; image identity: %s%s' % (wit, bat, cond or 'none (leaf)', IMGID.get(k[0], 'head image per smt_comp results file'), '; real-run DIFF accepted as faulting-access-order only (diff_accepted.tsv)' if k in acc else ''))
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
