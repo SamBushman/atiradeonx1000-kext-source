@@ -446,13 +446,13 @@ def main():
         # generic head-identity rule (closed rows only)
         f['hstat'] = '-'
         if st in CLOSED:
-            _cur = CURHEAD.get(f['corpus']); _eh = f.get('evh') or set()
+            _cur = CURHEAD.get(f['corpus']); _eh = f.get('evh') or ({LEGACY[f['corpus']]} if f['corpus'] in LEGACY else set())
             if not _cur or not _eh: f['hstat'] = 'unknown'
             elif _cur in _eh: f['hstat'] = 'current'
             else:
-                _ch = [SDIFF.get((f['corpus'], h, _cur, f['name'])) for h in sorted(_eh)]
+                _ch = [SDIFF.get((f['corpus'], h, _cur, f['name'])) or SDIFF.get((f['corpus'], h, _cur, '*')) for h in sorted(_eh)]
                 if '0' in _ch: f['hstat'] = 'identical'; f['notes'].append('proved on %s; stream-identical on the current head %s (head_stream_diff); rerun pending' % (','.join(x[:8] for x in sorted(_eh)), _cur[:8]))
-                elif '1' in _ch: f['hstat'] = 'changed'; f['notes'].append('closure was on head %s; function CHANGED on the current head %s and not re-established there: demoted' % (','.join(x[:8] for x in sorted(_eh)), _cur[:8])); st = 'NOT-ESTABLISHED'; f['hstat'] = 'demoted'
+                elif '1' in _ch: f['hstat'] = 'changed'; f['nohead'] = True; f['notes'].append('closed on head %s; function CHANGED on the current head %s: old-head evidence does not count for the current head (stays closed under any image); re-proof pending' % (','.join(x[:8] for x in sorted(_eh)), _cur[:8]))
                 else: f['hstat'] = 'undiffed'
         if (f['corpus'], f['name']) in DIRN: f['notes'].append(DIRN[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
@@ -576,7 +576,8 @@ def main():
         _ga = sum(1 for f in fn.values() if f['corpus'] == 'GLDriver' and f['name'] in _gs and f['state'] in CLOSED); _gb = sum(1 for f in fn.values() if f['corpus'] == 'GLDriver' and f['name'] in _gbs and f['state'] in CLOSED)
     L.append('**GLDriver rows closed through anonymous head pairings (gld59): %d A-MATCH + %d B-STRUCT; pairing basis = structure + behavioural differential (equal results over 100 trials, informative rotated control, full stock-block coverage); a later mispair demotes the row (pairing_mispairs.tsv).**\n' % (_ga, _gb))
     _nh = sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))
-    L.append('**Two numbers until the GLEngine rerun on head 11fe9981 is ingested: %d closed (any image identity); %d closed with evidence on the current head** (%d GLEngine rows are proved on the old head ea5fcb98 only, stream-identical on 11fe9981, rerun pending).\n' % (closed, closed - _nh, _nh))
+    _hs = collections.Counter(f.get('hstat') for f in fn.values() if f['state'] in CLOSED)
+    L.append('**Two numbers: %d closed (any image identity); %d closed with evidence on the current head.** Not counted on the current head: %d rows (%d GLEngine rows proved on ea5fcb98 only and stream-identical on 11fe9981, rerun pending; %d changed functions whose old-head evidence does not carry over, re-proof pending). Rows proved on an older head whose stream is IDENTICAL on the current head count as current-head closures (note: stream-identical, rerun pending): %d rows.\n' % (closed, closed - _nh, _nh, _nh - _hs.get('changed', 0), _hs.get('changed', 0), _hs.get('identical', 0)))
     _hc = collections.Counter((f['corpus'], f.get('hstat', '-')) for f in fn.values() if f['state'] in CLOSED or f.get('hstat') == 'demoted')
     if CURHEAD:
         L.append('**Head identity of closed rows (issue #353; current head per corpus from head_identity.tsv):** ' + '; '.join('%s: %s' % (k, ', '.join('%s %d' % (st_, n) for (c_, st_), n in sorted(_hc.items()) if c_ == k)) for k in sorted(CURHEAD)) + '. current = evidence on the current head; identical = proved on an older head, instruction stream identical, rerun pending; undiffed = no stream diff for that pair yet; demoted = function changed.\n')

@@ -1,6 +1,6 @@
 #corpus	current_head_md5	legacy_run_head_md5	(current = what the ledger counts as the head today; update when issue #353 images land and add head_stream_diff.tsv rows)
 GLEngine	3b8fd50237597d654ac73577a2e6cf29	ea5fcb98939e5a1fb6f04c77a482ce71
-GLDriver	bb5744bd26f772082a7071faca75f7e5	bb5744bd26f772082a7071faca75f7e5
+GLDriver	2f9b2c2f53797f3867244eb3243ccc31	bb5744bd26f772082a7071faca75f7e5
 libGLProgrammability	fbb8ab1328aed456d4f62cae65eb6725	fbb8ab1328aed456d4f62cae65eb6725
 VA	76ef8913c42097a402cbe7a4896743c3	76ef8913c42097a402cbe7a4896743c3
 GA	82bb02313825fcbdada4cb72bccb5d6c	82bb02313825fcbdada4cb72bccb5d6c
