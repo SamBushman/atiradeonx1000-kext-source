@@ -31,3 +31,5 @@ libGLProgrammability	TIntermediate__addSymbol	glp_tint_cpp
 libGLProgrammability	TIntermediate__makeAggregate	glp_tint_cpp
 libGLProgrammability	GetGlobalPoolAllocator	glp_g2
 libGLProgrammability	TType__setTypeName	glp_g2
+libGLProgrammability	_PopEofSrc	glp_g1
+libGLProgrammability	_ChkCorrectElseNesting	glp_g1
