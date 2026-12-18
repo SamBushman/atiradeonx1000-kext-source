@@ -1,0 +1,1 @@
+real: fnfuzz: 5 functions, 10 trials (each: stock twice + rebuilt); 1 differ, 2 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials di | 1 DIFF

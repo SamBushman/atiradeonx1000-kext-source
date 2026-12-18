@@ -1,0 +1,8 @@
+%version~120^__VERSION__^
+__VERSION__^
+%version~110^__VERSION__^
+%version~100^__VERSION__^
+%version~130^__VERSION__^
+%version~120^1^
+%version~120~x^1^
+%version^1^
