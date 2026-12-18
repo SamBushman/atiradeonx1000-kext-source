@@ -1785,6 +1785,7 @@ loadChangeWord3NoPending:
   if (*(char *)(glContext + 0x759d) != '\0') {
     ((void (*)())_glDrawPixels_Exec)(glContext,width,height,format,type,pixels,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,
                        forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+    __asm__ volatile("" ::: "memory");   /* #352: keep this a normal call (stock: bctrl + blr). A sibling call stores the 8 forwarded doubles into the CALLER frame (sp+0x38..0x70). */
     return;
   }
 errorInvalidOperationIfNone:
