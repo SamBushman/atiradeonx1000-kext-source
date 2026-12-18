@@ -73,7 +73,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,savedFirst,savedCount,incomingR7,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,savedFirst,savedCount,incomingR7,incomingR8,matrixFuncDirty,forwardedF1);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedF1 = forwardedF1;
     }
@@ -493,7 +493,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,countCopy,typeCopy,indicesCopy,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,countCopy,typeCopy,indicesCopy,incomingR8,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -910,7 +910,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedStart,forwardedEnd,forwardedCount,forwardedType,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedStart,forwardedEnd,forwardedCount,forwardedType,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -1105,7 +1105,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -1302,7 +1302,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedStart,forwardedEnd,forwardedFirst,forwardedCount,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedStart,forwardedEnd,forwardedFirst,forwardedCount,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -1505,7 +1505,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,firstCopy,countCopy,incomingR7,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,firstCopy,countCopy,incomingR7,incomingR8,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -1765,7 +1765,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,savedFirst,savedCount,savedPrimcount,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,savedFirst,savedCount,savedPrimcount,incomingR8,matrixFuncDirty,forwardedF1);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedF1 = forwardedF1;
     }
@@ -1979,7 +1979,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedFirst,forwardedCount,forwardedPrimcount,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedFirst,forwardedCount,forwardedPrimcount,incomingR8,matrixFuncDirty,forwardedFloatArg1);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1 = forwardedFloatArg1;
     }
@@ -2193,7 +2193,7 @@ forwardToRealExec:
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }

@@ -385,9 +385,8 @@ int _glVertexAttrib4NivARB_ListExec(glContext, listRecord)
 }
 
 /* _glVertexAttrib4NubvARB_Exec @ 0xafd38 (432 bytes) */
-double _glVertexAttrib4NubvARB_Exec(int glContext,uint index,byte *v)
+double _glVertexAttrib4NubvARB_Exec(int glContext,uint index,byte *v,double unusedFloatArg1)
 {
-  double unusedFloatArg1;
   double unusedFloatArg2;
   double unusedFloatArg3;
   double unusedFloatArg4;
@@ -456,25 +455,23 @@ void _glVertexAttrib4NubvARB_CompExec(glContext, index, v)
   double incomingFpr4;
   
   ((int (*)())_glVertexAttrib4NubvARB_Comp)(glContext,index,v);
-  ((double (*)())_glVertexAttrib4NubvARB_Exec)(glContext,index,v);
+  ((double (*)())_glVertexAttrib4NubvARB_Exec)(glContext,index,v,forwardedFloatArg1);
   return;
 }
 
 /* _glVertexAttrib4NubvARB_ListExec @ 0xaff9c (48 bytes) */
-undefined4 _glVertexAttrib4NubvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
+undefined4 _glVertexAttrib4NubvARB_ListExec(undefined4 glContext,undefined4 *listRecord,double forwardedFloatArg1)
 {
-  double forwardedFloatArg1;
   double forwardedFloatArg2;
   double forwardedFloatArg3;
   double forwardedFloatArg4;
-  ((double (*)())_glVertexAttrib4NubvARB_Exec)(glContext,*listRecord,listRecord + 1);
+  ((double (*)())_glVertexAttrib4NubvARB_Exec)(glContext,*listRecord,listRecord + 1,forwardedFloatArg1);
   return 8;
 }
 
 /* _glVertexAttrib4NusvARB_Exec @ 0xaffcc (432 bytes) */
-double _glVertexAttrib4NusvARB_Exec(int glContext,uint index,ushort *v)
+double _glVertexAttrib4NusvARB_Exec(int glContext,uint index,ushort *v,double unusedFloatArg1)
 {
-  double unusedFloatArg1;
   double unusedFloatArg2;
   double unusedFloatArg3;
   double unusedFloatArg4;
@@ -543,18 +540,17 @@ void _glVertexAttrib4NusvARB_CompExec(glContext, index, v)
   double incomingFpr4;
   
   ((int (*)())_glVertexAttrib4NusvARB_Comp)(glContext,index,v);
-  ((double (*)())_glVertexAttrib4NusvARB_Exec)(glContext,index,v);
+  ((double (*)())_glVertexAttrib4NusvARB_Exec)(glContext,index,v,incomingFpr1);
   return;
 }
 
 /* _glVertexAttrib4NusvARB_ListExec @ 0xb0230 (48 bytes) */
-undefined4 _glVertexAttrib4NusvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
+undefined4 _glVertexAttrib4NusvARB_ListExec(undefined4 glContext,undefined4 *listRecord,double forwardedFloatArg1)
 {
-  double forwardedFloatArg1;
   double forwardedFloatArg2;
   double forwardedFloatArg3;
   double forwardedFloatArg4;
-  ((double (*)())_glVertexAttrib4NusvARB_Exec)(glContext,*listRecord,listRecord + 1);
+  ((double (*)())_glVertexAttrib4NusvARB_Exec)(glContext,*listRecord,listRecord + 1,forwardedFloatArg1);
   return 0xc;
 }
 

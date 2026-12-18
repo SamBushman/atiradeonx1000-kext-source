@@ -405,7 +405,7 @@ void _glCopyConvolutionFilter1D_Exec(glContext, target, internalformat, x, y, wi
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits);
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits,f1AfterLatestCall);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         f1AfterLatestCall = f1AfterLatestCall;
       }
@@ -574,7 +574,7 @@ void _glCopyConvolutionFilter2D_Exec(glContext, target, internalformat, x, y, wi
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits);
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits,f1AfterLatestCall);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         f1AfterLatestCall = f1AfterLatestCall;
       }
@@ -1885,6 +1885,7 @@ int _glLighti_Comp(glContext, light, pname, param)
 /* _glLighti_Exec @ 0x6b9e4 (756 bytes) */
 double _glLighti_Exec(int glContext,int light,undefined4 pname,uint param)
 {
+  double incomingF1Returned;
   double unusedFloatArg2;
   double unusedFloatArg3;
   double unusedFloatArg4;

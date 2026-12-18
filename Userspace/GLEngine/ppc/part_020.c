@@ -597,9 +597,8 @@ int _glNormal3iv_Comp(glContext, v)
 }
 
 /* _glNormal3iv_Exec @ 0x784d8 (156 bytes) */
-double _glNormal3iv_Exec(int glContext,uint *v)
+double _glNormal3iv_Exec(int glContext,uint *v,double unusedFloatArg1)
 {
-  double unusedFloatArg1;
   double unusedFloatArg2;
   double unusedFloatArg3;
   double unusedFloatArg4;
@@ -642,7 +641,7 @@ void _glNormal3iv_CompExec(glContext, v)
   double incomingFpr8;
   
   ((int (*)())_glNormal3iv_Comp)(glContext,v);
-  ((double (*)())_glNormal3iv_Exec)(glContext,v);
+  ((double (*)())_glNormal3iv_Exec)(glContext,v,forwardedFloatArg1);
   return;
 }
 
@@ -903,7 +902,7 @@ void _glBeginQuery_Exec(glContext, target, id)
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,idThenQueryObject,incomingR6,incomingR7,incomingR8,matrixFuncDirty);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,idThenQueryObject,incomingR6,incomingR7,incomingR8,matrixFuncDirty,f1AfterCall);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -1035,7 +1034,7 @@ void _glEndQuery_Exec(int glContext,int target,double forwardedFloatArg1ThenCall
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixFuncDirty,forwardedFloatArg1ThenCalleeResult);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {

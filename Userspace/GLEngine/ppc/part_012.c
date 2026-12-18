@@ -33,7 +33,7 @@ int _glColor4us_Comp(glContext, red, green, blue, alpha)
 }
 
 /* _glColor4us_Exec @ 0x5d254 (204 bytes) */
-double _glColor4us_Exec(int glContext,uint red,uint green,uint blue,uint alpha)
+double _glColor4us_Exec(int glContext,uint red,uint green,uint blue,uint alpha,double f1ThenHookF1Result)
 {
   double unusedFloatArg2;
   double unusedFloatArg3;
@@ -84,7 +84,7 @@ void _glColor4us_CompExec(glContext, red, green, blue, alpha)
   double incomingFpr8;
   
   ((int (*)())_glColor4us_Comp)(glContext,red,green,blue,alpha);
-  ((double (*)())_glColor4us_Exec)(glContext,red,green,blue,alpha);
+  ((double (*)())_glColor4us_Exec)(glContext,red,green,blue,alpha,forwardedFloatArg1);
   return;
 }
 
@@ -108,7 +108,7 @@ int _glColor4usv_Comp(glContext, v)
 }
 
 /* _glColor4usv_Exec @ 0x5d458 (220 bytes) */
-double _glColor4usv_Exec(int glContext,ushort *v)
+double _glColor4usv_Exec(int glContext,ushort *v,double forwardedFloatArg1)
 {
   double unusedFloatArg2;
   double unusedFloatArg3;
@@ -156,7 +156,7 @@ void _glColor4usv_CompExec(glContext, v)
   double incomingFpr8;
   
   ((int (*)())_glColor4usv_Comp)(glContext,v);
-  ((double (*)())_glColor4usv_Exec)(glContext,v);
+  ((double (*)())_glColor4usv_Exec)(glContext,v,incomingFpr1);
   return;
 }
 

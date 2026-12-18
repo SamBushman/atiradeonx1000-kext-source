@@ -752,7 +752,7 @@ void _gleFeedbackTrianglesFunc_body(glContext)
           if (lightingActive) {
             forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x4de8))(glContext, vertexCursor, vertexCountThenLastTriangleStart);
           }
-          ((double (*)())_gleFeedbackTriangles)(glContext,vertexCursor,vertexCountThenLastTriangleStart,*(ushort *)(glContext + 0x34d0) - 0x1b00)
+          ((double (*)())_gleFeedbackTriangles)(glContext,vertexCursor,vertexCountThenLastTriangleStart,*(ushort *)(glContext + 0x34d0) - 0x1b00,forwardedFloatArg1)
           ;
         }
         else {
@@ -803,7 +803,7 @@ lightRunVertices:
                 else {
                   facePolygonMode = *(ushort *)(glContext + 0x34d2);
                 }
-                forwardedFloatArg1 = (double)((double (*)())_gleFeedbackTriangles)(glContext,runStart,runVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00);
+                forwardedFloatArg1 = (double)((double (*)())_gleFeedbackTriangles)(glContext,runStart,runVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00,forwardedFloatArg1);
               }
             }
             vertexCursor = clipFlagsThenResumeCursor;

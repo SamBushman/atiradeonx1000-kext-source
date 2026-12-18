@@ -43,6 +43,8 @@ for f in sorted(glob.glob(cdir + '/part_*.c')):
     s = open(f, errors='replace').read()
     for m in re.finditer(r'(?m)^/\* (\S+) @ 0x([0-9a-f]+) \((\d+) bytes\) \*/\n((?:[^\n]*\n)*?)\{\n', s):
         FUNCS[int(m.group(2), 16)] = dict(name=m.group(1), size=int(m.group(3)), file=f, hdr=m.group(4))
+RETF = {}
+for _e, _f in FUNCS.items(): RETF[_e] = bool(re.match(r'\s*(?:double|float)\b', _f['hdr']))
 def split_params(hdr):
     m = re.match(r'(?s)(.*?\b(\w+)\()(.*)\)\s*$', hdr.strip())
     if not m: return None
@@ -102,7 +104,8 @@ def fdefuse(i, livein_of, name):
                 if t not in _ext: _ext[t] = ext_effect(t)
                 return set(), set(_ext[t][1])
         return set(), set()
-    if op in ('blr', 'nop'): return set(), set()
+    if op == 'blr': return set(), ({1} if RETF.get(CUR[0]) else set())      # a function returning double/float returns f1: the incoming f1 flows out when nothing writes it
+    if op == 'nop': return set(), set()
     if op.startswith('stf'): return set(), set(regs[:1])
     if op.startswith('lf'): return set(regs[:1]), set()
     if op.startswith('fc') or op.startswith('fcmp'): return set(), set(regs[-2:]) if len(regs) >= 2 else set(regs)
@@ -202,7 +205,7 @@ for fn, nms in byfile.items():
         i = s.find('\n' + old + '\n{\n')
         if i < 0: print('NOT FOUND', nm, file=sys.stderr); continue
         bodystart = i + len(old) + 4; bodyend = s.find('\n}\n', bodystart); body = s[bodystart:bodyend if bodyend > 0 else len(s)]
-        keepraw = [r for r in raw if not re.search(r'(?m)^\s*[\w \*]+\b' + re.escape(r.split()[-1]) + r'\s*(?:;|=|\[)', body)]   # a local of that name already exists (name collision)
+        keepraw = [r for r in raw if not re.search(r'(?m)^\s*(?:(?:unsigned|signed|const|volatile|static)\s+)*(?:double|float|int|uint|char|short|long|byte|ushort|ulong|bool|undefined\d?|longlong|ulonglong|u?int\d+_t)\s+\**' + re.escape(r.split()[-1]) + r'\s*(?:;|=|\[|,)', body)]   # a local of that name already exists (name collision)
         decl = ''.join('  %s;\n' % r for r in keepraw)       # one declaration per line, like the corpus (the link stage's duplicate-declaration cleanup parses line by line)
         s = s[:i+1] + new + '\n{\n' + decl + s[bodystart:]; cnt += 1
     open(fn, 'w').write(s)
