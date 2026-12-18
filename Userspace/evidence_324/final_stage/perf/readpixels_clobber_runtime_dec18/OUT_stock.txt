@@ -1,0 +1,203 @@
+== repro_g7O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  FRAMEWORD sp+8: 00002358 -> 000023f0
+  FRAMEWORD sp+28: 00000000 -> 00000008
+  FRAMEWORD sp+36: 00000001 -> 00000008
+  FRAMEWORD sp+40: bffffd44 -> 00002de0
+  FRAMEWORD sp+44: bffffd10 -> bffffd44
+  FRAMEWORD sp+48: bffffd08 -> bffffa7c
+  FRAMEWORD sp+52: 012eb1a0 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000007
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022b0 -> 000023f0
+  FRAMEWORD sp+28: 00002f08 -> 00000008
+  FRAMEWORD sp+32: 00002e84 -> 00002f08
+  FRAMEWORD sp+36: 00000008 -> 00002f08
+  FRAMEWORD sp+40: 00000000 -> 00002de0
+  FRAMEWORD sp+44: bffffa50 -> 00000000
+  FRAMEWORD sp+48: 0024a040 -> bffffa7c
+  FRAMEWORD sp+52: 0024e040 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000008
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022b0 -> 000023f0
+  FRAMEWORD sp+28: 00002f1c -> 00000008
+  FRAMEWORD sp+32: 00002e84 -> 00002f1c
+  FRAMEWORD sp+36: 00000009 -> 00002f1c
+  FRAMEWORD sp+40: 00000000 -> 00002de0
+  FRAMEWORD sp+44: bffffa50 -> 00000000
+  FRAMEWORD sp+48: 0024a040 -> bffffa7c
+  FRAMEWORD sp+52: 0024e040 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000008
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022b0 -> 000023f0
+  FRAMEWORD sp+28: 00002f30 -> 00000008
+  FRAMEWORD sp+32: 00002e84 -> 00002f30
+  FRAMEWORD sp+36: 00000009 -> 00002f30
+  FRAMEWORD sp+40: 00000000 -> 00002de0
+  FRAMEWORD sp+44: bffffa50 -> 00000000
+  FRAMEWORD sp+48: 0024a040 -> bffffa7c
+  FRAMEWORD sp+52: 0024e040 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000008
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 000022b0 -> 000023f0
+  FRAMEWORD sp+28: 00002f44 -> 00000008
+  FRAMEWORD sp+32: 00002e84 -> 00002f44
+  FRAMEWORD sp+36: 00000009 -> 00002f44
+  FRAMEWORD sp+40: 00000000 -> 00002de0
+  FRAMEWORD sp+44: bffffa50 -> 00000000
+  FRAMEWORD sp+48: 01355040 -> bffffa7c
+  FRAMEWORD sp+52: 01455040 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000008
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 000022b0 -> 000023f0
+  FRAMEWORD sp+28: 00002f58 -> 00000008
+  FRAMEWORD sp+32: 00002e84 -> 00002f58
+  FRAMEWORD sp+36: 00000009 -> 00002f58
+  FRAMEWORD sp+40: 00000000 -> 00002de0
+  FRAMEWORD sp+44: bffffa50 -> 00000000
+  FRAMEWORD sp+48: 01355040 -> bffffa7c
+  FRAMEWORD sp+52: 01455040 -> 00000030
+  FRAMEWORD sp+76: 00000000 -> 00000008
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa50 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
+== repro_g7O1
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  FRAMEWORD sp+8: 00002358 -> 000023b0
+  FRAMEWORD sp+28: 9370a114 -> 00000008
+  FRAMEWORD sp+32: bffffa60 -> 9370a114
+  FRAMEWORD sp+36: 00000000 -> 9370a114
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: 00002ac4 -> 00000008
+  FRAMEWORD sp+48: 00002adc -> bffffa1c
+  FRAMEWORD sp+52: 00003018 -> 00000002
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022fc -> 000023b0
+  FRAMEWORD sp+28: 00002b38 -> 00000008
+  FRAMEWORD sp+32: 00002940 -> 00002b38
+  FRAMEWORD sp+36: 00000008 -> 00002b38
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: bffff9f0 -> 00000008
+  FRAMEWORD sp+48: 0024a040 -> bffffa1c
+  FRAMEWORD sp+52: 0024e040 -> 00000002
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022fc -> 000023b0
+  FRAMEWORD sp+28: 00002b4c -> 00000008
+  FRAMEWORD sp+32: 00002940 -> 00002b4c
+  FRAMEWORD sp+36: 00000008 -> 00002b4c
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: bffff9f0 -> 00000008
+  FRAMEWORD sp+48: 0024a040 -> bffffa1c
+  FRAMEWORD sp+52: 0024e040 -> 00000002
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x24a040..0x24e040 pack=1)
+  FRAMEWORD sp+8: 000022fc -> 000023b0
+  FRAMEWORD sp+28: 00002b60 -> 00000008
+  FRAMEWORD sp+32: 00002940 -> 00002b60
+  FRAMEWORD sp+36: 00000008 -> 00002b60
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: bffff9f0 -> 00000008
+  FRAMEWORD sp+48: 0024a040 -> bffffa1c
+  FRAMEWORD sp+52: 0024e040 -> 00000002
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 000022fc -> 000023b0
+  FRAMEWORD sp+28: 00002b74 -> 00000008
+  FRAMEWORD sp+32: 00002940 -> 00002b74
+  FRAMEWORD sp+36: 00000008 -> 00002b74
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: bffff9f0 -> 00000008
+  FRAMEWORD sp+48: 01355040 -> bffffa1c
+  FRAMEWORD sp+52: 01455040 -> 00000002
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 000022fc -> 000023b0
+  FRAMEWORD sp+28: 00002b88 -> 00000008
+  FRAMEWORD sp+32: 00002940 -> 00002b88
+  FRAMEWORD sp+36: 00000008 -> 00002b88
+  FRAMEWORD sp+40: 00000000 -> 0000290c
+  FRAMEWORD sp+44: bffff9f0 -> 00000008
+  FRAMEWORD sp+48: 01355040 -> bffffa1c
+  FRAMEWORD sp+52: 01455040 -> 00000002
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=8 guard_bytes_changed=0  (sp=0xbffff9f0 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
+== repro_g40O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  FRAMEWORD sp+8: 00002ddc -> 00002e78
+  FRAMEWORD sp+28: bffffd08 -> 00000008
+  FRAMEWORD sp+32: 00003878 -> bffffd08
+  FRAMEWORD sp+36: 012eb1a0 -> bffffd08
+  FRAMEWORD sp+40: bffffad0 -> 000036e0
+  FRAMEWORD sp+44: 00002888 -> 00000008
+  FRAMEWORD sp+48: bffffad0 -> 00000008
+  FRAMEWORD sp+52: 00000000 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x22a040..0x22e040 pack=1)
+  FRAMEWORD sp+8: 00002d28 -> 00002e78
+  FRAMEWORD sp+28: 00003a38 -> 00000008
+  FRAMEWORD sp+32: 000039b4 -> 00003a38
+  FRAMEWORD sp+36: 00000009 -> 00003a38
+  FRAMEWORD sp+40: 00000000 -> 000036e0
+  FRAMEWORD sp+44: bffffa10 -> 00000008
+  FRAMEWORD sp+48: 0022a040 -> 00000008
+  FRAMEWORD sp+52: 0022e040 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x22a040..0x22e040 pack=1)
+  FRAMEWORD sp+8: 00002d28 -> 00002e78
+  FRAMEWORD sp+28: 00003a4c -> 00000008
+  FRAMEWORD sp+32: 000039b4 -> 00003a4c
+  FRAMEWORD sp+36: 00000009 -> 00003a4c
+  FRAMEWORD sp+40: 00000000 -> 000036e0
+  FRAMEWORD sp+44: bffffa10 -> 00000008
+  FRAMEWORD sp+48: 0022a040 -> 00000008
+  FRAMEWORD sp+52: 0022e040 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x22a040..0x22e040 pack=1)
+  FRAMEWORD sp+8: 00002d28 -> 00002e78
+  FRAMEWORD sp+28: 00003a60 -> 00000008
+  FRAMEWORD sp+32: 000039b4 -> 00003a60
+  FRAMEWORD sp+36: 00000009 -> 00003a60
+  FRAMEWORD sp+40: 00000000 -> 000036e0
+  FRAMEWORD sp+44: bffffa10 -> 00000008
+  FRAMEWORD sp+48: 0022a040 -> 00000008
+  FRAMEWORD sp+52: 0022e040 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 00002d28 -> 00002e78
+  FRAMEWORD sp+28: 00003a74 -> 00000008
+  FRAMEWORD sp+32: 000039b4 -> 00003a74
+  FRAMEWORD sp+36: 00000009 -> 00003a74
+  FRAMEWORD sp+40: 00000000 -> 000036e0
+  FRAMEWORD sp+44: bffffa10 -> 00000008
+  FRAMEWORD sp+48: 01355040 -> 00000008
+  FRAMEWORD sp+52: 01455040 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x1355040..0x1455040 pack=1)
+  FRAMEWORD sp+8: 00002d28 -> 00002e78
+  FRAMEWORD sp+28: 00003a88 -> 00000008
+  FRAMEWORD sp+32: 000039b4 -> 00003a88
+  FRAMEWORD sp+36: 00000009 -> 00003a88
+  FRAMEWORD sp+40: 00000000 -> 000036e0
+  FRAMEWORD sp+44: bffffa10 -> 00000008
+  FRAMEWORD sp+48: 01355040 -> 00000008
+  FRAMEWORD sp+52: 01455040 -> 00000002
+  FRAMEWORD sp+92: 00000000 -> 00000008
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=9 guard_bytes_changed=0  (sp=0xbffffa10 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
