@@ -19,7 +19,7 @@ export FNFUZZ_ARENA_KB=512
 [ "$M" = sc ] && [ "$DF" != "-" ] && awk -F"\t" 'BEGIN{OFS="\t"}{print $1,$2,$2}' $SPECDIR/$DF > $O/$N.sc.data && export FNFUZZ_DATA=$PWD/$O/$N.sc.data   # sc control: data cell of the copy = stock cell (copy lives at stock offsets); head rb address left the copy uninitialised and the control differed (InitializeGlobalPools)
 grep '^#' $L > $O/$N.$M.tsv
 case $M in
- rot) (grep '^#anchor' $L; awk -F'\t' -v n=$N -v K=${ROTK:-1} 'BEGIN{OFS="\t"} /^#/{next} {k++; r[k]=$0; nme[k]=$2; ad[k]=$4} END{for(i=1;i<=k;i++) if(nme[i]==n){j=((i+K-1)%k)+1; m=split(r[i],a,"\t"); a[4]=ad[j]; s=a[1]; for(c=2;c<=m;c++) s=s"\t"a[c]; print s}}' $L) >> $O/$N.$M.tsv; img=$GB;;
+ rot) (grep '^#anchor' $L; awk -F'\t' -v n=$N -v K=${ROTK:-1} -v P=${ROTNAME:-} 'BEGIN{OFS="\t"} /^#/{next} {k++; r[k]=$0; nme[k]=$2; ad[k]=$4} END{for(i=1;i<=k;i++) if(nme[i]==n){j=((i+K-1)%k)+1; if(P!="") for(q=1;q<=k;q++) if(nme[q]==P) j=q; m=split(r[i],a,"\t"); a[4]=ad[j]; s=a[1]; for(c=2;c<=m;c++) s=s"\t"a[c]; print s}}' $L) >> $O/$N.$M.tsv; img=$GB;;
  real) awk -F'\t' -v n=$N '$2==n' $L >> $O/$N.$M.tsv; img=$GB;;
  sc) (grep '^#anchor' $L | awk 'BEGIN{OFS="\t"}{$4=$3;print}'; awk -F'\t' -v n=$N 'BEGIN{OFS="\t"} $2==n{$4=$3;print}' $L) > $O/$N.$M.tsv; img=$SC;;
 esac

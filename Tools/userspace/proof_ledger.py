@@ -430,6 +430,13 @@ def main():
         if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st
 
+    # SMT DIFFERENT counterexamples later contradicted/explained by real runs (calibration of how far to trust a DIFFERENT): smt_comp/diff_explained.tsv corpus function reason evidence
+    _dx = os.path.join(PI, 'smt_comp', 'diff_explained.tsv')
+    if os.path.exists(_dx):
+        for q in read_tsv(_dx):
+            if len(q) >= 4 and not q[0].startswith('#'):
+                f = fn.get((q[0], q[1]))
+                if f is not None: f['notes'].append('SMT DIFFERENT counterexample explained (not a defect): %s; real-run evidence: %s' % (q[2], q[3]))
     # head pairing by mangled C++ name (G nohead_classified.tsv EXACT, Dec 18): a row whose static tier had no head address is an unfinished mapping, not 'no head'
     _hp = os.path.join(PI, 'head_pairing.tsv')
     if os.path.exists(_hp):
