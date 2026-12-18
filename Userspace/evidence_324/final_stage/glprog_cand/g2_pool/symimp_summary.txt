@@ -1,0 +1,4 @@
+symimp real rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+symimp sc rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+symimp rot rc 0 fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+symimp DONE Thu Dec 17 20:19:22 PST 2026

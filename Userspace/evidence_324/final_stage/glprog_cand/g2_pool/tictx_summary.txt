@@ -1,0 +1,4 @@
+tictx sc rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+tictx real rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same sign
+tictx rot rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same sign
+tictx DONE Thu Dec 17 19:56:26 PST 2026

@@ -1,0 +1,4 @@
+pscctx real rc 0 fnfuzz: 6 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+pscctx sc rc 0 fnfuzz: 6 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+pscctx rot rc 0 fnfuzz: 6 functions, 900 trials (each: stock twice + rebuilt); 6 differ, 0 uninformative (always the same sign
+pscctx DONE Thu Dec 17 20:16:36 PST 2026

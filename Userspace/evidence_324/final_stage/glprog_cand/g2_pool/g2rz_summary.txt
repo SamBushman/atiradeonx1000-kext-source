@@ -1,0 +1,4 @@
+g2rz real rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+g2rz sc rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+g2rz rot rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same sign
+g2rz DONE Thu Dec 17 20:19:57 PST 2026

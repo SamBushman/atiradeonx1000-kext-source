@@ -1,0 +1,7 @@
+# G2 `_gPollAllocThreadData` group (28 rows), fork G, Dec 17. Specs: Tests/userspace/glp_g2_spec.txt (pool holder + TSymbol), glp_tint_cpp_spec.txt (F's tint spec + `_cpp`), glp_ppsc_spec.txt (existing). Data: data_g2.tsv (cell, stock addr, head b7 offset; VT_* = PTR_vtable_a7b7c0c0..dc cells, TTYPE_CFF8), data_g2sc.tsv for the stock copy. Same cells/seeds for both images. Run: run_g2.sh KIND TRIALS NAN INTERP SPEC TAG (real/sc/rot, <=2 jobs).
+Results (150 trials per row):
+- rz GetGlobalPoolAllocator, TType__setTypeName (g2 spec): 0 differ, sc 0, rot 2/2 differ -> closed.
+- TPPStreamCompiler getPosition/getVertex/newAddressTemp/newReturnValue/newTemporary (ctx 5, +getMVP imp 6): pscctx/pscimp 0 differ, sc 0, rot 6/6 -> closed (11 rows).
+- TIntermediate addAssign/addLoop (ctx) and addAssign/addLoop/addSymbol/makeAggregate (imp): with glp_tint_spec.txt (no `_cpp`) addAssign DIFFers 34/150 (ctx) and 41/150 (imp): the rebuilt addConversion reads *_cpp+0x158 == 120 (D08 gate) and faults on NULL `_cpp`; stock has no such read (1-trial gdb). With `_cpp` set (glp_tint_cpp_spec.txt, version 110, same cells both images): tictxc/tiimpc 0 differ, sc 0, rot 2/2 and 4/4 differ -> closed (6 rows). The tictx/tiimp files are the superseded no-`_cpp` runs, kept as evidence.
+- __ZN7TSymbolC4ERKS_ (ctx+imp, g2 spec G2SYM/G2NAME): 0 differ, sc 0, rot 0 differ (no rotation effect: NOT closed by the control rule).
+Not built (need deeper object graphs): TVariable__clone, TFunction__clone (ctx+imp), yyparse (imp), TIntermediate addConstantUnion (ctx+imp), addSwizzle (imp).

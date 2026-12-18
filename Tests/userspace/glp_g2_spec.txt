@@ -27,6 +27,26 @@ type P2STRREP 0x4000
 # preprocessor input source: +0 next, +4 scan pointer (== the eof marker for the pop branch)
 type P2INSRC 0x10
   dval 0x04 ptrTo_eofScan_a7b7b010
+# TSymbol copy constructor: this (destination, zeroed), symbol { +4 -> name object { +4 -> chars of a std::string rep (length at -0xc) }, +8 unique id }
+type G2REP 0x80
+  u32 0x00 0 0x20
+  set 0x04 0x40
+  set 0x08 0
+  pick 0x0c 0x41424344 0x61626364 0x30313233
+  pick 0x10 0x41424344 0x61626364 0x30313233
+  pick 0x14 0x41424344 0x61626364 0x30313233
+  pick 0x18 0x41424344 0x61626364 0x30313233
+  pick 0x1c 0x41424344 0x61626364 0x30313233
+  pick 0x20 0x41424344 0x61626364 0x30313233
+  pick 0x24 0x41424344 0x61626364 0x30313233
+  pick 0x28 0x41424344 0x61626364 0x30313233
+type G2NAME 0x10
+  ptr 0x00 G2REP
+  padd 0x04 0x00 0xc
+type G2SYM 0x20
+  ptr 0x04 G2NAME
+  u32 0x08 0 100
+type G2DST 0x20
 # ---- the rows
 func GetGlobalPoolAllocator
 
@@ -77,8 +97,9 @@ func TVariable__clone
 
   gptr _gPollAllocThreadData P2HOLDER
 func __ZN7TSymbolC4ERKS_
-
   gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr G2DST
+  arg 1 ptr G2SYM
 func yyparse
 
   gptr _gPollAllocThreadData P2HOLDER

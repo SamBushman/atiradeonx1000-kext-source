@@ -1,0 +1,4 @@
+tiimpc real rc 0 fnfuzz: 4 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+tiimpc sc rc 0 fnfuzz: 4 functions, 600 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+tiimpc rot rc 0 fnfuzz: 4 functions, 600 trials (each: stock twice + rebuilt); 4 differ, 0 uninformative (always the same sign
+tiimpc DONE Thu Dec 17 20:22:55 PST 2026

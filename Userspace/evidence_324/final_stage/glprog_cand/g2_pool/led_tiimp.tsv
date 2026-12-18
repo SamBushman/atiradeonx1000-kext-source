@@ -1,0 +1,5 @@
+#anchor	_AddAtom	97b85cd8	dc90
+95	TIntermediate__addAssign	97b8d63c	18ef0	640	pnppn	v
+100	TIntermediate__addLoop	97b902c4	17520	140	ppppin	v
+94	TIntermediate__addSymbol	97b8cb6c	16250	376	pnppn	v
+97	TIntermediate__makeAggregate	97b8f664	16ce0	632	ppn	v
