@@ -6,7 +6,7 @@
 # instruction stream differs between the old head and the new image (Tools/userspace/image_stream_diff.py), the priority list; SET=all the full row set.  Output $HOME/rung3/gleng_rerun_<TAG>/.
 ulimit -u 280; export PATH=/usr/local/bin:/usr/local/opt/ld64/bin:$PATH; U=$HOME/rung3; TAG=${1:?tag}; I=${2:?image}; D=${3:?ledgerdir}; T=${4:-100}; SET=${5:-changed}
 O=$U/gleng_rerun_${TAG}_$SET; mkdir -p $O; C=$U/proof_h/cov; S=$U/gleng_fz/GLEngine_stockcopy; Z=$U/gleng_fz; SFX=""; [ $SET = changed ] && SFX="_changed"
-cp $S $O/stockcopy; sh $U/rotate_crashlogs.sh 2>/dev/null
+cp $S $O/stockcopy; md5 -q $S > $O/stock_md5.txt; md5 -q $I > $O/image_md5.txt; sh $U/gleng_fz/rotate_crashlogs.sh 2>/dev/null
 ENV="FNFUZZ_LISTCTX=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_ALARM_US=3000000 FNFUZZ_TRIALLOG_EVERY=20"
 for L in plain27 ctx30; do
   LED=$D/${L}_${TAG}${SFX}.tsv; BL=$C/gl_blocks.tsv; [ $L = ctx30 ] && BL=$C/gl_blocks_ctx30.tsv
