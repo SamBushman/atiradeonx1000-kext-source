@@ -13,6 +13,7 @@
  * point into the image itself are replaced by a marker first (the two images have different layouts). The stock image is run twice per trial: a trial in which
  * the stock disagrees with itself (uninitialised stack, time, heap addresses) is dropped as nondeterministic.
  * Output: one line per function with a difference, a summary, RESULT. A function whose every trial ended in a signal in both images is reported as uninformative. */
+#include <ctype.h>
 #include "safe_fork.h"
 #include "triallog_sync.h"
 #include <stdio.h>
@@ -163,15 +164,26 @@ static int spawn_import(const char *n) {
    FNFUZZ_OUTBUF="name:ptrarg:lenarg[,...]"  an output buffer of the import is filled with seeded pattern bytes (same in both images) before return; `*K` as above.
    FNFUZZ_REPLYSEED=k                  mixes k into the per-trial PRNG: reply sets 0, 1, 2, 3 ... give different (still identical-in-both-images) answers and out-buffer patterns. */
 static int fault_alloc;
-static struct { char name[48]; unsigned n, val; int is_null; char tname[48]; } fault_tab[16]; static unsigned gb_build_named(const char *tname);
+/* OUT-parameter stores (fork G, Dec 18, for F's STACK-DEPENDENT specs): a FNFUZZ_STUBFN / FNFUZZ_FAULT value may carry `/rK+0xOFF=0xHEX[/rK+0xOFF=0xHEX..]`: on that (counted) stubbed or faulted call, after the return is chosen,
+   the HEX bytes (big-endian, 1..16) are copied to (value of argument register rK at call entry) + OFF, in both images (the stubbed callee 'wrote through a pointer argument'; an SP-relative poke would be wrong, the frame layouts differ). */
+typedef struct { int reg; unsigned off; unsigned char b[16]; int n; } outst_t;
+static int parse_outs(const char *p, outst_t *o, int max) {   /* p points at the first '/' (or at the end); returns the number of stores */
+    int k = 0; while (p && *p == '/' && k < max) { p++; if (*p != 'r') break; p++; int reg = (int)strtol(p, (char **)&p, 10); if (reg < 3 || reg > 10 || *p != '+') break; p++;
+        unsigned off = (unsigned)strtoul(p, (char **)&p, 0); if (*p != '=') break; p++; if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) p += 2;
+        const char *h = p; int nd = 0; while (isxdigit((unsigned char)*h)) { h++; nd++; } if (nd == 0 || nd > 32) break; int nb = (nd + 1) / 2; o[k].reg = reg; o[k].off = off; o[k].n = nb;
+        for (int i = 0; i < nb; i++) { int hi = nd - 2 * (nb - i), lo = hi + 1; unsigned v = 0; if (hi >= 0) { char c = p[hi]; v = (c <= '9' ? c - '0' : (c | 32) - 'a' + 10) << 4; } { char c = p[lo]; v |= (c <= '9' ? c - '0' : (c | 32) - 'a' + 10); } o[k].b[i] = (unsigned char)v; }
+        p = h; k++; }
+    return k; }
+static void apply_outs(const outst_t *o, int n, const unsigned *regs) { for (int i = 0; i < n; i++) { unsigned base = regs[o[i].reg - 3]; if (base) memcpy((void *)(uintptr_t)(base + o[i].off), o[i].b, o[i].n); } }
+static struct { char name[48]; unsigned n, val; int is_null; char tname[48]; outst_t outs[4]; int nouts; } fault_tab[16]; static unsigned gb_build_named(const char *tname);
 static int nfault, fault_last;   /* tname: value form `*TYPE` = the address of a fresh graph-spec node of that type (built when the call is faulted) */
 static struct { char name[48]; int ptr, len, lenptr; } bufarg_tab[16], outbuf_tab[16]; static int nbufarg, noutbuf;
 static unsigned cnt_stub[160], replyseed, fault_hits;
 static void load_fault(void) {
     const char *e[2] = { getenv("FNFUZZ_FAULT"), getenv("FNFUZZ_FORCE") }; replyseed = getenv("FNFUZZ_REPLYSEED") ? (unsigned)strtoul(getenv("FNFUZZ_REPLYSEED"), 0, 0) : 0;
     for (int w = 0; w < 2; w++) { if (!e[w]) continue; char buf[512]; snprintf(buf, sizeof buf, "%s", e[w]);
-        for (char *t = strtok(buf, ","); t && nfault < 16; t = strtok(NULL, ",")) { char nm[48], v[32]; unsigned n = 0; if (w == 0 ? sscanf(t, "%47[^:]:%u:%31s", nm, &n, v) != 3 : sscanf(t, "%47[^:]:%31s", nm, v) != 2) continue;
-            snprintf(fault_tab[nfault].name, 48, "%s", nm[0] == '_' ? nm + 1 : nm); fault_tab[nfault].n = n; fault_tab[nfault].is_null = !strcmp(v, "NULL"); fault_tab[nfault].val = fault_tab[nfault].is_null || v[0] == '*' ? 0 : (unsigned)strtoul(v, 0, 16); fault_tab[nfault].tname[0] = 0; if (v[0] == '*') snprintf(fault_tab[nfault].tname, 48, "%s", v + 1); nfault++;
+        for (char *t = strtok(buf, ","); t && nfault < 16; t = strtok(NULL, ",")) { char nm[48], v[128]; unsigned n = 0; if (w == 0 ? sscanf(t, "%47[^:]:%u:%127s", nm, &n, v) != 3 : sscanf(t, "%47[^:]:%127s", nm, v) != 2) continue;
+            snprintf(fault_tab[nfault].name, 48, "%s", nm[0] == '_' ? nm + 1 : nm); fault_tab[nfault].n = n; fault_tab[nfault].is_null = !strcmp(v, "NULL"); fault_tab[nfault].val = fault_tab[nfault].is_null || v[0] == '*' ? 0 : (unsigned)strtoul(v, 0, 16); fault_tab[nfault].tname[0] = 0; fault_tab[nfault].nouts = 0; { char *sl = strchr(v, '/'); if (sl) { fault_tab[nfault].nouts = parse_outs(sl, fault_tab[nfault].outs, 4); *sl = 0; } } fault_tab[nfault].is_null = !strcmp(v, "NULL"); fault_tab[nfault].val = fault_tab[nfault].is_null || v[0] == '*' ? 0 : (unsigned)strtoul(v, 0, 16); if (v[0] == '*') snprintf(fault_tab[nfault].tname, 48, "%s", v + 1); nfault++;
             if (!strcmp(nm, "malloc") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc")) fault_alloc = 1; } }
     for (int w = 0; w < 2; w++) { const char *x = getenv(w ? "FNFUZZ_OUTBUF" : "FNFUZZ_BUFARG"); if (!x) continue; char buf[512]; snprintf(buf, sizeof buf, "%s", x);
         for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) { char nm[48], l[16]; int pa; if (sscanf(t, "%47[^:]:%d:%15s", nm, &pa, l) != 3) continue; int *cnt = w ? &noutbuf : &nbufarg; if (*cnt >= 16) break;
@@ -271,7 +283,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
           if (!strcmp(nm, "malloc")) return (unsigned)(uintptr_t)malloc(a[0]);
           if (!strcmp(nm, "calloc")) return (unsigned)(uintptr_t)calloc(a[0], a[1]);
           return (unsigned)(uintptr_t)realloc((void *)(uintptr_t)a[0], a[1]); }
-      if (fault_for(idx, cnt_stub[idx], &fv, &fnull)) { if (fault_tab[fault_last].tname[0]) fv = gb_build_named(fault_tab[fault_last].tname); if (getenv("FNFUZZ_FAULTLOG")) fprintf(stderr, "FAULTHIT %s call %u -> %x img %d\n", nm, cnt_stub[idx], fv, cur_img);   /* also in graph-spec mode (fork G, Dec 18: it was skipped there, so FNFUZZ_FAULT never applied under FNFUZZ_GRAPHSPEC): the faulted call returns the value/NULL before the arena-heap stub */ fault_hits++; for (int q = 0; q < noutbuf; q++) (void)q; return fv; } }
+      if (fault_for(idx, cnt_stub[idx], &fv, &fnull)) { if (fault_tab[fault_last].tname[0]) fv = gb_build_named(fault_tab[fault_last].tname); apply_outs(fault_tab[fault_last].outs, fault_tab[fault_last].nouts, a); if (getenv("FNFUZZ_FAULTLOG")) fprintf(stderr, "FAULTHIT %s call %u -> %x img %d\n", nm, cnt_stub[idx], fv, cur_img);   /* also in graph-spec mode (fork G, Dec 18: it was skipped there, so FNFUZZ_FAULT never applied under FNFUZZ_GRAPHSPEC): the faulted call returns the value/NULL before the arena-heap stub */ fault_hits++; for (int q = 0; q < noutbuf; q++) (void)q; return fv; } }
     ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL + (unsigned)idx * 2654435761u + ncalls_c;
     unsigned k = (unsigned)(ret_state >> 40) % 20, r;
     if (k < 5) r = 0; else if (k < 7) r = 1; else if (k < 9) r = 2 + (unsigned)(ret_state >> 20) % 15; else if (k < 10) r = (unsigned)-1; else r = (unsigned)(uintptr_t)(retblk + (((unsigned)(ret_state >> 16) % 0x1000) & ~3u));
@@ -981,10 +993,13 @@ static void guard_install(int img) {
 }
 
 /* FNFUZZ_STUBFN call-count schedule (see child()): stubfn_asm is entered by `bctr` from a per-function trampoline with the function index in r12 and the original caller's lr intact; it calls stubfn_c(idx), whose value is the stubbed function's return. */
-static struct { int fn; unsigned n, val; int tix; } *stubfn_sch; static int stubfn_ns; static unsigned *stubfn_cnt;
+static struct { int fn; unsigned n, val; int tix; outst_t outs[4]; int nouts; } *stubfn_sch; static int stubfn_ns; static unsigned *stubfn_cnt;
 static void stubfn_set(void *sch, int ns, unsigned *cnt) { stubfn_sch = sch; stubfn_ns = ns; stubfn_cnt = cnt; }
-unsigned stubfn_c(unsigned idx) { unsigned c = ++stubfn_cnt[idx], last = 0; int any = 0; for (int q = 0; q < stubfn_ns; q++) if ((unsigned)stubfn_sch[q].fn == idx) { last = stubfn_sch[q].val; any = 1; if (stubfn_sch[q].n == c || stubfn_sch[q].n == 0) return stubfn_sch[q].tix ? gb_build(&gtypes[stubfn_sch[q].tix - 1], 0) : stubfn_sch[q].val; } return any ? last : 0; }
-__asm__(".text\n\t.globl _stubfn_asm\n_stubfn_asm:\n\tmflr r0\n\tstw r0,8(r1)\n\tstwu r1,-64(r1)\n\tmr r3,r12\n\tbl _stubfn_c\n\taddi r1,r1,64\n\tlwz r0,8(r1)\n\tmtlr r0\n\tblr\n");
+unsigned stubfn_c(unsigned idx, unsigned *regs) { unsigned c = ++stubfn_cnt[idx], last = 0; int any = 0; for (int q = 0; q < stubfn_ns; q++) if ((unsigned)stubfn_sch[q].fn == idx) { last = stubfn_sch[q].val; any = 1; if (stubfn_sch[q].n == c || stubfn_sch[q].n == 0) { apply_outs(stubfn_sch[q].outs, stubfn_sch[q].nouts, regs); return stubfn_sch[q].tix ? gb_build(&gtypes[stubfn_sch[q].tix - 1], 0) : stubfn_sch[q].val; } } return any ? last : 0; }
+unsigned pk_tab[1 + 2 * 32]; void *pk_fn;   /* FNFUZZ_STACKPOKE table {count, (off, byte)...} and the function the thunk jumps to */
+__asm__(".text\n\t.globl _poke_thunk\n_poke_thunk:\n\tlis r12,ha16(_pk_tab)\n\tla r12,lo16(_pk_tab)(r12)\n\tlwz r11,0(r12)\n\tmtctr r11\n\taddi r12,r12,4\n1:\n\tlwz r11,0(r12)\n\tlbz r0,7(r12)\n\tadd r11,r11,r1\n\tstb r0,0(r11)\n\taddi r12,r12,8\n\tbdnz 1b\n\tlis r12,ha16(_pk_fn)\n\tlwz r12,lo16(_pk_fn)(r12)\n\tmtctr r12\n\tbctr\n");
+extern char poke_thunk[]; static void *poke_thunk_addr(void) { return (void *)poke_thunk; }
+__asm__(".text\n\t.globl _stubfn_asm\n_stubfn_asm:\n\tmflr r0\n\tstw r0,8(r1)\n\tstwu r1,-96(r1)\n\tstw r3,32(r1)\n\tstw r4,36(r1)\n\tstw r5,40(r1)\n\tstw r6,44(r1)\n\tstw r7,48(r1)\n\tstw r8,52(r1)\n\tstw r9,56(r1)\n\tstw r10,60(r1)\n\tmr r3,r12\n\taddi r4,r1,32\n\tbl _stubfn_c\n\taddi r1,r1,96\n\tlwz r0,8(r1)\n\tmtlr r0\n\tblr\n");
 extern void stubfn_asm(void);
 static int nohandlers;
 static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
@@ -1062,10 +1077,10 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
        (`li r3,VALUE ; blr`, lis/ori for a value outside -32768..32767). `NAME:N:VALUE`: the Nth call (1-based, counted per trial in the image under test; N=0 = every call) returns VALUE; several entries for one function make a schedule; a call with
        no entry of its own returns the VALUE of the LAST entry listed for that function. The counting form patches the entry with `lis r12,hi ; ori r12,r12,lo ; mtctr r12 ; bctr` (16 bytes: the function must be at least 16 bytes) to a per-function
        trampoline (`li r12,IDX ; lis r11 ; ori r11 ; mtctr r11 ; bctr` to stubfn_asm, which calls stubfn_c(IDX) with the caller's lr). The page is made private copy-on-write first (as the guard sites do); every trial is a fresh fork. */
-    { const char *sp = getenv("FNFUZZ_STUBFN"); static unsigned sfn_ea[32]; static int sfn_nfn; static struct { int fn; unsigned n, val; int tix; } sfn_sch[64]; static int sfn_ns; static unsigned sfn_cnt[32]; sfn_nfn = 0; sfn_ns = 0; memset(sfn_cnt, 0, sizeof sfn_cnt);
+    { const char *sp = getenv("FNFUZZ_STUBFN"); static unsigned sfn_ea[32]; static int sfn_nfn; static struct { int fn; unsigned n, val; int tix; outst_t outs[4]; int nouts; } sfn_sch[64]; static int sfn_ns; static unsigned sfn_cnt[32]; sfn_nfn = 0; sfn_ns = 0; memset(sfn_cnt, 0, sizeof sfn_cnt);
       unsigned *tramp = NULL;
       while (sp && *sp) { char sp_[160]; int k = 0; while (*sp && *sp != ',' && k < 159) sp_[k++] = *sp++; sp_[k] = 0; if (*sp == ',') sp++;
-        char *col = strrchr(sp_, ':'); if (!col) continue; *col = 0; unsigned val = col[1] == '*' ? 0 : (unsigned)strtoul(col + 1, NULL, 0); int tix = col[1] == '*' ? (int)(gfind_type(col + 2) - gtypes) + 1 : 0; unsigned cnt = 0; int has_n = 0; char *c2 = strrchr(sp_, ':'); if (c2) { cnt = (unsigned)strtoul(c2 + 1, NULL, 0); *c2 = 0; has_n = 1; }
+        char *col = strrchr(sp_, ':'); if (!col) continue; *col = 0; outst_t souts[4]; int nsouts = 0; { char *sl = strchr(col + 1, '/'); if (sl) { nsouts = parse_outs(sl, souts, 4); *sl = 0; } } unsigned val = col[1] == '*' ? 0 : (unsigned)strtoul(col + 1, NULL, 0); int tix = col[1] == '*' ? (int)(gfind_type(col + 2) - gtypes) + 1 : 0; unsigned cnt = 0; int has_n = 0; char *c2 = strrchr(sp_, ':'); if (c2) { cnt = (unsigned)strtoul(c2 + 1, NULL, 0); *c2 = 0; has_n = 1; }
         unsigned long ea = 0; char *eq = strchr(sp_, '=');
         if (eq) { *eq = 0; unsigned sa = (unsigned)strtoul(sp_, NULL, 16), ra = (unsigned)strtoul(eq + 1, NULL, 16); ea = cur_img ? g_ap[1] + (ra - g_areb) : g_ap[0] + (sa - g_astock); }
         else for (int c = 0; c < g_nc; c++) if (!strcmp(g_cs[c].name, sp_)) { ea = cur_img ? g_ap[1] + (g_cs[c].reb_off - g_areb) : g_ap[0] + (g_cs[c].stock_addr - g_astock); break; }
@@ -1084,7 +1099,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
                 t[0] = 0x39800000u | (unsigned)fi; t[1] = 0x3d600000u | (h >> 16); t[2] = 0x616b0000u | (h & 0xffff); t[3] = 0x7d6903a6u; t[4] = 0x4e800420u;
                 for (int q = 0; q < 5; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&t[q]) : "memory");
                 w[n++] = 0x3d800000u | (tr >> 16); w[n++] = 0x618c0000u | (tr & 0xffff); w[n++] = 0x7d8903a6u; w[n++] = 0x4e800420u; }
-            if (sfn_ns >= 64) { fprintf(stderr, "FNFUZZ_STUBFN: too many schedule entries\n"); _exit(2); } sfn_sch[sfn_ns].fn = fi; sfn_sch[sfn_ns].n = cnt; sfn_sch[sfn_ns].val = val; sfn_sch[sfn_ns].tix = tix; sfn_ns++;
+            if (sfn_ns >= 64) { fprintf(stderr, "FNFUZZ_STUBFN: too many schedule entries\n"); _exit(2); } sfn_sch[sfn_ns].fn = fi; sfn_sch[sfn_ns].n = cnt; sfn_sch[sfn_ns].val = val; sfn_sch[sfn_ns].tix = tix; sfn_sch[sfn_ns].nouts = nsouts; memcpy(sfn_sch[sfn_ns].outs, souts, sizeof souts); sfn_ns++;
             if (n == 0) continue;
         }
         for (int q = 0; q < n; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&w[q]) : "memory"); __asm__ volatile("sync\n\tisync" : : : "memory"); }
@@ -1095,6 +1110,14 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     if (getenv("FNFUZZ_BENCH") && mode == 0) { int N = atoi(getenv("FNFUZZ_BENCH")); struct timeval t0, t1; unsigned long long acc = 0; ualarm(0, 0); for (int w = 0; w < 50; w++) acc += ((fi_t)fn)(ia[0], ia[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); gettimeofday(&t0, NULL);
         for (int w = 0; w < N; w++) acc += ((fi_t)fn)(ia[0], ia[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); gettimeofday(&t1, NULL);
         fprintf(stderr, "BENCH img %c name %s calls %d us/call %.3f r3 %x\n", cur_img ? 'R' : 'S', (const char *)(uintptr_t)ia[1], N, ((t1.tv_sec - t0.tv_sec) * 1e6 + (t1.tv_usec - t0.tv_usec)) / N, (unsigned)acc); _exit(0); }
+    /* FNFUZZ_STACKPOKE=+0xOFF:HH[,..] (fork G, Dec 18): bytes in the CALLER's frame at entry-SP + OFF (OFF >= 24: the linkage words 0..23 are the back chain / LR save and are refused); applied right before the call, after the fill, in both images, every fill/trial.
+       The call goes through poke_thunk (asm, uses only r0/r11/r12/ctr, no frame): it stores the bytes relative to r1 AFTER the compiler's argument setup (stack words and FP-conversion temporaries of the harness would clobber an earlier poke), then tail-jumps to the function, so the SP it pokes is exactly the entry SP. */
+    { static int spk_done; if (!spk_done) { spk_done = 1; const char *spk = getenv("FNFUZZ_STACKPOKE");
+        if (spk) { char buf[512]; snprintf(buf, sizeof buf, "%s", spk); unsigned n = 0;
+          for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) { unsigned off = 0, hh = 0; if (sscanf(t, "+%i:%x", (int *)&off, &hh) != 2 || off < 24 || off > 0x400 || n >= 32) { fprintf(stderr, "FNFUZZ_STACKPOKE: bad item %s (offset must be positive, >= +24 and <= +0x400, at most 32 bytes)\n", t); _exit(2); }
+            pk_tab[1 + 2 * n] = off; pk_tab[2 + 2 * n] = hh & 0xff; n++; }
+          pk_tab[0] = n; } }
+      if (pk_tab[0]) { pk_fn = fn; fn = (void *)poke_thunk_addr(); } }
     if (mode == 0) { unsigned long long r = ((fi_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); if (getenv("FNFUZZ_RLOG")) fprintf(stderr, "RLOG img %c seed %u r3 %x\n", cur_img ? 'R' : 'S', gs_seed, (unsigned)(r >> 32)); report(0, (unsigned)(r >> 32), (unsigned)r, 0); }
     else { double r = ((fd_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); unsigned long long b; memcpy(&b, &r, 8); report(0, 0, 0, b); }
 }
