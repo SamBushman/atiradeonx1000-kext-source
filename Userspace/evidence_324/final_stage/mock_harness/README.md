@@ -1,0 +1,20 @@
+# Mock + fault harness, offline stage (Dec 18, fork G)
+
+Tools: Tools/userspace/mock_inventory.py (static import inventory of the stock GLDriver rows NO-EVIDENCE / NOT-ESTABLISHED, from proof_ledger PROOF_LEDGER.tsv + extent_check.tsv),
+Tools/userspace/nohead_classify.py (every NO-HEAD row of proof_inputs/static/*.tsv against the head image symbol tables + stock call sites). Stock image md5 5d63b5e3 (GLDriver), head md5 per HEAD_SET.md.
+
+## Inventory (inventory.tsv, import_classes.tsv, summary.txt)
+3,480 rows (2,054 NO-EVIDENCE + 1,426 NOT-ESTABLISHED). Reachable import classes (static `bl` closure through internal callees; stubs resolved from the indirect symbol table, 87 stubs):
+no import at all 1,555 (1,077 + 478) - plain/ctx candidates, no mock needed; libc str/mem 1,531; other (mostly _Unwind_Resume landing pads, keymgr, glg*/glp* library calls) 1,504; alloc 211; iokit 122; libm 74;
+os 103; cf-objc 89; gl-lib 61; lock 21. Rows with an indirect call (bctrl/bctr through a function pointer or vtable) 1,948, of which 463 have no import: **the hardware-facing command emission goes through
+function-pointer tables that a static import closure cannot see**; those rows need the pointed-to function supplied (a mock object graph), not only import stubs. Not resolved statically, listed as such.
+Top direct imports: _Unwind_Resume 306, memset 261, memcpy 100, malloc 44, io_connect_method_scalarI_structureI 30, realloc 28, free 25, io_connect_method_structureI_structureO 12, pthread_mutex_lock/unlock 11/8,
+io_connect_method_scalarI_scalarO 7, IOServiceOpen 3, IOServiceClose 4, IOConnectMapMemory 2.
+concurrency.tsv: the 21 rows reaching pthread_mutex_* / keymgr locks: NOT covered by this harness (single thread), listed for a later multi-threaded test.
+
+## NO-HEAD (nohead_classified.tsv): 783 static-tier rows, not 482 (the count the coordinator quoted is not reproduced; this is all rows with static_class NO-HEAD in proof_inputs/static/*)
+- libGLProgrammability 602: **547 are present in the head under their C++ mangled name** (the static tier compared names without demangling); 55 have no symbol (std:: template instantiations, operator new, save_world/eh_rest_world, _dyld_func_lookup_call_*).
+- GA 40, VA 38, GLDriver 40: Apple crt/atexit machinery (check_cxa_atexit, find_atexit_10_3, get_globals, add_routine, run_routines, atexit_common), keymgr/pic_jump stubs: the head links its own crt; not a transcription finding. Not run.
+- GLEngine 3 (saveFP_from_f19/24/27 millicode), libGL 1 (dyld island): linker-generated.
+- **GLDriver 59 real functions with no head symbol under any name** (Loop*/Lane*/Liveness*/lanesToRgbMask/List__freeAllNodes/LaneMatchTable__eqKeys...; shader-compiler backend). In the stock none has a direct `bl` caller; 20 of the 59 have a data-word pointer in stock (vtable entries: dtors, deleting dtors, clone, getKindName, verify), 39 have neither a direct caller nor a data pointer.
+  Not established: whether the head inlined them, names them differently, or lost them. Per the user directive none is called dead; each gets run in isolation from the stock image (the head side needs the address found by byte/behaviour search or is recorded MISSING).

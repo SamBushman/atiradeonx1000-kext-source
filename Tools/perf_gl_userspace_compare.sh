@@ -7,7 +7,7 @@
 # The first WARMUPS visits per set are run and DISCARDED (kept in OUTDIR/warmup/). Output: OUTDIR/<set>/run<k>_methods.txt ; evaluate with Tools/perf_three_way.py OUTDIR.
 # env: SETS="stock gl2 head stock_aa" (a name ending _aa runs the mode before the underscore), SRC=srchead (G5 source tree under ~/rung3 with the built perf_gl_* programs), SETTLE=20 (s after swap).
 # Never a gld_redirect log in a timed run (#232). Always leave the G5 on gl2 at the end (the default installed set): the script restores it and verifies.
-O=${1:?outdir}; V=${2:-10}; W=${3:-3}; SETS=${SETS:-"stock gl2 head stock_aa"}; SRC=${SRC:-srchead}; SETTLE=${SETTLE:-20}
+O=${1:?outdir}; V=${2:-10}; W=${3:-3}; SETS=${SETS:-"stock gl2 head stock_aa"}; SRC=${SRC:-src_g324}; SETTLE=${SETTLE:-20}
 PROGS="features pipeline scale statechange upload"
 mkdir -p "$O/warmup"; for s in $SETS; do mkdir -p "$O/$s"; done
 mode_of() { case $1 in *_aa) echo ${1%_aa};; *) echo $1;; esac; }

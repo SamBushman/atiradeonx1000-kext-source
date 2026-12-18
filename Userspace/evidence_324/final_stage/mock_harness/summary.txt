@@ -1,0 +1,83 @@
+rows in states ['NO-EVIDENCE', 'NOT-ESTABLISHED']: 3480; stubs resolved: 87
+rows by class (any reachable import of the class):
+  NO-EVIDENCE alloc 118
+  NO-EVIDENCE cf-objc 70
+  NO-EVIDENCE gl-lib 42
+  NO-EVIDENCE iokit 64
+  NO-EVIDENCE libc-str 633
+  NO-EVIDENCE libm 59
+  NO-EVIDENCE lock 7
+  NO-EVIDENCE none 1077
+  NO-EVIDENCE os 58
+  NO-EVIDENCE other 762
+  NOT-ESTABLISHED alloc 93
+  NOT-ESTABLISHED cf-objc 19
+  NOT-ESTABLISHED gl-lib 19
+  NOT-ESTABLISHED iokit 58
+  NOT-ESTABLISHED libc-str 898
+  NOT-ESTABLISHED libm 15
+  NOT-ESTABLISHED lock 14
+  NOT-ESTABLISHED none 478
+  NOT-ESTABLISHED os 45
+  NOT-ESTABLISHED other 742
+top direct imports:
+    306 Unwind_Resume
+    261 memset
+    100 memcpy
+     44 malloc
+     30 io_connect_method_scalarI_structureI
+     28 realloc
+     25 free
+     12 io_connect_method_structureI_structureO
+     11 pthread_mutex_lock
+     11 strlen
+      8 calloc
+      8 pthread_mutex_unlock
+      7 io_connect_method_scalarI_scalarO
+      6 keymgr_set_and_unlock_processwide_ptr
+      6 floor
+      6 pow
+      6 setjmp
+      5 glgConvertType
+      5 glgProcessPixels
+      5 memcmp
+      5 strcpy
+      4 keymgr_get_and_lock_processwide_ptr
+      4 IOServiceClose
+      4 log
+      4 strcat
+      3 strcmp
+      3 IOServiceOpen
+      3 glpFreePPShaderLinearize
+      3 glpFreePPShaderToProgram
+      3 memmove
+      3 sqrt
+      2 IOConnectMapMemory
+      2 CFStringCreateWithCString
+      2 CFRelease
+      2 strchr
+      2 puts
+      2 glpPPShaderLinearize
+      2 vfree
+      2 strncmp
+      1 dlopen
+      1 dlsym
+      1 pthread_mutexattr_init
+      1 pthread_mutexattr_settype
+      1 pthread_mutex_init
+      1 pthread_mutex_destroy
+      1 getenv
+      1 frexp
+      1 round
+      1 ceil
+      1 CFNotificationCenterGetDistributedCenter
+      1 CFNotificationCenterRemoveObserver
+      1 getpid
+      1 popen
+      1 fgets
+      1 index
+      1 rindex
+      1 strlcpy
+      1 pclose
+      1 glgPixelCenters
+      1 CFDictionaryGetValue
