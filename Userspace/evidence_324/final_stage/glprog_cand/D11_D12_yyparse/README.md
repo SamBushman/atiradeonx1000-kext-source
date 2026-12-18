@@ -32,3 +32,17 @@ Findings:
 * Which of `extensionErrorCheck`, `findFunction`, `convertImplicitCallArgs`, `getAsConstantUnion`, `yy_create_buffer` are reached: the function-argument
   case (`g(1)`) has r3 0/0 and I did not separate its tree words from the 120 info-log residue; `findFunction` overload-retry not shown.
 * Only global-scope declarations (empty symbol table in the hand-built context); no expression-position array constructors (D12 says not covered).
+
+## Update (coordinator 01:20)
+* **D12 gating, quoted:** DEVIATIONS.md D12: "array constructors, initialisers, length() (parser tables part_006.c, regenerated grammar rules 216-220) |
+  BACKPORT | absent | works under 120 (initialiser forms; expression-position constructors not covered)". The probe rows (Tests/gl/glsl_probe.c
+  lines 96, 97, 120) are all `#version 120`; no row and no text says the grammar must REJECT them at 110. The head accepts at 110 as well (r3 0 at both
+  versions; the rules 216-220 are plain grammar-table entries, not read from `_cpp+0x158`). So: documented only as "works under 120"; acceptance at 110 is an
+  **undocumented widening**, not contradicted by any documented row. Recommend: reword D12 ("accepted at any version") or gate it; not filed as a defect.
+* **The 120 digest difference near arena+0x51060 (proved, partly):** MALLOCLOG on `#version 120 / varying vec2 v;`: stock allocates one extra **960-byte
+  block (0x3c0)** during yylex (sizes: stock 40, 16386, 960; head 40, 16386), at arena+0x51060 (size word 0x3c0, data +0x51070, a chain of 0x18-byte nodes). The head
+  accepts the `#version 120` line, stock takes the rejection path, so the block is stock's rejection-path allocation (D08). Its content is not text (no message
+  string in the arena; two-fill test: identical in 0/5a5a5a5a/ffffffff, so not stack residue). I did not read what the node chain is (info-log structure presumed, not proven).
+  Two more words differ (arena+0x18334/0x18338: stock 1, head 0; presumably error flags set by the rejection, not proven) and are left unmasked.
+  `FNFUZZ_MASKRANGE=51050:3e0` (harness 4b5... new push, "MASKRANGE") masks that block in both images; with it the only remaining diff on that input is
+  the two words above.
