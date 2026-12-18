@@ -6,3 +6,9 @@
 128	TParseContext__constErrorCheck	-	-	-	-	-
 127	_DecLineNumber	-	-	-	-	-
 65	_FreeCPPStruct	-	-	-	-	-
+289	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	-	-	-	-	-
+370	_PPStreamSortParamConstants	-	-	-	-	-
+560	__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	-	-	-	-	-
+509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	-	-	-	-	-
+504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	-	-	-	-	-
+68	_mem_FreePool	-	-	-	-	-

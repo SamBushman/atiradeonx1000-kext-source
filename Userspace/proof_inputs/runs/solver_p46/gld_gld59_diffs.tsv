@@ -16,3 +16,4 @@ ROTDIFF	gld_gld59	LoopIndexedInputSet__dtor
 ROTDIFF	gld_gld59	LoopIndexedInputSet__deleting_dtor
 ROTDIFF	gld_gld59	LoopIndexedOutputSet__dtor
 ROTDIFF	gld_gld59	LoopIndexedOutputSet__deleting_dtor
+ROTDIFF	gld_gld59	Lane__remapValue

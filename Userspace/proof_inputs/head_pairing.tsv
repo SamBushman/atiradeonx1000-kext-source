@@ -560,3 +560,4 @@ GLDriver	LoopIndexedInputSet__dtor	anon_head_piece	0x1c4540	G gld59 pair_check t
 GLDriver	LoopIndexedInputSet__deleting_dtor	anon_head_piece	0x1c4570	G gld59 pair_check tier B-STRUCT (commit 62b8025e); basis: structure + behavioural differential
 GLDriver	LoopIndexedOutputSet__dtor	anon_head_piece	0x1c45a0	G gld59 pair_check tier B-STRUCT (commit 62b8025e); basis: structure + behavioural differential
 GLDriver	LoopIndexedOutputSet__deleting_dtor	anon_head_piece	0x1c45d0	G gld59 pair_check tier B-STRUCT (commit 62b8025e); basis: structure + behavioural differential
+GLDriver	Lane__remapValue	anon_head_piece	0x1225d0	G gld59 pair_check tier A-MATCH (commit 62b8025e); basis: structure + behavioural differential; unhit-block run (commit dacd7e71 runners): 200 trials/value head 0 differ, stock-copy 0 differ, rotated 200 differ, 10/10 blocks hit (evidence gld59_unhit/)
