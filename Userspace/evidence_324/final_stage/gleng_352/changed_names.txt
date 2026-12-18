@@ -55,8 +55,10 @@ _glFinish_RevertExec
 _glFlush_Exec
 _glFlush_RevertExec
 _glFrustum_CompExec
+_glGetConvolutionParameteriv_Exec
 _glGetTexLevelParameterfv_Exec_body
 _glGetTexLevelParameteriv_Exec_body
+_glGetTexParameterfv_Exec
 _glLightfv_CompExec
 _glLightfv_ListExec
 _glLighti_CompExec
@@ -157,12 +159,6 @@ _glVertexAttrib4usvARB_ListExec
 _glViewport_CompExec
 _glViewport_ListExec
 _gleBindFramebuffer
-_gleBuildCompileFuncAV
-_gleBuildCompileFuncNO
-_gleBuildCompileFuncTCLAV
-_gleBuildCompileFuncTCLNO
-_gleBuildInterpFunc
-_gleBuildInterpolateFunc
 _gleCheckFramebufferStatus
 _gleDrawArraysOrElementsOutOfLine_ListExec
 _gleDrawArraysOrElements_CVA_Exec
@@ -190,6 +186,7 @@ _gleFeedbackTriangleFanFunc_body
 _gleFeedbackTriangleStripFunc_body
 _gleFeedbackTrianglesFunc_body
 _gleForceToSoftwareTCL
+_gleGenerateMipmapData
 _gleInitDrawPixelsShareObject
 _gleRenderFlatLineLoopFunc_body
 _gleRenderFlatLineStripFunc_body
@@ -226,8 +223,6 @@ _gleSwitchToNonRevertRenderer
 _gleToggleScissorEnableState
 _gleUpdateDispatchCodeChange
 _gleUpdateFramebufferCompleteness
-_gleUpdateLightExponents
-_gleUpdateLightRGBASums
 _gleUpdateState
 _gleVPChanged
 _gleVPEnable
@@ -246,3 +241,4 @@ _gliSwapBuffers
 _gliSwitchPlugin
 _gliUpdatePluginConfig
 _updateShaderState
+dyld_stub_binding_helper

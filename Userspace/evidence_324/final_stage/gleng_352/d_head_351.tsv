@@ -2,6 +2,7 @@
 _glCopyConvolutionFilter1D_Exec	SIZE	268	276	17	beq cr7 J74 | beq cr7 J82
 _glCopyConvolutionFilter2D_Exec	SIZE	276	284	20	beq cr7 J82 | beq cr7 J90
 _glDrawPixels_CompExec	SIZE	36	40	10	bl _glDrawPixels_Exec | stfd f31,0x38(r1)
-_glDrawPixels_Exec	FRAME	468	444	97	stmw r19,-0x6c(r1) | stmw r19,-0x3c(r1)
+_glDrawPixels_Exec	FRAME	468	444	98	stmw r19,-0x6c(r1) | stmw r19,-0x3c(r1)
 _glDrawPixels_NoopExec	SIZE	232	240	32	beq cr7 J43 | beq cr7 J50
 _glReadPixels_Exec	FRAME	448	436	103	stmw r20,-0x68(r1) | stmw r20,-0x38(r1)
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,0x6878(r12) | lwz r12,0x6858(r12)

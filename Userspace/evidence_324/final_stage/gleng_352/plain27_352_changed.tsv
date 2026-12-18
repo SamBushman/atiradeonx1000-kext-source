@@ -1,6 +1,5 @@
 #anchor	_gliAttachDrawable	107ad8	12b470
 33	_gleUpdateState	6e60	15aa0	480	n	v
-38	_gleUpdateLightExponents	79d0	aa10	424	nn	v
 58	_gliUpdatePluginConfig	127a4	155e0	104	iddddddddddddd	v
 108	_glVertex2f_Exec	1d20c	1f750	44	n	v
 123	_gleSetEnable_SCISSOR_TEST	20518	24200	72	iiidddddddd	v
@@ -8,7 +7,6 @@
 135	_glVertex4fv_Exec	225f0	25870	48	np	v
 142	_gleVPEnable	25fc4	29380	128	idddddddd	v
 143	_gleVPChanged	26044	292b0	184	idddddddd	v
-154	_gleUpdateLightRGBASums	2f270	350b0	1740	npn	v
 180	_glRotatef_Exec	32330	383c0	404	idddd	v
 212	_glVertex3d_Exec	39ad8	40090	52	iddd	v
 239	_glVertex3f_Exec	3aa24	410f0	40	n	v
@@ -25,6 +23,7 @@
 616	_glDepthRange_CompExec	62798	700e0	80	idd	v
 641	_glDrawPixels_CompExec	6437c	6f570	88	iiiiii	v
 681	_glEvalPoint1_CompExec	65678	73360	56	ii	v
+769	_glGetConvolutionParameteriv_Exec	6a150	796c0	568	nnnp	v
 799	_glLightfv_ListExec	6b7e8	77450	52	iidddddddddd	v
 801	_glLightfv_CompExec	6b90c	775b0	72	iiii	v
 802	_glLighti_ListExec	6b954	78b00	52	iidddddddddddd	v

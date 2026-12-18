@@ -17,7 +17,7 @@
 123	_gleDrawArraysOrElements_IMM_Exec	4d89c	54f10	1024	iiiiiidddddddd	v	0:4788
 130	_gleDrawArraysOrElements_VAR_Exec	4f798	58170	972	iiiiiiidddddddd	v	0:4788
 131	_glSetFenceAPPLE_Exec	4fb9c	58750	712	ni	v	0:4788,0:46fc
-143	_gleBuildInterpolateFunc	516ac	59ea0	1776	nniiiiii	v	-
+146	_glGetTexParameterfv_Exec	5272c	5e1c0	916	nipp	v	0:47ac
 149	_glCopyTexImage2D_Exec	53a48	5c1b0	1780	iiiiiiiiidddddddd	v	0:4788,0:470c
 150	_glRasterPos2i_Exec	54550	5e870	740	iiidddddddd	v	0:4788
 152	_glBitmap_Exec	54e2c	5cfb0	984	iiiiiiiidddddddd	v	-
@@ -93,11 +93,6 @@
 364	_glMultiDrawElementArrayAPPLE_NoopExec	aa334	c0c20	692	iiiiidddddddd	v	0:4788
 365	_glMultiDrawArrays_NoopExec	aa740	c11c0	692	iiiiidddddddd	v	0:4788
 366	_glMultiDrawElements_NoopExec	aab60	c1780	700	iiiiiidddddddd	v	0:4788
-412	_gleBuildInterpFunc	c20e0	d2c10	876	nn	v	-
-413	_gleBuildCompileFuncTCLNO	c2488	d3090	1528	nn	v	-
-414	_gleBuildCompileFuncNO	c2a80	d37b0	1512	nn	v	-
-415	_gleBuildCompileFuncTCLAV	c30a4	d3e90	1992	nn	v	-
-416	_gleBuildCompileFuncAV	c386c	d4740	2036	nn	v	-
 441	_gleToggleScissorEnableState	c8300	e1c50	88	iidddddddd	v	0:4788
 443	_gleSwitchRenderersWriteBuffers	c851c	e3970	616	nip	v	0:4788,0:46a4
 444	_gleRevertSwapToPrimary	c8784	e4630	172	n	i	-
@@ -110,6 +105,7 @@
 501	_gleSelectLinesFunc	d9a74	f6090	412	n	v	0:5060,0:5064
 511	_gleEvalMap1	df0f4	1004c0	968	id	v	0:4a0c,0:4de0,0:4898
 512	_gleEvalMap2	e0df0	fc2a0	1504	idddddddddddd	v	0:4a0c,0:4de0,0:489c
+575	_gleGenerateMipmapData	fa61c	11b660	5348	nnnnn	v	-
 582	_gleForceToSoftwareTCL	103b38	126a60	1520	idddddddd	i	0:46ec,0:4788,0:4de0
 585	_gleVPRenderLines	104698	1276d0	420	n	v	0:506c,0:46b4,0:5074,0:46dc
 586	_gleVPRenderLineStrip	10483c	1278d0	436	n	v	0:506c,0:5074,0:46b8,0:46dc
