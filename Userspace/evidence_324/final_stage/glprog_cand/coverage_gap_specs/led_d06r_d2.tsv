@@ -1,0 +1,6 @@
+#anchor	_AddAtom	97b85cd8	dcb0
+44	_InitCPP	97b86060	ede0	812	-	i	-
+64	_InitPreprocessor	97b88598	11410	136	-	i	-
+72	_ScanFromString	97b88af4	11580	148	i	i	-
+76	_yylex_CPP	97b89cd0	12dc0	452	in	v	-
+73	_ResetPreprocessor	97b884d4	111b0	196	-	i

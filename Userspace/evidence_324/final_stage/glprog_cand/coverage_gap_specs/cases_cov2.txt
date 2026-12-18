@@ -1,0 +1,11 @@
+foobarbazqux^
+%version~120^gl_PointCoord^
+7~%define~X~1^
+%define~X~1
+%if~1^7^%endif^
+%define~X~1^X^
+%error~boom^
+%pragma~optimize(on)^
+^
+~
+"str"^
