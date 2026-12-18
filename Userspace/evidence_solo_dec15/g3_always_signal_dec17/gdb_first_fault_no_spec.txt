@@ -1,0 +1,56 @@
+=== imp ParseSelection__errorReportTail S:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97b99930 in ParseSelection ();0x97b99930 <_Z14ParseSelectionbP16TIntermSelectionP16TIntermTraverser+260>:	lwz     r2,10364(r2);0x97b99934 <_Z14ParseSelectionbP16TIntermSelectionP16TIntermTraverser+264>:	lwz     r0,-12(r11) r2             0xffeedb0	268365232 r3             0xbffffad2	3221224146 r4             0xa7b7bf90	2813837200 r
+
+=== imp ParseSelection__errorReportTail R:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d32e94 in TInfoSinkBase::append ();0x1d32e94 <_ZN13TInfoSinkBase6appendEPKc+36>:	lwz     r0,4(r3);0x1d32e98 <_ZN13TInfoSinkBase6appendEPKc+40>:	andi.   r2,r0,4 r2             0x5000fb40	1342241600 r3             0xc008fad2	3221813970 r4             0xc008ea3a	3221809722 r5             0x4	4 r6             0xfffffff9	4294967289 r7
+
+=== imp ParseSelection__errorReportTail S:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97b99930 in ParseSelection ();0x97b99930 <_Z14ParseSelectionbP16TIntermSelectionP16TIntermTraverser+260>:	lwz     r2,10364(r2);0x97b99934 <_Z14ParseSelectionbP16TIntermSelectionP16TIntermTraverser+264>:	lwz     r0,-12(r11) r2             0xffeedb0	268365232 r3             0xbffffad2	3221224146 r4             0xa7b7bf90	2813837200 r
+
+=== imp ParseSelection__errorReportTail R:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d32e94 in TInfoSinkBase::append ();0x1d32e94 <_ZN13TInfoSinkBase6appendEPKc+36>:	lwz     r0,4(r3);0x1d32e98 <_ZN13TInfoSinkBase6appendEPKc+40>:	andi.   r2,r0,4 r2             0x0	0 r3             0xc008fad2	3221813970 r4             0xc008ea3a	3221809722 r5             0x0	0 r6             0x7ffff	524287 r7             0xb44	2884
+
+=== imp ParseLoop__errorReportTail S:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97b99f4c in ParseLoop ();0x97b99f4c <_Z9ParseLoopbP11TIntermLoopP16TIntermTraverser+260>:	lwz     r2,8800(r2);0x97b99f50 <_Z9ParseLoopbP11TIntermLoopP16TIntermTraverser+264>:	lwz     r0,-12(r11) r2             0xffeedb0	268365232 r3             0xbffffad5	3221224149 r4             0xa7b7bf90	2813837200 r5             0xbfffcce0	322
+
+=== imp ParseLoop__errorReportTail R:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d32e94 in TInfoSinkBase::append ();0x1d32e94 <_ZN13TInfoSinkBase6appendEPKc+36>:	lwz     r0,4(r3);0x1d32e98 <_ZN13TInfoSinkBase6appendEPKc+40>:	andi.   r2,r0,4 r2             0x0	0 r3             0xc008fad5	3221813973 r4             0xc008e421	3221808161 r5             0xffffff	16777215 r6             0x0	0 r7             0x6	6 r
+
+=== imp ParseLoop__errorReportTail S:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97b99f4c in ParseLoop ();0x97b99f4c <_Z9ParseLoopbP11TIntermLoopP16TIntermTraverser+260>:	lwz     r2,8800(r2);0x97b99f50 <_Z9ParseLoopbP11TIntermLoopP16TIntermTraverser+264>:	lwz     r0,-12(r11) r2             0xffeedb0	268365232 r3             0xbffffad5	3221224149 r4             0xa7b7bf90	2813837200 r5             0xbfffcce0	322
+
+=== imp ParseLoop__errorReportTail R:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d32e94 in TInfoSinkBase::append ();0x1d32e94 <_ZN13TInfoSinkBase6appendEPKc+36>:	lwz     r0,4(r3);0x1d32e98 <_ZN13TInfoSinkBase6appendEPKc+40>:	andi.   r2,r0,4 r2             0x50010ea8	1342246568 r3             0xc008fad5	3221813973 r4             0xc008e421	3221808161 r5             0xfffffff6	4294967286 r6             0x1	1 r7
+
+=== ctx TPPStreamCompiler__constructReplicate S:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97bc8134 in TPPStreamCompiler::IndirectAddressHandler ();0x97bc8134 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x97bc8138 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	li      r5,2 r2             0x0	0 r3             0x50017260	1342272096 r4             0xbff
+
+=== ctx TPPStreamCompiler__constructReplicate R:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d78f10 in TPPStreamCompiler::IndirectAddressHandler ();0x1d78f10 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x1d78f14 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	addi    r4,r1,56 r2             0x0	0 r3             0x50017260	1342272096 r4             0x5
+
+=== ctx TPPStreamCompiler__constructReplicate S:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97bc8134 in TPPStreamCompiler::IndirectAddressHandler ();0x97bc8134 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x97bc8138 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	li      r5,2 r2             0x8	8 r3             0x50001de4	1342184932 r4             0xbff
+
+=== ctx TPPStreamCompiler__constructReplicate R:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d78f10 in TPPStreamCompiler::IndirectAddressHandler ();0x1d78f10 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x1d78f14 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	addi    r4,r1,56 r2             0x8	8 r3             0x50001de4	1342184932 r4             0x5
+
+=== imp TPPStreamCompiler__constructReplicate S:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97bc8134 in TPPStreamCompiler::IndirectAddressHandler ();0x97bc8134 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x97bc8138 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	li      r5,2 r2             0x5000a96c	1342220652 r3             0x5001948c	1342280844 r4  
+
+=== imp TPPStreamCompiler__constructReplicate R:0
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d78f10 in TPPStreamCompiler::IndirectAddressHandler ();0x1d78f10 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x1d78f14 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	addi    r4,r1,56 r2             0x5000a96c	1342220652 r3             0x5001948c	1342280844 r4
+
+=== imp TPPStreamCompiler__constructReplicate S:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x97bc8134 in TPPStreamCompiler::IndirectAddressHandler ();0x97bc8134 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x97bc8138 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	li      r5,2 r2             0x0	0 r3             0x5000d378	1342231416 r4             0xbff
+
+=== imp TPPStreamCompiler__constructReplicate R:1
+Program received signal EXC_BAD_ACCESS, Could not access memory.;0x01d78f10 in TPPStreamCompiler::IndirectAddressHandler ();0x1d78f10 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+32>:	lwz     r2,0(r5);0x1d78f14 <_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_+36>:	addi    r4,r1,56 r2             0x0	0 r3             0x5000d378	1342231416 r4             0x5
+
+=== rz _InterpreterTextureSamplerSampleTexel2D S:0
+
+=== rz _InterpreterTextureSamplerSampleTexel2D R:0
+
+=== rz _InterpreterTextureSamplerSampleTexel2D S:1
+
+=== rz _InterpreterTextureSamplerSampleTexel2D R:1
+
