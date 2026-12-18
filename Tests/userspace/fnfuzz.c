@@ -1048,6 +1048,19 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     }
     for (int q = 0; q < ncur_patch; q++) *(unsigned *)cur_patch[q].addr = cur_patch[q].val;
     for (int q = 0; q < 8; q++) if (cur_apatch[q]) { ia[q] = cur_apatch[q]; cur_args[q] = ia[q]; }
+    /* FNFUZZ_STUBFN="NAME:VALUE,SADDR=RADDR:VALUE,..." (forced internal callee): the entry of each named function is overwritten, in the image under test, with `li r3,VALUE ; blr` (VALUE outside -32768..32767: lis/ori r3 ; blr), so the call returns VALUE without running. NAME is a ledger row (its stock address / rebuilt offset),
+       SADDR=RADDR (hex, ledger address space: the stock address and the rebuilt offset) names an anonymous function; VALUE hex (0x..) or decimal. The same schedule goes to both images; the page is made private copy-on-write first (as the guard sites do); restored per trial because every trial is a fresh fork. */
+    { const char *sp = getenv("FNFUZZ_STUBFN"); while (sp && *sp) { char sp_[160]; int k = 0; while (*sp && *sp != ',' && k < 159) sp_[k++] = *sp++; sp_[k] = 0; if (*sp == ',') sp++;
+        char *col = strrchr(sp_, ':'); if (!col) continue; *col = 0; unsigned val = (unsigned)strtoul(col + 1, NULL, 0); unsigned long ea = 0; char *eq = strchr(sp_, '=');
+        if (eq) { *eq = 0; unsigned sa = (unsigned)strtoul(sp_, NULL, 16), ra = (unsigned)strtoul(eq + 1, NULL, 16); ea = cur_img ? g_ap[1] + (ra - g_areb) : g_ap[0] + (sa - g_astock); }
+        else for (int c = 0; c < g_nc; c++) if (!strcmp(g_cs[c].name, sp_)) { ea = cur_img ? g_ap[1] + (g_cs[c].reb_off - g_areb) : g_ap[0] + (g_cs[c].stock_addr - g_astock); break; }
+        if (!ea) { fprintf(stderr, "FNFUZZ_STUBFN: %s not found in the ledger\n", sp_); _exit(2); }
+        unsigned long pg = ea & ~0xfffUL; kern_return_t kr = vm_protect(mach_task_self(), pg, 0x2000, 0, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
+        if (kr != KERN_SUCCESS) { fprintf(stderr, "FNFUZZ_STUBFN: vm_protect copy of %lx failed kr %d\n", pg, (int)kr); _exit(2); }
+        unsigned *w = (unsigned *)ea; int n = 0;
+        if ((int)val >= -32768 && (int)val < 32768) w[n++] = 0x38600000u | (val & 0xffff); else { w[n++] = 0x3c600000u | (val >> 16); w[n++] = 0x60630000u | (val & 0xffff); }
+        w[n++] = 0x4e800020u;
+        for (int q = 0; q < n; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&w[q]) : "memory"); __asm__ volatile("sync\n\tisync" : : : "memory"); } }
     { const char *sf = getenv("FNFUZZ_STACKFILL"); if (use_fill2 && getenv("FNFUZZ_STACKFILL2")) sf = getenv("FNFUZZ_STACKFILL2"); if (sf) { stackfill_word = (unsigned)strtoul(sf, NULL, 16); fill_stack(); } }
     if (getenv("FNFUZZ_PREDUMP")) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c.pre", getenv("FNFUZZ_PREDUMP"), cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite((void *)ARENA_BASE, 1, ARENA_SIZE, df); fclose(df); } }   /* debugging: the arena as the function is called */
     if (getenv("FNFUZZ_BCIMP")) bc("F fn %p args %x %x %x %x %x %x %x %x npatch %d", fn, ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], ncur_patch);
