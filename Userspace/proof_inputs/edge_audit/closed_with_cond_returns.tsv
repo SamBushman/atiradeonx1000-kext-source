@@ -1,0 +1,112 @@
+#corpus	function	stock_addr	cond_returns	cond_branches	shape	evidence_ref
+GLEngine	_gleNullMemoryPointers	0x3e94	2	9	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleLoadForOptionsNO	0x1e0f8	1	5	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleCheckTexSubImageRange	0x1f88c	1	3	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleSetEnable_TEXTURE_2D	0x48818	2	1	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleSetEnable_TEXTURE_3D	0x4f25c	2	1	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glClearIndex_Exec	0x59e94	1	2	calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glPolygonOffset_Exec	0x7f2fc	1	1	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightsvARB_Exec	0xab054	3	4	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightfvARB_Exec	0xab3fc	3	3	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightdvARB_Exec	0xab54c	3	3	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightubvARB_Exec	0xab6a4	3	4	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightusvARB_Exec	0xab858	3	4	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glWeightuivARB_Exec	0xaba10	3	4	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glVertexAttrib2fARB_Exec	0xac66c	1	4	calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glVertexAttrib3fARB_Exec	0xacb00	1	4	calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_glVertexAttrib4fARB_Exec	0xad018	1	4	calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleTransformModelviewBlend	0xc4614	1	1	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleSetEnable_TEXTURE_1D	0xcb104	2	1	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	0xcb154	2	1	leaf	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleMap1ColordLoad	0xde5bc	1	2	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleMap1VertexAttrib4dLoad	0xdeae4	1	2	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleMap1Vertex3fLoad	0xdeb80	1	2	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleCullPolygonStack	0xebc00	1	3	loops+calls	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleVtxTextureCoordGenNormalST	0xf6728	1	1	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleMultiVtxTextureCoordGenNormalST	0xf7370	1	1	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleByteFilter1	0xf767c	1	1	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLEngine	_gleUbyteFilter1	0xf77c8	1	1	loops	Userspace/libGLProgrammability/ppc/EVIDENCE_324_final_f7ee83
+GLDriver	arbIrPrintCcAndSaturateSuffix	0xc930	1	9	loops+calls	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	arbIrPrintPrecisionSuffix	0xca50	1	9	loops+calls	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	gld_texelBytes	0x30f00	2	2	calls	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	evsFindFreeOutputRegister	0x70c70	1	4	loops	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	arbProgramFindIndex	0xa0290	1	4	loops	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	psnDecCanFoldIntoSlot	0xc3740	1	3	loops	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	psnConstantComponentsAreOne	0xc3d60	1	11	calls	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+GLDriver	laneMask__fromSelectBytes	0xf388c	2	6	leaf	fork G gld59 hand-off, branch g324-fix-lAddToTree 62b8025e (
+GLDriver	laneMask__fromUsedLanes	0xf39d0	1	3	leaf	fork G gld59 hand-off, branch g324-fix-lAddToTree 62b8025e (
+GLDriver	Lane__remapValue	0x10e40c	3	3	leaf	fork G gld59 hand-off, branch g324-fix-lAddToTree 62b8025e (
+GLDriver	IRInst__findSameClassNode	0x130a78	1	4	loops	origin/fix-336-338-final-evidence:Userspace/evidence_solo_de
+libGLProgrammability	_PPParserScopeAttachStream	0x97b7d070	2	0	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_GetChunkAllocationSize	0x97b825bc	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPStreamChunkListSort	0x97b82668	3	5	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPStreamGetTexOperationCount	0x97b84bb0	2	1	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_HashString2	0x97b855b8	1	1	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_op_ge	0x97b86c04	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_op_le	0x97b86c18	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_op_gt	0x97b86c2c	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_op_lt	0x97b86c40	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PopEofSrc	0x97b87d58	1	1	calls	Userspace/evidence_324/final_stage/glprog_cand/g1_cpp/README
+libGLProgrammability	_ChkCorrectElseNesting	0x97b883fc	1	1	calls	Userspace/evidence_324/final_stage/glprog_cand/g1_cpp/README
+libGLProgrammability	TBuiltIns__getStringArray	0x97b8aee8	2	11	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	RemoveSymbol	0x97ba0570	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	RemoveConstantUnion	0x97ba0668	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	yy_try_NUL_trans	0x97bad738	1	4	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_IncLineNumber	0x97bae5cc	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_DecLineNumber	0x97bae600	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	scpy	0x97baf384	2	0	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	Binding__RemoveNameBackToChar	0x97bb03a8	1	5	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	DeleteLinker	0x97bb1eb8	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TGenericLinker__RenumberLabels	0x97bb37fc	2	1	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TGenericLinker__getShaderLocalParamRemapTable	0x97bb833c	1	1	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TGenericLinker__getNumShaderLocalParams	0x97bb8364	1	1	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TGenericLinker__getPPStreamManager	0x97bb8678	1	1	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	GetVec4sForType	0x97bb97f0	2	7	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TemporaryAllocator__releaseTemporary	0x97bba0a4	1	4	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseSymbol__RemoveNameBackToChar	0x97bbaac0	1	5	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseSymbol__TrimNameToBase	0x97bbad10	1	7	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseSymbol__PopDirectIndex	0x97bbae70	2	0	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseOperand__PopDirectIndex	0x97bbb750	2	0	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseSymbolTable__NextSymbolInHash	0x97bbd7c4	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseSymbolTable__ClearCompilerTempData	0x97bbe110	2	0	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ConstantAllocationList__updateConstant	0x97bc38b8	3	3	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseFunctionStack__setCurrentNumParams	0x97bc3c94	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseFunctionStack__setLastParamOpIndex	0x97bc3cc4	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	ParseFunctionStack__setCurrentParamList	0x97bc3cf4	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TPPStreamCompiler__LastOperationIndex	0x97bc7cd4	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	DeleteCompiler	0x97bca2b0	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	FunctionTable__updateForRemovingChunk	0x97bccc08	2	6	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_InterpreterRasterOpMachineCalculateBlendingFactors	0x97bd78f4	1	1	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_InterpreterRasterOpMachineUpdateStencilBuffer	0x97bd7bc8	1	1	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPCRuntimeCompilerBuildTransferSwizzle	0x97bda0d4	1	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPCRuntimeCompilerFindVariableInfo	0x97bdaac8	1	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPCRasterOpMachine_LogicOpRTCAV	0x97be4ff8	3	8	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPCRasterOpMachineCalculateBlendingFactorsRTCAV	0x97be5304	1	1	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPCRasterOpMachineUpdateStencilBufferRTCAV	0x97be54d0	1	1	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_glpWritePrecision	0x97be62a0	2	9	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_glpWriteClampSat	0x97be6658	1	9	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_glpWriteSourceOperandSwizzle	0x97be79ac	2	11	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_renumberTempArrayIndices	0x97bf1ed8	2	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_renumberParamArrayIndices	0x97bf1f10	2	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_renumberLabels	0x97bf1f48	2	4	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_PPStreamGetArray	0x97bf255c	2	8	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_glpSourceSign	0x97bf28e0	2	6	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_glpWriteComponentsWithDestinationSwizzle	0x97bf2fc4	2	6	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_clearFuncInfoList	0x97c05be0	1	1	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_RecordFunctionEdge	0x97c05d1c	2	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_UpdateFunctionTable	0x97c05fd0	1	3	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_GetStreamArray_97c06668	0x97c06668	2	8	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_FindMatchingAvailableCopy	0x97c06700	1	8	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_BitSetSetRangeEqualsInternal	0x97c07f18	1	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_UpdateScope	0x97c0efd8	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	_pow_10	0x97c12464	1	6	loops+calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZNSs7_M_leakEv	0x97c132b0	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZNKSs5rfindEcm	0x97c15b28	1	4	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZNKSs17find_first_not_ofEcm	0x97c15e2c	1	2	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZNKSs16find_last_not_ofEcm	0x97c15f4c	1	3	loops	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZNSt9type_infoD4Ev	0x97c18000	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	___register_frame_info_bases	0x97c1c604	1	1	calls	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TType__isVector	0x97c31340	2	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	__ZN5TType7setTypeE10TBasicTypeibPS_	0x97c31388	1	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+libGLProgrammability	TIntermTyped__isVector	0x97c31f64	2	0	leaf	Userspace/evidence_solo_dec15/inproc/README.md (F, c46d6429)
+VA	ava_emit_shader_stage_setup	0x9700	1	5	loops	Userspace/proof_inputs/runs/head_small/summary.txt (fork H, 
