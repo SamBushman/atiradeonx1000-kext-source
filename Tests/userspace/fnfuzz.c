@@ -365,9 +365,9 @@ static void on_sig_info(int s, siginfo_t *si, void *ucv) {
 /* FNFUZZ_MASKHEAP=SIZE:OFF[,SIZE:OFF..] (hex, Dec 10, #322): in the graph-spec heap (blocks {+0 size word, data at +16}, allocated back to back from GM_LO) the word at byte OFF of every block of exactly SIZE bytes counts as 0 in the arena
    digest and the verbose dump.  For a word that is UNINITIALISED STACK RESIDUE IN THE STOCK TOO (so the two images can only differ there by residue): e.g. 1c:18 = usage word 3 that _AddTempRegister's caller-owned 4-word local
    leaves undefined (stock 0x97c0b4d0 writes frame words 0x40/0x44/0x48 only; _PPStreamAddTempUsage copies four words).  A mask is data, evidenced per use; a run with the mask must be paired with one without. */
-static unsigned mh_size[8], mh_off[8]; static int mh_n = -1, mh_hasw;
+static unsigned mh_size[32], mh_off[32]; static int mh_n = -1, mh_hasw;
 static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
-    if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 8) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } if (!mh_n && getenv("FNFUZZ_MASKWORDS")) mh_n = 0; mh_hasw = getenv("FNFUZZ_MASKWORDS") != NULL; }
+    if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 32) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } if (!mh_n && getenv("FNFUZZ_MASKWORDS")) mh_n = 0; mh_hasw = getenv("FNFUZZ_MASKWORDS") != NULL; }
     if (!mh_n && !mh_hasw) return 0;
     /* FNFUZZ_MASKWORDS=OFF[,OFF..] (hex byte offsets from ARENA_BASE, Dec 12, #330): these arena words count as 0 in the digest and the dump. For a word that holds per-process noise the stock itself
        writes (a pid: gld_initContextHardwareState stores the child's getpid() at arena+0xc2c8, so two stock runs of one trial never share a digest and the harness discards the trial as nondeterministic).
@@ -376,9 +376,12 @@ static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
       for (int k = 0; k < mw_n; k++) if (wi * 4 == mw[k]) return 1; }
     if (!mh_n) return 0;
     unsigned addr = ARENA_BASE + wi * 4; if (addr < GM_LO || addr >= GM_HI) return 0;
-    unsigned p = GM_LO;
+    static unsigned cp = 0; if (cp < GM_LO || addr < cp) cp = GM_LO;   /* the digest asks for words in increasing order: continue the block walk instead of restarting it for every word (it was quadratic: a 26-entry mask made the digest outlast the alarm) */
+    unsigned p = cp;
     while (p + 16 < GM_HI && p <= addr) { unsigned sz = *(unsigned *)p, need = (sz + 15) & ~15u; if (!sz) break; unsigned b = p + 16;
+        cp = p;
         if (addr >= b && addr < b + need) { for (int k = 0; k < mh_n; k++) if (sz == mh_size[k] && addr == b + mh_off[k]) return 1; return 0; }
+        if (b + need <= p || b + need > GM_HI) break;   /* a garbage size word (heap overwritten) must not wrap the walk around */
         p = b + need; }
     return 0;
 }
