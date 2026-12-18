@@ -37,7 +37,7 @@ def run(spec, cmd, img, entry, target, datafile):
         except Exception: pass
         uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
-    uc.mem_write(sr.STACK_TOP - 0x10000, bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000)
+    uc.mem_write(sr.STACK_TOP - 0x10000, (os.urandom(0x10000) if os.environ.get('SC_FILL') == 'rand' else bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000))
     nxt = [ARENA]; fnq = {}                                     # idx -> value list
     def alloc(n):
         a = nxt[0]; nxt[0] = (a + max(n, 0x40) + 0x3f) & ~0x3f; return a

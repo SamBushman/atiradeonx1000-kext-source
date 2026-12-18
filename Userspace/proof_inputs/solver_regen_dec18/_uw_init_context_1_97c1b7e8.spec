@@ -4,6 +4,6 @@ func _uw_init_context_1
   arg 0 ptr SR94c3484e_N0
   arg 1 pick 0x0
   arg 2 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x410=00 -0x40f=00 -0x40e=00 -0x40d=00 +0x8=00 +0x9=00 +0xa=00 +0xb=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the replayed path hits in the emulator under 8 stack fills (00/5a/a5/ff and 4 random); the solver-listed below-SP bytes do not matter on this path
 # CALLRET at 0x97c1b7d8 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x97c1b3e4 _uw_frame_state_for returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

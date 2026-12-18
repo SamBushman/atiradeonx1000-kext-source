@@ -21,4 +21,4 @@ func TIntermediate__parseConstTree
   arg 5 pick 0xb2820000
   arg 6 ptr SRce7e8578_N1
   arg 7 pick 0x82a08084
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x50=2f -0x4f=2f -0x4e=00 -0x4d=88 -0x3c=2f -0x3b=2f -0x3a=2f -0x39=2f - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the replayed path hits in the emulator under 8 stack fills (00/5a/a5/ff and 4 random); the solver-listed below-SP bytes do not matter on this path

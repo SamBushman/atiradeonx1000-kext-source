@@ -18,6 +18,6 @@ func TPPStreamCompiler__getNewConstantSourceVar
   arg 2 pick 0x0
   arg 3 pick 0x0
   arg 4 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x50=92 -0x4f=92 -0x4e=92 -0x4d=92 -0x4c=92 -0x4b=92 -0x4a=92 -0x49=92 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the replayed path hits in the emulator under 8 stack fills (00/5a/a5/ff and 4 random); the solver-listed below-SP bytes do not matter on this path
 # CALLRET at 0x97bc8394 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # FNFUZZ_FAULT=_Z24GetPPStreamTypeForGLTypet:1:0x0   (import callees: force these returns in an interposed (imp) run)
