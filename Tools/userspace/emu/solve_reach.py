@@ -127,7 +127,7 @@ class Solver:
         lt = z3.If(z3.BoolVal(True), (a < b) if signed else z3.ULT(a, b), z3.BoolVal(False)); gt = (a > b) if signed else z3.UGT(a, b)
         st.cr[i] = (lt, gt, a == b)
     def crbit(self, st, i, bit):
-        if i not in st.cr: raise Unsupported('cr%d read before set' % i)
+        if i not in st.cr: return z3.BoolVal(False)          # the replay starts with CR = 0 (lt = gt = eq = 0)
         return st.cr[i][bit]
     # ---- one instruction; returns list of (state, next_addr) successors, or a marker for the target
     def step(self, st, i):
@@ -340,21 +340,57 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
         if addr in callpcs:                                    # stub the call: r3 := the model's return, skip the call
             u.reg_write(pc_.UC_PPC_REG_3, rets_by_pc.get(addr, 0)); u.reg_write(UC_PPC_REG_PC, addr + 4)
     uc.hook_add(UC_HOOK_CODE, hook)
-    try: uc.emu_start(entry, 0xdead0000, count=deadline_insns + 10)
-    except Exception as e: state['why'] = 'fault: %s' % e
-    return state['hit'], state['why']
+    skipped = []; pcnow = entry
+    for _try in range(6):
+        try: uc.emu_start(pcnow, 0xdead0000, count=deadline_insns + 10); break
+        except Exception as e:
+            if state['hit']: break
+            try: pcnow = uc.reg_read(UC_PPC_REG_PC); w = int.from_bytes(uc.mem_read(pcnow, 4), 'big')
+            except Exception: state['why'] = 'fault: %s' % e; break
+            if 'EXCEPTION' in str(e) and len(skipped) < 5:                       # CPU exception (an instruction unicorn does not implement): log and step over it
+                skipped.append('%x:%08x' % (pcnow, w)); pcnow += 4; continue
+            state['why'] = 'fault: %s at %x' % (e, pcnow); break
+    if skipped: state['why'] += ' [skipped-unemulated-insns %s]' % ','.join(skipped); state['skipped'] = skipped
+    return state['hit'], state['why'] + ('' if not state.get('skipped') or not state['hit'] else '; REPLAY-SKIPPED-INSN')
 
-def emit_spec(fn, blk, conc, rets, path):
-    """fnfuzz FNFUZZ_GRAPHSPEC for one block: pointer-valued args and pointer-valued arena words become typed nodes; scalar words are `set`. Global-data pokes and callee returns cannot be expressed
-    in a graph spec: they are listed as `# DATAPOKE` / `# CALLRET` comments (the register/memory poke form in the .json is the complete one)."""
+LEDGER_DIR = os.environ.get('SR_LEDGERS', '')
+def load_ledgers():
+    m = {}
+    for t in ('rz', 'ctx', 'imp'):
+        f = os.path.join(LEDGER_DIR, '%s_real.tsv' % t)
+        if not LEDGER_DIR or not os.path.exists(f): continue
+        for l in open(f):
+            p = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(p) < 4: continue
+            m.setdefault(p[2].lower(), []).append((t, p[1]))
+    return m
+def load_nm(path):
+    d = {}; byaddr = {}
+    if path and os.path.exists(path):
+        for l in open(path):
+            p = l.split()
+            if len(p) == 3 and re.match(r'^[0-9a-f]{8}$', p[0]): d[p[2]] = int(p[0], 16)
+    return d
+def rebuilt_data_addr(img, nm, a):
+    """stock data address a -> rebuilt address: the rebuilt corpus names anonymous data DAT_/DOUBLE_/FLOAT_<stock addr>; named symbols match by name"""
+    for nme, ra in nm.items():
+        if re.search(r'_%08x$' % (a & ~3), nme) or re.search(r'_%08x$' % a, nme): return ra + (a - (a & ~3)) if nme.endswith('%08x' % (a & ~3)) else ra
+    import bisect
+    k = bisect.bisect_right(img.addrs, a) - 1
+    if k >= 0:
+        sa = img.addrs[k]; sn = img.syms[sa]
+        if sn in nm and a - sa < 0x1000: return nm[sn] + (a - sa)
+    return None
+
+def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
+    """fnfuzz FNFUZZ_GRAPHSPEC for one block + FNFUZZ_DATA file for global pokes. Pointer args / pointer-valued words that equal a node base become `ptr` (this also expresses pointer-equality guards:
+    arg0 == *(arg1+52) is a node pointer stored at +52 of the arg1 node); scalar words `set`; global-data word pokes become `gset @SRD_<addr> VALUE` with a data-file line `SRD_<addr> stock rebuilt`
+    (rebuilt address found from the corpus symbol names; unresolved -> `# NEEDS-DATA-MAP`). Callee returns cannot be forced in the real run: `# CALLRET` comments. Returns (data_lines, unresolved)."""
     inA = lambda v: ARENA_LO <= v < ARENA_LO + ARENA_SZ
-    words = {}                                       # arena address (4-aligned) -> value
-    pokes = []
+    words = {}; datab = {}
     for a in sorted(conc['mem']):
-        if inA(a):
-            w = a & ~3
-            if w not in words: words[w] = 0
-        else: pokes.append(a)
+        if inA(a): words.setdefault(a & ~3, 0)
+        else: datab[a] = conc['mem'][a]
     for w in list(words):
         words[w] = 0
         for k in range(4): words[w] |= conc['mem'].get(w + k, 0) << (8 * (3 - k))
@@ -363,9 +399,10 @@ def emit_spec(fn, blk, conc, rets, path):
     while changed:
         changed = False
         for w, v in words.items():
-            if inA(v) and v not in bases and v & 3 == 0 : bases.add(v); changed = True
-    bl = sorted(bases); ln = ['# %s block %x: solver model (solve_reach.py, stock-replay verified); arena 0x%x; one node per pointer target' % (fn, blk, ARENA_LO)]
-    names = {b: 'SR_%s_%x_N%d' % (re.sub(r'\W', '_', fn)[:40], blk, i) for i, b in enumerate(bl)}
+            if inA(v) and v not in bases and v & 3 == 0: bases.add(v); changed = True
+    bl = sorted(bases); safe = re.sub(r'\W', '_', fn)[:40]
+    ln = ['# %s block %x: solver model (solve_reach.py, stock-replay verified); arena 0x%x; one node per pointer target' % (fn, blk, ARENA_LO)]
+    names = {b: 'SR_%s_%x_N%d' % (safe, blk, i) for i, b in enumerate(bl)}
     for i, b in enumerate(bl):
         end = bl[i+1] if i + 1 < len(bl) else b + 0x40
         size = max(8, min(end - b, 0x400)); fl = []
@@ -376,14 +413,54 @@ def emit_spec(fn, blk, conc, rets, path):
                 elif v: fl.append('  set 0x%x 0x%x' % (off, v))
         size = max(size, ((max([w - b for w in words if b <= w < b + size], default=0) + 4 + 7) & ~7))
         ln.append('type %s 0x%x' % (names[b], size)); ln += fl
-    ln.append('func %s' % fn)
+    ln.append('func %s' % (rowname or fn))
     for k in range(3, 11):
         v = conc['regs'].get(k, 0)
         if v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
-    for a in pokes: ln.append('# DATAPOKE 0x%x 0x%02x' % (a, conc['mem'][a]))
+    data_lines = []; unresolved = []
+    dw = {}
+    for a in datab: dw.setdefault(a & ~3, None)
+    for w in sorted(dw):
+        val = 0; chg = False
+        for k in range(4):
+            bv = datab.get(w + k); ib = img.byte(w + k) or 0
+            if bv is not None and bv != ib: chg = True
+            val |= (bv if bv is not None else ib) << (8 * (3 - k))
+        if not chg: continue
+        ra = rebuilt_data_addr(img, nm, w)
+        if ra is None: unresolved.append(w); ln.append('# NEEDS-DATA-MAP: stock 0x%x := 0x%08x (no rebuilt address found)' % (w, val)); continue
+        nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append('gset %s 0x%x' % (nme, val))
     for pc, v in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns 0x%x (stubbed in the stock replay; the real callee decides in the differential)' % (pc, v))
     open(path, 'w').write('\n'.join(ln) + '\n')
+    return data_lines, unresolved
+
+def solve_block(img, fn, blk, entry, end, maxs, alts=3):
+    """adaptive loop bound 2,4,8,16 (stop at the first SAT or a budget/unsupported UNKNOWN); returns (kind, payload...)"""
+    sv = Solver(img, entry, end); last = None
+    for lb in (2, 4, 8, 16):
+        r = sv.search(blk, max_states=maxs * (1 if lb <= 2 else 5), loop_bound=lb); last = (r, lb)
+        if r[0] == 'SAT' or r[0] == 'UNKNOWN': break
+    return sv, last
+
+def model_rets(model):
+    rets = {}
+    for d in model.decls():
+        m = re.match(r'ret([0-9a-f]+)_r3_\d+$', d.name())
+        if m: rets[int(m.group(1), 16)] = model[d].as_long()
+    return rets
+
+def alt_models(sv, st, first_model, n):
+    """up to n further models whose callee return values differ from all earlier ones (callee stub alternatives)"""
+    out = []; seen = [model_rets(first_model)]
+    retvars = [d for d in first_model.decls() if re.match(r'ret[0-9a-f]+_r3_\d+$', d.name())]
+    if not retvars: return out
+    for _ in range(n):
+        o = z3.Optimize(); o.set('timeout', 15000); o.add(*st.cons)
+        for rv in seen: o.add(z3.Or(*[z3.BitVec(d.name(), 32) != z3.BitVecVal(rv.get(int(re.match(r'ret([0-9a-f]+)_', d.name()).group(1), 16), 0), 32) for d in retvars]))
+        if o.check() != z3.sat: break
+        m = o.model(); out.append(m); seen.append(model_rets(m))
+    return out
 
 def main():
     args = sys.argv[1:]
@@ -398,35 +475,40 @@ def main():
     os.makedirs(outd, exist_ok=True); img = Image(macho); rows = []
     for l in open(tsv):
         if l.startswith('#') or not l.strip(): continue
-        p = l.rstrip('\n').split('\t'); rows.append(p)
-    res = open(os.path.join(outd, 'results.tsv'), 'a')
+        rows.append(l.rstrip('\n').split('\t'))
+    ledger = load_ledgers(); nm = load_nm(os.environ.get('SR_REBUILT_NM', ''))
+    res = open(os.path.join(outd, 'results.tsv'), 'a'); cmds = open(os.path.join(outd, 'g5_cmds.tsv'), 'a')
     for p in rows:
         fn, blk, cls = p[0], int(p[1], 16), p[2]
         if funcs and fn not in funcs: continue
         if blocks and blk not in blocks: continue
         fe = img.func_of(blk)
         if not fe: res.write('%s\t%x\t%s\tUNKNOWN\tno function\t0\n' % (fn, blk, cls)); continue
-        entry, end = fe
-        sv = Solver(img, entry, end); t0 = time.time(); r = sv.search(blk, max_states=maxs)
+        entry, end = fe; t0 = time.time()
+        sv, (r, lb) = solve_block(img, fn, blk, entry, end, maxs)
+        verdict = reason = None
         if r[0] == 'SAT':
-            _, st, model = r; conc = concretize(sv, st, model)
-            rets = {}
-            for (pc, t, kind) in st.calls:
-                rv = model.eval(z3.BitVec('ret%x_r3_%d' % (pc, 0), 32), model_completion=True) if False else None
-            # return values: find the fresh vars by name in the model
-            for d in model.decls():
-                m = re.match(r'ret([0-9a-f]+)_r3_\d+$', d.name())
-                if m: rets[int(m.group(1), 16)] = model[d].as_long()
-            hit, why = replay(img, entry, blk, conc, rets)
+            _, st, model = r; stub = ['%x' % pc for pc, t, k in st.calls]; attempts = [model] + alt_models(sv, st, model, 3 if st.calls else 0)
+            hits = []; first = None
+            for mi, mdl in enumerate(attempts):
+                conc = concretize(sv, st, mdl); rets = model_rets(mdl); hit, why = replay(img, entry, blk, conc, rets); hits.append((hit, why, conc, rets))
+            okm = [h for h in hits if h[0]]
+            hit, why, conc, rets = (okm[0] if okm else hits[0])
             zero = dict(regs={k: 0 for k in conc['regs']}, mem={}, calls=conc['calls'])
-            zhit, _w = replay(img, entry, blk, zero, {}) if hit else (None, '')           # control: the same replay with all-zero args / image-default memory / callees returning 0
-            emit_spec(fn, blk, conc, rets, os.path.join(outd, '%s_%x.spec' % (fn, blk)))
-            stub = [('%x' % pc) for pc, t, k in st.calls]
+            zhit, _w = replay(img, entry, blk, zero, {}) if hit else (None, '')
+            lrows = ledger.get('%x' % entry, []); lt, lname = (lrows[0] if lrows else (None, None))
+            dl, unres = emit_spec(fn, blk, conc, rets, os.path.join(outd, '%s_%x.spec' % (fn, blk)), lname, img, nm)
+            if dl: open(os.path.join(outd, '%s_%x.data' % (fn, blk)), 'w').write('\n'.join(dl) + '\n')
+            json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, mem={'%x' % a: b for a, b in sorted(conc['mem'].items())}, rets={'%x' % k: v for k, v in rets.items()}, trace=['%x' % a for a in st.trace], loop_bound=lb), open(os.path.join(outd, '%s_%x.json' % (fn, blk)), 'w'))
             verdict = 'REACHED' if hit else 'SOLVED-NOT-REPLAYED'
-            reason = ('stubbed-callee:' + ','.join(stub) if stub else 'no-calls') + ('' if hit else '; replay: ' + why) + ('; control-zero-input-also-hits' if zhit else '')
-            json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, mem={'%x' % a: b for a, b in sorted(conc['mem'].items())}, rets={'%x' % k: v for k, v in rets.items()}, trace=['%x' % a for a in st.trace]), open(os.path.join(outd, '%s_%x.json' % (fn, blk)), 'w'))
-        elif r[0] == 'UNSAT': verdict, reason = 'UNSAT', 'a path reaches the block but its condition is unsatisfiable (loop bound 2)'
-        elif r[0] == 'UNSAT-BOUNDED': verdict, reason = 'UNKNOWN', 'no path within the loop bound / call-free CFG'
+            reason = ('stubbed-callee:' + ','.join(stub) if stub else 'no-calls') + ('' if hit else '; replay: ' + why) + ('; control-zero-input-also-hits' if zhit else '') + ('; REPLAY-SKIPPED-INSN' if hit and 'REPLAY-SKIPPED-INSN' in why else '')
+            if stub: reason += '; alt-callee-returns-reached=%d/%d' % (sum(1 for h in hits[1:] if h[0]), len(hits) - 1)
+            if unres: reason += '; needs-data-map:%d' % len(unres)
+            reason += '; loopbound=%d' % lb
+            if hit and lname:
+                cmds.write('%s\t%x\t%s\t%s\tsh ~/rung3/fnf_F/solver_run.sh %s %s %s_%x.spec %s 20\n' % (fn, blk, lt, lname, lname, lt, fn, blk, ('%s_%x.data' % (fn, blk)) if dl else '-')); cmds.flush()
+        elif r[0] == 'UNSAT': verdict, reason = 'UNSAT-WITHIN-LOOPBOUND-%d' % lb, 'every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound %d, calls stubbed, FP compares free)' % lb
+        elif r[0] == 'UNSAT-BOUNDED': verdict, reason = 'NO-PATH-WITHIN-LOOPBOUND-%d' % lb, 'no CFG path reaches the block within the loop bound (exhaustive up to %d)' % lb
         else: verdict, reason = 'UNKNOWN', r[1]
         res.write('%s\t%x\t%s\t%s\t%s\t%.1f\n' % (fn, blk, cls, verdict, reason, time.time() - t0)); res.flush()
         print('%s\t%x\t%s\t%s\t%s' % (fn, blk, cls, verdict, reason))
