@@ -387,7 +387,10 @@ int _glVertexAttrib4NivARB_ListExec(glContext, listRecord)
 /* _glVertexAttrib4NubvARB_Exec @ 0xafd38 (432 bytes) */
 double _glVertexAttrib4NubvARB_Exec(int glContext,uint index,byte *v)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
   float channelScale;
   undefined4 incomingR6;
   int vertexWriteCursor;
@@ -460,7 +463,10 @@ void _glVertexAttrib4NubvARB_CompExec(glContext, index, v)
 /* _glVertexAttrib4NubvARB_ListExec @ 0xaff9c (48 bytes) */
 undefined4 _glVertexAttrib4NubvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
   ((double (*)())_glVertexAttrib4NubvARB_Exec)(glContext,*listRecord,listRecord + 1);
   return 8;
 }
@@ -468,7 +474,10 @@ undefined4 _glVertexAttrib4NubvARB_ListExec(undefined4 glContext,undefined4 *lis
 /* _glVertexAttrib4NusvARB_Exec @ 0xaffcc (432 bytes) */
 double _glVertexAttrib4NusvARB_Exec(int glContext,uint index,ushort *v)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
   float channelScale;
   undefined4 incomingR6;
   int vertexWriteCursor;
@@ -541,7 +550,10 @@ void _glVertexAttrib4NusvARB_CompExec(glContext, index, v)
 /* _glVertexAttrib4NusvARB_ListExec @ 0xb0230 (48 bytes) */
 undefined4 _glVertexAttrib4NusvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
   ((double (*)())_glVertexAttrib4NusvARB_Exec)(glContext,*listRecord,listRecord + 1);
   return 0xc;
 }
@@ -1525,7 +1537,14 @@ void _glGetVertexAttribPointervARB_Exec(glContext, index, pname, pointer)
 /* _glViewport_ListExec @ 0xb17b8 (56 bytes) */
 undefined4 _glViewport_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   ((void (*)())_glViewport_Exec)(glContext,*listRecord,listRecord[1],listRecord[2],listRecord[3]);
   return 0x10;
 }

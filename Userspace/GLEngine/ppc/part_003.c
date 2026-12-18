@@ -1057,7 +1057,14 @@ void _gleDeletePluginTexture(glContext, rendererHandles)
 /* _gleSetEnable_SCISSOR_TEST @ 0x20518 (72 bytes) */
 void _gleSetEnable_SCISSOR_TEST(int glContext,undefined4 unusedArg2,uint enable)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   if (*(byte *)(glContext + 0x34f0) != enable) {
     *(char *)(glContext + 0x34f0) = (char)enable;
     ((void (*)())_gleUpdateViewScissorData)(glContext);
@@ -1069,7 +1076,14 @@ void _gleSetEnable_SCISSOR_TEST(int glContext,undefined4 unusedArg2,uint enable)
 /* _glScissor_Exec @ 0x20560 (144 bytes) */
 void _glScissor_Exec(int glContext,undefined4 x,undefined4 y,int width,int height)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   undefined4 glErrorCode;
   
   if (*(short *)(glContext + 0x4a10) < 0) {
@@ -2569,7 +2583,10 @@ double _glMultiTexCoord4fv_Exec(glContext, target, v)
 /* _glVertex4fv_Exec @ 0x225f0 (48 bytes) */
 void _glVertex4fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -4819,7 +4836,12 @@ switchD_00025bb0_caseD_0:
 /* _gleVPEnable @ 0x25fc4 (128 bytes) */
 double _gleVPEnable(int glContext,double forwardedFloatArg1,double forwardedFloatArg2)
 {
-  double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   ((void (*)())_gleVPChanged)(glContext);
   if (*(char *)(glContext + 0x30aa) != '\0') {
     *(undefined1 *)(glContext + 0x316b) = *(undefined1 *)(glContext + 0x4fea);
@@ -4837,7 +4859,14 @@ double _gleVPEnable(int glContext,double forwardedFloatArg1,double forwardedFloa
 /* _gleVPChanged @ 0x26044 (184 bytes) */
 void _gleVPChanged(int glContext)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   int remaining;
   int programBitsAddr;
   uint programDirtyWord;

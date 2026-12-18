@@ -1647,7 +1647,13 @@ void _glVertex4f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,
 /* _glFrustum_Exec @ 0x31220 (660 bytes) */
 void _glFrustum_Exec(int glContext,double left,double right,double bottom,double top,float zNear,double zFar)
 {
-  double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float rightMinusLeft;
   float frustumXScale;
   float topMinusBottom;
@@ -1837,7 +1843,16 @@ void _gleSetEnable_LINE_SMOOTH(glContext, unusedArg2, enable)
 /* _glLightfv_Exec @ 0x31658 (1460 bytes) */
 void _glLightfv_Exec(int glContext,int light,undefined4 pname,float *params)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
   byte dirtyBitIndex;
   float positionY;
   float positionZ;
@@ -2417,7 +2432,17 @@ void _glRotatef_Exec(int glContext,double angle,double x,double y,double z)
 /* _glRotateZ_Exec @ 0x324c4 (372 bytes) */
 void _glRotateZ_Exec(int glContext,float sinAngle,float cosAngle)
 {
-  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float savedElement4;
   float savedElement6;
   float savedElement1;
@@ -2474,7 +2499,17 @@ void _glRotateZ_Exec(int glContext,float sinAngle,float cosAngle)
 /* _glRotateY_Exec @ 0x32638 (372 bytes) */
 void _glRotateY_Exec(int glContext,float sinValue,float cosValue)
 {
-  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float savedElement8;
   float savedElement10;
   float savedElement1;

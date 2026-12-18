@@ -1229,7 +1229,10 @@ void _glVertexAttrib4dARB_CompExec(undefined4 glContext,undefined4 index,double 
 /* _glVertexAttrib4NubARB_Exec @ 0xad2d0 (400 bytes) */
 void _glVertexAttrib4NubARB_Exec(int glContext,uint index,uint x,uint y,uint z,uint w)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
   float channelScale;
   int attribSlotBase;
   code *vertexFunc;

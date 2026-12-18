@@ -35,7 +35,18 @@ int _glColor4us_Comp(glContext, red, green, blue, alpha)
 /* _glColor4us_Exec @ 0x5d254 (204 bytes) */
 double _glColor4us_Exec(int glContext,uint red,uint green,uint blue,uint alpha)
 {
-  double f1ThenHookF1Result; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float alphaComponent;
   float greenComponent;
   float blueComponent;
@@ -99,7 +110,18 @@ int _glColor4usv_Comp(glContext, v)
 /* _glColor4usv_Exec @ 0x5d458 (220 bytes) */
 double _glColor4usv_Exec(int glContext,ushort *v)
 {
-  double forwardedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float alphaConverted;
   float greenConverted;
   float blueConverted;

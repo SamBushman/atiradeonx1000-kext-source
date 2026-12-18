@@ -18,7 +18,19 @@ void _gleInsertPixel_ABGR_EXT_Ushort(pixel, dst)
 /* _gleInsertPixel_ABGR_EXT_Int @ 0xe8a54 (124 bytes) */
 void _gleInsertPixel_ABGR_EXT_Int(int pixel,int *dst)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double scaledChannel;
   
   scaledChannel = DOUBLE_00108d90;
@@ -147,7 +159,19 @@ void _gleInsertPixel_BGRA_EXT_Ushort(pixel, dst)
 /* _gleInsertPixel_BGRA_EXT_Int @ 0xe8e1c (124 bytes) */
 void _gleInsertPixel_BGRA_EXT_Int(int srcPixel,int *dstPixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double scaledChannel;
   
   scaledChannel = DOUBLE_00108d90;
@@ -436,7 +460,19 @@ void _gleInsertPixel_BGR_EXT_Ushort(pixel, dst)
 /* _gleInsertPixel_BGR_EXT_Int @ 0xe973c (100 bytes) */
 void _gleInsertPixel_BGR_EXT_Int(int srcPixel,int *dstPixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double scaledChannel;
   
   scaledChannel = DOUBLE_00108d90;
@@ -551,7 +587,19 @@ void _gleInsertPixel_RGB_Ushort(pixel, dst)
 /* _gleInsertPixel_RGB_Int @ 0xe9a3c (100 bytes) */
 void _gleInsertPixel_RGB_Int(int pixel,int *dst)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double scaledChannel;
   
   scaledChannel = DOUBLE_00108d90;

@@ -531,7 +531,17 @@ void _glNormal3i_Comp(glContext, nx, ny, nz)
 /* _glNormal3i_Exec @ 0x7832c (144 bytes) */
 void _glNormal3i_Exec(int glContext,uint nx,uint ny,uint nz)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   double nxScaled;
   double nzScaled;
   
@@ -550,7 +560,9 @@ void _glNormal3i_Exec(int glContext,uint nx,uint ny,uint nz)
 /* _glNormal3i_CompExec @ 0x783bc (72 bytes) */
 void _glNormal3i_CompExec(undefined4 glContext,undefined4 nx,undefined4 ny,undefined4 nz,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
 {
-  double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   double incomingStackWord_ffffffa8;
   double incomingStackWord_ffffffb0;
   double incomingStackWord_ffffffb8;
@@ -587,7 +599,17 @@ int _glNormal3iv_Comp(glContext, v)
 /* _glNormal3iv_Exec @ 0x784d8 (156 bytes) */
 double _glNormal3iv_Exec(int glContext,uint *v)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   double normalX;
   double normalZ;
   

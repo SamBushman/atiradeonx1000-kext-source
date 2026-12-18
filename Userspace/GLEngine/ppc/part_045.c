@@ -218,7 +218,7 @@ advanceLineOutput:
 /* _gleClipLinesPlane @ 0xd7cb0 (360 bytes) */
 int _gleClipLinesPlane(int glContext,int *lineVertexList,int vertexPointerCount)
 {
-  double unusedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
   float planeX;
   float planeW;
   float planeY;
@@ -3856,7 +3856,18 @@ void _gleMultTransposeMatrix(leftMatrix, rightMatrix, productMatrix)
 /* _glePreEvaluate @ 0xdd9cc (164 bytes) */
 void _glePreEvaluate(undefined4 unusedArg1,int order,undefined4 unusedArg3,float *coeffs,float u)
 {
-  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double newCoeff;
   int remaining;
   int newCoeffIndex;
@@ -3906,7 +3917,18 @@ void _glePreEvaluate(undefined4 unusedArg1,int order,undefined4 unusedArg3,float
 /* _glePreEvaluateWithDeriv @ 0xdda70 (356 bytes) */
 void _glePreEvaluateWithDeriv(undefined4 unusedArg1,int order,undefined4 unusedArg3,float *coefficients,float *derivatives,float floatArg1)
 {
-  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double blended;
   float oneMinusU;
   float previousCoefficient;
@@ -3998,7 +4020,18 @@ void _glePreEvaluateWithDeriv(undefined4 unusedArg1,int order,undefined4 unusedA
 /* _gleEvalDomain1Color @ 0xddbd4 (244 bytes) */
 void _gleEvalDomain1Color(undefined4 glContext,int points,int order,undefined4 unusedArg4,int components,int out,float u)
 {
-  double floatArg2; double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; float unusedFloatArg12; float unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg2;
+  double floatArg3;
+  double floatArg4;
+  double floatArg5;
+  double floatArg6;
+  double floatArg7;
+  double floatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  float unusedFloatArg12;
+  float unusedFloatArg13;
   float coeff;
   float controlValue;
   int componentByteOffset;
@@ -4045,7 +4078,18 @@ void _gleEvalDomain1Color(undefined4 glContext,int points,int order,undefined4 u
 /* _gleEvalDomain1Coord @ 0xddcc8 (244 bytes) */
 void _gleEvalDomain1Coord(undefined4 glContext,int points,int order,undefined4 unusedArg4,int components,int out,float u)
 {
-  double floatArg2; double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; float unusedFloatArg12; float unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg2;
+  double floatArg3;
+  double floatArg4;
+  double floatArg5;
+  double floatArg6;
+  double floatArg7;
+  double floatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  float unusedFloatArg12;
+  float unusedFloatArg13;
   float coeff;
   float controlValue;
   int componentByteOffset;
@@ -4092,7 +4136,17 @@ void _gleEvalDomain1Coord(undefined4 glContext,int points,int order,undefined4 u
 /* _gleEvalDomain2Color @ 0xdddbc (420 bytes) */
 void _gleEvalDomain2Color(undefined4 glContext,int points,int uorder,int vorder,undefined4 unusedArg5,undefined4 unusedArg6,int components,int out,float u,float v)
 {
-  double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; float unusedFloatArg12; float unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg3;
+  double floatArg4;
+  double floatArg5;
+  double floatArg6;
+  double floatArg7;
+  double floatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  float unusedFloatArg12;
+  float unusedFloatArg13;
   float vSum;
   float controlValue;
   int componentByteOffset;
@@ -4163,7 +4217,17 @@ void _gleEvalDomain2Color(undefined4 glContext,int points,int uorder,int vorder,
 /* _gleEvalDomain2Coord @ 0xddf60 (420 bytes) */
 void _gleEvalDomain2Coord(undefined4 glContext,int points,int uorder,int vorder,undefined4 unusedArg5,undefined4 unusedArg6,int components,int out,float u,float v)
 {
-  double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; float unusedFloatArg12; float unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg3;
+  double floatArg4;
+  double floatArg5;
+  double floatArg6;
+  double floatArg7;
+  double floatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  float unusedFloatArg12;
+  float unusedFloatArg13;
   float vSum;
   float controlValue;
   int componentByteOffset;
@@ -4233,7 +4297,17 @@ void _gleEvalDomain2Coord(undefined4 glContext,int points,int uorder,int vorder,
 /* _gleEvalDomainDeriv2Coord @ 0xde104 (572 bytes) */
 void _gleEvalDomainDeriv2Coord(undefined4 glContext,int controlPoints,int uOrder,int vOrder,undefined4 unusedArg5,undefined4 unusedArg6,int componentCount,int outDerivU,int outDerivV,int outValue,float floatArg1,float floatArg2)
 {
-  double floatArg3; double floatArg4; float floatArg5; float floatArg6; float floatArg7; float floatArg8; float unusedFloatArg9; float unusedFloatArg10; float unusedFloatArg11; float unusedFloatArg12; float unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg3;
+  double floatArg4;
+  float floatArg5;
+  float floatArg6;
+  float floatArg7;
+  float floatArg8;
+  float unusedFloatArg9;
+  float unusedFloatArg10;
+  float unusedFloatArg11;
+  float unusedFloatArg12;
+  float unusedFloatArg13;
   float firstControlPoint;
   float valueRowSum;
   float controlPointValue;
@@ -4404,7 +4478,17 @@ void _gleInitMap1Data(glContext)
 /* _gleMap1Vertex3dLoad @ 0xde490 (144 bytes) */
 void _gleMap1Vertex3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
-  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;

@@ -880,7 +880,17 @@ void _gleModifyPixelDepth(glContext, pixel)
 /* _gleModifyPixelR @ 0xe6560 (200 bytes) */
 void _gleModifyPixelR(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   uint redScaledIndex;
   float red;
   float clampBound;
@@ -909,7 +919,17 @@ void _gleModifyPixelR(int glContext,int pixel)
 /* _gleModifyPixelG @ 0xe6628 (200 bytes) */
 void _gleModifyPixelG(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   uint scaledIndex;
   float green;
   float clampBound;
@@ -938,7 +958,17 @@ void _gleModifyPixelG(int glContext,int pixel)
 /* _gleModifyPixelB @ 0xe66f0 (200 bytes) */
 void _gleModifyPixelB(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   uint blueScaledIndex;
   float blue;
   float clampedBlue;
@@ -967,7 +997,17 @@ void _gleModifyPixelB(int glContext,int pixel)
 /* _gleModifyPixelA @ 0xe67b8 (200 bytes) */
 void _gleModifyPixelA(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   uint alphaScaledIndex;
   float alpha;
   float clampBound;
@@ -1189,7 +1229,16 @@ void _gleModifyPixelRGBAIndex(glContext, pixel)
 /* _gleModifyPixelHILO @ 0xe6ddc (132 bytes) */
 void _gleModifyPixelHILO(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
   float hi;
   float lo;
   float clampedValue;
@@ -1212,7 +1261,11 @@ void _gleModifyPixelHILO(int glContext,int pixel)
 /* _gleModifyPixelDSDTMagVib @ 0xe6e60 (252 bytes) */
 void _gleModifyPixelDSDTMagVib(int glContext,int pixel)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
   float scaledDsThenClampResult;
   float red;
   float clampedDs;
@@ -1815,7 +1868,19 @@ void _gleInsertPixel_RGBA_Ushort(pixel, dst)
 /* _gleInsertPixel_RGBA_Int @ 0xe80d4 (124 bytes) */
 void _gleInsertPixel_RGBA_Int(int pixel,int *dst)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double scaledChannel;
   
   scaledChannel = DOUBLE_00108d90;

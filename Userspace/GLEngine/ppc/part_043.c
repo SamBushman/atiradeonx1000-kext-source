@@ -206,7 +206,6 @@ void _gleFeedbackPolygon(glContext, firstVertex, vertexCount, polygonModeIndex)
 /* _gleFeedbackTriangles @ 0xcc7e0 (612 bytes) */
 double _gleFeedbackTriangles(undefined4 glContext,int vertexCursor,int vertexCount,uint polygonModeIndex)
 {
-  double forwardedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   uint polygonModeBits;
   double intToDoubleBias;
   double lineResetTokenValue;
@@ -1388,7 +1387,13 @@ double _gleCheckFramebufferAttachmentCompleteness(unusedArg1, textureObject, att
 /* _gleUpdateFramebufferCompleteness @ 0xce418 (588 bytes) */
 void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,undefined4 unusedArg6,undefined4 unusedArg7)
 {
-  double forwardedFloatArg1ThenCalleeResult; double floatArg2; double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double floatArg2;
+  double floatArg3;
+  double floatArg4;
+  double floatArg5;
+  double floatArg6;
+  double floatArg7;
+  double floatArg8;
   ushort drawBufferEnum;
   undefined4 framebufferStatus;
   int attachedImage;

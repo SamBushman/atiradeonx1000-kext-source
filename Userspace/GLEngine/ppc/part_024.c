@@ -283,7 +283,19 @@ void _glRectsv_CompExec(glContext, v1, v2)
 /* _glRotateZ_ListExec @ 0x8512c (44 bytes) */
 undefined4 _glRotateZ_ListExec(undefined4 glContext,float *listRecord)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -297,7 +309,19 @@ undefined4 _glRotateZ_ListExec(undefined4 glContext,float *listRecord)
 /* _glRotateXYZ_ListExec @ 0x85158 (644 bytes) */
 undefined4 _glRotateXYZ_ListExec(int glContext,float *listRecord)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float rotElem1;
   float rotElem4;
   float rotElem7;
@@ -859,7 +883,14 @@ void _glScaled_CompExec(undefined4 glContext,double x,double y,double z)
 /* _glScissor_ListExec @ 0x86074 (56 bytes) */
 undefined4 _glScissor_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   ((void (*)())_glScissor_Exec)(glContext,*listRecord,listRecord[1],listRecord[2],listRecord[3]);
   return 0x10;
 }

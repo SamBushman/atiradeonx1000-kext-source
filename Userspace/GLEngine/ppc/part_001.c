@@ -635,7 +635,7 @@ double _gleUpdateLightPosition(int glContext,int lightIndex,double unusedFloatAr
 /* _gleVectorNormalizeNO @ 0x76c0 (204 bytes) */
 double _gleVectorNormalizeNO(undefined4 unusedArg1,float *inVector,float *outVector)
 {
-  double unusedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
   float lengthSquaredThenOutputZ;
   float lengthSquaredThenNewtonTermThenInverseLength;
   float yThenNormalizedY;
@@ -1455,7 +1455,19 @@ int _gleUpdateTextureTransform(glContext)
 /* _gleUpdateDepthRangeData @ 0x8c94 (156 bytes) */
 void _gleUpdateDepthRangeData(int glContext)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float depthFarFloat;
   float depthHalfRangeFloat;
   float depthCenterFloat;
@@ -1872,7 +1884,14 @@ double _gleUpdateEvalData(glContext)
 /* _gleUpdateViewScissorData @ 0x9644 (1892 bytes) */
 void _gleUpdateViewScissorData(int glContext)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
   uint surfaceWidth;
   int surface;
   uint viewportTop;
@@ -5766,7 +5785,17 @@ setCurrentPluginDispatchTable:
 /* _gliUpdatePluginConfig @ 0x127a4 (104 bytes) */
 void _gliUpdatePluginConfig(int glContext,double forwardedFloatArg1,double forwardedFloatArg2)
 {
-  double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   undefined *setClipInterpFunc;
   double fparam_1_00;
   double incomingStackWord_ffffffb8;
@@ -8494,7 +8523,14 @@ storeScalarResultReturnOne:
 /* _glViewport_Exec @ 0x15f6c (136 bytes) */
 void _glViewport_Exec(int glContext,undefined4 x,undefined4 y,int width,int height)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
   int maxViewportWidth;
   undefined4 glErrorCode;
   int maxViewportHeight;
@@ -8632,7 +8668,13 @@ int _glLoadIdentity_Exec(glContext)
 /* _glOrtho_Exec @ 0x16190 (616 bytes) */
 void _glOrtho_Exec(int glContext,double left,double right,double bottom,double top,double zNear,double zFar)
 {
-  double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float rightMinusLeft;
   float scaleZ;
   float topMinusBottom;

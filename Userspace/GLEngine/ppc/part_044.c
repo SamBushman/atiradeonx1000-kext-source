@@ -3075,7 +3075,7 @@ nextVertex:
 /* _gleVtxLightFastRGBAFront @ 0xd5bf8 (372 bytes) */
 void _gleVtxLightFastRGBAFront(int glContext,int vertex,int vertexCount)
 {
-  double unusedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
   undefined4 colorAlpha;
   int glContextForCalls;
   int r3AfterCall;
@@ -4366,7 +4366,7 @@ nextVertex:
 /* _gleVtxLightFastRGBAFrontPtr @ 0xd7564 (376 bytes) */
 void _gleVtxLightFastRGBAFrontPtr(int glContext,int *vertexPtrCursor,int vertexCount)
 {
-  double unusedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
   undefined4 colorAlpha;
   int glContextForCalls;
   int r3AfterCall;

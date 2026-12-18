@@ -164,7 +164,17 @@ int _gleTexEnableBits(glContext)
 /* _gleTextureMatTransDivW_body @ 0x103860 (252 bytes) */
 void _gleTextureMatTransDivW_body(int glContext,uint vertexCursor,int vertexBytes,int texUnit)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   float textureMatrix0;
   float textureMatrix14;
   float textureMatrix1;
@@ -234,7 +244,17 @@ void _gleTextureMatTransDivW_body(int glContext,uint vertexCursor,int vertexByte
 /* _gleTextureMatTransPtrDivW_body @ 0x103960 (264 bytes) */
 void _gleTextureMatTransPtrDivW_body(int glContext,uint vertexCursor,int vertexBytes,int texUnit)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   float textureMatrix0;
   float textureMatrix14;
   float textureMatrix1;

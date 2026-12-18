@@ -168,7 +168,18 @@ void _gleBeginPolygonSelectFeedback(glContext)
 /* _glePolyCentroid @ 0xeb91c (244 bytes) */
 void _glePolyCentroid(undefined4 unusedArg1,float *vertices,int vertexCount,float *centroidX,float *centroidY)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
   float crossTerm;
   float lastY;
   float firstX;
@@ -217,7 +228,7 @@ void _glePolyCentroid(undefined4 unusedArg1,float *vertices,int vertexCount,floa
 /* _gleClipPolyPlane @ 0xeba10 (496 bytes) */
 double _gleClipPolyPlane(int glContext,int *polygonList,int vertexCount,int *outputList,int *outVertexCount,double forwardedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9)
 {
-  double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg10;
   float startWord09ThenDistance;
   float planeB;
   float planeA;
@@ -370,7 +381,16 @@ int _gleCullPolygonStack(glContext, vertexRecords, vertexCount, windingFlip, bac
 /* _gleCullTriangle @ 0xebcc0 (152 bytes) */
 undefined4 _gleCullTriangle(int glContext,float *vertex0,float *vertex1,float *vertex2,uint windingFlip,uint *backFacing)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
   uint orientation;
   
   orientation = -(uint)((bool)*(char *)(glContext + 0x4fe1) ==
@@ -388,7 +408,17 @@ undefined4 _gleCullTriangle(int glContext,float *vertex0,float *vertex1,float *v
 /* _gleCullQuad @ 0xebd58 (160 bytes) */
 undefined4 _gleCullQuad(int glContext,float *vertex0,float *vertex1,float *vertex2,float *vertex3,uint *backFacingOut)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   uint frontFacing;
   
   frontFacing = (uint)((bool)*(char *)(glContext + 0x4fe1) ==

@@ -3879,7 +3879,7 @@ void _glColor4ub_Exec(glContext, red, green, blue, alpha)
 /* _glTexEnvf_Exec @ 0x1b758 (2524 bytes) */
 void _glTexEnvf_Exec(int glContext,int target,uint pname)
 {
-  double param;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double param;
   bool enumAllowed;
   undefined4 glErrorCode;
   int texUnitState;
@@ -4800,7 +4800,8 @@ void _glMultiTexCoord2f_Exec(int glContext,uint target,float sCoord,float tCoord
 /* _glVertex2f_Exec @ 0x1d20c (44 bytes) */
 void _glVertex2f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y)
 {
-  double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg3;
+  double unusedFloatArg4;
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);

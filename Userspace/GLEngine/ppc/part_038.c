@@ -724,7 +724,16 @@ void _glCombinerParameterfNV_Exec(int glContext,int pname,float param)
 /* _glCombinerParameterivNV_Exec @ 0xb30a4 (592 bytes) */
 void _glCombinerParameterivNV_Exec(int glContext,uint pname,uint *params)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
   float redFloatThenClampedGreen;
   float greenFloatThenClampedBlue;
   float blueFloatThenClampedAlpha;
@@ -802,7 +811,16 @@ markCombinerStateDirty:
 /* _glCombinerParameteriNV_Exec @ 0xb32f4 (80 bytes) */
 void _glCombinerParameteriNV_Exec(int glContext,int pname,undefined4 param)
 {
-  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
+  double forwardedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
   undefined4 uStack00000020;
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
@@ -1077,7 +1095,19 @@ void _glGetCombinerStageParameterfvNV_Exec(glContext, stage, pname, params, unus
 /* _glGetCombinerInputParameterfvNV_Exec @ 0xb3858 (292 bytes) */
 void _glGetCombinerInputParameterfvNV_Exec(int glContext,int stage,int portion,int variable,uint pname,float *params)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   int portionIndex;
   int stageIndex;
   uint variableIndexThenFieldValue;
@@ -1287,7 +1317,19 @@ switchD_000b3c80_default:
 /* _glGetFinalCombinerInputParameterfvNV_Exec @ 0xb3d80 (188 bytes) */
 void _glGetFinalCombinerInputParameterfvNV_Exec(int glContext,int variable,uint pname,float *params)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   uint variableIndexThenParamValue;
   
   variableIndexThenParamValue = variable - 0x8523;

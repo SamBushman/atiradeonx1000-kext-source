@@ -451,7 +451,17 @@ void _glFrontFace_CompExec(glContext, mode)
 /* _glFrustum_ListExec @ 0x68030 (360 bytes) */
 undefined4 _glFrustum_ListExec(int glContext,float *recordedArgs)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
   float frustumB;
   float frustumA;
   float frustumC;
@@ -504,7 +514,9 @@ undefined4 _glFrustum_ListExec(int glContext,float *recordedArgs)
 /* _glFrustum_Comp @ 0x68198 (408 bytes) */
 int _glFrustum_Comp(int glContext,double left,double right,double bottom,double top,double zNear,double zFar,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
 {
-  double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float rightMinusLeft;
   float topMinusBottom;
   float nearMinusFar;
@@ -556,7 +568,9 @@ int _glFrustum_Comp(int glContext,double left,double right,double bottom,double 
 /* _glFrustum_CompExec @ 0x68330 (120 bytes) */
 void _glFrustum_CompExec(undefined4 glContext,double left,double right,double bottom,double top,float zNear,double zFar,double forwardedFloatArg7,double forwardedFloatArg8,double forwardedFloatArg9,double forwardedFloatArg10)
 {
-  double forwardedFloatArg11; double forwardedFloatArg12; double forwardedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg11;
+  double forwardedFloatArg12;
+  double forwardedFloatArg13;
   double incomingStackWord_ffffff68;
   double incomingStackWord_ffffff70;
   double incomingStackWord_ffffff78;

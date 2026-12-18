@@ -488,7 +488,7 @@ void _glEvalMesh2_CompExec(glContext, mode, i1, i2, j1, j2)
 /* _glEvalPoint1_ListExec @ 0x65580 (40 bytes) */
 undefined4 _glEvalPoint1_ListExec(undefined4 glContext,undefined4 *recordedArgs)
 {
-  double forwardedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg1;
   ((void (*)())_glEvalPoint1_Exec)(glContext,*recordedArgs);
   return 4;
 }
@@ -510,7 +510,7 @@ int _glEvalPoint1_Comp(glContext, i)
 /* _glEvalPoint1_Exec @ 0x655f4 (132 bytes) */
 void _glEvalPoint1_Exec(int glContext,uint i)
 {
-  double unusedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
   double fparam_1_00;
   
   if (i == 0) {

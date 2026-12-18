@@ -159,7 +159,19 @@ void _glDepthFunc_CompExec(glContext, func)
 /* _glDepthRange_ListExec @ 0x625c8 (44 bytes) */
 undefined4 _glDepthRange_ListExec(undefined4 glContext,double *recordedArgs)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -186,7 +198,17 @@ double * _glDepthRange_Comp(undefined4 glContext,double zNear,double zFar)
 /* _glDepthRange_Exec @ 0x62658 (320 bytes) */
 void _glDepthRange_Exec(int glContext,double zNear,double zFar)
 {
-  double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double forwardedFloatArg9; double forwardedFloatArg10; double forwardedFloatArg11; double forwardedFloatArg12; double forwardedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double forwardedFloatArg9;
+  double forwardedFloatArg10;
+  double forwardedFloatArg11;
+  double forwardedFloatArg12;
+  double forwardedFloatArg13;
   double doubleZero;
   byte dirtyBitIndex;
   uint clampedZNearHighWord;

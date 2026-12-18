@@ -1866,7 +1866,19 @@ void _glTexEnviv_CompExec(glContext, target, pname, params)
 /* _glGetTexEnvfv_Exec @ 0x9ad1c (1248 bytes) */
 void _glGetTexEnvfv_Exec(int glContext,int target,uint pname,float *params,undefined4 unusedArg5,undefined4 unusedArg6,undefined4 unusedArg7)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   ushort ushortParamValue;
   undefined4 glErrorCode;
   float constantParamValue;
@@ -2932,7 +2944,19 @@ storeGlErrorAndReturn:
 /* _glGetTexGenfv_Exec @ 0x9c898 (620 bytes) */
 void _glGetTexGenfv_Exec(int glContext,uint coord,uint pname,float *params)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float planeW;
   undefined4 glErrorCode;
   uint texUnitThenMode;

@@ -201,8 +201,10 @@ for fn, nms in byfile.items():
         new = f['_pre'] + ','.join(keep) + ')'
         i = s.find('\n' + old + '\n{\n')
         if i < 0: print('NOT FOUND', nm, file=sys.stderr); continue
-        decl = '  ' + '; '.join(r for r in raw) + ';   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */\n'
-        s = s[:i+1] + new + '\n{\n' + decl + s[i+len(old)+4:]; cnt += 1
+        bodystart = i + len(old) + 4; bodyend = s.find('\n}\n', bodystart); body = s[bodystart:bodyend if bodyend > 0 else len(s)]
+        keepraw = [r for r in raw if not re.search(r'(?m)^\s*[\w \*]+\b' + re.escape(r.split()[-1]) + r'\s*(?:;|=|\[)', body)]   # a local of that name already exists (name collision)
+        decl = ''.join('  %s;\n' % r for r in keepraw)       # one declaration per line, like the corpus (the link stage's duplicate-declaration cleanup parses line by line)
+        s = s[:i+1] + new + '\n{\n' + decl + s[bodystart:]; cnt += 1
     open(fn, 'w').write(s)
 dh = open(cdir + '/decls.h', errors='replace').read(); nh = 0
 for nm, (f, keep, names, types, raw) in drop.items():

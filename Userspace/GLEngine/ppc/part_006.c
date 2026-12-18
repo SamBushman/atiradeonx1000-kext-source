@@ -48,7 +48,7 @@ float * _glVertex3f_Comp(undefined4 glContext,float x,float y,float z)
 /* _glVertex3f_Exec @ 0x3aa24 (40 bytes) */
 void _glVertex3f_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double z)
 {
-  double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg4;
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -4455,7 +4455,17 @@ void _glRotateX_Comp(undefined4 glContext,float sinValue,float cosValue)
 /* _glRotateX_Exec @ 0x43b34 (372 bytes) */
 void _glRotateX_Exec(int glContext,float sinAngle,float cosAngle)
 {
-  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg3;
+  double unusedFloatArg4;
+  double unusedFloatArg5;
+  double unusedFloatArg6;
+  double unusedFloatArg7;
+  double unusedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   float oldMatrixElement8;
   float oldInverseElement10;
   float oldInverseElement8;
@@ -4788,7 +4798,19 @@ int _glTranslate_ListExec(glContext, recordedArgs)
 /* _glRotateY_ListExec @ 0x441e4 (44 bytes) */
 undefined4 _glRotateY_ListExec(undefined4 glContext,float *recordedArgs)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -5644,7 +5666,19 @@ void _gleDrawArraysSyncState(glContext, arrayBatch)
 /* _glRotateX_ListExec @ 0x452ec (44 bytes) */
 undefined4 _glRotateX_ListExec(undefined4 glContext,float *recordedArgs)
 {
-  double unusedFloatArg1; double unusedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
+  double unusedFloatArg1;
+  double unusedFloatArg2;
+  double forwardedFloatArg3;
+  double forwardedFloatArg4;
+  double forwardedFloatArg5;
+  double forwardedFloatArg6;
+  double forwardedFloatArg7;
+  double forwardedFloatArg8;
+  double unusedFloatArg9;
+  double unusedFloatArg10;
+  double unusedFloatArg11;
+  double unusedFloatArg12;
+  double unusedFloatArg13;
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
