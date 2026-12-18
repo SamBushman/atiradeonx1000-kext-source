@@ -139,9 +139,11 @@ static slot_t slots[2][512]; static int nslots[2];
 static unsigned char retblk[0x2000];
 static int nargs_tab[MAXSTUB];   /* FNFUZZ_IMPORT_NARGS=file (name<TAB>count, Tools/userspace/import_nargs.py): the argument registers a stub hashes; default 8 (r3..r10), which includes dead registers the images do not set alike */
 static unsigned ncalls_c, trace_c, mask_c[5]; static unsigned long long ret_state;
+static int in_gcall;   /* set while a `gcall` init function runs */
 static int gs_malloc;   /* FNFUZZ_GRAPHSPEC: malloc/calloc/realloc/free are stubbed onto an arena heap (deterministic, digested, a free of a graph node is a no-op) */
 static unsigned gm_next;
-#define GM_LO (ARENA_BASE + arena_size - 0xa000u)
+static unsigned gm_extra = 0xa000u, gm_blkmax = 0x4000u;   /* FNFUZZ_GMHEAP_KB=N (N >= 36, with FNFUZZ_ARENA_KB large enough): the graph-mode malloc heap is N KB (default 36), one block at most N/2 KB - the init calls of a gcall spec (atom table, string table) allocate more than 36 KB */
+#define GM_LO (ARENA_BASE + arena_size - gm_extra)
 #define GM_HI (ARENA_BASE + arena_size - 0x1000u)
 /* Imports that spawn, signal or wait for a PROCESS are always stubbed (answer 0 for popen, -1 for the rest: the "could not" path of the caller), whatever their name: a real `popen("ps -wwp %d")`
    (GLDriver gld_printApplicationPath) inside a fuzz child hung the child, the watchdog's kill(child, SIGKILL) in run_one then panicked the G5's Tiger kernel (`mapping_alloc - empty mapping
@@ -211,6 +213,11 @@ static struct { int idx, arg, words; } stackrec[16]; static int nstackrec;
 static int g_maskpid = -1; static unsigned g_pid;   /* FNFUZZ_MASKPID, see report(); the child's own getpid(), read once per forked child */
 static void maskpid_init(void) { if (g_maskpid < 0) { g_maskpid = getenv("FNFUZZ_MASKPID") != NULL; g_pid = (unsigned)getpid(); } }
 static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsigned long long` is returned in r3:r4 (high word in r3), so the callers read 0 from r3 */
+    if (in_gcall) { const char *nm0 = stub_names[idx];   /* an init call (gcall) allocates (before the call counter and the trace hash: the init sequence is setup, not behaviour of the function under test; its calls are not counted) from the REAL libc heap: its objects (cpp struct, atom tables) are outside the digested arena heap, so the rebuilt image's larger #version-carrying struct (D08) does not shift the harness heap */
+        if (!strcmp(nm0, "malloc")) return (unsigned)(uintptr_t)malloc(a[0]);
+        if (!strcmp(nm0, "calloc")) return (unsigned)(uintptr_t)calloc(a[0], a[1]);
+        if (!strcmp(nm0, "realloc")) return (unsigned)(uintptr_t)realloc((void *)(uintptr_t)a[0], a[1]);
+        if (!strcmp(nm0, "free")) { free((void *)(uintptr_t)a[0]); return 0; } }
     unsigned h = trace_c ? trace_c : 2166136261u; h = (h ^ (unsigned)idx) * 16777619u;
     ncalls_c++; mask_c[idx >> 5] |= 1u << (idx & 31);
     { static int bi = -1; if (bi < 0) bi = getenv("FNFUZZ_BCIMP") != NULL; if (bi) bc("I %u %s(%x %x %x %x) idx %d ra %x", ncalls_c, stub_names[idx], a[0], a[1], a[2], a[3], idx, (unsigned)__builtin_return_address(1)); }   /* FNFUZZ_BCIMP=1 (#273): every import call of the child as a UDP breadcrumb, so the last one before a hang is known */
@@ -246,7 +253,7 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
           unsigned sz = !strcmp(nm, "calloc") ? a[0] * a[1] : !strcmp(nm, "realloc") ? a[1] : a[0], old = 0; unsigned char *op = NULL;
           if (!strcmp(nm, "realloc") && a[0] >= GM_LO + 16 && a[0] < GM_HI) { op = (unsigned char *)a[0]; old = *(unsigned *)(op - 16); }
           if (gm_next < GM_LO) gm_next = GM_LO;
-          unsigned need = (sz + 15) & ~15u; if (sz > 0x4000 || gm_next + 16 + need > GM_HI) return 0;
+          unsigned need = (sz + 15) & ~15u; if (sz > gm_blkmax || gm_next + 16 + need > GM_HI) return 0;
           if (ctl) gm_next += 16;   /* mismatch control: the rebuilt side's blocks sit 16 bytes higher */
           unsigned char *b = (unsigned char *)gm_next + 16; gm_next += 16 + need; *(unsigned *)(b - 16) = sz;
           if (!strcmp(nm, "calloc")) memset(b, 0, sz); if (op) memcpy(b, op, old < sz ? old : sz);
@@ -314,7 +321,7 @@ static void init_retblk(void) { unsigned *w = (unsigned *)retblk; unsigned long 
 static struct { char name[48]; unsigned st, rb; } gdat[512]; static int ngdat;
 static struct { unsigned *p; int words; int *chain; int nchain; int fin; } cur_watch[8]; static int ncur_watch;   /* chain != NULL: `gwatchp` - p is a harness @cell and the words are found AFTER the call, by following the pointer chain (the object a gcall created, e.g. the first operation record inside a PPStream) */
 static unsigned *watch_words(int q, int *n) { *n = cur_watch[q].words; if (!cur_watch[q].chain) return cur_watch[q].p; unsigned a = *cur_watch[q].p; for (int k = 0; k < cur_watch[q].nchain; k++) { if (a < 0x1000 || (a & 3)) { *n = 0; return cur_watch[q].p; } a = *(unsigned *)(a + (unsigned)cur_watch[q].chain[k]); } if (a < 0x1000 || (a & 3)) { *n = 0; return cur_watch[q].p; } return (unsigned *)(a + (unsigned)cur_watch[q].fin); }
-/* `gcall @CELL FUNC [arg..]` (args: number | @CELL | s:TEXT, `~` = space, `^` = newline, `|` separates alternatives drawn per trial; glob directives apply to every `func` block of a name, not per alternative) results live in harness cells (names starting with `@`): one word per cell and image, usable as `dval OFF @CELL DELTA` / `gptr @CELL TYPE`; the cell is zeroed at the start of every trial */
+/* `gcall @CELL FUNC [arg..]` (FNFUZZ_GCALL_REALHEAP=1: the init function allocates from the real libc heap in imp mode; args: number | @CELL | s:TEXT, `~` = space, `^` = newline, `|` separates alternatives drawn per trial; glob directives apply to every `func` block of a name, not per alternative) results live in harness cells (names starting with `@`): one word per cell and image, usable as `dval OFF @CELL DELTA` / `gptr @CELL TYPE`; the cell is zeroed at the start of every trial */
 static char gcell_name[32][48]; static unsigned gcell_val[2][32]; static int ngcell;
 static unsigned *gcell(const char *name) { for (int i = 0; i < ngcell; i++) if (!strcmp(gcell_name[i], name)) return &gcell_val[cur_img][i]; if (ngcell >= 32) { fprintf(stderr, "graph spec: too many @cells\n"); _exit(9); } snprintf(gcell_name[ngcell], sizeof gcell_name[0], "%s", name); return &gcell_val[cur_img][ngcell++]; }
 static unsigned *gaddr(const char *name) { if (name[0] == '@') return gcell(name); for (int i = 0; i < ngdat; i++) if (!strcmp(gdat[i].name, name)) return (unsigned *)(g_ap[cur_img] + (cur_img ? gdat[i].rb - g_areb : gdat[i].st - g_astock)); fprintf(stderr, "no data symbol %s in FNFUZZ_DATA\n", name); _exit(9); }
@@ -701,7 +708,9 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             for (char *t = strtok_r(NULL, " ", &sv); t && nav < 8; t = strtok_r(NULL, " ", &sv)) { if (t[0] == 's' && t[1] == ':') { char tx[GTXT]; snprintf(tx, sizeof tx, "%s", t + 2); int na = 1; for (char *q2 = tx; *q2; q2++) if (*q2 == '|') na++; int pk = na > 1 ? (int)(rnd32() % (unsigned)na) : 0; char *x = tx; for (int k = 0; k < pk; k++) x = strchr(x, '|') + 1; char *xe = strchr(x, '|'); if (xe) *xe = 0; unsigned sa = gb_alloc((unsigned)strlen(x) + 1); char *d = (char *)sa; for (; *x; x++) *d++ = *x == '~' ? ' ' : *x == '^' ? '\n' : *x; *d = 0; av[nav++] = sa; } else av[nav++] = t[0] == '@' ? *gcell(t) : gnum(t); }
             unsigned long fa = 0; for (int c = 0; c < g_nc; c++) if (fn && !strcmp(g_cs[c].name, fn)) fa = g_ap[cur_img] + ((cur_img ? g_cs[c].reb_off : g_cs[c].stock_addr) - (cur_img ? g_areb : g_astock));
             if (!fa) { fprintf(stderr, "graph spec: gcall: function %s is not a ledger row\n", fn ? fn : "?"); _exit(9); }
+            const char *gh = getenv("FNFUZZ_GCALL_REALHEAP"); in_gcall = gh && *gh == '1';
             unsigned res = ((unsigned (*)(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned))fa)(av[0], av[1], av[2], av[3], av[4], av[5], av[6], av[7]);
+            in_gcall = 0;
             *gaddr(g->name) = res; if (getenv("FNFUZZ_GCALLDUMP")) fprintf(stderr, "  [%s gcall %s(%x %x %x %x) -> %x -> %s]\n", cur_img ? "R" : "S", fn, av[0], av[1], av[2], av[3], res, g->name); }
         for (int k = 0; k < f->na; k++) { garg_t *a = &f->a[k]; if (a->n < 0 || a->n >= 16) continue; unsigned *slot = a->n < 8 ? &ia[a->n] : &sa[a->n - 8];
             switch (a->kind) {
@@ -1121,6 +1130,7 @@ int main(int argc, char **argv) {
     Dl_info di; dladdr((void *)ap[0], &di); img_hdr[0] = (const struct mach_header *)di.dli_fbase; dladdr((void *)ap[1], &di); img_hdr[1] = (const struct mach_header *)di.dli_fbase; bc("IMAGES stock mh %08x rebuilt mh %08x", (unsigned)img_hdr[0], (unsigned)img_hdr[1]);
     g_cs = cs; g_nc = nc; g_ap[0] = ap[0]; g_ap[1] = ap[1]; g_astock = a_stock; g_areb = a_reb;
     if (getenv("FNFUZZ_DATA")) { FILE *df = fopen(getenv("FNFUZZ_DATA"), "r"); if (!df) { perror("FNFUZZ_DATA"); return 2; } char dl[256]; while (fgets(dl, sizeof dl, df) && ngdat < 512) { if (sscanf(dl, "%47s\t%x\t%x", gdat[ngdat].name, &gdat[ngdat].st, &gdat[ngdat].rb) == 3) ngdat++; } fclose(df); }
+    { const char *gk = getenv("FNFUZZ_GMHEAP_KB"); if (gk) { unsigned kb = (unsigned)atoi(gk); if (kb >= 36 && kb * 1024u + 0x1000u + 0x15000u <= arena_size) { gm_extra = kb * 1024u + 0x1000u; gm_blkmax = kb * 512u; } else { fprintf(stderr, "FNFUZZ_GMHEAP_KB=%s: needs 36 <= N and arena >= N KB + 0x16000 (raise FNFUZZ_ARENA_KB)\n", gk); exit(2); } } }
     if (getenv("FNFUZZ_GRAPHSPEC")) { gs_malloc = 1; load_graphspec(getenv("FNFUZZ_GRAPHSPEC")); }
     report_cfg_init();   /* #343: before any fork, so the handler never calls getenv */
     vtmode = getenv("FNFUZZ_VT") != NULL || objmode; interpose = getenv("FNFUZZ_INTERPOSE") != NULL; imp_ctl = getenv("FNFUZZ_IMPORT_CTL");
