@@ -1,0 +1,376 @@
+# head/gleng_GLEngine 0x4c5f0 @ 0004c5f0 len 1500 (to next symbol 0x4ccf0)
+0004c5f0  mflr     r0
+0004c5f4  cmplwi   cr7, r9, 0x8036
+0004c5f8  stmw     r20, -0x68(r1)
+0004c5fc  mr       r30, r9
+0004c600  mr       r31, r3
+0004c604  mr       r20, r4
+0004c608  mr       r23, r5
+0004c60c  bl       0x12ecac
+0004c610  mr       r25, r6
+0004c614  stwu     r1, -0xf0(r1)
+0004c618  mr       r24, r7
+0004c61c  mr       r27, r8
+0004c620  fmr      f31, f2
+0004c624  fmr      f30, f3
+0004c628  mr       r26, r10
+0004c62c  fmr      f29, f4
+0004c630  fmr      f28, f5
+0004c634  fmr      f27, f6
+0004c638  fmr      f26, f7
+0004c63c  fmr      f25, f8
+0004c640  bgt      cr7, 0x4cc50
+0004c644  cmplwi   cr7, r9, 0x8032
+0004c648  li       r0, 0
+0004c64c  ori      r0, r0, 0x8032
+0004c650  bgt      cr7, 0x4c720
+0004c654  cmpwi    cr7, r9, 0x140b
+0004c658  beq      cr7, 0x4c6b8
+0004c65c  cmplwi   cr7, r9, 0x140b
+0004c660  bgt      cr7, 0x4c674
+0004c664  addi     r0, r9, -0x1400
+0004c668  cmplwi   cr7, r0, 6
+0004c66c  ble      cr7, 0x4c6b8
+0004c670  b        0x4c6a0
+0004c674  cmpwi    cr7, r9, 0x1a00
+0004c678  bne      cr7, 0x4c690
+0004c67c  addi     r0, r8, -0x1900
+0004c680  cmplwi   cr7, r0, 1
+0004c684  bgt      cr7, 0x4c6a0
+0004c688  b        0x4c700
+0004c68c  nop      
+0004c690  cmpw     cr7, r9, r0
+0004c694  beq      cr7, 0x4cc68
+0004c698  nop      
+0004c69c  nop      
+0004c6a0  lwz      r0, 0x7574(r31)
+0004c6a4  addi     r3, r31, 0x7574
+0004c6a8  li       r2, 0x500
+0004c6ac  cmpwi    cr7, r0, 0
+0004c6b0  beq      cr7, 0x4ccd4
+0004c6b4  b        0x4ccd8
+0004c6b8  li       r0, 0
+0004c6bc  ori      r0, r0, 0x8000
+0004c6c0  cmpw     cr7, r27, r0
+0004c6c4  beq      cr7, 0x4c700
+0004c6c8  cmplwi   cr7, r27, 0x8000
+0004c6cc  bgt      cr7, 0x4c6e4
+0004c6d0  addi     r0, r27, -0x1900
+0004c6d4  subfic   r0, r0, 0xa
+0004c6d8  subfe    r0, r0, r0
+0004c6dc  neg      r0, r0
+0004c6e0  b        0x4c6f8
+0004c6e4  addis    r2, r27, -1
+0004c6e8  addi     r2, r2, 0x7f20
+0004c6ec  subfic   r0, r2, 1
+0004c6f0  subfe    r0, r0, r0
+0004c6f4  neg      r0, r0
+0004c6f8  cmpwi    cr7, r0, 0
+0004c6fc  bne      cr7, 0x4ccc0
+0004c700  lwz      r4, 0x744c(r31)
+0004c704  addi     r22, r31, 0x744c
+0004c708  cmpwi    cr7, r4, 0
+0004c70c  beq      cr7, 0x4ca20
+0004c710  b        0x4c738
+0004c714  nop      
+0004c718  nop      
+0004c71c  nop      
+0004c720  cmpwi    cr7, r27, 0x1908
+0004c724  beq      cr7, 0x4c700
+0004c728  xori     r0, r27, 0x80e1
+0004c72c  subfic   r2, r0, 0
+0004c730  adde     r0, r2, r0
+0004c734  b        0x4cc80
+0004c738  lwz      r28, 0x50ac(r31)
+0004c73c  cmpwi    cr7, r28, 0
+0004c740  bne      cr7, 0x4c754
+0004c744  lwz      r0, 0x505c(r31)
+0004c748  lwz      r2, 0x50b0(r31)
+0004c74c  and.     r9, r0, r2
+0004c750  beq      0x4c764
+0004c754  mr       r3, r31
+0004c758  bl       0xa6c0
+0004c75c  fmr      f1, f31
+0004c760  lwz      r4, 0(r22)
+0004c764  lbz      r0, 0x4691(r31)
+0004c768  cmpwi    cr7, r0, 0
+0004c76c  beq      cr7, 0x4ca00
+0004c770  lwz      r2, 0x468c(r31)
+0004c774  cmpwi    cr7, r4, 0
+0004c778  addi     r29, r31, 0x310
+0004c77c  lbz      r0, 0x79(r2)
+0004c780  extsb    r21, r0
+0004c784  beq      cr7, 0x4c7dc
+0004c788  lwz      r0, 0xec(r4)
+0004c78c  cmpwi    cr7, r0, 0
+0004c790  beq      cr7, 0x4c7dc
+0004c794  fmr      f2, f31
+0004c798  fmr      f3, f30
+0004c79c  addi     r4, r4, 0x10
+0004c7a0  mr       r9, r28
+0004c7a4  fmr      f4, f29
+0004c7a8  fmr      f5, f28
+0004c7ac  mr       r3, r31
+0004c7b0  mr       r5, r23
+0004c7b4  fmr      f6, f27
+0004c7b8  fmr      f7, f26
+0004c7bc  mr       r6, r25
+0004c7c0  mr       r7, r24
+0004c7c4  fmr      f8, f25
+0004c7c8  mr       r8, r27
+0004c7cc  bl       0xea890
+0004c7d0  lwz      r0, 0x310(r31)
+0004c7d4  oris     r0, r0, 0x8000
+0004c7d8  stw      r0, 0x310(r31)
+0004c7dc  lbz      r0, 0x4664(r31)
+0004c7e0  cmpwi    cr7, r0, 0
+0004c7e4  bne      cr7, 0x4c81c
+0004c7e8  lwz      r0, 0x5430(r31)
+0004c7ec  cmpwi    cr7, r0, 0
+0004c7f0  bne      cr7, 0x4c81c
+0004c7f4  addi     r28, r31, 0x31c
+0004c7f8  lwz      r9, 0(r28)
+0004c7fc  cmpwi    cr7, r21, 0
+0004c800  bne      cr7, 0x4c8b8
+0004c804  b        0x4c898
+0004c808  lwz      r0, 0x31c(r31)
+0004c80c  addi     r28, r31, 0x31c
+0004c810  oris     r0, r0, 0x80
+0004c814  stw      r0, 0x31c(r31)
+0004c818  b        0x4c848
+0004c81c  li       r0, 9
+0004c820  addi     r2, r31, 0x324
+0004c824  mtctr    r0
+0004c828  nop      
+0004c82c  nop      
+0004c830  lwz      r0, 0(r2)
+0004c834  addi     r2, r2, 4
+0004c838  cmpwi    cr7, r0, 0
+0004c83c  bne      cr7, 0x4c808
+0004c840  bdnz     0x4c830
+0004c844  addi     r28, r31, 0x31c
+0004c848  lwz      r9, 0(r28)
+0004c84c  lis      r0, 1
+0004c850  ori      r0, r0, 0x5555
+0004c854  and.     r2, r9, r0
+0004c858  beq      0x4c7fc
+0004c85c  lbz      r0, 0x2e54(r31)
+0004c860  cmpwi    cr7, r0, 0
+0004c864  beq      cr7, 0x4c878
+0004c868  mr       r3, r31
+0004c86c  addi     r4, r31, 0x2c20
+0004c870  li       r5, 0
+0004c874  bl       0x345f0
+0004c878  lbz      r0, 0x3094(r31)
+0004c87c  cmpwi    cr7, r0, 0
+0004c880  beq      cr7, 0x4c7f8
+0004c884  mr       r3, r31
+0004c888  addi     r4, r31, 0x2e60
+0004c88c  li       r5, 1
+0004c890  bl       0x345f0
+0004c894  b        0x4c7f8
+0004c898  lwz      r0, 0(r29)
+0004c89c  andis.   r2, r9, 0x1700
+0004c8a0  cmpwi    cr7, r0, 0
+0004c8a4  bne      cr7, 0x4c8fc
+0004c8a8  lwz      r0, 0x314(r31)
+0004c8ac  cmpwi    cr7, r0, 0
+0004c8b0  bne      cr7, 0x4c8fc
+0004c8b4  b        0x4c8e8
+0004c8b8  lwz      r0, 0(r29)
+0004c8bc  lis      r2, 0x17ff
+0004c8c0  ori      r2, r2, 0xffff
+0004c8c4  cmpwi    cr7, r0, 0
+0004c8c8  and      r2, r9, r2
+0004c8cc  bne      cr7, 0x4c8fc
+0004c8d0  lwz      r0, 0x314(r31)
+0004c8d4  cmpwi    cr7, r0, 0
+0004c8d8  bne      cr7, 0x4c8fc
+0004c8dc  lwz      r0, 0x318(r31)
+0004c8e0  rlwinm.  r9, r0, 0, 0x1f, 0x1d
+0004c8e4  bne      0x4c8fc
+0004c8e8  cmpwi    cr7, r2, 0
+0004c8ec  bne      cr7, 0x4c8fc
+0004c8f0  lwz      r0, 0x320(r31)
+0004c8f4  cmpwi    cr7, r0, 0
+0004c8f8  beq      cr7, 0x4c9fc
+0004c8fc  addis    r9, r31, 1
+0004c900  lbz      r2, -0x7a5a(r9)
+0004c904  lbz      r0, -0x7a58(r9)
+0004c908  extsb    r2, r2
+0004c90c  extsb    r0, r0
+0004c910  cmpw     cr7, r0, r2
+0004c914  bne      cr7, 0x4c9d0
+0004c918  lwz      r0, 0x4788(r31)
+0004c91c  lwz      r3, 0x4688(r31)
+0004c920  addi     r4, r31, 0x4698
+0004c924  mr       r5, r29
+0004c928  mtctr    r0
+0004c92c  mr       r12, r0
+0004c930  bctrl    
+0004c934  lbz      r2, 0x7580(r31)
+0004c938  clrlwi   r0, r3, 0x1e
+0004c93c  cmpw     cr7, r0, r2
+0004c940  beq      cr7, 0x4c950
+0004c944  rlwinm   r9, r3, 0, 0x1d, 0x1d
+0004c948  addi     r28, r31, 0x759d
+0004c94c  b        0x4c97c
+0004c950  lbz      r0, 0x7581(r31)
+0004c954  rlwinm   r9, r3, 0, 0x1d, 0x1d
+0004c958  addi     r28, r31, 0x759d
+0004c95c  cmpw     cr7, r9, r0
+0004c960  bne      cr7, 0x4c97c
+0004c964  lbz      r0, 0x759d(r31)
+0004c968  rlwinm   r2, r3, 0, 0x1c, 0x1c
+0004c96c  subfic   r11, r0, 0
+0004c970  adde     r0, r11, r0
+0004c974  cmpw     cr7, r2, r0
+0004c978  beq      cr7, 0x4c9d8
+0004c97c  cmpwi    cr7, r9, 0
+0004c980  bne      cr7, 0x4c994
+0004c984  lwz      r0, 0x31c(r31)
+0004c988  rlwinm   r3, r3, 0, 0, 0x1e
+0004c98c  oris     r0, r0, 0x1000
+0004c990  stw      r0, 0x31c(r31)
+0004c994  mr       r4, r3
+0004c998  mr       r3, r31
+0004c99c  bl       0xe5e70
+0004c9a0  lbz      r0, 0(r28)
+0004c9a4  cmpwi    cr7, r0, 0
+0004c9a8  bne      cr7, 0x4c9d8
+0004c9ac  lwz      r0, 0x7574(r31)
+0004c9b0  addi     r3, r31, 0x7574
+0004c9b4  li       r2, 0x506
+0004c9b8  cmpwi    cr7, r0, 0
+0004c9bc  beq      cr7, 0x4ccd4
+0004c9c0  b        0x4ccd8
+0004c9c4  nop      
+0004c9c8  nop      
+0004c9cc  nop      
+0004c9d0  mr       r3, r31
+0004c9d4  bl       0xe6150
+0004c9d8  li       r2, 0x13
+0004c9dc  li       r0, 0
+0004c9e0  mtctr    r2
+0004c9e4  nop      
+0004c9e8  nop      
+0004c9ec  nop      
+0004c9f0  stw      r0, 0(r29)
+0004c9f4  addi     r29, r29, 4
+0004c9f8  bdnz     0x4c9f0
+0004c9fc  lwz      r4, 0(r22)
+0004ca00  lha      r0, 0xc8(r4)
+0004ca04  cmpwi    cr7, r0, 0
+0004ca08  bne      cr7, 0x4ca20
+0004ca0c  cmpwi    cr7, r27, 0x1901
+0004ca10  beq      cr7, 0x4ca20
+0004ca14  cmpwi    cr7, r27, 0x1902
+0004ca18  bne      cr7, 0x4ccc0
+0004ca1c  nop      
+0004ca20  lha      r0, 0x4a10(r31)
+0004ca24  cmpwi    cr7, r0, 0
+0004ca28  bge      cr7, 0x4ccc0
+0004ca2c  cmpwi    cr7, r27, 0x1900
+0004ca30  beq      cr7, 0x4ccc0
+0004ca34  cmpwi    cr7, r27, 0x1901
+0004ca38  bne      cr7, 0x4ca50
+0004ca3c  lwz      r2, 0x468c(r31)
+0004ca40  lwz      r0, 0x40(r2)
+0004ca44  cmpwi    cr7, r0, 0
+0004ca48  bne      cr7, 0x4ca68
+0004ca4c  b        0x4ccc0
+0004ca50  cmpwi    cr7, r27, 0x1902
+0004ca54  bne      cr7, 0x4ca68
+0004ca58  lwz      r2, 0x468c(r31)
+0004ca5c  lwz      r0, 0x3c(r2)
+0004ca60  cmpwi    cr7, r0, 0
+0004ca64  beq      cr7, 0x4ccc0
+0004ca68  cmpwi    cr7, r25, 0
+0004ca6c  blt      cr7, 0x4ca78
+0004ca70  cmpwi    cr7, r24, 0
+0004ca74  bge      cr7, 0x4ca90
+0004ca78  lwz      r0, 0x7574(r31)
+0004ca7c  addi     r3, r31, 0x7574
+0004ca80  li       r2, 0x501
+0004ca84  cmpwi    cr7, r0, 0
+0004ca88  beq      cr7, 0x4ccd4
+0004ca8c  b        0x4ccd8
+0004ca90  lwz      r22, 0x4a68(r31)
+0004ca94  cmpwi    cr7, r22, 0
+0004ca98  bne      cr7, 0x4cb0c
+0004ca9c  addi     r29, r31, 0x4688
+0004caa0  addi     r28, r31, 0x46a0
+0004caa4  li       r0, 0
+0004caa8  lwz      r3, 0(r29)
+0004caac  mr       r4, r20
+0004cab0  mr       r5, r23
+0004cab4  mr       r6, r25
+0004cab8  stw      r0, 0x12c(r1)
+0004cabc  stw      r0, 0x128(r1)
+0004cac0  addi     r1, r1, 0xf0
+0004cac4  mr       r7, r24
+0004cac8  mr       r8, r27
+0004cacc  mr       r9, r30
+0004cad0  lfd      f25, -0x38(r1)
+0004cad4  lfd      f26, -0x30(r1)
+0004cad8  mr       r10, r26
+0004cadc  lfd      f27, -0x28(r1)
+0004cae0  lfd      f28, -0x20(r1)
+0004cae4  lfd      f29, -0x18(r1)
+0004cae8  lfd      f30, -0x10(r1)
+0004caec  lfd      f31, -8(r1)
+0004caf0  lwz      r0, 0(r28)
+0004caf4  lmw      r20, -0x68(r1)
+0004caf8  mtctr    r0
+0004cafc  mr       r12, r0
+0004cb00  lwz      r0, 8(r1)
+0004cb04  mtlr     r0
+0004cb08  bctr     
+0004cb0c  mr       r4, r25
+0004cb10  mr       r5, r24
+0004cb14  mr       r6, r27
+0004cb18  mr       r7, r30
+0004cb1c  mr       r8, r26
+0004cb20  addi     r3, r31, 0x31b0
+0004cb24  bl       0xe39d0
+0004cb28  lwz      r29, 0x38(r22)
+0004cb2c  mr       r28, r3
+0004cb30  mr       r3, r30
+0004cb34  bl       0x103710
+0004cb38  cmpw     cr7, r28, r29
+0004cb3c  fctiwz   f0, f1
+0004cb40  stfd     f0, 0x78(r1)
+0004cb44  nop      
+0004cb48  lwz      r3, 0x7c(r1)
+0004cb4c  bgt      cr7, 0x4ccc0
+0004cb50  cmpwi    cr7, r3, 0
+0004cb54  bne      cr7, 0x4cb64
+0004cb58  mr       r3, r27
+0004cb5c  mr       r4, r30
+0004cb60  bl       0x1ac00
+0004cb64  divw     r0, r26, r3
+0004cb68  mullw    r0, r3, r0
+0004cb6c  cmpw     cr7, r26, r0
+0004cb70  bne      cr7, 0x4ccc0
+0004cb74  li       r0, 0
+0004cb78  lwz      r2, 0x30(r22)
+0004cb7c  lwz      r3, 0x4688(r31)
+0004cb80  addis    r21, r31, 1
+0004cb84  mr       r4, r20
+0004cb88  stw      r0, 0x38(r1)
+0004cb8c  mr       r5, r23
+0004cb90  mr       r6, r25
+0004cb94  mr       r7, r24
+0004cb98  add      r26, r26, r2
+0004cb9c  mr       r8, r27
+0004cba0  mr       r9, r30
+0004cba4  addi     r28, r31, 0x46a0
+0004cba8  mr       r10, r26
+0004cbac  addi     r29, r31, 0x4688
+0004cbb0  lbz      r2, -0x7a58(r21)
+0004cbb4  slwi     r2, r2, 2
+0004cbb8  add      r2, r2, r22
+0004cbbc  lwz      r0, 0x10(r2)
+0004cbc0  stw      r0, 0x3c(r1)
+0004cbc4  lwz      r2, 0x46a0(r31)
+0004cbc8  mtctr    r2

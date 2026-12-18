@@ -1,0 +1,4 @@
+ac62ab01d8fe244b25d3e35e9908f3c9  /tmp/claude-1000/-var-home-sam/825cd26b-b335-442f-b091-5a5b21db0d9c/scratchpad/rp/stock/libGL.dylib
+02f4a2854a95be1f2853baeb99ae22b3  /tmp/claude-1000/-var-home-sam/825cd26b-b335-442f-b091-5a5b21db0d9c/scratchpad/rp/stock/gleng_GLEngine
+6b3df3d64ef030118eefdd23db4f2a9d  /tmp/claude-1000/-var-home-sam/825cd26b-b335-442f-b091-5a5b21db0d9c/scratchpad/rp/head/libGL.dylib
+ea5fcb98939e5a1fb6f04c77a482ce71  /tmp/claude-1000/-var-home-sam/825cd26b-b335-442f-b091-5a5b21db0d9c/scratchpad/rp/head/gleng_GLEngine

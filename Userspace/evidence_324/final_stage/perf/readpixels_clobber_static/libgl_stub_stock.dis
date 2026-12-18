@@ -1,0 +1,51 @@
+# stock/libGL.dylib _glReadPixels @ 92f292d8 len 200 (to next symbol 0x92f29384)
+92f292d8  mflr     r0
+92f292dc  bdnzl    0x92f292e0
+92f292e0  stmw     r21, -0x2c(r1)
+92f292e4  mflr     r31
+92f292e8  addis    r2, r31, 0x1000
+92f292ec  stw      r0, 8(r1)
+92f292f0  lwz      r22, -0x22c0(r2)
+92f292f4  mr       r23, r3
+92f292f8  stwu     r1, -0x70(r1)
+92f292fc  mr       r24, r4
+92f29300  lwz      r2, 0(r22)
+92f29304  mr       r29, r5
+92f29308  mr       r30, r1
+92f2930c  mr       r28, r6
+92f29310  lwz      r0, 0xab0(r2)
+92f29314  mr       r27, r7
+92f29318  mr       r26, r8
+92f2931c  mr       r25, r9
+92f29320  xor      r0, r0, r30
+92f29324  rlwinm.  r11, r0, 0, 0, 0x13
+92f29328  beq      0x92f29348
+92f2932c  addis    r2, r31, 0x1000
+92f29330  lwz      r2, -0x22c4(r2)
+92f29334  lwz      r3, 0(r2)
+92f29338  bl       0x92f45f60
+92f2933c  stw      r3, 0(r22)
+92f29340  mr       r2, r3
+92f29344  stw      r30, 0xab0(r3)
+92f29348  lwz      r0, 0x78(r1)
+92f2934c  addi     r1, r1, 0x70
+92f29350  lwz      r12, 0x3b8(r2)
+92f29354  mr       r4, r23
+92f29358  lwz      r3, 0(r2)
+92f2935c  mtlr     r0
+92f29360  mr       r5, r24
+92f29364  mr       r6, r29
+92f29368  mtctr    r12
+92f2936c  mr       r7, r28
+92f29370  mr       r8, r27
+92f29374  mr       r9, r26
+92f29378  mr       r10, r25
+92f2937c  lmw      r21, -0x2c(r1)
+92f29380  bctr     
+92f29384  mflr     r0
+92f29388  bdnzl    0x92f2938c
+92f2938c  stmw     r26, -0x18(r1)
+92f29390  mflr     r31
+92f29394  addis    r2, r31, 0x1000
+92f29398  stw      r0, 8(r1)
+92f2939c  lwz      r27, -0x236c(r2)
