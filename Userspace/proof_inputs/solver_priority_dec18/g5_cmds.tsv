@@ -1,0 +1,119 @@
+_AddOpToJumpTable	97c05ee0	ctx	_AddOpToJumpTable	sh ~/rung3/fnf_F/solver_run.sh _AddOpToJumpTable ctx _AddOpToJumpTable_97c05ee0.spec - 20	-
+_AddOpToJumpTable	97c05ee0	ctx	_AddOpToJumpTable	sh ~/rung3/fnf_F/solver_run.sh _AddOpToJumpTable ctx _AddOpToJumpTable_97c05ee0.spec - 20	-
+AddressTempAllocator__getTemporary	97bb9e2c	ctx	AddressTempAllocator__getTemporary	FNFUZZ_FAULT='malloc:1:0x40000800' sh ~/rung3/fnf_F/solver_run.sh AddressTempAllocator__getTemporary ctx AddressTempAllocator__getTemporary_97bb9e2c.spec - 20	imp-ledger-row-needed
+AddressTempAllocator__getTemporary	97bb9e34	ctx	AddressTempAllocator__getTemporary	FNFUZZ_FAULT='malloc:1:0x40000800' sh ~/rung3/fnf_F/solver_run.sh AddressTempAllocator__getTemporary ctx AddressTempAllocator__getTemporary_97bb9e34.spec - 20	imp-ledger-row-needed
+AddressTempAllocator__getTemporary	97bb9e44	ctx	AddressTempAllocator__getTemporary	FNFUZZ_FAULT='malloc:1:0x40000010' sh ~/rung3/fnf_F/solver_run.sh AddressTempAllocator__getTemporary ctx AddressTempAllocator__getTemporary_97bb9e44.spec - 20	imp-ledger-row-needed
+AddressTempAllocator__getTemporary	97bb9e50	ctx	AddressTempAllocator__getTemporary	FNFUZZ_FAULT='malloc:1:0x4000fe0c' sh ~/rung3/fnf_F/solver_run.sh AddressTempAllocator__getTemporary ctx AddressTempAllocator__getTemporary_97bb9e50.spec - 20	imp-ledger-row-needed
+_AddSymbol	97b8a208	rz	_AddSymbol	sh ~/rung3/fnf_F/solver_run.sh _AddSymbol rz _AddSymbol_97b8a208.spec - 20	internal-callee-stubfn
+_AddSymbol	97b8a208	rz	_AddSymbol	sh ~/rung3/fnf_F/solver_run.sh _AddSymbol rz _AddSymbol_97b8a208.spec - 20	internal-callee-stubfn
+_AddSymbol	97b8a218	rz	_AddSymbol	sh ~/rung3/fnf_F/solver_run.sh _AddSymbol rz _AddSymbol_97b8a218.spec - 20	internal-callee-stubfn
+_AddSymbol	97b8a218	rz	_AddSymbol	sh ~/rung3/fnf_F/solver_run.sh _AddSymbol rz _AddSymbol_97b8a218.spec - 20	internal-callee-stubfn
+AliveSymbol	97ba0538	ctx	AliveSymbol	sh ~/rung3/fnf_F/solver_run.sh AliveSymbol ctx AliveSymbol_97ba0538.spec - 20	-
+AliveSymbol	97ba0544	ctx	AliveSymbol	sh ~/rung3/fnf_F/solver_run.sh AliveSymbol ctx AliveSymbol_97ba0544.spec - 20	internal-callee-stubfn
+AliveSymbol	97ba054c	ctx	AliveSymbol	sh ~/rung3/fnf_F/solver_run.sh AliveSymbol ctx AliveSymbol_97ba054c.spec - 20	internal-callee-stubfn
+BindingTable__AddSingleUniformReference	97bb1330	rz	BindingTable__AddSingleUniformReference	sh ~/rung3/fnf_F/solver_run.sh BindingTable__AddSingleUniformReference rz BindingTable__AddSingleUniformReference_97bb1330.spec - 20	internal-callee-stubfn
+BindingTable__AddSingleUniformReference	97bb1344	rz	BindingTable__AddSingleUniformReference	sh ~/rung3/fnf_F/solver_run.sh BindingTable__AddSingleUniformReference rz BindingTable__AddSingleUniformReference_97bb1344.spec - 20	internal-callee-stubfn
+BindingTable__InsertSingleUniform	97bb1270	rz	BindingTable__InsertSingleUniform	sh ~/rung3/fnf_F/solver_run.sh BindingTable__InsertSingleUniform rz BindingTable__InsertSingleUniform_97bb1270.spec - 20	internal-callee-stubfn
+BindingTable__NextAttribBinding	97bb0edc	rz	BindingTable__NextAttribBinding	sh ~/rung3/fnf_F/solver_run.sh BindingTable__NextAttribBinding rz BindingTable__NextAttribBinding_97bb0edc.spec - 20	-
+BindingTable__NextAttribRequestBinding	97bb0a00	rz	BindingTable__NextAttribRequestBinding	sh ~/rung3/fnf_F/solver_run.sh BindingTable__NextAttribRequestBinding rz BindingTable__NextAttribRequestBinding_97bb0a00.spec - 20	-
+BindingTable__NextUniformBinding	97bb172c	rz	BindingTable__NextUniformBinding	sh ~/rung3/fnf_F/solver_run.sh BindingTable__NextUniformBinding rz BindingTable__NextUniformBinding_97bb172c.spec - 20	-
+_BuildLiveOut	97c09214	ctx	_BuildLiveOut	sh ~/rung3/fnf_F/solver_run.sh _BuildLiveOut ctx _BuildLiveOut_97c09214.spec - 20	-
+_BuildLiveOut	97c09220	ctx	_BuildLiveOut	sh ~/rung3/fnf_F/solver_run.sh _BuildLiveOut ctx _BuildLiveOut_97c09220.spec - 20	-
+_BuildLiveOut	97c0922c	ctx	_BuildLiveOut	sh ~/rung3/fnf_F/solver_run.sh _BuildLiveOut ctx _BuildLiveOut_97c0922c.spec - 20	-
+_BuildLiveOut	97c09238	ctx	_BuildLiveOut	sh ~/rung3/fnf_F/solver_run.sh _BuildLiveOut ctx _BuildLiveOut_97c09238.spec - 20	-
+_check_EOF	97b89ed0	ctx	_check_EOF	sh ~/rung3/fnf_F/solver_run.sh _check_EOF ctx _check_EOF_97b89ed0.spec _check_EOF_97b89ed0.data 20	-
+_check_EOF	97b89edc	ctx	_check_EOF	sh ~/rung3/fnf_F/solver_run.sh _check_EOF ctx _check_EOF_97b89edc.spec _check_EOF_97b89edc.data 20	-
+_check_EOF	97b89ee8	ctx	_check_EOF	sh ~/rung3/fnf_F/solver_run.sh _check_EOF ctx _check_EOF_97b89ee8.spec _check_EOF_97b89ee8.data 20	-
+check_exception_spec	97c1990c	rz	check_exception_spec	sh ~/rung3/fnf_F/solver_run.sh check_exception_spec rz check_exception_spec_97c1990c.spec - 20	internal-callee-stubfn,stack-dependent
+check_exception_spec	97c19914	rz	check_exception_spec	sh ~/rung3/fnf_F/solver_run.sh check_exception_spec rz check_exception_spec_97c19914.spec - 20	internal-callee-stubfn,stack-dependent
+_ClearRegisterState	97c0c8b0	ctx	_ClearRegisterState	FNFUZZ_FAULT='HashSetIteratorNext:1:0x1' sh ~/rung3/fnf_F/solver_run.sh _ClearRegisterState ctx _ClearRegisterState_97c0c8b0.spec - 20	imp-ledger-row-needed
+_ClearRegisterState	97c0c8b8	ctx	_ClearRegisterState	FNFUZZ_FAULT='HashSetIteratorNext:1:0x1' sh ~/rung3/fnf_F/solver_run.sh _ClearRegisterState ctx _ClearRegisterState_97c0c8b8.spec - 20	imp-ledger-row-needed
+_ClearRegisterState	97c0c8c0	ctx	_ClearRegisterState	FNFUZZ_FAULT='HashSetIteratorNext:1:0x1' sh ~/rung3/fnf_F/solver_run.sh _ClearRegisterState ctx _ClearRegisterState_97c0c8c0.spec - 20	imp-ledger-row-needed
+_CPPerror	97b8741c	ctx	_CPPerror	sh ~/rung3/fnf_F/solver_run.sh _CPPerror ctx _CPPerror_97b8741c.spec _CPPerror_97b8741c.data 20	internal-callee-stubfn
+GetGLStringForType	97bb96b8	rz	GetGLStringForType	sh ~/rung3/fnf_F/solver_run.sh GetGLStringForType rz GetGLStringForType_97bb96b8.spec - 20	-
+GetGLStringForType	97bb96cc	rz	GetGLStringForType	sh ~/rung3/fnf_F/solver_run.sh GetGLStringForType rz GetGLStringForType_97bb96cc.spec - 20	-
+GetGLStringForType	97bb96ec	rz	GetGLStringForType	sh ~/rung3/fnf_F/solver_run.sh GetGLStringForType rz GetGLStringForType_97bb96ec.spec - 20	-
+GetGLStringForType	97bb9710	rz	GetGLStringForType	sh ~/rung3/fnf_F/solver_run.sh GetGLStringForType rz GetGLStringForType_97bb9710.spec - 20	-
+GetShaderStringForType	97bb9760	rz	GetShaderStringForType	sh ~/rung3/fnf_F/solver_run.sh GetShaderStringForType rz GetShaderStringForType_97bb9760.spec - 20	-
+GetShaderStringForType	97bb9774	rz	GetShaderStringForType	sh ~/rung3/fnf_F/solver_run.sh GetShaderStringForType rz GetShaderStringForType_97bb9774.spec - 20	-
+GetShaderStringForType	97bb97b8	rz	GetShaderStringForType	sh ~/rung3/fnf_F/solver_run.sh GetShaderStringForType rz GetShaderStringForType_97bb97b8.spec - 20	-
+GetVec4sForType	97bb9834	rz	GetVec4sForType	sh ~/rung3/fnf_F/solver_run.sh GetVec4sForType rz GetVec4sForType_97bb9834.spec - 20	-
+GetVec4sForType	97bb9860	rz	GetVec4sForType	sh ~/rung3/fnf_F/solver_run.sh GetVec4sForType rz GetVec4sForType_97bb9860.spec - 20	-
+GetVec4sForType	97bb9868	rz	GetVec4sForType	sh ~/rung3/fnf_F/solver_run.sh GetVec4sForType rz GetVec4sForType_97bb9868.spec - 20	-
+InitializeGlobalPools	97b9fed0	ctx	InitializeGlobalPools	sh ~/rung3/fnf_F/solver_run.sh InitializeGlobalPools ctx InitializeGlobalPools_97b9fed0.spec InitializeGlobalPools_97b9fed0.data 20	-
+PaReservedWord	97bae0a8	ctx	PaReservedWord	sh ~/rung3/fnf_F/solver_run.sh PaReservedWord ctx PaReservedWord_97bae0a8.spec PaReservedWord_97bae0a8.data 20	-
+ParseOperand__GetAsDestVar	97bbba1c	rz	ParseOperand__GetAsDestVar	sh ~/rung3/fnf_F/solver_run.sh ParseOperand__GetAsDestVar rz ParseOperand__GetAsDestVar_97bbba1c.spec - 20	internal-callee-stubfn
+ParseOperand__isWriteable	97bbbe60	ctx	ParseOperand__isWriteable	sh ~/rung3/fnf_F/solver_run.sh ParseOperand__isWriteable ctx ParseOperand__isWriteable_97bbbe60.spec - 20	-
+ParseOperand__isWriteable	97bbbe68	ctx	ParseOperand__isWriteable	sh ~/rung3/fnf_F/solver_run.sh ParseOperand__isWriteable ctx ParseOperand__isWriteable_97bbbe68.spec - 20	internal-callee-stubfn
+ParseOperand__isWriteable	97bbbed4	ctx	ParseOperand__isWriteable	sh ~/rung3/fnf_F/solver_run.sh ParseOperand__isWriteable ctx ParseOperand__isWriteable_97bbbed4.spec - 20	internal-callee-stubfn
+ParseOperand__isWriteable	97bbbedc	ctx	ParseOperand__isWriteable	sh ~/rung3/fnf_F/solver_run.sh ParseOperand__isWriteable ctx ParseOperand__isWriteable_97bbbedc.spec - 20	internal-callee-stubfn
+ParseSymbol__ChangeArrayNameForArrayIndex	97bbac64	ctx	ParseSymbol__ChangeArrayNameForArrayIndex	FNFUZZ_FAULT='malloc:1:0x40000900' sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__ChangeArrayNameForArrayIndex ctx ParseSymbol__ChangeArrayNameForArrayIndex_97bbac64.spec - 20	imp-ledger-row-needed
+ParseSymbol__RemoveArrayIndex	97bbad08	rz	ParseSymbol__RemoveArrayIndex	sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__RemoveArrayIndex rz ParseSymbol__RemoveArrayIndex_97bbad08.spec - 20	-
+ParseSymbol__SetParseTreeType	97bba888	ctx	ParseSymbol__SetParseTreeType	sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__SetParseTreeType ctx ParseSymbol__SetParseTreeType_97bba888.spec - 20	-
+ParseSymbol__SetParseTreeType	97bba894	ctx	ParseSymbol__SetParseTreeType	sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__SetParseTreeType ctx ParseSymbol__SetParseTreeType_97bba894.spec - 20	internal-callee-stubfn
+ParseSymbol__SetParseTreeType	97bba898	ctx	ParseSymbol__SetParseTreeType	sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__SetParseTreeType ctx ParseSymbol__SetParseTreeType_97bba898.spec - 20	internal-callee-stubfn
+ParseSymbol__SetParseTreeType	97bba8b4	ctx	ParseSymbol__SetParseTreeType	sh ~/rung3/fnf_F/solver_run.sh ParseSymbol__SetParseTreeType ctx ParseSymbol__SetParseTreeType_97bba8b4.spec - 20	-
+ParseSymbolTable__ChangeChunk	97bbe0c4	rz	ParseSymbolTable__ChangeChunk	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__ChangeChunk rz ParseSymbolTable__ChangeChunk_97bbe0c4.spec - 20	-
+ParseSymbolTable__ChangeChunk	97bbe0d0	rz	ParseSymbolTable__ChangeChunk	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__ChangeChunk rz ParseSymbolTable__ChangeChunk_97bbe0d0.spec - 20	internal-callee-stubfn
+ParseSymbolTable__ChangeChunk	97bbe0dc	rz	ParseSymbolTable__ChangeChunk	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__ChangeChunk rz ParseSymbolTable__ChangeChunk_97bbe0dc.spec - 20	internal-callee-stubfn
+ParseSymbolTable__FindNextParamSymbolByName	97bbda14	rz	ParseSymbolTable__FindNextParamSymbolByName	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__FindNextParamSymbolByName rz ParseSymbolTable__FindNextParamSymbolByName_97bbda14.spec - 20	-
+ParseSymbolTable__FinishArrayAddition	97bbcb44	rz	ParseSymbolTable__FinishArrayAddition	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__FinishArrayAddition rz ParseSymbolTable__FinishArrayAddition_97bbcb44.spec - 20	-
+ParseSymbolTable__FinishArrayAddition	97bbcb78	rz	ParseSymbolTable__FinishArrayAddition	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__FinishArrayAddition rz ParseSymbolTable__FinishArrayAddition_97bbcb78.spec - 20	-
+ParseSymbolTable__FinishArrayAddition	97bbcb94	rz	ParseSymbolTable__FinishArrayAddition	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__FinishArrayAddition rz ParseSymbolTable__FinishArrayAddition_97bbcb94.spec - 20	-
+ParseSymbolTable__NextSymbol	97bbd7bc	rz	ParseSymbolTable__NextSymbol	sh ~/rung3/fnf_F/solver_run.sh ParseSymbolTable__NextSymbol rz ParseSymbolTable__NextSymbol_97bbd7bc.spec - 20	-
+QualifierWritten	97ba04fc	ctx	QualifierWritten	sh ~/rung3/fnf_F/solver_run.sh QualifierWritten ctx QualifierWritten_97ba04fc.spec - 20	-
+RemoveAggregate	97ba061c	ctx	RemoveAggregate	sh ~/rung3/fnf_F/solver_run.sh RemoveAggregate ctx RemoveAggregate_97ba061c.spec - 20	-
+RemoveAllTreeNodes	97ba0714	ctx	RemoveAllTreeNodes	sh ~/rung3/fnf_F/solver_run.sh RemoveAllTreeNodes ctx RemoveAllTreeNodes_97ba0714.spec - 20	-
+RemoveBinary	97ba05ac	ctx	RemoveBinary	sh ~/rung3/fnf_F/solver_run.sh RemoveBinary ctx RemoveBinary_97ba05ac.spec - 20	-
+RemoveSelection	97ba0654	ctx	RemoveSelection	sh ~/rung3/fnf_F/solver_run.sh RemoveSelection ctx RemoveSelection_97ba0654.spec - 20	-
+RemoveUnary	97ba05e4	ctx	RemoveUnary	sh ~/rung3/fnf_F/solver_run.sh RemoveUnary ctx RemoveUnary_97ba05e4.spec - 20	-
+TBuiltIns__getNumStrings	97b8b0b8	rz	TBuiltIns__getNumStrings	sh ~/rung3/fnf_F/solver_run.sh TBuiltIns__getNumStrings rz TBuiltIns__getNumStrings_97b8b0b8.spec - 20	-
+TBuiltIns__getStringArray	97b8af1c	rz	TBuiltIns__getStringArray	sh ~/rung3/fnf_F/solver_run.sh TBuiltIns__getStringArray rz TBuiltIns__getStringArray_97b8af1c.spec - 20	-
+TBuiltIns__getStringSizeArray	97b8aff8	rz	TBuiltIns__getStringSizeArray	sh ~/rung3/fnf_F/solver_run.sh TBuiltIns__getStringSizeArray rz TBuiltIns__getStringSizeArray_97b8aff8.spec - 20	-
+TBuiltIns__getStringSizeArray	97b8b008	rz	TBuiltIns__getStringSizeArray	sh ~/rung3/fnf_F/solver_run.sh TBuiltIns__getStringSizeArray rz TBuiltIns__getStringSizeArray_97b8b008.spec - 20	-
+TBuiltIns__getStringSizeArray	97b8b018	rz	TBuiltIns__getStringSizeArray	sh ~/rung3/fnf_F/solver_run.sh TBuiltIns__getStringSizeArray rz TBuiltIns__getStringSizeArray_97b8b018.spec - 20	-
+TFunction__dump	97ba2acc	ctx	TFunction__dump	sh ~/rung3/fnf_F/solver_run.sh TFunction__dump ctx TFunction__dump_97ba2acc.spec TFunction__dump_97ba2acc.data 20	-
+TFunction__dump	97ba2aec	ctx	TFunction__dump	sh ~/rung3/fnf_F/solver_run.sh TFunction__dump ctx TFunction__dump_97ba2aec.spec TFunction__dump_97ba2aec.data 20	internal-callee-stubfn
+TFunction__dump	97ba2afc	ctx	TFunction__dump	sh ~/rung3/fnf_F/solver_run.sh TFunction__dump ctx TFunction__dump_97ba2afc.spec TFunction__dump_97ba2afc.data 20	internal-callee-stubfn
+TGenericLinker__CollectUniformBindings	97bb7580	ctx	TGenericLinker__CollectUniformBindings	FNFUZZ_FAULT='_ZN16ParseSymbolTable10NextSymbolEP11ParseSymbol:1:0x0,_ZN16ParseSymbolTable10NextSymbolEP11ParseSymbol:2:0x4000e024,_ZN16ParseSymbolTable10NextSymbolEP11ParseSymbol:3:0x40000008' sh ~/rung3/fnf_F/solver_run.sh TGenericLinker__CollectUniformBindings ctx TGenericLinker__CollectUniformBindings_97bb7580.spec - 20	imp-ledger-row-needed,internal-callee-stubfn
+TIntermAggregate__addToPragmaTable	97b96d74	ctx	TIntermAggregate__addToPragmaTable	sh ~/rung3/fnf_F/solver_run.sh TIntermAggregate__addToPragmaTable ctx TIntermAggregate__addToPragmaTable_97b96d74.spec - 20	-
+TIntermAggregate__addToPragmaTable	97b96d88	ctx	TIntermAggregate__addToPragmaTable	FNFUZZ_FAULT='_Znwm:1:0x40000000' sh ~/rung3/fnf_F/solver_run.sh TIntermAggregate__addToPragmaTable ctx TIntermAggregate__addToPragmaTable_97b96d88.spec - 20	imp-ledger-row-needed
+TIntermAggregate__addToPragmaTable	97b96dbc	ctx	TIntermAggregate__addToPragmaTable	FNFUZZ_FAULT='_Znwm:1:0x40000000,_Z22GetGlobalPoolAllocatorv:1:0x0,_ZN14TPoolAllocator8allocateEm:1:0x40001010' sh ~/rung3/fnf_F/solver_run.sh TIntermAggregate__addToPragmaTable ctx TIntermAggregate__addToPragmaTable_97b96dbc.spec - 20	imp-ledger-row-needed
+TIntermBranch__indirectNode	97bc36d0	ctx	TIntermBranch__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermBranch__indirectNode ctx TIntermBranch__indirectNode_97bc36d0.spec - 20	-
+TIntermBranch__indirectNode	97bc36d8	ctx	TIntermBranch__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermBranch__indirectNode ctx TIntermBranch__indirectNode_97bc36d8.spec - 20	internal-callee-stubfn
+TIntermBranch__indirectNode	97bc36dc	ctx	TIntermBranch__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermBranch__indirectNode ctx TIntermBranch__indirectNode_97bc36dc.spec - 20	internal-callee-stubfn
+TIntermBranch__traverse	97b98444	ctx	TIntermBranch__traverse	sh ~/rung3/fnf_F/solver_run.sh TIntermBranch__traverse ctx TIntermBranch__traverse_97b98444.spec - 20	-
+TIntermediate__outputTree	97b97d2c	ctx	TIntermediate__outputTree	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__outputTree ctx TIntermediate__outputTree_97b97d2c.spec - 20	-
+TIntermediate__parseConstTree	97b9a2e8	ctx	TIntermediate__parseConstTree	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__parseConstTree ctx TIntermediate__parseConstTree_97b9a2e8.spec - 20	stack-dependent
+TIntermediate__parseConstTree	97b9a300	ctx	TIntermediate__parseConstTree	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__parseConstTree ctx TIntermediate__parseConstTree_97b9a300.spec - 20	stack-dependent
+TIntermediate__parseConstTree	97b9a308	ctx	TIntermediate__parseConstTree	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__parseConstTree ctx TIntermediate__parseConstTree_97b9a308.spec - 20	-
+TIntermediate__postProcess	97b903fc	ctx	TIntermediate__postProcess	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__postProcess ctx TIntermediate__postProcess_97b903fc.spec - 20	-
+TIntermediate__postProcess	97b90404	ctx	TIntermediate__postProcess	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__postProcess ctx TIntermediate__postProcess_97b90404.spec - 20	internal-callee-stubfn
+TIntermediate__postProcess	97b90410	ctx	TIntermediate__postProcess	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__postProcess ctx TIntermediate__postProcess_97b90410.spec - 20	internal-callee-stubfn
+TIntermediate__postProcess	97b90424	ctx	TIntermediate__postProcess	sh ~/rung3/fnf_F/solver_run.sh TIntermediate__postProcess ctx TIntermediate__postProcess_97b90424.spec - 20	-
+TIntermUnary__indirectNode	97bc33fc	ctx	TIntermUnary__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermUnary__indirectNode ctx TIntermUnary__indirectNode_97bc33fc.spec - 20	internal-callee-stubfn
+TIntermUnary__indirectNode	97bc3404	ctx	TIntermUnary__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermUnary__indirectNode ctx TIntermUnary__indirectNode_97bc3404.spec - 20	internal-callee-stubfn
+TIntermUnary__indirectNode	97bc3408	ctx	TIntermUnary__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermUnary__indirectNode ctx TIntermUnary__indirectNode_97bc3408.spec - 20	internal-callee-stubfn
+TIntermUnary__indirectNode	97bc3410	ctx	TIntermUnary__indirectNode	sh ~/rung3/fnf_F/solver_run.sh TIntermUnary__indirectNode ctx TIntermUnary__indirectNode_97bc3410.spec - 20	internal-callee-stubfn
+TParseContext__constErrorCheck	97b9aefc	ctx	TParseContext__constErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__constErrorCheck ctx TParseContext__constErrorCheck_97b9aefc.spec - 20	-
+TParseContext__constErrorCheck	97b9af08	ctx	TParseContext__constErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__constErrorCheck ctx TParseContext__constErrorCheck_97b9af08.spec - 20	internal-callee-stubfn
+TParseContext__constErrorCheck	97b9af1c	ctx	TParseContext__constErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__constErrorCheck ctx TParseContext__constErrorCheck_97b9af1c.spec - 20	internal-callee-stubfn
+TParseContext__constErrorCheck	97b9af3c	ctx	TParseContext__constErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__constErrorCheck ctx TParseContext__constErrorCheck_97b9af3c.spec - 20	internal-callee-stubfn
+TParseContext__constErrorCheck	97b9af40	ctx	TParseContext__constErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__constErrorCheck ctx TParseContext__constErrorCheck_97b9af40.spec - 20	internal-callee-stubfn
+TParseContext__paramErrorCheck	97b9d498	ctx	TParseContext__paramErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__paramErrorCheck ctx TParseContext__paramErrorCheck_97b9d498.spec - 20	-
+TParseContext__samplerErrorCheck	97b9bc08	ctx	TParseContext__samplerErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__samplerErrorCheck ctx TParseContext__samplerErrorCheck_97b9bc08.spec - 20	internal-callee-stubfn
+TParseContext__samplerErrorCheck	97b9bc14	ctx	TParseContext__samplerErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__samplerErrorCheck ctx TParseContext__samplerErrorCheck_97b9bc14.spec - 20	internal-callee-stubfn
+TParseContext__samplerErrorCheck	97b9bc1c	ctx	TParseContext__samplerErrorCheck	sh ~/rung3/fnf_F/solver_run.sh TParseContext__samplerErrorCheck ctx TParseContext__samplerErrorCheck_97b9bc1c.spec - 20	internal-callee-stubfn
+TPPStreamCompiler__AddOperation	97bc7d48	imp	TPPStreamCompiler__AddOperation	sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__AddOperation imp TPPStreamCompiler__AddOperation_97bc7d48.spec - 20	-
+TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	ctx	TPPStreamCompiler__dumpSymbolTableInfo	FNFUZZ_FAULT='_ZN16ParseSymbolTable9GetStringEi:1:0x0' sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__dumpSymbolTableInfo ctx TPPStreamCompiler__dumpSymbolTableInfo_97bc9de8.spec - 20	imp-ledger-row-needed
+TPPStreamCompiler__generateAddressLoad	97bc8ad0	imp	TPPStreamCompiler__generateAddressLoad	sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__generateAddressLoad imp TPPStreamCompiler__generateAddressLoad_97bc8ad0.spec - 20	internal-callee-stubfn,stack-dependent
+TPPStreamCompiler__generateAddressLoad	97bc8ad8	imp	TPPStreamCompiler__generateAddressLoad	sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__generateAddressLoad imp TPPStreamCompiler__generateAddressLoad_97bc8ad8.spec - 20	internal-callee-stubfn,stack-dependent
+TPPStreamCompiler__generateAddressLoad	97bc8ae0	imp	TPPStreamCompiler__generateAddressLoad	sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__generateAddressLoad imp TPPStreamCompiler__generateAddressLoad_97bc8ae0.spec - 20	internal-callee-stubfn,stack-dependent
+TPPStreamCompiler__getNewConstantSourceVar	97bc8400	imp	TPPStreamCompiler__getNewConstantSourceVar	FNFUZZ_FAULT='_Z24GetPPStreamTypeForGLTypet:1:0x0' sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__getNewConstantSourceVar imp TPPStreamCompiler__getNewConstantSourceVar_97bc8400.spec - 20	stack-dependent
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	ctx	TPPStreamCompiler__getOperandAsSourceVar	FNFUZZ_FAULT='_ZNK12ParseOperand14GetLogicalSizeEv:1:0x40000000' sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__getOperandAsSourceVar ctx TPPStreamCompiler__getOperandAsSourceVar_97bc8c1c.spec - 20	imp-ledger-row-needed
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	ctx	TPPStreamCompiler__getOperandAsSourceVar	FNFUZZ_FAULT='_ZNK12ParseOperand14GetLogicalSizeEv:1:0x400' sh ~/rung3/fnf_F/solver_run.sh TPPStreamCompiler__getOperandAsSourceVar ctx TPPStreamCompiler__getOperandAsSourceVar_97bc8c2c.spec - 20	imp-ledger-row-needed
+TSymbolTableLevel__dump	97ba2b54	ctx	TSymbolTableLevel__dump	sh ~/rung3/fnf_F/solver_run.sh TSymbolTableLevel__dump ctx TSymbolTableLevel__dump_97ba2b54.spec - 20	stack-dependent
+TSymbolTableLevel__dump	97ba2b5c	ctx	TSymbolTableLevel__dump	sh ~/rung3/fnf_F/solver_run.sh TSymbolTableLevel__dump ctx TSymbolTableLevel__dump_97ba2b5c.spec - 20	stack-dependent
+TSymbolTableLevel__dump	97ba2b6c	ctx	TSymbolTableLevel__dump	sh ~/rung3/fnf_F/solver_run.sh TSymbolTableLevel__dump ctx TSymbolTableLevel__dump_97ba2b6c.spec - 20	stack-dependent
+TType__getCompleteString	97b96eb8	ctx	TType__getCompleteString	sh ~/rung3/fnf_F/solver_run.sh TType__getCompleteString ctx TType__getCompleteString_97b96eb8.spec - 20	-
+TType__getCompleteString	97b96ecc	ctx	TType__getCompleteString	sh ~/rung3/fnf_F/solver_run.sh TType__getCompleteString ctx TType__getCompleteString_97b96ecc.spec - 20	-

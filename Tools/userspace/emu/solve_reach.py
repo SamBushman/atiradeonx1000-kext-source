@@ -686,6 +686,9 @@ def fault_plan(img, st, model):
             else:
                 j = bisect.bisect_right(addrs, t) - 1 if t is not None else -1
                 internal.append('0x%x %s returns 0x%x' % (t or 0, img.syms[addrs[j]] if j >= 0 and addrs[j] == t else 'indirect', v))
+        elif t is not None and not nm:                                 # a direct internal call whose return the path does not constrain: the real run executes the REAL callee on the model's state (which may fault) unless it is stubbed; the replay stubbed it
+            j = bisect.bisect_right(addrs, t) - 1
+            internal.append('0x%x %s returns 0x0' % (t, img.syms[addrs[j]] if j >= 0 and addrs[j] == t else 'indirect'))
     return faults, internal
 
 def solve_block(img, fn, blk, entry, end, maxs, alts=3):
@@ -757,7 +760,7 @@ def main():
             if faults or internal:
                 with open(os.path.join(outd, '%s_%x.spec' % (fn, blk)), 'a') as sf:
                     if faults: sf.write('# FNFUZZ_FAULT=%s   (import callees: force these returns in an interposed (imp) run)\n' % ','.join(faults))
-                    for t_ in internal: sf.write('# INTERNAL-CALLEE %s: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec\n' % t_)
+                    for t_ in internal: sf.write('# INTERNAL-CALLEE %s: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)\n' % t_)
             if dl: open(os.path.join(outd, '%s_%x.data' % (fn, blk)), 'w').write('\n'.join(dl) + '\n')
             json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, mem={'%x' % a: b for a, b in sorted(conc['mem'].items())}, rets={'%x' % k: v for k, v in rets.items()}, trace=['%x' % a for a in st.trace], loop_bound=lb), open(os.path.join(outd, '%s_%x.json' % (fn, blk)), 'w'))
             verdict = 'REACHED' if hit else 'SOLVED-NOT-REPLAYED'
@@ -768,7 +771,7 @@ def main():
             if hit and lname:
                 envp = ("FNFUZZ_FAULT='%s' " % ','.join(faults)) if faults else ''
                 stk = any(STACK_TOP - 0x10000 <= a_ < STACK_TOP + 0x10000 for a_ in conc['mem'])
-                note = ','.join(x for x in (('imp-ledger-row-needed' if faults and lt != 'imp' else ''), ('internal-callee-not-forceable' if internal else ''), ('stack-dependent' if stk else '')) if x) or '-'
+                note = ','.join(x for x in (('imp-ledger-row-needed' if faults and lt != 'imp' else ''), ('internal-callee-stubfn' if internal else ''), ('stack-dependent' if stk else '')) if x) or '-'
                 cmds.write('%s\t%x\t%s\t%s\t%ssh ~/rung3/fnf_F/solver_run.sh %s %s %s_%x.spec %s 20\t%s\n' % (fn, blk, lt, lname, envp, lname, lt, fn, blk, ('%s_%x.data' % (fn, blk)) if dl else '-', note)); cmds.flush()
         elif r[0] == 'UNSAT': verdict, reason = 'UNSAT-WITHIN-LOOPBOUND-%d' % lb, 'every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound %d, calls stubbed, FP compares free)' % lb
         elif r[0] == 'UNSAT-BOUNDED': verdict, reason = 'NO-PATH-WITHIN-LOOPBOUND-%d' % lb, 'no CFG path reaches the block within the loop bound (exhaustive up to %d)' % lb
