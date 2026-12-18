@@ -6,7 +6,7 @@
 S=/System/Library/Extensions; F=/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries; B=${B:-$HOME/rung3/swap_head}
 FILES="gld_ATIRadeonX1000GLDriver:$S/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver ga_ATIRadeonX1000GA:$S/ATIRadeonX1000GA.plugin/Contents/MacOS/ATIRadeonX1000GA va_ATIRadeonX1000VADriver:$S/ATIRadeonX1000VADriver.bundle/Contents/MacOS/ATIRadeonX1000VADriver libGLProgrammability.dylib:$F/libGLProgrammability.dylib libGL.dylib:$F/libGL.dylib gleng_GLEngine:/System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine"
 PIDS="$*"; rc=0; best=""
-for m in head head352 gl2 stock; do ok=0; for e in $FILES; do n=${e%%:*}; p=${e#*:}; w=`awk -v n="($n)" '$2==n {print $4}' $B/$m/md5.txt`; g=`md5 -q $p`; [ "$g" = "$w" ] && ok=$((ok+1)); done; echo "set $m: $ok/6 files match"; [ $ok = 6 ] && best="$best $m"; done
+for m in head head352 head353 gl2 stock; do ok=0; for e in $FILES; do n=${e%%:*}; p=${e#*:}; w=`awk -v n="($n)" '$2==n {print $4}' $B/$m/md5.txt`; g=`md5 -q $p`; [ "$g" = "$w" ] && ok=$((ok+1)); done; echo "set $m: $ok/6 files match"; [ $ok = 6 ] && best="$best $m"; done
 nb=`echo $best | wc -w | tr -d " "`; if [ "$nb" = 1 ]; then echo "SET=`echo $best`"; else echo "SET=MIXED/UNKNOWN (matched:${best:- none})"; rc=1; fi
 echo "installed md5:"; for e in $FILES; do echo "  `md5 -q ${e#*:}` ${e%%:*}"; done
 for pid in $PIDS; do
