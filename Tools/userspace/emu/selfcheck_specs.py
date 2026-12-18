@@ -73,14 +73,14 @@ def run(spec, cmd, img, entry, target, datafile):
     m = re.search(r'FNFUZZ_STUBFN=(\S+)', cmd)
     if m:
         for it in m.group(1).split(','):
-            mm = re.match(r'([0-9a-f]+)=([0-9a-f]+):(?:(\d+):)?(0x[0-9a-f]+|\d+)$', it)
+            mm = re.match(r'([0-9a-f]+)=([0-9a-f]+):(?:(\d+):)?(0x[0-9a-f]+|\d+|\*\w+)$', it)
             if not mm: return 'SELF-UNSUPPORTED(stubfn item %s)' % it
-            stub.setdefault(int(mm.group(1), 16), []).append((int(mm.group(3) or 0), int(mm.group(4), 0)))
+            stub.setdefault(int(mm.group(1), 16), []).append((int(mm.group(3) or 0), mm.group(4) if mm.group(4)[0]=='*' else int(mm.group(4), 0)))
     faults = {}
     m = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd)
     if m:
         for it in m.group(1).split(','):
-            nm_, n_, v_ = it.rsplit(':', 2); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), int(v_, 16)))
+            nm_, n_, v_ = it.rsplit(':', 2); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), v_ if v_[0]=='*' else int(v_, 16)))
     imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1
@@ -101,6 +101,7 @@ def run(spec, cmd, img, entry, target, datafile):
                 if n == 0 or n == cnt[addr]: val = v
         elif 0xe0000000 <= addr < 0xe0000100 and addr % 16 == 0:
             q = fnq.get((addr - 0xe0000000) // 16, [0]); val = q[0]
+        if isinstance(val, str): val = build(val[1:])
         if val is not None: u.reg_write(pc_.UC_PPC_REG_3, val); u.reg_write(pc_.UC_PPC_REG_PC, u.reg_read(pc_.UC_PPC_REG_LR))
     def unm(u, access, address, size, value, ud): return False
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)

@@ -608,6 +608,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         words[w] = 0
         for k in range(4): words[w] |= conc['mem'].get(w + k, 0) << (8 * (3 - k))
     bases = {v for k, v in conc['regs'].items() if inA(v)}
+    bases |= {v for vl in rets.values() for v in vl if inA(v) and v & 3 == 0}      # a callee returning a model pointer: the spec builds a node there and the forced return becomes `*TYPE` (fnfuzz cov4)
     changed = True
     while changed:
         changed = False
@@ -668,6 +669,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append('gset %s 0x%x' % (nme, val))
     if stackb: ln.append('# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): %s - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec' % ' '.join('%+#x=%02x' % (o, b) for o, b in sorted(stackb.items())))
     for pc, vl in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns %s (stubbed in the stock replay; the real callee decides in the differential)' % (pc, ','.join('0x%x' % v for v in vl)))
+    conc['_names'] = names
     open(path, 'w').write('\n'.join(ln) + '\n')
     return data_lines, unresolved
 
@@ -760,6 +762,10 @@ def main():
             lrows = ledger.get('%x' % entry, []); lt, lname = (lrows[0] if lrows else (None, None))
             faults, internal = fault_plan(img, st, mdl_)
             dl, unres = emit_spec(fn, blk, conc, rets, os.path.join(outd, '%s_%x.spec' % (fn, blk)), lname, img, nm)
+            nmz = conc.get('_names', {})
+            def _ptr(v_): return '*' + nmz[v_] if v_ in nmz and ARENA_LO <= v_ < ARENA_LO + ARENA_SZ else '0x%x' % v_
+            faults = [re.sub(r'0x([0-9a-f]+)$', lambda m_: _ptr(int(m_.group(1), 16)), f_) for f_ in faults]
+            internal = [re.sub(r'returns 0x([0-9a-f]+)$', lambda m_: 'returns ' + _ptr(int(m_.group(1), 16)), t_) for t_ in internal]
             if faults or internal:
                 with open(os.path.join(outd, '%s_%x.spec' % (fn, blk)), 'a') as sf:
                     if faults: sf.write('# FNFUZZ_FAULT=%s   (import callees: force these returns in an interposed (imp) run)\n' % ','.join(faults))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_stubfn_cmds.py SPEC_DIR STOCK_MACHO HEAD_MACHO LEDGER_DIR : g5_cmds_stubfn.tsv for the rows whose g5_cmds note says internal-callee (fork F, Dec 18).
 Direct internal callees -> FNFUZZ_STUBFN (SADDR=RADDR[:N]:VALUE, head offsets = the HEAD image's own symbol addresses; per-call schedules in path order); indirect calls are forced by the spec's `fnq` slots
-(no STUBFN needed); a spec with an INDIRECT-CALL-SLOT-NOT-FORCEABLE line is reported not forceable. Binary: fnfuzz_stubfn_cov3 (call-count STUBFN, arg-fnq, FAULT under a graph spec, coverage layer)."""
+(no STUBFN needed); a spec with an INDIRECT-CALL-SLOT-NOT-FORCEABLE line is reported not forceable. Binary: fnfuzz_stubfn_cov4 (call-count STUBFN, arg-fnq, FAULT under a graph spec, coverage layer)."""
 import sys, os, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve_reach as sr
@@ -16,7 +16,7 @@ for k, line in sorted(cmds.items()):
     seq = collections.OrderedDict(); items = []
     if not why:
         for x in txt:
-            m = re.match(r'# INTERNAL-CALLEE (0x[0-9a-f]+) (\S+) returns (0x[0-9a-f]+)', x)
+            m = re.match(r'# INTERNAL-CALLEE (0x[0-9a-f]+) (\S+) returns (0x[0-9a-f]+|\*\w+)', x)
             if not m: continue
             a = int(m.group(1), 16)
             if a == 0: continue
@@ -33,6 +33,6 @@ for k, line in sorted(cmds.items()):
     if why: st[why[:45]] += 1; out.append(p[:5] + ['STUBFN-NOT-FORCEABLE: ' + why]); continue
     st['ok'] += 1
     argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
-    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov3' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
+    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov4' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
     out.append(p[:4] + [pre + p[4], 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
 open(D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))
