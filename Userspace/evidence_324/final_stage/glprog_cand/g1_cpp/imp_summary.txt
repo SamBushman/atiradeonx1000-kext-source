@@ -1,0 +1,4 @@
+imp real rc 0 fnfuzz: 8 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sig
+imp sc rc 0 fnfuzz: 8 functions, 1200 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sig
+imp rot rc 0 fnfuzz: 8 functions, 1200 trials (each: stock twice + rebuilt); 7 differ, 0 uninformative (always the same sig
+imp DONE Thu Dec 17 18:49:46 PST 2026
