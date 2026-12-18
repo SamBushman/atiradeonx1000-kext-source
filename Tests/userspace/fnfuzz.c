@@ -978,6 +978,50 @@ static void guard_install(int img) {
     __asm__ volatile("sync\n\tisync" : : : "memory");
 }
 
+/* ---- fnfuzz_cov (fork H, proof ledger): basic-block coverage of the STOCK side by one-shot breakpoints.
+   FNFUZZ_COVBLOCKS=file: lines `ID<TAB>hexaddr,hexaddr,...` = stock vaddrs of the reachable basic-block leaders of ledger row ID (computed statically from the stock bytes by Tools/userspace/proof_cov.py).
+   FNFUZZ_COVOUT=file: appended `ID seed mode hexaddr` per block first hit. In the forked child, before the call into the stock image, each leader word is replaced by a trap (0x7fe00008),
+   SIGTRAP handler: record the hit, put the original word back, flush, return (the original instruction then executes). One hit per block per run, so the overhead is the patching only.
+   Never edits the normal F344b path: with FNFUZZ_COVBLOCKS unset this file behaves as fnfuzz_F344b. */
+typedef struct { int id; int n; unsigned *va; } covrow_t;
+static covrow_t *cov_rows; static int cov_nrows; static int cov_fd = -1;
+static unsigned *cov_patched[4096]; static unsigned cov_orig[4096]; static unsigned cov_vaof[4096]; static int cov_np; static int cov_cur_id; static unsigned cov_cur_seed; static int cov_cur_mode;
+static void cov_load(void) {
+    const char *f = getenv("FNFUZZ_COVBLOCKS"); if (!f) return;
+    FILE *fp = fopen(f, "r"); if (!fp) { fprintf(stderr, "FNFUZZ_COVBLOCKS: cannot open %s\n", f); exit(2); }
+    char *line = malloc(1 << 20); while (fgets(line, 1 << 20, fp)) {
+        int id; char *t = strchr(line, '\t'); if (!t) continue; id = atoi(line); t++;
+        int n = 0; for (char *q = t; *q; q++) if (*q == ',') n++; n++;
+        cov_rows = realloc(cov_rows, (cov_nrows + 1) * sizeof *cov_rows); covrow_t *r = &cov_rows[cov_nrows++]; r->id = id; r->va = malloc(n * sizeof(unsigned)); r->n = 0;
+        char *q = t; while (*q && *q != '\n') { unsigned v = (unsigned)strtoul(q, &q, 16); r->va[r->n++] = v; if (*q == ',') q++; else break; } }
+    fclose(fp); free(line);
+}
+static struct sigaction cov_old;
+static void cov_on_trap(int s, siginfo_t *si, void *ucv) {
+    ucontext_t *u = (ucontext_t *)ucv; unsigned pc = u->uc_mcontext->ss.srr0;
+    for (int i = 0; i < cov_np; i++) if ((unsigned)(uintptr_t)cov_patched[i] == pc) {
+        *cov_patched[i] = cov_orig[i]; __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0\n\tsync\n\tisync" : : "r"(cov_patched[i]) : "memory");
+        if (cov_fd >= 0) { char b[80]; int n = snprintf(b, sizeof b, "%d %u %d %x\n", cov_cur_id, cov_cur_seed, cov_cur_mode, cov_vaof[i]); write(cov_fd, b, n); }
+        return; }
+    /* not one of our breakpoints: the harness's own SIGTRAP users (guard sites on indirect calls, FNFUZZ_TRAPAT) installed their handler before ours; chain to it */
+    if (cov_old.sa_flags & SA_SIGINFO) { cov_old.sa_sigaction(s, si, ucv); return; }
+    if (cov_old.sa_handler != SIG_DFL && cov_old.sa_handler != SIG_IGN) { cov_old.sa_handler(s); return; }
+    _exit(88);   /* a trap that is not one of ours: stop, never loop */
+}
+static void cov_install(const cand_t *c, unsigned seed, int mode) {
+    cov_np = 0; if (!cov_rows || cur_img != 0) return;
+    covrow_t *r = NULL; for (int i = 0; i < cov_nrows; i++) if (cov_rows[i].id == c->id) { r = &cov_rows[i]; break; } if (!r) return;
+    const char *of = getenv("FNFUZZ_COVOUT"); if (!of) return; cov_fd = open(of, O_WRONLY | O_APPEND | O_CREAT, 0644); if (cov_fd < 0) return;
+    cov_cur_id = c->id; cov_cur_seed = seed; cov_cur_mode = mode;
+    unsigned lo = 0xffffffffu, hi = 0; for (int i = 0; i < r->n; i++) { unsigned a = (unsigned)(g_ap[0] + (r->va[i] - g_astock)); if (a < lo) lo = a; if (a > hi) hi = a; }
+    lo &= ~0xfffu; hi = (hi + 0x1000u) & ~0xfffu;
+    if (mprotect((void *)lo, hi - lo, PROT_READ | PROT_WRITE | PROT_EXEC)) { if (vm_protect(mach_task_self(), lo, hi - lo, 0, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY) != KERN_SUCCESS) { { char b[64]; int n = snprintf(b, sizeof b, "PROTECTFAIL %u\n", c->id); write(cov_fd, b, n); } _exit(87); } }
+    for (int i = 0; i < r->n && cov_np < 4096; i++) { unsigned *p = (unsigned *)(uintptr_t)(g_ap[0] + (r->va[i] - g_astock)); cov_patched[cov_np] = p; cov_orig[cov_np] = *p; cov_vaof[cov_np] = r->va[i]; cov_np++; }
+    struct sigaction sa; memset(&sa, 0, sizeof sa); sa.sa_sigaction = cov_on_trap; sa.sa_flags = SA_SIGINFO | SA_NODEFER; sigemptyset(&sa.sa_mask); sigaction(SIGTRAP, &sa, &cov_old);
+    for (int i = 0; i < cov_np; i++) { *cov_patched[i] = 0x7fe00008u; __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(cov_patched[i]) : "memory"); }
+    __asm__ volatile("sync\n\tisync" : : : "memory");
+}
+
 /* FNFUZZ_STUBFN call-count schedule (see child()): stubfn_asm is entered by `bctr` from a per-function trampoline with the function index in r12 and the original caller's lr intact; it calls stubfn_c(idx), whose value is the stubbed function's return. */
 static struct { int fn; unsigned n, val; } *stubfn_sch; static int stubfn_ns; static unsigned *stubfn_cnt;
 static void stubfn_set(void *sch, int ns, unsigned *cnt) { stubfn_sch = sch; stubfn_ns = ns; stubfn_cnt = cnt; }
@@ -1004,6 +1048,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
         struct itimerval it; it.it_interval.tv_sec = 0; it.it_interval.tv_usec = tick_ms * 1000; it.it_value = it.it_interval; setitimer(ITIMER_REAL, &it, NULL); }
     void *m = mmap((void *)ARENA_BASE, ARENA_SIZE, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_ANON | MAP_PRIVATE, -1, 0);
     if (m != (void *)ARENA_BASE) _exit(9);
+    cov_install(c, seed, mode);   /* fnfuzz_cov (fork H): after the arena exists, before the call; stock side only */
     /* guard regions: a read or write just past the arena (a loop that walks 0x48-byte records until a count the fuzz made huge) must fault the same way in both images. Without them the outcome depended on where libc/dyld
        happened to place a block after the arena in that child (psnDumpPixelShader: stock SIGSEGV, rebuilt a normal return with the identical arena digest, Nov 12). */
     mmap((void *)(ARENA_BASE + ARENA_SIZE), 0x10000, PROT_NONE, MAP_FIXED | MAP_ANON | MAP_PRIVATE, -1, 0);
@@ -1216,6 +1261,7 @@ int main(int argc, char **argv) {
     unsigned long ap[2] = { (unsigned long)dlsym(L[0], an), (unsigned long)dlsym(L[1], an) };
     if (!ap[0] || !ap[1]) { fprintf(stderr, "anchor %s not found\n", an); return 2; }
     Dl_info di; dladdr((void *)ap[0], &di); img_hdr[0] = (const struct mach_header *)di.dli_fbase; dladdr((void *)ap[1], &di); img_hdr[1] = (const struct mach_header *)di.dli_fbase; bc("IMAGES stock mh %08x rebuilt mh %08x", (unsigned)img_hdr[0], (unsigned)img_hdr[1]);
+    cov_load();   /* FNFUZZ_COVBLOCKS / FNFUZZ_COVOUT: basic-block coverage of the stock side (unset = no effect) */
     g_cs = cs; g_nc = nc; g_ap[0] = ap[0]; g_ap[1] = ap[1]; g_astock = a_stock; g_areb = a_reb;
     if (getenv("FNFUZZ_DATA")) { FILE *df = fopen(getenv("FNFUZZ_DATA"), "r"); if (!df) { perror("FNFUZZ_DATA"); return 2; } char dl[256]; while (fgets(dl, sizeof dl, df) && ngdat < 512) { if (sscanf(dl, "%47s\t%x\t%x", gdat[ngdat].name, &gdat[ngdat].st, &gdat[ngdat].rb) == 3) ngdat++; } fclose(df); }
     { const char *gk = getenv("FNFUZZ_GMHEAP_KB"); if (gk) { unsigned kb = (unsigned)atoi(gk); if (kb >= 36 && kb * 1024u + 0x1000u + 0x15000u <= arena_size) { gm_extra = kb * 1024u + 0x1000u; gm_blkmax = kb * 512u; } else { fprintf(stderr, "FNFUZZ_GMHEAP_KB=%s: needs 36 <= N and arena >= N KB + 0x16000 (raise FNFUZZ_ARENA_KB)\n", gk); exit(2); } } }
