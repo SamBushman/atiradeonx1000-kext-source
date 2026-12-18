@@ -1,3 +1,9 @@
+# READ FIRST (Dec 18, after H's real stock-side coverage run, pass 3, 138 rows measured)
+**Real stock-side coverage: 11 of 138 measured rows hit their target block (AGREE+HIT); 112 FAILED-SPEC; 14 no rot discrimination; 1 control fail.**
+The 462 solver "REACHED" rows below are **emulator-reached, NOT real-run**: do not quote them as coverage.
+Causes of the misses (all in the specs/harness, none in the images): (a) FNFUZZ_FAULT is ignored under FNFUZZ_GRAPHSPEC (fnfuzz bug, G asked to fix; 88 rows); (b) the real run executed the model's callees that the emulator had stubbed (fixed in the regenerated set: every path callee is stubbed with STUBFN, every indirect slot with `fnq`); (c) rows that need their STUBFN run (`...s`) were counted from the plain run.
+Regenerated set: `solver_priority_dec18/` (priority 30 + all rows regenerated so far); the full 462-row regeneration follows.
+
 # Solver-reached block coverage: real runs vs emulated only (perf-p2, Dec 18; real-run column to be filled when H's queue completes)
 Corpus here = the three fnfuzz ledgers over libGLProgrammability (rz = plain, ctx, imp); 514 blocks have a solver row.
 | ledger | blocks | REACHED, plain command | REACHED, needs STUBFN (internal callee) | REACHED, needs imp ledger row for FAULT | forced-entry only (emulated) | UNKNOWN / SOLVED-NOT-REPLAYED / NO-PATH (no ledger row recorded) |
