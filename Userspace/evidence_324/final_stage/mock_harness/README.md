@@ -28,3 +28,12 @@ Instruction-level matching therefore finds nothing (missing_gld_instr_similarity
 - 15 vtable-referenced: head vtable not located by anchors (the stock vtable's neighbours are not mapped rows): the pairing stands on position/size only.
 - 9 functions (Loop__unrollExceedsLimits, LoopInfo setCounterPhi/matchCounterInit/matchCounterStep/matchExit, Liveness applyInstEffect/allocLiveTable/markUsedBits, List__freeAllNodes): COUNT-MISMATCH, not located. Not MISSING: undetermined.
 - Result per function so far: FOUND-anonymous(candidate) 50, UNDETERMINED 9, MISSING 0. Next step = run each stock function and its head piece on the same inputs (fnfuzz row with the head address) with stock-copy and rotated controls.
+
+## Interposer extension (fnfuzz.c, branch fnfuzz-solo-mode; compiled clean on the G5 Dec 18, not yet run)
+- stub class now includes `io_` (the MIG IOKit calls io_connect_method_* were REAL calls before, because the prefix list had only `IO`); 6 argument registers hashed for them.
+- FNFUZZ_FAULT="name:N:val,..." (Nth call, N=0 every call; allocators: real libc except the faulted call, which returns NULL), FNFUZZ_FORCE="name:val" (constant reply),
+  FNFUZZ_BUFARG="name:ptrarg:lenarg|*K" (contents of the buffer handed over are folded into the trace; image/stack words normalised), FNFUZZ_OUTBUF (seeded reply bytes), FNFUZZ_REPLYSEED=k (reply set k).
+- Design of the MOCK-TABLE layer for the 1,948 rows with indirect calls (to build next, in this order): (1) a function-pointer/vtable slot read by the function under test is found from the stock disassembly
+  (`lwz rX,off(rY); mtctr rX; bctrl`): the object graph spec (existing `gcall`/graph spec machinery) fills the table at rY with N recording stubs (the same stub generator as the imports, slot index in the trace),
+  returning seeded replies; (2) both images get the same object layout (spec offsets are the stock's; the head's field layout is checked by the existing graph-spec offset tests, #181/#330 evidence);
+  (3) slot stubs log slot index + args + buffer contents like the import stubs. Rows whose indirect target is a hardware-state-dependent function (not a table slot) are listed UNREACHABLE-BY-MOCK with the reason.
