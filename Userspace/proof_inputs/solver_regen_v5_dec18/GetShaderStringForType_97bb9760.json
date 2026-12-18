@@ -1,0 +1,1 @@
+{"func": "GetShaderStringForType", "block": "97bb9760", "regs": {"3": 5124, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97bb9748", "97bb974c", "97bb9750", "97bb9754", "97bb9758", "97bb975c"], "loop_bound": 2}

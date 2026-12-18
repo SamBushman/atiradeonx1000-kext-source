@@ -1,0 +1,1 @@
+{"func": "TBuiltIns__getStringArray", "block": "97b8af1c", "regs": {"3": 0, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97b8aee8", "97b8aeec", "97b8aef0", "97b8aef4", "97b8aef8", "97b8aefc", "97b8af00", "97b8af04", "97b8af08", "97b8af14", "97b8af18"], "loop_bound": 2}

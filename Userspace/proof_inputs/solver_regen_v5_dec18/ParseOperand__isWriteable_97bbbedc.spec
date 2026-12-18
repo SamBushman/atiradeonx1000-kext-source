@@ -1,0 +1,13 @@
+# ParseOperand__isWriteable block 97bbbedc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR6cde4a17_N0 0x400
+  ptr 0x0 SR6cde4a17_N2
+type SR6cde4a17_N1 0x400
+  ptr 0x0 SR6cde4a17_N3
+type SR6cde4a17_N2 0xc4
+  fnq 0x24 0 0x34
+type SR6cde4a17_N3 0x400
+  ptr 0xc SR6cde4a17_N0
+func ParseOperand__isWriteable
+  arg 0 ptr SR6cde4a17_N1
+# CALLRET at 0x97bbbe5c returns 0x34 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x34: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

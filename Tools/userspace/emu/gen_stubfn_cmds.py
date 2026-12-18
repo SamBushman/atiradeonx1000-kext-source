@@ -50,7 +50,7 @@ for k, line in sorted(cmds.items()):
     if why: st[why[:45]] += 1; out.append(p[:5] + ['STUBFN-NOT-FORCEABLE: ' + why]); continue
     st['ok'] += 1
     argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
-    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov7' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
+    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov8' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
     cmd = p[4]; typ = p[2]; poke = ''
     sm = re.search(r'# STACK-DEPENDENT.*?entry\): (.*?) - a real run', '\n'.join(txt))
     spk = ['+0x%s:%s-sp' % (m_.group(1), m_.group(2)) for m_ in (re.match(r'# STACKPOKE-SP \+0x([0-9a-f]+) (arg\d+[+-]0x[0-9a-f]+)', x) for x in txt) if m_]

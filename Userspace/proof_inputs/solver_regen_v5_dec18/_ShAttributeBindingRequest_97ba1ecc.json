@@ -1,0 +1,1 @@
+{"func": "_ShAttributeBindingRequest", "block": "97ba1ecc", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97ba1e78", "97ba1e7c", "97ba1e80", "97ba1e84", "97ba1e88", "97ba1e8c", "97ba1e90", "97ba1e94"], "loop_bound": 2}

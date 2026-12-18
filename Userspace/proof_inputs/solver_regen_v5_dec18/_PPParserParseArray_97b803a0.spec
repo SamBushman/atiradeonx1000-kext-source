@@ -1,0 +1,11 @@
+# _PPParserParseArray block 97b803a0: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR94eb0e4c_N0 0x400
+func _PPParserParseArray
+  arg 0 pick 0x0
+  arg 1 ptr SR94eb0e4c_N0
+# CALLRET at 0x97b8033c returns 0x10 (stubbed in the stock replay; the real callee decides in the differential)
+# CALLRET at 0x97b80368 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# CALLRET at 0x97b80390 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x97b7d288 _PPParserGetPart returns 0x10: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
+# INTERNAL-CALLEE 0x97b803cc _PPParserGetInteger returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
+# INTERNAL-CALLEE 0x97b7d288 _PPParserGetPart returns 0x1: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

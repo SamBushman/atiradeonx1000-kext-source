@@ -1,0 +1,1 @@
+{"func": "yy_delete_buffer", "block": "97badb48", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97badae0", "97badae4", "97badae8", "97badaec", "97badaf0", "97badaf4", "97badaf8", "97badafc"], "loop_bound": 2}
