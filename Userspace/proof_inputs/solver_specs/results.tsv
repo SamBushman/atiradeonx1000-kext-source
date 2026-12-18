@@ -1,0 +1,52 @@
+AliveSymbol	97ba0538	a2	REACHED	stubbed-callee:97ba0534	0.0
+AliveSymbol	97ba0544	a	REACHED	stubbed-callee:97ba0534	0.0
+AliveSymbol	97ba054c	a	REACHED	stubbed-callee:97ba0534	0.0
+BindingTable__NextAttribBinding	97bb0edc	a	REACHED	no-calls; control-zero-input-also-hits	0.0
+BindingTable__NextAttribRequestBinding	97bb0a00	a	REACHED	no-calls; control-zero-input-also-hits	0.0
+BindingTable__NextUniformBinding	97bb172c	a	REACHED	no-calls; control-zero-input-also-hits	0.0
+check_exception_spec	97c1990c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97c198e0,97c198fc,97c19908; replay: target not executed	0.0
+check_exception_spec	97c19914	b	SOLVED-NOT-REPLAYED	stubbed-callee:97c198e0,97c198fc,97c19908,97c198e0,97c198fc,97c19908; replay: target not executed	0.0
+_ClearRegisterState	97c0c8b0	b	REACHED	stubbed-callee:97c0c890,97c0c898,97c0c8ac	0.0
+_ClearRegisterState	97c0c8b8	b	REACHED	stubbed-callee:97c0c890,97c0c898,97c0c8ac,97c0c8b4	0.0
+_ClearRegisterState	97c0c8c0	b	REACHED	stubbed-callee:97c0c890,97c0c898,97c0c8ac,97c0c8b4,97c0c8bc	0.0
+___cxa_get_globals_fast	97c1a0f0	a	REACHED	no-calls	0.0
+_DecLineNumber	97bae628	a	REACHED	no-calls	0.0
+_InitScanner	97b88950	a2	REACHED	stubbed-callee:97b8894c; control-zero-input-also-hits	0.0
+_InitScanner	97b8895c	b	REACHED	stubbed-callee:97b8894c	0.0
+_InitScanner	97b88990	b	REACHED	stubbed-callee:97b8894c; control-zero-input-also-hits	0.0
+_IsParamSampler	97c06648	b	REACHED	stubbed-callee:97c06634	0.0
+PaReservedWord	97bae0a8	b	REACHED	stubbed-callee:97bae0a4	0.0
+ParseSymbol__RemoveArrayIndex	97bbad08	a	REACHED	no-calls	0.0
+ParseSymbolTable__ChangeChunk	97bbe0c4	d	REACHED	no-calls	1.0
+ParseSymbolTable__ChangeChunk	97bbe0d0	d	REACHED	stubbed-callee:97bbe0cc	0.9
+ParseSymbolTable__ChangeChunk	97bbe0d4	d	UNKNOWN	unsupported: cr4 read before set	0.8
+ParseSymbolTable__ChangeChunk	97bbe0dc	d	UNKNOWN	unsupported: cr4 read before set	0.8
+ParseSymbolTable__NextSymbol	97bbd7bc	a	REACHED	no-calls; control-zero-input-also-hits	0.0
+_PopScope	97b8a09c	a	REACHED	no-calls	0.0
+_PPEmulatorRun	97be5c2c	a	REACHED	no-calls	0.0
+_PPEmulatorRun	97be5c44	d	SOLVED-NOT-REPLAYED	no-calls; replay: fault: Unhandled CPU exception (UC_ERR_EXCEPTION)	0.0
+_PPParserGetInteger	97b80424	b	REACHED	stubbed-callee:97b803e8,97b80404	0.0
+_PPStreamChunkListCompare	97bf1088	b	REACHED	stubbed-callee:97bf1078	0.7
+_PPStreamChunkListCompare	97bf1098	d	REACHED	stubbed-callee:97bf1078	1.1
+_RegisterVectorIsFixed	97c09f80	b	REACHED	stubbed-callee:97c09f54,97c09f64,97c09f74	0.0
+_RegisterVectorIsFixed	97c09f88	b	REACHED	stubbed-callee:97c09f54,97c09f64,97c09f74,97c09f84	0.0
+RemoveAggregate	97ba061c	a	REACHED	no-calls; control-zero-input-also-hits	0.0
+TSymbolTableLevel__dump	97ba2b54	d	REACHED	stubbed-callee:97ba2b50	0.5
+TSymbolTableLevel__dump	97ba2b5c	d	REACHED	stubbed-callee:97ba2b50,97ba2b58	0.4
+TSymbolTableLevel__dump	97ba2b6c	d	REACHED	no-calls	1.1
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	b	REACHED	stubbed-callee:97b90380; control-zero-input-also-hits	0.0
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	b	REACHED	stubbed-callee:97b90380,97b90388; control-zero-input-also-hits	0.0
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b903c0	a2	REACHED	stubbed-callee:97b90380,97b90388,97b903bc	0.0
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183b4	a2	REACHED	stubbed-callee:97c183b0	0.0
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183c8	d	UNKNOWN	no path within the loop bound / call-free CFG	0.0
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183d4	d	REACHED	stubbed-callee:97c183b0	0.0
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	a2	REACHED	stubbed-callee:97c16c70,97c16c84,97c16c94,97c16cac; control-zero-input-also-hits	0.0
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16ccc	c	REACHED	stubbed-callee:97c16c70,97c16c84,97c16c94,97c16cac; control-zero-input-also-hits	0.0
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	a2	REACHED	stubbed-callee:97c16c70,97c16c84,97c16c94,97c16cac,97c16cd8; control-zero-input-also-hits	0.0
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	a2	REACHED	stubbed-callee:97c15704,97c15720; control-zero-input-also-hits	0.0
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	a2	REACHED	stubbed-callee:97c15480,97c1549c; control-zero-input-also-hits	0.0
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	a2	REACHED	stubbed-callee:97c15644,97c15660; control-zero-input-also-hits	0.0
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	a2	REACHED	stubbed-callee:97c154e0,97c154fc	0.0
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	a2	REACHED	stubbed-callee:97c156a4,97c156c0; control-zero-input-also-hits	0.0
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	b	REACHED	stubbed-callee:97c34894; control-zero-input-also-hits	0.0
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	b	REACHED	stubbed-callee:97c34894,97c348a0; control-zero-input-also-hits	0.0

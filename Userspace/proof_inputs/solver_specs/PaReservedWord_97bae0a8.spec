@@ -1,0 +1,14 @@
+# PaReservedWord block 97bae0a8: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+func PaReservedWord
+# DATAPOKE 0xa7b7ba9c 0x00
+# DATAPOKE 0xa7b7ba9d 0x00
+# DATAPOKE 0xa7b7ba9e 0x00
+# DATAPOKE 0xa7b7ba9f 0x00
+# DATAPOKE 0xa7b7baa0 0x00
+# DATAPOKE 0xa7b7baa1 0x00
+# DATAPOKE 0xa7b7baa2 0x00
+# DATAPOKE 0xa7b7baa3 0x00
+# DATAPOKE 0xa7b7c0a4 0x40
+# DATAPOKE 0xa7b7c0a5 0x00
+# DATAPOKE 0xa7b7c0a6 0xb0
+# DATAPOKE 0xa7b7c0a7 0x14
