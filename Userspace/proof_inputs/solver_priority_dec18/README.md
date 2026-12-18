@@ -1,3 +1,3 @@
 # Priority batch (Dec 18, fork F): 30 rows with callee/slot forcing, from the regenerated set (specs force EVERY internal callee on the path with FNFUZZ_STUBFN and every indirect slot with fnq)
 `priority30_cmds.tsv` = rows to run first (no FAULT, forceable); all other regenerated rows are in `g5_cmds_stubfn.tsv` (FAULT rows wait for the graph-spec FAULT fix in fnfuzz). Binary: fnfuzz_stubfn2, fnfuzz_stubfn_cov2 when the spec has `arg N fnq`; head = us_d230ada0 offsets.
-Status: NOT yet self-checked (the emulator self-check with harness semantics is being built); a miss here is information, not a verdict.
+Status: every row in priority30 passed the emulator self-check (`selfcheck_specs.py`: harness semantics, fresh nodes per ptr, callees stubbed by address, un-stubbed callees executed natively) -> SELF-HIT. `selfcheck.tsv` lists all rows incl. the SELF-MISS ones (not in the 30).

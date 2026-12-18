@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""selfcheck_specs.py SPEC_DIR CMDS_TSV STOCK_MACHO [--out FILE] (fork F, Dec 18): re-run each generated fnfuzz spec the way the HARNESS would, in unicorn on the stock image, before G5 time is spent.
+Harness semantics modelled: graph spec nodes are built FRESH per `ptr` reference (no aliasing unless the spec says so), zero-filled; `fnq` fields / args become callback addresses that return the value;
+FNFUZZ_STUBFN items stub the named internal function (by ADDRESS, every call site, the Nth-call schedule honoured); FNFUZZ_FAULT items force the Nth call of an import; every other import returns 0;
+every other internal callee is EXECUTED natively; unmapped accesses FAULT (the real run would SIGSEGV).  Verdict per row: SELF-HIT (target block executed) / SELF-MISS(why).
+Unsupported spec constructs -> SELF-UNSUPPORTED(what).  A SELF-MISS means the spec as written would not reach the block in the harness (aliasing lost, wild pointer, un-stubbed callee...)."""
+import sys, os, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import solve_reach as sr
+ARENA = sr.ARENA_LO
+
+def parse_spec(path):
+    types = {}; cur = None; func = None; args = {}; gsets = []; ok = True; bad = []
+    for l in open(path):
+        l = l.rstrip('\n')
+        if not l.strip() or l.startswith('#'): continue
+        t = l.split()
+        if t[0] == 'type': cur = t[1]; types[cur] = dict(size=int(t[2], 0), fields=[]); func = None
+        elif t[0] == 'func': func = t[1]; cur = None
+        elif t[0] == 'gset': gsets.append((t[1], int(t[2], 0)))
+        elif l.startswith('  ') and cur: types[cur]['fields'].append(t)
+        elif l.startswith('  ') and func and t[0] == 'arg':
+            args[int(t[1])] = t[2:]
+        else: bad.append(l[:40])
+    return types, args, gsets, bad
+
+def run(spec, cmd, img, entry, target, datafile):
+    from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED
+    import unicorn.ppc_const as pc_
+    types, args, gsets, bad = parse_spec(spec)
+    if bad: return 'SELF-UNSUPPORTED(%s)' % ';'.join(bad[:2])
+    uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 + UC_MODE_BIG_ENDIAN)
+    for vm, vs, fo, fs, _n in img.segs:
+        if vs == 0: continue
+        lo = vm & ~0xfff; hi = (vm + vs + 0xfff) & ~0xfff
+        try: uc.mem_map(lo, hi - lo)
+        except Exception: pass
+        uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
+    uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
+    uc.mem_write(sr.STACK_TOP - 0x10000, bytes([0x5a]) * 0x10000)
+    nxt = [ARENA]; fnq = {}                                     # idx -> value list
+    def alloc(n):
+        a = nxt[0]; nxt[0] = (a + max(n, 0x40) + 0x3f) & ~0x3f; return a
+    def w32(a, v): uc.mem_write(a, (v & 0xffffffff).to_bytes(4, 'big'))
+    def build(tname, depth=0):
+        ty = types[tname]; a = alloc(ty['size'])
+        for f in ty['fields']:
+            off = int(f[1], 0)
+            if f[0] == 'set': w32(a + off, int(f[2], 0))
+            elif f[0] == 'ptr':
+                if depth > 6: return a
+                w32(a + off, build(f[2], depth + 1))
+            elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
+            else: raise ValueError('field ' + f[0])
+        return a
+    regs = {}
+    try:
+        for k, a in args.items():
+            if a[0] == 'ptr': regs[3 + k] = build(a[1])
+            elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
+            elif a[0] == 'fnq': fnq[int(a[1])] = [int(x, 0) for x in a[2:]]; regs[3 + k] = 0xe0000000 + 0x10 * int(a[1])
+            else: return 'SELF-UNSUPPORTED(arg %s)' % a[0]
+    except ValueError as e: return 'SELF-UNSUPPORTED(%s)' % e
+    if gsets:
+        dm = {}
+        if datafile and os.path.exists(datafile):
+            for l in open(datafile):
+                q = l.split()
+                if len(q) == 3: dm[q[0]] = int(q[1], 16)
+        for nme, v in gsets:
+            if nme in dm: w32(dm[nme], v)
+    stub = {}                                                   # entry address -> schedule [(n,val)]
+    m = re.search(r'FNFUZZ_STUBFN=(\S+)', cmd)
+    if m:
+        for it in m.group(1).split(','):
+            mm = re.match(r'([0-9a-f]+)=([0-9a-f]+):(?:(\d+):)?(0x[0-9a-f]+|\d+)$', it)
+            if not mm: return 'SELF-UNSUPPORTED(stubfn item %s)' % it
+            stub.setdefault(int(mm.group(1), 16), []).append((int(mm.group(3) or 0), int(mm.group(4), 0)))
+    faults = {}
+    m = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd)
+    if m:
+        for it in m.group(1).split(','):
+            nm_, n_, v_ = it.rsplit(':', 2); faults.setdefault('_' + nm_ if not nm_.startswith('_') else nm_, []).append((int(n_), int(v_, 16)))
+    imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
+    def hook(u, addr, size, ud):
+        st['n'] += 1
+        if addr == target: st['hit'] = True; u.emu_stop(); return
+        if addr == 0xdead0000: u.emu_stop(); return
+        if st['n'] > 300000: st['why'] = 'instruction budget'; u.emu_stop(); return
+        val = None
+        if addr in stub:
+            cnt[addr] = cnt.get(addr, 0) + 1; sch = stub[addr]; val = sch[-1][1]
+            for n, v in sch:
+                if n == cnt[addr] or n == 0: val = v
+            if any(n for n, _ in sch):
+                val = next((v for n, v in sch if n == cnt[addr]), sch[-1][1])
+        elif addr in imps:
+            nm = imps[addr]; cnt[addr] = cnt.get(addr, 0) + 1; val = 0
+            for n, v in faults.get(nm, faults.get('_' + nm.lstrip('_'), [])):
+                if n == 0 or n == cnt[addr]: val = v
+        elif 0xe0000000 <= addr < 0xe0000100 and addr % 16 == 0:
+            q = fnq.get((addr - 0xe0000000) // 16, [0]); val = q[0]
+        if val is not None: u.reg_write(pc_.UC_PPC_REG_3, val); u.reg_write(pc_.UC_PPC_REG_PC, u.reg_read(pc_.UC_PPC_REG_LR))
+    def unm(u, access, address, size, value, ud): return False
+    uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
+    for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
+    uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
+    try: uc.emu_start(entry, 0xdead0000, count=400000)
+    except Exception as e:
+        if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+    return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
+
+def main():
+    a = sys.argv[1:]; D, cmds, stockp = a[:3]; out = a[a.index('--out') + 1] if '--out' in a else None
+    img = sr.Image(stockp); res = []
+    for l in open(cmds):
+        p = l.rstrip('\n').split('\t')
+        if len(p) < 5 or 'NOT-FORCEABLE' in (p[5] if len(p) > 5 else ''): continue
+        m = re.search(r'solver_run\.sh \S+ \S+ (\S+\.spec) (\S+) ', p[4])
+        if not m: continue
+        spec = D + '/' + m.group(1); df = None if m.group(2) == '-' else D + '/' + m.group(2); blk = int(p[1], 16)
+        fe = img.func_of(blk); v = run(spec, p[4], img, fe[0], blk, df) if fe else 'SELF-UNSUPPORTED(no function)'
+        res.append('%s\t%s\t%s' % (p[0], p[1], v)); print(res[-1])
+    if out: open(out, 'w').write('\n'.join(res) + '\n')
+if __name__ == '__main__': main()

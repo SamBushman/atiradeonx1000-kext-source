@@ -1,0 +1,48 @@
+AliveSymbol	97ba0538	SELF-HIT
+AliveSymbol	97ba054c	SELF-HIT
+BindingTable__AddSingleUniformReference	97bb1330	SELF-HIT
+BindingTable__AddSingleUniformReference	97bb1344	SELF-HIT
+BindingTable__InsertSingleUniform	97bb1270	SELF-HIT
+ParseOperand__GetAsDestVar	97bbba1c	SELF-HIT
+ParseOperand__isWriteable	97bbbe68	SELF-HIT
+ParseOperand__isWriteable	97bbbed4	SELF-HIT
+ParseOperand__isWriteable	97bbbedc	SELF-HIT
+ParseSymbolTable__ChangeChunk	97bbe0d0	SELF-HIT
+ParseSymbolTable__ChangeChunk	97bbe0dc	SELF-HIT
+ParseSymbol__SetParseTreeType	97bba888	SELF-MISS(FAULT Invalid memory fetch (UC_ERR_F at 0)
+ParseSymbol__SetParseTreeType	97bba894	SELF-MISS(FAULT Invalid memory fetch (UC_ERR_F at 0)
+ParseSymbol__SetParseTreeType	97bba898	SELF-MISS(FAULT Invalid memory fetch (UC_ERR_F at 0)
+RemoveAllTreeNodes	97ba0714	SELF-HIT
+TFunction__dump	97ba2acc	SELF-HIT
+TFunction__dump	97ba2aec	SELF-HIT
+TFunction__dump	97ba2afc	SELF-HIT
+TGenericLinker__CollectUniformBindings	97bb7580	SELF-HIT
+TIntermBranch__indirectNode	97bc36d0	SELF-HIT
+TIntermBranch__indirectNode	97bc36d8	SELF-MISS(returned without reaching the block)
+TIntermBranch__indirectNode	97bc36dc	SELF-HIT
+TIntermBranch__traverse	97b98444	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b98434)
+TIntermUnary__indirectNode	97bc33fc	SELF-HIT
+TIntermUnary__indirectNode	97bc3404	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc33ec)
+TIntermUnary__indirectNode	97bc3408	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc33ec)
+TIntermUnary__indirectNode	97bc3410	SELF-HIT
+TIntermediate__parseConstTree	97b9a2e8	SELF-HIT
+TIntermediate__parseConstTree	97b9a300	SELF-HIT
+TIntermediate__postProcess	97b90404	SELF-MISS(FAULT Invalid memory fetch (UC_ERR_F at 0)
+TIntermediate__postProcess	97b90410	SELF-MISS(returned without reaching the block)
+TPPStreamCompiler__generateAddressLoad	97bc8ad0	SELF-HIT
+TPPStreamCompiler__generateAddressLoad	97bc8ad8	SELF-HIT
+TPPStreamCompiler__generateAddressLoad	97bc8ae0	SELF-HIT
+TParseContext__constErrorCheck	97b9af08	SELF-MISS(FAULT Invalid memory fetch (UC_ERR_F at 0)
+TParseContext__constErrorCheck	97b9af1c	SELF-HIT
+TParseContext__constErrorCheck	97b9af3c	SELF-HIT
+TParseContext__constErrorCheck	97b9af40	SELF-HIT
+TParseContext__paramErrorCheck	97b9d498	SELF-HIT
+TParseContext__samplerErrorCheck	97b9bc08	SELF-HIT
+TParseContext__samplerErrorCheck	97b9bc14	SELF-HIT
+TParseContext__samplerErrorCheck	97b9bc1c	SELF-HIT
+TSymbolTableLevel__dump	97ba2b54	SELF-HIT
+TSymbolTableLevel__dump	97ba2b5c	SELF-HIT
+_AddSymbol	97b8a208	SELF-HIT
+_AddSymbol	97b8a218	SELF-HIT
+check_exception_spec	97c1990c	SELF-HIT
+check_exception_spec	97c19914	SELF-HIT
