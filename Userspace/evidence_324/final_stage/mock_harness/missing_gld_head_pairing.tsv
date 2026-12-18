@@ -1,0 +1,60 @@
+#function	stock_addr	stock_size	head_neighbour_interval	head_piece(addr+size)	pairing	vtable
+LoopHeader__getKindName	0xe77c0	52	f9720..f9790	f9760+44	COUNT-MATCH	stock slot 1e9c04: head vtable not located (anchors 0);
+LoopHeader__verify	0xe86f0	236	fa660..faa10	fa880+396	COUNT-MATCH	stock slot 1e9c00: head vtable not located (anchors 0);
+LoopFooter__ctor_eadd0	0xeadd0	80	fe7b0..fea60	fe800+68	COUNT-MATCH	
+LoopFooter__clone	0xeae20	64	fe7b0..fea60	fe850+88	COUNT-MATCH	stock slot 1e9c18: head vtable not located (anchors 0);
+LoopFooter__ctor_eae98	0xeae98	80	fe7b0..fea60	fe8b0+68	COUNT-MATCH	
+LoopHeader__ctor_eaee8	0xeaee8	132	fe7b0..fea60	fe900+120	COUNT-MATCH	
+LoopHeader__clone	0xeaf6c	64	fe7b0..fea60	fe980+88	COUNT-MATCH	stock slot 1e9bc0 -> head slot 1db0d0 = fe980;
+LoopHeader__ctor_eafe4	0xeafe4	132	fe7b0..fea60	fe9e0+120	COUNT-MATCH	
+Lane__isValid	0xf2d08	16	1060d8..106390	106190+512	COUNT-MATCH	
+laneBytes__mapTwoThreeToOne	0xf2e50	72	1064d0..106670	106510+120	COUNT-MATCH	
+laneBytes__mergeOneAndTwo	0xf2e98	144	1064d0..106670	106590+216	COUNT-MATCH	
+laneBytes__commonSelect	0xf308c	72	106810..106920	1068a0+124	COUNT-MATCH	
+LaneBytes__buildSelectWordOfZeroLanes	0xf370c	88	107000..107130	107060+104	COUNT-MATCH	
+laneBytes__clearSetLanes	0xf3764	84	107000..107130	1070d0+96	COUNT-MATCH	
+laneMask__fromSelectBytes	0xf388c	124	1071f0..107280	107200+128	COUNT-MATCH	
+laneBytes__selectWhereFirstIsOne	0xf3968	104	107280..1073c0	1072e0+128	COUNT-MATCH	
+laneMask__fromUsedLanes	0xf39d0	96	107280..1073c0	107360+92	COUNT-MATCH	
+Lane__remapValue	0x10e40c	84	122560..122630	1225d0+88	COUNT-MATCH	
+LaneInfo__ctor_10e7b8	0x10e7b8	92	1229d0..122b50	122a70+104	COUNT-MATCH	
+LaneInfo__ctor_10e814	0x10e814	92	1229d0..122b50	122ae0+104	COUNT-MATCH	
+LoopRegister__ctor_125fe8	0x125fe8	76	13b7c0..13b920	13b810+72	COUNT-MATCH	
+LoopRegister__ctor_126034	0x126034	76	13b7c0..13b920	13b860+72	COUNT-MATCH	
+LoopIndexedOutputSet__ctor_126080	0x126080	116	13b7c0..13b920	13b8b0+108	COUNT-MATCH	
+LoopIndexedConstSet__ctor_1264c4	0x1264c4	116	13bb80..13bed0	13bca0+108	COUNT-MATCH	
+LoopIndexedConstSet__ctor_126538	0x126538	116	13bb80..13bed0	13bd10+108	COUNT-MATCH	
+LoopIndexedInputSet__ctor_1265ac	0x1265ac	116	13bb80..13bed0	13bd80+108	COUNT-MATCH	
+LoopIndexedInputSet__ctor_126620	0x126620	116	13bb80..13bed0	13bdf0+108	COUNT-MATCH	
+LoopIndexedOutputSet__ctor_126694	0x126694	116	13bb80..13bed0	13be60+108	COUNT-MATCH	
+LoopIndexedSet__ctor_126de4	0x126de4	92	13c3c0..13c4c0	13c430+140	COUNT-MATCH	
+LandingPad__resume_127fd8	0x127fd8	16	13d560..13d618	13d604+20	COUNT-MATCH	
+Loop__unrollExceedsLimits	0x12aa78	104	13dd40..13f040	13ddf0+100	COUNT-MISMATCH(16 pieces after the neighbour, 1 stock functions)	
+LoopInfo__setCounterPhi	0x12b35c	156	13f7e8..140b1c	140a78+164	COUNT-MISMATCH(12 pieces after the neighbour, 1 stock functions)	
+LoopInfo__convertToHardwareLoop	0x12b6a8	224	140d44..141220	140dac+908	COUNT-MATCH	
+LoopInfo__init	0x12ba58	240	140d44..141220	141138+232	COUNT-MATCH	
+LoopInfo__matchCounterInit	0x12c59c	548	14189c..146204	145e7c+548	COUNT-MISMATCH(40 pieces after the neighbour, 3 stock functions)	
+LoopInfo__matchCounterStep	0x12c7c0	328	14189c..146204	1460a0+356	COUNT-MISMATCH(40 pieces after the neighbour, 3 stock functions)	
+LoopInfo__matchExit	0x12c908	952	14189c..146204	141a64+972	COUNT-MISMATCH(40 pieces after the neighbour, 3 stock functions)	
+Liveness__applyInstEffect	0x137f14	364	147ae0..14df20	147d90+376	COUNT-MISMATCH(11 pieces after the neighbour, 1 stock functions)	
+Liveness__allocLiveTable	0x138130	272	14df20..147a50	-	COUNT-MISMATCH(0 pieces after the neighbour, 1 stock functions)	
+Liveness__markUsedBits	0x138390	772	147ca0..14e8a0	148360+668	COUNT-MISMATCH(8 pieces after the neighbour, 1 stock functions)	
+LaneStack__topFitsLaneCount	0x139190	156	14f320..14f530	14f480+176	COUNT-MATCH	
+LaneMatchTable__eqKeys	0x172e04	116	18c02c..18c0a8	18c034+116	COUNT-MATCH	stock slot 1e90c0 -> head slot 1f7a50 = 18c034;
+List__freeAllNodes	0x193d18	124	1ab3b0..1ab4a8	1ab430+120	COUNT-MISMATCH(2 pieces after the neighbour, 1 stock functions)	
+lanesToRgbMask	0x195424	56	1acbd8..1aecb4	1acc44+8304	COUNT-MATCH	
+LoopFooter__getKindName	0x1cdcfc	28	1be470..1be490	1be480+12	COUNT-MATCH	stock slot 1e9c5c -> head slot 1db16c = 1be480;
+LoopHeader__dtor	0x1cdfb4	36	1be5d0..1be6b0	1be610+16	COUNT-MATCH	stock slot 1e9bb8 -> head slot 1db0c8 = 1be610;
+LoopHeader__deleting_dtor	0x1cdfd8	104	1be5d0..1be6b0	1be620+64	COUNT-MATCH	stock slot 1e9bbc -> head slot 1db0cc = 1be620;
+LoopFooter__dtor	0x1ce040	36	1be5d0..1be6b0	1be660+16	COUNT-MATCH	stock slot 1e9c10: head vtable not located (anchors 0);
+LoopFooter__deleting_dtor	0x1ce064	104	1be5d0..1be6b0	1be670+64	COUNT-MATCH	stock slot 1e9c14: head vtable not located (anchors 0);
+LoopRegister__dtor	0x1d7be4	52	1c4220..1c42c0	1c4240+20	COUNT-MATCH	stock slot 1f6318: head vtable not located (anchors 0);
+LoopRegister__deleting_dtor	0x1d7c18	72	1c4220..1c42c0	1c4260+32	COUNT-MATCH	stock slot 1f631c: head vtable not located (anchors 0);
+LoopIndexedSet__dtor	0x1d7c60	52	1c4220..1c42c0	1c4280+20	COUNT-MATCH	stock slot 1f6250: head vtable not located (anchors 0);
+LoopIndexedSet__deleting_dtor	0x1d7c94	72	1c4220..1c42c0	1c42a0+32	COUNT-MATCH	stock slot 1f6254: head vtable not located (anchors 0);
+LoopIndexedConstSet__dtor	0x1d80f0	68	1c44c0..1c4600	1c44e0+36	COUNT-MATCH	stock slot 1f62d0: head vtable not located (anchors 0);
+LoopIndexedConstSet__deleting_dtor	0x1d8134	88	1c44c0..1c4600	1c4510+48	COUNT-MATCH	stock slot 1f62d4: head vtable not located (anchors 0);
+LoopIndexedInputSet__dtor	0x1d818c	68	1c44c0..1c4600	1c4540+36	COUNT-MATCH	stock slot 1f6288: head vtable not located (anchors 0);
+LoopIndexedInputSet__deleting_dtor	0x1d81d0	88	1c44c0..1c4600	1c4570+48	COUNT-MATCH	stock slot 1f628c: head vtable not located (anchors 0);
+LoopIndexedOutputSet__dtor	0x1d8228	68	1c44c0..1c4600	1c45a0+36	COUNT-MATCH	stock slot 1f61f8: head vtable not located (anchors 0);
+LoopIndexedOutputSet__deleting_dtor	0x1d826c	88	1c44c0..1c4600	1c45d0+48	COUNT-MATCH	stock slot 1f61fc: head vtable not located (anchors 0);

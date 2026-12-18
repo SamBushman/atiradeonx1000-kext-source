@@ -1,0 +1,60 @@
+#function	stock_addr	insns	result	head_symbol	ratio	stock_vtable_word
+LoopHeader__getKindName	0xe77c0	13	MISSING		0.40	1e9c04(in _gldGetString +1b09b4);
+LoopHeader__verify	0xe86f0	61	MISSING		0.40	1e9c00(in _gldGetString +1b09b0);
+LoopFooter__ctor_eadd0	0xeadd0	20	MISSING		0.71	
+LoopFooter__clone	0xeae20	30	MISSING		0.48	1e9c18(in _gldGetString +1b09c8);
+LoopFooter__ctor_eae98	0xeae98	20	MISSING		0.71	
+LoopHeader__ctor_eaee8	0xeaee8	33	MISSING		0.49	
+LoopHeader__clone	0xeaf6c	30	MISSING		0.48	1e9bc0(in _gldGetString +1b0970);
+LoopHeader__ctor_eafe4	0xeafe4	33	MISSING		0.49	
+Lane__isValid	0xf2d08	4	MISSING		0.75	
+laneBytes__mapTwoThreeToOne	0xf2e50	18	MISSING		0.18	
+laneBytes__mergeOneAndTwo	0xf2e98	36	MISSING		0.20	
+laneBytes__commonSelect	0xf308c	18	MISSING		0.33	
+LaneBytes__buildSelectWordOfZeroLanes	0xf370c	22	MISSING		0.26	
+laneBytes__clearSetLanes	0xf3764	21	MISSING		0.23	
+laneMask__fromSelectBytes	0xf388c	31	MISSING		0.63	
+laneBytes__selectWhereFirstIsOne	0xf3968	26	MISSING		0.28	
+laneMask__fromUsedLanes	0xf39d0	24	MISSING		0.58	
+Lane__remapValue	0x10e40c	21	MISSING		0.27	
+LaneInfo__ctor_10e7b8	0x10e7b8	23	MISSING		0.56	
+LaneInfo__ctor_10e814	0x10e814	23	MISSING		0.56	
+LoopRegister__ctor_125fe8	0x125fe8	19	MISSING		0.67	
+LoopRegister__ctor_126034	0x126034	19	MISSING		0.67	
+LoopIndexedOutputSet__ctor_126080	0x126080	29	MISSING		0.57	
+LoopIndexedConstSet__ctor_1264c4	0x1264c4	29	MISSING		0.57	
+LoopIndexedConstSet__ctor_126538	0x126538	29	MISSING		0.57	
+LoopIndexedInputSet__ctor_1265ac	0x1265ac	29	MISSING		0.57	
+LoopIndexedInputSet__ctor_126620	0x126620	29	MISSING		0.57	
+LoopIndexedOutputSet__ctor_126694	0x126694	29	MISSING		0.57	
+LoopIndexedSet__ctor_126de4	0x126de4	43	MISSING		0.34	
+LandingPad__resume_127fd8	0x127fd8	4	MISSING		0.22	
+Loop__unrollExceedsLimits	0x12aa78	26	MISSING		0.26	
+LoopInfo__setCounterPhi	0x12b35c	39	MISSING		0.48	
+LoopInfo__convertToHardwareLoop	0x12b6a8	236	MISSING		0.34	
+LoopInfo__init	0x12ba58	60	MISSING		0.28	
+LoopInfo__matchCounterInit	0x12c59c	137	MISSING		0.37	
+LoopInfo__matchCounterStep	0x12c7c0	82	MISSING		0.28	
+LoopInfo__matchExit	0x12c908	238	MISSING		0.28	
+Liveness__applyInstEffect	0x137f14	91	MISSING		0.40	
+Liveness__allocLiveTable	0x138130	68	MISSING		0.26	
+Liveness__markUsedBits	0x138390	193	MISSING		0.18	
+LaneStack__topFitsLaneCount	0x139190	39	MISSING		0.15	
+LaneMatchTable__eqKeys	0x172e04	29	FOUND	returnZero_172dfc	0.93	1e90c0(in _gldGetString +1afe70);
+List__freeAllNodes	0x193d18	32	MISSING		0.43	
+lanesToRgbMask	0x195424	14	MISSING		0.33	
+LoopFooter__getKindName	0x1cdcfc	9	MISSING		0.47	1e9c5c(in _gldGetString +1b0a0c);
+LoopHeader__dtor	0x1cdfb4	9	MISSING		0.47	1e9bb8(in _gldGetString +1b0968);
+LoopHeader__deleting_dtor	0x1cdfd8	26	MISSING		0.59	1e9bbc(in _gldGetString +1b096c);
+LoopFooter__dtor	0x1ce040	9	MISSING		0.47	1e9c10(in _gldGetString +1b09c0);
+LoopFooter__deleting_dtor	0x1ce064	26	MISSING		0.59	1e9c14(in _gldGetString +1b09c4);
+LoopRegister__dtor	0x1d7be4	13	MISSING		0.40	1f6318(in _gldGetString +1bd0c8);
+LoopRegister__deleting_dtor	0x1d7c18	18	MISSING		0.33	1f631c(in _gldGetString +1bd0cc);
+LoopIndexedSet__dtor	0x1d7c60	13	MISSING		0.40	1f6250(in _gldGetString +1bd000);
+LoopIndexedSet__deleting_dtor	0x1d7c94	18	MISSING		0.33	1f6254(in _gldGetString +1bd004);
+LoopIndexedConstSet__dtor	0x1d80f0	17	MISSING		0.41	1f62d0(in _gldGetString +1bd080);
+LoopIndexedConstSet__deleting_dtor	0x1d8134	22	MISSING		0.19	1f62d4(in _gldGetString +1bd084);
+LoopIndexedInputSet__dtor	0x1d818c	17	MISSING		0.41	1f6288(in _gldGetString +1bd038);
+LoopIndexedInputSet__deleting_dtor	0x1d81d0	22	MISSING		0.19	1f628c(in _gldGetString +1bd03c);
+LoopIndexedOutputSet__dtor	0x1d8228	17	MISSING		0.41	1f61f8(in _gldGetString +1bcfa8);
+LoopIndexedOutputSet__deleting_dtor	0x1d826c	43	MISSING		0.19	1f61fc(in _gldGetString +1bcfac);

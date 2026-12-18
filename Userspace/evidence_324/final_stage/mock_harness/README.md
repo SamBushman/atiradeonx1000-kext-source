@@ -18,3 +18,13 @@ concurrency.tsv: the 21 rows reaching pthread_mutex_* / keymgr locks: NOT covere
 - GLEngine 3 (saveFP_from_f19/24/27 millicode), libGL 1 (dyld island): linker-generated.
 - **GLDriver 59 real functions with no head symbol under any name** (Loop*/Lane*/Liveness*/lanesToRgbMask/List__freeAllNodes/LaneMatchTable__eqKeys...; shader-compiler backend). In the stock none has a direct `bl` caller; 20 of the 59 have a data-word pointer in stock (vtable entries: dtors, deleting dtors, clone, getKindName, verify), 39 have neither a direct caller nor a data pointer.
   Not established: whether the head inlined them, names them differently, or lost them. Per the user directive none is called dead; each gets run in isolation from the stock image (the head side needs the address found by byte/behaviour search or is recorded MISSING).
+
+## The 59 GLDriver functions without a head symbol (Tools/userspace/missing_fn_pair.py, missing_fn_search.py)
+Dec 18 offline result, NOT yet run in isolation (G5 busy): the head holds them as ANONYMOUS code. The head corpus names a function only for the rows it transcribed; the head symbol of the mapped neighbour
+(e.g. Block__isSimple 0xf9720) is followed in the image by the code of the unnamed ones (0xf9760 = stock LoopHeader::getKindName 0xe77c0: same logic, absolute lis/addi instead of the stock's PIC mflr/addis).
+Instruction-level matching therefore finds nothing (missing_gld_instr_similarity_negative.tsv: 58 of 59 'MISSING' by similarity, a method artefact: stock PIC vs head absolute code), pairing by neighbour interval does.
+- 50 stock functions: head piece found by position (COUNT-MATCH: as many head code pieces after the mapped neighbour as stock functions; sizes track: stock 80 -> head 68, 132 -> 120 ...).
+  Independent confirmation by the head VTABLE for 5 of the 20 vtable-referenced ones: stock slot -> head slot value == the paired piece (LoopHeader::clone fe980, LaneMatchTable::eqKeys 18c034, LoopFooter::getKindName 1be480, LoopHeader dtor 1be610 / deleting dtor 1be620).
+- 15 vtable-referenced: head vtable not located by anchors (the stock vtable's neighbours are not mapped rows): the pairing stands on position/size only.
+- 9 functions (Loop__unrollExceedsLimits, LoopInfo setCounterPhi/matchCounterInit/matchCounterStep/matchExit, Liveness applyInstEffect/allocLiveTable/markUsedBits, List__freeAllNodes): COUNT-MISMATCH, not located. Not MISSING: undetermined.
+- Result per function so far: FOUND-anonymous(candidate) 50, UNDETERMINED 9, MISSING 0. Next step = run each stock function and its head piece on the same inputs (fnfuzz row with the head address) with stock-copy and rotated controls.
