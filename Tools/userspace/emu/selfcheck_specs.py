@@ -53,7 +53,7 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             else: raise ValueError('field ' + f[0])
         return a
-    regs = {}
+    regs = {k: 0x12345679 for k in range(3, 11)}      # an argument the spec does not set is a harness-random value: use a nonzero stand-in so a model that needs 0 but does not say so is caught
     try:
         for k, a in args.items():
             if a[0] == 'ptr': regs[3 + k] = build(a[1])

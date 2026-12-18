@@ -576,6 +576,15 @@ def load_ledgers():
             if l.startswith('#') or len(p) < 4: continue
             m.setdefault(p[2].lower(), []).append((t, p[1]))
     return m
+def arity_of(entry):
+    """number of declared arguments of the function at stock address ENTRY from the ledgers (col 6: one char per argument, '-' none); None if unknown"""
+    for t in ('rz', 'ctx', 'imp'):
+        f = os.path.join(LEDGER_DIR or '', '%s_real.tsv' % t)
+        if not os.path.exists(f): continue
+        for l in open(f):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) > 5 and q[2].lower() == '%x' % entry: return 0 if q[5] == '-' else len(q[5])
+    return None
 def load_nm(path):
     d = {}; byaddr = {}
     if path and os.path.exists(path):
@@ -654,6 +663,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         if (k - 3) in argslots: ln.append('  arg %d fnq %d 0x%x' % (k - 3, argslots[k - 3][0], argslots[k - 3][1]))      # the callee calls this argument: a recording stub that returns the model's value
         elif v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
+        elif k in conc['regs'] and k - 3 < (conc.get('_arity') if conc.get('_arity') is not None else 0): ln.append('  arg %d pick 0x0' % (k - 3))      # the model needs a ZERO here: without this line the harness draws a random argument
     data_lines = []; unresolved = []
     dw = {}
     for a in datab: dw.setdefault(a & ~3, None)
@@ -761,6 +771,7 @@ def main():
             zhit, _w = replay(img, entry, blk, zero, {}) if hit else (None, '')
             lrows = ledger.get('%x' % entry, []); lt, lname = (lrows[0] if lrows else (None, None))
             faults, internal = fault_plan(img, st, mdl_)
+            conc['_arity'] = arity_of(entry)
             dl, unres = emit_spec(fn, blk, conc, rets, os.path.join(outd, '%s_%x.spec' % (fn, blk)), lname, img, nm)
             nmz = conc.get('_names', {})
             def _ptr(v_): return '*' + nmz[v_] if v_ in nmz and ARENA_LO <= v_ < ARENA_LO + ARENA_SZ else '0x%x' % v_

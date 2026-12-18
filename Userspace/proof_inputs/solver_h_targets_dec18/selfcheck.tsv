@@ -1,0 +1,10 @@
+GetVec4sForType	97bb9818	SELF-HIT
+GetVec4sForType	97bb9820	SELF-HIT
+GetVec4sForType	97bb9870	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcafc	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcb08	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcb50	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcb54	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcb70	SELF-HIT
+ParseSymbolTable__FinishArrayAddition	97bbcbac	SELF-MISS(returned without reaching the block)
+ParseSymbol__SetParseTreeType	97bba8b4	SELF-HIT

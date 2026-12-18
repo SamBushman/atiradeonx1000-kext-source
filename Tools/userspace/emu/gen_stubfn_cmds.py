@@ -7,6 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve_reach as sr
 D, STOCK, HEAD, LD = sys.argv[1:5]
 hsyms = sr.load_macho(HEAD)[2]; hc = collections.Counter(hsyms.values()); hn = {n: a for a, n in hsyms.items()}; stock = sr.Image(STOCK)
+impl = {}
+for l_ in open(LD + '/imp_real.tsv'):
+    q_ = l_.split('\t')
+    if len(q_) > 3 and not l_.startswith('#'): impl[q_[2]] = q_[1]
 cmds = {tuple(l.split('\t')[:2]): l.rstrip('\n') for l in open(D + '/g5_cmds.tsv')}; out = []; st = collections.Counter()
 for k, line in sorted(cmds.items()):
     p = line.split('\t'); note = p[5] if len(p) > 5 else ''
@@ -34,5 +38,10 @@ for k, line in sorted(cmds.items()):
     st['ok'] += 1
     argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
     pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % 'fnfuzz_stubfn_cov4' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')      # FAULT rows additionally need the graph-spec FAULT fix (see COVERAGE_SUMMARY)
-    out.append(p[:4] + [pre + p[4], 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
+    cmd = p[4]; typ = p[2]
+    if 'FNFUZZ_FAULT=' in cmd and typ != 'imp':        # a FAULT only takes effect when imports are interposed: the row must run on the imp ledger
+        fe_ = stock.func_of(int(p[1], 16)); iname = impl.get('%x' % fe_[0]) if fe_ else None
+        if iname is None: st['FAULT row: no imp ledger row'] += 1; out.append(p[:5] + ['FAULT-NO-IMP-LEDGER-ROW: needs a different method']); continue
+        cmd = re.sub(r'(solver_run\.sh )\S+ \S+ ', lambda m_: m_.group(1) + iname + ' imp ', cmd, 1); p = p[:2] + ['imp', iname] + p[4:]
+    out.append(p[:4] + [pre + cmd, 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
 open(D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))
