@@ -1,0 +1,8 @@
+%if~0^%if~1^%endif^7^%endif^x^
+%if~0^%if~1^%else^%endif^%endif^%if~1^%else^%endif^x^
+%if~0^%ifdef~A^%endif^7^%endif^x^
+%if~0^%ifndef~A^%endif^7^%endif^x^
+%if~0^%if~0^%if~1^%endif^%endif^7^%endif^x^
+%if~1^7^%endif^x^
+%if~0^7^%endif^x^
+%if~0^%if~1^%else^%endif^%endif^%if~1^%else^%endif^7^
