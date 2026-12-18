@@ -12,7 +12,7 @@ glp_lat_spec.txt: the atom table and keyword atoms come from each image's own `_
 |---|---|---|---|---|
 | d230ada0 | head (has the fix) | **0 differ / 300** | 0 differ | 300/300 differ |
 | b7f2a7aa | pre-fix image (the documented bug) | **150 of 300 differ** (r3 and arena digest, e.g. trial 0: stock r3=5000a140, pre-fix r3=00042000) | - | - |
-So: where the fix applies (inserts that compare reversed atoms) the pre-fix image differs from stock and the head equals stock; in the other 150 trials (empty tree, or equal-atom error path, same code before and after) both agree. Run: `sh lat_run.sh real|sc|rot 300` (d230ada0, led_lat_d2.tsv; b7: `GB=.../us_b7f2a7aa/... LED=led_lat.tsv OUT=out_lat_b7 ROTOFF=e830 sh lat_run.sh real 300`), harness fnfuzz-solo-mode 2642690f.
+So: where the fix applies (inserts that compare reversed atoms) the pre-fix image differs from stock and the head equals stock; in the other 150 trials both agree (which paths those are was not broken down; I did not classify the 150/150 split by path). Run: `sh lat_run.sh real|sc|rot 300` (d230ada0, led_lat_d2.tsv; b7: `GB=.../us_b7f2a7aa/... LED=led_lat.tsv OUT=out_lat_b7 ROTOFF=e830 sh lat_run.sh real 300`), harness fnfuzz-solo-mode 2642690f.
 
 ## 3. Ledger state proposed
 `_lAddToTree`: closed on d230ada0 by stock-vs-head agreement (0 differ, sc 0, rot differs), with the pre-fix image as the negative control showing the test discriminates. Coverage of the rest of the function is H's measurement on this spec (stock side); the same trials are the rest-of-function differential (the agreeing 150 trials of the pre-fix run are the paths outside the fix).
