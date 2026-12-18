@@ -368,12 +368,16 @@ static void on_sig_info(int s, siginfo_t *si, void *ucv) {
 static unsigned mh_size[32], mh_off[32]; static int mh_n = -1, mh_hasw;
 static int heap_masked(unsigned wi) {   /* wi = word index in the arena */
     if (mh_n < 0) { mh_n = 0; const char *e = getenv("FNFUZZ_MASKHEAP"); while (e && *e && mh_n < 32) { char *end; mh_size[mh_n] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mh_off[mh_n] = (unsigned)strtoul(end + 1, &end, 16); mh_n++; e = *end == ',' ? end + 1 : end; } if (!mh_n && getenv("FNFUZZ_MASKWORDS")) mh_n = 0; mh_hasw = getenv("FNFUZZ_MASKWORDS") != NULL; }
-    if (!mh_n && !mh_hasw) return 0;
+    if (!mh_n && !mh_hasw && !getenv("FNFUZZ_MASKRANGE")) return 0;
     /* FNFUZZ_MASKWORDS=OFF[,OFF..] (hex byte offsets from ARENA_BASE, Dec 12, #330): these arena words count as 0 in the digest and the dump. For a word that holds per-process noise the stock itself
        writes (a pid: gld_initContextHardwareState stores the child's getpid() at arena+0xc2c8, so two stock runs of one trial never share a digest and the harness discards the trial as nondeterministic).
        A mask is data, evidenced per use; a run with the mask must be paired with one without (same rule as FNFUZZ_MASKHEAP). */
     { static unsigned mw[8]; static int mw_n = -1; if (mw_n < 0) { mw_n = 0; const char *e = getenv("FNFUZZ_MASKWORDS"); while (e && *e && mw_n < 8) { char *end; mw[mw_n++] = (unsigned)strtoul(e, &end, 16); e = *end == ',' ? end + 1 : end; } }
       for (int k = 0; k < mw_n; k++) if (wi * 4 == mw[k]) return 1; }
+    /* FNFUZZ_MASKRANGE=OFF:LEN[,OFF:LEN..] (hex byte offsets from ARENA_BASE, Dec 18): every arena word inside a range counts as 0 in BOTH images. For a heap tail only one image allocates (D08: the stock logs
+       the rejection of `#version 120` through a 960-byte block, the head accepts the line and allocates nothing there). The range is data, evidenced per use with FNFUZZ_MALLOCLOG (the extra block's size and address); a run with the range must be paired with one without. */
+    { static unsigned mr[8][2]; static int mr_n = -1; if (mr_n < 0) { mr_n = 0; const char *e = getenv("FNFUZZ_MASKRANGE"); while (e && *e && mr_n < 8) { char *end; mr[mr_n][0] = (unsigned)strtoul(e, &end, 16); if (*end != ':') break; mr[mr_n][1] = (unsigned)strtoul(end + 1, &end, 16); mr_n++; e = *end == ',' ? end + 1 : end; } }
+      for (int k = 0; k < mr_n; k++) if (wi * 4 >= mr[k][0] && wi * 4 < mr[k][0] + mr[k][1]) return 1; }
     if (!mh_n) return 0;
     unsigned addr = ARENA_BASE + wi * 4; if (addr < GM_LO || addr >= GM_HI) return 0;
     static unsigned cp = 0; if (cp < GM_LO || addr < cp) cp = GM_LO;   /* the digest asks for words in increasing order: continue the block walk instead of restarting it for every word (it was quadratic: a 26-entry mask made the digest outlast the alarm) */
