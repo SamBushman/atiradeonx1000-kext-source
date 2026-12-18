@@ -1,0 +1,66 @@
+== repro_g7O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 RGBA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA 8888rev           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 RGBA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA 8888rev         CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff950 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=0
+rc=0
+== repro_g7O1
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 RGBA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA 8888rev           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x24a040..0x24e040 pack=1)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 RGBA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA 8888rev         CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=0
+rc=0
+== repro_g40O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 64x64 RGBA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x22a040..0x22e040 pack=1)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA ubyte             CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x22a040..0x22e040 pack=1)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 64x64 BGRA 8888rev           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x22a040..0x22e040 pack=1)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 512x512 RGBA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA ubyte           CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x1355040..0x1455040 pack=1)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+RESULT 512x512 BGRA 8888rev         CLEAN  frame_words_changed=0 guard_bytes_changed=0  (sp=0xbffff910 buf=0x1355040..0x1455040 pack=1)
+SUMMARY cases_not_clean=0
+rc=0

@@ -1,0 +1,104 @@
+== repro_g7O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+4: 00000000 -> 22000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 0000125c -> 00000000
+  FRAMEWORD sp+60: 8fe108fc -> 00000000
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=2 guard_bytes_changed=0  (sp=0xbffff950 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 22000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff950 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff950 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff950 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff950 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022d8 -> 0000230c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff950 buf=0x157b040..0x167b040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
+== repro_g7O1
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+4: 24002222 -> 22000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 90af345c -> 00000000
+  FRAMEWORD sp+60: 000ca020 -> 00000000
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=2 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 22000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x27e040..0x282040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 000022ec -> 0000231c (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff8f0 buf=0x157b040..0x167b040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
+== repro_g40O0
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+  ABI-OK sp+4: 68004224 -> 22000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 8fe03034 -> 00000000
+RESULT 64x64 RGBA ubyte             FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x26d040..0x271040 pack=1)
+  ABI-OK sp+4: 22000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA ubyte             FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x26d040..0x271040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 64x64 BGRA 8888rev           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x26d040..0x271040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 RGBA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA ubyte           FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x157b040..0x167b040 pack=1)
+  ABI-OK sp+4: 24000202 -> 24000442 (linkage/arg-home word, a callee may write it)
+  ABI-OK sp+8: 00002d84 -> 00002dc0 (linkage/arg-home word, a callee may write it)
+  FRAMEWORD sp+56: 00000001 -> 00000000
+RESULT 512x512 BGRA 8888rev         FRAME_CLOBBER  frame_words_changed=1 guard_bytes_changed=0  (sp=0xbffff910 buf=0x157b040..0x167b040 pack=1)
+SUMMARY cases_not_clean=6
+rc=3
