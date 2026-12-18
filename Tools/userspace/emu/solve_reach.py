@@ -79,7 +79,7 @@ class State:
         self.cons = []; self.calls = []; self.reads = []; self.steps = 0; self.visits = {}; self.trace = []
     def copy(self):
         s = State.__new__(State); s.r = list(self.r); s.cr = dict(self.cr); s.lr = self.lr; s.ctr = self.ctr; s.mem = self.mem; s.mem0_init = self.mem0_init
-        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); s.ldmap = dict(getattr(self, 'ldmap', {})); s.indirect = list(getattr(self, 'indirect', [])); return s
+        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.callargs = list(getattr(self, 'callargs', [])); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); s.ldmap = dict(getattr(self, 'ldmap', {})); s.indirect = list(getattr(self, 'indirect', [])); return s
 
 class Solver:
     def __init__(self, img, func_entry, func_end, relax=False):
@@ -326,6 +326,12 @@ class Solver:
         elif op == 'bdnzl' and False: pass
         elif op in ('bl', 'bla'):                                  # call: callee return value free (stubbed in the replay), volatile registers havoc'd
             t = int(a, 0); st.calls.append((pc, t, 'bl'))
+            ca_ = {}
+            for k_ in range(3, 11):                      # arguments that are stack addresses: an out-parameter the callee would write (needed to explain initial stack bytes the path reads)
+                v_ = z3.simplify(r[k_])
+                if z3.is_bv_value(v_) and STACK_TOP - 0x10000 <= v_.as_long() < STACK_TOP + 0x10000: ca_[k_] = v_.as_long() - STACK_TOP
+            if not hasattr(st, 'callargs'): st.callargs = []
+            st.callargs.append((pc, ca_))
             for k in [0] + list(range(3, 13)): r[k] = self.fresh('ret%x_r%d' % (pc, k)) if k == 3 else self.fresh('clob%x_r%d' % (pc, k))
             st.cr = {}; return [(st, nx)]
         elif op in ('bctrl', 'blrl'):
@@ -490,7 +496,7 @@ def concretize(solver, st, model):
     for pc_, ea_, ak_ in getattr(st, 'indirect', []):
         try: ind.append((pc_, None if ea_ is None else model.eval(ea_, model_completion=True).as_long(), ak_))
         except Exception: ind.append((pc_, None, ak_))
-    return dict(regs=regs, mem=mem, calls=st.calls, indirect=ind)
+    return dict(regs=regs, mem=mem, calls=st.calls, indirect=ind, callargs=list(getattr(st, 'callargs', [])))
 
 def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
     """unicorn replay on the stock image. returns (hit: bool, reason)"""
@@ -677,6 +683,22 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         ra = rebuilt_data_addr(img, nm, w)
         if ra is None: unresolved.append(w); ln.append('# NEEDS-DATA-MAP: stock 0x%x := 0x%08x (no rebuilt address found)' % (w, val)); continue
         nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append('gset %s 0x%x' % (nme, val))
+    outs = {}; left = {}                                        # initial stack bytes the path reads: attribute each to the LAST earlier call that was passed a stack address covering it (an out-parameter the callee writes)
+    for o_, b_ in sorted(stackb.items()):
+        best = None
+        for ci, (pc_, ca_) in enumerate(conc.get('callargs', [])):
+            for k_, A_ in ca_.items():
+                if A_ <= o_ < A_ + 0x80: best = (ci, pc_, k_, A_)
+        if best: outs.setdefault(best, {})[o_ - best[3]] = b_
+        else: left[o_] = b_
+    occ_ = {}
+    for (ci, pc_, k_, A_), bm in sorted(outs.items()):
+        bls_ = [t_ for (pc2_, t_, kd_) in conc['calls'] if kd_ == 'bl']          # callargs[i] <-> the i-th direct `bl` of the path
+        tgt_ = bls_[ci] if ci < len(bls_) else None
+        n_ = sum(1 for t2_ in bls_[:ci + 1] if t2_ == tgt_)                     # ordinal of this call among the calls to the same target on the path
+        offs = sorted(bm); lo = offs[0]; hexs = ''.join('%02x' % bm.get(o_, 0) for o_ in range(lo, offs[-1] + 1))
+        ln.append('# CALLOUT 0x%x %d r%d+0x%x=0x%s   (call #%d to 0x%x stores these bytes at r%d+0x%x: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)' % (tgt_ or 0, n_, k_, lo, hexs, n_, tgt_ or 0, k_, lo))
+    stackb = left
     if stackb: ln.append('# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): %s - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec' % ' '.join('%+#x=%02x' % (o, b) for o, b in sorted(stackb.items())))
     for pc, vl in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns %s (stubbed in the stock replay; the real callee decides in the differential)' % (pc, ','.join('0x%x' % v for v in vl)))
     conc['_names'] = names

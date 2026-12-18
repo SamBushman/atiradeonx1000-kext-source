@@ -25,13 +25,22 @@ for k, line in sorted(cmds.items()):
             a = int(m.group(1), 16)
             if a == 0: continue
             seq.setdefault(a, []).append(m.group(3))
+        outs = collections.defaultdict(list)                       # (callee addr, call ordinal) -> ['rK+0xOFF=0xHEX']
+        for x in txt:
+            mo = re.match(r'# CALLOUT (0x[0-9a-f]+) (\d+) (r\d+\+0x[0-9a-f]+=0x[0-9a-f]+)', x)
+            if mo: outs[(int(mo.group(1), 16), int(mo.group(2)))].append(mo.group(3))
+        for (oa, on), _o in outs.items():
+            if oa not in seq: why = 'CALLOUT callee %x is not a stubbed internal callee (import out-params unsupported)' % oa
         for a, vals in seq.items():
+            if why: break
             n = stock.syms.get(a)
             if n is None: why = 'callee %x has no stock symbol' % a; break
             if hc.get(n, 0) != 1 and ('%s_%08x' % (n, a)) in hn: n = '%s_%08x' % (n, a)       # the head disambiguates same-named static functions with an _<stock addr> suffix
             if hc.get(n, 0) != 1: why = 'callee %s has no unique head symbol' % n; break
             off = hn[n]
-            if len(set(vals)) == 1: items.append('%x=%x:%s' % (a, off, vals[0]))
+            if any(oa == a for (oa, _n) in outs):
+                items += ['%x=%x:%d:%s%s' % (a, off, i + 1, v, ''.join('/' + o for o in outs.get((a, i + 1), []))) for i, v in enumerate(vals)]
+            elif len(set(vals)) == 1: items.append('%x=%x:%s' % (a, off, vals[0]))
             elif len(vals) > 64: why = 'too many scheduled calls'; break
             else: items += ['%x=%x:%d:%s' % (a, off, i + 1, v) for i, v in enumerate(vals)]
     if why: st[why[:45]] += 1; out.append(p[:5] + ['STUBFN-NOT-FORCEABLE: ' + why]); continue

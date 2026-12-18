@@ -69,13 +69,16 @@ def run(spec, cmd, img, entry, target, datafile):
                 if len(q) == 3: dm[q[0]] = int(q[1], 16)
         for nme, v in gsets:
             if nme in dm: w32(dm[nme], v)
+    stubout = {}
     stub = {}                                                   # entry address -> schedule [(n,val)]
     m = re.search(r'FNFUZZ_STUBFN=(\S+)', cmd)
     if m:
         for it in m.group(1).split(','):
+            outs_ = it.split('/')[1:]; it = it.split('/')[0]
             mm = re.match(r'([0-9a-f]+)=([0-9a-f]+):(?:(\d+):)?(0x[0-9a-f]+|\d+|\*\w+)$', it)
             if not mm: return 'SELF-UNSUPPORTED(stubfn item %s)' % it
             stub.setdefault(int(mm.group(1), 16), []).append((int(mm.group(3) or 0), mm.group(4) if mm.group(4)[0]=='*' else int(mm.group(4), 0)))
+            for o_ in outs_: stubout.setdefault((int(mm.group(1), 16), int(mm.group(3) or 0)), []).append(o_)
     faults = {}
     m = re.search(r"FNFUZZ_FAULT='([^']*)'", cmd)
     if m:
@@ -101,15 +104,28 @@ def run(spec, cmd, img, entry, target, datafile):
                 if n == 0 or n == cnt[addr]: val = v
         elif 0xe0000000 <= addr < 0xe0000100 and addr % 16 == 0:
             q = fnq.get((addr - 0xe0000000) // 16, [0]); val = q[0]
+        if addr in stub:
+            for o_ in stubout.get((addr, cnt[addr]), []) + stubout.get((addr, 0), []):
+                mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
         if isinstance(val, str): val = build(val[1:])
         if val is not None: u.reg_write(pc_.UC_PPC_REG_3, val); u.reg_write(pc_.UC_PPC_REG_PC, u.reg_read(pc_.UC_PPC_REG_LR))
     def unm(u, access, address, size, value, ud): return False
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
+    if os.environ.get('SC_STACKREAD'):
+        from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+        wr_ = set(); first = []
+        def mw(u, acc, a, sz, val, ud):
+            for i in range(sz): wr_.add(a + i)
+        def mr(u, acc, a, sz, val, ud):
+            if sr.STACK_TOP - 0x400 <= a < sr.STACK_TOP and not first and any((a + i) not in wr_ for i in range(sz)):
+                first.append((u.reg_read(pc_.UC_PPC_REG_PC), a - sr.STACK_TOP, sz))
+        uc.hook_add(UC_HOOK_MEM_WRITE, mw); uc.hook_add(UC_HOOK_MEM_READ, mr); st['first'] = first
     for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
     uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
     try: uc.emu_start(entry, 0xdead0000, count=400000)
     except Exception as e:
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+    if st.get('first') is not None: sys.stderr.write('STACKREAD %s\n' % (('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 
 def main():
