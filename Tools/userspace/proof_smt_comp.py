@@ -640,8 +640,9 @@ def main():
     CS, CH = Canon(a.stock, stock), Canon(a.head, head)
     S.ARITY = (pa.Arity(stock, None), pa.Arity(head, None), pa)
     want = a.only or ([l.split()[0] for l in open(a.list)] if a.list else order)
-    out = open(a.out, 'w') if a.out else sys.stdout
-    out.write('#corpus\tfunction\tverdict\tseconds\tcallees\tcallee_condition\tdetail\tbattery\n')
+    _ex = bool(a.out) and os.path.exists(a.out) and os.path.getsize(a.out) > 0
+    out = open(a.out, 'a' if _ex else 'w') if a.out else sys.stdout
+    if not _ex: out.write('#corpus\tfunction\tverdict\tseconds\tcallees\tcallee_condition\tdetail\tbattery\n')
     cnt = collections.Counter()
     for name in want:
         if name not in rows or name not in hfun: continue
