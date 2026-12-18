@@ -3,7 +3,7 @@ AddressTempAllocator__getTemporary	97bb9e2c	d	(phi2 op phi2) != 0	97bb9e1c:(phi2
 AddressTempAllocator__getTemporary	97bb9e34	d	phi2 != 0	97bb9e44:phi2 != 0 ; 97bb9e1c:(phi2 op phi2) != 0
 AddressTempAllocator__getTemporary	97bb9e44	d	(phi2+1) <u phi2	97bb9e34:(phi2+1) <u phi2
 AddressTempAllocator__getTemporary	97bb9e50	d	phi2 == 0	97bb9e44:phi2 == 0
-AliveSymbol	97ba0538	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+AliveSymbol	97ba0538	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 AliveSymbol	97ba0544	a	arg0 == *4(arg1+52)	97ba0538:arg0 == *4(arg1+52)
 AliveSymbol	97ba054c	a	arg0 != *4(arg1+52)	97ba0538:arg0 != *4(arg1+52) ; 97ba0538:arg0 == *4(arg1+52)
 BindingTable__AddSingleUniformReference	97bb1330	b	ret(sub_97bb0488) <=u 0x8b64	97bb1328:ret(sub_97bb0488) <=u 0x8b64
@@ -30,7 +30,7 @@ GetVec4sForType	97bb9834	a	arg0 >= 0x8b50	97bb9824:arg0 >= 0x8b50
 GetVec4sForType	97bb9860	a	arg0 == 0x1406	97bb980c:arg0 == 0x1406 ; 97bb9818:arg0 == 0x1404 ; 97bb9850:arg0 <= 0x8b64 ; 97bb9824:arg0 >= 0x8b50
 GetVec4sForType	97bb9868	a	arg0 < 0x8b5c	97bb984c:arg0 < 0x8b5c
 InitializeGlobalPools	97b9fed0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-17472)) != 0	97b9fe5c:*4(((IMG+268304384)-17472)) != 0
-PaReservedWord	97bae0a8	b	straight-line continuation after call to import:__ZN13TParseContext5errorEiPKcS1_S1_z: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+PaReservedWord	97bae0a8	b	straight-line continuation after call to import:__ZN13TParseContext5errorEiPKcS1_S1_z: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 ParseOperand__GetAsDestVar	97bbb83c	b	ret(sub_97bbbd20) != 0	97bbb834:ret(sub_97bbbd20) != 0
 ParseOperand__GetAsDestVar	97bbb848	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0
 ParseOperand__GetAsDestVar	97bbb854	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0
@@ -50,14 +50,14 @@ ParseSymbolTable__FinishArrayAddition	97bbcb78	a	*1(*4(arg0+72)) == 3	97bbcb48:*
 ParseSymbolTable__FinishArrayAddition	97bbcb94	a	*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0	97bbcb78:*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0
 ParseSymbolTable__NextSymbol	97bbd7bc	a	arg1 == 0	97bbd7ac:arg1 == 0
 ParseSymbol__ChangeArrayNameForArrayIndex	97bbac64	d	(phi4 op phi4) != 0	97bbac58:(phi4 op phi4) != 0 ; 97bbac64:(phi2 op (phi2+1)) != 0
-ParseSymbol__RemoveArrayIndex	97bbad08	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
+ParseSymbol__RemoveArrayIndex	97bbad08	a	f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d	97bbacec:f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d
 ParseSymbol__SetParseTreeType	97bba888	a	arg1 != 0	97bba850:arg1 != 0
 ParseSymbol__SetParseTreeType	97bba894	a	arg1 != 0	97bba888:arg1 != 0
 ParseSymbol__SetParseTreeType	97bba898	a	arg1 == 0	97bba888:arg1 == 0 ; 97bba888:arg1 != 0
 ParseSymbol__SetParseTreeType	97bba8b4	a	arg1 == 0	97bba850:arg1 == 0
 QualifierWritten	97ba04fc	a	arg0 == 0	97ba0480:arg0 == 0 ; 97ba0480:arg0 != 0
 RemoveAggregate	97ba061c	a	arg1 == 0	97ba05f8:arg1 == 0 ; 97ba05f8:arg1 != 0
-RemoveAllTreeNodes	97ba0714	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+RemoveAllTreeNodes	97ba0714	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 RemoveBinary	97ba05ac	a	arg1 == 0	97ba0588:arg1 == 0 ; 97ba0588:arg1 != 0
 RemoveSelection	97ba0654	a	arg1 == 0	97ba0630:arg1 == 0 ; 97ba0630:arg1 != 0
 RemoveUnary	97ba05e4	a	arg1 == 0	97ba05c0:arg1 == 0 ; 97ba05c0:arg1 != 0
@@ -65,10 +65,10 @@ TBuiltIns__getNumStrings	97b8b0b8	a	arg2 == 3	97b8b0b0:arg2 == 3
 TBuiltIns__getStringArray	97b8af1c	a	arg2 == 1	97b8af14:arg2 == 1
 TBuiltIns__getStringSizeArray	97b8aff8	a	arg2 == 2	97b8aff0:arg2 == 2
 TBuiltIns__getStringSizeArray	97b8b008	a	arg2 == 3	97b8b000:arg2 == 3
-TBuiltIns__getStringSizeArray	97b8b018	a	arg2 != 3	97b8b000:arg2 != 3 ; 97b8b000:arg2 == 3
-TFunction__dump	97ba2acc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-TFunction__dump	97ba2aec	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-TFunction__dump	97ba2afc	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+TBuiltIns__getStringSizeArray	97b8b018	a	arg2 == 4	97b8b010:arg2 == 4
+TFunction__dump	97ba2acc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+TFunction__dump	97ba2aec	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+TFunction__dump	97ba2afc	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 TGenericLinker__CollectUniformBindings	97bb7504	b	ret(sub_97bb727c) == 0	97bb74fc:ret(sub_97bb727c) == 0
 TGenericLinker__CollectUniformBindings	97bb7580	b	ret(sub_97bb727c) == 0	97bb7578:ret(sub_97bb727c) == 0
 TGenericLinker__reset	97bb8808	d	(phi2+4) > phi2	97bb87e8:(phi2+4) > phi2
@@ -79,7 +79,7 @@ TIntermBranch__indirectNode	97bc36d0	a	*4(arg0+12) != 0	97bc36a4:*4(arg0+12) != 
 TIntermBranch__indirectNode	97bc36d8	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0
 TIntermBranch__indirectNode	97bc36dc	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0
 TIntermBranch__traverse	97b98444	a	*4(arg0+12) != 0	97b98414:*4(arg0+12) != 0
-TIntermUnary__indirectNode	97bc33fc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+TIntermUnary__indirectNode	97bc33fc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 TIntermUnary__indirectNode	97bc3404	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0
 TIntermUnary__indirectNode	97bc3408	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0
 TIntermUnary__indirectNode	97bc3410	a	*4(arg0+52) == 0	97bc33fc:*4(arg0+52) == 0 ; 97bc33fc:*4(arg0+52) != 0
@@ -111,7 +111,7 @@ TPPStreamCompiler__getNewConstantSourceVar	97bc845c	a	0 >=u arg3	97bc8400:0 >=u 
 TPPStreamCompiler__getOperandAsSourceVar	97bc8bec	d	*4(phi2) != 0	97bc8be0:*4(phi2) != 0
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	d	f(phi2) == 0x1406	97bc8bf8:f(phi2) == 0x1406
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	d	cr7 bit2 == 1 (compare in a predecessor)	97bc8c14:cr7 bit2 == 1 (compare in a predecessor)
-TParseContext__constErrorCheck	97b9aefc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+TParseContext__constErrorCheck	97b9aefc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 TParseContext__constErrorCheck	97b9af08	a	arg1 != 2	97b9aefc:arg1 != 2
 TParseContext__constErrorCheck	97b9af1c	a	arg1 != 2	97b9aefc:arg1 != 2
 TParseContext__constErrorCheck	97b9af3c	a	arg1 != 2	97b9aefc:arg1 != 2
@@ -151,11 +151,11 @@ _CPPversion	97b8771c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4
 _ClearRegisterState	97c0c8b0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
 _ClearRegisterState	97c0c8b8	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
 _ClearRegisterState	97c0c8c0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
-_DecLineNumber	97bae628	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
+_DecLineNumber	97bae628	a	GLOBAL/MEMORY STATE (IMG=image-relative global): f(*4(((IMG+268238848)-11112))) != 0	97bae608:f(*4(((IMG+268238848)-11112))) != 0
 _DumpTokenStream	97b8ade8	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
 _DumpTokenStream	97b8ae38	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
 _DumpTokenStream	97b8ae40	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_DumpTokenStream	97b8ae54	d	straight-line continuation after call to import:_GetAtomString: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_DumpTokenStream	97b8ae54	d	straight-line continuation after call to import:_GetAtomString: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _FindInAvailableCopyTableSource	97c06e9c	d	f(phi2) != 0	97c06e94:f(phi2) != 0
 _FindInAvailableCopyTableSource	97c06ed8	d	f(phi2) == 1	97c06e84:f(phi2) == 1 ; 97c06ec4:*4((f(unk(depth)) op phi2)+40) == 1
 _FreeCPP	97b863b8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268435456)-31652)) != 0	97b86394:*4(((IMG+268435456)-31652)) != 0
@@ -165,7 +165,7 @@ _FreeCPPStruct	97b88658	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((
 _InitAtomTable	97b85ed4	d	*4(*4(*4((phi2+268369920)+25332))+8) != 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
 _InitAtomTable	97b85ee8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
 _InitAtomTable	97b85ef8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
-_InitScanner	97b88950	d	straight-line continuation after call to import:_InitCPP: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_InitScanner	97b88950	d	straight-line continuation after call to import:_InitCPP: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _InitScanner	97b8895c	b	ret(sub_97c1e640) != 0	97b88950:ret(sub_97c1e640) != 0
 _InitScanner	97b88990	b	ret(sub_97c1e640) == 0	97b88950:ret(sub_97c1e640) == 0 ; 97b88950:ret(sub_97c1e640) != 0
 _InstructionAdd	97c0a1c8	a	(f(*4(arg2+12))-75) <=u 0x22	97c0a0f0:(f(*4(arg2+12))-75) <=u 0x22
@@ -183,14 +183,14 @@ _InterpreterTestCR	97bcdcf4	d	reached by straight-line fallthrough from entry wi
 _InterpreterTestCR	97bcdd34	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
 _InterpreterTestCR	97bcdd40	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
 _InterpreterTextureSamplerLoadTexel1D	97bd5564	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd5550:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel1D	97bd5574	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd5550:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel1D	97bd5584	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd5550:*4(*4(arg0+4)+2788) >u 0x1406
+_InterpreterTextureSamplerLoadTexel1D	97bd5574	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5564:*4(*4(arg0+4)+2788) != 0x8033
+_InterpreterTextureSamplerLoadTexel1D	97bd5584	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5574:*4(*4(arg0+4)+2788) != 0x8363
 _InterpreterTextureSamplerLoadTexel2D	97bd5610	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd55fc:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel2D	97bd5620	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd55fc:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel2D	97bd5630	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd55fc:*4(*4(arg0+4)+2788) >u 0x1406
+_InterpreterTextureSamplerLoadTexel2D	97bd5620	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5610:*4(*4(arg0+4)+2788) != 0x8033
+_InterpreterTextureSamplerLoadTexel2D	97bd5630	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5620:*4(*4(arg0+4)+2788) != 0x8363
 _InterpreterTextureSamplerLoadTexel3D	97bd56cc	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd56b8:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel3D	97bd56dc	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd56b8:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel3D	97bd56ec	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd56b8:*4(*4(arg0+4)+2788) >u 0x1406
+_InterpreterTextureSamplerLoadTexel3D	97bd56dc	a	*4(*4(arg0+4)+2788) != 0x8033	97bd56cc:*4(*4(arg0+4)+2788) != 0x8033
+_InterpreterTextureSamplerLoadTexel3D	97bd56ec	a	*4(*4(arg0+4)+2788) != 0x8363	97bd56dc:*4(*4(arg0+4)+2788) != 0x8363
 _InterpreterTextureSamplerSampleTexel2D	97bd3900	d	cr7 bit2 == 1 (compare in a predecessor)	97bd38dc:cr7 bit2 == 1 (compare in a predecessor)
 _InterpreterWriteFinalFragmentToBuffer	97bd30a8	b	ret(sub_97c21e20) == 0	97bd30a0:ret(sub_97c21e20) == 0
 _InterpreterWriteFinalFragmentToBuffer	97bd30c8	b	ret(sub_97c21e00) == 0	97bd30c0:ret(sub_97c21e00) == 0
@@ -243,8 +243,8 @@ _PPParserParseVersion	97b7d21c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e
 _PPParserParseVersion	97b7d258	b	ret(sub_97c1e7e0) == 0	97b7d24c:ret(sub_97c1e7e0) == 0
 _PPParserParseVersion	97b7d26c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e0) == 0 ; 97b7d24c:ret(sub_97c1e7e0) == 0
 _PPParserReturnCharacter	97b7daa4	d	(*4(phi2+12)-1) == 0	97b7da90:(*4(phi2+12)-1) == 0
-_PPStreamAddLabel	97bf168c	d	straight-line continuation after call to _PPStreamChunkListGetMaxIndex: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-_PPStreamAddLabel	97bf16a4	d	straight-line continuation after call to import:_memmove: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_PPStreamAddLabel	97bf168c	d	straight-line continuation after call to _PPStreamChunkListGetMaxIndex: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+_PPStreamAddLabel	97bf16a4	d	straight-line continuation after call to import:_memmove: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _PPStreamChunkCompare	97bf0e90	a	*1(arg1) <=u 0xb	97bf0e3c:*1(arg1) <=u 0xb
 _PPStreamChunkCompare	97bf0ec0	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
 _PPStreamChunkCompare	97bf0ed0	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
@@ -262,8 +262,8 @@ _PPStreamChunkListGetStream	97b823a4	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1)
 _PPStreamChunkListGetStream	97b823c0	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1) <u *4(phi2+80) ; 97b82388:0 <u (*4(phi2+80)-1)
 _PPStreamSortParamConstants	97bf23bc	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11
 _PPStreamSortParamConstants	97bf23d0	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11
-_PopScope	97b8a09c	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_ReadFromTokenStream	97b8ac90	d	straight-line continuation after call to _RewindTokenStream: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_PopScope	97b8a09c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+4032)) != 0	97b8a080:*4(((IMG+268369920)+4032)) != 0
+_ReadFromTokenStream	97b8ac90	d	straight-line continuation after call to _RewindTokenStream: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _RegisterVectorIsFixed	97c09f80	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0
 _RegisterVectorIsFixed	97c09f88	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0
 _RepifyConstantLoopSimple	97c105c8	d	f(*4(phi2+12)) == 0x57	97c105b0:f(*4(phi2+12)) == 0x57 ; 97c105c0:f(*4(phi2+12)) == 0x48
@@ -347,14 +347,14 @@ __ZN12ParseOperandD4Ev	97bbb370	a	GLOBAL/MEMORY STATE (IMG=image-relative global
 __ZN12ParseOperandD4Ev	97bbb37c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2492) != 0	97bbb360:*4((IMG+268173312)+2492) != 0
 __ZN12ParseOperandD4Ev	97bbb39c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0
 __ZN12ParseOperandD4Ev	97bbb3a4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0 ; 97bbb360:*4((IMG+268173312)+2492) != 0
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	b	straight-line continuation after call to import:__Z22GetGlobalPoolAllocatorv: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	b	straight-line continuation after call to import:__ZN14TPoolAllocator8allocateEm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b903c0	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	b	straight-line continuation after call to import:__Z22GetGlobalPoolAllocatorv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	b	straight-line continuation after call to import:__ZN14TPoolAllocator8allocateEm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b903c0	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZN17TSymbolTableLevelD4Ev	97ba2e0c	a	*4(*4(arg0+4)+8) == *4(arg0+4)	97ba2da0:*4(*4(arg0+4)+8) == *4(arg0+4) ; 97ba2df8:*4(phi2+64) == *4(phi2+4)
 __ZN17TSymbolTableLevelD4Ev	97ba2e18	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0
 __ZN17TSymbolTableLevelD4Ev	97ba2e24	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0
 __ZN17TSymbolTableLevelD4Ev	97ba2e44	d	*4(phi2+8) == 0	97ba2e0c:*4(phi2+8) == 0 ; 97ba2e0c:*4(phi2+8) != 0
-__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183b4	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183b4	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183c8	d	f(*4(sp+68)) == 6	97c183b4:f(*4(sp+68)) == 6
 __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183d4	d	f(*4(sp+68)) != 6	97c183b4:f(*4(sp+68)) != 6 ; 97c183b4:f(*4(sp+68)) == 6
 __ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c18428	a	arg4 == arg2	97c183fc:arg4 == arg2
@@ -377,9 +377,9 @@ __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32aa8	a	arg2 >u *4(*
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32ad8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af0	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
-__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	d	straight-line continuation after call to __ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	d	straight-line continuation after call to __ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16ccc	c	continuation after call to import:__Unwind_Resume, which does not return	
-__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	d	straight-line continuation after call to __ZNSsD4Ev: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	d	straight-line continuation after call to __ZNSsD4Ev: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f58	a	0x3ffffffc >u (arg3 op arg4)	97c16f08:0x3ffffffc >u (arg3 op arg4) ; 97c16f08:0x3ffffffc <=u (arg3 op arg4)
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f60	a	(arg3 op arg4) != 0	97c16f58:(arg3 op arg4) != 0
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f74	a	(arg3 op arg4) == 0	97c16f58:(arg3 op arg4) == 0 ; 97c16f58:(arg3 op arg4) != 0
@@ -388,25 +388,25 @@ __ZNSs4_Rep9_S_createEmRKSaIcE	97c164e8	d	cr0 bit2 == 1 (compare in a predecesso
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16560	d	((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0	97c16544:((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16574	d	phi2 == 0	97c1656c:phi2 == 0
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16578	d	phi2 == 0	97c1656c:phi2 == 0
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15238	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15250	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152bc	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152d4	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15238	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15250	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152bc	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152d4	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs6assignEPKc	97c13be0	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13bcc:ret(sub_97c1e080) >u 0x3ffffffc
 __ZNSs6assignEPKc	97c13c68	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13c4c:(*4(arg0) op arg1) <u ret(sub_97c1e080)
 __ZNSs6assignEPKc	97c13c70	a	(*4(arg0) op arg1) != 0	97c13c68:(*4(arg0) op arg1) != 0
 __ZNSs6assignERKSsmm	97c14c5c	a	arg2 >u *4(*4(arg1)-12)	97c14c30:arg2 >u *4(*4(arg1)-12)
-__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs6resizeEmc	97c144e4	a	(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)	97c144c8:(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)
 __ZNSs6resizeEmc	97c14514	d	(phi2 op phi2) >u 0x3ffffffc	97c14500:(phi2 op phi2) >u 0x3ffffffc
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	a	*4(*4(arg0)-4) > 0	97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	a	(*4(arg0) op *4(*4(arg0)-12)) >=u arg3	97c14200:(*4(arg0) op *4(*4(arg0)-12)) >=u arg3 ; 97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 __ZNSs7replaceEmmRKSsmm	97c15350	a	arg4 >u *4(*4(arg3)-12)	97c1531c:arg4 >u *4(*4(arg3)-12)
 __ZNSs7reserveEm	97c14644	a	arg1 >u 0x3ffffffc	97c14628:arg1 >u 0x3ffffffc
 __ZNSsC4EPKcRKSaIcE	97c139a0	a	arg1 == 0	97c13970:arg1 == 0
@@ -414,8 +414,8 @@ __ZNSsaSEPKc	97c13ce4	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13cd0:ret(sub_97c1e08
 __ZNSsaSEPKc	97c13d6c	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13d50:(*4(arg0) op arg1) <u ret(sub_97c1e080)
 __ZNSsaSEPKc	97c13d74	a	(*4(arg0) op arg1) != 0	97c13d6c:(*4(arg0) op arg1) != 0
 __ZSt13__destroy_auxIPSsEvT_S1_12__false_type	97c17254	a	arg0 == arg1	97c1721c:arg0 == arg1 ; 97c1724c:(phi2+4) == phi2
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 ___cxa_free_exception	97c19240	a	arg0 >=u ((IMG+267780096)+22096)	97c19220:arg0 >=u ((IMG+267780096)+22096)
 ___cxa_free_exception	97c1924c	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)
 ___cxa_free_exception	97c19260	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)
@@ -442,7 +442,7 @@ _examine_objects	97c1db70	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 9
 _examine_objects	97c1db80	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0
 _examine_objects	97c1db94	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0
 _execute_cfa_program	97c1b19c	d	unk(no pred) != 0	97c1b194:unk(no pred) != 0
-_execute_cfa_program	97c1b1e0	d	straight-line continuation after call to import:_memcpy: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_execute_cfa_program	97c1b1e0	d	straight-line continuation after call to import:_memcpy: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _fde_split	97c1dc30	d	phi3 < 0	97c1dc5c:phi3 < 0
 _fde_split	97c1dc5c	d	phi3 != phi3	97c1dc3c:phi3 != phi3
 _fde_split	97c1dccc	d	*4(phi2) == 0	97c1dca8:*4(phi2) == 0
@@ -461,14 +461,14 @@ _live_image_destructor	97c1d564	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d
 _live_image_destructor	97c1d58c	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d20) != 0
 _mem_FreePool	97b88798	a	*4(arg0+20) != 0	97b88768:*4(arg0+20) != 0 ; 97b88798:*4(phi2) != 0
 _read_encoded_value_with_base_97c1a468	97c1a49c	a	arg0 == 0x50	97c1a474:arg0 == 0x50
-_reget_token__body	97b8acfc	d	straight-line continuation after call to import:_free: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+_reget_token__body	97b8acfc	d	straight-line continuation after call to import:_free: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 _uw_init_context_1	97c1b7e8	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
 _uw_init_context_1	97c1b808	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
 _uw_install_context_1	97c1b870	b	ret(sub_97c23c80) != 0	97c1b854:ret(sub_97c23c80) != 0 ; 97c1b860:*1(((IMG+267780096)+12884)) == 0
 check_exception_spec	97c1990c	d	*4(phi2+64) != 0	97c198e4:*4(phi2+64) != 0
 check_exception_spec	97c19914	b	ret(sub_97c19818) != 0	97c1990c:ret(sub_97c19818) != 0
-generateBuiltInSymbolTable	97ba0b1c	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
-generateBuiltInSymbolTable	97ba0b34	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)	
+generateBuiltInSymbolTable	97ba0b1c	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
+generateBuiltInSymbolTable	97ba0b34	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
 parse_lsda_header	97c19714	a	arg0 == 0	97c196ec:arg0 == 0
 std___Rb_tree_base_iterator___M_decrement	97c310f8	a	*4(*4(*4(arg0)+4)+4) == *4(arg0)	97c310e8:*4(*4(*4(arg0)+4)+4) == *4(arg0)
 std___Rb_tree_base_iterator___M_decrement	97c31148	a	*4(arg0) == *4(*4(*4(arg0)+4)+8)	97c31138:*4(arg0) == *4(*4(*4(arg0)+4)+8) ; 97c31148:*4(phi2) == *4(*4(phi2+4)+8)
@@ -505,7 +505,7 @@ std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	b	(ret(sub_97c1e920
 yy_create_buffer	97bada84	b	ret(sub_97baddd0) == 0	97bada7c:ret(sub_97baddd0) == 0
 yy_delete_buffer	97badb14	a	arg0 == *4(((IMG+268238848)+3404))	97badb00:arg0 == *4(((IMG+268238848)+3404))
 yy_delete_buffer	97badb48	a	arg0 == 0	97badaf0:arg0 == 0
-yy_flush_buffer	97badbf4	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
+yy_flush_buffer	97badbf4	a	arg0 == *4((IMG+268238848)+3216)	97badbb8:arg0 == *4((IMG+268238848)+3216)
 yy_scan_buffer	97badc5c	b	ret(sub_97baddd0) == 0	97badc54:ret(sub_97baddd0) == 0
 yy_switch_to_buffer	97bad99c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268238848)+3788)) != 0	97bad994:*4(((IMG+268238848)+3788)) != 0
 yyerror	97badfd8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0	97badfa8:*4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0

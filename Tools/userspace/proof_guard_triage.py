@@ -185,7 +185,7 @@ def kinds(e):
 def guard_of(fn, pblk, B, taken):
     """render the conditional branch ending pblk that leads to B; returns (text, lhs_kinds, rhs_kinds)"""
     last = fn.blk_end[pblk] - 4; w = fn.W(last); op = w >> 26
-    if op == 19:   # switch
+    if op == 19 and ((w >> 1) & 0x3ff) == 528:   # switch
         # index compare precedes
         blk = pblk; hops = 0
         while hops < 6:
@@ -249,6 +249,10 @@ def triage_block(fn, B):
                 t = decode_branch(w, last)[1]
                 taken = (t == blk)
                 g = guard_of(fn, p, blk, taken)
+                conds.append((p, g)); chain.append('%x:%s' % (p, g[0]))
+                if len(conds) >= 4: frontier = []
+            elif op == 19 and ((w >> 1) & 0x3ff) == 16 and not (w & 1) and not (((w >> 21) & 31) & 20 == 20):
+                g = guard_of(fn, p, blk, False)      # conditional return (beqlr/bnelr...): B is the not-returning fallthrough
                 conds.append((p, g)); chain.append('%x:%s' % (p, g[0]))
                 if len(conds) >= 4: frontier = []
             elif op == 19 and ((w >> 1) & 0x3ff) == 528 and not (w & 1):
@@ -345,7 +349,7 @@ def main():
                 if cs:
                     base = cs[0].replace('import:', '')
                     if base.lstrip('_') in [n.lstrip('_') for n in NORET]: c, t = 'c', 'continuation after call to %s, which does not return' % cs[0]
-                    else: c, t = ('b' if any(k in cs[0].lower() for k in ('error', 'unwind', 'alloc', 'throw', 'abort', 'assert')) else 'd'), 'straight-line continuation after call to %s: reached only if that callee returns normally (trial never returned; callee fault/throw/exit?)' % cs[0]
+                    else: c, t = ('b' if any(k in cs[0].lower() for k in ('error', 'unwind', 'alloc', 'throw', 'abort', 'assert')) else 'd'), 'straight-line continuation after call to %s: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)' % cs[0]
                 else: c, t = 'd', 'reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)'
             rows.append((name, b, c, t, ch))
     with open(a.out, 'w') as o:
