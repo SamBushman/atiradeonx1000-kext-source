@@ -996,7 +996,7 @@ static void guard_install(int img) {
 static struct { int fn; unsigned n, val; int tix; outst_t outs[4]; int nouts; } *stubfn_sch; static int stubfn_ns; static unsigned *stubfn_cnt;
 static void stubfn_set(void *sch, int ns, unsigned *cnt) { stubfn_sch = sch; stubfn_ns = ns; stubfn_cnt = cnt; }
 unsigned stubfn_c(unsigned idx, unsigned *regs) { unsigned c = ++stubfn_cnt[idx], last = 0; int any = 0; for (int q = 0; q < stubfn_ns; q++) if ((unsigned)stubfn_sch[q].fn == idx) { last = stubfn_sch[q].val; any = 1; if (stubfn_sch[q].n == c || stubfn_sch[q].n == 0) { apply_outs(stubfn_sch[q].outs, stubfn_sch[q].nouts, regs); return stubfn_sch[q].tix ? gb_build(&gtypes[stubfn_sch[q].tix - 1], 0) : stubfn_sch[q].val; } } return any ? last : 0; }
-unsigned pk_tab[1 + 2 * 32]; void *pk_fn;   /* FNFUZZ_STACKPOKE table {count, (off, byte)...} and the function the thunk jumps to */
+unsigned pk_tab[1 + 2 * 256]; void *pk_fn;   /* FNFUZZ_STACKPOKE table {count, (off, byte)...} and the function the thunk jumps to */
 __asm__(".text\n\t.globl _poke_thunk\n_poke_thunk:\n\tlis r12,ha16(_pk_tab)\n\tla r12,lo16(_pk_tab)(r12)\n\tlwz r11,0(r12)\n\tmtctr r11\n\taddi r12,r12,4\n1:\n\tlwz r11,0(r12)\n\tlbz r0,7(r12)\n\tadd r11,r11,r1\n\tstb r0,0(r11)\n\taddi r12,r12,8\n\tbdnz 1b\n\tlis r12,ha16(_pk_fn)\n\tlwz r12,lo16(_pk_fn)(r12)\n\tmtctr r12\n\tbctr\n");
 extern char poke_thunk[]; static void *poke_thunk_addr(void) { return (void *)poke_thunk; }
 __asm__(".text\n\t.globl _stubfn_asm\n_stubfn_asm:\n\tmflr r0\n\tstw r0,8(r1)\n\tstwu r1,-96(r1)\n\tstw r3,32(r1)\n\tstw r4,36(r1)\n\tstw r5,40(r1)\n\tstw r6,44(r1)\n\tstw r7,48(r1)\n\tstw r8,52(r1)\n\tstw r9,56(r1)\n\tstw r10,60(r1)\n\tmr r3,r12\n\taddi r4,r1,32\n\tbl _stubfn_c\n\taddi r1,r1,96\n\tlwz r0,8(r1)\n\tmtlr r0\n\tblr\n");
@@ -1113,8 +1113,8 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     /* FNFUZZ_STACKPOKE=+0xOFF:HH[,..] (fork G, Dec 18): bytes in the CALLER's frame at entry-SP + OFF (OFF >= 24: the linkage words 0..23 are the back chain / LR save and are refused); applied right before the call, after the fill, in both images, every fill/trial.
        The call goes through poke_thunk (asm, uses only r0/r11/r12/ctr, no frame): it stores the bytes relative to r1 AFTER the compiler's argument setup (stack words and FP-conversion temporaries of the harness would clobber an earlier poke), then tail-jumps to the function, so the SP it pokes is exactly the entry SP. */
     { static int spk_done; if (!spk_done) { spk_done = 1; const char *spk = getenv("FNFUZZ_STACKPOKE");
-        if (spk) { char buf[512]; snprintf(buf, sizeof buf, "%s", spk); unsigned n = 0;
-          for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) { unsigned off = 0, hh = 0; if (sscanf(t, "+%i:%x", (int *)&off, &hh) != 2 || off < 24 || off > 0x400 || n >= 32) { fprintf(stderr, "FNFUZZ_STACKPOKE: bad item %s (offset must be positive, >= +24 and <= +0x400, at most 32 bytes)\n", t); _exit(2); }
+        if (spk) { static char buf[16384]; if (spk[0] == '@') { FILE *pf = fopen(spk + 1, "r"); if (!pf) { fprintf(stderr, "FNFUZZ_STACKPOKE: cannot open %s\n", spk + 1); _exit(2); } size_t pn = fread(buf, 1, sizeof buf - 1, pf); buf[pn] = 0; fclose(pf); for (char *c = buf; *c; c++) if (*c == '\n' || *c == '\r' || *c == ' ' || *c == '\t') *c = ','; } else snprintf(buf, sizeof buf, "%s", spk); unsigned n = 0;
+          for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) { unsigned off = 0, hh = 0; if (sscanf(t, "+%i:%x", (int *)&off, &hh) != 2 || off < 24 || off > 0x400 || n >= 256) { fprintf(stderr, "FNFUZZ_STACKPOKE: bad item %s (offset must be positive, >= +24 and <= +0x400, at most 256 bytes)\n", t); _exit(2); }
             pk_tab[1 + 2 * n] = off; pk_tab[2 + 2 * n] = hh & 0xff; n++; }
           pk_tab[0] = n; } }
       if (pk_tab[0]) { pk_fn = fn; fn = (void *)poke_thunk_addr(); } }
