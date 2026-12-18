@@ -1938,10 +1938,10 @@ else:
     COMPILE_CMD = 'gcc $CF $XF -c $f -o obj/${f%.c}.o'
 kind = '-dynamiclib' if m.filetype == 6 else '-bundle'
 ln = ['#!/bin/sh', '# build.sh - compile + link on the Tiger G5 (gcc 4.0.1). Usage: sh build.sh [OUT_NAME]',
-      'set -e', 'cd "$(dirname "$0")"', 'OUT=${1:-linked.out}', 'CFLAGS="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL%s%s"' % (os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else '', ' -finstrument-functions' if os.environ.get('COVERAGE') else ''),
+      'set -e', 'cd "$(dirname "$0")"', 'OUT=${1:-linked.out}', 'CFLAGS="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL -fno-delete-null-pointer-checks%s%s"' % (os.environ.get('LINK_OPT', cfg.get('link_opt', '-O0')), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else '', ' -finstrument-functions' if os.environ.get('COVERAGE') else ''),
       'rm -rf obj; mkdir obj',
       # LINK_OPT_ALT_FILES (space-separated part basenames) are compiled with LINK_OPT_ALT instead of LINK_OPT (issue #212: the shader-compiler parts are faster at -Os, the draw/state parts at -O2)
-      'ALTFILES=" %s "; CFLAGS_ALT="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL%s"' % (os.environ.get('LINK_OPT_ALT_FILES', ''), os.environ.get('LINK_OPT_ALT', '-Os -mtune=970'), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else ''),
+      'ALTFILES=" %s "; CFLAGS_ALT="-arch ppc %s -w %s -fno-common -force_cpusubtype_ALL -fno-delete-null-pointer-checks%s"' % (os.environ.get('LINK_OPT_ALT_FILES', ''), os.environ.get('LINK_OPT_ALT', '-Os -mtune=970'), os.environ.get('LINK_PIC', '-fPIC'), ' -fexceptions' if EH_FROM_STOCK else ''),
       '# BUILD_JOBS=N (default 1 = the old sequential loop) compiles N parts at a time (groups of N, `wait` after each group): the parts are independent, the objects are identical',
       'J=${BUILD_JOBS:-1}; n=0',
       'for f in part_*.c x_*part_*.c; do [ -f $f ] || continue; XF=; grep -qw vec16 $f && XF=-maltivec; CF="$CFLAGS"; case "$ALTFILES" in *" ${f%.c} "*) CF="$CFLAGS_ALT";; esac; ( ' + COMPILE_CMD + ' || echo "COMPILE FAIL $f" ) & n=$((n+1)); if [ $n -ge $J ]; then wait; n=0; fi; done; wait',
