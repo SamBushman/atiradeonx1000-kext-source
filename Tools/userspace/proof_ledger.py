@@ -139,6 +139,12 @@ def main():
     if os.path.exists(_cp): CHG.update(x.strip() for x in open(_cp) if x.strip())
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
+    MISPAIR = {}
+    _mp = os.path.join(PI, 'pairing_mispairs.tsv')
+    if os.path.exists(_mp):
+        for _l in open(_mp):
+            _q = _l.rstrip('\n').split('\t')
+            if len(_q) >= 3 and not _q[0].startswith('#'): MISPAIR[(_q[0], _q[1])] = _q[2]
 
     # ---- extent gate (Dec 16 audit): every master row must have an entry in extent_all.tsv (written by proof_extent.py --all-out over EVERY code section); there is no fallback to the ledger size
     EXTALL = {}
@@ -244,6 +250,8 @@ def main():
                 f = fn.get((corpus, nm))
                 if f is None:
                     continue
+                if (corpus, nm) in MISPAIR:
+                    f['notes'].append('run %s: head pairing found WRONG (pairing_mispairs.tsv: %s); run evidence not credited' % (run_id, MISPAIR[(corpus, nm)])); continue
                 if on_head.startswith('provisional'):
                     f['notes'].append('run %s: %s - not credited until the rerun' % (run_id, on_head))
                     continue
@@ -533,6 +541,13 @@ def main():
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
+    _ga = _gb = 0
+    _hp = os.path.join(PI, 'head_pairing.tsv')
+    if os.path.exists(_hp):
+        _gs = {_q[1] for _q in (_l.rstrip('\n').split('\t') for _l in open(_hp)) if len(_q) >= 5 and _q[0] == 'GLDriver' and 'gld59 pair_check tier A-MATCH' in _q[4]}
+        _gbs = {_q[1] for _q in (_l.rstrip('\n').split('\t') for _l in open(_hp)) if len(_q) >= 5 and _q[0] == 'GLDriver' and 'gld59 pair_check tier B-STRUCT' in _q[4]}
+        _ga = sum(1 for f in fn.values() if f['corpus'] == 'GLDriver' and f['name'] in _gs and f['state'] in CLOSED); _gb = sum(1 for f in fn.values() if f['corpus'] == 'GLDriver' and f['name'] in _gbs and f['state'] in CLOSED)
+    L.append('**GLDriver rows closed through anonymous head pairings (gld59): %d A-MATCH + %d B-STRUCT; pairing basis = structure + behavioural differential (equal results over 100 trials, informative rotated control, full stock-block coverage); a later mispair demotes the row (pairing_mispairs.tsv).**\n' % (_ga, _gb))
     _nh = sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))
     L.append('**Two numbers until the GLEngine rerun on head 11fe9981 is ingested: %d closed (any image identity); %d closed with evidence on the current head** (%d GLEngine rows are proved on the old head ea5fcb98 only, stream-identical on 11fe9981, rerun pending).\n' % (closed, closed - _nh, _nh))
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
