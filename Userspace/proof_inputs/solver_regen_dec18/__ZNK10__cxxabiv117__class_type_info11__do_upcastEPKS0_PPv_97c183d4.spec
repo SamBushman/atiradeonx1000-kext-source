@@ -10,4 +10,4 @@ func __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv
   arg 3 pick 0x0
   arg 4 pick 0x0
   arg 5 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x1c=84 -0x1b=84 -0x1a=84 -0x19=84 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the solver listed stack bytes it read, but the path replays and hits in the emulator under stack fills 00/5a/a5/ff with no unwritten-stack read: the bytes do not matter on this path
