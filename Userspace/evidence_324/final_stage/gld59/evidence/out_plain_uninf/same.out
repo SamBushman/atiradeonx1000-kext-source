@@ -1,0 +1,23 @@
+UNINF LoopHeader__verify                       e86f0 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopFooter__ctor_eadd0                   eadd0 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopFooter__clone                        eae20 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopFooter__ctor_eae98                   eae98 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopHeader__ctor_eaee8                   eaee8 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopHeader__clone                        eaf6c (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopHeader__ctor_eafe4                   eafe4 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopRegister__ctor_125fe8                125fe8 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopRegister__ctor_126034                126034 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedOutputSet__ctor_126080        126080 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedConstSet__ctor_1264c4         1264c4 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedConstSet__ctor_126538         126538 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedInputSet__ctor_1265ac         1265ac (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedInputSet__ctor_126620         126620 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopIndexedSet__ctor_126de4              126de4 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LandingPad__resume_127fd8                127fd8 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopInfo__convertToHardwareLoop          12b6a8 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopHeader__dtor                         1cdfb4 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopHeader__deleting_dtor                1cdfd8 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopFooter__dtor                         1ce040 (pnnn->i) every one of 100 trials ended in a signal in both images
+UNINF LoopFooter__deleting_dtor                1ce064 (pnnn->i) every one of 100 trials ended in a signal in both images
+fnfuzz: 50 functions, 5000 trials (each: stock twice + rebuilt); 0 differ, 21 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
