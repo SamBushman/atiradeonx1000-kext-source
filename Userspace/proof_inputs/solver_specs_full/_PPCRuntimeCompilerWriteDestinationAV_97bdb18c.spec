@@ -1,4 +1,5 @@
 # _PPCRuntimeCompilerWriteDestinationAV block 97bdb18c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 func _PPCRuntimeCompilerWriteDestinationAV
-  arg 0 pick 0x3ffff8d6
-  arg 1 pick 0x8080080
+  arg 0 pick 0x3ffff81a
+  arg 1 pick 0x8000210
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x50=80 -0x4f=80 -0x4e=00 -0x4d=00 -0x4c=88 -0x4b=88 -0x4a=88 -0x49=88 -0x48=88 -0x47=88 -0x46=88 -0x45=88 -0x44=88 -0x43=88 -0x42=88 -0x41=88 -0x40=01 -0x3f=00 -0x3e=88 -0x3d=00 -0x3c=88 -0x3b=88 -0x3a=88 -0x39=88 -0x38=88 -0x37=88 -0x36=88 -0x35=88 -0x34=88 -0x33=88 -0x32=88 -0x31=88 -0x30=88 -0x2f=88 -0x2e=88 -0x2d=88 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

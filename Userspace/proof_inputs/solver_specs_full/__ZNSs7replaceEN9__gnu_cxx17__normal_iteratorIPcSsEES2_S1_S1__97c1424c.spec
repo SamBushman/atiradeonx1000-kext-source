@@ -8,3 +8,4 @@ func __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_
   arg 2 pick 0xc7779dfd
   arg 3 pick 0x627f4730
   arg 4 pick 0xe97f4730
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x30=89 -0x2f=35 -0x2e=39 -0x2d=00 -0x2c=00 -0x2b=00 -0x2a=00 -0x29=00 -0x28=00 -0x27=00 -0x26=00 -0x25=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

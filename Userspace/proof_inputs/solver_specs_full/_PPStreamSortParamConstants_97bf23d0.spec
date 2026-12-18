@@ -9,3 +9,4 @@ type SR__PPStreamSortParamConstants_97bf23d0_N2 0x40
 func _PPStreamSortParamConstants
   arg 0 ptr SR__PPStreamSortParamConstants_97bf23d0_N1
 # CALLRET at 0x97bf237c returns 0x6b8def2c (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x97b82c3c _PPStreamChunkListGetMaxIndex returns 0x6b8def2c: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

@@ -7,3 +7,4 @@ func ParseSymbol__SetParseTreeType
   arg 0 ptr SR_ParseSymbol__SetParseTreeType_97bba898_N0
   arg 1 ptr SR_ParseSymbol__SetParseTreeType_97bba898_N1
 # CALLRET at 0x97bba884 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x0: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

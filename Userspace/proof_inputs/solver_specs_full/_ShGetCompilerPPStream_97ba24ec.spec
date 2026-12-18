@@ -7,3 +7,4 @@ type SR__ShGetCompilerPPStream_97ba24ec_N1 0x40
 func _ShGetCompilerPPStream
   arg 0 ptr SR__ShGetCompilerPPStream_97ba24ec_N1
 # CALLRET at 0x97ba24d0 returns 0x400019aa (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x400019aa: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

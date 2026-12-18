@@ -11,3 +11,4 @@ type SR_TSymbolTableLevel__dump_97ba2b5c_N3 0x40
   set 0x14 0xbfbfbfbf
 func TSymbolTableLevel__dump
   arg 0 ptr SR_TSymbolTableLevel__dump_97ba2b5c_N2
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x20=bf -0x1f=bf -0x1e=bf -0x1d=bf - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

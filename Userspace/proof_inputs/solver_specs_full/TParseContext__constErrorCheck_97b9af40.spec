@@ -3,3 +3,4 @@ type SR_TParseContext__constErrorCheck_97b9af40_N0 0x40
 func TParseContext__constErrorCheck
   arg 1 ptr SR_TParseContext__constErrorCheck_97b9af40_N0
 # CALLRET at 0x97b9aef8 returns 0x2 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x2: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

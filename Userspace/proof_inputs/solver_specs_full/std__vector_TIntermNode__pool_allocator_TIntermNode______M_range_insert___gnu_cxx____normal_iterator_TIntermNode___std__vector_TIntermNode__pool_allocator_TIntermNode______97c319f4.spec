@@ -7,3 +7,4 @@ func std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___g
   arg 0 ptr SR_std__vector_TIntermNode__pool_allocator__97c319f4_N0
   arg 2 pick 0x3e6b672
   arg 3 pick 0x85e4b300
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x3c=92 -0x3b=92 -0x3a=92 -0x39=92 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

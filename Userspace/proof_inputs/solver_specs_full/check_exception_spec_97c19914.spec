@@ -3,4 +3,7 @@ type SR_check_exception_spec_97c19914_N0 0x40
   set 0xc 0x1010101
 func check_exception_spec
   arg 0 ptr SR_check_exception_spec_97c19914_N0
-# CALLRET at 0x97c19908 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x20=01 -0x1f=01 -0x1e=01 -0x1d=01 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# CALLRET at 0x97c19908 returns 0x0,0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x97c19818 __Z16get_adjusted_ptrPKSt9type_infoS1_PPv returns 0x0: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec
+# INTERNAL-CALLEE 0x97c19818 __Z16get_adjusted_ptrPKSt9type_infoS1_PPv returns 0x1: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

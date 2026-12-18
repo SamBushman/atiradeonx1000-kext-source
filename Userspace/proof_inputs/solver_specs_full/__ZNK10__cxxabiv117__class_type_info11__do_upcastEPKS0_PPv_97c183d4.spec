@@ -7,3 +7,4 @@ type SR___ZNK10__cxxabiv117__class_type_info11___97c183d4_N1 0x40
 func __ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv
   arg 0 ptr SR___ZNK10__cxxabiv117__class_type_info11___97c183d4_N1
   arg 2 ptr SR___ZNK10__cxxabiv117__class_type_info11___97c183d4_N0
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x1c=82 -0x1b=82 -0x1a=82 -0x19=82 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

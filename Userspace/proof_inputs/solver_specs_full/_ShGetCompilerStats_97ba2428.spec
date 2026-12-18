@@ -4,3 +4,4 @@ type SR__ShGetCompilerStats_97ba2428_N0 0x40
 func _ShGetCompilerStats
   arg 0 ptr SR__ShGetCompilerStats_97ba2428_N0
 # CALLRET at 0x97ba241c returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x1: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

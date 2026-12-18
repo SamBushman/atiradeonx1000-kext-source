@@ -3,3 +3,5 @@ func _CPPerror
 gset SRD_a7b7c0a4 0x4000b014
 # CALLRET at 0x97b873e4 returns 0x10b (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b87448 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x10b: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec
+# INTERNAL-CALLEE 0x0 indirect returns 0x0: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

@@ -4,3 +4,4 @@ type SR_TIntermediate__postProcess_97b90404_N0 0x40
 func TIntermediate__postProcess
   arg 1 ptr SR_TIntermediate__postProcess_97b90404_N0
 # CALLRET at 0x97b903f8 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x1: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

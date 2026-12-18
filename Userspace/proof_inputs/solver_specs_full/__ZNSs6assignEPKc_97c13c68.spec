@@ -5,3 +5,4 @@ func __ZNSs6assignEPKc
   arg 0 ptr SR___ZNSs6assignEPKc_97c13c68_N0
   arg 1 pick 0x40414408
 # CALLRET at 0x97c13bc8 returns 0x1ff943f (stubbed in the stock replay; the real callee decides in the differential)
+# FNFUZZ_FAULT=strlen:1:0x1ff943f   (import callees: force these returns in an interposed (imp) run)

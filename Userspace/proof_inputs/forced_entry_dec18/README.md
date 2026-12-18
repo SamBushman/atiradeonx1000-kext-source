@@ -1,3 +1,6 @@
 # Forced-entry cases for the real G5 run (fork F, Dec 18) - queue FIRST
 8 blocks the solver could not reach by their guards (switch-table blind spot is fixed for the others). `forced_entry.py` built a state that satisfies as many guards as possible (violated count in the last column of forced_g5_cmds.tsv) and ran it SIMULATED (unicorn) on stock and head: LogicOp x3 and WritePrologNO x3 SAME after the comparator fixes (arity from the ledger, void rows not compared on r3, head's `_<addr>` callee suffix), LogicOp_97bd7410 and yylex x2 INCONCLUSIVE (unicorn exception / instruction budget). The real fnfuzz stock-vs-head run decides all 8.
 Command lines: forced_g5_cmds.tsv (`solver_run.sh ROW TYPE SPEC DATA TRIALS`); copy *.spec/*.data to ~/rung3/fnf_F/d_solver/specs/. Caveat: specs with `# UNALIGNED-BASE` approximate the model (aligned node).
+
+## Update (full pass after the switch-table fix)
+`forced_results_all.tsv`: 20 blocks still NO-PATH/UNSAT after switch-table support + the first 8: SAME 11, DIFF-HEAD-INDIRECT 3 (addAssign setLine x2, parseConstTree: stock calls the callee directly, the head calls through a pointer loaded from model memory - structural, the real run decides), INCONCLUSIVE 3 (yylex: unicorn cannot lex without a real input buffer; 20M instructions then an unmapped read), NOT-RUN 3 (makeAggregate: time budget). Simulated differential only.

@@ -9,3 +9,4 @@ func TFunction__dump
   arg 0 ptr SR_TFunction__dump_97ba2aec_N1
 gset SRD_a7b7ba80 0x4000e00c
 # CALLRET at 0x97ba2ac8 returns 0x40002622 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x40002622: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

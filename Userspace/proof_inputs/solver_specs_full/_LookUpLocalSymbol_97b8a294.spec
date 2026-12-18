@@ -6,3 +6,4 @@ func _LookUpLocalSymbol
 gset SRD_a7b7c0ac 0x4000b004
 # CALLRET at 0x97b8a258 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b8a284 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# FNFUZZ_FAULT=GetReversedAtom:1:0x0,GetReversedAtom:2:0x1   (import callees: force these returns in an interposed (imp) run)

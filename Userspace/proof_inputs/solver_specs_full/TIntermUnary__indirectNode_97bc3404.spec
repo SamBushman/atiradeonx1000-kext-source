@@ -11,3 +11,5 @@ func TIntermUnary__indirectNode
   arg 1 ptr SR_TIntermUnary__indirectNode_97bc3404_N3
 # CALLRET at 0x97bc33dc returns 0x44008880 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97bc33f8 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x44008880: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec
+# INTERNAL-CALLEE 0x0 indirect returns 0x1: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

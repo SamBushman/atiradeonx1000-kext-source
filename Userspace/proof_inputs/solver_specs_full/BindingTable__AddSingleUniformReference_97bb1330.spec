@@ -4,4 +4,5 @@ func BindingTable__AddSingleUniformReference
   arg 0 ptr SR_BindingTable__AddSingleUniformReference_97bb1330_N0
   arg 1 ptr SR_BindingTable__AddSingleUniformReference_97bb1330_N0
   arg 2 pick 0x1
-# CALLRET at 0x97bb131c returns 0x8b5d (stubbed in the stock replay; the real callee decides in the differential)
+# CALLRET at 0x97bb131c returns 0x8b5e (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x97bb0488 __ZNK7Binding13GetOpenGLTypeEv returns 0x8b5e: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec
