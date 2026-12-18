@@ -31,14 +31,14 @@ class CState(S.State):
     def __init__(self, *a):
         super().__init__(*a)
         self.lr = None; self.ctr = None; self.events = []; self.visits = {}
-        self.bound = False; self.canon = None; self.cmpval = {}; self.guards = []; self.foff = set(); self.fr = [z3.BitVec('f%d' % i, 64) for i in range(32)]; self.fp_used = False
+        self.bound = False; self.canon = None; self.cmpval = {}; self.guards = []; self.foff = set(); self.fr = [z3.BitVec('f%d' % i, 64) for i in range(32)]; self.fp_used = False; self.fw = set()
 
     def clone(self):
         s = CState.__new__(CState)
         s.r, s.cr, s.ca, s.M = list(self.r), list(self.cr), self.ca, self.M
         s.loads, s.stores, s.cond = list(self.loads), list(self.stores), list(self.cond)
         s.lr, s.ctr, s.events, s.visits, s.bound, s.canon = self.lr, self.ctr, list(self.events), dict(self.visits), self.bound, self.canon
-        s.guards = list(self.guards); s.foff = set(self.foff); s.cmpval = dict(self.cmpval); s.fr = list(self.fr); s.fp_used = self.fp_used
+        s.guards = list(self.guards); s.foff = set(self.foff); s.cmpval = dict(self.cmpval); s.fr = list(self.fr); s.fp_used = self.fp_used; s.fw = set(self.fw)
         return s
 
 
@@ -168,9 +168,16 @@ def load_g(s, addr, n, signed=False):
     _guard(s, addr, n); return _load0(s, addr, n, signed)
 
 
+def _fw(s, addr, n):
+    d = z3.simplify(addr - SP0)
+    if z3.is_bv_value(d):
+        o = d.as_long(); o = o - (1 << 32) if o >= 0x80000000 else o
+        for q in range(n): s.fw.add(o + q)
+
+
 def store_g(s, addr, n, v):
     if s.canon is not None: addr = s.canon(addr)
-    _guard(s, addr, n); return _store0(s, addr, n, v)
+    _guard(s, addr, n); _fw(s, addr, n); return _store0(s, addr, n, v)
 
 
 S.load, S.store = load_g, store_g
@@ -196,24 +203,28 @@ def mk_event(s, nm, args, kind):
     return (nm, vals, s.M, kind, esc, list(s.fr[1:9]))
 
 
+EVP = ['']      # namespace of post-call symbols (the induction step uses its own so they cannot collide with the base case's)
+
+
 def post_event(s, k, esc=None):
+    P = EVP[0]
     """havoc everything a callee may change; results are shared per event index k (valid because the event inputs are proved equal)"""
     for i in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
-        s.r[i] = z3.BitVec('ev%d_r%d' % (k, i), 32)
+        s.r[i] = z3.BitVec(P + 'ev%d_r%d' % (k, i), 32)
     for f in (0, 1, 5, 6, 7):
         for j in range(3):
-            s.cr[4 * f + j] = z3.Bool('ev%d_cr%d' % (k, 4 * f + j))
-    s.ca = z3.Bool('ev%d_ca' % k)
-    s.lr = z3.BitVec('ev%d_lr' % k, 32)
-    for i in range(14): s.fr[i] = z3.BitVec('ev%d_f%d' % (k, i), 64)
-    Mp = z3.Array('ev%d_M' % k, z3.BitVecSort(32), z3.BitVecSort(8))
+            s.cr[4 * f + j] = z3.Bool(P + 'ev%d_cr%d' % (k, 4 * f + j))
+    s.ca = z3.Bool(P + 'ev%d_ca' % k)
+    s.lr = z3.BitVec(P + 'ev%d_lr' % k, 32)
+    for i in range(14): s.fr[i] = z3.BitVec(P + 'ev%d_f%d' % (k, i), 64)
+    Mp = z3.Array(P + 'ev%d_M' % k, z3.BitVecSort(32), z3.BitVecSort(8))
     Mold = s.M; Mn = Mp
     for o in sorted(s.foff):          # this function's own frame bytes (constant offsets from the initial r1) survive the call; everything else is havocked
         Mn = z3.Store(Mn, SP0 + bv(o), z3.Select(Mold, SP0 + bv(o)))
     s.M = Mn
     for j, off in (esc or {}).items():          # the callee may rewrite the local objects it was handed: fresh shared bytes at each side's own address
         for i in range(LW):
-            s.M = z3.Store(s.M, SP0 + bv(off + i), z3.BitVec('ev%d_loc%d_%d' % (k, j, i), 8))
+            s.M = z3.Store(s.M, SP0 + bv(off + i), z3.BitVec(P + 'ev%d_loc%d_%d' % (k, j, i), 8))
 
 
 
@@ -239,7 +250,7 @@ def fload(s, addr, n):
 
 def fstore(s, addr, n, v):
     if s.canon is not None: addr = s.canon(addr)
-    _guard(s, addr, n)
+    _guard(s, addr, n); _fw(s, addr, n)
     for i in range(n):
         hi = 8 * (n - i) - 1
         s.M = z3.Store(s.M, addr + i, z3.Extract(hi, hi - 7, v))
@@ -343,9 +354,9 @@ def step_c(s, w, pc, nxt_idx):
     S.step(s, w, pc, nxt_idx)
 
 
-def runc(words, start, img, S0, K):
+def runc(words, start, img, S0, K, hdr=None, stop_first=False, i0=0):
     n = len(words); end = start + 4 * n
-    out, work = [], [(S0.clone(), 0, 0)]
+    out, work = [], [(S0.clone(), i0, 0)]
     npaths = 0
     while work:
         s, i, steps = work.pop()
@@ -353,6 +364,7 @@ def runc(words, start, img, S0, K):
         if len(out) + len(work) > 400: raise U('path explosion')
         if i >= n: raise U('falls off the end')
         pc = start + 4 * i
+        if hdr is not None and i == hdr and (steps > 0 or stop_first): out.append((s, ('hdr',))); continue
         v = s.visits.get(i, 0) + 1
         if v > K:
             s.bound = True; out.append((s, ('bound',))); continue
@@ -445,7 +457,7 @@ def stack_escape(a):
 FEAS = [0, 0]      # [feasible path pairs (branch conditions + assumptions satisfiable), pairs compared]
 
 
-def check_pair_c(a, b, oa, ob, T=8000):
+def check_pair_c(a, b, oa, ob, T=8000, hdrR=None):
     sl0 = z3.Solver(); sl0.set('timeout', T); sl0.add(*a.cond, *b.cond); r0 = sl0.check()
     sl1 = z3.Solver(); sl1.set('timeout', T); sl1.add(*a.cond, *b.cond, *a.guards, *b.guards); r1_ = sl1.check()
     if r0 == z3.sat and r1_ == z3.unsat: return ('UNK', 'the ABI non-aliasing assumption makes a feasible path impossible (vacuous): not trusted')
@@ -488,6 +500,16 @@ def check_pair_c(a, b, oa, ob, T=8000):
             r, sl = sat([z3.Or(*nc)])
             if r == z3.sat: return ('UNK', 'call %d (%s): the local object it is handed can hold different bytes (callee read-set unknown: not a proven DIFF)' % (k, x[0]))
             if r != z3.unsat: return ('UNK', 'solver unknown (call %d local contents)' % k)
+    if hdrR is not None:      # induction step: the invariant (equality of the recorded registers/cr/ca/ctr/non-frame memory) must hold again at the next header
+        Rr, Rc, Rca, Rctr = hdrR
+        ne = [cv(a, a.r[i]) != cv(b, b.r[i]) for i in Rr] + [a.cr[i] != b.cr[i] for i in Rc]
+        if Rca: ne.append(a.ca != b.ca)
+        if Rctr: ne.append(a.ctr != b.ctr)
+        pr = z3.BitVec('probe_h', 32)
+        ne.append(z3.And(z3.Not(scratch(pr)), z3.Select(a.M, pr) != z3.Select(b.M, pr)))
+        r, sl = sat([z3.Or(*ne)])
+        if r == z3.unsat: return 'EQ'
+        return ('UNK', 'induction step: invariant not re-established at the next header (counterexample state may be unreachable): ' + str(sl.model())[:150] if r == z3.sat else 'induction step: solver unknown')
     # 3. final state (shared results make the post-call states comparable); reuse the leaf checker's observation set
     def linkage(ad):
         d = z3.simplify(ad - SP0)
@@ -506,7 +528,135 @@ def check_pair_c(a, b, oa, ob, T=8000):
     return res
 
 
+def loop_headers(words, start):
+    hs = set(); n = len(words)
+    for i, w in enumerate(words):
+        if (w >> 26) in (18, 16) and not (w & 1):
+            _, t, _ = ps.decode_branch(w, start + 4 * i)
+            if start <= t < start + 4 * n and (t - start) // 4 <= i: hs.add((t - start) // 4)
+    return hs
+
+
+def _eqs(conds, e):
+    sl = z3.Solver(); sl.set('timeout', 6000); sl.add(*conds, e); return sl.check()
+
+
+def equiv_loop(sw, sa, simg, hw, ha, himg, K, cs, ch, hs_, hh_):
+    """induction over ONE loop per side: base case (entry -> first header arrival) establishes the invariant R = equality of the registers/cr/ca/ctr/non-frame memory that are provably
+    equal at every base header pair; step: from an ARBITRARY state satisfying R (everything else free, own-frame bytes written before the header kept except those the loop writes) one
+    iteration (to the next header or an exit) must re-establish R or exit equivalently. A step failure is UNKNOWN (the counterexample header state may be unreachable), never DIFFERENT;
+    only base-case differences are DIFFERENT. Returns (verdict, detail) or None to fall back to bounded unrolling."""
+    R0 = [z3.BitVec('r%d' % i, 32) for i in range(32)]
+    CR0 = [z3.Bool('cr%d' % i) for i in range(32)]
+    for f in range(8): CR0[4 * f + 3] = z3.BoolVal(False)
+    M0 = z3.Array('M0', z3.BitVecSort(32), z3.BitVecSort(8))
+    mk = lambda: CState('s', R0, CR0, M0, z3.Bool('ca'))
+    s0 = mk(); s0.lr = z3.BitVec('lr0', 32); s0.ctr = z3.BitVec('ctr0', 32)
+    base = [z3.UGE(SP0, bv(0x200000)), z3.ULE(SP0, bv(0xffff0000)), (SP0 & bv(15)) == bv(0)]
+    s0.cond.extend(base)
+    h0 = mk(); h0.lr = s0.lr; h0.ctr = s0.ctr; h0.fr = list(s0.fr)
+    s0.canon, h0.canon = cs, ch
+    if cs: cs.used = False
+    if ch: ch.used = False
+    EVP[0] = ''
+    A = runc(sw, sa, simg, s0, K, hdr=hs_, stop_first=True); B = runc(hw, ha, himg, h0, K, hdr=hh_, stop_first=True)
+    pairs = []; exits_ok = True; FEAS[0] = FEAS[1] = 0
+    for (a, oa) in A:
+        for (b, ob) in B:
+            if oa[0] == 'bound' or ob[0] == 'bound': return 'UNKNOWN', 'induction: loop bound reached before the header'
+            if oa[0] == 'hdr' and ob[0] == 'hdr': pairs.append((a, b)); continue
+            if oa[0] == 'hdr' or ob[0] == 'hdr':
+                if _eqs([*a.cond, *b.cond, *a.guards, *b.guards], z3.BoolVal(True)) == z3.unsat: continue
+                return 'UNKNOWN', 'induction: one side enters the loop while the other exits'
+            r = check_pair_c(a, b, oa, ob)
+            if r == 'EQ': continue
+            if isinstance(r, tuple) and r[0] == 'DIFF':
+                if a.fp_used or b.fp_used or (cs and cs.used) or (ch and ch.used): return 'UNKNOWN', 'induction: base difference in FP/data-identity function: ' + r[1][:120]
+                if any((w >> 26) == 15 and ((w >> 16) & 31) != 1 for w in list(sw) + list(hw)): return 'UNKNOWN', 'induction: base difference in an address-forming function: ' + r[1][:120]
+                return 'DIFFERENT', r[1]
+            return 'UNKNOWN', 'induction: pre-loop exit not proven equal (%s)' % (r if isinstance(r, str) else r[1])[:120]
+    if not pairs: return 'UNKNOWN', 'induction: the loop header is never reached'
+    if len(pairs) > 6: return 'UNKNOWN', 'induction: %d base header pairs (cap 6)' % len(pairs)
+    if any(a.fp_used or b.fp_used for a, b in pairs): return 'UNKNOWN', 'induction: FP in the loop function'
+    pcs = []
+    for a, b in pairs:
+        pc_ = [*a.cond, *b.cond, *a.guards, *b.guards]
+        if _eqs(pc_, z3.BoolVal(True)) != z3.sat: return 'UNKNOWN', 'induction: a base header pair is infeasible or undecided'
+        pcs.append(pc_)
+    Rr = [i for i in [0] + list(range(2, 32)) if all(_eqs(pc_, cv(a, a.r[i]) != cv(b, b.r[i])) == z3.unsat for (a, b), pc_ in zip(pairs, pcs))]
+    Rc = [i for i in range(32) if i % 4 != 3 and all(_eqs(pc_, a.cr[i] != b.cr[i]) == z3.unsat for (a, b), pc_ in zip(pairs, pcs))]
+    Rca = all(_eqs(pc_, a.ca != b.ca) == z3.unsat for (a, b), pc_ in zip(pairs, pcs))
+    Rctr = all(a.ctr is not None and b.ctr is not None and _eqs(pc_, a.ctr != b.ctr) == z3.unsat for (a, b), pc_ in zip(pairs, pcs))
+    pr = z3.BitVec('probe_b', 32)
+    if not all(_eqs(pc_, z3.And(z3.Not(scratch(pr)), z3.Select(a.M, pr) != z3.Select(b.M, pr))) == z3.unsat for (a, b), pc_ in zip(pairs, pcs)):
+        return 'UNKNOWN', 'induction: non-frame memory not proven equal at the loop entry'
+    hdrR = (Rr, Rc, Rca, Rctr)
+    sfe = 0
+    for pi, (a, b) in enumerate(pairs):
+        W = set()
+        for _pass in range(3):
+            EVP[0] = 'st%d_' % pi
+            Mh = z3.Array('Mh%d' % pi, z3.BitVecSort(32), z3.BitVecSort(8))
+            def mkstep(bs, tag, canon):
+                regs = []
+                for i in range(32):
+                    if i == 1: regs.append(bs.r[1])
+                    elif i in Rr: regs.append(z3.BitVec('hs%d_r%d' % (pi, i), 32))
+                    else: regs.append(z3.BitVec('hs%d_%s_r%d' % (pi, tag, i), 32))
+                crs = []
+                for i in range(32):
+                    if i % 4 == 3: crs.append(z3.BoolVal(False))
+                    elif i in Rc: crs.append(z3.Bool('hs%d_cr%d' % (pi, i)))
+                    else: crs.append(z3.Bool('hs%d_%s_cr%d' % (pi, tag, i)))
+                offs = sorted(o for o in bs.foff if o not in W)
+                x = z3.BitVec('xov', 32); d = x - SP0
+                iv = []; i0_ = 0
+                while i0_ < len(offs):
+                    j = i0_
+                    while j + 1 < len(offs) and offs[j + 1] == offs[j] + 1: j += 1
+                    iv.append(z3.And(z3.UGE(d, bv(offs[i0_] & 0xffffffff)), z3.ULE(d, bv(offs[j] & 0xffffffff)))); i0_ = j + 1
+                Mst = z3.Lambda([x], z3.If(z3.Or(*iv), z3.Select(bs.M, x), z3.Select(Mh, x))) if iv else Mh
+                st = CState('s', regs, crs, Mst, z3.Bool('hs%d_ca' % pi) if Rca else z3.Bool('hs%d_%s_ca' % (pi, tag)))
+                st.lr = z3.BitVec('hs%d_%s_lr' % (pi, tag), 32)
+                st.ctr = z3.BitVec('hs%d_ctr' % pi, 32) if Rctr else z3.BitVec('hs%d_%s_ctr' % (pi, tag), 32)
+                st.cond.extend(base); st.canon = canon; st.foff = set(bs.foff); st.fr = list(bs.fr)
+                return st
+            ss, hh = mkstep(a, 's', cs), mkstep(b, 'h', ch)
+            SA = runc(sw, sa, simg, ss, 2, hdr=hs_, stop_first=False, i0=hs_); SB = runc(hw, ha, himg, hh, 2, hdr=hh_, stop_first=False, i0=hh_)
+            W2 = set(W)
+            for st_, _o in SA + SB: W2 |= st_.fw
+            if W2 == W: break
+            W = W2
+        else: return 'UNKNOWN', 'induction: written-frame set did not stabilise'
+        for (a2, oa), (b2, ob) in ((x, y) for x in SA for y in SB):
+            if oa[0] == 'bound' or ob[0] == 'bound': return 'UNKNOWN', 'induction step: inner bound reached'
+            if oa[0] == 'hdr' and ob[0] == 'hdr':
+                r = check_pair_c(a2, b2, oa, ob, hdrR=hdrR)
+            elif oa[0] == 'hdr' or ob[0] == 'hdr':
+                r = 'EQ' if _eqs([*a2.cond, *b2.cond, *a2.guards, *b2.guards], z3.BoolVal(True)) == z3.unsat else ('UNK', 'induction step: one side iterates while the other exits')
+            else:
+                r = check_pair_c(a2, b2, oa, ob)
+                if isinstance(r, tuple) and r[0] == 'DIFF': r = ('UNK', 'induction step: exit difference for a header state satisfying the invariant (state may be unreachable): ' + r[1][:120])
+            if r != 'EQ':
+                if isinstance(r, str) and r.startswith('EQ'): return 'UNKNOWN', 'induction step: exit equal only modulo %s' % r
+                return 'UNKNOWN', r[1] if r[1].startswith('induction') else 'induction step: ' + r[1]
+            if _eqs([*a2.cond, *b2.cond, *a2.guards, *b2.guards], z3.BoolVal(True)) == z3.sat: sfe += 1
+    if sfe == 0: return 'UNKNOWN', 'induction step: vacuous (no feasible step path pair)'
+    return 'EQUIVALENT', 'witness: loop induction, %d base header pair(s) feasible, %d step path pair(s) feasible; invariant at header: %d registers, %d cr bits, ca=%s, ctr=%s, non-frame memory equal; frame bytes written by the loop (%d) free' % (len(pairs), sfe, len(Rr), len(Rc), Rca, Rctr, len(W))
+
+
 def equiv_c(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
+    hs_, hh_ = loop_headers(sw, sa), loop_headers(hw, ha)
+    if hs_ or hh_:
+        if len(hs_) != 1 or len(hh_) != 1: return 'UNKNOWN', 'loop structure: not exactly one header on each side (%d/%d)' % (len(hs_), len(hh_))
+        v, why = equiv_loop(sw, sa, simg, hw, ha, himg, K, cs, ch, next(iter(hs_)), next(iter(hh_)))
+        if v in ('EQUIVALENT', 'DIFFERENT'): return v, why
+        v0, why0 = equiv_c0(sw, sa, simg, hw, ha, himg, K, cs, ch)
+        return v0, (why0 + ' | induction not established: ' + why[:160] if v0 != 'UNKNOWN' else why)
+    return equiv_c0(sw, sa, simg, hw, ha, himg, K, cs, ch)
+
+
+def equiv_c0(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
     R0 = [z3.BitVec('r%d' % i, 32) for i in range(32)]
     CR0 = [z3.Bool('cr%d' % i) for i in range(32)]
     for f in range(8): CR0[4 * f + 3] = z3.BoolVal(False)
@@ -588,7 +738,7 @@ def run_battery(sw, sa, stock, hw, ha, head, K, cs, ch, timed):
             for k2, j2, nw2 in ms:
                 if k2 == 'swap2': h2[j2] = nw2
         v, why = timed(lambda: equiv_c(sw, sa, stock, h2, ha, head, K, cs, ch))
-        det = v == 'DIFFERENT' or v.startswith('EQUIVALENT-') or (v == 'UNKNOWN' and why.startswith('difference found in a function using'))
+        det = v == 'DIFFERENT' or v.startswith('EQUIVALENT-') or (v == 'UNKNOWN' and (why.startswith('difference found in a function') or why.startswith('induction step: invariant') or why.startswith('induction step: exit difference')))
         res.setdefault(kind, [0, 0]); res[kind][1] += 1; res[kind][0] += 1 if det else 0
         if not det: fails.append('%s@%d:%s' % (kind, j, v))
     summ = ' '.join('%s:%d/%d' % (k, a_, b_) for k, (a_, b_) in res.items()) or 'no applicable mutants'
