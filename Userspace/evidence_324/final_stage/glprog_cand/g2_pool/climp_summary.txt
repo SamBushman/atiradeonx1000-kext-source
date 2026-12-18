@@ -1,0 +1,4 @@
+climp real rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+climp sc rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same sign
+climp rot rc 0 fnfuzz: 2 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 0 uninformative (always the same sign
+climp DONE Thu Dec 17 20:33:50 PST 2026

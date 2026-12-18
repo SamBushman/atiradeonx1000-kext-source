@@ -47,11 +47,42 @@ type G2SYM 0x20
   ptr 0x04 G2NAME
   u32 0x08 0 100
 type G2DST 0x20
+# TVariable / TFunction clone: a TSymbol (name object, id) followed by an embedded TType with no structure and no type/field/mangled names (so the copy needs no map)
+type G2UNION 0x10
+  rand 0x00
+type G2VAR 0x80
+  ptr 0x04 G2NAME
+  u32 0x08 0 100
+  u32 0x10 0 4
+  set 0x14 0
+  set 0x18 0
+  set 0x1c 0
+  set 0x20 0
+  pick 0x30 0x80800 0x100800 0x180800
+  u32 0x34 0 5
+  ptr 0x38 G2UNION
+  set 0x3c 0
+type G2FSTR 0x10
+  padd 0x08 0x00 0
+type G2FUN 0x100
+  ptr 0x04 G2NAME
+  u32 0x08 0 100
+  set 0x10 0
+  set 0x14 0
+  set 0x18 0
+  u32 0x20 0 4
+  set 0x24 0
+  set 0x28 0
+  set 0x2c 0
+  set 0x30 0
+  pick 0x40 0x80800 0x100800 0x180800 0x181c00
+  ptr 0x54 G2REP
+  padd 0x48 0x54 0xc
+  u32 0x4c 0 9
+  u32 0x50 0 9
+type G2MAP 0x40
 # ---- the rows
 func GetGlobalPoolAllocator
-
-  gptr _gPollAllocThreadData P2HOLDER
-func TFunction__clone
 
   gptr _gPollAllocThreadData P2HOLDER
 func TIntermediate__addAssign
@@ -93,9 +124,6 @@ func TPPStreamCompiler__newTemporary
 func TType__setTypeName
 
   gptr _gPollAllocThreadData P2HOLDER
-func TVariable__clone
-
-  gptr _gPollAllocThreadData P2HOLDER
 func __ZN7TSymbolC4ERKS_
   gptr _gPollAllocThreadData P2HOLDER
   arg 0 ptr G2DST
@@ -103,3 +131,11 @@ func __ZN7TSymbolC4ERKS_
 func yyparse
 
   gptr _gPollAllocThreadData P2HOLDER
+func TVariable__clone
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr G2VAR
+  arg 1 ptr G2MAP
+func TFunction__clone
+  gptr _gPollAllocThreadData P2HOLDER
+  arg 0 ptr G2FUN
+  arg 1 ptr G2MAP
