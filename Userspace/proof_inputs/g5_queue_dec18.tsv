@@ -26,3 +26,5 @@ libGLProgrammability	__ZNSs6appendERKSs	SMT DIFFERENT counterexample: different 
 GLEngine	_glTexParameteri_Exec	head zeroes own-frame words 0x48-0x54 next to escaped arg array (0x44); stock leaves them unset	G5 differential with solver counterexample; static: initialised local array [arg,0,0,0,0] passed as params ptr, benign iff _glTexParameterI_Exec reads only params[0] for pnames reachable from the scalar entry
 libGLProgrammability	_PPEmulatorProgramInitialiseHandleBanks	s7 digest-only diffs (see s7_digest_classification.tsv)	replay seeds ctx 109/600/963/1030/1038 imp 1201/1237 with arena word dump
 libGLProgrammability	_PPParserMacroSetSearchString	s7 imp trial 664 digest diff	replay with arena word dump
+libGLProgrammability	AliveSymbol	SMT DIFFERENT counterexample at an indirect call (r3=0xfffd...)	real-code check on G5
+libGLProgrammability	get_adjusted_ptr	SMT DIFFERENT counterexample at an indirect call	real-code check on G5

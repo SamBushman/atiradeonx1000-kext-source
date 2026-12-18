@@ -425,7 +425,7 @@ def main():
     # ---- compositional semantic tier (Tools/userspace/proof_smt_comp.py, Userspace/proof_inputs/smt_comp/results_*.tsv): a strict EQUIVALENT row is PROVEN-SEMANTIC
     # only when every internal callee is in a closed state (fixpoint, bottom-up) or is an import bound to the same symbol on both sides; the callee condition is recorded
     comp = {}
-    IMGID = {'libGLProgrammability': 'proved on head glprog images md5 730e72556a72 (us_f7ee837fall/sbs) AND md5 d485e1f5bd84 (us_d230ada0/glprog = d230ada0 head), both EQUIVALENT with full mutant battery (smt_comp/d230ada0_20rows_result.tsv)'}
+    IMGID = {'libGLProgrammability': 'proved on head glprog images md5 730e72556a72 (us_f7ee837fall/sbs) AND md5 d485e1f5bd84 (us_d230ada0/glprog = d230ada0 head), both EQUIVALENT with full mutant battery (smt_comp/d230ada0_31rows_result.tsv)'}
     cd = os.path.join(PI, 'smt_comp')
     if os.path.isdir(cd):
         for fnm in sorted(os.listdir(cd)):
