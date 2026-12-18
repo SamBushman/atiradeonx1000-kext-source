@@ -1,0 +1,500 @@
+interposer: argument counts for 2 of 6 imports
+interposer: imports: realloc=2(builtin) free=1(builtin) malloc=1(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 calloc=2(builtin)
+interposer: 6 stock slots, 6 rebuilt slots, 6 distinct imports
+SPEC _InitCPP: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _InitCPP                                 trial 0 mode 0: stock st=11 r3=00000000 dg=16fd5f21 | rebuilt st=11 r3=00000000 dg=16fd5f21 | args 96929a12 50044740 d3ea6c 0 ff281934
+AT _InitCPP                                 trial 1 mode 0: stock st=11 r3=00000000 dg=6588a5fc | rebuilt st=11 r3=00000000 dg=6588a5fc | args 5004ffc8 50058978 e 1 af391049
+AT _InitCPP                                 trial 2 mode 0: stock st=11 r3=00000000 dg=fde9a2d9 | rebuilt st=11 r3=00000000 dg=fde9a2d9 | args f0a b d f3eb73a9 5005c8c4
+AT _InitCPP                                 trial 3 mode 0: stock st=11 r3=00000000 dg=b711f1a2 | rebuilt st=11 r3=00000000 dg=b711f1a2 | args 0 d aba 0 0
+AT _InitCPP                                 trial 4 mode 0: stock st=11 r3=00000000 dg=81b32482 | rebuilt st=11 r3=00000000 dg=81b32482 | args 0 0 8 2000 aa32a4cf
+AT _InitCPP                                 trial 5 mode 0: stock st=11 r3=00000000 dg=87751475 | rebuilt st=11 r3=00000000 dg=87751475 | args b6ba9db4 b33692e5 0 1 7
+AT _InitCPP                                 trial 6 mode 0: stock st=11 r3=00000000 dg=1f875a15 | rebuilt st=11 r3=00000000 dg=1f875a15 | args 18f18019 10000 4 d040268a f
+AT _InitCPP                                 trial 7 mode 0: stock st=11 r3=00000000 dg=1d704793 | rebuilt st=11 r3=00000000 dg=1d704793 | args 3effd8ce 0 c 5006f940 d
+AT _InitCPP                                 trial 8 mode 0: stock st=11 r3=00000000 dg=c743e696 | rebuilt st=11 r3=00000000 dg=c743e696 | args 5002132c bd08ae67 2da9a75a cf61ace2 d
+AT _InitCPP                                 trial 9 mode 0: stock st=11 r3=00000000 dg=5d3727b1 | rebuilt st=11 r3=00000000 dg=5d3727b1 | args 0 50054270 0 0 0
+AT _InitCPP                                 trial 10 mode 0: stock st=11 r3=00000000 dg=e203b333 | rebuilt st=11 r3=00000000 dg=e203b333 | args 0 9072f78d c 0 d5f48b32
+AT _InitCPP                                 trial 11 mode 0: stock st=11 r3=00000000 dg=a7ef5e0f | rebuilt st=11 r3=00000000 dg=a7ef5e0f | args 9 21747eab 0 0 e
+AT _InitCPP                                 trial 12 mode 0: stock st=11 r3=00000000 dg=535e813f | rebuilt st=11 r3=00000000 dg=535e813f | args 400 20000 5 1fffffff fffffff1
+AT _InitCPP                                 trial 13 mode 0: stock st=11 r3=00000000 dg=2add67f3 | rebuilt st=11 r3=00000000 dg=2add67f3 | args 0 0 0 5 50066d80
+AT _InitCPP                                 trial 14 mode 0: stock st=11 r3=00000000 dg=6810b406 | rebuilt st=11 r3=00000000 dg=6810b406 | args 0 a 43e e10 0
+AT _InitCPP                                 trial 15 mode 0: stock st=11 r3=00000000 dg=3eb0ffa6 | rebuilt st=11 r3=00000000 dg=3eb0ffa6 | args fffffffd 50009518 5006d110 fffffff3 0
+AT _InitCPP                                 trial 16 mode 0: stock st=11 r3=00000000 dg=3211343f | rebuilt st=11 r3=00000000 dg=3211343f | args 1 0 fffffff6 0 0
+AT _InitCPP                                 trial 17 mode 0: stock st=11 r3=00000000 dg=2a4ae00e | rebuilt st=11 r3=00000000 dg=2a4ae00e | args 0 c68 50073a44 2000000 0
+AT _InitCPP                                 trial 18 mode 0: stock st=11 r3=00000000 dg=6c4a1766 | rebuilt st=11 r3=00000000 dg=6c4a1766 | args a37a77d4 40 fffffff0 8000 a
+AT _InitCPP                                 trial 19 mode 0: stock st=11 r3=00000000 dg=ca22b739 | rebuilt st=11 r3=00000000 dg=ca22b739 | args 134b99ac 0 f 313656a b
+AT _InitCPP                                 trial 20 mode 0: stock st=11 r3=00000000 dg=db420453 | rebuilt st=11 r3=00000000 dg=db420453 | args 0 5 0 3 4
+AT _InitCPP                                 trial 21 mode 0: stock st=11 r3=00000000 dg=af4b50ec | rebuilt st=11 r3=00000000 dg=af4b50ec | args eb24c970 0 1ff 2 5001804c
+AT _InitCPP                                 trial 22 mode 0: stock st=11 r3=00000000 dg=e3eb8dcc | rebuilt st=11 r3=00000000 dg=e3eb8dcc | args 924ea6af 0 1fdbda38 f 3
+AT _InitCPP                                 trial 23 mode 0: stock st=11 r3=00000000 dg=dfa453ad | rebuilt st=11 r3=00000000 dg=dfa453ad | args 33f c c75949fb 5 50030e4c
+AT _InitCPP                                 trial 24 mode 0: stock st=11 r3=00000000 dg=77112a85 | rebuilt st=11 r3=00000000 dg=77112a85 | args 0 500663cc 10 808 0
+AT _InitCPP                                 trial 25 mode 0: stock st=11 r3=00000000 dg=8f6e381e | rebuilt st=11 r3=00000000 dg=8f6e381e | args 40000000 500289b4 1ff 0 b9f
+AT _InitCPP                                 trial 26 mode 0: stock st=11 r3=00000000 dg=1dcc1c27 | rebuilt st=11 r3=00000000 dg=1dcc1c27 | args 8 80000 0 0 3ffffff
+AT _InitCPP                                 trial 27 mode 0: stock st=11 r3=00000000 dg=907b2d97 | rebuilt st=11 r3=00000000 dg=907b2d97 | args 5004ef70 e 50049ed0 0 cfa26c72
+AT _InitCPP                                 trial 28 mode 0: stock st=11 r3=00000000 dg=083dbb79 | rebuilt st=11 r3=00000000 dg=083dbb79 | args 5003c47c 61231565 50070660 63400d9e 9
+AT _InitCPP                                 trial 29 mode 0: stock st=11 r3=00000000 dg=fb4d542e | rebuilt st=11 r3=00000000 dg=fb4d542e | args 50014418 fffffff1 3 731 d
+AT _InitCPP                                 trial 30 mode 0: stock st=11 r3=00000000 dg=3c09fcc2 | rebuilt st=11 r3=00000000 dg=3c09fcc2 | args 78f5e319 500329cc 0 5 0
+AT _InitCPP                                 trial 31 mode 0: stock st=11 r3=00000000 dg=87a2c4c9 | rebuilt st=11 r3=00000000 dg=87a2c4c9 | args 0 fffffffc cde541e5 0 65f9be04
+AT _InitCPP                                 trial 32 mode 0: stock st=11 r3=00000000 dg=90e91be2 | rebuilt st=11 r3=00000000 dg=90e91be2 | args fffffffb d b cfc224cf 0
+AT _InitCPP                                 trial 33 mode 0: stock st=11 r3=00000000 dg=7a4b212e | rebuilt st=11 r3=00000000 dg=7a4b212e | args fffffff4 3eb72686 0 bcc48d67 0
+AT _InitCPP                                 trial 34 mode 0: stock st=11 r3=00000000 dg=1ebea965 | rebuilt st=11 r3=00000000 dg=1ebea965 | args f47f74b9 e86 160 c 4987fba5
+AT _InitCPP                                 trial 35 mode 0: stock st=11 r3=00000000 dg=0f0af9b8 | rebuilt st=11 r3=00000000 dg=0f0af9b8 | args 3fff 0 fffffff4 0 0
+AT _InitCPP                                 trial 36 mode 0: stock st=11 r3=00000000 dg=283c5cb1 | rebuilt st=11 r3=00000000 dg=283c5cb1 | args 2 0 f d c50766e
+AT _InitCPP                                 trial 37 mode 0: stock st=11 r3=00000000 dg=19ce73f6 | rebuilt st=11 r3=00000000 dg=19ce73f6 | args 0 6 fc96a835 8 10
+AT _InitCPP                                 trial 38 mode 0: stock st=11 r3=00000000 dg=0fe7df85 | rebuilt st=11 r3=00000000 dg=0fe7df85 | args 50028788 1 65773cb6 197a6085 ffffffff
+AT _InitCPP                                 trial 39 mode 0: stock st=11 r3=00000000 dg=23c9feb8 | rebuilt st=11 r3=00000000 dg=23c9feb8 | args 80000000 f aaf45682 0 0
+AT _InitCPP                                 trial 40 mode 0: stock st=11 r3=00000000 dg=2dab4748 | rebuilt st=11 r3=00000000 dg=2dab4748 | args 3f2 fffffff3 38b95168 fffffff4 5bec0c55
+AT _InitCPP                                 trial 41 mode 0: stock st=11 r3=00000000 dg=32106cc9 | rebuilt st=11 r3=00000000 dg=32106cc9 | args 50049368 0 fffffff3 9d5a59d8 fffffff7
+AT _InitCPP                                 trial 42 mode 0: stock st=11 r3=00000000 dg=9b4d9d09 | rebuilt st=11 r3=00000000 dg=9b4d9d09 | args 0 10000 0 6 0
+AT _InitCPP                                 trial 43 mode 0: stock st=11 r3=00000000 dg=c7c57cb8 | rebuilt st=11 r3=00000000 dg=c7c57cb8 | args 0 20000 fffffffb dffc93e5 0
+AT _InitCPP                                 trial 44 mode 0: stock st=11 r3=00000000 dg=fe6f7249 | rebuilt st=11 r3=00000000 dg=fe6f7249 | args 60d0978d 0 a 0 50025edc
+AT _InitCPP                                 trial 45 mode 0: stock st=11 r3=00000000 dg=9d1735a0 | rebuilt st=11 r3=00000000 dg=9d1735a0 | args 1a127317 fffffffd 0 be7 20000
+AT _InitCPP                                 trial 46 mode 0: stock st=11 r3=00000000 dg=be121a80 | rebuilt st=11 r3=00000000 dg=be121a80 | args f dbd071a8 36174356 fffffff7 50050468
+AT _InitCPP                                 trial 47 mode 0: stock st=11 r3=00000000 dg=5a373de8 | rebuilt st=11 r3=00000000 dg=5a373de8 | args 0 ff734f53 0 500393e4 460bd6a0
+AT _InitCPP                                 trial 48 mode 0: stock st=11 r3=00000000 dg=d5ca60bd | rebuilt st=11 r3=00000000 dg=d5ca60bd | args 47f82082 5002b0ac fffffff6 fffffff0 51f
+AT _InitCPP                                 trial 49 mode 0: stock st=11 r3=00000000 dg=d10122f8 | rebuilt st=11 r3=00000000 dg=d10122f8 | args 0 0 4 40945438 ffff
+AT _InitCPP                                 trial 50 mode 0: stock st=11 r3=00000000 dg=a75289e0 | rebuilt st=11 r3=00000000 dg=a75289e0 | args 80000000 50036e44 500500a4 4fdf4ce 50032b2c
+AT _InitCPP                                 trial 51 mode 0: stock st=11 r3=00000000 dg=37a374a7 | rebuilt st=11 r3=00000000 dg=37a374a7 | args e 0 fffffff9 0 d5f
+AT _InitCPP                                 trial 52 mode 0: stock st=11 r3=00000000 dg=7f5caef0 | rebuilt st=11 r3=00000000 dg=7f5caef0 | args e 500051c4 26b4c2ff 0 7302dc66
+AT _InitCPP                                 trial 53 mode 0: stock st=11 r3=00000000 dg=ff5253e1 | rebuilt st=11 r3=00000000 dg=ff5253e1 | args c 5e543bf4 0 0 1
+AT _InitCPP                                 trial 54 mode 0: stock st=11 r3=00000000 dg=2ea52f6d | rebuilt st=11 r3=00000000 dg=2ea52f6d | args 50027ed8 50037ec4 0 1fffffff fffffff5
+AT _InitCPP                                 trial 55 mode 0: stock st=11 r3=00000000 dg=62b74408 | rebuilt st=11 r3=00000000 dg=62b74408 | args 0 7df 1000000 5001fe58 0
+AT _InitCPP                                 trial 56 mode 0: stock st=11 r3=00000000 dg=74a7f148 | rebuilt st=11 r3=00000000 dg=74a7f148 | args 0 1 0 0 c
+AT _InitCPP                                 trial 57 mode 0: stock st=11 r3=00000000 dg=e2598f67 | rebuilt st=11 r3=00000000 dg=e2598f67 | args 0 3 4 fffffff5 1
+AT _InitCPP                                 trial 58 mode 0: stock st=11 r3=00000000 dg=bd9ec24a | rebuilt st=11 r3=00000000 dg=bd9ec24a | args 50037348 10 c 0 4
+SPEC _InitPreprocessor: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _InitCPP                                 trial 59 mode 0: stock st=11 r3=00000000 dg=52091c3a | rebuilt st=11 r3=00000000 dg=52091c3a | args 50032850 0 1fff 500384f0 500663a4
+IMP _InitCPP                                 live 0/60 trials (60 ended in a fault in both images), 0 calls, imports: -
+UNINF _InitCPP                                 97b86060 (-->i) every one of 60 trials ended in a signal in both images
+AT _InitPreprocessor                        trial 0 mode 0: stock st=0 r3=00000000 dg=67b1ee19 | rebuilt st=0 r3=00000000 dg=67b1ee19 | args 8 2d3 ffffffff be069efa 1ffffff
+AT _InitPreprocessor                        trial 1 mode 0: stock st=0 r3=00000000 dg=bfdd672a | rebuilt st=0 r3=00000000 dg=bfdd672a | args 16a 2474d706 7bd23ef 5000b550 0
+AT _InitPreprocessor                        trial 2 mode 0: stock st=0 r3=00000000 dg=9888b20f | rebuilt st=0 r3=00000000 dg=9888b20f | args c a 17892110 ac3af461 7f4bf6d
+AT _InitPreprocessor                        trial 3 mode 0: stock st=0 r3=00000000 dg=e07889a9 | rebuilt st=0 r3=00000000 dg=e07889a9 | args a b5d e1ea91b1 0 0
+AT _InitPreprocessor                        trial 4 mode 0: stock st=0 r3=00000000 dg=e4b972b5 | rebuilt st=0 r3=00000000 dg=e4b972b5 | args 200000 0 2b2 0 b
+AT _InitPreprocessor                        trial 5 mode 0: stock st=0 r3=00000000 dg=8299b4b0 | rebuilt st=0 r3=00000000 dg=8299b4b0 | args fffffff1 d 10 a8fccdf1 500287d8
+AT _InitPreprocessor                        trial 6 mode 0: stock st=0 r3=00000000 dg=230715c7 | rebuilt st=0 r3=00000000 dg=230715c7 | args 0 d cc2e9708 80 50051028
+AT _InitPreprocessor                        trial 7 mode 0: stock st=0 r3=00000000 dg=cd8e5977 | rebuilt st=0 r3=00000000 dg=cd8e5977 | args e80 0 6 3 0
+AT _InitPreprocessor                        trial 8 mode 0: stock st=0 r3=00000000 dg=a08b02e7 | rebuilt st=0 r3=00000000 dg=a08b02e7 | args a22 0 0 0 d
+AT _InitPreprocessor                        trial 9 mode 0: stock st=0 r3=00000000 dg=cf0abe16 | rebuilt st=0 r3=00000000 dg=cf0abe16 | args 0 356ba6c5 fffffff5 50061914 50051a98
+AT _InitPreprocessor                        trial 10 mode 0: stock st=0 r3=00000000 dg=f97c11fa | rebuilt st=0 r3=00000000 dg=f97c11fa | args 0 0 0 c45c7965 c
+AT _InitPreprocessor                        trial 11 mode 0: stock st=0 r3=00000000 dg=3e6b1332 | rebuilt st=0 r3=00000000 dg=3e6b1332 | args c5b49fb9 fffffff9 4000 6b6 5001fef8
+AT _InitPreprocessor                        trial 12 mode 0: stock st=0 r3=00000000 dg=1a580a99 | rebuilt st=0 r3=00000000 dg=1a580a99 | args 0 0 0 31eb3c75 0
+AT _InitPreprocessor                        trial 13 mode 0: stock st=0 r3=00000000 dg=c00a2884 | rebuilt st=0 r3=00000000 dg=c00a2884 | args 80000000 76 0 0 fffffff7
+AT _InitPreprocessor                        trial 14 mode 0: stock st=0 r3=00000000 dg=da1fc513 | rebuilt st=0 r3=00000000 dg=da1fc513 | args 0 5001dbcc 0 4000 40
+AT _InitPreprocessor                        trial 15 mode 0: stock st=0 r3=00000000 dg=955e8642 | rebuilt st=0 r3=00000000 dg=955e8642 | args f fffffff1 400 e9b 500656a4
+AT _InitPreprocessor                        trial 16 mode 0: stock st=0 r3=00000000 dg=005a80c0 | rebuilt st=0 r3=00000000 dg=005a80c0 | args 20 6d9cee0e 0 500779c4 3
+AT _InitPreprocessor                        trial 17 mode 0: stock st=0 r3=00000000 dg=7e8f12fc | rebuilt st=0 r3=00000000 dg=7e8f12fc | args 500052d0 0 a 0 0
+AT _InitPreprocessor                        trial 18 mode 0: stock st=0 r3=00000000 dg=3d2b5625 | rebuilt st=0 r3=00000000 dg=3d2b5625 | args b 40000 5 10000 10
+AT _InitPreprocessor                        trial 19 mode 0: stock st=0 r3=00000000 dg=9fd9c575 | rebuilt st=0 r3=00000000 dg=9fd9c575 | args fffffffd 0 fffffff3 c29e103b fffffff1
+AT _InitPreprocessor                        trial 20 mode 0: stock st=0 r3=00000000 dg=d1202166 | rebuilt st=0 r3=00000000 dg=d1202166 | args 4000000 0 1ffffff 1 50035124
+AT _InitPreprocessor                        trial 21 mode 0: stock st=0 r3=00000000 dg=c063ea32 | rebuilt st=0 r3=00000000 dg=c063ea32 | args 50002ca8 fffffff0 0 f16042e8 9
+AT _InitPreprocessor                        trial 22 mode 0: stock st=0 r3=00000000 dg=da23f1f9 | rebuilt st=0 r3=00000000 dg=da23f1f9 | args fffffff1 2 50039564 0 500428b4
+AT _InitPreprocessor                        trial 23 mode 0: stock st=0 r3=00000000 dg=3be527f5 | rebuilt st=0 r3=00000000 dg=3be527f5 | args 1ff 0 0 0 2
+AT _InitPreprocessor                        trial 24 mode 0: stock st=0 r3=00000000 dg=ab015f65 | rebuilt st=0 r3=00000000 dg=ab015f65 | args 500139f0 fffffff1 fffffff8 500032e8 3554fcf4
+AT _InitPreprocessor                        trial 25 mode 0: stock st=0 r3=00000000 dg=ae05b24f | rebuilt st=0 r3=00000000 dg=ae05b24f | args 40000 0 fffffff7 5 fffffffa
+AT _InitPreprocessor                        trial 26 mode 0: stock st=0 r3=00000000 dg=3dbe79f4 | rebuilt st=0 r3=00000000 dg=3dbe79f4 | args fffffff7 fffffffa 6e1c9652 50026490 0
+AT _InitPreprocessor                        trial 27 mode 0: stock st=0 r3=00000000 dg=5e107048 | rebuilt st=0 r3=00000000 dg=5e107048 | args 40 0 0 500419ac 4000000
+AT _InitPreprocessor                        trial 28 mode 0: stock st=0 r3=00000000 dg=edd2162e | rebuilt st=0 r3=00000000 dg=edd2162e | args 9cffe59c 7fa4c5e8 2 10 0
+AT _InitPreprocessor                        trial 29 mode 0: stock st=0 r3=00000000 dg=9d8af1e7 | rebuilt st=0 r3=00000000 dg=9d8af1e7 | args 0 ff 7fff 0 c
+AT _InitPreprocessor                        trial 30 mode 0: stock st=0 r3=00000000 dg=badfc78d | rebuilt st=0 r3=00000000 dg=badfc78d | args 0 d5c 0 0 b
+AT _InitPreprocessor                        trial 31 mode 0: stock st=0 r3=00000000 dg=b9dfe8e2 | rebuilt st=0 r3=00000000 dg=b9dfe8e2 | args 8dcc30a1 fffff 15323c0a c7309820 0
+AT _InitPreprocessor                        trial 32 mode 0: stock st=0 r3=00000000 dg=705d4c6d | rebuilt st=0 r3=00000000 dg=705d4c6d | args 0 0 d22e9141 0 0
+AT _InitPreprocessor                        trial 33 mode 0: stock st=0 r3=00000000 dg=dee0a50b | rebuilt st=0 r3=00000000 dg=dee0a50b | args 8 8000 0 26e f
+AT _InitPreprocessor                        trial 34 mode 0: stock st=0 r3=00000000 dg=59cbcfd7 | rebuilt st=0 r3=00000000 dg=59cbcfd7 | args 1ffff fffffff8 e 0 0
+AT _InitPreprocessor                        trial 35 mode 0: stock st=0 r3=00000000 dg=2cab618f | rebuilt st=0 r3=00000000 dg=2cab618f | args fffffff0 0 20 606f823f f2
+AT _InitPreprocessor                        trial 36 mode 0: stock st=0 r3=00000000 dg=5ef44b3a | rebuilt st=0 r3=00000000 dg=5ef44b3a | args fffffff5 1e96b1b7 0 2e7 5001a0dc
+AT _InitPreprocessor                        trial 37 mode 0: stock st=0 r3=00000000 dg=2f9b3b29 | rebuilt st=0 r3=00000000 dg=2f9b3b29 | args 0 ffffff 5003f3f0 500377dc 3a6d2291
+AT _InitPreprocessor                        trial 38 mode 0: stock st=0 r3=00000000 dg=4dafebf9 | rebuilt st=0 r3=00000000 dg=4dafebf9 | args 5005ea4c f0936ed3 5000fe30 0 0
+AT _InitPreprocessor                        trial 39 mode 0: stock st=0 r3=00000000 dg=58988c66 | rebuilt st=0 r3=00000000 dg=58988c66 | args 0 b61e69ec 0 1f 10
+AT _InitPreprocessor                        trial 40 mode 0: stock st=0 r3=00000000 dg=eef5db59 | rebuilt st=0 r3=00000000 dg=eef5db59 | args fffffff3 0 a e 500788b0
+AT _InitPreprocessor                        trial 41 mode 0: stock st=0 r3=00000000 dg=de4b0310 | rebuilt st=0 r3=00000000 dg=de4b0310 | args 46c6b07c 0 c7b207f8 0 3
+AT _InitPreprocessor                        trial 42 mode 0: stock st=0 r3=00000000 dg=27505576 | rebuilt st=0 r3=00000000 dg=27505576 | args e d fffffff0 fffffff4 640
+AT _InitPreprocessor                        trial 43 mode 0: stock st=0 r3=00000000 dg=ff085677 | rebuilt st=0 r3=00000000 dg=ff085677 | args b 1000 fffffffe 2000000 5006a5bc
+AT _InitPreprocessor                        trial 44 mode 0: stock st=0 r3=00000000 dg=c49e481b | rebuilt st=0 r3=00000000 dg=c49e481b | args 2 4 500667fc 9102aa88 fffffff0
+AT _InitPreprocessor                        trial 45 mode 0: stock st=0 r3=00000000 dg=58e62753 | rebuilt st=0 r3=00000000 dg=58e62753 | args 0 fffffffd 0 9 5000b158
+AT _InitPreprocessor                        trial 46 mode 0: stock st=0 r3=00000000 dg=1d4b9453 | rebuilt st=0 r3=00000000 dg=1d4b9453 | args eb1c6fcb 5 50028660 fffffff7 0
+AT _InitPreprocessor                        trial 47 mode 0: stock st=0 r3=00000000 dg=93400824 | rebuilt st=0 r3=00000000 dg=93400824 | args 80000000 25091fee 0 0 0
+AT _InitPreprocessor                        trial 48 mode 0: stock st=0 r3=00000000 dg=31f8ea12 | rebuilt st=0 r3=00000000 dg=31f8ea12 | args 0 b6a140d 7 fffffffa 1000
+AT _InitPreprocessor                        trial 49 mode 0: stock st=0 r3=00000000 dg=ba43f926 | rebuilt st=0 r3=00000000 dg=ba43f926 | args 500684bc 13afc8ec 4000 d3a 50025390
+AT _InitPreprocessor                        trial 50 mode 0: stock st=0 r3=00000000 dg=4d28848b | rebuilt st=0 r3=00000000 dg=4d28848b | args 0 ffffffff 0 fffffffd 8000000
+AT _InitPreprocessor                        trial 51 mode 0: stock st=0 r3=00000000 dg=5d524c5a | rebuilt st=0 r3=00000000 dg=5d524c5a | args 10 0 0 fffffff efc
+AT _InitPreprocessor                        trial 52 mode 0: stock st=0 r3=00000000 dg=02b1c4d7 | rebuilt st=0 r3=00000000 dg=02b1c4d7 | args 0 0 fffffff2 5 5b6
+AT _InitPreprocessor                        trial 53 mode 0: stock st=0 r3=00000000 dg=c52e4d3c | rebuilt st=0 r3=00000000 dg=c52e4d3c | args 10 0 5005ed34 0 ade57b36
+AT _InitPreprocessor                        trial 54 mode 0: stock st=0 r3=00000000 dg=ce4eac68 | rebuilt st=0 r3=00000000 dg=ce4eac68 | args 0 522c2e0d b 3fffffff e
+AT _InitPreprocessor                        trial 55 mode 0: stock st=0 r3=00000000 dg=76a1ef1d | rebuilt st=0 r3=00000000 dg=76a1ef1d | args 0 7fbef577 0 0 4181fdf
+AT _InitPreprocessor                        trial 56 mode 0: stock st=0 r3=00000000 dg=99130de3 | rebuilt st=0 r3=00000000 dg=99130de3 | args 5002f78c 4 b8496d6d 1000 6
+AT _InitPreprocessor                        trial 57 mode 0: stock st=0 r3=00000000 dg=501addd9 | rebuilt st=0 r3=00000000 dg=501addd9 | args 0 f3e6be55 b 0 50075f6c
+AT _InitPreprocessor                        trial 58 mode 0: stock st=0 r3=00000000 dg=a2a94bb7 | rebuilt st=0 r3=00000000 dg=a2a94bb7 | args a500e34d 0 80000000 5001c994 500034d0
+SPEC _ScanFromString: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _InitPreprocessor                        trial 59 mode 0: stock st=0 r3=00000000 dg=65cabd25 | rebuilt st=0 r3=00000000 dg=65cabd25 | args fffffff1 0 b 7 2
+IMP _InitPreprocessor                        live 60/60 trials (0 ended in a fault in both images), 360 calls, imports: malloc
+AT _ScanFromString                          trial 0 mode 0: stock st=10 r3=00000000 dg=d66f8767 | rebuilt st=10 r3=00000000 dg=d66f8767 | args 500554c4 3 5005e0fc 80000000 ffffff
+AT _ScanFromString                          trial 1 mode 0: stock st=10 r3=00000000 dg=cb1aa684 | rebuilt st=10 r3=00000000 dg=cb1aa684 | args 5006fbd0 b39d48b2 e639d5e 0 d
+AT _ScanFromString                          trial 2 mode 0: stock st=10 r3=00000000 dg=12cb618c | rebuilt st=10 r3=00000000 dg=12cb618c | args 500227ac 3 a84c035a 2 0
+AT _ScanFromString                          trial 3 mode 0: stock st=10 r3=00000000 dg=2184e7c4 | rebuilt st=10 r3=00000000 dg=2184e7c4 | args 5001f348 219 5 0 0
+AT _ScanFromString                          trial 4 mode 0: stock st=10 r3=00000000 dg=4ab2a956 | rebuilt st=10 r3=00000000 dg=4ab2a956 | args d 3 fffffff6 2334602e 0
+AT _ScanFromString                          trial 5 mode 0: stock st=10 r3=00000000 dg=9bf6bec2 | rebuilt st=10 r3=00000000 dg=9bf6bec2 | args fffffff5 fffffffa fffffffc 0 e
+AT _ScanFromString                          trial 6 mode 0: stock st=10 r3=00000000 dg=10f382d6 | rebuilt st=10 r3=00000000 dg=10f382d6 | args 50013d7c ff ae902429 400000 0
+AT _ScanFromString                          trial 7 mode 0: stock st=10 r3=00000000 dg=b8d490b2 | rebuilt st=10 r3=00000000 dg=b8d490b2 | args 5006e790 0 1056f71f 3d69e7e 0
+AT _ScanFromString                          trial 8 mode 0: stock st=10 r3=00000000 dg=bdbda784 | rebuilt st=10 r3=00000000 dg=bdbda784 | args 5005dcf0 1fff 0 277fd33 1ffffff
+AT _ScanFromString                          trial 9 mode 0: stock st=10 r3=00000000 dg=4be7f74b | rebuilt st=10 r3=00000000 dg=4be7f74b | args 50026ab0 0 0 50050f5c 5001d348
+AT _ScanFromString                          trial 10 mode 0: stock st=10 r3=00000000 dg=e854cfe0 | rebuilt st=10 r3=00000000 dg=e854cfe0 | args c8e40f56 0 b996edeb 10 fffffff6
+AT _ScanFromString                          trial 11 mode 0: stock st=10 r3=00000000 dg=82bd5dde | rebuilt st=10 r3=00000000 dg=82bd5dde | args 8b2b56f2 40 0 0 4c4
+AT _ScanFromString                          trial 12 mode 0: stock st=10 r3=00000000 dg=9e777497 | rebuilt st=10 r3=00000000 dg=9e777497 | args fffffff6 0 0 0 0
+AT _ScanFromString                          trial 13 mode 0: stock st=10 r3=00000000 dg=5eb3cc8a | rebuilt st=10 r3=00000000 dg=5eb3cc8a | args 3ffffff 36b1ca92 500390d0 d f
+AT _ScanFromString                          trial 14 mode 0: stock st=10 r3=00000000 dg=33289135 | rebuilt st=10 r3=00000000 dg=33289135 | args 50062ffc 10000 0 ec221108 0
+AT _ScanFromString                          trial 15 mode 0: stock st=10 r3=00000000 dg=b132937d | rebuilt st=10 r3=00000000 dg=b132937d | args 5001f1a8 c 0 d057b59f 50051ca8
+AT _ScanFromString                          trial 16 mode 0: stock st=10 r3=00000000 dg=e00461ed | rebuilt st=10 r3=00000000 dg=e00461ed | args 8 fffffff3 d 1000 5005ffe0
+AT _ScanFromString                          trial 17 mode 0: stock st=10 r3=00000000 dg=67929cb8 | rebuilt st=10 r3=00000000 dg=67929cb8 | args 6 0 5001ae90 0 fffffff6
+AT _ScanFromString                          trial 18 mode 0: stock st=10 r3=00000000 dg=62ba98e4 | rebuilt st=10 r3=00000000 dg=62ba98e4 | args 6 0 50055530 fffffffe f
+AT _ScanFromString                          trial 19 mode 0: stock st=10 r3=00000000 dg=b5ff83d1 | rebuilt st=10 r3=00000000 dg=b5ff83d1 | args 50017540 5005b5d8 a2363d03 0 200
+AT _ScanFromString                          trial 20 mode 0: stock st=10 r3=00000000 dg=567a16c8 | rebuilt st=10 r3=00000000 dg=567a16c8 | args 500217d8 fffffffa 7 f 7fff
+AT _ScanFromString                          trial 21 mode 0: stock st=10 r3=00000000 dg=4bb6c50e | rebuilt st=10 r3=00000000 dg=4bb6c50e | args 5001d8a8 0 ad4 5 a
+AT _ScanFromString                          trial 22 mode 0: stock st=10 r3=00000000 dg=5b724908 | rebuilt st=10 r3=00000000 dg=5b724908 | args 419c51b7 0 4000 58834114 0
+AT _ScanFromString                          trial 23 mode 0: stock st=10 r3=00000000 dg=222c3446 | rebuilt st=10 r3=00000000 dg=222c3446 | args 46356c17 b9a1b002 0 0 f76
+AT _ScanFromString                          trial 24 mode 0: stock st=10 r3=00000000 dg=c7c00965 | rebuilt st=10 r3=00000000 dg=c7c00965 | args 2 8 1 9 0
+AT _ScanFromString                          trial 25 mode 0: stock st=10 r3=00000000 dg=84a6dfb2 | rebuilt st=10 r3=00000000 dg=84a6dfb2 | args 50073bac 77ff8428 5e869f18 b 0
+AT _ScanFromString                          trial 26 mode 0: stock st=10 r3=00000000 dg=b94080b8 | rebuilt st=10 r3=00000000 dg=b94080b8 | args 50065c04 0 fffffff9 200 0
+AT _ScanFromString                          trial 27 mode 0: stock st=10 r3=00000000 dg=d2e4d7cb | rebuilt st=10 r3=00000000 dg=d2e4d7cb | args 7 0 0 fffffffb 0
+AT _ScanFromString                          trial 28 mode 0: stock st=10 r3=00000000 dg=5223a5e1 | rebuilt st=10 r3=00000000 dg=5223a5e1 | args 50031788 0 813793be 6 0
+AT _ScanFromString                          trial 29 mode 0: stock st=10 r3=00000000 dg=dc410e15 | rebuilt st=10 r3=00000000 dg=dc410e15 | args 0 4b3e444e 40 d 2000
+AT _ScanFromString                          trial 30 mode 0: stock st=10 r3=00000000 dg=a905a5a0 | rebuilt st=10 r3=00000000 dg=a905a5a0 | args c 7 0 0 4
+AT _ScanFromString                          trial 31 mode 0: stock st=10 r3=00000000 dg=cf1eed0f | rebuilt st=10 r3=00000000 dg=cf1eed0f | args 2 fff 80000000 141f484b 13eee1d6
+AT _ScanFromString                          trial 32 mode 0: stock st=10 r3=00000000 dg=15ddba9d | rebuilt st=10 r3=00000000 dg=15ddba9d | args 5002bc30 0 e 4 fffffffd
+AT _ScanFromString                          trial 33 mode 0: stock st=10 r3=00000000 dg=650e2f09 | rebuilt st=10 r3=00000000 dg=650e2f09 | args 4 fffffff9 0 236052b7 10
+AT _ScanFromString                          trial 34 mode 0: stock st=10 r3=00000000 dg=aff1d2a7 | rebuilt st=10 r3=00000000 dg=aff1d2a7 | args 500428fc 0 20000000 f58fd3d1 0
+AT _ScanFromString                          trial 35 mode 0: stock st=10 r3=00000000 dg=1d09214d | rebuilt st=10 r3=00000000 dg=1d09214d | args fffffff8 5002c864 50074a08 0 529fe7c7
+AT _ScanFromString                          trial 36 mode 0: stock st=10 r3=00000000 dg=19aeea53 | rebuilt st=10 r3=00000000 dg=19aeea53 | args 50073b7c 825f163c 4e1420f3 e 0
+AT _ScanFromString                          trial 37 mode 0: stock st=10 r3=00000000 dg=27801530 | rebuilt st=10 r3=00000000 dg=27801530 | args 8 422 0 50006458 967
+AT _ScanFromString                          trial 38 mode 0: stock st=10 r3=00000000 dg=ef66324d | rebuilt st=10 r3=00000000 dg=ef66324d | args b 0 fffffff6 4 f5be4022
+AT _ScanFromString                          trial 39 mode 0: stock st=10 r3=00000000 dg=6a5daa09 | rebuilt st=10 r3=00000000 dg=6a5daa09 | args 50061fa4 3 9 748 200
+AT _ScanFromString                          trial 40 mode 0: stock st=10 r3=00000000 dg=c58ec241 | rebuilt st=10 r3=00000000 dg=c58ec241 | args b b 0 8000 0
+AT _ScanFromString                          trial 41 mode 0: stock st=10 r3=00000000 dg=ef483c25 | rebuilt st=10 r3=00000000 dg=ef483c25 | args 50036f7c 4ede98ff 3d9 0 7
+AT _ScanFromString                          trial 42 mode 0: stock st=10 r3=00000000 dg=b6512b50 | rebuilt st=10 r3=00000000 dg=b6512b50 | args 1 0 f 0 ba40f2e0
+AT _ScanFromString                          trial 43 mode 0: stock st=10 r3=00000000 dg=d481e270 | rebuilt st=10 r3=00000000 dg=d481e270 | args 50005cb8 f b0259eee fffffffe 34bbaa5f
+AT _ScanFromString                          trial 44 mode 0: stock st=10 r3=00000000 dg=887e2ca4 | rebuilt st=10 r3=00000000 dg=887e2ca4 | args 50034c0c 2c5e7ab2 fffffff9 ef23dafc fff
+AT _ScanFromString                          trial 45 mode 0: stock st=10 r3=00000000 dg=566e7153 | rebuilt st=10 r3=00000000 dg=566e7153 | args 500144a4 fffffffb 40000 1000 e
+AT _ScanFromString                          trial 46 mode 0: stock st=10 r3=00000000 dg=1961d164 | rebuilt st=10 r3=00000000 dg=1961d164 | args 500292cc 50035ba4 0 50036eb0 a
+AT _ScanFromString                          trial 47 mode 0: stock st=10 r3=00000000 dg=9004409b | rebuilt st=10 r3=00000000 dg=9004409b | args 50032970 ff 3e4 a48 fffffff8
+AT _ScanFromString                          trial 48 mode 0: stock st=10 r3=00000000 dg=d62d8665 | rebuilt st=10 r3=00000000 dg=d62d8665 | args bff 0 b 0 e
+AT _ScanFromString                          trial 49 mode 0: stock st=10 r3=00000000 dg=bc68b53f | rebuilt st=10 r3=00000000 dg=bc68b53f | args 0 da1 e80464bf 0 1
+AT _ScanFromString                          trial 50 mode 0: stock st=10 r3=00000000 dg=904f3f5c | rebuilt st=10 r3=00000000 dg=904f3f5c | args 0 0 1ff 0 50006f8c
+AT _ScanFromString                          trial 51 mode 0: stock st=10 r3=00000000 dg=d8d4f006 | rebuilt st=10 r3=00000000 dg=d8d4f006 | args 50011c80 fffffff8 0 0 0
+AT _ScanFromString                          trial 52 mode 0: stock st=10 r3=00000000 dg=fd2a6b57 | rebuilt st=10 r3=00000000 dg=fd2a6b57 | args c6ec63a7 10 fffffff0 0 fffffff1
+AT _ScanFromString                          trial 53 mode 0: stock st=10 r3=00000000 dg=5a5894d4 | rebuilt st=10 r3=00000000 dg=5a5894d4 | args 80 5006ba80 50067154 fffffff6 f8011899
+AT _ScanFromString                          trial 54 mode 0: stock st=10 r3=00000000 dg=4c1f2cf2 | rebuilt st=10 r3=00000000 dg=4c1f2cf2 | args 5002ea84 1ffff fffffffb 0 fffffff5
+AT _ScanFromString                          trial 55 mode 0: stock st=10 r3=00000000 dg=5eda34c7 | rebuilt st=10 r3=00000000 dg=5eda34c7 | args 8bc 0 a ffffffff 5
+AT _ScanFromString                          trial 56 mode 0: stock st=10 r3=00000000 dg=d9a14ee5 | rebuilt st=10 r3=00000000 dg=d9a14ee5 | args 50051608 7 a 5d9fb305 0
+AT _ScanFromString                          trial 57 mode 0: stock st=10 r3=00000000 dg=21c2b0f4 | rebuilt st=10 r3=00000000 dg=21c2b0f4 | args c fffff 5007c874 0 0
+AT _ScanFromString                          trial 58 mode 0: stock st=10 r3=00000000 dg=13af2f6e | rebuilt st=10 r3=00000000 dg=13af2f6e | args 8 0 c d 49411338
+SPEC _yylex_CPP: graph spec APPLIED
+AT _ScanFromString                          trial 59 mode 0: stock st=10 r3=00000000 dg=05b9df1b | rebuilt st=10 r3=00000000 dg=05b9df1b | args 50014f50 0 3f fffffff0 c53
+IMP _ScanFromString                          live 0/60 trials (60 ended in a fault in both images), 0 calls, imports: -
+UNINF _ScanFromString                          97b88af4 (i->i) every one of 60 trials ended in a signal in both images
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 0 mode 0: stock st=0 r3=00000009 dg=51ca4883 | rebuilt st=0 r3=00000009 dg=51ca4883 | args 50001020 1f40 4 0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 1 mode 0: stock st=0 r3=0000000d dg=f71bede6 | rebuilt st=0 r3=0000000d dg=f71bede6 | args 50001020 1f40 0 80000 100
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 2 mode 0: stock st=0 r3=0000000c dg=d9dde9de | rebuilt st=0 r3=0000000c dg=d9dde9de | args 50001020 1f40 ffffffff 0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 3 mode 0: stock st=0 r3=0000000c dg=1de8fe18 | rebuilt st=0 r3=0000000c dg=1de8fe18 | args 50001020 1f40 0 6 5003fd14
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 4 mode 0: stock st=0 r3=00000009 dg=01e02e6e | rebuilt st=0 r3=00000009 dg=01e02e6e | args 50001020 1f40 ffffff c fffffff3
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 5 mode 0: stock st=0 r3=0000000d dg=04014782 | rebuilt st=0 r3=0000000d dg=04014782 | args 50001020 1f40 0 500427f8 7fffffff
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 6 mode 0: stock st=0 r3=0000000d dg=6a6b63c0 | rebuilt st=0 r3=0000000d dg=6a6b63c0 | args 50001010 1f40 0 5004dd90 fffffffd
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 7 mode 0: stock st=0 r3=0000000d dg=67bc4374 | rebuilt st=0 r3=0000000d dg=67bc4374 | args 50001010 1f40 6 50016c7c 20000
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 8 mode 0: stock st=0 r3=0000000d dg=2fb0e99a | rebuilt st=0 r3=0000000d dg=2fb0e99a | args 50001020 1f40 fffffffc 0 5000e4d4
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 9 mode 0: stock st=0 r3=0000000d dg=686deec4 | rebuilt st=0 r3=0000000d dg=686deec4 | args 50001020 1f40 fffffff1 0 2
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 10 mode 0: stock st=0 r3=0000000c dg=c890f8cb | rebuilt st=0 r3=0000000c dg=c890f8cb | args 50001020 1f40 0 8c5b7264 f
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 11 mode 0: stock st=0 r3=00000009 dg=63740ec8 | rebuilt st=0 r3=00000009 dg=63740ec8 | args 50001020 1f40 e4f23770 0 1
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 12 mode 0: stock st=0 r3=0000000c dg=6592f7c0 | rebuilt st=0 r3=0000000c dg=6592f7c0 | args 50001020 1f40 ffffff fffffff0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 13 mode 0: stock st=0 r3=0000000c dg=1505796b | rebuilt st=0 r3=0000000c dg=1505796b | args 50001020 1f40 5000854c 100000 4
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 14 mode 0: stock st=0 r3=0000000c dg=a23702b5 | rebuilt st=0 r3=0000000c dg=a23702b5 | args 50001020 1f40 0 ff c31
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 15 mode 0: stock st=0 r3=00000009 dg=3d2887e0 | rebuilt st=0 r3=00000009 dg=3d2887e0 | args 50001020 1f40 0 0 7f0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 16 mode 0: stock st=0 r3=0000000d dg=c501a2b9 | rebuilt st=0 r3=0000000d dg=c501a2b9 | args 50001020 1f40 3913992d 800000 3fff
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 17 mode 0: stock st=0 r3=0000000c dg=66c6d847 | rebuilt st=0 r3=0000000c dg=66c6d847 | args 50001020 1f40 0 0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 18 mode 0: stock st=0 r3=0000000c dg=ebbd1d64 | rebuilt st=0 r3=0000000c dg=ebbd1d64 | args 50001020 1f40 5f8 fffffffa fffffff6
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 19 mode 0: stock st=0 r3=0000000c dg=7c660217 | rebuilt st=0 r3=0000000c dg=7c660217 | args 50001020 1f40 fffffff8 fffffff9 bba3205a
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 20 mode 0: stock st=0 r3=00000003 dg=1293794a | rebuilt st=0 r3=00000003 dg=1293794a | args 50001020 1f40 e546160f fffffff1 1afdb43d
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 21 mode 0: stock st=0 r3=00000009 dg=1b3bbbd3 | rebuilt st=0 r3=00000009 dg=1b3bbbd3 | args 50001020 1f40 59e a fffffffe
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 22 mode 0: stock st=0 r3=0000000c dg=d997f124 | rebuilt st=0 r3=0000000c dg=d997f124 | args 50001020 1f40 e 0 1f
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 23 mode 0: stock st=0 r3=0000000d dg=80a578bf | rebuilt st=0 r3=0000000d dg=80a578bf | args 50001020 1f40 5004bbf8 0 5004a37c
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 24 mode 0: stock st=0 r3=0000000d dg=9653c5af | rebuilt st=0 r3=0000000d dg=9653c5af | args 50001010 1f40 10 4000000 ea61c3e1
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 25 mode 0: stock st=0 r3=0000000c dg=393689ae | rebuilt st=0 r3=0000000c dg=393689ae | args 50001020 1f40 c 10 82350c90
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 26 mode 0: stock st=0 r3=0000000d dg=93e1518b | rebuilt st=0 r3=0000000d dg=93e1518b | args 50001020 1f40 9 e39320eb 3
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 27 mode 0: stock st=0 r3=00000009 dg=a28b379a | rebuilt st=0 r3=00000009 dg=a28b379a | args 50001020 1f40 50056c2c 9 2
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 28 mode 0: stock st=0 r3=0000000d dg=43d57e99 | rebuilt st=0 r3=0000000d dg=43d57e99 | args 50001020 1f40 1000 0 a
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 29 mode 0: stock st=0 r3=00000009 dg=7d2c52e8 | rebuilt st=0 r3=00000009 dg=7d2c52e8 | args 50001020 1f40 0 fffffffe 18539063
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 30 mode 0: stock st=0 r3=0000000d dg=ec0e97fe | rebuilt st=0 r3=0000000d dg=ec0e97fe | args 50001020 1f40 4f50a14e 0 6
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 31 mode 0: stock st=0 r3=00000003 dg=df08e01c | rebuilt st=0 r3=00000003 dg=df08e01c | args 50001020 1f40 12e 66807556 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 32 mode 0: stock st=0 r3=0000000c dg=5d5d5446 | rebuilt st=0 r3=0000000c dg=5d5d5446 | args 50001020 1f40 fffffff6 0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 33 mode 0: stock st=0 r3=00000009 dg=203a0505 | rebuilt st=0 r3=00000009 dg=203a0505 | args 50001020 1f40 40000 ec61a25d fffffffc
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 34 mode 0: stock st=0 r3=0000000c dg=66ac457d | rebuilt st=0 r3=0000000c dg=66ac457d | args 50001020 1f40 50020fcc 5 50067740
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 35 mode 0: stock st=0 r3=0000000d dg=06ce92ff | rebuilt st=0 r3=0000000d dg=06ce92ff | args 50001020 1f40 f97b2a88 1 fffffff1
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 36 mode 0: stock st=0 r3=0000000d dg=7bb4e9a3 | rebuilt st=0 r3=0000000d dg=7bb4e9a3 | args 50001010 1f40 0 6c9 f
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 37 mode 0: stock st=0 r3=0000000c dg=f076551e | rebuilt st=0 r3=0000000c dg=f076551e | args 50001020 1f40 0 f56afe5d fffffffd
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 38 mode 0: stock st=0 r3=0000000d dg=f43a4ba2 | rebuilt st=0 r3=0000000d dg=f43a4ba2 | args 50001020 1f40 5 4000 131dbdcf
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 39 mode 0: stock st=0 r3=0000000d dg=c38e9210 | rebuilt st=0 r3=0000000d dg=c38e9210 | args 50001010 1f40 500497ec 200000 2
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 40 mode 0: stock st=0 r3=0000000c dg=f8cdfac1 | rebuilt st=0 r3=0000000c dg=f8cdfac1 | args 50001020 1f40 b b 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 41 mode 0: stock st=0 r3=0000000c dg=e24674d3 | rebuilt st=0 r3=0000000c dg=e24674d3 | args 50001020 1f40 fffffff1 75de1b60 cfd
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 42 mode 0: stock st=0 r3=0000000d dg=81dd7397 | rebuilt st=0 r3=0000000d dg=81dd7397 | args 50001020 1f40 10000 0 3
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 43 mode 0: stock st=0 r3=0000000c dg=a7011674 | rebuilt st=0 r3=0000000c dg=a7011674 | args 50001020 1f40 22e2123 500509d8 500361c8
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 44 mode 0: stock st=0 r3=00000009 dg=88b6c3bc | rebuilt st=0 r3=00000009 dg=88b6c3bc | args 50001020 1f40 d 400000 fffffff8
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 45 mode 0: stock st=0 r3=0000000c dg=2a62e4a8 | rebuilt st=0 r3=0000000c dg=2a62e4a8 | args 50001020 1f40 0 fffffff3 20000000
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 46 mode 0: stock st=0 r3=00000003 dg=ab423df4 | rebuilt st=0 r3=00000003 dg=ab423df4 | args 50001020 1f40 3 ffffffff 26a1f895
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 47 mode 0: stock st=0 r3=0000000d dg=9a2441bb | rebuilt st=0 r3=0000000d dg=9a2441bb | args 50001010 1f40 0 0 39ef34bd
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 48 mode 0: stock st=0 r3=0000000d dg=f3733e1c | rebuilt st=0 r3=0000000d dg=f3733e1c | args 50001020 1f40 8be37be5 50010814 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 49 mode 0: stock st=0 r3=0000000d dg=cc03ff99 | rebuilt st=0 r3=0000000d dg=cc03ff99 | args 50001020 1f40 2 a60 9c4f7ca3
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 50 mode 0: stock st=0 r3=0000000c dg=584739ca | rebuilt st=0 r3=0000000c dg=584739ca | args 50001020 1f40 0 b 8011759e
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 51 mode 0: stock st=0 r3=0000000d dg=0172a9a6 | rebuilt st=0 r3=0000000d dg=0172a9a6 | args 50001020 1f40 d fffffff5 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 52 mode 0: stock st=0 r3=0000000d dg=cbe567d5 | rebuilt st=0 r3=0000000d dg=cbe567d5 | args 50001020 1f40 63f97711 fffffff3 2000000
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 53 mode 0: stock st=0 r3=0000000c dg=6136ca91 | rebuilt st=0 r3=0000000c dg=6136ca91 | args 50001020 1f40 0 0 394
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 54 mode 0: stock st=0 r3=0000000c dg=65b72e1a | rebuilt st=0 r3=0000000c dg=65b72e1a | args 50001020 1f40 0 4 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 55 mode 0: stock st=0 r3=00000009 dg=632178e5 | rebuilt st=0 r3=00000009 dg=632178e5 | args 50001020 1f40 0 fffffff3 4
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 56 mode 0: stock st=0 r3=0000000c dg=7ad92baa | rebuilt st=0 r3=0000000c dg=7ad92baa | args 50001020 1f40 80 500724cc 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 57 mode 0: stock st=0 r3=0000000c dg=2c347240 | rebuilt st=0 r3=0000000c dg=2c347240 | args 50001020 1f40 10000000 0 0
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+AT _yylex_CPP                               trial 58 mode 0: stock st=0 r3=00000003 dg=d9f33698 | rebuilt st=0 r3=00000003 dg=d9f33698 | args 50001020 1f40 4 2 6
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000000 -> 00000000]
+SPEC _ResetPreprocessor: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _yylex_CPP                               trial 59 mode 0: stock st=0 r3=0000000c dg=83a64e9a | rebuilt st=0 r3=0000000c dg=83a64e9a | args 50001020 1f40 4 50076d68 7fffff
+IMP _yylex_CPP                               live 40/60 trials (0 ended in a fault in both images), 200 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+AT _ResetPreprocessor                       trial 0 mode 0: stock st=10 r3=00000000 dg=90cc6bc4 | rebuilt st=10 r3=00000000 dg=90cc6bc4 | args c 5 0 0 c77d90ed
+AT _ResetPreprocessor                       trial 1 mode 0: stock st=10 r3=00000000 dg=20b8d998 | rebuilt st=10 r3=00000000 dg=20b8d998 | args 2 0 0 dca6d83c 0
+AT _ResetPreprocessor                       trial 2 mode 0: stock st=10 r3=00000000 dg=f6b11eda | rebuilt st=10 r3=00000000 dg=f6b11eda | args 3a6d2cca 3 fffffff5 3 5004e728
+AT _ResetPreprocessor                       trial 3 mode 0: stock st=10 r3=00000000 dg=d708064e | rebuilt st=10 r3=00000000 dg=d708064e | args 0 bf307f64 b 50048808 3e94f32a
+AT _ResetPreprocessor                       trial 4 mode 0: stock st=10 r3=00000000 dg=edec9ae2 | rebuilt st=10 r3=00000000 dg=edec9ae2 | args 2000000 62420225 0 e 10
+AT _ResetPreprocessor                       trial 5 mode 0: stock st=10 r3=00000000 dg=cd75ff74 | rebuilt st=10 r3=00000000 dg=cd75ff74 | args c43d7bd3 0 0 0 5007c1f8
+AT _ResetPreprocessor                       trial 6 mode 0: stock st=10 r3=00000000 dg=9a5dd15f | rebuilt st=10 r3=00000000 dg=9a5dd15f | args 0 0 5 b 0
+AT _ResetPreprocessor                       trial 7 mode 0: stock st=10 r3=00000000 dg=c42ffdd8 | rebuilt st=10 r3=00000000 dg=c42ffdd8 | args 500413d4 10 0 20000000 0
+AT _ResetPreprocessor                       trial 8 mode 0: stock st=10 r3=00000000 dg=1386779d | rebuilt st=10 r3=00000000 dg=1386779d | args f98f81e6 b 5004ec6c 62e a2ac8ecc
+AT _ResetPreprocessor                       trial 9 mode 0: stock st=10 r3=00000000 dg=c39e405c | rebuilt st=10 r3=00000000 dg=c39e405c | args 0 0 a 15b5662b 0
+AT _ResetPreprocessor                       trial 10 mode 0: stock st=10 r3=00000000 dg=9399a873 | rebuilt st=10 r3=00000000 dg=9399a873 | args a8dc7bd5 500614f0 0 316848f2 5007c22c
+AT _ResetPreprocessor                       trial 11 mode 0: stock st=10 r3=00000000 dg=c8b57f92 | rebuilt st=10 r3=00000000 dg=c8b57f92 | args 0 4e2 e2d 1ffffff 40000000
+AT _ResetPreprocessor                       trial 12 mode 0: stock st=10 r3=00000000 dg=f8973827 | rebuilt st=10 r3=00000000 dg=f8973827 | args d76 a 0 50030bac 0
+AT _ResetPreprocessor                       trial 13 mode 0: stock st=10 r3=00000000 dg=b05f036c | rebuilt st=10 r3=00000000 dg=b05f036c | args 50063244 11b5dd74 fffffff6 0 5003eff8
+AT _ResetPreprocessor                       trial 14 mode 0: stock st=10 r3=00000000 dg=27cced26 | rebuilt st=10 r3=00000000 dg=27cced26 | args 0 50026290 0 f fad
+AT _ResetPreprocessor                       trial 15 mode 0: stock st=10 r3=00000000 dg=9a0898f9 | rebuilt st=10 r3=00000000 dg=9a0898f9 | args f 10 0 0 3fff
+AT _ResetPreprocessor                       trial 16 mode 0: stock st=10 r3=00000000 dg=b59e57c8 | rebuilt st=10 r3=00000000 dg=b59e57c8 | args e b 37 0 10
+AT _ResetPreprocessor                       trial 17 mode 0: stock st=10 r3=00000000 dg=22c329aa | rebuilt st=10 r3=00000000 dg=22c329aa | args 5005a5f0 50014e68 10000000 fffffff3 fffffffa
+AT _ResetPreprocessor                       trial 18 mode 0: stock st=10 r3=00000000 dg=f8c6ed93 | rebuilt st=10 r3=00000000 dg=f8c6ed93 | args 8d7d5387 4 fffffff8 0 fffffffa
+AT _ResetPreprocessor                       trial 19 mode 0: stock st=10 r3=00000000 dg=7b2edaa1 | rebuilt st=10 r3=00000000 dg=7b2edaa1 | args 67f1f0ac 0 2000000 0 5002ffb4
+AT _ResetPreprocessor                       trial 20 mode 0: stock st=10 r3=00000000 dg=0e76630b | rebuilt st=10 r3=00000000 dg=0e76630b | args 0 dbd 8 e 0
+AT _ResetPreprocessor                       trial 21 mode 0: stock st=10 r3=00000000 dg=c686bc45 | rebuilt st=10 r3=00000000 dg=c686bc45 | args 400000 50068ba8 0 40000 95d6bdfc
+AT _ResetPreprocessor                       trial 22 mode 0: stock st=10 r3=00000000 dg=eea479a0 | rebuilt st=10 r3=00000000 dg=eea479a0 | args fffffff3 b fffffff6 69a fff46357
+AT _ResetPreprocessor                       trial 23 mode 0: stock st=10 r3=00000000 dg=f270230c | rebuilt st=10 r3=00000000 dg=f270230c | args 0 fffffffc c 20 d74
+AT _ResetPreprocessor                       trial 24 mode 0: stock st=10 r3=00000000 dg=27b9d175 | rebuilt st=10 r3=00000000 dg=27b9d175 | args 100000 4 f 400 0
+AT _ResetPreprocessor                       trial 25 mode 0: stock st=10 r3=00000000 dg=19143988 | rebuilt st=10 r3=00000000 dg=19143988 | args 0 0 fffffff2 e 6bc452f7
+AT _ResetPreprocessor                       trial 26 mode 0: stock st=10 r3=00000000 dg=7dac6586 | rebuilt st=10 r3=00000000 dg=7dac6586 | args 0 2000000 7ff a c
+AT _ResetPreprocessor                       trial 27 mode 0: stock st=10 r3=00000000 dg=9012d3f5 | rebuilt st=10 r3=00000000 dg=9012d3f5 | args a 118e0f92 0 b5f55017 d566c822
+AT _ResetPreprocessor                       trial 28 mode 0: stock st=10 r3=00000000 dg=480f829d | rebuilt st=10 r3=00000000 dg=480f829d | args 185 10000 0 fffffff 0
+AT _ResetPreprocessor                       trial 29 mode 0: stock st=10 r3=00000000 dg=ee049cbe | rebuilt st=10 r3=00000000 dg=ee049cbe | args 0 46 3566d1e5 40000 7
+AT _ResetPreprocessor                       trial 30 mode 0: stock st=10 r3=00000000 dg=8ebc0517 | rebuilt st=10 r3=00000000 dg=8ebc0517 | args 0 0 9 5004fdfc fffffff5
+AT _ResetPreprocessor                       trial 31 mode 0: stock st=10 r3=00000000 dg=bf544a8e | rebuilt st=10 r3=00000000 dg=bf544a8e | args f 50 500727f4 c 1
+AT _ResetPreprocessor                       trial 32 mode 0: stock st=10 r3=00000000 dg=ea7f89d7 | rebuilt st=10 r3=00000000 dg=ea7f89d7 | args 0 2 1 0 fffffff5
+AT _ResetPreprocessor                       trial 33 mode 0: stock st=10 r3=00000000 dg=d265c822 | rebuilt st=10 r3=00000000 dg=d265c822 | args 0 2 935 895539e1 8179c60a
+AT _ResetPreprocessor                       trial 34 mode 0: stock st=10 r3=00000000 dg=ebf06258 | rebuilt st=10 r3=00000000 dg=ebf06258 | args 7d2ba950 1 0 2d93edb1 0
+AT _ResetPreprocessor                       trial 35 mode 0: stock st=10 r3=00000000 dg=b136abe9 | rebuilt st=10 r3=00000000 dg=b136abe9 | args 0 0 0 cf69e350 8
+AT _ResetPreprocessor                       trial 36 mode 0: stock st=10 r3=00000000 dg=53e4e39a | rebuilt st=10 r3=00000000 dg=53e4e39a | args 4000000 0 8 5006d4f4 8000
+AT _ResetPreprocessor                       trial 37 mode 0: stock st=10 r3=00000000 dg=cb717164 | rebuilt st=10 r3=00000000 dg=cb717164 | args 2 0 fffffff9 0 10
+AT _ResetPreprocessor                       trial 38 mode 0: stock st=10 r3=00000000 dg=178d3bc1 | rebuilt st=10 r3=00000000 dg=178d3bc1 | args b3a3518e fffffff2 1 5003ee28 0
+AT _ResetPreprocessor                       trial 39 mode 0: stock st=10 r3=00000000 dg=a98da2c0 | rebuilt st=10 r3=00000000 dg=a98da2c0 | args d87 3fff e74d499f 50070c08 0
+AT _ResetPreprocessor                       trial 40 mode 0: stock st=10 r3=00000000 dg=3d898eb9 | rebuilt st=10 r3=00000000 dg=3d898eb9 | args 0 fffffffa 0 0 0
+AT _ResetPreprocessor                       trial 41 mode 0: stock st=10 r3=00000000 dg=6e0c8ee5 | rebuilt st=10 r3=00000000 dg=6e0c8ee5 | args 0 a7c 659 0 fffffff9
+AT _ResetPreprocessor                       trial 42 mode 0: stock st=10 r3=00000000 dg=c6ef899e | rebuilt st=10 r3=00000000 dg=c6ef899e | args 216ca76 200000 4000000 8 fffffffc
+AT _ResetPreprocessor                       trial 43 mode 0: stock st=10 r3=00000000 dg=81670d75 | rebuilt st=10 r3=00000000 dg=81670d75 | args 0 90e 3 a 0
+AT _ResetPreprocessor                       trial 44 mode 0: stock st=10 r3=00000000 dg=2f2c7bb3 | rebuilt st=10 r3=00000000 dg=2f2c7bb3 | args 1fff 9 fffff fffffff0 5006393c
+AT _ResetPreprocessor                       trial 45 mode 0: stock st=10 r3=00000000 dg=67f47b7a | rebuilt st=10 r3=00000000 dg=67f47b7a | args e14671d6 1000 f e 0
+AT _ResetPreprocessor                       trial 46 mode 0: stock st=10 r3=00000000 dg=cb67b031 | rebuilt st=10 r3=00000000 dg=cb67b031 | args 0 b5ec7996 5 0 50042c8c
+AT _ResetPreprocessor                       trial 47 mode 0: stock st=10 r3=00000000 dg=df748051 | rebuilt st=10 r3=00000000 dg=df748051 | args 50074080 1 10 0 25d
+AT _ResetPreprocessor                       trial 48 mode 0: stock st=10 r3=00000000 dg=7b91b9ad | rebuilt st=10 r3=00000000 dg=7b91b9ad | args 5003bdfc fff 7ffffff 0 0
+AT _ResetPreprocessor                       trial 49 mode 0: stock st=10 r3=00000000 dg=91367b67 | rebuilt st=10 r3=00000000 dg=91367b67 | args 0 5002aec0 c 0 0
+AT _ResetPreprocessor                       trial 50 mode 0: stock st=10 r3=00000000 dg=93784682 | rebuilt st=10 r3=00000000 dg=93784682 | args 0 20000 a9d 80000 5007a428
+AT _ResetPreprocessor                       trial 51 mode 0: stock st=10 r3=00000000 dg=a18f3310 | rebuilt st=10 r3=00000000 dg=a18f3310 | args 0 0 81176ae9 4 50060f28
+AT _ResetPreprocessor                       trial 52 mode 0: stock st=10 r3=00000000 dg=f727f791 | rebuilt st=10 r3=00000000 dg=f727f791 | args 2 89da25ce 0 cb6 400
+AT _ResetPreprocessor                       trial 53 mode 0: stock st=10 r3=00000000 dg=3884829e | rebuilt st=10 r3=00000000 dg=3884829e | args 5003f1bc d 0 a6a9fc2a 3
+AT _ResetPreprocessor                       trial 54 mode 0: stock st=10 r3=00000000 dg=e7599b93 | rebuilt st=10 r3=00000000 dg=e7599b93 | args 5866edc5 500491ac 7e1fe21a d2e9547f 6
+AT _ResetPreprocessor                       trial 55 mode 0: stock st=10 r3=00000000 dg=c6f21f50 | rebuilt st=10 r3=00000000 dg=c6f21f50 | args 24ef786a 0 0 9c6 0
+AT _ResetPreprocessor                       trial 56 mode 0: stock st=10 r3=00000000 dg=e0133e31 | rebuilt st=10 r3=00000000 dg=e0133e31 | args 3e1 4be 1 4000 fffffffb
+AT _ResetPreprocessor                       trial 57 mode 0: stock st=10 r3=00000000 dg=59ac1920 | rebuilt st=10 r3=00000000 dg=59ac1920 | args 5 50078a94 6 79729637 654e7974
+AT _ResetPreprocessor                       trial 58 mode 0: stock st=10 r3=00000000 dg=2b4e28ea | rebuilt st=10 r3=00000000 dg=2b4e28ea | args 6 b 0 0 4000
+AT _ResetPreprocessor                       trial 59 mode 0: stock st=10 r3=00000000 dg=9a635dd4 | rebuilt st=10 r3=00000000 dg=9a635dd4 | args 33e45d68 fffffffa 10 50051d1c 9
+IMP _ResetPreprocessor                       live 0/60 trials (60 ended in a fault in both images), 0 calls, imports: -
+UNINF _ResetPreprocessor                       97b884d4 (-->i) every one of 60 trials ended in a signal in both images
+lazystock2: 300 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 2 of 5 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 3 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

@@ -1,0 +1,8 @@
+%version~120^gl_PointCoord^
+%version~110^gl_PointCoord^
+gl_PointCoord^
+%version~120^gl_FragCoord^
+%version~120^transpose^
+%version~110^transpose^
+%version~120^outerProduct^
+%version~120^foo^

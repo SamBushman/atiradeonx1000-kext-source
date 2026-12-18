@@ -1,0 +1,64 @@
+interposer: argument counts for 2 of 6 imports
+interposer: imports: realloc=2(builtin) free=1(builtin) malloc=1(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 calloc=2(builtin)
+interposer: 6 stock slots, 6 rebuilt slots, 6 distinct imports
+SPEC _InitCPP: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _InitCPP                                 trial 0 mode 0: stock st=11 r3=00000000 dg=db110a1a | rebuilt st=11 r3=00000000 dg=db110a1a | args 96929a12 50044740 d3ea6c 0 ff281934
+SPEC _InitPreprocessor: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+AT _InitCPP                                 trial 1 mode 0: stock st=11 r3=00000000 dg=a5d0c039 | rebuilt st=11 r3=00000000 dg=a5d0c039 | args 5004ffc8 50058978 e 1 af391049
+IMP _InitCPP                                 live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF _InitCPP                                 97b86060 (-->i) every one of 2 trials ended in a signal in both images
+DT _InitPreprocessor                        trial 0 mode 0: stock st=0 r3=00000000 dg=1c49c44c | rebuilt st=0 r3=00000000 dg=4ce44caf | args 8 2d3 ffffffff be069efa 1ffffff
+   arena+4d000: stock 00000158 rebuilt 00000160
+   arena+4d168: stock 00000011 rebuilt 0000006e
+SPEC _ScanFromString: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+DT _InitPreprocessor                        trial 1 mode 0: stock st=0 r3=00000000 dg=b98ed91a | rebuilt st=0 r3=00000000 dg=a2c83ce7 | args 16a 2474d706 7bd23ef 5000b550 0
+   arena+4d000: stock 00000158 rebuilt 00000160
+   arena+4d168: stock 50008960 rebuilt 0000006e
+IMP _InitPreprocessor                        live 2/2 trials (0 ended in a fault in both images), 12 calls, imports: malloc
+DIFF _InitPreprocessor                        97b88598 (-->i, 2 trials: 2 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000000 f1=0000000000000000 dg=1c49c44c | rebuilt st=0 r3=00000000 f1=0000000000000000 dg=4ce44caf | args 8 2d3 ffffffff be069efa 1ffffff | dargs 7ff0000000000000 fff8000000000000 fff8000000000000 3fe0000000000000 | calls 6/6 trace ee9146c5/a852d96d mask 0000000000000004/0000000000000004
+AT _ScanFromString                          trial 0 mode 0: stock st=10 r3=00000000 dg=7ddb76bc | rebuilt st=10 r3=00000000 dg=7ddb76bc | args 500554c4 3 5005e0fc 80000000 ffffff
+SPEC _yylex_CPP: graph spec APPLIED
+AT _ScanFromString                          trial 1 mode 0: stock st=10 r3=00000000 dg=86883adb | rebuilt st=10 r3=00000000 dg=86883adb | args 5006fbd0 b39d48b2 e639d5e 0 d
+IMP _ScanFromString                          live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF _ScanFromString                          97b88af4 (i->i) every one of 2 trials ended in a signal in both images
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000078 -> 00000078]
+  [R watch0+0 raw 00000078 -> 00000078]
+  [S watch0+0 raw 00000000 -> 00000000]
+DT _yylex_CPP                               trial 0 mode 0: stock st=0 r3=0000000c dg=732a9e6c | rebuilt st=0 r3=0000186b dg=33d8fe4f | args 50001020 1f40 4 0 0
+   arena+01020: stock 6f757465 rebuilt 6d617432
+   arena+01024: stock 7250726f rebuilt 205f626b
+   arena+01028: stock 64756374 rebuilt 5f747261
+   arena+0102c: stock 00000000 rebuilt 6e73706f
+   arena+01030: stock 00000000 rebuilt 7365286d
+   arena+01034: stock 00000000 rebuilt 61743220
+   arena+01038: stock 00000000 rebuilt 6d297b72
+   arena+0103c: stock 00000000 rebuilt 65747572
+   arena+01040: stock 00000000 rebuilt 6e206d61
+   arena+01044: stock 00000000 rebuilt 7432286d
+  [S watch0+0 raw 00000000 -> 00000000]
+  [R watch0+0 raw 00000078 -> 00000078]
+  [R watch0+0 raw 00000078 -> 00000078]
+  [S watch0+0 raw 00000000 -> 00000000]
+SPEC _ResetPreprocessor: NO func block in the graph spec: RANDOM ARENA (not in-domain)
+DT _yylex_CPP                               trial 1 mode 0: stock st=0 r3=0000000c dg=52cbb110 | rebuilt st=0 r3=0000186b dg=25c869da | args 50001020 1f40 0 80000 100
+   arena+01020: stock 6f757465 rebuilt 6d617432
+   arena+01024: stock 7250726f rebuilt 205f626b
+   arena+01028: stock 64756374 rebuilt 5f747261
+   arena+0102c: stock 00000000 rebuilt 6e73706f
+   arena+01030: stock 00000000 rebuilt 7365286d
+   arena+01034: stock 00000000 rebuilt 61743220
+   arena+01038: stock 00000000 rebuilt 6d297b72
+   arena+0103c: stock 00000000 rebuilt 65747572
+   arena+01040: stock 00000000 rebuilt 6e206d61
+   arena+01044: stock 00000000 rebuilt 7432286d
+IMP _yylex_CPP                               live 2/2 trials (0 ended in a fault in both images), 10 calls, imports: malloc pthread_mutex_unlock pthread_mutex_lock
+DIFF _yylex_CPP                               97b89cd0 (in->v, 2 trials: 2 differ, 0 agree) trial 0 mode 0: stock st=0 r3=0000000c f1=0000000000000000 dg=732a9e6c | rebuilt st=0 r3=0000186b f1=0000000000000000 dg=33d8fe4f | args 50001020 1f40 4 0 0 | dargs 0000000000000000 3ff0000000000000 3ffac00000000000 4012000000000000 | calls 5/0 trace 99b3495b/00000000 mask 000000000000001c/0000000000000000
+AT _ResetPreprocessor                       trial 0 mode 0: stock st=10 r3=00000000 dg=596fee6f | rebuilt st=10 r3=00000000 dg=596fee6f | args c 5 0 0 c77d90ed
+AT _ResetPreprocessor                       trial 1 mode 0: stock st=10 r3=00000000 dg=fd3546f6 | rebuilt st=10 r3=00000000 dg=fd3546f6 | args 2 0 0 dca6d83c 0
+IMP _ResetPreprocessor                       live 0/2 trials (2 ended in a fault in both images), 0 calls, imports: -
+UNINF _ResetPreprocessor                       97b884d4 (-->i) every one of 2 trials ended in a signal in both images
+lazystock2: 6 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 2 of 5 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 5 functions, 10 trials (each: stock twice + rebuilt); 2 differ, 3 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
