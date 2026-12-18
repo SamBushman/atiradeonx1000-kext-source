@@ -631,15 +631,16 @@ static void load_graphspec(const char *path) {
               else if (gk == GG_CALL && nt >= 3) { gcopy(g->name, sizeof g->name, tok[1], "name"); char cb[GTXT]; cb[0] = 0; for (int i = 2; i < nt; i++) { if (strlen(cb) + strlen(tok[i]) + 2 >= sizeof cb) { fprintf(stderr, "graph spec: gcall too long\n"); exit(2); } strcat(cb, tok[i]); strcat(cb, " "); } g->text = gdupt(cb); }
               else { gcopy(g->name, sizeof g->name, tok[1], "name");
                   if (gk == GG_COPY && nt >= 3) gcopy(g->tname, sizeof g->tname, tok[2], "tname");
-                  if (gk == GG_PTR && nt >= 3) { gcopy(g->tname, sizeof g->tname, tok[2], "tname"); if (nt >= 4) g->pct = (unsigned)atoi(tok[3]); }
-                  if (gk == GG_SET && nt >= 3) g->a = gnum(tok[2]);
+                  if (gk == GG_PTR && nt >= 3) { gcopy(g->tname, sizeof g->tname, tok[2], "tname"); if (nt >= 4) g->pct = (unsigned)atoi(tok[3]); if (nt >= 5) g->a = gnum(tok[4]); }   /* gptr NAME TYPE [PCT [DELTA]] */
+                  if (gk == GG_SET && nt >= 3 && tok[2][0] == '&') { g->kind = GG_PTR; gcopy(g->tname, sizeof g->tname, tok[2] + 1, "tname"); g->pct = 100; g->a = nt >= 4 ? gnum(tok[3]) : 0; }   /* gset NAME &TYPE [DELTA]: the cell (data symbol or @cell) = address of a fresh TYPE node built per trial, translated per image */
+                  else if (gk == GG_SET && nt >= 3) g->a = gnum(tok[2]);
                   if (gk == GG_WATCH && nt >= 3) g->a = gnum(tok[2]);
                   if (gk == GG_ENV && nt >= 3) g->text = gdupt(tok[2]); }
               ct = NULL; continue; } }
         if (!strcmp(tok[0], "func") && nt >= 2) { if (ngfuncs >= (int)(sizeof gfuncs / sizeof *gfuncs)) { fprintf(stderr, "graph spec: too many funcs\n"); exit(2); } cf = &gfuncs[ngfuncs++]; memset(cf, 0, sizeof *cf); gcopy(cf->name, sizeof cf->name, tok[1], "name"); ct = NULL; continue; }
         if (cf && !strcmp(tok[0], "arg") && nt >= 3) {
             garg_t *a = &cf->a[cf->na++]; memset(a, 0, sizeof *a); a->n = atoi(tok[1]); a->pct = 100;
-            if (!strcmp(tok[2], "ptr") && nt >= 4) { a->kind = GA_PTR; gcopy(a->tname, sizeof a->tname, tok[3], "tname"); if (nt >= 5) a->pct = atoi(tok[4]); }
+            if (!strcmp(tok[2], "ptr") && nt >= 4) { a->kind = GA_PTR; gcopy(a->tname, sizeof a->tname, tok[3], "tname"); if (nt >= 5) a->pct = atoi(tok[4]);  if (nt >= 6) a->a = gnum(tok[5]); /* arg N ptr TYPE [PCT [DELTA]]: DELTA (e.g. +3) is added to the built object's address: an unaligned/interior pointer, same in both images */ }
             else if (!strcmp(tok[2], "int") && nt >= 5) { a->kind = GA_INT; a->a = gnum(tok[3]); a->b = gnum(tok[4]); }
             else if (!strcmp(tok[2], "pick")) { a->kind = GA_PICK; for (int i = 3; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }
             else if (!strcmp(tok[2], "rand")) a->kind = GA_RAND; else if (!strcmp(tok[2], "null")) a->kind = GA_NULL;
@@ -777,7 +778,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             *gaddr(g->name) = res; if (getenv("FNFUZZ_GCALLDUMP")) fprintf(stderr, "  [%s gcall %s(%x %x %x %x) -> %x -> %s]\n", cur_img ? "R" : "S", fn, av[0], av[1], av[2], av[3], res, g->name); }
         for (int k = 0; k < f->na; k++) { garg_t *a = &f->a[k]; if (a->n < 0 || a->n >= 16) continue; unsigned *slot = a->n < 8 ? &ia[a->n] : &sa[a->n - 8];
             switch (a->kind) {
-            case GA_PTR: *slot = (rnd32() % 100 < (unsigned)a->pct) ? gb_build(gfind_type(a->tname), 0) : 0; break;
+            case GA_PTR: *slot = (rnd32() % 100 < (unsigned)a->pct) ? gb_build(gfind_type(a->tname), 0) + a->a : 0; break;
             case GA_INT: *slot = grange(a->a, a->b); break;
             case GA_PICK: *slot = a->v[rnd32() % a->nv]; break;
             case GA_RAND: *slot = rnd32(); break;
@@ -812,7 +813,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
         for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->func[0] && strcmp(g->func, name)) continue;
             switch (g->kind) {
             case GG_COPY: { gtype_t *t = gfind_type(g->tname); unsigned src = gb_build(t, 0); memcpy(gaddr(g->name), (void *)src, t->size); break; }
-            case GG_PTR: *gaddr(g->name) = (rnd32() % 100 < g->pct) ? gb_build(gfind_type(g->tname), 0) : 0; break;
+            case GG_PTR: *gaddr(g->name) = (rnd32() % 100 < g->pct) ? gb_build(gfind_type(g->tname), 0) + g->a : 0; break;
             case GG_SET: *gaddr(g->name) = g->a; break;
             case GG_POKE: { unsigned base = *gaddr(g->name); if (base < 0x1000 || (base & 3)) { fprintf(stderr, "graph spec: gpoke %s: the object it points to is NULL/misaligned (%08x) in %s\n", g->name, base, cur_img ? "rebuilt" : "stock"); _exit(9); } *(unsigned *)(base + g->a) = g->pct ? (unsigned)gnum(g->text) : gb_build(gfind_type(g->tname), 0); break; }
             case GG_WATCHP: if (ncur_watch < 8) { static int chs[8][4]; int *ch = chs[ncur_watch]; int nc = 0; char tb[64]; snprintf(tb, sizeof tb, "%s", g->text); for (char *t = strtok(tb, ","); t && nc < 4; t = strtok(NULL, ",")) { if (!strcmp(t, "-")) continue; ch[nc++] = (int)gnum(t); }   /* "-" = no chain: the words at *(@CELL or data word) + FINALOFF, e.g. the heap struct `_cpp` points at */ cur_watch[ncur_watch].p = gaddr(g->name); cur_watch[ncur_watch].words = (int)g->a; cur_watch[ncur_watch].chain = ch; cur_watch[ncur_watch].nchain = nc; cur_watch[ncur_watch].fin = (int)g->pct; cur_watch[ncur_watch].nodig = g->text2 != NULL; ncur_watch++; } break;
