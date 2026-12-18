@@ -633,6 +633,10 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         words[w] = 0
         for k in range(4): words[w] |= conc['mem'].get(w + k, 0) << (8 * (3 - k))
     bases = {v for k, v in conc['regs'].items() if inA(v)}
+    for w_ in {a_ & ~3 for a_ in datab}:                         # a global data cell the model sets to an arena address: the spec builds a node there and the cell gets `gset NAME &TYPE` (cov8)
+        v_ = 0
+        for k_ in range(4): v_ |= (datab.get(w_ + k_) if datab.get(w_ + k_) is not None else (img.byte(w_ + k_) or 0)) << (8 * (3 - k_))
+        if inA(v_): bases.add(v_ & ~3)
     bases |= {v for vl in rets.values() for v in vl if inA(v) and v & 3 == 0}      # a callee returning a model pointer: the spec builds a node there and the forced return becomes `*TYPE` (fnfuzz cov4)
     changed = True
     while changed:
@@ -660,16 +664,16 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     if len(slots) > 16: slot_fail += [(0, a) for a in list(slots)[16:]]; slots = dict(list(slots.items())[:16])
     emitted_ = set()
     for i, b in enumerate(bl):
-        if b & 3: ln.append('# UNALIGNED-BASE 0x%x: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state' % b)
+        bb = b & ~3                                              # an unaligned base: the node is built at the aligned address and the ARGUMENT carries the delta (`arg N ptr TYPE 100 +D`, fnfuzz cov8)
         end = bl[i+1] if i + 1 < len(bl) else b + 0x400      # the LAST node may be accessed far beyond 0x40 bytes (it used to be cut at 0x40 and its pointer fields silently dropped)
-        size = max(8, min(end - b, 0x400)); fl = []
+        size = max(8, min(end - bb, 0x400)); fl = []
         for w in sorted(words):
-            if b <= w < b + size:
-                v = words[w]; off = w - b
+            if bb <= w < bb + size:
+                v = words[w]; off = w - bb
                 if w in slots: emitted_.add(w); fl.append('  fnq 0x%x %d 0x%x' % (off, slots[w][0], slots[w][1]))     # the indirect call loads its target from this cell: point it at a recording stub that returns the model's value
                 elif inA(v) and v in names: fl.append('  ptr 0x%x %s' % (off, names[v]))
                 elif v: fl.append('  set 0x%x 0x%x' % (off, v))
-        size = max(size, ((max([w - b for w in words if b <= w < b + size], default=0) + 4 + 7) & ~7))
+        size = max(size, ((max([w - bb for w in words if bb <= w < bb + size], default=0) + 4 + 7) & ~7))
         ln.append('type %s 0x%x' % (names[b], size)); ln += fl
     slot_fail += [(0, a_) for a_ in slots if a_ not in emitted_]          # the cell is in no node the spec builds: it would silently stay 0
     ln += ['# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x%x cell %s' % (pc_, 'unknown' if a_ is None else '0x%x' % a_) for pc_, a_ in slot_fail]
@@ -677,7 +681,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     for k in range(3, 11):
         v = conc['regs'].get(k, 0)
         if (k - 3) in argslots: ln.append('  arg %d fnq %d 0x%x' % (k - 3, argslots[k - 3][0], argslots[k - 3][1]))      # the callee calls this argument: a recording stub that returns the model's value
-        elif v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
+        elif v in names: ln.append('  arg %d ptr %s%s' % (k - 3, names[v], (' 100 +%d' % (v & 3)) if v & 3 else ''))      # an unaligned base: node at the aligned address, +delta on the argument (cov8)
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
         elif k in conc['regs'] and (k in conc.get('_homeargs', {}) or k - 3 < (conc.get('_arity') if conc.get('_arity') is not None else 0)): ln.append('  arg %d pick 0x0' % (k - 3))      # the model needs a ZERO here: without this line the harness draws a random argument
     data_lines = []; unresolved = []
@@ -692,7 +696,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         if not chg: continue
         ra = rebuilt_data_addr(img, nm, w)
         if ra is None: unresolved.append(w); ln.append('# NEEDS-DATA-MAP: stock 0x%x := 0x%08x (no rebuilt address found)' % (w, val)); continue
-        nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append('gset %s 0x%x' % (nme, val))
+        nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append(('gset %s &%s%s' % (nme, names[val & ~3], (' +%d' % (val & 3)) if val & 3 else '')) if inA(val) and (val & ~3) in names else 'gset %s 0x%x' % (nme, val))
     outs = {}; left = {}                                        # initial stack bytes the path reads: attribute each to the LAST earlier call that was passed a stack address covering it (an out-parameter the callee writes)
     for o_, b_ in sorted(stackb.items()):
         best = None

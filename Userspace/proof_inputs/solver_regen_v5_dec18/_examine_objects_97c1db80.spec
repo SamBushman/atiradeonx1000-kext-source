@@ -4,11 +4,10 @@ type SR__examine_objects_97c1db80_N0 0x400
 type SR__examine_objects_97c1db80_N1 0x400
   ptr 0x10 SR__examine_objects_97c1db80_N0
   set 0x14 0x1
-# UNALIGNED-BASE 0x4000ffe3: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
 type SR__examine_objects_97c1db80_N2 0x400
 func _examine_objects
   arg 0 pick 0x0
-  arg 1 ptr SR__examine_objects_97c1db80_N2
+  arg 1 ptr SR__examine_objects_97c1db80_N2 100 +3
   arg 2 pick 0x1
 # CALLRET at 0x97c1d9dc returns 0x40009f80 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97c1da1c returns 0xf0000940 (stubbed in the stock replay; the real callee decides in the differential)

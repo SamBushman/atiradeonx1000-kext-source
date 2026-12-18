@@ -17,7 +17,7 @@ def parse_spec(path):
         t = l.split()
         if t[0] == 'type': cur = t[1]; types[cur] = dict(size=int(t[2], 0), fields=[]); func = None
         elif t[0] == 'func': func = t[1]; cur = None
-        elif t[0] == 'gset': gsets.append((t[1], int(t[2], 0)))
+        elif t[0] == 'gset': gsets.append((t[1], ('&', t[2][1:], int(t[3], 0) if len(t) > 3 else 0) if t[2].startswith('&') else int(t[2], 0)))
         elif l.startswith('  ') and cur: types[cur]['fields'].append(t)
         elif l.startswith('  ') and func and t[0] == 'arg':
             args[int(t[1])] = t[2:]
@@ -57,7 +57,7 @@ def run(spec, cmd, img, entry, target, datafile):
     try:
         for k, a in args.items():
             if k >= 8: uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), int(a[1], 0).to_bytes(4, 'big')); continue
-            if a[0] == 'ptr': regs[3 + k] = build(a[1])
+            if a[0] == 'ptr': regs[3 + k] = build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
             elif a[0] == 'fnq': fnq[int(a[1])] = [int(x, 0) for x in a[2:]]; regs[3 + k] = 0xe0000000 + 0x10 * int(a[1])
             else: return 'SELF-UNSUPPORTED(arg %s)' % a[0]
@@ -69,7 +69,7 @@ def run(spec, cmd, img, entry, target, datafile):
                 q = l.split()
                 if len(q) == 3: dm[q[0]] = int(q[1], 16)
         for nme, v in gsets:
-            if nme in dm: w32(dm[nme], v)
+            if nme in dm: w32(dm[nme], (build(v[1]) + v[2]) if isinstance(v, tuple) else v)
     stubout = {}
     stub = {}                                                   # entry address -> schedule [(n,val)]
     m = re.search(r'FNFUZZ_STUBFN=(\S+)', cmd)

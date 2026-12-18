@@ -40,6 +40,7 @@ for k, line in sorted(cmds.items()):
             n = stock.syms.get(a)
             if n is None: why = 'callee %x has no stock symbol' % a; break
             if hc.get(n, 0) != 1 and ('%s_%08x' % (n, a)) in hn: n = '%s_%08x' % (n, a)       # the head disambiguates same-named static functions with an _<stock addr> suffix
+            if hc.get(n, 0) != 1 and hc.get('_raw_entry_%x' % a, 0) == 1: n = '_raw_entry_%x' % a        # the head names a stock function it keeps without a symbol `_raw_entry_<stock address>`
             if hc.get(n, 0) != 1: why = 'callee %s has no unique head symbol' % n; break
             off = hn[n]
             if any(oa == a for (oa, _n) in outs):

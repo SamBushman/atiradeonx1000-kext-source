@@ -4,6 +4,8 @@ type SR__CPPif_97b870a8_N0 0x400
   ptr 0x20 SR__CPPif_97b870a8_N0
   set 0x34 0xfc
   set 0x138 0x85fe
+type SR__CPPif_97b870a8_N1 0x400
+  ptr 0x0 SR__CPPif_97b870a8_N0
 func _CPPif
   arg 0 pick 0x0
-gset SRD_a7b7c0a4 0x4000b014
+gset SRD_a7b7c0a4 &SR__CPPif_97b870a8_N1

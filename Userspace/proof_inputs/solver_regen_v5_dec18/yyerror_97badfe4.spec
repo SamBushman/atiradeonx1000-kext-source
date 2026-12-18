@@ -2,6 +2,8 @@
 type SR_yyerror_97badfe4_N0 0x400
   set 0x60 0x40250840
 type SR_yyerror_97badfe4_N1 0x400
+  ptr 0x0 SR_yyerror_97badfe4_N2
+type SR_yyerror_97badfe4_N2 0x400
   ptr 0x2c SR_yyerror_97badfe4_N0
   set 0x154 0x80000000
 func yyerror
@@ -13,4 +15,4 @@ func yyerror
   arg 5 pick 0x0
   arg 6 pick 0x0
   arg 7 pick 0x0
-gset SRD_a7b7c0a4 0x4000b014
+gset SRD_a7b7c0a4 &SR_yyerror_97badfe4_N1
