@@ -79,12 +79,17 @@ class State:
         self.cons = []; self.calls = []; self.reads = []; self.steps = 0; self.visits = {}; self.trace = []
     def copy(self):
         s = State.__new__(State); s.r = list(self.r); s.cr = dict(self.cr); s.lr = self.lr; s.ctr = self.ctr; s.mem = self.mem; s.mem0_init = self.mem0_init
-        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.calls = list(self.calls); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); return s
+        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); return s
 
 class Solver:
-    def __init__(self, img, func_entry, func_end):
-        self.img = img; self.entry = func_entry; self.end = func_end; self.ins = img.insns(func_entry, func_end)
+    def __init__(self, img, func_entry, func_end, relax=False):
+        self.relax = relax; self.img = img; self.entry = func_entry; self.end = func_end; self.ins = img.insns(func_entry, func_end)
         self.nfresh = 0
+    def addc(self, st, cond):
+        if self.relax:
+            if not hasattr(st, 'soft'): st.soft = []
+            st.soft.append(cond)
+        else: st.cons.append(cond)
     def fresh(self, name): self.nfresh += 1; return z3.BitVec('%s_%d' % (name, self.nfresh), 32)
     # ---- memory
     def addr_ok(self, st, ea):
@@ -163,6 +168,20 @@ class Solver:
         elif op == 'slw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[1])] << (r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'srw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), z3.LShR(r[R(o[1])], r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'sraw': wr(o[0], r[R(o[1])] >> z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[2])] & BV(0x1f), BV(31)))
+        elif op == 'subfic': wr(o[0], BV(int(o[2], 0)) - r[R(o[1])])
+        elif op == 'lwarx':
+            ea = (r[R(o[2])] if o[1] in ('0', 'r0') else r[R(o[1])] + r[R(o[2])]); wr(o[0], self.load(st, ea, 4)); st.resv = ea
+        elif op in ('stwcx.', 'stwcx'):
+            ea = (r[R(o[2])] if o[1] in ('0', 'r0') else r[R(o[1])] + r[R(o[2])]); self.store(st, ea, r[R(o[0])], 4); st.cr[0] = (z3.BoolVal(False), z3.BoolVal(False), z3.BoolVal(True))   # single thread: the reservation always holds
+        elif op in ('cror', 'crand', 'crxor', 'crnor', 'creqv', 'crandc', 'crorc'):
+            def cb(nm):
+                m = re.match(r'cr(\d)(lt|gt|eq|so|un)$', nm.strip())
+                return int(m.group(1)), {'lt': 0, 'gt': 1, 'eq': 2, 'so': 3, 'un': 3}[m.group(2)]
+            (di, dk), (ai, ak), (bi, bk) = cb(o[0]), cb(o[1]), cb(o[2]); x = self.crbit(st, ai, ak) if ak < 3 else z3.BoolVal(False); y = self.crbit(st, bi, bk) if bk < 3 else z3.BoolVal(False)
+            v = {'cror': z3.Or(x, y), 'crand': z3.And(x, y), 'crxor': z3.Xor(x, y), 'crnor': z3.Not(z3.Or(x, y)), 'creqv': x == y, 'crandc': z3.And(x, z3.Not(y)), 'crorc': z3.Or(x, z3.Not(y))}[op]
+            cur = list(st.cr.get(di, (z3.BoolVal(False),) * 3))
+            if dk < 3: cur[dk] = v
+            st.cr[di] = tuple(cur)
         elif op in ('srawi', 'srawi.'): wr(o[0], r[R(o[1])] >> BV(int(o[2], 0))); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op.endswith('.') else None
         elif op in ('rlwimi', 'rlwimi.'):
             sh, mb, me = int(o[2], 0), int(o[3], 0), int(o[4], 0); mask = 0; b = mb
@@ -251,7 +270,7 @@ class Solver:
         elif op == 'bdnzl': st.lr = BV(nx); return [(st, nx)]       # `bdnzl .+4`: the PIC get-pc idiom; LR := next
         elif op in ('bdnz', 'bdz', 'bdnz+', 'bdnz-', 'bdz+', 'bdz-'):
             st.ctr = st.ctr - BV(1); t = int(a, 0); cond = (st.ctr != BV(0)) if op.startswith('bdnz') else (st.ctr == BV(0))
-            s1 = st.copy(); s1.ctr = st.ctr; s1.cons.append(cond); s2 = st; s2.cons.append(z3.Not(cond))
+            s1 = st.copy(); s1.ctr = st.ctr; self.addc(s1, cond); s2 = st; self.addc(s2, z3.Not(cond))
             return [(s1, t), (s2, nx)]
         elif op == 'blr': return [(st, None)]
         elif op in ('b', 'ba'): return [(st, int(a, 0))]
@@ -260,18 +279,75 @@ class Solver:
             cri = int(o[0][2:]) if o else 0; k = op[1:3]
             lt, gt, eq = [self.crbit(st, cri, j) for j in (0, 1, 2)]
             cond = {'eq': eq, 'ne': z3.Not(eq), 'lt': lt, 'gt': gt, 'le': z3.Not(gt), 'ge': z3.Not(lt), 'nl': z3.Not(lt), 'ng': z3.Not(gt)}[k]
-            s1 = st.copy(); s1.cons.append(cond); s2 = st; s2.cons.append(z3.Not(cond))
+            s1 = st.copy(); self.addc(s1, cond); s2 = st; self.addc(s2, z3.Not(cond))
             return [(s1, None), (s2, nx)]
         elif re.match(r'^b(eq|ne|lt|gt|le|ge|ns|so|nl|ng)(\+|-)?$', op):
             cri = int(o[0][2:]) if len(o) == 2 else 0; t = int(o[-1], 0); k = op[1:3]
             lt, gt, eq = [self.crbit(st, cri, j) for j in (0, 1, 2)]
             cond = {'eq': eq, 'ne': z3.Not(eq), 'lt': lt, 'gt': gt, 'le': z3.Not(gt), 'ge': z3.Not(lt), 'nl': z3.Not(lt), 'ng': z3.Not(gt)}.get(k)
             if cond is None: raise Unsupported(op)
-            s1 = st.copy(); s1.cons.append(cond); s2 = st; s2.cons.append(z3.Not(cond))
+            s1 = st.copy(); self.addc(s1, cond); s2 = st; self.addc(s2, z3.Not(cond))
             return [(s1, t), (s2, nx)]
         else: raise Unsupported(op + ' ' + a)
         return [(st, nx)]
 
+    def cfg_dist(self, target):
+        import collections
+        succ = {}
+        for a, x in self.ins.items():
+            mn = x.mnemonic; nx = a + 4; out = []
+            if mn in ('blr', 'bctr'): out = []
+            elif mn in ('b', 'ba'): out = [int(x.op_str, 0)]
+            elif mn.startswith('b') and mn not in ('bl', 'bla', 'bctrl', 'blrl') and not mn.endswith('lr'):
+                g = re.search(r'(0x[0-9a-f]+)$', x.op_str); out = [nx] + ([int(g.group(1), 16)] if g else [])
+            else: out = [nx]
+            succ[a] = out
+        pred = collections.defaultdict(list)
+        for a, o in succ.items():
+            for t in o: pred[t].append(a)
+        dist = {target: 0}; q = collections.deque([target])
+        while q:
+            u = q.popleft()
+            for v in pred[u]:
+                if v not in dist: dist[v] = dist[u] + 1; q.append(v)
+        return dist
+    def search_relaxed(self, target, max_states=4000, loop_bound=4, deadline=60):
+        """forced-entry search: branch conditions are SOFT. DFS toward the target by CFG distance; at the target maximise the number of satisfied branch conditions, later (nearer the block) conditions weighing more.
+        returns ('SAT', st, model, violated_count, total) | ('UNKNOWN', reason)"""
+        t0 = time.time(); dist = self.cfg_dist(target); work = [(State(), self.entry)]; n = 0; reason = None
+        if self.entry not in dist: return ('UNKNOWN', 'block not CFG-reachable from the function entry')
+        while work:
+            if time.time() - t0 > deadline: return ('UNKNOWN', 'time budget')
+            st, pc = work.pop()
+            while True:
+                if pc == target:
+                    m = None; level = 'hard-memory-constraints'
+                    for level in ('hard-memory-constraints', 'soft-memory-constraints', 'memory-constraints-dropped'):
+                        o = z3.Optimize(); o.set('timeout', 15000)
+                        if level == 'hard-memory-constraints': o.add(*st.cons)
+                        elif level == 'soft-memory-constraints':
+                            for c_ in st.cons: o.add_soft(c_, weight=1)
+                        for k, cnd in enumerate(st.soft): o.add_soft(cnd, weight=k + 1)
+                        for (da, dn) in getattr(st, 'datareads', []):
+                            for k_ in range(dn): o.add_soft(z3.Select(st.mem0_init, BV(da + k_)) == BV(self.img.byte(da + k_) or 0, 8), weight=1)
+                        if o.check() == z3.sat: break
+                    else: break
+                    m = o.model(); viol = sum(1 for cnd in st.soft if not z3.is_true(m.eval(cnd, model_completion=True)))
+                    return ('SAT', st, m, viol, len(st.soft), level)
+                if pc is None or pc not in self.ins or pc not in dist: break
+                c = st.visits.get(pc, 0)
+                if c >= loop_bound: break
+                st.visits[pc] = c + 1; st.trace.append(pc); n += 1
+                if n > max_states: return ('UNKNOWN', 'state budget')
+                try: succ = self.step(st, self.ins[pc])
+                except Unsupported as e: reason = reason or 'unsupported: %s' % e; break
+                except (KeyError, ValueError) as e: reason = reason or 'operand: %s' % e; break
+                nxt = [(s_, t_) for s_, t_ in succ if t_ is not None and t_ in dist]
+                if not nxt: break
+                nxt.sort(key=lambda e: dist[e[1]])
+                for s_, t_ in nxt[1:][::-1]: work.append((s_, t_))
+                st, pc = nxt[0]
+        return ('UNKNOWN', reason or 'no CFG path within bounds')
     def search(self, target, max_states=4000, loop_bound=2, deadline=float(os.environ.get('SOLVE_DEADLINE', '60'))):
         """DFS over paths entry -> target. returns ('SAT', state, model) | ('UNSAT',) | ('UNKNOWN', reason)"""
         t0 = time.time(); work = [(State(), self.entry)]; nstates = 0; reason = None; found_path = False
@@ -317,7 +393,7 @@ def concretize(solver, st, model):
     for ea, n in st.reads:
         a = model.eval(ea, model_completion=True).as_long()
         for k in range(n):
-            if ARENA_LO <= a + k < ARENA_LO + ARENA_SZ:
+            if ARENA_LO <= a + k < ARENA_LO + ARENA_SZ or STACK_TOP - 0x10000 <= a + k < STACK_TOP + 0x10000:
                 mem[a + k] = model.eval(z3.Select(z3.Array('mem0', z3.BitVecSort(32), z3.BitVecSort(8)), z3.BitVecVal(a + k, 32)), model_completion=True).as_long()
     for (da, dn) in getattr(st, 'datareads', []):
         for k in range(dn):
@@ -330,7 +406,7 @@ def concretize(solver, st, model):
 
 def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
     """unicorn replay on the stock image. returns (hit: bool, reason)"""
-    from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED
+    from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_UNMAPPED, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED
     from unicorn.ppc_const import UC_PPC_REG_PC, UC_PPC_REG_LR, UC_PPC_REG_1
     uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 + UC_MODE_BIG_ENDIAN)
     for vm, vs, fo, fs, _nm in img.segs:
@@ -346,7 +422,7 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
     for k, v in conc['regs'].items(): uc.reg_write(UC_PPC_REG_1 + k - 1 if False else 3 + k - 3 and getattr(__import__('unicorn.ppc_const', fromlist=['x']), 'UC_PPC_REG_%d' % k), v)
     import unicorn.ppc_const as pc_
     uc.reg_write(pc_.UC_PPC_REG_1, STACK_TOP); uc.reg_write(UC_PPC_REG_LR, 0xdead0000)
-    state = {'hit': False, 'n': 0, 'why': 'target not executed'}
+    state = {'hit': False, 'n': 0, 'why': 'target not executed', 'seen': {}, 'mapped': []}
     callpcs = {pc for (pc, t, k) in conc['calls']}
     def hook(u, addr, size, ud):
         state['n'] += 1
@@ -354,8 +430,14 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
         if addr == 0xdead0000: u.emu_stop(); state['why'] = 'returned to caller without reaching the block'; return
         if state['n'] > deadline_insns: u.emu_stop(); state['why'] = 'instruction budget'; return
         if addr in callpcs:                                    # stub the call: r3 := the model's return, skip the call
-            u.reg_write(pc_.UC_PPC_REG_3, rets_by_pc.get(addr, 0)); u.reg_write(UC_PPC_REG_PC, addr + 4)
-    uc.hook_add(UC_HOOK_CODE, hook)
+            q = rets_by_pc.get(addr) or [0]; i = state['seen'].get(addr, 0); state['seen'][addr] = i + 1
+            u.reg_write(pc_.UC_PPC_REG_3, q[min(i, len(q) - 1)]); u.reg_write(UC_PPC_REG_PC, addr + 4)
+    def unm(u, access, address, size, value, ud):          # replay environment: a data access outside every mapped page gets a zero page (the model's constraints do not cover untouched memory)
+        if len(state['mapped']) > 64: return False
+        pg = address & ~0xfff
+        try: u.mem_map(pg, 0x1000); state['mapped'].append(pg); return True
+        except Exception: return False
+    uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
     skipped = []; pcnow = entry
     for _try in range(6):
         try: uc.emu_start(pcnow, 0xdead0000, count=deadline_insns + 10); break
@@ -368,6 +450,32 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
             state['why'] = 'fault: %s at %x' % (e, pcnow); break
     if skipped: state['why'] += ' [skipped-unemulated-insns %s]' % ','.join(skipped); state['skipped'] = skipped
     return state['hit'], state['why'] + ('' if not state.get('skipped') or not state['hit'] else '; REPLAY-SKIPPED-INSN')
+
+import struct, bisect
+def import_stubs(img):
+    """stub address -> imported symbol name (32-bit Mach-O: __picsymbolstub1 / __symbol_stub, indirect symbol table)."""
+    d = img.d; out = {}
+    nc = struct.unpack('>I', d[16:20])[0]; p = 28; symoff = nsyms = stroff = indoff = nind = 0; secs = []
+    for _ in range(nc):
+        cmd, cs = struct.unpack('>II', d[p:p+8])
+        if cmd == 1:
+            nsec = struct.unpack('>I', d[p+48:p+52])[0]
+            for i in range(nsec):
+                q = p + 56 + 68 * i; addr, size = struct.unpack('>2I', d[q+32:q+40]); fl, r1, r2 = struct.unpack('>3I', d[q+56:q+68]); secs.append((addr, size, fl, r1, r2))
+        elif cmd == 2: symoff, nsyms, stroff = struct.unpack('>3I', d[p+8:p+20]) if False else (struct.unpack('>I', d[p+8:p+12])[0], struct.unpack('>I', d[p+12:p+16])[0], struct.unpack('>I', d[p+16:p+20])[0])
+        elif cmd == 0xb: indoff, nind = struct.unpack('>II', d[p+56:p+64])
+        p += cs
+    for addr, size, fl, r1, r2 in secs:
+        if fl & 0xff != 8 or not r2 or not size: continue
+        for k in range(size // r2):
+            idx = r1 + k
+            if idx >= nind: break
+            si = struct.unpack('>I', d[indoff + 4 * idx: indoff + 4 * idx + 4])[0]
+            if si >= nsyms: continue
+            strx = struct.unpack('>I', d[symoff + 12 * si: symoff + 12 * si + 4])[0]
+            out[addr + k * r2] = d[stroff + strx: d.index(b'\0', stroff + strx)].decode('latin1')
+    return out
+
 
 LEDGER_DIR = os.environ.get('SR_LEDGERS', '')
 def load_ledgers():
@@ -403,9 +511,10 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     arg0 == *(arg1+52) is a node pointer stored at +52 of the arg1 node); scalar words `set`; global-data word pokes become `gset @SRD_<addr> VALUE` with a data-file line `SRD_<addr> stock rebuilt`
     (rebuilt address found from the corpus symbol names; unresolved -> `# NEEDS-DATA-MAP`). Callee returns cannot be forced in the real run: `# CALLRET` comments. Returns (data_lines, unresolved)."""
     inA = lambda v: ARENA_LO <= v < ARENA_LO + ARENA_SZ
-    words = {}; datab = {}
+    words = {}; datab = {}; stackb = {}
     for a in sorted(conc['mem']):
         if inA(a): words.setdefault(a & ~3, 0)
+        elif STACK_TOP - 0x10000 <= a < STACK_TOP + 0x10000: stackb[a - STACK_TOP] = conc['mem'][a]
         else: datab[a] = conc['mem'][a]
     for w in list(words):
         words[w] = 0
@@ -447,9 +556,30 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         ra = rebuilt_data_addr(img, nm, w)
         if ra is None: unresolved.append(w); ln.append('# NEEDS-DATA-MAP: stock 0x%x := 0x%08x (no rebuilt address found)' % (w, val)); continue
         nme = 'SRD_%x' % w; data_lines.append('%s\t%x\t%x' % (nme, w, ra)); ln.append('gset %s 0x%x' % (nme, val))
-    for pc, v in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns 0x%x (stubbed in the stock replay; the real callee decides in the differential)' % (pc, v))
+    if stackb: ln.append('# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): %s - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec' % ' '.join('%+#x=%02x' % (o, b) for o, b in sorted(stackb.items())))
+    for pc, vl in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns %s (stubbed in the stock replay; the real callee decides in the differential)' % (pc, ','.join('0x%x' % v for v in vl)))
     open(path, 'w').write('\n'.join(ln) + '\n')
     return data_lines, unresolved
+
+def fault_plan(img, st, model):
+    """callee returns the model NEEDS (constrained ret vars), as (FNFUZZ_FAULT items for import callees, notes for internal callees).  Nth = ordinal of the call among the calls to that import along the path."""
+    stubs = import_stubs(img); vals = retvals(model); byname = {}; occ = {}
+    for nme, v in vals.items():
+        m = re.match(r'ret([0-9a-f]+)_r3_(\d+)$', nme); byname.setdefault(int(m.group(1), 16), []).append((int(m.group(2)), v))
+    for pc in byname: byname[pc].sort()
+    seen_pc = {}; ordn = {}; faults = []; internal = []; addrs = sorted(img.syms)
+    for pc, t, kind in st.calls:
+        k = seen_pc.get(pc, 0); seen_pc[pc] = k + 1
+        nm = stubs.get(t) if t is not None else None
+        if nm: ordn[nm] = ordn.get(nm, 0) + 1
+        need = byname.get(pc, [])
+        if k < len(need):
+            v = need[k][1]
+            if nm: faults.append('%s:%d:0x%x' % (nm[1:] if nm.startswith('_') else nm, ordn[nm], v))
+            else:
+                j = bisect.bisect_right(addrs, t) - 1 if t is not None else -1
+                internal.append('0x%x %s returns 0x%x' % (t or 0, img.syms[addrs[j]] if j >= 0 and addrs[j] == t else 'indirect', v))
+    return faults, internal
 
 def solve_block(img, fn, blk, entry, end, maxs, alts=3):
     """adaptive loop bound 2,4,8,16 (stop at the first SAT or a budget/unsupported UNKNOWN); returns (kind, payload...)"""
@@ -459,23 +589,25 @@ def solve_block(img, fn, blk, entry, end, maxs, alts=3):
         if r[0] == 'SAT' or r[0] == 'UNKNOWN': break
     return sv, last
 
+def retvals(model):
+    return {d.name(): model[d].as_long() for d in model.decls() if re.match(r'ret[0-9a-f]+_r3_\d+$', d.name())}
 def model_rets(model):
-    rets = {}
-    for d in model.decls():
-        m = re.match(r'ret([0-9a-f]+)_r3_\d+$', d.name())
-        if m: rets[int(m.group(1), 16)] = model[d].as_long()
-    return rets
+    """pc -> [r3 returns in call order along the path] (a call site in a loop is visited several times)"""
+    tmp = {}
+    for nme, v in retvals(model).items():
+        m = re.match(r'ret([0-9a-f]+)_r3_(\d+)$', nme); tmp.setdefault(int(m.group(1), 16), []).append((int(m.group(2)), v))
+    return {pc: [v for _, v in sorted(l)] for pc, l in tmp.items()}
 
 def alt_models(sv, st, first_model, n):
     """up to n further models whose callee return values differ from all earlier ones (callee stub alternatives)"""
-    out = []; seen = [model_rets(first_model)]
-    retvars = [d for d in first_model.decls() if re.match(r'ret[0-9a-f]+_r3_\d+$', d.name())]
-    if not retvars: return out
+    out = []; seen = [retvals(first_model)]
+    names = list(seen[0])
+    if not names: return out
     for _ in range(n):
         o = z3.Optimize(); o.set('timeout', 15000); o.add(*st.cons)
-        for rv in seen: o.add(z3.Or(*[z3.BitVec(d.name(), 32) != z3.BitVecVal(rv.get(int(re.match(r'ret([0-9a-f]+)_', d.name()).group(1), 16), 0), 32) for d in retvars]))
+        for rv in seen: o.add(z3.Or(*[z3.BitVec(nm, 32) != z3.BitVecVal(rv.get(nm, 0), 32) for nm in names]))
         if o.check() != z3.sat: break
-        m = o.model(); out.append(m); seen.append(model_rets(m))
+        m = o.model(); out.append(m); seen.append(retvals(m))
     return out
 
 def main():
@@ -507,13 +639,18 @@ def main():
             _, st, model = r; stub = ['%x' % pc for pc, t, k in st.calls]; attempts = [model] + alt_models(sv, st, model, 3 if st.calls else 0)
             hits = []; first = None
             for mi, mdl in enumerate(attempts):
-                conc = concretize(sv, st, mdl); rets = model_rets(mdl); hit, why = replay(img, entry, blk, conc, rets); hits.append((hit, why, conc, rets))
+                conc = concretize(sv, st, mdl); rets = model_rets(mdl); hit, why = replay(img, entry, blk, conc, rets); hits.append((hit, why, conc, rets, mdl))
             okm = [h for h in hits if h[0]]
-            hit, why, conc, rets = (okm[0] if okm else hits[0])
+            hit, why, conc, rets, mdl_ = (okm[0] if okm else hits[0])
             zero = dict(regs={k: 0 for k in conc['regs']}, mem={}, calls=conc['calls'])
             zhit, _w = replay(img, entry, blk, zero, {}) if hit else (None, '')
             lrows = ledger.get('%x' % entry, []); lt, lname = (lrows[0] if lrows else (None, None))
+            faults, internal = fault_plan(img, st, mdl_)
             dl, unres = emit_spec(fn, blk, conc, rets, os.path.join(outd, '%s_%x.spec' % (fn, blk)), lname, img, nm)
+            if faults or internal:
+                with open(os.path.join(outd, '%s_%x.spec' % (fn, blk)), 'a') as sf:
+                    if faults: sf.write('# FNFUZZ_FAULT=%s   (import callees: force these returns in an interposed (imp) run)\n' % ','.join(faults))
+                    for t_ in internal: sf.write('# INTERNAL-CALLEE %s: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec\n' % t_)
             if dl: open(os.path.join(outd, '%s_%x.data' % (fn, blk)), 'w').write('\n'.join(dl) + '\n')
             json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, mem={'%x' % a: b for a, b in sorted(conc['mem'].items())}, rets={'%x' % k: v for k, v in rets.items()}, trace=['%x' % a for a in st.trace], loop_bound=lb), open(os.path.join(outd, '%s_%x.json' % (fn, blk)), 'w'))
             verdict = 'REACHED' if hit else 'SOLVED-NOT-REPLAYED'
@@ -522,7 +659,10 @@ def main():
             if unres: reason += '; needs-data-map:%d' % len(unres)
             reason += '; loopbound=%d' % lb
             if hit and lname:
-                cmds.write('%s\t%x\t%s\t%s\tsh ~/rung3/fnf_F/solver_run.sh %s %s %s_%x.spec %s 20\n' % (fn, blk, lt, lname, lname, lt, fn, blk, ('%s_%x.data' % (fn, blk)) if dl else '-')); cmds.flush()
+                envp = ("FNFUZZ_FAULT='%s' " % ','.join(faults)) if faults else ''
+                stk = any(STACK_TOP - 0x10000 <= a_ < STACK_TOP + 0x10000 for a_ in conc['mem'])
+                note = ','.join(x for x in (('imp-ledger-row-needed' if faults and lt != 'imp' else ''), ('internal-callee-not-forceable' if internal else ''), ('stack-dependent' if stk else '')) if x) or '-'
+                cmds.write('%s\t%x\t%s\t%s\t%ssh ~/rung3/fnf_F/solver_run.sh %s %s %s_%x.spec %s 20\t%s\n' % (fn, blk, lt, lname, envp, lname, lt, fn, blk, ('%s_%x.data' % (fn, blk)) if dl else '-', note)); cmds.flush()
         elif r[0] == 'UNSAT': verdict, reason = 'UNSAT-WITHIN-LOOPBOUND-%d' % lb, 'every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound %d, calls stubbed, FP compares free)' % lb
         elif r[0] == 'UNSAT-BOUNDED': verdict, reason = 'NO-PATH-WITHIN-LOOPBOUND-%d' % lb, 'no CFG path reaches the block within the loop bound (exhaustive up to %d)' % lb
         else: verdict, reason = 'UNKNOWN', r[1]

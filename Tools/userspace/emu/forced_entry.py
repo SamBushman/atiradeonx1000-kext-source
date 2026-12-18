@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""forced_entry.py STOCK_MACHO HEAD_MACHO TRIAGE_TSV OUTDIR [--func NAME] [--block ADDR] [--rows-from RESULTS_TSV VERDICT[,VERDICT]]   (fork F, Dec 18)
+SIMULATED forced-entry differential for blocks the solver could not reach (NO-PATH / UNSAT within the loop bound): the guards on the way to the block are SOFT; the model
+satisfies as many as possible, the LATER (nearer the block) ones first.  The resulting entry state (args, arena memory, data words, callee returns in call order) is executed from the
+FUNCTION ENTRY on the stock image AND on the head image under unicorn (calls to imports/internal functions are stubbed, r3 := the model's k-th return), and the two runs are compared:
+final r3, call sequence (callee name + r3..r10 with image addresses normalised to <image>), writes to the arena.  Verdicts: SAME / DIFF(what) / NOT-RUN(why).  This is a simulated run; it
+exercises the function under a state chosen for the block, it does not prove the block is reachable (the violated guard count is reported).
+Environment: SR_REBUILT_NM = nm of the head image (data symbol map, as for solve_reach.py)."""
+import sys, os, re, json, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import solve_reach as sr
+import z3, struct, bisect
+
+import_stubs = sr.import_stubs
+
+class Side:
+    def __init__(self, path, mutate=None):
+        self.img = sr.Image(path); self.mutated = None
+        if mutate: self.mutate_first_cond_branch(mutate[0], mutate[1])
+        self.stubs = import_stubs(self.img); self.sorted = sorted(self.img.syms.items()); self.names = {n: a for a, n in self.sorted}
+    def mutate_first_cond_branch(self, fn, pcs=None):
+        """control: invert the first conditional branch of function fn in this (private, in-memory) copy of the image: beq<->bne style BO flip, so the mutant must behave differently"""
+        a = self.names.get(fn) if hasattr(self, 'names') else None
+        if a is None: self.names = {n: x for x, n in sorted(self.img.syms.items())}; a = self.names.get(fn)
+        if a is None: return
+        e = self.img.func_of(a)[1]
+        insns = self.img.insns(a, e)
+        order = [insns[x] for x in pcs if x in insns] if pcs else list(insns.values())     # prefer the first conditional branch the run actually EXECUTED
+        for i in order:
+            if i.mnemonic.startswith('b') and i.mnemonic not in ('b', 'bl', 'blr', 'bctr', 'bctrl', 'bla', 'ba', 'blrl') and not i.mnemonic.endswith('lr') and re.search(r'0x[0-9a-f]+$', i.op_str):
+                for vm, vs, fo, fs, _n in self.img.segs:
+                    if vm <= i.address < vm + vs:
+                        o = fo + i.address - vm; w = int.from_bytes(self.img.d[o:o+4], 'big') ^ 0x01000000
+                        self.img.d = self.img.d[:o] + w.to_bytes(4, 'big') + self.img.d[o+4:]; self.mutated = '%x' % i.address; return
+    def cname(self, t):
+        if t in self.stubs: return 'import:' + self.stubs[t]
+        k = bisect.bisect_right([a for a, _ in self.sorted], t) - 1
+        if k >= 0 and self.sorted[k][0] == t: return 'fn:' + self.sorted[k][1]
+        return 'addr:%x' % t
+    def seg_of(self, a):
+        for vm, vs, fo, fs, nm in self.img.segs:
+            if vm <= a < vm + vs: return nm
+        return None
+
+def run_side(side, entry, regs, mem, rets, limit=60000):
+    from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED, UC_HOOK_MEM_WRITE
+    import unicorn.ppc_const as pc_
+    img = side.img; uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 + UC_MODE_BIG_ENDIAN)
+    for vm, vs, fo, fs, _nm in img.segs:
+        if vs == 0: continue
+        lo = vm & ~0xfff; hi = (vm + vs + 0xfff) & ~0xfff
+        try: uc.mem_map(lo, hi - lo)
+        except Exception: pass
+        uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
+    uc.mem_map(sr.ARENA_LO, sr.ARENA_SZ); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000)
+    for a, b in mem.items():
+        try: uc.mem_write(a, bytes([b]))
+        except Exception: pass
+    for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
+    uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
+    res = dict(calls=[], writes=[], r3=None, why='ok', n=0, extra=0, pcs=[])
+    regn = [getattr(pc_, 'UC_PPC_REG_%d' % k) for k in range(3, 11)]
+    def norm(v):
+        if v < 0x1000: return v                                     # the head dylib is linked at base 0 (unslid): small values are integers/NULL, not image addresses
+        sg = side.seg_of(v)
+        if sg in ('__TEXT', '__DATA'): return '<image>'
+        if sr.STACK_TOP - 0x20000 <= v < sr.STACK_TOP + 0x20000: return '<stack>'     # frame layouts differ between the images
+        return v
+    def hook(u, addr, size, ud):
+        res['n'] += 1
+        if len(res['pcs']) < 600: res['pcs'].append(addr)
+        if addr == 0xdead0000: u.emu_stop(); return
+        if res['n'] > limit: u.emu_stop(); res['why'] = 'instruction budget'; return
+        w = int.from_bytes(u.mem_read(addr, 4), 'big'); tgt = None
+        if (w & 0xfc000003) == 0x48000001: li = w & 0x03fffffc; li = li - (1 << 26) if li & (1 << 25) else li; tgt = (addr + li) & 0xffffffff
+        elif w == 0x4e800421: tgt = u.reg_read(pc_.UC_PPC_REG_CTR)
+        elif w == 0x4e800021 + 1 and False: pass
+        if tgt is not None:
+            k = len(res['calls']); res['calls'].append((side.cname(tgt), [norm(u.reg_read(r)) for r in regn]))
+            u.reg_write(pc_.UC_PPC_REG_3, rets[k] if k < len(rets) else 0); u.reg_write(pc_.UC_PPC_REG_PC, addr + 4)
+    def wr(u, access, address, size, value, ud):
+        if sr.ARENA_LO <= address < sr.ARENA_LO + sr.ARENA_SZ: res['writes'].append((address, size, value & ((1 << (8 * size)) - 1)))
+    def unm(u, access, address, size, value, ud):
+        res['extra'] += 1
+        if res['extra'] > 64: return False
+        try: u.mem_map(address & ~0xfff, 0x1000); return True
+        except Exception: return False
+    uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_WRITE, wr); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
+    pcn = entry; skipped = 0
+    for _ in range(8):
+        try: uc.emu_start(pcn, 0xdead0000, count=limit + 10); break
+        except Exception as e:
+            try: pcn = uc.reg_read(pc_.UC_PPC_REG_PC)
+            except Exception: res['why'] = 'fault: %s' % e; break
+            if 'EXCEPTION' in str(e) and skipped < 5: skipped += 1; pcn += 4; res['why'] = 'skipped-insn'; continue
+            res['why'] = 'fault: %s' % e; break
+    res['r3'] = norm(uc.reg_read(pc_.UC_PPC_REG_3)); res['skipped'] = skipped
+    res['regs'] = {k: norm(uc.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k))) for k in [1] + list(range(13, 32))}
+    return res
+
+def ordered_rets(model):
+    out = []
+    for d in model.decls():
+        m = re.match(r'ret[0-9a-f]+_r3_(\d+)$', d.name())
+        if m: out.append((int(m.group(1)), model[d].as_long()))
+    return [v for _, v in sorted(out)]
+
+def veq(x, y):
+    if x == y: return True
+    if '<image>' in (x, y):                       # the head dylib is unslid (base 0): a head value below ~2MB may be a plain integer that only LOOKS like an image address -> ambiguous, not a difference
+        o = y if x == '<image>' else x
+        return isinstance(o, int) and o < 0x200000
+    return False
+def compare(a, b):
+    d = []
+    if not veq(a['r3'], b['r3']): d.append('r3 %s != %s' % (a['r3'], b['r3']))
+    if not all(veq(a['regs'][k], b['regs'].get(k)) for k in a['regs']): d.append('regs differ at return: ' + ','.join('r%d' % k for k in a['regs'] if a['regs'][k] != b['regs'].get(k)))
+    if len(a['calls']) != len(b['calls']): d.append('call count %d != %d' % (len(a['calls']), len(b['calls'])))
+    else:
+        for i, (x, y) in enumerate(zip(a['calls'], b['calls'])):
+            if x[0].split(':', 1)[1] != y[0].split(':', 1)[1] or not all(veq(p_, q_) for p_, q_ in zip(x[1][:4], y[1][:4])): d.append('call#%d stock %s head %s' % (i, x, y)); break      # callee + r3..r6 (r7..r10 are junk for most callees: weak, below)
+        else:
+            for i, (x, y) in enumerate(zip(a['calls'], b['calls'])):
+                if not all(veq(p_, q_) for p_, q_ in zip(x[1][4:], y[1][4:])): d.append('WEAK call#%d r7..r10 stock %s head %s' % (i, x[1][4:], y[1][4:])); break
+    if sorted(a['writes']) != sorted(b['writes']): d.append('arena writes differ (%d vs %d)' % (len(a['writes']), len(b['writes'])))
+    return d
+
+def main():
+    args = sys.argv[1:]
+    if len(args) < 4: print(__doc__); sys.exit(2)
+    stockp, headp, tsv, outd = args[:4]; funcs = set(); blocks = set(); rows_from = None; verdicts = set(); i = 4
+    while i < len(args):
+        if args[i] == '--func': funcs.add(args[i+1]); i += 2
+        elif args[i] == '--block': blocks.add(int(args[i+1], 16)); i += 2
+        elif args[i] == '--rows-from': rows_from = args[i+1]; verdicts = set(args[i+2].split(',')); i += 3
+        else: i += 1
+    os.makedirs(outd, exist_ok=True)
+    want = None
+    if rows_from:
+        want = set()
+        for l in open(rows_from):
+            p = l.rstrip('\n').split('\t')
+            if len(p) > 3 and any(p[3].startswith(v) for v in verdicts): want.add((p[0], int(p[1], 16)))
+    st_side = Side(stockp); hd_side = Side(headp)
+    nm = sr.load_nm(os.environ.get('SR_REBUILT_NM', '')); res = open(os.path.join(outd, 'forced_results.tsv'), 'a')
+    for l in open(tsv):
+        if l.startswith('#') or not l.strip(): continue
+        p = l.rstrip('\n').split('\t'); fn, blk = p[0], int(p[1], 16)
+        if funcs and fn not in funcs: continue
+        if blocks and blk not in blocks: continue
+        if want is not None and (fn, blk) not in want: continue
+        fe = st_side.img.func_of(blk)
+        if not fe: continue
+        entry, end = fe; t0 = time.time()
+        hasjt = any(i.mnemonic == 'bctr' for i in st_side.img.insns(entry, end).values())
+        sv = sr.Solver(st_side.img, entry, end, relax=True); r = sv.search_relaxed(blk, max_states=6000, loop_bound=4, deadline=float(os.environ.get('SOLVE_DEADLINE', '60')))
+        if r[0] != 'SAT': out = (fn, '%x' % blk, 'NOT-RUN', r[1] + ('; the function has an indirect jump (bctr): the block may be a jump-table target' if hasjt and 'not CFG-reachable' in r[1] else ('; no CFG edge reaches it and the function has no bctr: statically dead code' if 'not CFG-reachable' in r[1] else '')), 0, 0, 0)
+        else:
+            _, st, model, viol, tot, level = r; conc = sr.concretize(sv, st, model); rets = ordered_rets(model)
+            hname = st_side.img.syms.get(entry, fn)                        # the triage names are corpus names; the images share the (mangled) symbol
+            if hname not in hd_side.names and fn in hd_side.names: hname = fn
+            if hname not in hd_side.names: out = (fn, '%x' % blk, 'NOT-RUN', 'no head symbol %s' % hname, viol, tot, 0)
+            else:
+                hentry = hd_side.names[hname]; hmem = {}; unres = 0
+                for a, b in conc['mem'].items():
+                    if sr.ARENA_LO <= a < sr.ARENA_LO + sr.ARENA_SZ or sr.STACK_TOP - 0x10000 <= a < sr.STACK_TOP + 0x10000: hmem[a] = b
+                    else:
+                        ra = sr.rebuilt_data_addr(st_side.img, nm, a & ~3)
+                        if ra is None: unres += 1
+                        else: hmem[ra + (a & 3)] = b
+                if unres: out = (fn, '%x' % blk, 'NOT-RUN', 'data word(s) without a head address (%d bytes)' % unres, viol, tot, len(rets))
+                else:
+                    a = run_side(st_side, entry, conc['regs'], conc['mem'], rets); b = run_side(hd_side, hentry, conc['regs'], hmem, rets); df = compare(a, b)
+                    if os.environ.get('FE_CONTROLS', '1') == '1':
+                        a2 = run_side(Side(stockp), entry, conc['regs'], conc['mem'], rets); cc = compare(a, a2)            # control 1: stock vs a fresh copy of stock: must be identical
+                        hm = Side(headp, mutate=(hname, b['pcs'])); bm = run_side(hm, hentry, conc['regs'], hmem, rets) if hm.mutated else None; cm = compare(b, bm) if bm else None   # control 2: head with its first conditional branch inverted: must differ
+                        ctl = 'copy=%s mutant=%s' % ('0diff' if not cc else 'FAIL(%s)' % cc[0][:40], 'n/a' if cm is None else ('differs' if cm else 'SAME(weak)'))
+                    else: ctl = 'controls-off'
+                    json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, rets=rets, stock=a, head=b, violated=viol, soft=tot), open(os.path.join(outd, 'forced_%s_%x.json' % (fn, blk)), 'w'), default=str)
+                    out = (fn, '%x' % blk, 'SAME' if not df else ('DIFF-WEAK' if all(x.startswith('WEAK') for x in df) else ('DIFF-HEAD-INDIRECT' if any("head ('addr:" in x for x in df) else 'DIFF')), ('; '.join(df)[:300] or 'identical r3/regs/calls/arena-writes') + ' [' + ctl + '; ' + level + ']', viol, tot, len(a['calls']))
+        line = '%s\t%s\t%s\t%s\tviolated=%d/%d\tcalls=%d\t%.1fs\n' % (out + (time.time() - t0,)) if False else '\t'.join(map(str, out)) + '\t%.1fs\n' % (time.time() - t0)
+        res.write(line); res.flush(); print(line, end='')
+if __name__ == '__main__': main()
