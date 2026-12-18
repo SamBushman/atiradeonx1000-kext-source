@@ -977,6 +977,13 @@ static void guard_install(int img) {
     for (int i = 0; i < ngsites[img]; i++) { unsigned *p = (unsigned *)gsites[img][i].addr; *p = 0x7fe00008u; __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(p) : "memory"); }
     __asm__ volatile("sync\n\tisync" : : : "memory");
 }
+
+/* FNFUZZ_STUBFN call-count schedule (see child()): stubfn_asm is entered by `bctr` from a per-function trampoline with the function index in r12 and the original caller's lr intact; it calls stubfn_c(idx), whose value is the stubbed function's return. */
+static struct { int fn; unsigned n, val; } *stubfn_sch; static int stubfn_ns; static unsigned *stubfn_cnt;
+static void stubfn_set(void *sch, int ns, unsigned *cnt) { stubfn_sch = sch; stubfn_ns = ns; stubfn_cnt = cnt; }
+unsigned stubfn_c(unsigned idx) { unsigned c = ++stubfn_cnt[idx], last = 0; int any = 0; for (int q = 0; q < stubfn_ns; q++) if ((unsigned)stubfn_sch[q].fn == idx) { last = stubfn_sch[q].val; any = 1; if (stubfn_sch[q].n == c || stubfn_sch[q].n == 0) return stubfn_sch[q].val; } return any ? last : 0; }
+__asm__(".text\n\t.globl _stubfn_asm\n_stubfn_asm:\n\tmflr r0\n\tstw r0,8(r1)\n\tstwu r1,-64(r1)\n\tmr r3,r12\n\tbl _stubfn_c\n\taddi r1,r1,64\n\tlwz r0,8(r1)\n\tmtlr r0\n\tblr\n");
+extern void stubfn_asm(void);
 static int nohandlers;
 static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     if (!nohandlers) {
@@ -1048,19 +1055,38 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     }
     for (int q = 0; q < ncur_patch; q++) *(unsigned *)cur_patch[q].addr = cur_patch[q].val;
     for (int q = 0; q < 8; q++) if (cur_apatch[q]) { ia[q] = cur_apatch[q]; cur_args[q] = ia[q]; }
-    /* FNFUZZ_STUBFN="NAME:VALUE,SADDR=RADDR:VALUE,..." (forced internal callee): the entry of each named function is overwritten, in the image under test, with `li r3,VALUE ; blr` (VALUE outside -32768..32767: lis/ori r3 ; blr), so the call returns VALUE without running. NAME is a ledger row (its stock address / rebuilt offset),
-       SADDR=RADDR (hex, ledger address space: the stock address and the rebuilt offset) names an anonymous function; VALUE hex (0x..) or decimal. The same schedule goes to both images; the page is made private copy-on-write first (as the guard sites do); restored per trial because every trial is a fresh fork. */
-    { const char *sp = getenv("FNFUZZ_STUBFN"); while (sp && *sp) { char sp_[160]; int k = 0; while (*sp && *sp != ',' && k < 159) sp_[k++] = *sp++; sp_[k] = 0; if (*sp == ',') sp++;
-        char *col = strrchr(sp_, ':'); if (!col) continue; *col = 0; unsigned val = (unsigned)strtoul(col + 1, NULL, 0); unsigned long ea = 0; char *eq = strchr(sp_, '=');
+    /* FNFUZZ_STUBFN="NAME:VALUE,NAME:N:VALUE,SADDR=RADDR:VALUE,SADDR=RADDR:N:VALUE,..." (forced internal callee): the entry of each named function is overwritten, in the image under test, so the call returns VALUE without running.
+       NAME is a ledger row (its stock address / rebuilt offset); SADDR=RADDR (hex, ledger address space: the stock address and the rebuilt offset) names an anonymous function; VALUE hex (0x..) or decimal. `NAME:VALUE`: every call returns VALUE
+       (`li r3,VALUE ; blr`, lis/ori for a value outside -32768..32767). `NAME:N:VALUE`: the Nth call (1-based, counted per trial in the image under test; N=0 = every call) returns VALUE; several entries for one function make a schedule; a call with
+       no entry of its own returns the VALUE of the LAST entry listed for that function. The counting form patches the entry with `lis r12,hi ; ori r12,r12,lo ; mtctr r12 ; bctr` (16 bytes: the function must be at least 16 bytes) to a per-function
+       trampoline (`li r12,IDX ; lis r11 ; ori r11 ; mtctr r11 ; bctr` to stubfn_asm, which calls stubfn_c(IDX) with the caller's lr). The page is made private copy-on-write first (as the guard sites do); every trial is a fresh fork. */
+    { const char *sp = getenv("FNFUZZ_STUBFN"); static unsigned sfn_ea[32]; static int sfn_nfn; static struct { int fn; unsigned n, val; } sfn_sch[64]; static int sfn_ns; static unsigned sfn_cnt[32]; sfn_nfn = 0; sfn_ns = 0; memset(sfn_cnt, 0, sizeof sfn_cnt);
+      unsigned *tramp = NULL;
+      while (sp && *sp) { char sp_[160]; int k = 0; while (*sp && *sp != ',' && k < 159) sp_[k++] = *sp++; sp_[k] = 0; if (*sp == ',') sp++;
+        char *col = strrchr(sp_, ':'); if (!col) continue; *col = 0; unsigned val = (unsigned)strtoul(col + 1, NULL, 0); unsigned cnt = 0; int has_n = 0; char *c2 = strrchr(sp_, ':'); if (c2) { cnt = (unsigned)strtoul(c2 + 1, NULL, 0); *c2 = 0; has_n = 1; }
+        unsigned long ea = 0; char *eq = strchr(sp_, '=');
         if (eq) { *eq = 0; unsigned sa = (unsigned)strtoul(sp_, NULL, 16), ra = (unsigned)strtoul(eq + 1, NULL, 16); ea = cur_img ? g_ap[1] + (ra - g_areb) : g_ap[0] + (sa - g_astock); }
         else for (int c = 0; c < g_nc; c++) if (!strcmp(g_cs[c].name, sp_)) { ea = cur_img ? g_ap[1] + (g_cs[c].reb_off - g_areb) : g_ap[0] + (g_cs[c].stock_addr - g_astock); break; }
         if (!ea) { fprintf(stderr, "FNFUZZ_STUBFN: %s not found in the ledger\n", sp_); _exit(2); }
         unsigned long pg = ea & ~0xfffUL; kern_return_t kr = vm_protect(mach_task_self(), pg, 0x2000, 0, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY);
         if (kr != KERN_SUCCESS) { fprintf(stderr, "FNFUZZ_STUBFN: vm_protect copy of %lx failed kr %d\n", pg, (int)kr); _exit(2); }
         unsigned *w = (unsigned *)ea; int n = 0;
-        if ((int)val >= -32768 && (int)val < 32768) w[n++] = 0x38600000u | (val & 0xffff); else { w[n++] = 0x3c600000u | (val >> 16); w[n++] = 0x60630000u | (val & 0xffff); }
-        w[n++] = 0x4e800020u;
-        for (int q = 0; q < n; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&w[q]) : "memory"); __asm__ volatile("sync\n\tisync" : : : "memory"); } }
+        if (!has_n) {
+            if ((int)val >= -32768 && (int)val < 32768) w[n++] = 0x38600000u | (val & 0xffff); else { w[n++] = 0x3c600000u | (val >> 16); w[n++] = 0x60630000u | (val & 0xffff); }
+            w[n++] = 0x4e800020u;
+        } else {
+            int fi = -1; for (int q = 0; q < sfn_nfn; q++) if (sfn_ea[q] == (unsigned)ea) fi = q;
+            if (fi < 0) { if (sfn_nfn >= 32) { fprintf(stderr, "FNFUZZ_STUBFN: too many counted functions\n"); _exit(2); } fi = sfn_nfn++; sfn_ea[fi] = (unsigned)ea;
+                if (!tramp) { tramp = mmap(NULL, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_ANON | MAP_PRIVATE, -1, 0); if (tramp == MAP_FAILED) { fprintf(stderr, "FNFUZZ_STUBFN: trampoline page: mmap failed\n"); _exit(2); } }
+                unsigned h = (unsigned)(uintptr_t)stubfn_asm, tr = (unsigned)(uintptr_t)(tramp + fi * 8), *t = tramp + fi * 8;
+                t[0] = 0x39800000u | (unsigned)fi; t[1] = 0x3d600000u | (h >> 16); t[2] = 0x616b0000u | (h & 0xffff); t[3] = 0x7d6903a6u; t[4] = 0x4e800420u;
+                for (int q = 0; q < 5; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&t[q]) : "memory");
+                w[n++] = 0x3d800000u | (tr >> 16); w[n++] = 0x618c0000u | (tr & 0xffff); w[n++] = 0x7d8903a6u; w[n++] = 0x4e800420u; }
+            if (sfn_ns >= 64) { fprintf(stderr, "FNFUZZ_STUBFN: too many schedule entries\n"); _exit(2); } sfn_sch[sfn_ns].fn = fi; sfn_sch[sfn_ns].n = cnt; sfn_sch[sfn_ns].val = val; sfn_ns++;
+            if (n == 0) continue;
+        }
+        for (int q = 0; q < n; q++) __asm__ volatile("dcbst 0,%0\n\tsync\n\ticbi 0,%0" : : "r"(&w[q]) : "memory"); __asm__ volatile("sync\n\tisync" : : : "memory"); }
+      stubfn_set(sfn_sch, sfn_ns, sfn_cnt); }
     { const char *sf = getenv("FNFUZZ_STACKFILL"); if (use_fill2 && getenv("FNFUZZ_STACKFILL2")) sf = getenv("FNFUZZ_STACKFILL2"); if (sf) { stackfill_word = (unsigned)strtoul(sf, NULL, 16); fill_stack(); } }
     if (getenv("FNFUZZ_PREDUMP")) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c.pre", getenv("FNFUZZ_PREDUMP"), cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite((void *)ARENA_BASE, 1, ARENA_SIZE, df); fclose(df); } }   /* debugging: the arena as the function is called */
     if (getenv("FNFUZZ_BCIMP")) bc("F fn %p args %x %x %x %x %x %x %x %x npatch %d", fn, ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], ncur_patch);
