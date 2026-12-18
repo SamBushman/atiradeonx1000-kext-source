@@ -1,0 +1,229 @@
+ROW 361 _LocalCopyPropagator size 236: raw-identical words 3/59, residual after normalisation 56
+   +008 stock 90010008 stw r0, 8(r1) | rebuilt 7c791b78 mr r25, r3
+   +00c stock 7c7b1b78 mr r27, r3 | rebuilt 38600008 li r3, 8
+   +010 stock 9421ffa0 stwu r1, -0x60(r1) | rebuilt 90010008 stw r0, 8(r1)
+   +014 stock 80430020 lwz r2, 0x20(r3) | rebuilt 9421ffa0 stwu r1, -0x60(r1)
+   +018 stock 38600008 li r3, 8 | rebuilt 60000000 nop 
+   +01c stock 83420000 lwz r26, 0(r2) | rebuilt 80590020 lwz r2, 0x20(r25)
+   +020 stock 48016ac1 bl 0x97c1e0c0 | rebuilt 83620000 lwz r27, 0(r2)
+   +024 stock 38000000 li r0, 0 | rebuilt 480263c5 bl 0xcf558
+   +028 stock 7c7e1b78 mr r30, r3 | rebuilt 38000000 li r0, 0
+   +02c stock 2f9a0000 cmpwi cr7, r26, 0 | rebuilt 7c7e1b78 mr r30, r3
+   +030 stock 90030004 stw r0, 4(r3) | rebuilt 3b430004 addi r26, r3, 4
+   +038 stock 419e008c beq cr7, 0x97c076a4 | rebuilt 90030004 stw r0, 4(r3)
+   +03c stock 3b3a000c addi r25, r26, 0xc | rebuilt 2f9b0000 cmpwi cr7, r27, 0
+   +040 stock 7fc4f378 mr r4, r30 | rebuilt 419e00a0 beq cr7, 0xa9250
+   +044 stock 7f23cb78 mr r3, r25 | rebuilt 60000000 nop 
+   +048 stock 7f65db78 mr r5, r27 | rebuilt 60000000 nop 
+   +04c stock 4bffff31 bl 0x97c0755c | rebuilt 60000000 nop 
+   +050 stock 2f830000 cmpwi cr7, r3, 0 | rebuilt 3b1b000c addi r24, r27, 0xc
+   +054 stock 419e0054 beq cr7, 0x97c07688 | rebuilt 7f03c378 mr r3, r24
+   +058 stock 801e0000 lwz r0, 0(r30) | rebuilt 4bffff19 bl 0xa90e0
+   +05c stock 3b800000 li r28, 0 | rebuilt 2f830000 cmpwi cr7, r3, 0
+   +060 stock 7f9c0040 cmplw cr7, r28, r0 | rebuilt 419e0060 beq cr7, 0xa9230
+   +064 stock 409c0044 bge cr7, 0x97c07688 | rebuilt 801e0000 lwz r0, 0(r30)
+   +068 stock 3ba00000 li r29, 0 | rebuilt 2f800000 cmpwi cr7, r0, 0
+   +06c stock 805e0004 lwz r2, 4(r30) | rebuilt 419e0054 beq cr7, 0xa9230
+   +070 stock 7f65db78 mr r5, r27 | rebuilt 3b800000 li r28, 0
+   +074 stock 7c5d1214 add r2, r29, r2 | rebuilt 3ba00000 li r29, 0
+   +078 stock 80820010 lwz r4, 0x10(r2) | rebuilt 60000000 nop 
+   +07c stock 8062000c lwz r3, 0xc(r2) | rebuilt 60000000 nop 
+   +080 stock 4bffefb5 bl 0x97c06614 | rebuilt 805a0000 lwz r2, 0(r26)
+   +084 stock 7c631b79 or. r3, r3, r3 | rebuilt 7f25cb78 mr r5, r25
+   +088 stock 4082000c bne 0x97c07674 | rebuilt 7c5d1214 add r2, r29, r2
+   +08c stock 805e0004 lwz r2, 4(r30) | rebuilt 80820010 lwz r4, 0x10(r2)
+   +090 stock 7c7d112e stwx r3, r29, r2 | rebuilt 8062000c lwz r3, 0xc(r2)
+   +094 stock 801e0000 lwz r0, 0(r30) | rebuilt 4bffedbd bl 0xa7fc0
+   +098 stock 3b9c0001 addi r28, r28, 1 | rebuilt 2c030000 cmpwi r3, 0
+   +09c stock 3bbd0048 addi r29, r29, 0x48 | rebuilt 4082000c bne 0xa9218
+   +0a0 stock 7f9c0040 cmplw cr7, r28, r0 | rebuilt 805a0000 lwz r2, 0(r26)
+   +0a4 stock 419cffc8 blt cr7, 0x97c0764c | rebuilt 7c62e92e stwx r3, r2, r29
+   +0a8 stock 7f23cb78 mr r3, r25 | rebuilt 801e0000 lwz r0, 0(r30)
+   +0ac stock 7fc4f378 mr r4, r30 | rebuilt 3b9c0001 addi r28, r28, 1
+   +0b0 stock 7f65db78 mr r5, r27 | rebuilt 3bbd0048 addi r29, r29, 0x48
+   +0b4 stock 4bfffe79 bl 0x97c0750c | rebuilt 7f9c0040 cmplw cr7, r28, r0
+   +0b8 stock 835a0008 lwz r26, 8(r26) | rebuilt 419cffc8 blt cr7, 0xa91f0
+   +0bc stock 2f9a0000 cmpwi cr7, r26, 0 | rebuilt 60000000 nop 
+   +0c0 stock 409eff7c bne cr7, 0x97c0761c | rebuilt 7f03c378 mr r3, r24
+   +0c4 stock 807e0004 lwz r3, 4(r30) | rebuilt 7fc4f378 mr r4, r30
+   +0c8 stock 2f830000 cmpwi cr7, r3, 0 | rebuilt 7f25cb78 mr r5, r25
+   +0cc stock 41be0008 beq cr7, 0x97c076b4 | rebuilt 4bfffe55 bl 0xa9090
+   +0d0 stock 480169f1 bl 0x97c1e0a0 | rebuilt 837b0008 lwz r27, 8(r27)
+   +0d4 stock 80010068 lwz r0, 0x68(r1) | rebuilt 2f9b0000 cmpwi cr7, r27, 0
+   +0d8 stock 38210060 addi r1, r1, 0x60 | rebuilt 409eff78 bne cr7, 0xa91c0
+   +0dc stock 7fc3f378 mr r3, r30 | rebuilt 60000000 nop 
+   +0e0 stock bb01ffe0 lmw r24, -0x20(r1) | rebuilt 807a0000 lwz r3, 0(r26)
+   +0e4 stock 7c0803a6 mtlr r0 | rebuilt 2f830000 cmpwi cr7, r3, 0
+   +0e8 stock 480169d8 b 0x97c1e0a0 | rebuilt 419e0008 beq cr7, 0xa9260
+ROW 408 std____throw_bad_exception size 68: raw-identical words 4/17, residual after normalisation 13
+   +004 stock 429f0005 bdnzl 0x97c12c88 | rebuilt bfc1fff8 stmw r30, -8(r1)
+   +008 stock 93e1fffc stw r31, -4(r1) | rebuilt 38600004 li r3, 4
+   +00c stock 38600004 li r3, 4 | rebuilt 429f0005 bdnzl 0xb0930
+   +01c stock 48010ac5 bl 0x97c23760 | rebuilt 4bf51e69 bl 0x27a4
+   +020 stock 3c5f0ff7 addis r2, r31, 0xff7 | rebuilt 3c5f0004 addis r2, r31, 4
+   +024 stock 804294fc lwz r2, -0x6b04(r2) | rebuilt 3d3f0004 addis r9, r31, 4
+   +028 stock 3c9f0ff7 addis r4, r31, 0xff7 | rebuilt 38210050 addi r1, r1, 0x50
+   +02c stock 3cbf0ff7 addis r5, r31, 0xff7 | rebuilt 80428414 lwz r2, -0x7bec(r2)
+   +030 stock 808494f8 lwz r4, -0x6b08(r4) | rebuilt 812983d4 lwz r9, -0x7c2c(r9)
+   +034 stock 38420008 addi r2, r2, 8 | rebuilt 81620000 lwz r11, 0(r2)
+   +038 stock 80a594f4 lwz r5, -0x6b0c(r5) | rebuilt 3c5f0004 addis r2, r31, 4
+   +03c stock 90430000 stw r2, 0(r3) | rebuilt 80890000 lwz r4, 0(r9)
+   +040 stock 48010a81 bl 0x97c23740 | rebuilt 80428400 lwz r2, -0x7c00(r2)
+ROW 409 std____throw_bad_cast size 68: raw-identical words 4/17, residual after normalisation 13
+   +004 stock 429f0005 bdnzl 0x97c12d10 | rebuilt bfc1fff8 stmw r30, -8(r1)
+   +008 stock 93e1fffc stw r31, -4(r1) | rebuilt 38600004 li r3, 4
+   +00c stock 38600004 li r3, 4 | rebuilt 429f0005 bdnzl 0xb0990
+   +01c stock 48010a3d bl 0x97c23760 | rebuilt 4bf51e09 bl 0x27a4
+   +020 stock 3c5f0ff7 addis r2, r31, 0xff7 | rebuilt 3c5f0004 addis r2, r31, 4
+   +024 stock 8042945c lwz r2, -0x6ba4(r2) | rebuilt 3d3f0004 addis r9, r31, 4
+   +028 stock 3c9f0ff7 addis r4, r31, 0xff7 | rebuilt 38210050 addi r1, r1, 0x50
+   +02c stock 3cbf0ff7 addis r5, r31, 0xff7 | rebuilt 804283c4 lwz r2, -0x7c3c(r2)
+   +030 stock 80849458 lwz r4, -0x6ba8(r4) | rebuilt 812983a8 lwz r9, -0x7c58(r9)
+   +034 stock 38420008 addi r2, r2, 8 | rebuilt 81620000 lwz r11, 0(r2)
+   +038 stock 80a59454 lwz r5, -0x6bac(r5) | rebuilt 3c5f0004 addis r2, r31, 4
+   +03c stock 90430000 stw r2, 0(r3) | rebuilt 80890000 lwz r4, 0(r9)
+   +040 stock 480109f9 bl 0x97c23740 | rebuilt 80428388 lwz r2, -0x7c78(r2)
+ROW 410 std____throw_bad_typeid size 68: raw-identical words 4/17, residual after normalisation 13
+   +004 stock 429f0005 bdnzl 0x97c12d54 | rebuilt bfc1fff8 stmw r30, -8(r1)
+   +008 stock 93e1fffc stw r31, -4(r1) | rebuilt 38600004 li r3, 4
+   +00c stock 38600004 li r3, 4 | rebuilt 429f0005 bdnzl 0xb09f0
+   +01c stock 480109f9 bl 0x97c23760 | rebuilt 4bf51da9 bl 0x27a4
+   +020 stock 3c5f0ff7 addis r2, r31, 0xff7 | rebuilt 3c5f0004 addis r2, r31, 4
+   +024 stock 8042940c lwz r2, -0x6bf4(r2) | rebuilt 3d3f0004 addis r9, r31, 4
+   +028 stock 3c9f0ff7 addis r4, r31, 0xff7 | rebuilt 38210050 addi r1, r1, 0x50
+   +02c stock 3cbf0ff7 addis r5, r31, 0xff7 | rebuilt 80428358 lwz r2, -0x7ca8(r2)
+   +030 stock 80849408 lwz r4, -0x6bf8(r4) | rebuilt 81298344 lwz r9, -0x7cbc(r9)
+   +034 stock 38420008 addi r2, r2, 8 | rebuilt 81620000 lwz r11, 0(r2)
+   +038 stock 80a59404 lwz r5, -0x6bfc(r5) | rebuilt 3c5f0004 addis r2, r31, 4
+   +03c stock 90430000 stw r2, 0(r3) | rebuilt 80890000 lwz r4, 0(r9)
+   +040 stock 480109b5 bl 0x97c23740 | rebuilt 80428350 lwz r2, -0x7cb0(r2)
+ROW 412 __ZNSs6assignEPKcm size 252: raw-identical words 6/63, residual after normalisation 57
+   +004 stock 429f0005 bdnzl 0x97c13ab0 | rebuilt bf81fff0 stmw r28, -0x10(r1)
+   +008 stock 90010008 stw r0, 8(r1) | rebuilt 7cbc2b78 mr r28, r5
+   +00c stock 3c003fff lis r0, 0x3fff | rebuilt 429f0005 bdnzl 0xb70b0
+   +010 stock 6000fffc ori r0, r0, 0xfffc | rebuilt 7c7e1b78 mr r30, r3
+   +014 stock bf61ffec stmw r27, -0x14(r1) | rebuilt 7c9d2378 mr r29, r4
+   +018 stock 7f850040 cmplw cr7, r5, r0 | rebuilt 7fe802a6 mflr r31
+   +01c stock 9421ff90 stwu r1, -0x70(r1) | rebuilt 90010008 stw r0, 8(r1)
+   +020 stock 7fe802a6 mflr r31 | rebuilt 3c003fff lis r0, 0x3fff
+   +024 stock 7cbc2b78 mr r28, r5 | rebuilt 9421ff50 stwu r1, -0xb0(r1)
+   +028 stock 7c7e1b78 mr r30, r3 | rebuilt 6000fffc ori r0, r0, 0xfffc
+   +02c stock 7c9b2378 mr r27, r4 | rebuilt 7f850040 cmplw cr7, r5, r0
+   +030 stock 40bd0010 ble cr7, 0x97c13ae8 | rebuilt 409d0010 ble cr7, 0xb70e0
+   +034 stock 3c7f0001 addis r3, r31, 1 | rebuilt 3c7f0002 addis r3, r31, 2
+   +038 stock 38636f1c addi r3, r3, 0x6f1c | rebuilt 3863407c addi r3, r3, 0x407c
+   +03c stock 4800ac3d bl 0x97c1e720 | rebuilt 4bf4a469 bl 0x1544
+   +04c stock 41bd001c bgt cr7, 0x97c13b10 | rebuilt 419d0024 bgt cr7, 0xb7110
+   +050 stock 7f9b1840 cmplw cr7, r27, r3 | rebuilt 7f83e840 cmplw cr7, r3, r29
+   +054 stock 419c0014 blt cr7, 0x97c13b10 | rebuilt 419d001c bgt cr7, 0xb7110
+   +05c stock 7c030214 add r0, r3, r0 | rebuilt 3843fff4 addi r2, r3, -0xc
+   +060 stock 7f80d840 cmplw cr7, r0, r27 | rebuilt 7c030214 add r0, r3, r0
+   +064 stock 409c003c bge cr7, 0x97c13b48 | rebuilt 7f9d0040 cmplw cr7, r29, r0
+   +068 stock 38610040 addi r3, r1, 0x40 | rebuilt 409d003c ble cr7, 0xb7144
+   +06c stock 7fc4f378 mr r4, r30 | rebuilt 60000000 nop 
+   +070 stock 4bfff761 bl 0x97c13278 | rebuilt 7fc4f378 mr r4, r30
+   +074 stock 83a10040 lwz r29, 0x40(r1) | rebuilt 38610038 addi r3, r1, 0x38
+   +078 stock 38610044 addi r3, r1, 0x44 | rebuilt 4bff9959 bl 0xb0a70
+   +080 stock 4bfff769 bl 0x97c13290 | rebuilt 3861003c addi r3, r1, 0x3c
+   +084 stock 80a10044 lwz r5, 0x44(r1) | rebuilt 4bff996d bl 0xb0a90
+   +088 stock 7fc3f378 mr r3, r30 | rebuilt 80810038 lwz r4, 0x38(r1)
+   +08c stock 7fa4eb78 mr r4, r29 | rebuilt 80a1003c lwz r5, 0x3c(r1)
+   +090 stock 7f66db78 mr r6, r27 | rebuilt 7fc3f378 mr r3, r30
+   +094 stock 7cfbe214 add r7, r27, r28 | rebuilt 7fa6eb78 mr r6, r29
+   +098 stock 480033a9 bl 0x97c16ee8 | rebuilt 7cfcea14 add r7, r28, r29
+   +09c stock 4800004c b 0x97c13b90 | rebuilt 48003235 bl 0xba370
+   +0a0 stock 7c03d850 subf r0, r3, r27 | rebuilt 48000050 b 0xb7190
+   +0a4 stock 7f80e040 cmplw cr7, r0, r28 | rebuilt 7c03e850 subf r0, r3, r29
+   +0a8 stock 41bc0014 blt cr7, 0x97c13b64 | rebuilt 7f9c0040 cmplw cr7, r28, r0
+   +0ac stock 7f64db78 mr r4, r27 | rebuilt 409d001c ble cr7, 0xb7168
+   +0b0 stock 7f85e378 mr r5, r28 | rebuilt 7f83e800 cmpw cr7, r3, r29
+   +0b4 stock 4800a505 bl 0x97c1e060 | rebuilt 419e0028 beq cr7, 0xb717c
+   +0b8 stock 48000018 b 0x97c13b78 | rebuilt 7fa4eb78 mr r4, r29
+   +0bc stock 2f800000 cmpwi cr7, r0, 0 | rebuilt 7f85e378 mr r5, r28
+   +0c0 stock 41be0014 beq cr7, 0x97c13b7c | rebuilt 48018479 bl 0xcf5d8
+   +0c4 stock 7f64db78 mr r4, r27 | rebuilt 48000010 b 0xb7174
+   +0c8 stock 7f85e378 mr r5, r28 | rebuilt 7fa4eb78 mr r4, r29
+   +0cc stock 4800aecd bl 0x97c1ea40 | rebuilt 7f85e378 mr r5, r28
+   +0d0 stock 807e0000 lwz r3, 0(r30) | rebuilt 48018449 bl 0xcf5b8
+   +0d4 stock 9383fff4 stw r28, -0xc(r3) | rebuilt 805e0000 lwz r2, 0(r30)
+   +0d8 stock 38000000 li r0, 0 | rebuilt 3842fff4 addi r2, r2, -0xc
+   +0dc stock 805e0000 lwz r2, 0(r30) | rebuilt 93820000 stw r28, 0(r2)
+   +0e0 stock 7fc3f378 mr r3, r30 | rebuilt 38000000 li r0, 0
+   +0e4 stock 7c02e1ae stbx r0, r2, r28 | rebuilt 7fc3f378 mr r3, r30
+   +0e8 stock 80010078 lwz r0, 0x78(r1) | rebuilt 805e0000 lwz r2, 0(r30)
+   +0ec stock 38210070 addi r1, r1, 0x70 | rebuilt 7c1c11ae stbx r0, r28, r2
+   +0f0 stock bb61ffec lmw r27, -0x14(r1) | rebuilt 382100b0 addi r1, r1, 0xb0
+   +0f4 stock 7c0803a6 mtlr r0 | rebuilt 80010008 lwz r0, 8(r1)
+   +0f8 stock 4e800020 blr  | rebuilt bb81fff0 lmw r28, -0x10(r1)
+ROW 463 ___cxa_throw size 216: raw-identical words 2/54, residual after normalisation 52
+   +004 stock 429f0005 bdnzl 0x97c19310 | rebuilt bfa1fff4 stmw r29, -0xc(r1)
+   +008 stock bfa1fff4 stmw r29, -0xc(r1) | rebuilt 3d60474e lis r11, 0x474e
+   +00c stock 7fe802a6 mflr r31 | rebuilt 429f0005 bdnzl 0xbd9e0
+   +010 stock 3c5f0ff6 addis r2, r31, 0xff6 | rebuilt 3d40432b lis r10, 0x432b
+   +014 stock 3963ffb0 addi r11, r3, -0x50 | rebuilt 616b5543 ori r11, r11, 0x5543
+   +018 stock 80422e7c lwz r2, 0x2e7c(r2) | rebuilt 7fe802a6 mflr r31
+   +01c stock 3d3f0ff6 addis r9, r31, 0xff6 | rebuilt 90010008 stw r0, 8(r1)
+   +020 stock 90010008 stw r0, 8(r1) | rebuilt 3ba3ffe0 addi r29, r3, -0x20
+   +024 stock 7c7d1b78 mr r29, r3 | rebuilt 9421ffb0 stwu r1, -0x50(r1)
+   +028 stock 9421ffb0 stwu r1, -0x50(r1) | rebuilt 614a2b00 ori r10, r10, 0x2b00
+   +02c stock 3bbdffe0 addi r29, r29, -0x20 | rebuilt 3c5f0003 addis r2, r31, 3
+   +030 stock 9083ffb0 stw r4, -0x50(r3) | rebuilt 8042b3f0 lwz r2, -0x4c10(r2)
+   +034 stock 3c60432b lis r3, 0x432b | rebuilt 81220000 lwz r9, 0(r2)
+   +038 stock 90ab0004 stw r5, 4(r11) | rebuilt 9083ffb0 stw r4, -0x50(r3)
+   +03c stock 60632b00 ori r3, r3, 0x2b00 | rebuilt 3c5f0003 addis r2, r31, 3
+   +040 stock 80020000 lwz r0, 0(r2) | rebuilt 90a3ffb4 stw r5, -0x4c(r3)
+   +044 stock 3c5f0ff6 addis r2, r31, 0xff6 | rebuilt 8042b3e0 lwz r2, -0x4c20(r2)
+   +048 stock 80422e78 lwz r2, 0x2e78(r2) | rebuilt 80090000 lwz r0, 0(r9)
+   +04c stock 900b0008 stw r0, 8(r11) | rebuilt 81020000 lwz r8, 0(r2)
+   +050 stock 80020000 lwz r0, 0(r2) | rebuilt 3c5f0003 addis r2, r31, 3
+   +054 stock 3c40474e lis r2, 0x474e | rebuilt 8042b404 lwz r2, -0x4bfc(r2)
+   +058 stock 81292d5c lwz r9, 0x2d5c(r9) | rebuilt 9003ffb8 stw r0, -0x48(r3)
+   +05c stock 60425543 ori r2, r2, 0x5543 | rebuilt 80020000 lwz r0, 0(r2)
+   +060 stock 904b0030 stw r2, 0x30(r11) | rebuilt 81280000 lwz r9, 0(r8)
+   +064 stock 906b0034 stw r3, 0x34(r11) | rebuilt 9163ffe0 stw r11, -0x20(r3)
+   +068 stock 912b0038 stw r9, 0x38(r11) | rebuilt 9143ffe4 stw r10, -0x1c(r3)
+   +06c stock 900b000c stw r0, 0xc(r11) | rebuilt 9003ffe8 stw r0, -0x18(r3)
+   +070 stock 4800a709 bl 0x97c23a80 | rebuilt 9123ffbc stw r9, -0x44(r3)
+   +074 stock 80430004 lwz r2, 4(r3) | rebuilt 4bfff9dd bl 0xbd420
+   +078 stock 38420001 addi r2, r2, 1 | rebuilt 7c691b78 mr r9, r3
+   +07c stock 90430004 stw r2, 4(r3) | rebuilt 7fa3eb78 mr r3, r29
+   +080 stock 7fa3eb78 mr r3, r29 | rebuilt 80490004 lwz r2, 4(r9)
+   +084 stock 4800a6d5 bl 0x97c23a60 | rebuilt 38420001 addi r2, r2, 1
+   +088 stock 7fa3eb78 mr r3, r29 | rebuilt 90490004 stw r2, 4(r9)
+   +08c stock 4800a6ad bl 0x97c23a40 | rebuilt 480047c5 bl 0xc2220
+   +090 stock 4800a5e9 bl 0x97c23980 | rebuilt 7fa3eb78 mr r3, r29
+   +094 stock 7c0802a6 mflr r0 | rebuilt 4bfffadd bl 0xbd540
+   +098 stock bfa1fff4 stmw r29, -0xc(r1) | rebuilt 4bf44f81 bl 0x29e8
+   +09c stock 90010008 stw r0, 8(r1) | rebuilt 4bfff9b5 bl 0xbd420
+   +0a0 stock 9421ffb0 stwu r1, -0x50(r1) | rebuilt 80430000 lwz r2, 0(r3)
+   +0a4 stock 4800a6d5 bl 0x97c23a80 | rebuilt 2f820000 cmpwi cr7, r2, 0
+   +0a8 stock 80630000 lwz r3, 0(r3) | rebuilt 419e0028 beq cr7, 0xbdaa0
+   +0ac stock 2f830000 cmpwi cr7, r3, 0 | rebuilt 80020014 lwz r0, 0x14(r2)
+   +0b0 stock 419e0024 beq cr7, 0x97c193dc | rebuilt 3ba20030 addi r29, r2, 0x30
+   +0b4 stock 80030014 lwz r0, 0x14(r3) | rebuilt 7fa3eb78 mr r3, r29
+   +0b8 stock 3ba30030 addi r29, r3, 0x30 | rebuilt 7c0000d0 neg r0, r0
+   +0bc stock 7c0000d0 neg r0, r0 | rebuilt 90020014 stw r0, 0x14(r2)
+   +0c0 stock 90030014 stw r0, 0x14(r3) | rebuilt 48004791 bl 0xc2220
+   +0c8 stock 4800a691 bl 0x97c23a60 | rebuilt 4bfffaa9 bl 0xbd540
+   +0cc stock 7fa3eb78 mr r3, r29 | rebuilt 60000000 nop 
+   +0d0 stock 4800a669 bl 0x97c23a40 | rebuilt 4bf44f49 bl 0x29e8
+   +0d4 stock 4800a5a5 bl 0x97c23980 | rebuilt 38000000 li r0, 0
+ROW 467 __cxxabiv1____unexpected size 28: raw-identical words 2/7, residual after normalisation 5
+   +004 stock 7c6c1b78 mr r12, r3 | rebuilt bfa1fff4 stmw r29, -0xc(r1)
+   +008 stock 90010008 stw r0, 8(r1) | rebuilt 7c6c1b78 mr r12, r3
+   +010 stock 9421ffb0 stwu r1, -0x50(r1) | rebuilt 429f0005 bdnzl 0xbd184
+   +014 stock 4e800421 bctrl  | rebuilt 90010008 stw r0, 8(r1)
+   +018 stock 4bffffb1 bl 0x97c19e0c | rebuilt 9421ffb0 stwu r1, -0x50(r1)
+ROW 468 std__unexpected size 56: raw-identical words 2/14, residual after normalisation 12
+   +004 stock 429f0005 bdnzl 0x97c19e68 | rebuilt bfa1fff4 stmw r29, -0xc(r1)
+   +008 stock 93e1fffc stw r31, -4(r1) | rebuilt 38600003 li r3, 3
+   +00c stock 38600003 li r3, 3 | rebuilt 429f0005 bdnzl 0xbd250
+   +010 stock 90010008 stw r0, 8(r1) | rebuilt 7fe802a6 mflr r31
+   +014 stock 7fe802a6 mflr r31 | rebuilt 90010008 stw r0, 8(r1)
+   +01c stock 48009ae5 bl 0x97c23960 | rebuilt 48011fbd bl 0xcf218
+   +020 stock 3c5f0ff6 addis r2, r31, 0xff6 | rebuilt 2c030000 cmpwi r3, 0
+   +024 stock 7c631b79 or. r3, r3, r3 | rebuilt 4182001c beq 0xbd280
+   +028 stock 41820008 beq 0x97c19e90 | rebuilt 3d3f0003 addis r9, r31, 3
+   +02c stock 9062220c stw r3, 0x220c(r2) | rebuilt 8049bb88 lwz r2, -0x4478(r9)
+   +030 stock 8062220c lwz r3, 0x220c(r2) | rebuilt 90620000 stw r3, 0(r2)
+   +034 stock 4bffffb1 bl 0x97c19e44 | rebuilt 48000010 b 0xbd284

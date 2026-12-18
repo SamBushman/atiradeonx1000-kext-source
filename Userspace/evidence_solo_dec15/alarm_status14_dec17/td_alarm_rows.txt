@@ -1,0 +1,70 @@
+## ctx
+std____throw_bad_exception (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## ctx
+std____throw_bad_cast (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## ctx
+std____throw_bad_typeid (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## ctx
+___cxa_throw (rc i, pc pii): 150 runs: IDENTICAL 87, REORDERED 63; function instructions covered: stock 30 rebuilt 33 of ~54
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 8  same writes/reads per segment; order differs
+     stock status FAULT, 18 events | rebuilt status FAULT, 24 events
+## ctx
+__cxxabiv1____unexpected (rc i, pc p): 150 runs: IDENTICAL 150; function instructions covered: stock 6 rebuilt 7 of ~7
+  end states (stock,rebuilt): FAULT/FAULT 150
+## ctx
+std__unexpected (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 14 rebuilt 14 of ~14
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 4 events | rebuilt status FAULT, 7 events
+## ctx
+_LocalCopyPropagator (rc v, pc p): 150 runs: IDENTICAL 97, LAYOUT_DEP 11, REORDERED 42; function instructions covered: stock 39 rebuilt 36 of ~59
+  end states (stock,rebuilt): FAULT/FAULT 135, RET/RET 15
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 43 events | rebuilt status FAULT, 43 events
+  first LAYOUT_DEP: fill A trial 22  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+## ctx
+__ZNSs6assignEPKcm (rc v, pc ppp): 150 runs: REORDERED 150; function instructions covered: stock 16 rebuilt 16 of ~63
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 61 events | rebuilt status FAULT, 67 events
+## imp
+std____throw_bad_exception (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## imp
+std____throw_bad_cast (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## imp
+std____throw_bad_typeid (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 17 rebuilt 17 of ~17
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 27 events | rebuilt status FAULT, 34 events
+## imp
+___cxa_throw (rc i, pc pii): 150 runs: IDENTICAL 82, LAYOUT_DEP 1, REORDERED 67; function instructions covered: stock 30 rebuilt 33 of ~54
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 19 events | rebuilt status FAULT, 25 events
+  first LAYOUT_DEP: fill A trial 113  the stock itself behaves differently at a second slide (FAULT vs FAULT)
+## imp
+std__unexpected (rc v, pc -): 150 runs: REORDERED 150; function instructions covered: stock 14 rebuilt 14 of ~14
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 4 events | rebuilt status FAULT, 7 events
+## imp
+__ZNSs6assignEPKcm (rc v, pc ppp): 150 runs: REORDERED 150; function instructions covered: stock 16 rebuilt 16 of ~63
+  end states (stock,rebuilt): FAULT/FAULT 150
+  first REORDERED: fill A trial 0  same writes/reads per segment; order differs
+     stock status FAULT, 61 events | rebuilt status FAULT, 67 events

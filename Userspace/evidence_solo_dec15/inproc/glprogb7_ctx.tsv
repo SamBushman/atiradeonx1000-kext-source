@@ -148,7 +148,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 146	TPoolAllocator__push	AGREE	150	144	6	0	89	0	89	0
 147	TPoolAllocator__pop	AGREE	150	95	55	0	95	0	95	0
 148	TPoolAllocator__allocate	AGREE	150	113	37	0	113	0	113	0
-149	QualifierWritten	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+149	QualifierWritten	AGREE	150	150	0	0	97	0	0	0
 150	AliveSymbol	AGREE	150	150	0	0	89	0	89	0
 151	RemoveBinary	AGREE	150	150	0	0	50	0	0	50
 152	RemoveUnary	AGREE	150	150	0	0	47	0	0	47
@@ -365,7 +365,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 363	_BitSetFree	AGREE	150	138	12	0	138	0	138	0
 364	_BitSetSetSizeEquals	AGREE	150	137	13	0	135	0	135	0
 365	_BitSetAndEquals	AGREE	150	114	36	0	4	0	4	0
-366	_BitSetAndNotEquals	UNCOVERED-control-differs	150	122	28	1	1	1	1	0
+366	_BitSetAndNotEquals	AGREE-EXCL-CONTROL-TRIAL	150	122	28	1	150	1	1	0
 367	_BitSetOrEquals	AGREE	150	120	30	0	1	0	1	0
 368	_BitSetXorEquals	AGREE	150	122	28	0	3	0	3	0
 369	_BitSetCopyEquals	AGREE	150	124	26	0	116	0	116	0
