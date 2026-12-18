@@ -1,0 +1,5 @@
+total 3 rows: AGREE 3
+id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	real_differ	rot1_differ	rot17_differ
+110	C110___ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNod	AGREE	150	150	0	0	148	0	148	0
+111	C111___ZN13TIntermediate15removeChildNodeEP12TIntermTypedP5TTypeP	AGREE	150	150	0	0	87	0	87	0
+112	C112_TIntermediate__removeMatrixConstNode	AGREE	150	150	0	0	101	0	101	0

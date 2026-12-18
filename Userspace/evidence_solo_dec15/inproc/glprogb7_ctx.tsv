@@ -98,7 +98,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 96	TIntermediate__addBinaryMath	AGREE	150	150	0	0	65	0	65	0
 97	TIntermediate__addAssign	UNCOVERED-always-signal	150	150	0	0	8	0	0	8
 98	TIntermediate__addIndex	AGREE	150	150	0	0	44	0	44	0
-99	__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+99	__ZN13TIntermediate12addSelectionEP12TIntermTyped15TIntermNodePairi	AGREE	150	150	0	0	31	0	0	31
 100	TIntermediate__addComma	AGREE	150	150	0	0	89	0	89	0
 101	__ZN13TIntermediate12addSelectionEP12TIntermTypedS1_S1_i	AGREE	150	150	0	0	58	0	58	0
 102	TIntermediate__addConstantUnion	UNCOVERED-always-signal	150	150	0	0	60	0	0	60
@@ -109,7 +109,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 107	compareStructure	AGREE	150	150	0	0	74	0	74	0
 108	TIntermediate__changeAggrToTempConst	AGREE	150	150	0	0	44	0	44	0
 109	TIntermediate__copyConstUnion	AGREE	150	150	0	0	117	0	117	0
-110	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	UNCOVERED-no-trials	0	0	0	0	0	0	0	0
+110	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	AGREE	150	150	0	0	148	0	148	0
 111	__ZN13TIntermediate15removeChildNodeEP12TIntermTypedP5TTypeP16TIntermAggregate	AGREE	150	150	0	0	87	0	87	0
 112	TIntermediate__removeMatrixConstNode	AGREE	150	150	0	0	124	0	124	0
 113	TIntermAggregate__addToPragmaTable	AGREE	150	150	0	0	106	0	106	0
@@ -160,15 +160,15 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 158	_ShDestruct	AGREE	150	150	0	0	150	0	150	0
 159	_ShFinalize	AGREE	150	150	0	0	150	0	150	0
 160	generateBuiltInSymbolTable	AGREE	150	150	0	0	64	0	64	0
-161	_ShLink	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-162	_ShGetInfoLog	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-163	_ShGetPPStream	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-164	_ShGetShaderLocalParamRemapTable	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-165	_ShGetNumShaderLocalParams	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-166	_ShAttributeBindingRequest	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-167	_ShGetNumActiveAttributes	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-168	_ShGetNumActiveUniforms	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
-169	_ShGetActiveUserUniformsSize	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+161	_ShLink	AGREE	150	150	0	0	60	0	0	60
+162	_ShGetInfoLog	AGREE	150	150	0	0	38	0	0	38
+163	_ShGetPPStream	AGREE	150	150	0	0	33	0	0	33
+164	_ShGetShaderLocalParamRemapTable	AGREE	150	150	0	0	22	0	0	22
+165	_ShGetNumShaderLocalParams	AGREE	150	150	0	0	27	0	0	27
+166	_ShAttributeBindingRequest	AGREE	150	150	0	0	28	0	0	28
+167	_ShGetNumActiveAttributes	AGREE	150	150	0	0	18	0	0	18
+168	_ShGetNumActiveUniforms	AGREE	150	150	0	0	21	0	0	21
+169	_ShGetActiveUserUniformsSize	AGREE	150	150	0	0	35	0	0	35
 170	_ShGetMaxAttributeLength	AGREE	150	150	0	0	30	0	0	30
 171	_ShGetMaxUniformLength	AGREE	150	150	0	0	35	0	0	35
 172	_ShGetActiveUniform	AGREE	150	150	0	0	31	0	0	31
@@ -207,7 +207,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 205	_ResetTString	AGREE	150	150	0	0	150	0	150	0
 206	PrintAttribute	AGREE	150	150	0	0	52	0	0	52
 207	PrintParam	AGREE	150	150	0	0	44	0	0	44
-208	PrintOutput	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+208	PrintOutput	AGREE	150	150	0	0	60	0	0	60
 209	PrintTemp	AGREE	150	150	0	0	145	0	145	0
 210	Binding__ClearName	AGREE	150	150	0	0	149	0	149	0
 211	Binding__CatName	AGREE	150	148	2	0	139	0	139	0
@@ -425,7 +425,8 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 423	__ZNSs6insertEmRKSsmm	AGREE	60	53	26	0	17	0	17	0
 424	__ZNSs6insertEmRKSs	AGREE	60	57	16	0	32	0	32	0
 425	__ZNSs7replaceEmmRKSsmm	AGREE	400	400	0	0	228	0	228	0
-426	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	AGREE	400	400	0	0	85	0	85	0
+426	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc	AGREE	400	400	0	0	85	0	85	0total 479 rows: AGREE 452, DIFF 15, UNCOVERED-alarm-stub 6, UNCOVERED-control-differs 1, UNCOVERED-mismatch-no-effect 2, UNCOVERED-no-trials 1, UNCOVERED-status14 2
+
 427	std__string__copy	AGREE	60	53	17	0	3	0	3	0
 428	__ZNKSs4findEcm	AGREE	60	60	0	0	17	0	17	0
 429	__ZNKSs13find_first_ofEPKcmm	AGREE	60	60	0	0	10	0	10	0
@@ -469,7 +470,7 @@ id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	r
 467	__cxxabiv1____unexpected	UNCOVERED-alarm-stub	0	0	0	0	0	0	0	0
 468	std__unexpected	UNCOVERED-alarm-stub	0	0	0	0	0	0	0	0
 469	___cxa_begin_catch	AGREE	60	60	0	0	60	0	60	0
-470	__ZSt18uncaught_exceptionv	UNCOVERED-mismatch-no-effect	150	150	0	0	0	0	0	0
+470	__ZSt18uncaught_exceptionv	AGREE	150	150	0	0	60	0	0	60
 471	___cxa_get_globals	AGREE	60	60	0	0	60	0	60	0
 472	_uw_frame_state_for	AGREE	60	60	0	0	60	0	60	0
 473	___register_frame	AGREE	150	150	0	0	60	0	0	60
