@@ -10,7 +10,7 @@ def cnt(path):
     return sum(1 for l in t if l.startswith('DT')),sum(1 for l in t if l.startswith(('AT','DT')))
 fn=collections.defaultdict(lambda:{'hit':set(),'ids':None,'typ':None,'ev':[],'rows':set()})
 qual=0
-for sub in ('out4','out6','out7','out8'):
+for sub in ('out4','out6','out7','out8','out13'):
     cv=sub.replace('out','cov')
     for idf in sorted(glob.glob(f'{D}{sub}/*.id')):
         base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s')
