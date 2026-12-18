@@ -1,0 +1,2 @@
+#corpus	function	old	new	reason
+libGLProgrammability	__ZN18TemporaryAllocatorD4Ev	DEVIATION-TESTED	VERIFIED-DIFFERENTIAL	cc1c1321: ctx/imp AGREE-CTL coverage 5/5 blocks (new5); the rest of the function is now established

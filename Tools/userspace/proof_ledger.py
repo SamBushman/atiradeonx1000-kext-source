@@ -381,6 +381,28 @@ def main():
             f['notes'].append(CTLPEND[(f['corpus'], f['name'])]); st = 'COVERED-CONTROLS-PENDING'
         f['state'] = st
 
+    # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4}
+    rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
+    oldst = {}; oldp = os.path.join(R, a.out)
+    if os.path.exists(oldp):
+        for l in open(oldp):
+            q = l.rstrip('\n').split('\t')
+            if len(q) > 5 and not l.startswith('#'): oldst[(q[0], q[1])] = q[5]
+    moves = {}; mp = os.path.join(R, 'Userspace', 'proof_inputs', 'state_moves.tsv')
+    if os.path.exists(mp):
+        for l in open(mp):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 5 and not l.startswith('#'): moves[(q[0], q[1], q[2], q[3])] = q[4]
+    oc = collections.Counter(oldst.values()); nc = collections.Counter(f['state'] for f in fn.values())
+    print('state counts previous -> new:')
+    for s_ in STATES: print('  %-34s %5d -> %5d  (%+d)' % (s_, oc.get(s_, 0), nc.get(s_, 0), nc.get(s_, 0) - oc.get(s_, 0)))
+    bad = [(k, oldst[k], f['state']) for k, f in ((k, fn[k]) for k in fn if k in oldst) if rk(f['state']) < rk(oldst[k]) and (k[0], k[1], oldst[k], f['state']) not in moves]
+    if bad:
+        for k, o_, n_ in bad[:40]: print('  DEMOTION without state_moves.tsv entry: %s %s %s -> %s' % (k[0], k[1], o_, n_))
+        sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
+    print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
+
     # ---- write ledger
     with open(os.path.join(R, a.out), 'w') as o:
         o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\n')
