@@ -1,0 +1,12 @@
+#function	smt_verdict	real_DT	real_trials	sc_DT	rot_DT	rot_trials	clean_return_trials	status
+AliveSymbol	UNKNOWN	0	100	0	0	100	0	WEAK: rotated control does not differ
+TGenericLinker__BuildProcessingComponents	DIFFERENT	0	100	0	13	100	12	VALID
+_IncreaseHashTableSize	DIFFERENT	0	100	0	10	100	6	VALID
+__Z28read_encoded_value_with_basehjPKhPj	DIFFERENT	0	100	0	62	100	62	VALID
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	DIFFERENT	0	100	0	1	51	1	VALID
+__ZNSs6appendERKSs	DIFFERENT	0	100	0	2	100	1	VALID
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	DIFFERENT	0	82	0	0	74	0	WEAK: rotated control does not differ
+___cxa_end_catch	DIFFERENT	0	100	0	100	100	0	VALID
+_read_encoded_value_with_base_97c1a468	DIFFERENT	0	100	0	75	100	62	VALID
+check_exception_spec	DIFFERENT	0	100	0	100	100	8	VALID
+get_adjusted_ptr	UNKNOWN	0	100	0	100	100	0	VALID
