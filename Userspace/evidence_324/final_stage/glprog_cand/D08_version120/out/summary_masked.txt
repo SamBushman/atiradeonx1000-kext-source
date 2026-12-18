@@ -1,0 +1,11 @@
+CASE 0   %version~120^__VERSION__^                        rows-differing=yylex stock/head r3=('0000012d', '00000117') R:w0+80=00000000,w1+0=00000078 S:w0+80=00000000,w1+0=00000000
+CASE 1   __VERSION__^                                     rows-differing=- stock/head r3=('0000012d', '0000012d') R:w0+80=00000000,w1+0=0000006e S:w0+80=00000000,w1+0=00000000
+CASE 2   %version~110^__VERSION__^                        rows-differing=- stock/head r3=('0000012d', '0000012d') R:w0+80=00000000,w1+0=0000006e S:w0+80=00000000,w1+0=00000000
+CASE 3   %version~100^__VERSION__^                        rows-differing=- stock/head r3=('0000012d', '0000012d') R:w0+80=00000000,w1+0=0000006e S:w0+80=00000000,w1+0=00000000
+CASE 4   %version~130^__VERSION__^                        rows-differing=- stock/head r3=('0000012d', '0000012d') R:w0+80=00000000,w1+0=0000006e S:w0+80=00000000,w1+0=00000000
+CASE 5   %version~120^1^                                  rows-differing=yylex stock/head r3=('0000012d', '00000117') R:w0+80=00000000,w1+0=00000078 S:w0+80=00000000,w1+0=00000000
+CASE 6   %version~120~x^1^                                rows-differing=yylex stock/head r3=('0000012d', '00000117') R:w0+80=00000000,w1+0=00000078 S:w0+80=00000000,w1+0=00000000
+CASE 7   %version^1^                                      rows-differing=- stock/head r3=('0000012d', '0000012d') R:w0+80=00000000,w1+0=0000006e S:w0+80=00000000,w1+0=00000000
+ALL real rows differing: ['yylex'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 2 uninformative (always the
+ALL sc rows differing: - fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the
+ALL rot rows differing: ['yylex'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 2 uninformative (always the

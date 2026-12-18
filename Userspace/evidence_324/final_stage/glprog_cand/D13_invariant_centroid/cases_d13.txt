@@ -1,0 +1,8 @@
+%version~120^centroid~varying~vec2~v;^
+%version~110^centroid~varying~vec2~v;^
+invariant~varying~vec2~v;^
+invariant~gl_Position;^7^
+%version~120^invariant~centroid~varying~vec2~v;^
+%version~120^invariant~gl_Position,~x;^7^
+%version~120^varying~vec2~v;^
+float~f;^

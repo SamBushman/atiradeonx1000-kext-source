@@ -1,0 +1,11 @@
+CASE 0   %version~120^centroid~varying~vec2~v;^           rows-differing=yylex stock/head r3=('0000012a', '0000011e') 
+CASE 1   %version~110^centroid~varying~vec2~v;^           rows-differing=- stock/head r3=('0000012a', '0000012a') 
+CASE 2   invariant~varying~vec2~v;^                       rows-differing=yylex stock/head r3=('0000012a', '0000011e') 
+CASE 3   invariant~gl_Position;^7^                        rows-differing=yylex stock/head r3=('0000012a', '0000012d') 
+CASE 4   %version~120^invariant~centroid~varying~vec2~v;^ rows-differing=yylex stock/head r3=('0000012a', '0000011e') 
+CASE 5   %version~120^invariant~gl_Position,~x;^7^        rows-differing=yylex stock/head r3=('0000012a', '0000012d') 
+CASE 6   %version~120^varying~vec2~v;^                    rows-differing=yylex stock/head r3=('0000011e', '0000011e') 
+CASE 7   float~f;^                                        rows-differing=- stock/head r3=('00000104', '00000104') 
+ALL real rows differing: ['yylex'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 2 uninformative (always the
+ALL sc rows differing: - fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 0 differ, 2 uninformative (always the
+ALL rot rows differing: ['yylex'] fnfuzz: 5 functions, 300 trials (each: stock twice + rebuilt); 2 differ, 2 uninformative (always the
