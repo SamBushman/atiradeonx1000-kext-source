@@ -406,13 +406,13 @@ def main():
         if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
         if (f['corpus'], f['name']) in DIRN: f['notes'].append(DIRN[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
-        _un = _unreached_note((f['corpus'], f['name']))
-        if _un: f['notes'].append(_un)
         if (f['corpus'], f['name']) in EXCL:
             q = EXCL[(f['corpus'], f['name'])]
             f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]
         if st in CLOSED and (f['corpus'], f['name']) in CTLPEND:
             f['notes'].append(CTLPEND[(f['corpus'], f['name'])]); st = 'COVERED-CONTROLS-PENDING'
+        _un = _unreached_note((f['corpus'], f['name']))
+        if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
