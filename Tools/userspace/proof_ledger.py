@@ -79,6 +79,12 @@ DIRN = {}
 STALE = {}
 IMG2 = {}
 EXCT = {}
+def _load_dir(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'directed_notes.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if len(q) >= 3 and not l.startswith('#'): DIRN[(q[0], q[1])] = (DIRN[(q[0], q[1])] + ' | ' if (q[0], q[1]) in DIRN else '') + q[2]
 def _load_two(R, fn, dst):
     p = os.path.join(R, 'Userspace', 'proof_inputs', fn)
     if os.path.exists(p):
@@ -109,7 +115,7 @@ def main():
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R)
-    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_two(R, 'directed_notes.tsv', DIRN); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
+    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 

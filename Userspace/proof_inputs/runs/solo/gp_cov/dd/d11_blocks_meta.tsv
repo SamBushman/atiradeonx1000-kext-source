@@ -1,0 +1,9 @@
+#id	name	stock_addr	size	nblocks	flags
+152	yyparse	97ba373c	35300	1694	SWITCH
+901	TIntermediate__addConversion	97b8e624	3400	157	INDIRECT
+902	TIntermConstantUnion__getAsConstantUnion	97c32398	4	1	-
+136	TParseContext__findFunction	97b9da08	356	19	-
+126	TParseContext__extensionErrorCheck	97b9d4b0	1368	55	INDIRECT
+903	TParseContext__constructorErrorCheck	97b9b1cc	2100	96	SWITCH
+138	TParseContext__addConstructor	97b9ea2c	944	54	-
+115	yy_create_buffer	97bada54	140	9	-
