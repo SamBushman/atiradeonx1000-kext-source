@@ -312,8 +312,12 @@ static void init_retblk(void) { unsigned *w = (unsigned *)retblk; unsigned long 
    Ghidra symbol map, rebuilt from nm). Both images sit at their own slide, so an address is anchor + (address - anchor address) as for functions. After the call every watched word is folded into the
    digest; a word that points into the image's text is replaced by the id of the function it points at (the two images lay their functions out differently, but the slot must name the same function). */
 static struct { char name[48]; unsigned st, rb; } gdat[512]; static int ngdat;
-static struct { unsigned *p; int words; } cur_watch[8]; static int ncur_watch;
-static unsigned *gaddr(const char *name) { for (int i = 0; i < ngdat; i++) if (!strcmp(gdat[i].name, name)) return (unsigned *)(g_ap[cur_img] + (cur_img ? gdat[i].rb - g_areb : gdat[i].st - g_astock)); fprintf(stderr, "no data symbol %s in FNFUZZ_DATA\n", name); _exit(9); }
+static struct { unsigned *p; int words; int *chain; int nchain; int fin; } cur_watch[8]; static int ncur_watch;   /* chain != NULL: `gwatchp` - p is a harness @cell and the words are found AFTER the call, by following the pointer chain (the object a gcall created, e.g. the first operation record inside a PPStream) */
+static unsigned *watch_words(int q, int *n) { *n = cur_watch[q].words; if (!cur_watch[q].chain) return cur_watch[q].p; unsigned a = *cur_watch[q].p; for (int k = 0; k < cur_watch[q].nchain; k++) { if (a < 0x1000 || (a & 3)) { *n = 0; return cur_watch[q].p; } a = *(unsigned *)(a + (unsigned)cur_watch[q].chain[k]); } if (a < 0x1000 || (a & 3)) { *n = 0; return cur_watch[q].p; } return (unsigned *)(a + (unsigned)cur_watch[q].fin); }
+/* `gcall @CELL FUNC [arg..]` results live in harness cells (names starting with `@`): one word per cell and image, usable as `dval OFF @CELL DELTA` / `gptr @CELL TYPE`; the cell is zeroed at the start of every trial */
+static char gcell_name[32][48]; static unsigned gcell_val[2][32]; static int ngcell;
+static unsigned *gcell(const char *name) { for (int i = 0; i < ngcell; i++) if (!strcmp(gcell_name[i], name)) return &gcell_val[cur_img][i]; if (ngcell >= 32) { fprintf(stderr, "graph spec: too many @cells\n"); _exit(9); } snprintf(gcell_name[ngcell], sizeof gcell_name[0], "%s", name); return &gcell_val[cur_img][ngcell++]; }
+static unsigned *gaddr(const char *name) { if (name[0] == '@') return gcell(name); for (int i = 0; i < ngdat; i++) if (!strcmp(gdat[i].name, name)) return (unsigned *)(g_ap[cur_img] + (cur_img ? gdat[i].rb - g_areb : gdat[i].st - g_astock)); fprintf(stderr, "no data symbol %s in FNFUZZ_DATA\n", name); _exit(9); }
 static unsigned fn_token(unsigned v) {
     if (!in_image(v)) return v;
     for (int i = 0; i < ngdat; i++) if ((unsigned)(g_ap[cur_img] + (cur_img ? gdat[i].rb - g_areb : gdat[i].st - g_astock)) == v) return 0x4D000000u + (unsigned)i;   /* a global or function named in FNFUZZ_DATA */
@@ -396,7 +400,7 @@ static void report(int status, unsigned r3, unsigned r4, unsigned long long f1) 
     maskpid_init();
     if (g_maskpid && r3 == g_pid) r3 = 0x1A6E0004;
     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned v = w[i]; if (in_image(v)) v = 0x1A6E0001; if (g_maskpid && v == g_pid) v = 0x1A6E0004; v = nan_canon_w(v); if ((mh_n != 0 || mh_hasw) && heap_masked(i)) v = 0; h = fnv((unsigned char *)&v, 4, h); }
-    for (int q = 0; q < ncur_watch; q++) for (int k = 0; k < cur_watch[q].words; k++) { unsigned v = fn_token(cur_watch[q].p[k]); if (g_rcfg.watchdump) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, cur_watch[q].p[k], v); h = fnv((unsigned char *)&v, 4, h); }
+    for (int q = 0; q < ncur_watch; q++) { int wn; unsigned *wp = watch_words(q, &wn); for (int k = 0; k < wn; k++) { unsigned v = fn_token(wp[k]); if (g_rcfg.watchdump) fprintf(stderr, "  [%s watch%d+%d raw %08x -> %08x]\n", cur_img ? "R" : "S", q, k, wp[k], v); h = fnv((unsigned char *)&v, 4, h); } }
     if (gs_rec_n && g_rcfg.recdump) fprintf(stderr, "  [%s rec n=%u hash=%08x]\n", cur_img ? "R" : "S", gs_rec_n, gs_rec_hash);
     if (gs_rec_n) { h = fnv((unsigned char *)&gs_rec_hash, 4, h); h = fnv((unsigned char *)&gs_rec_n, 4, h); }
     if (interpose && g_rcfg.retdump) { char fnm[300]; snprintf(fnm, sizeof fnm, "%s.%c", g_rcfg.retdump_path, cur_img ? 'R' : 'S'); FILE *df = fopen(fnm, "wb"); if (df) { fwrite(retblk, 1, sizeof retblk, df); fclose(df); } }   /* debugging: the return-block words that enter the digest */
@@ -472,7 +476,7 @@ typedef struct { char name[48]; char tname[32]; unsigned v[8]; int nv; char func
 typedef struct { char name[48]; char func[96]; int arg; unsigned v[8]; int nv; } gout_t; static gout_t gouts[160]; static int ngouts;   /* `out IMPORT ARG V1 V2 ..`: after the stubbed import the word its ARG-th argument points to holds one of the values (an out-parameter the library fills: a type enum) */
 static char gs_curfunc[96]; static unsigned gs_first_cnt, gs_lg_n = 0xffffffffu, gs_lg_c, gs_lg_o;
 typedef struct { char func[96]; int kind; char name[48]; char tname[32]; unsigned a, pct; char *text; } gglob_t; static gglob_t gglobs[64]; static int nglobs;   /* gcopy NAME TYPE | gptr NAME TYPE PCT | gset NAME VAL | gwatch NAME WORDS | env NAME a|b|- | scandirout a|b MAXN | retcfstr IMPORT a|b|- (all function-scoped) */
-enum { GG_COPY = 1, GG_PTR, GG_SET, GG_WATCH, GG_ENV, GG_SCANDIR, GG_CFSTR };
+enum { GG_COPY = 1, GG_PTR, GG_SET, GG_WATCH, GG_ENV, GG_SCANDIR, GG_CFSTR, GG_CALL, GG_WATCHP };
 static char cfstr_pool[32][96]; static int ncfstr;   /* CF string stand-ins: a CFStringRef is a pointer to the characters here */
 static gret_t grets[160]; static int ngrets;
 static gtype_t gtypes[160]; static int ngtypes; static gfunc_t gfuncs[1100]; static int ngfuncs; static unsigned gb_next;
@@ -549,10 +553,12 @@ static void load_graphspec(const char *path) {
         if (!strcmp(tok[0], "ret") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); gcopy(g->tname, sizeof g->tname, tok[2], "tname"); g->pct = nt >= 4 ? atoi(tok[3]) : 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
         if (!strcmp(tok[0], "retpick") && nt >= 3 && ngrets < 160) { gret_t *g = &grets[ngrets++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); for (int i = 2; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
         if (!strcmp(tok[0], "out") && nt >= 4 && ngouts < 160) { gout_t *g = &gouts[ngouts++]; memset(g, 0, sizeof *g); gcopy(g->name, sizeof g->name, tok[1], "name"); g->arg = atoi(tok[2]); for (int i = 3; i < nt && g->nv < 8; i++) g->v[g->nv++] = gnum(tok[i]); if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name); ct = NULL; continue; }
-        { int gk = !strcmp(tok[0], "gcopy") ? GG_COPY : !strcmp(tok[0], "gptr") ? GG_PTR : !strcmp(tok[0], "gset") ? GG_SET : !strcmp(tok[0], "gwatch") ? GG_WATCH : !strcmp(tok[0], "env") ? GG_ENV : !strcmp(tok[0], "scandirout") ? GG_SCANDIR : !strcmp(tok[0], "retcfstr") ? GG_CFSTR : 0;
+        { int gk = !strcmp(tok[0], "gcopy") ? GG_COPY : !strcmp(tok[0], "gptr") ? GG_PTR : !strcmp(tok[0], "gset") ? GG_SET : !strcmp(tok[0], "gwatch") ? GG_WATCH : !strcmp(tok[0], "env") ? GG_ENV : !strcmp(tok[0], "scandirout") ? GG_SCANDIR : !strcmp(tok[0], "retcfstr") ? GG_CFSTR : !strcmp(tok[0], "gcall") ? GG_CALL : !strcmp(tok[0], "gwatchp") ? GG_WATCHP : 0;
           if (gk && nt >= 2 && nglobs < 64) { gglob_t *g = &gglobs[nglobs++]; memset(g, 0, sizeof *g); g->kind = gk; g->pct = 100; if (cf) snprintf(g->func, sizeof g->func, "%s", cf->name);   /* Dec 12: a directive before the first `func` line (no cf) has an empty func = applies to every function */
               if (gk == GG_SCANDIR) { g->text = gdupt(tok[1]); g->a = nt >= 3 ? gnum(tok[2]) : 3; }
               else if (gk == GG_CFSTR) { gcopy(g->name, sizeof g->name, tok[1], "name"); g->text = gdupt(nt >= 3 ? tok[2] : "-"); }
+              else if (gk == GG_WATCHP && nt >= 5) { gcopy(g->name, sizeof g->name, tok[1], "name"); g->text = gdupt(tok[2]); g->pct = (unsigned)gnum(tok[3]); g->a = gnum(tok[4]); }   /* gwatchp @CELL o1,o2,.. FINALOFF WORDS: after the call follow *(@CELL)->+o1->+o2.., digest WORDS words at the end + FINALOFF */
+              else if (gk == GG_CALL && nt >= 3) { gcopy(g->name, sizeof g->name, tok[1], "name"); char cb[GTXT]; cb[0] = 0; for (int i = 2; i < nt; i++) { if (strlen(cb) + strlen(tok[i]) + 2 >= sizeof cb) { fprintf(stderr, "graph spec: gcall too long\n"); exit(2); } strcat(cb, tok[i]); strcat(cb, " "); } g->text = gdupt(cb); }
               else { gcopy(g->name, sizeof g->name, tok[1], "name");
                   if (gk == GG_COPY && nt >= 3) gcopy(g->tname, sizeof g->tname, tok[2], "tname");
                   if (gk == GG_PTR && nt >= 3) { gcopy(g->tname, sizeof g->tname, tok[2], "tname"); if (nt >= 4) g->pct = (unsigned)atoi(tok[3]); }
@@ -688,6 +694,14 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
     snprintf(gs_curfunc, sizeof gs_curfunc, "%s", name);
     if (nalt) { int i = alt[nalt > 1 ? rnd32() % nalt : 0];
         gfunc_t *f = &gfuncs[i]; for (int ti = 0; ti < ngtypes; ti++) gtypes[ti].inst = 0; gb_next = ARENA_BASE + 0x1000; g_nnames = 0; gm_next = GM_LO; gs_first_cnt = 0xffffffffu; gs_lg_n = 0xffffffffu;
+        ngcell = 0; memset(gcell_val, 0, sizeof gcell_val);   /* the @cells start every trial empty */
+        for (int q = 0; q < nglobs; q++) { gglob_t *g = &gglobs[q]; if (g->kind != GG_CALL || (g->func[0] && strcmp(g->func, name))) continue;   /* `gcall @CELL FUNC arg..`: FUNC (a ledger row) is called IN THE IMAGE UNDER TEST with the arguments (numbers or @CELLs); its r3 is stored in @CELL before the graph is built */
+            char tb[GTXT]; snprintf(tb, sizeof tb, "%s", g->text); char *sv = NULL, *fn = strtok_r(tb, " ", &sv); unsigned av[8]; int nav = 0; memset(av, 0, sizeof av);
+            for (char *t = strtok_r(NULL, " ", &sv); t && nav < 8; t = strtok_r(NULL, " ", &sv)) av[nav++] = t[0] == '@' ? *gcell(t) : gnum(t);
+            unsigned long fa = 0; for (int c = 0; c < g_nc; c++) if (fn && !strcmp(g_cs[c].name, fn)) fa = g_ap[cur_img] + ((cur_img ? g_cs[c].reb_off : g_cs[c].stock_addr) - (cur_img ? g_areb : g_astock));
+            if (!fa) { fprintf(stderr, "graph spec: gcall: function %s is not a ledger row\n", fn ? fn : "?"); _exit(9); }
+            unsigned res = ((unsigned (*)(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned))fa)(av[0], av[1], av[2], av[3], av[4], av[5], av[6], av[7]);
+            *gaddr(g->name) = res; if (getenv("FNFUZZ_GCALLDUMP")) fprintf(stderr, "  [%s gcall %s(%x %x %x %x) -> %x -> %s]\n", cur_img ? "R" : "S", fn, av[0], av[1], av[2], av[3], res, g->name); }
         for (int k = 0; k < f->na; k++) { garg_t *a = &f->a[k]; if (a->n < 0 || a->n >= 16) continue; unsigned *slot = a->n < 8 ? &ia[a->n] : &sa[a->n - 8];
             switch (a->kind) {
             case GA_PTR: *slot = (rnd32() % 100 < (unsigned)a->pct) ? gb_build(gfind_type(a->tname), 0) : 0; break;
@@ -727,7 +741,8 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GG_COPY: { gtype_t *t = gfind_type(g->tname); unsigned src = gb_build(t, 0); memcpy(gaddr(g->name), (void *)src, t->size); break; }
             case GG_PTR: *gaddr(g->name) = (rnd32() % 100 < g->pct) ? gb_build(gfind_type(g->tname), 0) : 0; break;
             case GG_SET: *gaddr(g->name) = g->a; break;
-            case GG_WATCH: if (ncur_watch < 8) { cur_watch[ncur_watch].p = gaddr(g->name); cur_watch[ncur_watch].words = (int)g->a; ncur_watch++; } break;
+            case GG_WATCHP: if (ncur_watch < 8) { static int chs[8][4]; int *ch = chs[ncur_watch]; int nc = 0; char tb[64]; snprintf(tb, sizeof tb, "%s", g->text); for (char *t = strtok(tb, ","); t && nc < 4; t = strtok(NULL, ",")) ch[nc++] = (int)gnum(t); cur_watch[ncur_watch].p = gaddr(g->name); cur_watch[ncur_watch].words = (int)g->a; cur_watch[ncur_watch].chain = ch; cur_watch[ncur_watch].nchain = nc; cur_watch[ncur_watch].fin = (int)g->pct; ncur_watch++; } break;
+            case GG_WATCH: if (ncur_watch < 8) { cur_watch[ncur_watch].p = gaddr(g->name); cur_watch[ncur_watch].words = (int)g->a; cur_watch[ncur_watch].chain = NULL; ncur_watch++; } break;
             case GG_ENV: { char txt[GTXT]; gcopy(txt, sizeof txt, g->text, "spec string"); int na = 1; for (char *c2 = txt; *c2; c2++) if (*c2 == '|') na++;
                 int pick = rnd32() % na; char *s0 = txt; for (int k = 0; k < pick; k++) s0 = strchr(s0, '|') + 1; char *e = strchr(s0, '|'); if (e) *e = 0;
                 if (!strcmp(s0, "-")) unsetenv(g->name); else setenv(g->name, s0, 1); break; }
