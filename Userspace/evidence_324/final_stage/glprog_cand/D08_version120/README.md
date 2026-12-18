@@ -41,3 +41,17 @@ Controls (60 trials, the 8 inputs as `|` alternatives): real: yylex differs; **s
   `__VERSION__` present only? case 1 `#version 120` + literal `1` also changes r3, so r3 is set by the `#version` line
   handling in `_yylex_CPP`/`_CPPversion`; the `__VERSION__` branch of `_MacroExpand` is NOT separately shown by this run).
   `_InitCPPStruct` / `addConversion`: not reached by this test. H should measure coverage with its fnfuzz_gcov2.
+
+## Update 23:40: digest-difference bisection (supersedes the heap-residue hypothesis above)
+* The arena diff on non-120 inputs is NOT specific to D08: with the old yy2 spec (93 token strings, 40 trials, STACKFILL2=0,
+  FNFUZZ_MASKHEAP=158:0,160:0,158:168,160:168) `yylex` has 0 differ. In my D08 spec it appears only for the **builtin macros**
+  `__VERSION__`, `__LINE__`, `__FILE__` (plain tokens `foo`, `1`, `x + y` and a user `#define X 1`/`X` give 0 diff).
+* Masking the malloc header word and the +0x158 slack word (MASKHEAP, the allocator already rounds both struct sizes to 0x160, so
+  placement is equal) removes the `_InitPreprocessor` row diff; it is not what causes the yylex diff.
+* The words are inside the 0xac block `_UngetToken` allocates (memset 0, then memcpy of 0x90 bytes of `yylvalpp` to +0x1c): stock has
+  8 nonzero words (00ee02a2 a0001b94 00004000 5004d010 1a6e0001 x3 00004eac) at yylvalpp+0x28..+0x7c, head has zeros.
+  r3 (0x12d) is equal. Those yylvalpp bytes come from yylex's own (stack?) local, not from the harness YSTYPE (growing it to 0xb0
+  changed nothing). NOT established whether this is stack-frame residue that differs between the two compilations or a real
+  difference in what stock writes; the builtin-macro branch of `_MacroExpand` is a D08 hunk site (`yylvalpp[3] = ...`), but
+  `__LINE__`/`__FILE__` take the same `_UngetToken(0x10f)` exit. Needs a trace diff (unicorn trace-diff tool) of
+  stock vs head for input `__LINE__^` at a stack-clean start.
