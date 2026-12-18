@@ -1,0 +1,4 @@
+GLCOUNT uniform calls=200 notfound=100 ticks=71039 us=2131.3
+GLCOUNT attrib calls=200 notfound=100 ticks=27872 us=836.2
+GLCOUNT flush cglflush=10 aglswap=0 glutswap=0
+GLCOUNT total lookup_calls=400 lookup_notfound=200 lookup_us=2967.5 frames=10 elapsed_us=3602.8 lookup_share_pct=82.3689

@@ -1,0 +1,95 @@
+=== perf_p2_shader Fri Dec 18 08:20:00 PST 2026
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+perf_p2_shader: 20 iterations per size
+METRIC p2.shader.s0.4stmt.compile n=20 min_us=801.15 p10_us=815.46 median_us=839.76 p90_us=917.02 max_us=1494.35
+METRIC p2.shader.s0.4stmt.link n=20 min_us=258.56 p10_us=258.86 median_us=260.78 p90_us=265.52 max_us=283.01
+METRIC p2.shader.s0.4stmt.total n=20 min_us=1059.77 p10_us=1074.32 median_us=1099.94 p90_us=1182.54 max_us=1777.36
+METRIC p2.shader.s1.12stmt.compile n=20 min_us=1297.75 p10_us=1321.60 median_us=1349.35 p90_us=1576.59 max_us=1601.22
+METRIC p2.shader.s1.12stmt.link n=20 min_us=405.75 p10_us=407.37 median_us=410.58 p90_us=448.32 max_us=450.90
+METRIC p2.shader.s1.12stmt.total n=20 min_us=1706.44 p10_us=1727.35 median_us=1760.02 p90_us=2024.91 max_us=2052.12
+METRIC p2.shader.s2.32stmt.compile n=20 min_us=2537.62 p10_us=2545.84 median_us=2564.02 p90_us=2729.54 max_us=2972.47
+METRIC p2.shader.s2.32stmt.link n=20 min_us=688.85 p10_us=691.31 median_us=695.09 p90_us=714.83 max_us=808.14
+METRIC p2.shader.s2.32stmt.total n=20 min_us=3230.97 p10_us=3237.15 median_us=3265.98 p90_us=3444.38 max_us=3667.56
+METRIC p2.shader.s3.64stmt.compile n=20 min_us=4460.31 p10_us=4462.59 median_us=4476.87 p90_us=4585.09 max_us=4594.93
+METRIC p2.shader.s3.64stmt.link n=20 min_us=1183.23 p10_us=1184.61 median_us=1194.39 p90_us=1214.22 max_us=1217.37
+METRIC p2.shader.s3.64stmt.total n=20 min_us=5645.82 p10_us=5650.47 median_us=5670.81 p90_us=5798.26 max_us=5812.30
+METRIC p2.shader.s4.128stmt.compile n=20 min_us=8699.38 p10_us=8716.34 median_us=10253.14 p90_us=18682.35 max_us=24819.58
+METRIC p2.shader.s4.128stmt.link n=20 min_us=2244.38 p10_us=2259.83 median_us=2790.42 p90_us=7044.58 max_us=12201.36
+METRIC p2.shader.s4.128stmt.total n=20 min_us=10959.21 p10_us=10997.40 median_us=13279.19 p90_us=22951.58 max_us=37020.94
+RESULT perf_p2_shader failures=0 (compile/link status 0 counts, expected 0)
+=== perf_p2_shader rc=0
+=== perf_p2_readback Fri Dec 18 08:20:01 PST 2026
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+perf_p2_readback: 20 iterations (large size max(20,N/5)), pbuffer 1920x1080
+METRIC p2.readback.64x64.rgba.ubyte n=20 min_us=146.83 p10_us=148.21 median_us=150.34 p90_us=679.91 max_us=693.92
+CHECK p2.readback.64x64.rgba.ubyte px0=304080ff
+METRIC p2.readback.64x64.bgra.ubyte n=20 min_us=145.99 p10_us=146.23 median_us=147.52 p90_us=151.54 max_us=156.19
+CHECK p2.readback.64x64.bgra.ubyte px0=804030ff
+METRIC p2.readback.64x64.bgra.8888rev n=20 min_us=138.10 p10_us=140.41 median_us=158.08 p90_us=435.93 max_us=570.01
+CHECK p2.readback.64x64.bgra.8888rev px0=ff304080
+METRIC p2.readback.512x512.rgba.ubyte n=20 min_us=3676.83 p10_us=3853.07 median_us=4590.94 p90_us=8156.22 max_us=10606.36
+CHECK p2.readback.512x512.rgba.ubyte px0=304080ff
+METRIC p2.readback.512x512.bgra.ubyte n=20 min_us=2730.83 p10_us=2739.32 median_us=2853.21 p90_us=3828.04 max_us=4660.22
+CHECK p2.readback.512x512.bgra.ubyte px0=804030ff
+METRIC p2.readback.512x512.bgra.8888rev n=20 min_us=2454.03 p10_us=3010.57 median_us=3486.32 p90_us=6213.94 max_us=7471.54
+CHECK p2.readback.512x512.bgra.8888rev px0=ff304080
+METRIC p2.readback.1920x1080.rgba.ubyte n=20 min_us=21256.88 p10_us=22855.36 median_us=33902.09 p90_us=36304.22 max_us=39228.69
+CHECK p2.readback.1920x1080.rgba.ubyte px0=304080ff
+METRIC p2.readback.1920x1080.bgra.ubyte n=20 min_us=22126.76 p10_us=22288.47 median_us=31064.54 p90_us=40136.55 max_us=40752.47
+CHECK p2.readback.1920x1080.bgra.ubyte px0=804030ff
+METRIC p2.readback.1920x1080.bgra.8888rev n=20 min_us=15936.43 p10_us=20439.07 median_us=23187.97 p90_us=28552.91 max_us=28663.28
+CHECK p2.readback.1920x1080.bgra.8888rev px0=ff304080
+RESULT perf_p2_readback done
+=== perf_p2_readback rc=0
+=== perf_p2_arbprog Fri Dec 18 08:20:04 PST 2026
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+perf_p2_arbprog: 20 iterations per size
+METRIC p2.arbprog.vp.4ins n=20 min_us=77.65 p10_us=77.68 median_us=77.92 p90_us=149.56 max_us=172.24
+METRIC p2.arbprog.vp.24ins n=20 min_us=171.88 p10_us=172.30 median_us=173.23 p90_us=627.47 max_us=4296.11
+METRIC p2.arbprog.vp.64ins n=20 min_us=401.37 p10_us=402.33 median_us=408.21 p90_us=420.15 max_us=497.71
+METRIC p2.arbprog.fp.4ins n=20 min_us=125.50 p10_us=125.62 median_us=125.77 p90_us=126.10 max_us=126.16
+METRIC p2.arbprog.fp.24ins n=20 min_us=412.17 p10_us=412.29 median_us=412.77 p90_us=415.26 max_us=416.13
+METRIC p2.arbprog.fp.64ins n=20 min_us=990.55 p10_us=990.73 median_us=991.96 p90_us=994.45 max_us=994.99
+RESULT perf_p2_arbprog failures=0 (program error position != -1 counts, expected 0)
+=== perf_p2_arbprog rc=0
+=== perf_p2_dlist Fri Dec 18 08:20:05 PST 2026
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 2.1 ATI-1.4.19
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+IMAGE /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+IMAGE /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+IMAGE /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources/GLDriver.bundle/GLDriver
+perf_p2_dlist: 20 iterations per case
+METRIC p2.dlist.verts.10.compile n=20 min_us=135.25 p10_us=135.37 median_us=136.45 p90_us=140.95 max_us=158.11
+METRIC p2.dlist.verts.10.call n=20 min_us=25.50 p10_us=25.55 median_us=25.76 p90_us=28.72 max_us=29.09
+METRIC p2.dlist.verts.10.call_nofinish n=20 min_us=0.82 p10_us=0.82 median_us=0.84 p90_us=1.00 max_us=1.02
+METRIC p2.dlist.verts.99.compile n=20 min_us=195.37 p10_us=197.71 median_us=198.61 p90_us=206.90 max_us=254.96
+METRIC p2.dlist.verts.99.call n=20 min_us=46.82 p10_us=47.14 median_us=48.00 p90_us=50.83 max_us=57.38
+METRIC p2.dlist.verts.99.call_nofinish n=20 min_us=3.26 p10_us=3.29 median_us=3.45 p90_us=3.68 max_us=13.74
+METRIC p2.dlist.verts.999.compile n=20 min_us=518.02 p10_us=523.87 median_us=528.67 p90_us=711.89 max_us=770.49
+METRIC p2.dlist.verts.999.call n=20 min_us=55.52 p10_us=55.82 median_us=56.78 p90_us=80.04 max_us=101.71
+METRIC p2.dlist.verts.999.call_nofinish n=20 min_us=3.23 p10_us=3.23 median_us=3.52 p90_us=4.19 max_us=4.25
+METRIC p2.dlist.states.50.compile n=20 min_us=133.63 p10_us=144.64 median_us=171.94 p90_us=186.94 max_us=198.04
+METRIC p2.dlist.states.50.call n=20 min_us=17.56 p10_us=21.73 median_us=26.92 p90_us=30.19 max_us=35.35
+METRIC p2.dlist.states.50.call_nofinish n=20 min_us=0.98 p10_us=0.99 median_us=1.00 p90_us=1.44 max_us=1.89
+RESULT perf_p2_dlist done
+=== perf_p2_dlist rc=0
