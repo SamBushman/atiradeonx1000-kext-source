@@ -1361,8 +1361,9 @@ packPixelsAfterBufferOffset:
 }
 
 /* _glDrawPixels_Exec @ 0x63d8c (1520 bytes) */
-void _glDrawPixels_Exec(int glContext,uint width,int height,uint format,uint type,int pixels,double forwardedFloatArg1ThenCalleeResult,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8)
+void _glDrawPixels_Exec(int glContext,uint width,int height,uint format,uint type,int pixels)
 {
+  double forwardedFloatArg1ThenCalleeResult, forwardedFloatArg2, forwardedFloatArg3, forwardedFloatArg4, forwardedFloatArg5, forwardedFloatArg6, forwardedFloatArg7, forwardedFloatArg8;   /* #351: never incoming FPR parameters (stock reads f1.. only after calls); were prototype params, which made gcc sibling-call into the caller frame */
   int remaining;
   int loopIndex;
   bool formatOutsideRange;
