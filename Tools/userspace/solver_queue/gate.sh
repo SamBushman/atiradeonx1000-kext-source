@@ -7,7 +7,7 @@ DECL_MD5=${DECL_MD5:-fbb8ab1328aed456d4f62cae65eb6725}
 bad() { echo "GATE FAIL: $1" > d_solver/INVALID; echo "GATE FAIL: $1"; exit 1; }
 a=$(otool -D $ST | tail -1); b=$(otool -D $GB | tail -1); [ "$a" = "$b" ] && bad "install name of rebuilt == stock ($a)"
 m=$(md5 -q $GB); [ "$m" = "$DECL_MD5" ] || bad "rebuilt md5 $m != declared $DECL_MD5"
-row=$1; addr=$2; typ=$3; shift 3; c2=$(echo "$*" | sed 's#FNFUZZ_BIN=[^ ]* ##; s#solver_run_d230.sh#solver_run_d230s.sh#; s# 20$# 3#')
+read row addr typ nm gcmd < gate_row.tsv; export SPECDIR=$HOME/rung3/fnf_F/d_solver/specs_regen; c2=$(echo "$gcmd" | sed 's#FNFUZZ_BIN=[^ ]* ##; s#solver_run_d230.sh#solver_run_d230s.sh#; s# 20$# 3#')
 mkdir -p d_solver/gate; export O=d_solver/out
 eval "$c2 sc" > d_solver/gate/sc.dig 2>&1; eval "$c2 rot" > d_solver/gate/rot.dig 2>&1
 nsc=$(grep -ac "^DT" d_solver/out/$row.sc.out); nrot=$(grep -ac "^DT" d_solver/out/$row.rot.out)
