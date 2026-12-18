@@ -74,4 +74,4 @@ for k, line in sorted(cmds.items()):
         if iname is None: st['FAULT row: no imp ledger row'] += 1; out.append(p[:5] + ['FAULT-NO-IMP-LEDGER-ROW: needs a different method']); continue
         cmd = re.sub(r'(solver_run\.sh )\S+ \S+ ', lambda m_: m_.group(1) + iname + ' imp ', cmd, 1); p = p[:2] + ['imp', iname] + p[4:]
     out.append(p[:4] + [pre + poke + cmd, 'stubfn2' if items else ('fnq-slots-only' if any(' fnq ' in x for x in txt) else 'plain')])
-open(D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))
+open(sys.argv[5] if len(sys.argv) > 5 else D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))
