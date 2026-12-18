@@ -1,0 +1,27 @@
+#function	trials	stock_st0	stock_signal	status_counts	verdict	source
+AliveSymbol	0	-	-	-	trial-pending	no trial log pulled
+RemoveAllTreeNodes	0	-	-	-	trial-pending	no trial log pulled
+TFunction__dump	0	-	-	-	trial-pending	no trial log pulled
+TIntermUnary__indirectNode	100	0	100	10:55 31:32 11:13	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+TParseContext__constErrorCheck	100	0	100	10:53 31:32 11:15	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_DumpTokenStream	500	27	473	10:347 11:126 0:27	pattern-NOT-confirmed (st0 trials exist yet block unreached: guard unknown)	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_InitScanner	0	-	-	-	trial-pending	no trial log pulled
+_InterpreterTestCR	65	0	65	11:65	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_PPStreamAddLabel	1000	0	1000	10:1000	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_PPStreamChunkCompare	0	-	-	-	trial-pending	no trial log pulled
+_PPStreamChunkListChunkAtIndex	55	0	55	10:43 11:12	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_ReadFromTokenStream	0	-	-	-	trial-pending	no trial log pulled
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	0	-	-	-	trial-pending	no trial log pulled
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	1000	0	1000	11:454 6:282 10:264	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	0	-	-	-	trial-pending	no trial log pulled
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	1000	0	1000	11:572 10:346 6:82	pattern-confirmed	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	0	-	-	-	trial-pending	no trial log pulled
+_execute_cfa_program	500	420	80	0:420 6:77 10:2 11:1	pattern-NOT-confirmed (st0 trials exist yet block unreached: guard unknown)	cov.out near_ctx/g6/near_rz/rz/new5 (G5 gp/out), Dec 18
+_reget_token__body	0	-	-	-	trial-pending	no trial log pulled
+generateBuiltInSymbolTable	0	-	-	-	trial-pending	no trial log pulled

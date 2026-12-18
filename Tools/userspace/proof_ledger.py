@@ -47,6 +47,24 @@ def _load_notes(R):
         for l in open(p):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): NOTES[(q[0], q[1])] = q[2]
+UNR = {}
+def _load_unreached(R):
+    p = os.path.join(R, 'Userspace', 'proof_inputs', 'unreached_not_run.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 7 or q[0] == 'notes_extra.tsv': continue
+            UNR.setdefault((q[1], q[2]), []).append((q[0], q[3], q[4]))
+def _unreached_note(k):
+    v = UNR.get(k)
+    if not v: return None
+    blk = [x for x in v if x[0] == 'triage']
+    parts = []
+    if blk:
+        c = collections.Counter(x[2] for x in blk)
+        parts.append('%d uncovered blocks never executed (%s)' % (len(blk), '; '.join('%d %s' % (n, w) for w, n in c.most_common())))
+    if any(x[0] != 'triage' for x in v): parts.append('function never entered by any test; the recorded reason is a claim, not a run')
+    return 'UNREACHED-NOT-RUN: ' + ' + '.join(parts) + '. No block is accepted as dead/unreachable/artifact without being run (user directive Dec 18); not closed. Detail: Userspace/proof_inputs/unreached_not_run.tsv'
 def _load_noctl(R):
     p = os.path.join(R, 'Userspace', 'proof_inputs', 'no_control_pair.tsv')
     if os.path.exists(p):
@@ -114,7 +132,7 @@ def main():
     _load_short(R)
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
-    _load_notes(R)
+    _load_notes(R); _load_unreached(R)
     _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
@@ -388,6 +406,8 @@ def main():
         if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
         if (f['corpus'], f['name']) in DIRN: f['notes'].append(DIRN[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
+        _un = _unreached_note((f['corpus'], f['name']))
+        if _un: f['notes'].append(_un)
         if (f['corpus'], f['name']) in EXCL:
             q = EXCL[(f['corpus'], f['name'])]
             f['notes'] = [n for n in f['notes'] if not n.startswith('DIFF in a head')] + [q[3]]; f['evid'].extend(q[4].split(';')); st = q[2]

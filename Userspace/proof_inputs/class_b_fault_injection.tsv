@@ -1,0 +1,79 @@
+#function	block	callee	callee_kind	fault_required	guard
+BindingTable__AddSingleUniformReference	97bb1330	Binding__GetOpenGLType	internal	make Binding__GetOpenGLType return a value with: ret <=u 0x8b64	97bb1328:ret(sub_97bb0488) <=u 0x8b64
+BindingTable__InsertAttribBinding	97bb0d40	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97bb0d38:ret(sub_97c1e7e0) == 0
+BindingTable__InsertSingleUniform	97bb125c	Binding__GetOpenGLType	internal	make Binding__GetOpenGLType return a value with: ret <=u 0x8b64	97bb1254:ret(sub_97bb0488) <=u 0x8b64
+PaReservedWord	97bae0a8	import	internal	make import fail/return abnormally (error/throw path) or let it return normally if the preceding code is the fault	
+ParseOperand__GetAsDestVar	97bbb83c	ParseOperand__IsMatrix	internal	make ParseOperand__IsMatrix return a value with: ret != 0	97bbb834:ret(sub_97bbbd20) != 0
+ParseOperand__GetAsDestVar	97bbb8ac	ParseOperand__GetSwizzle	internal	make ParseOperand__GetSwizzle return a value with: ret != 0	97bbb8a4:ret(sub_97bbbfc0) != 0
+TGenericLinker__CollectUniformBindings	97bb7504	TGenericLinker__InsertUniformBindingFromSymbol	internal	make TGenericLinker__InsertUniformBindingFromSymbol return a value with: ret == 0	97bb74fc:ret(sub_97bb727c) == 0
+TGenericLinker__CollectUniformBindings	97bb7580	TGenericLinker__InsertUniformBindingFromSymbol	internal	make TGenericLinker__InsertUniformBindingFromSymbol return a value with: ret == 0	97bb7578:ret(sub_97bb727c) == 0
+TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	import:__ZN16ParseSymbolTable9GetStringEi	import	make import:__ZN16ParseSymbolTable9GetStringEi return a value with: ret == 0	97bc9da4:ret(sub_97c21a60) == 0
+TParseContext__samplerErrorCheck	97b9bc14	TParseContext__containsSampler	internal	make TParseContext__containsSampler return a value with: ret != 0	97b9bc08:ret(sub_97b9bde8) != 0
+TParseContext__samplerErrorCheck	97b9bc1c	TParseContext__containsSampler	internal	make TParseContext__containsSampler return a value with: ret != 0	97b9bc08:ret(sub_97b9bde8) != 0
+_AddConstantParam	97c0b5dc	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97c0b664:ret(sub_97c1e7e0) == 0
+_ClearRegisterState	97c0c8b0	import:_HashSetIteratorNext	import	make import:_HashSetIteratorNext return a value with: ret != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
+_ClearRegisterState	97c0c8b8	import:_HashSetIteratorNext	import	make import:_HashSetIteratorNext return a value with: ret != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
+_ClearRegisterState	97c0c8c0	import:_HashSetIteratorNext	import	make import:_HashSetIteratorNext return a value with: ret != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
+_DumpTokenStream	97b8ade8	_ReadToken	internal	make _ReadToken return a value with: (ret-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
+_DumpTokenStream	97b8ae38	_ReadToken	internal	make _ReadToken return a value with: (ret-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
+_InitScanner	97b8895c	import:_InitCPP	import	make import:_InitCPP return a value with: ret != 0	97b88950:ret(sub_97c1e640) != 0
+_InitScanner	97b88990	import:_InitCPP	import	make import:_InitCPP return a value with: ret == 0	97b88950:ret(sub_97c1e640) == 0 ; 97b88950:ret(sub_97c1e640) != 0
+_InstructionAdd	97c0a570	_GetRegister	internal	make _GetRegister return a value with: ret != 0	97c0a568:ret(sub_97c08f8c) != 0
+_InstructionAdd	97c0a588	_GetRegister	internal	make _GetRegister return a value with: ret != 0	97c0a568:ret(sub_97c08f8c) != 0
+_InstructionAdd	97c0a5b4	_GetRegister	internal	make _GetRegister return a value with: ret != 0	97c0a568:ret(sub_97c08f8c) != 0
+_InterpreterWriteFinalFragmentToBuffer	97bd30a8	import:_InterpreterRasterOpMachine_AlphaTest	import	make import:_InterpreterRasterOpMachine_AlphaTest return a value with: ret == 0	97bd30a0:ret(sub_97c21e20) == 0
+_InterpreterWriteFinalFragmentToBuffer	97bd30c8	import:_InterpreterRasterOpMachine_DepthAndStencilTest	import	make import:_InterpreterRasterOpMachine_DepthAndStencilTest return a value with: ret == 0	97bd30c0:ret(sub_97c21e00) == 0
+_IsParamSampler	97c06648	import:_PPStreamChunkListChunkAtIndex	import	make import:_PPStreamChunkListChunkAtIndex return a value with: f(*4(ret+12)) == 1	97c06638:f(*4(ret(sub_97c20fa0)+12)) == 1
+_LookUpAddStringHash	97b85b58	_FindHashLoc	internal	make _FindHashLoc return a value with: ret < 0	97b85b48:ret(sub_97b8595c) < 0
+_LookUpLocalSymbol	97b8a294	import:_GetReversedAtom	import	make import:_GetReversedAtom return a value with: ret != phi2	97b8a288:ret(sub_97c1e660) != phi2
+_LookUpLocalSymbol	97b8a298	import:_GetReversedAtom	import	make import:_GetReversedAtom return a value with: ret > phi2	97b8a294:ret(sub_97c1e660) > phi2
+_LookUpLocalSymbol	97b8a2a0	import:_GetReversedAtom	import	make import:_GetReversedAtom return a value with: ret <= phi2	97b8a294:ret(sub_97c1e660) <= phi2
+_LookUpLocalSymbol	97b8a2a4	import:_GetReversedAtom	import	make import:_GetReversedAtom return a value with: ret > phi2	97b8a294:ret(sub_97c1e660) > phi2 ; 97b8a294:ret(sub_97c1e660) <= phi2
+_PPParserGetInteger	97b80424	_PPParserGetPart	internal	make _PPParserGetPart return a value with: *4(sp+320) == ((sp+64) op ret)	97b80408:*4(sp+320) == ((sp+64) op ret(sub_97b7d288))
+_PPParserMacroGetReplaceString	97b84fb0	import:_strlen	import	make import:_strlen return a value with: phi2 == ret	97b84fa8:phi2 == ret(sub_97c1e080)
+_PPParserMacroGetReplaceString	97b84fc4	import:_strlen	import	make import:_strlen return a value with: phi2 == ret	97b84fa8:phi2 == ret(sub_97c1e080)
+_PPParserMacroGetReplaceString	97b85000	import:_strncmp	import	make import:_strncmp return a value with: ret == 0	97b84fc4:ret(sub_97c204c0) == 0
+_PPParserMacroGetReplaceString	97b8500c	import:_strncmp	import	make import:_strncmp return a value with: ret == 0	97b84fc4:ret(sub_97c204c0) == 0
+_PPParserParseAddressSourceVar	97c11a40	_PPParserScopeFindIdentifier	internal	make _PPParserScopeFindIdentifier return a value with: *4(ret+12) == 0xffffffff	97c11a30:*4(ret(sub_97b7eb48)+12) == 0xffffffff
+_PPParserParseArray	97b80374	_PPParserGetInteger	internal	make _PPParserGetInteger return a value with: ret == 0	97b8036c:ret(sub_97b803cc) == 0
+_PPParserParseArray	97b803a0	_PPParserGetPart	internal	make _PPParserGetPart return a value with: ret != 0	97b80394:ret(sub_97b7d288) != 0
+_PPParserParseEnd	97b821a4	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97b82198:ret(sub_97c1e7e0) == 0
+_PPParserParseEnd	97b821b4	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97b82198:ret(sub_97c1e7e0) == 0
+_PPParserParseEnd	97b821c0	_PPParserGetPart	internal	make _PPParserGetPart return a value with: ret == 0	97b821b4:ret(sub_97b7d288) == 0
+_PPParserParseVersion	97b7d21c	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97b7d210:ret(sub_97c1e7e0) == 0
+_PPParserParseVersion	97b7d258	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97b7d24c:ret(sub_97c1e7e0) == 0
+_PPParserParseVersion	97b7d26c	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97b7d210:ret(sub_97c1e7e0) == 0 ; 97b7d24c:ret(sub_97c1e7e0) == 0
+_PPStreamChunkCompare	97bf0eec	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97bf0ee0:ret(sub_97c1e7e0) == 0
+_PPStreamChunkCompare	97bf0ef8	import:_memcmp	import	make import:_memcmp return a value with: ret == 0	97bf0ee0:ret(sub_97c1e7e0) == 0
+_PPStreamChunkListCompare	97bf1088	_PPStreamChunkCompare	internal	make _PPStreamChunkCompare return a value with: ret == 0	97bf107c:ret(sub_97bf0e10) == 0
+_RegisterVectorIsFixed	97c09f80	_RegisterIsFixed	internal	make _RegisterIsFixed return a value with: ret == 0	97c09f78:ret(sub_97c09e88) == 0
+_RegisterVectorIsFixed	97c09f88	_RegisterIsFixed	internal	make _RegisterIsFixed return a value with: ret == 0	97c09f78:ret(sub_97c09e88) == 0
+_RepifyConstantLoopSimple	97c105f0	import:_HashSetGet	import	make import:_HashSetGet return a value with: ret != 0	97c105e8:ret(sub_97c23020) != 0
+_RepifyConstantLoopSimple	97c105fc	import:_HashSetGet	import	make import:_HashSetGet return a value with: ret == 0	97c105e8:ret(sub_97c23020) == 0 ; 97c105f0:*4(ret(sub_97c23020)+20) == 0
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	import	internal	make import fail/return abnormally (error/throw path) or let it return normally if the preceding code is the fault	
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	import	internal	make import fail/return abnormally (error/throw path) or let it return normally if the preceding code is the fault	
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c1846c	__ZNKSt9type_infoeqERKS_	internal	make __ZNKSt9type_infoeqERKS_ return a value with: ret != 0	97c18430:ret(sub_97c1810c) != 0
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330e8	import:__Z22GetGlobalPoolAllocatorv	import	make import:__Z22GetGlobalPoolAllocatorv return a value with: *4(arg2) == ret	97c330d8:*4(arg2) == ret(sub_97c1e940)
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c164d8	import:_getenv	import	make import:_getenv return a value with: ret != 0	97c164d0:ret(sub_97c1f280) != 0 ; 97c164d8:cr0 bit2 == 0 (compare in a predecessor)
+__ZNSs6assignEPKc	97c13be0	import:_strlen	import	make import:_strlen return a value with: ret >u 0x3ffffffc	97c13bcc:ret(sub_97c1e080) >u 0x3ffffffc
+__ZNSs6assignEPKc	97c13c68	import:_strlen	import	make import:_strlen return a value with: (*4(arg0) op arg1) <u ret	97c13c4c:(*4(arg0) op arg1) <u ret(sub_97c1e080)
+__ZNSsaSEPKc	97c13ce4	import:_strlen	import	make import:_strlen return a value with: ret >u 0x3ffffffc	97c13cd0:ret(sub_97c1e080) >u 0x3ffffffc
+__ZNSsaSEPKc	97c13d6c	import:_strlen	import	make import:_strlen return a value with: (*4(arg0) op arg1) <u ret	97c13d50:(*4(arg0) op arg1) <u ret(sub_97c1e080)
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	import	internal	make import fail/return abnormally (error/throw path) or let it return normally if the preceding code is the fault	
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	import	internal	make import fail/return abnormally (error/throw path) or let it return normally if the preceding code is the fault	
+___cxa_get_globals	97c1a1b0	import:_malloc	import	make import:_malloc return a value with: ret == 0	97c1a160:ret(sub_97c1e0c0) == 0 ; 97c1a194:ret(sub_97c23a20) != 0
+_classify_object_over_fdes	97c1ce3c	_size_of_encoded_value_97c1c3a4	internal	make _size_of_encoded_value_97c1c3a4 return a value with: ret <=u 3	97c1ce34:ret(sub_97c1c3a4) <=u 3
+_live_image_destructor	97c1d564	import:__keymgr_get_and_lock_processwide_ptr	import	make import:__keymgr_get_and_lock_processwide_ptr return a value with: ret != 0	97c1d55c:ret(sub_97c23d20) != 0
+_live_image_destructor	97c1d58c	import:__keymgr_get_and_lock_processwide_ptr	import	make import:__keymgr_get_and_lock_processwide_ptr return a value with: ret != 0	97c1d55c:ret(sub_97c23d20) != 0
+_uw_init_context_1	97c1b7e8	_uw_frame_state_for	internal	make _uw_frame_state_for return a value with: ret == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
+_uw_init_context_1	97c1b808	_uw_frame_state_for	internal	make _uw_frame_state_for return a value with: ret == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
+_uw_install_context_1	97c1b870	import:_pthread_once	import	make import:_pthread_once return a value with: ret != 0	97c1b854:ret(sub_97c23c80) != 0 ; 97c1b860:*1(((IMG+267780096)+12884)) == 0
+check_exception_spec	97c19914	get_adjusted_ptr	internal	make get_adjusted_ptr return a value with: ret != 0	97c1990c:ret(sub_97c19818) != 0
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) != 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31730	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31750	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+std__vector_int_pool_allocator_int_____M_insert_aux	97c3496c	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) != 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34974	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	import:__ZN14TPoolAllocator8allocateEm	import	make import:__ZN14TPoolAllocator8allocateEm return a value with: (ret op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
+yy_create_buffer	97bada84	yy_flex_alloc	internal	make yy_flex_alloc return a value with: ret == 0	97bada7c:ret(sub_97baddd0) == 0
+yy_scan_buffer	97badc5c	yy_flex_alloc	internal	make yy_flex_alloc return a value with: ret == 0	97badc54:ret(sub_97baddd0) == 0

@@ -1,516 +1,516 @@
-#function	block	class	condition	guard_chain
-AddressTempAllocator__getTemporary	97bb9e2c	d	(phi2 op phi2) != 0	97bb9e1c:(phi2 op phi2) != 0
-AddressTempAllocator__getTemporary	97bb9e34	d	phi2 != 0	97bb9e44:phi2 != 0 ; 97bb9e1c:(phi2 op phi2) != 0
-AddressTempAllocator__getTemporary	97bb9e44	d	(phi2+1) <u phi2	97bb9e34:(phi2+1) <u phi2
-AddressTempAllocator__getTemporary	97bb9e50	d	phi2 == 0	97bb9e44:phi2 == 0
-AliveSymbol	97ba0538	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-AliveSymbol	97ba0544	a	arg0 == *4(arg1+52)	97ba0538:arg0 == *4(arg1+52)
-AliveSymbol	97ba054c	a	arg0 != *4(arg1+52)	97ba0538:arg0 != *4(arg1+52) ; 97ba0538:arg0 == *4(arg1+52)
-BindingTable__AddSingleUniformReference	97bb1330	b	ret(sub_97bb0488) <=u 0x8b64	97bb1328:ret(sub_97bb0488) <=u 0x8b64
-BindingTable__AddSingleUniformReference	97bb1334	d	cr4 bit2 == 1 (compare in a predecessor)	97bb1330:cr4 bit2 == 1 (compare in a predecessor)
-BindingTable__AddSingleUniformReference	97bb1344	d	cr4 bit2 == 0 (compare in a predecessor)	97bb1330:cr4 bit2 == 0 (compare in a predecessor)
-BindingTable__InsertAttribBinding	97bb0d40	b	ret(sub_97c1e7e0) == 0	97bb0d38:ret(sub_97c1e7e0) == 0
-BindingTable__InsertAttribBinding	97bb0d44	a	*4(arg0+12) != 0	97bb0d40:*4(arg0+12) != 0
-BindingTable__InsertAttribBinding	97bb0d4c	a	*4(arg0+12) != 0	97bb0d40:*4(arg0+12) != 0
-BindingTable__InsertAttribBinding	97bb0d58	a	*4(arg0+12) == 0	97bb0d40:*4(arg0+12) == 0 ; 97bb0d4c:ret(sub_97bb0460) != 0
-BindingTable__InsertSingleUniform	97bb125c	b	ret(sub_97bb0488) <=u 0x8b64	97bb1254:ret(sub_97bb0488) <=u 0x8b64
-BindingTable__InsertSingleUniform	97bb1260	d	cr4 bit2 == 1 (compare in a predecessor)	97bb125c:cr4 bit2 == 1 (compare in a predecessor)
-BindingTable__InsertSingleUniform	97bb1270	d	cr4 bit2 == 0 (compare in a predecessor)	97bb125c:cr4 bit2 == 0 (compare in a predecessor)
-BindingTable__NextAttribBinding	97bb0edc	a	arg1 == 0	97bb0ecc:arg1 == 0
-BindingTable__NextAttribRequestBinding	97bb0a00	a	arg1 == 0	97bb09f0:arg1 == 0
-BindingTable__NextUniformBinding	97bb172c	a	arg1 == 0	97bb171c:arg1 == 0
-GetGLStringForType	97bb96b8	a	arg0 == 0x1404	97bb96ac:arg0 == 0x1404
-GetGLStringForType	97bb96cc	a	arg0 == 0x1406	97bb96c4:arg0 == 0x1406
-GetGLStringForType	97bb96ec	a	f((arg0+29872)) <=u 0x14	97bb96dc:f((arg0+29872)) <=u 0x14
-GetGLStringForType	97bb9710	a	arg0 == 0x7ffe	97bb9708:arg0 == 0x7ffe
-GetShaderStringForType	97bb9760	a	arg0 == 0x1404	97bb9754:arg0 == 0x1404
-GetShaderStringForType	97bb9774	a	arg0 == 0x1406	97bb976c:arg0 == 0x1406
-GetShaderStringForType	97bb97b8	a	arg0 == 0x7ffe	97bb97b0:arg0 == 0x7ffe
-GetVec4sForType	97bb9834	a	arg0 >= 0x8b50	97bb9824:arg0 >= 0x8b50
-GetVec4sForType	97bb9860	a	arg0 == 0x1406	97bb980c:arg0 == 0x1406 ; 97bb9818:arg0 == 0x1404 ; 97bb9850:arg0 <= 0x8b64 ; 97bb9824:arg0 >= 0x8b50
-GetVec4sForType	97bb9868	a	arg0 < 0x8b5c	97bb984c:arg0 < 0x8b5c
-InitializeGlobalPools	97b9fed0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-17472)) != 0	97b9fe5c:*4(((IMG+268304384)-17472)) != 0
-PaReservedWord	97bae0a8	b	straight-line continuation after call to import:__ZN13TParseContext5errorEiPKcS1_S1_z: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-ParseOperand__GetAsDestVar	97bbb83c	b	ret(sub_97bbbd20) != 0	97bbb834:ret(sub_97bbbd20) != 0
-ParseOperand__GetAsDestVar	97bbb848	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0
-ParseOperand__GetAsDestVar	97bbb854	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0
-ParseOperand__GetAsDestVar	97bbb8ac	b	ret(sub_97bbbfc0) != 0	97bbb8a4:ret(sub_97bbbfc0) != 0
-ParseOperand__GetAsDestVar	97bbba1c	d	*1(*4(*4(phi6))) == 4	97bbba14:*1(*4(*4(phi6))) == 4
-ParseOperand__isWriteable	97bbbe60	a	*4(arg0) != 0	97bbbe34:*4(arg0) != 0
-ParseOperand__isWriteable	97bbbe68	a	*4(*4(arg0)+12) <=u 0x13	97bbbe60:*4(*4(arg0)+12) <=u 0x13
-ParseOperand__isWriteable	97bbbed4	a	*4(*4(arg0)+12) <=u 0x13	97bbbe60:*4(*4(arg0)+12) <=u 0x13
-ParseOperand__isWriteable	97bbbedc	a	*4(*4(arg0)+12) >u 0x13	97bbbe60:*4(*4(arg0)+12) >u 0x13
-ParseSymbolTable__ChangeChunk	97bbe0c4	d	*4(phi2) == phi2	97bbe0b8:*4(phi2) == phi2
-ParseSymbolTable__ChangeChunk	97bbe0d0	d	*4(phi2) == phi2	97bbe0b8:*4(phi2) == phi2
-ParseSymbolTable__ChangeChunk	97bbe0d4	d	cr4 bit2 == 0 (compare in a predecessor)	97bbe0d0:cr4 bit2 == 0 (compare in a predecessor)
-ParseSymbolTable__ChangeChunk	97bbe0dc	d	cr4 bit2 == 1 (compare in a predecessor)	97bbe0d0:cr4 bit2 == 1 (compare in a predecessor) ; 97bbe0d0:cr4 bit2 == 0 (compare in a predecessor)
-ParseSymbolTable__FindNextParamSymbolByName	97bbda14	a	arg1 == 0	97bbda00:arg1 == 0
-ParseSymbolTable__FinishArrayAddition	97bbcb44	a	*1(*4(arg0+72)) != 0	97bbcb3c:*1(*4(arg0+72)) != 0
-ParseSymbolTable__FinishArrayAddition	97bbcb78	a	*1(*4(arg0+72)) == 3	97bbcb48:*1(*4(arg0+72)) == 3
-ParseSymbolTable__FinishArrayAddition	97bbcb94	a	*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0	97bbcb78:*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0
-ParseSymbolTable__NextSymbol	97bbd7bc	a	arg1 == 0	97bbd7ac:arg1 == 0
-ParseSymbol__ChangeArrayNameForArrayIndex	97bbac64	d	(phi4 op phi4) != 0	97bbac58:(phi4 op phi4) != 0 ; 97bbac64:(phi2 op (phi2+1)) != 0
-ParseSymbol__RemoveArrayIndex	97bbad08	a	f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d	97bbacec:f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d
-ParseSymbol__SetParseTreeType	97bba888	a	arg1 != 0	97bba850:arg1 != 0
-ParseSymbol__SetParseTreeType	97bba894	a	arg1 != 0	97bba888:arg1 != 0
-ParseSymbol__SetParseTreeType	97bba898	a	arg1 == 0	97bba888:arg1 == 0 ; 97bba888:arg1 != 0
-ParseSymbol__SetParseTreeType	97bba8b4	a	arg1 == 0	97bba850:arg1 == 0
-QualifierWritten	97ba04fc	a	arg0 == 0	97ba0480:arg0 == 0 ; 97ba0480:arg0 != 0
-RemoveAggregate	97ba061c	a	arg1 == 0	97ba05f8:arg1 == 0 ; 97ba05f8:arg1 != 0
-RemoveAllTreeNodes	97ba0714	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-RemoveBinary	97ba05ac	a	arg1 == 0	97ba0588:arg1 == 0 ; 97ba0588:arg1 != 0
-RemoveSelection	97ba0654	a	arg1 == 0	97ba0630:arg1 == 0 ; 97ba0630:arg1 != 0
-RemoveUnary	97ba05e4	a	arg1 == 0	97ba05c0:arg1 == 0 ; 97ba05c0:arg1 != 0
-TBuiltIns__getNumStrings	97b8b0b8	a	arg2 == 3	97b8b0b0:arg2 == 3
-TBuiltIns__getStringArray	97b8af1c	a	arg2 == 1	97b8af14:arg2 == 1
-TBuiltIns__getStringSizeArray	97b8aff8	a	arg2 == 2	97b8aff0:arg2 == 2
-TBuiltIns__getStringSizeArray	97b8b008	a	arg2 == 3	97b8b000:arg2 == 3
-TBuiltIns__getStringSizeArray	97b8b018	a	arg2 == 4	97b8b010:arg2 == 4
-TFunction__dump	97ba2acc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-TFunction__dump	97ba2aec	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-TFunction__dump	97ba2afc	d	straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-TGenericLinker__CollectUniformBindings	97bb7504	b	ret(sub_97bb727c) == 0	97bb74fc:ret(sub_97bb727c) == 0
-TGenericLinker__CollectUniformBindings	97bb7580	b	ret(sub_97bb727c) == 0	97bb7578:ret(sub_97bb727c) == 0
-TGenericLinker__reset	97bb8808	d	(phi2+4) > phi2	97bb87e8:(phi2+4) > phi2
-TIntermAggregate__addToPragmaTable	97b96d74	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0
-TIntermAggregate__addToPragmaTable	97b96d88	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0
-TIntermAggregate__addToPragmaTable	97b96dbc	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0
-TIntermBranch__indirectNode	97bc36d0	a	*4(arg0+12) != 0	97bc36a4:*4(arg0+12) != 0
-TIntermBranch__indirectNode	97bc36d8	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0
-TIntermBranch__indirectNode	97bc36dc	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0
-TIntermBranch__traverse	97b98444	a	*4(arg0+12) != 0	97b98414:*4(arg0+12) != 0
-TIntermUnary__indirectNode	97bc33fc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-TIntermUnary__indirectNode	97bc3404	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0
-TIntermUnary__indirectNode	97bc3408	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0
-TIntermUnary__indirectNode	97bc3410	a	*4(arg0+52) == 0	97bc33fc:*4(arg0+52) == 0 ; 97bc33fc:*4(arg0+52) != 0
-TIntermediate__addAssign	97b8d7e0	a	arg3 != 0	97b8d7d8:arg3 != 0
-TIntermediate__addAssign	97b8d7f4	a	arg3 != 0	97b8d7d8:arg3 != 0
-TIntermediate__addAssign	97b8d800	a	arg3 != 0	97b8d7d8:arg3 != 0
-TIntermediate__makeAggregate	97b8f854	d	*4(phi2+8) != *4(phi2+12)	97b8f83c:*4(phi2+8) != *4(phi2+12)
-TIntermediate__makeAggregate	97b8f85c	d	*4(phi2+8) != 0	97b8f854:*4(phi2+8) != 0
-TIntermediate__makeAggregate	97b8f868	d	*4(phi2+8) == 0	97b8f854:*4(phi2+8) == 0 ; 97b8f854:*4(phi2+8) != 0
-TIntermediate__outputTree	97b97d2c	a	arg1 == 0	97b97c6c:arg1 == 0 ; 97b97c6c:arg1 != 0
-TIntermediate__parseConstTree	97b9a2e8	a	arg2 != 0	97b9a17c:arg2 != 0
-TIntermediate__parseConstTree	97b9a2f4	d	*4(sp+180) != 0	97b9a2e8:*4(sp+180) != 0
-TIntermediate__parseConstTree	97b9a300	d	*4(sp+180) == 0	97b9a2e8:*4(sp+180) == 0
-TIntermediate__parseConstTree	97b9a308	a	arg2 == 0	97b9a17c:arg2 == 0 ; 97b9a2e8:*4(sp+180) != 0 ; 97b9a2e8:*4(sp+180) == 0
-TIntermediate__postProcess	97b903fc	a	arg1 != 0	97b903d8:arg1 != 0
-TIntermediate__postProcess	97b90404	a	arg1 != 0	97b903fc:arg1 != 0
-TIntermediate__postProcess	97b90410	a	*4(arg1+48) == 0	97b90404:*4(arg1+48) == 0
-TIntermediate__postProcess	97b90424	a	arg1 == 0	97b903d8:arg1 == 0 ; 97b903fc:arg1 == 0 ; 97b90404:*4(arg1+48) != 0 ; 97b90404:*4(arg1+48) == 0
-TPPStreamCompiler__AddOperation	97bc7d48	a	arg1 == 0	97bc7d24:arg1 == 0
-TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	b	ret(sub_97c21a60) == 0	97bc9da4:ret(sub_97c21a60) == 0
-TPPStreamCompiler__generateAddressLoad	97bc8ad0	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0
-TPPStreamCompiler__generateAddressLoad	97bc8ad8	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0
-TPPStreamCompiler__generateAddressLoad	97bc8ae0	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0
-TPPStreamCompiler__getNewConstantSourceVar	97bc8400	a	*4(arg1+196) == 3	97bc8398:*4(arg1+196) == 3
-TPPStreamCompiler__getNewConstantSourceVar	97bc841c	a	0 <u arg3	97bc8400:0 <u arg3
-TPPStreamCompiler__getNewConstantSourceVar	97bc842c	d	ctr-loop	97bc842c:ctr-loop ; 97bc8400:0 <u arg3
-TPPStreamCompiler__getNewConstantSourceVar	97bc8448	a	0 >=u arg3	97bc8400:0 >=u arg3 ; 97bc842c:ctr-loop
-TPPStreamCompiler__getNewConstantSourceVar	97bc845c	a	0 >=u arg3	97bc8400:0 >=u arg3 ; 97bc842c:ctr-loop
-TPPStreamCompiler__getOperandAsSourceVar	97bc8bec	d	*4(phi2) != 0	97bc8be0:*4(phi2) != 0
-TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	d	f(phi2) == 0x1406	97bc8bf8:f(phi2) == 0x1406
-TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	d	cr7 bit2 == 1 (compare in a predecessor)	97bc8c14:cr7 bit2 == 1 (compare in a predecessor)
-TParseContext__constErrorCheck	97b9aefc	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-TParseContext__constErrorCheck	97b9af08	a	arg1 != 2	97b9aefc:arg1 != 2
-TParseContext__constErrorCheck	97b9af1c	a	arg1 != 2	97b9aefc:arg1 != 2
-TParseContext__constErrorCheck	97b9af3c	a	arg1 != 2	97b9aefc:arg1 != 2
-TParseContext__constErrorCheck	97b9af40	a	arg1 == 2	97b9aefc:arg1 == 2 ; 97b9aefc:arg1 != 2
-TParseContext__paramErrorCheck	97b9d498	a	arg3 == 9	97b9d438:arg3 == 9 ; 97b9d408:arg2 == 0
-TParseContext__samplerErrorCheck	97b9bc08	a	*4(arg2) == 0xe	97b9bbdc:*4(arg2) == 0xe
-TParseContext__samplerErrorCheck	97b9bc14	b	ret(sub_97b9bde8) != 0	97b9bc08:ret(sub_97b9bde8) != 0
-TParseContext__samplerErrorCheck	97b9bc1c	b	ret(sub_97b9bde8) != 0	97b9bc08:ret(sub_97b9bde8) != 0
-TSymbolTableLevel__dump	97ba2b54	d	*4(phi2+64) != phi2	97ba2b60:*4(phi2+64) != phi2
-TSymbolTableLevel__dump	97ba2b5c	d	*4(phi2+64) != phi2	97ba2b60:*4(phi2+64) != phi2
-TSymbolTableLevel__dump	97ba2b6c	d	*4(phi2+64) == phi2	97ba2b60:*4(phi2+64) == phi2
-TType__getCompleteString	97b96eb8	a	f(f(*4(arg1+36))) <= 1	97b96e6c:f(f(*4(arg1+36))) <= 1 ; 97b96e6c:f(f(*4(arg1+36))) > 1 ; 97b96e44:f(*4(arg1+36)) != 0
-TType__getCompleteString	97b96ecc	a	f(f(*4(arg1+36))) <= 1	97b96e6c:f(f(*4(arg1+36))) <= 1 ; 97b96e6c:f(f(*4(arg1+36))) > 1 ; 97b96e44:f(*4(arg1+36)) != 0
-_AddConstantParam	97c0b5dc	b	ret(sub_97c1e7e0) == 0	97c0b664:ret(sub_97c1e7e0) == 0
-_AddConstantParam	97c0b63c	d	f(*4(phi2+12)) == phi2	97c0b630:f(*4(phi2+12)) == phi2
-_AddConstantParam	97c0b648	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2
-_AddConstantParam	97c0b654	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2
-_AddConstantParam	97c0b664	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2
-_AddOpToJumpTable	97c05ee0	a	0 <u *4(arg1+12)	97c05ed0:0 <u *4(arg1+12) ; 97c05ee0:(phi2+1) <u *4(phi2+12)
-_AddOpToJumpTable	97c05f4c	d	0 <u *4(phi2+12)	97c05f3c:0 <u *4(phi2+12) ; 97c05f4c:(phi2+1) <u *4(phi2+12)
-_AddSymbol	97b8a208	a	arg1 != 0	97b8a1e8:arg1 != 0 ; 97b8a1e8:arg1 == 0
-_AddSymbol	97b8a218	a	arg1 != 0	97b8a1e8:arg1 != 0 ; 97b8a1e8:arg1 == 0
-_BuildLiveOut	97c09214	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)
-_BuildLiveOut	97c09220	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)
-_BuildLiveOut	97c0922c	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)
-_BuildLiveOut	97c09238	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)
-_BuildLiveOut	97c09240	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)
-_CPPerror	97b8741c	d	phi2 != 0x10e	97b87414:phi2 != 0x10e
-_CPPif	97b87098	a	GLOBAL/MEMORY STATE (IMG=image-relative global): (*4(*4(*4((IMG+268369920)+20620))+52)+1) != 1	97b8704c:(*4(*4(*4((IMG+268369920)+20620))+52)+1) != 1
-_CPPif	97b870a8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+20620))+52) > 0x40	97b8709c:*4(*4(*4((IMG+268369920)+20620))+52) > 0x40
-_CPPif	97b870b4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+20620))+52) > 0x40	97b8709c:*4(*4(*4((IMG+268369920)+20620))+52) > 0x40
-_CPPversion	97b876f4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+40) == 1	97b876e0:*4(*4(*4((IMG+268369920)+18936))+40) == 1
-_CPPversion	97b87708	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa
-_CPPversion	97b8770c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa
-_CPPversion	97b87718	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa
-_CPPversion	97b8771c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa
-_ClearRegisterState	97c0c8b0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
-_ClearRegisterState	97c0c8b8	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
-_ClearRegisterState	97c0c8c0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0
-_DecLineNumber	97bae628	a	GLOBAL/MEMORY STATE (IMG=image-relative global): f(*4(((IMG+268238848)-11112))) != 0	97bae608:f(*4(((IMG+268238848)-11112))) != 0
-_DumpTokenStream	97b8ade8	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
-_DumpTokenStream	97b8ae38	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc
-_DumpTokenStream	97b8ae40	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_DumpTokenStream	97b8ae54	d	straight-line continuation after call to import:_GetAtomString: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_FindInAvailableCopyTableSource	97c06e9c	d	f(phi2) != 0	97c06e94:f(phi2) != 0
-_FindInAvailableCopyTableSource	97c06ed8	d	f(phi2) == 1	97c06e84:f(phi2) == 1 ; 97c06ec4:*4((f(unk(depth)) op phi2)+40) == 1
-_FreeCPP	97b863b8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268435456)-31652)) != 0	97b86394:*4(((IMG+268435456)-31652)) != 0
-_FreeCPP	97b863c0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268435456)-31652)) != 0	97b86394:*4(((IMG+268435456)-31652)) != 0
-_FreeCPPStruct	97b8864c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+25040)) != 0	97b88628:*4(((IMG+268369920)+25040)) != 0
-_FreeCPPStruct	97b88658	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+25040)) != 0	97b88628:*4(((IMG+268369920)+25040)) != 0
-_InitAtomTable	97b85ed4	d	*4(*4(*4((phi2+268369920)+25332))+8) != 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
-_InitAtomTable	97b85ee8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
-_InitAtomTable	97b85ef8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0
-_InitScanner	97b88950	d	straight-line continuation after call to import:_InitCPP: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_InitScanner	97b8895c	b	ret(sub_97c1e640) != 0	97b88950:ret(sub_97c1e640) != 0
-_InitScanner	97b88990	b	ret(sub_97c1e640) == 0	97b88950:ret(sub_97c1e640) == 0 ; 97b88950:ret(sub_97c1e640) != 0
-_InstructionAdd	97c0a1c8	a	(f(*4(arg2+12))-75) <=u 0x22	97c0a0f0:(f(*4(arg2+12))-75) <=u 0x22
-_InstructionAdd	97c0a248	d	f(*4(phi2+28)) != 0	97c0a23c:f(*4(phi2+28)) != 0
-_InstructionAdd	97c0a570	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0
-_InstructionAdd	97c0a588	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0
-_InstructionAdd	97c0a5b4	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0
-_InterpreterLoadSource	97bcd988	a	*4(*4(*4(arg0)+3456)+56) == 0x8804	97bcd934:*4(*4(*4(arg0)+3456)+56) == 0x8804 ; 97bcd978:*4(*4(*4(arg0)+3456)+56) == 0x8b30
-_InterpreterLoadSource	97bcd994	d	*2(sp+44) == 2	97bcd988:*2(sp+44) == 2
-_InterpreterLoadSource	97bcda30	a	*4(arg1) != 0	97bcd994:*4(arg1) != 0
-_InterpreterRasterOpMachine_LogicOp	97bd73fc	a	f(*4(*4(*4(arg0)+3456)+104)) != 0	97bd73f0:f(*4(*4(*4(arg0)+3456)+104)) != 0
-_InterpreterRasterOpMachine_LogicOp	97bd7410	a	f(*4(*4(*4(arg0)+3456)+104)) != 4	97bd7408:f(*4(*4(*4(arg0)+3456)+104)) != 4
-_InterpreterRasterOpMachine_LogicOp	97bd77d4	a	(f(*4(*4(*4(arg0)+3456)+104))-6) >u 9	97bd7518:(f(*4(*4(*4(arg0)+3456)+104))-6) >u 9
-_InterpreterTestCR	97bcdcf4	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_InterpreterTestCR	97bcdd34	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_InterpreterTestCR	97bcdd40	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_InterpreterTextureSamplerLoadTexel1D	97bd5564	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd5550:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel1D	97bd5574	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5564:*4(*4(arg0+4)+2788) != 0x8033
-_InterpreterTextureSamplerLoadTexel1D	97bd5584	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5574:*4(*4(arg0+4)+2788) != 0x8363
-_InterpreterTextureSamplerLoadTexel2D	97bd5610	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd55fc:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel2D	97bd5620	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5610:*4(*4(arg0+4)+2788) != 0x8033
-_InterpreterTextureSamplerLoadTexel2D	97bd5630	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5620:*4(*4(arg0+4)+2788) != 0x8363
-_InterpreterTextureSamplerLoadTexel3D	97bd56cc	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd56b8:*4(*4(arg0+4)+2788) >u 0x1406
-_InterpreterTextureSamplerLoadTexel3D	97bd56dc	a	*4(*4(arg0+4)+2788) != 0x8033	97bd56cc:*4(*4(arg0+4)+2788) != 0x8033
-_InterpreterTextureSamplerLoadTexel3D	97bd56ec	a	*4(*4(arg0+4)+2788) != 0x8363	97bd56dc:*4(*4(arg0+4)+2788) != 0x8363
-_InterpreterTextureSamplerSampleTexel2D	97bd3900	d	cr7 bit2 == 1 (compare in a predecessor)	97bd38dc:cr7 bit2 == 1 (compare in a predecessor)
-_InterpreterWriteFinalFragmentToBuffer	97bd30a8	b	ret(sub_97c21e20) == 0	97bd30a0:ret(sub_97c21e20) == 0
-_InterpreterWriteFinalFragmentToBuffer	97bd30c8	b	ret(sub_97c21e00) == 0	97bd30c0:ret(sub_97c21e00) == 0
-_InterpreterWriteFinalFragmentToBuffer	97bd3110	d	f(*4(phi2+60)) != 0	97bd30ec:f(*4(phi2+60)) != 0
-_IsParamSampler	97c06648	b	f(*4(ret(sub_97c20fa0)+12)) == 1	97c06638:f(*4(ret(sub_97c20fa0)+12)) == 1
-_LookUpAddStringHash	97b85b58	b	ret(sub_97b8595c) < 0	97b85b48:ret(sub_97b8595c) < 0
-_LookUpLocalSymbol	97b8a294	b	ret(sub_97c1e660) != phi2	97b8a288:ret(sub_97c1e660) != phi2
-_LookUpLocalSymbol	97b8a298	b	ret(sub_97c1e660) > phi2	97b8a294:ret(sub_97c1e660) > phi2
-_LookUpLocalSymbol	97b8a2a0	b	ret(sub_97c1e660) <= phi2	97b8a294:ret(sub_97c1e660) <= phi2
-_LookUpLocalSymbol	97b8a2a4	b	ret(sub_97c1e660) > phi2	97b8a294:ret(sub_97c1e660) > phi2 ; 97b8a294:ret(sub_97c1e660) <= phi2
-_NewScopeInPool	97b89fa8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+4328)) != 0	97b89f70:*4(((IMG+268369920)+4328)) != 0
-_PPCRasterOpMachine_AlphaTestRTCAV	97be4aa8	d	cr7 bit2 == 1 (compare in a predecessor)	97be4a70:cr7 bit2 == 1 (compare in a predecessor)
-_PPCRuntimeCompilerDirtyRegistersContainingAttributes	97bd9c64	d	*2(phi2) == 2	97bd9c58:*2(phi2) == 2
-_PPCRuntimeCompilerLoadSourceNO	97bdac14	d	phi2 == 1	97bdac0c:phi2 == 1
-_PPCRuntimeCompilerLoadSourceNO	97bdac2c	d	phi2 == 2	97bdac24:phi2 == 2
-_PPCRuntimeCompilerWriteDestinationAV	97bdaf9c	d	*1(sp+124) == 0xf	97bdaf80:*1(sp+124) == 0xf
-_PPCRuntimeCompilerWriteDestinationAV	97bdb150	d	*2(phi2+112) == 1	97bdb098:*2(phi2+112) == 1 ; 97bdb0a4:*2(phi2+112) == 9 ; 97bdb0ac:f(*4(phi2+3664)) == 0 ; 97bdb0b8:*1(phi2+115) != 0
-_PPCRuntimeCompilerWriteDestinationAV	97bdb18c	d	*1(phi2+115) == 0	97bdb0b8:*1(phi2+115) == 0
-_PPCRuntimeCompilerWriteDestinationAV	97bdb1d0	d	*1(phi2+115) == 0	97bdb0b8:*1(phi2+115) == 0 ; 97bdb098:*2(phi2+112) == 1 ; 97bdb0a4:*2(phi2+112) == 9 ; 97bdb0ac:f(*4(phi2+3664)) == 0
-_PPCRuntimeCompilerWriteDestinationNO	97bdae90	d	f(*4(phi2+3664)) != 0	97bdae10:f(*4(phi2+3664)) != 0
-_PPCRuntimeCompilerWritePrologNO	97bdb8c0	d	*4(*4(phi2+3620)+56) == 0x8804	97bdb89c:*4(*4(phi2+3620)+56) == 0x8804 ; 97bdb8b0:*4(phi2+56) == 0x8b30
-_PPCRuntimeCompilerWritePrologNO	97bdb8cc	d	f(*4(*4(unk(depth)+3620)+52)) != 0	97bdb8c0:f(*4(*4(unk(depth)+3620)+52)) != 0
-_PPCRuntimeCompilerWritePrologNO	97bdb98c	d	*4(*4(unk(depth)+3620)+56) == 0x8804	97bdb968:*4(*4(unk(depth)+3620)+56) == 0x8804 ; 97bdb97c:*4(*4(unk(depth)+3620)+56) == 0x8b30
-_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c0	a	*2(*4(*4(arg0+4))+22) == 0x2600	97be2094:*2(*4(*4(arg0+4))+22) == 0x2600 ; 97be20b8:*2(*4(*4(arg0+4))+22) == 0x2700
-_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c8	a	*2(*4(*4(arg0+4))+16) == 0x2900	97be20c0:*2(*4(*4(arg0+4))+16) == 0x2900
-_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20e4	d	phi3 == 0x2901	97be20d0:phi3 == 0x2901
-_PPEmulatorProgramInitialiseHandleBanks	97b82e30	d	phi2 != 3	97b82e28:phi2 != 3
-_PPEmulatorProgramInitialiseHandleBanks	97b82e6c	d	ctr-loop	97b82e68:ctr-loop
-_PPEmulatorRun	97be5c2c	a	*4(*4(arg0+3456)+56) == 0x8804	97be5bf8:*4(*4(arg0+3456)+56) == 0x8804 ; 97be5c1c:*4(*4(arg0+3456)+56) == 0x8b30
-_PPEmulatorRun	97be5c44	d	cr7 bit2 == 0 (compare in a predecessor)	97be5c2c:cr7 bit2 == 0 (compare in a predecessor)
-_PPParserAttachString	97b7cf40	d	f((phi2 op phi2)) == 0xa	97b7cf30:f((phi2 op phi2)) == 0xa
-_PPParserGetCharacter	97b7d454	d	(*4(phi2+12)+1) == *4(phi2+4)	97b7d43c:(*4(phi2+12)+1) == *4(phi2+4)
-_PPParserGetInteger	97b80424	b	*4(sp+320) == ((sp+64) op ret(sub_97b7d288))	97b80408:*4(sp+320) == ((sp+64) op ret(sub_97b7d288))
-_PPParserMacroGetReplaceString	97b84fb0	b	phi2 == ret(sub_97c1e080)	97b84fa8:phi2 == ret(sub_97c1e080)
-_PPParserMacroGetReplaceString	97b84fc4	b	phi2 == ret(sub_97c1e080)	97b84fa8:phi2 == ret(sub_97c1e080)
-_PPParserMacroGetReplaceString	97b85000	b	ret(sub_97c204c0) == 0	97b84fc4:ret(sub_97c204c0) == 0
-_PPParserMacroGetReplaceString	97b8500c	b	ret(sub_97c204c0) == 0	97b84fc4:ret(sub_97c204c0) == 0
-_PPParserMacroGetReplaceString	97b85014	d	cr4 bit2 == 1 (compare in a predecessor)	97b84fdc:cr4 bit2 == 1 (compare in a predecessor)
-_PPParserMacroSetSearchString	97b7bf7c	a	arg2 != 0	97b7bf5c:arg2 != 0
-_PPParserParseAddressSourceVar	97c11a40	b	*4(ret(sub_97b7eb48)+12) == 0xffffffff	97c11a30:*4(ret(sub_97b7eb48)+12) == 0xffffffff
-_PPParserParseArray	97b80374	b	ret(sub_97b803cc) == 0	97b8036c:ret(sub_97b803cc) == 0
-_PPParserParseArray	97b80384	a	*4(arg1) >= 0	97b80374:*4(arg1) >= 0
-_PPParserParseArray	97b80394	a	*4(arg1) >= 0	97b80374:*4(arg1) >= 0
-_PPParserParseArray	97b803a0	b	ret(sub_97b7d288) != 0	97b80394:ret(sub_97b7d288) != 0
-_PPParserParseArray	97b803b4	d	f(*1(sp+64)) == 0x5d	97b803a0:f(*1(sp+64)) == 0x5d
-_PPParserParseEnd	97b821a4	b	ret(sub_97c1e7e0) == 0	97b82198:ret(sub_97c1e7e0) == 0
-_PPParserParseEnd	97b821b4	b	ret(sub_97c1e7e0) == 0	97b82198:ret(sub_97c1e7e0) == 0
-_PPParserParseEnd	97b821c0	b	ret(sub_97b7d288) == 0	97b821b4:ret(sub_97b7d288) == 0
-_PPParserParseVersion	97b7d21c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e0) == 0
-_PPParserParseVersion	97b7d258	b	ret(sub_97c1e7e0) == 0	97b7d24c:ret(sub_97c1e7e0) == 0
-_PPParserParseVersion	97b7d26c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e0) == 0 ; 97b7d24c:ret(sub_97c1e7e0) == 0
-_PPParserReturnCharacter	97b7daa4	d	(*4(phi2+12)-1) == 0	97b7da90:(*4(phi2+12)-1) == 0
-_PPStreamAddLabel	97bf168c	d	straight-line continuation after call to _PPStreamChunkListGetMaxIndex: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_PPStreamAddLabel	97bf16a4	d	straight-line continuation after call to import:_memmove: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_PPStreamChunkCompare	97bf0e90	a	*1(arg1) <=u 0xb	97bf0e3c:*1(arg1) <=u 0xb
-_PPStreamChunkCompare	97bf0ec0	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_PPStreamChunkCompare	97bf0ed0	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_PPStreamChunkCompare	97bf0eec	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e0) == 0
-_PPStreamChunkCompare	97bf0ef8	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e0) == 0
-_PPStreamChunkGetStream	97b82488	a	arg4 == 1	97b8247c:arg4 == 1
-_PPStreamChunkListChunkAtIndex	97b83e54	d	*1(phi2) <=u 0xb	97b83dfc:*1(phi2) <=u 0xb
-_PPStreamChunkListChunkAtIndex	97b83e70	d	reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	
-_PPStreamChunkListCompare	97bf1088	b	ret(sub_97bf0e10) == 0	97bf107c:ret(sub_97bf0e10) == 0
-_PPStreamChunkListCompare	97bf1098	d	*4(phi2+8) != 0	97bf1088:*4(phi2+8) != 0
-_PPStreamChunkListGetMaxIndex	97b82cb8	d	*1(phi2) <=u 0xb	97b82c60:*1(phi2) <=u 0xb
-_PPStreamChunkListGetStream	97b82388	d	*4(phi2+80) >u 1	97b82378:*4(phi2+80) >u 1
-_PPStreamChunkListGetStream	97b8239c	d	0 <u (*4(phi2+80)-1)	97b82388:0 <u (*4(phi2+80)-1)
-_PPStreamChunkListGetStream	97b823a4	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1) <u *4(phi2+80) ; 97b82388:0 <u (*4(phi2+80)-1)
-_PPStreamChunkListGetStream	97b823c0	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1) <u *4(phi2+80) ; 97b82388:0 <u (*4(phi2+80)-1)
-_PPStreamSortParamConstants	97bf23bc	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11
-_PPStreamSortParamConstants	97bf23d0	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11
-_PopScope	97b8a09c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+4032)) != 0	97b8a080:*4(((IMG+268369920)+4032)) != 0
-_ReadFromTokenStream	97b8ac90	d	straight-line continuation after call to _RewindTokenStream: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_RegisterVectorIsFixed	97c09f80	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0
-_RegisterVectorIsFixed	97c09f88	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0
-_RepifyConstantLoopSimple	97c105c8	d	f(*4(phi2+12)) == 0x57	97c105b0:f(*4(phi2+12)) == 0x57 ; 97c105c0:f(*4(phi2+12)) == 0x48
-_RepifyConstantLoopSimple	97c105e8	d	f(*4(phi2+12)) == 0x57	97c105b0:f(*4(phi2+12)) == 0x57 ; 97c105c0:f(*4(phi2+12)) == 0x48
-_RepifyConstantLoopSimple	97c105f0	b	ret(sub_97c23020) != 0	97c105e8:ret(sub_97c23020) != 0
-_RepifyConstantLoopSimple	97c105fc	b	ret(sub_97c23020) == 0	97c105e8:ret(sub_97c23020) == 0 ; 97c105f0:*4(ret(sub_97c23020)+20) == 0
-_ResetPreprocessor	97b88534	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(((IMG+268369920)+11064))+312) <= 0x3f	97b884dc:*4(*4(((IMG+268369920)+11064))+312) <= 0x3f
-_ResetPreprocessor	97b8853c	d	*4(*4(phi2)+312) <= 0x3f	97b8853c:*4(*4(phi2)+312) <= 0x3f ; 97b884dc:*4(*4(((IMG+268369920)+11064))+312) <= 0x3f
-_ResetPreprocessor	97b88570	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(((IMG+268369920)+11064))+312) > 0x3f	97b884dc:*4(*4(((IMG+268369920)+11064))+312) > 0x3f ; 97b8853c:*4(*4(phi2)+312) > 0x3f
-_ShAttributeBindingRequest	97ba1ea8	a	arg0 != 0	97ba1e78:arg0 != 0
-_ShAttributeBindingRequest	97ba1eb0	a	arg0 != 0	97ba1ea8:arg0 != 0
-_ShAttributeBindingRequest	97ba1ecc	a	arg0 == 0	97ba1e78:arg0 == 0 ; 97ba1ea8:arg0 == 0
-_ShFinalize	97ba0a98	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a74:*4(((IMG+268304384)-20488)) != 0
-_ShFinalize	97ba0a9c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a74:*4(((IMG+268304384)-20488)) != 0
-_ShFinalize	97ba0aa8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a9c:*4(((IMG+268304384)-20488)) != 0
-_ShFinalize	97ba0ab0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a9c:*4(((IMG+268304384)-20488)) != 0
-_ShFinalize	97ba0ab8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) == 0	97ba0a9c:*4(((IMG+268304384)-20488)) == 0 ; 97ba0a9c:*4(((IMG+268304384)-20488)) != 0
-_ShGetActiveAttrib	97ba2224	a	arg0 != 0	97ba21e0:arg0 != 0
-_ShGetActiveAttrib	97ba222c	a	arg0 != 0	97ba2224:arg0 != 0
-_ShGetActiveAttrib	97ba2248	a	arg0 != 0	97ba2224:arg0 != 0
-_ShGetActiveAttrib	97ba224c	a	arg0 == 0	97ba21e0:arg0 == 0 ; 97ba2224:arg0 == 0 ; 97ba2224:arg0 != 0
-_ShGetActiveUniform	97ba212c	a	arg0 != 0	97ba20e8:arg0 != 0
-_ShGetActiveUniform	97ba2134	a	arg0 != 0	97ba212c:arg0 != 0
-_ShGetActiveUniform	97ba2150	a	arg0 != 0	97ba212c:arg0 != 0
-_ShGetActiveUniform	97ba2154	a	arg0 == 0	97ba20e8:arg0 == 0 ; 97ba212c:arg0 == 0 ; 97ba212c:arg0 != 0
-_ShGetCompilerPPStream	97ba24d4	a	arg0 != 0	97ba24a8:arg0 != 0
-_ShGetCompilerPPStream	97ba24dc	a	arg0 != 0	97ba24d4:arg0 != 0
-_ShGetCompilerPPStream	97ba24ec	a	arg0 != 0	97ba24d4:arg0 != 0
-_ShGetCompilerPPStream	97ba24f0	a	arg0 == 0	97ba24a8:arg0 == 0 ; 97ba24d4:arg0 == 0 ; 97ba24d4:arg0 != 0
-_ShGetCompilerShaderToProgramString	97ba2588	a	arg0 != 0	97ba255c:arg0 != 0
-_ShGetCompilerShaderToProgramString	97ba2590	a	arg0 != 0	97ba2588:arg0 != 0
-_ShGetCompilerShaderToProgramString	97ba25a0	a	arg0 != 0	97ba2588:arg0 != 0
-_ShGetCompilerShaderToProgramString	97ba25a4	a	arg0 == 0	97ba255c:arg0 == 0 ; 97ba2588:arg0 == 0 ; 97ba2588:arg0 != 0
-_ShGetCompilerStats	97ba2420	a	arg0 != 0	97ba23f4:arg0 != 0
-_ShGetCompilerStats	97ba2428	a	arg0 != 0	97ba2420:arg0 != 0
-_ShGetCompilerStats	97ba2438	a	arg0 != 0	97ba2420:arg0 != 0
-_ShGetCompilerStats	97ba243c	a	arg0 == 0	97ba23f4:arg0 == 0 ; 97ba2420:arg0 == 0 ; 97ba2420:arg0 != 0
-_ShGetCompilerSymbolTable	97ba263c	a	arg0 != 0	97ba2610:arg0 != 0
-_ShGetCompilerSymbolTable	97ba2644	a	arg0 != 0	97ba263c:arg0 != 0
-_ShGetCompilerSymbolTable	97ba2654	a	arg0 != 0	97ba263c:arg0 != 0
-_ShGetCompilerSymbolTable	97ba2658	a	arg0 == 0	97ba2610:arg0 == 0 ; 97ba263c:arg0 == 0 ; 97ba263c:arg0 != 0
-_ShGetLinkerBindingTable	97ba25e8	a	arg0 != 0	97ba25bc:arg0 != 0
-_ShGetLinkerBindingTable	97ba25f0	a	arg0 != 0	97ba25e8:arg0 != 0
-_ShGetLinkerBindingTable	97ba25f4	a	arg0 != 0	97ba25e8:arg0 != 0
-_ShGetLinkerBindingTable	97ba25f8	a	arg0 == 0	97ba25bc:arg0 == 0 ; 97ba25e8:arg0 == 0 ; 97ba25e8:arg0 != 0
-_ShGetLinkerPPStream	97ba2480	a	arg0 != 0	97ba2454:arg0 != 0
-_ShGetLinkerPPStream	97ba2488	a	arg0 != 0	97ba2480:arg0 != 0
-_ShGetLinkerPPStream	97ba248c	a	arg0 != 0	97ba2480:arg0 != 0
-_ShGetLinkerPPStream	97ba2490	a	arg0 == 0	97ba2454:arg0 == 0 ; 97ba2480:arg0 == 0 ; 97ba2480:arg0 != 0
-_ShGetLinkerShaderToProgramString	97ba2534	a	arg0 != 0	97ba2508:arg0 != 0
-_ShGetLinkerShaderToProgramString	97ba253c	a	arg0 != 0	97ba2534:arg0 != 0
-_ShGetLinkerShaderToProgramString	97ba2540	a	arg0 != 0	97ba2534:arg0 != 0
-_ShGetLinkerShaderToProgramString	97ba2544	a	arg0 == 0	97ba2508:arg0 == 0 ; 97ba2534:arg0 == 0 ; 97ba2534:arg0 != 0
-_ShGetLinkerStats	97ba23cc	a	arg0 != 0	97ba23a0:arg0 != 0
-_ShGetLinkerStats	97ba23d4	a	arg0 != 0	97ba23cc:arg0 != 0
-_ShGetLinkerStats	97ba23d8	a	arg0 != 0	97ba23cc:arg0 != 0
-_ShGetLinkerStats	97ba23dc	a	arg0 == 0	97ba23a0:arg0 == 0 ; 97ba23cc:arg0 == 0 ; 97ba23cc:arg0 != 0
-_ShGetNumShaderLocalParams	97ba1e4c	a	arg0 != 0	97ba1e1c:arg0 != 0
-_ShGetNumShaderLocalParams	97ba1e54	a	arg0 != 0	97ba1e4c:arg0 != 0
-_ShGetNumShaderLocalParams	97ba1e5c	a	arg0 != 0	97ba1e4c:arg0 != 0
-_ShGetNumShaderLocalParams	97ba1e60	a	arg0 == 0	97ba1e1c:arg0 == 0 ; 97ba1e4c:arg0 == 0 ; 97ba1e4c:arg0 != 0
-_ShGetPPStream	97ba1d8c	a	arg0 != 0	97ba1d60:arg0 != 0
-_ShGetPPStream	97ba1d94	a	arg0 != 0	97ba1d8c:arg0 != 0
-_ShGetPPStream	97ba1da4	a	arg0 != 0	97ba1d8c:arg0 != 0
-_ShGetPPStream	97ba1da8	a	arg0 == 0	97ba1d60:arg0 == 0 ; 97ba1d8c:arg0 == 0 ; 97ba1d8c:arg0 != 0
-_ShGetPPStreamManager	97ba2374	a	arg0 != 0	97ba2344:arg0 != 0
-_ShGetPPStreamManager	97ba237c	a	arg0 != 0	97ba2374:arg0 != 0
-_ShGetPPStreamManager	97ba2384	a	arg0 != 0	97ba2374:arg0 != 0
-_ShGetPPStreamManager	97ba2388	a	arg0 == 0	97ba2344:arg0 == 0 ; 97ba2374:arg0 == 0 ; 97ba2374:arg0 != 0
-_ShGetShaderLocalParamRemapTable	97ba1df0	a	arg0 != 0	97ba1dc0:arg0 != 0
-_ShGetShaderLocalParamRemapTable	97ba1df8	a	arg0 != 0	97ba1df0:arg0 != 0
-_ShGetShaderLocalParamRemapTable	97ba1e00	a	arg0 != 0	97ba1df0:arg0 != 0
-_ShGetShaderLocalParamRemapTable	97ba1e04	a	arg0 == 0	97ba1dc0:arg0 == 0 ; 97ba1df0:arg0 == 0 ; 97ba1df0:arg0 != 0
-_ShGetUniformTypeInfo	97ba21a8	a	arg0 != 0	97ba216c:arg0 != 0
-_ShGetUniformTypeInfo	97ba21b0	a	arg0 != 0	97ba21a8:arg0 != 0
-_ShGetUniformTypeInfo	97ba21c4	a	arg0 != 0	97ba21a8:arg0 != 0
-_ShGetUniformTypeInfo	97ba21c8	a	arg0 == 0	97ba216c:arg0 == 0 ; 97ba21a8:arg0 == 0 ; 97ba21a8:arg0 != 0
-__Z21base_of_encoded_valuehP15_Unwind_Context	97c194a0	a	f(arg0) != 0x30	97c19498:f(arg0) != 0x30
-__Z28read_encoded_value_with_basehjPKhPj	97c195b4	a	arg0 == 0x50	97c1958c:arg0 == 0x50
-__ZN12ParseOperandD4Ev	97bbb370	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2492) != 0	97bbb360:*4((IMG+268173312)+2492) != 0
-__ZN12ParseOperandD4Ev	97bbb37c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2492) != 0	97bbb360:*4((IMG+268173312)+2492) != 0
-__ZN12ParseOperandD4Ev	97bbb39c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0
-__ZN12ParseOperandD4Ev	97bbb3a4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0 ; 97bbb360:*4((IMG+268173312)+2492) != 0
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	b	straight-line continuation after call to import:__Z22GetGlobalPoolAllocatorv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	b	straight-line continuation after call to import:__ZN14TPoolAllocator8allocateEm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b903c0	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZN17TSymbolTableLevelD4Ev	97ba2e0c	a	*4(*4(arg0+4)+8) == *4(arg0+4)	97ba2da0:*4(*4(arg0+4)+8) == *4(arg0+4) ; 97ba2df8:*4(phi2+64) == *4(phi2+4)
-__ZN17TSymbolTableLevelD4Ev	97ba2e18	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0
-__ZN17TSymbolTableLevelD4Ev	97ba2e24	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0
-__ZN17TSymbolTableLevelD4Ev	97ba2e44	d	*4(phi2+8) == 0	97ba2e0c:*4(phi2+8) == 0 ; 97ba2e0c:*4(phi2+8) != 0
-__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183b4	d	straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183c8	d	f(*4(sp+68)) == 6	97c183b4:f(*4(sp+68)) == 6
-__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183d4	d	f(*4(sp+68)) != 6	97c183b4:f(*4(sp+68)) != 6 ; 97c183b4:f(*4(sp+68)) == 6
-__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c18428	a	arg4 == arg2	97c183fc:arg4 == arg2
-__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c18430	a	arg4 == arg2	97c183fc:arg4 == arg2
-__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c1846c	b	ret(sub_97c1810c) != 0	97c18430:ret(sub_97c1810c) != 0
-__ZNKSs2atEm	97c14774	a	arg1 >=u *4(*4(arg0)-12)	97c14750:arg1 >=u *4(*4(arg0)-12)
-__ZNKSs7compareEmmPKc	97c162d0	a	arg1 >u *4(*4(arg0)-12)	97c1629c:arg1 >u *4(*4(arg0)-12)
-__ZNKSs7compareEmmPKcm	97c16390	a	arg1 >u *4(*4(arg0)-12)	97c16358:arg1 >u *4(*4(arg0)-12)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330d8	a	arg0 == arg1	97c330b4:arg0 == arg1
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330e8	b	*4(arg2) == ret(sub_97c1e940)	97c330d8:*4(arg2) == ret(sub_97c1e940)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330f4	d	cr0 bit2 == 0 (compare in a predecessor)	97c330f4:cr0 bit2 == 0 (compare in a predecessor) ; 97c330d8:*4(arg2) == ret(sub_97c1e940)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c33104	d	cr0 bit2 == 1 (compare in a predecessor)	97c330f4:cr0 bit2 == 1 (compare in a predecessor)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c0	a	0x3ffffffc >u (arg3 op arg4)	97c3367c:0x3ffffffc >u (arg3 op arg4) ; 97c3367c:0x3ffffffc <=u (arg3 op arg4)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c8	a	(arg3 op arg4) != 0	97c336c0:(arg3 op arg4) != 0
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336dc	a	(arg3 op arg4) == 0	97c336c0:(arg3 op arg4) == 0 ; 97c336c0:(arg3 op arg4) != 0
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	97c34134	a	arg3 != 0	97c3412c:arg3 != 0
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	97c331b4	a	arg1 >u 0x3ffffffc	97c33198:arg1 >u 0x3ffffffc
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	97c30b14	a	arg1 == 0	97c30ae4:arg1 == 0
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32aa8	a	arg2 >u *4(*4(arg1+4)-12)	97c32a74:arg2 >u *4(*4(arg1+4)-12)
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32ad8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af0	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))
-__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	d	straight-line continuation after call to __ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16ccc	c	continuation after call to import:__Unwind_Resume, which does not return	
-__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	d	straight-line continuation after call to __ZNSsD4Ev: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f58	a	0x3ffffffc >u (arg3 op arg4)	97c16f08:0x3ffffffc >u (arg3 op arg4) ; 97c16f08:0x3ffffffc <=u (arg3 op arg4)
-__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f60	a	(arg3 op arg4) != 0	97c16f58:(arg3 op arg4) != 0
-__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f74	a	(arg3 op arg4) == 0	97c16f58:(arg3 op arg4) == 0 ; 97c16f58:(arg3 op arg4) != 0
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c164d8	b	ret(sub_97c1f280) != 0	97c164d0:ret(sub_97c1f280) != 0 ; 97c164d8:cr0 bit2 == 0 (compare in a predecessor)
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c164e8	d	cr0 bit2 == 1 (compare in a predecessor)	97c164d8:cr0 bit2 == 1 (compare in a predecessor)
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c16560	d	((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0	97c16544:((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c16574	d	phi2 == 0	97c1656c:phi2 == 0
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c16578	d	phi2 == 0	97c1656c:phi2 == 0
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15238	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15250	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152bc	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152d4	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs6assignEPKc	97c13be0	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13bcc:ret(sub_97c1e080) >u 0x3ffffffc
-__ZNSs6assignEPKc	97c13c68	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13c4c:(*4(arg0) op arg1) <u ret(sub_97c1e080)
-__ZNSs6assignEPKc	97c13c70	a	(*4(arg0) op arg1) != 0	97c13c68:(*4(arg0) op arg1) != 0
-__ZNSs6assignERKSsmm	97c14c5c	a	arg2 >u *4(*4(arg1)-12)	97c14c30:arg2 >u *4(*4(arg1)-12)
-__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	d	straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	d	straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs6resizeEmc	97c144e4	a	(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)	97c144c8:(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)
-__ZNSs6resizeEmc	97c14514	d	(phi2 op phi2) >u 0x3ffffffc	97c14500:(phi2 op phi2) >u 0x3ffffffc
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	a	*4(*4(arg0)-4) > 0	97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	a	(*4(arg0) op *4(*4(arg0)-12)) >=u arg3	97c14200:(*4(arg0) op *4(*4(arg0)-12)) >=u arg3 ; 97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	d	straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZNSs7replaceEmmRKSsmm	97c15350	a	arg4 >u *4(*4(arg3)-12)	97c1531c:arg4 >u *4(*4(arg3)-12)
-__ZNSs7reserveEm	97c14644	a	arg1 >u 0x3ffffffc	97c14628:arg1 >u 0x3ffffffc
-__ZNSsC4EPKcRKSaIcE	97c139a0	a	arg1 == 0	97c13970:arg1 == 0
-__ZNSsaSEPKc	97c13ce4	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13cd0:ret(sub_97c1e080) >u 0x3ffffffc
-__ZNSsaSEPKc	97c13d6c	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13d50:(*4(arg0) op arg1) <u ret(sub_97c1e080)
-__ZNSsaSEPKc	97c13d74	a	(*4(arg0) op arg1) != 0	97c13d6c:(*4(arg0) op arg1) != 0
-__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	97c17254	a	arg0 == arg1	97c1721c:arg0 == arg1 ; 97c1724c:(phi2+4) == phi2
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-___cxa_free_exception	97c19240	a	arg0 >=u ((IMG+267780096)+22096)	97c19220:arg0 >=u ((IMG+267780096)+22096)
-___cxa_free_exception	97c1924c	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)
-___cxa_free_exception	97c19260	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)
-___cxa_get_globals	97c1a13c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+267780096)+8052)) == 0	97c1a104:*4(((IMG+267780096)+8052)) == 0 ; 97c1a130:*4(((IMG+267780096)+8052)) == 0
-___cxa_get_globals	97c1a1a0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4((IMG+267780096)+8332)+8) == 0	97c1a168:*4(*4((IMG+267780096)+8332)+8) == 0 ; 97c1a17c:*2(*4(*4((IMG+267780096)+8332)+8)+4) <=u 3
-___cxa_get_globals	97c1a1ac	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4((IMG+267780096)+8332)+8) == 0	97c1a168:*4(*4((IMG+267780096)+8332)+8) == 0 ; 97c1a17c:*2(*4(*4((IMG+267780096)+8332)+8)+4) <=u 3
-___cxa_get_globals	97c1a1b0	b	ret(sub_97c1e0c0) == 0	97c1a160:ret(sub_97c1e0c0) == 0 ; 97c1a194:ret(sub_97c23a20) != 0
-___cxa_get_globals_fast	97c1a0f0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+267780096)+8104) == 0	97c1a0d0:*4((IMG+267780096)+8104) == 0
-___deregister_frame	97c1c85c	a	*4(arg0) != 0	97c1c83c:*4(arg0) != 0
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184b8	a	arg2 == arg4	97c18484:arg2 == arg4
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184c0	a	arg2 == arg4	97c18484:arg2 == arg4
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c1853c	d	cr4 bit2 == 1 (compare in a predecessor)	97c1850c:cr4 bit2 == 1 (compare in a predecessor) ; 97c1850c:cr4 bit2 == 0 (compare in a predecessor)
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18544	d	*4(phi2+16) > 3	97c1853c:*4(phi2+16) > 3
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18548	d	cr4 bit2 == 0 (compare in a predecessor)	97c18544:cr4 bit2 == 0 (compare in a predecessor)
-_base_of_encoded_value	97c1a388	a	f(arg0) != 0x30	97c1a380:f(arg0) != 0x30
-_check_EOF	97b89ed0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) > 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0
-_check_EOF	97b89edc	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) > 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0
-_check_EOF	97b89ee8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) <= 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) <= 0 ; 97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0
-_classify_object_over_fdes	97c1ce00	d	f(*4(phi2+16)) == 0xff	97c1cdec:f(*4(phi2+16)) == 0xff
-_classify_object_over_fdes	97c1ce3c	b	ret(sub_97c1c3a4) <=u 3	97c1ce34:ret(sub_97c1c3a4) <=u 3
-_examine_objects	97c1db40	d	phi2 != 0	97c1db38:phi2 != 0
-_examine_objects	97c1db60	d	f(*4(phi2+16)) != 0	97c1db40:f(*4(phi2+16)) != 0
-_examine_objects	97c1db70	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0
-_examine_objects	97c1db80	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0
-_examine_objects	97c1db94	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0
-_execute_cfa_program	97c1b19c	d	unk(no pred) != 0	97c1b194:unk(no pred) != 0
-_execute_cfa_program	97c1b1e0	d	straight-line continuation after call to import:_memcpy: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_fde_split	97c1dc30	d	phi3 < 0	97c1dc5c:phi3 < 0
-_fde_split	97c1dc5c	d	phi3 != phi3	97c1dc3c:phi3 != phi3
-_fde_split	97c1dccc	d	*4(phi2) == 0	97c1dca8:*4(phi2) == 0
-_glpUniformsToFloats	97c05b38	d	f((phi2 op f(phi2))) == 1	97c05b24:f((phi2 op f(phi2))) == 1
-_glpWriteBranchOperand	97be81a4	a	arg2 == 0	97be8148:arg2 == 0
-_glpWriteSourceOperandExtendedSwizzle	97be7bcc	d	phi2 != 0	97be7bc4:phi2 != 0
-_glpWriteSourceOperandExtendedSwizzle	97be7be0	d	phi2 != 3	97be7bd8:phi2 != 3
-_glpWriteSourceOperandType	97be7498	d	phi2 == 0	97be7474:phi2 == 0
-_glpWriteSourceOperandType	97be779c	d	f((phi2 op phi2)) != 0	97be7794:f((phi2 op phi2)) != 0
-_glpWriteSourceOperandType	97be77b0	d	f((phi2 op phi2)) != 3	97be77a8:f((phi2 op phi2)) != 3
-_glpWriteTextureOperand_97bf37b4	97bf3834	d	phi2 == 0	97bf3804:phi2 == 0
-_glpWriteTextureOperand_97bf37b4	97bf3850	d	f(*1(((phi2+262144)-24508))) != 0	97bf3834:f(*1(((phi2+262144)-24508))) != 0 ; 97bf3850:f((phi2 op (phi2+1))) != 0
-_glpWriteTextureOperand_97bf37b4	97bf3868	d	f(*1(((phi2+262144)-24508))) == 0	97bf3834:f(*1(((phi2+262144)-24508))) == 0 ; 97bf3850:f((phi2 op (phi2+1))) == 0
-_lAddToTree	97b8a1ac	d	phi2 == 0	97b8a1a0:phi2 == 0
-_live_image_destructor	97c1d564	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d20) != 0
-_live_image_destructor	97c1d58c	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d20) != 0
-_mem_FreePool	97b88798	a	*4(arg0+20) != 0	97b88768:*4(arg0+20) != 0 ; 97b88798:*4(phi2) != 0
-_read_encoded_value_with_base_97c1a468	97c1a49c	a	arg0 == 0x50	97c1a474:arg0 == 0x50
-_reget_token__body	97b8acfc	d	straight-line continuation after call to import:_free: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-_uw_init_context_1	97c1b7e8	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
-_uw_init_context_1	97c1b808	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0
-_uw_install_context_1	97c1b870	b	ret(sub_97c23c80) != 0	97c1b854:ret(sub_97c23c80) != 0 ; 97c1b860:*1(((IMG+267780096)+12884)) == 0
-check_exception_spec	97c1990c	d	*4(phi2+64) != 0	97c198e4:*4(phi2+64) != 0
-check_exception_spec	97c19914	b	ret(sub_97c19818) != 0	97c1990c:ret(sub_97c19818) != 0
-generateBuiltInSymbolTable	97ba0b1c	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-generateBuiltInSymbolTable	97ba0b34	d	straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)	
-parse_lsda_header	97c19714	a	arg0 == 0	97c196ec:arg0 == 0
-std___Rb_tree_base_iterator___M_decrement	97c310f8	a	*4(*4(*4(arg0)+4)+4) == *4(arg0)	97c310e8:*4(*4(*4(arg0)+4)+4) == *4(arg0)
-std___Rb_tree_base_iterator___M_decrement	97c31148	a	*4(arg0) == *4(*4(*4(arg0)+4)+8)	97c31138:*4(arg0) == *4(*4(*4(arg0)+4)+8) ; 97c31148:*4(phi2) == *4(*4(phi2+4)+8)
-std___Rb_tree_base_iterator___M_increment	97c34208	a	*4(arg0) == *4(*4(*4(arg0)+4)+12)	97c341f8:*4(arg0) == *4(*4(*4(arg0)+4)+12) ; 97c34208:*4(phi2) == *4(*4(phi2+4)+12)
-std___Rb_tree_rotate_left	97c31524	a	arg0 == *4(arg1)	97c31510:arg0 == *4(arg1)
-std___Rb_tree_rotate_left	97c3153c	a	arg0 == *4(*4(arg0+4)+8)	97c3152c:arg0 == *4(*4(arg0+4)+8)
-std___Rb_tree_rotate_right	97c31580	a	arg0 == *4(arg1)	97c3156c:arg0 == *4(arg1)
-std___Rb_tree_rotate_right	97c31598	a	arg0 == *4(*4(arg0+4)+12)	97c31588:arg0 == *4(*4(arg0+4)+12)
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31aac	a	*4(*4(arg1+4)+4) != 0	97c31a6c:*4(*4(arg1+4)+4) != 0
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31acc	a	*4(*4(*4(arg0+4)+4)+8) != 0	97c31aac:*4(*4(*4(arg0+4)+4)+8) != 0 ; 97c31acc:*4(phi2+8) != 0
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31adc	a	*4(*4(*4(arg0+4)+4)+8) == 0	97c31aac:*4(*4(*4(arg0+4)+4)+8) == 0 ; 97c31acc:*4(phi2+8) == 0
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31af8	d	*4(*4(*4(phi2+4)+4)+12) != 0	97c31adc:*4(*4(*4(phi2+4)+4)+12) != 0 ; 97c31af8:*4(phi2+12) != 0
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31b08	d	*4(*4(*4(phi2+4)+4)+12) == 0	97c31adc:*4(*4(*4(phi2+4)+4)+12) == 0 ; 97c31af8:*4(phi2+12) == 0
-std__allocator_wchar_t___allocate	97c1780c	a	arg1 <=u 0x3fffffff	97c177fc:arg1 <=u 0x3fffffff
-std__allocator_wchar_t___allocate	97c17814	a	arg1 <=u 0x3fffffff	97c177fc:arg1 <=u 0x3fffffff
-std__allocator_wchar_t___allocate	97c17820	a	arg1 == 0	97c177e0:arg1 == 0 ; 97c177fc:arg1 >u 0x3fffffff ; 97c177fc:arg1 <=u 0x3fffffff
-std__string___M_replace_safe_char__	97c16ebc	a	(arg3 op arg4) != 0	97c16eb4:(arg3 op arg4) != 0
-std__string__copy	97c15808	a	arg3 >u *4(*4(arg0)-12)	97c157d4:arg3 >u *4(*4(arg0)-12)
-std__string__substr	97c15ff8	a	arg2 <=u *4(*4(arg1)-12)	97c15fb0:arg2 <=u *4(*4(arg1)-12) ; 97c15fb0:arg2 >u *4(*4(arg1)-12)
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31720	a	f((*4(arg0+4) op *4(arg0+8))) == 0	97c316e4:f((*4(arg0+4) op *4(arg0+8))) == 0 ; 97c316e4:f((*4(arg0+4) op *4(arg0+8))) != 0
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31730	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31750	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	97c319f4	a	f((*4(arg0+4) op *4(arg0+8))) <u f((arg2 op arg3))	97c31974:f((*4(arg0+4) op *4(arg0+8))) <u f((arg2 op arg3)) ; 97c31974:f((*4(arg0+4) op *4(arg0+8))) >=u f((arg2 op arg3))
-std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317ac	a	(arg2+4) != *4(arg1+8)	97c31774:(arg2+4) != *4(arg1+8)
-std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317b0	a	(arg2+4) == *4(arg1+8)	97c31774:(arg2+4) == *4(arg1+8) ; 97c31774:(arg2+4) != *4(arg1+8)
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31818	a	arg2 == *4(arg1+8)	97c31810:arg2 == *4(arg1+8)
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31820	a	arg2 != 0	97c31818:arg2 != 0
-std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31830	a	arg2 == 0	97c31818:arg2 == 0 ; 97c31818:arg2 != 0
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34964	a	f((*4(arg0+4) op *4(arg0+8))) == 0	97c34928:f((*4(arg0+4) op *4(arg0+8))) == 0 ; 97c34928:f((*4(arg0+4) op *4(arg0+8))) != 0
-std__vector_int_pool_allocator_int_____M_insert_aux	97c3496c	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34974	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0
-yy_create_buffer	97bada84	b	ret(sub_97baddd0) == 0	97bada7c:ret(sub_97baddd0) == 0
-yy_delete_buffer	97badb14	a	arg0 == *4(((IMG+268238848)+3404))	97badb00:arg0 == *4(((IMG+268238848)+3404))
-yy_delete_buffer	97badb48	a	arg0 == 0	97badaf0:arg0 == 0
-yy_flush_buffer	97badbf4	a	arg0 == *4((IMG+268238848)+3216)	97badbb8:arg0 == *4((IMG+268238848)+3216)
-yy_scan_buffer	97badc5c	b	ret(sub_97baddd0) == 0	97badc54:ret(sub_97baddd0) == 0
-yy_switch_to_buffer	97bad99c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268238848)+3788)) != 0	97bad994:*4(((IMG+268238848)+3788)) != 0
-yyerror	97badfd8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0	97badfa8:*4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0
-yyerror	97badfe4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268238848)-7940))+340) < 0	97badfd8:*4(*4(*4((IMG+268238848)-7940))+340) < 0
-yyerror	97bae044	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268238848)-7940))+340) >= 0	97badfd8:*4(*4(*4((IMG+268238848)-7940))+340) >= 0
-yylex	97bac2a8	d	(phi3 op phi3) > 0x199	97bac298:(phi3 op phi3) > 0x199
-yylex	97bad36c	d	phi2 >u 0x93	97bac30c:phi2 >u 0x93
-yylex	97bad378	d	phi2 >u 0x93	97bac30c:phi2 >u 0x93
+#function	block	class	condition	guard_chain	ledger_state
+AddressTempAllocator__getTemporary	97bb9e2c	d	(phi2 op phi2) != 0	97bb9e1c:(phi2 op phi2) != 0	UNREACHED-NOT-RUN
+AddressTempAllocator__getTemporary	97bb9e34	d	phi2 != 0	97bb9e44:phi2 != 0 ; 97bb9e1c:(phi2 op phi2) != 0	UNREACHED-NOT-RUN
+AddressTempAllocator__getTemporary	97bb9e44	d	(phi2+1) <u phi2	97bb9e34:(phi2+1) <u phi2	UNREACHED-NOT-RUN
+AddressTempAllocator__getTemporary	97bb9e50	d	phi2 == 0	97bb9e44:phi2 == 0	UNREACHED-NOT-RUN
+AliveSymbol	97ba0538	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+AliveSymbol	97ba0544	a	arg0 == *4(arg1+52)	97ba0538:arg0 == *4(arg1+52)	UNREACHED-NOT-RUN
+AliveSymbol	97ba054c	a	arg0 != *4(arg1+52)	97ba0538:arg0 != *4(arg1+52) ; 97ba0538:arg0 == *4(arg1+52)	UNREACHED-NOT-RUN
+BindingTable__AddSingleUniformReference	97bb1330	b	ret(sub_97bb0488) <=u 0x8b64	97bb1328:ret(sub_97bb0488) <=u 0x8b64	UNREACHED-NOT-RUN
+BindingTable__AddSingleUniformReference	97bb1334	d	cr4 bit2 == 1 (compare in a predecessor)	97bb1330:cr4 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+BindingTable__AddSingleUniformReference	97bb1344	d	cr4 bit2 == 0 (compare in a predecessor)	97bb1330:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+BindingTable__InsertAttribBinding	97bb0d40	b	ret(sub_97c1e7e0) == 0	97bb0d38:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+BindingTable__InsertAttribBinding	97bb0d44	a	*4(arg0+12) != 0	97bb0d40:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+BindingTable__InsertAttribBinding	97bb0d4c	a	*4(arg0+12) != 0	97bb0d40:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+BindingTable__InsertAttribBinding	97bb0d58	a	*4(arg0+12) == 0	97bb0d40:*4(arg0+12) == 0 ; 97bb0d4c:ret(sub_97bb0460) != 0	UNREACHED-NOT-RUN
+BindingTable__InsertSingleUniform	97bb125c	b	ret(sub_97bb0488) <=u 0x8b64	97bb1254:ret(sub_97bb0488) <=u 0x8b64	UNREACHED-NOT-RUN
+BindingTable__InsertSingleUniform	97bb1260	d	cr4 bit2 == 1 (compare in a predecessor)	97bb125c:cr4 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+BindingTable__InsertSingleUniform	97bb1270	d	cr4 bit2 == 0 (compare in a predecessor)	97bb125c:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+BindingTable__NextAttribBinding	97bb0edc	a	arg1 == 0	97bb0ecc:arg1 == 0	UNREACHED-NOT-RUN
+BindingTable__NextAttribRequestBinding	97bb0a00	a	arg1 == 0	97bb09f0:arg1 == 0	UNREACHED-NOT-RUN
+BindingTable__NextUniformBinding	97bb172c	a	arg1 == 0	97bb171c:arg1 == 0	UNREACHED-NOT-RUN
+GetGLStringForType	97bb96b8	a	arg0 == 0x1404	97bb96ac:arg0 == 0x1404	UNREACHED-NOT-RUN
+GetGLStringForType	97bb96cc	a	arg0 == 0x1406	97bb96c4:arg0 == 0x1406	UNREACHED-NOT-RUN
+GetGLStringForType	97bb96ec	a	f((arg0+29872)) <=u 0x14	97bb96dc:f((arg0+29872)) <=u 0x14	UNREACHED-NOT-RUN
+GetGLStringForType	97bb9710	a	arg0 == 0x7ffe	97bb9708:arg0 == 0x7ffe	UNREACHED-NOT-RUN
+GetShaderStringForType	97bb9760	a	arg0 == 0x1404	97bb9754:arg0 == 0x1404	UNREACHED-NOT-RUN
+GetShaderStringForType	97bb9774	a	arg0 == 0x1406	97bb976c:arg0 == 0x1406	UNREACHED-NOT-RUN
+GetShaderStringForType	97bb97b8	a	arg0 == 0x7ffe	97bb97b0:arg0 == 0x7ffe	UNREACHED-NOT-RUN
+GetVec4sForType	97bb9834	a	arg0 >= 0x8b50	97bb9824:arg0 >= 0x8b50	UNREACHED-NOT-RUN
+GetVec4sForType	97bb9860	a	arg0 == 0x1406	97bb980c:arg0 == 0x1406 ; 97bb9818:arg0 == 0x1404 ; 97bb9850:arg0 <= 0x8b64 ; 97bb9824:arg0 >= 0x8b50	UNREACHED-NOT-RUN
+GetVec4sForType	97bb9868	a	arg0 < 0x8b5c	97bb984c:arg0 < 0x8b5c	UNREACHED-NOT-RUN
+InitializeGlobalPools	97b9fed0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-17472)) != 0	97b9fe5c:*4(((IMG+268304384)-17472)) != 0	UNREACHED-NOT-RUN
+PaReservedWord	97bae0a8	b	straight-line continuation after call to import:__ZN13TParseContext5errorEiPKcS1_S1_z: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+ParseOperand__GetAsDestVar	97bbb83c	b	ret(sub_97bbbd20) != 0	97bbb834:ret(sub_97bbbd20) != 0	UNREACHED-NOT-RUN
+ParseOperand__GetAsDestVar	97bbb848	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0	UNREACHED-NOT-RUN
+ParseOperand__GetAsDestVar	97bbb854	a	*4(arg1+32) != 0	97bbb83c:*4(arg1+32) != 0	UNREACHED-NOT-RUN
+ParseOperand__GetAsDestVar	97bbb8ac	b	ret(sub_97bbbfc0) != 0	97bbb8a4:ret(sub_97bbbfc0) != 0	UNREACHED-NOT-RUN
+ParseOperand__GetAsDestVar	97bbba1c	d	*1(*4(*4(phi6))) == 4	97bbba14:*1(*4(*4(phi6))) == 4	UNREACHED-NOT-RUN
+ParseOperand__isWriteable	97bbbe60	a	*4(arg0) != 0	97bbbe34:*4(arg0) != 0	UNREACHED-NOT-RUN
+ParseOperand__isWriteable	97bbbe68	a	*4(*4(arg0)+12) <=u 0x13	97bbbe60:*4(*4(arg0)+12) <=u 0x13	UNREACHED-NOT-RUN
+ParseOperand__isWriteable	97bbbed4	a	*4(*4(arg0)+12) <=u 0x13	97bbbe60:*4(*4(arg0)+12) <=u 0x13	UNREACHED-NOT-RUN
+ParseOperand__isWriteable	97bbbedc	a	*4(*4(arg0)+12) >u 0x13	97bbbe60:*4(*4(arg0)+12) >u 0x13	UNREACHED-NOT-RUN
+ParseSymbolTable__ChangeChunk	97bbe0c4	d	*4(phi2) == phi2	97bbe0b8:*4(phi2) == phi2	UNREACHED-NOT-RUN
+ParseSymbolTable__ChangeChunk	97bbe0d0	d	*4(phi2) == phi2	97bbe0b8:*4(phi2) == phi2	UNREACHED-NOT-RUN
+ParseSymbolTable__ChangeChunk	97bbe0d4	d	cr4 bit2 == 0 (compare in a predecessor)	97bbe0d0:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+ParseSymbolTable__ChangeChunk	97bbe0dc	d	cr4 bit2 == 1 (compare in a predecessor)	97bbe0d0:cr4 bit2 == 1 (compare in a predecessor) ; 97bbe0d0:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+ParseSymbolTable__FindNextParamSymbolByName	97bbda14	a	arg1 == 0	97bbda00:arg1 == 0	UNREACHED-NOT-RUN
+ParseSymbolTable__FinishArrayAddition	97bbcb44	a	*1(*4(arg0+72)) != 0	97bbcb3c:*1(*4(arg0+72)) != 0	UNREACHED-NOT-RUN
+ParseSymbolTable__FinishArrayAddition	97bbcb78	a	*1(*4(arg0+72)) == 3	97bbcb48:*1(*4(arg0+72)) == 3	UNREACHED-NOT-RUN
+ParseSymbolTable__FinishArrayAddition	97bbcb94	a	*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0	97bbcb78:*2((*4(*4(*4(arg0+12)+20)+4)+12)+6) == 0	UNREACHED-NOT-RUN
+ParseSymbolTable__NextSymbol	97bbd7bc	a	arg1 == 0	97bbd7ac:arg1 == 0	UNREACHED-NOT-RUN
+ParseSymbol__ChangeArrayNameForArrayIndex	97bbac64	d	(phi4 op phi4) != 0	97bbac58:(phi4 op phi4) != 0 ; 97bbac64:(phi2 op (phi2+1)) != 0	UNREACHED-NOT-RUN
+ParseSymbol__RemoveArrayIndex	97bbad08	a	f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d	97bbacec:f(*1((*4(arg0+20) op *4(arg0+32))-1)) == 0x5d	UNREACHED-NOT-RUN
+ParseSymbol__SetParseTreeType	97bba888	a	arg1 != 0	97bba850:arg1 != 0	UNREACHED-NOT-RUN
+ParseSymbol__SetParseTreeType	97bba894	a	arg1 != 0	97bba888:arg1 != 0	UNREACHED-NOT-RUN
+ParseSymbol__SetParseTreeType	97bba898	a	arg1 == 0	97bba888:arg1 == 0 ; 97bba888:arg1 != 0	UNREACHED-NOT-RUN
+ParseSymbol__SetParseTreeType	97bba8b4	a	arg1 == 0	97bba850:arg1 == 0	UNREACHED-NOT-RUN
+QualifierWritten	97ba04fc	a	arg0 == 0	97ba0480:arg0 == 0 ; 97ba0480:arg0 != 0	UNREACHED-NOT-RUN
+RemoveAggregate	97ba061c	a	arg1 == 0	97ba05f8:arg1 == 0 ; 97ba05f8:arg1 != 0	UNREACHED-NOT-RUN
+RemoveAllTreeNodes	97ba0714	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+RemoveBinary	97ba05ac	a	arg1 == 0	97ba0588:arg1 == 0 ; 97ba0588:arg1 != 0	UNREACHED-NOT-RUN
+RemoveSelection	97ba0654	a	arg1 == 0	97ba0630:arg1 == 0 ; 97ba0630:arg1 != 0	UNREACHED-NOT-RUN
+RemoveUnary	97ba05e4	a	arg1 == 0	97ba05c0:arg1 == 0 ; 97ba05c0:arg1 != 0	UNREACHED-NOT-RUN
+TBuiltIns__getNumStrings	97b8b0b8	a	arg2 == 3	97b8b0b0:arg2 == 3	UNREACHED-NOT-RUN
+TBuiltIns__getStringArray	97b8af1c	a	arg2 == 1	97b8af14:arg2 == 1	UNREACHED-NOT-RUN
+TBuiltIns__getStringSizeArray	97b8aff8	a	arg2 == 2	97b8aff0:arg2 == 2	UNREACHED-NOT-RUN
+TBuiltIns__getStringSizeArray	97b8b008	a	arg2 == 3	97b8b000:arg2 == 3	UNREACHED-NOT-RUN
+TBuiltIns__getStringSizeArray	97b8b018	a	arg2 == 4	97b8b010:arg2 == 4	UNREACHED-NOT-RUN
+TFunction__dump	97ba2acc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+4), *(arg0+64), *(arg0); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+TFunction__dump	97ba2aec	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+4), *(arg0+64), *(arg0); straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+TFunction__dump	97ba2afc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+4), *(arg0+64), *(arg0); straight-line continuation after call to import:__ZN13TInfoSinkBase6appendEPKc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+TGenericLinker__CollectUniformBindings	97bb7504	b	ret(sub_97bb727c) == 0	97bb74fc:ret(sub_97bb727c) == 0	UNREACHED-NOT-RUN
+TGenericLinker__CollectUniformBindings	97bb7580	b	ret(sub_97bb727c) == 0	97bb7578:ret(sub_97bb727c) == 0	UNREACHED-NOT-RUN
+TGenericLinker__reset	97bb8808	d	(phi2+4) > phi2	97bb87e8:(phi2+4) > phi2	UNREACHED-NOT-RUN
+TIntermAggregate__addToPragmaTable	97b96d74	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0	UNREACHED-NOT-RUN
+TIntermAggregate__addToPragmaTable	97b96d88	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0	UNREACHED-NOT-RUN
+TIntermAggregate__addToPragmaTable	97b96dbc	a	*4(arg0+104) == 0	97b96d28:*4(arg0+104) == 0 ; 97b96d28:*4(arg0+104) != 0	UNREACHED-NOT-RUN
+TIntermBranch__indirectNode	97bc36d0	a	*4(arg0+12) != 0	97bc36a4:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+TIntermBranch__indirectNode	97bc36d8	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+TIntermBranch__indirectNode	97bc36dc	a	*4(arg0+12) != 0	97bc36d0:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+TIntermBranch__traverse	97b98444	a	*4(arg0+12) != 0	97b98414:*4(arg0+12) != 0	UNREACHED-NOT-RUN
+TIntermUnary__indirectNode	97bc33fc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0), *(arg1+144), *(arg0+52); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+TIntermUnary__indirectNode	97bc3404	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0	UNREACHED-NOT-RUN
+TIntermUnary__indirectNode	97bc3408	a	*4(arg0+52) != 0	97bc33fc:*4(arg0+52) != 0	UNREACHED-NOT-RUN
+TIntermUnary__indirectNode	97bc3410	a	*4(arg0+52) == 0	97bc33fc:*4(arg0+52) == 0 ; 97bc33fc:*4(arg0+52) != 0	UNREACHED-NOT-RUN
+TIntermediate__addAssign	97b8d7e0	a	arg3 != 0	97b8d7d8:arg3 != 0	UNREACHED-NOT-RUN
+TIntermediate__addAssign	97b8d7f4	a	arg3 != 0	97b8d7d8:arg3 != 0	UNREACHED-NOT-RUN
+TIntermediate__addAssign	97b8d800	a	arg3 != 0	97b8d7d8:arg3 != 0	UNREACHED-NOT-RUN
+TIntermediate__makeAggregate	97b8f854	d	*4(phi2+8) != *4(phi2+12)	97b8f83c:*4(phi2+8) != *4(phi2+12)	UNREACHED-NOT-RUN
+TIntermediate__makeAggregate	97b8f85c	d	*4(phi2+8) != 0	97b8f854:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+TIntermediate__makeAggregate	97b8f868	d	*4(phi2+8) == 0	97b8f854:*4(phi2+8) == 0 ; 97b8f854:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+TIntermediate__outputTree	97b97d2c	a	arg1 == 0	97b97c6c:arg1 == 0 ; 97b97c6c:arg1 != 0	UNREACHED-NOT-RUN
+TIntermediate__parseConstTree	97b9a2e8	a	arg2 != 0	97b9a17c:arg2 != 0	UNREACHED-NOT-RUN
+TIntermediate__parseConstTree	97b9a2f4	d	*4(sp+180) != 0	97b9a2e8:*4(sp+180) != 0	UNREACHED-NOT-RUN
+TIntermediate__parseConstTree	97b9a300	d	*4(sp+180) == 0	97b9a2e8:*4(sp+180) == 0	UNREACHED-NOT-RUN
+TIntermediate__parseConstTree	97b9a308	a	arg2 == 0	97b9a17c:arg2 == 0 ; 97b9a2e8:*4(sp+180) != 0 ; 97b9a2e8:*4(sp+180) == 0	UNREACHED-NOT-RUN
+TIntermediate__postProcess	97b903fc	a	arg1 != 0	97b903d8:arg1 != 0	UNREACHED-NOT-RUN
+TIntermediate__postProcess	97b90404	a	arg1 != 0	97b903fc:arg1 != 0	UNREACHED-NOT-RUN
+TIntermediate__postProcess	97b90410	a	*4(arg1+48) == 0	97b90404:*4(arg1+48) == 0	UNREACHED-NOT-RUN
+TIntermediate__postProcess	97b90424	a	arg1 == 0	97b903d8:arg1 == 0 ; 97b903fc:arg1 == 0 ; 97b90404:*4(arg1+48) != 0 ; 97b90404:*4(arg1+48) == 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__AddOperation	97bc7d48	a	arg1 == 0	97bc7d24:arg1 == 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	b	ret(sub_97c21a60) == 0	97bc9da4:ret(sub_97c21a60) == 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__generateAddressLoad	97bc8ad0	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__generateAddressLoad	97bc8ad8	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__generateAddressLoad	97bc8ae0	a	*4(arg1+8) != 0	97bc89fc:*4(arg1+8) != 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__getNewConstantSourceVar	97bc8400	a	*4(arg1+196) == 3	97bc8398:*4(arg1+196) == 3	UNREACHED-NOT-RUN
+TPPStreamCompiler__getNewConstantSourceVar	97bc841c	a	0 <u arg3	97bc8400:0 <u arg3	UNREACHED-NOT-RUN
+TPPStreamCompiler__getNewConstantSourceVar	97bc842c	d	ctr-loop	97bc842c:ctr-loop ; 97bc8400:0 <u arg3	UNREACHED-NOT-RUN
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	a	0 >=u arg3	97bc8400:0 >=u arg3 ; 97bc842c:ctr-loop	UNREACHED-NOT-RUN
+TPPStreamCompiler__getNewConstantSourceVar	97bc845c	a	0 >=u arg3	97bc8400:0 >=u arg3 ; 97bc842c:ctr-loop	UNREACHED-NOT-RUN
+TPPStreamCompiler__getOperandAsSourceVar	97bc8bec	d	*4(phi2) != 0	97bc8be0:*4(phi2) != 0	UNREACHED-NOT-RUN
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	d	f(phi2) == 0x1406	97bc8bf8:f(phi2) == 0x1406	UNREACHED-NOT-RUN
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	d	cr7 bit2 == 1 (compare in a predecessor)	97bc8c14:cr7 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+TParseContext__constErrorCheck	97b9aefc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+TParseContext__constErrorCheck	97b9af08	a	arg1 != 2	97b9aefc:arg1 != 2	UNREACHED-NOT-RUN
+TParseContext__constErrorCheck	97b9af1c	a	arg1 != 2	97b9aefc:arg1 != 2	UNREACHED-NOT-RUN
+TParseContext__constErrorCheck	97b9af3c	a	arg1 != 2	97b9aefc:arg1 != 2	UNREACHED-NOT-RUN
+TParseContext__constErrorCheck	97b9af40	a	arg1 == 2	97b9aefc:arg1 == 2 ; 97b9aefc:arg1 != 2	UNREACHED-NOT-RUN
+TParseContext__paramErrorCheck	97b9d498	a	arg3 == 9	97b9d438:arg3 == 9 ; 97b9d408:arg2 == 0	UNREACHED-NOT-RUN
+TParseContext__samplerErrorCheck	97b9bc08	a	*4(arg2) == 0xe	97b9bbdc:*4(arg2) == 0xe	UNREACHED-NOT-RUN
+TParseContext__samplerErrorCheck	97b9bc14	b	ret(sub_97b9bde8) != 0	97b9bc08:ret(sub_97b9bde8) != 0	UNREACHED-NOT-RUN
+TParseContext__samplerErrorCheck	97b9bc1c	b	ret(sub_97b9bde8) != 0	97b9bc08:ret(sub_97b9bde8) != 0	UNREACHED-NOT-RUN
+TSymbolTableLevel__dump	97ba2b54	d	*4(phi2+64) != phi2	97ba2b60:*4(phi2+64) != phi2	UNREACHED-NOT-RUN
+TSymbolTableLevel__dump	97ba2b5c	d	*4(phi2+64) != phi2	97ba2b60:*4(phi2+64) != phi2	UNREACHED-NOT-RUN
+TSymbolTableLevel__dump	97ba2b6c	d	*4(phi2+64) == phi2	97ba2b60:*4(phi2+64) == phi2	UNREACHED-NOT-RUN
+TType__getCompleteString	97b96eb8	a	f(f(*4(arg1+36))) <= 1	97b96e6c:f(f(*4(arg1+36))) <= 1 ; 97b96e6c:f(f(*4(arg1+36))) > 1 ; 97b96e44:f(*4(arg1+36)) != 0	UNREACHED-NOT-RUN
+TType__getCompleteString	97b96ecc	a	f(f(*4(arg1+36))) <= 1	97b96e6c:f(f(*4(arg1+36))) <= 1 ; 97b96e6c:f(f(*4(arg1+36))) > 1 ; 97b96e44:f(*4(arg1+36)) != 0	UNREACHED-NOT-RUN
+_AddConstantParam	97c0b5dc	b	ret(sub_97c1e7e0) == 0	97c0b664:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_AddConstantParam	97c0b63c	d	f(*4(phi2+12)) == phi2	97c0b630:f(*4(phi2+12)) == phi2	UNREACHED-NOT-RUN
+_AddConstantParam	97c0b648	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2	UNREACHED-NOT-RUN
+_AddConstantParam	97c0b654	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2	UNREACHED-NOT-RUN
+_AddConstantParam	97c0b664	d	f(*4(phi2+12)) == phi2	97c0b63c:f(*4(phi2+12)) == phi2	UNREACHED-NOT-RUN
+_AddOpToJumpTable	97c05ee0	a	0 <u *4(arg1+12)	97c05ed0:0 <u *4(arg1+12) ; 97c05ee0:(phi2+1) <u *4(phi2+12)	UNREACHED-NOT-RUN
+_AddOpToJumpTable	97c05f4c	d	0 <u *4(phi2+12)	97c05f3c:0 <u *4(phi2+12) ; 97c05f4c:(phi2+1) <u *4(phi2+12)	UNREACHED-NOT-RUN
+_AddSymbol	97b8a208	a	arg1 != 0	97b8a1e8:arg1 != 0 ; 97b8a1e8:arg1 == 0	UNREACHED-NOT-RUN
+_AddSymbol	97b8a218	a	arg1 != 0	97b8a1e8:arg1 != 0 ; 97b8a1e8:arg1 == 0	UNREACHED-NOT-RUN
+_BuildLiveOut	97c09214	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)	UNREACHED-NOT-RUN
+_BuildLiveOut	97c09220	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)	UNREACHED-NOT-RUN
+_BuildLiveOut	97c0922c	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)	UNREACHED-NOT-RUN
+_BuildLiveOut	97c09238	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)	UNREACHED-NOT-RUN
+_BuildLiveOut	97c09240	d	0 <u *4((*4(phi2+8) op phi2)+16)	97c091ec:0 <u *4((*4(phi2+8) op phi2)+16) ; 97c09240:(phi2+1) <u *4(phi2+16)	UNREACHED-NOT-RUN
+_CPPerror	97b8741c	d	phi2 != 0x10e	97b87414:phi2 != 0x10e	UNREACHED-NOT-RUN
+_CPPif	97b87098	a	GLOBAL/MEMORY STATE (IMG=image-relative global): (*4(*4(*4((IMG+268369920)+20620))+52)+1) != 1	97b8704c:(*4(*4(*4((IMG+268369920)+20620))+52)+1) != 1	UNREACHED-NOT-RUN
+_CPPif	97b870a8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+20620))+52) > 0x40	97b8709c:*4(*4(*4((IMG+268369920)+20620))+52) > 0x40	UNREACHED-NOT-RUN
+_CPPif	97b870b4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+20620))+52) > 0x40	97b8709c:*4(*4(*4((IMG+268369920)+20620))+52) > 0x40	UNREACHED-NOT-RUN
+_CPPversion	97b876f4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+40) == 1	97b876e0:*4(*4(*4((IMG+268369920)+18936))+40) == 1	UNREACHED-NOT-RUN
+_CPPversion	97b87708	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa	UNREACHED-NOT-RUN
+_CPPversion	97b8770c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa	UNREACHED-NOT-RUN
+_CPPversion	97b87718	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa	UNREACHED-NOT-RUN
+_CPPversion	97b8771c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+18936))+32) == 0xa	97b87700:*4(*4(*4((IMG+268369920)+18936))+32) == 0xa	UNREACHED-NOT-RUN
+_ClearRegisterState	97c0c8b0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0	UNREACHED-NOT-RUN
+_ClearRegisterState	97c0c8b8	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0	UNREACHED-NOT-RUN
+_ClearRegisterState	97c0c8c0	b	ret(sub_97c23060) != 0	97c0c89c:ret(sub_97c23060) != 0 ; 97c0c8c0:ret(sub_97c23060) != 0	UNREACHED-NOT-RUN
+_DecLineNumber	97bae628	a	GLOBAL/MEMORY STATE (IMG=image-relative global): f(*4(((IMG+268238848)-11112))) != 0	97bae608:f(*4(((IMG+268238848)-11112))) != 0	UNREACHED-NOT-RUN
+_DumpTokenStream	97b8ade8	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc	UNREACHED-NOT-RUN
+_DumpTokenStream	97b8ae38	b	(ret(sub_97b8a794)-267) <=u 0xc	97b8addc:(ret(sub_97b8a794)-267) <=u 0xc	UNREACHED-NOT-RUN
+_DumpTokenStream	97b8ae40	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_DumpTokenStream	97b8ae54	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to import:_GetAtomString: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_FindInAvailableCopyTableSource	97c06e9c	d	f(phi2) != 0	97c06e94:f(phi2) != 0	UNREACHED-NOT-RUN
+_FindInAvailableCopyTableSource	97c06ed8	d	f(phi2) == 1	97c06e84:f(phi2) == 1 ; 97c06ec4:*4((f(unk(depth)) op phi2)+40) == 1	UNREACHED-NOT-RUN
+_FreeCPP	97b863b8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268435456)-31652)) != 0	97b86394:*4(((IMG+268435456)-31652)) != 0	UNREACHED-NOT-RUN
+_FreeCPP	97b863c0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268435456)-31652)) != 0	97b86394:*4(((IMG+268435456)-31652)) != 0	UNREACHED-NOT-RUN
+_FreeCPPStruct	97b8864c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+25040)) != 0	97b88628:*4(((IMG+268369920)+25040)) != 0	UNREACHED-NOT-RUN
+_FreeCPPStruct	97b88658	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+25040)) != 0	97b88628:*4(((IMG+268369920)+25040)) != 0	UNREACHED-NOT-RUN
+_InitAtomTable	97b85ed4	d	*4(*4(*4((phi2+268369920)+25332))+8) != 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0	UNREACHED-NOT-RUN
+_InitAtomTable	97b85ee8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0	UNREACHED-NOT-RUN
+_InitAtomTable	97b85ef8	d	*4(*4(*4((phi2+268369920)+25332))+8) == 0	97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) == 0 ; 97b85ebc:*4(*4(*4((phi2+268369920)+25332))+8) != 0	UNREACHED-NOT-RUN
+_InitScanner	97b88950	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to import:_InitCPP: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_InitScanner	97b8895c	b	ret(sub_97c1e640) != 0	97b88950:ret(sub_97c1e640) != 0	UNREACHED-NOT-RUN
+_InitScanner	97b88990	b	ret(sub_97c1e640) == 0	97b88950:ret(sub_97c1e640) == 0 ; 97b88950:ret(sub_97c1e640) != 0	UNREACHED-NOT-RUN
+_InstructionAdd	97c0a1c8	a	(f(*4(arg2+12))-75) <=u 0x22	97c0a0f0:(f(*4(arg2+12))-75) <=u 0x22	UNREACHED-NOT-RUN
+_InstructionAdd	97c0a248	d	f(*4(phi2+28)) != 0	97c0a23c:f(*4(phi2+28)) != 0	UNREACHED-NOT-RUN
+_InstructionAdd	97c0a570	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0	UNREACHED-NOT-RUN
+_InstructionAdd	97c0a588	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0	UNREACHED-NOT-RUN
+_InstructionAdd	97c0a5b4	b	ret(sub_97c08f8c) != 0	97c0a568:ret(sub_97c08f8c) != 0	UNREACHED-NOT-RUN
+_InterpreterLoadSource	97bcd988	a	*4(*4(*4(arg0)+3456)+56) == 0x8804	97bcd934:*4(*4(*4(arg0)+3456)+56) == 0x8804 ; 97bcd978:*4(*4(*4(arg0)+3456)+56) == 0x8b30	UNREACHED-NOT-RUN
+_InterpreterLoadSource	97bcd994	d	*2(sp+44) == 2	97bcd988:*2(sp+44) == 2	UNREACHED-NOT-RUN
+_InterpreterLoadSource	97bcda30	a	*4(arg1) != 0	97bcd994:*4(arg1) != 0	UNREACHED-NOT-RUN
+_InterpreterRasterOpMachine_LogicOp	97bd73fc	a	f(*4(*4(*4(arg0)+3456)+104)) != 0	97bd73f0:f(*4(*4(*4(arg0)+3456)+104)) != 0	UNREACHED-NOT-RUN
+_InterpreterRasterOpMachine_LogicOp	97bd7410	a	f(*4(*4(*4(arg0)+3456)+104)) != 4	97bd7408:f(*4(*4(*4(arg0)+3456)+104)) != 4	UNREACHED-NOT-RUN
+_InterpreterRasterOpMachine_LogicOp	97bd77d4	a	(f(*4(*4(*4(arg0)+3456)+104))-6) >u 9	97bd7518:(f(*4(*4(*4(arg0)+3456)+104))-6) >u 9	UNREACHED-NOT-RUN
+_InterpreterTestCR	97bcdcf4	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_InterpreterTestCR	97bcdd34	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_InterpreterTestCR	97bcdd40	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel1D	97bd5564	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd5550:*4(*4(arg0+4)+2788) >u 0x1406	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel1D	97bd5574	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5564:*4(*4(arg0+4)+2788) != 0x8033	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel1D	97bd5584	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5574:*4(*4(arg0+4)+2788) != 0x8363	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel2D	97bd5610	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd55fc:*4(*4(arg0+4)+2788) >u 0x1406	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel2D	97bd5620	a	*4(*4(arg0+4)+2788) != 0x8033	97bd5610:*4(*4(arg0+4)+2788) != 0x8033	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel2D	97bd5630	a	*4(*4(arg0+4)+2788) != 0x8363	97bd5620:*4(*4(arg0+4)+2788) != 0x8363	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel3D	97bd56cc	a	*4(*4(arg0+4)+2788) >u 0x1406	97bd56b8:*4(*4(arg0+4)+2788) >u 0x1406	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel3D	97bd56dc	a	*4(*4(arg0+4)+2788) != 0x8033	97bd56cc:*4(*4(arg0+4)+2788) != 0x8033	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerLoadTexel3D	97bd56ec	a	*4(*4(arg0+4)+2788) != 0x8363	97bd56dc:*4(*4(arg0+4)+2788) != 0x8363	UNREACHED-NOT-RUN
+_InterpreterTextureSamplerSampleTexel2D	97bd3900	d	cr7 bit2 == 1 (compare in a predecessor)	97bd38dc:cr7 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+_InterpreterWriteFinalFragmentToBuffer	97bd30a8	b	ret(sub_97c21e20) == 0	97bd30a0:ret(sub_97c21e20) == 0	UNREACHED-NOT-RUN
+_InterpreterWriteFinalFragmentToBuffer	97bd30c8	b	ret(sub_97c21e00) == 0	97bd30c0:ret(sub_97c21e00) == 0	UNREACHED-NOT-RUN
+_InterpreterWriteFinalFragmentToBuffer	97bd3110	d	f(*4(phi2+60)) != 0	97bd30ec:f(*4(phi2+60)) != 0	UNREACHED-NOT-RUN
+_IsParamSampler	97c06648	b	f(*4(ret(sub_97c20fa0)+12)) == 1	97c06638:f(*4(ret(sub_97c20fa0)+12)) == 1	UNREACHED-NOT-RUN
+_LookUpAddStringHash	97b85b58	b	ret(sub_97b8595c) < 0	97b85b48:ret(sub_97b8595c) < 0	UNREACHED-NOT-RUN
+_LookUpLocalSymbol	97b8a294	b	ret(sub_97c1e660) != phi2	97b8a288:ret(sub_97c1e660) != phi2	UNREACHED-NOT-RUN
+_LookUpLocalSymbol	97b8a298	b	ret(sub_97c1e660) > phi2	97b8a294:ret(sub_97c1e660) > phi2	UNREACHED-NOT-RUN
+_LookUpLocalSymbol	97b8a2a0	b	ret(sub_97c1e660) <= phi2	97b8a294:ret(sub_97c1e660) <= phi2	UNREACHED-NOT-RUN
+_LookUpLocalSymbol	97b8a2a4	b	ret(sub_97c1e660) > phi2	97b8a294:ret(sub_97c1e660) > phi2 ; 97b8a294:ret(sub_97c1e660) <= phi2	UNREACHED-NOT-RUN
+_NewScopeInPool	97b89fa8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+4328)) != 0	97b89f70:*4(((IMG+268369920)+4328)) != 0	UNREACHED-NOT-RUN
+_PPCRasterOpMachine_AlphaTestRTCAV	97be4aa8	d	cr7 bit2 == 1 (compare in a predecessor)	97be4a70:cr7 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerDirtyRegistersContainingAttributes	97bd9c64	d	*2(phi2) == 2	97bd9c58:*2(phi2) == 2	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerLoadSourceNO	97bdac14	d	phi2 == 1	97bdac0c:phi2 == 1	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerLoadSourceNO	97bdac2c	d	phi2 == 2	97bdac24:phi2 == 2	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWriteDestinationAV	97bdaf9c	d	*1(sp+124) == 0xf	97bdaf80:*1(sp+124) == 0xf	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWriteDestinationAV	97bdb150	d	*2(phi2+112) == 1	97bdb098:*2(phi2+112) == 1 ; 97bdb0a4:*2(phi2+112) == 9 ; 97bdb0ac:f(*4(phi2+3664)) == 0 ; 97bdb0b8:*1(phi2+115) != 0	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWriteDestinationAV	97bdb18c	d	*1(phi2+115) == 0	97bdb0b8:*1(phi2+115) == 0	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWriteDestinationAV	97bdb1d0	d	*1(phi2+115) == 0	97bdb0b8:*1(phi2+115) == 0 ; 97bdb098:*2(phi2+112) == 1 ; 97bdb0a4:*2(phi2+112) == 9 ; 97bdb0ac:f(*4(phi2+3664)) == 0	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWriteDestinationNO	97bdae90	d	f(*4(phi2+3664)) != 0	97bdae10:f(*4(phi2+3664)) != 0	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWritePrologNO	97bdb8c0	d	*4(*4(phi2+3620)+56) == 0x8804	97bdb89c:*4(*4(phi2+3620)+56) == 0x8804 ; 97bdb8b0:*4(phi2+56) == 0x8b30	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWritePrologNO	97bdb8cc	d	f(*4(*4(unk(depth)+3620)+52)) != 0	97bdb8c0:f(*4(*4(unk(depth)+3620)+52)) != 0	UNREACHED-NOT-RUN
+_PPCRuntimeCompilerWritePrologNO	97bdb98c	d	*4(*4(unk(depth)+3620)+56) == 0x8804	97bdb968:*4(*4(unk(depth)+3620)+56) == 0x8804 ; 97bdb97c:*4(*4(unk(depth)+3620)+56) == 0x8b30	UNREACHED-NOT-RUN
+_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c0	a	*2(*4(*4(arg0+4))+22) == 0x2600	97be2094:*2(*4(*4(arg0+4))+22) == 0x2600 ; 97be20b8:*2(*4(*4(arg0+4))+22) == 0x2700	UNREACHED-NOT-RUN
+_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c8	a	*2(*4(*4(arg0+4))+16) == 0x2900	97be20c0:*2(*4(*4(arg0+4))+16) == 0x2900	UNREACHED-NOT-RUN
+_PPCTextureSamplerWrapCoordinates1DRTCAV	97be20e4	d	phi3 == 0x2901	97be20d0:phi3 == 0x2901	UNREACHED-NOT-RUN
+_PPEmulatorProgramInitialiseHandleBanks	97b82e30	d	phi2 != 3	97b82e28:phi2 != 3	UNREACHED-NOT-RUN
+_PPEmulatorProgramInitialiseHandleBanks	97b82e6c	d	ctr-loop	97b82e68:ctr-loop	UNREACHED-NOT-RUN
+_PPEmulatorRun	97be5c2c	a	*4(*4(arg0+3456)+56) == 0x8804	97be5bf8:*4(*4(arg0+3456)+56) == 0x8804 ; 97be5c1c:*4(*4(arg0+3456)+56) == 0x8b30	UNREACHED-NOT-RUN
+_PPEmulatorRun	97be5c44	d	cr7 bit2 == 0 (compare in a predecessor)	97be5c2c:cr7 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+_PPParserAttachString	97b7cf40	d	f((phi2 op phi2)) == 0xa	97b7cf30:f((phi2 op phi2)) == 0xa	UNREACHED-NOT-RUN
+_PPParserGetCharacter	97b7d454	d	(*4(phi2+12)+1) == *4(phi2+4)	97b7d43c:(*4(phi2+12)+1) == *4(phi2+4)	UNREACHED-NOT-RUN
+_PPParserGetInteger	97b80424	b	*4(sp+320) == ((sp+64) op ret(sub_97b7d288))	97b80408:*4(sp+320) == ((sp+64) op ret(sub_97b7d288))	UNREACHED-NOT-RUN
+_PPParserMacroGetReplaceString	97b84fb0	b	phi2 == ret(sub_97c1e080)	97b84fa8:phi2 == ret(sub_97c1e080)	UNREACHED-NOT-RUN
+_PPParserMacroGetReplaceString	97b84fc4	b	phi2 == ret(sub_97c1e080)	97b84fa8:phi2 == ret(sub_97c1e080)	UNREACHED-NOT-RUN
+_PPParserMacroGetReplaceString	97b85000	b	ret(sub_97c204c0) == 0	97b84fc4:ret(sub_97c204c0) == 0	UNREACHED-NOT-RUN
+_PPParserMacroGetReplaceString	97b8500c	b	ret(sub_97c204c0) == 0	97b84fc4:ret(sub_97c204c0) == 0	UNREACHED-NOT-RUN
+_PPParserMacroGetReplaceString	97b85014	d	cr4 bit2 == 1 (compare in a predecessor)	97b84fdc:cr4 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+_PPParserMacroSetSearchString	97b7bf7c	a	arg2 != 0	97b7bf5c:arg2 != 0	UNREACHED-NOT-RUN
+_PPParserParseAddressSourceVar	97c11a40	b	*4(ret(sub_97b7eb48)+12) == 0xffffffff	97c11a30:*4(ret(sub_97b7eb48)+12) == 0xffffffff	UNREACHED-NOT-RUN
+_PPParserParseArray	97b80374	b	ret(sub_97b803cc) == 0	97b8036c:ret(sub_97b803cc) == 0	UNREACHED-NOT-RUN
+_PPParserParseArray	97b80384	a	*4(arg1) >= 0	97b80374:*4(arg1) >= 0	UNREACHED-NOT-RUN
+_PPParserParseArray	97b80394	a	*4(arg1) >= 0	97b80374:*4(arg1) >= 0	UNREACHED-NOT-RUN
+_PPParserParseArray	97b803a0	b	ret(sub_97b7d288) != 0	97b80394:ret(sub_97b7d288) != 0	UNREACHED-NOT-RUN
+_PPParserParseArray	97b803b4	d	f(*1(sp+64)) == 0x5d	97b803a0:f(*1(sp+64)) == 0x5d	UNREACHED-NOT-RUN
+_PPParserParseEnd	97b821a4	b	ret(sub_97c1e7e0) == 0	97b82198:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPParserParseEnd	97b821b4	b	ret(sub_97c1e7e0) == 0	97b82198:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPParserParseEnd	97b821c0	b	ret(sub_97b7d288) == 0	97b821b4:ret(sub_97b7d288) == 0	UNREACHED-NOT-RUN
+_PPParserParseVersion	97b7d21c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPParserParseVersion	97b7d258	b	ret(sub_97c1e7e0) == 0	97b7d24c:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPParserParseVersion	97b7d26c	b	ret(sub_97c1e7e0) == 0	97b7d210:ret(sub_97c1e7e0) == 0 ; 97b7d24c:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPParserReturnCharacter	97b7daa4	d	(*4(phi2+12)-1) == 0	97b7da90:(*4(phi2+12)-1) == 0	UNREACHED-NOT-RUN
+_PPStreamAddLabel	97bf168c	a2	HAND-VERIFIED (near_ctx 1000/1000 trials st=10 both sides): arg2 (r5, length) small so the allocation of arg2+0x15 succeeds (else stb to NULL faults), valid object at *(arg0+0x20) (to _PPStreamChunkListGetMaxIndex), valid object at *(arg0+0x24) (read after the memmove) | tool: needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+32), *(ret(97c21ce0)+0), *(ret(97c21ce0)+16); straight-line continuation after call to _PPStreamChunkListGetMaxIndex: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_PPStreamAddLabel	97bf16a4	a2	HAND-VERIFIED (near_ctx 1000/1000 trials st=10 both sides): arg2 (r5, length) small so the allocation of arg2+0x15 succeeds (else stb to NULL faults), valid object at *(arg0+0x20) (to _PPStreamChunkListGetMaxIndex), valid object at *(arg0+0x24) (read after the memmove) | tool: needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+32), *(ret(97c21ce0)+0), *(ret(97c21ce0)+16), *(ret(97c21ce0)+12); straight-line continuation after call to import:_memmove: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_PPStreamChunkCompare	97bf0e90	a	*1(arg1) <=u 0xb	97bf0e3c:*1(arg1) <=u 0xb	UNREACHED-NOT-RUN
+_PPStreamChunkCompare	97bf0ec0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_PPStreamChunkCompare	97bf0ed0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_PPStreamChunkCompare	97bf0eec	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPStreamChunkCompare	97bf0ef8	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
+_PPStreamChunkGetStream	97b82488	a	arg4 == 1	97b8247c:arg4 == 1	UNREACHED-NOT-RUN
+_PPStreamChunkListChunkAtIndex	97b83e54	d	*1(phi2) <=u 0xb	97b83dfc:*1(phi2) <=u 0xb	UNREACHED-NOT-RUN
+_PPStreamChunkListChunkAtIndex	97b83e70	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
+_PPStreamChunkListCompare	97bf1088	b	ret(sub_97bf0e10) == 0	97bf107c:ret(sub_97bf0e10) == 0	UNREACHED-NOT-RUN
+_PPStreamChunkListCompare	97bf1098	d	*4(phi2+8) != 0	97bf1088:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+_PPStreamChunkListGetMaxIndex	97b82cb8	d	*1(phi2) <=u 0xb	97b82c60:*1(phi2) <=u 0xb	UNREACHED-NOT-RUN
+_PPStreamChunkListGetStream	97b82388	d	*4(phi2+80) >u 1	97b82378:*4(phi2+80) >u 1	UNREACHED-NOT-RUN
+_PPStreamChunkListGetStream	97b8239c	d	0 <u (*4(phi2+80)-1)	97b82388:0 <u (*4(phi2+80)-1)	UNREACHED-NOT-RUN
+_PPStreamChunkListGetStream	97b823a4	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1) <u *4(phi2+80) ; 97b82388:0 <u (*4(phi2+80)-1)	UNREACHED-NOT-RUN
+_PPStreamChunkListGetStream	97b823c0	d	(phi2+1) <u *4(phi2+80)	97b823c0:(phi2+1) <u *4(phi2+80) ; 97b82388:0 <u (*4(phi2+80)-1)	UNREACHED-NOT-RUN
+_PPStreamSortParamConstants	97bf23bc	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11	UNREACHED-NOT-RUN
+_PPStreamSortParamConstants	97bf23d0	d	f(*4(phi2+12)) == 0x11	97bf239c:f(*4(phi2+12)) == 0x11	UNREACHED-NOT-RUN
+_PopScope	97b8a09c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268369920)+4032)) != 0	97b8a080:*4(((IMG+268369920)+4032)) != 0	UNREACHED-NOT-RUN
+_ReadFromTokenStream	97b8ac90	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(ret(97c1e0c0)+28), *(ret(97c1e0c0)+0), *(ret(97c1e0c0)+4), *(ret(97c1e0c0)+20), *(ret(97c1e0c0)+24), *(ret(97c1e0c0)+8); straight-line continuation after call to _RewindTokenStream: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_RegisterVectorIsFixed	97c09f80	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0	UNREACHED-NOT-RUN
+_RegisterVectorIsFixed	97c09f88	b	ret(sub_97c09e88) == 0	97c09f78:ret(sub_97c09e88) == 0	UNREACHED-NOT-RUN
+_RepifyConstantLoopSimple	97c105c8	d	f(*4(phi2+12)) == 0x57	97c105b0:f(*4(phi2+12)) == 0x57 ; 97c105c0:f(*4(phi2+12)) == 0x48	UNREACHED-NOT-RUN
+_RepifyConstantLoopSimple	97c105e8	d	f(*4(phi2+12)) == 0x57	97c105b0:f(*4(phi2+12)) == 0x57 ; 97c105c0:f(*4(phi2+12)) == 0x48	UNREACHED-NOT-RUN
+_RepifyConstantLoopSimple	97c105f0	b	ret(sub_97c23020) != 0	97c105e8:ret(sub_97c23020) != 0	UNREACHED-NOT-RUN
+_RepifyConstantLoopSimple	97c105fc	b	ret(sub_97c23020) == 0	97c105e8:ret(sub_97c23020) == 0 ; 97c105f0:*4(ret(sub_97c23020)+20) == 0	UNREACHED-NOT-RUN
+_ResetPreprocessor	97b88534	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(((IMG+268369920)+11064))+312) <= 0x3f	97b884dc:*4(*4(((IMG+268369920)+11064))+312) <= 0x3f	UNREACHED-NOT-RUN
+_ResetPreprocessor	97b8853c	d	*4(*4(phi2)+312) <= 0x3f	97b8853c:*4(*4(phi2)+312) <= 0x3f ; 97b884dc:*4(*4(((IMG+268369920)+11064))+312) <= 0x3f	UNREACHED-NOT-RUN
+_ResetPreprocessor	97b88570	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(((IMG+268369920)+11064))+312) > 0x3f	97b884dc:*4(*4(((IMG+268369920)+11064))+312) > 0x3f ; 97b8853c:*4(*4(phi2)+312) > 0x3f	UNREACHED-NOT-RUN
+_ShAttributeBindingRequest	97ba1ea8	a	arg0 != 0	97ba1e78:arg0 != 0	UNREACHED-NOT-RUN
+_ShAttributeBindingRequest	97ba1eb0	a	arg0 != 0	97ba1ea8:arg0 != 0	UNREACHED-NOT-RUN
+_ShAttributeBindingRequest	97ba1ecc	a	arg0 == 0	97ba1e78:arg0 == 0 ; 97ba1ea8:arg0 == 0	UNREACHED-NOT-RUN
+_ShFinalize	97ba0a98	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a74:*4(((IMG+268304384)-20488)) != 0	UNREACHED-NOT-RUN
+_ShFinalize	97ba0a9c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a74:*4(((IMG+268304384)-20488)) != 0	UNREACHED-NOT-RUN
+_ShFinalize	97ba0aa8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a9c:*4(((IMG+268304384)-20488)) != 0	UNREACHED-NOT-RUN
+_ShFinalize	97ba0ab0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) != 0	97ba0a9c:*4(((IMG+268304384)-20488)) != 0	UNREACHED-NOT-RUN
+_ShFinalize	97ba0ab8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268304384)-20488)) == 0	97ba0a9c:*4(((IMG+268304384)-20488)) == 0 ; 97ba0a9c:*4(((IMG+268304384)-20488)) != 0	UNREACHED-NOT-RUN
+_ShGetActiveAttrib	97ba2224	a	arg0 != 0	97ba21e0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveAttrib	97ba222c	a	arg0 != 0	97ba2224:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveAttrib	97ba2248	a	arg0 != 0	97ba2224:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveAttrib	97ba224c	a	arg0 == 0	97ba21e0:arg0 == 0 ; 97ba2224:arg0 == 0 ; 97ba2224:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveUniform	97ba212c	a	arg0 != 0	97ba20e8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveUniform	97ba2134	a	arg0 != 0	97ba212c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveUniform	97ba2150	a	arg0 != 0	97ba212c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetActiveUniform	97ba2154	a	arg0 == 0	97ba20e8:arg0 == 0 ; 97ba212c:arg0 == 0 ; 97ba212c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerPPStream	97ba24d4	a	arg0 != 0	97ba24a8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerPPStream	97ba24dc	a	arg0 != 0	97ba24d4:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerPPStream	97ba24ec	a	arg0 != 0	97ba24d4:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerPPStream	97ba24f0	a	arg0 == 0	97ba24a8:arg0 == 0 ; 97ba24d4:arg0 == 0 ; 97ba24d4:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerShaderToProgramString	97ba2588	a	arg0 != 0	97ba255c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerShaderToProgramString	97ba2590	a	arg0 != 0	97ba2588:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerShaderToProgramString	97ba25a0	a	arg0 != 0	97ba2588:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerShaderToProgramString	97ba25a4	a	arg0 == 0	97ba255c:arg0 == 0 ; 97ba2588:arg0 == 0 ; 97ba2588:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerStats	97ba2420	a	arg0 != 0	97ba23f4:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerStats	97ba2428	a	arg0 != 0	97ba2420:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerStats	97ba2438	a	arg0 != 0	97ba2420:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerStats	97ba243c	a	arg0 == 0	97ba23f4:arg0 == 0 ; 97ba2420:arg0 == 0 ; 97ba2420:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerSymbolTable	97ba263c	a	arg0 != 0	97ba2610:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerSymbolTable	97ba2644	a	arg0 != 0	97ba263c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerSymbolTable	97ba2654	a	arg0 != 0	97ba263c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetCompilerSymbolTable	97ba2658	a	arg0 == 0	97ba2610:arg0 == 0 ; 97ba263c:arg0 == 0 ; 97ba263c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerBindingTable	97ba25e8	a	arg0 != 0	97ba25bc:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerBindingTable	97ba25f0	a	arg0 != 0	97ba25e8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerBindingTable	97ba25f4	a	arg0 != 0	97ba25e8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerBindingTable	97ba25f8	a	arg0 == 0	97ba25bc:arg0 == 0 ; 97ba25e8:arg0 == 0 ; 97ba25e8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerPPStream	97ba2480	a	arg0 != 0	97ba2454:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerPPStream	97ba2488	a	arg0 != 0	97ba2480:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerPPStream	97ba248c	a	arg0 != 0	97ba2480:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerPPStream	97ba2490	a	arg0 == 0	97ba2454:arg0 == 0 ; 97ba2480:arg0 == 0 ; 97ba2480:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerShaderToProgramString	97ba2534	a	arg0 != 0	97ba2508:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerShaderToProgramString	97ba253c	a	arg0 != 0	97ba2534:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerShaderToProgramString	97ba2540	a	arg0 != 0	97ba2534:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerShaderToProgramString	97ba2544	a	arg0 == 0	97ba2508:arg0 == 0 ; 97ba2534:arg0 == 0 ; 97ba2534:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerStats	97ba23cc	a	arg0 != 0	97ba23a0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerStats	97ba23d4	a	arg0 != 0	97ba23cc:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerStats	97ba23d8	a	arg0 != 0	97ba23cc:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetLinkerStats	97ba23dc	a	arg0 == 0	97ba23a0:arg0 == 0 ; 97ba23cc:arg0 == 0 ; 97ba23cc:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetNumShaderLocalParams	97ba1e4c	a	arg0 != 0	97ba1e1c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetNumShaderLocalParams	97ba1e54	a	arg0 != 0	97ba1e4c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetNumShaderLocalParams	97ba1e5c	a	arg0 != 0	97ba1e4c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetNumShaderLocalParams	97ba1e60	a	arg0 == 0	97ba1e1c:arg0 == 0 ; 97ba1e4c:arg0 == 0 ; 97ba1e4c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStream	97ba1d8c	a	arg0 != 0	97ba1d60:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStream	97ba1d94	a	arg0 != 0	97ba1d8c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStream	97ba1da4	a	arg0 != 0	97ba1d8c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStream	97ba1da8	a	arg0 == 0	97ba1d60:arg0 == 0 ; 97ba1d8c:arg0 == 0 ; 97ba1d8c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStreamManager	97ba2374	a	arg0 != 0	97ba2344:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStreamManager	97ba237c	a	arg0 != 0	97ba2374:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStreamManager	97ba2384	a	arg0 != 0	97ba2374:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetPPStreamManager	97ba2388	a	arg0 == 0	97ba2344:arg0 == 0 ; 97ba2374:arg0 == 0 ; 97ba2374:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetShaderLocalParamRemapTable	97ba1df0	a	arg0 != 0	97ba1dc0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetShaderLocalParamRemapTable	97ba1df8	a	arg0 != 0	97ba1df0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetShaderLocalParamRemapTable	97ba1e00	a	arg0 != 0	97ba1df0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetShaderLocalParamRemapTable	97ba1e04	a	arg0 == 0	97ba1dc0:arg0 == 0 ; 97ba1df0:arg0 == 0 ; 97ba1df0:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetUniformTypeInfo	97ba21a8	a	arg0 != 0	97ba216c:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetUniformTypeInfo	97ba21b0	a	arg0 != 0	97ba21a8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetUniformTypeInfo	97ba21c4	a	arg0 != 0	97ba21a8:arg0 != 0	UNREACHED-NOT-RUN
+_ShGetUniformTypeInfo	97ba21c8	a	arg0 == 0	97ba216c:arg0 == 0 ; 97ba21a8:arg0 == 0 ; 97ba21a8:arg0 != 0	UNREACHED-NOT-RUN
+__Z21base_of_encoded_valuehP15_Unwind_Context	97c194a0	a	f(arg0) != 0x30	97c19498:f(arg0) != 0x30	UNREACHED-NOT-RUN
+__Z28read_encoded_value_with_basehjPKhPj	97c195b4	a	arg0 == 0x50	97c1958c:arg0 == 0x50	UNREACHED-NOT-RUN
+__ZN12ParseOperandD4Ev	97bbb370	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2492) != 0	97bbb360:*4((IMG+268173312)+2492) != 0	UNREACHED-NOT-RUN
+__ZN12ParseOperandD4Ev	97bbb37c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2492) != 0	97bbb360:*4((IMG+268173312)+2492) != 0	UNREACHED-NOT-RUN
+__ZN12ParseOperandD4Ev	97bbb39c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0	UNREACHED-NOT-RUN
+__ZN12ParseOperandD4Ev	97bbb3a4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+268173312)+2496) != 0	97bbb38c:*4((IMG+268173312)+2496) != 0 ; 97bbb360:*4((IMG+268173312)+2492) != 0	UNREACHED-NOT-RUN
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b90384	b	straight-line continuation after call to import:__Z22GetGlobalPoolAllocatorv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b9038c	b	straight-line continuation after call to import:__ZN14TPoolAllocator8allocateEm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZN13TIntermediate9addBranchE9TOperatorP12TIntermTypedi	97b903c0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(ret(97c1e920)+4), *(ret(97c1e920)+8), *(ret(97c1e920)+12), *(ret(97c1e920)+0); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZN17TSymbolTableLevelD4Ev	97ba2e0c	a	*4(*4(arg0+4)+8) == *4(arg0+4)	97ba2da0:*4(*4(arg0+4)+8) == *4(arg0+4) ; 97ba2df8:*4(phi2+64) == *4(phi2+4)	UNREACHED-NOT-RUN
+__ZN17TSymbolTableLevelD4Ev	97ba2e18	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+__ZN17TSymbolTableLevelD4Ev	97ba2e24	d	*4(phi2+8) != 0	97ba2e0c:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+__ZN17TSymbolTableLevelD4Ev	97ba2e44	d	*4(phi2+8) == 0	97ba2e0c:*4(phi2+8) == 0 ; 97ba2e0c:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183b4	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0), *(arg2); straight-line continuation after call to indirect-call: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183c8	d	f(*4(sp+68)) == 6	97c183b4:f(*4(sp+68)) == 6	UNREACHED-NOT-RUN
+__ZNK10__cxxabiv117__class_type_info11__do_upcastEPKS0_PPv	97c183d4	d	f(*4(sp+68)) != 6	97c183b4:f(*4(sp+68)) != 6 ; 97c183b4:f(*4(sp+68)) == 6	UNREACHED-NOT-RUN
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c18428	a	arg4 == arg2	97c183fc:arg4 == arg2	UNREACHED-NOT-RUN
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c18430	a	arg4 == arg2	97c183fc:arg4 == arg2	UNREACHED-NOT-RUN
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	97c1846c	b	ret(sub_97c1810c) != 0	97c18430:ret(sub_97c1810c) != 0	UNREACHED-NOT-RUN
+__ZNKSs2atEm	97c14774	a	arg1 >=u *4(*4(arg0)-12)	97c14750:arg1 >=u *4(*4(arg0)-12)	UNREACHED-NOT-RUN
+__ZNKSs7compareEmmPKc	97c162d0	a	arg1 >u *4(*4(arg0)-12)	97c1629c:arg1 >u *4(*4(arg0)-12)	UNREACHED-NOT-RUN
+__ZNKSs7compareEmmPKcm	97c16390	a	arg1 >u *4(*4(arg0)-12)	97c16358:arg1 >u *4(*4(arg0)-12)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330d8	a	arg0 == arg1	97c330b4:arg0 == arg1	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330e8	b	*4(arg2) == ret(sub_97c1e940)	97c330d8:*4(arg2) == ret(sub_97c1e940)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330f4	d	cr0 bit2 == 0 (compare in a predecessor)	97c330f4:cr0 bit2 == 0 (compare in a predecessor) ; 97c330d8:*4(arg2) == ret(sub_97c1e940)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c33104	d	cr0 bit2 == 1 (compare in a predecessor)	97c330f4:cr0 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c0	a	0x3ffffffc >u (arg3 op arg4)	97c3367c:0x3ffffffc >u (arg3 op arg4) ; 97c3367c:0x3ffffffc <=u (arg3 op arg4)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c8	a	(arg3 op arg4) != 0	97c336c0:(arg3 op arg4) != 0	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336dc	a	(arg3 op arg4) == 0	97c336c0:(arg3 op arg4) == 0 ; 97c336c0:(arg3 op arg4) != 0	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__normal_iteratorIPcS3_EES7_mc	97c34134	a	arg3 != 0	97c3412c:arg3 != 0	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7reserveEm	97c331b4	a	arg1 >u 0x3ffffffc	97c33198:arg1 >u 0x3ffffffc	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	97c30b14	a	arg1 == 0	97c30ae4:arg1 == 0	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32aa8	a	arg2 >u *4(*4(arg1+4)-12)	97c32a74:arg2 >u *4(*4(arg1+4)-12)	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32ad8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af0	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))	UNREACHED-NOT-RUN
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	97c32af8	a	arg3 <u (arg2 op *4(*4(arg1+4)-12))	97c32aac:arg3 <u (arg2 op *4(*4(arg1+4)-12)) ; 97c32aac:arg3 >=u (arg2 op *4(*4(arg1+4)-12))	UNREACHED-NOT-RUN
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cb0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcSsEEEERSsS3_S3_T_S5_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16ccc	c	continuation after call to import:__Unwind_Resume, which does not return		UNREACHED-NOT-RUN
+__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	97c16cdc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSsD4Ev: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f58	a	0x3ffffffc >u (arg3 op arg4)	97c16f08:0x3ffffffc >u (arg3 op arg4) ; 97c16f08:0x3ffffffc <=u (arg3 op arg4)	UNREACHED-NOT-RUN
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f60	a	(arg3 op arg4) != 0	97c16f58:(arg3 op arg4) != 0	UNREACHED-NOT-RUN
+__ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f74	a	(arg3 op arg4) == 0	97c16f58:(arg3 op arg4) == 0 ; 97c16f58:(arg3 op arg4) != 0	UNREACHED-NOT-RUN
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c164d8	b	ret(sub_97c1f280) != 0	97c164d0:ret(sub_97c1f280) != 0 ; 97c164d8:cr0 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c164e8	d	cr0 bit2 == 1 (compare in a predecessor)	97c164d8:cr0 bit2 == 1 (compare in a predecessor)	UNREACHED-NOT-RUN
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c16560	d	((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0	97c16544:((f((phi2+7))-4) op *4((phi3+267780096)+23724)) != 0	UNREACHED-NOT-RUN
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c16574	d	phi2 == 0	97c1656c:phi2 == 0	UNREACHED-NOT-RUN
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c16578	d	phi2 == 0	97c1656c:phi2 == 0	UNREACHED-NOT-RUN
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15238	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	97c15250	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152bc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	97c152d4	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs6assignEPKc	97c13be0	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13bcc:ret(sub_97c1e080) >u 0x3ffffffc	UNREACHED-NOT-RUN
+__ZNSs6assignEPKc	97c13c68	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13c4c:(*4(arg0) op arg1) <u ret(sub_97c1e080)	UNREACHED-NOT-RUN
+__ZNSs6assignEPKc	97c13c70	a	(*4(arg0) op arg1) != 0	97c13c68:(*4(arg0) op arg1) != 0	UNREACHED-NOT-RUN
+__ZNSs6assignERKSsmm	97c14c5c	a	arg2 >u *4(*4(arg1)-12)	97c14c30:arg2 >u *4(*4(arg1)-12)	UNREACHED-NOT-RUN
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_mc: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg1); straight-line continuation after call to __ZNKSs9_M_ibeginEv: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs6resizeEmc	97c144e4	a	(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)	97c144c8:(*4(sp+72) op *4(sp+64)) >u *4(*4(arg0)-12)	UNREACHED-NOT-RUN
+__ZNSs6resizeEmc	97c14514	d	(phi2 op phi2) >u 0x3ffffffc	97c14500:(phi2 op phi2) >u 0x3ffffffc	UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg3); straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	a	*4(*4(arg0)-4) > 0	97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3	UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	a	(*4(arg0) op *4(*4(arg0)-12)) >=u arg3	97c14200:(*4(arg0) op *4(*4(arg0)-12)) >=u arg3 ; 97c141e8:*4(*4(arg0)-4) > 0 ; 97c141f8:arg3 <u *4(arg0) ; 97c14200:(*4(arg0) op *4(*4(arg0)-12)) <u arg3	UNREACHED-NOT-RUN
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to __ZNSs7replaceEmmPKcm: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZNSs7replaceEmmRKSsmm	97c15350	a	arg4 >u *4(*4(arg3)-12)	97c1531c:arg4 >u *4(*4(arg3)-12)	UNREACHED-NOT-RUN
+__ZNSs7reserveEm	97c14644	a	arg1 >u 0x3ffffffc	97c14628:arg1 >u 0x3ffffffc	UNREACHED-NOT-RUN
+__ZNSsC4EPKcRKSaIcE	97c139a0	a	arg1 == 0	97c13970:arg1 == 0	UNREACHED-NOT-RUN
+__ZNSsaSEPKc	97c13ce4	b	ret(sub_97c1e080) >u 0x3ffffffc	97c13cd0:ret(sub_97c1e080) >u 0x3ffffffc	UNREACHED-NOT-RUN
+__ZNSsaSEPKc	97c13d6c	b	(*4(arg0) op arg1) <u ret(sub_97c1e080)	97c13d50:(*4(arg0) op arg1) <u ret(sub_97c1e080)	UNREACHED-NOT-RUN
+__ZNSsaSEPKc	97c13d74	a	(*4(arg0) op arg1) != 0	97c13d6c:(*4(arg0) op arg1) != 0	UNREACHED-NOT-RUN
+__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	97c17254	a	arg0 == arg1	97c1721c:arg0 == arg1 ; 97c1724c:(phi2+4) == phi2	UNREACHED-NOT-RUN
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c34898	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	97c348a4	b	straight-line continuation after call to import:__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+___cxa_free_exception	97c19240	a	arg0 >=u ((IMG+267780096)+22096)	97c19220:arg0 >=u ((IMG+267780096)+22096)	UNREACHED-NOT-RUN
+___cxa_free_exception	97c1924c	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)	UNREACHED-NOT-RUN
+___cxa_free_exception	97c19260	a	arg0 <u (((IMG+267780096)+22096)+512)	97c19240:arg0 <u (((IMG+267780096)+22096)+512)	UNREACHED-NOT-RUN
+___cxa_get_globals	97c1a13c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+267780096)+8052)) == 0	97c1a104:*4(((IMG+267780096)+8052)) == 0 ; 97c1a130:*4(((IMG+267780096)+8052)) == 0	UNREACHED-NOT-RUN
+___cxa_get_globals	97c1a1a0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4((IMG+267780096)+8332)+8) == 0	97c1a168:*4(*4((IMG+267780096)+8332)+8) == 0 ; 97c1a17c:*2(*4(*4((IMG+267780096)+8332)+8)+4) <=u 3	UNREACHED-NOT-RUN
+___cxa_get_globals	97c1a1ac	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4((IMG+267780096)+8332)+8) == 0	97c1a168:*4(*4((IMG+267780096)+8332)+8) == 0 ; 97c1a17c:*2(*4(*4((IMG+267780096)+8332)+8)+4) <=u 3	UNREACHED-NOT-RUN
+___cxa_get_globals	97c1a1b0	b	ret(sub_97c1e0c0) == 0	97c1a160:ret(sub_97c1e0c0) == 0 ; 97c1a194:ret(sub_97c23a20) != 0	UNREACHED-NOT-RUN
+___cxa_get_globals_fast	97c1a0f0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4((IMG+267780096)+8104) == 0	97c1a0d0:*4((IMG+267780096)+8104) == 0	UNREACHED-NOT-RUN
+___deregister_frame	97c1c85c	a	*4(arg0) != 0	97c1c83c:*4(arg0) != 0	UNREACHED-NOT-RUN
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184b8	a	arg2 == arg4	97c18484:arg2 == arg4	UNREACHED-NOT-RUN
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184c0	a	arg2 == arg4	97c18484:arg2 == arg4	UNREACHED-NOT-RUN
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c1853c	d	cr4 bit2 == 1 (compare in a predecessor)	97c1850c:cr4 bit2 == 1 (compare in a predecessor) ; 97c1850c:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18544	d	*4(phi2+16) > 3	97c1853c:*4(phi2+16) > 3	UNREACHED-NOT-RUN
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18548	d	cr4 bit2 == 0 (compare in a predecessor)	97c18544:cr4 bit2 == 0 (compare in a predecessor)	UNREACHED-NOT-RUN
+_base_of_encoded_value	97c1a388	a	f(arg0) != 0x30	97c1a380:f(arg0) != 0x30	UNREACHED-NOT-RUN
+_check_EOF	97b89ed0	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) > 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0	UNREACHED-NOT-RUN
+_check_EOF	97b89edc	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) > 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0	UNREACHED-NOT-RUN
+_check_EOF	97b89ee8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268369920)+8708))+52) <= 0	97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) <= 0 ; 97b89eb8:*4(*4(*4((IMG+268369920)+8708))+52) > 0	UNREACHED-NOT-RUN
+_classify_object_over_fdes	97c1ce00	d	f(*4(phi2+16)) == 0xff	97c1cdec:f(*4(phi2+16)) == 0xff	UNREACHED-NOT-RUN
+_classify_object_over_fdes	97c1ce3c	b	ret(sub_97c1c3a4) <=u 3	97c1ce34:ret(sub_97c1c3a4) <=u 3	UNREACHED-NOT-RUN
+_examine_objects	97c1db40	d	phi2 != 0	97c1db38:phi2 != 0	UNREACHED-NOT-RUN
+_examine_objects	97c1db60	d	f(*4(phi2+16)) != 0	97c1db40:f(*4(phi2+16)) != 0	UNREACHED-NOT-RUN
+_examine_objects	97c1db70	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0	UNREACHED-NOT-RUN
+_examine_objects	97c1db80	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0	UNREACHED-NOT-RUN
+_examine_objects	97c1db94	d	f(*4(phi2+16)) == 0	97c1db40:f(*4(phi2+16)) == 0 ; 97c1db40:f(*4(phi2+16)) != 0	UNREACHED-NOT-RUN
+_execute_cfa_program	97c1b19c	d	unk(no pred) != 0	97c1b194:unk(no pred) != 0	UNREACHED-NOT-RUN
+_execute_cfa_program	97c1b1e0	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to import:_memcpy: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_fde_split	97c1dc30	d	phi3 < 0	97c1dc5c:phi3 < 0	UNREACHED-NOT-RUN
+_fde_split	97c1dc5c	d	phi3 != phi3	97c1dc3c:phi3 != phi3	UNREACHED-NOT-RUN
+_fde_split	97c1dccc	d	*4(phi2) == 0	97c1dca8:*4(phi2) == 0	UNREACHED-NOT-RUN
+_glpUniformsToFloats	97c05b38	d	f((phi2 op f(phi2))) == 1	97c05b24:f((phi2 op f(phi2))) == 1	UNREACHED-NOT-RUN
+_glpWriteBranchOperand	97be81a4	a	arg2 == 0	97be8148:arg2 == 0	UNREACHED-NOT-RUN
+_glpWriteSourceOperandExtendedSwizzle	97be7bcc	d	phi2 != 0	97be7bc4:phi2 != 0	UNREACHED-NOT-RUN
+_glpWriteSourceOperandExtendedSwizzle	97be7be0	d	phi2 != 3	97be7bd8:phi2 != 3	UNREACHED-NOT-RUN
+_glpWriteSourceOperandType	97be7498	d	phi2 == 0	97be7474:phi2 == 0	UNREACHED-NOT-RUN
+_glpWriteSourceOperandType	97be779c	d	f((phi2 op phi2)) != 0	97be7794:f((phi2 op phi2)) != 0	UNREACHED-NOT-RUN
+_glpWriteSourceOperandType	97be77b0	d	f((phi2 op phi2)) != 3	97be77a8:f((phi2 op phi2)) != 3	UNREACHED-NOT-RUN
+_glpWriteTextureOperand_97bf37b4	97bf3834	d	phi2 == 0	97bf3804:phi2 == 0	UNREACHED-NOT-RUN
+_glpWriteTextureOperand_97bf37b4	97bf3850	d	f(*1(((phi2+262144)-24508))) != 0	97bf3834:f(*1(((phi2+262144)-24508))) != 0 ; 97bf3850:f((phi2 op (phi2+1))) != 0	UNREACHED-NOT-RUN
+_glpWriteTextureOperand_97bf37b4	97bf3868	d	f(*1(((phi2+262144)-24508))) == 0	97bf3834:f(*1(((phi2+262144)-24508))) == 0 ; 97bf3850:f((phi2 op (phi2+1))) == 0	UNREACHED-NOT-RUN
+_lAddToTree	97b8a1ac	d	phi2 == 0	97b8a1a0:phi2 == 0	UNREACHED-NOT-RUN
+_live_image_destructor	97c1d564	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d20) != 0	UNREACHED-NOT-RUN
+_live_image_destructor	97c1d58c	b	ret(sub_97c23d20) != 0	97c1d55c:ret(sub_97c23d20) != 0	UNREACHED-NOT-RUN
+_mem_FreePool	97b88798	a	*4(arg0+20) != 0	97b88768:*4(arg0+20) != 0 ; 97b88798:*4(phi2) != 0	UNREACHED-NOT-RUN
+_read_encoded_value_with_base_97c1a468	97c1a49c	a	arg0 == 0x50	97c1a474:arg0 == 0x50	UNREACHED-NOT-RUN
+_reget_token__body	97b8acfc	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at *(arg0+24), *(arg0); straight-line continuation after call to import:_free: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+_uw_init_context_1	97c1b7e8	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0	UNREACHED-NOT-RUN
+_uw_init_context_1	97c1b808	b	ret(sub_97c1b3e4) == 0	97c1b7dc:ret(sub_97c1b3e4) == 0 ; 97c1b7dc:ret(sub_97c1b3e4) != 0	UNREACHED-NOT-RUN
+_uw_install_context_1	97c1b870	b	ret(sub_97c23c80) != 0	97c1b854:ret(sub_97c23c80) != 0 ; 97c1b860:*1(((IMG+267780096)+12884)) == 0	UNREACHED-NOT-RUN
+check_exception_spec	97c1990c	d	*4(phi2+64) != 0	97c198e4:*4(phi2+64) != 0	UNREACHED-NOT-RUN
+check_exception_spec	97c19914	b	ret(sub_97c19818) != 0	97c1990c:ret(sub_97c19818) != 0	UNREACHED-NOT-RUN
+generateBuiltInSymbolTable	97ba0b1c	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+generateBuiltInSymbolTable	97ba0b34	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); straight-line continuation after call to initializeSymbolTable: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)		UNREACHED-NOT-RUN
+parse_lsda_header	97c19714	a	arg0 == 0	97c196ec:arg0 == 0	UNREACHED-NOT-RUN
+std___Rb_tree_base_iterator___M_decrement	97c310f8	a	*4(*4(*4(arg0)+4)+4) == *4(arg0)	97c310e8:*4(*4(*4(arg0)+4)+4) == *4(arg0)	UNREACHED-NOT-RUN
+std___Rb_tree_base_iterator___M_decrement	97c31148	a	*4(arg0) == *4(*4(*4(arg0)+4)+8)	97c31138:*4(arg0) == *4(*4(*4(arg0)+4)+8) ; 97c31148:*4(phi2) == *4(*4(phi2+4)+8)	UNREACHED-NOT-RUN
+std___Rb_tree_base_iterator___M_increment	97c34208	a	*4(arg0) == *4(*4(*4(arg0)+4)+12)	97c341f8:*4(arg0) == *4(*4(*4(arg0)+4)+12) ; 97c34208:*4(phi2) == *4(*4(phi2+4)+12)	UNREACHED-NOT-RUN
+std___Rb_tree_rotate_left	97c31524	a	arg0 == *4(arg1)	97c31510:arg0 == *4(arg1)	UNREACHED-NOT-RUN
+std___Rb_tree_rotate_left	97c3153c	a	arg0 == *4(*4(arg0+4)+8)	97c3152c:arg0 == *4(*4(arg0+4)+8)	UNREACHED-NOT-RUN
+std___Rb_tree_rotate_right	97c31580	a	arg0 == *4(arg1)	97c3156c:arg0 == *4(arg1)	UNREACHED-NOT-RUN
+std___Rb_tree_rotate_right	97c31598	a	arg0 == *4(*4(arg0+4)+12)	97c31588:arg0 == *4(*4(arg0+4)+12)	UNREACHED-NOT-RUN
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31aac	a	*4(*4(arg1+4)+4) != 0	97c31a6c:*4(*4(arg1+4)+4) != 0	UNREACHED-NOT-RUN
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31acc	a	*4(*4(*4(arg0+4)+4)+8) != 0	97c31aac:*4(*4(*4(arg0+4)+4)+8) != 0 ; 97c31acc:*4(phi2+8) != 0	UNREACHED-NOT-RUN
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31adc	a	*4(*4(*4(arg0+4)+4)+8) == 0	97c31aac:*4(*4(*4(arg0+4)+4)+8) == 0 ; 97c31acc:*4(phi2+8) == 0	UNREACHED-NOT-RUN
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31af8	d	*4(*4(*4(phi2+4)+4)+12) != 0	97c31adc:*4(*4(*4(phi2+4)+4)+12) != 0 ; 97c31af8:*4(phi2+12) != 0	UNREACHED-NOT-RUN
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31b08	d	*4(*4(*4(phi2+4)+4)+12) == 0	97c31adc:*4(*4(*4(phi2+4)+4)+12) == 0 ; 97c31af8:*4(phi2+12) == 0	UNREACHED-NOT-RUN
+std__allocator_wchar_t___allocate	97c1780c	a	arg1 <=u 0x3fffffff	97c177fc:arg1 <=u 0x3fffffff	UNREACHED-NOT-RUN
+std__allocator_wchar_t___allocate	97c17814	a	arg1 <=u 0x3fffffff	97c177fc:arg1 <=u 0x3fffffff	UNREACHED-NOT-RUN
+std__allocator_wchar_t___allocate	97c17820	a	arg1 == 0	97c177e0:arg1 == 0 ; 97c177fc:arg1 >u 0x3fffffff ; 97c177fc:arg1 <=u 0x3fffffff	UNREACHED-NOT-RUN
+std__string___M_replace_safe_char__	97c16ebc	a	(arg3 op arg4) != 0	97c16eb4:(arg3 op arg4) != 0	UNREACHED-NOT-RUN
+std__string__copy	97c15808	a	arg3 >u *4(*4(arg0)-12)	97c157d4:arg3 >u *4(*4(arg0)-12)	UNREACHED-NOT-RUN
+std__string__substr	97c15ff8	a	arg2 <=u *4(*4(arg1)-12)	97c15fb0:arg2 <=u *4(*4(arg1)-12) ; 97c15fb0:arg2 >u *4(*4(arg1)-12)	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31720	a	f((*4(arg0+4) op *4(arg0+8))) == 0	97c316e4:f((*4(arg0+4) op *4(arg0+8))) == 0 ; 97c316e4:f((*4(arg0+4) op *4(arg0+8))) != 0	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31730	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31750	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c31720:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	97c319f4	a	f((*4(arg0+4) op *4(arg0+8))) <u f((arg2 op arg3))	97c31974:f((*4(arg0+4) op *4(arg0+8))) <u f((arg2 op arg3)) ; 97c31974:f((*4(arg0+4) op *4(arg0+8))) >=u f((arg2 op arg3))	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317ac	a	(arg2+4) != *4(arg1+8)	97c31774:(arg2+4) != *4(arg1+8)	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317b0	a	(arg2+4) == *4(arg1+8)	97c31774:(arg2+4) == *4(arg1+8) ; 97c31774:(arg2+4) != *4(arg1+8)	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31818	a	arg2 == *4(arg1+8)	97c31810:arg2 == *4(arg1+8)	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31820	a	arg2 != 0	97c31818:arg2 != 0	UNREACHED-NOT-RUN
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31830	a	arg2 == 0	97c31818:arg2 == 0 ; 97c31818:arg2 != 0	UNREACHED-NOT-RUN
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34964	a	f((*4(arg0+4) op *4(arg0+8))) == 0	97c34928:f((*4(arg0+4) op *4(arg0+8))) == 0 ; 97c34928:f((*4(arg0+4) op *4(arg0+8))) != 0	UNREACHED-NOT-RUN
+std__vector_int_pool_allocator_int_____M_insert_aux	97c3496c	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34974	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	b	(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0	97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) == 0 ; 97c34964:(ret(sub_97c1e920) op (*4(arg0+4) op arg1)) != 0	UNREACHED-NOT-RUN
+yy_create_buffer	97bada84	b	ret(sub_97baddd0) == 0	97bada7c:ret(sub_97baddd0) == 0	UNREACHED-NOT-RUN
+yy_delete_buffer	97badb14	a	arg0 == *4(((IMG+268238848)+3404))	97badb00:arg0 == *4(((IMG+268238848)+3404))	UNREACHED-NOT-RUN
+yy_delete_buffer	97badb48	a	arg0 == 0	97badaf0:arg0 == 0	UNREACHED-NOT-RUN
+yy_flush_buffer	97badbf4	a	arg0 == *4((IMG+268238848)+3216)	97badbb8:arg0 == *4((IMG+268238848)+3216)	UNREACHED-NOT-RUN
+yy_scan_buffer	97badc5c	b	ret(sub_97baddd0) == 0	97badc54:ret(sub_97baddd0) == 0	UNREACHED-NOT-RUN
+yy_switch_to_buffer	97bad99c	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(((IMG+268238848)+3788)) != 0	97bad994:*4(((IMG+268238848)+3788)) != 0	UNREACHED-NOT-RUN
+yyerror	97badfd8	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0	97badfa8:*4(*4(*4(*4((IMG+268238848)-7940))+44)+96) != 0	UNREACHED-NOT-RUN
+yyerror	97badfe4	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268238848)-7940))+340) < 0	97badfd8:*4(*4(*4((IMG+268238848)-7940))+340) < 0	UNREACHED-NOT-RUN
+yyerror	97bae044	a	GLOBAL/MEMORY STATE (IMG=image-relative global): *4(*4(*4((IMG+268238848)-7940))+340) >= 0	97badfd8:*4(*4(*4((IMG+268238848)-7940))+340) >= 0	UNREACHED-NOT-RUN
+yylex	97bac2a8	d	(phi3 op phi3) > 0x199	97bac298:(phi3 op phi3) > 0x199	UNREACHED-NOT-RUN
+yylex	97bad36c	d	phi2 >u 0x93	97bac30c:phi2 >u 0x93	UNREACHED-NOT-RUN
+yylex	97bad378	d	phi2 >u 0x93	97bac30c:phi2 >u 0x93	UNREACHED-NOT-RUN

@@ -274,6 +274,7 @@ def triage_block(fn, B):
     return (cls, txt, ' ; '.join(chain[:4]))
 
 
+HAND_PRE = {'_PPStreamAddLabel': 'HAND-VERIFIED (near_ctx 1000/1000 trials st=10 both sides): arg2 (r5, length) small so the allocation of arg2+0x15 succeeds (else stb to NULL faults), valid object at *(arg0+0x20) (to _PPStreamChunkListGetMaxIndex), valid object at *(arg0+0x24) (read after the memmove)'}
 NORET = ('abort', 'exit', '_exit', '__cxa_throw', '__cxa_rethrow', '_Unwind_Resume', '__assert', '__assert_rtn', 'longjmp', '_longjmp', 'siglongjmp', '__cxa_pure_virtual', '__cxa_call_unexpected', '__terminate', '_Unwind_RaiseException', 'terminate', '__cxa_bad_cast', '__cxa_bad_typeid')
 
 
@@ -302,6 +303,31 @@ def callee_of_pred(fn, B, img, names):
         elif (w >> 26) == 19 and (w & 1): out.append('indirect-call')
     return out
 
+
+
+def path_derefs(fn, B, limit=6):
+    """memory words of arguments dereferenced on the straight-line path entry..B: the objects the trial must provide"""
+    out = []; blk = B; hops = 0; chain = []
+    while hops < 60:
+        chain.append(blk)
+        ps = fn.pred.get(blk, [])
+        if len(ps) != 1: break
+        blk = ps[0]; hops += 1
+    for blk in reversed(chain):
+        end = B if blk == B else fn.blk_end[blk]
+        for a in range(blk, end, 4):
+            w = fn.W(a); op = w >> 26
+            if op in (32, 34, 36, 38, 40, 42, 44, 33, 35, 37, 39, 41, 43, 45, 46, 47):
+                ra = (w >> 16) & 31; off = sx(w & 0xffff, 16)
+                e = trace(fn, ra, blk, a)
+                if e[0] == 'arg':
+                    t = '*(arg%d%+d)' % (e[1], off) if off else '*(arg%d)' % e[1]
+                    if t not in out: out.append(t)
+                elif e[0] == 'ret':
+                    t = '*(ret(%s)%+d)' % (e[1], off)
+                    if t not in out: out.append(t)
+            if len(out) >= limit: return out
+    return out
 
 def main():
     ap = argparse.ArgumentParser()
@@ -351,10 +377,15 @@ def main():
                     if base.lstrip('_') in [n.lstrip('_') for n in NORET]: c, t = 'c', 'continuation after call to %s, which does not return' % cs[0]
                     else: c, t = ('b' if any(k in cs[0].lower() for k in ('error', 'unwind', 'alloc', 'throw', 'abort', 'assert')) else 'd'), 'straight-line continuation after call to %s: reached only if that callee returns normally (hit-trace Dec 18: random-arg trials fault in the code before it, stock and rebuilt alike (st=10/11): needs valid args/objects so the earlier code runs to completion)' % cs[0]
                 else: c, t = 'd', 'reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)'
+            if c == 'd' and (t.startswith('straight-line continuation') or t.startswith('reached by straight')):
+                dr = path_derefs(fn, B)
+                c = 'a2'
+                t = ('needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at ' + (', '.join(dr) if dr else '(no argument deref on the path; see callee)') + '; ' + t)
+            if name in HAND_PRE and c == 'a2': t = HAND_PRE[name] + ' | tool: ' + t
             rows.append((name, b, c, t, ch))
     with open(a.out, 'w') as o:
-        o.write('#function\tblock\tclass\tcondition\tguard_chain\n')
-        for r in rows: o.write('\t'.join(r) + '\n')
+        o.write('#function\tblock\tclass\tcondition\tguard_chain\tledger_state\n')
+        for r in rows: o.write('\t'.join(r) + '\tUNREACHED-NOT-RUN\n')
     cnt = collections.Counter(r[2] for r in rows)
     print('%d blocks in %d functions: %s' % (len(rows), len({r[0] for r in rows}), dict(cnt)))
 
