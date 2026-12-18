@@ -131,7 +131,6 @@ triage	libGLProgrammability	_PPStreamChunkCompare	97bf0ed0	unreached by random a
 triage	libGLProgrammability	_PPStreamChunkCompare	97bf0eec	error/callee-result path	ret(sub_97c1e7e0) == 0	RUN with the listed call faulted (class_b_fault_injection.tsv)
 triage	libGLProgrammability	_PPStreamChunkCompare	97bf0ef8	error/callee-result path	ret(sub_97c1e7e0) == 0	RUN with the listed call faulted (class_b_fault_injection.tsv)
 triage	libGLProgrammability	_PPStreamChunkListChunkAtIndex	97b83e54	unclear	*1(phi2) <=u 0xb	RUN: find the guard, build a spec
-triage	libGLProgrammability	_PPStreamChunkListChunkAtIndex	97b83e70	unreached by random args (valid-object precondition)	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)	RUN a targeted trial with the stated objects; trial log: pattern-confirmed
 triage	libGLProgrammability	_PPStreamChunkListCompare	97bf1088	error/callee-result path	ret(sub_97bf0e10) == 0	RUN with the listed call faulted (class_b_fault_injection.tsv)
 triage	libGLProgrammability	_PPStreamChunkListCompare	97bf1098	unclear	*4(phi2+8) != 0	RUN: find the guard, build a spec
 triage	libGLProgrammability	_PPStreamChunkListGetMaxIndex	97b82cb8	unclear	*1(phi2) <=u 0xb	RUN: find the guard, build a spec

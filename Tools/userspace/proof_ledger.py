@@ -415,6 +415,31 @@ def main():
         if _un and st not in CLOSED: f['notes'].append(_un)      # a closed row was proved/run over the whole function: the old unreached claim is superseded
         f['state'] = st
 
+    # ---- compositional semantic tier (Tools/userspace/proof_smt_comp.py, Userspace/proof_inputs/smt_comp/results_*.tsv): a strict EQUIVALENT row is PROVEN-SEMANTIC
+    # only when every internal callee is in a closed state (fixpoint, bottom-up) or is an import bound to the same symbol on both sides; the callee condition is recorded
+    comp = {}
+    cd = os.path.join(PI, 'smt_comp')
+    if os.path.isdir(cd):
+        for fnm in sorted(os.listdir(cd)):
+            if fnm.startswith('results_') and fnm.endswith('.tsv'):
+                for q in read_tsv(os.path.join(cd, fnm)):
+                    if len(q) >= 6 and not q[0].startswith('#') and q[2] == 'EQUIVALENT': comp[(q[0], q[1])] = q[5]
+    changed = True
+    while changed and comp:
+        changed = False
+        for k, cond in comp.items():
+            f = fn.get(k)
+            if f is None or f['state'] in CLOSED or f['state'] == 'DEVIATION-TESTED': continue
+            internal = []
+            for tok in [t.strip() for t in cond.split(';') if t.strip()]:
+                if tok.startswith('import ') or tok.startswith('indirect call'): continue
+                internal.append(tok.split('=')[0])
+            if all(fn.get((k[0], c)) is not None and fn[(k[0], c)]['state'] in CLOSED for c in internal):
+                f['state'] = 'PROVEN-SEMANTIC'; f['smt'] = 'EQUIVALENT-COMPOSITIONAL'
+                f['evid'].append('Userspace/proof_inputs/smt_comp/results_%s.tsv' % k[0])
+                f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order); closed GIVEN callees: %s' % (cond or 'none (leaf)'))
+                changed = True
+
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
     RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)

@@ -62,7 +62,6 @@ RemoveBinary	97ba05ac	a	arg1 == 0	97ba0588:arg1 == 0 ; 97ba0588:arg1 != 0	UNREAC
 RemoveSelection	97ba0654	a	arg1 == 0	97ba0630:arg1 == 0 ; 97ba0630:arg1 != 0	UNREACHED-NOT-RUN
 RemoveUnary	97ba05e4	a	arg1 == 0	97ba05c0:arg1 == 0 ; 97ba05c0:arg1 != 0	UNREACHED-NOT-RUN
 TBuiltIns__getNumStrings	97b8b0b8	a	arg2 == 3	97b8b0b0:arg2 == 3	UNREACHED-NOT-RUN
-TBuiltIns__getStringArray	97b8af1c	a	arg2 == 1	97b8af14:arg2 == 1	UNREACHED-NOT-RUN
 TBuiltIns__getStringSizeArray	97b8aff8	a	arg2 == 2	97b8aff0:arg2 == 2	UNREACHED-NOT-RUN
 TBuiltIns__getStringSizeArray	97b8b008	a	arg2 == 3	97b8b000:arg2 == 3	UNREACHED-NOT-RUN
 TBuiltIns__getStringSizeArray	97b8b018	a	arg2 == 4	97b8b010:arg2 == 4	UNREACHED-NOT-RUN
@@ -252,7 +251,6 @@ _PPStreamChunkCompare	97bf0eec	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e
 _PPStreamChunkCompare	97bf0ef8	b	ret(sub_97c1e7e0) == 0	97bf0ee0:ret(sub_97c1e7e0) == 0	UNREACHED-NOT-RUN
 _PPStreamChunkGetStream	97b82488	a	arg4 == 1	97b8247c:arg4 == 1	UNREACHED-NOT-RUN
 _PPStreamChunkListChunkAtIndex	97b83e54	d	*1(phi2) <=u 0xb	97b83dfc:*1(phi2) <=u 0xb	UNREACHED-NOT-RUN
-_PPStreamChunkListChunkAtIndex	97b83e70	a2	needs valid-object/small-arg spec: the code from entry to this block faults for random args; the trial must give valid objects at (no argument deref on the path; see callee); reached by straight-line fallthrough from entry with no call or conditional: coverage artifact? (check trap placement)		UNREACHED-NOT-RUN
 _PPStreamChunkListCompare	97bf1088	b	ret(sub_97bf0e10) == 0	97bf107c:ret(sub_97bf0e10) == 0	UNREACHED-NOT-RUN
 _PPStreamChunkListCompare	97bf1098	d	*4(phi2+8) != 0	97bf1088:*4(phi2+8) != 0	UNREACHED-NOT-RUN
 _PPStreamChunkListGetMaxIndex	97b82cb8	d	*1(phi2) <=u 0xb	97b82c60:*1(phi2) <=u 0xb	UNREACHED-NOT-RUN

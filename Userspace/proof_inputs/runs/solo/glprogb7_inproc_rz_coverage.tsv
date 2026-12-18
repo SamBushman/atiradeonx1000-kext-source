@@ -32,7 +32,7 @@
 30	_PPStreamAttachParamBindingArraysChunkList	2	2	-	-
 31	_PPStreamGetStream	29	5	97b82918,97b82934,97b82950,97b8296c,97b82988,97b829b8,97b829cc,97b829dc,97b82a00,97b82a04,97b82a10,97b82a14,97b82a38,97b82a68,97b82a98,97b82ac8,97b82af8,97b82b28,97b82b58,97b82b88,97b82b9c,97b82bb4,97b82bd8,97b82c28	-
 32	_PPStreamChunkListGetMaxIndex	14	13	97b82cb8	SWITCH
-33	_PPStreamChunkListChunkAtIndex	14	12	97b83e54,97b83e70	SWITCH
+33	_PPStreamChunkListChunkAtIndex	14	13	97b83e54	SWITCH
 34	_PPParserFree	2	2	-	-
 35	_PPParserShutdown	4	4	-	-
 36	_PPParserRemoveScope	7	7	-	-
@@ -81,7 +81,7 @@
 79	_lAddByte	4	4	-	-
 80	_lReadByte	8	8	-	-
 82	TBuiltIns__getNumStringArrays	1	1	-	-
-83	TBuiltIns__getStringArray	24	23	97b8af1c	-
+83	TBuiltIns__getStringArray	24	24	-	-
 84	TBuiltIns__getStringSizeArray	24	21	97b8aff8,97b8b008,97b8b018	-
 85	TBuiltIns__getNumStrings	24	23	97b8b0b8	-
 86	GetPreprocessorBuiltinString	2	2	-	-

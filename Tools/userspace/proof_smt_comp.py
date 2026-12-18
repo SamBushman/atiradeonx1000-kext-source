@@ -17,7 +17,7 @@ Design (extends proof_smt.py, whose integer/store/load model and path-pair check
     semantics) | EQUIVALENT-BOUNDED(K) | DIFFERENT (+counterexample) | UNKNOWN(reason: FP/AltiVec op, indirect branch, unresolved callee, stack escape, path explosion, solver timeout).
  6. Bottom-up: the callee-condition column lists each callee with its current ledger state; the ledger ingest closes a row only when all are closed/imports.
 Not modelled (as proof_smt.py): SO, traps, alignment, volatile memory, store ORDER between calls (final memory + the address set are compared)."""
-import argparse, os, sys, time, collections
+import argparse, os, sys, time, collections, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proof_smt as S
 import proof_static as ps
@@ -31,13 +31,14 @@ class CState(S.State):
     def __init__(self, *a):
         super().__init__(*a)
         self.lr = None; self.ctr = None; self.events = []; self.visits = {}
-        self.bound = False
+        self.bound = False; self.canon = None; self.cmpval = {}; self.guards = []; self.foff = set(); self.fr = [z3.BitVec('f%d' % i, 64) for i in range(32)]; self.fp_used = False
 
     def clone(self):
         s = CState.__new__(CState)
         s.r, s.cr, s.ca, s.M = list(self.r), list(self.cr), self.ca, self.M
         s.loads, s.stores, s.cond = list(self.loads), list(self.stores), list(self.cond)
-        s.lr, s.ctr, s.events, s.visits, s.bound = self.lr, self.ctr, list(self.events), dict(self.visits), self.bound
+        s.lr, s.ctr, s.events, s.visits, s.bound, s.canon = self.lr, self.ctr, list(self.events), dict(self.visits), self.bound, self.canon
+        s.guards = list(self.guards); s.foff = set(self.foff); s.cmpval = dict(self.cmpval); s.fr = list(self.fr); s.fp_used = self.fp_used
         return s
 
 
@@ -51,31 +52,151 @@ def dead(name):
 
 
 def scratch(a):
-    # below the initial r1 (own frame, callee frames) plus the 24-byte linkage area at the initial r1 (back chain, CR, LR save slot: written only so this function can save LR)
-    return z3.And(z3.ULT(a, SP0 + bv(24)), z3.UGE(a, SP0 - bv(0x100000)))
+    # below the initial r1 (own frame, callee frames) plus the 56-byte linkage + register-argument home area at the initial r1 (back chain, CR, LR save slot, 8 param home words: scratch for the callee side of the ABI)
+    return z3.And(z3.ULT(a, SP0 + bv(56)), z3.UGE(a, SP0 - bv(0x100000)))
+
+
+
+class Canon:
+    """symbol identity for image addresses: the same global / string / literal / import slot gets the same token in the stock and the head image, so absolute (lis/addi)
+    and PIC (bl .+4; mflr; addis/addi) forms of one object compare equal.  Applied to the concrete address operands of loads/stores, call arguments and returned registers."""
+    TOK = {}
+    def __init__(self, path, img):
+        import machoutil, bisect
+        self.m = machoutil.load(path); self.img = img; self.secs = []; self.bisect = bisect
+        for sc in self.m.secs:
+            if sc['name'] in ('__text', '__picsymbol_stub', '__picsymbolstub1', '__eh_frame', '__textcoal_nt', '__gcc_except_tab', '__dyld') or sc['size'] == 0: continue
+            self.secs.append((sc['addr'], sc['addr'] + sc['size'], sc))
+        self.secs.sort(key=lambda x: x[0])
+        self.starts = [x[0] for x in self.secs]
+        syms = sorted((y['value'], y['name']) for y in self.m.syms if y['sect'] and y['name'])
+        self.symv = [x[0] for x in syms]; self.symn = [x[1] for x in syms]
+        self.cache = {}; self.used = False
+
+    def tok(self, key):
+        if key not in Canon.TOK: Canon.TOK[key] = 0x40000000 + len(Canon.TOK) * 0x10000
+        return Canon.TOK[key]
+
+    def addr(self, a):
+        """concrete address -> canonical token value, or None when a is not a data address"""
+        if a in self.cache: return self.cache[a]
+        r = None
+        i = self.bisect.bisect_right(self.starts, a) - 1
+        if i >= 0 and self.secs[i][0] <= a < self.secs[i][1]:
+            sc = self.secs[i][2]; ty = sc['flags'] & 0xff
+            if ty == 2:                                          # cstring: identity by content
+                raw = self.m.read(a, 256) or b''
+                raw = raw.split(b'\0')[0]; r = self.tok(('str', raw))
+            elif ty in (3, 4):                                    # literal4/8: identity by value
+                r = self.tok(('lit', ty, self.m.read(a, 4 if ty == 3 else 8)))
+            elif ty in (6, 7):                                    # symbol pointer slots: identity by import name
+                try: r = self.tok(('imp', self.m.syms[self.m.indirect[sc['r1'] + (a - sc['addr']) // 4]]['name']))
+                except Exception: r = None
+            else:
+                j = self.bisect.bisect_right(self.symv, a) - 1
+                if j >= 0 and self.symv[j] >= sc['addr']: r = self.tok(('sym', self.symn[j].lstrip('_'))) + (a - self.symv[j])
+                else: r = None
+        if r is None and i >= 0 and self.secs[i][0] <= a < self.secs[i][1]: self.used = True      # a data address with no identity: treat like a used canonicalization for the DIFF guard
+        self.cache[a] = r
+        return r
+
+    def slot_value(self, a):
+        """value of a non-lazy/lazy symbol-pointer slot as a canonical token (import address, or the identity of the local object/function it points to), or None"""
+        i = self.bisect.bisect_right(self.starts, a) - 1
+        if i < 0 or not (self.secs[i][0] <= a < self.secs[i][1]): return None
+        sc = self.secs[i][2]
+        if (sc['flags'] & 0xff) not in (6, 7) or a & 3: return None
+        try: ix = self.m.indirect[sc['r1'] + (a - sc['addr']) // 4]
+        except Exception: return None
+        if ix & 0x40000000 or ix == 0x80000000 or ix == 0xc0000000:      # INDIRECT_SYMBOL_LOCAL / ABS: the slot holds a pointer to a local object
+            raw = self.m.read(a, 4)
+            if not raw or len(raw) < 4: return None
+            t = struct.unpack('>I', raw)[0]
+            d = self.addr(t)
+            if d is not None: return d
+            r = self.img.resolve(t)
+            return self.tok(('fn', r[0].lstrip('_'))) + r[1] if r else None
+        try: return self.tok(('impaddr', self.m.syms[ix]['name'].lstrip('_')))
+        except Exception: return None
+
+    def __call__(self, e):
+        e = z3.simplify(e)
+        if z3.is_bv_value(e):
+            t = self.addr(e.as_long())
+            if t is not None: self.used = True
+            return bv(t) if t is not None else e
+        if z3.is_app(e) and e.decl().kind() == z3.Z3_OP_BADD and e.num_args() == 2:
+            for k in (0, 1):
+                c = e.arg(k)
+                if z3.is_bv_value(c):
+                    t = self.addr(c.as_long())
+                    if t is not None:
+                        self.used = True; return z3.simplify(bv(t) + e.arg(1 - k))
+        return e
 
 
 _load0, _store0 = S.load, S.store
 
 
+def mentions_sp(e):
+    """True when the address is (initial r1 + something): a top-level addend of the sum is the r1 symbol itself (not r1 buried inside a loaded value)"""
+    e = z3.simplify(e); st = [e]; n = 0
+    while st and n < 64:
+        x = st.pop(); n += 1
+        if z3.is_const(x) and not z3.is_bv_value(x) and x.decl().name() == 'r1': return True
+        if z3.is_app(x) and x.decl().kind() == z3.Z3_OP_BADD: st.extend(x.children())
+    return False
+
+
 def _guard(s, addr, n):
     # ABI assumption (recorded in the doc): a memory access through a pointer that is NOT a constant offset from the initial r1 never touches this function's own frame/below
     d = z3.simplify(addr - SP0)
-    if not z3.is_bv_value(d): s.cond.append(z3.Not(z3.Or(scratch(addr), scratch(addr + bv(n - 1)))))
+    if z3.is_bv_value(d):
+        o = d.as_long(); o = o - (1 << 32) if o >= 0x80000000 else o
+        for q in range(n): s.foff.add(o + q)
+    elif mentions_sp(addr): raise U('indexed access into the own frame (offset from r1 not constant): the ABI non-aliasing assumption does not apply')
+    elif not z3.is_bv_value(z3.simplify(addr)): s.guards.append(z3.Not(z3.Or(scratch(addr), scratch(addr + bv(n - 1)))))
 
 
 def load_g(s, addr, n, signed=False):
+    if s.canon is not None and n == 4:
+        ea = z3.simplify(addr)
+        if z3.is_bv_value(ea):
+            sv = s.canon.slot_value(ea.as_long())
+            if sv is not None: s.canon.used = True; s.loads.append((bv(sv), 4)); return bv(sv)
+    if s.canon is not None: addr = s.canon(addr)
     _guard(s, addr, n); return _load0(s, addr, n, signed)
 
 
 def store_g(s, addr, n, v):
+    if s.canon is not None: addr = s.canon(addr)
     _guard(s, addr, n); return _store0(s, addr, n, v)
 
 
 S.load, S.store = load_g, store_g
 
 
-def post_event(s, k):
+def cv(s, e):
+    return s.canon(e) if s.canon is not None else e
+
+
+LW = 64      # bytes of a local object handed to a callee that are compared / havocked (stated bound)
+
+
+def mk_event(s, nm, args, kind):
+    ind = nm == '<indirect>'
+    dd = set() if ind else dead(nm)
+    vals, esc = [], {}
+    for j, v in enumerate(args):
+        reg = 3 + j - (1 if ind else 0)
+        d = z3.simplify(v - SP0)
+        if z3.is_bv_value(d) and 0xfffff000 <= d.as_long() <= 0xffffffff and not (reg in dd and not (ind and j == 0)):
+            esc[j] = d.as_long() - (1 << 32); vals.append(bv(0x3ffe0000 + j * 0x100))
+        else: vals.append(cv(s, v))
+    return (nm, vals, s.M, kind, esc, list(s.fr[1:9]))
+
+
+def post_event(s, k, esc=None):
     """havoc everything a callee may change; results are shared per event index k (valid because the event inputs are proved equal)"""
     for i in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
         s.r[i] = z3.BitVec('ev%d_r%d' % (k, i), 32)
@@ -84,12 +205,100 @@ def post_event(s, k):
             s.cr[4 * f + j] = z3.Bool('ev%d_cr%d' % (k, 4 * f + j))
     s.ca = z3.Bool('ev%d_ca' % k)
     s.lr = z3.BitVec('ev%d_lr' % k, 32)
+    for i in range(14): s.fr[i] = z3.BitVec('ev%d_f%d' % (k, i), 64)
     Mp = z3.Array('ev%d_M' % k, z3.BitVecSort(32), z3.BitVecSort(8))
-    x = z3.BitVec('x_ev%d' % k, 32)
-    s.M = z3.Lambda([x], z3.If(scratch(x), z3.Select(s.M, x), z3.Select(Mp, x)))
+    Mold = s.M; Mn = Mp
+    for o in sorted(s.foff):          # this function's own frame bytes (constant offsets from the initial r1) survive the call; everything else is havocked
+        Mn = z3.Store(Mn, SP0 + bv(o), z3.Select(Mold, SP0 + bv(o)))
+    s.M = Mn
+    for j, off in (esc or {}).items():          # the callee may rewrite the local objects it was handed: fresh shared bytes at each side's own address
+        for i in range(LW):
+            s.M = z3.Store(s.M, SP0 + bv(off + i), z3.BitVec('ev%d_loc%d_%d' % (k, j, i), 8))
+
+
+
+# ---- floating point: operations are UNINTERPRETED functions of their operand bits (same operation on same inputs gives the same result); data moves are exact.
+# Sound for EQUIVALENT (identical FP dataflow); a DIFFERENT in a function that uses FP is reported UNKNOWN (the two forms may be FP-equal but not syntactically equal).
+_UF = {}
+
+
+def uf(name, nargs, res=64, arg=64):
+    key = (name, nargs, res, arg)
+    if key not in _UF:
+        _UF[key] = z3.Function('fp_' + name, *([z3.BitVecSort(arg)] * nargs), z3.BitVecSort(res))
+    return _UF[key]
+
+
+def fload(s, addr, n):
+    if s.canon is not None: addr = s.canon(addr)
+    _guard(s, addr, n)
+    s.loads.append((addr, n))
+    b = [z3.Select(s.M, addr + i) for i in range(n)]
+    return z3.Concat(*b)
+
+
+def fstore(s, addr, n, v):
+    if s.canon is not None: addr = s.canon(addr)
+    _guard(s, addr, n)
+    for i in range(n):
+        hi = 8 * (n - i) - 1
+        s.M = z3.Store(s.M, addr + i, z3.Extract(hi, hi - 7, v))
+    s.stores.append((addr, n, z3.Extract(8 * n - 1, 0, v)))
+
+
+A_FORM63 = {18, 20, 21, 22, 23, 25, 26, 28, 29, 30, 31}
+
+
+def step_fp(s, w, pc):
+    """returns True when w was an FP instruction handled here"""
+    op = w >> 26
+    rD, rA, rB = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
+    si = ((w & 0xffff) ^ 0x8000) - 0x8000
+    if op in (48, 49, 50, 51, 52, 53, 54, 55):
+        s.fp_used = True
+        ea = S.ra0(s, rA) + bv(si) if op in (48, 50, 52, 54) else s.r[rA] + bv(si)
+        if op in (48, 49): s.fr[rD] = uf('lfs', 1, 64, 32)(fload(s, ea, 4))
+        elif op in (50, 51): s.fr[rD] = fload(s, ea, 8)
+        elif op in (52, 53): fstore(s, ea, 4, uf('stfs', 1, 32, 64)(s.fr[rD]))
+        else: fstore(s, ea, 8, s.fr[rD])
+        if op in (49, 51, 53, 55): s.r[rA] = ea
+        return True
+    if op == 31:
+        xo = (w >> 1) & 0x3ff
+        if xo in (535, 567, 599, 631, 663, 695, 727, 759, 983):
+            s.fp_used = True
+            ea = (S.ra0(s, rA) if xo in (535, 599, 663, 727, 983) else s.r[rA]) + s.r[rB]
+            if xo in (535, 567): s.fr[rD] = uf('lfs', 1, 64, 32)(fload(s, ea, 4))
+            elif xo in (599, 631): s.fr[rD] = fload(s, ea, 8)
+            elif xo in (663, 695): fstore(s, ea, 4, uf('stfs', 1, 32, 64)(s.fr[rD]))
+            elif xo in (727, 759): fstore(s, ea, 8, s.fr[rD])
+            else: fstore(s, ea, 4, z3.Extract(31, 0, s.fr[rD]))          # stfiwx
+            if xo in (567, 631, 695, 759): s.r[rA] = ea
+            return True
+        return False
+    if op in (59, 63):
+        s.fp_used = True
+        if w & 1: raise U('FP record form (CR1)')
+        fA, fB, fC = s.fr[rA], s.fr[rB], s.fr[(w >> 6) & 31]
+        x5 = (w >> 1) & 31
+        if op == 59 or x5 in A_FORM63:
+            s.fr[rD] = uf('%d_%d' % (op, x5), 3)(fA, fB, fC)
+            return True
+        x10 = (w >> 1) & 0x3ff
+        if x10 in (0, 32):                                   # fcmpu / fcmpo
+            f = (w >> 23) & 7
+            for j in range(4): s.cr[4 * f + j] = uf('fcmp%d_%d' % (x10, j), 2, 1)(fA, fB) == z3.BitVecVal(1, 1)
+            return True
+        if x10 == 72: s.fr[rD] = fB; return True              # fmr
+        if x10 in (12, 14, 15, 40, 136, 264): s.fr[rD] = uf('x%d' % x10, 1)(fB); return True
+        if x10 == 583: s.fr[rD] = z3.BitVec('fpscr_mffs', 64); return True
+        raise U('FP op63 xo %d' % x10)
+    return False
 
 
 def step_c(s, w, pc, nxt_idx):
+    if (w >> 26) in (48, 49, 50, 51, 52, 53, 54, 55, 59, 63) or ((w >> 26) == 31 and ((w >> 1) & 0x3ff) in (535, 567, 599, 631, 663, 695, 727, 759, 983)):
+        if step_fp(s, w, pc): return
     op = w >> 26
     rD, rA, rB = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
     si = ((w & 0xffff) ^ 0x8000) - 0x8000
@@ -122,9 +331,15 @@ def step_c(s, w, pc, nxt_idx):
             if spr == 9: s.ctr = s.r[rD]; return
             raise U('mtspr %d' % spr)
         if xo == 144:   # mtcrf
-            raise U('mtcrf')
+            crm = (w >> 12) & 0xff
+            for f in range(8):
+                if crm & (0x80 >> f):
+                    for j in range(3):
+                        s.cr[4 * f + j] = z3.Extract(31 - 4 * f - j, 31 - 4 * f - j, s.r[rD]) == z3.BitVecVal(1, 1)
+            return
         if xo == 19:    # mfcr
-            raise U('mfcr')
+            bits = [z3.If(s.cr[i], z3.BitVecVal(1, 1), z3.BitVecVal(0, 1)) for i in range(32)]
+            s.r[rD] = z3.Concat(*bits); return
     S.step(s, w, pc, nxt_idx)
 
 
@@ -135,7 +350,7 @@ def runc(words, start, img, S0, K):
     while work:
         s, i, steps = work.pop()
         if steps > 1500: raise U('too long')
-        if len(out) + len(work) > 80: raise U('path explosion')
+        if len(out) + len(work) > 400: raise U('path explosion')
         if i >= n: raise U('falls off the end')
         pc = start + 4 * i
         v = s.visits.get(i, 0) + 1
@@ -154,18 +369,16 @@ def runc(words, start, img, S0, K):
                 r = img.resolve(tgt)
                 if r is None or r[1] != 0: raise U('unresolved callee %x' % tgt)
                 nm = r[0][5:] if r[0].startswith('stub:') else r[0]
-                k = len(s.events)
-                s.events.append((nm, [s.r[j] for j in range(3, 11)], s.M, 'call'))
-                post_event(s, k); work.append((s, i + 1, steps + 1)); continue
+                k = len(s.events); e = mk_event(s, nm, [s.r[j] for j in range(3, 11)], 'call'); s.events.append(e)
+                post_event(s, k, e[4]); work.append((s, i + 1, steps + 1)); continue
             if start <= tgt < end: goto(s, tgt)
             else:
                 r = img.resolve(tgt)
                 if r is None: raise U('unresolved tail target')
                 nm = r[0][5:] if r[0].startswith('stub:') else r[0]
                 if r[1] != 0: raise U('tail into the middle of %s' % nm)
-                k = len(s.events)
-                s.events.append((nm, [s.r[j] for j in range(3, 11)], s.M, 'tail'))
-                post_event(s, k); out.append((s, ('ret',)))
+                k = len(s.events); e = mk_event(s, nm, [s.r[j] for j in range(3, 11)], 'tail'); s.events.append(e)
+                post_event(s, k, e[4]); out.append((s, ('ret',)))
             continue
         if op == 16:
             _, tgt, lk = ps.decode_branch(w, pc)
@@ -176,11 +389,11 @@ def runc(words, start, img, S0, K):
             c = S.bo_cond(s, w)
             if not (start <= tgt < end):
                 r = img.resolve(tgt)
-                if r is None or r[1] != 0: raise U('conditional tail target unresolved')
+                if r is None or r[1] != 0: raise U('conditional tail target unresolved %x (%s)' % (tgt, r))
                 nm = r[0][5:] if r[0].startswith('stub:') else r[0]
                 t = s.clone()
                 if c is not None: t.cond.append(c)
-                k = len(t.events); t.events.append((nm, [t.r[j] for j in range(3, 11)], t.M, 'tail')); post_event(t, k); out.append((t, ('ret',)))
+                k = len(t.events); e = mk_event(t, nm, [t.r[j] for j in range(3, 11)], 'tail'); t.events.append(e); post_event(t, k, e[4]); out.append((t, ('ret',)))
                 if c is not None:
                     f = s; f.cond.append(z3.Not(c)); work.append((f, i + 1, steps + 1))
                 continue
@@ -198,11 +411,22 @@ def runc(words, start, img, S0, K):
                     t = s.clone(); t.cond.append(c); out.append((t, ('ret',)))
                     f = s; f.cond.append(z3.Not(c)); work.append((f, i + 1, steps + 1))
                 continue
+            if xo == 528 and not (w & 1):                     # bctr: PIC jump table (switch); enumerate the table targets, one path per case
+                import proof_cov as pc_
+                sw = pc_.switch_targets(words, start, pc)
+                if not sw: raise U('bctr: not a recognised jump table')
+                idx = None
+                for q in range(i - 1, max(i - 40, -1), -1):
+                    if (words[q] >> 26) == 10 and q in s.cmpval: idx = s.cmpval[q]; break
+                if idx is None: raise U('bctr: no index compare found')
+                for kk, t in enumerate(sw):
+                    st = s.clone(); st.cond.append(idx == bv(kk)); goto(st, t)
+                continue
             if xo == 528 and (w & 1) and ((w >> 21) & 31) == 20:      # bctrl: indirect call; target value is compared as an event input
-                k = len(s.events)
-                s.events.append(('<indirect>', [s.ctr] + [s.r[j] for j in range(3, 11)], s.M, 'call'))
-                post_event(s, k); work.append((s, i + 1, steps + 1)); continue
+                k = len(s.events); e = mk_event(s, '<indirect>', [s.ctr] + [s.r[j] for j in range(3, 11)], 'call'); s.events.append(e)
+                post_event(s, k, e[4]); work.append((s, i + 1, steps + 1)); continue
             raise U('op19 xo %d' % xo)
+        if op == 10: s.cmpval[i] = s.r[(w >> 16) & 31]
         step_c(s, w, pc, i)
         work.append((s, i + 1, steps + 1))
     return out
@@ -218,13 +442,23 @@ def stack_escape(a):
     return False
 
 
+FEAS = [0, 0]      # [feasible path pairs (branch conditions + assumptions satisfiable), pairs compared]
+
+
 def check_pair_c(a, b, oa, ob, T=8000):
+    sl0 = z3.Solver(); sl0.set('timeout', T); sl0.add(*a.cond, *b.cond); r0 = sl0.check()
+    sl1 = z3.Solver(); sl1.set('timeout', T); sl1.add(*a.cond, *b.cond, *a.guards, *b.guards); r1_ = sl1.check()
+    if r0 == z3.sat and r1_ == z3.unsat: return ('UNK', 'the ABI non-aliasing assumption makes a feasible path impossible (vacuous): not trusted')
+    FEAS[1] += 1
+    if r0 == z3.unsat: return 'EQ'            # the branch conditions alone exclude this pair (genuinely infeasible)
+    if r1_ == z3.sat: FEAS[0] += 1
+    a = a.clone(); b = b.clone(); a.cond = a.cond + a.guards; b.cond = b.cond + b.guards
     # 1. same event structure
     ea, eb = a.events, b.events
     joint = [*a.cond, *b.cond]
     def sat(extra):
         sl = z3.Solver(); sl.set('timeout', T); sl.add(*joint, *extra); return sl.check(), sl
-    if oa[0] != ob[0] or len(ea) != len(eb) or any(x[0] != y[0] for x, y in zip(ea, eb)) or (oa[0] == 'tail' and oa[1] != ob[1]):
+    if oa[0] != ob[0] or len(ea) != len(eb) or any(x[0] != y[0] or sorted(x[4]) != sorted(y[4]) for x, y in zip(ea, eb)) or (oa[0] == 'tail' and oa[1] != ob[1]):
         r, sl = sat([])
         if r == z3.unsat: return 'EQ'
         if r == z3.sat: return ('DIFF', 'different call sequence: %s%s vs %s%s' % ([e[0] for e in ea], oa, [e[0] for e in eb], ob))
@@ -243,11 +477,36 @@ def check_pair_c(a, b, oa, ob, T=8000):
         r, sl = sat([z3.Or(*ne)])
         if r == z3.sat: return ('DIFF', 'call %d (%s) inputs can differ: %s' % (k, x[0], str(sl.model())[:240]))
         if r != z3.unsat: return ('UNK', 'solver unknown (call %d inputs)' % k)
+        if x[5] and any(not z3.eq(p_, q_) for p_, q_ in zip(x[5], y[5])):
+            r, sl = sat([z3.Or(*[p_ != q_ for p_, q_ in zip(x[5], y[5])])])
+            if r == z3.sat: return ('UNK', 'call %d (%s): FP argument registers can differ (FP ops uninterpreted)' % (k, x[0]))
+        if x[4]:
+            nc = []
+            for j, offx in x[4].items():
+                offy = y[4][j]
+                nc.extend(z3.Select(x[2], SP0 + bv(offx + i)) != z3.Select(y[2], SP0 + bv(offy + i)) for i in range(LW))
+            r, sl = sat([z3.Or(*nc)])
+            if r == z3.sat: return ('UNK', 'call %d (%s): the local object it is handed can hold different bytes (callee read-set unknown: not a proven DIFF)' % (k, x[0]))
+            if r != z3.unsat: return ('UNK', 'solver unknown (call %d local contents)' % k)
     # 3. final state (shared results make the post-call states comparable); reuse the leaf checker's observation set
-    return S.check_pair(a, b, oa if oa[0] != 'bound' else ('ret',), ob if ob[0] != 'bound' else ('ret',), T)
+    def linkage(ad):
+        d = z3.simplify(ad - SP0)
+        return z3.is_bv_value(d) and (d.as_long() < 56 or d.as_long() >= 0xfff00000)
+    for st_ in (a, b):
+        st_.r = [cv(st_, v) for v in st_.r]
+        st_.stores = [x for x in st_.stores if not linkage(x[0])]
+        st_.loads = [x for x in st_.loads if not linkage(x[0])]
+        xm = z3.BitVec('xmask', 32)
+        st_.M = z3.Lambda([xm], z3.If(scratch(xm), z3.BitVecVal(0, 8), z3.Select(st_.M, xm)))
+    res = S.check_pair(a, b, oa if oa[0] != 'bound' else ('ret',), ob if ob[0] != 'bound' else ('ret',), T)
+    if (a.fp_used or b.fp_used) and isinstance(res, str) and res.startswith('EQ'):
+        r, sl = sat([z3.Or(*[a.fr[i] != b.fr[i] for i in [1] + list(range(14, 32))])])
+        if r == z3.sat: return ('UNK', 'FP result / callee-saved FP registers can differ (FP ops uninterpreted)')
+        if r != z3.unsat: return ('UNK', 'solver unknown (FP registers)')
+    return res
 
 
-def equiv_c(sw, sa, simg, hw, ha, himg, K):
+def equiv_c(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
     R0 = [z3.BitVec('r%d' % i, 32) for i in range(32)]
     CR0 = [z3.Bool('cr%d' % i) for i in range(32)]
     for f in range(8): CR0[4 * f + 3] = z3.BoolVal(False)
@@ -256,11 +515,12 @@ def equiv_c(sw, sa, simg, hw, ha, himg, K):
     s0 = mk(); s0.lr = z3.BitVec('lr0', 32); s0.ctr = z3.BitVec('ctr0', 32)
     base = [z3.UGE(SP0, bv(0x200000)), z3.ULE(SP0, bv(0xffff0000)), (SP0 & bv(15)) == bv(0)]
     s0.cond.extend(base)
-    h0 = mk(); h0.lr = s0.lr; h0.ctr = s0.ctr
+    h0 = mk(); h0.lr = s0.lr; h0.ctr = s0.ctr; h0.fr = list(s0.fr)
+    s0.canon, h0.canon = cs, ch
+    if cs: cs.used = False
+    if ch: ch.used = False
     A = runc(sw, sa, simg, s0, K); B = runc(hw, ha, himg, h0, K)
-    for x, _ in A + B:
-        es = stack_escape(x)
-        if es: return 'UNKNOWN', 'stack address escapes to a callee: ' + es
+    FEAS[0] = FEAS[1] = 0
     rank = {'EQ': 0, 'EQ-LOADS': 1, 'EQ-TAILARGS': 2, 'EQ-R3R4': 3}
     verdict = 'EQ'; bounded = False; unk = ''
     for (a, oa) in A:
@@ -273,12 +533,65 @@ def equiv_c(sw, sa, simg, hw, ha, himg, K):
             if r in rank:
                 if rank[r] > rank[verdict]: verdict = r
                 continue
-            if r[0] == 'DIFF': return 'DIFFERENT', r[1]
+            if r[0] == 'DIFF':
+                if a.fp_used or b.fp_used: return 'UNKNOWN', 'difference found in a function using FP (ops uninterpreted, may be a form artefact): ' + r[1][:150]
+                if (cs and cs.used) or (ch and ch.used): return 'UNKNOWN', 'difference found in a function using image data via symbol-identity canonicalization (may be a data-identity artefact: relocated pointers/tables): ' + r[1][:150]
+                return 'DIFFERENT', r[1]
             unk = r[1]
     if unk: return 'UNKNOWN', unk
     if bounded:
         return 'EQUIVALENT-BOUNDED(%d)' % K, 'loop bound reached on some paths; remaining paths compared'
-    return {'EQ': 'EQUIVALENT', 'EQ-R3R4': 'EQUIVALENT-EXCEPT-R3R4', 'EQ-LOADS': 'EQUIVALENT-MODULO-LOADS', 'EQ-TAILARGS': 'EQUIVALENT-EXCEPT-TAILARGS-R6-R10'}[verdict], ''
+    if FEAS[0] == 0: return 'UNKNOWN', 'vacuous: no path pair is satisfiable (%d pairs, all excluded): no witness' % FEAS[1]
+    return {'EQ': 'EQUIVALENT', 'EQ-R3R4': 'EQUIVALENT-EXCEPT-R3R4', 'EQ-LOADS': 'EQUIVALENT-MODULO-LOADS', 'EQ-TAILARGS': 'EQUIVALENT-EXCEPT-TAILARGS-R6-R10'}[verdict], 'witness: %d of %d path pairs satisfiable and compared' % (FEAS[0], FEAS[1])
+
+
+
+def mutants(hw, ha):
+    """systematic mutant battery of the head code (reachable instructions only): flip a branch, change a constant, drop a store, swap two argument moves"""
+    import proof_cov as pc
+    _, _, reach = pc.cfg(list(hw), ha, True)
+    ok = [j for j in range(len(hw)) if (ha + 4 * j) in reach]
+    out = []
+    def add(kind, j, nw): out.append((kind, j, nw))
+    n = 0
+    for j in ok:
+        w = hw[j]; op = w >> 26
+        if op == 16 and not (w & 1) and ((w >> 21) & 31) & 20 == 4 and n < 3: add('branch', j, w ^ (8 << 21)); n += 1
+    n = 0
+    for j in ok:
+        w = hw[j]; op = w >> 26; rD, rA = (w >> 21) & 31, (w >> 16) & 31
+        if op in (14, 11, 10) and rA != 1 and not (op == 14 and rD == 1) and n < 3:
+            add('const', j, (w & ~0xffff) | ((w + 1) & 0xffff)); n += 1
+    n = 0
+    for j in ok:
+        w = hw[j]; op = w >> 26; rA = (w >> 16) & 31
+        if op in (36, 38, 44, 52, 54) and rA != 1 and n < 3: add('store', j, 0x60000000); n += 1
+    mv = [j for j in ok if (hw[j] >> 26) == 31 and ((hw[j] >> 1) & 0x3ff) == 444 and ((hw[j] >> 21) & 31) == ((hw[j] >> 11) & 31) and ((hw[j] >> 16) & 31) in (3, 4)]
+    for x in mv:
+        y = next((q for q in mv if q > x and q - x <= 8 and ((hw[q] >> 16) & 31) != ((hw[x] >> 16) & 31)), None)
+        if y is not None:
+            def setdest(w, d): return (w & ~(31 << 16)) | (d << 16)
+            add('swap', x, setdest(hw[x], (hw[y] >> 16) & 31)); out.append(('swap2', y, setdest(hw[y], (hw[x] >> 16) & 31))); break
+    return out
+
+
+def run_battery(sw, sa, stock, hw, ha, head, K, cs, ch, timed):
+    ms = mutants(hw, ha)
+    # swap needs both edits at once
+    res = collections.OrderedDict(); fails = []
+    skip = set()
+    for kind, j, nw in ms:
+        if kind == 'swap2': continue
+        h2 = list(hw); h2[j] = nw
+        if kind == 'swap':
+            for k2, j2, nw2 in ms:
+                if k2 == 'swap2': h2[j2] = nw2
+        v, why = timed(lambda: equiv_c(sw, sa, stock, h2, ha, head, K, cs, ch))
+        det = v == 'DIFFERENT' or v.startswith('EQUIVALENT-') or (v == 'UNKNOWN' and why.startswith('difference found in a function using'))
+        res.setdefault(kind, [0, 0]); res[kind][1] += 1; res[kind][0] += 1 if det else 0
+        if not det: fails.append('%s@%d:%s' % (kind, j, v))
+    summ = ' '.join('%s:%d/%d' % (k, a_, b_) for k, (a_, b_) in res.items()) or 'no applicable mutants'
+    return (not fails and bool(res)), summ + ((' SURVIVORS ' + ','.join(fails[:4])) if fails else '')
 
 
 def callees(words, start, img):
@@ -298,13 +611,20 @@ def main():
     ap = argparse.ArgumentParser()
     for x in ('corpus', 'ledger', 'stock', 'head', 'nm'): ap.add_argument('--' + x, required=True)
     ap.add_argument('--only', nargs='*'); ap.add_argument('--list'); ap.add_argument('--k', type=int, default=3)
-    ap.add_argument('--mutate', action='store_true'); ap.add_argument('--out'); ap.add_argument('--states')
+    ap.add_argument('--row-timeout', type=int, default=240); ap.add_argument('--battery', action='store_true'); ap.add_argument('--mutate', action='store_true'); ap.add_argument('--out'); ap.add_argument('--states')
+    ap.add_argument('--extent', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Userspace', 'proof_inputs', 'extent_all.tsv'))
     a = ap.parse_args()
     rows = {}; order = []; states = {}
     for ln in open(a.ledger):
         p = ln.rstrip('\n').split('\t')
         if len(p) >= 6 and not ln.startswith('#') and p[0] == a.corpus:
             rows[p[1]] = (int(p[2], 16), int(p[3])); order.append(p[1]); states[(p[0], p[1])] = p[5]
+    gaps = {}
+    for l in open(a.extent):
+        q = l.rstrip('\n').split('\t')
+        if not l.startswith('#') and q[0] == a.corpus and q[5] in ('TRUNCATED', 'PAD'): gaps[q[2]] = int(q[4])
+    for nme in list(rows):
+        if nme in gaps: rows[nme] = (rows[nme][0], max(rows[nme][1], gaps[nme]))      # TRUE extent: out-of-line blocks past the ledger size are part of the function
     stock, head = ps.Img(a.stock), ps.Img(a.head)
     nm = ps.load_nm(a.nm)
     ht = head.text[0]; hlo, hhi = ht['addr'], ht['addr'] + ht['size']
@@ -316,10 +636,11 @@ def main():
     head.set_funcs([(ad, nxt[ad], name) for name, ad in hfun.items()])
     stock.set_funcs([(ad, ad + sz, name) for name, (ad, sz) in rows.items()])
     import proof_arity as pa
+    CS, CH = Canon(a.stock, stock), Canon(a.head, head)
     S.ARITY = (pa.Arity(stock, None), pa.Arity(head, None), pa)
     want = a.only or ([l.split()[0] for l in open(a.list)] if a.list else order)
     out = open(a.out, 'w') if a.out else sys.stdout
-    out.write('#corpus\tfunction\tverdict\tseconds\tcallees\tcallee_condition\tdetail\n')
+    out.write('#corpus\tfunction\tverdict\tseconds\tcallees\tcallee_condition\tdetail\tbattery\n')
     cnt = collections.Counter()
     for name in want:
         if name not in rows or name not in hfun: continue
@@ -335,18 +656,28 @@ def main():
             if idx is None: continue
             hw[idx] ^= 0x0100
         t0 = time.time()
-        try: v, why = equiv_c(sw, sa, stock, hw, ha, head, a.k)
-        except U as e: v, why = 'UNKNOWN', 'unsupported: %s' % e
-        except Exception as e: v, why = 'UNKNOWN', 'tool error: %r' % (e,)
+        import signal
+        def _to(sig, frm): raise TimeoutError('row timeout %ds' % a.row_timeout)
+        signal.signal(signal.SIGALRM, _to)
+        def timed(fn):
+            signal.alarm(a.row_timeout)
+            try: return fn()
+            except U as e: return 'UNKNOWN', 'unsupported: %s' % e
+            except TimeoutError as e: return 'UNKNOWN', str(e)
+            except Exception as e: return 'UNKNOWN', 'tool error: %r' % (e,)
+            finally: signal.alarm(0)
+        v, why = timed(lambda: equiv_c(sw, sa, stock, hw, ha, head, a.k, CS, CH))
+        bat = '-'
+        if v == 'EQUIVALENT' and a.battery and not a.mutate:
+            okb, bat = run_battery(sw, sa, stock, hw, ha, head, a.k, CS, CH, timed)
+            if not okb: v = 'EQUIVALENT-BATTERY-FAIL'
         cl = callees(sw, sa, stock)
         conds = []
         for c, isimp in cl:
             if c == '<indirect>': conds.append('indirect call target compared by value'); continue
             conds.append(('import %s: identical stub semantics' % c) if isimp else '%s=%s' % (c, states.get((a.corpus, c), '?')))
-        if ps.refs_data(sw) and v.startswith('EQUIVALENT'): v += '-DATAREF'
-        if ps.refs_data(sw) and v == 'DIFFERENT': v, why = 'UNKNOWN', 'data-address dependent (lis/PIC): ' + why
         cnt[v.split(':')[0]] += 1
-        out.write('%s\t%s\t%s\t%.2f\t%s\t%s\t%s\n' % (a.corpus, name, v, time.time() - t0, ','.join(sorted({c for c, _ in cl})), '; '.join(sorted(set(conds))), why[:260].replace('\n', ' ')))
+        out.write('%s\t%s\t%s\t%.2f\t%s\t%s\t%s\t%s\n' % (a.corpus, name, v, time.time() - t0, ','.join(sorted({c for c, _ in cl})), '; '.join(sorted(set(conds))), why[:260].replace('\n', ' '), bat))
         out.flush()
     sys.stderr.write('%s: %s\n' % (a.corpus, dict(cnt)))
 
