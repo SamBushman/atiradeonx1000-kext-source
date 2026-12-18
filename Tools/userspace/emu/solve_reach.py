@@ -163,7 +163,14 @@ class Solver:
         elif op == 'slw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[1])] << (r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'srw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), z3.LShR(r[R(o[1])], r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'sraw': wr(o[0], r[R(o[1])] >> z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[2])] & BV(0x1f), BV(31)))
-        elif op == 'srawi': wr(o[0], r[R(o[1])] >> BV(int(o[2], 0)))
+        elif op in ('srawi', 'srawi.'): wr(o[0], r[R(o[1])] >> BV(int(o[2], 0))); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op.endswith('.') else None
+        elif op in ('rlwimi', 'rlwimi.'):
+            sh, mb, me = int(o[2], 0), int(o[3], 0), int(o[4], 0); mask = 0; b = mb
+            while True:
+                mask |= 1 << (31 - b)
+                if b == me: break
+                b = (b + 1) % 32
+            wr(o[0], (z3.RotateLeft(r[R(o[1])], sh) & BV(mask)) | (r[R(o[0])] & BV(~mask & 0xffffffff))); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op.endswith('.') else None
         elif op == 'slwi': wr(o[0], r[R(o[1])] << BV(int(o[2], 0)))
         elif op in ('srwi', 'srwi.'): wr(o[0], z3.LShR(r[R(o[1])], BV(int(o[2], 0)))); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op == 'srwi.' else None
         elif op in ('clrlwi', 'clrlwi.'): n = int(o[2], 0); wr(o[0], r[R(o[1])] & BV((1 << (32 - n)) - 1)); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op.endswith('.') else None
@@ -216,7 +223,12 @@ class Solver:
             src = r[R(o[-1])]; nm = src.decl().name() if z3.is_app(src) and src.num_args() == 0 else None
             sv_ = getattr(st, 'crsave', {})
             if nm in sv_: st.cr = dict(sv_[nm])
-            else: raise Unsupported('mtcrf of a non-saved value')
+            else:                                                  # CR fields := the nibbles of rS selected by the mask
+                mask = int(o[0], 0) if len(o) == 2 else 0xff
+                for i in range(8):
+                    if mask & (0x80 >> i):
+                        nb = z3.Extract(31 - 4 * i, 28 - 4 * i, src)
+                        st.cr[i] = tuple(z3.Extract(b, b, nb) == z3.BitVecVal(1, 1) for b in (3, 2, 1))
         elif op in ('fcmpu', 'fcmpo'):
             cri = int(o[0][2:]); lt, gt, eq = [z3.Bool('fc%x_%d' % (pc, j)) for j in range(3)]
             st.cons.append(z3.Or(z3.And(lt, z3.Not(gt), z3.Not(eq)), z3.And(gt, z3.Not(lt), z3.Not(eq)), z3.And(eq, z3.Not(lt), z3.Not(gt)))); st.cr[cri] = (lt, gt, eq)
@@ -237,6 +249,10 @@ class Solver:
             for k in [0] + list(range(3, 13)): r[k] = self.fresh('ret%x_r%d' % (pc, k)) if k == 3 else self.fresh('clob%x_r%d' % (pc, k))
             st.cr = {}; return [(st, nx)]
         elif op == 'bdnzl': st.lr = BV(nx); return [(st, nx)]       # `bdnzl .+4`: the PIC get-pc idiom; LR := next
+        elif op in ('bdnz', 'bdz', 'bdnz+', 'bdnz-', 'bdz+', 'bdz-'):
+            st.ctr = st.ctr - BV(1); t = int(a, 0); cond = (st.ctr != BV(0)) if op.startswith('bdnz') else (st.ctr == BV(0))
+            s1 = st.copy(); s1.ctr = st.ctr; s1.cons.append(cond); s2 = st; s2.cons.append(z3.Not(cond))
+            return [(s1, t), (s2, nx)]
         elif op == 'blr': return [(st, None)]
         elif op in ('b', 'ba'): return [(st, int(a, 0))]
         elif op == 'bctr': return [(st, None)]

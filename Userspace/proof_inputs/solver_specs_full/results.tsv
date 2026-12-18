@@ -16,14 +16,14 @@ AliveSymbol	97ba0544	a	REACHED	stubbed-callee:97ba0534; alt-callee-returns-reach
 AliveSymbol	97ba054c	a	REACHED	stubbed-callee:97ba0534; alt-callee-returns-reached=3/3; loopbound=2	0.1
 _base_of_encoded_value	97c1a388	a	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.2
 BindingTable__AddSingleUniformReference	97bb1330	b	REACHED	stubbed-callee:97bb1308,97bb131c; alt-callee-returns-reached=3/3; loopbound=2	0.1
-BindingTable__AddSingleUniformReference	97bb1334	d	UNKNOWN	unsupported: mtcrf of a non-saved value	0.0
+BindingTable__AddSingleUniformReference	97bb1334	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.2
 BindingTable__AddSingleUniformReference	97bb1344	d	REACHED	stubbed-callee:97bb1308,97bb131c; alt-callee-returns-reached=3/3; loopbound=2	0.0
-BindingTable__InsertAttribBinding	97bb0d40	b	UNKNOWN	time budget	95.9
-BindingTable__InsertAttribBinding	97bb0d44	a	UNKNOWN	time budget	100.1
-BindingTable__InsertAttribBinding	97bb0d4c	a	UNKNOWN	time budget	90.4
-BindingTable__InsertAttribBinding	97bb0d58	a	UNKNOWN	time budget	91.1
+BindingTable__InsertAttribBinding	97bb0d40	b	UNKNOWN	time budget	121.6
+BindingTable__InsertAttribBinding	97bb0d44	a	UNKNOWN	time budget	122.7
+BindingTable__InsertAttribBinding	97bb0d4c	a	UNKNOWN	time budget	125.5
+BindingTable__InsertAttribBinding	97bb0d58	a	UNKNOWN	time budget	121.9
 BindingTable__InsertSingleUniform	97bb125c	b	REACHED	stubbed-callee:97bb113c,97bb115c,97bb113c,97bb115c,97bb1170,97bb117c,97bb1188,97bb11ac,97bb11ac,97bb11c0,97bb11d8,97bb11e0,97bb1234,97bb1248; alt-callee-returns-reached=3/3; loopbound=2	15.9
-BindingTable__InsertSingleUniform	97bb1260	d	UNKNOWN	time budget	91.8
+BindingTable__InsertSingleUniform	97bb1260	d	UNKNOWN	time budget	123.7
 BindingTable__InsertSingleUniform	97bb1270	d	REACHED	stubbed-callee:97bb113c,97bb115c,97bb113c,97bb115c,97bb1170,97bb117c,97bb1188,97bb11ac,97bb11ac,97bb11c0,97bb11d8,97bb11e0,97bb1234,97bb1248; alt-callee-returns-reached=3/3; loopbound=2	18.7
 BindingTable__NextAttribBinding	97bb0edc	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
 BindingTable__NextAttribRequestBinding	97bb0a00	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
@@ -38,7 +38,7 @@ _check_EOF	97b89edc	a	REACHED	stubbed-callee:97b89ed8; alt-callee-returns-reache
 _check_EOF	97b89ee8	a	REACHED	no-calls; loopbound=2	0.1
 check_exception_spec	97c1990c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97c198e0,97c198fc,97c19908; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	0.0
 check_exception_spec	97c19914	b	SOLVED-NOT-REPLAYED	stubbed-callee:97c198e0,97c198fc,97c19908,97c198e0,97c198fc,97c19908; replay: target not executed; alt-callee-returns-reached=0/3; loopbound=2	0.1
-_classify_object_over_fdes	97c1ce00	d	UNKNOWN	time budget	93.6
+_classify_object_over_fdes	97c1ce00	d	REACHED	stubbed-callee:97c1cdd4,97c1cde8; alt-callee-returns-reached=0/0; loopbound=2	86.2
 _classify_object_over_fdes	97c1ce3c	b	REACHED	stubbed-callee:97c1ce28,97c1ce30; alt-callee-returns-reached=3/3; loopbound=2	34.4
 _ClearRegisterState	97c0c8b0	b	REACHED	stubbed-callee:97c0c890,97c0c898,97c0c8ac; alt-callee-returns-reached=3/3; loopbound=2	0.0
 _ClearRegisterState	97c0c8b8	b	REACHED	stubbed-callee:97c0c890,97c0c898,97c0c8ac,97c0c8b4; alt-callee-returns-reached=3/3; loopbound=2	0.0
@@ -60,28 +60,28 @@ ___cxa_get_globals	97c1a13c	a	REACHED	no-calls; loopbound=2	0.0
 ___cxa_get_globals	97c1a1a0	a	REACHED	stubbed-callee:97c1a14c,97c1a15c; alt-callee-returns-reached=3/3; loopbound=2	0.1
 ___cxa_get_globals	97c1a1ac	a	REACHED	stubbed-callee:97c1a14c,97c1a15c,97c1a1a8; alt-callee-returns-reached=3/3; loopbound=2	0.1
 ___cxa_get_globals	97c1a1b0	b	REACHED	stubbed-callee:97c1a14c,97c1a15c; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184b8	a	UNKNOWN	time budget	106.3
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184c0	a	UNKNOWN	time budget	94.2
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184b8	a	UNKNOWN	time budget	128.2
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c184c0	a	UNKNOWN	time budget	127.5
 __cxxabiv1____vmi_class_type_info____do_find_public_src	97c1853c	d	REACHED	stubbed-callee:97c18538; alt-callee-returns-reached=0/0; loopbound=2	2.2
 __cxxabiv1____vmi_class_type_info____do_find_public_src	97c18544	d	REACHED	stubbed-callee:97c18538; alt-callee-returns-reached=3/3; loopbound=2	6.9
-__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18548	d	SOLVED-NOT-REPLAYED	stubbed-callee:97c18538; replay: target not executed; alt-callee-returns-reached=0/3; loopbound=2	10.4
+__cxxabiv1____vmi_class_type_info____do_find_public_src	97c18548	d	SOLVED-NOT-REPLAYED	stubbed-callee:97c18538; replay: target not executed; alt-callee-returns-reached=0/3; loopbound=2	5.6
 _DecLineNumber	97bae628	a	REACHED	no-calls; loopbound=2	0.0
 ___deregister_frame	97c1c85c	a	REACHED	stubbed-callee:97c1c858; alt-callee-returns-reached=0/0; loopbound=2	0.0
 _DumpTokenStream	97b8ade8	b	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.0
 _DumpTokenStream	97b8ae38	b	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.0
 _DumpTokenStream	97b8ae40	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.0
 _DumpTokenStream	97b8ae54	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.0
-_examine_objects	97c1db40	d	UNKNOWN	unsupported: mtcrf of a non-saved value	21.3
-_examine_objects	97c1db60	d	UNKNOWN	unsupported: mtcrf of a non-saved value	24.1
-_examine_objects	97c1db70	d	UNKNOWN	unsupported: mtcrf of a non-saved value	25.1
-_examine_objects	97c1db80	d	UNKNOWN	unsupported: mtcrf of a non-saved value	29.6
-_examine_objects	97c1db94	d	UNKNOWN	unsupported: mtcrf of a non-saved value	24.3
+_examine_objects	97c1db40	d	UNKNOWN	unsupported: subfic r2, r28, 0	19.8
+_examine_objects	97c1db60	d	UNKNOWN	unsupported: subfic r2, r28, 0	25.7
+_examine_objects	97c1db70	d	UNKNOWN	unsupported: subfic r2, r28, 0	23.2
+_examine_objects	97c1db80	d	UNKNOWN	unsupported: subfic r2, r28, 0	23.2
+_examine_objects	97c1db94	d	UNKNOWN	unsupported: subfic r2, r28, 0	31.8
 _execute_cfa_program	97c1b19c	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	12.8
 _execute_cfa_program	97c1b1e0	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	20.0
 _fde_split	97c1dc30	d	REACHED	stubbed-callee:97c1dc58; alt-callee-returns-reached=3/3; loopbound=2	0.4
 _fde_split	97c1dc5c	d	REACHED	stubbed-callee:97c1dc58; alt-callee-returns-reached=0/0; loopbound=2	0.2
-_fde_split	97c1dccc	d	UNKNOWN	unsupported: bdnz 0x97c1dca8	0.4
-_FindInAvailableCopyTableSource	97c06e9c	d	UNKNOWN	time budget	90.6
+_fde_split	97c1dccc	d	REACHED	stubbed-callee:97c1dc58,97c1dc58; alt-callee-returns-reached=3/3; loopbound=4	1.3
+_FindInAvailableCopyTableSource	97c06e9c	d	UNKNOWN	time budget	120.3
 _FindInAvailableCopyTableSource	97c06ed8	d	REACHED	no-calls; loopbound=2	3.0
 _FreeCPP	97b863b8	a	REACHED	no-calls; loopbound=2	0.0
 _FreeCPP	97b863c0	a	REACHED	stubbed-callee:97b863bc; alt-callee-returns-reached=0/0; loopbound=2	0.0
@@ -123,10 +123,10 @@ _InstructionAdd	97c0a588	b	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the b
 _InstructionAdd	97c0a5b4	b	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	2.9
 _InterpreterLoadSource	97bcd988	a	REACHED	no-calls; loopbound=2	0.5
 _InterpreterLoadSource	97bcd994	d	REACHED	no-calls; loopbound=2	25.3
-_InterpreterLoadSource	97bcda30	a	SOLVED-NOT-REPLAYED	no-calls; replay: fault: Unhandled CPU exception (UC_ERR_EXCEPTION) at 97bcd9e4 [skipped-unemulated-insns 97bcd9b4:7d8a4c2e,97bcd9bc:88010025,97bcd9c4:89210026,97bcd9d4:7c47002e,97bcd9dc:7d8a142e]; loopbound=2	25.9
-_InterpreterRasterOpMachine_LogicOp	97bd73fc	a	UNKNOWN	unsupported: rlwimi r6, r7, 0x18, 0, 7	0.9
-_InterpreterRasterOpMachine_LogicOp	97bd7410	a	UNKNOWN	unsupported: rlwimi r6, r7, 0x18, 0, 7	0.8
-_InterpreterRasterOpMachine_LogicOp	97bd77d4	a	UNKNOWN	unsupported: rlwimi r6, r7, 0x18, 0, 7	0.7
+_InterpreterLoadSource	97bcda30	a	SOLVED-NOT-REPLAYED	no-calls; replay: fault: Unhandled CPU exception (UC_ERR_EXCEPTION) at 97bcd9e4 [skipped-unemulated-insns 97bcd9b4:7d8a4c2e,97bcd9bc:88010025,97bcd9c4:89210026,97bcd9d4:7c47002e,97bcd9dc:7d8a142e]; loopbound=2	27.0
+_InterpreterRasterOpMachine_LogicOp	97bd73fc	a	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	2.6
+_InterpreterRasterOpMachine_LogicOp	97bd7410	a	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	3.3
+_InterpreterRasterOpMachine_LogicOp	97bd77d4	a	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	3.0
 _InterpreterTestCR	97bcdcf4	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.1
 _InterpreterTestCR	97bcdd34	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.1
 _InterpreterTestCR	97bcdd40	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.1
@@ -139,12 +139,12 @@ _InterpreterTextureSamplerLoadTexel2D	97bd5630	a	REACHED	no-calls; loopbound=2	0
 _InterpreterTextureSamplerLoadTexel3D	97bd56cc	a	REACHED	no-calls; loopbound=2	0.1
 _InterpreterTextureSamplerLoadTexel3D	97bd56dc	a	REACHED	no-calls; loopbound=2	0.1
 _InterpreterTextureSamplerLoadTexel3D	97bd56ec	a	REACHED	no-calls; loopbound=2	0.1
-_InterpreterTextureSamplerSampleTexel2D	97bd3900	d	UNKNOWN	unsupported: cror cr7eq, cr7gt, cr7eq	9.3
+_InterpreterTextureSamplerSampleTexel2D	97bd3900	d	UNKNOWN	unsupported: cror cr7eq, cr7gt, cr7eq	9.0
 _InterpreterWriteFinalFragmentToBuffer	97bd30a8	b	REACHED	stubbed-callee:97bd309c; alt-callee-returns-reached=0/0; loopbound=2	31.7
 _InterpreterWriteFinalFragmentToBuffer	97bd30c8	b	REACHED	stubbed-callee:97bd30bc; alt-callee-returns-reached=0/0; loopbound=2	15.7
 _InterpreterWriteFinalFragmentToBuffer	97bd3110	d	REACHED	stubbed-callee:97bd30e4,97bd310c; alt-callee-returns-reached=0/0; loopbound=2	4.7
 _IsParamSampler	97c06648	b	REACHED	stubbed-callee:97c06634; alt-callee-returns-reached=3/3; loopbound=2	0.1
-_lAddToTree	97b8a1ac	d	UNKNOWN	time budget	177.6
+_lAddToTree	97b8a1ac	d	UNKNOWN	time budget	195.0
 _live_image_destructor	97c1d564	b	REACHED	stubbed-callee:97c1d558; alt-callee-returns-reached=3/3; loopbound=2	0.1
 _live_image_destructor	97c1d58c	b	REACHED	stubbed-callee:97c1d558,97c1d588; alt-callee-returns-reached=3/3; loopbound=2	0.1
 _LookUpAddStringHash	97b85b58	b	REACHED	stubbed-callee:97b85b44,97b85b54; alt-callee-returns-reached=3/3; loopbound=2	0.2
@@ -156,11 +156,11 @@ _mem_FreePool	97b88798	a	REACHED	stubbed-callee:97b88794; alt-callee-returns-rea
 _NewScopeInPool	97b89fa8	a	REACHED	stubbed-callee:97b89f6c; alt-callee-returns-reached=3/3; loopbound=2	0.1
 PaReservedWord	97bae0a8	b	REACHED	stubbed-callee:97bae0a4; alt-callee-returns-reached=0/0; loopbound=2	0.1
 parse_lsda_header	97c19714	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
-ParseOperand__GetAsDestVar	97bbb83c	b	UNKNOWN	unsupported: rlwimi r0, r3, 0xa, 0x14, 0x15	0.0
-ParseOperand__GetAsDestVar	97bbb848	a	UNKNOWN	unsupported: rlwimi r0, r3, 0xa, 0x14, 0x15	0.0
-ParseOperand__GetAsDestVar	97bbb854	a	UNKNOWN	unsupported: rlwimi r0, r3, 0xa, 0x14, 0x15	0.0
-ParseOperand__GetAsDestVar	97bbb8ac	b	UNKNOWN	unsupported: rlwimi r0, r3, 0xa, 0x14, 0x15	0.0
-ParseOperand__GetAsDestVar	97bbba1c	d	UNKNOWN	unsupported: rlwimi r0, r3, 0xa, 0x14, 0x15	0.0
+ParseOperand__GetAsDestVar	97bbb83c	b	UNKNOWN	time budget	131.8
+ParseOperand__GetAsDestVar	97bbb848	a	UNKNOWN	time budget	130.8
+ParseOperand__GetAsDestVar	97bbb854	a	UNKNOWN	time budget	120.8
+ParseOperand__GetAsDestVar	97bbb8ac	b	UNKNOWN	time budget	129.2
+ParseOperand__GetAsDestVar	97bbba1c	d	REACHED	stubbed-callee:97bbb7ec,97bbb81c,97bbb830,97bbb978,97bbb978; alt-callee-returns-reached=3/3; loopbound=2	39.6
 ParseOperand__isWriteable	97bbbe60	a	REACHED	stubbed-callee:97bbbe5c; alt-callee-returns-reached=0/0; loopbound=2	0.1
 ParseOperand__isWriteable	97bbbe68	a	REACHED	stubbed-callee:97bbbe5c; alt-callee-returns-reached=3/3; loopbound=2	0.5
 ParseOperand__isWriteable	97bbbed4	a	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.6
@@ -173,7 +173,7 @@ ParseSymbol__SetParseTreeType	97bba898	a	REACHED	stubbed-callee:97bba884; alt-ca
 ParseSymbol__SetParseTreeType	97bba8b4	a	REACHED	no-calls; loopbound=2	0.0
 ParseSymbolTable__ChangeChunk	97bbe0c4	d	REACHED	no-calls; loopbound=2	1.3
 ParseSymbolTable__ChangeChunk	97bbe0d0	d	REACHED	stubbed-callee:97bbe0cc; alt-callee-returns-reached=0/0; loopbound=2	1.2
-ParseSymbolTable__ChangeChunk	97bbe0d4	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bbe0cc; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	1.4
+ParseSymbolTable__ChangeChunk	97bbe0d4	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bbe0cc; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	1.7
 ParseSymbolTable__ChangeChunk	97bbe0dc	d	REACHED	stubbed-callee:97bbe0cc; alt-callee-returns-reached=0/0; loopbound=2	1.6
 ParseSymbolTable__FindNextParamSymbolByName	97bbda14	a	REACHED	stubbed-callee:97bbd9fc; alt-callee-returns-reached=0/0; loopbound=2	0.0
 ParseSymbolTable__FinishArrayAddition	97bbcb44	a	REACHED	no-calls; loopbound=2	0.2
@@ -181,25 +181,25 @@ ParseSymbolTable__FinishArrayAddition	97bbcb78	a	REACHED	no-calls; loopbound=2	0
 ParseSymbolTable__FinishArrayAddition	97bbcb94	a	REACHED	no-calls; loopbound=2	0.1
 ParseSymbolTable__NextSymbol	97bbd7bc	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
 _PopScope	97b8a09c	a	REACHED	no-calls; loopbound=2	0.0
-_PPCRasterOpMachine_AlphaTestRTCAV	97be4aa8	d	UNKNOWN	unsupported: cror cr7eq, cr7gt, cr7eq	1.9
+_PPCRasterOpMachine_AlphaTestRTCAV	97be4aa8	d	UNKNOWN	unsupported: cror cr7eq, cr7gt, cr7eq	3.1
 _PPCRuntimeCompilerDirtyRegistersContainingAttributes	97bd9c64	d	REACHED	no-calls; loopbound=2	1.1
-_PPCRuntimeCompilerLoadSourceNO	97bdac14	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdabdc,97bdabdc,97bdabdc,97bdabdc; replay: fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) at 97bd7ccc; alt-callee-returns-reached=0/0; loopbound=4	0.3
-_PPCRuntimeCompilerLoadSourceNO	97bdac2c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdabdc,97bdabdc,97bdabdc,97bdabdc; replay: fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) at 97bd7ccc; alt-callee-returns-reached=0/0; loopbound=4	0.3
-_PPCRuntimeCompilerWriteDestinationAV	97bdaf9c	d	UNKNOWN	state budget 4000	75.8
-_PPCRuntimeCompilerWriteDestinationAV	97bdb150	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdaf30,97bdaf48,97bdaf58,97bdaf60,97bdb108,97bdb114,97bdb14c; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97bdb0ac; alt-callee-returns-reached=0/0; loopbound=2	0.2
+_PPCRuntimeCompilerLoadSourceNO	97bdac14	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdabdc,97bdabdc,97bdabdc,97bdabdc; replay: fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) at 97bd7ccc; alt-callee-returns-reached=0/0; loopbound=4	0.2
+_PPCRuntimeCompilerLoadSourceNO	97bdac2c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdabdc,97bdabdc,97bdabdc,97bdabdc; replay: fault: Invalid memory write (UC_ERR_WRITE_UNMAPPED) at 97bd7ccc; alt-callee-returns-reached=0/0; loopbound=4	0.2
+_PPCRuntimeCompilerWriteDestinationAV	97bdaf9c	d	UNKNOWN	state budget 4000	83.8
+_PPCRuntimeCompilerWriteDestinationAV	97bdb150	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdaf30,97bdaf48,97bdaf58,97bdaf60,97bdb108,97bdb114,97bdb14c; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97bdb0ac; alt-callee-returns-reached=0/0; loopbound=2	0.3
 _PPCRuntimeCompilerWriteDestinationAV	97bdb18c	d	REACHED	stubbed-callee:97bdaf30,97bdaf48,97bdaf58,97bdaf60,97bdb188; alt-callee-returns-reached=0/0; loopbound=2	0.4
-_PPCRuntimeCompilerWriteDestinationAV	97bdb1d0	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdaf30,97bdaf48,97bdaf58,97bdaf60,97bdb108,97bdb114,97bdb14c; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97bdb0ac; alt-callee-returns-reached=0/0; loopbound=2	0.2
+_PPCRuntimeCompilerWriteDestinationAV	97bdb1d0	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdaf30,97bdaf48,97bdaf58,97bdaf60,97bdb108,97bdb114,97bdb14c; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97bdb0ac; alt-callee-returns-reached=0/0; loopbound=2	0.3
 _PPCRuntimeCompilerWriteDestinationNO	97bdae90	d	SOLVED-NOT-REPLAYED	stubbed-callee:97bdadb8,97bdadc8,97bdadd4,97bdade0,97bdadec,97bdae8c; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	0.1
-_PPCRuntimeCompilerWritePrologNO	97bdb8c0	d	UNKNOWN	unsupported: bdnz 0x97bdb6a8	0.0
-_PPCRuntimeCompilerWritePrologNO	97bdb8cc	d	UNKNOWN	unsupported: bdnz 0x97bdb6a8	0.0
-_PPCRuntimeCompilerWritePrologNO	97bdb98c	d	UNKNOWN	unsupported: bdnz 0x97bdb6a8	0.0
+_PPCRuntimeCompilerWritePrologNO	97bdb8c0	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	11.0
+_PPCRuntimeCompilerWritePrologNO	97bdb8cc	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	13.6
+_PPCRuntimeCompilerWritePrologNO	97bdb98c	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	9.6
 _PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c0	a	REACHED	no-calls; loopbound=2	0.3
 _PPCTextureSamplerWrapCoordinates1DRTCAV	97be20c8	a	REACHED	no-calls; loopbound=2	0.8
 _PPCTextureSamplerWrapCoordinates1DRTCAV	97be20e4	d	REACHED	no-calls; loopbound=2	0.5
-_PPEmulatorProgramInitialiseHandleBanks	97b82e30	d	UNKNOWN	unsupported: subfic r0, r9, 0x20	2.4
-_PPEmulatorProgramInitialiseHandleBanks	97b82e6c	d	UNKNOWN	unsupported: subfic r0, r9, 0x20	2.1
+_PPEmulatorProgramInitialiseHandleBanks	97b82e30	d	UNKNOWN	unsupported: subfic r0, r9, 0x20	3.0
+_PPEmulatorProgramInitialiseHandleBanks	97b82e6c	d	UNKNOWN	unsupported: subfic r0, r9, 0x20	3.3
 _PPEmulatorRun	97be5c2c	a	REACHED	no-calls; loopbound=2	0.0
-_PPEmulatorRun	97be5c44	d	SOLVED-NOT-REPLAYED	no-calls; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) [skipped-unemulated-insns 97be5c34:3c480005,97be5c3c:ff806800]; loopbound=2	0.0
+_PPEmulatorRun	97be5c44	d	SOLVED-NOT-REPLAYED	no-calls; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED) [skipped-unemulated-insns 97be5c34:3c480005,97be5c3c:ff806800]; loopbound=2	0.1
 _PPParserAttachString	97b7cf40	d	REACHED	stubbed-callee:97b7cee4,97b7cef4,97b7cf04,97b7cf0c; alt-callee-returns-reached=3/3; loopbound=2	0.2
 _PPParserGetCharacter	97b7d454	d	REACHED	no-calls; loopbound=2	0.2
 _PPParserGetInteger	97b80424	b	REACHED	stubbed-callee:97b803e8,97b80404; alt-callee-returns-reached=0/3; loopbound=2	0.1
@@ -235,10 +235,10 @@ _PPStreamChunkListChunkAtIndex	97b83e70	a2	NO-PATH-WITHIN-LOOPBOUND-16	no CFG pa
 _PPStreamChunkListCompare	97bf1088	b	REACHED	stubbed-callee:97bf1078; alt-callee-returns-reached=0/0; loopbound=2	1.5
 _PPStreamChunkListCompare	97bf1098	d	REACHED	stubbed-callee:97bf1078; alt-callee-returns-reached=0/0; loopbound=2	2.0
 _PPStreamChunkListGetMaxIndex	97b82cb8	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	0.1
-_PPStreamChunkListGetStream	97b82388	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97b823d4; alt-callee-returns-reached=0/0; loopbound=2	38.0
-_PPStreamChunkListGetStream	97b8239c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	36.4
-_PPStreamChunkListGetStream	97b823a4	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	31.4
-_PPStreamChunkListGetStream	97b823c0	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374,97b823bc; replay: instruction budget; alt-callee-returns-reached=0/0; loopbound=2	27.4
+_PPStreamChunkListGetStream	97b82388	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	39.5
+_PPStreamChunkListGetStream	97b8239c	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	38.7
+_PPStreamChunkListGetStream	97b823a4	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374; replay: target not executed; alt-callee-returns-reached=0/0; loopbound=2	41.2
+_PPStreamChunkListGetStream	97b823c0	d	SOLVED-NOT-REPLAYED	stubbed-callee:97b82328,97b82328,97b82374,97b823bc; replay: fault: Invalid memory read (UC_ERR_READ_UNMAPPED) at 97b8233c; alt-callee-returns-reached=0/0; loopbound=2	40.9
 _PPStreamSortParamConstants	97bf23bc	d	REACHED	stubbed-callee:97bf237c,97bf23b8; alt-callee-returns-reached=3/3; loopbound=2	11.3
 _PPStreamSortParamConstants	97bf23d0	d	REACHED	stubbed-callee:97bf237c,97bf23b8,97bf23cc; alt-callee-returns-reached=3/3; loopbound=2	14.0
 QualifierWritten	97ba04fc	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
@@ -258,7 +258,7 @@ _RepifyConstantLoopSimple	97c105f0	b	REACHED	stubbed-callee:97c10590,97c105e4; a
 _RepifyConstantLoopSimple	97c105fc	b	REACHED	stubbed-callee:97c10590,97c105e4; alt-callee-returns-reached=0/0; loopbound=2	3.8
 _ResetPreprocessor	97b88534	a	REACHED	no-calls; loopbound=2	2.2
 _ResetPreprocessor	97b8853c	d	REACHED	no-calls; loopbound=2	5.2
-_ResetPreprocessor	97b88570	a	UNKNOWN	time budget	270.8
+_ResetPreprocessor	97b88570	a	UNKNOWN	time budget	322.2
 _ShAttributeBindingRequest	97ba1ea8	a	REACHED	stubbed-callee:97ba1ea4; alt-callee-returns-reached=0/0; loopbound=2	0.0
 _ShAttributeBindingRequest	97ba1eb0	a	REACHED	stubbed-callee:97ba1ea4; alt-callee-returns-reached=3/3; loopbound=2	0.1
 _ShAttributeBindingRequest	97ba1ecc	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
@@ -345,19 +345,19 @@ std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1
 std__string__copy	97c15808	a	REACHED	stubbed-callee:97c15804; alt-callee-returns-reached=0/0; loopbound=2	0.4
 std__string___M_replace_safe_char__	97c16ebc	a	REACHED	stubbed-callee:97c16e94,97c16eb0; alt-callee-returns-reached=0/0; loopbound=2	0.1
 std__string__substr	97c15ff8	a	REACHED	stubbed-callee:97c15ff4; alt-callee-returns-reached=0/0; loopbound=2	0.3
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34964	a	UNKNOWN	unsupported: srawi. r0, r0, 2	0.4
-std__vector_int_pool_allocator_int_____M_insert_aux	97c3496c	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34974	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
-std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34964	a	REACHED	stubbed-callee:97c3494c,97c34960; alt-callee-returns-reached=0/0; loopbound=2	1.0
+std__vector_int_pool_allocator_int_____M_insert_aux	97c3496c	b	REACHED	stubbed-callee:97c3494c,97c34960; alt-callee-returns-reached=3/3; loopbound=2	3.6
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34974	b	REACHED	stubbed-callee:97c3494c,97c34960; alt-callee-returns-reached=3/3; loopbound=2	2.5
+std__vector_int_pool_allocator_int_____M_insert_aux	97c34994	b	REACHED	stubbed-callee:97c3494c,97c34960,97c34990; alt-callee-returns-reached=3/3; loopbound=2	2.8
 std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317ac	a	REACHED	stubbed-callee:97c317a8; alt-callee-returns-reached=0/0; loopbound=2	0.1
 std__vector_TIntermNode__pool_allocator_TIntermNode_____erase	97c317b0	a	REACHED	no-calls; loopbound=2	0.0
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31818	a	REACHED	no-calls; loopbound=2	0.2
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31820	a	REACHED	no-calls; loopbound=2	0.3
 std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	97c31830	a	REACHED	no-calls; loopbound=2	0.4
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31720	a	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31730	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
-std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31750	b	UNKNOWN	unsupported: srawi. r0, r0, 2	0.3
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31720	a	REACHED	stubbed-callee:97c31708,97c3171c; alt-callee-returns-reached=0/0; loopbound=2	1.4
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31728	b	REACHED	stubbed-callee:97c31708,97c3171c; alt-callee-returns-reached=3/3; loopbound=2	3.3
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31730	b	REACHED	stubbed-callee:97c31708,97c3171c; alt-callee-returns-reached=3/3; loopbound=2	2.6
+std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux	97c31750	b	REACHED	stubbed-callee:97c31708,97c3171c,97c3174c; alt-callee-returns-reached=3/3; loopbound=2	2.2
 std__vector_TIntermNode__pool_allocator_TIntermNode______M_range_insert___gnu_cxx____normal_iterator_TIntermNode___std__vector_TIntermNode__pool_allocator_TIntermNode_____	97c319f4	a	REACHED	stubbed-callee:97c319a8,97c319c0,97c319d4,97c319f0; alt-callee-returns-reached=0/0; loopbound=2	2.1
 TBuiltIns__getNumStrings	97b8b0b8	a	REACHED	no-calls; loopbound=2	0.1
 TBuiltIns__getStringArray	97b8af1c	a	REACHED	no-calls; loopbound=2	0.1
@@ -367,7 +367,7 @@ TBuiltIns__getStringSizeArray	97b8b018	a	REACHED	no-calls; loopbound=2	0.1
 TFunction__dump	97ba2acc	a2	REACHED	stubbed-callee:97ba2a7c,97ba2a8c,97ba2a98,97ba2aa4,97ba2ab4,97ba2ac8; alt-callee-returns-reached=0/0; loopbound=2	0.8
 TFunction__dump	97ba2aec	a2	REACHED	stubbed-callee:97ba2a7c,97ba2a8c,97ba2a98,97ba2aa4,97ba2ab4,97ba2ac8,97ba2ae8; alt-callee-returns-reached=3/3; loopbound=2	3.8
 TFunction__dump	97ba2afc	a2	REACHED	stubbed-callee:97ba2a7c,97ba2a8c,97ba2a98,97ba2aa4,97ba2ab4,97ba2ac8,97ba2ae8,97ba2af8; alt-callee-returns-reached=3/3; loopbound=2	4.6
-TGenericLinker__CollectUniformBindings	97bb7504	b	UNKNOWN	time budget	94.5
+TGenericLinker__CollectUniformBindings	97bb7504	b	UNKNOWN	time budget	121.5
 TGenericLinker__CollectUniformBindings	97bb7580	b	REACHED	stubbed-callee:97bb74d0,97bb754c,97bb758c,97bb7574; alt-callee-returns-reached=3/3; loopbound=2	9.0
 TGenericLinker__reset	97bb8808	d	REACHED	stubbed-callee:97bb8804; alt-callee-returns-reached=0/0; loopbound=2	87.9
 TIntermAggregate__addToPragmaTable	97b96d74	a	REACHED	stubbed-callee:97b96d68,97b96d70; alt-callee-returns-reached=0/0; loopbound=2	0.0
@@ -377,16 +377,16 @@ TIntermBranch__indirectNode	97bc36d0	a	REACHED	stubbed-callee:97bc36cc; alt-call
 TIntermBranch__indirectNode	97bc36d8	a	REACHED	stubbed-callee:97bc36cc; alt-callee-returns-reached=3/3; loopbound=2	0.4
 TIntermBranch__indirectNode	97bc36dc	a	REACHED	stubbed-callee:97bc36cc,97bc36d8; alt-callee-returns-reached=3/3; loopbound=2	0.4
 TIntermBranch__traverse	97b98444	a	REACHED	stubbed-callee:97b98440; alt-callee-returns-reached=0/0; loopbound=2	1.6
-TIntermediate__addAssign	97b8d7e0	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x13, 7, 0xc	0.0
-TIntermediate__addAssign	97b8d7f4	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x13, 7, 0xc	0.0
-TIntermediate__addAssign	97b8d800	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x13, 7, 0xc	0.0
-TIntermediate__makeAggregate	97b8f854	d	UNKNOWN	unsupported: rlwimi r0, r9, 0x13, 7, 0xc	0.0
-TIntermediate__makeAggregate	97b8f85c	d	UNKNOWN	unsupported: rlwimi r0, r9, 0x13, 7, 0xc	0.0
-TIntermediate__makeAggregate	97b8f868	d	UNKNOWN	unsupported: rlwimi r0, r9, 0x13, 7, 0xc	0.0
+TIntermediate__addAssign	97b8d7e0	a	UNSAT-WITHIN-LOOPBOUND-16	every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound 16, calls stubbed, FP compares free)	402.1
+TIntermediate__addAssign	97b8d7f4	a	UNSAT-WITHIN-LOOPBOUND-16	every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound 16, calls stubbed, FP compares free)	402.0
+TIntermediate__addAssign	97b8d800	a	UNSAT-WITHIN-LOOPBOUND-16	every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound 16, calls stubbed, FP compares free)	401.7
+TIntermediate__makeAggregate	97b8f854	d	UNKNOWN	unsupported: lwarx r2, 0, r0	0.1
+TIntermediate__makeAggregate	97b8f85c	d	UNKNOWN	unsupported: lwarx r2, 0, r0	0.1
+TIntermediate__makeAggregate	97b8f868	d	UNKNOWN	unsupported: lwarx r2, 0, r0	0.1
 TIntermediate__outputTree	97b97d2c	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
-TIntermediate__parseConstTree	97b9a2e8	a	UNKNOWN	unsupported: rlwimi r0, r11, 0, 0, 6	0.0
-TIntermediate__parseConstTree	97b9a2f4	d	UNKNOWN	unsupported: rlwimi r0, r11, 0, 0, 6	0.0
-TIntermediate__parseConstTree	97b9a300	d	UNKNOWN	unsupported: rlwimi r0, r11, 0, 0, 6	0.0
+TIntermediate__parseConstTree	97b9a2e8	a	UNSAT-WITHIN-LOOPBOUND-16	every CFG path to the block has an unsatisfiable condition (exhaustive up to loop bound 16, calls stubbed, FP compares free)	80.3
+TIntermediate__parseConstTree	97b9a2f4	d	NO-PATH-WITHIN-LOOPBOUND-16	no CFG path reaches the block within the loop bound (exhaustive up to 16)	20.5
+TIntermediate__parseConstTree	97b9a300	d	REACHED	stubbed-callee:97b9a2e4; alt-callee-returns-reached=0/0; loopbound=16	99.0
 TIntermediate__parseConstTree	97b9a308	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
 TIntermediate__postProcess	97b903fc	a	REACHED	stubbed-callee:97b903f8; alt-callee-returns-reached=0/0; loopbound=2	0.0
 TIntermediate__postProcess	97b90404	a	REACHED	stubbed-callee:97b903f8; alt-callee-returns-reached=3/3; loopbound=2	0.1
@@ -407,17 +407,17 @@ TParseContext__samplerErrorCheck	97b9bc14	b	REACHED	stubbed-callee:97b9bc04; alt
 TParseContext__samplerErrorCheck	97b9bc1c	b	REACHED	stubbed-callee:97b9bc04,97b9bc18; alt-callee-returns-reached=3/3; loopbound=2	0.1
 TPPStreamCompiler__AddOperation	97bc7d48	a	REACHED	stubbed-callee:97bc7d20; alt-callee-returns-reached=0/0; loopbound=2	0.0
 TPPStreamCompiler__dumpSymbolTableInfo	97bc9de8	b	REACHED	stubbed-callee:97bc9d94,97bc9da0; alt-callee-returns-reached=0/0; loopbound=2	0.1
-TPPStreamCompiler__generateAddressLoad	97bc8ad0	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x12, 6, 0xd	0.0
-TPPStreamCompiler__generateAddressLoad	97bc8ad8	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x12, 6, 0xd	0.0
-TPPStreamCompiler__generateAddressLoad	97bc8ae0	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x12, 6, 0xd	0.0
-TPPStreamCompiler__getNewConstantSourceVar	97bc8400	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x10, 0xb, 0xf	0.0
-TPPStreamCompiler__getNewConstantSourceVar	97bc841c	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x10, 0xb, 0xf	0.0
-TPPStreamCompiler__getNewConstantSourceVar	97bc842c	d	UNKNOWN	unsupported: rlwimi r0, r2, 0x10, 0xb, 0xf	0.0
-TPPStreamCompiler__getNewConstantSourceVar	97bc8448	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x10, 0xb, 0xf	0.0
-TPPStreamCompiler__getNewConstantSourceVar	97bc845c	a	UNKNOWN	unsupported: rlwimi r0, r2, 0x10, 0xb, 0xf	0.0
-TPPStreamCompiler__getOperandAsSourceVar	97bc8bec	d	UNKNOWN	unsupported: bdnz 0x97bc8bb0	0.3
-TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	d	UNKNOWN	unsupported: bdnz 0x97bc8bb0	0.3
-TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	d	UNKNOWN	unsupported: bdnz 0x97bc8bb0	0.3
+TPPStreamCompiler__generateAddressLoad	97bc8ad0	a	REACHED	stubbed-callee:97bc8a90,97bc8acc; alt-callee-returns-reached=0/0; loopbound=2	0.1
+TPPStreamCompiler__generateAddressLoad	97bc8ad8	a	REACHED	stubbed-callee:97bc8a90,97bc8acc,97bc8ad4; alt-callee-returns-reached=0/0; loopbound=2	0.1
+TPPStreamCompiler__generateAddressLoad	97bc8ae0	a	REACHED	stubbed-callee:97bc8a90,97bc8acc,97bc8ad4,97bc8adc; alt-callee-returns-reached=0/0; loopbound=2	0.1
+TPPStreamCompiler__getNewConstantSourceVar	97bc8400	a	REACHED	stubbed-callee:97bc8394; alt-callee-returns-reached=3/3; loopbound=2	80.9
+TPPStreamCompiler__getNewConstantSourceVar	97bc841c	a	REACHED	stubbed-callee:97bc8394; alt-callee-returns-reached=3/3; loopbound=2	96.4
+TPPStreamCompiler__getNewConstantSourceVar	97bc842c	d	REACHED	stubbed-callee:97bc8394; alt-callee-returns-reached=3/3; loopbound=2	92.8
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	a	REACHED	stubbed-callee:97bc8394; alt-callee-returns-reached=3/3; loopbound=2	81.6
+TPPStreamCompiler__getNewConstantSourceVar	97bc845c	a	REACHED	stubbed-callee:97bc8394,97bc8458; alt-callee-returns-reached=3/3; loopbound=2	82.9
+TPPStreamCompiler__getOperandAsSourceVar	97bc8bec	d	UNKNOWN	time budget	121.5
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	d	REACHED	stubbed-callee:97bc8c5c; alt-callee-returns-reached=3/3; loopbound=4	8.8
+TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	d	REACHED	stubbed-callee:97bc8c5c; alt-callee-returns-reached=3/3; loopbound=4	17.9
 TSymbolTableLevel__dump	97ba2b54	d	REACHED	stubbed-callee:97ba2b50; alt-callee-returns-reached=0/0; loopbound=2	0.9
 TSymbolTableLevel__dump	97ba2b5c	d	REACHED	stubbed-callee:97ba2b50,97ba2b58; alt-callee-returns-reached=0/0; loopbound=2	0.8
 TSymbolTableLevel__dump	97ba2b6c	d	REACHED	no-calls; loopbound=2	1.8
@@ -463,7 +463,7 @@ __ZNKSs7compareEmmPKc	97c162d0	a	REACHED	stubbed-callee:97c162cc; alt-callee-ret
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330d8	a	REACHED	stubbed-callee:97c330d4; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330e8	b	REACHED	stubbed-callee:97c330d4; alt-callee-returns-reached=3/3; loopbound=2	0.1
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c330f4	d	REACHED	stubbed-callee:97c330d4; alt-callee-returns-reached=3/3; loopbound=2	0.1
-__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c33104	d	UNKNOWN	unsupported: lwarx r9, 0, r0	0.0
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	97c33104	d	UNKNOWN	unsupported: lwarx r9, 0, r0	0.1
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c0	a	REACHED	stubbed-callee:97c336bc; alt-callee-returns-reached=0/0; loopbound=2	0.1
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336c8	a	REACHED	stubbed-callee:97c336bc; alt-callee-returns-reached=0/0; loopbound=2	0.1
 __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_	97c336dc	a	REACHED	stubbed-callee:97c336bc; alt-callee-returns-reached=0/0; loopbound=2	0.1
@@ -481,7 +481,7 @@ __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f60	a	REACHED	stubbed-callee:97c16f38,97c16f54; alt-callee-returns-reached=0/0; loopbound=2	0.1
 __ZNSs15_M_replace_safeIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_	97c16f74	a	REACHED	stubbed-callee:97c16f38,97c16f54; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c164d8	b	REACHED	stubbed-callee:97c164cc; alt-callee-returns-reached=3/3; loopbound=2	0.9
-__ZNSs4_Rep9_S_createEmRKSaIcE	97c164e8	d	UNKNOWN	unsupported: lwarx r2, 0, r28	1.1
+__ZNSs4_Rep9_S_createEmRKSaIcE	97c164e8	d	UNKNOWN	unsupported: lwarx r2, 0, r28	2.9
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16560	d	REACHED	stubbed-callee:97c16540; alt-callee-returns-reached=0/0; loopbound=2	0.4
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16574	d	REACHED	stubbed-callee:97c16540,97c16554; alt-callee-returns-reached=0/0; loopbound=2	0.6
 __ZNSs4_Rep9_S_createEmRKSaIcE	97c16578	d	REACHED	stubbed-callee:97c16540,97c16554,97c16574; alt-callee-returns-reached=0/0; loopbound=2	0.6
@@ -495,15 +495,15 @@ __ZNSs6assignEPKc	97c13c70	a	REACHED	stubbed-callee:97c13bc8; alt-callee-returns
 __ZNSs6assignERKSsmm	97c14c5c	a	REACHED	stubbed-callee:97c14c58; alt-callee-returns-reached=0/0; loopbound=2	0.8
 __ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151b8	a2	REACHED	stubbed-callee:97c15184,97c1519c,97c151b4; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	97c151d0	a2	REACHED	stubbed-callee:97c15184,97c1519c,97c151b4,97c151cc; alt-callee-returns-reached=0/0; loopbound=2	0.0
-__ZNSs6resizeEmc	97c144e4	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14498,97c144b0,97c144c4; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	13.3
+__ZNSs6resizeEmc	97c144e4	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14498,97c144b0,97c144c4; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	35.1
 __ZNSs6resizeEmc	97c14514	d	REACHED	stubbed-callee:97c14498,97c144b0,97c144c4; alt-callee-returns-reached=0/0; loopbound=2	4.2
 __ZNSs7replaceEmmRKSsmm	97c15350	a	REACHED	stubbed-callee:97c1534c; alt-callee-returns-reached=0/0; loopbound=2	0.9
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	97c15724	a2	REACHED	stubbed-callee:97c15704,97c15720; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	97c154a0	a2	REACHED	stubbed-callee:97c15480,97c1549c; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	97c15664	a2	REACHED	stubbed-callee:97c15644,97c15660; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	97c15500	a2	REACHED	stubbed-callee:97c154e0,97c154fc; alt-callee-returns-reached=0/0; loopbound=2	0.1
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14184,97c14214,97c14224,97c14248; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	3.7
-__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14184,97c14214,97c14224,97c14248; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	2.2
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c1424c	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14184,97c14214,97c14224,97c14248; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	6.1
+__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S1_S1_	97c14294	a	SOLVED-NOT-REPLAYED	stubbed-callee:97c14184,97c14214,97c14224,97c14248; replay: fault: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED); alt-callee-returns-reached=0/0; loopbound=2	6.0
 __ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	97c156c4	a2	REACHED	stubbed-callee:97c156a4,97c156c0; control-zero-input-also-hits; alt-callee-returns-reached=0/0; loopbound=2	0.0
 __ZNSs7reserveEm	97c14644	a	REACHED	stubbed-callee:97c14640; alt-callee-returns-reached=0/0; loopbound=2	0.5
 __ZNSsaSEPKc	97c13ce4	b	REACHED	stubbed-callee:97c13ccc; alt-callee-returns-reached=3/3; loopbound=2	3.1

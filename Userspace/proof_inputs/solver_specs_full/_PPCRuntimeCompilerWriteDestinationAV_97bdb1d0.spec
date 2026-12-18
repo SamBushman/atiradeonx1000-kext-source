@@ -2,4 +2,4 @@
 type SR__PPCRuntimeCompilerWriteDestinationAV_97bdb1d0_N0 0x40
 func _PPCRuntimeCompilerWriteDestinationAV
   arg 0 ptr SR__PPCRuntimeCompilerWriteDestinationAV_97bdb1d0_N0
-  arg 1 pick 0x8000200
+  arg 1 pick 0x100800
