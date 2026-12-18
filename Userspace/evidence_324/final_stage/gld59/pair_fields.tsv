@@ -34,17 +34,17 @@ LaneStack__topFitsLaneCount	disp_only_stock={}	disp_only_head={}	cmp_only_stock=
 LaneMatchTable__eqKeys	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
 lanesToRgbMask	disp_only_stock={}	disp_only_head={('stw', 28): 2, ('stw', 72): 2, ('stw', 76): 2, ('stw', 0): 15, ('stw', 44): 2, ('stw', 80): 2, ('stw', 36): 2, ('stw', 68): 2, ('stw', 60): 2, ('stw', 40): 3, ('stw', 64): 2, ('stw', 32): 2, ('stw', 56): 2, ('stw', 84): 2, ('lwz', 8): 22, ('stw', 8): 12, ('lfd', 1072): 2, ('lfd', 872): 2, ('lfs', 848): 2, ('lfs', 764): 2, ('lfs', 628): 3, ('lfs', 844): 2, ('lfd', 1064): 2, ('stfs', 0): 4, ('lfs', 608): 3, ('lwz', 0): 61, ('lfs', 5956): 1, ('lbz', 0): 3, ('lfs', 0): 4, ('lwz', 72): 3, ('lwz', 16): 10, ('lfs', 36664): 1, ('lfs', 36656): 1, ('lbz', 4): 1, ('lbz', 348): 1, ('lfs', 32): 1, ('lfs', 20): 1, ('lfs', 12): 1, ('lfs', 16): 1, ('lwz', 1732): 1, ('lwz', 4): 5, ('stw', 16): 8, ('stw', 4): 10, ('lwz', 136): 12, ('lwz', 48): 3, ('lwz', 160): 5, ('lwz', 332): 3, ('stw', 152): 3, ('stw', 148): 3, ('stw', 156): 4, ('lwz', 1144): 3, ('stw', 352): 6, ('lwz', 344): 4, ('stw', 344): 1, ('lwz', 20): 13, ('lwz', 132): 7, ('lbz', 16): 5, ('lwz', 96): 2, ('lwz', 100): 5, ('lwz', 288): 2, ('lwz', 292): 2, ('lwz', 184): 2, ('lwz', 208): 1, ('lfd', 36728): 1, ('lfd', 36624): 1, ('lwz', 352): 4, ('stb', 0): 2, ('stw', 20): 1, ('stb', 156): 1, ('lwz', 92): 1, ('lwz', 552): 1, ('lwz', 1636): 1}	cmp_only_stock={}	cmp_only_head={('cmpwi', 0): 88, ('cmpwi', 7): 2, ('cmpwi', 15): 2, ('andi.', 1): 4, ('cmplwi', 15): 1, ('cmpwi', 4): 1, ('cmpwi', 93): 1, ('cmpwi', 41): 1, ('cmpwi', 91): 1, ('cmpwi', 39): 1, ('cmpwi', 94): 1, ('cmpwi', 42): 1, ('cmpwi', 92): 1, ('cmpwi', 40): 1, ('cmplwi', 55): 1, ('andi.', 128): 2, ('andi.', 512): 8, ('cmpwi', 1): 2, ('cmpwi', 3): 2, ('cmpwi', 119): 1, ('cmpwi', 18): 2, ('andi.', 2): 4, ('cmpwi', 37): 1, ('cmpwi', 76): 1, ('cmpwi', 77): 1, ('cmplwi', 3): 1}	rl_diff=27
 LoopFooter__getKindName	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopHeader__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopHeader__deleting_dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1, ('lwz', 65532): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopFooter__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopFooter__deleting_dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1, ('lwz', 65532): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopRegister__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopRegister__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedConstSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedConstSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedInputSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedInputSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedOutputSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
-LoopIndexedOutputSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__dtor	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__deleting_dtor	disp_only_stock={}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopFooter__dtor	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopFooter__deleting_dtor	disp_only_stock={}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopRegister__dtor	disp_only_stock={('lwz', 5372): 1, ('lwz', 5380): 1, ('stw', 0): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopRegister__deleting_dtor	disp_only_stock={('lwz', 5320): 1, ('lwz', 5328): 1, ('stw', 0): 1}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopIndexedSet__dtor	disp_only_stock={('lwz', 5252): 1, ('lwz', 5256): 1, ('stw', 0): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedSet__deleting_dtor	disp_only_stock={('lwz', 5200): 1, ('lwz', 5204): 1, ('stw', 0): 1}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__dtor	disp_only_stock={('lwz', 4076): 1, ('lwz', 4084): 1, ('stw', 0): 1, ('lwz', 4088): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__deleting_dtor	disp_only_stock={('lwz', 4008): 1, ('lwz', 4016): 1, ('stw', 0): 1, ('lwz', 4020): 1}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__dtor	disp_only_stock={('lwz', 3904): 1, ('lwz', 3928): 1, ('stw', 0): 1, ('lwz', 3932): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__deleting_dtor	disp_only_stock={('lwz', 3836): 1, ('lwz', 3860): 1, ('stw', 0): 1, ('lwz', 3864): 1}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__dtor	disp_only_stock={('lwz', 3756): 1, ('lwz', 3772): 1, ('stw', 0): 1, ('lwz', 3776): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__deleting_dtor	disp_only_stock={('lwz', 3688): 1, ('lwz', 3704): 1, ('stw', 0): 1, ('lwz', 3708): 1}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
