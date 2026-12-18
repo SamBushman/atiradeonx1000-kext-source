@@ -43,7 +43,7 @@ def load_macho(path):
 class Image:
     def __init__(self, path):
         self.d, self.segs, self.syms = load_macho(path)
-        self.cs = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32 + capstone.CS_MODE_BIG_ENDIAN)
+        self.cs = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32 + capstone.CS_MODE_BIG_ENDIAN); self.cs.skipdata = True; self.cs.skipdata_setup = ('.data', None, None)     # switch tables sit inside the function: do not stop at them
         self.addrs = sorted(self.syms)
     def byte(self, a):
         for vm, vs, fo, fs, _nm in self.segs:
@@ -84,7 +84,48 @@ class State:
 class Solver:
     def __init__(self, img, func_entry, func_end, relax=False):
         self.relax = relax; self.img = img; self.entry = func_entry; self.end = func_end; self.ins = img.insns(func_entry, func_end)
-        self.nfresh = 0
+        self.nfresh = 0; self.jt_targets = self._jt_targets()
+    def _jt_targets(self):
+        """possible bctr targets (switch tables): absolute words in the image pointing into this function + 'orphan leaders' (the instruction after an unconditional terminator that no direct edge reaches)."""
+        ins = self.ins; out = set()
+        if not any(i.mnemonic == 'bctr' for i in ins.values()): return out
+        for vm, vs, fo, fs, nm in self.img.segs:
+            if nm != '__TEXT': continue
+            for o in range(0, min(fs, vs) - 3, 4):
+                w = int.from_bytes(self.img.d[fo+o:fo+o+4], 'big')
+                if self.entry <= w < self.end and w % 4 == 0 and w in ins: out.add(w)
+        reach = set(); work = [self.entry]
+        while work:
+            a = work.pop()
+            if a in reach or a not in ins: continue
+            reach.add(a); x = ins[a]; mn = x.mnemonic
+            if mn in ('blr', 'bctr'): continue
+            if mn in ('b', 'ba'): work.append(int(x.op_str, 0)); continue
+            if mn.startswith('b') and mn not in ('bl', 'bla', 'bctrl', 'blrl') and not mn.endswith('lr'):
+                g = re.search(r'(0x[0-9a-f]+)$', x.op_str)
+                if g: work.append(int(g.group(1), 16))
+            work.append(a + 4)
+        prev = None
+        for a in sorted(ins):
+            if prev is not None and prev in ins and ins[prev].mnemonic in ('b', 'ba', 'blr', 'bctr') and a not in reach: out.add(a)
+            prev = a
+        return out
+    def _tab(self, ra, rb):
+        """(base, index) when one operand is a constant image address outside __DATA (a switch table) and the other is symbolic"""
+        a = z3.simplify(ra); b = z3.simplify(rb)
+        for base, idx in ((a, b), (b, a)):
+            if z3.is_bv_value(base) and not z3.is_bv_value(idx):
+                v = base.as_long()
+                if self.img.byte(v) is not None and not self.img.is_data(v) and v % 4 == 0: return v, idx
+        return None
+    def _lookup(self, st, base, idx):
+        n = 0
+        while n < 256 and self.img.byte(base + 4 * n) is not None and self.img.byte(base + 4 * n + 3) is not None: n += 1
+        words = [int.from_bytes(bytes(self.img.byte(base + 4 * i + k) for k in range(4)), 'big') for i in range(n)]
+        e = BV(words[-1]); 
+        for i in range(n - 2, -1, -1): e = z3.If(idx == BV(4 * i), BV(words[i]), e)
+        st.cons.append(z3.And(z3.ULT(idx, BV(4 * n)), (idx & BV(3)) == BV(0)))
+        return e
     def addc(self, st, cond):
         if self.relax:
             if not hasattr(st, 'soft'): st.soft = []
@@ -168,6 +209,16 @@ class Solver:
         elif op == 'slw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[1])] << (r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'srw': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), z3.LShR(r[R(o[1])], r[R(o[2])] & BV(0x1f)), BV(0)))
         elif op == 'sraw': wr(o[0], r[R(o[1])] >> z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[2])] & BV(0x1f), BV(31)))
+        elif op in ('adde', 'adde.', 'addze', 'addme', 'subfe', 'subfze'):    # carry-in modelled as a free bit (sound for reachability)
+            ca = z3.ZeroExt(31, z3.Bool('ca%x' % pc) == z3.BoolVal(True)) if False else z3.If(z3.Bool('ca%x_%d' % (pc, self.nfresh)), BV(1), BV(0)); self.nfresh += 1
+            if op.startswith('adde'): wr(o[0], r[R(o[1])] + r[R(o[2])] + ca)
+            elif op == 'addze': wr(o[0], r[R(o[1])] + ca)
+            elif op == 'addme': wr(o[0], r[R(o[1])] + ca - BV(1))
+            elif op == 'subfe': wr(o[0], ~r[R(o[1])] + r[R(o[2])] + ca)
+            else: wr(o[0], ~r[R(o[1])] + ca)
+            if op.endswith('.'): self.setcr(st, 0, r[R(o[0])], BV(0), True)
+        elif op in ('orc', 'orc.'): wr(o[0], r[R(o[1])] | ~r[R(o[2])]); self.setcr(st, 0, r[R(o[0])], BV(0), True) if op.endswith('.') else None
+        elif op == 'slw.': wr(o[0], z3.If(z3.ULT(r[R(o[2])] & BV(0x3f), BV(32)), r[R(o[1])] << (r[R(o[2])] & BV(0x1f)), BV(0))); self.setcr(st, 0, r[R(o[0])], BV(0), True)
         elif op == 'subfic': wr(o[0], BV(int(o[2], 0)) - r[R(o[1])])
         elif op == 'lwarx':
             ea = (r[R(o[2])] if o[1] in ('0', 'r0') else r[R(o[1])] + r[R(o[2])]); wr(o[0], self.load(st, ea, 4)); st.resv = ea
@@ -220,6 +271,8 @@ class Solver:
             ea = self.ea_of(st, o[1]); n = {'w': 4, 'b': 1, 'h': 2}[op[1]]; v = self.load(st, ea, n)
             wr(o[0], z3.ZeroExt(32 - 8 * n, v) if op != 'lha' else sx(v, 16))
             if op.endswith('u'): r[R(re.match(r'.*\((r\d+)\)', o[1]).group(1))] = z3.simplify(ea)
+        elif op == 'lwzx' and o[1] != 'r0' and self._tab(r[R(o[1])], r[R(o[2])]) is not None:
+            wr(o[0], self._lookup(st, *self._tab(r[R(o[1])], r[R(o[2])])))
         elif op in ('lwzx', 'lbzx', 'lhzx', 'lhax'):
             ea = r[R(o[1])] + r[R(o[2])] if o[1] != 'r0' else r[R(o[2])]; n = {'w': 4, 'b': 1, 'h': 2}[op[1]]; v = self.load(st, ea, n)
             wr(o[0], z3.ZeroExt(32 - 8 * n, v) if op != 'lhax' else sx(v, 16))
@@ -274,7 +327,18 @@ class Solver:
             return [(s1, t), (s2, nx)]
         elif op == 'blr': return [(st, None)]
         elif op in ('b', 'ba'): return [(st, int(a, 0))]
-        elif op == 'bctr': return [(st, None)]
+        elif op == 'bctr':
+            ctr = z3.simplify(st.ctr)
+            if z3.is_bv_value(ctr):
+                t = ctr.as_long(); return [(st, t)] if t in self.ins else [(st, None)]
+            outs = []; sol = z3.Solver(); sol.set('timeout', 4000); sol.add(*st.cons)
+            for _ in range(64):
+                if sol.check() != z3.sat: break
+                v = sol.model().eval(ctr, model_completion=True).as_long(); sol.add(ctr != BV(v))
+                if v in self.ins and v % 4 == 0 and self.entry <= v < self.end:
+                    s2 = st.copy(); s2.cons.append(ctr == BV(v)); outs.append((s2, v))
+            if not outs and self.relax: outs = [(st.copy(), t) for t in sorted(self.jt_targets)[:64]]     # relaxed: any switch-table target
+            return outs or [(st, None)]
         elif re.match(r'^b(eq|ne|lt|gt|le|ge|nl|ng)lr(\+|-)?$', op):          # conditional return: taken ends the path
             cri = int(o[0][2:]) if o else 0; k = op[1:3]
             lt, gt, eq = [self.crbit(st, cri, j) for j in (0, 1, 2)]
@@ -296,7 +360,8 @@ class Solver:
         succ = {}
         for a, x in self.ins.items():
             mn = x.mnemonic; nx = a + 4; out = []
-            if mn in ('blr', 'bctr'): out = []
+            if mn == 'blr': out = []
+            elif mn == 'bctr': out = sorted(self.jt_targets)
             elif mn in ('b', 'ba'): out = [int(x.op_str, 0)]
             elif mn.startswith('b') and mn not in ('bl', 'bla', 'bctrl', 'blrl') and not mn.endswith('lr'):
                 g = re.search(r'(0x[0-9a-f]+)$', x.op_str); out = [nx] + ([int(g.group(1), 16)] if g else [])
@@ -370,10 +435,9 @@ class Solver:
                 try: succ = self.step(st, self.ins[pc])
                 except Unsupported as e: reason = reason or 'unsupported: %s' % e; break
                 except (KeyError, ValueError) as e: reason = reason or 'operand: %s' % e; break
-                if len(succ) == 2:
-                    s1, t1 = succ[0]; s2, t2 = succ[1]
+                if len(succ) >= 2:
                     ok = []
-                    for s_, t_ in ((s1, t1), (s2, t2)):
+                    for s_, t_ in succ:
                         sv = z3.Solver(); sv.set('timeout', 5000); sv.add(*s_.cons)
                         if sv.check() != z3.unsat: ok.append((s_, t_))
                     for s_, t_ in ok[1:]: work.append((s_, t_))
@@ -529,6 +593,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     ln = ['# %s block %x: solver model (solve_reach.py, stock-replay verified); arena 0x%x; one node per pointer target' % (fn, blk, ARENA_LO)]
     names = {b: 'SR_%s_%x_N%d' % (safe, blk, i) for i, b in enumerate(bl)}
     for i, b in enumerate(bl):
+        if b & 3: ln.append('# UNALIGNED-BASE 0x%x: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state' % b)
         end = bl[i+1] if i + 1 < len(bl) else b + 0x40
         size = max(8, min(end - b, 0x400)); fl = []
         for w in sorted(words):

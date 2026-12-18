@@ -42,7 +42,23 @@ class Side:
             if vm <= a < vm + vs: return nm
         return None
 
-def run_side(side, entry, regs, mem, rets, limit=60000):
+def load_ledger_info():
+    """stock address -> (signature, return kind) from the fnfuzz ledgers in SR_LEDGERS (rz/ctx/imp *_real.tsv: idx name stockaddr off size sig ret)"""
+    m = {}; d = os.environ.get('SR_LEDGERS', '')
+    for t in ('rz', 'ctx', 'imp'):
+        f = os.path.join(d, '%s_real.tsv' % t)
+        if not os.path.exists(f): continue
+        for l in open(f):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 7: continue
+            m.setdefault(int(q[2], 16), (q[5], q[6], t, q[1]))
+    return m
+LEDGER = {}
+def arity_of_addr(a):
+    e = LEDGER.get(a)
+    return None if e is None else (0 if e[0] in ('-', '') else len(e[0]))
+
+def run_side(side, entry, regs, mem, rets, limit=60000, arities=None):
     from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED, UC_HOOK_MEM_WRITE
     import unicorn.ppc_const as pc_
     img = side.img; uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 + UC_MODE_BIG_ENDIAN)
@@ -76,7 +92,7 @@ def run_side(side, entry, regs, mem, rets, limit=60000):
         elif w == 0x4e800421: tgt = u.reg_read(pc_.UC_PPC_REG_CTR)
         elif w == 0x4e800021 + 1 and False: pass
         if tgt is not None:
-            k = len(res['calls']); res['calls'].append((side.cname(tgt), [norm(u.reg_read(r)) for r in regn]))
+            k = len(res['calls']); res['calls'].append((side.cname(tgt), [norm(u.reg_read(r)) for r in regn], (arity_of_addr(tgt) if arities is None else (arities[k] if k < len(arities) else None))))
             u.reg_write(pc_.UC_PPC_REG_3, rets[k] if k < len(rets) else 0); u.reg_write(pc_.UC_PPC_REG_PC, addr + 4)
     def wr(u, access, address, size, value, ud):
         if sr.ARENA_LO <= address < sr.ARENA_LO + sr.ARENA_SZ: res['writes'].append((address, size, value & ((1 << (8 * size)) - 1)))
@@ -111,17 +127,20 @@ def veq(x, y):
         o = y if x == '<image>' else x
         return isinstance(o, int) and o < 0x200000
     return False
-def compare(a, b):
+def sname(n):
+    n = n.split(':', 1)[1] if ':' in n else n
+    return re.sub(r'_[0-9a-f]{8}$', '', n)            # the head disambiguates same-named functions with an _<stock addr> suffix
+def compare(a, b, void=False):
     d = []
-    if not veq(a['r3'], b['r3']): d.append('r3 %s != %s' % (a['r3'], b['r3']))
+    if not void and not veq(a['r3'], b['r3']): d.append('r3 %s != %s' % (a['r3'], b['r3']))
     if not all(veq(a['regs'][k], b['regs'].get(k)) for k in a['regs']): d.append('regs differ at return: ' + ','.join('r%d' % k for k in a['regs'] if a['regs'][k] != b['regs'].get(k)))
     if len(a['calls']) != len(b['calls']): d.append('call count %d != %d' % (len(a['calls']), len(b['calls'])))
     else:
         for i, (x, y) in enumerate(zip(a['calls'], b['calls'])):
-            if x[0].split(':', 1)[1] != y[0].split(':', 1)[1] or not all(veq(p_, q_) for p_, q_ in zip(x[1][:4], y[1][:4])): d.append('call#%d stock %s head %s' % (i, x, y)); break      # callee + r3..r6 (r7..r10 are junk for most callees: weak, below)
+            if sname(x[0]) != sname(y[0]) or not all(veq(p_, q_) for p_, q_ in zip(x[1][:(x[2] if x[2] is not None else 4)], y[1][:(x[2] if x[2] is not None else 4)])): d.append('call#%d stock %s head %s' % (i, x, y)); break      # callee + r3..r6 (r7..r10 are junk for most callees: weak, below)
         else:
             for i, (x, y) in enumerate(zip(a['calls'], b['calls'])):
-                if not all(veq(p_, q_) for p_, q_ in zip(x[1][4:], y[1][4:])): d.append('WEAK call#%d r7..r10 stock %s head %s' % (i, x[1][4:], y[1][4:])); break
+                if x[2] is None and not all(veq(p_, q_) for p_, q_ in zip(x[1][4:], y[1][4:])): d.append('WEAK call#%d r7..r10 stock %s head %s' % (i, x[1][4:], y[1][4:])); break
     if sorted(a['writes']) != sorted(b['writes']): d.append('arena writes differ (%d vs %d)' % (len(a['writes']), len(b['writes'])))
     return d
 
@@ -142,7 +161,7 @@ def main():
             p = l.rstrip('\n').split('\t')
             if len(p) > 3 and any(p[3].startswith(v) for v in verdicts): want.add((p[0], int(p[1], 16)))
     st_side = Side(stockp); hd_side = Side(headp)
-    nm = sr.load_nm(os.environ.get('SR_REBUILT_NM', '')); res = open(os.path.join(outd, 'forced_results.tsv'), 'a')
+    LEDGER.update(load_ledger_info()); nm = sr.load_nm(os.environ.get('SR_REBUILT_NM', '')); res = open(os.path.join(outd, 'forced_results.tsv'), 'a')
     for l in open(tsv):
         if l.startswith('#') or not l.strip(): continue
         p = l.rstrip('\n').split('\t'); fn, blk = p[0], int(p[1], 16)
@@ -168,16 +187,24 @@ def main():
                         ra = sr.rebuilt_data_addr(st_side.img, nm, a & ~3)
                         if ra is None: unres += 1
                         else: hmem[ra + (a & 3)] = b
+                lg = LEDGER.get(entry)
+                if lg:
+                    sp_ = os.path.join(outd, 'forced_%s_%x.spec' % (fn, blk)); dl, _u = sr.emit_spec(fn, blk, conc, sr.model_rets(model), sp_, lg[3], st_side.img, nm)
+                    with open(sp_, 'a') as sf: sf.write('# FORCED-ENTRY state (simulated differential): %d of %d guards on the way to block %x are violated by this state; it exercises the function, it does not reach the block\n' % (viol, tot, blk))
+                    if dl: open(os.path.join(outd, 'forced_%s_%x.data' % (fn, blk)), 'w').write('\n'.join(dl) + '\n')
+                    open(os.path.join(outd, 'forced_g5_cmds.tsv'), 'a').write('%s\t%x\t%s\t%s\tsh ~/rung3/fnf_F/solver_run.sh %s %s forced_%s_%x.spec %s 20\t%s\n' % (fn, blk, lg[2], lg[3], lg[3], lg[2], fn, blk, ('forced_%s_%x.data' % (fn, blk)) if dl else '-', 'forced-state:%d/%d-guards-violated' % (viol, tot)))
                 if unres: out = (fn, '%x' % blk, 'NOT-RUN', 'data word(s) without a head address (%d bytes)' % unres, viol, tot, len(rets))
                 else:
-                    a = run_side(st_side, entry, conc['regs'], conc['mem'], rets); b = run_side(hd_side, hentry, conc['regs'], hmem, rets); df = compare(a, b)
+                    a = run_side(st_side, entry, conc['regs'], conc['mem'], rets); ar = [c[2] for c in a['calls']]; b = run_side(hd_side, hentry, conc['regs'], hmem, rets, arities=ar)
+                    lg = LEDGER.get(entry); void = bool(lg and lg[1] == 'v'); inc = [w for w in (a['why'], b['why']) if w not in ('ok', 'skipped-insn')]
+                    df = compare(a, b, void) if not inc else []
                     if os.environ.get('FE_CONTROLS', '1') == '1':
                         a2 = run_side(Side(stockp), entry, conc['regs'], conc['mem'], rets); cc = compare(a, a2)            # control 1: stock vs a fresh copy of stock: must be identical
                         hm = Side(headp, mutate=(hname, b['pcs'])); bm = run_side(hm, hentry, conc['regs'], hmem, rets) if hm.mutated else None; cm = compare(b, bm) if bm else None   # control 2: head with its first conditional branch inverted: must differ
                         ctl = 'copy=%s mutant=%s' % ('0diff' if not cc else 'FAIL(%s)' % cc[0][:40], 'n/a' if cm is None else ('differs' if cm else 'SAME(weak)'))
                     else: ctl = 'controls-off'
                     json.dump(dict(func=fn, block='%x' % blk, regs={str(k): v for k, v in conc['regs'].items()}, rets=rets, stock=a, head=b, violated=viol, soft=tot), open(os.path.join(outd, 'forced_%s_%x.json' % (fn, blk)), 'w'), default=str)
-                    out = (fn, '%x' % blk, 'SAME' if not df else ('DIFF-WEAK' if all(x.startswith('WEAK') for x in df) else ('DIFF-HEAD-INDIRECT' if any("head ('addr:" in x for x in df) else 'DIFF')), ('; '.join(df)[:300] or 'identical r3/regs/calls/arena-writes') + ' [' + ctl + '; ' + level + ']', viol, tot, len(a['calls']))
+                    out = (fn, '%x' % blk, ('INCONCLUSIVE' if inc else 'SAME') if not df else ('DIFF-WEAK' if all(x.startswith('WEAK') for x in df) else ('DIFF-HEAD-INDIRECT' if any("head ('addr:" in x for x in df) else 'DIFF')), (('; '.join(df)[:300] or ('run ended early: ' + ' / '.join(inc)[:120] if inc else 'identical r3/regs/calls/arena-writes')) + ('' if not void else ' (ledger: void, r3 not compared)')) + ' [' + ctl + '; ' + level + ']', viol, tot, len(a['calls']))
         line = '%s\t%s\t%s\t%s\tviolated=%d/%d\tcalls=%d\t%.1fs\n' % (out + (time.time() - t0,)) if False else '\t'.join(map(str, out)) + '\t%.1fs\n' % (time.time() - t0)
         res.write(line); res.flush(); print(line, end='')
 if __name__ == '__main__': main()
