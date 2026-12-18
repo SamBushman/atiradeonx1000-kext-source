@@ -75,6 +75,8 @@ def _load_short(R):
             if len(q) >= 2 and not l.startswith('#'): SHORT.add((q[0], int(q[1], 16)))
 SIMTIER = {}
 SPECCL = {}
+STALE = {}
+IMG2 = {}
 EXCT = {}
 def _load_two(R, fn, dst):
     p = os.path.join(R, 'Userspace', 'proof_inputs', fn)
@@ -106,7 +108,7 @@ def main():
     _load_excl(R); _load_ctlpend(R)
     _load_noctl(R)
     _load_notes(R)
-    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL)
+    _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -372,6 +374,10 @@ def main():
             f['notes'].append(NOCTL[(f['corpus'], f['name'])]); st = 'NOT-ESTABLISHED'
         if (f['corpus'], f['name']) in SIMTIER: f['notes'].append(SIMTIER[(f['corpus'], f['name'])]); f['sim'] = True
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
+        kk = (f['corpus'], f['name'])
+        if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
+        if st in CLOSED and f['corpus'] == 'libGLProgrammability':
+            f['notes'].append(('closed on glprog image d230ada0 (%s)' % IMG2[kk]) if kk in IMG2 else 'proved on image b7f2a7aa; identical instruction stream on d230ada0 (G diff c4eed96b: only _PopEofSrc and _yylex_CPP differ)')
         if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
         if (f['corpus'], f['name']) in NOTES: f['notes'].append(NOTES[(f['corpus'], f['name'])])
         if (f['corpus'], f['name']) in EXCL:
