@@ -64,8 +64,6 @@
 63	_op_logand	-	-	-	-	-
 64	_op_eq	-	-	-	-	-
 70	_op_mod	-	-	-	-	-
-71	_PopEofSrc	-	-	-	-	-
-72	_ChkCorrectElseNesting	-	-	-	-	-
 73	_ResetPreprocessor	-	-	-	-	-
 74	_mem_AddCleanup	-	-	-	-	-
 75	_PushScope	-	-	-	-	-
@@ -91,7 +89,6 @@
 96	TParseContext__globalErrorCheck	-	-	-	-	-
 97	TParseContext__voidErrorCheck	-	-	-	-	-
 98	__ZN13TParseContext14boolErrorCheckEiRK11TPublicType	-	-	-	-	-
-99	GetGlobalPoolAllocator	-	-	-	-	-
 100	SetGlobalPoolAllocatorPtr	-	-	-	-	-
 101	GetCompilerPoolAllocator	-	-	-	-	-
 102	__ZN14TPoolAllocatorC4Ebii	-	-	-	-	-
@@ -243,11 +240,9 @@
 248	_InterpreterTestCR	-	-	-	-	-
 249	_InterpreterTextureSamplerInitialise	-	-	-	-	-
 250	_InterpreterTextureSamplerSampleTexel1D	-	-	-	-	-
-251	_InterpreterTextureSamplerSampleTexel2D	-	-	-	-	-
 252	_InterpreterTextureSamplerSampleTexel3D	-	-	-	-	-
 253	_InterpreterTextureSamplerWrapCoordinate	-	-	-	-	-
 254	_InterpreterTextureSamplerCalculateLambda1D	-	-	-	-	-
-255	_InterpreterTextureSamplerCalculateLambda2D	-	-	-	-	-
 256	_InterpreterTextureSamplerCalculateLambda3D	-	-	-	-	-
 257	_InterpreterTextureSamplerSampleTexel1DFromLevel	-	-	-	-	-
 258	_InterpreterTextureSamplerSampleTexel2DFromLevel	-	-	-	-	-
@@ -265,7 +260,6 @@
 270	_InterpreterNoiseGeneratorCalculate2D	-	-	-	-	-
 271	_InterpreterNoiseGeneratorCalculate3D	-	-	-	-	-
 272	_InterpreterRasterOpMachineInitialise	-	-	-	-	-
-273	_InterpreterRasterOpMachine_DepthTest	-	-	-	-	-
 274	_InterpreterRasterOpMachine_DepthAndStencilTest	-	-	-	-	-
 275	_InterpreterRasterOpMachine_LogicOp	-	-	-	-	-
 276	_InterpreterRasterOpMachine_BufferMask	-	-	-	-	-
@@ -305,7 +299,6 @@
 310	_PPCTextureSamplerSampleTexel2DRTCNO	-	-	-	-	-
 311	_PPCTextureSamplerSampleTexelRECTRTCNO	-	-	-	-	-
 312	_PPCTextureSamplerWrapCoordinates1DRTCAV	-	-	-	-	-
-313	_PPCTextureSamplerWrapCoordinates2DRTCAV	-	-	-	-	-
 314	_PPCTextureSamplerWrapCoordinates3DRTCAV	-	-	-	-	-
 315	_PPCTextureSamplerSampleTexel1DRTCAV	-	-	-	-	-
 316	_PPCTextureSamplerSampleTexel2DRTCAV	-	-	-	-	-
@@ -466,6 +459,7 @@
 472	__ZNSsC4ERKSsmm	-	-	-	-	-
 473	__ZNSsC4ERKSsmmRKSaIcE	-	-	-	-	-
 474	__ZNSsC4EPKcmRKSaIcE	-	-	-	-	-
+475	__ZNSsC4EPKcRKSaIcE	-	-	-	-	-
 476	__ZNSsC4EmcRKSaIcE	-	-	-	-	-
 477	__ZNSs6assignEmc	-	-	-	-	-
 478	__ZNSsaSEc	-	-	-	-	-
@@ -483,11 +477,18 @@
 490	__ZNSspLEPKc	-	-	-	-	-
 491	__ZNSs6appendERKSs	-	-	-	-	-
 492	__ZNSs6appendERKSsmm	-	-	-	-	-
+493	__ZNSs6appendEPKcm	-	-	-	-	-
 494	__ZNSs6appendEmc	-	-	-	-	-
 495	std__string__push_back	-	-	-	-	-
 496	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEmc	-	-	-	-	-
+497	__ZNSs6insertEmPKc	-	-	-	-	-
+498	__ZNSs6insertEmmc	-	-	-	-	-
 499	__ZNSs6insertEN9__gnu_cxx17__normal_iteratorIPcSsEEc	-	-	-	-	-
 500	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	-	-	-	-	-
+501	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	-	-	-	-	-
+502	__ZNSs7replaceEmmPKc	-	-	-	-	-
+503	__ZNSs7replaceEmmmc	-	-	-	-	-
+504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	-	-	-	-	-
 505	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	-	-	-	-	-
 506	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKc	-	-	-	-	-
 508	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	-	-	-	-	-
@@ -506,13 +507,18 @@
 521	__ZNKSs16find_last_not_ofEPKcm	-	-	-	-	-
 522	__ZNKSs16find_last_not_ofEcm	-	-	-	-	-
 523	__ZNKSs7compareERKSs	-	-	-	-	-
+524	__ZNKSs7compareEPKc	-	-	-	-	-
+525	__ZNSs4_Rep8_M_cloneERKSaIcEm	-	-	-	-	-
 526	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_	-	-	-	-	-
 527	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_	-	-	-	-	-
 528	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_	-	-	-	-	-
 529	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	-	-	-	-	-
+530	__ZN9__gnu_cxxeqIPKcSsEEbRKNS_17__normal_iteratorIT_T0_EES8_	-	-	-	-	-
 531	__ZNSsC4IPcEET_S1_RKSaIcE	-	-	-	-	-
 532	__ZNSsC4IPKcEET_S2_RKSaIcE	-	-	-	-	-
 533	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPcSsEEEET_S4_RKSaIcE	-	-	-	-	-
+534	__ZNSsC4IN9__gnu_cxx17__normal_iteratorIPKcSsEEEET_S5_RKSaIcE	-	-	-	-	-
+535	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	-	-	-	-	-
 536	__ZSt13__destroy_auxIPSsEvT_S1_12__false_type	-	-	-	-	-
 537	__ZNSt24__default_alloc_templateILb1ELi0EE17_S_freelist_indexEm	-	-	-	-	-
 538	__ZNSt24__default_alloc_templateILb1ELi0EE5_LockC4Ev	-	-	-	-	-
@@ -548,6 +554,8 @@
 571	___cxa_get_globals_fast	-	-	-	-	-
 572	_read_uleb128_97c1a3ec	-	-	-	-	-
 573	_read_sleb128_97c1a41c	-	-	-	-	-
+574	_extract_cie_info	-	-	-	-	-
+575	___frame_state_for	-	-	-	-	-
 576	_uw_update_context	-	-	-	-	-
 577	_init_dwarf_reg_size_table	-	-	-	-	-
 578	_read_uleb128_97c1c41c	-	-	-	-	-
@@ -566,6 +574,7 @@
 591	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4EPKcRKS2_	-	-	-	-	-
 592	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_	-	-	-	-	-
 595	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep8_M_cloneERKS2_m	-	-	-	-	-
+597	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep9_S_createEmRKS2_	-	-	-	-	-
 598	std___Rb_tree_base_iterator___M_decrement	-	-	-	-	-
 599	std___Rb_tree_rebalance	-	-	-	-	-
 600	__ZN5TTypeD1Ev	-	-	-	-	-
@@ -574,7 +583,6 @@
 603	TType__isVector	-	-	-	-	-
 604	__ZN5TType7setTypeE10TBasicTypeibbi	-	-	-	-	-
 605	__ZN5TType7setTypeE10TBasicTypeibPS_	-	-	-	-	-
-606	TType__setTypeName	-	-	-	-	-
 607	TType__setFieldName	-	-	-	-	-
 608	TType__changeQualifier	-	-	-	-	-
 609	TType__getNominalSize	-	-	-	-	-
@@ -632,7 +640,9 @@
 685	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	-	-	-	-	-
 686	std__vector_int_pool_allocator_int_____M_insert_aux	-	-	-	-	-
 688	__ZN13TShHandleBaseD1Ev	-	-	-	-	-
+689	__ZN13TShHandleBaseD0Ev	-	-	-	-	-
 690	__ZN9TCompilerD1Ev	-	-	-	-	-
+691	__ZN9TCompilerD0Ev	-	-	-	-	-
 692	TCompiler__getNewCompilationAllocator	-	-	-	-	-
 693	__ZNSt12domain_errorD1Ev	-	-	-	-	-
 694	__ZNSt16invalid_argumentD1Ev	-	-	-	-	-

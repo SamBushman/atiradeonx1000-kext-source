@@ -7,7 +7,7 @@ Inputs are the output of Tests/userspace/fnfuzz_solo_compare.py (lines `DIFF nam
 is not listed is the one with 0 differing trials. head = stock-solo vs head-solo, copy = stock vs byte copy of stock (control: must be 0), rot = stock vs head with the
 ledger offsets rotated by one row (control: must differ). Writes `DIFF/SAMEDIFF/ROTDIFF <run-id> name` lines and one manifest row; proof_ledger.py then derives per row:
 copy differs -> UNCOVERED (stock differs from its own copy), head DIFF -> NOT-ESTABLISHED unless classified, agree + clean copy + differing rot (+ full block coverage) -> VERIFIED-DIFFERENTIAL."""
-import argparse, os, re, shutil
+import argparse, os, re, shutil, sys
 
 
 def diffs(path):
@@ -29,7 +29,11 @@ def from_verdicts(a):
     # in-process format has columns id name verdict common informative n14_excluded control_differ mismatch_differ real_differ (9); older has 8 (control at 5)
     sh = 1 if (hdr and len(hdr) >= 9) else 0
     if sh:   # in-process verdicts: only AGREE / DIFF rows are evidence; AGREE with < 50 common trials and every UNCOVERED-*/NO-ROT-CONTROL-* row is left out of the run
-        rows = [r for r in rows if r[2] == 'DIFF' or (r[2] == 'AGREE' and int(r[4]) >= 50)]
+        for r in rows:   # strict: the verdict column is taken exactly as F wrote it; nothing is inferred from the rot columns (Dec 17)
+            v = r[2]
+            if not (v in ('AGREE', 'DIFF') or v.startswith('UNCOVERED') or v.startswith('NO-ROT-CONTROL')): sys.exit('proof_solo_ingest: unknown verdict %r in row %s %s' % (v, r[0], r[1]))
+            if v == 'AGREE' and (int(r[4]) < 50 or int(r[6]) != 0 or int(r[7]) < 1 or int(r[8]) != 0): sys.exit('proof_solo_ingest: AGREE row %s %s violates informative>=50 / control_differ 0 / mismatch_differ>=1 / real_differ 0: %s' % (r[0], r[1], r[3:9]))
+        rows = [r for r in rows if r[2] == 'DIFF' or r[2] == 'AGREE']
         a.trials = str(min([int(r[4]) for r in rows if r[2] == 'AGREE'] + [150]))
     led = os.path.join(a.outdir, a.run_id + '_ledger.tsv')
     with open(led, 'w') as o:

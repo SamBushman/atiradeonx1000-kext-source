@@ -1,0 +1,13 @@
+id	name	trials_compared	differing	harness_DT	signal_flip_10v11_equal_digest	status_differs_other	other
+81	_RewindTokenStream	300	1	1	0	0	0
+225	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_	300	1	0	1	0	0
+259	_InterpreterTextureSamplerSampleTexel3DFromLevel	600	4	0	4	0	0
+295	_PPCRuntimeCompilerGetOffsetInRegister	299	2	2	0	0	0
+431	_RegisterVectorCanMerge	300	40	0	40	0	0
+491	__ZNSs6appendERKSs	300	72	0	72	0	0
+542	std____default_alloc_template_true_0____S_refill	300	218	218	0	0	0
+543	std____default_alloc_template_true_0___reallocate	300	50	0	0	50	0
+619	TType__setStructSize	300	3	0	0	3	0
+656	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	300	60	0	60	0	0
+664	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE9_M_mutateEmmm	300	15	0	15	0	0
+672	std__vector_TParameter_pool_allocator_TParameter_____M_insert_aux	300	2	0	2	0	0

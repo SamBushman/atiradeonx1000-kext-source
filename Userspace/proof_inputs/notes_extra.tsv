@@ -194,3 +194,4 @@ libGLProgrammability	_op_logand	full coverage in the rot17 rz coverage run (100 
 libGLProgrammability	_op_eq	full coverage in the rot17 rz coverage run (100 trials, seed offset 9000); already closed by static/semantic proof before that run, so it adds no closed count
 libGLProgrammability	__ZN9__gnu_cxxeqIPcSsEEbRKNS_17__normal_iteratorIT_T0_EES7_	full coverage in the rot17 rz coverage run (100 trials, seed offset 9000); already closed by static/semantic proof before that run, so it adds no closed count
 libGLProgrammability	__ZNSt24__default_alloc_templateILb1ELi0EE17_S_freelist_indexEm	full coverage in the rot17 rz coverage run (100 trials, seed offset 9000); already closed by static/semantic proof before that run, so it adds no closed count
+libGLProgrammability	GetGlobalPoolAllocator	Demoted Dec 17: UNCOVERED-always-signal in F 5db07972 (every trial ends in st 10 in both images); the earlier rot17 AGREE (2a54c981) was superseded

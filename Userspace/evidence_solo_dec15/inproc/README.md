@@ -5,3 +5,14 @@ Columns: id name verdict common informative n14_excluded control_differ mismatch
 Verdicts: AGREE (clean control, mismatch control differs, 0 real differences on the informative random trials; not a proof) | DIFF | NO-ROT-CONTROL-AGREE/-DIFF (real+sc complete, rotated control not yet run: NOT closed) | UNCOVERED-control-differs | UNCOVERED-mismatch-no-effect (rot shows 0 differences: rerun at full N pending) | UNCOVERED-status14 | UNCOVERED-few-informative | UNCOVERED-alarm-stub | UNCOVERED-no-trials (row not run by the harness in any of the 3 runs).
 Rotated controls complete (N=60 for rows after 21:15, up to 150 before). Rows with UNCOVERED-mismatch-no-effect: glprogb7_*_always_signal.txt = every trial ends in a signal (st 10/11) in both images, a rotation cannot differ: they stay unclosed (not AGREE); glprogb7_*_rot_rerun.txt = rerun at full N pending (updates follow). Raw AT/DT on G5.
 In-process import numbering is one name table for both images (stub_index), so FNFUZZ_NAMEID is not needed here.
+
+## Update (rz, rot17): columns rot1_differ / rot17_differ added
+`mismatch_differ` = differing trials of the one-row rotation (rot1) or, when rot1 showed none, of the 17-row rotation (rot17, N=60, only run for rows with rot1 = 0). A row closes if either rotation differs; the two columns say which. rz: rot17 closed 112 rows (AGREE 526 -> 638 of 707).
+`glprogb7_rz_d300_diff_classes.tsv`: the 12 DIFF rows at 300 trials: harness_DT = the harness's own DIFF line; signal_flip_10v11_equal_digest = both images fault, SIGBUS vs SIGSEGV, equal digest (the harness lists these as agreeing, my verdict script is stricter); status_differs_other = other status difference.
+
+## Update (ctx, imp: rot17 second rotation)
+Same rule as rz: mismatch control = rot1, or rot17 (N=60) where rot1 showed none. ctx: AGREE 425/479, DIFF 15. imp: AGREE 441/487, DIFF 14. Imp rot17 output was written by two concurrent launches (03:48, 03:51); a clean repeat (rot17r) is byte-identical after sorting, so the file is valid. few-informative rows (ctx 15, imp 20) are being rerun at N=400 (fi400), not yet merged.
+
+## Update (fi400 merged; CORRECTION: always-signal rows no longer AGREE)
+fi400 (few-informative rows rerun at N=400, same seeds) merged into real/sc/rot for rz, ctx, imp. Correction: the earlier pushes (2a54c981, 0129b7d5) counted always-signal rows (rz 8, ctx 30, imp 25) as AGREE once rot17 differed; every trial of those rows ends in a signal in both images, so they are now UNCOVERED-always-signal (rule: never AGREE). Result: rz AGREE 648/707, ctx 410/479, imp 435/487. New DIFF: imp row 433 (std::string compare, few-informative at N=60, differs at N=400): not yet classified.
+Unclosed by cause (rz/ctx/imp): no-trials 30/1/0, always-signal 8/31/27, alarm-stub 0/6/5, status14 0/2/1, mismatch-no-effect 8/13/4, control-differs 1/1/0.
