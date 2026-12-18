@@ -58,7 +58,12 @@ while st:
         if len(dn) != v['n']: v['n'] = len(dn); v['last'] = time.time()
         if v['p'].poll() is not None:
             if all(n in dn for n in v['names']): del st[k]; continue
-            v['last'] = time.time() - a.hard_timeout - 1   # shard exited early: treat as stalled, restart below
+            if v['p'].returncode == 0:   # clean exit: the tool skipped the remaining rows (no head function matched by name / no stock extent)
+                with open(v['of'], 'a') as o:
+                    for n in v['names']:
+                        if n not in dn: o.write('%s\t%s\tUNKNOWN\t0\t\t\ttool skipped row: no head function matched by name (ledger head_addr 0x0) or no stock extent\t-\n' % (a.corpus, n))
+                del st[k]; continue
+            v['last'] = time.time() - a.hard_timeout - 1   # shard died/crashed: treat as stalled, restart below
         if time.time() - v['last'] > a.hard_timeout:
             if v['p'].poll() is None: v['p'].kill(); v['p'].wait()
             rest = [n for n in v['names'] if n not in dn]

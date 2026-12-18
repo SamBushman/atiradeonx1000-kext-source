@@ -1,0 +1,2 @@
+#corpus	function	reason
+libGLProgrammability	_RegisterVectorCanMerge	real run glprogb7_inproc_rz DIFF classified by G (c058856b, gldptr_triage.tsv glprog_rz:431): all 15 differing trials fault on both sides with equal digests; stock faults first on lwz 16(r3) r3=0 (EA 0x10 PROTECTION), rebuilt first on lwz 16(r4) r4=0x59905794 (INVALID): same two loads in opposite order; FNFUZZ_REPAIR rerun 15/15 both still fault. EQUIVALENT = equal where neither side faults; fault order not compared

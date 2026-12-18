@@ -423,13 +423,24 @@ def main():
         for fnm in sorted(os.listdir(cd)):
             if fnm.startswith('results_') and fnm.endswith('.tsv'):
                 for q in read_tsv(os.path.join(cd, fnm)):
-                    if len(q) >= 6 and not q[0].startswith('#') and q[2] == 'EQUIVALENT': comp[(q[0], q[1])] = q[5]
+                    if len(q) >= 8 and not q[0].startswith('#') and q[2] == 'EQUIVALENT' and q[6].startswith('witness:') and q[7] not in ('-', '') and 'SURVIVORS' not in q[7] and 'no applicable' not in q[7]:
+                        comp[(q[0], q[1])] = (q[5], q[6], q[7])   # witness + full battery survived required
+    # accepted real-run DIFFs (classified as faulting-access-order effects only; EQUIVALENT = equal on all inputs where neither side faults)
+    acc = set()
+    _ap = os.path.join(cd, 'diff_accepted.tsv')
+    if os.path.exists(_ap):
+        for q in read_tsv(_ap):
+            if len(q) >= 2 and not q[0].startswith('#'): acc.add((q[0], q[1]))
     changed = True
     while changed and comp:
         changed = False
-        for k, cond in comp.items():
+        for k, (cond, wit, bat) in comp.items():
             f = fn.get(k)
             if f is None or f['state'] in CLOSED or f['state'] == 'DEVIATION-TESTED': continue
+            _rn = ' '.join(f['notes'])
+            _m = re.search(r'runs: (\S+)', _rn)
+            if not _m or ('AGREE' not in _m.group(1) and k not in acc): continue                  # needs >= 1 agreeing real run
+            if '=DIFF' in _m.group(1) and k not in acc: continue                # a conflicting real run blocks ingest unless classified fault-order only
             internal = []
             for tok in [t.strip() for t in cond.split(';') if t.strip()]:
                 if tok.startswith('import ') or tok.startswith('indirect call'): continue
@@ -437,7 +448,8 @@ def main():
             if all(fn.get((k[0], c)) is not None and fn[(k[0], c)]['state'] in CLOSED for c in internal):
                 f['state'] = 'PROVEN-SEMANTIC'; f['smt'] = 'EQUIVALENT-COMPOSITIONAL'
                 f['evid'].append('Userspace/proof_inputs/smt_comp/results_%s.tsv' % k[0])
-                f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order); closed GIVEN callees: %s' % (cond or 'none (leaf)'))
+                f['notes'] = [n_ for n_ in f['notes'] if not n_.startswith('UNREACHED-NOT-RUN')]   # the SMT proof covers every path, run or not
+                f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order; EQUIVALENT = equal on all inputs where neither side faults, fault order and which wild access faults first NOT compared; %s; mutant battery %s); closed GIVEN callees: %s%s' % (wit, bat, cond or 'none (leaf)', '; real-run DIFF accepted as faulting-access-order only (diff_accepted.tsv)' if k in acc else ''))
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)

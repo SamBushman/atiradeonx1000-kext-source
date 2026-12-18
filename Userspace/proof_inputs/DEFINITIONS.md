@@ -20,3 +20,7 @@ The ledger size is the Ghidra body size and can end before out-of-line blocks th
 `Userspace/proof_inputs/extent_check.tsv`, `extent_reach.tsv`). The true extent is the distance to the next function start (ledger rows plus Mach-O symbols of `__text`); only blocks the CFG reaches become leaders, so padding,
 jump tables and literal pools in the tail are not counted. Block maps are built with `proof_cov.py blocks --extent extent_check.tsv --corpus <C>`.
 A coverage run whose block map used the ledger size on a row with REACHES-BEYOND does not count: the row is COVERED-SHORT-EXTENT (not closed) until it is rerun with the true-extent map.
+
+
+## PROVEN-SEMANTIC (compositional SMT) - definition (coordinator decision Dec 18)
+EQUIVALENT means equal results/memory/call sequence on all inputs where neither side faults (no wild load/store). Memory-access ORDER and which wild access faults first are NOT compared (callee-condition caveat: fault order not compared). A row ingests only with: non-vacuity witness, full mutant battery killed, >= 1 agreeing real run, no conflicting real run (a real DIFF is accepted only when classified as faulting-access order only, listed in smt_comp/diff_accepted.tsv), all internal callees closed.
