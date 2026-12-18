@@ -4,3 +4,5 @@ ROTDIFF	glprog_solver_p46	ParseOperand__isWriteable
 ROTDIFF	glprog_solver_p46	ParseSymbol__SetParseTreeType
 ROTDIFF	glprog_solver_p46	RemoveAllTreeNodes
 ROTDIFF	glprog_solver_p46	TParseContext__constErrorCheck
+ROTDIFF	glprog_solver_p46	_DecLineNumber
+ROTDIFF	glprog_solver_p46	_FreeCPPStruct

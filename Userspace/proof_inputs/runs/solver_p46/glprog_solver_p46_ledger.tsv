@@ -4,3 +4,5 @@
 256	ParseSymbol__SetParseTreeType	-	-	-	-	-
 155	RemoveAllTreeNodes	-	-	-	-	-
 128	TParseContext__constErrorCheck	-	-	-	-	-
+127	_DecLineNumber	-	-	-	-	-
+65	_FreeCPPStruct	-	-	-	-	-

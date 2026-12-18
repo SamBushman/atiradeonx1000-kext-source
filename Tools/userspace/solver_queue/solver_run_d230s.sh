@@ -11,7 +11,8 @@ SPECDIR=${SPECDIR:-$HOME/rung3/fnf_F/d_solver/specs}; O=d_solver/out; mkdir -p $
 ST=/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib; GB=$HOME/rung3/us_d230ada0/sbs/libGLProgrammability.dylib; SC=$PWD/d_ctl/stock_copy.dylib
 L=d_inproc/ip_glprogd230_$T/real.tsv
 export FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_RUNINIT=1 FNFUZZ_NANCANON=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_LAZYSTOCK2=1 FNFUZZ_LISTDIFFS=2 FNFUZZ_ALARM_US=3000000
-export FNFUZZ_GRAPHSPEC=$SPECDIR/$SP FNFUZZ_ARENA_KB=512
+[ "$SP" != "-" ] && export FNFUZZ_GRAPHSPEC=$SPECDIR/$SP
+export FNFUZZ_ARENA_KB=512
 [ "$DF" != "-" ] && export FNFUZZ_DATA=$SPECDIR/$DF
 [ $T = imp ] && export FNFUZZ_NANMODE=1 FNFUZZ_INTERPOSE=1 FNFUZZ_IMPORT_NARGS=$PWD/nargs_glprog.tsv
 [ "$M" = sc ] && [ -n "$FNFUZZ_STUBFN" ] && FNFUZZ_STUBFN=$(echo "$FNFUZZ_STUBFN" | sed 's/\([0-9a-fA-F][0-9a-fA-F]*\)=[0-9a-fA-F][0-9a-fA-F]*:/\1=\1:/g') && export FNFUZZ_STUBFN   # sc control: the copy lives at stock offsets, so RADDR := SADDR (fork H fix: head RADDR left the copy un-stubbed and the control differed 100/100)
