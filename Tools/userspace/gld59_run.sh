@@ -3,6 +3,8 @@
 # ledgers gld59_{head,same,rot}.tsv in $HOME/rung3/gld59/ ; stock = proof_h/stockcopy_gld (md5 must be 5d63b5e3), head = swap_head/head/gld_ATIRadeonX1000GLDriver (bb5744bd)
 ulimit -u 280; T=${1:-100}; U=$HOME/rung3; D=$U/gld59; O=$D/out; mkdir -p $O; S=$U/proof_h/stockcopy_gld; H=$U/swap_head/head/gld_ATIRadeonX1000GLDriver; B=$U/fnf_F/fnfuzz_F344b
 md5 -q $S > $O/stock_md5.txt; md5 -q $H > $O/head_md5.txt; cp $S $O/stockcopy2
+# identity gate (Dec 18): abort + INVALID unless the head image is its own file mapped separately from the stock and its text differs from the stock text
+$U/gld59/image_identity $S $H gldAllocVertexBuffer > $O/identity.txt 2>&1 || { echo "INVALID: image identity gate failed, see $O/identity.txt" | tee $O/INVALID; exit 3; }
 ENVV="FNFUZZ_ALARM_US=3000000 FNFUZZ_TRIALLOG_EVERY=20"
 for L in head same rot; do
   sh $U/gleng_fz/rotate_crashlogs.sh 2>/dev/null

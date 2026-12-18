@@ -7,6 +7,8 @@
 ulimit -u 280; export PATH=/usr/local/bin:/usr/local/opt/ld64/bin:$PATH; U=$HOME/rung3; TAG=${1:?tag}; I=${2:?image}; D=${3:?ledgerdir}; T=${4:-100}; SET=${5:-changed}
 O=$U/gleng_rerun_${TAG}_$SET; mkdir -p $O; C=$U/proof_h/cov; S=$U/gleng_fz/GLEngine_stockcopy; Z=$U/gleng_fz; SFX=""; [ $SET = changed ] && SFX="_changed"
 cp $S $O/stockcopy; md5 -q $S > $O/stock_md5.txt; md5 -q $I > $O/image_md5.txt; sh $U/gleng_fz/rotate_crashlogs.sh 2>/dev/null
+# identity gate (Dec 18): the rebuilt side must be a different mapping whose memory text is its own file (not the stock, not a copy of it); abort + INVALID otherwise
+$HOME/rung3/gld59/image_identity $S $I gliAttachDrawable > $O/identity.txt 2>&1 || { echo "INVALID: image identity gate failed, see $O/identity.txt" | tee $O/INVALID; exit 3; }
 ENV="FNFUZZ_LISTCTX=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_ALARM_US=3000000 FNFUZZ_TRIALLOG_EVERY=20"
 for L in plain27 ctx30; do
   LED=$D/${L}_${TAG}${SFX}.tsv; BL=$C/gl_blocks.tsv; [ $L = ctx30 ] && BL=$C/gl_blocks_ctx30.tsv
