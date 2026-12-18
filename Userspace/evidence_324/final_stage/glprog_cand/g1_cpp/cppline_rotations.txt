@@ -1,0 +1,5 @@
+_CPPline vs head _CPPdefine: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the | 0 DIFF rows
+_CPPline vs head _eval: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the | 1 DIFF rows
+_CPPline vs head _CPPpragma: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the | 0 DIFF rows
+_CPPline vs head _CPPelse: fnfuzz: 1 functions, 150 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the | 1 DIFF rows
+LINE DONE

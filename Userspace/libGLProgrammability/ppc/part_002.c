@@ -1520,15 +1520,13 @@ int _PushEofSrc()
 int _PopEofSrc()
 {
   undefined4 *inputSrc;
-  undefined4 extraOut1;
   
   inputSrc = *(undefined4 **)(*(int *)PTR__cpp_a7b7c0a4 + 0x20);
   if (inputSrc[1] != ptrTo_eofScan_a7b7b010) {
     return inputSrc;
   }
   *(undefined4 *)(*(int *)PTR__cpp_a7b7c0a4 + 0x20) = *inputSrc;
-  _free(inputSrc);
-  return (undefined4 *)extraOut1;
+  return (undefined4 *)_free(inputSrc);   /* the stock tail-calls free: its r3 is the result (the corpus had an unassigned extraOut1 here); the only caller discards it */
 }
 
 /* _PrescanMacroArg @ 0x97b87d98 (276 bytes) */

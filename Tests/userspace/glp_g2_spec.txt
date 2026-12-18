@@ -1,0 +1,84 @@
+# glp_g2_spec.txt - fork G, Dec 17: group G2 of the 66 always-signal glprog rows (every trial faults because the global pool allocator cell `_gPollAllocThreadData` is NULL).
+# Environment, the same cells for stock and rebuilt (FNFUZZ_DATA data_glp2_b7.tsv): `_gPollAllocThreadData` -> a pool holder (P2HOLDER: pool with a 0x9000-byte page).
+type P2POOLPAGE 0x9000
+type P2POOL 0x40
+  set 0x04 0x8000
+  set 0x0c 0xf
+  set 0x10 0x8
+  set 0x14 0x10
+  ptr 0x1c P2POOLPAGE
+type P2HOLDER 0x10
+  ptr 0x00 P2POOL
+# characters: non-NUL ASCII words (a scanner stops at a NUL)
+type P2CHARS 0x80
+  pick 0x00 0x41424344 0x61626364 0x30313233
+  pick 0x04 0x41424344 0x61626364 0x30313233
+  pick 0x08 0x41424344 0x61626364 0x30313233
+  pick 0x0c 0x41424344 0x61626364 0x30313233
+  set 0x10 0x20202020
+  set 0x14 0x20202020
+  set 0x18 0x20202020
+  set 0x1c 0x20202020
+# a std::string representation (length, capacity, refcount, chars) and its object (one word = pointer to the chars, 12 bytes after the header)
+type P2STRREP 0x4000
+  set 0x00 0
+  set 0x04 0x3f00
+  set 0x08 0
+# preprocessor input source: +0 next, +4 scan pointer (== the eof marker for the pop branch)
+type P2INSRC 0x10
+  dval 0x04 ptrTo_eofScan_a7b7b010
+# ---- the rows
+func GetGlobalPoolAllocator
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TFunction__clone
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__addAssign
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__addConstantUnion
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__addLoop
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__addSwizzle
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__addSymbol
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TIntermediate__makeAggregate
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__getMVP
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__getPosition
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__getVertex
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__newAddressTemp
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__newReturnValue
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TPPStreamCompiler__newTemporary
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TType__setTypeName
+
+  gptr _gPollAllocThreadData P2HOLDER
+func TVariable__clone
+
+  gptr _gPollAllocThreadData P2HOLDER
+func __ZN7TSymbolC4ERKS_
+
+  gptr _gPollAllocThreadData P2HOLDER
+func yyparse
+
+  gptr _gPollAllocThreadData P2HOLDER
