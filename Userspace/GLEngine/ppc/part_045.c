@@ -370,7 +370,7 @@ void _gleFeedbackLinesFunc_body(glContext, unusedArg2, unusedArg3)
         } while (vertexEndThenRemainingVertices != 0);
       }
       if (((*(char *)(glContext + 0x4e18) == '\0') ||
-          (vertexCountThenClippedCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenClippedCount,forwardedF1ThenIntToDoubleBias), vertexCountThenClippedCount != 0)) &&
+          (vertexCountThenClippedCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenClippedCount), vertexCountThenClippedCount != 0)) &&
          (((clipFlags & 0xff) == 0 ||
           (vertexCountThenClippedCount = ((int (*)())_gleClipLines)(glContext,polygonList,vertexCountThenClippedCount,clipFlags & 0xff), vertexCountThenClippedCount != 0)))) {
         if ((vertexProgramThenFixedFunctionPath) && (*(char *)(glContext + 0x30aa) != '\0')) {
@@ -517,7 +517,7 @@ void _gleFeedbackLineStripFunc_body(glContext, unusedArg2, unusedArg3)
       }
       vertexEndThenListCount = (int)listCursor - (int)polygonList >> 2;
       if (((*(char *)(glContext + 0x4e18) == '\0') ||
-          (vertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexEndThenListCount,intToDoubleBiasThenForwardedF1), vertexEndThenListCount != 0)) &&
+          (vertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexEndThenListCount), vertexEndThenListCount != 0)) &&
          (((clipFlagsThenSegmentStart & 0xff) == 0 ||
           (vertexEndThenListCount = ((int (*)())_gleClipLines)(glContext,polygonList,vertexEndThenListCount,clipFlagsThenSegmentStart & 0xff), vertexEndThenListCount != 0)))) {
         if ((vertexProgramThenFixedFunctionThenNewStrip) && (*(char *)(glContext + 0x30aa) != '\0')) {
@@ -705,7 +705,7 @@ void _gleFeedbackLineLoopFunc_body(glContext)
       }
       bufferEndThenVertexEndThenListCount = (int)listCursor - (int)polygonList >> 2;
       if (((*(char *)(glContext + 0x4e18) == '\0') ||
-          (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,bufferEndThenVertexEndThenListCount,intToDoubleBiasThenForwardedF1), bufferEndThenVertexEndThenListCount != 0)) &&
+          (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,bufferEndThenVertexEndThenListCount), bufferEndThenVertexEndThenListCount != 0)) &&
          (((closeSourceThenClipFlagsThenSecondVertex & 0xff) == 0 ||
           (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLines)(glContext,polygonList,bufferEndThenVertexEndThenListCount,closeSourceThenClipFlagsThenSecondVertex & 0xff), bufferEndThenVertexEndThenListCount != 0)))) {
         if ((vertexProgramThenFixedFunctionThenNewLoop) && (*(char *)(glContext + 0x30aa) != '\0')) {
@@ -817,7 +817,7 @@ void _gleRenderSmoothLinesFunc_body(glContext)
       } while (vertexEndThenRemainingVertices != 0);
     }
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCountThenClippedVertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenClippedVertexCount,forwardedFpr1), vertexCountThenClippedVertexCount == 0)) {
+       (vertexCountThenClippedVertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenClippedVertexCount), vertexCountThenClippedVertexCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) == 0) ||
@@ -907,7 +907,7 @@ void _gleRenderSmoothLineStripFunc_body(glContext)
     }
     vertexCountThenListCount = (int)listCursor - (int)polygonList >> 2;
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount,forwardedFloatArg1), vertexCountThenListCount == 0)) {
+       (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount), vertexCountThenListCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) != 0) &&
@@ -1026,7 +1026,7 @@ void _gleRenderSmoothLineLoopFunc_body(glContext)
     }
     vertexCount = (int)listCursor - (int)polygonList >> 2;
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount,lastCalleeF1), vertexCount == 0)) {
+       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount), vertexCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) != 0) &&
@@ -1114,7 +1114,7 @@ void _gleRenderFlatLinesFunc_body(glContext)
       } while (vertexEndThenRemainingVertices != 0);
     }
     if (((*(char *)(glContext + 0x4e18) == '\0') ||
-        (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount,forwardedFloatArg1), vertexCountThenListCount != 0)) &&
+        (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount), vertexCountThenListCount != 0)) &&
        (((batchClipCodes & 0xff) == 0 ||
         (vertexCountThenListCount = ((int (*)())_gleClipLines)(glContext,polygonList,vertexCountThenListCount,batchClipCodes & 0xff), vertexCountThenListCount != 0)))) {
       if (*(char *)(glContext + 0x30aa) != '\0') {
@@ -1204,7 +1204,7 @@ void _gleRenderFlatLineStripFunc_body(glContext)
     }
     vertexCount = (int)listCursor - (int)polygonList >> 2;
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount,lastCalleeF1), vertexCount == 0)) {
+       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount), vertexCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) != 0) &&
@@ -1325,7 +1325,7 @@ void _gleRenderFlatLineLoopFunc_body(glContext)
     }
     vertexCountThenListCount = (int)listCursor - (int)polygonList >> 2;
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount,forwardedFloatArg1), vertexCountThenListCount == 0)) {
+       (vertexCountThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCountThenListCount), vertexCountThenListCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) != 0) &&
@@ -1393,7 +1393,7 @@ void _gleSelectLinesFunc(glContext)
       } while (vertexEndThenRemaining != 0);
     }
     if ((*(char *)(glContext + 0x4e18) != '\0') &&
-       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount,f1AfterHookCall), vertexCount == 0)) {
+       (vertexCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexCount), vertexCount == 0)) {
       return;
     }
     if (((batchClipCodes & 0xff) == 0) ||
@@ -1461,7 +1461,7 @@ void _gleSelectLineStripFunc_body(glContext)
     }
     vertexEndThenListCount = (int)listCursor - (int)polygonList >> 2;
     if (((*(char *)(glContext + 0x4e18) == '\0') ||
-        (vertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexEndThenListCount,forwardedFloatArg1), vertexEndThenListCount != 0)) &&
+        (vertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,vertexEndThenListCount), vertexEndThenListCount != 0)) &&
        (((batchClipCodes & 0xff) == 0 ||
         (vertexEndThenListCount = ((int (*)())_gleClipLines)(glContext,polygonList,vertexEndThenListCount,batchClipCodes & 0xff), vertexEndThenListCount != 0)))) {
       _gleSelectLinesPtr(glContext,polygonList,vertexEndThenListCount);
@@ -1555,7 +1555,7 @@ void _gleSelectLineLoopFunc_body(glContext)
       }
       bufferEndThenVertexEndThenListCount = (int)listCursor - (int)polygonList >> 2;
       if (((*(char *)(glContext + 0x4e18) == '\0') ||
-          (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,bufferEndThenVertexEndThenListCount,forwardedFloatArg1), bufferEndThenVertexEndThenListCount != 0)) &&
+          (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLinesPlane)(glContext,polygonList,bufferEndThenVertexEndThenListCount), bufferEndThenVertexEndThenListCount != 0)) &&
          (((batchClipCodes & 0xff) == 0 ||
           (bufferEndThenVertexEndThenListCount = ((int (*)())_gleClipLines)(glContext,polygonList,bufferEndThenVertexEndThenListCount,batchClipCodes & 0xff), bufferEndThenVertexEndThenListCount != 0)))) {
         _gleSelectLinesPtr(glContext,polygonList,bufferEndThenVertexEndThenListCount);
@@ -4013,9 +4013,7 @@ void _gleEvalDomain1Color(undefined4 glContext,int points,int order,undefined4 u
   double incomingStackWord_ffffffb8;
   
   if (((double)GH_U2F((unsigned int)_uvalue_c) != u) || (_uorder_c != order)) {
-    ((void (*)())_glePreEvaluate)(glContext,order,order,&_ucoeff_c,u,floatArg2,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8
-                    ,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_glePreEvaluate)(glContext,order,order,&_ucoeff_c,u);
     _uvalue_c = GH_F2U((float)u);
     _utype_c = 2;
     _uorder_c = order;
@@ -4062,9 +4060,7 @@ void _gleEvalDomain1Coord(undefined4 glContext,int points,int order,undefined4 u
   double incomingStackWord_ffffffb8;
   
   if (((double)GH_U2F((unsigned int)_uvalue_c) != u) || (_uorder_c != order)) {
-    ((void (*)())_glePreEvaluate)(glContext,order,order,&_ucoeff_c,u,floatArg2,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8
-                    ,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_glePreEvaluate)(glContext,order,order,&_ucoeff_c,u);
     _uvalue_c = GH_F2U((float)u);
     _utype_c = 2;
     _uorder_c = order;
@@ -4117,17 +4113,13 @@ void _gleEvalDomain2Color(undefined4 glContext,int points,int uorder,int vorder,
   savedUOrder = uorder;
   savedV = v;
   if (((double)GH_U2F((unsigned int)_uvalue_c) != u) || (_uorder_c != uorder)) {
-    ((void (*)())_glePreEvaluate)(glContext,uorder,uorder,&_ucoeff_c,u,v,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98
-                    ,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+    ((void (*)())_glePreEvaluate)(glContext,uorder,uorder,&_ucoeff_c,u);
     _uvalue_c = GH_F2U((float)u);
     _utype_c = 2;
     _uorder_c = uorder;
   }
   if (((double)GH_U2F((unsigned int)_vvalue_c) != v) || (_vorder_c != vorder)) {
-    ((void (*)())_glePreEvaluate)(glContext,vorder,savedUOrder,&_vcoeff_c,v,(double)savedV,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98
-                    ,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+    ((void (*)())_glePreEvaluate)(glContext,vorder,savedUOrder,&_vcoeff_c,v);
     _vvalue_c = GH_F2U((float)v);
     _vtype_c = 2;
     _vorder_c = vorder;
@@ -4191,17 +4183,13 @@ void _gleEvalDomain2Coord(undefined4 glContext,int points,int uorder,int vorder,
   uorderThenComponentIndex = uorder;
   vCopy = v;
   if (((double)GH_U2F((unsigned int)_uvalue_c) != u) || (_uorder_c != uorder)) {
-    ((void (*)())_glePreEvaluate)(glContext,uorder,uorder,&_ucoeff_c,u,v,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98
-                    ,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+    ((void (*)())_glePreEvaluate)(glContext,uorder,uorder,&_ucoeff_c,u);
     _uvalue_c = GH_F2U((float)u);
     _utype_c = 2;
     _uorder_c = uorder;
   }
   if (((double)GH_U2F((unsigned int)_vvalue_c) != v) || (_vorder_c != vorder)) {
-    ((void (*)())_glePreEvaluate)(glContext,vorder,uorderThenComponentIndex,&_vcoeff_c,v,(double)vCopy,floatArg3,floatArg4,floatArg5,
-                    floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98
-                    ,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+    ((void (*)())_glePreEvaluate)(glContext,vorder,uorderThenComponentIndex,&_vcoeff_c,v);
     _vvalue_c = GH_F2U((float)v);
     _vtype_c = 2;
     _vorder_c = vorder;
@@ -4271,17 +4259,13 @@ void _gleEvalDomainDeriv2Coord(undefined4 glContext,int controlPoints,int uOrder
   savedUOrder = uOrder;
   savedFloatArg2 = floatArg2;
   if ((((double)GH_U2F((unsigned int)_uvalue_c) != floatArg1) || (_utype_c != 1)) || (_uorder_c != uOrder)) {
-    ((void (*)())_glePreEvaluateWithDeriv)(glContext,uOrder,uOrder,&_ucoeff_c,&_ucoeffDeriv_c,floatArg1,floatArg2,floatArg3,
-               floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
-               incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98);
+    ((void (*)())_glePreEvaluateWithDeriv)(glContext,uOrder,uOrder,&_ucoeff_c,&_ucoeffDeriv_c,floatArg1);
     _utype_c = 1;
     _uvalue_c = GH_F2U((float)floatArg1);
     _uorder_c = uOrder;
   }
   if ((((double)GH_U2F((unsigned int)_vvalue_c) != floatArg2) || (_vtype_c != 1)) || (_vorder_c != vOrder)) {
-    ((void (*)())_glePreEvaluateWithDeriv)(glContext,vOrder,savedUOrder,&_vcoeff_c,&_vcoeffDeriv_c,floatArg2,(double)savedFloatArg2,floatArg3,floatArg4,
-               floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
-               incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98);
+    ((void (*)())_glePreEvaluateWithDeriv)(glContext,vOrder,savedUOrder,&_vcoeff_c,&_vcoeffDeriv_c,floatArg2);
     _vtype_c = 1;
     _vvalue_c = GH_F2U((float)floatArg2);
     _vorder_c = vOrder;

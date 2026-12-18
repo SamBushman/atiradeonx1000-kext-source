@@ -112,10 +112,8 @@ void _glOrtho_CompExec(undefined4 glContext,double left,double right,double bott
   double incomingStackWord_ffffff88;
   
   ((int (*)())_glOrtho_Comp)(glContext,left,right,bottom,top,zNear,zFar,forwardedFloatArg7,forwardedFloatArg8,
-                incomingStackWord_ffffff68,incomingStackWord_ffffff70,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
-                incomingStackWord_ffffff88);
-  ((void (*)())_glOrtho_Exec)(glContext,left,right,bottom,top,zNear,zFar,forwardedFloatArg7,forwardedFloatArg8,
-                forwardedFloatArg9,forwardedFloatArg10,forwardedFloatArg11,forwardedFloatArg12,forwardedFloatArg13);
+                incomingStackWord_ffffff68,incomingStackWord_ffffff70,incomingStackWord_ffffff78);
+  ((void (*)())_glOrtho_Exec)(glContext,left,right,bottom,top,zNear,zFar);
   return;
 }
 
@@ -484,9 +482,7 @@ void _glProgramEnvParameter4dARB_CompExec(undefined4 glContext,undefined4 target
   double incomingFpr8;
   
   ((void (*)())_glProgramEnvParameter4dARB_Comp)(glContext,target,index,x,y,z,w);
-  ((void (*)())_glProgramEnvParameter4dARB_Exec)(glContext,target,index,x,y,z,w,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),
-             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+  ((void (*)())_glProgramEnvParameter4dARB_Exec)(glContext,target,index,x,y,z,w);
   return;
 }
 
@@ -772,8 +768,7 @@ void _glProgramLocalParameter4dARB_CompExec(undefined4 glContext,undefined4 targ
   
   ((void (*)())_glProgramLocalParameter4dARB_Comp)(glContext,target,index,x,y,z,w);
   ((void (*)())_glProgramLocalParameter4dARB_Exec)(glContext,target,index,x,y,z,w,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),
-             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)));
   return;
 }
 

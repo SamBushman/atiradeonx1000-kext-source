@@ -290,9 +290,7 @@ undefined4 _glRotateZ_ListExec(undefined4 glContext,float *listRecord)
   double incomingStackWord_ffffffd0;
   double incomingStackWord_ffffffd8;
   
-  ((void (*)())_glRotateZ_Exec)(glContext,(double)*listRecord,(double)listRecord[1],forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,
-                  forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,
-                  incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+  ((void (*)())_glRotateZ_Exec)(glContext,(double)*listRecord,(double)listRecord[1]);
   return 8;
 }
 
@@ -676,9 +674,7 @@ void _glRotated_Exec(int glContext,double angle,double x,double y,double z)
     }
     sinValue = _sin(angle * signedRadiansPerDegreeThenCosValue);
     signedRadiansPerDegreeThenCosValue = _cos(angle * signedRadiansPerDegreeThenCosValue);
-    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(double)CONCAT44(incomingLR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue);
     return;
   }
   if ((x == zeroReference) && (z == zeroReference)) {
@@ -688,9 +684,7 @@ void _glRotated_Exec(int glContext,double angle,double x,double y,double z)
     }
     sinValue = _sin(angle * signedRadiansPerDegreeThenCosValue);
     signedRadiansPerDegreeThenCosValue = _cos(angle * signedRadiansPerDegreeThenCosValue);
-    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(double)CONCAT44(incomingLR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue);
     return;
   }
   if ((x == zeroReference) && (y == zeroReference)) {
@@ -700,9 +694,7 @@ void _glRotated_Exec(int glContext,double angle,double x,double y,double z)
     }
     sinValue = _sin(angle * signedRadiansPerDegreeThenCosValue);
     signedRadiansPerDegreeThenCosValue = _cos(angle * signedRadiansPerDegreeThenCosValue);
-    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(double)CONCAT44(incomingLR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)signedRadiansPerDegreeThenCosValue);
     return;
   }
   ((void (*)())_glRotateXYZ_Exec)(glContext,(double)(float)angle,(double)(float)x,(double)(float)y,
@@ -731,9 +723,7 @@ void _glRotatef_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin((double)(float)(angle * (double)signedRadiansPerDegree));
     cosValue = _cos((double)(float)(angle * (double)signedRadiansPerDegree));
     ((void (*)())_glRotateX_Comp)(glContext,(double)(float)sinValue,(double)(float)cosValue);
-    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue,fparam_3_00,z,incomingFpr5,
-                    incomingFpr6,incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue);
     return;
   }
   if ((x == fparam_3_00) && (z == fparam_3_00)) {
@@ -744,9 +734,7 @@ void _glRotatef_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin((double)(float)(angle * (double)signedRadiansPerDegree));
     cosValue = _cos((double)(float)(angle * (double)signedRadiansPerDegree));
     ((void (*)())_glRotateY_Comp)(glContext,(double)(float)sinValue,(double)(float)cosValue);
-    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue,fparam_3_00,z,incomingFpr5,
-                    incomingFpr6,incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue);
     return;
   }
   if ((x == fparam_3_00) && (y == fparam_3_00)) {
@@ -757,9 +745,7 @@ void _glRotatef_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin((double)(float)(angle * (double)signedRadiansPerDegree));
     cosValue = _cos((double)(float)(angle * (double)signedRadiansPerDegree));
     ((void (*)())_glRotateZ_Comp)(glContext,(double)(float)sinValue,(double)(float)cosValue);
-    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue,fparam_3_00,z,incomingFpr5,
-                    incomingFpr6,incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)cosValue);
     return;
   }
   ((void (*)())_glRotateXYZ_Comp)(glContext,angle,x,y,z);
@@ -874,8 +860,7 @@ void _glScaled_CompExec(undefined4 glContext,double x,double y,double z)
 undefined4 _glScissor_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
   double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
-  ((void (*)())_glScissor_Exec)(glContext,*listRecord,listRecord[1],listRecord[2],listRecord[3],forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,
-                  forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+  ((void (*)())_glScissor_Exec)(glContext,*listRecord,listRecord[1],listRecord[2],listRecord[3]);
   return 0x10;
 }
 
@@ -917,8 +902,7 @@ void _glScissor_CompExec(glContext, x, y, width, height)
   double incomingFpr8;
   
   ((int (*)())_glScissor_Comp)(glContext,x,y,width,height);
-  ((void (*)())_glScissor_Exec)(glContext,x,y,width,height,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,
-                  incomingFpr7,incomingFpr8);
+  ((void (*)())_glScissor_Exec)(glContext,x,y,width,height);
   return;
 }
 
@@ -1242,12 +1226,11 @@ void _updateShaderState(int glContext,int *stageRecordSlots,uint previousByte759
         _gleVPDisable(glContext);
       }
       else {
-        ((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8
-                    );
+        ((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,forwardedFloatArg2);
       }
     }
     else {
-      ((void (*)())_gleVPChanged)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8)
+      ((void (*)())_gleVPChanged)(glContext)
       ;
     }
     if (((*(int *)(glContext + 0x5438) == 0) || (previousByte759c == 0)) || (fragmentStageHadProgram == 0)) {

@@ -77,8 +77,7 @@ void _glFlush_Exec(int glContext,double forwardedFloatArg1ThenCalleeResult,doubl
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
-               forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -1061,7 +1060,7 @@ void _gleSetEnable_SCISSOR_TEST(int glContext,undefined4 unusedArg2,uint enable)
   double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   if (*(byte *)(glContext + 0x34f0) != enable) {
     *(char *)(glContext + 0x34f0) = (char)enable;
-    ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+    ((void (*)())_gleUpdateViewScissorData)(glContext);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x4000000;
   }
   return;
@@ -1079,7 +1078,7 @@ void _glScissor_Exec(int glContext,undefined4 x,undefined4 y,int width,int heigh
       *(undefined4 *)(glContext + 0x34e4) = y;
       *(int *)(glContext + 0x34e8) = width;
       *(int *)(glContext + 0x34ec) = height;
-      ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x4000000;
       return;
     }
@@ -4821,7 +4820,7 @@ switchD_00025bb0_caseD_0:
 double _gleVPEnable(int glContext,double forwardedFloatArg1,double forwardedFloatArg2)
 {
   double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
-  ((void (*)())_gleVPChanged)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+  ((void (*)())_gleVPChanged)(glContext);
   if (*(char *)(glContext + 0x30aa) != '\0') {
     *(undefined1 *)(glContext + 0x316b) = *(undefined1 *)(glContext + 0x4fea);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x800;
@@ -4873,7 +4872,7 @@ void _gleVPChanged(int glContext)
       remaining2 = remaining2 + -1;
     } while (remaining2 != 0);
   }
-  ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   *(uint *)(glContext + 0x50ac) = *(uint *)(glContext + 0x50ac) | 1;
   _gleSelectVertexSubmitFunc(glContext);
   return;

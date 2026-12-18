@@ -993,8 +993,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1ColordLoad)(glContext,r4AfterCall2,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,
-                             listRecord,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,
-                             incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             listRecord,u1,u2);
           return;
         }
         break;
@@ -1006,8 +1005,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1IndexdLoad)(glContext,r4AfterCall3,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,
-                             listRecord,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,
-                             incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             listRecord,u1,u2);
           return;
         }
         break;
@@ -1019,8 +1017,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1NormaldLoad)(glContext,r4AfterCall4,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,
-                              listRecord,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,
-                              incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                              listRecord,u1,u2);
           return;
         }
         break;
@@ -1032,8 +1029,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Texture1dLoad)(glContext,r4AfterCall5,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1045,8 +1041,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Texture2dLoad)(glContext,r4AfterCall6,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1058,8 +1053,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Texture3dLoad)(glContext,r4AfterCall7,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1071,8 +1065,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Texture4dLoad)(glContext,r4AfterCall8,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1084,8 +1077,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Vertex3dLoad)(glContext,r4AfterCall,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1097,8 +1089,7 @@ void _glMap1d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
             return;
           }
           ((void (*)())_gleMap1Vertex4dLoad)(glContext,r4AfterCall1,recordSize,u1ShadowLo,u2ShadowHi,stride,order,points,listRecord,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1152,63 +1143,56 @@ void _glMap1d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
       case 0:
         if (3 < stride) {
           ((void (*)())_gleMap1ColordLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,
-                             mapData + 0x1c0,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             mapData + 0x1c0,u1,u2);
           return;
         }
         break;
       case 1:
         if (0 < stride) {
           ((void (*)())_gleMap1IndexdLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,
-                             mapData + 0x270,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             mapData + 0x270,u1,u2);
           return;
         }
         break;
       case 2:
         if (2 < stride) {
           ((void (*)())_gleMap1NormaldLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,
-                              mapData + 0x138,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                              incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                              mapData + 0x138,u1,u2);
           return;
         }
         break;
       case 3:
         if (0 < stride) {
           ((void (*)())_gleMap1Texture1dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData + 0x2a8,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
       case 4:
         if (1 < stride) {
           ((void (*)())_gleMap1Texture2dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData + 0x2e0,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
       case 5:
         if (2 < stride) {
           ((void (*)())_gleMap1Texture3dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData + 0x340,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
       case 6:
         if (3 < stride) {
           ((void (*)())_gleMap1Texture4dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData + 0x3c8,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
       case 7:
         if (2 < stride) {
           ((void (*)())_gleMap1Vertex3dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData,u1,
-                     u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
+                     u2)
           ;
           return;
         }
@@ -1216,8 +1200,7 @@ void _glMap1d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
       case 8:
         if (3 < stride) {
           ((void (*)())_gleMap1Vertex4dLoad)(glContext,map1Index,u1ShadowHi,u1ShadowLo,u2ShadowHi,stride,order,points,mapData + 0x88,
-                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                     incomingFpr12,incomingFpr13);
+                     u1,u2);
           return;
         }
         break;
@@ -1290,9 +1273,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1ColorfLoad)(glContext,r4AfterListItemColor,recordSize,stride,order,points,listRecord,
-                                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                     (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                                     u1,u2);
           return loadResult;
         }
         break;
@@ -1304,9 +1285,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1IndexfLoad)(glContext,r4AfterListItemIndex,recordSize,stride,order,points,listRecord,
-                                     u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                     (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                                     u1,u2);
           return loadResult;
         }
         break;
@@ -1318,9 +1297,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1NormalfLoad)(glContext,r4AfterListItemNormal,recordSize,stride,order,points,listRecord,
-                                      u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                      (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                                      (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                                      u1,u2);
           return loadResult;
         }
         break;
@@ -1332,9 +1309,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Texture1fLoad)(glContext,r4AfterListItemTexture1,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1346,9 +1321,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Texture2fLoad)(glContext,r4AfterListItemTexture2,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1360,9 +1333,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Texture3fLoad)(glContext,r4AfterListItemTexture3,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1374,9 +1345,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Texture4fLoad)(glContext,r4AfterListItemTexture4,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1388,9 +1357,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Vertex3fLoad)(glContext,r4AfterListItemVertex3,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1402,9 +1369,7 @@ int _glMap1f_Comp(int glContext,undefined4 target,undefined4 u1Shadow,undefined4
             return 0;
           }
           loadResult = ((int (*)())_gleMap1Vertex4fLoad)(glContext,r4AfterListItemVertex4,recordSize,stride,order,points,listRecord,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return loadResult;
         }
         break;
@@ -1454,75 +1419,57 @@ void _glMap1f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
       case 0:
         if (3 < stride) {
           ((int (*)())_gleMap1ColorfLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x1c0,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return;
         }
         break;
       case 1:
         if (0 < stride) {
           ((int (*)())_gleMap1IndexfLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x270,u1,
-                             u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                             (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                             u2);
           return;
         }
         break;
       case 2:
         if (2 < stride) {
           ((int (*)())_gleMap1NormalfLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x138,u1,
-                              u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                              (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                              (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                              u2);
           return;
         }
         break;
       case 3:
         if (0 < stride) {
-          ((int (*)())_gleMap1Texture1fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x2a8,u1,u2,
-                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Texture1fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x2a8,u1,u2);
           return;
         }
         break;
       case 4:
         if (1 < stride) {
-          ((int (*)())_gleMap1Texture2fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x2e0,u1,u2,
-                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Texture2fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x2e0,u1,u2);
           return;
         }
         break;
       case 5:
         if (2 < stride) {
-          ((int (*)())_gleMap1Texture3fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x340,u1,u2,
-                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Texture3fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x340,u1,u2);
           return;
         }
         break;
       case 6:
         if (3 < stride) {
-          ((int (*)())_gleMap1Texture4fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x3c8,u1,u2,
-                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Texture4fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x3c8,u1,u2);
           return;
         }
         break;
       case 7:
         if (2 < stride) {
-          ((int (*)())_gleMap1Vertex3fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData,u1,u2,incomingFpr3,
-                     incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Vertex3fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData,u1,u2);
           return;
         }
         break;
       case 8:
         if (3 < stride) {
-          ((int (*)())_gleMap1Vertex4fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x88,u1,u2,
-                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),
-                     (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+          ((int (*)())_gleMap1Vertex4fLoad)(glContext,mapTypeIndex,u1Shadow,stride,order,points,mapData + 0x88,u1,u2);
           return;
         }
         break;
@@ -1586,9 +1533,7 @@ void _glMapVertexAttrib1fARB_Comp(int glContext,undefined4 index,uint size,undef
     if (listRecord == (undefined4 *)0x0) {
       return;
     }
-    ((void (*)())_gleMap1VertexAttrib2fLoad)(glContext,r4AfterListItemAttrib2,recordSize,stride,order,points,listRecord + 1,u1,u2,
-               incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
-               incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_gleMap1VertexAttrib2fLoad)(glContext,r4AfterListItemAttrib2,recordSize,stride,order,points,listRecord + 1,u1,u2);
   }
   else if (size < 3) {
     if (size != 1) {
@@ -1605,9 +1550,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) {
       return;
     }
-    ((void (*)())_gleMap1VertexAttrib1fLoad)(glContext,r4AfterListItemAttrib1,recordSize,stride,order,points,listRecord + 1,u1,u2,incomingFpr3,
-               incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,
-               incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_gleMap1VertexAttrib1fLoad)(glContext,r4AfterListItemAttrib1,recordSize,stride,order,points,listRecord + 1,u1,u2);
   }
   else if (size == 3) {
     recordSize = (10 - order) * -0xc + 0x8c;
@@ -1616,9 +1559,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) {
       return;
     }
-    ((void (*)())_gleMap1VertexAttrib3fLoad)(glContext,r4AfterListItemAttrib3,recordSize,stride,order,points,listRecord + 1,u1,u2,
-               incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
-               incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_gleMap1VertexAttrib3fLoad)(glContext,r4AfterListItemAttrib3,recordSize,stride,order,points,listRecord + 1,u1,u2);
   }
   else {
     if (size != 4) goto errorInvalidValueBadSize;
@@ -1628,9 +1569,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) {
       return;
     }
-    ((void (*)())_gleMap1VertexAttrib4fLoad)(glContext,r4AfterListItemAttrib4,recordSize,stride,order,points,listRecord + 1,u1,u2,
-               incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
-               incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_gleMap1VertexAttrib4fLoad)(glContext,r4AfterListItemAttrib4,recordSize,stride,order,points,listRecord + 1,u1,u2);
   }
   *listRecord = index;
   return;
@@ -1662,34 +1601,27 @@ void _glMapVertexAttrib1fARB_Exec(int glContext,uint index,uint size,undefined4 
       if (size == 2) {
         if (1 < stride) {
           ((void (*)())_gleMap1VertexAttrib2fLoad)(glContext,r4AfterCall,sizeCopy,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
-                     incomingStackWord_ffffffb8);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
         if ((size == 1) && (0 < stride)) {
           ((void (*)())_gleMap1VertexAttrib1fLoad)(glContext,r4AfterCall,sizeCopy,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
-                     incomingStackWord_ffffffb8);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
         if (2 < stride) {
           ((void (*)())_gleMap1VertexAttrib3fLoad)(glContext,r4AfterCall,sizeCopy,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
-                     incomingStackWord_ffffffb8);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if ((size == 4) && (3 < stride)) {
         ((void (*)())_gleMap1VertexAttrib4fLoad)(glContext,r4AfterCall,sizeCopy,stride,order,points,mapData + index * 0xb0 + 0x2ca8
-                   ,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,
-                   incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+                   ,u1,u2);
 recordAttribMapSize:
         ((unsigned char *)0x9da8)[index + mapData]= SUB41(size,0);
         return;
@@ -1747,8 +1679,7 @@ void _glMapVertexAttrib1dARB_Comp(int glContext,undefined4 index,uint size,undef
       return;
     }
     ((void (*)())_gleMap1VertexAttrib2dLoad)(glContext,r4AfterAddListItemSize2,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
-               u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,
-               incomingFpr13);
+               u1,u2);
   }
   else if (size < 3) {
     if (size != 1) {
@@ -1766,8 +1697,7 @@ errorInvalidValueBadSize:
       return;
     }
     ((void (*)())_gleMap1VertexAttrib1dLoad)(glContext,r4AfterAddListItemSize1,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
-               u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,
-               incomingFpr13);
+               u1,u2);
   }
   else if (size == 3) {
     recordSize = (10 - order) * -0xc + 0x8c;
@@ -1777,8 +1707,7 @@ errorInvalidValueBadSize:
       return;
     }
     ((void (*)())_gleMap1VertexAttrib3dLoad)(glContext,r4AfterAddListItemSize3,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
-               u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,
-               incomingFpr13);
+               u1,u2);
   }
   else {
     if (size != 4) goto errorInvalidValueBadSize;
@@ -1789,8 +1718,7 @@ errorInvalidValueBadSize:
       return;
     }
     ((void (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterAddListItemSize4,recordSize,u1ShadowHi,u1ShadowLo,stride,order,points,listRecord + 1,
-               u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,
-               incomingFpr13);
+               u1,u2);
   }
   *listRecord = index;
   return;
@@ -1822,31 +1750,27 @@ void _glMapVertexAttrib1dARB_Exec(int glContext,uint index,uint size,undefined4 
       if (size == 2) {
         if (1 < stride) {
           ((void (*)())_gleMap1VertexAttrib2dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
         if ((size == 1) && (0 < stride)) {
           ((void (*)())_gleMap1VertexAttrib1dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
         if (2 < stride) {
           ((void (*)())_gleMap1VertexAttrib3dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
-                     mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-                     ,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + index * 0xb0 + 0x2ca8,u1,u2);
           goto recordAttribMapSize;
         }
       }
       else if ((size == 4) && (3 < stride)) {
         ((void (*)())_gleMap1VertexAttrib4dLoad)(glContext,r4AfterGetMapData,forwardedSize,u1ShadowHi,u1ShadowLo,stride,order,points,
-                   mapData + index * 0xb0 + 0x2ca8,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,
-                   incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                   mapData + index * 0xb0 + 0x2ca8,u1,u2);
 recordAttribMapSize:
         ((unsigned char *)0x9da8)[index + mapData]= SUB41(size,0);
         return;
@@ -2592,8 +2516,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2ColordLoad)(glContext,r4AfterCall2,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
-                               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-                               incomingFpr11,incomingFpr12,incomingFpr13);
+                               u2,v1,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2607,8 +2530,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2IndexdLoad)(glContext,r4AfterCall3,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
-                               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-                               incomingFpr11,incomingFpr12,incomingFpr13);
+                               u2,v1,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2622,8 +2544,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2NormaldLoad)(glContext,r4AfterCall4,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,
                                 v1ShadowHi,v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,
-                                u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-                                incomingFpr11,incomingFpr12,incomingFpr13);
+                                u2,v1,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2637,7 +2558,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture1dLoad)(glContext,r4AfterCall5,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2651,7 +2572,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture2dLoad)(glContext,r4AfterCall6,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2665,7 +2586,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture3dLoad)(glContext,r4AfterCall7,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2679,7 +2600,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture4dLoad)(glContext,r4AfterCall8,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2693,7 +2614,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Vertex3dLoad)(glContext,r4AfterCall,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2707,7 +2628,7 @@ void _glMap2d_Comp(int glContext,undefined4 target,undefined4 u1ShadowHi,undefin
           if (listRecord != 0) {
             ((void (*)())_gleMap2Vertex4dLoad)(glContext,r4AfterCall1,recordSize,u1ShadowLo,u2ShadowHi,ustride,uorder,forwardedUorder,v1ShadowHi,
                        v1ShadowLo,v2ShadowHi,vstride,vorder,points,listRecord,u1,u2,v1
-                       ,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       ,v2);
             return;
           }
           goto returnFromMap2d;
@@ -2760,8 +2681,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2ColordLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,
                              v1ShadowLo,v2ShadowHi,vstride,vorder,points,mapData + 0x1478,u1,
-                             u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                             incomingFpr12,incomingFpr13);
+                             u2,v1,v2);
           return;
         }
         break;
@@ -2769,8 +2689,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((0 < ustride) && (0 < vstride)) {
           ((void (*)())_gleMap2IndexdLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,
                              v1ShadowLo,v2ShadowHi,vstride,vorder,points,mapData + 0x1ad8,u1,
-                             u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,
-                             incomingFpr12,incomingFpr13);
+                             u2,v1,v2);
           return;
         }
         break;
@@ -2778,8 +2697,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2NormaldLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,
                               v1ShadowLo,v2ShadowHi,vstride,vorder,points,mapData + 0xfa8,u1,
-                              u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11
-                              ,incomingFpr12,incomingFpr13);
+                              u2,v1,v2);
           return;
         }
         break;
@@ -2787,7 +2705,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((0 < ustride) && (0 < vstride)) {
           ((void (*)())_gleMap2Texture1dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x1c88,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2795,7 +2713,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((1 < ustride) && (1 < vstride)) {
           ((void (*)())_gleMap2Texture2dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x1e38,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2803,7 +2721,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2Texture3dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x2178,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2811,7 +2729,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2Texture4dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x2648,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2819,7 +2737,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2Vertex3dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x478,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2827,7 +2745,7 @@ void _glMap2d_Exec(int glContext,int target,undefined4 u1ShadowHi,undefined4 u1S
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2Vertex4dLoad)(glContext,mapTypeIndex,u1ShadowHi,u1ShadowLo,u2ShadowHi,ustride,uorder,uorderCopy,v1ShadowHi,v1ShadowLo,
                      v2ShadowHi,vstride,vorder,points,mapData + 0x948,u1,u2,v1,
-                     v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     v2);
           return;
         }
         break;
@@ -2910,8 +2828,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Color_ListExec_001101bc,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2ColorfLoad)(glContext,r4AfterListItemColor,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,
-                               vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
-                               incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                               vorder,points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2924,8 +2841,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Index_ListExec_001101b8,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2IndexfLoad)(glContext,r4AfterListItemIndex,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,
-                               vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
-                               incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                               vorder,points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2938,8 +2854,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Normal_ListExec_001101b4,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2NormalfLoad)(glContext,r4AfterListItemNormal,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,
-                                vorder,points,listRecord,u1,u2,v1,v2,incomingFpr5,
-                                incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                                vorder,points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2952,8 +2867,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture1_ListExec_001101b0,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture1fLoad)(glContext,r4AfterListItemTexture1,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2966,8 +2880,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture2_ListExec_001101ac,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture2fLoad)(glContext,r4AfterListItemTexture2,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2980,8 +2893,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture3_ListExec_001101a8,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture3fLoad)(glContext,r4AfterListItemTexture3,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -2994,8 +2906,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Texture4_ListExec_001101a4,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Texture4fLoad)(glContext,r4AfterListItemTexture4,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -3008,8 +2919,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Vertex3_ListExec_001101c4,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Vertex3fLoad)(glContext,r4AfterListItemVertex3,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -3022,8 +2932,7 @@ void _glMap2f_Comp(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
           listRecord = _gleAddListItem(glContext,PTR__glMap2Vertex4_ListExec_001101c0,recordSize);
           if (listRecord != 0) {
             ((void (*)())_gleMap2Vertex4fLoad)(glContext,r4AfterListItemVertex4,recordSize,ustride,uorder,forwardedUorder,targetTableOffset,vstride,vorder,
-                       points,listRecord,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                       incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                       points,listRecord,u1,u2,v1,v2);
             return;
           }
           goto returnFromMap2f;
@@ -3077,72 +2986,63 @@ void _glMap2f_Exec(int glContext,int target,undefined4 u1Shadow,undefined4 u2Sha
       case 0:
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2ColorfLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,
-                             points,mapData + 0x1478,u1,u2,v1,v2,incomingFpr5,incomingFpr6
-                             ,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             points,mapData + 0x1478,u1,u2,v1,v2);
           return;
         }
         break;
       case 1:
         if ((0 < ustride) && (0 < vstride)) {
           ((void (*)())_gleMap2IndexfLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,
-                             points,mapData + 0x1ad8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
-                             ,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                             points,mapData + 0x1ad8,u1,u2,v1,v2);
           return;
         }
         break;
       case 2:
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2NormalfLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,
-                              points,mapData + 0xfa8,u1,u2,v1,v2,incomingFpr5,incomingFpr6
-                              ,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                              points,mapData + 0xfa8,u1,u2,v1,v2);
           return;
         }
         break;
       case 3:
         if ((0 < ustride) && (0 < vstride)) {
           ((void (*)())_gleMap2Texture1fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x1c88,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                     incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x1c88,u1,u2,v1,v2);
           return;
         }
         break;
       case 4:
         if ((1 < ustride) && (1 < vstride)) {
           ((void (*)())_gleMap2Texture2fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x1e38,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                     incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x1e38,u1,u2,v1,v2);
           return;
         }
         break;
       case 5:
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2Texture3fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x2178,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                     incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x2178,u1,u2,v1,v2);
           return;
         }
         break;
       case 6:
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2Texture4fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x2648,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                     incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x2648,u1,u2,v1,v2);
           return;
         }
         break;
       case 7:
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2Vertex3fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x478,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
-                     ,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x478,u1,u2,v1,v2);
           return;
         }
         break;
       case 8:
         if ((3 < ustride) && (3 < vstride)) {
           ((void (*)())_gleMap2Vertex4fLoad)(glContext,mapTypeIndex,u1Shadow,ustride,uorder,uorderCopy,mapTypeIndexTimes4,vstride,vorder,points,
-                     mapData + 0x948,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9
-                     ,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     mapData + 0x948,u1,u2,v1,v2);
           return;
         }
       }

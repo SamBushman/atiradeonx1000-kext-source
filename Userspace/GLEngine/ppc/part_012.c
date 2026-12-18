@@ -73,9 +73,7 @@ void _glColor4us_CompExec(glContext, red, green, blue, alpha)
   double incomingFpr8;
   
   ((int (*)())_glColor4us_Comp)(glContext,red,green,blue,alpha);
-  ((double (*)())_glColor4us_Exec)(glContext,red,green,blue,alpha,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,
-                   incomingFpr7,incomingFpr8,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                   (*(double *)((unsigned char *)ghidra_home + 0)),(*(double *)((unsigned char *)ghidra_home + 8)),(*(double *)((unsigned char *)ghidra_home + 16)));
+  ((double (*)())_glColor4us_Exec)(glContext,red,green,blue,alpha);
   return;
 }
 
@@ -136,9 +134,7 @@ void _glColor4usv_CompExec(glContext, v)
   double incomingFpr8;
   
   ((int (*)())_glColor4usv_Comp)(glContext,v);
-  ((double (*)())_glColor4usv_Exec)(glContext,v,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                    (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)((unsigned char *)ghidra_home + 0)),
-                    (*(double *)((unsigned char *)ghidra_home + 8)),(*(double *)((unsigned char *)ghidra_home + 16)));
+  ((double (*)())_glColor4usv_Exec)(glContext,v);
   return;
 }
 

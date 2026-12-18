@@ -790,15 +790,11 @@ void _gleEvalMap1(int glContext,float floatArg1)
   if (*(char *)(glContext + 0x7515) != '\0') {
     out = outStart + 0xc;
     ((void (*)())_gleEvalDomain1Coord)(glContext,mapDataThenPoints + 0x52,mapDataThenPoints[0x4e],incomingR6,3,outStart,
-               (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0x4f]))) * GH_U2F((unsigned int)(mapDataThenPoints[0x51]))),incomingFpr2
-               ,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,
-               incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+               (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0x4f]))) * GH_U2F((unsigned int)(mapDataThenPoints[0x51]))));
   }
   if (*(char *)(glContext + 0x7516) != '\0') {
     ((void (*)())_gleEvalDomain1Color)(glContext,mapDataThenPoints + 0x74,mapDataThenPoints[0x70],incomingR6,4,out,
-               (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0x71]))) * GH_U2F((unsigned int)(mapDataThenPoints[0x73]))),incomingFpr2
-               ,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,
-               incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+               (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0x71]))) * GH_U2F((unsigned int)(mapDataThenPoints[0x73]))));
     if (*(char *)(glContext + 0x4df8) != '\0') {
       (**(code **)(glContext + 0x4de0))(glContext,out);
     }
@@ -814,9 +810,7 @@ void _gleEvalMap1(int glContext,float floatArg1)
     nextOut = out + 8;
 evalDomain1CoordCall:
     ((void (*)())_gleEvalDomain1Coord)(glContext,controlPoints,order,incomingR6,components,out,
-               (double)((floatArg1 - domainStart) * domainScale2),incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,
-               incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
-               incomingStackWord_ffffffa8);
+               (double)((floatArg1 - domainStart) * domainScale2));
     out = nextOut;
   }
   else if (attribByteSize < 9) {
@@ -834,18 +828,14 @@ evalDomain1CoordCall:
     if (attribByteSize == 0xc) {
       nextOut = out + 0xc;
       ((void (*)())_gleEvalDomain1Coord)(glContext,mapDataThenPoints + 0xd4,mapDataThenPoints[0xd0],incomingR6,3,out,
-                 (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0xd1]))) * GH_U2F((unsigned int)(mapDataThenPoints[0xd3]))),
-                 incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,
-                 incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+                 (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0xd1]))) * GH_U2F((unsigned int)(mapDataThenPoints[0xd3]))));
       flagsUpdated = *(uint *)(glContext + 0x486c) | 1;
     }
     else {
       if (attribByteSize != 0x10) goto evalMapSlotsLoop;
       nextOut = out + 0x10;
       ((void (*)())_gleEvalDomain1Coord)(glContext,mapDataThenPoints + 0xf6,mapDataThenPoints[0xf2],incomingR6,4,out,
-                 (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0xf3]))) * GH_U2F((unsigned int)(mapDataThenPoints[0xf5]))),
-                 incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,
-                 incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+                 (double)((float)(floatArg1 - (double)GH_U2F((unsigned int)(mapDataThenPoints[0xf3]))) * GH_U2F((unsigned int)(mapDataThenPoints[0xf5]))));
       flagsUpdated = *(uint *)(glContext + 0x486c) | 3;
     }
     *(uint *)(glContext + 0x486c) = flagsUpdated;
@@ -871,9 +861,7 @@ evalMapSlotsLoop:
         nextOut = out + 8;
         selectedPoints = slotPointsFor2Components;
 evalSlotDomain1Coord:
-        ((void (*)())_gleEvalDomain1Coord)(glContext,selectedPoints,order,incomingR6,components,out,(double)(offsetFromStart * domainScale),incomingFpr2,incomingFpr3,incomingFpr4
-                   ,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,
-                   incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+        ((void (*)())_gleEvalDomain1Coord)(glContext,selectedPoints,order,incomingR6,components,out,(double)(offsetFromStart * domainScale));
         out = nextOut;
       }
       else {
@@ -942,9 +930,7 @@ nextMapSlot:
     components = 4;
   }
   ((void (*)())_gleEvalDomain1Coord)(glContext,mapDataThenPoints,order,incomingR6,components,out,
-             (double)((floatArg1 - domainStart) * domainScale2),incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7
-             ,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,
-             incomingStackWord_ffffffa8);
+             (double)((floatArg1 - domainStart) * domainScale2));
 callEvalOutputHook:
   *(int *)(glContext + 0x48ec) = glContext + 0x7508;
   hookResult = (**(code **)(glContext + 0x4898))(glContext,*(undefined4 *)(glContext + 0x4860),vertexWritePos);
@@ -2521,9 +2507,7 @@ void _gleEvalMap2(int glContext,float floatArg1,float floatArg2,double floatArg3
                  (double)((floatArg1 - *(float *)(mapDataThenPoints + 0xfb0)) *
                          *(float *)(mapDataThenPoints + 0xfc0)),
                  (double)((floatArg2 - *(float *)(mapDataThenPoints + 0xfb8)) *
-                         *(float *)(mapDataThenPoints + 0xfc4)),floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,
-                 floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,
-                 incomingStackWord_ffffff68);
+                         *(float *)(mapDataThenPoints + 0xfc4)));
     }
     out = outStart + 3;
   }
@@ -2533,9 +2517,7 @@ void _gleEvalMap2(int glContext,float floatArg1,float floatArg2,double floatArg3
                (double)((floatArg1 - *(float *)(mapDataThenPoints + 0x1480)) *
                        *(float *)(mapDataThenPoints + 0x1490)),
                (double)((floatArg2 - *(float *)(mapDataThenPoints + 0x1488)) *
-                       *(float *)(mapDataThenPoints + 0x1494)),floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,
-               floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,
-               incomingStackWord_ffffff68);
+                       *(float *)(mapDataThenPoints + 0x1494)));
     if (*(char *)(glContext + 0x4df8) != '\0') {
       (**(code **)(glContext + 0x4de0))(glContext,out);
     }
@@ -2551,9 +2533,7 @@ void _gleEvalMap2(int glContext,float floatArg1,float floatArg2,double floatArg3
     components = 2;
     nextOut = out + 2;
 evalDomain2CoordCall:
-    ((void (*)())_gleEvalDomain2Coord)(glContext,controlPointsThenSlotPointsFor4Components,uorder,vorder,incomingR7,incomingR8,components,out,(double)uNormalized,(double)vNormalized,
-               floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,
-               incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
+    ((void (*)())_gleEvalDomain2Coord)(glContext,controlPointsThenSlotPointsFor4Components,uorder,vorder,incomingR7,incomingR8,components,out,(double)uNormalized,(double)vNormalized);
     out = nextOut;
   }
   else if (attribByteSize < 9) {
@@ -2576,9 +2556,7 @@ evalDomain2CoordCall:
                  (double)((floatArg1 - *(float *)(mapDataThenPoints + 0x2180)) *
                          *(float *)(mapDataThenPoints + 0x2190)),
                  (double)((floatArg2 - *(float *)(mapDataThenPoints + 0x2188)) *
-                         *(float *)(mapDataThenPoints + 0x2194)),floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,
-                 floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,
-                 incomingStackWord_ffffff68);
+                         *(float *)(mapDataThenPoints + 0x2194)));
       flagsUpdated = *(uint *)(glContext + 0x486c) | 1;
     }
     else {
@@ -2589,9 +2567,7 @@ evalDomain2CoordCall:
                  (double)((floatArg1 - *(float *)(mapDataThenPoints + 0x2650)) *
                          *(float *)(mapDataThenPoints + 0x2660)),
                  (double)((floatArg2 - *(float *)(mapDataThenPoints + 0x2658)) *
-                         *(float *)(mapDataThenPoints + 0x2664)),floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,
-                 floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,incomingStackWord_ffffff58,incomingStackWord_ffffff60,
-                 incomingStackWord_ffffff68);
+                         *(float *)(mapDataThenPoints + 0x2664)));
       flagsUpdated = *(uint *)(glContext + 0x486c) | 3;
     }
     *(uint *)(glContext + 0x486c) = flagsUpdated;
@@ -2620,9 +2596,7 @@ evalMap2SlotsLoop:
         nextOut = out + 2;
         selectedPoints = slotPointsFor2Components;
 evalSlotDomain2Coord:
-        ((void (*)())_gleEvalDomain2Coord)(glContext,selectedPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)slotUNormalized,(double)slotVNormalized,floatArg3,
-                   floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,
-                   incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
+        ((void (*)())_gleEvalDomain2Coord)(glContext,selectedPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)slotUNormalized,(double)slotVNormalized);
         out = nextOut;
       }
       else {
@@ -2684,15 +2658,12 @@ nextMap2Slot:
       mapDataThenPoints = mapDataThenPoints + 0x498;
       components = 3;
 evalMap2WithComponents:
-      ((void (*)())_gleEvalDomain2Coord)(glContext,mapDataThenPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)lastUNormalized,(double)lastVNormalized,floatArg3,
-                 floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingStackWord_ffffff48,incomingStackWord_ffffff50,
-                 incomingStackWord_ffffff58,incomingStackWord_ffffff60,incomingStackWord_ffffff68);
+      ((void (*)())_gleEvalDomain2Coord)(glContext,mapDataThenPoints,uorder,vorder,incomingR7,incomingR8,components,out,(double)lastUNormalized,(double)lastVNormalized);
       goto callEvalOutputHookMap2;
     }
     ((void (*)())_gleEvalDomainDeriv2Coord)(glContext,mapDataThenPoints + 0x498,*(undefined4 *)(mapDataThenPoints + 0x478),
                *(undefined4 *)(mapDataThenPoints + 0x47c),incomingR7,incomingR8,3,&deriv1X,&deriv2X,out,(double)lastUNormalized,
-               (double)lastVNormalized,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingFpr9,incomingFpr10,
-               (double)*(float *)(mapDataThenPoints + 0x494),(double)*(float *)(mapDataThenPoints + 0x490),(double)lastVOffset3);
+               (double)lastVNormalized);
   }
   else {
     if (*(char *)(glContext + 0x7554) != '\x10') {
@@ -2718,8 +2689,7 @@ evalMap2WithComponents:
     }
     ((void (*)())_gleEvalDomainDeriv2Coord)(glContext,mapDataThenPoints + 0x968,*(undefined4 *)(mapDataThenPoints + 0x948),
                *(undefined4 *)(mapDataThenPoints + 0x94c),incomingR7,incomingR8,4,&deriv1X,&deriv2X,out,(double)lastUNormalized,
-               (double)lastVNormalized,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8,incomingFpr9,incomingFpr10,
-               (double)*(float *)(mapDataThenPoints + 0x964),(double)*(float *)(mapDataThenPoints + 0x960),(double)lastVOffset4);
+               (double)lastVNormalized);
     ((void (*)())_gleComputeFirstPartial)(glContext,out,&deriv1X,&deriv2X);
   }
   vectorNormalize = PTR__gleVectorNormalize_00112064;

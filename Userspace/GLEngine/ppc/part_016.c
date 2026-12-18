@@ -564,10 +564,8 @@ void _glFrustum_CompExec(undefined4 glContext,double left,double right,double bo
   double incomingStackWord_ffffff88;
   
   ((int (*)())_glFrustum_Comp)(glContext,left,right,bottom,top,zNear,zFar,forwardedFloatArg7,forwardedFloatArg8,
-                  incomingStackWord_ffffff68,incomingStackWord_ffffff70,incomingStackWord_ffffff78,incomingStackWord_ffffff80,
-                  incomingStackWord_ffffff88);
-  ((void (*)())_glFrustum_Exec)(glContext,left,right,bottom,top,zNear,zFar,forwardedFloatArg7,forwardedFloatArg8,
-                  forwardedFloatArg9,forwardedFloatArg10,forwardedFloatArg11,forwardedFloatArg12,forwardedFloatArg13);
+                  incomingStackWord_ffffff68,incomingStackWord_ffffff70);
+  ((void (*)())_glFrustum_Exec)(glContext,left,right,bottom,top,zNear,zFar);
   return;
 }
 

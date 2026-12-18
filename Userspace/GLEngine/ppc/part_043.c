@@ -1194,7 +1194,7 @@ reloadSharedObjects:
      ((*(int *)(framebufferObject + 0xec) == 0 &&
       (((previousFramebuffer == 0 || (*(short *)(previousFramebuffer + 0xca) != *(short *)(framebufferObject + 0xca))) ||
        (*(short *)(previousFramebuffer + 0xcc) != *(short *)(framebufferObject + 0xcc))))))) {
-    ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateViewScissorData)(glContext);
   }
   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000180;
   if (previousFramebuffer != 0) {
@@ -1480,7 +1480,7 @@ void _gleUpdateFramebufferCompleteness(int glContext,int framebufferObject,undef
     } while (attachmentRecordCursorThenDrawBufferIndex < 4);
     if ((*(ushort *)(framebufferObject + 0xb8) == 0) ||
        (*(int *)((*(ushort *)(framebufferObject + 0xb8) - 0x8ce0) * 4 + framebufferObject + 0xc4) != 0)) {
-      ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1ThenCalleeResult,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext);
       *(undefined4 *)(framebufferObject + 0xc0) = 0;
       *(undefined1 *)(glContext + 0x759d) = 1;
       return;
@@ -1516,8 +1516,7 @@ int _gleCheckFramebufferStatus(int glContext,int framebufferRecord,int *forwarde
   double f1AfterCall4;
   
   if (*(int *)(framebufferRecord + 0xdc) != 0) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferRecord,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,forwardedArg7,forwardedFloatArg1,floatArg2,floatArg3,
-               floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferRecord,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,forwardedArg7);
     forwardedFloatArg1 = forwardedFloatArg1;
   }
   if (*(int *)(framebufferRecord + 0xc0) != 0) {
@@ -1533,8 +1532,7 @@ int _gleCheckFramebufferStatus(int glContext,int framebufferRecord,int *forwarde
     dirtyFlagWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,matrixFuncDirty,forwardedFloatArg1,floatArg2,
-                 floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,matrixFuncDirty);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1 = forwardedFloatArg1;
     }
@@ -1619,8 +1617,7 @@ loadDirtyWord3:
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,matrixFuncDirty,forwardedFloatArg1,floatArg2,floatArg3
-               ,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedArg3ThenClearCursor,forwardedArg4,forwardedArg5,forwardedArg6,matrixFuncDirty);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {

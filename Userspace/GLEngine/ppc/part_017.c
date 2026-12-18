@@ -405,8 +405,7 @@ void _glCopyConvolutionFilter1D_Exec(glContext, target, internalformat, x, y, wi
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits,f1AfterLatestCall,incomingFpr2,incomingFpr3,incomingFpr4,
-                   incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         f1AfterLatestCall = f1AfterLatestCall;
       }
@@ -575,8 +574,7 @@ void _glCopyConvolutionFilter2D_Exec(glContext, target, internalformat, x, y, wi
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits,f1AfterLatestCall,incomingFpr2,incomingFpr3,incomingFpr4,
-                   incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,internalformat,xCopy,yCopy,widthCopy,matrixChangeBits);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         f1AfterLatestCall = f1AfterLatestCall;
       }
@@ -1768,8 +1766,7 @@ undefined4 _glLightfv_ListExec(undefined4 glContext,undefined4 *recordedArgs)
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
-  ((void (*)())_glLightfv_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs + 2,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
-                  forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0);
+  ((void (*)())_glLightfv_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs + 2);
   return 0x18;
 }
 
@@ -1830,8 +1827,7 @@ void _glLightfv_CompExec(glContext, light, pname, params)
   double incomingFpr8;
   
   ((int (*)())_glLightfv_Comp)(glContext,light,pname,params);
-  ((void (*)())_glLightfv_Exec)(glContext,light,pname,params,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8
-                  ,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)));
+  ((void (*)())_glLightfv_Exec)(glContext,light,pname,params);
   return;
 }
 
@@ -1844,9 +1840,7 @@ undefined4 _glLighti_ListExec(undefined4 glContext,undefined4 *recordedArgs)
   double incomingStackWord_ffffffc8;
   double incomingStackWord_ffffffd0;
   
-  ((double (*)())_glLighti_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs[2],forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5
-                 ,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,
-                 incomingStackWord_ffffffd0);
+  ((double (*)())_glLighti_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs[2]);
   return 0xc;
 }
 
@@ -2002,9 +1996,7 @@ void _glLighti_CompExec(glContext, light, pname, param)
   double incomingFpr8;
   
   ((int (*)())_glLighti_Comp)(glContext,light,pname,param);
-  ((double (*)())_glLighti_Exec)(glContext,light,pname,param,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                 (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)((unsigned char *)ghidra_home + 0)),
-                 (*(double *)((unsigned char *)ghidra_home + 8)));
+  ((double (*)())_glLighti_Exec)(glContext,light,pname,param);
   return;
 }
 
@@ -2017,9 +2009,7 @@ undefined4 _glLightiv_ListExec(undefined4 glContext,undefined4 *recordedArgs)
   double incomingStackWord_ffffffc8;
   double incomingStackWord_ffffffd0;
   
-  ((void (*)())_glLightiv_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs + 2,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,
-                  forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,
-                  incomingStackWord_ffffffc8,incomingStackWord_ffffffd0);
+  ((void (*)())_glLightiv_Exec)(glContext,*recordedArgs,recordedArgs[1],recordedArgs + 2);
   return 0x18;
 }
 
@@ -2330,9 +2320,7 @@ void _glLightiv_CompExec(glContext, light, pname, params)
   double incomingFpr8;
   
   ((int (*)())_glLightiv_Comp)(glContext,light,pname,params);
-  ((void (*)())_glLightiv_Exec)(glContext,light,pname,params,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8
-                  ,(double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)((unsigned char *)ghidra_home + 0)),
-                  (*(double *)((unsigned char *)ghidra_home + 8)));
+  ((void (*)())_glLightiv_Exec)(glContext,light,pname,params);
   return;
 }
 

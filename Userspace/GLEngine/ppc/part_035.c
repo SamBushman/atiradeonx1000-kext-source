@@ -1298,7 +1298,7 @@ void _glVertexAttrib4NubARB_CompExec(glContext, index, x, y, z, w)
   double incomingFpr4;
   
   ((int (*)())_glVertexAttrib4NubARB_Comp)(glContext,index,x,y,z,w);
-  ((void (*)())_glVertexAttrib4NubARB_Exec)(glContext,index,x,y,z,w,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4);
+  ((void (*)())_glVertexAttrib4NubARB_Exec)(glContext,index,x,y,z,w);
   return;
 }
 

@@ -2224,7 +2224,7 @@ undefined4 _gleToggleScissorEnableState(int glContext,undefined4 scissorEnable,d
 {
   double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   *(undefined1 *)(glContext + 0x34f0) = (undefined1)scissorEnable;
-  ((void (*)())_gleUpdateViewScissorData)(glContext,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x4000000;
   (**(code **)(glContext + 0x4788))
             (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x310);
@@ -2356,7 +2356,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
     *(undefined1 *)(glContext + 0x31e6) = 0;
     saveStateResult = (double)((double (*)())_gleRecoverySaveState)(glContext,recoveryStateBuffer);
     if (scissorWasEnabled) {
-      ((undefined4 (*)())_gleToggleScissorEnableState)(glContext,0,saveStateResult,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((undefined4 (*)())_gleToggleScissorEnableState)(glContext,0,saveStateResult,incomingFpr2);
     }
     _memset(scaledVertex,0,0x100);
     scaledVertex[0] = *(float *)(glContext + 0x4a44) * scaledVertex[0] + *(float *)(glContext + 0x4a48);
@@ -2380,7 +2380,7 @@ void _gleSwitchRenderersWriteBuffers(glContext, unusedArg2, copyContextData)
     forwardedFloatArg1 = (double)(**(double ( **)(int,int,int,int,int,int,int,int,int))(glContext + 0x46a4))
                                  (*(undefined4 *)(glContext + 0x4688), scaledVertex, copyContextData[1], *copyContextData, 0x80e1, 0x8367, copyContextData[2], 0, 0);
     if (scissorWasEnabled) {
-      forwardedFloatArg1 = (double)((undefined4 (*)())_gleToggleScissorEnableState)(glContext,1,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,viewportOffsetY);
+      forwardedFloatArg1 = (double)((undefined4 (*)())_gleToggleScissorEnableState)(glContext,1,forwardedFloatArg1,incomingFpr2);
     }
     *(undefined4 *)(glContext + 0x31d0) = savedWord1;
     *(undefined4 *)(glContext + 0x31cc) = savedWord0;
@@ -2428,7 +2428,7 @@ int _gleRevertSwapToPrimary(glContext)
             (*(undefined4 *)(rendererSlot + 0x85ac),*(undefined4 *)(glContext + 0x484c),
              *(undefined4 *)(glContext + 0x4848),0);
   forwardedFloatArg1 = (double)((int (*)())_gleSwitchToRenderer)(glContext,currentRendererIndex);
-  ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   ((void (*)())_gleSwitchRenderersWriteBuffers)(glContext,currentRendererIndex,&copyContextData);
   freeResult = ((int (*)())_gleFreeCopyContextData)(&copyContextData);
   return freeResult;
@@ -2556,10 +2556,9 @@ double _gleSwitchToNonRevertRenderer(glContext)
       ((void (*)())_gleSwitchRenderersReadBuffers)(glContext,(uint)*(byte *)(glContext + 0x85a5),&copyContextData);
       forwardedFloatArg1 = (double)((int (*)())_gleSwitchToRenderer)(glContext,currentRendererIndex);
       *(byte *)(glContext + 0x85a8) = currentRenderer;
-      ((void (*)())_gleUpdateDepthRangeData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,
-                 incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+      ((void (*)())_gleUpdateDepthRangeData)(glContext);
       _gleUpdatePolyMode(glContext);
-      ((void (*)())_gleUpdateViewScissorData)(glContext,fparam_1_00,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext);
       _gleUpdateTextureTransform(glContext);
       setClipInterpFunc = PTR__gleSetClipInterpFunc_00112038;
       *(undefined **)(glContext + 0x49c8) = PTR__gleSetEyeInterpFunc_0011203c;
@@ -2655,10 +2654,9 @@ double _gleUpdateDispatchCodeChange(glContext, dispatchModeBits)
           ((void (*)())_gleSynchronizePluginBuffers)(glContext);
           *(byte *)(glContext + 0x85a8) = rendererIndexByte;
           f1AfterSwitchToRenderer = (double)((int (*)())_gleSwitchToRenderer)(glContext,(uint)*(byte *)(glContext + 0x85a5));
-          ((void (*)())_gleUpdateDepthRangeData)(glContext,f1AfterSwitchToRenderer,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,
-                     incomingStackWord_ffffff90,incomingStackWord_ffffff98,incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+          ((void (*)())_gleUpdateDepthRangeData)(glContext);
           _gleUpdatePolyMode(glContext);
-          ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+          ((void (*)())_gleUpdateViewScissorData)(glContext);
           _gleUpdateTextureTransform(glContext);
           setEyeInterpFunc = PTR__gleSetEyeInterpFunc_0011203c;
           a6 = PTR__gleSetClipInterpFunc_00112038;
@@ -3244,8 +3242,7 @@ void _gleInitDrawPixelsShareObject(glContext, shareObject)
   dirtyFlagWords = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,changeWord1ThenChangeWord4ThenRendererIndexThenDispatchBit,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-               incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,changeWord1ThenChangeWord4ThenRendererIndexThenDispatchBit);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -3456,7 +3453,7 @@ int _gleDrawPixelsSaveState(glContext, savedStateRecord)
     drawableWidthThenDrawableHeight = (uint)*(ushort *)(framebufferObject + 0xcc);
   }
   *(uint *)(glContext + 0x1bac) = drawableWidthThenDrawableHeight;
-  ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   _gleCopyMatrix(glContext + 0x1c80,savedStateRecord + 0xc);
   _gleCopyMatrix(glContext + 0x1cc0,savedStateRecord + 0x1c);
   _gleCopyMatrix(glContext + *(int *)(glContext + 0x53d4) * 0x40 + 0x1fc0,savedStateRecord + 0x2c);
@@ -3478,8 +3475,7 @@ int _gleDrawPixelsSaveState(glContext, savedStateRecord)
   ((void (*)())_glOrtho_Exec)(glContext,DOUBLE_00108d60,
                 (double)CONCAT44(0x43300000,drawableWidthThenDrawableHeight ^ 0x80000000) - DOUBLE_00108d58,DOUBLE_00108d60,
                 (double)CONCAT44(0x43300000,drawableHeight ^ 0x80000000) - DOUBLE_00108d58,DOUBLE_00108d60,
-                DOUBLE_00108dc8,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98,
-                incomingStackWord_ffffffa0,incomingStackWord_ffffffa8);
+                DOUBLE_00108dc8);
   _glMatrixMode_Exec(glContext,0x1700);
   _glLoadIdentity_Exec(glContext);
   _glMatrixMode_Exec(glContext,0x1702);
@@ -3532,18 +3528,18 @@ void _gleDrawPixelsRestoreState(glContext, savedDrawState, savedStateMask)
   if (((savedStateMask & 0x40) != 0) &&
      (*(undefined1 *)(glContext + 0x4664) = *(undefined1 *)(savedDrawState + 0x1b),
      *(int *)(savedDrawState + 0x18) != 0)) {
-    forwardedFloatArg1 = (double)((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    forwardedFloatArg1 = (double)((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,incomingFpr2);
   }
   if (((savedStateMask & 0x80) != 0) &&
      (*(undefined4 *)(glContext + 0x5430) = *(undefined4 *)(savedDrawState + 0x1c),
      *(int *)(savedDrawState + 0x1c) != 0)) {
-    forwardedFloatArg1 = (double)((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    forwardedFloatArg1 = (double)((double (*)())_gleVPEnable)(glContext,forwardedFloatArg1,incomingFpr2);
   }
   *(undefined4 *)(glContext + 0x1ba0) = *(undefined4 *)(savedDrawState + 0x20);
   *(undefined4 *)(glContext + 0x1ba4) = *(undefined4 *)(savedDrawState + 0x24);
   *(undefined4 *)(glContext + 0x1ba8) = *(undefined4 *)(savedDrawState + 0x28);
   *(undefined4 *)(glContext + 0x1bac) = *(undefined4 *)(savedDrawState + 0x2c);
-  ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   _glMatrixMode_Exec(glContext,0x1701);
   _glLoadMatrixf_Exec(glContext,savedDrawState + 0x30);
   _glMatrixMode_Exec(glContext,0x1700);
@@ -4016,8 +4012,7 @@ setupDrawPixelsShare:
                 framebufferObjectThenGlContextPlus10000Copy3 = *(int *)(glContext + 0x744c);
                 rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
                 if ((framebufferObjectThenGlContextPlus10000Copy3 != 0) && (*(int *)(framebufferObjectThenGlContextPlus10000Copy3 + 0xec) != 0)) {
-                  ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObjectThenGlContextPlus10000Copy3 + 0x10,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,textureInternalFormat,matrixFuncDirty,forwardedFpr1,
-                             destYFraction,minTileExtentThenTileRowBytesAsDoubleThenForwardedFloatArg3,forwardedFloatArg4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+                  ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObjectThenGlContextPlus10000Copy3 + 0x10,textureLevel,texUnitStateThenFormatThenFilterWidthThenPixelBytes,typeThenFilterHeightThenZero,textureInternalFormat,matrixFuncDirty);
                   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
                   forwardedFpr1 = forwardedFpr1;
                 }

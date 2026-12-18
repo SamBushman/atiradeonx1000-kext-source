@@ -349,8 +349,7 @@ void _gleUpdateState(glContext)
   ((void (*)())_gleUpdateClipPlane)(glContext,r4AfterCall,incomingR5,incomingR6);
   ((void (*)())_gleUpdateMatrixMode)(glContext);
   ((int (*)())_gleUpdateMatrixFunc)(glContext);
-  ((void (*)())_gleUpdateDepthRangeData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffffb8,
-             incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+  ((void (*)())_gleUpdateDepthRangeData)(glContext);
   ((void (*)())_gleUpdateTextureCoordGen)(glContext);
   rendererInfoWord10ThenLoopIndex = 0;
   do {
@@ -361,7 +360,7 @@ void _gleUpdateState(glContext)
   ((double (*)())_gleUpdateFogData)(glContext);
   ((void (*)())_gleUpdatePolyMode)(glContext);
   lastF1Result = (double)((double (*)())_gleUpdateEvalData)(glContext);
-  ((void (*)())_gleUpdateViewScissorData)(glContext,lastF1Result,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   clipInterpFuncPtr = PTR__gleSetClipInterpFunc_00112038;
   *(undefined **)(glContext + 0x49c8) = PTR__gleSetEyeInterpFunc_0011203c;
   *(undefined **)(glContext + 0x49cc) = clipInterpFuncPtr;
@@ -2234,7 +2233,7 @@ void _gliSetCurrentPluginDispatchTable(glContext)
   if (*(char *)(glContext + 0x4692) == '\0') {
     dispatchFlagsThenSelectMask = (**(code **)(glContext + 0x4784))
                       (*(undefined4 *)(glContext + 0x4688),glContext + 0x4698,glContext + 0x471c);
-    ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateViewScissorData)(glContext);
     if ((dispatchFlagsThenSelectMask & 4) == 0) {
       *(undefined1 *)(glContext + 0x7581) = 4;
     }
@@ -5698,8 +5697,7 @@ int _gliAttachDrawableWithOptions(glContext, drawableWord484c, drawableWord4848,
     attachResult = 2;
   }
   if (attachResult == 2) {
-    ((void (*)())_gliUpdatePluginConfig)(glContext,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff98,
-               incomingStackWord_ffffffa0,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,incomingStackWord_ffffffb8);
+    ((void (*)())_gliUpdatePluginConfig)(glContext,forwardedFpr1,incomingFpr2);
 markPluginStateChanged:
     pluginStateChanged = true;
 revertDetachIfFallback:
@@ -5777,11 +5775,9 @@ void _gliUpdatePluginConfig(int glContext,double forwardedFloatArg1,double forwa
   double incomingStackWord_ffffffd0;
   double incomingStackWord_ffffffd8;
   
-  ((void (*)())_gleUpdateDepthRangeData)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,
-             incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,incomingStackWord_ffffffd0,
-             incomingStackWord_ffffffd8);
+  ((void (*)())_gleUpdateDepthRangeData)(glContext);
   ((void (*)())_gleUpdatePolyMode)(glContext);
-  ((void (*)())_gleUpdateViewScissorData)(glContext,fparam_1_00,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+  ((void (*)())_gleUpdateViewScissorData)(glContext);
   ((int (*)())_gleUpdateTextureTransform)(glContext);
   setClipInterpFunc = PTR__gleSetClipInterpFunc_00112038;
   *(undefined **)(glContext + 0x49c8) = PTR__gleSetEyeInterpFunc_0011203c;
@@ -8521,7 +8517,7 @@ void _glViewport_Exec(int glContext,undefined4 x,undefined4 y,int width,int heig
       else {
         *(int *)(glContext + 0x1bac) = height;
       }
-      ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext);
       return;
     }
     if (*(int *)(glContext + 0x7574) != 0) {

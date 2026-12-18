@@ -435,8 +435,7 @@ raiseInvalidOperationIfUnset:
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,firstCopy,countCopy,forwardedArg5Copy,arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,forwardedFloatArg2,forwardedFloatArg3,
-               forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,firstCopy,countCopy,forwardedArg5Copy,arrayStateRecordCopyThenRendererBaseThenScanIndexThenCountdownThenRangeResult,matrixChangeBits);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
   }
@@ -587,8 +586,7 @@ void _glSetFenceAPPLE_Exec(glContext, fence)
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-               incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -1156,9 +1154,8 @@ raiseInvalidOperationIfUnset:
       _gleSelectVertexSubmitFunc(glContext);
       _gleSelectVertexAddMaterialFunc(glContext);
       _gleUpdatePrimitiveData(glContext);
-      ((void (*)())_gleUpdateViewScissorData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
-      ((void (*)())_gleUpdateDepthRangeData)(glContext,fparam_1_00,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffffb8,
-                 incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+      ((void (*)())_gleUpdateViewScissorData)(glContext);
+      ((void (*)())_gleUpdateDepthRangeData)(glContext);
       _gleUpdateTextureTransform(glContext);
       _gleUpdatePolyMode(glContext);
       return renderModeResult;
@@ -1314,8 +1311,7 @@ void _gleFeedbackQuadsFunc_body(glContext)
             if (vertexCursor <= vertexCountThenLastQuadStart) {
               do {
                 cullResultThenBackFacing = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,vertexCursor + 0x300,
-                                      &backFacing,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                      incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+                                      &backFacing);
                 forwardedFloatArg1 = forwardedFloatArg1;
                 if (cullResultThenBackFacing == 0) {
                   if (previousBackFacingThenVertexArrayEnd != backFacing) {
@@ -1384,7 +1380,7 @@ callQuadLightingFunc:
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              oldPolygonListThenVertexPtrCursor = polygonList, runVertexCountThenPolygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
             polygonList = newPolygonList;
             spareList = oldPolygonListThenVertexPtrCursor;
@@ -3451,8 +3447,7 @@ void _glCopyTexImage2D_Exec(int glContext,int target,uint level,undefined4 inter
       changeWordCursor = (int *)(glContext + 0x310);
       rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
       if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,levelThenDispatchFlagsThenFaceIndex,forwardedArg4,forwardedArg5,forwardedArg6,matrixChangeBits,forwardedF1,forwardedFloatArg2,
-                   forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+        ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,levelThenDispatchFlagsThenFaceIndex,forwardedArg4,forwardedArg5,forwardedArg6,matrixChangeBits);
         *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       }
       if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -3911,8 +3906,7 @@ void _glRasterPos2i_Exec(int glContext,uint x,uint y,double forwardedFloatArg1,d
         changeWordCursor = (int *)(glContext + 0x310);
         rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
         if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,
-                     forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,incomingR6,incomingR7,incomingR8,matrixChangeBits);
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -4278,8 +4272,7 @@ void _glBitmap_Exec(int glContext,int width,int height,undefined4 xorigShadowThe
             changeWordCursor = (int *)(glContext + 0x310);
             rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
             if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-              ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedHeight,xorigShadowThenScratch,yorigShadowThenFormatArg,xmoveShadowThenBitmapArg,matrixChangeBits,fparam_1_00,
-                         fparam_2_00,fparam_3_00,fparam_4_00,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+              ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedHeight,xorigShadowThenScratch,yorigShadowThenFormatArg,xmoveShadowThenBitmapArg,matrixChangeBits);
               *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
             }
             if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -4471,8 +4464,7 @@ void _glCopyPixels_Exec(int glContext,undefined4 x,undefined4 y,int width,int he
         changeWordCursor = (int *)(glContext + 0x310);
         rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
         if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,forwardedWidth,forwardedHeight,forwardedType,matrixChangeBits,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3
-                     ,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+          ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,forwardedY,forwardedWidth,forwardedHeight,forwardedType,matrixChangeBits);
           *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
         }
         if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {

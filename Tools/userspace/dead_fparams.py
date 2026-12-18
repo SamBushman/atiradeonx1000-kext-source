@@ -214,4 +214,40 @@ for nm, (f, keep, names, types, raw) in drop.items():
         nh += 1; return m.group(1) + ','.join(ps[:len(ps)-k]) + ');'
     dh = re.sub(r'(?m)^(extern \w[\w \*]*?\b' + re.escape(nm) + r'\()([^)\n]*)\);', rep, dh)
 open(cdir + '/decls.h', 'w').write(dh)
-print('definitions rewritten: %d, extern decls rewritten: %d' % (cnt, nh))
+# direct calls: a prototyped call passes the dropped arguments no more -> truncate every call `NAME(args)` of a changed function to its new arity
+def split_call_args(t, i):
+    """t[i] is just after '(' ; returns (list of (start,end) arg spans, index of the matching ')')"""
+    depth = 0; spans = []; st = i; j = i; q = None
+    while j < len(t):
+        ch = t[j]
+        if q:
+            if ch == '\\': j += 1
+            elif ch == q: q = None
+        elif ch in '"\'': q = ch
+        elif ch in '([{': depth += 1
+        elif ch in ')]}':
+            if depth == 0:
+                if t[st:j].strip(): spans.append((st, j))
+                return spans, j
+            depth -= 1
+        elif ch == ',' and depth == 0: spans.append((st, j)); st = j + 1
+        j += 1
+    return None, None
+ncall = 0
+names_re = {nm: re.compile(r'(?<![\w>.])' + re.escape(nm) + r'(?:\)\s*)?\(') for nm in drop}   # NAME( and the unprototyped cast form ((T (*)())NAME)(
+for fn in sorted(glob.glob(cdir + '/part_*.c')) + [cdir + '/decls.h'] + sorted(glob.glob(cdir + '/hand/part_*.c')):
+    t = open(fn, errors='replace').read(); orig = t
+    for nm, (f, keep, names, types, raw) in drop.items():
+        nk = len(keep); pos = 0; out = []; last = 0
+        for m in names_re[nm].finditer(t):
+            spans, close = split_call_args(t, m.end())
+            if spans is None or len(spans) <= nk: continue
+            if any(re.match(r'\s*(double|float|int|void|undefined\w*|uint|char|short|long|unsigned)\b[^()]*$', t[a:b]) for a, b in spans[:1]) and fn.endswith('decls.h'): continue
+            out.append((spans[nk-1][1] if nk else m.end(), close)); ncall += 1
+        if out:
+            res = []; last = 0
+            for a, b in out:
+                res.append(t[last:a]); last = b
+            res.append(t[last:]); t = ''.join(res)
+    if t != orig: open(fn, 'w').write(t)
+print('definitions rewritten: %d, extern decls rewritten: %d, call sites truncated: %d' % (cnt, nh, ncall))

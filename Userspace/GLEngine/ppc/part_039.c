@@ -69,8 +69,7 @@ void _glCombinerParameterivNV_CompExec(glContext, pname, params)
   double incomingFpr8;
   
   _glCombinerParameterivNV_Comp(glContext,pname,params);
-  ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,params,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)));
+  ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,params);
   return;
 }
 
@@ -91,8 +90,7 @@ void _glCombinerParameteriNV_CompExec(glContext, pname, param)
   double incomingFpr8;
   
   _glCombinerParameteriNV_Comp(glContext,pname,param);
-  ((void (*)())_glCombinerParameteriNV_Exec)(glContext,pname,param,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-             (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)));
+  ((void (*)())_glCombinerParameteriNV_Exec)(glContext,pname,param);
   return;
 }
 
@@ -181,8 +179,7 @@ undefined4 _glCombinerParameterivNV_ListExec(undefined4 glContext,undefined4 *li
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
-  ((void (*)())_glCombinerParameterivNV_Exec)(glContext,*listRecord,listRecord + 1,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,
-             forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0);
+  ((void (*)())_glCombinerParameterivNV_Exec)(glContext,*listRecord,listRecord + 1);
   return 0x14;
 }
 
@@ -193,8 +190,7 @@ undefined4 _glCombinerParameteriNV_ListExec(undefined4 glContext,undefined4 *lis
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
-  ((void (*)())_glCombinerParameteriNV_Exec)(glContext,*listRecord,listRecord[1],forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,
-             forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0);
+  ((void (*)())_glCombinerParameteriNV_Exec)(glContext,*listRecord,listRecord[1]);
   return 8;
 }
 

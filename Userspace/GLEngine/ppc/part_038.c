@@ -809,8 +809,7 @@ void _glCombinerParameteriNV_Exec(int glContext,int pname,undefined4 param)
   
   if (pname - 0x854eU < 2) {
     uStack00000020 = param;
-    ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,&uStack00000020,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,
-               forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0);
+    ((void (*)())_glCombinerParameterivNV_Exec)(glContext,pname,&uStack00000020);
   }
   else if (*(int *)(glContext + 0x7574) == 0) {
     *(undefined4 *)(glContext + 0x7574) = 0x500;

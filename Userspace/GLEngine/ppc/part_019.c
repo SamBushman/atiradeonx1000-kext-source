@@ -29,8 +29,7 @@ void _glMapVertexAttrib2fARB_Comp(int glContext,undefined4 index,uint size,undef
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib2ARB_ListExec_0011019c,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,r4AfterCall1,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
-               listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-               incomingFpr11,incomingFpr12,incomingFpr13);
+               listRecord + 1,u1,u2,v1,v2);
   }
   else if (size < 3) {
     if (size != 1) {
@@ -47,8 +46,7 @@ errorInvalidValueBadSize:
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib1ARB_ListExec_001101a0,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,r4AfterCall,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
-               listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-               incomingFpr11,incomingFpr12,incomingFpr13);
+               listRecord + 1,u1,u2,v1,v2);
   }
   else if (size == 3) {
     payloadBytes = (100 - uorder * vorder) * -0xc + 0x4d4;
@@ -58,8 +56,7 @@ errorInvalidValueBadSize:
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib3ARB_ListExec_00110198,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,r4AfterCall2,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
-               listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-               incomingFpr11,incomingFpr12,incomingFpr13);
+               listRecord + 1,u1,u2,v1,v2);
   }
   else {
     if (size != 4) goto errorInvalidValueBadSize;
@@ -70,8 +67,7 @@ errorInvalidValueBadSize:
              _gleAddListItem(glContext,PTR__glMap2VertexAttrib4ARB_ListExec_00110194,payloadBytes);
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2fComp;
     ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,r4AfterCall3,payloadBytes,ustride,uorder,forwardedUstride,forwardedUorder,vstride,vorder,points,
-               listRecord + 1,u1,u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,
-               incomingFpr11,incomingFpr12,incomingFpr13);
+               listRecord + 1,u1,u2,v1,v2);
   }
   *listRecord = index;
 returnFromMapVertexAttrib2fComp:
@@ -107,31 +103,27 @@ void _glMapVertexAttrib2fARB_Exec(int glContext,uint index,uint size,undefined4 
       if (size == 2) {
         if ((1 < ustride) && (1 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib2fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
       else if (size < 3) {
         if (((size == 1) && (0 < ustride)) && (0 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib1fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
       else if (size == 3) {
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib3fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
       else if (((size == 4) && (3 < ustride)) && (3 < vstride)) {
         ((void (*)())_gleMap2VertexAttrib4fLoad)(glContext,r4AfterCall,sizeCopy,ustride,uorder,ustrideCopy,uorderCopy,vstride,vorder,points,
-                   mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
-                   incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                   mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
 recordAttribMapSize:
         *(char *)(index + mapData + 0x9db8) = (char)size;
         goto returnFromMapVertexAttrib2f;
@@ -192,7 +184,7 @@ void _glMapVertexAttrib2dARB_Comp(int glContext,undefined4 index,uint size,undef
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib2dLoad)(glContext,r4AfterCall1,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
-               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
+               u2,v1,v2)
     ;
   }
   else if (size < 3) {
@@ -210,7 +202,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib1dLoad)(glContext,r4AfterCall,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
-               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
+               u2,v1,v2)
     ;
   }
   else if (size == 3) {
@@ -221,7 +213,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib3dLoad)(glContext,r4AfterCall2,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
-               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
+               u2,v1,v2)
     ;
   }
   else {
@@ -233,7 +225,7 @@ errorInvalidValueBadSize:
     if (listRecord == (undefined4 *)0x0) goto returnFromMapVertexAttrib2dComp;
     ((void (*)())_gleMap2VertexAttrib4dLoad)(glContext,r4AfterCall3,payloadBytes,u1ShadowHi,u1ShadowLo,ustride,uorder,forwardedUstride,incomingStackWord_ffffff88,
                incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,listRecord + 1,u1,
-               u2,v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13)
+               u2,v1,v2)
     ;
   }
   *listRecord = index;
@@ -272,8 +264,7 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
         if ((1 < ustride) && (1 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib2dLoad)(glContext,r4AfterCall,sizeCopy,u1ShadowHi,u1ShadowLo,ustride,uorder,ustrideCopy,
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
@@ -281,8 +272,7 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
         if (((size == 1) && (0 < ustride)) && (0 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib1dLoad)(glContext,r4AfterCall,sizeCopy,u1ShadowHi,u1ShadowLo,ustride,uorder,ustrideCopy,
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
@@ -290,16 +280,14 @@ void _glMapVertexAttrib2dARB_Exec(int glContext,uint index,uint size,undefined4 
         if ((2 < ustride) && (2 < vstride)) {
           ((void (*)())_gleMap2VertexAttrib3dLoad)(glContext,r4AfterCall,sizeCopy,u1ShadowHi,u1ShadowLo,ustride,uorder,ustrideCopy,
                      incomingStackWord_ffffff88,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,
-                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,
-                     incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                     points,mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
           goto recordAttribMapSize;
         }
       }
       else if (((size == 4) && (3 < ustride)) && (3 < vstride)) {
         ((void (*)())_gleMap2VertexAttrib4dLoad)(glContext,r4AfterCall,sizeCopy,u1ShadowHi,u1ShadowLo,ustride,uorder,ustrideCopy,incomingStackWord_ffffff88
                    ,incomingStackWord_ffffff8c,incomingStackWord_ffffff90,vstride,vorder,points,
-                   mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2,incomingFpr5,incomingFpr6,
-                   incomingFpr7,incomingFpr8,incomingFpr9,incomingFpr10,incomingFpr11,incomingFpr12,incomingFpr13);
+                   mapData + index * 0x660 + 0x37a8,u1,u2,v1,v2);
 recordAttribMapSize:
         *(char *)(index + mapData + 0x9db8) = (char)size;
         goto returnFromMapVertexAttrib2d;
@@ -2473,9 +2461,7 @@ undefined4 _glMapGrid1_ListExec(undefined4 glContext,undefined4 *listRecord)
   double incomingStackWord_ffffffc8;
   double incomingStackWord_ffffffd0;
   
-  ((void (*)())_glMapGrid1d_Exec)(glContext,*listRecord,(double)GH_U2F((unsigned int)(listRecord[1])),(double)GH_U2F((unsigned int)(listRecord[2])),forwardedFloatArg3,
-                    forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0
-                    ,incomingStackWord_ffffffc8,incomingStackWord_ffffffd0);
+  ((void (*)())_glMapGrid1d_Exec)(glContext,*listRecord,(double)GH_U2F((unsigned int)(listRecord[1])),(double)GH_U2F((unsigned int)(listRecord[2])));
   return 0x10;
 }
 
@@ -2559,9 +2545,7 @@ void _glMapGrid1f_CompExec(undefined4 glContext,undefined4 un,float u1,float u2)
   double incomingFpr8;
   
   ((int (*)())_glMapGrid1f_Comp)(glContext,un,u1,u2);
-  ((void (*)())_glMapGrid1f_Exec)(glContext,un,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                    (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)));
+  ((void (*)())_glMapGrid1f_Exec)(glContext,un,u1,u2);
   return;
 }
 
@@ -2645,9 +2629,7 @@ void _glMapGrid1d_CompExec(undefined4 glContext,undefined4 un,double u1,double u
   double incomingFpr8;
   
   ((int (*)())_glMapGrid1d_Comp)(glContext,un,u1,u2);
-  ((void (*)())_glMapGrid1d_Exec)(glContext,un,u1,u2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                    (double)CONCAT44(in_LR,(*(undefined4 *)(*(unsigned int *)__builtin_frame_address(0) + 0xc))),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)));
+  ((void (*)())_glMapGrid1d_Exec)(glContext,un,u1,u2);
   return;
 }
 
@@ -2666,9 +2648,7 @@ undefined4 _glMapGrid2_ListExec(undefined4 glContext,undefined4 *listRecord)
   double incomingStackWord_ffffffc8;
   
   ((void (*)())_glMapGrid2d_Exec)(glContext,*listRecord,incomingR5,incomingR6,incomingR7,incomingR8,listRecord[4],(double)GH_U2F((unsigned int)(listRecord[1])),
-                    (double)GH_U2F((unsigned int)(listRecord[2])),(double)GH_U2F((unsigned int)(listRecord[5])),(double)GH_U2F((unsigned int)(listRecord[6])),
-                    forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffa8,incomingStackWord_ffffffb0,
-                    incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8);
+                    (double)GH_U2F((unsigned int)(listRecord[2])),(double)GH_U2F((unsigned int)(listRecord[5])),(double)GH_U2F((unsigned int)(listRecord[6])));
   return 0x20;
 }
 
@@ -2757,8 +2737,7 @@ void _glMapGrid2f_CompExec(undefined4 glContext,undefined4 un,undefined4 u1Shado
   double incomingFpr8;
   
   ((void (*)())_glMapGrid2f_Comp)(glContext,un,u1Shadow,u2Shadow,vn,u1,u2,v1,v2);
-  ((void (*)())_glMapGrid2f_Exec)(glContext,un,u1Shadow,u2Shadow,vn,u1,u2,v1,v2,
-                    incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)));
+  ((void (*)())_glMapGrid2f_Exec)(glContext,un,u1Shadow,u2Shadow,vn,u1,u2,v1,v2);
   return;
 }
 
@@ -2849,8 +2828,7 @@ void _glMapGrid2d_CompExec(undefined4 glContext,undefined4 un,undefined4 u1Shado
   ((void (*)())_glMapGrid2d_Comp)(glContext,un,u1ShadowHi,u1ShadowLo,u2ShadowHi,u2ShadowLo,vn,u1,u2,
                     v1,v2);
   ((void (*)())_glMapGrid2d_Exec)(glContext,un,u1ShadowHi,u1ShadowLo,u2ShadowHi,u2ShadowLo,vn,u1,u2,
-                    v1,v2,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+                    v1,v2);
   return;
 }
 

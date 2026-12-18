@@ -579,7 +579,7 @@ selectFacePolygonModeUnclipped:
   listCursorThenClipDestThenFlipCursor = spareList;
   if (*(char *)(glContext + 0x4e18) != '\0') {
     ((double (*)())_gleClipPolyPlane)(glContext,polygonList,vertexCountThenClippedCount,spareList,&clippedCount,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-                      incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90);
+                      incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88);
     if (clippedCount == 0) {
       return;
     }
@@ -722,7 +722,7 @@ void _gleFeedbackTrianglesFunc_body(glContext)
           if (lightingActive) {
             forwardedFloatArg1 = (double)(**(double ( **)(int,int,int))(glContext + 0x4de8))(glContext, vertexCursor, vertexCountThenLastTriangleStart);
           }
-          ((double (*)())_gleFeedbackTriangles)(glContext,vertexCursor,vertexCountThenLastTriangleStart,*(ushort *)(glContext + 0x34d0) - 0x1b00,forwardedFloatArg1)
+          ((double (*)())_gleFeedbackTriangles)(glContext,vertexCursor,vertexCountThenLastTriangleStart,*(ushort *)(glContext + 0x34d0) - 0x1b00)
           ;
         }
         else {
@@ -734,9 +734,7 @@ void _gleFeedbackTrianglesFunc_body(glContext)
             runStart = vertexCursor;
             if (vertexCursor <= vertexCountThenLastTriangleStart) {
               do {
-                cullResultThenBackFacing = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing,
-                                          forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                          incomingStackWord_ffffff78,incomingStackWord_ffffff80);
+                cullResultThenBackFacing = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing);
                 forwardedFloatArg1 = forwardedFloatArg1;
                 if (cullResultThenBackFacing == 0) {
                   if (previousBackFacingThenVertexArrayEnd != backFacing) {
@@ -775,7 +773,7 @@ lightRunVertices:
                 else {
                   facePolygonMode = *(ushort *)(glContext + 0x34d2);
                 }
-                forwardedFloatArg1 = (double)((double (*)())_gleFeedbackTriangles)(glContext,runStart,runVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00,forwardedFloatArg1);
+                forwardedFloatArg1 = (double)((double (*)())_gleFeedbackTriangles)(glContext,runStart,runVertexCountThenPolygonVertexCount,facePolygonMode - 0x1b00);
               }
             }
             vertexCursor = clipFlagsThenResumeCursor;
@@ -804,7 +802,7 @@ lightRunVertices:
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              oldPolygonListThenVertexPtrCursor = polygonList, runVertexCountThenPolygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
             polygonList = newPolygonList;
             spareList = oldPolygonListThenVertexPtrCursor;
@@ -969,9 +967,7 @@ void _gleFeedbackTriangleStripFunc_body(glContext)
             runStart = vertexCursor;
             while (vertexCountThenNextRunStripParity = stripParity, vertexCursor <= lastTriangleStart) {
               nextVertex = vertexCursor + 0x100;
-              cullResultThenRunVertexCountThenPolygonVertexCount = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParity,&backFacing,lastCalleeF1
-                                        ,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78
-                                        ,incomingStackWord_ffffff80);
+              cullResultThenRunVertexCountThenPolygonVertexCount = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParity,&backFacing);
               lastCalleeF1 = f1AfterCall;
               if (cullResultThenRunVertexCountThenPolygonVertexCount == 0) {
                 if (previousFacing != backFacing) {
@@ -1078,7 +1074,7 @@ nextStripTriangle: ;
             if ((*(char *)(glContext + 0x4e18) == '\0') ||
                (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonVertexList,3,spareList,clippedCount,lastCalleeF1,incomingFpr2,
                                                    incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                   incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                   incomingStackWord_ffffff78),
                nextSpareList = polygonVertexList, cullResultThenRunVertexCountThenPolygonVertexCount = clippedCount[0], nextPolygonList = spareList, clippedCount[0] != 0)) {
               polygonVertexList = nextPolygonList;
               spareList = nextSpareList;
@@ -1266,7 +1262,7 @@ joined_r0x000ed1dc:
         } while ((*(char *)(glContext + 0x4e18) != '\0') &&
                 (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                    incomingStackWord_ffffff68,incomingStackWord_ffffff70),
+                                                    incomingStackWord_ffffff68),
                 oldPolygonList = polygonList, polygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] == 0));
         spareList = oldPolygonList;
         polygonList = newPolygonList;
@@ -1293,9 +1289,7 @@ joined_r0x000ed1dc:
               runEndVertex = nextFanVertex;
               if (lastTriangleLimit < fanCursor) goto flushRunVertices;
               nextFanVertex = fanCursor + 0x100;
-              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanCursor,nextFanVertex,0,&backFacing,forwardedFloatArg1,incomingFpr2,incomingFpr3,
-                                       incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff68,
-                                       incomingStackWord_ffffff70);
+              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanCursor,nextFanVertex,0,&backFacing);
               forwardedFloatArg1 = f1AfterCall;
               if (cullResult != 0) break;
               if (previousBackFacing != backFacing) {
@@ -1513,7 +1507,7 @@ joined_r0x000ed748:
         } while ((*(char *)(glContext + 0x4e18) != '\0') &&
                 (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                     incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                    incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                    incomingStackWord_ffffff78),
                 oldPolygonListThenVertexPtrCursor = polygonList, polygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] == 0));
         spareList = oldPolygonListThenVertexPtrCursor;
         polygonList = newPolygonList;
@@ -1538,9 +1532,7 @@ joined_r0x000ed748:
               quadStartThenRunStart = clipFlagsThenRunStartOrNextQuadStart;
               if (vertexCountThenLastQuadStart < vertexCursor) goto flushRunVertices;
               clipFlagsThenRunStartOrNextQuadStart = vertexCursor + 0x200;
-              cullResultThenBackFacing = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,clipFlagsThenRunStartOrNextQuadStart,&backFacing,
-                                    forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                    incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+              cullResultThenBackFacing = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,clipFlagsThenRunStartOrNextQuadStart,&backFacing);
               forwardedFloatArg1 = f1AfterCall;
               if (cullResultThenBackFacing != 0) break;
               if (previousBackFacingThenRemainingVertices != backFacing) {
@@ -1737,7 +1729,7 @@ applyTexturingHook:
     clipOutputList = spareList;
     if (*(char *)(glContext + 0x4e18) != '\0') {
       ((double (*)())_gleClipPolyPlane)(glContext,polygonList,polygonVertexCount,spareList,&clippedVertexCount,f1AfterHookCall,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-                        incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90);
+                        incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88);
       if (clippedVertexCount == 0) {
         return;
       }
@@ -1931,7 +1923,7 @@ void _gleRenderFlatPolygonFunc_body(glContext)
       clipOutputList = spareList;
       if (*(char *)(glContext + 0x4e18) != '\0') {
         ((double (*)())_gleClipPolyPlane)(glContext,polygonList,polygonVertexCount,spareList,&clippedVertexCount,lastCalleeF1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-                          incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90);
+                          incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88);
         if (clippedVertexCount == 0) {
           return;
         }
@@ -2082,9 +2074,7 @@ chooseClippedOrUnclippedDraw:
         nextRunStartThenLastTriangleStart = vertexCursor;
         if (vertexCursor <= lastTriangleStart) {
           do {
-            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing,
-                                      forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                      incomingStackWord_ffffff88,incomingStackWord_ffffff90);
+            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing);
             forwardedFloatArg1 = forwardedFloatArg1;
             if (cullResult == 0) {
               if (previousBackFacingThenPolygonVertexCount != backFacing) {
@@ -2145,8 +2135,7 @@ lightRunVertices:
         previousBackFacingThenPolygonVertexCount = 3;
         if ((*(char *)(glContext + 0x4e18) == '\0') ||
            (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clipCount,forwardedFloatArg1,incomingFpr2,incomingFpr3
-                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,
-                                               incomingStackWord_ffffff90), oldPolygonList = polygonList,
+                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88), oldPolygonList = polygonList,
            newPolygonList = spareList, previousBackFacingThenPolygonVertexCount = clipCount[0], clipCount[0] != 0)) {
           polygonList = newPolygonList;
           spareList = oldPolygonList;
@@ -2296,9 +2285,7 @@ void _gleRenderFlatTrianglesFunc_body(glContext)
           resumeCursorThenTriangleThirdVertex = triangleCursor;
           if (triangleCursor <= batchClipCodesThenLastTriangleStart) {
             do {
-              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,triangleCursor,triangleCursor + 0x100,triangleCursor + 0x200,0,&backFacing,
-                                        forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                        incomingStackWord_ffffff78,incomingStackWord_ffffff80);
+              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,triangleCursor,triangleCursor + 0x100,triangleCursor + 0x200,0,&backFacing);
               forwardedFpr1 = forwardedFpr1;
               if (cullResult == 0) {
                 if (runFacing != backFacing) {
@@ -2368,8 +2355,7 @@ void _gleRenderFlatTrianglesFunc_body(glContext)
         texEnableBitsThenLightVertexThenRunVertexCountThenPolygonVertexCount = 3;
         if ((*(char *)(glContext + 0x4e18) == '\0') ||
            (forwardedFpr1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedCount,forwardedFpr1,incomingFpr2,incomingFpr3
-                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                               incomingStackWord_ffffff80), nextSpareList = polygonList,
+                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78), nextSpareList = polygonList,
            nextPolygonList = spareList, texEnableBitsThenLightVertexThenRunVertexCountThenPolygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
           polygonList = nextPolygonList;
           spareList = nextSpareList;
@@ -2524,9 +2510,7 @@ chooseClippedOrUnclippedDraw:
         runStart = vertexCursor;
         while (parityCarry = stripParityOrRunCursor, vertexCursor <= lastTriangleLimit) {
           nextVertex = vertexCursor + 0x100;
-          cullResultOrVertexCount = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParityOrRunCursor,&backFacing,forwardedFloatArg1,
-                                    incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                    incomingStackWord_ffffff80);
+          cullResultOrVertexCount = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParityOrRunCursor,&backFacing);
           forwardedFloatArg1 = f1AfterCall1;
           if (cullResultOrVertexCount == 0) {
             if (previousBackFacingOrRemaining != backFacing) {
@@ -2627,8 +2611,7 @@ nextStripTriangle: ;
         texBitsOrRunCountOrBackFacing = previousBackFacingOrRemaining;
         if ((*(char *)(glContext + 0x4e18) == '\0') ||
            (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonVerts,3,spareList,clipCount,forwardedFloatArg1,incomingFpr2,incomingFpr3
-                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                               incomingStackWord_ffffff80), oldListOrVertexPtrCursor = polygonVerts,
+                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78), oldListOrVertexPtrCursor = polygonVerts,
            newPolygonList = spareList, cullResultOrVertexCount = clipCount[0], clipCount[0] != 0)) {
           polygonVerts = newPolygonList;
           spareList = oldListOrVertexPtrCursor;
@@ -2806,9 +2789,7 @@ void _gleRenderFlatTriangleStripFunc_body(glContext)
           runStart = vertexCursor;
           while (carriedParity = stripParity, vertexCursor <= lastTriangleStart) {
             nextVertexCursor = vertexCursor + 0x100;
-            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertexCursor,vertexCursor + 0x200,stripParity,&backFacing,lastCalleeF1,
-                                      incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                      incomingStackWord_ffffff80);
+            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertexCursor,vertexCursor + 0x200,stripParity,&backFacing);
             lastCalleeF1 = f1AfterCall1;
             if (cullResult == 0) {
               if (previousFacingOrLitVertexCursor != backFacing) {
@@ -2908,7 +2889,7 @@ nextStripTriangle: ;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              nextSpareList = polygonList, nextPolygonList = spareList, polygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
             polygonList = nextPolygonList;
             spareList = nextSpareList;
@@ -3064,7 +3045,7 @@ joined_r0x000ef960:
     } while ((*(char *)(glContext + 0x4e18) != '\0') &&
             (forwardedFpr1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,forwardedFpr1,incomingFpr2,
                                                 incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                incomingStackWord_ffffff78),
             nextSpareList = polygonList, nextPolygonList = spareList, texEnableBitsThenPolygonVertexCountThenRunVertexCount = clippedVertexCount[0], clippedVertexCount[0] == 0));
     spareList = nextSpareList;
     polygonList = nextPolygonList;
@@ -3094,8 +3075,7 @@ joined_r0x000ef960:
           runRimStart = nextRimVertex;
           if (lastRimStart < rimCursor) goto flushRunVertices;
           nextRimVertex = rimCursor + 0x100;
-          cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,rimCursor,nextRimVertex,0,&backFacing,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4
-                                    ,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,incomingStackWord_ffffff80);
+          cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,rimCursor,nextRimVertex,0,&backFacing);
           forwardedFpr1 = f1AfterCall1;
           if (cullResult != 0) break;
           if (runBackFacing != backFacing) {
@@ -3294,9 +3274,7 @@ void _gleRenderFlatTriangleFanFunc_body(glContext)
               runStartRimVertexThenClipNextVertex = triangleThirdVertexThenLightCursorThenClipRimCursor;
               if (lastRimStart < triangleSecondVertex) goto flushRunVertices;
               triangleThirdVertexThenLightCursorThenClipRimCursor = triangleSecondVertex + 0x100;
-              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,triangleSecondVertex,triangleThirdVertexThenLightCursorThenClipRimCursor,0,&backFacing,forwardedFpr1,incomingFpr2,incomingFpr3,
-                                        incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                        incomingStackWord_ffffff80);
+              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,triangleSecondVertex,triangleThirdVertexThenLightCursorThenClipRimCursor,0,&backFacing);
               forwardedFpr1 = f1AfterCall1;
               if (cullResult != 0) break;
               if (runBackFacingThenLightLoopCountThenPolygonVertexCount != backFacing) {
@@ -3360,7 +3338,7 @@ flushRunVertices:
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFpr1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,forwardedFpr1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              nextSpareList = polygonList, nextPolygonList = spareList, runBackFacingThenLightLoopCountThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
             polygonList = nextPolygonList;
             spareList = nextSpareList;
@@ -3508,8 +3486,7 @@ chooseClippedOrUnclippedDraw:
         if (vertexCursor <= lastQuadStart) {
           do {
             cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,vertexCursor + 0x300,
-                                  &backFacing,forwardedFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                  incomingStackWord_ffffff88,incomingStackWord_ffffff90,incomingStackWord_ffffff98);
+                                  &backFacing);
             forwardedFpr1 = forwardedFpr1;
             if (cullResult == 0) {
               if (runBackFacingThenPolygonVertexCount != backFacing) {
@@ -3571,8 +3548,7 @@ lightRunVertices:
         runBackFacingThenPolygonVertexCount = 4;
         if ((*(char *)(glContext + 0x4e18) == '\0') ||
            (forwardedFpr1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clippedCount,forwardedFpr1,incomingFpr2,incomingFpr3
-                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,
-                                               incomingStackWord_ffffff90), nextSpareList = polygonList,
+                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88), nextSpareList = polygonList,
            nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedCount[0], clippedCount[0] != 0)) {
           polygonList = nextPolygonList;
           spareList = nextSpareList;
@@ -3728,8 +3704,7 @@ void _gleRenderFlatQuadsFunc_body(glContext)
           if (vertexCursor <= lastQuadStart) {
             do {
               cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,vertexCursor + 0x300,
-                                    &backFacing,lastCalleeF1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                    incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+                                    &backFacing);
               lastCalleeF1 = lastCalleeF1;
               if (cullResult == 0) {
                 if (runBackFacing != backFacing) {
@@ -3800,8 +3775,7 @@ void _gleRenderFlatQuadsFunc_body(glContext)
         polygonVertexCount = 4;
         if ((*(char *)(glContext + 0x4e18) == '\0') ||
            (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,incomingFpr3
-                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                               incomingStackWord_ffffff80), nextSpareList = polygonList,
+                                               ,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78), nextSpareList = polygonList,
            nextPolygonList = spareList, polygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
           polygonList = nextPolygonList;
           spareList = nextSpareList;
@@ -3953,7 +3927,7 @@ joined_r0x000f0cf4:
     } while ((*(char *)(glContext + 0x4e18) != '\0') &&
             (forwardedFpr1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clippedCount,forwardedFpr1,incomingFpr2,
                                                 incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                incomingStackWord_ffffff78),
             nextSpareListThenPolygonVertexCursor = polygonList, nextPolygonList = spareList, texEnableBitsThenPolygonVertexCountThenRunVertexCount = clippedCount[0], clippedCount[0] == 0));
     spareList = nextSpareListThenPolygonVertexCursor;
     polygonList = nextPolygonList;
@@ -3982,9 +3956,7 @@ joined_r0x000f0cf4:
           nextQuadStartThenRunStart = quadCursorThenNextQuadStartThenFlipCursor;
           if (lastQuadStart < vertexCursor) goto flushRunVertices;
           quadCursorThenNextQuadStartThenFlipCursor = vertexCursor + 0x200;
-          cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,quadCursorThenNextQuadStartThenFlipCursor,&backFacing,forwardedFpr1
-                                ,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+          cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,quadCursorThenNextQuadStartThenFlipCursor,&backFacing);
           forwardedFpr1 = f1AfterCall1;
           if (cullResult != 0) break;
           if (runBackFacingThenFlipRemaining != backFacing) {
@@ -4179,7 +4151,7 @@ joined_r0x000f1240:
       } while ((*(char *)(glContext + 0x4e18) != '\0') &&
               (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,
                                                   incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                  incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                  incomingStackWord_ffffff78),
               nextSpareList = polygonList, nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] == 0));
       spareList = nextSpareList;
       polygonList = nextPolygonList;
@@ -4219,9 +4191,7 @@ joined_r0x000f1240:
             runStart = cullPathNextQuadStart;
             if (lastQuadStart < vertexCursor) goto flushRunVertices;
             cullPathNextQuadStart = vertexCursor + 0x200;
-            cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,cullPathNextQuadStart,&backFacing,
-                                  lastCalleeF1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78
-                                  ,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+            cullResult = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,cullPathNextQuadStart,&backFacing);
             lastCalleeF1 = f1AfterCall1;
             if (cullResult != 0) break;
             if (runBackFacingThenPolygonVertexCount != backFacing) {
@@ -4389,7 +4359,7 @@ void _gleSelectPolygonFunc_body(glContext)
       clipOutputList = spareList;
       if (*(char *)(glContext + 0x4e18) != '\0') {
         ((double (*)())_gleClipPolyPlane)(glContext,polygonList,polygonVertexCount,spareList,&clippedVertexCount,lastCalleeF1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,
-                          incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88,incomingStackWord_ffffff90);
+                          incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff88);
         if (clippedVertexCount == 0) {
           return;
         }
@@ -4504,9 +4474,7 @@ void _gleSelectTrianglesFunc_body(glContext)
           runStart = vertexCursor;
           if (vertexCursor <= vertexCountThenLastTriangleStart) {
             do {
-              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing,
-                                       f1AfterHookCall,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                       incomingStackWord_ffffff78,incomingStackWord_ffffff80);
+              cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,0,&backFacing);
               f1AfterHookCall = f1AfterHookCall;
               if (cullResult == 0) {
                 if (runBackFacingThenPolygonVertexCount != backFacing) {
@@ -4559,7 +4527,7 @@ void _gleSelectTrianglesFunc_body(glContext)
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (f1AfterHookCall = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,f1AfterHookCall,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              nextSpareList = polygonList, nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
             polygonList = nextPolygonList;
             spareList = nextSpareList;
@@ -4681,9 +4649,7 @@ void _gleSelectTriangleStripFunc_body(glContext)
           runStart = vertexCursor;
           while (vertexCountThenNextRunStripParity = stripParityThenDrawStartVertex, vertexCursor <= batchClipCodesThenLastTriangleStartVertex) {
             nextVertex = vertexCursor + 0x100;
-            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParityThenDrawStartVertex,&backFacing,lastCalleeF1,
-                                     incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                     incomingStackWord_ffffff80);
+            cullResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,nextVertex,vertexCursor + 0x200,stripParityThenDrawStartVertex,&backFacing);
             lastCalleeF1 = f1AfterCall1;
             if (cullResult == 0) {
               if (lastBackFacingThenPolygonVertexCount != backFacing) {
@@ -4759,7 +4725,7 @@ nextStripTriangle: ;
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonVertexList,3,spareList,clippedCount,lastCalleeF1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              nextSpareList = polygonVertexList, lastBackFacingThenPolygonVertexCount = clippedCount[0], nextPolygonList = spareList, clippedCount[0] != 0)) {
             polygonVertexList = nextPolygonList;
             spareList = nextSpareList;
@@ -4876,9 +4842,7 @@ void _gleSelectTriangleFanFunc_body(glContext)
               runStart = nextFanVertexThenRunStart;
               if (vertexCountThenSecondLastVertexAddr < fanVertexCursor) goto flushRunVertices;
               nextFanVertexThenRunStart = fanVertexCursor + 0x100;
-              cullTriangleResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanVertexCursor,nextFanVertexThenRunStart,0,&backFacing,lastCalleeF1,incomingFpr2,incomingFpr3,
-                                       incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffff78,
-                                       incomingStackWord_ffffff80);
+              cullTriangleResult = ((undefined4 (*)())_gleCullTriangle)(glContext,vertexCursor,fanVertexCursor,nextFanVertexThenRunStart,0,&backFacing);
               lastCalleeF1 = f1AfterCall1;
               if (cullTriangleResult != 0) break;
               if (runBackFacingThenPolygonVertexCount != backFacing) {
@@ -4927,7 +4891,7 @@ flushRunVertices:
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (lastCalleeF1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,3,spareList,clippedVertexCount,lastCalleeF1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              swapTargetListThenFlipCursor = polygonList, nextPolygonList = spareList, runBackFacingThenPolygonVertexCount = clippedVertexCount[0], clippedVertexCount[0] != 0)) {
             polygonList = nextPolygonList;
             spareList = swapTargetListThenFlipCursor;
@@ -5040,8 +5004,7 @@ void _gleSelectQuadsFunc_body(glContext)
           if (vertexCursor <= vertexCountThenLastQuadStart) {
             do {
               cullResultThenFlipCount = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x200,vertexCursor + 0x300,
-                                   &backFacing,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                   incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+                                   &backFacing);
               forwardedFloatArg1 = forwardedFloatArg1;
               if (cullResultThenFlipCount == 0) {
                 if (lastBackFacingThenPolygonVertexCount != backFacing) {
@@ -5094,7 +5057,7 @@ void _gleSelectQuadsFunc_body(glContext)
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              oldPolygonListThenVertexPtrCursor = polygonList, lastBackFacingThenPolygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
             polygonList = newPolygonList;
             spareList = oldPolygonListThenVertexPtrCursor;
@@ -5208,9 +5171,7 @@ void _gleSelectQuadStripFunc_body(glContext)
               runStartThenNextQuadStart = nextQuadStartThenRunStart;
               if (vertexCountThenLastQuadStart < vertexCursor) goto flushRunVertices;
               nextQuadStartThenRunStart = vertexCursor + 0x200;
-              cullResultThenFlipCount = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,nextQuadStartThenRunStart,&backFacing,
-                                   forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                   incomingStackWord_ffffff78,incomingStackWord_ffffff80,incomingStackWord_ffffff88);
+              cullResultThenFlipCount = ((undefined4 (*)())_gleCullQuad)(glContext,vertexCursor,vertexCursor + 0x100,vertexCursor + 0x300,nextQuadStartThenRunStart,&backFacing);
               forwardedFloatArg1 = f1AfterCall1;
               if (cullResultThenFlipCount != 0) break;
               if (runBackFacingThenPolygonVertexCount != backFacing) {
@@ -5259,7 +5220,7 @@ flushRunVertices:
           if ((*(char *)(glContext + 0x4e18) == '\0') ||
              (forwardedFloatArg1 = (double)((double (*)())_gleClipPolyPlane)(glContext,polygonList,4,spareList,clipCount,forwardedFloatArg1,incomingFpr2,
                                                  incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,
-                                                 incomingStackWord_ffffff78,incomingStackWord_ffffff80),
+                                                 incomingStackWord_ffffff78),
              oldPolygonListThenVertexPtrCursor = polygonList, runBackFacingThenPolygonVertexCount = clipCount[0], newPolygonList = spareList, clipCount[0] != 0)) {
             polygonList = newPolygonList;
             spareList = oldPolygonListThenVertexPtrCursor;

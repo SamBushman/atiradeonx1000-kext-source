@@ -489,7 +489,7 @@ void _glEvalMesh2_CompExec(glContext, mode, i1, i2, j1, j2)
 undefined4 _glEvalPoint1_ListExec(undefined4 glContext,undefined4 *recordedArgs)
 {
   double forwardedFloatArg1;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
-  ((void (*)())_glEvalPoint1_Exec)(glContext,*recordedArgs,forwardedFloatArg1);
+  ((void (*)())_glEvalPoint1_Exec)(glContext,*recordedArgs);
   return 4;
 }
 
@@ -536,7 +536,7 @@ void _glEvalPoint1_CompExec(glContext, i)
   double forwardedFloatArg1;
   
   ((int (*)())_glEvalPoint1_Comp)(glContext,i);
-  ((void (*)())_glEvalPoint1_Exec)(glContext,i,forwardedFloatArg1);
+  ((void (*)())_glEvalPoint1_Exec)(glContext,i);
   return;
 }
 
@@ -897,10 +897,9 @@ void _glFinish_RevertExec(glContext)
               (*(undefined4 *)(rendererRecordCursorThenCurrentRendererRecord + 0x85ac),*(undefined4 *)(glContext + 0x484c),
                *(undefined4 *)(glContext + 0x4848),0);
     f1AfterCall = (double)_gleSwitchToRenderer(glContext,(uint)glContextByte85a5);
-    ((void (*)())_gleUpdateDepthRangeData)(glContext,f1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffffa8,
-               incomingStackWord_ffffffb0,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8);
+    ((void (*)())_gleUpdateDepthRangeData)(glContext);
     _gleUpdatePolyMode(glContext);
-    ((void (*)())_gleUpdateViewScissorData)(glContext,incomingFpr1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateViewScissorData)(glContext);
     _gleUpdateTextureTransform(glContext);
     clipInterpFuncPtr = PTR__gleSetClipInterpFunc_00112038;
     *(undefined **)(glContext + 0x49c8) = PTR__gleSetEyeInterpFunc_0011203c;
@@ -943,10 +942,9 @@ void _glFlush_RevertExec(glContext)
               (*(undefined4 *)(rendererSlot + 0x85ac),*(undefined4 *)(glContext + 0x484c),
                *(undefined4 *)(glContext + 0x4848),0);
     forwardedFloatArg1 = (double)_gleSwitchToRenderer(glContext,(uint)glContextByte85a5);
-    ((void (*)())_gleUpdateDepthRangeData)(glContext,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8,incomingStackWord_ffffffb8,
-               incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+    ((void (*)())_gleUpdateDepthRangeData)(glContext);
     _gleUpdatePolyMode(glContext);
-    ((void (*)())_gleUpdateViewScissorData)(glContext,fparam_1_00,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+    ((void (*)())_gleUpdateViewScissorData)(glContext);
     _gleUpdateTextureTransform(glContext);
     setClipInterpFunc = PTR__gleSetClipInterpFunc_00112038;
     *(undefined **)(glContext + 0x49c8) = PTR__gleSetEyeInterpFunc_0011203c;

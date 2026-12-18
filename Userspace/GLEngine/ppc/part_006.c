@@ -4197,8 +4197,7 @@ void _glSwap_Exec(int glContext,double forwardedFloatArg1,double forwardedFloatA
   changeWordCursor = (int *)(glContext + 0x310);
   rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
   if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,
-               forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,forwardedFloatArg7,forwardedFloatArg8);
+    ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits);
     *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
   }
   if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -4395,9 +4394,7 @@ void _glRotated_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin(angle * angleScaleThenCosValue);
     angleScaleThenCosValue = _cos(angle * angleScaleThenCosValue);
     ((void (*)())_glRotateX_Comp)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
-    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateX_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
     return;
   }
   if ((x == glContextFloat20) && (z == glContextFloat20)) {
@@ -4408,9 +4405,7 @@ void _glRotated_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin(angle * angleScaleThenCosValue);
     angleScaleThenCosValue = _cos(angle * angleScaleThenCosValue);
     ((void (*)())_glRotateY_Comp)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
-    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateY_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
     return;
   }
   if ((x == glContextFloat20) && (y == glContextFloat20)) {
@@ -4421,9 +4416,7 @@ void _glRotated_CompExec(int glContext,double angle,double x,double y,double z)
     sinValue = _sin(angle * angleScaleThenCosValue);
     angleScaleThenCosValue = _cos(angle * angleScaleThenCosValue);
     ((void (*)())_glRotateZ_Comp)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
-    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue,y,z,incomingFpr5,incomingFpr6,
-                    incomingFpr7,incomingFpr8,(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x8)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x10)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x18)),
-                    (*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x20)),(*(double *)(*(unsigned int *)__builtin_frame_address(0) + 0x28)));
+    ((void (*)())_glRotateZ_Exec)(glContext,(double)(float)sinValue,(double)(float)angleScaleThenCosValue);
     return;
   }
   ((void (*)())_glRotateXYZ_Comp)(glContext,(double)(float)angle,(double)(float)x,(double)(float)y,
@@ -4802,9 +4795,7 @@ undefined4 _glRotateY_ListExec(undefined4 glContext,float *recordedArgs)
   double incomingStackWord_ffffffd0;
   double incomingStackWord_ffffffd8;
   
-  ((void (*)())_glRotateY_Exec)(glContext,(double)*recordedArgs,(double)recordedArgs[1],forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,
-                  forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,
-                  incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+  ((void (*)())_glRotateY_Exec)(glContext,(double)*recordedArgs,(double)recordedArgs[1]);
   return 8;
 }
 
@@ -4892,8 +4883,7 @@ int _gleSetupAndDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
     pendingChangeWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
-                 incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenF1AfterCall = forwardedFloatArg1ThenF1AfterCall;
     }
@@ -4999,8 +4989,7 @@ checkVertexArrayRange:
     changeWordCursor = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenF1AfterCall,incomingFpr2,incomingFpr3,incomingFpr4,
-                 incomingFpr5,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,dstCursor,incomingR6,incomingR7,incomingR8,matrixChangeBits);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {
@@ -5662,9 +5651,7 @@ undefined4 _glRotateX_ListExec(undefined4 glContext,float *recordedArgs)
   double incomingStackWord_ffffffd0;
   double incomingStackWord_ffffffd8;
   
-  ((void (*)())_glRotateX_Exec)(glContext,(double)*recordedArgs,(double)recordedArgs[1],forwardedFloatArg3,forwardedFloatArg4,forwardedFloatArg5,forwardedFloatArg6,
-                  forwardedFloatArg7,forwardedFloatArg8,incomingStackWord_ffffffb8,incomingStackWord_ffffffc0,incomingStackWord_ffffffc8,
-                  incomingStackWord_ffffffd0,incomingStackWord_ffffffd8);
+  ((void (*)())_glRotateX_Exec)(glContext,(double)*recordedArgs,(double)recordedArgs[1]);
   return 8;
 }
 
@@ -5776,8 +5763,7 @@ int _gleDrawArraysOrElementsOutOfLine_ListExec(glContext, recordedArgs)
     pendingChangeWords = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5
-                 ,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
       forwardedFloatArg1ThenCalleeResult = forwardedFloatArg1ThenCalleeResult;
     }
@@ -5883,8 +5869,7 @@ checkVertexArrayRange:
     changeWordCursor = (int *)(glContext + 0x310);
     rendererInfoByte79 = *(char *)(*(int *)(glContext + 0x468c) + 0x79);
     if ((framebufferObject != 0) && (*(int *)(framebufferObject + 0xec) != 0)) {
-      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits,forwardedFloatArg1ThenCalleeResult,incomingFpr2,incomingFpr3,incomingFpr4,incomingFpr5
-                 ,incomingFpr6,incomingFpr7,incomingFpr8);
+      ((void (*)())_gleUpdateFramebufferCompleteness)(glContext,framebufferObject + 0x10,incomingR5,incomingR6,incomingR7,incomingR8,matrixChangeBits);
       *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x80000000;
     }
     if ((*(char *)(glContext + 0x4664) == '\0') && (*(int *)(glContext + 0x5430) == 0)) {

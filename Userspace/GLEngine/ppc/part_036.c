@@ -1043,7 +1043,7 @@ void _glVertexAttrib4ubvARB_CompExec(glContext, index, v)
   double incomingFpr4;
   
   ((int (*)())_glVertexAttrib4ubvARB_Comp)(glContext,index,v);
-  ((double (*)())_glVertexAttrib4ubvARB_Exec)(glContext,index,v,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4);
+  ((double (*)())_glVertexAttrib4ubvARB_Exec)(glContext,index,v);
   return;
 }
 
@@ -1051,7 +1051,7 @@ void _glVertexAttrib4ubvARB_CompExec(glContext, index, v)
 undefined4 _glVertexAttrib4ubvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
   double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
-  ((double (*)())_glVertexAttrib4ubvARB_Exec)(glContext,*listRecord,listRecord + 1,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4);
+  ((double (*)())_glVertexAttrib4ubvARB_Exec)(glContext,*listRecord,listRecord + 1);
   return 8;
 }
 
@@ -1122,7 +1122,7 @@ void _glVertexAttrib4usvARB_CompExec(glContext, index, v)
   double incomingFpr4;
   
   ((int (*)())_glVertexAttrib4usvARB_Comp)(glContext,index,v);
-  ((double (*)())_glVertexAttrib4usvARB_Exec)(glContext,index,v,forwardedFloatArg1,incomingFpr2,incomingFpr3,incomingFpr4);
+  ((double (*)())_glVertexAttrib4usvARB_Exec)(glContext,index,v);
   return;
 }
 
@@ -1130,7 +1130,7 @@ void _glVertexAttrib4usvARB_CompExec(glContext, index, v)
 undefined4 _glVertexAttrib4usvARB_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
   double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
-  ((double (*)())_glVertexAttrib4usvARB_Exec)(glContext,*listRecord,listRecord + 1,forwardedFloatArg1,forwardedFloatArg2,forwardedFloatArg3,forwardedFloatArg4);
+  ((double (*)())_glVertexAttrib4usvARB_Exec)(glContext,*listRecord,listRecord + 1);
   return 0xc;
 }
 
