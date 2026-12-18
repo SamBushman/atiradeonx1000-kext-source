@@ -7,8 +7,8 @@ type SR__fde_split_97c1dccc_N1 0x40
   set 0xc 0x80808080
   set 0x10 0x80808080
 # INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97c1dc58 cell unknown
-# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97c1dc58 cell unknown
 func _fde_split
+  arg 1 fnq 0 0x80000000
   arg 2 ptr SR__fde_split_97c1dccc_N1
   arg 3 ptr SR__fde_split_97c1dccc_N0
 # CALLRET at 0x97c1dc58 returns 0x80000000,0x0 (stubbed in the stock replay; the real callee decides in the differential)

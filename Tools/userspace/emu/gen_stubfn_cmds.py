@@ -32,6 +32,7 @@ for k, line in sorted(cmds.items()):
             else: items += ['%x=%x:%d:%s' % (a, off, i + 1, v) for i, v in enumerate(vals)]
     if why: st[why[:45]] += 1; out.append(p[:5] + ['STUBFN-NOT-FORCEABLE: ' + why]); continue
     st['ok'] += 1
-    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn2 ' + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')
+    argfnq = any(re.match(r'\s+arg \d+ fnq ', x) for x in txt)      # `arg N fnq` needs the stubfn_cov2 binary (FAULT + STUBFN + arg-form)
+    pre = 'FNFUZZ_BIN=~/rung3/g181_g1/%s ' % ('fnfuzz_stubfn_cov2' if argfnq else 'fnfuzz_stubfn2') + (('FNFUZZ_STUBFN=%s ' % ','.join(items)) if items else '')
     out.append(p[:4] + [pre + p[4], 'stubfn2' if items else 'fnq-slots-only'])
 open(D + '/g5_cmds_stubfn.tsv', 'w').write('\n'.join('\t'.join(x) for x in out) + '\n'); print(dict(st), len(out))

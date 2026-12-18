@@ -137,7 +137,7 @@ _BuildLiveOut	97c09220	d	REACHED	stubbed-callee:97c091e8,97c09210,97c0921c; alt-
 _BuildLiveOut	97c0922c	d	REACHED	stubbed-callee:97c091e8,97c09210,97c0921c,97c09228; alt-callee-returns-reached=0/0; loopbound=2	9.2
 _BuildLiveOut	97c09238	d	REACHED	stubbed-callee:97c091e8,97c09210,97c0921c,97c09228,97c09234; alt-callee-returns-reached=0/0; loopbound=2	3.3
 _BuildLiveOut	97c09240	d	REACHED	stubbed-callee:97c091e8,97c09210,97c0921c,97c09228,97c09234,97c0923c; alt-callee-returns-reached=0/0; loopbound=2	3.9
-_CPPerror	97b8741c	d	REACHED	stubbed-callee:97b873e4,97b87430,97b87448; control-zero-input-also-hits; alt-callee-returns-reached=3/3; loopbound=2	2.7
+_CPPerror	97b8741c	d	REACHED	stubbed-callee:97b873e4,97b87430,97b87448; control-zero-input-also-hits; alt-callee-returns-reached=3/3; loopbound=2	1.7
 _CPPif	97b87098	a	REACHED	stubbed-callee:97b87048; alt-callee-returns-reached=0/0; loopbound=2	3.1
 _CPPif	97b870a8	a	REACHED	stubbed-callee:97b87048; alt-callee-returns-reached=0/0; loopbound=2	75.9
 _CPPif	97b870b4	a	REACHED	stubbed-callee:97b87048,97b870b0; alt-callee-returns-reached=0/0; loopbound=2	70.8
@@ -441,9 +441,9 @@ _examine_objects	97c1db80	d	REACHED	stubbed-callee:97c1d9dc,97c1da1c,97c1dad4,97
 _examine_objects	97c1db94	d	REACHED	stubbed-callee:97c1d9dc,97c1da1c,97c1dad4,97c1db7c,97c1db90; alt-callee-returns-reached=3/3; loopbound=2	7.3
 _execute_cfa_program	97c1b19c	d	UNKNOWN	time budget	244.9
 _execute_cfa_program	97c1b1e0	a2	REACHED	stubbed-callee:97c1b3b0,97c1b1dc; alt-callee-returns-reached=0/0; loopbound=2	120.7
-_fde_split	97c1dc30	d	REACHED	stubbed-callee:97c1dc58; alt-callee-returns-reached=3/3; loopbound=2	0.6
+_fde_split	97c1dc30	d	REACHED	stubbed-callee:97c1dc58; alt-callee-returns-reached=3/3; loopbound=2	0.2
 _fde_split	97c1dc5c	d	REACHED	stubbed-callee:97c1dc58; alt-callee-returns-reached=0/0; loopbound=2	0.2
-_fde_split	97c1dccc	d	REACHED	stubbed-callee:97c1dc58,97c1dc58; alt-callee-returns-reached=3/3; loopbound=4	2.0
+_fde_split	97c1dccc	d	REACHED	stubbed-callee:97c1dc58,97c1dc58; alt-callee-returns-reached=3/3; loopbound=4	1.0
 _glpUniformsToFloats	97c05b38	d	REACHED	no-calls; loopbound=2	3.3
 _glpWriteBranchOperand	97be81a4	a	REACHED	no-calls; control-zero-input-also-hits; loopbound=2	0.0
 _glpWriteSourceOperandExtendedSwizzle	97be7bcc	d	UNKNOWN	time budget	245.2

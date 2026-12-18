@@ -329,7 +329,9 @@ class Solver:
             st.calls.append((pc, None, op))
             if not hasattr(st, 'indirect'): st.indirect = []
             ea_i = getattr(st, 'ldmap', {}).get(st.ctr.get_id()) if op == 'bctrl' else None
-            st.indirect.append((pc, ea_i))
+            argk = None
+            if ea_i is None and op == 'bctrl' and z3.is_bv(st.ctr) and st.ctr.decl().arity() == 0 and re.match(r'arg(\d)$', st.ctr.decl().name()): argk = int(st.ctr.decl().name()[3:])      # the call target IS an argument (a callback passed in)
+            st.indirect.append((pc, ea_i, argk))
             if ea_i is not None and os.environ.get('SR_ALIGN', '1') == '1':      # the slot a call loads its target from must be its own cell (not one the model also uses as a pointer / data word)
                 for e0, n0 in st.reads:
                     if e0.get_id() != ea_i.get_id(): st.cons.append(z3.Or(z3.ULE(ea_i + BV(4), e0), z3.ULE(e0 + BV(n0), ea_i)))
@@ -482,9 +484,9 @@ def concretize(solver, st, model):
         nm = z3.BitVec('ret%x_r3_' % pc, 32)
         rets.append(None)
     ind = []
-    for pc_, ea_ in getattr(st, 'indirect', []):
-        try: ind.append((pc_, None if ea_ is None else model.eval(ea_, model_completion=True).as_long()))
-        except Exception: ind.append((pc_, None))
+    for pc_, ea_, ak_ in getattr(st, 'indirect', []):
+        try: ind.append((pc_, None if ea_ is None else model.eval(ea_, model_completion=True).as_long(), ak_))
+        except Exception: ind.append((pc_, None, ak_))
     return dict(regs=regs, mem=mem, calls=st.calls, indirect=ind)
 
 def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
@@ -615,11 +617,17 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     if len('%s_N%d' % (pre, len(bl))) > 31: pre = 'SR%08x' % zlib.crc32(pre.encode())      # fnfuzz type names must fit 31 chars (32-byte buffer, longer specs are REJECTED); same scheme as H's staging rename
     names = {b: '%s_N%d' % (pre, i) for i, b in enumerate(bl)}
     slots = {}; seen_k = {}; slot_fail = []                  # indirect calls: arena cell address -> (callback idx, return value); a cell serving several calls must want one value
-    for pc_, A_ in conc.get('indirect', []):
+    argslots = {}
+    for pc_, A_, ak_ in conc.get('indirect', []):
         k_ = seen_k.get(pc_, 0); seen_k[pc_] = k_ + 1; rv_ = (rets.get(pc_) or [0])[k_] if k_ < len(rets.get(pc_) or []) else 0
+        if ak_ is not None:
+            if ak_ in argslots and argslots[ak_][1] != rv_: slot_fail.append((pc_, None))
+            else: argslots.setdefault(ak_, (100 + ak_, rv_))
+            continue
         if A_ is None or not inA(A_) or A_ & 3: slot_fail.append((pc_, A_)); continue
         if A_ in slots and slots[A_][1] != rv_: slot_fail.append((pc_, A_)); continue
         if A_ not in slots: slots[A_] = (len(slots), rv_)
+    for ak_ in sorted(argslots): argslots[ak_] = (len(slots) + sorted(argslots).index(ak_), argslots[ak_][1])
     if len(slots) > 16: slot_fail += [(0, a) for a in list(slots)[16:]]; slots = dict(list(slots.items())[:16])
     emitted_ = set()
     for i, b in enumerate(bl):
@@ -639,7 +647,8 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     ln.append('func %s' % (rowname or fn))
     for k in range(3, 11):
         v = conc['regs'].get(k, 0)
-        if v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
+        if (k - 3) in argslots: ln.append('  arg %d fnq %d 0x%x' % (k - 3, argslots[k - 3][0], argslots[k - 3][1]))      # the callee calls this argument: a recording stub that returns the model's value
+        elif v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
     data_lines = []; unresolved = []
     dw = {}
