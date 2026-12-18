@@ -2,7 +2,7 @@
 0	_gliInitializeLibrary	13c4	3290	48	iiiii	v
 1	_glepPluginConnectAll	15b4	3bd0	124	-	i
 2	_glePreInitGlobals	1cc8	32c0	212	-	v
-3	_glePreInitTOC	1d9c	3d00	560	-	i
+3	_glePreInitTOC	1d9c	3d00	560	-	v
 4	_glePreInitProjectionTransformFunc	2034	33b0	68	-	v
 5	_glePreInitModelviewTransformFunc	2078	33f0	68	-	v
 6	_glePreInitNormalTransformFunc	20bc	3430	68	-	v
