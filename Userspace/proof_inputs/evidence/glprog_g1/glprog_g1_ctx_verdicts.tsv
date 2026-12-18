@@ -1,0 +1,17 @@
+id	name	verdict	common	informative	n14_excluded	control_differ	mismatch_differ	real_differ
+202	_CPPDebugLogMsg	AGREE	150	150	0	0	150	0
+47	_CPPdefine	AGREE	150	150	0	0	150	0
+49	_CPPelse	AGREE	150	150	0	0	150	0
+204	_CPPErrorToInfoLog	AGREE	150	72	0	0	73	0
+57	_CPPextension	AGREE	150	150	0	0	150	0
+52	_CPPifdef	AGREE	150	150	0	0	150	0
+55	_CPPpragma	AGREE	150	150	0	0	150	0
+203	_CPPShInfoLogMsg	AGREE	150	64	0	0	86	0
+48	_CPPundef	AGREE	150	150	0	0	150	0
+56	_CPPversion	AGREE	150	150	0	0	150	0
+50	_eval	AGREE	150	150	0	0	150	0
+46	_FinalCPP	AGREE	150	150	0	0	150	0
+201	PaParseComment	AGREE	150	150	0	0	150	0
+197	PaParseStrings	AGREE	150	54	0	0	150	0
+58	_readCPPline	AGREE	150	150	0	0	150	0
+198	yyerror	AGREE	150	150	0	0	150	0

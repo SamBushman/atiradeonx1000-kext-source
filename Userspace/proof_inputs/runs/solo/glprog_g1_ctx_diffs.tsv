@@ -1,0 +1,16 @@
+ROTDIFF	glprog_g1_ctx	_CPPDebugLogMsg
+ROTDIFF	glprog_g1_ctx	_CPPdefine
+ROTDIFF	glprog_g1_ctx	_CPPelse
+ROTDIFF	glprog_g1_ctx	_CPPErrorToInfoLog
+ROTDIFF	glprog_g1_ctx	_CPPextension
+ROTDIFF	glprog_g1_ctx	_CPPifdef
+ROTDIFF	glprog_g1_ctx	_CPPpragma
+ROTDIFF	glprog_g1_ctx	_CPPShInfoLogMsg
+ROTDIFF	glprog_g1_ctx	_CPPundef
+ROTDIFF	glprog_g1_ctx	_CPPversion
+ROTDIFF	glprog_g1_ctx	_eval
+ROTDIFF	glprog_g1_ctx	_FinalCPP
+ROTDIFF	glprog_g1_ctx	PaParseComment
+ROTDIFF	glprog_g1_ctx	PaParseStrings
+ROTDIFF	glprog_g1_ctx	_readCPPline
+ROTDIFF	glprog_g1_ctx	yyerror
