@@ -1,0 +1,1 @@
+{"func": "yy_create_buffer", "block": "97bada84", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {"97bada78": 0}, "trace": ["97bada54", "97bada58", "97bada5c", "97bada60", "97bada64", "97bada68", "97bada6c", "97bada70", "97bada74", "97bada78", "97bada7c", "97bada80"], "loop_bound": 2}

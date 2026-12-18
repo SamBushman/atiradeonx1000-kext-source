@@ -1,0 +1,4 @@
+# __ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE block 97c15250: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR___ZNSs5eraseEN9__gnu_cxx17__normal_itera_97c15250_N0 0x40
+func __ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE
+  arg 1 ptr SR___ZNSs5eraseEN9__gnu_cxx17__normal_itera_97c15250_N0

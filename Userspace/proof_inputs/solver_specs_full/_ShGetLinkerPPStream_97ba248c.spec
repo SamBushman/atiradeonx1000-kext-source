@@ -1,0 +1,6 @@
+# _ShGetLinkerPPStream block 97ba248c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR__ShGetLinkerPPStream_97ba248c_N0 0x40
+  set 0x1 0xfffff400
+func _ShGetLinkerPPStream
+  arg 0 ptr SR__ShGetLinkerPPStream_97ba248c_N0
+# CALLRET at 0x97ba247c returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)

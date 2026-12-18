@@ -1,0 +1,6 @@
+# _ShGetCompilerPPStream block 97ba24dc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR__ShGetCompilerPPStream_97ba24dc_N0 0x40
+  set 0x3 0xf8000000
+func _ShGetCompilerPPStream
+  arg 0 ptr SR__ShGetCompilerPPStream_97ba24dc_N0
+# CALLRET at 0x97ba24d0 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)

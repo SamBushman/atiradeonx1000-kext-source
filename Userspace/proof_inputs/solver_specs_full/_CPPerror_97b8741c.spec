@@ -1,0 +1,5 @@
+# _CPPerror block 97b8741c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+func _CPPerror
+gset SRD_a7b7c0a4 0x4000b014
+# CALLRET at 0x97b873e4 returns 0x10b (stubbed in the stock replay; the real callee decides in the differential)
+# CALLRET at 0x97b87448 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)

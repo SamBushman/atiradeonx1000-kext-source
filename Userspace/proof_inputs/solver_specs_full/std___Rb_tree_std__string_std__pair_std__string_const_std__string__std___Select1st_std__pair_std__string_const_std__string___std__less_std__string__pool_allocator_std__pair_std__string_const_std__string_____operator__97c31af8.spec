@@ -1,0 +1,15 @@
+# std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_ block 97c31af8: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N0 0x400
+  set 0x4 0xfd040000
+  set 0x48 0x40
+type SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N1 0x17e
+  set 0x2 0x4000
+  set 0x6 0xfdf40000
+  set 0xe 0x4000
+  set 0x12 0x4c0000
+type SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N2 0x40
+  ptr 0x4 SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N0
+func std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_
+  arg 0 ptr SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N1
+  arg 1 ptr SR_std___Rb_tree_std__string_std__pair_std__97c31af8_N2
+# CALLRET at 0x97c31aa8 returns 0xfdfe0002 (stubbed in the stock replay; the real callee decides in the differential)

@@ -1,0 +1,1 @@
+{"func": "BindingTable__NextUniformBinding", "block": "97bb172c", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97bb171c", "97bb1720"], "loop_bound": 2}

@@ -1,0 +1,7 @@
+# ParseOperand__isWriteable block 97bbbe68: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR_ParseOperand__isWriteable_97bbbe68_N0 0x40
+  set 0x0 0x3ffffff8
+  set 0x20 0x40
+func ParseOperand__isWriteable
+  arg 0 ptr SR_ParseOperand__isWriteable_97bbbe68_N0
+# CALLRET at 0x97bbbe5c returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)

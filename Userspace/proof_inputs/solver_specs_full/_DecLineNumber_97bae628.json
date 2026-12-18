@@ -1,0 +1,1 @@
+{"func": "_DecLineNumber", "block": "97bae628", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {"a7b7baa0": 0, "a7b7baa1": 0, "a7b7baa2": 1, "a7b7baa3": 0}, "rets": {}, "trace": ["97bae600", "97bae604", "97bae608", "97bae60c", "97bae610", "97bae614", "97bae618", "97bae61c", "97bae620", "97bae624"], "loop_bound": 2}

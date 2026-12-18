@@ -1,0 +1,6 @@
+# _ShGetLinkerBindingTable block 97ba25f4: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR__ShGetLinkerBindingTable_97ba25f4_N0 0x40
+  set 0x1 0xfffff400
+func _ShGetLinkerBindingTable
+  arg 0 ptr SR__ShGetLinkerBindingTable_97ba25f4_N0
+# CALLRET at 0x97ba25e4 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)

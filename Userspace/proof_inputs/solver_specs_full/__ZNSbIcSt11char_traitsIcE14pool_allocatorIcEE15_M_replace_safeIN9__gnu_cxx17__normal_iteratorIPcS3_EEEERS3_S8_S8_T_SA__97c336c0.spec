@@ -1,0 +1,5 @@
+# __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_ block 97c336c0: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR___ZNSbIcSt11char_traitsIcE14pool_allocat_97c336c0_N0 0x40
+func __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE15_M_replace_safeIN9__gnu_cxx17__normal_iteratorIPcS3_EEEERS3_S8_S8_T_SA_
+  arg 0 ptr SR___ZNSbIcSt11char_traitsIcE14pool_allocat_97c336c0_N0
+  arg 4 pick 0x1ffffffc
