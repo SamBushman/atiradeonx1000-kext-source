@@ -1,0 +1,51 @@
+function	stock_size	head_size	ratio	imm_equal	rlwinm_equal	cbr(s,h)	bl(s,h)	mem(s,h)	fp(s,h)	verdict	tier
+LoopHeader__getKindName	52	44	0.85	True	True	1,1	0,0	1,1	0,0	MATCH	A-MATCH
+LoopHeader__verify	236	396	1.68	False	True	7,7	0,0	16,16	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopFooter__ctor_eadd0	80	68	0.85	False	True	0,0	1,1	3,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopFooter__clone	64	88	1.38	False	True	0,0	2,2	3,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopFooter__ctor_eae98	80	68	0.85	False	True	0,0	1,1	3,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopHeader__ctor_eaee8	132	120	0.91	False	True	0,0	1,1	15,15	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopHeader__clone	64	88	1.38	False	True	0,0	2,2	3,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopHeader__ctor_eafe4	132	120	0.91	False	True	0,0	1,1	15,15	0,0	REVIEW	B-STRUCT(imm/mem differ)
+Lane__isValid	16	512	32.00	False	True	0,11	0,9	0,29	0,0	REVIEW	C-FAIL(re-pair or UNDETERMINED)
+laneBytes__mapTwoThreeToOne	72	120	1.67	False	True	2,2	0,0	3,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+laneBytes__mergeOneAndTwo	144	216	1.50	False	True	7,7	0,0	4,5	0,0	REVIEW	B-STRUCT(imm/mem differ)
+laneBytes__commonSelect	72	124	1.72	False	True	4,4	0,0	1,1	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LaneBytes__buildSelectWordOfZeroLanes	88	104	1.18	False	True	2,2	0,0	4,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+laneBytes__clearSetLanes	84	96	1.14	False	True	2,2	0,0	4,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+laneMask__fromSelectBytes	124	128	1.03	True	True	6,6	0,0	5,5	0,0	MATCH	A-MATCH
+laneBytes__selectWhereFirstIsOne	104	128	1.23	True	True	4,4	0,0	5,5	0,0	MATCH	A-MATCH
+laneMask__fromUsedLanes	96	92	0.96	True	True	3,3	0,0	5,5	0,0	MATCH	A-MATCH
+Lane__remapValue	84	88	1.05	True	True	6,6	0,0	0,0	0,0	MATCH	A-MATCH
+LaneInfo__ctor_10e7b8	92	104	1.13	True	True	1,1	1,1	6,6	0,0	MATCH	A-MATCH
+LaneInfo__ctor_10e814	92	104	1.13	True	True	1,1	1,1	6,6	0,0	MATCH	A-MATCH
+LoopRegister__ctor_125fe8	76	72	0.95	True	True	0,0	1,1	3,3	0,0	MATCH	A-MATCH
+LoopRegister__ctor_126034	76	72	0.95	True	True	0,0	1,1	3,3	0,0	MATCH	A-MATCH
+LoopIndexedOutputSet__ctor_126080	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedConstSet__ctor_1264c4	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedConstSet__ctor_126538	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedInputSet__ctor_1265ac	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedInputSet__ctor_126620	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedOutputSet__ctor_126694	116	108	0.93	True	True	0,0	1,1	9,9	0,0	MATCH	A-MATCH
+LoopIndexedSet__ctor_126de4	92	140	1.52	False	True	0,0	2,2	2,5	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LandingPad__resume_127fd8	16	20	1.25	True	True	0,0	1,1	2,2	0,0	MATCH	A-MATCH
+LoopInfo__convertToHardwareLoop	224	908	4.05	False	True	2,13	6,25	21,82	0,0	REVIEW	C-FAIL(re-pair or UNDETERMINED)
+LoopInfo__init	240	232	0.97	True	False	11,10	2,2	15,15	0,0	REVIEW	C-FAIL(re-pair or UNDETERMINED)
+LaneStack__topFitsLaneCount	156	176	1.13	True	True	6,6	0,0	4,4	0,0	MATCH	A-MATCH
+LaneMatchTable__eqKeys	116	116	1.00	True	True	6,6	0,0	4,4	0,0	MATCH	A-MATCH
+lanesToRgbMask	56	8304	148.29	False	False	0,167	0,217	0,281	0,79	REVIEW	C-FAIL(re-pair or UNDETERMINED)
+LoopFooter__getKindName	28	12	0.43	False	True	0,0	0,0	0,0	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopHeader__dtor	36	16	0.44	True	True	0,0	0,0	0,1	0,0	MATCH	A-MATCH
+LoopHeader__deleting_dtor	104	64	0.62	False	True	0,0	0,1	0,2	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopFooter__dtor	36	16	0.44	True	True	0,0	0,0	0,1	0,0	MATCH	A-MATCH
+LoopFooter__deleting_dtor	104	64	0.62	False	True	0,0	0,1	0,2	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopRegister__dtor	52	20	0.38	False	True	0,0	0,0	0,2	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopRegister__deleting_dtor	72	32	0.44	False	True	0,0	0,0	0,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedSet__dtor	52	20	0.38	False	True	0,0	0,0	0,2	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedSet__deleting_dtor	72	32	0.44	False	True	0,0	0,0	0,3	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedConstSet__dtor	68	36	0.53	False	True	0,0	0,0	0,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedConstSet__deleting_dtor	88	48	0.55	False	True	0,0	0,0	0,5	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedInputSet__dtor	68	36	0.53	False	True	0,0	0,0	0,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedInputSet__deleting_dtor	88	48	0.55	False	True	0,0	0,0	0,5	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedOutputSet__dtor	68	36	0.53	False	True	0,0	0,0	0,4	0,0	REVIEW	B-STRUCT(imm/mem differ)
+LoopIndexedOutputSet__deleting_dtor	88	48	0.55	False	True	0,0	0,0	0,5	0,0	REVIEW	B-STRUCT(imm/mem differ)
