@@ -1,10 +1,10 @@
 # _AddConstantParam block 97c0b5dc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR__AddConstantParam_97c0b5dc_N0 0x37c
+type SR844e4f9e_N0 0x37c
   set 0x0 0x4000f7f2
-type SR__AddConstantParam_97c0b5dc_N1 0x40
-  ptr 0x10 SR__AddConstantParam_97c0b5dc_N0
+type SR844e4f9e_N1 0x40
+  ptr 0x10 SR844e4f9e_N0
 func _AddConstantParam
-  arg 0 ptr SR__AddConstantParam_97c0b5dc_N1
+  arg 0 ptr SR844e4f9e_N1
   arg 2 pick 0x1
   arg 4 pick 0x800000a0
   arg 5 pick 0x20080

@@ -1,6 +1,6 @@
 # __ZN12ParseOperandD4Ev block 97bbb370: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR___ZN12ParseOperandD4Ev_97bbb370_N0 0x40
+type SR5a2a7263_N0 0x40
   set 0x2 0xff880000
 func __ZN12ParseOperandD4Ev
-  arg 0 ptr SR___ZN12ParseOperandD4Ev_97bbb370_N0
+  arg 0 ptr SR5a2a7263_N0
 gset SRD_a7b7bcf4 0x100

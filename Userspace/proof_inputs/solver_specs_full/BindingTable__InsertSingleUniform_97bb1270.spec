@@ -1,5 +1,5 @@
 # BindingTable__InsertSingleUniform block 97bb1270: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR_BindingTable__InsertSingleUniform_97bb1270_N0 0x40
+type SR8315ac88_N0 0x40
   set 0x1 0x4040400
   set 0x11 0x80
   set 0x15 0x90
@@ -9,8 +9,8 @@ type SR_BindingTable__InsertSingleUniform_97bb1270_N0 0x40
   set 0x31 0x4040400
   set 0x35 0x800000
 func BindingTable__InsertSingleUniform
-  arg 0 ptr SR_BindingTable__InsertSingleUniform_97bb1270_N0
-  arg 1 ptr SR_BindingTable__InsertSingleUniform_97bb1270_N0
+  arg 0 ptr SR8315ac88_N0
+  arg 1 ptr SR8315ac88_N0
   arg 2 pick 0x80
 # CALLRET at 0x97bb113c returns 0x80000000,0x80000000 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97bb115c returns 0x400000,0x0 (stubbed in the stock replay; the real callee decides in the differential)

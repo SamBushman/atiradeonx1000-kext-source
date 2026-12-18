@@ -13,11 +13,96 @@ import z3, struct, bisect
 
 import_stubs = sr.import_stubs
 
+def local_relocs(path):
+    """local (non-extern) relocation addresses of word-sized vanilla pointers in a Mach-O dylib: [(addr, scattered_value_or_None)], plus the count of relocs of other kinds that could not be slid"""
+    d = open(path, 'rb').read()
+    if struct.unpack('>I', d[:4])[0] == 0xcafebabe:
+        for i in range(struct.unpack('>I', d[4:8])[0]):
+            ct, cs, off, sz, al = struct.unpack('>5I', d[8+20*i:28+20*i])
+            if ct == 18: d = d[off:off+sz]; break
+    ncmds = struct.unpack('>I', d[16:20])[0]; p = 28; out = []; other = 0; seg0 = None; hl = []
+    for _ in range(ncmds):
+        cmd, cs_ = struct.unpack('>II', d[p:p+8])
+        if cmd == 1 and seg0 is None: seg0 = struct.unpack('>I', d[p+24:p+28])[0]
+        if cmd == 0xb:
+            f = struct.unpack('>18I', d[p+8:p+8+72]); lo, nl = f[16], f[17]
+            for i in range(nl):
+                w0, w1 = struct.unpack('>II', d[lo+8*i:lo+8*i+8])
+                if w0 & 0x80000000:
+                    ty = (w0 >> 24) & 0xf; ln = (w0 >> 28) & 3
+                    if ty == 0 and ln == 2: out.append((w0 & 0xffffff))
+                    else: other += 1
+                else:
+                    ty = w1 & 0xf; ln = (w1 >> 5) & 3; ext = (w1 >> 4) & 1
+                    if ty == 0 and ln == 2 and not ext: out.append(w0)
+                    elif ty in (4, 5, 6) and not ext: hl.append((ty, w0, struct.unpack('>I', d[lo+8*(i+1):lo+8*(i+1)+4])[0] & 0xffff))   # HI16/LO16/HA16 followed by its PAIR (r_address = the other 16 bits)
+                    elif ty == 1: pass
+                    else: other += 1
+        p += cs_
+    return [(a + (seg0 or 0)) for a in out], other, [(t, a + (seg0 or 0), pr) for t, a, pr in hl]
+
+def nl_pointer_cells(path):
+    """non-lazy symbol pointer cells: [(cell_addr, symbol_name)] from the section type 6 + indirect symbol table (dyld binds these at load time, the head file holds 0 there; the prelinked stock file holds the bound value)"""
+    img = sr.Image(path); d = img.d; nc = struct.unpack('>I', d[16:20])[0]; p = 28; symoff = nsyms = stroff = indoff = nind = 0; secs = []
+    for _ in range(nc):
+        cmd, cs = struct.unpack('>II', d[p:p+8])
+        if cmd == 1:
+            nsec = struct.unpack('>I', d[p+48:p+52])[0]
+            for i in range(nsec):
+                q = p + 56 + 68 * i; addr, size = struct.unpack('>2I', d[q+32:q+40]); fl, r1 = struct.unpack('>2I', d[q+56:q+64]); secs.append((addr, size, fl, r1))
+        elif cmd == 2: symoff, nsyms, stroff = struct.unpack('>I', d[p+8:p+12])[0], struct.unpack('>I', d[p+12:p+16])[0], struct.unpack('>I', d[p+16:p+20])[0]
+        elif cmd == 0xb: indoff, nind = struct.unpack('>II', d[p+56:p+64])
+        p += cs
+    out = []
+    for addr, size, fl, r1 in secs:
+        if fl & 0xff != 6: continue
+        for k in range(size // 4):
+            idx = r1 + k
+            if idx >= nind: break
+            si = struct.unpack('>I', d[indoff + 4 * idx: indoff + 4 * idx + 4])[0]
+            if si >= nsyms: continue
+            strx = struct.unpack('>I', d[symoff + 12 * si: symoff + 12 * si + 4])[0]
+            out.append((addr + 4 * k, d[stroff + strx: d.index(b'\0', stroff + strx)].decode('latin1')))
+    return out
+
 class Side:
-    def __init__(self, path, mutate=None):
-        self.img = sr.Image(path); self.mutated = None
+    def __init__(self, path, mutate=None, slide=0):
+        self.img = sr.Image(path); self.mutated = None; self.slide = slide; self.unslid_relocs = 0
+        if slide:
+            rl, self.unslid_relocs, hl = local_relocs(path)
+            im = self.img
+            for a in rl:                                   # relocate __DATA pointers (word += slide) in the file bytes, BEFORE the segments move
+                for vm, vs, fo, fs, _n in im.segs:
+                    if vm <= a < vm + fs - 3:
+                        o = fo + a - vm; w = int.from_bytes(im.d[o:o+4], 'big')
+                        if w: im.d = im.d[:o] + ((w + slide) & 0xffffffff).to_bytes(4, 'big') + im.d[o+4:]
+                        break
+            def wr32(a, w):
+                for vm, vs, fo, fs, _n in im.segs:
+                    if vm <= a < vm + fs - 3: o = fo + a - vm; im.d = im.d[:o] + (w & 0xffffffff).to_bytes(4, 'big') + im.d[o+4:]; return
+            def rd32(a):
+                for vm, vs, fo, fs, _n in im.segs:
+                    if vm <= a < vm + fs - 3: o = fo + a - vm; return int.from_bytes(im.d[o:o+4], 'big')
+            sx16 = lambda x: x - 0x10000 if x & 0x8000 else x
+            for ty, a, pr in hl:                           # absolute lis/addi-style pairs: value = (hi<<16) + signed lo; rewrite BOTH halves with value+slide
+                w = rd32(a)
+                if w is None: continue
+                if ty == 6: val = ((w & 0xffff) << 16) + sx16(pr)      # HA16: the instruction holds the adjusted high half, the PAIR the low half
+                elif ty == 5: val = (pr << 16) + sx16(w & 0xffff)       # LO16: the instruction holds the low half, the PAIR the (adjusted) high half
+                else: val = ((w & 0xffff) << 16) + pr
+                nv = (val + slide) & 0xffffffff
+                wr32(a, (w & 0xffff0000) | (((nv + 0x8000) >> 16) & 0xffff if ty == 6 else (nv & 0xffff if ty == 5 else (nv >> 16) & 0xffff)))
+            im.segs = [(vm + slide, vs, fo, fs, n) for vm, vs, fo, fs, n in im.segs]
+            self.bound = 0; self.unbound = []
+            byname = {}
+            for a_, n_ in im.syms.items(): byname.setdefault(n_, []).append(a_ + slide)
+            for cell, nme in nl_pointer_cells(path):
+                c2 = cell + slide
+                if len(byname.get(nme, [])) == 1: wr32(c2, byname[nme][0]); self.bound += 1      # dyld would bind this cell to the image's own definition (weak-def vtables etc.)
+                else: self.unbound.append(nme)
+            im.syms = {a + slide: n for a, n in im.syms.items()}; im.addrs = sorted(im.syms)
         if mutate: self.mutate_first_cond_branch(mutate[0], mutate[1])
-        self.stubs = import_stubs(self.img); self.sorted = sorted(self.img.syms.items()); self.names = {n: a for a, n in self.sorted}
+        self.stubs = {a + slide: n for a, n in import_stubs(self.img).items()}; self.sorted = sorted(self.img.syms.items()); self.names = {n: a for a, n in self.sorted}
     def mutate_first_cond_branch(self, fn, pcs=None):
         """control: invert the first conditional branch of function fn in this (private, in-memory) copy of the image: beq<->bne style BO flip, so the mutant must behave differently"""
         a = self.names.get(fn) if hasattr(self, 'names') else None
@@ -58,7 +143,7 @@ def arity_of_addr(a):
     e = LEDGER.get(a)
     return None if e is None else (0 if e[0] in ('-', '') else len(e[0]))
 
-def run_side(side, entry, regs, mem, rets, limit=60000, arities=None):
+def run_side(side, entry, regs, mem, rets, limit=int(os.environ.get('FE_LIMIT', '60000')), arities=None):
     from unicorn import Uc, UC_ARCH_PPC, UC_MODE_PPC32, UC_MODE_BIG_ENDIAN, UC_HOOK_CODE, UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED, UC_HOOK_MEM_WRITE
     import unicorn.ppc_const as pc_
     img = side.img; uc = Uc(UC_ARCH_PPC, UC_MODE_PPC32 + UC_MODE_BIG_ENDIAN)
@@ -84,7 +169,7 @@ def run_side(side, entry, regs, mem, rets, limit=60000, arities=None):
         return v
     def hook(u, addr, size, ud):
         res['n'] += 1
-        if len(res['pcs']) < 600: res['pcs'].append(addr)
+        if len(res['pcs']) < 20000: res['pcs'].append(addr)
         if addr == 0xdead0000: u.emu_stop(); return
         if res['n'] > limit: u.emu_stop(); res['why'] = 'instruction budget'; return
         w = int.from_bytes(u.mem_read(addr, 4), 'big'); tgt = None
@@ -113,6 +198,20 @@ def run_side(side, entry, regs, mem, rets, limit=60000, arities=None):
     res['r3'] = norm(uc.reg_read(pc_.UC_PPC_REG_3)); res['skipped'] = skipped
     res['regs'] = {k: norm(uc.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k))) for k in [1] + list(range(13, 32))}
     return res
+
+def make_translator(st_side, hd_side):
+    """stock image address -> head image address (slid), by the unique symbol that covers it (vtables, data objects, functions); None when no unique same-named symbol exists"""
+    from collections import Counter
+    sc = Counter(st_side.img.syms.values()); hc = Counter(hd_side.img.syms.values()); hn = {n: a for a, n in hd_side.img.syms.items()}
+    lo = min(v for v, *_ in st_side.img.segs if v); hi = max(v + z for v, z, *_ in st_side.img.segs)
+    def tr(v):
+        if not (lo <= v < hi): return v
+        k = bisect.bisect_right(st_side.img.addrs, v) - 1
+        if k < 0: return v
+        sa = st_side.img.addrs[k]; n = st_side.img.syms[sa]
+        if v - sa < 0x2000 and sc[n] == 1 and hc[n] == 1: return hn[n] + (v - sa)
+        return v
+    return tr
 
 def ordered_rets(model):
     out = []
@@ -160,7 +259,8 @@ def main():
         for l in open(rows_from):
             p = l.rstrip('\n').split('\t')
             if len(p) > 3 and any(p[3].startswith(v) for v in verdicts): want.add((p[0], int(p[1], 16)))
-    st_side = Side(stockp); hd_side = Side(headp)
+    SLIDE = int(os.environ.get('FE_SLIDE', '0x97b7b000'), 0)
+    st_side = Side(stockp); hd_side = Side(headp, slide=SLIDE)
     LEDGER.update(load_ledger_info()); nm = sr.load_nm(os.environ.get('SR_REBUILT_NM', '')); res = open(os.path.join(outd, 'forced_results.tsv'), 'a')
     for l in open(tsv):
         if l.startswith('#') or not l.strip(): continue
@@ -180,13 +280,19 @@ def main():
             if hname not in hd_side.names and fn in hd_side.names: hname = fn
             if hname not in hd_side.names: out = (fn, '%x' % blk, 'NOT-RUN', 'no head symbol %s' % hname, viol, tot, 0)
             else:
-                hentry = hd_side.names[hname]; hmem = {}; unres = 0
+                hentry = hd_side.names[hname]; hmem = {}; unres = 0; tr = make_translator(st_side, hd_side)
                 for a, b in conc['mem'].items():
                     if sr.ARENA_LO <= a < sr.ARENA_LO + sr.ARENA_SZ or sr.STACK_TOP - 0x10000 <= a < sr.STACK_TOP + 0x10000: hmem[a] = b
                     else:
                         ra = sr.rebuilt_data_addr(st_side.img, nm, a & ~3)
                         if ra is None: unres += 1
-                        else: hmem[ra + (a & 3)] = b
+                        else: hmem[ra + hd_side.slide + (a & 3)] = b
+                for a0 in sorted({a & ~3 for a in hmem if not (sr.ARENA_LO <= a < sr.ARENA_LO + sr.ARENA_SZ) and not (sr.STACK_TOP - 0x10000 <= a < sr.STACK_TOP + 0x10000)} | {a & ~3 for a in hmem}):
+                    if all((a0 + i) in hmem for i in range(4)):             # a whole word that holds a STOCK image address (vptr, function/data pointer): give the head the matching head address
+                        w = int.from_bytes(bytes(hmem[a0 + i] for i in range(4)), 'big'); w2 = tr(w)
+                        if w2 != w:
+                            for i, bb in enumerate(w2.to_bytes(4, 'big')): hmem[a0 + i] = bb
+                hregs = {k: tr(v) for k, v in conc['regs'].items()}
                 lg = LEDGER.get(entry)
                 if lg:
                     sp_ = os.path.join(outd, 'forced_%s_%x.spec' % (fn, blk)); dl, _u = sr.emit_spec(fn, blk, conc, sr.model_rets(model), sp_, lg[3], st_side.img, nm)
@@ -195,7 +301,7 @@ def main():
                     open(os.path.join(outd, 'forced_g5_cmds.tsv'), 'a').write('%s\t%x\t%s\t%s\tsh ~/rung3/fnf_F/solver_run.sh %s %s forced_%s_%x.spec %s 20\t%s\n' % (fn, blk, lg[2], lg[3], lg[3], lg[2], fn, blk, ('forced_%s_%x.data' % (fn, blk)) if dl else '-', 'forced-state:%d/%d-guards-violated' % (viol, tot)))
                 if unres: out = (fn, '%x' % blk, 'NOT-RUN', 'data word(s) without a head address (%d bytes)' % unres, viol, tot, len(rets))
                 else:
-                    a = run_side(st_side, entry, conc['regs'], conc['mem'], rets); ar = [c[2] for c in a['calls']]; b = run_side(hd_side, hentry, conc['regs'], hmem, rets, arities=ar)
+                    a = run_side(st_side, entry, conc['regs'], conc['mem'], rets); ar = [c[2] for c in a['calls']]; b = run_side(hd_side, hentry, hregs, hmem, rets, arities=ar)
                     lg = LEDGER.get(entry); void = bool(lg and lg[1] == 'v'); inc = [w for w in (a['why'], b['why']) if w not in ('ok', 'skipped-insn')]
                     df = compare(a, b, void) if not inc else []
                     if os.environ.get('FE_CONTROLS', '1') == '1':

@@ -1,12 +1,12 @@
 # std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_ block 97c31acc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR_std___Rb_tree_std__string_std__pair_std__97c31acc_N0 0x400
+type SR4de08945_N0 0x400
   set 0x2 0x4000
   set 0x6 0x40000
-type SR_std___Rb_tree_std__string_std__pair_std__97c31acc_N1 0x40
+type SR4de08945_N1 0x40
   set 0x1 0x40
   set 0x5 0xef0000
 func std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_
-  arg 0 ptr SR_std___Rb_tree_std__string_std__pair_std__97c31acc_N0
-  arg 1 ptr SR_std___Rb_tree_std__string_std__pair_std__97c31acc_N1
+  arg 0 ptr SR4de08945_N0
+  arg 1 ptr SR4de08945_N1
 # CALLRET at 0x97c31aa8 returns 0xdfeadff4 (stubbed in the stock replay; the real callee decides in the differential)
 # FNFUZZ_FAULT=_ZNSt8_Rb_treeISbIcSt11char_traitsIcE14pool_allocatorIcEESt4pairIKS4_S4_ESt10_Select1stIS7_ESt4lessIS4_ES2_IS7_EE7_M_copyEPSt13_Rb_tree_nodeIS7_ESG_:1:0xdfeadff4   (import callees: force these returns in an interposed (imp) run)

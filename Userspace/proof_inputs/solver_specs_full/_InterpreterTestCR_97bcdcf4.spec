@@ -1,7 +1,7 @@
 # _InterpreterTestCR block 97bcdcf4: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR__InterpreterTestCR_97bcdcf4_N0 0x40
+type SRb2399cf6_N0 0x40
 func _InterpreterTestCR
-  arg 0 ptr SR__InterpreterTestCR_97bcdcf4_N0
+  arg 0 ptr SRb2399cf6_N0
   arg 1 pick 0x1010201
   arg 2 pick 0x1010101
   arg 3 pick 0x1010101

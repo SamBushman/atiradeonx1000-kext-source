@@ -1,8 +1,8 @@
 # _InterpreterLoadSource block 97bcd994: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR__InterpreterLoadSource_97bcd994_N0 0x40
+type SRba72f263_N0 0x40
   set 0x2 0xf24f0000
 func _InterpreterLoadSource
-  arg 0 ptr SR__InterpreterLoadSource_97bcd994_N0
+  arg 0 ptr SRba72f263_N0
   arg 1 pick 0x81818181
   arg 2 pick 0x81818181
   arg 3 pick 0x81828181

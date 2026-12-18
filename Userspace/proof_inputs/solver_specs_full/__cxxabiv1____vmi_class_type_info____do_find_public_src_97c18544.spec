@@ -1,5 +1,5 @@
 # __cxxabiv1____vmi_class_type_info____do_find_public_src block 97c18544: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR___cxxabiv1____vmi_class_type_info____do__97c18544_N0 0x40
+type SR3383b773_N0 0x40
   set 0x20 0x48484848
 func __cxxabiv1____vmi_class_type_info____do_find_public_src
   arg 0 pick 0x3ffffff9

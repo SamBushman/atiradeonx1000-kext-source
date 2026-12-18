@@ -591,7 +591,10 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
             if inA(v) and v not in bases and v & 3 == 0: bases.add(v); changed = True
     bl = sorted(bases); safe = re.sub(r'\W', '_', fn)[:40]
     ln = ['# %s block %x: solver model (solve_reach.py, stock-replay verified); arena 0x%x; one node per pointer target' % (fn, blk, ARENA_LO)]
-    names = {b: 'SR_%s_%x_N%d' % (safe, blk, i) for i, b in enumerate(bl)}
+    import zlib
+    pre = 'SR_%s_%x' % (safe, blk)
+    if len('%s_N%d' % (pre, len(bl))) > 31: pre = 'SR%08x' % zlib.crc32(pre.encode())      # fnfuzz type names must fit 31 chars (32-byte buffer, longer specs are REJECTED); same scheme as H's staging rename
+    names = {b: '%s_N%d' % (pre, i) for i, b in enumerate(bl)}
     for i, b in enumerate(bl):
         if b & 3: ln.append('# UNALIGNED-BASE 0x%x: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state' % b)
         end = bl[i+1] if i + 1 < len(bl) else b + 0x40

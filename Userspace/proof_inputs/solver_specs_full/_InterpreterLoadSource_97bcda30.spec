@@ -1,13 +1,13 @@
 # _InterpreterLoadSource block 97bcda30: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 # UNALIGNED-BASE 0x40000011: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
-type SR__InterpreterLoadSource_97bcda30_N0 0x400
+type SR255fa1f8_N0 0x400
   set 0x3 0x20000000
 # UNALIGNED-BASE 0x400034cd: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
-type SR__InterpreterLoadSource_97bcda30_N1 0x40
+type SR255fa1f8_N1 0x40
   set 0x3 0x43000000
 func _InterpreterLoadSource
-  arg 0 ptr SR__InterpreterLoadSource_97bcda30_N1
-  arg 1 ptr SR__InterpreterLoadSource_97bcda30_N0
+  arg 0 ptr SR255fa1f8_N1
+  arg 1 ptr SR255fa1f8_N0
   arg 2 pick 0x81918190
   arg 3 pick 0x93c55d82
   arg 4 pick 0xe0802100
