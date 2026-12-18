@@ -12,3 +12,8 @@
 Scripts (Tools/): swap_us3.sh (gl2|stock|head, six userspace files only, DRY=1), loaded_check.sh (installed set by md5 + mapped images of a pid), perf_gl_userspace_compare.sh + perf_three_way.py, soak_head_run.sh, gamefps/s4_loops.sh, kdp_armed_check.sh; Tests/g5_precheck.sh.
 Dry runs done Dec 18 (no file replaced): `sudo env DRY=1 sh swap_us3.sh head|gl2|stock` all 6 md5 verified; `sudo env DRY=1 sh swap_head.sh head|gl2|stock` all dry ok; sh -n on every script. Installed now: gl2 (loaded_check SET=gl2).
 G5 worktree for scripts: ~/rung3/src_g324 (detached at 5369f1a1 = origin/g324-fix-lAddToTree; ~/rung3/srchead is a non-git Oct 14 snapshot; the Test HD clone is untouched).
+
+## Head candidate with #351 (Dec 18, not installed, not in any md5 list yet)
+GLEngine ~/rung3/gleng_e444195c/gleng_link/GLEngine_rebuilt, md5 56f07a9f43d857a95bcfd6f62b4b2649, 1820196 bytes: branch fix-351-sibcall-frame e444195c (0fa1741a + _glReadPixels_Exec/_glDrawPixels_Exec prototypes without the 8 forwarded FPR params), rc 0, 0 COMPILE FAIL, log ~/g5logs/g181/build_ge_e444195c.log. The head set above stays ea5fcb98 until the build checklist and a differential pass.
+Build #352 (fix-352-dead-fparams b82aadc8) is a SEPARATE image, gated as the coordinator said.
+Build command used for all GLEngine images: `BUILD_JOBS=1 IMG_TAG=<sha8> sh Tools/userspace/build_gleng_image.sh G5 <evdir>` from a worktree at the branch tip (it ships the corpus to G5 ~/rung3/gleng_<tag>/gleng_link and runs build.sh there: gcc 4.0.1 on Tiger, PATH=/usr/local/opt/ld64/bin:$PATH, then fix_l_labels/fix_link_tree and codegen_gate.sh).
