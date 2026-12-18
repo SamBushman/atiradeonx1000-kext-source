@@ -1085,7 +1085,8 @@ int main(int argc, char **argv) {
     while (fgets(line, sizeof line, f)) {
         if (line[0] == '#') { sscanf(line, "#anchor\t%95s\t%x\t%x", anchor, &a_stock, &a_reb); continue; }
         cand_t *c = &cs[nc]; char rc[4]; int id;
-        if (sscanf(line, "%d\t%95s\t%x\t%x\t%d\t%23s\t%3s", &id, c->name, &c->stock_addr, &c->reb_off, &c->size, c->pc, rc) == 7) { c->id = id; c->rc = rc[0]; nc++; }
+        if (sscanf(line, "%d\t%95s\t%x\t%x\t%d\t%23s\t%3s", &id, c->name, &c->stock_addr, &c->reb_off, &c->size, c->pc, rc) == 7) { if (nc >= 8191) { fprintf(stderr, "fnfuzz: ledger has more than 8191 rows: REJECTED\n"); exit(2); } c->id = id; c->rc = rc[0]; nc++; }
+        else if (line[strspn(line, " \t\r\n")]) { fprintf(stderr, "fnfuzz: ledger row not parsed (a name of 96 or more characters does not fit cand_t.name[96], or a short/garbled row): REJECTED, no row is silently dropped: %.120s\n", line); exit(2); }   /* Dec 17: rows with names >= 96 characters used to be dropped silently (rz 30 rows, ctx 1) */
     }
     fclose(f);
     /* FNFUZZ_SOLO=S|R (Dec 15, UNCOVERED rows): load ONLY the stock (argv[2]) or ONLY the rebuilt/copy (argv[3]) image, so it sits at the address dyld gives a lone image (the same for a stock and its byte copy), and
