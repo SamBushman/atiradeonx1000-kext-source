@@ -1,0 +1,30 @@
+_LookUpSymbol real DT=0 AT=100 dig:  100 0 0; SPEC _LookUpSymbol: graph spec APPLIED 
+_LookUpSymbol sc DT=0 AT=100 dig:  100 0 0; SPEC _LookUpSymbol: graph spec APPLIED 
+_LookUpSymbol rot DT=100 AT=0 dig:  100 0 0; SPEC _LookUpSymbol: graph spec APPLIED 
+TAllocation__checkAllocList real DT=0 AT=100 dig:  100 0 0; SPEC TAllocation__checkAllocList: graph spec APPLIED 
+TAllocation__checkAllocList sc DT=0 AT=100 dig:  100 0 0; SPEC TAllocation__checkAllocList: graph spec APPLIED 
+TAllocation__checkAllocList rot DT=13 AT=87 dig:   87 0 0;  13 0 11; SPEC TAllocation__checkAllocList: graph spec APPLIED 
+RemoveSymbol real DT=0 AT=100 dig:   50 0 0;  50 31 31; SPEC RemoveSymbol: graph spec APPLIED 
+RemoveSymbol sc DT=0 AT=100 dig:   50 0 0;  50 31 31; SPEC RemoveSymbol: graph spec APPLIED 
+RemoveSymbol rot DT=0 AT=100 dig:   50 0 0;  50 31 31; SPEC RemoveSymbol: graph spec APPLIED 
+RemoveConstantUnion real DT=0 AT=100 dig:   52 0 0;  48 31 31; SPEC RemoveConstantUnion: graph spec APPLIED 
+RemoveConstantUnion sc DT=0 AT=100 dig:   52 0 0;  48 31 31; SPEC RemoveConstantUnion: graph spec APPLIED 
+RemoveConstantUnion rot DT=48 AT=52 dig:   52 0 0;  48 31 0; SPEC RemoveConstantUnion: graph spec APPLIED 
+DeleteLinker real DT=0 AT=100 dig:   52 0 0;  48 31 31; SPEC DeleteLinker: graph spec APPLIED 
+DeleteLinker sc DT=0 AT=100 dig:   52 0 0;  48 31 31; SPEC DeleteLinker: graph spec APPLIED 
+DeleteLinker rot DT=49 AT=51 dig:   34 0 0;  14 0 11;   4 0 14;  31 31 0;  15 31 11;   2 31 14; SPEC DeleteLinker: graph spec APPLIED 
+DeleteCompiler real DT=0 AT=100 dig:   45 0 0;  55 31 31; SPEC DeleteCompiler: graph spec APPLIED 
+DeleteCompiler sc DT=0 AT=100 dig:   45 0 0;  55 31 31; SPEC DeleteCompiler: graph spec APPLIED 
+DeleteCompiler rot DT=55 AT=45 dig:   45 0 0;  55 31 0; SPEC DeleteCompiler: graph spec APPLIED 
+_mem_CreatePool real DT=0 AT=100 dig:  100 0 0; SPEC _mem_CreatePool: graph spec APPLIED 
+_mem_CreatePool sc DT=0 AT=100 dig:  100 0 0; SPEC _mem_CreatePool: graph spec APPLIED 
+_mem_CreatePool rot DT=100 AT=0 dig:  100 0 0; SPEC _mem_CreatePool: graph spec APPLIED 
+_DeleteTokenStream real DT=0 AT=100 dig:  100 0 0; SPEC _DeleteTokenStream: graph spec APPLIED 
+_DeleteTokenStream sc DT=0 AT=100 dig:  100 0 0; SPEC _DeleteTokenStream: graph spec APPLIED 
+_DeleteTokenStream rot DT=100 AT=0 dig:   99 0 0;   1 0 11; SPEC _DeleteTokenStream: graph spec APPLIED 
+_BlockAddSuccessor real DT=0 AT=100 dig:   74 0 0;  26 11 11; SPEC _BlockAddSuccessor: graph spec APPLIED 
+_BlockAddSuccessor sc DT=0 AT=100 dig:   74 0 0;  26 11 11; SPEC _BlockAddSuccessor: graph spec APPLIED 
+_BlockAddSuccessor rot DT=100 AT=0 dig:   74 0 0;  26 11 0; SPEC _BlockAddSuccessor: graph spec APPLIED 
+__ZdlPv real DT=0 AT=100 dig:  100 0 0; SPEC __ZdlPv: graph spec APPLIED 
+__ZdlPv sc DT=0 AT=100 dig:  100 0 0; SPEC __ZdlPv: graph spec APPLIED 
+__ZdlPv rot DT=43 AT=57 dig:  100 0 0; SPEC __ZdlPv: graph spec APPLIED 
