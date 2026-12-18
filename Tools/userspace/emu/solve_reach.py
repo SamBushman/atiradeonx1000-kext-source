@@ -745,9 +745,16 @@ def fault_plan(img, st, model):
         m = re.match(r'ret([0-9a-f]+)_r3_(\d+)$', nme); byname.setdefault(int(m.group(1), 16), []).append((int(m.group(2)), v))
     for pc in byname: byname[pc].sort()
     seen_pc = {}; ordn = {}; faults = []; internal = []; addrs = sorted(img.syms)
+    defs = {}                                                   # names DEFINED in this image that are called through a bind stub: the real run executes them natively (they are not interposed imports): force them with STUBFN at their definition address
+    for a_, n_ in img.syms.items(): defs.setdefault(n_, a_)
     for pc, t, kind in st.calls:
         k = seen_pc.get(pc, 0); seen_pc[pc] = k + 1
         nm = stubs.get(t) if t is not None else None
+        if nm and nm in defs:                                   # intra-image function behind a stub
+            da_ = defs[nm]
+            need = byname.get(pc, [])
+            v_ = need[seen_pc[pc] - 1][1] if seen_pc[pc] - 1 < len(need) else 0
+            internal.append('0x%x %s returns 0x%x' % (da_, nm, v_)); continue
         if nm: ordn[nm] = ordn.get(nm, 0) + 1
         need = byname.get(pc, [])
         if k < len(need):

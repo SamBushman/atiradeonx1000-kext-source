@@ -92,7 +92,9 @@ def run(spec, cmd, img, entry, target, datafile):
             ms_ = re.match(r'arg(\d+)([+-]0x[0-9a-f]+)-sp$', b_)
             if ms_: uc.mem_write(sr.STACK_TOP + int(o_, 16), ((regs[3 + int(ms_.group(1))] + int(ms_.group(2), 16) - sr.STACK_TOP) & 0xffffffff).to_bytes(4, 'big'))
             else: uc.mem_write(sr.STACK_TOP + int(o_, 16), bytes([int(b_, 16)]))
-    imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
+    imps = sr.import_stubs(img); defs_ = {}
+    for a_, n_ in img.syms.items(): defs_.setdefault(n_, a_)
+    cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1
         if os.environ.get('SC_TRACE'): sys.stderr.write('%x\n' % addr)
@@ -108,6 +110,13 @@ def run(spec, cmd, img, entry, target, datafile):
                 if n == cnt[addr] or n == 0: val = v
             if any(n for n, _ in sch):
                 val = next((v for n, v in sch if n == cnt[addr]), sch[-1][1])
+        elif addr in imps and imps[addr] in defs_:                    # a function DEFINED in this image behind a bind stub: the harness executes it natively unless STUBFN'd at its definition
+            da_ = defs_[imps[addr]]
+            if da_ in stub:
+                cnt[da_] = cnt.get(da_, 0) + 1; sch = stub[da_]; val = next((v for n, v in sch if n == cnt[da_]), sch[-1][1])
+                for o_ in stubout.get((da_, cnt[da_]), []) + stubout.get((da_, 0), []):
+                    mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
+            else: u.reg_write(pc_.UC_PPC_REG_PC, da_); return
         elif addr in imps:
             nm = imps[addr]; cnt[addr] = cnt.get(addr, 0) + 1; val = 0
             for o_ in faultout.get((nm, cnt[addr]), []) + faultout.get((nm, 0), []):
