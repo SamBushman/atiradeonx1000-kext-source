@@ -1,8 +1,9 @@
 #include "decls.h"
 
 /* _gleInterpolEyeAllFlatw @ 0xb9c7c (640 bytes) */
-void _gleInterpolEyeAllFlatw(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeAllFlatw(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord16;
@@ -148,8 +149,9 @@ void _gleInterpolEyeAllFlatw(int glContext,float *startVertex,int endVertex,floa
 }
 
 /* _gleInterpolEyeAllSmooth @ 0xb9efc (892 bytes) */
-void _gleInterpolEyeAllSmooth(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeAllSmooth(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord10;
@@ -370,8 +372,9 @@ void _gleInterpolEyeAllSmooth(int glContext,float *startVertex,int endVertex,flo
 }
 
 /* _gleInterpolEyeAllSmoothw @ 0xba278 (804 bytes) */
-void _gleInterpolEyeAllSmoothw(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeAllSmoothw(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord10;
@@ -558,8 +561,9 @@ void _gleInterpolEyeAllSmoothw(int glContext,float *startVertex,int endVertex,fl
 }
 
 /* _gleInterpolClipNO0000 @ 0xba59c (732 bytes) */
-uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0000(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -700,8 +704,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0010 @ 0xba878 (752 bytes) */
-uint _gleInterpolClipNO0010(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0010(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -845,8 +850,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0100 @ 0xbab68 (868 bytes) */
-uint _gleInterpolClipNO0100(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0100(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1023,8 +1029,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0100w @ 0xbaecc (812 bytes) */
-uint _gleInterpolClipNO0100w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0100w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1183,8 +1190,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0110 @ 0xbb1f8 (888 bytes) */
-uint _gleInterpolClipNO0110(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0110(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1364,8 +1372,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0110w @ 0xbb570 (832 bytes) */
-uint _gleInterpolClipNO0110w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0110w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1525,8 +1534,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0200 @ 0xbb8b0 (924 bytes) */
-uint _gleInterpolClipNO0200(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0200(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1720,8 +1730,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0200w @ 0xbbc4c (868 bytes) */
-uint _gleInterpolClipNO0200w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0200w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -1899,8 +1910,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0210 @ 0xbbfb0 (944 bytes) */
-uint _gleInterpolClipNO0210(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0210(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2095,8 +2107,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO0210w @ 0xbc360 (888 bytes) */
-uint _gleInterpolClipNO0210w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO0210w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2275,8 +2288,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1000 @ 0xbc6d8 (740 bytes) */
-uint _gleInterpolClipNO1000(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1000(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2422,8 +2436,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1001 @ 0xbc9bc (824 bytes) */
-uint _gleInterpolClipNO1001(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1001(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2583,8 +2598,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1010 @ 0xbccf4 (760 bytes) */
-uint _gleInterpolClipNO1010(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1010(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2736,8 +2752,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1011 @ 0xbcfec (844 bytes) */
-uint _gleInterpolClipNO1011(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1011(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -2902,8 +2919,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1100 @ 0xbd338 (876 bytes) */
-uint _gleInterpolClipNO1100(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1100(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3085,8 +3103,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1100w @ 0xbd6a4 (820 bytes) */
-uint _gleInterpolClipNO1100w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1100w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3250,8 +3269,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1101 @ 0xbd9d8 (960 bytes) */
-uint _gleInterpolClipNO1101(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1101(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3447,8 +3467,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1101w @ 0xbdd98 (904 bytes) */
-uint _gleInterpolClipNO1101w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1101w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3624,8 +3645,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1110 @ 0xbe120 (896 bytes) */
-uint _gleInterpolClipNO1110(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1110(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3813,8 +3835,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1110w @ 0xbe4a0 (840 bytes) */
-uint _gleInterpolClipNO1110w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1110w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -3984,8 +4007,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1111 @ 0xbe7e8 (980 bytes) */
-uint _gleInterpolClipNO1111(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1111(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -4184,8 +4208,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1111w @ 0xbebbc (924 bytes) */
-uint _gleInterpolClipNO1111w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1111w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -4362,8 +4387,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1200 @ 0xbef58 (932 bytes) */
-uint _gleInterpolClipNO1200(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1200(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -4562,8 +4588,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1200w @ 0xbf2fc (876 bytes) */
-uint _gleInterpolClipNO1200w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1200w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -4746,8 +4773,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1201 @ 0xbf668 (1016 bytes) */
-uint _gleInterpolClipNO1201(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1201(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -4958,8 +4986,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1201w @ 0xbfa60 (960 bytes) */
-uint _gleInterpolClipNO1201w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1201w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -5154,8 +5183,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1210 @ 0xbfe20 (952 bytes) */
-uint _gleInterpolClipNO1210(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1210(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -5360,8 +5390,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1210w @ 0xc01d8 (896 bytes) */
-uint _gleInterpolClipNO1210w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1210w(int glContext,int startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -5550,8 +5581,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1211 @ 0xc0558 (1036 bytes) */
-uint _gleInterpolClipNO1211(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1211(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -5763,8 +5795,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipNO1211w @ 0xc0964 (980 bytes) */
-uint _gleInterpolClipNO1211w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipNO1211w(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -5960,8 +5993,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipAllFlat @ 0xc0d38 (980 bytes) */
-uint _gleInterpolClipAllFlat(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipAllFlat(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -6163,8 +6197,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipAllFlatw @ 0xc110c (924 bytes) */
-uint _gleInterpolClipAllFlatw(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipAllFlatw(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -6350,8 +6385,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipAllSmooth @ 0xc14a8 (1196 bytes) */
-uint _gleInterpolClipAllSmooth(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipAllSmooth(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;
@@ -6603,8 +6639,9 @@ interpolateVertexAttributes:
 }
 
 /* _gleInterpolClipAllSmoothw @ 0xc1954 (1140 bytes) */
-uint _gleInterpolClipAllSmoothw(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+uint _gleInterpolClipAllSmoothw(int glContext,float *startVertex,int endVertex,float *outVertex,uint clipPlane)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   bool insideFrustum;
   byte startFlagByte7c;
   byte startFlagByte7e;

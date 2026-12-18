@@ -5337,8 +5337,9 @@ void _gleBeginPolygonRenderTCL(glContext)
 }
 
 /* _glVertex2d_Exec @ 0x4ca78 (52 bytes) */
-void _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2d_Exec(int glContext,int a4,int a5,int a6,int a7,int a8,double x,double y)
 {
+  double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);

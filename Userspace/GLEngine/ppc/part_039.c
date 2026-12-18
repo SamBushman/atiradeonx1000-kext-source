@@ -175,8 +175,9 @@ int _glCombinerParameterfNV_ListExec(glContext, listRecord)
 }
 
 /* _glCombinerParameterivNV_ListExec @ 0xb45bc (48 bytes) */
-undefined4 _glCombinerParameterivNV_ListExec(undefined4 glContext,undefined4 *listRecord,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
+undefined4 _glCombinerParameterivNV_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
@@ -186,8 +187,9 @@ undefined4 _glCombinerParameterivNV_ListExec(undefined4 glContext,undefined4 *li
 }
 
 /* _glCombinerParameteriNV_ListExec @ 0xb45ec (44 bytes) */
-undefined4 _glCombinerParameteriNV_ListExec(undefined4 glContext,undefined4 *listRecord,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
+undefined4 _glCombinerParameteriNV_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
@@ -858,8 +860,9 @@ int _gleLoadDataElementFromMatNO(instrCursor, componentCount, doubleFlag, source
 }
 
 /* _gleInterpolEyeNO0000 @ 0xb5390 (448 bytes) */
-void _gleInterpolEyeNO0000(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0000(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord12;
   float clipYThenNdcY;
@@ -958,8 +961,9 @@ void _gleInterpolEyeNO0000(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0010 @ 0xb5550 (468 bytes) */
-void _gleInterpolEyeNO0010(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0010(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord12;
   float clipYThenNdcY;
@@ -1060,8 +1064,9 @@ void _gleInterpolEyeNO0010(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0100 @ 0xb5724 (616 bytes) */
-void _gleInterpolEyeNO0100(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0100(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord12;
@@ -1214,8 +1219,9 @@ void _gleInterpolEyeNO0100(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0100w @ 0xb598c (528 bytes) */
-void _gleInterpolEyeNO0100w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0100w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord12;
   float startWord21;
@@ -1334,8 +1340,9 @@ void _gleInterpolEyeNO0100w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO0110 @ 0xb5b9c (636 bytes) */
-void _gleInterpolEyeNO0110(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0110(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord12;
@@ -1490,8 +1497,9 @@ void _gleInterpolEyeNO0110(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0110w @ 0xb5e18 (548 bytes) */
-void _gleInterpolEyeNO0110w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0110w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord12;
   float startWord21;
@@ -1612,8 +1620,9 @@ void _gleInterpolEyeNO0110w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO0200 @ 0xb603c (672 bytes) */
-void _gleInterpolEyeNO0200(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0200(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord12;
@@ -1783,8 +1792,9 @@ void _gleInterpolEyeNO0200(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0200w @ 0xb62dc (584 bytes) */
-void _gleInterpolEyeNO0200w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0200w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord12;
@@ -1920,8 +1930,9 @@ void _gleInterpolEyeNO0200w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO0210 @ 0xb6524 (692 bytes) */
-void _gleInterpolEyeNO0210(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0210(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord12;
@@ -2093,8 +2104,9 @@ void _gleInterpolEyeNO0210(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO0210w @ 0xb67d8 (604 bytes) */
-void _gleInterpolEyeNO0210w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO0210w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord12;
@@ -2232,8 +2244,9 @@ void _gleInterpolEyeNO0210w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO1000 @ 0xb6a34 (476 bytes) */
-void _gleInterpolEyeNO1000(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1000(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord0f;
   float clipXThenNdcX;
@@ -2335,8 +2348,9 @@ void _gleInterpolEyeNO1000(int glContext,int startVertex,int endVertex,float *ou
 }
 
 /* _gleInterpolEyeNO1001 @ 0xb6c10 (480 bytes) */
-void _gleInterpolEyeNO1001(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1001(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord10;
   float clipXThenNdcX;
@@ -2441,8 +2455,9 @@ void _gleInterpolEyeNO1001(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1010 @ 0xb6df0 (496 bytes) */
-void _gleInterpolEyeNO1010(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1010(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord0f;
   float clipXThenNdcX;
@@ -2550,8 +2565,9 @@ void _gleInterpolEyeNO1010(int glContext,int startVertex,int endVertex,float *ou
 }
 
 /* _gleInterpolEyeNO1011 @ 0xb6fe0 (500 bytes) */
-void _gleInterpolEyeNO1011(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1011(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord10;
   float clipXThenNdcX;
@@ -2662,8 +2678,9 @@ void _gleInterpolEyeNO1011(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1100_body @ 0xb71d8 (636 bytes) */
-void _gleInterpolEyeNO1100_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,float incomingFpr6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1100_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,float incomingFpr6)
 {
+  double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord0d;
@@ -2818,8 +2835,9 @@ void _gleInterpolEyeNO1100_body(int glContext,int startVertex,int endVertex,floa
 }
 
 /* _gleInterpolEyeNO1100w_body @ 0xb7458 (548 bytes) */
-void _gleInterpolEyeNO1100w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1100w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord23;
   float startWord0d;
@@ -2940,8 +2958,9 @@ void _gleInterpolEyeNO1100w_body(int glContext,int startVertex,int endVertex,flo
 }
 
 /* _gleInterpolEyeNO1101 @ 0xb767c (648 bytes) */
-void _gleInterpolEyeNO1101(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1101(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord10;
@@ -3100,8 +3119,9 @@ void _gleInterpolEyeNO1101(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1101w @ 0xb7904 (560 bytes) */
-void _gleInterpolEyeNO1101w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1101w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord10;
   float startWord21;
@@ -3226,8 +3246,9 @@ void _gleInterpolEyeNO1101w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO1110_body @ 0xb7b38 (656 bytes) */
-void _gleInterpolEyeNO1110_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,float incomingFpr5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1110_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,float incomingFpr5)
 {
+  double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord0c;
@@ -3388,8 +3409,9 @@ void _gleInterpolEyeNO1110_body(int glContext,int startVertex,int endVertex,floa
 }
 
 /* _gleInterpolEyeNO1110w_body @ 0xb7dcc (568 bytes) */
-void _gleInterpolEyeNO1110w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1110w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord23;
   float startWord0c;
@@ -3516,8 +3538,9 @@ void _gleInterpolEyeNO1110w_body(int glContext,int startVertex,int endVertex,flo
 }
 
 /* _gleInterpolEyeNO1111 @ 0xb8004 (668 bytes) */
-void _gleInterpolEyeNO1111(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1111(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord10;
@@ -3678,8 +3701,9 @@ void _gleInterpolEyeNO1111(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1111w @ 0xb82a0 (580 bytes) */
-void _gleInterpolEyeNO1111w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1111w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startWord10;
   float startWord21;
@@ -3806,8 +3830,9 @@ void _gleInterpolEyeNO1111w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO1200_body @ 0xb84e8 (688 bytes) */
-void _gleInterpolEyeNO1200_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1200_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord0d;
@@ -3980,8 +4005,9 @@ void _gleInterpolEyeNO1200_body(int glContext,int startVertex,int endVertex,floa
 }
 
 /* _gleInterpolEyeNO1200w_body @ 0xb879c (600 bytes) */
-void _gleInterpolEyeNO1200w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,float incomingFpr3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1200w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,float incomingFpr3)
 {
+  double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord0d;
@@ -4121,8 +4147,9 @@ void _gleInterpolEyeNO1200w_body(int glContext,int startVertex,int endVertex,flo
 }
 
 /* _gleInterpolEyeNO1201 @ 0xb89f4 (704 bytes) */
-void _gleInterpolEyeNO1201(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1201(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord10;
@@ -4298,8 +4325,9 @@ void _gleInterpolEyeNO1201(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1201w @ 0xb8cb4 (616 bytes) */
-void _gleInterpolEyeNO1201w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1201w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord10;
@@ -4441,8 +4469,9 @@ void _gleInterpolEyeNO1201w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeNO1210_body @ 0xb8f20 (708 bytes) */
-void _gleInterpolEyeNO1210_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1210_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,float incomingFpr4)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord0c;
@@ -4621,8 +4650,9 @@ void _gleInterpolEyeNO1210_body(int glContext,int startVertex,int endVertex,floa
 }
 
 /* _gleInterpolEyeNO1210w_body @ 0xb91e8 (620 bytes) */
-void _gleInterpolEyeNO1210w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,float incomingFpr3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1210w_body(int glContext,int startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,float incomingFpr3)
 {
+  double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord0c;
@@ -4768,8 +4798,9 @@ void _gleInterpolEyeNO1210w_body(int glContext,int startVertex,int endVertex,flo
 }
 
 /* _gleInterpolEyeNO1211 @ 0xb9454 (724 bytes) */
-void _gleInterpolEyeNO1211(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1211(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord10;
@@ -4947,8 +4978,9 @@ void _gleInterpolEyeNO1211(int glContext,float *startVertex,int endVertex,float 
 }
 
 /* _gleInterpolEyeNO1211w @ 0xb9728 (636 bytes) */
-void _gleInterpolEyeNO1211w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeNO1211w(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float startTexCoordQ;
   float startWord10;
@@ -5092,8 +5124,9 @@ void _gleInterpolEyeNO1211w(int glContext,float *startVertex,int endVertex,float
 }
 
 /* _gleInterpolEyeAllFlat @ 0xb99a4 (728 bytes) */
-void _gleInterpolEyeAllFlat(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleInterpolEyeAllFlat(int glContext,float *startVertex,int endVertex,float *outVertex,float edgeT)
 {
+  double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float clipWThenInvW;
   float outTexCoordS;
   float startWord16;

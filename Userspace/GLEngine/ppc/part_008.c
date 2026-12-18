@@ -1656,8 +1656,9 @@ int _gleRTCBuildABranch_51354(branchTemplate, branchDisplacementWords)
 }
 
 /* _gleTextureMatTrans_body @ 0x51364 (232 bytes) */
-void _gleTextureMatTrans_body(int glContext,uint vertexCursor,int vertexBytes,int texUnit,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+void _gleTextureMatTrans_body(int glContext,uint vertexCursor,int vertexBytes,int texUnit)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float texMatrixElem0;
   float texMatrixElem14;
   float texMatrixElem1;

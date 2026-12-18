@@ -2501,8 +2501,9 @@ void _glVertex2d_CompExec(undefined4 glContext,double x,double y)
 }
 
 /* _glVertex2dv_Exec @ 0xa1d2c (60 bytes) */
-void _glVertex2dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -2541,8 +2542,9 @@ void _glVertex2dv_CompExec(glContext, v)
 }
 
 /* _glVertex3dv_Exec @ 0xa1e00 (64 bytes) */
-void _glVertex3dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex3dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -2620,8 +2622,9 @@ void _glVertex4d_CompExec(undefined4 glContext,double x,double y,double z,double
 }
 
 /* _glVertex4dv_Exec @ 0xa1fe0 (64 bytes) */
-void _glVertex4dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex4dv_Exec(int glContext,double *v,int a5,int a6,int a7,int a8)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -2683,8 +2686,9 @@ void _glVertex2f_CompExec(undefined4 glContext,float x,float y)
 }
 
 /* _glVertex2fv_Exec @ 0xa2184 (52 bytes) */
-void _glVertex2fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex2fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);
@@ -2723,8 +2727,9 @@ void _glVertex2fv_CompExec(glContext, v)
 }
 
 /* _glVertex3fv_Exec @ 0xa2248 (52 bytes) */
-void _glVertex3fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4)
+void _glVertex3fv_Exec(int glContext,float *v,int a5,int a6,int a7,int a8)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   code *UNRECOVERED_JUMPTABLE;
   
   UNRECOVERED_JUMPTABLE = *(code **)(glContext + 0x4884);

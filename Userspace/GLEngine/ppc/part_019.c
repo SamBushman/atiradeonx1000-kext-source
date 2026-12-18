@@ -2465,8 +2465,9 @@ storeDomainVEndInt:
 }
 
 /* _glMapGrid1_ListExec @ 0x75640 (48 bytes) */
-undefined4 _glMapGrid1_ListExec(undefined4 glContext,undefined4 *listRecord,double unusedFloatArg1,double unusedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+undefined4 _glMapGrid1_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -2514,8 +2515,9 @@ int _glMapGrid1f_Comp(int glContext,uint un,float u1,float u2)
 }
 
 /* _glMapGrid1f_Exec @ 0x75750 (144 bytes) */
-void _glMapGrid1f_Exec(int glContext,uint un,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+void _glMapGrid1f_Exec(int glContext,uint un,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double intToDoubleBias;
   undefined4 glErrorCode;
   
@@ -2599,8 +2601,9 @@ int _glMapGrid1d_Comp(int glContext,uint un,double u1,double u2)
 }
 
 /* _glMapGrid1d_Exec @ 0x75920 (152 bytes) */
-void _glMapGrid1d_Exec(int glContext,uint un,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+void _glMapGrid1d_Exec(int glContext,uint un,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double intToDoubleBias;
   undefined4 glErrorCode;
   
@@ -2649,8 +2652,9 @@ void _glMapGrid1d_CompExec(undefined4 glContext,undefined4 un,double u1,double u
 }
 
 /* _glMapGrid2_ListExec @ 0x75a10 (60 bytes) */
-undefined4 _glMapGrid2_ListExec(undefined4 glContext,undefined4 *listRecord,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+undefined4 _glMapGrid2_ListExec(undefined4 glContext,undefined4 *listRecord)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   undefined4 incomingR5;
   undefined4 incomingR6;
   undefined4 incomingR7;
@@ -2706,8 +2710,9 @@ returnFromMapGrid2f:
 }
 
 /* _glMapGrid2f_Exec @ 0x75b58 (196 bytes) */
-void _glMapGrid2f_Exec(int glContext,uint un,undefined4 u1Shadow,undefined4 u2Shadow,uint vn,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11)
+void _glMapGrid2f_Exec(int glContext,uint un,undefined4 u1Shadow,undefined4 u2Shadow,uint vn,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double intToDoubleBias;
   undefined4 glErrorCode;
   double unAsDouble;
@@ -2795,8 +2800,9 @@ returnFromMapGrid2d:
 }
 
 /* _glMapGrid2d_Exec @ 0x75da8 (212 bytes) */
-void _glMapGrid2d_Exec(int glContext,uint un,undefined4 u1ShadowHi,undefined4 u1ShadowLo,undefined4 u2ShadowHi,undefined4 u2ShadowLo,uint vn,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _glMapGrid2d_Exec(int glContext,uint un,undefined4 u1ShadowHi,undefined4 u1ShadowLo,undefined4 u2ShadowHi,undefined4 u2ShadowLo,uint vn,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double intToDoubleBias;
   undefined4 glErrorCode;
   double unAsDouble;

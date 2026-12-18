@@ -1,8 +1,9 @@
 #include "decls.h"
 
 /* _glOrtho_ListExec @ 0x793f0 (360 bytes) */
-undefined4 _glOrtho_ListExec(int glContext,float *listRecord,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
+undefined4 _glOrtho_ListExec(int glContext,float *listRecord)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float translateY;
   float translateX;
   float column0W;
@@ -47,8 +48,9 @@ undefined4 _glOrtho_ListExec(int glContext,float *listRecord,double unusedFloatA
 }
 
 /* _glOrtho_Comp @ 0x79558 (364 bytes) */
-int _glOrtho_Comp(int glContext,double left,double right,double bottom,double top,double zNear,double zFar,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _glOrtho_Comp(int glContext,double left,double right,double bottom,double top,double zNear,double zFar,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11)
 {
+  double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float rightMinusLeft;
   float nearMinusFar;
   float topMinusBottom;
@@ -100,8 +102,9 @@ int _glOrtho_Comp(int glContext,double left,double right,double bottom,double to
 }
 
 /* _glOrtho_CompExec @ 0x796c4 (120 bytes) */
-void _glOrtho_CompExec(undefined4 glContext,double left,double right,double bottom,double top,double zNear,double zFar,double forwardedFloatArg7,double forwardedFloatArg8,double forwardedFloatArg9,double forwardedFloatArg10,double forwardedFloatArg11,double forwardedFloatArg12,double forwardedFloatArg13)
+void _glOrtho_CompExec(undefined4 glContext,double left,double right,double bottom,double top,double zNear,double zFar,double forwardedFloatArg7,double forwardedFloatArg8,double forwardedFloatArg9,double forwardedFloatArg10,double forwardedFloatArg11)
 {
+  double forwardedFloatArg12; double forwardedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffff68;
   double incomingStackWord_ffffff70;
   double incomingStackWord_ffffff78;
@@ -182,8 +185,9 @@ int _glIsProgramARB_Exec(glContext, program)
 }
 
 /* _glProgramEnvParameter4dARB_Exec @ 0x798a4 (324 bytes) */
-void _glProgramEnvParameter4dARB_Exec(int glContext,uint target,uint index,double x,double y,double z,double w,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _glProgramEnvParameter4dARB_Exec(int glContext,uint target,uint index,double x,double y,double z,double w)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   byte dirtyBitNumber;
   uint changeWord3;
   uint expectedTarget;
@@ -528,8 +532,9 @@ int _glProgramEnvParameter4fvARB_ListExec(glContext, listRecord)
 }
 
 /* _glProgramLocalParameter4dARB_Exec @ 0x79ffc (344 bytes) */
-void _glProgramLocalParameter4dARB_Exec(int glContext,uint target,uint index,double x,double y,double z,double w,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _glProgramLocalParameter4dARB_Exec(int glContext,uint target,uint index,double x,double y,double z,double w,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
 {
+  double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   byte dirtyBitIndex;
   byte dirtyBitIndex2;
   uint changeWord3WithFlag;

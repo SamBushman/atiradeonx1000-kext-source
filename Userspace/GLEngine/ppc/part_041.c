@@ -540,8 +540,9 @@ int _gleSetProjectionFuncZ0W1(glContext, forwardedArg2, forwardedArg3)
 }
 
 /* _gleTransformProjectionBlend @ 0xc5edc (1264 bytes) */
-void _gleTransformProjectionBlend(int glContext,float *vertices,int vertexCount,double unusedFloatArg1,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleTransformProjectionBlend(int glContext,float *vertices,int vertexCount)
 {
+  double unusedFloatArg1; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float weightOrBlendM1OrProjM3;
   float remainingWeightOrBlendM0OrClipBiasX;
   float blendM2OrClipBiasY;
@@ -2219,8 +2220,9 @@ int _gleRecoveryRestoreState(int glContext,int *savedState,double forwardedFloat
 }
 
 /* _gleToggleScissorEnableState @ 0xc8300 (88 bytes) */
-undefined4 _gleToggleScissorEnableState(int glContext,undefined4 scissorEnable,double floatArg1,double floatArg2,double floatArg3,double floatArg4,double floatArg5,double floatArg6,double floatArg7,double floatArg8)
+undefined4 _gleToggleScissorEnableState(int glContext,undefined4 scissorEnable,double floatArg1,double floatArg2)
 {
+  double floatArg3; double floatArg4; double floatArg5; double floatArg6; double floatArg7; double floatArg8;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   *(undefined1 *)(glContext + 0x34f0) = (undefined1)scissorEnable;
   ((void (*)())_gleUpdateViewScissorData)(glContext,floatArg1,floatArg2,floatArg3,floatArg4,floatArg5,floatArg6,floatArg7,floatArg8);
   *(uint *)(glContext + 0x310) = *(uint *)(glContext + 0x310) | 0x4000000;

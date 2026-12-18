@@ -1762,8 +1762,9 @@ void _glLightf_CompExec(undefined4 glContext,undefined4 light,undefined4 pname,f
 }
 
 /* _glLightfv_ListExec @ 0x6b7e8 (52 bytes) */
-undefined4 _glLightfv_ListExec(undefined4 glContext,undefined4 *recordedArgs,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10)
+undefined4 _glLightfv_ListExec(undefined4 glContext,undefined4 *recordedArgs)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   
@@ -1835,8 +1836,9 @@ void _glLightfv_CompExec(glContext, light, pname, params)
 }
 
 /* _glLighti_ListExec @ 0x6b954 (52 bytes) */
-undefined4 _glLighti_ListExec(undefined4 glContext,undefined4 *recordedArgs,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+undefined4 _glLighti_ListExec(undefined4 glContext,undefined4 *recordedArgs)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -1867,8 +1869,9 @@ int _glLighti_Comp(glContext, light, pname, param)
 }
 
 /* _glLighti_Exec @ 0x6b9e4 (756 bytes) */
-double _glLighti_Exec(int glContext,int light,undefined4 pname,uint param,double incomingF1Returned,double unusedFloatArg2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+double _glLighti_Exec(int glContext,int light,undefined4 pname,uint param)
 {
+  double incomingF1Returned; double unusedFloatArg2; double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float paramAsFloat;
   byte dirtyBitIndex;
   undefined4 glErrorCode;
@@ -2006,8 +2009,9 @@ void _glLighti_CompExec(glContext, light, pname, param)
 }
 
 /* _glLightiv_ListExec @ 0x6bd34 (52 bytes) */
-undefined4 _glLightiv_ListExec(undefined4 glContext,undefined4 *recordedArgs,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+undefined4 _glLightiv_ListExec(undefined4 glContext,undefined4 *recordedArgs)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double incomingStackWord_ffffffb8;
   double incomingStackWord_ffffffc0;
   double incomingStackWord_ffffffc8;
@@ -2059,8 +2063,9 @@ int _glLightiv_Comp(glContext, light, pname, params)
 }
 
 /* _glLightiv_Exec @ 0x6be58 (2268 bytes) */
-void _glLightiv_Exec(int glContext,int light,undefined4 pname,uint *params,double forwardedFloatArg1,double forwardedFloatArg2,double forwardedFloatArg3,double forwardedFloatArg4,double forwardedFloatArg5,double forwardedFloatArg6,double forwardedFloatArg7,double forwardedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12)
+void _glLightiv_Exec(int glContext,int light,undefined4 pname,uint *params)
 {
+  double forwardedFloatArg1; double forwardedFloatArg2; double forwardedFloatArg3; double forwardedFloatArg4; double forwardedFloatArg5; double forwardedFloatArg6; double forwardedFloatArg7; double forwardedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double intToDoubleMagic;
   float paramValue;
   byte dirtyBitIndex;

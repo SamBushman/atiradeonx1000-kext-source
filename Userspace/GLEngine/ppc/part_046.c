@@ -1,8 +1,9 @@
 #include "decls.h"
 
 /* _gleMap1Vertex4dLoad @ 0xde520 (156 bytes) */
-void _gleMap1Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -32,8 +33,9 @@ void _gleMap1Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1ColordLoad @ 0xde5bc (156 bytes) */
-void _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -63,8 +65,9 @@ void _gleMap1ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap1IndexdLoad @ 0xde658 (112 bytes) */
-void _gleMap1IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *destPtr;
   double invUDeltaThenPointValue;
   
@@ -88,8 +91,9 @@ void _gleMap1IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap1NormaldLoad @ 0xde6c8 (144 bytes) */
-void _gleMap1NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -118,8 +122,9 @@ void _gleMap1NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 
 }
 
 /* _gleMap1Texture1dLoad @ 0xde758 (112 bytes) */
-void _gleMap1Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *destPtr;
   double invDeltaThenPointValue;
   
@@ -143,8 +148,9 @@ void _gleMap1Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap1Texture2dLoad @ 0xde7c8 (120 bytes) */
-void _gleMap1Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *secondComponentPtr;
   double invUDelta;
   
@@ -168,8 +174,9 @@ void _gleMap1Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap1Texture3dLoad @ 0xde840 (144 bytes) */
-void _gleMap1Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -198,8 +205,9 @@ void _gleMap1Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap1Texture4dLoad @ 0xde8d0 (156 bytes) */
-void _gleMap1Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -229,8 +237,9 @@ void _gleMap1Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap1VertexAttrib1dLoad @ 0xde96c (112 bytes) */
-void _gleMap1VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *dstCursor;
   double invUDeltaThenPointValue;
   
@@ -254,8 +263,9 @@ void _gleMap1VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib2dLoad @ 0xde9dc (120 bytes) */
-void _gleMap1VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,double *points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *secondComponentPtr;
   double invUDelta;
   
@@ -279,8 +289,9 @@ void _gleMap1VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib3dLoad @ 0xdea54 (144 bytes) */
-void _gleMap1VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -309,8 +320,9 @@ void _gleMap1VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib4dLoad @ 0xdeae4 (156 bytes) */
-void _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int stride,int order,int points,int *mapData,double u1,double u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   int pointElementOffset;
   int pointAddr;
@@ -340,8 +352,9 @@ void _gleMap1VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1Vertex3fLoad @ 0xdeb80 (112 bytes) */
-int _gleMap1Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -370,8 +383,9 @@ int _gleMap1Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 
 }
 
 /* _gleMap1Vertex4fLoad @ 0xdebf0 (120 bytes) */
-int _gleMap1Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -401,8 +415,9 @@ int _gleMap1Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 
 }
 
 /* _gleMap1ColorfLoad @ 0xdec68 (120 bytes) */
-int _gleMap1ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -432,8 +447,9 @@ int _gleMap1ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 un
 }
 
 /* _gleMap1IndexfLoad @ 0xdece0 (92 bytes) */
-int _gleMap1IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointValue;
   float one;
   int *destPtr;
@@ -458,8 +474,9 @@ int _gleMap1IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 un
 }
 
 /* _gleMap1NormalfLoad @ 0xded3c (112 bytes) */
-int _gleMap1NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -488,8 +505,9 @@ int _gleMap1NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap1Texture1fLoad @ 0xdedac (92 bytes) */
-int _gleMap1Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointValue;
   float one;
   int *destPtr;
@@ -514,8 +532,9 @@ int _gleMap1Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1Texture2fLoad @ 0xdee08 (96 bytes) */
-int _gleMap1Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *secondComponentPtr;
   float one;
   
@@ -539,8 +558,9 @@ int _gleMap1Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1Texture3fLoad @ 0xdee68 (112 bytes) */
-int _gleMap1Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -569,8 +589,9 @@ int _gleMap1Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1Texture4fLoad @ 0xdeed8 (120 bytes) */
-int _gleMap1Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+int _gleMap1Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -600,8 +621,9 @@ int _gleMap1Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap1VertexAttrib1fLoad @ 0xdef50 (92 bytes) */
-void _gleMap1VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointValue;
   float one;
   int *destPtr;
@@ -626,8 +648,9 @@ void _gleMap1VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib2fLoad @ 0xdefac (96 bytes) */
-void _gleMap1VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int *points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *secondComponentPtr;
   float one;
   
@@ -651,8 +674,9 @@ void _gleMap1VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib3fLoad @ 0xdf00c (112 bytes) */
-void _gleMap1VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -681,8 +705,9 @@ void _gleMap1VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap1VertexAttrib4fLoad @ 0xdf07c (120 bytes) */
-void _gleMap1VertexAttrib4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2,double unusedFloatArg3,double unusedFloatArg4,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap1VertexAttrib4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int stride,int order,int points,int *mapData,float u1,float u2)
 {
+  double unusedFloatArg3; double unusedFloatArg4; double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointByteOffset;
   float one;
   int pointElementOffset;
@@ -1085,8 +1110,9 @@ void _gleInitMap2Data(glContext)
 }
 
 /* _gleMap2Vertex3dLoad @ 0xdf718 (244 bytes) */
-void _gleMap2Vertex3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Vertex3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1135,8 +1161,9 @@ void _gleMap2Vertex3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap2Vertex4dLoad @ 0xdf80c (256 bytes) */
-void _gleMap2Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1186,8 +1213,9 @@ void _gleMap2Vertex4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap2ColordLoad @ 0xdf90c (256 bytes) */
-void _gleMap2ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1237,8 +1265,9 @@ void _gleMap2ColordLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap2IndexdLoad @ 0xdfa0c (224 bytes) */
-void _gleMap2IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *destPtr;
   int uIndex;
   int uElementOffset;
@@ -1284,8 +1313,9 @@ void _gleMap2IndexdLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap2NormaldLoad @ 0xdfaec (244 bytes) */
-void _gleMap2NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1334,8 +1364,9 @@ void _gleMap2NormaldLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 
 }
 
 /* _gleMap2Texture1dLoad @ 0xdfbe0 (224 bytes) */
-void _gleMap2Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *dstCursor;
   int uIndex;
   int uElementOffset;
@@ -1381,8 +1412,9 @@ void _gleMap2Texture1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture2dLoad @ 0xdfcc0 (252 bytes) */
-void _gleMap2Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *pointSPtr;
   int sByteOffset;
   int *destPtr;
@@ -1438,8 +1470,9 @@ void _gleMap2Texture2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture3dLoad @ 0xdfdbc (244 bytes) */
-void _gleMap2Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1488,8 +1521,9 @@ void _gleMap2Texture3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture4dLoad @ 0xdfeb0 (256 bytes) */
-void _gleMap2Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1539,8 +1573,9 @@ void _gleMap2Texture4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2VertexAttrib1dLoad @ 0xdffb0 (224 bytes) */
-void _gleMap2VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   float *destPoint;
   int uIndex;
   int uElementOffset;
@@ -1586,8 +1621,9 @@ void _gleMap2VertexAttrib1dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib2dLoad @ 0xe0090 (252 bytes) */
-void _gleMap2VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *firstComponentPtr;
   int elementByteOffset;
   int *destPtr;
@@ -1642,8 +1678,9 @@ void _gleMap2VertexAttrib2dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib3dLoad @ 0xe018c (244 bytes) */
-void _gleMap2VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1692,8 +1729,9 @@ void _gleMap2VertexAttrib3dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib4dLoad @ 0xe0280 (256 bytes) */
-void _gleMap2VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,undefined4 unusedArg4,undefined4 unusedArg5,int ustride,int uorder,undefined4 unusedArg8,undefined4 unusedArg9,undefined4 unusedArg10,undefined4 unusedArg11,int vstride,int vorder,int points,int *mapData,double u1,double u2,double v1,double v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   double *lastComponentPtr;
   double one;
   double *pointPtr;
@@ -1743,8 +1781,9 @@ void _gleMap2VertexAttrib4dLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2Vertex3fLoad @ 0xe0380 (204 bytes) */
-void _gleMap2Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -1793,8 +1832,9 @@ void _gleMap2Vertex3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap2Vertex4fLoad @ 0xe044c (212 bytes) */
-void _gleMap2Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -1844,8 +1884,9 @@ void _gleMap2Vertex4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4
 }
 
 /* _gleMap2ColorfLoad @ 0xe0520 (212 bytes) */
-void _gleMap2ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -1895,8 +1936,9 @@ void _gleMap2ColorfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap2IndexfLoad @ 0xe05f4 (192 bytes) */
-void _gleMap2IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointValue;
   float invUDelta;
   float one;
@@ -1943,8 +1985,9 @@ void _gleMap2IndexfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 u
 }
 
 /* _gleMap2NormalfLoad @ 0xe06b4 (204 bytes) */
-void _gleMap2NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -1993,8 +2036,9 @@ void _gleMap2NormalfLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 
 }
 
 /* _gleMap2Texture1fLoad @ 0xe0780 (192 bytes) */
-void _gleMap2Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointBits;
   float invUDelta;
   float one;
@@ -2041,8 +2085,9 @@ void _gleMap2Texture1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture2fLoad @ 0xe0840 (216 bytes) */
-void _gleMap2Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int secondComponentBits;
   int *firstComponentPtr;
   float invUDelta;
@@ -2098,8 +2143,9 @@ void _gleMap2Texture2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture3fLoad @ 0xe0918 (204 bytes) */
-void _gleMap2Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -2148,8 +2194,9 @@ void _gleMap2Texture3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2Texture4fLoad @ 0xe09e4 (212 bytes) */
-void _gleMap2Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -2199,8 +2246,9 @@ void _gleMap2Texture4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined
 }
 
 /* _gleMap2VertexAttrib1fLoad @ 0xe0ab8 (192 bytes) */
-void _gleMap2VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointBits;
   float invUDelta;
   float one;
@@ -2247,8 +2295,9 @@ void _gleMap2VertexAttrib1fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib2fLoad @ 0xe0b78 (216 bytes) */
-void _gleMap2VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int pointComponent1;
   int *pointComponent0Ptr;
   float invUDelta;
@@ -2304,8 +2353,9 @@ void _gleMap2VertexAttrib2fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib3fLoad @ 0xe0c50 (204 bytes) */
-void _gleMap2VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
@@ -2354,8 +2404,9 @@ void _gleMap2VertexAttrib3fLoad(undefined4 unusedArg1,undefined4 unusedArg2,unde
 }
 
 /* _gleMap2VertexAttrib4fLoad @ 0xe0d1c (212 bytes) */
-void _gleMap2VertexAttrib4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2,double unusedFloatArg5,double unusedFloatArg6,double unusedFloatArg7,double unusedFloatArg8,double unusedFloatArg9,double unusedFloatArg10,double unusedFloatArg11,double unusedFloatArg12,double unusedFloatArg13)
+void _gleMap2VertexAttrib4fLoad(undefined4 unusedArg1,undefined4 unusedArg2,undefined4 unusedArg3,int ustride,int uorder,undefined4 unusedArg6,undefined4 unusedArg7,int vstride,int vorder,int points,int *mapData,float u1,float u2,float v1,float v2)
 {
+  double unusedFloatArg5; double unusedFloatArg6; double unusedFloatArg7; double unusedFloatArg8; double unusedFloatArg9; double unusedFloatArg10; double unusedFloatArg11; double unusedFloatArg12; double unusedFloatArg13;   /* #352: dead FPR params of the stock entry (never read before written); were prototype params */
   int *lastComponentPtr;
   float invUDelta;
   float one;
