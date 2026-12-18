@@ -69,3 +69,12 @@ Input `__LINE__^` (same for `__FILE__`, `__VERSION__`), yylex row, STACKFILL=STA
 So stock reads/copies leaked stack words (the same class as #350); the head does not. The words are the unused tail of the token text
 buffer, not a field the compiler reads. Document, not a defect. Consequence for the D-row tests: builtin-macro inputs differ in the
 digest by this residue only; r3 equal. (A trace diff would only re-show this; not run.)
+
+## Update 02:50: `__VERSION__` text at 120 read directly (unmasked record words +0xc..)
+Arena dump of the `_UngetToken` record (0xac block; token word 0x10f in both) for `__VERSION__`, yylex row, head d230ada0 vs stock:
+| input | image | yylvalpp[0] (value) | text at yylvalpp+0xc |
+|---|---|---|---|
+| `#version 120 / __VERSION__` | stock | 0x64 (100) | "100" (stock rejects 120, `__VERSION__` stays 100) |
+| `#version 120 / __VERSION__` | head | **0x78 (120)** | **"120"** |
+| `#version 110 / __VERSION__` | stock / head | 0x64 / 0x64 | "100" / "100" |
+D08's `__VERSION__` branch of `_MacroExpand` is thereby shown at both versions (value and text); the `_MacroExpand` branch itself is reached (token 0x10f record built).
