@@ -1,0 +1,104 @@
+# glp_g1_spec.txt - fork G, Dec 17: group G1 of the 66 always-signal glprog rows (every trial faults because the preprocessor state `_cpp` is NULL).
+# Environment, the same cells for stock and rebuilt (FNFUZZ_DATA data_glp2_b7.tsv names `_cpp` and `_gPollAllocThreadData` in both images): `_gPollAllocThreadData` -> a pool holder;
+# `_cpp` -> P3CPP: +0x20 input source whose scan function (+4) is _eofScan (every token read returns EOF), +0x2c parse context -> +8 TInfoSink -> +8 TInfoSinkBase
+# (string rep with capacity 0x8000, flags 4 = append to the string), +0x34 / +0x138 if-nesting counters, +0x140 flag, +0x154 / +0x158 version words.
+# glp_pp2_spec.txt - libGLProgrammability globals the 'uninformative' rz rows read (fork F, Dec 12, #257/#264): the global pool allocator cell, the preprocessor state `_cpp`, the flex scanner state `_yy_*`, `_CurrentScope`.
+# Data symbols (FNFUZZ_DATA, e4k/data_glp2_k325.tsv): _gPollAllocThreadData _cpp _yy_current_buffer _yy_c_buf_p _yy_hold_char _yy_n_chars _yyin _yytext _CurrentScope ptrTo_eofScan_a7b7b010 stringTerminalPtr_a7b7baa4.
+type P2POOLPAGE 0x9000
+type P2POOL 0x40
+  set 0x04 0x8000
+  set 0x0c 0xf
+  set 0x10 0x8
+  set 0x14 0x10
+  ptr 0x1c P2POOLPAGE
+type P2HOLDER 0x10
+  ptr 0x00 P2POOL
+# characters: non-NUL ASCII words (a scanner stops at a NUL)
+type P2CHARS 0x80
+  pick 0x00 0x41424344 0x61626364 0x30313233
+  pick 0x04 0x41424344 0x61626364 0x30313233
+  pick 0x08 0x41424344 0x61626364 0x30313233
+  pick 0x0c 0x41424344 0x61626364 0x30313233
+  set 0x10 0x20202020
+  set 0x14 0x20202020
+  set 0x18 0x20202020
+  set 0x1c 0x20202020
+# a std::string representation (length, capacity, refcount, chars) and its object (one word = pointer to the chars, 12 bytes after the header)
+type P2STRREP 0x4000
+  set 0x00 0
+  set 0x04 0x3f00
+  set 0x08 0
+# preprocessor input source: +0 next, +4 scan pointer (== the eof marker for the pop branch)
+type P2INSRC 0x10
+  dval 0x04 ptrTo_eofScan_a7b7b010
+type P3SINK 0x20
+  ptr 0x00 P2STRREP
+  padd 0x08 0x00 0xc
+  set 0x0c 4
+type P3PCTX 0x80
+  ptr 0x08 P3SINK
+type P3CPP 0x200
+  ptr 0x20 P2INSRC
+  ptr 0x2c P3PCTX
+  u32 0x34 0 2
+  u32 0x138 0 0x3f
+  u32 0x140 0 1
+  set 0x154 0
+  set 0x158 110
+type P2YYBUF 0x40
+  rand 0x00
+  ptr 0x04 P2CHARS
+  ptr 0x08 P2CHARS
+  u32 0x10 1 0x40
+# a comment body that ends: "AB*/" then NULs
+type P3COMM 0x80
+  set 0x00 0x41422a2f
+type P2YYBUF2 0x40
+  rand 0x00
+  ptr 0x04 P3COMM
+  ptr 0x08 P3COMM
+  u32 0x10 1 0x40
+# ---- the rows
+
+# ---- the preprocessor state comes from the image's OWN init code: _InitPreprocessor (cpp struct, atom table, scanner), _InitCPP (keyword atoms), _ScanFromString (a real string input source)
+type P3TREP 0x1000
+  set 0x00 0
+  set 0x04 0xf00
+  set 0x08 0
+type P3POOLPAGE 0x3000
+type P3POOL 0x40
+  set 0x04 0x2000
+  set 0x0c 0xf
+  set 0x10 0x8
+  set 0x14 0x10
+  ptr 0x1c P3POOLPAGE
+type P3PCTX2 0x80
+  ptr 0x58 P3POOL
+  ptr 0x08 P3SINK
+  ptr 0x5c P3TREP
+  padd 0x5c 0x5c 0xc
+type YYL 0x40
+  pick 0x08 0 1 2 3 4 5
+# ---- _lAddToTree(treeRoot, newSymbol): binary tree of symbols keyed by the REVERSED atom string; node +0 left, +4 right, +0xc atom. Atoms 0x20..0x7e are the single-character atoms _InitAtomTable made, 0x121.. are the keywords _InitCPP interned.
+type LN3 0x20
+  pick 0x0c 0x41 0x42 0x43 0x61 0x62 0x7a 0x121 0x122 0x123 0x124 0x125 0x126 0x127 0x128 0x129 0x12a
+type LN2 0x20
+  ptr 0x00 LN3 50
+  ptr 0x04 LN3 50
+  pick 0x0c 0x41 0x42 0x43 0x61 0x62 0x7a 0x121 0x122 0x123 0x124 0x125 0x126 0x127 0x128 0x129 0x12a
+type LN1 0x20
+  ptr 0x00 LN2 60
+  ptr 0x04 LN2 60
+  pick 0x0c 0x41 0x42 0x43 0x61 0x62 0x7a 0x121 0x122 0x123 0x124 0x125 0x126 0x127 0x128 0x129 0x12a
+type LROOT 0x10
+  ptr 0x00 LN1 80
+type LNEW 0x20
+  pick 0x0c 0x41 0x42 0x43 0x61 0x62 0x7a 0x121 0x122 0x123 0x124 0x125 0x126 0x127 0x128 0x129 0x12a
+func _lAddToTree
+  gcall @I1 _InitPreprocessor
+  gcall @I2 _InitCPP
+  gptr _gPollAllocThreadData P2HOLDER
+  gpoke _cpp 0x2c P3PCTX2
+  gwatchp _cpp - 0 86
+  arg 0 ptr LROOT
+  arg 1 ptr LNEW

@@ -1,0 +1,3 @@
+real: fnfuzz: 3 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0  | 
+sc: fnfuzz: 3 functions, 900 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0  | 
+rot: fnfuzz: 3 functions, 900 trials (each: stock twice + rebuilt); 1 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0  | DIFF _lAddToTree                              97b8a11c (pp->i, 300 trials: 300 d

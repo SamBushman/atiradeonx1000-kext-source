@@ -1,0 +1,17 @@
+D06 gl_PointCoord via reserved texcoord unit 7 (GLDriv | _yylex_CPP
+D08 preprocessor version table (part_002.c) | _CPPversion, _MacroExpand, _InitCPPStruct, _ResetPreprocessor
+D09 _CPPelse skip depth (part_002.c) | _CPPelse
+D10 matN(matM) constructors (part_004/005/012.c) | TParseContext__constructorErrorCheck, TParseContext__addConstructor, TPPStreamCompiler__constructElement, TPPStreamCompiler__construct
+D11 implicit int->float in assignments, binary ops, fu | TParseContext__extensionErrorCheck, TParseContext__findFunction, yyparse, TIntermediate__addConversion
+D12 array constructors, initialisers, length() (parser | yyparse, yy_create_buffer, TIntermConstantUnion__getAsConstantUnion
+D13 invariant/centroid qualifiers (part_006.c yylex) | yyparse, yylex
+D14 transpose()/outerProduct() helper injection (part_ | _ResetPreprocessor, _yylex_CPP
+D15 non-square matrices matCxR: lowering (part_006/005 | yyparse, TIntermConstantUnion__getAsConstantUnion, _yylex_CPP, _ShGetNumActiveUniforms, BindingTable__FindClientUniformBindingLocationByName, TGenericLinker__getActiveUniform, _ShCompile
+D16 FindClientUniformBindingLocationByName / FindAttri | BindingTable__FindAttribBindingLocationByName, BindingTable__FindClientUniformBindingLocationByName
+D17 uniform arrays of structures (part_011/027.c) | TIntermBinary__compileNode, TIntermConstantUnion__getAsConstantUnion
+D18 TIntermAggregate::compileNode call case (part_011. | TIntermAggregate__compileNode
+D19 TemporaryAllocator__getTemporary + function-body f | __ZN18TemporaryAllocatorD4Ev, TemporaryAllocator__getTemporary, TIntermAggregate__compileNode, TIntermConstantUnion__getAsConstantUnion
+D28 _S_refill (part_023.c) | std____default_alloc_template_true_0____S_refill
+D29 _PPParserGetPart (part_000.c) | _PPParserGetPart
+D30 getConstantAsSourceVar (part_012.c) | TPPStreamCompiler__getConstantAsSourceVar
+D31 getOperandAsSourceVar (part_012.c) | TPPStreamCompiler__getOperandAsSourceVar
