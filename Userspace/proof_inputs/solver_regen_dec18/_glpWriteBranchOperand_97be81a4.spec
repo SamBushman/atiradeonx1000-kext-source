@@ -1,0 +1,2 @@
+# _glpWriteBranchOperand block 97be81a4: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+func _glpWriteBranchOperand

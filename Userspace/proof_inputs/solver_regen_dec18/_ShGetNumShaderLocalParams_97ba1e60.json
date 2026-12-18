@@ -1,0 +1,1 @@
+{"func": "_ShGetNumShaderLocalParams", "block": "97ba1e60", "regs": {"3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97ba1e1c", "97ba1e20", "97ba1e24", "97ba1e28", "97ba1e2c", "97ba1e30", "97ba1e34", "97ba1e38"], "loop_bound": 2}

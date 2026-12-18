@@ -1,0 +1,9 @@
+# std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux block 97c31730: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SRb33d093a_N0 0x400
+  set 0x0 0xa0a0a0a
+  set 0x4 0xffffffff
+func std__vector_TIntermNode__pool_allocator_TIntermNode______M_insert_aux
+  arg 0 ptr SRb33d093a_N0
+  arg 1 pick 0xffffffff
+# CALLRET at 0x97c31708 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# FNFUZZ_FAULT=_ZN14TPoolAllocator8allocateEm:1:0x0   (import callees: force these returns in an interposed (imp) run)

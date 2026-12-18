@@ -1,0 +1,1 @@
+{"func": "ParseSymbolTable__FindNextParamSymbolByName", "block": "97bbda14", "regs": {"3": 0, "4": 0, "5": 1, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0}, "mem": {}, "rets": {}, "trace": ["97bbd9d4", "97bbd9d8", "97bbd9dc", "97bbd9e0", "97bbd9e4", "97bbd9e8", "97bbd9ec", "97bbd9f0", "97bbd9f4", "97bbd9f8", "97bbd9fc", "97bbda00", "97bbda04", "97bbda08"], "loop_bound": 2}

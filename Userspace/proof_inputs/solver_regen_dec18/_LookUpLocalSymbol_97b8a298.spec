@@ -1,0 +1,12 @@
+# _LookUpLocalSymbol block 97b8a298: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR6a49f117_N0 0x400
+type SR6a49f117_N1 0x2dc
+  ptr 0x4 SR6a49f117_N0
+type SR6a49f117_N2 0x400
+  ptr 0x14 SR6a49f117_N1
+func _LookUpLocalSymbol
+  arg 0 ptr SR6a49f117_N2
+gset SRD_a7b7c0ac 0x4000b004
+# CALLRET at 0x97b8a258 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
+# CALLRET at 0x97b8a284 returns 0x80000001,0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# FNFUZZ_FAULT=GetReversedAtom:1:0x0,GetReversedAtom:2:0x80000001,GetReversedAtom:3:0x1   (import callees: force these returns in an interposed (imp) run)

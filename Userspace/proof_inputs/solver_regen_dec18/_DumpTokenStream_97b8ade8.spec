@@ -1,0 +1,6 @@
+# _DumpTokenStream block 97b8ade8: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+func _DumpTokenStream
+# CALLRET at 0x97b8aeb4 returns 0x1,0x10b (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x97b8a778 _RewindTokenStream returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
+# INTERNAL-CALLEE 0x97b8a794 _ReadToken returns 0x1: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
+# INTERNAL-CALLEE 0x97b8a794 _ReadToken returns 0x10b: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)
