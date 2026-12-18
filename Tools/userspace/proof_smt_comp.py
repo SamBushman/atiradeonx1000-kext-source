@@ -17,7 +17,7 @@ Design (extends proof_smt.py, whose integer/store/load model and path-pair check
     semantics) | EQUIVALENT-BOUNDED(K) | DIFFERENT (+counterexample) | UNKNOWN(reason: FP/AltiVec op, indirect branch, unresolved callee, stack escape, path explosion, solver timeout).
  6. Bottom-up: the callee-condition column lists each callee with its current ledger state; the ledger ingest closes a row only when all are closed/imports.
 Not modelled (as proof_smt.py): SO, traps, alignment, volatile memory, store ORDER between calls (final memory + the address set are compared)."""
-import argparse, os, sys, time, collections, struct
+import re, argparse, os, sys, time, collections, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proof_smt as S
 import proof_static as ps
@@ -307,6 +307,9 @@ def step_fp(s, w, pc):
     return False
 
 
+ATOM = [False]
+
+
 def step_c(s, w, pc, nxt_idx):
     if (w >> 26) in (48, 49, 50, 51, 52, 53, 54, 55, 59, 63) or ((w >> 26) == 31 and ((w >> 1) & 0x3ff) in (535, 567, 599, 631, 663, 695, 727, 759, 983)):
         if step_fp(s, w, pc): return
@@ -348,6 +351,14 @@ def step_c(s, w, pc, nxt_idx):
                     for j in range(3):
                         s.cr[4 * f + j] = z3.Extract(31 - 4 * f - j, 31 - 4 * f - j, s.r[rD]) == z3.BitVecVal(1, 1)
             return
+        if xo == 20:    # lwarx: a plain word load (single-thread semantics)
+            a = S.ra0(s, rA) + s.r[rB]; s.r[rD] = S.load(s, a, 4); ATOM[0] = True; return
+        if xo == 150:   # stwcx.: a plain word store; ASSUMED to succeed (no contention): CR0 = EQ (the retry path is not explored)
+            a = S.ra0(s, rA) + s.r[rB]; S.store(s, a, 4, s.r[rD])
+            s.cr[0] = z3.BoolVal(False); s.cr[1] = z3.BoolVal(False); s.cr[2] = z3.BoolVal(True); ATOM[0] = True; return
+        if xo in (459, 491):   # divwu / divw: fixed z3 semantics (hardware leaves x/0 undefined): flagged so a DIFFERENT in such a function is reported UNKNOWN
+            if w & 1: raise U('divide with Rc')
+            s.r[rD] = z3.UDiv(s.r[rA], s.r[rB]) if xo == 459 else s.r[rA] / s.r[rB]; s.fp_used = True; return
         if xo == 19:    # mfcr
             bits = [z3.If(s.cr[i], z3.BitVecVal(1, 1), z3.BitVecVal(0, 1)) for i in range(32)]
             s.r[rD] = z3.Concat(*bits); return
@@ -571,6 +582,8 @@ def equiv_loop(sw, sa, simg, hw, ha, himg, K, cs, ch, hs_, hh_):
             r = check_pair_c(a, b, oa, ob)
             if r == 'EQ': continue
             if isinstance(r, tuple) and r[0] == 'DIFF':
+                if re.search(r"_[0-9a-f]{8}'", r[1]) or '_raw_entry' in r[1]: return 'UNKNOWN', 'induction: callee identity unresolved: ' + r[1][:110]
+                if ATOM[0]: return 'UNKNOWN', 'induction: base difference in a lwarx/stwcx. function: ' + r[1][:120]
                 if a.fp_used or b.fp_used or (cs and cs.used) or (ch and ch.used): return 'UNKNOWN', 'induction: base difference in FP/data-identity function: ' + r[1][:120]
                 if any((w >> 26) == 15 and ((w >> 16) & 31) != 1 for w in list(sw) + list(hw)): return 'UNKNOWN', 'induction: base difference in an address-forming function: ' + r[1][:120]
                 return 'DIFFERENT', r[1]
@@ -646,6 +659,13 @@ def equiv_loop(sw, sa, simg, hw, ha, himg, K, cs, ch, hs_, hh_):
 
 
 def equiv_c(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
+    ATOM[0] = False
+    v, why = _equiv_c(sw, sa, simg, hw, ha, himg, K, cs, ch)
+    if v == 'EQUIVALENT' and ATOM[0]: why += '; lwarx/stwcx. modelled as plain load/store with stwcx. assumed to succeed (no contention)'
+    return v, why
+
+
+def _equiv_c(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
     hs_, hh_ = loop_headers(sw, sa), loop_headers(hw, ha)
     if hs_ or hh_:
         if len(hs_) != 1 or len(hh_) != 1: return 'UNKNOWN', 'loop structure: not exactly one header on each side (%d/%d)' % (len(hs_), len(hh_))
@@ -684,6 +704,8 @@ def equiv_c0(sw, sa, simg, hw, ha, himg, K, cs=None, ch=None):
                 if rank[r] > rank[verdict]: verdict = r
                 continue
             if r[0] == 'DIFF':
+                if re.search(r"_[0-9a-f]{8}'", r[1]) or '_raw_entry' in r[1] or 'sub_' in r[1]: return 'UNKNOWN', 'callee identity unresolved (anonymous / address-suffixed callee name differs between the images): ' + r[1][:130]
+                if ATOM[0]: return 'UNKNOWN', 'difference found in a function using lwarx/stwcx. (modelled as plain load/store, stwcx. assumed to succeed): ' + r[1][:150]
                 if a.fp_used or b.fp_used: return 'UNKNOWN', 'difference found in a function using FP (ops uninterpreted, may be a form artefact): ' + r[1][:150]
                 if (cs and cs.used) or (ch and ch.used): return 'UNKNOWN', 'difference found in a function using image data via symbol-identity canonicalization (may be a data-identity artefact: relocated pointers/tables): ' + r[1][:150]
                 if any((w >> 26) == 15 and ((w >> 16) & 31) != 1 for w in list(sw) + list(hw)): return 'UNKNOWN', 'difference found in a function that forms addresses with lis/addis (relocated data/vtable identity not modelled): ' + r[1][:150]
