@@ -1,0 +1,10 @@
+#row	stock_addr	method	stubbed_callee	callee_stock_addr	callee_head_addr	callee_ledger_state(Dec18)	closure_rule
+LoopFooter__ctor_eadd0	eadd0	callee-stubbed	Block__ctor_e9f00	e9f00	fdb30	NOT-ESTABLISHED	closes only when callee closes
+LoopFooter__ctor_eae98	eae98	callee-stubbed	Block__ctor_e9f00	e9f00	fdb30	NOT-ESTABLISHED	same
+LoopHeader__ctor_eaee8	eaee8	callee-stubbed	Block__ctor_e9f00	e9f00	fdb30	NOT-ESTABLISHED	same
+LoopHeader__ctor_eafe4	eafe4	callee-stubbed	Block__ctor_e9f00	e9f00	fdb30	NOT-ESTABLISHED	same
+LaneInfo__ctor_10e7b8	10e7b8	callee-stubbed	RegKind__laneSourceCount	10e368	122510	NO-EVIDENCE (this run: AGREE over enum 0..0x45, 800 trials, controls ok; out-of-range index deviation)	closes when callee ingested
+LaneInfo__ctor_10e814	10e814	callee-stubbed	RegKind__laneSourceCount	10e368	122510	same	same
+LoopRegister__ctor_125fe8, 126034, LoopIndexed{Output,Const,Input}Set__ctor_126080/1264c4/126538/1265ac/126620/126694	-	callee-stubbed	VRegInfo__ctor_12379c	12379c	139330	NOT-ESTABLISHED (run_vreg_v1 pending: uses the real Arena__alloc 193e18 = VERIFIED-DIFFERENTIAL)	same; rot control uninformative for 125fe8/1264c4/1265ac (sibling ctors identical) -> those 3 rows NOT counted
+Block__ctor_e9f00	e9f00	callee-stubbed (run_block_v1 pending)	DListNode__init 1940a8=1ab8b0; Block__initVectors e8a08=fac20; Block__createEntryExitInsts e8938=fab70; Program__allocateBitSetIndex e8124=fa230	-	-	NO-EVIDENCE/NOT-ESTABLISHED/NOT-ESTABLISHED/NO-EVIDENCE	closes only when all 4 close
+RegKind__laneSourceCount	10e368	callee-stubbed in ctor rows; direct run	RegKind__vectorWidthKind	10406c	117f30	NO-EVIDENCE (direct run AGREE enum 0..0x45)	-
