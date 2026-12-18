@@ -12,3 +12,5 @@ type SRb6af6568_N3 0x400
 func _RepifyConstantLoopSimple
   arg 0 ptr SRb6af6568_N3
   arg 1 ptr SRb6af6568_N0
+  arg 2 pick 0x0
+  arg 3 pick 0x0

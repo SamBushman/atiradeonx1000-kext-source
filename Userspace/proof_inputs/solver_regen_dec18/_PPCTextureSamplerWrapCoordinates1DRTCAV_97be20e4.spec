@@ -5,3 +5,4 @@ type SRe12cea7d_N1 0x400
   set 0x0 0x4000f002
 func _PPCTextureSamplerWrapCoordinates1DRTCAV
   arg 0 ptr SRe12cea7d_N0
+  arg 1 pick 0x0

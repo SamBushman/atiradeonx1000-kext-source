@@ -4,5 +4,9 @@ type SR886e4e23_N0 0x254
   set 0x248 0x8000000
 type SR886e4e23_N1 0x400
 func __ZNSs7replaceEmmRKSsmm
+  arg 0 pick 0x0
+  arg 1 pick 0x0
+  arg 2 pick 0x0
   arg 3 ptr SR886e4e23_N0
   arg 4 pick 0x28000002
+  arg 5 pick 0x0

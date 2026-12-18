@@ -8,6 +8,7 @@ type SRf502b546_N2 0x400
   ptr 0x2 SRf502b546_N0
 func _PPParserMacroGetReplaceString
   arg 0 ptr SRf502b546_N1
+  arg 1 pick 0x0
   arg 2 ptr SRf502b546_N0
   arg 3 ptr SRf502b546_N2
 # CALLRET at 0x97b84fa4 returns 0x2000,0x0 (stubbed in the stock replay; the real callee decides in the differential)

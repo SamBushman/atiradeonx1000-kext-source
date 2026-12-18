@@ -1,5 +1,6 @@
 # _PPParserParseEnd block 97b821a4: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 func _PPParserParseEnd
+  arg 0 pick 0x0
 # CALLRET at 0x97b82174 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b82194 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # FNFUZZ_FAULT=memcmp:1:0x0   (import callees: force these returns in an interposed (imp) run)

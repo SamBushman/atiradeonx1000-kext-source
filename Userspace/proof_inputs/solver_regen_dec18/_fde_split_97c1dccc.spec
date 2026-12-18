@@ -8,6 +8,7 @@ type SR__fde_split_97c1dccc_N1 0x400
   set 0x10 0x4040404
 # INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97c1dc58 cell unknown
 func _fde_split
+  arg 0 pick 0x0
   arg 1 fnq 0 0x80000000
   arg 2 ptr SR__fde_split_97c1dccc_N1
   arg 3 ptr SR__fde_split_97c1dccc_N0

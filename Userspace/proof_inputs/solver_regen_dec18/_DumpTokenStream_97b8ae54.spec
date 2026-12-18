@@ -2,6 +2,8 @@
 type SR__DumpTokenStream_97b8ae54_N0 0x400
   set 0x8 0x40404040
 func _DumpTokenStream
+  arg 0 pick 0x0
+  arg 1 pick 0x0
   arg 2 ptr SR__DumpTokenStream_97b8ae54_N0
 gset SRD_a7b7c0ac 0x4000b004
 # CALLRET at 0x97b8aeb4 returns 0x3f,0x116 (stubbed in the stock replay; the real callee decides in the differential)

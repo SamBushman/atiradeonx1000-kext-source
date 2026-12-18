@@ -1,7 +1,7 @@
-AddressTempAllocator__getTemporary	97bb9e2c	SELF-MISS(returned without reaching the block)
-AddressTempAllocator__getTemporary	97bb9e34	SELF-MISS(returned without reaching the block)
+AddressTempAllocator__getTemporary	97bb9e2c	SELF-HIT
+AddressTempAllocator__getTemporary	97bb9e34	SELF-HIT
 AddressTempAllocator__getTemporary	97bb9e44	SELF-MISS(returned without reaching the block)
-AddressTempAllocator__getTemporary	97bb9e50	SELF-MISS(returned without reaching the block)
+AddressTempAllocator__getTemporary	97bb9e50	SELF-HIT
 AliveSymbol	97ba0538	SELF-HIT
 AliveSymbol	97ba0544	SELF-HIT
 AliveSymbol	97ba054c	SELF-HIT
@@ -57,7 +57,7 @@ TBuiltIns__getStringSizeArray	97b8b018	SELF-HIT
 TFunction__dump	97ba2acc	SELF-HIT
 TFunction__dump	97ba2aec	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97ba2adc)
 TFunction__dump	97ba2afc	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97ba2adc)
-TGenericLinker__CollectUniformBindings	97bb7580	SELF-MISS(returned without reaching the block)
+TGenericLinker__CollectUniformBindings	97bb7580	SELF-HIT
 TGenericLinker__reset	97bb8808	SELF-HIT
 TIntermAggregate__addToPragmaTable	97b96d74	SELF-HIT
 TIntermAggregate__addToPragmaTable	97b96d88	SELF-HIT
@@ -86,7 +86,7 @@ TPPStreamCompiler__generateAddressLoad	97bc8ae0	SELF-HIT
 TPPStreamCompiler__getNewConstantSourceVar	97bc8400	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc833c)
 TPPStreamCompiler__getNewConstantSourceVar	97bc841c	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)
 TPPStreamCompiler__getNewConstantSourceVar	97bc842c	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97bc8480)
-TPPStreamCompiler__getNewConstantSourceVar	97bc8448	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	SELF-HIT
 TPPStreamCompiler__getNewConstantSourceVar	97bc845c	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	SELF-HIT
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	SELF-HIT
@@ -110,7 +110,7 @@ _AddConstantParam	97c0b648	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c
 _AddConstantParam	97c0b654	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)
 _AddConstantParam	97c0b664	SELF-MISS(FAULT Unhandled CPU exception (UC_ER at 97c0b5e8)
 _AddOpToJumpTable	97c05ee0	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c05f94)
-_AddOpToJumpTable	97c05f4c	SELF-HIT
+_AddOpToJumpTable	97c05f4c	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97c05fac)
 _AddSymbol	97b8a208	SELF-HIT
 _AddSymbol	97b8a218	SELF-HIT
 _BuildLiveOut	97c09214	SELF-HIT
@@ -119,6 +119,7 @@ _BuildLiveOut	97c0922c	SELF-HIT
 _BuildLiveOut	97c09238	SELF-HIT
 _BuildLiveOut	97c09240	SELF-HIT
 _CPPif	97b87098	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b8703c)
+_CPPif	97b870a8	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b8703c)
 _CPPif	97b870b4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b8703c)
 _CPPversion	97b876f4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b876d0)
 _CPPversion	97b87708	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b876d0)
@@ -158,7 +159,7 @@ _InterpreterTextureSamplerLoadTexel3D	97bd56ec	SELF-MISS(FAULT Invalid memory re
 _InterpreterWriteFinalFragmentToBuffer	97bd30a8	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bd3088)
 _InterpreterWriteFinalFragmentToBuffer	97bd30c8	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bd3088)
 _InterpreterWriteFinalFragmentToBuffer	97bd3110	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bd3088)
-_IsParamSampler	97c06648	SELF-MISS(returned without reaching the block)
+_IsParamSampler	97c06648	SELF-HIT
 _LookUpAddStringHash	97b85b58	SELF-HIT
 _LookUpLocalSymbol	97b8a294	SELF-HIT
 _LookUpLocalSymbol	97b8a298	SELF-HIT
@@ -185,17 +186,17 @@ _PPParserMacroGetReplaceString	97b85000	SELF-MISS(returned without reaching the 
 _PPParserMacroGetReplaceString	97b8500c	SELF-MISS(returned without reaching the block)
 _PPParserMacroGetReplaceString	97b85014	SELF-MISS(returned without reaching the block)
 _PPParserMacroSetSearchString	97b7bf7c	SELF-HIT
-_PPParserParseAddressSourceVar	97c11a40	SELF-MISS(returned without reaching the block)
+_PPParserParseAddressSourceVar	97c11a40	SELF-HIT
 _PPParserParseArray	97b80374	SELF-MISS(returned without reaching the block)
 _PPParserParseArray	97b80384	SELF-MISS(returned without reaching the block)
 _PPParserParseArray	97b80394	SELF-MISS(returned without reaching the block)
 _PPParserParseArray	97b803a0	SELF-MISS(returned without reaching the block)
-_PPParserParseEnd	97b821a4	SELF-HIT
-_PPParserParseEnd	97b821b4	SELF-HIT
-_PPParserParseEnd	97b821c0	SELF-HIT
-_PPParserParseVersion	97b7d21c	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97b7d268)
-_PPParserParseVersion	97b7d258	SELF-HIT
-_PPParserParseVersion	97b7d26c	SELF-HIT
+_PPParserParseEnd	97b821a4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b7d2a0)
+_PPParserParseEnd	97b821b4	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b7d2a0)
+_PPParserParseEnd	97b821c0	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97b7d2a0)
+_PPParserParseVersion	97b7d21c	SELF-MISS(returned without reaching the block)
+_PPParserParseVersion	97b7d258	SELF-MISS(returned without reaching the block)
+_PPParserParseVersion	97b7d26c	SELF-MISS(returned without reaching the block)
 _PPParserReturnCharacter	97b7daa4	SELF-MISS(returned without reaching the block)
 _PPStreamAddLabel	97bf168c	SELF-HIT
 _PPStreamAddLabel	97bf16a4	SELF-HIT
@@ -410,7 +411,7 @@ std___Rb_tree_rotate_left	97c3153c	SELF-MISS(returned without reaching the block
 std___Rb_tree_rotate_right	97c31580	SELF-MISS(returned without reaching the block)
 std___Rb_tree_rotate_right	97c31598	SELF-MISS(returned without reaching the block)
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31aac	SELF-HIT
-std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31acc	SELF-MISS(returned without reaching the block)
+std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31acc	SELF-HIT
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31adc	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97c31ac0)
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31af8	SELF-MISS(returned without reaching the block)
 std___Rb_tree_std__string_std__pair_std__string_const_std__string__std___Select1st_std__pair_std__string_const_std__string___std__less_std__string__pool_allocator_std__pair_std__string_const_std__string_____operator_	97c31b08	SELF-HIT

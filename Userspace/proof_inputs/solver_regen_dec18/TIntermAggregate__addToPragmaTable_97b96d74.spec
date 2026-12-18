@@ -2,3 +2,4 @@
 type SRd2db9897_N0 0x400
 func TIntermAggregate__addToPragmaTable
   arg 0 ptr SRd2db9897_N0
+  arg 1 pick 0x0

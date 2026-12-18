@@ -7,3 +7,4 @@ type SRb01b89e2_N2 0x400
   set 0x14 0x2600
 func _PPCTextureSamplerWrapCoordinates1DRTCAV
   arg 0 ptr SRb01b89e2_N1
+  arg 1 pick 0x0

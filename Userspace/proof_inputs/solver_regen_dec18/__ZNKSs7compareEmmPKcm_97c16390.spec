@@ -6,4 +6,5 @@ func __ZNKSs7compareEmmPKcm
   arg 0 ptr SR0d591f2f_N1
   arg 1 pick 0x20
   arg 2 pick 0x10101
+  arg 3 pick 0x0
   arg 4 pick 0x11010121

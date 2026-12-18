@@ -8,6 +8,8 @@ type SR0760b508_N2 0x400
   set 0xa 0x2020
 func _PPParserMacroGetReplaceString
   arg 0 ptr SR0760b508_N1
+  arg 1 pick 0x0
+  arg 2 pick 0x0
   arg 3 ptr SR0760b508_N2
 # CALLRET at 0x97b84fa4 returns 0x1,0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b84fc0 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)

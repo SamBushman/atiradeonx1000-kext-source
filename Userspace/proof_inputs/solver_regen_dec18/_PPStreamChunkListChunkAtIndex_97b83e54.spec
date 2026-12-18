@@ -7,3 +7,4 @@ type SR2203c643_N1 0x400
   set 0x4 0x40000101
 func _PPStreamChunkListChunkAtIndex
   arg 0 ptr SR2203c643_N1
+  arg 1 pick 0x0

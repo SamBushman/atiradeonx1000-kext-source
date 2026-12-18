@@ -6,4 +6,5 @@ type SR__CPPif_97b87098_N1 0x400
   set 0x34 0x800040a0
   set 0x138 0xfffff57f
 func _CPPif
+  arg 0 pick 0x0
 gset SRD_a7b7c0a4 0x4000b014

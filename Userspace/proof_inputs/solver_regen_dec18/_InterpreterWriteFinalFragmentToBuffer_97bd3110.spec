@@ -6,4 +6,10 @@ type SRa1c1fa60_N1 0x400
 type SRa1c1fa60_N2 0x400
 func _InterpreterWriteFinalFragmentToBuffer
   arg 0 ptr SRa1c1fa60_N1
+  arg 1 pick 0x0
+  arg 2 pick 0x0
+  arg 3 pick 0x0
+  arg 4 pick 0x0
+  arg 5 pick 0x0
+  arg 6 pick 0x0
 # INTERNAL-CALLEE 0x97bcd32c _InterpreterUnpackPixel returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

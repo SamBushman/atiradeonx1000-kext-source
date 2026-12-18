@@ -4,4 +4,6 @@ type SRd3a7109c_N1 0x400
   ptr 0x0 SRd3a7109c_N0
 func std__string__copy
   arg 0 ptr SRd3a7109c_N1
+  arg 1 pick 0x0
+  arg 2 pick 0x0
   arg 3 pick 0x81000001

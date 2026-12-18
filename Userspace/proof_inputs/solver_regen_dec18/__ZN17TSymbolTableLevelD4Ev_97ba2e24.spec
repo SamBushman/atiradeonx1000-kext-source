@@ -7,3 +7,4 @@ type SRebb20820_N1 0x400
   set 0x8 0x404000
 func __ZN17TSymbolTableLevelD4Ev
   arg 0 ptr SRebb20820_N1
+  arg 1 pick 0x0

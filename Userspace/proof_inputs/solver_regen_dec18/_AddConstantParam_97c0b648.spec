@@ -8,7 +8,9 @@ type SRc00a24ef_N2 0x400
   ptr 0x10 SRc00a24ef_N0
 func _AddConstantParam
   arg 0 ptr SRc00a24ef_N2
+  arg 1 pick 0x0
   arg 2 pick 0x1
+  arg 3 pick 0x0
   arg 4 pick 0x1000000
   arg 5 pick 0x2081
   arg 6 pick 0x1

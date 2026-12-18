@@ -5,5 +5,9 @@ type SRf52c9539_N1 0x400
   fnq 0xc 0 0x1
 func _ShGetUniformTypeInfo
   arg 0 ptr SRf52c9539_N0
+  arg 1 pick 0x0
+  arg 2 pick 0x0
+  arg 3 pick 0x0
+  arg 4 pick 0x0
 # CALLRET at 0x97ba21a4 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x0 indirect returns 0x1: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

@@ -12,5 +12,7 @@ type SR613bbed7_N3 0x400
 func _RepifyConstantLoopSimple
   arg 0 ptr SR613bbed7_N1
   arg 1 ptr SR613bbed7_N3
+  arg 2 pick 0x0
+  arg 3 pick 0x0
 # CALLRET at 0x97c105e4 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # FNFUZZ_FAULT=HashSetGet:1:0x0   (import callees: force these returns in an interposed (imp) run)

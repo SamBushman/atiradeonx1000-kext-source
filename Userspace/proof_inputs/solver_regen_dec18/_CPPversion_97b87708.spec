@@ -5,6 +5,7 @@ type SR__CPPversion_97b87708_N0 0x400
 type SR__CPPversion_97b87708_N1 0x400
   fnq 0x4 0 0xa
 func _CPPversion
+  arg 0 pick 0x0
 gset SRD_a7b7c0a4 0x4000b014
 # CALLRET at 0x97b876dc returns 0xa (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x0 indirect returns 0xa: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

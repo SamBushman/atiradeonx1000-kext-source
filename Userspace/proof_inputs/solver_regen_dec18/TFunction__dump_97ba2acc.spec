@@ -10,4 +10,5 @@ type SR_TFunction__dump_97ba2acc_N3 0x400
   ptr 0x4 SR_TFunction__dump_97ba2acc_N2
 func TFunction__dump
   arg 0 ptr SR_TFunction__dump_97ba2acc_N1
+  arg 1 pick 0x0
 gset SRD_a7b7ba80 0x4000e00c

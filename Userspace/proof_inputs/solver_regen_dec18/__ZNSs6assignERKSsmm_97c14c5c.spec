@@ -3,5 +3,7 @@ type SR3029d213_N0 0x400
   ptr 0x0 SR3029d213_N1
 type SR3029d213_N1 0x400
 func __ZNSs6assignERKSsmm
+  arg 0 pick 0x0
   arg 1 ptr SR3029d213_N0
   arg 2 pick 0x2
+  arg 3 pick 0x0

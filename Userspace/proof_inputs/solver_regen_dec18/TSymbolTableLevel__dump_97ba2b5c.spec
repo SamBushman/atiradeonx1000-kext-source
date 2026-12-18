@@ -11,4 +11,5 @@ type SRee251729_N4 0x400
   ptr 0x8 SRee251729_N2
 func TSymbolTableLevel__dump
   arg 0 ptr SRee251729_N1
+  arg 1 pick 0x0
 # STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x20=08 -0x1f=08 -0x1e=08 -0x1d=08 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

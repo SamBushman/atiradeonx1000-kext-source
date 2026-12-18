@@ -2,3 +2,4 @@
 type SR09e1bab4_N0 0x400
 func ParseSymbol__SetParseTreeType
   arg 0 ptr SR09e1bab4_N0
+  arg 1 pick 0x0

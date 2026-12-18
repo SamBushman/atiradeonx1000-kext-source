@@ -3,4 +3,4 @@ type SR9230dc8d_N0 0x400
 func AddressTempAllocator__getTemporary
   arg 0 ptr SR9230dc8d_N0
 # CALLRET at 0x97bb9da8 returns 0x40000068 (stubbed in the stock replay; the real callee decides in the differential)
-# FNFUZZ_FAULT=malloc:1:0x40000068   (import callees: force these returns in an interposed (imp) run)
+# FNFUZZ_FAULT=malloc:1:*SR9230dc8d_N0   (import callees: force these returns in an interposed (imp) run)

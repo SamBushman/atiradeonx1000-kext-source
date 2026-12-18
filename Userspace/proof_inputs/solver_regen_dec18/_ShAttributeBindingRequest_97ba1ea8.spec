@@ -5,3 +5,5 @@ type SRa4aff548_N1 0x400
   fnq 0xc 0 0x0
 func _ShAttributeBindingRequest
   arg 0 ptr SRa4aff548_N0
+  arg 1 pick 0x0
+  arg 2 pick 0x0

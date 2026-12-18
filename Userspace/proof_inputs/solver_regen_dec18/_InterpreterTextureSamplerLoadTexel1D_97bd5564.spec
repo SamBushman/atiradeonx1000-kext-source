@@ -5,3 +5,7 @@ type SR8a0990de_N1 0x400
   set 0x24 0x8020
 func _InterpreterTextureSamplerLoadTexel1D
   arg 0 ptr SR8a0990de_N1
+  arg 1 pick 0x0
+  arg 2 pick 0x0
+  arg 3 pick 0x0
+  arg 4 pick 0x0

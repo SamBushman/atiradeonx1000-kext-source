@@ -5,3 +5,4 @@ type SRbde8afa6_N1 0x400
   ptr 0x4 SRbde8afa6_N0
 func __ZN17TSymbolTableLevelD4Ev
   arg 0 ptr SRbde8afa6_N1
+  arg 1 pick 0x0

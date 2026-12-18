@@ -2,6 +2,7 @@
 type SRe1e41d09_N0 0x400
   set 0x0 0x1
 func _PPParserParseArray
+  arg 0 pick 0x0
   arg 1 ptr SRe1e41d09_N0
 # STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x110=5b - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
 # CALLRET at 0x97b8033c returns 0x800 (stubbed in the stock replay; the real callee decides in the differential)

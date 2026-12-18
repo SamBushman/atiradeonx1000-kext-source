@@ -9,7 +9,9 @@ type SR73f23a54_N3 0x400
   ptr 0x10 SR73f23a54_N2
 func _AddConstantParam
   arg 0 ptr SR73f23a54_N3
+  arg 1 pick 0x0
   arg 2 pick 0x1
+  arg 3 pick 0x0
   arg 4 pick 0x82
   arg 5 pick 0x80
   arg 6 pick 0x4000

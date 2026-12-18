@@ -4,6 +4,7 @@ type SR63ffbd3c_N1 0x400
   ptr 0x14 SR63ffbd3c_N0
 func _LookUpLocalSymbol
   arg 0 ptr SR63ffbd3c_N1
+  arg 1 pick 0x0
 gset SRD_a7b7c0ac 0x4000b004
 # CALLRET at 0x97b8a258 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b8a284 returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)

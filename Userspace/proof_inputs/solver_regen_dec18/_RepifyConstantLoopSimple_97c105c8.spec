@@ -10,3 +10,5 @@ type SRe0f5c2ee_N3 0x400
 func _RepifyConstantLoopSimple
   arg 0 ptr SRe0f5c2ee_N3
   arg 1 ptr SRe0f5c2ee_N2
+  arg 2 pick 0x0
+  arg 3 pick 0x0

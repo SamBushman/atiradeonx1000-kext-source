@@ -11,6 +11,10 @@ type SR5acf187c_N3 0x400
 func TIntermUnary__indirectNode
   arg 0 ptr SR5acf187c_N3
   arg 1 ptr SR5acf187c_N2
+  arg 2 pick 0x0
+  arg 3 pick 0x0
+  arg 4 pick 0x0
+  arg 5 pick 0x0
 # CALLRET at 0x97bc33dc returns 0xf0908040 (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97bc33f8 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x0 indirect returns 0xf0908040: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

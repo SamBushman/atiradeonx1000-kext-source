@@ -7,3 +7,4 @@ func __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE7replaceEN9__gnu_cxx17__norma
   arg 1 pick 0x6efb8000
   arg 2 pick 0x61be61
   arg 3 pick 0x20000000
+  arg 4 pick 0x0

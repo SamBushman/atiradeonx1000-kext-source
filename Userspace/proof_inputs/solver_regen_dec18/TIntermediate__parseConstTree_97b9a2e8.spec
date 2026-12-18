@@ -10,6 +10,7 @@ type SR06abce6c_N3 0x400
   ptr 0x0 SR06abce6c_N0
 func TIntermediate__parseConstTree
   arg 0 ptr SR06abce6c_N1
+  arg 1 pick 0x0
   arg 2 ptr SR06abce6c_N3
   arg 3 pick 0x84820001
   arg 4 pick 0xa08020a0

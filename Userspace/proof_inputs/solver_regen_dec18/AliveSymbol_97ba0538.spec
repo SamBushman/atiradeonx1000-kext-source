@@ -5,3 +5,4 @@ type SR_AliveSymbol_97ba0538_N1 0x400
   ptr 0x0 SR_AliveSymbol_97ba0538_N0
 func AliveSymbol
   arg 0 ptr SR_AliveSymbol_97ba0538_N1
+  arg 1 pick 0x0

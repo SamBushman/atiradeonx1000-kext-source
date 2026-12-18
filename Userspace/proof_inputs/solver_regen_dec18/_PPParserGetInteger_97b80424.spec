@@ -1,6 +1,7 @@
 # _PPParserGetInteger block 97b80424: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR1363c3fb_N0 0x400
 func _PPParserGetInteger
+  arg 0 pick 0x0
   arg 1 ptr SR1363c3fb_N0
 # STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x20=00 -0x1f=00 -0x1e=00 -0x1d=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
 # CALLRET at 0x97b803e8 returns 0x80100120 (stubbed in the stock replay; the real callee decides in the differential)

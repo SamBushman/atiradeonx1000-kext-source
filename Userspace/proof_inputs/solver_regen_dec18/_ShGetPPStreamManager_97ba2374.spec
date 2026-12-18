@@ -5,3 +5,4 @@ type SRca2dbbdb_N1 0x400
   fnq 0xc 0 0x0
 func _ShGetPPStreamManager
   arg 0 ptr SRca2dbbdb_N0
+  arg 1 pick 0x0

@@ -6,3 +6,6 @@ type SRe9a14a1c_N0 0x400
   set 0xc 0x40002
 func std__vector_int_pool_allocator_int_____M_insert_aux
   arg 0 ptr SRe9a14a1c_N0
+  arg 1 pick 0x0
+  arg 2 pick 0x0
+  arg 3 pick 0x0

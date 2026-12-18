@@ -11,4 +11,7 @@ type SR89cde5e3_N3 0x400
   set 0x8c 0x4040400
 func __cxxabiv1____vmi_class_type_info____do_find_public_src
   arg 0 ptr SR89cde5e3_N3
+  arg 1 pick 0x0
   arg 2 pick 0x400
+  arg 3 pick 0x0
+  arg 4 pick 0x0

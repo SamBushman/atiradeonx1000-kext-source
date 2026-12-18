@@ -3,4 +3,7 @@ type SRe1f84933_N0 0x400
 type SRe1f84933_N1 0x400
   ptr 0x4 SRe1f84933_N0
 func __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm
+  arg 0 pick 0x0
   arg 1 ptr SRe1f84933_N1
+  arg 2 pick 0x0
+  arg 3 pick 0x0

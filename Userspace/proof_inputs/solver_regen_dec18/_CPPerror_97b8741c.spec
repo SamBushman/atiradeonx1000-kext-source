@@ -5,6 +5,7 @@ type SR__CPPerror_97b8741c_N1 0x400
   ptr 0x20 SR__CPPerror_97b8741c_N0
 # INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97b87448 cell 0x40000084
 func _CPPerror
+  arg 0 pick 0x0
 gset SRD_a7b7c0a4 0x4000b014
 # CALLRET at 0x97b873e4 returns 0x10b (stubbed in the stock replay; the real callee decides in the differential)
 # CALLRET at 0x97b87448 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)

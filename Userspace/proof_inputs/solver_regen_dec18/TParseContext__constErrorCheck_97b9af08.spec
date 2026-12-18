@@ -4,6 +4,7 @@ type SR33cbeb41_N0 0x8
 type SR33cbeb41_N1 0x400
   fnq 0x44 0 0x0
 func TParseContext__constErrorCheck
+  arg 0 pick 0x0
   arg 1 ptr SR33cbeb41_N0
 # CALLRET at 0x97b9aef8 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # INTERNAL-CALLEE 0x0 indirect returns 0x0: not an import: forced with FNFUZZ_STUBFN (direct) or a spec fnq slot (indirect)

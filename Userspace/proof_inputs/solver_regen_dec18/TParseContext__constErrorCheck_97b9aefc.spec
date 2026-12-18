@@ -4,4 +4,5 @@ type SR21d527b6_N0 0x84
 type SR21d527b6_N1 0x400
   ptr 0x0 SR21d527b6_N0
 func TParseContext__constErrorCheck
+  arg 0 pick 0x0
   arg 1 ptr SR21d527b6_N1
