@@ -33,3 +33,8 @@ libGLProgrammability	GetGlobalPoolAllocator	glp_g2
 libGLProgrammability	TType__setTypeName	glp_g2
 libGLProgrammability	_PopEofSrc	glp_g1
 libGLProgrammability	_ChkCorrectElseNesting	glp_g1
+libGLProgrammability	TVariable__clone	glp_g2
+libGLProgrammability	TFunction__clone	glp_g2
+libGLProgrammability	TIntermediate__addConstantUnion	glp_g2
+libGLProgrammability	TIntermediate__addSwizzle	glp_g2
+libGLProgrammability	__ZN7TSymbolC4ERKS_	glp_g2

@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+147	TVariable__clone	4	4	-	-
+149	TFunction__clone	4	4	-	-
+98	TIntermediate__addConstantUnion	5	5	-	-
+99	TIntermediate__addSwizzle	22	22	-	-
+145	__ZN7TSymbolC4ERKS_	8	8	-	-
