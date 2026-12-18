@@ -95,6 +95,7 @@ SIMTIER = {}
 SPECCL = {}
 DIRN = {}
 STALE = {}
+CHG = set()      # GLEngine functions whose instruction stream differs between the old head and 11fe9981 (G, image_stream_diff): nothing proved on the old head counts for them
 IMG2 = {}
 EXCT = {}
 def _load_dir(R):
@@ -134,6 +135,8 @@ def main():
     _load_noctl(R)
     _load_notes(R); _load_unreached(R)
     _load_explained(R); _load_two(R, 'simulated_tier.tsv', SIMTIER); _load_two(R, 'control_trial_excluded.tsv', EXCT); _load_two(R, 'spec_closures.tsv', SPECCL); _load_dir(R); _load_two(R, 'image_stale.tsv', STALE); _load_two(R, 'image_d230.tsv', IMG2)
+    _cp = os.path.join(R, 'Userspace', 'proof_inputs', 'gleng_changed_11fe9981.txt')
+    if os.path.exists(_cp): CHG.update(x.strip() for x in open(_cp) if x.strip())
     U = os.path.join(R, 'Userspace')
     PI = os.path.join(U, 'proof_inputs')
 
@@ -172,6 +175,8 @@ def main():
             if f is None:
                 continue
             f['shape'], f['static'], f['head'] = p[6], p[7], p[4]
+            if p[7] == 'IDENT' and key == 'GLEngine' and p[1] in CHG:
+                f['notes'].append('static IDENT was against the old head; function CHANGED on 11fe9981: not counted'); continue
             if p[7] == 'IDENT':
                 f['tags'].add('PROVEN-STATIC')
                 f['evid'].append('Userspace/proof_inputs/static/%s.tsv' % key)
@@ -196,6 +201,7 @@ def main():
     for k, v in smt.items():
         if k in fn:
             fn[k]['smt'] = v
+            if v == 'EQUIVALENT' and k[0] == 'GLEngine' and k[1] in CHG: continue
             if v == 'EQUIVALENT':
                 fn[k]['tags'].add('PROVEN-SEMANTIC')
                 fn[k]['evid'].append('Userspace/proof_inputs/smt/%s.tsv' % k[0])
@@ -244,6 +250,10 @@ def main():
                 if on_head != 'yes':
                     f['notes'].append('run %s on a different image: not counted' % run_id)
                     continue
+                if corpus == 'GLEngine' and CHG and not run_id.startswith('g11_') and nm in CHG:
+                    f['notes'].append('run %s was on the old GLEngine head; function CHANGED on 11fe9981: not counted' % run_id)
+                    continue
+                if run_id.startswith('g11_'): f['g11'] = True
                 if not ok_count:
                     f['notes'].append('run %s: slice has %d rows but the summary says %s functions: membership not credited' % (run_id, len(names), sfun))
                     continue
@@ -401,6 +411,11 @@ def main():
         if (f['corpus'], f['name']) in EXCT and st in ('NOT-ESTABLISHED', 'NO-EVIDENCE', 'UNCOVERED'): f['notes'].append(EXCT[(f['corpus'], f['name'])]); st = 'COVERED-CONTROL-TRIAL-EXCLUDED'
         kk = (f['corpus'], f['name'])
         if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
+        if f['corpus'] == 'GLEngine' and CHG:
+            if st in CLOSED and f['name'] in CHG and not f.get('g11'):
+                f['notes'].append('closure was on the old GLEngine head; function CHANGED on 11fe9981 and not re-established there: demoted'); st = 'NOT-ESTABLISHED'
+            elif st in CLOSED and not f.get('g11'):
+                f['notes'].append('proved on ea5fcb98; stream-identical on 11fe9981; rerun pending (not counted as evidence on the current head)'); f['nohead'] = True
         if st in CLOSED and f['corpus'] == 'libGLProgrammability':
             f['notes'].append(('closed on glprog image d230ada0 (%s)' % IMG2[kk]) if kk in IMG2 else 'proved on image b7f2a7aa; identical instruction stream on d230ada0 (G diff c4eed96b: only _PopEofSrc and _yylex_CPP differ)')
         if st in CLOSED and (f['corpus'], f['name']) in SPECCL: f['spec'] = SPECCL[(f['corpus'], f['name'])]; f['notes'].append('closure holds only under graph spec %s (the spec supplies the typed input objects to both images)' % f['spec'])
@@ -480,6 +495,7 @@ def main():
     if bad:
         for k, o_, n_ in bad[:40]: print('  DEMOTION without state_moves.tsv entry: %s %s %s -> %s' % (k[0], k[1], o_, n_))
         sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
+    print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -510,6 +526,8 @@ def main():
     L.append('**Shown separately, NOT in the strict count: %d function(s) at COVERED-CONTROL-TRIAL-EXCLUDED (control trial 117 exclusion pending a user decision); %d function(s) in the simulated tier (trace_diff, 14 fnfuzz alarm-stub/status14 rows, partial body coverage).**\n' % (nexct, nsim))
     L.append('**Closed under the rule (>= %d trials/row for VERIFIED-DIFFERENTIAL): %d of %d (%.1f%%). Including COVERED-LOW-TRIALS (%d rows, trials too few, rerun pending): %d (%.1f%%). Demoted for short ledger extent (COVERED-SHORT-EXTENT): %d rows.**\n\n**DEVIATION-TESTED (deviation test passes, rest of the function not established; not closed): %d rows. Including them: %d (%.1f%%).**\n' % (MINTRIALS, closed, total, 100.0 * closed / total, nlow, closed + nlow, 100.0 * (closed + nlow) / total, nshort, ndt, closed + ndt, 100.0 * (closed + ndt) / total))
     L.append('**%d of %d functions closed (%.1f%%)** = PROVEN-STATIC + PROVEN-SEMANTIC + VERIFIED-DIFFERENTIAL + DOCUMENTED-DEVIATION + INTEGRATION-COVERED.\n' % (closed, total, 100.0 * closed / total))
+    _nh = sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))
+    L.append('**Two numbers until the GLEngine rerun on head 11fe9981 is ingested: %d closed (any image identity); %d closed with evidence on the current head** (%d GLEngine rows are proved on the old head ea5fcb98 only, stream-identical on 11fe9981, rerun pending).\n' % (closed, closed - _nh, _nh))
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
     L.append('|---|---:|' + '---:|' * (len(STATES) + 1))
     for key, _ in CORPORA:
