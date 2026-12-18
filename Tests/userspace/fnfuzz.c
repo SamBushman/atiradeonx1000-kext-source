@@ -526,7 +526,7 @@ typedef struct { char name[32]; unsigned size; int nf; gfield_t f[GMAXF]; int sh
 typedef struct { int n; int kind; unsigned a, b; int pct; unsigned v[64]; int nv; char tname[32]; char *text; } garg_t;
 typedef struct { char name[96]; int na; garg_t a[16]; } gfunc_t;
 enum { GF_PTR = 1, GF_LIST, GF_U8, GF_U16, GF_U32, GF_RAND, GF_SET, GF_PICK, GF_BITS, GF_STR, GF_HASH, GF_PARR, GF_FN, GF_RANDFILL, GF_OBJFILL, GF_FND, GF_ISTR, GF_WARR, GF_RLIST, GF_FNREC, GF_FNRECV, GF_FNRECW, GF_FNRECP, GF_FNREC1, GF_FNREC3, GF_PADD, GF_SELF, GF_FNREC3A, GF_FNRECA, GF_FFILL, GF_DPTR, GF_FNQ, GF_FNQP, GF_DVAL, GF_DADDR, GF_SLOTREC };
-enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL, GA_UTAB };
+enum { GA_PTR = 1, GA_INT, GA_PICK, GA_RAND, GA_NULL, GA_NAME, GA_STR, GA_REL, GA_UTAB, GA_FNQ };
 static unsigned g_names[64]; static int g_nnames;
 typedef struct { char name[48]; char tname[32]; unsigned v[8]; int nv; char func[96]; int pct; } gret_t;
 typedef struct { char name[48]; char func[96]; int arg; unsigned v[8]; int nv; } gout_t; static gout_t gouts[160]; static int ngouts;   /* `out IMPORT ARG V1 V2 ..`: after the stubbed import the word its ARG-th argument points to holds one of the values (an out-parameter the library fills: a type enum) */
@@ -629,6 +629,7 @@ static void load_graphspec(const char *path) {
             if (!strcmp(tok[2], "ptr") && nt >= 4) { a->kind = GA_PTR; gcopy(a->tname, sizeof a->tname, tok[3], "tname"); if (nt >= 5) a->pct = atoi(tok[4]); }
             else if (!strcmp(tok[2], "int") && nt >= 5) { a->kind = GA_INT; a->a = gnum(tok[3]); a->b = gnum(tok[4]); }
             else if (!strcmp(tok[2], "pick")) { a->kind = GA_PICK; for (int i = 3; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }
+            else if (!strcmp(tok[2], "fnq") && nt >= 5) { a->kind = GA_FNQ; a->a = gnum(tok[3]); for (int i = 4; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }   /* arg N fnq IDX V1 [V2..]: argument N is the address of callback IDX (0..15; records r3, returns one of the values): a function pointer passed in an argument register */
             else if (!strcmp(tok[2], "rand")) a->kind = GA_RAND; else if (!strcmp(tok[2], "null")) a->kind = GA_NULL;
             else if (!strcmp(tok[2], "str") && nt >= 4) { a->kind = GA_STR; a->text = gdupt(tok[3]); }
             else if (!strcmp(tok[2], "rel") && nt >= 6) { a->kind = GA_REL; a->b = (unsigned)atoi(tok[3]); a->a = !strcmp(tok[4], "deref"); for (int i = 5; i < nt && a->nv < 64; i++) a->v[a->nv++] = gnum(tok[i]); }   /* arg N rel M val|deref D1 [D2..]: the value of argument M (val) or the word it points to (deref) plus one of the deltas (an iterator / pointer into an object another argument holds); M must be an earlier line */
@@ -766,6 +767,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
             case GA_PTR: *slot = (rnd32() % 100 < (unsigned)a->pct) ? gb_build(gfind_type(a->tname), 0) : 0; break;
             case GA_INT: *slot = grange(a->a, a->b); break;
             case GA_PICK: *slot = a->v[rnd32() % a->nv]; break;
+            case GA_FNQ: if (a->a < 16) { gs_qv[a->a] = a->v[rnd32() % a->nv]; *slot = (unsigned)(uintptr_t)gs_qtab[a->a]; } break;
             case GA_RAND: *slot = rnd32(); break;
             case GA_NULL: *slot = 0; break;
             case GA_STR: { char txt[GTXT]; gcopy(txt, sizeof txt, a->text, "spec string"); int na = 1; for (char *q = txt; *q; q++) if (*q == '|') na++;
