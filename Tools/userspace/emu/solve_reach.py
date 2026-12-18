@@ -669,7 +669,8 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         if (k - 3) in argslots: ln.append('  arg %d fnq %d 0x%x' % (k - 3, argslots[k - 3][0], argslots[k - 3][1]))      # the callee calls this argument: a recording stub that returns the model's value
         elif v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
-        elif k in conc['regs'] and k - 3 < (conc.get('_arity') if conc.get('_arity') is not None else 0): ln.append('  arg %d pick 0x0' % (k - 3))      # the model needs a ZERO here: without this line the harness draws a random argument
+        elif k in conc['regs'] and (k in conc.get('_homeargs', {}) or k - 3 < (conc.get('_arity') if conc.get('_arity') is not None else 0)): ln.append('  arg %d pick 0x0' % (k - 3))      # the model needs a ZERO here: without this line the harness draws a random argument
+    for n_, w_ in sorted(conc.get('_stkargs', {}).items()): ln.append('  arg %d pick 0x%x' % (n_, w_))      # caller-stack parameter word %d
     data_lines = []; unresolved = []
     dw = {}
     for a in datab: dw.setdefault(a & ~3, None)
@@ -691,6 +692,21 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
                 if A_ <= o_ < A_ + 0x80: best = (ci, pc_, k_, A_)
         if best: outs.setdefault(best, {})[o_ - best[3]] = b_
         else: left[o_] = b_
+    homeargs = {}                                               # bytes in the register-parameter HOME words (+0x18..+0x37 above the entry SP): the callee's prologue stores the incoming r3..r10 there, so a poke would be overwritten; the model's bytes are really the ARGUMENT REGISTERS
+    for o_ in sorted(left):
+        if 0x18 <= o_ < 0x38:
+            k_ = 3 + (o_ - 0x18) // 4; homeargs.setdefault(k_, {})[(o_ - 0x18) % 4] = left[o_]
+    for k_, bm_ in homeargs.items():
+        if len(bm_) == 4:
+            w_ = int.from_bytes(bytes(bm_[i_] for i_ in range(4)), 'big')
+            if conc['regs'].get(k_, 0) in (0, w_): conc['regs'][k_] = w_; conc.setdefault('_homeargs', {})[k_] = w_
+    left = {o_: b_ for o_, b_ in left.items() if not (0x18 <= o_ < 0x38 and (3 + (o_ - 0x18) // 4) in conc.get('_homeargs', {}))}
+    stkargs = {}                                                # bytes in the caller-stack parameter words (+0x38..+0x57 = the 9th..16th integer parameters): the harness owns these words, set them with `arg 8..15` (a poke would collide with the harness's own stack args)
+    for o_ in sorted(left):
+        if 0x38 <= o_ < 0x58: stkargs.setdefault(8 + (o_ - 0x38) // 4, {})[(o_ - 0x38) % 4] = left[o_]
+    for n_, bm_ in stkargs.items():
+        conc.setdefault('_stkargs', {})[n_] = int.from_bytes(bytes(bm_.get(i_, 0) for i_ in range(4)), 'big')
+    left = {o_: b_ for o_, b_ in left.items() if not (0x38 <= o_ < 0x58)}
     occ_ = {}
     for (ci, pc_, k_, A_), bm in sorted(outs.items()):
         bls_ = [t_ for (pc2_, t_, kd_) in conc['calls'] if kd_ == 'bl']          # callargs[i] <-> the i-th direct `bl` of the path

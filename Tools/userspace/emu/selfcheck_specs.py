@@ -56,6 +56,7 @@ def run(spec, cmd, img, entry, target, datafile):
     regs = {k: 0x12345679 for k in range(3, 11)}      # an argument the spec does not set is a harness-random value: use a nonzero stand-in so a model that needs 0 but does not say so is caught
     try:
         for k, a in args.items():
+            if k >= 8: uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), int(a[1], 0).to_bytes(4, 'big')); continue
             if a[0] == 'ptr': regs[3 + k] = build(a[1])
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
             elif a[0] == 'fnq': fnq[int(a[1])] = [int(x, 0) for x in a[2:]]; regs[3 + k] = 0xe0000000 + 0x10 * int(a[1])
@@ -92,7 +93,9 @@ def run(spec, cmd, img, entry, target, datafile):
     def hook(u, addr, size, ud):
         st['n'] += 1
         if os.environ.get('SC_TRACE'): sys.stderr.write('%x\n' % addr)
-        if addr == target: st['hit'] = True; u.emu_stop(); return
+        if addr == target:
+            st['hit'] = True
+            if not os.environ.get('SC_FULL'): u.emu_stop(); return
         if addr == 0xdead0000: u.emu_stop(); return
         if st['n'] > 300000: st['why'] = 'instruction budget'; u.emu_stop(); return
         val = None
@@ -119,13 +122,16 @@ def run(spec, cmd, img, entry, target, datafile):
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
     if os.environ.get('SC_STACKREAD'):
         from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
-        wr_ = set(); first = []
+        wr_ = set(); first = []; allread = set()
         def mw(u, acc, a, sz, val, ud):
             for i in range(sz): wr_.add(a + i)
         def mr(u, acc, a, sz, val, ud):
             if sr.STACK_TOP - 0x400 <= a < sr.STACK_TOP + 0x400 and not first and any((a + i) not in wr_ for i in range(sz)):
                 first.append((u.reg_read(pc_.UC_PPC_REG_PC), a - sr.STACK_TOP, sz))
-        uc.hook_add(UC_HOOK_MEM_WRITE, mw); uc.hook_add(UC_HOOK_MEM_READ, mr); st['first'] = first
+            if sr.STACK_TOP - 0x400 <= a < sr.STACK_TOP + 0x400:
+                for i in range(sz):
+                    if (a + i) not in wr_: allread.add(a + i - sr.STACK_TOP)
+        uc.hook_add(UC_HOOK_MEM_WRITE, mw); uc.hook_add(UC_HOOK_MEM_READ, mr); st['first'] = first; st['allread'] = allread
     for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
     try: uc.reg_write(pc_.UC_PPC_REG_MSR, uc.reg_read(pc_.UC_PPC_REG_MSR) | 0x2000)      # FP available (lfs/stfs would raise an exception in the emulator otherwise)
     except Exception: pass
@@ -133,7 +139,9 @@ def run(spec, cmd, img, entry, target, datafile):
     try: uc.emu_start(entry, 0xdead0000, count=400000)
     except Exception as e:
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+    if st.get('allread') is not None: sys.stderr.write('UNWRITTEN-READS %s %s\n' % (spec.split('/')[-1], ' '.join('%x' % o if o >= 0 else '-%x' % -o for o in sorted(st['allread']))))
     if st.get('first') is not None: sys.stderr.write('STACKREAD %s %s\n' % (spec.split('/')[-1], ('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
+    if os.environ.get('SC_FULL'): sys.stderr.write('FULL %s hit=%s why=%s n=%d\n' % (spec.split('/')[-1], st['hit'], st['why'], st['n']))
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 
 def main():
