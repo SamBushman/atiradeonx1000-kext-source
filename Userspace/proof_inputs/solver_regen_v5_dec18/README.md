@@ -10,3 +10,4 @@ Held causes: `callee X has no unique head symbol` = a statically linked libstdc+
 
 ## v5.2 note (Dec 18 late)
 AddressTempAllocator__getTemporary 97bb9e2c/9e34/9e50: the v5.1 specs depended on the solver's malloc node overlapping the arg0 node (the path wrote 0x10 into the node's first word via `stw r2,4(r28)`). The real harness gives separate nodes, and the native memset at 97bb9df0 zeroes [r29+4n, +0x40); with r30 = n the word read at 97bb9e1c is always inside that range, so e1c -> e58. Solver now models native memset/bzero and keeps malloc nodes apart from arg nodes (b6b86df9); rerun gives UNKNOWN (time budget). These three rows are UNREACHED-NOT-RUN (disassembly + emulator reasoning, not a dead-code claim); do not run or ingest their v5.1 specs.
+v5.2: run_worthy_cmds.tsv now excludes the 3 getTemporary rows; selfcheck.tsv rerun with native memset: only those 3 rows changed (SELF-HIT -> SELF-MISS); 357 SELF-HIT / 90 SELF-MISS.

@@ -1,7 +1,7 @@
-AddressTempAllocator__getTemporary	97bb9e2c	SELF-HIT
-AddressTempAllocator__getTemporary	97bb9e34	SELF-HIT
+AddressTempAllocator__getTemporary	97bb9e2c	SELF-MISS(returned without reaching the block)
+AddressTempAllocator__getTemporary	97bb9e34	SELF-MISS(returned without reaching the block)
 AddressTempAllocator__getTemporary	97bb9e44	SELF-MISS(returned without reaching the block)
-AddressTempAllocator__getTemporary	97bb9e50	SELF-HIT
+AddressTempAllocator__getTemporary	97bb9e50	SELF-MISS(returned without reaching the block)
 AliveSymbol	97ba0538	SELF-HIT
 AliveSymbol	97ba0544	SELF-HIT
 AliveSymbol	97ba054c	SELF-HIT
