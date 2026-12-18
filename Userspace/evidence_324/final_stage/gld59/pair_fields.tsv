@@ -1,0 +1,50 @@
+LoopHeader__getKindName	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__verify	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopFooter__ctor_eadd0	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopFooter__clone	disp_only_stock={}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopFooter__ctor_eae98	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__ctor_eaee8	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__clone	disp_only_stock={}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopHeader__ctor_eafe4	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+Lane__isValid	disp_only_stock={}	disp_only_head={('lwz', 8): 5, ('lwz', 780): 2, ('lwz', 0): 5, ('lwz', 216): 1, ('lwz', 936): 2, ('lwz', 152): 2, ('lwz', 104): 2, ('lwz', 324): 1, ('lwz', 828): 4, ('lwz', 316): 1, ('stw', 300): 1, ('lwz', 48): 1, ('stw', 48): 1, ('lwz', 100): 1}	cmp_only_stock={}	cmp_only_head={('cmpwi', 0): 9, ('cmpwi', 6): 1, ('cmpwi', 7): 1}	rl_diff=0
+laneBytes__mapTwoThreeToOne	disp_only_stock={}	disp_only_head={('lwz', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneBytes__mergeOneAndTwo	disp_only_stock={}	disp_only_head={('lwz', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneBytes__commonSelect	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LaneBytes__buildSelectWordOfZeroLanes	disp_only_stock={}	disp_only_head={('lwz', 2500): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneBytes__clearSetLanes	disp_only_stock={}	disp_only_head={('lwz', 2496): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneMask__fromSelectBytes	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneBytes__selectWhereFirstIsOne	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+laneMask__fromUsedLanes	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+Lane__remapValue	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LaneInfo__ctor_10e7b8	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LaneInfo__ctor_10e814	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopRegister__ctor_125fe8	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopRegister__ctor_126034	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__ctor_126080	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__ctor_1264c4	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__ctor_126538	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__ctor_1265ac	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__ctor_126620	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__ctor_126694	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedSet__ctor_126de4	disp_only_stock={('stw', 0): 1, ('stw', 48): 1}	disp_only_head={('stw', 52): 1, ('stw', 4): 1}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LandingPad__resume_127fd8	disp_only_stock={('lwz', 8): 1, ('stw', 44): 1}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopInfo__convertToHardwareLoop	disp_only_stock={('lwz', 64): 3, ('lwz', 60): 1, ('lwz', 8): 2, ('lbz', 348): 1, ('stw', 148): 1, ('stb', 348): 1, ('stw', 28): 2, ('stw', 44): 1, ('lwz', 40): 7, ('lwz', 212): 1, ('lwz', 36): 5}	disp_only_head={('lbz', 352): 1, ('stw', 156): 1, ('stb', 352): 1, ('stw', 36): 1, ('stw', 52): 1, ('lwz', 0): 17}	cmp_only_stock={('cmpwi', 0): 1}	cmp_only_head={}	rl_diff=0
+LoopInfo__init	disp_only_stock={}	disp_only_head={}	cmp_only_stock={('cmpwi', 0): 2}	cmp_only_head={('andi.', 1): 1}	rl_diff=1
+LaneStack__topFitsLaneCount	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LaneMatchTable__eqKeys	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+lanesToRgbMask	disp_only_stock={}	disp_only_head={('stw', 28): 2, ('stw', 72): 2, ('stw', 76): 2, ('stw', 0): 15, ('stw', 44): 2, ('stw', 80): 2, ('stw', 36): 2, ('stw', 68): 2, ('stw', 60): 2, ('stw', 40): 3, ('stw', 64): 2, ('stw', 32): 2, ('stw', 56): 2, ('stw', 84): 2, ('lwz', 8): 22, ('stw', 8): 12, ('lfd', 1072): 2, ('lfd', 872): 2, ('lfs', 848): 2, ('lfs', 764): 2, ('lfs', 628): 3, ('lfs', 844): 2, ('lfd', 1064): 2, ('stfs', 0): 4, ('lfs', 608): 3, ('lwz', 0): 61, ('lfs', 5956): 1, ('lbz', 0): 3, ('lfs', 0): 4, ('lwz', 72): 3, ('lwz', 16): 10, ('lfs', 36664): 1, ('lfs', 36656): 1, ('lbz', 4): 1, ('lbz', 348): 1, ('lfs', 32): 1, ('lfs', 20): 1, ('lfs', 12): 1, ('lfs', 16): 1, ('lwz', 1732): 1, ('lwz', 4): 5, ('stw', 16): 8, ('stw', 4): 10, ('lwz', 136): 12, ('lwz', 48): 3, ('lwz', 160): 5, ('lwz', 332): 3, ('stw', 152): 3, ('stw', 148): 3, ('stw', 156): 4, ('lwz', 1144): 3, ('stw', 352): 6, ('lwz', 344): 4, ('stw', 344): 1, ('lwz', 20): 13, ('lwz', 132): 7, ('lbz', 16): 5, ('lwz', 96): 2, ('lwz', 100): 5, ('lwz', 288): 2, ('lwz', 292): 2, ('lwz', 184): 2, ('lwz', 208): 1, ('lfd', 36728): 1, ('lfd', 36624): 1, ('lwz', 352): 4, ('stb', 0): 2, ('stw', 20): 1, ('stb', 156): 1, ('lwz', 92): 1, ('lwz', 552): 1, ('lwz', 1636): 1}	cmp_only_stock={}	cmp_only_head={('cmpwi', 0): 88, ('cmpwi', 7): 2, ('cmpwi', 15): 2, ('andi.', 1): 4, ('cmplwi', 15): 1, ('cmpwi', 4): 1, ('cmpwi', 93): 1, ('cmpwi', 41): 1, ('cmpwi', 91): 1, ('cmpwi', 39): 1, ('cmpwi', 94): 1, ('cmpwi', 42): 1, ('cmpwi', 92): 1, ('cmpwi', 40): 1, ('cmplwi', 55): 1, ('andi.', 128): 2, ('andi.', 512): 8, ('cmpwi', 1): 2, ('cmpwi', 3): 2, ('cmpwi', 119): 1, ('cmpwi', 18): 2, ('andi.', 2): 4, ('cmpwi', 37): 1, ('cmpwi', 76): 1, ('cmpwi', 77): 1, ('cmplwi', 3): 1}	rl_diff=27
+LoopFooter__getKindName	disp_only_stock={}	disp_only_head={}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopHeader__deleting_dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1, ('lwz', 65532): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopFooter__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopFooter__deleting_dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1, ('lwz', 65532): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopRegister__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopRegister__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 1}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedConstSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedInputSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__dtor	disp_only_stock={}	disp_only_head={('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0
+LoopIndexedOutputSet__deleting_dtor	disp_only_stock={}	disp_only_head={('lwz', 65532): 1, ('stw', 0): 2}	cmp_only_stock={}	cmp_only_head={}	rl_diff=0

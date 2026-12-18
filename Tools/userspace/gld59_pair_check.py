@@ -29,11 +29,30 @@ def fp(d, a, size):
         elif op.startswith(('fadd', 'fsub', 'fmul', 'fdiv', 'fmadd', 'fcmp', 'frsp', 'lfs', 'lfd', 'stfs', 'stfd')): fpo += 1
     return imm, rl, cb, bl, mem, fpo, n
 S = load(sys.argv[2]); H = load(sys.argv[3])
+import bisect
+_addrs = sorted(S)
+_pro = [a for a in _addrs if S[a][0] == 'mfspr' and S[a][1].startswith('r0') and S[a][1].endswith('lr') and (a - 4) in S and S[a - 4][0] in ('blr', 'b', 'bctr')]
+def extent(sa):
+    # the table size can end inside the function (first block): follow every branch to a target before the next prologue; tail calls (target past it) are not followed
+    i = bisect.bisect_right(_pro, sa); nxt = _pro[i] if i < len(_pro) else sa + 0x10000
+    seen = set(); st = [sa]; hi = sa
+    while st:
+        a = st.pop()
+        while a in S and a not in seen and a < nxt:
+            seen.add(a); op, ar = S[a]; hi = max(hi, a)
+            if op in ('blr', 'bctr'): break
+            if op.startswith('b') and op not in ('bl', 'bctrl', 'blrl'):
+                try: t = int(ar.split(',')[-1].strip(), 0)
+                except ValueError: t = None
+                if t is not None and sa <= t < nxt: st.append(t)
+                if op == 'b': break
+            a += 4
+    return hi + 4 - sa
 print('function\tstock_size\thead_size\tratio\timm_equal\trlwinm_equal\tcbr(s,h)\tbl(s,h)\tmem(s,h)\tfp(s,h)\tverdict')
 for l in list(open(sys.argv[1]))[1:]:
     t = l.rstrip('\n').split('\t')
     if t[5] != 'COUNT-MATCH': continue
-    sa = int(t[1], 16); ss = int(t[2]); ha, hs = t[4].split('+'); ha = int(ha, 16); hs = int(hs)
+    sa = int(t[1], 16); ss = max(int(t[2]), extent(sa)); ha, hs = t[4].split('+'); ha = int(ha, 16); hs = int(hs)
     a = fp(S, sa, ss); b = fp(H, ha, hs)
     ratio = hs / ss; ie = a[0] == b[0]; re_ = a[1] == b[1]
     ok = ie and re_ and abs(a[2] - b[2]) <= 1 and 0.4 <= ratio <= 1.7 and a[5] == b[5]
