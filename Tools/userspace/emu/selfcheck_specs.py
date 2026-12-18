@@ -119,6 +119,13 @@ def run(spec, cmd, img, entry, target, datafile):
             else: u.reg_write(pc_.UC_PPC_REG_PC, da_); return
         elif addr in imps:
             nm = imps[addr]; cnt[addr] = cnt.get(addr, 0) + 1; val = 0
+            if nm.lstrip('_') in ('memset', 'bzero', 'memcpy', 'memmove'):       # libc runs natively in the harness (only malloc & co. are interposed)
+                try:
+                    r3_, r4_, r5_ = (u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5))
+                    if nm.lstrip('_') == 'bzero': u.mem_write(r3_, bytes(r4_)) if 0 < r4_ <= 0x10000 else None
+                    elif 0 < r5_ <= 0x10000: u.mem_write(r3_, (bytes([r4_ & 0xff]) * r5_) if 'set' in nm else bytes(u.mem_read(r4_, r5_)))
+                    val = r3_
+                except Exception: pass
             for o_ in faultout.get((nm, cnt[addr]), []) + faultout.get((nm, 0), []):
                 mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
             for n, v in faults.get(nm, faults.get('_' + nm.lstrip('_'), [])):

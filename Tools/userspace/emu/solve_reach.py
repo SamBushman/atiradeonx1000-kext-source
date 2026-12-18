@@ -79,7 +79,7 @@ class State:
         self.cons = []; self.calls = []; self.reads = []; self.steps = 0; self.visits = {}; self.trace = []
     def copy(self):
         s = State.__new__(State); s.r = list(self.r); s.cr = dict(self.cr); s.lr = self.lr; s.ctr = self.ctr; s.mem = self.mem; s.mem0_init = self.mem0_init
-        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.callargs = list(getattr(self, 'callargs', [])); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); s.ldmap = dict(getattr(self, 'ldmap', {})); s.indirect = list(getattr(self, 'indirect', [])); return s
+        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.callargs = list(getattr(self, 'callargs', [])); s.allocs = list(getattr(self, 'allocs', [])); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); s.ldmap = dict(getattr(self, 'ldmap', {})); s.indirect = list(getattr(self, 'indirect', [])); return s
 
 class Solver:
     def __init__(self, img, func_entry, func_end, relax=False):
@@ -326,6 +326,12 @@ class Solver:
         elif op == 'bdnzl' and False: pass
         elif op in ('bl', 'bla'):                                  # call: callee return value free (stubbed in the replay), volatile registers havoc'd
             t = int(a, 0); st.calls.append((pc, t, 'bl'))
+            if not hasattr(self, '_imps'): self._imps = import_stubs(self.img)
+            nm_ = self._imps.get(t, '').lstrip('_')
+            if nm_ in ('memset', 'bzero'):                 # libc memset executes natively in the harness: its fill of a constant-length range is a real memory effect (e.g. it clears a freshly returned node)
+                n_ = z3.simplify(r[5] if nm_ == 'memset' else r[4]); v_ = z3.simplify(r[4]) if nm_ == 'memset' else BV(0)
+                if z3.is_bv_value(n_) and 0 < n_.as_long() <= 0x400 and z3.is_bv_value(v_):
+                    for i_ in range(n_.as_long()): self.store(st, r[3] + BV(i_), BV(v_.as_long() & 0xff, 8), 1)
             ca_ = {}
             for k_ in range(3, 11):                      # arguments that are stack addresses: an out-parameter the callee would write (needed to explain initial stack bytes the path reads)
                 v_ = z3.simplify(r[k_])
@@ -333,6 +339,11 @@ class Solver:
             if not hasattr(st, 'callargs'): st.callargs = []
             st.callargs.append((pc, ca_))
             for k in [0] + list(range(3, 13)): r[k] = self.fresh('ret%x_r%d' % (pc, k)) if k == 3 else self.fresh('clob%x_r%d' % (pc, k))
+            if nm_ in ('malloc', 'calloc', 'realloc', 'valloc'):      # the harness hands out a FRESH node: it cannot overlap the argument nodes or an earlier fresh node (the solver's flat arena would otherwise alias them and the model would depend on that overlap)
+                al_ = getattr(st, 'allocs', []); rv_ = r[3]
+                for a_ in [z3.BitVec('arg%d' % k_, 32) for k_ in range(8)] + al_:
+                    st.cons.append(z3.Or(rv_ == BV(0), z3.ULE(a_ + BV(0x400), rv_), z3.ULE(rv_ + BV(0x400), a_)))
+                st.allocs = al_ + [rv_]
             st.cr = {}; return [(st, nx)]
         elif op in ('bctrl', 'blrl'):
             st.calls.append((pc, None, op))
@@ -517,13 +528,19 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
     import unicorn.ppc_const as pc_
     uc.reg_write(pc_.UC_PPC_REG_1, STACK_TOP); uc.reg_write(UC_PPC_REG_LR, 0xdead0000)
     state = {'hit': False, 'n': 0, 'why': 'target not executed', 'seen': {}, 'mapped': []}
-    callpcs = {pc for (pc, t, k) in conc['calls']}
+    callpcs = {pc for (pc, t, k) in conc['calls']}; imps_ = import_stubs(img)
     def hook(u, addr, size, ud):
         state['n'] += 1
         if addr == target: state['hit'] = True; u.emu_stop(); return
         if addr == 0xdead0000: u.emu_stop(); state['why'] = 'returned to caller without reaching the block'; return
         if state['n'] > deadline_insns: u.emu_stop(); state['why'] = 'instruction budget'; return
         if addr in callpcs:                                    # stub the call: r3 := the model's return, skip the call
+            ct_ = next((t for (p_, t, k_) in conc['calls'] if p_ == addr), None); nm_ = imps_.get(ct_, '').lstrip('_')
+            if nm_ in ('memset', 'bzero'):
+                n_ = u.reg_read(pc_.UC_PPC_REG_5 if nm_ == 'memset' else pc_.UC_PPC_REG_4); v_ = (u.reg_read(pc_.UC_PPC_REG_4) & 0xff) if nm_ == 'memset' else 0
+                if 0 < n_ <= 0x400:
+                    try: u.mem_write(u.reg_read(pc_.UC_PPC_REG_3), bytes([v_]) * n_)
+                    except Exception: pass
             q = rets_by_pc.get(addr) or [0]; i = state['seen'].get(addr, 0); state['seen'][addr] = i + 1
             u.reg_write(pc_.UC_PPC_REG_3, q[min(i, len(q) - 1)]); u.reg_write(UC_PPC_REG_PC, addr + 4)
     def unm(u, access, address, size, value, ud):          # replay environment: a data access outside every mapped page gets a zero page (the model's constraints do not cover untouched memory)
