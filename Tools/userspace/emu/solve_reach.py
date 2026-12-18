@@ -532,6 +532,15 @@ def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
         try: u.mem_map(pg, 0x1000); state['mapped'].append(pg); return True
         except Exception: return False
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
+    from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+    wr_ = set(); srd = {}
+    def mw_(u, acc, a, sz, val, ud):
+        for i_ in range(sz): wr_.add(a + i_)
+    def mr_(u, acc, a, sz, val, ud):                          # initial stack bytes the path reads BEFORE writing them (the model's zero stack default hides them: a real run has fill there)
+        if STACK_TOP - 0x400 <= a < STACK_TOP + 0x400:
+            for i_ in range(sz):
+                if (a + i_) not in wr_ and (a + i_) not in srd: srd[a + i_] = int.from_bytes(u.mem_read(a + i_, 1), 'big')
+    uc.hook_add(UC_HOOK_MEM_WRITE, mw_); uc.hook_add(UC_HOOK_MEM_READ, mr_); conc['_stackreads'] = srd
     skipped = []; pcnow = entry
     for _try in range(6):
         try: uc.emu_start(pcnow, 0xdead0000, count=deadline_insns + 10); break
@@ -614,6 +623,7 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     arg0 == *(arg1+52) is a node pointer stored at +52 of the arg1 node); scalar words `set`; global-data word pokes become `gset @SRD_<addr> VALUE` with a data-file line `SRD_<addr> stock rebuilt`
     (rebuilt address found from the corpus symbol names; unresolved -> `# NEEDS-DATA-MAP`). Callee returns cannot be forced in the real run: `# CALLRET` comments. Returns (data_lines, unresolved)."""
     inA = lambda v: ARENA_LO <= v < ARENA_LO + ARENA_SZ
+    for a_, v_ in conc.get('_stackreads', {}).items(): conc['mem'].setdefault(a_, v_)
     words = {}; datab = {}; stackb = {}
     for a in sorted(conc['mem']):
         if inA(a): words.setdefault(a & ~3, 0)
@@ -670,7 +680,6 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         elif v in names: ln.append('  arg %d ptr %s' % (k - 3, names[v]))
         elif v: ln.append('  arg %d pick 0x%x' % (k - 3, v))
         elif k in conc['regs'] and (k in conc.get('_homeargs', {}) or k - 3 < (conc.get('_arity') if conc.get('_arity') is not None else 0)): ln.append('  arg %d pick 0x0' % (k - 3))      # the model needs a ZERO here: without this line the harness draws a random argument
-    for n_, w_ in sorted(conc.get('_stkargs', {}).items()): ln.append('  arg %d pick 0x%x' % (n_, w_))      # caller-stack parameter word %d
     data_lines = []; unresolved = []
     dw = {}
     for a in datab: dw.setdefault(a & ~3, None)
@@ -701,19 +710,27 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
             w_ = int.from_bytes(bytes(bm_[i_] for i_ in range(4)), 'big')
             if conc['regs'].get(k_, 0) in (0, w_): conc['regs'][k_] = w_; conc.setdefault('_homeargs', {})[k_] = w_
     left = {o_: b_ for o_, b_ in left.items() if not (0x18 <= o_ < 0x38 and (3 + (o_ - 0x18) // 4) in conc.get('_homeargs', {}))}
+    sprel = []                                                  # a 32-bit stack word that is an OFFSET from the entry SP to an arena node (add r9,r1,r0 ...; the callee adds its own displacement): word = argK + D - SP (fnfuzz STACKPOKE `+0xOFF:argK+0xD-sp`)
+    for o_ in sorted(left):
+        if o_ % 4 or any(o_ + i_ not in left for i_ in range(4)): continue
+        w_ = int.from_bytes(bytes(left[o_ + i_] for i_ in range(4)), 'big'); a_ = (STACK_TOP + w_) & 0xffffffff
+        if ARENA_LO - 0x100 <= a_ < ARENA_LO + ARENA_SZ:
+            for k_ in range(3, 11):
+                b_ = conc['regs'].get(k_)
+                if b_ in bl and -0x100 <= a_ - b_ < 0x400: sprel.append((o_, k_ - 3, a_ - b_)); break
+    for o_, k_, d_ in sprel:
+        for i_ in range(4): left.pop(o_ + i_, None)
+        ln.append('# STACKPOKE-SP +0x%x arg%d%s0x%x   (the word at entry-SP+0x%x is an offset from the SP to the node of argument %d: word = arg%d + D - SP)' % (o_, k_, '+' if d_ >= 0 else '-', abs(d_), o_, k_, k_))
     stkargs = {}                                                # bytes in the caller-stack parameter words (+0x38..+0x57 = the 9th..16th integer parameters): the harness owns these words, set them with `arg 8..15` (a poke would collide with the harness's own stack args)
     for o_ in sorted(left):
         if 0x38 <= o_ < 0x58: stkargs.setdefault(8 + (o_ - 0x38) // 4, {})[(o_ - 0x38) % 4] = left[o_]
     for n_, bm_ in stkargs.items():
         conc.setdefault('_stkargs', {})[n_] = int.from_bytes(bytes(bm_.get(i_, 0) for i_ in range(4)), 'big')
     left = {o_: b_ for o_, b_ in left.items() if not (0x38 <= o_ < 0x58)}
-    occ_ = {}
-    for (ci, pc_, k_, A_), bm in sorted(outs.items()):
-        bls_ = [t_ for (pc2_, t_, kd_) in conc['calls'] if kd_ == 'bl']          # callargs[i] <-> the i-th direct `bl` of the path
-        tgt_ = bls_[ci] if ci < len(bls_) else None
-        n_ = sum(1 for t2_ in bls_[:ci + 1] if t2_ == tgt_)                     # ordinal of this call among the calls to the same target on the path
-        offs = sorted(bm); lo = offs[0]; hexs = ''.join('%02x' % bm.get(o_, 0) for o_ in range(lo, offs[-1] + 1))
-        ln.append('# CALLOUT 0x%x %d r%d+0x%x=0x%s   (call #%d to 0x%x stores these bytes at r%d+0x%x: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)' % (tgt_ or 0, n_, k_, lo, hexs, n_, tgt_ or 0, k_, lo))
+    if conc.get('_stkargs'):
+        fi_ = max(i_ for i_, l_ in enumerate(ln) if l_.startswith('func ')); aj_ = fi_ + 1
+        while aj_ < len(ln) and ln[aj_].startswith('  arg '): aj_ += 1
+        for n_, w_ in sorted(conc['_stkargs'].items()): ln.insert(aj_, '  arg %d pick 0x%x' % (n_, w_)); aj_ += 1      # caller-stack parameter word N-8 (harness-owned: arg 8..15)
     stackb = left
     if stackb: ln.append('# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): %s - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec' % ' '.join('%+#x=%02x' % (o, b) for o, b in sorted(stackb.items())))
     for pc, vl in sorted(rets.items()): ln.append('# CALLRET at 0x%x returns %s (stubbed in the stock replay; the real callee decides in the differential)' % (pc, ','.join('0x%x' % v for v in vl)))

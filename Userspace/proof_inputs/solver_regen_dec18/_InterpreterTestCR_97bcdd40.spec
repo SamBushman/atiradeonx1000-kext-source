@@ -1,4 +1,5 @@
 # _InterpreterTestCR block 97bcdd40: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+# UNALIGNED-BASE 0x4000008d: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
 type SR389671bc_N0 0x400
 func _InterpreterTestCR
   arg 0 ptr SR389671bc_N0
@@ -9,4 +10,5 @@ func _InterpreterTestCR
   arg 5 pick 0x0
   arg 6 pick 0x0
   arg 7 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): +0x39=07 +0x40=c0 +0x41=10 +0x42=ef +0x43=a2 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+  arg 8 pick 0x70000
+  arg 10 pick 0xc010f7a4

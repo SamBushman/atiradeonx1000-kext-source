@@ -84,7 +84,9 @@ TPPStreamCompiler__generateAddressLoad	97bc8ad0	SELF-HIT
 TPPStreamCompiler__generateAddressLoad	97bc8ad8	SELF-HIT
 TPPStreamCompiler__generateAddressLoad	97bc8ae0	SELF-HIT
 TPPStreamCompiler__getNewConstantSourceVar	97bc8400	SELF-HIT
+TPPStreamCompiler__getNewConstantSourceVar	97bc841c	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bc847c)
 TPPStreamCompiler__getNewConstantSourceVar	97bc842c	SELF-HIT
+TPPStreamCompiler__getNewConstantSourceVar	97bc8448	SELF-MISS(FAULT Invalid memory write (UC_ERR_W at 97bc84ac)
 TPPStreamCompiler__getNewConstantSourceVar	97bc845c	SELF-HIT
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c1c	SELF-HIT
 TPPStreamCompiler__getOperandAsSourceVar	97bc8c2c	SELF-HIT
@@ -99,6 +101,7 @@ TParseContext__samplerErrorCheck	97b9bc14	SELF-HIT
 TParseContext__samplerErrorCheck	97b9bc1c	SELF-HIT
 TSymbolTableLevel__dump	97ba2b54	SELF-HIT
 TSymbolTableLevel__dump	97ba2b5c	SELF-HIT
+TSymbolTableLevel__dump	97ba2b6c	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97ba2b44)
 TType__getCompleteString	97b96eb8	SELF-HIT
 TType__getCompleteString	97b96ecc	SELF-HIT
 _AddConstantParam	97c0b5dc	SELF-HIT
@@ -142,7 +145,7 @@ _InitScanner	97b88990	SELF-HIT
 _InterpreterLoadSource	97bcd988	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bcd968)
 _InterpreterLoadSource	97bcd994	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bcd968)
 _InterpreterTestCR	97bcdcf4	SELF-HIT
-_InterpreterTestCR	97bcdd34	SELF-HIT
+_InterpreterTestCR	97bcdd34	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bcdc84)
 _InterpreterTestCR	97bcdd40	SELF-HIT
 _InterpreterTextureSamplerLoadTexel1D	97bd5564	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bd55b0)
 _InterpreterTextureSamplerLoadTexel1D	97bd5574	SELF-MISS(FAULT Invalid memory read (UC_ERR_RE at 97bd55b0)

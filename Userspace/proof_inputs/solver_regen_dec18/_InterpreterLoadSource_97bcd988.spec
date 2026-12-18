@@ -14,4 +14,4 @@ func _InterpreterLoadSource
   arg 5 pick 0x85818181
   arg 6 pick 0x81818181
   arg 7 pick 0x81808181
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): +0x40=00 +0x41=00 +0x42=00 +0x43=00 +0x44=00 +0x45=00 +0x46=00 +0x47=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): +0x40=00 +0x41=00 +0x42=00 +0x43=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec

@@ -17,4 +17,4 @@ func _AddConstantParam
   arg 6 pick 0x1
   arg 7 pick 0x820082
 # CALLOUT 0x97c1e7e0 1 r3+0x78=0x0000000000000000   (call #1 to 0x97c1e7e0 stores these bytes at r3+0x78: an out-parameter the path reads; fnfuzz OUT syntax /rK+OFF=HEX)
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): +0x30=00 +0x31=00 +0x32=00 +0x33=00 +0x34=00 +0x35=00 +0x36=00 +0x37=00 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the replay never reads these stack bytes before writing them (register-parameter home words are stored by the prologue first): not a dependency

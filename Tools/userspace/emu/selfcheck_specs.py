@@ -88,7 +88,10 @@ def run(spec, cmd, img, entry, target, datafile):
     mp_ = re.search(r'FNFUZZ_STACKPOKE=(\S+)', cmd)
     if mp_:
         for it in mp_.group(1).split(','):
-            o_, b_ = it.split(':'); uc.mem_write(sr.STACK_TOP + int(o_, 16), bytes([int(b_, 16)]))
+            o_, b_ = it.split(':')
+            ms_ = re.match(r'arg(\d+)([+-]0x[0-9a-f]+)-sp$', b_)
+            if ms_: uc.mem_write(sr.STACK_TOP + int(o_, 16), ((regs[3 + int(ms_.group(1))] + int(ms_.group(2), 16) - sr.STACK_TOP) & 0xffffffff).to_bytes(4, 'big'))
+            else: uc.mem_write(sr.STACK_TOP + int(o_, 16), bytes([int(b_, 16)]))
     imps = sr.import_stubs(img); cnt = {}; st = dict(hit=False, why='returned without reaching the block', n=0)
     def hook(u, addr, size, ud):
         st['n'] += 1

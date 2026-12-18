@@ -10,4 +10,5 @@ func _InterpreterTestCR
   arg 5 pick 0x1010102
   arg 6 pick 0x1010140
   arg 7 pick 0x1010101
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): +0x39=03 +0x40=c0 +0x41=10 +0x42=ff +0x43=a0 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+  arg 8 pick 0x30000
+  arg 10 pick 0xc010ffa0

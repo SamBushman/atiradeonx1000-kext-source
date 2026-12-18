@@ -18,6 +18,6 @@ func TPPStreamCompiler__getNewConstantSourceVar
   arg 2 pick 0x0
   arg 3 pick 0x2
   arg 4 pick 0x0
-# STACK-DEPENDENT: the model needs these initial stack bytes (sp-relative at function entry): -0x50=28 -0x4f=28 -0x4e=28 -0x4d=28 -0x4c=28 -0x4b=28 -0x4a=28 -0x49=28 - a real run only gets them from its stack fill (FNFUZZ_STACKFILL*), not from this spec
+# STACK-BYTES-NOT-NEEDED: the replay never reads these stack bytes before writing them (register-parameter home words are stored by the prologue first): not a dependency
 # CALLRET at 0x97bc8394 returns 0x0 (stubbed in the stock replay; the real callee decides in the differential)
 # FNFUZZ_FAULT=_Z24GetPPStreamTypeForGLTypet:1:0x0   (import callees: force these returns in an interposed (imp) run)
