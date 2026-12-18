@@ -13,10 +13,3 @@ type SR9864e2e1_N4 0x400
   ptr 0x4 SR9864e2e1_N3
 func ParseSymbolTable__FinishArrayAddition
   arg 0 ptr SR9864e2e1_N2
-  arg 1 pick 0x0
-  arg 2 pick 0x0
-  arg 3 pick 0x0
-  arg 4 pick 0x0
-  arg 5 pick 0x0
-  arg 6 pick 0x0
-  arg 7 pick 0x0

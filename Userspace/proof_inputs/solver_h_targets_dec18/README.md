@@ -1,0 +1,1 @@
+Rows for H's partially covered blocks (Dec 18): GetVec4sForType 97bb9818/9820/9870, ParseSymbolTable__FinishArrayAddition 97bbcafc/cb08/cb50/cb54/cb70/cbac, ParseSymbol__SetParseTreeType 97bba8b4. Commands in g5_cmds_stubfn.tsv (cov4). Zero-valued args are now explicit (`arg N pick 0x0`). selfcheck.tsv: SELF-HIT rows are run-worthy.
