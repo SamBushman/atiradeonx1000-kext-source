@@ -155,8 +155,32 @@ static int spawn_import(const char *n) {
     for (int i = 0; sp[i]; i++) if (!strcmp(n, sp[i])) return 1;
     return 0;
 }
+/* ---- mock/fault layer (FNFUZZ_INTERPOSE=1), Dec 18 ----------------------------------------------------------------------------------------------------------------------------
+   FNFUZZ_FAULT="name:N:value[,...]"  the Nth call (1-based; N=0: EVERY call) of import `name` returns `value` (hex, or NULL) instead of the seeded answer; both images get the same schedule. For malloc/calloc/realloc the
+                                      call is made real except the faulted one, which returns NULL (value ignored). FNFUZZ_FORCE is the same thing spelled for constant replies (N=0).
+   FNFUZZ_BUFARG="name:ptrarg:lenarg[,...]"  the bytes behind argument ptrarg (length = argument lenarg, or `*K` = the word lenarg points to; cap 4096) are folded into the trace hash (words that are image or stack
+                                      addresses normalised): what the function HANDS OVER (command streams, register-write structs, io_connect struct_in) is compared, not only the pointer.
+   FNFUZZ_OUTBUF="name:ptrarg:lenarg[,...]"  an output buffer of the import is filled with seeded pattern bytes (same in both images) before return; `*K` as above.
+   FNFUZZ_REPLYSEED=k                  mixes k into the per-trial PRNG: reply sets 0, 1, 2, 3 ... give different (still identical-in-both-images) answers and out-buffer patterns. */
+static int fault_alloc;
+static struct { char name[48]; unsigned n, val; int is_null; } fault_tab[16]; static int nfault;
+static struct { char name[48]; int ptr, len, lenptr; } bufarg_tab[16], outbuf_tab[16]; static int nbufarg, noutbuf;
+static unsigned cnt_stub[160], replyseed, fault_hits;
+static void load_fault(void) {
+    const char *e[2] = { getenv("FNFUZZ_FAULT"), getenv("FNFUZZ_FORCE") }; replyseed = getenv("FNFUZZ_REPLYSEED") ? (unsigned)strtoul(getenv("FNFUZZ_REPLYSEED"), 0, 0) : 0;
+    for (int w = 0; w < 2; w++) { if (!e[w]) continue; char buf[512]; snprintf(buf, sizeof buf, "%s", e[w]);
+        for (char *t = strtok(buf, ","); t && nfault < 16; t = strtok(NULL, ",")) { char nm[48], v[32]; unsigned n = 0; if (w == 0 ? sscanf(t, "%47[^:]:%u:%31s", nm, &n, v) != 3 : sscanf(t, "%47[^:]:%31s", nm, v) != 2) continue;
+            snprintf(fault_tab[nfault].name, 48, "%s", nm[0] == '_' ? nm + 1 : nm); fault_tab[nfault].n = n; fault_tab[nfault].is_null = !strcmp(v, "NULL"); fault_tab[nfault].val = fault_tab[nfault].is_null ? 0 : (unsigned)strtoul(v, 0, 16); nfault++;
+            if (!strcmp(nm, "malloc") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc")) fault_alloc = 1; } }
+    for (int w = 0; w < 2; w++) { const char *x = getenv(w ? "FNFUZZ_OUTBUF" : "FNFUZZ_BUFARG"); if (!x) continue; char buf[512]; snprintf(buf, sizeof buf, "%s", x);
+        for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) { char nm[48], l[16]; int pa; if (sscanf(t, "%47[^:]:%d:%15s", nm, &pa, l) != 3) continue; int *cnt = w ? &noutbuf : &nbufarg; if (*cnt >= 16) break;
+            typeof(bufarg_tab[0]) *d = &(w ? outbuf_tab : bufarg_tab)[*cnt]; snprintf(d->name, 48, "%s", nm); d->ptr = pa; d->lenptr = l[0] == '*'; d->len = atoi(l + (l[0] == '*')); (*cnt)++; } }
+}
+static unsigned norm_word(unsigned w) { if (in_image(w)) return 0x1A6E0001; if (w >= 0xbf000000u && w < 0xc0000000u) return 0x57AC0001; return w; }
+static int fault_for(int idx, unsigned callno, unsigned *val, int *isnull) { for (int i = 0; i < nfault; i++) if (!strcmp(fault_tab[i].name, stub_names[idx]) && (fault_tab[i].n == 0 || fault_tab[i].n == callno)) { *val = fault_tab[i].val; *isnull = fault_tab[i].is_null; return 1; } return 0; }
+static int buf_ok(unsigned v, unsigned n) { return n && n <= 4096 && ((v >= 0xbf000000u && v < 0xbffffff0u - n) || (v >= ARENA_BASE && (unsigned long long)v + n <= (unsigned long long)ARENA_BASE + ARENA_SIZE)); }
 static int stub_class(const char *n) {
-    static const char *pre[] = { "Sh", "PP", "glg", "glp", "NS", "CF", "IO", "host_", "mach_", "sysctl", "scandir", "pthread_mutex_", NULL };
+    static const char *pre[] = { "Sh", "PP", "glg", "glp", "NS", "CF", "IO", "io_", "host_", "mach_", "sysctl", "scandir", "pthread_mutex_", NULL };
     if (*n == '_') n++;
     { size_t L = strlen(n); if (L && n[L - 1] == '_') return 0; }   /* mach_task_self_ is a DATA symbol (the stock binds its non-lazy slot to the variable; the rebuilt through an external relocation): never overwrite a data slot with a function */
     {   /* FNFUZZ_INTERPOSE_SKIP=NS,CF: name prefixes the interposer leaves real (the stock's own printf$LDBLStub binds through NSLookupAndBindSymbolWithHint; stubbed, it jumps to the stub's return value) */
@@ -169,7 +193,7 @@ static int stub_class(const char *n) {
     if (!strncmp(n, "NSIsSymbol", 10) || !strncmp(n, "NSLookup", 8) || !strncmp(n, "NSAddressOf", 11) || !strncmp(n, "NSModule", 8) || !strncmp(n, "NSLink", 6) || !strncmp(n, "NSUnLink", 8) || !strncmp(n, "NSCreateObjectFile", 18) || !strncmp(n, "NSDestroyObjectFile", 19)) return 0;
     if (spawn_import(n)) return 1;
     for (int i = 0; pre[i]; i++) if (!strncmp(n, pre[i], strlen(pre[i]))) return 1;
-    if (gs_malloc && (!strcmp(n, "malloc") || !strcmp(n, "calloc") || !strcmp(n, "realloc") || !strcmp(n, "free"))) return 1;
+    if ((gs_malloc || fault_alloc) && (!strcmp(n, "malloc") || !strcmp(n, "calloc") || !strcmp(n, "realloc") || !strcmp(n, "free"))) return 1;   /* fault_alloc: FNFUZZ_FAULT names an allocator: stub it, pass through to libc except at the faulted call */
     return 0;
 }
 static int stub_index(const char *n) {
@@ -231,7 +255,22 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
                else { if (in_image(v)) v = 0x1A6E0001; else if (v >= 0xbf000000u && v < 0xc0000000u) v = 0x57AC0001;   /* a stack address differs with the frame layout of the two images */
                h = (h ^ v) * 16777619u; } }
     }
-    trace_c = h;
+    for (int q = 0; q < nbufarg; q++) if (!strcmp(bufarg_tab[q].name, stub_names[idx])) {
+        unsigned v = a[bufarg_tab[q].ptr], n = bufarg_tab[q].lenptr ? (buf_ok(a[bufarg_tab[q].len], 4) ? *(unsigned *)a[bufarg_tab[q].len] : 0) : (bufarg_tab[q].len < 8 ? a[bufarg_tab[q].len] : 0);
+        if (buf_ok(v, n)) { h = (h ^ 0xB0F00000u ^ n) * 16777619u; for (unsigned k = 0; k + 4 <= n; k += 4) { unsigned w = norm_word(*(unsigned *)(uintptr_t)(v + k)); h = (h ^ w) * 16777619u; }
+            for (unsigned k = n & ~3u; k < n; k++) h = (h ^ *(unsigned char *)(uintptr_t)(v + k)) * 16777619u;
+            { static int dmp = -1; if (dmp < 0) dmp = getenv("FNFUZZ_BUFDUMP") != NULL; if (dmp) { fprintf(stderr, "  [%s buf %s arg%d len %u]", cur_img ? "R" : "S", stub_names[idx], bufarg_tab[q].ptr, n); for (unsigned k = 0; k + 4 <= n && k < 256; k += 4) fprintf(stderr, " %08x", norm_word(*(unsigned *)(uintptr_t)(v + k))); fprintf(stderr, "\n"); } } }
+        else h = (h ^ 0xB0F0BAD0u) * 16777619u; }
+    trace_c = h; cnt_stub[idx]++;
+    { const char *nm = stub_names[idx]; unsigned fv; int fnull;
+      int is_al = !strcmp(nm, "malloc") || !strcmp(nm, "calloc") || !strcmp(nm, "realloc") || !strcmp(nm, "free");
+      if (fault_alloc && !gs_malloc && is_al) {   /* allocator under a fault schedule: real libc except the faulted call */
+          if (!strcmp(nm, "free")) { free((void *)(uintptr_t)a[0]); return 0; }
+          if (fault_for(idx, cnt_stub[idx], &fv, &fnull)) { fault_hits++; return 0; }
+          if (!strcmp(nm, "malloc")) return (unsigned)(uintptr_t)malloc(a[0]);
+          if (!strcmp(nm, "calloc")) return (unsigned)(uintptr_t)calloc(a[0], a[1]);
+          return (unsigned)(uintptr_t)realloc((void *)(uintptr_t)a[0], a[1]); }
+      if (!gs_malloc && fault_for(idx, cnt_stub[idx], &fv, &fnull)) { fault_hits++; for (int q = 0; q < noutbuf; q++) (void)q; return fv; } }
     ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL + (unsigned)idx * 2654435761u + ncalls_c;
     unsigned k = (unsigned)(ret_state >> 40) % 20, r;
     if (k < 5) r = 0; else if (k < 7) r = 1; else if (k < 9) r = 2 + (unsigned)(ret_state >> 20) % 15; else if (k < 10) r = (unsigned)-1; else r = (unsigned)(uintptr_t)(retblk + (((unsigned)(ret_state >> 16) % 0x1000) & ~3u));
@@ -271,6 +310,9 @@ static unsigned stub_common(int idx, unsigned *a) {   /* 32-bit return: an `unsi
             ret_state = ret_state * 6364136223846793005ULL + 1442695040888963407ULL; unsigned w = (unsigned)(ret_state >> 44) % 12; if (ctl) w = w * 7 + 5; *(unsigned *)v = w;
         }
     }
+    for (int q = 0; q < noutbuf; q++) if (!strcmp(outbuf_tab[q].name, stub_names[idx])) {   /* seeded reply bytes, identical in both images */
+        unsigned v = a[outbuf_tab[q].ptr], n = outbuf_tab[q].lenptr ? (buf_ok(a[outbuf_tab[q].len], 4) ? *(unsigned *)a[outbuf_tab[q].len] : 0) : (outbuf_tab[q].len < 8 ? a[outbuf_tab[q].len] : 0);
+        if (buf_ok(v, n)) { unsigned long long x = ret_state ^ ((unsigned long long)replyseed << 32) ^ cnt_stub[idx]; for (unsigned k = 0; k < n; k++) { x = x * 6364136223846793005ULL + 1442695040888963407ULL; ((unsigned char *)(uintptr_t)v)[k] = (unsigned char)(x >> 56); } } }
     return r;
 }
 /* A stub's frames sit exactly where the image's own callee frames will be built next, so a stack slot the code under test reads before writing (an out-parameter a callee leaves alone, e.g.
@@ -296,7 +338,7 @@ static void load_nargs(void) {
     char l[160], n[96]; int k, got = 0;
     while (fgets(l, sizeof l, f)) if (sscanf(l, "%95s %d", n, &k) == 2) for (int i = 0; i < nstub; i++) if (!strcmp(stub_names[i], n)) { nargs_tab[i] = k > 8 ? 8 : k; got++; }
     fclose(f);
-    for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free")) nargs_tab[i] = 1; else if (!strcmp(nm, "calloc") || !strcmp(nm, "realloc")) nargs_tab[i] = 2; }
+    for (int i = 0; i < nstub; i++) { const char *nm = stub_names[i]; if (!strcmp(nm, "malloc") || !strcmp(nm, "free")) nargs_tab[i] = 1; else if (!strcmp(nm, "calloc") || !strcmp(nm, "realloc")) nargs_tab[i] = 2; else if (!strncmp(nm, "io_connect_method", 17) && nargs_tab[i] == 8) nargs_tab[i] = 6; }   /* MIG: (connect, index, in, inCnt, out, outCnt) */
     fprintf(stderr, "interposer: argument counts for %d of %d imports\n", got, nstub);
     {   /* name every stubbed import with the count it ended up with and where that count comes from (Dec 12: "2 of 6" must be explainable name by name) */
         fprintf(stderr, "interposer: imports:");
@@ -743,7 +785,7 @@ static int apply_graph(const char *name, unsigned *ia, unsigned *sa) {   /* `arg
                     s0 = e ? e + 1 : NULL; }
                 *slot = tab;
                 if (getenv("FNFUZZ_MALLOCLOG")) fprintf(stderr, "MLOGSTART %c seed %u\n", cur_img ? 'R' : 'S', gs_seed);
-                if (interpose) { ncalls_c = 0; trace_c = 0; memset(mask_c, 0, sizeof mask_c); ret_state = (unsigned long long)0x5bd1e995ULL * (unsigned)tab + 1; }   /* same in both children */
+                if (interpose) { ncalls_c = 0; trace_c = 0; memset(mask_c, 0, sizeof mask_c); memset(cnt_stub, 0, sizeof cnt_stub); ret_state = (unsigned long long)0x5bd1e995ULL * (unsigned)tab + 1 + ((unsigned long long)replyseed << 33); }   /* same in both children */
                 gs_utab_on = 1; break; }
             case GA_REL: { unsigned *ms = a->b < 8 ? &ia[a->b] : &sa[a->b - 8]; unsigned base = a->a ? *(unsigned *)(uintptr_t)*ms : *ms; *slot = base + a->v[rnd32() % a->nv]; break; }
             case GA_NAME: *slot = (g_nnames && rnd32() % 100 < (unsigned)a->pct) ? g_names[rnd32() % g_nnames] : 1 + rnd32() % 40; break;
@@ -973,7 +1015,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
        opcode-info table is filled by Compiler__initStaticLocals at the first compile). Their writes to image data are identical in both images; the ledger needs a row for each. */
     { const char *pcs = getenv("FNFUZZ_PRECALL"); while (pcs && *pcs) { char nm[96]; int k = 0; while (*pcs && *pcs != ',' && k < 95) nm[k++] = *pcs++; nm[k] = 0; if (*pcs == ',') pcs++;
         for (int q = 0; q < g_nc; q++) if (!strcmp(g_cs[q].name, nm)) { unsigned long fa = g_ap[cur_img] + ((cur_img ? g_cs[q].reb_off : g_cs[q].stock_addr) - (cur_img ? g_areb : g_astock)); ((void (*)(void))fa)(); break; } } }
-    if (interpose) { ncalls_c = 0; trace_c = 0; memset(mask_c, 0, sizeof mask_c); ret_state = (unsigned long long)seed * 0x9E3779B97F4A7C15ULL + c->id; install_stubs(cur_img); }
+    if (interpose) { ncalls_c = 0; trace_c = 0; memset(mask_c, 0, sizeof mask_c); memset(cnt_stub, 0, sizeof cnt_stub); ret_state = (unsigned long long)seed * 0x9E3779B97F4A7C15ULL + c->id + ((unsigned long long)replyseed << 33); install_stubs(cur_img); }
     unsigned *w = (unsigned *)ARENA_BASE;
     for (unsigned i = 0; i < ARENA_SIZE / 4; i++) { unsigned k = rnd32() % 10; w[i] = objmode ? ((i % 16 == 0) ? vt_ptr() : obj_word()) : graph ? (k < 2 ? 0 : k < 4 ? rnd32() % 64 : (vtmode && rnd32() % 4 == 0) ? vt_ptr() : arena_ptr()) : tiny ? (k < 6 ? 0 : k < 9 ? rnd32() % 16 : arena_ptr()) : (k < 3 ? 0 : k < 6 ? rnd32() % 64 : k < 7 ? (narrow ? rnd32() % 256 : rnd32()) : arena_ptr()); }
     if (nanmode) for (unsigned i = 0; i < ARENA_SIZE / 4; i++) if (rnd32() % 24 == 0) w[i] = nan_wrd[rnd32() % (sizeof nan_wrd / sizeof *nan_wrd)];
@@ -1141,7 +1183,7 @@ int main(int argc, char **argv) {
     if (getenv("FNFUZZ_GRAPHSPEC")) { gs_malloc = 1; load_graphspec(getenv("FNFUZZ_GRAPHSPEC")); }
     report_cfg_init();   /* #343: before any fork, so the handler never calls getenv */
     vtmode = getenv("FNFUZZ_VT") != NULL || objmode; interpose = getenv("FNFUZZ_INTERPOSE") != NULL; imp_ctl = getenv("FNFUZZ_IMPORT_CTL");
-    if (interpose) { init_retblk(); collect_slots(0, img_hdr[0]); collect_slots(1, img_hdr[1]); load_nargs(); load_stackrec(); fprintf(stderr, "interposer: %d stock slots, %d rebuilt slots, %d distinct imports\n", nslots[0], nslots[1], nstub); }
+    if (interpose) { init_retblk(); load_fault(); collect_slots(0, img_hdr[0]); collect_slots(1, img_hdr[1]); load_nargs(); load_stackrec(); fprintf(stderr, "interposer: %d stock slots, %d rebuilt slots, %d distinct imports\n", nslots[0], nslots[1], nstub); }
     int first = 0, count = nc; if (flt && flt[0] == '@') sscanf(flt + 1, "%d,%d", &first, &count);
     if (getenv("FNFUZZ_ONE")) {   /* FNFUZZ_ONE=S|R:trial - run the first matching function in THIS process (no handlers): for gdb. e.g. FNFUZZ_ONE=R:3 gdb --args fnfuzz ... name */
         int img = getenv("FNFUZZ_ONE")[0] == 'R', t = atoi(getenv("FNFUZZ_ONE") + 2);
