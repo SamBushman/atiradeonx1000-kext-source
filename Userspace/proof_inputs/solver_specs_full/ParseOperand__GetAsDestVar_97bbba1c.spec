@@ -1,11 +1,11 @@
 # ParseOperand__GetAsDestVar block 97bbba1c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR52e51c83_N0 0x400
   set 0x0 0x4000000
-type SR52e51c83_N1 0x28
-  set 0x22 0x400028
+type SR52e51c83_N1 0x400
+# UNALIGNED-BASE 0x4000807e: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
 type SR52e51c83_N2 0x40
-  set 0x3 0x8000000
-  set 0x23 0x2000000
+  set 0x2 0x8000000
+  set 0x22 0x20000
 func ParseOperand__GetAsDestVar
   arg 0 ptr SR52e51c83_N1
   arg 1 ptr SR52e51c83_N2

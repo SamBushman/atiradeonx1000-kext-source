@@ -1,11 +1,13 @@
 # _fde_split block 97c1dccc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR__fde_split_97c1dccc_N0 0x400
-  set 0x8 0x40404040
+  set 0x8 0x80808080
 type SR__fde_split_97c1dccc_N1 0x40
-  set 0x6 0x34040
-  set 0xa 0x40404040
-  set 0xe 0x40404040
-  set 0x12 0x40400000
+  set 0x4 0x3
+  set 0x8 0x80808080
+  set 0xc 0x80808080
+  set 0x10 0x80808080
+# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97c1dc58 cell unknown
+# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97c1dc58 cell unknown
 func _fde_split
   arg 2 ptr SR__fde_split_97c1dccc_N1
   arg 3 ptr SR__fde_split_97c1dccc_N0

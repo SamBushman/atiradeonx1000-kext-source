@@ -1,7 +1,8 @@
 # _PPStreamSortParamConstants block 97bf23bc: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+# UNALIGNED-BASE 0x400077c1: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state
 type SRd2e29132_N0 0x40
-  set 0xe 0x4000
-  set 0x12 0x58e00000
+  set 0xf 0x40005a
+  set 0x13 0xc3000000
 func _PPStreamSortParamConstants
   arg 0 ptr SRd2e29132_N0
 # CALLRET at 0x97bf237c returns 0xfffffffe (stubbed in the stock replay; the real callee decides in the differential)

@@ -1,6 +1,6 @@
 # TIntermediate__postProcess block 97b90410: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SRea66cc01_N0 0x400
-  set 0x1c 0x81818181
+  fnq 0x1c 0 0x4000ff2c
 type SRea66cc01_N1 0x40
   ptr 0x0 SRea66cc01_N0
 func TIntermediate__postProcess

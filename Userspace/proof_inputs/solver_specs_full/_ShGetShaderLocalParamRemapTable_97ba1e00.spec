@@ -1,6 +1,9 @@
 # _ShGetShaderLocalParamRemapTable block 97ba1e00: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
-type SR03422315_N0 0x40
+type SR03422315_N0 0x400
+  fnq 0xc 0 0x1
+type SR03422315_N1 0x40
+  ptr 0x0 SR03422315_N0
 func _ShGetShaderLocalParamRemapTable
-  arg 0 ptr SR03422315_N0
-# CALLRET at 0x97ba1dec returns 0x80 (stubbed in the stock replay; the real callee decides in the differential)
-# INTERNAL-CALLEE 0x0 indirect returns 0x80: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec
+  arg 0 ptr SR03422315_N1
+# CALLRET at 0x97ba1dec returns 0x1 (stubbed in the stock replay; the real callee decides in the differential)
+# INTERNAL-CALLEE 0x0 indirect returns 0x1: not an import, FNFUZZ_FAULT cannot force it; poke the state it reads (see its decompile) or run with the spec

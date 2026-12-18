@@ -1,8 +1,8 @@
 # ParseSymbol__SetParseTreeType block 97bba894: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
 type SR50ae3e2b_N0 0x400
-  set 0x18 0xa0a0a0a
+  fnq 0x10 0 0x1
 type SR50ae3e2b_N1 0x40
-  set 0x2 0xffe00000
+  set 0x0 0x3fffffe0
 func ParseSymbol__SetParseTreeType
   arg 0 ptr SR50ae3e2b_N0
   arg 1 ptr SR50ae3e2b_N1

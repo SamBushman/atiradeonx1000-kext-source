@@ -79,7 +79,7 @@ class State:
         self.cons = []; self.calls = []; self.reads = []; self.steps = 0; self.visits = {}; self.trace = []
     def copy(self):
         s = State.__new__(State); s.r = list(self.r); s.cr = dict(self.cr); s.lr = self.lr; s.ctr = self.ctr; s.mem = self.mem; s.mem0_init = self.mem0_init
-        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); return s
+        s.crsave = dict(getattr(self, 'crsave', {})); s.datareads = list(getattr(self, 'datareads', [])); s.cons = list(self.cons); s.soft = list(getattr(self, 'soft', [])); s.calls = list(self.calls); s.reads = list(self.reads); s.steps = self.steps; s.visits = dict(self.visits); s.trace = list(self.trace); s.ldmap = dict(getattr(self, 'ldmap', {})); s.indirect = list(getattr(self, 'indirect', [])); return s
 
 class Solver:
     def __init__(self, img, func_entry, func_end, relax=False):
@@ -148,9 +148,15 @@ class Solver:
                 return z3.Concat(*parts) if n > 1 else parts[0]
             if b is not None and not (STACK_TOP - 0x10000 <= a < STACK_TOP + 0x100):
                 return z3.Concat(*[BV(self.img.byte(a + i) or 0, 8) for i in range(n)]) if n > 1 else BV(self.img.byte(a), 8)
-        else: self.addr_ok(st, ea)
+        else:
+            self.addr_ok(st, ea)
+            if n == 4 and os.environ.get('SR_ALIGN', '1') == '1': st.cons.append((ea & BV(3)) == BV(0))      # the spec language builds word-aligned nodes: model aligned word loads (SR_ALIGN=0 allows unaligned ones)
         parts = [z3.Select(st.mem, ea + i) for i in range(n)]
-        st.reads.append((ea, n)); return z3.Concat(*parts) if n > 1 else parts[0]
+        st.reads.append((ea, n)); t_ = z3.Concat(*parts) if n > 1 else parts[0]
+        if n == 4:
+            if not hasattr(st, 'ldmap'): st.ldmap = {}
+            st.ldmap[t_.get_id()] = ea                    # remember where a word came from: an indirect call through it needs THAT cell pointed at a stub
+        return t_
     def store(self, st, ea, val, n):
         e = z3.simplify(ea)
         if not z3.is_bv_value(e): self.addr_ok(st, ea)
@@ -179,7 +185,10 @@ class Solver:
     def step(self, st, i):
         op, a = i.mnemonic, i.op_str; o = [x.strip() for x in re.split(r',(?![^()]*\))', a)] if a else []
         pc = i.address; nx = pc + 4; r = st.r; R = self.reg
-        def wr(rt, v): r[R(rt)] = z3.simplify(v)
+        def wr(rt, v):
+            sv_ = z3.simplify(v); r[R(rt)] = sv_
+            lm_ = getattr(st, 'ldmap', None)
+            if lm_ and v.get_id() in lm_: lm_[sv_.get_id()] = lm_[v.get_id()]
         if op in ('nop', 'sync', 'isync', 'eieio', 'dcbt', 'dcbtst', 'dcbf', 'dcbst', 'icbi', 'dcbz') : return [(st, nx)]
         if op in ('li',): wr(o[0], BV(int(o[1], 0)))
         elif op == 'lis': wr(o[0], BV(int(o[1], 0) << 16))
@@ -269,7 +278,7 @@ class Solver:
             self.setcr(st, cri, A, B, op in ('cmpw', 'cmpwi'))
         elif op in ('lwz', 'lbz', 'lhz', 'lha', 'lwzu', 'lbzu', 'lhzu'):
             ea = self.ea_of(st, o[1]); n = {'w': 4, 'b': 1, 'h': 2}[op[1]]; v = self.load(st, ea, n)
-            wr(o[0], z3.ZeroExt(32 - 8 * n, v) if op != 'lha' else sx(v, 16))
+            wr(o[0], (v if n == 4 else z3.ZeroExt(32 - 8 * n, v)) if op != 'lha' else sx(v, 16))
             if op.endswith('u'): r[R(re.match(r'.*\((r\d+)\)', o[1]).group(1))] = z3.simplify(ea)
         elif op == 'lwzx' and o[1] != 'r0' and self._tab(r[R(o[1])], r[R(o[2])]) is not None:
             wr(o[0], self._lookup(st, *self._tab(r[R(o[1])], r[R(o[2])])))
@@ -318,6 +327,12 @@ class Solver:
             st.cr = {}; return [(st, nx)]
         elif op in ('bctrl', 'blrl'):
             st.calls.append((pc, None, op))
+            if not hasattr(st, 'indirect'): st.indirect = []
+            ea_i = getattr(st, 'ldmap', {}).get(st.ctr.get_id()) if op == 'bctrl' else None
+            st.indirect.append((pc, ea_i))
+            if ea_i is not None and os.environ.get('SR_ALIGN', '1') == '1':      # the slot a call loads its target from must be its own cell (not one the model also uses as a pointer / data word)
+                for e0, n0 in st.reads:
+                    if e0.get_id() != ea_i.get_id(): st.cons.append(z3.Or(z3.ULE(ea_i + BV(4), e0), z3.ULE(e0 + BV(n0), ea_i)))
             for k in [0] + list(range(3, 13)): r[k] = self.fresh('ret%x_r%d' % (pc, k)) if k == 3 else self.fresh('clob%x_r%d' % (pc, k))
             st.cr = {}; return [(st, nx)]
         elif op == 'bdnzl': st.lr = BV(nx); return [(st, nx)]       # `bdnzl .+4`: the PIC get-pc idiom; LR := next
@@ -466,7 +481,11 @@ def concretize(solver, st, model):
     for (pc, t, kind) in st.calls:
         nm = z3.BitVec('ret%x_r3_' % pc, 32)
         rets.append(None)
-    return dict(regs=regs, mem=mem, calls=st.calls)
+    ind = []
+    for pc_, ea_ in getattr(st, 'indirect', []):
+        try: ind.append((pc_, None if ea_ is None else model.eval(ea_, model_completion=True).as_long()))
+        except Exception: ind.append((pc_, None))
+    return dict(regs=regs, mem=mem, calls=st.calls, indirect=ind)
 
 def replay(img, entry, target, conc, rets_by_pc, deadline_insns=200000):
     """unicorn replay on the stock image. returns (hit: bool, reason)"""
@@ -595,6 +614,14 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
     pre = 'SR_%s_%x' % (safe, blk)
     if len('%s_N%d' % (pre, len(bl))) > 31: pre = 'SR%08x' % zlib.crc32(pre.encode())      # fnfuzz type names must fit 31 chars (32-byte buffer, longer specs are REJECTED); same scheme as H's staging rename
     names = {b: '%s_N%d' % (pre, i) for i, b in enumerate(bl)}
+    slots = {}; seen_k = {}; slot_fail = []                  # indirect calls: arena cell address -> (callback idx, return value); a cell serving several calls must want one value
+    for pc_, A_ in conc.get('indirect', []):
+        k_ = seen_k.get(pc_, 0); seen_k[pc_] = k_ + 1; rv_ = (rets.get(pc_) or [0])[k_] if k_ < len(rets.get(pc_) or []) else 0
+        if A_ is None or not inA(A_) or A_ & 3: slot_fail.append((pc_, A_)); continue
+        if A_ in slots and slots[A_][1] != rv_: slot_fail.append((pc_, A_)); continue
+        if A_ not in slots: slots[A_] = (len(slots), rv_)
+    if len(slots) > 16: slot_fail += [(0, a) for a in list(slots)[16:]]; slots = dict(list(slots.items())[:16])
+    emitted_ = set()
     for i, b in enumerate(bl):
         if b & 3: ln.append('# UNALIGNED-BASE 0x%x: the model passes an unaligned pointer; the node below is allocated aligned, so this spec only approximates the state' % b)
         end = bl[i+1] if i + 1 < len(bl) else b + 0x40
@@ -602,10 +629,13 @@ def emit_spec(fn, blk, conc, rets, path, rowname, img, nm):
         for w in sorted(words):
             if b <= w < b + size:
                 v = words[w]; off = w - b
-                if inA(v) and v in names: fl.append('  ptr 0x%x %s' % (off, names[v]))
+                if w in slots: emitted_.add(w); fl.append('  fnq 0x%x %d 0x%x' % (off, slots[w][0], slots[w][1]))     # the indirect call loads its target from this cell: point it at a recording stub that returns the model's value
+                elif inA(v) and v in names: fl.append('  ptr 0x%x %s' % (off, names[v]))
                 elif v: fl.append('  set 0x%x 0x%x' % (off, v))
         size = max(size, ((max([w - b for w in words if b <= w < b + size], default=0) + 4 + 7) & ~7))
         ln.append('type %s 0x%x' % (names[b], size)); ln += fl
+    slot_fail += [(0, a_) for a_ in slots if a_ not in emitted_]          # the cell is in no node the spec builds: it would silently stay 0
+    ln += ['# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x%x cell %s' % (pc_, 'unknown' if a_ is None else '0x%x' % a_) for pc_, a_ in slot_fail]
     ln.append('func %s' % (rowname or fn))
     for k in range(3, 11):
         v = conc['regs'].get(k, 0)

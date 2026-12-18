@@ -1,4 +1,9 @@
 # _CPPerror block 97b8741c: solver model (solve_reach.py, stock-replay verified); arena 0x40000000; one node per pointer target
+type SR__CPPerror_97b8741c_N0 0x164
+  ptr 0x20 SR__CPPerror_97b8741c_N1
+type SR__CPPerror_97b8741c_N1 0x40
+  fnq 0x4 0 0x10b
+# INDIRECT-CALL-SLOT-NOT-FORCEABLE at 0x97b87448 cell 0x400001a4
 func _CPPerror
 gset SRD_a7b7c0a4 0x4000b014
 # CALLRET at 0x97b873e4 returns 0x10b (stubbed in the stock replay; the real callee decides in the differential)
