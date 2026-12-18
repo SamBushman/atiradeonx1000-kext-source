@@ -7,13 +7,8 @@
 36	LoopHeader__dtor	-	-	-	-	-
 38	LoopFooter__dtor	-	-	-	-	-
 40	LoopRegister__dtor	-	-	-	-	-
-41	LoopRegister__deleting_dtor	-	-	-	-	-
 42	LoopIndexedSet__dtor	-	-	-	-	-
-43	LoopIndexedSet__deleting_dtor	-	-	-	-	-
 44	LoopIndexedConstSet__dtor	-	-	-	-	-
-45	LoopIndexedConstSet__deleting_dtor	-	-	-	-	-
 46	LoopIndexedInputSet__dtor	-	-	-	-	-
-47	LoopIndexedInputSet__deleting_dtor	-	-	-	-	-
 48	LoopIndexedOutputSet__dtor	-	-	-	-	-
-49	LoopIndexedOutputSet__deleting_dtor	-	-	-	-	-
 17	Lane__remapValue	-	-	-	-	-

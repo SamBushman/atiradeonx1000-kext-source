@@ -1,0 +1,6 @@
+#function	reason
+LoopRegister__deleting_dtor	3/3 blocks hit but the beqlr-taken edge (this==NULL, needs page zero mapped) was never exercised; needs a MAPZERO NULL-this run with a same-copy control (G Dec 18)
+LoopIndexedSet__deleting_dtor	3/3 blocks hit but the beqlr-taken edge (this==NULL, needs page zero mapped) was never exercised; needs a MAPZERO NULL-this run with a same-copy control (G Dec 18)
+LoopIndexedConstSet__deleting_dtor	3/3 blocks hit but the beqlr-taken edge (this==NULL, needs page zero mapped) was never exercised; needs a MAPZERO NULL-this run with a same-copy control (G Dec 18)
+LoopIndexedInputSet__deleting_dtor	3/3 blocks hit but the beqlr-taken edge (this==NULL, needs page zero mapped) was never exercised; needs a MAPZERO NULL-this run with a same-copy control (G Dec 18)
+LoopIndexedOutputSet__deleting_dtor	3/3 blocks hit but the beqlr-taken edge (this==NULL, needs page zero mapped) was never exercised; needs a MAPZERO NULL-this run with a same-copy control (G Dec 18)
