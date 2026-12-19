@@ -366,7 +366,7 @@ checkAllowedTexEnvModeEnum:
           }
           else {
             if (texEnvMode < (code *)0x2100) goto switchD_00016744_caseD_86da;
-            if ((code *)0x2100 < texEnvMode) {
+            if ((code *)0x2101 < texEnvMode) {   /* stock: cmplwi 0x2101; ble -> GL_DECAL (0x2101) allowed (#382) */
               matchesAllowedEnum = texEnvMode == (code *)0x8570;
               goto checkAllowedTexEnvModeEnum;
             }
@@ -4000,7 +4000,7 @@ checkAllowedTexEnvModeEnum:
           }
           else {
             if (envModeValue < (code *)0x2100) goto switchD_0001b7dc_caseD_86da;
-            if ((code *)0x2100 < envModeValue) {
+            if ((code *)0x2101 < envModeValue) {   /* stock 0x1ba54: cmplwi 0x2101; ble -> GL_DECAL (0x2101) allowed (#382) */
               enumAllowed = envModeValue == (code *)0x8570;
               goto checkAllowedTexEnvModeEnum;
             }
