@@ -3130,7 +3130,9 @@ callClearRegisterState:
           constantZ = 0;
           constantX = (float)((double)CONCAT44(0x43300000,convertLow) - DOUBLE_97c30a58);
           *(uint *)(loopStart + 0x1c) = *(uint *)(loopStart + 0x1c) & 0xfc7fffff | 0x1000000;
-          addConstantParamResult = _AddConstantParam(compileContext,0,1,0,constantX,0,0,0);
+          /* #360: _AddConstantParam is declared unprototyped (extern int f()) and takes the constant's raw float BITS in r7 (stock: stfs/lwz r7); a float
+     * argument was promoted to double, so r7/r8 carried the double's two words and the loop count became 2.25/2.5 -> 2 iterations. Pass the bits. */
+          addConstantParamResult = _AddConstantParam(compileContext,0,1,0,GH_F2U(constantX),0,0,0);
           *(undefined2 *)(loopStart + 0x22) = addConstantParamResult;
         }
         return isConstantLoop;
