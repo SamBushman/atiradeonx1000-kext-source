@@ -1,0 +1,11 @@
+#corpus	import symbol (as in smt_comp condition)	internal function (ledger name)	basis
+libGLProgrammability	__ZN12BindingTable19GetMaxUniformLengthEv	BindingTable__GetMaxUniformLength	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZN12BindingTable21GetMaxAttributeLengthEv	BindingTable__GetMaxAttributeLength	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZN12BindingTable25GetSizeActiveUserUniformsEv	BindingTable__GetSizeActiveUserUniforms	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZN12ParseOperandD1Ev	__ZN12ParseOperandD1Ev	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZN14TGenericLinker17getPPStreamStringEv	TGenericLinker__getPPStreamString	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZN14TGenericLinker24getShaderToProgramStringEv	TGenericLinker__getShaderToProgramString	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIPKcEEPcT_S8_RKS2_St20forward_iterator_tag	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC1ERKS3_	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)
+libGLProgrammability	__ZdlPv	__ZdlPv	nm of stock libGLProgrammability.dylib: symbol defined in-image at a ledger function address (not a dyld import)

@@ -501,6 +501,11 @@ def main():
     if os.path.exists(_kp):
         for q in read_tsv(_kp):
             if len(q) >= 2 and not q[0].startswith('#'): SMTKEEP.add((q[0], q[1]))
+    INTIMP = {}
+    _ii = os.path.join(cd, 'internal_imports.tsv')
+    if os.path.exists(_ii):
+        for q in read_tsv(_ii):
+            if len(q) >= 3 and not q[0].startswith('#'): INTIMP[(q[0], q[1])] = q[2]
     changed = True
     while changed and comp:
         changed = False
@@ -514,9 +519,15 @@ def main():
             if '=DIFF' in _m.group(1) and k not in acc: continue                # a conflicting real run blocks ingest unless classified fault-order only
             internal = []
             for tok in [t.strip() for t in cond.split(';') if t.strip()]:
-                if tok.startswith('import ') or tok.startswith('indirect call'): continue
+                if tok.startswith('indirect call'): continue
+                if tok.startswith('import '):
+                    _sym = tok[7:].split(':')[0].strip()
+                    if (k[0], _sym) in INTIMP: internal.append(INTIMP[(k[0], _sym)])   # coordinator Dec 18: an 'import' stub defined inside the image is an internal callee, not an external symbol
+                    continue
                 internal.append(tok.split('=')[0])
-            if all(fn.get((k[0], c)) is not None and fn[(k[0], c)]['state'] in CLOSED for c in internal):
+            _open = [c for c in internal if not (fn.get((k[0], c)) is not None and (fn[(k[0], c)]['state'] in CLOSED or fn[(k[0], c)]['state'] == 'DEVIATION-TESTED'))]
+            if _open and _m is not None and 'AGREE' in _m.group(1): f['notes'] = [n_ for n_ in f['notes'] if not n_.startswith('SMT EQUIVALENT conditional')] + ['SMT EQUIVALENT conditional on callee(s) not closed: %s (smt_comp proof treats them as identical; the callee bodies are not yet proven equal, so not counted closed)' % ', '.join(_open)]
+            if not _open:
                 f['state'] = 'PROVEN-SEMANTIC'; f['smt'] = 'EQUIVALENT-COMPOSITIONAL'
                 if _was_vd: f['notes'].append('supplementary evidence: the differential runs also close this row (VERIFIED-DIFFERENTIAL basis, run evidence above); label follows the strongest independent basis (SMT)')
                 f['evid'].append('Userspace/proof_inputs/smt_comp/results_%s.tsv' % k[0])
