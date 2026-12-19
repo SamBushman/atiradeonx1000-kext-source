@@ -610,6 +610,7 @@ def main():
         with open(os.environ.get('LEDGER_AUDIT') or os.path.join(PI, 'audit_cross_run_md5.tsv'), 'w') as _o:
             _o.write('#corpus\tfunction\tstate\tkind\tnon_matched_run_heads:stream_status\tstatuses\n')
             for f in sorted([x for x in fn.values() if x.get('lean')], key=lambda x: (x['corpus'], x['name'])): _o.write('\t'.join([f['corpus'], f['name'], f['state']] + list(f['lean'])) + '\n')
+            for f in sorted([x for x in fn.values() if x['state'] == 'VERIFIED-DIFFERENTIAL' and not x.get('covruns')], key=lambda x: (x['corpus'], x['name'])): _o.write('\t'.join([f['corpus'], f['name'], f['state'], 'NO-PER-RUN-COVERAGE', ','.join(sorted(r for r, _ in f['runs'])), '']) + '\n')   # closed on a differential run whose block coverage is not a per-run covout row: no per-run attribution
     # SMT DIFFERENT counterexamples later contradicted/explained by real runs (calibration of how far to trust a DIFFERENT): smt_comp/diff_explained.tsv corpus function reason evidence
     _dx = os.path.join(PI, 'smt_comp', 'diff_explained.tsv')
     if os.path.exists(_dx):
