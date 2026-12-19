@@ -1,0 +1,33 @@
+function	callee	stock_sites	head_sites	verdict
+TIntermBinary__compileNode	LIBCSTUB	6	6	(a) same count, present in head
+TIntermBinary__compileNode	__Z24GetPPStreamTypeForGLTypet	3	3	(a) same count, present in head
+TIntermBinary__compileNode	__ZN11ParseSymbol14AddDirectIndexEj	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN11ParseSymbol16SetParseTreeTypeEP5TType	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN11ParseSymbol17ResolveOpenGLTypeEv	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN11ParseSymbol7CatNameEPKc	4	4	(a) same count, present in head
+TIntermBinary__compileNode	__ZN12ParseOperand10AddSwizzleEh	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN12ParseOperand13ClearSwizzlesEv	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN12ParseOperand14AddDirectIndexEj	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN12ParseOperandC1ERKS_	3	3	(a) same count, present in head
+TIntermBinary__compileNode	__ZN12ParseOperandD1Ev	3	3	(a) same count, present in head
+TIntermBinary__compileNode	__ZN16ParseSymbolTable14processOperandEP12ParseOperand	5	5	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler12AddOperationEPP12ParseOperandP18_PPStreamOperationPKcj	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler12newTemporaryEP5TType	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler13equalOperandsEP5TTypePP12ParseOperandS4_b	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler14getArrayOffsetEP12ParseOperand	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler14newAddressTempEv	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand	5	5	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand	8	8	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_S2_	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler22getConstantAsSourceVarEP9constDatajt	2	2	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler30newIndirectOperandFromConstantEP12ParseOperandP5TType	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZN17TPPStreamCompiler5errorEbPKcS1_z	5	6	(a) D34: +1 error call (#377 dynamic-index diagnostic)
+TIntermBinary__compileNode	__ZNK12ParseOperand10GetSwizzleEj	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZNK12ParseOperand14GetLogicalSizeEv	3	2	(a) compiler cross-jump: the head merges the common tail of two sites (0x9cc: lwz r3,0(r25); b 0x112c) into the one call at 0x112c (r25 = operand slot, r4=r25 -> AddOperation(this,r25,hdr)); same semantics; stock sites 97bbeda8, 97bbef28, 97bbf4d0
+TIntermBinary__compileNode	__ZNK12ParseOperand8IsMatrixEv	1	1	(a) same count, present in head
+TIntermBinary__compileNode	__ZdlPv	3	3	(a) same count, present in head
+TIntermBinary__compileNode	bctrl	33	33	(a) same count, present in head
+TIntermBinary__compileNode	gl2_isUniformChain	0	2	(a) D17 (member of a uniform structure) + D34 check
+TIntermBinary__compileNode	gl2_uniformFieldType	0	1	(a) D17
+TIntermBinary__compileNode	gl2_vtableHas	0	1	(a) D34

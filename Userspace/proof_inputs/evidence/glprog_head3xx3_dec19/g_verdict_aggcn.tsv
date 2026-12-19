@@ -1,0 +1,48 @@
+function	callee	stock_sites	head_sites	verdict
+TIntermAggregate__compileNode	LIBCSTUB	14	14	(a) same count, present in head
+TIntermAggregate__compileNode	PPStreamAddLabel	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__Z24GetPPStreamTypeForGLTypet	2	2	(a) same count, present in head
+TIntermAggregate__compileNode	__Z4sizeP1Q	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__Z5fetchP1Q	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__Z5storeP1QPv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN12ParseOperand11isWriteableEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN12ParseOperandC1ERKS_	3	3	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN12ParseOperandD1Ev	6	7	(a) D18: +1 (the copy temporary is destroyed after the assignOperands)
+TIntermAggregate__compileNode	__ZN13FunctionTable10getFirstOpEi	2	2	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable10setFirstOpEij	2	2	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable11addFunctionEPKc	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable12findFunctionEPKc	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable12setNumParamsEii	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable12setReturnValEib	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable8setEmptyEib	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN13FunctionTable9setLastOpEij	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN16ParseSymbolTable14processOperandEP12ParseOperand	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler12AddOperationEPP12ParseOperandP18_PPStreamOperationPKcj	3	3	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler12newTemporaryEP5TType	1	2	(a) D18: +1 (fresh temporary for the return value)
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b	4	5	(a) D18: stock 4 sites all present in head + 1 new copy site (head call at +0x10a0)
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler14newReturnValueEP5TTypePKc	2	2	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler18LastOperationIndexEv	5	5	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler19getOperandAsDestVarEP12ParseOperand	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler21getOperandAsSourceVarEP12ParseOperand	8	8	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	4	4	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler5errorEbPKcS1_z	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler6getMVPEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler8newParamEP5TTypePKci	3	3	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler9constructEP5TTypePP12ParseOperandi	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN17TPPStreamCompiler9getVertexEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19getCurrentNumParamsEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19getCurrentParamListEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19getLastParamOpIndexEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19setCurrentNumParamsEi	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19setCurrentParamListEPP12ParseOperand	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack19setLastParamOpIndexEi	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack3popEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack4pushEPKc	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZN18ParseFunctionStack7currentEv	2	2	(a) same count, present in head
+TIntermAggregate__compileNode	__ZNK12ParseOperand14GetLogicalSizeEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZNK18ParseFunctionStack5emptyEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZNK5TType17getCompleteStringEv	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE4_Rep10_M_destroyERKS2_	1	1	(a) same count, present in head
+TIntermAggregate__compileNode	__ZdlPv	6	7	(a) D18: +1 (operator delete of that temporary)
+TIntermAggregate__compileNode	bctrl	30	30	(a) same count, present in head
+TIntermAggregate__compileNode	gl2_tempFloorRaise	0	1	(a) D19 (STOCK-BUG FIX, function-body temporary floor; part_011.c:3376)
