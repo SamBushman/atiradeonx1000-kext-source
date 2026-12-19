@@ -1,0 +1,962 @@
+## FULL corpus rev10 -> rev12: 9416 rows, 501 changed
+SAME-FLOW -> SAME-FLOW	7025
+UNRESOLVED -> UNRESOLVED	761
+DIFFERENT -> DIFFERENT	473
+SAME-LOOP -> SAME-LOOP	299
+DIFFERENT -> SAME-FLOW	260  [changed]
+UNPAIRED -> UNPAIRED	192
+DIFFERENT -> UNRESOLVED	123  [changed]
+SAME-LOOP-INIT -> SAME-LOOP-INIT	105
+DIFFERENT-EXTRA -> DIFFERENT-EXTRA	60
+SAME-FLOW -> UNRESOLVED	33  [changed]
+SAME-FLOW -> DIFFERENT	27  [changed]
+DIFFERENT -> DIFFERENT-EXTRA	12  [changed]
+DIFFERENT -> SAME-LOOP-INIT	10  [changed]
+SAME-LOOP-INIT -> UNRESOLVED	7  [changed]
+SAME-LOOP-INIT -> SAME-FLOW	6  [changed]
+DIFFERENT -> SAME-LOOP	6  [changed]
+SAME-FLOW -> SAME-LOOP-INIT	4  [changed]
+SAME-LOOP-INIT -> DIFFERENT	3  [changed]
+SAME-LOOP -> UNRESOLVED	2  [changed]
+UNRESOLVED -> SAME-LOOP-INIT	2  [changed]
+UNRESOLVED -> DIFFERENT	2  [changed]
+UNRESOLVED -> SAME-FLOW	1  [changed]
+UNRESOLVED -> SAME-LOOP	1  [changed]
+SAME-FLOW -> SAME-LOOP	1  [changed]
+SAME-FLOW -> DIFFERENT-EXTRA	1  [changed]
+
+### DIFFERENT -> SAME-FLOW (260)
+GA	__DecodePixelFormat
+GA	__GetBlitter
+GA	__LockSurface
+GA	__Start
+GA	__WaitSurface
+GA	_fillTextureWithPattern
+GLDriver	Block__clone
+GLDriver	Block__createEntryExitInsts
+GLDriver	Block__dtor
+GLDriver	Block__dtor_ea270
+GLDriver	BreakBlock__clone
+GLDriver	Compiler__createFromRequest
+GLDriver	Compiler__createFromRequest_da0c0
+GLDriver	Compiler__init_e1920
+GLDriver	Compiler__init_e1a48
+GLDriver	Compiler__setHardwareFamily
+GLDriver	ContinueBlock__clone
+GLDriver	EncoderState__init
+GLDriver	EncoderState__init_e33cc
+GLDriver	ExportSlot__clone
+GLDriver	ExportSlot__ctor_12622c
+GLDriver	ExportSlot__ctor_126378
+GLDriver	ExportValue__ctor_124e68
+GLDriver	ExportValue__ctor_1250dc
+GLDriver	FixedValue__clone
+GLDriver	FixedValue__ctor_1245a8
+GLDriver	FixedValue__ctor_124724
+GLDriver	FuncEndBlock__clone
+GLDriver	HashTable__insert
+GLDriver	ILReader__ctor_e5570
+GLDriver	ILReader__ctor_e59f0
+GLDriver	IRBinary__new_1081c0
+GLDriver	IRCmp1S__ctor_10a620
+GLDriver	IRCmp1S__ctor_10a6bc
+GLDriver	IRCmp2__ctor_107fd0
+GLDriver	IRCmp2__ctor_1080e0
+GLDriver	IRImmedConstBuff__new_109b74
+GLDriver	IRInst__convertCompareToBinaryAlu
+GLDriver	IRInst__ctor_10502c
+GLDriver	IRInst__ctor_1051b0
+GLDriver	IRInst__foldConstantFactor
+GLDriver	IRInst__newOpcode8c
+GLDriver	IRInst__setOperandSourceRaw
+GLDriver	IRKill2__ctor_107f38
+GLDriver	IRKill2__ctor_108b54
+GLDriver	IRLoadConst__ctor_109614
+GLDriver	IRLoadConst__ctor_1096bc
+GLDriver	IRLoadConst__ctor_109938
+GLDriver	IRLoadConst__ctor_1099dc
+GLDriver	IRLoadConst__vslot41
+GLDriver	IRLoadConst__vslot43
+GLDriver	IRLoadConst__vslot45
+GLDriver	IRLoadConst__vslot47
+GLDriver	IRLoadConst__vslot49
+GLDriver	IRLoadConst__vslot51
+GLDriver	IRLoadConst__vslot53
+GLDriver	IRLoadConst__vslot55
+GLDriver	IRLoadConst__vslot57
+GLDriver	IRLoadConst__vslot59
+GLDriver	IRLoadConst__vslot61
+GLDriver	IRLoadConst__vslot63
+GLDriver	IRLoadConst__vslot65
+GLDriver	IRLoadConst__vslot67
+GLDriver	IRLoadConst__vslot69
+GLDriver	IRLoadConst__vslot71
+GLDriver	IRLoadConst__vslot73
+GLDriver	IRLoadConst__vslot75
+GLDriver	IRLoadConst__vslot77
+GLDriver	IRLoadConst__vslot79
+GLDriver	IRLoadTemp__new_109480
+GLDriver	IRLoadVertex__ctor_109764
+GLDriver	IRLoadVertex__ctor_10988c
+GLDriver	IRLoadVertex__new_109810
+GLDriver	IRLoopStart__ctor_10a474
+GLDriver	IRLoopStart__ctor_10a50c
+GLDriver	IRMov__new_1084b8
+GLDriver	IRTextureFetch__ctor_1074e0
+GLDriver	IRTextureFetch__ctor_10764c
+GLDriver	IRTextureFetch__new
+GLDriver	IRTrinary__new_108350
+GLDriver	IRUnary__new_107df4
+GLDriver	IRVertexFetch__new
+GLDriver	IRZeroary__new
+GLDriver	IfFooterStatic__clone
+GLDriver	IfFooter__clone
+GLDriver	IfFooter__ctor_12e56c
+GLDriver	IfHeaderStatic__clone
+GLDriver	IfHeader__clone
+GLDriver	IfHeader__ctor_ea530
+GLDriver	IfHeader__ctor_ea600
+GLDriver	ImmedConstBuffer__clone
+GLDriver	ImmedConstBuffer__vslot15
+GLDriver	ImmedConstBuffer__vslot167
+GLDriver	ImmedConstBuffer__vslot187
+GLDriver	ImmedConstBuffer__vslot191
+GLDriver	ImmedConstBuffer__vslot23
+GLDriver	ImmedConstBuffer__vslot235
+GLDriver	ImmedConstBuffer__vslot283
+GLDriver	ImmedConstBuffer__vslot35
+GLDriver	ImmedConstBuffer__vslot39
+GLDriver	ImmedConstBuffer__vslot67
+GLDriver	ImmedConstBuffer__vslot71
+GLDriver	ImmedConstBuffer__vslot79
+GLDriver	ImmedConstBuffer__vslot83
+GLDriver	Interpolator__vslot10
+GLDriver	KhanPs__ctor_128fd0
+GLDriver	KhanPs__ctor_129130
+GLDriver	KhanVs__ctor_12a578
+GLDriver	KhanVs__ctor_12a6c0
+GLDriver	MachineAssembler__dtor_19deb0
+GLDriver	MachineAssembler__dtor_19df54
+GLDriver	PostLoopFooter__clone
+GLDriver	PostLoopFooter__ctor_ea828
+GLDriver	PostLoopFooter__ctor_eb3c8
+GLDriver	PostPack__runPass
+GLDriver	PrimitiveIndex__ctor_12499c
+GLDriver	PrimitiveIndex__ctor_125db8
+GLDriver	Program__appendLoadFa
+GLDriver	Program__createIfBlock
+GLDriver	Program__getDominatorInfo
+GLDriver	Program__getOrCreateLandingBlock
+GLDriver	Program__insertEntryInst
+GLDriver	Program__insertMemLoadFbAfter
+GLDriver	Program__prependLoad79
+GLDriver	R520VMachineAssembler__getOrCreateConstantZeroInst
+GLDriver	ResourceModel__vslot32
+GLDriver	Resource__clone
+GLDriver	Scheduler__createNode
+GLDriver	StandardIndex__ctor_124b24
+GLDriver	StandardIndex__ctor_124c94
+GLDriver	TempValue__clone
+GLDriver	TypedValueArray__createWrapping
+GLDriver	VRegInfo__new_127994
+GLDriver	ValueKey__insertTempCopyOfOperand
+GLDriver	ValueKey__rewriteAsBinaryOfOperands
+GLDriver	ValueKey__rewriteAsMovOfOperand
+GLDriver	ValueKey__rewriteAsMovOfOperandLane
+GLDriver	ValueKey__rewriteAsMovOfOperandWithScale
+GLDriver	ValueKey__setOperandFromValueKey
+GLDriver	VertexRegister__clone
+GLDriver	_gldCreateQuery
+GLDriver	_gldGetInteger
+GLDriver	_gldTestMemoryPluginData
+GLDriver	arbDeclareVariable
+GLDriver	arbParseResultBinding
+GLDriver	arbParseSwizzleSuffix
+GLDriver	arbParseVariableName
+GLDriver	arbfpLookupKeyword
+GLDriver	arbfpProgramString
+GLDriver	atifsAddTextureOp
+GLDriver	dxt1DecodeColorIndex
+GLDriver	evaluateConstantComparison
+GLDriver	evsAllocLocalConstantRegisters
+GLDriver	evsAllocLocalRegisters
+GLDriver	extvsAllocConstantRegisters
+GLDriver	extvsAllocTempRegisters
+GLDriver	extvsAppendInstruction
+GLDriver	extvsAssignVertexInputs
+GLDriver	extvsEmitMad
+GLDriver	extvsEncodeSourceOperand
+GLDriver	ffpsBuildAlphaSourceOperand
+GLDriver	ffpsBuildRgbSourceOperand
+GLDriver	ffvpAllocTempRegister
+GLDriver	ffvpAnalyzeLightState
+GLDriver	ffvpEmitFogPassThrough
+GLDriver	ffvpEmitReflectionVector
+GLDriver	ffvpResolveMaterialSource
+GLDriver	floatToHalfBits
+GLDriver	gldAllocAndUploadConstants
+GLDriver	gldEmitTclModeRegs
+GLDriver	gldEnterInternalDrawState
+GLDriver	gldFogColorChannelByte
+GLDriver	gldLeaveInternalDrawState
+GLDriver	gldMarkProgramsDirtyByFlag
+GLDriver	gldPixelUnitBytes
+GLDriver	gldRebindCurrentProgram
+GLDriver	gldReselectProgramStream
+GLDriver	gldValidateAlphaBlendEarlyZ
+GLDriver	gldValidateCullFace
+GLDriver	gldValidateDepthTest
+GLDriver	gldValidatePointSize
+GLDriver	gldValidatePolygonMode
+GLDriver	gldValidateVertexProgramState
+GLDriver	gld_applyPbufferToRenderFlags
+GLDriver	gld_applySampleConfiguration
+GLDriver	gld_bufferEnumToIndex
+GLDriver	gld_buildVertexStreamCache
+GLDriver	gld_buildVertexStreamLayout
+GLDriver	gld_classifyOperand
+GLDriver	gld_classifyTextureVariant
+GLDriver	gld_clearStreamBuffers
+GLDriver	gld_compileILProgram
+GLDriver	gld_computePixelStoreLayout
+GLDriver	gld_computePointSizePixels
+GLDriver	gld_decodeProgramInterface
+GLDriver	gld_drawArraysDirect
+GLDriver	gld_emitClearColorPacket
+GLDriver	gld_encodePixelFormatFlags
+GLDriver	gld_getTextureFormatInfo
+GLDriver	gld_needsMultisampleResolve
+GLDriver	gld_reserveDrawSpace
+GLDriver	gld_resetRasterStateForInternalDraw
+GLDriver	gld_selectTextureHardwareFormat
+GLDriver	gld_setIntegerEngineParam
+GLDriver	gld_updateTexCombinerState
+GLDriver	gld_validatePixelFormat
+GLDriver	ilCopyInstructionRemapped
+GLDriver	psnDecAnyPartialSourceIsReg
+GLDriver	psnDecEncodeHwWords
+GLDriver	psnDecReplaceSourceAddress
+GLDriver	psnDecTrySwapAddressSlots
+GLDriver	psnEncodeHwProgramPhased
+GLDriver	psnPlanPhases
+GLDriver	psnRaReleaseUse
+GLDriver	recordGetSourceSelect
+GLDriver	recordGetWriteEnable
+GLDriver	scCreate
+GLDriver	scDumpPixelProgram
+GLEngine	_glGetColorTableParameterfv_Exec
+GLEngine	_glGetColorTableParameteriv_Exec
+GLEngine	_glGetCombinerOutputParameterfvNV_Exec_body
+GLEngine	_glGetCombinerOutputParameterivNV_Exec_body
+GLEngine	_glGetMapdv_Exec
+GLEngine	_glGetMapfv_Exec
+GLEngine	_glGetMapiv_Exec
+GLEngine	_glGetString_Exec
+GLEngine	_glMap1d_Exec
+GLEngine	_glMap1f_Exec
+GLEngine	_glMap2d_Exec
+GLEngine	_glMap2f_Exec
+GLEngine	_glTexEnvfv_Exec
+GLEngine	_glTexEnvi_Exec
+GLEngine	_glTexEnviv_Exec
+GLEngine	_gleFlushPrimitiveTCLRDirtyFunc
+GLEngine	_gleSelectPixelExtractFunc
+GLEngine	_gleSelectPixelInsertFunc
+GLEngine	_gleStoreDataElementNO
+VA	ava_display_refresh
+libGLProgrammability	_InterpreterRasterOpMachine_LogicOp
+libGLProgrammability	__Z28read_encoded_value_with_basehjPKhPj
+libGLProgrammability	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag
+libGLProgrammability	__ZNSs4_Rep10_M_destroyERKSaIcE
+libGLProgrammability	__ZNSs4_Rep9_S_createEmRKSaIcE
+libGLProgrammability	__ZNSs6assignERKSs
+libGLProgrammability	__ZNSs7reserveEm
+libGLProgrammability	__ZNSs9_M_mutateEmmm
+libGLProgrammability	__ZNSt11logic_errorC4ERKSs
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs
+libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_EPKS3_RKS6_
+libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_
+libGLProgrammability	__ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_
+libGLProgrammability	__cxxabiv1____terminate
+libGLProgrammability	_read_encoded_value_with_base_97c1a468
+libGLProgrammability	_read_encoded_value_with_base_97c1c498
+libGLProgrammability	getOpenGLTypeFromTType
+libGLProgrammability	std____default_alloc_template_true_0___allocate
+libGLProgrammability	std__allocator_char___allocate
+libGLProgrammability	std__set_new_handler
+libGLProgrammability	std__set_terminate
+libGLProgrammability	std__set_unexpected
+
+### DIFFERENT -> UNRESOLVED (123)
+GA	__AllocateSurface
+GA	_radeonCopy
+GA	_radeonCopyRegionBody
+GLDriver	Block__flattenAndRebuildAddMulTree
+GLDriver	HashTable__insert_1950e0
+GLDriver	HwLimits__buildInterferenceGraph
+GLDriver	ILReader__decodeInstruction
+GLDriver	IRInst__reduceTernaryToBinary
+GLDriver	Inst__collapseAddOfMulToMad
+GLDriver	Inst__collapseAssociativeChain_00156d48
+GLDriver	Inst__collapseMulSplatByDotOnes
+GLDriver	Inst__distributeResultScale
+GLDriver	Inst__foldOutputScaleIntoConstants
+GLDriver	Inst__foldPowOfConstant
+GLDriver	Inst__reassociate_14e6e4
+GLDriver	InterferenceGraph__addNodes
+GLDriver	InterferenceGraph__ctor_136ec4
+GLDriver	InterferenceGraph__ctor_13719c
+GLDriver	InterferenceGraph__growNodeArray
+GLDriver	Interpolator__ctor_125350
+GLDriver	Interpolator__ctor_1257b0
+GLDriver	PostPack__canMoveLane
+GLDriver	PostPack__remapRootUsers_0014375c
+GLDriver	Program__buildBlockArrayByKey
+GLDriver	Program__combineInstPairs_0013fc38
+GLDriver	Program__computeHoistWeights
+GLDriver	Program__detachRegion
+GLDriver	Program__dtor_ecfac
+GLDriver	Program__dtor_ed124
+GLDriver	Program__eliminateDeadInstsAndRecountUses
+GLDriver	Program__eliminatePhiCopies
+GLDriver	Program__expandSpecialDestinations
+GLDriver	Program__findOrCreateConstInst
+GLDriver	Program__foldConstantIfRegion
+GLDriver	Program__foldUselessPhis
+GLDriver	Program__hoistInstructions
+GLDriver	Program__insertPhiNodes
+GLDriver	Program__isRegionTrivial
+GLDriver	Program__removeUnreachableBlocks
+GLDriver	Program__scanUsevectorChains
+GLDriver	Program__splitCriticalEdges
+GLDriver	R300SchedModel__tryRewriteConsumerSelects
+GLDriver	R300VSchedModel__vslot27
+GLDriver	RegAlloc__findFreeSpillSlot
+GLDriver	RegAlloc__run
+GLDriver	Scheduler__buildDependencyGraph
+GLDriver	Scheduler__packDotProductCandidates
+GLDriver	Scheduler__scheduleBlock
+GLDriver	Scheduler__tryReuseLoopIndexLoad
+GLDriver	TypedValueArray__createForType
+GLDriver	ValueKey__setLiteralVec4Operand
+GLDriver	ValueKey__splitMadIntoMulAdd
+GLDriver	_gldChoosePixelFormat
+GLDriver	atifsFreeShader
+GLDriver	atifsReplayColorAlphaOps
+GLDriver	dxtDecompressImage
+GLDriver	evsAssignVertexInputs
+GLDriver	evsFoldConstantMoves
+GLDriver	extvsCreateSymbol
+GLDriver	extvsOptimizeProgram
+GLDriver	ffpsEmitTexEnvCombine
+GLDriver	ffvpBuildProgram
+GLDriver	ffvpEmitClipPosition
+GLDriver	ffvpEmitFogDistance
+GLDriver	ffvpEmitFogExp
+GLDriver	ffvpEmitFogExp2
+GLDriver	ffvpEmitFogLinear
+GLDriver	ffvpEmitProjectedPosition
+GLDriver	ffvpEmitTexCoordGen
+GLDriver	ffvpSetupVertexOutputRouting
+GLDriver	fpilEmitMoveFromTemp
+GLDriver	fragmentTranslateAll
+GLDriver	fragmentTranslateArithmetic
+GLDriver	fragmentTranslateAtn
+GLDriver	fragmentTranslateIf
+GLDriver	fragmentTranslateMod
+GLDriver	fragmentTranslateRep
+GLDriver	fragmentTranslateRfl
+GLDriver	fragmentTranslateRfr
+GLDriver	fragmentTranslateScalarMathBody
+GLDriver	fragmentTranslateSel
+GLDriver	glCopyTexSubImage_impl
+GLDriver	gldSetProgramStreamMode
+GLDriver	gld_buildSmoothPointMask
+GLDriver	gld_deleteContextProgramObjects
+GLDriver	gld_drawVertexArray
+GLDriver	gld_emitPrimitiveVertices
+GLDriver	gld_emitProgramConstantUpdates
+GLDriver	gld_expandPixelFormatVariants
+GLDriver	gld_uploadProgramStateConstants
+GLDriver	gld_validateDirtyState
+GLDriver	gld_validateFramebuffer
+GLDriver	parseDecimalDouble
+GLDriver	pass_color_graph
+GLDriver	psnDecodedToProgram
+GLDriver	recordLinkSourceToDefinition
+GLDriver	recordPickNextToEmit
+GLDriver	recordPlanDestination
+GLDriver	recordProgramAllocateAndEmit
+GLDriver	recordRetireBindings
+GLEngine	_glBufferData_Exec_body
+GLEngine	_glTexEnvf_Exec
+GLEngine	_gleBuildVertexFuncNO
+GLEngine	_gleGetState
+VA	ava_setup_subpicture
+libGLProgrammability	OutputAggregate
+libGLProgrammability	OutputConstantUnion
+libGLProgrammability	ParseAggregate
+libGLProgrammability	TGenericLinker__BuildSymbolTableList
+libGLProgrammability	TGenericLinker__CreateFromStreamWithSymbolTableUpdate
+libGLProgrammability	TGenericLinker__FindChunkDelta
+libGLProgrammability	TGenericLinker__OptimizeFunctionIO
+libGLProgrammability	TGenericLinker__RemoveExtraVertexOutputs
+libGLProgrammability	TGenericLinker__RemoveUnreachableFunctions
+libGLProgrammability	TIntermediate__addBinaryMath
+libGLProgrammability	TIntermediate__addUnaryMath
+libGLProgrammability	TPPStreamCompiler__constructFromOperand
+libGLProgrammability	TParseContext__lValueErrorCheck
+libGLProgrammability	_DumpTokenStream
+libGLProgrammability	_FlattenIfs
+libGLProgrammability	_RegistersCleanup
+libGLProgrammability	_UnrollConstantLoopsSimple
+libGLProgrammability	_updateExtensionBehavior
+
+### SAME-FLOW -> UNRESOLVED (33)
+GLDriver	KhanVs__vslot9_createCompareInst
+GLDriver	Program__emitInputMerge
+GLDriver	arbIrPrintSourceOperand
+GLDriver	atifsEmitDestinationOperand
+GLDriver	evsEncodeSource
+GLDriver	extvsTranslateShaderObject
+GLDriver	ffvpEmitPointSizeAttenuation
+GLDriver	gld_emitInstructionTokens
+GLDriver	gld_gatherProgramConstants
+GLDriver	gld_scanProgramTokens
+GLDriver	ildisPrintRegisterType
+GLDriver	ildisPrintResultModifiers
+GLDriver	programFillStateConstants
+GLEngine	_glInterleavedArrays_Exec
+GLEngine	_gleLFSParse
+VA	ava_build_block_grid
+libGLProgrammability	PrintAttribute
+libGLProgrammability	PrintOutput
+libGLProgrammability	PrintParam
+libGLProgrammability	TParseContext__constructorErrorCheck
+libGLProgrammability	TParseContext__parseVectorFields
+libGLProgrammability	TType__buildMangledName
+libGLProgrammability	_AddConstantParam
+libGLProgrammability	_AddOpToJumpTable
+libGLProgrammability	_Blockify
+libGLProgrammability	_PPCRasterOpMachine_DepthAndStencilTestRTCAV
+libGLProgrammability	_PPEmulatorProgramConvertFromPPStream
+libGLProgrammability	_PPParserParseOperation
+libGLProgrammability	_PPParserPreprocessString
+libGLProgrammability	_PPStreamFindDuplicateChunk
+libGLProgrammability	_glpDisassemble1Op
+libGLProgrammability	_glpPPDisassemble
+libGLProgrammability	_glpWriteSourceOperandType
+
+### SAME-FLOW -> DIFFERENT (27)
+GLDriver	ILReader__nextInstruction
+GLDriver	IRInst__computeSourceReadMask
+GLDriver	IRInst__swapCompareOperands
+GLDriver	Inst__rewriteSetOpcodesWithLiterals
+GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination
+GLDriver	ValueKey__createLaneRecordsByOpcode
+GLDriver	arbProgramIrToText
+GLDriver	arbfpFetchParameterValue
+GLDriver	atifsCompileCurrentShader
+GLDriver	glAccum_impl
+GLDriver	gldPackColorForSurfaceFormat
+GLDriver	gld_buildTextureHardwareState
+GLDriver	gld_emitFormatConvertTokens
+GLDriver	ildisPrintAnisoMode
+GLDriver	ildisPrintCmpVal
+GLDriver	ildisPrintElementFormat
+GLDriver	ildisPrintInstruction
+GLDriver	ildisPrintMatrixMode
+GLDriver	ildisPrintRelop
+GLDriver	ildisPrintResourceType
+GLDriver	ildisPrintUsage
+GLDriver	psnFormatAlphaSource
+GLDriver	psnFormatRgbSource
+GLDriver	vsdisPrintOutputMapping
+GLEngine	_gleTestObject
+libGLProgrammability	_InstructionAdd
+libGLProgrammability	_execute_stack_op
+
+### DIFFERENT -> DIFFERENT-EXTRA (12)
+GLDriver	FudoPs__peepholeCombine
+GLDriver	Inst__collapseAlgebraic_00158264
+GLDriver	Inst__mergeMulWithSharedConstant_001541f0
+GLDriver	Scheduler__run
+GLDriver	glReadPixels_impl
+GLDriver	vsDisassembleToString
+GLDriver	vsDisassembleVertexProgram
+VA	ava_end_picture
+libGLProgrammability	TIntermUnary__compileNode
+libGLProgrammability	TParseContext__addConstVectorNode
+libGLProgrammability	TParseContext__arraySetMaxSize
+libGLProgrammability	TParseContext__extensionErrorCheck
+
+### DIFFERENT -> SAME-LOOP-INIT (10)
+GLDriver	Block__moveProducersBefore
+GLDriver	IRInst__cloneIfPresub
+GLDriver	Inst__collapseMulOfExps
+GLDriver	Program__collectRewriteCandidates_00139d40
+GLDriver	ValueKey__foldDotOfSplatsIntoAdd
+GLDriver	ValueKey__rewriteAsAdd
+GLDriver	arbParseDestRegister
+GLDriver	gld_drawPixelsFromClientSurface
+GLDriver	pass_height_reduction
+GLDriver	pass_rewrite
+
+### SAME-LOOP-INIT -> UNRESOLVED (7)
+GLDriver	Program__groupLoadsIntoProjections
+GLDriver	Program__orderBlocksByDfs
+GLDriver	gldGrowProgramHashTable
+GLEngine	_PPEmulatorProgramSetupHandlesFromPPStream
+GLEngine	_gleLoadDataElementNO
+GLEngine	_gleSetupAndDrawArraysOrElementsOutOfLine_ListExec
+libGLProgrammability	TPPStreamCompiler__newIndirectOperandFromConstant
+
+### SAME-LOOP-INIT -> SAME-FLOW (6)
+GLDriver	ValueKey__rewriteAsMovOfReplacement
+GLDriver	ValueKey__rewriteAsMovOfValueKey
+GLDriver	ValueKey__rewriteAsMovOfVec4Constant
+GLDriver	gldMarkAllProgramsDirty
+GLEngine	_glePPLogParam
+GLEngine	_gleSetArrayLoadAddressNO
+
+### DIFFERENT -> SAME-LOOP (6)
+GLDriver	IRInst__replaceWithMovOfSource
+GLDriver	Program__collapseIfRegion
+GLDriver	Scheduler__findOrCreateExternalNode
+GLDriver	gld_validateStreamState
+GLDriver	pass_sched_preprocess_and_schedule_inst
+GLDriver	recordRegisterIsAssignable
+
+### SAME-FLOW -> SAME-LOOP-INIT (4)
+GLDriver	vsDisasmDestOperand
+GLDriver	vsDisasmMathOpcode
+GLDriver	vsDisasmVectorOpcode
+libGLProgrammability	yylex
+
+### SAME-LOOP-INIT -> DIFFERENT (3)
+GLDriver	Program__insertExitMarkerAndFlagBlocks
+GLDriver	Program__trimOutputChain
+GLDriver	gldLookupProgramVariant
+
+### SAME-LOOP -> UNRESOLVED (2)
+GLDriver	gld_emitUnitObjectPackets
+GLEngine	_gleVAClipLine
+
+### UNRESOLVED -> SAME-LOOP-INIT (2)
+GLDriver	pass_minreg_order
+libGLProgrammability	yy_get_next_buffer
+
+### UNRESOLVED -> DIFFERENT (2)
+libGLProgrammability	_EmulateOp
+libGLProgrammability	_glpPPShaderToProgramString
+
+### UNRESOLVED -> SAME-FLOW (1)
+GLEngine	_glColorSubTable_Comp
+
+### UNRESOLVED -> SAME-LOOP (1)
+GLDriver	arbIrPrintTextureOperand
+
+### SAME-FLOW -> SAME-LOOP (1)
+GLDriver	recordIsSchedulable
+
+### SAME-FLOW -> DIFFERENT-EXTRA (1)
+GLDriver	IRInst__createCompareConstInst
+
+## FULL corpus, only rows with a decoded data/table word in either image: 327 rows, 139 changed
+SAME-FLOW -> SAME-FLOW	127
+DIFFERENT -> DIFFERENT	44
+DIFFERENT -> UNRESOLVED	34  [changed]
+DIFFERENT -> SAME-FLOW	31  [changed]
+SAME-FLOW -> UNRESOLVED	31  [changed]
+SAME-FLOW -> DIFFERENT	27  [changed]
+UNRESOLVED -> UNRESOLVED	8
+SAME-LOOP-INIT -> SAME-LOOP-INIT	8
+SAME-FLOW -> SAME-LOOP-INIT	4  [changed]
+DIFFERENT -> DIFFERENT-EXTRA	4  [changed]
+SAME-LOOP-INIT -> SAME-FLOW	2  [changed]
+UNRESOLVED -> DIFFERENT	2  [changed]
+SAME-LOOP-INIT -> UNRESOLVED	1  [changed]
+UNRESOLVED -> SAME-LOOP	1  [changed]
+SAME-FLOW -> SAME-LOOP	1  [changed]
+SAME-FLOW -> DIFFERENT-EXTRA	1  [changed]
+SAME-LOOP -> SAME-LOOP	1
+
+### DIFFERENT -> UNRESOLVED (34)
+GLDriver	ILReader__decodeInstruction
+GLDriver	_gldChoosePixelFormat
+GLDriver	dxtDecompressImage
+GLDriver	evsAssignVertexInputs
+GLDriver	evsFoldConstantMoves
+GLDriver	extvsOptimizeProgram
+GLDriver	ffvpEmitTexCoordGen
+GLDriver	gld_drawVertexArray
+GLDriver	gld_emitProgramConstantUpdates
+GLDriver	gld_uploadProgramStateConstants
+GLDriver	gld_validateFramebuffer
+GLDriver	psnDecodedToProgram
+GLEngine	_glBufferData_Exec_body
+GLEngine	_glTexEnvf_Exec
+GLEngine	_gleBuildVertexFuncNO
+GLEngine	_gleGetState
+libGLProgrammability	OutputAggregate
+libGLProgrammability	OutputConstantUnion
+libGLProgrammability	ParseAggregate
+libGLProgrammability	TGenericLinker__BuildSymbolTableList
+libGLProgrammability	TGenericLinker__CreateFromStreamWithSymbolTableUpdate
+libGLProgrammability	TGenericLinker__FindChunkDelta
+libGLProgrammability	TGenericLinker__OptimizeFunctionIO
+libGLProgrammability	TGenericLinker__RemoveExtraVertexOutputs
+libGLProgrammability	TGenericLinker__RemoveUnreachableFunctions
+libGLProgrammability	TIntermediate__addBinaryMath
+libGLProgrammability	TIntermediate__addUnaryMath
+libGLProgrammability	TPPStreamCompiler__constructFromOperand
+libGLProgrammability	TParseContext__lValueErrorCheck
+libGLProgrammability	_DumpTokenStream
+libGLProgrammability	_FlattenIfs
+libGLProgrammability	_RegistersCleanup
+libGLProgrammability	_UnrollConstantLoopsSimple
+libGLProgrammability	_updateExtensionBehavior
+
+### DIFFERENT -> SAME-FLOW (31)
+GLDriver	_gldGetInteger
+GLDriver	evaluateConstantComparison
+GLDriver	extvsAssignVertexInputs
+GLDriver	gld_buildVertexStreamCache
+GLDriver	gld_buildVertexStreamLayout
+GLDriver	gld_compileILProgram
+GLDriver	psnDecEncodeHwWords
+GLEngine	_glGetColorTableParameterfv_Exec
+GLEngine	_glGetColorTableParameteriv_Exec
+GLEngine	_glGetCombinerOutputParameterfvNV_Exec_body
+GLEngine	_glGetCombinerOutputParameterivNV_Exec_body
+GLEngine	_glGetMapdv_Exec
+GLEngine	_glGetMapfv_Exec
+GLEngine	_glGetMapiv_Exec
+GLEngine	_glGetString_Exec
+GLEngine	_glMap1d_Exec
+GLEngine	_glMap1f_Exec
+GLEngine	_glMap2d_Exec
+GLEngine	_glMap2f_Exec
+GLEngine	_glTexEnvfv_Exec
+GLEngine	_glTexEnvi_Exec
+GLEngine	_glTexEnviv_Exec
+GLEngine	_gleFlushPrimitiveTCLRDirtyFunc
+GLEngine	_gleSelectPixelExtractFunc
+GLEngine	_gleSelectPixelInsertFunc
+GLEngine	_gleStoreDataElementNO
+libGLProgrammability	_InterpreterRasterOpMachine_LogicOp
+libGLProgrammability	__Z28read_encoded_value_with_basehjPKhPj
+libGLProgrammability	_read_encoded_value_with_base_97c1a468
+libGLProgrammability	_read_encoded_value_with_base_97c1c498
+libGLProgrammability	getOpenGLTypeFromTType
+
+### SAME-FLOW -> UNRESOLVED (31)
+GLDriver	KhanVs__vslot9_createCompareInst
+GLDriver	Program__emitInputMerge
+GLDriver	arbIrPrintSourceOperand
+GLDriver	atifsEmitDestinationOperand
+GLDriver	evsEncodeSource
+GLDriver	extvsTranslateShaderObject
+GLDriver	ffvpEmitPointSizeAttenuation
+GLDriver	gld_emitInstructionTokens
+GLDriver	gld_gatherProgramConstants
+GLDriver	gld_scanProgramTokens
+GLDriver	ildisPrintRegisterType
+GLDriver	ildisPrintResultModifiers
+GLDriver	programFillStateConstants
+GLEngine	_glInterleavedArrays_Exec
+GLEngine	_gleLFSParse
+libGLProgrammability	PrintAttribute
+libGLProgrammability	PrintOutput
+libGLProgrammability	PrintParam
+libGLProgrammability	TParseContext__constructorErrorCheck
+libGLProgrammability	TParseContext__parseVectorFields
+libGLProgrammability	TType__buildMangledName
+libGLProgrammability	_AddOpToJumpTable
+libGLProgrammability	_Blockify
+libGLProgrammability	_PPCRasterOpMachine_DepthAndStencilTestRTCAV
+libGLProgrammability	_PPEmulatorProgramConvertFromPPStream
+libGLProgrammability	_PPParserParseOperation
+libGLProgrammability	_PPParserPreprocessString
+libGLProgrammability	_PPStreamFindDuplicateChunk
+libGLProgrammability	_glpDisassemble1Op
+libGLProgrammability	_glpPPDisassemble
+libGLProgrammability	_glpWriteSourceOperandType
+
+### SAME-FLOW -> DIFFERENT (27)
+GLDriver	ILReader__nextInstruction
+GLDriver	IRInst__computeSourceReadMask
+GLDriver	IRInst__swapCompareOperands
+GLDriver	Inst__rewriteSetOpcodesWithLiterals
+GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination
+GLDriver	ValueKey__createLaneRecordsByOpcode
+GLDriver	arbProgramIrToText
+GLDriver	arbfpFetchParameterValue
+GLDriver	atifsCompileCurrentShader
+GLDriver	glAccum_impl
+GLDriver	gldPackColorForSurfaceFormat
+GLDriver	gld_buildTextureHardwareState
+GLDriver	gld_emitFormatConvertTokens
+GLDriver	ildisPrintAnisoMode
+GLDriver	ildisPrintCmpVal
+GLDriver	ildisPrintElementFormat
+GLDriver	ildisPrintInstruction
+GLDriver	ildisPrintMatrixMode
+GLDriver	ildisPrintRelop
+GLDriver	ildisPrintResourceType
+GLDriver	ildisPrintUsage
+GLDriver	psnFormatAlphaSource
+GLDriver	psnFormatRgbSource
+GLDriver	vsdisPrintOutputMapping
+GLEngine	_gleTestObject
+libGLProgrammability	_InstructionAdd
+libGLProgrammability	_execute_stack_op
+
+### SAME-FLOW -> SAME-LOOP-INIT (4)
+GLDriver	vsDisasmDestOperand
+GLDriver	vsDisasmMathOpcode
+GLDriver	vsDisasmVectorOpcode
+libGLProgrammability	yylex
+
+### DIFFERENT -> DIFFERENT-EXTRA (4)
+libGLProgrammability	TIntermUnary__compileNode
+libGLProgrammability	TParseContext__addConstVectorNode
+libGLProgrammability	TParseContext__arraySetMaxSize
+libGLProgrammability	TParseContext__extensionErrorCheck
+
+### SAME-LOOP-INIT -> SAME-FLOW (2)
+GLEngine	_glePPLogParam
+GLEngine	_gleSetArrayLoadAddressNO
+
+### UNRESOLVED -> DIFFERENT (2)
+libGLProgrammability	_EmulateOp
+libGLProgrammability	_glpPPShaderToProgramString
+
+### SAME-LOOP-INIT -> UNRESOLVED (1)
+GLEngine	_gleLoadDataElementNO
+
+### UNRESOLVED -> SAME-LOOP (1)
+GLDriver	arbIrPrintTextureOperand
+
+### SAME-FLOW -> SAME-LOOP (1)
+GLDriver	recordIsSchedulable
+
+### SAME-FLOW -> DIFFERENT-EXTRA (1)
+GLDriver	IRInst__createCompareConstInst
+
+## REVIEWED rows rev10 -> rev12: 91 rows, 27 changed
+DIFFERENT -> DIFFERENT	54
+DIFFERENT -> SAME-FLOW	17  [changed]
+DIFFERENT-EXTRA -> DIFFERENT-EXTRA	10
+DIFFERENT -> UNRESOLVED	7  [changed]
+DIFFERENT -> DIFFERENT-EXTRA	3  [changed]
+
+### DIFFERENT -> SAME-FLOW (17)
+GA	__DecodePixelFormat
+GA	__GetBlitter
+GA	__LockSurface
+GA	__Start
+GA	__WaitSurface
+GLDriver	Block__dtor_ea270
+GLDriver	ImmedConstBuffer__vslot15
+GLDriver	ImmedConstBuffer__vslot167
+GLDriver	ImmedConstBuffer__vslot191
+GLDriver	ImmedConstBuffer__vslot235
+GLDriver	ImmedConstBuffer__vslot283
+GLDriver	ImmedConstBuffer__vslot35
+GLDriver	ImmedConstBuffer__vslot83
+GLDriver	gldValidatePointSize
+GLEngine	_glGetString_Exec
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs
+libGLProgrammability	_read_encoded_value_with_base_97c1c498
+
+### DIFFERENT -> UNRESOLVED (7)
+GA	__AllocateSurface
+GLDriver	TypedValueArray__createForType
+VA	ava_setup_subpicture
+libGLProgrammability	OutputConstantUnion
+libGLProgrammability	ParseAggregate
+libGLProgrammability	TIntermediate__addBinaryMath
+libGLProgrammability	TIntermediate__addUnaryMath
+
+### DIFFERENT -> DIFFERENT-EXTRA (3)
+libGLProgrammability	TParseContext__addConstVectorNode
+libGLProgrammability	TParseContext__arraySetMaxSize
+libGLProgrammability	TParseContext__extensionErrorCheck
+
+## FULL corpus rev11 -> rev12: 9416 rows, 122 changed
+SAME-FLOW -> SAME-FLOW	7290
+UNRESOLVED -> UNRESOLVED	860
+DIFFERENT -> DIFFERENT	463
+SAME-LOOP -> SAME-LOOP	305
+UNPAIRED -> UNPAIRED	192
+SAME-LOOP-INIT -> SAME-LOOP-INIT	116
+DIFFERENT-EXTRA -> DIFFERENT-EXTRA	68
+SAME-FLOW -> UNRESOLVED	38  [changed]
+SAME-FLOW -> DIFFERENT	37  [changed]
+DIFFERENT -> UNRESOLVED	26  [changed]
+SAME-FLOW -> SAME-LOOP-INIT	4  [changed]
+DIFFERENT -> DIFFERENT-EXTRA	4  [changed]
+UNRESOLVED -> DIFFERENT	4  [changed]
+DIFFERENT -> SAME-FLOW	1  [changed]
+UNRESOLVED -> SAME-FLOW	1  [changed]
+UNRESOLVED -> SAME-LOOP	1  [changed]
+SAME-LOOP -> UNRESOLVED	1  [changed]
+SAME-FLOW -> SAME-LOOP	1  [changed]
+SAME-FLOW -> DIFFERENT-EXTRA	1  [changed]
+UNRESOLVED -> SAME-LOOP-INIT	1  [changed]
+SAME-LOOP-INIT -> UNRESOLVED	1  [changed]
+DIFFERENT-EXTRA -> DIFFERENT	1  [changed]
+
+### SAME-FLOW -> UNRESOLVED (38)
+GLDriver	ILReader__decodeInstruction
+GLDriver	KhanVs__vslot9_createCompareInst
+GLDriver	Program__emitInputMerge
+GLDriver	arbIrPrintSourceOperand
+GLDriver	atifsEmitDestinationOperand
+GLDriver	evsAssignVertexInputs
+GLDriver	evsEncodeSource
+GLDriver	extvsTranslateShaderObject
+GLDriver	ffvpEmitPointSizeAttenuation
+GLDriver	gld_emitInstructionTokens
+GLDriver	gld_gatherProgramConstants
+GLDriver	gld_scanProgramTokens
+GLDriver	ildisPrintRegisterType
+GLDriver	ildisPrintResultModifiers
+GLDriver	programFillStateConstants
+GLDriver	psnDecodedToProgram
+GLEngine	_glInterleavedArrays_Exec
+GLEngine	_glTexEnvf_Exec
+GLEngine	_glTexSubImage2D_Comp
+GLEngine	_gleLFSParse
+GLEngine	_gleLoadDataElementNO
+libGLProgrammability	PrintAttribute
+libGLProgrammability	PrintOutput
+libGLProgrammability	PrintParam
+libGLProgrammability	TParseContext__constructorErrorCheck
+libGLProgrammability	TParseContext__parseVectorFields
+libGLProgrammability	TType__buildMangledName
+libGLProgrammability	_AddConstantParam
+libGLProgrammability	_AddOpToJumpTable
+libGLProgrammability	_Blockify
+libGLProgrammability	_PPCRasterOpMachine_DepthAndStencilTestRTCAV
+libGLProgrammability	_PPEmulatorProgramConvertFromPPStream
+libGLProgrammability	_PPParserParseOperation
+libGLProgrammability	_PPParserPreprocessString
+libGLProgrammability	_PPStreamFindDuplicateChunk
+libGLProgrammability	_glpDisassemble1Op
+libGLProgrammability	_glpPPDisassemble
+libGLProgrammability	_glpWriteSourceOperandType
+
+### SAME-FLOW -> DIFFERENT (37)
+GLDriver	ILReader__nextInstruction
+GLDriver	IRInst__computeSourceReadMask
+GLDriver	IRInst__swapCompareOperands
+GLDriver	Inst__rewriteSetOpcodesWithLiterals
+GLDriver	R520MachineAssembler__vslot74_setPredicateSetDestination
+GLDriver	ValueKey__createLaneRecordsByOpcode
+GLDriver	arbProgramIrToText
+GLDriver	arbfpFetchParameterValue
+GLDriver	atifsCompileCurrentShader
+GLDriver	glAccum_impl
+GLDriver	gldPackColorForSurfaceFormat
+GLDriver	gld_buildTextureHardwareState
+GLDriver	gld_emitFormatConvertTokens
+GLDriver	ildisPrintAnisoMode
+GLDriver	ildisPrintCmpVal
+GLDriver	ildisPrintElementFormat
+GLDriver	ildisPrintInstruction
+GLDriver	ildisPrintMatrixMode
+GLDriver	ildisPrintRelop
+GLDriver	ildisPrintResourceType
+GLDriver	ildisPrintUsage
+GLDriver	psnFormatAlphaSource
+GLDriver	psnFormatRgbSource
+GLDriver	psnReallocateTemps
+GLDriver	vsdisPrintOutputMapping
+GLEngine	_glGetRenderbufferParameterivEXT_Exec
+GLEngine	_glMap1d_Comp
+GLEngine	_glMap1f_Comp
+GLEngine	_glMap2d_Comp
+GLEngine	_glMap2f_Comp
+GLEngine	_gleExecuteClippedVertexArray
+GLEngine	_gleTestObject
+libGLProgrammability	TIntermBinary__promote
+libGLProgrammability	_InstructionAdd
+libGLProgrammability	_execute_cfa_program
+libGLProgrammability	_execute_stack_op
+libGLProgrammability	_glpDisassemble2Op
+
+### DIFFERENT -> UNRESOLVED (26)
+GLDriver	_gldChoosePixelFormat
+GLDriver	dxtDecompressImage
+GLDriver	evsFoldConstantMoves
+GLDriver	ffvpEmitTexCoordGen
+GLDriver	gld_emitProgramConstantUpdates
+GLEngine	_glBufferData_Exec_body
+GLEngine	_gleBuildVertexFuncNO
+GLEngine	_gleGetState
+libGLProgrammability	OutputAggregate
+libGLProgrammability	OutputConstantUnion
+libGLProgrammability	ParseAggregate
+libGLProgrammability	TGenericLinker__BuildSymbolTableList
+libGLProgrammability	TGenericLinker__CreateFromStreamWithSymbolTableUpdate
+libGLProgrammability	TGenericLinker__FindChunkDelta
+libGLProgrammability	TGenericLinker__OptimizeFunctionIO
+libGLProgrammability	TGenericLinker__RemoveExtraVertexOutputs
+libGLProgrammability	TGenericLinker__RemoveUnreachableFunctions
+libGLProgrammability	TIntermediate__addBinaryMath
+libGLProgrammability	TIntermediate__addUnaryMath
+libGLProgrammability	TPPStreamCompiler__constructFromOperand
+libGLProgrammability	TParseContext__lValueErrorCheck
+libGLProgrammability	_DumpTokenStream
+libGLProgrammability	_FlattenIfs
+libGLProgrammability	_RegistersCleanup
+libGLProgrammability	_UnrollConstantLoopsSimple
+libGLProgrammability	_updateExtensionBehavior
+
+### SAME-FLOW -> SAME-LOOP-INIT (4)
+GLDriver	vsDisasmDestOperand
+GLDriver	vsDisasmMathOpcode
+GLDriver	vsDisasmVectorOpcode
+libGLProgrammability	yylex
+
+### DIFFERENT -> DIFFERENT-EXTRA (4)
+libGLProgrammability	TIntermUnary__compileNode
+libGLProgrammability	TParseContext__addConstVectorNode
+libGLProgrammability	TParseContext__arraySetMaxSize
+libGLProgrammability	TParseContext__extensionErrorCheck
+
+### UNRESOLVED -> DIFFERENT (4)
+libGLProgrammability	TIntermAggregate__compileNode
+libGLProgrammability	_EmulateOp
+libGLProgrammability	_PPCRuntimeCompilerCompileAV
+libGLProgrammability	_glpPPShaderToProgramString
+
+### DIFFERENT -> SAME-FLOW (1)
+GLEngine	_glGetString_Exec
+
+### UNRESOLVED -> SAME-FLOW (1)
+GLEngine	_glTexImage1D_Comp
+
+### UNRESOLVED -> SAME-LOOP (1)
+GLDriver	arbIrPrintTextureOperand
+
+### SAME-LOOP -> UNRESOLVED (1)
+GLDriver	gld_emitUnitObjectPackets
+
+### SAME-FLOW -> SAME-LOOP (1)
+GLDriver	recordIsSchedulable
+
+### SAME-FLOW -> DIFFERENT-EXTRA (1)
+GLDriver	IRInst__createCompareConstInst
+
+### UNRESOLVED -> SAME-LOOP-INIT (1)
+libGLProgrammability	yy_get_next_buffer
+
+### SAME-LOOP-INIT -> UNRESOLVED (1)
+libGLProgrammability	TPPStreamCompiler__newIndirectOperandFromConstant
+
+### DIFFERENT-EXTRA -> DIFFERENT (1)
+libGLProgrammability	_PPCRuntimeCompilerCompileNO
+

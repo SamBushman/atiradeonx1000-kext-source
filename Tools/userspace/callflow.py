@@ -134,18 +134,20 @@ def memop(s):
     if not m: return None
     return (num(m.group(1)) if m.group(1) else 0, m.group(2))
 
+DECSTAT = [None]
 def decode(img, lo, hi):
     code = img.read(lo, hi - lo)
     if code is None: return None
     out = {}
-    pos = lo
+    pos = lo; nskip = 0
     while pos < lo + len(code):           # Capstone stops at the first undecodable word (an inline jump table after a bctr): resync one word later
         last = pos
         for i in md.disasm(code[pos - lo:], pos):
             x = Ins(); x.a = i.address; x.m = i.mnemonic; x.ops = parse_ops(i.op_str); x.raw = struct.unpack('>I', code[i.address - lo:i.address - lo + 4])[0]
             out[i.address] = x; last = i.address + 4
-        pos = last + 4 if last > pos or pos not in out else last
-        if last == pos - 4 and False: break
+        if last > pos or pos in out: pos = last + 4; nskip += 1 if last + 4 <= lo + len(code) and last not in out else 0
+        else: pos = last + 4; nskip += 1
+    DECSTAT[0] = (len(out), nskip, len(code) // 4)
     return out
 
 def find_tables(ins, lo, hi, img):
@@ -358,7 +360,7 @@ class Analyzer:
         self.img = img; self.res = resolver
     def run(self, lo, hi, init_from=None):
         img = self.img
-        ins = decode(img, lo, hi)
+        ins = decode(img, lo, hi); self.dec = DECSTAT[0]
         if not ins: raise RuntimeError('decode')
         self.skip, self.jt = find_tables(ins, lo, hi, img)
         self.ins = ins; self.lo = lo; self.hi = hi
@@ -1113,7 +1115,8 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
     return verdict, det
 
 # --------------------------------------------------------------------------------------------- driver
-TRUEEXT_LOG = []
+TRUEEXT_LOG = []; DECBAD = []; DECDATA = []
+class DecodeCount(Exception): pass
 def main():
     a = sys.argv[1:]
     head_override = a[a.index('--head-glprog') + 1] if '--head-glprog' in a else None
@@ -1201,7 +1204,16 @@ def main():
                         if tsize != size: TRUEEXT_LOG.append((corp, name, cls_, size, tsize))
                 AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + tsize)
                 hend = H.fn_extent(ha, tsize * 3);
-                AH_ = Analyzer(H, hres); Ha = AH_.run(ha, min(hend, ha + max(tsize * 6, 0x200)))
+                hhi_ = min(hend, ha + max(tsize * 6, 0x200))
+                AH_ = Analyzer(H, hres); Ha = AH_.run(ha, hhi_)
+                for tag_, an_x, win_ in (('stock', AS_, tsize), ('head', AH_, hhi_ - ha)):
+                    ni_, ns_, nw_ = an_x.dec
+                    if ni_ + ns_ != win_ // 4:
+                        DECBAD.append((corp, name, tag_, ni_, ns_, win_ // 4))
+                        raise DecodeCount('%s decoded %d ins + %d data words != %d words' % (tag_, ni_, ns_, win_ // 4))
+                    DECDATA.append((corp, name, tag_, ni_, ns_, win_ // 4))
+            except DecodeCount as e:
+                tally[(corp, 'REFUSED:decode-count')] += 1; out.append((corp, name, 'REFUSED:decode-count', str(e)[:80], '', '', '', r[5])); continue
             except Exception as e:
                 tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '', r[5])); continue
             # canonical callee names: map aliases both ways
@@ -1227,6 +1239,8 @@ def main():
         open(outp, 'w').write(txt)
         open(outp.replace('callflow_', 'leaf_absorbed_'), 'w').write('corpus\trow\tverdict\tcallee\tstores_matched\tsubcalls_matched\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in LEAFLOG))
     if outp and TRUEEXT_LOG: open(outp.replace('callflow_', 'trueextent_'), 'w').write('corpus\trow\tclass\tledger_size\ttrue_size\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in TRUEEXT_LOG))
+    if outp: open(outp.replace('callflow_', 'deccount_'), 'w').write('corpus\trow\tside\tins\tdata_words\twindow_words\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in DECDATA))
+    print('decode-count refused rows: %d; rows with data words (jump tables): %d' % (len(DECBAD), sum(1 for x in DECDATA if x[4])))
     for k, v in sorted(tally.items()): print('%-22s %-18s %d' % (k[0], k[1], v))
     if one:
         for x in out: print('\t'.join(map(str, x)))
