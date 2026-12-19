@@ -17,6 +17,6 @@ glsl120/t15_matNxN_aliases.frag	-	1.000000,1.000000,0.000000,1.000000	255,255,0,
 glsl120/t16_array_dynamic_index.frag	k=2	0.300000,0.200000,0.000000,1.000000	77,51,0,255	1	dynamic index of a local array initialised by constructor (k=2)
 glsl120/t21_mat_idx_ctor_mix.frag	-	0.500000,0.500000,0.000000,1.000000	128,128,0,255	1	mat2 from vec2 columns times vec2
 glsl120/t17_matrixCompMult.frag	-	0.500000,0.500000,0.375000,0.250000	128,128,96,64	1	component-wise product: (0.5,0.5),(0.375,0.25)
-glsl120/t18_uniform_matrix_nonsquare.frag	m=0.1,0.2,0.3,0.4,0.5,0.6	0.500000,0.700000,0.900000,1.000000	128,179,229,255	1	uniform mat2x3 (glUniformMatrix2x3fv, column-major 6 floats): m*(1,2) = col0 + 2*col1
+glsl120/t18_uniform_matrix_nonsquare.frag	m=0.1,0.2,0.3,0.4,0.5,0.6	0.900000,1.200000,1.500000,1.000000	230,255,255,255	1	uniform mat2x3 (glUniformMatrix2x3fv, column-major 6 floats): m*(1,2) = col0 + 2*col1
 glsl120/t19_ternary_select.frag	k=2	0.250000,0.500000,0.500000,1.000000	64,128,128,255	1	?: with k=2 selects the first operand; vector operands
 glsl120/t20_int_ctor_conv.frag	-	0.375000,0.500000,0.500000,1.000000	96,128,128,255	1	integer vector converted by constructor

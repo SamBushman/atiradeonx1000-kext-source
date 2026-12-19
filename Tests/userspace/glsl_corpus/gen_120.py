@@ -44,7 +44,7 @@ t('t16_array_dynamic_index', 'float a[4] = float[4](0.1,0.2,0.3,0.4); gl_FragCol
 t('t21_mat_idx_ctor_mix', 'mat2 a = mat2(vec2(1.0,0.0), vec2(0.0,2.0)); vec2 r = a * vec2(0.5, 0.25); gl_FragColor = vec4(r, 0.0, 1.0);', (0.5, 0.5, 0.0, 1.0), note='mat2 from vec2 columns times vec2')
 mc = [[1.0*(1+i+2*j)*0.1 for i in range(2)] for j in range(2)]
 t('t17_matrixCompMult', 'mat2 a = mat2(1.0,2.0,3.0,4.0); mat2 b = mat2(0.5,0.25,0.125,0.0625); mat2 c = matrixCompMult(a, b); gl_FragColor = vec4(c[0], c[1]);', (0.5, 0.5, 0.375, 0.25), note='component-wise product: (0.5,0.5),(0.375,0.25)')
-t('t18_uniform_matrix_nonsquare', 'vec3 r = m * vec2(1.0, 2.0); gl_FragColor = vec4(r, 1.0);', (0.1+0.4, 0.2+0.5, 0.3+0.6, 1.0), unif={'m': [0.1,0.2,0.3,0.4,0.5,0.6]}, pre='uniform mat2x3 m;\n', note='uniform mat2x3 (glUniformMatrix2x3fv, column-major 6 floats): m*(1,2) = col0 + 2*col1')
+t('t18_uniform_matrix_nonsquare', 'vec3 r = m * vec2(1.0, 2.0); gl_FragColor = vec4(r, 1.0);', (0.1+2*0.4, 0.2+2*0.5, 0.3+2*0.6, 1.0), unif={'m': [0.1,0.2,0.3,0.4,0.5,0.6]}, pre='uniform mat2x3 m;\n', note='uniform mat2x3 (glUniformMatrix2x3fv, column-major 6 floats): m*(1,2) = col0 + 2*col1')
 t('t19_ternary_select', 'float a = k > 1 ? 0.25 : 0.75; vec2 b = k > 1 ? vec2(0.5) : vec2(1.0); gl_FragColor = vec4(a, b, 1.0);', (0.25, 0.5, 0.5, 1.0), unif={'k': [2]}, pre='uniform int k;\n', note='?: with k=2 selects the first operand; vector operands')
 t('t20_int_ctor_conv', 'ivec2 i = ivec2(3, 4); vec2 f = vec2(i) / 8.0; float s = float(i.x + i.y) / 14.0; gl_FragColor = vec4(f, s, 1.0);', (3/8, 4/8, 0.5, 1.0), note='integer vector converted by constructor')
 os.makedirs('glsl120', exist_ok=True)
