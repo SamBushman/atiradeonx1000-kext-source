@@ -4584,8 +4584,6 @@ int fragmentTranslateDsl(emitter, recordIndex)
   uint ilInstA [9];
   uint ilInstB [9];
   uint ilInstC [9];
-  undefined1 srcToken [4];
-  undefined1 srcSwizzle [4];
   
   opRecord = *emitter;
   recordPtr = &ilInstA[ilInstASrc0_IDX];
@@ -4861,7 +4859,10 @@ int fragmentTranslateDsl(emitter, recordIndex)
       ilInstC[ilInstCSrc0_IDX] = (undefined *)CONCAT22(4,(short)emitter[8] + 1);
       ilInstC[ilInstCSwz0_IDX] = ((unsigned char *)0x00003210);
       ilInstC[ilInstCSrc0_IDX] = (undefined *)((uint)ilInstC[ilInstCSrc0_IDX] | 0x400000);
-      bufferCount = ((int (*)())fpilTranslateSource)(emitter,opRecord + 0x10,srcToken,srcSwizzle);
+      /* issue #371: stock translates the source operand straight into the IL record (stock: r5 = ilInstC+0x10 = Src1, r6 = ilInstC+0x1c = Swz1);
+       * the corpus passed two scratch locals, so ilInstC Src1/Swz1 stayed 0 and the emitted record lost its second source token and swizzle
+       * (stock watch0+21 = 0x00440001, watch0+22 = 0x00008888 for opcode 0x6d). Write the two IL record slots. */
+      bufferCount = ((int (*)())fpilTranslateSource)(emitter,opRecord + 0x10,&ilInstC[ilInstCSrc0_IDX + 1],&ilInstC[ilInstCSwz0_IDX + 1]);
       if (bufferCount == 0) {
         bufferCount = ((int (*)())fpilBuildDestinationToken)(emitter,opRecord + 8,dstTokenHeader,dstMask,0);
         if (bufferCount == 0) {
