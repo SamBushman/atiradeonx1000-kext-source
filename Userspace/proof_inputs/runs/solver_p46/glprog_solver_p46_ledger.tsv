@@ -11,6 +11,7 @@
 65	_FreeCPPStruct	-	-	-	-	-
 289	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	-	-	-	-	-
 370	_PPStreamSortParamConstants	-	-	-	-	-
+84	_ReadFromTokenStream	-	-	-	-	-
 159	_ShFinalize	-	-	-	-	-
 174	_ShGetActiveAttrib	-	-	-	-	-
 172	_ShGetActiveUniform	-	-	-	-	-
@@ -23,6 +24,9 @@
 164	_ShGetShaderLocalParamRemapTable	-	-	-	-	-
 173	_ShGetUniformTypeInfo	-	-	-	-	-
 560	__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	-	-	-	-	-
+419	__ZNKSs2atEm	-	-	-	-	-
 509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	-	-	-	-	-
 504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	-	-	-	-	-
+685	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	-	-	-	-	-
+77	_check_EOF	-	-	-	-	-
 68	_mem_FreePool	-	-	-	-	-

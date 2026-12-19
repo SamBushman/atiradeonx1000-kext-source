@@ -8,12 +8,17 @@ def cnt(path):
     if not os.path.exists(path): return None
     t=open(path,errors='replace').read().splitlines()
     return sum(1 for l in t if l.startswith('DT')),sum(1 for l in t if l.startswith(('AT','DT')))
+ALIAS={}
+if os.path.exists('wt/Userspace/proof_inputs/long_name_alias.map'):
+    for l in open('wt/Userspace/proof_inputs/long_name_alias.map'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)==2: ALIAS[q[1]]=q[0]   # LNnnn alias -> real (>=96 chars) function name (harness cannot take long names)
 fn=collections.defaultdict(lambda:{'hit':set(),'ids':None,'typ':None,'ev':[],'rows':set()})
 qual=0
 for sub in ('out4','out6','out7','out8','out13'):
     cv=sub.replace('out','cov')
     for idf in sorted(glob.glob(f'{D}{sub}/*.id')):
-        base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s')
+        base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s'); row=ALIAS.get(row,row)
         P=f'{D}{sub}/{base}'
         real=cnt(P+'.real.out'); sc=cnt(P+'.sc.out'); rot=cnt(P+'.rot.out')
         if real is None or real[1]<100 or sc is None or rot is None: continue
