@@ -42,5 +42,8 @@ The rates for A1, G1/G2 and F are estimates from the chain timings above plus th
 
 Side tracks that are not closure: H (108 DIFF rows; real defects have appeared here), E (8 rows via F), and the pending head changes (#371/#372/#373 fixes) which reset f358/3b8fd502 evidence for the affected functions only.
 
+## Note found while starting mechanism 1 (glprog A1)
+Of the 217 glprog A1 rows, 152 carry static_class NO-HEAD (stock function not paired to a head function by name): 124 of the 217 are tiny stock-only splits (`*__body`, `*errorReportTail`, millicode, `_dyld_*`; 181 are under 16 B). The ip imp/ctx/rz ledgers only contain 497/486/717 functions, so only 9 of the 217 are in a runnable ledger. For glprog A1 the first step is therefore (a) resolve head pairing by mangled name (208 NO-HEAD glprog rows are already VERIFIED-DIFFERENTIAL that way), then (b) generate ledger rows, not just run existing ones. Counts above still use the unmodified classifier (it does not use static_class).
+
 ## Rules held through all three
 Closure needs the union of qualifying covouts over every true-extent block, a working same-copy control (0 differ), a discriminating rot partner (both sides complete, digests differ), at least 100 trials, at least 1 stock normal-completion trial, per-trial block credit, and closed stubbed callees. Static unreachability is not a disposition; forced-arm runs are.
