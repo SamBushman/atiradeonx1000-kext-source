@@ -99,3 +99,14 @@ Swap set ~/rung3/swap_head/head3xx (`sudo sh swap_us3.sh head3xx`; md5.txt there
 | GA / VA / libGL | 82bb0231... / 76ef8913... / 6b3df3d6... | unchanged |
 Proofs (all stock vs rebuilt on G5): #374 indaddr extraOperandCount 0..40 stock 41/41, f360 crashes N>=20, fixed 41/41; #372 lfswin head3xx == stock, f360 differs; #373 Vector__removeAt arena word: stock constant x40, f360 37 + 2 stale + 1 garbage, head3xx constant x40; #371 26 fi specs stock vs d8246b31 0 differ (r6_209 was 100/100 on f358); #375 static (every ghidra_home function audited).
 Combined window (swapwin30/31, gl2 restored+verified each time), head3xx vs headf360: exec corpus 172, arith 55, arith2 (fixed vs, runarith2v), arith3 62, arith3b 93, ffmatrix: IDENTICAL; arith4 81: row 20 d_tl_cube now equals stock (headf360 differed; fixed by the GLDriver change, proved with sets stock+one component), row 35 d_nio_inout_loop_acc differs in both heads vs stock (pre-existing, GLDriver, address-dependent output; new issue to be filed). Evidence: ~/rung3/glslcc/out/{swapwin30,31,32,33,34}.log.
+
+## head3xx2 (Dec 19, not frozen) = head3xx + #376 GLDriver fix
+
+| component | md5 | source / location |
+|---|---|---|
+| gld_ATIRadeonX1000GLDriver (FUZZ form = install form) | 1d4ef5500ce3bfe254c6c176d1e2b552 | branch gld-sched-selectnext-uninit-376 66207bf2 (#376: Scheduler__selectNextNode read uninitialised stackArgB8/BC instead of fr+48/fr+52); G5 ~/rung3/gld_66207bf2/gld_link/ATIRadeonX1000GLDriver_renamed; swap set ~/rung3/swap_head/head3xx2 |
+| GLEngine | d71a28736f9af2d5781ff883c2d99458 | unchanged from head3xx (8471b91e) |
+| libGLProgrammability (install) | 5062a1538434fcf1955aac678c7bd1af | unchanged (af1d0d40); sbs/fuzz ee05ed02d2e002be020cf38140661ae1 |
+| GA / VA / libGL | unchanged | |
+
+Stream diff vs head3xx GLDriver d8246b31: only Scheduler__selectNextNode changed (1648 -> 1652 insns); 15 functions differ by a 0x10 data-address displacement only (evidence_324/g376/d_gld_3xx2_vs_d8246b31.tsv). Proof: evidence_324/g376/PROOF.md. Window swapwin51 (full suite) vs head3xx: arith4 rows d_nio_inout_loop_acc and d_tl_two_textures now equal stock, all else identical; gl2 restored and verified.
