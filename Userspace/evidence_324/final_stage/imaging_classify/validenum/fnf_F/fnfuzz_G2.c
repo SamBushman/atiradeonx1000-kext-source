@@ -938,6 +938,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
         *(unsigned char **)(ctx + 0x53e8) = H; *(unsigned *)(ctx + 0x53fc) = 0x8000; *(unsigned *)(ctx + 0x5400) = 0x1c;
         *(unsigned *)(H + 0x10) = 0; *(unsigned **)(H + 0x14) = T; *(unsigned *)(H + 0x18) = 0x400;
         ia[0] = (unsigned)ctx;
+        { const char *cp = getenv("FNFUZZ_CTXPOKE"); unsigned o, v; int nn; while (cp && *cp && sscanf(cp, "%x:%x%n", &o, &v, &nn) == 2) { if (o < 0x8000) ctx[o] = (unsigned char)v; cp += nn; if (*cp == 44) cp++; } }   /* fork G Dec 19 */
     }
     for (int q = 0; q < ncur_patch; q++) *(unsigned *)cur_patch[q].addr = cur_patch[q].val;
     for (int q = 0; q < 8; q++) if (cur_apatch[q]) { ia[q] = cur_apatch[q]; cur_args[q] = ia[q]; }
@@ -947,6 +948,7 @@ static void child(void *fn, const cand_t *c, unsigned seed, int mode) {
     if (getenv("FNFUZZ_BENCH") && mode == 0) { int N = atoi(getenv("FNFUZZ_BENCH")); struct timeval t0, t1; unsigned long long acc = 0; ualarm(0, 0); for (int w = 0; w < 50; w++) acc += ((fi_t)fn)(ia[0], ia[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); gettimeofday(&t0, NULL);
         for (int w = 0; w < N; w++) acc += ((fi_t)fn)(ia[0], ia[1], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); gettimeofday(&t1, NULL);
         fprintf(stderr, "BENCH img %c name %s calls %d us/call %.3f r3 %x\n", cur_img ? 'R' : 'S', (const char *)(uintptr_t)ia[1], N, ((t1.tv_sec - t0.tv_sec) * 1e6 + (t1.tv_usec - t0.tv_usec)) / N, (unsigned)acc); _exit(0); }
+    if (mode == 0 && getenv("FNFUZZ_TWICE")) { ((fi_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); }   /* fork G Dec 19: FNFUZZ_TWICE=1 */
     if (mode == 0) { unsigned long long r = ((fi_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); if (getenv("FNFUZZ_RLOG")) fprintf(stderr, "RLOG img %c seed %u r3 %x\n", cur_img ? 'R' : 'S', gs_seed, (unsigned)(r >> 32)); report(0, (unsigned)(r >> 32), (unsigned)r, 0); }
     else { double r = ((fd_t)fn)(ia[0], ia[1], ia[2], ia[3], ia[4], ia[5], ia[6], ia[7], sa[0], sa[1], sa[2], sa[3], sa[4], sa[5], sa[6], sa[7], sa[8], sa[9], sa[10], sa[11], sa[12], sa[13], sa[14], sa[15], da[0], da[1], da[2], da[3], da[4], da[5], da[6], da[7], da[8], da[9], da[10], da[11], da[12]); unsigned long long b; memcpy(&b, &r, 8); report(0, 0, 0, b); }
 }
