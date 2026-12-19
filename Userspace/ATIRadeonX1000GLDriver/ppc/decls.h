@@ -372,7 +372,7 @@ extern int arbIrPrintSizeTypeSuffix();
 extern int arbIrPrintSourceOperand();
 extern int arbIrPrintTextureOperand();
 extern int arbProgramIrToText();
-extern void glBitmap_impl(int param_1,float *param_2,int param_3,int param_4,undefined4 param_5,undefined4 param_6,int param_7,int param_8);
+extern void glBitmap_impl(int param_1,float *param_2,int param_3,int param_4,undefined4 param_5,undefined4 param_6,int param_7,int param_8,double fparam_1,double fparam_2);
 extern int gld_bufferEnumToIndex();
 extern int gld_setContextParameter();
 extern int gld_applyPbufferToRenderFlags();

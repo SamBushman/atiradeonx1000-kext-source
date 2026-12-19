@@ -8131,11 +8131,9 @@ callFree:
   return 0;
 }
 
-/* glBitmap_impl @ 0x16670 (2312 bytes) */
-void glBitmap_impl(int ctx,float *vertex,int width,int height,undefined4 staleArgR7,undefined4 staleArgR8,int bitmap,int tightlyPacked)
+/* glBitmap_impl @ 0x16670 (2312 bytes) - xOrigin/yOrigin are the FPR arguments f1/f2 (stock: fmr f31,f1; fmr f30,f2), #380 */
+void glBitmap_impl(int ctx,float *vertex,int width,int height,undefined4 staleArgR7,undefined4 staleArgR8,int bitmap,int tightlyPacked,double xOrigin,double yOrigin)
 {
-  float xOrigin = 0.0;
-  float yOrigin = 0.0;
   uint lsbBit;
   int rowBytesLeft;
   int trailerOffset;
