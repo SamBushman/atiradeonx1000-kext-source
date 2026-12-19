@@ -10,6 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machoutil
 from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
 md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN)
+# SKIPDATA: capstone stops at the first undecodable word, and PPC gcc puts jump tables INLINE after the bctr, so without this every function with a switch was compared only up to its table (fixed Dec 19: earlier SAME verdicts for such functions were unsound)
+md.skipdata = True
+md.skipdata_setup = ('.long', None, None)
 def load(p):
     m = machoutil.load(p); t = [s for s in m.secs if s['name'] == '__text'][0]
     syms = sorted((s['value'], s['name']) for s in m.syms if s['sect'] and t['addr'] <= s['value'] < t['addr'] + t['size'] and not s['name'].startswith('lbl_') and (s['type'] & 0xe) == 0xe)

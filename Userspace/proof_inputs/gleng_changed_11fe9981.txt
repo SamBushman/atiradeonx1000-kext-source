@@ -242,3 +242,6 @@ _gliSwitchPlugin
 _gliUpdatePluginConfig
 _updateShaderState
 dyld_stub_binding_helper
+_glGetMapiv_Exec
+_glTexEnvf_Exec
+_glTexEnviv_Exec
