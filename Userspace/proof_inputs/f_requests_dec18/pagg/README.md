@@ -1,0 +1,3 @@
+# ParseAggregate cov14 specs (fork F, Dec 18)
+fnaddr (cov14, md5 a64a8160014b5fc0191d7a46469506c2) puts the REAL TIntermTyped::getType (row 914, helpers_pagg.tsv) into the aggregate node vtable +0x38. p1..p5 reach the constructor path variants (vector/matrix/struct type, 1 or 2 children, op 0x25); p6 reaches the non-constructor error path (real getCompleteString via the NCTD/NCPOOL pool graph, info sink), getLine returns column 0 or 1 (both text arms).
+Emulator (prediction): all 38 stock leaders covered by the union except 97b994fc, which p6 now targets via getLine = 0x50000. Copy helpers_pagg.tsv + runner (solver_run_gcall_h354.sh, supports HELPERS) to d_solver/specs.

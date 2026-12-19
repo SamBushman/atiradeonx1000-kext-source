@@ -66,6 +66,17 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] == 'fnqp':
                 fnq[int(f[2])] = ['*' + f[3]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
+            elif f[0] == 'fnaddr':
+                tab_ = {}
+                for lf_ in os.environ.get('SC_LEDGERS', '').split(','):
+                    if lf_ and os.path.exists(lf_):
+                        for l_ in open(lf_):
+                            q_ = l_.rstrip('\n').split('\t')
+                            if len(q_) > 2 and not q_[0].startswith('#'):
+                                try: tab_.setdefault(q_[1], int(q_[2], 16))
+                                except ValueError: pass
+                if f[2] not in tab_: raise ValueError('fnaddr %s not in SC_LEDGERS' % f[2])
+                w32(a + off, (tab_[f[2]] + (int(f[3], 0) if len(f) > 3 else 0)) & 0xffffffff)   # cov14 fnaddr: the stock address of ledger row NAME
             else: raise ValueError('field ' + f[0])
         return a
     regs = {k: 0x12345679 for k in range(3, 11)}      # an argument the spec does not set is a harness-random value: use a nonzero stand-in so a model that needs 0 but does not say so is caught
