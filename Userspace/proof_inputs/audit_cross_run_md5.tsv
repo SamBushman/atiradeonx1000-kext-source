@@ -2312,7 +2312,6 @@ libGLProgrammability	__ZN12BindingTableC4Ej	VERIFIED-DIFFERENTIAL	tier2-stream-i
 libGLProgrammability	__ZN12BindingTableD4Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN12ParseOperandC4ERKS_	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN12ParseOperandC4Ev	PROVEN-SEMANTIC	tier2-stream-identical	fbb8ab13:0	0
-libGLProgrammability	__ZN12ParseOperandD1Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	e548fc14:0	0
 libGLProgrammability	__ZN12TIntermTypedD0Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN12TIntermTypedD1Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
 libGLProgrammability	__ZN12TIntermUnaryD0Ev	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
