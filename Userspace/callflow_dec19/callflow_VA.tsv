@@ -7,12 +7,15 @@ VA	ava_wait_for_stamps	DIFFERENT	2d48/2d90 (fn io_connect_method_scalarI_structu
 VA	ava_get_property	SAME-FLOW				
 VA	ava_get_image_descs	SAME-FLOW				
 VA	ava_new_handle	SAME-FLOW				
-VA	ava_slot20_enqueue	SAME-FLOW				
+VA	ava_slot20_enqueue	DIFFERENT	42e4	(fn ava_noop_9690)	stock-only site	
+VA	ava_slot20_enqueue	DIFFERENT	42f0/5cf8 (fn ava_release_image)	VALUE:r3	(arg 0)	(ld (lin 120 (((ld (lin 4294967288 (((fldunk 4) 1))) 0 4) 1))) 0 4)
+VA	ava_slot20_enqueue	DIFFERENT	42f0/5cf8 (fn ava_release_image)	VALUE:r4	(op rlw (lin 12 (((arg 2) 1))) 0 0x18 0x1f)	(ld (lin 60 (((ld (lin 4294967288 (((fldunk 4) 1))) 0 4) 1))) 0 4)
 VA	ava_noop_49f0	SAME-FLOW				
 VA	ava_noop_4a00	SAME-FLOW				
 VA	ava_queue_display	SAME-FLOW				
 VA	ava_set_macrovision	DIFFERENT	52b8/8270 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 6)	(ld (lin 20 (((arg 0) 1))) 0 4)
 VA	ava_noop_5d60	SAME-FLOW				
+VA	ava_build_stage_program	DIFFERENT	a6b0	(fn ava_emit_state_preamble)		head-only site
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r3	TOP	TOP
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	VALUE:r4	0x10000	(fnaddr text)
 VA	ava_build_stage_program	DIFFERENT	6d70/b6e8 (fn ava_emit_us_vector_data)	UNRESOLVED:r6	TOP	TOP

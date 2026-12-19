@@ -1,0 +1,42 @@
+COUNT  rows=83
+   GLEngine _glIndexd_CompExec
+   GLEngine _glIndexdv_CompExec
+   GLEngine _glIndexf_CompExec
+VALUE  rows=13
+   GLEngine _gleGetMapData
+   libGLProgrammability ___initialize_Cplusplus
+   libGLProgrammability PrintAttribute
+COUNT+UNRESOLVED  rows=7
+   libGLProgrammability _PPParserGetPart
+   libGLProgrammability _InitCPP
+   libGLProgrammability BindingTable__FindAttribRequestBindingLocationByName
+COUNT+indirect  rows=3
+   GLEngine _gleCreateFuncCacheElem
+   GLEngine _glColor3d_CompExec
+   libGLProgrammability TParseContext__error
+FPCLASS  rows=3
+   GLEngine _glVertexAttrib4NbvARB_Exec
+   GLEngine _glVertexAttrib4NsvARB_Exec
+   GLEngine _glVertexAttrib4NivARB_Exec
+UNRESOLVED+VALUE  rows=3
+   libGLProgrammability _PPCRasterOpMachine_BlendingRTCAV
+   GA __Reset
+   VA ava_emit_shader_constants
+EXTRA+VALUE  rows=2
+   GLDriver ildisPrintProgram
+   GLDriver ildisDisassembleBody
+STORE+UNRESOLVED  rows=2
+   libGLProgrammability __ZN11ParseSymbolC4ERKS_
+   libGLProgrammability _glp_dtostr
+FPCLASS+UNRESOLVED  rows=2
+   libGLProgrammability _InterpreterTextureSamplerCalculateLambda2D
+   libGLProgrammability _InterpreterTextureSamplerCalculateLambda3D
+COUNT+UNRESOLVED+VALUE  rows=2
+   libGLProgrammability _uw_update_context_1
+   VA ava_build_stage_program
+COUNT+EXTRA+UNRESOLVED+VALUE  rows=1
+   GLDriver vsDisassemble
+STORE  rows=1
+   libGLProgrammability BindingTable__InsertAttribRequestBinding
+COUNT+VALUE  rows=1
+   VA ava_slot20_enqueue

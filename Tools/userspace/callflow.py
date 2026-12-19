@@ -176,6 +176,18 @@ COMM = {'add', 'mullw', 'and', 'or', 'xor', 'mulhw', 'mulhwu', 'fadd', 'fmul'}
 def mkop(name, *a):
     if any(x == TOP for x in a): return TOP
     if any(x == UNDEF for x in a): return UNDEF
+    if a and all(isinstance(x, tuple) and x and x[0] == 'c' for x in a):
+        v = [x[1] for x in a]
+        try:
+            if name == 'slw': return C(v[0] << (v[1] & 63) if (v[1] & 63) < 32 else 0)
+            if name == 'srw': return C(v[0] >> (v[1] & 63) if (v[1] & 63) < 32 else 0)
+            if name == 'rotlw': n = v[1] & 31; return C(((v[0] << n) | (v[0] >> (32 - n))) if n else v[0])
+            if name == 'subfic': return C(v[1] - v[0])
+            if name == 'or': return C(v[0] | v[1])
+            if name == 'and': return C(v[0] & v[1])
+            if name == 'xor': return C(v[0] ^ v[1])
+            if name == 'srawi': return C(s32(v[0]) >> v[1])
+        except Exception: pass
     if name in COMM: a = tuple(sorted(a, key=repr))
     return ('op', name) + tuple(a)
 def isc(x): return x[0] == 'c'
@@ -267,7 +279,7 @@ class Analyzer:
         for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
         for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
-        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear()
+        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); self.stores = {}; self.inlined = False
         self.nparams = self.scan_params(ins, addrs)
         entry = {lo: init}; work = [lo]; visits = collections.Counter()
         while work:
@@ -304,17 +316,52 @@ class Analyzer:
         self.nparams_f = (max(PF) + 1) if PF else 0
         return (max(P) + 1) if P else 0
     def is_millicode(self, t):
+        """register save/restore millicode: only stfd/lfd of f14..f31 (and lwz r0 / mtlr) ending in blr within 12 instructions"""
         if t is None: return False
-        c = self._mil.get(t) if hasattr(self, '_mil') else None
         if not hasattr(self, '_mil'): self._mil = {}
         if t in self._mil: return self._mil[t]
-        raw = self.img.read(t, 8); r = False
-        if raw and len(raw) == 8:
+        raw = self.img.read(t, 48); r = False
+        if raw:
+            seen_fp = False; ok = True
             for i in md.disasm(raw, t):
-                r = i.mnemonic in ('stfd', 'lfd', 'stw', 'lwz', 'stmw', 'lmw', 'stfs', 'lfs') and ('(r11)' in i.op_str or '(r12)' in i.op_str) or i.mnemonic in ('mr',) and i.op_str.startswith('r12') or i.mnemonic == 'lwz' and 'r12' in i.op_str.split(',')[0]
-                if not r and i.mnemonic in ('stfd', 'lfd') and re.match(r'^f(1[4-9]|2\d|3[01]),', i.op_str): r = True
-                break
+                m_ = i.mnemonic
+                if m_ in ('stfd', 'lfd') and re.match(r'^f(1[4-9]|2\d|3[01]),', i.op_str): seen_fp = True; continue
+                if m_ == 'lwz' and i.op_str.startswith('r0,') or m_ in ('mtlr', 'nop'): continue
+                if m_ == 'blr': r = ok and seen_fp; break
+                ok = False; break
         self._mil[t] = r; return r
+    def small_leaf(self, t):
+        """target is a small call-free straight-line function ending in blr (<=40 insns): returns its instruction list"""
+        if t is None: return None
+        if not hasattr(self, '_leaf'): self._leaf = {}
+        if t in self._leaf: return self._leaf[t]
+        raw = self.img.read(t, 160); out = None
+        if raw:
+            lst = []
+            for i in md.disasm(raw, t):
+                x = Ins(); x.a = i.address; x.m = i.mnemonic; x.ops = parse_ops(i.op_str); x.raw = 0
+                if i.mnemonic == 'blr': out = lst; break
+                if i.mnemonic.startswith('b') or i.mnemonic in ('mflr', 'mtlr', 'mtctr', 'sc', 'tw', 'twi') : break
+                lst.append(x)
+                if len(lst) > 40: break
+        self._leaf[t] = out
+        return out
+    def store_val(self, v, kind):
+        v = self.canon_form(v)
+        while isinstance(v, tuple) and v and v[0] in ('s', 'f32bits') and kind in ('fs', 'i'): v = v[1]
+        if kind == 'fs':
+            if isinstance(v, tuple) and v and v[0] == 'ld' and len(v) == 5 and v[4] == 'fp' and v[3] == 4: return v[:4]   # lfs/stfs copy == lwz/stw copy
+            if isinstance(v, tuple) and v and v[0] == 'bits2f': return v[1]
+        return v if kind != 'fd' else ('f64', v)
+    def inline_leaf(self, t, st):
+        lst = self.small_leaf(t)
+        if lst is None or not lst: return False
+        st2 = st
+        for x in lst:
+            try: self.step(x.a, x, x.m, x.ops, st2, [])
+            except IndexError: pass
+        self.inlined = True
+        return True
     def btarget(self, i):
         if not i.ops: return None
         t = num(i.ops[-1])
@@ -533,6 +580,7 @@ class Analyzer:
             if m == 'stwu' and ra == 'r1':
                 st.r['r1'] = addr; return
             self.store_frame(st, addr, v, size, kind)
+            if addr[0] != 'sp' and v not in (TOP, UNDEF) and not contains_top(addr) and not contains_top(v): self.stores[a] = (self.canon_form(addr), size, self.store_val(v, kind))
             if m.endswith('u') and ra != 'r0': st.r[ra] = addr
             if addr[0] == 'sp': st.fresh.add(('mem', addr[1]))
             return
@@ -566,6 +614,7 @@ class Analyzer:
             t = self.btarget(i)
             if t is not None and self.lo <= t < self.hi: out.append((t, st)); return 'end'
             if self.is_millicode(t): return 'end'
+            if t is not None and self.inline_leaf(t, st): return 'end'
             self.add_site(a, 'direct', t, st, tail=True); return 'end'
         if m in ('bctr',):
             if a in self.jt:
@@ -577,6 +626,9 @@ class Analyzer:
             if m in ('bdnzl', 'bcl') or t == a + 4:
                 st.r['lr'] = C(a + 4); return
             if self.is_millicode(t): st.r['lr'] = C(a + 4); return
+            if t is not None and self.inline_leaf(t, st):
+                for r_ in VOLG + VOLF: pass
+                return
             self.add_site(a, 'direct', t, st, tail=False); self.after_call(st, a); return
         if m in ('bctrl', 'bctrl+', 'bctrl-'):
             self.add_site(a, 'ctr', None, st, tail=False); self.after_call(st, a); return
@@ -706,10 +758,14 @@ def compare_sites(S, Hs):
         return out
     ar = callee_arity(S.callee) or callee_arity(Hs.callee)
     if ar is not None:
-        regs = set(ARGR[:min(ar[0], 8)]) | set(ARGF[:min(ar[1], 13)])
+        regs = set(ARGR[:min(ar[0], 8)]) | set(ARGF[:min(ar[1], 13)]) | set(ar[2] if len(ar) > 2 else [])
         if ar[0] > 8: regs |= set('s%02x' % o for o in STACK_ARGS)
     elif S.callee[0] == 'indirect' or Hs.callee[0] == 'indirect':
-        regs = set(r for r in ARGR + ARGF if r in S.fresh and r in Hs.fresh)   # dispatch pointer: only registers WRITTEN for the call on BOTH sides
+        regs = set()   # dispatch pointer: the contiguous run from r3 / f1 written for the call on BOTH sides (an isolated r10/f11 write is shadow/scratch)
+        for names in (ARGR, ARGF):
+            for r in names:
+                if r in S.fresh and r in Hs.fresh: regs.add(r)
+                else: break
     else:
         regs = chain(S, ARGR) | chain(Hs, ARGR) | chain(S, ARGF) | chain(Hs, ARGF)
     for r in ARGR + ARGF + ['s%02x' % o for o in STACK_ARGS]:
@@ -734,9 +790,15 @@ LIBC = {'malloc': 1, 'free': 1, 'calloc': 2, 'realloc': 2, 'memcpy': 3, 'memmove
         'floor': 0, 'ceil': 0, 'pow': 0, 'sqrt': 0, 'getenv': 1, 'atexit': 1, 'strtol': 3, 'strtod': 2, 'qsort': 4, 'free_internal': 1}
 for _n in ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'fmod', 'log10', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f'): LIBC[_n] = 0
 for _n in ('pow', 'atan2', 'fmod'): LIBC[_n] = 0
+LIBM1 = ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'round', 'rint', 'trunc', 'log10', 'log1p', 'expm1', 'sinh', 'cosh', 'tanh', 'cbrt', 'nearbyint', 'lround', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f', 'floorf', 'ceilf', 'fabsf', 'powf')
+LIBM2 = ('pow', 'atan2', 'fmod', 'hypot', 'copysign', 'fmin', 'fmax', 'remainder')
+LIBM_PTR = {'frexp': (['r5'], 1), 'modf': (['r5'], 1), 'ldexp': (['r5'], 1), 'scalbn': (['r5'], 1), 'remquo': (['r7'], 2)}
 def callee_arity(c):
     if c[0] != 'fn': return None
     n = c[1]
+    if n in LIBM_PTR: return (0, LIBM_PTR[n][1], LIBM_PTR[n][0])
+    if n in LIBM1: return (0, 1, [])
+    if n in LIBM2: return (0, 2, [])
     if n in ARITY: return ARITY[n]
     if n in LIBC: return (LIBC[n], 2 if n in ('pow', 'atan2', 'fmod') else 1 if n in ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'log10', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f') else 0)
     return None
@@ -747,7 +809,7 @@ def why(site, r, v):
     if not contains_top(v): return ''
     bl = site.topwhy.get(r) if hasattr(site, 'topwhy') else None
     return ' [TOP at join %s]' % ','.join('%x' % b for b in (bl or [])[:3]) if bl else ' [TOP: joined values differ]'
-def pair_function(Sa, Ha):
+def pair_function(Sa, Ha, Sst=None, Hst=None):
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []
     bycal_s = collections.defaultdict(list); bycal_h = collections.defaultdict(list)
@@ -776,6 +838,16 @@ def pair_function(Sa, Ha):
                 if kind == 'UNRESOLVED': unres = True; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
                 elif kind == 'EXTRA': det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
                 else: verdict = 'DIFFERENT'; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
+    if Sst is not None and Hst is not None and not any(d[0] == 'COUNT' for d in det):
+        a_ = list(Sst.values()); b_ = list(Hst.values()); left = list(b_); miss = []
+        for x in a_:
+            for k_, y in enumerate(left):
+                if x[1] == y[1] and veq(x[0], y[0]) and veq(x[2], y[2]): left.pop(k_); break
+            else: miss.append(x)
+        if miss or left:
+            verdict = 'DIFFERENT'
+            for x in miss[:3]: det.append(('STORE', 'stock-store', 'STORE', fmt(x), ''))
+            for y in left[:3]: det.append(('STORE', 'head-store', 'STORE', '', fmt(y)))
     if verdict == 'SAME-FLOW' and any(d[0] == 'EXTRA' for d in det): verdict = 'DIFFERENT-EXTRA'
     if verdict == 'SAME-FLOW' and unres: verdict = 'UNRESOLVED'
     return verdict, det
@@ -838,16 +910,17 @@ def main():
             if ha is None:
                 tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '')); continue
             try:
-                Sa = Analyzer(S, sres).run(sa, sa + size)
+                AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + size)
                 hend = H.fn_extent(ha, size * 3);
-                Ha = Analyzer(H, hres).run(ha, min(hend, ha + max(size * 6, 0x200)))
+                AH_ = Analyzer(H, hres); Ha = AH_.run(ha, min(hend, ha + max(size * 6, 0x200)))
             except Exception as e:
                 tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '')); continue
             # canonical callee names: map aliases both ways
             for site in Sa + Ha:
                 c = site.callee
                 if c[0] == 'fn': site.callee = ('fn', canon(aliases.get(c[1], c[1])) if False else c[1])
-            v, det = pair_function(Sa, Ha)
+            chk_ = AS_.inlined or AH_.inlined
+            v, det = pair_function(Sa, Ha, AS_.stores if chk_ else None, AH_.stores if chk_ else None)
             tally[(corp, v)] += 1
             if not det: out.append((corp, name, v, '', '', '', ''))
             for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4]))

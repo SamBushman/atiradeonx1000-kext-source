@@ -89,7 +89,7 @@ GLEngine	_glNormal3f_Exec	SAME-FLOW
 GLEngine	_glVertex3f_Comp	SAME-FLOW				
 GLEngine	_glPushMatrix_CompExec	SAME-FLOW				
 GLEngine	_glPushMatrix_Comp	SAME-FLOW				
-GLEngine	_glScalef_CompExec	DIFFERENT	3ab20	(fn glScale_Exec)	stock-only site	
+GLEngine	_glScalef_CompExec	SAME-FLOW				
 GLEngine	_glScalef_Comp	SAME-FLOW				
 GLEngine	_glPopMatrix_CompExec	SAME-FLOW				
 GLEngine	_glPopMatrix_Comp	SAME-FLOW				
@@ -238,49 +238,49 @@ GLEngine	_gleLightMaterialChangeNoop	SAME-FLOW
 GLEngine	_glIndex_ListExec	SAME-FLOW				
 GLEngine	_glIndexd_Comp	SAME-FLOW				
 GLEngine	_glIndexd_Exec	SAME-FLOW				
-GLEngine	_glIndexd_CompExec	SAME-FLOW				
+GLEngine	_glIndexd_CompExec	DIFFERENT	5d648	(fn glIndexd_Exec)	stock-only site	
 GLEngine	_glIndexdv_Comp	SAME-FLOW				
 GLEngine	_glIndexdv_Exec	SAME-FLOW				
-GLEngine	_glIndexdv_CompExec	SAME-FLOW				
+GLEngine	_glIndexdv_CompExec	DIFFERENT	5d70c	(fn glIndexdv_Exec)	stock-only site	
 GLEngine	_glIndexf_Comp	SAME-FLOW				
 GLEngine	_glIndexf_Exec	SAME-FLOW				
-GLEngine	_glIndexf_CompExec	SAME-FLOW				
+GLEngine	_glIndexf_CompExec	DIFFERENT	5d7d0	(fn glIndexf_Exec)	stock-only site	
 GLEngine	_glIndexfv_Comp	SAME-FLOW				
 GLEngine	_glIndexfv_Exec	SAME-FLOW				
 GLEngine	_glIndexi_Comp	SAME-FLOW				
 GLEngine	_glIndexi_Exec	SAME-FLOW				
-GLEngine	_glIndexi_CompExec	SAME-FLOW				
+GLEngine	_glIndexi_CompExec	DIFFERENT	5d980	(fn glIndexi_Exec)	stock-only site	
 GLEngine	_glIndexiv_Comp	SAME-FLOW				
 GLEngine	_glIndexiv_CompExec	DIFFERENT	5da7c	(fn glIndexiv_Exec)	stock-only site	
 GLEngine	_glIndexs_Comp	SAME-FLOW				
 GLEngine	_glIndexs_Exec	SAME-FLOW				
-GLEngine	_glIndexs_CompExec	SAME-FLOW				
+GLEngine	_glIndexs_CompExec	DIFFERENT	5db70	(fn glIndexs_Exec)	stock-only site	
 GLEngine	_glIndexsv_Comp	SAME-FLOW				
 GLEngine	_glIndexsv_CompExec	DIFFERENT	5dc6c	(fn glIndexsv_Exec)	stock-only site	
 GLEngine	_glIndexub_Comp	SAME-FLOW				
 GLEngine	_glIndexub_Exec	SAME-FLOW				
-GLEngine	_glIndexub_CompExec	SAME-FLOW				
+GLEngine	_glIndexub_CompExec	DIFFERENT	5dd60	(fn glIndexub_Exec)	stock-only site	
 GLEngine	_glIndexubv_Comp	SAME-FLOW				
 GLEngine	_glIndexubv_Exec	SAME-FLOW				
-GLEngine	_glIndexubv_CompExec	SAME-FLOW				
+GLEngine	_glIndexubv_CompExec	DIFFERENT	5de5c	(fn glIndexubv_Exec)	stock-only site	
 GLEngine	_glColorMaterial_Comp	SAME-FLOW				
 GLEngine	_glColorMaterial_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3_ListExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3b_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3b_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3b_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3b_CompExec	DIFFERENT	5e194	(fn glSecondaryColor3b_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3bv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3bv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3bv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3s_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3s_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3s_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3s_CompExec	DIFFERENT	5e4e4	(fn glSecondaryColor3s_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3sv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3sv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3sv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3i_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3i_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3i_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3i_CompExec	DIFFERENT	5e81c	(fn glSecondaryColor3i_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3iv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3iv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3iv_CompExec	SAME-FLOW				
@@ -298,22 +298,22 @@ GLEngine	_glSecondaryColor3dv_Comp	SAME-FLOW
 GLEngine	_glSecondaryColor3dv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ub_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ub_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ub_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ub_CompExec	DIFFERENT	5ee98	(fn glSecondaryColor3ub_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3ubv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ubv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ubv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ubv_CompExec	DIFFERENT	5f018	(fn glSecondaryColor3ubv_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3us_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3us_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3us_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3us_CompExec	DIFFERENT	5f198	(fn glSecondaryColor3us_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3usv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3usv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3usv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3usv_CompExec	DIFFERENT	5f318	(fn glSecondaryColor3usv_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3ui_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ui_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ui_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ui_CompExec	DIFFERENT	5f48c	(fn glSecondaryColor3ui_Exec)	stock-only site	
 GLEngine	_glSecondaryColor3uiv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3uiv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3uiv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3uiv_CompExec	DIFFERENT	5f600	(fn glSecondaryColor3uiv_Exec)	stock-only site	
 GLEngine	_glColorTable_CompExec	SAME-FLOW				
 GLEngine	_glColorSubTable_CompExec	SAME-FLOW				
 GLEngine	_glCopyColorTable_ListExec	SAME-FLOW				
@@ -525,12 +525,12 @@ GLEngine	_glMultTransposeMatrixf_Comp	SAME-FLOW
 GLEngine	_glMultTransposeMatrixf_CompExec	SAME-FLOW				
 GLEngine	_glNormal3b_Comp	SAME-FLOW				
 GLEngine	_glNormal3b_Exec	SAME-FLOW				
-GLEngine	_glNormal3b_CompExec	SAME-FLOW				
+GLEngine	_glNormal3b_CompExec	DIFFERENT	77e38	(fn glNormal3b_Exec)	stock-only site	
 GLEngine	_glNormal3bv_Comp	SAME-FLOW				
 GLEngine	_glNormal3bv_Exec	SAME-FLOW				
 GLEngine	_glNormal3bv_CompExec	SAME-FLOW				
 GLEngine	_glNormal3d_Comp	SAME-FLOW				
-GLEngine	_glNormal3d_CompExec	DIFFERENT	780d8	(fn glNormal3d_Exec)	stock-only site	
+GLEngine	_glNormal3d_CompExec	SAME-FLOW				
 GLEngine	_glNormal3dv_Comp	SAME-FLOW				
 GLEngine	_glNormal3dv_Exec	SAME-FLOW				
 GLEngine	_glNormal3dv_CompExec	SAME-FLOW				
@@ -545,7 +545,7 @@ GLEngine	_glNormal3iv_Exec	SAME-FLOW
 GLEngine	_glNormal3iv_CompExec	SAME-FLOW				
 GLEngine	_glNormal3s_Comp	SAME-FLOW				
 GLEngine	_glNormal3s_Exec	SAME-FLOW				
-GLEngine	_glNormal3s_CompExec	SAME-FLOW				
+GLEngine	_glNormal3s_CompExec	DIFFERENT	78734	(fn glNormal3s_Exec)	stock-only site	
 GLEngine	_glNormal3sv_Comp	SAME-FLOW				
 GLEngine	_glNormal3sv_Exec	SAME-FLOW				
 GLEngine	_glNormal3sv_CompExec	SAME-FLOW				
@@ -675,10 +675,10 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 261609722 1)	(arg 0)
+GLEngine	_glSampleCoverage_CompExec	SAME-FLOW				
 GLEngine	_glSamplePass_CompExec	DIFFERENT	85f90	(fn glSamplePass_Exec)	stock-only site	
 GLEngine	_glScaled_Comp	SAME-FLOW				
-GLEngine	_glScaled_CompExec	DIFFERENT	86070	(fn glScale_Exec)	stock-only site	
+GLEngine	_glScaled_CompExec	SAME-FLOW				
 GLEngine	_glScissor_ListExec	SAME-FLOW				
 GLEngine	_glScissor_Comp	SAME-FLOW				
 GLEngine	_glScissor_CompExec	SAME-FLOW				
@@ -802,16 +802,16 @@ GLEngine	_glTexCoord4fv_Comp	SAME-FLOW
 GLEngine	_glTexCoord4fv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord1i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1i_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1i_CompExec	DIFFERENT	940f0	(fn glTexCoord1i_Exec)	stock-only site	
 GLEngine	_glTexCoord1iv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1iv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1iv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1iv_CompExec	DIFFERENT	941f0	(fn glTexCoord1iv_Exec)	stock-only site	
 GLEngine	_glTexCoord2i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2i_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2i_CompExec	DIFFERENT	94324	(fn glTexCoord2i_Exec)	stock-only site	
 GLEngine	_glTexCoord2iv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2iv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2iv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2iv_CompExec	DIFFERENT	9445c	(fn glTexCoord2iv_Exec)	stock-only site	
 GLEngine	_glTexCoord3i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord3i_Comp	SAME-FLOW				
 GLEngine	_glTexCoord3i_CompExec	SAME-FLOW				
@@ -825,16 +825,16 @@ GLEngine	_glTexCoord4iv_Exec	SAME-FLOW
 GLEngine	_glTexCoord4iv_Comp	SAME-FLOW				
 GLEngine	_glTexCoord1s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1s_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1s_CompExec	DIFFERENT	94ba0	(fn glTexCoord1s_Exec)	stock-only site	
 GLEngine	_glTexCoord1sv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1sv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1sv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1sv_CompExec	DIFFERENT	94ca0	(fn glTexCoord1sv_Exec)	stock-only site	
 GLEngine	_glTexCoord2s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2s_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2s_CompExec	DIFFERENT	94dd4	(fn glTexCoord2s_Exec)	stock-only site	
 GLEngine	_glTexCoord2sv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2sv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2sv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2sv_CompExec	DIFFERENT	94f0c	(fn glTexCoord2sv_Exec)	stock-only site	
 GLEngine	_glTexCoord3s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord3s_Comp	SAME-FLOW				
 GLEngine	_glTexCoord3s_CompExec	SAME-FLOW				
@@ -897,16 +897,16 @@ GLEngine	_glMultiTexCoord4fv_Comp	SAME-FLOW
 GLEngine	_glMultiTexCoord4fv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1i_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1i_CompExec	DIFFERENT	96638	(fn glMultiTexCoord1i_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord1iv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1iv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1iv_CompExec	DIFFERENT	96758	(fn glMultiTexCoord1iv_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord2i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2i_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2i_CompExec	DIFFERENT	968ac	(fn glMultiTexCoord2i_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord2iv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2iv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2iv_CompExec	DIFFERENT	96a04	(fn glMultiTexCoord2iv_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord3i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3i_Comp	SAME-FLOW				
 GLEngine	_glMultiTexCoord3i_CompExec	SAME-FLOW				
@@ -921,16 +921,16 @@ GLEngine	_glMultiTexCoord4iv_Comp	SAME-FLOW
 GLEngine	_glMultiTexCoord4iv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1s_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1s_CompExec	DIFFERENT	971e8	(fn glMultiTexCoord1s_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord1sv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1sv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1sv_CompExec	DIFFERENT	97308	(fn glMultiTexCoord1sv_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord2s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2s_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2s_CompExec	DIFFERENT	9745c	(fn glMultiTexCoord2s_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord2sv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2sv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2sv_CompExec	DIFFERENT	975b4	(fn glMultiTexCoord2sv_Exec)	stock-only site	
 GLEngine	_glMultiTexCoord3s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3s_Comp	SAME-FLOW				
 GLEngine	_glMultiTexCoord3s_CompExec	SAME-FLOW				
@@ -1086,14 +1086,13 @@ GLEngine	_glVertexAttrib3fARB_Comp	SAME-FLOW
 GLEngine	_glVertexAttrib3fARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib3dARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib3dARB_CompExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:r10	(arg 5)	(hi (s (i2f (arg 2))))
+GLEngine	_glVertexAttrib4sARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4sARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4sARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4fARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4fARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4dARB_Comp	SAME-FLOW				
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:r10	(arg 5)	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
-GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f11	(bits2f (op or (arg 5) 0x4b000000))	(bits2f (op or (arg 3) 0x4b000000))
+GLEngine	_glVertexAttrib4NubARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib1svARB_Exec	SAME-FLOW				
@@ -1154,14 +1153,12 @@ GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f1	(
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
 GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
-GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f13	(fc 0x1.0101020000000p-7)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NbvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NbvARB_ListExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
 GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
-GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f13	(fc 0x1.0001000000000p-15)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NsvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NsvARB_ListExec	SAME-FLOW				
@@ -1169,15 +1166,14 @@ GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f1	(
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
 GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
-GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f13	(fc 0x1.0000000000000p-31)	(fc 0x1.0000080000000p+52)
 GLEngine	_glVertexAttrib4NivARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NivARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f11	(bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1)))	(bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1)))
+GLEngine	_glVertexAttrib4NubvARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NubvARB_ListExec	SAME-FLOW				
-GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f11	(bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2)))	(bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2)))
+GLEngine	_glVertexAttrib4NusvARB_Exec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NusvARB_Comp	SAME-FLOW				
 GLEngine	_glVertexAttrib4NusvARB_CompExec	SAME-FLOW				
 GLEngine	_glVertexAttrib4NusvARB_ListExec	SAME-FLOW				
@@ -1580,30 +1576,11 @@ GLEngine	_gleSelectTriangles	UNRESOLVED	f3e2c/1163dc (fn gleSelectHitRecord)	UNR
 GLEngine	_gleSelectQuadStrip	UNRESOLVED	f3ffc/11661c (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
 GLEngine	_gleCheckCompressedTexSubImageRange	SAME-FLOW				
 GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:r4	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f8	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f9	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f10	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f11	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f12	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:r4	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f9	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f10	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f11	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f12	TOP	TOP
-GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleVtxTextureCoordGenNormalST	SAME-FLOW				
 GLEngine	_gleVtxTextureCoordGenNormalSTR	SAME-FLOW				
 GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:r4	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f10	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f11	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f12	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:r4	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f10	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f11	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f12	TOP	TOP
-GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:f13	TOP	TOP
 GLEngine	_gleMultiVtxTextureCoordGenNormalST	SAME-FLOW				
 GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	SAME-FLOW				
 GLEngine	_gleNoopFilter1	SAME-FLOW				
