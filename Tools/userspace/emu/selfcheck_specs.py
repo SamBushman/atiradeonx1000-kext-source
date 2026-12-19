@@ -57,6 +57,8 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] == 'ptr':
                 if depth > 6: return a
                 w32(a + off, build(f[2], depth + 1) + (int(f[4], 0) if len(f) > 4 else 0))
+            elif f[0] == 'istr':
+                uc.mem_write(a + off, f[2].split('|')[0].encode() + b'\0')
             elif f[0] == 'str':
                 tx = f[2].split('|')[0].encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); w32(a + off, sa)
             elif f[0] in ('u8', 'u16', 'u32'):
