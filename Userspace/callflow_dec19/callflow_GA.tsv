@@ -22,7 +22,7 @@ GA	__Reset	DIFFERENT	24f0/2d14 (fn IOConnectMapMemory)	VALUE:r9	(arg 6)	(gld 4)
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r9	TOP	(gld 4)
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r10	TOP	undef
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s38	TOP	undef
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	EXTRA:s3c	undef	(w (res (fn IOConnectMapMemory) 82967444 0))
+GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	EXTRA:s3c	undef	(w (res (fn IOConnectMapMemory) 17301902 0))
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s40	undef	TOP
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:s48	undef	TOP
 GA	_radeon3DCopySetup	SAME-FLOW				

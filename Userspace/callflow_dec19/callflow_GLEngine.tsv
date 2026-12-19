@@ -675,7 +675,7 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 77200644 1)	(arg 0)
+GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 242755904 1)	(arg 0)
 GLEngine	_glSamplePass_CompExec	DIFFERENT	85f90	(fn glSamplePass_Exec)	stock-only site	
 GLEngine	_glScaled_Comp	SAME-FLOW				
 GLEngine	_glScaled_CompExec	DIFFERENT	86070	(fn glScale_Exec)	stock-only site	
@@ -1470,8 +1470,8 @@ GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	E
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r7	undef	(arg 2)
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r8	undef	(lin 12720 (((arg 0) 1)))
 GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r10	undef	(sp -148)
-GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s4c	undef	(w (op mullw (arg 1) (res (fn glePixelBytes) 158255158 0)))
-GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s54	(w (op mullw (arg 1) (res (fn glePixelBytes) 158255158 0)))	undef
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s4c	undef	(w (op mullw (arg 1) (res (fn glePixelBytes) 225023333 0)))
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s54	(w (op mullw (arg 1) (res (fn glePixelBytes) 225023333 0)))	undef
 GLEngine	_gleConvolutionFilter1D	SAME-FLOW				
 GLEngine	_gleConvolutionFilter2D	SAME-FLOW				
 GLEngine	_gleSeparableFilter2D	SAME-FLOW				

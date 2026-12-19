@@ -1,7 +1,7 @@
 libGLProgrammability DIFFERENT 52
 libGLProgrammability UNRESOLVED 100
-libGLProgrammability SAME-FLOW 804
-libGLProgrammability DIFFERENT-EXTRA 10
+libGLProgrammability SAME-FLOW 806
+libGLProgrammability DIFFERENT-EXTRA 8
 libGLProgrammability UNPAIRED 16
 GLEngine DIFFERENT 36
 GLEngine UNRESOLVED 23

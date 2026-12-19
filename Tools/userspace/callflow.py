@@ -294,7 +294,7 @@ class Analyzer:
                 if r in ARGF and r not in W: PF.add(ARGF.index(r))
             if dest: W.add(dest)
             if m in ('bl', 'bla', 'bctrl'): W |= set(VOLG) | set(VOLF)
-        if len(SPL) >= 4 and {5, 6, 7} <= SPL: self.varargs = True
+        if {2, 3, 4, 5, 6, 7} <= SPL: self.varargs = True   # r5..r10 all spilled = va_start register save area
         else: P |= SPL
         self.nparams_f = (max(PF) + 1) if PF else 0
         return (max(P) + 1) if P else 0

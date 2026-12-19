@@ -1,8 +1,4 @@
 libGLProgrammability   DIFFERENT          1
 libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:r7	(f32bits (s (i2f (arg 3))))	(hi (i2f (arg 3)))
 libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:r8	0	(lo (i2f (arg 3)))
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	FPCLASS:f1	(fres (fn HashSetFree) 177748411)	(i2f (arg 3))
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	EXTRA:s38	undef	(w 0)
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	EXTRA:s48	undef	(w 0x43300000)
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c106a8/b5300 (fn AddConstantParam)	EXTRA:s4c	undef	(w (lin 2147483648 (((arg 3) 1))))
 libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT	97c10610/b5240 (fn EmulateOp)	UNRESOLVED:r4	TOP	TOP

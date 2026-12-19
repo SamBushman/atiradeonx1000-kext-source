@@ -1,4 +1,2 @@
-libGLProgrammability   DIFFERENT-EXTRA    1
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT-EXTRA	97c106a8/b52fc (fn AddConstantParam)	EXTRA:s38	undef	(w 0x43300000)
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT-EXTRA	97c106a8/b52fc (fn AddConstantParam)	EXTRA:s3c	undef	(w (lin 2147483648 (((arg 3) 1))))
-libGLProgrammability	_RepifyConstantLoopSimple	DIFFERENT-EXTRA	97c10610/b5250 (fn EmulateOp)	UNRESOLVED:r4	TOP	TOP
+libGLProgrammability   UNRESOLVED         1
+libGLProgrammability	_RepifyConstantLoopSimple	UNRESOLVED	97c10610/b5250 (fn EmulateOp)	UNRESOLVED:r4	TOP	TOP
