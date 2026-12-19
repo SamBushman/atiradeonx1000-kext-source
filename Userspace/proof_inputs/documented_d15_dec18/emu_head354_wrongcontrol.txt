@@ -1,0 +1,28 @@
+u_mat23            FAIL len got 1 want 2; size got 1 want 2; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_mat23_idx1       FAIL r3 got 0 want 1
+u_arr2             FAIL len got 4 want 5; size got 2 want 3; type got 35685 want 35686; str got 'm[0]' want 'm[0]X'; r3 got 1 want 0
+u_arr2_idx1        FAIL r3 got 0 want 1
+u_count1           FAIL len got 1 want 2; size got 1 want 2; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_count2           FAIL len got 1 want 2; size got 1 want 2; type got 5126 want 5127; str got 'z' want 'zX'; r3 got 1 want 0
+u_count3           FAIL r3 got 0 want 1
+u_buf0             FAIL len got 0 want 1; size got 1 want 2; type got 35685 want 35686; r3 got 1 want 0
+u_trunc_arr_b1     FAIL len got 0 want 1; size got 2 want 3; type got 35685 want 35686; str got '' want 'X'; r3 got 1 want 0
+u_trunc_arr_b3     FAIL len got 1 want 2; size got 2 want 3; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_trunc_arr_b4     FAIL len got 1 want 2; size got 2 want 3; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_trunc_arr_b5     FAIL len got 4 want 5; size got 2 want 3; type got 35685 want 35686; str got 'm[0]' want 'm[0]X'; r3 got 1 want 0
+u_nullen           FAIL size got 1 want 2; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_nullsize         FAIL len got 1 want 2; type got 35685 want 35686; str got 'm' want 'mX'; r3 got 1 want 0
+u_nulltype         FAIL len got 1 want 2; size got 1 want 2; str got 'm' want 'mX'; r3 got 1 want 0
+u_plain            FAIL len got 1 want 2; size got 1 want 2; type got 5126 want 5127; str got 'a' want 'aX'; r3 got 1 want 0
+u_empty            FAIL r3 got 0 want 1
+a_mat34            FAIL len got 2 want 3; size got 1 want 2; type got 35688 want 35689; str got 'mm' want 'mmX'; r3 got 1 want 0
+a_mat34_idx1       FAIL r3 got 0 want 1
+a_count1           FAIL len got 2 want 3; size got 1 want 2; type got 35688 want 35689; str got 'mm' want 'mmX'; r3 got 1 want 0
+a_count2           FAIL len got 1 want 2; size got 1 want 2; type got 35664 want 35665; str got 'q' want 'qX'; r3 got 1 want 0
+a_trunc_b2         FAIL len got 1 want 2; size got 1 want 2; type got 35688 want 35689; str got 'm' want 'mX'; r3 got 1 want 0
+a_buf0             FAIL len got 0 want 1; size got 1 want 2; type got 35688 want 35689; r3 got 1 want 0
+a_nulls            FAIL str got 'mm' want 'mmX'; r3 got 1 want 0
+a_plain            FAIL len got 1 want 2; size got 1 want 2; type got 35664 want 35665; str got 'p' want 'pX'; r3 got 1 want 0
+a_plain_b1         FAIL len got 1 want 2; size got 1 want 2; type got 35664 want 35665; str got '' want 'X'; r3 got 1 want 0
+a_empty            FAIL r3 got 0 want 1
+pass=0 fail=27

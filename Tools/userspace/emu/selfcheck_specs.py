@@ -57,6 +57,10 @@ def run(spec, cmd, img, entry, target, datafile):
             elif f[0] == 'ptr':
                 if depth > 6: return a
                 w32(a + off, build(f[2], depth + 1) + (int(f[4], 0) if len(f) > 4 else 0))
+            elif f[0] == 'str':
+                tx = f[2].split('|')[0].encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); w32(a + off, sa)
+            elif f[0] in ('u8', 'u16', 'u32'):
+                v_ = int(f[2], 0); uc.mem_write(a + off, v_.to_bytes({'u8': 1, 'u16': 2, 'u32': 4}[f[0]], 'big'))
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             else: raise ValueError('field ' + f[0])
         return a
@@ -138,6 +142,27 @@ def run(spec, cmd, img, entry, target, datafile):
                     p_ = heap[0]; heap[0] = (p_ + max(n_, 16) + 15) & ~15
                     if b_ == 'realloc' and rr[0] and n_: u.mem_write(p_, bytes(u.mem_read(rr[0], min(n_, 0x2000))))
                     val = p_
+            if nm.lstrip('_') in ('strlen', 'strncpy', 'strcpy', 'strcmp', 'memcmp', 'strncmp'):          # libc string functions run natively in the harness (rz/ctx rows); modelled for the D15 documented-behaviour checks
+                try:
+                    b_ = nm.lstrip('_'); r_ = [u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5)]
+                    def cs_(p, lim=0x1000):
+                        o = bytearray()
+                        while len(o) < lim:
+                            c = bytes(u.mem_read(p + len(o), 1))[0]
+                            if c == 0: break
+                            o.append(c)
+                        return bytes(o)
+                    if b_ == 'strlen': val = len(cs_(r_[0]))
+                    elif b_ in ('strncpy', 'strcpy'):
+                        src = cs_(r_[1]) + b'\0'; n_ = len(src) if b_ == 'strcpy' else r_[2]
+                        u.mem_write(r_[0], (src + bytes(max(0, n_ - len(src))))[:n_]); val = r_[0]
+                    elif b_ in ('strcmp', 'strncmp'):
+                        a1, a2 = cs_(r_[0]), cs_(r_[1])
+                        if b_ == 'strncmp': a1, a2 = a1[:r_[2]], a2[:r_[2]]
+                        val = (a1 > a2) - (a1 < a2) & 0xffffffff
+                    else:
+                        a1, a2 = bytes(u.mem_read(r_[0], r_[2])), bytes(u.mem_read(r_[1], r_[2])); val = ((a1 > a2) - (a1 < a2)) & 0xffffffff
+                except Exception as e_: st['why'] = 'FAULT native %s: %s' % (nm, e_); u.emu_stop(); return
             if nm.lstrip('_') in ('memset', 'bzero', 'memcpy', 'memmove'):       # libc runs natively in the harness (only malloc & co. are interposed)
                 try:
                     r3_, r4_, r5_ = (u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5))
@@ -184,6 +209,17 @@ def run(spec, cmd, img, entry, target, datafile):
     if st.get('allread') is not None: sys.stderr.write('UNWRITTEN-READS %s %s\n' % (spec.split('/')[-1], ' '.join('%x' % o if o >= 0 else '-%x' % -o for o in sorted(st['allread']))))
     if st.get('first') is not None: sys.stderr.write('STACKREAD %s %s\n' % (spec.split('/')[-1], ('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
     if os.environ.get('SC_COVER'): sys.stderr.write('COVER %s returned=%s why=%s %s\n' % (spec.split('/')[-1], bool(st.get('returned')), st['why'].replace(' ', '_') if not st.get('returned') else '-', ' '.join('%x' % a for a in sorted(st.get('seen', ())) if a != 0xdead0000)))
+    if os.environ.get('SC_OUTDUMP'):
+        try:
+            mem_ = bytes(uc.mem_read(ARENA, 0x80000)); i_ = 0; mk = int(os.environ['SC_OUTDUMP'], 16).to_bytes(4, 'big')
+            while True:
+                i_ = mem_.find(mk, i_)
+                if i_ < 0: sys.stderr.write('OUT %s marker-not-found\n' % spec.split('/')[-1]); break
+                if i_ % 4 == 0:
+                    w_ = [int.from_bytes(mem_[i_ + 4*k:i_ + 4*k + 4], 'big') for k in range(4)]; sb = mem_[i_ + 0x10:i_ + 0x50].split(b'\0')[0]
+                    sys.stderr.write('OUT %s r3=%x len=%x size=%x type=%x str=%r\n' % (spec.split('/')[-1], uc.reg_read(pc_.UC_PPC_REG_3), w_[1], w_[2], w_[3], sb)); break
+                i_ += 1
+        except Exception as e_: sys.stderr.write('OUT error %s\n' % e_)
     if os.environ.get('SC_FULL'): sys.stderr.write('FULL %s hit=%s why=%s n=%d\n' % (spec.split('/')[-1], st['hit'], st['why'], st['n']))
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 

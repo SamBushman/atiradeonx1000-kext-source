@@ -1,0 +1,28 @@
+u_mat23            FAIL len got 8 want 1; type got 35665 want 35685; str got 'm._bk2c0' want 'm'
+u_mat23_idx1       FAIL len got 8 want 3735928559; size got 1 want 3735928559; type got 35665 want 3735928559; str got 'm._bk2c1' want '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'; r3 got 1 want 0
+u_arr2             FAIL len got 11 want 4; size got 1 want 2; type got 35665 want 35685; str got 'm[0]._bk2c0' want 'm[0]'
+u_arr2_idx1        FAIL len got 11 want 3735928559; size got 1 want 3735928559; type got 35665 want 3735928559; str got 'm[0]._bk2c1' want '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'; r3 got 1 want 0
+u_count1           FAIL len got 8 want 1; type got 35665 want 35685; str got 'm._bk2c0' want 'm'
+u_count2           FAIL len got 8 want 1; type got 35665 want 5126; str got 'm._bk2c1' want 'z'
+u_count3           FAIL len got 1 want 3735928559; size got 1 want 3735928559; type got 5126 want 3735928559; str got 'z' want '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'; r3 got 1 want 0
+u_buf0             FAIL type got 35665 want 35685
+u_trunc_arr_b1     FAIL size got 1 want 2; type got 35665 want 35685
+u_trunc_arr_b3     FAIL len got 2 want 1; size got 1 want 2; type got 35665 want 35685; str got 'm[' want 'm'
+u_trunc_arr_b4     FAIL len got 3 want 1; size got 1 want 2; type got 35665 want 35685; str got 'm[0' want 'm'
+u_trunc_arr_b5     FAIL size got 1 want 2; type got 35665 want 35685
+u_nullen           FAIL type got 35665 want 35685; str got 'm._bk2c0' want 'm'
+u_nullsize         FAIL len got 8 want 1; type got 35665 want 35685; str got 'm._bk2c0' want 'm'
+u_nulltype         FAIL len got 8 want 1; str got 'm._bk2c0' want 'm'
+u_plain            PASS 
+u_empty            PASS 
+a_mat34            FAIL len got 10 want 2; type got 35666 want 35688; str got '_bka3_mm_0' want 'mm'
+a_mat34_idx1       FAIL len got 10 want 3735928559; size got 1 want 3735928559; type got 35666 want 3735928559; str got '_bka3_mm_1' want '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~'; r3 got 1 want 0
+a_count1           FAIL len got 10 want 2; type got 35666 want 35688; str got '_bka3_mm_0' want 'mm'
+a_count2           FAIL len got 10 want 1; type got 35666 want 35664; str got '_bka3_mm_1' want 'q'
+a_trunc_b2         FAIL len got 10 want 1; type got 35666 want 35688; str got '_' want 'm'
+a_buf0             FAIL type got 35666 want 35688
+a_nulls            FAIL str got '_bka3_mm_0' want 'mm'
+a_plain            PASS 
+a_plain_b1         PASS 
+a_empty            PASS 
+pass=5 fail=22
