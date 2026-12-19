@@ -1,15 +1,11 @@
-VALUE rows=14
-   GLEngine _glSampleCoverage_CompExec
-   GLEngine _gleGetMapData
-   libGLProgrammability ___initialize_Cplusplus
 COUNT rows=9
    GLEngine _gleCreateFuncCacheElem
    GLEngine _glPNTrianglesfATIX_CompExec
    libGLProgrammability TParseContext__error
-UNRESOLVED+VALUE rows=5
-   libGLProgrammability _PPCRasterOpMachine_BlendingRTCAV
-   libGLProgrammability _uw_update_context_1
-   GA __Reset
+VALUE rows=7
+   GLEngine _glSampleCoverage_CompExec
+   GLEngine _gleGetMapData
+   libGLProgrammability ___initialize_Cplusplus
 FPCLASS rows=3
    GLEngine _glVertexAttrib4NbvARB_Exec
    GLEngine _glVertexAttrib4NsvARB_Exec
@@ -23,5 +19,8 @@ COUNT+UNRESOLVED rows=2
 FPCLASS+UNRESOLVED rows=2
    libGLProgrammability _InterpreterTextureSamplerCalculateLambda2D
    libGLProgrammability _InterpreterTextureSamplerCalculateLambda3D
+UNRESOLVED+VALUE rows=2
+   libGLProgrammability _PPCRasterOpMachine_BlendingRTCAV
+   libGLProgrammability _uw_update_context_1
 COUNT+EXTRA+UNRESOLVED+VALUE rows=1
    GLDriver vsDisassemble

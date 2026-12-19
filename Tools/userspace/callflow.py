@@ -173,9 +173,23 @@ def find_tables(ins, lo, hi, img):
 
 # --------------------------------------------------------------------------------------------- value normalisation
 COMM = {'add', 'mullw', 'and', 'or', 'xor', 'mulhw', 'mulhwu', 'fadd', 'fmul'}
+def possible_bits(x):
+    if not isinstance(x, tuple) or not x: return M32
+    if x[0] == 'c': return x[1] & M32
+    if x[0] == 'op' and len(x) == 4:
+        if x[1] == 'and': return possible_bits(x[2]) & possible_bits(x[3])
+        if x[1] == 'lshr' and isc(x[3]): return possible_bits(x[2]) >> x[3][1]
+    return M32
 def mkop(name, *a):
     if any(x == TOP for x in a): return TOP
     if any(x == UNDEF for x in a): return UNDEF
+    if name == 'and' and len(a) == 2 and sum(1 for x in a if isc(x)) == 1:
+        k_ = a[0] if isc(a[0]) else a[1]; y_ = a[1] if isc(a[0]) else a[0]; m_ = k_[1]
+        if isinstance(y_, tuple) and len(y_) == 4 and y_[0] == 'op' and y_[1] == 'and':
+            c_ = y_[3] if isc(y_[3]) else y_[2] if isc(y_[2]) else None
+            if c_ is not None: return mkop('and', y_[2] if c_ is y_[3] else y_[3], C(m_ & c_[1]))
+        if possible_bits(y_) & ~m_ & M32 == 0: return y_
+        if m_ == M32: return y_
     if a and all(isinstance(x, tuple) and x and x[0] == 'c' for x in a):
         v = [x[1] for x in a]
         try:
@@ -208,6 +222,31 @@ def lin_combine(a, b, sgn=1):
     ca, ta = lin_of(a); cb, tb = lin_of(b)
     for k, x in tb.items(): ta[k] = ta.get(k, 0) + sgn * x
     return mk_lin(ca + sgn * cb, ta)
+def _mask_of(mb, me):
+    m = 0
+    for bit in range(32):
+        if (mb <= me and mb <= bit <= me) or (mb > me and (bit >= mb or bit <= me)): m |= 1 << (31 - bit)
+    return m
+def _rotl(v, n): n &= 31; return ((v << n) | (v >> (32 - n))) & M32 if n else v
+def rlw_norm(x, sh, M):
+    """canonical form of rotl(x, sh) & M for non-constant x: masks and shifts that do not wrap are expressed as (and x m) / lin scale / lshr"""
+    if isinstance(x, tuple) and len(x) == 4 and x[0] == 'op' and x[1] == 'and' and isc(x[3]): M &= _rotl(x[3][1], sh); x = x[2]
+    sh &= 31
+    if sh == 0:
+        return x if M == M32 else mkop('and', x, C(M))
+    if M & ((1 << sh) - 1) == 0:
+        src = M >> sh
+        y = x if src == (M32 >> sh) else mkop('and', x, C(src))
+        return lin_scale(y, 1 << sh)
+    n = 32 - sh
+    if M >> sh == 0:
+        src = (M << n) & M32
+        y = x if src == ((M32 << n) & M32) else mkop('and', x, C(src))
+        return mkop('lshr', y, C(n))
+    for mb in range(32):
+        for me in range(32):
+            if _mask_of(mb, me) == M: return mkop('rlw', x, C(sh), C(mb), C(me))
+    return mkop('rlwm', x, C(sh), C(M))
 def lin_scale(a, k):
     if a in (TOP, UNDEF): return a
     ca, ta = lin_of(a)
@@ -540,14 +579,14 @@ class Analyzer:
             elif m == 'extrwi': sh, mb, me = num(o[3]) + n, 32 - n, 31
             elif m == 'clrlslwi': sh, mb, me = num(o[3]), num(o[2]) - num(o[3]), 31 - num(o[3])
             else: setr(st, o[0], mkop('rotlw', x, g(st, o[2]))); return
-            if mb == 0 and me == 31 - sh and 0 < sh < 32 and x not in (TOP, UNDEF) and not isc(x): setr(st, o[0], lin_scale(x, 1 << sh)); return
             if isc(x):
                 v = x[1]; rot = ((v << sh) | (v >> (32 - sh))) & M32 if sh else v
                 mask = 0
                 for bit in range(32):
                     if (mb <= me and mb <= bit <= me) or (mb > me and (bit >= mb or bit <= me)): mask |= 1 << (31 - bit)
                 setr(st, o[0], C(rot & mask))
-            else: setr(st, o[0], mkop('rlw', x, C(sh), C(mb), C(me)))
+            elif x in (TOP, UNDEF): setr(st, o[0], x)
+            else: setr(st, o[0], rlw_norm(x, sh, _mask_of(mb, me)))
             return
         if m in ('rlwimi', 'rlwimi.', 'insrwi', 'inslwi'):
             setr(st, o[0], mkop('rlwimi', g(st, o[0]), g(st, o[1]), *[C(num(x)) for x in o[2:]])); return
@@ -685,11 +724,14 @@ class Analyzer:
         if not isinstance(v, tuple) or not v: return v
         if v[0] == 'c':
             a = v[1]; img = self.img
-            if a >= 0x10000 and a != 0:
+            if a >= 0x1000 and a != 0:
                 for sec in img.m.secs:
                     if sec['addr'] <= a < sec['addr'] + sec['size']:
+                        if a < 0x10000 and not (sec['name'] == '__cstring' or sec['name'].startswith('__literal')): continue
                         if sec['name'] in ('__cstring', '__text'):
-                            if sec['name'] == '__text': return ('fnaddr', canon(img.addr2name.get(a, 'text')))
+                            if sec['name'] == '__text':
+                                if a not in img.addr2name: return v   # only exact function entries count as function addresses; other values are numbers
+                                return ('fnaddr', canon(img.addr2name.get(a, 'text')))
                             raw = img.read(a, 80)
                             if raw: return ('str', raw.split(b'\0')[0])
                         if sec['name'].startswith('__literal'):
@@ -740,6 +782,7 @@ def strip_ext(v):
     while isinstance(v, tuple) and v:
         if v[0] == 'op' and v[1] in ('extsb', 'extsh'): v = v[2]; continue
         if v[0] == 'op' and v[1] == 'rlw' and len(v) == 6 and v[3] == ('c', 0) and v[5] == ('c', 31) and v[4][1] >= 16: v = v[2]; continue
+        if v[0] == 'op' and v[1] == 'and' and len(v) == 4 and (isc(v[3]) and v[3][1] in (0xff, 0xffff) or isc(v[2]) and v[2][1] in (0xff, 0xffff)): v = v[2] if isc(v[3]) else v[3]; continue
         break
     return v
 def veq(a, b):
@@ -789,6 +832,7 @@ def compare_sites(S, Hs):
                 else: break
     else:
         regs = chain(S, ARGR) | chain(Hs, ARGR) | chain(S, ARGF) | chain(Hs, ARGF)
+        if S.callee[0] == 'fn' and S.callee[1] not in ARITY and Hs.callee[0] == 'fn': regs = {r for r in regs if r not in ARGR[6:]}   # unknown import: r3..r8 only
     for r in ARGR + ARGF + ['s%02x' % o for o in STACK_ARGS]:
         if r not in regs: continue
         sa, sb = S.regs.get(r, UNDEF), Hs.regs.get(r, UNDEF)
@@ -814,6 +858,15 @@ for _n in ('pow', 'atan2', 'fmod'): LIBC[_n] = 0
 LIBM1 = ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'round', 'rint', 'trunc', 'log10', 'log1p', 'expm1', 'sinh', 'cosh', 'tanh', 'cbrt', 'nearbyint', 'lround', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f', 'floorf', 'ceilf', 'fabsf', 'powf')
 LIBM2 = ('pow', 'atan2', 'fmod', 'hypot', 'copysign', 'fmin', 'fmax', 'remainder')
 LIBM_PTR = {'frexp': (['r5'], 1), 'modf': (['r5'], 1), 'ldexp': (['r5'], 1), 'scalbn': (['r5'], 1), 'remquo': (['r7'], 2)}
+IMPORT_ARITY = {'io_connect_method_scalarI_scalarO': 6, 'io_connect_method_scalarI_structureO': 6, 'io_connect_method_scalarI_structureI': 6, 'io_connect_method_structureI_structureO': 6,
+    'IOConnectMapMemory': 6, 'IOConnectUnmapMemory': 4, 'IOConnectCallMethod': 8, 'IOConnectMethodScalarIScalarO': 6, 'IOConnectMethodScalarIStructureO': 6, 'IOConnectMethodScalarIStructureI': 6,
+    'IOConnectMethodStructureIStructureO': 7, 'IOServiceOpen': 4, 'IOServiceClose': 1, 'IOObjectRelease': 1, 'IOServiceGetMatchingService': 2, 'IOServiceMatching': 1, 'IOServiceGetMatchingServices': 3,
+    'IORegistryEntryCreateCFProperties': 4, 'IORegistryEntryGetParentEntry': 3, 'IOConnectSetCFProperties': 2, 'IOConnectAddClient': 2, 'IOMasterPort': 2, 'IORegistryEntryGetName': 2,
+    'strlcpy': 3, 'strlcat': 3, 'memmove': 3, 'memcpy': 3, 'memset': 3, 'memcmp': 3, 'bcopy': 3, 'bzero': 2, 'mach_task_self': 0, 'mach_absolute_time': 0, 'vm_allocate': 4, 'vm_deallocate': 3,
+    'vm_protect': 5, 'mach_port_deallocate': 2, 'mach_error_string': 1, 'getpid': 0, 'usleep': 1, 'sleep': 1, 'gettimeofday': 2, 'time': 1, 'getenv': 1, 'setenv': 3, 'strtol': 3, 'strtoul': 3,
+    'sprintf': 2, 'snprintf': 3, 'printf': 1, 'fprintf': 2, 'vsnprintf': 4, 'sscanf': 2, 'open': 2, 'close': 1, 'read': 3, 'write': 3, 'ioctl': 3, 'mmap': 6, 'munmap': 2, 'dlopen': 2, 'dlsym': 2,
+    'pthread_mutex_lock': 1, 'pthread_mutex_unlock': 1, 'pthread_mutex_init': 2, 'pthread_self': 0, 'OSAtomicAdd32': 2, 'OSAtomicCompareAndSwap32': 3, 'OSSpinLockLock': 1, 'OSSpinLockUnlock': 1,
+    'strncmp': 3, 'strncpy': 3, 'strncat': 3, 'strcmp': 2, 'strcpy': 2, 'strlen': 1, 'strcat': 2, 'strchr': 2, 'strrchr': 2, 'strstr': 2, 'atoi': 1, 'atof': 1, 'qsort': 4, 'bsearch': 5}
 def callee_arity(c):
     if c[0] != 'fn': return None
     n = c[1]
@@ -821,6 +874,7 @@ def callee_arity(c):
     if n in LIBM1: return (0, 1, [])
     if n in LIBM2: return (0, 2, [])
     if n in ARITY: return ARITY[n]
+    if n in IMPORT_ARITY: return (IMPORT_ARITY[n], 0)
     if n in LIBC: return (LIBC[n], 2 if n in ('pow', 'atan2', 'fmod') else 1 if n in ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'log10', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f') else 0)
     return None
 def callee_key(c):

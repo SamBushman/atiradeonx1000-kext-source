@@ -26,14 +26,4 @@ libGLProgrammability	_PPCRasterOpMachine_BlendingRTCAV	UNRESOLVED+VALUE
 libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	COUNT
 libGLProgrammability	_uw_update_context_1	UNRESOLVED+VALUE
 libGLProgrammability	_read_encoded_value_with_base_97c1c498	COUNT
-GA	__SetDestination	VALUE
-GA	__UnlockSurface	VALUE
-GA	__SwapSurface	VALUE
-GA	__GetBeamPosition	VALUE
 GA	__WaitSurface	COUNT
-GA	__Reset	UNRESOLVED+VALUE
-VA	_AVAGetRendererInfo	VALUE
-VA	ava_wait_for_stamps	VALUE
-VA	ava_set_macrovision	VALUE
-VA	ava_build_stage_program	UNRESOLVED+VALUE
-VA	ava_emit_shader_constants	UNRESOLVED+VALUE

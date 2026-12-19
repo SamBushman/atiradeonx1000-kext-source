@@ -1,15 +1,13 @@
 corpus	row	verdict	site	reg	stock_form	head_form
-GA	__SetDestination	DIFFERENT	1754/140c (fn SetSurface)	VALUE:r4	(op rlw (arg 1) 0xb 0x14 0x14)	(lin 0 (((op rlw (arg 1) 0 0x1f 0x1f) 2048)))
-GA	__UnlockSurface	DIFFERENT	1894/1668 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 0)	(ld (lin 12 (((arg 0) 1))) 0 4)
-GA	__SwapSurface	DIFFERENT	1924/1760 (fn io_connect_method_scalarI_scalarO)	VALUE:r9	(arg 6)	(ld (lin 12 (((arg 0) 1))) 0 4)
+GA	__SetDestination	SAME-FLOW				
+GA	__UnlockSurface	SAME-FLOW				
+GA	__SwapSurface	SAME-FLOW				
 GA	__Probe	SAME-FLOW				
 GA	__AddRef	SAME-FLOW				
 GA	__Synchronize	SAME-FLOW				
-GA	__GetBeamPosition	DIFFERENT	2244/2918 (fn io_connect_method_structureI_structureO)	VALUE:r9	(ld (lin 144 (((arg 0) 1))) 0 4)	(ld (lin 12 (((arg 0) 1))) 0 4)
+GA	__GetBeamPosition	SAME-FLOW				
 GA	__WaitSurface	DIFFERENT	2284	(unk stock@22c0)	stock-only site	
 GA	_ATIRadeonX1000GAFactory	SAME-FLOW				
-GA	__Reset	DIFFERENT	24f0/2d14 (fn IOConnectMapMemory)	VALUE:r9	(arg 6)	(gld 4)
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r9	TOP	(gld 4)
-GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r10	TOP	undef
+GA	__Reset	SAME-FLOW				
 GA	_radeon3DCopySetup	SAME-FLOW				
-GA	__WaitComplete	DIFFERENT-EXTRA	3f14/646c (fn io_connect_method_scalarI_structureI)	EXTRA:r9	undef	(ld (lin 12 (((arg 0) 1))) 0 4)
+GA	__WaitComplete	SAME-FLOW				

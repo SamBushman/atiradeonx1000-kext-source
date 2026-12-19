@@ -1,0 +1,25 @@
+== GLEngine
+DIFFERENT FPCLASS rows=3: _glVertexAttrib4NbvARB_Exec, _glVertexAttrib4NsvARB_Exec, _glVertexAttrib4NivARB_Exec
+DIFFERENT COUNT rows=2: _gleCreateFuncCacheElem, _glPNTrianglesfATIX_CompExec
+DIFFERENT VALUE rows=2: _glSampleCoverage_CompExec, _gleGetMapData
+DIFFERENT-EXTRA EXTRA rows=6: _glMap1d_CompExec, _glMap1f_CompExec, _glMapVertexAttrib1fARB_CompExec
+UNRESOLVED UNRESOLVED rows=23: _gleUpdateLightModel, _gleInvertMatrices, _glPointParameterfv_Comp
+== GLDriver
+DIFFERENT EXTRA+VALUE rows=2: ildisPrintProgram, ildisDisassembleBody
+DIFFERENT COUNT+EXTRA+UNRESOLVED+VALUE rows=1: vsDisassemble
+DIFFERENT-EXTRA EXTRA+UNRESOLVED rows=1: vsdisPrintShaderData
+DIFFERENT-EXTRA EXTRA rows=1: ildisPrintLoadModifiers
+UNRESOLVED UNRESOLVED rows=9: extvsBuildProgramSymbolEntries, gld_setFragmentShaderConstants, fragmentTranslateFfw
+== libGLProgrammability
+DIFFERENT COUNT rows=6: TParseContext__error, TAllocation__checkAllocList, ParseOperand__GetLogicalSize
+DIFFERENT VALUE rows=5: ___initialize_Cplusplus, PrintAttribute, PrintOutput
+DIFFERENT COUNT+UNRESOLVED rows=2: _PPParserGetPart, _InitCPP
+DIFFERENT FPCLASS+UNRESOLVED rows=2: _InterpreterTextureSamplerCalculateLambda2D, _InterpreterTextureSamplerCalculateLambda3D
+DIFFERENT UNRESOLVED+VALUE rows=2: _PPCRasterOpMachine_BlendingRTCAV, _uw_update_context_1
+DIFFERENT-EXTRA EXTRA rows=2: TParseContext__constErrorCheck, TParseContext__structQualifierErrorCheck
+DIFFERENT-EXTRA EXTRA+UNRESOLVED rows=1: TParseContext__samplerErrorCheck
+UNRESOLVED UNRESOLVED rows=117: _PPParserAttachStream, _PPParserScopeFindIdentifier, _PPParserScopeFindMacro
+== GA
+DIFFERENT COUNT rows=1: __WaitSurface
+== VA
+UNRESOLVED UNRESOLVED rows=2: ava_build_stage_program, ava_emit_shader_constants

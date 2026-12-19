@@ -44,3 +44,22 @@ with open('FINAL_TALLY.txt','w') as f:
     for (c,v),k in sorted(fin.items()): f.write('%s %s %d\n'%(c,v,k))
 print(open('FINAL_TALLY.txt').read())
 print(len(cnt),'COUNT rows'); print(open('DIFFERENT_SAMPLES.txt').read())
+# per-corpus class samples for DIFFERENT / DIFFERENT-EXTRA / UNRESOLVED
+def rowclass(lines):
+    ks = set()
+    for r in lines:
+        r = r + [''] * (7 - len(r)); reg = r[4]
+        if r[3] in ('stock-store', 'head-store'): ks.add('STORE')
+        elif ':' in reg: ks.add(reg.split(':')[0])
+        else: ks.add('COUNT')
+    return '+'.join(sorted(ks))
+with open('CLASS_SAMPLES.txt', 'w') as f:
+    for c in ['GLEngine', 'GLDriver', 'libGLProgrammability', 'GA', 'VA']:
+        per = collections.OrderedDict()
+        for r in allr:
+            if r[0] == c and r[2] in ('DIFFERENT', 'DIFFERENT-EXTRA', 'UNRESOLVED'): per.setdefault((r[2], r[1]), []).append(r)
+        by = collections.defaultdict(list)
+        for (v, n), ls in per.items(): by[(v, rowclass(ls))].append(n)
+        f.write('== %s\n' % c)
+        for (v, k), ns in sorted(by.items(), key=lambda x: (x[0][0], -len(x[1]))):
+            f.write('%s %s rows=%d: %s\n' % (v, k, len(ns), ', '.join(ns[:3])))
