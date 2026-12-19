@@ -1,0 +1,14 @@
+#anchor	_AddAtom	97b85cd8	97b85cd8
+9302	_AddSymbol	97b8a1d8	97b8a1d8	88	pppp	i
+9301	_PPStreamFree	97b84c28	97b84c28	140	p	i
+9303	_PPParserGetInteger	97b803cc	97b803cc	112	pp	i
+9304	_PPStreamCreate	97b7cf68	97b7cf68	152	-	p
+9305	_PPParserCreate	97b7bd24	97b7bd24	96	n	p
+9306	_PPParserAttachString	97b7ce84	97b7ce84	228	ppn	i
+9307	_PPParserAttachStream	97b7d00c	97b7d00c	100	pp	i
+9308	_mem_CreatePool	97b886c4	97b886c4	164	nn	p
+9309	_NewScopeInPool	97b89f4c	97b89f4c	152	p	p
+9310	_PushScope	97b89fe4	97b89fe4	148	p	p
+9311	_PPStreamAddConstant	97b841f8	97b841f8	108	pp	i
+9312	_NewSymbol	97b8a0a8	97b8a0a8	116	pppp	p
+9313	_PPParserGetCharacter	97b7d3f8	97b7d3f8	144	pp	i
