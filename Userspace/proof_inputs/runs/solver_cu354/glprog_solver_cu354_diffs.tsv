@@ -1,3 +1,4 @@
+ROTDIFF	glprog_solver_cu354	ParseSymbol__ResolveOpenGLType
 ROTDIFF	glprog_solver_cu354	TAllocation__checkAllocList
 ROTDIFF	glprog_solver_cu354	TParseContext__error
 ROTDIFF	glprog_solver_cu354	TParseContext__recover
@@ -7,6 +8,8 @@ ROTDIFF	glprog_solver_cu354	TPoolAllocator__allocate
 ROTDIFF	glprog_solver_cu354	TPoolAllocator__allocate
 ROTDIFF	glprog_solver_cu354	_InitCPP
 ROTDIFF	glprog_solver_cu354	_InitCPP
+ROTDIFF	glprog_solver_cu354	_PPStreamChunkListGetMaxIndex
 ROTDIFF	glprog_solver_cu354	__ZN12ParseOperandD1Ev
+ROTDIFF	glprog_solver_cu354	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_
 ROTDIFF	glprog_solver_cu354	__ZNSsC1IPKcEET_S2_RKSaIcE
 ROTDIFF	glprog_solver_cu354	__ZNSsD4Ev

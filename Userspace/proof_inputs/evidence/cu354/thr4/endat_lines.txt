@@ -1,0 +1,3 @@
+    200 ENDAT R raw r3..r10: 500010e0 01e08f20 01d1fc3c 80808080 00000000 bfffabd8 5000101c 01dd7fc0
+    100 ENDAT S raw r3..r10: 500010e0 a7b7e068 97c34d40 80808080 00000000 bfffabd8 5000101c 00000000
+# symbol identity (nm): stock a7b7e068=__ZTISt12out_of_range, 97c34d40=__ZNSt12out_of_rangeD1Ev; head354 000ebf20=__ZTISt12out_of_range, 00002c3c=__ZNSt12out_of_rangeD1Ev. r10 is a dead caller-saved register at __cxa_throw (3 args r3-r5), masked with r4,r5. real 100 AT 0 DT, sc 100 AT 0 DT, rot 100 DT. Credit: 8/10 blocks; 97c13010/97c13018 (string _M_destroy when refcount<=0) not entered, so row stays unclosed.

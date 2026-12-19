@@ -18,7 +18,7 @@ cmds={}
 for fn_ in ('cmds_cu.tsv','cmds_fr.tsv','d15_none'):
     for p in (f'{D}cmds_cu.tsv',f'fr/cmds_fr.tsv'):
         pass
-for p in (f'{D}cmds_cu.tsv','fr/cmds_fr.tsv'):
+for p in (f'{D}cmds_cu.tsv','fr/cmds_fr.tsv',f'{D}cmds_fr2.tsv',f'{D}cmds_pagg.tsv',f'{D}cmds_sc.tsv'):
     for l in open(p):
         f=l.rstrip('\n').split('\t')
         if len(f)>=7: cmds[f[6]]=(f[3],f[2],f[4])   # id -> (function, type, cmd)
@@ -28,10 +28,12 @@ def cnt(path):
     return sum(1 for l in t if l.startswith('DT')),sum(1 for l in t if l.startswith(('AT','DT')))
 fn=collections.defaultdict(lambda:{'hit':set(),'hit_ns':set(),'stub':set(),'ev':[],'normal':0,'rows':[],'typ':None,'lid':None})
 diag=[]
+ALIAS={l.rstrip('\n').split('\t')[1]:l.split('\t')[0] for l in open(D+'alias.map') if '\t' in l}
 for idf in sorted(glob.glob(D+'out_cu/*.id')):
     id_=os.path.basename(idf)[:-3]
     if id_ not in cmds: continue
     name,typ,cmd=cmds[id_]; P=f'{D}out_cu/{id_}'
+    name=ALIAS.get(name,name)   # LNnnn alias (fnfuzz rejects names >=96 chars) -> ledger name
     real=cnt(P+'.real.out'); sc=cnt(P+'.sc.out'); rot=cnt(P+'.rot.out')
     why=[]
     if real is None or real[1]<100: why.append('real<100')

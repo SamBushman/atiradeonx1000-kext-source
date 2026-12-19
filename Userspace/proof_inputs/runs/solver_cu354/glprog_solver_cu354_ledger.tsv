@@ -1,3 +1,4 @@
+255	ParseSymbol__ResolveOpenGLType	-	-	-	-	-
 104	TAllocation__checkAllocList	-	-	-	-	-
 708	TParseContext__error	-	-	-	-	-
 707	TParseContext__recover	-	-	-	-	-
@@ -7,6 +8,8 @@
 134	TPoolAllocator__allocate	-	-	-	-	-
 44	_InitCPP	-	-	-	-	-
 715	_InitCPP	-	-	-	-	-
+32	_PPStreamChunkListGetMaxIndex	-	-	-	-	-
 709	__ZN12ParseOperandD1Ev	-	-	-	-	-
+656	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	-	-	-	-	-
 712	__ZNSsC1IPKcEET_S2_RKSaIcE	-	-	-	-	-
 492	__ZNSsD4Ev	-	-	-	-	-

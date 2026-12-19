@@ -10,6 +10,7 @@ N=$1; T=$2; SP=$3; DF=$4; TR=${5:-20}; M=${6:-real}
 SPECDIR=${SPECDIR:-$HOME/rung3/fnf_F/d_solver/specs}; O=d_solver/out; mkdir -p $O
 ST=/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib; GB=$HOME/rung3/us_b27c03f7/sbs/libGLProgrammability.dylib; SC=$PWD/d_ctl/stock_copy.dylib
 L=d_inproc/ip_glprogh354_$T/real.tsv
+[ -f d_solver/alias.map ] && { awk -F'\t' 'BEGIN{OFS="\t"} NR==FNR{a[$1]=$2;next} /^#/{print;next} {if($2 in a)$2=a[$2]; print}' d_solver/alias.map $L > $O/$N.alias.tsv && L=$O/$N.alias.tsv; }   # fork H Dec 18: fnfuzz rejects ledger names >=96 chars; d_solver/alias.map (F) maps long names to LNnnn, so a row is addressed by its LN alias
 export FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_RUNINIT=1 FNFUZZ_NANCANON=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_LAZYSTOCK2=1 FNFUZZ_LISTDIFFS=2 FNFUZZ_ALARM_US=3000000
 [ "$SP" != "-" ] && export FNFUZZ_GRAPHSPEC=$SPECDIR/$SP
 export FNFUZZ_ARENA_KB=512

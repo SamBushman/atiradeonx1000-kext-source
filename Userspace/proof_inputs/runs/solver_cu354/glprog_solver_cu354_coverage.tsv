@@ -1,4 +1,5 @@
 #id	name	blocks_total	blocks_hit	uncovered	flags
+255	ParseSymbol__ResolveOpenGLType	63	63	-	-
 104	TAllocation__checkAllocList	7	7	-	-
 708	TParseContext__error	3	3	-	-
 707	TParseContext__recover	1	1	-	-
@@ -8,6 +9,8 @@
 134	TPoolAllocator__allocate	14	14	-	-
 44	_InitCPP	37	37	-	-
 715	_InitCPP	37	37	-	-
+32	_PPStreamChunkListGetMaxIndex	14	14	-	-
 709	__ZN12ParseOperandD1Ev	1	1	-	-
+656	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	5	5	-	-
 712	__ZNSsC1IPKcEET_S2_RKSaIcE	1	1	-	-
 492	__ZNSsD4Ev	6	6	-	-
