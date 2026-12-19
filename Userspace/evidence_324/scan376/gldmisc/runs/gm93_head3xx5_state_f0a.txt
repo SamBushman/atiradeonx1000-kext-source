@@ -1,0 +1,26 @@
+renderer ATI Radeon X1900 OpenGL Engine
+state imm texenv mode 0 -> 2100 err=0000
+state imm texenv mode 1 -> 0104 err=0000
+state imm texenv mode 2 -> 1e01 err=0000
+state imm texenv mode 3 -> 2101 err=0000
+state imm texenv mode 4 -> 0be2 err=0000
+state imm lodbias 0.6250 err=0000
+state imm rgbscale 2.0000 err=0000
+state imm coordreplace 1 err=0000
+state imm light 1205 12.50000 err=0000
+state imm light 1206 45.00000 err=0000
+state imm light 1207 0.75000 err=0000
+state imm light 1208 0.12500 err=0000
+state imm light 1209 0.03125 err=0000
+state imm light bad exponent err=0501
+state imm pixelmap size=8 0.0000 0.0000 0.0000 1.0000 0.0000 0.0000 1.0000 0.0000 err=0000
+state imm pixelmap R 0.0000 0.2500 0.5000 1.0000 0.9000 0.0000 1.0000 0.1250 err=0000
+state imm alpharef 0.43750 err=0000
+state imm pointsize 3.0000 linewidth 2.0000 psmin 2.5000 err=0000
+state imm fog 0.3750 0.1250 err=0000
+state imm shininess 33.5000 err=0000
+state imm polyoff 1.5000 2.5000 cov 0.3750 err=0000
+state imm depth 0.3125 range 0.1250 0.8750 clr 0.1000 0.2000 0.3000 0.4000 err=0000
+state list replay err=0501
+state list-after mode=0be2 spotexp=12.5000 alpharef=0.43750 pm 0.0000 1.0000 1.0000
+done

@@ -1,0 +1,7 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+_LFSParserParseOperation	STREAM	304	304	1	addi r31,r1,0x48 | addi r31,r1,0x4c
+_glTexEnvf_CompExec	SIZE	16	20	6	stmw r27,-0x14(r1) | stmw r27,-0x1c(r1)
+_glTexEnvf_Exec	STREAM	684	684	39	fcmpu cr7,f0,f0 | fcmpu cr7,f1,f0
+_glTexEnvf_ListExec	FRAME	12	16	6	stwu r1,-0x40(r1) | stwu r1,-0x50(r1)
+_glTexEnvfv_Exec	STREAM	836	836	1	cmplwi cr7,r0,0x2100 | cmplwi cr7,r0,0x2101
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,0x2ca8(r12) | lwz r12,0x2cc8(r12)

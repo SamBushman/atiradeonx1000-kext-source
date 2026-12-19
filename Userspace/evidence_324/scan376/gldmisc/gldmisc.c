@@ -87,6 +87,55 @@ static void dxt(void) {
     for (int l = 0; l < 6; l++) { GLint sz = 0; glGetTexLevelParameteriv(GL_TEXTURE_2D, l, GL_TEXTURE_COMPRESSED_IMAGE_SIZE_ARB, &sz); unsigned char *b = calloc(1, sz > 0 ? sz : 1); if (sz > 0) { F(); glGetCompressedTexImageARB(GL_TEXTURE_2D, l, b); } printf("dxt mip l=%d size=%d data=%08x\n", l, sz, cks(b, sz > 0 ? sz : 0)); free(b); }
     F(); glTexSubImage2D(GL_TEXTURE_2D, 0, 4, 4, 8, 8, GL_RGBA, GL_UNSIGNED_BYTE, src); printf("dxt subimage err=%04x\n", glGetError());
 }
+
+static void state(void) {
+    /* float-argument entry points reached only through the dispatch table: set, read back, render; each twice (immediate and in a display list) */
+    GLfloat v[16]; GLint iv[4]; char t[96]; ortho();
+    for (int pass = 0; pass < 2; pass++) {
+        const char *w = pass ? "list" : "imm"; GLuint L = 0; if (pass) { L = glGenLists(1); glNewList(L, GL_COMPILE); }
+        static const GLfloat modes[] = { GL_MODULATE, GL_ADD, GL_REPLACE, GL_DECAL, GL_BLEND };
+        for (int i = 0; i < 5; i++) { F(); glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, modes[i]); if (!pass) { glGetTexEnviv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, iv); printf("state %s texenv mode %d -> %04x err=%04x\n", w, i, iv[0], glGetError()); } }
+        F(); glTexEnvf(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, 0.625f); if (!pass) { glGetTexEnvfv(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, v); printf("state %s lodbias %.4f err=%04x\n", w, v[0], glGetError()); }
+        F(); glTexEnvf(GL_TEXTURE_ENV, GL_RGB_SCALE, 2.f); if (!pass) { glGetTexEnvfv(GL_TEXTURE_ENV, GL_RGB_SCALE, v); printf("state %s rgbscale %.4f err=%04x\n", w, v[0], glGetError()); }
+        F(); glTexEnvf(GL_POINT_SPRITE, GL_COORD_REPLACE, 1.f); if (!pass) { glGetTexEnviv(GL_POINT_SPRITE, GL_COORD_REPLACE, iv); printf("state %s coordreplace %d err=%04x\n", w, iv[0], glGetError()); }
+        static const GLenum lp[] = { GL_SPOT_EXPONENT, GL_SPOT_CUTOFF, GL_CONSTANT_ATTENUATION, GL_LINEAR_ATTENUATION, GL_QUADRATIC_ATTENUATION };
+        static const GLfloat lv[] = { 12.5f, 45.f, 0.75f, 0.125f, 0.03125f };
+        for (int i = 0; i < 5; i++) { F(); glLightf(GL_LIGHT0, lp[i], lv[i]); if (!pass) { glGetLightfv(GL_LIGHT0, lp[i], v); printf("state %s light %04x %.5f err=%04x\n", w, lp[i], v[0], glGetError()); } }
+        F(); glLightf(GL_LIGHT3, GL_SPOT_CUTOFF, 180.f); F(); glLightf(GL_LIGHT3, GL_SPOT_EXPONENT, 200.f); if (!pass) printf("state %s light bad exponent err=%04x\n", w, glGetError());
+        static const GLfloat pm[8] = { 0.f, 0.25f, 0.5f, 1.f, 0.9f, -0.5f, 1.5f, 0.125f };
+        F(); glPixelMapfv(GL_PIXEL_MAP_I_TO_I, 8, pm); if (!pass) { GLint sz = 0; glGetIntegerv(GL_PIXEL_MAP_I_TO_I_SIZE, &sz); GLfloat o[8] = { 0 }; glGetPixelMapfv(GL_PIXEL_MAP_I_TO_I, o); printf("state %s pixelmap size=%d %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f err=%04x\n", w, sz, o[0], o[1], o[2], o[3], o[4], o[5], o[6], o[7], glGetError()); }
+        F(); glPixelMapfv(GL_PIXEL_MAP_R_TO_R, 8, pm); if (!pass) { GLfloat o[8] = { 0 }; glGetPixelMapfv(GL_PIXEL_MAP_R_TO_R, o); printf("state %s pixelmap R %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f err=%04x\n", w, o[0], o[1], o[2], o[3], o[4], o[5], o[6], o[7], glGetError()); }
+        F(); glAlphaFunc(GL_GREATER, 0.4375f); if (!pass) { glGetFloatv(GL_ALPHA_TEST_REF, v); printf("state %s alpharef %.5f err=%04x\n", w, v[0], glGetError()); }
+        F(); glPointParameterf(GL_POINT_SIZE_MIN, 2.5f); F(); glPointSize(3.5f); F(); glLineWidth(2.25f); if (!pass) { glGetFloatv(GL_POINT_SIZE, v); glGetFloatv(GL_LINE_WIDTH, v + 1); glGetFloatv(GL_POINT_SIZE_MIN, v + 2); printf("state %s pointsize %.4f linewidth %.4f psmin %.4f err=%04x\n", w, v[0], v[1], v[2], glGetError()); }
+        F(); glFogf(GL_FOG_DENSITY, 0.375f); F(); glFogf(GL_FOG_START, 0.125f); if (!pass) { glGetFloatv(GL_FOG_DENSITY, v); glGetFloatv(GL_FOG_START, v + 1); printf("state %s fog %.4f %.4f err=%04x\n", w, v[0], v[1], glGetError()); }
+        F(); glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, 33.5f); if (!pass) { glGetMaterialfv(GL_FRONT, GL_SHININESS, v); printf("state %s shininess %.4f err=%04x\n", w, v[0], glGetError()); }
+        F(); glPolygonOffset(1.5f, 2.5f); F(); glSampleCoverage(0.375f, GL_FALSE); if (!pass) { glGetFloatv(GL_POLYGON_OFFSET_FACTOR, v); glGetFloatv(GL_POLYGON_OFFSET_UNITS, v + 1); glGetFloatv(GL_SAMPLE_COVERAGE_VALUE, v + 2); printf("state %s polyoff %.4f %.4f cov %.4f err=%04x\n", w, v[0], v[1], v[2], glGetError()); }
+        F(); glClearDepth(0.3125); F(); glDepthRange(0.125, 0.875); F(); glClearColor(0.1f, 0.2f, 0.3f, 0.4f); if (!pass) { glGetFloatv(GL_DEPTH_CLEAR_VALUE, v); glGetFloatv(GL_DEPTH_RANGE, v + 1); glGetFloatv(GL_COLOR_CLEAR_VALUE, v + 3); printf("state %s depth %.4f range %.4f %.4f clr %.4f %.4f %.4f %.4f err=%04x\n", w, v[0], v[1], v[2], v[3], v[4], v[5], v[6], glGetError()); }
+        if (pass) { glEndList(); glCallList(L); printf("state list replay err=%04x\n", glGetError());
+            glGetTexEnviv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, iv); glGetLightfv(GL_LIGHT0, GL_SPOT_EXPONENT, v); glGetFloatv(GL_ALPHA_TEST_REF, v + 1); GLfloat o[8]; glGetPixelMapfv(GL_PIXEL_MAP_I_TO_I, o);
+            printf("state list-after mode=%04x spotexp=%.4f alpharef=%.5f pm %.4f %.4f %.4f\n", iv[0], v[0], v[1], o[0], o[3], o[6]); glDeleteLists(L, 1); }
+    }
+}
+static void lists(void) {
+    /* display-list compile + replay of float-argument and evaluator entry points; pixel checksum of the replay */
+    ortho(); glDisable(GL_DEPTH_TEST); glEnable(GL_MAP2_VERTEX_3); glEnable(GL_AUTO_NORMAL);
+    static const GLdouble cp[3 * 3 * 3] = { 0,0,0, 16,4,0, 32,0,0,  0,16,0, 16,20,0, 32,16,0,  0,32,0, 16,36,0, 32,32,0 };
+    static const GLfloat cpf[3 * 3 * 3] = { 0,0,0, 16,4,0, 32,0,0,  0,16,0, 16,20,0, 32,16,0,  0,32,0, 16,36,0, 32,32,0 };
+    for (int v = 0; v < 6; v++) {
+        char t[64]; GLuint L = glGenLists(1); clr(); glColor4f(1.f, 0.7f, 0.2f, 1.f);
+        glNewList(L, GL_COMPILE);
+        switch (v) {
+        case 0: glMap2d(GL_MAP2_VERTEX_3, 0, 1, 3, 3, 0, 1, 9, 3, cp); glMapGrid2d(8, 0, 1, 8, 0, 1); glEvalMesh2(GL_LINE, 0, 8, 0, 8); break;
+        case 1: glMap2f(GL_MAP2_VERTEX_3, 0, 1, 3, 3, 0, 1, 9, 3, cpf); glMapGrid2f(6, 0, 1, 6, 0, 1); glEvalMesh2(GL_POINT, 0, 6, 0, 6); break;
+        case 2: glMap2f(GL_MAP2_VERTEX_3, 0, 1, 3, 3, 0, 1, 9, 3, cpf); glBegin(GL_POINTS); for (int i = 0; i < 8; i++) glEvalCoord2f(i / 7.f, (7 - i) / 7.f); glEnd(); break;
+        case 3: glMap2d(GL_MAP2_VERTEX_3, 0, 1, 3, 3, 0, 1, 9, 3, cp); glBegin(GL_POINTS); for (int i = 0; i < 8; i++) glEvalCoord2d(i / 7.0, (7 - i) / 7.0); glEnd(); break;
+        case 4: glBegin(GL_LINE_STRIP); glVertex4f(2, 2, 0, 1); glVertex4f(30, 6, 0, 1); glVertex4f(5, 40, 0, 1); glVertex4f(50, 50, 0, 1); glEnd(); glBitmap(8, 8, 1.5f, 0.5f, 3.f, 2.f, (const GLubyte *)cp); break;
+        case 5: glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_ADD); glLightf(GL_LIGHT0, GL_SPOT_EXPONENT, 7.f); glAlphaFunc(GL_LESS, 0.9f); glBegin(GL_TRIANGLES); glVertex4f(1, 1, 0, 1); glVertex4f(40, 3, 0, 1); glVertex4f(10, 50, 0, 1); glEnd(); break;
+        }
+        glEndList(); printf("list %d compile err=%04x\n", v, glGetError());
+        F(); glCallList(L); glFlush(); sprintf(t, "list %d replay", v); rd(t); F(); glCallLists(1, GL_UNSIGNED_INT, &L); glFlush(); sprintf(t, "list %d replay2", v); rd(t); glDeleteLists(L, 1);
+    }
+}
 int main(int argc, char **argv) {
     const char *c = argc > 1 ? argv[1] : "all"; if (getenv("GLMISC_STKFILL")) { DOFILL = 1; FILLV = (unsigned)strtoul(getenv("GLMISC_STKFILL"), 0, 16); }
     CGLPixelFormatAttribute at[] = { kCGLPFADisplayMask, (CGLPixelFormatAttribute)CGDisplayIDToOpenGLDisplayMask(CGMainDisplayID()), kCGLPFAAccelerated, kCGLPFAColorSize, 24, kCGLPFADepthSize, 16, 0 };
@@ -98,5 +147,7 @@ int main(int argc, char **argv) {
     if (!strcmp(c, "query") || !strcmp(c, "all")) queries();
     if (!strcmp(c, "fence") || !strcmp(c, "all")) fences();
     if (!strcmp(c, "dxt") || !strcmp(c, "all")) dxt();
+    if (!strcmp(c, "state") || !strcmp(c, "all")) state();
+    if (!strcmp(c, "lists") || !strcmp(c, "all")) lists();
     printf("done\n"); return 0;
 }
