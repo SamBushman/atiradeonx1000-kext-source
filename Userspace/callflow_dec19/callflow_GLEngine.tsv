@@ -1,0 +1,1730 @@
+corpus	row	verdict	site	reg	stock_form	head_form
+GLEngine	_glePreInitNormalize	SAME-FLOW				
+GLEngine	_gleOptimizeDisplayListCreateHashTable	SAME-FLOW				
+GLEngine	_gliDestroyRendererInfo	SAME-FLOW				
+GLEngine	_gleCreateEnableHashTable	SAME-FLOW				
+GLEngine	_gleNullMemoryPointers	SAME-FLOW				
+GLEngine	_gleAllocVertexMachine	SAME-FLOW				
+GLEngine	_gleAllocMaterials	SAME-FLOW				
+GLEngine	_gleShareEnableHashTable	SAME-FLOW				
+GLEngine	_gleAllocVertexArrays	SAME-FLOW				
+GLEngine	_gleInitFuncCache	SAME-FLOW				
+GLEngine	_gleAllocFunctions	SAME-FLOW				
+GLEngine	_gleMakeIdentityMatrix	SAME-FLOW				
+GLEngine	_gleVecAlloc	SAME-FLOW				
+GLEngine	_gleInitShaderState	SAME-FLOW				
+GLEngine	_gleInitBufferState	SAME-FLOW				
+GLEngine	_gleInitDrawPixelsObject	SAME-FLOW				
+GLEngine	_gleUpdateLightModel	UNRESOLVED	7d74/a6ac (fn gleUpdateLightFast)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleUpdateMatrixMode	SAME-FLOW				
+GLEngine	_gleApplyViewScissorTransform	SAME-FLOW				
+GLEngine	_gleMultMatrix	SAME-FLOW				
+GLEngine	_gleUpdateEvalData	SAME-FLOW				
+GLEngine	_gleSelectVertexAddMaterialFunc	SAME-FLOW				
+GLEngine	_gleSetEnable_ALPHA_TEST	SAME-FLOW				
+GLEngine	_gleSetEnable_BLEND	SAME-FLOW				
+GLEngine	_gleSetEnable_DEPTH_TEST	SAME-FLOW				
+GLEngine	_glDepthMask_Exec	SAME-FLOW				
+GLEngine	_gleSetEnable_CULL_FACE	SAME-FLOW				
+GLEngine	_gleAddHashObject	SAME-FLOW				
+GLEngine	_glColorMask_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2f_Exec	SAME-FLOW				
+GLEngine	_gleCreateFuncCacheElem	DIFFERENT	206f8	(unk head@12dc24)		head-only site
+GLEngine	_gleCreateFuncCacheElem	DIFFERENT	1ded4	indirect	stock-only site	
+GLEngine	_gleLoadForOptionsNO	SAME-FLOW				
+GLEngine	_gleCheckTexSubImageRange	SAME-FLOW				
+GLEngine	_gleSetEnable_SCISSOR_TEST	SAME-FLOW				
+GLEngine	_gleMoveFuncCacheElem	SAME-FLOW				
+GLEngine	_gleCreateSurfaceLevel	SAME-FLOW				
+GLEngine	_gleSetEnable_DITHER	SAME-FLOW				
+GLEngine	_glStencilMask_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4fv_Exec	SAME-FLOW				
+GLEngine	_gleIsIndex	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Ubyte	SAME-FLOW				
+GLEngine	_gleDCBFree	SAME-FLOW				
+GLEngine	_gleFreePixelMap	SAME-FLOW				
+GLEngine	_gleFreeFunctions	SAME-FLOW				
+GLEngine	_glePPEmulatorTerminate	SAME-FLOW				
+GLEngine	_gleFreeMapData	SAME-FLOW				
+GLEngine	_glTexCoord2fv_Exec	SAME-FLOW				
+GLEngine	_glDepthFunc_Exec	SAME-FLOW				
+GLEngine	_gleSetEnable_LINE_SMOOTH	SAME-FLOW				
+GLEngine	_gleSetEnable_RESCALE_NORMAL_EXT	SAME-FLOW				
+GLEngine	_gliDispatchNoop	SAME-FLOW				
+GLEngine	_gleCopyMatrix	SAME-FLOW				
+GLEngine	_glCullFace_CompExec	SAME-FLOW				
+GLEngine	_glCullFace_Comp	SAME-FLOW				
+GLEngine	_glEnable_CompExec	SAME-FLOW				
+GLEngine	_glEnable_Comp	SAME-FLOW				
+GLEngine	_glLoadName_CompExec	SAME-FLOW				
+GLEngine	_glLoadName_Comp	SAME-FLOW				
+GLEngine	_glLoadName_Exec	SAME-FLOW				
+GLEngine	_glDisable_CompExec	SAME-FLOW				
+GLEngine	_glDisable_Comp	SAME-FLOW				
+GLEngine	_glColor4f_Comp	SAME-FLOW				
+GLEngine	_glColor4f_NoColorMat_Exec	SAME-FLOW				
+GLEngine	_glBegin_CompExec	SAME-FLOW				
+GLEngine	_glBegin_Comp	SAME-FLOW				
+GLEngine	_gleBeginLineStripRenderTCL	SAME-FLOW				
+GLEngine	_glVertex3d_Comp	SAME-FLOW				
+GLEngine	___ashldi3	SAME-FLOW				
+GLEngine	_glEnd_Comp	SAME-FLOW				
+GLEngine	_glLineWidth_CompExec	SAME-FLOW				
+GLEngine	_glLineWidth_Comp	SAME-FLOW				
+GLEngine	_glClear_CompExec	SAME-FLOW				
+GLEngine	_glClear_Comp	SAME-FLOW				
+GLEngine	_gleSetEnable_STENCIL_TEST	SAME-FLOW				
+GLEngine	_glStencilFunc_CompExec	SAME-FLOW				
+GLEngine	_glStencilFunc_Comp	SAME-FLOW				
+GLEngine	_glStencilOp_CompExec	SAME-FLOW				
+GLEngine	_glStencilOp_Comp	SAME-FLOW				
+GLEngine	_glColorMask_CompExec	SAME-FLOW				
+GLEngine	_glColorMask_Comp	SAME-FLOW				
+GLEngine	_glDepthMask_CompExec	SAME-FLOW				
+GLEngine	_glDepthMask_Comp	SAME-FLOW				
+GLEngine	_gleBeginQuadsRenderTCL	SAME-FLOW				
+GLEngine	_glNormal3f_CompExec	SAME-FLOW				
+GLEngine	_glNormal3f_Comp	SAME-FLOW				
+GLEngine	_glNormal3f_Exec	SAME-FLOW				
+GLEngine	_glVertex3f_Comp	SAME-FLOW				
+GLEngine	_glPushMatrix_CompExec	SAME-FLOW				
+GLEngine	_glPushMatrix_Comp	SAME-FLOW				
+GLEngine	_glScalef_CompExec	DIFFERENT	3ab20	(fn glScale_Exec)	stock-only site	
+GLEngine	_glScalef_Comp	SAME-FLOW				
+GLEngine	_glPopMatrix_CompExec	SAME-FLOW				
+GLEngine	_glPopMatrix_Comp	SAME-FLOW				
+GLEngine	_glTranslatef_CompExec	SAME-FLOW				
+GLEngine	_glTranslatef_Comp	SAME-FLOW				
+GLEngine	_gleBeginLineLoopRenderTCL	SAME-FLOW				
+GLEngine	_glEndList_Exec	SAME-FLOW				
+GLEngine	_glTranslated_CompExec	SAME-FLOW				
+GLEngine	_glTranslated_Comp	SAME-FLOW				
+GLEngine	_glRotateX_Comp	SAME-FLOW				
+GLEngine	_gleAddListItemWithFree	SAME-FLOW				
+GLEngine	_glLoadName_ListExec	SAME-FLOW				
+GLEngine	_glBegin_ListExec	SAME-FLOW				
+GLEngine	_glPushMatrix_ListExec	SAME-FLOW				
+GLEngine	_glNormal_ListExec	SAME-FLOW				
+GLEngine	_gleOptimizedListFreeFunc	SAME-FLOW				
+GLEngine	_gleSetEnable_NORMALIZE	SAME-FLOW				
+GLEngine	_glMatrixMode_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2f_Comp	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_2D	SAME-FLOW				
+GLEngine	_gleSetEnable_FOG	SAME-FLOW				
+GLEngine	_gleMultMatrixd	SAME-FLOW				
+GLEngine	_gleInvertMatrices	UNRESOLVED	48eec/508a0 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleRemoveAttribElem	SAME-FLOW				
+GLEngine	_glTexCoord2_ListExec	SAME-FLOW				
+GLEngine	_glEnableClientState_Exec	SAME-FLOW				
+GLEngine	_gleFreeTextureLevel	SAME-FLOW				
+GLEngine	_gleGetMatrixd	SAME-FLOW				
+GLEngine	_gleBeginPolygonRenderTCL	SAME-FLOW				
+GLEngine	_gleLoadMatrixf	SAME-FLOW				
+GLEngine	_glDisableClientState_Exec	SAME-FLOW				
+GLEngine	_glColor4fv_NoColorMat_Exec	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_3D	SAME-FLOW				
+GLEngine	_gleCreateFenceObject	SAME-FLOW				
+GLEngine	_gleFreeFenceObject	SAME-FLOW				
+GLEngine	_gleBeginQuadsSelectFeedback	SAME-FLOW				
+GLEngine	_glePolyClipCode	SAME-FLOW				
+GLEngine	_gleSetClipInterpFunc	SAME-FLOW				
+GLEngine	_gleLoadMatrixd	SAME-FLOW				
+GLEngine	_gleSetEnable_POLYGON_SMOOTH	SAME-FLOW				
+GLEngine	_gleFogExp	SAME-FLOW				
+GLEngine	_glFrontFace_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3f_Exec	SAME-FLOW				
+GLEngine	_gleMultMatrixf	SAME-FLOW				
+GLEngine	_glAccum_Comp	SAME-FLOW				
+GLEngine	_glAccum_CompExec	SAME-FLOW				
+GLEngine	_glActiveTexture_ListExec	SAME-FLOW				
+GLEngine	_glActiveTexture_Comp	SAME-FLOW				
+GLEngine	_glActiveTexture_CompExec	SAME-FLOW				
+GLEngine	_glAlphaFunc_ListExec	SAME-FLOW				
+GLEngine	_glAlphaFunc_Comp	SAME-FLOW				
+GLEngine	_glAlphaFunc_CompExec	SAME-FLOW				
+GLEngine	_glVertexArrayParameteriEXT_ListExec	SAME-FLOW				
+GLEngine	_glVertexArrayParameteriEXT_Comp	SAME-FLOW				
+GLEngine	_glVertexArrayParameteriEXT_CompExec	SAME-FLOW				
+GLEngine	_glPushAttrib_ListExec	SAME-FLOW				
+GLEngine	_glPushAttrib_Comp	SAME-FLOW				
+GLEngine	_glPushAttrib_CompExec	SAME-FLOW				
+GLEngine	_glPopAttrib_ListExec	SAME-FLOW				
+GLEngine	_glPopAttrib_Comp	SAME-FLOW				
+GLEngine	_glPopAttrib_CompExec	SAME-FLOW				
+GLEngine	_glBlendFunc_ListExec	SAME-FLOW				
+GLEngine	_glBlendFunc_Comp	SAME-FLOW				
+GLEngine	_glBlendFunc_CompExec	SAME-FLOW				
+GLEngine	_glBlendColor_ListExec	SAME-FLOW				
+GLEngine	_glBlendColor_Comp	SAME-FLOW				
+GLEngine	_glBlendEquation_ListExec	SAME-FLOW				
+GLEngine	_glBlendEquation_Comp	SAME-FLOW				
+GLEngine	_glBlendEquation_CompExec	SAME-FLOW				
+GLEngine	_glBlendFuncSeparate_ListExec	SAME-FLOW				
+GLEngine	_glBlendFuncSeparate_Comp	SAME-FLOW				
+GLEngine	_glBlendFuncSeparate_CompExec	SAME-FLOW				
+GLEngine	_glBlendEquationSeparateEXT_ListExec	SAME-FLOW				
+GLEngine	_glBlendEquationSeparateEXT_Comp	SAME-FLOW				
+GLEngine	_glBlendEquationSeparateEXT_CompExec	SAME-FLOW				
+GLEngine	_glClearAccum_ListExec	SAME-FLOW				
+GLEngine	_glClearAccum_Comp	SAME-FLOW				
+GLEngine	_glClearColor_ListExec	SAME-FLOW				
+GLEngine	_glClearColor_Comp	SAME-FLOW				
+GLEngine	_glClearDepth_ListExec	SAME-FLOW				
+GLEngine	_glClearDepth_Comp	SAME-FLOW				
+GLEngine	_glClearDepth_CompExec	SAME-FLOW				
+GLEngine	_glClearIndex_ListExec	SAME-FLOW				
+GLEngine	_glClearIndex_Comp	SAME-FLOW				
+GLEngine	_glClearIndex_Exec	SAME-FLOW				
+GLEngine	_glClearIndex_CompExec	SAME-FLOW				
+GLEngine	_glClearStencil_ListExec	SAME-FLOW				
+GLEngine	_glClearStencil_Comp	SAME-FLOW				
+GLEngine	_glClearStencil_Exec	SAME-FLOW				
+GLEngine	_glClearStencil_CompExec	SAME-FLOW				
+GLEngine	_glClipPlane_Comp	SAME-FLOW				
+GLEngine	_glClipPlane_CompExec	SAME-FLOW				
+GLEngine	_glColor3b_Comp	SAME-FLOW				
+GLEngine	_glColor3b_CompExec	SAME-FLOW				
+GLEngine	_glColor3bv_Comp	SAME-FLOW				
+GLEngine	_glColor3bv_CompExec	SAME-FLOW				
+GLEngine	_glColor3d_Comp	SAME-FLOW				
+GLEngine	_glColor3d_CompExec	DIFFERENT	5a87c	(fn glColor3d_Exec)	stock-only site	
+GLEngine	_glColor3d_CompExec	DIFFERENT	646ac	indirect		head-only site
+GLEngine	_glColor3dv_Comp	SAME-FLOW				
+GLEngine	_glColor3dv_CompExec	SAME-FLOW				
+GLEngine	_glColor3f_Comp	SAME-FLOW				
+GLEngine	_glColor3fv_Comp	SAME-FLOW				
+GLEngine	_glColor3fv_NoColorMat_Exec	SAME-FLOW				
+GLEngine	_glColor3i_Comp	SAME-FLOW				
+GLEngine	_glColor3i_CompExec	SAME-FLOW				
+GLEngine	_glColor3iv_Comp	SAME-FLOW				
+GLEngine	_glColor3iv_CompExec	SAME-FLOW				
+GLEngine	_glColor3s_Comp	SAME-FLOW				
+GLEngine	_glColor3s_CompExec	SAME-FLOW				
+GLEngine	_glColor3sv_Comp	SAME-FLOW				
+GLEngine	_glColor3sv_CompExec	SAME-FLOW				
+GLEngine	_glColor3ui_Comp	SAME-FLOW				
+GLEngine	_glColor3ui_CompExec	SAME-FLOW				
+GLEngine	_glColor3uiv_Comp	SAME-FLOW				
+GLEngine	_glColor3uiv_CompExec	SAME-FLOW				
+GLEngine	_glColor3us_Comp	SAME-FLOW				
+GLEngine	_glColor3us_CompExec	SAME-FLOW				
+GLEngine	_glColor3usv_Comp	SAME-FLOW				
+GLEngine	_glColor3usv_CompExec	SAME-FLOW				
+GLEngine	_glColor4b_Comp	SAME-FLOW				
+GLEngine	_glColor4b_CompExec	SAME-FLOW				
+GLEngine	_glColor4bv_Comp	SAME-FLOW				
+GLEngine	_glColor4bv_CompExec	SAME-FLOW				
+GLEngine	_glColor4d_Comp	SAME-FLOW				
+GLEngine	_glColor4dv_Comp	SAME-FLOW				
+GLEngine	_glColor4dv_CompExec	SAME-FLOW				
+GLEngine	_glColor4fv_Comp	SAME-FLOW				
+GLEngine	_glColor4i_Comp	SAME-FLOW				
+GLEngine	_glColor4i_CompExec	SAME-FLOW				
+GLEngine	_glColor4iv_Comp	SAME-FLOW				
+GLEngine	_glColor4iv_CompExec	SAME-FLOW				
+GLEngine	_glColor4s_Comp	SAME-FLOW				
+GLEngine	_glColor4s_CompExec	SAME-FLOW				
+GLEngine	_glColor4sv_Comp	SAME-FLOW				
+GLEngine	_glColor4sv_CompExec	SAME-FLOW				
+GLEngine	_glColor4ui_Comp	SAME-FLOW				
+GLEngine	_glColor4ui_CompExec	SAME-FLOW				
+GLEngine	_glColor4uiv_Comp	SAME-FLOW				
+GLEngine	_glColor4uiv_CompExec	SAME-FLOW				
+GLEngine	_glColor4us_Comp	SAME-FLOW				
+GLEngine	_glColor4us_CompExec	SAME-FLOW				
+GLEngine	_glColor4usv_Comp	SAME-FLOW				
+GLEngine	_glColor4usv_CompExec	SAME-FLOW				
+GLEngine	_gleLightMaterialChangeNoop	SAME-FLOW				
+GLEngine	_glIndex_ListExec	SAME-FLOW				
+GLEngine	_glIndexd_Comp	SAME-FLOW				
+GLEngine	_glIndexd_Exec	SAME-FLOW				
+GLEngine	_glIndexd_CompExec	SAME-FLOW				
+GLEngine	_glIndexdv_Comp	SAME-FLOW				
+GLEngine	_glIndexdv_Exec	SAME-FLOW				
+GLEngine	_glIndexdv_CompExec	SAME-FLOW				
+GLEngine	_glIndexf_Comp	SAME-FLOW				
+GLEngine	_glIndexf_Exec	SAME-FLOW				
+GLEngine	_glIndexf_CompExec	SAME-FLOW				
+GLEngine	_glIndexfv_Comp	SAME-FLOW				
+GLEngine	_glIndexfv_Exec	SAME-FLOW				
+GLEngine	_glIndexi_Comp	SAME-FLOW				
+GLEngine	_glIndexi_Exec	SAME-FLOW				
+GLEngine	_glIndexi_CompExec	SAME-FLOW				
+GLEngine	_glIndexiv_Comp	SAME-FLOW				
+GLEngine	_glIndexiv_CompExec	DIFFERENT	5da7c	(fn glIndexiv_Exec)	stock-only site	
+GLEngine	_glIndexs_Comp	SAME-FLOW				
+GLEngine	_glIndexs_Exec	SAME-FLOW				
+GLEngine	_glIndexs_CompExec	SAME-FLOW				
+GLEngine	_glIndexsv_Comp	SAME-FLOW				
+GLEngine	_glIndexsv_CompExec	DIFFERENT	5dc6c	(fn glIndexsv_Exec)	stock-only site	
+GLEngine	_glIndexub_Comp	SAME-FLOW				
+GLEngine	_glIndexub_Exec	SAME-FLOW				
+GLEngine	_glIndexub_CompExec	SAME-FLOW				
+GLEngine	_glIndexubv_Comp	SAME-FLOW				
+GLEngine	_glIndexubv_Exec	SAME-FLOW				
+GLEngine	_glIndexubv_CompExec	SAME-FLOW				
+GLEngine	_glColorMaterial_Comp	SAME-FLOW				
+GLEngine	_glColorMaterial_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3_ListExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3b_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3b_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3b_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3bv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3bv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3bv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3s_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3s_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3s_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3sv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3sv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3sv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3i_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3i_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3i_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3iv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3iv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3iv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3f_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3f_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3f_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3fv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3fv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3fv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3d_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3d_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3d_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3dv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3dv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3dv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ub_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ub_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3ub_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ubv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ubv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3ubv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3us_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3us_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3us_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3usv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3usv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3usv_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ui_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3ui_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3ui_CompExec	SAME-FLOW				
+GLEngine	_glSecondaryColor3uiv_Exec	SAME-FLOW				
+GLEngine	_glSecondaryColor3uiv_Comp	SAME-FLOW				
+GLEngine	_glSecondaryColor3uiv_CompExec	SAME-FLOW				
+GLEngine	_glColorTable_CompExec	SAME-FLOW				
+GLEngine	_glColorSubTable_CompExec	SAME-FLOW				
+GLEngine	_glCopyColorTable_ListExec	SAME-FLOW				
+GLEngine	_glCopyColorTable_Comp	SAME-FLOW				
+GLEngine	_glCopyColorTable_CompExec	SAME-FLOW				
+GLEngine	_glCopyColorSubTable_ListExec	SAME-FLOW				
+GLEngine	_glCopyColorSubTable_Comp	SAME-FLOW				
+GLEngine	_glCopyColorSubTable_CompExec	SAME-FLOW				
+GLEngine	_glColorTableParameterfv_CompExec	SAME-FLOW				
+GLEngine	_glColorTableParameteriv_ListExec	SAME-FLOW				
+GLEngine	_glColorTableParameteriv_CompExec	SAME-FLOW				
+GLEngine	_glCopyPixels_CompExec	SAME-FLOW				
+GLEngine	_glDepthFunc_ListExec	SAME-FLOW				
+GLEngine	_glDepthFunc_Comp	SAME-FLOW				
+GLEngine	_glDepthFunc_CompExec	SAME-FLOW				
+GLEngine	_glDepthRange_ListExec	SAME-FLOW				
+GLEngine	_glDepthRange_Comp	SAME-FLOW				
+GLEngine	_glDepthRange_CompExec	SAME-FLOW				
+GLEngine	_glDepthBoundsEXT_Comp	SAME-FLOW				
+GLEngine	_glDepthBoundsEXT_CompExec	SAME-FLOW				
+GLEngine	_glCallList_Comp	SAME-FLOW				
+GLEngine	_glCallLists_ListExec	SAME-FLOW				
+GLEngine	_glCallLists_Comp	SAME-FLOW				
+GLEngine	_glCallLists_CompExec	SAME-FLOW				
+GLEngine	_glListBase_ListExec	SAME-FLOW				
+GLEngine	_glListBase_Comp	SAME-FLOW				
+GLEngine	_glListBase_Exec	SAME-FLOW				
+GLEngine	_glListBase_CompExec	SAME-FLOW				
+GLEngine	_glDrawBuffer_ListExec	SAME-FLOW				
+GLEngine	_glDrawBuffer_Comp	SAME-FLOW				
+GLEngine	_glDrawBuffer_CompExec	SAME-FLOW				
+GLEngine	_glDrawBuffersARB_Comp	SAME-FLOW				
+GLEngine	_glDrawBuffersARB_CompExec	SAME-FLOW				
+GLEngine	_glDrawPixels_CompExec	SAME-FLOW				
+GLEngine	_glEdgeFlag_ListExec	SAME-FLOW				
+GLEngine	_glEdgeFlag_Comp	SAME-FLOW				
+GLEngine	_glEdgeFlag_Exec	SAME-FLOW				
+GLEngine	_glEdgeFlag_CompExec	SAME-FLOW				
+GLEngine	_glEdgeFlagv_Comp	SAME-FLOW				
+GLEngine	_glEdgeFlagv_Exec	SAME-FLOW				
+GLEngine	_glEdgeFlagv_CompExec	SAME-FLOW				
+GLEngine	_glEvalCoord1d_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord1dv_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord1dv_Exec	SAME-FLOW				
+GLEngine	_glEvalCoord1f_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord1fv_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord1fv_Exec	SAME-FLOW				
+GLEngine	_glEvalCoord2d_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord2dv_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord2dv_Exec	SAME-FLOW				
+GLEngine	_glEvalCoord2f_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord2fv_Comp	SAME-FLOW				
+GLEngine	_glEvalCoord2fv_Exec	SAME-FLOW				
+GLEngine	_glEvalMesh1_ListExec	SAME-FLOW				
+GLEngine	_glEvalMesh1_Comp	SAME-FLOW				
+GLEngine	_glEvalMesh1_CompExec	SAME-FLOW				
+GLEngine	_glEvalMesh2_ListExec	SAME-FLOW				
+GLEngine	_glEvalMesh2_Comp	SAME-FLOW				
+GLEngine	_glEvalMesh2_CompExec	SAME-FLOW				
+GLEngine	_glEvalPoint1_Comp	SAME-FLOW				
+GLEngine	_glEvalPoint2_Comp	SAME-FLOW				
+GLEngine	_glPassThrough_ListExec	SAME-FLOW				
+GLEngine	_glPassThrough_Comp	SAME-FLOW				
+GLEngine	_glPassThrough_CompExec	SAME-FLOW				
+GLEngine	_glFinishFenceAPPLE_Exec	SAME-FLOW				
+GLEngine	_glIsFenceAPPLE_Exec	SAME-FLOW				
+GLEngine	_glFinishFenceAPPLE_Comp	SAME-FLOW				
+GLEngine	_glFinishObjectAPPLE_Comp	SAME-FLOW				
+GLEngine	_glFinishFenceAPPLE_CompExec	SAME-FLOW				
+GLEngine	_glFinishObjectAPPLE_CompExec	SAME-FLOW				
+GLEngine	_glFogf_ListExec	SAME-FLOW				
+GLEngine	_glFogf_Comp	SAME-FLOW				
+GLEngine	_glFogf_CompExec	SAME-FLOW				
+GLEngine	_glFogfv_Comp	SAME-FLOW				
+GLEngine	_glFogfv_CompExec	SAME-FLOW				
+GLEngine	_glFogi_ListExec	SAME-FLOW				
+GLEngine	_glFogi_Comp	SAME-FLOW				
+GLEngine	_glFogi_CompExec	SAME-FLOW				
+GLEngine	_glFogiv_ListExec	SAME-FLOW				
+GLEngine	_glFogiv_Comp	SAME-FLOW				
+GLEngine	_glFogiv_CompExec	SAME-FLOW				
+GLEngine	_glFogCoord_ListExec	SAME-FLOW				
+GLEngine	_glFogCoordf_Comp	SAME-FLOW				
+GLEngine	_glFogCoordfv_Comp	SAME-FLOW				
+GLEngine	_glFogCoordd_Comp	SAME-FLOW				
+GLEngine	_glFogCoorddv_Comp	SAME-FLOW				
+GLEngine	_glFogCoordf_Exec	SAME-FLOW				
+GLEngine	_glFogCoordd_Exec	SAME-FLOW				
+GLEngine	_glFogCoorddv_Exec	SAME-FLOW				
+GLEngine	_glFogCoordf_CompExec	SAME-FLOW				
+GLEngine	_glFogCoordfv_CompExec	SAME-FLOW				
+GLEngine	_glFogCoordd_CompExec	SAME-FLOW				
+GLEngine	_glFogCoorddv_CompExec	SAME-FLOW				
+GLEngine	_glFrontFace_ListExec	SAME-FLOW				
+GLEngine	_glFrontFace_Comp	SAME-FLOW				
+GLEngine	_glFrontFace_CompExec	SAME-FLOW				
+GLEngine	_glFrustum_Comp	SAME-FLOW				
+GLEngine	_glHint_Comp	SAME-FLOW				
+GLEngine	_glHint_CompExec	SAME-FLOW				
+GLEngine	_glHistogram_ListExec	SAME-FLOW				
+GLEngine	_glMinmax_ListExec	SAME-FLOW				
+GLEngine	_glConvolutionParameteri_Comp	SAME-FLOW				
+GLEngine	_glCopyConvolutionFilter1D_Comp	SAME-FLOW				
+GLEngine	_glCopyConvolutionFilter2D_Comp	SAME-FLOW				
+GLEngine	_glHistogram_Comp	SAME-FLOW				
+GLEngine	_glMinmax_Comp	SAME-FLOW				
+GLEngine	_glResetHistogram_Comp	SAME-FLOW				
+GLEngine	_glResetMinmax_Comp	SAME-FLOW				
+GLEngine	_glConvolutionFilter1D_CompExec	SAME-FLOW				
+GLEngine	_glConvolutionFilter2D_CompExec	SAME-FLOW				
+GLEngine	_glConvolutionParameteriv_CompExec	SAME-FLOW				
+GLEngine	_glCopyConvolutionFilter1D_CompExec	SAME-FLOW				
+GLEngine	_glCopyConvolutionFilter2D_CompExec	SAME-FLOW				
+GLEngine	_glSeparableFilter2D_CompExec	SAME-FLOW				
+GLEngine	_glHistogram_CompExec	SAME-FLOW				
+GLEngine	_glMinmax_CompExec	SAME-FLOW				
+GLEngine	_glResetHistogram_CompExec	SAME-FLOW				
+GLEngine	_glResetMinmax_CompExec	SAME-FLOW				
+GLEngine	_glLightf_ListExec	SAME-FLOW				
+GLEngine	_glLightf_Comp	SAME-FLOW				
+GLEngine	_glLightf_CompExec	SAME-FLOW				
+GLEngine	_glLightfv_ListExec	SAME-FLOW				
+GLEngine	_glLightfv_CompExec	SAME-FLOW				
+GLEngine	_glLighti_ListExec	SAME-FLOW				
+GLEngine	_glLighti_Comp	SAME-FLOW				
+GLEngine	_glLighti_CompExec	SAME-FLOW				
+GLEngine	_glLightiv_ListExec	SAME-FLOW				
+GLEngine	_glLightiv_CompExec	SAME-FLOW				
+GLEngine	_glLightModelf_ListExec	SAME-FLOW				
+GLEngine	_glLightModelf_Comp	SAME-FLOW				
+GLEngine	_glLightModelf_CompExec	SAME-FLOW				
+GLEngine	_glLightModelfv_ListExec	SAME-FLOW				
+GLEngine	_glLightModelfv_CompExec	SAME-FLOW				
+GLEngine	_glLightModeli_ListExec	SAME-FLOW				
+GLEngine	_glLightModeli_Comp	SAME-FLOW				
+GLEngine	_glLightModeli_CompExec	SAME-FLOW				
+GLEngine	_glLightModeliv_ListExec	SAME-FLOW				
+GLEngine	_glLightModeliv_CompExec	SAME-FLOW				
+GLEngine	_glUnlockArraysEXT_Exec	SAME-FLOW				
+GLEngine	_glLogicOp_ListExec	SAME-FLOW				
+GLEngine	_glLogicOp_Comp	SAME-FLOW				
+GLEngine	_glLogicOp_CompExec	SAME-FLOW				
+GLEngine	_glMap1Texture4_ListExec	SAME-FLOW				
+GLEngine	_glMap1VertexAttrib1ARB_ListExec	SAME-FLOW				
+GLEngine	_glMap1VertexAttrib2ARB_ListExec	SAME-FLOW				
+GLEngine	_glMap1VertexAttrib3ARB_ListExec	SAME-FLOW				
+GLEngine	_glMap1VertexAttrib4ARB_ListExec	SAME-FLOW				
+GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r5	undef	(arg 2)
+GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r6	undef	(arg 3)
+GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r7	undef	(arg 4)
+GLEngine	_glMap1d_CompExec	DIFFERENT-EXTRA	6e9a8/7b740 (fn glMap1d_Exec)	EXTRA:r8	undef	(arg 5)
+GLEngine	_glMap1f_CompExec	DIFFERENT-EXTRA	6f198/7c05c (fn glMap1f_Exec)	EXTRA:r5	undef	(arg 2)
+GLEngine	_glMap1f_CompExec	DIFFERENT-EXTRA	6f198/7c05c (fn glMap1f_Exec)	EXTRA:r6	undef	(arg 3)
+GLEngine	_glMapVertexAttrib1fARB_CompExec	DIFFERENT-EXTRA	6f57c/7c4d4 (fn glMapVertexAttrib1fARB_Exec)	EXTRA:r6	undef	(arg 3)
+GLEngine	_glMapVertexAttrib1fARB_CompExec	DIFFERENT-EXTRA	6f57c/7c4d4 (fn glMapVertexAttrib1fARB_Exec)	EXTRA:r7	undef	(arg 4)
+GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r6	undef	(arg 3)
+GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r7	undef	(arg 4)
+GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r8	undef	(arg 5)
+GLEngine	_glMapVertexAttrib1dARB_CompExec	DIFFERENT-EXTRA	6f988/7c9ec (fn glMapVertexAttrib1dARB_Exec)	EXTRA:r9	undef	(arg 6)
+GLEngine	_glMap2Vertex3_ListExec	SAME-FLOW				
+GLEngine	_glMap2Vertex4_ListExec	SAME-FLOW				
+GLEngine	_glMap2Color_ListExec	SAME-FLOW				
+GLEngine	_glMap2Texture2_ListExec	SAME-FLOW				
+GLEngine	_glMap2Texture4_ListExec	SAME-FLOW				
+GLEngine	_glMap2VertexAttrib4ARB_ListExec	SAME-FLOW				
+GLEngine	_glMapGrid1_ListExec	SAME-FLOW				
+GLEngine	_glMapGrid1d_CompExec	SAME-FLOW				
+GLEngine	_glMapGrid2_ListExec	SAME-FLOW				
+GLEngine	_glIndexMask_ListExec	SAME-FLOW				
+GLEngine	_glIndexMask_Comp	SAME-FLOW				
+GLEngine	_glIndexMask_Exec	SAME-FLOW				
+GLEngine	_glIndexMask_CompExec	SAME-FLOW				
+GLEngine	_glStencilMask_ListExec	SAME-FLOW				
+GLEngine	_glStencilMask_Comp	SAME-FLOW				
+GLEngine	_glStencilMask_CompExec	SAME-FLOW				
+GLEngine	_glStencilMaskSeparate_ListExec	SAME-FLOW				
+GLEngine	_glStencilMaskSeparate_Comp	SAME-FLOW				
+GLEngine	_glStencilMaskSeparate_CompExec	SAME-FLOW				
+GLEngine	_glMaterialf_ListExec	SAME-FLOW				
+GLEngine	_glMaterialf_Comp	SAME-FLOW				
+GLEngine	_glMaterialf_CompExec	SAME-FLOW				
+GLEngine	_glMateriali_ListExec	SAME-FLOW				
+GLEngine	_glMateriali_Comp	SAME-FLOW				
+GLEngine	_glMateriali_CompExec	SAME-FLOW				
+GLEngine	_glMaterialiv_ListExec	SAME-FLOW				
+GLEngine	_glMaterialiv_CompExec	SAME-FLOW				
+GLEngine	_glLoadIdentity_Comp	SAME-FLOW				
+GLEngine	_glLoadIdentity_CompExec	SAME-FLOW				
+GLEngine	_glLoadMatrixd_ListExec	SAME-FLOW				
+GLEngine	_glLoadMatrixd_CompExec	SAME-FLOW				
+GLEngine	_glLoadMatrixf_ListExec	SAME-FLOW				
+GLEngine	_glLoadMatrixf_Comp	SAME-FLOW				
+GLEngine	_glLoadMatrixf_CompExec	SAME-FLOW				
+GLEngine	_glLoadTransposeMatrixd_ListExec	SAME-FLOW				
+GLEngine	_glLoadTransposeMatrixd_CompExec	SAME-FLOW				
+GLEngine	_glLoadTransposeMatrixf_CompExec	SAME-FLOW				
+GLEngine	_glMatrixMode_CompExec	SAME-FLOW				
+GLEngine	_glMultMatrixd_ListExec	SAME-FLOW				
+GLEngine	_glMultMatrixd_Comp	SAME-FLOW				
+GLEngine	_glMultMatrixd_CompExec	SAME-FLOW				
+GLEngine	_glMultMatrixf_ListExec	SAME-FLOW				
+GLEngine	_glMultMatrixf_Comp	SAME-FLOW				
+GLEngine	_glMultMatrixf_CompExec	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixd_ListExec	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixd_Comp	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixd_CompExec	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixf_ListExec	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixf_Comp	SAME-FLOW				
+GLEngine	_glMultTransposeMatrixf_CompExec	SAME-FLOW				
+GLEngine	_glNormal3b_Comp	SAME-FLOW				
+GLEngine	_glNormal3b_Exec	SAME-FLOW				
+GLEngine	_glNormal3b_CompExec	SAME-FLOW				
+GLEngine	_glNormal3bv_Comp	SAME-FLOW				
+GLEngine	_glNormal3bv_Exec	SAME-FLOW				
+GLEngine	_glNormal3bv_CompExec	SAME-FLOW				
+GLEngine	_glNormal3d_Comp	SAME-FLOW				
+GLEngine	_glNormal3d_CompExec	DIFFERENT	780d8	(fn glNormal3d_Exec)	stock-only site	
+GLEngine	_glNormal3dv_Comp	SAME-FLOW				
+GLEngine	_glNormal3dv_Exec	SAME-FLOW				
+GLEngine	_glNormal3dv_CompExec	SAME-FLOW				
+GLEngine	_glNormal3fv_Comp	SAME-FLOW				
+GLEngine	_glNormal3fv_Exec	SAME-FLOW				
+GLEngine	_glNormal3fv_CompExec	SAME-FLOW				
+GLEngine	_glNormal3i_Comp	SAME-FLOW				
+GLEngine	_glNormal3i_Exec	SAME-FLOW				
+GLEngine	_glNormal3i_CompExec	SAME-FLOW				
+GLEngine	_glNormal3iv_Comp	SAME-FLOW				
+GLEngine	_glNormal3iv_Exec	SAME-FLOW				
+GLEngine	_glNormal3iv_CompExec	SAME-FLOW				
+GLEngine	_glNormal3s_Comp	SAME-FLOW				
+GLEngine	_glNormal3s_Exec	SAME-FLOW				
+GLEngine	_glNormal3s_CompExec	SAME-FLOW				
+GLEngine	_glNormal3sv_Comp	SAME-FLOW				
+GLEngine	_glNormal3sv_Exec	SAME-FLOW				
+GLEngine	_glNormal3sv_CompExec	SAME-FLOW				
+GLEngine	_glIsQuery_Exec	SAME-FLOW				
+GLEngine	_glBeginQuery_Comp	SAME-FLOW				
+GLEngine	_glEndQuery_Comp	SAME-FLOW				
+GLEngine	_glBeginQuery_CompExec	SAME-FLOW				
+GLEngine	_glEndQuery_CompExec	SAME-FLOW				
+GLEngine	_glOrtho_Comp	SAME-FLOW				
+GLEngine	_glBindProgramARB_Comp	SAME-FLOW				
+GLEngine	_glBindProgramARB_CompExec	SAME-FLOW				
+GLEngine	_glBindProgramARB_ListExec	SAME-FLOW				
+GLEngine	_glProgramEnvParameter4dARB_Comp	SAME-FLOW				
+GLEngine	_glProgramEnvParameter4dvARB_Comp	SAME-FLOW				
+GLEngine	_glProgramEnvParameter4fARB_Comp	SAME-FLOW				
+GLEngine	_glProgramEnvParameter4fvARB_Comp	SAME-FLOW				
+GLEngine	_glProgramEnvParameter4fvARB_CompExec	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4dARB_Comp	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4dvARB_Comp	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4fARB_Comp	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4fvARB_Comp	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4fvARB_CompExec	SAME-FLOW				
+GLEngine	_glProgramLocalParameter4fvARB_ListExec	SAME-FLOW				
+GLEngine	_glProgramStringARB_ListExec	SAME-FLOW				
+GLEngine	_glProgramStringARB_Comp	SAME-FLOW				
+GLEngine	_glProgramStringARB_CompExec	SAME-FLOW				
+GLEngine	_glPixelMapfv_ListExec	SAME-FLOW				
+GLEngine	_glPixelMapfv_CompExec	SAME-FLOW				
+GLEngine	_glPixelMapuiv_ListExec	SAME-FLOW				
+GLEngine	_glPixelMapuiv_CompExec	SAME-FLOW				
+GLEngine	_glPixelMapusv_ListExec	SAME-FLOW				
+GLEngine	_glPixelMapusv_CompExec	SAME-FLOW				
+GLEngine	_glPixelTransferf_Comp	SAME-FLOW				
+GLEngine	_glPixelTransferf_CompExec	SAME-FLOW				
+GLEngine	_glPixelTransferi_ListExec	SAME-FLOW				
+GLEngine	_glPixelTransferi_Comp	SAME-FLOW				
+GLEngine	_glPixelTransferi_CompExec	SAME-FLOW				
+GLEngine	_glPixelZoom_ListExec	SAME-FLOW				
+GLEngine	_glPixelZoom_Comp	SAME-FLOW				
+GLEngine	_glPixelZoom_CompExec	SAME-FLOW				
+GLEngine	_glPNTrianglesiATIX_Comp	SAME-FLOW				
+GLEngine	_glPNTrianglesiATIX_CompExec	SAME-FLOW				
+GLEngine	_glPNTrianglesfATIX_Comp	SAME-FLOW				
+GLEngine	_glPNTrianglesfATIX_CompExec	DIFFERENT	7e428	(fn glPNTrianglesfATIX_Exec)	stock-only site	
+GLEngine	_glPointParameterf_Comp	SAME-FLOW				
+GLEngine	_glPointParameterf_CompExec	SAME-FLOW				
+GLEngine	_glPointParameterfv_Comp	UNRESOLVED	7e990/8e00c (fn gleAddListItem)	UNRESOLVED:r5	TOP	TOP
+GLEngine	_glPointParameterfv_CompExec	SAME-FLOW				
+GLEngine	_glPointParameteriARB_Comp	SAME-FLOW				
+GLEngine	_glPointParameteriARB_CompExec	SAME-FLOW				
+GLEngine	_glPointParameterivARB_Comp	UNRESOLVED	7f00c/8e19c (fn gleAddListItem)	UNRESOLVED:r5	TOP	TOP
+GLEngine	_glPointParameterivARB_CompExec	SAME-FLOW				
+GLEngine	_glPointParameterivARB_ListExec	SAME-FLOW				
+GLEngine	_glPointSize_ListExec	SAME-FLOW				
+GLEngine	_glPointSize_Comp	SAME-FLOW				
+GLEngine	_glPointSize_CompExec	SAME-FLOW				
+GLEngine	_glPolygonMode_ListExec	SAME-FLOW				
+GLEngine	_glPolygonMode_Comp	SAME-FLOW				
+GLEngine	_glPolygonMode_CompExec	SAME-FLOW				
+GLEngine	_glPolygonOffset_ListExec	SAME-FLOW				
+GLEngine	_glPolygonOffset_Comp	SAME-FLOW				
+GLEngine	_glPolygonOffset_Exec	SAME-FLOW				
+GLEngine	_glPolygonOffset_CompExec	SAME-FLOW				
+GLEngine	_glSetRasterPos_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2d_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2d_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2dv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2dv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2f_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2f_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2fv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2fv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2i_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2i_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2iv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2iv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2s_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2s_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos2sv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos2sv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3d_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3d_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3dv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3dv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3f_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3f_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3fv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3fv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3i_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3i_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3iv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3iv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3s_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3s_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos3sv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos3sv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4d_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4dv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4dv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4fv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4fv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4i_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4i_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4iv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4iv_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4s_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4s_CompExec	SAME-FLOW				
+GLEngine	_glRasterPos4sv_Comp	SAME-FLOW				
+GLEngine	_glRasterPos4sv_CompExec	SAME-FLOW				
+GLEngine	_glReadBuffer_ListExec	SAME-FLOW				
+GLEngine	_glReadBuffer_Comp	SAME-FLOW				
+GLEngine	_glReadBuffer_CompExec	SAME-FLOW				
+GLEngine	_glRecti_Comp	SAME-FLOW				
+GLEngine	_glRecti_CompExec	SAME-FLOW				
+GLEngine	_glRects_Comp	SAME-FLOW				
+GLEngine	_glRects_CompExec	SAME-FLOW				
+GLEngine	_glRectdv_Comp	SAME-FLOW				
+GLEngine	_glRectfv_Comp	SAME-FLOW				
+GLEngine	_glRectiv_Comp	SAME-FLOW				
+GLEngine	_glRectiv_CompExec	SAME-FLOW				
+GLEngine	_glRectsv_Comp	SAME-FLOW				
+GLEngine	_glRotateZ_Comp	SAME-FLOW				
+GLEngine	_glRotateXYZ_Comp	SAME-FLOW				
+GLEngine	_glSampleCoverage_ListExec	SAME-FLOW				
+GLEngine	_glSamplePass_ListExec	DIFFERENT	85e30	(fn glSamplePass_Exec)	stock-only site	
+GLEngine	_glSampleCoverage_Comp	SAME-FLOW				
+GLEngine	_glSamplePass_Comp	SAME-FLOW				
+GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
+GLEngine	_glSamplePass_Exec	SAME-FLOW				
+GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 77200644 1)	(arg 0)
+GLEngine	_glSamplePass_CompExec	DIFFERENT	85f90	(fn glSamplePass_Exec)	stock-only site	
+GLEngine	_glScaled_Comp	SAME-FLOW				
+GLEngine	_glScaled_CompExec	DIFFERENT	86070	(fn glScale_Exec)	stock-only site	
+GLEngine	_glScissor_ListExec	SAME-FLOW				
+GLEngine	_glScissor_Comp	SAME-FLOW				
+GLEngine	_glScissor_CompExec	SAME-FLOW				
+GLEngine	_glInitNames_ListExec	SAME-FLOW				
+GLEngine	_glInitNames_Comp	SAME-FLOW				
+GLEngine	_glInitNames_Exec	SAME-FLOW				
+GLEngine	_glInitNames_CompExec	SAME-FLOW				
+GLEngine	_glPushName_ListExec	SAME-FLOW				
+GLEngine	_glPushName_Comp	SAME-FLOW				
+GLEngine	_glPushName_CompExec	SAME-FLOW				
+GLEngine	_glPopName_ListExec	SAME-FLOW				
+GLEngine	_glPopName_Comp	SAME-FLOW				
+GLEngine	_glPopName_CompExec	SAME-FLOW				
+GLEngine	_glShadeModel_ListExec	SAME-FLOW				
+GLEngine	_glShadeModel_Comp	SAME-FLOW				
+GLEngine	_glShadeModel_CompExec	SAME-FLOW				
+GLEngine	_glUseProgramObjectARB_Comp	SAME-FLOW				
+GLEngine	_glUseProgramObjectARB_CompExec	SAME-FLOW				
+GLEngine	_glUseProgramObjectARB_ListExec	SAME-FLOW				
+GLEngine	_glGetHandleARB_Exec	SAME-FLOW				
+GLEngine	_glUniform4fARB_Comp	SAME-FLOW				
+GLEngine	_glUniform3fARB_Comp	SAME-FLOW				
+GLEngine	_glUniform2fARB_Comp	SAME-FLOW				
+GLEngine	_glUniform1fARB_Comp	SAME-FLOW				
+GLEngine	_glUniform4fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniform3fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniform2fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniform1fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniform4iARB_Comp	SAME-FLOW				
+GLEngine	_glUniform3iARB_Comp	SAME-FLOW				
+GLEngine	_glUniform2iARB_Comp	SAME-FLOW				
+GLEngine	_glUniform1iARB_Comp	SAME-FLOW				
+GLEngine	_glUniform4ivARB_Comp	SAME-FLOW				
+GLEngine	_glUniform3ivARB_Comp	SAME-FLOW				
+GLEngine	_glUniform2ivARB_Comp	SAME-FLOW				
+GLEngine	_glUniform1ivARB_Comp	SAME-FLOW				
+GLEngine	_glUniform3fARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform2fARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform1fARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform4fvARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform3fvARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform2fvARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform1fvARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform4iARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform3iARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform2iARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform1iARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform3ivARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform2ivARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform1ivARB_CompExec	SAME-FLOW				
+GLEngine	_glUniform1ivARB_ListExec	SAME-FLOW				
+GLEngine	_glUniformMatrix2fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniformMatrix3fvARB_Comp	SAME-FLOW				
+GLEngine	_glUniformMatrix2fvARB_CompExec	SAME-FLOW				
+GLEngine	_glUniformMatrix4fvARB_ListExec	SAME-FLOW				
+GLEngine	_glActiveStencilFace_Comp	SAME-FLOW				
+GLEngine	_glActiveStencilFace_CompExec	SAME-FLOW				
+GLEngine	_glStencilFuncSeparateATI_ListExec	SAME-FLOW				
+GLEngine	_glStencilFuncSeparateATI_Comp	SAME-FLOW				
+GLEngine	_glStencilFuncSeparateATI_CompExec	SAME-FLOW				
+GLEngine	_glStencilOpSeparateATI_ListExec	SAME-FLOW				
+GLEngine	_glStencilOpSeparateATI_Comp	SAME-FLOW				
+GLEngine	_glStencilOpSeparateATI_CompExec	SAME-FLOW				
+GLEngine	_glStencilFuncSeparate_ListExec	SAME-FLOW				
+GLEngine	_glStencilFuncSeparate_Comp	SAME-FLOW				
+GLEngine	_glStencilFuncSeparate_CompExec	SAME-FLOW				
+GLEngine	_glLineStipple_ListExec	SAME-FLOW				
+GLEngine	_glLineStipple_Comp	SAME-FLOW				
+GLEngine	_glLineStipple_CompExec	SAME-FLOW				
+GLEngine	_glPolygonStipple_CompExec	SAME-FLOW				
+GLEngine	_glBindTexture_ListExec	SAME-FLOW				
+GLEngine	_glBindTexture_Comp	SAME-FLOW				
+GLEngine	_glBindTexture_CompExec	SAME-FLOW				
+GLEngine	_glPrioritizeTextures_ListExec	SAME-FLOW				
+GLEngine	_glPrioritizeTextures_Comp	SAME-FLOW				
+GLEngine	_glPrioritizeTextures_CompExec	SAME-FLOW				
+GLEngine	_glCompressedTexSubImage1D_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1_ListExec	SAME-FLOW				
+GLEngine	_glTexCoord3_ListExec	SAME-FLOW				
+GLEngine	_glTexCoord4_ListExec	SAME-FLOW				
+GLEngine	_glTexCoord1d_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1d_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1d_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1dv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1dv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1dv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2d_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2d_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2d_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2dv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2dv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2dv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3d_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3d_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3d_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3dv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3dv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3dv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4d_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4d_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4dv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4dv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4dv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1f_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1f_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1f_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1fv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1fv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2f_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2fv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2fv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3f_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3f_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3fv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3fv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3fv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4f_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4f_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4fv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4fv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4fv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1i_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1i_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1iv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1iv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1iv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2i_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2i_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2iv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2iv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2iv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3i_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3i_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3iv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3iv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3iv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4i_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4i_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4i_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4iv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4iv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1s_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1s_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord1sv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord1sv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord1sv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2s_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2s_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord2sv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord2sv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord2sv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3s_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3s_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord3sv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord3sv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord3sv_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4s_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4s_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4s_CompExec	SAME-FLOW				
+GLEngine	_glTexCoord4sv_Exec	SAME-FLOW				
+GLEngine	_glTexCoord4sv_Comp	SAME-FLOW				
+GLEngine	_glTexCoord4sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1_ListExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2_ListExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3_ListExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4_ListExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1d_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1d_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1d_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1dv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1dv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1dv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2d_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2d_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2d_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2dv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2dv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2dv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3d_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3d_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3d_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3dv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3dv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3dv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4d_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4d_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4dv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4dv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4dv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1f_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1f_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1f_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1fv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1fv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1fv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2f_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2f_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2fv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2fv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2fv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3f_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3f_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3f_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3fv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3fv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3fv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4f_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4f_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4fv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4fv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1i_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1i_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1iv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1iv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2i_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2i_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2iv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2iv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3i_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3i_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3iv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3iv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4i_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4i_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4i_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4iv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4iv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4iv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1s_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1s_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1sv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord1sv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord1sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2s_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2s_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2sv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord2sv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord2sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3s_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3s_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3sv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord3sv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord3sv_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4s_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4s_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4s_CompExec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4sv_Exec	SAME-FLOW				
+GLEngine	_glMultiTexCoord4sv_Comp	SAME-FLOW				
+GLEngine	_glMultiTexCoord4sv_CompExec	SAME-FLOW				
+GLEngine	_glCopyTexSubImage1D_ListExec	SAME-FLOW				
+GLEngine	_glCopyTexSubImage1D_Comp	SAME-FLOW				
+GLEngine	_glCopyTexSubImage1D_CompExec	SAME-FLOW				
+GLEngine	_glCopyTexSubImage2D_Comp	SAME-FLOW				
+GLEngine	_glCopyTexSubImage2D_CompExec	SAME-FLOW				
+GLEngine	_glCopyTexSubImage3D_ListExec	SAME-FLOW				
+GLEngine	_glCopyTexSubImage3D_Comp	SAME-FLOW				
+GLEngine	_glCopyTexSubImage3D_CompExec	SAME-FLOW				
+GLEngine	_glTexEnvf_ListExec	SAME-FLOW				
+GLEngine	_glTexEnvf_Comp	SAME-FLOW				
+GLEngine	_glTexEnvf_CompExec	SAME-FLOW				
+GLEngine	_glTexEnvfv_ListExec	SAME-FLOW				
+GLEngine	_glTexEnvfv_CompExec	SAME-FLOW				
+GLEngine	_glTexEnvi_ListExec	SAME-FLOW				
+GLEngine	_glTexEnvi_Comp	SAME-FLOW				
+GLEngine	_glTexEnvi_CompExec	SAME-FLOW				
+GLEngine	_glTexEnviv_ListExec	SAME-FLOW				
+GLEngine	_glTexEnviv_CompExec	SAME-FLOW				
+GLEngine	_glTexGen_ListExec	SAME-FLOW				
+GLEngine	_glTexGend_Comp	SAME-FLOW				
+GLEngine	_glTexGend_Exec	SAME-FLOW				
+GLEngine	_glTexGend_CompExec	SAME-FLOW				
+GLEngine	_glTexGendv_Comp	SAME-FLOW				
+GLEngine	_glTexGendv_CompExec	DIFFERENT	b2120	(fn glTexGen_Exec)		head-only site
+GLEngine	_glTexGendv_CompExec	DIFFERENT	9c27c	(fn glTexGendv_Exec)	stock-only site	
+GLEngine	_glTexGenf_Comp	SAME-FLOW				
+GLEngine	_glTexGenf_Exec	SAME-FLOW				
+GLEngine	_glTexGenf_CompExec	SAME-FLOW				
+GLEngine	_glTexGenfv_Comp	SAME-FLOW				
+GLEngine	_glTexGenfv_CompExec	DIFFERENT	b2010	(fn glTexGen_Exec)		head-only site
+GLEngine	_glTexGenfv_CompExec	DIFFERENT	9c384	(fn glTexGenfv_Exec)	stock-only site	
+GLEngine	_glTexGeni_Comp	SAME-FLOW				
+GLEngine	_glTexGeni_Exec	SAME-FLOW				
+GLEngine	_glTexGeni_CompExec	SAME-FLOW				
+GLEngine	_glTexGeniv_Exec	SAME-FLOW				
+GLEngine	_glTexGeniv_CompExec	SAME-FLOW				
+GLEngine	_glCopyTexImage1D_ListExec	SAME-FLOW				
+GLEngine	_glCopyTexImage1D_Comp	SAME-FLOW				
+GLEngine	_glCopyTexImage1D_CompExec	SAME-FLOW				
+GLEngine	_glCopyTexImage2D_ListExec	SAME-FLOW				
+GLEngine	_glCopyTexImage2D_Comp	SAME-FLOW				
+GLEngine	_glCopyTexImage2D_CompExec	SAME-FLOW				
+GLEngine	_glTexParameterf_ListExec	SAME-FLOW				
+GLEngine	_glTexParameterf_Comp	SAME-FLOW				
+GLEngine	_glTexParameterfv_CompExec	SAME-FLOW				
+GLEngine	_glTexParameteri_ListExec	SAME-FLOW				
+GLEngine	_glTexParameteri_Comp	SAME-FLOW				
+GLEngine	_glTexParameteriv_CompExec	DIFFERENT	9e4f4	(fn glTexParameteriv_Comp)	stock-only site	
+GLEngine	_glTexParameteriv_CompExec	DIFFERENT	b2c30	(fn raw_entry_9e4cc)		head-only site
+GLEngine	_glTexImage1D_CompExec	SAME-FLOW				
+GLEngine	_glTexImage2D_FlushExec	SAME-FLOW				
+GLEngine	_glTexImage2D_CompExec	SAME-FLOW				
+GLEngine	_glTexImage3D_CompExec	SAME-FLOW				
+GLEngine	_glTexSubImage1D_CompExec	SAME-FLOW				
+GLEngine	_glTexSubImage2D_FlushExec	SAME-FLOW				
+GLEngine	_glTexSubImage2D_CompExec	SAME-FLOW				
+GLEngine	_glTexSubImage3D_CompExec	SAME-FLOW				
+GLEngine	_glVertex2d_Comp	SAME-FLOW				
+GLEngine	_glVertex2dv_Comp	SAME-FLOW				
+GLEngine	_glVertex3dv_Comp	SAME-FLOW				
+GLEngine	_glVertex4d_Comp	SAME-FLOW				
+GLEngine	_glVertex4dv_Comp	SAME-FLOW				
+GLEngine	_glVertex2f_Comp	SAME-FLOW				
+GLEngine	_glVertex2fv_Comp	SAME-FLOW				
+GLEngine	_glVertex3fv_Comp	SAME-FLOW				
+GLEngine	_glVertex4f_Comp	SAME-FLOW				
+GLEngine	_glVertex4fv_Comp	SAME-FLOW				
+GLEngine	_glVertex2i_Comp	SAME-FLOW				
+GLEngine	_glVertex2iv_Comp	SAME-FLOW				
+GLEngine	_glVertex3i_Comp	SAME-FLOW				
+GLEngine	_glVertex3iv_Comp	SAME-FLOW				
+GLEngine	_glVertex4i_Comp	SAME-FLOW				
+GLEngine	_glVertex4iv_Comp	SAME-FLOW				
+GLEngine	_glVertex2s_Comp	SAME-FLOW				
+GLEngine	_glVertex2sv_Comp	SAME-FLOW				
+GLEngine	_glVertex3s_Comp	SAME-FLOW				
+GLEngine	_glVertex3sv_Comp	SAME-FLOW				
+GLEngine	_glVertex4s_Comp	SAME-FLOW				
+GLEngine	_glVertex4sv_Comp	SAME-FLOW				
+GLEngine	_glDrawArrays_STD_Exec	SAME-FLOW				
+GLEngine	_glDrawElements_CompExec	SAME-FLOW				
+GLEngine	_glDrawRangeElements_Comp	SAME-FLOW				
+GLEngine	_glDrawRangeElements_CompExec	SAME-FLOW				
+GLEngine	_glDrawRangeElementArrayAPPLE_Comp	SAME-FLOW				
+GLEngine	_glDrawRangeElementArrayAPPLE_Exec	SAME-FLOW				
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Comp	SAME-FLOW				
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_Exec	SAME-FLOW				
+GLEngine	_glMultiDrawRangeElementArrayAPPLE_CompExec	SAME-FLOW				
+GLEngine	_glMultiDrawArrays_CompExec	SAME-FLOW				
+GLEngine	_glMultiDrawElements_Exec	UNRESOLVED	aaae8/c16c8 (fn glDrawElements_STD_Exec)	UNRESOLVED:r5	(ld TOP 0 4)	(ld TOP 0 4)
+GLEngine	_glMultiDrawElements_CompExec	SAME-FLOW				
+GLEngine	_glWeightARB_ListExec	SAME-FLOW				
+GLEngine	_glWeightbvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightbvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightsvARB_Exec	SAME-FLOW				
+GLEngine	_glWeightsvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightsvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightivARB_Comp	SAME-FLOW				
+GLEngine	_glWeightivARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightfvARB_Exec	SAME-FLOW				
+GLEngine	_glWeightfvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightfvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightdvARB_Exec	SAME-FLOW				
+GLEngine	_glWeightdvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightdvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightubvARB_Exec	SAME-FLOW				
+GLEngine	_glWeightubvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightubvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightusvARB_Exec	SAME-FLOW				
+GLEngine	_glWeightusvARB_Comp	SAME-FLOW				
+GLEngine	_glWeightusvARB_CompExec	SAME-FLOW				
+GLEngine	_glWeightuivARB_Exec	SAME-FLOW				
+GLEngine	_glWeightuivARB_Comp	SAME-FLOW				
+GLEngine	_glWeightuivARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexBlendARB_Comp	SAME-FLOW				
+GLEngine	_glVertexBlendARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexBlendARB_ListExec	SAME-FLOW				
+GLEngine	_glBindVertexArrayEXT_Comp	SAME-FLOW				
+GLEngine	_glBindVertexArrayEXT_CompExec	SAME-FLOW				
+GLEngine	_glBindVertexArrayEXT_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r9	(arg 6)	0x43300000
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((arg 2) 1)))
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	EXTRA:s40	(w 0x43300000)	undef
+GLEngine	_glVertexAttrib1sARB_Exec	DIFFERENT	ac1a8/c395c indirect	EXTRA:s44	(w (op xor (arg 2) 0x80000000))	undef
+GLEngine	_glVertexAttrib1sARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1sARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1fARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1fARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1dARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1dARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r9	(arg 6)	0x43300000
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((arg 2) 1)))
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	EXTRA:s40	(w 0x43300000)	undef
+GLEngine	_glVertexAttrib2sARB_Exec	DIFFERENT	ac5b0/c3ae4 indirect	EXTRA:s44	(w (op xor (arg 3) 0x80000000))	undef
+GLEngine	_glVertexAttrib2sARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2sARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib2fARB_Exec	DIFFERENT	ac6ec/c2f7c indirect	VALUE:r9	(arg 6)	(arg 0)
+GLEngine	_glVertexAttrib2fARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2fARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2dARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2dARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	VALUE:r9	(op xor (arg 4) 0x80000000)	(lin 2147483648 (((arg 4) 1)))
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:r10	(arg 7)	(hi (s (i2f (arg 2))))
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	EXTRA:s38	undef	(w (lo (s (i2f (arg 2)))))
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	EXTRA:s3c	undef	(hi (s (i2f (arg 3))))
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (arg 3))))
+GLEngine	_glVertexAttrib3sARB_Exec	DIFFERENT	aca30/c3d70 indirect	FPCLASS:s44	(w (op xor (arg 4) 0x80000000))	(hi (s (i2f (arg 4))))
+GLEngine	_glVertexAttrib3sARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3sARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib3fARB_Exec	DIFFERENT	acb7c/c31a8 indirect	VALUE:r9	(arg 6)	(arg 0)
+GLEngine	_glVertexAttrib3fARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3fARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3dARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3dARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	VALUE:r9	(op xor (arg 4) 0x80000000)	(lin 2147483648 (((arg 4) 1)))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:r10	(arg 5)	(hi (s (i2f (arg 2))))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s38	undef	(w (lo (s (i2f (arg 2)))))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s3c	undef	(hi (s (i2f (arg 3))))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (arg 3))))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	FPCLASS:s44	(w (op xor (arg 5) 0x80000000))	(hi (s (i2f (arg 4))))
+GLEngine	_glVertexAttrib4sARB_Exec	DIFFERENT	acf38/c4064 indirect	EXTRA:s4c	undef	(hi (s (i2f (arg 5))))
+GLEngine	_glVertexAttrib4sARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4sARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib4fARB_Exec	DIFFERENT	ad090/c33f4 indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib4fARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4dARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:r10	(arg 5)	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s38	undef	(w (lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 2) 0x4b000000)) (fc 0x1.0000000000000p+23)))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s3c	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s40	(w 0x4b000000)	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 3) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 4) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	EXTRA:s4c	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Exec	DIFFERENT	ad448/c46e0 indirect	FPCLASS:s50	(w (op or (arg 5) 0x4b000000))	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or (arg 5) 0x4b000000)) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NubARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r5	(arg 2)	0
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r6	(arg 3)	0
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r7	(arg 4)	0
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r9	(arg 6)	0x43300000
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	VALUE:r10	(arg 7)	(lin 2147483648 (((op exts16 (ld (arg 2) 0 2)) 1)))
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	EXTRA:s40	(w 0x43300000)	undef
+GLEngine	_glVertexAttrib1svARB_Exec	DIFFERENT	ad604/c426c indirect	EXTRA:s44	(w (op xor 0x80000000 (op exts16 (ld (arg 2) 0 2))))	undef
+GLEngine	_glVertexAttrib1svARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1svARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1svARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1fvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1fvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1dvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib1dvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib1dvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:f3	(ld (lin 32 (((arg 0) 1))) 0 4 fp)	(farg 2)
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2))))	undef
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s48	undef	(w 0x43300000)
+GLEngine	_glVertexAttrib2svARB_Exec	DIFFERENT	adaa8/c5c08 indirect	EXTRA:s4c	undef	(w (lin 2147483648 (((op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)) 1))))
+GLEngine	_glVertexAttrib2svARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2svARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2fvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2fvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2fvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2dvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib2dvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib2dvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:f4	(ld (lin 36 (((arg 0) 1))) 0 4 fp)	(farg 3)
+GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
+GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib3svARB_Exec	DIFFERENT	adfa4/c5e34 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2))))	(hi (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib3svARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3svARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3svARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3fvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3fvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3fvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3dvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib3dvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib3dvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s38	undef	(hi (s (i2f (op extsb (ld (arg 2) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	FPCLASS:s40	(w 0x43300000)	(hi (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	FPCLASS:s44	(w (op xor 0x80000000 (op extsb (ld (lin 3 (((arg 2) 1))) 0 1))))	(lo (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s48	undef	(hi (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Exec	DIFFERENT	ae524/c60bc indirect	EXTRA:s50	undef	(hi (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))))
+GLEngine	_glVertexAttrib4bvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4bvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4bvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s38	undef	(w (lo (s (i2f (op exts16 (ld (arg 2) 0 2))))))
+GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s3c	undef	(hi (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2))))	(hi (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib4svARB_Exec	DIFFERENT	ae78c/c6378 indirect	EXTRA:s4c	undef	(hi (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))))
+GLEngine	_glVertexAttrib4svARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4svARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4svARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s38	undef	(w (lo (s (i2f (ld (arg 2) 0 4)))))
+GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s3c	undef	(hi (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))))
+GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))))
+GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	FPCLASS:s44	(w (op xor 0x80000000 (ld (lin 12 (((arg 2) 1))) 0 4)))	(hi (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))))
+GLEngine	_glVertexAttrib4ivARB_Exec	DIFFERENT	ae9f4/c6618 indirect	EXTRA:s4c	undef	(hi (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))))
+GLEngine	_glVertexAttrib4ivARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4ivARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4ivARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4ubvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4ubvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4ubvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4usvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4usvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4usvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s38	undef	(w (lo (s (op fsub (dblw 0x43300000 (ld (arg 2) 0 4)) (fc 0x1.0000000000000p+52)))))
+GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s3c	undef	(hi (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
+GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
+GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	FPCLASS:s44	(w (ld (lin 12 (((arg 2) 1))) 0 4))	(hi (s (op fsub (dblw 0x43300000 (ld (lin 8 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
+GLEngine	_glVertexAttrib4uivARB_Exec	DIFFERENT	af104/c68bc indirect	EXTRA:s4c	undef	(hi (s (op fsub (dblw 0x43300000 (ld (lin 12 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))
+GLEngine	_glVertexAttrib4uivARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4uivARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4fvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4fvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4fvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4dvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4dvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101000000000p-8)))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101020000000p-7) (fc 0x1.0101000000000p-8)))	(s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8)))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s38	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (arg 2) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:s40	(w 0x43300000)	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op extsb (ld (lin 3 (((arg 2) 1))) 0 1))))	(lo (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 1 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s48	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 2 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Exec	DIFFERENT	af6ec/c8568 indirect	EXTRA:s50	undef	(hi (s (op fmadd (fc 0x1.0101020000000p-7) (s (i2f (op extsb (ld (lin 3 (((arg 2) 1))) 0 1)))) (fc 0x1.0101000000000p-8))))
+GLEngine	_glVertexAttrib4NbvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NbvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-15) (fc 0x1.0001000000000p-16)))	(s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16)))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s38	undef	(w (lo (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (arg 2) 0 2)))) (fc 0x1.0001000000000p-16)))))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s3c	undef	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 2 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	FPCLASS:s44	(w (op xor 0x80000000 (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2))))	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 4 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
+GLEngine	_glVertexAttrib4NsvARB_Exec	DIFFERENT	af994/c8874 indirect	EXTRA:s4c	undef	(hi (s (op fmadd (fc 0x1.0001000000000p-15) (s (i2f (op exts16 (ld (lin 6 (((arg 2) 1))) 0 2)))) (fc 0x1.0001000000000p-16))))
+GLEngine	_glVertexAttrib4NsvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NsvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NsvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f1	(s (op fmadd (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-32)))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f2	(s (op fmadd (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f3	(s (op fmadd (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:f4	(s (op fmadd (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-31) (fc 0x1.0000000000000p-32)))	(s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32)))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s38	undef	(w (lo (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (arg 2) 0 4))) (fc 0x1.0000000000000p-32)))))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s3c	undef	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 4 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	FPCLASS:s44	(w (op xor 0x80000000 (ld (lin 12 (((arg 2) 1))) 0 4)))	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 8 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
+GLEngine	_glVertexAttrib4NivARB_Exec	DIFFERENT	afc3c/c8b68 indirect	EXTRA:s4c	undef	(hi (s (op fmadd (fc 0x1.0000000000000p-31) (s (i2f (ld (lin 12 (((arg 2) 1))) 0 4))) (fc 0x1.0000000000000p-32))))
+GLEngine	_glVertexAttrib4NivARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NivARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NivARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	EXTRA:s38	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s40	(w 0x4b000000)	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(lo (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 1 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	EXTRA:s48	undef	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Exec	DIFFERENT	afed0/c9a20 indirect	FPCLASS:s50	(w (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1)))	(hi (s (op fmul (fc 0x1.0101020000000p-8) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 3 (((arg 2) 1))) 0 1))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NubvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NubvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NubvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f1	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f2	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f3	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:f4	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (bits2f 0x4b000000)))))	(s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23)))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	EXTRA:s38	undef	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (arg 2) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s40	(w 0x4b000000)	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s44	(f32bits (s (bits2f 0x4b000000)))	(lo (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 2 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	EXTRA:s48	undef	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 4 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Exec	DIFFERENT	b0164/c9c70 indirect	FPCLASS:s50	(w (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2)))	(hi (s (op fmul (fc 0x1.0001000000000p-16) (s (op fsub (bits2f (op or 0x4b000000 (ld (lin 6 (((arg 2) 1))) 0 2))) (fc 0x1.0000000000000p+23))))))
+GLEngine	_glVertexAttrib4NusvARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NusvARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NusvARB_ListExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s38	undef	(w (lo (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (arg 2) 0 4)) (fc 0x1.0000000000000p+52)))))))
+GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s3c	undef	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
+GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	FPCLASS:s40	(w 0x43300000)	(lo (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 4 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
+GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	FPCLASS:s44	(w (ld (lin 12 (((arg 2) 1))) 0 4))	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 8 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
+GLEngine	_glVertexAttrib4NuivARB_Exec	DIFFERENT	b03dc/c8e1c indirect	EXTRA:s4c	undef	(hi (s (op fmul (fc 0x1.0000000000000p-32) (s (op fsub (dblw 0x43300000 (ld (lin 12 (((arg 2) 1))) 0 4)) (fc 0x1.0000000000000p+52))))))
+GLEngine	_glVertexAttrib4NuivARB_Comp	SAME-FLOW				
+GLEngine	_glVertexAttrib4NuivARB_CompExec	SAME-FLOW				
+GLEngine	_glVertexAttrib4NuivARB_ListExec	SAME-FLOW				
+GLEngine	_glEnableVertexAttribARB_Comp	SAME-FLOW				
+GLEngine	_glEnableVertexAttribARB_CompExec	SAME-FLOW				
+GLEngine	_glDisableVertexAttribARB_Comp	SAME-FLOW				
+GLEngine	_glDisableVertexAttribARB_CompExec	SAME-FLOW				
+GLEngine	_glIsVertexAttribEnabledARB_Exec	SAME-FLOW				
+GLEngine	_glViewport_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2d_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2d_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2dv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3d_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3d_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos3dv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3dv_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2f_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2f_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2fv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2fv_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos3f_Exec	SAME-FLOW				
+GLEngine	_glWindowPos3f_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3f_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos3fv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3fv_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2i_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2i_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2iv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3i_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3i_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos3iv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3iv_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2s_Comp	SAME-FLOW				
+GLEngine	_glWindowPos2s_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos2sv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3s_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3s_CompExec	SAME-FLOW				
+GLEngine	_glWindowPos3sv_Comp	SAME-FLOW				
+GLEngine	_glWindowPos3sv_CompExec	SAME-FLOW				
+GLEngine	_glCombinerParameterfNV_Comp	SAME-FLOW				
+GLEngine	_glCombinerParameteriNV_Comp	SAME-FLOW				
+GLEngine	_glCombinerInputNV_Comp	SAME-FLOW				
+GLEngine	_glCombinerOutputNV_Comp	SAME-FLOW				
+GLEngine	_glFinalCombinerInputNV_Comp	SAME-FLOW				
+GLEngine	_glCombinerParameterfvNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerStageParameterfvNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerParameterfNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerParameterivNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerParameteriNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerInputNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerOutputNV_CompExec	SAME-FLOW				
+GLEngine	_glFinalCombinerInputNV_CompExec	SAME-FLOW				
+GLEngine	_glCombinerStageParameterfvNV_ListExec	SAME-FLOW				
+GLEngine	_glCombinerParameterfNV_ListExec	SAME-FLOW				
+GLEngine	_glCombinerParameterivNV_ListExec	SAME-FLOW				
+GLEngine	_glCombinerParameteriNV_ListExec	SAME-FLOW				
+GLEngine	_glFinalCombinerInputNV_ListExec	SAME-FLOW				
+GLEngine	_gleSetFunctionIDToList	UNRESOLVED	b4f08/cd43c (fn ashldi3)	UNRESOLVED:r5	TOP	TOP
+GLEngine	_gleSetFunctionIDToList	UNRESOLVED	b4fa8/cd4f0 (fn ashldi3)	UNRESOLVED:r5	TOP	TOP
+GLEngine	_gleArrayElemAddPrimitiveFlushFuncCall	SAME-FLOW				
+GLEngine	_gleDeleteFuncCacheElem	SAME-FLOW				
+GLEngine	_gleTransformModelviewBlend	SAME-FLOW				
+GLEngine	_gleCreateBufferObject	SAME-FLOW				
+GLEngine	_gleOffsetLimitImage3D	SAME-FLOW				
+GLEngine	_gleOffsetLimitImage	SAME-FLOW				
+GLEngine	_gleGetMapData	DIFFERENT	c8858/e1eec (fn malloc)	VALUE:r3	0x9dcc	(op or 0x9dcc (ld (lin 29776 (((arg 0) 1))) 0 4))
+GLEngine	_gleReclaimDisplayListResources	SAME-FLOW				
+GLEngine	_gleDrawPixelsFastPickTextureType	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_1D	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_CUBE_MAP	SAME-FLOW				
+GLEngine	_gleSetEnable_SHARED_TEXTURE_PALETTE_EXT	SAME-FLOW				
+GLEngine	_gleSetEnable_LINE_STIPPLE	SAME-FLOW				
+GLEngine	_gleSetEnable_POLYGON_STIPPLE	SAME-FLOW				
+GLEngine	_gleSetEnable_INDEX_LOGIC_OP	SAME-FLOW				
+GLEngine	_gleSetEnable_COLOR_LOGIC_OP	SAME-FLOW				
+GLEngine	_gleSetEnable_CLIP_PLANE	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_GEN_S	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_GEN_T	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_GEN_R	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_GEN_Q	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_VERTEX_3	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_VERTEX_4	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_COLOR_4	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_NORMAL	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_1	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_2	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_3	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP1_TEXTURE_COORD_4	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_VERTEX_3	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_VERTEX_4	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_COLOR_4	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_NORMAL	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_1	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_2	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_3	SAME-FLOW				
+GLEngine	_gleSetEnable_MAP2_TEXTURE_COORD_4	SAME-FLOW				
+GLEngine	_gleSetEnable_POINT_SMOOTH	SAME-FLOW				
+GLEngine	_gleSetEnable_AUTO_NORMAL	SAME-FLOW				
+GLEngine	_gleSetEnable_POLYGON_OFFSET_POINT	SAME-FLOW				
+GLEngine	_gleSetEnable_POLYGON_OFFSET_LINE	SAME-FLOW				
+GLEngine	_gleSetEnable_POLYGON_OFFSET_FILL	SAME-FLOW				
+GLEngine	_gleSetEnable_REGISTER_COMBINERS_NV	SAME-FLOW				
+GLEngine	_gleSetEnable_PER_STAGE_CONSTANTS_NV	SAME-FLOW				
+GLEngine	_gleSetEnable_TEXTURE_SHADER_NV	UNRESOLVED	cbbcc/e634c (fn gleUpdateTextureParams)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleSetEnable_POINT_SPRITE_ARB	SAME-FLOW				
+GLEngine	_gleSetEnable_DEPTH_CLAMP_NV	SAME-FLOW				
+GLEngine	_gleSetEnable_RASTER_POSITION_UNCLIPPED_IBM	SAME-FLOW				
+GLEngine	_gleSetEnable_PN_TRIANGLES_ATI	SAME-FLOW				
+GLEngine	_gleSetEnable_MULTISAMPLE	SAME-FLOW				
+GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_COVERAGE	SAME-FLOW				
+GLEngine	_gleSetEnable_SAMPLE_ALPHA_TO_ONE	SAME-FLOW				
+GLEngine	_gleSetEnable_SAMPLE_COVERAGE	SAME-FLOW				
+GLEngine	_gleSetEnable_VERTEX_BLEND_ARB	SAME-FLOW				
+GLEngine	_gleSetEnable_WEIGHT_SUM_UNITY_ARB	SAME-FLOW				
+GLEngine	_gleSetEnable_VERTEX_PROGRAM_POINT_SIZE_ARB	SAME-FLOW				
+GLEngine	_gleSetEnable_VERTEX_PROGRAM_TWO_SIDE_ARB	SAME-FLOW				
+GLEngine	_gleSetEnable_COLOR_TABLE	SAME-FLOW				
+GLEngine	_gleSetEnable_POST_COLOR_MATRIX_COLOR_TABLE	SAME-FLOW				
+GLEngine	_gleSetEnable_POST_CONVOLUTION_COLOR_TABLE	SAME-FLOW				
+GLEngine	_gleSetEnable_HISTOGRAM	SAME-FLOW				
+GLEngine	_gleSetEnable_MINMAX	SAME-FLOW				
+GLEngine	_gleSetEnable_CONVOLUTION_1D	SAME-FLOW				
+GLEngine	_gleSetEnable_CONVOLUTION_2D	SAME-FLOW				
+GLEngine	_gleSetEnable_SEPARABLE_2D	SAME-FLOW				
+GLEngine	_gleSetEnable_STENCIL_TEST_TWO_SIDE_EXT	SAME-FLOW				
+GLEngine	_gleSetEnable_DEPTH_BOUNDS_TEST_EXT	SAME-FLOW				
+GLEngine	_gleSetEnable_Error	SAME-FLOW				
+GLEngine	_gleFeedbackBitmap	SAME-FLOW				
+GLEngine	_gleFeedbackPoints	UNRESOLVED	cc168/e6938 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackPointsPtr	UNRESOLVED	cc1d8/e69b8 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc478/ec2ac (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc488/ec2cc (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	(arg 1)
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc4c4/ec30c (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc4d0/ec318 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	(arg 1)	TOP
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc420/ec24c (fn gleFeedbackToken)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc46c/ec2a0 (fn gleFeedbackToken)	UNRESOLVED:f1	TOP	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+GLEngine	_gleFeedbackLineLoop	UNRESOLVED	cc4b8/ec300 (fn gleFeedbackToken)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+GLEngine	_gleFeedbackLinesPtr	UNRESOLVED	cc5cc/ec44c (fn gleFeedbackHitRecord)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+GLEngine	_gleFeedbackLinesPtr	UNRESOLVED	cc5dc/ec458 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	(ld TOP 0 4)	(ld TOP 0 4)
+GLEngine	_gleFeedbackLinesPtr	UNRESOLVED	cc578/ec3e0 (fn gleFeedbackToken)	UNRESOLVED:f1	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+GLEngine	_gleFeedbackLinesPtr	UNRESOLVED	cc5c0/ec440 (fn gleFeedbackToken)	UNRESOLVED:f1	TOP	(s (op fsub (dblw 0x43300000 TOP) (fc 0x1.0000000000000p+52)))
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd198/e7054 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd1a4/e7060 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd1b4/e7078 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd1c0/e7084 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd20c/e709c (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd218/e70a8 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd234/e70c0 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd240/e70cc (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd258/e7118 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd264/e7130 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd27c/e714c (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd28c/e7164 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd2cc/e71c4 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd2e4/e71d0 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd300/e71e0 (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleFeedbackQuadStrip	UNRESOLVED	cd318/e71ec (fn gleFeedbackHitRecord)	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleCreateFramebufferObject	SAME-FLOW				
+GLEngine	_LFSParserCreate	SAME-FLOW				
+GLEngine	_LFSParserInit	SAME-FLOW				
+GLEngine	_LFSParserShutdown	SAME-FLOW				
+GLEngine	_LFSParserFree	SAME-FLOW				
+GLEngine	_LFSParserRewind	SAME-FLOW				
+GLEngine	_LFSStreamChunkCreate	SAME-FLOW				
+GLEngine	_LFSStreamChunkCreateFromChunk	SAME-FLOW				
+GLEngine	_LFSStreamChunkListCreate	SAME-FLOW				
+GLEngine	_LFSStreamChunkListAddChunk	SAME-FLOW				
+GLEngine	_LFSStreamCreate	SAME-FLOW				
+GLEngine	_gleFPChanged	SAME-FLOW				
+GLEngine	_gleFPDisable	SAME-FLOW				
+GLEngine	_zeroTargetExtractor	SAME-FLOW				
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r6	undef	(sp -252)
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r7	undef	(arg 2)
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r8	undef	(lin 12748 (((arg 0) 1)))
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r9	undef	(sp -152)
+GLEngine	_gleImagingUnpackData	DIFFERENT-EXTRA	d2848/eddc4 (fn glgProcessPixels)	EXTRA:r10	undef	(sp -148)
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r5	undef	(sp -256)
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r6	undef	(sp -252)
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r7	undef	(arg 2)
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r8	undef	(lin 12720 (((arg 0) 1)))
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:r10	undef	(sp -148)
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s4c	undef	(w (op mullw (arg 1) (res (fn glePixelBytes) 158255158 0)))
+GLEngine	_gleImagingPackData	DIFFERENT-EXTRA	d2980/edf24 (fn glgProcessPixels)	EXTRA:s54	(w (op mullw (arg 1) (res (fn glePixelBytes) 158255158 0)))	undef
+GLEngine	_gleConvolutionFilter1D	SAME-FLOW				
+GLEngine	_gleConvolutionFilter2D	SAME-FLOW				
+GLEngine	_gleSeparableFilter2D	SAME-FLOW				
+GLEngine	_gleGetSeparableFilter	SAME-FLOW				
+GLEngine	_gleAddVertexMaterialNoop	SAME-FLOW				
+GLEngine	_gleLightExponentPow	SAME-FLOW				
+GLEngine	_gleBeginLineLoopSelectFeedback	SAME-FLOW				
+GLEngine	_gleCompileVertexArray	SAME-FLOW				
+GLEngine	_gleExecuteVertexArray	SAME-FLOW				
+GLEngine	_gleGetTransposeMatrixf	SAME-FLOW				
+GLEngine	_gleGetTransposeMatrixd	SAME-FLOW				
+GLEngine	_gleMultTransposeMatrix	SAME-FLOW				
+GLEngine	_glePreEvaluateWithDeriv	SAME-FLOW				
+GLEngine	_gleEvalDomain1Coord	SAME-FLOW				
+GLEngine	_gleMap1ColordLoad	SAME-FLOW				
+GLEngine	_gleMap1VertexAttrib4dLoad	SAME-FLOW				
+GLEngine	_gleMap1Vertex3fLoad	SAME-FLOW				
+GLEngine	_gleComputeFirstPartial	SAME-FLOW				
+GLEngine	_gleMap2VertexAttrib4fLoad	SAME-FLOW				
+GLEngine	_glePipelineProgramTargetExtactor	SAME-FLOW				
+GLEngine	_gleGetFrac	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_4444	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_4444Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_5551	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_1555Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_8888	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_8888Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_1010102	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGBA_2101010Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_ABGR_EXT_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_EXT_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_4444	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_4444Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_5551	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_1555Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_8888	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_8888Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_1010102	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGRA_2101010Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_BGR_EXT_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_332	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_233Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_565	SAME-FLOW				
+GLEngine	_gleExtractPixel_RGB_565Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_R_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_G_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_B_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_A_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_A_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_A_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_A_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_A_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_L_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_LA_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_Index_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_Depth_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_HILO_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_Float	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_S8_S8_8_8	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_8_8_S8_S8_Rev	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Byte	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Ubyte	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Short	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Ushort	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Int	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Uint	SAME-FLOW				
+GLEngine	_gleExtractPixel_DSDT_MAG_VIB_Float	SAME-FLOW				
+GLEngine	_gleImageSize	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGBA_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGBA_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGBA_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGBA_1555Rev	SAME-FLOW				
+GLEngine	_gleInsertPixel_ABGR_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_ABGR_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_ABGR_EXT_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGRA_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGRA_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGRA_EXT_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGRA_1555Rev	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGR_EXT_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGR_EXT_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_BGR_EXT_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGB_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGB_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGB_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_RGB_233Rev	SAME-FLOW				
+GLEngine	_gleInsertPixel_R_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_R_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_G_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_G_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_B_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_B_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_A_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_L_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_L_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_LA_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_LA_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_LA_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Byte	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Short	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Ushort	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Int	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Uint	SAME-FLOW				
+GLEngine	_gleInsertPixel_Index_Float	SAME-FLOW				
+GLEngine	_gleInsertPixel_Depth_Ubyte	SAME-FLOW				
+GLEngine	_gleInsertPixel_Depth_Ushort	SAME-FLOW				
+GLEngine	_gleBeginPointsSelectFeedback	SAME-FLOW				
+GLEngine	_gleClipPoints	SAME-FLOW				
+GLEngine	_glePolyArea	SAME-FLOW				
+GLEngine	_gleBeginPolygonSelectFeedback	SAME-FLOW				
+GLEngine	_gleCullPolygonStack	SAME-FLOW				
+GLEngine	_gleInitPrimitiveData	SAME-FLOW				
+GLEngine	_gleRenderNoop	SAME-FLOW				
+GLEngine	_gleFlushNoop	SAME-FLOW				
+GLEngine	_gleBeginRSLNoop	SAME-FLOW				
+GLEngine	_gleUpdateScissorData	SAME-FLOW				
+GLEngine	_gleSelectHit	SAME-FLOW				
+GLEngine	_gleSelectPoints	UNRESOLVED	f3b14/11600c (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
+GLEngine	_gleSelectPointsPtr	UNRESOLVED	f3b6c/116080 (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)
+GLEngine	_gleSelectLineStrip	UNRESOLVED	f3c24/116168 (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
+GLEngine	_gleSelectLineStrip	UNRESOLVED	f3c34/116178 (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
+GLEngine	_gleSelectLinesPtr	UNRESOLVED	f3d08/11627c (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)
+GLEngine	_gleSelectLinesPtr	UNRESOLVED	f3d1c/116290 (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)
+GLEngine	_gleSelectPolygonPtr	UNRESOLVED	f3dc8/116370 (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)	(ld (lin 8 (((ld TOP 0 4) 1))) 0 4 fp)
+GLEngine	_gleSelectTriangles	UNRESOLVED	f3e2c/1163dc (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
+GLEngine	_gleSelectQuadStrip	UNRESOLVED	f3ffc/11661c (fn gleSelectHitRecord)	UNRESOLVED:f1	(ld TOP 0 4 fp)	(ld TOP 0 4 fp)
+GLEngine	_gleCheckCompressedTexSubImageRange	SAME-FLOW				
+GLEngine	_gleVtxTextureCoordGenReflectST	UNRESOLVED	f6610/118828 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenReflectSTR	UNRESOLVED	f66b8/1188f8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleVtxTextureCoordGenNormalST	SAME-FLOW				
+GLEngine	_gleVtxTextureCoordGenNormalSTR	SAME-FLOW				
+GLEngine	_gleMultiVtxTextureCoordGenReflectST	UNRESOLVED	f7234/118ef8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenReflectSTR	UNRESOLVED	f72ec/118fc8 indirect	UNRESOLVED:r4	TOP	TOP
+GLEngine	_gleMultiVtxTextureCoordGenNormalST	SAME-FLOW				
+GLEngine	_gleMultiVtxTextureCoordGenNormalSTR	SAME-FLOW				
+GLEngine	_gleNoopFilter1	SAME-FLOW				
+GLEngine	_gleNoopFilter2	SAME-FLOW				
+GLEngine	_gleNoopFilter3	SAME-FLOW				
+GLEngine	_gleByteFilter1	SAME-FLOW				
+GLEngine	_gleUbyteFilter1	SAME-FLOW				
+GLEngine	_gleUbyteFilter3	SAME-FLOW				
+GLEngine	_gleShortFilter3	SAME-FLOW				
+GLEngine	_gleFloatFilter3	SAME-FLOW				
+GLEngine	_gle332Filter1	SAME-FLOW				
+GLEngine	_gle332Filter2	SAME-FLOW				
+GLEngine	_gle332Filter3	SAME-FLOW				
+GLEngine	_gle233RevFilter1	SAME-FLOW				
+GLEngine	_gle233RevFilter2	SAME-FLOW				
+GLEngine	_gle233RevFilter3	SAME-FLOW				
+GLEngine	_gle565Filter1	SAME-FLOW				
+GLEngine	_gle565Filter2	SAME-FLOW				
+GLEngine	_gle565Filter3	SAME-FLOW				
+GLEngine	_gle4444Filter1	SAME-FLOW				
+GLEngine	_gle4444Filter2	SAME-FLOW				
+GLEngine	_gle4444Filter3	SAME-FLOW				
+GLEngine	_gles8s8Filter1	SAME-FLOW				
+GLEngine	_gles8s8Filter2	SAME-FLOW				
+GLEngine	_gles8s8Filter3	SAME-FLOW				
+GLEngine	_gles16s16Filter1	SAME-FLOW				
+GLEngine	_gles16s16Filter2	SAME-FLOW				
+GLEngine	_gles16s16Filter3	SAME-FLOW				
+GLEngine	_gle1616Filter1	SAME-FLOW				
+GLEngine	_gle1616Filter2	SAME-FLOW				
+GLEngine	_gle1616Filter3	SAME-FLOW				
+GLEngine	_gleCreateColorTableLevel	SAME-FLOW				
+GLEngine	_gleVPBeginPolygonTCLRDirty	SAME-FLOW				
+GLEngine	_gliGetAttribute	SAME-FLOW				
+GLEngine	_gliAttachDrawable	SAME-FLOW				

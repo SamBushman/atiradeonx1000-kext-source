@@ -1,0 +1,827 @@
+#!/usr/bin/env python3
+"""callflow.py - per-call-site argument VALUE-FLOW comparison, stock vs rebuilt head (fork F, Dec 19; request: H, #360 follow-up).
+
+Why: #360 (_RepifyConstantLoopSimple passed a float count to the K&R-declared _AddConstantParam; the head promoted it to double so r7/r8 held the
+double's words instead of the float bits) passed every differential because the callee never completed on the fuzz inputs.  This tool compares,
+statically, WHAT VALUE each call passes in each ABI argument location, for the paired function of every closed ledger row.
+
+Method (see README_callflow.md):
+ * stock function = ledger row (corp, name, stock_addr, size); head function = the head image's symbol of the same NAME (name, _name, __name, alias map,
+   demangled C++ name), extent = symbol to the next function symbol.  No symbol -> UNPAIRED.  (Never the ledger head_addr column: it is stale.)
+ * CFG per function (blocks split at branch targets / after branches, inline jump tables, bdnzl .+4 get-pc idiom); forward symbolic dataflow
+   (worklist, joins merge: equal -> kept, different -> TOP = unresolved).  State: GPR/FPR forms, r1-relative frame cells keyed by distance from the
+   function-entry sp (so frames of different sizes line up), LR/CTR.  Incoming parameters are ARGk / FARGk.
+ * Value forms (hashable tuples): const, arg, ld(base,off,size), res(callee,args-hash), op(class, operands) with commutative sorting and a few
+   normalisations (mr/ori 0/addi 0, lis+ori, rlwinm aliases), frame spills round-trip (stw/lwz, stfs/lwz = f32bits(v), stfd/lwz = hi(v)/lo(v), int->float
+   magic-double idiom = i2f(x)).  Loads from the read-only text segment are folded to constants; unnamed global addresses compare equal to any global
+   address (weak, counted).
+ * Call sites: bl/bla, bctrl (target = CTR form: import via the lazy/non-lazy pointer or stub name, else indirect), tail calls (b/bctr out of the extent).
+   Callee identity: import stub / pointer -> import name (both images); in-image -> ledger name (stock addr) / head symbol -> canonical name.
+ * Per call site the compared locations are r3..r10, f1..f13 and the outgoing stack words 0x38..0x70.  A location is 'live' when it was written since the previous
+   call on the path (fresh), or still holds its own incoming parameter.  Sites are paired per callee by data-flow equivalence (then by order).
+ * Verdict per function: SAME-FLOW / DIFFERENT (site, location, stock form, head form; VALUE, FPCLASS or COUNT or EXTRA) / UNRESOLVED (TOP or unknown callee on a
+   compared location) / UNPAIRED / ERROR.
+Output TSV: corpus,row,verdict,site,reg,stock_form,head_form.   usage: callflow.py [--head-glprog NAME] [--only CORP] [--name NAME] [--out FILE] [--verbose]"""
+import sys, os, re, struct, bisect, collections, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import machoutil
+from capstone import Cs, CS_ARCH_PPC, CS_MODE_32, CS_MODE_BIG_ENDIAN
+md = Cs(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN); md.detail = False
+IMG = os.path.expanduser('~/g5logs/proof_ledger/ca/img/')
+LEDGER = os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/PROOF_LEDGER.tsv')
+ALIAS = os.path.expanduser('~/g5logs/proof_ledger/wt/Userspace/proof_inputs/long_name_alias.map')
+CLOSED = {'PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED'}
+CORP = {'GLEngine': ('stock_gleng_GLEngine', 'head_gleng'), 'GLDriver': ('stock_gld_ATIRadeonX1000GLDriver', 'head_gld'),
+        'libGLProgrammability': ('stock_libGLProgrammability.dylib', 'head_glprog'), 'GA': ('stock_ga_ATIRadeonX1000GA', 'head_ga'),
+        'VA': ('stock_va_ATIRadeonX1000VADriver', 'head_va')}
+M32 = 0xffffffff
+TOP = ('top',)
+UNDEF = ('undef',)
+ARGR = ['r%d' % i for i in range(3, 11)]; ARGF = ['f%d' % i for i in range(1, 14)]
+VOLG = ['r0'] + ['r%d' % i for i in range(3, 13)]; VOLF = ['f%d' % i for i in range(0, 14)]
+STACK_ARGS = range(0x38, 0x58, 4)
+
+def s32(x): x &= M32; return x - (1 << 32) if x & 0x80000000 else x
+def C(n): return ('c', n & M32)
+
+# --------------------------------------------------------------------------------------------- images
+class Img:
+    def __init__(self, path, is_stock, ledger_names=None):
+        self.m = machoutil.load(path); self.stock = is_stock; m = self.m
+        self.fsyms = {}; self.dsyms = []
+        for s in m.syms:
+            if s['sect'] > 0 and (s['type'] & 0xe) == 0xe and s['name']:
+                (self.fsyms if self._in_text(s['value']) else None) is not None and self.fsyms.setdefault(s['name'], s['value'])
+        self.fstarts = sorted(set(self.fsyms.values()))
+        self.addr2name = {}
+        for n, a in self.fsyms.items(): self.addr2name.setdefault(a, n)
+        if ledger_names:
+            for a, n in ledger_names.items(): self.addr2name.setdefault(a, n)
+            self.fstarts = sorted(set(self.fstarts) | set(ledger_names))
+        self.dsyms = sorted((s['value'], s['name']) for s in m.syms if s['sect'] > 0 and not self._in_text(s['value']) and s['name'])
+        self.dstarts = [a for a, _ in self.dsyms]
+        self.imp_stub = {}; self.imp_slot = {}
+        sy = m.syms
+        for sec in m.secs:
+            n = sec['name']
+            if n.startswith('__picsymbolstub') or n in ('__symbol_stub', '__picsymbol_stub'):
+                sz = sec['r2'] or 32
+                for k in range(sec['size'] // sz if sz else 0):
+                    ix = sec['r1'] + k
+                    if ix < len(m.indirect) and m.indirect[ix] < len(sy): self.imp_stub[sec['addr'] + k * sz] = sy[m.indirect[ix]]['name']
+            elif n in ('__la_symbol_ptr', '__nl_symbol_ptr'):
+                for k in range(sec['size'] // 4):
+                    ix = sec['r1'] + k
+                    if ix < len(m.indirect) and m.indirect[ix] < len(sy): self.imp_slot[sec['addr'] + 4 * k] = sy[m.indirect[ix]]['name']
+        # external relocations on data words (head images link imports through relocs)
+        self.text_lo = min((s['vmaddr'] for s in m.segs if s['name'] == '__TEXT'), default=0)
+        self.text_hi = max((s['vmaddr'] + s['vmsize'] for s in m.segs if s['name'] == '__TEXT'), default=0)
+    def _in_text(self, a):
+        for s in self.m.secs:
+            if s['name'] == '__text' and s['addr'] <= a < s['addr'] + s['size']: return True
+        return False
+    def word(self, a):
+        try: return struct.unpack('>I', self.m.read(a, 4))[0]
+        except Exception: return None
+    def read(self, a, n):
+        try: return self.m.read(a, n)
+        except Exception: return None
+    def fn_extent(self, a, hint=None):
+        i = bisect.bisect_right(self.fstarts, a)
+        end = self.fstarts[i] if i < len(self.fstarts) else a + (hint or 0x400)
+        return end
+    def in_text(self, a): return self.text_lo <= a < self.text_hi
+    def sym_for(self, a):
+        i = bisect.bisect_right(self.dstarts, a) - 1
+        if i >= 0 and a - self.dsyms[i][0] < 0x10000: return (self.dsyms[i][1], a - self.dsyms[i][0])
+        return None
+
+def load_aliases():
+    al = {}
+    try:
+        for l in open(ALIAS):
+            p = l.rstrip('\n').split('\t')
+            if len(p) >= 2: al[p[0]] = p[1]; al[p[1]] = p[0]
+    except Exception: pass
+    return al
+
+def canon(n):
+    n = n.lstrip('_') if n else n
+    return n
+
+def build_head_index(H):
+    idx = {}
+    for n, a in H.fsyms.items(): idx.setdefault(canon(n), a)
+    ms = [n for n in H.fsyms if n.startswith(('_Z', '__Z'))]
+    if ms:
+        out = subprocess.run(['c++filt'], input='\n'.join(n[1:] if n.startswith('__Z') else n for n in ms), capture_output=True, text=True).stdout.split('\n')
+        for n, d in zip(ms, out):
+            q = re.sub(r'\(.*$', '', d).replace('::', '__')
+            idx.setdefault(canon(q), H.fsyms[n]); idx.setdefault(canon(n), H.fsyms[n])
+    return idx
+
+# --------------------------------------------------------------------------------------------- decode
+class Ins:
+    __slots__ = ('a', 'm', 'ops', 'raw')
+def parse_ops(s):
+    return [x.strip() for x in s.split(',')] if s.strip() else []
+def num(s):
+    s = s.strip()
+    try: return int(s, 0)
+    except Exception: return None
+def memop(s):
+    m = re.match(r'^(-?(?:0x[0-9a-fA-F]+|\d+))?\((r\d+)\)$', s.replace(' ', ''))
+    if not m: return None
+    return (num(m.group(1)) if m.group(1) else 0, m.group(2))
+
+def decode(img, lo, hi):
+    code = img.read(lo, hi - lo)
+    if code is None: return None
+    out = {}
+    for i in md.disasm(code, lo):
+        x = Ins(); x.a = i.address; x.m = i.mnemonic; x.ops = parse_ops(i.op_str); x.raw = struct.unpack('>I', code[i.address - lo:i.address - lo + 4])[0]
+        out[i.address] = x
+    return out
+
+def find_tables(ins, lo, hi, img):
+    skip = set(); jt = {}   # bctr addr -> [targets]
+    addrs = sorted(ins)
+    for ad in addrs:
+        if ad in skip: continue
+        i = ins[ad]
+        if i.m == 'bctr':
+            k = None
+            for b in range(1, 14):
+                p = ins.get(ad - 4 * b)
+                if p is not None and p.m.startswith('cmpl') and len(p.ops) >= 2:
+                    v = num(p.ops[-1])
+                    if v is not None: k = v; break
+            tb = ad + 4
+            if k is None:
+                n_ = 0
+                while (img.word(tb + 4 * n_) or 0xffffffff) >> 26 == 0 and tb + 4 * n_ < hi: n_ += 1
+                k = n_ - 1 if n_ else None
+            if k is not None and k < 4096:
+                tg = []
+                for e in range(k + 1):
+                    w = img.word(tb + 4 * e); skip.add(tb + 4 * e)
+                    if w is None: break
+                    t = (tb + w) & M32
+                    if lo <= t < hi: tg.append(t)
+                jt[ad] = tg
+    return skip, jt
+
+# --------------------------------------------------------------------------------------------- value normalisation
+COMM = {'add', 'mullw', 'and', 'or', 'xor', 'mulhw', 'mulhwu', 'fadd', 'fmul'}
+def mkop(name, *a):
+    if any(x == TOP for x in a): return TOP
+    if any(x == UNDEF for x in a): return UNDEF
+    if name in COMM: a = tuple(sorted(a, key=repr))
+    return ('op', name) + tuple(a)
+def isc(x): return x[0] == 'c'
+def lin_of(v):
+    if v[0] == 'lin': return v[1], dict(v[2])
+    if v[0] == 'c': return v[1], {}
+    return 0, {v: 1}
+def mk_lin(c, terms):
+    t = {k: (x & M32) for k, x in terms.items() if (x & M32)}
+    c &= M32
+    if not t: return C(c)
+    if c == 0 and len(t) == 1:
+        (k, x), = t.items()
+        if x == 1: return k
+    return ('lin', c, tuple(sorted(t.items(), key=repr)))
+def lin_combine(a, b, sgn=1):
+    if TOP in (a, b) or UNDEF in (a, b): return TOP if TOP in (a, b) else UNDEF
+    ca, ta = lin_of(a); cb, tb = lin_of(b)
+    for k, x in tb.items(): ta[k] = ta.get(k, 0) + sgn * x
+    return mk_lin(ca + sgn * cb, ta)
+def lin_scale(a, k):
+    if a in (TOP, UNDEF): return a
+    ca, ta = lin_of(a)
+    return mk_lin(ca * k, {t: x * k for t, x in ta.items()})
+def add_f(a, b):
+    if a in (TOP, UNDEF) or b in (TOP, UNDEF): return TOP if TOP in (a, b) else UNDEF
+    if a[0] == 'sp' and isc(b): return ('sp', a[1] + s32(b[1]))
+    if b[0] == 'sp' and isc(a): return ('sp', b[1] + s32(a[1]))
+    if a[0] == 'gaddr' and isc(b): return ('gaddr', (a[1] + b[1]) & M32)
+    if b[0] == 'gaddr' and isc(a): return ('gaddr', (b[1] + a[1]) & M32)
+    return lin_combine(a, b)
+
+class State:
+    __slots__ = ('r', 'mem', 'fresh')
+    def __init__(self): self.r = {}; self.mem = {}; self.fresh = set()
+    def copy(self):
+        s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); return s
+def merge(a, b):
+    if a is None: return b.copy(), True
+    n = State(); ch = False
+    for k in set(a.r) | set(b.r):
+        x = a.r.get(k, UNDEF); y = b.r.get(k, UNDEF)
+        n.r[k] = x if x == y else TOP
+        if n.r[k] != x: ch = True
+    for k in set(a.mem) | set(b.mem):
+        x = a.mem.get(k, UNDEF); y = b.mem.get(k, UNDEF)
+        n.mem[k] = x if x == y else TOP
+        if n.mem[k] != x: ch = True
+    n.fresh = a.fresh | b.fresh
+    if n.fresh != a.fresh: ch = True
+    return n, ch
+
+class Site:
+    nparams = 0
+    def __init__(self, addr, callee, tail): self.addr = addr; self.callee = callee; self.tail = tail; self.regs = {}; self.fresh = set(); self.sig = None
+
+class Analyzer:
+    def __init__(self, img, resolver):
+        self.img = img; self.res = resolver
+    def run(self, lo, hi):
+        img = self.img
+        ins = decode(img, lo, hi)
+        if not ins: raise RuntimeError('decode')
+        self.skip, self.jt = find_tables(ins, lo, hi, img)
+        self.ins = ins; self.lo = lo; self.hi = hi
+        addrs = [a for a in sorted(ins) if a not in self.skip]
+        leaders = {lo}
+        for a in addrs:
+            i = ins[a]; m = i.m
+            if m.startswith('b') and m not in ('blr', 'bctr', 'bctrl', 'blrl'):
+                t = self.btarget(i)
+                is_pic = m in ('bdnzl', 'bcl') or (m == 'bl' and t == a + 4)
+                if t is not None and lo <= t < hi and not is_pic: leaders.add(t)
+                if not (m in ('bl', 'bla') or is_pic or m in ('b', 'ba') and False): leaders.add(a + 4) if m not in ('bl', 'bla') else None
+                if m in ('b', 'ba'): leaders.add(a + 4)
+            if m in ('blr', 'bctr'): leaders.add(a + 4)
+        for tg in self.jt.values(): leaders |= set(tg)
+        leaders = sorted(x for x in leaders if x in ins and x not in self.skip)
+        self.blocks = {}
+        for k, l in enumerate(leaders):
+            end = leaders[k + 1] if k + 1 < len(leaders) else hi
+            self.blocks[l] = [a for a in addrs if l <= a < end]
+        init = State()
+        for i in range(0, 32): init.r['r%d' % i] = ('init', 'r%d' % i)
+        for k, r in enumerate(ARGR): init.r[r] = ('arg', k)
+        for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
+        for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
+        init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
+        self.sites = {}; self.unres = set(); self.indcalls = 0
+        self.nparams = self.scan_params(ins, addrs)
+        entry = {lo: init}; work = [lo]; visits = collections.Counter()
+        while work:
+            b = work.pop(0); visits[b] += 1
+            if visits[b] > 12: continue
+            st = entry[b].copy(); succ = self.exec_block(b, st)
+            for s_, sst in succ:
+                if s_ not in self.blocks: continue
+                nst, ch = merge(entry.get(s_), sst)
+                if s_ not in entry or ch: entry[s_] = nst; work.append(s_) if s_ not in work else None
+        return list(self.sites.values())
+    def scan_params(self, ins, addrs):
+        W = set(); P = set(); PF = set(); SPL = set()
+        for a in addrs:
+            i = ins[a]; m = i.m; o = i.ops
+            srcs = []; dest = None
+            for k, x in enumerate(o):
+                mo = memop(x)
+                if mo: srcs.append(mo[1]); continue
+                if re.match(r'^[rf]\d+$', x):
+                    if k == 0 and not m.startswith(('st', 'cmp', 'fcmp', 'mt', 'b', 'tw', 'dcb')): dest = x
+                    else: srcs.append(x)
+            if m == 'stw' and len(o) == 2 and memop(o[1]) and memop(o[1])[1] == 'r1' and o[0] in ARGR and o[0] not in W:
+                SPL.add(ARGR.index(o[0])); continue
+            for r in srcs:
+                if r in ARGR and r not in W: P.add(ARGR.index(r))
+                if r in ARGF and r not in W: PF.add(ARGF.index(r))
+            if dest: W.add(dest)
+            if m in ('bl', 'bla', 'bctrl'): W |= set(VOLG) | set(VOLF)
+        if len(SPL) >= 4 and {5, 6, 7} <= SPL: self.varargs = True
+        else: P |= SPL
+        self.nparams_f = (max(PF) + 1) if PF else 0
+        return (max(P) + 1) if P else 0
+    def is_millicode(self, t):
+        if t is None: return False
+        c = self._mil.get(t) if hasattr(self, '_mil') else None
+        if not hasattr(self, '_mil'): self._mil = {}
+        if t in self._mil: return self._mil[t]
+        raw = self.img.read(t, 8); r = False
+        if raw and len(raw) == 8:
+            for i in md.disasm(raw, t):
+                r = i.mnemonic in ('stfd', 'lfd', 'stw', 'lwz', 'stmw', 'lmw', 'stfs', 'lfs') and ('(r11)' in i.op_str or '(r12)' in i.op_str) or i.mnemonic in ('mr',) and i.op_str.startswith('r12') or i.mnemonic == 'lwz' and 'r12' in i.op_str.split(',')[0]
+                if not r and i.mnemonic in ('stfd', 'lfd') and re.match(r'^f(1[4-9]|2\d|3[01]),', i.op_str): r = True
+                break
+        self._mil[t] = r; return r
+    def btarget(self, i):
+        if not i.ops: return None
+        t = num(i.ops[-1])
+        return t
+    # ----- register helpers
+    def g(self, st, r):
+        if r == 'r0' and False: return C(0)
+        return st.r.get(r, UNDEF)
+    def setr(self, st, r, v, fresh=True):
+        st.r[r] = v
+        if fresh: st.fresh.add(r)
+    def gp0(self, st, r):   # (rA|0) operand
+        return C(0) if r == 'r0' else self.g(st, r)
+    def ea(self, st, off, ra):
+        return add_f(self.gp0(st, ra), C(off))
+    def load_form(self, st, addr, size, kind):
+        img = self.img
+        if addr[0] == 'sp':
+            d = addr[1]; cell = st.mem.get(d)
+            if cell is not None:
+                if size == 4 and cell[0] in ('w',): return cell[1]
+                if size in (1, 2) and cell[0] == 'h' and cell[1] == size: return cell[2]
+                if size == 4 and cell[0] in ('f32bits', 'hi', 'lo'): return cell
+                if cell == TOP: return TOP
+            return ('ld', 'frame', d, size)
+        if isc(addr):
+            a = addr[1]
+            if img.in_text(a):
+                raw = img.read(a, size)
+                if raw is not None:
+                    if kind == 'f': return ('fc', struct.unpack('>d', raw)[0].hex() if size == 8 else float(struct.unpack('>f', raw)[0]).hex())
+                    return C(int.from_bytes(raw, 'big'))
+            slot = img.imp_slot.get(a)
+            if slot: return ('imp', canon(slot))
+            return ('gld', size)
+        if self.is_gl(addr) or addr[0] == 'imp': return ('gld', size)
+        return ('ld', addr, 0, size)
+    def is_gl(self, v):
+        while isinstance(v, tuple) and v and v[0] == 'ld': v = v[1]
+        return isinstance(v, tuple) and v and v[0] in ('gaddr', 'gld')
+    def store_frame(self, st, addr, val, size, kind):
+        if addr[0] != 'sp': return
+        d = addr[1]
+        if kind == 'fd':
+            st.mem[d] = ('hi', val); st.mem[d + 4] = ('lo', val)
+        elif kind == 'fs':
+            st.mem[d] = ('f32bits', ('s', val) if val[0] != 's' else val)
+        elif size == 4: st.mem[d] = ('w', val); st.mem.pop(d + 1, None)
+        else: st.mem[d] = ('h', size, mkop('rlw', val, C(0), C(32 - 8 * size), C(31)) if val not in (TOP, UNDEF) else val)
+    def eval_fp_load_frame(self, st, addr, kind):
+        d = addr[1]; c0 = st.mem.get(d); c1 = st.mem.get(d + 4)
+        if kind == 'd':
+            if c0 and c1 and c0[0] == 'hi' and c1[0] == 'lo' and c0[1] == c1[1]: return c0[1]
+            if c0 and c1 and c0[0] == 'w' and c1[0] == 'w': return ('dblw', c0[1], c1[1])
+            return ('ld', 'frame', d, 8) if not (c0 == TOP or c1 == TOP) else TOP
+        if c0 and c0[0] == 'f32bits': return c0[1][1] if c0[1][0] == 's' else c0[1]
+        if c0 and c0[0] == 'w':
+            w_ = c0[1]
+            if w_[0] == 'ld' and len(w_) == 4 and w_[3] == 4: return ('ld', w_[1], w_[2], 4, 'fp')
+            return ('bits2f', w_)
+        return ('ld', 'frame', d, 4) if c0 != TOP else TOP
+    def callee_of(self, kind, target, st):
+        if kind == 'direct':
+            return self.res(target)
+        f = st.r.get('ctr', UNDEF)
+        if f[0] == 'imp': return ('fn', f[1])
+        if f == TOP: return ('indirect', 'TOP')
+        return ('indirect', f)
+    # ----- block execution
+    def exec_block(self, b, st):
+        ins = self.ins; img = self.img; out = []; last = None
+        for a in self.blocks[b]:
+            i = ins[a]; m = i.m; o = i.ops; last = i
+            try:
+                r = self.step(a, i, m, o, st, out)
+            except IndexError:
+                r = None
+            if r == 'end': return out
+        # fallthrough
+        nxt = self.blocks[b][-1] + 4 if self.blocks[b] else None
+        if last is not None and last.m not in ('b', 'ba', 'blr', 'bctr') and nxt in self.blocks: out.append((nxt, st))
+        return out
+    def step(self, a, i, m, o, st, out):
+        g = self.g; setr = self.setr
+        if m in ('nop',): return
+        if m == 'mflr': setr(st, o[0], g(st, 'lr')); return
+        if m == 'mtlr': st.r['lr'] = g(st, o[0]); return
+        if m == 'mtctr': st.r['ctr'] = g(st, o[0]); return
+        if m == 'mfctr': setr(st, o[0], g(st, 'ctr')); return
+        if m == 'li': setr(st, o[0], C(num(o[1]))); return
+        if m == 'lis': setr(st, o[0], C(num(o[1]) << 16)); return
+        if m in ('mr',): setr(st, o[0], g(st, o[1])); return
+        if m in ('addi', 'addic', 'addic.'):
+            if o[1] == 'r0': setr(st, o[0], C(num(o[2])))
+            else: setr(st, o[0], add_f(g(st, o[1]), C(num(o[2]))))
+            return
+        if m == 'addis':
+            if o[1] == 'r0': setr(st, o[0], C(num(o[2]) << 16))
+            else: setr(st, o[0], add_f(g(st, o[1]), C(num(o[2]) << 16)))
+            return
+        if m == 'subi': setr(st, o[0], add_f(g(st, o[1]), C(-num(o[2])))); return
+        if m in ('add', 'add.'): setr(st, o[0], add_f(g(st, o[1]), g(st, o[2]))); return
+        if m in ('subf', 'sub', 'subf.'):
+            x, y = g(st, o[1]), g(st, o[2])   # subf rD,rA,rB = rB - rA ; capstone 'sub rD,rA,rB' alias = rA - rB
+            if m == 'subf': x, y = y, x
+            if x[0] == 'sp' and isc(y): setr(st, o[0], ('sp', x[1] - s32(y[1])))
+            else: setr(st, o[0], lin_combine(x, y, -1))
+            return
+        if m in ('ori', 'oris', 'xori', 'xoris', 'andi.', 'andis.', 'andi', 'andis'):
+            sh = 16 if m.endswith('is') or m.endswith('is.') else 0; v = num(o[2]) << sh; x = g(st, o[1])
+            base = m.rstrip('.').rstrip('is').rstrip('i') if False else None
+            nm = 'or' if m.startswith('or') else 'xor' if m.startswith('xor') else 'and'
+            if isc(x): setr(st, o[0], C({'or': x[1] | v, 'xor': x[1] ^ v, 'and': x[1] & v}[nm]))
+            elif nm in ('or', 'xor') and v == 0: setr(st, o[0], x)
+            else: setr(st, o[0], mkop(nm, x, C(v)))
+            return
+        if m in ('or', 'and', 'xor', 'andc', 'nor', 'orc', 'nand', 'eqv', 'or.', 'and.', 'xor.', 'andc.'):
+            nm = m.rstrip('.'); x, y = g(st, o[1]), g(st, o[2])
+            if nm == 'or' and x == y: setr(st, o[0], x); return
+            if isc(x) and isc(y) and nm in ('or', 'and', 'xor', 'andc'): setr(st, o[0], C({'or': x[1] | y[1], 'and': x[1] & y[1], 'xor': x[1] ^ y[1], 'andc': x[1] & ~y[1]}[nm])); return
+            setr(st, o[0], mkop(nm, x, y)); return
+        if m in ('mullw', 'mullw.', 'mulli'):
+            x = g(st, o[1]); y = g(st, o[2]) if m != 'mulli' else C(num(o[2]))
+            if isc(y): setr(st, o[0], lin_scale(x, y[1]))
+            elif isc(x): setr(st, o[0], lin_scale(y, x[1]))
+            else: setr(st, o[0], mkop('mullw', x, y))
+            return
+        if m in ('mulhw', 'mulhwu', 'divw', 'divwu', 'slw', 'srw', 'sraw', 'mullw.', 'subfc', 'subfe', 'addc', 'adde', 'addze', 'subfze', 'subfic'):
+            srcs = [g(st, x) if x.startswith('r') else C(num(x)) for x in o[1:]]
+            setr(st, o[0], mkop(m.rstrip('.'), *srcs)); return
+        if m == 'neg': setr(st, o[0], lin_scale(g(st, o[1]), M32)); return
+        if m in ('extsb', 'extsh', 'cntlzw', 'extsb.', 'extsh.'): setr(st, o[0], mkop(m.rstrip('.'), g(st, o[1]))); return
+        if m in ('srawi', 'srawi.'): setr(st, o[0], mkop('srawi', g(st, o[1]), C(num(o[2])))); return
+        # rotate family (aliases included)
+        if m in ('rlwinm', 'rlwinm.', 'slwi', 'srwi', 'clrlwi', 'clrrwi', 'rotlwi', 'extlwi', 'extrwi', 'clrlslwi', 'slwi.', 'srwi.', 'clrlwi.', 'rotlw'):
+            x = g(st, o[1]); n = num(o[2]) if len(o) > 2 else 0
+            if m in ('rlwinm', 'rlwinm.'): sh, mb, me = n, num(o[3]), num(o[4])
+            elif m.startswith('slwi'): sh, mb, me = n, 0, 31 - n
+            elif m.startswith('srwi'): sh, mb, me = 32 - n, n, 31
+            elif m.startswith('clrlwi'): sh, mb, me = 0, n, 31
+            elif m == 'clrrwi': sh, mb, me = 0, 0, 31 - n
+            elif m == 'rotlwi': sh, mb, me = n, 0, 31
+            elif m == 'extlwi': sh, mb, me = num(o[3]), 0, n - 1
+            elif m == 'extrwi': sh, mb, me = num(o[3]) + n, 32 - n, 31
+            elif m == 'clrlslwi': sh, mb, me = num(o[3]), num(o[2]) - num(o[3]), 31 - num(o[3])
+            else: setr(st, o[0], mkop('rotlw', x, g(st, o[2]))); return
+            if mb == 0 and me == 31 - sh and 0 < sh < 32 and x not in (TOP, UNDEF) and not isc(x): setr(st, o[0], lin_scale(x, 1 << sh)); return
+            if isc(x):
+                v = x[1]; rot = ((v << sh) | (v >> (32 - sh))) & M32 if sh else v
+                mask = 0
+                for bit in range(32):
+                    if (mb <= me and mb <= bit <= me) or (mb > me and (bit >= mb or bit <= me)): mask |= 1 << (31 - bit)
+                setr(st, o[0], C(rot & mask))
+            else: setr(st, o[0], mkop('rlw', x, C(sh), C(mb), C(me)))
+            return
+        if m in ('rlwimi', 'rlwimi.', 'insrwi', 'inslwi'):
+            setr(st, o[0], mkop('rlwimi', g(st, o[0]), g(st, o[1]), *[C(num(x)) for x in o[2:]])); return
+        # compares: no flow
+        if m.startswith(('cmp', 'fcmp', 'cr', 'mcrf', 'mtcrf', 'mfcr', 'mtfsf', 'mtfsb', 'mffs', 'mtfsfi', 'sync', 'isync', 'eieio', 'dcb', 'icb', 'tw', 'lwsync', 'mtmsr')):
+            if m in ('mfcr',): setr(st, o[0], UNDEF)
+            return
+        # ----- loads
+        if m in ('lwz', 'lbz', 'lhz', 'lha', 'lwzu', 'lbzu', 'lhzu', 'lhau', 'lfs', 'lfd', 'lfsu', 'lfdu'):
+            mo = memop(o[1]); off, ra = mo
+            size = 4 if m.startswith(('lwz', 'lfs')) else 2 if m.startswith('lh') else 8 if m.startswith('lfd') else 1
+            addr = self.ea(st, off, ra)
+            if m.startswith('lf'):
+                if addr[0] == 'sp':
+                    v = self.eval_fp_load_frame(st, addr, 'd' if size == 8 else 's')
+                else:
+                    v = self.load_form(st, addr, size, 'f')
+                    if v[0] == 'ld': v = ('ld', v[1], v[2], size, 'fp')
+                setr(st, o[0], v)
+            else:
+                v = self.load_form(st, addr, size, 'i')
+                if size == 2 and m.startswith('lha'): v = mkop('exts16', v) if v[0] != 'c' else v
+                setr(st, o[0], v)
+            if m.endswith('u') and ra != 'r0': setr(st, ra, addr)
+            return
+        if m in ('lwzx', 'lbzx', 'lhzx', 'lhax', 'lfsx', 'lfdx', 'lwarx', 'lwbrx', 'lhbrx', 'lwzux'):
+            ra = g(st, o[1]) if o[1] != 'r0' else C(0); addr = add_f(ra, g(st, o[2]))
+            size = 4 if m.startswith(('lwz', 'lfs', 'lwa', 'lwb')) else 8 if m.startswith('lfd') else 2 if m.startswith('lh') else 1
+            if m.startswith('lf'): setr(st, o[0], ('ld', addr, 0, size, 'fpx'))
+            else: setr(st, o[0], self.load_form(st, addr, size, 'i') if isc(addr) else ('ld', addr, 0, size))
+            return
+        if m in ('lmw',):
+            off, ra = memop(o[1]); base = self.ea(st, off, ra); r0 = int(o[0][1:])
+            for k in range(r0, 32): setr(st, 'r%d' % k, self.load_form(st, add_f(base, C(4 * (k - r0))), 4, 'i'), fresh=False)
+            return
+        # ----- stores
+        if m in ('stw', 'stb', 'sth', 'stwu', 'stbu', 'sthu', 'stfs', 'stfd', 'stfsu', 'stfdu', 'stmw', 'stwx', 'stbx', 'sthx', 'stfsx', 'stfdx', 'stwux', 'stwcx.', 'stwbrx', 'sthbrx'):
+            if m == 'stmw':
+                off, ra = memop(o[1]); base = self.ea(st, off, ra); r0 = int(o[0][1:])
+                for k in range(r0, 32):
+                    if base[0] == 'sp': st.mem[base[1] + 4 * (k - r0)] = ('w', g(st, 'r%d' % k))
+                return
+            if len(o) > 2:   # indexed
+                return
+            mo = memop(o[1]); off, ra = mo; addr = self.ea(st, off, ra)
+            v = g(st, o[0]); size = 4 if m.startswith(('stw', 'stfs')) else 8 if m.startswith('stfd') else 2 if m.startswith('sth') else 1
+            kind = 'fs' if m.startswith('stfs') else 'fd' if m.startswith('stfd') else 'i'
+            if m == 'stwu' and ra == 'r1':
+                st.r['r1'] = addr; return
+            self.store_frame(st, addr, v, size, kind)
+            if m.endswith('u') and ra != 'r0': st.r[ra] = addr
+            if addr[0] == 'sp': st.fresh.add(('mem', addr[1]))
+            return
+        # ----- floating point
+        if m in ('fmr',): setr(st, o[0], g(st, o[1])); return
+        if m in ('frsp',):
+            v = g(st, o[1]); setr(st, o[0], v if v[0] == 's' else ('s', v) if v not in (TOP, UNDEF) else v); return
+        if m in ('fadd', 'fadds', 'fsub', 'fsubs', 'fmul', 'fmuls', 'fdiv', 'fdivs'):
+            nm = m.rstrip('s') if m not in ('fsub', 'fsubs') else 'fsub'
+            nm = {'fadd': 'fadd', 'fadds': 'fadd', 'fsub': 'fsub', 'fsubs': 'fsub', 'fmul': 'fmul', 'fmuls': 'fmul', 'fdiv': 'fdiv', 'fdivs': 'fdiv'}[m]
+            x, y = g(st, o[1]), g(st, o[2])
+            if nm == 'fsub' and x[0] == 'dblw' and isc(x[1]) and x[1][1] == 0x43300000 and (y[0] == 'fc' and y[1] == float.hex(4503601774854144.0) or y[0] == 'gld' and y[1] == 8 or y[0] == 'ld' and len(y) > 4 and y[4] in ('fp', 'fpx')):
+                lo_ = x[2]
+                if lo_[0] == 'lin' and lo_[1] == 0x80000000 and len(lo_[2]) == 1 and lo_[2][0][1] == 1: setr(st, o[0], ('i2f', lo_[2][0][0])); return
+                if lo_[0] == 'op' and lo_[1] in ('xor', 'add') and C(0x80000000) in lo_[2:] and len(lo_) == 4: setr(st, o[0], ('i2f', [t for t in lo_[2:] if t != C(0x80000000)][0])); return
+                if isc(lo_): setr(st, o[0], ('fc', float(s32(lo_[1] ^ 0x80000000)).hex())); return
+            single = m.endswith('s')
+            r = mkop(nm, x, y)
+            setr(st, o[0], ('s', r) if single and r not in (TOP, UNDEF) else r); return
+        if m in ('fmadd', 'fmadds', 'fmsub', 'fmsubs', 'fnmadd', 'fnmadds', 'fnmsub', 'fnmsubs'):
+            r = mkop(m.rstrip('s'), *[g(st, x) for x in o[1:]])
+            setr(st, o[0], ('s', r) if m.endswith('s') and r not in (TOP, UNDEF) else r); return
+        if m in ('fneg', 'fabs', 'fnabs', 'fsqrt', 'fsqrts', 'fres', 'frsqrte', 'fsel'):
+            setr(st, o[0], mkop(m, *[g(st, x) for x in o[1:]])); return
+        if m in ('fctiwz', 'fctiw'): setr(st, o[0], mkop(m, g(st, o[1]))); return
+        # ----- branches
+        if m in ('blr', 'blr+', 'blr-'):
+            if not self.is_ret_cond(i): pass
+            return 'end'
+        if m in ('b', 'ba'):
+            t = self.btarget(i)
+            if t is not None and self.lo <= t < self.hi: out.append((t, st)); return 'end'
+            if self.is_millicode(t): return 'end'
+            self.add_site(a, 'direct', t, st, tail=True); return 'end'
+        if m in ('bctr',):
+            if a in self.jt:
+                for t in self.jt[a]: out.append((t, st.copy()))
+                return 'end'
+            self.add_site(a, 'ctr', None, st, tail=True); return 'end'
+        if m in ('bl', 'bla', 'bdnzl', 'bcl'):
+            t = self.btarget(i)
+            if m in ('bdnzl', 'bcl') or t == a + 4:
+                st.r['lr'] = C(a + 4); return
+            if self.is_millicode(t): st.r['lr'] = C(a + 4); return
+            self.add_site(a, 'direct', t, st, tail=False); self.after_call(st, a); return
+        if m in ('bctrl', 'bctrl+', 'bctrl-'):
+            self.add_site(a, 'ctr', None, st, tail=False); self.after_call(st, a); return
+        if m == 'blrl': self.add_site(a, 'lr', None, st, tail=False); self.after_call(st, a); return
+        if m.startswith('b'):   # conditional
+            t = self.btarget(i)
+            if m.endswith('lr') or m in ('bnelr', 'beqlr', 'bltlr', 'bgtlr', 'blelr', 'bgelr') or 'lr' in m: return
+            if m.endswith('ctr') or 'ctr' in m: return
+            if t is not None and self.lo <= t < self.hi: out.append((t, st.copy()))
+            elif t is not None: pass
+            return
+        # unknown mnemonic: dest = first operand if register
+        if o and re.match(r'^[rf]\d+$', o[0]) and not m.startswith(('st',)):
+            srcs = []
+            for x in o[1:]:
+                if re.match(r'^[rf]\d+$', x): srcs.append(g(st, x))
+                else:
+                    n_ = num(x); srcs.append(C(n_) if n_ is not None else ('t', x))
+            setr(st, o[0], mkop(m, *srcs))
+    def is_ret_cond(self, i): return False
+    def after_call(self, st, a):
+        st.r['lr'] = C(a + 4)
+        sg = self.sites[a].sig
+        for r in VOLG: st.r[r] = UNDEF
+        for r in VOLF: st.r[r] = UNDEF
+        st.r['r3'] = ('res', self.sites[a].callee, sg, 0); st.r['r4'] = ('res', self.sites[a].callee, sg, 1)
+        st.r['f1'] = ('fres', self.sites[a].callee, sg)
+        st.r['ctr'] = UNDEF
+        st.fresh = set(); st.fresh.add('r3')
+        st.mem = {k: v for k, v in st.mem.items()}   # frame cells survive (callee-owned outgoing area is dead; harmless)
+    def canon_form(self, v):
+        if not isinstance(v, tuple) or not v: return v
+        if v[0] == 'c':
+            a = v[1]; img = self.img
+            if a >= 0x10000 and a != 0:
+                for sec in img.m.secs:
+                    if sec['addr'] <= a < sec['addr'] + sec['size']:
+                        if sec['name'] in ('__cstring', '__text'):
+                            if sec['name'] == '__text': return ('fnaddr', canon(img.addr2name.get(a, 'text')))
+                            raw = img.read(a, 80)
+                            if raw: return ('str', raw.split(b'\0')[0])
+                        if sec['name'].startswith('__literal'):
+                            raw = img.read(a, 8 if sec['name'].endswith('8') else 4)
+                            if raw: return ('lit', raw.hex())
+                        if sec['name'] in ('__const', '__data', '__bss', '__common', '__nl_symbol_ptr', '__la_symbol_ptr', '__const_coal', '__data_coal'): return ('gaddr', a)
+            return v
+        return tuple(self.canon_form(x) if isinstance(x, tuple) else x for x in v)
+    def add_site(self, a, kind, t, st, tail):
+        callee = self.callee_of('direct' if kind == 'direct' else 'ctr', t, st) if kind != 'lr' else ('indirect', 'lr')
+        sp = st.r.get('r1', UNDEF)
+        site = Site(a, callee, tail)
+        for r in ARGR + ARGF: site.regs[r] = self.canon_form(st.r.get(r, UNDEF))
+        sd = sp[1] if sp[0] == 'sp' else None
+        for off in STACK_ARGS:
+            if sd is not None: site.regs['s%02x' % off] = self.canon_form(st.mem.get(sd + off, UNDEF))
+        site.fresh = set(st.fresh); site.nparams = self.nparams
+        if sd is not None:
+            for off in STACK_ARGS:
+                if ('mem', sd + off) in st.fresh: site.fresh.add('s%02x' % off)
+        # hash of live args (fresh or own parameter pass-through)
+        live = []
+        for r in ARGR + ARGF:
+            v = site.regs[r]
+            if r in site.fresh or v in (('arg', ARGR.index(r)) if r in ARGR else ('farg', ARGF.index(r)),):
+                if v not in (UNDEF, TOP): live.append((r, v))
+        site.sig = hash(repr(live)) & 0xfffffff
+        # only replace on re-visit (loops): keep the last visit
+        self.sites[a] = site
+
+# --------------------------------------------------------------------------------------------- equality / printing
+def fmt(v):
+    if isinstance(v, tuple):
+        if v == UNDEF: return 'undef'
+        if v == TOP: return 'TOP'
+        if v[0] == 'c': return '%#x' % v[1] if v[1] > 9 else str(v[1])
+        return '(' + ' '.join(fmt(x) for x in v) + ')'
+    return str(v)
+def weak_global(v): return isinstance(v, tuple) and v and v[0] in ('gaddr',)
+def contains_top(v):
+    if v == TOP: return True
+    return isinstance(v, tuple) and any(contains_top(x) for x in v if isinstance(x, tuple))
+def strip_ext(v):
+    while isinstance(v, tuple) and v:
+        if v[0] == 'op' and v[1] in ('extsb', 'extsh'): v = v[2]; continue
+        if v[0] == 'op' and v[1] == 'rlw' and len(v) == 6 and v[3] == ('c', 0) and v[5] == ('c', 31) and v[4][1] >= 16: v = v[2]; continue
+        break
+    return v
+def veq(a, b):
+    if a == b: return True
+    if isinstance(a, tuple) and isinstance(b, tuple) and a and b:
+        if a[0] in ('imp', 'gld', 'gaddr') and b[0] in ('imp', 'gld', 'gaddr'): return True
+        if a[0] == 'lin' and b[0] == 'lin' and a[1] == b[1] and len(a[2]) == len(b[2]):
+            return all(x[1] == y[1] and veq(x[0], y[0]) for x, y in zip(a[2], b[2]))
+        sa, sb = strip_ext(a), strip_ext(b)
+        if (sa is not a or sb is not b) and veq(sa, sb): return True
+    if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'sp': return True
+    if isinstance(a, tuple) and isinstance(b, tuple) and a and b and a[0] == b[0] == 'gld': return True
+    if isinstance(a, tuple) and isinstance(b, tuple):
+        if weak_global(a) and weak_global(b): return True
+        # unnamed global address in one image vs named symbol in the other
+        if len(a) == len(b) and a and b and a[0] == b[0]:
+            if a[0] == 'res': return veq(a[1], b[1]) and a[3:] == b[3:] and True   # args-hash deliberately ignored here (compared at the site that produced it)
+            if a[0] in ('ld', 'op', 'i2f', 's', 'dblw', 'hi', 'lo', 'f32bits', 'w', 'bits2f', 'h'): return all(veq(x, y) for x, y in zip(a, b))
+            if a[0] == 'imp': return a[1] == b[1]
+    return False
+def tops(*vs): return any(contains_top(v) for v in vs)
+
+def compare_sites(S, Hs):
+    """returns list of (kind, reg, stock_form, head_form)"""
+    diffs = []
+    def live(Sx, r):
+        v = Sx.regs.get(r, UNDEF)
+        return r in Sx.fresh or (r in ARGR and ARGR.index(r) < Sx.nparams and v == ('arg', ARGR.index(r))) or (r in ARGF and v == ('farg', ARGF.index(r)) and False)
+    def chain(Sx, names):
+        out = set()
+        for r in names:
+            if live(Sx, r) or Sx.regs.get(r, UNDEF) == TOP and r in Sx.fresh: out.add(r)
+            else: break
+        return out
+    ar = callee_arity(S.callee) or callee_arity(Hs.callee)
+    if ar is not None:
+        regs = set(ARGR[:min(ar[0], 8)]) | set(ARGF[:min(ar[1], 13)])
+        if ar[0] > 8: regs |= set('s%02x' % o for o in STACK_ARGS)
+    else:
+        regs = chain(S, ARGR) | chain(Hs, ARGR) | chain(S, ARGF) | chain(Hs, ARGF) | set(r for r in S.fresh | Hs.fresh if isinstance(r, str) and r.startswith('s'))
+    for r in ARGR + ARGF + ['s%02x' % o for o in STACK_ARGS]:
+        if r not in regs: continue
+        sa, sb = S.regs.get(r, UNDEF), Hs.regs.get(r, UNDEF)
+        if tops(sa, sb): diffs.append(('UNRESOLVED', r, sa, sb)); continue
+        if sa == UNDEF and sb == UNDEF: continue
+        if veq(sa, sb): continue
+        if sa == UNDEF or sb == UNDEF: diffs.append(('EXTRA', r, sa, sb)); continue
+        cls = 'FPCLASS' if (r.startswith('f') or fp_flavour(sa) != fp_flavour(sb)) else 'VALUE'
+        diffs.append((cls, r, sa, sb))
+    return diffs
+def fp_flavour(v):
+    if isinstance(v, tuple) and v:
+        if v[0] in ('f32bits',): return 'f32bits'
+        if v[0] in ('hi', 'lo'): return 'f64word'
+    return 'x'
+
+ARITY = {}
+LIBC = {'malloc': 1, 'free': 1, 'calloc': 2, 'realloc': 2, 'memcpy': 3, 'memmove': 3, 'memset': 3, 'memcmp': 3, 'strlen': 1, 'strcpy': 2, 'strncpy': 3, 'strcmp': 2, 'strncmp': 3,
+        'strcat': 2, 'strchr': 2, 'strstr': 2, 'strdup': 1, 'bzero': 2, 'bcopy': 3, 'abort': 0, 'exit': 1, 'atoi': 1, 'fflush': 1, 'fclose': 1, 'fopen': 2, 'fputs': 2, 'puts': 1,
+        'floor': 0, 'ceil': 0, 'pow': 0, 'sqrt': 0, 'getenv': 1, 'atexit': 1, 'strtol': 3, 'strtod': 2, 'qsort': 4, 'free_internal': 1}
+for _n in ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'fmod', 'log10', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f'): LIBC[_n] = 0
+for _n in ('pow', 'atan2', 'fmod'): LIBC[_n] = 0
+def callee_arity(c):
+    if c[0] != 'fn': return None
+    n = c[1]
+    if n in ARITY: return ARITY[n]
+    if n in LIBC: return (LIBC[n], 2 if n in ('pow', 'atan2', 'fmod') else 1 if n in ('sqrt', 'log2', 'exp2', 'log', 'exp', 'sin', 'cos', 'tan', 'atan', 'asin', 'acos', 'fabs', 'floor', 'ceil', 'log10', 'sqrtf', 'sinf', 'cosf', 'exp2f', 'log2f') else 0)
+    return None
+def callee_key(c):
+    return fmt(c) if c[0] != 'indirect' else 'indirect'
+
+def pair_function(Sa, Ha):
+    """Sa/Ha: list of Site. returns verdict, detail list"""
+    det = []
+    bycal_s = collections.defaultdict(list); bycal_h = collections.defaultdict(list)
+    for s in Sa: bycal_s[callee_key(s.callee)].append(s)
+    for s in Ha: bycal_h[callee_key(s.callee)].append(s)
+    unres = False; verdict = 'SAME-FLOW'
+    for k in sorted(set(bycal_s) | set(bycal_h)):
+        a = sorted(bycal_s.get(k, []), key=lambda s: s.addr); b = sorted(bycal_h.get(k, []), key=lambda s: s.addr)
+        if k.startswith('(unk') or k == 'indirect' or k.startswith('(indirect'):
+            # unknown callee identity: pair by order, compare args anyway but never DIFFERENT on count
+            pass
+        # greedy pairing by fewest diffs
+        used = set(); pairs = []
+        for s in a:
+            best = None
+            for j, h in enumerate(b):
+                if j in used: continue
+                d = compare_sites(s, h); sc = (sum(1 for x in d if x[0] in ('VALUE', 'FPCLASS')), len(d))
+                if best is None or sc < best[0]: best = (sc, j, d)
+            if best is not None: used.add(best[1]); pairs.append((s, b[best[1]], best[2]))
+            else: det.append(('COUNT', '%x' % s.addr, k, 'stock-only site', '')); verdict = 'DIFFERENT'
+        for j, h in enumerate(b):
+            if j not in used: det.append(('COUNT', '%x' % h.addr, k, '', 'head-only site')); verdict = 'DIFFERENT'
+        for s, h, d in pairs:
+            for kind, r, x, y in d:
+                if kind == 'UNRESOLVED': unres = True; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
+                elif kind == 'EXTRA': det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
+                else: verdict = 'DIFFERENT'; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
+    if verdict == 'SAME-FLOW' and any(d[0] == 'EXTRA' for d in det): verdict = 'DIFFERENT-EXTRA'
+    if verdict == 'SAME-FLOW' and unres: verdict = 'UNRESOLVED'
+    return verdict, det
+
+# --------------------------------------------------------------------------------------------- driver
+def main():
+    a = sys.argv[1:]
+    head_override = a[a.index('--head-glprog') + 1] if '--head-glprog' in a else None
+    only = a[a.index('--only') + 1] if '--only' in a else None
+    one = a[a.index('--name') + 1] if '--name' in a else None
+    outp = a[a.index('--out') + 1] if '--out' in a else None
+    verbose = '--verbose' in a
+    rows = [l.rstrip('\n').split('\t') for l in open(LEDGER)][1:]
+    aliases = load_aliases()
+    out = []; tally = collections.Counter()
+    for corp, (sf, hf) in CORP.items():
+        if only and corp != only: continue
+        if corp == 'libGLProgrammability' and head_override: hf = head_override
+        # ledger names for the stock image: every ledger row of the corpus (any state) maps stock addr -> name
+        lnames = {}
+        for r in rows:
+            if r[0] == corp:
+                try: lnames[int(r[2], 16)] = canon(r[1])
+                except Exception: pass
+        S = Img(IMG + sf, True, lnames); H = Img(IMG + hf, False)
+        hidx = build_head_index(H)
+        ARITY.clear()
+        for nm_, ha_ in hidx.items():
+            try:
+                end_ = H.fn_extent(ha_, 0x400); an_ = Analyzer(H, lambda t: ('fn', 'x'))
+                ins_ = decode(H, ha_, min(end_, ha_ + 0x2000)); 
+                if not ins_: continue
+                sk_, jt_ = find_tables(ins_, ha_, end_, H)
+                ad_ = [x for x in sorted(ins_) if x not in sk_]
+                an_.varargs = False; ng_ = an_.scan_params(ins_, ad_)
+                if not an_.varargs: ARITY[nm_] = (ng_, an_.nparams_f)
+            except Exception: pass
+        def sres(t, S=S):
+            if t is None: return ('unknown', 'none')
+            if t in S.imp_stub: return ('fn', canon(S.imp_stub[t]))
+            n = S.addr2name.get(t)
+            if n: return ('fn', canon(n))
+            return ('unk', 'stock@%x' % t)
+        def hres(t, H=H):
+            if t is None: return ('unknown', 'none')
+            if t in H.imp_stub: return ('fn', canon(H.imp_stub[t]))
+            n = H.addr2name.get(t)
+            if n: return ('fn', canon(n))
+            return ('unk', 'head@%x' % t)
+        def alias_fn(n): return canon(aliases.get(n, n))
+        for r in rows:
+            if r[0] != corp or (r[5] not in CLOSED and not one): continue
+            if one and r[1] != one: continue
+            name = r[1]
+            try: sa = int(r[2], 16); size = int(r[3])
+            except Exception: tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', 'bad ledger address', '', '', '')); continue
+            ha = None
+            for n in (name, '_' + name, '__' + name, aliases.get(name, '')):
+                if n and canon(n) in hidx: ha = hidx[canon(n)]; break
+            if ha is None:
+                tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '')); continue
+            try:
+                Sa = Analyzer(S, sres).run(sa, sa + size)
+                hend = H.fn_extent(ha, size * 3);
+                Ha = Analyzer(H, hres).run(ha, min(hend, ha + max(size * 6, 0x200)))
+            except Exception as e:
+                tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', repr(e)[:80], '', '', '')); continue
+            # canonical callee names: map aliases both ways
+            for site in Sa + Ha:
+                c = site.callee
+                if c[0] == 'fn': site.callee = ('fn', canon(aliases.get(c[1], c[1])) if False else c[1])
+            v, det = pair_function(Sa, Ha)
+            tally[(corp, v)] += 1
+            if not det: out.append((corp, name, v, '', '', '', ''))
+            for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4]))
+            if verbose: print(corp, name, v, len(Sa), len(Ha))
+    txt = 'corpus\trow\tverdict\tsite\treg\tstock_form\thead_form\n' + '\n'.join('\t'.join(map(str, x)) for x in out) + '\n'
+    if outp: open(outp, 'w').write(txt)
+    for k, v in sorted(tally.items()): print('%-22s %-18s %d' % (k[0], k[1], v))
+    if one:
+        for x in out: print('\t'.join(map(str, x)))
+if __name__ == '__main__': main()

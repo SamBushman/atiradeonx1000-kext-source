@@ -1,0 +1,721 @@
+corpus	row	verdict	site	reg	stock_form	head_form
+GLDriver	_gldGetMemoryPluginData	SAME-FLOW				
+GLDriver	_gldSetMemoryPluginData	SAME-FLOW				
+GLDriver	_gldDestroyBuffer	SAME-FLOW				
+GLDriver	gld_latchValue178	SAME-FLOW				
+GLDriver	_gldGetError	SAME-FLOW				
+GLDriver	_gldFinishObject	SAME-FLOW				
+GLDriver	_gldReclaimFramebuffer	SAME-FLOW				
+GLDriver	_gldDestroyFramebuffer	SAME-FLOW				
+GLDriver	_gldIsTextureResident	SAME-FLOW				
+GLDriver	_gldCreateTextureLevel	SAME-FLOW				
+GLDriver	_gldModifyTexture	SAME-FLOW				
+GLDriver	_gldDeleteTexture	SAME-FLOW				
+GLDriver	_gldCreatePipelineProgram	SAME-FLOW				
+GLDriver	_gldModifyPipelineProgram	SAME-FLOW				
+GLDriver	gldAllocQueryRecord	SAME-FLOW				
+GLDriver	_gldDestroyQuery	SAME-FLOW				
+GLDriver	gldFormatBitsPerPixel	SAME-FLOW				
+GLDriver	gld_bitsFromRenderFlags	SAME-FLOW				
+GLDriver	_gldDestroyVertexArray	SAME-FLOW				
+GLDriver	arbIrPrintCcAndSaturateSuffix	SAME-FLOW				
+GLDriver	arbIrPrintPrecisionSuffix	SAME-FLOW				
+GLDriver	gld_drawPixelsAtRasterPos	SAME-FLOW				
+GLDriver	gld_fillMaxPixelFormat	SAME-FLOW				
+GLDriver	_gldFreeVertexBuffer	SAME-FLOW				
+GLDriver	_gldCompleteVertexBuffer	SAME-FLOW				
+GLDriver	noop_1b4f0	SAME-FLOW				
+GLDriver	returnOne_1b500	SAME-FLOW				
+GLDriver	returnZero_1e270	SAME-FLOW				
+GLDriver	gld_resetNotificationSettings	SAME-FLOW				
+GLDriver	noop_22280	SAME-FLOW				
+GLDriver	returnSecondArgument	SAME-FLOW				
+GLDriver	gldEmitCurrentAttributeRegistersMasked	SAME-FLOW				
+GLDriver	gld_initListHead	SAME-FLOW				
+GLDriver	noop_24fc0	SAME-FLOW				
+GLDriver	noop_24fd0	SAME-FLOW				
+GLDriver	noop_2b3b0	SAME-FLOW				
+GLDriver	gld_setStreamCursor	SAME-FLOW				
+GLDriver	gld_getStreamCurrent	SAME-FLOW				
+GLDriver	noop_2be80	SAME-FLOW				
+GLDriver	gld_forwardToStream	SAME-FLOW				
+GLDriver	gldCompressedImageBytes	SAME-FLOW				
+GLDriver	gld_buildTextureStatePacket	SAME-FLOW				
+GLDriver	floorLog2	SAME-FLOW				
+GLDriver	gld_deleteTextureForStream	SAME-FLOW				
+GLDriver	gld_texelBytes	SAME-FLOW				
+GLDriver	_gldGetTextureLevel	SAME-FLOW				
+GLDriver	extvsBuildProgramSymbolEntries	UNRESOLVED	3b858/34644 (fn extvsCompactSymbolEntries)	UNRESOLVED:r5	TOP	TOP
+GLDriver	gld_setFragmentShaderConstants	UNRESOLVED	3e49c/367d8 (fn glSetFragmentShaderConstantATI_impl)	UNRESOLVED:r4	TOP	TOP
+GLDriver	gld_setFragmentShaderConstants	UNRESOLVED	3e49c/367d8 (fn glSetFragmentShaderConstantATI_impl)	UNRESOLVED:r5	TOP	TOP
+GLDriver	gldDeleteFragmentShaderObject	SAME-FLOW				
+GLDriver	fpilClassifyDestination	SAME-FLOW				
+GLDriver	freeIfNonNull	SAME-FLOW				
+GLDriver	fragmentTranslateFfw	UNRESOLVED	43ea4/4813c (fn malloc)	UNRESOLVED:r3	TOP	TOP
+GLDriver	fragmentTranslateFfw	UNRESOLVED	43f20/48154 (fn realloc)	UNRESOLVED:r4	TOP	TOP
+GLDriver	gldResetProgramEntryDefaults	SAME-FLOW				
+GLDriver	gldCopyProgramStreamState	SAME-FLOW				
+GLDriver	gldEmitProgramStatePacket	SAME-FLOW				
+GLDriver	noop_4c540	SAME-FLOW				
+GLDriver	freeAndNullField	SAME-FLOW				
+GLDriver	gldEmitScissorRegs	SAME-FLOW				
+GLDriver	gldEmitViewportAndGuardBand	SAME-FLOW				
+GLDriver	ffvpSetOutputRoute	SAME-FLOW				
+GLDriver	extvsMarkStateDirty	SAME-FLOW				
+GLDriver	extvsSelectRegisterCode	SAME-FLOW				
+GLDriver	noop_53060	SAME-FLOW				
+GLDriver	extvsConstantsDirty	SAME-FLOW				
+GLDriver	extvsClearConstantsDirty	SAME-FLOW				
+GLDriver	extvsReserveSymbolIds	SAME-FLOW				
+GLDriver	glDeleteVertexShaderEXT_impl	SAME-FLOW				
+GLDriver	glGenSymbolsEXT_impl5	SAME-FLOW				
+GLDriver	extvsBindCurrentVertexParameter	SAME-FLOW				
+GLDriver	extvsSymbolListGetIndex	SAME-FLOW				
+GLDriver	extvsSymbolListGetSymbol	SAME-FLOW				
+GLDriver	gldLoadUnitFlagBits	SAME-FLOW				
+GLDriver	extvsInitLimits	SAME-FLOW				
+GLDriver	noop_62a60	SAME-FLOW				
+GLDriver	ffvpInitBuilderOutputSlots	SAME-FLOW				
+GLDriver	ffvpUploadVariantConstants	SAME-FLOW				
+GLDriver	noop_65c80	SAME-FLOW				
+GLDriver	noop_70c50	SAME-FLOW				
+GLDriver	noop_70c60	SAME-FLOW				
+GLDriver	evsFindFreeOutputRegister	SAME-FLOW				
+GLDriver	noop_76c00	SAME-FLOW				
+GLDriver	noop_76e60	SAME-FLOW				
+GLDriver	arrayRemoveAt	SAME-FLOW				
+GLDriver	recordGetWriteMask	SAME-FLOW				
+GLDriver	recordSourceFileIs1	SAME-FLOW				
+GLDriver	recordDestFileIs0	SAME-FLOW				
+GLDriver	recordCombinedWriteMask	SAME-FLOW				
+GLDriver	recordSourceFileIs0	SAME-FLOW				
+GLDriver	recordMarkPairEmitted	SAME-FLOW				
+GLDriver	regBindingClear	SAME-FLOW				
+GLDriver	recordSourceFileIs2	SAME-FLOW				
+GLDriver	recordSourcesAreDistinctTemps	SAME-FLOW				
+GLDriver	chunkArenaResetCursor	SAME-FLOW				
+GLDriver	ctxTempListPush	SAME-FLOW				
+GLDriver	noop_83100	SAME-FLOW				
+GLDriver	ffvpValidateProgramForced	SAME-FLOW				
+GLDriver	arbEmitRecord3Src_op44	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op01	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op02	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op02	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op03	SAME-FLOW				
+GLDriver	arbEmitRecord3Src_op04	SAME-FLOW				
+GLDriver	arbEmitRecord3Src_op0b	SAME-FLOW				
+GLDriver	arbEmitRecord3Src_op0c	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op08	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op07	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op0a	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op09	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op0e	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op47	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op49	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op4b	SAME-FLOW				
+GLDriver	arbEmitRecord1Src_op43	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op45	SAME-FLOW				
+GLDriver	arbEmitRecord2Src_op4f	SAME-FLOW				
+GLDriver	gldSaveRasterState	SAME-FLOW				
+GLDriver	arbfpInitResourceLimits	SAME-FLOW				
+GLDriver	noop_879e0	SAME-FLOW				
+GLDriver	arbfpInitUnitState	SAME-FLOW				
+GLDriver	arbfpWorkAreaSizeA	SAME-FLOW				
+GLDriver	arbfpWorkAreaSizeB	SAME-FLOW				
+GLDriver	arbExpectToken	SAME-FLOW				
+GLDriver	gldCallHook1278	SAME-FLOW				
+GLDriver	arbfpGrowInstanceTable	SAME-FLOW				
+GLDriver	gldClearHwTclFlag	SAME-FLOW				
+GLDriver	ffvpPrepareNormalizedNormal	SAME-FLOW				
+GLDriver	ffvpPrepareBlendWeights	SAME-FLOW				
+GLDriver	vec4StoreAtIndex	SAME-FLOW				
+GLDriver	ffvpInitContextState	SAME-FLOW				
+GLDriver	arbProgramFindIndex	SAME-FLOW				
+GLDriver	glProgramStringARB_impl	SAME-FLOW				
+GLDriver	arbProgramEntryInit	SAME-FLOW				
+GLDriver	noop_a0f80	SAME-FLOW				
+GLDriver	arbProgramTypeCode	SAME-FLOW				
+GLDriver	arbProgramIsValid	SAME-FLOW				
+GLDriver	glGenFragmentShadersATI_impl	SAME-FLOW				
+GLDriver	atifsSetShaderValid	SAME-FLOW				
+GLDriver	gld_getActiveSampleIndex	SAME-FLOW				
+GLDriver	gld_markFastClearFlag	SAME-FLOW				
+GLDriver	gld_callocBytes	SAME-FLOW				
+GLDriver	noop_a6f80	SAME-FLOW				
+GLDriver	gld_markDirty10	SAME-FLOW				
+GLDriver	gld_clearStateBit28MarkDirty	SAME-FLOW				
+GLDriver	noop_a7ed0	SAME-FLOW				
+GLDriver	gld_clearPacketSlot	SAME-FLOW				
+GLDriver	gld_selectProgramCallback	SAME-FLOW				
+GLDriver	noop_b43f0	SAME-FLOW				
+GLDriver	noop_b5190	SAME-FLOW				
+GLDriver	noop_b53f0	SAME-FLOW				
+GLDriver	gld_emitProgramStateAndConstants	SAME-FLOW				
+GLDriver	gld_freeProgramImage	SAME-FLOW				
+GLDriver	psnDecAlphaDestIs	SAME-FLOW				
+GLDriver	psnDecMaskCoveredByDests	SAME-FLOW				
+GLDriver	psnDecFirstFreeAddressSlot	SAME-FLOW				
+GLDriver	psnDecCanFoldIntoSlot	SAME-FLOW				
+GLDriver	psnConstantComponentsAreOne	SAME-FLOW				
+GLDriver	scCallbackGetFlagZero	SAME-FLOW				
+GLDriver	scCallbackFwrite	SAME-FLOW				
+GLDriver	scCallbackFread	SAME-FLOW				
+GLDriver	ilRecordInputSemantic	SAME-FLOW				
+GLDriver	ilRecordDefinedConstantPrimary	SAME-FLOW				
+GLDriver	ilRecordDefinedConstantSecondary	SAME-FLOW				
+GLDriver	ilNextCounterValue	SAME-FLOW				
+GLDriver	scSetCallbackTablesChecked	SAME-FLOW				
+GLDriver	scCheckHandle	SAME-FLOW				
+GLDriver	scDisassembleILImpl	SAME-FLOW				
+GLDriver	scDumpShaderImpl	SAME-FLOW				
+GLDriver	scDumpShaderToStringImpl	SAME-FLOW				
+GLDriver	noop_cdc20	SAME-FLOW				
+GLDriver	scShaderStateFlag	SAME-FLOW				
+GLDriver	vsdisClearSinkRecord	SAME-FLOW				
+GLDriver	vsdisClearSinkRecord2	SAME-FLOW				
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8cc/d91a4 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8dc/d91cc (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8e8/d91f0 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce8f8/d9218 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce914/d924c (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce94c/d92b4 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce95c/d92dc (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce978/d9310 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	UNRESOLVED:r5	undef	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9b0/d9388 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9c4/d93b0 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9dc/d93dc (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce9f4/d9408 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea0c/d9434 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea20/d945c (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea34/d9488 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r5	undef	(ld (lin 1644 (((arg 1) 1))) 0 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	cea50/d94bc (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce934/d9284 (fn vsdisPrintInputDx)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	UNRESOLVED:r5	TOP	TOP
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsdisPrintShaderData	DIFFERENT-EXTRA	ce998/d9358 (fn vsdisPrintOutputMapping)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d02e0	(fn scDisasmPrintf)	stock-only site	
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsDisassemble	DIFFERENT	d0070/daacc (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r5	undef	(arg 2)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r6	undef	(arg 3)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r7	undef	(arg 4)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r8	undef	(arg 5)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r9	undef	(arg 6)
+GLDriver	vsDisassemble	DIFFERENT	d007c/daaf0 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d018c/dacec (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	EXTRA:r7	undef	(sp -292)
+GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d01a8/dac20 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d01d0/dadd4 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d01d0/dadd4 (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d01d0/dadd4 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d0208/dac7c (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d0208/dac7c (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d0274/dad94 (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d0274/dad94 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	VALUE:r4	(str b'%s %-10s%-15s')	(str b'%s')
+GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02a8/dae0c (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	VALUE:r4	(str b'%s')	(str b'')
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r5	(sp -186)	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r6	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r7	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r8	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d02c4/dae50 (fn scDisasmPrintf)	EXTRA:r10	undef	(arg 7)
+GLDriver	vsDisassemble	DIFFERENT	d00f4/dab80 (fn vsDisasmDestOperand)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsDisassemble	DIFFERENT	d021c/dad2c (fn vsDisasmDestOperand)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r4	TOP	TOP
+GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r8	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	UNRESOLVED:r9	undef	TOP
+GLDriver	vsDisassemble	DIFFERENT	d00d0/dab40 (fn vsDisassembleLine)	EXTRA:r10	undef	(arg 7)
+GLDriver	psnSwizzleIsAlphaSourceForm	SAME-FLOW				
+GLDriver	psnClearSinkRecord	SAME-FLOW				
+GLDriver	psnClearSinkRecord2	SAME-FLOW				
+GLDriver	scDumpPixelProgramPsn	SAME-FLOW				
+GLDriver	ConstBank__storeIntLane	SAME-FLOW				
+GLDriver	ConstBank__storeBoolLane	SAME-FLOW				
+GLDriver	scStoreIntConstantComponent	SAME-FLOW				
+GLDriver	CompileInput__getFloatConstCount	SAME-FLOW				
+GLDriver	CompileInput__getIntConstCount	SAME-FLOW				
+GLDriver	CompileInput__getBoolConstCount	SAME-FLOW				
+GLDriver	CompileInput__readIntConst	SAME-FLOW				
+GLDriver	CompileInput__readBoolConst	SAME-FLOW				
+GLDriver	Compiler__bumpStatsCounter100	SAME-FLOW				
+GLDriver	scSetCallbackTables	SAME-FLOW				
+GLDriver	Compiler__getFailureCode	SAME-FLOW				
+GLDriver	Object__setThreeWords	SAME-FLOW				
+GLDriver	ildisInitContext	SAME-FLOW				
+GLDriver	ildisSkipToken	SAME-FLOW				
+GLDriver	ildisSetIndent	SAME-FLOW				
+GLDriver	returnZero_da8f4	SAME-FLOW				
+GLDriver	returnZero_da8fc	SAME-FLOW				
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r6	undef	(arg 3)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r7	undef	(arg 4)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r8	undef	(arg 5)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r9	undef	(arg 6)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb84/eb6cc (fn ildisPrintFilterModes)	EXTRA:r10	undef	(arg 7)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r6	undef	(arg 3)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r7	undef	(arg 4)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r8	undef	(arg 5)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r9	undef	(arg 6)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcb64/eb694 (fn ildisPrintShadowMode)	EXTRA:r10	undef	(arg 7)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r6	undef	(arg 3)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r7	undef	(arg 4)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
+GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 99270686 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 213346027 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 17864470 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r8	undef	(arg 5)
+GLDriver	Compiler__setOptionBit	SAME-FLOW				
+GLDriver	Compiler__clearOptionBit	SAME-FLOW				
+GLDriver	Compiler__isCurrentHandle	SAME-FLOW				
+GLDriver	Compiler__setDefaultOptions	SAME-FLOW				
+GLDriver	Compiler__resetOutputBufferState	SAME-FLOW				
+GLDriver	testBit24	SAME-FLOW				
+GLDriver	noop_e0e9c	SAME-FLOW				
+GLDriver	isWhitespaceChar	SAME-FLOW				
+GLDriver	noop_e1388	SAME-FLOW				
+GLDriver	Compiler__setFlag31c	SAME-FLOW				
+GLDriver	Compiler__resetPerStageState	SAME-FLOW				
+GLDriver	Compiler__setSamplerCaps	SAME-FLOW				
+GLDriver	Compiler__setTableEntry534	SAME-FLOW				
+GLDriver	Compiler__propagateFlag5a1Bit1	SAME-FLOW				
+GLDriver	Compiler__selectEntry534ByProgramFlags	SAME-FLOW				
+GLDriver	Compiler__selectBlockByProgramFlags	SAME-FLOW				
+GLDriver	MachineCodeWriter__accumulateStats	SAME-FLOW				
+GLDriver	MachineCodeWriter__encodeBlockViaSink	DIFFERENT	e2834/f4ec4 indirect	VALUE:r9	(ld (lin 32 (((arg 1) 1))) 0 4)	(arg 6)
+GLDriver	EncoderState__emitBlock	SAME-FLOW				
+GLDriver	EncoderState__sinkIsOverflowed	SAME-FLOW				
+GLDriver	Block__accept	SAME-FLOW				
+GLDriver	moduloDifference	SAME-FLOW				
+GLDriver	IRStartCallRoutine__acceptCallPseudo	SAME-FLOW				
+GLDriver	IREndCallRoutine__acceptCallPseudo	SAME-FLOW				
+GLDriver	IRStartMakeCall__acceptCallPseudo	SAME-FLOW				
+GLDriver	IREndMakeCall__acceptCallPseudo	SAME-FLOW				
+GLDriver	ILReader__atFirstInst	SAME-FLOW				
+GLDriver	setWord30	SAME-FLOW				
+GLDriver	ILReader__currentOpcode	SAME-FLOW				
+GLDriver	ILReader__topScopeOpcode	SAME-FLOW				
+GLDriver	Block__detach	SAME-FLOW				
+GLDriver	Block__insertInstBefore	SAME-FLOW				
+GLDriver	Block__insertInstAfter	SAME-FLOW				
+GLDriver	LoopHeader__getKindName	UNPAIRED				
+GLDriver	Scope__setBreakTarget	SAME-FLOW				
+GLDriver	Block__setField0xb8AndChildren	SAME-FLOW				
+GLDriver	Block__vectorF8NonEmpty	SAME-FLOW				
+GLDriver	Block__hasMultipleSuccessors	SAME-FLOW				
+GLDriver	Block__hasMultiplePredecessors	SAME-FLOW				
+GLDriver	Block__successorCount	SAME-FLOW				
+GLDriver	Block__predecessorCount	SAME-FLOW				
+GLDriver	Block__hasSuccessors	SAME-FLOW				
+GLDriver	Block__vectorD4NonEmpty	SAME-FLOW				
+GLDriver	Block__hasDominatedChildren	SAME-FLOW				
+GLDriver	Program__ensureVRegType13	DIFFERENT	ff2a0	(fn VRegPool__create)		head-only site
+GLDriver	Program__ensureVRegType13	DIFFERENT	ff274	(fn VRegPool__find)		head-only site
+GLDriver	Program__ensureVRegType13	DIFFERENT	ec1e0	(fn VRegPool__findOrCreate)	stock-only site	
+GLDriver	callTargetSlot25	DIFFERENT	ec204/ff2d0 indirect	VALUE:r5	(ld (lin 8 (((arg 0) 1))) 0 4)	(arg 2)
+GLDriver	Program__insertBlockBefore	SAME-FLOW				
+GLDriver	Program__insertBlockAfter	SAME-FLOW				
+GLDriver	Program__prependBlock	SAME-FLOW				
+GLDriver	Program__appendBlock	SAME-FLOW				
+GLDriver	Lane__isValid	UNPAIRED				
+GLDriver	SelectWord__matches	SAME-FLOW				
+GLDriver	SelectWord__hasNonzeroLaneBytes	SAME-FLOW				
+GLDriver	laneBytes__mapTwoThreeToOne	UNPAIRED				
+GLDriver	IRInst__isLaneWritten	SAME-FLOW				
+GLDriver	IRInst__writesAllLanes	SAME-FLOW				
+GLDriver	SelectWord__isIdentity	SAME-FLOW				
+GLDriver	IRInst__isSourceSelectIdentity	SAME-FLOW				
+GLDriver	SelectWord__selectWhereMasked	SAME-FLOW				
+GLDriver	SelectWord__maskUnused	SAME-FLOW				
+GLDriver	IRInst__destIsSingleComponent	SAME-FLOW				
+GLDriver	laneMask__fromSelectBytes	UNPAIRED				
+GLDriver	laneMask__fromUsedLanes	UNPAIRED				
+GLDriver	IRInst__storeInvertedDestMask	SAME-FLOW				
+GLDriver	ConstRecords__fillFloat4	SAME-FLOW				
+GLDriver	RegisterMap__nextTempIndex	SAME-FLOW				
+GLDriver	isRegKindBelow21	SAME-FLOW				
+GLDriver	noop_f4c44	SAME-FLOW				
+GLDriver	OpcodeRecord__getField8	SAME-FLOW				
+GLDriver	OpcodeRecord__getOperandCount	SAME-FLOW				
+GLDriver	OpcodeRecord__getFieldC	SAME-FLOW				
+GLDriver	OpcodeRecord__getTranslationKind	SAME-FLOW				
+GLDriver	remapSelect1To0	SAME-FLOW				
+GLDriver	remapSelectSmall	SAME-FLOW				
+GLDriver	IROperand__setModifierBits	SAME-FLOW				
+GLDriver	isLessThan2	SAME-FLOW				
+GLDriver	setSelectedConstantWord	SAME-FLOW				
+GLDriver	IRInst__cloneInto	SAME-FLOW				
+GLDriver	IRInst__saveCounters	SAME-FLOW				
+GLDriver	IRInst__restoreCounters	SAME-FLOW				
+GLDriver	operandsHaveSameConstant	SAME-FLOW				
+GLDriver	IRInst__unlinkAndClearFlag0	SAME-FLOW				
+GLDriver	IRInst__useCount	SAME-FLOW				
+GLDriver	IRLoadInterp__setLaneKindAndIndex	SAME-FLOW				
+GLDriver	IRLoadInterp__laneIndex_104180	SAME-FLOW				
+GLDriver	IRLoadInterp__setLane	SAME-FLOW				
+GLDriver	IRLoadInterp__laneIndex	SAME-FLOW				
+GLDriver	IRVertexFetch__initSemantics	SAME-FLOW				
+GLDriver	Vslot__outDefaults_0_0_4	SAME-FLOW				
+GLDriver	IRInst__vslot28_hasFlag0x4000AndClass0x24	SAME-FLOW				
+GLDriver	IRInst__replaceExtraData	SAME-FLOW				
+GLDriver	IRInst__setHardwareRegisterAndAdd	SAME-FLOW				
+GLDriver	IROperand__copyModifiersAndSelect	SAME-FLOW				
+GLDriver	IRInst__hasSingleUse	SAME-FLOW				
+GLDriver	IRInst__hasTwoUses	SAME-FLOW				
+GLDriver	IRLoadInterp__laneUsed	SAME-FLOW				
+GLDriver	IRLoadInterp__laneKind	SAME-FLOW				
+GLDriver	IROperand__init	SAME-FLOW				
+GLDriver	IRInst__initOperandRecord	SAME-FLOW				
+GLDriver	IRInst__readLastOperand	SAME-FLOW				
+GLDriver	IRLoadInterp__laneKind_104ee4	SAME-FLOW				
+GLDriver	IRInst__getOperandRecord	SAME-FLOW				
+GLDriver	IRInst__getOperandSource	SAME-FLOW				
+GLDriver	IRInst__dropCounterAndDeleteIfUnused	SAME-FLOW				
+GLDriver	IRInst__detachWhenTracking	SAME-FLOW				
+GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r3	TOP	(ld (lin 140 (((arg 0) 1) ((arg 1) 24))) 0 4)
+GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r4	TOP	(res (fn IRInst__getOperandSource) 99270686 1)
+GLDriver	IRInst__scaleByOutputScale	SAME-FLOW				
+GLDriver	IRInst__clampOutputValue	SAME-FLOW				
+GLDriver	IRInst__applyNegateModifier	SAME-FLOW				
+GLDriver	IRInst__applyAbsModifier	SAME-FLOW				
+GLDriver	IRInst__setCompareCondition	SAME-FLOW				
+GLDriver	HwLimits__vslot24_resetBindingTables	SAME-FLOW				
+GLDriver	BitSet__setBit	SAME-FLOW				
+GLDriver	BitSet__clearBit	SAME-FLOW				
+GLDriver	BitSet__initDefault	UNRESOLVED	10dc78/121738 (fn BitSet__setBit)	UNRESOLVED:r4	TOP	TOP
+GLDriver	BitSet__testBit	SAME-FLOW				
+GLDriver	HwLimits__vslot77_getBindingLimitsDefault	SAME-FLOW				
+GLDriver	HwLimits__installDefaults	SAME-FLOW				
+GLDriver	Compiler__getResourceModel	SAME-FLOW				
+GLDriver	Compiler__getThreadModel	SAME-FLOW				
+GLDriver	Vslot__returnConst0x10c	SAME-FLOW				
+GLDriver	KhanPs__vslot16_getConstant0xb5	SAME-FLOW				
+GLDriver	Lane__remapValue	UNPAIRED				
+GLDriver	Compare__ascendingByWrittenComponents	SAME-FLOW				
+GLDriver	Index__scaleForMode	SAME-FLOW				
+GLDriver	Vslot__outZeroReturnZero	SAME-FLOW				
+GLDriver	PackEntry__laneNeedsZero	SAME-FLOW				
+GLDriver	Value__isBelow8	SAME-FLOW				
+GLDriver	Value__isBelow7	SAME-FLOW				
+GLDriver	OpcodeSetup__mode9	SAME-FLOW				
+GLDriver	OpcodeSetup__mode6	SAME-FLOW				
+GLDriver	OpcodeSetup__mode1	SAME-FLOW				
+GLDriver	OpcodeSetup__mode8	SAME-FLOW				
+GLDriver	OpcodeSetup__mode5	SAME-FLOW				
+GLDriver	OpcodeSetup__mode3	SAME-FLOW				
+GLDriver	OpcodeSetup__mode2	SAME-FLOW				
+GLDriver	Program__assignVectorSlot	SAME-FLOW				
+GLDriver	VReg__popDefinition	SAME-FLOW				
+GLDriver	TempValue__ctor_124938	SAME-FLOW				
+GLDriver	TempValue__ctor_124e04	SAME-FLOW				
+GLDriver	ConstKey__lanes1	SAME-FLOW				
+GLDriver	ConstKey__lanes2	SAME-FLOW				
+GLDriver	ConstKey__lanes3	SAME-FLOW				
+GLDriver	ConstKey__lanes4	SAME-FLOW				
+GLDriver	Object__sumWords4And8	SAME-FLOW				
+GLDriver	Object__setWord0	SAME-FLOW				
+GLDriver	VRegPool__canonicalizeKey	SAME-FLOW				
+GLDriver	ConstKey__compare1	SAME-FLOW				
+GLDriver	ConstKey__compare2	SAME-FLOW				
+GLDriver	ConstKey__compare3	SAME-FLOW				
+GLDriver	ConstKey__compare4	SAME-FLOW				
+GLDriver	keyEqualsThreeWords	SAME-FLOW				
+GLDriver	KhanPs__vslot21_appendRegisterBinding	SAME-FLOW				
+GLDriver	KhanPs__vslot78_getLimit_0x20Or0x40	SAME-FLOW				
+GLDriver	KhanChip__vslot2_setField2cTo0x100	SAME-FLOW				
+GLDriver	KhanPs__vslot90_isProgramKind1	SAME-FLOW				
+GLDriver	KhanPs__vslot35_publishLimitsAndBindingTables	SAME-FLOW				
+GLDriver	KhanVs__vslot80_getLimit_0x14	SAME-FLOW				
+GLDriver	KhanVs__vslot73_noOp	SAME-FLOW				
+GLDriver	KhanVs__vslot99_matchesRegisterMapEntry	SAME-FLOW				
+GLDriver	KhanVs__vslot22_appendRegisterBindingWithLaneArrays	SAME-FLOW				
+GLDriver	KhanVs__vslot21_appendRegisterBinding	SAME-FLOW				
+GLDriver	KhanVs__vslot100_appendIdentityRegisterBinding	SAME-FLOW				
+GLDriver	KhanPs__vslot96_installHardwareTables	SAME-FLOW				
+GLDriver	Compiler__noteUnrollCount	SAME-FLOW				
+GLDriver	LoopInfo__init	UNPAIRED				
+GLDriver	FudoPs__flattenIfs	SAME-FLOW				
+GLDriver	RegAlloc__nextTempId	SAME-FLOW				
+GLDriver	Program__markHwRegUsed	SAME-FLOW				
+GLDriver	RegAlloc__testBit42c	SAME-FLOW				
+GLDriver	BitSet__setBit42c	SAME-FLOW				
+GLDriver	Record__field98IsBelow2	SAME-FLOW				
+GLDriver	BitSet__testRegisterLane_130958	SAME-FLOW				
+GLDriver	RegAlloc__testBit24	SAME-FLOW				
+GLDriver	Program__isHwRegAllowed	SAME-FLOW				
+GLDriver	IRInst__findSameClassNode	SAME-FLOW				
+GLDriver	RegAlloc__clearBit430	SAME-FLOW				
+GLDriver	InterferenceNode__setSpillSlot	SAME-FLOW				
+GLDriver	InterferenceNode__getSpillSlot	SAME-FLOW				
+GLDriver	InterferenceGraph__resolveNode	SAME-FLOW				
+GLDriver	InterferenceGraph__storeAliasEntry	SAME-FLOW				
+GLDriver	BitSet__testRegisterLane	SAME-FLOW				
+GLDriver	Node__isNotAmong3	SAME-FLOW				
+GLDriver	LaneStack__topFitsLaneCount	UNPAIRED				
+GLDriver	IRInst__markOpcode13After12	SAME-FLOW				
+GLDriver	PostPack__initContext	SAME-FLOW				
+GLDriver	PostPack__getReadMask	SAME-FLOW				
+GLDriver	IRInst__getOperandSourceOrDefault	SAME-FLOW				
+GLDriver	Inst__sameSaturateAndScale	SAME-FLOW				
+GLDriver	Inst__operandModifiersAndSelectMatch	SAME-FLOW				
+GLDriver	VRegKey__equals	SAME-FLOW				
+GLDriver	VRegKey__hash	SAME-FLOW				
+GLDriver	IRInst__writesTrackedRegister	SAME-FLOW				
+GLDriver	SchedModel__resetCounters	SAME-FLOW				
+GLDriver	ResourceModel__vslot23	SAME-FLOW				
+GLDriver	ResourceModel__vslot24	SAME-FLOW				
+GLDriver	ResourceModel__vslot29	SAME-FLOW				
+GLDriver	ResourceModel__vslot22	SAME-FLOW				
+GLDriver	ValueKey__swapSources12	SAME-FLOW				
+GLDriver	ExprRecordTable__hashByValueNumber	SAME-FLOW				
+GLDriver	ExprRecordTable__eqByValueNumber	SAME-FLOW				
+GLDriver	ExprRecordTable__eqByExpr	SAME-FLOW				
+GLDriver	KeyLaneTable__hashByOpcode	SAME-FLOW				
+GLDriver	returnZero_172dfc	SAME-FLOW				
+GLDriver	Compiler__nextValueNumber	SAME-FLOW				
+GLDriver	Compiler__nextNegativeValueNumber	SAME-FLOW				
+GLDriver	Compiler__peekValueNumber	SAME-FLOW				
+GLDriver	Compiler__resetValueNumbers	SAME-FLOW				
+GLDriver	returnZero_172f24	SAME-FLOW				
+GLDriver	noop_172fb0	SAME-FLOW				
+GLDriver	noop_172fb4	SAME-FLOW				
+GLDriver	ValueKey__computeSwizzleTo	SAME-FLOW				
+GLDriver	IRInst__isCndFloatOp	SAME-FLOW				
+GLDriver	Ptr__equalNonNull	SAME-FLOW				
+GLDriver	IROperand__copyRegisterAndSelect	SAME-FLOW				
+GLDriver	ValueKey__callTargetHook12c	SAME-FLOW				
+GLDriver	noop_1762bc	SAME-FLOW				
+GLDriver	signToCompareCode	SAME-FLOW				
+GLDriver	ValueKey__sourceWordIs4	SAME-FLOW				
+GLDriver	ValueKey__sourceKindIs1	SAME-FLOW				
+GLDriver	ValueKey__sourceKindIs4	SAME-FLOW				
+GLDriver	ValueKey__compareValueNumbers	SAME-FLOW				
+GLDriver	Opcode__isF9	SAME-FLOW				
+GLDriver	FudoPs__vslot11_isNotType2Or5	SAME-FLOW				
+GLDriver	ValueKey__lanesAreUnset	SAME-FLOW				
+GLDriver	ValueKey__valueNumbersRelated	SAME-FLOW				
+GLDriver	IRInst__isOpcode8bOr8c	SAME-FLOW				
+GLDriver	ValueKey__foldMaxOfNegatedPair	SAME-FLOW				
+GLDriver	ValueKey__foldMinOfNegatedPair	SAME-FLOW				
+GLDriver	compareIntsAscending	SAME-FLOW				
+GLDriver	R520SchedModel__vslot2_reset	DIFFERENT	189628	(fn PackState__reset)	stock-only site	
+GLDriver	R300SchedModel__vslot15	SAME-FLOW				
+GLDriver	R300VSchedModel__vslot2_reset	SAME-FLOW				
+GLDriver	FudoChip__vslot2	SAME-FLOW				
+GLDriver	R520SchedModel__vslot22	SAME-FLOW				
+GLDriver	TypedValueArray__init	SAME-FLOW				
+GLDriver	ArenaObject__freeBuffer	SAME-FLOW				
+GLDriver	Arena__free	SAME-FLOW				
+GLDriver	Arena__alloc	SAME-FLOW				
+GLDriver	Arena__allocZeroed	SAME-FLOW				
+GLDriver	DList__isEmpty	SAME-FLOW				
+GLDriver	DListNode__unlinkAndDelete	SAME-FLOW				
+GLDriver	DList__insertBefore	SAME-FLOW				
+GLDriver	DList__insertAfter	SAME-FLOW				
+GLDriver	DList__initSentinel	SAME-FLOW				
+GLDriver	DListNode__clear	DIFFERENT	194018	(fn DList__initSentinel)	stock-only site	
+GLDriver	DListNode__clear	DIFFERENT	193ff8/1aced0 indirect	UNRESOLVED:r3	TOP	TOP
+GLDriver	DList__unlink	SAME-FLOW				
+GLDriver	Vector__removeAt	SAME-FLOW				
+GLDriver	Vector__elementRefGrow	UNRESOLVED	19427c/1ab3f8 (fn Arena__alloc)	UNRESOLVED:r4	TOP	TOP
+GLDriver	Vector__insertAt	UNRESOLVED	194310/1ab48c (fn Vector__elementRefGrow)	UNRESOLVED:r4	TOP	TOP
+GLDriver	HashTableIterator__begin	SAME-FLOW				
+GLDriver	disjointSetFindRoot	SAME-FLOW				
+GLDriver	storeIndexedWord	SAME-FLOW				
+GLDriver	psnOutputScaleCode	SAME-FLOW				
+GLDriver	anyEnabledLaneSelectsW	SAME-FLOW				
+GLDriver	anyEnabledLaneSelectsXyz	SAME-FLOW				
+GLDriver	lanesToRgbMask	UNPAIRED				
+GLDriver	packSourceModifier	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot6_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot8_returnsTrue	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot3_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot9_getRecordBufferWords	SAME-FLOW				
+GLDriver	psnLiteralAddressFromRegisterWord	SAME-FLOW				
+GLDriver	R300MachineAssembler__callSlot65	SAME-FLOW				
+GLDriver	R300MachineAssembler__declareNodeRegistersThunk	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot2_exceedsInstructionLimit	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot38_returnsFalse	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot36_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot39_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot40_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot41_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot42_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot29_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot43_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot44_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__callSlot14	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot16_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot19_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot20_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot21_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__vslot22_noOp	SAME-FLOW				
+GLDriver	R300MachineAssembler__initNopAluRecord	SAME-FLOW				
+GLDriver	R300MachineAssembler__setRsColorFields	SAME-FLOW				
+GLDriver	R300MachineAssembler__setRsTexCoordFields	SAME-FLOW				
+GLDriver	R300MachineAssembler__alphaSelectForSrcpComponent	SAME-FLOW				
+GLDriver	R300MachineAssembler__alphaSelectForAlphaSource	SAME-FLOW				
+GLDriver	R300MachineAssembler__alphaSelectForColorComponent	SAME-FLOW				
+GLDriver	R300MachineAssembler__setAluSourceAddresses	SAME-FLOW				
+GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	SAME-FLOW				
+GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	SAME-FLOW				
+GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	SAME-FLOW				
+GLDriver	R300MachineAssembler__trackMaxLevelAndAssemble	SAME-FLOW				
+GLDriver	R300MachineAssembler__create	SAME-FLOW				
+GLDriver	maxSigned	SAME-FLOW				
+GLDriver	R300VMachineAssembler__finishProgram	SAME-FLOW				
+GLDriver	R300VMachineAssembler__clearInstructionByte3	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot_noOp_19a508	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot_noOp_19a50c	SAME-FLOW				
+GLDriver	R300VMachineAssembler__clearCurrentInstruction	SAME-FLOW				
+GLDriver	opcodeInfoIsVsFlagBit2	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot49_advanceInstruction	SAME-FLOW				
+GLDriver	copyLaneWord	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot16_noOp	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot18_callSlot14	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot19_callSlot14	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot43_beginLoop	SAME-FLOW				
+GLDriver	R300VMachineAssembler__appendControlFlowEntry	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot46_leaveLoop	SAME-FLOW				
+GLDriver	R300VMachineAssembler__vslot42_noOp	SAME-FLOW				
+GLDriver	R300VMachineAssembler__create	SAME-FLOW				
+GLDriver	R520VMachineAssembler__vslot33_noOp	SAME-FLOW				
+GLDriver	R520VMachineAssembler__create	SAME-FLOW				
+GLDriver	psnPackedNegateMask	SAME-FLOW				
+GLDriver	ilSkipRelativeAddressWords	UNRESOLVED	19ecb8/1b8a48 (fn ilSourceOperandWordCount)	UNRESOLVED:r3	TOP	TOP
+GLDriver	FudoPs__vslot96_installHardwareTables	SAME-FLOW				
+GLDriver	R520MachineAssembler__setRsColorFields	SAME-FLOW				
+GLDriver	R520MachineAssembler__setRsTexCoordFields	SAME-FLOW				
+GLDriver	R520MachineAssembler__clearCurrentRecord	SAME-FLOW				
+GLDriver	R520MachineAssembler__initNopAluRecord	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot59_selectForSrcpSwizzle	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot60_selectForSrcpComponent	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot61_selectForAlphaSource	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot62_selectForSourceSwizzle	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot64_selectForColorComponent	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot63_selectForAlphaComponent	SAME-FLOW				
+GLDriver	R520MachineAssembler__setAluSourceAddresses	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot77_setRecordByteB	SAME-FLOW				
+GLDriver	R520MachineAssembler__writeHeaderRecord	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot9_getRecordWordsUsed	SAME-FLOW				
+GLDriver	R520MachineAssembler__vslot80_setRecordByte9	SAME-FLOW				
+GLDriver	R520MachineAssembler__create	SAME-FLOW				
+GLDriver	LoopFooter__getKindName	UNPAIRED				
+GLDriver	LoopHeader__dtor	UNPAIRED				
+GLDriver	LoopHeader__deleting_dtor	UNPAIRED				
+GLDriver	LoopFooter__dtor	UNPAIRED				
+GLDriver	LoopFooter__deleting_dtor	UNPAIRED				
+GLDriver	LoopRegister__dtor	UNPAIRED				
+GLDriver	LoopRegister__deleting_dtor	UNPAIRED				
+GLDriver	LoopIndexedSet__dtor	UNPAIRED				
+GLDriver	LoopIndexedSet__deleting_dtor	UNPAIRED				
+GLDriver	LoopIndexedConstSet__dtor	UNPAIRED				
+GLDriver	LoopIndexedConstSet__deleting_dtor	UNPAIRED				
+GLDriver	LoopIndexedInputSet__dtor	UNPAIRED				
+GLDriver	LoopIndexedInputSet__deleting_dtor	UNPAIRED				
+GLDriver	LoopIndexedOutputSet__dtor	UNPAIRED				
+GLDriver	LoopIndexedOutputSet__deleting_dtor	UNPAIRED				
