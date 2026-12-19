@@ -712,3 +712,5 @@
 710	__ZSt20__throw_out_of_rangePKc	97c12fb0	1640	108	p	v
 711	__ZNSsD4Ev	97c13a3c	b7000	92	p	v
 712	__ZNSsC1IPKcEET_S2_RKSaIcE	97c16930	ba550	4	pppp	v
+713	TGenericLinker__getActiveUniform	97bb8450	494f0	192	pnnpppp	v
+714	TGenericLinker__getActiveAttrib	97bb85bc	497b0	188	pnnpppp	v

@@ -3,7 +3,7 @@ cd $HOME/rung3/fnf_F
 while ps auxww | grep -E "[r]un_glp354" > /dev/null; do sleep 60; done
 low=0
 while [ $low -lt 3 ]; do
-  n=$(ps auxww | grep -E "[f]nfuzz" | grep -vE "sh |gdb" | grep -E "tsv" | wc -l | tr -d ' ')
+  n=$(ps -axww -o pid,ppid,command | grep -E "[f]nfuzz" | grep -vE "sh |gdb|\(fnfuzz" | grep -E "tsv" | awk '{p[$1]=1; q[$1]=$2} END{c=0; for(i in p) if(!(q[i] in p)) c++; print c}')
   if [ "$n" -lt 3 ]; then low=$((low+1)); else low=0; fi
   sleep 20
 done
