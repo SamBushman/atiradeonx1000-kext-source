@@ -120,6 +120,11 @@ DOCT={l.split('\t')[1] for l in open(W+'proof_inputs/documented_behaviour_tested
 _BASE|=DOCT   # callee closed = documented-behaviour-tested (coordinator Dec 18)
 def cname(a): n=_ADDR.get(a); return n[0] if n else 'UNRESOLVED@'+a
 def callees(f): return {p.split('=')[0].lower() for s in f['stub'] for p in s.split(',')}
+SHORTROWS=set()
+for _l in open(W+'proof_inputs/extent_rerun/short_pending.tsv'):
+    _q=_l.rstrip('\n').split('\t')
+    if _l.startswith('#') or len(_q)<2 or _q[0]!='libGLProgrammability': continue
+    for _n in _ADDR.get(_q[1].lower().replace('0x',''),[]): SHORTROWS.add(_n)
 full=[]; res=[]
 cand={}
 for (r,t),f in fn.items():
@@ -138,9 +143,10 @@ while chg:
     for (r,t),f in cand.items():
         if r in acc: continue
         if not (b:=blk.get((t,f['lid']),set()))-f['hit_ns'] or all(cname(a) in base or cname(a) in acc for a in callees(f)):
+            if r in SHORTROWS: continue   # true-extent short rows (extent_rerun/short_pending.tsv) never count as a closed callee
             acc.add(r); chg=True
 for (r,t),f in sorted(cand.items()):
-    if r in acc: full.append((r,t,f))
+    if r in acc or r in SHORTROWS: full.append((r,t,f))   # a short-extent row stays listed (its evidence is real; state becomes COVERED-SHORT-EXTENT via short_pending) but is not in the callee-closed set
     else: print('STUBHELD',r,[cname(a) for a in callees(f) if not (cname(a) in base or cname(a) in acc)])
 for x in sorted(res): print('FUNC',*x, 'CRED-HELD' if x[0] in CRED and not x[4] else '')
 print('FULL',[r for r,t,f in full])

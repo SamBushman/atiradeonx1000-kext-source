@@ -1,7 +1,7 @@
 150	AliveSymbol	-	-	-	-	-
 163	GetVec4sForType	-	-	-	-	-
-199	PaReservedWord	-	-	-	-	-
 266	ParseOperand__isWriteable	-	-	-	-	-
+256	ParseSymbol__SetParseTreeType	-	-	-	-	-
 155	RemoveAllTreeNodes	-	-	-	-	-
 291	TIntermBranch__indirectNode	-	-	-	-	-
 128	TParseContext__constErrorCheck	-	-	-	-	-
@@ -30,6 +30,7 @@
 504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	-	-	-	-	-
 505	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_RKSs	-	-	-	-	-
 508	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_S2_S2_	-	-	-	-	-
+685	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0_T1_ERKS7_S9_	-	-	-	-	-
 77	_check_EOF	-	-	-	-	-
 68	_mem_FreePool	-	-	-	-	-
 615	std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	-	-	-	-	-

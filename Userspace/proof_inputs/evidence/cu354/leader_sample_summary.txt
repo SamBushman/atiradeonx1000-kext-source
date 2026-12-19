@@ -1,0 +1,5 @@
+Independent leader-set sample (H, Dec 19): F's emulator-tool sets (perf-p2 7bb367ff, 72 glprog rows) vs proof_cov.cfg over the audit extent.
+72 rows = 23 identical + 47 artifact-only + 2 real.
+ - 47 artifact-only: cfg has exactly one extra leader, the instruction after 'bcl 20,31,.+4' / bdnzl .+4 (PIC get-pc idiom); F does not count it; the extra block is always executed with the entry, so credit is not weakened.
+ - 2 real: initializeSymbolTable (cfg 48; F 81; H 82) and _InterpreterRasterOpMachine_LogicOp (cfg 25; F 39): cfg cannot resolve the inline jump tables. Both NOT-ESTABLISHED (no closed credit affected).
+Symbol-extent audit (entry to next image symbol) over all closed VERIFIED-DIFFERENTIAL rows: glprog 3 rows larger than the gap extent: ___initialize_Cplusplus (same count), __ZNSt15underflow_errorD0Ev (same count), TParseContext__error (28 blocks vs 3 credited: demoted). GLEngine 1414 closed rows: 0 differ. libGL: no closed VD rows. GLDriver/GA/VA: stripped images, only the cfg INDIRECT flag is available: none of their closed rows is flagged.
