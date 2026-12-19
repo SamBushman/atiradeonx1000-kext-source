@@ -1078,7 +1078,7 @@ int IRInst__setConstantOperand(inst, program, operandIndex, constOperand0Kind, c
   bool moreToSort;
   bool operandLess;
   undefined4 constantHandle;
-  unsigned int ghidra_home[8] = { inst, program, operandIndex, constOperand0Kind, constOperand0Value, constOperand0Word2, constOperand0Word3, constOperand0Word4 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34 (fix_home_slots) */
+  unsigned int ghidra_home[9] = { inst, program, operandIndex, constOperand0Kind, constOperand0Value, constOperand0Word2, constOperand0Word3, constOperand0Word4, constOperand0Word5 };   /* r3..r10 as spilled at entry-sp + 0x18..0x34, FOLLOWED BY the first stack argument (entry-sp + 0x38 = constOperand0Word5): operand record 0 is the six words home+12..home+0x2f (the stock passes &constOperandNKind of the stack arguments for records 1..3 and home+12 for record 0, and copies operandPtrTable[3][5]) (#375) */
   undefined1 swapByteNext;
   undefined1 swapByteCurrent;
   uint laneByte;
