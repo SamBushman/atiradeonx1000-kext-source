@@ -1,0 +1,6 @@
+ROTDIFF	gld_operand_nn	IRInst__getOperandRecord
+ROTDIFF	gld_operand_nn	IRInst__getOperandSource
+ROTDIFF	gld_operand_nn	Vector__elementRefGrow
+ROTDIFF	gld_operand_nn	Vector__insertAt
+ROTDIFF	gld_operand_nn	Arena__free
+ROTDIFF	gld_operand_nn	Arena__allocZeroed

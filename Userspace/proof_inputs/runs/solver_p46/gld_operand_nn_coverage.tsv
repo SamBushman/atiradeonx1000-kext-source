@@ -1,0 +1,7 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+100	IRInst__getOperandRecord	10	10	-	-
+101	IRInst__getOperandSource	5	5	-	-
+102	Vector__elementRefGrow	9	9	-	-
+103	Vector__insertAt	10	10	-	-
+104	Arena__free	5	5	-	-
+105	Arena__allocZeroed	3	3	-	-

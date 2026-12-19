@@ -1,0 +1,3 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b1e0
+104	Arena__free	193cc0	193cc0	88	pnnn	i
+105	Arena__allocZeroed	193e74	193e74	104	pnnn	i
