@@ -1,0 +1,4 @@
+TParseContext::error dispatch constant-folding (codegen, no behavioural difference) - H Dec 19, from F perf-p2 07fc350e disassembly.
+Stock 97b9a7c4..97b9a9b4: inlined outputMessage(EPrefixType) switch via inline 6-entry table at 97b9a82c; `lwz r0,8(r2)` at 97b9a818 always loads entry 2 (-> a850, "ERROR: "); arms a844 WARNING:, a85c INTERNAL ERROR:, a868 UNIMPLEMENTED:, a874 NOTE: have no predecessor but the table = unreachable in stock for every input.
+Rebuilt (head354 e548fc14) 0x1fb10: no bctr / no lwz r0,8(r2); direct TInfoSinkBase::append(sink,"ERROR: ") at 1fb74-1fb80. Observably identical on every input.
+Closure plan: 24 reachable blocks by real trials (chain54), 4 arms forced-arm tested stock-only (chain55 sc rows must differ 0 + covout shows the arm).
