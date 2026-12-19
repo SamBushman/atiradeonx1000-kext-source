@@ -87,3 +87,15 @@ Source: branch t13-ternary-head = 81e1eebe + 5d71681c (part_005.c executeInitial
 | libGLProgrammability sbs image (FUZZ) | 5710ea15eb8df5cc1235a45971a3c75e | G5 ~/rung3/us_e0512f27/sbs/ ; replaces 778fba0b |
 | GLDriver / GLEngine / GA / VA / libGL | unchanged vs head358 / headt13 | |
 Source: branch fix-360-repify-float-arg = t13-ternary-head + e0512f27 (part_019.c _RepifyConstantLoopSimple). Swap set ~/rung3/swap_head/headf360. Changed functions (headt13 -> headf360): arith/changed_names_360.txt (1 code: _RepifyConstantLoopSimple; 4 data-displacement-only). Supersedes the headt13 entry above.
+
+## HEAD SET = headf360 + frame-audit fixes (head3xx, Dec 19, fork G; NOT installed, NOT merged, NOT frozen)
+Swap set ~/rung3/swap_head/head3xx (`sudo sh swap_us3.sh head3xx`; md5.txt there). Built from branch tips, not a merge.
+| file | md5 | source |
+|---|---|---|
+| gld_ATIRadeonX1000GLDriver (FUZZ form = install form) | d8246b3102ebb16c37726293657d4f1c | branch gld-frame-audit-fixes 4d488007 (#371 fragmentTranslateDsl src1 slot, #373 vector arena word, #375 IRInst__setConstantOperand ghidra_home[9]); G5 ~/rung3/gld_4d488007/gld_link/ATIRadeonX1000GLDriver_renamed |
+| gleng_GLEngine | d71a28736f9af2d5781ff883c2d99458 | branch gleng-lfs372 8471b91e (#372 _LFSParserParseOperation sources at op+0x14); G5 ~/rung3/gleng_8471b91e/gleng_link/GLEngine_rebuilt |
+| libGLProgrammability.dylib (install-name) | 5062a1538434fcf1955aac678c7bd1af | branch fix-glprog-indirect-alloca af1d0d40 (on fix-360-repify-float-arg; #374 IndirectAddressHandler real alloca) |
+| libGLProgrammability sbs image (FUZZ) | ee05ed02d2e002be020cf38140661ae1 | G5 ~/rung3/us_af1d0d40/sbs/ |
+| GA / VA / libGL | 82bb0231... / 76ef8913... / 6b3df3d6... | unchanged |
+Proofs (all stock vs rebuilt on G5): #374 indaddr extraOperandCount 0..40 stock 41/41, f360 crashes N>=20, fixed 41/41; #372 lfswin head3xx == stock, f360 differs; #373 Vector__removeAt arena word: stock constant x40, f360 37 + 2 stale + 1 garbage, head3xx constant x40; #371 26 fi specs stock vs d8246b31 0 differ (r6_209 was 100/100 on f358); #375 static (every ghidra_home function audited).
+Combined window (swapwin30/31, gl2 restored+verified each time), head3xx vs headf360: exec corpus 172, arith 55, arith2 (fixed vs, runarith2v), arith3 62, arith3b 93, ffmatrix: IDENTICAL; arith4 81: row 20 d_tl_cube now equals stock (headf360 differed; fixed by the GLDriver change, proved with sets stock+one component), row 35 d_nio_inout_loop_acc differs in both heads vs stock (pre-existing, GLDriver, address-dependent output; new issue to be filed). Evidence: ~/rung3/glslcc/out/{swapwin30,31,32,33,34}.log.
