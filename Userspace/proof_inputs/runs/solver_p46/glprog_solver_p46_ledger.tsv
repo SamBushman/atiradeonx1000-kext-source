@@ -1,8 +1,6 @@
 150	AliveSymbol	-	-	-	-	-
 163	GetVec4sForType	-	-	-	-	-
-199	PaReservedWord	-	-	-	-	-
 266	ParseOperand__isWriteable	-	-	-	-	-
-256	ParseSymbol__SetParseTreeType	-	-	-	-	-
 155	RemoveAllTreeNodes	-	-	-	-	-
 291	TIntermBranch__indirectNode	-	-	-	-	-
 282	TPPStreamCompiler__generateAddressLoad	-	-	-	-	-
@@ -10,11 +8,8 @@
 127	_DecLineNumber	-	-	-	-	-
 45	_FreeCPP	-	-	-	-	-
 65	_FreeCPPStruct	-	-	-	-	-
-70	_InitScanner	-	-	-	-	-
 289	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	-	-	-	-	-
-342	_PPStreamAddLabel	-	-	-	-	-
 370	_PPStreamSortParamConstants	-	-	-	-	-
-76	_PopScope	-	-	-	-	-
 84	_ReadFromTokenStream	-	-	-	-	-
 159	_ShFinalize	-	-	-	-	-
 174	_ShGetActiveAttrib	-	-	-	-	-
@@ -27,12 +22,8 @@
 177	_ShGetPPStreamManager	-	-	-	-	-
 164	_ShGetShaderLocalParamRemapTable	-	-	-	-	-
 173	_ShGetUniformTypeInfo	-	-	-	-	-
-560	__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_	-	-	-	-	-
 419	__ZNKSs2atEm	-	-	-	-	-
-650	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm	-	-	-	-	-
 535	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	-	-	-	-	-
-500	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	-	-	-	-	-
-501	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	-	-	-	-	-
 509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	-	-	-	-	-
 507	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	-	-	-	-	-
 504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	-	-	-	-	-
@@ -42,5 +33,3 @@
 77	_check_EOF	-	-	-	-	-
 68	_mem_FreePool	-	-	-	-	-
 160	generateBuiltInSymbolTable	-	-	-	-	-
-615	std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	-	-	-	-	-
-116	yy_delete_buffer	-	-	-	-	-
