@@ -1,0 +1,250 @@
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_003.c:2146	dxtCompressImage	scratchStack4fc	1	2	scratchPtr41 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_003.c:2148	dxtCompressImage	scratchStack4fc	1	3	scratchPtr41 + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_003.c:2149	dxtCompressImage	scratchStack4fc	1	4	scratchPtr41 + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:741	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:742	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:743	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:750	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:751	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:752	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:756	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:757	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:758	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:762	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:763	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:764	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:768	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:769	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:770	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:774	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:775	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:776	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:780	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:781	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:782	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:798	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:799	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:800	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:839	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:840	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:841	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:845	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:846	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:847	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:851	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:852	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:853	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:857	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:858	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:859	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:863	gld_gatherProgramConstants	vecX	4	8	vecPtr + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:864	gld_gatherProgramConstants	vecX	4	12	vecPtr + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_004.c:865	gld_gatherProgramConstants	vecX	4	16	vecPtr + 3
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_004.c:5080	gld_sumQueryCounters	ctx	4	39028	ctx[0x261c]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_006.c:239	atifsReplayColorAlphaOps	arg1Mod	4	16	recordPtr + 3
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_006.c:6252	fragmentInstructionToIL	tempWord	24	28	tempWord[6]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_009.c:3842	extvsComputeStateKey	shader	4	492	shader[0x7a]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_013.c:3512	arbfpFetchParameterValue	matrixCopy	16	20	outCursor + 4
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_013.c:5445	ffvpEmitFogExp2	programBuilder	4	5668	programBuilder[0x588]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:1087	ffvpEmitBlendedEyePosition	blendTemp3Reg	36	44	tempReg3Cursor + 10
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:2575	ffvpEmitDirectionalLight	tempB	4	41	tempBPtr + 0x28
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:2746	ffvpEmitDirectionalLight	tempB	4	41	tempBPtr + 0x28
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3367	ffvpEmitLight	tempE	4	8	*(int *)((int)specTempOperand + 4)
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3367	ffvpEmitLight	tempE	4	4	(int)specTempOperand + 4)
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3392	ffvpEmitLight	tempE	4	8	*(int *)((int)specTempOperand + 4)
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3392	ffvpEmitLight	tempE	4	4	(int)specTempOperand + 4)
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3411	ffvpEmitLight	tempG	4	41	tempOperandCursor + 0x28
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3426	ffvpEmitLight	tempGReg	4	44	tempRegCursor + 10
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3508	ffvpEmitLight	tempE	4	5	specTempOperand + 4
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3509	ffvpEmitLight	tempE	4	25	specTempOperand + 0x18
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3683	ffvpEmitLight	tempG	4	41	tempOperandCursor + 0x28
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3684	ffvpEmitLight	tempGReg	4	44	lightRecCursorE + 10
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3704	ffvpEmitLight	tempGReg	4	8	lightRecCursorE + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_014.c:3705	ffvpEmitLight	tempGReg	4	44	selectPtr + 10
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_014.c:4180	ffvpEmitFogLinear	programBuilder	4	5668	programBuilder[0x588]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_014.c:4382	ffvpEmitFogExp	programBuilder	4	5668	programBuilder[0x588]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_015.c:1384	gld_scalePointSizeToPixels	glContext	4	36	glContext[8]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_016.c:4814	gld_emitFormatConvertTokens	operandTokens	4	8	cursor + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_016.c:8111	gld_decodeProgramInterface	inputEnableFlags	16	81	cursor2[0x50]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_017.c:7352	psnDecAllocateTempsAndCompact	freeTempCount	4	12	freeTempStack[2]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1280	ilAssembleProgram	inputMaskWords	24	4132	cursor4[0x408]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1288	ilAssembleProgram	maskScratchA	64	68	maskCursorA[0x10]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1693	ilAssembleProgram	dclTableHead	8	9	maskSource + 8
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1720	ilAssembleProgram	dclTableHead	8	513	maskSource + 0x200
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1738	ilAssembleProgram	initRegsDst	16	36	cursor3[8]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1741	ilAssembleProgram	compileMaskLow	32	36	maskCopyDst[8]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1758	ilAssembleProgram	outputEntryNumbers	3	13	outputEntryCursor + 0xc
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1927	ilAssembleProgram	outputEntryTable	1	2	outputEntryBase + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:1929	ilAssembleProgram	outputEntryTable	1	13	outputEntryBase + 0xc
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:2872	ilRewriteForTextureState	depthTextureMode	64	68	scanCursor[0x10]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:2959	ilRewriteForTextureState	constBankDirty	24	4132	scanCursor[0x408]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3229	ilRewriteForTextureState	constBankDirty	24	28	scanCursor + 6
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3241	ilRewriteForTextureState	constBankDirty	24	28	scanCursor + 6
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3462	ilRewriteForTextureState	perOutputFlags	20	68	arrayCursor + 0x10
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3475	ilRewriteForTextureState	perOutputFlags	20	7852	arrayCursor[0x7aa]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3539	ilRewriteForTextureState	constBankDirtyB	24	36	ilTokens[8]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3610	ilRewriteForTextureState	perOutputFlags	20	36	arrayCursor + 8
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:3655	ilRewriteForTextureState	perOutputFlags	20	24	arrayCursor[5]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:5289	vsdisPrintOutputMapping	componentLetters	12	17	componentCursorA + 0x10
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:5290	vsdisPrintOutputMapping	componentLetters	12	13	componentCursorA + 0xc
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_018.c:5313	vsdisPrintOutputMapping	componentText0	64	65	componentTextCursor + 0x40
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_025.c:1867	ConstRecord__findInTable	constTables	4	20	constTables[4]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_026.c:5396	Program__translateILStream	program	4	12	program[2]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_026.c:5404	Program__translateILStream	program	4	24	program[5]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_026.c:5405	Program__translateILStream	program	4	12	program[2]
+DIRECT	ATIRadeonX1000GLDriver/ppc/part_037.c:160	Program__insertPhiNodes	program	4	20	program[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_039.c:1275	KhanVs__vslot59_tryEncodeSourceConstant	constLane0	4	8	valueCursor + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_044.c:9936	Scheduler__addOperandDependencyEdges	producerLaneMask	4	12	maskCursor + 2
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_044.c:9994	Scheduler__addOperandDependencyEdges	producerLaneMask	4	8	maskCursor + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2324	ValueKey__foldCompareOfFloatConstants	operandClasses	8	148	loopPtr5 + 0x24
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2327	ValueKey__foldCompareOfFloatConstants	operandClasses	8	312	loopPtr5[0x4d]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2330	ValueKey__foldCompareOfFloatConstants	operandClasses	8	316	loopPtr5[0x4e]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2333	ValueKey__foldCompareOfFloatConstants	operandClasses	8	320	loopPtr5[0x4f]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2340	ValueKey__foldCompareOfFloatConstants	operandClasses	8	336	loopPtr5[0x53]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:2435	ValueKey__foldCompareAgainstZero	laneResults	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_047.c:3066	ValueKey__mixLiteralSources	literalCountByOperand	16	388	loopPtr6 + 0x60
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:1251	ValueKey__replaceWithLaneConstants	negatedConstants	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:1263	ValueKey__replaceWithLaneConstants	negatedConstants	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:1287	ValueKey__replaceWithLaneConstants	negatedConstants	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:1319	ValueKey__replaceWithLaneConstants	negatedConstants	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:2397	ValueKey__foldMulOfConstants	laneProducts	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:2421	ValueKey__foldMulOfConstants	laneProducts	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_048.c:2446	ValueKey__foldMulOfConstants	laneProducts	4	8	loopPtr2 + 1
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3471	PackState__buildSlotTable	slotUseCounts	12	16	loopPtr3[3]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3522	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3523	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3527	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3532	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3533	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3537	PackState__buildSlotTable	slotUseCounts	12	20	loopPtr3[4]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_049.c:3610	PackState__countFreeSlots	slotTable	12	16	loopPtr[3]
+ALIAS	ATIRadeonX1000GLDriver/ppc/part_050.c:271	FudoPs__vslot59_tryEncodeSourceConstant	constLane0	4	8	loopPtr2 + 1
+ALIAS	GLEngine/ppc/part_002.c:4963	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:4980	_gleBuildVertexFuncNO	functionId	4	8	srcCursor2ThenPreviousEmitCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:4982	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:5020	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart[1]
+ALIAS	GLEngine/ppc/part_002.c:5021	_gleBuildVertexFuncNO	functionId	4	12	srcCursorThenDstCursorThenBodyStart[2]
+ALIAS	GLEngine/ppc/part_002.c:5022	_gleBuildVertexFuncNO	functionId	4	16	srcCursorThenDstCursorThenBodyStart + 3
+ALIAS	GLEngine/ppc/part_002.c:5023	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:5035	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart[1]
+ALIAS	GLEngine/ppc/part_002.c:5036	_gleBuildVertexFuncNO	functionId	4	12	srcCursorThenDstCursorThenBodyStart[2]
+ALIAS	GLEngine/ppc/part_002.c:5037	_gleBuildVertexFuncNO	functionId	4	16	srcCursorThenDstCursorThenBodyStart[3]
+ALIAS	GLEngine/ppc/part_002.c:5038	_gleBuildVertexFuncNO	functionId	4	20	srcCursorThenDstCursorThenBodyStart + 4
+ALIAS	GLEngine/ppc/part_002.c:5039	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:5043	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:5047	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart + 1
+ALIAS	GLEngine/ppc/part_002.c:5059	_gleBuildVertexFuncNO	functionId	4	8	srcCursorThenDstCursorThenBodyStart[1]
+ALIAS	GLEngine/ppc/part_002.c:5060	_gleBuildVertexFuncNO	functionId	4	12	srcCursorThenDstCursorThenBodyStart[2]
+ALIAS	GLEngine/ppc/part_002.c:5061	_gleBuildVertexFuncNO	functionId	4	16	srcCursorThenDstCursorThenBodyStart + 3
+ALIAS	GLEngine/ppc/part_002.c:5071	_gleBuildVertexFuncNO	functionId	4	8	srcCursor2ThenPreviousEmitCursor[1]
+ALIAS	GLEngine/ppc/part_002.c:5072	_gleBuildVertexFuncNO	functionId	4	12	srcCursor2ThenPreviousEmitCursor + 2
+ALIAS	GLEngine/ppc/part_002.c:5077	_gleBuildVertexFuncNO	functionId	4	8	srcCursor2ThenPreviousEmitCursor[1]
+ALIAS	GLEngine/ppc/part_002.c:5078	_gleBuildVertexFuncNO	functionId	4	12	srcCursor2ThenPreviousEmitCursor + 2
+ALIAS	GLEngine/ppc/part_002.c:5085	_gleBuildVertexFuncNO	functionId	4	8	srcCursor2ThenPreviousEmitCursor[1]
+ALIAS	GLEngine/ppc/part_002.c:5086	_gleBuildVertexFuncNO	functionId	4	12	srcCursor2ThenPreviousEmitCursor + 2
+ALIAS	GLEngine/ppc/part_002.c:5091	_gleBuildVertexFuncNO	functionId	4	8	srcCursor2ThenPreviousEmitCursor[1]
+ALIAS	GLEngine/ppc/part_002.c:5092	_gleBuildVertexFuncNO	functionId	4	12	srcCursor2ThenPreviousEmitCursor + 2
+ALIAS	GLEngine/ppc/part_002.c:5105	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:5128	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:5205	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:5215	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:5223	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_002.c:5235	_gleBuildVertexFuncNO	functionId	4	8	attribDescriptorCursor + 1
+ALIAS	GLEngine/ppc/part_033.c:2065	_glArrayElement_Comp	attributeByteSizes	4	8	sizeSlotCursor + 1
+ALIAS	GLEngine/ppc/part_033.c:3197	_gleDrawArraysOrElements_Comp	arrayByteSizes	4	8	dstCursor2 + 1
+ALIAS	GLEngine/ppc/part_044.c:2093	_gleVtxLightRGBAFront_body	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2094	_gleVtxLightRGBAFront_body	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2129	_gleVtxLightRGBAFront_body	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2130	_gleVtxLightRGBAFront_body	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2314	_gleVtxLightRGBABack_body	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2315	_gleVtxLightRGBABack_body	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2350	_gleVtxLightRGBABack_body	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2351	_gleVtxLightRGBABack_body	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2544	_gleVtxLightSpecRGBAFront	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2545	_gleVtxLightSpecRGBAFront	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2572	_gleVtxLightSpecRGBAFront	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2573	_gleVtxLightSpecRGBAFront	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2611	_gleVtxLightSpecRGBAFront	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2612	_gleVtxLightSpecRGBAFront	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2861	_gleVtxLightSpecRGBABack	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2862	_gleVtxLightSpecRGBABack	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2889	_gleVtxLightSpecRGBABack	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2890	_gleVtxLightSpecRGBABack	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:2928	_gleVtxLightSpecRGBABack	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:2929	_gleVtxLightSpecRGBABack	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3368	_gleVtxLightRGBAFrontPtr	eyePositionX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3369	_gleVtxLightRGBAFrontPtr	eyePositionX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3404	_gleVtxLightRGBAFrontPtr	eyePositionX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3405	_gleVtxLightRGBAFrontPtr	eyePositionX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3593	_gleVtxLightRGBABackPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3594	_gleVtxLightRGBABackPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3629	_gleVtxLightRGBABackPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3630	_gleVtxLightRGBABackPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3832	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3833	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3861	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3862	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:3900	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:3901	_gleVtxLightSpecRGBAFrontPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:4152	_gleVtxLightSpecRGBABackPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:4153	_gleVtxLightSpecRGBABackPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:4180	_gleVtxLightSpecRGBABackPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:4181	_gleVtxLightSpecRGBABackPtr	eyeX	4	12	eyePosition[2]
+ALIAS	GLEngine/ppc/part_044.c:4219	_gleVtxLightSpecRGBABackPtr	eyeX	4	8	eyePosition[1]
+ALIAS	GLEngine/ppc/part_044.c:4220	_gleVtxLightSpecRGBABackPtr	eyeX	4	12	eyePosition[2]
+ALIAS	libGLProgrammability/ppc/part_001.c:2285	_FindHashLoc	firstSlot	4	8	visitedCursor + 1
+ALIAS	libGLProgrammability/ppc/part_003.c:4285	TIntermediate__addConversion	newNodeSlot	4	100	nodeTemp + 0x18
+ALIAS	libGLProgrammability/ppc/part_003.c:4299	TIntermediate__addConversion	newNodeSlot	4	100	nodeTemp + 0x18
+ALIAS	libGLProgrammability/ppc/part_003.c:4316	TIntermediate__addConversion	newNodeSlot	4	100	nodeTemp + 0x18
+ALIAS	libGLProgrammability/ppc/part_003.c:4322	TIntermediate__addConversion	newNodeSlot	4	100	nodeTemp + 0x18
+ALIAS	libGLProgrammability/ppc/part_003.c:4463	TIntermediate__addConversion	newNodeSlot	4	8	nodeTemp[1]
+ALIAS	libGLProgrammability/ppc/part_003.c:4465	TIntermediate__addConversion	newNodeSlot	4	16	nodeTemp[3]
+ALIAS	libGLProgrammability/ppc/part_003.c:4466	TIntermediate__addConversion	newNodeSlot	4	20	nodeTemp[4]
+ALIAS	libGLProgrammability/ppc/part_003.c:4467	TIntermediate__addConversion	newNodeSlot	4	24	nodeTemp[5]
+ALIAS	libGLProgrammability/ppc/part_003.c:4468	TIntermediate__addConversion	newNodeSlot	4	28	nodeTemp[6]
+ALIAS	libGLProgrammability/ppc/part_003.c:4469	TIntermediate__addConversion	newNodeSlot	4	32	nodeTemp[7]
+ALIAS	libGLProgrammability/ppc/part_003.c:4470	TIntermediate__addConversion	newNodeSlot	4	36	nodeTemp[8]
+ALIAS	libGLProgrammability/ppc/part_003.c:4471	TIntermediate__addConversion	newNodeSlot	4	12	nodeTemp[2]
+ALIAS	libGLProgrammability/ppc/part_003.c:4472	TIntermediate__addConversion	newNodeSlot	4	44	nodeTemp[10]
+ALIAS	libGLProgrammability/ppc/part_003.c:4473	TIntermediate__addConversion	newNodeSlot	4	40	nodeTemp[9]
+ALIAS	libGLProgrammability/ppc/part_003.c:4475	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4477	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4479	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4481	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4483	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4484	TIntermediate__addConversion	newNodeSlot	4	48	nodeTemp[0xb]
+ALIAS	libGLProgrammability/ppc/part_003.c:4485	TIntermediate__addConversion	newNodeSlot	4	52	nodeTemp[0xc]
+ALIAS	libGLProgrammability/ppc/part_003.c:4487	TIntermediate__addConversion	newNodeSlot	4	56	nodeTemp[0xd]
+ALIAS	libGLProgrammability/ppc/part_003.c:4490	TIntermediate__addConversion	newNodeSlot	4	388	nodeTemp + 0x60
+ALIAS	libGLProgrammability/ppc/part_011.c:3456	TIntermAggregate__compileNode	opHeaderAndFlags	8	24	srcSlotCursor[5]
+ALIAS	libGLProgrammability/ppc/part_011.c:3457	TIntermAggregate__compileNode	opHeaderAndFlags	8	20	srcSlotCursor[4]
+ALIAS	libGLProgrammability/ppc/part_011.c:3458	TIntermAggregate__compileNode	opHeaderAndFlags	8	12	srcSlotCursor + 2
+ALIAS	libGLProgrammability/ppc/part_011.c:3479	TIntermAggregate__compileNode	opHeaderAndFlags	8	24	srcSlotCursor[5]
+ALIAS	libGLProgrammability/ppc/part_011.c:3480	TIntermAggregate__compileNode	opHeaderAndFlags	8	20	srcSlotCursor[4]
+ALIAS	libGLProgrammability/ppc/part_011.c:3481	TIntermAggregate__compileNode	opHeaderAndFlags	8	12	srcSlotCursor + 2
+ALIAS	libGLProgrammability/ppc/part_011.c:3501	TIntermAggregate__compileNode	opHeaderAndFlags	8	16	srcSlotCursor[3]
+ALIAS	libGLProgrammability/ppc/part_011.c:3502	TIntermAggregate__compileNode	opHeaderAndFlags	8	12	srcSlotCursor[2]
+ALIAS	libGLProgrammability/ppc/part_012.c:843	TPPStreamCompiler__newIndirectOperandFromConstant	chunkWord0	4	324	laneCursor[0x50]
+ALIAS	libGLProgrammability/ppc/part_012.c:847	TPPStreamCompiler__newIndirectOperandFromConstant	chunkWord0	4	292	laneCursor[0x48]
+ALIAS	libGLProgrammability/ppc/part_012.c:848	TPPStreamCompiler__newIndirectOperandFromConstant	chunkWord0	4	8	laneCursor + 1
+DIRECT	libGLProgrammability/ppc/part_012.c:4127	TPPStreamCompiler__getOperandAsSourceVar	constantWords	16	20	constantWords[4]
+ALIAS	libGLProgrammability/ppc/part_012.c:4445	TPPStreamCompiler__copyPropagateCompilerTemp	pendingMaskXYZ	12	100	scratchPtrOrWord[0x18]
+ALIAS	libGLProgrammability/ppc/part_012.c:4449	TPPStreamCompiler__copyPropagateCompilerTemp	pendingMaskXYZ	12	20	scratchPtrOrWord[4]
+ALIAS	libGLProgrammability/ppc/part_012.c:4452	TPPStreamCompiler__copyPropagateCompilerTemp	pendingMaskXYZ	12	36	scratchPtrOrWord[8]
+ALIAS	libGLProgrammability/ppc/part_013.c:4740	_InterpreterEmulateOp	opVec	48	52	componentCursor + 0xc
+ALIAS	libGLProgrammability/ppc/part_019.c:2514	_DetectConstantLoopsSimple	src0Info	40	785	tableBase + 0x310
+ALIAS	libGLProgrammability/ppc/part_019.c:2525	_DetectConstantLoopsSimple	src0Info	40	737	tableBase + 0x2e0
+ALIAS	libGLProgrammability/ppc/part_019.c:2526	_DetectConstantLoopsSimple	src0Info	40	833	tableBase + 0x340
+ALIAS	libGLProgrammability/ppc/part_019.c:2532	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2534	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2553	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2554	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2573	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2575	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2577	_DetectConstantLoopsSimple	src0Info	40	961	tableBase + 0x3c0
+ALIAS	libGLProgrammability/ppc/part_019.c:2915	_UnrollConstantLoopsSimple	countInfoRegister	4	260	tableBase + 0x40
+ALIAS	libGLProgrammability/ppc/part_019.c:2916	_UnrollConstantLoopsSimple	countInfoRegister	4	500	tableBase + 0x7c
+ALIAS	libGLProgrammability/ppc/part_019.c:2917	_UnrollConstantLoopsSimple	countInfoRegister	4	8	tableBase + 1
+ALIAS	libGLProgrammability/ppc/part_026.c:793	___frame_state_for	stackContext	448	488	fsEntryCursor[0x1e7]
+ALIAS	libGLProgrammability/ppc/part_026.c:796	___frame_state_for	stackContext	448	481	fsEntryCursor + 0x1e0
+DIRECT	libGLProgrammability/ppc/part_027.c:2183	TIntermConstantUnion__getAsConstantUnion	cols	4	20	cols [4]

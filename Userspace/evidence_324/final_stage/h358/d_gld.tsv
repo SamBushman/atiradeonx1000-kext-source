@@ -1,0 +1,5 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+_gldUpdateDispatch	STREAM	708	708	3	addi r2,r2,0x840 | addi r2,r2,0x890
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,0x6fd4(r12) | lwz r12,0x6f84(r12)
+fragmentInstructionToIL	SIZE	1952	1932	379	mr r23,r3 | mr r24,r3
+gld_buildHardwareStateBuffer	STREAM	56	56	4	addi r2,r2,0x7840 | addi r2,r2,0x7890

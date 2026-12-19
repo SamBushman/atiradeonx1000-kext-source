@@ -1,0 +1,10 @@
+04:04:49 swap -> head358
+108_bi_common.frag rc=0 render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+sm.frag rc=0 render fnv bbbca5c5 min 37 226 240 255 max 37 226 240 255 center 25e2f0ff glerror 0000
+m12.frag rc=0 render fnv bbbca5c5 min 37 226 240 255 max 37 226 240 255 center 25e2f0ff glerror 0000
+m14.frag rc=0 render fnv 79b84dc5 min 37 255 255 255 max 37 255 255 255 center 25ffffff glerror 0000
+m15.frag rc=0 render fnv 2d42fdc5 min 98 255 255 255 max 98 255 255 255 center 62ffffff glerror 0000
+./runexec.sh: line 13: 17767 Bus error               ./glslexec out/px_$SET $f >out/t1.txt 2>out/t1.err
+./runexec.sh: line 9: wait: pid 17767 is not a child of this shell
+done 172 files
+04:08:05 RESTORE VERIFIED (gl2)

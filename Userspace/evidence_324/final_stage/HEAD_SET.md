@@ -67,3 +67,6 @@ GLSL compile comparison stock vs head355b: Tests/userspace/glsl_cc/RESULT.md (17
 
 ## Catch-frame harness (Dec 19, fork G): Tests/userspace/catchframe/
 cov17 (current, ~/rung3/g181_g1/fnfuzz_stubfn_cov17) md5 c6c4a6f9c687102ae0343ac3ede88107 (source fnfuzz_stubfn_cov17.c there; earlier md5s ee04cc8d... / 00adc05a... superseded); libcatchframe.dylib fe8b05461d15960553b6a31737830c79. Rule: catch-frame rows are compared on caught / covout / status / r3, NEVER on trace/digest/call counts across different images (shared eh object list order artifact, README). No pad credit until H ingests under that rule.
+
+## #358 fix set (Dec 19, not installed; G5 ~/rung3/swap_head/head358)
+head355b with only the GLDriver replaced: ~/rung3/gld_f358/gld_link/ATIRadeonX1000GLDriver_renamed md5 7b1e5f114ff913ba942d148336be875e, branch fix-358-fpil-tempword (parent 04c0d05b, g324-nonull-flag). Stream diff vs 2f9b2c2f: 4,466/4,470 SAME; fragmentInstructionToIL is the only code change (h358/changed_names.txt). Proof and the frame-local audit: Userspace/evidence_324/final_stage/h358/README.md. Head is NOT frozen: this supersedes GLDriver 2f9b2c2f once H ingests.
