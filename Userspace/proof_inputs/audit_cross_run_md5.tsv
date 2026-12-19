@@ -122,7 +122,6 @@ GLDriver	LoopIndexedOutputSet__deleting_dtor	VERIFIED-DIFFERENTIAL	tier2-stream-
 GLDriver	LoopIndexedOutputSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopIndexedSet__deleting_dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	LoopIndexedSet__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
-GLDriver	LoopInfo__init	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	LoopRegister__deleting_dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	2f9b2c2f:0	0
 GLDriver	LoopRegister__dtor	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
 GLDriver	MachineCodeWriter__accumulateStats	VERIFIED-DIFFERENTIAL	tier2-stream-identical	bb5744bd:0	0
