@@ -2261,6 +2261,16 @@ loopStoreResultOperand:
       fieldIndex = **(int **)(rightOperand + 4);
       ParseSymbol__CatName(leftSymbol,".");
       fieldType = *(int **)(*(int *)(structTypeFields + 4) + fieldIndex * 8);
+      /* OpenGL 2 backport (#15, issue for d_sa_loop): s[i].m with a NON-constant i selects a member of an array of uniform structures. The members are separate
+       * uniforms (s[0].a, s[0].w, s[1].a, ...), not one indexable register array, so indirect addressing would read the wrong registers (head3xx2 reflected no
+       * uniform at all and the shader read unset storage). Diagnose it instead of compiling silent garbage. */
+      if ((*(int *)(this + 0x34) != 0) && gl2_vtableHas(*(unsigned char **)(this + 0x34),(int)TIntermBinary__getAsBinaryNode) &&
+          (*(int *)(*(int *)(this + 0x34) + 0x30) == 0x2e) &&
+          gl2_isUniformChain(*(unsigned char **)(*(int *)(this + 0x34) + 0x34))) {
+        TPPStreamCompiler__error
+                  (compiler,(char *)0x1,(char *)0x0,
+                   "dynamic (non-constant) indexing of an array of uniform structures is not supported",op,unusedArg6,0,zeroCallArg);
+      }
       /* OpenGL 2 backport (#15): a member of a uniform structure is a uniform (the member type itself carries no qualifier) */
       if (gl2_isUniformChain(*(unsigned char **)(this + 0x34))) {
         fieldType = (int *)gl2_uniformFieldType((unsigned char *)fieldType);
