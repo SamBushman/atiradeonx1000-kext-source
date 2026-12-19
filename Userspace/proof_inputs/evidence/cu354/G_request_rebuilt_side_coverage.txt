@@ -1,0 +1,3 @@
+Request to G (via coordinator), H Dec 19: rebuilt-side block coverage for closed glprog rows.
+Need: can the fnfuzz cov binaries place block traps in the REBUILT image (head354 e548fc14), using rebuilt block starts from its own disassembly (leader list: glprog_rebuilt_leaders_dec19.tsv, columns corpus,name,head_addr,n,leaders), for the same trials as the stock-side covout, and emit a covout with the rebuilt blocks entered? Report per row: rebuilt blocks never entered over all confirm trials (real + stock-normal trials).
+Scope: the 198 rows whose rebuilt leader count exceeds stock (glprog_rebuilt_only_block_classes_dec19.tsv), 959+20 closed rows overall if cheap.
