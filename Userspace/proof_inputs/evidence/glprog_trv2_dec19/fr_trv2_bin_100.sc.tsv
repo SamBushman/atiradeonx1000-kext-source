@@ -1,0 +1,8 @@
+#anchor	_AddAtom	97b85cd8	97b85cd8
+9006	TIntermBinary__traverse	97b97d68	97b97d68	324	pp	p
+9001	TIntermSymbol__traverse	97b97d40	97b97d40	20	pp	p
+9002	TIntermConstantUnion__traverse	97b97d54	97b97d54	20	pp	p
+9003	TIntermSelection__traverse	97b980c0	97b980c0	388	pp	p
+9004	TIntermLoop__traverse	97b98244	97b98244	388	pp	p
+9005	TIntermBranch__traverse	97b983c8	97b983c8	216	pp	p
+9007	TIntermUnary__traverse	97b97eac	97b97eac	240	pp	p

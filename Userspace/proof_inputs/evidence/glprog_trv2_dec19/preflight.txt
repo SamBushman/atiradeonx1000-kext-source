@@ -1,0 +1,3 @@
+smoke ok (out+covout) fr_trv2_bin_000.real
+smoke ok (out+covout) fr_trv2_un_111.rot
+POSTCHECK ok out       48/      48 covout       48/      48 empty 0
