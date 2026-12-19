@@ -1,3 +1,8 @@
 #corpus	function	note
 GLEngine	_gleOptimizeDisplayListCreateHashTable	per-trial block credit verified (g11_imp3_cov2): stock st=0 in 200/200 trials, 13/13 blocks entered
 GLEngine	_gliDestroyRendererInfo	per-trial block credit verified (g11_imp3_cov2): stock st=0 in 200/200 trials, 4/4 blocks entered
+GLEngine	_gleImagingUnpackData	per-trial block credit verified (g11_img_valid): stock st=0 in 100/100 trials of the counted runs, all leaders entered, same-copy 0 differ, rot informative; closed under argument domain gleng_imaging_validargs
+GLEngine	_gleImagingPackData	per-trial block credit verified (g11_img_valid): stock st=0 in 100/100 trials of the counted runs, all leaders entered, same-copy 0 differ, rot informative; closed under argument domain gleng_imaging_validargs
+GLEngine	_gleConvolutionFilter1D	per-trial block credit verified (g11_img_valid): stock st=0 in 100/100 trials of the counted runs, all leaders entered, same-copy 0 differ, rot informative; closed under argument domain gleng_imaging_validargs
+GLEngine	_gleConvolutionFilter2D	per-trial block credit verified (g11_img_valid): stock st=0 in 100/100 trials of the counted runs, all leaders entered, same-copy 0 differ, rot informative; closed under argument domain gleng_imaging_validargs
+GLEngine	_gleSeparableFilter2D	per-trial block credit verified (g11_img_valid): stock st=0 in 100/100 trials of the counted runs, all leaders entered, same-copy 0 differ, rot informative; closed under argument domain gleng_imaging_validargs

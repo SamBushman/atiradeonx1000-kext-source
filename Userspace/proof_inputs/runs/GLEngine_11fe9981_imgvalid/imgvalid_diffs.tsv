@@ -1,0 +1,5 @@
+ROTDIFF	g11_img_valid	_gleConvolutionFilter1D
+ROTDIFF	g11_img_valid	_gleConvolutionFilter2D
+ROTDIFF	g11_img_valid	_gleSeparableFilter2D
+ROTDIFF	g11_img_valid	_gleImagingUnpackData
+ROTDIFF	g11_img_valid	_gleImagingPackData

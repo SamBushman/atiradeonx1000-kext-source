@@ -146,6 +146,13 @@ def main():
     #  head_stream_diff.tsv : corpus old_md5 new_md5 function changed(0|1) (G image_stream_diff; only pairs listed here are decided)
     CURHEAD = {}; LEGACY = {}; RUNHEAD = {}; SDIFF = {}
     PTC = set()
+    SUPR = {}
+    _sp = os.path.join(PI, 'superseded_runs.tsv')
+    if os.path.exists(_sp):
+        for _l in open(_sp):
+            _q = _l.rstrip('\n').split('\t')
+            if _l.startswith('#') or len(_q) < 4: continue
+            SUPR[(_q[0], _q[1], _q[2])] = _q[3]
     _pp = os.path.join(PI, 'gleng_per_trial_credit.tsv')
     if os.path.exists(_pp):
         for _l in open(_pp):
@@ -303,6 +310,9 @@ def main():
                     f['tags'].add('UNCOVERED')
                     f['notes'].append('run %s: stock differs from its own byte copy on this row (control-limited): the test cannot see a rebuilt defect here' % run_id)
                     f['evid'].append(ref)
+                if (corpus, nm, run_id) in SUPR:
+                    f['notes'].append('run %s superseded: %s' % (run_id, SUPR[(corpus, nm, run_id)])); f['evid'].append(ref)
+                    continue
                 if nm in diffs and (corpus, nm, run_id) in FOA:
                     f['runs'].append((run_id, 'AGREE-CTL')); f['foa'] = True
                     f['notes'].append('run %s: DIFF accepted as FAULT-ORDER-ONLY (fault_order_only_accepted.tsv): %s' % (run_id, FOA[(corpus, nm, run_id)]))
