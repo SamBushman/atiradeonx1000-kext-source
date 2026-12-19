@@ -576,11 +576,11 @@ def main():
 
     # ---- write ledger
     with open(os.path.join(R, a.out), 'w') as o:
-        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\thead_evidence\n')
+        o.write('#corpus\tfunction\tstock_addr\tsize\tshape\tstate\tevidence_ref\tcontrol_ref\tnotes\tdiff_evidence\tstatic_class\thead_addr\tsmt_verdict\ttrace_image\thead_evidence\thead_status\n')
         for f in fn.values():
             ev = ';'.join(dict.fromkeys(f['evid']))[:600]
             o.write('\t'.join([f['corpus'], f['name'], f['addr'], f['size'], f['shape'], f['state'], ev, ';'.join(f['ctl']), ' | '.join(f['notes'])[:1400],
-                               f['diffev'], f['static'], f['head'], f['smt'], f['trace'], ','.join(sorted(x[:8] for x in f.get('evh', ())))]) + '\n')
+                               f['diffev'], f['static'], f['head'], f['smt'], f['trace'], ','.join(sorted(x[:8] for x in f.get('evh', ()))), f.get('hstat', '-')]) + '\n')
 
     # ---- scoreboard
     total = len(fn)
@@ -617,6 +617,7 @@ def main():
     L.append('**Current head in two tiers (coordinator Dec 18): %d closed on the current head with per-trial block credit verified (all glprog/GLDriver/GA/VA/libGL rows plus GLEngine static/SMT rows); %d GLEngine rows closed on the current head on RAW coverage only (g11_* runs log no per-trial stock status, so the block-credit rule is not yet checkable; same basis as their old-head closures; chain35 per-trial GLEngine stage will move or demote them). Sum = %d.**\n' % (closed - _nh - _raw, _raw, closed - _nh))
     L.append('**Two numbers: %d closed (any image identity); %d closed with evidence on the current head.** Not counted on the current head: %d rows (%d GLEngine rows proved on ea5fcb98 only and stream-identical on 11fe9981, rerun pending; %d changed functions whose old-head evidence does not carry over, re-proof pending). Rows proved on an older head whose stream is IDENTICAL on the current head count as current-head closures (note: stream-identical, rerun pending): %d rows.\n' % (closed, closed - _nh, _nh, _nh - _hs.get('changed', 0), _hs.get('changed', 0), _hs.get('identical', 0)))
     _hc = collections.Counter((f['corpus'], f.get('hstat', '-')) for f in fn.values() if f['state'] in CLOSED or f.get('hstat') == 'demoted')
+    L.append('**Closed rows by head evidence (coordinator Dec 19; ledger column head_status): ' + '; '.join('%s: re-run on the current head %d, older-head evidence only (stream-identical, rerun pending) %d' % (k, _hc.get((k, 'current'), 0), _hc.get((k, 'identical'), 0)) for k in sorted(CURHEAD)) + '.**\n')
     if CURHEAD:
         L.append('**Head identity of closed rows (issue #353; current head per corpus from head_identity.tsv):** ' + '; '.join('%s: %s' % (k, ', '.join('%s %d' % (st_, n) for (c_, st_), n in sorted(_hc.items()) if c_ == k)) for k in sorted(CURHEAD)) + '. current = evidence on the current head; identical = proved on an older head, instruction stream identical, rerun pending; undiffed = no stream diff for that pair yet; demoted = function changed.\n')
     L.append('| corpus | functions | ' + ' | '.join(STATES) + ' | closed |')
