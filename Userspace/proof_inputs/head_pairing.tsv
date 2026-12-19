@@ -571,3 +571,7 @@ GLDriver	Arena__free	nn_per_part_object	0x1aad6c	G operand-chain run: paired by 
 GLDriver	Arena__allocZeroed	nn_per_part_object	0x1ab12c	G operand-chain run: paired by NAME on the nn image
 GLDriver	LoopInfo__init	anon_head_piece	0x141138	G gld59 pair_check tier B-STRUCT (C-FAIL resolved by reading both, coordinator Dec 18: identical logic, same callees and constants, only instruction selection differs); basis: structure + behavioural differential; gld59_init3 run
 GLDriver	DList__initSentinel	nn_per_part_object	0x1ab200	G dlist run: paired by NAME on the nn image
+GLDriver	Block__dtor_ea270	nn_per_part_object	0xfd710	G ea270 run: paired by NAME on the nn image
+GLDriver	DListNode__clear	nn_per_part_object	0x1ace94	G dlist run: paired by NAME on the nn image
+GLDriver	LoopHeader__deleting_dtor	nn_per_part_object	0x1be0e0	G NULL-this batch: paired by NAME on the nn image (stock 1cdfd8)
+GLDriver	LoopFooter__deleting_dtor	nn_per_part_object	0x1be160	G NULL-this batch: paired by NAME on the nn image (stock 1ce064)
