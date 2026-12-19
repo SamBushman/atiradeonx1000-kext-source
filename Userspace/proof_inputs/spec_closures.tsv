@@ -43,3 +43,6 @@ GLEngine	_gleConvolutionFilter2D	gleng_imaging_validargs
 GLEngine	_gleSeparableFilter2D	gleng_imaging_validargs
 GLEngine	_gleImagingUnpackData	gleng_imaging_validargs
 GLEngine	_gleImagingPackData	gleng_imaging_validargs
+GLDriver	fpilTranslateSource	gld_fi_dec19
+GLDriver	fpilTranslateSourceWithSwizzle	gld_fi_dec19
+GLDriver	fragmentInstructionToIL	gld_fi_dec19

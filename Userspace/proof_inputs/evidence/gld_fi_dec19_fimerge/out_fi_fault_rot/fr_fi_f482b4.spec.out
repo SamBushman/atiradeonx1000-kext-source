@@ -1,0 +1,111 @@
+interposer: argument counts for 28 of 35 imports
+interposer: imports: malloc=1(builtin) free=1(builtin) calloc=2(builtin) io_connect_method_scalarI_scalarO=6 io_connect_method_structureI_structureO=6 io_connect_method_scalarI_structureI=6 pthread_mutex_init=2 IOConnectMapMemory=6 IOServiceOpen=4 IOServiceClose=1 IOConnectAddClient=2 pthread_mutex_destroy=1 realloc=2(builtin) pthread_mutex_unlock=1 pthread_mutex_lock=1 CFStringCreateWithCString=3 CFNotificationCenterGetDistributedCenter=0 CFDictionaryCreate=6 CFNotificationCenterPostNotification=5 CFNotificationCenterAddObserver=6 CFNotificationCenterRemoveObserver=4 pclose=1 CFNumberCreate=3 popen=2 CFRelease=1 glgProcessPixels=2 glgPixelCenters=1 glgConvertType=4 CFNumberGetValue=3 CFDictionaryGetValue=2 glpFreePPShaderToProgram=1 glpPPShaderLinearize=2 glpFreePPShaderLinearize=1 glpPPShaderToProgram=3 glpUniformToFloat=4
+interposer: WARNING 3 imports have NO argument count in /Users/bushmas/rung3/fnf_F/nargs_gld.tsv (default 8, dead registers hashed): io_connect_method_scalarI_scalarO io_connect_method_structureI_structureO io_connect_method_scalarI_structureI
+interposer: 38 stock slots, 35 rebuilt slots, 35 distinct imports
+SPEC fragmentInstructionToIL: graph spec APPLIED
+DT fragmentInstructionToIL                  trial 0 mode 0: stock st=0 r3=00000001 dg=8dd3a0c0 | rebuilt st=0 r3=00000001 dg=a787974b | args 50001000 0 1ca6c303 0 a
+DT fragmentInstructionToIL                  trial 1 mode 0: stock st=0 r3=00000001 dg=89bc5113 | rebuilt st=0 r3=00000001 dg=2298bb08 | args 50001000 5003a74c 0 1433bdce 0
+DT fragmentInstructionToIL                  trial 2 mode 0: stock st=0 r3=00000001 dg=a9161ad2 | rebuilt st=0 r3=00000001 dg=9c3f5e9f | args 50001000 3 3 3 fffffff0
+DT fragmentInstructionToIL                  trial 3 mode 0: stock st=0 r3=00000001 dg=ed02568c | rebuilt st=0 r3=00000001 dg=c5c8b4d2 | args 50001000 b 0 fffffff8 3ffff
+DT fragmentInstructionToIL                  trial 4 mode 0: stock st=0 r3=00000001 dg=c5753013 | rebuilt st=0 r3=00000001 dg=0de21195 | args 50001000 0 1 7ff 214003cd
+DT fragmentInstructionToIL                  trial 5 mode 0: stock st=0 r3=00000001 dg=00b4fe11 | rebuilt st=0 r3=00000001 dg=d1170845 | args 50001000 50077eac b 15489d18 1
+DT fragmentInstructionToIL                  trial 6 mode 0: stock st=0 r3=00000001 dg=64e308bc | rebuilt st=0 r3=00000001 dg=eccc471f | args 50001000 50075b14 0 cf0e1aa c7660e8b
+DT fragmentInstructionToIL                  trial 7 mode 0: stock st=0 r3=00000001 dg=10f82dd8 | rebuilt st=0 r3=00000001 dg=d9fef1b3 | args 50001000 0 6 1ffff 5002b350
+DT fragmentInstructionToIL                  trial 8 mode 0: stock st=0 r3=00000001 dg=cbf5d644 | rebuilt st=0 r3=00000001 dg=e95c1624 | args 50001000 80000 3 0 5006436c
+DT fragmentInstructionToIL                  trial 9 mode 0: stock st=0 r3=00000001 dg=062e1570 | rebuilt st=0 r3=00000001 dg=77c4dc09 | args 50001000 0 fffffffd a 0
+DT fragmentInstructionToIL                  trial 10 mode 0: stock st=0 r3=00000001 dg=ea7878ca | rebuilt st=0 r3=00000001 dg=4df596c2 | args 50001000 0 e 1 dc3
+DT fragmentInstructionToIL                  trial 11 mode 0: stock st=0 r3=00000001 dg=a72aefbc | rebuilt st=0 r3=00000001 dg=59f81efb | args 50001000 77610425 5e7 fffffff5 0
+DT fragmentInstructionToIL                  trial 12 mode 0: stock st=0 r3=00000001 dg=564f5f56 | rebuilt st=0 r3=00000001 dg=4886298b | args 50001000 fffffffd 10 a 0
+DT fragmentInstructionToIL                  trial 13 mode 0: stock st=0 r3=00000001 dg=02a1a5c4 | rebuilt st=0 r3=00000001 dg=1cee3544 | args 50001000 e4de26d1 59c 0 f2b6eecf
+DT fragmentInstructionToIL                  trial 14 mode 0: stock st=0 r3=00000001 dg=58d8af7e | rebuilt st=0 r3=00000001 dg=2d4d083d | args 50001000 80000000 deb9bc4d 5 4ac78006
+DT fragmentInstructionToIL                  trial 15 mode 0: stock st=0 r3=00000001 dg=38a2a670 | rebuilt st=0 r3=00000001 dg=f59222e7 | args 50001000 0 0 50016060 211833bb
+DT fragmentInstructionToIL                  trial 16 mode 0: stock st=0 r3=00000001 dg=0e73abd4 | rebuilt st=0 r3=00000001 dg=49bbcfd5 | args 50001000 9 dc65e4f6 50078950 817
+DT fragmentInstructionToIL                  trial 17 mode 0: stock st=0 r3=00000001 dg=8d743bcf | rebuilt st=0 r3=00000001 dg=4d6bfba5 | args 50001000 50077eb8 2de968ef 7dbbc680 4000
+DT fragmentInstructionToIL                  trial 18 mode 0: stock st=0 r3=00000001 dg=e67242ff | rebuilt st=0 r3=00000001 dg=1979f60b | args 50001000 2000000 ed41aed7 3fff 9
+DT fragmentInstructionToIL                  trial 19 mode 0: stock st=0 r3=00000001 dg=24e4c43b | rebuilt st=0 r3=00000001 dg=04815ec7 | args 50001000 47bcc2ff 9 1000000 8000
+DT fragmentInstructionToIL                  trial 20 mode 0: stock st=0 r3=00000001 dg=39076383 | rebuilt st=0 r3=00000001 dg=dfd79413 | args 50001000 20 e17d1b63 3 200
+DT fragmentInstructionToIL                  trial 21 mode 0: stock st=0 r3=00000001 dg=e301a35e | rebuilt st=0 r3=00000001 dg=e15f4cdf | args 50001000 7 0 fa91cf47 500032d4
+DT fragmentInstructionToIL                  trial 22 mode 0: stock st=0 r3=00000001 dg=cc1680d7 | rebuilt st=0 r3=00000001 dg=66aeb1d5 | args 50001000 648 39b10936 0 c
+DT fragmentInstructionToIL                  trial 23 mode 0: stock st=0 r3=00000001 dg=74f5efee | rebuilt st=0 r3=00000001 dg=4f2e5c30 | args 50001000 8000 50016f20 f 1bcedd9b
+DT fragmentInstructionToIL                  trial 24 mode 0: stock st=0 r3=00000001 dg=66cb46a0 | rebuilt st=0 r3=00000001 dg=d732c78a | args 50001000 a 5001c8c4 e053f1eb 5002cd0c
+DT fragmentInstructionToIL                  trial 25 mode 0: stock st=0 r3=00000001 dg=f6ad6249 | rebuilt st=0 r3=00000001 dg=9ddb7797 | args 50001000 0 4 2 4
+DT fragmentInstructionToIL                  trial 26 mode 0: stock st=0 r3=00000001 dg=707f001d | rebuilt st=0 r3=00000001 dg=ac9a54da | args 50001000 1f 65e1a3c9 0 50073388
+DT fragmentInstructionToIL                  trial 27 mode 0: stock st=0 r3=00000001 dg=f86521ae | rebuilt st=0 r3=00000001 dg=4bf0708d | args 50001000 2000000 80 5004def8 50028b00
+DT fragmentInstructionToIL                  trial 28 mode 0: stock st=0 r3=00000001 dg=578804e8 | rebuilt st=0 r3=00000001 dg=e643450e | args 50001000 100 a31ad450 fffffff0 f102f7c2
+DT fragmentInstructionToIL                  trial 29 mode 0: stock st=0 r3=00000001 dg=ff705aa4 | rebuilt st=0 r3=00000001 dg=4e439d73 | args 50001000 0 0 dd8e78b2 4
+DT fragmentInstructionToIL                  trial 30 mode 0: stock st=0 r3=00000001 dg=ba3d5b96 | rebuilt st=0 r3=00000001 dg=d6c9b908 | args 50001000 0 4 3ffff e859254f
+DT fragmentInstructionToIL                  trial 31 mode 0: stock st=0 r3=00000001 dg=0b790aeb | rebuilt st=0 r3=00000001 dg=7cdb2f2f | args 50001000 0 10 fffffff9 3fff
+DT fragmentInstructionToIL                  trial 32 mode 0: stock st=0 r3=00000001 dg=3c1cfcdb | rebuilt st=0 r3=00000001 dg=bf5bc097 | args 50001000 0 5007acec 0 fffffffc
+DT fragmentInstructionToIL                  trial 33 mode 0: stock st=0 r3=00000001 dg=3786701e | rebuilt st=0 r3=00000001 dg=0dfd9af1 | args 50001000 0 8 4bd 3
+DT fragmentInstructionToIL                  trial 34 mode 0: stock st=0 r3=00000001 dg=45a37407 | rebuilt st=0 r3=00000001 dg=ddde2a8d | args 50001000 124 3 bdd8c7cc 9272887f
+DT fragmentInstructionToIL                  trial 35 mode 0: stock st=0 r3=00000001 dg=80795c9a | rebuilt st=0 r3=00000001 dg=2ec620e6 | args 50001000 5001d3f0 3 0 0
+DT fragmentInstructionToIL                  trial 36 mode 0: stock st=0 r3=00000001 dg=37f24eb2 | rebuilt st=0 r3=00000001 dg=af02bcf4 | args 50001000 0 0 0 5
+DT fragmentInstructionToIL                  trial 37 mode 0: stock st=0 r3=00000001 dg=57dc5458 | rebuilt st=0 r3=00000001 dg=1c4fa217 | args 50001000 a6a2d417 4 a 0
+DT fragmentInstructionToIL                  trial 38 mode 0: stock st=0 r3=00000001 dg=0b91919b | rebuilt st=0 r3=00000001 dg=85638b44 | args 50001000 10 0 0 2
+DT fragmentInstructionToIL                  trial 39 mode 0: stock st=0 r3=00000001 dg=9056cb2f | rebuilt st=0 r3=00000001 dg=904417f3 | args 50001000 0 fffffff1 5 50013600
+DT fragmentInstructionToIL                  trial 40 mode 0: stock st=0 r3=00000001 dg=008e4cb0 | rebuilt st=0 r3=00000001 dg=7c1cd9b7 | args 50001000 fba 50029b08 cbe558e6 d
+DT fragmentInstructionToIL                  trial 41 mode 0: stock st=0 r3=00000001 dg=6730d20a | rebuilt st=0 r3=00000001 dg=8527ca13 | args 50001000 d b fffffff6 ea68ca85
+DT fragmentInstructionToIL                  trial 42 mode 0: stock st=0 r3=00000001 dg=1ea4bb37 | rebuilt st=0 r3=00000001 dg=83b4028e | args 50001000 24cb192 0 730b666e 800
+DT fragmentInstructionToIL                  trial 43 mode 0: stock st=0 r3=00000001 dg=4d16061a | rebuilt st=0 r3=00000001 dg=825bc1ed | args 50001000 ca6fa10 fffffff4 fffffffd 9
+DT fragmentInstructionToIL                  trial 44 mode 0: stock st=0 r3=00000001 dg=7272928a | rebuilt st=0 r3=00000001 dg=a584cedd | args 50001000 0 4 8 6
+DT fragmentInstructionToIL                  trial 45 mode 0: stock st=0 r3=00000001 dg=13c5969b | rebuilt st=0 r3=00000001 dg=c11f9d90 | args 50001000 fffffff2 0 0 f
+DT fragmentInstructionToIL                  trial 46 mode 0: stock st=0 r3=00000001 dg=0a5869d7 | rebuilt st=0 r3=00000001 dg=2914f1c7 | args 50001000 0 0 10b fffffff5
+DT fragmentInstructionToIL                  trial 47 mode 0: stock st=0 r3=00000001 dg=2ec66c81 | rebuilt st=0 r3=00000001 dg=e1f7b936 | args 50001000 0 6 8 800000
+DT fragmentInstructionToIL                  trial 48 mode 0: stock st=0 r3=00000001 dg=872c2802 | rebuilt st=0 r3=00000001 dg=a54c5267 | args 50001000 50020b2c 53e7fe74 5 fffffff2
+DT fragmentInstructionToIL                  trial 49 mode 0: stock st=0 r3=00000001 dg=21dfbab0 | rebuilt st=0 r3=00000001 dg=56b6c4f2 | args 50001000 0 4 ffffffff fe98888f
+DT fragmentInstructionToIL                  trial 50 mode 0: stock st=0 r3=00000001 dg=eac8fd70 | rebuilt st=0 r3=00000001 dg=6e914ffd | args 50001000 3 fffffff6 26cbf9d8 46f7429c
+DT fragmentInstructionToIL                  trial 51 mode 0: stock st=0 r3=00000001 dg=d9daf843 | rebuilt st=0 r3=00000001 dg=dce98020 | args 50001000 e 6b178766 7ffff 200
+DT fragmentInstructionToIL                  trial 52 mode 0: stock st=0 r3=00000001 dg=42c0ed5f | rebuilt st=0 r3=00000001 dg=3429df33 | args 50001000 cb863fe1 0 80000 fffff
+DT fragmentInstructionToIL                  trial 53 mode 0: stock st=0 r3=00000001 dg=ddc64695 | rebuilt st=0 r3=00000001 dg=84fbfaad | args 50001000 b 97fad8d9 10 fffffffa
+DT fragmentInstructionToIL                  trial 54 mode 0: stock st=0 r3=00000001 dg=ba8dba93 | rebuilt st=0 r3=00000001 dg=16e40d24 | args 50001000 1 3ffffff e 4
+DT fragmentInstructionToIL                  trial 55 mode 0: stock st=0 r3=00000001 dg=63a69096 | rebuilt st=0 r3=00000001 dg=9d3fc063 | args 50001000 0 3ffffff 2d4ae261 ffff
+DT fragmentInstructionToIL                  trial 56 mode 0: stock st=0 r3=00000001 dg=8c29955a | rebuilt st=0 r3=00000001 dg=c92b88ba | args 50001000 5007d020 d4794dc9 7 2000
+DT fragmentInstructionToIL                  trial 57 mode 0: stock st=0 r3=00000001 dg=cdd0db5e | rebuilt st=0 r3=00000001 dg=b8607648 | args 50001000 6 20 fffffff9 6
+DT fragmentInstructionToIL                  trial 58 mode 0: stock st=0 r3=00000001 dg=e78695e8 | rebuilt st=0 r3=00000001 dg=80e47713 | args 50001000 500389f0 1fcf48db 80000 3
+DT fragmentInstructionToIL                  trial 59 mode 0: stock st=0 r3=00000001 dg=0aacef2e | rebuilt st=0 r3=00000001 dg=dc28694a | args 50001000 3a954345 0 7 0
+DT fragmentInstructionToIL                  trial 60 mode 0: stock st=0 r3=00000001 dg=fe1edf6d | rebuilt st=0 r3=00000001 dg=293128eb | args 50001000 800000 10 5001185c 5004b4d0
+DT fragmentInstructionToIL                  trial 61 mode 0: stock st=0 r3=00000001 dg=5b719978 | rebuilt st=0 r3=00000001 dg=639af1de | args 50001000 5003f968 2 ae1f31b4 3fff
+DT fragmentInstructionToIL                  trial 62 mode 0: stock st=0 r3=00000001 dg=c22e6300 | rebuilt st=0 r3=00000001 dg=4b0c27f8 | args 50001000 10f8dd0a fffffff7 0 100000
+DT fragmentInstructionToIL                  trial 63 mode 0: stock st=0 r3=00000001 dg=cd9a6ead | rebuilt st=0 r3=00000001 dg=dfc1e010 | args 50001000 0 f83a4f8e f 0
+DT fragmentInstructionToIL                  trial 64 mode 0: stock st=0 r3=00000001 dg=b2c7394e | rebuilt st=0 r3=00000001 dg=eda89c1e | args 50001000 0 e631e4fc f 0
+DT fragmentInstructionToIL                  trial 65 mode 0: stock st=0 r3=00000001 dg=a2a5651a | rebuilt st=0 r3=00000001 dg=6ec61451 | args 50001000 0 0 6 e
+DT fragmentInstructionToIL                  trial 66 mode 0: stock st=0 r3=00000001 dg=5d45d10a | rebuilt st=0 r3=00000001 dg=2d429b4c | args 50001000 fffffff5 ff0f54ed 0 bb7f83c5
+DT fragmentInstructionToIL                  trial 67 mode 0: stock st=0 r3=00000001 dg=b8f6e468 | rebuilt st=0 r3=00000001 dg=0e437779 | args 50001000 d3e66950 1844b369 0 10000
+DT fragmentInstructionToIL                  trial 68 mode 0: stock st=0 r3=00000001 dg=0b3ba6c1 | rebuilt st=0 r3=00000001 dg=858e535e | args 50001000 4000000 23d 9c0dd587 2000
+DT fragmentInstructionToIL                  trial 69 mode 0: stock st=0 r3=00000001 dg=88e97d58 | rebuilt st=0 r3=00000001 dg=2f4d4165 | args 50001000 0 5004fc7c 0 6f1581fc
+DT fragmentInstructionToIL                  trial 70 mode 0: stock st=0 r3=00000001 dg=ec2aa761 | rebuilt st=0 r3=00000001 dg=eed96692 | args 50001000 5003adfc 0 5003c438 0
+DT fragmentInstructionToIL                  trial 71 mode 0: stock st=0 r3=00000001 dg=38c41be5 | rebuilt st=0 r3=00000001 dg=2259605a | args 50001000 0 bea a 7fffffff
+DT fragmentInstructionToIL                  trial 72 mode 0: stock st=0 r3=00000001 dg=ee99ca3b | rebuilt st=0 r3=00000001 dg=c912491b | args 50001000 50048f14 5006f62c 1000000 3
+DT fragmentInstructionToIL                  trial 73 mode 0: stock st=0 r3=00000001 dg=bb2d1a8e | rebuilt st=0 r3=00000001 dg=55502d8c | args 50001000 0 a 50016c4c 0
+DT fragmentInstructionToIL                  trial 74 mode 0: stock st=0 r3=00000001 dg=cb645bd3 | rebuilt st=0 r3=00000001 dg=3822d778 | args 50001000 c 5002e5f4 7 df22375
+DT fragmentInstructionToIL                  trial 75 mode 0: stock st=0 r3=00000001 dg=fe95d769 | rebuilt st=0 r3=00000001 dg=62fecadc | args 50001000 fffffff0 500366e8 0 0
+DT fragmentInstructionToIL                  trial 76 mode 0: stock st=0 r3=00000001 dg=23136c41 | rebuilt st=0 r3=00000001 dg=929ac8e5 | args 50001000 6 50063d28 14ffc93b 0
+DT fragmentInstructionToIL                  trial 77 mode 0: stock st=0 r3=00000001 dg=d062f82a | rebuilt st=0 r3=00000001 dg=b3344861 | args 50001000 7ffff a 9 0
+DT fragmentInstructionToIL                  trial 78 mode 0: stock st=0 r3=00000001 dg=7cf5d660 | rebuilt st=0 r3=00000001 dg=68cb6a99 | args 50001000 50030ac8 f953e383 2eaee197 0
+DT fragmentInstructionToIL                  trial 79 mode 0: stock st=0 r3=00000001 dg=30826c3b | rebuilt st=0 r3=00000001 dg=190c3463 | args 50001000 7 1 d e
+DT fragmentInstructionToIL                  trial 80 mode 0: stock st=0 r3=00000001 dg=8b36db83 | rebuilt st=0 r3=00000001 dg=e738d3c8 | args 50001000 54783646 9 5 0
+DT fragmentInstructionToIL                  trial 81 mode 0: stock st=0 r3=00000001 dg=e6bc4c9b | rebuilt st=0 r3=00000001 dg=0f609034 | args 50001000 4695fa1c 0 1000 5006ffd4
+DT fragmentInstructionToIL                  trial 82 mode 0: stock st=0 r3=00000001 dg=26eb7f80 | rebuilt st=0 r3=00000001 dg=76b2abd6 | args 50001000 0 ffffffff fffffffd 0
+DT fragmentInstructionToIL                  trial 83 mode 0: stock st=0 r3=00000001 dg=8c306287 | rebuilt st=0 r3=00000001 dg=5d41a34a | args 50001000 f 0 0 10000000
+DT fragmentInstructionToIL                  trial 84 mode 0: stock st=0 r3=00000001 dg=5a5b95fb | rebuilt st=0 r3=00000001 dg=23fd82ac | args 50001000 500356cc 0 7fffff 0
+DT fragmentInstructionToIL                  trial 85 mode 0: stock st=0 r3=00000001 dg=cf9f97af | rebuilt st=0 r3=00000001 dg=2b41a5a6 | args 50001000 13abf51e 0 9 ea4f5d6c
+DT fragmentInstructionToIL                  trial 86 mode 0: stock st=0 r3=00000001 dg=4363e72c | rebuilt st=0 r3=00000001 dg=ddacda9b | args 50001000 ad 0 1000000 0
+DT fragmentInstructionToIL                  trial 87 mode 0: stock st=0 r3=00000001 dg=63bfe914 | rebuilt st=0 r3=00000001 dg=25198940 | args 50001000 0 f 9 0
+DT fragmentInstructionToIL                  trial 88 mode 0: stock st=0 r3=00000001 dg=00a4483f | rebuilt st=0 r3=00000001 dg=8bc2b955 | args 50001000 1000000 40 0 fa25f377
+DT fragmentInstructionToIL                  trial 89 mode 0: stock st=0 r3=00000001 dg=51783dda | rebuilt st=0 r3=00000001 dg=d888c0f9 | args 50001000 0 1000 5005106c 615777bc
+DT fragmentInstructionToIL                  trial 90 mode 0: stock st=0 r3=00000001 dg=43a47d62 | rebuilt st=0 r3=00000001 dg=cd8f2c16 | args 50001000 b ac8 fffffff1 50041e2c
+DT fragmentInstructionToIL                  trial 91 mode 0: stock st=0 r3=00000001 dg=2813a966 | rebuilt st=0 r3=00000001 dg=46cea16d | args 50001000 b81db753 400000 0 5006d0fc
+DT fragmentInstructionToIL                  trial 92 mode 0: stock st=0 r3=00000001 dg=6c1ae2cd | rebuilt st=0 r3=00000001 dg=5064c3b9 | args 50001000 0 b 8000 f
+DT fragmentInstructionToIL                  trial 93 mode 0: stock st=0 r3=00000001 dg=4019cfd2 | rebuilt st=0 r3=00000001 dg=edb805ec | args 50001000 400000 fffffffd 190a44b6 0
+DT fragmentInstructionToIL                  trial 94 mode 0: stock st=0 r3=00000001 dg=251c8f22 | rebuilt st=0 r3=00000001 dg=527b10ed | args 50001000 5d6 4 daa1657a 7
+DT fragmentInstructionToIL                  trial 95 mode 0: stock st=0 r3=00000001 dg=38fbbdb6 | rebuilt st=0 r3=00000001 dg=8e82c036 | args 50001000 0 fffffff4 d f
+DT fragmentInstructionToIL                  trial 96 mode 0: stock st=0 r3=00000001 dg=6d310160 | rebuilt st=0 r3=00000001 dg=65921677 | args 50001000 50039920 0 1ef719d5 0
+DT fragmentInstructionToIL                  trial 97 mode 0: stock st=0 r3=00000001 dg=2b8f3bfd | rebuilt st=0 r3=00000001 dg=ea9f3ea0 | args 50001000 0 fffffff0 50010aa8 50055e64
+DT fragmentInstructionToIL                  trial 98 mode 0: stock st=0 r3=00000001 dg=d696d47e | rebuilt st=0 r3=00000001 dg=115b6ff1 | args 50001000 1 7fff 0 fffffff8
+DT fragmentInstructionToIL                  trial 99 mode 0: stock st=0 r3=00000001 dg=15071615 | rebuilt st=0 r3=00000001 dg=3cf9f112 | args 50001000 10 0 80000 0
+IMP fragmentInstructionToIL                  live 100/100 trials (0 ended in a fault in both images), 100 calls, imports: malloc
+DIFF fragmentInstructionToIL                  46e90 (p->i, 100 trials: 100 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00000001 f1=0000000000000000 dg=8dd3a0c0 | rebuilt st=0 r3=00000001 f1=0000000000000000 dg=a787974b | args 50001000 0 1ca6c303 0 a | dargs 3ff0000000000000 0000000000000000 40965adb6db6db6e 40c2314924924925 | calls 1/1 trace 5176fc8d/5176fc8d mask 0000000000000001/0000000000000001
+lazystock2: 0 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 100 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

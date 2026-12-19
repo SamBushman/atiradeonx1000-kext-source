@@ -1,0 +1,3 @@
+ROTDIFF	gld_fi_dec19	fpilTranslateSource
+ROTDIFF	gld_fi_dec19	fpilTranslateSourceWithSwizzle
+ROTDIFF	gld_fi_dec19	fragmentInstructionToIL
