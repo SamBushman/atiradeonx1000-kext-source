@@ -48,6 +48,7 @@ def sem(op, args):
         if re.match(r'^st[a-z]*u', base): d = m([r for r in regs[-1:]]) if '(' in args else 0   # update form defines the base register
         return use, d, 'x'
     if not regs: return 0, 0, 'x'
+    if base.startswith(('lv', 'dst', 'dss')): return m(regs), 0, 'x'   # AltiVec loads / data-stream ops: the destination is a v register (not matched by REG), every GPR matched is a SOURCE (bug fixed Dec 19: `lvx v0,0,r4` was taken as a def of r4)
     d = m(regs[:1]); u = m(regs[1:])
     if re.match(r'^(rlwimi|rldimi|rldic|fmadd|fmsub|fnmadd|fnmsub|fsel)', base) and base.startswith(('rlwimi', 'rldimi')): u |= d
     if base.startswith(('lwarx', 'stwcx')): pass
@@ -161,6 +162,7 @@ class Img:
                         x += 4
                 if base is not None and nmax is not None and targets:
                     for t in targets: push(t, mk)
+                elif os.environ.get('ARGREG_NOFALLBACK'): sys.stderr.write('undecoded table: %x\n' % a)
                 else:
                     prev_end = True
                     for b in pcs:
