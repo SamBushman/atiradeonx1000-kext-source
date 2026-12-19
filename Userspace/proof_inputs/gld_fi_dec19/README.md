@@ -12,3 +12,9 @@ fi_gld_ledger_rot.tsv: fi01 now swaps in `fpilEmitEmptyProgram` (stock 0x3f850, 
 
 ## Dec 19 later: 5 more specs for the leaders only fr_fi_r6_209 (#371) reached
 Seeds 7-9 (400 candidates each): emulator-predicted hits of 47228/47234 (r7_135), 481b4/481c4 (r7_145), 48458 (r7_228), 4868c (r8_89), 48a68/48b20/48b40/48b48 (r7_250) — all 10 now reached without r6_209. Rows appended to fi_cmds_{f358,rot,sc}.tsv; SELECTED.txt extended. Still unreached in the emulator (9): 46f24 46fa8 470f0 48098 480ac 48124 4818c 482b4 48908 (46f24 needs fragmentOpcodeInfoFlagMask_001db344 bit3 nonzero: gset/forced-arm only; others to analyse). Predictions only; real runs decide.
+
+## Hand-built probes (Dec 19)
+- fr_fi_x5_0: opcode 0x43 (class 2), src1 word bits5..7=5 -> 470f0 (emulator-predicted).
+- fr_fi_k3_0: opcode 0x6c, dst +6 index 0x30 -> record word 0x180 (0xc010000, >>26&7=3) -> _fpil classifier 0x3ed50 returns 1 -> 48098.
+- fr_fi_k4_0: same with index 0x38 and `set 0x1c0 0x10000000` (>>26&7=4) -> returns 2 -> 480ac and 48124.
+Remaining unreached (6): 46f24 (flag-mask bit3: forced arm), 46fa8 (needs opcode 0x47 which has opcode class 0 so the class-2 gate at 46f44 excludes it: dead on stock), 4818c and 482b4 (`bne` after _fpilReserveTokens 0x3fbf0 returns nonzero = allocation failure arm), 48908 (nop pad, fallthrough only if r25!=0x4d at the dispatch tail, not reachable for the table's opcodes). 4818c/482b4 need a failing realloc (token cap 0x30 field small + allocator failure) = forced-arm/solver job.
