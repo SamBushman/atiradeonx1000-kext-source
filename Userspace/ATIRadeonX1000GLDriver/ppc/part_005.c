@@ -2586,6 +2586,10 @@ int gld_readbackTextureLevel(ctx, texture, face, mipLevel, surfaceFormat, surfac
   convertByte = 0;
   convertOutAPtr = convertOutA;
   convertOutBPtr = convertOutB;
+  /* #383: the descriptor passed to _glgProcessPixels (convertOutA..+0x1c) ends in a 4-byte word whose only store in
+     the stock binary is absent (stock leaves it as stack garbage); initialise the whole word so the conversion does
+     not depend on leftover stack. */
+  *(undefined4 *)(convertOutAPtr + 0x1c) = 0;
   destRow = levelBuffer;
   destPitch = procPitch;
   convertWidth = scratchInt6;
