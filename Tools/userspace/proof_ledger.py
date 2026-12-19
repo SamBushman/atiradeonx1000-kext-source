@@ -496,12 +496,18 @@ def main():
     if os.path.exists(_ap):
         for q in read_tsv(_ap):
             if len(q) >= 2 and not q[0].startswith('#'): acc.add((q[0], q[1]))
+    SMTKEEP = set()
+    _kp = os.path.join(PI, 'smt_label_keep.tsv')
+    if os.path.exists(_kp):
+        for q in read_tsv(_kp):
+            if len(q) >= 2 and not q[0].startswith('#'): SMTKEEP.add((q[0], q[1]))
     changed = True
     while changed and comp:
         changed = False
         for k, (cond, wit, bat) in comp.items():
             f = fn.get(k)
-            if f is None or f['state'] in CLOSED or f['state'] == 'DEVIATION-TESTED': continue
+            if f is None or (f['state'] in CLOSED and not (f['state'] == 'VERIFIED-DIFFERENTIAL' and k in SMTKEEP)) or f['state'] == 'DEVIATION-TESTED': continue   # coordinator Dec 18: a row proved by SMT keeps PROVEN-SEMANTIC; a differential close is recorded as supplementary evidence
+            _was_vd = f['state'] == 'VERIFIED-DIFFERENTIAL'
             _rn = ' '.join(f['notes'])
             _m = re.search(r'runs: (\S+)', _rn)
             if not _m or ('AGREE' not in _m.group(1) and k not in acc): continue                  # needs >= 1 agreeing real run
@@ -512,6 +518,7 @@ def main():
                 internal.append(tok.split('=')[0])
             if all(fn.get((k[0], c)) is not None and fn[(k[0], c)]['state'] in CLOSED for c in internal):
                 f['state'] = 'PROVEN-SEMANTIC'; f['smt'] = 'EQUIVALENT-COMPOSITIONAL'
+                if _was_vd: f['notes'].append('supplementary evidence: the differential runs also close this row (VERIFIED-DIFFERENTIAL basis, run evidence above); label follows the strongest independent basis (SMT)')
                 f['evid'].append('Userspace/proof_inputs/smt_comp/results_%s.tsv' % k[0])
                 f['notes'] = [n_ for n_ in f['notes'] if not n_.startswith('UNREACHED-NOT-RUN')]   # the SMT proof covers every path, run or not
                 f['notes'].append('compositional SMT strict EQUIVALENT (proof_smt_comp.py: calls uninterpreted, args/memory equal at every call, same call order; EQUIVALENT = equal on all inputs where neither side faults, fault order and which wild access faults first NOT compared; %s; mutant battery %s); closed GIVEN callees (per-row callee condition): %s; image identity: %s%s' % (wit, bat, cond or 'none (leaf)', IMGID.get(k[0], 'head image per smt_comp results file'), '; real-run DIFF accepted as faulting-access-order only (diff_accepted.tsv)' if k in acc else ''))
