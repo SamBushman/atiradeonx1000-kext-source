@@ -1,0 +1,22 @@
+#corpus	function	rev10_class	verdict	evidence (H hand review Dec 19; F rev10 15164ffc; stock/head disassembly via Capstone)
+libGLProgrammability	__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i	VALUE r4	DEFECT (demoted)	head part_012.c:3672 emulates alloca without moving SP; buffer = r1+0x78-size inside fixed 0xf0 frame; n>=21 overlaps back-chain/CR/LR slots the callee writes, n>=25 below SP; stock stwux moves SP
+libGLProgrammability	_uw_update_context_1	VALUE r3	SAME	stock calls read_uleb128 @97c1a3ec, head calls read_uleb128_97c1c41c: the stock copies at 97c1a3ec/97c1c41c are instruction-identical (only branch target differs), head copies identical; all three ledger rows closed
+GLDriver	ildisDisassembleBody	VALUE r4	SAME (dead arg)	r4 is the leftover after memset (stock) vs ctx (head); neither ildisRun nor ildisPrintInstruction reads passThroughR4 (stock ildisRun e0640 reads only r3; head body uses only fmtArgR6-9)
+GLDriver	ildisPrintProgram	VALUE r4	SAME (dead arg)	r4 into ildisPrintHeader unused in both (head passThroughR4/R5 never read; fmtArgR8.. only as extra printf args beyond the 3 conversions of il_%s_%d_%d)
+GLEngine	_gleImagingPackData	EXTRA r5	SAME (neutral)	stock glgProcessPixels call sets only r3,r4 (9 of 10 stock call sites set no r5-r10); head's 8-argument form is a decompile artefact, callee reads two args
+GLEngine	_gleImagingUnpackData	EXTRA r5	SAME (neutral)	as _gleImagingPackData
+libGLProgrammability	TParseContext__constErrorCheck	EXTRA r8	SAME (neutral)	extra register is a variadic argument of error(); format strings at the call sites ("" / literal) have no conversions
+libGLProgrammability	TParseContext__samplerErrorCheck	EXTRA r8	SAME (neutral)	extraInfo is "" or "(structure contains a sampler)": no conversions
+libGLProgrammability	TParseContext__structQualifierErrorCheck	EXTRA r10	SAME (neutral)	extraInfo "" : no conversions
+GA	__WaitSurface	COUNT	EXTENT ARTEFACT	stock b 0x22c0 is a branch to the epilogue just outside the 72-byte ledger extent (TRUNCATED, true extent 96): not a call
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	COUNT	EXTENT ARTEFACT	stock site 97c17e20 outside the 56-byte ledger extent (TRUNCATED, 96)
+libGLProgrammability	_read_encoded_value_with_base_97c1c498	COUNT	EXTENT ARTEFACT	stock b 97c1c5e4 beyond the 312-byte extent (TRUNCATED, 364)
+libGLProgrammability	TParseContext__error	COUNT	EXTENT ARTEFACT	ledger extent 104 ends at a bctr jump table (TRUNCATED/DATA-TAIL); the arms with the appends are beyond it
+GLDriver	vsDisassemble	COUNT	TAIL MERGE	stock 11 scDisasmPrintf sites, head 10 (+ shared tail at dadc0 reached by b from dabe0); other callee multisets equal (Line 1, Dest 2, Source 5, strcat-like 8, MathOpcode 1); not every arm hand-checked
+GLEngine	_glPNTrianglesfATIX_CompExec	COUNT	INLINING	stock tail-calls _glPNTrianglesfATIX_Exec (7e428); head inlines Exec into CompExec
+GLEngine	_gleCreateFuncCacheElem	COUNT	SAME CALLEE	stock bctrl to a PIC-computed address 0x10b2b4 = _gleBlockClear (symbol); head direct bl _gleBlockClear
+libGLProgrammability	ParseOperand__GetLogicalSize	COUNT	TAIL CALL	head merges stock's two GetBaseSize sites into one tail call; CFG hand-traced equal on all 6 paths
+libGLProgrammability	TAllocation__checkAllocList	COUNT	NEUTRAL	callee TAllocation__checkGuardBlock is a 4-byte blr in stock: 2 vs 1 calls has no effect
+libGLProgrammability	_InitCPP	COUNT	SAME BYTES	stock inlines the 9-byte copy of "PROFILE_\0" (lwz/lwz/lbz); head strncpy(buf,"PROFILE_",9): same 9 bytes in both images
+libGLProgrammability	_PPCRuntimeCompilerFree	COUNT	SAME CALLEE	stock bl to own-image PIC stub 97c22880 = exported _PPCTextureSamplerFree; head direct bl 72590
+libGLProgrammability	_PPParserGetPart	COUNT	DOCUMENTED (D29/#305)	head-only second _PPParserMacroGetReplaceString (length query, outBuf 0) fixes stock 260-byte stack overrun; deviation D29 PASS on head, stock control not run (deviations_missing.tsv)
