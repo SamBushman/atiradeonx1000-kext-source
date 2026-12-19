@@ -1,0 +1,10 @@
+0	_glePreInitTOC	1d9c	HEADADDR	560	-	i	-
+1	_glePPParse	22dc0	HEADADDR	4884	-	v	-
+2	_gleTextureImagePut_Slow	27448	HEADADDR	28188	-	v	-
+3	_gleClearPipelineProgram	305b0	HEADADDR	364	-	v	-
+4	_glepUnloadRenderers	55a68	HEADADDR	116	-	v	-
+5	_glGetHistogramParameterfv_Exec	6a9d8	HEADADDR	100	iiip	v	-
+6	_glGetMinmaxParameterfv_Exec	6aca8	HEADADDR	100	iiip	v	-
+7	_glLinkProgramARB_Exec	88140	HEADADDR	2600	-	v	-
+8	_glUniformMatrix4fvARB_CompExec	8ddb0	HEADADDR	80	iiiii	v	-
+9	_CopySourceSubImageToTexture	c97a4	HEADADDR	568	-	v	-
