@@ -1,0 +1,19 @@
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x00000014
+0x01178b98 in gldGetString ()
+#0  0x01178b98 in gldGetString ()
+#1  0x01178b90 in gldGetString ()
+Previous frame identical to this frame (gdb could not unwind past this frame)
+pc             0x1178b98	18320280
+lr             0x1178b90	18320272
+r3             0x0	0
+r4             0x0	0
+r5             0x0	0
+r30            0xbfff1b78	3221166968
+r31            0x117972c	18323244
+0x1178b98 <gldGetString+1276232>:	lwz     r0,20(r29)
+0x1178b9c <gldGetString+1276236>:	ori     r0,r0,128
+0x1178ba0 <gldGetString+1276240>:	stw     r0,20(r29)
+0x1178ba4 <gldGetString+1276244>:	mr      r3,r30
+0x1178ba8 <gldGetString+1276248>:	bl      0x1176828 <gldGetString+1267160>
+0x1178bac <gldGetString+1276252>:	li      r3,0

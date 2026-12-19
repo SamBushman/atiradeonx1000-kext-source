@@ -1,0 +1,28 @@
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_PROTECTION_FAILURE at address: 0x00000014
+0x01191c10 in Scheduler__scheduleCycle ()
+#0  0x01191c10 in Scheduler__scheduleCycle ()
+#1  0x01192424 in Scheduler__scheduleBlock ()
+#2  0x01192a08 in pass_sched_preprocess_and_schedule_inst ()
+#3  0x01192d08 in Scheduler__run ()
+#4  0x010fe108 in Compiler__compileStages ()
+#5  0x010fe4ec in Compiler__compileWithRetry ()
+#6  0x010dd11c in ilRewriteForTextureState ()
+#7  0x010c23ac in gld_compileILProgram ()
+#8  0x010974a4 in arbfpCompileFragmentProgram ()
+#9  0x010c9a58 in gld_compileFragmentProgram ()
+#10 0x0109df4c in arbfpProgramString ()
+#11 0x0109e224 in arbfpProgramStringIL ()
+pc             0x1191c10	18422800
+lr             0x1191c08	18422792
+r3             0x0	0
+r4             0x0	0
+r5             0x0	0
+r30            0xbfff1908	3221166344
+r31            0x0	0
+0x1191c10 <Scheduler__scheduleCycle+556>:	lwz     r0,20(r31)
+0x1191c14 <Scheduler__scheduleCycle+560>:	ori     r0,r0,128
+0x1191c18 <Scheduler__scheduleCycle+564>:	stw     r0,20(r31)
+0x1191c1c <Scheduler__scheduleCycle+568>:	mr      r3,r30
+0x1191c20 <Scheduler__scheduleCycle+572>:	bl      0x118eed8 <Scheduler__advanceCycle>
+0x1191c24 <Scheduler__scheduleCycle+576>:	li      r0,0
