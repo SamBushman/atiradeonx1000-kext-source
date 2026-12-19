@@ -60,3 +60,5 @@ TVariable__clone	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal
 TemporaryAllocator__releaseTemporary	rz	rot-not-discriminating(- DT, both-normal 0)
 _AddString	imp	stock-normal<20(3);rot-not-discriminating(- DT, both-normal 0)
 _AllocateAtom	rz	stock-normal<20(10);rot-not-discriminating(- DT, both-normal 0)
+_BitSetAndNotEquals	rz	stock-normal<20(12);rot-not-discriminating(- DT, both-normal 0)
+_BitSetAndTest	rz	stock-normal<20(6);rot-not-discriminating(- DT, both-normal 0)

@@ -38,3 +38,24 @@ TCompiler__getNewCompilationAllocator	rz	stock-normal<20(16);rot-not-discriminat
 TGenericLinker__GetRemapTableString	imp	stock-normal<20(18);rot-not-discriminating(- DT, both-normal 0)
 TGenericLinker__RenumberLabels	rz	rot-not-discriminating(- DT, both-normal 0)
 TGenericLinker__getShaderLocalParamRemapTable	rz	qualifying but unhit blocks 97bb835c
+TGenericLinker__getTableString	rz	qualifying but unhit blocks 97bb967c,97bb9680
+TIntermAggregate__traverse	ctx	stock-normal<20(2);rot-not-discriminating(- DT, both-normal 0)
+TIntermTyped__getNominalSize	rz	rot-not-discriminating(42 DT, both-normal 0)
+TIntermTyped__getType	rz	stock-normal<20(14);rot-not-discriminating(- DT, both-normal 0)
+TIntermediate__addLoop	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TIntermediate__addSymbol	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TPPStreamCompiler__getMVP	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TPPStreamCompiler__getPPStreamString	imp	qualifying but unhit blocks 97bca148,97bca14c
+TPPStreamCompiler__getShaderToProgramString	imp	qualifying but unhit blocks 97bca1d4,97bca1e0
+TPPStreamCompiler__getSymbolTableString	imp	rot-not-discriminating(- DT, both-normal 0)
+TPPStreamCompiler__getVertex	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TPPStreamCompiler__newReturnValue	imp	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TPPStreamCompiler__reset	imp	stock-normal<20(9);rot-not-discriminating(- DT, both-normal 0)
+TParseContext__binaryOpError	rz	stock-normal<20(1);rot-not-discriminating(- DT, both-normal 0)
+TParseContext__recover	rz	no covout
+TParseContext__unaryOpError	rz	stock-normal<20(4);rot-not-discriminating(- DT, both-normal 0)
+TPoolAllocator__popAll	rz	stock-normal<20(11);rot-not-discriminating(- DT, both-normal 0)
+TType__setTypeName	rz	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+TVariable__dump	imp	stock-normal<20(2);rot-not-discriminating(- DT, both-normal 0)
+_AddAtomFixed	rz	stock-normal<20(0);rot-not-discriminating(- DT, both-normal 0)
+_AddTempRegister	imp	stock-normal<20(8);rot-not-discriminating(- DT, both-normal 0)

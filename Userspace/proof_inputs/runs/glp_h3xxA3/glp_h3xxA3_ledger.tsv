@@ -87,3 +87,5 @@
 97bba0a4	TemporaryAllocator__releaseTemporary	-	-	-	-	-
 97b855f8	_AddString	-	-	-	-	-
 97b858bc	_AllocateAtom	-	-	-	-	-
+97c08138	_BitSetAndNotEquals	-	-	-	-	-
+97c083c0	_BitSetAndTest	-	-	-	-	-
