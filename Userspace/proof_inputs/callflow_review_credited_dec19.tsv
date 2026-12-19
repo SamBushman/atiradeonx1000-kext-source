@@ -1,0 +1,71 @@
+#corpus	row	state	first_reg	class	verdict	evidence
+GA	__AllocateSurface	TRACE-EQUIVALENT	(unk stock@2ce0)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GA	__DecodePixelFormat	TRACE-EQUIVALENT	(unk stock@1d80)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GA	__GetBlitter	TRACE-EQUIVALENT	(unk stock@21dc)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GA	__LockSurface	TRACE-EQUIVALENT	(unk stock@1800)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GA	__QueryInterface	TRACE-EQUIVALENT	VALUE:r3	VALUE	LIKELY NEUTRAL, NOT VERIFIED	stock passes leftover CFEqual result, head passes 0 as CFUUIDGetConstantUUIDWithBytes alloc argument; relies on the CF routine ignoring alloc (external library, not checked here)
+GA	__Start	TRACE-EQUIVALENT	(fn printf$LDBLStub)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GA	_createOffscreenBuffer	TRACE-EQUIVALENT	VALUE:r5	VALUE	SAME	pointer to a global; head GA data byte-identical (data_compare: 0 objects differ; bytes compared 0xe6bc/0x1d738, 0xe720/0x1d79c)
+GA	_createTextureBuffer	TRACE-EQUIVALENT	VALUE:r5	VALUE	SAME	pointer to a global; head GA data byte-identical (data_compare: 0 objects differ; bytes compared 0xe6bc/0x1d738, 0xe720/0x1d79c)
+GA	_radeonFill	TRACE-EQUIVALENT	EXTRA:r5	EXTRA	SAME (tool gap)	head extracts cmpwi eq via mfcr+rlwinm (callflow does not model mfcr), stock via xori/subfic/adde: both give (field==3); hand-checked at head 0x11b78 / 0x1ad0c
+GA	_radeonSolidScanlines	TRACE-EQUIVALENT	EXTRA:r6	EXTRA	SAME (tool gap)	head extracts cmpwi eq via mfcr+rlwinm (callflow does not model mfcr), stock via xori/subfic/adde: both give (field==3); hand-checked at head 0x11b78 / 0x1ad0c
+GLDriver	Block__dtor_ea270	DEVIATION-TESTED	(unk stock@ea390)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot15	DEVIATION-TESTED	(unk stock@1269f8)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot167	DEVIATION-TESTED	(unk stock@126d40)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot171	DEVIATION-TESTED	(fn LoopRegister__ctor)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot175	DEVIATION-TESTED	(fn LoopIndexedConstSet_	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot179	DEVIATION-TESTED	(fn LoopIndexedInputSet_	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot183	DEVIATION-TESTED	(fn LoopIndexedOutputSet	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot191	DEVIATION-TESTED	(unk stock@127134)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot235	DEVIATION-TESTED	(unk stock@12696c)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot283	DEVIATION-TESTED	(unk stock@126860)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot35	DEVIATION-TESTED	(unk stock@126cb4)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	ImmedConstBuffer__vslot83	DEVIATION-TESTED	(unk stock@126b10)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	TypedValueArray__createForType	DEVIATION-TESTED	(unk stock@193c94)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLDriver	gldValidatePointSize	DEVIATION-TESTED	(fn gldValidateViewportP	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLEngine	_glGetString_Exec	DEVIATION-TESTED	(fn memcpy)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+GLEngine	_glUniformMatrix4fvARB_Comp	DEVIATION-TESTED	(fn gleAddListItem)	COUNT	OPEN (not hand-checked)	extent OK; 9f930; deviation-function or trace-equivalent row, count difference not hand-resolved
+VA	ava_display_subpicture	TRACE-EQUIVALENT	EXTRA:r6	EXTRA	SAME (dead arg)	callee ava_dcache_flush_range*/params unused1..5 never read
+VA	ava_emit_deint_field_quad	TRACE-EQUIVALENT	(unk head@12a2c)	COUNT	OPEN (not hand-checked)	extent OK; 187d8; deviation-function or trace-equivalent row, count difference not hand-resolved
+VA	ava_emit_textured_quad	TRACE-EQUIVALENT	(unk head@12a2c)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+VA	ava_get_frame	TRACE-EQUIVALENT	EXTRA:r6	EXTRA	SAME (dead arg)	callee ava_dcache_flush_range*/params unused1..5 never read
+VA	ava_render_convert_frame	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_convert_frame_yuv2	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_deinterlace_pass	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_pass_47	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_scale_pass	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_source_rect_pass	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_render_subpicture_pass	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME	pointer to a shader constant table; 128 bytes compared byte-identical stock vs head; VA data_compare 0 objects differ
+VA	ava_setup_decode	TRACE-EQUIVALENT	VALUE:r4	VALUE	SAME (dead arg)	callee ava_build_block_grid names r4 unused1 and never reads it
+VA	ava_setup_subpicture	TRACE-EQUIVALENT	(unk stock@51c8)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	BindingTable__FindAttribBindingLocationByName	DEVIATION-TESTED	(fn ZN7BindingD1Ev)	COUNT	OPEN (not hand-checked)	extent OK; 41a80; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	BindingTable__FindClientUniformBindingLocationByName	DEVIATION-TESTED	(fn ZNK7Binding11GetLoca	COUNT	OPEN (not hand-checked)	extent OK; 42668; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	OutputConstantUnion	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	ParseAggregate	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	ParseSymbol	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	DEVIATION-TESTED	(fn ZN12BindingTable24Ne	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TGenericLinker__getActiveAttrib	DEVIATION-TESTED	(fn ZN12BindingTable23Ge	COUNT	OPEN (not hand-checked)	extent OK; 97bb85e4; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	TGenericLinker__getActiveUniform	DEVIATION-TESTED	(fn ZN12BindingTable25Fi	COUNT	OPEN (not hand-checked)	extent OK; 97bb8478; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	TIntermAggregate__compileNode	DEVIATION-TESTED	(unk stock@97bc132c)	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TIntermBinary__compileNode	DEVIATION-TESTED	VALUE:r5	VALUE	OPEN (deviation function)	DEVIATION-TESTED row; symbolic producer forms differ; not hand-resolved; no strict-count impact
+libGLProgrammability	TIntermediate__addBinaryMath	DEVIATION-TESTED	(fn ZN13TIntermediate13a	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TIntermediate__addConversion	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TIntermediate__addUnaryMath	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TIntermediate__promoteConstantUnion	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TPPStreamCompiler__construct	DEVIATION-TESTED	(fn TPPStreamCompiler__c	COUNT	OPEN (not hand-checked)	extent OK; 5e070; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	TPPStreamCompiler__constructElement	DEVIATION-TESTED	EXTRA:r6	EXTRA	SAME (dead arg)	callee getOperandAsSourceVar unusedArg4..8 never read
+libGLProgrammability	TPPStreamCompiler__getOperandAsSourceVar	DEVIATION-TESTED	EXTRA:r9	EXTRA	SAME (variadic)	extra register is a variadic argument of error(); no conversions in the format strings at these sites
+libGLProgrammability	TParseContext__addConstMatrixNode	DEVIATION-TESTED	EXTRA:r9	EXTRA	SAME (variadic)	extra register is a variadic argument of error(); no conversions in the format strings at these sites
+libGLProgrammability	TParseContext__addConstVectorNode	DEVIATION-TESTED	(fn ZN13TInfoSinkBase6ap	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TParseContext__addConstructor	DEVIATION-TESTED	VALUE:r4	VALUE	OPEN (deviation function)	DEVIATION-TESTED row; symbolic producer forms differ; not hand-resolved; no strict-count impact
+libGLProgrammability	TParseContext__arraySetMaxSize	DEVIATION-TESTED	(fn Z22GetGlobalPoolAllo	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TParseContext__executeInitializer	DEVIATION-TESTED	(fn ZN13TIntermediate13a	COUNT	OPEN (not hand-checked)	extent OK; 294a0; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	TParseContext__extensionErrorCheck	DEVIATION-TESTED	(fn Z22GetGlobalPoolAllo	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	TParseContext__findFunction	DEVIATION-TESTED	(fn TParseContext__findF	COUNT	OPEN (not hand-checked)	extent OK; 2a368; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	_ShCompile	DEVIATION-TESTED	(fn FinalizePreprocessor	COUNT	EXTENT ARTEFACT (needs true-extent callflow)	ledger extent TRUNCATED: the compared site lies beyond the ledger extent
+libGLProgrammability	_ShGetNumActiveAttributes	DEVIATION-TESTED	(fn ZN12BindingTable29Ge	COUNT	OPEN (not hand-checked)	extent OK; 97ba1f24; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	_ShGetNumActiveUniforms	DEVIATION-TESTED	(fn ZN12BindingTable27Ge	COUNT	OPEN (not hand-checked)	extent OK; 97ba1f8c; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	__ZN13TIntermediate15removeChildNodeER7TVectorIP11TIntermNodeER5TTypeRiRN9__gnu_cxx17__normal_iteratorIPS2_St6vectorIS2_14pool_allocatorIS2_EEEEP16TIntermAggregate	DEVIATION-TESTED	VALUE:r4	VALUE	OPEN (deviation function)	DEVIATION-TESTED row; symbolic producer forms differ; not hand-resolved; no strict-count impact
+libGLProgrammability	__ZN9TVariableC1ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DEVIATION-TESTED	(fn ZN14TPoolAllocator8a	COUNT	OPEN (not hand-checked)	extent OK; 2f19c; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	__ZN9TVariableC2ERKS_RSt3mapIP7TVectorI9TTypeLineES6_St4lessIS6_ESaISt4pairIKS6_S6_EEE	DEVIATION-TESTED	(fn ZN14TPoolAllocator8a	COUNT	OPEN (not hand-checked)	extent OK; 2f00c; deviation-function or trace-equivalent row, count difference not hand-resolved
+libGLProgrammability	_yylex_CPP	DEVIATION-TESTED	(fn memcmp)	COUNT	OPEN (not hand-checked)	extent OK; 12f58; deviation-function or trace-equivalent row, count difference not hand-resolved
