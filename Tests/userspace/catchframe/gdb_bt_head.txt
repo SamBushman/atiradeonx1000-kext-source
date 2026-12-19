@@ -1,0 +1,13 @@
+Program received signal SIGABRT, Aborted.
+#0  0x90047dac in kill ()
+#1  0x9012d7b4 in abort ()
+#2  0x01d1fa88 in raw_entry_97c19de8 ()
+#3  0x01d1fad0 in raw_entry_97c19e0c ()
+#4  0x01dda1d4 in __cxxabiv1::__unexpected ()
+#5  0x01d1f9c0 in raw_entry_97c19cfc ()
+#6  0x01d1ef80 in raw_entry_97c165cc ()
+#7  0x00f13adc in cf_call ()
+#8  0x000141c0 in child ()
+#9  0x0001b7c8 in main ()
+pc             0x90047dac	2416213420
+lr             0x9012d7b4	2417153972
