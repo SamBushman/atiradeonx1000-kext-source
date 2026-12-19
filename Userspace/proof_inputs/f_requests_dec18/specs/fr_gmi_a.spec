@@ -15,5 +15,5 @@ type FRG1 0x20
   ptr 0x8 FRG2
 type FRGCELL 0x10
   ptr 0x0 FRG1
-func GetMaxIndex
+func _PPStreamChunkListGetMaxIndex
   arg 0 ptr FRGCELL

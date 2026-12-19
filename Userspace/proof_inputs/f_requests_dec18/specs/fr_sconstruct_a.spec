@@ -10,7 +10,7 @@ type FRSCAL 0x10
   ptr 0x0 NCPOOL
 type NCTD 0x10
   ptr 0x0 NCPOOL
-func LN015
+func __ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag
   arg 0 ptr FRSCB
   arg 1 ptr FRSCB
   arg 2 ptr FRSCAL

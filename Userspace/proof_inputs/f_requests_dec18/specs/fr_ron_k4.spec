@@ -19,7 +19,7 @@ type FRROP 0x20
   u16 0x12 7 7
 type FRRTHIS 0x40
   ptr 0x20 FRRCELL
-func RenumberOperandIndices
+func _PPStreamRenumberOperandIndices
   arg 0 ptr FRRTHIS
   arg 1 ptr FRROP
   arg 2 pick 9
