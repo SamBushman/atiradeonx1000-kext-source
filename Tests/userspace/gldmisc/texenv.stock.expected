@@ -1,0 +1,130 @@
+renderer ATI Radeon X1900 OpenGL Engine
+texenv form0 imm mode 2100 -> 2100 err=0000
+texenv form0 imm mode 0104 -> 0104 err=0000
+texenv form0 imm mode 1e01 -> 1e01 err=0000
+texenv form0 imm mode 2101 -> 2101 err=0000
+texenv form0 imm mode 0be2 -> 0be2 err=0000
+texenv form0 imm mode 8570 -> 8570 err=0000
+texenv form0 imm mode 2102 -> 2100 err=0500
+texenv form0 imm mode 20ff -> 2100 err=0500
+texenv form0 imm mode 0105 -> 2100 err=0500
+texenv form0 imm mode 8571 -> 2100 err=0500
+texenv form0 imm combine 1e01 -> 1e01 1e01 err=0000
+texenv form0 imm combine 2100 -> 2100 2100 err=0000
+texenv form0 imm combine 0104 -> 0104 0104 err=0000
+texenv form0 imm combine 8574 -> 8574 8574 err=0000
+texenv form0 imm combine 8575 -> 8575 8575 err=0000
+texenv form0 imm combine 84e7 -> 84e7 84e7 err=0000
+texenv form0 imm combine 86ae -> 86ae 84e7 err=0500
+texenv form0 imm combine 86af -> 86af 84e7 err=0500
+texenv form0 imm combine 2101 -> 86af 84e7 err=0500
+texenv form0 imm combine 8575 -> 8575 8575 err=0000
+texenv form0 imm 8573 = 2.0000 err=0000
+texenv form0 imm 0d1c = 4.0000 err=0000
+texenv form0 imm 8580 = 5890.0000 err=0000
+texenv form0 imm 8589 = 34168.0000 err=0000
+texenv form0 imm 8590 = 769.0000 err=0000
+texenv form0 imm 859a = 770.0000 err=0000
+texenv form0 imm lodbias 0.7500 coordreplace 1 err=0000
+texenv form0 list1 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form0 list2 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form1 imm mode 2100 -> 2100 err=0000
+texenv form1 imm mode 0104 -> 0104 err=0000
+texenv form1 imm mode 1e01 -> 1e01 err=0000
+texenv form1 imm mode 2101 -> 2101 err=0000
+texenv form1 imm mode 0be2 -> 0be2 err=0000
+texenv form1 imm mode 8570 -> 8570 err=0000
+texenv form1 imm mode 2102 -> 2100 err=0500
+texenv form1 imm mode 20ff -> 2100 err=0500
+texenv form1 imm mode 0105 -> 2100 err=0500
+texenv form1 imm mode 8571 -> 2100 err=0500
+texenv form1 imm combine 1e01 -> 1e01 1e01 err=0000
+texenv form1 imm combine 2100 -> 2100 2100 err=0000
+texenv form1 imm combine 0104 -> 0104 0104 err=0000
+texenv form1 imm combine 8574 -> 8574 8574 err=0000
+texenv form1 imm combine 8575 -> 8575 8575 err=0000
+texenv form1 imm combine 84e7 -> 84e7 84e7 err=0000
+texenv form1 imm combine 86ae -> 86ae 84e7 err=0500
+texenv form1 imm combine 86af -> 86af 84e7 err=0500
+texenv form1 imm combine 2101 -> 86af 84e7 err=0500
+texenv form1 imm combine 8575 -> 8575 8575 err=0000
+texenv form1 imm 8573 = 2.0000 err=0000
+texenv form1 imm 0d1c = 4.0000 err=0000
+texenv form1 imm 8580 = 5890.0000 err=0000
+texenv form1 imm 8589 = 34168.0000 err=0000
+texenv form1 imm 8590 = 769.0000 err=0000
+texenv form1 imm 859a = 770.0000 err=0000
+texenv form1 imm lodbias 0.7500 coordreplace 1 err=0000
+texenv form1 list1 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form1 list2 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form2 imm mode 2100 -> 2100 err=0000
+texenv form2 imm mode 0104 -> 0104 err=0000
+texenv form2 imm mode 1e01 -> 1e01 err=0000
+texenv form2 imm mode 2101 -> 2101 err=0000
+texenv form2 imm mode 0be2 -> 0be2 err=0000
+texenv form2 imm mode 8570 -> 8570 err=0000
+texenv form2 imm mode 2102 -> 2100 err=0500
+texenv form2 imm mode 20ff -> 2100 err=0500
+texenv form2 imm mode 0105 -> 2100 err=0500
+texenv form2 imm mode 8571 -> 2100 err=0500
+texenv form2 imm combine 1e01 -> 1e01 1e01 err=0000
+texenv form2 imm combine 2100 -> 2100 2100 err=0000
+texenv form2 imm combine 0104 -> 0104 0104 err=0000
+texenv form2 imm combine 8574 -> 8574 8574 err=0000
+texenv form2 imm combine 8575 -> 8575 8575 err=0000
+texenv form2 imm combine 84e7 -> 84e7 84e7 err=0000
+texenv form2 imm combine 86ae -> 86ae 84e7 err=0500
+texenv form2 imm combine 86af -> 86af 84e7 err=0500
+texenv form2 imm combine 2101 -> 86af 84e7 err=0500
+texenv form2 imm combine 8575 -> 8575 8575 err=0000
+texenv form2 imm 8573 = 2.0000 err=0000
+texenv form2 imm 0d1c = 4.0000 err=0000
+texenv form2 imm 8580 = 5890.0000 err=0000
+texenv form2 imm 8589 = 34168.0000 err=0000
+texenv form2 imm 8590 = 769.0000 err=0000
+texenv form2 imm 859a = 770.0000 err=0000
+texenv form2 imm lodbias 1.0000 coordreplace 1 err=0000
+texenv form2 list1 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form2 list2 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form3 imm mode 2100 -> 2100 err=0000
+texenv form3 imm mode 0104 -> 0104 err=0000
+texenv form3 imm mode 1e01 -> 1e01 err=0000
+texenv form3 imm mode 2101 -> 2101 err=0000
+texenv form3 imm mode 0be2 -> 0be2 err=0000
+texenv form3 imm mode 8570 -> 8570 err=0000
+texenv form3 imm mode 2102 -> 2100 err=0500
+texenv form3 imm mode 20ff -> 2100 err=0500
+texenv form3 imm mode 0105 -> 2100 err=0500
+texenv form3 imm mode 8571 -> 2100 err=0500
+texenv form3 imm combine 1e01 -> 1e01 1e01 err=0000
+texenv form3 imm combine 2100 -> 2100 2100 err=0000
+texenv form3 imm combine 0104 -> 0104 0104 err=0000
+texenv form3 imm combine 8574 -> 8574 8574 err=0000
+texenv form3 imm combine 8575 -> 8575 8575 err=0000
+texenv form3 imm combine 84e7 -> 84e7 84e7 err=0000
+texenv form3 imm combine 86ae -> 86ae 84e7 err=0500
+texenv form3 imm combine 86af -> 86af 84e7 err=0500
+texenv form3 imm combine 2101 -> 86af 84e7 err=0500
+texenv form3 imm combine 8575 -> 8575 8575 err=0000
+texenv form3 imm 8573 = 2.0000 err=0000
+texenv form3 imm 0d1c = 4.0000 err=0000
+texenv form3 imm 8580 = 5890.0000 err=0000
+texenv form3 imm 8589 = 34168.0000 err=0000
+texenv form3 imm 8590 = 769.0000 err=0000
+texenv form3 imm 859a = 770.0000 err=0000
+texenv form3 imm lodbias 1.0000 coordreplace 1 err=0000
+texenv form3 list1 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv form3 list2 replay mode=2100 combrgb=8575 rgbscale=2.0000 err=0500
+texenv comp1d how0 fmt 83f0 w=8 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how0 fmt 83f1 w=12 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how0 fmt 83f2 w=16 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how0 fmt 83f3 w=20 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how1 fmt 83f0 w=8 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how1 fmt 83f1 w=12 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how1 fmt 83f2 w=16 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how1 fmt 83f3 w=20 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how2 fmt 83f0 w=8 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how2 fmt 83f1 w=12 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how2 fmt 83f2 w=16 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+texenv comp1d how2 fmt 83f3 w=20 -> width=0 fmt=0001 csize=0 comp=0 hash=00001505 err=0500
+done

@@ -116,6 +116,65 @@ static void state(void) {
             printf("state list-after mode=%04x spotexp=%.4f alpharef=%.5f pm %.4f %.4f %.4f\n", iv[0], v[0], v[1], o[0], o[3], o[6]); glDeleteLists(L, 1); }
     }
 }
+
+static void texenv(void) {
+    /* regression for #381/#382: every texture-environment entry point (f, fv, i, iv; immediate, GL_COMPILE list, GL_COMPILE_AND_EXECUTE list) with every
+       GL_TEXTURE_ENV_MODE enum (incl. GL_DECAL 0x2101 and invalid values), RGB_SCALE, ALPHA_SCALE, COMBINE enums, LOD bias, COORD_REPLACE; plus the 1D compressed
+       image entry points in a GL_COMPILE_AND_EXECUTE list (the _CompExec wrappers) */
+    static const GLint modes[] = { GL_MODULATE, GL_ADD, GL_REPLACE, GL_DECAL, GL_BLEND, GL_COMBINE, 0x2102, 0x20ff, 0x0105, 0x8571 };
+    static const GLint comb[] = { GL_REPLACE, GL_MODULATE, GL_ADD, GL_ADD_SIGNED, GL_INTERPOLATE, GL_SUBTRACT, GL_DOT3_RGB, GL_DOT3_RGBA, 0x2101, 0x8575 };
+    GLint iv[4]; GLfloat fv[4];
+    for (int form = 0; form < 4; form++) for (int how = 0; how < 3; how++) {
+        GLuint L = 0; if (how) { L = glGenLists(1); glNewList(L, how == 1 ? GL_COMPILE : GL_COMPILE_AND_EXECUTE); }
+        for (int m = 0; m < 10; m++) {
+            GLfloat f = (GLfloat)modes[m]; GLint i = modes[m];
+            F(); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            if (!how) glGetError();
+            F(); switch (form) { case 0: glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, f); break; case 1: glTexEnvfv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, &f); break;
+                                  case 2: glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, i); break; default: glTexEnviv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, &i); }
+            if (!how) { GLenum e = glGetError(); glGetTexEnviv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, iv); printf("texenv form%d imm mode %04x -> %04x err=%04x\n", form, modes[m], iv[0], e); }
+        }
+        for (int m = 0; m < 10; m++) {
+            GLfloat f = (GLfloat)comb[m]; GLint i = comb[m];
+            F(); switch (form) { case 0: glTexEnvf(GL_TEXTURE_ENV, GL_COMBINE_RGB, f); glTexEnvf(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, f); break;
+                                 case 1: glTexEnvfv(GL_TEXTURE_ENV, GL_COMBINE_RGB, &f); glTexEnvfv(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, &f); break;
+                                 case 2: glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, i); glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, i); break;
+                                 default: glTexEnviv(GL_TEXTURE_ENV, GL_COMBINE_RGB, &i); glTexEnviv(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, &i); }
+            if (!how) { GLenum e = glGetError(); glGetTexEnviv(GL_TEXTURE_ENV, GL_COMBINE_RGB, iv); glGetTexEnviv(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, iv + 1); printf("texenv form%d imm combine %04x -> %04x %04x err=%04x\n", form, comb[m], iv[0], iv[1], e); }
+        }
+        static const GLenum sp[] = { GL_RGB_SCALE, GL_ALPHA_SCALE, GL_SRC0_RGB, GL_SRC1_ALPHA, GL_OPERAND0_RGB, GL_OPERAND2_ALPHA };
+        static const GLint sv[] = { 2, 4, GL_TEXTURE, GL_PREVIOUS, GL_ONE_MINUS_SRC_COLOR, GL_SRC_ALPHA };
+        for (int p = 0; p < 6; p++) {
+            GLfloat f = (GLfloat)sv[p]; GLint i = sv[p];
+            F(); switch (form) { case 0: glTexEnvf(GL_TEXTURE_ENV, sp[p], f); break; case 1: glTexEnvfv(GL_TEXTURE_ENV, sp[p], &f); break; case 2: glTexEnvi(GL_TEXTURE_ENV, sp[p], i); break; default: glTexEnviv(GL_TEXTURE_ENV, sp[p], &i); }
+            if (!how) { GLenum e = glGetError(); glGetTexEnvfv(GL_TEXTURE_ENV, sp[p], fv); printf("texenv form%d imm %04x = %.4f err=%04x\n", form, sp[p], fv[0], e); }
+        }
+        { GLfloat f = 0.75f; GLint i = 1; F();
+          switch (form) { case 0: glTexEnvf(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, f); glTexEnvf(GL_POINT_SPRITE, GL_COORD_REPLACE, 1.f); break;
+                          case 1: glTexEnvfv(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, &f); glTexEnvfv(GL_POINT_SPRITE, GL_COORD_REPLACE, &f); break;
+                          case 2: glTexEnvi(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, i); glTexEnvi(GL_POINT_SPRITE, GL_COORD_REPLACE, 1); break;
+                          default: glTexEnviv(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, &i); glTexEnviv(GL_POINT_SPRITE, GL_COORD_REPLACE, &i); }
+          if (!how) { GLenum e = glGetError(); glGetTexEnvfv(GL_TEXTURE_FILTER_CONTROL, GL_TEXTURE_LOD_BIAS, fv); glGetTexEnviv(GL_POINT_SPRITE, GL_COORD_REPLACE, iv); printf("texenv form%d imm lodbias %.4f coordreplace %d err=%04x\n", form, fv[0], iv[0], e); } }
+        if (how) { glEndList(); glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE); glGetError(); glCallList(L);
+                   GLenum e = glGetError(); glGetTexEnviv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, iv); glGetTexEnviv(GL_TEXTURE_ENV, GL_COMBINE_RGB, iv + 1); glGetTexEnvfv(GL_TEXTURE_ENV, GL_RGB_SCALE, fv);
+                   printf("texenv form%d list%d replay mode=%04x combrgb=%04x rgbscale=%.4f err=%04x\n", form, how, iv[0], iv[1], fv[0], e); glDeleteLists(L, 1); }
+    }
+    /* 1D compressed image entry points in a COMPILE_AND_EXECUTE list and immediately; read back the stored level */
+    static const GLenum cf[] = { 0x83F0, 0x83F1, 0x83F2, 0x83F3 };
+    for (int how = 0; how < 3; how++) for (int k = 0; k < 4; k++) {
+        GLuint tx; glGenTextures(1, &tx); glBindTexture(GL_TEXTURE_1D, tx); glGetError();
+        int w = 8 + 4 * k, bs = (cf[k] <= 0x83F1) ? 8 : 16, sz = ((w + 3) / 4) * bs; unsigned char *d = malloc(sz * 2); for (int q = 0; q < sz * 2; q++) d[q] = (unsigned char)(q * 37 + k);
+        GLuint L = 0; if (how) { L = glGenLists(1); glNewList(L, how == 1 ? GL_COMPILE : GL_COMPILE_AND_EXECUTE); }
+        F(); glCompressedTexImage1DARB(GL_TEXTURE_1D, 0, cf[k], w, 0, sz, d);
+        F(); glCompressedTexSubImage1DARB(GL_TEXTURE_1D, 0, 4, 4, cf[k], bs, d + sz);
+        if (how) { glEndList(); glCallList(L); glDeleteLists(L, 1); }
+        GLint lw = -1, fm = -1, cs = -1, comp = -1; glGetTexLevelParameteriv(GL_TEXTURE_1D, 0, GL_TEXTURE_WIDTH, &lw); glGetTexLevelParameteriv(GL_TEXTURE_1D, 0, GL_TEXTURE_INTERNAL_FORMAT, &fm);
+        glGetTexLevelParameteriv(GL_TEXTURE_1D, 0, GL_TEXTURE_COMPRESSED_IMAGE_SIZE_ARB, &cs); glGetTexLevelParameteriv(GL_TEXTURE_1D, 0, GL_TEXTURE_COMPRESSED_ARB, &comp);
+        unsigned long h = 5381; if (cs > 0 && cs < 4096) { unsigned char *o = calloc(1, cs); glGetCompressedTexImageARB(GL_TEXTURE_1D, 0, o); for (int q = 0; q < cs; q++) h = h * 33 + o[q]; free(o); }
+        printf("texenv comp1d how%d fmt %04x w=%d -> width=%d fmt=%04x csize=%d comp=%d hash=%08lx err=%04x\n", how, cf[k], w, lw, fm, cs, comp, h & 0xffffffff, glGetError());
+        free(d); glDeleteTextures(1, &tx);
+    }
+}
 static void lists(void) {
     /* display-list compile + replay of float-argument and evaluator entry points; pixel checksum of the replay */
     ortho(); glDisable(GL_DEPTH_TEST); glEnable(GL_MAP2_VERTEX_3); glEnable(GL_AUTO_NORMAL);
@@ -149,5 +208,6 @@ int main(int argc, char **argv) {
     if (!strcmp(c, "dxt") || !strcmp(c, "all")) dxt();
     if (!strcmp(c, "state") || !strcmp(c, "all")) state();
     if (!strcmp(c, "lists") || !strcmp(c, "all")) lists();
+    if (!strcmp(c, "texenv") || !strcmp(c, "all")) texenv();
     printf("done\n"); return 0;
 }
