@@ -1,0 +1,182 @@
+d002c: mflr r0
+d0030: bdnzl 0xd0034  ; 
+d0034: stmw r14, -0x48(r1)
+d0038: mr r28, r3
+d003c: mflr r31
+d0040: stw r0, 8(r1)
+d0044: stwu r1, -0x110(r1)
+d0048: addis r29, r31, 0xd
+d004c: lwz r30, 0x650(r4)
+d0050: addi r29, r29, 0x6320
+d0054: lwz r20, 0x65c(r4)
+d0058: stw r4, 0(r3)
+d005c: mr r4, r29
+d0060: bl 0xce050  ; scDisasmPrintf
+d0064: addis r4, r31, 0xd
+d0068: addi r4, r4, 0x6954
+d006c: mr r3, r28
+d0070: bl 0xce050  ; scDisasmPrintf
+d0074: mr r4, r29
+d0078: mr r3, r28
+d007c: bl 0xce050  ; scDisasmPrintf
+d0080: cmpwi cr7, r20, 0
+d0084: beq cr7, 0xd02d4  ; 
+d0088: addi r23, r1, 0x98
+d008c: addi r21, r1, 0x40
+d0090: addi r19, r1, 0x82
+d0094: li r26, 0
+d0098: addi r27, r1, 0x56
+d009c: addi r18, r1, 0x3c
+d00a0: addi r15, r1, 0x6c
+d00a4: li r22, 0x2c00
+d00a8: addis r16, r31, 0xd
+d00ac: addis r14, r31, 0xd
+d00b0: mr r24, r23
+d00b4: mr r25, r21
+d00b8: mr r17, r19
+d00bc: mr r3, r28
+d00c0: mr r4, r30
+d00c4: mr r5, r27
+d00c8: addi r6, r1, 0x38
+d00cc: mr r7, r18
+d00d0: bl 0xcff30  ; vsDisassembleLine
+d00d4: cmpwi cr7, r3, 0
+d00d8: bne cr7, 0xd02b0  ; 
+d00dc: lwz r0, 0x38(r1)
+d00e0: cmpwi cr7, r0, 0
+d00e4: bne cr7, 0xd0210  ; 
+d00e8: mr r4, r30
+d00ec: mr r5, r23
+d00f0: mr r3, r28
+d00f4: bl 0xcea6c  ; vsDisasmDestOperand
+d00f8: mr r5, r21
+d00fc: mr r4, r3
+d0100: mr r3, r28
+d0104: bl 0xce148  ; vsDisasmSourceOperand
+d0108: mr r5, r19
+d010c: mr r4, r3
+d0110: mr r3, r28
+d0114: bl 0xce148  ; vsDisasmSourceOperand
+d0118: mr r5, r15
+d011c: mr r4, r3
+d0120: mr r3, r28
+d0124: bl 0xce148  ; vsDisasmSourceOperand
+d0128: lwz r0, 0x3c(r1)
+d012c: mr r30, r3
+d0130: cmpwi cr7, r0, 1
+d0134: beq cr7, 0xd01b0  ; 
+d0138: cmplwi cr7, r0, 1
+d013c: blt cr7, 0xd0194  ; 
+d0140: cmpwi cr7, r0, 2
+d0144: beq cr7, 0xd01d8  ; 
+d0148: mr r3, r23
+d014c: bl 0x1a3d00  ; _strlen
+d0150: sthx r22, r23, r3
+d0154: mr r3, r21
+d0158: bl 0x1a3d00  ; _strlen
+d015c: sthx r22, r21, r3
+d0160: mr r3, r19
+d0164: bl 0x1a3d00  ; _strlen
+d0168: addis r4, r31, 0xd
+d016c: sthx r22, r19, r3
+d0170: addi r4, r4, 0x69b0
+d0174: mr r3, r28
+d0178: mr r5, r27
+d017c: mr r6, r23
+d0180: mr r7, r21
+d0184: mr r8, r19
+d0188: mr r9, r15
+d018c: bl 0xce050  ; scDisasmPrintf
+d0190: b 0xd02c8  ; 
+d0194: addis r4, r31, 0xd
+d0198: mr r3, r28
+d019c: addi r4, r4, 0x6980
+d01a0: mr r5, r27
+d01a4: mr r6, r23
+d01a8: bl 0xce050  ; scDisasmPrintf
+d01ac: b 0xd02c8  ; 
+d01b0: mr r3, r23
+d01b4: bl 0x1a3d00  ; _strlen
+d01b8: addi r4, r16, 0x698c
+d01bc: sthx r22, r23, r3
+d01c0: mr r5, r27
+d01c4: mr r3, r28
+d01c8: mr r6, r23
+d01cc: mr r7, r21
+d01d0: bl 0xce050  ; scDisasmPrintf
+d01d4: b 0xd02c8  ; 
+d01d8: mr r3, r23
+d01dc: bl 0x1a3d00  ; _strlen
+d01e0: sthx r22, r23, r3
+d01e4: mr r3, r21
+d01e8: bl 0x1a3d00  ; _strlen
+d01ec: addi r4, r14, 0x699c
+d01f0: sthx r22, r21, r3
+d01f4: mr r5, r27
+d01f8: mr r3, r28
+d01fc: mr r6, r23
+d0200: mr r7, r21
+d0204: mr r8, r19
+d0208: bl 0xce050  ; scDisasmPrintf
+d020c: b 0xd02c8  ; 
+d0210: mr r4, r30
+d0214: mr r5, r24
+d0218: mr r3, r28
+d021c: bl 0xcea6c  ; vsDisasmDestOperand
+d0220: mr r5, r25
+d0224: mr r4, r3
+d0228: mr r3, r28
+d022c: bl 0xce148  ; vsDisasmSourceOperand
+d0230: mr r5, r17
+d0234: mr r4, r3
+d0238: mr r3, r28
+d023c: bl 0xce148  ; vsDisasmSourceOperand
+d0240: mr r29, r3
+d0244: mr r3, r24
+d0248: bl 0x1a3d00  ; _strlen
+d024c: sthx r22, r24, r3
+d0250: mr r3, r25
+d0254: bl 0x1a3d00  ; _strlen
+d0258: mr r8, r17
+d025c: sthx r22, r25, r3
+d0260: addi r4, r14, 0x699c
+d0264: mr r3, r28
+d0268: mr r5, r27
+d026c: mr r6, r24
+d0270: mr r7, r25
+d0274: bl 0xce050  ; scDisasmPrintf
+d0278: mr r4, r29
+d027c: mr r5, r27
+d0280: mr r6, r24
+d0284: mr r7, r25
+d0288: mr r3, r28
+d028c: bl 0xced58  ; vsDisasmMathOpcode
+d0290: addi r4, r16, 0x698c
+d0294: mr r30, r3
+d0298: mr r5, r27
+d029c: mr r3, r28
+d02a0: mr r6, r24
+d02a4: mr r7, r25
+d02a8: bl 0xce050  ; scDisasmPrintf
+d02ac: b 0xd02c8  ; 
+d02b0: addis r4, r31, 0xd
+d02b4: mr r3, r28
+d02b8: addi r4, r4, 0x69c8
+d02bc: mr r5, r27
+d02c0: addi r30, r30, 0x10
+d02c4: bl 0xce050  ; scDisasmPrintf
+d02c8: addi r26, r26, 1
+d02cc: cmpw cr7, r20, r26
+d02d0: bne cr7, 0xd00bc  ; 
+d02d4: addis r4, r31, 0xd
+d02d8: mr r3, r28
+d02dc: addi r4, r4, 0x4100
+d02e0: bl 0xce050  ; scDisasmPrintf
+d02e4: li r0, 0
+d02e8: stw r0, 4(r28)
+d02ec: addi r1, r1, 0x110
+d02f0: lwz r0, 8(r1)
+d02f4: li r3, 1
+d02f8: lmw r14, -0x48(r1)
+d02fc: mtlr r0
+d0300: blr 

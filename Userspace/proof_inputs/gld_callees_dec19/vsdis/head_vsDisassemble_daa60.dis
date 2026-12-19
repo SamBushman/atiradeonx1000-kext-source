@@ -1,0 +1,260 @@
+daa60: mflr r0
+daa64: stmw r14, -0x48(r1)
+daa68: lis r29, 0x1d
+daa6c: mr r30, r6
+daa70: mr r25, r3
+daa74: addi r29, r29, -0x2d44
+daa78: mr r23, r5
+daa7c: stw r0, 8(r1)
+daa80: stwu r1, -0x160(r1)
+daa84: mr r31, r7
+daa88: mr r28, r8
+daa8c: mr r24, r9
+daa90: mr r22, r10
+daa94: lwz r18, 0x65c(r4)
+daa98: lwz r26, 0x650(r4)
+daa9c: stw r4, 0(r3)
+daaa0: mr r4, r29
+daaa4: bl 0xd8830  ; scDisasmPrintf
+daaa8: lis r4, 0x1d
+daaac: mr r5, r23
+daab0: mr r6, r30
+daab4: mr r7, r31
+daab8: addi r4, r4, -0x2710
+daabc: mr r8, r28
+daac0: mr r9, r24
+daac4: mr r10, r22
+daac8: mr r3, r25
+daacc: bl 0xd8830  ; scDisasmPrintf
+daad0: mr r3, r25
+daad4: mr r4, r29
+daad8: mr r5, r23
+daadc: mr r6, r30
+daae0: mr r7, r31
+daae4: mr r8, r28
+daae8: mr r9, r24
+daaec: mr r10, r22
+daaf0: bl 0xd8830  ; scDisasmPrintf
+daaf4: cmpwi cr7, r18, 0
+daaf8: beq cr7, 0xdae2c  ; 
+daafc: addi r27, r1, 0x38
+dab00: addi r21, r1, 0x3c
+dab04: addi r23, r1, 0x56
+dab08: li r20, 0
+dab0c: addi r17, r1, 0x82
+dab10: addi r16, r1, 0x6c
+dab14: li r19, 0x2c00
+dab18: lis r15, 0x1d
+dab1c: lis r14, 0x1d
+dab20: mr r3, r25
+dab24: mr r4, r26
+dab28: mr r5, r23
+dab2c: mr r6, r27
+dab30: mr r7, r21
+dab34: mr r8, r28
+dab38: mr r9, r24
+dab3c: mr r10, r22
+dab40: bl 0xda910  ; vsDisassembleLine
+dab44: cmpwi cr7, r3, 0
+dab48: bne cr7, 0xdade0  ; 
+dab4c: lwz r0, 0(r27)
+dab50: cmpwi cr7, r0, 0
+dab54: bne cr7, 0xdad00  ; 
+dab58: addi r30, r27, 0x60
+dab5c: mr r6, r27
+dab60: mr r7, r21
+dab64: mr r8, r28
+dab68: mr r9, r24
+dab6c: mr r10, r22
+dab70: mr r4, r26
+dab74: mr r5, r30
+dab78: mr r3, r25
+dab7c: addi r31, r27, 8
+dab80: bl 0xd95f0  ; vsDisasmDestOperand
+dab84: mr r5, r31
+dab88: mr r4, r3
+dab8c: mr r3, r25
+dab90: bl 0xd8960  ; vsDisasmSourceOperand
+dab94: mr r5, r17
+dab98: mr r4, r3
+dab9c: mr r3, r25
+daba0: bl 0xd8960  ; vsDisasmSourceOperand
+daba4: mr r5, r16
+daba8: mr r4, r3
+dabac: mr r3, r25
+dabb0: bl 0xd8960  ; vsDisasmSourceOperand
+dabb4: lwz r0, 0(r21)
+dabb8: mr r26, r3
+dabbc: cmpwi cr7, r0, 1
+dabc0: bne cr7, 0xdabf0  ; 
+dabc4: mr r3, r30
+dabc8: bl 0x1c9db8  ; _strlen
+dabcc: addi r4, r15, -0x26e4
+dabd0: mr r5, r23
+dabd4: add r3, r3, r27
+dabd8: sth r19, 0x60(r3)
+dabdc: mr r3, r25
+dabe0: b 0xdadc0  ; 
+dabe4: nop 
+dabe8: nop 
+dabec: nop 
+dabf0: cmpwi cr7, r0, 0
+dabf4: bne cr7, 0xdac30  ; 
+dabf8: lis r4, 0x1d
+dabfc: mr r3, r25
+dac00: mr r5, r23
+dac04: mr r6, r30
+dac08: addi r4, r4, -0x26d4
+dac0c: mr r7, r21
+dac10: mr r8, r28
+dac14: mr r9, r24
+dac18: mr r10, r22
+dac1c: mr r31, r21
+dac20: bl 0xd8830  ; scDisasmPrintf
+dac24: b 0xdae20  ; 
+dac28: nop 
+dac2c: nop 
+dac30: cmpwi cr7, r0, 2
+dac34: bne cr7, 0xdac90  ; 
+dac38: mr r3, r30
+dac3c: mr r28, r17
+dac40: bl 0x1c9db8  ; _strlen
+dac44: add r2, r3, r27
+dac48: mr r3, r31
+dac4c: sth r19, 0x60(r2)
+dac50: bl 0x1c9db8  ; _strlen
+dac54: addi r4, r14, -0x26c8
+dac58: mr r5, r23
+dac5c: add r3, r27, r3
+dac60: mr r6, r30
+dac64: mr r7, r31
+dac68: mr r8, r17
+dac6c: sth r19, 8(r3)
+dac70: mr r9, r24
+dac74: mr r3, r25
+dac78: mr r10, r22
+dac7c: bl 0xd8830  ; scDisasmPrintf
+dac80: b 0xdae20  ; 
+dac84: nop 
+dac88: nop 
+dac8c: nop 
+dac90: mr r3, r30
+dac94: mr r28, r17
+dac98: mr r24, r16
+dac9c: bl 0x1c9db8  ; _strlen
+daca0: add r2, r3, r27
+daca4: mr r3, r31
+daca8: sth r19, 0x60(r2)
+dacac: bl 0x1c9db8  ; _strlen
+dacb0: add r2, r27, r3
+dacb4: mr r3, r17
+dacb8: sth r19, 8(r2)
+dacbc: bl 0x1c9db8  ; _strlen
+dacc0: lis r4, 0x1d
+dacc4: mr r5, r23
+dacc8: add r3, r27, r3
+daccc: mr r6, r30
+dacd0: addi r4, r4, -0x26b4
+dacd4: mr r7, r31
+dacd8: sth r19, 0x4a(r3)
+dacdc: mr r8, r17
+dace0: mr r3, r25
+dace4: mr r9, r16
+dace8: mr r10, r22
+dacec: bl 0xd8830  ; scDisasmPrintf
+dacf0: b 0xdae20  ; 
+dacf4: nop 
+dacf8: nop 
+dacfc: nop 
+dad00: addi r30, r27, 0x60
+dad04: mr r8, r28
+dad08: mr r6, r27
+dad0c: mr r7, r21
+dad10: mr r9, r24
+dad14: mr r10, r22
+dad18: mr r4, r26
+dad1c: mr r5, r30
+dad20: mr r3, r25
+dad24: addi r31, r27, 8
+dad28: addi r28, r27, 0x4a
+dad2c: bl 0xd95f0  ; vsDisasmDestOperand
+dad30: mr r5, r31
+dad34: mr r4, r3
+dad38: mr r3, r25
+dad3c: bl 0xd8960  ; vsDisasmSourceOperand
+dad40: mr r5, r28
+dad44: mr r4, r3
+dad48: mr r3, r25
+dad4c: bl 0xd8960  ; vsDisasmSourceOperand
+dad50: mr r29, r3
+dad54: mr r3, r30
+dad58: bl 0x1c9db8  ; _strlen
+dad5c: add r2, r3, r27
+dad60: mr r3, r31
+dad64: sth r19, 0x60(r2)
+dad68: bl 0x1c9db8  ; _strlen
+dad6c: mr r8, r28
+dad70: mr r9, r24
+dad74: add r3, r27, r3
+dad78: mr r10, r22
+dad7c: addi r4, r14, -0x26c8
+dad80: mr r5, r23
+dad84: sth r19, 8(r3)
+dad88: mr r6, r30
+dad8c: mr r7, r31
+dad90: mr r3, r25
+dad94: bl 0xd8830  ; scDisasmPrintf
+dad98: mr r4, r29
+dad9c: mr r5, r23
+dada0: mr r3, r25
+dada4: mr r6, r30
+dada8: mr r7, r31
+dadac: bl 0xd9960  ; vsDisasmMathOpcode
+dadb0: addi r4, r15, -0x26e4
+dadb4: mr r5, r23
+dadb8: mr r26, r3
+dadbc: mr r3, r25
+dadc0: mr r6, r30
+dadc4: mr r7, r31
+dadc8: mr r8, r28
+dadcc: mr r9, r24
+dadd0: mr r10, r22
+dadd4: bl 0xd8830  ; scDisasmPrintf
+dadd8: b 0xdae20  ; 
+daddc: nop 
+dade0: lis r4, 0x1d
+dade4: mr r3, r25
+dade8: mr r5, r23
+dadec: mr r6, r27
+dadf0: addi r4, r4, -0x269c
+dadf4: mr r7, r21
+dadf8: mr r8, r28
+dadfc: mr r9, r24
+dae00: mr r10, r22
+dae04: addi r26, r26, 0x10
+dae08: mr r31, r21
+dae0c: bl 0xd8830  ; scDisasmPrintf
+dae10: mr r30, r27
+dae14: nop 
+dae18: nop 
+dae1c: nop 
+dae20: addi r20, r20, 1
+dae24: cmpw cr7, r18, r20
+dae28: bne cr7, 0xdab20  ; 
+dae2c: lis r4, 0x1d
+dae30: mr r5, r23
+dae34: mr r6, r30
+dae38: mr r7, r31
+dae3c: mr r8, r28
+dae40: mr r9, r24
+dae44: mr r10, r22
+dae48: mr r3, r25
+dae4c: addi r4, r4, -0x4058
+dae50: bl 0xd8830  ; scDisasmPrintf
+dae54: li r0, 0
+dae58: addi r1, r1, 0x160
+dae5c: li r3, 1
+dae60: stw r0, 4(r25)
+dae64: lwz r0, 8(r1)
+dae68: lmw r14, -0x48(r1)
+dae6c: mtlr r0
