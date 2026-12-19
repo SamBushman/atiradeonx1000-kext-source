@@ -1,0 +1,12 @@
+LN015	97c330d8	rz	LN015	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97b9ff54=260d0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN015 rz LN015_97c330d8.spec - 20	stubfn2
+LN015	97c330e8	rz	LN015	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97b9ff54=260d0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN015 rz LN015_97c330e8.spec - 20	stubfn2
+LN015	97c330f4	rz	LN015	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97b9ff54=260d0:0xa7a7a7a7 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN015 rz LN015_97c330f4.spec - 20	stubfn2
+LN015	97c33104	rz	LN015	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97b9ff54=260d0:0x40404040 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN015 rz LN015_97c33104.spec LN015_97c33104.data 20	stubfn2
+LN020	97c336c0	rz	LN020	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c336f4=cb8a0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN020 rz LN020_97c336c0.spec - 20	stubfn2
+LN020	97c336c8	rz	LN020	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c336f4=cb8a0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN020 rz LN020_97c336c8.spec - 20	stubfn2
+LN020	97c336dc	rz	LN020	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c336f4=cb8a0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN020 rz LN020_97c336dc.spec - 20	stubfn2
+LN026	97c34134	rz	LN026	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c336f4=cb8a0:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN026 rz LN026_97c34134.spec - 20	stubfn2
+LN008	97c31aac	rz	LN008	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c31b2c=c3870:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN008 rz LN008_97c31aac.spec - 20	stubfn2
+LN008	97c31acc	rz	LN008	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c31b2c=c3870:*SR4de08945_N2 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN008 rz LN008_97c31acc.spec - 20	stubfn2
+LN008	97c31b08	rz	LN008	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97c31b2c=c3870:*SR2289b1f7_N2 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN008 rz LN008_97c31b08.spec - 20	stubfn2
+LN007	97c319f4	rz	LN007	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 FNFUZZ_STUBFN=97ba0294=27b70:0x0 sh /Users/bushmas/rung3/fnf_F/solver_run_d230a.sh LN007 rz LN007_97c319f4.spec - 20	stubfn2
