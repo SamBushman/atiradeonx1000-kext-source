@@ -1,0 +1,7 @@
+_EmulateOp
+_InterpreterEmulateOp
+_PPCRuntimeCompilerCompileAV
+__ZN20TIntermConstantUnion4foldE9TOperatorP12TIntermTypedR9TInfoSinkb
+_glpDisassemble1Op
+_glpDisassemble2Op
+_glpPPShaderToProgramString
