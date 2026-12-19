@@ -9,7 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve_reach as sr
 ARENA = sr.ARENA_LO
 
+GCALLS = {}
 def parse_spec(path):
+    GCALLS[path] = []
     types = {}; cur = None; func = None; args = {}; gsets = []; ok = True; bad = []
     for l in open(path):
         l = l.rstrip('\n')
@@ -21,6 +23,7 @@ def parse_spec(path):
         elif l.startswith('  ') and cur: types[cur]['fields'].append(t)
         elif l.startswith('  ') and func and t[0] == 'arg':
             args[int(t[1])] = t[2:]
+        elif l.startswith('  ') and func and t[0] == 'gcall': GCALLS[path].append(t[1:])   # gcall @CELL FUNC arg..: prelude call of a real image function (cov13+)
         elif l.startswith('  ') and func and t[0] in ('gptr', 'gwatchp', 'gwatch'): pass   # observation-only directives (watch cells): no effect on reachability
         else: bad.append(l[:40])
     return types, args, gsets, bad
@@ -44,7 +47,7 @@ def run(spec, cmd, img, entry, target, datafile):
             q_ = it_.split(':'); land[int(q_[0], 16)] = [int(q_[0], 16), int(q_[2], 16), 0, int(q_[4]) if len(q_) > 4 else 1, False]
     m_e = re.search(r'FNFUZZ_ENDON=(\S+)', cmd); endon = set(m_e.group(1).split(',')) if m_e else set()
     endat = set(int(x.split('=')[0], 16) for x in (re.search(r'FNFUZZ_ENDAT=(\S+)', cmd).group(1).split(',') if re.search(r'FNFUZZ_ENDAT=(\S+)', cmd) else []))
-    heap = [ARENA + 0x80000]; native_heap = not re.search(r'solver_run\.sh \S+ imp ', cmd)
+    heap = [ARENA + 0x80000]; native_heap = (not re.search(r'solver_run\.sh \S+ imp ', cmd)) or 'FNFUZZ_GCALL_REALHEAP=1' in cmd
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
     uc.mem_write(sr.STACK_TOP - 0x10000, (os.urandom(0x10000) if os.environ.get('SC_FILL') == 'rand' else bytes([int(os.environ.get('SC_FILL', '5a'), 16)]) * 0x10000))
     nxt = [ARENA]; fnq = {}                                     # idx -> value list
@@ -98,6 +101,7 @@ def run(spec, cmd, img, entry, target, datafile):
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
             elif a[0] == 'str':
                 txt = ' '.join(a[1:]).strip('"').encode().decode('unicode_escape').encode() + b'\0'; sa = alloc(len(txt) + 1); uc.mem_write(sa, txt); regs[3 + k] = sa
+            elif a[0] == 'cell': pass      # resolved after the gcall prelude
             elif a[0] == 'fnq': fnq[int(a[1])] = [int(x, 0) for x in a[2:]]; regs[3 + k] = 0xe0000000 + 0x10 * int(a[1])
             else: return 'SELF-UNSUPPORTED(arg %s)' % a[0]
     except ValueError as e: return 'SELF-UNSUPPORTED(%s)' % e
@@ -178,6 +182,21 @@ def run(spec, cmd, img, entry, target, datafile):
                     p_ = heap[0]; heap[0] = (p_ + max(n_, 16) + 15) & ~15
                     if b_ == 'realloc' and rr[0] and n_: u.mem_write(p_, bytes(u.mem_read(rr[0], min(n_, 0x2000))))
                     val = p_
+            if nm.lstrip('_') in ('strtol', 'strtoul'):          # libc strtol(str, endptr, base) modelled for the prediction (emulator only)
+                try:
+                    r_ = [u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5)]; o_ = bytearray(); p_ = r_[0]
+                    while len(o_) < 0x100:
+                        c_ = bytes(u.mem_read(p_ + len(o_), 1))[0]
+                        if c_ == 0: break
+                        o_.append(c_)
+                    tx_ = o_.decode('latin1'); import re as re_
+                    m_ = re_.match(r'\s*([+-]?)(0[xX][0-9a-fA-F]+|[0-9]+)', tx_) if r_[2] in (0, 10, 16) else None
+                    if m_:
+                        v_ = int(m_.group(2), 16 if m_.group(2)[:2].lower() == '0x' else (8 if (m_.group(2)[0] == '0' and len(m_.group(2)) > 1 and r_[2] == 0) else 10)); v_ = -v_ if m_.group(1) == '-' else v_
+                        val = v_ & 0xffffffff; end_ = p_ + m_.end()
+                    else: val = 0; end_ = p_
+                    if r_[1]: u.mem_write(r_[1], end_.to_bytes(4, 'big'))
+                except Exception as e_: st['why'] = 'FAULT native strtol: %s' % e_; u.emu_stop(); return
             if nm.lstrip('_') in ('strlen', 'strncpy', 'strcpy', 'strcmp', 'memcmp', 'strncmp'):          # libc string functions run natively in the harness (rz/ctx rows); modelled for the D15 documented-behaviour checks
                 try:
                     b_ = nm.lstrip('_'); r_ = [u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5)]
@@ -241,6 +260,36 @@ def run(spec, cmd, img, entry, target, datafile):
     try: uc.reg_write(pc_.UC_PPC_REG_MSR, uc.reg_read(pc_.UC_PPC_REG_MSR) | 0x2000)      # FP available (lfs/stfs would raise an exception in the emulator otherwise)
     except Exception: pass
     uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
+    gcells = {}
+    if GCALLS.get(spec):
+        tab_ = {}
+        for lf_ in os.environ.get('SC_LEDGERS', '').split(','):
+            if lf_ and os.path.exists(lf_):
+                for l_ in open(lf_):
+                    q_ = l_.rstrip('\n').split('\t')
+                    if len(q_) > 2 and not q_[0].startswith('#'):
+                        try: tab_.setdefault(q_[1], int(q_[2], 16))
+                        except ValueError: pass
+        for gc in GCALLS[spec]:
+            cell, fn = gc[0], gc[1]
+            if fn not in tab_: return 'SELF-UNSUPPORTED(gcall %s not in SC_LEDGERS)' % fn
+            av = []
+            for t in gc[2:]:
+                if t.startswith('s:'):
+                    alts = t[2:].split('|'); tx = alts[0].replace('~', ' ').replace('^', '\n').replace('%', '#').encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); av.append(sa)
+                elif t[0] == '@': av.append(gcells.get(t, 0))
+                else: av.append(int(t, 0))
+            for k, v in enumerate(av[:8]): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % (3 + k)), v & 0xffffffff)
+            uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000); st['returned'] = False; n0 = st['n']
+            try: uc.emu_start(tab_[fn], 0xdead0000, count=int(os.environ.get('SC_MAXINS', '300000')) + 100000)
+            except Exception as e:
+                return 'SELF-MISS(gcall %s FAULT %s at %x)' % (fn, str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
+            if not st['returned'] and uc.reg_read(pc_.UC_PPC_REG_PC) != 0xdead0000: return 'SELF-MISS(gcall %s did not return: %s pc=%x)' % (fn, st['why'], uc.reg_read(pc_.UC_PPC_REG_PC))
+            gcells[cell] = uc.reg_read(pc_.UC_PPC_REG_3); st['n'] = 0; st['returned'] = False; st.pop('seen', None)
+        for k, a in sorted(args.items()):
+            if a[0] == 'cell' and k < 8: regs[3 + k] = (gcells.get(a[1], 0) + (int(a[2], 0) if len(a) > 2 else 0)) & 0xffffffff
+        for k, v in regs.items(): uc.reg_write(getattr(pc_, 'UC_PPC_REG_%d' % k), v)
+        uc.reg_write(pc_.UC_PPC_REG_1, sr.STACK_TOP); uc.reg_write(pc_.UC_PPC_REG_LR, 0xdead0000)
     try:
         uc.emu_start(entry, 0xdead0000, count=int(os.environ.get('SC_MAXINS', '300000')) + 100000)
         if uc.reg_read(pc_.UC_PPC_REG_PC) == 0xdead0000: st['returned'] = True
