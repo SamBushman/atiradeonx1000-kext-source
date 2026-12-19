@@ -39,7 +39,7 @@ def gen(name, doc, tree, val):
     else:
         s += "  ptr 0x8 IHDR\n  ptr 0xc IHDR\n"
     s += "type IVTREE 0x20\n  ptr 0x0 NCPOOL\n  ptr 0x4 IHDR\ntype IVRET 0x20\n"
-    s += "func std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique\n  arg 0 ptr IVRET\n  arg 1 ptr IVTREE\n  arg 2 ptr IVTXT\n"
+    s += "func LN004\n  arg 0 ptr IVRET\n  arg 1 ptr IVTREE\n  arg 2 ptr IVTXT\n"
     s += "gset SRD_a7b7ba1c &NCTD\n"
     open('fr_iu_%s.spec' % name, 'w').write(s)
 R = lambda t, l=None, r=None: {'R': (t, l, r, None)}

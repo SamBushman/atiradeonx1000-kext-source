@@ -44,7 +44,7 @@ type IVTREE 0x20
   ptr 0x0 NCPOOL
   ptr 0x4 IHDR
 type IVRET 0x20
-func std___Rb_tree_std__string_std__pair_std__string_const_TSymbol___std___Select1st_std__pair_std__string_const_TSymbol____std__less_std__string__pool_allocator_std__pair_std__string_const_TSymbol______insert_unique
+func LN004
   arg 0 ptr IVRET
   arg 1 ptr IVTREE
   arg 2 ptr IVTXT
