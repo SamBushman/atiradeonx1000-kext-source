@@ -1,0 +1,1 @@
+rev17 = rev16 + unbounded_switch (PIC tables without cmplwi bound). 0 verdict changes vs rev16 over 9416 rows (TIntermAggregate__compileNode stays DIFFERENT but its stock-only list drops 88 -> 0, head-only 5).
