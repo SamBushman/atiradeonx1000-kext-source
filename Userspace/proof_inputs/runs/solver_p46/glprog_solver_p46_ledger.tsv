@@ -33,3 +33,4 @@
 77	_check_EOF	-	-	-	-	-
 68	_mem_FreePool	-	-	-	-	-
 160	generateBuiltInSymbolTable	-	-	-	-	-
+116	yy_delete_buffer	-	-	-	-	-

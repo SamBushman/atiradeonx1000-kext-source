@@ -33,3 +33,4 @@ ROTDIFF	glprog_solver_p46	__ZStplIcSt11char_traitsIcE14pool_allocatorIcEESbIT_T0
 ROTDIFF	glprog_solver_p46	_check_EOF
 ROTDIFF	glprog_solver_p46	_mem_FreePool
 ROTDIFF	glprog_solver_p46	generateBuiltInSymbolTable
+ROTDIFF	glprog_solver_p46	yy_delete_buffer
