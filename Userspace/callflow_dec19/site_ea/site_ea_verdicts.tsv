@@ -1,0 +1,30 @@
+function	site	insn_A	insn_B	EA_A	EA_B	symbol_A	symbol_B	content_A	content_B	verdict
+_InterpreterPackPixel	196	lwz r2, 0x5018(r9)	lwz r2, 0x5008(r9)	e8588	e8588	lbl_LD_97c3adac+2fc4	lbl_LD_97c3adac+2fc4	000e54d4000ebb5c	000e54d4000ebb5c	IDENTICAL
+_InterpreterPackPixel	211	lwz r2, 0x5018(r9)	lwz r2, 0x5008(r9)	e8588	e8588	lbl_LD_97c3adac+2fc4	lbl_LD_97c3adac+2fc4	000e54d4000ebb5c	000e54d4000ebb5c	IDENTICAL
+_InterpreterPackPixel	229	lwz r2, 0x5018(r9)	lwz r2, 0x5008(r9)	e8588	e8588	lbl_LD_97c3adac+2fc4	lbl_LD_97c3adac+2fc4	000e54d4000ebb5c	000e54d4000ebb5c	IDENTICAL
+__Z14ParseAggregatebP16TIntermAggregateP16TIntermTraverser	211	lwz r30, -0x674c(r30)	lwz r30, -0x66ac(r30)	e81f4	e81f4	lbl_LD_97c3adac+2c30	lbl_LD_97c3adac+2c30	000e9828000eb800	000e9828000eb800	IDENTICAL
+__Z5yylexP7YYSTYPEPv	53	stw r30, 0x135c(r14)	stw r30, 0x13bc(r14)	f1a8c	f1a8c	_yylexInvState+0	_yylexInvState+0	0000000000000000	0000000000000000	IDENTICAL
+__Z5yylexP7YYSTYPEPv	56	stw r3, 0x135c(r14)	stw r3, 0x13bc(r14)	f1a8c	f1a8c	_yylexInvState+0	_yylexInvState+0	0000000000000000	0000000000000000	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	178	addi r29, r9, 0x6b60	addi r29, r9, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	279	addi r29, r2, 0x6b60	addi r29, r2, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	429	addi r28, r11, 0x6b60	addi r28, r11, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	556	addi r29, r9, 0x6b60	addi r29, r9, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	659	addi r29, r2, 0x6b60	addi r29, r2, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	810	addi r28, r11, 0x6b60	addi r28, r11, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	935	addi r8, r9, 0x6b60	addi r8, r9, 0x6b50	dbcb0	dbcb0	_helperText.5038+4718	_helperText.5038+4718	b'gl__WhileEndIf_'	b'gl__WhileEndIf_'	IDENTICAL
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEP	143	addi r4, r2, -0x7e5c	addi r4, r2, -0x7e6c	da578	da578	_helperText.5038+2fe0	_helperText.5038+2fe0	b'[0]'	b'[0]'	IDENTICAL
+__ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TInt	712	lwz r28, 0x95c(r24)	lwz r28, 0x9fc(r24)	e812c	e812c	lbl_LD_97c3adac+2b68	lbl_LD_97c3adac+2b68	000e9398000ec154	000e9398000ec154	IDENTICAL
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc	176	lwz r11, -0x2c08(r10)	lwz r11, -0x2ba8(r10)	e81ec	e81ec	lbl_LD_97c3adac+2c28	lbl_LD_97c3adac+2c28	000e9870000e0770	000e9870000e0770	IDENTICAL
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc	264	lwz r3, -0x2c08(r2)	lwz r3, -0x2ba8(r2)	e81ec	e81ec	lbl_LD_97c3adac+2c28	lbl_LD_97c3adac+2c28	000e9870000e0770	000e9870000e0770	IDENTICAL
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIc	589	lwz r0, -0x2c08(r2)	lwz r0, -0x2ba8(r2)	e81ec	e81ec	lbl_LD_97c3adac+2c28	lbl_LD_97c3adac+2c28	000e9870000e0770	000e9870000e0770	IDENTICAL
+__ZN14TGenericLinker14MergeCompilersEi	522	addi r4, r9, 0x5f4c	addi r4, r9, 0x5f3c	d9140	d9140	_helperText.5038+1ba8	_helperText.5038+1ba8	b'ERROR: '	b'ERROR: '	IDENTICAL
+__ZN14TGenericLinker14MergeCompilersEi	530	addi r4, r2, 0x5e48	addi r4, r2, 0x5e38	d903c	d903c	_helperText.5038+1aa4	_helperText.5038+1aa4	b'\n'	b'\n'	IDENTICAL
+__ZN14TGenericLinker14MergeCompilersEi	622	addi r4, r9, 0x5f4c	addi r4, r9, 0x5f3c	d9140	d9140	_helperText.5038+1ba8	_helperText.5038+1ba8	b'ERROR: '	b'ERROR: '	IDENTICAL
+__ZN14TGenericLinker14MergeCompilersEi	630	addi r4, r2, 0x5e48	addi r4, r2, 0x5e38	d903c	d903c	_helperText.5038+1aa4	_helperText.5038+1aa4	b'\n'	b'\n'	IDENTICAL
+__ZN14TGenericLinker18OptimizeFunctionIOEv	36	addi r4, r2, 0x6c00	addi r4, r2, 0x6bf0	dbce0	dbce0	_helperText.5038+4748	_helperText.5038+4748	b'main('	b'main('	IDENTICAL
+__ZN14TGenericLinker18OptimizeFunctionIOEv	253	lwz r2, 0x32ac(r9)	lwz r2, 0x329c(r9)	e838c	e838c	lbl_LD_97c3adac+2dc8	lbl_LD_97c3adac+2dc8	000eb8d0000eb94c	000eb8d0000eb94c	IDENTICAL
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler	94	lwz r2, 0x5b5c(r9)	lwz r2, 0x5b4c(r9)	e84c8	e84c8	lbl_LD_97c3adac+2f04	lbl_LD_97c3adac+2f04	000ebb28000eba18	000ebb28000eba18	IDENTICAL
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler	231	lwz r9, 0x5b5c(r2)	lwz r9, 0x5b4c(r2)	e84c8	e84c8	lbl_LD_97c3adac+2f04	lbl_LD_97c3adac+2f04	000ebb28000eba18	000ebb28000eba18	IDENTICAL
+__ZN17TPPStreamCompiler13equalOperandsEP5TTypePP12ParseOpera	494	lwz r2, -0x2ddc(r7)	lwz r2, -0x2dec(r7)	e8500	e8500	lbl_LD_97c3adac+2f3c	lbl_LD_97c3adac+2f3c	000ebbc0000e9bf0	000ebbc0000e9bf0	IDENTICAL
+__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b	97	lwz r11, -0x1c24(r2)	lwz r11, -0x1c34(r2)	e8500	e8500	lbl_LD_97c3adac+2f3c	lbl_LD_97c3adac+2f3c	000ebbc0000e9bf0	000ebbc0000e9bf0	IDENTICAL
+_eval	28	lwz r2, 0x7f34(r18)	lwz r2, 0x7fd4(r18)	e8090	e8090	lbl_LD_97c3adac+2acc	lbl_LD_97c3adac+2acc	000f1738000f176c	000f1738000f176c	IDENTICAL
