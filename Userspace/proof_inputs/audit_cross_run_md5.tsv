@@ -580,7 +580,6 @@ libGLProgrammability	TVariable__dump	VERIFIED-DIFFERENTIAL	tier2-stream-identica
 libGLProgrammability	TemporaryAllocator__releaseTemporary	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:undiffed,fbb8ab13:0	0,undiffed
 libGLProgrammability	_AddAtomFixed	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:undiffed,fbb8ab13:0	0,undiffed
 libGLProgrammability	_AddString	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:undiffed,fbb8ab13:0	0,undiffed
-libGLProgrammability	_AddSymbol	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0,M
 libGLProgrammability	_AddTempRegister	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:undiffed,fbb8ab13:0	0,undiffed
 libGLProgrammability	_AllocateAtom	VERIFIED-DIFFERENTIAL	tier2-stream-identical	5062a153:undiffed,fbb8ab13:0	0,undiffed
 libGLProgrammability	_BitSetAndEquals	VERIFIED-DIFFERENTIAL	tier2-stream-identical	fbb8ab13:0	0
