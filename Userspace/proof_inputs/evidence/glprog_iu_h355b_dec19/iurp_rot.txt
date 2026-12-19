@@ -1,0 +1,11 @@
+iu_a_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_b_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_c_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_d_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_e_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_f_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_g_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_h_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_i_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_j_rotP 100 DT, stock st0 100, rebuilt st0 100
+iu_k_rotP 100 DT, stock st0 100, rebuilt st0 100

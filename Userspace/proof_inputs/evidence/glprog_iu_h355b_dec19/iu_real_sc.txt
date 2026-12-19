@@ -1,0 +1,34 @@
+===== iu
+iu_a_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_a_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_a_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_b_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_b_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_b_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_c_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_c_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_c_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_d_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_d_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_d_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_e_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_e_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_e_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_f_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_f_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_f_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_g_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_g_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_g_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_h_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_h_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_h_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_i_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_i_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_i_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_j_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_j_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_j_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
+iu_k_real std___Rb_tree_std__string_std__pai real trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_k_sc std___Rb_tree_std__string_std__pai sc trials 100 AT/DT 100 0 stock {'0': 100} reb {'0': 100} cov
+iu_k_rot std___Rb_tree_std__string_std__pai rot trials 100 AT/DT 100 100 stock {'0': 100} reb {'10': 67, '6': 3, '11': 30} cov
