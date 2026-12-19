@@ -76,7 +76,7 @@ def dest_of(mn, ops):
 ACC = {'lwz': 4, 'stw': 4, 'lfs': 4, 'stfs': 4, 'lfd': 8, 'stfd': 8, 'lhz': 2, 'lha': 2, 'sth': 2, 'lbz': 1, 'stb': 1,
        'lwzu': 4, 'stwu': 4, 'lwbrx': 4}
 
-def scan_function(insns, resolve, extra=None):
+def scan_function(insns, resolve, extra=None, tail=False):
     """insns: list of (addr,label,mn,ops,comment) of one function. returns list of calls.
     extra (dict, optional) is filled with: touched = {sp offset: width} of direct and derived-pointer accesses, stores = list of stored frame-address imms
     (addi rX,r1,imm then stw rX,d(rY) with rY any base), stackargs are merged into calls as args keys 20+k (k-th word at 0x38(r1))"""
@@ -87,8 +87,16 @@ def scan_function(insns, resolve, extra=None):
         extra.setdefault('touched', {}); extra.setdefault('stores', [])
     occ = collections.Counter()
     for (addr, label, mn, ops, com) in insns:
-        if mn in ('bl', 'bla', 'bctrl', 'blrl'):
-            if mn == 'bl' or mn == 'bla':
+        is_tail = False
+        if tail and mn == 'b':
+            tgt = ops.strip().split()[0] if ops.strip() else ''
+            try:
+                ta = int(tgt, 16)
+                is_tail = not (insns[0][0] is not None and insns[0][0] <= ta <= insns[-1][0])
+            except ValueError:
+                is_tail = tgt != '' and not tgt.startswith('.')
+        if is_tail or mn in ('bl', 'bla', 'bctrl', 'blrl'):
+            if is_tail or mn == 'bl' or mn == 'bla':
                 callee = resolve(ops.strip(), com)
             else:
                 callee = '<indirect>'
@@ -190,11 +198,13 @@ def build_stock(corpus_fl, dis):
         funcs[n] = dis[i0:i0 + n_ins]
     return funcs, resolve_factory()
 
-def build_head(dis):
+def build_head(dis, known=None):
     funcs = {}
     alias = collections.defaultdict(list)
     cur = None
     for ins in dis:
+        if ins[1] is not None and known is not None and cur is not None and ins[1] not in known and ('_' + ins[1]) not in known and ins[1].lstrip('_') not in known:
+            continue
         if ins[1] is not None:
             cur = ins[1]
             funcs[cur] = []

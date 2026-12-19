@@ -1,0 +1,72 @@
+function	verdict	stock_calls	head_calls	only_stock	only_head
+_gldDestroyFence	SAME-SHAPE	1	1		
+gld_validateFramebuffer	DIFF	3	1	<sub>((3, 0),)/sp0; <sub>()/sp0	
+gld_emitDirtyStatePackets	SAME-SHAPE	3	3		
+gld_createInternalTexture	DIFF	7	7	floorLog2((9, 0), (10, 9728))/sp0	floorLog2()/sp0
+gld_getTextureFormatInfo	DIFF	3	2	<sub>()/sp0	
+gldTextureFormatLookup	SAME-SHAPE	0	0		
+gld_makeTextureResidentOrDelete	SAME-SHAPE	2	2		
+fpilReserveTokens	DIFF	2	2	realloc((3, 0),)/sp0	realloc()/sp0
+fpilEmitInstruction	SAME-SHAPE	2	2		
+fragmentTranslateTrig	SAME-SHAPE	4	4		
+fragmentTranslateDst	SAME-SHAPE	6	6		
+fragmentTranslateIf	DIFF	3	2	<sub>((3, 1),)/sp0	
+gldInitStateDefaults	DIFF	2	2	memset((4, 0), (5, 64), (9, 9))/sp0	memset((4, 0), (5, 64), (9, 1))/sp0
+extvsCreateVectorSymbolChain	SAME-SHAPE	2	2		
+extvsEmitRsq	SAME-SHAPE	5	5		
+arbEmitIlMul	SAME-SHAPE	21	21		
+arbEmitIlAdd	SAME-SHAPE	21	21		
+arbEmitIlMad	SAME-SHAPE	27	27		
+arbEmitIlMin	SAME-SHAPE	21	21		
+arbEmitIlMax	SAME-SHAPE	21	21		
+arbEmitIlSetCompare5	SAME-SHAPE	21	21		
+arbEmitIlSetCompare2	SAME-SHAPE	21	21		
+arbEmitIlPow	SAME-SHAPE	21	21		
+vpStateUpdateFogConstants	SAME-SHAPE	0	0		
+recordRetargetDestination	DIFF	2	2	recordCountSourceRegisterFiles((9, 3),)/sp0	recordCountSourceRegisterFiles()/sp0
+recordRemapComponents	DIFF	2	2	recordRemapComponents((7, 1),)/sp0	recordRemapComponents()/sp0
+ffvpSetupVertexOutputRouting	SAME-SHAPE	8	8		
+arbfpUnbindWorkArea	SAME-SHAPE	2	2		
+arbfpCompileFragmentProgram	DIFF	3	3	memset((5, 256), (8, 2))/sp0; gld_getBoundProgramId((9, 16),)/sp0; gld_compileILProgram()/sp1	gld_getBoundProgramId()/sp0; memset((5, 256),)/sp0; gld_compileILProgram((9, 16),)/sp1
+arbfpFetchParameterValue	DIFF	29	3	savef28()/sp0; <sub>()/sp0; <ind>()/sp0; arbProgramEntryInit()/sp0; <ind>((3, 120),)/sp0; arbfpProgramObjectInit()/sp0; <ind>((4, 4),)/sp0; memcpy()/sp0; arbValidateProgram((5, 15),)/sp0; arbfpBindProgram()/sp0; <ind>((4, 10000),)/sp0; gld_emitClearColorPacket()/sp0; gldEnterInternalDrawState((4, 1)	<sub>((4, 4),)/sp2
+ffvpEmitFogPassThrough	DIFF	3	1	<sub>((9, 0),)/sp0; <sub>((9, 2),)/sp0	
+ffvpEmitTexCoordGen	DIFF	28	22	<sub>()/sp0; <sub>((3, 2),)/sp0; <sub>((3, 7),)/sp0; <sub>((3, 0),)/sp0; <sub>((3, 3),)/sp0	
+ffvpEmitDirectionalLight	DIFF	48	44	<sub>()/sp0; ffvpAllocTempRegister((4, 1),)/sp1; ffvpResolveMaterialSource((5, 3),)/sp2; ffvpAllocTempRegister((4, 0),)/sp1; <sub>((3, 0),)/sp0; <sub>((3, 7),)/sp0	ffvpResolveMaterialSource((5, 3),)/sp3; ffvpAllocTempRegister((4, 1),)/sp0; ffvpAllocTempRegister((4, 0),)/sp0
+ffvpEmitFogTexCoord	DIFF	15	9	<sub>()/sp0; <ind>()/sp1	
+atifsFreeShader	DIFF	10	8	<sub>()/sp0	
+gld_updateSampleCoverage	SAME-SHAPE	0	0		
+gld_emitClearFillPacket	SAME-SHAPE	2	2		
+gldMarkAllStateDirty	SAME-SHAPE	0	0		
+gld_updateTextureUnitState	DIFF	1	2	gld_applyAnisotropyOverride((4, 0), (5, 1), (7, 1))/sp0	gld_applyAnisotropyOverride((4, 0), (6, 1), (9, 1))/sp0; gld_npotRepeatMask()/sp0
+gld_updateLightingFlags	SAME-SHAPE	0	0		
+gld_compileILProgram	DIFF	12	10	gld_callocBytes((4, 33), (5, 0), (7, 0), (8, 0), (9, 8), (10, 4))/sp0; arbfpInitUnitState((9, 0), (10, 0))/sp1; scCreateForContext((5, 0), (6, 1), (7, 2), (8, 3))/sp0; <sub>()/sp0	gld_callocBytes((4, 33), (8, 0), (9, 8), (10, 4))/sp0; arbfpInitUnitState((9, 0),)/sp1; scCreateForContext((7, 0), (8, 1), (10, 2))/sp0
+ilRewriteForTextureState	DIFF	45	53	ilMarkInstructionRegistersUsed((4, 0), (5, 2))/sp1; ilRecordRegisterUse()/sp2; ilEmitPrologue()/sp2; ilCopyInstructionRemapped((5, 1), (6, 1))/sp2; ilCopyInstructionRemapped((5, 0), (6, 1))/sp3; ilCopyInstructionRemapped((5, 1), (6, 2))/sp2; ilCopyInstructionRemapped((5, 1), (6, 3))/sp2; ilRemapSour	gld_npotRepeatMaskForUnit((4, 0),)/sp0; ilMarkInstructionRegistersUsed((4, 0), (5, 2))/sp2; gld_npotRepeatMaskForUnit()/sp0; ilRecordRegisterUse()/sp1; free()/sp0; ilStoreFloat4Constant((6, 1),)/sp0; ilStoreFloat4Constant()/sp0; memcpy((5, 72),)/sp1; ilPushDclRecord()/sp0; ilEmitPrologue()/sp0; ilEm
+ffpsEmitTextureSamples	DIFF	105	105	<ind>((9, 5),)/sp0	<ind>()/sp0
+Compiler__compileWithRetry	SAME-SHAPE	11	11		
+Compiler__compile	SAME-SHAPE	11	11		
+ConstRecord__findInTable	DIFF	1	1	HashTable__remove()/sp1	HashTable__remove()/sp0
+ConstRecord__insertSwizzleVariants	SAME-SHAPE	2	2		
+Template__bindOperand	DIFF	27	27	IRInst__applyDescriptorSelects((7, 0),)/sp0; IRInst__create((3, 49), (10, 0))/sp0; IRInst__create((3, 49),)/sp0; Program__applySourceTokenToOperand()/sp0	IRInst__create((3, 49), (5, 0))/sp0; Program__applySourceTokenToOperand()/sp1; IRInst__applyDescriptorSelects((5, 0), (7, 0))/sp0; IRInst__create((3, 49), (10, 4))/sp0
+IRInst__ctor_1051b0	DIFF	6	5	<sub>()/sp0	
+IRTextureFetch__ctor_10764c	DIFF	4	3	<sub>((9, 7),)/sp0	
+IRLoadConst__vslot43	DIFF	3	2	<sub>()/sp0	
+IRKill2__ctor_107f38	DIFF	3	2	<sub>()/sp0	
+IRKill2__ctor_108b54	DIFF	3	2	<sub>()/sp0	
+IRLoadConst__vslot73	DIFF	3	2	<sub>()/sp0	
+Program__collectExportEntry	DIFF	7	20	LaneInfo__ctor_10e814()/sp0	IRInst__getOperandRecord((4, 0),)/sp0; IRInst__query68AndWord4fIn16_17()/sp0; IRInst__query68AndWord4fIs18()/sp0; Vector__elementRefGrow()/sp0; memset((4, 0), (5, 4))/sp0; Compiler__isOptionEnabled((4, 7),)/sp0; ValueKey__initResultLaneValues()/sp0; PackEntry__assignLaneSources()/sp0; IRLoadInterp__
+VRegPool__countEntriesWithQuery18	SAME-SHAPE	3	3		
+PostPack__laneSourcesMatch	SAME-SHAPE	5	5		
+PostPack__matchOperandLanes	DIFF	33	33	IRInst__getOperandRecord((10, 4),)/sp1; IRInst__getOperandRecord()/sp3; Arena__alloc()/sp2; IRInst__getOperandRecord((4, 1), (10, 4))/sp1; IRInst__getOperandRecord((4, 1),)/sp2	IRInst__getOperandRecord((10, 4),)/sp0; IRInst__getOperandRecord()/sp2; Arena__alloc()/sp1; IRInst__getOperandRecord((4, 1), (10, 4))/sp0; IRInst__getOperandRecord((4, 1),)/sp1; Arena__alloc()/sp0
+Inst__foldChainedDest_001494dc	DIFF	63	63	IRInst__getOperandRecord((4, 1),)/sp0; IRInst__isSourceSelectIdentity()/sp0; IRInst__getOperandSource()/sp0	IRInst__isSourceSelectIdentity((4, 1),)/sp0; IRInst__getOperandSource((3, 0),)/sp0; IRInst__getOperandRecord((4, 1),)/sp1
+Inst__canShiftTargetField	ORDER	15	15		
+Scheduler__assignFreshVirtualRegister	SAME-SHAPE	3	3		
+Scheduler__scheduleCycle	ORDER	22	22		
+ValueKey__fill	DIFF	30	30	IRInst__getOperandSource()/sp0; IRInst__getOperandRecord((4, 1),)/sp0; IRInst__applyAbsModifier((5, 1),)/sp1; IRInst__applyNegateModifier((5, 1),)/sp1	IRInst__getOperandRecord()/sp0; IRInst__applyAbsModifier()/sp1; IRInst__applyNegateModifier()/sp1; IRInst__getOperandSource((4, 1),)/sp0
+ValueKey__refreshExprRecordForOperand	DIFF	3	3	ValueKey__callTargetHook12c((9, 0),)/sp0	ValueKey__callTargetHook12c()/sp0
+ValueKey__foldDotPowerOfTwoIntoOutputScale	SAME-SHAPE	9	9		
+ConstantSlots__tryAddToRow	SAME-SHAPE	4	4		
+ConstantSlots__tryAssignSourceToBothHalves	SAME-SHAPE	18	18		
+ConstantSlots__tryAssignPair	ORDER	26	26		
+ConstantSlots__tryAssignSingle	DIFF	5	5	ConstantSlots__tryAddToRow((3, 0),)/sp0	ConstantSlots__tryAddToRow()/sp0
+R300SchedModel__vslot12	SAME-SHAPE	7	7		
+R300VMachineAssembler__transitionState	DIFF	1	0	R300VMachineAssembler__nextInstruction()/sp0	

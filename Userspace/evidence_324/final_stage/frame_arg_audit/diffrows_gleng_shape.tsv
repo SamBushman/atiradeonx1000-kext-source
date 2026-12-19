@@ -1,0 +1,11 @@
+function	verdict	stock_calls	head_calls	only_stock	only_head
+_glePreInitTOC	SAME-SHAPE	1	1		
+_glePPParse	DIFF	73	73	PPParserBuildErrorString((5, 0),)/sp0; PPStreamAddOperation((5, 0), (6, 0))/sp1; PPStreamChunkListGetMaxIndex((5, 0), (6, 0))/sp1; strncpy((5, 1536), (9, -1))/sp0	PPStreamChunkListGetMaxIndex()/sp0; PPStreamAddOperation((5, 0), (6, 0))/sp4; PPStreamAddOperation((5, 0), (6, 0))/sp5; PPParserBuildErrorString((5, 0), (9, -1))/sp0; strncpy((5, 1536),)/sp0
+_gleTextureImagePut_Slow	DIFF	143	143	fprSaveLadderFrom_f27()/sp0; gleFillImage((8, 6656),)/sp0; glePixelPackSettings()/sp2; glgProcessPixels((5, 16),)/sp1; gleSelectModifyPixelFunc()/sp0; <ind>()/sp1	<sub>()/sp0; gleFillImage((8, 6656), (10, 1285))/sp0; glgProcessPixels((5, 16),)/sp3; <ind>()/sp2; glePixelPackSettings()/sp4; gleSelectModifyPixelFunc()/sp1
+_gleClearPipelineProgram	SAME-SHAPE	6	6		
+_glepUnloadRenderers	SAME-SHAPE	1	1		
+_glGetHistogramParameterfv_Exec	SAME-SHAPE	1	1		
+_glGetMinmaxParameterfv_Exec	SAME-SHAPE	1	1		
+_glLinkProgramARB_Exec	DIFF	71	71	PPEmulatorProgramFree()/sp0; ShGetPPStreamManager((4, 1),)/sp0; gleVecAlloc((3, 36),)/sp0	PPEmulatorProgramFree((9, 9),)/sp0; ShGetPPStreamManager()/sp0; gleVecAlloc((3, 36),)/sp1
+_glUniformMatrix4fvARB_CompExec	SAME-SHAPE	2	2		
+_CopySourceSubImageToTexture	DIFF	7	7	fprStoreLadder_from_f28()/sp0; glgProcessPixels()/sp1; fprRestoreMillicodeFromF28()/sp0	<sub>()/sp0; glgProcessPixels()/sp4

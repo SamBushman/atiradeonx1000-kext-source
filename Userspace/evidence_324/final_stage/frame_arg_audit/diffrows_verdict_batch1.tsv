@@ -1,0 +1,14 @@
+corpus	function	verdict	evidence
+GLDriver	gld_makeTextureResidentOrDelete	BENIGN-EXPLAINED	D23 deliberate (max-mip-level field written at end of gld_buildTex; differing word = texture+0x58 bits 0x3c000000); raw/gldptr_rz_* per H notes
+GLEngine	_glUniformMatrix4fvARB_CompExec	BENIGN-EXPLAINED(9/14)+OPEN(5/14)	D21/#310 per-matrix stride 0x40 vs 0x30 (display-list cursor differs by count*0x10 in 9 of 14 DIFF trials); the other 5 trials are not classified: rerun with FNFUZZ_ONE after the window
+GLEngine	_glepUnloadRenderers	ARTEFACT	function is void; stock r3 = residue of the last _free call, rebuilt r3 = 0, digests equal 60/60 (G triage 2646ef0c; control: gleng_final1 ea5fcb98 shows the same 60/60)
+GLEngine	_gleTextureImagePut_Slow	ARTEFACT+PERF-CHECK	1/60 DIFF is stock st=0 vs rebuilt st=14 (3 s alarm) on a 100000-element image, digests equal; the older image ea5fcb98 shows the same 1/60. Open item: timing (rebuilt slower than stock on that argument?) -> perf run after the window
+GLDriver	ilRewriteForTextureState	BENIGN-EXPLAINED(call shape)+OPEN(DIFF)	DEVIATIONS D04 and the npot backport (#9: gld_npotRepeatMaskForUnit / ilEmitNpotWrap, part_002.c:8953) explain the extra calls (head 53 vs stock 45); the DIFF trials themselves need a clean-copy rerun
+GLDriver	gld_updateTextureUnitState	BENIGN-EXPLAINED(call shape)	head calls gld_npotRepeatMask (backport #9 npot, deliberate) which stock lacks; G triage 241008e5: same first fault on both sides
+GLDriver	ConstRecord__findInTable	BENIGN-EXPLAINED	static: stock tail-calls HashTable__remove (b), head uses bl (sibcall difference, same target/args); DIFF trial 0 is r3=0 in both with a different first-load order (stock lwz 16(r3), rebuilt loads constTables+4 first) = independent loads, same fault class
+GLDriver	IRKill2__ctor_107f38	BENIGN-EXPLAINED(call shape)	stock bl Program__addInst + epilogue; head tail call; DIFF = 1 word holding a stock code address (return-address residue)
+GLDriver	IRKill2__ctor_108b54	BENIGN-EXPLAINED(call shape)	same sibcall shape as _107f38
+GLDriver	IRTextureFetch__ctor_10764c	BENIGN-EXPLAINED(call shape)	head sibcall; DIFF = 1 word holding a stock code address
+GLDriver	IRLoadConst__vslot43	BENIGN-EXPLAINED(call shape)	head sibcall; DIFF = 1 word holding a stock code address
+GLDriver	IRLoadConst__vslot73	BENIGN-EXPLAINED(call shape)	head sibcall, wild-pointer first access
+GLDriver	arbfpFetchParameterValue	BENIGN-EXPLAINED	static: ledger return type i but corpus body `return;` and the only caller (part_012.c:3704) ignores the result (G triage 241008e5)
