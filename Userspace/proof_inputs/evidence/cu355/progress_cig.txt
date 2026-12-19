@@ -1,0 +1,2 @@
+cig01 initializeSymbolTable real  100 0 0;
+cig02 initializeSymbolTable sc  100 0 0;

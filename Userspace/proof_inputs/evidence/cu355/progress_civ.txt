@@ -1,0 +1,12 @@
+civ01 initializeSymbolTable real  100 0 0;
+civ02 initializeSymbolTable sc  100 0 0;
+civ03 initializeSymbolTable rot  100 0 0;
+civ04 initializeSymbolTable real  100 0 0;
+civ05 initializeSymbolTable sc  100 0 0;
+civ06 initializeSymbolTable rot  100 0 0;
+civ07 initializeSymbolTable real   95 0 0;   1 14 14;
+civ08 initializeSymbolTable sc  100 0 0;
+civ09 initializeSymbolTable rot  100 0 0;
+civ10 initializeSymbolTable real  100 10 10;
+civ11 initializeSymbolTable sc  100 10 10;
+civ12 initializeSymbolTable rot  100 10 0;

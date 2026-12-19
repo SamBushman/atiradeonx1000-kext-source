@@ -1,0 +1,16 @@
+cia01 initializeSymbolTable sc  100 0 0;
+cia02 initializeSymbolTable real  100 0 0;
+cia03 initializeSymbolTable sc  100 0 0;
+cia04 initializeSymbolTable real  100 0 0;
+cia05 initializeSymbolTable sc  100 0 0;
+cia06 initializeSymbolTable real  100 0 0;
+cia07 initializeSymbolTable sc  100 0 0;
+cia08 initializeSymbolTable real  100 0 0;
+cia09 initializeSymbolTable sc  100 0 0;
+cia10 initializeSymbolTable real  100 0 0;
+cia11 initializeSymbolTable sc  100 0 0;
+cia12 initializeSymbolTable real  100 0 0;
+cia13 initializeSymbolTable sc  100 0 0;
+cia14 initializeSymbolTable real  100 0 0;
+cia15 initializeSymbolTable sc  100 0 0;
+cia16 initializeSymbolTable real  100 0 0;
