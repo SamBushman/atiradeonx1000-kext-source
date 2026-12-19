@@ -17,3 +17,7 @@ Tooling: nc_cover.py, SC_COVER/ENDAT/SC_MAXINS in selfcheck_specs.py.
 
 ## cov11 (G: md5 a71b6192ffbec0b5149f6ff5952f9fd0, branch fnfuzz-stubfn-cov11 6dd56fab)
 throw_endat_cmds_head354.tsv: __throw_out_of_range real row (ENDAT=97c19308=bd9d0) + same-copy control (ENDAT RADDR=SADDR). First real use of ENDAT on __cxa_throw with FNFUZZ_FAULT: unverified.
+
+## TParseContext::error true extent (Dec 19, fork F)
+Extent 97b9a7c4..97b9a9b4 (496 B), 28 leaders (leader_sets.py = H's list exactly). Emulator union of cu_error_a (line 0x50000: column 0 -> 97b9a8a8 arm) and cu_error_b (0x50003: column != 0 -> 97b9a890 arm) reaches 24/28. The four unreached leaders 97b9a844, 97b9a85c, 97b9a868, 97b9a874 are the jump-table arms for table entries 1,3,4,5: the dispatch at 97b9a80c..a828 is `addis r2,r31,0; addi r2,r2,0x58; lwz r0,8(r2); add r0,r0,r2; mtctr; bctr` with r31 = the bdnzl-.+4 PIC pc (97b9a7d4) => r2 = 97b9a82c, the load is table[2] = 0x24 => target 97b9a850 ALWAYS (table is in the text segment, read-only; r2 is not data dependent; the value loaded is a constant of the binary). Only entry 2's arm (97b9a850) and the shared tail (97b9a87c) execute; entry 0 (97b9a884) is the post-call block, reached. So 844/85c/868/874 cannot be entered from the function entry by any input (static proof: constant index) - not claimed as dead code of the program, only as unreachable from this entry; they stay UNREACHED-STATIC in the ledger.
+Rows: error_true_extent_cmds_head354.tsv (a/b x real/sc/rot, 100 trials, rz).
