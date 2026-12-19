@@ -1,0 +1,10 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+__Z14ParseAggregatebP16TIntermAggregateP16TIntermTraverser	STREAM	312	312	1	lwz r30,-0x66bc(r30) | lwz r30,-0x670c(r30)
+__ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped	STREAM	824	824	1	lwz r28,0x9ec(r24) | lwz r28,0x99c(r24)
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIcE14pool_allocatorIcEE11TPublicTypeP12TIntermTyped	STREAM	820	820	3	lwz r11,-0x2ba8(r10) | lwz r11,-0x2bc8(r10)
+__ZN13TParseContext17samplerErrorCheckEiRK11TPublicTypePKc	STREAM	56	56	1	addi r0,r2,@s_SLT_scratch1__scratch__kZERO__97c2ec10+13 | addi r0,r2,@s_SUB_scratch2__kTHREE__scratch__97c2ec74+0
+__ZN13TParseContext18executeInitializerEiRSbIcSt11char_traitsIcE14pool_allocatorIcEER11TPublicTypeP12TIntermTypedRP11TIntermNode	STREAM	1324	1324	9	lwz r11,-0x844(r9) | lwz r11,-0x864(r9)
+__ZN14TPoolAllocator8allocateEm	FRAME	104	92	66	addi r26,r3,0x14 | addi r25,r3,0x14
+__ZNK11TAllocation14checkAllocListEv	FRAME	40	32	20	stmw r28,-0x18(r1) | stmw r28,-0x10(r1)
+_eval	STREAM	328	328	1	lwz r2,0x7fc4(r18) | lwz r2,0x7f74(r18)
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,-0x649c(r12) | lwz r12,-0x64ec(r12)
