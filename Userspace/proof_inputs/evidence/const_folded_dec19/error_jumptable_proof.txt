@@ -1,0 +1,16 @@
+image /home/sam/Documents/ATI-X1900-Decomp/tiger-hd-pull/libGLProgrammability.dylib section __text segment None addr 0x97b7bc5c size 0xa22bc flags 0x80000400
+file offset of table 0x1f82c (section off 0xc5c) [thin file]
+entry 0 at 0x97b9a82c file bytes 00000058 word 0x00000058 -> target 0x97b9a884
+entry 1 at 0x97b9a830 file bytes 00000018 word 0x00000018 -> target 0x97b9a844
+entry 2 at 0x97b9a834 file bytes 00000024 word 0x00000024 -> target 0x97b9a850
+entry 3 at 0x97b9a838 file bytes 00000030 word 0x00000030 -> target 0x97b9a85c
+entry 4 at 0x97b9a83c file bytes 0000003c word 0x0000003c -> target 0x97b9a868
+entry 5 at 0x97b9a840 file bytes 00000048 word 0x00000048 -> target 0x97b9a874
+segment __TEXT vmaddr 0x97b7b000 vmsize 0xc2000 maxprot 7 initprot 5 (4=r 2=w 1=x)
+dysymtab: nextrel 20 nlocrel 2612
+relocation entries (ext) with r_address within the table +-16 bytes (section-relative): 0 (checked 20 entries)
+relocation entries (loc) with r_address within the table +-16 bytes (section-relative): 0 (checked 2612 entries)
+imports matching mprotect/vm_protect/vm_write: []
+code scan: 1368 bcl 20,31,.+4 PIC bases traced linearly to blr; address-formations (base+addis/addi) landing inside the table and used by a load/store: 1
+  0x97b9a818 load 0x97b9a834
+stores among them: 0
