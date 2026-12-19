@@ -63,6 +63,8 @@ def run(spec, cmd, img, entry, target, datafile):
                 tx = f[2].split('|')[0].encode() + b'\0'; sa = alloc(len(tx)); uc.mem_write(sa, tx); w32(a + off, sa)
             elif f[0] in ('u8', 'u16', 'u32'):
                 v_ = int(f[2], 0); uc.mem_write(a + off, v_.to_bytes({'u8': 1, 'u16': 2, 'u32': 4}[f[0]], 'big'))
+            elif f[0] == 'fnqp':
+                fnq[int(f[2])] = ['*' + f[3]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             else: raise ValueError('field ' + f[0])
         return a
@@ -192,7 +194,11 @@ def run(spec, cmd, img, entry, target, datafile):
                 mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
         if isinstance(val, str): val = build(val[1:])
         if val is not None: u.reg_write(pc_.UC_PPC_REG_3, val); u.reg_write(pc_.UC_PPC_REG_PC, u.reg_read(pc_.UC_PPC_REG_LR))
-    def unm(u, access, address, size, value, ud): return False
+    def unm(u, access, address, size, value, ud):
+        if os.environ.get('SC_ZEROPAGE') and address < 0x10000:       # emulator-only: dyld-bound global slots read as 0 here; a null-page read yields zeros (real runs bind the slot)
+            try: u.mem_map(address & ~0xfff, 0x1000); return True
+            except Exception: return False
+        return False
     uc.hook_add(UC_HOOK_CODE, hook); uc.hook_add(UC_HOOK_MEM_READ_UNMAPPED | UC_HOOK_MEM_WRITE_UNMAPPED, unm)
     if os.environ.get('SC_STACKREAD'):
         from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
