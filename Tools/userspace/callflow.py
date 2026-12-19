@@ -278,10 +278,10 @@ def add_f(a, b):
     return lin_combine(a, b)
 
 class State:
-    __slots__ = ('r', 'mem', 'fresh', 'cmp')
-    def __init__(self): self.r = {}; self.mem = {}; self.fresh = set(); self.cmp = None
+    __slots__ = ('r', 'mem', 'fresh', 'cmp', 'cmpf')
+    def __init__(self): self.r = {}; self.mem = {}; self.fresh = set(); self.cmp = None; self.cmpf = None
     def copy(self):
-        s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); s.cmp = self.cmp; return s
+        s = State(); s.r = dict(self.r); s.mem = dict(self.mem); s.fresh = set(self.fresh); s.cmp = self.cmp; s.cmpf = self.cmpf; return s
 TOPWHY = {}
 PHIU = {}
 def reaches(g, a, b):
@@ -387,12 +387,13 @@ class Analyzer:
         for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
         for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
-        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); PHIU.clear(); self.stores = {}; self.inlined = False; self.last_site = None
+        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); PHIU.clear(); self.stores = {}; self.inlined = False; self.last_site = None; self.brc = {}
         self.nparams = self.scan_params(ins, addrs)
         if init_from is not None:
             for r_ in ARGR + ARGF + ['r%d' % i for i in range(0, 32) if i != 1] + ['f%d' % i for i in range(0, 32)]:
                 if r_ in init_from.r: init.r[r_] = init_from.r[r_]
             init.fresh = set(init_from.fresh)
+            if getattr(self, 'keep_sp', False): init.r['r1'] = init_from.r['r1']; init.mem = dict(init_from.mem)
         entry = {lo: init}; work = [lo]; visits = collections.Counter(); gedges = {}
         while work:
             b = work.pop(0); visits[b] += 1
@@ -403,6 +404,7 @@ class Analyzer:
                 gedges.setdefault(b, set()).add(s_)
                 nst, ch = merge(entry.get(s_), sst, s_, (s_ <= b) if s_ not in entry else reaches(gedges, s_, b))      # rev 10: a back edge = the target already has an entry state and can reach the source over the observed edges (rotated loops laid out forward)
                 if s_ not in entry or ch: entry[s_] = nst; work.append(s_) if s_ not in work else None
+        self.entry = entry; self.gedges = gedges
         self.phiu = {k: frozenset(v) for k, v in PHIU.items()}
         self.topwhy = {k: sorted(v) for k, v in TOPWHY.items()}
         for si in self.sites.values(): si.topwhy = self.topwhy
@@ -485,10 +487,10 @@ class Analyzer:
         ext = self.img.fn_extent(t, 0x100)
         if not (0 < ext - t <= 256): return
         sub = Analyzer(self.img, self.res); sub.depth = getattr(self, 'depth', 0) + 1
-        saved_tw = dict(TOPWHY)
+        saved_tw = dict(TOPWHY); saved_pu = {k: set(v) for k, v in PHIU.items()}
         try: subsites = sub.run(t, ext, init_from=st)
         except Exception: subsites = None
-        TOPWHY.clear(); TOPWHY.update(saved_tw)
+        TOPWHY.clear(); TOPWHY.update(saved_tw); PHIU.clear(); PHIU.update(saved_pu)      # rev13: the leaf's own run cleared the caller's loop-phi update table (PHIU is global)
         if subsites is None: return
         site.leaf = (list(sub.stores.values()), subsites)
     def btarget(self, i):
@@ -673,6 +675,11 @@ class Analyzer:
         # compares: no flow
         if m.startswith(('cmp', 'fcmp', 'cr', 'mcrf', 'mtcrf', 'mfcr', 'mtfsf', 'mtfsb', 'mffs', 'mtfsfi', 'sync', 'isync', 'eieio', 'dcb', 'icb', 'tw', 'lwsync', 'mtmsr')):
             if m in ('mfcr',): setr(st, o[0], UNDEF)
+            if m in ('cmpw', 'cmplw', 'cmpwi', 'cmplwi', 'fcmpu', 'fcmpo') and len(o) >= 2:
+                try:
+                    cr2_ = o[0] if len(o) == 3 else 'cr0'; l_, r_ = o[-2], o[-1]
+                    st.cmpf = (m, cr2_, g(st, l_), g(st, r_) if re.match(r'^[rf]\d+$', r_) else C(num(r_)))
+                except Exception: st.cmpf = None
             if m in ('cmpwi', 'cmplwi') and len(o) >= 2:
                 cr_ = o[0] if len(o) == 3 else 'cr0'; rr_, im_ = o[-2], o[-1]
                 try: st.cmp = (cr_, rr_, num(im_) & M32, st.r.get(rr_))
@@ -778,6 +785,8 @@ class Analyzer:
         if m == 'blrl': self.add_site(a, 'lr', None, st, tail=False); self.after_call(st, a); return
         if m.startswith('b'):   # conditional
             t = self.btarget(i)
+            try: self.brc[a] = (m, o, st.cmpf, st.r.get('ctr'), t, a + 4)
+            except Exception: pass
             if m.endswith('lr') or m in ('bnelr', 'beqlr', 'bltlr', 'bgtlr', 'blelr', 'bgelr') or 'lr' in m: return
             if m.endswith('ctr') or 'ctr' in m: return
             cm_ = getattr(st, 'cmp', None)
@@ -913,6 +922,8 @@ def veq(a, b):
             if a[0] in ('ld', 'op', 'i2f', 's', 'dblw', 'hi', 'lo', 'f32bits', 'w', 'bits2f', 'h'): return all(veq(x, y) for x, y in zip(a, b))
             if a[0] == 'imp': return a[1] == b[1]
     return False
+ROWHOOK = None
+ROWSET = None
 PHIUSED = (set(), set())
 PHIWEAK = []
 def phis_in(v, acc):
@@ -1116,6 +1127,27 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
 
 # --------------------------------------------------------------------------------------------- driver
 TRUEEXT_LOG = []; DECBAD = []; DECDATA = []
+
+HEADSTART_LOG = []
+def head_start(H, ha):
+    """rev14: a head symbol (sbs / pairing address) can sit INSIDE the prologue (after `mflr`/`stmw`/`mr rN,r3`/`bcl 20,31,.+4`), so the analysis started with the argument registers already clobbered.
+    Walk back to the previous function boundary (blr / b / bctr, then nop padding); accept only when the region before the symbol looks like a prologue (mflr, stmw, stwu r1, mfcr, bcl) and is at most 0x40 bytes."""
+    TERM = (0x4e800020, 0x4e800420)
+    def is_term(w): return w in TERM or (w >> 26) == 18 and not (w & 1)      # blr, bctr, b/ba (no link)
+    a = ha - 4; lim = ha - 0x44
+    while a >= lim:
+        w = H.read(a, 4)
+        if not w: return ha
+        w = int.from_bytes(w, 'big')
+        if is_term(w):
+            st = a + 4
+            while st < ha and int.from_bytes(H.read(st, 4), 'big') == 0x60000000: st += 4
+            if st >= ha: return ha
+            reg = [int.from_bytes(H.read(x, 4), 'big') for x in range(st, ha, 4)]
+            if any(x == 0x7c0802a6 or x == 0x7c000026 or (x >> 26) == 47 or (x >> 16) == 0x9421 or x == 0x429f0005 for x in reg): return st      # mflr / mfcr / stmw / stwu r1 / bcl 20,31,.+4
+            return ha
+        a -= 4
+    return ha
 class DecodeCount(Exception): pass
 def main():
     a = sys.argv[1:]
@@ -1183,6 +1215,7 @@ def main():
         for r in rows:
             if r[0] != corp or (r[5] not in CLOSED and not one and not allrows): continue
             if one and r[1] != one: continue
+            if ROWSET is not None and (r[0], r[1]) not in ROWSET: continue
             name = r[1]
             try: sa = int(r[2], 16); size = int(r[3])
             except Exception: tally[(corp, 'ERROR')] += 1; out.append((corp, name, 'ERROR', 'bad ledger address', '', '', '', r[5])); continue
@@ -1190,12 +1223,15 @@ def main():
             for n in (name, '_' + name, '__' + name, aliases.get(name, '')):
                 if n and canon(n) in hidx: ha = hidx[canon(n)]; break
             if ha is None and (corp, name) in pairmap and pairmap[(corp, name)] in H.fsyms: ha = H.fsyms[pairmap[(corp, name)]]
+            if ha is not None:
+                ha0_ = ha; ha = head_start(H, ha)
+                if ha != ha0_: HEADSTART_LOG.append((corp, name, '%x' % ha0_, '%x' % ha))
             if ha is None:
                 tally[(corp, 'UNPAIRED')] += 1; out.append((corp, name, 'UNPAIRED', '', '', '', '', r[5])); continue
             try:
                 tsize = size
                 if (corp, sa) in TRUEEXT:
-                    cls_, lsz_, gap_ = TRUEEXT[(corp, sa)]; win_ = max(lsz_, gap_) // 4 * 4
+                    cls_, lsz_, gap_ = TRUEEXT[(corp, sa)]; win_ = max(lsz_, gap_, 0x400) // 4 * 4      # rev14: the gap to the next ledger row is not the end of the function (TParseContext::error is 496 B, gap 128)
                     raw_ = S.read(sa, win_)
                     if raw_:
                         words_ = list(struct.unpack('>%dI' % (len(raw_) // 4), raw_[:len(raw_) // 4 * 4]))
@@ -1224,6 +1260,7 @@ def main():
                 if h_.callee[0] != 'fn': continue
                 for s_ in Sa:
                     if s_.callee[0] == 'fn' and s_.callee != h_.callee and {nn_n(x) for x in s_.names} & {nn_n(x) for x in h_.names}: h_.callee = s_.callee; break
+            if ROWHOOK is not None: ROWHOOK(corp, name, S, H, AS_, AH_, Sa, Ha, sres, hres)
             v, det = pair_function(Sa, Ha, AS_.stores, AH_.stores)
             nphi, badphi = phi_update_check(Sa, Ha, AS_.phiu, AH_.phiu) if v in ('SAME-FLOW',) else (0, [])
             if badphi: v = 'UNRESOLVED'; det = det + [('UNRESOLVED', 'phi', 'UNRESOLVED:phi-update', 'loop %s %s %s' % x, '') for x in badphi[:3]]
@@ -1238,6 +1275,7 @@ def main():
     if outp:
         open(outp, 'w').write(txt)
         open(outp.replace('callflow_', 'leaf_absorbed_'), 'w').write('corpus\trow\tverdict\tcallee\tstores_matched\tsubcalls_matched\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in LEAFLOG))
+    if outp and HEADSTART_LOG: open(outp.replace('callflow_', 'headstart_'), 'w').write('corpus\trow\thead_symbol\thead_start\n' + ''.join('\t'.join(x) + '\n' for x in HEADSTART_LOG))
     if outp and TRUEEXT_LOG: open(outp.replace('callflow_', 'trueextent_'), 'w').write('corpus\trow\tclass\tledger_size\ttrue_size\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in TRUEEXT_LOG))
     if outp: open(outp.replace('callflow_', 'deccount_'), 'w').write('corpus\trow\tside\tins\tdata_words\twindow_words\n' + ''.join('\t'.join(map(str, x)) + '\n' for x in DECDATA))
     print('decode-count refused rows: %d; rows with data words (jump tables): %d' % (len(DECBAD), sum(1 for x in DECDATA if x[4])))

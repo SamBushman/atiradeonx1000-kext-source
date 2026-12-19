@@ -3,3 +3,5 @@
 9003	TIntermSelection__traverse	97b980c0	1d4e0	388	pp	p
 9004	TIntermLoop__traverse	97b98244	1d680	388	pp	p
 9005	TIntermBranch__traverse	97b983c8	1d830	216	pp	p
+9006	TIntermBinary__traverse	97b97d68	1d100	324	pp	p
+9007	TIntermUnary__traverse	97b97eac	1d270	240	pp	p
