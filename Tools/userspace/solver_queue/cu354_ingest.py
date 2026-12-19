@@ -14,11 +14,14 @@ for t in('rz','ctx','imp'):
     for l in open(f'r354/ext_{t}.tsv'):
         if l.startswith('#'): continue
         f=l.rstrip('\n').split('\t'); lst[(t,f[1])]=f[0]
+for _l in open(D+'bt_rows.tsv'):   # gcall helper rows that are not in the ledger listing (ids 911-913, blocks_rz keys)
+    _f=_l.rstrip('\n').split('\t')
+    if len(_f)>=2: lst[('rz',_f[1])]=_f[0]
 cmds={}
 for fn_ in ('cmds_cu.tsv','cmds_fr.tsv','d15_none'):
     for p in (f'{D}cmds_cu.tsv',f'fr/cmds_fr.tsv'):
         pass
-for p in (f'{D}cmds_cu.tsv','fr/cmds_fr.tsv',f'{D}cmds_fr2.tsv',f'{D}cmds_pagg.tsv',f'{D}cmds_sc.tsv',f'{D}cmds_ist.tsv',f'{D}cmds_f5.tsv',f'{D}cmds_f6.tsv',f'{D}cmds_f7.tsv',f'{D}cmds_f8.tsv'):
+for p in (f'{D}cmds_cu.tsv','fr/cmds_fr.tsv',f'{D}cmds_fr2.tsv',f'{D}cmds_pagg.tsv',f'{D}cmds_sc.tsv',f'{D}cmds_ist.tsv',f'{D}cmds_f5.tsv',f'{D}cmds_f6.tsv',f'{D}cmds_f7.tsv',f'{D}cmds_f8.tsv',f'{D}cmds_ist2.tsv'):
     for l in open(p):
         f=l.rstrip('\n').split('\t')
         if len(f)>=7: cmds[f[6]]=(f[3],f[2],f[4])   # id -> (function, type, cmd)

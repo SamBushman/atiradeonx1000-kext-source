@@ -1,0 +1,26 @@
+AT __ZNSsC4ERKSsmm                          trial 0 mode 0: stock st=6 r3=00000000 dg=891f1f7d | rebuilt st=6 r3=00000000 dg=891f1f7d | args 50001000 50001040 1 2 fffffff7
+AT __ZNSsC4ERKSsmm                          trial 1 mode 0: stock st=6 r3=00000000 dg=6eeb77e7 | rebuilt st=6 r3=00000000 dg=6eeb77e7 | args 50001000 50001040 1 2 0
+AT __ZNSsC4ERKSsmm                          trial 2 mode 0: stock st=6 r3=00000000 dg=4f2d9cad | rebuilt st=6 r3=00000000 dg=4f2d9cad | args 50001000 50001040 1 2 50f086d9
+AT __ZNSsC4ERKSsmm                          trial 3 mode 0: stock st=6 r3=00000000 dg=e903acd3 | rebuilt st=6 r3=00000000 dg=e903acd3 | args 50001000 50001040 1 2 0
+AT __ZNSsC4ERKSsmm                          trial 4 mode 0: stock st=6 r3=00000000 dg=0f0edf0e | rebuilt st=6 r3=00000000 dg=0f0edf0e | args 50001000 50001040 1 2 0
+AT __ZNSsC4ERKSsmm                          trial 5 mode 0: stock st=6 r3=00000000 dg=f3ca71ec | rebuilt st=6 r3=00000000 dg=f3ca71ec | args 50001000 50001040 1 2 500335a4
+AT __ZNSsC4ERKSsmm                          trial 6 mode 0: stock st=6 r3=00000000 dg=22a6c2a9 | rebuilt st=6 r3=00000000 dg=22a6c2a9 | args 50001000 50001040 1 2 5001e634
+AT __ZNSsC4ERKSsmm                          trial 7 mode 0: stock st=6 r3=00000000 dg=b905e66f | rebuilt st=6 r3=00000000 dg=b905e66f | args 50001000 50001040 1 2 800000
+AT __ZNSsC4ERKSsmm                          trial 8 mode 0: stock st=6 r3=00000000 dg=b2369422 | rebuilt st=6 r3=00000000 dg=b2369422 | args 50001000 50001040 1 2 10
+AT __ZNSsC4ERKSsmm                          trial 9 mode 0: stock st=6 r3=00000000 dg=a36fc6d2 | rebuilt st=6 r3=00000000 dg=a36fc6d2 | args 50001000 50001040 1 2 ffffffff
+AT __ZNSsC4ERKSsmm                          trial 10 mode 0: stock st=6 r3=00000000 dg=de4a7707 | rebuilt st=6 r3=00000000 dg=de4a7707 | args 50001000 50001040 1 2 0
+AT __ZNSsC4ERKSsmm                          trial 11 mode 0: stock st=6 r3=00000000 dg=76b7f51e | rebuilt st=6 r3=00000000 dg=76b7f51e | args 50001000 50001040 1 2 9
+AT __ZNSsC4ERKSsmm                          trial 12 mode 0: stock st=6 r3=00000000 dg=341bcf69 | rebuilt st=6 r3=00000000 dg=341bcf69 | args 50001000 50001040 1 2 849
+AT __ZNSsC4ERKSsmm                          trial 13 mode 0: stock st=6 r3=00000000 dg=441d86f9 | rebuilt st=6 r3=00000000 dg=441d86f9 | args 50001000 50001040 1 2 5003b38c
+AT __ZNSsC4ERKSsmm                          trial 14 mode 0: stock st=6 r3=00000000 dg=11c67b92 | rebuilt st=6 r3=00000000 dg=11c67b92 | args 50001000 50001040 1 2 100000
+AT __ZNSsC4ERKSsmm                          trial 15 mode 0: stock st=6 r3=00000000 dg=030774d0 | rebuilt st=6 r3=00000000 dg=030774d0 | args 50001000 50001040 1 2 3b891d8c
+AT __ZNSsC4ERKSsmm                          trial 16 mode 0: stock st=6 r3=00000000 dg=6abe15c6 | rebuilt st=6 r3=00000000 dg=6abe15c6 | args 50001000 50001040 1 2 fffffff7
+AT __ZNSsC4ERKSsmm                          trial 17 mode 0: stock st=6 r3=00000000 dg=ecb809a0 | rebuilt st=6 r3=00000000 dg=ecb809a0 | args 50001000 50001040 1 2 9
+AT __ZNSsC4ERKSsmm                          trial 18 mode 0: stock st=6 r3=00000000 dg=d9343390 | rebuilt st=6 r3=00000000 dg=d9343390 | args 50001000 50001040 1 2 fffffff4
+AT __ZNSsC4ERKSsmm                          trial 19 mode 0: stock st=6 r3=00000000 dg=b3fd68ac | rebuilt st=6 r3=00000000 dg=b3fd68ac | args 50001000 50001040 1 2 0
+IMP __ZNSsC4ERKSsmm                          live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF __ZNSsC4ERKSsmm                          97c13810 (ppnn->v) every one of 20 trials ended in a signal in both images
+lazystock2: 20 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 20 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

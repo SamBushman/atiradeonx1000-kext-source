@@ -1,0 +1,26 @@
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 0 mode 0: stock st=11 r3=00000000 dg=85b334a6 | rebuilt st=11 r3=00000000 dg=85b334a6 | args 50001000 50001040 50001150 e d336a26c
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 1 mode 0: stock st=10 r3=00000000 dg=1c030e85 | rebuilt st=10 r3=00000000 dg=1c030e85 | args 50001000 50001040 50001150 5004acfc f
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 2 mode 0: stock st=10 r3=00000000 dg=0cc7ec0e | rebuilt st=10 r3=00000000 dg=0cc7ec0e | args 50001000 50001040 50001150 8000000 fffffff7
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 3 mode 0: stock st=11 r3=00000000 dg=e77477c3 | rebuilt st=11 r3=00000000 dg=e77477c3 | args 50001000 50001040 50001150 d 8
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 4 mode 0: stock st=10 r3=00000000 dg=e0209fa0 | rebuilt st=10 r3=00000000 dg=e0209fa0 | args 50001000 50001040 50001150 76e 50064b78
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 5 mode 0: stock st=10 r3=00000000 dg=7f496f5b | rebuilt st=10 r3=00000000 dg=7f496f5b | args 50001000 50001040 50001150 fffffffc 20
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 6 mode 0: stock st=10 r3=00000000 dg=84fc40f9 | rebuilt st=10 r3=00000000 dg=84fc40f9 | args 50001000 50001040 50001150 80 0
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 7 mode 0: stock st=10 r3=00000000 dg=a1bc0e73 | rebuilt st=10 r3=00000000 dg=a1bc0e73 | args 50001000 50001040 50001150 50044ac8 2
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 8 mode 0: stock st=11 r3=00000000 dg=4a4d185a | rebuilt st=11 r3=00000000 dg=4a4d185a | args 50001000 50001040 50001150 5 10
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 9 mode 0: stock st=10 r3=00000000 dg=534ba293 | rebuilt st=10 r3=00000000 dg=534ba293 | args 50001000 50001040 50001150 2 0
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 10 mode 0: stock st=10 r3=00000000 dg=c58c794f | rebuilt st=10 r3=00000000 dg=c58c794f | args 50001000 50001040 50001150 0 200000
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 11 mode 0: stock st=11 r3=00000000 dg=c9524854 | rebuilt st=11 r3=00000000 dg=c9524854 | args 50001000 50001040 50001150 5001b244 50047d7c
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 12 mode 0: stock st=10 r3=00000000 dg=1917b437 | rebuilt st=10 r3=00000000 dg=1917b437 | args 50001000 50001040 50001150 80000000 50041e40
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 13 mode 0: stock st=10 r3=00000000 dg=af661e8e | rebuilt st=10 r3=00000000 dg=af661e8e | args 50001000 50001040 50001150 4 0
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 14 mode 0: stock st=11 r3=00000000 dg=178a6739 | rebuilt st=11 r3=00000000 dg=178a6739 | args 50001000 50001040 50001150 fffffff0 0
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 15 mode 0: stock st=10 r3=00000000 dg=3d9d4f4f | rebuilt st=10 r3=00000000 dg=3d9d4f4f | args 50001000 50001040 50001150 50034748 3
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 16 mode 0: stock st=10 r3=00000000 dg=3f893f5b | rebuilt st=10 r3=00000000 dg=3f893f5b | args 50001000 50001040 50001150 0 b
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 17 mode 0: stock st=10 r3=00000000 dg=25f929a8 | rebuilt st=10 r3=00000000 dg=25f929a8 | args 50001000 50001040 50001150 339 5000debc
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 18 mode 0: stock st=10 r3=00000000 dg=31171490 | rebuilt st=10 r3=00000000 dg=31171490 | args 50001000 50001040 50001150 1ff 0
+AT __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ trial 19 mode 0: stock st=11 r3=00000000 dg=d15a6479 | rebuilt st=11 r3=00000000 dg=d15a6479 | args 50001000 50001040 50001150 8 0
+IMP __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ 97c16848 (ppi->i) every one of 20 trials ended in a signal in both images
+lazystock2: 20 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 20 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

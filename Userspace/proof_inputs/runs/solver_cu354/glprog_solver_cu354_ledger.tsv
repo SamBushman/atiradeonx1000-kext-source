@@ -1,3 +1,6 @@
+912	BindingTable__GetMaxAttributeLength	-	-	-	-	-
+913	BindingTable__GetMaxUniformLength	-	-	-	-	-
+911	BindingTable__GetSizeActiveUserUniforms	-	-	-	-	-
 255	ParseSymbol__ResolveOpenGLType	-	-	-	-	-
 104	TAllocation__checkAllocList	-	-	-	-	-
 708	TParseContext__error	-	-	-	-	-
@@ -9,7 +12,9 @@
 44	_InitCPP	-	-	-	-	-
 715	_InitCPP	-	-	-	-	-
 32	_PPStreamChunkListGetMaxIndex	-	-	-	-	-
+363	_PPStreamRenumberOperandIndices	-	-	-	-	-
 709	__ZN12ParseOperandD1Ev	-	-	-	-	-
+657	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	-	-	-	-	-
 656	__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	-	-	-	-	-
 712	__ZNSsC1IPKcEET_S2_RKSaIcE	-	-	-	-	-
 492	__ZNSsD4Ev	-	-	-	-	-

@@ -1,0 +1,26 @@
+AT __ZNSt13runtime_errorC4ERKSs             trial 0 mode 0: stock st=6 r3=00000000 dg=d5d1d5ed | rebuilt st=6 r3=00000000 dg=d5d1d5ed | args 50001000 50001040 8000 0 fffffff
+AT __ZNSt13runtime_errorC4ERKSs             trial 1 mode 0: stock st=6 r3=00000000 dg=2700aaea | rebuilt st=6 r3=00000000 dg=2700aaea | args 50001000 50001040 beab10a5 1 0
+AT __ZNSt13runtime_errorC4ERKSs             trial 2 mode 0: stock st=6 r3=00000000 dg=bbd737f7 | rebuilt st=6 r3=00000000 dg=bbd737f7 | args 50001000 50001040 a3793170 5003ab6c 1ffff
+AT __ZNSt13runtime_errorC4ERKSs             trial 3 mode 0: stock st=6 r3=00000000 dg=d3a04d58 | rebuilt st=6 r3=00000000 dg=d3a04d58 | args 50001000 50001040 0 f83efc56 3ff
+AT __ZNSt13runtime_errorC4ERKSs             trial 4 mode 0: stock st=6 r3=00000000 dg=e2007b51 | rebuilt st=6 r3=00000000 dg=e2007b51 | args 50001000 50001040 7 5000762c 200
+AT __ZNSt13runtime_errorC4ERKSs             trial 5 mode 0: stock st=6 r3=00000000 dg=eab6119b | rebuilt st=6 r3=00000000 dg=eab6119b | args 50001000 50001040 fffffffa 5dd4dda 0
+AT __ZNSt13runtime_errorC4ERKSs             trial 6 mode 0: stock st=6 r3=00000000 dg=323134a2 | rebuilt st=6 r3=00000000 dg=323134a2 | args 50001000 50001040 42c62c89 0 2000000
+AT __ZNSt13runtime_errorC4ERKSs             trial 7 mode 0: stock st=6 r3=00000000 dg=9d6e6d23 | rebuilt st=6 r3=00000000 dg=9d6e6d23 | args 50001000 50001040 6 5 0
+AT __ZNSt13runtime_errorC4ERKSs             trial 8 mode 0: stock st=6 r3=00000000 dg=e2961ea8 | rebuilt st=6 r3=00000000 dg=e2961ea8 | args 50001000 50001040 fffffff0 7fff d00b816f
+AT __ZNSt13runtime_errorC4ERKSs             trial 9 mode 0: stock st=6 r3=00000000 dg=de0d98a1 | rebuilt st=6 r3=00000000 dg=de0d98a1 | args 50001000 50001040 fffffff2 0 7
+AT __ZNSt13runtime_errorC4ERKSs             trial 10 mode 0: stock st=6 r3=00000000 dg=ba86955b | rebuilt st=6 r3=00000000 dg=ba86955b | args 50001000 50001040 0 3f fffffffc
+AT __ZNSt13runtime_errorC4ERKSs             trial 11 mode 0: stock st=6 r3=00000000 dg=c038e288 | rebuilt st=6 r3=00000000 dg=c038e288 | args 50001000 50001040 0 8000000 0
+AT __ZNSt13runtime_errorC4ERKSs             trial 12 mode 0: stock st=6 r3=00000000 dg=b66e0d68 | rebuilt st=6 r3=00000000 dg=b66e0d68 | args 50001000 50001040 e 4000000 ede0858f
+AT __ZNSt13runtime_errorC4ERKSs             trial 13 mode 0: stock st=6 r3=00000000 dg=a6f22fb6 | rebuilt st=6 r3=00000000 dg=a6f22fb6 | args 50001000 50001040 fffffff2 8000 fffffffd
+AT __ZNSt13runtime_errorC4ERKSs             trial 14 mode 0: stock st=6 r3=00000000 dg=fd89a0d9 | rebuilt st=6 r3=00000000 dg=fd89a0d9 | args 50001000 50001040 0 5 10
+AT __ZNSt13runtime_errorC4ERKSs             trial 15 mode 0: stock st=6 r3=00000000 dg=e3b07758 | rebuilt st=6 r3=00000000 dg=e3b07758 | args 50001000 50001040 de4c43bb 100000 0
+AT __ZNSt13runtime_errorC4ERKSs             trial 16 mode 0: stock st=6 r3=00000000 dg=aa6dd54b | rebuilt st=6 r3=00000000 dg=aa6dd54b | args 50001000 50001040 1 80000 5000c030
+AT __ZNSt13runtime_errorC4ERKSs             trial 17 mode 0: stock st=6 r3=00000000 dg=e361e44f | rebuilt st=6 r3=00000000 dg=e361e44f | args 50001000 50001040 fffffff0 a2951a8 1
+AT __ZNSt13runtime_errorC4ERKSs             trial 18 mode 0: stock st=6 r3=00000000 dg=45da40d8 | rebuilt st=6 r3=00000000 dg=45da40d8 | args 50001000 50001040 849 fffffff7 f
+AT __ZNSt13runtime_errorC4ERKSs             trial 19 mode 0: stock st=6 r3=00000000 dg=6cbbd128 | rebuilt st=6 r3=00000000 dg=6cbbd128 | args 50001000 50001040 40000000 6e7 8
+IMP __ZNSt13runtime_errorC4ERKSs             live 0/20 trials (20 ended in a fault in both images), 0 calls, imports: -
+UNINF __ZNSt13runtime_errorC4ERKSs             97c17dd4 (pp->v) every one of 20 trials ended in a signal in both images
+lazystock2: 20 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 20 trials (each: stock twice + rebuilt); 0 differ, 1 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS

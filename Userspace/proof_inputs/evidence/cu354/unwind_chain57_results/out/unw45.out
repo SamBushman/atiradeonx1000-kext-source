@@ -1,0 +1,25 @@
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 0 mode 0: stock st=31 r3=00000000 dg=9d2b9b38 | rebuilt st=10 r3=00000000 dg=e97c9a49 | args 50001000 50001100 7 150b97f0 fffffff4
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 1 mode 0: stock st=31 r3=00000000 dg=64bfc337 | rebuilt st=10 r3=00000000 dg=27737c87 | args 50001000 50001100 0 8 263ec527
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 2 mode 0: stock st=31 r3=00000000 dg=b0d05b2f | rebuilt st=10 r3=00000000 dg=471ac25c | args 50001000 50001100 fffffff2 d 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 3 mode 0: stock st=31 r3=00000000 dg=54132280 | rebuilt st=10 r3=00000000 dg=668c4791 | args 50001000 50001100 1f6e947c d2402521 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 4 mode 0: stock st=31 r3=00000000 dg=04befecf | rebuilt st=10 r3=00000000 dg=4c651fd7 | args 50001000 50001100 0 0 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 5 mode 0: stock st=31 r3=00000000 dg=baea3e60 | rebuilt st=10 r3=00000000 dg=351d14be | args 50001000 50001100 0 c9ae4b0e e64782fa
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 6 mode 0: stock st=31 r3=00000000 dg=d2d0eae2 | rebuilt st=10 r3=00000000 dg=e4096e16 | args 50001000 50001100 4 ec1d72f1 80000
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 7 mode 0: stock st=31 r3=00000000 dg=a53735d1 | rebuilt st=10 r3=00000000 dg=a1fc4b4e | args 50001000 50001100 0 3fff 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 8 mode 0: stock st=31 r3=00000000 dg=eb4dce33 | rebuilt st=10 r3=00000000 dg=353ed31c | args 50001000 50001100 10000 8266449e fffffff0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 9 mode 0: stock st=31 r3=00000000 dg=ef5c421c | rebuilt st=10 r3=00000000 dg=f58d5047 | args 50001000 50001100 e 7 100000
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 10 mode 0: stock st=31 r3=00000000 dg=3f0aa808 | rebuilt st=10 r3=00000000 dg=eae04249 | args 50001000 50001100 9 fffffff1 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 11 mode 0: stock st=31 r3=00000000 dg=4f1100ad | rebuilt st=10 r3=00000000 dg=f8cf1691 | args 50001000 50001100 1fffffff ffffffff 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 12 mode 0: stock st=31 r3=00000000 dg=edc6822b | rebuilt st=10 r3=00000000 dg=b7c96de2 | args 50001000 50001100 fffffffc 40000 fffffffd
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 13 mode 0: stock st=31 r3=00000000 dg=17acf339 | rebuilt st=10 r3=00000000 dg=bf598b25 | args 50001000 50001100 60d02b75 2ae9d85f 10
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 14 mode 0: stock st=31 r3=00000000 dg=d9210f08 | rebuilt st=10 r3=00000000 dg=e5539c67 | args 50001000 50001100 fffffffa 0 5d185e09
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 15 mode 0: stock st=31 r3=00000000 dg=16f6436f | rebuilt st=10 r3=00000000 dg=dd83cb86 | args 50001000 50001100 2000000 fffffffc 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 16 mode 0: stock st=31 r3=00000000 dg=bda555ad | rebuilt st=10 r3=00000000 dg=7856916f | args 50001000 50001100 20000 5003ce30 0
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 17 mode 0: stock st=31 r3=00000000 dg=9fe3a7d1 | rebuilt st=10 r3=00000000 dg=ddf3637a | args 50001000 50001100 9c9 0 2
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 18 mode 0: stock st=31 r3=00000000 dg=c35b46fa | rebuilt st=10 r3=00000000 dg=c8255031 | args 50001000 50001100 9 0 10000
+AT __ZNSs4_Rep10_M_destroyERKSaIcE          trial 19 mode 0: stock st=31 r3=00000000 dg=61899f99 | rebuilt st=10 r3=00000000 dg=0380654a | args 50001000 50001100 1 800 3
+IMP __ZNSs4_Rep10_M_destroyERKSaIcE          live 0/20 trials (0 ended in a fault in both images), 0 calls, imports: -
+lazystock2: 20 second stock runs skipped (trials where stock and rebuilt agreed)
+interposer: 0 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 20 trials (each: stock twice + rebuilt); 0 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: PASS
