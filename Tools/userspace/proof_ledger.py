@@ -112,7 +112,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -257,6 +257,15 @@ def main():
         for l in open(_dp):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not q[0].startswith('#'): DDU[(q[0], q[1])] = q[2]
+    FPT = {}
+    _fq = os.path.join(PI, 'fault_path_tested.tsv')   # coordinator Dec 19: FAULT-PATH-TESTED, inclusive line only, never strict (blocks after the fault are unvisited). Columns: corpus function run_id fault_pc fault_addr regs dist_identical(yes) samecopy_zero(yes) unvisited_blocks why_normal_path_impossible
+    if os.path.exists(_fq):
+        for l in open(_fq):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 2: continue
+            if len(q) < 10 or any(not x.strip() for x in q[:10]) or q[6].strip().lower() != 'yes' or q[7].strip().lower() != 'yes':
+                sys.exit('proof_ledger: fault_path_tested.tsv row %s %s lacks a required field (pc, address, registers, identical distribution=yes, same-copy 0 differ=yes, unvisited blocks, why normal path impossible)' % (q[0], q[1]))
+            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault at the same pc %s, address %s, registers %s (run %s); unvisited blocks: %s; normal path impossible because: %s' % (q[3], q[4], q[5], q[2], q[8], q[9])
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
@@ -476,6 +485,7 @@ def main():
         if kk in RMU and st in CLOSED: f['notes'].append(RMU[kk])
         if kk in STALE and (st in CLOSED or st == 'DEVIATION-TESTED'): f['notes'].append(STALE[kk]); st = 'NOT-ESTABLISHED'
         if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
+        if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and f['name'] in CHG and not f.get('g11'):
@@ -578,7 +588,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'FAULT-PATH-TESTED': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -599,6 +609,7 @@ def main():
         sys.exit('proof_ledger: %d row(s) moved to a lower state without an entry in state_moves.tsv; list them with a reason or restore the evidence' % len(bad))
     print('  current head, per-trial block credit verified: %d ; current head, raw coverage only (GLEngine g11_* runs): %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')) - sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC), sum(1 for f in fn.values() if f['state'] in CLOSED and f['corpus'] == 'GLEngine' and f.get('hstat') == 'current' and (f['corpus'], f['name']) not in PTC)))
     print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
+    print('  FAULT-PATH-TESTED (same-pc fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0)))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -626,6 +637,7 @@ def main():
     for f in fn.values():
         if f['state'] in CLOSED and f.get('spec'): nspec[f['spec']] = nspec.get(f['spec'], 0) + 1
     L.append('**Counted in the strict count but run mode unverified (plain rerun pending, coordinator Dec 19; demoted if the rerun differs): %d (%s).**\n' % (sum(1 for f in fn.values() if (f['corpus'], f['name']) in RMU and f['state'] in CLOSED), ', '.join(sorted(k[1] for k in RMU if fn.get(k) is not None and fn[k]['state'] in CLOSED))))
+    L.append('**FAULT-PATH-TESTED (both images fault identically; blocks after the fault unvisited; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'FAULT-PATH-TESTED'))
     L.append('**Of which DEVIATION-TESTED as documented-deviation, unobservable (EH pads absent from the rebuilt GLDriver, #356; counted in the inclusive line only): %d.**\n' % sum(1 for f in fn.values() if f.get('ddu') and f['state'] == 'DEVIATION-TESTED'))
     L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     _nad = {k: v for k, v in nspec.items() if k.startswith('gleng_')}; nspec = {k: v for k, v in nspec.items() if not k.startswith('gleng_')}
