@@ -1,0 +1,120 @@
+_glCallList_Comp	622	5	5	rot-not-discriminating(DT 100 both-normal 13)	0	-	629c4,629cc,629f0,629f8,629fc
+_glCallLists_Comp	625	6	6	ok	0	-	62a88,62a90,62ab8,62ad8,62ae0,62b18
+_glCallLists_CompExec	627	2	2	rot-not-discriminating(DT 79 both-normal 16)	0	-	62e50,62e74
+_glCallLists_ListExec	624	2	2	ok	0	-	62a48,62a6c
+_glColor3ui_Comp	461	5	5	ok	0	-	5b544,5b54c,5b578,5b580,5b5e8
+_glColor3ui_CompExec	462	2	2	rot-not-discriminating(DT 100 both-normal 17)	0	-	5b6ac,5b6d0
+_glColor3uiv_Comp	463	5	5	ok	0	-	5b6f4,5b6fc,5b720,5b728,5b79c
+_glColor3uiv_CompExec	464	2	2	stock-normal<20(12),rot-not-discriminating(DT 100 both-normal 12)	0	-	5b86c,5b888
+_glColor3us_Comp	465	5	5	ok	0	-	5b8a4,5b8ac,5b8d8,5b8e0,5b950
+_glColor3us_CompExec	466	2	2	rot-not-discriminating(DT 100 both-normal 14)	0	-	5ba1c,5ba40
+_glColor3usv_Comp	467	5	5	ok	0	-	5ba64,5ba6c,5ba90,5ba98,5bb14
+_glColor3usv_CompExec	468	2	2	stock-normal<20(16),rot-not-discriminating(DT 100 both-normal 16)	0	-	5bbec,5bc08
+_glColor4b_Comp	469	5	5	ok	0	-	5bc24,5bc2c,5bc5c,5bc64,5bd00
+_glColor4b_CompExec	470	2	2	ok	0	-	5bdec,5be14
+_glColor4bv_Comp	471	5	5	ok	0	-	5be3c,5be44,5be68,5be70,5bf2c
+_glColor4bv_CompExec	472	2	2	stock-normal<20(12),rot-not-discriminating(DT 12 both-normal 12)	0	-	5c038,5c054
+_glColor4dv_Comp	474	5	5	ok	0	-	5c13c,5c144,5c168,5c170,5c1a0
+_glColor4dv_CompExec	476	2	2	stock-normal<20(17),rot-not-discriminating(DT 9 both-normal 9)	0	-	5c200,5c21c
+_glColor4fv_Comp	478	5	5	ok	0	-	5c258,5c260,5c284,5c28c,5c2ac
+_glColor4i_Comp	481	5	5	ok	0	-	5c350,5c358,5c388,5c390,5c42c
+_glColor4i_CompExec	482	2	2	rot-not-discriminating(DT 100 both-normal 10)	0	-	5c518,5c540
+_glColor4iv_Comp	483	5	5	ok	0	-	5c568,5c570,5c594,5c59c,5c648
+_glColor4iv_CompExec	484	2	2	ok	0	-	5c744,5c760
+_glColor4s_Comp	485	5	5	ok	0	-	5c77c,5c784,5c7b4,5c7bc,5c858
+_glColor4s_CompExec	486	2	2	rot-not-discriminating(DT 100 both-normal 18)	0	-	5c944,5c96c
+_glColor4sv_Comp	487	5	5	ok	0	-	5c994,5c99c,5c9c0,5c9c8,5ca74
+_glColor4sv_CompExec	488	2	2	stock-normal<20(17),rot-not-discriminating(DT 100 both-normal 17)	0	-	5cb70,5cb8c
+_glColor4ui_Comp	494	5	5	ok	0	-	5cda4,5cdac,5cddc,5cde4,5ce68
+_glColor4ui_CompExec	495	2	2	rot-not-discriminating(DT 100 both-normal 19)	0	-	5cf3c,5cf64
+_glColor4uiv_Comp	496	5	5	ok	0	-	5cf8c,5cf94,5cfb8,5cfc0,5d054
+_glColor4uiv_CompExec	497	2	2	stock-normal<20(18),rot-not-discriminating(DT 100 both-normal 18)	0	-	5d138,5d154
+_glColor4us_Comp	498	5	5	ok	0	-	5d170,5d178,5d1a8,5d1b0,5d240
+_glColor4us_CompExec	499	2	2	rot-not-discriminating(DT 100 both-normal 14)	0	-	5d320,5d348
+_glColor4usv_Comp	500	5	5	ok	0	-	5d370,5d378,5d39c,5d3a4,5d444
+_glColor4usv_CompExec	501	2	2	stock-normal<20(19),rot-not-discriminating(DT 19 both-normal 19)	0	-	5d534,5d550
+_glColorMaterial_Comp	532	5	5	ok	0	-	5de8c,5de94,5debc,5dec4,5decc
+_glColorMaterial_CompExec	534	2	2	rot-not-discriminating(DT 100 both-normal 15)	0	-	5df9c,5dfbc
+_glColorSubTable_CompExec	591	2	2	ok	0	-	606a0,606d0
+_glColorTableParameterfv_CompExec	601	2	2	rot-not-discriminating(DT 100 both-normal 13)	0	-	61710,61734
+_glColorTableParameteriv_CompExec	605	2	2	ok	0	-	61a08,61a2c
+_glColorTableParameteriv_ListExec	602	2	2	ok	0	-	61758,61778
+_glColorTable_CompExec	587	2	2	ok	0	-	5ff2c,5ff5c
+_glCopyColorSubTable_Comp	596	5	5	ok	0	-	60d0c,60d14,60d48,60d50,60d64
+_glCopyColorSubTable_CompExec	597	2	2	ok	0	-	6118c,611b8
+_glCopyColorTable_Comp	593	5	5	ok	0	-	6073c,60744,60778,60780,60794
+_glCopyColorTable_CompExec	594	2	2	ok	0	-	60c78,60ca4
+_glCopyPixels_CompExec	609	2	2	rot-not-discriminating(DT 86 both-normal 0)	0	-	62224,62250
+_glDepthFunc_Comp	611	5	5	ok	0	-	62544,6254c,62570,62578,6257c
+_glDepthFunc_CompExec	612	2	2	ok	0	-	62590,625ac
+_glDepthFunc_ListExec	610	2	2	ok	0	-	6251c,62530
+_glDrawBuffer_Comp	634	5	5	ok	0	-	62fe8,62ff0,63014,6301c,63020
+_glDrawBuffer_CompExec	636	2	2	ok	0	-	6320c,63228
+_glDrawBuffer_ListExec	633	2	2	ok	0	-	62fc0,62fd4
+_glDrawBuffersARB_Comp	638	10	10	ok	0	-	63274,63280,6329c,632a8,632b4,632c4,632cc,632d8,632e4,632f8
+_glIndex_ListExec	502	1	1	ok	0	-	5d570
+_glIndexdv_Comp	506	5	5	ok	0	-	5d64c,5d654,5d678,5d680,5d698
+_glIndexdv_CompExec	508	2	2	stock-normal<20(13),rot-not-discriminating(DT 6 both-normal 6)	0	-	5d6d8,5d6f4
+_glIndexdv_Exec	507	2	2	ok	0	-	5d6ac,5d6b4
+_glIndexfv_Comp	512	5	5	ok	0	-	5d7d4,5d7dc,5d800,5d808,5d81c
+_glIndexfv_Exec	513	2	2	ok	0	-	5d830,5d838
+_glIndexi_Comp	515	5	5	ok	0	-	5d890,5d898,5d8bc,5d8c4,5d8f4
+_glIndexi_CompExec	517	2	2	rot-not-discriminating(DT 100 both-normal 15)	0	-	5d94c,5d968
+_glIndexi_Exec	516	2	2	ok	0	-	5d908,5d910
+_glIndexiv_Comp	518	5	5	ok	0	-	5d984,5d98c,5d9b0,5d9b8,5d9ec
+_glIndexs_Comp	520	5	5	ok	0	-	5da80,5da88,5daac,5dab4,5dae4
+_glIndexs_CompExec	522	2	2	rot-not-discriminating(DT 100 both-normal 18)	0	-	5db3c,5db58
+_glIndexs_Exec	521	2	2	ok	0	-	5daf8,5db00
+_glIndexsv_Comp	523	5	5	ok	0	-	5db74,5db7c,5dba0,5dba8,5dbdc
+_glIndexub_Comp	525	5	5	ok	0	-	5dc70,5dc78,5dc9c,5dca4,5dcd4
+_glIndexub_CompExec	527	2	2	rot-not-discriminating(DT 100 both-normal 15)	0	-	5dd2c,5dd48
+_glIndexub_Exec	526	2	2	ok	0	-	5dce8,5dcf0
+_glIndexubv_Comp	528	5	5	ok	0	-	5dd64,5dd6c,5dd90,5dd98,5ddcc
+_glIndexubv_CompExec	530	2	2	stock-normal<20(15),rot-not-discriminating(DT 100 both-normal 15)	0	-	5de28,5de44
+_glIndexubv_Exec	529	2	2	ok	0	-	5dde0,5ddec
+_glListBase_Comp	630	5	5	ok	0	-	62f10,62f18,62f3c,62f44,62f48
+_glListBase_CompExec	632	2	2	rot-not-discriminating(DT 100 both-normal 13)	0	-	62f88,62fa4
+_glListBase_ListExec	629	2	2	ok	0	-	62ee8,62efc
+_glSecondaryColor3_ListExec	535	1	1	ok	0	-	5dfdc
+_glSecondaryColor3b_Comp	537	5	5	ok	0	-	5e084,5e08c,5e0b8,5e0c0,5e13c
+_glSecondaryColor3b_CompExec	538	2	2	ok	0	-	5e150,5e174
+_glSecondaryColor3b_Exec	536	2	2	ok	0	-	5dffc,5e004
+_glSecondaryColor3bv_Comp	540	5	5	ok	0	-	5e238,5e240,5e264,5e26c,5e300
+_glSecondaryColor3bv_CompExec	541	2	2	ok	0	-	5e314,5e330
+_glSecondaryColor3bv_Exec	539	2	2	ok	0	-	5e198,5e1a0
+_glSecondaryColor3dv_Comp	564	5	5	ok	0	-	5ec78,5ec80,5eca4,5ecac,5ecd0
+_glSecondaryColor3dv_CompExec	565	2	2	stock-normal<20(12),rot-not-discriminating(DT 100 both-normal 12)	0	-	5ece4,5ed00
+_glSecondaryColor3dv_Exec	563	1	1	ok	0	-	5ec50
+_glSecondaryColor3fv_Comp	558	5	5	ok	0	-	5eabc,5eac4,5eae8,5eaf0,5eb08
+_glSecondaryColor3fv_CompExec	559	2	2	stock-normal<20(19),rot-not-discriminating(DT 19 both-normal 19)	0	-	5eb1c,5eb38
+_glSecondaryColor3fv_Exec	557	1	1	ok	0	-	5eaa0
+_glSecondaryColor3i_Comp	549	5	5	ok	0	-	5e70c,5e714,5e740,5e748,5e7c4
+_glSecondaryColor3i_CompExec	550	2	2	rot-not-discriminating(DT 100 both-normal 17)	0	-	5e7d8,5e7fc
+_glSecondaryColor3i_Exec	548	2	2	ok	0	-	5e684,5e68c
+_glSecondaryColor3iv_Comp	552	5	5	ok	0	-	5e8b4,5e8bc,5e8e0,5e8e8,5e970
+_glSecondaryColor3iv_CompExec	553	2	2	stock-normal<20(18),rot-not-discriminating(DT 18 both-normal 18)	0	-	5e984,5e9a0
+_glSecondaryColor3iv_Exec	551	2	2	ok	0	-	5e820,5e828
+_glSecondaryColor3s_Comp	543	5	5	ok	0	-	5e3d4,5e3dc,5e408,5e410,5e48c
+_glSecondaryColor3s_CompExec	544	2	2	rot-not-discriminating(DT 100 both-normal 11)	0	-	5e4a0,5e4c4
+_glSecondaryColor3s_Exec	542	2	2	ok	0	-	5e34c,5e354
+_glSecondaryColor3sv_Comp	546	5	5	ok	0	-	5e57c,5e584,5e5a8,5e5b0,5e638
+_glSecondaryColor3sv_CompExec	547	2	2	stock-normal<20(14),rot-not-discriminating(DT 100 both-normal 14)	0	-	5e64c,5e668
+_glSecondaryColor3sv_Exec	545	2	2	ok	0	-	5e4e8,5e4f0
+_glSecondaryColor3ub_Comp	567	5	5	ok	0	-	5ed94,5ed9c,5edc8,5edd0,5ee40
+_glSecondaryColor3ub_CompExec	568	2	2	rot-not-discriminating(DT 100 both-normal 12)	0	-	5ee54,5ee78
+_glSecondaryColor3ub_Exec	566	2	2	ok	0	-	5ed1c,5ed24
+_glSecondaryColor3ubv_Comp	570	5	5	ok	0	-	5ef20,5ef28,5ef4c,5ef54,5efd0
+_glSecondaryColor3ubv_CompExec	571	2	2	stock-normal<20(16),rot-not-discriminating(DT 100 both-normal 16)	0	-	5efe4,5f000
+_glSecondaryColor3ubv_Exec	569	2	2	ok	0	-	5ee9c,5eea8
+_glSecondaryColor3ui_Comp	579	5	5	ok	0	-	5f390,5f398,5f3c4,5f3cc,5f434
+_glSecondaryColor3ui_CompExec	580	2	2	ok	0	-	5f448,5f46c
+_glSecondaryColor3ui_Exec	578	2	2	ok	0	-	5f31c,5f324
+_glSecondaryColor3uiv_Comp	582	5	5	ok	0	-	5f510,5f518,5f53c,5f544,5f5b8
+_glSecondaryColor3uiv_CompExec	583	2	2	stock-normal<20(14),rot-not-discriminating(DT 100 both-normal 14)	0	-	5f5cc,5f5e8
+_glSecondaryColor3uiv_Exec	581	2	2	ok	0	-	5f490,5f49c
+_glSecondaryColor3us_Comp	573	5	5	ok	0	-	5f094,5f09c,5f0c8,5f0d0,5f140
+_glSecondaryColor3us_CompExec	574	2	2	rot-not-discriminating(DT 100 both-normal 15)	0	-	5f154,5f178
+_glSecondaryColor3us_Exec	572	2	2	ok	0	-	5f01c,5f024
+_glSecondaryColor3usv_Comp	576	5	5	ok	0	-	5f220,5f228,5f24c,5f254,5f2d0
+_glSecondaryColor3usv_CompExec	577	2	2	stock-normal<20(19),rot-not-discriminating(DT 100 both-normal 19)	0	-	5f2e4,5f300
+_glSecondaryColor3usv_Exec	575	2	2	ok	0	-	5f19c,5f1a8

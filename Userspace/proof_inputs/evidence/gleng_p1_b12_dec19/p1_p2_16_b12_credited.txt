@@ -1,0 +1,4 @@
+_glColor3d_CompExec
+_glIndexiv_CompExec
+_glIndexsv_CompExec
+_glNormal3d_CompExec
