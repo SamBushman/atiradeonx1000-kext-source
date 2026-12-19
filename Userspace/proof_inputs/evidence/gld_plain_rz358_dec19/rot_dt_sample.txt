@@ -1,0 +1,3 @@
+DT vsDisassemble                            trial 0 mode 0: stock st=10 r3=00000000 dg=03158b9b | rebuilt st=0 r3=00000003 dg=44a1824d | args 5003ed90 50076a5c 5004489c 5004e9b0 50072e5c
+DT vsDisassemble                            trial 5 mode 0: stock st=10 r3=00000000 dg=f884d482 | rebuilt st=0 r3=00000003 dg=06e9cebd | args 5003dec0 50032594 50039ac8 5003e344 500176b8
+DT vsDisassemble                            trial 8 mode 0: stock st=31 r3=00000000 dg=959c1b98 | rebuilt st=0 r3=5001ab10 dg=b314c622 | args 5003ab4c 500278b0 50010904 5003e2b0 500326cc

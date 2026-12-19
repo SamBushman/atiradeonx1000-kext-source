@@ -1,0 +1,7 @@
+#anchor	_gldAllocVertexBuffer	1b1e0	1b130
+356	vsDisassemble	d002c	437c0	728	pppppppi	v
+90	fpilTranslateSourceWithSwizzle	3f4e0	343f0	232	ppppp	i
+82	extvsBuildProgramSymbolEntries	3b620	180d0	592	pppnp	v
+39	gld_drawPixelsAtRasterPos	198b0	107a30	228	pnniiii	v
+520	IRInst__storeInvertedDestMask	f472c	18bce8	124	pi	v
+867	ValueKey__computeSwizzleTo	173164	daa60	196	ppp	v
