@@ -1,0 +1,4 @@
+# PaParseStrings (stock glprog 97badddc, ledger row 156, 26 leaders) — fork F, Dec 19
+6 variants (gen_pps.py): empty string with lengths NULL / {0}; two strings with the second NULL (error + recover arm); numStrings 0; freeSymbolsFlag 1; first length -1. Bootstrap (gcall, not credited): InitProcess, global TPoolAllocator, _InitPreprocessor (creates _cpp). Real yyparse/scanner run on the empty input, which ends in a syntax error (pc+0x14) = the failed-parse arm.
+NOT emulator-verified (the emulator has no gcall bootstrap) and the ARMS NOT REACHED by these specs are: a successful parse (needs real tokens + symbol table with built-ins) and the freeSymbols loop (needs cpp+0x20 nodes freed by real _free). Expect a smoke test first (as with fi): if yyparse faults on the minimal pc graph, tell me the fault pc.
+Rows: pps_cmds_head35{4,5}.tsv (6 x real/sc/rot, 20 trials), blocks_pps_imp.tsv (id 156), helpers_pps*.tsv = helpers_ist*.tsv.
