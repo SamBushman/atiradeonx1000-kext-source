@@ -51,6 +51,7 @@ def run(spec, cmd, img, entry, target, datafile):
             off = int(f[1], 0)
             if f[0] == 'set': w32(a + off, int(f[2], 0))
             elif f[0] == 'self': w32(a + off, a + int(f[2], 0))
+            elif f[0] == 'padd': w32(a + off, int.from_bytes(uc.mem_read(a + int(f[2], 0), 4), 'big') + int(f[3], 0))
             elif f[0] == 'ptr':
                 if depth > 6: return a
                 w32(a + off, build(f[2], depth + 1) + (int(f[4], 0) if len(f) > 4 else 0))
