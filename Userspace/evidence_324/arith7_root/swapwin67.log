@@ -1,0 +1,38 @@
+10:52:32 == d_sa_float
+active uniforms 3
+au 0 s[0].a type 1406 size 1 loc 0
+au 1 s[1].a type 1406 size 1 loc 1
+au 2 s[2].a type 1406 size 1 loc 2
+render fnv 32bea5c5 min 105 242 84 255 max 105 242 84 255 center 69f254ff glerror 0000
+10:52:32 == d_sa_vec3
+active uniforms 4
+au 0 s[1].a type 1406 size 1 loc 0
+au 1 s[1].b type 8b51 size 1 loc 1
+au 2 s[0].b type 8b51 size 1 loc 2
+au 3 s[0].a type 1406 size 1 loc 3
+render fnv a5628dc5 min 242 51 166 240 max 242 51 166 240 center f233a6f0 glerror 0000
+10:52:33 == d_sa_loop
+active uniforms 0
+render fnv 22c67d02 min 0 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+10:52:33 == d_sa_nested
+active uniforms 4
+au 0 o[1].i.x type 1406 size 1 loc 0
+au 1 o[1].i.y type 8b50 size 1 loc 1
+au 2 o[0].i.y type 8b50 size 1 loc 2
+au 3 o[1].z type 1406 size 1 loc 3
+render fnv 6d5b5dc5 min 161 140 92 207 max 161 140 92 207 center a18c5ccf glerror 0000
+10:52:33 == d_sa_array_member
+active uniforms 4
+au 0 w[1].v[0] type 1406 size 2 loc 0
+au 1 w[0].v[0] type 1406 size 1 loc 2
+au 2 w[1].k type 1406 size 1 loc 3
+au 3 w[0].k type 1406 size 1 loc 4
+render fnv 616ebdc5 min 0 115 112 82 max 0 115 112 82 center 00737052 glerror 0000
+10:52:33 == d_sa_mat_member
+active uniforms 3
+au 0 q[1].m type 8b5a size 1 loc 0
+au 1 q[1].s type 1406 size 1 loc 2
+au 2 q[0].s type 1406 size 1 loc 3
+render fnv b29d05c5 min 255 255 230 102 max 255 255 230 102 center ffffe666 glerror 0000
+10:52:34 RESTORE VERIFIED (gl2)
+SW67DONE

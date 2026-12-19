@@ -1,0 +1,220 @@
+
+warning: --arch option not supported in this gdb.
+Reading symbols for shared libraries .... done
+Function "glClear" not defined.
+Breakpoint 1 (glClear) pending.
+Reading symbols for shared libraries .................................................... done
+Breakpoint 1 at 0x92f28394
+Pending breakpoint 1 - "glClear" resolved
+Reading symbols for shared libraries ... done
+Reading symbols for shared libraries .. done
+Reading symbols for shared libraries .. done
+Reading symbols for shared libraries . done
+
+Breakpoint 1, 0x92f28394 in glClear ()
+ShCompile in section LC_SEGMENT.__TEXT.__text of /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+Breakpoint 2 at 0x97bc7cf8
+Breakpoint 3 at 0x97bc5b60
+Breakpoint 4 at 0x97bc9f44
+Breakpoint 5 at 0x97bc79dc
+Breakpoint 6 at 0x97bc66d8
+Breakpoint 7 at 0x97bc6c84
+Breakpoint 8 at 0x97bc7354
+Breakpoint 9 at 0x97bc6458
+Breakpoint 10 at 0x97bc8f0c
+Breakpoint 11 at 0x97bc9d20
+Breakpoint 12 at 0x97bc58e4
+Breakpoint 13 at 0x97bc4f74
+Breakpoint 14 at 0x97bc9a04
+Breakpoint 15 at 0x97bc7b04
+Breakpoint 16 at 0x97bc89fc
+Breakpoint 17 at 0x97bc62c4
+Breakpoint 18 at 0x97bc84ec
+Breakpoint 19 at 0x97bc3eec
+Breakpoint 20 at 0x97bc8314
+Breakpoint 21 at 0x97bc8afc
+Breakpoint 22 at 0x97bc8b48
+Breakpoint 23 at 0x97bc3dfc
+Breakpoint 24 at 0x97c34c78
+Breakpoint 25 at 0x97bca0fc
+Breakpoint 26 at 0x97bca18c
+Breakpoint 27 at 0x97bca090
+Breakpoint 28 at 0x97bc9c5c
+Breakpoint 29 at 0x97bca220
+Breakpoint 30 at 0x97bc3d08
+Breakpoint 31 at 0x97bc7cd4
+Breakpoint 32 at 0x97bc4340
+Breakpoint 33 at 0x97bc4748
+Breakpoint 34 at 0x97bc3fe4
+Breakpoint 35 at 0x97bc45b0
+Breakpoint 36 at 0x97bc4450
+Breakpoint 37 at 0x97bc41b0
+Breakpoint 38 at 0x97bc94d0
+Breakpoint 39 at 0x97bc8cec
+Breakpoint 40 at 0x97bc9dfc
+Breakpoint 41 at 0x97bc9e00
+Breakpoint 42 at 0x97c34c70
+Breakpoint 43 at 0x97c34c68
+Breakpoint 44 at 0x97bc9b34
+Breakpoint 45 at 0x97bc7d5c
+Breakpoint 46 at 0x97bc8114
+Breakpoint 47 at 0x97bc8258
+Breakpoint 48 at 0x97bc816c
+Breakpoint 49 at 0x97bc81d8
+Breakpoint 50 at 0x97bc96b4
+Breakpoint 51 at 0x97bc96b0
+Breakpoint 52 at 0x97bc96b8
+Breakpoint 53 at 0x97bc97e4
+Breakpoint 54 at 0x97bc97dc
+Breakpoint 55 at 0x97bc97d4
+Breakpoint 56 at 0x97bc97ec
+GL_VENDOR ATI Technologies Inc.
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+GLSL_VERSION 1.10
+drawable pbuffer 32x32
+selftest clear read 8040bfff glerror 0000
+== d_nio_expr_chain.frag fragment
+render fnv 4843fdc5 min 191 255 64 255 max 191 255 64 255 center bfff40ff glerror 0000
+
+Program exited normally.
+Num Type           Disp Enb Address    What
+2   breakpoint     keep y   0x97bc7cf8 <TPPStreamCompiler::AddOperation(ParseOperand**, _PPStreamOperation*, char const*, unsigned int)>
+	breakpoint already hit 21 times
+	ignore next 99999979 hits
+3   breakpoint     keep y   0x97bc5b60 <TPPStreamCompiler::assignOperands(ParseOperand**, ParseOperand**, bool)>
+	breakpoint already hit 25 times
+	ignore next 99999975 hits
+4   breakpoint     keep y   0x97bc9f44 <TPPStreamCompiler::compile(TIntermNode*)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+5   breakpoint     keep y   0x97bc79dc <TPPStreamCompiler::construct(TType*, ParseOperand**, int)>
+	breakpoint already hit 1 time
+	ignore next 99999999 hits
+6   breakpoint     keep y   0x97bc66d8 <TPPStreamCompiler::constructDiagonal(ParseOperand**, ParseOperand**, int)>
+	ignore next 100000000 hits
+7   breakpoint     keep y   0x97bc6c84 <TPPStreamCompiler::constructElement(ParseOperand**, ParseOperand**, int)>
+	breakpoint already hit 1 time
+	ignore next 99999999 hits
+8   breakpoint     keep y   0x97bc7354 <TPPStreamCompiler::constructFromOperand(ParseOperand**, ParseOperand**, int)>
+	breakpoint already hit 1 time
+	ignore next 99999999 hits
+9   breakpoint     keep y   0x97bc6458 <TPPStreamCompiler::constructReplicate(ParseOperand**, ParseOperand**, int)>
+	ignore next 100000000 hits
+10  breakpoint     keep y   0x97bc8f0c <TPPStreamCompiler::copyPropagateCompilerTemp(_PPStreamOperation*, ParseOperand*)>
+	breakpoint already hit 11 times
+	ignore next 99999989 hits
+11  breakpoint     keep y   0x97bc9d20 <TPPStreamCompiler::dumpSymbolTableInfo(int)>
+	ignore next 100000000 hits
+12  breakpoint     keep y   0x97bc58e4 <TPPStreamCompiler::duplicateDestinationSource(_PPStreamToken, _PPStreamToken)>
+	breakpoint already hit 25 times
+	ignore next 99999975 hits
+13  breakpoint     keep y   0x97bc4f74 <TPPStreamCompiler::equalOperands(TType*, ParseOperand**, ParseOperand**, bool)>
+	ignore next 100000000 hits
+14  breakpoint     keep y   0x97bc9a04 <TPPStreamCompiler::error(bool, char const*, char const*, ...)>
+	ignore next 100000000 hits
+15  breakpoint     keep y   0x97bc7b04 <TPPStreamCompiler::FinishScalerSelect(ParseOperand**)>
+	breakpoint already hit 9 times
+	ignore next 99999991 hits
+16  breakpoint     keep y   0x97bc89fc <TPPStreamCompiler::generateAddressLoad(ParseOperand*)>
+	breakpoint already hit 68 times
+	ignore next 99999932 hits
+17  breakpoint     keep y   0x97bc62c4 <TPPStreamCompiler::getArrayOffset(ParseOperand*)>
+	ignore next 100000000 hits
+18  breakpoint     keep y   0x97bc84ec <TPPStreamCompiler::getConstantAsSourceVar(constData*, unsigned int, unsigned short)>
+	breakpoint already hit 5 times
+	ignore next 99999995 hits
+19  breakpoint     keep y   0x97bc3eec <TPPStreamCompiler::getMVP()>
+	ignore next 100000000 hits
+20  breakpoint     keep y   0x97bc8314 <TPPStreamCompiler::getNewConstantSourceVar(constData*, unsigned int, unsigned short)>
+	breakpoint already hit 3 times
+	ignore next 99999997 hits
+21  breakpoint     keep y   0x97bc8afc <TPPStreamCompiler::getOperandAsDestVar(ParseOperand*)>
+	breakpoint already hit 34 times
+	ignore next 99999966 hits
+22  breakpoint     keep y   0x97bc8b48 <TPPStreamCompiler::getOperandAsSourceVar(ParseOperand*)>
+	breakpoint already hit 38 times
+	ignore next 99999962 hits
+23  breakpoint     keep y   0x97bc3dfc <TPPStreamCompiler::getPosition()>
+	breakpoint already hit 1 time
+	ignore next 99999999 hits
+24  breakpoint     keep y   0x97c34c78 <TPPStreamCompiler::getPPStream()>
+	ignore next 100000000 hits
+25  breakpoint     keep y   0x97bca0fc <TPPStreamCompiler::getPPStreamString()>
+	ignore next 100000000 hits
+26  breakpoint     keep y   0x97bca18c <TPPStreamCompiler::getShaderToProgramString()>
+	ignore next 100000000 hits
+27  breakpoint     keep y   0x97bca090 <TPPStreamCompiler::getStatsString()>
+	ignore next 100000000 hits
+28  breakpoint     keep y   0x97bc9c5c <TPPStreamCompiler::getSymbolTableString(int)>
+	ignore next 100000000 hits
+29  breakpoint     keep y   0x97bca220 <TPPStreamCompiler::getTableString()>
+	ignore next 100000000 hits
+30  breakpoint     keep y   0x97bc3d08 <TPPStreamCompiler::getVertex()>
+	ignore next 100000000 hits
+31  breakpoint     keep y   0x97bc7cd4 <TPPStreamCompiler::LastOperationIndex()>
+	breakpoint already hit 19 times
+	ignore next 99999981 hits
+32  breakpoint     keep y   0x97bc4340 <TPPStreamCompiler::newAddressTemp()>
+	ignore next 100000000 hits
+33  breakpoint     keep y   0x97bc4748 <TPPStreamCompiler::newIndirectOperandFromConstant(ParseOperand*, TType*)>
+	ignore next 100000000 hits
+34  breakpoint     keep y   0x97bc3fe4 <TPPStreamCompiler::newNodeFromOperand(ParseOperand*)>
+	ignore next 100000000 hits
+35  breakpoint     keep y   0x97bc45b0 <TPPStreamCompiler::newParam(TType*, char const*, int)>
+	breakpoint already hit 10 times
+	ignore next 99999990 hits
+36  breakpoint     keep y   0x97bc4450 <TPPStreamCompiler::newReturnValue(TType*, char const*)>
+	breakpoint already hit 13 times
+	ignore next 99999987 hits
+37  breakpoint     keep y   0x97bc41b0 <TPPStreamCompiler::newTemporary(TType*)>
+	breakpoint already hit 6 times
+	ignore next 99999994 hits
+38  breakpoint     keep y   0x97bc94d0 <TPPStreamCompiler::parseIntermediateTree(TIntermNode*)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+39  breakpoint     keep y   0x97bc8cec <TPPStreamCompiler::removeOrphanedCompilerTemp(_PPStreamOperation*, ParseOperand*)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+40  breakpoint     keep y   0x97bc9dfc <TPPStreamCompiler::reportStats()>
+	ignore next 100000000 hits
+41  breakpoint     keep y   0x97bc9e00 <TPPStreamCompiler::reset()>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+42  breakpoint     keep y   0x97c34c70 <TPPStreamCompiler::setDebugOptions(TDebugOptions)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+43  breakpoint     keep y   0x97c34c68 <TPPStreamCompiler::setOpimizationLevel(EShOptimizationLevel)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+44  breakpoint     keep y   0x97bc9b34 <TPPStreamCompiler::warning(bool, char const*, char const*, ...)>
+	ignore next 100000000 hits
+45  breakpoint     keep y   0x97bc7d5c <TPPStreamCompiler::IndirectAddressHandler(ParseOperand**, int)>
+	breakpoint already hit 34 times
+	ignore next 99999966 hits
+46  breakpoint     keep y   0x97bc8114 <TPPStreamCompiler::IndirectAddressHandler(ParseOperand**, ParseOperand**)>
+	breakpoint already hit 29 times
+	ignore next 99999971 hits
+47  breakpoint     keep y   0x97bc8258 <TPPStreamCompiler::IndirectAddressHandler(ParseOperand**, ParseOperand**, int)>
+	ignore next 100000000 hits
+48  breakpoint     keep y   0x97bc816c <TPPStreamCompiler::IndirectAddressHandler(ParseOperand**, ParseOperand**, ParseOperand**)>
+	breakpoint already hit 5 times
+	ignore next 99999995 hits
+49  breakpoint     keep y   0x97bc81d8 <TPPStreamCompiler::IndirectAddressHandler(ParseOperand**, ParseOperand**, ParseOperand**, ParseOperand**)>
+	ignore next 100000000 hits
+50  breakpoint     keep y   0x97bc96b4 <TPPStreamCompiler::TPPStreamCompiler(EShLanguage, int)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+51  breakpoint     keep y   0x97bc96b0 <TPPStreamCompiler::TPPStreamCompiler(EShLanguage, int)>
+	ignore next 100000000 hits
+52  breakpoint     keep y   0x97bc96b8 <TPPStreamCompiler::TPPStreamCompiler(EShLanguage, int)>
+	breakpoint already hit 2 times
+	ignore next 99999998 hits
+53  breakpoint     keep y   0x97bc97e4 <TPPStreamCompiler::~TPPStreamCompiler()>
+	ignore next 100000000 hits
+54  breakpoint     keep y   0x97bc97dc <TPPStreamCompiler::~TPPStreamCompiler()>
+	ignore next 100000000 hits
+55  breakpoint     keep y   0x97bc97d4 <TPPStreamCompiler::~TPPStreamCompiler()>
+	ignore next 100000000 hits
+56  breakpoint     keep y   0x97bc97ec <TPPStreamCompiler::~TPPStreamCompiler()>
+	ignore next 100000000 hits

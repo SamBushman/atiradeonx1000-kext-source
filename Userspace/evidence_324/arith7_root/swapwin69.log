@@ -1,0 +1,8 @@
+10:54:03 swap -> head3xx2
+head3xx2 d_sa_float render fnv d2dac5c5 min 26 102 179 255 max 26 102 179 255 center 1a66b3ff glerror 0000
+head3xx2 d_sa_vec3 render fnv 5d5d95c5 min 26 77 179 255 max 26 77 179 255 center 1a4db3ff glerror 0000
+head3xx2 d_sa_nested render fnv c2e44dc5 min 26 77 102 153 max 26 77 102 153 center 1a4d6699 glerror 0000
+head3xx2 d_sa_array_member render fnv ae8205c5 min 51 77 102 128 max 51 77 102 128 center 334d6680 glerror 0000
+head3xx2 d_sa_mat_member render fnv a64c15c5 min 102 153 179 204 max 102 153 179 204 center 6699b3cc glerror 0000
+10:54:06 RESTORE VERIFIED (gl2)
+SW69DONE

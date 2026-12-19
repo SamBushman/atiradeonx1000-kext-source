@@ -1,0 +1,7 @@
+10:48:58 swap -> stock
+10:49:07 ShCompile in section LC_SEGMENT.__TEXT.__text of /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+stock functions-with-hits 29
+10:49:07 swap -> head3xx2
+10:49:17 head3xx2 functions-with-hits 28
+10:49:17 RESTORE VERIFIED (gl2)
+SW64DONE

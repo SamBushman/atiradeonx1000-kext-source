@@ -1,0 +1,19 @@
+10:51:52 swap -> stock
+10:51:52 stock d_sa_float LISTU
+active uniforms 0
+render fnv cdfebec5 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+10:51:53 stock d_sa_loop LISTU
+active uniforms 0
+render fnv fee58066 min 0 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+10:51:53 swap -> head3xx2
+10:51:53 head3xx2 d_sa_float LISTU
+active uniforms 3
+au 0 s[0].a type 1406 size 1 loc 0
+au 1 s[1].a type 1406 size 1 loc 1
+au 2 s[2].a type 1406 size 1 loc 2
+render fnv 32bea5c5 min 105 242 84 255 max 105 242 84 255 center 69f254ff glerror 0000
+10:51:54 head3xx2 d_sa_loop LISTU
+active uniforms 0
+render fnv 7338bc72 min 0 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+10:51:55 RESTORE VERIFIED (gl2)
+SW66DONE

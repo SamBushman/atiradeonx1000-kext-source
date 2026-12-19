@@ -1,0 +1,6 @@
+10:45:45 swap -> stock
+10:45:48 stock: 52 calls, 52 ops
+10:45:48 swap -> head3xx2
+10:45:52 head3xx2: 58 calls, 58 ops
+10:45:53 RESTORE VERIFIED (gl2)
+SW62DONE
