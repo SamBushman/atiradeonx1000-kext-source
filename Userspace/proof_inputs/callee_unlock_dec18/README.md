@@ -14,3 +14,6 @@ Tooling: nc_cover.py, SC_COVER/ENDAT/SC_MAXINS in selfcheck_specs.py.
 ## H findings (Dec 18)
 * getActiveAttrib/getActiveUniform: head354 body is deviated across ~44/47 instruction positions (only the null-handle early exit matches stock) => rows cannot close as differential evidence; not counted as unlocked callees.
 * Ledger rows for the six hand-built callees: proof-ledger 46e9f7db Userspace/proof_inputs/head354_listing/. The throw row's head offset is unverified (ledger 0x15c0, nm 0x1640 head354).
+
+## cov11 (G: md5 a71b6192ffbec0b5149f6ff5952f9fd0, branch fnfuzz-stubfn-cov11 6dd56fab)
+throw_endat_cmds_head354.tsv: __throw_out_of_range real row (ENDAT=97c19308=bd9d0) + same-copy control (ENDAT RADDR=SADDR). First real use of ENDAT on __cxa_throw with FNFUZZ_FAULT: unverified.
