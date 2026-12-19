@@ -1,0 +1,25 @@
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 0 mode 0: stock st=0 r3=00004343 dg=04332c17 | rebuilt st=0 r3=00004343 dg=87b515f0 | args 18 d474adc3 7 150b97f0 fffffff4
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 1 mode 0: stock st=0 r3=00004343 dg=849e524d | rebuilt st=0 r3=00004343 dg=f6d980d1 | args 40 0 0 8 263ec527
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 2 mode 0: stock st=0 r3=00004343 dg=5196e5dd | rebuilt st=0 r3=00004343 dg=37d6d166 | args 80 fffffff2 d 0 e
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 3 mode 0: stock st=0 r3=00004343 dg=ca0af6ea | rebuilt st=0 r3=00004343 dg=ba99672d | args 18 fffffff1 1f6e947c d2402521 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 4 mode 0: stock st=0 r3=00004343 dg=9f6ba5b1 | rebuilt st=0 r3=00004343 dg=e92693e2 | args 60 0 0 0 50022608
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 5 mode 0: stock st=0 r3=00004343 dg=f4153035 | rebuilt st=0 r3=00004343 dg=a8cadde3 | args 18 65ec6c78 c9ae4b0e e64782fa 3
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 6 mode 0: stock st=0 r3=00004343 dg=7cfd97f2 | rebuilt st=0 r3=00004343 dg=aea5554e | args 8 fffffffe 4 ec1d72f1 80000
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 7 mode 0: stock st=0 r3=00004343 dg=5addcdac | rebuilt st=0 r3=00004343 dg=4873b383 | args 30 2 0 3fff 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 8 mode 0: stock st=0 r3=00004343 dg=c575b294 | rebuilt st=0 r3=00004343 dg=27026003 | args 8 b7c1843d 0 8266449e fffffff0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 9 mode 0: stock st=0 r3=00004343 dg=b5520018 | rebuilt st=0 r3=00004343 dg=0715f6c5 | args 30 0 7 100000 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 10 mode 0: stock st=0 r3=00004343 dg=bfb3ac21 | rebuilt st=0 r3=00004343 dg=e963e165 | args 80 10 0 fffffff1 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 11 mode 0: stock st=0 r3=00004343 dg=a72e4675 | rebuilt st=0 r3=00004343 dg=50776c26 | args 8 23258f0b 0 ffffffff 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 12 mode 0: stock st=0 r3=00004343 dg=9edf154f | rebuilt st=0 r3=00004343 dg=783e507f | args 10 0 fffffffc 40000 fffffffd
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 13 mode 0: stock st=0 r3=00004343 dg=e17b7249 | rebuilt st=0 r3=00004343 dg=f7528f78 | args 60 5007953c 2 1fffff 5ab7bb5b
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 14 mode 0: stock st=0 r3=00004343 dg=fe5ec7d4 | rebuilt st=0 r3=00004343 dg=c1fceeb7 | args 10 5001b4ec 50019f9c 1 fffffffa
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 15 mode 0: stock st=0 r3=00004343 dg=78105359 | rebuilt st=0 r3=00004343 dg=742b0896 | args 30 7 0 fffffffc 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 16 mode 0: stock st=0 r3=00004343 dg=ff0eff62 | rebuilt st=0 r3=00004343 dg=f8a39a5e | args 30 0 20000 5003ce30 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 17 mode 0: stock st=0 r3=00004343 dg=5c26c37c | rebuilt st=0 r3=00004343 dg=18237823 | args 40 0 2 c38fbb53 9e83115d
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 18 mode 0: stock st=0 r3=00004343 dg=d3517fbe | rebuilt st=0 r3=00004343 dg=19208230 | args 18 9 0 10000 0
+DT __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm trial 19 mode 0: stock st=0 r3=00004343 dg=3ed9886a | rebuilt st=0 r3=00004343 dg=eaacc15d | args 20 e 0 800 3
+IMP __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm live 20/20 trials (0 ended in a fault in both images), 460 calls, imports: pthread_mutex_lock pthread_mutex_unlock malloc calloc free
+DIFF __ZNSt24__default_alloc_templateILb1ELi0EE8allocateEm 24a4 (n->i, 20 trials: 20 differ, 0 agree) trial 0 mode 0: stock st=0 r3=00004343 f1=0000000000000000 dg=04332c17 | rebuilt st=0 r3=00004343 f1=0000000000000000 dg=87b515f0 | args 18 d474adc3 7 150b97f0 fffffff4 | dargs 3810000000000000 8000000000000000 fe37e43c8800759c c01e000000000000 | calls 23/19 trace a63f6291/bfddd804 mask 000000000000001f/000000000000001f
+interposer: 1 of 1 functions reached at least one stubbed import in a trial that ended normally in both images
+fnfuzz: 1 functions, 20 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL
