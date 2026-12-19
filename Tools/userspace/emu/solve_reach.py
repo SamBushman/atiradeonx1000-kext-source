@@ -332,6 +332,12 @@ class Solver:
                 n_ = z3.simplify(r[5] if nm_ == 'memset' else r[4]); v_ = z3.simplify(r[4]) if nm_ == 'memset' else BV(0)
                 if z3.is_bv_value(n_) and 0 < n_.as_long() <= 0x400 and z3.is_bv_value(v_):
                     for i_ in range(n_.as_long()): self.store(st, r[3] + BV(i_), BV(v_.as_long() & 0xff, 8), 1)
+            if nm_ in ('memcpy', 'memmove', 'memset', 'bzero', 'memcmp'):        # libc executes natively in the harness: a wild or oversized range faults the real run (the emulator treated these as no-ops), so the model must keep the ranges in the arena
+                if nm_ == 'bzero': rngs_ = [(r[3], r[4])]
+                elif nm_ == 'memset': rngs_ = [(r[3], r[5])]
+                else: rngs_ = [(r[3], r[5]), (r[4], r[5])]
+                for p_, n_ in rngs_:
+                    st.cons.append(z3.Or(n_ == BV(0), z3.And(z3.ULE(n_, BV(0x400)), z3.ULE(BV(ARENA_LO), p_), z3.ULT(p_ + n_, BV(ARENA_LO + ARENA_SZ - 16)), z3.ULE(p_, p_ + n_), (p_ & BV(3)) == BV(0))))
             ca_ = {}
             for k_ in range(3, 11):                      # arguments that are stack addresses: an out-parameter the callee would write (needed to explain initial stack bytes the path reads)
                 v_ = z3.simplify(r[k_])

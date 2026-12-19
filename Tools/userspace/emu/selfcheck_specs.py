@@ -122,10 +122,12 @@ def run(spec, cmd, img, entry, target, datafile):
             if nm.lstrip('_') in ('memset', 'bzero', 'memcpy', 'memmove'):       # libc runs natively in the harness (only malloc & co. are interposed)
                 try:
                     r3_, r4_, r5_ = (u.reg_read(getattr(pc_, 'UC_PPC_REG_%d' % k)) for k in (3, 4, 5))
-                    if nm.lstrip('_') == 'bzero': u.mem_write(r3_, bytes(r4_)) if 0 < r4_ <= 0x10000 else None
-                    elif 0 < r5_ <= 0x10000: u.mem_write(r3_, (bytes([r4_ & 0xff]) * r5_) if 'set' in nm else bytes(u.mem_read(r4_, r5_)))
+                    n__ = r4_ if nm.lstrip('_') == 'bzero' else r5_
+                    if n__ > 0x10000: raise ValueError('range 0x%x' % n__)
+                    if nm.lstrip('_') == 'bzero': u.mem_write(r3_, bytes(r4_)) if r4_ else None
+                    elif r5_: u.mem_write(r3_, (bytes([r4_ & 0xff]) * r5_) if 'set' in nm else bytes(u.mem_read(r4_, r5_)))
                     val = r3_
-                except Exception: pass
+                except Exception as e_: st['why'] = 'FAULT native %s(r3=%x r4=%x r5=%x): %s' % (nm, r3_, r4_, r5_, e_); u.emu_stop(); return
             for o_ in faultout.get((nm, cnt[addr]), []) + faultout.get((nm, 0), []):
                 mo_ = re.match(r'r(\d+)\+0x([0-9a-f]+)=0x([0-9a-f]+)$', o_); u.mem_write((u.reg_read(getattr(pc_, 'UC_PPC_REG_%s' % mo_.group(1))) + int(mo_.group(2), 16)) & 0xffffffff, bytes.fromhex(mo_.group(3)))
             for n, v in faults.get(nm, faults.get('_' + nm.lstrip('_'), [])):
