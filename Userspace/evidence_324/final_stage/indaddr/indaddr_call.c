@@ -15,6 +15,7 @@ int main(int argc, char **argv) {
     fn_t f = (fn_t)dlsym(h, "_ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i");
     if (!f) f = (fn_t)dlsym(h, "__ZN17TPPStreamCompiler22IndirectAddressHandlerEPP12ParseOperandS2_i");
     if (!f) { printf("dlsym failed\n"); return 3; }
+    setvbuf(stdout, NULL, _IONBF, 0);
     int bad = 0;
     for (int n = 0; n <= 40; n++) {
         void *thisobj = calloc(1, 0x400);
