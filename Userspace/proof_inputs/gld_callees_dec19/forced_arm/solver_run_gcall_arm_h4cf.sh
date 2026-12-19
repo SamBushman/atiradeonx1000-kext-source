@@ -13,7 +13,7 @@ ST=${ARM_STOCK:-/Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib
 L=d_inproc/ip_glprogh4_$T/real.tsv
 LM=$O/$N.listing; cp $L $LM; if ! awk -F'\t' -v n=$N '$2==n{f=1} END{exit !f}' $L; then awk -F'\t' -v n=$N '$2==n' $HELPERS >> $LM; fi; L=$LM
 [ -n "$ROWI" ] && awk -F'\t' -v n=$N 'BEGIN{OFS="\t"} $2==n{$NF="i"} {print}' $L > $L.i && mv $L.i $L   # fork F Dec 19: row type v -> i so r3 (0x4343 = caught) is compared (catch-frame rows)
-export FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_RUNINIT=1 FNFUZZ_NANCANON=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_LAZYSTOCK2=1 FNFUZZ_LISTDIFFS=2 FNFUZZ_ALARM_US=3000000
+export FNFUZZ_STACKFILL=0 FNFUZZ_STACKFILL2=5a5a5a5a FNFUZZ_RUNINIT=1 FNFUZZ_NANCANON=1 FNFUZZ_FLOATARGS=1 FNFUZZ_LISTUNINF=1 FNFUZZ_LAZYSTOCK2=1 FNFUZZ_LISTDIFFS=2 FNFUZZ_ALARM_US=${ALARM_US:-3000000}
 [ "$SP" != "-" ] && export FNFUZZ_GRAPHSPEC=$SPECDIR/$SP
 export FNFUZZ_ARENA_KB=${FNFUZZ_ARENA_KB:-512}
 [ "$DF" != "-" ] && export FNFUZZ_DATA=$SPECDIR/$DF
