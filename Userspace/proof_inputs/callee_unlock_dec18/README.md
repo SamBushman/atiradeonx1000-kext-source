@@ -10,3 +10,7 @@ All commands target head354 (STUBFN raddrs already +0x50-mapped). Emulator resul
   never-executed leaders per function: ResolveOpenGLType 97bba6e0/7cc/7ec; getActiveAttrib 97bb85fc.. (5); getActiveUniform 97bb8490.. (5); append 97c3306c; initializeSymbolTable 42 of 41-leader set incl. entry (rows fault/never return); getPPStreamString 97bb913c; getShaderToProgramString 7; GetMaxIndex 97b82cd8/ce8; RenumberOperandIndices 18; _S_construct all covered.
 * 16 SOLVED-NOT-REPLAYED and 49 UNKNOWN solver rows stay UNREACHED-NOT-RUN.
 Tooling: nc_cover.py, SC_COVER/ENDAT/SC_MAXINS in selfcheck_specs.py.
+
+## H findings (Dec 18)
+* getActiveAttrib/getActiveUniform: head354 body is deviated across ~44/47 instruction positions (only the null-handle early exit matches stock) => rows cannot close as differential evidence; not counted as unlocked callees.
+* Ledger rows for the six hand-built callees: proof-ledger 46e9f7db Userspace/proof_inputs/head354_listing/. The throw row's head offset is unverified (ledger 0x15c0, nm 0x1640 head354).
