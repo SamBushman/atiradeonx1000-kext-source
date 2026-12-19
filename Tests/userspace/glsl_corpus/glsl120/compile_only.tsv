@@ -1,0 +1,11 @@
+#file	stage	expect_on_1.20	note
+glsl120/compile_only/c01_centroid_varying.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c02_centroid_varying.frag	fragment	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c03_invariant_varying.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c04_pragma_invariant_all.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c05_clipvertex.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c06_pointcoord.frag	fragment	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c07_pointsize.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c08_nonsquare_attribute.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c09_array_varying_ctor.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)
+glsl120/compile_only/c10_invariant_gl_position.vert	vertex	OK	GLSL 1.20 feature, compile only (needs ftransform/varying/point sprite state)

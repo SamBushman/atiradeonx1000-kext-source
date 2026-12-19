@@ -35,7 +35,7 @@ add('init', 'init_scalar_nonconst', F, 'uniform float u; void main(){ float x = 
 add('init', 'init_const_qualifier', F, 'const float k = 3.0; void main(){ gl_FragColor=vec4(k); }')
 add('init', 'init_const_expr', F, 'const float k = 2.0*3.0+1.0; const vec3 v = vec3(k,1.0,2.0); void main(){ gl_FragColor=vec4(v,1.0); }')
 add('init', 'init_const_nonconst_rhs', F, 'uniform float u; const float k = u; void main(){ gl_FragColor=vec4(k); }', 'ERROR', note='assigning non-constant to const')
-add('init', 'init_const_type_mismatch', F, 'const float k = 1; void main(){ gl_FragColor=vec4(k); }', 'ERROR', 'ERROR', note='no implicit int->float in 1.10; 1.20 allows')
+add('init', 'init_const_type_mismatch', F, 'const float k = 1; void main(){ gl_FragColor=vec4(k); }', 'ERROR', 'OK', note='no implicit int->float in 1.10; 1.20 allows')
 add('init', 'init_int_from_float', F, 'void main(){ int i = 2.0; gl_FragColor=vec4(float(i)); }', 'ERROR')
 add('init', 'init_vec_ctor', F, 'void main(){ vec3 v = vec3(1.0,2.0,3.0); vec4 w = vec4(v,1.0); gl_FragColor=w; }')
 add('init', 'init_vec_scalar_ctor', F, 'void main(){ vec4 v = vec4(0.5); gl_FragColor=v; }')

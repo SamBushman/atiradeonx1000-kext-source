@@ -25,7 +25,7 @@
 023_init_const_qualifier.frag	fragment	OK	OK	init	
 024_init_const_expr.frag	fragment	OK	OK	init	
 025_init_const_nonconst_rhs.frag	fragment	ERROR	ERROR	init	assigning non-constant to const
-026_init_const_type_mismatch.frag	fragment	ERROR	ERROR	init	no implicit int->float in 1.10; 1.20 allows
+026_init_const_type_mismatch.frag	fragment	ERROR	OK	init	no implicit int->float in 1.10; 1.20 allows
 027_init_int_from_float.frag	fragment	ERROR	ERROR	init	
 028_init_vec_ctor.frag	fragment	OK	OK	init	
 029_init_vec_scalar_ctor.frag	fragment	OK	OK	init	
@@ -171,3 +171,10 @@
 169_flow_vertex_texture_fetch.vert	vertex	OK	OK	flow	
 170_flow_long_expression.frag	fragment	OK	OK	flow	
 171_flow_many_locals.frag	fragment	OK	OK	flow	
+011_array_init_constructor_v120.frag	fragment	ERROR	OK	v120	same snippet as 011_array_init_constructor.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+012_array_length_method_v120.frag	fragment	ERROR	OK	v120	same snippet as 012_array_length_method.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+026_init_const_type_mismatch_v120.frag	fragment	ERROR	OK	v120	same snippet as 026_init_const_type_mismatch.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+034_init_mat_from_mat_v120.frag	fragment	ERROR	OK	v120	same snippet as 034_init_mat_from_mat.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+055_agg_int_float_mix_v120.frag	fragment	ERROR	OK	v120	same snippet as 055_agg_int_float_mix.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+124_bi_wrong_type_v120.frag	fragment	ERROR	OK	v120	same snippet as 124_bi_wrong_type.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive
+153_decl_global_const_unused_array_v120.frag	fragment	ERROR	OK	v120	same snippet as 153_decl_global_const_unused_array.frag with #version 120: compiles on a GLSL 1.20 compiler (head/GL 2.1); a 1.10 compiler (stock) rejects the version directive

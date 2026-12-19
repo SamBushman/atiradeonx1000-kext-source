@@ -1,0 +1,22 @@
+#file	uniforms	expected_rgba	expected_rgba8	tolerance_8bit	note
+glsl120/t01_array_ctor_index.frag	-	0.250000,0.500000,0.750000,1.000000	64,128,191,255	1	array constructor + initializer (GLSL 1.20 4.1.9)
+glsl120/t02_array_length.frag	-	0.500000,0.300000,0.000000,1.000000	128,77,0,255	1	.length() on arrays: uniform float w[5] (5), varying-free local via uniform vec4 v[3] (3)
+glsl120/t03_implicit_int_float.frag	-	0.500000,0.500000,0.000000,1.000000	128,128,0,255	1	implicit int->float in operators, initializers
+glsl120/t04_mat4_from_mat3.frag	-	0.500000,1.000000,0.500000,0.000000	128,255,128,0	1	mat4(mat3): upper-left copy, rest identity
+glsl120/t05_nonsquare_mat_vec.frag	-	0.562500,0.750000,0.937500,1.000000	143,191,239,255	1	mat2x3 (2 columns, 3 rows) * vec2 -> vec3 = (9,12,15)
+glsl120/t06_vec_nonsquare_mat.frag	-	0.437500,1.000000,0.000000,1.000000	112,255,0,255	1	vec3 * mat2x3 -> vec2 = (7,16)
+glsl120/t07_transpose.frag	-	0.250000,0.750000,0.500000,1.000000	64,191,128,255	1	transpose: columns (1,3),(2,4)
+glsl120/t08_outerProduct.frag	-	1.000000,0.750000,0.750000,1.000000	255,191,191,255	1	outerProduct(c, r): column j = c * r[j]
+glsl120/t09_nonsquare_scalar_ctor.frag	-	0.500000,0.500000,0.000000,0.000000	128,128,0,0	1	scalar constructor fills the diagonal of a non-square matrix
+glsl120/t10_invariant_builtin.frag	-	0.200000,0.400000,0.600000,0.800000	51,102,153,204	1	invariant on a built-in output (1.20)
+glsl120/t11_const_array_global.frag	-	0.100000,0.200000,0.300000,0.400000	26,51,77,102	1	const global array initializer
+glsl120/t12_length_loop.frag	w=0.1,0.2,0.3	0.600000,0.300000,0.000000,1.000000	153,77,0,255	1	loop bound from .length()
+glsl120/t13_ternary_mixed.frag	-	0.500000,0.000000,0.000000,1.000000	128,0,0,255	1	implicit conversion of the int operand of ?:
+glsl120/t14_builtin_int_args.frag	-	0.000000,1.000000,0.500000,1.000000	0,255,128,255	1	built-ins called with int arguments (implicit int->float)
+glsl120/t15_matNxN_aliases.frag	-	1.000000,1.000000,0.000000,1.000000	255,255,0,255	1	mat3x3/mat4x4 are aliases of mat3/mat4
+glsl120/t16_array_dynamic_index.frag	k=2	0.300000,0.200000,0.000000,1.000000	77,51,0,255	1	dynamic index of a local array initialised by constructor (k=2)
+glsl120/t21_mat_idx_ctor_mix.frag	-	0.500000,0.500000,0.000000,1.000000	128,128,0,255	1	mat2 from vec2 columns times vec2
+glsl120/t17_matrixCompMult.frag	-	0.500000,0.500000,0.375000,0.250000	128,128,96,64	1	component-wise product: (0.5,0.5),(0.375,0.25)
+glsl120/t18_uniform_matrix_nonsquare.frag	m=0.1,0.2,0.3,0.4,0.5,0.6	0.500000,0.700000,0.900000,1.000000	128,179,229,255	1	uniform mat2x3 (glUniformMatrix2x3fv, column-major 6 floats): m*(1,2) = col0 + 2*col1
+glsl120/t19_ternary_select.frag	k=2	0.250000,0.500000,0.500000,1.000000	64,128,128,255	1	?: with k=2 selects the first operand; vector operands
+glsl120/t20_int_ctor_conv.frag	-	0.375000,0.500000,0.500000,1.000000	96,128,128,255	1	integer vector converted by constructor
