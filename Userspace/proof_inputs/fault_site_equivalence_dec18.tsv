@@ -1,0 +1,25 @@
+#row	stock_signal	rebuilt_signal	stock_fault_instr	rebuilt_fault_instr	class
+PaReservedWord.97bae0a8	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r2,0(r29)	lwz     r11,0(r29)	same-op-and-offset(register allocation differs)
+ParseSymbol__SetParseTreeType.97bba888	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r4,12(r29)	stw     r4,12(r29)	same-instruction
+ParseSymbol__SetParseTreeType.97bba894	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r12,56(r2)	lwz     r0,56(r2)	same-op-and-offset(register allocation differs)
+_InitScanner.97b8895c	NORMAL	NORMAL	None	None	both-normal-in-process(trial0)
+_PPStreamAddLabel.97bf168c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stvx    v10,r9,r12	stvx    v10,r9,r12	same-instruction
+_PPStreamAddLabel.97bf16a4	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stvx    v10,r9,r12	stvx    v10,r9,r12	same-instruction
+_PopScope.97b8a09c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,8(r3)	lwz     r0,8(r2)	same-op-and-offset(register allocation differs)
+__ZNK10__cxxabiv120__si_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_.97c18430	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r2,0(r3)	lwz     r2,0(r3)	same-instruction
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm.97c32aa8	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,-12(r2)	lwz     r0,-12(r29)	same-op-and-offset(register allocation differs)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm.97c32ad8	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,-12(r2)	lwz     r0,-12(r29)	same-op-and-offset(register allocation differs)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm.97c32af0	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,-12(r2)	lwz     r0,-12(r29)	same-op-and-offset(register allocation differs)
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm.97c32af8	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,-12(r2)	lwz     r0,-12(r29)	same-op-and-offset(register allocation differs)
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE.97c15238	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,-4(r2)	stw     r0,-4(r2)	same-instruction
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE.97c15250	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,-4(r2)	stw     r0,-4(r2)	same-instruction
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_.97c152bc	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,-4(r2)	stw     r0,-4(r2)	same-instruction
+__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_.97c152d4	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,-4(r2)	stw     r0,-4(r2)	same-instruction
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31818	NORMAL	NORMAL	None	None	both-normal-in-process(trial0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31820	NORMAL	NORMAL	None	None	both-normal-in-process(trial0)
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31830	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lvx     v1,r9,r4	lvx     v1,r9,r4	same-instruction
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c3183c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r11,20(r3)	lwz     r2,44(r3)	DIFFERENT-instruction
+std__vector_TIntermNode__pool_allocator_TIntermNode_____insert.97c31844	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	stw     r0,0(r28)	stw     r0,0(r28)	same-instruction
+yy_delete_buffer.97badb00	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction
+yy_delete_buffer.97badb14	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction
+yy_delete_buffer.97badb1c	EXC_BAD_ACCESS,	EXC_BAD_ACCESS,	lwz     r0,20(r30)	lwz     r0,20(r30)	same-instruction

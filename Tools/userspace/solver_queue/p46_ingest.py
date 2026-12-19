@@ -25,7 +25,7 @@ rowok={}
 nonormal=[]
 def typ_of(idf):
     return open(idf).read().splitlines()[2].split('ip_glprogd230_')[1].split('/')[0]
-for sub in ('out4','out6','out7','out8','out13','out_pc'):
+for sub in ('out4','out6','out7','out8','out13','out_pc','out_pc2','out_thr'):
     cv=sub.replace('out','cov')
     for idf in sorted(glob.glob(f'{D}{sub}/*.id')):
         base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s'); row=ALIAS.get(row,row)
