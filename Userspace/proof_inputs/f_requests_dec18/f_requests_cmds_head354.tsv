@@ -26,3 +26,9 @@ TGenericLinker__getShaderToProgramString	97bb9398	imp	TGenericLinker__getShaderT
 GetMaxIndex	97b82cb8	rz	GetMaxIndex	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh GetMaxIndex rz fr_gmi_a.spec - 20	normal-completion
 GetMaxIndex	97b82cb8	rz	GetMaxIndex	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh GetMaxIndex rz fr_gmi_b.spec - 20	normal-completion
 GetMaxIndex	97b82cb8	rz	GetMaxIndex	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh GetMaxIndex rz fr_gmi_c.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_k0.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_k1.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_k2.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_k3.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_k4.spec - 20	normal-completion
+RenumberOperandIndices	97bf1dbc	rz	RenumberOperandIndices	FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov8 sh ~/rung3/fnf_F/solver_run_h354.sh RenumberOperandIndices rz fr_ron_empty.spec - 20	normal-completion
