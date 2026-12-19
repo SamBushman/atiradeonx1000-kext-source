@@ -36,9 +36,7 @@
  "extra_corpora": [
   "unowned_code"
  ],
- "extra_link_flags": [
-  "/usr/lib/libstdc++.6.dylib"
- ],
+ "extra_link_flags": [],
  "text_patches": [
   {
    "func": "_PPStreamGetStream",
