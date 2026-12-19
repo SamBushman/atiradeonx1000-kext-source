@@ -110,3 +110,10 @@ Combined window (swapwin30/31, gl2 restored+verified each time), head3xx vs head
 | GA / VA / libGL | unchanged | |
 
 Stream diff vs head3xx GLDriver d8246b31: only Scheduler__selectNextNode changed (1648 -> 1652 insns); 15 functions differ by a 0x10 data-address displacement only (evidence_324/g376/d_gld_3xx2_vs_d8246b31.tsv). Proof: evidence_324/g376/PROOF.md. Window swapwin51 (full suite) vs head3xx: arith4 rows d_nio_inout_loop_acc and d_tl_two_textures now equal stock, all else identical; gl2 restored and verified.
+
+## Head set head3xx3 (Dec 19, fork G; NOT installed, NOT merged) = head3xx2 + glprog #377
+G5 `~/rung3/swap_head/head3xx3/` (md5.txt there; `sudo env DRY=1 sh swap_us3.sh head3xx3` verified all 6). GLDriver 1d4ef550, GLEngine d71a2873, GA, VA, libGL unchanged from head3xx2.
+| image | md5 | source |
+|---|---|---|
+| libGLProgrammability.dylib (install-name) | d512ea8a47b7166e5078290e2d7cb0de | G5 ~/rung3/us_cc9e4c8d/glprog/; branch glprog-dynindex-struct-uniform-377 cc9e4c8d (= fix-glprog-indirect-alloca af1d0d40 + 1 commit); sbs/fuzz 06f3fcf65e59f022fa4ccbf00d0fbe6e |
+Stream diff vs head3xx2 glprog 5062a153: 1 real change (`TIntermBinary::compileNode`, SIZE +28 insns: #377 error for s[i].m on an array of uniform structures), the rest displacement-only (nl_symbol_ptr/helperText +4 shifts from the new import). Proof (swapwin70): d_sa_float/vec3/nested/array_member/mat_member exact with member names, d_nio_expr_chain 128,191,64, d_sa_loop now a compile error (was reflect-nothing + unset storage). Root causes of the seven arith4 rows: evidence_324/arith7_root/README.md.
