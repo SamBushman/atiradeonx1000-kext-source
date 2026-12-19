@@ -1,0 +1,8 @@
+renderer ATI Radeon X1900 OpenGL Engine
+query pass=0 avail=1 result=0 bits=32 err=0000
+query pass=1 avail=1 result=256 bits=32 err=0000
+query pass=2 avail=1 result=0 bits=32 err=0000
+query pass=3 avail=1 result=1024 bits=32 err=0000
+query pass=4 avail=1 result=0 bits=32 err=0000
+query pass=5 avail=1 result=2304 bits=32 err=0000
+done
