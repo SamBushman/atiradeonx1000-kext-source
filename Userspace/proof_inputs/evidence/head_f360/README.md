@@ -1,0 +1,1 @@
+headf360 (5710ea15, G #360 e0512f27): code change _RepifyConstantLoopSimple only (G image diff arith/changed_names_360.txt); 4 data-displacement rows (_eval, yy_get_next_buffer, addConstMatrixNode, newParam) re-verified vs head355b with the t13 disp_check method (EA/object identity; 140 differing data words all code pointers to the same function+offset).
