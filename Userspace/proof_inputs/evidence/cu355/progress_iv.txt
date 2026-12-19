@@ -1,0 +1,12 @@
+iv01 initializeSymbolTable real   20 0 0;
+iv02 initializeSymbolTable sc   20 0 0;
+iv03 initializeSymbolTable rot   20 0 0;
+iv04 initializeSymbolTable real   20 0 0;
+iv05 initializeSymbolTable sc   20 0 0;
+iv06 initializeSymbolTable rot   20 0 0;
+iv07 initializeSymbolTable real   20 0 0;
+iv08 initializeSymbolTable sc   20 0 0;
+iv09 initializeSymbolTable rot   20 0 0;
+iv10 initializeSymbolTable real   20 10 10;
+iv11 initializeSymbolTable sc   20 10 10;
+iv12 initializeSymbolTable rot   20 10 0;

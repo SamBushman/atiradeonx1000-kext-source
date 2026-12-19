@@ -1,0 +1,5 @@
+ig01 initializeSymbolTable real   10 0 0;
+ig02 initializeSymbolTable sc   10 0 0;
+ig03 _ShCompile real   16 14 14;
+ig04 _ShCompile sc   16 14 14;
+ig05 _ShCompile real   16 14 14;

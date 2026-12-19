@@ -1,0 +1,12 @@
+pd01 ParseAggregate real  100 0 0;
+pd02 ParseAggregate sc  100 0 0;
+pd03 ParseAggregate rot  100 0 10;
+pd04 ParseAggregate real  100 0 0;
+pd05 ParseAggregate sc  100 0 0;
+pd06 ParseAggregate rot  100 0 10;
+pd07 ParseAggregate real  100 0 0;
+pd08 ParseAggregate sc  100 0 0;
+pd09 ParseAggregate rot  100 0 10;
+pd10 ParseAggregate real  100 0 0;
+pd11 ParseAggregate sc  100 0 0;
+pd12 ParseAggregate rot  100 0 10;

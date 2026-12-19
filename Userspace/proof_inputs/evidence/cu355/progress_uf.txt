@@ -1,0 +1,16 @@
+uf01 __ZNSt11logic_errorC4ERKSs rot  100 6 11;
+uf02 __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_ rot   65 10 10;  35 11 10;
+uf03 __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_ rot   66 10 10;  34 11 10;
+uf04 __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ES3_RKS6_ rot   66 10 10;  34 11 10;
+uf05 __ZNSs4_Rep10_M_destroyERKSaIcE rot grep: d_solver/out/__ZNSs4_Rep10_M_destroyERKSaIcE.rot.out: No such file or directory
+uf06 __ZNSs4_Rep10_M_destroyERKSaIcE rot   46 6 11;  54 6 6;
+uf07 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag rot  100 6 11;
+uf08 __ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag rot  100 6 11;
+uf09 __ZNSs4_Rep10_M_destroyERKSaIcE real  100 0 0;
+uf10 __ZNSs4_Rep10_M_destroyERKSaIcE sc  100 0 31;
+uf11 __ZNSs4_Rep10_M_destroyERKSaIcE rot   46 0 11;  54 0 6;
+uf12 __ZNSs4_Rep10_M_destroyERKSaIcE real  100 0 0;
+uf13 __ZNSs4_Rep10_M_destroyERKSaIcE sc  100 0 31;
+uf14 __ZNSs4_Rep10_M_destroyERKSaIcE rot   46 0 11;  54 0 6;
+uf15 __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ real   20 0 0;
+uf16 __ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ real   20 0 0;
