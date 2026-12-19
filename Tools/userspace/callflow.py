@@ -1344,4 +1344,7 @@ def main():
     for k, v in sorted(tally.items()): print('%-22s %-18s %d' % (k[0], k[1], v))
     if one:
         for x in out: print('\t'.join(map(str, x)))
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    if os.environ.get('PYTHONHASHSEED') is None:      # verdicts depend on frozenset iteration order: pin the hash seed so runs are reproducible
+        os.environ['PYTHONHASHSEED'] = '0'; os.execv(sys.executable, [sys.executable] + sys.argv)
+    main()
