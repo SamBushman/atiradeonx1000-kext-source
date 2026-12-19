@@ -1,0 +1,39 @@
+OK glsl120/t01_array_ctor_index.frag got [64, 128, 191, 255] exp [64, 128, 191, 255] maxerr 0 uniform
+OK glsl120/t02_array_length.frag got [128, 77, 0, 255] exp [128, 77, 0, 255] maxerr 0 uniform
+OK glsl120/t03_implicit_int_float.frag got [128, 128, 0, 255] exp [128, 128, 0, 255] maxerr 0 uniform
+OK glsl120/t04_mat4_from_mat3.frag got [128, 255, 128, 0] exp [128, 255, 128, 0] maxerr 0 uniform
+OK glsl120/t05_nonsquare_mat_vec.frag got [143, 191, 239, 255] exp [143, 191, 239, 255] maxerr 0 uniform
+OK glsl120/t06_vec_nonsquare_mat.frag got [112, 255, 0, 255] exp [112, 255, 0, 255] maxerr 0 uniform
+OK glsl120/t07_transpose.frag got [64, 191, 128, 255] exp [64, 191, 128, 255] maxerr 0 uniform
+OK glsl120/t08_outerProduct.frag got [255, 191, 191, 255] exp [255, 191, 191, 255] maxerr 0 uniform
+OK glsl120/t09_nonsquare_scalar_ctor.frag got [128, 128, 0, 0] exp [128, 128, 0, 0] maxerr 0 uniform
+OK glsl120/t10_invariant_builtin.frag got [51, 102, 153, 204] exp [51, 102, 153, 204] maxerr 0 uniform
+OK glsl120/t11_const_array_global.frag got [26, 51, 77, 102] exp [26, 51, 77, 102] maxerr 0 uniform
+OK glsl120/t12_length_loop.frag got [153, 77, 0, 255] exp [153, 77, 0, 255] maxerr 0 uniform
+NORENDER glsl120/t13_ternary_mixed.frag ['skip compile-error', 'norender']
+OK glsl120/t14_builtin_int_args.frag got [0, 255, 128, 255] exp [0, 255, 128, 255] maxerr 0 uniform
+OK glsl120/t15_matNxN_aliases.frag got [255, 255, 0, 255] exp [255, 255, 0, 255] maxerr 0 uniform
+FAIL glsl120/t16_array_dynamic_index.frag got [129, 126, 102, 230] exp [77, 51, 0, 255] maxerr 102 NOT-UNIFORM
+OK glsl120/t21_mat_idx_ctor_mix.frag got [128, 128, 0, 255] exp [128, 128, 0, 255] maxerr 0 uniform
+OK glsl120/t17_matrixCompMult.frag got [128, 128, 96, 64] exp [128, 128, 96, 64] maxerr 0 uniform
+FAIL glsl120/t18_uniform_matrix_nonsquare.frag got [0, 0, 0, 255] exp [128, 179, 229, 255] maxerr 229 uniform
+OK glsl120/t19_ternary_select.frag got [64, 128, 128, 255] exp [64, 128, 128, 255] maxerr 0 uniform
+OK glsl120/t20_int_ctor_conv.frag got [96, 128, 128, 255] exp [96, 128, 128, 255] maxerr 0 uniform
+spec tests: ok 18 fail 3
+011_array_init_constructor_v120.frag ['render fnv 34e76dc5 min 255 255 255 255 ']
+012_array_length_method_v120.frag ['render fnv 34e76dc5 min 255 255 255 255 ']
+026_init_const_type_mismatch_v120.frag ['skip compile-error']
+034_init_mat_from_mat_v120.frag ['render fnv 0bf67dc5 min 255 0 0 0 max 25']
+055_agg_int_float_mix_v120.frag ['render fnv 34e76dc5 min 255 255 255 255 ']
+124_bi_wrong_type_v120.frag ['render fnv ee0d6dc5 min 215 215 215 215 ']
+153_decl_global_const_unused_array_v120.frag ['render fnv 34e76dc5 min 255 255 255 255 ']
+c01_centroid_varying.vert ['render fnv d3c43625 min 30 55 77 102 max']
+c02_centroid_varying.frag ['render fnv 60f153c5 min 4 4 0 255 max 25']
+c03_invariant_varying.vert ['render fnv c72fddc5 min 32 64 96 128 max']
+c04_pragma_invariant_all.vert ['render fnv c72fddc5 min 32 64 96 128 max']
+c05_clipvertex.vert ['render fnv 5f094dc5 min 26 51 77 102 max']
+c06_pointcoord.frag ['render fnv 6cbf6ec5 min 0 0 0 255 max 25']
+c07_pointsize.vert ['render fnv 5f094dc5 min 26 51 77 102 max']
+c08_nonsquare_attribute.vert ['render fnv 5f094dc5 min 26 51 77 102 max']
+c09_array_varying_ctor.vert ['render fnv 5f094dc5 min 26 51 77 102 max']
+c10_invariant_gl_position.vert ['render fnv 5f094dc5 min 26 51 77 102 max']

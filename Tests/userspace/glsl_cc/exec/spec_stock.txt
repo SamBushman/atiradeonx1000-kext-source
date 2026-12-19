@@ -1,0 +1,97 @@
+## glsl120/t01_array_ctor_index.frag uni=
+skip compile-error
+norender
+## glsl120/t02_array_length.frag uni=
+skip compile-error
+norender
+## glsl120/t03_implicit_int_float.frag uni=
+skip compile-error
+norender
+## glsl120/t04_mat4_from_mat3.frag uni=
+skip compile-error
+norender
+## glsl120/t05_nonsquare_mat_vec.frag uni=
+skip compile-error
+norender
+## glsl120/t06_vec_nonsquare_mat.frag uni=
+skip compile-error
+norender
+## glsl120/t07_transpose.frag uni=
+skip compile-error
+norender
+## glsl120/t08_outerProduct.frag uni=
+skip compile-error
+norender
+## glsl120/t09_nonsquare_scalar_ctor.frag uni=
+skip compile-error
+norender
+## glsl120/t10_invariant_builtin.frag uni=
+skip compile-error
+norender
+## glsl120/t11_const_array_global.frag uni=
+skip compile-error
+norender
+## glsl120/t12_length_loop.frag uni=w=0.1,0.2,0.3
+skip compile-error
+norender
+## glsl120/t13_ternary_mixed.frag uni=
+skip compile-error
+norender
+## glsl120/t14_builtin_int_args.frag uni=
+skip compile-error
+norender
+## glsl120/t15_matNxN_aliases.frag uni=
+skip compile-error
+norender
+## glsl120/t16_array_dynamic_index.frag uni=k=2
+skip compile-error
+norender
+## glsl120/t21_mat_idx_ctor_mix.frag uni=
+skip compile-error
+norender
+## glsl120/t17_matrixCompMult.frag uni=
+skip compile-error
+norender
+## glsl120/t18_uniform_matrix_nonsquare.frag uni=m=0.1,0.2,0.3,0.4,0.5,0.6
+skip compile-error
+norender
+## glsl120/t19_ternary_select.frag uni=k=2
+skip compile-error
+norender
+## glsl120/t20_int_ctor_conv.frag uni=
+skip compile-error
+norender
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c01_centroid_varying.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c02_centroid_varying.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c03_invariant_varying.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c04_pragma_invariant_all.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c05_clipvertex.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c06_pointcoord.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c07_pointsize.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c08_nonsquare_attribute.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c09_array_varying_ctor.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c10_invariant_gl_position.vert
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/011_array_init_constructor_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/012_array_length_method_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/026_init_const_type_mismatch_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/034_init_mat_from_mat_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/055_agg_int_float_mix_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/124_bi_wrong_type_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/153_decl_global_const_unused_array_v120.frag
+skip compile-error

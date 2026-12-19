@@ -1,0 +1,12 @@
+## t16v/t16_110_dyn_local.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## t16v/t16_120_const_idx.frag
+render fnv 71e1fdc5 min 77 51 0 255 max 77 51 0 255 center 4d3300ff glerror 0000
+## t16v/t16_120_uniform_arr_idx.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## t16v/t16_120_loop_idx.frag
+render fnv 68863dc5 min 128 0 0 255 max 128 0 0 255 center 800000ff glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/t16_array_dynamic_index.frag
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/t18_uniform_matrix_nonsquare.frag
+render fnv e2182dc5 min 230 255 255 255 max 230 255 255 255 center e6ffffff glerror 0000

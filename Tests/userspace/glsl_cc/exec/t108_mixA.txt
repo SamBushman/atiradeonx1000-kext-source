@@ -1,0 +1,8 @@
+## Tests/userspace/glsl_corpus/108_bi_common.frag
+rc=0
+GL_VERSION 1.5 ATI-1.4.19
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## Tests/userspace/glsl_corpus/000_array_decl_index.frag
+rc=0
+GL_VERSION 1.5 ATI-1.4.19
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000

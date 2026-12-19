@@ -1,0 +1,78 @@
+## glsl120/t01_array_ctor_index.frag uni=
+render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+## glsl120/t02_array_length.frag uni=
+render fnv 2eafbdc5 min 128 77 0 255 max 128 77 0 255 center 804d00ff glerror 0000
+## glsl120/t03_implicit_int_float.frag uni=
+render fnv e4863dc5 min 128 128 0 255 max 128 128 0 255 center 808000ff glerror 0000
+## glsl120/t04_mat4_from_mat3.frag uni=
+render fnv 42c73dc5 min 128 255 128 0 max 128 255 128 0 center 80ff8000 glerror 0000
+## glsl120/t05_nonsquare_mat_vec.frag uni=
+render fnv 0c336dc5 min 143 191 239 255 max 143 191 239 255 center 8fbfefff glerror 0000
+## glsl120/t06_vec_nonsquare_mat.frag uni=
+render fnv 5db8bdc5 min 112 255 0 255 max 112 255 0 255 center 70ff00ff glerror 0000
+## glsl120/t07_transpose.frag uni=
+render fnv b458bdc5 min 64 191 128 255 max 64 191 128 255 center 40bf80ff glerror 0000
+## glsl120/t08_outerProduct.frag uni=
+render fnv e3b76dc5 min 255 191 191 255 max 255 191 191 255 center ffbfbfff glerror 0000
+## glsl120/t09_nonsquare_scalar_ctor.frag uni=
+render fnv 41afddc5 min 128 128 0 0 max 128 128 0 0 center 80800000 glerror 0000
+## glsl120/t10_invariant_builtin.frag uni=
+render fnv b644edc5 min 51 102 153 204 max 51 102 153 204 center 336699cc glerror 0000
+## glsl120/t11_const_array_global.frag uni=
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## glsl120/t12_length_loop.frag uni=w=0.1,0.2,0.3
+render fnv 32ee95c5 min 153 77 0 255 max 153 77 0 255 center 994d00ff glerror 0000
+## glsl120/t13_ternary_mixed.frag uni=
+skip compile-error
+norender
+## glsl120/t14_builtin_int_args.frag uni=
+render fnv 3718bdc5 min 0 255 128 255 max 0 255 128 255 center 00ff80ff glerror 0000
+## glsl120/t15_matNxN_aliases.frag uni=
+render fnv 94a3fdc5 min 255 255 0 255 max 255 255 0 255 center ffff00ff glerror 0000
+## glsl120/t16_array_dynamic_index.frag uni=k=2
+render fnv 57912ec5 min 66 66 102 230 max 189 189 102 230 center 817e66e6 glerror 0000
+## glsl120/t21_mat_idx_ctor_mix.frag uni=
+render fnv e4863dc5 min 128 128 0 255 max 128 128 0 255 center 808000ff glerror 0000
+## glsl120/t17_matrixCompMult.frag uni=
+render fnv 734fddc5 min 128 128 96 64 max 128 128 96 64 center 80806040 glerror 0000
+## glsl120/t18_uniform_matrix_nonsquare.frag uni=m=0.1,0.2,0.3,0.4,0.5,0.6
+unsupported-uniform-type 8b65 m
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## glsl120/t19_ternary_select.frag uni=k=2
+render fnv 25863dc5 min 64 128 128 255 max 64 128 128 255 center 408080ff glerror 0000
+## glsl120/t20_int_ctor_conv.frag uni=
+render fnv 9fd63dc5 min 96 128 128 255 max 96 128 128 255 center 608080ff glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c01_centroid_varying.vert
+render fnv d3c43625 min 30 55 77 102 max 255 255 77 102 center 9db74d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c02_centroid_varying.frag
+render fnv 60f153c5 min 4 4 0 255 max 251 251 0 255 center 838300ff glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c03_invariant_varying.vert
+render fnv c72fddc5 min 32 64 96 128 max 32 64 96 128 center 20406080 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c04_pragma_invariant_all.vert
+render fnv c72fddc5 min 32 64 96 128 max 32 64 96 128 center 20406080 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c05_clipvertex.vert
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c06_pointcoord.frag
+render fnv 6cbf6ec5 min 0 0 0 255 max 251 251 0 255 center 000000ff glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c07_pointsize.vert
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c08_nonsquare_attribute.vert
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c09_array_varying_ctor.vert
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/glsl120/compile_only/c10_invariant_gl_position.vert
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## f120/Tests/userspace/glsl_corpus/011_array_init_constructor_v120.frag
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## f120/Tests/userspace/glsl_corpus/012_array_length_method_v120.frag
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## f120/Tests/userspace/glsl_corpus/026_init_const_type_mismatch_v120.frag
+skip compile-error
+## f120/Tests/userspace/glsl_corpus/034_init_mat_from_mat_v120.frag
+render fnv 0bf67dc5 min 255 0 0 0 max 255 0 0 0 center ff000000 glerror 0000
+## f120/Tests/userspace/glsl_corpus/055_agg_int_float_mix_v120.frag
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## f120/Tests/userspace/glsl_corpus/124_bi_wrong_type_v120.frag
+render fnv ee0d6dc5 min 215 215 215 215 max 215 215 215 215 center d7d7d7d7 glerror 0000
+## f120/Tests/userspace/glsl_corpus/153_decl_global_const_unused_array_v120.frag
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000

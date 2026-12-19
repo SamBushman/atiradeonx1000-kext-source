@@ -1,0 +1,7 @@
+PIXDIFF 069_agg_struct_member.frag pixels 1024 of 1024 maxerr 236 render fnv bdb57de5 min 0 0 0 255 max 255 255 255 255 center | render fnv 746dddc5 min 40 59 19 255 max 40 59 19 255 center
+STATUS 108_bi_common.frag render -> none
+STATUS 137_decl_varying_invariant.vert skip compile-error -> render
+STATUS 138_decl_invariant_gl_position.vert skip compile-error -> render
+PIXDIFF 141_decl_uniform_struct.frag pixels 1024 of 1024 maxerr 212 render fnv 96352625 min 15 15 15 0 max 255 255 255 0 center  | render fnv 36d4f5c5 min 197 113 227 176 max 197 113 227 176 
+{'both-render': 89, 'pixels-identical': 87, 'same status skip': 79, 'pixels-differ': 2, 'same status CRASH': 1, 'status render -> none': 1, 'status skip compile-error -> render': 2}
+head355b vs gl2 installed pixel diffs: []
