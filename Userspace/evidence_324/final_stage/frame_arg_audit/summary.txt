@@ -1,0 +1,6 @@
+bag sites 2 in 1 functions ATIRadeonX1000GLDriver: corpus functions 4034, found in both images 3936, scanned 3936, strong sites 9 in 2 functions, weak sites 65 in 30 functions 
+bag sites 1 in 1 functions GLEngine: corpus functions 3381, found in both images 3381, scanned 3381, strong sites 1 in 1 functions, weak sites 1 in 1 functions 
+bag sites 0 in 0 functions libGL: corpus functions 897, found in both images 896, scanned 896, strong sites 0 in 0 functions, weak sites 0 in 0 functions 
+bag sites 0 in 0 functions libGLProgrammability: corpus functions 1799, found in both images 1708, scanned 1708, strong sites 0 in 0 functions, weak sites 12 in 10 functions 
+bag sites 0 in 0 functions ATIRadeonX1000GA: corpus functions 80, found in both images 40, scanned 40, strong sites 0 in 0 functions, weak sites 0 in 0 functions 
+bag sites 0 in 0 functions ATIRadeonX1000VADriver: corpus functions 120, found in both images 82, scanned 82, strong sites 0 in 0 functions, weak sites 0 in 0 functions 

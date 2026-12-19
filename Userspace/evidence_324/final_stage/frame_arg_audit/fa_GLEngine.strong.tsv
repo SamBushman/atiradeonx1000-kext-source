@@ -1,0 +1,2 @@
+function	callee	occ	argreg	stock_imm	stock_obj_base	obj_size	field_off	note
+_LFSParserParseOperation	_LFSParserParseSourceVar	0	4	0x154	0x140	68	20	head arg 0x48: inside head object(s) at other offset [('0x38', 68, '0x10')]
