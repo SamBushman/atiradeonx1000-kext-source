@@ -15,7 +15,7 @@ def parse_spec(path):
         l = l.rstrip('\n')
         if not l.strip() or l.startswith('#'): continue
         t = l.split()
-        if t[0] == 'type': cur = t[1]; types[cur] = dict(size=int(t[2], 0), fields=[]); func = None
+        if t[0] == 'type': cur = t[1]; types[cur] = dict(size=int(t[2], 0), fields=[], share=(len(t) > 3 and t[3] == 'share'), inst=None); func = None
         elif t[0] == 'func': func = t[1]; cur = None
         elif t[0] == 'gset': gsets.append((t[1], ('&', t[2][1:], int(t[3], 0) if len(t) > 3 else 0) if t[2].startswith('&') else int(t[2], 0)))
         elif l.startswith('  ') and cur: types[cur]['fields'].append(t)
@@ -43,13 +43,17 @@ def run(spec, cmd, img, entry, target, datafile):
         a = nxt[0]; nxt[0] = (a + max(n, 0x40) + 0x3f) & ~0x3f; return a
     def w32(a, v): uc.mem_write(a, (v & 0xffffffff).to_bytes(4, 'big'))
     def build(tname, depth=0):
-        ty = types[tname]; a = alloc(ty['size'])
+        ty = types[tname]
+        if ty['share'] and ty['inst']: return ty['inst']
+        a = alloc(ty['size'])
+        if ty['share']: ty['inst'] = a
         for f in ty['fields']:
             off = int(f[1], 0)
             if f[0] == 'set': w32(a + off, int(f[2], 0))
+            elif f[0] == 'self': w32(a + off, a + int(f[2], 0))
             elif f[0] == 'ptr':
                 if depth > 6: return a
-                w32(a + off, build(f[2], depth + 1))
+                w32(a + off, build(f[2], depth + 1) + (int(f[4], 0) if len(f) > 4 else 0))
             elif f[0] == 'fnq': fnq[int(f[2])] = [int(x, 0) for x in f[3:]]; w32(a + off, 0xe0000000 + 0x10 * int(f[2]))
             else: raise ValueError('field ' + f[0])
         return a
