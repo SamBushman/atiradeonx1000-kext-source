@@ -21,6 +21,7 @@ def parse_spec(path):
         elif l.startswith('  ') and cur: types[cur]['fields'].append(t)
         elif l.startswith('  ') and func and t[0] == 'arg':
             args[int(t[1])] = t[2:]
+        elif l.startswith('  ') and func and t[0] in ('gptr', 'gwatchp', 'gwatch'): pass   # observation-only directives (watch cells): no effect on reachability
         else: bad.append(l[:40])
     return types, args, gsets, bad
 

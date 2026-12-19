@@ -13,7 +13,7 @@ type FIPROG 0x400
   set 0xb4 0x0
   set 0xb8 0x800000
   set 0xbc 0x0
-type FITR 0x40
+type FITR 0x40 share
   ptr 0x0 FIPROG
   set 0x4 0xffffffff
   set 0x8 0xffffffff
@@ -27,4 +27,4 @@ func fragmentInstructionToIL
   gwatchp @TR 0x28 0 32
   gwatchp @TR - 0x20 2
   gwatchp @TR - 0x2c 2
-  arg 0 cell @TR
+  arg 0 ptr FITR
