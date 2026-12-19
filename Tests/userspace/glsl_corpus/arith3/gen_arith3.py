@@ -98,4 +98,6 @@ M34 = tuple(0.05*(i+1) for i in range(12))   # mat3x4: 3 columns, 4 rows
 case('uni_mat3x4_120', dict(m=M34, u=(1.0, 0.5, 0.25, 0)), 'uniform mat3x4 m; uniform vec4 u;', 'gl_FragColor = m*u.xyz;', lambda: mulv(M34, 3, 4, [1.0, .5, .25]), 3, '#version 120 mat3x4 * vec3 -> vec4', ver='120')
 case('uni_vec2_array_swizzle', dict(v=(0.1, 0.2, 0.3, 0.4, 0.5, 0.6)), 'uniform vec2 v[3];', 'gl_FragColor = vec4(v[2].yx, v[0].y, v[1].x);', lambda: [.6, .5, .2, .3], 1, 'uniform vec2[3] constant index + swizzle')
 # ---- emit ----
-exec(src[src.index("# ---------- emit ----------"):].replace("'arith2/%s","'arith3/%s").replace("fn = 'b_%s.frag'","fn = 'c_%s.frag'").replace("STOCK_LIMIT = {","STOCK_LIMIT = {'uni_struct': '#370 (stock returns 255,255,255,0; head correct)', "))
+for c_ in C:
+    if c_['name'] == 'uni_struct': c_['kind'] = 'stock_limitation'; c_['note'] += ' [stock bug #370: stock returns (255,255,255,0); head correct]'
+exec(src[src.index("# ---------- emit ----------"):].replace("'arith2/%s","'arith3/%s").replace("fn = 'b_%s.frag'","fn = 'c_%s.frag'"))
