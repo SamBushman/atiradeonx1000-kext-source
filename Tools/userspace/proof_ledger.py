@@ -258,14 +258,45 @@ def main():
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not q[0].startswith('#'): DDU[(q[0], q[1])] = q[2]
     FPT = {}
-    _fq = os.path.join(PI, 'fault_path_tested.tsv')   # coordinator Dec 19: FAULT-PATH-TESTED, inclusive line only, never strict (blocks after the fault are unvisited). Columns: corpus function run_id fault_pc fault_addr regs dist_identical(yes) samecopy_zero(yes) unvisited_blocks why_normal_path_impossible
+    _fq = os.path.join(PI, 'fault_path_tested.tsv')   # coordinator Dec 19: FAULT-PATH-TESTED, inclusive line only, never strict (blocks after the fault are unvisited).
+    # Columns: corpus function run_id stock_pc head_pc fault_addr regs dist_identical(yes) samecopy_zero(yes) unvisited_stock_leaders(hex,comma) why_normal_path_impossible head_lo head_hi
+    # Checks (coordinator Dec 19): stock_pc inside the row's OWN stock extent (ledger size if extent class OK, else gap_to_next from extent_all.tsv); head_lo == head_pairing address and head_pc in [head_lo, head_hi);
+    # unvisited list non-empty and a subset of the stock block leaders inside the row's extent (evidence/cu354/blocks_*.tsv; glprog only), and not ALL leaders visited-equivalent (a row with none unvisited is a normal closure).
     if os.path.exists(_fq):
+        _ext = {}
+        for l in open(os.path.join(PI, 'extent_all.tsv')):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) >= 6: _ext[(q[0], q[2])] = (int(q[1], 16), int(q[3]), int(q[4]), q[5])
+        _lead = set()
+        for _bn in ('blocks_imp.tsv', 'blocks_ctx.tsv', 'blocks_rz.tsv', 'blocks_ctx_initializeSymbolTable_true_extent82.tsv'):
+            _bp = os.path.join(PI, 'evidence', 'cu354', _bn)
+            if os.path.exists(_bp):
+                for l in open(_bp):
+                    q = l.rstrip('\n').split('\t')
+                    if len(q) >= 2: _lead.update(int(x, 16) for x in q[1].split(',') if x)
+        _hpa = {}
+        for l in open(os.path.join(PI, 'head_pairing.tsv')):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) >= 4 and q[3].strip(): _hpa[(q[0], q[1])] = int(q[3], 16)
+        def _bad(q, why): sys.exit('proof_ledger: fault_path_tested.tsv row %s %s rejected: %s' % (q[0], q[1], why))
         for l in open(_fq):
             q = l.rstrip('\n').split('\t')
             if l.startswith('#') or len(q) < 2: continue
-            if len(q) < 10 or any(not x.strip() for x in q[:10]) or q[6].strip().lower() != 'yes' or q[7].strip().lower() != 'yes':
-                sys.exit('proof_ledger: fault_path_tested.tsv row %s %s lacks a required field (pc, address, registers, identical distribution=yes, same-copy 0 differ=yes, unvisited blocks, why normal path impossible)' % (q[0], q[1]))
-            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault at the same pc %s, address %s, registers %s (run %s); unvisited blocks: %s; normal path impossible because: %s' % (q[3], q[4], q[5], q[2], q[8], q[9])
+            if len(q) < 13 or any(not x.strip() for x in q[:13]) or q[7].strip().lower() != 'yes' or q[8].strip().lower() != 'yes':
+                _bad(q, 'missing field (stock_pc, head_pc, address, registers, identical distribution=yes, same-copy 0 differ=yes, unvisited blocks, reason, head_lo, head_hi)')
+            e = _ext.get((q[0], q[1]))
+            if e is None: _bad(q, 'no extent_all.tsv row for the function')
+            lo = e[0]; hi = lo + (e[1] if e[3] == 'OK' else e[2])
+            spc = int(q[3], 16); hpc = int(q[4], 16); hl = int(q[11], 16); hh = int(q[12], 16)
+            if not (lo <= spc < hi): _bad(q, 'stock fault pc %#x outside the function extent [%#x,%#x): a fault in a callee is another row\'s evidence' % (spc, lo, hi))
+            if _hpa.get((q[0], q[1])) != hl: _bad(q, 'head_lo %#x differs from head_pairing address' % hl)
+            if not (hl <= hpc < hh): _bad(q, 'head fault pc %#x outside the head function range [%#x,%#x)' % (hpc, hl, hh))
+            unv = {int(x, 16) for x in q[9].split(',') if x.strip()}
+            row_leads = {x for x in _lead if lo <= x < hi}
+            if not unv: _bad(q, 'unvisited block list is empty: that is a normal closure, not fault-path')
+            if not row_leads: _bad(q, 'no block-leader list available for this function (glprog evidence/cu354 only)')
+            if not unv <= row_leads: _bad(q, 'unvisited blocks not in the row block list: %s' % ','.join('%x' % x for x in sorted(unv - row_leads)))
+            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault identically: stock pc %s / head pc %s, address %s, registers %s (run %s); %d unvisited stock blocks of %d: %s; normal path impossible because: %s' % (q[3], q[4], q[5], q[6], q[2], len(unv), len(row_leads), q[9], q[10])
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
