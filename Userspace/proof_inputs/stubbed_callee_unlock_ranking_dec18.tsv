@@ -1,0 +1,20 @@
+#callee	state	stock_addr	size	shape	functions_waiting	functions_unlocked_if_only_this_closes	waiting_functions
+__ZN12ParseOperandD1Ev	NO-EVIDENCE	0x97bbb320	8	leaf	2	1	TIntermBranch__indirectNode, TPPStreamCompiler__generateAddressLoad
+std____throw_out_of_range	NO-EVIDENCE	0x97c12fb0	108	loops+calls	2	1	__ZNKSs2atEm, __ZNSbIcSt11char_traitsIcE14pool_allocat
+ParseSymbol__ResolveOpenGLType	NOT-ESTABLISHED	0x97bba5a8	616	calls	1	1	ParseSymbol__SetParseTreeType
+_InitCPP	NOT-ESTABLISHED	0x97b86060	812	loops+calls	1	1	_InitScanner
+TGenericLinker__getActiveAttrib	DEVIATION-TESTED	0x97bb85bc	188	calls	1	1	_ShGetActiveAttrib
+TGenericLinker__getActiveUniform	DEVIATION-TESTED	0x97bb8450	192	calls	1	1	_ShGetActiveUniform
+TGenericLinker__getPPStreamString	NOT-ESTABLISHED	0x97bb9100	604	calls	1	1	_ShGetLinkerPPStream
+TGenericLinker__getShaderToProgramString	NOT-ESTABLISHED	0x97bb935c	768	calls	1	1	_ShGetLinkerShaderToProgramString
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE6appendERKS3_	NOT-ESTABLISHED	0x97c33034	116	calls	1	1	__ZStplIcSt11char_traitsIcE14pool_alloca
+initializeSymbolTable	NOT-ESTABLISHED	0x97ba0b4c	548	loops+calls	1	1	generateBuiltInSymbolTable
+TParseContext__error	NO-EVIDENCE	0x97b9a7c4	104	calls	1	0	PaReservedWord
+TParseContext__recover	NO-EVIDENCE	0x97b9a7b8	12	leaf	1	0	PaReservedWord
+TPPStreamCompiler__getOperandAsSourceVar	DEVIATION-TESTED	0x97bc8b48	420	loops+calls	1	0	TPPStreamCompiler__generateAddressLoad
+UNRESOLVED@97b82074	?	?	?	?	1	0	TPPStreamCompiler__generateAddressLoad
+_PPStreamChunkListGetMaxIndex	NOT-ESTABLISHED	0x97b82c3c	164	calls	1	0	_PPStreamSortParamConstants
+_PPStreamRenumberOperandIndices	NOT-ESTABLISHED	0x97bf1d8c	332	loops	1	0	_PPStreamSortParamConstants
+__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEE12_S_constructIN9__gnu_cxx17__normal_iteratorIPcS3_EEEES7_T_S9_RKS2_St20forward_iterator_tag	NOT-ESTABLISHED	0x97c330a8	176	loops+calls	1	0	__ZNSbIcSt11char_traitsIcE14pool_allocat
+__ZNSsC1IPKcEET_S2_RKSaIcE	NO-EVIDENCE	0x97c16930	4	leaf	1	0	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17
+__ZNSsD4Ev	NO-EVIDENCE	0x97c13a3c	92	loops+calls	1	0	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17
