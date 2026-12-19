@@ -1,0 +1,3 @@
+smoke ok (out+covout) fr_m2_getchar_g0_end.real
+smoke ok (out+covout) fr_m2_chunk_c8_k10i1.rot
+POSTCHECK ok out       45/      45 covout       45/      45 empty 0

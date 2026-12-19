@@ -1,0 +1,4 @@
+4 _PPParserGetCharacter blocks 10 qualifying-hit 10 unhit 0 specs 6 qual 6
+24 _PPStreamChunkGetStream blocks 12 qualifying-hit 11 unhit 1 specs 9 qual 7
+     ('fr_m2_chunk_c2_k1', 'stock-normal<20(0);rot not discriminating (DT 100 both-normal 0)', 3)
+     ('fr_m2_chunk_c3_k12', 'stock-normal<20(0);rot not discriminating (DT 100 both-normal 0)', 2)
