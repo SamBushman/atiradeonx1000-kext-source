@@ -1,0 +1,121 @@
+_LFSParserParseOperation	2106	85	5	ok	80	d0284,d0298,d02a0,d02a8,d02bc,d02c8,d02dc,d02e8,d02fc,d0308,d031c,d0328,d033c,d0348,d035c,d0368,d037c,d0388,d039c,d03a8,d03bc,d03c8,d03dc,d03e8,d03ec,d03f0,d03fc,d0404,d040c,d0414,d041c,d0420,d042c,d0434,d0440,d0448,d0454,d0460,d0474,d0480,d04a0,d04b8,d04bc,d04c4,d04d0,d04e4,d04f8,d0504,d0510,d051c,d0524,d0530,d0534,d0544,d0550,d0560,d056c,d058c,d0594,d059c,d05a4,d05b8,d05c8,d05cc,d0600,d060c,d0614,d062c,d0634,d0648,d064c,d0668,d0670,d0678,d067c,d0688,d068c,d0698,d069c,d06a4	d0214,d0224,d0248,d0278,d0284,d0298,d02a0,d02a8,d02bc,d02c8,d02dc,d02e8,d02fc,d0308,d031c,d0328,d033c,d0348,d035c,d0368,d037c,d0388,d039c,d03a8,d03bc,d03c8,d03dc,d03e8,d03ec,d03f0,d03fc,d0404,d040c,d0414,d041c,d0420,d042c,d0434,d0440,d0448,d0454,d0460,d0474,d0480,d04a0,d04b8,d04bc,d04c4,d04d0,d04e4,d04f8,d0504,d0510,d051c,d0524,d0530,d0534,d0544,d0550,d0560,d056c,d058c,d0594,d059c,d05a4,d05b8,d05c8,d05cc,d0600,d060c,d0614,d062c,d0634,d0648,d064c,d0668,d0670,d0678,d067c,d0688,d068c,d0698,d069c,d06a4,d06a8
+_glCombinerParameterfNV_Comp	1882	5	5	ok	0	-	b3ff8,b4000,b402c,b4034,b403c
+_glCombinerParameterfNV_CompExec	1890	2	2	rot-not-discriminating(DT 100 both-normal 12)	0	-	b4328,b434c
+_glCombinerParameteriNV_ListExec	1900	2	2	stock-normal<20(14),rot-not-discriminating(DT 14 both-normal 14)	0	-	b45ec,b4604
+_glCombinerParameterivNV_ListExec	1899	2	2	stock-normal<20(12),rot-not-discriminating(DT 12 both-normal 12)	0	-	b45bc,b45d8
+_glCopyTexImage1D_ListExec	1525	2	2	stock-normal<20(11),rot-not-discriminating(DT 0 both-normal 0)	0	-	9cdec,9ce1c
+_glCopyTexImage2D_ListExec	1528	2	2	stock-normal<20(12),rot-not-discriminating(DT 100 both-normal 12)	0	-	9d7fc,9d834
+_glCopyTexSubImage1D_ListExec	1478	2	2	stock-normal<20(19),rot-not-discriminating(DT 0 both-normal 0)	0	-	97c84,97cb0
+_glCopyTexSubImage3D_ListExec	1484	2	2	stock-normal<20(15),rot-not-discriminating(DT 100 both-normal 15)	0	-	98fb4,98ff4
+_glDrawArrays_STD_Exec	1621	3	3	ok	0	-	a85ec,a8600,a861c
+_glMultiDrawElements_Exec	1654	8	8	ok	0	-	aaa80,aaaa8,aaab4,aaac0,aaac8,aaad0,aaaec,aaaf4
+_glMultiTexCoord1d_Comp	1387	5	5	ok	0	-	95684,9568c,956bc,956c4,956d0
+_glMultiTexCoord1d_CompExec	1388	2	2	ok	0	-	956e8,9570c
+_glMultiTexCoord1d_Exec	1386	1	1	ok	0	-	95658
+_glMultiTexCoord1f_Comp	1410	5	5	ok	0	-	95e68,95e70,95ea0,95ea8,95eb0
+_glMultiTexCoord1f_CompExec	1411	2	2	ok	0	-	95ec8,95eec
+_glMultiTexCoord1f_Exec	1409	1	1	ok	0	-	95e40
+_glMultiTexCoord2d_Comp	1393	5	5	ok	0	-	95830,95838,95870,95878,9588c
+_glMultiTexCoord2d_CompExec	1394	2	2	ok	0	-	958a8,958d4
+_glMultiTexCoord2d_Exec	1392	1	1	ok	0	-	95800
+_glMultiTexCoord2f_Comp	1415	5	5	ok	0	-	95fd8,95fe0,96018,96020,9602c
+_glMultiTexCoord2f_CompExec	1416	2	2	ok	0	-	96048,96074
+_glMultiTexCoord3d_Comp	1399	5	5	ok	0	-	95a20,95a28,95a68,95a70,95a8c
+_glMultiTexCoord3d_CompExec	1400	2	2	ok	0	-	95aac,95ae0
+_glMultiTexCoord3d_Exec	1398	1	1	ok	0	-	959e4
+_glMultiTexCoord3f_Comp	1421	5	5	ok	0	-	961a4,961ac,961ec,961f4,96204
+_glMultiTexCoord3f_CompExec	1422	2	2	ok	0	-	96224,96258
+_glMultiTexCoord3f_Exec	1420	1	1	ok	0	-	96174
+_glMultiTexCoord4d_Comp	1405	6	6	ok	0	-	95c50,95c5c,95c64,95c90,95c98,95cbc
+_glMultiTexCoord4d_Exec	1404	1	1	ok	0	-	95c14
+_glMultiTexCoord4f_Comp	1427	6	6	rot-not-discriminating(DT 100 both-normal 15)	0	-	963a0,963ac,963b4,963e0,963e8,963fc
+_glMultiTexCoord4f_Exec	1426	1	1	ok	0	-	96374
+_glRasterPos3d_CompExec	1087	2	2	ok	0	-	80fe0,81010
+_glRasterPos3f_Comp	1090	2	2	ok	0	-	81374,8137c
+_glRasterPos3f_CompExec	1091	2	2	ok	0	-	81678,816a8
+_glRotateXYZ_Comp	1139	9	9	ok	0	-	85440,8544c,85454,8547c,85484,85498,854a4,854bc,85558
+_glRotateZ_Comp	1138	5	5	ok	0	-	853dc,853e4,85414,8541c,85424
+_glSampleCoverage_Comp	1145	5	5	ok	0	-	85e48,85e50,85e7c,85e84,85e8c
+_glSampleCoverage_CompExec	1148	2	2	ok	0	-	85f14,85f38
+_glSampleCoverage_Exec	1147	1	1	ok	0	-	85ef0
+_glScaled_Comp	1150	5	5	ok	0	-	85f94,85f9c,85fd4,85fdc,85ff4
+_glScaled_CompExec	1151	2	2	ok	0	-	86014,86044
+_glScissor_ListExec	1152	2	2	stock-normal<20(18),rot-not-discriminating(DT 0 both-normal 0)	0	-	86074,86098
+_glTexCoord1d_Comp	1293	5	5	ok	0	-	933b4,933bc,933e4,933ec,933f4
+_glTexCoord1d_CompExec	1294	2	2	ok	0	-	9340c,9342c
+_glTexCoord1d_Exec	1292	1	1	ok	0	-	93394
+_glTexCoord1f_Comp	1316	5	5	ok	0	-	93a98,93aa0,93ac8,93ad0,93ad4
+_glTexCoord1f_CompExec	1317	2	2	ok	0	-	93aec,93b0c
+_glTexCoord1f_Exec	1315	1	1	ok	0	-	93a7c
+_glTexCoord2d_Comp	1299	5	5	ok	0	-	93520,93528,93558,93560,93570
+_glTexCoord2d_CompExec	1300	2	2	ok	0	-	9358c,935b4
+_glTexCoord2d_Exec	1298	1	1	ok	0	-	934fc
+_glTexCoord2f_CompExec	1321	2	2	ok	0	-	93bd4,93bfc
+_glTexCoord3d_Comp	1305	5	5	ok	0	-	936d0,936d8,93710,93718,93730
+_glTexCoord3d_CompExec	1306	2	2	ok	0	-	93750,93780
+_glTexCoord3d_Exec	1304	1	1	ok	0	-	936a0
+_glTexCoord3f_Comp	1324	5	5	ok	0	-	93cb4,93cbc,93cf4,93cfc,93d08
+_glTexCoord3f_CompExec	1325	2	2	ok	0	-	93d28,93d58
+_glTexCoord4d_Comp	1311	6	6	ok	0	-	938c0,938cc,938d4,938f8,93900,93920
+_glTexCoord4d_Exec	1310	1	1	ok	0	-	93890
+_glTexCoord4f_Comp	1330	6	6	ok	0	-	93e70,93e7c,93e84,93ea8,93eb0,93ec0
+_glTexCoord4f_Exec	1329	1	1	ok	0	-	93e50
+_glTexEnvf_Comp	1488	5	5	ok	0	-	999b8,999c0,999f0,999f8,99a04
+_glTexEnvf_CompExec	1490	2	2	ok	0	-	99ba0,99bc8
+_glTexGend_Comp	1506	2	2	ok	0	-	9c150,9c158
+_glTexGend_CompExec	1508	2	2	ok	0	-	9c1a0,9c1c8
+_glTexGend_Exec	1507	2	2	ok	0	-	9c178,9c180
+_glTexGenf_Comp	1511	2	2	ok	0	-	9c280,9c288
+_glTexGenf_CompExec	1513	2	2	ok	0	-	9c2c8,9c2f0
+_glTexGenf_Exec	1512	2	2	ok	0	-	9c2a4,9c2ac
+_glTexParameterf_Comp	1533	2	2	ok	0	-	9e1e0,9e1f8
+_glUniform1fARB_Comp	1181	5	5	ok	0	-	8bf90,8bf98,8bfc4,8bfcc,8bfd4
+_glUniform1fARB_CompExec	1196	2	2	ok	0	-	8c734,8c758
+_glUniform2fARB_Comp	1180	5	5	ok	0	-	8bf24,8bf2c,8bf60,8bf68,8bf74
+_glUniform2fARB_CompExec	1195	2	2	ok	0	-	8c6dc,8c708
+_glUniform3fARB_Comp	1179	5	5	ok	0	-	8bea8,8beb0,8beec,8bef4,8bf04
+_glUniform3fARB_CompExec	1194	2	2	ok	0	-	8c674,8c6a8
+_glUniform4fARB_Comp	1178	6	6	ok	0	-	8be44,8be50,8be58,8be80,8be88,8be9c
+_glUseProgramObjectARB_ListExec	1175	2	2	stock-normal<20(16),rot-not-discriminating(DT 100 both-normal 16)	0	-	86dec,86e00
+_glVertex2d_Comp	1560	5	5	ok	0	-	a1c70,a1c78,a1ca8,a1cb0,a1cc0
+_glVertex2f_Comp	1573	5	5	ok	0	-	a20d0,a20d8,a2108,a2110,a2118
+_glVertex4d_Comp	1569	6	6	ok	0	-	a1f14,a1f20,a1f28,a1f4c,a1f54,a1f74
+_glVertex4f_Comp	1581	6	6	ok	0	-	a2314,a2320,a2328,a234c,a2354,a2364
+_glVertexAttrib1dARB_Comp	1694	5	5	ok	0	-	ac410,ac418,ac444,ac44c,ac454
+_glVertexAttrib1dARB_CompExec	1695	2	2	ok	0	-	ac46c,ac490
+_glVertexAttrib1fARB_Comp	1691	5	5	ok	0	-	ac2dc,ac2e4,ac310,ac318,ac320
+_glVertexAttrib1fARB_CompExec	1692	2	2	ok	0	-	ac338,ac35c
+_glVertexAttrib2dARB_Comp	1702	5	5	ok	0	-	ac848,ac850,ac884,ac88c,ac898
+_glVertexAttrib2dARB_CompExec	1703	2	2	ok	0	-	ac8b4,ac8e0
+_glVertexAttrib2fARB_Comp	1699	5	5	ok	0	-	ac6f0,ac6f8,ac72c,ac734,ac740
+_glVertexAttrib2fARB_CompExec	1700	2	2	ok	0	-	ac75c,ac788
+_glVertexAttrib2fARB_Exec	1698	9	9	ok	0	-	ac66c,ac678,ac684,ac690,ac69c,ac6ac,ac6cc,ac6e0,ac6e8
+_glVertexAttrib3dARB_Comp	1710	5	5	ok	0	-	acd00,acd08,acd44,acd4c,acd60
+_glVertexAttrib3dARB_CompExec	1711	2	2	ok	0	-	acd80,acdb4
+_glVertexAttrib3fARB_Comp	1707	5	5	ok	0	-	acb80,acb88,acbc4,acbcc,acbe0
+_glVertexAttrib3fARB_CompExec	1708	2	2	ok	0	-	acc00,acc34
+_glVertexAttrib3fARB_Exec	1706	9	9	ok	0	-	acb00,acb0c,acb18,acb24,acb30,acb3c,acb5c,acb70,acb78
+_glVertexAttrib4NubvARB_ListExec	1790	2	2	stock-normal<20(5),rot-not-discriminating(DT 0 both-normal 0)	0	-	aff9c,affb8
+_glVertexAttrib4NusvARB_ListExec	1793	2	2	stock-normal<20(5),rot-not-discriminating(DT 100 both-normal 5)	0	-	b0230,b024c
+_glVertexAttrib4dARB_Comp	1717	6	6	rot-not-discriminating(DT 100 both-normal 3)	0	-	ad200,ad20c,ad214,ad23c,ad244,ad25c
+_glVertexAttrib4fARB_Comp	1715	6	6	ok	0	-	ad094,ad0a0,ad0a8,ad0d0,ad0d8,ad0f0
+_glVertexAttrib4fARB_Exec	1714	9	9	ok	0	-	ad018,ad024,ad030,ad03c,ad048,ad050,ad070,ad084,ad08c
+_glVertexAttrib4ubvARB_ListExec	1764	2	2	stock-normal<20(7),rot-not-discriminating(DT 1 both-normal 1)	0	-	aed24,aed40
+_glVertexAttrib4usvARB_ListExec	1767	2	2	stock-normal<20(4),rot-not-discriminating(DT 0 both-normal 0)	0	-	aef88,aefa4
+_glWindowPos2d_Comp	1818	5	5	ok	0	-	b1960,b1968,b1998,b19a0,b19b0
+_glWindowPos2d_CompExec	1819	2	2	ok	0	-	b19cc,b19f4
+_glWindowPos2f_Comp	1830	5	5	ok	0	-	b1d3c,b1d44,b1d74,b1d7c,b1d84
+_glWindowPos2f_CompExec	1831	2	2	ok	0	-	b1da0,b1dc8
+_glWindowPos3d_Comp	1824	5	5	ok	0	-	b1b38,b1b40,b1b78,b1b80,b1b98
+_glWindowPos3d_CompExec	1825	2	2	ok	0	-	b1bb8,b1be8
+_glWindowPos3f_Comp	1836	5	5	ok	0	-	b1ef0,b1ef8,b1f30,b1f38,b1f44
+_glWindowPos3f_CompExec	1837	2	2	ok	0	-	b1f64,b1f94
+_gleEvalDomain1Coord	2189	12	12	ok	0	-	ddcc8,ddcd0,ddd10,ddd1c,ddd2c,ddd40,ddd4c,ddd54,ddd68,ddd78,ddd98,ddda4
+_gleGetFrac	2241	4	4	rot-not-discriminating(DT 29 both-normal 0)	0	-	e1eb4,e1ebc,e1ed8,e1f28
+_gleLightExponentPow	2147	6	6	rot-not-discriminating(DT 21 both-normal 0)	0	-	d4538,d4540,d455c,d456c,d457c,d4588
+_gleMap1ColordLoad	2196	5	5	stock-normal<20(19),rot-not-discriminating(DT 0 both-normal 0)	0	-	de5bc,de5c4,de608,de610,de654
+_gleMap1Vertex3fLoad	2207	5	5	stock-normal<20(4),rot-not-discriminating(DT 44 both-normal 2)	0	-	deb80,deb88,debbc,debc0,debec
+_gleMap1VertexAttrib4dLoad	2206	5	5	rot-not-discriminating(DT 33 both-normal 0)	0	-	deae4,deaec,deb30,deb38,deb7c
+_gleMap2VertexAttrib4fLoad	2234	8	8	ok	0	-	e0d1c,e0d24,e0d84,e0d88,e0d90,e0da8,e0dd4,e0de8
+_glePolyArea	2499	5	5	stock-normal<20(17),rot-not-discriminating(DT 83 both-normal 0)	0	-	eb1d8,eb1f0,eb214,eb224,eb248
+_glePreEvaluateWithDeriv	2187	17	17	stock-normal<20(2),rot-not-discriminating(DT 28 both-normal 0)	0	-	dda70,dda78,dda94,ddaa4,ddaac,ddac4,ddadc,ddaf8,ddb00,ddb1c,ddb30,ddb54,ddb58,ddb78,ddba4,ddbac,ddbc8
