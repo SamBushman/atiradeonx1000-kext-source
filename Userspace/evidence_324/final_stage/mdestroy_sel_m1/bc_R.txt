@@ -1,0 +1,10 @@
+1 70410.464347 p18219 START rows d_unw/out/unw39.tsv stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib image /Users/bushmas/rung3/us_b27c03f7/sbs/libGLProgrammability.dylib trials 20
+2 70410.468583 p18219 IMAGES stock mh 97b7b000 rebuilt mh 01d1d000
+3 70410.474463 p18219 ROW id 437 __ZNSs4_Rep10_M_destroyERKSaIcE
+4 70410.474497 p18219 T id 437 seed 2657896364 mode 0 img R
+5 70410.478823 p18222 C id 437 img R
+6 70410.491043 p18222 F fn 0x1d1eeac args 50001000 50001100 7 150b97f0 fffffff4 fffffff7 4058a6ba 0 npatch 0
+7 70410.491320 p18222 I 1 _LAND(1e08e0c 50001100 7 150b97f0) idx 6 ra 90130f68
+8 70410.498249 p18222 W status 10
+5 70410.499832 p18219 R got 140 bytes after 22152 us
+6 70410.510523 p18219 E child 18222 status 10 exit 0 sig 0 result full after 32842 us utime 0.019638 stime 0.008079 maxrss 0 minflt 0 majflt 0
