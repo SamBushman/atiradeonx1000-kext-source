@@ -46,12 +46,15 @@ type EIPC 0x40
   ptr 0x4 AESYMT
   ptr 0x8 AESINK
 """
-def gen(name, doc, pt=(3,0,1,0,0,0,0), body='', text=None, found=False, ud=False, key=None):
+def gen(name, doc, pt=(3,0,1,0,0,0,0), body='', text=None, found=False, ud=False, key=None, two=False):
     h = HDR
     if text: h = h.replace("0x61626300", "0x" + text.encode().ljust(4, b'\0').hex())
     if found:
         h = h.replace("type AEH 0x20 share\n  ptr 0x8 AEH\n  ptr 0xc AEH\n", "type AEH 0x20 share\n  ptr 0x4 AEN\n  ptr 0x8 AEN\n  ptr 0xc AEN\ntype AEN 0x20 share\n  ptr 0x4 AEH\n  ptr 0x14 AEREP 100 +0xc\n  ptr 0x18 AESYM\ntype AESYMCA 0x40\ntype AESYM 0x80\n  ptr 0x38 AESYMCA\n")
     if found == 'other': h = h.replace('ptr 0x14 AEREP 100 +0xc', 'ptr 0x14 AEKEY 100 +0xc')
+    if two:   # two symbol-table levels: level 0 holds the found node, the LAST level (searched first) is an empty tree -> the lookup loop 97b9e778/e7b8 steps down one level
+        h = h.replace("type AEARR 0x10 share\n  ptr 0x0 AELV\n", "type AEH0 0x20 share\n  ptr 0x8 AEH0\n  ptr 0xc AEH0\ntype AELV1 0x20\n  ptr 0x0 NCPOOL\n  ptr 0x4 AEH0\ntype AEARR 0x10 share\n  ptr 0x0 AELV\n  ptr 0x4 AELV1\n")
+        h = h.replace("ptr 0x4 AEARR 100 +0x4", "ptr 0x4 AEARR 100 +0x8")
     s = "# TParseContext::executeInitializer (stock 97b9db6c) imp row, %s (fork F, Dec 19): %s\n" % (name, doc) + h
     s += "type EIPT 0x20\n" + ''.join("  set 0x%x 0x%x\n" % (4*i, v) for i, v in enumerate(pt) if not (ud and i == 5))
     if ud:
@@ -105,3 +108,7 @@ gen('s4', 'qual 2, vector size 4 constant union', pt=(3,2,4,0,0,0,0), body=init(
 gen('mx', 'qual 2, matrix2 constant union (variable const array size = size*size)', pt=(3,2,2,1,0,0,0), body=init(bits=0x4181400, cu=True))
 gen('mxg', 'qual 2, matrix2 aggregate initializer (parseConstTree stubbed)', pt=(3,2,2,1,0,0,0), body=init(bits=0x4181400, agg=1))
 gen('b2', 'qual 0: addAssign refuses (initializer basic type in the 5..12 range) -> assignError', body=init(bt=5))
+gen('j2', 'qual 2, types MATCH (bits 0x4180800), no constant union, no aggregate, no symbol: the e714 arm with getAsSymbolNode == 0 -> cannot-convert error (97b9e7cc..e844)', pt=(3,2,1,0,0,0,0), body=init(bits=0x4180800))
+gen('i3', 'qual 2, types match, symbol initializer found only in level 0 while the last level is empty: lookup loop steps down (97b9e778, e7b8)', pt=(3,2,1,0,0,0,0), body=init(bits=0x4180800, sym=True), found='other', two=True)
+gen('n0', 'qual 2, scalar, constant union, basic type word = -1 (not void) in publicType AND initializer: the 97b9e374 switch falls to the default arm 97b9e388', pt=(0xffffffff,2,1,0,0,0,0), body=init(bits=0x5f80800, cu=True))
+gen('n3', 'qual 2, scalar, constant union, basic type 0 is void (kept for the record: 97b9e388 needs <=0, void errors earlier)', pt=(0,2,1,0,0,0,0), body=init(bits=0x4080800, cu=True))
