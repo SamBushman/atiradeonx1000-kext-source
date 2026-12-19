@@ -1,0 +1,14 @@
+11:13:23 fill 00000000
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv 8f9479c5 min 64 64 64 255 max 128 128 128 255 center 404040ff glerror 0000
+11:13:23 fill 5a5a5a5a
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv 47d3f905 min 64 64 64 255 max 128 128 128 255 center 404040ff glerror 0000
+11:13:23 fill a5a5a5a5
+selftest clear read 8040bfff glerror 0000
+active uniforms 0
+render fnv 26215305 min 64 64 64 255 max 128 128 128 255 center 404040ff glerror 0000
+11:13:24 RESTORE VERIFIED (gl2)
+SW76DONE

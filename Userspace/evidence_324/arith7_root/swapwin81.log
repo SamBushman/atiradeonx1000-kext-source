@@ -1,0 +1,23 @@
+11:20:19 fill 00000000
+selftest clear read 8040bfff glerror 0000
+active uniforms 3
+au 0 s[0].a type 1406 size 1 loc 0
+au 1 s[1].a type 1406 size 1 loc 1
+au 2 s[2].a type 1406 size 1 loc 2
+render fnv d2dac5c5 min 26 102 179 255 max 26 102 179 255 center 1a66b3ff glerror 0000
+11:20:19 fill 5a5a5a5a
+selftest clear read 8040bfff glerror 0000
+active uniforms 3
+au 0 s[0].a type 1406 size 1 loc 0
+au 1 s[1].a type 1406 size 1 loc 1
+au 2 s[2].a type 1406 size 1 loc 2
+render fnv d2dac5c5 min 26 102 179 255 max 26 102 179 255 center 1a66b3ff glerror 0000
+11:20:19 fill a5a5a5a5
+selftest clear read 8040bfff glerror 0000
+active uniforms 3
+au 0 s[0].a type 1406 size 1 loc 0
+au 1 s[1].a type 1406 size 1 loc 1
+au 2 s[2].a type 1406 size 1 loc 2
+render fnv d2dac5c5 min 26 102 179 255 max 26 102 179 255 center 1a66b3ff glerror 0000
+11:20:20 RESTORE VERIFIED (gl2)
+SW81DONE

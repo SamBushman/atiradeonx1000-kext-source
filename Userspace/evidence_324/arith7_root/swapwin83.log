@@ -1,0 +1,6 @@
+11:20:39 swap -> head3xx4
+11:21:01 head3xx4 fill 00000000: 81 rows
+11:21:20 head3xx4 fill 5a5a5a5a: 81 rows
+11:21:41 head3xx4 fill a5a5a5a5: 81 rows
+11:21:41 RESTORE VERIFIED (gl2)
+SW83DONE

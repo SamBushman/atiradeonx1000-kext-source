@@ -1,0 +1,25 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+__Z14ParseAggregatebP16TIntermAggregateP16TIntermTraverser	STREAM	312	312	1	lwz r30,-0x65dc(r30) | lwz r30,-0x655c(r30)
+__Z5yylexP7YYSTYPEPv	STREAM	166	166	2	stw r30,0x148c(r14) | stw r30,0x150c(r14)
+__ZN11TIntermLoop11compileNodeEP17TPPStreamCompiler	STREAM	984	984	7	addi r29,r9,0x6b50 | addi r29,r9,0x6ba0
+__ZN12BindingTable38FindClientUniformBindingLocationByNameEPKc	STREAM	196	196	1	addi r4,r2,-0x7dfc | addi r4,r2,-0x7d7c
+__ZN12ParseOperand9GetStringEv	STREAM	172	172	2	lwz r2,@__DATA.__nl_symbol_ptr+494(r2) | lwz r2,@__DATA.__nl_symbol_ptr+490(r2)
+__ZN12TIntermUnary11compileNodeEP17TPPStreamCompiler	STREAM	552	552	2	lwz r2,@__DATA.__nl_symbol_ptr+490(r2) | lwz r2,@__DATA.__nl_symbol_ptr+48c(r2)
+__ZN13TIntermBinary11compileNodeEP17TPPStreamCompiler	STREAM	1148	1148	2	lwz r2,@_yytable+362(r28) | lwz r2,@_yytable+312(r28)
+__ZN13TIntermBinary12indirectNodeEP17TPPStreamCompiler	STREAM	324	324	3	lwz r2,@__DATA.__nl_symbol_ptr+488(r2) | lwz r2,@__DATA.__nl_symbol_ptr+4a0(r2)
+__ZN13TIntermSymbol12indirectNodeEP17TPPStreamCompiler	STREAM	96	96	1	lwz r2,@__DATA.__nl_symbol_ptr+4a4(r2) | lwz r2,@__DATA.__nl_symbol_ptr+4a8(r2)
+__ZN13TIntermediate13addConversionE9TOperatorRK5TTypeP12TIntermTyped	STREAM	824	824	1	lwz r28,0xacc(r24) | lwz r28,0xb4c(r24)
+__ZN13TParseContext15arrayErrorCheckEiRSbIcSt11char_traitsIcE14pool_allocatorIcEE11TPublicTypeP12TIntermTyped	STREAM	820	820	3	lwz r11,-0x2ad8(r10) | lwz r11,-0x2a58(r10)
+__ZN13TParseContext17samplerErrorCheckEiRK11TPublicTypePKc	STREAM	56	56	1	addi r0,r2,@s___sine__SIN__using_NV_vertex_pro_97c2eb90+f | addi r0,r2,@s_MIN_scratch__scratch__kONE__97c2eaf8+1a
+__ZN13TParseContext18executeInitializerEiRSbIcSt11char_traitsIcE14pool_allocatorIcEER11TPublicTypeP12TIntermTypedRP11TIntermNode	STREAM	1340	1340	9	lwz r11,-0x734(r9) | lwz r11,-0x6b4(r9)
+__ZN14TGenericLinker14MergeCompilersEi	STREAM	856	856	4	addi r4,r9,0x5fac | addi r4,r9,0x602c
+__ZN14TGenericLinker18OptimizeFunctionIOEv	STREAM	356	356	2	addi r4,r2,0x6c60 | addi r4,r2,0x6ce0
+__ZN14TGenericLinker30CollectClientAttributeBindingsEv	STREAM	168	168	1	lwz r3,@s_SLT_scratch__scratch_x__kZERO__97c2ea38+17(r23) | lwz r3,@s___57_295779513082__97c2e9bc+b(r23)
+__ZN14TGenericLinker31AllocateTextureUnitsForVaryingsEv	STREAM	1372	1372	6	lwz r0,@s___scratch5__scratch1__scratch__97c2f590+11(r21) | lwz r0,@s_MAD_scratch2__scratch7___kTWO__k_97c2f4fc+1b(r21)
+__ZN16ParseSymbolTable12InsertSymbolEP11ParseSymbol	FRAME	256	268	42	stmw r20,-0x30(r1) | stmw r19,-0x34(r1)
+__ZN16ParseSymbolTable9GetStringEi	STREAM	280	280	5	lwz r17,@__DATA.__nl_symbol_ptr+4ac(r2) | lwz r17,@__DATA.__nl_symbol_ptr+498(r2)
+__ZN16TIntermAggregate11compileNodeEP17TPPStreamCompiler	STREAM	343	343	3	lwz r2,0x5bb0(r9) | lwz r2,0x5c00(r9)
+__ZN17TPPStreamCompiler14assignOperandsEPP12ParseOperandS2_b	SIZE	564	584	83	mr r23,r5 | mr r24,r5
+__ZN20TIntermConstantUnion12indirectNodeEP17TPPStreamCompiler	STREAM	104	104	1	lwz r29,@__DATA.__nl_symbol_ptr+488(r29) | lwz r29,@__DATA.__nl_symbol_ptr+4a0(r29)
+_eval	STREAM	328	328	1	lwz r2,-0x7f5c(r18) | lwz r2,-0x7edc(r18)
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,-0x63c4(r12) | lwz r12,-0x6344(r12)
