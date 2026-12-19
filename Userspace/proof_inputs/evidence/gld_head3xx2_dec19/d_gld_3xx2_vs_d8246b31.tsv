@@ -1,0 +1,17 @@
+#function	class	insns_A	insns_B	diff_insns	first_diff(A | B)
+Compiler__initStaticLocals	STREAM	9965	9965	253	addi r3,r3,-0x7230 | addi r3,r3,-0x7240
+KhanVs__vslot88_assignOutputBindings	STREAM	424	424	2	addi r4,r4,0x2470 | addi r4,r4,0x2460
+Program__packPsInputs	STREAM	500	500	1	addi r4,r4,0x2000 | addi r4,r4,0x1ff0
+Scheduler__buildDependencyGraph	STREAM	1615	1615	2	addi r2,r2,-0x3a2c | addi r2,r2,-0x3a3c
+Scheduler__selectNextNode	SIZE	1648	1652	60	b J1468 | b J1472
+VRegInfo__new_127994	STREAM	280	280	10	addi r2,r2,-0x3830 | addi r2,r2,-0x3840
+_gldUpdateDispatch	STREAM	708	708	3	addi r2,r2,0x880 | addi r2,r2,0x870
+atifsInit	STREAM	40	40	1	addi r9,r9,0x72d0 | addi r9,r9,0x72c0
+dyld_stub_binding_helper	STREAM	12	12	1	lwz r12,0x6f94(r12) | lwz r12,0x6fa4(r12)
+ffvpCreateBuilder	STREAM	80	80	2	addi r2,r2,0x76f0 | addi r2,r2,0x76e0
+ffvpInitContextState	STREAM	40	40	2	addi r9,r9,0x4fa0 | addi r9,r9,0x4f90
+gldValidateState	STREAM	272	272	1	addi r2,r2,0x6a60 | addi r2,r2,0x6a50
+gld_buildHardwareStateBuffer	STREAM	56	56	4	addi r2,r2,0x7880 | addi r2,r2,0x7870
+gld_initContextDispatch	STREAM	596	596	4	addi r25,r21,-0x1870 | addi r25,r21,-0x1880
+scCreateForContext	STREAM	111	111	8	addi r2,r2,0x1bd0 | addi r2,r2,0x1bc0
+vpStateApplyParameters	STREAM	104	104	1	addi r2,r2,-0x42b0 | addi r2,r2,-0x42c0

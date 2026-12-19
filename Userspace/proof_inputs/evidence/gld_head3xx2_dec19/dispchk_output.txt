@@ -1,0 +1,15 @@
+Compiler__initStaticLocals words 9965 diff 1012 {'imm16-0x10': 1012} OTHER 0
+KhanVs__vslot88_assignOutputBindings words 424 diff 13 {'imm16-0x10': 13} OTHER 0
+Program__packPsInputs words 500 diff 16 {'imm16-0x10': 16} OTHER 0
+Scheduler__buildDependencyGraph words 1615 diff 92 {'imm16-0x10': 92} OTHER 0
+VRegInfo__new_127994 words 280 diff 31 {'imm16-0x10': 31} OTHER 0
+_gldUpdateDispatch words 708 diff 7 {'imm16-0x10': 7} OTHER 0
+atifsInit words 40 diff 1 {'imm16-0x10': 1} OTHER 0
+dyld_stub_binding_helper words 12 diff 2 {'imm16-0x10': 2} OTHER 0
+ffvpCreateBuilder words 80 diff 7 {'imm16-0x10': 7} OTHER 0
+ffvpInitContextState words 40 diff 2 {'imm16-0x10': 2} OTHER 0
+gldValidateState words 272 diff 1 {'imm16-0x10': 1} OTHER 0
+gld_buildHardwareStateBuffer words 56 diff 5 {'imm16-0x10': 5} OTHER 0
+gld_initContextDispatch words 596 diff 5 {'imm16-0x10': 5} OTHER 0
+scCreateForContext words 111 diff 9 {'imm16-0x10': 9} OTHER 0
+vpStateApplyParameters words 104 diff 1 {'imm16-0x10': 1} OTHER 0
