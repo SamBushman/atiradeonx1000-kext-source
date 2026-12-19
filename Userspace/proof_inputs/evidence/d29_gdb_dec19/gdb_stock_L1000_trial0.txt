@@ -1,0 +1,25 @@
+. done
+Reading symbols for shared libraries . done
+Reading symbols for shared libraries . done
+stock _PPParserGetPart at 0x97b7d288 trial 0
+Program received signal EXC_BAD_ACCESS, Could not access memory.
+Reason: KERN_INVALID_ADDRESS at address: 0x51515150
+0x51515150 in ?? ()
+pc             0x51515150	1364283728
+r0             0x51515151	1364283729
+r2             0x3f2	1010
+r3             0x2	2
+r9             0x3f3	1011
+r11            0x0	0
+r12            0x9000648c	2415944844
+lr             0x51515151	1364283729
+Cannot access memory at address 0x51515150
+Cannot access memory at address 0x51515150
+Cannot access memory at address 0x51515151
+0x51515150:	/Users/bushmas/rung3/fnf_F/gdb_d29.cmds:3: Error in sourced command file:
+Cannot access memory at address 0x51515150
+run
+info registers pc r0 r2 r3 r9 r11 r12 lr
+x/i $pc
+x/6i $pc-12
+quit
