@@ -606,6 +606,23 @@ def main():
                 if _bad and _mm:   # matched runs alone also leave gaps? only then is it a no-credit demotion candidate
                     pass
 
+    # callee-closure HARD GUARD (coordinator Dec 19): run_stubs.tsv = run_id, function, stubbed_callee (from each run's stubs.txt, runlist_cov3.sh). A closed VERIFIED-DIFFERENTIAL row whose credited run stubbed an in-image callee
+    # that is not itself closed / DEVIATION-TESTED is demoted (iterated to a fixpoint); real-callee runs are unaffected.
+    _rs = os.path.join(PI, 'run_stubs.tsv'); RSTUB = {}
+    if os.path.exists(_rs):
+        for _l in open(_rs):
+            _q = _l.rstrip('\n').split('\t')
+            if not _l.startswith('#') and len(_q) >= 3: RSTUB.setdefault(_q[1], set()).add((_q[0], _q[2]))
+    _chg = True
+    while RSTUB and _chg:
+        _chg = False
+        for f in fn.values():
+            if f['state'] != 'VERIFIED-DIFFERENTIAL': continue
+            for (_run, _cal) in sorted(RSTUB.get(f['name'], ())):
+                if any(r == _run for r, _ in f['runs']):
+                    _c = fn.get((f['corpus'], _cal))
+                    if _c is None or _c['state'] not in CLOSED + ('DEVIATION-TESTED',):
+                        f['notes'].append('callee-closure guard: credited run %s stubbed %s which is %s: demoted' % (_run, _cal, _c['state'] if _c else 'unknown')); f['state'] = 'NOT-ESTABLISHED'; _chg = True; break
     if True:
         with open(os.environ.get('LEDGER_AUDIT') or os.path.join(PI, 'audit_cross_run_md5.tsv'), 'w') as _o:
             _o.write('#corpus\tfunction\tstate\tkind\tnon_matched_run_heads:stream_status\tstatuses\n')
