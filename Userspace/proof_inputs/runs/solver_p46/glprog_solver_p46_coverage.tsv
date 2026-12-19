@@ -10,7 +10,9 @@
 45	_FreeCPP	5	5	-	-
 65	_FreeCPPStruct	5	5	-	-
 289	_PPCRuntimeCompilerDirtyRegistersContainingAttributes	8	8	-	-
+342	_PPStreamAddLabel	4	4	-	-
 370	_PPStreamSortParamConstants	10	10	-	-
+76	_PopScope	3	3	-	-
 84	_ReadFromTokenStream	4	4	-	-
 159	_ShFinalize	9	9	-	-
 174	_ShGetActiveAttrib	6	6	-	-
@@ -25,6 +27,8 @@
 173	_ShGetUniformTypeInfo	6	6	-	-
 419	__ZNKSs2atEm	5	5	-	-
 535	__ZNSs10_M_replaceIPKcEERSsN9__gnu_cxx17__normal_iteratorIPcSsEES6_T_S7_St18input_iterator_tag	8	8	-	-
+500	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEE	4	4	-	-
+501	__ZNSs5eraseEN9__gnu_cxx17__normal_iteratorIPcSsEES2_	4	4	-	-
 509	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_NS0_IPKcSsEES5_	3	3	-	-
 507	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcS4_	3	3	-	-
 504	__ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_PKcm	3	3	-	-
@@ -34,4 +38,5 @@
 77	_check_EOF	7	7	-	-
 68	_mem_FreePool	7	7	-	-
 160	generateBuiltInSymbolTable	4	4	-	-
+615	std__vector_TIntermNode__pool_allocator_TIntermNode_____insert	8	8	-	-
 116	yy_delete_buffer	8	8	-	-

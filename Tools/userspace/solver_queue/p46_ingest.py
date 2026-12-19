@@ -18,14 +18,14 @@ if os.path.exists('wt/Userspace/proof_inputs/long_name_alias.map'):
     for l in open('wt/Userspace/proof_inputs/long_name_alias.map'):
         q=l.rstrip('\n').split('\t')
         if len(q)==2: ALIAS[q[1]]=q[0]   # LNnnn alias -> real (>=96 chars) function name (harness cannot take long names)
-fn=collections.defaultdict(lambda:{'hit':set(),'ids':None,'typ':None,'ev':[],'rows':set()})
+fn=collections.defaultdict(lambda:{'hit':set(),'ids':None,'typ':None,'ev':[],'rows':set(),'hit_ns':set(),'stub':set()})
 qual=0
 nofault=[]
 rowok={}
 nonormal=[]
 def typ_of(idf):
     return open(idf).read().splitlines()[2].split('ip_glprogd230_')[1].split('/')[0]
-for sub in ('out4','out6','out7','out8','out13','out_pc','out_pc2','out_thr'):
+for sub in ('out4','out6','out7','out8','out13','out_pc','out_pc2','out_thr','out_nc'):
     cv=sub.replace('out','cov')
     for idf in sorted(glob.glob(f'{D}{sub}/*.id')):
         base=os.path.basename(idf)[:-3]; row,addr=base.rsplit('.',1); a=addr.rstrip('s'); row=ALIAS.get(row,row)
@@ -69,19 +69,26 @@ for sub in ('out4','out6','out7','out8','out13','out_pc','out_pc2','out_thr'):
         idl=open(idf).read().splitlines(); typ=idl[2].split('ip_glprogd230_')[1].split('/')[0]
         i=list(ids)[0]; f=fn[(row,typ)]
         f['hit']|=hits; f['ids']=i; f['typ']=typ; f['rows'].add(addr)
+        _cm=[l for l in idl if l.startswith('cmd ')]; _m=re.search(r'FNFUZZ_STUBFN=(\S+)',_cm[0]) if _cm else None
+        if _m: f['stub'].add(_m.group(1))
+        else: f['hit_ns']|=hits
         f['ev'].append(f'{sub}/{addr}[{idl[0].split()[3][:8]}; sc {sc[0]}/{sc[1]}, rot {(rot[0] if not rotx else str(rotx[1][0])+" (partner +"+str(rotx[0])+")")}/{rot[1]}, real {real[0]}/{real[1]}]')
         qual+=1
 # functions with a CREDITED DEVIATION (rebuilt deliberately differs from stock on some input) are not closed by a differential whose inputs may not trigger it: they stay DEVIATION-TESTED until the coordinator rules (Dec 18, H)
 CRED={l.split('\t')[0] for l in open('wt/Userspace/proof_inputs/deviations_credited.tsv') if l.strip() and not l.startswith('#') and len(l.split('\t'))>1 and l.split('\t')[1]=='libGLProgrammability'}
 held_dev=[]
+HOLD_STUB={'PaReservedWord','_InitScanner','ParseSymbol__SetParseTreeType','__ZNSbIcSt11char_traitsIcE14pool_allocatorIcEEC4ERKS3_mm'}
 full=[]
 for (row,typ),f in sorted(fn.items()):
     b=blk[(typ,f['ids'])]
     miss=sorted(b-f['hit'])
     if rowok.get((row,typ),0)==0: miss=miss+['NO-NORMAL-TRIAL']; nonormal.append(row)
     print(row,typ,len(f['hit']&b),'/',len(b),'missing',miss[:4],'rows',len(f['rows']))
-    if not miss and row in CRED: held_dev.append(row)
-    elif not miss: full.append((row,typ,f))
+    if not miss and row in HOLD_STUB: print('HELD-STUBBED-CALLEE',row)   # Dec 18: re-closes (normal-completion rows) whose coverage needs rows with a stubbed callee that is not itself closed: held pending coordinator ruling on the stubbed-callee rule for glprog solver rows
+    elif not miss and row in CRED: held_dev.append(row)
+    elif not miss:
+        full.append((row,typ,f))
+        if b-f['hit_ns']: print('STUBDEP',row,'blocks only covered by stubbed-callee rows:',sorted(b-f['hit_ns']),'stubs',sorted(f['stub']))
 print('rows skipped (mismatch)',len(nofault),'functions without any normal trial',sorted(set(nonormal)),'qualified rows',qual,'functions full',len(full),'held for credited deviation',held_dev)
 R='glprog_solver_p46'
 base='wt/Userspace/proof_inputs/runs/solver_p46/'
