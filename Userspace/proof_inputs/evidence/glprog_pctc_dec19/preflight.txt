@@ -1,0 +1,3 @@
+smoke ok (out+covout) parseConstTree_variant_a.real
+smoke ok (out+covout) parseConstTree_variant_h.rot
+POSTCHECK ok out       18/      18 covout       18/      18 empty 0
