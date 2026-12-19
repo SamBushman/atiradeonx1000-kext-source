@@ -52,5 +52,5 @@ for L in LENS:
               'malloc(L+1)+free (L>=260, 0x104)' if L >= 260 else 'local buffer, no extra malloc'))
     for m in ('real', 'sc', 'rot'):
         rn = 'ROTNAME=_PPParserGetCharacter ' if m == 'rot' else ''
-        rows.append('_PPParserGetPart\t97b7d288\tctx\t_PPParserGetPart\t%sHELPERS=$HOME/rung3/fnf_F/d_solver/specs/helpers_d29_f360.tsv FNFUZZ_GCALL_REALHEAP=1 FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov17 sh ~/rung3/fnf_F/solver_run_f360.sh _PPParserGetPart ctx %s - 100 %s\t%s' % (rn, name, m, name[:-5]))
+        rows.append('_PPParserGetPart\t97b7d288\tctx\t_PPParserGetPart\t%sHELPERS=$HOME/rung3/fnf_F/d_solver/specs/helpers_d29_f360.tsv FNFUZZ_GCALL_REALHEAP=1 FNFUZZ_BIN=~/rung3/g181_g1/fnfuzz_stubfn_cov17 sh ~/rung3/fnf_F/d_solver/specs/solver_run_gcall_f360.sh _PPParserGetPart ctx %s - 100 %s\t%s' % (rn, name, m, name[:-5]))
 open('d29_cmds_f360.tsv', 'w').write('\n'.join(rows) + '\n'); open('EXPECT.tsv', 'w').write('\n'.join(ex) + '\n')

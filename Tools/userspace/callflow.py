@@ -1194,7 +1194,7 @@ def main():
             # canonical callee names: map aliases both ways
             for site in Sa + Ha:
                 c = site.callee
-                if c[0] == 'fn': site.callee = ('fn', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})$', '', c[1]))
+                if c[0] == 'fn': site.callee = ('fn', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})$', '', c[1]).replace('$LDBLStub', ''))
             for h_ in Ha:
                 if h_.callee[0] != 'fn': continue
                 for s_ in Sa:
