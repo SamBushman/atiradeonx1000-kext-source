@@ -1,0 +1,238 @@
+Binding__ClearName rot1 DT=73 AT=100
+ConstantAllocationList__clear rot1 DT=100 AT=100
+ParseFunctionStack__current rot1 DT=0
+0 AT=100
+ParseFunctionStack__current rot3 DT=0
+0 AT=100
+ParseFunctionStack__current rot7 DT=0
+0 AT=100
+ParseFunctionStack__current rot13 DT=23 AT=100
+ParseFunctionStack__getCurrentNumParams rot1 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentNumParams rot3 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentNumParams rot7 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentNumParams rot13 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentParamList rot1 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentParamList rot3 DT=0
+0 AT=100
+ParseFunctionStack__getCurrentParamList rot7 DT=67 AT=100
+ParseFunctionStack__getLastParamOpIndex rot1 DT=0
+0 AT=100
+ParseFunctionStack__getLastParamOpIndex rot3 DT=0
+0 AT=100
+ParseFunctionStack__getLastParamOpIndex rot7 DT=75 AT=100
+ParseFunctionStack__setCurrentNumParams rot1 DT=0
+0 AT=100
+ParseFunctionStack__setCurrentNumParams rot3 DT=0
+0 AT=100
+ParseFunctionStack__setCurrentNumParams rot7 DT=30 AT=100
+ParseFunctionStack__setCurrentParamList rot1 DT=0
+0 AT=100
+ParseFunctionStack__setCurrentParamList rot3 DT=33 AT=100
+ParseFunctionStack__setLastParamOpIndex rot1 DT=0
+0 AT=100
+ParseFunctionStack__setLastParamOpIndex rot3 DT=0
+0 AT=100
+ParseFunctionStack__setLastParamOpIndex rot7 DT=60 AT=100
+ParseOperand__ClearDirectIndex rot1 DT=0
+0 AT=100
+ParseOperand__ClearDirectIndex rot3 DT=0
+0 AT=100
+ParseOperand__ClearDirectIndex rot7 DT=0
+0 AT=100
+ParseOperand__ClearDirectIndex rot13 DT=0
+0 AT=100
+ParseOperand__ClearSwizzles rot1 DT=26 AT=26
+ParseOperand__IsMatrix rot1 DT=0
+0 AT=100
+ParseOperand__IsMatrix rot3 DT=100 AT=100
+ParseOperand__isWriteable rot1 DT=100 AT=100
+ParseSymbolTable__ClearCompilerTempData rot1 DT=0
+0 AT=100
+ParseSymbolTable__ClearCompilerTempData rot3 DT=0
+0 AT=100
+ParseSymbolTable__ClearCompilerTempData rot7 DT=0
+0 AT=100
+ParseSymbolTable__ClearCompilerTempData rot13 DT=0
+0 AT=100
+ParseSymbol__ClearDirectIndex rot1 DT=0
+0 AT=100
+ParseSymbol__ClearDirectIndex rot3 DT=0
+0 AT=100
+ParseSymbol__ClearDirectIndex rot7 DT=33 AT=100
+ParseSymbol__ClearName rot1 DT=0
+0 AT=100
+ParseSymbol__ClearName rot3 DT=38 AT=92
+ParseSymbol__ResolveOpenGLType rot1 DT=80 AT=100
+ParseSymbol__SetChunk rot1 DT=0
+0 AT=100
+ParseSymbol__SetChunk rot3 DT=100 AT=100
+ParseWhileLoopStack__breakLabel rot1 DT=0
+0 AT=100
+ParseWhileLoopStack__breakLabel rot3 DT=0
+0 AT=100
+ParseWhileLoopStack__breakLabel rot7 DT=0
+0 AT=100
+ParseWhileLoopStack__breakLabel rot13 DT=82 AT=100
+ParseWhileLoopStack__continueLabel rot1 DT=0
+0 AT=100
+ParseWhileLoopStack__continueLabel rot3 DT=0
+0 AT=100
+ParseWhileLoopStack__continueLabel rot7 DT=0
+0 AT=100
+ParseWhileLoopStack__continueLabel rot13 DT=76 AT=100
+ParseWhileLoopStack__pop rot1 DT=100 AT=100
+TGenericLinker__CoalesceCommonUniforms rot1 DT=100 AT=100
+TGenericLinker__CollectAttributeBindings rot1 DT=0
+0 AT=100
+TGenericLinker__CollectAttributeBindings rot3 DT=35 AT=100
+TGenericLinker__CollectUniformBindings rot1 DT=100 AT=100
+TGenericLinker__RemoveExtraVertexOutputs rot1 DT=0
+0 AT=100
+TGenericLinker__RemoveExtraVertexOutputs rot3 DT=0
+0 AT=100
+TGenericLinker__RemoveExtraVertexOutputs rot7 DT=0
+0 AT=100
+TGenericLinker__RemoveExtraVertexOutputs rot13 DT=65 AT=100
+TGenericLinker__RemoveUnusedRegisters rot1 DT=0
+0 AT=100
+TGenericLinker__RemoveUnusedRegisters rot3 DT=0
+0 AT=100
+TGenericLinker__RemoveUnusedRegisters rot7 DT=73 AT=100
+TGenericLinker__getStatsString rot1 DT=100 AT=100
+TGenericLinker__reset rot1 DT=28 AT=100
+TIntermBranch__indirectNode rot1 DT=0
+0 AT=100
+TIntermBranch__indirectNode rot3 DT=100 AT=100
+TIntermLoop__indirectNode rot1 DT=0
+0 AT=100
+TIntermLoop__indirectNode rot3 DT=100 AT=100
+TIntermSelection__indirectNode rot1 DT=0
+0 AT=100
+TIntermSelection__indirectNode rot3 DT=0
+0 AT=100
+TIntermSelection__indirectNode rot7 DT=100 AT=100
+TPPStreamCompiler__getPPStreamString rot1 DT=100 AT=100
+TPPStreamCompiler__getShaderToProgramString rot1 DT=100 AT=100
+TPPStreamCompiler__getStatsString rot1 DT=0
+0 AT=100
+TPPStreamCompiler__getStatsString rot3 DT=0
+0 AT=100
+TPPStreamCompiler__getStatsString rot7 DT=100 AT=100
+TPPStreamCompiler__getSymbolTableString rot1 DT=1 AT=100
+TPPStreamCompiler__reset rot1 DT=100 AT=100
+_FreeHashTable rot1 DT=2 AT=67
+_FreeStringTable rot1 DT=100 AT=100
+_InstructionFree rot1 DT=100 AT=100
+_PPCRuntimeCompilerFree rot1 DT=100 AT=100
+_PPCRuntimeCompilerInitialiseVariableInfo rot1 DT=100 AT=100
+_PPEmulatorProgramFree rot1 DT=100 AT=100
+_PPEmulatorProgramInitialiseHandleBanks rot1 DT=0
+0 AT=100
+_PPEmulatorProgramInitialiseHandleBanks rot3 DT=0
+0 AT=100
+_PPEmulatorProgramInitialiseHandleBanks rot7 DT=0
+0 AT=100
+_PPEmulatorProgramInitialiseHandleBanks rot13 DT=100 AT=100
+_PPParserAttachStream rot1 DT=0
+0 AT=100
+_PPParserAttachStream rot3 DT=0
+0 AT=100
+_PPParserAttachStream rot7 DT=0
+0 AT=100
+_PPParserAttachStream rot13 DT=0
+0 AT=100
+_PPParserIdentifierSetName rot1 DT=0
+0 AT=100
+_PPParserIdentifierSetName rot3 DT=100 AT=100
+_PPParserMacroSetReplaceString rot1 DT=0
+0 AT=100
+_PPParserMacroSetReplaceString rot3 DT=0
+0 AT=100
+_PPParserMacroSetReplaceString rot7 DT=100 AT=100
+_PPParserMacroSetSearchString rot1 DT=100 AT=100
+_PPParserScopeFindIdentifier rot1 DT=0
+0 AT=100
+_PPParserScopeFindIdentifier rot3 DT=100 AT=100
+_PPParserScopeFindMacro rot1 DT=100 AT=100
+_PPStreamChunkListChunkAtIndex rot1 DT=0
+0 AT=100
+_PPStreamChunkListChunkAtIndex rot3 DT=0
+0 AT=100
+_PPStreamChunkListChunkAtIndex rot7 DT=0
+0 AT=100
+_PPStreamChunkListChunkAtIndex rot13 DT=0
+0 AT=100
+_ProgramFree rot1 DT=25 AT=100
+_RegisterFree rot1 DT=0
+0 AT=100
+_RegisterFree rot3 DT=0
+0 AT=100
+_RegisterFree rot7 DT=0
+0 AT=100
+_RegisterFree rot13 DT=97 AT=100
+__Z21base_of_encoded_valuehP15_Unwind_Context rot1 DT=100 AT=100
+__Z21size_of_encoded_valueh rot1 DT=100 AT=100
+__ZN11ParseSymbolD4Ev rot1 DT=28 AT=100
+__ZN14TPoolAllocatorD4Ev rot1 DT=0
+0 AT=100
+__ZN14TPoolAllocatorD4Ev rot3 DT=57 AT=80
+__ZN18TemporaryAllocatorD4Ev rot1 DT=0
+0 AT=100
+__ZN18TemporaryAllocatorD4Ev rot3 DT=0
+0 AT=100
+__ZN18TemporaryAllocatorD4Ev rot7 DT=76 AT=100
+__ZN20AddressTempAllocatorD4Ev rot1 DT=38 AT=100
+__ZN22ConstantAllocationListD4Ev rot1 DT=0
+0 AT=100
+__ZN22ConstantAllocationListD4Ev rot3 DT=0
+0 AT=100
+__ZN22ConstantAllocationListD4Ev rot7 DT=0
+0 AT=100
+__ZN22ConstantAllocationListD4Ev rot13 DT=0
+0 AT=100
+_base_from_object rot1 DT=0
+0 AT=100
+_base_from_object rot3 DT=24 AT=24
+_base_of_encoded_value rot1 DT=100 AT=100
+_glpDCBRealloc rot1 DT=0
+0 AT=100
+_glpDCBRealloc rot3 DT=0
+0 AT=100
+_glpDCBRealloc rot7 DT=21 AT=21
+_op_logand rot1 DT=0
+0 AT=100
+_op_logand rot3 DT=0
+0 AT=100
+_op_logand rot7 DT=0
+0 AT=100
+_op_logand rot13 DT=0
+0 AT=100
+_op_logor rot1 DT=0
+0 AT=100
+_op_logor rot3 DT=0
+0 AT=100
+_op_logor rot7 DT=0
+0 AT=100
+_op_logor rot13 DT=0
+0 AT=100
+_renumberParamArrayIndices rot1 DT=0
+0 AT=100
+_renumberParamArrayIndices rot3 DT=0
+0 AT=100
+_renumberParamArrayIndices rot7 DT=0
+0 AT=100
+_renumberParamArrayIndices rot13 DT=99 AT=100
+_renumberTempArrayIndices rot1 DT=0
+0 AT=100
+_renumberTempArrayIndices rot3 DT=0
+0 AT=100
+_renumberTempArrayIndices rot7 DT=0
+0 AT=100
+_renumberTempArrayIndices rot13 DT=98 AT=100
+_size_of_encoded_value_97c1a2c8 rot1 DT=100 AT=100
+_size_of_encoded_value_97c1c3a4 rot1 DT=48 AT=100
