@@ -6477,7 +6477,7 @@ setSwapMode:
             xEndI2dLo = width + xOffset ^ 0x80000000;
             xEndI2dHi = 0x43300000;
             xoffsetI2dHi = 0x43300000;
-            scratchStacka8 = IrInt2F__dtor;
+            scratchStacka8 = (code *)(&textureFormatTable_001d9f34 - 0x352c);
             levelByteOffset = level * 0x18;
             faceByteOffset = face * 0x168;
             mappingOffsetB = (face * 0xd + level) * 0x20;
@@ -6488,10 +6488,10 @@ setSwapMode:
             scratchStackc8 = &srcSkipBytes;
             scratchStackc0 = &scratchStack23c;
             scratchStackbc = &srcRowBytes;
-            scratchStackd0 = IrInt2F__dtor;
+            scratchStackd0 = (code *)(&textureFormatTable_001d9f34 - 0x352c);
             scratchStackb4 = &scratchStack230;
-            scratchStackd4 = IrInt2F__dtor;
-            scratchStackb0 = IrInt2F__dtor;
+            scratchStackd4 = (code *)(&textureFormatTable_001d9f34 - 0x352c);
+            scratchStackb0 = (code *)(&textureFormatTable_001d9f34 - 0x352c);
             xBeginF = (float)((double)CONCAT44(0x43300000,xoffsetI2dLo) - 4503601774854144.0);
             xEndF = (float)((double)CONCAT44(0x43300000,xEndI2dLo) - 4503601774854144.0);
             scratchInt22 = (int)((xEndF - xBeginF) * 6.0);
@@ -7017,7 +7017,7 @@ loopCallPthreadMutexUnlock:
     }
     else if ((pixelFormat != 0x80e1) || (pixelType != (undefined *)0x8367)) goto loopCallPthreadMutexUnlock;
   }
-  scratchStacka8 = IrInt2F__dtor;
+  scratchStacka8 = (code *)(&textureFormatTable_001d9f34 - 0x352c);
   scratchInt22 = (srcHwFormat & 0xff) * 0x24;
   alignedOk = ((srcData | scratchStack248) & 0x1f) == 0;
   scratchFlag46 = alignedOk << 1;
