@@ -1,0 +1,5 @@
+ROTDIFF	glp_trvc	TIntermSymbol__traverse
+ROTDIFF	glp_trvc	TIntermConstantUnion__traverse
+ROTDIFF	glp_trvc	TIntermSelection__traverse
+ROTDIFF	glp_trvc	TIntermLoop__traverse
+ROTDIFF	glp_trvc	TIntermBranch__traverse

@@ -1,0 +1,6 @@
+#id	name	blocks_total	blocks_hit	uncovered	flags
+97b97d40	TIntermSymbol__traverse	2	2	-	-
+97b97d54	TIntermConstantUnion__traverse	2	2	-	-
+97b980c0	TIntermSelection__traverse	21	21	-	-
+97b98244	TIntermLoop__traverse	22	22	-	-
+97b983c8	TIntermBranch__traverse	11	11	-	-

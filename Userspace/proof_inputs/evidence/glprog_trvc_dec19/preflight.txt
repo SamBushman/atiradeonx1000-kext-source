@@ -1,0 +1,3 @@
+smoke ok (out+covout) fr_trv_br_000.real
+smoke ok (out+covout) fr_trv_sym_null.rot
+POSTCHECK ok out       81/      81 covout       81/      81 empty 0

@@ -1,0 +1,5 @@
+9001 TIntermSymbol__traverse blocks 2 qualifying-hit 2 unhit 0 specs 2 qual 2
+9002 TIntermConstantUnion__traverse blocks 2 qualifying-hit 2 unhit 0 specs 1 qual 1
+9003 TIntermSelection__traverse blocks 21 qualifying-hit 21 unhit 0 specs 8 qual 8
+9004 TIntermLoop__traverse blocks 22 qualifying-hit 22 unhit 0 specs 8 qual 8
+9005 TIntermBranch__traverse blocks 11 qualifying-hit 11 unhit 0 specs 8 qual 8
