@@ -1,0 +1,4 @@
+S run1 seconds 2 rc 0
+S run2 seconds 2 rc 0
+R run1 seconds 2 rc 0
+R run2 seconds 2 rc 0
