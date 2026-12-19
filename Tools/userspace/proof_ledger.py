@@ -294,14 +294,18 @@ def main():
             if not (hl <= hpc < hh): _bad(q, 'head fault pc %#x outside the head function range [%#x,%#x)' % (hpc, hl, hh))
             _im = [re.match(r'\s*(\w+)\s+\w+\s*,\s*(-?(?:0x)?[0-9a-fA-F]+)\(\s*(r\d+)\s*\)', q[i]) for i in (6, 7)]
             if not all(_im): _bad(q, 'faulting instruction must be a load/store of the form op rD,disp(rA)')
-            if (_im[0].group(1), int(_im[0].group(2), 0), _im[0].group(3)) != (_im[1].group(1), int(_im[1].group(2), 0), _im[1].group(3)): _bad(q, 'decoded faulting instruction differs (opcode, displacement, base register): stock %s vs head %s' % (q[6], q[7]))
-            if int(q[8], 0) != int(q[9], 0): _bad(q, 'base register value differs: stock %s vs head %s' % (q[8], q[9]))
+            _const = len(q) > 17 and q[17].strip().startswith('const-address:')   # coordinator Dec 19: documented exception, both faulting insns are loads from a statically constant address (decode shown in col 18); same address, same class, same spec/inputs, same unvisited list
+            if _const:
+                if not q[7].strip() or not q[17].strip()[14:].strip(): _bad(q, 'const-address exception needs the decode evidence for both sides')
+            else:
+                if (_im[0].group(1), int(_im[0].group(2), 0), _im[0].group(3)) != (_im[1].group(1), int(_im[1].group(2), 0), _im[1].group(3)): _bad(q, 'decoded faulting instruction differs (opcode, displacement, base register): stock %s vs head %s' % (q[6], q[7]))
+                if int(q[8], 0) != int(q[9], 0): _bad(q, 'base register value differs: stock %s vs head %s' % (q[8], q[9]))
             unv = {int(x, 16) for x in q[12].split(',') if x.strip()}
             row_leads = {x for x in _lead if lo <= x < hi}
             if not unv: _bad(q, 'unvisited block list is empty: that is a normal closure, not fault-path')
             if not row_leads: _bad(q, 'no block-leader list available for this function (glprog evidence/cu354 only)')
             if not unv <= row_leads: _bad(q, 'unvisited blocks not in the row block list: %s' % ','.join('%x' % x for x in sorted(unv - row_leads)))
-            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault identically: stock pc %s / head pc %s, address %s, registers %s (run %s); %d unvisited stock blocks of %d: %s; normal path impossible because: %s' % (q[3], q[4], q[5], '%s | %s base %s; other regs: %s' % (q[6], q[7], q[8], q[16]), q[2], len(unv), len(row_leads), q[12], q[13])
+            FPT[(q[0], q[1])] = 'FAULT-PATH-TESTED: both images fault identically: stock pc %s / head pc %s, address %s, registers %s (run %s); %d unvisited stock blocks of %d: %s; normal path impossible because: %s' % (q[3], q[4], q[5], '%s | %s base %s; other regs: %s%s' % (q[6], q[7], q[8], q[16], ('; codegen difference for constant address (' + q[17].strip()[14:].strip() + ')') if _const else ''), q[2], len(unv), len(row_leads), q[12], q[13])
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
