@@ -1,0 +1,9 @@
+01:56:11 glUniformMatrix4fvARB_Comp same-fixed
+01:56:15 glUniformMatrix4fvARB_CompExec same-fixed
+01:56:19 gleColorSubTable same-fixed
+01:56:28 gleTextureImagePut_Slow same-fixed
+01:56:49 gleGenerateMipmapData same-fixed
+01:56:53 glePPParse same-fixed
+01:57:00 gleClearPipelineProgram same-fixed
+01:57:05 glLinkProgramARB_Exec same-fixed
+01:57:12 glepUnloadRenderers same-fixed
