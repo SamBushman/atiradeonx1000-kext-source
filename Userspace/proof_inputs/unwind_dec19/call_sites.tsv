@@ -1,0 +1,17 @@
+# row	stock_callsite	head354_callsite	stock_pad	head354_pad	instruction (stock) / head (same layout: head site = head entry + (stock site - stock entry), same mnemonic verified)
+SsC4	97c13860	1b44	97c13888	1b6c	bl 0x97c16f8c / bl 0xb9ea0
+_Rep_M_destroy	97c16634	1f14	97c16650	1f30	bl 0x97c1f260 / bl 0xcf638
+_Rep_M_destroy	97c16648	1f28	97c16650	1f30	bl 0x97c1f200 / bl 0xcf658
+op+1	97c16748	1f94	97c16794	1fe0	bl 0x97c145e8 / bl 0x1b74
+op+1	97c16754	1fa0	97c16794	1fe0	bl 0x97c13290 / bl 0xb0a90
+op+1	97c16768	1fb4	97c16794	1fe0	bl 0x97c13290 / bl 0xb0a90
+op+1	97c16780	1fcc	97c16794	1fe0	bl 0x97c15618 / bl 0xb8ca0
+op+1	97c1678c	1fd8	97c16794	1fe0	bl 0x97c14880 / bl 0xb7d10
+op+2	97c167f4	2040	97c16818	2064	bl 0x97c145e8 / bl 0x1b74
+op+2	97c16804	2050	97c16818	2064	bl 0x97c14a80 / bl 0xb8a10
+op+2	97c16810	205c	97c16818	2064	bl 0x97c14880 / bl 0xb7d10
+op+3	97c1686c	20b8	97c16874	20c0	bl 0x97c14880 / bl 0xb7d10
+_M_replace	97c16c70	232c	97c16c78	2334	bl 0x97c16930 / bl 0xba550
+_M_replace	97c16cac	2368	97c16cb4	2370	bl 0x97c16cf4 / bl 0xba000
+logic_error	97c17b9c	2710	97c17ba4	2718	bl 0x97c23a00 / bl 0xb6bd0
+runtime_error	97c17e04	2770	97c17e0c	2778	bl 0x97c23a00 / bl 0xb6bd0
