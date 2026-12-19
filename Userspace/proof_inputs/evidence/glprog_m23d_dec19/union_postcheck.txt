@@ -1,0 +1,2 @@
+POSTCHECK ok union d_m23d+d_m23e out       78/      78 covout       78/      78 empty 0
+bushmas  0 Dec 19 11:56:32 2026 /Users/bushmas/rung3/fnf
