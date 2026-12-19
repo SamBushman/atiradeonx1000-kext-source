@@ -1,5 +1,5 @@
 # D29 / #305 stock control: `_PPParserGetPart` with a >= 260-byte macro replacement text (fork F, Dec 19)
-Files: gen_d29.py, fr_d29_L{250,259,260,261,296,300,324,1000}.spec (8), helpers_d29_f360.tsv (_PPParserCreate, _PPParserAttachString; the other helper `_PPParserParseAliasDeclaration` and the target are in the ctx listing),
+Files: gen_d29.py, fr_d29_L{250,259,260,261,296,300,324,1000}.spec (8), helpers_d29_f360.tsv (_PPParserCreate, _PPParserAttachString, _PPParserParseAliasDeclaration: the real runner resolves gcall callees only from HELPERS; row added by H after the first run),
 d29_cmds_f360.tsv (24 rows = 8 lengths x real/sc/rot, ctx, 100 trials, cov17 binary, FNFUZZ_GCALL_REALHEAP=1, `solver_run_gcall_f360.sh` with HELPERS=helpers_d29_f360.tsv copied to d_solver/specs/), EXPECT.tsv.
 Copy the .spec files and helpers_d29_f360.tsv to ~/rung3/fnf_F/d_solver/specs/.
 
