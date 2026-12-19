@@ -118,11 +118,46 @@ class Img:
         run()
         if hasbctr:
             # arms of a jump table: every instruction following an unconditional branch / blr that nothing reached yet is a seed
-            prev_end = True
-            for a in pcs:
-                if a not in unw and prev_end: push(a, FULL)
-                op = s.ins[a][0]
-                prev_end = op in ('blr', 'b') or (op.startswith('bctr') and not op.startswith('bctrl'))
+            # jump-table arms are entered only through a `bctr`: decode the table (lis/addi base, consecutive .long offsets relative to the base) and give every target the
+            # registers still unwritten at that bctr; a bctr whose table cannot be decoded falls back to seeding every orphan block with the registers unwritten at it
+            for a in list(pcs):
+                if a not in unw or not (s.ins[a][0].startswith('bctr') and not s.ins[a][0].startswith('bctrl')): continue
+                mk = unw[a]; k = s.idx[a]; base = None
+                look = [s.addrs[x] for x in range(max(0, k - 14), k)]
+                for rr in range(len(look)):
+                    pass
+                lis = {}
+                pic = None
+                for x in pcs:
+                    if s.ins[x][0] == 'bcl' and s.ins[x][1].startswith('20,31,'): pic = int(s.ins[x][1].split(',')[2], 16); break
+                for x in look:
+                    op, ar = s.ins[x]
+                    m1 = re.match(r'(r\d+),(0x[0-9a-f]+)$', ar) if op == 'lis' else None
+                    if m1: lis[m1.group(1)] = int(m1.group(2), 16) << 16
+                    m3 = re.match(r'(r\d+),r31,(0x[0-9a-f]+)$', ar) if op == 'addis' and pic is not None else None
+                    if m3: lis[m3.group(1)] = (pic + (int(m3.group(2), 16) << 16)) & 0xffffffff
+                    m2 = re.match(r'(r\d+),(r\d+),(0x[0-9a-f]+|-?\d+)$', ar) if op == 'addi' else None
+                    if m2 and m2.group(2) in lis:
+                        v = int(m2.group(3), 16) if m2.group(3).startswith('0x') else int(m2.group(3))
+                        if v >= 0x8000: v -= 0x10000
+                        lis[m2.group(1)] = (lis[m2.group(2)] + v) & 0xffffffff; base = lis[m2.group(1)]
+                targets = []
+                if base is not None:
+                    x = base
+                    while x in s.ins and s.ins[x][0] == '.long':
+                        try: off = int(s.ins[x][1], 16)
+                        except ValueError: break
+                        if off >= 0x80000000: off -= 1 << 32
+                        t = (base + off) & 0xffffffff
+                        if lo <= t < hi: targets.append(t)
+                        x += 4
+                if targets:
+                    for t in targets: push(t, mk)
+                else:
+                    prev_end = True
+                    for b in pcs:
+                        if b not in unw and prev_end: push(b, mk)
+                        op = s.ins[b][0]; prev_end = op in ('blr', 'b') or (op.startswith('bctr') and not op.startswith('bctrl'))
                 run()
         return seen_reads
 def ledger(path, ext):
