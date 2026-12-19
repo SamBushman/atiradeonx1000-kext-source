@@ -5,3 +5,6 @@ Binary md5 (Dec 18): a71b6192ffbec0b5149f6ff5952f9fd0 (~/rung3/g181_g1/fnfuzz_st
 Sanity (glp354 imp ledger): ENDAT unset, cov10 vs cov11, 200 trials: 207 of 209 result lines identical, the two others differ only in the returned libc heap pointer of TPoolAllocator::allocate (0x30 apart, equal in stock and rebuilt within each run: heap base depends on the binary). ENDAT=97ba0294=27bc0 on allocate, 40 trials: real 0 differ (live 40/40, 1 recorded call each), stock-copy (97ba0294=97ba0294) 0 differ, rot (wrong head offset) 1 differ.
 
 cov12 (Dec 18): adds FNFUZZ_ENDATMASK=rK[,rK..] (leave registers out of the ENDAT event hash; raw r3..r10 printed to stderr per ENDAT call). Binary md5 44a34ff21c0ba394a122f38912eee764. Test: allocate, 10 trials, 0 differ, 30 ENDAT lines.
+
+cov13 (Dec 18): `arg N cell @CELL [DELTA]` = value a gcall stored. md5 f77e03c2f2ab2a388840fd51c37686da.
+cov14 (Dec 19): `fnaddr OFF NAME [DELTA]` graph field = address of ledger row NAME in the image under test. md5 a64a8160014b5fc0191d7a46469506c2. Neither was run on a spec by me; first uses are F's.
