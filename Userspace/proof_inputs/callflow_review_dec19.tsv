@@ -8,10 +8,10 @@ GLEngine	_gleImagingUnpackData	EXTRA r5	SAME (neutral)	as _gleImagingPackData
 libGLProgrammability	TParseContext__constErrorCheck	EXTRA r8	SAME (neutral)	extra register is a variadic argument of error(); format strings at the call sites ("" / literal) have no conversions
 libGLProgrammability	TParseContext__samplerErrorCheck	EXTRA r8	SAME (neutral)	extraInfo is "" or "(structure contains a sampler)": no conversions
 libGLProgrammability	TParseContext__structQualifierErrorCheck	EXTRA r10	SAME (neutral)	extraInfo "" : no conversions
-GA	__WaitSurface	COUNT	EXTENT ARTEFACT	stock b 0x22c0 is a branch to the epilogue just outside the 72-byte ledger extent (TRUNCATED, true extent 96): not a call
-libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	COUNT	EXTENT ARTEFACT	stock site 97c17e20 outside the 56-byte ledger extent (TRUNCATED, 96)
-libGLProgrammability	_read_encoded_value_with_base_97c1c498	COUNT	EXTENT ARTEFACT	stock b 97c1c5e4 beyond the 312-byte extent (TRUNCATED, 364)
-libGLProgrammability	TParseContext__error	COUNT	EXTENT ARTEFACT	ledger extent 104 ends at a bctr jump table (TRUNCATED/DATA-TAIL); the arms with the appends are beyond it
+GA	__WaitSurface	COUNT	SAME (true-extent callflow rev11)	F rev11 c443cecb: true extent 88 bytes (ledger 72): flow SAME-FLOW; rev10 difference was the truncated extent
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	COUNT	SAME (true-extent callflow rev11)	F rev11 c443cecb: true extent 96 bytes (ledger 56): flow SAME-FLOW; rev10 difference was the truncated extent
+libGLProgrammability	_read_encoded_value_with_base_97c1c498	COUNT	SAME (true-extent callflow rev11)	F rev11 c443cecb: true extent 364 bytes (ledger 312): flow SAME-FLOW; rev10 difference was the truncated extent
+libGLProgrammability	TParseContext__error	COUNT	OPEN (structural difference; remains strict, not demoted)	rev11 true extent: stock = one switch on *(this+8) (6 arms set r4 = prefix string, jump to a common tail with a single append call), head = if/else chain with 14 inline TInfoSinkBase::append sites plus std::string ctors. Same appended strings per arm NOT yet verified; the row is VERIFIED-DIFFERENTIAL (head354 image) - whether its runs compare the sink buffer contents (dg) is not established. Hand resolution pending; demote if the arms are not covered by a sink-comparing run.
 GLDriver	vsDisassemble	COUNT	TAIL MERGE	stock 11 scDisasmPrintf sites, head 10 (+ shared tail at dadc0 reached by b from dabe0); other callee multisets equal (Line 1, Dest 2, Source 5, strcat-like 8, MathOpcode 1); not every arm hand-checked
 GLEngine	_glPNTrianglesfATIX_CompExec	COUNT	INLINING	stock tail-calls _glPNTrianglesfATIX_Exec (7e428); head inlines Exec into CompExec
 GLEngine	_gleCreateFuncCacheElem	COUNT	SAME CALLEE	stock bctrl to a PIC-computed address 0x10b2b4 = _gleBlockClear (symbol); head direct bl _gleBlockClear
