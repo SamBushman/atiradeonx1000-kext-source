@@ -138,9 +138,14 @@ def decode(img, lo, hi):
     code = img.read(lo, hi - lo)
     if code is None: return None
     out = {}
-    for i in md.disasm(code, lo):
-        x = Ins(); x.a = i.address; x.m = i.mnemonic; x.ops = parse_ops(i.op_str); x.raw = struct.unpack('>I', code[i.address - lo:i.address - lo + 4])[0]
-        out[i.address] = x
+    pos = lo
+    while pos < lo + len(code):           # Capstone stops at the first undecodable word (an inline jump table after a bctr): resync one word later
+        last = pos
+        for i in md.disasm(code[pos - lo:], pos):
+            x = Ins(); x.a = i.address; x.m = i.mnemonic; x.ops = parse_ops(i.op_str); x.raw = struct.unpack('>I', code[i.address - lo:i.address - lo + 4])[0]
+            out[i.address] = x; last = i.address + 4
+        pos = last + 4 if last > pos or pos not in out else last
+        if last == pos - 4 and False: break
     return out
 
 def find_tables(ins, lo, hi, img):
@@ -156,6 +161,14 @@ def find_tables(ins, lo, hi, img):
                 if p is not None and p.m.startswith('cmpl') and len(p.ops) >= 2:
                     v = num(p.ops[-1])
                     if v is not None: k = v; break
+            try:                                  # Darwin PIC jump table (addis/addi from the pic base, offsets relative to the table): proof_cov.switch_targets recovers the arms
+                sys.path.insert(0, os.path.expanduser('~/g5logs/proof_ledger/wt/Tools/userspace')); import proof_cov
+                raw_ = img.read(lo, hi - lo)
+                words_ = list(struct.unpack('>%dI' % (len(raw_) // 4), raw_[:len(raw_) // 4 * 4])) if raw_ else []
+                sw_ = proof_cov.switch_targets(words_, lo, ad) if words_ else None
+            except Exception: sw_ = None
+            if sw_:
+                jt[ad] = [t for t in sw_ if lo <= t < hi]; continue
             tb = ad + 4
             if k is None:
                 n_ = 0
