@@ -1,0 +1,1 @@
+void main(){ gl_Position=gl_ModelViewProjectionMatrix*gl_Vertex; gl_FrontColor=gl_Color; gl_BackColor=gl_SecondaryColor; gl_TexCoord[0]=gl_MultiTexCoord0; gl_FogFragCoord=gl_Fog.start; gl_PointSize=1.0; gl_ClipVertex=gl_ModelViewMatrix*gl_Vertex; }

@@ -1,0 +1,173 @@
+#file	stage	expect	expect120	category	note
+000_array_decl_index.frag	fragment	OK	OK	array	
+001_array_const_size_expr.frag	fragment	OK	OK	array	
+002_array_float_size.frag	fragment	ERROR	ERROR	array	size must be an integer constant expression
+003_array_zero_size.frag	fragment	ERROR	ERROR	array	array size must be > 0
+004_array_negative_size.frag	fragment	ERROR	ERROR	array	
+005_array_nonconst_size.frag	fragment	ERROR	ERROR	array	
+006_array_of_array.frag	fragment	ERROR	ERROR	array	arrays of arrays are not in 1.10 (nor 1.20)
+007_array_uniform_vec4.frag	fragment	OK	OK	array	
+008_array_uniform_dyn_index.frag	fragment	OK	OK	array	
+009_array_const_index_oob.frag	fragment	ERROR	ERROR	array	constant index out of range
+010_array_negative_index.frag	fragment	ERROR	ERROR	array	
+011_array_init_constructor.frag	fragment	ERROR	OK	array	1.20 array constructor/initializer
+012_array_length_method.frag	fragment	ERROR	OK	array	.length() is 1.20
+013_array_redeclare_size.frag	fragment	OK	OK	array	implicitly sized varying array, size from max index
+014_array_implicit_grow.vert	vertex	OK	OK	array	
+015_array_param.frag	fragment	ERROR	ERROR	array	array params with sized arrays need the size match, 1.10 rejects
+016_array_in_struct.frag	fragment	OK	OK	array	
+017_array_struct_array.frag	fragment	OK	OK	array	
+018_array_matrix_col.frag	fragment	OK	OK	array	
+019_array_vec_index.frag	fragment	OK	OK	array	
+020_array_vec_const_oob.frag	fragment	ERROR	ERROR	array	
+021_array_texcoord_builtin.frag	fragment	OK	OK	array	
+022_init_scalar_nonconst.frag	fragment	OK	OK	init	
+023_init_const_qualifier.frag	fragment	OK	OK	init	
+024_init_const_expr.frag	fragment	OK	OK	init	
+025_init_const_nonconst_rhs.frag	fragment	ERROR	ERROR	init	assigning non-constant to const
+026_init_const_type_mismatch.frag	fragment	ERROR	ERROR	init	no implicit int->float in 1.10; 1.20 allows
+027_init_int_from_float.frag	fragment	ERROR	ERROR	init	
+028_init_vec_ctor.frag	fragment	OK	OK	init	
+029_init_vec_scalar_ctor.frag	fragment	OK	OK	init	
+030_init_vec_too_few.frag	fragment	ERROR	ERROR	init	not enough components
+031_init_vec_too_many.frag	fragment	ERROR	ERROR	init	too many arguments
+032_init_mat_diag.frag	fragment	OK	OK	init	
+033_init_mat_columns.frag	fragment	OK	OK	init	
+034_init_mat_from_mat.frag	fragment	ERROR	OK	init	mat4(mat3) is 1.20
+035_init_struct_ctor.frag	fragment	OK	OK	init	
+036_init_struct_copy.frag	fragment	OK	OK	init	
+037_init_struct_wrong_args.frag	fragment	ERROR	ERROR	init	
+038_init_global_nonconst_fn.frag	fragment	OK	OK	init	global non-const init via user function call
+039_init_redefinition.frag	fragment	ERROR	ERROR	init	redefinition
+040_init_reserved_name.frag	fragment	ERROR	ERROR	init	gl_ prefix reserved
+041_init_double_underscore.frag	fragment	OK	OK	init	__ is reserved in later specs; 1.10 compiler may warn
+042_init_void_var.frag	fragment	ERROR	ERROR	init	
+043_init_bool.frag	fragment	OK	OK	init	
+044_init_int_to_float_ctor.frag	fragment	OK	OK	init	
+045_init_const_struct.frag	fragment	OK	OK	init	
+046_init_const_array_elem.frag	fragment	ERROR	ERROR	init	
+047_init_sampler_init.frag	fragment	ERROR	ERROR	init	uniform initializer not allowed in 1.10
+048_init_swizzle.frag	fragment	OK	OK	init	
+049_init_swizzle_bad.frag	fragment	ERROR	ERROR	init	
+050_agg_vec_arith.frag	fragment	OK	OK	aggregate	
+051_agg_mat_vec.frag	fragment	OK	OK	aggregate	
+052_agg_vec_mat.frag	fragment	OK	OK	aggregate	
+053_agg_mat_mat.frag	fragment	OK	OK	aggregate	
+054_agg_type_mismatch.frag	fragment	ERROR	ERROR	aggregate	
+055_agg_int_float_mix.frag	fragment	ERROR	OK	aggregate	implicit int->float is 1.20
+056_agg_compare_vec.frag	fragment	OK	OK	aggregate	
+057_agg_compare_bad.frag	fragment	ERROR	ERROR	aggregate	relational ops need scalars
+058_agg_ternary.frag	fragment	OK	OK	aggregate	
+059_agg_ternary_mismatch.frag	fragment	ERROR	ERROR	aggregate	
+060_agg_assign_ops.frag	fragment	OK	OK	aggregate	
+061_agg_incdec.frag	fragment	OK	OK	aggregate	
+062_agg_logic_ops.frag	fragment	OK	OK	aggregate	
+063_agg_logic_bad.frag	fragment	ERROR	ERROR	aggregate	
+064_agg_lvalue_swizzle_dup.frag	fragment	ERROR	ERROR	aggregate	duplicate component in lvalue swizzle
+065_agg_lvalue_const.frag	fragment	ERROR	ERROR	aggregate	
+066_agg_lvalue_uniform.frag	fragment	ERROR	ERROR	aggregate	
+067_agg_lvalue_varying_frag.frag	fragment	ERROR	ERROR	aggregate	varyings are read-only in the fragment shader
+068_agg_comma.frag	fragment	OK	OK	aggregate	
+069_agg_struct_member.frag	fragment	OK	OK	aggregate	
+070_agg_struct_eq.frag	fragment	OK	OK	aggregate	struct equality is allowed
+071_agg_const_fold.frag	fragment	OK	OK	aggregate	
+072_agg_divide_zero_const.frag	fragment	OK	OK	aggregate	constant divide by zero: compiler must not crash
+073_err_undeclared.frag	fragment	ERROR	ERROR	error	
+074_err_undefined_function.frag	fragment	ERROR	ERROR	error	
+075_err_missing_main.frag	fragment	ERROR	ERROR	error	no main
+076_err_main_args.frag	fragment	ERROR	ERROR	error	
+077_err_syntax_missing_semicolon.frag	fragment	ERROR	ERROR	error	
+078_err_unbalanced_brace.frag	fragment	ERROR	ERROR	error	
+079_err_return_type.frag	fragment	ERROR	ERROR	error	
+080_err_missing_return.frag	fragment	ERROR	ERROR	error	non-void function without return value
+081_err_void_return_value.frag	fragment	ERROR	ERROR	error	
+082_err_arg_count.frag	fragment	ERROR	ERROR	error	
+083_err_arg_type.frag	fragment	ERROR	ERROR	error	
+084_err_redefine_function.frag	fragment	ERROR	ERROR	error	
+085_err_recursion.frag	fragment	ERROR	ERROR	error	recursion not allowed
+086_err_discard_in_vertex.vert	vertex	ERROR	ERROR	error	
+087_err_write_gl_fragcoord.frag	fragment	ERROR	ERROR	error	
+088_err_write_both_fragcolor_fragdata.frag	fragment	OK	OK	error	statically using both is a link error, compile OK
+089_err_sampler_assign.frag	fragment	ERROR	ERROR	error	
+090_err_sampler_local.frag	fragment	ERROR	ERROR	error	
+091_err_attribute_in_fragment.frag	fragment	ERROR	ERROR	error	
+092_err_varying_int.vert	vertex	ERROR	ERROR	error	varyings must be float based
+093_err_uniform_in_param.frag	fragment	ERROR	ERROR	error	
+094_err_break_outside_loop.frag	fragment	ERROR	ERROR	error	
+095_err_continue_outside_loop.frag	fragment	ERROR	ERROR	error	
+096_err_if_nonbool.frag	fragment	ERROR	ERROR	error	
+097_err_precision_unknown.frag	fragment	ERROR	ERROR	error	precision statements are ES only
+098_err_version_directive_high.frag	fragment	ERROR	ERROR	error	
+099_err_pragma_unknown.frag	fragment	OK	OK	error	unknown pragmas are ignored
+100_err_extension_unsupported_require.frag	fragment	ERROR	ERROR	error	
+101_err_extension_enable_unsupported.frag	fragment	OK	OK	error	enable of an unknown extension is a warning
+102_err_preproc_define_misuse.frag	fragment	ERROR	ERROR	error	
+103_err_preproc_unterminated_if.frag	fragment	ERROR	ERROR	error	
+104_err_preproc_error_directive.frag	fragment	ERROR	ERROR	error	
+105_err_preproc_line_expr.frag	fragment	ERROR	ERROR	error	division by zero in #if
+106_bi_trig.frag	fragment	OK	OK	builtin	
+107_bi_exp.frag	fragment	OK	OK	builtin	
+108_bi_common.frag	fragment	OK	OK	builtin	
+109_bi_geometric.frag	fragment	OK	OK	builtin	
+110_bi_geometric_more.frag	fragment	OK	OK	builtin	
+111_bi_matrix_comp.frag	fragment	OK	OK	builtin	
+112_bi_relational.frag	fragment	ERROR	ERROR	builtin	not(bvec3) is bvec3 and cannot be a vec4 ctor arg mix; keep: tests error text
+113_bi_relational_ok.frag	fragment	OK	OK	builtin	
+114_bi_texture.frag	fragment	OK	OK	builtin	
+115_bi_texture_bias.frag	fragment	OK	OK	builtin	
+116_bi_texture_lod_vertex.vert	vertex	OK	OK	builtin	
+117_bi_texture_lod_fragment.frag	fragment	ERROR	ERROR	builtin	texture*Lod is vertex only in 1.10
+118_bi_derivatives.frag	fragment	OK	OK	builtin	
+119_bi_derivatives_vertex.vert	vertex	ERROR	ERROR	builtin	
+120_bi_noise.frag	fragment	OK	OK	builtin	noise* may be unimplemented but must compile
+121_bi_ftransform.vert	vertex	OK	OK	builtin	
+122_bi_ftransform_fragment.frag	fragment	ERROR	ERROR	builtin	
+123_bi_wrong_arity.frag	fragment	ERROR	ERROR	builtin	
+124_bi_wrong_type.frag	fragment	ERROR	OK	builtin	int arg: no implicit conversion in 1.10
+125_bi_builtin_vars_frag.frag	fragment	OK	OK	builtin	
+126_bi_builtin_vars_vert.vert	vertex	OK	OK	builtin	
+127_bi_builtin_state.frag	fragment	OK	OK	builtin	
+128_bi_builtin_max_consts.frag	fragment	OK	OK	builtin	
+129_decl_attribute_types.vert	vertex	OK	OK	decl	
+130_decl_attribute_int.vert	vertex	ERROR	ERROR	decl	
+131_decl_attribute_in_fragment.frag	fragment	ERROR	ERROR	decl	
+132_decl_varying_pair.vert	vertex	OK	OK	decl	
+133_decl_varying_frag_read.frag	fragment	OK	OK	decl	
+134_decl_varying_mat.vert	vertex	OK	OK	decl	
+135_decl_varying_struct.vert	vertex	ERROR	ERROR	decl	varyings cannot be structs
+136_decl_varying_bool.vert	vertex	ERROR	ERROR	decl	
+137_decl_varying_invariant.vert	vertex	OK	OK	decl	
+138_decl_invariant_gl_position.vert	vertex	OK	OK	decl	
+139_decl_uniform_types.frag	fragment	OK	OK	decl	
+140_decl_uniform_samplers.frag	fragment	OK	OK	decl	
+141_decl_uniform_struct.frag	fragment	OK	OK	decl	
+142_decl_uniform_mismatch_stage.frag	fragment	ERROR	ERROR	decl	
+143_decl_const_param_qualifiers.frag	fragment	OK	OK	decl	
+144_decl_out_param_const_arg.frag	fragment	ERROR	ERROR	decl	
+145_decl_function_prototype.frag	fragment	OK	OK	decl	
+146_decl_function_overload.frag	fragment	OK	OK	decl	
+147_decl_function_overload_ambig.frag	fragment	ERROR	ERROR	decl	
+148_decl_struct_nested.frag	fragment	OK	OK	decl	
+149_decl_struct_redefinition.frag	fragment	ERROR	ERROR	decl	
+150_decl_struct_empty.frag	fragment	ERROR	ERROR	decl	
+151_decl_struct_sampler_member.frag	fragment	OK	OK	decl	samplers in structs are allowed as uniforms only; compile may accept
+152_decl_qualifier_order.frag	fragment	ERROR	ERROR	decl	uniform const invalid combination
+153_decl_global_const_unused_array.frag	fragment	ERROR	OK	decl	
+154_flow_if_else.frag	fragment	OK	OK	flow	
+155_flow_for_const.frag	fragment	OK	OK	flow	
+156_flow_for_break_continue.frag	fragment	OK	OK	flow	
+157_flow_for_float_index.frag	fragment	OK	OK	flow	
+158_flow_for_uniform_bound.frag	fragment	OK	OK	flow	non-constant loop bound: valid GLSL; hardware may reject at link/validate time
+159_flow_while.frag	fragment	OK	OK	flow	
+160_flow_do_while.frag	fragment	OK	OK	flow	
+161_flow_nested_loops.frag	fragment	OK	OK	flow	
+162_flow_loop_scope.frag	fragment	ERROR	ERROR	flow	i out of scope
+163_flow_infinite.frag	fragment	OK	OK	flow	
+164_flow_discard.frag	fragment	OK	OK	flow	
+165_flow_return_early.frag	fragment	OK	OK	flow	
+166_flow_function_calls.frag	fragment	OK	OK	flow	
+167_flow_function_out.frag	fragment	OK	OK	flow	
+168_flow_vertex_loop_attr.vert	vertex	OK	OK	flow	
+169_flow_vertex_texture_fetch.vert	vertex	OK	OK	flow	
+170_flow_long_expression.frag	fragment	OK	OK	flow	
+171_flow_many_locals.frag	fragment	OK	OK	flow	

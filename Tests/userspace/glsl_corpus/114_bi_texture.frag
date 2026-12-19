@@ -1,0 +1,1 @@
+uniform sampler2D s; uniform samplerCube c; uniform sampler3D t3; void main(){ gl_FragColor=texture2D(s,gl_TexCoord[0].xy)+textureCube(c,gl_TexCoord[1].xyz)+texture3D(t3,gl_TexCoord[2].xyz)+texture2DProj(s,gl_TexCoord[3]); }

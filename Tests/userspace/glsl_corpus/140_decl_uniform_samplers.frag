@@ -1,0 +1,1 @@
+uniform sampler1D s1; uniform sampler2D s2; uniform sampler3D s3; uniform samplerCube sc; uniform sampler1DShadow sh1; uniform sampler2DShadow sh2; void main(){ gl_FragColor=texture1D(s1,0.5)+texture2D(s2,vec2(0.5))+texture3D(s3,vec3(0.5))+textureCube(sc,vec3(0.5))+shadow1D(sh1,vec3(0.5))+shadow2D(sh2,vec3(0.5)); }

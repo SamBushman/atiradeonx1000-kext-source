@@ -1,0 +1,1 @@
+uniform float a; uniform vec2 b; uniform vec3 c; uniform vec4 d; uniform mat2 m2; uniform mat3 m3; uniform mat4 m4; uniform bool e; uniform int i; void main(){ gl_FragColor=vec4(a+b.x+c.x+d.x+m2[0].x+m3[0].x+m4[0].x+(e?1.0:0.0)+float(i)); }
