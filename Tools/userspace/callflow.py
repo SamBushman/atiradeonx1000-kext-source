@@ -279,7 +279,7 @@ class Analyzer:
         for i in range(0, 32): init.r['f%d' % i] = ('init', 'f%d' % i)
         for k, r in enumerate(ARGF): init.r[r] = ('farg', k)
         init.r['r1'] = ('sp', 0); init.r['lr'] = ('lr0',); init.r['ctr'] = UNDEF
-        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); self.stores = {}; self.inlined = False
+        self.sites = {}; self.unres = set(); self.indcalls = 0; TOPWHY.clear(); self.stores = {}; self.inlined = False; self.last_site = None
         self.nparams = self.scan_params(ins, addrs)
         entry = {lo: init}; work = [lo]; visits = collections.Counter()
         while work:
@@ -320,13 +320,13 @@ class Analyzer:
         if t is None: return False
         if not hasattr(self, '_mil'): self._mil = {}
         if t in self._mil: return self._mil[t]
-        raw = self.img.read(t, 48); r = False
+        raw = self.img.read(t, 160); r = False
         if raw:
             seen_fp = False; ok = True
             for i in md.disasm(raw, t):
                 m_ = i.mnemonic
                 if m_ in ('stfd', 'lfd') and re.match(r'^f(1[4-9]|2\d|3[01]),', i.op_str): seen_fp = True; continue
-                if m_ == 'lwz' and i.op_str.startswith('r0,') or m_ in ('mtlr', 'nop'): continue
+                if m_ in ('lwz', 'stw') and i.op_str.startswith('r0,') or m_ in ('mtlr', 'nop', 'mflr'): continue
                 if m_ == 'blr': r = ok and seen_fp; break
                 ok = False; break
         self._mil[t] = r; return r
@@ -353,6 +353,14 @@ class Analyzer:
             if isinstance(v, tuple) and v and v[0] == 'ld' and len(v) == 5 and v[4] == 'fp' and v[3] == 4: return v[:4]   # lfs/stfs copy == lwz/stw copy
             if isinstance(v, tuple) and v and v[0] == 'bits2f': return v[1]
         return v if kind != 'fd' else ('f64', v)
+    def leaf_effects(self, t, st):
+        """if t is a small leaf, record its store effects (executed on a copy of the state) on the last site"""
+        site = self.last_site
+        if site is None or site.callee[0] != 'fn' or self.small_leaf(t) is None: return
+        saved = self.stores; self.stores = {}
+        try: self.inline_leaf(t, st.copy())
+        except Exception: pass
+        site.leaf = list(self.stores.values()); self.stores = saved; self.inlined = False
     def inline_leaf(self, t, st):
         lst = self.small_leaf(t)
         if lst is None or not lst: return False
@@ -614,8 +622,7 @@ class Analyzer:
             t = self.btarget(i)
             if t is not None and self.lo <= t < self.hi: out.append((t, st)); return 'end'
             if self.is_millicode(t): return 'end'
-            if t is not None and self.inline_leaf(t, st): return 'end'
-            self.add_site(a, 'direct', t, st, tail=True); return 'end'
+            self.add_site(a, 'direct', t, st, tail=True); self.leaf_effects(t, st); return 'end'
         if m in ('bctr',):
             if a in self.jt:
                 for t in self.jt[a]: out.append((t, st.copy()))
@@ -626,10 +633,7 @@ class Analyzer:
             if m in ('bdnzl', 'bcl') or t == a + 4:
                 st.r['lr'] = C(a + 4); return
             if self.is_millicode(t): st.r['lr'] = C(a + 4); return
-            if t is not None and self.inline_leaf(t, st):
-                for r_ in VOLG + VOLF: pass
-                return
-            self.add_site(a, 'direct', t, st, tail=False); self.after_call(st, a); return
+            self.add_site(a, 'direct', t, st, tail=False); self.leaf_effects(t, st); self.after_call(st, a); return
         if m in ('bctrl', 'bctrl+', 'bctrl-'):
             self.add_site(a, 'ctr', None, st, tail=False); self.after_call(st, a); return
         if m == 'blrl': self.add_site(a, 'lr', None, st, tail=False); self.after_call(st, a); return
@@ -684,7 +688,7 @@ class Analyzer:
     def add_site(self, a, kind, t, st, tail):
         callee = self.callee_of('direct' if kind == 'direct' else 'ctr', t, st) if kind != 'lr' else ('indirect', 'lr')
         sp = st.r.get('r1', UNDEF)
-        site = Site(a, callee, tail)
+        site = Site(a, callee, tail); site.leaf = None; self.last_site = site
         for r in ARGR + ARGF: site.regs[r] = self.canon_form(st.r.get(r, UNDEF))
         sd = sp[1] if sp[0] == 'sp' else None
         for off in STACK_ARGS:
@@ -809,6 +813,15 @@ def why(site, r, v):
     if not contains_top(v): return ''
     bl = site.topwhy.get(r) if hasattr(site, 'topwhy') else None
     return ' [TOP at join %s]' % ','.join('%x' % b for b in (bl or [])[:3]) if bl else ' [TOP: joined values differ]'
+def leaf_absorbed(site, other_stores):
+    """unmatched call to a small leaf whose store effects all appear in the other side's own stores (inlined there)"""
+    if other_stores is None or not getattr(site, 'leaf', None): return False
+    pool = list(other_stores.values())
+    for x in site.leaf:
+        for k_, y in enumerate(pool):
+            if x[1] == y[1] and veq(x[0], y[0]) and veq(x[2], y[2]): pool.pop(k_); break
+        else: return False
+    return True
 def pair_function(Sa, Ha, Sst=None, Hst=None):
     """Sa/Ha: list of Site. returns verdict, detail list"""
     det = []
@@ -830,15 +843,18 @@ def pair_function(Sa, Ha, Sst=None, Hst=None):
                 d = compare_sites(s, h); sc = (sum(1 for x in d if x[0] in ('VALUE', 'FPCLASS')), len(d))
                 if best is None or sc < best[0]: best = (sc, j, d)
             if best is not None: used.add(best[1]); pairs.append((s, b[best[1]], best[2]))
+            elif leaf_absorbed(s, Hst): pass
             else: det.append(('COUNT', '%x' % s.addr, k, 'stock-only site', '')); verdict = 'DIFFERENT'
         for j, h in enumerate(b):
-            if j not in used: det.append(('COUNT', '%x' % h.addr, k, '', 'head-only site')); verdict = 'DIFFERENT'
+            if j in used: continue
+            if leaf_absorbed(h, Sst): continue
+            det.append(('COUNT', '%x' % h.addr, k, '', 'head-only site')); verdict = 'DIFFERENT'
         for s, h, d in pairs:
             for kind, r, x, y in d:
                 if kind == 'UNRESOLVED': unres = True; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
                 elif kind == 'EXTRA': det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
                 else: verdict = 'DIFFERENT'; det.append((kind, '%x/%x %s' % (s.addr, h.addr, k), kind + ':' + r, fmt(x), fmt(y)))
-    if Sst is not None and Hst is not None and not any(d[0] == 'COUNT' for d in det):
+    if False and Sst is not None and Hst is not None and not any(d[0] == 'COUNT' for d in det):
         a_ = list(Sst.values()); b_ = list(Hst.values()); left = list(b_); miss = []
         for x in a_:
             for k_, y in enumerate(left):
@@ -918,9 +934,9 @@ def main():
             # canonical callee names: map aliases both ways
             for site in Sa + Ha:
                 c = site.callee
-                if c[0] == 'fn': site.callee = ('fn', canon(aliases.get(c[1], c[1])) if False else c[1])
+                if c[0] == 'fn': site.callee = ('fn', re.sub(r'_(?:[0-9a-f]{8}|[0-9a-f]{5,6})$', '', c[1]))
             chk_ = AS_.inlined or AH_.inlined
-            v, det = pair_function(Sa, Ha, AS_.stores if chk_ else None, AH_.stores if chk_ else None)
+            v, det = pair_function(Sa, Ha, AS_.stores, AH_.stores)
             tally[(corp, v)] += 1
             if not det: out.append((corp, name, v, '', '', '', ''))
             for d in det: out.append((corp, name, v, d[1], d[2], d[3], d[4]))

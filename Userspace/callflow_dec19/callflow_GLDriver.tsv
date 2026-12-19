@@ -352,18 +352,19 @@ GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexel
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r8	undef	(arg 5)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r9	undef	(arg 6)
 GLDriver	ildisPrintLoadModifiers	DIFFERENT-EXTRA	dcbb4/eb714 (fn ildisPrintTexelOffsets)	EXTRA:r10	undef	(arg 7)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(arg 1)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r6	(arg 3)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r7	(arg 4)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r8	(arg 5)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r9	(arg 6)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r10	(arg 7)	(arg 0)
-GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 131036460 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	VALUE:r4	(res (fn ildisSkipToken) 128190486 1)	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r5	undef	(arg 2)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r6	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r7	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r8	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r9	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06bc/f3018 (fn ildisPrintHeader)	EXTRA:r10	undef	(arg 0)
+GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	VALUE:r4	(res (fn ildisPrintHeader) 53535865 1)	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r5	undef	(arg 2)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r6	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r7	undef	(arg 0)
 GLDriver	ildisPrintProgram	DIFFERENT	e06d4/f3044 (fn ildisRun)	EXTRA:r8	undef	(arg 0)
-GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 230250591 1)	(arg 0)
+GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	VALUE:r4	(res (fn memset) 210199948 1)	(arg 0)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r5	undef	0x200
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r6	undef	(arg 3)
 GLDriver	ildisDisassembleBody	DIFFERENT	e078c/f313c (fn ildisRun)	EXTRA:r7	undef	(arg 4)
@@ -476,7 +477,7 @@ GLDriver	IRInst__getOperandSource	SAME-FLOW
 GLDriver	IRInst__dropCounterAndDeleteIfUnused	SAME-FLOW				
 GLDriver	IRInst__detachWhenTracking	SAME-FLOW				
 GLDriver	IRInst__getDefiningField128	UNRESOLVED	105cec/119908 indirect	UNRESOLVED:r3	TOP	(ld (lin 140 (((arg 0) 1) ((arg 1) 24))) 0 4)
-GLDriver	IRInst__scaleByOutputScale	DIFFERENT	10af04	(fn outputScaleFromExponent)	stock-only site	
+GLDriver	IRInst__scaleByOutputScale	SAME-FLOW				
 GLDriver	IRInst__clampOutputValue	SAME-FLOW				
 GLDriver	IRInst__applyNegateModifier	SAME-FLOW				
 GLDriver	IRInst__applyAbsModifier	SAME-FLOW				
@@ -484,7 +485,7 @@ GLDriver	IRInst__setCompareCondition	SAME-FLOW
 GLDriver	HwLimits__vslot24_resetBindingTables	SAME-FLOW				
 GLDriver	BitSet__setBit	SAME-FLOW				
 GLDriver	BitSet__clearBit	SAME-FLOW				
-GLDriver	BitSet__initDefault	SAME-FLOW				
+GLDriver	BitSet__initDefault	UNRESOLVED	10dc78/121738 (fn BitSet__setBit)	UNRESOLVED:r4	TOP	TOP
 GLDriver	BitSet__testBit	SAME-FLOW				
 GLDriver	HwLimits__vslot77_getBindingLimitsDefault	SAME-FLOW				
 GLDriver	HwLimits__installDefaults	SAME-FLOW				
@@ -660,7 +661,7 @@ GLDriver	R300MachineAssembler__alphaSelectForColorComponent	SAME-FLOW
 GLDriver	R300MachineAssembler__setAluSourceAddresses	SAME-FLOW				
 GLDriver	R300MachineAssembler__setAlphaTempWriteEnable	SAME-FLOW				
 GLDriver	R300MachineAssembler__closeTextureIndirectionLevel	SAME-FLOW				
-GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	DIFFERENT	196314	(fn Opcode__getInfo)	stock-only site	
+GLDriver	R300MachineAssembler__assembleAsOpcodeInfo31	SAME-FLOW				
 GLDriver	R300MachineAssembler__trackMaxLevelAndAssemble	SAME-FLOW				
 GLDriver	R300MachineAssembler__create	SAME-FLOW				
 GLDriver	maxSigned	SAME-FLOW				

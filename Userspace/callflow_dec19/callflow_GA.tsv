@@ -6,7 +6,7 @@ GA	__Probe	SAME-FLOW
 GA	__AddRef	SAME-FLOW				
 GA	__Synchronize	SAME-FLOW				
 GA	__GetBeamPosition	DIFFERENT	2244/2918 (fn io_connect_method_structureI_structureO)	VALUE:r9	(ld (lin 144 (((arg 0) 1))) 0 4)	(ld (lin 12 (((arg 0) 1))) 0 4)
-GA	__WaitSurface	SAME-FLOW				
+GA	__WaitSurface	DIFFERENT	2284	(unk stock@22c0)	stock-only site	
 GA	_ATIRadeonX1000GAFactory	SAME-FLOW				
 GA	__Reset	DIFFERENT	24f0/2d14 (fn IOConnectMapMemory)	VALUE:r9	(arg 6)	(gld 4)
 GA	__Reset	DIFFERENT	2578/2e70 (fn IOConnectMapMemory)	UNRESOLVED:r9	TOP	(gld 4)

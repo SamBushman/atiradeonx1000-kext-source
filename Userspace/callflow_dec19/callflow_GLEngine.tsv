@@ -238,49 +238,49 @@ GLEngine	_gleLightMaterialChangeNoop	SAME-FLOW
 GLEngine	_glIndex_ListExec	SAME-FLOW				
 GLEngine	_glIndexd_Comp	SAME-FLOW				
 GLEngine	_glIndexd_Exec	SAME-FLOW				
-GLEngine	_glIndexd_CompExec	DIFFERENT	5d648	(fn glIndexd_Exec)	stock-only site	
+GLEngine	_glIndexd_CompExec	SAME-FLOW				
 GLEngine	_glIndexdv_Comp	SAME-FLOW				
 GLEngine	_glIndexdv_Exec	SAME-FLOW				
-GLEngine	_glIndexdv_CompExec	DIFFERENT	5d70c	(fn glIndexdv_Exec)	stock-only site	
+GLEngine	_glIndexdv_CompExec	SAME-FLOW				
 GLEngine	_glIndexf_Comp	SAME-FLOW				
 GLEngine	_glIndexf_Exec	SAME-FLOW				
-GLEngine	_glIndexf_CompExec	DIFFERENT	5d7d0	(fn glIndexf_Exec)	stock-only site	
+GLEngine	_glIndexf_CompExec	SAME-FLOW				
 GLEngine	_glIndexfv_Comp	SAME-FLOW				
 GLEngine	_glIndexfv_Exec	SAME-FLOW				
 GLEngine	_glIndexi_Comp	SAME-FLOW				
 GLEngine	_glIndexi_Exec	SAME-FLOW				
-GLEngine	_glIndexi_CompExec	DIFFERENT	5d980	(fn glIndexi_Exec)	stock-only site	
+GLEngine	_glIndexi_CompExec	SAME-FLOW				
 GLEngine	_glIndexiv_Comp	SAME-FLOW				
 GLEngine	_glIndexiv_CompExec	DIFFERENT	5da7c	(fn glIndexiv_Exec)	stock-only site	
 GLEngine	_glIndexs_Comp	SAME-FLOW				
 GLEngine	_glIndexs_Exec	SAME-FLOW				
-GLEngine	_glIndexs_CompExec	DIFFERENT	5db70	(fn glIndexs_Exec)	stock-only site	
+GLEngine	_glIndexs_CompExec	SAME-FLOW				
 GLEngine	_glIndexsv_Comp	SAME-FLOW				
 GLEngine	_glIndexsv_CompExec	DIFFERENT	5dc6c	(fn glIndexsv_Exec)	stock-only site	
 GLEngine	_glIndexub_Comp	SAME-FLOW				
 GLEngine	_glIndexub_Exec	SAME-FLOW				
-GLEngine	_glIndexub_CompExec	DIFFERENT	5dd60	(fn glIndexub_Exec)	stock-only site	
+GLEngine	_glIndexub_CompExec	SAME-FLOW				
 GLEngine	_glIndexubv_Comp	SAME-FLOW				
 GLEngine	_glIndexubv_Exec	SAME-FLOW				
-GLEngine	_glIndexubv_CompExec	DIFFERENT	5de5c	(fn glIndexubv_Exec)	stock-only site	
+GLEngine	_glIndexubv_CompExec	SAME-FLOW				
 GLEngine	_glColorMaterial_Comp	SAME-FLOW				
 GLEngine	_glColorMaterial_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3_ListExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3b_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3b_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3b_CompExec	DIFFERENT	5e194	(fn glSecondaryColor3b_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3b_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3bv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3bv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3bv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3s_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3s_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3s_CompExec	DIFFERENT	5e4e4	(fn glSecondaryColor3s_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3s_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3sv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3sv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3sv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3i_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3i_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3i_CompExec	DIFFERENT	5e81c	(fn glSecondaryColor3i_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3i_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3iv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3iv_Comp	SAME-FLOW				
 GLEngine	_glSecondaryColor3iv_CompExec	SAME-FLOW				
@@ -298,22 +298,22 @@ GLEngine	_glSecondaryColor3dv_Comp	SAME-FLOW
 GLEngine	_glSecondaryColor3dv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ub_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ub_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ub_CompExec	DIFFERENT	5ee98	(fn glSecondaryColor3ub_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3ub_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ubv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ubv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ubv_CompExec	DIFFERENT	5f018	(fn glSecondaryColor3ubv_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3ubv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3us_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3us_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3us_CompExec	DIFFERENT	5f198	(fn glSecondaryColor3us_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3us_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3usv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3usv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3usv_CompExec	DIFFERENT	5f318	(fn glSecondaryColor3usv_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3usv_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ui_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3ui_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3ui_CompExec	DIFFERENT	5f48c	(fn glSecondaryColor3ui_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3ui_CompExec	SAME-FLOW				
 GLEngine	_glSecondaryColor3uiv_Exec	SAME-FLOW				
 GLEngine	_glSecondaryColor3uiv_Comp	SAME-FLOW				
-GLEngine	_glSecondaryColor3uiv_CompExec	DIFFERENT	5f600	(fn glSecondaryColor3uiv_Exec)	stock-only site	
+GLEngine	_glSecondaryColor3uiv_CompExec	SAME-FLOW				
 GLEngine	_glColorTable_CompExec	SAME-FLOW				
 GLEngine	_glColorSubTable_CompExec	SAME-FLOW				
 GLEngine	_glCopyColorTable_ListExec	SAME-FLOW				
@@ -525,7 +525,7 @@ GLEngine	_glMultTransposeMatrixf_Comp	SAME-FLOW
 GLEngine	_glMultTransposeMatrixf_CompExec	SAME-FLOW				
 GLEngine	_glNormal3b_Comp	SAME-FLOW				
 GLEngine	_glNormal3b_Exec	SAME-FLOW				
-GLEngine	_glNormal3b_CompExec	DIFFERENT	77e38	(fn glNormal3b_Exec)	stock-only site	
+GLEngine	_glNormal3b_CompExec	SAME-FLOW				
 GLEngine	_glNormal3bv_Comp	SAME-FLOW				
 GLEngine	_glNormal3bv_Exec	SAME-FLOW				
 GLEngine	_glNormal3bv_CompExec	SAME-FLOW				
@@ -545,7 +545,7 @@ GLEngine	_glNormal3iv_Exec	SAME-FLOW
 GLEngine	_glNormal3iv_CompExec	SAME-FLOW				
 GLEngine	_glNormal3s_Comp	SAME-FLOW				
 GLEngine	_glNormal3s_Exec	SAME-FLOW				
-GLEngine	_glNormal3s_CompExec	DIFFERENT	78734	(fn glNormal3s_Exec)	stock-only site	
+GLEngine	_glNormal3s_CompExec	SAME-FLOW				
 GLEngine	_glNormal3sv_Comp	SAME-FLOW				
 GLEngine	_glNormal3sv_Exec	SAME-FLOW				
 GLEngine	_glNormal3sv_CompExec	SAME-FLOW				
@@ -675,7 +675,7 @@ GLEngine	_glSampleCoverage_Comp	SAME-FLOW
 GLEngine	_glSamplePass_Comp	SAME-FLOW				
 GLEngine	_glSampleCoverage_Exec	SAME-FLOW				
 GLEngine	_glSamplePass_Exec	SAME-FLOW				
-GLEngine	_glSampleCoverage_CompExec	SAME-FLOW				
+GLEngine	_glSampleCoverage_CompExec	DIFFERENT	85f58/97208 (fn glSampleCoverage_Exec)	VALUE:r4	(res (fn glSampleCoverage_Comp) 58802012 1)	(arg 0)
 GLEngine	_glSamplePass_CompExec	DIFFERENT	85f90	(fn glSamplePass_Exec)	stock-only site	
 GLEngine	_glScaled_Comp	SAME-FLOW				
 GLEngine	_glScaled_CompExec	SAME-FLOW				
@@ -802,16 +802,16 @@ GLEngine	_glTexCoord4fv_Comp	SAME-FLOW
 GLEngine	_glTexCoord4fv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord1i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1i_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1i_CompExec	DIFFERENT	940f0	(fn glTexCoord1i_Exec)	stock-only site	
+GLEngine	_glTexCoord1i_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord1iv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1iv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1iv_CompExec	DIFFERENT	941f0	(fn glTexCoord1iv_Exec)	stock-only site	
+GLEngine	_glTexCoord1iv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord2i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2i_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2i_CompExec	DIFFERENT	94324	(fn glTexCoord2i_Exec)	stock-only site	
+GLEngine	_glTexCoord2i_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord2iv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2iv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2iv_CompExec	DIFFERENT	9445c	(fn glTexCoord2iv_Exec)	stock-only site	
+GLEngine	_glTexCoord2iv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord3i_Exec	SAME-FLOW				
 GLEngine	_glTexCoord3i_Comp	SAME-FLOW				
 GLEngine	_glTexCoord3i_CompExec	SAME-FLOW				
@@ -825,16 +825,16 @@ GLEngine	_glTexCoord4iv_Exec	SAME-FLOW
 GLEngine	_glTexCoord4iv_Comp	SAME-FLOW				
 GLEngine	_glTexCoord1s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1s_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1s_CompExec	DIFFERENT	94ba0	(fn glTexCoord1s_Exec)	stock-only site	
+GLEngine	_glTexCoord1s_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord1sv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord1sv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord1sv_CompExec	DIFFERENT	94ca0	(fn glTexCoord1sv_Exec)	stock-only site	
+GLEngine	_glTexCoord1sv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord2s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2s_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2s_CompExec	DIFFERENT	94dd4	(fn glTexCoord2s_Exec)	stock-only site	
+GLEngine	_glTexCoord2s_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord2sv_Exec	SAME-FLOW				
 GLEngine	_glTexCoord2sv_Comp	SAME-FLOW				
-GLEngine	_glTexCoord2sv_CompExec	DIFFERENT	94f0c	(fn glTexCoord2sv_Exec)	stock-only site	
+GLEngine	_glTexCoord2sv_CompExec	SAME-FLOW				
 GLEngine	_glTexCoord3s_Exec	SAME-FLOW				
 GLEngine	_glTexCoord3s_Comp	SAME-FLOW				
 GLEngine	_glTexCoord3s_CompExec	SAME-FLOW				
@@ -897,16 +897,16 @@ GLEngine	_glMultiTexCoord4fv_Comp	SAME-FLOW
 GLEngine	_glMultiTexCoord4fv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1i_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1i_CompExec	DIFFERENT	96638	(fn glMultiTexCoord1i_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord1i_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1iv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1iv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1iv_CompExec	DIFFERENT	96758	(fn glMultiTexCoord1iv_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord1iv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2i_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2i_CompExec	DIFFERENT	968ac	(fn glMultiTexCoord2i_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord2i_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2iv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2iv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2iv_CompExec	DIFFERENT	96a04	(fn glMultiTexCoord2iv_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord2iv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3i_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3i_Comp	SAME-FLOW				
 GLEngine	_glMultiTexCoord3i_CompExec	SAME-FLOW				
@@ -921,16 +921,16 @@ GLEngine	_glMultiTexCoord4iv_Comp	SAME-FLOW
 GLEngine	_glMultiTexCoord4iv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1s_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1s_CompExec	DIFFERENT	971e8	(fn glMultiTexCoord1s_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord1s_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1sv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord1sv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord1sv_CompExec	DIFFERENT	97308	(fn glMultiTexCoord1sv_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord1sv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2s_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2s_CompExec	DIFFERENT	9745c	(fn glMultiTexCoord2s_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord2s_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2sv_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord2sv_Comp	SAME-FLOW				
-GLEngine	_glMultiTexCoord2sv_CompExec	DIFFERENT	975b4	(fn glMultiTexCoord2sv_Exec)	stock-only site	
+GLEngine	_glMultiTexCoord2sv_CompExec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3s_Exec	SAME-FLOW				
 GLEngine	_glMultiTexCoord3s_Comp	SAME-FLOW				
 GLEngine	_glMultiTexCoord3s_CompExec	SAME-FLOW				
@@ -991,7 +991,7 @@ GLEngine	_glTexParameterfv_CompExec	SAME-FLOW
 GLEngine	_glTexParameteri_ListExec	SAME-FLOW				
 GLEngine	_glTexParameteri_Comp	SAME-FLOW				
 GLEngine	_glTexParameteriv_CompExec	DIFFERENT	9e4f4	(fn glTexParameteriv_Comp)	stock-only site	
-GLEngine	_glTexParameteriv_CompExec	DIFFERENT	b2c30	(fn raw_entry_9e4cc)		head-only site
+GLEngine	_glTexParameteriv_CompExec	DIFFERENT	b2c30	(fn raw_entry)		head-only site
 GLEngine	_glTexImage1D_CompExec	SAME-FLOW				
 GLEngine	_glTexImage2D_FlushExec	SAME-FLOW				
 GLEngine	_glTexImage2D_CompExec	SAME-FLOW				
