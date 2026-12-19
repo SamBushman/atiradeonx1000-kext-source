@@ -1,0 +1,4 @@
+stock /Library/ATIRadeonX1000-Rebuilt/stock/libGLProgrammability.dylib base 0x97b7b000 text 794624 bytes; memory words != file: 0 (+0 low-16-bit relocations)
+rebuilt /Users/bushmas/rung3/us_b27c03f7/sbs/libGLProgrammability.dylib base 0x405000 text 950272 bytes; memory words != file: 0 (+142 low-16-bit relocations)
+words differing between the two files' text: 197874 (+ size diff -155648); rebuilt memory equals its own file in 198656 words (high 16 bits), the stock file in 2088
+IDENTITY OK
