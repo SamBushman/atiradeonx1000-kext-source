@@ -1,0 +1,23 @@
+03:10:24 backup in /Users/bushmas/rung3/glslcc/backup_installed_dec19
+e949dab5c217af3837f768e73218e076 /System/Library/Extensions/ATIRadeonX1000GLDriver.bundle/Contents/MacOS/ATIRadeonX1000GLDriver
+82bb02313825fcbdada4cb72bccb5d6c /System/Library/Extensions/ATIRadeonX1000GA.plugin/Contents/MacOS/ATIRadeonX1000GA
+9273dbdd0bf9e224ec022dddf3f0b9d1 /System/Library/Extensions/ATIRadeonX1000VADriver.bundle/Contents/MacOS/ATIRadeonX1000VADriver
+936d37186b5d65b3ba68533b644f112a /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLProgrammability.dylib
+6b3df3d64ef030118eefdd23db4f2a9d /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+602133372b3040fe69277a7668ffc913 /System/Library/Frameworks/OpenGL.framework/Resources/GLEngine.bundle/GLEngine
+03:10:24 backup ok gld_ATIRadeonX1000GLDriver e949dab5c217af3837f768e73218e076
+03:10:24 backup ok ga_ATIRadeonX1000GA 82bb02313825fcbdada4cb72bccb5d6c
+03:10:24 backup ok va_ATIRadeonX1000VADriver 9273dbdd0bf9e224ec022dddf3f0b9d1
+03:10:24 backup ok libGLProgrammability.dylib 936d37186b5d65b3ba68533b644f112a
+03:10:24 backup ok libGL.dylib 6b3df3d64ef030118eefdd23db4f2a9d
+03:10:24 backup ok gleng_GLEngine 602133372b3040fe69277a7668ffc913
+03:10:24 swap -> stock
+swap_us3: userspace set = stock all 6 md5 verified
+03:10:27 ran stock: 172 files, 95 OK
+03:10:27 swap -> head355b
+swap_us3: userspace set = head355b all 6 md5 verified
+03:10:29 ran head355b: 172 files, 97 OK
+03:10:29 restoring gl2
+swap_us3: userspace set = gl2 all 6 md5 verified
+03:10:30 RESTORE VERIFIED: all 6 installed md5 equal the backup (gl2 set)
+03:10:30 done rc stock=0 head=0 restorebad=0

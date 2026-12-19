@@ -54,3 +54,16 @@ G5 ~/rung3/swap_head/head354/ (md5.txt there; `sudo env DRY=1 sh swap_us3.sh hea
 | libGLProgrammability sbs image | e548fc14be7bbd536c97e0477bb6674a | G5 ~/rung3/us_b27c03f7/sbs/ (for the side-by-side differential; d230ada0's sbs is fbb8ab13...) |
 | gld, gleng, ga, va, libGL | 2f9b2c2f..., 3b8fd502..., 82bb0231..., 76ef8913..., 6b3df3d6... | unchanged from head353 |
 Instruction-stream diff d230ada0 -> b27c03f7 (Tools/userspace/image_stream_diff.py; h354/changed_names.txt, d_glp_sbs.tsv, d_glp_inst.tsv): sbs and install-name builds both 1930 functions, SAME 1921, FRAME 2 (`TPoolAllocator::allocate` 104 -> 92 insns, `TAllocation::checkAllocList` 40 -> 32; both now lwz, no lfs/fctiwz as in stock), STREAM 7 (`ParseAggregate`, `addConversion`, `arrayErrorCheck`, `samplerErrorCheck`, `executeInitializer`, `_eval`, `dyld_stub_binding_helper`: 1-9 instructions, a data displacement/label that moved because the text shrank 0x50). The 9 are the changed-function list for the glprog differential rerun.
+
+## Head set head355b (Dec 19, fork G; installed only during the GLSL compile window, then gl2 restored)
+G5 ~/rung3/swap_head/head355b/ (md5.txt there; `sudo env DRY=1 sh swap_us3.sh head355b` verified all 6). = head353 with glprog replaced by the head355b stock-install-name build.
+| file | md5 | source |
+|---|---|---|
+| libGLProgrammability.dylib | 4c846a33a0710927481d24e640c4d227 | G5 ~/rung3/us_81e1eebe/glprog/ (install-name build; the sbs image 610e3a508efc411cb3bf34133e96f9ea in us_81e1eebe/sbs is for fuzz only) |
+| gld_ATIRadeonX1000GLDriver | 2f9b2c2f53797f3867244eb3243ccc31 | ~/rung3/gld_nne4ec8d07/gld_link/ATIRadeonX1000GLDriver_renamed |
+| gleng_GLEngine | 3b8fd50237597d654ac73577a2e6cf29 | ~/rung3/gleng_11fe9981/gleng_link/GLEngine_rebuilt |
+| ga, va, libGL | 82bb02313825fcbdada4cb72bccb5d6c, 76ef8913c42097a402cbe7a4896743c3, 6b3df3d64ef030118eefdd23db4f2a9d | unchanged |
+GLSL compile comparison stock vs head355b: Tests/userspace/glsl_cc/RESULT.md (172 snippets, 165 identical, 7 differences all classified, none a head defect).
+
+## Catch-frame harness (Dec 19, fork G): Tests/userspace/catchframe/
+cov17 (current, ~/rung3/g181_g1/fnfuzz_stubfn_cov17) md5 c6c4a6f9c687102ae0343ac3ede88107 (source fnfuzz_stubfn_cov17.c there; earlier md5s ee04cc8d... / 00adc05a... superseded); libcatchframe.dylib fe8b05461d15960553b6a31737830c79. Rule: catch-frame rows are compared on caught / covout / status / r3, NEVER on trace/digest/call counts across different images (shared eh object list order artifact, README). No pad credit until H ingests under that rule.

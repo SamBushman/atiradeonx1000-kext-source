@@ -1,0 +1,1592 @@
+GL_VENDOR ATI Technologies Inc.
+GL_RENDERER ATI Radeon X1900 OpenGL Engine
+GL_VERSION 1.5 ATI-1.4.19
+GLSL_VERSION 1.10
+== 000_array_decl_index.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 001_array_const_size_expr.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 002_array_float_size.frag fragment
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'a' : array size must be a positive integer 
+c-log-length-param 58
+glerror 0000
+== 003_array_zero_size.frag fragment
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'a' : array size must be a positive integer 
+c-log-length-param 58
+glerror 0000
+== 004_array_negative_size.frag fragment
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'a' : array size must be a positive integer 
+c-log-length-param 58
+glerror 0000
+== 005_array_nonconst_size.frag fragment
+compile ERROR
+c-log-len 104
+c| ERROR: 0:1: '' : constant expression required 
+c| ERROR: 0:1: 'a' : array size must be a positive integer 
+c-log-length-param 105
+glerror 0000
+== 006_array_of_array.frag fragment
+compile ERROR
+c-log-len 101
+c| ERROR: 0:1: '[' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 102
+glerror 0000
+== 007_array_uniform_vec4.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u[0] size 4 type 8b52 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 008_array_uniform_dyn_index.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform u[0] size 4 type 8b52 loc 0
+uniform i size 1 type 1404 loc 4
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 009_array_const_index_oob.frag fragment
+compile ERROR
+c-log-len 48
+c| ERROR: 0:1: '[' :  array index out of range '3'
+c-log-length-param 49
+glerror 0000
+== 010_array_negative_index.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 011_array_init_constructor.frag fragment
+compile ERROR
+c-log-len 101
+c| ERROR: 0:1: '=' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 102
+glerror 0000
+== 012_array_length_method.frag fragment
+compile ERROR
+c-log-len 255
+c| ERROR: 0:1: '.' : cannot apply dot operator to an array 
+c| ERROR: 0:1: 'length' :  field selection requires structure, vector, or matrix on left hand side 
+c| ERROR: 0:1: '(' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 256
+glerror 0000
+== 013_array_redeclare_size.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 83
+l| ERROR: Fragment shader reads varying 'v[1]' which is not written by vertex shader.
+glerror 0000
+== 015_array_param.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 016_array_in_struct.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 017_array_struct_array.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 018_array_matrix_col.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 019_array_vec_index.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 020_array_vec_const_oob.frag fragment
+compile ERROR
+c-log-len 52
+c| ERROR: 0:1: '[' :  field selection out of range '3'
+c-log-length-param 53
+glerror 0000
+== 021_array_texcoord_builtin.frag fragment
+compile ERROR
+c-log-len 207
+c| ERROR: 0:1: 's' : undeclared identifier 
+c| ERROR: 0:1: 'texture2D' : no matching overloaded function found 
+c| ERROR: 0:1: 'assign' :  cannot convert from 'const float' to 'FragColor 4-component vector of float'
+c-log-length-param 208
+glerror 0000
+== 022_init_scalar_nonconst.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 023_init_const_qualifier.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 024_init_const_expr.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 025_init_const_nonconst_rhs.frag fragment
+compile ERROR
+c-log-len 59
+c| ERROR: 0:1: '=' :  assigning non-constant to 'const float'
+c-log-length-param 60
+glerror 0000
+== 026_init_const_type_mismatch.frag fragment
+compile ERROR
+c-log-len 66
+c| ERROR: 0:1: 'const' :  non-matching types for const initializer  
+c-log-length-param 67
+glerror 0000
+== 027_init_int_from_float.frag fragment
+compile ERROR
+c-log-len 62
+c| ERROR: 0:1: '=' :  cannot convert from 'const float' to 'int'
+c-log-length-param 63
+glerror 0000
+== 028_init_vec_ctor.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 029_init_vec_scalar_ctor.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 030_init_vec_too_few.frag fragment
+compile ERROR
+c-log-len 71
+c| ERROR: 0:1: 'constructor' : not enough data provided for construction 
+c-log-length-param 72
+glerror 0000
+== 031_init_vec_too_many.frag fragment
+compile ERROR
+c-log-len 48
+c| ERROR: 0:1: 'constructor' : too many arguments 
+c-log-length-param 49
+glerror 0000
+== 032_init_mat_diag.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 033_init_mat_columns.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 034_init_mat_from_mat.frag fragment
+compile ERROR
+c-log-len 71
+c| ERROR: 0:1: 'constructor' : constructing matrix from matrix (reserved)
+c-log-length-param 72
+glerror 0000
+== 035_init_struct_ctor.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 036_init_struct_copy.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 037_init_struct_wrong_args.frag fragment
+compile ERROR
+c-log-len 108
+c| ERROR: 0:1: 'constructor' : Number of constructor parameters does not match the number of structure fields 
+c-log-length-param 109
+glerror 0000
+== 038_init_global_nonconst_fn.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 039_init_redefinition.frag fragment
+compile ERROR
+c-log-len 32
+c| ERROR: 0:1: 'x' : redefinition 
+c-log-length-param 33
+glerror 0000
+== 040_init_reserved_name.frag fragment
+compile ERROR
+c-log-len 88
+c| ERROR: 0:1: 'gl_' : reserved built-in name 
+c| ERROR: 0:1: 'gl_x' : undeclared identifier 
+c-log-length-param 89
+glerror 0000
+== 041_init_double_underscore.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 042_init_void_var.frag fragment
+compile ERROR
+c-log-len 46
+c| ERROR: 0:1: 'v' : illegal use of type 'void' 
+c-log-length-param 47
+glerror 0000
+== 043_init_bool.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 044_init_int_to_float_ctor.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 045_init_const_struct.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 046_init_const_array_elem.frag fragment
+compile ERROR
+c-log-len 59
+c| ERROR: 0:1: '=' :  assigning non-constant to 'const float'
+c-log-length-param 60
+glerror 0000
+== 047_init_sampler_init.frag fragment
+compile ERROR
+c-log-len 68
+c| ERROR: 0:1: 'uniform' :  cannot initialize this type of qualifier  
+c-log-length-param 69
+glerror 0000
+== 048_init_swizzle.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 049_init_swizzle_bad.frag fragment
+compile ERROR
+c-log-len 55
+c| ERROR: 0:1: 'z' : vector field selection out of range 
+c-log-length-param 56
+glerror 0000
+== 050_agg_vec_arith.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 051_agg_mat_vec.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform m size 1 type 8b5c loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 052_agg_vec_mat.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform m size 1 type 8b5c loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 053_agg_mat_mat.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b5b loc 0
+uniform b size 1 type 8b5b loc 3
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 054_agg_type_mismatch.frag fragment
+compile ERROR
+c-log-len 332
+c| ERROR: 0:1: '+' :  wrong operand types  no operation '+' exists that takes a left-hand operand of type '3-component vector of float' and a right operand of type '4-component vector of float' (or there is no acceptable conversion)
+c| ERROR: 0:1: '=' :  cannot convert from '3-component vector of float' to '4-component vector of float'
+c-log-length-param 333
+glerror 0000
+== 055_agg_int_float_mix.frag fragment
+compile ERROR
+c-log-len 240
+c| ERROR: 0:1: '+' :  wrong operand types  no operation '+' exists that takes a left-hand operand of type 'int' and a right operand of type 'float' (or there is no acceptable conversion)
+c| ERROR: 0:1: '=' :  cannot convert from 'int' to 'float'
+c-log-length-param 241
+glerror 0000
+== 056_agg_compare_vec.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 057_agg_compare_bad.frag fragment
+compile ERROR
+c-log-len 230
+c| ERROR: 0:1: '<' :  wrong operand types  no operation '<' exists that takes a left-hand operand of type '3-component vector of float' and a right operand of type '3-component vector of float' (or there is no acceptable conversion)
+c-log-length-param 231
+glerror 0000
+== 058_agg_ternary.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 059_agg_ternary_mismatch.frag fragment
+compile ERROR
+c-log-len 306
+c| ERROR: 0:1: ':' :  wrong operand types  no operation ':' exists that takes a left-hand operand of type 'const float' and a right operand of type 'const 2-component vector of float' (or there is no acceptable conversion)
+c| ERROR: 0:1: '=' :  cannot convert from 'const 2-component vector of float' to 'float'
+c-log-length-param 307
+glerror 0000
+== 060_agg_assign_ops.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 061_agg_incdec.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 062_agg_logic_ops.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b56 loc 0
+uniform b size 1 type 8b56 loc 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 063_agg_logic_bad.frag fragment
+compile ERROR
+c-log-len 201
+c| ERROR: 0:1: '&&' :  wrong operand types  no operation '&&' exists that takes a left-hand operand of type 'uniform float' and a right operand of type 'const bool' (or there is no acceptable conversion)
+c-log-length-param 202
+glerror 0000
+== 064_agg_lvalue_swizzle_dup.frag fragment
+compile ERROR
+c-log-len 77
+c| ERROR: 0:1: 'assign' :  l-value of swizzle cannot have duplicate components 
+c-log-length-param 78
+glerror 0000
+== 065_agg_lvalue_const.frag fragment
+compile ERROR
+c-log-len 64
+c| ERROR: 0:1: 'assign' :  l-value required (can't modify a const)
+c-log-length-param 65
+glerror 0000
+== 066_agg_lvalue_uniform.frag fragment
+compile ERROR
+c-log-len 70
+c| ERROR: 0:1: 'assign' :  l-value required "u" (can't modify a uniform)
+c-log-length-param 71
+glerror 0000
+== 067_agg_lvalue_varying_frag.frag fragment
+compile ERROR
+c-log-len 70
+c| ERROR: 0:1: 'assign' :  l-value required "v" (can't modify a varying)
+c-log-length-param 71
+glerror 0000
+== 068_agg_comma.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 069_agg_struct_member.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 070_agg_struct_eq.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 071_agg_const_fold.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 072_agg_divide_zero_const.frag fragment
+compile OK
+c-log-len 59
+c| WARNING: 0:1: Divide by zero error during constant folding
+c-log-length-param 60
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 073_err_undeclared.frag fragment
+compile ERROR
+c-log-len 50
+c| ERROR: 0:1: 'undeclared' : undeclared identifier 
+c-log-length-param 51
+glerror 0000
+== 074_err_undefined_function.frag fragment
+compile ERROR
+c-log-len 68
+c| ERROR: 0:1: 'undefined_fn' : no matching overloaded function found 
+c-log-length-param 69
+glerror 0000
+== 075_err_missing_main.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 62
+l| ERROR: No 'main()' function found in linked fragment shaders.
+glerror 0000
+== 076_err_main_args.frag fragment
+compile ERROR
+c-log-len 60
+c| ERROR: 0:1: 'main' : function cannot take any parameter(s) 
+c-log-length-param 61
+glerror 0000
+== 077_err_syntax_missing_semicolon.frag fragment
+compile ERROR
+c-log-len 112
+c| ERROR: 0:1: 'gl_FragColor' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 113
+glerror 0000
+== 078_err_unbalanced_brace.frag fragment
+compile ERROR
+c-log-len 114
+c| ERROR: 0:2: 'pre-mature EOF' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 115
+glerror 0000
+== 079_err_return_type.frag fragment
+compile ERROR
+c-log-len 62
+c| ERROR: 0:1: 'return' : function return is not matching type: 
+c-log-length-param 63
+glerror 0000
+== 080_err_missing_return.frag fragment
+compile ERROR
+c-log-len 52
+c| ERROR: 0:1: 'f' : function does not return a value 
+c-log-length-param 53
+glerror 0000
+== 081_err_void_return_value.frag fragment
+compile ERROR
+c-log-len 60
+c| ERROR: 0:1: 'return' : void function cannot return a value 
+c-log-length-param 61
+glerror 0000
+== 082_err_arg_count.frag fragment
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'f' : no matching overloaded function found 
+c-log-length-param 58
+glerror 0000
+== 083_err_arg_type.frag fragment
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'f' : no matching overloaded function found 
+c-log-length-param 58
+glerror 0000
+== 084_err_redefine_function.frag fragment
+compile ERROR
+c-log-len 47
+c| ERROR: 0:1: 'f' : function already has a body 
+c-log-length-param 48
+glerror 0000
+== 085_err_recursion.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 087_err_write_gl_fragcoord.frag fragment
+compile ERROR
+c-log-len 84
+c| ERROR: 0:1: 'assign' :  l-value required "gl_FragCoord" (can't modify gl_FragCoord)
+c-log-length-param 85
+glerror 0000
+== 088_err_write_both_fragcolor_fragdata.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 089_err_sampler_assign.frag fragment
+compile ERROR
+c-log-len 157
+c| ERROR: 0:1: 'assign' :  l-value required "a" (can't modify a uniform)
+c| ERROR: 0:1: 'assign' :  cannot convert from 'uniform sampler2D' to 'uniform sampler2D'
+c-log-length-param 158
+glerror 0000
+== 090_err_sampler_local.frag fragment
+compile ERROR
+c-log-len 52
+c| ERROR: 0:1: 'sampler2D' : samplers must be uniform 
+c-log-length-param 53
+glerror 0000
+== 091_err_attribute_in_fragment.frag fragment
+compile ERROR
+c-log-len 62
+c| ERROR: 0:1: 'attribute' :  supported in vertex shaders only  
+c-log-length-param 63
+glerror 0000
+== 093_err_uniform_in_param.frag fragment
+compile ERROR
+c-log-len 69
+c| ERROR: 0:1: 'uniform' : qualifier not allowed on function parameter 
+c-log-length-param 70
+glerror 0000
+== 094_err_break_outside_loop.frag fragment
+compile ERROR
+c-log-len 56
+c| ERROR: 0:1: '' : break statement only allowed in loops 
+c-log-length-param 57
+glerror 0000
+== 095_err_continue_outside_loop.frag fragment
+compile ERROR
+c-log-len 59
+c| ERROR: 0:1: '' : continue statement only allowed in loops 
+c-log-length-param 60
+glerror 0000
+== 096_err_if_nonbool.frag fragment
+compile ERROR
+c-log-len 46
+c| ERROR: 0:1: '' : boolean expression expected 
+c-log-length-param 47
+glerror 0000
+== 097_err_precision_unknown.frag fragment
+compile ERROR
+c-log-len 109
+c| ERROR: 0:1: 'precision' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 110
+glerror 0000
+== 098_err_version_directive_high.frag fragment
+compile ERROR
+c-log-len 54
+c| ERROR: 0:1: '' :  Version number not supported by GL2
+c-log-length-param 55
+glerror 0000
+== 099_err_pragma_unknown.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 100_err_extension_unsupported_require.frag fragment
+compile ERROR
+c-log-len 58
+c| ERROR: 0:1: '' :  extension 'GL_FOO_bar' is not supported
+c-log-length-param 59
+glerror 0000
+== 101_err_extension_enable_unsupported.frag fragment
+compile OK
+c-log-len 54
+c| WARNING: 0:1: extension 'GL_FOO_bar' is not supported
+c-log-length-param 55
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 102_err_preproc_define_misuse.frag fragment
+compile ERROR
+c-log-len 45
+c| ERROR: 0:2: '' :   Too many args in Macro  A
+c-log-length-param 46
+glerror 0000
+== 103_err_preproc_unterminated_if.frag fragment
+compile ERROR
+c-log-len 67
+c| ERROR: 0:3: '' : syntax error #endif missing!! Compilation stopped
+c-log-length-param 68
+glerror 0000
+== 104_err_preproc_error_directive.frag fragment
+compile ERROR
+c-log-len 29
+c| ERROR: 0:1: '' :   stop here
+c-log-length-param 30
+glerror 0000
+== 105_err_preproc_line_expr.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 106_bi_trig.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 107_bi_exp.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 108_bi_common.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 8b51 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 109_bi_geometric.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b51 loc 0
+uniform b size 1 type 8b51 loc 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 110_bi_geometric_more.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b51 loc 0
+uniform b size 1 type 8b51 loc 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 111_bi_matrix_comp.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b5b loc 0
+uniform b size 1 type 8b5b loc 3
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 112_bi_relational.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b51 loc 0
+uniform b size 1 type 8b51 loc 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 113_bi_relational_ok.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 1
+uniform a size 1 type 8b51 loc 0
+uniform b size 1 type 8b51 loc 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 114_bi_texture.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 4 active-attributes 1
+uniform s size 1 type 8b5e loc 0
+uniform c size 1 type 8b60 loc 1
+uniform t3 size 1 type 8b5f loc 2
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate ERROR
+glerror 0000
+== 115_bi_texture_bias.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform s size 1 type 8b5e loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 117_bi_texture_lod_fragment.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform s size 1 type 8b5e loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 118_bi_derivatives.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 80
+l| ERROR: Fragment shader reads varying 'v' which is not written by vertex shader.
+glerror 0000
+== 120_bi_noise.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 8b50 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 122_bi_ftransform_fragment.frag fragment
+compile ERROR
+c-log-len 167
+c| ERROR: 0:1: 'ftransform' : no matching overloaded function found 
+c| ERROR: 0:1: 'assign' :  cannot convert from 'const float' to 'FragColor 4-component vector of float'
+c-log-length-param 168
+glerror 0000
+== 123_bi_wrong_arity.frag fragment
+compile ERROR
+c-log-len 59
+c| ERROR: 0:1: 'sin' : no matching overloaded function found 
+c-log-length-param 60
+glerror 0000
+== 124_bi_wrong_type.frag fragment
+compile ERROR
+c-log-len 59
+c| ERROR: 0:1: 'sin' : no matching overloaded function found 
+c-log-length-param 60
+glerror 0000
+== 125_bi_builtin_vars_frag.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 127_bi_builtin_state.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 6 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+uniform gl_FrontMaterial.diffuse size 1 type 8b52 loc -1
+uniform gl_LightSource[0].diffuse size 1 type 8b52 loc -1
+uniform gl_LightModel.ambient size 1 type 8b52 loc -1
+uniform gl_TextureEnvColor[0] size 1 type 8b52 loc -1
+uniform gl_Fog.color size 1 type 8b52 loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 128_bi_builtin_max_consts.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 131_decl_attribute_in_fragment.frag fragment
+compile ERROR
+c-log-len 62
+c| ERROR: 0:1: 'attribute' :  supported in vertex shaders only  
+c-log-length-param 63
+glerror 0000
+== 133_decl_varying_frag_read.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 160
+l| ERROR: Fragment shader reads varying 'c' which is not written by vertex shader.
+l| ERROR: Fragment shader reads varying 't' which is not written by vertex shader.
+glerror 0000
+== 139_decl_uniform_types.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 10 active-attributes 1
+uniform a size 1 type 1406 loc 0
+uniform b size 1 type 8b50 loc 1
+uniform c size 1 type 8b51 loc 2
+uniform d size 1 type 8b52 loc 3
+uniform m2 size 1 type 8b5a loc 4
+uniform m3 size 1 type 8b5b loc 6
+uniform m4 size 1 type 8b5c loc 9
+uniform e size 1 type 8b56 loc 13
+uniform i size 1 type 1404 loc 14
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 140_decl_uniform_samplers.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 7 active-attributes 1
+uniform s1 size 1 type 8b5d loc 0
+uniform s2 size 1 type 8b5e loc 1
+uniform s3 size 1 type 8b5f loc 2
+uniform sc size 1 type 8b60 loc 3
+uniform sh1 size 1 type 8b61 loc 4
+uniform sh2 size 1 type 8b62 loc 5
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate ERROR
+glerror 0000
+== 141_decl_uniform_struct.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 142_decl_uniform_mismatch_stage.frag fragment
+compile ERROR
+c-log-len 124
+c| ERROR: 0:1: 'u' : redefinition 
+c| ERROR: 0:1: 'x' :  field selection requires structure, vector, or matrix on left hand side 
+c-log-length-param 125
+glerror 0000
+== 143_decl_const_param_qualifiers.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 144_decl_out_param_const_arg.frag fragment
+compile ERROR
+c-log-len 152
+c| ERROR: 0:1: 'assign' :  l-value required (can't modify a const)
+c| ERROR: 0:1: 'Error' : Constant value cannot be passed for 'out' or 'inout' parameters. 
+c-log-length-param 153
+glerror 0000
+== 145_decl_function_prototype.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 146_decl_function_overload.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 147_decl_function_overload_ambig.frag fragment
+compile ERROR
+c-log-len 182
+c| ERROR: 0:1: 'int' : overloaded functions must have the same return type 
+c| ERROR: 0:1: 'f' : function already has a body 
+c| ERROR: 0:1: 'return' : function return is not matching type: 
+c-log-length-param 183
+glerror 0000
+== 148_decl_struct_nested.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 149_decl_struct_redefinition.frag fragment
+compile ERROR
+c-log-len 101
+c| ERROR: 0:1: 'A' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 102
+glerror 0000
+== 150_decl_struct_empty.frag fragment
+compile ERROR
+c-log-len 101
+c| ERROR: 0:1: '}' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 102
+glerror 0000
+== 151_decl_struct_sampler_member.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 152_decl_qualifier_order.frag fragment
+compile ERROR
+c-log-len 47
+c| ERROR: 0:1: 'const' : syntax error parse error
+c-log-length-param 48
+glerror 0000
+== 153_decl_global_const_unused_array.frag fragment
+compile ERROR
+c-log-len 165
+c| ERROR: 0:1: 'const float' : cannot declare arrays of this type 
+c| ERROR: 0:1: '=' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 166
+glerror 0000
+== 154_flow_if_else.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 155_flow_for_const.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 156_flow_for_break_continue.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 157_flow_for_float_index.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 158_flow_for_uniform_bound.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform n size 1 type 1404 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 159_flow_while.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 160_flow_do_while.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 161_flow_nested_loops.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 162_flow_loop_scope.frag fragment
+compile ERROR
+c-log-len 41
+c| ERROR: 0:1: 'i' : undeclared identifier 
+c-log-length-param 42
+glerror 0000
+== 163_flow_infinite.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 164_flow_discard.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 165_flow_return_early.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 166_flow_function_calls.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 167_flow_function_out.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 170_flow_long_expression.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 171_flow_many_locals.frag fragment
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 2 active-attributes 1
+uniform u size 1 type 1406 loc 0
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 014_array_implicit_grow.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 166
+l| WARNING: Vertex shader writes varying 'v[0]' which is not read by fragment shader.
+l| WARNING: Vertex shader writes varying 'v[3]' which is not read by fragment shader.
+active-uniforms 0 active-attributes 0
+validate OK
+glerror 0000
+== 086_err_discard_in_vertex.vert vertex
+compile ERROR
+c-log-len 62
+c| ERROR: 0:1: 'discard' :  supported in fragment shaders only  
+c-log-length-param 63
+glerror 0000
+== 092_err_varying_int.vert vertex
+compile ERROR
+c-log-len 47
+c| ERROR: 0:1: 'varying' : cannot be bool or int 
+c-log-length-param 48
+glerror 0000
+== 116_bi_texture_lod_vertex.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 151
+l| ERROR: Implementation limit of 0 active vertex shader samplers (e.g., maximum number of supported image units) exceeded, vertex shader uses 1 samplers
+glerror 0000
+== 119_bi_derivatives_vertex.vert vertex
+compile ERROR
+c-log-len 60
+c| ERROR: 0:1: 'dFdx' : no matching overloaded function found 
+c-log-length-param 61
+glerror 0000
+== 121_bi_ftransform.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 126_bi_builtin_vars_vert.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 3 active-attributes 4
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+uniform gl_Fog.start size 1 type 1406 loc -1
+uniform gl_ModelViewMatrix size 1 type 8b5c loc -1
+attrib gl_Vertex size 1 type 8b52
+attrib gl_Color size 1 type 8b52
+attrib gl_SecondaryColor size 1 type 8b52
+attrib gl_MultiTexCoord0 size 1 type 8b52
+validate OK
+glerror 0000
+== 129_decl_attribute_types.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 0 active-attributes 5
+attrib m size 1 type 8b5c
+attrib d size 1 type 8b52
+attrib a size 1 type 1406
+attrib b size 1 type 8b50
+attrib c size 1 type 8b51
+validate OK
+glerror 0000
+== 130_decl_attribute_int.vert vertex
+compile ERROR
+c-log-len 49
+c| ERROR: 0:1: 'attribute' : cannot be bool or int 
+c-log-length-param 50
+glerror 0000
+== 132_decl_varying_pair.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 160
+l| WARNING: Vertex shader writes varying 'c' which is not read by fragment shader.
+l| WARNING: Vertex shader writes varying 't' which is not read by fragment shader.
+active-uniforms 1 active-attributes 3
+uniform gl_ModelViewProjectionMatrix size 1 type 8b5c loc -1
+attrib gl_Color size 1 type 8b52
+attrib gl_MultiTexCoord0 size 1 type 8b52
+attrib gl_Vertex size 1 type 8b52
+validate OK
+glerror 0000
+== 134_decl_varying_mat.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 80
+l| WARNING: Vertex shader writes varying 'm' which is not read by fragment shader.
+active-uniforms 0 active-attributes 0
+validate OK
+glerror 0000
+== 135_decl_varying_struct.vert vertex
+compile ERROR
+c-log-len 57
+c| ERROR: 0:1: 'varying' : cannot be used with a structure 
+c-log-length-param 58
+glerror 0000
+== 136_decl_varying_bool.vert vertex
+compile ERROR
+c-log-len 47
+c| ERROR: 0:1: 'varying' : cannot be bool or int 
+c-log-length-param 48
+glerror 0000
+== 137_decl_varying_invariant.vert vertex
+compile ERROR
+c-log-len 109
+c| ERROR: 0:1: 'invariant' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 110
+glerror 0000
+== 138_decl_invariant_gl_position.vert vertex
+compile ERROR
+c-log-len 109
+c| ERROR: 0:1: 'invariant' : syntax error parse error
+c| ERROR: Parser found no code to compile in source strings.
+c-log-length-param 110
+glerror 0000
+== 168_flow_vertex_loop_attr.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link OK
+l-log-len 0
+active-uniforms 1 active-attributes 1
+uniform w[0] size 4 type 8b52 loc 0
+attrib p size 1 type 8b52
+validate OK
+glerror 0000
+== 169_flow_vertex_texture_fetch.vert vertex
+compile OK
+c-log-len 0
+c-log-length-param 0
+link ERROR
+l-log-len 151
+l| ERROR: Implementation limit of 0 active vertex shader samplers (e.g., maximum number of supported image units) exceeded, vertex shader uses 1 samplers
+glerror 0000

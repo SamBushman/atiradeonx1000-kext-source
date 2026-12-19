@@ -1,0 +1,7 @@
+011_array_init_constructor.frag	array	error text differs	info-log wording only (both ERROR)
+012_array_length_method.frag	array	error text differs	info-log wording only (both ERROR)
+069_agg_struct_member.frag	aggregate	uniform/attrib/validate list differs	uniform list differs (compile same)
+137_decl_varying_invariant.vert	decl	compile ERROR->OK; link -->OK; uniform/attrib/validate list differs	MISMATCH vs manifest: expect=OK expect120=OK
+138_decl_invariant_gl_position.vert	decl	compile ERROR->OK; link -->OK; uniform/attrib/validate list differs	MISMATCH vs manifest: expect=OK expect120=OK
+141_decl_uniform_struct.frag	decl	uniform/attrib/validate list differs	uniform list differs (compile same)
+153_decl_global_const_unused_array.frag	decl	error text differs	info-log wording only (both ERROR)
