@@ -1213,6 +1213,13 @@ def main():
     if '--true-extent' in a:
         sys.path.insert(0, os.path.expanduser('~/g5logs/proof_ledger/wt/Tools/userspace'))
         import proof_cov
+        _sw0 = proof_cov.switch_targets      # extent walk: also follow constant-index PIC jumps (one live arm)
+        def _sw1(w, st, pc):
+            r = _sw0(w, st, pc)
+            if r is not None: return r
+            t = const_switch(w, st, pc)
+            return [t] if t is not None else None
+        proof_cov.switch_targets = _sw1
         for l_ in open(a[a.index('--true-extent') + 1]):
             q_ = l_.rstrip('\n').split('\t')
             if len(q_) >= 6 and not q_[0].startswith('#') and q_[5] in ('TRUNCATED', 'OVERLAP'):
@@ -1290,6 +1297,7 @@ def main():
                         seen_ = proof_cov.cfg(words_, sa, want_seen=True)[2]
                         if seen_: tsize = max(seen_) + 4 - sa if cls_ == 'OVERLAP' else max(size, max(seen_) + 4 - sa)
                         if tsize != size: TRUEEXT_LOG.append((corp, name, cls_, size, tsize))
+                if os.environ.get('CF_DEBUG') == name: sys.stderr.write('DEBUG %s sa=%x tsize=%x ha=%x\n' % (name, sa, tsize, ha))
                 AS_ = Analyzer(S, sres); Sa = AS_.run(sa, sa + tsize)
                 hend = H.fn_extent(ha, tsize * 3);
                 hhi_ = min(hend, ha + max(tsize * 6, 0x200))
@@ -1313,6 +1321,8 @@ def main():
                 for s_ in Sa:
                     if s_.callee[0] == 'fn' and s_.callee != h_.callee and {nn_n(x) for x in s_.names} & {nn_n(x) for x in h_.names}: h_.callee = s_.callee; break
             if ROWHOOK is not None: ROWHOOK(corp, name, S, H, AS_, AH_, Sa, Ha, sres, hres)
+            if os.environ.get('CF_DEBUG') == name:
+                for x_ in Sa + Ha: sys.stderr.write('SITE %x %s r4=%s\n' % (x_.addr, x_.callee, x_.regs.get('r4')))
             v, det = pair_function(Sa, Ha, AS_.stores, AH_.stores)
             nphi, badphi = phi_update_check(Sa, Ha, AS_.phiu, AH_.phiu) if v in ('SAME-FLOW',) else (0, [])
             if badphi: v = 'UNRESOLVED'; det = det + [('UNRESOLVED', 'phi', 'UNRESOLVED:phi-update', 'loop %s %s %s' % x, '') for x in badphi[:3]]

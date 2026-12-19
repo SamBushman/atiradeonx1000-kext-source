@@ -1,0 +1,2 @@
+rev16 (fork F, Dec 19): callflow with PHIU leaf fix + head_start + 0x400 true-extent window + const_switch (constant-index PIC jump `lwz/add/mtctr/bctr`, one live arm; also used by the true-extent walk). Run with PYTHONHASHSEED=0; two identical runs gave 0 differing rows. WITHOUT a fixed seed, verdicts of ~10 rows flip between runs (frozenset ordering in sel/loop forms) - treat SAME-LOOP/UNRESOLVED flips as noise until the tool is made order-independent.
+CHANGED_rev13_to_rev16.tsv = verdict changes vs rev13 (16 rows).
