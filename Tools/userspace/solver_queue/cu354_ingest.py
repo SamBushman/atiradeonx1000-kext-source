@@ -28,6 +28,7 @@ def cnt(path):
     return sum(1 for l in t if l.startswith('DT')),sum(1 for l in t if l.startswith(('AT','DT')))
 fn=collections.defaultdict(lambda:{'hit':set(),'hit_ns':set(),'stub':set(),'ev':[],'normal':0,'rows':[],'typ':None,'lid':None})
 diag=[]
+open('unhit_blocks.tsv','w').close()
 ALIAS={l.rstrip('\n').split('\t')[1]:l.split('\t')[0] for l in open(D+'alias.map') if '\t' in l}
 for idf in sorted(glob.glob(D+'out_cu/*.id')):
     id_=os.path.basename(idf)[:-3]
@@ -126,6 +127,7 @@ for (r,t),f in fn.items():
     miss=sorted(b-f['hit'])
     if f['normal']==0: miss=miss+['NO-NORMAL-TRIAL']
     res.append((r,t,len(f['hit']&b),len(b),miss[:6],f['normal']))
+    if miss: open('unhit_blocks.tsv','a').write('%s\t%s\t%s\t%d\t%s\n'%(r,t,f['lid'],len(miss),','.join(sorted(miss))))
     if not miss and (r not in CRED):
         cand[(r,t)]=f
 # stub fixpoint

@@ -1,0 +1,60 @@
+=== _eval 97b86cb4 +860  unhit 20
+97b86cfc | 97b86cf8 bne cr7, 0x97b86db4 [fallthru] <- 97b86cf4 cmpw cr7, r3, r2
+97b86d24 | 97b86d20 after call 
+97b86d30 | 97b86d2c bne cr7, 0x97b86d50 [fallthru] <- 97b86d24 cmpwi cr7, r3, 0x28
+97b86d4c | 97b86d48 after call 
+97b86d50 | 97b86d2c bne cr7, 0x97b86d50 [taken] <- 97b86d24 cmpwi cr7, r3, 0x28
+97b86d58 | 97b86d54 bne cr7, 0x97b86fdc [fallthru] <- 97b86d50 cmpwi cr7, r30, 0x10e
+97b86d6c | 97b86d68 after call 0x97c1e3c0
+97b86d74 | 97b86d70 beq 0x97b86d84 [fallthru] <- 97b86d6c or. r3, r3, r3
+97b86d80 | 97b86d7c bne 0x97b86d84 [fallthru] <- 97b86d78 andis. r2, r0, 0x4000
+97b86d84 | 97b86d70 beq 0x97b86d84 [taken] <- 97b86d6c or. r3, r3, r3 ; 97b86d7c bne 0x97b86d84 [taken] <- 97b86d78 andis. r2, r0, 0x4000
+97b86da4 | 97b86da0 after call 
+97b86db0 | 97b86dac beq cr7, 0x97b86f0c [fallthru] <- 97b86da4 cmpwi cr7, r24, 0
+97b86dc4 | 97b86dc0 beq cr7, 0x97b86fdc [fallthru] <- 97b86dbc cmpwi cr7, r3, 0
+97b86de4 | 97b86de0 after call 
+97b86e78 | 97b86e74 bne cr7, 0x97b86fdc [fallthru] <- 97b86e70 cmpwi cr7, r30, 0x29
+97b86fb0 | 97b86fac after call 0x97b86cb4
+97b86fc8 | 97b86fc4 after call 
+97b86fd8 | 97b86fd4 beq cr7, 0x97b86f2c [fallthru] <- 97b86fd0 cmpwi cr7, r0, 0
+97b86fdc | 97b86d54 bne cr7, 0x97b86fdc [taken] <- 97b86d50 cmpwi cr7, r30, 0x10e ; 97b86dc0 beq cr7, 0x97b86fdc [taken] <- 97b86dbc cmpwi cr7, r3, 0 ; 97b86e74 bne cr7, 0x97b86fdc [taken] <- 97b86e70 cmpwi cr7, r30, 0x29 ; 97b86eac b 0x97b86fdc [taken] <- 97b86e9c cmpw cr7, r2, r30 ; 97b86eb4 blt 0x97b86fdc [taken] <- 97b86eb0 cmpwi r29, 0
+97b86fe8 | 97b86fe4 after call 0x97c1e460
+=== ParseAggregate 97b99398 +1172  unhit 38
+97b993dc | 97b993d8 beq cr7, 0x97b995a0 [fallthru] <- 97b993d4 cmpwi cr7, r0, 0x25
+97b993ec | 97b993e8 after call 0x97c1ee00
+97b99418 | 97b99414 after call 0x97c1df80
+97b9942c | 97b99438 bne 0x97b9942c [taken] <- ?
+97b9943c | 97b99438 bne 0x97b9942c [fallthru] <- ?
+97b99444 | 97b99440 bgt cr7, 0x97b9944c [fallthru] <- 97b9943c cmpwi cr7, r2, 0
+97b9944c | 97b99440 bgt cr7, 0x97b9944c [taken] <- 97b9943c cmpwi cr7, r2, 0 ; 97b99448 after call 0x97c1e8a0
+97b99464 | 97b99460 after call 
+97b995d4 | no static pred (switch/jump table or after unconditional)
+97b995ec | no static pred (switch/jump table or after unconditional)
+97b99604 | no static pred (switch/jump table or after unconditional)
+97b99618 | no static pred (switch/jump table or after unconditional)
+97b99630 | no static pred (switch/jump table or after unconditional)
+97b99640 | no static pred (switch/jump table or after unconditional)
+97b99648 | no static pred (switch/jump table or after unconditional)
+97b9964c | no static pred (switch/jump table or after unconditional)
+97b99654 | no static pred (switch/jump table or after unconditional)
+97b99680 | no static pred (switch/jump table or after unconditional)
+97b9969c | no static pred (switch/jump table or after unconditional)
+97b996b8 | no static pred (switch/jump table or after unconditional)
+97b996c8 | no static pred (switch/jump table or after unconditional)
+97b996e4 | no static pred (switch/jump table or after unconditional)
+97b996f0 | no static pred (switch/jump table or after unconditional)
+97b99700 | no static pred (switch/jump table or after unconditional)
+97b99708 | no static pred (switch/jump table or after unconditional)
+97b99718 | no static pred (switch/jump table or after unconditional)
+97b99730 | no static pred (switch/jump table or after unconditional)
+97b99748 | no static pred (switch/jump table or after unconditional)
+97b99768 | no static pred (switch/jump table or after unconditional)
+97b9977c | no static pred (switch/jump table or after unconditional)
+97b99794 | no static pred (switch/jump table or after unconditional)
+97b9979c | no static pred (switch/jump table or after unconditional)
+97b997a8 | no static pred (switch/jump table or after unconditional)
+97b997ac | no static pred (switch/jump table or after unconditional)
+97b997c8 | no static pred (switch/jump table or after unconditional)
+97b997dc | no static pred (switch/jump table or after unconditional)
+97b997f4 | no static pred (switch/jump table or after unconditional)
+97b997f8 | no static pred (switch/jump table or after unconditional)
