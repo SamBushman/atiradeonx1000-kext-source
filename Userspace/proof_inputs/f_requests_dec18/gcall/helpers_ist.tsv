@@ -7,3 +7,4 @@ f6	initializeSymbolTable	97ba0b4c	2c450	548	pnpii	v	-
 f7	_ShInitialize	97ba0818	2c9f0	360	-	i	-
 f8	_ShConstructCompiler	97ba0980	2c2d0	32	ii	v	-
 f9	_ShCompile	97ba10c8	2cb80	1016	ppnnn	v	-
+915	GetSymbolTable	97ba0728	2c180	132	n	i	-
