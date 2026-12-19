@@ -2849,14 +2849,19 @@ int _LFSParserParseOperation(parser)
   int *sourceCursor;
   char tokenBuffer [256];
   /* One stock frame object at r1+0x140 (0x70 bytes): the stock memsets its first 0x44 bytes
-     (opcode, destination, destWriteMask, sources[0..8]); constantUseCount is the zeroed
-     words at r1+0x190; word at r1+0x18c is padding. */
+     (opcode, destination, destWriteMask, pad, sources[0..2]); constantUseCount is the zeroed
+     words at r1+0x190.  issue #372 (frame-address audit, Dec 19): the stock passes &sources[0] = op+0x14
+     (addi r30,r24,0x14 -> _LFSParserParseSourceVar) and reads a source's kind/register at r1+0x154+16i
+     / +0x158+16i; the unused pad word sits at r1+0x150 (op+0x10), BEFORE the sources, so the 0x44-byte
+     record copied into the chunk (memcpy 0x44 at _LFSStreamAdd*PassOperation) holds the sources at
+     +0x14..+0x43.  The rebuilt struct had the pad word at the end (r1+0x18c), which moved every source
+     record 4 bytes towards the start of the operation record. */
   struct {
     uint opcodeWord;
     undefined1 destinationBytes [8];
     uint destWriteMaskWord;
+    int stockPad150Word;
     int sourcesArr [15];
-    int stockPad18cWord;
     int constantUseCountArr [8];
   } op;
   
