@@ -1,0 +1,4 @@
+#id	name	stock_addr	size	nblocks	flags
+106	Block__dtor_ea270	ea270	336	19	-
+107	DListNode__clear	193fb4	104	6	-
+108	DList__initSentinel	193fa4	16	1	-
