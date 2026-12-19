@@ -1761,7 +1761,15 @@ int TPPStreamCompiler__assignOperands(this, parseOperand1, parseOperand2, allowC
             _free(fullName);
             *(undefined4 *)(childSymbol + 0x3c) = 0;
             *(undefined4 *)(childSymbol + 0x40) = 0;
-            ParseSymbol__SetParseTreeType(childSymbol,*(unsigned char **)(*(int *)(structFieldList + 4) + fieldCountdown * 8));
+            /* OpenGL 2 backport (#15, issue 379): the member type comes from the destination structure for both sides; a source side that is a uniform structure
+             * (uniform S s[3] passed whole to a function) needs the member qualified like the structure or no member is reflected as a uniform (D17). */
+            if ((*(unsigned int *)(*(int *)(*(int *)operandSlots[operandSide] + 0xc) + 0x24) >> 0x19) == 6) {
+              ParseSymbol__SetParseTreeType(childSymbol,
+                                            gl2_uniformFieldType(*(unsigned char **)(*(int *)(structFieldList + 4) + fieldCountdown * 8)));
+            }
+            else {
+              ParseSymbol__SetParseTreeType(childSymbol,*(unsigned char **)(*(int *)(structFieldList + 4) + fieldCountdown * 8));
+            }
             *(undefined4 *)(childSymbol + 0x28) = *(undefined4 *)(*(int *)operandSlots[operandSide] + 0x28);
             *(unsigned char **)operandSlots[operandSide + 2] = childSymbol;
             operandSlot0Arg = leftoverR4;
