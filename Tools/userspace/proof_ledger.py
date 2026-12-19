@@ -113,7 +113,7 @@ def _load_two(R, fn, dst):
             q = l.rstrip('\n').split('\t')
             if len(q) >= 3 and not l.startswith('#'): dst[(q[0], q[1])] = q[2]
 CLOSED = ('PROVEN-STATIC', 'PROVEN-SEMANTIC', 'VERIFIED-DIFFERENTIAL', 'DOCUMENTED-DEVIATION', 'INTEGRATION-COVERED')
-STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
+STATES = CLOSED + ('COVERED-CONTROL-TRIAL-EXCLUDED', 'COVERED-CONTROLS-PENDING', 'DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE', 'COVERED-LOW-TRIALS', 'COVERED-SHORT-EXTENT', 'TRACE-EQUIVALENT', 'UNCOVERED', 'NOT-ESTABLISHED', 'NO-EVIDENCE')
 
 
 def git(repo, *a):
@@ -317,6 +317,14 @@ def main():
             if l.startswith('#') or len(q) < 4: continue
             if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: constant_folded_unreachable.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
             CFU[(q[0], q[1])] = 'CONSTANT-FOLDED-UNREACHABLE (static, read-only data; inclusive line only): %s [evidence %s]' % (q[3], q[2])
+    FAD = {}
+    _fd = os.path.join(PI, 'forced_arm_rows.tsv')   # coordinator Dec 19: closure that needs forced-arm data pokes (same poke on both images, sc control 0) gets its OWN inclusive line, never strict. columns: corpus function evidence_file note
+    if os.path.exists(_fd):
+        for l in open(_fd):
+            q = l.rstrip('\n').split('\t')
+            if l.startswith('#') or len(q) < 4: continue
+            if not os.path.exists(os.path.join(R, q[2])): sys.exit('proof_ledger: forced_arm_rows.tsv %s %s: evidence file %s missing' % (q[0], q[1], q[2]))
+            FAD[(q[0], q[1])] = 'FORCED-ARM-DATA-POKE (closure would need data pokes; inclusive line only, never strict): %s [evidence %s]' % (q[3], q[2])
     FOA = {}
     _fp = os.path.join(PI, 'fault_order_only_accepted.tsv')   # coordinator Dec 18: fault-order-only DIFF accepted case by case (corpus, function, run_id, proof)
     if os.path.exists(_fp):
@@ -562,6 +570,7 @@ def main():
         if kk in FAS and st in CLOSED: f['notes'].append(FAS[kk][1]); f['fas'] = FAS[kk][0]
         if kk in FPT and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(FPT[kk]); st = 'FAULT-PATH-TESTED'
         if kk in CFU and st not in CLOSED + ('DEVIATION-TESTED',): f['notes'].append(CFU[kk]); st = 'CONSTANT-FOLDED-UNREACHABLE'
+        if kk in FAD and st in CLOSED: f['notes'].append(FAD[kk]); st = 'FORCED-ARM-DATA-POKE'
         if kk in DDU and st in CLOSED + ('COVERED-SHORT-EXTENT',): f['notes'].append(DDU[kk]); f['ddu'] = True; st = 'DEVIATION-TESTED'
         if f['corpus'] == 'GLEngine' and CHG:
             if st in CLOSED and ((f['name'] in CHG and not f.get('g11')) or (f.get('g11') and f['name'] in CHG2)):
@@ -633,7 +642,7 @@ def main():
             for (_run, _cal) in sorted(RSTUB.get(f['name'], ())):
                 if any(r == _run for r, _ in f['runs']):
                     _c = fn.get((f['corpus'], _cal))
-                    if _c is None or _c['state'] not in CLOSED + ('DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE'):
+                    if _c is None or _c['state'] not in CLOSED + ('DEVIATION-TESTED', 'FAULT-PATH-TESTED', 'CONSTANT-FOLDED-UNREACHABLE', 'FORCED-ARM-DATA-POKE'):
                         f['notes'].append('callee-closure guard: credited run %s stubbed %s which is %s: demoted' % (_run, _cal, _c['state'] if _c else 'unknown')); f['state'] = 'NOT-ESTABLISHED'; _chg = True; break
     if True:
         with open(os.environ.get('LEDGER_AUDIT') or os.path.join(PI, 'audit_cross_run_md5.tsv'), 'w') as _o:
@@ -711,7 +720,7 @@ def main():
                 changed = True
 
     # ---- self-check (Dec 17): previous vs new row count per state; a row may not end in a LOWER-ranked state than in the previous ledger unless Userspace/proof_inputs/state_moves.tsv lists it (corpus, function, old, new, reason)
-    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4}
+    RANK = {'NO-EVIDENCE': 0, 'NOT-ESTABLISHED': 1, 'UNCOVERED': 1, 'TRACE-EQUIVALENT': 2, 'COVERED-CONTROLS-PENDING': 3, 'COVERED-LOW-TRIALS': 3, 'COVERED-SHORT-EXTENT': 3, 'COVERED-CONTROL-TRIAL-EXCLUDED': 3, 'DEVIATION-TESTED': 4, 'FAULT-PATH-TESTED': 4, 'CONSTANT-FOLDED-UNREACHABLE': 4, 'FORCED-ARM-DATA-POKE': 4}
     rk = lambda s_: 5 if s_ in CLOSED else RANK.get(s_, 0)
     oldst = {}; oldp = os.path.join(R, a.out)
     if os.path.exists(oldp):
@@ -734,6 +743,7 @@ def main():
     print('  closed with evidence on the CURRENT head (GLEngine rows proved only on the old head excluded): %d of %d closed (%d GLEngine rows pending rerun on 11fe9981)' % (sum(1 for f in fn.values() if f['state'] in CLOSED and not f.get('nohead')), sum(1 for f in fn.values() if f['state'] in CLOSED), sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('nohead'))))
     print('  FAULT-PATH-TESTED (same-address fault, inclusive line only, not strict): %d ; strict + DEVIATION-TESTED + FAULT-PATH-TESTED + CONSTANT-FOLDED-UNREACHABLE = %d' % (nc.get('FAULT-PATH-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0) + nc.get('FAULT-PATH-TESTED', 0) + nc.get('CONSTANT-FOLDED-UNREACHABLE', 0)))
     print('  CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: read-only __text constant; inclusive line only, not strict): %d' % nc.get('CONSTANT-FOLDED-UNREACHABLE', 0))
+    print('  FORCED-ARM-DATA-POKE (forced-arm closure; poked data, same poke both images, sc control 0; inclusive line only, not strict): %d' % nc.get('FORCED-ARM-DATA-POKE', 0))
     print('  strict %d + DEVIATION-TESTED %d = %d' % (sum(1 for f in fn.values() if f['state'] in CLOSED), nc.get('DEVIATION-TESTED', 0), sum(1 for f in fn.values() if f['state'] in CLOSED) + nc.get('DEVIATION-TESTED', 0)))
 
     # ---- write ledger
@@ -763,6 +773,7 @@ def main():
     L.append('**Counted in the strict count but run mode unverified (plain rerun pending, coordinator Dec 19; demoted if the rerun differs): %d (%s).**\n' % (sum(1 for f in fn.values() if (f['corpus'], f['name']) in RMU and f['state'] in CLOSED), ', '.join(sorted(k[1] for k in RMU if fn.get(k) is not None and fn[k]['state'] in CLOSED))))
     L.append('**FAULT-PATH-TESTED (both images fault identically; blocks after the fault unvisited; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'FAULT-PATH-TESTED'))
     L.append('**CONSTANT-FOLDED-UNREACHABLE (arms non-executable by construction: the selector is a read-only __text constant; static proof, no run; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'CONSTANT-FOLDED-UNREACHABLE'))
+    L.append('**FORCED-ARM-DATA-POKE (closure needs data pokes applied identically to both images, same-copy control 0; the poked states are not shown reachable from real inputs; inclusive line only, never strict): %d rows.**\n' % sum(1 for f in fn.values() if f['state'] == 'FORCED-ARM-DATA-POKE'))
     L.append('**Of which DEVIATION-TESTED as documented-deviation, unobservable (EH pads absent from the rebuilt GLDriver, #356; counted in the inclusive line only): %d.**\n' % sum(1 for f in fn.values() if f.get('ddu') and f['state'] == 'DEVIATION-TESTED'))
     L.append('**Of which closed with a fault-order-only accepted DIFF (fault_order_only_accepted.tsv; included in VERIFIED-DIFFERENTIAL, listed separately per coordinator Dec 18): %d.**\n' % sum(1 for f in fn.values() if f['state'] in CLOSED and f.get('foa')))
     _nad = {k: v for k, v in nspec.items() if k.startswith('gleng_')}; nspec = {k: v for k, v in nspec.items() if not k.startswith('gleng_')}
