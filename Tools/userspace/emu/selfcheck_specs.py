@@ -36,6 +36,12 @@ def run(spec, cmd, img, entry, target, datafile):
         try: uc.mem_map(lo, hi - lo)
         except Exception: pass
         uc.mem_write(vm, img.d[fo:fo+min(fs, vs)])
+    land = {}
+    m_l = re.search(r'FNFUZZ_LAND=(\S+)', cmd)
+    if m_l:
+        for it_ in m_l.group(1).split(','):
+            q_ = it_.split(':'); land[int(q_[0], 16)] = [int(q_[0], 16), int(q_[2], 16), 0, int(q_[4]) if len(q_) > 4 else 1, False]
+    m_e = re.search(r'FNFUZZ_ENDON=(\S+)', cmd); endon = set(m_e.group(1).split(',')) if m_e else set()
     endat = set(int(x.split('=')[0], 16) for x in (re.search(r'FNFUZZ_ENDAT=(\S+)', cmd).group(1).split(',') if re.search(r'FNFUZZ_ENDAT=(\S+)', cmd) else []))
     heap = [ARENA + 0x80000]; native_heap = not re.search(r'solver_run\.sh \S+ imp ', cmd)
     uc.mem_map(ARENA, 0x100000); uc.mem_map(sr.STACK_TOP - 0x10000, 0x20000); uc.mem_map(0xe0000000, 0x1000)
@@ -81,9 +87,10 @@ def run(spec, cmd, img, entry, target, datafile):
         return a
     regs = {k: 0x12345679 for k in range(3, 11)}      # an argument the spec does not set is a harness-random value: use a nonzero stand-in so a model that needs 0 but does not say so is caught
     try:
-        for k, a in args.items():
+        for k, a in sorted(args.items()):
             if k >= 8: uc.mem_write(sr.STACK_TOP + 0x38 + 4 * (k - 8), int(a[1], 0).to_bytes(4, 'big')); continue
-            if a[0] == 'ptr': regs[3 + k] = build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)
+            if a[0] == 'rel' and a[2] == 'val': regs[3 + k] = (regs[3 + int(a[1])] + int(a[3], 0)) & 0xffffffff   # arg N rel M val D: value of argument M plus D (earlier line)
+            elif a[0] == 'ptr': regs[3 + k] = build(a[1]) + (int(a[3], 0) if len(a) > 3 else 0)
             elif a[0] == 'pick': regs[3 + k] = int(a[1], 0)
             elif a[0] == 'str':
                 txt = ' '.join(a[1:]).strip('"').encode().decode('unicode_escape').encode() + b'\0'; sa = alloc(len(txt) + 1); uc.mem_write(sa, txt); regs[3 + k] = sa
@@ -139,6 +146,9 @@ def run(spec, cmd, img, entry, target, datafile):
         if os.environ.get('SC_COVER'): st.setdefault('seen', set()).add(addr)
         if addr == 0xdead0000: st['returned'] = True; u.emu_stop(); return
         if st['n'] > int(os.environ.get('SC_MAXINS', '300000')): st['why'] = 'instruction budget'; u.emu_stop(); return
+        if addr in land and not land[addr][4]:   # FNFUZZ_LAND (cov16): one-shot forced landing at the call instruction: r3 = zeroed exception node, r4 = SEL, PC = the pad; the call is not executed
+            land[addr][4] = True; ex_ = alloc(0x40); u.reg_write(pc_.UC_PPC_REG_3, ex_); u.reg_write(pc_.UC_PPC_REG_4, land[addr][3] & 0xffffffff); u.reg_write(pc_.UC_PPC_REG_PC, land[addr][1]); st['landed'] = True; return
+        if addr in imps and imps[addr] in endon: st['returned'] = True; u.emu_stop(); return   # FNFUZZ_ENDON: entering this import is the terminal event
         if addr in endat: st['returned'] = True; u.emu_stop(); return          # FNFUZZ_ENDAT: entering this function (stock address) is the terminal event: the call is recorded and the trial ends as a normal return (fnfuzz cov11)
         val = None
         if addr in stub:

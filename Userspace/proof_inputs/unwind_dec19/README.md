@@ -8,3 +8,7 @@ Throwing call sites (call range -> pad), from the LSDA call-site tables, with th
 * _M_replace (97c16c44): call 97c16cac `bl 97c16cf4` -> pad 97c16cb4 (and call 97c16c70 -> pad 97c16c78).
 * logic_error C4 (97c17b6c): call 97c17b9c `bl 97c23a00` -> pad 97c17ba4. runtime_error C4 (97c17dd4): call 97c17e04 `bl 97c23a00` -> pad 97c17e0c.
 97c14880 = __ZNSs6appendERKSs (not itself a listed call site of every pad: for operator+ #2/#3 the throwing call must be identified from the ranges above).
+
+## Forced-landing specs (Dec 19, cov16 FNFUZZ_LAND/ENDON; md5 161a86b02000bf740e41578dcd524995)
+specs/un_*.spec (8 rows) + unwind_cmds_head354.tsv (18 call sites x real/sc/rot = 54 rows, 7 columns; id column '-' since the listing ids for these rows are not in this tree). sc rows: LAND with RSITE=SSITE,RPAD=SPAD (the runner's sc mode uses a byte copy of stock); rot rows: a wrong rebuilt pad (2778 or 1b6c). Emulator (prediction, Tools/userspace/emu/selfcheck_specs.py with FNFUZZ_LAND/ENDON support added): every site lands, the pad blocks execute and the trial returns at _Unwind_Resume / __cxa_call_unexpected (SEL -1 for 97c16650).
+_M_replace name is 95 chars (< 96); if fnfuzz rejects it use H's alias.map. Rows op+1/op+2/_M_replace need FNFUZZ_FAULT malloc forcing (the reserve in the pool path calls operator new -> malloc; in an imp row malloc returns 0 and would throw bad_alloc).
