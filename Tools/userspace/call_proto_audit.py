@@ -56,8 +56,11 @@ def main():
     open(os.path.join(work, 'decls.h'), 'w').write(dh)
     sys.stderr.write('definitions %d, unprototyped declarations replaced with prototypes %d\n' % (len(defs), n))
     cls = collections.Counter(); out = []
-    for f in parts:
-        r = subprocess.run(['gcc', '-m32', '-fsyntax-only', '-Wconversion', '-Wno-sign-conversion', '-Wfloat-conversion', '-Wint-conversion', '-Wno-error', '-fpermissive', '-I', work, f], capture_output=True, text=True)
+    from concurrent.futures import ThreadPoolExecutor
+    def comp(f):
+        return f, subprocess.run(['gcc', '-m32', '-fsyntax-only', '-Wconversion', '-Wno-sign-conversion', '-Wfloat-conversion', '-Wint-conversion', '-Wno-error', '-fpermissive', '-I', work, f], capture_output=True, text=True)
+    with ThreadPoolExecutor(max_workers=int(os.environ.get('JOBS', '8'))) as ex: results = list(ex.map(comp, parts))
+    for f, r in results:
         lines = r.stderr.split('\n')
         for i, l in enumerate(lines):
             m = re.match(r'^(\S+?):(\d+):(\d+): (warning|error): (.*)$', l)

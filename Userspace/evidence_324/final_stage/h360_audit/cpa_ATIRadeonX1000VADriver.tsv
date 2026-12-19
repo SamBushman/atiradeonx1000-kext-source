@@ -1,0 +1,9 @@
+part_000.c:1110:46	arg-ptr/int	passing argument 1 of ‘ava_init_context_state’ makes integer from pointer without a cast [-Wint-conversion]	ava_init_context_state(ctx);
+part_001.c:289:49	arg-ptr/int	passing argument 2 of ‘ava_declare_image’ makes pointer from integer without a cast [-Wint-conversion]	descTableOrResult = ava_declare_image(ctx,ctx + 0xa1c,*(undefined4 *)(ctx + 0xa80),descWord0,descWord1,fourccArg,
+part_001.c:316:28	arg-ptr/int	passing argument 2 of ‘ava_delete_image’ makes pointer from integer without a cast [-Wint-conversion]	ava_delete_image(ctx,ctx + 0xa1c,0);
+part_001.c:470:51	arg-ptr/int	passing argument 2 of ‘ava_declare_image’ makes pointer from integer without a cast [-Wint-conversion]	indexOrStatus = ava_declare_image(ctx,ctx + 0x1518c,*(undefined4 *)(ctx + 0x151f0),
+part_001.c:509:53	arg-ptr/int	passing argument 2 of ‘ava_declare_image’ makes pointer from integer without a cast [-Wint-conversion]	indexOrStatus = ava_declare_image(ctx,ctx + 0x15394,bufferOrStatus,widthOrCount,allocOrRowBase,0x20,0);
+part_001.c:885:43	arg-ptr/int	passing argument 2 of ‘ava_declare_image’ makes pointer from integer without a cast [-Wint-conversion]	countdown = ava_declare_image(ctx,cursor,*(undefined4 *)(countOrStatus + 0x538),0xc0,
+part_001.c:894:50	arg-ptr/int	passing argument 2 of ‘ava_declare_image’ makes pointer from integer without a cast [-Wint-conversion]	outCountOrResult = ava_declare_image(ctx,ctx + 0x1b0,*(undefined4 *)(ctx + 0x214),0x20,countOrAlignedWidth,0x20
+part_001.c:938:28	arg-ptr/int	passing argument 2 of ‘ava_delete_image’ makes pointer from integer without a cast [-Wint-conversion]	ava_delete_image(ctx,ctx + 0x1b0,1);
+part_001.c:944:28	arg-ptr/int	passing argument 2 of ‘ava_delete_image’ makes pointer from integer without a cast [-Wint-conversion]	ava_delete_image(ctx,mapping,0);

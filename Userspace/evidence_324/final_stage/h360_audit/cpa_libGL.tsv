@@ -1,0 +1,12 @@
+part_015.c:30:34	arg-ptr/int	passing argument 3 of ‘_glGetProgramiv’ makes integer from pointer without a cast [-Wint-conversion]	_glGetProgramiv(program,0x8b86,&count);
+part_015.c:36:52	arg-ptr/int	passing argument 4 of ‘_glGetActiveUniform’ makes integer from pointer without a cast [-Wint-conversion]	_glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
+part_015.c:36:60	arg-ptr/int	passing argument 5 of ‘_glGetActiveUniform’ makes integer from pointer without a cast [-Wint-conversion]	_glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
+part_015.c:36:66	arg-ptr/int	passing argument 6 of ‘_glGetActiveUniform’ makes integer from pointer without a cast [-Wint-conversion]	_glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
+part_015.c:36:72	arg-ptr/int	passing argument 7 of ‘_glGetActiveUniform’ makes integer from pointer without a cast [-Wint-conversion]	_glGetActiveUniform(program,i,sizeof(name) - 1,&length,&size,&type,name);
+part_015.c:68:43	arg-ptr/int	passing argument 2 of ‘_glGetUniformLocation’ makes integer from pointer without a cast [-Wint-conversion]	if (_glGetUniformLocation(program,probe) == location) { match = e; }
+part_015.c:85:41	arg-ptr/int	passing argument 2 of ‘_glGetUniformLocation’ makes integer from pointer without a cast [-Wint-conversion]	if (_glGetUniformLocation(program,name) != location) {
+part_015.c:98:42	arg-ptr/int	passing argument 2 of ‘_glGetUniformLocation’ makes integer from pointer without a cast [-Wint-conversion]	return _glGetUniformLocation(program,probe);
+part_015.c:120:25	arg-ptr/int	passing argument 2 of ‘_glGetIntegerv’ makes integer from pointer without a cast [-Wint-conversion]	_glGetIntegerv(0x8b8d,&program);
+part_015.c:134:47	arg-ptr/int	passing argument 3 of ‘_glUniform2fv’ makes integer from pointer without a cast [-Wint-conversion]	if (rows == 2) { _glUniform2fv(target,1,column); }
+part_015.c:135:52	arg-ptr/int	passing argument 3 of ‘_glUniform3fv’ makes integer from pointer without a cast [-Wint-conversion]	else if (rows == 3) { _glUniform3fv(target,1,column); }
+part_015.c:136:37	arg-ptr/int	passing argument 3 of ‘_glUniform4fv’ makes integer from pointer without a cast [-Wint-conversion]	else { _glUniform4fv(target,1,column); }
