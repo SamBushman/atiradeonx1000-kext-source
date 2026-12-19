@@ -1487,7 +1487,7 @@ void gld_validateDirtyState(char *glContext,uint *dirtyBits,char *dirtyBitsArg,u
   dirtyBitsWord8 = (char *)dirtyBits[2];
   if ((((dirtyBitsWord0 & 0x20000180) != 0) || (*(int *)(glContextPtr4_2 + 0x2a48) != *(int *)(glContextPtr4_2 + 0x15c))) ||
      (staleR4Chain = dirtyBits, *(int *)(glContextPtr4_2 + 0x2a4c) != *(int *)(glContextPtr4_2 + 0x160))) {
-    fpPassThrough1 = gld_updateSampleConfig(glContextPtr4_2);
+    gld_updateSampleConfig(glContextPtr4_2);
     staleR4Chain = r4AfterCall;
   }
   if (*(char *)(glContextPtr4_2 + 0x2a43) != '\0') {
@@ -1623,7 +1623,7 @@ setDirtyBits0x7000000:
             dirtyWord1 = (char *)((uint)ctx44Snapshot & 0xfffddfff);
             *(char **)(glContext + 0x44) = dirtyWord1;
             *(uint *)(glContext + 0x1874) = *(uint *)(glContext + 0x1874) & 0xffffbfff;
-            fpPassThrough1 = arbfpUpdateStateForProgram(glContext);
+            arbfpUpdateStateForProgram(glContext);
             staleR4Chain = r4AfterCall3;
           }
         }
@@ -1649,7 +1649,7 @@ setDirtyBits0x7000000:
             }
           }
           dirtyBitsArg = (char *)0x0;
-          fpPassThrough1 = gld_updateFragmentProgramState(glContext + -0x240,dirtyBits,0);
+          gld_updateFragmentProgramState(glContext + -0x240,dirtyBits,0);
           staleR4Chain = r4AfterCall4;
           dirtyWord1 = ctx44Snapshot;
         }
@@ -1675,7 +1675,7 @@ setDirtyBits0x7000000:
           *(uint *)(glContext + 0x1874) = stateWord1874 | 0x4000;
           *(char **)(glContext + 0x44) = dirtyWord1;
           *(uint *)(glContext + 0x8c) = *(uint *)(glContext + 0x8c) | 0x80000000;
-          fpPassThrough1 = arbfpUpdateStateForProgram(glContext);
+          arbfpUpdateStateForProgram(glContext);
           staleR4Chain = r4AfterCall5;
         }
         glContext[0x2475] = '\x01';
@@ -2371,7 +2371,7 @@ loopSetStateBit23B:
     }
 setDirtyBitsArg:
     dirtyBitsArg = (char *)0x0;
-    fpPassThrough1 = gld_updateProgramConstantsForDirtyBits(glContextPtr4_2,dirtyBits,0);
+    gld_updateProgramConstantsForDirtyBits(glContextPtr4_2,dirtyBits,0);
     staleR4Chain = r4AfterCall17;
   }
   if ((dirtyBitsWord3 & 0x7000000) == 0) goto checkDirtyKeepSelected;
@@ -2402,7 +2402,7 @@ setDirtyBitsArg:
         engineWord3e28 = ctx44WordB & 0xfffddfff;
         *(uint *)(glContext + 0x44) = engineWord3e28;
         *(uint *)(glContext + 0x1874) = *(uint *)(glContext + 0x1874) & 0xffffbfff;
-        fpPassThrough1 = arbfpUpdateStateForProgram(glContext);
+        arbfpUpdateStateForProgram(glContext);
       }
     }
     else if (dirtyHighMask == (undefined *)0x0) {
@@ -2427,7 +2427,7 @@ setDirtyBitsArg:
         }
       }
       dirtyBitsArg = (char *)0x0;
-      fpPassThrough1 = gld_updateFragmentProgramState(glContext + -0x240,dirtyBits,0);
+      gld_updateFragmentProgramState(glContext + -0x240,dirtyBits,0);
       engineWord3e28 = ctx44WordB;
     }
     else if (ctx44Bit13B == 0) {
@@ -2453,7 +2453,7 @@ setDirtyBitsArg:
       *(uint *)(glContext + 0x1874) = stateWord1874B | 0x4000;
       *(undefined **)(glContext + 0x44) = dirtyHighMask;
       *(uint *)(glContext + 0x8c) = *(uint *)(glContext + 0x8c) | 0x80000000;
-      fpPassThrough1 = arbfpUpdateStateForProgram(glContext);
+      arbfpUpdateStateForProgram(glContext);
     }
     glContext[0x2475] = '\x01';
   }
