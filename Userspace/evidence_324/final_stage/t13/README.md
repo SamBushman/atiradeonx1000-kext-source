@@ -1,0 +1,3 @@
+# t13_ternary_mixed + 026_init_const_type_mismatch_v120 (GLSL 1.20 implicit int->float)
+Fix: branch t13-ternary-head (base 81e1eebe = head355b glprog) commit 5d71681c. Image: G5 ~/rung3/us_5d71681c/glprog/libGLProgrammability.dylib md5 f711d8823e5db82e793c3c9ed48da5ed; set ~/rung3/swap_head/headt13 = head358 + this glprog.
+Window swapwin11.sh (userspace only, gl2 restored, md5 verified): spec_headt13.txt vs spec_head355b.txt differ ONLY in the two rows: t13 now renders 128,0,0,255 (x=1.0*0.5), 026_v120 renders white (k=1.0); exec corpus (172 files, incl. the 1.10 026 variant that must still fail) identical to exec_head358.txt (same single pre-existing CRASH rc=127).

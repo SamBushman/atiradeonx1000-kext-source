@@ -1,0 +1,7 @@
+04:24:57 swap -> headt13
+done
+runexec.sh: line 13: 24464 Bus error               ./glslexec out/px_$SET $f >out/t1.txt 2>out/t1.err
+runexec.sh: line 9: wait: pid 24464 is not a child of this shell
+done 172 files
+04:28:07 RESTORE VERIFIED (gl2)
+SW11DONE
