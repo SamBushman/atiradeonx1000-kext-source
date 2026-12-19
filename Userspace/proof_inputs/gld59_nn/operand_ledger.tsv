@@ -1,0 +1,6 @@
+100	IRInst__getOperandRecord	1054ec	-	168
+101	IRInst__getOperandSource	105594	-	56
+102	Vector__elementRefGrow	19423c	-	152
+103	Vector__insertAt	1942d4	-	160
+104	Arena__free	193cc0	-	88
+105	Arena__allocZeroed	193e74	-	68
