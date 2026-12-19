@@ -106,7 +106,8 @@ def run(spec, cmd, img, entry, target, datafile):
         if addr == target:
             st['hit'] = True
             if not os.environ.get('SC_FULL'): u.emu_stop(); return
-        if addr == 0xdead0000: u.emu_stop(); return
+        if os.environ.get('SC_COVER'): st.setdefault('seen', set()).add(addr)
+        if addr == 0xdead0000: st['returned'] = True; u.emu_stop(); return
         if st['n'] > 300000: st['why'] = 'instruction budget'; u.emu_stop(); return
         val = None
         if addr in stub:
@@ -167,6 +168,7 @@ def run(spec, cmd, img, entry, target, datafile):
         if not st['hit']: st['why'] = 'FAULT %s at %x' % (str(e)[:30], uc.reg_read(pc_.UC_PPC_REG_PC))
     if st.get('allread') is not None: sys.stderr.write('UNWRITTEN-READS %s %s\n' % (spec.split('/')[-1], ' '.join('%x' % o if o >= 0 else '-%x' % -o for o in sorted(st['allread']))))
     if st.get('first') is not None: sys.stderr.write('STACKREAD %s %s\n' % (spec.split('/')[-1], ('pc=%x off=%+#x size=%d' % st['first'][0]) if st['first'] else 'none'))
+    if os.environ.get('SC_COVER'): sys.stderr.write('COVER %s returned=%s why=%s %s\n' % (spec.split('/')[-1], bool(st.get('returned')), st['why'].replace(' ', '_') if not st.get('returned') else '-', ' '.join('%x' % a for a in sorted(st.get('seen', ())) if a != 0xdead0000)))
     if os.environ.get('SC_FULL'): sys.stderr.write('FULL %s hit=%s why=%s n=%d\n' % (spec.split('/')[-1], st['hit'], st['why'], st['n']))
     return 'SELF-HIT' if st['hit'] else 'SELF-MISS(%s)' % st['why']
 
