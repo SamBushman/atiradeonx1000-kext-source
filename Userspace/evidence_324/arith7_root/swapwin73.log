@@ -1,0 +1,24 @@
+11:11:18 swap -> stock
+11:11:19 stock q23-k3-float-param render fnv af776dc5 min 191 191 191 255 max 191 191 191 255 center bfbfbfff glerror 0000
+11:11:19 stock q23-k4-int-mul render fnv af776dc5 min 191 191 191 255 max 191 191 191 255 center bfbfbfff glerror 0000
+11:11:19 stock q23-p1-optoff render fnv af776dc5 min 191 191 191 255 max 191 191 191 255 center bfbfbfff glerror 0000
+11:11:20 stock q23-p2-opton render fnv af776dc5 min 191 191 191 255 max 191 191 191 255 center bfbfbfff glerror 0000
+11:11:20 stock q23-p3-sum render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+11:11:20 stock q23-p4-twice-sep-vec render fnv e4863dc5 min 128 128 0 255 max 128 128 0 255 center 808000ff glerror 0000
+11:11:20 stock trx-c2 render fnv 59d25025 min 0 0 0 255 max 255 255 0 255 center ffff00ff glerror 0000
+11:11:21 stock trv-B-locals render fnv 4ebee897 min 0 0 0 255 max 255 255 0 255 center ffff00ff glerror 0000
+11:11:21 stock trv-C-swz render fnv e23514a1 min 0 0 0 255 max 255 255 0 255 center ffff00ff glerror 0000
+11:11:24 stock: 41 calls, 41 ops
+11:11:24 swap -> head3xx3
+11:11:25 head3xx3 q23-k3-float-param render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:11:25 head3xx3 q23-k4-int-mul render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:11:25 head3xx3 q23-p1-optoff render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:11:26 head3xx3 q23-p2-opton render fnv f2b3c5c5 min 64 128 191 255 max 64 128 191 255 center 4080bfff glerror 0000
+11:11:26 head3xx3 q23-p3-sum render fnv 8f6825c5 min 191 0 0 255 max 191 0 0 255 center bf0000ff glerror 0000
+11:11:26 head3xx3 q23-p4-twice-sep-vec render fnv dfc63dc5 min 64 128 0 255 max 64 128 0 255 center 408000ff glerror 0000
+11:11:26 head3xx3 trx-c2 render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:11:27 head3xx3 trv-B-locals render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:11:27 head3xx3 trv-C-swz render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+11:11:30 head3xx3: 44 calls, 44 ops
+11:11:30 RESTORE VERIFIED (gl2)
+SW73DONE

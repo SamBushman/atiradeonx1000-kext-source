@@ -1,0 +1,22 @@
+11:09:21 swap -> head3xx3
+11:09:22 head3xx3 fill 00000000
+active uniforms 0
+render fnv 0e7f45e9 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:22 head3xx3 fill 5a5a5a5a
+active uniforms 0
+render fnv 8cff679f min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:22 head3xx3 fill a5a5a5a5
+active uniforms 0
+render fnv 7b1018c4 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:22 swap -> head3xx2
+11:09:23 head3xx2 fill 00000000
+active uniforms 0
+render fnv f7d3b282 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:23 head3xx2 fill 5a5a5a5a
+active uniforms 0
+render fnv 6c6cab19 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:23 head3xx2 fill a5a5a5a5
+active uniforms 0
+render fnv 6c6cab19 min 0 0 0 255 max 255 255 255 255 center ffffffff glerror 0000
+11:09:24 RESTORE VERIFIED (gl2)
+SW72DONE

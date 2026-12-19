@@ -10,3 +10,20 @@ Evidence: swapwin62 (PPStreamAddOperation call log lr+words), swapwin63/64 (TPPS
 
 ## compileNode callee comparison (head3xx3 glprog d512ea8a vs stock; Dec 19)
 verdict_aggcn.tsv / verdict_bincn.tsv: call multiset per callee (calls.py/cmpcalls.py logic: every `bl`/`bctrl` word of the real function extent, stock callee from the stub comment). The "93 stock-only lines" of the rev16 callflow were an extent artefact: the real head extents are TIntermAggregate::compileNode 7328 bytes (stock 5796) and TIntermBinary::compileNode 4592 (stock 3444), not 4480. Every stock callee is present in the head with the same count (15 indirect calls, getOperandAsSourceVar, IndirectAddressHandler, LastOperationIndex, GetPPStreamTypeForGLType, libc stubs 11=11, operator new 3=3) except the documented D17/D18/D19/D34 additions and one compiler cross-jump (GetLogicalSize 3->2 in TIntermBinary::compileNode, merged tail at head +0x112c). Block order differs (the head moves error paths), so per-offset matching is by context, e.g. stock assignOperands sites +0xb78/+0xd58 follow newParam (head +0x12a0/+0x1534 follow newParam), +0xf0c/+0xfe8 = head +0xdf4/+0xf30 (dynamic: stock return addresses d5c/f10/fec = head 1538/df8/f34, hit counts 3/7/4 equal).
+
+## D19 on head3xx3 (swapwin73; the 9 glsl_probe rows as .frag in d19_probe_frags/, stock control)
+| row | expected | stock | head3xx3 |
+|---|---|---|---|
+| q23-k3-float-param | 64,128,191 | 191,191,191 | 64,128,191 |
+| q23-k4-int-mul | 64,128,191 | 191,191,191 | 64,128,191 |
+| q23-p1-optoff | 64,128,191 | 191,191,191 | 64,128,191 |
+| q23-p2-opton | 64,128,191 | 191,191,191 | 64,128,191 |
+| q23-p3-sum | 191,0,0 | 255,0,0 | 191,0,0 |
+| q23-p4-twice-sep-vec | 64,128,0 | 128,128,0 | 64,128,0 |
+| trx-c2 | 0,255,0 | 255,255,0 (center) | 0,255,0 |
+| trv-B-locals | 0,255,0 | 255,255,0 | 0,255,0 |
+| trv-C-swz | 0,255,0 | 255,255,0 | 0,255,0 |
+(the q23 rows are the D18 aliasing; trx/trv rows are the D19 callee-temporary aliasing.) swapwin74: the stock +0xb78 assignOperands site was not reached by struct/array/matrix/sampler parameter shaders (stock d5c/f10/fec only), so it stays context-matched: head +0x12a0/+0x1534 are the two newParam->assignOperands->~ParseOperand->ZdlPv sites, +0x1534 is the one hit 2-3 times like stock +0xd58, hence +0xb78 <-> +0x12a0 by elimination.
+
+## Stack-fill pair over arith4 (swapwin71: 81 rows x fills 00000000/5a5a5a5a/a5a5a5a5, stock and head3xx3; stockfill_arith4_*.txt)
+Fill-sensitive rows: stock 3 (d_sa_float, d_sa_vec3, d_sa_loop: unset struct uniforms, D17), head3xx3 1 (d_sa_param: whole struct-array uniform passed to a function reflects 0 uniforms, same class -> #379). No head-only fill sensitivity otherwise.

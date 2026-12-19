@@ -1,0 +1,6 @@
+11:12:12 s1 stock: 21 calls, 21 ops
+11:12:15 s2 stock: 24 calls, 24 ops
+11:12:18 s3 stock: 11 calls, 11 ops
+11:12:22 s4 stock: 14 calls, 14 ops
+11:12:23 RESTORE VERIFIED (gl2)
+SW74DONE

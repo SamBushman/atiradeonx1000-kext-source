@@ -1,0 +1,258 @@
+## 0 d_sa_float.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 32bea5c5 min 105 242 84 255 max 105 242 84 255 center 69f254ff glerror 0000
+## 1 d_sa_vec3.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a5628dc5 min 242 51 166 240 max 242 51 166 240 center f233a6f0 glerror 0000
+## 2 d_sa_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## 3 d_sa_dynindex.frag 16,16
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## 4 d_sa_nested.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 6d5b5dc5 min 161 140 92 207 max 161 140 92 207 center a18c5ccf glerror 0000
+## 5 d_sa_array_member.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 616ebdc5 min 0 115 112 82 max 0 115 112 82 center 00737052 glerror 0000
+## 6 d_sa_mat_member.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv b29d05c5 min 255 255 230 102 max 255 255 230 102 center ffffe666 glerror 0000
+## 7 d_sa_elem_copy.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 98c874a5 min 128 128 128 0 max 255 255 255 0 center 80808000 glerror 0000
+## 8 d_sa_param.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 625841a5 min 128 128 128 255 max 255 255 255 255 center 808080ff glerror 0000
+## 9 d_sa_local.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 0e913dc5 min 191 191 255 128 max 191 191 255 128 center bfbfff80 glerror 0000
+## 10 d_sa_local_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 7cd09dc5 min 210 51 26 255 max 210 51 26 255 center d2331aff glerror 0000
+## 11 d_sa_const_ctor_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## 12 d_tl_bias_loop.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 14d8fdc5 min 200 0 0 255 max 200 0 0 255 center c80000ff glerror 0000
+## 13 d_tl_lod_arb_loop.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+skip compile-error
+## 14 d_tl_lod_vertexonly_loop.frag 16,16
+tex unit0 2d mip8.txt NEAREST_MIPMAP_NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 14d8fdc5 min 200 0 0 255 max 200 0 0 255 center c80000ff glerror 0000
+## 15 d_tl_proj3_loop.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 0c01bdc5 min 240 247 122 255 max 240 247 122 255 center f0f77aff glerror 0000
+## 16 d_tl_continue.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv c91e23c5 min 0 7 5 255 max 240 247 122 255 center a0a739ff glerror 0000
+## 17 d_tl_two_textures.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+tex unit1 2d tex_4x4b.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 9c323dc5 min 25 105 115 255 max 25 105 115 255 center 196973ff glerror 0000
+## 18 d_tl_1d.frag 16,16
+tex unit0 1d tex1d_4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 4 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv b1863dc5 min 128 128 64 255 max 128 128 64 255 center 808040ff glerror 0000
+## 19 d_tl_3d.frag 16,16
+tex unit0 3d tex3d_2.txt NEAREST CLAMP_TO_EDGE bias 0 texels 8 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 3718bdc5 min 0 255 128 255 max 0 255 128 255 center 00ff80ff glerror 0000
+## 20 d_tl_cube.frag 16,16
+tex unit0 cube cube.txt NEAREST CLAMP_TO_EDGE bias 0 texels 6 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 0f774dc5 min 85 85 85 255 max 85 85 85 255 center 555555ff glerror 0000
+## 21 d_tl_dependent.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv ec863dc5 min 0 0 0 255 max 0 0 0 255 center 000000ff glerror 0000
+## 22 d_tl_array_of_samples.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv a77fbdc5 min 100 107 18 255 max 100 107 18 255 center 646b12ff glerror 0000
+## 23 d_tl_break_sampled.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv c4963dc5 min 96 0 0 255 max 96 0 0 255 center 600000ff glerror 0000
+## 24 d_dv_fragcoord.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv b1863dc5 min 128 128 64 255 max 128 128 64 255 center 808040ff glerror 0000
+## 25 d_dv_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 8f6825c5 min 191 0 0 255 max 191 0 0 255 center bf0000ff glerror 0000
+## 26 d_dv_function.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 68863dc5 min 128 0 0 255 max 128 0 0 255 center 800000ff glerror 0000
+## 27 d_dv_dy_texcoord_t.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 68863dc5 min 128 0 0 255 max 128 0 0 255 center 800000ff glerror 0000
+## 28 d_dv_fwidth_sum.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a3b63dc5 min 255 96 159 255 max 255 96 159 255 center ff609fff glerror 0000
+## 29 d_dv_texture_value.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 818cf2c5 min 0 0 0 255 max 255 0 0 255 center 000000ff glerror 0000
+## 30 d_nio_out_chain.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv ebce05c5 min 64 128 191 102 max 64 128 191 102 center 4080bf66 glerror 0000
+## 31 d_nio_inout_twice.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 667f5dc5 min 153 0 0 255 max 153 0 0 255 center 990000ff glerror 0000
+## 32 d_nio_out_array_elem.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv bc94fdc5 min 0 26 51 255 max 0 26 51 255 center 001a33ff glerror 0000
+## 33 d_nio_expr_chain.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 35a8bdc5 min 128 191 64 255 max 128 191 64 255 center 80bf40ff glerror 0000
+## 34 d_nio_out_struct_member.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv ecbc6dc5 min 26 51 204 255 max 26 51 204 255 center 1a33ccff glerror 0000
+## 35 d_nio_inout_loop_acc.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 32ee95c5 min 153 77 0 255 max 153 77 0 255 center 994d00ff glerror 0000
+## 36 d_nio_out_before_return.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 37 d_nio_const_in_struct_ret.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d8afedc5 min 26 51 77 255 max 26 51 77 255 center 1a334dff glerror 0000
+## 38 d_er_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 39 d_er_nested_branch.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 40 d_er_main_taken.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+## 41 d_er_main_not_taken.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv a5b8bdc5 min 0 255 0 255 max 0 255 0 255 center 00ff00ff glerror 0000
+## 42 d_er_loop_in_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 43 d_er_vec_ret.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 44 d_er_discard_then_return.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## 45 d_ml_mat2_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 84673dc5 min 128 191 0 128 max 128 191 0 128 center 80bf0080 glerror 0000
+## 46 d_ml_mat3_rotate.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv c338bdc5 min 128 255 0 255 max 128 255 0 255 center 80ff00ff glerror 0000
+## 47 d_ml_mat4_translate.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 08d2f5c5 min 77 153 230 255 max 77 153 230 255 center 4d99e6ff glerror 0000
+## 48 d_ml_column_index.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv fe5c8dc5 min 115 140 102 128 max 115 140 102 128 center 738c6680 glerror 0000
+## 49 d_ml_mat_array.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 9c9fadc5 min 136 93 69 145 max 136 93 69 145 center 885d4591 glerror 0000
+## 50 d_ml_compmult.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d5b99dc5 min 167 105 62 33 max 167 105 62 33 center a7693e21 glerror 0000
+## 51 d_ml_transpose_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv ef6eab7d min 184 184 0 255 max 255 255 0 255 center ffff00ff glerror 0000
+## 52 d_ml_vec_mat_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv f08c3dc5 min 16 36 0 255 max 16 36 0 255 center 102400ff glerror 0000
+## 53 d_mx_ivec_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv c78dc5c5 min 102 128 153 255 max 102 128 153 255 center 668099ff glerror 0000
+## 54 d_mx_bvec_lessthan.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 0bf67dc5 min 255 0 0 0 max 255 0 0 0 center ff000000 glerror 0000
+## 55 d_mx_bvec_any_all_not.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv fb6efdc5 min 255 0 255 0 max 255 0 255 0 center ff00ff00 glerror 0000
+## 56 d_mx_ivec_compare.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## 57 d_mx_ctor_mixed.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 42c73dc5 min 128 255 128 0 max 128 255 128 0 center 80ff8000 glerror 0000
+## 58 d_mx_int_div.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 17d13dc5 min 191 255 191 0 max 191 255 191 0 center bfffbf00 glerror 0000
+## 59 d_mx_bool_float_ctor.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 1e7b15c5 min 0 255 255 128 max 0 255 255 128 center 00ffff80 glerror 0000
+## 60 d_mx_ivec_index_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 61 d_mx_ivec_sw_assign.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 5f4455c5 min 26 179 204 128 max 26 179 204 128 center 1ab3cc80 glerror 0000
+## 62 d_mx_bvec_select.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 7138bdc5 min 64 255 0 255 max 64 255 0 255 center 40ff00ff glerror 0000
+## 63 d_mx_ivec_to_vec.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 95a3fdc5 min 159 191 96 255 max 159 191 96 255 center 9fbf60ff glerror 0000
+## 64 d_dl_nested.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## 65 d_dl_not_taken.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## 66 d_dl_in_function.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 5f094dc5 min 26 51 77 102 max 26 51 77 102 center 1a334d66 glerror 0000
+## 67 d_dl_after_texture.frag 16,16
+tex unit0 2d tex_4x4.txt NEAREST CLAMP_TO_EDGE bias 0 texels 16 fmt 
+selftest clear read 8040bfff glerror 0000
+render fnv 06d825c5 min 255 0 0 255 max 255 0 0 255 center ff0000ff glerror 0000
+## 68 d_dl_loop_break_first.frag 4,16
+selftest clear read 8040bfff glerror 0000
+render fnv fe75e1c5 min 0 51 0 102 max 26 255 77 255 center 1a334d66 glerror 0000
+## 69 d_dl_loop_break_first.frag 24,16
+selftest clear read 8040bfff glerror 0000
+render fnv fe75e1c5 min 0 51 0 102 max 26 255 77 255 center 00ff00ff glerror 0000
+## 70 d_dl_counter.frag 2,16
+selftest clear read 8040bfff glerror 0000
+render fnv b9efd5c5 min 26 0 0 102 max 191 51 77 255 center 1a334d66 glerror 0000
+## 71 d_dl_counter.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv b9efd5c5 min 26 0 0 102 max 191 51 77 255 center 600000ff glerror 0000
+## 72 d_dl_counter.frag 30,16
+selftest clear read 8040bfff glerror 0000
+render fnv b9efd5c5 min 26 0 0 102 max 191 51 77 255 center bf0000ff glerror 0000
+## 73 d_gv_fragcoord_func.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d01f69c5 min 4 4 128 255 max 251 251 128 255 center 838380ff glerror 0000
+## 74 d_gv_fragcoord_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 2c77c645 min 26 0 0 255 max 149 0 0 255 center 5a0000ff glerror 0000
+## 75 d_gv_frontfacing_branch.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 76 d_gv_frontfacing_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 77 d_gv_frontfacing_loop_back.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 34e76dc5 min 255 255 255 255 max 255 255 255 255 center ffffffff glerror 0000
+## 78 d_gv_pointcoord_loop_120.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv dfdbe745 min 8 8 0 102 max 247 247 77 255 center 878700ff glerror 0000
+## 79 d_gv_texcoord_loop.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv 60f153c5 min 4 4 0 255 max 251 251 0 255 center 838300ff glerror 0000
+## 80 d_gv_color_branch.frag 16,16
+selftest clear read 8040bfff glerror 0000
+render fnv d8863dc5 min 128 128 128 255 max 128 128 128 255 center 808080ff glerror 0000
