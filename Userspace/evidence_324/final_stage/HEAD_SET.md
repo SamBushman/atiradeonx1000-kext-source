@@ -70,3 +70,12 @@ cov17 (current, ~/rung3/g181_g1/fnfuzz_stubfn_cov17) md5 c6c4a6f9c687102ae0343ac
 
 ## HEAD SET = head358 (Dec 19; coordinator accepted #358; NOTHING installed or merged)
 The head set is now `head358` (G5 ~/rung3/swap_head/head358): head355b with the GLDriver REPLACED: GLDriver 2f9b2c2f53797f3867244eb3243ccc31 -> 7b1e5f114ff913ba942d148336be875e (~/rung3/gld_f358/gld_link/ATIRadeonX1000GLDriver_renamed, branch fix-358-fpil-tempword, parent 04c0d05b on g324-nonull-flag). GA, VA, libGL, libGLProgrammability and GLEngine are unchanged from head355b. Stream diff vs 2f9b2c2f: 4,466/4,470 SAME; fragmentInstructionToIL is the only code change (h358/changed_names.txt). Proof, IL-stream compare, frame-local audit and the f358 rz ledgers: Userspace/evidence_324/final_stage/h358/ (README.md, rz/README.md).
+
+## HEAD SET = head358 + glprog f711d882 (headt13, Dec 19, fork G; NOT installed, NOT merged)
+Head set = head358 with libGLProgrammability replaced (#359: GLSL 1.20 implicit int->float in ?: operands and const initializers). Everything else is head358.
+| file | md5 | notes |
+|---|---|---|
+| libGLProgrammability.dylib (install-name) | f711d8823e5db82e793c3c9ed48da5ed | G5 ~/rung3/us_5d71681c/glprog/ ; replaces 4c846a33 (head355b/358) |
+| libGLProgrammability sbs image (FUZZ) | 778fba0b7a12c5748b502ca161d0124d | G5 ~/rung3/us_5d71681c/sbs/ ; built from the same commit; replaces sbs 610e3a50 |
+| GLDriver / GLEngine / GA / VA / libGL | 7b1e5f11... / 3b8fd502... / 82bb0231... / 76ef8913... / 6b3df3d6... | unchanged vs head358 |
+Source: branch t13-ternary-head = 81e1eebe + 5d71681c (part_005.c executeInitializer, part_006.c yyparse). Swap set ~/rung3/swap_head/headt13. Changed functions: Userspace/evidence_324/final_stage/t13/changed_names.txt (2 code, 4 data-displacement-only).

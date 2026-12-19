@@ -1,0 +1,9 @@
+# image_function_diff head355b (us_81e1eebe glprog, 4c846a33) -> t13 (us_5d71681c glprog, f711d882): 1931 functions each; 6 differ
+CODE (the fix, #359):
+__Z7yyparsePv                                                   part_006.c  case 0x4f  (?: operand-type test, 1.20 int/float)
+__ZN13TParseContext18executeInitializerEiRSbIcSt11char_traitsIcE14pool_allocatorIcEER11TPublicTypeP12TIntermTypedRP11TIntermNode   part_005.c (const initializer conversion)
+DATA-DISPLACEMENT ONLY (no source change; a global/table moved with the image growth):
+_CPPpragma                                      addis r,r31,0xc -> 0xd (2 sites)
+_eval                                           addis r,r31,0xd -> 0xe (3 sites)
+__Z18yy_get_next_bufferv                        addis r,r31,0xb -> 0xc (4 sites)
+__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi   lwz rN,0x5c(r21) -> 0x10c(r21) (4 sites, same addis base r21,r31,0xc)
