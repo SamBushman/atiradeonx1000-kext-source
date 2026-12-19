@@ -1,0 +1,78 @@
+corpus	row	set	rev10	rev11	ledger_size	true_size	detail
+GA	__AllocateSurface	credited	DIFFERENT	UNRESOLVED	1420	1460
+	2c44/38bc (fn bcopy) (phi (ld (arg 2) 0 4));2c44/38bc (fn bcopy) (phi (lin 196 (((out io_connec
+GA	__DecodePixelFormat	credited	DIFFERENT	SAME-FLOW	468	488
+	
+GA	__GetBlitter	credited	DIFFERENT	SAME-FLOW	224	264
+	
+GA	__LockSurface	credited	DIFFERENT	SAME-FLOW	160	180
+	
+GA	__Start	credited	DIFFERENT	SAME-FLOW	308	312
+	
+GLDriver	Block__dtor_ea270	credited	DIFFERENT	SAME-FLOW	260	332
+	
+GLDriver	ImmedConstBuffer__vslot15	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot167	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot171	credited	DIFFERENT	DIFFERENT	84	140
+	126da4 stock-only site;13bd64 
+GLDriver	ImmedConstBuffer__vslot175	credited	DIFFERENT	DIFFERENT	84	140
+	126ff4 stock-only site;13bf44 
+GLDriver	ImmedConstBuffer__vslot179	credited	DIFFERENT	DIFFERENT	84	140
+	126f68 stock-only site;13bed4 
+GLDriver	ImmedConstBuffer__vslot183	credited	DIFFERENT	DIFFERENT	84	140
+	126edc stock-only site;13be64 
+GLDriver	ImmedConstBuffer__vslot191	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot235	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot283	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot35	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	ImmedConstBuffer__vslot83	credited	DIFFERENT	SAME-FLOW	84	140
+	
+GLDriver	TypedValueArray__createForType	credited	DIFFERENT	UNRESOLVED	116	192
+	193c6c/1ab028 (fn TypedValueArray__init) TOP
+GLDriver	gldValidatePointSize	credited	DIFFERENT	SAME-FLOW	692	752
+	
+GLEngine	_glGetString_Exec	credited	DIFFERENT	DIFFERENT	1596	1912
+	11cd0 stock-only site;11cbc stock-only site;11ca8 stock-only site;11c78 stock-only site;11d08 stock-only site
+VA	ava_emit_textured_quad	credited	DIFFERENT	DIFFERENT	424	436
+	12850 ;12878 ;128c8 ;128f0 ;12948 ;12970 ;129b8 ;129e0 
+VA	ava_setup_subpicture	credited	DIFFERENT	UNRESOLVED	552	584
+	50bc/7e60 (fn ava_declare_image) (phi (lin 536 (((arg 0) 1))));50bc/7e60 (fn ava_declare_image) (ld (lin 1336 (((phi (arg 0)) ;50bc/7e60 (fn ava_declare_image) (ld (lin 108 (((phi (arg 0)) 1;50f8/7ef8
+libGLProgrammability	OutputConstantUnion	credited	DIFFERENT	DIFFERENT	628	944
+	1cbcc ;1cc44 ;1cc90 ;1cca0 ;1ccb4 ;97b977c0/1ca98 (fn ZN13TInfoSinkBase6app (sel frozenset({('c', 25461096;97b977f0/1cb20 (fn ZN13TInfoSinkBase6app (sel frozenset({('c', 25461095;97b97850/1cb64 (fn ZN
+libGLProgrammability	ParseAggregate	credited	DIFFERENT	DIFFERENT	232	1172
+	1e98c ;1ea00 ;1ea4c ;1ea58 ;1ea68 ;1ea30 ;1e9d8 ;1e9ac ;1e9c8 ;1ea98 ;1eac4 ;1eaf4 ;1eb24 ;1eb38 ;1eb5c ;1eb84 ;1ebb0 ;1ec00 ;1ec44 ;1ec9c ;1ecb4 ;1ed24 
+libGLProgrammability	ParseSymbol	credited	DIFFERENT	DIFFERENT	332	2404
+	1dd50 ;1ddbc ;1ddfc ;1de0c ;1de1c ;1debc ;1df30 ;1df74 ;1e02c ;1e0ac ;1e0ec ;1e0f8 ;1e108 ;1dae4 ;1da44 ;1ddec ;1df60 ;1e0dc ;1dd9c ;1df08 ;1e084 ;1dd70 ;1dd8c ;1de8c ;1dedc ;1def8 ;1e04c ;1e074 ;1db1
+libGLProgrammability	TGenericLinker__CollectClientAttributeBindings	credited	DIFFERENT	DIFFERENT	216	880
+	45dac ;45dcc ;45f58 ;45d80 ;45d8c ;45d98 ;45e68 ;45e74 ;45e80 ;45f00 ;45f0c ;45f18 ;45f40 ;97bb4db0/45e1c (fn ZN16ParseSymbolTable2 (ld (lin 8 (((res (fn ZN12Bind;45f34 ;97bb4ddc/45eb0 (fn ZN7Binding1
+libGLProgrammability	TIntermAggregate__compileNode	credited	DIFFERENT	UNRESOLVED	4308	5796
+	phi loop stock (ld (lin 56 (((arg ;phi loop head (ld (lin 56 (((arg 0
+libGLProgrammability	TIntermediate__addBinaryMath	credited	DIFFERENT	DIFFERENT	2288	2392
+	194d0 ;1950c ;1977c ;197cc ;19964 ;198b8 ;19914 ;195bc ;191bc ;191fc ;19244 ;19270 ;1929c ;192dc ;19320 ;19350 ;1937c ;193ac ;19448 ;19474 ;194bc ;194f8 ;19540 ;1955c ;19690 ;196b8 ;196d4 ;196f0 ;1970
+libGLProgrammability	TIntermediate__addConversion	credited	DIFFERENT	DIFFERENT	2488	3400
+	18054 ;180cc ;18110 ;1811c ;1812c ;17de8 ;17f38 ;17a00 ;18268 ;18100 ;180a4 ;17e0c ;17e24 ;18074 ;18090 ;17a3c ;17a68 ;17b08 ;17b24 ;17b50 ;17b64 ;17bd0 ;17be4 ;17c58 ;17c74 ;17ca0 ;17cb4 ;17cfc ;17d1
+libGLProgrammability	TIntermediate__addUnaryMath	credited	DIFFERENT	DIFFERENT	104	1840
+	18754 ;187cc ;1881c ;1882c ;1883c ;18b7c ;18bdc ;18c90 ;18ce4 ;18800 ;187a4 ;18774 ;18794 ;18874 ;188a0 ;188d4 ;18900 ;189c8 ;18a0c ;18a9c ;18abc ;18adc ;18bb0 ;18bd0 ;18c04 ;18c4c ;18c7c ;18ca8 ;18cd
+libGLProgrammability	TIntermediate__promoteConstantUnion	credited	DIFFERENT	DIFFERENT	876	1448
+	25810 ;25884 ;258c8 ;258d4 ;258e4 ;25b44 ;97b95fcc/256ec (fn ZN14TPoolAllocator8al (lin 0 (((sel frozenset({('op';258b8 ;2585c ;25830 ;2584c ;257f4 ;25908 ;259d0 ;25a5c ;25aac ;25b30 
+libGLProgrammability	TParseContext__addConstVectorNode	credited	DIFFERENT	DIFFERENT	148	1224
+	285b8 ;2862c ;28670 ;28680 ;28690 ;28854 ;288a0 ;289bc ;286e4 ;28958 ;28698 ;286ec ;28960 ;28590 ;28748 ;28660 ;28604 ;285d8 ;285f4 ;28714 ;2876c ;28780 ;287b0 ;287c4 ;287f4 ;28808 ;28830 ;2887c ;288f
+libGLProgrammability	TParseContext__arraySetMaxSize	credited	DIFFERENT	DIFFERENT	600	1136
+	2aba4 ;2ac08 ;2ac7c ;2acc0 ;2acd0 ;2ace0 ;2abec ;97b9cc9c/2ad4c (fn ZN13TParseContext5err undef;2abac ;97b9cc0c/2a9a4 (fn ZNKSt8_Rb_treeISbIcSt (ld (lin 0 (((ld (ld (lin 4 ((;97b9cd30/2aac4 (fn ZNKSt8
+libGLProgrammability	TParseContext__extensionErrorCheck	credited	DIFFERENT	DIFFERENT	532	1368
+	265d0 ;26424 ;264a0 ;264dc ;264e8 ;264f8 ;26758 ;26530 ;26574 ;265b8 ;266d8 ;2671c ;265e4 ;2666c ;264cc ;26478 ;265f4 ;26690 ;26644 ;26444 ;26464 
+libGLProgrammability	_ShCompile	credited	DIFFERENT	DIFFERENT	1888	2468
+	2d308 ;2cff4 ;2d034 ;2d1a4 ;2d30c ;2cf98 ;2cfa8 ;2cfb8 ;2d0a0 ;2d0b0 ;2d0c0 ;2d160 ;2d184 ;2d22c ;2d278 ;2d288 ;2d298 ;2d1c4 ;2d0e8 ;2d240 ;2d080 ;2d2b4 ;2cfd4 ;2d310 ;2d2e4 ;2d434 ;2d1b8 ;2d478 ;2d3d
+GA	__WaitSurface	closed	DIFFERENT	SAME-FLOW	72	88
+	
+libGLProgrammability	__ZNSt13runtime_errorC4ERKSs	closed	DIFFERENT	SAME-FLOW	56	96
+	
+libGLProgrammability	_read_encoded_value_with_base_97c1c498	closed	DIFFERENT	SAME-FLOW	312	364
+	
+libGLProgrammability	TParseContext__error	closed	DIFFERENT	DIFFERENT	-	-	1fb20 ;1fb9c ;1fbdc ;1fbf0 ;1fbfc ;1fc0c ;1fc18 ;1fc28 ;1fc34 ;1fc44 ;1fbcc ;1fb74 ;1fb44 ;1fb64 ;97b9a828 stock-only site

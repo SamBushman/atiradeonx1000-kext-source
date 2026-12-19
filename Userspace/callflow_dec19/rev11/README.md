@@ -1,0 +1,3 @@
+# callflow rev11 (fork F, Dec 19): true-extent callflow
+`callflow.py --all --pairmap ../rev10/PAIRMAP.tsv --true-extent extent_all.tsv` (extent_all.tsv = proof-ledger Userspace/proof_inputs/extent_all.tsv). Rows classed TRUNCATED/OVERLAP are analysed over the stock code reachable from the entry (proof_cov.cfg: branches + jump-table arms), not the ledger size; TRUNCATED never shrinks, OVERLAP is clipped to the reach. Head window = min(next symbol, 6 x true size). Also: callee canonicalisation drops the `$LDBLStub` suffix (printf$LDBLStub == printf).
+Files: callflow_ALL.tsv, trueextent_ALL.tsv (1173 rows whose extent changed: ledger vs true size), TALLY_rev11.txt, EXTENT_REVIEW_ROWS.tsv (H's 4 closed + 35 credited EXTENT ARTEFACT rows, rev10 vs rev11 verdict).
