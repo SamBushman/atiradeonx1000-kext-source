@@ -1,0 +1,14 @@
+21a22
+> ___cxa_atexit
+25d25
+< ___gxx_personality_v0
+28,29d27
+< __keymgr_get_and_lock_processwide_ptr
+< __keymgr_set_and_unlock_processwide_ptr
+33,34c31
+< _dlopen
+< _dlsym
+---
+> _dladdr
+94a92
+> _strncpy
