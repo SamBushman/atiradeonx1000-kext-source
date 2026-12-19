@@ -1,0 +1,6 @@
+_glColor3f_CompExec	443	6	3	rot-not-discriminating(DT 100 both-normal 0)	3	5a9e0,5a9f8,5aa58	5a9e0,5a9f8,5aa1c,5aa4c,5aa58,5aa88
+_glColor3ub_CompExec	457	3	2	stock-normal<20(1),rot-not-discriminating(DT 1 both-normal 0)	1	5b3a4	5b3a4,5b3f0,5b414
+_glEvalCoord1d_CompExec	651	3	2	stock-normal<20(0),rot-not-discriminating(DT 0 both-normal 0)	1	6484c	6484c,64854,64874
+_glEvalCoord1f_CompExec	656	3	2	stock-normal<20(0),rot-not-discriminating(DT 0 both-normal 0)	1	649a4	649a4,649a8,649c8
+_glEvalCoord2d_CompExec	661	3	2	stock-normal<20(0),rot-not-discriminating(DT 0 both-normal 0)	1	64b10	64b10,64b1c,64b44
+_glEvalCoord2f_CompExec	667	3	2	stock-normal<20(0),rot-not-discriminating(DT 100 both-normal 0)	1	64cb0	64cb0,64cb4,64cdc

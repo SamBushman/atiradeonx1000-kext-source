@@ -1,0 +1,120 @@
+_glActiveTexture_Comp	371	5	5	ok	0	-	56cb4,56cbc,56ce0,56ce8,56cec
+_glActiveTexture_CompExec	372	2	2	ok	0	-	56d00,56d1c
+_glActiveTexture_ListExec	370	2	2	ok	0	-	56c8c,56ca0
+_glAlphaFunc_ListExec	373	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	56d38,56d50
+_glBegin_Comp	208	5	5	ok	0	-	39970,39978,3999c,399a4,399a8
+_glBegin_CompExec	207	6	4	ok	2	3993c,39940	39900,39924,39930,3993c,39940,3995c
+_glBlendColor_ListExec	391	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	57ecc,57eec
+_glBlendEquationSeparateEXT_Comp	403	5	5	ok	0	-	583dc,583e4,5840c,58414,5841c
+_glBlendEquationSeparateEXT_CompExec	405	2	2	ok	0	-	584e0,58500
+_glBlendEquationSeparateEXT_ListExec	402	2	2	ok	0	-	583b0,583c8
+_glBlendEquation_Comp	395	5	5	ok	0	-	580c8,580d0,580f4,580fc,58100
+_glBlendEquation_CompExec	397	2	2	rot-not-discriminating(DT 100 both-normal 16)	0	-	58194,581b0
+_glBlendEquation_ListExec	394	2	2	ok	0	-	580a0,580b4
+_glBlendFuncSeparate_Comp	399	5	5	ok	0	-	58204,5820c,5823c,58244,58254
+_glBlendFuncSeparate_CompExec	401	2	2	rot-not-discriminating(DT 100 both-normal 7)	0	-	58360,58388
+_glBlendFuncSeparate_ListExec	398	2	2	ok	0	-	581cc,581f0
+_glBlendFunc_Comp	389	5	5	ok	0	-	57e38,57e40,57e68,57e70,57e78
+_glBlendFunc_CompExec	390	2	2	rot-not-discriminating(DT 100 both-normal 18)	0	-	57e8c,57eac
+_glBlendFunc_ListExec	388	2	2	ok	0	-	57e0c,57e24
+_glClearAccum_ListExec	412	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	59a64,59a84
+_glClearColor_ListExec	415	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	59c6c,59c8c
+_glClearDepth_ListExec	417	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	59d5c,59d70
+_glClearIndex_ListExec	420	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	59e18,59e2c
+_glClearStencil_Comp	425	5	5	ok	0	-	59f50,59f58,59f7c,59f84,59f88
+_glClearStencil_CompExec	427	2	2	rot-not-discriminating(DT 100 both-normal 16)	0	-	59fd8,59ff4
+_glClearStencil_ListExec	424	2	2	ok	0	-	59f28,59f3c
+_glClear_Comp	221	5	5	ok	0	-	3a384,3a38c,3a3b0,3a3b8,3a3bc
+_glClear_CompExec	220	2	2	ok	0	-	3a34c,3a368
+_glClipPlane_Comp	429	5	5	ok	0	-	5a03c,5a044,5a06c,5a074,5a098
+_glClipPlane_CompExec	431	2	2	ok	0	-	5a28c,5a2ac
+_glColor3b_Comp	433	5	5	ok	0	-	5a39c,5a3a4,5a3d0,5a3d8,5a454
+_glColor3b_CompExec	434	2	2	ok	0	-	5a52c,5a550
+_glColor3bv_Comp	435	5	5	ok	0	-	5a574,5a57c,5a5a0,5a5a8,5a63c
+_glColor3bv_CompExec	436	2	2	stock-normal<20(15),rot-not-discriminating(DT 15 both-normal 15)	0	-	5a72c,5a748
+_glColor3dv_Comp	439	5	5	ok	0	-	5a880,5a888,5a8ac,5a8b4,5a8d8
+_glColor3dv_CompExec	441	2	2	stock-normal<20(19),rot-not-discriminating(DT 6 both-normal 6)	0	-	5a934,5a950
+_glColor3fv_Comp	444	5	5	ok	0	-	5aab8,5aac0,5aae4,5aaec,5ab04
+_glColor3i_Comp	448	5	5	ok	0	-	5abcc,5abd4,5ac00,5ac08,5ac84
+_glColor3i_CompExec	449	2	2	rot-not-discriminating(DT 100 both-normal 19)	0	-	5ad5c,5ad80
+_glColor3iv_Comp	450	5	5	ok	0	-	5ada4,5adac,5add0,5add8,5ae60
+_glColor3iv_CompExec	451	2	2	ok	0	-	5af44,5af60
+_glColor3s_Comp	452	5	5	ok	0	-	5af7c,5af84,5afb0,5afb8,5b034
+_glColor3s_CompExec	453	2	2	ok	0	-	5b10c,5b130
+_glColor3sv_Comp	454	5	5	ok	0	-	5b154,5b15c,5b180,5b188,5b210
+_glColor3sv_CompExec	455	2	2	stock-normal<20(15),rot-not-discriminating(DT 98 both-normal 15)	0	-	5b2f4,5b310
+_glColorMask_Comp	230	5	5	ok	0	-	3a750,3a758,3a788,3a790,3a7a0
+_glColorMask_CompExec	229	2	2	ok	0	-	3a700,3a728
+_glCullFace_Comp	194	5	5	ok	0	-	392a0,392a8,392cc,392d4,392d8
+_glCullFace_CompExec	193	2	2	ok	0	-	39268,39284
+_glDepthMask_Comp	232	5	5	ok	0	-	3a7ec,3a7f4,3a818,3a820,3a824
+_glDepthMask_CompExec	231	2	2	ok	0	-	3a7b4,3a7d0
+_glDisable_Comp	204	5	5	ok	0	-	397a0,397a8,397cc,397d4,397d8
+_glDisable_CompExec	203	2	2	ok	0	-	39768,39784
+_glEnable_Comp	197	5	5	ok	0	-	394e4,394ec,39510,39518,3951c
+_glEnable_CompExec	196	2	2	ok	0	-	394ac,394c8
+_glEnd_Comp	215	2	2	ok	0	-	3a0e0,3a0e8
+_glLoadName_Comp	199	5	5	ok	0	-	39568,39570,39594,3959c,395a0
+_glLoadName_CompExec	198	2	2	ok	0	-	39530,3954c
+_glLoadName_ListExec	262	2	2	rot-not-discriminating(DT 0 both-normal 0)	0	-	43f24,43f38
+_glMatrixMode_Comp	289	5	5	ok	0	-	485d4,485dc,48600,48608,4860c
+_glMultiTexCoord4fv_Exec	134	1	1	rot-not-discriminating(DT 100 both-normal 6)	0	-	225b4
+_glNormal_ListExec	276	1	1	rot-not-discriminating(DT 100 both-normal 11)	0	-	45318
+_glPopAttrib_Comp	384	2	2	ok	0	-	570f0,570f8
+_glPopAttrib_CompExec	385	2	2	ok	0	-	57110,57128
+_glPopAttrib_ListExec	383	2	2	ok	0	-	570cc,570dc
+_glPopMatrix_Comp	245	2	2	ok	0	-	3abc8,3abd0
+_glPopMatrix_CompExec	244	2	2	ok	0	-	3ab98,3abb0
+_glPushAttrib_Comp	381	5	5	ok	0	-	57048,57050,57074,5707c,57080
+_glPushAttrib_CompExec	382	2	2	ok	0	-	57094,570b0
+_glPushAttrib_ListExec	380	2	2	ok	0	-	57020,57034
+_glPushMatrix_Comp	241	2	2	ok	0	-	3aaa4,3aaac
+_glPushMatrix_CompExec	240	2	2	ok	0	-	3aa74,3aa8c
+_glPushMatrix_ListExec	267	2	2	rot-not-discriminating(DT 100 both-normal 12)	0	-	44190,441a0
+_glStencilFunc_Comp	224	5	5	ok	0	-	3a450,3a458,3a484,3a48c,3a498
+_glStencilFunc_CompExec	223	2	2	ok	0	-	3a408,3a42c
+_glStencilOp_Comp	227	5	5	ok	0	-	3a598,3a5a0,3a5cc,3a5d4,3a5e0
+_glStencilOp_CompExec	226	2	2	ok	0	-	3a550,3a574
+_glTexCoord2_ListExec	308	1	1	ok	0	-	4c708
+_glTexCoord2fv_Exec	164	1	1	ok	0	-	30c08
+_glVertexArrayParameteriEXT_Comp	377	5	5	ok	0	-	56e34,56e3c,56e64,56e6c,56e74
+_glVertexArrayParameteriEXT_CompExec	379	2	2	rot-not-discriminating(DT 100 both-normal 14)	0	-	56fe0,57000
+_glVertexArrayParameteriEXT_ListExec	376	2	2	ok	0	-	56e08,56e20
+_gleAddListItemWithFree	259	6	6	rot-not-discriminating(DT 87 both-normal 16)	0	-	43ca8,43cc8,43cd4,43d04,43d08,43d1c
+_gleAllocFunctions	16	22	22	ok	0	-	42c0,42d8,42e8,42ec,42fc,4300,4310,4314,4324,4328,4338,433c,434c,4350,4360,4364,4374,4378,4388,438c,439c,446c
+_gleAllocMaterials	13	3	3	ok	0	-	4118,4128,4148
+_gleAllocVertexArrays	15	6	6	ok	0	-	4174,418c,419c,41a0,41b0,4220
+_gleAllocVertexMachine	12	5	5	ok	0	-	4034,4074,40d8,40e8,4100
+_gleApplyViewScissorTransform	44	3	3	rot-not-discriminating(DT 98 both-normal 1)	0	-	8674,8688,86ac
+_gleBeginLineLoopRenderTCL	248	2	2	ok	0	-	3acbc,3acc4
+_gleBeginLineStripRenderTCL	209	2	2	ok	0	-	399bc,399c4
+_gleBeginPolygonRenderTCL	312	2	2	rot-not-discriminating(DT 100 both-normal 13)	0	-	4ca3c,4ca44
+_gleBeginQuadsRenderTCL	233	2	2	ok	0	-	3a838,3a840
+_gleBeginQuadsSelectFeedback	341	5	4	ok	1	508d8	508b0,508b8,508d8,508e4,508ec
+_gleCheckTexSubImageRange	118	6	6	rot-not-discriminating(DT 27 both-normal 7)	0	-	1f88c,1f898,1f8a8,1f8bc,1f8c8,1f8d0
+_gleCopyMatrix	189	1	1	ok	0	-	33470
+_gleCreateSurfaceLevel	126	1	1	stock-normal<20(5),rot-not-discriminating(DT 22 both-normal 1)	0	-	20f84
+_gleExtractPixel_RGBA_Ubyte	153	2	2	ok	0	-	2f1c0,2f1cc
+_gleFreeFenceObject	337	2	2	ok	0	-	50530,5054c
+_gleFreeFunctions	158	10	10	rot-not-discriminating(DT 92 both-normal 6)	0	-	2ffc8,2ffe4,2ffec,2fff4,2fffc,30004,3000c,30014,3001c,30024
+_gleGetMatrixd	311	1	1	ok	0	-	4c8f4
+_gleInitBufferState	26	3	3	ok	0	-	6340,6354,6360
+_gleLoadForOptionsNO	111	12	12	ok	0	-	1e0f8,1e100,1e110,1e118,1e128,1e130,1e158,1e160,1e170,1e178,1e188,1e190
+_gleLoadMatrixd	348	1	1	rot-not-discriminating(DT 92 both-normal 6)	0	-	522a4
+_gleLoadMatrixf	326	1	1	ok	0	-	4f188
+_gleMakeIdentityMatrix	19	1	1	ok	0	-	5180
+_gleMultMatrix	45	1	1	ok	0	-	87ec
+_gleMultMatrixd	296	1	1	ok	0	-	48ae4
+_gleMultMatrixf	365	1	1	ok	0	-	5656c
+_gleNullMemoryPointers	11	21	21	ok	0	-	3e94,3ea8,3eb8,3f04,3f18,3f30,3f38,3f54,3f6c,3f78,3f84,3f94,3fa4,3fb0,3fc0,3fd0,3fe0,3ff0,400c,4018,4030
+_gleOptimizedListFreeFunc	281	5	4	stock-normal<20(9),rot-not-discriminating(DT 100 both-normal 9)	1	45a04	459cc,459dc,459fc,45a04,45a10
+_glePolyClipCode	344	4	4	ok	0	-	515fc,51614,51624,5163c
+_gleRemoveAttribElem	305	2	2	ok	0	-	4ad00,4ad20
+_gleSelectVertexAddMaterialFunc	53	2	2	ok	0	-	9da8,9db0
+_gleSetEnable_CULL_FACE	71	4	4	rot-not-discriminating(DT 90 both-normal 19)	0	-	165e8,16608,16610,16628
+_gleSetEnable_FOG	294	5	5	rot-not-discriminating(DT 42 both-normal 0)	0	-	489d8,489e8,48a00,48a2c,48a44
+_gleSetEnable_TEXTURE_2D	292	5	3	rot-not-discriminating(DT 65 both-normal 8)	2	48824,48830	48818,48824,48830,4883c,48860
+_gleSetEnable_TEXTURE_3D	329	5	3	ok	2	4f268,4f274	4f25c,4f268,4f274,4f280,4f2a4
+_gleShareEnableHashTable	14	2	2	ok	0	-	4154,415c
+_gleUpdateEvalData	51	2	2	ok	0	-	959c,95a4
+_gleUpdateLightModel	41	4	4	ok	0	-	7d50,7d68,7d78,7d80

@@ -1,0 +1,13 @@
+438	_glColor3d_CompExec	-	-	-	-	-
+250	_glEndList_Exec	-	-	-	-	-
+691	_glFinishFenceAPPLE_Exec	-	-	-	-	-
+519	_glIndexiv_CompExec	-	-	-	-	-
+524	_glIndexsv_CompExec	-	-	-	-	-
+949	_glNormal3d_CompExec	-	-	-	-	-
+1041	_glPNTrianglesfATIX_CompExec	-	-	-	-	-
+1510	_glTexGendv_CompExec	-	-	-	-	-
+1515	_glTexGenfv_CompExec	-	-	-	-	-
+1535	_glTexParameterfv_CompExec	-	-	-	-	-
+1540	_glTexParameteriv_CompExec	-	-	-	-	-
+2166	_gleCompileVertexArray	-	-	-	-	-
+2167	_gleExecuteVertexArray	-	-	-	-	-

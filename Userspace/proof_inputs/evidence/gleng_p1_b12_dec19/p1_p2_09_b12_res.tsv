@@ -1,0 +1,120 @@
+_gleExtractPixel_A_Byte	2314	2	2	rot-not-discriminating(DT 17 both-normal 17)	0	-	e45a4,e45ac
+_gleExtractPixel_A_Int	2318	2	2	ok	0	-	e46c8,e46d0
+_gleExtractPixel_A_Short	2316	2	2	ok	0	-	e4638,e4640
+_gleExtractPixel_A_Uint	2319	2	2	ok	0	-	e4718,e4720
+_gleExtractPixel_A_Ushort	2317	2	2	ok	0	-	e4684,e4690
+_gleExtractPixel_BGRA_1010102	2276	2	2	ok	0	-	e3568,e3570
+_gleExtractPixel_BGRA_1555Rev	2273	2	2	ok	0	-	e3378,e3380
+_gleExtractPixel_BGRA_2101010Rev	2277	2	2	ok	0	-	e361c,e3624
+_gleExtractPixel_BGRA_4444	2270	2	2	ok	0	-	e3148,e3150
+_gleExtractPixel_BGRA_4444Rev	2271	2	2	rot-not-discriminating(DT 19 both-normal 19)	0	-	e3204,e320c
+_gleExtractPixel_BGRA_5551	2272	2	2	rot-not-discriminating(DT 18 both-normal 18)	0	-	e32c0,e32c8
+_gleExtractPixel_BGRA_8888	2274	2	2	ok	0	-	e3430,e3438
+_gleExtractPixel_BGRA_8888Rev	2275	2	2	ok	0	-	e34cc,e34d4
+_gleExtractPixel_BGRA_EXT_Float	2269	1	1	ok	0	-	e3124
+_gleExtractPixel_BGRA_EXT_Int	2267	2	2	ok	0	-	e2fbc,e2fc4
+_gleExtractPixel_BGRA_EXT_Uint	2268	2	2	ok	0	-	e3078,e3080
+_gleExtractPixel_BGRA_EXT_Ushort	2266	2	2	ok	0	-	e2f10,e2f1c
+_gleExtractPixel_BGR_EXT_Byte	2278	2	2	rot-not-discriminating(DT 14 both-normal 14)	0	-	e36d0,e36d8
+_gleExtractPixel_BGR_EXT_Float	2284	1	1	ok	0	-	e3a28
+_gleExtractPixel_BGR_EXT_Int	2282	2	2	ok	0	-	e3904,e390c
+_gleExtractPixel_BGR_EXT_Short	2280	2	2	ok	0	-	e37f0,e37f8
+_gleExtractPixel_BGR_EXT_Ubyte	2279	2	2	ok	0	-	e3768,e3774
+_gleExtractPixel_BGR_EXT_Uint	2283	2	2	ok	0	-	e399c,e39a4
+_gleExtractPixel_BGR_EXT_Ushort	2281	2	2	ok	0	-	e387c,e3888
+_gleExtractPixel_B_Byte	2308	2	2	rot-not-discriminating(DT 12 both-normal 12)	0	-	e43d8,e43e0
+_gleExtractPixel_B_Int	2312	2	2	ok	0	-	e44fc,e4504
+_gleExtractPixel_B_Short	2310	2	2	ok	0	-	e446c,e4474
+_gleExtractPixel_B_Ubyte	2309	2	2	rot-not-discriminating(DT 14 both-normal 14)	0	-	e4428,e4434
+_gleExtractPixel_B_Uint	2313	2	2	ok	0	-	e454c,e4554
+_gleExtractPixel_B_Ushort	2311	2	2	ok	0	-	e44b8,e44c4
+_gleExtractPixel_DSDT_Byte	2354	2	2	ok	0	-	e51bc,e51c4
+_gleExtractPixel_DSDT_Float	2360	1	1	ok	0	-	e544c
+_gleExtractPixel_DSDT_Int	2358	2	2	ok	0	-	e536c,e5374
+_gleExtractPixel_DSDT_MAG_Float	2367	1	1	ok	0	-	e57f0
+_gleExtractPixel_DSDT_MAG_Int	2365	2	2	ok	0	-	e56bc,e56c4
+_gleExtractPixel_DSDT_MAG_Short	2363	2	2	ok	0	-	e5594,e559c
+_gleExtractPixel_DSDT_MAG_Ubyte	2362	2	2	ok	0	-	e5500,e550c
+_gleExtractPixel_DSDT_MAG_Uint	2366	2	2	ok	0	-	e575c,e5764
+_gleExtractPixel_DSDT_MAG_Ushort	2364	2	2	ok	0	-	e5628,e5634
+_gleExtractPixel_DSDT_MAG_VIB_8_8_S8_S8_Rev	2369	2	2	ok	0	-	e58dc,e58e4
+_gleExtractPixel_DSDT_MAG_VIB_Byte	2370	2	2	ok	0	-	e59a0,e59a8
+_gleExtractPixel_DSDT_MAG_VIB_Float	2376	1	1	ok	0	-	e5dd0
+_gleExtractPixel_DSDT_MAG_VIB_Int	2374	2	2	ok	0	-	e5c68,e5c70
+_gleExtractPixel_DSDT_MAG_VIB_S8_S8_8_8	2368	2	2	ok	0	-	e5814,e581c
+_gleExtractPixel_DSDT_MAG_VIB_Short	2372	2	2	ok	0	-	e5b0c,e5b14
+_gleExtractPixel_DSDT_MAG_VIB_Ubyte	2371	2	2	ok	0	-	e5a5c,e5a68
+_gleExtractPixel_DSDT_MAG_VIB_Uint	2375	2	2	ok	0	-	e5d24,e5d2c
+_gleExtractPixel_DSDT_MAG_VIB_Ushort	2373	2	2	ok	0	-	e5bb8,e5bc4
+_gleExtractPixel_DSDT_Short	2356	2	2	ok	0	-	e5298,e52a0
+_gleExtractPixel_DSDT_Ubyte	2355	2	2	ok	0	-	e5230,e523c
+_gleExtractPixel_DSDT_Uint	2359	2	2	ok	0	-	e53e0,e53e8
+_gleExtractPixel_DSDT_Ushort	2357	2	2	ok	0	-	e5304,e5310
+_gleExtractPixel_Depth_Byte	2341	2	2	ok	0	-	e4d4c,e4d54
+_gleExtractPixel_Depth_Int	2345	2	2	ok	0	-	e4e70,e4e78
+_gleExtractPixel_Depth_Short	2343	2	2	ok	0	-	e4de0,e4de8
+_gleExtractPixel_Depth_Ubyte	2342	2	2	rot-not-discriminating(DT 16 both-normal 16)	0	-	e4d9c,e4da8
+_gleExtractPixel_Depth_Uint	2346	2	2	ok	0	-	e4ec0,e4ec8
+_gleExtractPixel_Depth_Ushort	2344	2	2	ok	0	-	e4e2c,e4e38
+_gleExtractPixel_G_Byte	2302	2	2	rot-not-discriminating(DT 15 both-normal 15)	0	-	e420c,e4214
+_gleExtractPixel_G_Int	2306	2	2	ok	0	-	e4330,e4338
+_gleExtractPixel_G_Short	2304	2	2	ok	0	-	e42a0,e42a8
+_gleExtractPixel_G_Ubyte	2303	2	2	ok	0	-	e425c,e4268
+_gleExtractPixel_G_Uint	2307	2	2	ok	0	-	e4380,e4388
+_gleExtractPixel_G_Ushort	2305	2	2	ok	0	-	e42ec,e42f8
+_gleExtractPixel_HILO_Byte	2347	2	2	ok	0	-	e4f18,e4f20
+_gleExtractPixel_HILO_Float	2353	1	1	ok	0	-	e51a8
+_gleExtractPixel_HILO_Int	2351	2	2	ok	0	-	e50c8,e50d0
+_gleExtractPixel_HILO_Short	2349	2	2	ok	0	-	e4ff4,e4ffc
+_gleExtractPixel_HILO_Ubyte	2348	2	2	ok	0	-	e4f8c,e4f98
+_gleExtractPixel_HILO_Uint	2352	2	2	ok	0	-	e513c,e5144
+_gleExtractPixel_HILO_Ushort	2350	2	2	ok	0	-	e5060,e506c
+_gleExtractPixel_Index_Float	2340	6	6	rot-not-discriminating(DT 15 both-normal 15)	0	-	e4ccc,e4cd4,e4d00,e4d10,e4d28,e4d34
+_gleExtractPixel_LA_Byte	2327	2	2	rot-not-discriminating(DT 13 both-normal 13)	0	-	e4974,e497c
+_gleExtractPixel_LA_Float	2333	1	1	ok	0	-	e4c34
+_gleExtractPixel_LA_Int	2331	2	2	ok	0	-	e4b44,e4b4c
+_gleExtractPixel_LA_Short	2329	2	2	ok	0	-	e4a60,e4a68
+_gleExtractPixel_LA_Ubyte	2328	2	2	ok	0	-	e49f0,e49fc
+_gleExtractPixel_LA_Uint	2332	2	2	ok	0	-	e4bc0,e4bc8
+_gleExtractPixel_LA_Ushort	2330	2	2	ok	0	-	e4ad4,e4ae0
+_gleExtractPixel_L_Byte	2320	2	2	rot-not-discriminating(DT 14 both-normal 14)	0	-	e4770,e4778
+_gleExtractPixel_L_Float	2326	1	1	ok	0	-	e4960
+_gleExtractPixel_L_Int	2324	2	2	ok	0	-	e48b4,e48bc
+_gleExtractPixel_L_Short	2322	2	2	rot-not-discriminating(DT 14 both-normal 14)	0	-	e4814,e481c
+_gleExtractPixel_L_Ubyte	2321	2	2	rot-not-discriminating(DT 12 both-normal 12)	0	-	e47c8,e47d4
+_gleExtractPixel_L_Uint	2325	2	2	ok	0	-	e490c,e4914
+_gleExtractPixel_L_Ushort	2323	2	2	ok	0	-	e4868,e4874
+_gleExtractPixel_RGB_233Rev	2293	2	2	ok	0	-	e3e60,e3e68
+_gleExtractPixel_RGB_332	2292	2	2	ok	0	-	e3dc0,e3dc8
+_gleExtractPixel_RGB_565	2294	2	2	rot-not-discriminating(DT 12 both-normal 12)	0	-	e3f00,e3f08
+_gleExtractPixel_RGB_565Rev	2295	2	2	rot-not-discriminating(DT 17 both-normal 17)	0	-	e3fa0,e3fa8
+_gleExtractPixel_RGB_Byte	2285	2	2	ok	0	-	e3a44,e3a4c
+_gleExtractPixel_RGB_Float	2291	1	1	ok	0	-	e3da4
+_gleExtractPixel_RGB_Int	2289	2	2	ok	0	-	e3c80,e3c88
+_gleExtractPixel_RGB_Short	2287	2	2	ok	0	-	e3b68,e3b70
+_gleExtractPixel_RGB_Ubyte	2286	2	2	ok	0	-	e3adc,e3ae8
+_gleExtractPixel_RGB_Uint	2290	2	2	ok	0	-	e3d18,e3d20
+_gleExtractPixel_RGB_Ushort	2288	2	2	ok	0	-	e3bf4,e3c00
+_gleExtractPixel_R_Byte	2296	2	2	rot-not-discriminating(DT 16 both-normal 16)	0	-	e4040,e4048
+_gleExtractPixel_R_Int	2300	2	2	ok	0	-	e4164,e416c
+_gleExtractPixel_R_Short	2298	2	2	rot-not-discriminating(DT 15 both-normal 15)	0	-	e40d4,e40dc
+_gleExtractPixel_R_Ubyte	2297	2	2	rot-not-discriminating(DT 15 both-normal 15)	0	-	e4090,e409c
+_gleExtractPixel_R_Uint	2301	2	2	ok	0	-	e41b4,e41bc
+_gleExtractPixel_R_Ushort	2299	2	2	ok	0	-	e4120,e412c
+_gleImageSize	2377	2	2	rot-not-discriminating(DT 90 both-normal 3)	0	-	e5df4,e5e0c
+_gleInsertPixel_ABGR_EXT_Float	2415	1	1	ok	0	-	e8c08
+_gleInsertPixel_ABGR_EXT_Ubyte	2410	2	2	ok	0	-	e88e0,e88e8
+_gleInsertPixel_ABGR_EXT_Ushort	2412	2	2	ok	0	-	e89d8,e89e0
+_gleInsertPixel_BGRA_1555Rev	2426	2	2	ok	0	-	e9198,e91a0
+_gleInsertPixel_BGRA_EXT_Float	2422	1	1	ok	0	-	e8fd0
+_gleInsertPixel_BGRA_EXT_Ubyte	2417	2	2	ok	0	-	e8ca8,e8cb0
+_gleInsertPixel_BGRA_EXT_Ushort	2419	2	2	ok	0	-	e8da0,e8da8
+_gleInsertPixel_BGR_EXT_Float	2437	1	1	ok	0	-	e9890
+_gleInsertPixel_BGR_EXT_Ubyte	2432	2	2	ok	0	-	e9610,e9618
+_gleInsertPixel_BGR_EXT_Ushort	2434	2	2	ok	0	-	e96d8,e96e0
+_gleInsertPixel_RGBA_1555Rev	2404	2	2	ok	0	-	e8450,e8458
+_gleInsertPixel_RGBA_Float	2400	1	1	ok	0	-	e8288
+_gleInsertPixel_RGBA_Ubyte	2395	2	2	ok	0	-	e7f60,e7f68
+_gleInsertPixel_RGBA_Ushort	2397	2	2	ok	0	-	e8058,e8060
+_gleInsertPixel_RGB_Ubyte	2439	2	2	ok	0	-	e9910,e9918
+_gleInsertPixel_RGB_Ushort	2441	2	2	ok	0	-	e99d8,e99e0
