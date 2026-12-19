@@ -1,0 +1,4 @@
+# imp3 same-copy control, all 185 rows, head 11fe9981 / image 3b8fd502 (fork G, Dec 18 22:29:49-22:55:04 G5 clock)
+Stock vs a byte copy of stock, with the stock data table (data_addrs_same.tsv: rebuilt column = stock addresses; fixes the earlier same-copy table artefact), default profile, 100 trials per row, binary fnfuzz_F344b, rc 0.
+Result: 185 functions, 18600 trials, 1 differ, 14 uninformative, 0 nondeterministic, 0 discarded. RESULT line FAIL because of that 1 row.
+The 1 differing row is _gleClearPipelineProgram (trial 9: stock st=0 vs copy st=10, different digests): the known STOCK wild store (issue #354); the stock disagrees with its own byte copy on this row, so the row cannot pass a same-copy control and stays NOT closed (stock bug). The other 184 rows: same-copy 0 differ (the 14 UNINF rows are the same 14 as in the head run). Rot control (earlier): 173 differ of 185, discriminating.
