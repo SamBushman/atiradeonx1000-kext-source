@@ -311,6 +311,28 @@ def main():
     if os.path.exists(_fp):
         for q in read_tsv(_fp):
             if len(q) >= 4 and not q[0].startswith('#'): FOA[(q[0], q[1], q[2])] = q[3]
+    # coordinator Dec 19 uniform rule: a leader that exists only as the fall-through of a PIC `bcl 20,31,.+4` pair (bcl_fallthrough_leaders.tsv, from Tools/userspace/bcl_leaders.py over the STOCK images) cannot be skipped
+    # once the block holding the bcl ran, and the coverage logger never logs it. It is credited WITHIN the same run's coverage row, when no other uncovered leader of the function lies below it.
+    BCL = set()
+    _bp = os.path.join(PI, 'bcl_fallthrough_leaders.tsv')
+    if os.path.exists(_bp):
+        for l in open(_bp):
+            q = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(q) >= 3: BCL.add((q[0], int(q[1], 16)))
+    NBCL = [0]
+    def _bcl_credit(corpus, a0, nc):
+        un = [x for x in nc[2].split(',') if x and x != '-']
+        try: base = int(a0, 16)
+        except ValueError: return nc
+        keep = list(un); cred = []
+        for x in sorted(un, key=lambda v: int(v, 16)):
+            try: xv = int(x, 16)
+            except ValueError: continue
+            if (corpus, xv) in BCL and not any(int(y, 16) < xv for y in keep if y != x and re.fullmatch(r'[0-9a-f]+', y)):
+                keep.remove(x); cred.append(x)
+        if not cred: return nc
+        NBCL[0] += 1
+        return (nc[0], nc[1] + len(cred), ','.join(keep) or '-', nc[3])
     runs_path = os.path.join(PI, 'runs.tsv')
     if os.path.exists(runs_path):
         rows = [ln.rstrip('\n').split('\t') for ln in open(runs_path) if ln.strip() and not ln.startswith('#')]
@@ -387,6 +409,7 @@ def main():
                 if nm in covd:
                     q = covd[nm]
                     nc = (int(q[2]), int(q[3]), q[4], q[5]); oc = f.get('cov')
+                    nc = _bcl_credit(corpus, q[0], nc)
                     if oc and oc[0] == nc[0]:           # same block map: a block counts as hit when ANY run hit it
                         uo = set(oc[2].split(',')) - {'-'}; un = set(nc[2].split(',')) - {'-'}; u = uo & un
                         nc = (nc[0], nc[0] - len(u), ','.join(sorted(u)) or '-', nc[3])

@@ -575,4 +575,4 @@ GLDriver	Block__dtor_ea270	nn_per_part_object	0xfd710	G ea270 run: paired by NAM
 GLDriver	DListNode__clear	nn_per_part_object	0x1ace94	G dlist run: paired by NAME on the nn image
 GLDriver	LoopHeader__deleting_dtor	nn_per_part_object	0x1be0e0	G NULL-this batch: paired by NAME on the nn image (stock 1cdfd8)
 GLDriver	LoopFooter__deleting_dtor	nn_per_part_object	0x1be160	G NULL-this batch: paired by NAME on the nn image (stock 1ce064)
-libGLProgrammability	_PPStreamChunkGetStream	__PPStreamChunkGetStream	0x9ce0	fork H Dec 19: head address from the F mech2 spec row (fr_m2_chunk_*.real.tsv col 4); head function 0x9ce0..0x9dac, ends blr at 9da8, next function prologue 9db0
+libGLProgrammability	_PPStreamChunkGetStream	_PPStreamChunkGetStream	0x9ce0	fork H Dec 19: head image nm on G5 (sbs libGLProgrammability.dylib, md5 in evidence/d29_gdb_dec19/head_nm_chunkgetstream.txt): 00009ce0 T _PPStreamChunkGetStream, next symbol 00009db0 _PPStreamChunkListGetStream (prologue mflr r0 at 9db0, 9dac nop pad, blr at 9da8); pairing verified by symbol
