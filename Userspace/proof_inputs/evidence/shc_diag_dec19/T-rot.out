@@ -1,0 +1,20 @@
+DT _ShCompile                               trial 0 mode 0: stock st=6 r3=00000000 dg=e26543df | rebuilt st=0 r3=02003600 dg=d1680e68 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 1 mode 0: stock st=6 r3=00000000 dg=fa7bf010 | rebuilt st=0 r3=02004600 dg=b2c3ec0a | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 2 mode 0: stock st=6 r3=00000000 dg=426b25b8 | rebuilt st=0 r3=02004600 dg=a6ef0ad8 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 3 mode 0: stock st=6 r3=00000000 dg=fbca7de3 | rebuilt st=0 r3=02004600 dg=53cd7a84 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 4 mode 0: stock st=6 r3=00000000 dg=27eab7a4 | rebuilt st=0 r3=02004600 dg=b4eef255 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 5 mode 0: stock st=6 r3=00000000 dg=656c0005 | rebuilt st=0 r3=02004600 dg=455a8cb5 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 6 mode 0: stock st=6 r3=00000000 dg=e354765d | rebuilt st=0 r3=02004600 dg=6049f9a7 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 7 mode 0: stock st=6 r3=00000000 dg=dfa5fb07 | rebuilt st=0 r3=02004600 dg=2dd7a81f | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 8 mode 0: stock st=6 r3=00000000 dg=d1cd3482 | rebuilt st=0 r3=02004600 dg=e5c245b2 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 9 mode 0: stock st=6 r3=00000000 dg=a234195e | rebuilt st=0 r3=02004600 dg=de3445b6 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 10 mode 0: stock st=6 r3=00000000 dg=d8c6ec57 | rebuilt st=0 r3=02004600 dg=526a6857 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 11 mode 0: stock st=6 r3=00000000 dg=dd1356f3 | rebuilt st=0 r3=02004600 dg=87bbab00 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 12 mode 0: stock st=6 r3=00000000 dg=0e618adb | rebuilt st=0 r3=02004600 dg=d347e186 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 13 mode 0: stock st=6 r3=00000000 dg=7ffac57a | rebuilt st=0 r3=02004600 dg=bf9a8ca6 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 14 mode 0: stock st=6 r3=00000000 dg=b751f5dc | rebuilt st=0 r3=02004600 dg=8f53b665 | args 1b006b0 50001000 1 0 0
+DT _ShCompile                               trial 15 mode 0: stock st=6 r3=00000000 dg=9dbb9548 | rebuilt st=0 r3=02004600 dg=6b677974 | args 1b006b0 50001000 1 0 0
+DIFF _ShCompile                               97ba10c8 (ppnnn->v, 16 trials: 16 differ, 0 agree) trial 0 mode 0: stock st=6 r3=00000000 f1=0000000000000000 dg=e26543df | rebuilt st=0 r3=02003600 f1=0000000000000000 dg=d1680e68 | args 1b006b0 50001000 1 0 0 | dargs 0000000000000000 401c700000000000 4011700000000000 3ff0000000000000 | calls 0/0 trace 00000000/00000000 mask 0000000000000000/0000000000000000
+lazystock2: 0 second stock runs skipped (trials where stock and rebuilt agreed)
+fnfuzz: 1 functions, 16 trials (each: stock twice + rebuilt); 1 differ, 0 uninformative (always the same signal), 0 nondeterministic in the stock, 0 ndtrials discarded (stock disagreed with itself)
+RESULT: FAIL

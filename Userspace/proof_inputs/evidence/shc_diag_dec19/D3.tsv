@@ -1,0 +1,11 @@
+#anchor	_AddAtom	97b85cd8	db50
+909	_ShCompile	97ba10c8	2ca10	1016	ppnnn	v	i
+901	__Znwm	97c17268	2200	144	p	p	-
+902	__ZN14TPoolAllocatorC1Ebii	97b9ffb8	27380	4	pbii	v	-
+903	TPoolAllocator__push	97ba0120	27710	136	p	v	-
+904	SetGlobalPoolAllocatorPtr	97b9ff74	27430	32	p	v	-
+905	InitProcess	97b85490	d1c0	36	-	i	-
+906	initializeSymbolTable	97ba0b4c	2c2e0	548	pnpii	v	-
+907	_ShInitialize	97ba0818	2c880	360	-	i	-
+908	_ShConstructCompiler	97ba0980	2c160	32	ii	v	-
+915	GetSymbolTable	97ba0728	2c010	132	n	i	-
