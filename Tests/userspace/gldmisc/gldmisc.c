@@ -175,6 +175,32 @@ static void texenv(void) {
         free(d); glDeleteTextures(1, &tx);
     }
 }
+
+static unsigned long hh(const unsigned char *b, int n) { unsigned long h = 5381; for (int i = 0; i < n; i++) h = h * 33 + b[i]; return h & 0xffffffff; }
+static void pixels(void) {
+    /* pixel-type x pixel-format matrix through DrawPixels / ReadPixels / TexImage2D+GetTexImage / TexSubImage2D / ColorTable+GetColorTable: error codes and result hashes
+       (covers the corpus' type/format compare chains: _gleCheckTexImageArgs, _glePixelBytes, _CheckTypeFormat, _glColorTable_*, _glReadPixels_Exec ...) */
+    static const GLenum types[] = { 0x1400, 0x1401, 0x1402, 0x1403, 0x1404, 0x1405, 0x1406, 0x1A00, 0x8032, 0x8033, 0x8034, 0x8035, 0x8036, 0x8362, 0x8363, 0x8364, 0x8365, 0x8366, 0x8367, 0x8368, 0x85BA, 0x85BB, 0x8031, 0x8037, 0x0 };
+    static const GLenum fmts[] = { 0x1900, 0x1901, 0x1902, 0x1903, 0x1904, 0x1905, 0x1906, 0x1907, 0x1908, 0x1909, 0x190A, 0x80E0, 0x80E1, 0x8000, 0x85B9, 0x80E2, 0x8227, 0x1 };
+    unsigned char src[512], dst[512]; for (int i = 0; i < 512; i++) src[i] = (unsigned char)(i * 29 + 7);
+    ortho(); glDisable(GL_DEPTH_TEST); glDisable(GL_BLEND); glPixelStorei(GL_UNPACK_ALIGNMENT, 1); glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    GLuint tx; glGenTextures(1, &tx); glBindTexture(GL_TEXTURE_2D, tx);
+    for (unsigned ti = 0; ti < sizeof types / sizeof *types; ti++) for (unsigned fi = 0; fi < sizeof fmts / sizeof *fmts; fi++) {
+        GLenum t = types[ti], f = fmts[fi]; char o[200]; int n = 0; GLenum e;
+        if (getenv("GLMISC_PT")) { unsigned pt, pf; sscanf(getenv("GLMISC_PT"), "%x:%x", &pt, &pf); if (t != pt || f != pf) continue; }
+        clr(); glRasterPos2i(2, 2); glGetError();
+        F(); glDrawPixels(3, 2, f, t, src); e = glGetError(); n += sprintf(o + n, " dp=%04x", e);
+        { unsigned char fb[64 * 4 * 6]; glReadPixels(0, 0, 8, 6, GL_RGBA, GL_UNSIGNED_BYTE, fb); n += sprintf(o + n, "/%08lx[%02x%02x%02x%02x]", hh(fb, 8 * 6 * 4), fb[0], fb[1], fb[2], fb[3]); glGetError(); if (getenv("GLMISC_PXV") && !e) { printf("pxv t=%04x f=%04x:", t, f); for (int q = 0; q < 8 * 6; q++) if (fb[q*4] | fb[q*4+1] | fb[q*4+2] | fb[q*4+3]) printf(" %d,%d=%02x%02x%02x%02x", q % 8, q / 8, fb[q*4], fb[q*4+1], fb[q*4+2], fb[q*4+3]); printf("\n"); } }
+        memset(dst, 0xaa, sizeof dst); F(); glReadPixels(0, 0, 3, 2, f, t, dst); e = glGetError(); n += sprintf(o + n, " rp=%04x/%08lx", e, hh(dst, 64));
+        F(); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 4, 2, 0, f, t, src); e = glGetError(); n += sprintf(o + n, " ti=%04x", e);
+        if (!e) { memset(dst, 0xaa, sizeof dst); glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, dst); n += sprintf(o + n, "/%08lx", hh(dst, 32)); glGetError();
+                  F(); glTexSubImage2D(GL_TEXTURE_2D, 0, 1, 0, 2, 2, f, t, src); e = glGetError(); n += sprintf(o + n, " ts=%04x", e); if (!e) { glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, dst); n += sprintf(o + n, "/%08lx", hh(dst, 32)); if (getenv("GLMISC_PXV")) { printf("pxt t=%04x f=%04x:", t, f); for (int q = 0; q < 32; q++) printf("%s%02x", (q & 3) ? "" : " ", dst[q]); printf("\n"); } } glGetError(); }
+        F(); glColorTable(GL_COLOR_TABLE, GL_RGBA, 4, f, t, src); e = glGetError(); n += sprintf(o + n, " ct=%04x", e);
+        if (!e) { memset(dst, 0xaa, sizeof dst); glGetColorTable(GL_COLOR_TABLE, GL_RGBA, GL_UNSIGNED_BYTE, dst); n += sprintf(o + n, "/%08lx", hh(dst, 16)); glGetError();
+                  F(); glColorSubTable(GL_COLOR_TABLE, 1, 2, f, t, src); e = glGetError(); n += sprintf(o + n, " cs=%04x", e); glGetError(); }
+        printf("pixels t=%04x f=%04x%s\n", t, f, o); fflush(stdout);
+    }
+}
 static void lists(void) {
     /* display-list compile + replay of float-argument and evaluator entry points; pixel checksum of the replay */
     ortho(); glDisable(GL_DEPTH_TEST); glEnable(GL_MAP2_VERTEX_3); glEnable(GL_AUTO_NORMAL);
@@ -209,5 +235,6 @@ int main(int argc, char **argv) {
     if (!strcmp(c, "state") || !strcmp(c, "all")) state();
     if (!strcmp(c, "lists") || !strcmp(c, "all")) lists();
     if (!strcmp(c, "texenv") || !strcmp(c, "all")) texenv();
+    if (!strcmp(c, "pixels") || !strcmp(c, "all")) pixels();
     printf("done\n"); return 0;
 }
