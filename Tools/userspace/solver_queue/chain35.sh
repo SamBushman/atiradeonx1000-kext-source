@@ -2,7 +2,7 @@
 # Each original run script is copied with sed: O=$P/out -> $P/out_st, FNFUZZ_LISTDIFFS=1 -> 2 (one AT line per agreeing trial incl. stock st), done-markers/chain markers dropped. Seeds are deterministic, so trial k of the rerun = trial k of the original covout.
 # Order: GLDriver, GLEngine, (glprog: F's in-process runs, separate), GA/VA/libGL.
 cd $HOME/rung3/fnf_F
-while ps auxww | grep -E "[c]hain31.sh|[c]hain33.sh|[c]hain32.sh" > /dev/null; do sleep 60; done
+while ps auxww | grep -E "[c]hain31.sh|[c]hain33.sh|[c]hain32.sh|[c]hain36.sh" > /dev/null; do sleep 60; done
 low=0
 while [ $low -lt 3 ]; do
   n=$(ps auxww | grep -E "[f]nfuzz" | grep -vE "sh |gdb" | grep -E "tsv" | wc -l | tr -d ' ')
