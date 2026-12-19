@@ -1,0 +1,109 @@
+== _CPPpragma insns 168 168 base 0xf200 0xf150
+ differing instrs (mnemonic/operands): 24
+  #13 lwz r2, -0x7158(r22)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #14 lwz r9, 0(r2)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #33 addi r3, r3, 0x7f64  EA 000d7174 [__TEXT,__cstring+789c] ('s_ENDREP__97c2f82c', 1992) | 000d7174 [__TEXT,__cstring+789c] ('s_ENDREP__97c2f82c', 1992) | content EQ
+  #48 lwz r2, -0x7128(r2)  EA 000e80e8 [__DATA,__nl_symbol_ptr+e0] ('lbl_LD_97c3adac', 11044) | 000e80e8 [__DATA,__nl_symbol_ptr+e0] ('lbl_LD_97c3adac', 11044) | content EQ
+  #49 lwz r21, 0(r2)  EA 000ec130 [__DATA,__data+130c] ('PTR__atable_a7b7c0ac', 0) | 000ec130 [__DATA,__data+130c] ('PTR__atable_a7b7c0ac', 0) | content EQ
+  #83 addi r3, r3, 0x7f6c  EA 000d717c [__TEXT,__cstring+78a4] ('s_ENDREP__97c2f82c', 2000) | 000d717c [__TEXT,__cstring+78a4] ('s_ENDREP__97c2f82c', 2000) | content EQ
+  #115 lwz r9, -0x7158(r22)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #117 lwz r29, 0(r9)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+== _eval insns 328 328 base 0x10140 0x10090
+ differing instrs (mnemonic/operands): 59
+  #17 lwz r2, 0x7f5c(r19)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #18 lwz r26, 0(r2)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #65 lwz r2, 0x7ef4(r2)  EA 000e8050 [__DATA,__nl_symbol_ptr+48] ('lbl_LD_97c3adac', 10892) | 000e8050 [__DATA,__nl_symbol_ptr+48] ('lbl_LD_97c3adac', 10892) | content EQ
+  #66 lwz r3, 0(r2)  EA 000f1780 [__DATA,__bss+90] ('_macros', 0) | 000f1780 [__DATA,__bss+90] ('_macros', 0) | content EQ
+  #68 lwz r2, 0x7f5c(r19)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #70 lwz r25, 0(r2)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #105 lwz r29, 0x7f5c(r19)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #111 lwz r2, 0(r29)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #119 lwz r25, 0(r29)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #151 lwz r2, 0x7f5c(r19)  EA 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | 000e80b8 [__DATA,__nl_symbol_ptr+b0] ('lbl_LD_97c3adac', 10996) | content EQ
+  #152 lwz r26, 0(r2)  EA 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | 000ec128 [__DATA,__data+1304] ('PTR__cpp_a7b7c0a4', 0) | content EQ
+  #174 lwz r2, 0x7f00(r2)  EA 000e805c [__DATA,__nl_symbol_ptr+54] ('lbl_LD_97c3adac', 10904) | 000e805c [__DATA,__nl_symbol_ptr+54] ('lbl_LD_97c3adac', 10904) | content EQ
+  #195 lwz r2, 0x7f6c(r2)  EA 000e80c8 [__DATA,__nl_symbol_ptr+c0] ('lbl_LD_97c3adac', 11012) | 000e80c8 [__DATA,__nl_symbol_ptr+c0] ('lbl_LD_97c3adac', 11012) | content EQ
+  #244 lwz r9, 0x7f2c(r2)  EA 000e8088 [__DATA,__nl_symbol_ptr+80] ('lbl_LD_97c3adac', 10948) | 000e8088 [__DATA,__nl_symbol_ptr+80] ('lbl_LD_97c3adac', 10948) | content EQ
+  #276 lwz r2, 0x7f80(r2)  EA 000e80dc [__DATA,__nl_symbol_ptr+d4] ('lbl_LD_97c3adac', 11032) | 000e80dc [__DATA,__nl_symbol_ptr+d4] ('lbl_LD_97c3adac', 11032) | content EQ
+  #284 addi r2, r2, -1  EA 000e92c3 [__DATA,__const+1d3] ('_unop', 3) | 000e92c3 [__DATA,__const+1d3] ('_unop', 3) | content NE
+  #292 addi r3, r3, 0x7184  EA 000d72e0 [__TEXT,__cstring+7a08] ('s_ENDREP__97c2f82c', 2356) | 000d72e0 [__TEXT,__cstring+7a08] ('s_ENDREP__97c2f82c', 2356) | content EQ
+  #307 lwz r2, 0x7f34(r18)  EA 000e8090 [__DATA,__nl_symbol_ptr+88] ('lbl_LD_97c3adac', 10956) | 000e8090 [__DATA,__nl_symbol_ptr+88] ('lbl_LD_97c3adac', 10956) | content EQ
+  #308 lwz r0, 0(r2)  EA 000f1738 [__DATA,__bss+48] ('_definedAtom', 0) | 000f1738 [__DATA,__bss+48] ('_definedAtom', 0) | content EQ
+  #317 lwz r25, 0x7eec(r2)  EA 000e8048 [__DATA,__nl_symbol_ptr+40] ('lbl_LD_97c3adac', 10884) | 000e8048 [__DATA,__nl_symbol_ptr+40] ('lbl_LD_97c3adac', 10884) | content EQ
+== __Z18yy_get_next_bufferv insns 176 176 base 0x30320 0x302b0
+ differing instrs (mnemonic/operands): 44
+  #12 lwz r26, 0x7ffc(r23)  EA 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | content EQ
+  #13 lwz r9, 0x7f94(r24)  EA 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | content EQ
+  #14 lwz r27, 0x7fd0(r25)  EA 000e8300 [__DATA,__nl_symbol_ptr+2f8] ('lbl_LD_97c3adac', 11580) | 000e8300 [__DATA,__nl_symbol_ptr+2f8] ('lbl_LD_97c3adac', 11580) | content EQ
+  #15 lwz r28, 0x7f88(r22)  EA 000e82b8 [__DATA,__nl_symbol_ptr+2b0] ('lbl_LD_97c3adac', 11508) | 000e82b8 [__DATA,__nl_symbol_ptr+2b0] ('lbl_LD_97c3adac', 11508) | content EQ
+  #16 lwz r10, 0(r26)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #17 lwz r2, 0(r9)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #18 lwz r9, 0(r27)  EA 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | content EQ
+  #19 lwz r30, 0(r28)  EA 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | content EQ
+  #27 addi r3, r3, -0x5c90  EA 000da6a0 [__TEXT,__cstring+adc8] ('_helperText.5038', 12552) | 000da6a0 [__TEXT,__cstring+adc8] ('_helperText.5038', 12552) | content EQ
+  #29 lwz r11, 0(r28)  EA 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | content EQ
+  #30 lwz r10, 0(r26)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #31 lwz r9, 0(r27)  EA 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | content EQ
+  #53 lwz r9, 0x7ffc(r23)  EA 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | content EQ
+  #54 lwz r30, 0(r9)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #58 lwz r2, 0x7f94(r24)  EA 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | content EQ
+  #60 stw r0, 0(r2)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #63 lwz r2, 0x7fd0(r25)  EA 000e8300 [__DATA,__nl_symbol_ptr+2f8] ('lbl_LD_97c3adac', 11580) | 000e8300 [__DATA,__nl_symbol_ptr+2f8] ('lbl_LD_97c3adac', 11580) | content EQ
+  #64 stw r30, 0(r9)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #66 lwz r28, 0(r2)  EA 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | content EQ
+  #89 lwz r0, 0(r27)  EA 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | content EQ
+  #92 addi r3, r20, -0x5c58  EA 000da6d8 [__TEXT,__cstring+ae00] ('_helperText.5038', 12608) | 000da6d8 [__TEXT,__cstring+ae00] ('_helperText.5038', 12608) | content EQ
+  #94 lwz r0, 0(r27)  EA 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | 000f17d8 [__DATA,__bss+e8] ('_yy_c_buf_p', 0) | content EQ
+  #110 lwz r30, 0x7f94(r24)  EA 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | content EQ
+  #112 stw r3, 0(r30)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #117 addi r3, r3, -0x5c2c  EA 000da704 [__TEXT,__cstring+ae2c] ('_helperText.5038', 12652) | 000da704 [__TEXT,__cstring+ae2c] ('_helperText.5038', 12652) | content EQ
+  #119 lwz r11, 0x7ffc(r23)  EA 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | content EQ
+  #120 lwz r10, 0(r30)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #122 lwz r2, 0(r11)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #126 lwz r2, 0(r30)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #128 stw r2, 0(r30)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #129 lwz r11, 0x7f94(r24)  EA 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | content EQ
+  #130 lwz r10, 0x7ffc(r23)  EA 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | content EQ
+  #132 lwz r9, 0(r11)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #133 lwz r2, 0(r10)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #135 lwz r0, 0(r11)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #140 lwz r2, 0x7fe0(r2)  EA 000e8310 [__DATA,__nl_symbol_ptr+308] ('lbl_LD_97c3adac', 11596) | 000e8310 [__DATA,__nl_symbol_ptr+308] ('lbl_LD_97c3adac', 11596) | content EQ
+  #141 lwz r3, 0(r2)  EA 000eb8b8 [__DATA,__data+a94] ('_yyin', 0) | 000eb8b8 [__DATA,__data+a94] ('_yyin', 0) | content EQ
+  #145 lwz r2, 0(r10)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #149 lwz r10, 0x7f94(r24)  EA 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | 000e82c4 [__DATA,__nl_symbol_ptr+2bc] ('lbl_LD_97c3adac', 11520) | content EQ
+  #150 lwz r8, 0x7ffc(r23)  EA 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | 000e832c [__DATA,__nl_symbol_ptr+324] ('lbl_LD_97c3adac', 11624) | content EQ
+  #152 lwz r6, 0x7f88(r22)  EA 000e82b8 [__DATA,__nl_symbol_ptr+2b0] ('lbl_LD_97c3adac', 11508) | 000e82b8 [__DATA,__nl_symbol_ptr+2b0] ('lbl_LD_97c3adac', 11508) | content EQ
+  #153 lwz r11, 0(r10)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #154 lwz r9, 0(r8)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #156 stw r11, 0(r10)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #159 lwz r9, 0(r8)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #160 lwz r0, 0(r10)  EA 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | 000f17d4 [__DATA,__bss+e4] ('_yy_n_chars', 0) | content EQ
+  #164 lwz r9, 0(r8)  EA 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | 000f17cc [__DATA,__bss+dc] ('_yy_current_buffer', 0) | content EQ
+  #166 stw r0, 0(r6)  EA 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | 000eb8c0 [__DATA,__data+a9c] ('_yytext', 0) | content EQ
+== __ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi insns 264 264 base 0x28180 0x280d0
+ differing instrs (mnemonic/operands): 33
+  #36 lwz r2, 0x5c(r21)  EA 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | content EQ
+  #46 addi r29, r29, 0x134c  EA 000d94dc [__TEXT,__cstring+9c04] ('_helperText.5038', 8004) | 000d94dc [__TEXT,__cstring+9c04] ('_helperText.5038', 8004) | content EQ
+  #47 addi r28, r28, 0x1d8c  EA 000d9f1c [__TEXT,__cstring+a644] ('_helperText.5038', 10628) | 000d9f1c [__TEXT,__cstring+a644] ('_helperText.5038', 10628) | content EQ
+  #51 addi r7, r7, 0x1d90  EA 000d9f20 [__TEXT,__cstring+a648] ('_helperText.5038', 10632) | 000d9f20 [__TEXT,__cstring+a648] ('_helperText.5038', 10632) | content EQ
+  #74 lwz r9, 0x5c(r21)  EA 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | content EQ
+  #102 addi r5, r5, 0x1d5c  EA 000d9eec [__TEXT,__cstring+a614] ('_helperText.5038', 10580) | 000d9eec [__TEXT,__cstring+a614] ('_helperText.5038', 10580) | content EQ
+  #103 addi r6, r6, 0x16f8  EA 000d9888 [__TEXT,__cstring+9fb0] ('_helperText.5038', 8944) | 000d9888 [__TEXT,__cstring+9fb0] ('_helperText.5038', 8944) | content EQ
+  #104 addi r7, r7, 0x134c  EA 000d94dc [__TEXT,__cstring+9c04] ('_helperText.5038', 8004) | 000d94dc [__TEXT,__cstring+9c04] ('_helperText.5038', 8004) | content EQ
+  #138 lwz r29, 0x5c(r21)  EA 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | content EQ
+  #182 addi r7, r7, 0x1d90  EA 000d9f20 [__TEXT,__cstring+a648] ('_helperText.5038', 10632) | 000d9f20 [__TEXT,__cstring+a648] ('_helperText.5038', 10632) | content EQ
+  #233 lwz r0, 0x5c(r21)  EA 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | 000e81ec [__DATA,__nl_symbol_ptr+1e4] ('lbl_LD_97c3adac', 11304) | content EQ
+
+#### normalised
+_CPPpragma len 168 168 normalised diffs: 0
+_eval len 328 328 normalised diffs: 1
+  #28 ('lwz', 'r2, 0x7f34(r18)') ('lwz', 'r2, 0x7fe4(r18)')
+__Z18yy_get_next_bufferv len 176 176 normalised diffs: 0
+__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi len 264 264 normalised diffs: 0
+
+#### EA object check
+_CPPpragma tracked EAs 8 mismatch 0
+  MISMATCH _eval 284 r2, r2, -1 | r2, r2, -1 0xe92c3 0xe92c3 ('__DATA,__const', 467) ('__DATA,__const', 467) ('_unop', 3) ('_unop', 3) 2b0000e520000000 2b0000e470000000
+_eval tracked EAs 20 mismatch 1
+__Z18yy_get_next_bufferv tracked EAs 48 mismatch 0
+__ZN13TParseContext18addConstMatrixNodeEiP12TIntermTypedi tracked EAs 11 mismatch 0
